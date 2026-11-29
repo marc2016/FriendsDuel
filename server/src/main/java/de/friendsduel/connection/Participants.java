@@ -1,6 +1,7 @@
 package de.friendsduel.connection;
 
 import de.friendsduel.protocol.ServerMessage;
+import de.friendsduel.room.MatchEffect;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Room;
 import de.friendsduel.round.RoundTypes;
@@ -13,6 +14,8 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Function;
+import java.util.stream.Stream;
 import org.springframework.stereotype.Component;
 import org.springframework.web.socket.CloseStatus;
 import org.springframework.web.socket.TextMessage;
@@ -110,12 +113,27 @@ class Participants {
   // that player absent. Unwritable connections are therefore closed only after everyone was shown
   // this room, or the others would be shown it after the newer one.
   void showToEveryoneIn(Room room) {
+    deliverToEveryoneIn(
+        room,
+        seat ->
+            Stream.of(RoomProjection.viewFor(room, seat.nickname(), roundTypes, clock.instant())));
+  }
+
+  // Effects follow the view they belong to, and each participant gets only those it may know.
+  void tellEveryoneIn(Room room, List<MatchEffect> effects) {
+    deliverToEveryoneIn(
+        room,
+        seat ->
+            effects.stream()
+                .flatMap(
+                    effect -> RoomProjection.effectFor(effect, room, seat.nickname()).stream()));
+  }
+
+  private void deliverToEveryoneIn(Room room, Function<Seat, Stream<ServerMessage>> messagesFor) {
     var unwritable = new ArrayList<WebSocketSession>();
     seats.forEach((session, seat) -> {
       if (seat.roomCode().equals(room.code())
-          && !delivered(
-              session,
-              RoomProjection.viewFor(room, seat.nickname(), roundTypes, clock.instant()))) {
+          && !messagesFor.apply(seat).allMatch(message -> delivered(session, message))) {
         unwritable.add(session);
       }
     });

@@ -1,3 +1,4 @@
+import { ShowMomentsContext } from '@/connection/showMoments'
 import { useRoomConnection } from '@/connection/useRoomConnection'
 import { HomePage } from '@/pages/HomePage'
 import { JoinPage } from '@/pages/JoinPage'
@@ -6,19 +7,23 @@ import { MatchPage } from '@/pages/MatchPage'
 import { ResultPage } from '@/pages/ResultPage'
 
 export function App() {
-  const { room, serverClockOffset, foundRoomCode, problem, notice, send } = useRoomConnection()
+  const { room, serverClockOffset, showMoments, foundRoomCode, problem, notice, send } =
+    useRoomConnection()
 
-  if (room?.phase === 'ROUND') {
+  if (room && room.phase !== 'LOBBY') {
     return (
-      <MatchPage
-        room={room}
-        serverClockOffset={serverClockOffset}
-        onBuzz={() => send({ type: 'buzz' })}
-      />
+      <ShowMomentsContext value={showMoments}>
+        {room.phase === 'ROUND' ? (
+          <MatchPage
+            room={room}
+            serverClockOffset={serverClockOffset}
+            onBuzz={() => send({ type: 'buzz' })}
+          />
+        ) : (
+          <ResultPage room={room} />
+        )}
+      </ShowMomentsContext>
     )
-  }
-  if (room?.phase === 'RESULT') {
-    return <ResultPage room={room} />
   }
   if (room) {
     return (

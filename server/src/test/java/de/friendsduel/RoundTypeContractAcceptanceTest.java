@@ -5,14 +5,19 @@ import static org.assertj.core.api.Assertions.assertThat;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.Team;
 import de.friendsduel.round.RoundAction;
+import de.friendsduel.round.RoundEffect.ForEveryone;
+import de.friendsduel.round.RoundEffect.ForTeam;
 import de.friendsduel.round.RoundEvent;
 import de.friendsduel.round.RoundEvent.PlayerActed;
 import de.friendsduel.round.RoundEvent.TimeUp;
 import de.friendsduel.round.RoundStart;
+import de.friendsduel.round.RoundStep;
 import de.friendsduel.round.RoundType;
+import de.friendsduel.round.TimeLimit;
 import de.friendsduel.round.Viewer;
 import java.time.Duration;
 import java.time.Instant;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import org.junit.jupiter.api.Test;
@@ -51,6 +56,10 @@ class RoundTypeContractAcceptanceTest {
       return new SecretRound(guesser, firstOfTeam, deadline, solution, points, true);
     }
   }
+
+  public record SolutionRevealed(String solution) {}
+
+  public record CheerForTeam(String hint) {}
 
   public record SecretRoundView(
       String guesser, String solution, Integer points, String hintForOwnTeam) {}
@@ -103,12 +112,18 @@ class RoundTypeContractAcceptanceTest {
         }
 
         @Override
-        public SecretRound handle(SecretRound state, RoundEvent event) {
+        public RoundStep<SecretRound> handle(SecretRound state, RoundEvent event) {
           return switch (event) {
-            case PlayerActed acted -> state.withSolutionRevealed();
+            case PlayerActed acted ->
+                new RoundStep<>(
+                    state.withSolutionRevealed(),
+                    List.of(
+                        new ForEveryone(new SolutionRevealed(state.solution())),
+                        new ForTeam(Team.RED, new CheerForTeam(HINT_FOR_RED))));
             case TimeUp timeUp ->
-                state.withTurnOf(
-                    state.firstOfTeam().get(Team.BLUE), state.deadline().plus(TIME_TO_GUESS));
+                RoundStep.withoutEffects(
+                    state.withTurnOf(
+                        state.firstOfTeam().get(Team.BLUE), state.deadline().plus(TIME_TO_GUESS)));
           };
         }
 
@@ -127,8 +142,10 @@ class RoundTypeContractAcceptanceTest {
         }
 
         @Override
-        public Optional<Instant> deadline(SecretRound state) {
-          return state.revealed() ? Optional.empty() : Optional.of(state.deadline());
+        public Optional<TimeLimit> timeLimit(SecretRound state) {
+          return state.revealed()
+              ? Optional.empty()
+              : Optional.of(new TimeLimit(state.deadline().minus(TIME_TO_GUESS), state.deadline()));
         }
 
         @Override
@@ -220,7 +237,28 @@ class RoundTypeContractAcceptanceTest {
     }
   }
 
-  private static void startSecretRoundOfAnnaInRedAndBenInBlue(
+  @Test
+  void effectForEveryoneReachesAllDevicesAfterTheViewAndATeamOnlyEffectNoDeviceOfTheOtherTeam()
+      throws Exception {
+    try (var anna = BrowserConnection.open(port);
+        var ben = BrowserConnection.open(port);
+        var cleo = BrowserConnection.open(port)) {
+      String code = startSecretRoundOfAnnaInRedAndBenInBlue(anna, ben);
+
+      buzz(anna);
+
+      assertThat(anna.nextMessage().get("type").asString()).isEqualTo("roomView");
+      assertThat(anna.nextMessage().get("effect").get("solution").asString()).isEqualTo(SOLUTION);
+      assertThat(anna.nextMessage().get("effect").get("hint").asString()).isEqualTo(HINT_FOR_RED);
+      assertThat(ben.nextMessage().get("type").asString()).isEqualTo("roomView");
+      assertThat(ben.nextMessage().get("effect").get("solution").asString()).isEqualTo(SOLUTION);
+      cleo.joinRoom(code, "Cleo", "BLUE");
+      assertThat(ben.nextMessage().get("type").asString()).isEqualTo("roomView");
+      assertThat(String.join("\n", ben.everythingReceived())).doesNotContain(HINT_FOR_RED);
+    }
+  }
+
+  private static String startSecretRoundOfAnnaInRedAndBenInBlue(
       BrowserConnection anna, BrowserConnection ben) throws Exception {
     String code = anna.openRoom("Anna");
     ben.joinRoom(code, "Ben", "BLUE");
@@ -237,6 +275,7 @@ class RoundTypeContractAcceptanceTest {
         """);
     anna.nextMessage();
     ben.nextMessage();
+    return code;
   }
 
   private static void buzz(BrowserConnection player) throws Exception {

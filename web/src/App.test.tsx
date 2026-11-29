@@ -62,6 +62,7 @@ const ROUND_OF_ANNA_AND_BEN: RoomView = {
       count: 1,
       multiplier: 1,
       roundType: 'testRound',
+      timeLimitStart: SERVER_TIME - 5_000,
       deadline: SERVER_TIME + 15_000,
       atTurn: ['Anna', 'Ben'],
       allowedActions: ['BUZZ'],
@@ -69,6 +70,24 @@ const ROUND_OF_ANNA_AND_BEN: RoomView = {
     },
     winner: null,
   },
+}
+
+const RESULT_WITH_RED_AT_30: RoomView = {
+  ...ROUND_OF_ANNA_AND_BEN,
+  phase: 'RESULT',
+  match: {
+    ...ROUND_OF_ANNA_AND_BEN.match!,
+    scores: [
+      { team: 'RED', name: 'Rot', points: 30 },
+      { team: 'BLUE', name: 'Blau', points: 0 },
+    ],
+    round: { ...ROUND_OF_ANNA_AND_BEN.match!.round, content: { firstBuzzer: 'Anna' } },
+    winner: 'RED',
+  },
+}
+
+function scoreShown(points: string) {
+  return within(screen.getByRole('region', { name: 'Punktestand' })).getByText(points)
 }
 
 describe('App', () => {
@@ -497,5 +516,61 @@ describe('App', () => {
     await user.click(screen.getByRole('button', { name: 'Buzzer' }))
 
     expect(FakeWebSocket.latest.sent).toEqual([{ type: 'buzz' }])
+  })
+
+  it('plays no show moment when a view arrives without an effect, as after reconnecting', () => {
+    render(<App />)
+    act(() => FakeWebSocket.latest.receive(ROUND_OF_ANNA_AND_BEN))
+
+    act(() => FakeWebSocket.latest.receive(RESULT_WITH_RED_AT_30))
+
+    expect(scoreShown('30')).not.toHaveClass('motion-safe:animate-pop')
+    expect(screen.getByText('Anna war zuerst')).not.toHaveClass('motion-safe:animate-pop')
+  })
+
+  it('pops the score of the team the server reports a change for', () => {
+    render(<App />)
+    act(() => FakeWebSocket.latest.receive(RESULT_WITH_RED_AT_30))
+
+    act(() => FakeWebSocket.latest.receive({ type: 'scoreChanged', team: 'RED', points: 30 }))
+
+    expect(scoreShown('30')).toHaveClass('motion-safe:animate-pop')
+    expect(scoreShown('0')).not.toHaveClass('motion-safe:animate-pop')
+  })
+
+  it('lets the announcement of the first buzzer pop when the server reports the buzz', () => {
+    render(<App />)
+    act(() => FakeWebSocket.latest.receive(RESULT_WITH_RED_AT_30))
+
+    act(() =>
+      FakeWebSocket.latest.receive({
+        type: 'roundEffect',
+        roundType: 'testRound',
+        effect: { type: 'buzzed', player: 'Anna' },
+      }),
+    )
+
+    expect(screen.getByText('Anna war zuerst')).toHaveClass('motion-safe:animate-pop')
+  })
+
+  it('shortens the time bar by the time of the server even when the clock of the device is minutes off', () => {
+    vi.useFakeTimers({ now: SERVER_TIME - 7 * 60_000 })
+    try {
+      render(<App />)
+
+      act(() => FakeWebSocket.latest.receive(ROUND_OF_ANNA_AND_BEN))
+      expect(screen.getByRole('progressbar', { name: 'Zeitbalken' })).toHaveAttribute(
+        'aria-valuenow',
+        '75',
+      )
+      act(() => vi.advanceTimersByTime(3_000))
+
+      expect(screen.getByRole('progressbar', { name: 'Zeitbalken' })).toHaveAttribute(
+        'aria-valuenow',
+        '60',
+      )
+    } finally {
+      vi.useRealTimers()
+    }
   })
 })

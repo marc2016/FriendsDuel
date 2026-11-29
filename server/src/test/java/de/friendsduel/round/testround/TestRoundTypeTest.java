@@ -37,7 +37,8 @@ class TestRoundTypeTest {
     Round<?> round =
         roundTypes
             .start(entry, ANNA_IN_RED_AND_BEN_IN_BLUE)
-            .after(new PlayerActed(ANNA, RoundAction.BUZZ));
+            .after(new PlayerActed(ANNA, RoundAction.BUZZ))
+            .state();
 
     assertThat(round.pointsOnceOver()).contains(Map.of(Team.RED, 30));
   }
@@ -49,7 +50,8 @@ class TestRoundTypeTest {
             .start(
                 new PlaylistEntry("testRound", Map.of("points", 10), 1),
                 ANNA_IN_RED_AND_BEN_IN_BLUE)
-            .after(new PlayerActed(ANNA, RoundAction.BUZZ));
+            .after(new PlayerActed(ANNA, RoundAction.BUZZ))
+            .state();
 
     assertThat(round.allows(new Nickname("Ben"), RoundAction.BUZZ)).isFalse();
   }

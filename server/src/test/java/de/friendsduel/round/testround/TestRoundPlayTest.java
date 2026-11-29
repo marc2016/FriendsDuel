@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.Room;
+import de.friendsduel.room.RoomChange;
 import de.friendsduel.room.RoomPhase;
 import de.friendsduel.room.Team;
 import de.friendsduel.round.RoundAction;
@@ -28,10 +29,22 @@ class TestRoundPlayTest {
   void roundWhoseTimeIsNotYetUpGoesOn() {
     Room started = eveningOfAnnaAndBenStartedAt(START);
 
-    Room later = started.withRoundTimeUpIfDue(START.plus(Duration.ofSeconds(19)), roundTypes);
+    Room later =
+        started.withRoundTimeUpIfDue(START.plus(Duration.ofSeconds(19)), roundTypes).room();
 
     assertThat(later).isEqualTo(started);
     assertThat(later.phase()).isEqualTo(RoomPhase.ROUND);
+  }
+
+  @Test
+  void roundWhoseTimeRunsOutWithoutABuzzBringsNoShowMoment() {
+    Room started = eveningOfAnnaAndBenStartedAt(START);
+
+    RoomChange timeUp =
+        started.withRoundTimeUpIfDue(START.plus(Duration.ofSeconds(20)), roundTypes);
+
+    assertThat(timeUp.room().phase()).isEqualTo(RoomPhase.RESULT);
+    assertThat(timeUp.effects()).isEmpty();
   }
 
   @Test
@@ -47,9 +60,10 @@ class TestRoundPlayTest {
   private Room playBenBuzzingThenAnnaBuzzingWithSeed(long seed) {
     Room afterBen =
         eveningOfAnnaAndBenStartedAt(START, seed)
-            .withRoundActionBy(BEN, RoundAction.BUZZ, START, roundTypes);
+            .withRoundActionBy(BEN, RoundAction.BUZZ, START, roundTypes)
+            .room();
     return afterBen.match().round().allows(ANNA, RoundAction.BUZZ)
-        ? afterBen.withRoundActionBy(ANNA, RoundAction.BUZZ, START, roundTypes)
+        ? afterBen.withRoundActionBy(ANNA, RoundAction.BUZZ, START, roundTypes).room()
         : afterBen;
   }
 

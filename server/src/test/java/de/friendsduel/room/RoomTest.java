@@ -192,7 +192,9 @@ class RoomTest {
             .startedBy(anna, Instant.EPOCH, 7, BuzzForPointsRound::start);
 
     Room afterFirstRound =
-        started.withRoundActionBy(ben, RoundAction.BUZZ, Instant.EPOCH, BuzzForPointsRound::start);
+        started
+            .withRoundActionBy(ben, RoundAction.BUZZ, Instant.EPOCH, BuzzForPointsRound::start)
+            .room();
 
     assertThat(afterFirstRound.phase()).isEqualTo(RoomPhase.ROUND);
     assertThat(afterFirstRound.match().roundIndex()).isEqualTo(1);
@@ -212,7 +214,9 @@ class RoomTest {
             .startedBy(anna, Instant.EPOCH, 7, BuzzForPointsRound::start);
 
     Room afterRound =
-        started.withRoundActionBy(ben, RoundAction.BUZZ, Instant.EPOCH, BuzzForPointsRound::start);
+        started
+            .withRoundActionBy(ben, RoundAction.BUZZ, Instant.EPOCH, BuzzForPointsRound::start)
+            .room();
 
     assertThat(afterRound.match().scores()).isEqualTo(Map.of(Team.RED, 0, Team.BLUE, 30));
   }

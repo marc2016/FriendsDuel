@@ -6,9 +6,10 @@ import de.friendsduel.round.RoundEvent;
 import de.friendsduel.round.RoundEvent.PlayerActed;
 import de.friendsduel.round.RoundEvent.TimeUp;
 import de.friendsduel.round.RoundStart;
+import de.friendsduel.round.RoundStep;
 import de.friendsduel.round.RoundType;
+import de.friendsduel.round.TimeLimit;
 import de.friendsduel.round.Viewer;
-import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -57,19 +58,20 @@ final class BuzzForPointsRound
   }
 
   @Override
-  public State handle(State state, RoundEvent event) {
-    return switch (event) {
-      case TimeUp timeUp -> state;
-      case PlayerActed acted ->
-          new State(
-              state.points(),
-              state.teams(),
-              state.teams().entrySet().stream()
-                  .filter(team -> team.getValue().contains(acted.player()))
-                  .map(Map.Entry::getKey)
-                  .findFirst()
-                  .orElseThrow());
-    };
+  public RoundStep<State> handle(State state, RoundEvent event) {
+    return RoundStep.withoutEffects(
+        switch (event) {
+          case TimeUp timeUp -> state;
+          case PlayerActed acted ->
+              new State(
+                  state.points(),
+                  state.teams(),
+                  state.teams().entrySet().stream()
+                      .filter(team -> team.getValue().contains(acted.player()))
+                      .map(Map.Entry::getKey)
+                      .findFirst()
+                      .orElseThrow());
+        });
   }
 
   @Override
@@ -83,7 +85,7 @@ final class BuzzForPointsRound
   }
 
   @Override
-  public Optional<Instant> deadline(State state) {
+  public Optional<TimeLimit> timeLimit(State state) {
     return Optional.empty();
   }
 

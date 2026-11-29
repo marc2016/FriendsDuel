@@ -5,6 +5,8 @@ import de.friendsduel.round.RoundEvent;
 import de.friendsduel.round.RoundEvent.PlayerActed;
 import de.friendsduel.round.RoundEvent.TimeUp;
 import de.friendsduel.round.RoundStarter;
+import de.friendsduel.round.RoundStep;
+import de.friendsduel.round.TimeLimit;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
@@ -131,7 +133,7 @@ public record Room(
     return withMatch(Match.start(playlist.getFirst(), teams(), now, seed, roundStarter));
   }
 
-  public Room withRoundActionBy(
+  public RoomChange withRoundActionBy(
       Nickname player, RoundAction action, Instant now, RoundStarter roundStarter) {
     if (phase() != RoomPhase.ROUND || !match.round().allows(player, action)) {
       throw new RejectionException("Das ist gerade nicht erlaubt.");
@@ -139,14 +141,18 @@ public record Room(
     return withRoundEvent(new PlayerActed(player, action), now, roundStarter);
   }
 
-  public Room withRoundTimeUpIfDue(Instant now, RoundStarter roundStarter) {
+  public RoomChange withRoundTimeUpIfDue(Instant now, RoundStarter roundStarter) {
     return roundDeadline().filter(deadline -> !now.isBefore(deadline)).isPresent()
         ? withRoundEvent(new TimeUp(), now, roundStarter)
-        : this;
+        : RoomChange.withoutEffects(this);
   }
 
   public Optional<Instant> roundDeadline() {
-    return phase() == RoomPhase.ROUND ? match.deadline() : Optional.empty();
+    return roundTimeLimit().map(TimeLimit::end);
+  }
+
+  public Optional<TimeLimit> roundTimeLimit() {
+    return phase() == RoomPhase.ROUND ? match.timeLimit() : Optional.empty();
   }
 
   public RoomPhase phase() {
@@ -175,13 +181,27 @@ public record Room(
                         .toList()));
   }
 
-  private Room withRoundEvent(RoundEvent event, Instant now, RoundStarter roundStarter) {
-    Match after = match.after(event, playlist.get(match.roundIndex()).multiplier());
+  private RoomChange withRoundEvent(RoundEvent event, Instant now, RoundStarter roundStarter) {
+    PlaylistEntry entry = playlist.get(match.roundIndex());
+    RoundStep<Match> step = match.after(event, entry.multiplier());
+    Match after = step.state();
     int nextIndex = after.roundIndex() + 1;
-    return withMatch(
-        after.isOver() && nextIndex < playlist.size()
-            ? after.withNextRound(playlist.get(nextIndex), teams(), now, roundStarter)
-            : after);
+    return new RoomChange(
+        withMatch(
+            after.isOver() && nextIndex < playlist.size()
+                ? after.withNextRound(playlist.get(nextIndex), teams(), now, roundStarter)
+                : after),
+        effectsOf(entry, step, after));
+  }
+
+  private List<MatchEffect> effectsOf(PlaylistEntry entry, RoundStep<Match> step, Match after) {
+    return Stream.<MatchEffect>concat(
+            step.effects().stream()
+                .map(effect -> new MatchEffect.OfRound(entry.roundType(), effect)),
+            Arrays.stream(Team.values())
+                .filter(team -> !after.scores().get(team).equals(match.scores().get(team)))
+                .map(team -> new MatchEffect.ScoreChanged(team, after.scores().get(team))))
+        .toList();
   }
 
   private Room withMatch(Match changedMatch) {

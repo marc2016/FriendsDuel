@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { forgetSessionKey, rememberedSessionKey, rememberSessionKey } from '@/connection/sessionKey'
+import type { NumberedShowMoment } from '@/connection/showMoments'
 import { invitedRoomCode } from '@/lib/invitation'
 import type { ClientMessageUnion, RoomView, ServerMessageUnion } from '@/generated/messages'
 
@@ -33,12 +34,14 @@ export function useRoomConnection() {
   const socket = useRef<WebSocket | null>(null)
   const [room, setRoom] = useState<RoomView | null>(null)
   const [serverClockOffset, setServerClockOffset] = useState(0)
+  const [showMoments, setShowMoments] = useState<NumberedShowMoment[]>([])
   const [foundRoomCode, setFoundRoomCode] = useState<string>()
   const [problem, setProblem] = useState<string>()
   const [notice, setNotice] = useState<string>()
 
   useEffect(() => {
     let givenUp = false
+    let showMomentsSoFar = 0
     let nextAttempt: ReturnType<typeof setTimeout> | undefined
     let connection: WebSocket
 
@@ -71,6 +74,10 @@ export function useRoomConnection() {
           setNotice(undefined)
           setRoom(message)
           setServerClockOffset(message.serverTime - Date.now())
+          setShowMoments([])
+        } else if (message.type === 'scoreChanged' || message.type === 'roundEffect') {
+          const numbered = { id: ++showMomentsSoFar, moment: message }
+          setShowMoments((earlier) => [...earlier, numbered])
         } else if (message.type === 'seatGranted') {
           rememberSessionKey(message.sessionKey)
         } else if (message.type === 'roomFound') {
@@ -112,5 +119,5 @@ export function useRoomConnection() {
     }
   }, [])
 
-  return { room, serverClockOffset, foundRoomCode, problem, notice, send }
+  return { room, serverClockOffset, showMoments, foundRoomCode, problem, notice, send }
 }

@@ -9,6 +9,7 @@ public record RoundView(
     int count,
     int multiplier,
     String roundType,
+    @Nullable Long timeLimitStart,
     @Nullable Long deadline,
     List<String> atTurn,
     List<RoundAction> allowedActions,

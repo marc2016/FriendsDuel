@@ -1,5 +1,6 @@
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { useLatestShowMoment } from '@/connection/showMoments'
 import type { TestRoundSettings, TestRoundView } from '@/generated/messages'
 import { cn } from '@/lib/utils'
 import type { PhoneViewProps, RoundTypeBlocks, SettingsFieldsProps } from '@/rounds/roundTypes'
@@ -22,13 +23,13 @@ function TestRoundSettingsFields({ settings, onChange }: SettingsFieldsProps) {
 
 function TestRoundPhoneView({ content }: PhoneViewProps) {
   const { firstBuzzer } = content as TestRoundView
+  const buzz = useLatestShowMoment(
+    (moment) => moment.type === 'roundEffect' && moment.roundType === 'testRound',
+  )
   return (
     <p
-      key={firstBuzzer}
-      className={cn(
-        'text-center text-2xl font-extrabold',
-        firstBuzzer && 'motion-safe:animate-pop',
-      )}
+      key={buzz?.id ?? 'no buzz'}
+      className={cn('text-center text-2xl font-extrabold', buzz && 'motion-safe:animate-pop')}
     >
       {firstBuzzer ? `${firstBuzzer} war zuerst` : 'Wer buzzert zuerst?'}
     </p>

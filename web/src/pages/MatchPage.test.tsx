@@ -36,6 +36,7 @@ const roomInRound: RoomView = {
       count: 2,
       multiplier: 2,
       roundType: 'testRound',
+      timeLimitStart: 995_000,
       deadline: 1_015_000,
       atTurn: ['Anna', 'Ben'],
       allowedActions: ['BUZZ'],

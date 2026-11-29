@@ -3,17 +3,21 @@ package de.friendsduel.round.testround;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.Team;
 import de.friendsduel.round.RoundAction;
+import de.friendsduel.round.RoundEffect.ForEveryone;
 import de.friendsduel.round.RoundEvent;
 import de.friendsduel.round.RoundEvent.PlayerActed;
 import de.friendsduel.round.RoundEvent.TimeUp;
 import de.friendsduel.round.RoundStart;
+import de.friendsduel.round.RoundStep;
 import de.friendsduel.round.RoundType;
+import de.friendsduel.round.TimeLimit;
 import de.friendsduel.round.Viewer;
 import de.friendsduel.round.testround.TestRound.Open;
 import de.friendsduel.round.testround.TestRound.TimedOut;
 import de.friendsduel.round.testround.TestRound.Won;
+import de.friendsduel.round.testround.TestRoundEffect.Buzzed;
 import java.time.Duration;
-import java.time.Instant;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBooleanProperty;
@@ -47,17 +51,21 @@ class TestRoundType implements RoundType<TestRoundSettings, TestRound> {
 
   @Override
   public TestRound start(TestRoundSettings settings, RoundStart start) {
-    return new Open(settings.points(), start.teams(), start.at().plus(TIME_LIMIT));
+    return new Open(
+        settings.points(), start.teams(), new TimeLimit(start.at(), start.at().plus(TIME_LIMIT)));
   }
 
   @Override
-  public TestRound handle(TestRound state, RoundEvent event) {
+  public RoundStep<TestRound> handle(TestRound state, RoundEvent event) {
+    if (!(state instanceof Open open)) {
+      return RoundStep.withoutEffects(state);
+    }
     return switch (event) {
       case PlayerActed acted ->
-          state instanceof Open open
-              ? new Won(open.points(), acted.player(), teamOf(open, acted.player()).orElseThrow())
-              : state;
-      case TimeUp timeUp -> state instanceof Open ? new TimedOut() : state;
+          new RoundStep<>(
+              new Won(open.points(), acted.player(), teamOf(open, acted.player()).orElseThrow()),
+              List.of(new ForEveryone(new Buzzed(acted.player().value()))));
+      case TimeUp timeUp -> RoundStep.withoutEffects(new TimedOut());
     };
   }
 
@@ -76,8 +84,8 @@ class TestRoundType implements RoundType<TestRoundSettings, TestRound> {
   }
 
   @Override
-  public Optional<Instant> deadline(TestRound state) {
-    return state instanceof Open open ? Optional.of(open.deadline()) : Optional.empty();
+  public Optional<TimeLimit> timeLimit(TestRound state) {
+    return state instanceof Open open ? Optional.of(open.timeLimit()) : Optional.empty();
   }
 
   @Override

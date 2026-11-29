@@ -205,6 +205,8 @@ class MatchAcceptanceTest {
         assertThat(view.get("serverTime").asLong()).isEqualTo(start.toEpochMilli());
         assertThat(view.get("match").get("round").get("deadline").asLong())
             .isEqualTo(start.plus(TEST_ROUND_TIME_LIMIT).toEpochMilli());
+        assertThat(view.get("match").get("round").get("timeLimitStart").asLong())
+            .isEqualTo(start.toEpochMilli());
       }
     }
   }
@@ -272,6 +274,44 @@ class MatchAcceptanceTest {
         assertThat(pointsOf(view, "RED")).isZero();
         assertThat(pointsOf(view, "BLUE")).isZero();
         assertThat(view.get("match").get("winner").isNull()).isTrue();
+      }
+    }
+  }
+
+  @Test
+  void afterTheViewOfABuzzEveryDeviceIsToldWhoBuzzedAsAShowMoment() throws Exception {
+    try (var anna = BrowserConnection.open(port);
+        var ben = BrowserConnection.open(port)) {
+      startEveningOfAnnaInRedAndBenInBlueWithATestRoundOf(30, anna, ben);
+
+      buzz(anna);
+
+      for (var device : new BrowserConnection[] {anna, ben}) {
+        assertThat(device.nextMessage().get("type").asString()).isEqualTo("roomView");
+        JsonNode effect = device.nextMessage();
+        assertThat(effect.get("type").asString()).isEqualTo("roundEffect");
+        assertThat(effect.get("roundType").asString()).isEqualTo("testRound");
+        assertThat(effect.get("effect").get("type").asString()).isEqualTo("buzzed");
+        assertThat(effect.get("effect").get("player").asString()).isEqualTo("Anna");
+      }
+    }
+  }
+
+  @Test
+  void whenATeamScoresEveryDeviceIsToldItsNewScoreAsAShowMoment() throws Exception {
+    try (var anna = BrowserConnection.open(port);
+        var ben = BrowserConnection.open(port)) {
+      startEveningOfAnnaInRedAndBenInBlueWithATestRoundOf(30, anna, ben);
+
+      buzz(anna);
+
+      for (var device : new BrowserConnection[] {anna, ben}) {
+        device.nextMessage();
+        device.nextMessage();
+        JsonNode effect = device.nextMessage();
+        assertThat(effect.get("type").asString()).isEqualTo("scoreChanged");
+        assertThat(effect.get("team").asString()).isEqualTo("RED");
+        assertThat(effect.get("points").asInt()).isEqualTo(30);
       }
     }
   }

@@ -12,7 +12,7 @@ export function Buzzer({ team, onBuzz }: { team: Team; onBuzz: () => void }) {
       type="button"
       onClick={onBuzz}
       className={cn(
-        'size-40 rounded-full text-2xl font-extrabold text-white shadow-lg outline-none focus-visible:ring-4 focus-visible:ring-ring motion-safe:transition-transform motion-safe:active:scale-90',
+        'size-40 rounded-full text-2xl font-extrabold text-white shadow-lg outline-none focus-visible:ring-4 focus-visible:ring-ring',
         BUZZER_COLOURS[team],
       )}
     >

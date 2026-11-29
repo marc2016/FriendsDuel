@@ -12,6 +12,7 @@ const finalMatch: MatchView = {
     count: 1,
     multiplier: 1,
     roundType: 'testRound',
+    timeLimitStart: null,
     deadline: null,
     atTurn: [],
     allowedActions: [],

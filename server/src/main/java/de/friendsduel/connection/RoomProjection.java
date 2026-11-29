@@ -4,11 +4,15 @@ import de.friendsduel.protocol.MatchView;
 import de.friendsduel.protocol.PlayerView;
 import de.friendsduel.protocol.PlaylistEntryView;
 import de.friendsduel.protocol.RoomView;
+import de.friendsduel.protocol.RoundEffectOccurred;
 import de.friendsduel.protocol.RoundTypeView;
 import de.friendsduel.protocol.RoundView;
+import de.friendsduel.protocol.ScoreChanged;
+import de.friendsduel.protocol.ServerMessage;
 import de.friendsduel.protocol.TeamScoreView;
 import de.friendsduel.protocol.TeamView;
 import de.friendsduel.room.Match;
+import de.friendsduel.room.MatchEffect;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.Player;
 import de.friendsduel.room.PlaylistEntry;
@@ -16,11 +20,13 @@ import de.friendsduel.room.Room;
 import de.friendsduel.room.Team;
 import de.friendsduel.round.Round;
 import de.friendsduel.round.RoundAction;
+import de.friendsduel.round.RoundEffect;
 import de.friendsduel.round.RoundTypes;
 import de.friendsduel.round.Viewer;
 import java.time.Instant;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Optional;
 
 final class RoomProjection {
 
@@ -44,6 +50,24 @@ final class RoomProjection {
         room.match() == null ? null : matchView(room, viewer));
   }
 
+  static Optional<ServerMessage> effectFor(MatchEffect effect, Room room, Nickname viewer) {
+    return switch (effect) {
+      case MatchEffect.OfRound(String roundType, RoundEffect roundEffect) ->
+          reaches(roundEffect, room.teamOf(viewer).orElseThrow())
+              ? Optional.of(new RoundEffectOccurred(roundType, roundEffect.content()))
+              : Optional.empty();
+      case MatchEffect.ScoreChanged(Team team, int points) ->
+          Optional.of(new ScoreChanged(team, points));
+    };
+  }
+
+  private static boolean reaches(RoundEffect effect, Team viewerTeam) {
+    return switch (effect) {
+      case RoundEffect.ForEveryone forEveryone -> true;
+      case RoundEffect.ForTeam forTeam -> forTeam.team() == viewerTeam;
+    };
+  }
+
   private static MatchView matchView(Room room, Nickname viewer) {
     Match match = room.match();
     return new MatchView(
@@ -63,6 +87,7 @@ final class RoomProjection {
         room.playlist().size(),
         entry.multiplier(),
         entry.roundType(),
+        room.roundTimeLimit().map(timeLimit -> timeLimit.start().toEpochMilli()).orElse(null),
         room.roundDeadline().map(Instant::toEpochMilli).orElse(null),
         room.players().stream()
             .map(Player::nickname)

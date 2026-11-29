@@ -79,6 +79,7 @@
             <pattern>de.friendsduel.protocol.*</pattern>
             <pattern>de.friendsduel.round.**Settings</pattern>
             <pattern>de.friendsduel.round.**View</pattern>
+            <pattern>de.friendsduel.round.*.*Effect</pattern>
           </classPatterns>
           <outputKind>module</outputKind>
           <outputFileType>implementationFile</outputFileType>

@@ -2,14 +2,14 @@ package de.friendsduel.round;
 
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.Team;
-import java.time.Instant;
 import java.util.Map;
 import java.util.Optional;
 
 public record Round<R>(RoundType<?, R> type, R state) {
 
-  public Round<R> after(RoundEvent event) {
-    return new Round<>(type, type.handle(state, event));
+  public RoundStep<Round<R>> after(RoundEvent event) {
+    RoundStep<R> step = type.handle(state, event);
+    return new RoundStep<>(new Round<>(type, step.state()), step.effects());
   }
 
   public boolean allows(Nickname player, RoundAction action) {
@@ -20,8 +20,8 @@ public record Round<R>(RoundType<?, R> type, R state) {
     return type.viewFor(state, viewer);
   }
 
-  public Optional<Instant> deadline() {
-    return type.deadline(state);
+  public Optional<TimeLimit> timeLimit() {
+    return type.timeLimit(state);
   }
 
   public Optional<Map<Team, Integer>> pointsOnceOver() {

@@ -28,14 +28,18 @@ export function MatchPage({ room, serverClockOffset, onBuzz }: MatchPageProps) {
       <section aria-label="Runde" className="flex flex-1 flex-col justify-center">
         <RoundPhoneView round={round} />
       </section>
-      <p className="flex items-center justify-between gap-3 rounded-lg border bg-card px-4 py-2">
-        <span className="min-w-0 wrap-anywhere">
+      <div className="flex flex-col gap-2 rounded-lg border bg-card px-4 py-2">
+        <p className="wrap-anywhere">
           Am Zug: {round.atTurn.length === playerCount ? 'alle' : round.atTurn.join(', ')}
-        </span>
-        {round.deadline !== null && (
-          <RemainingTime deadline={round.deadline} serverClockOffset={serverClockOffset} />
+        </p>
+        {round.timeLimitStart !== null && round.deadline !== null && (
+          <RemainingTime
+            timeLimitStart={round.timeLimitStart}
+            deadline={round.deadline}
+            serverClockOffset={serverClockOffset}
+          />
         )}
-      </p>
+      </div>
       <section aria-label="Eingabe" className="mt-auto flex justify-center pb-2">
         {round.allowedActions.includes('BUZZ') && <Buzzer team={ownTeam} onBuzz={onBuzz} />}
       </section>

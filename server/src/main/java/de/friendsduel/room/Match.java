@@ -4,6 +4,8 @@ import de.friendsduel.round.Round;
 import de.friendsduel.round.RoundEvent;
 import de.friendsduel.round.RoundStart;
 import de.friendsduel.round.RoundStarter;
+import de.friendsduel.round.RoundStep;
+import de.friendsduel.round.TimeLimit;
 import java.time.Instant;
 import java.util.Arrays;
 import java.util.List;
@@ -40,8 +42,8 @@ public record Match(Map<Team, Integer> scores, int roundIndex, Round<?> round, l
         seed);
   }
 
-  Optional<Instant> deadline() {
-    return round.deadline();
+  Optional<TimeLimit> timeLimit() {
+    return round.timeLimit();
   }
 
   boolean isOver() {
@@ -55,14 +57,17 @@ public record Match(Map<Team, Integer> scores, int roundIndex, Round<?> round, l
     return scores.entrySet().stream().max(Map.Entry.comparingByValue()).map(Map.Entry::getKey);
   }
 
-  Match after(RoundEvent event, int multiplier) {
-    Round<?> roundAfter = round.after(event);
+  RoundStep<Match> after(RoundEvent event, int multiplier) {
+    RoundStep<? extends Round<?>> step = round.after(event);
+    Round<?> roundAfter = step.state();
     Map<Team, Integer> pointsOfRound = roundAfter.pointsOnceOver().orElse(Map.of());
-    return new Match(
-        perTeam(team -> scores.get(team) + multiplier * pointsOfRound.getOrDefault(team, 0)),
-        roundIndex,
-        roundAfter,
-        seed);
+    return new RoundStep<>(
+        new Match(
+            perTeam(team -> scores.get(team) + multiplier * pointsOfRound.getOrDefault(team, 0)),
+            roundIndex,
+            roundAfter,
+            seed),
+        step.effects());
   }
 
   // Each round draws its chance from its own seed, so that rounds do not repeat each other.

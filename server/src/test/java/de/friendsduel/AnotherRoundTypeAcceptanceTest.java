@@ -7,9 +7,10 @@ import de.friendsduel.room.Team;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEvent;
 import de.friendsduel.round.RoundStart;
+import de.friendsduel.round.RoundStep;
 import de.friendsduel.round.RoundType;
+import de.friendsduel.round.TimeLimit;
 import de.friendsduel.round.Viewer;
-import java.time.Instant;
 import java.util.Map;
 import java.util.Optional;
 import org.junit.jupiter.api.Test;
@@ -57,8 +58,9 @@ class AnotherRoundTypeAcceptanceTest {
         }
 
         @Override
-        public GuessingRoundSettings handle(GuessingRoundSettings state, RoundEvent event) {
-          return state;
+        public RoundStep<GuessingRoundSettings> handle(
+            GuessingRoundSettings state, RoundEvent event) {
+          return RoundStep.withoutEffects(state);
         }
 
         @Override
@@ -72,7 +74,7 @@ class AnotherRoundTypeAcceptanceTest {
         }
 
         @Override
-        public Optional<Instant> deadline(GuessingRoundSettings state) {
+        public Optional<TimeLimit> timeLimit(GuessingRoundSettings state) {
           return Optional.empty();
         }
 

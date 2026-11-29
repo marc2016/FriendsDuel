@@ -12,17 +12,17 @@ Die Plattform besitzt Raum, Teams, Playlist, Punktestand, Multiplikator, Zeitüb
 
 Ein Rundentyp implementiert `RoundType<S, R>` aus `de.friendsduel.round`. `S` ist der Record seiner Einstellungen, `R` der Typ seines Rundenzustands.
 
-| Methode                               | Frage der Plattform                                                                     | Antwort der Testrunde                                                                                                          |
-| ------------------------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| `id()`                                | Unter welchem Namen steht der Rundentyp in der Playlist?                                | `testRound`                                                                                                                    |
-| `name()`                              | Wie heißt er in der Auswahl?                                                            | `Testrunde`                                                                                                                    |
-| `defaultSettings()`, `settingsType()` | Welche Einstellungen hat er, und womit beginnt ein neuer Eintrag?                       | `TestRoundSettings(points)`, anfangs 10 Punkte                                                                                 |
-| `start(settings, start)`              | Die Runde beginnt mit diesen Einstellungen und Teams. Wie sieht ihr Anfangszustand aus? | `Open`: die Punkte aus dem Eintrag, die Teams und ein Zeitlimit von 20 Sekunden                                                |
-| `handle(state, event)`                | Dieses Ereignis ist eingetroffen. Wie sieht der Zustand danach aus?                     | Der erste Buzzer führt zu `Won`, das abgelaufene Zeitlimit zu `TimedOut`                                                       |
-| `allows(state, player, action)`       | Darf dieser Spieler diese Aktion gerade ausführen?                                      | Buzzern darf jeder Spieler der beiden Teams, solange die Runde `Open` ist                                                      |
-| `viewFor(state, viewer)`              | Was sieht dieser Empfänger?                                                             | `TestRoundView` mit dem Spieler, der zuerst gebuzzert hat, sonst leer                                                          |
-| `deadline(state)`                     | Läuft gerade ein Zeitlimit, und wann endet es?                                          | Das Ende der 20 Sekunden, solange die Runde `Open` ist                                                                         |
-| `pointsOnceOver(state)`               | Ist die Runde zu Ende, und wie viele Punkte bekommt jedes Team?                         | Bei `Won` die Punkte für das Team des ersten Buzzers, bei `TimedOut` keine Punkte; solange `Open`, ist die Runde nicht zu Ende |
+| Methode                               | Frage der Plattform                                                                                  | Antwort der Testrunde                                                                                                          |
+| ------------------------------------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `id()`                                | Unter welchem Namen steht der Rundentyp in der Playlist?                                             | `testRound`                                                                                                                    |
+| `name()`                              | Wie heißt er in der Auswahl?                                                                         | `Testrunde`                                                                                                                    |
+| `defaultSettings()`, `settingsType()` | Welche Einstellungen hat er, und womit beginnt ein neuer Eintrag?                                    | `TestRoundSettings(points)`, anfangs 10 Punkte                                                                                 |
+| `start(settings, start)`              | Die Runde beginnt mit diesen Einstellungen und Teams. Wie sieht ihr Anfangszustand aus?              | `Open`: die Punkte aus dem Eintrag, die Teams und ein Zeitlimit von 20 Sekunden                                                |
+| `handle(state, event)`                | Dieses Ereignis ist eingetroffen. Wie sieht der Zustand danach aus, und welche Effekte gehören dazu? | Der erste Buzzer führt zu `Won` mit dem Effekt `Buzzed`, das abgelaufene Zeitlimit zu `TimedOut` ohne Effekt                   |
+| `allows(state, player, action)`       | Darf dieser Spieler diese Aktion gerade ausführen?                                                   | Buzzern darf jeder Spieler der beiden Teams, solange die Runde `Open` ist                                                      |
+| `viewFor(state, viewer)`              | Was sieht dieser Empfänger?                                                                          | `TestRoundView` mit dem Spieler, der zuerst gebuzzert hat, sonst leer                                                          |
+| `timeLimit(state)`                    | Läuft gerade ein Zeitlimit, wann hat es begonnen und wann endet es?                                  | Die 20 Sekunden ab dem Start, solange die Runde `Open` ist                                                                     |
+| `pointsOnceOver(state)`               | Ist die Runde zu Ende, und wie viele Punkte bekommt jedes Team?                                      | Bei `Won` die Punkte für das Team des ersten Buzzers, bei `TimedOut` keine Punkte; solange `Open`, ist die Runde nicht zu Ende |
 
 ### Einstellungen
 
@@ -36,16 +36,31 @@ Die Einstellungen sind ein Record. Seine Prüfungen stehen im Konstruktor und le
 
 Der Zustand ist unveränderlich und geschlossen: eine versiegelte Schnittstelle mit Records, damit der Compiler bei jedem `switch` prüft, dass kein Fall fehlt. Die Testrunde hat drei Zustände: `Open` (es läuft, niemand hat gebuzzert), `Won` (jemand war zuerst) und `TimedOut` (die Zeit ist abgelaufen).
 
-Zeitlimits stehen als Zeitpunkt im Zustand, wie das Ende der 20 Sekunden in `Open`. Die Plattform fragt sie über `deadline` ab.
+Zeitlimits stehen mit Beginn und Ende als `TimeLimit` im Zustand, wie die 20 Sekunden in `Open`. Die Plattform fragt sie über `timeLimit` ab.
 
 ### Ereignisse und Aktionen
 
 `handle` bekommt ein `RoundEvent`:
 
 - `PlayerActed(player, action)`: Ein Spieler hat eine Aktion ausgeführt. Die Plattform reicht nur Aktionen weiter, die `allows` für diesen Spieler gerade erlaubt; alle anderen lehnt sie mit „Das ist gerade nicht erlaubt.“ ab, ohne dass sich etwas ändert.
-- `TimeUp()`: Das Zeitlimit aus `deadline` ist abgelaufen. Was dann geschieht, bestimmt der Rundentyp; in der Testrunde endet die Runde ohne Punkte.
+- `TimeUp()`: Das Zeitlimit aus `timeLimit` ist abgelaufen. Was dann geschieht, bestimmt der Rundentyp; in der Testrunde endet die Runde ohne Punkte.
 
 Die Aktionen sind die Werte von `RoundAction`. Heute gibt es `BUZZ`; das Handy schickt dafür die Nachricht `buzz`.
+
+### Effekte
+
+`handle` antwortet mit einem `RoundStep`: dem neuen Zustand und einer Liste von Effekten. Ein Effekt ist ein kurzer Show-Moment für eine Animation, etwa „jemand hat gebuzzert“. Für einen Schritt ohne Show-Moment gibt es `RoundStep.withoutEffects(state)`.
+
+Jeder Effekt ist ein `RoundEffect` und nennt, wer ihn erfährt:
+
+- `ForEveryone(content)`: alle Teilnehmer.
+- `ForTeam(team, content)`: nur die Spieler dieses Teams.
+
+Für den Inhalt eines Effekts gelten dieselben Regeln wie für Sichten: Was verdeckt ist, gehört in keinen Effekt, bevor der Rundentyp es aufdeckt, und was nur ein Team sehen darf, gehört in einen `ForTeam`-Effekt. Die Effekte eines Rundentyps sind geschlossen wie sein Zustand: eine versiegelte Schnittstelle mit Records, jeder Record mit einem Namen in `@JsonTypeName`, über den die Oberfläche ihn erkennt. Die Testrunde hat einen Effekt, `TestRoundEffect.Buzzed` (Name `buzzed`) mit dem Spitznamen des ersten Buzzers, für alle.
+
+Die Plattform schickt jeden Effekt als eigene Nachricht `roundEffect` mit der `id` des Rundentyps, und zwar im selben Zug wie die Sicht, zu der er gehört, und nach ihr. Eigene Effekte erzeugt die Plattform dort, wo ihr der Moment gehört: Ändert sich der Punktestand eines Teams, folgt nach den Effekten der Runde die Nachricht `scoreChanged` mit Team und neuem Stand.
+
+Die Sicht muss ohne jeden Effekt richtig sein. Ein Gerät, das sich neu verbindet oder neu lädt, bekommt nur die Sicht und keine vergangenen Effekte; es zeigt denselben Stand, nur ohne Animation. Deshalb steht auch in `TestRoundView`, wer zuerst gebuzzert hat.
 
 ### Sichten und verdeckte Inhalte
 
@@ -66,7 +81,7 @@ Ein Rundentyp ist eine Spring-Komponente. Die Plattform sammelt alle Komponenten
 
 ## Der Vertrag in der Oberfläche
 
-Aus Records, deren Name auf `Settings` oder `View` endet und die unter `de.friendsduel.round` liegen, entstehen beim Bau TypeScript-Typen in `web/src/generated/messages.ts`, für die Testrunde `TestRoundSettings` und `TestRoundView`.
+Aus Records, deren Name auf `Settings` oder `View` endet und die unter `de.friendsduel.round` liegen, sowie aus Schnittstellen, deren Name auf `Effect` endet und die im Paket eines Rundentyps liegen, entstehen beim Bau TypeScript-Typen in `web/src/generated/messages.ts`, für die Testrunde `TestRoundSettings`, `TestRoundView` und `TestRoundEffectUnion` mit `Buzzed`.
 
 Je Rundentyp gibt es in `web/src/rounds/roundTypes.ts` einen Eintrag in `ROUND_TYPE_BLOCKS` unter seiner `id`, mit diesen Bausteinen (`RoundTypeBlocks`):
 
@@ -76,6 +91,6 @@ Je Rundentyp gibt es in `web/src/rounds/roundTypes.ts` einen Eintrag in `ROUND_T
 | `SettingsFields` | Eingabefelder für die Einstellungen beim Hinzufügen zur Playlist | ein Zahlenfeld „Punkte“                         |
 | `PhoneView`      | Inhalt der Runde auf dem Handy, aus dem `content` der Sicht      | „Wer buzzert zuerst?“, danach „Anna war zuerst“ |
 
-Den Rahmen um den Inhalt stellt die Plattform: Punktestand beider Teams, Runde und Multiplikator, wer am Zug ist, Restzeit und unten den Bereich für die Eingabe. Den Buzzer zeigt sie, wenn `allows` dem Spieler `BUZZ` erlaubt. Die Restzeit zählt sie aus dem Zeitlimit und der Serverzeit herunter, die mit jeder Sicht kommen, sodass eine falsch gehende Geräteuhr nichts ausmacht.
+Den Rahmen um den Inhalt stellt die Plattform: Punktestand beider Teams, Runde und Multiplikator, wer am Zug ist, Restzeit mit Zeitbalken und unten den Bereich für die Eingabe. Den Buzzer zeigt sie, wenn `allows` dem Spieler `BUZZ` erlaubt. Restzeit und Zeitbalken rechnet sie aus Beginn und Ende des Zeitlimits und der Serverzeit, die mit jeder Sicht kommen, sodass eine falsch gehende Geräteuhr nichts ausmacht.
 
-Bewegung gibt es nur in den Show-Momenten, und nur, wenn das Gerät Animationen nicht abgeschaltet hat. Die Testrunde lässt dafür „Anna war zuerst“ aufspringen; den Wechsel des Punktestands und den Druck auf den Buzzer inszeniert die Plattform.
+Bewegung gibt es nur in den Show-Momenten, und nur, wenn das Gerät Animationen nicht abgeschaltet hat. Ausgelöst werden sie allein von Effekten, nie vom Erscheinen einer Sicht; die Oberfläche merkt sich die Effekte, die seit der letzten Sicht eingetroffen sind, und vergisst sie mit der nächsten Sicht. Ein Baustein findet den jüngsten passenden Effekt über `useLatestShowMoment`. Die Testrunde lässt „Anna war zuerst“ aufspringen, sobald ihr Effekt `buzzed` eintrifft; den Wechsel des Punktestands lässt die Plattform beim Effekt `scoreChanged` aufspringen.

@@ -23,6 +23,7 @@ import de.friendsduel.protocol.StartMatch;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Room;
+import de.friendsduel.room.RoomChange;
 import de.friendsduel.room.RoomRegistry;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundTypes;
@@ -33,7 +34,7 @@ import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.BiFunction;
-import java.util.function.UnaryOperator;
+import java.util.function.Function;
 import org.springframework.stereotype.Component;
 import org.springframework.web.socket.CloseStatus;
 import org.springframework.web.socket.TextMessage;
@@ -162,12 +163,21 @@ class RoomSocketHandler extends TextWebSocketHandler {
                       clock.instant(),
                       ThreadLocalRandom.current().nextLong(),
                       roundTypes));
-      case Buzz buzz ->
-          changeRoomOf(
-              session,
-              (room, requester) ->
-                  room.withRoundActionBy(requester, RoundAction.BUZZ, clock.instant(), roundTypes));
+      case Buzz buzz -> takeRoundAction(session, RoundAction.BUZZ);
     }
+  }
+
+  private void takeRoundAction(WebSocketSession session, RoundAction action) {
+    Seat seat = participants.seatOf(session);
+    inTurnOf(
+        seat.roomCode(),
+        () ->
+            showAndTell(
+                changeKeepingTime(
+                    seat.roomCode(),
+                    room ->
+                        room.withRoundActionBy(
+                            seat.nickname(), action, clock.instant(), roundTypes))));
   }
 
   private void changeRoomOf(
@@ -178,14 +188,25 @@ class RoomSocketHandler extends TextWebSocketHandler {
         () ->
             participants.showToEveryoneIn(
                 changeKeepingTime(
-                    seat.roomCode(), room -> changeByRequester.apply(room, seat.nickname()))));
+                        seat.roomCode(),
+                        room ->
+                            RoomChange.withoutEffects(
+                                changeByRequester.apply(room, seat.nickname())))
+                    .room()));
   }
 
-  private Room changeKeepingTime(String roomCode, UnaryOperator<Room> change) {
+  // Runs within the turn of the room, so no other change can come between finding and storing.
+  private RoomChange changeKeepingTime(String roomCode, Function<Room, RoomChange> change) {
     Room before = rooms.find(roomCode);
-    Room after = rooms.change(roomCode, change);
-    scheduleRoundTimeUpIfNew(before, after);
-    return after;
+    RoomChange changed = change.apply(before);
+    rooms.change(roomCode, room -> changed.room());
+    scheduleRoundTimeUpIfNew(before, changed.room());
+    return changed;
+  }
+
+  private void showAndTell(RoomChange change) {
+    participants.showToEveryoneIn(change.room());
+    participants.tellEveryoneIn(change.room(), change.effects());
   }
 
   private void scheduleRoundTimeUpIfNew(Room before, Room after) {
@@ -199,10 +220,10 @@ class RoomSocketHandler extends TextWebSocketHandler {
 
   private void endRoundIfTimeUp(String roomCode) {
     Room before = rooms.find(roomCode);
-    Room after =
+    RoomChange change =
         changeKeepingTime(roomCode, room -> room.withRoundTimeUpIfDue(clock.instant(), roundTypes));
-    if (!after.equals(before)) {
-      participants.showToEveryoneIn(after);
+    if (!change.room().equals(before)) {
+      showAndTell(change);
     }
   }
 

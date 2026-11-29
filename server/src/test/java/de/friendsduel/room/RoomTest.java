@@ -544,6 +544,31 @@ class RoomTest {
   }
 
   @Test
+  void aNewcomerUnderTheNameOfAPlayerRemovedDuringTheRoundCannotActInThatRoundButInTheNext() {
+    Room round =
+        Room.openedBy("ABCDE", ANNA, Team.RED)
+            .joinedBy(BEN, Team.BLUE)
+            .joinedBy(CLEO, Team.BLUE)
+            .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
+            .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
+            .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start);
+
+    Room newBenJoined =
+        round
+            .withPlayerRemovedBy(ANNA, BEN, Instant.EPOCH, BuzzForPointsRound::start)
+            .room()
+            .joinedBy(BEN, Team.RED);
+    Room nextRound =
+        newBenJoined
+            .withRoundActionBy(CLEO, RoundAction.BUZZ)
+            .room()
+            .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start);
+
+    assertThat(newBenJoined.allows(BEN, RoundAction.BUZZ)).isFalse();
+    assertThat(nextRound.allows(BEN, RoundAction.BUZZ)).isTrue();
+  }
+
+  @Test
   void theRoundBreakDoesNotEndByItselfOnceNobodyIsConnected() {
     Room nobodyConnected =
         inRoundBreakOfAnnaInRedAndBenAndCleoInBlue()
@@ -940,6 +965,19 @@ class RoomTest {
 
     assertThat(afterwards.phase()).isEqualTo(RoomPhase.ROUND_BREAK);
     assertThat(afterwards.match().scores()).isEqualTo(Map.of(Team.RED, 0, Team.BLUE, 0));
+  }
+
+  @Test
+  void aRoundSkippedAfterThePlayerAtTurnWasRemovedDuringThePauseLeavesNoTurnToEndOnResuming() {
+    Room pausedWithoutBen =
+        turnRoundOfAnnaInRedAndBenAndCleoInBlue()
+            .pausedBy(ANNA, Instant.EPOCH)
+            .withPlayerRemovedBy(ANNA, BEN, Instant.EPOCH, TurnForPointsRound::start)
+            .room();
+
+    Room skipped = pausedWithoutBen.withRoundSkippedBy(ANNA);
+
+    assertThat(skipped.match().pauses().turnEndsOnResume()).isFalse();
   }
 
   @Test

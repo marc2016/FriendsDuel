@@ -239,7 +239,7 @@ public record Room(
     if (isPaused()) {
       throw new RejectionException("Das Spiel ist schon angehalten.");
     }
-    return withMatch(match.pausedAt(now));
+    return withMatch(match.pausedAt(now, PauseCause.ROOM_ADMIN));
   }
 
   public RoomChange resumedBy(Nickname requester, Instant now, RoundStarter roundStarter) {
@@ -352,12 +352,23 @@ public record Room(
   }
 
   private boolean everyOtherParticipantMayActToo(Nickname player) {
-    List<Nickname> others =
-        match.turnOrder().lineUp().values().stream()
-            .flatMap(List::stream)
-            .filter(participant -> !participant.equals(player) && isInTheRoom(participant))
-            .toList();
-    return !others.isEmpty() && others.stream().allMatch(this::mayActInTheRound);
+    return allMayActInTheRound(
+        participantsInTheRoom().filter(participant -> !participant.equals(player)).toList());
+  }
+
+  // Players who joined during the round take no part in it and do not count.
+  public boolean everyParticipantMayAct() {
+    return phase() == RoomPhase.ROUND && allMayActInTheRound(participantsInTheRoom().toList());
+  }
+
+  private Stream<Nickname> participantsInTheRoom() {
+    return match.turnOrder().lineUp().values().stream()
+        .flatMap(List::stream)
+        .filter(this::isInTheRoom);
+  }
+
+  private boolean allMayActInTheRound(List<Nickname> participants) {
+    return !participants.isEmpty() && participants.stream().allMatch(this::mayActInTheRound);
   }
 
   private boolean mayActInTheRound(Nickname player) {
@@ -408,7 +419,7 @@ public record Room(
 
   private Room withPauseIfATeamIsMissing(Instant now) {
     return eveningIsRunning() && match.pauses().isDueFor(missingTeams())
-        ? withMatch(match.pausedAt(now))
+        ? withMatch(match.pausedAt(now, PauseCause.MISSING_TEAM))
         : this;
   }
 
@@ -477,7 +488,9 @@ public record Room(
   }
 
   private Room withPauseOfARunningEveningAt(Instant moment) {
-    return eveningIsRunning() && !isPaused() ? withMatch(match.pausedAt(moment)) : this;
+    return eveningIsRunning() && !isPaused()
+        ? withMatch(match.pausedAt(moment, PauseCause.RESTART))
+        : this;
   }
 
   private Room withAdminHandoverPostponedBy(Duration duration) {

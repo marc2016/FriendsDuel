@@ -55,6 +55,7 @@ import org.springframework.web.socket.CloseStatus;
 import org.springframework.web.socket.TextMessage;
 import org.springframework.web.socket.WebSocketSession;
 import org.springframework.web.socket.handler.TextWebSocketHandler;
+import tools.jackson.core.JacksonException;
 import tools.jackson.databind.json.JsonMapper;
 
 @Component
@@ -107,20 +108,33 @@ class RoomSocketHandler extends TextWebSocketHandler {
   @Override
   protected void handleTextMessage(WebSocketSession session, TextMessage message) {
     try {
-      handle(session, json.readValue(message.getPayload(), ClientMessage.class));
+      handle(session, readable(message));
     } catch (RejectionException rejection) {
       participants.reply(session, new Rejected(rejection.getMessage()));
     }
   }
 
+  private ClientMessage readable(TextMessage message) {
+    try {
+      return json.readValue(message.getPayload(), ClientMessage.class);
+    } catch (JacksonException unreadable) {
+      throw new RejectionException("Diese Nachricht verstehe ich nicht.");
+    }
+  }
+
   @Override
   public void afterConnectionClosed(WebSocketSession session, CloseStatus status) {
-    participants
-        .seatIfAny(session)
-        .ifPresent(seat -> inTurnOf(seat.roomCode(), () -> leaveSeatBehind(session, seat)));
-    participants.stopWatching(session);
-    siteAdmins.dismiss(session);
-    participants.discardWriterOf(session);
+    try {
+      participants
+          .seatIfAny(session)
+          .ifPresent(seat ->
+              inTurnOfRoomIfStillThere(seat.roomCode(), () -> leaveSeatBehind(session, seat)));
+    } finally {
+      participants.vacateSeatStillHeldBy(session);
+      participants.stopWatching(session);
+      siteAdmins.dismiss(session);
+      participants.discardWriterOf(session);
+    }
   }
 
   private void handle(WebSocketSession session, ClientMessage message) {
@@ -151,6 +165,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
         participants
             .seatHeldWith(sessionKey)
             .map(Seat::roomCode)
+            .filter(rooms::contains)
             .ifPresentOrElse(
                 roomCode -> inTurnOf(roomCode, () -> resumeSeat(session, sessionKey)),
                 () -> tellWhyThereIsNoSeat(session, sessionKey));
@@ -315,7 +330,15 @@ class RoomSocketHandler extends TextWebSocketHandler {
     }
   }
 
+  boolean takesTurnsFor(String roomCode) {
+    return turns.containsKey(roomCode);
+  }
+
+  // A room that is gone already gets no turn, so that no turn outlives its room.
   private void inTurnOfRoomIfStillThere(String roomCode, Runnable event) {
+    if (!rooms.contains(roomCode)) {
+      return;
+    }
     inTurnOf(
         roomCode,
         () -> {

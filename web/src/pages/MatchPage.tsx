@@ -2,6 +2,7 @@ import { AdminBar, type InterventionControls } from '@/components/AdminBar'
 import { Buzzer } from '@/components/Buzzer'
 import { HowOftenItCounts } from '@/components/HowOftenItCounts'
 import { PauseNotice } from '@/components/PauseNotice'
+import { Problem } from '@/components/Problem'
 import { RemainingTime } from '@/components/RemainingTime'
 import { RoundPhoneView } from '@/components/RoundPhoneView'
 import { Scoreboard } from '@/components/Scoreboard'
@@ -31,6 +32,7 @@ export function MatchPage({
   const { round } = match
   const roundStarted = useRoundStarted()
   const ownTeam = room.teams.find((team) => team.players.some((player) => player.self))!.id
+  const viewerIsAdmin = viewerIn(room).admin
 
   return (
     <>
@@ -54,7 +56,7 @@ export function MatchPage({
           <RoundPhoneView round={round} />
         </section>
         <div className="flex flex-col gap-2 rounded-lg border bg-card px-4 py-2">
-          <p className="wrap-anywhere">{whoIsAtTurn(room)}</p>
+          {!match.pause && <p className="wrap-anywhere">{whoIsAtTurn(room)}</p>}
           {round.timeLimitStart !== null && round.deadline !== null && (
             <RemainingTime
               timeLimitStart={round.timeLimitStart}
@@ -64,11 +66,12 @@ export function MatchPage({
             />
           )}
         </div>
+        {problem && !viewerIsAdmin && <Problem>{problem}</Problem>}
         <section aria-label="Eingabe" className="mt-auto flex justify-center pb-2">
           {round.allowedActions.includes('BUZZ') && <Buzzer team={ownTeam} onBuzz={onBuzz} />}
         </section>
       </main>
-      {viewerIn(room).admin && (
+      {viewerIsAdmin && (
         <div className="mx-auto w-full max-w-md px-4 pb-6">
           <AdminBar room={room} controls={interventions} problem={problem} />
         </div>

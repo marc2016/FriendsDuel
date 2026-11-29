@@ -35,7 +35,7 @@ public record TurnOrder(
   TurnOrder without(Nickname player) {
     return new TurnOrder(
         Team.perTeam(team -> withoutPlayer(order.get(team), player)),
-        lineUp,
+        Team.perTeam(team -> withoutPlayer(lineUp.get(team), player)),
         Team.perTeam(team -> nextTurnPositionWithout(player, team)));
   }
 

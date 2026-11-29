@@ -17,6 +17,7 @@ const finalMatch: MatchView = {
     timeLimitStart: null,
     deadline: null,
     atTurn: [],
+    everyoneAtTurn: false,
     allowedActions: [],
     content: { firstBuzzer: 'Anna' },
   },
@@ -112,6 +113,18 @@ describe('ResultPage', () => {
     await user.click(screen.getByRole('button', { name: 'Zurück in die Lobby' }))
 
     expect(onReturnToLobby).toHaveBeenCalledOnce()
+  })
+
+  it('shows why the server rejected an action', () => {
+    render(
+      <ResultPage
+        room={roomWithResult}
+        onReturnToLobby={vi.fn()}
+        problem="Das darf nur der Raum-Admin."
+      />,
+    )
+
+    expect(screen.getByRole('alert')).toHaveTextContent('Das darf nur der Raum-Admin.')
   })
 
   it('offers a player without the role room admin no way back into the lobby', () => {

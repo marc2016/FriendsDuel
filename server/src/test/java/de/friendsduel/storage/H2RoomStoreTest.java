@@ -25,6 +25,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.jdbc.datasource.DriverManagerDataSource;
 import tools.jackson.databind.json.JsonMapper;
+import tools.jackson.databind.node.ObjectNode;
 
 class H2RoomStoreTest {
 
@@ -71,6 +72,32 @@ class H2RoomStoreTest {
     var storeWithoutTheRoundType = new H2RoomStore(jdbc, JSON, new RoundTypes(List.of(), JSON));
 
     assertThat(storeWithoutTheRoundType.all()).containsExactly(new SavedRoom(lobby, savedAt));
+  }
+
+  @Test
+  void aRoomSavedPausedBeforePausesKeptTheirCauseComesBackPaused() {
+    Instant savedAt = Instant.parse("2026-11-28T20:00:08Z");
+    store.save(roomInARunningRound(savedAt), savedAt);
+    ObjectNode saved = (ObjectNode) JSON.readTree(savedJsonOf("ABCDE"));
+    ((ObjectNode) saved.at("/room/match/pauses"))
+        .retain("pausedSince", "timeShift", "resumedWithout", "turnEndsOnResume");
+    jdbc.sql("UPDATE rooms SET saved = ? WHERE code = ?")
+        .params(JSON.writeValueAsString(saved), "ABCDE")
+        .update();
+
+    assertThat(store.all())
+        .singleElement()
+        .satisfies(restored -> {
+          assertThat(restored.room().code()).isEqualTo("ABCDE");
+          assertThat(restored.room().isPaused()).isTrue();
+        });
+  }
+
+  private String savedJsonOf(String code) {
+    return jdbc.sql("SELECT saved FROM rooms WHERE code = ?")
+        .param(code)
+        .query(String.class)
+        .single();
   }
 
   private static Room roomInARunningRound(Instant savedAt) {

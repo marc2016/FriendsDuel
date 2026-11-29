@@ -1,17 +1,16 @@
 import { useState } from 'react'
+import { PlayerActions, type PlayerControls } from '@/components/PlayerActions'
 import { Problem } from '@/components/Problem'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import type { RoomView, Team, TeamScoreView } from '@/generated/messages'
 
-export type InterventionControls = {
+export type InterventionControls = PlayerControls & {
   onPause: () => void
   onResume: () => void
   onSkipRound: () => void
   onSetScore: (team: Team, points: number) => void
-  onRemovePlayer: (nickname: string) => void
-  onMovePlayer: (nickname: string, team: Team) => void
 }
 
 type AdminBarProps = {
@@ -56,24 +55,12 @@ export function AdminBar({ room, controls, problem }: AdminBarProps) {
             .map((player) => (
               <li key={player.nickname} className="flex flex-wrap items-center gap-2">
                 <span className="min-w-0 flex-1 font-medium wrap-anywhere">{player.nickname}</span>
-                {room.phase === 'ROUND_BREAK' && (
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    aria-label={`${player.nickname} nach ${otherTeam.name} verschieben`}
-                    onClick={() => controls.onMovePlayer(player.nickname, otherTeam.id)}
-                  >
-                    Nach {otherTeam.name}
-                  </Button>
-                )}
-                <Button
-                  variant="outline"
-                  size="sm"
-                  aria-label={`${player.nickname} entfernen`}
-                  onClick={() => controls.onRemovePlayer(player.nickname)}
-                >
-                  Entfernen
-                </Button>
+                <PlayerActions
+                  player={player}
+                  otherTeam={otherTeam}
+                  controls={controls}
+                  movable={room.phase === 'ROUND_BREAK'}
+                />
               </li>
             ))
         })}
@@ -111,6 +98,9 @@ function ScoreSetter({ score, onSetScore }: ScoreSetterProps) {
           id={inputId}
           type="number"
           inputMode="numeric"
+          required
+          min={0}
+          max={99_999}
           value={points}
           onChange={(event) => setPoints(event.target.value)}
         />

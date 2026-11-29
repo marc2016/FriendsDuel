@@ -75,8 +75,8 @@ public record Match(
     return withTurnOrder(turnOrder, TurnOrder.appended(ready, player));
   }
 
-  Match pausedAt(Instant now) {
-    return withPauses(pauses.pausedAt(now));
+  Match pausedAt(Instant now, PauseCause cause) {
+    return withPauses(pauses.pausedAt(now, cause));
   }
 
   Match resumedAt(Instant now, List<Team> missingTeams) {
@@ -104,7 +104,15 @@ public record Match(
   }
 
   Match withRoundSkipped() {
-    return new Match(scores, roundIndex, round, seed, turnOrder, ready, pauses, true);
+    return new Match(
+        scores,
+        roundIndex,
+        round,
+        seed,
+        turnOrder,
+        ready,
+        pauses.withoutTurnEndingOnResume(),
+        true);
   }
 
   boolean takesPartInTheRound(Nickname player) {

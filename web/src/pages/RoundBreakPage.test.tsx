@@ -41,6 +41,7 @@ const roomInRoundBreak: RoomView = {
       timeLimitStart: null,
       deadline: null,
       atTurn: [],
+      everyoneAtTurn: false,
       allowedActions: [],
       content: { firstBuzzer: 'Ben' },
     },
@@ -140,6 +141,12 @@ describe('RoundBreakPage', () => {
     renderRoundBreak({ room: seenBy(roomInRoundBreak, 'Anna') })
 
     expect(screen.getByRole('region', { name: 'Bedienleiste Raum-Admin' })).toBeInTheDocument()
+  })
+
+  it('shows a player without the role room admin why the server rejected an action', () => {
+    renderRoundBreak({ problem: 'Das Spiel ist angehalten.' })
+
+    expect(screen.getByRole('alert')).toHaveTextContent('Das Spiel ist angehalten.')
   })
 
   it('shows a player without the role room admin no control bar', () => {

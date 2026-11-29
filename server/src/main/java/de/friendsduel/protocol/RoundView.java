@@ -12,5 +12,6 @@ public record RoundView(
     @Nullable Long timeLimitStart,
     @Nullable Long deadline,
     List<String> atTurn,
+    boolean everyoneAtTurn,
     List<RoundAction> allowedActions,
     Object content) {}

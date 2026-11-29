@@ -1,6 +1,7 @@
 import { AdminBar, type InterventionControls } from '@/components/AdminBar'
 import { HowOftenItCounts } from '@/components/HowOftenItCounts'
 import { PauseNotice } from '@/components/PauseNotice'
+import { Problem } from '@/components/Problem'
 import { RoundSkippedNotice } from '@/components/RoundSkippedNotice'
 import { Scoreboard } from '@/components/Scoreboard'
 import { StageLights } from '@/components/StageLights'
@@ -54,6 +55,7 @@ export function RoundBreakPage({
           <p className="wrap-anywhere">Bereit: {match.ready.join(', ')}</p>
         )}
         {match.pause && <PauseNotice pause={match.pause} teams={room.teams} />}
+        {problem && !self.admin && <Problem>{problem}</Problem>}
         <section aria-label="Eingabe" className="mt-auto flex flex-col gap-2 pb-2">
           {!match.pause && !match.ready.includes(self.nickname) && (
             <Button onClick={onDeclareReady}>Bereit</Button>

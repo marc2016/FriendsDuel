@@ -1,4 +1,4 @@
-import { act, render, screen, within } from '@testing-library/react'
+import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { RoomSummaryView, RoomView } from '@/generated/messages'
 import { App } from './App'
@@ -89,6 +89,7 @@ const ROUND_OF_ANNA_AND_BEN: RoomView = {
       timeLimitStart: SERVER_TIME - 5_000,
       deadline: SERVER_TIME + 15_000,
       atTurn: ['Anna', 'Ben'],
+      everyoneAtTurn: true,
       allowedActions: ['BUZZ'],
       content: { firstBuzzer: null },
     },
@@ -699,6 +700,51 @@ describe('App', () => {
     )
 
     expect(screen.getByRole('alert')).toHaveTextContent('Das darf nur der Raum-Admin.')
+  })
+
+  it('keeps showing why the server rejected a lobby action when another change of the room arrives', () => {
+    render(<App />)
+    act(() => FakeWebSocket.latest.receive(LOBBY_OF_ANNA_AND_BEN))
+    act(() =>
+      FakeWebSocket.latest.receive({ type: 'rejected', message: 'Das darf nur der Raum-Admin.' }),
+    )
+
+    act(() => FakeWebSocket.latest.receive(LOBBY_OF_ANNA_AND_BEN))
+
+    expect(screen.getByRole('alert')).toHaveTextContent('Das darf nur der Raum-Admin.')
+  })
+
+  it('no longer shows a rejection once the player takes the next action', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    act(() => FakeWebSocket.latest.receive(LOBBY_OF_ANNA_AND_BEN))
+    act(() =>
+      FakeWebSocket.latest.receive({ type: 'rejected', message: 'Das darf nur der Raum-Admin.' }),
+    )
+
+    await user.click(screen.getByRole('button', { name: 'Zu Rot wechseln' }))
+
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+  })
+
+  it('no longer says that the server cannot be reached once the connection is back', () => {
+    vi.useFakeTimers()
+    try {
+      render(<App />)
+      const lostConnection = FakeWebSocket.latest
+      act(() => lostConnection.receive(LOBBY_OF_ANNA_AND_BEN))
+      act(() => lostConnection.fail())
+      fireEvent.click(screen.getByRole('button', { name: 'Zu Rot wechseln' }))
+      expect(screen.getByRole('alert')).toHaveTextContent('Keine Verbindung zum Server.')
+
+      act(() => vi.advanceTimersByTime(RECONNECT_DELAY_MILLIS))
+      act(() => FakeWebSocket.latest.open())
+      act(() => FakeWebSocket.latest.receive(LOBBY_OF_ANNA_AND_BEN))
+
+      expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+    } finally {
+      vi.useRealTimers()
+    }
   })
 
   it('returns a removed player to the start page, tells them so and forgets the seat', () => {

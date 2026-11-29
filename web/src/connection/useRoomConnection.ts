@@ -17,6 +17,13 @@ import {
 } from '@/lib/invitation'
 import type { ClientMessageUnion, RoomView, ServerMessageUnion } from '@/generated/messages'
 
+// A change of the room may come from anyone, so it leaves a rejection of the viewer's action shown.
+const changesOfTheRoom = new Set<ServerMessageUnion['type']>([
+  'roomView',
+  'scoreChanged',
+  'roundEffect',
+])
+
 export function useRoomConnection() {
   const socket = useRef<WebSocket | null>(null)
   const [watchedCode, setWatchedCode] = useState(watchedRoomCode)
@@ -50,6 +57,7 @@ export function useRoomConnection() {
         if (givenUp) {
           return
         }
+        setProblem((shown) => (shown === NO_CONNECTION ? undefined : shown))
         const codeToWatch = watchedRoomCode()
         if (codeToWatch) {
           watchUnanswered.current = true
@@ -76,7 +84,9 @@ export function useRoomConnection() {
       }
       connection.addEventListener('message', (event: MessageEvent<string>) => {
         const message = JSON.parse(event.data) as ServerMessageUnion
-        setProblem(message.type === 'rejected' ? message.message : undefined)
+        if (!changesOfTheRoom.has(message.type)) {
+          setProblem(message.type === 'rejected' ? message.message : undefined)
+        }
         if (message.type === 'rejected' && watchUnanswered.current) {
           stopSpectating()
           forgetShownRoom()
@@ -126,6 +136,7 @@ export function useRoomConnection() {
   }, [])
 
   const send = useCallback((message: ClientMessageUnion) => {
+    setProblem(undefined)
     sendOver(socket.current, message, () => setProblem(NO_CONNECTION))
   }, [])
 

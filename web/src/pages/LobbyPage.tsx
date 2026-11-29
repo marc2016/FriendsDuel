@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { Badge } from '@/components/Badge'
 import { Logo } from '@/components/Logo'
+import { PlayerActions, type PlayerControls } from '@/components/PlayerActions'
 import { Playlist, type PlaylistControls } from '@/components/Playlist'
 import { Problem } from '@/components/Problem'
 import { StageLights } from '@/components/StageLights'
@@ -12,12 +13,7 @@ import { TEAM_COLOURS } from '@/lib/teamColours'
 import { cn } from '@/lib/utils'
 import { viewerIn } from '@/lib/viewer'
 
-type AdminControls = {
-  onRemovePlayer: (nickname: string) => void
-  onMovePlayer: (nickname: string, team: Team) => void
-}
-
-type LobbyPageProps = AdminControls &
+type LobbyPageProps = PlayerControls &
   PlaylistControls & {
     room: RoomView
     onChangeTeam: (team: Team) => void
@@ -74,7 +70,7 @@ type TeamPanelProps = {
   team: TeamView
   otherTeam: TeamView
   onChangeHere: () => void
-  adminControls?: AdminControls
+  adminControls?: PlayerControls
 }
 
 function TeamPanel({ team, otherTeam, onChangeHere, adminControls }: TeamPanelProps) {
@@ -99,7 +95,12 @@ function TeamPanel({ team, otherTeam, onChangeHere, adminControls }: TeamPanelPr
         {team.players.map((player) => (
           <Seat key={player.nickname} player={player}>
             {adminControls && !player.self && (
-              <SeatActions player={player} otherTeam={otherTeam} controls={adminControls} />
+              <PlayerActions
+                player={player}
+                otherTeam={otherTeam}
+                controls={adminControls}
+                movable
+              />
             )}
           </Seat>
         ))}
@@ -129,34 +130,5 @@ function Seat({ player, children }: { player: PlayerView; children?: ReactNode }
       {!player.connected && <Badge>Abwesend</Badge>}
       {children}
     </li>
-  )
-}
-
-type SeatActionsProps = {
-  player: PlayerView
-  otherTeam: TeamView
-  controls: AdminControls
-}
-
-function SeatActions({ player, otherTeam, controls }: SeatActionsProps) {
-  return (
-    <>
-      <Button
-        variant="outline"
-        size="sm"
-        aria-label={`${player.nickname} nach ${otherTeam.name} verschieben`}
-        onClick={() => controls.onMovePlayer(player.nickname, otherTeam.id)}
-      >
-        Nach {otherTeam.name}
-      </Button>
-      <Button
-        variant="outline"
-        size="sm"
-        aria-label={`${player.nickname} entfernen`}
-        onClick={() => controls.onRemovePlayer(player.nickname)}
-      >
-        Entfernen
-      </Button>
-    </>
   )
 }

@@ -106,7 +106,11 @@ function PlayerAndSpectatorArea() {
                 />
               )}
               {room.phase === 'RESULT' && (
-                <ResultPage room={room} onReturnToLobby={() => send({ type: 'returnToLobby' })} />
+                <ResultPage
+                  room={room}
+                  onReturnToLobby={() => send({ type: 'returnToLobby' })}
+                  problem={problem}
+                />
               )}
             </>
           )}

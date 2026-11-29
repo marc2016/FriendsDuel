@@ -115,7 +115,9 @@ final class RoomProjection {
         room.upcomingEntry().map(entry -> upcomingRoundView(room, entry)).orElse(null),
         match.ready().stream().map(Nickname::value).toList(),
         room.isPaused()
-            ? new PauseView(match.pauses().pausedSince().toEpochMilli(), room.missingTeams())
+            ? new PauseView(
+                match.pauses().pausedSince().toEpochMilli(),
+                match.pauses().isForMissingTeam() ? room.missingTeams() : List.of())
             : null,
         match.roundSkipped());
   }
@@ -146,6 +148,7 @@ final class RoomProjection {
             .filter(player -> !actionsAllowed(room, player).isEmpty())
             .map(Nickname::value)
             .toList(),
+        !room.isPaused() && room.everyParticipantMayAct(),
         viewer.map(player -> actionsAllowed(room, player)).orElse(List.of()),
         round.viewFor(roundViewer(room, viewer)));
   }

@@ -116,7 +116,7 @@ function SpectatorRound({ room, serverClockOffset }: SpectatorPageProps) {
         <RoundSpectatorView round={round} />
       </section>
       <div className="grid items-center gap-2 rounded-lg border bg-card px-4 py-2 lg:grid-cols-2 lg:gap-10 lg:px-8 lg:py-6 lg:text-4xl">
-        <p className="wrap-anywhere lg:truncate">{whoIsAtTurn(room)}</p>
+        {!match.pause && <p className="wrap-anywhere lg:truncate">{whoIsAtTurn(room)}</p>}
         {round.timeLimitStart !== null && round.deadline !== null && (
           <RemainingTime
             timeLimitStart={round.timeLimitStart}

@@ -11,12 +11,14 @@ import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.inOrder;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.timeout;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import de.friendsduel.room.InMemoryRoomStore;
+import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RoomRegistry;
 import de.friendsduel.round.RoundTypes;
 import de.friendsduel.siteadmin.SiteAdminSignIn;
@@ -24,6 +26,7 @@ import java.io.IOException;
 import java.net.InetSocketAddress;
 import java.time.Clock;
 import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
@@ -48,6 +51,8 @@ class RoomSocketHandlerTest {
       {"type":"openRoom","nickname":"Anna","team":"RED"}
       """;
 
+  private static final String KEY_OF_A_MISSING_ROOM = "key-of-a-missing-room";
+
   private static final String SITE_ADMIN_SECRET = "geheim";
   private static final String SIGN_IN_AS_SITE_ADMIN =
       """
@@ -67,13 +72,14 @@ class RoomSocketHandlerTest {
   private final RoomRegistry rooms = new RoomRegistry(new InMemoryRoomStore(), Clock.systemUTC());
   private final Participants participants =
       new Participants(JSON, NO_ROUND_TYPES, Clock.systemUTC(), new InMemorySeatKeyStore());
+  private final List<Runnable> scheduled = new CopyOnWriteArrayList<>();
   private final RoomSocketHandler handler =
       new RoomSocketHandler(
           JSON,
           rooms,
           participants,
           Clock.systemUTC(),
-          (moment, action) -> {},
+          (moment, action) -> scheduled.add(action),
           NO_ROUND_TYPES,
           new SiteAdminSignIn(SITE_ADMIN_SECRET, Clock.systemUTC()),
           new SiteAdmins(rooms, participants),
@@ -307,6 +313,71 @@ class RoomSocketHandlerTest {
   }
 
   @Test
+  void aBrowserReturningWithTheKeyOfASavedRoomThatWasNotRestoredSitsInNoRoomAndMayOpenOne()
+      throws Exception {
+    RoomSocketHandler handlerWithKeyOfMissingRoom = handlerWithSeatKeyOfAMissingRoom();
+    WebSocketSession browser = mock(WebSocketSession.class);
+
+    handlerWithKeyOfMissingRoom.handleMessage(
+        browser, new TextMessage(returnToSeat(KEY_OF_A_MISSING_ROOM)));
+    JsonNode answer = lastMessageTo(browser);
+    handlerWithKeyOfMissingRoom.handleMessage(browser, new TextMessage(OPEN_ROOM_AS_ANNA));
+
+    assertThat(answer.get("type").asString()).isEqualTo("roomLeft");
+    assertThat(lastMessageTo(browser).findValuesAsString("nickname")).containsExactly("Anna");
+  }
+
+  @Test
+  void aMessageThatCannotBeReadIsRejectedWithoutClosingTheConnection() throws Exception {
+    WebSocketSession browser = mock(WebSocketSession.class);
+
+    receive(browser, "{\"type\":");
+
+    assertThat(lastMessageTo(browser).get("type").asString()).isEqualTo("rejected");
+    assertThat(lastMessageTo(browser).get("message").asString())
+        .isEqualTo("Diese Nachricht verstehe ich nicht.");
+    verify(browser, never()).close(any());
+  }
+
+  @Test
+  void aScoreBeyondTheRangeOfNumbersIsRejectedWithoutClosingTheConnection() throws Exception {
+    WebSocketSession anna = mock(WebSocketSession.class);
+    receive(anna, OPEN_ROOM_AS_ANNA);
+
+    receive(anna, "{\"type\":\"setScore\",\"team\":\"RED\",\"points\":99999999999}");
+
+    assertThat(lastMessageTo(anna).get("message").asString())
+        .isEqualTo("Diese Nachricht verstehe ich nicht.");
+    verify(anna, never()).close(any());
+  }
+
+  @Test
+  void aTimerThatFiresForARoomThatIsGoneLeavesNothingBehindForThatRoom() throws Exception {
+    WebSocketSession anna = mock(WebSocketSession.class);
+    WebSocketSession siteAdmin = connectionFrom("203.0.113.1");
+    receive(anna, OPEN_ROOM_AS_ANNA);
+    String code = lastMessageTo(anna).get("code").asString();
+    receive(anna, LEAVE_ROOM);
+    receive(siteAdmin, SIGN_IN_AS_SITE_ADMIN);
+    receive(siteAdmin, "{\"type\":\"closeRoom\",\"code\":\"%s\"}".formatted(code));
+
+    scheduled.forEach(Runnable::run);
+
+    assertThat(scheduled).isNotEmpty();
+    assertThat(handler.takesTurnsFor(code)).isFalse();
+  }
+
+  @Test
+  void aConnectionWhoseSeatIsInARoomThatIsGoneIsStillCleanedUpWhenItCloses() {
+    WebSocketSession browser = mock(WebSocketSession.class);
+    participants.moveSeatTo(browser, new Seat("ZZZZZ", new Nickname("Anna")));
+
+    handler.afterConnectionClosed(browser, CloseStatus.GOING_AWAY);
+
+    assertThat(participants.seatIfAny(browser)).isEmpty();
+  }
+
+  @Test
   void aConnectionThatLostItsSeatToANewerOneWhileLeavingDoesNotTakeThePlayerOutOfTheRoom()
       throws Exception {
     WebSocketSession anna = mock(WebSocketSession.class);
@@ -431,6 +502,24 @@ class RoomSocketHandlerTest {
     when(connection.getHandshakeHeaders()).thenReturn(new HttpHeaders());
     when(connection.getRemoteAddress()).thenReturn(new InetSocketAddress(address, 50_000));
     return connection;
+  }
+
+  // A saved room is left out at a restart while its round type is not offered; its keys stay.
+  private RoomSocketHandler handlerWithSeatKeyOfAMissingRoom() {
+    var seatKeyStore = new InMemorySeatKeyStore();
+    seatKeyStore.save(new SeatKey(KEY_OF_A_MISSING_ROOM, "ZZZZZ", new Nickname("Anna"), false));
+    var participantsWithKey =
+        new Participants(JSON, NO_ROUND_TYPES, Clock.systemUTC(), seatKeyStore);
+    return new RoomSocketHandler(
+        JSON,
+        rooms,
+        participantsWithKey,
+        Clock.systemUTC(),
+        (moment, action) -> {},
+        NO_ROUND_TYPES,
+        new SiteAdminSignIn(SITE_ADMIN_SECRET, Clock.systemUTC()),
+        new SiteAdmins(rooms, participantsWithKey),
+        new DeviceOrigins("localhost"));
   }
 
   private void receiveUnchecked(WebSocketSession from, String json) {

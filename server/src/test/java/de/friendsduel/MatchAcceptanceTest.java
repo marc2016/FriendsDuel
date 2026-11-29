@@ -242,6 +242,23 @@ class MatchAcceptanceTest {
   }
 
   @Test
+  void everyoneOfTheRoundIsAtTurnEvenWhileAPlayerWhoJoinedDuringTheRoundCannotAct()
+      throws Exception {
+    try (var anna = BrowserConnection.open(port);
+        var ben = BrowserConnection.open(port);
+        var cleo = BrowserConnection.open(port)) {
+      String code = startEveningOfAnnaInRedAndBenInBlueWithATestRoundOf(10, anna, ben);
+
+      JsonNode viewOfCleo = cleo.joinRoom(code, "Cleo", "BLUE");
+
+      JsonNode round = viewOfCleo.get("match").get("round");
+      assertThat(round.get("atTurn").valueStream().map(JsonNode::asString))
+          .containsExactly("Anna", "Ben");
+      assertThat(round.get("everyoneAtTurn").asBoolean()).isTrue();
+    }
+  }
+
+  @Test
   void whenTheLastRoundEndsWithOneTeamAheadEveryoneSeesTheFinalScoreAndThatTeamAsWinner()
       throws Exception {
     try (var anna = BrowserConnection.open(port);
@@ -314,7 +331,7 @@ class MatchAcceptanceTest {
     }
   }
 
-  private static void startEveningOfAnnaInRedAndBenInBlueWithATestRoundOf(
+  private static String startEveningOfAnnaInRedAndBenInBlueWithATestRoundOf(
       int points, BrowserConnection anna, BrowserConnection ben) throws Exception {
     String code = anna.openRoom("Anna");
     ben.joinRoom(code, "Ben", "BLUE");
@@ -325,5 +342,6 @@ class MatchAcceptanceTest {
     anna.startEvening();
     anna.nextMessage();
     ben.nextMessage();
+    return code;
   }
 }

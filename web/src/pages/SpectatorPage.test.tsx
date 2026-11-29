@@ -47,6 +47,7 @@ const roundSeenByAScreen: RoomView = {
       timeLimitStart: 995_000,
       deadline: 1_015_000,
       atTurn: ['Anna', 'Cleo', 'Ben'],
+      everyoneAtTurn: true,
       allowedActions: [],
       content: { firstBuzzer: null },
     },
@@ -156,6 +157,25 @@ describe('SpectatorPage', () => {
       expect(screen.getByRole('status')).toHaveTextContent('Das Spiel ist angehalten.')
       unmount()
     }
+  })
+
+  it('names nobody at turn while the game is paused', () => {
+    const match = roundSeenByAScreen.match!
+    render(
+      <SpectatorPage
+        room={{
+          ...roundSeenByAScreen,
+          match: {
+            ...match,
+            round: { ...match.round, atTurn: [], everyoneAtTurn: false },
+            pause: { since: 1_000_000, missingTeams: [] },
+          },
+        }}
+        serverClockOffset={0}
+      />,
+    )
+
+    expect(screen.queryByText(/Am Zug/)).toBeNull()
   })
 
   it('shows the result of the evening with the winner, the score and the last round', () => {

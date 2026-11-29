@@ -37,6 +37,7 @@ const roomInRound: RoomView = {
       timeLimitStart: 995_000,
       deadline: 1_015_000,
       atTurn: ['Anna', 'Ben'],
+      everyoneAtTurn: true,
       allowedActions: ['BUZZ'],
       content: { firstBuzzer: null },
     },
@@ -98,6 +99,43 @@ describe('AdminBar', () => {
     await user.click(screen.getByRole('button', { name: 'Punktestand Rot setzen' }))
 
     expect(onSetScore).toHaveBeenCalledExactlyOnceWith('RED', 100)
+  })
+
+  it('does not set a score whose field was cleared', async () => {
+    const user = userEvent.setup()
+    const onSetScore = vi.fn()
+    renderAdminBar({ onSetScore })
+
+    await user.clear(screen.getByLabelText('Punktestand Rot'))
+    await user.click(screen.getByRole('button', { name: 'Punktestand Rot setzen' }))
+
+    expect(onSetScore).not.toHaveBeenCalled()
+  })
+
+  it('does not set a score above 99 999', async () => {
+    const user = userEvent.setup()
+    const onSetScore = vi.fn()
+    renderAdminBar({ onSetScore })
+
+    const scoreOfRed = screen.getByLabelText('Punktestand Rot')
+    await user.clear(scoreOfRed)
+    await user.type(scoreOfRed, '99999999999')
+    await user.click(screen.getByRole('button', { name: 'Punktestand Rot setzen' }))
+
+    expect(onSetScore).not.toHaveBeenCalled()
+  })
+
+  it('does not set a score below 0', async () => {
+    const user = userEvent.setup()
+    const onSetScore = vi.fn()
+    renderAdminBar({ onSetScore })
+
+    const scoreOfRed = screen.getByLabelText('Punktestand Rot')
+    await user.clear(scoreOfRed)
+    await user.type(scoreOfRed, '-5')
+    await user.click(screen.getByRole('button', { name: 'Punktestand Rot setzen' }))
+
+    expect(onSetScore).not.toHaveBeenCalled()
   })
 
   it('lets the room admin remove another player but not themselves', async () => {

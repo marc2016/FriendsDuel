@@ -40,6 +40,7 @@ const roomInRound: RoomView = {
       timeLimitStart: 995_000,
       deadline: 1_015_000,
       atTurn: ['Anna', 'Ben'],
+      everyoneAtTurn: true,
       allowedActions: ['BUZZ'],
       content: { firstBuzzer: null },
     },
@@ -82,8 +83,16 @@ describe('MatchPage', () => {
     expect(screen.getByText('Am Zug: alle')).toBeInTheDocument()
   })
 
+  it('says that everyone is at turn while a player who joined during the round cannot act', () => {
+    renderMatch({ room: withRound({ atTurn: ['Anna'], everyoneAtTurn: true }) })
+
+    expect(screen.getByText('Am Zug: alle')).toBeInTheDocument()
+  })
+
   it('names the players at turn when not everyone may act', () => {
-    renderMatch({ room: withRound({ atTurn: ['Anna'], allowedActions: [] }) })
+    renderMatch({
+      room: withRound({ atTurn: ['Anna'], everyoneAtTurn: false, allowedActions: [] }),
+    })
 
     expect(screen.getByText('Am Zug: Anna')).toBeInTheDocument()
   })
@@ -99,7 +108,9 @@ describe('MatchPage', () => {
   })
 
   it('offers no buzzer when the round allows the viewer no action', () => {
-    renderMatch({ room: withRound({ atTurn: ['Anna'], allowedActions: [] }) })
+    renderMatch({
+      room: withRound({ atTurn: ['Anna'], everyoneAtTurn: false, allowedActions: [] }),
+    })
 
     expect(screen.queryByRole('button', { name: 'Buzzer' })).toBeNull()
   })
@@ -122,6 +133,18 @@ describe('MatchPage', () => {
     expect(screen.getByRole('timer', { name: 'Restzeit' })).toHaveTextContent('12 s')
   })
 
+  it('names nobody at turn while the game is paused', () => {
+    const paused = withRound({ atTurn: [], everyoneAtTurn: false })
+    renderMatch({
+      room: {
+        ...paused,
+        match: { ...paused.match!, pause: { since: 1_003_000, missingTeams: [] } },
+      },
+    })
+
+    expect(screen.queryByText(/Am Zug/)).toBeNull()
+  })
+
   it('tells every player that the game is paused', () => {
     renderMatch({ room: withMatch({ pause: { since: 1_003_000, missingTeams: [] } }) })
 
@@ -140,6 +163,12 @@ describe('MatchPage', () => {
     renderMatch({ room: seenBy(roomInRound, 'Anna') })
 
     expect(screen.getByRole('region', { name: 'Bedienleiste Raum-Admin' })).toBeInTheDocument()
+  })
+
+  it('shows a player without the role room admin why the server rejected an action', () => {
+    renderMatch({ problem: 'Das Spiel ist angehalten.' })
+
+    expect(screen.getByRole('alert')).toHaveTextContent('Das Spiel ist angehalten.')
   })
 
   it('shows a player without the role room admin no control bar', () => {

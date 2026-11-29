@@ -6,10 +6,14 @@ import java.time.Instant;
 import java.util.List;
 
 public record Pauses(
-    Instant pausedSince, Duration timeShift, List<Team> resumedWithout, boolean turnEndsOnResume) {
+    Instant pausedSince,
+    Duration timeShift,
+    List<Team> resumedWithout,
+    boolean turnEndsOnResume,
+    PauseCause cause) {
 
   static Pauses none() {
-    return new Pauses(null, Duration.ZERO, List.of(), false);
+    return new Pauses(null, Duration.ZERO, List.of(), false, null);
   }
 
   public boolean isPaused() {
@@ -20,17 +24,30 @@ public record Pauses(
     return !isPaused() && !resumedWithout.containsAll(missingTeams);
   }
 
-  Pauses pausedAt(Instant now) {
-    return new Pauses(now, timeShift, resumedWithout, turnEndsOnResume);
+  // Pauses saved before they kept their cause have none.
+  public boolean isForMissingTeam() {
+    return cause == PauseCause.MISSING_TEAM;
+  }
+
+  Pauses pausedAt(Instant now, PauseCause pauseCause) {
+    return new Pauses(now, timeShift, resumedWithout, turnEndsOnResume, pauseCause);
   }
 
   Pauses resumedAt(Instant now, List<Team> missingTeams) {
     return new Pauses(
-        null, timeShift.plus(Duration.between(pausedSince, now)), List.copyOf(missingTeams), false);
+        null,
+        timeShift.plus(Duration.between(pausedSince, now)),
+        List.copyOf(missingTeams),
+        false,
+        null);
   }
 
   Pauses withTurnEndingOnResume() {
-    return new Pauses(pausedSince, timeShift, resumedWithout, true);
+    return new Pauses(pausedSince, timeShift, resumedWithout, true, cause);
+  }
+
+  Pauses withoutTurnEndingOnResume() {
+    return new Pauses(pausedSince, timeShift, resumedWithout, false, cause);
   }
 
   Pauses withTeamsBack(List<Team> missingTeams) {
@@ -38,11 +55,12 @@ public record Pauses(
         pausedSince,
         timeShift,
         resumedWithout.stream().filter(missingTeams::contains).toList(),
-        turnEndsOnResume);
+        turnEndsOnResume,
+        cause);
   }
 
   Pauses forNextRound() {
-    return new Pauses(pausedSince, Duration.ZERO, resumedWithout, false);
+    return new Pauses(pausedSince, Duration.ZERO, resumedWithout, false, cause);
   }
 
   TimeLimit shifted(TimeLimit timeLimit) {

@@ -1,3 +1,4 @@
+import { Problem } from '@/components/Problem'
 import { RoundPhoneView } from '@/components/RoundPhoneView'
 import { RoundSkippedNotice } from '@/components/RoundSkippedNotice'
 import { Scoreboard } from '@/components/Scoreboard'
@@ -9,9 +10,10 @@ import { viewerIn } from '@/lib/viewer'
 type ResultPageProps = {
   room: RoomView
   onReturnToLobby: () => void
+  problem?: string
 }
 
-export function ResultPage({ room, onReturnToLobby }: ResultPageProps) {
+export function ResultPage({ room, onReturnToLobby, problem }: ResultPageProps) {
   const match = room.match!
   const winner = match.scores.find((score) => score.team === match.winner)
   const viewerIsAdmin = viewerIn(room).admin
@@ -27,6 +29,7 @@ export function ResultPage({ room, onReturnToLobby }: ResultPageProps) {
       <section aria-label="Letzte Runde" className="rounded-lg border bg-card p-4">
         {match.roundSkipped ? <RoundSkippedNotice /> : <RoundPhoneView round={match.round} />}
       </section>
+      {problem && <Problem>{problem}</Problem>}
       {viewerIsAdmin && (
         <Button className="mt-auto" onClick={onReturnToLobby}>
           Zurück in die Lobby

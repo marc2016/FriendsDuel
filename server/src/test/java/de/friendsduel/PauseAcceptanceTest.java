@@ -144,6 +144,23 @@ class PauseAcceptanceTest {
   }
 
   @Test
+  void aGamePausedByTheRoomAdminIsNotShownAsPausedForATeamThatGoesMissingAfterwards()
+      throws Exception {
+    try (var anna = BrowserConnection.open(port);
+        var ben = BrowserConnection.open(port)) {
+      roundOfAnnaInRedAndBenInBlue(anna, ben);
+      anna.pauseEvening();
+      skipViews(1, anna, ben);
+
+      ben.loseConnection();
+
+      JsonNode viewOfAnna = anna.nextView();
+      assertThat(viewOfAnna.get("match").get("pause").isNull()).isFalse();
+      assertThat(viewOfAnna.at("/match/pause/missingTeams").valueStream()).isEmpty();
+    }
+  }
+
+  @Test
   void whenAPlayerOfTheMissingTeamIsConnectedAgainTheGameStaysPausedUntilTheRoomAdminResumes()
       throws Exception {
     try (var anna = BrowserConnection.open(port);

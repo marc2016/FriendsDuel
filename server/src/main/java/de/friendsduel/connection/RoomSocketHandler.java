@@ -312,8 +312,15 @@ class RoomSocketHandler extends TextWebSocketHandler {
   private void leaveSeatBehind(WebSocketSession session, Seat seat) {
     if (participants.vacateSeatStillHeldBy(session)) {
       Room room =
-          rooms.change(
-              seat.roomCode(), found -> found.withPlayerAway(seat.nickname(), clock.instant()));
+          changeKeepingTime(
+                  seat.roomCode(),
+                  found ->
+                      RoomChange.withoutEffects(
+                          found
+                              .withPlayerAway(seat.nickname(), clock.instant())
+                              .withNextRoundIfEveryConnectedPlayerIsReady(
+                                  clock.instant(), roundTypes)))
+              .room();
       if (room.adminHandoverAt() != null) {
         scheduleAdminHandover(room.code(), room.adminHandoverAt());
       }

@@ -220,6 +220,37 @@ class EveningAcceptanceTest {
     }
   }
 
+  @Test
+  void whenTheLastPlayerWhoIsNotReadyDisconnectsTheNextRoundBeginsForEveryoneElse()
+      throws Exception {
+    try (var anna = BrowserConnection.open(port);
+        var ben = BrowserConnection.open(port);
+        var cleo = BrowserConnection.open(port)) {
+      String code = anna.openRoom("Anna");
+      ben.joinRoom(code, "Ben", "BLUE");
+      cleo.joinRoom(code, "Cleo", "BLUE");
+      skip(2, anna);
+      skip(1, ben);
+      addTestRound(anna, 10);
+      addTestRound(anna, 10);
+      skip(2, anna, ben, cleo);
+      startEvening(anna);
+      skip(1, anna, ben, cleo);
+      buzz(ben);
+      skip(1, anna, ben, cleo);
+      declareReady(anna);
+      declareReady(ben);
+      skip(2, anna, ben);
+
+      cleo.loseConnection();
+
+      for (JsonNode view : new JsonNode[] {nextView(anna), nextView(ben)}) {
+        assertThat(view.get("phase").asString()).isEqualTo("ROUND");
+        assertThat(view.get("match").get("round").get("number").asInt()).isEqualTo(2);
+      }
+    }
+  }
+
   private static void roundBreakOfAnnaInRedAndBenInBlueBeforeTheSecondOf(
       int rounds, BrowserConnection anna, BrowserConnection ben) throws Exception {
     String code = anna.openRoom("Anna");

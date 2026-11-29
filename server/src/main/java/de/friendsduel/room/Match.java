@@ -14,7 +14,6 @@ import java.util.Optional;
 import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
-import java.util.stream.IntStream;
 import java.util.stream.Stream;
 
 public record Match(
@@ -24,6 +23,7 @@ public record Match(
     long seed,
     Map<Team, List<Nickname>> order,
     Map<Team, List<Nickname>> lineUp,
+    Map<Team, Integer> nextTurnPosition,
     List<Nickname> ready) {
 
   static Match start(
@@ -34,7 +34,7 @@ public record Match(
       long seed,
       RoundStarter roundStarter) {
     Map<Team, List<Nickname>> firstLineUp =
-        perTeam(team -> nextConnectedFirst(order.get(team), connected));
+        perTeam(team -> lineUpFrom(order.get(team), 0, connected));
     return new Match(
         perTeam(team -> 0),
         0,
@@ -42,6 +42,7 @@ public record Match(
         seed,
         order,
         firstLineUp,
+        perTeam(team -> positionAfterTheFrontOf(firstLineUp.get(team), order.get(team), 0)),
         List.of());
   }
 
@@ -49,9 +50,7 @@ public record Match(
       PlaylistEntry entry, Predicate<Nickname> connected, Instant now, RoundStarter roundStarter) {
     int nextIndex = roundIndex + 1;
     Map<Team, List<Nickname>> nextLineUp =
-        perTeam(team ->
-            nextConnectedFirst(
-                startingAfterTheFrontOf(lineUp.get(team), order.get(team)), connected));
+        perTeam(team -> lineUpFrom(order.get(team), nextTurnPosition.get(team), connected));
     return new Match(
         scores,
         nextIndex,
@@ -59,6 +58,9 @@ public record Match(
         seed,
         order,
         nextLineUp,
+        perTeam(team ->
+            positionAfterTheFrontOf(
+                nextLineUp.get(team), order.get(team), nextTurnPosition.get(team))),
         List.of());
   }
 
@@ -70,6 +72,7 @@ public record Match(
         seed,
         perTeam(each -> each == team ? appended(order.get(each), player) : order.get(each)),
         lineUp,
+        nextTurnPosition,
         ready);
   }
 
@@ -79,16 +82,18 @@ public record Match(
         roundIndex,
         round,
         seed,
-        perTeam(team -> order.get(team).stream().filter(each -> !each.equals(player)).toList()),
+        perTeam(team -> without(order.get(team), player)),
         lineUp,
-        ready);
+        perTeam(team -> nextTurnPositionWithout(player, team)),
+        without(ready, player));
   }
 
   Match withReady(Nickname player) {
     if (ready.contains(player)) {
       return this;
     }
-    return new Match(scores, roundIndex, round, seed, order, lineUp, appended(ready, player));
+    return new Match(
+        scores, roundIndex, round, seed, order, lineUp, nextTurnPosition, appended(ready, player));
   }
 
   boolean takesPartInTheRound(Nickname player) {
@@ -125,8 +130,15 @@ public record Match(
             seed,
             order,
             lineUp,
+            nextTurnPosition,
             ready),
         step.effects());
+  }
+
+  private int nextTurnPositionWithout(Nickname player, Team team) {
+    int removedAt = order.get(team).indexOf(player);
+    int position = nextTurnPosition.get(team);
+    return removedAt >= 0 && removedAt < position ? position - 1 : position;
   }
 
   // Each round draws its chance from its own seed, so that rounds do not repeat each other.
@@ -135,20 +147,22 @@ public record Match(
     return new RoundStart(lineUp, now, seed + index);
   }
 
-  private static List<Nickname> startingAfterTheFrontOf(
-      List<Nickname> previousLineUp, List<Nickname> order) {
-    return rotated(
-        order, previousLineUp.isEmpty() ? 0 : order.indexOf(previousLineUp.getFirst()) + 1);
+  // The position may lie past the end of the order, so that a player who joins after the one
+  // in front, at the end of the order, is next.
+  private static List<Nickname> lineUpFrom(
+      List<Nickname> order, int position, Predicate<Nickname> connected) {
+    return rotated(order, order.isEmpty() ? 0 : position % order.size()).stream()
+        .filter(connected)
+        .toList();
   }
 
-  private static List<Nickname> nextConnectedFirst(
-      List<Nickname> lineUp, Predicate<Nickname> connected) {
-    return rotated(
-        lineUp,
-        IntStream.range(0, lineUp.size())
-            .filter(position -> connected.test(lineUp.get(position)))
-            .findFirst()
-            .orElse(0));
+  private static int positionAfterTheFrontOf(
+      List<Nickname> lineUp, List<Nickname> order, int positionWithoutFront) {
+    return lineUp.isEmpty() ? positionWithoutFront : order.indexOf(lineUp.getFirst()) + 1;
+  }
+
+  private static List<Nickname> without(List<Nickname> players, Nickname player) {
+    return players.stream().filter(each -> !each.equals(player)).toList();
   }
 
   private static List<Nickname> appended(List<Nickname> players, Nickname player) {

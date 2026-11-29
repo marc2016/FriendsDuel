@@ -530,6 +530,101 @@ class RoomTest {
     assertThat(withoutBen.match().order().get(Team.BLUE)).containsExactly(CLEO);
   }
 
+  @Test
+  void theRoundBreakDoesNotEndByItselfOnceNobodyIsConnected() {
+    Room nobodyConnected =
+        inRoundBreakOfAnnaInRedAndBenAndCleoInBlue()
+            .withPlayerAway(ANNA, Instant.EPOCH)
+            .withPlayerAway(BEN, Instant.EPOCH)
+            .withPlayerAway(CLEO, Instant.EPOCH);
+
+    Room afterwards =
+        nobodyConnected.withNextRoundIfEveryConnectedPlayerIsReady(
+            Instant.EPOCH, BuzzForPointsRound::start);
+
+    assertThat(afterwards.phase()).isEqualTo(RoomPhase.ROUND_BREAK);
+  }
+
+  @Test
+  void aRoundTypeIsHandedOnlyThePlayersConnectedAtTheStartOfTheRound() {
+    Room withCleoAway =
+        Room.openedBy("ABCDE", ANNA, Team.RED)
+            .joinedBy(BEN, Team.BLUE)
+            .joinedBy(CLEO, Team.BLUE)
+            .joinedBy(DORA, Team.BLUE)
+            .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
+            .withPlayerAway(CLEO, Instant.EPOCH);
+
+    Room started = withCleoAway.startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start);
+
+    assertThat(lineUpOf(started, Team.BLUE)).containsExactly(BEN, DORA);
+    assertThat(started.match().order().get(Team.BLUE)).containsExactly(BEN, CLEO, DORA);
+  }
+
+  @Test
+  void whenThePlayerInFrontIsRemovedTheTurnGoesToThePlayerAfterThemInTheOrder() {
+    Room secondRoundWithCleoInFront =
+        roundsOfAnnaInRedAndBenCleoAndDoraInBlue(3)
+            .withRoundActionBy(ANNA, RoundAction.BUZZ)
+            .room()
+            .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start);
+    assertThat(frontOf(secondRoundWithCleoInFront, Team.BLUE)).isEqualTo(CLEO);
+
+    Room thirdRound =
+        secondRoundWithCleoInFront
+            .withRoundActionBy(ANNA, RoundAction.BUZZ)
+            .room()
+            .withPlayerRemovedBy(ANNA, CLEO)
+            .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start);
+
+    assertThat(frontOf(thirdRound, Team.BLUE)).isEqualTo(DORA);
+  }
+
+  @Test
+  void whenThePlayerInFrontWhoIsLastInTheOrderIsRemovedTheTurnGoesBackToTheFirst() {
+    Room thirdRoundWithDoraInFront =
+        roundsOfAnnaInRedAndBenCleoAndDoraInBlue(4)
+            .withRoundActionBy(ANNA, RoundAction.BUZZ)
+            .room()
+            .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start)
+            .withRoundActionBy(ANNA, RoundAction.BUZZ)
+            .room()
+            .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start);
+    assertThat(frontOf(thirdRoundWithDoraInFront, Team.BLUE)).isEqualTo(DORA);
+
+    Room fourthRound =
+        thirdRoundWithDoraInFront
+            .withRoundActionBy(ANNA, RoundAction.BUZZ)
+            .room()
+            .withPlayerRemovedBy(ANNA, DORA)
+            .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start);
+
+    assertThat(frontOf(fourthRound, Team.BLUE)).isEqualTo(BEN);
+  }
+
+  @Test
+  void aPlayerRemovedDuringTheRoundBreakIsNoLongerListedAsReady() {
+    Room benReady =
+        inRoundBreakOfAnnaInRedAndBenAndCleoInBlue()
+            .withReadyDeclaredBy(BEN, Instant.EPOCH, BuzzForPointsRound::start);
+
+    Room withoutBen = benReady.withPlayerRemovedBy(ANNA, BEN);
+
+    assertThat(withoutBen.match().ready()).isEmpty();
+  }
+
+  private static Room roundsOfAnnaInRedAndBenCleoAndDoraInBlue(int rounds) {
+    Room room =
+        Room.openedBy("ABCDE", ANNA, Team.RED)
+            .joinedBy(BEN, Team.BLUE)
+            .joinedBy(CLEO, Team.BLUE)
+            .joinedBy(DORA, Team.BLUE);
+    for (int round = 0; round < rounds; round++) {
+      room = room.withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10));
+    }
+    return room.startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start);
+  }
+
   private static Room resultOfAnnaInRedAndBenAndCleoInBlue() {
     return inRoundBreakOfAnnaInRedAndBenAndCleoInBlue()
         .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start)

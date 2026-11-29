@@ -152,10 +152,14 @@ public record Room(
 
   public Room withReadyDeclaredBy(Nickname player, Instant now, RoundStarter roundStarter) {
     requireRoundBreak();
-    Room withPlayerReady = withMatch(match.withReady(player));
-    return withPlayerReady.everyConnectedPlayerIsReady()
-        ? withPlayerReady.withNextRound(now, roundStarter)
-        : withPlayerReady;
+    return withMatch(match.withReady(player))
+        .withNextRoundIfEveryConnectedPlayerIsReady(now, roundStarter);
+  }
+
+  public Room withNextRoundIfEveryConnectedPlayerIsReady(Instant now, RoundStarter roundStarter) {
+    return phase() == RoomPhase.ROUND_BREAK && everyConnectedPlayerIsReady()
+        ? withNextRound(now, roundStarter)
+        : this;
   }
 
   public Room withNextRoundStartedBy(Nickname requester, Instant now, RoundStarter roundStarter) {
@@ -243,9 +247,9 @@ public record Room(
   }
 
   private boolean everyConnectedPlayerIsReady() {
-    return players.stream()
-        .filter(Player::connected)
-        .allMatch(player -> match.ready().contains(player.nickname()));
+    List<Player> connected = players.stream().filter(Player::connected).toList();
+    return !connected.isEmpty()
+        && connected.stream().allMatch(player -> match.ready().contains(player.nickname()));
   }
 
   private Room withNextRound(Instant now, RoundStarter roundStarter) {

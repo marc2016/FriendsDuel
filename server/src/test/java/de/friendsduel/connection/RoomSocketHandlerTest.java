@@ -76,7 +76,8 @@ class RoomSocketHandlerTest {
           (moment, action) -> {},
           NO_ROUND_TYPES,
           new SiteAdminSignIn(SITE_ADMIN_SECRET, Clock.systemUTC()),
-          new SiteAdmins(rooms, participants));
+          new SiteAdmins(rooms, participants),
+          new DeviceOrigins("localhost"));
 
   @Test
   void aBrokenConnectionDoesNotKeepTheOtherParticipantsFromSeeingChanges() throws Exception {

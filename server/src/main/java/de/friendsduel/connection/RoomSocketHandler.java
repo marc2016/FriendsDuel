@@ -42,7 +42,6 @@ import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundTypes;
 import de.friendsduel.siteadmin.SiteAdminSignIn;
 import java.time.Clock;
-import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
@@ -69,6 +68,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
   private final RoundTypes roundTypes;
   private final SiteAdminSignIn siteAdminSignIn;
   private final SiteAdmins siteAdmins;
+  private final DeviceOrigins deviceOrigins;
   private final Map<String, Object> turns = new ConcurrentHashMap<>();
 
   RoomSocketHandler(
@@ -79,7 +79,8 @@ class RoomSocketHandler extends TextWebSocketHandler {
       RoomTimer timer,
       RoundTypes roundTypes,
       SiteAdminSignIn siteAdminSignIn,
-      SiteAdmins siteAdmins) {
+      SiteAdmins siteAdmins,
+      DeviceOrigins deviceOrigins) {
     this.json = json;
     this.rooms = rooms;
     this.participants = participants;
@@ -88,6 +89,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
     this.roundTypes = roundTypes;
     this.siteAdminSignIn = siteAdminSignIn;
     this.siteAdmins = siteAdmins;
+    this.deviceOrigins = deviceOrigins;
   }
 
   @EventListener(ApplicationReadyEvent.class)
@@ -233,7 +235,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
               (room, requester) ->
                   room.withScoreSetBy(requester, setScore.team(), setScore.points()));
       case SignInAsSiteAdmin signInAsSiteAdmin -> {
-        siteAdminSignIn.signIn(originOf(session), signInAsSiteAdmin.secret());
+        siteAdminSignIn.signIn(deviceOrigins.of(session), signInAsSiteAdmin.secret());
         siteAdmins.admit(session);
       }
       case CloseRoom closeRoom -> {
@@ -242,13 +244,6 @@ class RoomSocketHandler extends TextWebSocketHandler {
         inTurnOfRoomIfStillThere(code, () -> delete(code, new RoomClosed()));
       }
     }
-  }
-
-  // The web container in front of the server appends the address of the device it was reached
-  // from, so the last forwarded address is the one of the device.
-  private static String originOf(WebSocketSession session) {
-    List<String> forwarded = session.getHandshakeHeaders().getValuesAsList("X-Forwarded-For");
-    return forwarded.isEmpty() ? session.getRemoteAddress().getHostString() : forwarded.getLast();
   }
 
   private void changeRoomAndTell(

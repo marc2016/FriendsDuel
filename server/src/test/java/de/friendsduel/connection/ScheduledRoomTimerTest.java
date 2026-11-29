@@ -3,6 +3,7 @@ package de.friendsduel.connection;
 import static java.util.concurrent.TimeUnit.MILLISECONDS;
 import static java.util.concurrent.TimeUnit.SECONDS;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.awaitility.Awaitility.await;
 
 import java.time.Clock;
@@ -44,5 +45,13 @@ class ScheduledRoomTimerTest {
       assertThat(ran.await(5, SECONDS)).isTrue();
       await().atMost(5, SECONDS).until(() -> output.getOut().contains("round could not end"));
     }
+  }
+
+  @Test
+  void anActionScheduledWhileTheServerShutsDownDoesNotFail() {
+    var timer = new ScheduledRoomTimer(Clock.fixed(NOW, ZoneOffset.UTC));
+    timer.close();
+
+    assertThatCode(() -> timer.schedule(NOW, () -> {})).doesNotThrowAnyException();
   }
 }

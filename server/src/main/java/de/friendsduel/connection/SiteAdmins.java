@@ -8,11 +8,15 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicBoolean;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 import org.springframework.web.socket.WebSocketSession;
 
 @Component
 class SiteAdmins implements AutoCloseable {
+
+  private static final Logger LOG = LoggerFactory.getLogger(SiteAdmins.class);
 
   private final RoomRegistry rooms;
   private final Participants participants;
@@ -44,15 +48,21 @@ class SiteAdmins implements AutoCloseable {
   // Rooms only mark the overview as due. One thread of its own takes the latest overview and
   // sends it, so a slow site admin holds up no room and overviews arrive in order.
   void roomsChanged() {
-    if (!signedIn.isEmpty() && overviewDue.compareAndSet(false, true)) {
+    if (!signedIn.isEmpty()
+        && !overviewSender.isShutdown()
+        && overviewDue.compareAndSet(false, true)) {
       overviewSender.execute(this::sendOverview);
     }
   }
 
   private void sendOverview() {
     overviewDue.set(false);
-    ServerMessage overview = RoomProjection.overviewOf(rooms.all());
-    signedIn.forEach(session -> participants.reply(session, overview));
+    try {
+      ServerMessage overview = RoomProjection.overviewOf(rooms.all());
+      signedIn.forEach(session -> participants.reply(session, overview));
+    } catch (RuntimeException failure) {
+      LOG.error("The overview for site admins could not be sent", failure);
+    }
   }
 
   @Override

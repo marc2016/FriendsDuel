@@ -1,0 +1,38 @@
+name: friendsduel
+
+services:
+  server:
+    build: ./server
+    image: friendsduel-server
+    environment:
+      FRIENDSDUEL_SITE_ADMIN_SECRET: ${FRIENDSDUEL_SITE_ADMIN_SECRET:-}
+      FRIENDSDUEL_TEST_ROUND_ENABLED: ${FRIENDSDUEL_TEST_ROUND_ENABLED:-false}
+      FRIENDSDUEL_TRUSTED_PROXY: web
+    volumes:
+      - data:/data
+    networks:
+      - internal
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      dockerfile: web/Dockerfile
+    image: friendsduel-web
+    ports:
+      - ${FRIENDSDUEL_PORT:-8000}:80
+    networks:
+      - internal
+      - public
+    depends_on:
+      server:
+        condition: service_healthy
+    restart: unless-stopped
+
+networks:
+  internal:
+    internal: true
+  public:
+
+volumes:
+  data:

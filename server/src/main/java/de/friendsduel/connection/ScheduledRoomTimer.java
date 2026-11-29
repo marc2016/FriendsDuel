@@ -25,6 +25,9 @@ class ScheduledRoomTimer implements RoomTimer, AutoCloseable {
 
   @Override
   public void schedule(Instant moment, Runnable action) {
+    if (executor.isShutdown()) {
+      return;
+    }
     executor.schedule(
         () -> runLoggingFailure(action),
         Duration.between(clock.instant(), moment).toMillis(),

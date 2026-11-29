@@ -10,13 +10,69 @@ friendsduel/
 +-- web/       React, Vite, Tailwind, shadcn: die Oberfläche
 +-- docs/      Beschreibungen für Entwickler, etwa der Vertrag für Rundentypen
 +-- openspec/  Specs, Design und Aufgaben der Änderungen
++-- compose.yaml  Betrieb in zwei Containern
 ```
 
 Server und Oberfläche liegen in einem Repository, weil fast jede Änderung an den Nachrichten beide Seiten betrifft.
 
 Die Nachrichten zwischen Server und Oberfläche sind genau einmal beschrieben: als Java-Records in `server/src/main/java/de/friendsduel/protocol`. Daraus entstehen die TypeScript-Typen in `web/src/generated/messages.ts`. Die Datei wird nicht eingecheckt, sondern bei `npm run typecheck` und `npm run build` jedes Mal neu erzeugt. Ändert sich eine Nachricht nur auf der Serverseite, scheitert deshalb der Bau der Oberfläche.
 
-## Voraussetzungen
+## Betrieb per Compose
+
+FriendsDuel läuft in zwei Containern: `web` liefert die Oberfläche aus und reicht die Spielverbindungen unter `/ws` an `server` weiter. Nur `web` ist von außen erreichbar; `server` hängt allein in einem internen Netz, und seine Datenbank liegt auf einem Volume.
+
+Voraussetzung ist Docker mit dem Compose-Plugin (`docker compose version`). Java und Node braucht es dafür nicht, beide Abbilder werden in Docker gebaut.
+
+1. Im Wurzelverzeichnis des Repositories eine Datei `.env` mit den Einstellungen anlegen (siehe [Einstellungen im Compose-Betrieb](#einstellungen-im-compose-betrieb)), zum Beispiel:
+
+   ```
+   FRIENDSDUEL_SITE_ADMIN_SECRET=ein-langes-geheimnis
+   FRIENDSDUEL_TEST_ROUND_ENABLED=true
+   FRIENDSDUEL_PORT=8000
+   ```
+
+   Compose liest `.env` von selbst. Die Datei enthält das Geheimnis und gehört nicht ins Repository.
+
+2. Bauen und starten:
+
+   ```
+   docker compose up --detach --build --wait
+   ```
+
+   Der erste Bau lädt Maven- und npm-Pakete und dauert einige Minuten. `--wait` kehrt zurück, sobald beide Container bereit sind.
+
+3. <http://localhost:8000> öffnen (bzw. die Adresse des Rechners mit dem gewählten Port). Alle Handys und Bildschirme nutzen diese eine Adresse. Den Abend spielt man wie unter [Lokal starten](#lokal-starten) beschrieben; ohne eingeschaltete Testrunde ist die Auswahl der Rundentypen noch leer, und es lässt sich kein Abend starten.
+
+Weitere Befehle, ebenfalls im Wurzelverzeichnis:
+
+| Befehl | Wirkung |
+|---|---|
+| `docker compose ps` | Zeigt, ob beide Container laufen und bereit sind |
+| `docker compose logs -f server` | Zeigt die Ausgaben des Servers (`web` für die Oberfläche) |
+| `docker compose up --detach --build --wait --no-deps web` | Baut und tauscht nur die Oberfläche aus. Laufende Spiele bleiben bestehen; die Handys verbinden sich von selbst wieder. Weil dabei kurz alle Verbindungen abreißen, hält ein laufender Abend an, und der Raum-Admin setzt ihn fort. |
+| `docker compose up --detach --build --wait --no-deps server` | Baut und startet den Server neu. Räume, Plätze und Punktestände bleiben; ein laufender Abend ist danach angehalten, behält seine Restzeit, und der Raum-Admin setzt ihn fort. |
+| `docker compose down` | Hält beide Container an und entfernt sie. Die Daten bleiben im Volume erhalten. |
+| `docker compose down --volumes` | Wie oben, löscht aber auch alle Räume unwiderruflich |
+
+Nach einer Änderung an `.env` übernimmt `docker compose up --detach --wait` die neuen Werte.
+
+### Einstellungen im Compose-Betrieb
+
+| Umgebungsvariable in `.env` | Standard | Wirkung |
+|---|---|---|
+| `FRIENDSDUEL_SITE_ADMIN_SECRET` | leer | Geheimnis für den Admin-Bereich unter `/admin`, siehe [Einstellungen des Betreibers](#einstellungen-des-betreibers). Ohne Geheimnis kann sich niemand anmelden. Umlaute und andere Zeichen außerhalb von ASCII sind erlaubt; `.env` muss dafür als UTF-8 gespeichert sein. Enthält das Geheimnis `$`, `#`, Leerzeichen oder Anführungszeichen, gehört es in einfache Anführungszeichen, etwa `FRIENDSDUEL_SITE_ADMIN_SECRET='Sesam öffne dich'`. |
+| `FRIENDSDUEL_TEST_ROUND_ENABLED` | `false` | `true` bietet die Testrunde in der Auswahl der Rundentypen an. Solange es keinen echten Rundentyp gibt, lässt sich nur damit ein Abend spielen. |
+| `FRIENDSDUEL_PORT` | `8000` | Port des Rechners, unter dem `web` erreichbar ist |
+
+Ablageort der Daten: Der Server speichert Räume und Plätze in der Datenbankdatei `friendsduel.mv.db` im Verzeichnis `/data` seines Containers (`FRIENDSDUEL_DATA_DIRECTORY` ist im Abbild auf `/data` gesetzt und bleibt so). Darauf liegt das Docker-Volume `friendsduel_data`. Es übersteht Neustarts, Neubauten und `docker compose down`. Eine Sicherung legt, bei angehaltenem Server (`docker compose stop server`), dieser Befehl als `friendsduel-data.tar.gz` im aktuellen Verzeichnis an:
+
+```
+docker run --rm -v friendsduel_data:/data -v "$PWD":/backup alpine tar czf /backup/friendsduel-data.tar.gz -C /data .
+```
+
+Die Sperre nach Fehlanmeldungen im Admin-Bereich trifft im Compose-Betrieb nur das Gerät, das sie ausgelöst hat: `web` hängt die Adresse des Geräts an `X-Forwarded-For` an, und der Server glaubt dieser Angabe nur, wenn sie von `web` kommt (`FRIENDSDUEL_TRUSTED_PROXY=web`, fest in `compose.yaml`). Läuft vor `web` ein weiterer Proxy, etwa für HTTPS, sieht der Server dessen Adresse als die des Geräts, und eine Sperre trifft alle, die über diesen Proxy kommen.
+
+## Voraussetzungen für die Entwicklung
 
 - Java 21
 - Node 22 mit npm 10
@@ -61,14 +117,15 @@ Der Server speichert jeden Raum mit Spielern, Teams, Playlist, Punktestand und S
 
 Der Hauptadmin öffnet <http://localhost:5173/admin> und meldet sich mit dem Geheimnis aus der Server-Konfiguration an (siehe unten). Er sieht alle Räume mit Code, Stand im Ablauf, Zahl der Spieler und der Verbundenen, Eröffnung und letzter Aktivität; die Übersicht aktualisiert sich von selbst. Mit „Schließen“ und der Bestätigung „Ja, schließen“ löscht er einen Raum: Alle Spieler und Zuschaueransichten kehren mit der Meldung „Dieser Raum wurde geschlossen.“ auf die Startseite zurück, und der Code gilt nicht mehr. In laufende Spiele greift er nicht ein und sieht keine verdeckten Inhalte; wer mitspielen will, tritt einem Raum wie jeder andere bei.
 
-Die Oberfläche reicht `/ws` an den Server auf Port 8080 weiter. Läuft der Server nicht, meldet die Startseite beim Eröffnen „Keine Verbindung zum Server“.
+Die Oberfläche reicht `/ws` an den Server auf Port 8080 weiter und hängt dabei wie im Compose-Betrieb die Adresse des Browsers an `X-Forwarded-For` an. Läuft der Server nicht, meldet die Startseite beim Eröffnen „Keine Verbindung zum Server“.
 
 ## Einstellungen des Betreibers
 
 | Einstellung | Umgebungsvariable | Standard | Wirkung |
 |---|---|---|---|
 | `friendsduel.data-directory` | `FRIENDSDUEL_DATA_DIRECTORY` | `./data` | Verzeichnis, in dem der Server Räume und Plätze als Datenbankdatei (`friendsduel.mv.db`, H2) speichert. Ein absoluter Pfad oder einer, der mit `./` beginnt; `./data` liegt im Verzeichnis, aus dem der Server gestartet wird, lokal also `server/data`. |
-| `friendsduel.site-admin.secret` | `FRIENDSDUEL_SITE_ADMIN_SECRET` | leer | Geheimnis, mit dem sich der Hauptadmin unter `/admin` anmeldet. Ohne Geheimnis kann sich niemand anmelden. Nach 5 falschen Geheimnissen hintereinander lehnt der Server weitere Versuche von derselben Netzadresse 5 Minuten lang ab; als Netzadresse zählt die zuletzt in `X-Forwarded-For` angehängte, sonst die der Verbindung. |
+| `friendsduel.site-admin.secret` | `FRIENDSDUEL_SITE_ADMIN_SECRET` | leer | Geheimnis, mit dem sich der Hauptadmin unter `/admin` anmeldet. Ohne Geheimnis kann sich niemand anmelden. Nach 5 falschen Geheimnissen hintereinander lehnt der Server weitere Versuche von derselben Netzadresse 5 Minuten lang ab; als Netzadresse zählt die zuletzt in `X-Forwarded-For` angehängte, wenn die Verbindung vom vertrauenswürdigen Proxy kommt, sonst die der Verbindung. |
+| `friendsduel.trusted-proxy` | `FRIENDSDUEL_TRUSTED_PROXY` | `localhost` | Name oder Adresse des Proxys, dessen Angabe in `X-Forwarded-For` der Server glaubt. Lokal ist das der Entwicklungsserver der Oberfläche, im Compose-Betrieb der Container `web`. Von jedem anderen Absender zählt die Adresse der Verbindung, eine mitgeschickte Angabe wird übergangen. |
 | `friendsduel.test-round.enabled` | `FRIENDSDUEL_TEST_ROUND_ENABLED` | `false` | Bietet die Testrunde („wer zuerst buzzert, bekommt die Punkte“) in der Auswahl der Rundentypen an. Sie dient nur der Prüfung der Plattform. |
 
 Zum Beispiel lokal mit eingeschalteter Testrunde und eingerichtetem Admin-Bereich, in `server/`:
@@ -97,5 +154,6 @@ Oberfläche, in `web/`:
 | `npm run typecheck` | Erzeugt die Nachrichtentypen neu und prüft die Typen |
 | `npm run build` | Erzeugt die Nachrichtentypen neu und baut die Oberfläche |
 | `npm run e2e` | Browser-Tests (Playwright); startet Server (mit eingeschalteter Testrunde und dem Geheimnis `sesam-oeffne-dich` für den Admin-Bereich) und Oberfläche selbst, die Ports 8080 und 5173 müssen frei sein |
+| `npm run e2e:compose` | Browser-Tests gegen die beiden Container: Abend über die eine Adresse, Neustart von `server` und von `web`, Sperre nur für das auslösende Gerät. Startet die Container selbst als eigenes Compose-Projekt `friendsduel-e2e` auf Port 8090 und entfernt sie samt Volume danach wieder; die Abbilder müssen vorher mit `docker compose build` gebaut sein. Braucht Docker und das Abbild `node:22-slim`. |
 
 Für die Browser-Tests braucht Playwright einmalig einen Chromium: `npx playwright install chromium`.

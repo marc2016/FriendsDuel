@@ -1,6 +1,7 @@
 package de.friendsduel.room;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import org.junit.jupiter.api.Test;
 
@@ -48,5 +49,26 @@ class RoomTest {
 
     assertThat(withAnnaInBlue.players())
         .containsExactly(new Player(new Nickname("Anna"), Team.BLUE, true, false));
+  }
+
+  @Test
+  void theRoomAdminCannotRemoveThemselves() {
+    Room room = Room.openedBy("ABCDE", new Nickname("Anna"), Team.RED);
+
+    assertThatThrownBy(() -> room.withPlayerRemovedBy(new Nickname("Anna"), new Nickname("Anna")))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Du kannst dich nicht selbst entfernen.");
+  }
+
+  @Test
+  void aPlayerWithoutTheRoleRoomAdminCannotMoveAnotherPlayer() {
+    Room room =
+        Room.openedBy("ABCDE", new Nickname("Anna"), Team.RED)
+            .joinedBy(new Nickname("Ben"), Team.BLUE);
+
+    assertThatThrownBy(
+            () -> room.withPlayerMovedBy(new Nickname("Ben"), new Nickname("Anna"), Team.BLUE))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Das darf nur der Raum-Admin.");
   }
 }

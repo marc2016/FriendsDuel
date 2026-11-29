@@ -9,7 +9,8 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
   @JsonSubTypes.Type(value = SeatGranted.class, name = "seatGranted"),
   @JsonSubTypes.Type(value = RoomFound.class, name = "roomFound"),
   @JsonSubTypes.Type(value = RoomLeft.class, name = "roomLeft"),
-  @JsonSubTypes.Type(value = Rejected.class, name = "rejected")
+  @JsonSubTypes.Type(value = Rejected.class, name = "rejected"),
+  @JsonSubTypes.Type(value = RemovedFromRoom.class, name = "removedFromRoom")
 })
 public sealed interface ServerMessage
-    permits RoomView, SeatGranted, RoomFound, RoomLeft, Rejected {}
+    permits RoomView, SeatGranted, RoomFound, RoomLeft, Rejected, RemovedFromRoom {}

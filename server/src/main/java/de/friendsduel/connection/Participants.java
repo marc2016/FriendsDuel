@@ -69,6 +69,17 @@ class Participants {
     }
   }
 
+  Optional<WebSocketSession> surrenderSeatAndSessionKey(Seat seat) {
+    seatsBySessionKey.values().removeIf(seat::equals);
+    Optional<WebSocketSession> holder =
+        seats.entrySet().stream()
+            .filter(entry -> entry.getValue().equals(seat))
+            .map(Map.Entry::getKey)
+            .findFirst();
+    holder.ifPresent(seats::remove);
+    return holder;
+  }
+
   boolean vacateSeatStillHeldBy(WebSocketSession session) {
     return seats.remove(session) != null;
   }

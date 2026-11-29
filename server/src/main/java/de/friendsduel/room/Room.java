@@ -29,6 +29,11 @@ public record Room(String code, List<Player> players) {
     return withPlayerChanged(nickname, player -> player.withTeam(team));
   }
 
+  public Room withPlayerMovedBy(Nickname requester, Nickname moved, Team team) {
+    requireAdmin(requester);
+    return withPlayerInTeam(moved, team);
+  }
+
   public Room withPlayerConnected(Nickname nickname, boolean connected) {
     return withPlayerChanged(nickname, player -> player.withConnected(connected));
   }
@@ -39,6 +44,21 @@ public record Room(String code, List<Player> players) {
         players.stream()
             .map(player -> player.nickname().equals(nickname) ? change.apply(player) : player)
             .toList());
+  }
+
+  public Room withPlayerRemovedBy(Nickname requester, Nickname removed) {
+    requireAdmin(requester);
+    if (removed.equals(requester)) {
+      throw new RejectionException("Du kannst dich nicht selbst entfernen.");
+    }
+    return leftBy(removed);
+  }
+
+  private void requireAdmin(Nickname requester) {
+    if (players.stream()
+        .noneMatch(player -> player.nickname().equals(requester) && player.admin())) {
+      throw new RejectionException("Das darf nur der Raum-Admin.");
+    }
   }
 
   public Room leftBy(Nickname nickname) {

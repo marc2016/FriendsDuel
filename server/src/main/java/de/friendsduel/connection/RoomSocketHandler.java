@@ -5,8 +5,11 @@ import de.friendsduel.protocol.ClientMessage;
 import de.friendsduel.protocol.FindRoom;
 import de.friendsduel.protocol.JoinRoom;
 import de.friendsduel.protocol.LeaveRoom;
+import de.friendsduel.protocol.MovePlayer;
 import de.friendsduel.protocol.OpenRoom;
 import de.friendsduel.protocol.Rejected;
+import de.friendsduel.protocol.RemovePlayer;
+import de.friendsduel.protocol.RemovedFromRoom;
 import de.friendsduel.protocol.ReturnToSeat;
 import de.friendsduel.protocol.RoomFound;
 import de.friendsduel.protocol.RoomLeft;
@@ -99,6 +102,12 @@ class RoomSocketHandler extends TextWebSocketHandler {
       }
       case LeaveRoom leaveRoom ->
           inTurnOf(participants.seatOf(session).roomCode(), () -> leaveRoom(session));
+      case RemovePlayer removePlayer ->
+          inTurnOf(
+              participants.seatOf(session).roomCode(),
+              () -> removePlayer(session, removePlayer.nickname()));
+      case MovePlayer movePlayer ->
+          inTurnOf(participants.seatOf(session).roomCode(), () -> movePlayer(session, movePlayer));
     }
   }
 
@@ -123,6 +132,31 @@ class RoomSocketHandler extends TextWebSocketHandler {
     participants.surrenderSeatAndSessionKeyOf(session);
     participants.reply(session, new RoomLeft());
     participants.showToEveryoneIn(room);
+  }
+
+  private void removePlayer(WebSocketSession session, String nickname) {
+    Seat seatOfRequester = participants.seatOf(session);
+    var removed = new Seat(seatOfRequester.roomCode(), new Nickname(nickname));
+    Room room =
+        rooms.change(
+            removed.roomCode(),
+            found -> found.withPlayerRemovedBy(seatOfRequester.nickname(), removed.nickname()));
+    participants
+        .surrenderSeatAndSessionKey(removed)
+        .ifPresent(connection -> participants.reply(connection, new RemovedFromRoom()));
+    participants.showToEveryoneIn(room);
+  }
+
+  private void movePlayer(WebSocketSession session, MovePlayer movePlayer) {
+    Seat seatOfRequester = participants.seatOf(session);
+    participants.showToEveryoneIn(
+        rooms.change(
+            seatOfRequester.roomCode(),
+            room ->
+                room.withPlayerMovedBy(
+                    seatOfRequester.nickname(),
+                    new Nickname(movePlayer.nickname()),
+                    movePlayer.team())));
   }
 
   // The key is looked up again within the turn of its room: the player may have left meanwhile.

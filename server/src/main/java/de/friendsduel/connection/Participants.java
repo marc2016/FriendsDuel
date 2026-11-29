@@ -5,6 +5,7 @@ import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Room;
 import de.friendsduel.round.RoundTypes;
 import java.io.IOException;
+import java.time.Clock;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -25,6 +26,7 @@ class Participants {
 
   private final JsonMapper json;
   private final RoundTypes roundTypes;
+  private final Clock clock;
   private static final int SEND_TIME_LIMIT_MILLIS = 10_000;
   private static final int SEND_BUFFER_LIMIT_BYTES = 512 * 1024;
 
@@ -33,9 +35,10 @@ class Participants {
   private final Map<WebSocketSession, WebSocketSession> writers = new ConcurrentHashMap<>();
   private final Set<String> sessionKeysOfRemovedPlayers = ConcurrentHashMap.newKeySet();
 
-  Participants(JsonMapper json, RoundTypes roundTypes) {
+  Participants(JsonMapper json, RoundTypes roundTypes, Clock clock) {
     this.json = json;
     this.roundTypes = roundTypes;
+    this.clock = clock;
   }
 
   String seatWithNewSessionKey(WebSocketSession session, Seat seat) {
@@ -110,7 +113,9 @@ class Participants {
     var unwritable = new ArrayList<WebSocketSession>();
     seats.forEach((session, seat) -> {
       if (seat.roomCode().equals(room.code())
-          && !delivered(session, RoomProjection.viewFor(room, seat.nickname(), roundTypes))) {
+          && !delivered(
+              session,
+              RoomProjection.viewFor(room, seat.nickname(), roundTypes, clock.instant()))) {
         unwritable.add(session);
       }
     });

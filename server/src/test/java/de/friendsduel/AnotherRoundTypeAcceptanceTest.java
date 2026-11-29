@@ -2,7 +2,16 @@ package de.friendsduel;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import de.friendsduel.room.Nickname;
+import de.friendsduel.room.Team;
+import de.friendsduel.round.RoundAction;
+import de.friendsduel.round.RoundEvent;
+import de.friendsduel.round.RoundStart;
 import de.friendsduel.round.RoundType;
+import de.friendsduel.round.Viewer;
+import java.time.Instant;
+import java.util.Map;
+import java.util.Optional;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
@@ -20,7 +29,7 @@ class AnotherRoundTypeAcceptanceTest {
   static class AnotherRoundTypeProvided {
 
     @Bean
-    RoundType<GuessingRoundSettings> guessingRound() {
+    RoundType<GuessingRoundSettings, GuessingRoundSettings> guessingRound() {
       return new RoundType<>() {
         @Override
         public String id() {
@@ -43,8 +52,33 @@ class AnotherRoundTypeAcceptanceTest {
         }
 
         @Override
-        public Record start(GuessingRoundSettings settings) {
+        public GuessingRoundSettings start(GuessingRoundSettings settings, RoundStart start) {
           return settings;
+        }
+
+        @Override
+        public GuessingRoundSettings handle(GuessingRoundSettings state, RoundEvent event) {
+          return state;
+        }
+
+        @Override
+        public boolean allows(GuessingRoundSettings state, Nickname player, RoundAction action) {
+          return false;
+        }
+
+        @Override
+        public Record viewFor(GuessingRoundSettings state, Viewer viewer) {
+          return state;
+        }
+
+        @Override
+        public Optional<Instant> deadline(GuessingRoundSettings state) {
+          return Optional.empty();
+        }
+
+        @Override
+        public Optional<Map<Team, Integer>> pointsOnceOver(GuessingRoundSettings state) {
+          return Optional.empty();
         }
       };
     }

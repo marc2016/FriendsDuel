@@ -1,0 +1,15 @@
+package de.friendsduel.protocol;
+
+import de.friendsduel.round.RoundAction;
+import java.util.List;
+import org.jspecify.annotations.Nullable;
+
+public record RoundView(
+    int number,
+    int count,
+    int multiplier,
+    String roundType,
+    @Nullable Long deadline,
+    List<String> atTurn,
+    List<RoundAction> allowedActions,
+    Object content) {}

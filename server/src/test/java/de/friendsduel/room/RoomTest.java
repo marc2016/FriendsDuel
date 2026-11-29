@@ -3,6 +3,7 @@ package de.friendsduel.room;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import de.friendsduel.round.RoundAction;
 import java.time.Instant;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
@@ -163,5 +164,56 @@ class RoomTest {
     assertThatThrownBy(() -> room.withMultiplierSetBy(anna, 0, 3))
         .isInstanceOf(RejectionException.class)
         .hasMessage("Diesen Eintrag gibt es nicht.");
+  }
+
+  @Test
+  void anEveningThatHasStartedCannotBeStartedAgain() {
+    var anna = new Nickname("Anna");
+    Room started =
+        Room.openedBy("ABCDE", anna, Team.RED)
+            .joinedBy(new Nickname("Ben"), Team.BLUE)
+            .withPlaylistEntryAddedBy(anna, "buzzForPoints", Map.of("points", 10))
+            .startedBy(anna, Instant.EPOCH, 7, BuzzForPointsRound::start);
+
+    assertThatThrownBy(() -> started.startedBy(anna, Instant.EPOCH, 7, BuzzForPointsRound::start))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Der Abend läuft schon.");
+  }
+
+  @Test
+  void whenARoundOtherThanTheLastEndsTheNextRoundOfThePlaylistBeginsAndThePointsStay() {
+    var anna = new Nickname("Anna");
+    var ben = new Nickname("Ben");
+    Room started =
+        Room.openedBy("ABCDE", anna, Team.RED)
+            .joinedBy(ben, Team.BLUE)
+            .withPlaylistEntryAddedBy(anna, "buzzForPoints", Map.of("points", 10))
+            .withPlaylistEntryAddedBy(anna, "buzzForPoints", Map.of("points", 20))
+            .startedBy(anna, Instant.EPOCH, 7, BuzzForPointsRound::start);
+
+    Room afterFirstRound =
+        started.withRoundActionBy(ben, RoundAction.BUZZ, Instant.EPOCH, BuzzForPointsRound::start);
+
+    assertThat(afterFirstRound.phase()).isEqualTo(RoomPhase.ROUND);
+    assertThat(afterFirstRound.match().roundIndex()).isEqualTo(1);
+    assertThat(afterFirstRound.match().scores()).isEqualTo(Map.of(Team.RED, 0, Team.BLUE, 10));
+    assertThat(afterFirstRound.match().round().allows(anna, RoundAction.BUZZ)).isTrue();
+  }
+
+  @Test
+  void pointsOfARoundCountTimesTheMultiplierOfItsEntry() {
+    var anna = new Nickname("Anna");
+    var ben = new Nickname("Ben");
+    Room started =
+        Room.openedBy("ABCDE", anna, Team.RED)
+            .joinedBy(ben, Team.BLUE)
+            .withPlaylistEntryAddedBy(anna, "buzzForPoints", Map.of("points", 10))
+            .withMultiplierSetBy(anna, 0, 3)
+            .startedBy(anna, Instant.EPOCH, 7, BuzzForPointsRound::start);
+
+    Room afterRound =
+        started.withRoundActionBy(ben, RoundAction.BUZZ, Instant.EPOCH, BuzzForPointsRound::start);
+
+    assertThat(afterRound.match().scores()).isEqualTo(Map.of(Team.RED, 0, Team.BLUE, 30));
   }
 }

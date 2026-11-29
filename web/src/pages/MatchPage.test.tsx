@@ -1,0 +1,109 @@
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import type { ComponentProps } from 'react'
+import type { RoomView, RoundView } from '@/generated/messages'
+import { MatchPage } from './MatchPage'
+
+const roomInRound: RoomView = {
+  type: 'roomView',
+  code: 'K7PQM',
+  phase: 'ROUND',
+  serverTime: 1_000_000,
+  playlist: [
+    { roundType: 'testRound', settings: { points: 10 }, multiplier: 1 },
+    { roundType: 'testRound', settings: { points: 30 }, multiplier: 2 },
+  ],
+  roundTypes: [{ id: 'testRound', name: 'Testrunde', defaultSettings: { points: 10 } }],
+  teams: [
+    {
+      id: 'RED',
+      name: 'Rot',
+      players: [{ nickname: 'Anna', admin: true, self: false, connected: true }],
+    },
+    {
+      id: 'BLUE',
+      name: 'Blau',
+      players: [{ nickname: 'Ben', admin: false, self: true, connected: true }],
+    },
+  ],
+  match: {
+    scores: [
+      { team: 'RED', name: 'Rot', points: 10 },
+      { team: 'BLUE', name: 'Blau', points: 0 },
+    ],
+    round: {
+      number: 2,
+      count: 2,
+      multiplier: 2,
+      roundType: 'testRound',
+      deadline: 1_015_000,
+      atTurn: ['Anna', 'Ben'],
+      allowedActions: ['BUZZ'],
+      content: { firstBuzzer: null },
+    },
+    winner: null,
+  },
+}
+
+describe('MatchPage', () => {
+  it('shows the score of both teams, which round of how many runs and its multiplier', () => {
+    renderMatch()
+
+    expect(screen.getByRole('region', { name: 'Punktestand' })).toHaveTextContent(
+      /Rot\s*10.*Blau\s*0/,
+    )
+    expect(screen.getByText('Runde 2 von 2')).toBeInTheDocument()
+    expect(screen.getByText('×2')).toBeInTheDocument()
+  })
+
+  it('says that everyone is at turn when every player may act', () => {
+    renderMatch()
+
+    expect(screen.getByText('Am Zug: alle')).toBeInTheDocument()
+  })
+
+  it('names the players at turn when not everyone may act', () => {
+    renderMatch({ room: withRound({ atTurn: ['Anna'], allowedActions: [] }) })
+
+    expect(screen.getByText('Am Zug: Anna')).toBeInTheDocument()
+  })
+
+  it('lets the viewer buzz when the round allows it', async () => {
+    const user = userEvent.setup()
+    const onBuzz = vi.fn()
+    renderMatch({ onBuzz })
+
+    await user.click(screen.getByRole('button', { name: 'Buzzer' }))
+
+    expect(onBuzz).toHaveBeenCalledOnce()
+  })
+
+  it('offers no buzzer when the round allows the viewer no action', () => {
+    renderMatch({ room: withRound({ atTurn: ['Anna'], allowedActions: [] }) })
+
+    expect(screen.queryByRole('button', { name: 'Buzzer' })).toBeNull()
+  })
+
+  it('shows the content of the round with the phone view of its round type', () => {
+    renderMatch({ room: withRound({ content: { firstBuzzer: 'Anna' } }) })
+
+    expect(screen.getByRole('region', { name: 'Runde' })).toHaveTextContent('Anna war zuerst')
+  })
+
+  it('asks who buzzes first while nobody has buzzed in the test round', () => {
+    renderMatch()
+
+    expect(screen.getByRole('region', { name: 'Runde' })).toHaveTextContent('Wer buzzert zuerst?')
+  })
+})
+
+function withRound(changes: Partial<RoundView>): RoomView {
+  return {
+    ...roomInRound,
+    match: { ...roomInRound.match!, round: { ...roomInRound.match!.round, ...changes } },
+  }
+}
+
+function renderMatch(props: Partial<ComponentProps<typeof MatchPage>> = {}) {
+  render(<MatchPage room={roomInRound} serverClockOffset={0} onBuzz={vi.fn()} {...props} />)
+}

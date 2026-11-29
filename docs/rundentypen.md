@@ -1,0 +1,81 @@
+# Rundentypen
+
+Ein Rundentyp ist eine Spielidee für eine Runde des Abends, zum Beispiel die Testrunde „wer zuerst buzzert, bekommt die Punkte“. Die Plattform spielt jeden Rundentyp über denselben Vertrag; ein neuer Rundentyp wird spielbar, ohne dass sich am Ablauf des Abends etwas ändert.
+
+Dieses Dokument beschreibt den Vertrag am Beispiel der Testrunde. Ihr Code liegt in `server/src/main/java/de/friendsduel/round/testround/` und `web/src/rounds/testRound.tsx`.
+
+## Wer was besitzt
+
+Die Plattform besitzt Raum, Teams, Playlist, Punktestand, Multiplikator, Zeitüberwachung und die Reihenfolge der Runden. Ein Rundentyp besitzt nur den Zustand seiner eigenen Runde. Er rechnet keine Punkte in den Stand ein, stellt keinen Zeitgeber und schickt selbst keine Nachrichten.
+
+## Der Vertrag auf dem Server
+
+Ein Rundentyp implementiert `RoundType<S, R>` aus `de.friendsduel.round`. `S` ist der Record seiner Einstellungen, `R` der Typ seines Rundenzustands.
+
+| Methode                               | Frage der Plattform                                                                     | Antwort der Testrunde                                                                                                          |
+| ------------------------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `id()`                                | Unter welchem Namen steht der Rundentyp in der Playlist?                                | `testRound`                                                                                                                    |
+| `name()`                              | Wie heißt er in der Auswahl?                                                            | `Testrunde`                                                                                                                    |
+| `defaultSettings()`, `settingsType()` | Welche Einstellungen hat er, und womit beginnt ein neuer Eintrag?                       | `TestRoundSettings(points)`, anfangs 10 Punkte                                                                                 |
+| `start(settings, start)`              | Die Runde beginnt mit diesen Einstellungen und Teams. Wie sieht ihr Anfangszustand aus? | `Open`: die Punkte aus dem Eintrag, die Teams und ein Zeitlimit von 20 Sekunden                                                |
+| `handle(state, event)`                | Dieses Ereignis ist eingetroffen. Wie sieht der Zustand danach aus?                     | Der erste Buzzer führt zu `Won`, das abgelaufene Zeitlimit zu `TimedOut`                                                       |
+| `allows(state, player, action)`       | Darf dieser Spieler diese Aktion gerade ausführen?                                      | Buzzern darf jeder Spieler der beiden Teams, solange die Runde `Open` ist                                                      |
+| `viewFor(state, viewer)`              | Was sieht dieser Empfänger?                                                             | `TestRoundView` mit dem Spieler, der zuerst gebuzzert hat, sonst leer                                                          |
+| `deadline(state)`                     | Läuft gerade ein Zeitlimit, und wann endet es?                                          | Das Ende der 20 Sekunden, solange die Runde `Open` ist                                                                         |
+| `pointsOnceOver(state)`               | Ist die Runde zu Ende, und wie viele Punkte bekommt jedes Team?                         | Bei `Won` die Punkte für das Team des ersten Buzzers, bei `TimedOut` keine Punkte; solange `Open`, ist die Runde nicht zu Ende |
+
+### Einstellungen
+
+Die Einstellungen sind ein Record. Seine Prüfungen stehen im Konstruktor und lehnen mit `RejectionException` ab; die Meldung sieht der Raum-Admin. `TestRoundSettings` lehnt weniger als 1 Punkt mit „Die Testrunde braucht mindestens 1 Punkt.“ ab. Die Plattform speichert die geprüften Einstellungen am Playlist-Eintrag und übergibt sie beim Start der Runde an `start`.
+
+### Anfang der Runde
+
+`RoundStart` bringt die Teams mit ihren Spielern in der Reihenfolge des Raums (`teams`), den Zeitpunkt des Starts in Serverzeit (`at`) und einen Startwert für Zufall (`seed`). Ein Rundentyp, der würfeln oder mischen will, nimmt dafür nur diesen Startwert; so ergibt dieselbe Folge von Ereignissen immer denselben Verlauf. Die Testrunde braucht keinen Zufall und lässt den Startwert liegen.
+
+### Zustand
+
+Der Zustand ist unveränderlich und geschlossen: eine versiegelte Schnittstelle mit Records, damit der Compiler bei jedem `switch` prüft, dass kein Fall fehlt. Die Testrunde hat drei Zustände: `Open` (es läuft, niemand hat gebuzzert), `Won` (jemand war zuerst) und `TimedOut` (die Zeit ist abgelaufen).
+
+Zeitlimits stehen als Zeitpunkt im Zustand, wie das Ende der 20 Sekunden in `Open`. Die Plattform fragt sie über `deadline` ab.
+
+### Ereignisse und Aktionen
+
+`handle` bekommt ein `RoundEvent`:
+
+- `PlayerActed(player, action)`: Ein Spieler hat eine Aktion ausgeführt. Die Plattform reicht nur Aktionen weiter, die `allows` für diesen Spieler gerade erlaubt; alle anderen lehnt sie mit „Das ist gerade nicht erlaubt.“ ab, ohne dass sich etwas ändert.
+- `TimeUp()`: Das Zeitlimit aus `deadline` ist abgelaufen. Was dann geschieht, bestimmt der Rundentyp; in der Testrunde endet die Runde ohne Punkte.
+
+Die Aktionen sind die Werte von `RoundAction`. Heute gibt es `BUZZ`; das Handy schickt dafür die Nachricht `buzz`.
+
+### Sichten und verdeckte Inhalte
+
+`viewFor` beantwortet für jeden Empfänger einzeln, was er sieht. Die Plattform schickt nur diese Sicht, nie den Zustand selbst. Daraus folgen zwei Regeln für jeden Rundentyp:
+
+- Was verdeckt ist, steht in keiner Sicht, bis der Rundentyp es aufdeckt. Das gilt auch für den Raum-Admin, weil er mitspielt.
+- Was nur ein Team sehen darf, steht nur in den Sichten von Empfängern dieses Teams. `Viewer` nennt dafür Spitzname und Team des Empfängers.
+
+Die Testrunde hat nichts zu verbergen: Wer zuerst gebuzzert hat, sehen alle in `TestRoundView`.
+
+### Ende der Runde und Punkte
+
+Sobald `pointsOnceOver` Punkte liefert, ist die Runde zu Ende. Die Punkte gelten je Team und vor dem Multiplikator; ein Team, das fehlt, bekommt 0. Die Plattform nimmt sie mal den Multiplikator des Playlist-Eintrags in den Punktestand auf und beginnt die nächste Runde der Playlist oder zeigt nach der letzten das Ergebnis. Die Testrunde liefert bei `Won` nur das Team des ersten Buzzers und bei `TimedOut` eine leere Zuordnung.
+
+### Einhängen
+
+Ein Rundentyp ist eine Spring-Komponente. Die Plattform sammelt alle Komponenten, die `RoundType` implementieren, im Verzeichnis `RoundTypes`; daraus entsteht die Auswahl in der Lobby. Die Testrunde ist zusätzlich an die Einstellung `friendsduel.test-round.enabled` gebunden (`@ConditionalOnBooleanProperty`) und fehlt in der Auswahl, solange der Betreiber sie nicht einschaltet.
+
+## Der Vertrag in der Oberfläche
+
+Aus Records, deren Name auf `Settings` oder `View` endet und die unter `de.friendsduel.round` liegen, entstehen beim Bau TypeScript-Typen in `web/src/generated/messages.ts`, für die Testrunde `TestRoundSettings` und `TestRoundView`.
+
+Je Rundentyp gibt es in `web/src/rounds/roundTypes.ts` einen Eintrag in `ROUND_TYPE_BLOCKS` unter seiner `id`, mit diesen Bausteinen (`RoundTypeBlocks`):
+
+| Baustein         | Aufgabe                                                          | Testrunde                                       |
+| ---------------- | ---------------------------------------------------------------- | ----------------------------------------------- |
+| `summary`        | Kurzbeschreibung der Einstellungen in der Playlist               | „30 Punkte“                                     |
+| `SettingsFields` | Eingabefelder für die Einstellungen beim Hinzufügen zur Playlist | ein Zahlenfeld „Punkte“                         |
+| `PhoneView`      | Inhalt der Runde auf dem Handy, aus dem `content` der Sicht      | „Wer buzzert zuerst?“, danach „Anna war zuerst“ |
+
+Den Rahmen um den Inhalt stellt die Plattform: Punktestand beider Teams, Runde und Multiplikator, wer am Zug ist, Restzeit und unten den Bereich für die Eingabe. Den Buzzer zeigt sie, wenn `allows` dem Spieler `BUZZ` erlaubt. Die Restzeit zählt sie aus dem Zeitlimit und der Serverzeit herunter, die mit jeder Sicht kommen, sodass eine falsch gehende Geräteuhr nichts ausmacht.
+
+Bewegung gibt es nur in den Show-Momenten, und nur, wenn das Gerät Animationen nicht abgeschaltet hat. Die Testrunde lässt dafür „Anna war zuerst“ aufspringen; den Wechsel des Punktestands und den Druck auf den Buzzer inszeniert die Plattform.

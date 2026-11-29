@@ -11,6 +11,8 @@ const LOBBY_OF_ANNA_AND_BEN: RoomView = {
   type: 'roomView',
   code: 'K7PQM',
   phase: 'LOBBY',
+  serverTime: 0,
+  match: null,
   playlist: [],
   roundTypes: [],
   teams: [
@@ -43,6 +45,32 @@ const LOBBY_OF_ANNA_AND_BEN_SEEN_BY_ANNA: RoomView = {
   ],
 }
 
+const SERVER_TIME = Date.parse('2026-11-28T20:00:00Z')
+
+const ROUND_OF_ANNA_AND_BEN: RoomView = {
+  ...LOBBY_OF_ANNA_AND_BEN,
+  phase: 'ROUND',
+  serverTime: SERVER_TIME,
+  playlist: [{ roundType: 'testRound', settings: { points: 10 }, multiplier: 1 }],
+  match: {
+    scores: [
+      { team: 'RED', name: 'Rot', points: 0 },
+      { team: 'BLUE', name: 'Blau', points: 0 },
+    ],
+    round: {
+      number: 1,
+      count: 1,
+      multiplier: 1,
+      roundType: 'testRound',
+      deadline: SERVER_TIME + 15_000,
+      atTurn: ['Anna', 'Ben'],
+      allowedActions: ['BUZZ'],
+      content: { firstBuzzer: null },
+    },
+    winner: null,
+  },
+}
+
 describe('App', () => {
   beforeEach(() => {
     vi.stubGlobal('WebSocket', FakeWebSocket)
@@ -72,6 +100,8 @@ describe('App', () => {
         type: 'roomView',
         code: 'K7PQM',
         phase: 'LOBBY',
+        serverTime: 0,
+        match: null,
         playlist: [],
         roundTypes: [],
         teams: [
@@ -428,5 +458,44 @@ describe('App', () => {
 
     expect(screen.getByRole('button', { name: 'Raum eröffnen' })).toBeInTheDocument()
     expect(screen.queryByRole('status')).not.toBeInTheDocument()
+  })
+
+  it('counts down the remaining time of the server even when the clock of the device is minutes off', () => {
+    vi.useFakeTimers({ now: SERVER_TIME + 7 * 60_000 })
+    try {
+      render(<App />)
+
+      act(() => FakeWebSocket.latest.receive(ROUND_OF_ANNA_AND_BEN))
+      expect(screen.getByRole('timer', { name: 'Restzeit' })).toHaveTextContent('15')
+      act(() => vi.advanceTimersByTime(3_000))
+
+      expect(screen.getByRole('timer', { name: 'Restzeit' })).toHaveTextContent('12')
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('shows the result of the evening once the server reports it', () => {
+    render(<App />)
+
+    act(() =>
+      FakeWebSocket.latest.receive({
+        ...ROUND_OF_ANNA_AND_BEN,
+        phase: 'RESULT',
+        match: { ...ROUND_OF_ANNA_AND_BEN.match!, winner: 'BLUE' },
+      }),
+    )
+
+    expect(screen.getByRole('heading', { name: 'Blau gewinnt' })).toBeInTheDocument()
+  })
+
+  it('tells the server when the player buzzes', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    act(() => FakeWebSocket.latest.receive(ROUND_OF_ANNA_AND_BEN))
+
+    await user.click(screen.getByRole('button', { name: 'Buzzer' }))
+
+    expect(FakeWebSocket.latest.sent).toEqual([{ type: 'buzz' }])
   })
 })

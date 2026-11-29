@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react'
-import type { PlaylistEntryView } from '@/generated/messages'
+import type { PlaylistEntryView, RoundView } from '@/generated/messages'
 import { testRound } from '@/rounds/testRound'
 
 export type RoundSettings = PlaylistEntryView['settings']
@@ -9,9 +9,16 @@ export type SettingsFieldsProps = {
   onChange: (settings: RoundSettings) => void
 }
 
+export type RoundContent = RoundView['content']
+
+export type PhoneViewProps = {
+  content: RoundContent
+}
+
 export type RoundTypeBlocks = {
   summary: (settings: RoundSettings) => string
   SettingsFields: ComponentType<SettingsFieldsProps>
+  PhoneView: ComponentType<PhoneViewProps>
 }
 
 export const ROUND_TYPE_BLOCKS: Partial<Record<string, RoundTypeBlocks>> = {

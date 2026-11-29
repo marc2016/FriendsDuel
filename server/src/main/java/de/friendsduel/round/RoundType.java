@@ -1,6 +1,12 @@
 package de.friendsduel.round;
 
-public interface RoundType<S extends Record> {
+import de.friendsduel.room.Nickname;
+import de.friendsduel.room.Team;
+import java.time.Instant;
+import java.util.Map;
+import java.util.Optional;
+
+public interface RoundType<S extends Record, R> {
 
   String id();
 
@@ -10,5 +16,15 @@ public interface RoundType<S extends Record> {
 
   Class<S> settingsType();
 
-  Record start(S settings);
+  R start(S settings, RoundStart start);
+
+  R handle(R state, RoundEvent event);
+
+  boolean allows(R state, Nickname player, RoundAction action);
+
+  Record viewFor(R state, Viewer viewer);
+
+  Optional<Instant> deadline(R state);
+
+  Optional<Map<Team, Integer>> pointsOnceOver(R state);
 }

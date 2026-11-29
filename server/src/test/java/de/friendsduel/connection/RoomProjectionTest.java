@@ -10,6 +10,7 @@ import de.friendsduel.room.Player;
 import de.friendsduel.room.Room;
 import de.friendsduel.room.Team;
 import de.friendsduel.round.RoundTypes;
+import java.time.Instant;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import tools.jackson.databind.json.JsonMapper;
@@ -24,9 +25,9 @@ class RoomProjectionTest {
     var anna = new Player(new Nickname("Anna"), Team.RED, true, true);
     var ben = new Player(new Nickname("Ben"), Team.BLUE, false, true);
     var cleo = new Player(new Nickname("Cleo"), Team.RED, false, true);
-    var room = new Room("ABCDE", List.of(anna, ben, cleo), null, List.of());
+    var room = new Room("ABCDE", List.of(anna, ben, cleo), null, List.of(), null);
 
-    RoomView view = RoomProjection.viewFor(room, ben.nickname(), NO_ROUND_TYPES);
+    RoomView view = RoomProjection.viewFor(room, ben.nickname(), NO_ROUND_TYPES, Instant.EPOCH);
 
     assertThat(view.teams())
         .containsExactly(
@@ -43,9 +44,9 @@ class RoomProjectionTest {
   void lobbyViewShowsAPlayerWhoLostTheConnectionAsNotConnected() {
     var anna = new Player(new Nickname("Anna"), Team.RED, true, true);
     var ben = new Player(new Nickname("Ben"), Team.BLUE, false, false);
-    var room = new Room("ABCDE", List.of(anna, ben), null, List.of());
+    var room = new Room("ABCDE", List.of(anna, ben), null, List.of(), null);
 
-    RoomView view = RoomProjection.viewFor(room, anna.nickname(), NO_ROUND_TYPES);
+    RoomView view = RoomProjection.viewFor(room, anna.nickname(), NO_ROUND_TYPES, Instant.EPOCH);
 
     assertThat(view.teams())
         .extracting(TeamView::players)

@@ -1,22 +1,35 @@
 package de.friendsduel.room;
 
+import de.friendsduel.round.RoundAction;
+import de.friendsduel.round.RoundEvent;
+import de.friendsduel.round.RoundEvent.PlayerActed;
+import de.friendsduel.round.RoundEvent.TimeUp;
+import de.friendsduel.round.RoundStarter;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.function.Consumer;
+import java.util.function.Function;
 import java.util.function.UnaryOperator;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 public record Room(
-    String code, List<Player> players, Instant adminHandoverAt, List<PlaylistEntry> playlist) {
+    String code,
+    List<Player> players,
+    Instant adminHandoverAt,
+    List<PlaylistEntry> playlist,
+    Match match) {
 
   private static final int MAX_PLAYERS = 12;
   private static final Duration ADMIN_ABSENCE_LIMIT = Duration.ofMinutes(2);
 
   public static Room openedBy(String code, Nickname nickname, Team team) {
-    return new Room(code, List.of(new Player(nickname, team, true, true)), null, List.of());
+    return new Room(code, List.of(new Player(nickname, team, true, true)), null, List.of(), null);
   }
 
   public Room joinedBy(Nickname nickname, Team team) {
@@ -106,6 +119,75 @@ public record Room(
         entries -> entries.set(position, entries.get(position).withMultiplier(multiplier)));
   }
 
+  public Room startedBy(Nickname requester, Instant now, long seed, RoundStarter roundStarter) {
+    requireAdmin(requester);
+    if (match != null) {
+      throw new RejectionException("Der Abend läuft schon.");
+    }
+    if (playlist.isEmpty()) {
+      throw new RejectionException("Für den Abend ist mindestens eine Runde nötig.");
+    }
+    requireConnectedPlayerInEveryTeam();
+    return withMatch(Match.start(playlist.getFirst(), teams(), now, seed, roundStarter));
+  }
+
+  public Room withRoundActionBy(
+      Nickname player, RoundAction action, Instant now, RoundStarter roundStarter) {
+    if (phase() != RoomPhase.ROUND || !match.round().allows(player, action)) {
+      throw new RejectionException("Das ist gerade nicht erlaubt.");
+    }
+    return withRoundEvent(new PlayerActed(player, action), now, roundStarter);
+  }
+
+  public Room withRoundTimeUpIfDue(Instant now, RoundStarter roundStarter) {
+    return roundDeadline().filter(deadline -> !now.isBefore(deadline)).isPresent()
+        ? withRoundEvent(new TimeUp(), now, roundStarter)
+        : this;
+  }
+
+  public Optional<Instant> roundDeadline() {
+    return phase() == RoomPhase.ROUND ? match.deadline() : Optional.empty();
+  }
+
+  public RoomPhase phase() {
+    if (match == null) {
+      return RoomPhase.LOBBY;
+    }
+    return match.isOver() ? RoomPhase.RESULT : RoomPhase.ROUND;
+  }
+
+  public Optional<Team> teamOf(Nickname nickname) {
+    return players.stream()
+        .filter(player -> player.nickname().equals(nickname))
+        .map(Player::team)
+        .findFirst();
+  }
+
+  private Map<Team, List<Nickname>> teams() {
+    return Arrays.stream(Team.values())
+        .collect(
+            Collectors.toUnmodifiableMap(
+                Function.identity(),
+                team ->
+                    players.stream()
+                        .filter(player -> player.team() == team)
+                        .map(Player::nickname)
+                        .toList()));
+  }
+
+  private Room withRoundEvent(RoundEvent event, Instant now, RoundStarter roundStarter) {
+    Match after = match.after(event, playlist.get(match.roundIndex()).multiplier());
+    int nextIndex = after.roundIndex() + 1;
+    return withMatch(
+        after.isOver() && nextIndex < playlist.size()
+            ? after.withNextRound(playlist.get(nextIndex), teams(), now, roundStarter)
+            : after);
+  }
+
+  private Room withMatch(Match changedMatch) {
+    return new Room(code, players, adminHandoverAt, playlist, changedMatch);
+  }
+
   private Room withAdminRoleForTheConnectedPlayerLongestInTheRoom() {
     return players.stream()
         .filter(Player::connected)
@@ -122,22 +204,34 @@ public record Room(
   }
 
   private Room withPlayers(List<Player> changedPlayers) {
-    return new Room(code, changedPlayers, adminHandoverAt, playlist);
+    return new Room(code, changedPlayers, adminHandoverAt, playlist, match);
   }
 
   private Room withAdminHandoverAt(Instant moment) {
-    return new Room(code, players, moment, playlist);
+    return new Room(code, players, moment, playlist, match);
   }
 
   private Room withPlaylistEdited(Consumer<List<PlaylistEntry>> edit) {
+    if (match != null) {
+      throw new RejectionException("Während des Abends lässt sich die Playlist nicht ändern.");
+    }
     var changedPlaylist = new ArrayList<>(playlist);
     edit.accept(changedPlaylist);
-    return new Room(code, players, adminHandoverAt, List.copyOf(changedPlaylist));
+    return new Room(code, players, adminHandoverAt, List.copyOf(changedPlaylist), match);
   }
 
   private void requireAdmin(Nickname requester) {
     if (!isAdmin(requester)) {
       throw new RejectionException("Das darf nur der Raum-Admin.");
+    }
+  }
+
+  private void requireConnectedPlayerInEveryTeam() {
+    for (Team team : Team.values()) {
+      if (players.stream().noneMatch(player -> player.team() == team && player.connected())) {
+        throw new RejectionException(
+            "Team %s braucht noch einen verbundenen Spieler.".formatted(team.displayName()));
+      }
     }
   }
 

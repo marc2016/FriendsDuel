@@ -78,10 +78,15 @@
           <classPatterns>
             <pattern>de.friendsduel.protocol.*</pattern>
             <pattern>de.friendsduel.round.**Settings</pattern>
+            <pattern>de.friendsduel.round.**View</pattern>
           </classPatterns>
           <outputKind>module</outputKind>
           <outputFileType>implementationFile</outputFileType>
           <mapEnum>asUnion</mapEnum>
+          <nullableAnnotations>
+            <annotation>org.jspecify.annotations.Nullable</annotation>
+          </nullableAnnotations>
+          <nullabilityDefinition>nullUnion</nullabilityDefinition>
           <noFileComment>true</noFileComment>
           <loggingLevel>Warning</loggingLevel>
           <outputFile>${project.basedir}/../web/src/generated/messages.ts</outputFile>

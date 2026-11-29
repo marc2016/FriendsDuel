@@ -1,12 +1,29 @@
 package de.friendsduel.round.testround;
 
+import de.friendsduel.room.Nickname;
+import de.friendsduel.room.Team;
+import de.friendsduel.round.RoundAction;
+import de.friendsduel.round.RoundEvent;
+import de.friendsduel.round.RoundEvent.PlayerActed;
+import de.friendsduel.round.RoundEvent.TimeUp;
+import de.friendsduel.round.RoundStart;
 import de.friendsduel.round.RoundType;
+import de.friendsduel.round.Viewer;
+import de.friendsduel.round.testround.TestRound.Open;
+import de.friendsduel.round.testround.TestRound.TimedOut;
+import de.friendsduel.round.testround.TestRound.Won;
+import java.time.Duration;
+import java.time.Instant;
+import java.util.Map;
+import java.util.Optional;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBooleanProperty;
 import org.springframework.stereotype.Component;
 
 @Component
 @ConditionalOnBooleanProperty("friendsduel.test-round.enabled")
-class TestRoundType implements RoundType<TestRoundSettings> {
+class TestRoundType implements RoundType<TestRoundSettings, TestRound> {
+
+  private static final Duration TIME_LIMIT = Duration.ofSeconds(20);
 
   @Override
   public String id() {
@@ -29,7 +46,53 @@ class TestRoundType implements RoundType<TestRoundSettings> {
   }
 
   @Override
-  public Record start(TestRoundSettings settings) {
-    return new TestRound(settings.points());
+  public TestRound start(TestRoundSettings settings, RoundStart start) {
+    return new Open(settings.points(), start.teams(), start.at().plus(TIME_LIMIT));
+  }
+
+  @Override
+  public TestRound handle(TestRound state, RoundEvent event) {
+    return switch (event) {
+      case PlayerActed acted ->
+          state instanceof Open open
+              ? new Won(open.points(), acted.player(), teamOf(open, acted.player()).orElseThrow())
+              : state;
+      case TimeUp timeUp -> state instanceof Open ? new TimedOut() : state;
+    };
+  }
+
+  @Override
+  public boolean allows(TestRound state, Nickname player, RoundAction action) {
+    return state instanceof Open open && teamOf(open, player).isPresent();
+  }
+
+  @Override
+  public TestRoundView viewFor(TestRound state, Viewer viewer) {
+    return switch (state) {
+      case Open open -> new TestRoundView(null);
+      case Won won -> new TestRoundView(won.firstBuzzer().value());
+      case TimedOut timedOut -> new TestRoundView(null);
+    };
+  }
+
+  @Override
+  public Optional<Instant> deadline(TestRound state) {
+    return state instanceof Open open ? Optional.of(open.deadline()) : Optional.empty();
+  }
+
+  @Override
+  public Optional<Map<Team, Integer>> pointsOnceOver(TestRound state) {
+    return switch (state) {
+      case Open open -> Optional.empty();
+      case Won won -> Optional.of(Map.of(won.team(), won.points()));
+      case TimedOut timedOut -> Optional.of(Map.of());
+    };
+  }
+
+  private static Optional<Team> teamOf(Open open, Nickname player) {
+    return open.teams().entrySet().stream()
+        .filter(team -> team.getValue().contains(player))
+        .map(Map.Entry::getKey)
+        .findFirst();
   }
 }

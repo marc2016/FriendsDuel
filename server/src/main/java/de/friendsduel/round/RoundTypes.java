@@ -11,23 +11,23 @@ import tools.jackson.databind.DatabindException;
 import tools.jackson.databind.json.JsonMapper;
 
 @Component
-public class RoundTypes {
+public class RoundTypes implements RoundStarter {
 
   private static final TypeReference<Map<String, Object>> SETTINGS = new TypeReference<>() {};
 
-  private final List<RoundType<?>> available;
+  private final List<RoundType<?, ?>> available;
   private final JsonMapper json;
 
-  public RoundTypes(List<RoundType<?>> available, JsonMapper json) {
+  public RoundTypes(List<RoundType<?, ?>> available, JsonMapper json) {
     this.available = List.copyOf(available);
     this.json = json;
   }
 
-  public List<RoundType<?>> available() {
+  public List<RoundType<?, ?>> available() {
     return available;
   }
 
-  public Map<String, Object> defaultSettingsOf(RoundType<?> roundType) {
+  public Map<String, Object> defaultSettingsOf(RoundType<?, ?> roundType) {
     return json.convertValue(roundType.defaultSettings(), SETTINGS);
   }
 
@@ -35,16 +35,18 @@ public class RoundTypes {
     return json.convertValue(settingsFor(roundType(roundTypeId), settings), SETTINGS);
   }
 
-  public Record start(PlaylistEntry entry) {
-    return startWith(roundType(entry.roundType()), entry.settings());
+  @Override
+  public Round<?> start(PlaylistEntry entry, RoundStart start) {
+    return startWith(roundType(entry.roundType()), entry.settings(), start);
   }
 
-  private <S extends Record> Record startWith(
-      RoundType<S> roundType, Map<String, Object> settings) {
-    return roundType.start(settingsFor(roundType, settings));
+  private <S extends Record, R> Round<R> startWith(
+      RoundType<S, R> roundType, Map<String, Object> settings, RoundStart start) {
+    return new Round<>(roundType, roundType.start(settingsFor(roundType, settings), start));
   }
 
-  private <S extends Record> S settingsFor(RoundType<S> roundType, Map<String, Object> settings) {
+  private <S extends Record> S settingsFor(
+      RoundType<S, ?> roundType, Map<String, Object> settings) {
     if (settings == null) {
       throw settingsNotFitting(roundType);
     }
@@ -61,12 +63,12 @@ public class RoundTypes {
         : Optional.empty();
   }
 
-  private static RejectionException settingsNotFitting(RoundType<?> roundType) {
+  private static RejectionException settingsNotFitting(RoundType<?, ?> roundType) {
     return new RejectionException(
         "Diese Einstellungen passen nicht zum Rundentyp „%s“.".formatted(roundType.name()));
   }
 
-  private RoundType<?> roundType(String roundTypeId) {
+  private RoundType<?, ?> roundType(String roundTypeId) {
     return available.stream()
         .filter(roundType -> roundType.id().equals(roundTypeId))
         .findFirst()

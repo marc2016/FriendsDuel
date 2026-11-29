@@ -1,6 +1,7 @@
 package de.friendsduel.connection;
 
 import de.friendsduel.protocol.AddPlaylistEntry;
+import de.friendsduel.protocol.Buzz;
 import de.friendsduel.protocol.ChangeTeam;
 import de.friendsduel.protocol.ClientMessage;
 import de.friendsduel.protocol.FindRoom;
@@ -18,16 +19,21 @@ import de.friendsduel.protocol.RoomFound;
 import de.friendsduel.protocol.RoomLeft;
 import de.friendsduel.protocol.SeatGranted;
 import de.friendsduel.protocol.SetMultiplier;
+import de.friendsduel.protocol.StartMatch;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Room;
 import de.friendsduel.room.RoomRegistry;
+import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundTypes;
 import java.time.Clock;
 import java.time.Instant;
 import java.util.Map;
+import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.BiFunction;
+import java.util.function.UnaryOperator;
 import org.springframework.stereotype.Component;
 import org.springframework.web.socket.CloseStatus;
 import org.springframework.web.socket.TextMessage;
@@ -147,6 +153,20 @@ class RoomSocketHandler extends TextWebSocketHandler {
               (room, requester) ->
                   room.withMultiplierSetBy(
                       requester, setMultiplier.position(), setMultiplier.multiplier()));
+      case StartMatch startMatch ->
+          changeRoomOf(
+              session,
+              (room, requester) ->
+                  room.startedBy(
+                      requester,
+                      clock.instant(),
+                      ThreadLocalRandom.current().nextLong(),
+                      roundTypes));
+      case Buzz buzz ->
+          changeRoomOf(
+              session,
+              (room, requester) ->
+                  room.withRoundActionBy(requester, RoundAction.BUZZ, clock.instant(), roundTypes));
     }
   }
 
@@ -157,8 +177,33 @@ class RoomSocketHandler extends TextWebSocketHandler {
         seat.roomCode(),
         () ->
             participants.showToEveryoneIn(
-                rooms.change(
+                changeKeepingTime(
                     seat.roomCode(), room -> changeByRequester.apply(room, seat.nickname()))));
+  }
+
+  private Room changeKeepingTime(String roomCode, UnaryOperator<Room> change) {
+    Room before = rooms.find(roomCode);
+    Room after = rooms.change(roomCode, change);
+    scheduleRoundTimeUpIfNew(before, after);
+    return after;
+  }
+
+  private void scheduleRoundTimeUpIfNew(Room before, Room after) {
+    after
+        .roundDeadline()
+        .filter(deadline -> !before.roundDeadline().equals(Optional.of(deadline)))
+        .ifPresent(deadline ->
+            timer.schedule(
+                deadline, () -> inTurnOf(after.code(), () -> endRoundIfTimeUp(after.code()))));
+  }
+
+  private void endRoundIfTimeUp(String roomCode) {
+    Room before = rooms.find(roomCode);
+    Room after =
+        changeKeepingTime(roomCode, room -> room.withRoundTimeUpIfDue(clock.instant(), roundTypes));
+    if (!after.equals(before)) {
+      participants.showToEveryoneIn(after);
+    }
   }
 
   // Events of one room are handled one after the other, each including the views it causes.

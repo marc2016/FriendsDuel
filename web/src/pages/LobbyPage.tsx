@@ -18,6 +18,7 @@ type LobbyPageProps = AdminControls &
     room: RoomView
     onChangeTeam: (team: Team) => void
     onLeave: () => void
+    onStartMatch: () => void
     problem?: string
   }
 
@@ -27,6 +28,7 @@ export function LobbyPage({
   onLeave,
   onRemovePlayer,
   onMovePlayer,
+  onStartMatch,
   problem,
   ...playlistControls
 }: LobbyPageProps) {
@@ -54,6 +56,7 @@ export function LobbyPage({
         ))}
       </div>
       <Playlist room={room} controls={viewerIsAdmin ? playlistControls : undefined} />
+      {viewerIsAdmin && <Button onClick={onStartMatch}>Abend starten</Button>}
       {problem && <Problem>{problem}</Problem>}
       <Button variant="secondary" className="mt-auto" onClick={onLeave}>
         Raum verlassen

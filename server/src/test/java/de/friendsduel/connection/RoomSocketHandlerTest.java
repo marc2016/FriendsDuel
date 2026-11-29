@@ -54,7 +54,7 @@ class RoomSocketHandlerTest {
       new RoomSocketHandler(
           JSON,
           new RoomRegistry(),
-          new Participants(JSON, NO_ROUND_TYPES),
+          new Participants(JSON, NO_ROUND_TYPES, Clock.systemUTC()),
           Clock.systemUTC(),
           (moment, action) -> {},
           NO_ROUND_TYPES);

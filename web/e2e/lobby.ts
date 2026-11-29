@@ -1,15 +1,21 @@
-import { expect, type Browser, type BrowserContext, type Page } from '@playwright/test'
+import {
+  expect,
+  type Browser,
+  type BrowserContext,
+  type BrowserContextOptions,
+  type Page,
+} from '@playwright/test'
 
 const openDevices: BrowserContext[] = []
 
-export async function device(browser: Browser) {
-  const context = await browser.newContext()
+export async function device(browser: Browser, options?: BrowserContextOptions) {
+  const context = await browser.newContext(options)
   openDevices.push(context)
   return context
 }
 
-export async function phone(browser: Browser) {
-  return (await device(browser)).newPage()
+export async function phone(browser: Browser, options?: BrowserContextOptions) {
+  return (await device(browser, options)).newPage()
 }
 
 export async function closeOpenDevices() {

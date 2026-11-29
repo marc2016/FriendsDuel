@@ -1,0 +1,94 @@
+package de.friendsduel.room;
+
+import de.friendsduel.round.Round;
+import de.friendsduel.round.RoundAction;
+import de.friendsduel.round.RoundEvent;
+import de.friendsduel.round.RoundEvent.PlayerActed;
+import de.friendsduel.round.RoundEvent.TimeUp;
+import de.friendsduel.round.RoundStart;
+import de.friendsduel.round.RoundType;
+import de.friendsduel.round.Viewer;
+import java.time.Instant;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+
+final class BuzzForPointsRound
+    implements RoundType<BuzzForPointsRound.Settings, BuzzForPointsRound.State> {
+
+  record Settings(int points) {}
+
+  record State(int points, Map<Team, List<Nickname>> teams, Team winner) {}
+
+  private static final BuzzForPointsRound TYPE = new BuzzForPointsRound();
+
+  static Round<?> start(PlaylistEntry entry, RoundStart start) {
+    int points = ((Number) entry.settings().get("points")).intValue();
+    return new Round<>(TYPE, TYPE.start(new Settings(points), start));
+  }
+
+  static PlaylistEntry entryOf(int points) {
+    return new PlaylistEntry("buzzForPoints", Map.of("points", points), 1);
+  }
+
+  @Override
+  public String id() {
+    return "buzzForPoints";
+  }
+
+  @Override
+  public String name() {
+    return "Punkte für den Buzzer";
+  }
+
+  @Override
+  public Settings defaultSettings() {
+    return new Settings(10);
+  }
+
+  @Override
+  public Class<Settings> settingsType() {
+    return Settings.class;
+  }
+
+  @Override
+  public State start(Settings settings, RoundStart start) {
+    return new State(settings.points(), start.teams(), null);
+  }
+
+  @Override
+  public State handle(State state, RoundEvent event) {
+    return switch (event) {
+      case TimeUp timeUp -> state;
+      case PlayerActed acted ->
+          new State(
+              state.points(),
+              state.teams(),
+              state.teams().entrySet().stream()
+                  .filter(team -> team.getValue().contains(acted.player()))
+                  .map(Map.Entry::getKey)
+                  .findFirst()
+                  .orElseThrow());
+    };
+  }
+
+  @Override
+  public boolean allows(State state, Nickname player, RoundAction action) {
+    return state.winner() == null;
+  }
+
+  @Override
+  public Record viewFor(State state, Viewer viewer) {
+    return state;
+  }
+
+  @Override
+  public Optional<Instant> deadline(State state) {
+    return Optional.empty();
+  }
+
+  @Override
+  public Optional<Map<Team, Integer>> pointsOnceOver(State state) {
+    return Optional.ofNullable(state.winner()).map(winner -> Map.of(winner, state.points()));
+  }
+}

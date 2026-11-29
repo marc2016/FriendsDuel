@@ -19,6 +19,8 @@ const room: RoomView = {
   type: 'roomView',
   code: 'K7PQM',
   phase: 'LOBBY',
+  serverTime: 0,
+  match: null,
   playlist: [],
   roundTypes: [],
   teams: [
@@ -315,6 +317,22 @@ describe('LobbyPage', () => {
     expect(onAddPlaylistEntry).toHaveBeenCalledExactlyOnceWith('guessingRound', { guesses: 3 })
   })
 
+  it('lets the room admin start the evening', async () => {
+    const user = userEvent.setup()
+    const onStartMatch = vi.fn()
+    renderLobby({ room: roomWithPlaylistSeenByItsAdmin, onStartMatch })
+
+    await user.click(screen.getByRole('button', { name: 'Abend starten' }))
+
+    expect(onStartMatch).toHaveBeenCalledOnce()
+  })
+
+  it('offers an ordinary player no way to start the evening', () => {
+    renderLobby({ room: roomWithPlaylist })
+
+    expect(screen.queryByRole('button', { name: 'Abend starten' })).toBeNull()
+  })
+
   it('shows why the server rejected a lobby action', () => {
     renderLobby({ problem: 'Das darf nur der Raum-Admin.' })
 
@@ -338,6 +356,7 @@ function lobbyWith(props: Partial<ComponentProps<typeof LobbyPage>>) {
       onRemovePlaylistEntry={vi.fn()}
       onMovePlaylistEntry={vi.fn()}
       onSetMultiplier={vi.fn()}
+      onStartMatch={vi.fn()}
       {...props}
     />
   )

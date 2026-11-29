@@ -3,9 +3,16 @@ package de.friendsduel.round.testround;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import de.friendsduel.room.Nickname;
 import de.friendsduel.room.PlaylistEntry;
 import de.friendsduel.room.RejectionException;
+import de.friendsduel.room.Team;
+import de.friendsduel.round.Round;
+import de.friendsduel.round.RoundAction;
+import de.friendsduel.round.RoundEvent.PlayerActed;
+import de.friendsduel.round.RoundStart;
 import de.friendsduel.round.RoundTypes;
+import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
@@ -16,11 +23,35 @@ class TestRoundTypeTest {
   private final RoundTypes roundTypes =
       new RoundTypes(List.of(new TestRoundType()), JsonMapper.builder().build());
 
+  private static final Nickname ANNA = new Nickname("Anna");
+  private static final RoundStart ANNA_IN_RED_AND_BEN_IN_BLUE =
+      new RoundStart(
+          Map.of(Team.RED, List.of(ANNA), Team.BLUE, List.of(new Nickname("Ben"))),
+          Instant.EPOCH,
+          7);
+
   @Test
   void roundStartedFromAPlaylistEntryAwardsThePointsSetAtTheEntry() {
     var entry = new PlaylistEntry("testRound", Map.of("points", 30), 1);
 
-    assertThat(roundTypes.start(entry)).isEqualTo(new TestRound(30));
+    Round<?> round =
+        roundTypes
+            .start(entry, ANNA_IN_RED_AND_BEN_IN_BLUE)
+            .after(new PlayerActed(ANNA, RoundAction.BUZZ));
+
+    assertThat(round.pointsOnceOver()).contains(Map.of(Team.RED, 30));
+  }
+
+  @Test
+  void afterTheFirstBuzzNobodyMayBuzzAnyMore() {
+    Round<?> round =
+        roundTypes
+            .start(
+                new PlaylistEntry("testRound", Map.of("points", 10), 1),
+                ANNA_IN_RED_AND_BEN_IN_BLUE)
+            .after(new PlayerActed(ANNA, RoundAction.BUZZ));
+
+    assertThat(round.allows(new Nickname("Ben"), RoundAction.BUZZ)).isFalse();
   }
 
   @Test

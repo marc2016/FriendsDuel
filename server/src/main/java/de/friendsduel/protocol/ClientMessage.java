@@ -16,7 +16,9 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
   @JsonSubTypes.Type(value = AddPlaylistEntry.class, name = "addPlaylistEntry"),
   @JsonSubTypes.Type(value = RemovePlaylistEntry.class, name = "removePlaylistEntry"),
   @JsonSubTypes.Type(value = MovePlaylistEntry.class, name = "movePlaylistEntry"),
-  @JsonSubTypes.Type(value = SetMultiplier.class, name = "setMultiplier")
+  @JsonSubTypes.Type(value = SetMultiplier.class, name = "setMultiplier"),
+  @JsonSubTypes.Type(value = StartMatch.class, name = "startMatch"),
+  @JsonSubTypes.Type(value = Buzz.class, name = "buzz")
 })
 public sealed interface ClientMessage
     permits OpenRoom,
@@ -30,4 +32,6 @@ public sealed interface ClientMessage
         AddPlaylistEntry,
         RemovePlaylistEntry,
         MovePlaylistEntry,
-        SetMultiplier {}
+        SetMultiplier,
+        StartMatch,
+        Buzz {}

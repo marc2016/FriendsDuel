@@ -32,6 +32,7 @@ function sendOnceConnected(connection: WebSocket, data: string, onFailure: () =>
 export function useRoomConnection() {
   const socket = useRef<WebSocket | null>(null)
   const [room, setRoom] = useState<RoomView | null>(null)
+  const [serverClockOffset, setServerClockOffset] = useState(0)
   const [foundRoomCode, setFoundRoomCode] = useState<string>()
   const [problem, setProblem] = useState<string>()
   const [notice, setNotice] = useState<string>()
@@ -69,6 +70,7 @@ export function useRoomConnection() {
         if (message.type === 'roomView') {
           setNotice(undefined)
           setRoom(message)
+          setServerClockOffset(message.serverTime - Date.now())
         } else if (message.type === 'seatGranted') {
           rememberSessionKey(message.sessionKey)
         } else if (message.type === 'roomFound') {
@@ -110,5 +112,5 @@ export function useRoomConnection() {
     }
   }, [])
 
-  return { room, foundRoomCode, problem, notice, send }
+  return { room, serverClockOffset, foundRoomCode, problem, notice, send }
 }

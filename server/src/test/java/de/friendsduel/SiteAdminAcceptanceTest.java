@@ -169,7 +169,7 @@ class SiteAdminAcceptanceTest {
 
       String code = anna.openRoom("Anna");
 
-      assertThat(roomIn(siteAdmin.nextMessageOfType("roomOverview"), code)).isPresent();
+      await().until(() -> roomIn(siteAdmin.nextMessageOfType("roomOverview"), code).isPresent());
     }
   }
 
@@ -207,7 +207,7 @@ class SiteAdminAcceptanceTest {
       assertThat(anna.nextMessageOfType("roomClosed")).isNotNull();
       assertThat(ben.nextMessageOfType("roomClosed")).isNotNull();
       assertThat(tv.nextMessageOfType("roomClosed")).isNotNull();
-      assertThat(roomIn(siteAdmin.nextMessageOfType("roomOverview"), code)).isEmpty();
+      await().until(() -> roomIn(siteAdmin.nextMessageOfType("roomOverview"), code).isEmpty());
       assertThat(anna.findRoom(code).get("message").asString())
           .isEqualTo("Diesen Raum gibt es nicht. Prüfe den Code oder eröffne selbst einen Raum.");
     }

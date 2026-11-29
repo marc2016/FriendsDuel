@@ -1,14 +1,11 @@
 package de.friendsduel.siteadmin;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
 
-import java.time.Clock;
+import de.friendsduel.ArtificialTime;
 import java.time.Duration;
-import java.time.Instant;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 class SiteAdminSignInTest {
@@ -16,14 +13,8 @@ class SiteAdminSignInTest {
   private static final String SECRET = "geheim";
   private static final String ORIGIN = "203.0.113.1";
 
-  private final Clock clock = mock(Clock.class);
-  private final SiteAdminSignIn signIn = new SiteAdminSignIn(SECRET, clock);
-  private Instant now = Instant.parse("2026-11-28T20:00:00Z");
-
-  @BeforeEach
-  void letTheClockTellNow() {
-    when(clock.instant()).thenAnswer(invocation -> now);
-  }
+  private final ArtificialTime time = new ArtificialTime();
+  private final SiteAdminSignIn signIn = new SiteAdminSignIn(SECRET, time);
 
   @Test
   void onlyWrongSecretsInARowLockTheOrigin() {
@@ -37,7 +28,7 @@ class SiteAdminSignInTest {
   @Test
   void onceALockIsOverWrongSecretsAreCountedAfresh() {
     failTimes(5);
-    now = now.plus(Duration.ofMinutes(5));
+    time.advanceBy(Duration.ofMinutes(5));
     failTimes(1);
 
     assertThatCode(() -> signIn.signIn(ORIGIN, SECRET)).doesNotThrowAnyException();
@@ -46,6 +37,16 @@ class SiteAdminSignInTest {
   @Test
   void aMissingSecretIsAWrongOne() {
     assertThatThrownBy(() -> signIn.signIn(ORIGIN, null)).hasMessage("Das Geheimnis stimmt nicht.");
+  }
+
+  @Test
+  void forgetsAnOriginOnceItsLockIsOver() {
+    failTimes(5);
+    time.advanceBy(Duration.ofMinutes(5));
+
+    signIn.signIn("203.0.113.2", SECRET);
+
+    assertThat(signIn.rememberedOrigins()).isZero();
   }
 
   private void failTimes(int attempts) {

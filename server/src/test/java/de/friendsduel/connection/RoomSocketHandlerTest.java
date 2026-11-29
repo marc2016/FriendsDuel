@@ -11,14 +11,17 @@ import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.inOrder;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.timeout;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 import de.friendsduel.room.InMemoryRoomStore;
 import de.friendsduel.room.RoomRegistry;
 import de.friendsduel.round.RoundTypes;
 import de.friendsduel.siteadmin.SiteAdminSignIn;
 import java.io.IOException;
+import java.net.InetSocketAddress;
 import java.time.Clock;
 import java.util.List;
 import java.util.concurrent.CountDownLatch;
@@ -27,6 +30,7 @@ import java.util.concurrent.atomic.AtomicReference;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.mockito.InOrder;
+import org.springframework.http.HttpHeaders;
 import org.springframework.web.socket.CloseStatus;
 import org.springframework.web.socket.TextMessage;
 import org.springframework.web.socket.WebSocketSession;
@@ -44,6 +48,13 @@ class RoomSocketHandlerTest {
       {"type":"openRoom","nickname":"Anna","team":"RED"}
       """;
 
+  private static final String SITE_ADMIN_SECRET = "geheim";
+  private static final String SIGN_IN_AS_SITE_ADMIN =
+      """
+      {"type":"signInAsSiteAdmin","secret":"%s"}
+      """
+          .formatted(SITE_ADMIN_SECRET);
+
   private static final String LEAVE_ROOM =
       """
       {"type":"leaveRoom"}
@@ -54,16 +65,18 @@ class RoomSocketHandlerTest {
       """;
 
   private final RoomRegistry rooms = new RoomRegistry(new InMemoryRoomStore(), Clock.systemUTC());
+  private final Participants participants =
+      new Participants(JSON, NO_ROUND_TYPES, Clock.systemUTC(), new InMemorySeatKeyStore());
   private final RoomSocketHandler handler =
       new RoomSocketHandler(
           JSON,
           rooms,
-          new Participants(
-              JSON, NO_ROUND_TYPES, Clock.systemUTC(), new InMemorySeatKeyStore(), rooms),
+          participants,
           Clock.systemUTC(),
           (moment, action) -> {},
           NO_ROUND_TYPES,
-          new SiteAdminSignIn("", Clock.systemUTC()));
+          new SiteAdminSignIn(SITE_ADMIN_SECRET, Clock.systemUTC()),
+          new SiteAdmins(rooms, participants));
 
   @Test
   void aBrokenConnectionDoesNotKeepTheOtherParticipantsFromSeeingChanges() throws Exception {
@@ -380,6 +393,43 @@ class RoomSocketHandlerTest {
     assertThat(lastMessageTo(anna).get("type").asString()).isEqualTo("rejected");
     assertThat(lastMessageTo(anna).get("message").asString())
         .isEqualTo("Du bist bereits in einem Raum.");
+  }
+
+  @Test
+  void aSiteAdminWhoseConnectionStallsHoldsUpNoRoomAndStillGetsTheCurrentOverviewAfterwards()
+      throws Exception {
+    WebSocketSession siteAdmin = connectionFrom("203.0.113.1");
+    WebSocketSession anna = mock(WebSocketSession.class);
+    var stall = new CountDownLatch(1);
+    doAnswer(
+            writing -> {
+              stall.await();
+              return null;
+            })
+        .when(siteAdmin)
+        .sendMessage(any());
+    Thread.ofPlatform().start(() -> receiveUnchecked(siteAdmin, SIGN_IN_AS_SITE_ADMIN));
+    verify(siteAdmin, timeout(5_000)).sendMessage(any());
+
+    Thread opening = Thread.ofPlatform().start(() -> receiveUnchecked(anna, OPEN_ROOM_AS_ANNA));
+    opening.join(2_000);
+    boolean openedWhileTheSiteAdminStalled = !opening.isAlive();
+    stall.countDown();
+
+    assertThat(openedWhileTheSiteAdminStalled).isTrue();
+    String code = lastMessageTo(anna).get("code").asString();
+    await()
+        .atMost(5, SECONDS)
+        .untilAsserted(() ->
+            assertThat(lastMessageTo(siteAdmin).get("rooms").findValuesAsString("code"))
+                .contains(code));
+  }
+
+  private static WebSocketSession connectionFrom(String address) {
+    WebSocketSession connection = mock(WebSocketSession.class);
+    when(connection.getHandshakeHeaders()).thenReturn(new HttpHeaders());
+    when(connection.getRemoteAddress()).thenReturn(new InetSocketAddress(address, 50_000));
+    return connection;
   }
 
   private void receiveUnchecked(WebSocketSession from, String json) {

@@ -12,7 +12,11 @@ import {
   roomCode,
   scoreboardOf,
 } from './lobby'
-import { connectionSwitchOf, expectTextContrastOfAtLeast4_5 } from './helpers'
+import {
+  connectionSwitchOf,
+  expectNoHorizontalScrolling,
+  expectTextContrastOfAtLeast4_5,
+} from './helpers'
 
 test.afterEach(closeOpenDevices)
 
@@ -37,13 +41,6 @@ async function expectAllInViewWithoutScrolling(screen: Page, ...shown: string[])
   for (const region of shown) {
     await expect(screen.getByRole('region', { name: region })).toBeInViewport({ ratio: 1 })
   }
-}
-
-async function expectNoSidewaysScrolling(screen: Page) {
-  const across = await screen.evaluate(
-    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-  )
-  expect(across).toBe(0)
 }
 
 function textOutsideTheScreen(screen: Page) {
@@ -158,14 +155,14 @@ test('a spectator view opened on a 360 × 640 phone does not scroll sideways', a
   await joinRoom(ben, 'Ben', 'Blau')
   await watch(screen, anna)
   await expect(playersIn(screen, 'Blau')).toHaveText(['Ben'])
-  await expectNoSidewaysScrolling(screen)
+  await expectNoHorizontalScrolling(screen)
 
   await addTestRound(anna, 30)
   await anna.getByRole('button', { name: 'Abend starten' }).click()
   await expect(screen.getByText('Runde 1 von 1')).toBeVisible()
-  await expectNoSidewaysScrolling(screen)
+  await expectNoHorizontalScrolling(screen)
 
   await ben.getByRole('button', { name: 'Buzzer' }).click()
   await expect(screen.getByRole('heading', { name: 'Blau gewinnt' })).toBeVisible()
-  await expectNoSidewaysScrolling(screen)
+  await expectNoHorizontalScrolling(screen)
 })

@@ -45,7 +45,7 @@ public record Room(
         null);
   }
 
-  Room withOpeningAt(Instant moment) {
+  Room withOpenedAndLastActiveAt(Instant moment) {
     return new Room(
         code, players, adminHandoverAt, nobodyConnectedSince, playlist, match, moment, moment);
   }

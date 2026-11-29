@@ -264,6 +264,12 @@ final class BrowserConnection implements AutoCloseable {
     return message;
   }
 
+  void expectNoFurtherMessage() throws InterruptedException {
+    assertThat(received.poll(300, TimeUnit.MILLISECONDS))
+        .as("further message from server")
+        .isNull();
+  }
+
   String sessionKey() {
     return sessionKey;
   }

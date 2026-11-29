@@ -9,8 +9,7 @@ import {
   roomCode,
 } from './lobby'
 import { expectNoHorizontalScrolling, expectTextContrastOfAtLeast4_5 } from './helpers'
-
-const SITE_ADMIN_SECRET = 'sesam-oeffne-dich'
+import { SITE_ADMIN_SECRET } from './siteAdminSecret'
 
 test.afterEach(closeOpenDevices)
 
@@ -40,7 +39,7 @@ test('the site admin sees a new room appear by itself and closes it, which sends
   await followInvitation(tv, anna)
   await tv.getByRole('button', { name: 'Zuschauen' }).click()
   await expect(tv.getByRole('main', { name: 'Zuschaueransicht' })).toBeVisible()
-  await expect(room.getByRole('definition').nth(2)).toHaveText('2')
+  await expect(room.locator('dt:text-is("Verbunden") + dd')).toHaveText('2')
 
   await room.getByRole('button', { name: 'Schließen' }).click()
   await room.getByRole('button', { name: 'Abbrechen' }).click()

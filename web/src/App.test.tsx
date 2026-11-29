@@ -1114,4 +1114,57 @@ describe('App', () => {
       vi.useRealTimers()
     }
   })
+
+  it('marks the overview of the admin area as not current while the connection is lost', async () => {
+    const user = userEvent.setup()
+    window.history.replaceState(null, '', '/admin')
+    render(<App />)
+    await user.type(screen.getByLabelText('Geheimnis'), 'Sesam öffne dich')
+    await user.click(screen.getByRole('button', { name: 'Anmelden' }))
+    act(() => FakeWebSocket.latest.receive({ type: 'roomOverview', rooms: [ROOM_K7PQM] }))
+    vi.useFakeTimers()
+    try {
+      act(() => FakeWebSocket.latest.fail())
+
+      expect(screen.getByRole('status')).toHaveTextContent(
+        'Keine Verbindung zum Server. Die Übersicht ist nicht aktuell.',
+      )
+      act(() => vi.advanceTimersByTime(RECONNECT_DELAY_MILLIS))
+      act(() => FakeWebSocket.latest.open())
+      act(() => FakeWebSocket.latest.receive({ type: 'roomOverview', rooms: [ROOM_K7PQM] }))
+      expect(screen.queryByRole('status')).not.toBeInTheDocument()
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('returns to the sign-in of the admin area with the reason when signing in again after a lost connection is rejected', async () => {
+    const user = userEvent.setup()
+    window.history.replaceState(null, '', '/admin')
+    render(<App />)
+    await user.type(screen.getByLabelText('Geheimnis'), 'Sesam öffne dich')
+    await user.click(screen.getByRole('button', { name: 'Anmelden' }))
+    act(() => FakeWebSocket.latest.receive({ type: 'roomOverview', rooms: [ROOM_K7PQM] }))
+    vi.useFakeTimers()
+    try {
+      act(() => FakeWebSocket.latest.fail())
+      act(() => vi.advanceTimersByTime(RECONNECT_DELAY_MILLIS))
+      act(() => FakeWebSocket.latest.open())
+
+      act(() =>
+        FakeWebSocket.latest.receive({
+          type: 'rejected',
+          message: 'Der Admin-Bereich ist nicht eingerichtet.',
+        }),
+      )
+
+      expect(screen.getByLabelText('Geheimnis')).toBeInTheDocument()
+      expect(screen.getByRole('alert')).toHaveTextContent(
+        'Der Admin-Bereich ist nicht eingerichtet.',
+      )
+      expect(screen.queryByRole('region', { name: 'Raum K7PQM' })).not.toBeInTheDocument()
+    } finally {
+      vi.useRealTimers()
+    }
+  })
 })

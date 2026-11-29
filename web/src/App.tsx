@@ -15,15 +15,23 @@ import { SiteAdminPage } from '@/pages/SiteAdminPage'
 import { SpectatorPage, SpectatorWaitingPage } from '@/pages/SpectatorPage'
 
 export function App() {
-  return isAdminAreaAddress() ? <AdminArea /> : <Rooms />
+  return isAdminAreaAddress() ? <AdminArea /> : <PlayerAndSpectatorArea />
 }
 
 function AdminArea() {
-  const { rooms, problem, signIn, closeRoom } = useSiteAdminConnection()
-  return <SiteAdminPage rooms={rooms} problem={problem} onSignIn={signIn} onCloseRoom={closeRoom} />
+  const { rooms, overviewCurrent, problem, signIn, closeRoom } = useSiteAdminConnection()
+  return (
+    <SiteAdminPage
+      rooms={rooms}
+      overviewCurrent={overviewCurrent}
+      problem={problem}
+      onSignIn={signIn}
+      onCloseRoom={closeRoom}
+    />
+  )
 }
 
-function Rooms() {
+function PlayerAndSpectatorArea() {
   const {
     room,
     serverClockOffset,

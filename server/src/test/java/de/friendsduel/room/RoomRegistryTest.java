@@ -2,10 +2,10 @@ package de.friendsduel.room;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
 
+import de.friendsduel.ArtificialTime;
 import java.time.Clock;
+import java.time.Duration;
 import java.time.Instant;
 import java.util.List;
 import org.junit.jupiter.api.Test;
@@ -58,11 +58,11 @@ class RoomRegistryTest {
 
   @Test
   void aChangeThatLeavesTheRoomAsItIsIsNoActivity() {
-    Instant opening = Instant.parse("2026-11-28T20:00:00Z");
-    Clock clock = mock(Clock.class);
-    when(clock.instant()).thenReturn(opening, opening.plusSeconds(60));
-    var registry = new RoomRegistry(new InMemoryRoomStore(), clock);
+    var time = new ArtificialTime();
+    var registry = new RoomRegistry(new InMemoryRoomStore(), time);
+    Instant opening = time.instant();
     String code = registry.open(new Nickname("Anna"), Team.RED).code();
+    time.advanceBy(Duration.ofMinutes(1));
 
     Room unchanged = registry.change(code, room -> room);
 

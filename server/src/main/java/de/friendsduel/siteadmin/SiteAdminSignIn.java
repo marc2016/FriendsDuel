@@ -21,13 +21,16 @@ public class SiteAdminSignIn {
 
     static final FailedAttempts NONE = new FailedAttempts(0, null);
 
-    boolean lockAt(Instant now) {
+    boolean isLockedAt(Instant now) {
       return lockedUntil != null && now.isBefore(lockedUntil);
     }
 
-    // Once a lock is over, counting starts again.
+    boolean lockIsOverAt(Instant now) {
+      return lockedUntil != null && !now.isBefore(lockedUntil);
+    }
+
     FailedAttempts followedByAnotherAt(Instant now) {
-      int failed = (lockedUntil == null ? count : 0) + 1;
+      int failed = count + 1;
       return new FailedAttempts(
           failed, failed >= FAILED_ATTEMPTS_BEFORE_LOCK ? now.plus(LOCK_DURATION) : null);
     }
@@ -47,15 +50,22 @@ public class SiteAdminSignIn {
       throw new RejectionException("Der Admin-Bereich ist nicht eingerichtet.");
     }
     Instant now = clock.instant();
+    failedAttemptsByOrigin.values().removeIf(failed -> failed.lockIsOverAt(now));
     FailedAttempts failed = failedAttemptsByOrigin.getOrDefault(origin, FailedAttempts.NONE);
-    if (failed.lockAt(now)) {
-      throw new RejectionException("Zu viele Fehlversuche. Versuche es in 5 Minuten noch einmal.");
+    if (failed.isLockedAt(now)) {
+      throw new RejectionException(
+          "Zu viele Fehlversuche. Versuche es in %d Minuten noch einmal."
+              .formatted(LOCK_DURATION.toMinutes()));
     }
     if (!isTheSecret(attempt)) {
       failedAttemptsByOrigin.put(origin, failed.followedByAnotherAt(now));
       throw new RejectionException("Das Geheimnis stimmt nicht.");
     }
     failedAttemptsByOrigin.remove(origin);
+  }
+
+  synchronized int rememberedOrigins() {
+    return failedAttemptsByOrigin.size();
   }
 
   private boolean isTheSecret(String attempt) {

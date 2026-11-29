@@ -68,6 +68,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
   private final RoomTimer timer;
   private final RoundTypes roundTypes;
   private final SiteAdminSignIn siteAdminSignIn;
+  private final SiteAdmins siteAdmins;
   private final Map<String, Object> turns = new ConcurrentHashMap<>();
 
   RoomSocketHandler(
@@ -77,7 +78,8 @@ class RoomSocketHandler extends TextWebSocketHandler {
       Clock clock,
       RoomTimer timer,
       RoundTypes roundTypes,
-      SiteAdminSignIn siteAdminSignIn) {
+      SiteAdminSignIn siteAdminSignIn,
+      SiteAdmins siteAdmins) {
     this.json = json;
     this.rooms = rooms;
     this.participants = participants;
@@ -85,6 +87,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
     this.timer = timer;
     this.roundTypes = roundTypes;
     this.siteAdminSignIn = siteAdminSignIn;
+    this.siteAdmins = siteAdmins;
   }
 
   @EventListener(ApplicationReadyEvent.class)
@@ -114,7 +117,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
         .seatIfAny(session)
         .ifPresent(seat -> inTurnOf(seat.roomCode(), () -> leaveSeatBehind(session, seat)));
     participants.stopWatching(session);
-    participants.dismissSiteAdmin(session);
+    siteAdmins.dismiss(session);
     participants.discardWriterOf(session);
   }
 
@@ -231,12 +234,12 @@ class RoomSocketHandler extends TextWebSocketHandler {
                   room.withScoreSetBy(requester, setScore.team(), setScore.points()));
       case SignInAsSiteAdmin signInAsSiteAdmin -> {
         siteAdminSignIn.signIn(originOf(session), signInAsSiteAdmin.secret());
-        participants.admitSiteAdmin(session);
+        siteAdmins.admit(session);
       }
       case CloseRoom closeRoom -> {
-        participants.requireSiteAdmin(session);
+        siteAdmins.require(session);
         String code = rooms.find(closeRoom.code()).code();
-        inTurnOf(code, () -> delete(rooms.find(code).code(), new RoomClosed()));
+        inTurnOfRoomIfStillThere(code, () -> delete(code, new RoomClosed()));
       }
     }
   }
@@ -313,10 +316,10 @@ class RoomSocketHandler extends TextWebSocketHandler {
   private void inTurnOf(String roomCode, Runnable event) {
     synchronized (turns.computeIfAbsent(roomCode, code -> new Object())) {
       event.run();
+      siteAdmins.roomsChanged();
     }
   }
 
-  // A room can be closed or deleted before something scheduled for it is due.
   private void inTurnOfRoomIfStillThere(String roomCode, Runnable event) {
     inTurnOf(
         roomCode,
@@ -339,8 +342,8 @@ class RoomSocketHandler extends TextWebSocketHandler {
     Room room =
         rooms.change(seat.roomCode(), found -> found.leftBy(seat.nickname(), clock.instant()));
     participants.surrenderSeatAndSessionKeyOf(session);
-    participants.reply(session, new RoomLeft());
     scheduleDeletionIfAbandoned(room);
+    participants.reply(session, new RoomLeft());
     participants.showToEveryoneIn(room);
   }
 

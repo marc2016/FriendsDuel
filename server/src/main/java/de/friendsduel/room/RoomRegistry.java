@@ -38,12 +38,14 @@ public class RoomRegistry implements AutoCloseable {
 
   // Rooms saved before rooms kept their times count as opened and last active when saved.
   private static Room withTimesOfOldSaves(Room restored, Instant savedAt) {
-    return restored.openedAt() == null ? restored.withOpeningAt(savedAt) : restored;
+    return restored.openedAt() == null ? restored.withOpenedAndLastActiveAt(savedAt) : restored;
   }
 
   public Room open(Nickname nickname, Team team) {
     while (true) {
-      Room room = Room.openedBy(codeSource.get(), nickname, team).withOpeningAt(clock.instant());
+      Room room =
+          Room.openedBy(codeSource.get(), nickname, team)
+              .withOpenedAndLastActiveAt(clock.instant());
       if (roomsByCode.putIfAbsent(room.code(), room) == null) {
         return saved(room);
       }

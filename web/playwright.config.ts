@@ -1,4 +1,5 @@
 import { defineConfig } from '@playwright/test'
+import { SITE_ADMIN_SECRET } from './e2e/siteAdminSecret'
 
 export default defineConfig({
   testDir: './e2e',
@@ -15,7 +16,7 @@ export default defineConfig({
       cwd: '../server',
       env: {
         FRIENDSDUEL_TEST_ROUND_ENABLED: 'true',
-        FRIENDSDUEL_SITE_ADMIN_SECRET: 'sesam-oeffne-dich',
+        FRIENDSDUEL_SITE_ADMIN_SECRET: SITE_ADMIN_SECRET,
       },
       port: 8080,
       timeout: 120_000,

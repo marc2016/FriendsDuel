@@ -15,14 +15,25 @@ const STAGES: Record<RoomPhase, string> = {
 
 const MOMENT = new Intl.DateTimeFormat('de-DE', { dateStyle: 'short', timeStyle: 'short' })
 
+function byOpening(one: RoomSummaryView, other: RoomSummaryView) {
+  return one.openedAt - other.openedAt || one.code.localeCompare(other.code)
+}
+
 type SiteAdminPageProps = {
   rooms?: RoomSummaryView[]
+  overviewCurrent?: boolean
   problem?: string
   onSignIn: (secret: string) => void
   onCloseRoom: (code: string) => void
 }
 
-export function SiteAdminPage({ rooms, problem, onSignIn, onCloseRoom }: SiteAdminPageProps) {
+export function SiteAdminPage({
+  rooms,
+  overviewCurrent = true,
+  problem,
+  onSignIn,
+  onCloseRoom,
+}: SiteAdminPageProps) {
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-8 px-4 py-8">
       <header className="flex flex-col items-center gap-3 text-center">
@@ -30,7 +41,12 @@ export function SiteAdminPage({ rooms, problem, onSignIn, onCloseRoom }: SiteAdm
         <h1 className="font-display text-2xl tracking-wide uppercase">Admin-Bereich</h1>
       </header>
       {rooms ? (
-        <Overview rooms={rooms} onCloseRoom={onCloseRoom} />
+        <Overview
+          rooms={rooms}
+          overviewCurrent={overviewCurrent}
+          problem={problem}
+          onCloseRoom={onCloseRoom}
+        />
       ) : (
         <SignIn problem={problem} onSignIn={onSignIn} />
       )}
@@ -70,14 +86,25 @@ function SignIn({ problem, onSignIn }: Pick<SiteAdminPageProps, 'problem' | 'onS
 
 function Overview({
   rooms,
+  overviewCurrent,
+  problem,
   onCloseRoom,
-}: Pick<SiteAdminPageProps, 'onCloseRoom'> & { rooms: RoomSummaryView[] }) {
+}: Pick<SiteAdminPageProps, 'overviewCurrent' | 'problem' | 'onCloseRoom'> & {
+  rooms: RoomSummaryView[]
+}) {
   return (
     <section aria-labelledby="rooms" className="flex flex-col gap-4">
       <h2 id="rooms" className="font-display text-xl tracking-wide uppercase">
         Räume
       </h2>
-      {rooms.map((room) => (
+      {!overviewCurrent && (
+        <p role="status" className="rounded-lg border bg-card p-4 text-card-foreground">
+          Keine Verbindung zum Server. Die Übersicht ist nicht aktuell.
+        </p>
+      )}
+      {problem && <Problem>{problem}</Problem>}
+      {rooms.length === 0 && <p className="text-muted-foreground">Gerade gibt es keine Räume.</p>}
+      {[...rooms].sort(byOpening).map((room) => (
         <RoomCard key={room.code} room={room} onClose={() => onCloseRoom(room.code)} />
       ))}
     </section>

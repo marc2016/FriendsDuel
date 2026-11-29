@@ -106,4 +106,41 @@ describe('SiteAdminPage', () => {
     expect(within(room).queryByRole('textbox')).not.toBeInTheDocument()
     expect(within(room).queryByRole('spinbutton')).not.toBeInTheDocument()
   })
+
+  it('shows on the overview why the server rejected something the site admin asked for', () => {
+    render(
+      <SiteAdminPage
+        rooms={[EVENING_OF_K7PQM]}
+        problem="Diesen Raum gibt es nicht. Prüfe den Code oder eröffne selbst einen Raum."
+        onSignIn={() => {}}
+        onCloseRoom={() => {}}
+      />,
+    )
+
+    expect(screen.getByRole('alert')).toHaveTextContent(
+      'Diesen Raum gibt es nicht. Prüfe den Code oder eröffne selbst einen Raum.',
+    )
+  })
+
+  it('says so when there are no rooms', () => {
+    render(<SiteAdminPage rooms={[]} onSignIn={() => {}} onCloseRoom={() => {}} />)
+
+    expect(screen.getByText('Gerade gibt es keine Räume.')).toBeInTheDocument()
+  })
+
+  it('lists the rooms in the order they were opened, whatever order the server sends them in', () => {
+    render(
+      <SiteAdminPage
+        rooms={[LOBBY_OF_ZX3RT, EVENING_OF_K7PQM]}
+        onSignIn={() => {}}
+        onCloseRoom={() => {}}
+      />,
+    )
+
+    expect(
+      screen
+        .getAllByRole('region', { name: /^Raum / })
+        .map((room) => room.getAttribute('aria-label')),
+    ).toEqual(['Raum K7PQM', 'Raum ZX3RT'])
+  })
 })

@@ -10,14 +10,14 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
-final class ArtificialTime extends Clock implements RoomTimer {
+public final class ArtificialTime extends Clock implements RoomTimer {
 
   private record Wakeup(Instant moment, Runnable action) {}
 
   private final List<Wakeup> pending = new ArrayList<>();
   private Instant now = Instant.parse("2026-11-28T20:00:00Z");
 
-  void advanceBy(Duration duration) {
+  public void advanceBy(Duration duration) {
     List<Wakeup> due;
     synchronized (this) {
       now = now.plus(duration);

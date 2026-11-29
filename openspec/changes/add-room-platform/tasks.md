@@ -64,8 +64,8 @@
 
 ## 10. Räume überstehen einen Neustart und verwaiste Räume verschwinden
 
-- [ ] 10.1 Raum, Spieler, Teams, Playlist, Punktestand und Stelle im Ablauf überstehen einen Neustart des Servers, wobei die Datenhaltung hinter einer austauschbaren Schnittstelle liegt (design.md, Entscheidung 7); ein laufender Abend ist danach angehalten, und seine Zeitlimits behalten die Restzeit vom Zeitpunkt des Neustarts. Prüfbar daran, dass ein durchgehender Test mitten in einer Runde den Server neu startet und die wieder verbundenen Handys denselben, angehaltenen Stand zeigen.
-- [ ] 10.2 Ein Raum, in dem 24 Stunden lang kein Spieler verbunden war, wird gelöscht, auch wenn noch eine Zuschaueransicht verbunden ist; sein Code führt danach zur Meldung, dass der Raum nicht existiert, und eine verbliebene Zuschaueransicht landet mit dieser Meldung auf der Startseite. Prüfbar daran, dass der Raum bei vorgestellter Zeit verschwindet und sein Code unbekannt ist.
+- [x] 10.1 Raum, Spieler, Teams, Playlist, Punktestand und Stelle im Ablauf überstehen einen Neustart des Servers, wobei die Datenhaltung hinter einer austauschbaren Schnittstelle liegt (design.md, Entscheidung 7); ein laufender Abend ist danach angehalten, und seine Zeitlimits behalten die Restzeit vom Zeitpunkt des Neustarts. Prüfbar daran, dass ein durchgehender Test mitten in einer Runde den Server neu startet und die wieder verbundenen Handys denselben, angehaltenen Stand zeigen.
+- [x] 10.2 Ein Raum, in dem 24 Stunden lang kein Spieler verbunden war, wird gelöscht, auch wenn noch eine Zuschaueransicht verbunden ist; sein Code führt danach zur Meldung, dass der Raum nicht existiert, und eine verbliebene Zuschaueransicht landet mit dieser Meldung auf der Startseite. Prüfbar daran, dass der Raum bei vorgestellter Zeit verschwindet und sein Code unbekannt ist.
 
 ## 11. Hauptadmin überblickt alle Räume und schließt Räume
 

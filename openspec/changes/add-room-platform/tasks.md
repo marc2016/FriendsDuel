@@ -1,98 +1,84 @@
 # Tasks
 
-## 1. Projektgerüst
+## 1. Raum eröffnen und die eigene Lobby sehen
 
-- [ ] 1.1 `server/` als Spring-Boot-Projekt mit Maven und aktueller Java-LTS-Version anlegen; prüfen, dass `./mvnw verify` grün durchläuft und der Server unter `/api/health` antwortet
-- [ ] 1.2 `web/` als React-Projekt mit Vite, TypeScript, Tailwind und shadcn anlegen; prüfen, dass `npm run build` und `npm run typecheck` fehlerfrei durchlaufen
-- [ ] 1.3 Entwicklungsbetrieb einrichten, in dem die Oberfläche `/api` und `/ws` an den lokalen Server weiterreicht; prüfen, dass die Startseite im Browser den Zustand von `/api/health` anzeigt
-- [ ] 1.4 `README.md` mit Voraussetzungen, Start im Entwicklungsbetrieb und den Prüfbefehlen schreiben; prüfen, dass jeder dokumentierte Befehl wie beschrieben läuft
+- [ ] 1.1 Ein Besucher eröffnet auf der Startseite mit Spitzname und Teamwahl einen Raum und landet als Spieler und Raum-Admin in dessen Lobby; ungültige Spitznamen werden mit Hinweis auf die erlaubte Länge abgelehnt. Prüfbar daran, dass der Browser nach dem Eröffnen die Lobby mit dem eigenen Namen im gewählten Team zeigt und kein Raum entsteht, wenn der Name zu kurz, zu lang oder leer ist.
+- [ ] 1.2 Die Lobby zeigt den eindeutigen, gut tippbaren Raum-Code, den Einladungslink zum Teilen und beide Teams mit Name, Farbe und Spielern. Prüfbar daran, dass zwei nacheinander eröffnete Räume verschiedene Codes haben und jeder nur seine eigenen Spieler zeigt.
+- [ ] 1.3 Server und Oberfläche tauschen ihre Nachrichten über eine einzige Beschreibung aus, aus der die Typen der Oberfläche erzeugt werden (design.md, Entscheidungen 4 und 5). Prüfbar daran, dass eine nur auf der Serverseite geänderte Nachricht den Bau der Oberfläche scheitern lässt.
+- [ ] 1.4 Startseite und Lobby tragen das Erscheinungsbild der modernen Spielshow: dunkle Bühne, zwei Teamfarben, klare Schrift (design.md, Entscheidung 9). Prüfbar daran, dass beide Seiten bei 360 × 640 Bildpunkten ohne waagerechtes Scrollen bedienbar sind und Text gegen den Hintergrund einen Kontrast von mindestens 4,5 zu 1 hat.
+- [ ] 1.5 Die `README.md` beschreibt den Aufbau des Repositories (design.md, Entscheidung 1) und wie man Server und Oberfläche lokal startet und prüft. Prüfbar daran, dass jemand allein nach dieser Anleitung einen Raum im Browser eröffnen kann.
 
-## 2. Nachrichten und erzeugte Typen
+## 2. Mit Link oder Code beitreten und gemeinsam in der Lobby stehen
 
-- [ ] 2.1 Nachrichtenformat zwischen Oberfläche und Server als Java-Records festlegen (Absichten, vollständige Sicht, Effekte, Fehlermeldungen); prüfen, dass ein Test jede Nachricht nach JSON und zurück wandelt
-- [ ] 2.2 Erzeugung der TypeScript-Typen aus den Java-Records in den Build einbinden; prüfen, dass ein umbenanntes Feld in einem Record `npm run typecheck` in `web/` scheitern lässt
-- [ ] 2.3 Eingehende Absichten auf dem Server prüfen (Längen, Wertebereiche, unbekannte Typen); prüfen, dass Tests für ungültige Nachrichten eine Ablehnung mit deutscher Meldung zeigen
+- [ ] 2.1 Ein zweites Gerät gelangt über den Einladungslink oder den eingetippten Code, in beliebiger Groß- und Kleinschreibung, zur Beitrittsseite genau dieses Raums; ein unbekannter Code führt zu einer verständlichen Meldung mit Ausweg. Prüfbar daran, dass Link und Code denselben Raum öffnen und ein erfundener Code die Meldung zeigt.
+- [ ] 2.2 Ein Besucher tritt mit Spitzname und Teamwahl als Spieler bei und erscheint sofort bei allen Teilnehmern; vergebene Namen (auch in anderer Schreibweise oder mit Leerzeichen am Rand), Namen falscher Länge und ein voller Raum mit 12 Spielern werden mit passender Meldung abgelehnt. Prüfbar daran, dass zwei Browser dieselbe Lobby mit beiden Namen zeigen und jeder der Ablehnungsfälle seine Meldung liefert.
+- [ ] 2.3 Spieler wechseln in der Lobby ihr Team und können den Raum verlassen, wodurch Platz und Spitzname frei werden; alle Teilnehmer sehen jede Änderung ohne Neuladen. Prüfbar daran, dass ein Teamwechsel und ein Verlassen im zweiten Browser sofort sichtbar sind.
 
-## 3. Spielkern
+## 3. Verbindung verlieren und auf den eigenen Platz zurückkehren
 
-- [ ] 3.1 Raumzustand, Ereignisse und Wirkungen als geschlossene Typen modellieren und die reine Übergangsfunktion anlegen; prüfen, dass ein Test für gleichen Startwert und gleiche Ereignisfolge denselben Endzustand ergibt
-- [ ] 3.2 Zeitlimits im Zustand führen und über einen austauschbaren Zeitgeber auslösen; prüfen, dass Tests mit künstlicher Uhr Ablauf, Pause und Fortsetzen mit Restzeit abdecken
-- [ ] 3.3 Laufzeithülle je Raum bauen, die Ereignisse einzeln nacheinander verarbeitet, während Räume parallel laufen; prüfen, dass ein Test mit gleichzeitigen Ereignissen aus mehreren Threads keinen verlorenen oder doppelten Übergang zeigt
-- [ ] 3.4 Sichten je Empfänger aus dem Zustand ableiten (Spieler, Zuschaueransicht, Hauptadmin); prüfen, dass ein Test in keiner Sicht einen Sitzungsschlüssel oder verdeckten Inhalt findet
+- [ ] 3.1 Ein Spieler, dessen Gerät die Verbindung verliert, bleibt mit Platz und Team im Raum und ist für alle als abwesend erkennbar; derselbe Browser verbindet sich von selbst wieder und sitzt ohne erneute Eingabe auf demselben Platz mit dem aktuellen Stand. Prüfbar daran, dass der zweite Browser den getrennten Spieler als abwesend in seinem Team zeigt und dieser nach Unterbrechung und nach Neuladen der Seite wieder an seinem Platz ist.
+- [ ] 3.2 Der Platz hängt an einem geheimen Merkmal des Browsers, das nie ein anderes Gerät erreicht (design.md, Entscheidung 6); ein fremder Browser kann den Platz auch über den Spitznamen nicht übernehmen. Prüfbar daran, dass die von anderen Geräten empfangenen Daten dieses Merkmal nicht enthalten und ein Beitritt unter dem Namen eines vorhandenen Spielers als vergebener Name abgelehnt wird.
 
-## 4. Räume und Verbindung
+## 4. Raum-Admin ordnet die Lobby, und die Rolle wandert bei Ausfall weiter
 
-- [ ] 4.1 Raum eröffnen mit eindeutigem, gut tippbarem Code und Einladungslink; prüfen, dass Tests Eindeutigkeit der Codes und die Meldung für unbekannte Codes abdecken
-- [ ] 4.2 WebSocket-Endpunkt bauen, der Absichten annimmt und nach jeder Änderung jedem Empfänger seine vollständige Sicht schickt; prüfen, dass ein Integrationstest mit zwei Verbindungen beide Sichten nach einer Änderung erhält
-- [ ] 4.3 Beitritt als Spieler mit Regeln für Spitznamen und der Obergrenze von 12 Spielern; prüfen, dass Tests vergebenen Namen, falsche Länge und vollen Raum ablehnen
-- [ ] 4.4 Sitzungsschlüssel und Rückkehr auf den eigenen Platz samt Anzeige von Abwesenheit; prüfen, dass ein Integrationstest nach Trennen und Wiederverbinden denselben Platz und den aktuellen Stand zeigt
-- [ ] 4.5 Raum verlassen in der Lobby und Entfernen durch den Raum-Admin; prüfen, dass Tests die Meldung an den Entfernten und die Ablehnung für Nicht-Admins abdecken
-- [ ] 4.6 Übergang der Raum-Admin-Rolle nach 2 Minuten Abwesenheit oder Verlassen; prüfen, dass Tests mit künstlicher Uhr kurze Abwesenheit, langen Ausfall und spätere Rückkehr abdecken
+- [ ] 4.1 Der Raum-Admin entfernt Spieler aus dem Raum und verschiebt Spieler ins andere Team; der Entfernte landet mit einer Meldung auf der Startseite, und andere Spieler können beides nicht. Prüfbar daran, dass der entfernte Browser die Meldung zeigt, der verschobene Spieler bei allen im anderen Team steht und derselbe Versuch eines gewöhnlichen Spielers abgelehnt wird.
+- [ ] 4.2 Die Rolle Raum-Admin geht an den am längsten anwesenden verbundenen Spieler, sobald der bisherige Raum-Admin die Lobby verlässt oder 2 Minuten ununterbrochen getrennt ist; ist niemand sonst verbunden, bekommt sie der erste, der sich danach verbindet oder beitritt, und es gibt nie mehr als einen Raum-Admin. Prüfbar daran, dass kurze Abwesenheit die Rolle erhält, lange Abwesenheit sie weitergibt, alle den neuen Raum-Admin sehen und der zurückkehrende frühere Raum-Admin gewöhnlicher Spieler ist.
 
-## 5. Teams
+## 5. Playlist für den Abend zusammenstellen
 
-- [ ] 5.1 Zwei Teams je Raum mit Wahl beim Beitritt und Wechsel in der Lobby; prüfen, dass Tests den Wechsel in der Lobby erlauben und außerhalb ablehnen
-- [ ] 5.2 Verschieben durch den Raum-Admin in Lobby und Rundenpause; prüfen, dass ein Test das Verschieben während einer Runde ablehnt
-- [ ] 5.3 Feste Reihenfolge je Team beim Start, Überspringen Abwesender und Einreihen später Beitritte; prüfen, dass Tests zeigen, dass jeder Spieler einmal drankommt, bevor einer zweimal dran ist
+- [ ] 5.1 Der Raum-Admin wählt in der Lobby aus den verfügbaren Rundentypen und fügt Einträge samt den Einstellungen des jeweiligen Rundentyps zur Playlist hinzu, entfernt sie und sortiert sie um; alle Teilnehmer sehen die Abfolge, andere Spieler können sie nicht ändern. Prüfbar daran, dass jede Änderung im zweiten Browser erscheint und dessen eigener Änderungsversuch abgelehnt wird.
+- [ ] 5.2 Jeder Playlist-Eintrag trägt einen Multiplikator von 1 bis 5, anfangs 1; Werte außerhalb werden abgelehnt und der bisherige Wert bleibt. Prüfbar daran, dass ein gesetzter Multiplikator bei allen am Eintrag steht und 0 oder 6 abgelehnt werden.
+- [ ] 5.3 Die Auswahl der Rundentypen speist sich aus einem Verzeichnis, in das Rundentypen über den einheitlichen Vertrag eingehängt werden (design.md, Entscheidung 3); jeder Rundentyp bringt eigene Einstellungen mit, die am Playlist-Eintrag gespeichert und der Runde beim Start übergeben werden, sowie je einen Baustein für die Handy-Ansicht und die Zuschaueransicht. Die Testrunde erscheint in der Auswahl nur, wenn der Betreiber sie in der Server-Konfiguration einschaltet. Prüfbar daran, dass die Testrunde je nach Einstellung in der Auswahl steht oder fehlt und eine am Eintrag eingestellte Punktzahl der Testrunde in der gespielten Runde gilt.
 
-## 6. Ablauf des Abends
+## 6. Einen Abend mit einer Testrunde bis zum Ergebnis spielen
 
-- [ ] 6.1 Playlist in der Lobby bearbeiten (hinzufügen, entfernen, umsortieren, Multiplikator 1 bis 5); prüfen, dass Tests ungültige Multiplikatoren, Änderungen durch Nicht-Admins und Änderungen nach dem Start ablehnen
-- [ ] 6.2 Vertrag für Rundentypen und ein Verzeichnis der verfügbaren Typen bauen; prüfen, dass ein Test einen nur im Test vorhandenen Rundentyp anmeldet und durch eine Playlist spielt, ohne Plattformcode zu ändern
-- [ ] 6.3 Ablauf Lobby, Runde, Pause, Ergebnis mit Startbedingungen und durchlaufendem Punktestand samt Multiplikator; prüfen, dass ein Test einen Abend mit drei Runden bis zum Sieger und einen bis zum Unentschieden durchspielt
-- [ ] 6.4 Pause zwischen Runden mit Bereitschaft aller Verbundenen und Start durch den Raum-Admin; prüfen, dass Tests zeigen, dass Getrennte und Zuschaueransichten nicht aufhalten
-- [ ] 6.5 Eingriffe des Raum-Admins: pausieren, fortsetzen, Runde überspringen, Punktestand setzen; prüfen, dass Tests Wertebereich, Sichtbarkeit für alle und Ablehnung für Nicht-Admins abdecken
-- [ ] 6.6 Testrunde als ersten Rundentyp umsetzen, nur per Server-Konfiguration auswählbar; prüfen, dass Tests ersten Buzzer, abgelaufene Zeit und das Ausblenden im Normalbetrieb abdecken
-- [ ] 6.7 Rückkehr vom Ergebnis in die Lobby mit erhaltenen Teams und Playlist; prüfen, dass ein Test nach einem zweiten Start wieder bei 0 Punkten beginnt
-- [ ] 6.8 Den Vertrag für Rundentypen in `docs/rundentypen.md` beschreiben, mit der Testrunde als Beispiel; prüfen, dass jede dort genannte Schnittstelle im Code existiert
+- [ ] 6.1 Der Raum-Admin startet den Abend, wenn die Playlist mindestens einen Eintrag hat und jedes Team mindestens einen verbundenen Spieler; sonst sieht er, was fehlt, und andere Spieler können nicht starten. Beide Teams beginnen bei 0 Punkten, und die Playlist ist ab dem Start gesperrt. Prüfbar daran, dass der Start mit leerer Playlist oder leerem Team mit Hinweis ausbleibt und nach dem Start die erste Runde bei allen erscheint.
+- [ ] 6.2 In der Testrunde bekommt das Team des Spielers, der zuerst buzzert, die feste Punktzahl, alle sehen, wer zuerst war, und die Runde endet; buzzert niemand, endet sie mit Ablauf der Zeit ohne Punkte. Der Spielverlauf entsteht dabei allein aus Zustand und Ereignissen, je Raum ein Ereignis nach dem anderen, mit dem Zufall als Startwert im Zustand (design.md, Entscheidung 2). Prüfbar daran, dass bei zwei fast gleichzeitigen Buzzern nur das Team des ersten Punkte erhält und dieselbe Ereignisfolge mit demselben Startwert stets denselben Endstand ergibt.
+- [ ] 6.3 Zeitlimits laufen auf dem Server ab und treiben das Spiel ohne Moderator weiter; alle Geräte zeigen dieselbe Restzeit, auch wenn ihre eigene Uhr falsch geht. Prüfbar daran, dass ein Handy mit um Minuten verstellter Uhr dieselbe Restzeit zeigt wie ein anderes.
+- [ ] 6.4 Die Plattform nimmt nur Aktionen an, die der Rundentyp dem jeweiligen Spieler gerade erlaubt, und übermittelt Inhalte, die ein Rundentyp als verdeckt führt, vor dem Aufdecken an kein Gerät, auch nicht an das des Raum-Admins. Prüfbar daran, dass eine nicht erlaubte Aktion ohne Wirkung bleibt und bei einem nur in den Tests vorhandenen Rundentyp mit verdecktem und mit teaminternem Inhalt kein Gerät den verdeckten Inhalt vor dem Aufdecken und kein Gerät des anderen Teams den teaminternen Inhalt empfängt.
+- [ ] 6.5 Das Handy zeigt während der Runde den Spielrahmen: Punktestand beider Teams, Runde und Multiplikator, Restzeit, wer an der Reihe ist, und unten den Bereich für Buzzer und Eingabe; Buzzer und Wechsel des Punktestands sind als Show-Momente inszeniert. Prüfbar daran, dass der Rahmen bei 360 × 640 Bildpunkten ohne waagerechtes Scrollen passt und bei abgeschalteten Animationen im Betriebssystem ohne Bewegung denselben Stand zeigt.
+- [ ] 6.6 Nach der letzten Runde sehen alle das Ergebnis mit Endstand und Sieger, bei Punktgleichheit ein Unentschieden. Prüfbar daran, dass ein durchgehender Browser-Test mit zwei Handys in verschiedenen Teams einen Abend aus einer Testrunde bis zum Sieger spielt.
+- [ ] 6.7 `docs/rundentypen.md` beschreibt den Vertrag für Rundentypen am Beispiel der Testrunde. Prüfbar daran, dass alles dort Beschriebene in der Testrunde wiederzufinden ist.
 
-## 7. Speicherung
+## 7. Einen Abend über mehrere Runden spielen
 
-- [ ] 7.1 Eingebettete Datenbank im Dateimodus hinter einer Speicher-Schnittstelle anbinden; prüfen, dass ein Test einen Raumzustand speichert und unverändert wieder lädt
-- [ ] 7.2 Zustand nach jedem Übergang sichern, bevor Sichten verschickt werden, und beim Start wiederherstellen; prüfen, dass ein Integrationstest einen laufenden Abend über einen Neustart des Servers hinweg fortsetzt
-- [ ] 7.3 Räume löschen, in denen 24 Stunden niemand verbunden war; prüfen, dass ein Test mit künstlicher Uhr den Raum entfernt und sein Code danach unbekannt ist
+- [ ] 7.1 Die Runden laufen in der Reihenfolge der Playlist, und alle sehen, welche Runde von wie vielen läuft; die Punkte jeder Runde zählen mit dem Multiplikator ihres Eintrags in den durchlaufenden Punktestand, und ein Multiplikator über 1 ist vor und während der Runde angekündigt. Prüfbar daran, dass 40 Rundenpunkte bei Multiplikator 3 den Stand um 120 erhöhen und „Runde 2 von 3“ bei allen steht.
+- [ ] 7.2 Nach jeder Runde außer der letzten folgt die Rundenpause, die zeigt, was als Nächstes kommt; die nächste Runde beginnt, sobald alle verbundenen Spieler bereit sind oder der Raum-Admin sie startet, und getrennte Spieler halten nicht auf. Prüfbar daran, dass die nächste Runde mit der letzten Bereitschaft beginnt und ebenso, wenn der Raum-Admin vorher startet.
+- [ ] 7.3 Jedes Team hat ab dem Start eine feste Reihenfolge, aus der Rundentypen reihum den nächsten verbundenen Spieler holen; wer während des Abends beitritt, sieht sofort mit, handelt aber erst ab der nächsten Runde und steht am Ende der Reihenfolge, und Spieler können während des Abends weder ihr Team selbst wechseln noch den Raum verlassen: Wer das Spiel schließt, gilt als getrennt und behält Platz, Team und Stelle in der Reihenfolge. Prüfbar daran, dass bei drei Spielern eines Teams in drei Runden jeder einmal vorne ist, ein Nachzügler in der laufenden Runde nicht buzzern kann und ein geschlossener und wieder geöffneter Browser denselben Platz einnimmt.
+- [ ] 7.4 Vom Ergebnis führt der Raum-Admin alle zurück in die Lobby desselben Raums; Spieler, Teams und Playlist bleiben, und der nächste Start beginnt wieder bei 0 Punkten. Prüfbar daran, dass ein durchgehender Browser-Test zwei Abende hintereinander im selben Raum spielt, der erste mit zwei Runden.
 
-## 8. Hauptadmin
+## 8. Raum-Admin greift in den laufenden Abend ein
 
-- [ ] 8.1 Anmeldung über ein Geheimnis aus der Server-Konfiguration, gesperrt wenn keines gesetzt ist; prüfen, dass Tests richtiges, falsches und fehlendes Geheimnis abdecken
-- [ ] 8.2 Sperre nach 5 Fehlversuchen je Herkunft für 5 Minuten; prüfen, dass ein Test mit künstlicher Uhr Sperre und Freigabe zeigt
-- [ ] 8.3 Live-Übersicht aller Räume ohne verdeckte Inhalte und ohne Eingriff in Spiele; prüfen, dass ein Test in der Admin-Sicht weder verdeckte Inhalte noch Sitzungsschlüssel findet
-- [ ] 8.4 Raum schließen mit Benachrichtigung aller Teilnehmer; prüfen, dass ein Integrationstest die Meldung bei Spieler und Zuschaueransicht und den ungültigen Code danach zeigt
+- [ ] 8.1 Der Raum-Admin hält den Abend in einer Runde oder in der Rundenpause an und setzt ihn fort; solange angehalten ist, stehen alle Zeitlimits still, keine Spielaktion und keine Bereitschaft wird angenommen, alle sehen den Zustand, neue Spieler können weiter beitreten, und andere Spieler können weder anhalten noch fortsetzen. Prüfbar daran, dass ein bei 12 Sekunden angehaltenes Zeitlimit mit 12 Sekunden weiterläuft und ein Buzzer dazwischen nicht zählt.
+- [ ] 8.2 Das Spiel hält von selbst an, sobald bei einem Team kein Spieler mehr verbunden ist, und nennt allen den Grund; es geht erst weiter, wenn der Raum-Admin fortsetzt, was er auch bei weiterhin fehlendem Team darf, ohne dass es aus demselben Grund gleich wieder anhält. Prüfbar daran, dass das Trennen des letzten Spielers eines Teams das Spiel anhält, dessen Rückkehr allein es nicht fortsetzt und das bewusste Fortsetzen ohne das Team wirkt.
+- [ ] 8.3 Der Raum-Admin überspringt die laufende Runde ohne Wertung, worauf Rundenpause oder Ergebnis folgt, und setzt den Punktestand eines Teams auf 0 bis 99 999; alle sehen jeden Eingriff, Werte außerhalb und Versuche anderer Spieler werden abgelehnt. Prüfbar daran, dass eine übersprungene Runde keinem Team Punkte bringt und ein korrigierter Stand bei allen erscheint.
+- [ ] 8.4 Entfernt der Raum-Admin einen Spieler, der gerade an der Reihe ist, geht das Spiel weiter wie nach abgelaufenem Zeitlimit; in der Rundenpause verschobene Spieler stehen am Ende der Reihenfolge ihres neuen Teams, und mitten in einer Runde ist das Verschieben mit Hinweis gesperrt. Prüfbar daran, dass das Entfernen des Spielers am Zug die Runde nicht blockiert und ein Verschieben während der Runde abgelehnt wird.
+- [ ] 8.5 Die Bedienleiste für diese Eingriffe erscheint nur beim Raum-Admin. Prüfbar daran, dass sie im Browser eines gewöhnlichen Spielers fehlt und nach einem Übergang der Rolle beim neuen Raum-Admin erscheint.
 
-## 9. Oberfläche: Grundlage
+## 9. Das Spiel am Fernseher als Zuschaueransicht verfolgen
 
-- [ ] 9.1 Erscheinungsbild als Thema festlegen: dunkle Bühne, zwei Teamfarben, Schrift, Größen; prüfen, dass eine Musterseite alle Grundelemente zeigt und der Farbkontrast von Text mindestens 4,5 zu 1 beträgt
-- [ ] 9.2 Verbindungsschicht mit automatischem Wiederverbinden, gemerktem Sitzungsschlüssel und Abgleich der Serverzeit; prüfen, dass Tests den Wiederaufbau nach Abbruch und eine richtige Restzeit bei verstellter Geräteuhr zeigen
-- [ ] 9.3 Startseite: Raum eröffnen, Code eingeben, Meldung bei unbekanntem Raum; prüfen, dass Komponententests alle drei Wege abdecken
-- [ ] 9.4 Beitrittsseite: Spitzname, Teamwahl, „Zuschauen“, Fehlermeldungen; prüfen, dass Komponententests vergebenen Namen und vollen Raum anzeigen
+- [ ] 9.1 Ein Gerät öffnet einen Raum über Link oder Code als Zuschaueransicht, ohne Spitzname und Team und ohne einen Spielerplatz zu belegen, auch bei vollem Raum und auch als zweiter Bildschirm. Prüfbar daran, dass die Zahl der Spieler unverändert bleibt und zwei Zuschaueransichten denselben Stand zeigen.
+- [ ] 9.2 Die Zuschaueransicht zeigt alles, was beide Teams sehen dürfen, zur selben Zeit wie die Handys, aber keine Inhalte, die nur ein Team oder einzelne Spieler sehen; sie bietet keine Bedienelemente, untergeschobene Spielaktionen und Admin-Eingriffe werden abgelehnt, und sie zählt nicht bei der Bereitschaft. Prüfbar daran, dass eine von ihrer Verbindung gesendete Aktion nichts ändert und die Rundenpause nicht auf sie wartet.
+- [ ] 9.3 Die Zuschaueransicht ist für einen großen Bildschirm im Querformat gebaut: Lobby mit groß lesbarem Raum-Code, Beitrittsadresse und den Spielern nach Teams, im Spiel Punktestand, Inhalt der Runde, Restzeit und weiterhin der Raum-Code, danach das Ergebnis. Prüfbar daran, dass bei 1920 × 1080 Bildpunkten in Lobby, Testrunde und Ergebnis alles ohne Scrollen sichtbar ist.
+- [ ] 9.4 Nach einem Verbindungsabbruch verbindet sich die Zuschaueransicht von selbst wieder und zeigt den aktuellen Stand. Prüfbar daran, dass ein durchgehender Browser-Test mit zwei Handys und einer Zuschaueransicht einen Abend spielt und die Zuschaueransicht nach einer Unterbrechung ohne Eingriff wieder mitläuft.
 
-## 10. Oberfläche: Spiel
+## 10. Räume überstehen einen Neustart und verwaiste Räume verschwinden
 
-- [ ] 10.1 Lobby mit Teams, Einladungslink zum Teilen, Teamwechsel und Verlassen; prüfen, dass Komponententests die Sicht eines Spielers und die des Raum-Admins abdecken
-- [ ] 10.2 Playlist-Editor für den Raum-Admin, für andere nur lesbar; prüfen, dass Komponententests Hinzufügen, Umsortieren und Multiplikator abdecken
-- [ ] 10.3 Spielrahmen fürs Handy: Punktestand, Runde und Multiplikator, Zeitbalken, wer dran ist, Eingabebereich unten; prüfen, dass der Rahmen bei 360 × 640 Bildpunkten ohne waagerechtes Scrollen passt
-- [ ] 10.4 Ansicht der Testrunde fürs Handy mit Buzzer und Ergebnis; prüfen, dass ein Komponententest den Buzzer nur zeigt, wenn die Aktion erlaubt ist
-- [ ] 10.5 Rundenpause, Pausenzustand und Ergebnisseite; prüfen, dass Komponententests Bereitschaft, Sieger und Unentschieden abdecken
-- [ ] 10.6 Bedienleiste des Raum-Admins: pausieren, überspringen, Punkte setzen, Spieler verschieben und entfernen; prüfen, dass sie für andere Spieler nicht erscheint
-- [ ] 10.7 Show-Momente als Animationen: Buzzer, Aufdecken, Wechsel des Punktestands; prüfen, dass die Ansicht bei abgeschalteten Animationen im Betriebssystem ohne Bewegung denselben Stand zeigt
+- [ ] 10.1 Raum, Spieler, Teams, Playlist, Punktestand und Stelle im Ablauf überstehen einen Neustart des Servers, wobei die Datenhaltung hinter einer austauschbaren Schnittstelle liegt (design.md, Entscheidung 7); ein laufender Abend ist danach angehalten, und seine Zeitlimits behalten die Restzeit vom Zeitpunkt des Neustarts. Prüfbar daran, dass ein durchgehender Test mitten in einer Runde den Server neu startet und die wieder verbundenen Handys denselben, angehaltenen Stand zeigen.
+- [ ] 10.2 Ein Raum, in dem 24 Stunden lang kein Spieler verbunden war, wird gelöscht, auch wenn noch eine Zuschaueransicht verbunden ist; sein Code führt danach zur Meldung, dass der Raum nicht existiert, und eine verbliebene Zuschaueransicht landet mit dieser Meldung auf der Startseite. Prüfbar daran, dass der Raum bei vorgestellter Zeit verschwindet und sein Code unbekannt ist.
 
-## 11. Oberfläche: Zuschaueransicht und Hauptadmin
+## 11. Hauptadmin überblickt alle Räume und schließt Räume
 
-- [ ] 11.1 Zuschaueransicht im Querformat mit Lobby samt großem Raum-Code, Spielrahmen und Ergebnis, ohne Bedienelemente; prüfen, dass bei 1920 × 1080 Bildpunkten alles ohne Scrollen passt
-- [ ] 11.2 Ansicht der Testrunde für die Zuschaueransicht; prüfen, dass sie denselben Stand wie das Handy zeigt und keinen Buzzer anbietet
-- [ ] 11.3 Admin-Bereich: Anmeldung, Live-Übersicht der Räume, Schließen mit Rückfrage; prüfen, dass Komponententests Anmeldung, Sperre und Schließen abdecken
+- [ ] 11.1 Der Hauptadmin meldet sich im Admin-Bereich mit dem Geheimnis aus der Server-Konfiguration an; ohne festgelegtes Geheimnis ist keine Anmeldung möglich, ein falsches wird ohne jede Angabe über Räume abgelehnt, und ohne Anmeldung sind Übersicht und Schließen gesperrt. Prüfbar daran, dass nur das richtige Geheimnis zur Übersicht führt.
+- [ ] 11.2 Nach 5 Fehlversuchen von derselben Netzadresse werden weitere Versuche von dort 5 Minuten lang abgelehnt, auch mit richtigem Geheimnis, während andere Netzadressen unberührt bleiben; maßgeblich ist die Adresse des anfragenden Geräts, auch wenn die Anfrage über eine vorgeschaltete Stelle weitergereicht wird. Prüfbar daran, dass die Sperre greift, nach 5 Minuten endet und eine Anfrage mit anderer weitergereichter Geräteadresse währenddessen angemeldet wird.
+- [ ] 11.3 Die Übersicht zeigt alle Räume mit Code, Stand im Ablauf, Zahl der Spieler und der Verbundenen, Eröffnung und letzter Aktivität und bleibt ohne Neuladen aktuell; sie bietet keine Eingriffe in Punkte oder Runden, zeigt keine verdeckten Inhalte, und die Anmeldung verschafft weder Spielerplatz noch Rechte eines Raum-Admins. Prüfbar daran, dass ein neu eröffneter Raum von selbst in der Übersicht erscheint und die empfangenen Daten keine verdeckten Inhalte enthalten.
+- [ ] 11.4 Der Hauptadmin schließt einen Raum nach einer Rückfrage; alle Spieler und Zuschaueransichten landen mit einer Meldung auf der Startseite, der Code ist ungültig, und ein Abbruch der Rückfrage lässt den Raum bestehen. Prüfbar daran, dass beide Gerätearten die Meldung zeigen und der Code danach unbekannt ist.
 
-## 12. Betrieb
+## 12. FriendsDuel läuft in zwei Containern
 
-- [ ] 12.1 Container-Image für den Server bauen, mit Daten auf einem Volume und ohne Root-Rechte; prüfen, dass der Container startet und `/api/health` antwortet
-- [ ] 12.2 Container-Image für die Oberfläche bauen, das die gebaute Oberfläche ausliefert und `/api` und `/ws` an den Server weiterreicht; prüfen, dass eine WebSocket-Verbindung durch den Web-Container zustande kommt
-- [ ] 12.3 `compose.yaml` schreiben, in der nur der Web-Container von außen erreichbar ist, und alle Einstellungen in `README.md` dokumentieren; prüfen, dass `docker compose up` nach der Anleitung ein spielbares System startet
-
-## 13. Gesamtprüfung
-
-- [ ] 13.1 Durchgehenden Browser-Test schreiben: zwei Handys in verschiedenen Teams und eine Zuschaueransicht spielen einen Abend mit zwei Testrunden bis zum Ergebnis; prüfen, dass der Test grün ist
-- [ ] 13.2 Durchgehenden Browser-Test für Störungen schreiben: Verbindungsabbruch eines Spielers mitten in der Runde, Neustart des Servers, Übergang der Raum-Admin-Rolle; prüfen, dass der Test grün ist
-- [ ] 13.3 Jedes Szenario aus den fünf Specs einem Test zuordnen und Lücken schließen; prüfen, dass `openspec validate add-room-platform --strict` fehlerfrei ist und die Zuordnung in der Zusammenfassung der Änderung steht
+- [ ] 12.1 Oberfläche und Server laufen als zwei Container, gestartet über eine Compose-Datei; nur der Web-Container ist von außen erreichbar und reicht Spielverbindungen an den Server weiter, dessen Daten auf einem Volume liegen (design.md, Entscheidungen 7 und 8). Der Server vertraut der weitergereichten Geräteadresse nur vom eigenen Web-Container. Prüfbar daran, dass nach dem Start per Compose zwei Browser über die eine Adresse gemeinsam einen Abend spielen, der Raum einen Neustart des Server-Containers übersteht und die Sperre nach Fehlanmeldungen über den Web-Container nur das Gerät trifft, das sie ausgelöst hat.
+- [ ] 12.2 Die Oberfläche lässt sich austauschen, ohne laufende Spiele zu beenden. Prüfbar daran, dass nach einem Neustart nur des Web-Containers die Handys von selbst wieder im selben Spielstand sind.
+- [ ] 12.3 Die `README.md` beschreibt den Betrieb per Compose und alle Einstellungen des Betreibers: Geheimnis des Hauptadmins, Einschalten der Testrunde, Ablageort der Daten. Prüfbar daran, dass jemand allein nach dieser Anleitung ein spielbares System startet.
 
 ## Workflow follow-up
 

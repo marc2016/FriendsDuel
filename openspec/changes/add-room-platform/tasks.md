@@ -76,9 +76,9 @@
 
 ## 12. FriendsDuel läuft in zwei Containern
 
-- [ ] 12.1 Oberfläche und Server laufen als zwei Container, gestartet über eine Compose-Datei; nur der Web-Container ist von außen erreichbar und reicht Spielverbindungen an den Server weiter, dessen Daten auf einem Volume liegen (design.md, Entscheidungen 7 und 8). Der Server vertraut der weitergereichten Geräteadresse nur vom eigenen Web-Container. Prüfbar daran, dass nach dem Start per Compose zwei Browser über die eine Adresse gemeinsam einen Abend spielen, der Raum einen Neustart des Server-Containers übersteht und die Sperre nach Fehlanmeldungen über den Web-Container nur das Gerät trifft, das sie ausgelöst hat.
-- [ ] 12.2 Die Oberfläche lässt sich austauschen, ohne laufende Spiele zu beenden. Prüfbar daran, dass nach einem Neustart nur des Web-Containers die Handys von selbst wieder im selben Spielstand sind.
-- [ ] 12.3 Die `README.md` beschreibt den Betrieb per Compose und alle Einstellungen des Betreibers: Geheimnis des Hauptadmins, Einschalten der Testrunde, Ablageort der Daten. Prüfbar daran, dass jemand allein nach dieser Anleitung ein spielbares System startet.
+- [x] 12.1 Oberfläche und Server laufen als zwei Container, gestartet über eine Compose-Datei; nur der Web-Container ist von außen erreichbar und reicht Spielverbindungen an den Server weiter, dessen Daten auf einem Volume liegen (design.md, Entscheidungen 7 und 8). Der Server vertraut der weitergereichten Geräteadresse nur vom eigenen Web-Container. Prüfbar daran, dass nach dem Start per Compose zwei Browser über die eine Adresse gemeinsam einen Abend spielen, der Raum einen Neustart des Server-Containers übersteht und die Sperre nach Fehlanmeldungen über den Web-Container nur das Gerät trifft, das sie ausgelöst hat.
+- [x] 12.2 Die Oberfläche lässt sich austauschen, ohne laufende Spiele zu beenden. Prüfbar daran, dass nach einem Neustart nur des Web-Containers die Handys von selbst wieder im selben Spielstand sind.
+- [x] 12.3 Die `README.md` beschreibt den Betrieb per Compose und alle Einstellungen des Betreibers: Geheimnis des Hauptadmins, Einschalten der Testrunde, Ablageort der Daten. Prüfbar daran, dass jemand allein nach dieser Anleitung ein spielbares System startet.
 
 ## 13. Alle Seiten tragen den Show-Look
 

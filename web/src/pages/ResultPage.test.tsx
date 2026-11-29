@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { MatchView, RoomView } from '@/generated/messages'
 import { seenBy } from '@/test/rooms'
@@ -55,6 +55,14 @@ describe('ResultPage', () => {
     expect(screen.getByRole('region', { name: 'Punktestand' })).toHaveTextContent(
       /Rot\s*30.*Blau\s*0/,
     )
+  })
+
+  it('frames the winner and the final score with stage lights', () => {
+    render(<ResultPage room={roomWithResult} onReturnToLobby={vi.fn()} />)
+
+    const stageLights = within(screen.getByTestId('stage-lights'))
+    expect(stageLights.getByRole('heading', { name: 'Rot gewinnt' })).toBeInTheDocument()
+    expect(stageLights.getByRole('region', { name: 'Punktestand' })).toBeInTheDocument()
   })
 
   it('shows the final score and a draw when both teams have the same points', () => {

@@ -46,6 +46,20 @@ const LOBBY_OF_ANNA_AND_BEN_SEEN_BY_ANNA: RoomView = {
   ],
 }
 
+const LOBBY_AFTER_CLEO_JOINED: RoomView = {
+  ...LOBBY_OF_ANNA_AND_BEN,
+  teams: [
+    {
+      ...LOBBY_OF_ANNA_AND_BEN.teams[0],
+      players: [
+        ...LOBBY_OF_ANNA_AND_BEN.teams[0].players,
+        { nickname: 'Cleo', admin: false, self: false, connected: true },
+      ],
+    },
+    LOBBY_OF_ANNA_AND_BEN.teams[1],
+  ],
+}
+
 const SERVER_TIME = Date.parse('2026-11-28T20:00:00Z')
 
 const ROUND_OF_ANNA_AND_BEN: RoomView = {
@@ -112,6 +126,10 @@ const ROUND_BREAK_BEFORE_THE_SECOND_ROUND: RoomView = {
 
 function scoreShown(points: string) {
   return within(screen.getByRole('region', { name: 'Punktestand' })).getByText(points)
+}
+
+function seatOf(nickname: string) {
+  return screen.getByText(nickname).closest('li')
 }
 
 describe('App', () => {
@@ -596,6 +614,81 @@ describe('App', () => {
     )
 
     expect(screen.getByText('Anna war zuerst')).toHaveClass('motion-safe:animate-pop')
+  })
+
+  it('pops the seat of a player who joins while the lobby is shown', () => {
+    render(<App />)
+    act(() => FakeWebSocket.latest.receive(LOBBY_OF_ANNA_AND_BEN))
+
+    act(() => FakeWebSocket.latest.receive(LOBBY_AFTER_CLEO_JOINED))
+
+    expect(seatOf('Cleo')).toHaveClass('motion-safe:animate-pop')
+    expect(seatOf('Anna')).not.toHaveClass('motion-safe:animate-pop')
+    expect(seatOf('Ben')).not.toHaveClass('motion-safe:animate-pop')
+  })
+
+  it('pops no seat when the page is loaded again into a lobby with players', () => {
+    const firstVisit = render(<App />)
+    act(() => FakeWebSocket.latest.receive(LOBBY_OF_ANNA_AND_BEN))
+    act(() => FakeWebSocket.latest.receive(LOBBY_AFTER_CLEO_JOINED))
+    firstVisit.unmount()
+
+    render(<App />)
+    act(() => FakeWebSocket.latest.receive(LOBBY_AFTER_CLEO_JOINED))
+
+    for (const nickname of ['Anna', 'Ben', 'Cleo']) {
+      expect(seatOf(nickname)).not.toHaveClass('motion-safe:animate-pop')
+    }
+  })
+
+  it('pops no seat when the view after reconnecting shows a player who joined meanwhile', () => {
+    vi.useFakeTimers()
+    try {
+      render(<App />)
+      const lostConnection = FakeWebSocket.latest
+      act(() => lostConnection.receive(LOBBY_OF_ANNA_AND_BEN))
+      act(() => lostConnection.fail())
+      act(() => vi.advanceTimersByTime(RECONNECT_DELAY_MILLIS))
+
+      act(() => FakeWebSocket.latest.open())
+      act(() => FakeWebSocket.latest.receive(LOBBY_AFTER_CLEO_JOINED))
+
+      expect(seatOf('Cleo')).not.toHaveClass('motion-safe:animate-pop')
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('pops no seat when the first view of another room arrives after leaving a room', () => {
+    render(<App />)
+    act(() => FakeWebSocket.latest.receive(LOBBY_OF_ANNA_AND_BEN))
+    act(() => FakeWebSocket.latest.receive({ type: 'roomLeft' }))
+
+    act(() =>
+      FakeWebSocket.latest.receive({
+        ...LOBBY_AFTER_CLEO_JOINED,
+        code: 'Z3XWV',
+      }),
+    )
+
+    expect(seatOf('Cleo')).not.toHaveClass('motion-safe:animate-pop')
+  })
+
+  it('lets the announcement of the round pop when the round starts', () => {
+    render(<App />)
+    act(() => FakeWebSocket.latest.receive(LOBBY_OF_ANNA_AND_BEN))
+
+    act(() => FakeWebSocket.latest.receive(ROUND_OF_ANNA_AND_BEN))
+
+    expect(screen.getByText('Runde 1 von 1')).toHaveClass('motion-safe:animate-pop')
+  })
+
+  it('lets the announcement of the round not pop when the page is loaded again during the round', () => {
+    render(<App />)
+
+    act(() => FakeWebSocket.latest.receive(ROUND_OF_ANNA_AND_BEN))
+
+    expect(screen.getByText('Runde 1 von 1')).not.toHaveClass('motion-safe:animate-pop')
   })
 
   it('shortens the time bar by the time of the server even when the clock of the device is minutes off', () => {

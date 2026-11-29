@@ -24,10 +24,17 @@ function TeamScore({ score }: { score: TeamScoreView }) {
         TEAM_COLOURS[score.team].panel,
       )}
     >
-      <span className={cn('font-bold', TEAM_COLOURS[score.team].name)}>{score.name}</span>
+      <span
+        className={cn(
+          'font-display text-lg tracking-wide uppercase',
+          TEAM_COLOURS[score.team].name,
+        )}
+      >
+        {score.name}
+      </span>
       <span
         key={change?.id ?? 'unchanged'}
-        className={cn('text-3xl font-extrabold tabular-nums', change && 'motion-safe:animate-pop')}
+        className={cn('font-display text-4xl tabular-nums', change && 'motion-safe:animate-pop')}
       >
         {score.points}
       </span>

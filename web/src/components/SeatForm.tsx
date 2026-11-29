@@ -54,7 +54,7 @@ export function SeatForm({ submitLabel, onSubmit, problem }: SeatFormProps) {
             <label
               key={choice.id}
               className={cn(
-                'relative flex h-14 items-center justify-center rounded-md border-2 font-semibold has-checked:text-white has-focus-visible:ring-2 has-focus-visible:ring-ring',
+                'relative flex h-14 items-center justify-center rounded-md border-2 font-semibold has-checked:text-ink has-focus-visible:ring-2 has-focus-visible:ring-ring',
                 TEAM_COLOURS[choice.id].choice,
               )}
             >

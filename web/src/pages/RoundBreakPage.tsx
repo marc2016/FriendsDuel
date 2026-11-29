@@ -1,5 +1,6 @@
 import { HowOftenItCounts } from '@/components/HowOftenItCounts'
 import { Scoreboard } from '@/components/Scoreboard'
+import { StageLights } from '@/components/StageLights'
 import { Button } from '@/components/ui/button'
 import type { RoomView } from '@/generated/messages'
 import { viewerIn } from '@/lib/viewer'
@@ -18,7 +19,9 @@ export function RoundBreakPage({ room, onDeclareReady, onStartNextRound }: Round
 
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-4 px-4 py-4">
-      <Scoreboard scores={match.scores} />
+      <StageLights className="p-3">
+        <Scoreboard scores={match.scores} />
+      </StageLights>
       <section
         aria-label="Als Nächstes"
         className="flex flex-col gap-1 rounded-lg border bg-card p-4 text-card-foreground"
@@ -26,7 +29,7 @@ export function RoundBreakPage({ room, onDeclareReady, onStartNextRound }: Round
         <h2 className="text-sm text-muted-foreground">
           Als Nächstes: Runde {upcoming.number} von {upcoming.count}
         </h2>
-        <p className="text-2xl font-extrabold">
+        <p className="font-display text-3xl tracking-wide text-gold uppercase">
           {nameOfRoundType(room.roundTypes, upcoming.roundType)}
         </p>
         <p className="text-sm text-muted-foreground">

@@ -82,6 +82,18 @@ describe('LobbyPage', () => {
     expect(describedAs('Einladungslink')).toHaveTextContent(`${window.location.origin}/r/K7PQM`)
   })
 
+  it('shows the FriendsDuel logo', () => {
+    renderLobby()
+
+    expect(screen.getByRole('img', { name: 'FriendsDuel' })).toBeInTheDocument()
+  })
+
+  it('frames the room code with stage lights', () => {
+    renderLobby()
+
+    expect(within(screen.getByTestId('stage-lights')).getByText('K7PQM')).toBeInTheDocument()
+  })
+
   it('shows both teams with their name and their players', () => {
     renderLobby()
 

@@ -3,7 +3,10 @@ import { HowOftenItCounts } from '@/components/HowOftenItCounts'
 import { RemainingTime } from '@/components/RemainingTime'
 import { RoundPhoneView } from '@/components/RoundPhoneView'
 import { Scoreboard } from '@/components/Scoreboard'
+import { StageLights } from '@/components/StageLights'
+import { useRoundStarted } from '@/connection/entrances'
 import type { RoomView } from '@/generated/messages'
+import { cn } from '@/lib/utils'
 
 type MatchPageProps = {
   room: RoomView
@@ -15,13 +18,21 @@ export function MatchPage({ room, serverClockOffset, onBuzz }: MatchPageProps) {
   const match = room.match!
   const { round } = match
   const playerCount = room.teams.flatMap((team) => team.players).length
+  const roundStarted = useRoundStarted()
   const ownTeam = room.teams.find((team) => team.players.some((player) => player.self))!.id
 
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-4 px-4 py-4">
-      <Scoreboard scores={match.scores} />
+      <StageLights className="p-3">
+        <Scoreboard scores={match.scores} />
+      </StageLights>
       <p className="flex items-center justify-between text-sm text-muted-foreground">
-        <span>
+        <span
+          className={cn(
+            'font-display text-xl tracking-wide text-gold uppercase',
+            roundStarted && 'motion-safe:animate-pop',
+          )}
+        >
           Runde {round.number} von {round.count}
         </span>
         <HowOftenItCounts multiplier={round.multiplier} />

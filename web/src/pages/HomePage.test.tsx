@@ -1,8 +1,18 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { HomePage } from './HomePage'
 
 describe('HomePage', () => {
+  it('shows the FriendsDuel logo as its title', () => {
+    render(<HomePage onOpenRoom={vi.fn()} onFindRoom={vi.fn()} />)
+
+    expect(
+      within(screen.getByRole('heading', { name: 'FriendsDuel' })).getByRole('img', {
+        name: 'FriendsDuel',
+      }),
+    ).toBeInTheDocument()
+  })
+
   it('asks to open a room with the entered nickname and the chosen team', async () => {
     const user = userEvent.setup()
     const onOpenRoom = vi.fn()

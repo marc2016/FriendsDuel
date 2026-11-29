@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { ComponentProps } from 'react'
 import type { MatchView, RoomView } from '@/generated/messages'
@@ -67,6 +67,14 @@ describe('RoundBreakPage', () => {
     expect(upcoming).toHaveTextContent('Runde 2 von 3')
     expect(upcoming).toHaveTextContent('Testrunde')
     expect(upcoming).toHaveTextContent('40 Punkte')
+  })
+
+  it('frames the score with stage lights', () => {
+    renderRoundBreak()
+
+    expect(
+      within(screen.getByTestId('stage-lights')).getByRole('region', { name: 'Punktestand' }),
+    ).toBeInTheDocument()
   })
 
   it('announces how often the next round counts when it counts more than once', () => {

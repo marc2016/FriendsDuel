@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { entrancesBetween, NO_ENTRANCES, type Entrances } from '@/connection/entrances'
 import { forgetSessionKey, rememberedSessionKey, rememberSessionKey } from '@/connection/sessionKey'
 import type { NumberedShowMoment } from '@/connection/showMoments'
 import { invitedRoomCode } from '@/lib/invitation'
@@ -35,6 +36,7 @@ export function useRoomConnection() {
   const [room, setRoom] = useState<RoomView | null>(null)
   const [serverClockOffset, setServerClockOffset] = useState(0)
   const [showMoments, setShowMoments] = useState<NumberedShowMoment[]>([])
+  const [entrances, setEntrances] = useState<Entrances>(NO_ENTRANCES)
   const [foundRoomCode, setFoundRoomCode] = useState<string>()
   const [problem, setProblem] = useState<string>()
   const [notice, setNotice] = useState<string>()
@@ -46,6 +48,7 @@ export function useRoomConnection() {
     let connection: WebSocket
 
     function connect() {
+      let previousView: RoomView | undefined
       connection = new WebSocket(serverUrl())
       socket.current = connection
       const sendNow = (message: ClientMessageUnion) => connection.send(JSON.stringify(message))
@@ -63,6 +66,7 @@ export function useRoomConnection() {
         }
       })
       const forgetRoom = () => {
+        previousView = undefined
         forgetSessionKey()
         setRoom(null)
         setFoundRoomCode(undefined)
@@ -75,6 +79,8 @@ export function useRoomConnection() {
           setRoom(message)
           setServerClockOffset(message.serverTime - Date.now())
           setShowMoments([])
+          setEntrances(entrancesBetween(previousView, message))
+          previousView = message
         } else if (message.type === 'scoreChanged' || message.type === 'roundEffect') {
           const numbered = { id: ++showMomentsSoFar, moment: message }
           setShowMoments((earlier) => [...earlier, numbered])
@@ -119,5 +125,5 @@ export function useRoomConnection() {
     }
   }, [])
 
-  return { room, serverClockOffset, showMoments, foundRoomCode, problem, notice, send }
+  return { room, serverClockOffset, showMoments, entrances, foundRoomCode, problem, notice, send }
 }

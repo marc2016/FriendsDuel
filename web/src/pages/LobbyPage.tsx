@@ -1,8 +1,11 @@
 import type { ReactNode } from 'react'
 import { Badge } from '@/components/Badge'
+import { Logo } from '@/components/Logo'
 import { Playlist, type PlaylistControls } from '@/components/Playlist'
 import { Problem } from '@/components/Problem'
+import { StageLights } from '@/components/StageLights'
 import { Button } from '@/components/ui/button'
+import { usePlayerEntered } from '@/connection/entrances'
 import type { PlayerView, RoomView, Team, TeamView } from '@/generated/messages'
 import { invitationLink } from '@/lib/invitation'
 import { TEAM_COLOURS } from '@/lib/teamColours'
@@ -37,12 +40,15 @@ export function LobbyPage({
 
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-4 px-4 py-6">
-      <dl className="flex flex-col gap-1 rounded-lg border bg-card p-5 text-center text-card-foreground">
-        <dt className="text-sm text-muted-foreground">Raum-Code</dt>
-        <dd className="font-mono text-5xl font-extrabold tracking-widest">{room.code}</dd>
-        <dt className="mt-3 text-sm text-muted-foreground">Einladungslink</dt>
-        <dd className="text-sm break-all select-all">{invitationLink(room.code)}</dd>
-      </dl>
+      <Logo className="self-center text-3xl" />
+      <StageLights>
+        <dl className="flex flex-col gap-1 p-5 text-center text-card-foreground">
+          <dt className="text-sm text-muted-foreground">Raum-Code</dt>
+          <dd className="font-display text-6xl tracking-widest text-gold">{room.code}</dd>
+          <dt className="mt-3 text-sm text-muted-foreground">Einladungslink</dt>
+          <dd className="text-sm break-all select-all">{invitationLink(room.code)}</dd>
+        </dl>
+      </StageLights>
       <div className="grid grid-cols-2 gap-3">
         {room.teams.map((team) => (
           <TeamPanel
@@ -83,7 +89,9 @@ function TeamPanel({ team, otherTeam, onChangeHere, adminControls }: TeamPanelPr
         colours.panel,
       )}
     >
-      <h2 className={cn('text-xl font-extrabold', colours.name)}>{team.name}</h2>
+      <h2 className={cn('font-display text-2xl tracking-wide uppercase', colours.name)}>
+        {team.name}
+      </h2>
       {team.players.length === 0 && (
         <p className="text-sm text-muted-foreground">Noch keine Spieler</p>
       )}
@@ -110,8 +118,9 @@ function TeamPanel({ team, otherTeam, onChangeHere, adminControls }: TeamPanelPr
 }
 
 function Seat({ player, children }: { player: PlayerView; children?: ReactNode }) {
+  const entered = usePlayerEntered(player.nickname)
   return (
-    <li className="flex flex-col items-start gap-1">
+    <li className={cn('flex flex-col items-start gap-1', entered && 'motion-safe:animate-pop')}>
       <span data-testid="nickname" className="max-w-full font-medium wrap-anywhere">
         {player.nickname}
       </span>

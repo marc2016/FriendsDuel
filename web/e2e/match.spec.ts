@@ -110,6 +110,8 @@ test('the game frame fits a 360 × 640 phone and shows the same state without mo
 
   await anna.getByRole('button', { name: 'Abend starten' }).click()
 
+  await expect(anna.getByText('Runde 1 von 1')).toHaveCSS('animation-name', 'pop')
+  await expect(ben.getByText('Runde 1 von 1')).toHaveCSS('animation-name', 'none')
   for (const page of [anna, ben]) {
     await expect(scoreboardOf(page)).toBeInViewport()
     await expect(page.getByText('Runde 1 von 1')).toBeInViewport()

@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react'
+import { Logo } from '@/components/Logo'
 import { Problem } from '@/components/Problem'
 import { SeatForm } from '@/components/SeatForm'
 import { Button } from '@/components/ui/button'
@@ -30,8 +31,10 @@ export function HomePage({ onOpenRoom, onFindRoom, problem, notice }: HomePagePr
 
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center gap-8 px-4 py-8">
-      <header className="flex flex-col gap-2">
-        <h1 className="text-4xl font-extrabold tracking-tight">FriendsDuel</h1>
+      <header className="flex flex-col items-center gap-3 text-center">
+        <h1 className="flex justify-center">
+          <Logo className="text-5xl" />
+        </h1>
         <p className="text-muted-foreground">Zwei Teams, ein Abend, ein Sieger.</p>
       </header>
       {notice && (

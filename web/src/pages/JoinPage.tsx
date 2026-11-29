@@ -10,8 +10,10 @@ type JoinPageProps = {
 export function JoinPage({ code, onJoin, problem }: JoinPageProps) {
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center gap-8 px-4 py-8">
-      <header className="flex flex-col gap-2">
-        <h1 className="text-4xl font-extrabold tracking-tight">Raum {code}</h1>
+      <header className="flex flex-col items-center gap-2 text-center">
+        <h1 className="font-display text-5xl tracking-wide uppercase">
+          Raum <span className="text-gold">{code}</span>
+        </h1>
         <p className="text-muted-foreground">Wähle deinen Spitznamen und dein Team.</p>
       </header>
       <SeatForm submitLabel="Beitreten" onSubmit={onJoin} problem={problem} />

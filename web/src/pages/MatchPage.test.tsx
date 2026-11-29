@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { ComponentProps } from 'react'
 import type { RoomView, RoundView } from '@/generated/messages'
@@ -57,6 +57,14 @@ describe('MatchPage', () => {
     )
     expect(screen.getByText('Runde 2 von 2')).toBeInTheDocument()
     expect(screen.getByText('Zählt ×2')).toBeInTheDocument()
+  })
+
+  it('frames the score with stage lights', () => {
+    renderMatch()
+
+    expect(
+      within(screen.getByTestId('stage-lights')).getByRole('region', { name: 'Punktestand' }),
+    ).toBeInTheDocument()
   })
 
   it('does not announce how often a round counts when it counts once', () => {

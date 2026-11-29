@@ -21,8 +21,8 @@
 
 ## 4. Raum-Admin ordnet die Lobby, und die Rolle wandert bei Ausfall weiter
 
-- [ ] 4.1 Der Raum-Admin entfernt Spieler aus dem Raum und verschiebt Spieler ins andere Team; der Entfernte landet mit einer Meldung auf der Startseite, und andere Spieler können beides nicht. Prüfbar daran, dass der entfernte Browser die Meldung zeigt, der verschobene Spieler bei allen im anderen Team steht und derselbe Versuch eines gewöhnlichen Spielers abgelehnt wird.
-- [ ] 4.2 Die Rolle Raum-Admin geht an den am längsten anwesenden verbundenen Spieler, sobald der bisherige Raum-Admin die Lobby verlässt oder 2 Minuten ununterbrochen getrennt ist; ist niemand sonst verbunden, bekommt sie der erste, der sich danach verbindet oder beitritt, und es gibt nie mehr als einen Raum-Admin. Prüfbar daran, dass kurze Abwesenheit die Rolle erhält, lange Abwesenheit sie weitergibt, alle den neuen Raum-Admin sehen und der zurückkehrende frühere Raum-Admin gewöhnlicher Spieler ist.
+- [x] 4.1 Der Raum-Admin entfernt Spieler aus dem Raum und verschiebt Spieler ins andere Team; der Entfernte landet mit einer Meldung auf der Startseite, und andere Spieler können beides nicht. Prüfbar daran, dass der entfernte Browser die Meldung zeigt, der verschobene Spieler bei allen im anderen Team steht und derselbe Versuch eines gewöhnlichen Spielers abgelehnt wird.
+- [x] 4.2 Die Rolle Raum-Admin geht an den am längsten anwesenden verbundenen Spieler, sobald der bisherige Raum-Admin die Lobby verlässt oder 2 Minuten ununterbrochen getrennt ist; ist niemand sonst verbunden, bekommt sie der erste, der sich danach verbindet oder beitritt, und es gibt nie mehr als einen Raum-Admin. Prüfbar daran, dass kurze Abwesenheit die Rolle erhält, lange Abwesenheit sie weitergibt, alle den neuen Raum-Admin sehen und der zurückkehrende frühere Raum-Admin gewöhnlicher Spieler ist.
 
 ## 5. Playlist für den Abend zusammenstellen
 

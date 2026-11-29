@@ -71,7 +71,7 @@ Die Plattform besitzt Raum, Teams, Playlist, Punktestand, Zeitgeber und Verbindu
 |---|---|
 | Runde beginnt mit diesen Einstellungen und Teams | Anfangszustand der Runde |
 | Dieses Ereignis ist eingetroffen | Neuer Rundenzustand, gewünschte Zeitlimits, Effekte |
-| Was sieht dieser Empfänger? | Sicht für Spieler, Zuschaueransicht oder Admin |
+| Was sieht dieser Empfänger? | Sicht für Spieler oder Zuschaueransicht; verdeckte Inhalte gehen an niemanden, teaminterne nur an das Team |
 | Was darf dieser Spieler gerade tun? | Erlaubte Aktionen |
 | Ist die Runde zu Ende? | Punkte je Team vor Multiplikator |
 
@@ -79,7 +79,7 @@ Der Multiplikator gehört zum Playlist-Eintrag und wird von der Plattform angewe
 
 In der Oberfläche spiegelt sich der Vertrag: Je Rundentyp gibt es einen Baustein für die Handy-Ansicht und einen für die Zuschaueransicht. Kopfzeile, Punktestand, Zeitbalken und Rahmen stellt die Plattform.
 
-Damit die Plattform ohne echten Rundentyp prüfbar ist, enthält diese Änderung eine minimale Testrunde („wer zuerst buzzert, bekommt die Punkte“). Sie beweist den Vertrag von Ende zu Ende und ist im normalen Betrieb nicht auswählbar. Das ist ein Vorschlag und noch nicht bestätigt.
+Damit die Plattform ohne echten Rundentyp prüfbar ist, enthält diese Änderung eine minimale Testrunde („wer zuerst buzzert, bekommt die Punkte“). Sie beweist den Vertrag von Ende zu Ende und ist nur auswählbar, wenn der Betreiber sie in der Server-Konfiguration einschaltet. Solange kein echter Rundentyp existiert, ist die Auswahl im normalen Betrieb deshalb leer und kein Abend startbar; das ändert sich mit `add-survey-board-round`.
 
 ### 4. Verbindung: WebSocket mit JSON, der Server entscheidet alles
 
@@ -158,7 +158,9 @@ HANDY (hochkant)                 FERNSEHER (quer)
 - [Der Vertrag für Rundentypen passt nicht auf den ersten echten Rundentyp] → Der Vertrag wird am Umfragebrett geprüft, dem aufwendigsten Typ, bevor weitere Typen entstehen. Änderungen am Vertrag sind bis dahin ausdrücklich erlaubt.
 - [Alle Räume leben im Speicher eines einzigen Servers] → Für private Nutzung ausreichend. Zustände werden gespeichert und nach einem Neustart wiederhergestellt. Verlassene Räume werden nach einer Frist aufgeräumt.
 - [Java-Server braucht mehr Speicher und startet langsamer als das Vorgängerspiel] → Auf einem eigenen Server unkritisch; durch die zwei Container trifft ein Neustart der Oberfläche den Server nicht.
-- [Der Raum-Admin spielt mit und könnte über Admin-Funktionen verdeckte Inhalte sehen] → Siehe offene Fragen.
+- [Der Raum-Admin spielt mit und könnte über Admin-Funktionen verdeckte Inhalte sehen] → Entschieden: Er bekommt sie nicht, siehe „Geklärte Fragen“. Korrekturen, die Wissen über verdeckte Inhalte brauchen, gibt es in der Plattform nicht.
+- [Ein Raum bleibt angehalten, weil der Raum-Admin fehlt] → Die Rolle geht nach 2 Minuten an einen verbundenen Spieler, ersatzweise an den ersten, der sich wieder verbindet.
+- [Die Sperre nach Fehlanmeldungen trifft alle, wenn der Server nur die Adresse des vorgeschalteten Proxys sieht] → Der Server wertet die weitergereichte Adresse des anfragenden Geräts aus; das ist nur für den eigenen Web-Container als vertrauenswürdige Quelle eingeschaltet.
 
 ## Geklärte Fragen
 
@@ -167,16 +169,27 @@ Vom Nutzer bestätigt:
 1. **Rechte des Hauptadmins:** Alle Räume sehen und schließen, später Inhalte pflegen. In laufende Spiele greift er nicht ein.
 2. **Raum-Admin verliert die Verbindung oder geht:** Die Rolle bleibt eine Frist lang an seinem Platz und geht danach an den verbundenen Spieler, der am längsten im Raum ist.
 3. **Verdeckte Antworten:** Der Raum-Admin sieht sie nicht, solange er mitspielt.
+4. **Team ohne verbundenen Spieler:** Das Spiel hält von selbst an. Der Raum-Admin setzt fort und darf das auch, wenn das Team weiter fehlt.
+5. **Schreibweise:** Spitznamen und Raum-Codes gelten unabhängig von Groß- und Kleinschreibung; bei Spitznamen zählen Leerzeichen am Rand nicht.
+6. **Entfernter Spieler, der an der Reihe war:** zählt wie ein abgelaufenes Zeitlimit.
+7. **Beitritt bei angehaltenem Spiel:** ist erlaubt.
 
 Beim Schreiben der Specs festgelegt, vom Nutzer noch nicht einzeln bestätigt:
 
-- Die Frist für den Übergang der Raum-Admin-Rolle beträgt 2 Minuten.
-- Ein Raum fasst höchstens 12 Spieler.
-- Ein Raum wird gelöscht, wenn 24 Stunden lang niemand verbunden war.
+- Die Frist für den Übergang der Raum-Admin-Rolle beträgt 2 Minuten. Ist dann niemand sonst verbunden, bekommt sie der erste Spieler, der sich wieder verbindet oder beitritt.
+- Ein Raum fasst höchstens 12 Spieler. Spitznamen sind 2 bis 20 Zeichen lang.
+- Ein Raum wird gelöscht, wenn 24 Stunden lang kein Spieler verbunden war. Eine Zuschaueransicht allein hält ihn nicht am Leben.
 - Bei Punktgleichheit am Ende weist die Plattform ein Unentschieden aus. Eine Entscheidungsrunde kann später ein Rundentyp beisteuern.
 - Die Testrunde ist Teil dieser Änderung und nur per Server-Konfiguration auswählbar.
-- Wer während eines laufenden Abends beitritt, spielt ab der nächsten Runde mit.
+- Wer während eines laufenden Abends beitritt, spielt ab der nächsten Runde mit. Wer in der Rundenpause verschoben wird, steht am Ende der Reihenfolge des neuen Teams.
+- Wer einen Raum eröffnet, wählt dabei sein Team.
+- Während eines laufenden Abends gibt es kein Verlassen; wer das Spiel schließt, gilt als getrennt.
+- Nach einem Neustart des Servers ist ein laufender Abend angehalten, die Zeitlimits behalten ihre Restzeit.
+- Der Multiplikator eines Playlist-Eintrags reicht von 1 bis 5 und ist anfangs 1. Der Punktestand lässt sich auf 0 bis 99 999 setzen.
+- Der Admin-Bereich sperrt eine Herkunft nach 5 Fehlanmeldungen für 5 Minuten. Das ist ein Grundschutz und kein Schritt zum öffentlichen Betrieb.
+
+Begriffe: „Rundenpause“ ist das Warten auf Bereitschaft zwischen zwei Runden. „Angehalten“ ist ein Spiel, dessen Zeitlimits stillstehen. „Teilnehmer“ sind Spieler und Zuschaueransichten zusammen.
 
 ## Open Questions
 
-- **Bauwerkzeug und Datenbankprodukt:** Die Aufgabenliste geht von Maven und H2 im Dateimodus aus. Beides ist rein technisch und lässt sich bei der Umsetzung ohne Folgen für die Specs ändern.
+- **Bauwerkzeug und Datenbankprodukt:** Vorgesehen sind Maven und H2 im Dateimodus. Beides ist rein technisch und lässt sich bei der Umsetzung ohne Folgen für die Specs ändern.

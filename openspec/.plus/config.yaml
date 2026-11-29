@@ -1,0 +1,16 @@
+# OpenSpec Plus settings (all keys optional).
+# Separate from openspec/config.yaml, which is OpenSpec's own schema/rules file.
+
+settings:
+  # sequential: one question at a time. batch: questions grouped into fewer rounds.
+  questionMode: sequential
+
+  # false: no weekly check against GitHub for newer openspec-plus versions.
+  autoUpdateCheck: false
+
+  apply:
+    # subagent: always implement with a fresh subagent per slice plus two-stage review.
+    executionMode: subagent
+
+    # ask: prompt before dispatching independent slices in parallel.
+    parallelism: ask

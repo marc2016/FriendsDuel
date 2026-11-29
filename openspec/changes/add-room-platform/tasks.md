@@ -2,11 +2,11 @@
 
 ## 1. Raum eröffnen und die eigene Lobby sehen
 
-- [ ] 1.1 Ein Besucher eröffnet auf der Startseite mit Spitzname und Teamwahl einen Raum und landet als Spieler und Raum-Admin in dessen Lobby; ungültige Spitznamen werden mit Hinweis auf die erlaubte Länge abgelehnt. Prüfbar daran, dass der Browser nach dem Eröffnen die Lobby mit dem eigenen Namen im gewählten Team zeigt und kein Raum entsteht, wenn der Name zu kurz, zu lang oder leer ist.
-- [ ] 1.2 Die Lobby zeigt den eindeutigen, gut tippbaren Raum-Code, den Einladungslink zum Teilen und beide Teams mit Name, Farbe und Spielern. Prüfbar daran, dass zwei nacheinander eröffnete Räume verschiedene Codes haben und jeder nur seine eigenen Spieler zeigt.
-- [ ] 1.3 Server und Oberfläche tauschen ihre Nachrichten über eine einzige Beschreibung aus, aus der die Typen der Oberfläche erzeugt werden (design.md, Entscheidungen 4 und 5). Prüfbar daran, dass eine nur auf der Serverseite geänderte Nachricht den Bau der Oberfläche scheitern lässt.
-- [ ] 1.4 Startseite und Lobby tragen das Erscheinungsbild der modernen Spielshow: dunkle Bühne, zwei Teamfarben, klare Schrift (design.md, Entscheidung 9). Prüfbar daran, dass beide Seiten bei 360 × 640 Bildpunkten ohne waagerechtes Scrollen bedienbar sind und Text gegen den Hintergrund einen Kontrast von mindestens 4,5 zu 1 hat.
-- [ ] 1.5 Die `README.md` beschreibt den Aufbau des Repositories (design.md, Entscheidung 1) und wie man Server und Oberfläche lokal startet und prüft. Prüfbar daran, dass jemand allein nach dieser Anleitung einen Raum im Browser eröffnen kann.
+- [x] 1.1 Ein Besucher eröffnet auf der Startseite mit Spitzname und Teamwahl einen Raum und landet als Spieler und Raum-Admin in dessen Lobby; ungültige Spitznamen werden mit Hinweis auf die erlaubte Länge abgelehnt. Prüfbar daran, dass der Browser nach dem Eröffnen die Lobby mit dem eigenen Namen im gewählten Team zeigt und kein Raum entsteht, wenn der Name zu kurz, zu lang oder leer ist.
+- [x] 1.2 Die Lobby zeigt den eindeutigen, gut tippbaren Raum-Code, den Einladungslink zum Teilen und beide Teams mit Name, Farbe und Spielern. Prüfbar daran, dass zwei nacheinander eröffnete Räume verschiedene Codes haben und jeder nur seine eigenen Spieler zeigt.
+- [x] 1.3 Server und Oberfläche tauschen ihre Nachrichten über eine einzige Beschreibung aus, aus der die Typen der Oberfläche erzeugt werden (design.md, Entscheidungen 4 und 5). Prüfbar daran, dass eine nur auf der Serverseite geänderte Nachricht den Bau der Oberfläche scheitern lässt.
+- [x] 1.4 Startseite und Lobby tragen das Erscheinungsbild der modernen Spielshow: dunkle Bühne, zwei Teamfarben, klare Schrift (design.md, Entscheidung 9). Prüfbar daran, dass beide Seiten bei 360 × 640 Bildpunkten ohne waagerechtes Scrollen bedienbar sind und Text gegen den Hintergrund einen Kontrast von mindestens 4,5 zu 1 hat.
+- [x] 1.5 Die `README.md` beschreibt den Aufbau des Repositories (design.md, Entscheidung 1) und wie man Server und Oberfläche lokal startet und prüft. Prüfbar daran, dass jemand allein nach dieser Anleitung einen Raum im Browser eröffnen kann.
 
 ## 2. Mit Link oder Code beitreten und gemeinsam in der Lobby stehen
 

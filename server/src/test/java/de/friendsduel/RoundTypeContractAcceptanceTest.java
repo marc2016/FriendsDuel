@@ -97,6 +97,11 @@ class RoundTypeContractAcceptanceTest {
         }
 
         @Override
+        public Class<SecretRound> stateType() {
+          return SecretRound.class;
+        }
+
+        @Override
         public SecretRound start(SecretRoundSettings settings, RoundStart start) {
           Map<Team, Nickname> firstOfTeam =
               Map.of(

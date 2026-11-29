@@ -57,12 +57,15 @@ Für einen Fernseher oder einen zweiten Bildschirm gibt es die Zuschaueransicht:
 
 Während des Abends kann niemand selbst das Team wechseln oder den Raum verlassen. Wer das Spiel schließt, gilt als getrennt und behält Platz und Team; derselbe Browser kehrt auf seinen Platz zurück. Wer während einer Runde beitritt, sieht sofort mit und spielt ab der nächsten Runde mit. Wie ein Rundentyp in den Ablauf eingehängt wird, beschreibt `docs/rundentypen.md`.
 
+Der Server speichert jeden Raum mit Spielern, Teams, Playlist, Punktestand und Stelle im Ablauf sowie die Plätze, auf die Browser zurückkehren. Nach einem Neustart des Servers besteht jeder Raum weiter; die Browser kehren von selbst auf ihre Plätze zurück. Ein laufender Abend ist danach angehalten, seine Zeitlimits behalten die Restzeit vom Zeitpunkt des Neustarts, und der Raum-Admin setzt ihn fort. Ein Raum, in dem 24 Stunden lang kein Spieler verbunden war, wird gelöscht, auch wenn noch eine Zuschaueransicht verbunden ist; sein Code führt dann zur Meldung, dass es den Raum nicht gibt, und eine verbliebene Zuschaueransicht kehrt mit der Meldung „Diesen Raum gibt es nicht mehr.“ auf die Startseite zurück.
+
 Die Oberfläche reicht `/ws` an den Server auf Port 8080 weiter. Läuft der Server nicht, meldet die Startseite beim Eröffnen „Keine Verbindung zum Server“.
 
 ## Einstellungen des Betreibers
 
 | Einstellung | Umgebungsvariable | Standard | Wirkung |
 |---|---|---|---|
+| `friendsduel.data-directory` | `FRIENDSDUEL_DATA_DIRECTORY` | `./data` | Verzeichnis, in dem der Server Räume und Plätze als Datenbankdatei (`friendsduel.mv.db`, H2) speichert. Ein absoluter Pfad oder einer, der mit `./` beginnt; `./data` liegt im Verzeichnis, aus dem der Server gestartet wird, lokal also `server/data`. |
 | `friendsduel.test-round.enabled` | `FRIENDSDUEL_TEST_ROUND_ENABLED` | `false` | Bietet die Testrunde („wer zuerst buzzert, bekommt die Punkte“) in der Auswahl der Rundentypen an. Sie dient nur der Prüfung der Plattform. |
 
 Zum Beispiel lokal mit eingeschalteter Testrunde, in `server/`:

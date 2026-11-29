@@ -53,6 +53,12 @@ final class BuzzForPointsRound
   }
 
   @Override
+  public Class<State> stateType() {
+
+    return State.class;
+  }
+
+  @Override
   public State start(Settings settings, RoundStart start) {
     return new State(settings.points(), start.teams(), null, false);
   }

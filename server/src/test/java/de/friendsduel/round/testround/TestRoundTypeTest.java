@@ -76,4 +76,16 @@ class TestRoundTypeTest {
         .isInstanceOf(RejectionException.class)
         .hasMessage("Diese Einstellungen passen nicht zum Rundentyp „Testrunde“.");
   }
+
+  @Test
+  void eachStateOfTheRoundComesBackFromJsonAsItWas() {
+    var json = JsonMapper.builder().build();
+    var type = new TestRoundType();
+    TestRound open = type.start(new TestRoundSettings(10), ANNA_IN_RED_AND_BEN_IN_BLUE);
+    TestRound won = type.handle(open, new PlayerActed(ANNA, RoundAction.BUZZ)).state();
+
+    for (TestRound state : List.of(open, won, new TestRound.TimedOut())) {
+      assertThat(json.readValue(json.writeValueAsString(state), type.stateType())).isEqualTo(state);
+    }
+  }
 }

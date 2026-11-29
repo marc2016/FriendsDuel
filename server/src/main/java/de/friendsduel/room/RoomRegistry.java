@@ -1,5 +1,9 @@
 package de.friendsduel.room;
 
+import java.time.Clock;
+import java.time.Instant;
+import java.util.Collection;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -9,25 +13,34 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 @Component
-public class RoomRegistry {
+public class RoomRegistry implements AutoCloseable {
 
   private final Map<String, Room> roomsByCode = new ConcurrentHashMap<>();
   private final Supplier<String> codeSource;
+  private final RoomStore store;
+  private final Clock clock;
+  private volatile boolean closed;
 
   @Autowired
-  public RoomRegistry() {
-    this(RoomCode::random);
+  public RoomRegistry(RoomStore store, Clock clock) {
+    this(RoomCode::random, store, clock);
   }
 
-  RoomRegistry(Supplier<String> codeSource) {
+  RoomRegistry(Supplier<String> codeSource, RoomStore store, Clock clock) {
     this.codeSource = codeSource;
+    this.store = store;
+    this.clock = clock;
+    for (SavedRoom saved : store.all()) {
+      Room restored = saved.room().restartedAt(saved.savedAt(), clock.instant());
+      roomsByCode.put(restored.code(), restored);
+    }
   }
 
   public Room open(Nickname nickname, Team team) {
     while (true) {
       Room room = Room.openedBy(codeSource.get(), nickname, team);
       if (roomsByCode.putIfAbsent(room.code(), room) == null) {
-        return room;
+        return saved(room);
       }
     }
   }
@@ -41,7 +54,33 @@ public class RoomRegistry {
     return room;
   }
 
+  public Collection<Room> all() {
+    return List.copyOf(roomsByCode.values());
+  }
+
   public Room change(String code, UnaryOperator<Room> change) {
-    return roomsByCode.compute(find(code).code(), (key, room) -> change.apply(room));
+    return saved(roomsByCode.compute(find(code).code(), (key, room) -> change.apply(room)));
+  }
+
+  public void delete(String code) {
+    roomsByCode.remove(code);
+    store.delete(code);
+  }
+
+  // The moment of the last save is where a restart pauses a running evening, so every room is
+  // saved once more on shutdown. The web server reports its connections as closed only after
+  // that; their players are then simply away after the restart, without being saved again.
+  @Override
+  public void close() {
+    Instant now = clock.instant();
+    roomsByCode.values().forEach(room -> store.save(room, now));
+    closed = true;
+  }
+
+  private Room saved(Room room) {
+    if (!closed) {
+      store.save(room, clock.instant());
+    }
+    return room;
   }
 }

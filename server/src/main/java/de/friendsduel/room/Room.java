@@ -22,15 +22,18 @@ public record Room(
     String code,
     List<Player> players,
     Instant adminHandoverAt,
+    Instant nobodyConnectedSince,
     List<PlaylistEntry> playlist,
     Match match) {
 
   private static final int MAX_PLAYERS = 12;
   private static final int MAX_SCORE = 99_999;
   private static final Duration ADMIN_ABSENCE_LIMIT = Duration.ofMinutes(2);
+  private static final Duration ABANDONMENT_LIMIT = Duration.ofHours(24);
 
   public static Room openedBy(String code, Nickname nickname, Team team) {
-    return new Room(code, List.of(new Player(nickname, team, true, true)), null, List.of(), null);
+    return new Room(
+        code, List.of(new Player(nickname, team, true, true)), null, null, List.of(), null);
   }
 
   public Room joinedBy(Nickname nickname, Team team) {
@@ -75,7 +78,8 @@ public record Room(
   public Room withPlayerAway(Nickname nickname, Instant now) {
     Room withPlayerAway =
         withPlayerChanged(nickname, player -> player.withConnected(false))
-            .withPauseIfATeamIsMissing(now);
+            .withPauseIfATeamIsMissing(now)
+            .withAbandonmentNoted(now);
     return isAdmin(nickname)
         ? withPlayerAway.withAdminHandoverAt(now.plus(ADMIN_ABSENCE_LIMIT))
         : withPlayerAway;
@@ -119,11 +123,28 @@ public record Room(
         : withoutRemoved.withRoundEvent(new TimeUp());
   }
 
-  public Room leftBy(Nickname nickname) {
+  public Room leftBy(Nickname nickname, Instant now) {
     if (match != null) {
       throw new RejectionException("Während des Abends lässt sich der Raum nicht verlassen.");
     }
-    return without(nickname);
+    return without(nickname).withAbandonmentNoted(now);
+  }
+
+  // Time limits and the absence of an admin who was away already keep the time left at the stop.
+  // Whoever was connected until the stop counts as away from the restart on, so that the role
+  // room admin does not pass on merely because the server was down; nobody is connected since
+  // the stop, though, which is what makes the room abandoned.
+  Room restartedAt(Instant stopped, Instant now) {
+    Room restarted =
+        withPauseOfARunningEveningAt(stopped)
+            .withAdminHandoverPostponedBy(Duration.between(stopped, now));
+    for (Player player : players) {
+      if (player.connected()) {
+        restarted = restarted.withPlayerAway(player.nickname(), now);
+      }
+    }
+    return restarted.withNobodyConnectedSince(
+        nobodyConnectedSince == null ? stopped : nobodyConnectedSince);
   }
 
   public Room withPlaylistEntryAddedBy(
@@ -253,6 +274,14 @@ public record Room(
         : RoomChange.withoutEffects(this);
   }
 
+  public boolean isAbandonedAt(Instant now) {
+    return abandonedAt().filter(moment -> !now.isBefore(moment)).isPresent();
+  }
+
+  public Optional<Instant> abandonedAt() {
+    return Optional.ofNullable(nobodyConnectedSince).map(since -> since.plus(ABANDONMENT_LIMIT));
+  }
+
   public Optional<Instant> roundDeadline() {
     return roundTimeLimit().map(TimeLimit::end);
   }
@@ -377,7 +406,7 @@ public record Room(
   }
 
   private Room withMatch(Match changedMatch) {
-    return new Room(code, players, adminHandoverAt, playlist, changedMatch);
+    return new Room(code, players, adminHandoverAt, nobodyConnectedSince, playlist, changedMatch);
   }
 
   private Room without(Nickname nickname) {
@@ -404,11 +433,35 @@ public record Room(
   }
 
   private Room withPlayers(List<Player> changedPlayers) {
-    return new Room(code, changedPlayers, adminHandoverAt, playlist, match);
+    return new Room(
+        code,
+        changedPlayers,
+        adminHandoverAt,
+        changedPlayers.stream().anyMatch(Player::connected) ? null : nobodyConnectedSince,
+        playlist,
+        match);
   }
 
   private Room withAdminHandoverAt(Instant moment) {
-    return new Room(code, players, moment, playlist, match);
+    return new Room(code, players, moment, nobodyConnectedSince, playlist, match);
+  }
+
+  private Room withPauseOfARunningEveningAt(Instant moment) {
+    return eveningIsRunning() && !isPaused() ? withMatch(match.pausedAt(moment)) : this;
+  }
+
+  private Room withAdminHandoverPostponedBy(Duration duration) {
+    return adminHandoverAt == null ? this : withAdminHandoverAt(adminHandoverAt.plus(duration));
+  }
+
+  private Room withAbandonmentNoted(Instant now) {
+    return players.stream().anyMatch(Player::connected) || nobodyConnectedSince != null
+        ? this
+        : withNobodyConnectedSince(now);
+  }
+
+  private Room withNobodyConnectedSince(Instant moment) {
+    return new Room(code, players, adminHandoverAt, moment, playlist, match);
   }
 
   private Room withPlaylistEdited(Consumer<List<PlaylistEntry>> edit) {
@@ -417,7 +470,8 @@ public record Room(
     }
     var changedPlaylist = new ArrayList<>(playlist);
     edit.accept(changedPlaylist);
-    return new Room(code, players, adminHandoverAt, List.copyOf(changedPlaylist), match);
+    return new Room(
+        code, players, adminHandoverAt, nobodyConnectedSince, List.copyOf(changedPlaylist), match);
   }
 
   private void requireAdmin(Nickname requester) {

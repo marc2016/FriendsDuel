@@ -1,0 +1,151 @@
+package de.friendsduel.storage;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+import de.friendsduel.room.Nickname;
+import de.friendsduel.room.Room;
+import de.friendsduel.room.SavedRoom;
+import de.friendsduel.room.Team;
+import de.friendsduel.round.Round;
+import de.friendsduel.round.RoundAction;
+import de.friendsduel.round.RoundEvent;
+import de.friendsduel.round.RoundStart;
+import de.friendsduel.round.RoundStep;
+import de.friendsduel.round.RoundType;
+import de.friendsduel.round.RoundTypes;
+import de.friendsduel.round.TimeLimit;
+import de.friendsduel.round.Viewer;
+import java.time.Duration;
+import java.time.Instant;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.UUID;
+import org.junit.jupiter.api.Test;
+import org.springframework.jdbc.core.simple.JdbcClient;
+import org.springframework.jdbc.datasource.DriverManagerDataSource;
+import tools.jackson.databind.json.JsonMapper;
+
+class H2RoomStoreTest {
+
+  private static final JsonMapper JSON = JsonMapper.builder().build();
+  private static final TimedRound TIMED_ROUND = new TimedRound();
+  private static final Nickname ANNA = new Nickname("Anna");
+  private static final Nickname BEN = new Nickname("Ben");
+
+  private final JdbcClient jdbc =
+      JdbcClient.create(
+          new DriverManagerDataSource("jdbc:h2:mem:" + UUID.randomUUID() + ";DB_CLOSE_DELAY=-1"));
+  private final H2RoomStore store =
+      new H2RoomStore(jdbc, JSON, new RoundTypes(List.of(TIMED_ROUND), JSON));
+
+  @Test
+  void aSavedRoomWithARunningRoundComesBackAsItWasSaved() {
+    Instant savedAt = Instant.parse("2026-11-28T20:00:08Z");
+    Room room = roomInARunningRound(savedAt);
+
+    store.save(room, savedAt);
+
+    assertThat(store.all()).containsExactly(new SavedRoom(room, savedAt));
+  }
+
+  @Test
+  void aDeletedRoomIsNoLongerAmongTheSavedRooms() {
+    Instant savedAt = Instant.parse("2026-11-28T20:00:08Z");
+    store.save(Room.openedBy("ABCDE", ANNA, Team.RED), savedAt);
+    Room kept = Room.openedBy("FGHJK", BEN, Team.BLUE);
+    store.save(kept, savedAt);
+
+    store.delete("ABCDE");
+
+    assertThat(store.all()).containsExactly(new SavedRoom(kept, savedAt));
+  }
+
+  @Test
+  void aRoomWhoseRoundTypeIsNoLongerOfferedIsLeftOutOfTheSavedRooms() {
+    Instant savedAt = Instant.parse("2026-11-28T20:00:08Z");
+    store.save(roomInARunningRound(savedAt), savedAt);
+    Room lobby = Room.openedBy("FGHJK", BEN, Team.BLUE);
+    store.save(lobby, savedAt);
+
+    var storeWithoutTheRoundType = new H2RoomStore(jdbc, JSON, new RoundTypes(List.of(), JSON));
+
+    assertThat(storeWithoutTheRoundType.all()).containsExactly(new SavedRoom(lobby, savedAt));
+  }
+
+  private static Room roomInARunningRound(Instant savedAt) {
+    return Room.openedBy("ABCDE", ANNA, Team.RED)
+        .joinedBy(BEN, Team.BLUE)
+        .withPlaylistEntryAddedBy(ANNA, "timedRound", Map.of())
+        .withMultiplierSetBy(ANNA, 0, 3)
+        .startedBy(
+            ANNA,
+            Instant.parse("2026-11-28T20:00:00Z"),
+            7,
+            (entry, start) -> new Round<>(TIMED_ROUND, TIMED_ROUND.start(new Settings(), start)))
+        .withPlayerAway(BEN, savedAt);
+  }
+
+  public record Settings() {}
+
+  record State(Map<Team, List<Nickname>> teams, TimeLimit timeLimit) {}
+
+  static final class TimedRound implements RoundType<Settings, State> {
+
+    @Override
+    public String id() {
+      return "timedRound";
+    }
+
+    @Override
+    public String name() {
+      return "Runde mit Zeitlimit";
+    }
+
+    @Override
+    public Settings defaultSettings() {
+      return new Settings();
+    }
+
+    @Override
+    public Class<Settings> settingsType() {
+      return Settings.class;
+    }
+
+    @Override
+    public Class<State> stateType() {
+      return State.class;
+    }
+
+    @Override
+    public State start(Settings settings, RoundStart start) {
+      return new State(
+          start.teams(), new TimeLimit(start.at(), start.at().plus(Duration.ofSeconds(20))));
+    }
+
+    @Override
+    public RoundStep<State> handle(State state, RoundEvent event) {
+      return RoundStep.withoutEffects(state);
+    }
+
+    @Override
+    public boolean allows(State state, Nickname player, RoundAction action) {
+      return false;
+    }
+
+    @Override
+    public Record viewFor(State state, Viewer viewer) {
+      return state;
+    }
+
+    @Override
+    public Optional<TimeLimit> timeLimit(State state) {
+      return Optional.of(state.timeLimit());
+    }
+
+    @Override
+    public Optional<Map<Team, Integer>> pointsOnceOver(State state) {
+      return Optional.empty();
+    }
+  }
+}

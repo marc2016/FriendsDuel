@@ -50,6 +50,12 @@ final class TimeUpForPointsRound
   }
 
   @Override
+  public Class<State> stateType() {
+
+    return State.class;
+  }
+
+  @Override
   public State start(Settings settings, RoundStart start) {
     return new State(
         settings.points(), new TimeLimit(start.at(), start.at().plus(TIME_LIMIT)), false);

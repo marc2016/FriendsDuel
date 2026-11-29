@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundStarter;
+import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
@@ -100,7 +101,8 @@ class RoomTest {
             .withPlayerAway(new Nickname("Ben"), Instant.EPOCH)
             .withPlayerAway(new Nickname("Cleo"), Instant.EPOCH);
 
-    Room afterwards = room.leftBy(new Nickname("Anna")).withPlayerBack(new Nickname("Cleo"));
+    Room afterwards =
+        room.leftBy(new Nickname("Anna"), Instant.EPOCH).withPlayerBack(new Nickname("Cleo"));
 
     assertThat(afterwards.players())
         .containsExactly(
@@ -471,7 +473,7 @@ class RoomTest {
   void aPlayerCannotLeaveTheRoomDuringTheEvening() {
     Room inBreak = inRoundBreakOfAnnaInRedAndBenAndCleoInBlue();
 
-    assertThatThrownBy(() -> inBreak.leftBy(BEN))
+    assertThatThrownBy(() -> inBreak.leftBy(BEN, Instant.EPOCH))
         .isInstanceOf(RejectionException.class)
         .hasMessage("Während des Abends lässt sich der Raum nicht verlassen.");
   }
@@ -1038,6 +1040,101 @@ class RoomTest {
 
     assertThat(resumed.phase()).isEqualTo(RoomPhase.ROUND);
     assertThat(resumed.match().roundIndex()).isEqualTo(1);
+  }
+
+  @Test
+  void afterARestartARunningEveningIsPausedSinceTheServerStopped() {
+    Instant stopped = Instant.EPOCH.plusSeconds(8);
+
+    Room restarted =
+        roundOfAnnaInRedAndBenInBlue().restartedAt(stopped, stopped.plus(Duration.ofMinutes(5)));
+
+    assertThat(restarted.isPaused()).isTrue();
+    assertThat(restarted.match().pauses().pausedSince()).isEqualTo(stopped);
+  }
+
+  @Test
+  void anEveningPausedBeforeARestartStaysPausedSinceItWasPaused() {
+    Instant pausedAt = Instant.EPOCH.plusSeconds(3);
+    Instant stopped = Instant.EPOCH.plusSeconds(8);
+
+    Room restarted =
+        roundOfAnnaInRedAndBenInBlue()
+            .pausedBy(ANNA, pausedAt)
+            .restartedAt(stopped, stopped.plus(Duration.ofMinutes(5)));
+
+    assertThat(restarted.match().pauses().pausedSince()).isEqualTo(pausedAt);
+  }
+
+  @Test
+  void afterARestartNoPlayerIsConnectedUntilTheirBrowserReturns() {
+    Instant stopped = Instant.EPOCH.plusSeconds(8);
+
+    Room restarted =
+        roundOfAnnaInRedAndBenInBlue().restartedAt(stopped, stopped.plus(Duration.ofMinutes(5)));
+
+    assertThat(restarted.players()).noneMatch(Player::connected);
+  }
+
+  @Test
+  void theRoleRoomAdminPassesOnTwoMinutesAfterTheRestartAtTheEarliest() {
+    Instant stopped = Instant.EPOCH.plusSeconds(8);
+    Instant restart = stopped.plus(Duration.ofMinutes(5));
+
+    Room restarted = roundOfAnnaInRedAndBenInBlue().restartedAt(stopped, restart);
+
+    assertThat(restarted.adminHandoverAt()).isEqualTo(restart.plus(Duration.ofMinutes(2)));
+  }
+
+  @Test
+  void aRoomIsAbandonedOnceNoPlayerWasConnectedFor24Hours() {
+    Instant annaLeft = Instant.EPOCH.plusSeconds(8);
+
+    Room empty = Room.openedBy("ABCDE", ANNA, Team.RED).withPlayerAway(ANNA, annaLeft);
+
+    assertThat(empty.isAbandonedAt(annaLeft.plus(Duration.ofHours(24)).minusMillis(1))).isFalse();
+    assertThat(empty.isAbandonedAt(annaLeft.plus(Duration.ofHours(24)))).isTrue();
+  }
+
+  @Test
+  void aPlayerWhoReturnsKeepsTheRoomFromBeingAbandoned() {
+    Instant annaLeft = Instant.EPOCH.plusSeconds(8);
+
+    Room returned =
+        Room.openedBy("ABCDE", ANNA, Team.RED).withPlayerAway(ANNA, annaLeft).withPlayerBack(ANNA);
+
+    assertThat(returned.isAbandonedAt(annaLeft.plus(Duration.ofHours(24)))).isFalse();
+  }
+
+  @Test
+  void aRoomLeftByItsLastPlayerIsAbandoned24HoursLater() {
+    Instant annaLeft = Instant.EPOCH.plusSeconds(8);
+
+    Room empty = Room.openedBy("ABCDE", ANNA, Team.RED).leftBy(ANNA, annaLeft);
+
+    assertThat(empty.isAbandonedAt(annaLeft.plus(Duration.ofHours(24)))).isTrue();
+  }
+
+  @Test
+  void aRoomWhosePlayersWereConnectedWhenTheServerStoppedIsAbandoned24HoursAfterTheStop() {
+    Instant stopped = Instant.EPOCH.plusSeconds(8);
+
+    Room restarted =
+        roundOfAnnaInRedAndBenInBlue().restartedAt(stopped, stopped.plus(Duration.ofMinutes(5)));
+
+    assertThat(restarted.isAbandonedAt(stopped.plus(Duration.ofHours(24)))).isTrue();
+  }
+
+  @Test
+  void theRoleRoomAdminOfAnAdminAwayBeforeTheRestartPassesOnWithTheTimeThatWasLeftAtTheStop() {
+    Instant annaLeft = Instant.EPOCH.plusSeconds(8);
+    Instant stopped = annaLeft.plusSeconds(30);
+    Instant restart = stopped.plus(Duration.ofMinutes(5));
+
+    Room restarted =
+        roundOfAnnaInRedAndBenInBlue().withPlayerAway(ANNA, annaLeft).restartedAt(stopped, restart);
+
+    assertThat(restarted.adminHandoverAt()).isEqualTo(restart.plusSeconds(90));
   }
 
   private static Room turnRoundOfAnnaInRedAndBenAndCleoInBlue() {

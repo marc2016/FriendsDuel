@@ -68,7 +68,7 @@ public class RoundTypes implements RoundStarter {
         "Diese Einstellungen passen nicht zum Rundentyp „%s“.".formatted(roundType.name()));
   }
 
-  private RoundType<?, ?> roundType(String roundTypeId) {
+  public RoundType<?, ?> roundType(String roundTypeId) {
     return available.stream()
         .filter(roundType -> roundType.id().equals(roundTypeId))
         .findFirst()

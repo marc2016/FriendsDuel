@@ -53,6 +53,12 @@ class AnotherRoundTypeAcceptanceTest {
         }
 
         @Override
+        public Class<GuessingRoundSettings> stateType() {
+
+          return GuessingRoundSettings.class;
+        }
+
+        @Override
         public GuessingRoundSettings start(GuessingRoundSettings settings, RoundStart start) {
           return settings;
         }

@@ -50,6 +50,12 @@ class TestRoundType implements RoundType<TestRoundSettings, TestRound> {
   }
 
   @Override
+  public Class<TestRound> stateType() {
+
+    return TestRound.class;
+  }
+
+  @Override
   public TestRound start(TestRoundSettings settings, RoundStart start) {
     return new Open(
         settings.points(), start.teams(), new TimeLimit(start.at(), start.at().plus(TIME_LIMIT)));

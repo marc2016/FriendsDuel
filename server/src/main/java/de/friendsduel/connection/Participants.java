@@ -1,5 +1,6 @@
 package de.friendsduel.connection;
 
+import de.friendsduel.protocol.RoomDeleted;
 import de.friendsduel.protocol.ServerMessage;
 import de.friendsduel.room.MatchEffect;
 import de.friendsduel.room.RejectionException;
@@ -12,7 +13,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
@@ -31,6 +31,7 @@ class Participants {
   private final JsonMapper json;
   private final RoundTypes roundTypes;
   private final Clock clock;
+  private final SeatKeyStore seatKeyStore;
   private static final int SEND_TIME_LIMIT_MILLIS = 10_000;
   private static final int SEND_BUFFER_LIMIT_BYTES = 512 * 1024;
 
@@ -38,17 +39,27 @@ class Participants {
   private final Map<String, Seat> seatsBySessionKey = new ConcurrentHashMap<>();
   private final Map<WebSocketSession, String> roomCodesOfSpectators = new ConcurrentHashMap<>();
   private final Map<WebSocketSession, WebSocketSession> writers = new ConcurrentHashMap<>();
-  private final Set<String> sessionKeysOfRemovedPlayers = ConcurrentHashMap.newKeySet();
+  private final Map<String, String> roomCodesBySessionKeyOfRemovedPlayer =
+      new ConcurrentHashMap<>();
 
-  Participants(JsonMapper json, RoundTypes roundTypes, Clock clock) {
+  Participants(JsonMapper json, RoundTypes roundTypes, Clock clock, SeatKeyStore seatKeyStore) {
     this.json = json;
     this.roundTypes = roundTypes;
     this.clock = clock;
+    this.seatKeyStore = seatKeyStore;
+    for (SeatKey saved : seatKeyStore.all()) {
+      if (saved.ofRemovedPlayer()) {
+        roomCodesBySessionKeyOfRemovedPlayer.put(saved.sessionKey(), saved.roomCode());
+      } else {
+        seatsBySessionKey.put(saved.sessionKey(), new Seat(saved.roomCode(), saved.nickname()));
+      }
+    }
   }
 
   String seatWithNewSessionKey(WebSocketSession session, Seat seat) {
     String sessionKey = UUID.randomUUID().toString();
     seatsBySessionKey.put(sessionKey, seat);
+    seatKeyStore.save(new SeatKey(sessionKey, seat.roomCode(), seat.nickname(), false));
     moveSeatTo(session, seat);
     return sessionKey;
   }
@@ -58,7 +69,11 @@ class Participants {
   }
 
   boolean forgetRemovalOfPlayerWith(String sessionKey) {
-    return sessionKey != null && sessionKeysOfRemovedPlayers.remove(sessionKey);
+    if (sessionKey == null || roomCodesBySessionKeyOfRemovedPlayer.remove(sessionKey) == null) {
+      return false;
+    }
+    seatKeyStore.delete(sessionKey);
+    return true;
   }
 
   void moveSeatTo(WebSocketSession session, Seat seat) {
@@ -88,7 +103,7 @@ class Participants {
   void surrenderSeatAndSessionKeyOf(WebSocketSession session) {
     Seat seat = seats.remove(session);
     if (seat != null) {
-      seatsBySessionKey.values().removeIf(seat::equals);
+      sessionKeysOf(seat).forEach(this::forgetSessionKey);
     }
   }
 
@@ -100,16 +115,26 @@ class Participants {
             .map(Map.Entry::getKey)
             .findFirst();
     holder.ifPresent(seats::remove);
-    List<String> sessionKeys =
-        seatsBySessionKey.entrySet().stream()
-            .filter(entry -> entry.getValue().equals(seat))
-            .map(Map.Entry::getKey)
-            .toList();
-    seatsBySessionKey.keySet().removeAll(sessionKeys);
-    if (holder.isEmpty()) {
-      sessionKeysOfRemovedPlayers.addAll(sessionKeys);
+    for (String sessionKey : sessionKeysOf(seat)) {
+      forgetSessionKey(sessionKey);
+      if (holder.isEmpty()) {
+        roomCodesBySessionKeyOfRemovedPlayer.put(sessionKey, seat.roomCode());
+        seatKeyStore.save(new SeatKey(sessionKey, seat.roomCode(), seat.nickname(), true));
+      }
     }
     return holder;
+  }
+
+  private List<String> sessionKeysOf(Seat seat) {
+    return seatsBySessionKey.entrySet().stream()
+        .filter(entry -> entry.getValue().equals(seat))
+        .map(Map.Entry::getKey)
+        .toList();
+  }
+
+  private void forgetSessionKey(String sessionKey) {
+    seatsBySessionKey.remove(sessionKey);
+    seatKeyStore.delete(sessionKey);
   }
 
   boolean vacateSeatStillHeldBy(WebSocketSession session) {
@@ -119,6 +144,18 @@ class Participants {
   void watch(WebSocketSession session, Room room) {
     roomCodesOfSpectators.put(session, room.code());
     reply(session, RoomProjection.spectatorViewFor(room, roundTypes, clock.instant()));
+  }
+
+  void forgetRoom(String roomCode) {
+    seatsBySessionKey.values().removeIf(seat -> seat.roomCode().equals(roomCode));
+    roomCodesBySessionKeyOfRemovedPlayer.values().removeIf(roomCode::equals);
+    seatKeyStore.deleteKeysOfRoom(roomCode);
+    roomCodesOfSpectators.forEach((session, watchedCode) -> {
+      if (watchedCode.equals(roomCode)) {
+        stopWatching(session);
+        reply(session, new RoomDeleted());
+      }
+    });
   }
 
   void stopWatching(WebSocketSession session) {

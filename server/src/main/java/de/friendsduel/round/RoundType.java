@@ -15,6 +15,8 @@ public interface RoundType<S extends Record, R> {
 
   Class<S> settingsType();
 
+  Class<R> stateType();
+
   R start(S settings, RoundStart start);
 
   RoundStep<R> handle(R state, RoundEvent event);

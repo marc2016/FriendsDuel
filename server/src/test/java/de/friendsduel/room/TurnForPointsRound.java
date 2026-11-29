@@ -48,6 +48,12 @@ final class TurnForPointsRound
   }
 
   @Override
+  public Class<State> stateType() {
+
+    return State.class;
+  }
+
+  @Override
   public State start(Settings settings, RoundStart start) {
     return new State(settings.points(), start.teams().get(Team.BLUE).getFirst(), false, false);
   }

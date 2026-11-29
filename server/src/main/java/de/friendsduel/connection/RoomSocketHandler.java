@@ -36,13 +36,14 @@ import de.friendsduel.room.RoomRegistry;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundTypes;
 import java.time.Clock;
-import java.time.Instant;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.BiFunction;
 import java.util.function.Function;
+import org.springframework.boot.context.event.ApplicationReadyEvent;
+import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;
 import org.springframework.web.socket.CloseStatus;
 import org.springframework.web.socket.TextMessage;
@@ -74,6 +75,18 @@ class RoomSocketHandler extends TextWebSocketHandler {
     this.clock = clock;
     this.timer = timer;
     this.roundTypes = roundTypes;
+  }
+
+  @EventListener(ApplicationReadyEvent.class)
+  void scheduleDeadlinesOfRestoredRooms() {
+    for (Room room : rooms.all()) {
+      if (room.isAbandonedAt(clock.instant())) {
+        inTurnOf(room.code(), () -> deleteIfAbandoned(room.code()));
+      } else {
+        scheduleAdminHandoverIfPending(room);
+        scheduleDeletionIfAbandoned(room);
+      }
+    }
   }
 
   @Override
@@ -283,9 +296,11 @@ class RoomSocketHandler extends TextWebSocketHandler {
   // The seat is looked up within the turn of its room: it may have moved to a newer connection.
   private void leaveRoom(WebSocketSession session) {
     Seat seat = participants.seatOf(session);
-    Room room = rooms.change(seat.roomCode(), found -> found.leftBy(seat.nickname()));
+    Room room =
+        rooms.change(seat.roomCode(), found -> found.leftBy(seat.nickname(), clock.instant()));
     participants.surrenderSeatAndSessionKeyOf(session);
     participants.reply(session, new RoomLeft());
+    scheduleDeletionIfAbandoned(room);
     participants.showToEveryoneIn(room);
   }
 
@@ -350,15 +365,34 @@ class RoomSocketHandler extends TextWebSocketHandler {
                               .withNextRoundIfEveryConnectedPlayerIsReady(
                                   clock.instant(), roundTypes)))
               .room();
-      if (room.adminHandoverAt() != null) {
-        scheduleAdminHandover(room.code(), room.adminHandoverAt());
-      }
+      scheduleAdminHandoverIfPending(room);
+      scheduleDeletionIfAbandoned(room);
       participants.showToEveryoneIn(room);
     }
   }
 
-  private void scheduleAdminHandover(String roomCode, Instant moment) {
-    timer.schedule(moment, () -> inTurnOf(roomCode, () -> handOverAdminIfDue(roomCode)));
+  private void scheduleAdminHandoverIfPending(Room room) {
+    if (room.adminHandoverAt() != null) {
+      timer.schedule(
+          room.adminHandoverAt(),
+          () -> inTurnOf(room.code(), () -> handOverAdminIfDue(room.code())));
+    }
+  }
+
+  private void scheduleDeletionIfAbandoned(Room room) {
+    room.abandonedAt()
+        .ifPresent(moment ->
+            timer.schedule(
+                moment, () -> inTurnOf(room.code(), () -> deleteIfAbandoned(room.code()))));
+  }
+
+  // An event still waiting for the turn of the deleted room finds the room gone once it gets it.
+  private void deleteIfAbandoned(String roomCode) {
+    if (rooms.find(roomCode).isAbandonedAt(clock.instant())) {
+      rooms.delete(roomCode);
+      participants.forgetRoom(roomCode);
+      turns.remove(roomCode);
+    }
   }
 
   private void handOverAdminIfDue(String roomCode) {

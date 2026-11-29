@@ -17,6 +17,7 @@ Ein Rundentyp implementiert `RoundType<S, R>` aus `de.friendsduel.round`. `S` is
 | `id()`                                | Unter welchem Namen steht der Rundentyp in der Playlist?                                             | `testRound`                                                                                                                    |
 | `name()`                              | Wie heißt er in der Auswahl?                                                                         | `Testrunde`                                                                                                                    |
 | `defaultSettings()`, `settingsType()` | Welche Einstellungen hat er, und womit beginnt ein neuer Eintrag?                                    | `TestRoundSettings(points)`, anfangs 10 Punkte                                                                                 |
+| `stateType()`                         | Als welcher Typ wird der gespeicherte Rundenzustand nach einem Neustart wieder gelesen?              | `TestRound`                                                                                                                    |
 | `start(settings, start)`              | Die Runde beginnt mit diesen Einstellungen und Teams. Wie sieht ihr Anfangszustand aus?              | `Open`: die Punkte aus dem Eintrag, die Teams und ein Zeitlimit von 20 Sekunden                                                |
 | `handle(state, event)`                | Dieses Ereignis ist eingetroffen. Wie sieht der Zustand danach aus, und welche Effekte gehören dazu? | Der erste Buzzer führt zu `Won` mit dem Effekt `Buzzed`, das abgelaufene Zeitlimit zu `TimedOut` ohne Effekt                   |
 | `allows(state, player, action)`       | Darf dieser Spieler diese Aktion gerade ausführen?                                                   | Buzzern darf jeder Spieler der beiden Teams, solange die Runde `Open` ist                                                      |
@@ -41,6 +42,17 @@ Ein Rundentyp, der je Runde einen Spieler eines Teams nach vorne holt, nimmt den
 Der Zustand ist unveränderlich und geschlossen: eine versiegelte Schnittstelle mit Records, damit der Compiler bei jedem `switch` prüft, dass kein Fall fehlt. Die Testrunde hat drei Zustände: `Open` (es läuft, niemand hat gebuzzert), `Won` (jemand war zuerst) und `TimedOut` (die Zeit ist abgelaufen).
 
 Zeitlimits stehen mit Beginn und Ende als `TimeLimit` im Zustand, wie die 20 Sekunden in `Open`. Die Plattform fragt sie über `timeLimit` ab. Hält der Raum-Admin den Abend an oder hält er von selbst an, merkt sich die Plattform die Dauer und verschiebt jedes Zeitlimit der Runde um sie; der Rundentyp bemerkt davon nichts. Solange angehalten ist, reicht die Plattform keine Aktion und kein `TimeUp` weiter. Überspringt der Raum-Admin die Runde, beendet die Plattform sie ohne Punkte, ohne den Rundentyp zu fragen.
+
+### Speichern
+
+Die Plattform speichert den Raum nach jeder Änderung, damit ein laufender Abend einen Neustart des Servers übersteht. Den Rundenzustand legt sie dabei als JSON unter der `id` des Rundentyps ab und liest ihn nach dem Neustart als `stateType()` wieder ein. Damit das gelingt, muss der Zustand mit Jackson hin und zurück dieselben Werte ergeben:
+
+- Records mit Feldern aus einfachen Werten, Listen, Maps, `Nickname`, `Team`, `TimeLimit` und `Instant` gehen ohne Weiteres.
+- Ist der Zustand eine versiegelte Schnittstelle, braucht sie `@JsonTypeInfo` und `@JsonSubTypes`, jeder Record einen Namen in `@JsonTypeName`. `TestRound` speichert ihn im Feld `state` als `open`, `won` oder `timedOut`.
+
+Ein Raum, dessen Rundentyp nach einem Neustart nicht mehr angeboten wird, lässt sich nicht wiederherstellen; ein Rundentyp sollte seine `id` deshalb nicht ändern.
+
+Nach dem Neustart ist ein laufender Abend angehalten. Der Rundentyp merkt davon nichts: Wie beim Anhalten durch den Raum-Admin verschiebt die Plattform das Zeitlimit um die Dauer des Anhaltens, gerechnet ab dem Zeitpunkt des Neustarts.
 
 ### Ereignisse und Aktionen
 

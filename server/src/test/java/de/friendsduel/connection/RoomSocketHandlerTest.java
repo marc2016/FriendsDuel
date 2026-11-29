@@ -14,6 +14,7 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 
+import de.friendsduel.room.InMemoryRoomStore;
 import de.friendsduel.room.RoomRegistry;
 import de.friendsduel.round.RoundTypes;
 import java.io.IOException;
@@ -54,8 +55,8 @@ class RoomSocketHandlerTest {
   private final RoomSocketHandler handler =
       new RoomSocketHandler(
           JSON,
-          new RoomRegistry(),
-          new Participants(JSON, NO_ROUND_TYPES, Clock.systemUTC()),
+          new RoomRegistry(new InMemoryRoomStore(), Clock.systemUTC()),
+          new Participants(JSON, NO_ROUND_TYPES, Clock.systemUTC(), new InMemorySeatKeyStore()),
           Clock.systemUTC(),
           (moment, action) -> {},
           NO_ROUND_TYPES);

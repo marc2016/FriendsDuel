@@ -216,7 +216,7 @@ final class BrowserConnection implements AutoCloseable {
     }
   }
 
-  private JsonNode nextMessageOfType(String type) throws Exception {
+  JsonNode nextMessageOfType(String type) throws Exception {
     JsonNode message = nextMessage();
     while (!message.get("type").asString().equals(type)) {
       message = nextMessage();

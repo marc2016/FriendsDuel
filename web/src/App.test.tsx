@@ -532,6 +532,28 @@ describe('App', () => {
     }
   })
 
+  it('returns a spectator view to the start page with the message that the room no longer exists once it was deleted', () => {
+    vi.useFakeTimers()
+    try {
+      window.history.replaceState(null, '', '/r/K7PQM/zuschauen')
+      render(<App />)
+      act(() => FakeWebSocket.latest.open())
+      act(() => FakeWebSocket.latest.receive(seenBy(ROUND_OF_ANNA_AND_BEN, 'nobody')))
+
+      act(() => FakeWebSocket.latest.receive({ type: 'roomDeleted' }))
+
+      expect(screen.getByRole('status')).toHaveTextContent('Diesen Raum gibt es nicht mehr.')
+      expect(screen.getByRole('button', { name: 'Raum eröffnen' })).toBeInTheDocument()
+      expect(window.location.pathname).toBe('/')
+      act(() => FakeWebSocket.latest.fail())
+      act(() => vi.advanceTimersByTime(RECONNECT_DELAY_MILLIS))
+      act(() => FakeWebSocket.latest.open())
+      expect(FakeWebSocket.latest.sent).toEqual([])
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
   it('keeps the address of the invitation link for a player who joined through it', () => {
     window.history.replaceState(null, '', '/r/K7PQM')
     render(<App />)

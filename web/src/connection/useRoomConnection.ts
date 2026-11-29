@@ -119,6 +119,10 @@ export function useRoomConnection() {
         } else if (message.type === 'removedFromRoom') {
           forgetRoom()
           setNotice('Der Raum-Admin hat dich aus dem Raum entfernt.')
+        } else if (message.type === 'roomDeleted') {
+          stopSpectating()
+          forgetShownRoom()
+          setNotice('Diesen Raum gibt es nicht mehr.')
         }
       })
       connection.addEventListener('close', () => {

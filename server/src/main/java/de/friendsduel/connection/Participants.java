@@ -1,6 +1,5 @@
 package de.friendsduel.connection;
 
-import de.friendsduel.protocol.SeatGranted;
 import de.friendsduel.protocol.ServerMessage;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Room;
@@ -33,13 +32,11 @@ class Participants {
     this.json = json;
   }
 
-  // The key is sent without closing a connection that cannot take it: the view of the room follows
-  // at once, and showing that closes such a connection in the right order.
-  void seatWithNewSessionKey(WebSocketSession session, Seat seat) {
+  String seatWithNewSessionKey(WebSocketSession session, Seat seat) {
     String sessionKey = UUID.randomUUID().toString();
     seatsBySessionKey.put(sessionKey, seat);
     moveSeatTo(session, seat);
-    delivered(session, new SeatGranted(sessionKey));
+    return sessionKey;
   }
 
   Optional<Seat> seatHeldWith(String sessionKey) {
@@ -88,6 +85,16 @@ class Participants {
       }
     });
     unwritable.forEach(Participants::closeQuietly);
+  }
+
+  // For what a participant must know before the view of the room, like a new session key. A
+  // connection that cannot take it is closed only afterwards, for the reason given above.
+  void tellThenShowToEveryoneIn(WebSocketSession session, ServerMessage message, Room room) {
+    boolean told = delivered(session, message);
+    showToEveryoneIn(room);
+    if (!told) {
+      closeQuietly(session);
+    }
   }
 
   void reply(WebSocketSession session, ServerMessage message) {

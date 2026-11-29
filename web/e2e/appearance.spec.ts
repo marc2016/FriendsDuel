@@ -1,10 +1,18 @@
 import AxeBuilder from '@axe-core/playwright'
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type BrowserContext, type Page } from '@playwright/test'
 import { followInvitation, joinRoom, openRoom, roomCode } from './lobby'
 
 const DARK_STAGE = 'rgb(11, 16, 32)'
 const TEAM_RED = 'rgb(217, 38, 56)'
 const TEAM_BLUE = 'rgb(37, 99, 235)'
+
+const openDevices: BrowserContext[] = []
+
+test.afterEach(async () => {
+  for (const device of openDevices.splice(0)) {
+    await device.close()
+  }
+})
 
 async function expectNoHorizontalScrolling(page: Page) {
   const overflow = await page.evaluate(
@@ -62,10 +70,10 @@ test('join page is a dark stage that fits a 360 × 640 phone with readable text'
   browser,
 }) => {
   const deviceOfAnna = await browser.newContext()
+  openDevices.push(deviceOfAnna)
   const anna = await deviceOfAnna.newPage()
   await openRoom(anna, 'Anna', 'Rot')
   await followInvitation(page, anna)
-  await deviceOfAnna.close()
 
   await expect(page.locator('body')).toHaveCSS('background-color', DARK_STAGE)
   await expectNoHorizontalScrolling(page)

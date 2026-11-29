@@ -26,7 +26,7 @@ public record Room(String code, List<Player> players) {
   }
 
   public Room withPlayerInTeam(Nickname nickname, Team team) {
-    return withPlayerChanged(nickname, player -> player.inTeam(team));
+    return withPlayerChanged(nickname, player -> player.withTeam(team));
   }
 
   public Room withPlayerConnected(Nickname nickname, boolean connected) {

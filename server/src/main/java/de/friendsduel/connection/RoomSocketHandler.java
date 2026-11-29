@@ -10,6 +10,7 @@ import de.friendsduel.protocol.Rejected;
 import de.friendsduel.protocol.ReturnToSeat;
 import de.friendsduel.protocol.RoomFound;
 import de.friendsduel.protocol.RoomLeft;
+import de.friendsduel.protocol.SeatGranted;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Room;
@@ -96,17 +97,8 @@ class RoomSocketHandler extends TextWebSocketHandler {
                         seat.roomCode(),
                         room -> room.withPlayerInTeam(seat.nickname(), changeTeam.team()))));
       }
-      case LeaveRoom leaveRoom -> {
-        Seat seat = participants.seatOf(session);
-        inTurnOf(
-            seat.roomCode(),
-            () -> {
-              Room room = rooms.change(seat.roomCode(), found -> found.leftBy(seat.nickname()));
-              participants.surrenderSeatAndSessionKeyOf(session);
-              participants.reply(session, new RoomLeft());
-              participants.showToEveryoneIn(room);
-            });
-      }
+      case LeaveRoom leaveRoom ->
+          inTurnOf(participants.seatOf(session).roomCode(), () -> leaveRoom(session));
     }
   }
 
@@ -119,7 +111,17 @@ class RoomSocketHandler extends TextWebSocketHandler {
   }
 
   private void takeSeat(WebSocketSession session, Room room, Nickname nickname) {
-    participants.seatWithNewSessionKey(session, new Seat(room.code(), nickname));
+    String sessionKey =
+        participants.seatWithNewSessionKey(session, new Seat(room.code(), nickname));
+    participants.tellThenShowToEveryoneIn(session, new SeatGranted(sessionKey), room);
+  }
+
+  // The seat is looked up within the turn of its room: it may have moved to a newer connection.
+  private void leaveRoom(WebSocketSession session) {
+    Seat seat = participants.seatOf(session);
+    Room room = rooms.change(seat.roomCode(), found -> found.leftBy(seat.nickname()));
+    participants.surrenderSeatAndSessionKeyOf(session);
+    participants.reply(session, new RoomLeft());
     participants.showToEveryoneIn(room);
   }
 

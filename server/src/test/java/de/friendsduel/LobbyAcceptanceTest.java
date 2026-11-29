@@ -1,6 +1,7 @@
 package de.friendsduel;
 
 import static de.friendsduel.RoomViews.nicknamesIn;
+import static de.friendsduel.RoomViews.playerIn;
 import static de.friendsduel.RoomViews.teamOf;
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -129,7 +130,7 @@ class LobbyAcceptanceTest {
           passerBy.joinRoom(code, "Gast " + number, "BLUE");
           anna.nextMessage();
         }
-        awaitViewThatShowsThePasserByAsAbsent(anna);
+        expectViewThatShowsAsAbsent(anna, "Gast " + number);
       }
 
       JsonNode viewOfCleo = cleo.joinRoom(code, "Cleo", "RED");
@@ -156,9 +157,10 @@ class LobbyAcceptanceTest {
     }
   }
 
-  private static void awaitViewThatShowsThePasserByAsAbsent(BrowserConnection participant)
+  private static void expectViewThatShowsAsAbsent(BrowserConnection participant, String nickname)
       throws Exception {
-    participant.nextMessage();
+    assertThat(playerIn(participant.nextMessage(), nickname).get("connected").asBoolean())
+        .isFalse();
   }
 
   private static void changeTeamBackAndForthAtTheSameMoment(BrowserConnection... players) {

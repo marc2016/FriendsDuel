@@ -11,7 +11,7 @@ public record Player(Nickname nickname, Team team, boolean admin, boolean connec
     }
   }
 
-  Player inTeam(Team newTeam) {
+  Player withTeam(Team newTeam) {
     return new Player(nickname, newTeam, admin, connected);
   }
 

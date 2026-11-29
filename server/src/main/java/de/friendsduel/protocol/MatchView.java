@@ -4,4 +4,9 @@ import de.friendsduel.room.Team;
 import java.util.List;
 import org.jspecify.annotations.Nullable;
 
-public record MatchView(List<TeamScoreView> scores, RoundView round, @Nullable Team winner) {}
+public record MatchView(
+    List<TeamScoreView> scores,
+    RoundView round,
+    @Nullable Team winner,
+    @Nullable UpcomingRoundView upcoming,
+    List<String> ready) {}

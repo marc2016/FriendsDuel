@@ -43,6 +43,8 @@ const roomInRound: RoomView = {
       content: { firstBuzzer: null },
     },
     winner: null,
+    upcoming: null,
+    ready: [],
   },
 }
 

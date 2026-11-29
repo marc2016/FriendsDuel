@@ -4,7 +4,12 @@ import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
 import { NativeSelect } from '@/components/ui/native-select'
 import type { RoomView, RoundTypeView } from '@/generated/messages'
-import { ROUND_TYPE_BLOCKS, type RoundSettings, type RoundTypeBlocks } from '@/rounds/roundTypes'
+import {
+  nameOfRoundType,
+  ROUND_TYPE_BLOCKS,
+  type RoundSettings,
+  type RoundTypeBlocks,
+} from '@/rounds/roundTypes'
 
 export type PlaylistControls = {
   onAddPlaylistEntry: (roundType: string, settings: RoundSettings) => void
@@ -30,8 +35,7 @@ function settableAmong(roundTypes: RoundTypeView[]): SettableRoundType[] {
 }
 
 export function Playlist({ room, controls }: PlaylistProps) {
-  const nameOf = (roundType: string) =>
-    room.roundTypes.find((offered) => offered.id === roundType)?.name ?? roundType
+  const nameOf = (roundType: string) => nameOfRoundType(room.roundTypes, roundType)
   const settable = settableAmong(room.roundTypes)
 
   return (

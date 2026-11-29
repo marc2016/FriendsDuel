@@ -5,6 +5,7 @@ import { JoinPage } from '@/pages/JoinPage'
 import { LobbyPage } from '@/pages/LobbyPage'
 import { MatchPage } from '@/pages/MatchPage'
 import { ResultPage } from '@/pages/ResultPage'
+import { RoundBreakPage } from '@/pages/RoundBreakPage'
 
 export function App() {
   const { room, serverClockOffset, showMoments, foundRoomCode, problem, notice, send } =
@@ -13,14 +14,22 @@ export function App() {
   if (room && room.phase !== 'LOBBY') {
     return (
       <ShowMomentsContext value={showMoments}>
-        {room.phase === 'ROUND' ? (
+        {room.phase === 'ROUND' && (
           <MatchPage
             room={room}
             serverClockOffset={serverClockOffset}
             onBuzz={() => send({ type: 'buzz' })}
           />
-        ) : (
-          <ResultPage room={room} />
+        )}
+        {room.phase === 'ROUND_BREAK' && (
+          <RoundBreakPage
+            room={room}
+            onDeclareReady={() => send({ type: 'declareReady' })}
+            onStartNextRound={() => send({ type: 'startNextRound' })}
+          />
+        )}
+        {room.phase === 'RESULT' && (
+          <ResultPage room={room} onReturnToLobby={() => send({ type: 'returnToLobby' })} />
         )}
       </ShowMomentsContext>
     )

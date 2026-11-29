@@ -1,17 +1,16 @@
 import { expect, test, type Page } from '@playwright/test'
-import { closeOpenDevices, followInvitation, joinRoom, openRoom, phone, playersIn } from './lobby'
+import {
+  addTestRound,
+  closeOpenDevices,
+  followInvitation,
+  joinRoom,
+  openRoom,
+  phone,
+  playersIn,
+  scoreboardOf,
+} from './lobby'
 
 test.afterEach(closeOpenDevices)
-
-async function addTestRound(page: Page, points: number) {
-  await page.getByLabel('Rundentyp').selectOption({ label: 'Testrunde' })
-  await page.getByLabel('Punkte').fill(String(points))
-  await page.getByRole('button', { name: 'Zur Playlist hinzufügen' }).click()
-}
-
-function scoreboardOf(page: Page) {
-  return page.getByRole('region', { name: 'Punktestand' })
-}
 
 test('two phones in different teams play an evening of one test round up to the winner', async ({
   browser,

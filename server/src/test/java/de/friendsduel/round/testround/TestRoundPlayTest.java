@@ -29,8 +29,7 @@ class TestRoundPlayTest {
   void roundWhoseTimeIsNotYetUpGoesOn() {
     Room started = eveningOfAnnaAndBenStartedAt(START);
 
-    Room later =
-        started.withRoundTimeUpIfDue(START.plus(Duration.ofSeconds(19)), roundTypes).room();
+    Room later = started.withRoundTimeUpIfDue(START.plus(Duration.ofSeconds(19))).room();
 
     assertThat(later).isEqualTo(started);
     assertThat(later.phase()).isEqualTo(RoomPhase.ROUND);
@@ -40,8 +39,7 @@ class TestRoundPlayTest {
   void roundWhoseTimeRunsOutWithoutABuzzBringsNoShowMoment() {
     Room started = eveningOfAnnaAndBenStartedAt(START);
 
-    RoomChange timeUp =
-        started.withRoundTimeUpIfDue(START.plus(Duration.ofSeconds(20)), roundTypes);
+    RoomChange timeUp = started.withRoundTimeUpIfDue(START.plus(Duration.ofSeconds(20)));
 
     assertThat(timeUp.room().phase()).isEqualTo(RoomPhase.RESULT);
     assertThat(timeUp.effects()).isEmpty();
@@ -59,11 +57,9 @@ class TestRoundPlayTest {
 
   private Room playBenBuzzingThenAnnaBuzzingWithSeed(long seed) {
     Room afterBen =
-        eveningOfAnnaAndBenStartedAt(START, seed)
-            .withRoundActionBy(BEN, RoundAction.BUZZ, START, roundTypes)
-            .room();
+        eveningOfAnnaAndBenStartedAt(START, seed).withRoundActionBy(BEN, RoundAction.BUZZ).room();
     return afterBen.match().round().allows(ANNA, RoundAction.BUZZ)
-        ? afterBen.withRoundActionBy(ANNA, RoundAction.BUZZ, START, roundTypes).room()
+        ? afterBen.withRoundActionBy(ANNA, RoundAction.BUZZ).room()
         : afterBen;
   }
 

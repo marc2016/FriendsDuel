@@ -1,0 +1,127 @@
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import type { ComponentProps } from 'react'
+import type { MatchView, RoomView } from '@/generated/messages'
+import { seenBy } from '@/test/rooms'
+import { RoundBreakPage } from './RoundBreakPage'
+
+const roomInRoundBreak: RoomView = {
+  type: 'roomView',
+  code: 'K7PQM',
+  phase: 'ROUND_BREAK',
+  serverTime: 0,
+  playlist: [
+    { roundType: 'testRound', settings: { points: 10 }, multiplier: 1 },
+    { roundType: 'testRound', settings: { points: 40 }, multiplier: 1 },
+    { roundType: 'testRound', settings: { points: 10 }, multiplier: 1 },
+  ],
+  roundTypes: [{ id: 'testRound', name: 'Testrunde', defaultSettings: { points: 10 } }],
+  teams: [
+    {
+      id: 'RED',
+      name: 'Rot',
+      players: [{ nickname: 'Anna', admin: true, self: false, connected: true }],
+    },
+    {
+      id: 'BLUE',
+      name: 'Blau',
+      players: [{ nickname: 'Ben', admin: false, self: true, connected: true }],
+    },
+  ],
+  match: {
+    scores: [
+      { team: 'RED', name: 'Rot', points: 0 },
+      { team: 'BLUE', name: 'Blau', points: 10 },
+    ],
+    round: {
+      number: 1,
+      count: 3,
+      multiplier: 1,
+      roundType: 'testRound',
+      timeLimitStart: null,
+      deadline: null,
+      atTurn: [],
+      allowedActions: [],
+      content: { firstBuzzer: 'Ben' },
+    },
+    winner: null,
+    upcoming: {
+      number: 2,
+      count: 3,
+      roundType: 'testRound',
+      settings: { points: 40 },
+      multiplier: 1,
+    },
+    ready: [],
+  },
+}
+
+describe('RoundBreakPage', () => {
+  it('shows the score and which round of how many comes next with its round type', () => {
+    renderRoundBreak()
+
+    expect(screen.getByRole('region', { name: 'Punktestand' })).toHaveTextContent(
+      /Rot\s*0.*Blau\s*10/,
+    )
+    const upcoming = screen.getByRole('region', { name: 'Als Nächstes' })
+    expect(upcoming).toHaveTextContent('Runde 2 von 3')
+    expect(upcoming).toHaveTextContent('Testrunde')
+    expect(upcoming).toHaveTextContent('40 Punkte')
+  })
+
+  it('announces how often the next round counts when it counts more than once', () => {
+    renderRoundBreak({
+      room: withMatch({ upcoming: { ...roomInRoundBreak.match!.upcoming!, multiplier: 3 } }),
+    })
+
+    expect(screen.getByRole('region', { name: 'Als Nächstes' })).toHaveTextContent('Zählt dreifach')
+  })
+
+  it('lets the viewer declare to be ready for the next round', async () => {
+    const user = userEvent.setup()
+    const onDeclareReady = vi.fn()
+    renderRoundBreak({ onDeclareReady })
+
+    await user.click(screen.getByRole('button', { name: 'Bereit' }))
+
+    expect(onDeclareReady).toHaveBeenCalledOnce()
+  })
+
+  it('shows who is ready and offers a ready viewer no second declaration', () => {
+    renderRoundBreak({ room: withMatch({ ready: ['Anna', 'Ben'] }) })
+
+    expect(screen.getByText('Bereit: Anna, Ben')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Bereit' })).toBeNull()
+  })
+
+  it('lets the room admin start the next round without waiting for everyone', async () => {
+    const user = userEvent.setup()
+    const onStartNextRound = vi.fn()
+    renderRoundBreak({ room: seenBy(roomInRoundBreak, 'Anna'), onStartNextRound })
+
+    await user.click(screen.getByRole('button', { name: 'Nächste Runde starten' }))
+
+    expect(onStartNextRound).toHaveBeenCalledOnce()
+  })
+
+  it('offers a player without the role room admin no way to start the next round', () => {
+    renderRoundBreak()
+
+    expect(screen.queryByRole('button', { name: 'Nächste Runde starten' })).toBeNull()
+  })
+})
+
+function withMatch(changes: Partial<MatchView>): RoomView {
+  return { ...roomInRoundBreak, match: { ...roomInRoundBreak.match!, ...changes } }
+}
+
+function renderRoundBreak(props: Partial<ComponentProps<typeof RoundBreakPage>> = {}) {
+  render(
+    <RoundBreakPage
+      room={roomInRoundBreak}
+      onDeclareReady={vi.fn()}
+      onStartNextRound={vi.fn()}
+      {...props}
+    />,
+  )
+}

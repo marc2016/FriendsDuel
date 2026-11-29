@@ -1,5 +1,7 @@
 import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import type { MatchView, RoomView } from '@/generated/messages'
+import { seenBy } from '@/test/rooms'
 import { ResultPage } from './ResultPage'
 
 const finalMatch: MatchView = {
@@ -19,6 +21,8 @@ const finalMatch: MatchView = {
     content: { firstBuzzer: 'Anna' },
   },
   winner: 'RED',
+  upcoming: null,
+  ready: [],
 }
 
 const roomWithResult: RoomView = {
@@ -45,7 +49,7 @@ const roomWithResult: RoomView = {
 
 describe('ResultPage', () => {
   it('shows the final score and the team with more points as winner', () => {
-    render(<ResultPage room={roomWithResult} />)
+    render(<ResultPage room={roomWithResult} onReturnToLobby={vi.fn()} />)
 
     expect(screen.getByRole('heading', { name: 'Rot gewinnt' })).toBeInTheDocument()
     expect(screen.getByRole('region', { name: 'Punktestand' })).toHaveTextContent(
@@ -63,7 +67,7 @@ describe('ResultPage', () => {
       winner: null,
     }
 
-    render(<ResultPage room={{ ...roomWithResult, match: draw }} />)
+    render(<ResultPage room={{ ...roomWithResult, match: draw }} onReturnToLobby={vi.fn()} />)
 
     expect(screen.getByRole('heading', { name: 'Unentschieden' })).toBeInTheDocument()
     expect(screen.getByRole('region', { name: 'Punktestand' })).toHaveTextContent(
@@ -72,10 +76,26 @@ describe('ResultPage', () => {
   })
 
   it('still shows how the last round ended', () => {
-    render(<ResultPage room={roomWithResult} />)
+    render(<ResultPage room={roomWithResult} onReturnToLobby={vi.fn()} />)
 
     expect(screen.getByRole('region', { name: 'Letzte Runde' })).toHaveTextContent(
       'Anna war zuerst',
     )
+  })
+
+  it('lets the room admin lead everyone back into the lobby of the room', async () => {
+    const user = userEvent.setup()
+    const onReturnToLobby = vi.fn()
+    render(<ResultPage room={seenBy(roomWithResult, 'Anna')} onReturnToLobby={onReturnToLobby} />)
+
+    await user.click(screen.getByRole('button', { name: 'Zurück in die Lobby' }))
+
+    expect(onReturnToLobby).toHaveBeenCalledOnce()
+  })
+
+  it('offers a player without the role room admin no way back into the lobby', () => {
+    render(<ResultPage room={roomWithResult} onReturnToLobby={vi.fn()} />)
+
+    expect(screen.queryByRole('button', { name: 'Zurück in die Lobby' })).toBeNull()
   })
 })

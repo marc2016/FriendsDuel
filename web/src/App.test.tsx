@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event'
 import type { RoomView } from '@/generated/messages'
 import { App } from './App'
 import { FakeWebSocket } from './test/FakeWebSocket'
+import { seenBy } from './test/rooms'
 
 const SESSION_KEY_STORAGE_NAME = 'friendsduel.sessionKey'
 const RECONNECT_DELAY_MILLIS = 1000
@@ -69,6 +70,8 @@ const ROUND_OF_ANNA_AND_BEN: RoomView = {
       content: { firstBuzzer: null },
     },
     winner: null,
+    upcoming: null,
+    ready: [],
   },
 }
 
@@ -83,6 +86,27 @@ const RESULT_WITH_RED_AT_30: RoomView = {
     ],
     round: { ...ROUND_OF_ANNA_AND_BEN.match!.round, content: { firstBuzzer: 'Anna' } },
     winner: 'RED',
+  },
+}
+
+const ROUND_BREAK_BEFORE_THE_SECOND_ROUND: RoomView = {
+  ...RESULT_WITH_RED_AT_30,
+  phase: 'ROUND_BREAK',
+  playlist: [
+    { roundType: 'testRound', settings: { points: 30 }, multiplier: 1 },
+    { roundType: 'testRound', settings: { points: 10 }, multiplier: 1 },
+  ],
+  match: {
+    ...RESULT_WITH_RED_AT_30.match!,
+    round: { ...RESULT_WITH_RED_AT_30.match!.round, count: 2 },
+    winner: null,
+    upcoming: {
+      number: 2,
+      count: 2,
+      roundType: 'testRound',
+      settings: { points: 10 },
+      multiplier: 1,
+    },
   },
 }
 
@@ -516,6 +540,27 @@ describe('App', () => {
     await user.click(screen.getByRole('button', { name: 'Buzzer' }))
 
     expect(FakeWebSocket.latest.sent).toEqual([{ type: 'buzz' }])
+  })
+
+  it('shows the round break once the server reports it and tells the server when the player is ready', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    act(() => FakeWebSocket.latest.receive(ROUND_BREAK_BEFORE_THE_SECOND_ROUND))
+
+    await user.click(screen.getByRole('button', { name: 'Bereit' }))
+
+    expect(screen.getByRole('region', { name: 'Als Nächstes' })).toHaveTextContent('Runde 2 von 2')
+    expect(FakeWebSocket.latest.sent).toEqual([{ type: 'declareReady' }])
+  })
+
+  it('asks the server to lead everyone back into the lobby when the room admin says so', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    act(() => FakeWebSocket.latest.receive(seenBy(RESULT_WITH_RED_AT_30, 'Anna')))
+
+    await user.click(screen.getByRole('button', { name: 'Zurück in die Lobby' }))
+
+    expect(FakeWebSocket.latest.sent).toEqual([{ type: 'returnToLobby' }])
   })
 
   it('plays no show moment when a view arrives without an effect, as after reconnecting', () => {

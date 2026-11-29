@@ -1,10 +1,18 @@
 import { RoundPhoneView } from '@/components/RoundPhoneView'
 import { Scoreboard } from '@/components/Scoreboard'
+import { Button } from '@/components/ui/button'
 import type { RoomView } from '@/generated/messages'
+import { viewerIn } from '@/lib/viewer'
 
-export function ResultPage({ room }: { room: RoomView }) {
+type ResultPageProps = {
+  room: RoomView
+  onReturnToLobby: () => void
+}
+
+export function ResultPage({ room, onReturnToLobby }: ResultPageProps) {
   const match = room.match!
   const winner = match.scores.find((score) => score.team === match.winner)
+  const viewerIsAdmin = viewerIn(room).admin
 
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-4 px-4 py-6">
@@ -15,6 +23,11 @@ export function ResultPage({ room }: { room: RoomView }) {
       <section aria-label="Letzte Runde" className="rounded-lg border bg-card p-4">
         <RoundPhoneView round={match.round} />
       </section>
+      {viewerIsAdmin && (
+        <Button className="mt-auto" onClick={onReturnToLobby}>
+          Zurück in die Lobby
+        </Button>
+      )}
     </main>
   )
 }

@@ -30,7 +30,9 @@ Die Einstellungen sind ein Record. Seine Prüfungen stehen im Konstruktor und le
 
 ### Anfang der Runde
 
-`RoundStart` bringt die Teams mit ihren Spielern in der Reihenfolge des Raums (`teams`), den Zeitpunkt des Starts in Serverzeit (`at`) und einen Startwert für Zufall (`seed`). Ein Rundentyp, der würfeln oder mischen will, nimmt dafür nur diesen Startwert; so ergibt dieselbe Folge von Ereignissen immer denselben Verlauf. Die Testrunde braucht keinen Zufall und lässt den Startwert liegen.
+`RoundStart` bringt die Teams mit ihren Spielern (`teams`), den Zeitpunkt des Starts in Serverzeit (`at`) und einen Startwert für Zufall (`seed`).
+
+Die Plattform legt beim Start des Abends je Team eine feste Reihenfolge der Spieler fest; wer während des Abends beitritt, kommt ans Ende seines Teams. In `teams` steht diese Reihenfolge reihum so gedreht, dass vorne der Spieler steht, der in dieser Runde an der Reihe ist: in der ersten Runde der erste verbundene Spieler, danach jeweils der nächste verbundene nach dem, der in der Runde davor vorne stand. Ein Rundentyp, der je Runde einen Spieler eines Teams nach vorne holt, nimmt den ersten; braucht er in der Runde weitere, geht er die Liste der Reihe nach durch. Spieler, die erst während der laufenden Runde beigetreten sind, fehlen in `teams` und nehmen ab der nächsten Runde teil; ihre Aktionen lehnt die Plattform bis dahin ab. Ein Rundentyp, der würfeln oder mischen will, nimmt dafür nur diesen Startwert; so ergibt dieselbe Folge von Ereignissen immer denselben Verlauf. Die Testrunde braucht keinen Zufall und lässt den Startwert liegen.
 
 ### Zustand
 
@@ -73,7 +75,7 @@ Die Testrunde hat nichts zu verbergen: Wer zuerst gebuzzert hat, sehen alle in `
 
 ### Ende der Runde und Punkte
 
-Sobald `pointsOnceOver` Punkte liefert, ist die Runde zu Ende. Die Punkte gelten je Team und vor dem Multiplikator; ein Team, das fehlt, bekommt 0. Die Plattform nimmt sie mal den Multiplikator des Playlist-Eintrags in den Punktestand auf und beginnt die nächste Runde der Playlist oder zeigt nach der letzten das Ergebnis. Die Testrunde liefert bei `Won` nur das Team des ersten Buzzers und bei `TimedOut` eine leere Zuordnung.
+Sobald `pointsOnceOver` Punkte liefert, ist die Runde zu Ende. Die Punkte gelten je Team und vor dem Multiplikator; ein Team, das fehlt, bekommt 0. Die Plattform nimmt sie mal den Multiplikator des Playlist-Eintrags in den Punktestand auf und legt die Rundenpause vor der nächsten Runde der Playlist ein oder zeigt nach der letzten das Ergebnis. Ereignisse, die eine beendete Runde noch erreichen, ändern den Punktestand nicht mehr. Die Testrunde liefert bei `Won` nur das Team des ersten Buzzers und bei `TimedOut` eine leere Zuordnung.
 
 ### Einhängen
 

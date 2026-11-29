@@ -7,6 +7,7 @@ import type { PlayerView, RoomView, Team, TeamView } from '@/generated/messages'
 import { invitationLink } from '@/lib/invitation'
 import { TEAM_COLOURS } from '@/lib/teamColours'
 import { cn } from '@/lib/utils'
+import { viewerIn } from '@/lib/viewer'
 
 type AdminControls = {
   onRemovePlayer: (nickname: string) => void
@@ -32,9 +33,7 @@ export function LobbyPage({
   problem,
   ...playlistControls
 }: LobbyPageProps) {
-  const viewerIsAdmin = room.teams.some((team) =>
-    team.players.some((player) => player.self && player.admin),
-  )
+  const viewerIsAdmin = viewerIn(room).admin
 
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-4 px-4 py-6">

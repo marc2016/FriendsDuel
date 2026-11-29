@@ -11,12 +11,14 @@ import de.friendsduel.protocol.ScoreChanged;
 import de.friendsduel.protocol.ServerMessage;
 import de.friendsduel.protocol.TeamScoreView;
 import de.friendsduel.protocol.TeamView;
+import de.friendsduel.protocol.UpcomingRoundView;
 import de.friendsduel.room.Match;
 import de.friendsduel.room.MatchEffect;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.Player;
 import de.friendsduel.room.PlaylistEntry;
 import de.friendsduel.room.Room;
+import de.friendsduel.room.RoomPhase;
 import de.friendsduel.room.Team;
 import de.friendsduel.round.Round;
 import de.friendsduel.round.RoundAction;
@@ -75,7 +77,16 @@ final class RoomProjection {
             .map(team -> new TeamScoreView(team, team.displayName(), match.scores().get(team)))
             .toList(),
         roundView(room, viewer),
-        match.winner().orElse(null));
+        room.winner().orElse(null),
+        room.phase() == RoomPhase.ROUND_BREAK ? upcomingRoundView(room) : null,
+        match.ready().stream().map(Nickname::value).toList());
+  }
+
+  private static UpcomingRoundView upcomingRoundView(Room room) {
+    int index = room.match().roundIndex() + 1;
+    PlaylistEntry entry = room.playlist().get(index);
+    return new UpcomingRoundView(
+        index + 1, room.playlist().size(), entry.roundType(), entry.settings(), entry.multiplier());
   }
 
   private static RoundView roundView(Room room, Nickname viewer) {
@@ -91,16 +102,16 @@ final class RoomProjection {
         room.roundDeadline().map(Instant::toEpochMilli).orElse(null),
         room.players().stream()
             .map(Player::nickname)
-            .filter(player -> !actionsAllowed(round, player).isEmpty())
+            .filter(player -> !actionsAllowed(room, player).isEmpty())
             .map(Nickname::value)
             .toList(),
-        actionsAllowed(round, viewer),
+        actionsAllowed(room, viewer),
         round.viewFor(new Viewer(viewer, room.teamOf(viewer).orElseThrow())));
   }
 
-  private static List<RoundAction> actionsAllowed(Round<?> round, Nickname player) {
+  private static List<RoundAction> actionsAllowed(Room room, Nickname player) {
     return Arrays.stream(RoundAction.values())
-        .filter(action -> round.allows(player, action))
+        .filter(action -> room.allows(player, action))
         .toList();
   }
 

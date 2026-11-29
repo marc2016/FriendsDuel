@@ -1,0 +1,121 @@
+import { expect, test, type Page } from '@playwright/test'
+import {
+  addTestRound,
+  closeOpenDevices,
+  device,
+  followInvitation,
+  invitationLink,
+  joinRoom,
+  openRoom,
+  phone,
+  playersIn,
+  roomCode,
+  scoreboardOf,
+} from './lobby'
+
+test.afterEach(closeOpenDevices)
+
+function upcomingOn(page: Page) {
+  return page.getByRole('region', { name: 'Als Nächstes' })
+}
+
+test('two evenings in a row in the same room, the first with two rounds', async ({ browser }) => {
+  const anna = await phone(browser)
+  const ben = await phone(browser)
+  await openRoom(anna, 'Anna', 'Rot')
+  await followInvitation(ben, anna)
+  await joinRoom(ben, 'Ben', 'Blau')
+  await expect(playersIn(anna, 'Blau')).toHaveText(['Ben'])
+  const code = await roomCode(anna).textContent()
+  await addTestRound(anna, 30)
+  await addTestRound(anna, 40)
+  await anna.getByLabel('Multiplikator Runde 2').selectOption('3')
+
+  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  for (const page of [anna, ben]) {
+    await expect(page.getByText('Runde 1 von 2')).toBeVisible()
+  }
+  await ben.getByRole('button', { name: 'Buzzer' }).click()
+
+  for (const page of [anna, ben]) {
+    await expect(upcomingOn(page)).toContainText('Runde 2 von 2')
+    await expect(upcomingOn(page)).toContainText('Zählt dreifach')
+    await expect(scoreboardOf(page)).toHaveText(/Rot\s*0.*Blau\s*30/)
+  }
+  await anna.getByRole('button', { name: 'Bereit' }).click()
+  await expect(ben.getByText('Bereit: Anna')).toBeVisible()
+  await ben.getByRole('button', { name: 'Bereit' }).click()
+
+  for (const page of [anna, ben]) {
+    await expect(page.getByText('Runde 2 von 2')).toBeVisible()
+    await expect(page.getByText('×3')).toBeVisible()
+  }
+  await anna.getByRole('button', { name: 'Buzzer' }).click()
+
+  for (const page of [anna, ben]) {
+    await expect(page.getByRole('heading', { name: 'Rot gewinnt' })).toBeVisible()
+    await expect(scoreboardOf(page)).toHaveText(/Rot\s*120.*Blau\s*30/)
+  }
+  await expect(ben.getByRole('button', { name: 'Zurück in die Lobby' })).toBeHidden()
+  await anna.getByRole('button', { name: 'Zurück in die Lobby' }).click()
+
+  for (const page of [anna, ben]) {
+    await expect(roomCode(page)).toHaveText(code!)
+    await expect(playersIn(page, 'Rot')).toHaveText(['Anna'])
+    await expect(playersIn(page, 'Blau')).toHaveText(['Ben'])
+    await expect(page.getByRole('region', { name: 'Playlist' }).getByRole('listitem')).toHaveCount(
+      2,
+    )
+  }
+  await anna.getByRole('button', { name: 'Abend starten' }).click()
+
+  for (const page of [anna, ben]) {
+    await expect(page.getByText('Runde 1 von 2')).toBeVisible()
+    await expect(scoreboardOf(page)).toHaveText(/Rot\s*0.*Blau\s*0/)
+  }
+  await ben.getByRole('button', { name: 'Buzzer' }).click()
+  await expect(upcomingOn(anna)).toContainText('Runde 2 von 2')
+  await expect(ben.getByRole('button', { name: 'Nächste Runde starten' })).toBeHidden()
+  await anna.getByRole('button', { name: 'Nächste Runde starten' }).click()
+  await expect(ben.getByText('Runde 2 von 2')).toBeVisible()
+  await ben.getByRole('button', { name: 'Buzzer' }).click()
+
+  for (const page of [anna, ben]) {
+    await expect(page.getByRole('heading', { name: 'Blau gewinnt' })).toBeVisible()
+    await expect(scoreboardOf(page)).toHaveText(/Rot\s*0.*Blau\s*150/)
+  }
+})
+
+test('a latecomer watches the running round without a buzzer, and a closed and reopened browser takes the same seat', async ({
+  browser,
+}) => {
+  const anna = await phone(browser)
+  const benDevice = await device(browser)
+  const ben = await benDevice.newPage()
+  const cleo = await phone(browser)
+  await openRoom(anna, 'Anna', 'Rot')
+  await followInvitation(ben, anna)
+  await joinRoom(ben, 'Ben', 'Blau')
+  await expect(playersIn(anna, 'Blau')).toHaveText(['Ben'])
+  const invitation = await invitationLink(anna).textContent()
+  await addTestRound(anna, 30)
+  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await expect(ben.getByText('Runde 1 von 1')).toBeVisible()
+
+  await cleo.goto(invitation!)
+  await expect(cleo.getByRole('heading', { name: /^Raum / })).toBeVisible()
+  await joinRoom(cleo, 'Cleo', 'Blau')
+  await expect(cleo.getByText('Runde 1 von 1')).toBeVisible()
+  await expect(cleo.getByRole('button', { name: 'Buzzer' })).toBeHidden()
+
+  await ben.close()
+  const benAgain = await benDevice.newPage()
+  await benAgain.goto('/')
+  await expect(benAgain.getByText('Runde 1 von 1')).toBeVisible()
+  await benAgain.getByRole('button', { name: 'Buzzer' }).click()
+
+  for (const page of [anna, cleo, benAgain]) {
+    await expect(page.getByRole('heading', { name: 'Blau gewinnt' })).toBeVisible()
+    await expect(page.getByText('Ben war zuerst')).toBeVisible()
+  }
+})

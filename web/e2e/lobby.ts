@@ -53,3 +53,13 @@ export function roomCode(page: Page) {
 export function invitationLink(page: Page) {
   return page.locator('dt:text-is("Einladungslink") + dd')
 }
+
+export async function addTestRound(page: Page, points: number) {
+  await page.getByLabel('Rundentyp').selectOption({ label: 'Testrunde' })
+  await page.getByLabel('Punkte').fill(String(points))
+  await page.getByRole('button', { name: 'Zur Playlist hinzufügen' }).click()
+}
+
+export function scoreboardOf(page: Page) {
+  return page.getByRole('region', { name: 'Punktestand' })
+}

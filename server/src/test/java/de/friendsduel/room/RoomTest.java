@@ -4,11 +4,19 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import de.friendsduel.round.RoundAction;
+import de.friendsduel.round.RoundStarter;
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
 
 class RoomTest {
+
+  private static final Nickname ANNA = new Nickname("Anna");
+  private static final Nickname BEN = new Nickname("Ben");
+  private static final Nickname CLEO = new Nickname("Cleo");
+  private static final Nickname DORA = new Nickname("Dora");
 
   @Test
   void whoeverOpensARoomIsItsPlayerInTheChosenTeamAndItsAdmin() {
@@ -181,7 +189,7 @@ class RoomTest {
   }
 
   @Test
-  void whenARoundOtherThanTheLastEndsTheNextRoundOfThePlaylistBeginsAndThePointsStay() {
+  void whenARoundOtherThanTheLastEndsTheRoundBreakFollowsAndThePointsStay() {
     var anna = new Nickname("Anna");
     var ben = new Nickname("Ben");
     Room started =
@@ -191,15 +199,11 @@ class RoomTest {
             .withPlaylistEntryAddedBy(anna, "buzzForPoints", Map.of("points", 20))
             .startedBy(anna, Instant.EPOCH, 7, BuzzForPointsRound::start);
 
-    Room afterFirstRound =
-        started
-            .withRoundActionBy(ben, RoundAction.BUZZ, Instant.EPOCH, BuzzForPointsRound::start)
-            .room();
+    Room afterFirstRound = started.withRoundActionBy(ben, RoundAction.BUZZ).room();
 
-    assertThat(afterFirstRound.phase()).isEqualTo(RoomPhase.ROUND);
-    assertThat(afterFirstRound.match().roundIndex()).isEqualTo(1);
+    assertThat(afterFirstRound.phase()).isEqualTo(RoomPhase.ROUND_BREAK);
+    assertThat(afterFirstRound.match().roundIndex()).isZero();
     assertThat(afterFirstRound.match().scores()).isEqualTo(Map.of(Team.RED, 0, Team.BLUE, 10));
-    assertThat(afterFirstRound.match().round().allows(anna, RoundAction.BUZZ)).isTrue();
   }
 
   @Test
@@ -213,11 +217,342 @@ class RoomTest {
             .withMultiplierSetBy(anna, 0, 3)
             .startedBy(anna, Instant.EPOCH, 7, BuzzForPointsRound::start);
 
-    Room afterRound =
-        started
-            .withRoundActionBy(ben, RoundAction.BUZZ, Instant.EPOCH, BuzzForPointsRound::start)
-            .room();
+    Room afterRound = started.withRoundActionBy(ben, RoundAction.BUZZ).room();
 
     assertThat(afterRound.match().scores()).isEqualTo(Map.of(Team.RED, 0, Team.BLUE, 30));
+  }
+
+  @Test
+  void aReadyDeclarationWhileAnotherConnectedPlayerIsNotReadyKeepsTheRoundBreak() {
+    Room inBreak = inRoundBreakOfAnnaInRedAndBenAndCleoInBlue();
+
+    Room afterAnna = inBreak.withReadyDeclaredBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start);
+
+    assertThat(afterAnna.phase()).isEqualTo(RoomPhase.ROUND_BREAK);
+    assertThat(afterAnna.match().ready()).containsExactly(ANNA);
+  }
+
+  @Test
+  void whenTheLastConnectedPlayerDeclaresReadyTheNextRoundBegins() {
+    Room allButCleoReady =
+        inRoundBreakOfAnnaInRedAndBenAndCleoInBlue()
+            .withReadyDeclaredBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start)
+            .withReadyDeclaredBy(BEN, Instant.EPOCH, BuzzForPointsRound::start);
+
+    Room afterCleo =
+        allButCleoReady.withReadyDeclaredBy(CLEO, Instant.EPOCH, BuzzForPointsRound::start);
+
+    assertThat(afterCleo.phase()).isEqualTo(RoomPhase.ROUND);
+    assertThat(afterCleo.match().roundIndex()).isEqualTo(1);
+    assertThat(afterCleo.match().ready()).isEmpty();
+  }
+
+  @Test
+  void whenTheRoomAdminStartsTheNextRoundBeforeEveryoneIsReadyItBeginsAtOnce() {
+    Room onlyBenReady =
+        inRoundBreakOfAnnaInRedAndBenAndCleoInBlue()
+            .withReadyDeclaredBy(BEN, Instant.EPOCH, BuzzForPointsRound::start);
+
+    Room started =
+        onlyBenReady.withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start);
+
+    assertThat(started.phase()).isEqualTo(RoomPhase.ROUND);
+    assertThat(started.match().roundIndex()).isEqualTo(1);
+  }
+
+  @Test
+  void aPlayerWithoutTheRoleRoomAdminCannotStartTheNextRound() {
+    Room inBreak = inRoundBreakOfAnnaInRedAndBenAndCleoInBlue();
+
+    assertThatThrownBy(
+            () -> inBreak.withNextRoundStartedBy(BEN, Instant.EPOCH, BuzzForPointsRound::start))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Das darf nur der Raum-Admin.");
+  }
+
+  @Test
+  void theNextRoundCannotBeStartedWhileARoundIsRunning() {
+    Room inRound =
+        inRoundBreakOfAnnaInRedAndBenAndCleoInBlue()
+            .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start);
+
+    assertThatThrownBy(
+            () -> inRound.withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Gerade ist keine Rundenpause.");
+  }
+
+  @Test
+  void aReadyDeclarationWhileARoundIsRunningIsRejected() {
+    Room inRound =
+        inRoundBreakOfAnnaInRedAndBenAndCleoInBlue()
+            .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start);
+
+    assertThatThrownBy(
+            () -> inRound.withReadyDeclaredBy(BEN, Instant.EPOCH, BuzzForPointsRound::start))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Gerade ist keine Rundenpause.");
+  }
+
+  @Test
+  void whenEveryConnectedPlayerIsReadyTheNextRoundBeginsWithoutWaitingForAPlayerWhoIsAway() {
+    Room withCleoAway =
+        inRoundBreakOfAnnaInRedAndBenAndCleoInBlue().withPlayerAway(CLEO, Instant.EPOCH);
+
+    Room afterwards =
+        withCleoAway
+            .withReadyDeclaredBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start)
+            .withReadyDeclaredBy(BEN, Instant.EPOCH, BuzzForPointsRound::start);
+
+    assertThat(afterwards.phase()).isEqualTo(RoomPhase.ROUND);
+    assertThat(afterwards.match().roundIndex()).isEqualTo(1);
+  }
+
+  @Test
+  void
+      whenARoundCountingThreeTimesAwardsFortyPointsToATeamAtFiftyThatTeamStandsAtOneHundredSeventy() {
+    Room secondRoundWithBlueAtFifty =
+        Room.openedBy("ABCDE", ANNA, Team.RED)
+            .joinedBy(BEN, Team.BLUE)
+            .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 50))
+            .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 40))
+            .withMultiplierSetBy(ANNA, 1, 3)
+            .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start)
+            .withRoundActionBy(BEN, RoundAction.BUZZ)
+            .room()
+            .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start);
+    assertThat(secondRoundWithBlueAtFifty.match().scores().get(Team.BLUE)).isEqualTo(50);
+
+    Room afterwards = secondRoundWithBlueAtFifty.withRoundActionBy(BEN, RoundAction.BUZZ).room();
+
+    assertThat(afterwards.match().scores().get(Team.BLUE)).isEqualTo(170);
+  }
+
+  @Test
+  void pointsOfRoundsOfTwoDifferentRoundTypesCountIntoTheSameScore() {
+    RoundStarter eitherRoundType =
+        (entry, start) ->
+            entry.roundType().equals("buzzForPoints")
+                ? BuzzForPointsRound.start(entry, start)
+                : TimeUpForPointsRound.start(entry, start);
+    Room secondRound =
+        Room.openedBy("ABCDE", ANNA, Team.RED)
+            .joinedBy(BEN, Team.BLUE)
+            .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
+            .withPlaylistEntryAddedBy(ANNA, "timeUpForPoints", Map.of("points", 25))
+            .startedBy(ANNA, Instant.EPOCH, 7, eitherRoundType)
+            .withRoundActionBy(ANNA, RoundAction.BUZZ)
+            .room()
+            .withNextRoundStartedBy(ANNA, Instant.EPOCH, eitherRoundType);
+
+    Room afterwards =
+        secondRound
+            .withRoundTimeUpIfDue(Instant.EPOCH.plus(TimeUpForPointsRound.TIME_LIMIT))
+            .room();
+
+    assertThat(afterwards.phase()).isEqualTo(RoomPhase.RESULT);
+    assertThat(afterwards.match().scores()).isEqualTo(Map.of(Team.RED, 35, Team.BLUE, 0));
+  }
+
+  @Test
+  void inThreeRoundsEachOfThreeConnectedPlayersOfATeamIsBroughtToTheFrontExactlyOnce() {
+    Room room =
+        Room.openedBy("ABCDE", ANNA, Team.RED)
+            .joinedBy(BEN, Team.BLUE)
+            .joinedBy(CLEO, Team.BLUE)
+            .joinedBy(DORA, Team.BLUE)
+            .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
+            .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
+            .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
+            .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start);
+    var fronts = new ArrayList<Nickname>();
+
+    for (int round = 1; round <= 3; round++) {
+      fronts.add(frontOf(room, Team.BLUE));
+      room = room.withRoundActionBy(ANNA, RoundAction.BUZZ).room();
+      if (room.phase() == RoomPhase.ROUND_BREAK) {
+        room = room.withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start);
+      }
+    }
+
+    assertThat(fronts).containsExactlyInAnyOrder(BEN, CLEO, DORA);
+  }
+
+  @Test
+  void whenThePlayerWhoseTurnItWouldBeIsAwayTheNextConnectedPlayerOfThatTeamIsBroughtToTheFront() {
+    Room breakWithCleoAway =
+        Room.openedBy("ABCDE", ANNA, Team.RED)
+            .joinedBy(BEN, Team.BLUE)
+            .joinedBy(CLEO, Team.BLUE)
+            .joinedBy(DORA, Team.BLUE)
+            .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
+            .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
+            .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start)
+            .withRoundActionBy(ANNA, RoundAction.BUZZ)
+            .room()
+            .withPlayerAway(CLEO, Instant.EPOCH);
+    assertThat(frontOf(breakWithCleoAway, Team.BLUE)).isEqualTo(BEN);
+
+    Room secondRound =
+        breakWithCleoAway.withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start);
+
+    assertThat(frontOf(secondRound, Team.BLUE)).isEqualTo(DORA);
+  }
+
+  @Test
+  void whenTheFirstPlayerOfATeamIsAwayAtTheStartTheNextConnectedPlayerIsInFrontOfTheFirstRound() {
+    Room withBenAway =
+        Room.openedBy("ABCDE", ANNA, Team.RED)
+            .joinedBy(BEN, Team.BLUE)
+            .joinedBy(CLEO, Team.BLUE)
+            .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
+            .withPlayerAway(BEN, Instant.EPOCH);
+
+    Room started = withBenAway.startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start);
+
+    assertThat(frontOf(started, Team.BLUE)).isEqualTo(CLEO);
+  }
+
+  @Test
+  void aPlayerWhoJoinedDuringARoundIsARegularPlayerAtTheEndOfTheOrderOfTheTeamFromTheNextRound() {
+    Room cleoJoinedDuringTheFirstRound =
+        Room.openedBy("ABCDE", ANNA, Team.RED)
+            .joinedBy(BEN, Team.BLUE)
+            .joinedBy(DORA, Team.BLUE)
+            .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
+            .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
+            .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start)
+            .joinedBy(CLEO, Team.BLUE);
+
+    Room secondRound =
+        cleoJoinedDuringTheFirstRound
+            .withRoundActionBy(ANNA, RoundAction.BUZZ)
+            .room()
+            .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start);
+
+    assertThat(secondRound.match().order().get(Team.BLUE)).containsExactly(BEN, DORA, CLEO);
+    assertThat(lineUpOf(secondRound, Team.BLUE)).containsExactly(DORA, CLEO, BEN);
+  }
+
+  @Test
+  void aPlayerWhoJoinsDuringARoundCannotActInThatRound() {
+    Room cleoJoinedDuringTheRound =
+        Room.openedBy("ABCDE", ANNA, Team.RED)
+            .joinedBy(BEN, Team.BLUE)
+            .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
+            .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start)
+            .joinedBy(CLEO, Team.BLUE);
+
+    assertThat(cleoJoinedDuringTheRound.allows(CLEO, RoundAction.BUZZ)).isFalse();
+    assertThatThrownBy(() -> cleoJoinedDuringTheRound.withRoundActionBy(CLEO, RoundAction.BUZZ))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Das ist gerade nicht erlaubt.");
+  }
+
+  @Test
+  void aPlayerWhoTriesToChangeTeamDuringTheEveningIsRejected() {
+    Room inBreak = inRoundBreakOfAnnaInRedAndBenAndCleoInBlue();
+
+    assertThatThrownBy(() -> inBreak.withOwnTeamChangedBy(BEN, Team.RED))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Während des Abends kannst du das Team nicht selbst wechseln.");
+  }
+
+  @Test
+  void aPlayerCannotLeaveTheRoomDuringTheEvening() {
+    Room inBreak = inRoundBreakOfAnnaInRedAndBenAndCleoInBlue();
+
+    assertThatThrownBy(() -> inBreak.leftBy(BEN))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Während des Abends lässt sich der Raum nicht verlassen.");
+  }
+
+  @Test
+  void
+      whenTheRoomAdminPreparesANewEveningFromTheResultEveryoneIsBackInTheLobbyWithTeamsAndPlaylistUnchanged() {
+    Room result = resultOfAnnaInRedAndBenAndCleoInBlue();
+    assertThat(result.phase()).isEqualTo(RoomPhase.RESULT);
+
+    Room lobby = result.withNewEveningPreparedBy(ANNA);
+
+    assertThat(lobby.phase()).isEqualTo(RoomPhase.LOBBY);
+    assertThat(lobby.code()).isEqualTo(result.code());
+    assertThat(lobby.players()).isEqualTo(result.players());
+    assertThat(lobby.playlist()).isEqualTo(result.playlist());
+  }
+
+  @Test
+  void aPlayerWithoutTheRoleRoomAdminCannotPrepareANewEvening() {
+    Room result = resultOfAnnaInRedAndBenAndCleoInBlue();
+
+    assertThatThrownBy(() -> result.withNewEveningPreparedBy(BEN))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Das darf nur der Raum-Admin.");
+  }
+
+  @Test
+  void aNewEveningCannotBePreparedBeforeTheResultIsShown() {
+    Room inBreak = inRoundBreakOfAnnaInRedAndBenAndCleoInBlue();
+
+    assertThatThrownBy(() -> inBreak.withNewEveningPreparedBy(ANNA))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Ein neuer Abend lässt sich erst nach dem Ergebnis vorbereiten.");
+  }
+
+  @Test
+  void aPlayerWhoClosesTheGameDuringTheEveningKeepsTeamAndPlaceInTheOrder() {
+    Room inBreak = inRoundBreakOfAnnaInRedAndBenAndCleoInBlue();
+
+    Room withBenAway = inBreak.withPlayerAway(BEN, Instant.EPOCH);
+
+    assertThat(withBenAway.teamOf(BEN)).contains(Team.BLUE);
+    assertThat(withBenAway.match().order()).isEqualTo(inBreak.match().order());
+    assertThat(withBenAway.match().order().get(Team.BLUE)).containsExactly(BEN, CLEO);
+  }
+
+  @Test
+  void aPlayerWhoDeclaresReadyTwiceIsListedAsReadyOnce() {
+    Room annaReady =
+        inRoundBreakOfAnnaInRedAndBenAndCleoInBlue()
+            .withReadyDeclaredBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start);
+
+    Room afterwards = annaReady.withReadyDeclaredBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start);
+
+    assertThat(afterwards.match().ready()).containsExactly(ANNA);
+  }
+
+  @Test
+  void aPlayerRemovedDuringTheEveningNoLongerStandsInTheOrderOfTheTeam() {
+    Room inBreak = inRoundBreakOfAnnaInRedAndBenAndCleoInBlue();
+
+    Room withoutBen = inBreak.withPlayerRemovedBy(ANNA, BEN);
+
+    assertThat(withoutBen.match().order().get(Team.BLUE)).containsExactly(CLEO);
+  }
+
+  private static Room resultOfAnnaInRedAndBenAndCleoInBlue() {
+    return inRoundBreakOfAnnaInRedAndBenAndCleoInBlue()
+        .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start)
+        .withRoundActionBy(BEN, RoundAction.BUZZ)
+        .room();
+  }
+
+  private static Room inRoundBreakOfAnnaInRedAndBenAndCleoInBlue() {
+    return Room.openedBy("ABCDE", ANNA, Team.RED)
+        .joinedBy(BEN, Team.BLUE)
+        .joinedBy(CLEO, Team.BLUE)
+        .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
+        .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 20))
+        .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start)
+        .withRoundActionBy(BEN, RoundAction.BUZZ)
+        .room();
+  }
+
+  private static Nickname frontOf(Room room, Team team) {
+    return lineUpOf(room, team).getFirst();
+  }
+
+  private static List<Nickname> lineUpOf(Room room, Team team) {
+    return ((BuzzForPointsRound.State) room.match().round().state()).teams().get(team);
   }
 }

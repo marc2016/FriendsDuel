@@ -1,10 +1,10 @@
 package de.friendsduel.connection;
 
-import de.friendsduel.protocol.RoomDeleted;
 import de.friendsduel.protocol.ServerMessage;
 import de.friendsduel.room.MatchEffect;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Room;
+import de.friendsduel.room.RoomRegistry;
 import de.friendsduel.round.RoundTypes;
 import java.io.IOException;
 import java.time.Clock;
@@ -13,6 +13,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
@@ -32,6 +33,7 @@ class Participants {
   private final RoundTypes roundTypes;
   private final Clock clock;
   private final SeatKeyStore seatKeyStore;
+  private final RoomRegistry rooms;
   private static final int SEND_TIME_LIMIT_MILLIS = 10_000;
   private static final int SEND_BUFFER_LIMIT_BYTES = 512 * 1024;
 
@@ -41,12 +43,19 @@ class Participants {
   private final Map<WebSocketSession, WebSocketSession> writers = new ConcurrentHashMap<>();
   private final Map<String, String> roomCodesBySessionKeyOfRemovedPlayer =
       new ConcurrentHashMap<>();
+  private final Set<WebSocketSession> siteAdmins = ConcurrentHashMap.newKeySet();
 
-  Participants(JsonMapper json, RoundTypes roundTypes, Clock clock, SeatKeyStore seatKeyStore) {
+  Participants(
+      JsonMapper json,
+      RoundTypes roundTypes,
+      Clock clock,
+      SeatKeyStore seatKeyStore,
+      RoomRegistry rooms) {
     this.json = json;
     this.roundTypes = roundTypes;
     this.clock = clock;
     this.seatKeyStore = seatKeyStore;
+    this.rooms = rooms;
     for (SeatKey saved : seatKeyStore.all()) {
       if (saved.ofRemovedPlayer()) {
         roomCodesBySessionKeyOfRemovedPlayer.put(saved.sessionKey(), saved.roomCode());
@@ -146,16 +155,47 @@ class Participants {
     reply(session, RoomProjection.spectatorViewFor(room, roundTypes, clock.instant()));
   }
 
-  void forgetRoom(String roomCode) {
+  void forgetRoom(String roomCode, ServerMessage farewell) {
     seatsBySessionKey.values().removeIf(seat -> seat.roomCode().equals(roomCode));
     roomCodesBySessionKeyOfRemovedPlayer.values().removeIf(roomCode::equals);
     seatKeyStore.deleteKeysOfRoom(roomCode);
+    seats.forEach((session, seat) -> {
+      if (seat.roomCode().equals(roomCode)) {
+        seats.remove(session);
+        reply(session, farewell);
+      }
+    });
     roomCodesOfSpectators.forEach((session, watchedCode) -> {
       if (watchedCode.equals(roomCode)) {
         stopWatching(session);
-        reply(session, new RoomDeleted());
+        reply(session, farewell);
       }
     });
+    showOverviewToSiteAdmins();
+  }
+
+  void admitSiteAdmin(WebSocketSession session) {
+    siteAdmins.add(session);
+    showOverviewToSiteAdmins();
+  }
+
+  void requireSiteAdmin(WebSocketSession session) {
+    if (!siteAdmins.contains(session)) {
+      throw new RejectionException("Das darf nur der Hauptadmin.");
+    }
+  }
+
+  void dismissSiteAdmin(WebSocketSession session) {
+    siteAdmins.remove(session);
+  }
+
+  // Taking the overview and delivering it under one lock keeps an older overview from arriving
+  // after a newer one when rooms change at the same time.
+  private void showOverviewToSiteAdmins() {
+    synchronized (siteAdmins) {
+      ServerMessage overview = RoomProjection.overviewOf(rooms.all());
+      siteAdmins.forEach(session -> reply(session, overview));
+    }
   }
 
   void stopWatching(WebSocketSession session) {
@@ -171,6 +211,7 @@ class Participants {
         room,
         seat -> Stream.of(RoomProjection.viewFor(room, seat.nickname(), roundTypes, now)),
         List.of(RoomProjection.spectatorViewFor(room, roundTypes, now)));
+    showOverviewToSiteAdmins();
   }
 
   // Effects follow the view they belong to, and each participant gets only those it may know.

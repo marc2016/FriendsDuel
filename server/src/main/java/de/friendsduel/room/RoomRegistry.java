@@ -32,13 +32,18 @@ public class RoomRegistry implements AutoCloseable {
     this.clock = clock;
     for (SavedRoom saved : store.all()) {
       Room restored = saved.room().restartedAt(saved.savedAt(), clock.instant());
-      roomsByCode.put(restored.code(), restored);
+      roomsByCode.put(restored.code(), withTimesOfOldSaves(restored, saved.savedAt()));
     }
+  }
+
+  // Rooms saved before rooms kept their times count as opened and last active when saved.
+  private static Room withTimesOfOldSaves(Room restored, Instant savedAt) {
+    return restored.openedAt() == null ? restored.withOpeningAt(savedAt) : restored;
   }
 
   public Room open(Nickname nickname, Team team) {
     while (true) {
-      Room room = Room.openedBy(codeSource.get(), nickname, team);
+      Room room = Room.openedBy(codeSource.get(), nickname, team).withOpeningAt(clock.instant());
       if (roomsByCode.putIfAbsent(room.code(), room) == null) {
         return saved(room);
       }
@@ -54,12 +59,24 @@ public class RoomRegistry implements AutoCloseable {
     return room;
   }
 
+  public boolean contains(String code) {
+    return roomsByCode.containsKey(code);
+  }
+
   public Collection<Room> all() {
     return List.copyOf(roomsByCode.values());
   }
 
   public Room change(String code, UnaryOperator<Room> change) {
-    return saved(roomsByCode.compute(find(code).code(), (key, room) -> change.apply(room)));
+    Instant now = clock.instant();
+    return saved(
+        roomsByCode.compute(
+            find(code).code(),
+            (key, room) -> withActivityIfChanged(room, change.apply(room), now)));
+  }
+
+  private static Room withActivityIfChanged(Room before, Room after, Instant now) {
+    return after.equals(before) ? before : after.withLastActivityAt(now);
   }
 
   public void delete(String code) {

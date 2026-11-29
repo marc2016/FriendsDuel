@@ -3,15 +3,27 @@ import { type InterventionControls } from '@/components/AdminBar'
 import { EntrancesContext } from '@/connection/entrances'
 import { ShowMomentsContext } from '@/connection/showMoments'
 import { useRoomConnection } from '@/connection/useRoomConnection'
+import { useSiteAdminConnection } from '@/connection/useSiteAdminConnection'
+import { isAdminAreaAddress } from '@/lib/adminArea'
 import { HomePage } from '@/pages/HomePage'
 import { JoinPage } from '@/pages/JoinPage'
 import { LobbyPage } from '@/pages/LobbyPage'
 import { MatchPage } from '@/pages/MatchPage'
 import { ResultPage } from '@/pages/ResultPage'
 import { RoundBreakPage } from '@/pages/RoundBreakPage'
+import { SiteAdminPage } from '@/pages/SiteAdminPage'
 import { SpectatorPage, SpectatorWaitingPage } from '@/pages/SpectatorPage'
 
 export function App() {
+  return isAdminAreaAddress() ? <AdminArea /> : <Rooms />
+}
+
+function AdminArea() {
+  const { rooms, problem, signIn, closeRoom } = useSiteAdminConnection()
+  return <SiteAdminPage rooms={rooms} problem={problem} onSignIn={signIn} onCloseRoom={closeRoom} />
+}
+
+function Rooms() {
   const {
     room,
     serverClockOffset,

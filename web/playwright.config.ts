@@ -13,7 +13,10 @@ export default defineConfig({
     {
       command: './mvnw -q spring-boot:run',
       cwd: '../server',
-      env: { FRIENDSDUEL_TEST_ROUND_ENABLED: 'true' },
+      env: {
+        FRIENDSDUEL_TEST_ROUND_ENABLED: 'true',
+        FRIENDSDUEL_SITE_ADMIN_SECRET: 'sesam-oeffne-dich',
+      },
       port: 8080,
       timeout: 120_000,
       reuseExistingServer: false,

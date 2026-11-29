@@ -24,7 +24,9 @@ public record Room(
     Instant adminHandoverAt,
     Instant nobodyConnectedSince,
     List<PlaylistEntry> playlist,
-    Match match) {
+    Match match,
+    Instant openedAt,
+    Instant lastActivityAt) {
 
   private static final int MAX_PLAYERS = 12;
   private static final int MAX_SCORE = 99_999;
@@ -33,7 +35,24 @@ public record Room(
 
   public static Room openedBy(String code, Nickname nickname, Team team) {
     return new Room(
-        code, List.of(new Player(nickname, team, true, true)), null, null, List.of(), null);
+        code,
+        List.of(new Player(nickname, team, true, true)),
+        null,
+        null,
+        List.of(),
+        null,
+        null,
+        null);
+  }
+
+  Room withOpeningAt(Instant moment) {
+    return new Room(
+        code, players, adminHandoverAt, nobodyConnectedSince, playlist, match, moment, moment);
+  }
+
+  Room withLastActivityAt(Instant moment) {
+    return new Room(
+        code, players, adminHandoverAt, nobodyConnectedSince, playlist, match, openedAt, moment);
   }
 
   public Room joinedBy(Nickname nickname, Team team) {
@@ -406,7 +425,15 @@ public record Room(
   }
 
   private Room withMatch(Match changedMatch) {
-    return new Room(code, players, adminHandoverAt, nobodyConnectedSince, playlist, changedMatch);
+    return new Room(
+        code,
+        players,
+        adminHandoverAt,
+        nobodyConnectedSince,
+        playlist,
+        changedMatch,
+        openedAt,
+        lastActivityAt);
   }
 
   private Room without(Nickname nickname) {
@@ -439,11 +466,14 @@ public record Room(
         adminHandoverAt,
         changedPlayers.stream().anyMatch(Player::connected) ? null : nobodyConnectedSince,
         playlist,
-        match);
+        match,
+        openedAt,
+        lastActivityAt);
   }
 
   private Room withAdminHandoverAt(Instant moment) {
-    return new Room(code, players, moment, nobodyConnectedSince, playlist, match);
+    return new Room(
+        code, players, moment, nobodyConnectedSince, playlist, match, openedAt, lastActivityAt);
   }
 
   private Room withPauseOfARunningEveningAt(Instant moment) {
@@ -461,7 +491,8 @@ public record Room(
   }
 
   private Room withNobodyConnectedSince(Instant moment) {
-    return new Room(code, players, adminHandoverAt, moment, playlist, match);
+    return new Room(
+        code, players, adminHandoverAt, moment, playlist, match, openedAt, lastActivityAt);
   }
 
   private Room withPlaylistEdited(Consumer<List<PlaylistEntry>> edit) {
@@ -471,7 +502,14 @@ public record Room(
     var changedPlaylist = new ArrayList<>(playlist);
     edit.accept(changedPlaylist);
     return new Room(
-        code, players, adminHandoverAt, nobodyConnectedSince, List.copyOf(changedPlaylist), match);
+        code,
+        players,
+        adminHandoverAt,
+        nobodyConnectedSince,
+        List.copyOf(changedPlaylist),
+        match,
+        openedAt,
+        lastActivityAt);
   }
 
   private void requireAdmin(Nickname requester) {

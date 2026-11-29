@@ -4,6 +4,8 @@ import de.friendsduel.protocol.MatchView;
 import de.friendsduel.protocol.PauseView;
 import de.friendsduel.protocol.PlayerView;
 import de.friendsduel.protocol.PlaylistEntryView;
+import de.friendsduel.protocol.RoomOverview;
+import de.friendsduel.protocol.RoomSummaryView;
 import de.friendsduel.protocol.RoomView;
 import de.friendsduel.protocol.RoundEffectOccurred;
 import de.friendsduel.protocol.RoundTypeView;
@@ -27,6 +29,7 @@ import de.friendsduel.round.RoundTypes;
 import de.friendsduel.round.Viewer;
 import java.time.Instant;
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
@@ -59,6 +62,20 @@ final class RoomProjection {
                     roundType.id(), roundType.name(), roundTypes.defaultSettingsOf(roundType)))
             .toList(),
         room.match() == null ? null : matchView(room, viewer));
+  }
+
+  static RoomOverview overviewOf(Collection<Room> rooms) {
+    return new RoomOverview(rooms.stream().map(RoomProjection::summaryOf).toList());
+  }
+
+  private static RoomSummaryView summaryOf(Room room) {
+    return new RoomSummaryView(
+        room.code(),
+        room.phase(),
+        room.players().size(),
+        (int) room.players().stream().filter(Player::connected).count(),
+        room.openedAt().toEpochMilli(),
+        room.lastActivityAt().toEpochMilli());
   }
 
   static Optional<ServerMessage> effectFor(MatchEffect effect, Room room, Nickname viewer) {

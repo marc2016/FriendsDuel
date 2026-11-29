@@ -59,6 +59,8 @@ Während des Abends kann niemand selbst das Team wechseln oder den Raum verlasse
 
 Der Server speichert jeden Raum mit Spielern, Teams, Playlist, Punktestand und Stelle im Ablauf sowie die Plätze, auf die Browser zurückkehren. Nach einem Neustart des Servers besteht jeder Raum weiter; die Browser kehren von selbst auf ihre Plätze zurück. Ein laufender Abend ist danach angehalten, seine Zeitlimits behalten die Restzeit vom Zeitpunkt des Neustarts, und der Raum-Admin setzt ihn fort. Ein Raum, in dem 24 Stunden lang kein Spieler verbunden war, wird gelöscht, auch wenn noch eine Zuschaueransicht verbunden ist; sein Code führt dann zur Meldung, dass es den Raum nicht gibt, und eine verbliebene Zuschaueransicht kehrt mit der Meldung „Diesen Raum gibt es nicht mehr.“ auf die Startseite zurück.
 
+Der Hauptadmin öffnet <http://localhost:5173/admin> und meldet sich mit dem Geheimnis aus der Server-Konfiguration an (siehe unten). Er sieht alle Räume mit Code, Stand im Ablauf, Zahl der Spieler und der Verbundenen, Eröffnung und letzter Aktivität; die Übersicht aktualisiert sich von selbst. Mit „Schließen“ und der Bestätigung „Ja, schließen“ löscht er einen Raum: Alle Spieler und Zuschaueransichten kehren mit der Meldung „Dieser Raum wurde geschlossen.“ auf die Startseite zurück, und der Code gilt nicht mehr. In laufende Spiele greift er nicht ein und sieht keine verdeckten Inhalte; wer mitspielen will, tritt einem Raum wie jeder andere bei.
+
 Die Oberfläche reicht `/ws` an den Server auf Port 8080 weiter. Läuft der Server nicht, meldet die Startseite beim Eröffnen „Keine Verbindung zum Server“.
 
 ## Einstellungen des Betreibers
@@ -66,12 +68,13 @@ Die Oberfläche reicht `/ws` an den Server auf Port 8080 weiter. Läuft der Serv
 | Einstellung | Umgebungsvariable | Standard | Wirkung |
 |---|---|---|---|
 | `friendsduel.data-directory` | `FRIENDSDUEL_DATA_DIRECTORY` | `./data` | Verzeichnis, in dem der Server Räume und Plätze als Datenbankdatei (`friendsduel.mv.db`, H2) speichert. Ein absoluter Pfad oder einer, der mit `./` beginnt; `./data` liegt im Verzeichnis, aus dem der Server gestartet wird, lokal also `server/data`. |
+| `friendsduel.site-admin.secret` | `FRIENDSDUEL_SITE_ADMIN_SECRET` | leer | Geheimnis, mit dem sich der Hauptadmin unter `/admin` anmeldet. Ohne Geheimnis kann sich niemand anmelden. Nach 5 falschen Geheimnissen hintereinander lehnt der Server weitere Versuche von derselben Netzadresse 5 Minuten lang ab; als Netzadresse zählt die zuletzt in `X-Forwarded-For` angehängte, sonst die der Verbindung. |
 | `friendsduel.test-round.enabled` | `FRIENDSDUEL_TEST_ROUND_ENABLED` | `false` | Bietet die Testrunde („wer zuerst buzzert, bekommt die Punkte“) in der Auswahl der Rundentypen an. Sie dient nur der Prüfung der Plattform. |
 
-Zum Beispiel lokal mit eingeschalteter Testrunde, in `server/`:
+Zum Beispiel lokal mit eingeschalteter Testrunde und eingerichtetem Admin-Bereich, in `server/`:
 
 ```
-FRIENDSDUEL_TEST_ROUND_ENABLED=true ./mvnw spring-boot:run
+FRIENDSDUEL_TEST_ROUND_ENABLED=true FRIENDSDUEL_SITE_ADMIN_SECRET=geheim ./mvnw spring-boot:run
 ```
 
 ## Prüfen
@@ -93,6 +96,6 @@ Oberfläche, in `web/`:
 | `npm run format:check` | Formatierung (`npm run format` behebt sie) |
 | `npm run typecheck` | Erzeugt die Nachrichtentypen neu und prüft die Typen |
 | `npm run build` | Erzeugt die Nachrichtentypen neu und baut die Oberfläche |
-| `npm run e2e` | Browser-Tests (Playwright); startet Server (mit eingeschalteter Testrunde) und Oberfläche selbst, die Ports 8080 und 5173 müssen frei sein |
+| `npm run e2e` | Browser-Tests (Playwright); startet Server (mit eingeschalteter Testrunde und dem Geheimnis `sesam-oeffne-dich` für den Admin-Bereich) und Oberfläche selbst, die Ports 8080 und 5173 müssen frei sein |
 
 Für die Browser-Tests braucht Playwright einmalig einen Chromium: `npx playwright install chromium`.

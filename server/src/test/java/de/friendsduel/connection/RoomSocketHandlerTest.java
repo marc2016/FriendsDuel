@@ -17,6 +17,7 @@ import static org.mockito.Mockito.verify;
 import de.friendsduel.room.InMemoryRoomStore;
 import de.friendsduel.room.RoomRegistry;
 import de.friendsduel.round.RoundTypes;
+import de.friendsduel.siteadmin.SiteAdminSignIn;
 import java.io.IOException;
 import java.time.Clock;
 import java.util.List;
@@ -52,14 +53,17 @@ class RoomSocketHandlerTest {
       {"type":"changeTeam","team":"BLUE"}
       """;
 
+  private final RoomRegistry rooms = new RoomRegistry(new InMemoryRoomStore(), Clock.systemUTC());
   private final RoomSocketHandler handler =
       new RoomSocketHandler(
           JSON,
-          new RoomRegistry(new InMemoryRoomStore(), Clock.systemUTC()),
-          new Participants(JSON, NO_ROUND_TYPES, Clock.systemUTC(), new InMemorySeatKeyStore()),
+          rooms,
+          new Participants(
+              JSON, NO_ROUND_TYPES, Clock.systemUTC(), new InMemorySeatKeyStore(), rooms),
           Clock.systemUTC(),
           (moment, action) -> {},
-          NO_ROUND_TYPES);
+          NO_ROUND_TYPES,
+          new SiteAdminSignIn("", Clock.systemUTC()));
 
   @Test
   void aBrokenConnectionDoesNotKeepTheOtherParticipantsFromSeeingChanges() throws Exception {

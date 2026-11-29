@@ -8,7 +8,7 @@ import {
   roomCode,
   scoreboardOf,
 } from './lobby'
-import { expectTextContrastOfAtLeast4_5 } from './helpers'
+import { expectNoHorizontalScrolling, expectTextContrastOfAtLeast4_5 } from './helpers'
 
 const DEEP_BLUE_STAGE = 'rgb(11, 19, 64)'
 const TEAM_RED = 'rgb(255, 59, 59)'
@@ -23,13 +23,6 @@ test.afterEach(async () => {
     await device.close()
   }
 })
-
-async function expectNoHorizontalScrolling(page: Page) {
-  const overflow = await page.evaluate(
-    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-  )
-  expect(overflow).toBe(0)
-}
 
 async function startEveningOfAnnaAndBen(anna: Page, browser: Browser, roundPoints: number[]) {
   const deviceOfBen = await browser.newContext()

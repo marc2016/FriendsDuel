@@ -13,7 +13,9 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
   @JsonSubTypes.Type(value = RemovedFromRoom.class, name = "removedFromRoom"),
   @JsonSubTypes.Type(value = RoundEffectOccurred.class, name = "roundEffect"),
   @JsonSubTypes.Type(value = ScoreChanged.class, name = "scoreChanged"),
-  @JsonSubTypes.Type(value = RoomDeleted.class, name = "roomDeleted")
+  @JsonSubTypes.Type(value = RoomDeleted.class, name = "roomDeleted"),
+  @JsonSubTypes.Type(value = RoomOverview.class, name = "roomOverview"),
+  @JsonSubTypes.Type(value = RoomClosed.class, name = "roomClosed")
 })
 public sealed interface ServerMessage
     permits RoomView,
@@ -24,4 +26,6 @@ public sealed interface ServerMessage
         RemovedFromRoom,
         RoundEffectOccurred,
         ScoreChanged,
-        RoomDeleted {}
+        RoomDeleted,
+        RoomOverview,
+        RoomClosed {}

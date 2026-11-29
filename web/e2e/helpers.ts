@@ -33,3 +33,10 @@ export async function expectTextContrastOfAtLeast4_5(page: Page, ...excluded: st
   expect(audit.incomplete).toEqual([])
   expect(audit.passes.flatMap((rule) => rule.nodes)).not.toHaveLength(0)
 }
+
+export async function expectNoHorizontalScrolling(page: Page) {
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  )
+  expect(overflow).toBe(0)
+}

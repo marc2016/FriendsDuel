@@ -4,6 +4,7 @@ import de.friendsduel.protocol.AddPlaylistEntry;
 import de.friendsduel.protocol.Buzz;
 import de.friendsduel.protocol.ChangeTeam;
 import de.friendsduel.protocol.ClientMessage;
+import de.friendsduel.protocol.CloseRoom;
 import de.friendsduel.protocol.DeclareReady;
 import de.friendsduel.protocol.FindRoom;
 import de.friendsduel.protocol.JoinRoom;
@@ -19,11 +20,15 @@ import de.friendsduel.protocol.RemovedFromRoom;
 import de.friendsduel.protocol.ResumeMatch;
 import de.friendsduel.protocol.ReturnToLobby;
 import de.friendsduel.protocol.ReturnToSeat;
+import de.friendsduel.protocol.RoomClosed;
+import de.friendsduel.protocol.RoomDeleted;
 import de.friendsduel.protocol.RoomFound;
 import de.friendsduel.protocol.RoomLeft;
 import de.friendsduel.protocol.SeatGranted;
+import de.friendsduel.protocol.ServerMessage;
 import de.friendsduel.protocol.SetMultiplier;
 import de.friendsduel.protocol.SetScore;
+import de.friendsduel.protocol.SignInAsSiteAdmin;
 import de.friendsduel.protocol.SkipRound;
 import de.friendsduel.protocol.StartMatch;
 import de.friendsduel.protocol.StartNextRound;
@@ -35,7 +40,9 @@ import de.friendsduel.room.RoomChange;
 import de.friendsduel.room.RoomRegistry;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundTypes;
+import de.friendsduel.siteadmin.SiteAdminSignIn;
 import java.time.Clock;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
@@ -60,6 +67,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
   private final Clock clock;
   private final RoomTimer timer;
   private final RoundTypes roundTypes;
+  private final SiteAdminSignIn siteAdminSignIn;
   private final Map<String, Object> turns = new ConcurrentHashMap<>();
 
   RoomSocketHandler(
@@ -68,13 +76,15 @@ class RoomSocketHandler extends TextWebSocketHandler {
       Participants participants,
       Clock clock,
       RoomTimer timer,
-      RoundTypes roundTypes) {
+      RoundTypes roundTypes,
+      SiteAdminSignIn siteAdminSignIn) {
     this.json = json;
     this.rooms = rooms;
     this.participants = participants;
     this.clock = clock;
     this.timer = timer;
     this.roundTypes = roundTypes;
+    this.siteAdminSignIn = siteAdminSignIn;
   }
 
   @EventListener(ApplicationReadyEvent.class)
@@ -104,6 +114,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
         .seatIfAny(session)
         .ifPresent(seat -> inTurnOf(seat.roomCode(), () -> leaveSeatBehind(session, seat)));
     participants.stopWatching(session);
+    participants.dismissSiteAdmin(session);
     participants.discardWriterOf(session);
   }
 
@@ -218,7 +229,23 @@ class RoomSocketHandler extends TextWebSocketHandler {
               session,
               (room, requester) ->
                   room.withScoreSetBy(requester, setScore.team(), setScore.points()));
+      case SignInAsSiteAdmin signInAsSiteAdmin -> {
+        siteAdminSignIn.signIn(originOf(session), signInAsSiteAdmin.secret());
+        participants.admitSiteAdmin(session);
+      }
+      case CloseRoom closeRoom -> {
+        participants.requireSiteAdmin(session);
+        String code = rooms.find(closeRoom.code()).code();
+        inTurnOf(code, () -> delete(rooms.find(code).code(), new RoomClosed()));
+      }
     }
+  }
+
+  // The web container in front of the server appends the address of the device it was reached
+  // from, so the last forwarded address is the one of the device.
+  private static String originOf(WebSocketSession session) {
+    List<String> forwarded = session.getHandshakeHeaders().getValuesAsList("X-Forwarded-For");
+    return forwarded.isEmpty() ? session.getRemoteAddress().getHostString() : forwarded.getLast();
   }
 
   private void changeRoomAndTell(
@@ -267,7 +294,9 @@ class RoomSocketHandler extends TextWebSocketHandler {
         .filter(deadline -> !before.roundDeadline().equals(Optional.of(deadline)))
         .ifPresent(deadline ->
             timer.schedule(
-                deadline, () -> inTurnOf(after.code(), () -> endRoundIfTimeUp(after.code()))));
+                deadline,
+                () ->
+                    inTurnOfRoomIfStillThere(after.code(), () -> endRoundIfTimeUp(after.code()))));
   }
 
   private void endRoundIfTimeUp(String roomCode) {
@@ -285,6 +314,17 @@ class RoomSocketHandler extends TextWebSocketHandler {
     synchronized (turns.computeIfAbsent(roomCode, code -> new Object())) {
       event.run();
     }
+  }
+
+  // A room can be closed or deleted before something scheduled for it is due.
+  private void inTurnOfRoomIfStillThere(String roomCode, Runnable event) {
+    inTurnOf(
+        roomCode,
+        () -> {
+          if (rooms.contains(roomCode)) {
+            event.run();
+          }
+        });
   }
 
   private void takeSeat(WebSocketSession session, Room room, Nickname nickname) {
@@ -375,7 +415,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
     if (room.adminHandoverAt() != null) {
       timer.schedule(
           room.adminHandoverAt(),
-          () -> inTurnOf(room.code(), () -> handOverAdminIfDue(room.code())));
+          () -> inTurnOfRoomIfStillThere(room.code(), () -> handOverAdminIfDue(room.code())));
     }
   }
 
@@ -383,16 +423,21 @@ class RoomSocketHandler extends TextWebSocketHandler {
     room.abandonedAt()
         .ifPresent(moment ->
             timer.schedule(
-                moment, () -> inTurnOf(room.code(), () -> deleteIfAbandoned(room.code()))));
+                moment,
+                () -> inTurnOfRoomIfStillThere(room.code(), () -> deleteIfAbandoned(room.code()))));
   }
 
   // An event still waiting for the turn of the deleted room finds the room gone once it gets it.
   private void deleteIfAbandoned(String roomCode) {
     if (rooms.find(roomCode).isAbandonedAt(clock.instant())) {
-      rooms.delete(roomCode);
-      participants.forgetRoom(roomCode);
-      turns.remove(roomCode);
+      delete(roomCode, new RoomDeleted());
     }
+  }
+
+  private void delete(String roomCode, ServerMessage farewell) {
+    rooms.delete(roomCode);
+    participants.forgetRoom(roomCode, farewell);
+    turns.remove(roomCode);
   }
 
   private void handOverAdminIfDue(String roomCode) {

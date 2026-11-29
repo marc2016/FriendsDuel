@@ -10,6 +10,7 @@ import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.TimeUnit;
 import org.springframework.web.socket.TextMessage;
+import org.springframework.web.socket.WebSocketHttpHeaders;
 import org.springframework.web.socket.WebSocketSession;
 import org.springframework.web.socket.client.standard.StandardWebSocketClient;
 import org.springframework.web.socket.handler.TextWebSocketHandler;
@@ -31,6 +32,16 @@ final class BrowserConnection implements AutoCloseable {
   }
 
   static BrowserConnection open(int port) throws Exception {
+    return open(port, new WebSocketHttpHeaders());
+  }
+
+  static BrowserConnection openForwardedFrom(String deviceAddress, int port) throws Exception {
+    var headers = new WebSocketHttpHeaders();
+    headers.add("X-Forwarded-For", deviceAddress);
+    return open(port, headers);
+  }
+
+  private static BrowserConnection open(int port, WebSocketHttpHeaders headers) throws Exception {
     var received = new LinkedBlockingQueue<String>();
     var session =
         new StandardWebSocketClient()
@@ -41,7 +52,7 @@ final class BrowserConnection implements AutoCloseable {
                     received.add(message.getPayload());
                   }
                 },
-                null,
+                headers,
                 URI.create("ws://localhost:" + port + "/ws"))
             .get(5, TimeUnit.SECONDS);
     return new BrowserConnection(session, received);
@@ -89,6 +100,23 @@ final class BrowserConnection implements AutoCloseable {
         """
             .formatted(code));
     return nextMessage();
+  }
+
+  JsonNode signInAsSiteAdmin(String secret) throws Exception {
+    send(
+        """
+        {"type":"signInAsSiteAdmin","secret":"%s"}
+        """
+            .formatted(secret));
+    return nextMessage();
+  }
+
+  void closeRoom(String code) throws Exception {
+    send(
+        """
+        {"type":"closeRoom","code":"%s"}
+        """
+            .formatted(code));
   }
 
   JsonNode returnToSeat(String sessionKey) throws Exception {

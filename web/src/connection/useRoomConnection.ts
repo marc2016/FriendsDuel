@@ -1,5 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { entrancesBetween, NO_ENTRANCES, type Entrances } from '@/connection/entrances'
+import {
+  closeWithoutAbortingHandshake,
+  NO_CONNECTION,
+  RECONNECT_DELAY_MILLIS,
+  sendOver,
+  serverUrl,
+} from '@/connection/socket'
 import { forgetSessionKey, rememberedSessionKey, rememberSessionKey } from '@/connection/sessionKey'
 import type { NumberedShowMoment } from '@/connection/showMoments'
 import {
@@ -9,32 +16,6 @@ import {
   watchedRoomCode,
 } from '@/lib/invitation'
 import type { ClientMessageUnion, RoomView, ServerMessageUnion } from '@/generated/messages'
-
-const RECONNECT_DELAY_MILLIS = 1000
-
-function serverUrl() {
-  const scheme = window.location.protocol === 'https:' ? 'wss' : 'ws'
-  return `${scheme}://${window.location.host}/ws`
-}
-
-// Closing a socket mid-handshake makes the browser and the dev proxy log errors;
-// React StrictMode triggers exactly that by mounting every effect twice.
-function closeWithoutAbortingHandshake(connection: WebSocket) {
-  if (connection.readyState === WebSocket.CONNECTING) {
-    connection.addEventListener('open', () => connection.close())
-  } else {
-    connection.close()
-  }
-}
-
-function sendOnceConnected(connection: WebSocket, data: string, onFailure: () => void) {
-  const send = () => {
-    connection.removeEventListener('close', onFailure)
-    connection.send(data)
-  }
-  connection.addEventListener('open', send, { once: true })
-  connection.addEventListener('close', onFailure, { once: true })
-}
 
 export function useRoomConnection() {
   const socket = useRef<WebSocket | null>(null)
@@ -119,6 +100,10 @@ export function useRoomConnection() {
         } else if (message.type === 'removedFromRoom') {
           forgetRoom()
           setNotice('Der Raum-Admin hat dich aus dem Raum entfernt.')
+        } else if (message.type === 'roomClosed') {
+          stopSpectating()
+          forgetRoom()
+          setNotice('Dieser Raum wurde geschlossen.')
         } else if (message.type === 'roomDeleted') {
           stopSpectating()
           forgetShownRoom()
@@ -141,18 +126,7 @@ export function useRoomConnection() {
   }, [])
 
   const send = useCallback((message: ClientMessageUnion) => {
-    const connection = socket.current
-    const data = JSON.stringify(message)
-    const reportNoConnection = () =>
-      setProblem('Keine Verbindung zum Server. Bitte versuche es gleich noch einmal.')
-
-    if (connection?.readyState === WebSocket.OPEN) {
-      connection.send(data)
-    } else if (connection?.readyState === WebSocket.CONNECTING) {
-      sendOnceConnected(connection, data, reportNoConnection)
-    } else {
-      reportNoConnection()
-    }
+    sendOver(socket.current, message, () => setProblem(NO_CONNECTION))
   }, [])
 
   // A connection that is not open yet asks to watch by itself once it opens, from the address.

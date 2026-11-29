@@ -18,7 +18,6 @@ import de.friendsduel.room.Nickname;
 import de.friendsduel.room.Player;
 import de.friendsduel.room.PlaylistEntry;
 import de.friendsduel.room.Room;
-import de.friendsduel.room.RoomPhase;
 import de.friendsduel.room.Team;
 import de.friendsduel.round.Round;
 import de.friendsduel.round.RoundAction;
@@ -78,15 +77,18 @@ final class RoomProjection {
             .toList(),
         roundView(room, viewer),
         room.winner().orElse(null),
-        room.phase() == RoomPhase.ROUND_BREAK ? upcomingRoundView(room) : null,
+        room.upcomingEntry().map(entry -> upcomingRoundView(room, entry)).orElse(null),
         match.ready().stream().map(Nickname::value).toList());
   }
 
-  private static UpcomingRoundView upcomingRoundView(Room room) {
-    int index = room.match().roundIndex() + 1;
-    PlaylistEntry entry = room.playlist().get(index);
+  private static UpcomingRoundView upcomingRoundView(Room room, PlaylistEntry entry) {
+    int numberOfTheCurrentRound = room.match().roundIndex() + 1;
     return new UpcomingRoundView(
-        index + 1, room.playlist().size(), entry.roundType(), entry.settings(), entry.multiplier());
+        numberOfTheCurrentRound + 1,
+        room.playlist().size(),
+        entry.roundType(),
+        entry.settings(),
+        entry.multiplier());
   }
 
   private static RoundView roundView(Room room, Nickname viewer) {

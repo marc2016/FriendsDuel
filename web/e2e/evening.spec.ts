@@ -39,7 +39,7 @@ test('two evenings in a row in the same room, the first with two rounds', async 
 
   for (const page of [anna, ben]) {
     await expect(upcomingOn(page)).toContainText('Runde 2 von 2')
-    await expect(upcomingOn(page)).toContainText('Zählt dreifach')
+    await expect(upcomingOn(page)).toContainText('Zählt ×3')
     await expect(scoreboardOf(page)).toHaveText(/Rot\s*0.*Blau\s*30/)
   }
   await anna.getByRole('button', { name: 'Bereit' }).click()
@@ -48,7 +48,7 @@ test('two evenings in a row in the same room, the first with two rounds', async 
 
   for (const page of [anna, ben]) {
     await expect(page.getByText('Runde 2 von 2')).toBeVisible()
-    await expect(page.getByText('×3')).toBeVisible()
+    await expect(page.getByText('Zählt ×3')).toBeVisible()
   }
   await anna.getByRole('button', { name: 'Buzzer' }).click()
 

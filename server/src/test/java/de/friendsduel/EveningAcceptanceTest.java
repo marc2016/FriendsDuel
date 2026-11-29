@@ -1,7 +1,9 @@
 package de.friendsduel;
 
+import static de.friendsduel.BrowserConnection.skipViews;
 import static de.friendsduel.RoomViews.nicknamesIn;
 import static de.friendsduel.RoomViews.playerIn;
+import static de.friendsduel.RoomViews.pointsOf;
 import static de.friendsduel.RoomViews.selfIn;
 import static de.friendsduel.RoomViews.teamOf;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -27,16 +29,16 @@ class EveningAcceptanceTest {
       String code = anna.openRoom("Anna");
       ben.joinRoom(code, "Ben", "BLUE");
       anna.nextMessage();
-      addTestRound(anna, 10);
-      addTestRound(anna, 40);
-      setMultiplier(anna, 1, 3);
-      skip(3, anna, ben);
-      startEvening(anna);
-      skip(1, anna, ben);
+      anna.addTestRound(10);
+      anna.addTestRound(40);
+      anna.setMultiplier(1, 3);
+      skipViews(3, anna, ben);
+      anna.startEvening();
+      skipViews(1, anna, ben);
 
-      buzz(ben);
+      ben.buzz();
 
-      for (JsonNode view : new JsonNode[] {nextView(anna), nextView(ben)}) {
+      for (JsonNode view : new JsonNode[] {anna.nextView(), ben.nextView()}) {
         assertThat(view.get("phase").asString()).isEqualTo("ROUND_BREAK");
         JsonNode upcoming = view.get("match").get("upcoming");
         assertThat(upcoming.get("number").asInt()).isEqualTo(2);
@@ -54,16 +56,16 @@ class EveningAcceptanceTest {
     try (var anna = BrowserConnection.open(port);
         var ben = BrowserConnection.open(port)) {
       roundBreakOfAnnaInRedAndBenInBlueBeforeTheSecondOf(2, anna, ben);
-      declareReady(anna);
-      for (JsonNode view : new JsonNode[] {nextView(anna), nextView(ben)}) {
+      anna.declareReady();
+      for (JsonNode view : new JsonNode[] {anna.nextView(), ben.nextView()}) {
         assertThat(view.get("phase").asString()).isEqualTo("ROUND_BREAK");
         assertThat(view.get("match").get("ready").valueStream().map(JsonNode::asString))
             .containsExactly("Anna");
       }
 
-      declareReady(ben);
+      ben.declareReady();
 
-      for (JsonNode view : new JsonNode[] {nextView(anna), nextView(ben)}) {
+      for (JsonNode view : new JsonNode[] {anna.nextView(), ben.nextView()}) {
         assertThat(view.get("phase").asString()).isEqualTo("ROUND");
         assertThat(view.get("match").get("round").get("number").asInt()).isEqualTo(2);
       }
@@ -77,9 +79,9 @@ class EveningAcceptanceTest {
         var ben = BrowserConnection.open(port)) {
       roundBreakOfAnnaInRedAndBenInBlueBeforeTheSecondOf(2, anna, ben);
 
-      startNextRound(anna);
+      anna.startNextRound();
 
-      for (JsonNode view : new JsonNode[] {nextView(anna), nextView(ben)}) {
+      for (JsonNode view : new JsonNode[] {anna.nextView(), ben.nextView()}) {
         assertThat(view.get("phase").asString()).isEqualTo("ROUND");
         assertThat(view.get("match").get("round").get("number").asInt()).isEqualTo(2);
       }
@@ -91,14 +93,14 @@ class EveningAcceptanceTest {
     try (var anna = BrowserConnection.open(port);
         var ben = BrowserConnection.open(port)) {
       roundBreakOfAnnaInRedAndBenInBlueBeforeTheSecondOf(5, anna, ben);
-      startNextRound(anna);
-      skip(1, anna, ben);
-      buzz(anna);
-      skip(1, anna, ben);
+      anna.startNextRound();
+      skipViews(1, anna, ben);
+      anna.buzz();
+      skipViews(1, anna, ben);
 
-      startNextRound(anna);
+      anna.startNextRound();
 
-      for (JsonNode view : new JsonNode[] {nextView(anna), nextView(ben)}) {
+      for (JsonNode view : new JsonNode[] {anna.nextView(), ben.nextView()}) {
         assertThat(view.get("match").get("round").get("number").asInt()).isEqualTo(3);
         assertThat(view.get("match").get("round").get("count").asInt()).isEqualTo(5);
         assertThat(pointsOf(view, "RED")).isEqualTo(10);
@@ -115,16 +117,16 @@ class EveningAcceptanceTest {
       String code = anna.openRoom("Anna");
       ben.joinRoom(code, "Ben", "BLUE");
       anna.nextMessage();
-      addTestRound(anna, 10);
-      skip(1, anna, ben);
-      startEvening(anna);
-      skip(1, anna, ben);
+      anna.addTestRound(10);
+      skipViews(1, anna, ben);
+      anna.startEvening();
+      skipViews(1, anna, ben);
 
       JsonNode viewOfCleo = cleo.joinRoom(code, "Cleo", "BLUE");
 
       assertThat(viewOfCleo.get("phase").asString()).isEqualTo("ROUND");
       assertThat(viewOfCleo.get("match").get("round").get("allowedActions")).isEmpty();
-      buzz(cleo);
+      cleo.buzz();
       JsonNode reply = cleo.nextMessage();
       assertThat(reply.get("type").asString()).isEqualTo("rejected");
       assertThat(reply.get("message").asString()).isEqualTo("Das ist gerade nicht erlaubt.");
@@ -142,7 +144,7 @@ class EveningAcceptanceTest {
           {"type":"changeTeam","team":"RED"}
           """);
 
-      assertThat(nextRejection(ben).get("message").asString())
+      assertThat(ben.nextRejection().get("message").asString())
           .isEqualTo("Während des Abends kannst du das Team nicht selbst wechseln.");
     }
   }
@@ -158,10 +160,10 @@ class EveningAcceptanceTest {
           {"type":"leaveRoom"}
           """);
 
-      assertThat(nextRejection(ben).get("message").asString())
+      assertThat(ben.nextRejection().get("message").asString())
           .isEqualTo("Während des Abends lässt sich der Raum nicht verlassen.");
-      declareReady(ben);
-      assertThat(nicknamesIn(teamOf(nextView(anna), "BLUE"))).containsExactly("Ben");
+      ben.declareReady();
+      assertThat(nicknamesIn(teamOf(anna.nextView(), "BLUE"))).containsExactly("Ben");
     }
   }
 
@@ -175,7 +177,7 @@ class EveningAcceptanceTest {
 
       ben.loseConnection();
 
-      JsonNode viewOfAnna = nextView(anna);
+      JsonNode viewOfAnna = anna.nextView();
       assertThat(nicknamesIn(teamOf(viewOfAnna, "BLUE"))).containsExactly("Ben");
       assertThat(playerIn(viewOfAnna, "Ben").get("connected").asBoolean()).isFalse();
       JsonNode viewOfBenAgain = benAgain.returnToSeat(ben.sessionKey());
@@ -193,27 +195,24 @@ class EveningAcceptanceTest {
       String code = anna.openRoom("Anna");
       ben.joinRoom(code, "Ben", "BLUE");
       anna.nextMessage();
-      addTestRound(anna, 30);
-      skip(1, anna, ben);
-      startEvening(anna);
-      skip(1, anna, ben);
-      buzz(ben);
-      skip(1, anna, ben);
+      anna.addTestRound(30);
+      skipViews(1, anna, ben);
+      anna.startEvening();
+      skipViews(1, anna, ben);
+      ben.buzz();
+      skipViews(1, anna, ben);
 
-      anna.send(
-          """
-          {"type":"returnToLobby"}
-          """);
+      anna.returnToLobby();
 
-      for (JsonNode view : new JsonNode[] {nextView(anna), nextView(ben)}) {
+      for (JsonNode view : new JsonNode[] {anna.nextView(), ben.nextView()}) {
         assertThat(view.get("phase").asString()).isEqualTo("LOBBY");
         assertThat(view.get("code").asString()).isEqualTo(code);
         assertThat(nicknamesIn(teamOf(view, "RED"))).containsExactly("Anna");
         assertThat(nicknamesIn(teamOf(view, "BLUE"))).containsExactly("Ben");
         assertThat(view.get("playlist").get(0).get("settings").get("points").asInt()).isEqualTo(30);
       }
-      startEvening(anna);
-      for (JsonNode view : new JsonNode[] {nextView(anna), nextView(ben)}) {
+      anna.startEvening();
+      for (JsonNode view : new JsonNode[] {anna.nextView(), ben.nextView()}) {
         assertThat(pointsOf(view, "RED")).isZero();
         assertThat(pointsOf(view, "BLUE")).isZero();
       }
@@ -229,22 +228,22 @@ class EveningAcceptanceTest {
       String code = anna.openRoom("Anna");
       ben.joinRoom(code, "Ben", "BLUE");
       cleo.joinRoom(code, "Cleo", "BLUE");
-      skip(2, anna);
-      skip(1, ben);
-      addTestRound(anna, 10);
-      addTestRound(anna, 10);
-      skip(2, anna, ben, cleo);
-      startEvening(anna);
-      skip(1, anna, ben, cleo);
-      buzz(ben);
-      skip(1, anna, ben, cleo);
-      declareReady(anna);
-      declareReady(ben);
-      skip(2, anna, ben);
+      skipViews(2, anna);
+      skipViews(1, ben);
+      anna.addTestRound(10);
+      anna.addTestRound(10);
+      skipViews(2, anna, ben, cleo);
+      anna.startEvening();
+      skipViews(1, anna, ben, cleo);
+      ben.buzz();
+      skipViews(1, anna, ben, cleo);
+      anna.declareReady();
+      ben.declareReady();
+      skipViews(2, anna, ben);
 
       cleo.loseConnection();
 
-      for (JsonNode view : new JsonNode[] {nextView(anna), nextView(ben)}) {
+      for (JsonNode view : new JsonNode[] {anna.nextView(), ben.nextView()}) {
         assertThat(view.get("phase").asString()).isEqualTo("ROUND");
         assertThat(view.get("match").get("round").get("number").asInt()).isEqualTo(2);
       }
@@ -257,90 +256,12 @@ class EveningAcceptanceTest {
     ben.joinRoom(code, "Ben", "BLUE");
     anna.nextMessage();
     for (int round = 0; round < rounds; round++) {
-      addTestRound(anna, 10);
+      anna.addTestRound(10);
     }
-    skip(rounds, anna, ben);
-    startEvening(anna);
-    skip(1, anna, ben);
-    buzz(ben);
-    skip(1, anna, ben);
-  }
-
-  private static void startNextRound(BrowserConnection admin) throws Exception {
-    admin.send(
-        """
-        {"type":"startNextRound"}
-        """);
-  }
-
-  private static int pointsOf(JsonNode view, String team) {
-    for (JsonNode score : view.get("match").get("scores")) {
-      if (score.get("team").asString().equals(team)) {
-        return score.get("points").asInt();
-      }
-    }
-    throw new AssertionError("no score of team " + team + " in " + view);
-  }
-
-  private static void declareReady(BrowserConnection player) throws Exception {
-    player.send(
-        """
-        {"type":"declareReady"}
-        """);
-  }
-
-  private static JsonNode nextView(BrowserConnection device) throws Exception {
-    JsonNode message = device.nextMessage();
-    while (!message.get("type").asString().equals("roomView")) {
-      message = device.nextMessage();
-    }
-    return message;
-  }
-
-  private static JsonNode nextRejection(BrowserConnection device) throws Exception {
-    JsonNode message = device.nextMessage();
-    while (!message.get("type").asString().equals("rejected")) {
-      message = device.nextMessage();
-    }
-    return message;
-  }
-
-  private static void skip(int views, BrowserConnection... devices) throws Exception {
-    for (var device : devices) {
-      for (int view = 0; view < views; view++) {
-        nextView(device);
-      }
-    }
-  }
-
-  private static void addTestRound(BrowserConnection admin, int points) throws Exception {
-    admin.send(
-        """
-        {"type":"addPlaylistEntry","roundType":"testRound","settings":{"points":%d}}
-        """
-            .formatted(points));
-  }
-
-  private static void setMultiplier(BrowserConnection admin, int position, int multiplier)
-      throws Exception {
-    admin.send(
-        """
-        {"type":"setMultiplier","position":%d,"multiplier":%d}
-        """
-            .formatted(position, multiplier));
-  }
-
-  private static void startEvening(BrowserConnection admin) throws Exception {
-    admin.send(
-        """
-        {"type":"startMatch"}
-        """);
-  }
-
-  private static void buzz(BrowserConnection player) throws Exception {
-    player.send(
-        """
-        {"type":"buzz"}
-        """);
+    skipViews(rounds, anna, ben);
+    anna.startEvening();
+    skipViews(1, anna, ben);
+    ben.buzz();
+    skipViews(1, anna, ben);
   }
 }

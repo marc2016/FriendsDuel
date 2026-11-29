@@ -1,5 +1,6 @@
 package de.friendsduel;
 
+import static de.friendsduel.RoomViews.pointsOf;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import java.time.Duration;
@@ -42,11 +43,11 @@ class MatchAcceptanceTest {
       String code = anna.openRoom("Anna");
       ben.joinRoom(code, "Ben", "BLUE");
       anna.nextMessage();
-      addTestRound(anna, 10);
+      anna.addTestRound(10);
       anna.nextMessage();
       ben.nextMessage();
 
-      startEvening(anna);
+      anna.startEvening();
 
       for (JsonNode view : new JsonNode[] {anna.nextMessage(), ben.nextMessage()}) {
         assertThat(view.get("phase").asString()).isEqualTo("ROUND");
@@ -69,7 +70,7 @@ class MatchAcceptanceTest {
       ben.joinRoom(code, "Ben", "BLUE");
       anna.nextMessage();
 
-      startEvening(anna);
+      anna.startEvening();
 
       JsonNode reply = anna.nextMessage();
       assertThat(reply.get("type").asString()).isEqualTo("rejected");
@@ -87,10 +88,10 @@ class MatchAcceptanceTest {
       String code = anna.openRoom("Anna");
       ben.joinRoom(code, "Ben", "BLUE");
       anna.nextMessage();
-      addTestRound(anna, 10);
+      anna.addTestRound(10);
       ben.nextMessage();
 
-      startEvening(ben);
+      ben.startEvening();
 
       JsonNode reply = ben.nextMessage();
       assertThat(reply.get("type").asString()).isEqualTo("rejected");
@@ -110,10 +111,10 @@ class MatchAcceptanceTest {
       anna.nextMessage();
       ben.loseConnection();
       anna.nextMessage();
-      addTestRound(anna, 10);
+      anna.addTestRound(10);
       anna.nextMessage();
 
-      startEvening(anna);
+      anna.startEvening();
 
       JsonNode reply = anna.nextMessage();
       assertThat(reply.get("type").asString()).isEqualTo("rejected");
@@ -130,12 +131,12 @@ class MatchAcceptanceTest {
       String code = anna.openRoom("Anna");
       ben.joinRoom(code, "Ben", "BLUE");
       anna.nextMessage();
-      addTestRound(anna, 10);
+      anna.addTestRound(10);
       anna.nextMessage();
-      startEvening(anna);
+      anna.startEvening();
       anna.nextMessage();
 
-      addTestRound(anna, 30);
+      anna.addTestRound(30);
 
       JsonNode reply = anna.nextMessage();
       assertThat(reply.get("type").asString()).isEqualTo("rejected");
@@ -151,8 +152,8 @@ class MatchAcceptanceTest {
         var ben = BrowserConnection.open(port)) {
       startEveningOfAnnaInRedAndBenInBlueWithATestRoundOf(30, anna, ben);
 
-      buzz(anna);
-      buzz(ben);
+      anna.buzz();
+      ben.buzz();
 
       JsonNode viewOfAnna = anna.nextMessage();
       JsonNode viewOfBen = ben.nextMessage();
@@ -194,12 +195,12 @@ class MatchAcceptanceTest {
       String code = anna.openRoom("Anna");
       ben.joinRoom(code, "Ben", "BLUE");
       anna.nextMessage();
-      addTestRound(anna, 10);
+      anna.addTestRound(10);
       anna.nextMessage();
       ben.nextMessage();
       Instant start = time.instant();
 
-      startEvening(anna);
+      anna.startEvening();
 
       for (JsonNode view : new JsonNode[] {anna.nextMessage(), ben.nextMessage()}) {
         assertThat(view.get("serverTime").asLong()).isEqualTo(start.toEpochMilli());
@@ -219,17 +220,14 @@ class MatchAcceptanceTest {
       String code = anna.openRoom("Anna");
       ben.joinRoom(code, "Ben", "BLUE");
       anna.nextMessage();
-      addTestRound(anna, 10);
-      anna.send(
-          """
-          {"type":"setMultiplier","position":0,"multiplier":2}
-          """);
+      anna.addTestRound(10);
+      anna.setMultiplier(0, 2);
       anna.nextMessage();
       anna.nextMessage();
       ben.nextMessage();
       ben.nextMessage();
 
-      startEvening(anna);
+      anna.startEvening();
 
       for (JsonNode view : new JsonNode[] {anna.nextMessage(), ben.nextMessage()}) {
         JsonNode round = view.get("match").get("round");
@@ -250,7 +248,7 @@ class MatchAcceptanceTest {
         var ben = BrowserConnection.open(port)) {
       startEveningOfAnnaInRedAndBenInBlueWithATestRoundOf(30, anna, ben);
 
-      buzz(anna);
+      anna.buzz();
 
       for (JsonNode view : new JsonNode[] {anna.nextMessage(), ben.nextMessage()}) {
         assertThat(view.get("phase").asString()).isEqualTo("RESULT");
@@ -284,7 +282,7 @@ class MatchAcceptanceTest {
         var ben = BrowserConnection.open(port)) {
       startEveningOfAnnaInRedAndBenInBlueWithATestRoundOf(30, anna, ben);
 
-      buzz(anna);
+      anna.buzz();
 
       for (var device : new BrowserConnection[] {anna, ben}) {
         assertThat(device.nextMessage().get("type").asString()).isEqualTo("roomView");
@@ -303,7 +301,7 @@ class MatchAcceptanceTest {
         var ben = BrowserConnection.open(port)) {
       startEveningOfAnnaInRedAndBenInBlueWithATestRoundOf(30, anna, ben);
 
-      buzz(anna);
+      anna.buzz();
 
       for (var device : new BrowserConnection[] {anna, ben}) {
         device.nextMessage();
@@ -321,42 +319,11 @@ class MatchAcceptanceTest {
     String code = anna.openRoom("Anna");
     ben.joinRoom(code, "Ben", "BLUE");
     anna.nextMessage();
-    addTestRound(anna, points);
+    anna.addTestRound(points);
     anna.nextMessage();
     ben.nextMessage();
-    startEvening(anna);
+    anna.startEvening();
     anna.nextMessage();
     ben.nextMessage();
-  }
-
-  private static void buzz(BrowserConnection player) throws Exception {
-    player.send(
-        """
-        {"type":"buzz"}
-        """);
-  }
-
-  private static void addTestRound(BrowserConnection admin, int points) throws Exception {
-    admin.send(
-        """
-        {"type":"addPlaylistEntry","roundType":"testRound","settings":{"points":%d}}
-        """
-            .formatted(points));
-  }
-
-  private static void startEvening(BrowserConnection player) throws Exception {
-    player.send(
-        """
-        {"type":"startMatch"}
-        """);
-  }
-
-  private static int pointsOf(JsonNode view, String team) {
-    for (JsonNode score : view.get("match").get("scores")) {
-      if (score.get("team").asString().equals(team)) {
-        return score.get("points").asInt();
-      }
-    }
-    throw new AssertionError("no score of team " + team + " in " + view);
   }
 }

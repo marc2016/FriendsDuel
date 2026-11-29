@@ -1,15 +1,9 @@
+import { HowOftenItCounts } from '@/components/HowOftenItCounts'
 import { Scoreboard } from '@/components/Scoreboard'
 import { Button } from '@/components/ui/button'
 import type { RoomView } from '@/generated/messages'
-import { nameOfRoundType, ROUND_TYPE_BLOCKS } from '@/rounds/roundTypes'
 import { viewerIn } from '@/lib/viewer'
-
-const HOW_OFTEN_IT_COUNTS: Partial<Record<number, string>> = {
-  2: 'Zählt doppelt',
-  3: 'Zählt dreifach',
-  4: 'Zählt vierfach',
-  5: 'Zählt fünffach',
-}
+import { nameOfRoundType, ROUND_TYPE_BLOCKS } from '@/rounds/roundTypes'
 
 type RoundBreakPageProps = {
   room: RoomView
@@ -20,7 +14,6 @@ type RoundBreakPageProps = {
 export function RoundBreakPage({ room, onDeclareReady, onStartNextRound }: RoundBreakPageProps) {
   const match = room.match!
   const upcoming = match.upcoming!
-  const howOftenItCounts = HOW_OFTEN_IT_COUNTS[upcoming.multiplier]
   const self = viewerIn(room)
 
   return (
@@ -39,7 +32,7 @@ export function RoundBreakPage({ room, onDeclareReady, onStartNextRound }: Round
         <p className="text-sm text-muted-foreground">
           {ROUND_TYPE_BLOCKS[upcoming.roundType]?.summary(upcoming.settings)}
         </p>
-        {howOftenItCounts && <p className="font-bold">{howOftenItCounts}</p>}
+        <HowOftenItCounts multiplier={upcoming.multiplier} />
       </section>
       {match.ready.length > 0 && <p className="wrap-anywhere">Bereit: {match.ready.join(', ')}</p>}
       <section aria-label="Eingabe" className="mt-auto flex flex-col gap-2 pb-2">

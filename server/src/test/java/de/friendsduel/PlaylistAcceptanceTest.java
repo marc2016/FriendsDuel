@@ -1,5 +1,6 @@
 package de.friendsduel;
 
+import static de.friendsduel.BrowserConnection.skipViews;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import java.util.List;
@@ -23,11 +24,11 @@ class PlaylistAcceptanceTest {
       String code = anna.openRoom("Anna");
       ben.joinRoom(code, "Ben", "BLUE");
       anna.nextMessage();
-      addTestRound(anna, 10);
+      anna.addTestRound(10);
       ben.nextMessage();
       anna.nextMessage();
 
-      addTestRound(anna, 30);
+      anna.addTestRound(30);
 
       for (JsonNode view : new JsonNode[] {anna.nextMessage(), ben.nextMessage()}) {
         assertThat(pointsOfEntriesIn(view)).containsExactly(10, 30);
@@ -44,8 +45,8 @@ class PlaylistAcceptanceTest {
       String code = anna.openRoom("Anna");
       ben.joinRoom(code, "Ben", "BLUE");
       anna.nextMessage();
-      addTestRound(anna, 10);
-      addTestRound(anna, 30);
+      anna.addTestRound(10);
+      anna.addTestRound(30);
       skipViews(2, anna, ben);
 
       anna.send(
@@ -66,9 +67,9 @@ class PlaylistAcceptanceTest {
       String code = anna.openRoom("Anna");
       ben.joinRoom(code, "Ben", "BLUE");
       anna.nextMessage();
-      addTestRound(anna, 10);
-      addTestRound(anna, 20);
-      addTestRound(anna, 30);
+      anna.addTestRound(10);
+      anna.addTestRound(20);
+      anna.addTestRound(30);
       skipViews(3, anna, ben);
 
       anna.send(
@@ -91,7 +92,7 @@ class PlaylistAcceptanceTest {
       ben.joinRoom(code, "Ben", "BLUE");
       anna.nextMessage();
 
-      addTestRound(ben, 10);
+      ben.addTestRound(10);
 
       JsonNode reply = ben.nextMessage();
       assertThat(reply.get("type").asString()).isEqualTo("rejected");
@@ -107,10 +108,10 @@ class PlaylistAcceptanceTest {
       String code = anna.openRoom("Anna");
       ben.joinRoom(code, "Ben", "BLUE");
       anna.nextMessage();
-      addTestRound(anna, 10);
+      anna.addTestRound(10);
       skipViews(1, anna, ben);
 
-      setMultiplier(anna, 0, 3);
+      anna.setMultiplier(0, 3);
 
       for (JsonNode view : new JsonNode[] {anna.nextMessage(), ben.nextMessage()}) {
         assertThat(view.get("playlist").get(0).get("multiplier").asInt()).isEqualTo(3);
@@ -123,11 +124,11 @@ class PlaylistAcceptanceTest {
     try (var anna = BrowserConnection.open(port);
         var ben = BrowserConnection.open(port)) {
       String code = anna.openRoom("Anna");
-      addTestRound(anna, 10);
-      setMultiplier(anna, 0, 2);
+      anna.addTestRound(10);
+      anna.setMultiplier(0, 2);
       skipViews(2, anna);
 
-      setMultiplier(anna, 0, 0);
+      anna.setMultiplier(0, 0);
 
       JsonNode reply = anna.nextMessage();
       assertThat(reply.get("type").asString()).isEqualTo("rejected");
@@ -147,31 +148,6 @@ class PlaylistAcceptanceTest {
       assertThat(testRound.path("name").asString("")).isEqualTo("Testrunde");
       assertThat(testRound.path("defaultSettings").path("points").asInt(0)).isEqualTo(10);
     }
-  }
-
-  private static void setMultiplier(BrowserConnection admin, int position, int multiplier)
-      throws Exception {
-    admin.send(
-        """
-        {"type":"setMultiplier","position":%d,"multiplier":%d}
-        """
-            .formatted(position, multiplier));
-  }
-
-  private static void skipViews(int count, BrowserConnection... connections) throws Exception {
-    for (var connection : connections) {
-      for (int view = 0; view < count; view++) {
-        connection.nextMessage();
-      }
-    }
-  }
-
-  private static void addTestRound(BrowserConnection admin, int points) throws Exception {
-    admin.send(
-        """
-        {"type":"addPlaylistEntry","roundType":"testRound","settings":{"points":%d}}
-        """
-            .formatted(points));
   }
 
   private static List<Integer> pointsOfEntriesIn(JsonNode view) {

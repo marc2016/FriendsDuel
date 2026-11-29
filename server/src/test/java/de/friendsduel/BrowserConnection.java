@@ -91,6 +91,85 @@ final class BrowserConnection implements AutoCloseable {
     return nextMessage();
   }
 
+  void addTestRound(int points) throws Exception {
+    addPlaylistEntry("testRound", "{\"points\":%d}".formatted(points));
+  }
+
+  void addPlaylistEntry(String roundType, String settings) throws Exception {
+    send(
+        """
+        {"type":"addPlaylistEntry","roundType":"%s","settings":%s}
+        """
+            .formatted(roundType, settings));
+  }
+
+  void setMultiplier(int position, int multiplier) throws Exception {
+    send(
+        """
+        {"type":"setMultiplier","position":%d,"multiplier":%d}
+        """
+            .formatted(position, multiplier));
+  }
+
+  void startEvening() throws Exception {
+    send(
+        """
+        {"type":"startMatch"}
+        """);
+  }
+
+  void buzz() throws Exception {
+    send(
+        """
+        {"type":"buzz"}
+        """);
+  }
+
+  void declareReady() throws Exception {
+    send(
+        """
+        {"type":"declareReady"}
+        """);
+  }
+
+  void startNextRound() throws Exception {
+    send(
+        """
+        {"type":"startNextRound"}
+        """);
+  }
+
+  void returnToLobby() throws Exception {
+    send(
+        """
+        {"type":"returnToLobby"}
+        """);
+  }
+
+  JsonNode nextView() throws Exception {
+    return nextMessageOfType("roomView");
+  }
+
+  JsonNode nextRejection() throws Exception {
+    return nextMessageOfType("rejected");
+  }
+
+  static void skipViews(int views, BrowserConnection... devices) throws Exception {
+    for (var device : devices) {
+      for (int view = 0; view < views; view++) {
+        device.nextView();
+      }
+    }
+  }
+
+  private JsonNode nextMessageOfType(String type) throws Exception {
+    JsonNode message = nextMessage();
+    while (!message.get("type").asString().equals(type)) {
+      message = nextMessage();
+    }
+    return message;
+  }
+
   JsonNode nextMessage() throws Exception {
     String payload = received.poll(5, TimeUnit.SECONDS);
     assertThat(payload).as("message from server").isNotNull();

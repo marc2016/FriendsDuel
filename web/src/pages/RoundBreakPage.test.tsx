@@ -74,7 +74,7 @@ describe('RoundBreakPage', () => {
       room: withMatch({ upcoming: { ...roomInRoundBreak.match!.upcoming!, multiplier: 3 } }),
     })
 
-    expect(screen.getByRole('region', { name: 'Als Nächstes' })).toHaveTextContent('Zählt dreifach')
+    expect(screen.getByRole('region', { name: 'Als Nächstes' })).toHaveTextContent('Zählt ×3')
   })
 
   it('lets the viewer declare to be ready for the next round', async () => {

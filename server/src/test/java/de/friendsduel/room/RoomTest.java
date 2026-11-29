@@ -430,7 +430,8 @@ class RoomTest {
             .room()
             .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start);
 
-    assertThat(secondRound.match().order().get(Team.BLUE)).containsExactly(BEN, DORA, CLEO);
+    assertThat(secondRound.match().turnOrder().order().get(Team.BLUE))
+        .containsExactly(BEN, DORA, CLEO);
     assertThat(lineUpOf(secondRound, Team.BLUE)).containsExactly(DORA, CLEO, BEN);
   }
 
@@ -506,8 +507,9 @@ class RoomTest {
     Room withBenAway = inBreak.withPlayerAway(BEN, Instant.EPOCH);
 
     assertThat(withBenAway.teamOf(BEN)).contains(Team.BLUE);
-    assertThat(withBenAway.match().order()).isEqualTo(inBreak.match().order());
-    assertThat(withBenAway.match().order().get(Team.BLUE)).containsExactly(BEN, CLEO);
+    assertThat(withBenAway.match().turnOrder().order())
+        .isEqualTo(inBreak.match().turnOrder().order());
+    assertThat(withBenAway.match().turnOrder().order().get(Team.BLUE)).containsExactly(BEN, CLEO);
   }
 
   @Test
@@ -527,7 +529,7 @@ class RoomTest {
 
     Room withoutBen = inBreak.withPlayerRemovedBy(ANNA, BEN);
 
-    assertThat(withoutBen.match().order().get(Team.BLUE)).containsExactly(CLEO);
+    assertThat(withoutBen.match().turnOrder().order().get(Team.BLUE)).containsExactly(CLEO);
   }
 
   @Test
@@ -558,7 +560,7 @@ class RoomTest {
     Room started = withCleoAway.startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start);
 
     assertThat(lineUpOf(started, Team.BLUE)).containsExactly(BEN, DORA);
-    assertThat(started.match().order().get(Team.BLUE)).containsExactly(BEN, CLEO, DORA);
+    assertThat(started.match().turnOrder().order().get(Team.BLUE)).containsExactly(BEN, CLEO, DORA);
   }
 
   @Test
@@ -611,6 +613,15 @@ class RoomTest {
     Room withoutBen = benReady.withPlayerRemovedBy(ANNA, BEN);
 
     assertThat(withoutBen.match().ready()).isEmpty();
+  }
+
+  @Test
+  void aVisitorWhoJoinsWhileTheResultIsShownIsNotAddedToTheOrderOfTheFinishedEvening() {
+    Room result = resultOfAnnaInRedAndBenAndCleoInBlue();
+
+    Room withDora = result.joinedBy(DORA, Team.BLUE);
+
+    assertThat(withDora.match().turnOrder().order()).isEqualTo(result.match().turnOrder().order());
   }
 
   private static Room roundsOfAnnaInRedAndBenCleoAndDoraInBlue(int rounds) {

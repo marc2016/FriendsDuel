@@ -1,5 +1,10 @@
 package de.friendsduel.room;
 
+import java.util.Arrays;
+import java.util.Map;
+import java.util.function.Function;
+import java.util.stream.Collectors;
+
 public enum Team {
   RED("Rot"),
   BLUE("Blau");
@@ -12,5 +17,10 @@ public enum Team {
 
   public String displayName() {
     return displayName;
+  }
+
+  static <T> Map<Team, T> perTeam(Function<Team, T> valueOfTeam) {
+    return Arrays.stream(values())
+        .collect(Collectors.toUnmodifiableMap(Function.identity(), valueOfTeam));
   }
 }

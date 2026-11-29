@@ -1,4 +1,5 @@
 import { Buzzer } from '@/components/Buzzer'
+import { HowOftenItCounts } from '@/components/HowOftenItCounts'
 import { RemainingTime } from '@/components/RemainingTime'
 import { RoundPhoneView } from '@/components/RoundPhoneView'
 import { Scoreboard } from '@/components/Scoreboard'
@@ -23,7 +24,7 @@ export function MatchPage({ room, serverClockOffset, onBuzz }: MatchPageProps) {
         <span>
           Runde {round.number} von {round.count}
         </span>
-        <span className="font-bold text-foreground">×{round.multiplier}</span>
+        <HowOftenItCounts multiplier={round.multiplier} />
       </p>
       <section aria-label="Runde" className="flex flex-1 flex-col justify-center">
         <RoundPhoneView round={round} />

@@ -15,9 +15,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.Consumer;
-import java.util.function.Function;
 import java.util.function.UnaryOperator;
-import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 public record Room(
@@ -46,7 +44,7 @@ public record Room(
             Stream.concat(
                     players.stream(), Stream.of(new Player(nickname, team, !hasAdmin(), true)))
                 .toList());
-    return joined.withMatchIfAnyChanged(evening -> evening.withLateJoiner(nickname, team));
+    return joined.withRunningEveningChanged(evening -> evening.withLateJoiner(nickname, team));
   }
 
   public Room withOwnTeamChangedBy(Nickname nickname, Team team) {
@@ -94,7 +92,7 @@ public record Room(
     if (removed.equals(requester)) {
       throw new RejectionException("Du kannst dich nicht selbst entfernen.");
     }
-    return without(removed).withMatchIfAnyChanged(evening -> evening.withoutPlayer(removed));
+    return without(removed).withRunningEveningChanged(evening -> evening.withoutPlayer(removed));
   }
 
   public Room leftBy(Nickname nickname) {
@@ -204,7 +202,13 @@ public record Room(
     if (!match.isOver()) {
       return RoomPhase.ROUND;
     }
-    return match.roundIndex() + 1 < playlist.size() ? RoomPhase.ROUND_BREAK : RoomPhase.RESULT;
+    return upcomingIndex() < playlist.size() ? RoomPhase.ROUND_BREAK : RoomPhase.RESULT;
+  }
+
+  public Optional<PlaylistEntry> upcomingEntry() {
+    return phase() == RoomPhase.ROUND_BREAK
+        ? Optional.of(playlist.get(upcomingIndex()))
+        : Optional.empty();
   }
 
   public Optional<Team> winner() {
@@ -219,15 +223,8 @@ public record Room(
   }
 
   private Map<Team, List<Nickname>> teams() {
-    return Arrays.stream(Team.values())
-        .collect(
-            Collectors.toUnmodifiableMap(
-                Function.identity(),
-                team ->
-                    players.stream()
-                        .filter(player -> player.team() == team)
-                        .map(Player::nickname)
-                        .toList()));
+    return Team.perTeam(team ->
+        players.stream().filter(player -> player.team() == team).map(Player::nickname).toList());
   }
 
   private RoomChange withRoundEvent(RoundEvent event) {
@@ -246,6 +243,10 @@ public record Room(
         .toList();
   }
 
+  private int upcomingIndex() {
+    return match.roundIndex() + 1;
+  }
+
   private boolean everyConnectedPlayerIsReady() {
     List<Player> connected = players.stream().filter(Player::connected).toList();
     return !connected.isEmpty()
@@ -253,13 +254,16 @@ public record Room(
   }
 
   private Room withNextRound(Instant now, RoundStarter roundStarter) {
-    int nextIndex = match.roundIndex() + 1;
     return withMatch(
-        match.withNextRound(playlist.get(nextIndex), this::isConnected, now, roundStarter));
+        match.withNextRound(playlist.get(upcomingIndex()), this::isConnected, now, roundStarter));
   }
 
-  private Room withMatchIfAnyChanged(UnaryOperator<Match> change) {
-    return match == null ? this : withMatch(change.apply(match));
+  private Room withRunningEveningChanged(UnaryOperator<Match> change) {
+    return eveningIsRunning() ? withMatch(change.apply(match)) : this;
+  }
+
+  private boolean eveningIsRunning() {
+    return phase() == RoomPhase.ROUND || phase() == RoomPhase.ROUND_BREAK;
   }
 
   private Room withMatch(Match changedMatch) {

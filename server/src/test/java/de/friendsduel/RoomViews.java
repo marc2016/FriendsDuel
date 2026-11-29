@@ -54,4 +54,13 @@ final class RoomViews {
     }
     throw new AssertionError("no team " + teamId + " in " + view);
   }
+
+  static int pointsOf(JsonNode view, String team) {
+    for (JsonNode score : view.get("match").get("scores")) {
+      if (score.get("team").asString().equals(team)) {
+        return score.get("points").asInt();
+      }
+    }
+    throw new AssertionError("no score of team " + team + " in " + view);
+  }
 }

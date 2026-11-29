@@ -56,7 +56,13 @@ describe('MatchPage', () => {
       /Rot\s*10.*Blau\s*0/,
     )
     expect(screen.getByText('Runde 2 von 2')).toBeInTheDocument()
-    expect(screen.getByText('×2')).toBeInTheDocument()
+    expect(screen.getByText('Zählt ×2')).toBeInTheDocument()
+  })
+
+  it('does not announce how often a round counts when it counts once', () => {
+    renderMatch({ room: withRound({ multiplier: 1 }) })
+
+    expect(screen.queryByText(/Zählt/)).toBeNull()
   })
 
   it('says that everyone is at turn when every player may act', () => {

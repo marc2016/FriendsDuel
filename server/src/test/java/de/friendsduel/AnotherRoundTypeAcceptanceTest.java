@@ -94,10 +94,7 @@ class AnotherRoundTypeAcceptanceTest {
       JsonNode selection = anna.openRoomSeeingView("Anna").get("roundTypes");
       assertThat(selection.findValuesAsString("name")).contains("Schätzrunde");
 
-      anna.send(
-          """
-          {"type":"addPlaylistEntry","roundType":"guessingRound","settings":{"guesses":5}}
-          """);
+      anna.addPlaylistEntry("guessingRound", "{\"guesses\":5}");
 
       JsonNode entry = anna.nextMessage().get("playlist").get(0);
       assertThat(entry.get("roundType").asString()).isEqualTo("guessingRound");

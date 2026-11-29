@@ -179,12 +179,12 @@ class RoundTypeContractAcceptanceTest {
         var ben = BrowserConnection.open(port)) {
       startSecretRoundOfAnnaInRedAndBenInBlue(anna, ben);
 
-      buzz(ben);
+      ben.buzz();
 
       JsonNode reply = ben.nextMessage();
       assertThat(reply.get("type").asString()).isEqualTo("rejected");
       assertThat(reply.get("message").asString()).isEqualTo("Das ist gerade nicht erlaubt.");
-      buzz(anna);
+      anna.buzz();
       assertThat(contentOf(anna.nextMessage()).get("solution").asString()).isEqualTo(SOLUTION);
     }
   }
@@ -213,7 +213,7 @@ class RoundTypeContractAcceptanceTest {
         var ben = BrowserConnection.open(port)) {
       startSecretRoundOfAnnaInRedAndBenInBlue(anna, ben);
 
-      buzz(anna);
+      anna.buzz();
 
       for (JsonNode view : new JsonNode[] {anna.nextMessage(), ben.nextMessage()}) {
         assertThat(contentOf(view).get("solution").asString()).isEqualTo(SOLUTION);
@@ -227,7 +227,7 @@ class RoundTypeContractAcceptanceTest {
     try (var anna = BrowserConnection.open(port);
         var ben = BrowserConnection.open(port)) {
       startSecretRoundOfAnnaInRedAndBenInBlue(anna, ben);
-      buzz(anna);
+      anna.buzz();
 
       JsonNode viewOfAnna = anna.nextMessage();
       ben.nextMessage();
@@ -245,7 +245,7 @@ class RoundTypeContractAcceptanceTest {
         var cleo = BrowserConnection.open(port)) {
       String code = startSecretRoundOfAnnaInRedAndBenInBlue(anna, ben);
 
-      buzz(anna);
+      anna.buzz();
 
       assertThat(anna.nextMessage().get("type").asString()).isEqualTo("roomView");
       assertThat(anna.nextMessage().get("effect").get("solution").asString()).isEqualTo(SOLUTION);
@@ -263,26 +263,13 @@ class RoundTypeContractAcceptanceTest {
     String code = anna.openRoom("Anna");
     ben.joinRoom(code, "Ben", "BLUE");
     anna.nextMessage();
-    anna.send(
-        """
-        {"type":"addPlaylistEntry","roundType":"secretRound","settings":{}}
-        """);
+    anna.addPlaylistEntry("secretRound", "{}");
     anna.nextMessage();
     ben.nextMessage();
-    anna.send(
-        """
-        {"type":"startMatch"}
-        """);
+    anna.startEvening();
     anna.nextMessage();
     ben.nextMessage();
     return code;
-  }
-
-  private static void buzz(BrowserConnection player) throws Exception {
-    player.send(
-        """
-        {"type":"buzz"}
-        """);
   }
 
   private static JsonNode contentOf(JsonNode view) {

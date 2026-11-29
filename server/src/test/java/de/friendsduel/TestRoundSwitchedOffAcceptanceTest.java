@@ -26,10 +26,7 @@ class TestRoundSwitchedOffAcceptanceTest {
     try (var anna = BrowserConnection.open(port)) {
       anna.openRoom("Anna");
 
-      anna.send(
-          """
-          {"type":"addPlaylistEntry","roundType":"testRound","settings":{"points":10}}
-          """);
+      anna.addTestRound(10);
 
       JsonNode reply = anna.nextMessage();
       assertThat(reply.get("type").asString()).isEqualTo("rejected");

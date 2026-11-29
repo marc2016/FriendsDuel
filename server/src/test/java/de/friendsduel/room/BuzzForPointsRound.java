@@ -19,7 +19,7 @@ final class BuzzForPointsRound
 
   record Settings(int points) {}
 
-  record State(int points, Map<Team, List<Nickname>> teams, Team winner) {}
+  record State(int points, Map<Team, List<Nickname>> teams, Team winner, boolean timedOut) {}
 
   private static final BuzzForPointsRound TYPE = new BuzzForPointsRound();
 
@@ -54,14 +54,14 @@ final class BuzzForPointsRound
 
   @Override
   public State start(Settings settings, RoundStart start) {
-    return new State(settings.points(), start.teams(), null);
+    return new State(settings.points(), start.teams(), null, false);
   }
 
   @Override
   public RoundStep<State> handle(State state, RoundEvent event) {
     return RoundStep.withoutEffects(
         switch (event) {
-          case TimeUp timeUp -> state;
+          case TimeUp timeUp -> new State(state.points(), state.teams(), null, true);
           case PlayerActed acted ->
               new State(
                   state.points(),
@@ -70,13 +70,14 @@ final class BuzzForPointsRound
                       .filter(team -> team.getValue().contains(acted.player()))
                       .map(Map.Entry::getKey)
                       .findFirst()
-                      .orElseThrow());
+                      .orElseThrow(),
+                  false);
         });
   }
 
   @Override
   public boolean allows(State state, Nickname player, RoundAction action) {
-    return state.winner() == null;
+    return state.winner() == null && !state.timedOut();
   }
 
   @Override
@@ -91,6 +92,9 @@ final class BuzzForPointsRound
 
   @Override
   public Optional<Map<Team, Integer>> pointsOnceOver(State state) {
+    if (state.timedOut()) {
+      return Optional.of(Map.of());
+    }
     return Optional.ofNullable(state.winner()).map(winner -> Map.of(winner, state.points()));
   }
 }

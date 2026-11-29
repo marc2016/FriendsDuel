@@ -189,7 +189,8 @@ class RoomSocketHandler extends TextWebSocketHandler {
       case PauseMatch pauseMatch ->
           changeRoomOf(session, (room, requester) -> room.pausedBy(requester, clock.instant()));
       case ResumeMatch resumeMatch ->
-          changeRoomOf(session, (room, requester) -> room.resumedBy(requester, clock.instant()));
+          changeRoomAndTell(
+              session, (room, requester) -> room.resumedBy(requester, clock.instant(), roundTypes));
       case SkipRound skipRound ->
           changeRoomOf(session, (room, requester) -> room.withRoundSkippedBy(requester));
       case SetScore setScore ->
@@ -305,7 +306,8 @@ class RoomSocketHandler extends TextWebSocketHandler {
                 room.withPlayerMovedBy(
                     seatOfRequester.nickname(),
                     new Nickname(movePlayer.nickname()),
-                    movePlayer.team())));
+                    movePlayer.team(),
+                    clock.instant())));
   }
 
   // The key is looked up again within the turn of its room: the player may have left meanwhile.

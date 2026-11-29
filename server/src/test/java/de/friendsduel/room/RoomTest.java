@@ -84,8 +84,9 @@ class RoomTest {
         Room.openedBy("ABCDE", new Nickname("Anna"), Team.RED)
             .joinedBy(new Nickname("Ben"), Team.BLUE);
 
-    assertThatThrownBy(
-            () -> room.withPlayerMovedBy(new Nickname("Ben"), new Nickname("Anna"), Team.BLUE))
+    assertThatThrownBy(() ->
+            room.withPlayerMovedBy(
+                new Nickname("Ben"), new Nickname("Anna"), Team.BLUE, Instant.EPOCH))
         .isInstanceOf(RejectionException.class)
         .hasMessage("Das darf nur der Raum-Admin.");
   }
@@ -676,7 +677,7 @@ class RoomTest {
   void anEveningThatIsNotPausedCannotBeResumed() {
     Room inBreak = inRoundBreakOfAnnaInRedAndBenAndCleoInBlue();
 
-    assertThatThrownBy(() -> inBreak.resumedBy(ANNA, Instant.EPOCH))
+    assertThatThrownBy(() -> inBreak.resumedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start))
         .isInstanceOf(RejectionException.class)
         .hasMessage("Das Spiel ist nicht angehalten.");
   }
@@ -728,7 +729,8 @@ class RoomTest {
     Room resumedWithoutBlue =
         roundOfAnnaInRedAndBenInBlue()
             .withPlayerAway(BEN, Instant.EPOCH)
-            .resumedBy(ANNA, Instant.EPOCH);
+            .resumedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start)
+            .room();
 
     Room afterwards = resumedWithoutBlue.withPlayerBack(BEN).withPlayerAway(BEN, Instant.EPOCH);
 
@@ -740,7 +742,8 @@ class RoomTest {
     Room resumedWithoutBlue =
         roundOfAnnaInRedAndBenInBlue()
             .withPlayerAway(BEN, Instant.EPOCH)
-            .resumedBy(ANNA, Instant.EPOCH);
+            .resumedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start)
+            .room();
 
     Room afterwards =
         resumedWithoutBlue.joinedBy(CLEO, Team.BLUE).withPlayerAway(CLEO, Instant.EPOCH);
@@ -754,7 +757,8 @@ class RoomTest {
         roundOfAnnaInRedAndBenInBlue()
             .joinedBy(CLEO, Team.RED)
             .withPlayerAway(BEN, Instant.EPOCH)
-            .resumedBy(ANNA, Instant.EPOCH)
+            .resumedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start)
+            .room()
             .withRoundActionBy(ANNA, RoundAction.BUZZ)
             .room()
             .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start);
@@ -775,7 +779,8 @@ class RoomTest {
             .withPlaylistEntryAddedBy(ANNA, "timeUpForPoints", Map.of("points", 10))
             .startedBy(ANNA, start, 7, TimeUpForPointsRound::start)
             .pausedBy(ANNA, start)
-            .resumedBy(ANNA, start.plusSeconds(60));
+            .resumedBy(ANNA, start.plusSeconds(60), TimeUpForPointsRound::start)
+            .room();
 
     Room secondRound =
         firstRoundPausedForAMinute
@@ -843,7 +848,7 @@ class RoomTest {
 
     Room nextRound =
         inBreak
-            .withPlayerMovedBy(ANNA, BEN, Team.RED)
+            .withPlayerMovedBy(ANNA, BEN, Team.RED, Instant.EPOCH)
             .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start);
 
     assertThat(nextRound.teamOf(BEN)).contains(Team.RED);
@@ -851,6 +856,197 @@ class RoomTest {
         .isEqualTo(Map.of(Team.RED, List.of(ANNA, DORA, BEN), Team.BLUE, List.of(CLEO)));
     assertThat(lineUpOf(nextRound, Team.RED)).contains(BEN);
     assertThat(lineUpOf(nextRound, Team.BLUE)).containsExactly(CLEO);
+  }
+
+  @Test
+  void
+      whenTheRoomAdminRemovesThePlayerAtTurnTheRoundGoesOnAsItsTypeProvidesForATimeLimitThatRanOut() {
+    Room roundWithBenAtTurn = turnRoundOfAnnaInRedAndBenAndCleoInBlue();
+
+    Room afterwards =
+        roundWithBenAtTurn
+            .withPlayerRemovedBy(ANNA, BEN, Instant.EPOCH, TurnForPointsRound::start)
+            .room();
+
+    assertThat(afterwards.phase()).isEqualTo(RoomPhase.ROUND_BREAK);
+    assertThat(afterwards.match().scores()).isEqualTo(Map.of(Team.RED, 0, Team.BLUE, 0));
+  }
+
+  @Test
+  void
+      whenTheRoomAdminRemovesTheLastParticipantWhoCouldStillActTheRoundGoesOnAsAfterATimeLimitThatRanOut() {
+    Room roundOfBenAndCleo =
+        Room.openedBy("ABCDE", ANNA, Team.RED)
+            .joinedBy(BEN, Team.BLUE)
+            .joinedBy(CLEO, Team.RED)
+            .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
+            .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
+            .withPlayerAway(ANNA, Instant.EPOCH)
+            .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start)
+            .withPlayerBack(ANNA)
+            .joinedBy(DORA, Team.BLUE);
+
+    Room withoutCleo =
+        roundOfBenAndCleo
+            .withPlayerRemovedBy(ANNA, CLEO, Instant.EPOCH, BuzzForPointsRound::start)
+            .room();
+    Room withoutBenToo =
+        withoutCleo.withPlayerRemovedBy(ANNA, BEN, Instant.EPOCH, BuzzForPointsRound::start).room();
+
+    assertThat(withoutCleo.phase()).isEqualTo(RoomPhase.ROUND);
+    assertThat(withoutBenToo.phase()).isEqualTo(RoomPhase.ROUND_BREAK);
+  }
+
+  @Test
+  void whenTheRoomAdminRemovesAPlayerWhoIsNotAtTurnTheRoundGoesOnForThePlayerAtTurn() {
+    Room roundWithBenAtTurn = turnRoundOfAnnaInRedAndBenAndCleoInBlue();
+
+    Room afterwards =
+        roundWithBenAtTurn
+            .withPlayerRemovedBy(ANNA, CLEO, Instant.EPOCH, TurnForPointsRound::start)
+            .room();
+
+    assertThat(afterwards.phase()).isEqualTo(RoomPhase.ROUND);
+    assertThat(afterwards.allows(BEN, RoundAction.BUZZ)).isTrue();
+  }
+
+  @Test
+  void removingThePlayerAtTurnWhileTheEveningIsPausedDoesNotAdvanceThePausedRound() {
+    Room pausedWithBenAtTurn =
+        turnRoundOfAnnaInRedAndBenAndCleoInBlue().pausedBy(ANNA, Instant.EPOCH);
+
+    Room afterwards =
+        pausedWithBenAtTurn
+            .withPlayerRemovedBy(ANNA, BEN, Instant.EPOCH, TurnForPointsRound::start)
+            .room();
+
+    assertThat(afterwards.phase()).isEqualTo(RoomPhase.ROUND);
+    assertThat(afterwards.isPaused()).isTrue();
+  }
+
+  @Test
+  void
+      whenTheRoomAdminResumesAfterRemovingThePlayerAtTurnDuringThePauseTheRoundGoesOnAsAfterATimeLimitThatRanOut() {
+    Room pausedWithoutBen =
+        turnRoundOfAnnaInRedAndBenAndCleoInBlue()
+            .pausedBy(ANNA, Instant.EPOCH)
+            .withPlayerRemovedBy(ANNA, BEN, Instant.EPOCH, TurnForPointsRound::start)
+            .room();
+
+    Room afterwards =
+        pausedWithoutBen.resumedBy(ANNA, Instant.EPOCH, TurnForPointsRound::start).room();
+
+    assertThat(afterwards.phase()).isEqualTo(RoomPhase.ROUND_BREAK);
+    assertThat(afterwards.match().scores()).isEqualTo(Map.of(Team.RED, 0, Team.BLUE, 0));
+  }
+
+  @Test
+  void thePlayerAtTurnWhoIsRemovedWhileTheEveningIsPausedNoLongerStandsInTheOrderOfTheTeam() {
+    Room pausedWithBenAtTurn =
+        turnRoundOfAnnaInRedAndBenAndCleoInBlue().pausedBy(ANNA, Instant.EPOCH);
+
+    Room afterwards =
+        pausedWithBenAtTurn
+            .withPlayerRemovedBy(ANNA, BEN, Instant.EPOCH, TurnForPointsRound::start)
+            .room();
+
+    assertThat(afterwards.match().turnOrder().order().get(Team.BLUE)).containsExactly(CLEO);
+  }
+
+  @Test
+  void whenTheRoomAdminRemovesTheLastConnectedPlayerOfATeamTheGamePausesByItself() {
+    Room round = roundOfAnnaInRedAndBenInBlue();
+
+    Room afterwards =
+        round.withPlayerRemovedBy(ANNA, BEN, Instant.EPOCH, BuzzForPointsRound::start).room();
+
+    assertThat(afterwards.isPaused()).isTrue();
+    assertThat(afterwards.missingTeams()).containsExactly(Team.BLUE);
+  }
+
+  @Test
+  void
+      removingThePlayerAtTurnWhoIsTheLastConnectedOfHisTeamPausesTheRoundWhichEndsOnlyOnResuming() {
+    Room roundWithBenAtTurn =
+        Room.openedBy("ABCDE", ANNA, Team.RED)
+            .joinedBy(BEN, Team.BLUE)
+            .withPlaylistEntryAddedBy(ANNA, "turnForPoints", Map.of("points", 10))
+            .withPlaylistEntryAddedBy(ANNA, "turnForPoints", Map.of("points", 10))
+            .startedBy(ANNA, Instant.EPOCH, 7, TurnForPointsRound::start);
+
+    Room withoutBen =
+        roundWithBenAtTurn
+            .withPlayerRemovedBy(ANNA, BEN, Instant.EPOCH, TurnForPointsRound::start)
+            .room();
+    Room resumed = withoutBen.resumedBy(ANNA, Instant.EPOCH, TurnForPointsRound::start).room();
+
+    assertThat(withoutBen.phase()).isEqualTo(RoomPhase.ROUND);
+    assertThat(withoutBen.isPaused()).isTrue();
+    assertThat(resumed.phase()).isEqualTo(RoomPhase.ROUND_BREAK);
+  }
+
+  @Test
+  void whenTheRoomAdminMovesTheLastConnectedPlayerOfATeamInTheRoundBreakTheGamePausesByItself() {
+    Room inBreak = inRoundBreakOfAnnaInRedAndBenAndCleoInBlue().withPlayerAway(CLEO, Instant.EPOCH);
+
+    Room afterwards = inBreak.withPlayerMovedBy(ANNA, BEN, Team.RED, Instant.EPOCH);
+
+    assertThat(afterwards.isPaused()).isTrue();
+    assertThat(afterwards.missingTeams()).containsExactly(Team.BLUE);
+  }
+
+  @Test
+  void afterResumingWithoutATeamTheGamePausesAgainOnceAPlayerMovedIntoThatTeamIsMissingAgain() {
+    Room resumedWithoutBlue =
+        Room.openedBy("ABCDE", ANNA, Team.RED)
+            .joinedBy(BEN, Team.BLUE)
+            .joinedBy(DORA, Team.RED)
+            .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
+            .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
+            .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start)
+            .withRoundActionBy(ANNA, RoundAction.BUZZ)
+            .room()
+            .withPlayerAway(BEN, Instant.EPOCH)
+            .resumedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start)
+            .room();
+
+    Room afterwards =
+        resumedWithoutBlue
+            .withPlayerMovedBy(ANNA, DORA, Team.BLUE, Instant.EPOCH)
+            .withPlayerAway(DORA, Instant.EPOCH);
+
+    assertThat(afterwards.isPaused()).isTrue();
+  }
+
+  @Test
+  void
+      whenTheRoomAdminResumesTheRoundBreakWithoutTheMissingTeamAndEveryConnectedPlayerIsReadyTheNextRoundBegins() {
+    Room pausedWhileAnnaIsReady =
+        Room.openedBy("ABCDE", ANNA, Team.RED)
+            .joinedBy(BEN, Team.BLUE)
+            .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
+            .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
+            .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start)
+            .withRoundActionBy(ANNA, RoundAction.BUZZ)
+            .room()
+            .withReadyDeclaredBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start)
+            .withPlayerAway(BEN, Instant.EPOCH);
+    assertThat(pausedWhileAnnaIsReady.isPaused()).isTrue();
+
+    Room resumed =
+        pausedWhileAnnaIsReady.resumedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start).room();
+
+    assertThat(resumed.phase()).isEqualTo(RoomPhase.ROUND);
+    assertThat(resumed.match().roundIndex()).isEqualTo(1);
+  }
+
+  private static Room turnRoundOfAnnaInRedAndBenAndCleoInBlue() {
+    return Room.openedBy("ABCDE", ANNA, Team.RED)
+        .joinedBy(BEN, Team.BLUE)
+        .joinedBy(CLEO, Team.BLUE)
+        .withPlaylistEntryAddedBy(ANNA, "turnForPoints", Map.of("points", 10))
+        .withPlaylistEntryAddedBy(ANNA, "turnForPoints", Map.of("points", 10))
+        .startedBy(ANNA, Instant.EPOCH, 7, TurnForPointsRound::start);
   }
 
   private static Room roundOfAnnaInRedAndBenInBlue() {

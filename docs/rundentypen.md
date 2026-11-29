@@ -47,7 +47,7 @@ Zeitlimits stehen mit Beginn und Ende als `TimeLimit` im Zustand, wie die 20 Sek
 `handle` bekommt ein `RoundEvent`:
 
 - `PlayerActed(player, action)`: Ein Spieler hat eine Aktion ausgeführt. Die Plattform reicht nur Aktionen weiter, die `allows` für diesen Spieler gerade erlaubt; alle anderen lehnt sie mit „Das ist gerade nicht erlaubt.“ ab, ohne dass sich etwas ändert.
-- `TimeUp()`: Das Zeitlimit aus `timeLimit` ist abgelaufen. Was dann geschieht, bestimmt der Rundentyp; in der Testrunde endet die Runde ohne Punkte. Dasselbe Ereignis schickt die Plattform, wenn der Raum-Admin einen Spieler entfernt, dem `allows` gerade eine Aktion erlaubt.
+- `TimeUp()`: Das Zeitlimit aus `timeLimit` ist abgelaufen. Was dann geschieht, bestimmt der Rundentyp; in der Testrunde endet die Runde ohne Punkte. Dasselbe Ereignis schickt die Plattform, wenn der Raum-Admin einen Spieler entfernt, der gerade an der Reihe ist: `allows` erlaubt ihm eine Aktion, und entweder darf ein anderer Spieler der Runde gerade nichts tun, oder nach ihm darf niemand mehr etwas tun. Dürfen alle anderen Spieler der Runde ebenfalls handeln, wie beim Buzzern in der Testrunde, läuft die Runde ohne ihn weiter. Ist das Spiel beim Entfernen angehalten, schickt die Plattform `TimeUp` erst, wenn der Raum-Admin fortsetzt.
 
 Die Aktionen sind die Werte von `RoundAction`. Heute gibt es `BUZZ`; das Handy schickt dafür die Nachricht `buzz`.
 

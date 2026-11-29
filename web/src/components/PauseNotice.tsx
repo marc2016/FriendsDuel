@@ -16,7 +16,7 @@ export function PauseNotice({ pause, teams }: PauseNoticeProps) {
       className="rounded-lg border border-gold bg-card px-4 py-3 text-center font-semibold text-gold"
     >
       {missing.length > 0
-        ? `Das Spiel ist angehalten, weil ${missing.join(' und ')} fehlt.`
+        ? `Das Spiel ist angehalten, weil ${missing.join(' und ')} ${missing.length > 1 ? 'fehlen' : 'fehlt'}.`
         : 'Das Spiel ist angehalten.'}
     </p>
   )

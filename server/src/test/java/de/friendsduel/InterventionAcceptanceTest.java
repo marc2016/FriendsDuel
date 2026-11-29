@@ -147,7 +147,7 @@ class InterventionAcceptanceTest {
 
   @Test
   void
-      whenTheRoomAdminRemovesThePlayerAtTurnTheGameGoesOnAsTheRoundTypeProvidesForATimeLimitThatRanOut()
+      whenTheRoomAdminRemovesAPlayerInARoundWhereEveryoneMayBuzzTheRoundGoesOnAndTheOthersCanStillBuzz()
           throws Exception {
     try (var anna = BrowserConnection.open(port);
         var ben = BrowserConnection.open(port);
@@ -161,19 +161,17 @@ class InterventionAcceptanceTest {
       anna.addTestRound(10);
       skipViews(2, anna, ben, cleo);
       anna.startEvening();
-      JsonNode roundView = anna.nextView();
-      skipViews(1, ben, cleo);
-      assertThat(roundView.get("match").get("round").get("atTurn").valueStream())
-          .map(JsonNode::asString)
-          .contains("Ben");
+      skipViews(1, anna, ben, cleo);
 
       anna.removePlayer("Ben");
 
       for (JsonNode view : new JsonNode[] {anna.nextView(), cleo.nextView()}) {
-        assertThat(view.get("phase").asString()).isEqualTo("ROUND_BREAK");
-        assertThat(pointsOf(view, "RED")).isZero();
-        assertThat(pointsOf(view, "BLUE")).isZero();
+        assertThat(view.get("phase").asString()).isEqualTo("ROUND");
       }
+      cleo.buzz();
+      JsonNode viewAfterTheBuzz = anna.nextView();
+      assertThat(viewAfterTheBuzz.get("phase").asString()).isEqualTo("ROUND_BREAK");
+      assertThat(pointsOf(viewAfterTheBuzz, "BLUE")).isEqualTo(10);
     }
   }
 

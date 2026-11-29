@@ -212,6 +212,35 @@ class PauseAcceptanceTest {
     }
   }
 
+  @Test
+  void
+      whenTheRoomAdminResumesTheRoundBreakWithoutTheMissingTeamWhileEveryConnectedPlayerIsReadyTheNextRoundBegins()
+          throws Exception {
+    try (var anna = BrowserConnection.open(port);
+        var ben = BrowserConnection.open(port)) {
+      String code = anna.openRoom("Anna");
+      ben.joinRoom(code, "Ben", "BLUE");
+      anna.nextMessage();
+      anna.addTestRound(10);
+      anna.addTestRound(10);
+      skipViews(2, anna, ben);
+      anna.startEvening();
+      skipViews(1, anna, ben);
+      anna.buzz();
+      skipViews(1, anna, ben);
+      anna.declareReady();
+      skipViews(1, anna, ben);
+      ben.loseConnection();
+      anna.nextView();
+
+      anna.resumeEvening();
+
+      JsonNode view = anna.nextView();
+      assertThat(view.get("phase").asString()).isEqualTo("ROUND");
+      assertThat(view.get("match").get("round").get("number").asInt()).isEqualTo(2);
+    }
+  }
+
   private static Duration remainingTimeIn(JsonNode view) {
     return Duration.ofMillis(
         view.get("match").get("round").get("deadline").asLong() - view.get("serverTime").asLong());

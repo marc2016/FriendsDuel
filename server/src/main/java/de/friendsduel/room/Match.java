@@ -83,6 +83,10 @@ public record Match(
     return withPauses(pauses.resumedAt(now, missingTeams));
   }
 
+  Match withTurnEndingOnResume() {
+    return withPauses(pauses.withTurnEndingOnResume());
+  }
+
   Match withTeamsBack(List<Team> missingTeams) {
     return withPauses(pauses.withTeamsBack(missingTeams));
   }

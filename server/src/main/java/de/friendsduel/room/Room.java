@@ -61,13 +61,15 @@ public record Room(
     return withPlayerChanged(nickname, player -> player.withTeam(team));
   }
 
-  public Room withPlayerMovedBy(Nickname requester, Nickname moved, Team team) {
+  public Room withPlayerMovedBy(Nickname requester, Nickname moved, Team team, Instant now) {
     requireAdmin(requester);
     if (phase() == RoomPhase.ROUND) {
       throw new RejectionException("Spieler lassen sich erst nach der Runde verschieben.");
     }
     return withPlayerInTeam(moved, team)
-        .withRunningEveningChanged(evening -> evening.withPlayerMovedTo(moved, team));
+        .withRunningEveningChanged(evening -> evening.withPlayerMovedTo(moved, team))
+        .withTeamsBackNoted()
+        .withPauseIfATeamIsMissing(now);
   }
 
   public Room withPlayerAway(Nickname nickname, Instant now) {
@@ -106,10 +108,15 @@ public record Room(
     Room withoutRemoved =
         without(removed)
             .withRunningEveningChanged(evening -> evening.withoutPlayer(removed))
+            .withPauseIfATeamIsMissing(now)
             .withNextRoundIfEveryConnectedPlayerIsReady(now, roundStarter);
-    return isAtTurn(removed)
-        ? withoutRemoved.withRoundEvent(new TimeUp())
-        : RoomChange.withoutEffects(withoutRemoved);
+    if (!isAtTurn(removed)) {
+      return RoomChange.withoutEffects(withoutRemoved);
+    }
+    return withoutRemoved.isPaused()
+        ? RoomChange.withoutEffects(
+            withoutRemoved.withRunningEveningChanged(Match::withTurnEndingOnResume))
+        : withoutRemoved.withRoundEvent(new TimeUp());
   }
 
   public Room leftBy(Nickname nickname) {
@@ -195,12 +202,17 @@ public record Room(
     return withMatch(match.pausedAt(now));
   }
 
-  public Room resumedBy(Nickname requester, Instant now) {
+  public RoomChange resumedBy(Nickname requester, Instant now, RoundStarter roundStarter) {
     requireAdmin(requester);
     if (!isPaused()) {
       throw new RejectionException("Das Spiel ist nicht angehalten.");
     }
-    return withMatch(match.resumedAt(now, missingTeams()));
+    Room resumed =
+        withMatch(match.resumedAt(now, missingTeams()))
+            .withNextRoundIfEveryConnectedPlayerIsReady(now, roundStarter);
+    return match.pauses().turnEndsOnResume()
+        ? resumed.withRoundEvent(new TimeUp())
+        : RoomChange.withoutEffects(resumed);
   }
 
   public Room withRoundSkippedBy(Nickname requester) {
@@ -288,6 +300,19 @@ public record Room(
   }
 
   private boolean isAtTurn(Nickname player) {
+    return mayActInTheRound(player) && !everyOtherParticipantMayActToo(player);
+  }
+
+  private boolean everyOtherParticipantMayActToo(Nickname player) {
+    List<Nickname> others =
+        match.turnOrder().lineUp().values().stream()
+            .flatMap(List::stream)
+            .filter(participant -> !participant.equals(player) && isInTheRoom(participant))
+            .toList();
+    return !others.isEmpty() && others.stream().allMatch(this::mayActInTheRound);
+  }
+
+  private boolean mayActInTheRound(Nickname player) {
     return Arrays.stream(RoundAction.values()).anyMatch(action -> mayActInTheRound(player, action));
   }
 
@@ -432,6 +457,10 @@ public record Room(
     if (position < 0 || position >= playlist.size()) {
       throw new RejectionException("Diesen Eintrag gibt es nicht.");
     }
+  }
+
+  private boolean isInTheRoom(Nickname nickname) {
+    return players.stream().anyMatch(player -> player.nickname().equals(nickname));
   }
 
   private boolean isConnected(Nickname nickname) {

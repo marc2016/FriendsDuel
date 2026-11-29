@@ -147,6 +147,16 @@ describe('MatchPage', () => {
 
     expect(screen.queryByRole('region', { name: 'Bedienleiste Raum-Admin' })).toBeNull()
   })
+
+  it('names both teams in the plural when both are missing', () => {
+    renderMatch({
+      room: withMatch({ pause: { since: 1_003_000, missingTeams: ['RED', 'BLUE'] } }),
+    })
+
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'Das Spiel ist angehalten, weil Team Rot und Team Blau fehlen.',
+    )
+  })
 })
 
 function withMatch(changes: Partial<MatchView>): RoomView {

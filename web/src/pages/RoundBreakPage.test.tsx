@@ -2,7 +2,7 @@ import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { ComponentProps } from 'react'
 import type { MatchView, RoomView } from '@/generated/messages'
-import { seenBy } from '@/test/rooms'
+import { ignoredInterventions, seenBy } from '@/test/rooms'
 import { RoundBreakPage } from './RoundBreakPage'
 
 const roomInRoundBreak: RoomView = {
@@ -53,6 +53,8 @@ const roomInRoundBreak: RoomView = {
       multiplier: 1,
     },
     ready: [],
+    pause: null,
+    roundSkipped: false,
   },
 }
 
@@ -117,6 +119,34 @@ describe('RoundBreakPage', () => {
 
     expect(screen.queryByRole('button', { name: 'Nächste Runde starten' })).toBeNull()
   })
+
+  it('tells every player that the game is paused and takes no ready declaration meanwhile', () => {
+    renderRoundBreak({
+      room: seenBy(withMatch({ pause: { since: 0, missingTeams: [] } }), 'Anna'),
+    })
+
+    expect(screen.getByRole('status')).toHaveTextContent('Das Spiel ist angehalten.')
+    expect(screen.queryByRole('button', { name: 'Bereit' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Nächste Runde starten' })).toBeNull()
+  })
+
+  it('tells every player that the room admin skipped the round', () => {
+    renderRoundBreak({ room: withMatch({ roundSkipped: true }) })
+
+    expect(screen.getByText('Der Raum-Admin hat die Runde übersprungen.')).toBeInTheDocument()
+  })
+
+  it('shows the room admin the control bar for interventions', () => {
+    renderRoundBreak({ room: seenBy(roomInRoundBreak, 'Anna') })
+
+    expect(screen.getByRole('region', { name: 'Bedienleiste Raum-Admin' })).toBeInTheDocument()
+  })
+
+  it('shows a player without the role room admin no control bar', () => {
+    renderRoundBreak()
+
+    expect(screen.queryByRole('region', { name: 'Bedienleiste Raum-Admin' })).toBeNull()
+  })
 })
 
 function withMatch(changes: Partial<MatchView>): RoomView {
@@ -129,6 +159,7 @@ function renderRoundBreak(props: Partial<ComponentProps<typeof RoundBreakPage>> 
       room={roomInRoundBreak}
       onDeclareReady={vi.fn()}
       onStartNextRound={vi.fn()}
+      interventions={ignoredInterventions()}
       {...props}
     />,
   )

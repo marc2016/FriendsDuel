@@ -21,7 +21,11 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
   @JsonSubTypes.Type(value = Buzz.class, name = "buzz"),
   @JsonSubTypes.Type(value = DeclareReady.class, name = "declareReady"),
   @JsonSubTypes.Type(value = StartNextRound.class, name = "startNextRound"),
-  @JsonSubTypes.Type(value = ReturnToLobby.class, name = "returnToLobby")
+  @JsonSubTypes.Type(value = ReturnToLobby.class, name = "returnToLobby"),
+  @JsonSubTypes.Type(value = PauseMatch.class, name = "pauseMatch"),
+  @JsonSubTypes.Type(value = ResumeMatch.class, name = "resumeMatch"),
+  @JsonSubTypes.Type(value = SkipRound.class, name = "skipRound"),
+  @JsonSubTypes.Type(value = SetScore.class, name = "setScore")
 })
 public sealed interface ClientMessage
     permits OpenRoom,
@@ -40,4 +44,8 @@ public sealed interface ClientMessage
         Buzz,
         DeclareReady,
         StartNextRound,
-        ReturnToLobby {}
+        ReturnToLobby,
+        PauseMatch,
+        ResumeMatch,
+        SkipRound,
+        SetScore {}

@@ -139,6 +139,51 @@ final class BrowserConnection implements AutoCloseable {
         """);
   }
 
+  void pauseEvening() throws Exception {
+    send(
+        """
+        {"type":"pauseMatch"}
+        """);
+  }
+
+  void resumeEvening() throws Exception {
+    send(
+        """
+        {"type":"resumeMatch"}
+        """);
+  }
+
+  void skipRound() throws Exception {
+    send(
+        """
+        {"type":"skipRound"}
+        """);
+  }
+
+  void setScore(String team, int points) throws Exception {
+    send(
+        """
+        {"type":"setScore","team":"%s","points":%d}
+        """
+            .formatted(team, points));
+  }
+
+  void removePlayer(String nickname) throws Exception {
+    send(
+        """
+        {"type":"removePlayer","nickname":"%s"}
+        """
+            .formatted(nickname));
+  }
+
+  void movePlayer(String nickname, String team) throws Exception {
+    send(
+        """
+        {"type":"movePlayer","nickname":"%s","team":"%s"}
+        """
+            .formatted(nickname, team));
+  }
+
   void returnToLobby() throws Exception {
     send(
         """

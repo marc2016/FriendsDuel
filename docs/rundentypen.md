@@ -40,14 +40,14 @@ Ein Rundentyp, der je Runde einen Spieler eines Teams nach vorne holt, nimmt den
 
 Der Zustand ist unveränderlich und geschlossen: eine versiegelte Schnittstelle mit Records, damit der Compiler bei jedem `switch` prüft, dass kein Fall fehlt. Die Testrunde hat drei Zustände: `Open` (es läuft, niemand hat gebuzzert), `Won` (jemand war zuerst) und `TimedOut` (die Zeit ist abgelaufen).
 
-Zeitlimits stehen mit Beginn und Ende als `TimeLimit` im Zustand, wie die 20 Sekunden in `Open`. Die Plattform fragt sie über `timeLimit` ab.
+Zeitlimits stehen mit Beginn und Ende als `TimeLimit` im Zustand, wie die 20 Sekunden in `Open`. Die Plattform fragt sie über `timeLimit` ab. Hält der Raum-Admin den Abend an oder hält er von selbst an, merkt sich die Plattform die Dauer und verschiebt jedes Zeitlimit der Runde um sie; der Rundentyp bemerkt davon nichts. Solange angehalten ist, reicht die Plattform keine Aktion und kein `TimeUp` weiter. Überspringt der Raum-Admin die Runde, beendet die Plattform sie ohne Punkte, ohne den Rundentyp zu fragen.
 
 ### Ereignisse und Aktionen
 
 `handle` bekommt ein `RoundEvent`:
 
 - `PlayerActed(player, action)`: Ein Spieler hat eine Aktion ausgeführt. Die Plattform reicht nur Aktionen weiter, die `allows` für diesen Spieler gerade erlaubt; alle anderen lehnt sie mit „Das ist gerade nicht erlaubt.“ ab, ohne dass sich etwas ändert.
-- `TimeUp()`: Das Zeitlimit aus `timeLimit` ist abgelaufen. Was dann geschieht, bestimmt der Rundentyp; in der Testrunde endet die Runde ohne Punkte.
+- `TimeUp()`: Das Zeitlimit aus `timeLimit` ist abgelaufen. Was dann geschieht, bestimmt der Rundentyp; in der Testrunde endet die Runde ohne Punkte. Dasselbe Ereignis schickt die Plattform, wenn der Raum-Admin einen Spieler entfernt, dem `allows` gerade eine Aktion erlaubt.
 
 Die Aktionen sind die Werte von `RoundAction`. Heute gibt es `BUZZ`; das Handy schickt dafür die Nachricht `buzz`.
 

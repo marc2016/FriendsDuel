@@ -18,7 +18,9 @@ public record Match(
     Round<?> round,
     long seed,
     TurnOrder turnOrder,
-    List<Nickname> ready) {
+    List<Nickname> ready,
+    Pauses pauses,
+    boolean roundSkipped) {
 
   static Match start(
       PlaylistEntry firstEntry,
@@ -34,7 +36,9 @@ public record Match(
         roundStarter.start(firstEntry, roundStart(0, firstTurnOrder, now, seed)),
         seed,
         firstTurnOrder,
-        List.of());
+        List.of(),
+        Pauses.none(),
+        false);
   }
 
   Match withNextRound(
@@ -47,29 +51,56 @@ public record Match(
         roundStarter.start(entry, roundStart(nextIndex, nextTurnOrder, now, seed)),
         seed,
         nextTurnOrder,
-        List.of());
+        List.of(),
+        pauses.forNextRound(),
+        false);
   }
 
   Match withLateJoiner(Nickname player, Team team) {
-    return new Match(
-        scores, roundIndex, round, seed, turnOrder.withLateJoiner(player, team), ready);
+    return withTurnOrder(turnOrder.withLateJoiner(player, team), ready);
   }
 
   Match withoutPlayer(Nickname player) {
-    return new Match(
-        scores,
-        roundIndex,
-        round,
-        seed,
-        turnOrder.without(player),
-        TurnOrder.withoutPlayer(ready, player));
+    return withTurnOrder(turnOrder.without(player), TurnOrder.withoutPlayer(ready, player));
+  }
+
+  Match withPlayerMovedTo(Nickname player, Team team) {
+    return withTurnOrder(turnOrder.without(player).withLateJoiner(player, team), ready);
   }
 
   Match withReady(Nickname player) {
     if (ready.contains(player)) {
       return this;
     }
-    return new Match(scores, roundIndex, round, seed, turnOrder, TurnOrder.appended(ready, player));
+    return withTurnOrder(turnOrder, TurnOrder.appended(ready, player));
+  }
+
+  Match pausedAt(Instant now) {
+    return withPauses(pauses.pausedAt(now));
+  }
+
+  Match resumedAt(Instant now, List<Team> missingTeams) {
+    return withPauses(pauses.resumedAt(now, missingTeams));
+  }
+
+  Match withTeamsBack(List<Team> missingTeams) {
+    return withPauses(pauses.withTeamsBack(missingTeams));
+  }
+
+  Match withScore(Team team, int points) {
+    return new Match(
+        Team.perTeam(each -> each == team ? points : scores.get(each)),
+        roundIndex,
+        round,
+        seed,
+        turnOrder,
+        ready,
+        pauses,
+        roundSkipped);
+  }
+
+  Match withRoundSkipped() {
+    return new Match(scores, roundIndex, round, seed, turnOrder, ready, pauses, true);
   }
 
   boolean takesPartInTheRound(Nickname player) {
@@ -77,11 +108,11 @@ public record Match(
   }
 
   Optional<TimeLimit> timeLimit() {
-    return round.timeLimit();
+    return round.timeLimit().map(pauses::shifted);
   }
 
   boolean isOver() {
-    return round.pointsOnceOver().isPresent();
+    return roundSkipped || round.pointsOnceOver().isPresent();
   }
 
   Optional<Team> leader() {
@@ -106,8 +137,20 @@ public record Match(
             roundAfter,
             seed,
             turnOrder,
-            ready),
+            ready,
+            pauses,
+            roundSkipped),
         step.effects());
+  }
+
+  private Match withTurnOrder(TurnOrder changedTurnOrder, List<Nickname> changedReady) {
+    return new Match(
+        scores, roundIndex, round, seed, changedTurnOrder, changedReady, pauses, roundSkipped);
+  }
+
+  private Match withPauses(Pauses changedPauses) {
+    return new Match(
+        scores, roundIndex, round, seed, turnOrder, ready, changedPauses, roundSkipped);
   }
 
   // Each round draws its chance from its own seed, so that rounds do not repeat each other.

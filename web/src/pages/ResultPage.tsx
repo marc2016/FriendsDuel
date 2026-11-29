@@ -1,4 +1,5 @@
 import { RoundPhoneView } from '@/components/RoundPhoneView'
+import { RoundSkippedNotice } from '@/components/RoundSkippedNotice'
 import { Scoreboard } from '@/components/Scoreboard'
 import { StageLights } from '@/components/StageLights'
 import { Button } from '@/components/ui/button'
@@ -24,7 +25,7 @@ export function ResultPage({ room, onReturnToLobby }: ResultPageProps) {
         <Scoreboard scores={match.scores} />
       </StageLights>
       <section aria-label="Letzte Runde" className="rounded-lg border bg-card p-4">
-        <RoundPhoneView round={match.round} />
+        {match.roundSkipped ? <RoundSkippedNotice /> : <RoundPhoneView round={match.round} />}
       </section>
       {viewerIsAdmin && (
         <Button className="mt-auto" onClick={onReturnToLobby}>

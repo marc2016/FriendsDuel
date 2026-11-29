@@ -11,16 +11,20 @@ import de.friendsduel.protocol.LeaveRoom;
 import de.friendsduel.protocol.MovePlayer;
 import de.friendsduel.protocol.MovePlaylistEntry;
 import de.friendsduel.protocol.OpenRoom;
+import de.friendsduel.protocol.PauseMatch;
 import de.friendsduel.protocol.Rejected;
 import de.friendsduel.protocol.RemovePlayer;
 import de.friendsduel.protocol.RemovePlaylistEntry;
 import de.friendsduel.protocol.RemovedFromRoom;
+import de.friendsduel.protocol.ResumeMatch;
 import de.friendsduel.protocol.ReturnToLobby;
 import de.friendsduel.protocol.ReturnToSeat;
 import de.friendsduel.protocol.RoomFound;
 import de.friendsduel.protocol.RoomLeft;
 import de.friendsduel.protocol.SeatGranted;
 import de.friendsduel.protocol.SetMultiplier;
+import de.friendsduel.protocol.SetScore;
+import de.friendsduel.protocol.SkipRound;
 import de.friendsduel.protocol.StartMatch;
 import de.friendsduel.protocol.StartNextRound;
 import de.friendsduel.room.Nickname;
@@ -167,7 +171,9 @@ class RoomSocketHandler extends TextWebSocketHandler {
                       clock.instant(),
                       ThreadLocalRandom.current().nextLong(),
                       roundTypes));
-      case Buzz buzz -> takeRoundAction(session, RoundAction.BUZZ);
+      case Buzz buzz ->
+          changeRoomAndTell(
+              session, (room, requester) -> room.withRoundActionBy(requester, RoundAction.BUZZ));
       case DeclareReady declareReady ->
           changeRoomOf(
               session,
@@ -180,17 +186,29 @@ class RoomSocketHandler extends TextWebSocketHandler {
                   room.withNextRoundStartedBy(requester, clock.instant(), roundTypes));
       case ReturnToLobby returnToLobby ->
           changeRoomOf(session, (room, requester) -> room.withNewEveningPreparedBy(requester));
+      case PauseMatch pauseMatch ->
+          changeRoomOf(session, (room, requester) -> room.pausedBy(requester, clock.instant()));
+      case ResumeMatch resumeMatch ->
+          changeRoomOf(session, (room, requester) -> room.resumedBy(requester, clock.instant()));
+      case SkipRound skipRound ->
+          changeRoomOf(session, (room, requester) -> room.withRoundSkippedBy(requester));
+      case SetScore setScore ->
+          changeRoomAndTell(
+              session,
+              (room, requester) ->
+                  room.withScoreSetBy(requester, setScore.team(), setScore.points()));
     }
   }
 
-  private void takeRoundAction(WebSocketSession session, RoundAction action) {
+  private void changeRoomAndTell(
+      WebSocketSession session, BiFunction<Room, Nickname, RoomChange> changeByRequester) {
     Seat seat = participants.seatOf(session);
     inTurnOf(
         seat.roomCode(),
         () ->
             showAndTell(
                 changeKeepingTime(
-                    seat.roomCode(), room -> room.withRoundActionBy(seat.nickname(), action))));
+                    seat.roomCode(), room -> changeByRequester.apply(room, seat.nickname()))));
   }
 
   private void changeRoomOf(
@@ -266,14 +284,16 @@ class RoomSocketHandler extends TextWebSocketHandler {
   private void removePlayer(WebSocketSession session, String nickname) {
     Seat seatOfRequester = participants.seatOf(session);
     var removed = new Seat(seatOfRequester.roomCode(), new Nickname(nickname));
-    Room room =
-        rooms.change(
+    RoomChange change =
+        changeKeepingTime(
             removed.roomCode(),
-            found -> found.withPlayerRemovedBy(seatOfRequester.nickname(), removed.nickname()));
+            found ->
+                found.withPlayerRemovedBy(
+                    seatOfRequester.nickname(), removed.nickname(), clock.instant(), roundTypes));
     participants
         .surrenderSeatOfRemovedPlayer(removed)
         .ifPresent(connection -> participants.reply(connection, new RemovedFromRoom()));
-    participants.showToEveryoneIn(room);
+    showAndTell(change);
   }
 
   private void movePlayer(WebSocketSession session, MovePlayer movePlayer) {

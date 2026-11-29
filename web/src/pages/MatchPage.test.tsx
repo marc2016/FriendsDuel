@@ -1,7 +1,8 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { ComponentProps } from 'react'
-import type { RoomView, RoundView } from '@/generated/messages'
+import type { MatchView, RoomView, RoundView } from '@/generated/messages'
+import { ignoredInterventions, seenBy } from '@/test/rooms'
 import { MatchPage } from './MatchPage'
 
 const roomInRound: RoomView = {
@@ -45,6 +46,8 @@ const roomInRound: RoomView = {
     winner: null,
     upcoming: null,
     ready: [],
+    pause: null,
+    roundSkipped: false,
   },
 }
 
@@ -112,7 +115,43 @@ describe('MatchPage', () => {
 
     expect(screen.getByRole('region', { name: 'Runde' })).toHaveTextContent('Wer buzzert zuerst?')
   })
+
+  it('keeps the remaining time where it stood when the game was paused', () => {
+    renderMatch({ room: withMatch({ pause: { since: 1_003_000, missingTeams: [] } }) })
+
+    expect(screen.getByRole('timer', { name: 'Restzeit' })).toHaveTextContent('12 s')
+  })
+
+  it('tells every player that the game is paused', () => {
+    renderMatch({ room: withMatch({ pause: { since: 1_003_000, missingTeams: [] } }) })
+
+    expect(screen.getByRole('status')).toHaveTextContent('Das Spiel ist angehalten.')
+  })
+
+  it('tells every player that the game is paused because a team is missing', () => {
+    renderMatch({ room: withMatch({ pause: { since: 1_003_000, missingTeams: ['BLUE'] } }) })
+
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'Das Spiel ist angehalten, weil Team Blau fehlt.',
+    )
+  })
+
+  it('shows the room admin the control bar for interventions', () => {
+    renderMatch({ room: seenBy(roomInRound, 'Anna') })
+
+    expect(screen.getByRole('region', { name: 'Bedienleiste Raum-Admin' })).toBeInTheDocument()
+  })
+
+  it('shows a player without the role room admin no control bar', () => {
+    renderMatch()
+
+    expect(screen.queryByRole('region', { name: 'Bedienleiste Raum-Admin' })).toBeNull()
+  })
 })
+
+function withMatch(changes: Partial<MatchView>): RoomView {
+  return { ...roomInRound, match: { ...roomInRound.match!, ...changes } }
+}
 
 function withRound(changes: Partial<RoundView>): RoomView {
   return {
@@ -122,5 +161,13 @@ function withRound(changes: Partial<RoundView>): RoomView {
 }
 
 function renderMatch(props: Partial<ComponentProps<typeof MatchPage>> = {}) {
-  render(<MatchPage room={roomInRound} serverClockOffset={0} onBuzz={vi.fn()} {...props} />)
+  render(
+    <MatchPage
+      room={roomInRound}
+      serverClockOffset={0}
+      onBuzz={vi.fn()}
+      interventions={ignoredInterventions()}
+      {...props}
+    />,
+  )
 }

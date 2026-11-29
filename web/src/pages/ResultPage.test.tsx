@@ -23,6 +23,8 @@ const finalMatch: MatchView = {
   winner: 'RED',
   upcoming: null,
   ready: [],
+  pause: null,
+  roundSkipped: false,
 }
 
 const roomWithResult: RoomView = {
@@ -89,6 +91,17 @@ describe('ResultPage', () => {
     expect(screen.getByRole('region', { name: 'Letzte Runde' })).toHaveTextContent(
       'Anna war zuerst',
     )
+  })
+
+  it('tells every player that the room admin skipped the last round', () => {
+    render(
+      <ResultPage
+        room={{ ...roomWithResult, match: { ...finalMatch, roundSkipped: true } }}
+        onReturnToLobby={vi.fn()}
+      />,
+    )
+
+    expect(screen.getByText('Der Raum-Admin hat die Runde übersprungen.')).toBeInTheDocument()
   })
 
   it('lets the room admin lead everyone back into the lobby of the room', async () => {

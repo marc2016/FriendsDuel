@@ -86,6 +86,8 @@ const ROUND_OF_ANNA_AND_BEN: RoomView = {
     winner: null,
     upcoming: null,
     ready: [],
+    pause: null,
+    roundSkipped: false,
   },
 }
 
@@ -579,6 +581,81 @@ describe('App', () => {
     await user.click(screen.getByRole('button', { name: 'Zurück in die Lobby' }))
 
     expect(FakeWebSocket.latest.sent).toEqual([{ type: 'returnToLobby' }])
+  })
+
+  it('asks the server to intervene in the running round when the room admin says so', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    act(() => FakeWebSocket.latest.receive(seenBy(ROUND_OF_ANNA_AND_BEN, 'Anna')))
+
+    await user.click(screen.getByRole('button', { name: 'Anhalten' }))
+    await user.click(screen.getByRole('button', { name: 'Runde überspringen' }))
+    await user.clear(screen.getByLabelText('Punktestand Blau'))
+    await user.type(screen.getByLabelText('Punktestand Blau'), '25')
+    await user.click(screen.getByRole('button', { name: 'Punktestand Blau setzen' }))
+    await user.click(screen.getByRole('button', { name: 'Ben entfernen' }))
+
+    expect(FakeWebSocket.latest.sent).toEqual([
+      { type: 'pauseMatch' },
+      { type: 'skipRound' },
+      { type: 'setScore', team: 'BLUE', points: 25 },
+      { type: 'removePlayer', nickname: 'Ben' },
+    ])
+  })
+
+  it('shows the room admin during a round why the server rejected an intervention', () => {
+    render(<App />)
+    act(() => FakeWebSocket.latest.receive(seenBy(ROUND_OF_ANNA_AND_BEN, 'Anna')))
+
+    act(() =>
+      FakeWebSocket.latest.receive({
+        type: 'rejected',
+        message: 'Der Punktestand muss zwischen 0 und 99 999 liegen.',
+      }),
+    )
+
+    expect(screen.getByRole('alert')).toHaveTextContent(
+      'Der Punktestand muss zwischen 0 und 99 999 liegen.',
+    )
+  })
+
+  it('asks the server to move a player and to resume when the room admin says so in the round break', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    act(() =>
+      FakeWebSocket.latest.receive(
+        seenBy(
+          {
+            ...ROUND_BREAK_BEFORE_THE_SECOND_ROUND,
+            match: {
+              ...ROUND_BREAK_BEFORE_THE_SECOND_ROUND.match!,
+              pause: { since: SERVER_TIME, missingTeams: [] },
+            },
+          },
+          'Anna',
+        ),
+      ),
+    )
+
+    await user.click(screen.getByRole('button', { name: 'Ben nach Rot verschieben' }))
+    await user.click(screen.getByRole('button', { name: 'Fortsetzen' }))
+
+    expect(FakeWebSocket.latest.sent).toEqual([
+      { type: 'movePlayer', nickname: 'Ben', team: 'RED' },
+      { type: 'resumeMatch' },
+    ])
+  })
+
+  it('shows the page of a new phase of the evening from its top', () => {
+    const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
+    render(<App />)
+    act(() => FakeWebSocket.latest.receive(seenBy(LOBBY_OF_ANNA_AND_BEN, 'Anna')))
+    scrollTo.mockClear()
+
+    act(() => FakeWebSocket.latest.receive(seenBy(ROUND_OF_ANNA_AND_BEN, 'Anna')))
+
+    expect(scrollTo).toHaveBeenCalledExactlyOnceWith(0, 0)
+    scrollTo.mockRestore()
   })
 
   it('plays no show moment when a view arrives without an effect, as after reconnecting', () => {

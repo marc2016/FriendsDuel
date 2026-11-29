@@ -1,0 +1,23 @@
+import type { PauseView, TeamView } from '@/generated/messages'
+
+type PauseNoticeProps = {
+  pause: PauseView
+  teams: TeamView[]
+}
+
+export function PauseNotice({ pause, teams }: PauseNoticeProps) {
+  const missing = teams
+    .filter((team) => pause.missingTeams.includes(team.id))
+    .map((team) => `Team ${team.name}`)
+
+  return (
+    <p
+      role="status"
+      className="rounded-lg border border-gold bg-card px-4 py-3 text-center font-semibold text-gold"
+    >
+      {missing.length > 0
+        ? `Das Spiel ist angehalten, weil ${missing.join(' und ')} fehlt.`
+        : 'Das Spiel ist angehalten.'}
+    </p>
+  )
+}

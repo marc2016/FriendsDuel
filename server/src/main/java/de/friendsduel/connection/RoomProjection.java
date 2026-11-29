@@ -1,6 +1,7 @@
 package de.friendsduel.connection;
 
 import de.friendsduel.protocol.MatchView;
+import de.friendsduel.protocol.PauseView;
 import de.friendsduel.protocol.PlayerView;
 import de.friendsduel.protocol.PlaylistEntryView;
 import de.friendsduel.protocol.RoomView;
@@ -78,7 +79,11 @@ final class RoomProjection {
         roundView(room, viewer),
         room.winner().orElse(null),
         room.upcomingEntry().map(entry -> upcomingRoundView(room, entry)).orElse(null),
-        match.ready().stream().map(Nickname::value).toList());
+        match.ready().stream().map(Nickname::value).toList(),
+        room.isPaused()
+            ? new PauseView(match.pauses().pausedSince().toEpochMilli(), room.missingTeams())
+            : null,
+        match.roundSkipped());
   }
 
   private static UpcomingRoundView upcomingRoundView(Room room, PlaylistEntry entry) {

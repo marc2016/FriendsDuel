@@ -1,3 +1,5 @@
+import { useEffect } from 'react'
+import { type InterventionControls } from '@/components/AdminBar'
 import { EntrancesContext } from '@/connection/entrances'
 import { ShowMomentsContext } from '@/connection/showMoments'
 import { useRoomConnection } from '@/connection/useRoomConnection'
@@ -11,8 +13,21 @@ import { RoundBreakPage } from '@/pages/RoundBreakPage'
 export function App() {
   const { room, serverClockOffset, showMoments, entrances, foundRoomCode, problem, notice, send } =
     useRoomConnection()
+  const phase = room?.phase
+
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [phase])
 
   if (room && room.phase !== 'LOBBY') {
+    const interventions: InterventionControls = {
+      onPause: () => send({ type: 'pauseMatch' }),
+      onResume: () => send({ type: 'resumeMatch' }),
+      onSkipRound: () => send({ type: 'skipRound' }),
+      onSetScore: (team, points) => send({ type: 'setScore', team, points }),
+      onRemovePlayer: (nickname) => send({ type: 'removePlayer', nickname }),
+      onMovePlayer: (nickname, team) => send({ type: 'movePlayer', nickname, team }),
+    }
     return (
       <EntrancesContext value={entrances}>
         <ShowMomentsContext value={showMoments}>
@@ -21,6 +36,8 @@ export function App() {
               room={room}
               serverClockOffset={serverClockOffset}
               onBuzz={() => send({ type: 'buzz' })}
+              interventions={interventions}
+              problem={problem}
             />
           )}
           {room.phase === 'ROUND_BREAK' && (
@@ -28,6 +45,8 @@ export function App() {
               room={room}
               onDeclareReady={() => send({ type: 'declareReady' })}
               onStartNextRound={() => send({ type: 'startNextRound' })}
+              interventions={interventions}
+              problem={problem}
             />
           )}
           {room.phase === 'RESULT' && (

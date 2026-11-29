@@ -9,4 +9,6 @@ public record MatchView(
     RoundView round,
     @Nullable Team winner,
     @Nullable UpcomingRoundView upcoming,
-    List<String> ready) {}
+    List<String> ready,
+    @Nullable PauseView pause,
+    boolean roundSkipped) {}

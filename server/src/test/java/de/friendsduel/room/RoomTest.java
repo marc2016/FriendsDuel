@@ -10,6 +10,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 class RoomTest {
 
@@ -66,7 +68,12 @@ class RoomTest {
   void theRoomAdminCannotRemoveThemselves() {
     Room room = Room.openedBy("ABCDE", new Nickname("Anna"), Team.RED);
 
-    assertThatThrownBy(() -> room.withPlayerRemovedBy(new Nickname("Anna"), new Nickname("Anna")))
+    assertThatThrownBy(() ->
+            room.withPlayerRemovedBy(
+                new Nickname("Anna"),
+                new Nickname("Anna"),
+                Instant.EPOCH,
+                BuzzForPointsRound::start))
         .isInstanceOf(RejectionException.class)
         .hasMessage("Du kannst dich nicht selbst entfernen.");
   }
@@ -527,7 +534,8 @@ class RoomTest {
   void aPlayerRemovedDuringTheEveningNoLongerStandsInTheOrderOfTheTeam() {
     Room inBreak = inRoundBreakOfAnnaInRedAndBenAndCleoInBlue();
 
-    Room withoutBen = inBreak.withPlayerRemovedBy(ANNA, BEN);
+    Room withoutBen =
+        inBreak.withPlayerRemovedBy(ANNA, BEN, Instant.EPOCH, BuzzForPointsRound::start).room();
 
     assertThat(withoutBen.match().turnOrder().order().get(Team.BLUE)).containsExactly(CLEO);
   }
@@ -576,7 +584,8 @@ class RoomTest {
         secondRoundWithCleoInFront
             .withRoundActionBy(ANNA, RoundAction.BUZZ)
             .room()
-            .withPlayerRemovedBy(ANNA, CLEO)
+            .withPlayerRemovedBy(ANNA, CLEO, Instant.EPOCH, BuzzForPointsRound::start)
+            .room()
             .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start);
 
     assertThat(frontOf(thirdRound, Team.BLUE)).isEqualTo(DORA);
@@ -598,7 +607,8 @@ class RoomTest {
         thirdRoundWithDoraInFront
             .withRoundActionBy(ANNA, RoundAction.BUZZ)
             .room()
-            .withPlayerRemovedBy(ANNA, DORA)
+            .withPlayerRemovedBy(ANNA, DORA, Instant.EPOCH, BuzzForPointsRound::start)
+            .room()
             .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start);
 
     assertThat(frontOf(fourthRound, Team.BLUE)).isEqualTo(BEN);
@@ -610,7 +620,8 @@ class RoomTest {
         inRoundBreakOfAnnaInRedAndBenAndCleoInBlue()
             .withReadyDeclaredBy(BEN, Instant.EPOCH, BuzzForPointsRound::start);
 
-    Room withoutBen = benReady.withPlayerRemovedBy(ANNA, BEN);
+    Room withoutBen =
+        benReady.withPlayerRemovedBy(ANNA, BEN, Instant.EPOCH, BuzzForPointsRound::start).room();
 
     assertThat(withoutBen.match().ready()).isEmpty();
   }
@@ -622,6 +633,232 @@ class RoomTest {
     Room withDora = result.joinedBy(DORA, Team.BLUE);
 
     assertThat(withDora.match().turnOrder().order()).isEqualTo(result.match().turnOrder().order());
+  }
+
+  @Test
+  void whileTheEveningIsPausedNoPlayerIsAllowedAnAction() {
+    Room paused =
+        inRoundBreakOfAnnaInRedAndBenAndCleoInBlue()
+            .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start)
+            .pausedBy(ANNA, Instant.EPOCH);
+
+    assertThat(paused.allows(BEN, RoundAction.BUZZ)).isFalse();
+  }
+
+  @Test
+  void aPlayerWithoutTheRoleRoomAdminCannotPauseTheEvening() {
+    Room inBreak = inRoundBreakOfAnnaInRedAndBenAndCleoInBlue();
+
+    assertThatThrownBy(() -> inBreak.pausedBy(BEN, Instant.EPOCH))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Das darf nur der Raum-Admin.");
+  }
+
+  @Test
+  void theLobbyCannotBePaused() {
+    Room lobby = Room.openedBy("ABCDE", ANNA, Team.RED);
+
+    assertThatThrownBy(() -> lobby.pausedBy(ANNA, Instant.EPOCH))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Gerade läuft kein Abend.");
+  }
+
+  @Test
+  void anEveningThatIsPausedCannotBePausedAgain() {
+    Room paused = inRoundBreakOfAnnaInRedAndBenAndCleoInBlue().pausedBy(ANNA, Instant.EPOCH);
+
+    assertThatThrownBy(() -> paused.pausedBy(ANNA, Instant.EPOCH))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Das Spiel ist schon angehalten.");
+  }
+
+  @Test
+  void anEveningThatIsNotPausedCannotBeResumed() {
+    Room inBreak = inRoundBreakOfAnnaInRedAndBenAndCleoInBlue();
+
+    assertThatThrownBy(() -> inBreak.resumedBy(ANNA, Instant.EPOCH))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Das Spiel ist nicht angehalten.");
+  }
+
+  @Test
+  void aReadyDeclarationWhileTheEveningIsPausedIsRejected() {
+    Room paused = inRoundBreakOfAnnaInRedAndBenAndCleoInBlue().pausedBy(ANNA, Instant.EPOCH);
+
+    assertThatThrownBy(
+            () -> paused.withReadyDeclaredBy(BEN, Instant.EPOCH, BuzzForPointsRound::start))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Das Spiel ist angehalten.");
+  }
+
+  @Test
+  void theNextRoundCannotBeStartedWhileTheEveningIsPaused() {
+    Room paused = inRoundBreakOfAnnaInRedAndBenAndCleoInBlue().pausedBy(ANNA, Instant.EPOCH);
+
+    assertThatThrownBy(
+            () -> paused.withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Das Spiel ist angehalten.");
+  }
+
+  @Test
+  void
+      whenTheLastConnectedPlayerOfATeamDisconnectsInTheRoundBreakTheNextRoundDoesNotBeginAlthoughEveryoneElseIsReady() {
+    Room annaReady =
+        Room.openedBy("ABCDE", ANNA, Team.RED)
+            .joinedBy(BEN, Team.BLUE)
+            .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
+            .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 20))
+            .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start)
+            .withRoundActionBy(BEN, RoundAction.BUZZ)
+            .room()
+            .withReadyDeclaredBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start);
+
+    Room afterwards =
+        annaReady
+            .withPlayerAway(BEN, Instant.EPOCH)
+            .withNextRoundIfEveryConnectedPlayerIsReady(Instant.EPOCH, BuzzForPointsRound::start);
+
+    assertThat(afterwards.phase()).isEqualTo(RoomPhase.ROUND_BREAK);
+    assertThat(afterwards.isPaused()).isTrue();
+  }
+
+  @Test
+  void afterResumingWithoutATeamTheGamePausesAgainOnceThatTeamWasBackAndIsMissingAgain() {
+    Room resumedWithoutBlue =
+        roundOfAnnaInRedAndBenInBlue()
+            .withPlayerAway(BEN, Instant.EPOCH)
+            .resumedBy(ANNA, Instant.EPOCH);
+
+    Room afterwards = resumedWithoutBlue.withPlayerBack(BEN).withPlayerAway(BEN, Instant.EPOCH);
+
+    assertThat(afterwards.isPaused()).isTrue();
+  }
+
+  @Test
+  void afterResumingWithoutATeamTheGamePausesAgainOnceAPlayerJoinedThatTeamAndIsMissingAgain() {
+    Room resumedWithoutBlue =
+        roundOfAnnaInRedAndBenInBlue()
+            .withPlayerAway(BEN, Instant.EPOCH)
+            .resumedBy(ANNA, Instant.EPOCH);
+
+    Room afterwards =
+        resumedWithoutBlue.joinedBy(CLEO, Team.BLUE).withPlayerAway(CLEO, Instant.EPOCH);
+
+    assertThat(afterwards.isPaused()).isTrue();
+  }
+
+  @Test
+  void afterResumingWithoutATeamTheGameDoesNotPauseForThatTeamInTheNextRoundEither() {
+    Room nextRoundWithoutBlue =
+        roundOfAnnaInRedAndBenInBlue()
+            .joinedBy(CLEO, Team.RED)
+            .withPlayerAway(BEN, Instant.EPOCH)
+            .resumedBy(ANNA, Instant.EPOCH)
+            .withRoundActionBy(ANNA, RoundAction.BUZZ)
+            .room()
+            .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start);
+
+    Room afterwards = nextRoundWithoutBlue.withPlayerAway(CLEO, Instant.EPOCH);
+
+    assertThat(afterwards.isPaused()).isFalse();
+  }
+
+  @Test
+  void theTimeThatAPauseAddedToARoundDoesNotCarryOverToTheTimeLimitOfTheNextRound() {
+    Instant start = Instant.parse("2026-11-28T20:00:00Z");
+    Instant later = start.plusSeconds(600);
+    Room firstRoundPausedForAMinute =
+        Room.openedBy("ABCDE", ANNA, Team.RED)
+            .joinedBy(BEN, Team.BLUE)
+            .withPlaylistEntryAddedBy(ANNA, "timeUpForPoints", Map.of("points", 10))
+            .withPlaylistEntryAddedBy(ANNA, "timeUpForPoints", Map.of("points", 10))
+            .startedBy(ANNA, start, 7, TimeUpForPointsRound::start)
+            .pausedBy(ANNA, start)
+            .resumedBy(ANNA, start.plusSeconds(60));
+
+    Room secondRound =
+        firstRoundPausedForAMinute
+            .withRoundTimeUpIfDue(start.plusSeconds(70))
+            .room()
+            .withNextRoundStartedBy(ANNA, later, TimeUpForPointsRound::start);
+
+    assertThat(secondRound.roundDeadline()).contains(later.plus(TimeUpForPointsRound.TIME_LIMIT));
+  }
+
+  @Test
+  void noRoundCanBeSkippedDuringTheRoundBreak() {
+    Room inBreak = inRoundBreakOfAnnaInRedAndBenAndCleoInBlue();
+
+    assertThatThrownBy(() -> inBreak.withRoundSkippedBy(ANNA))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Gerade läuft keine Runde.");
+  }
+
+  @ParameterizedTest
+  @ValueSource(ints = {0, 99_999})
+  void theRoomAdminCanSetTheScoreOfATeamToTheLimitsOfTheAllowedRange(int points) {
+    Room inBreak = inRoundBreakOfAnnaInRedAndBenAndCleoInBlue();
+
+    Room afterwards = inBreak.withScoreSetBy(ANNA, Team.BLUE, points).room();
+
+    assertThat(afterwards.match().scores()).isEqualTo(Map.of(Team.RED, 0, Team.BLUE, points));
+  }
+
+  @Test
+  void theScoreCannotBeSetInTheLobby() {
+    Room lobby = Room.openedBy("ABCDE", ANNA, Team.RED);
+
+    assertThatThrownBy(() -> lobby.withScoreSetBy(ANNA, Team.RED, 10))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Gerade läuft kein Abend.");
+  }
+
+  @Test
+  void whenTheRoomAdminSkipsTheLastRoundWhileTheEveningIsPausedTheResultIsNotPaused() {
+    Room lastRoundPaused =
+        inRoundBreakOfAnnaInRedAndBenAndCleoInBlue()
+            .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start)
+            .pausedBy(ANNA, Instant.EPOCH);
+
+    Room result = lastRoundPaused.withRoundSkippedBy(ANNA);
+
+    assertThat(result.phase()).isEqualTo(RoomPhase.RESULT);
+    assertThat(result.isPaused()).isFalse();
+  }
+
+  @Test
+  void
+      aPlayerMovedByTheRoomAdminInTheRoundBreakBelongsToTheOtherTeamFromTheNextRoundAtTheEndOfItsOrder() {
+    Room inBreak =
+        Room.openedBy("ABCDE", ANNA, Team.RED)
+            .joinedBy(BEN, Team.BLUE)
+            .joinedBy(CLEO, Team.BLUE)
+            .joinedBy(DORA, Team.RED)
+            .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
+            .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
+            .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start)
+            .withRoundActionBy(ANNA, RoundAction.BUZZ)
+            .room();
+
+    Room nextRound =
+        inBreak
+            .withPlayerMovedBy(ANNA, BEN, Team.RED)
+            .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start);
+
+    assertThat(nextRound.teamOf(BEN)).contains(Team.RED);
+    assertThat(nextRound.match().turnOrder().order())
+        .isEqualTo(Map.of(Team.RED, List.of(ANNA, DORA, BEN), Team.BLUE, List.of(CLEO)));
+    assertThat(lineUpOf(nextRound, Team.RED)).contains(BEN);
+    assertThat(lineUpOf(nextRound, Team.BLUE)).containsExactly(CLEO);
+  }
+
+  private static Room roundOfAnnaInRedAndBenInBlue() {
+    return Room.openedBy("ABCDE", ANNA, Team.RED)
+        .joinedBy(BEN, Team.BLUE)
+        .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
+        .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 20))
+        .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start);
   }
 
   private static Room roundsOfAnnaInRedAndBenCleoAndDoraInBlue(int rounds) {

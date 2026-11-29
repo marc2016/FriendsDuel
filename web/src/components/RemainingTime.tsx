@@ -4,11 +4,17 @@ type RemainingTimeProps = {
   timeLimitStart: number
   deadline: number
   serverClockOffset: number
+  pausedAt?: number
 }
 
-export function RemainingTime({ timeLimitStart, deadline, serverClockOffset }: RemainingTimeProps) {
+export function RemainingTime({
+  timeLimitStart,
+  deadline,
+  serverClockOffset,
+  pausedAt,
+}: RemainingTimeProps) {
   const serverNow = useServerNow(serverClockOffset)
-  const remainingMillis = Math.max(0, deadline - serverNow)
+  const remainingMillis = Math.max(0, deadline - (pausedAt ?? serverNow))
   const seconds = Math.ceil(remainingMillis / 1000)
   const percent = Math.min(100, Math.round((remainingMillis / (deadline - timeLimitStart)) * 100))
 

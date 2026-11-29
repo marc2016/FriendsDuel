@@ -313,7 +313,7 @@ class RoomSocketHandlerTest {
   }
 
   @Test
-  void aBrowserReturningWithTheKeyOfASavedRoomThatWasNotRestoredSitsInNoRoomAndMayOpenOne()
+  void aBrowserReturningWithTheKeyOfASavedRoomThatWasNotRestoredIsToldSoAndMayOpenARoom()
       throws Exception {
     RoomSocketHandler handlerWithKeyOfMissingRoom = handlerWithSeatKeyOfAMissingRoom();
     WebSocketSession browser = mock(WebSocketSession.class);
@@ -323,7 +323,9 @@ class RoomSocketHandlerTest {
     JsonNode answer = lastMessageTo(browser);
     handlerWithKeyOfMissingRoom.handleMessage(browser, new TextMessage(OPEN_ROOM_AS_ANNA));
 
-    assertThat(answer.get("type").asString()).isEqualTo("roomLeft");
+    assertThat(answer.get("type").asString()).isEqualTo("rejected");
+    assertThat(answer.get("message").asString())
+        .isEqualTo("Dieser Raum ist gerade nicht verfügbar.");
     assertThat(lastMessageTo(browser).findValuesAsString("nickname")).containsExactly("Anna");
   }
 

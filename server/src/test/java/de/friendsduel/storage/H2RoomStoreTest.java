@@ -75,6 +75,19 @@ class H2RoomStoreTest {
   }
 
   @Test
+  void holdsTheCodeOfASavedRoomWhoseRoundTypeIsNoLongerOfferedButNotOfADeletedOne() {
+    Instant savedAt = Instant.parse("2026-11-28T20:00:08Z");
+    store.save(roomInARunningRound(savedAt), savedAt);
+    store.save(Room.openedBy("FGHJK", BEN, Team.BLUE), savedAt);
+    store.delete("FGHJK");
+
+    var storeWithoutTheRoundType = new H2RoomStore(jdbc, JSON, new RoundTypes(List.of(), JSON));
+
+    assertThat(storeWithoutTheRoundType.holds("ABCDE")).isTrue();
+    assertThat(storeWithoutTheRoundType.holds("FGHJK")).isFalse();
+  }
+
+  @Test
   void aRoomSavedPausedBeforePausesKeptTheirCauseComesBackPaused() {
     Instant savedAt = Instant.parse("2026-11-28T20:00:08Z");
     store.save(roomInARunningRound(savedAt), savedAt);

@@ -74,6 +74,33 @@ class RestartAcceptanceTest {
   }
 
   @Test
+  void afterARestartDuringTheEveningEveryoneSeesWhichTeamHasNotReturned() throws Exception {
+    String sessionKeyOfAnna;
+    ConfigurableApplicationContext server = startServer(new ArtificialTime());
+    try (var anna = BrowserConnection.open(portOf(server));
+        var ben = BrowserConnection.open(portOf(server))) {
+      String code = anna.openRoom("Anna");
+      ben.joinRoom(code, "Ben", "BLUE");
+      anna.nextMessage();
+      anna.addTestRound(10);
+      skipViews(1, anna, ben);
+      anna.startEvening();
+      skipViews(1, anna, ben);
+      sessionKeyOfAnna = anna.sessionKey();
+
+      server.close();
+    }
+    try (var restarted = startServer(new ArtificialTime());
+        var anna = BrowserConnection.open(portOf(restarted))) {
+      JsonNode pause = anna.returnToSeat(sessionKeyOfAnna).get("match").get("pause");
+
+      assertThat(pause.get("missingTeams").valueStream().map(JsonNode::asString))
+          .containsExactly("BLUE");
+      assertThat(pause.get("forMissingTeam").asBoolean()).isFalse();
+    }
+  }
+
+  @Test
   void theRoleRoomAdminPassesToAReturnedPlayerWhenTheAdminDoesNotReturnWithinTwoMinutesOfARestart()
       throws Exception {
     String sessionKeyOfBen;

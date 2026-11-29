@@ -23,4 +23,9 @@ public final class InMemoryRoomStore implements RoomStore {
   public List<SavedRoom> all() {
     return List.copyOf(saved.values());
   }
+
+  @Override
+  public boolean holds(String code) {
+    return saved.containsKey(code);
+  }
 }

@@ -145,7 +145,7 @@ describe('SpectatorPage', () => {
   })
 
   it('says when the evening is paused, in a round as in the round break', () => {
-    const pause = { since: 1_000_000, missingTeams: [] }
+    const pause = { since: 1_000_000, missingTeams: [], forMissingTeam: false }
     for (const room of [roundSeenByAScreen, roundBreakSeenByAScreen]) {
       const { unmount } = render(
         <SpectatorPage
@@ -168,7 +168,7 @@ describe('SpectatorPage', () => {
           match: {
             ...match,
             round: { ...match.round, atTurn: [], everyoneAtTurn: false },
-            pause: { since: 1_000_000, missingTeams: [] },
+            pause: { since: 1_000_000, missingTeams: [], forMissingTeam: false },
           },
         }}
         serverClockOffset={0}

@@ -144,7 +144,7 @@ class PauseAcceptanceTest {
   }
 
   @Test
-  void aGamePausedByTheRoomAdminIsNotShownAsPausedForATeamThatGoesMissingAfterwards()
+  void aGamePausedByTheRoomAdminNamesATeamThatGoesMissingAfterwardsButNotAsTheReasonForThePause()
       throws Exception {
     try (var anna = BrowserConnection.open(port);
         var ben = BrowserConnection.open(port)) {
@@ -154,9 +154,10 @@ class PauseAcceptanceTest {
 
       ben.loseConnection();
 
-      JsonNode viewOfAnna = anna.nextView();
-      assertThat(viewOfAnna.get("match").get("pause").isNull()).isFalse();
-      assertThat(viewOfAnna.at("/match/pause/missingTeams").valueStream()).isEmpty();
+      JsonNode pause = anna.nextView().get("match").get("pause");
+      assertThat(pause.get("missingTeams").valueStream().map(JsonNode::asString))
+          .containsExactly("BLUE");
+      assertThat(pause.get("forMissingTeam").asBoolean()).isFalse();
     }
   }
 

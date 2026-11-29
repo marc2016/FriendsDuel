@@ -117,7 +117,8 @@ final class RoomProjection {
         room.isPaused()
             ? new PauseView(
                 match.pauses().pausedSince().toEpochMilli(),
-                match.pauses().isForMissingTeam() ? room.missingTeams() : List.of())
+                room.missingTeams(),
+                match.pauses().isForMissingTeam())
             : null,
         match.roundSkipped());
   }

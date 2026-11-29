@@ -123,7 +123,10 @@ describe('RoundBreakPage', () => {
 
   it('tells every player that the game is paused and takes no ready declaration meanwhile', () => {
     renderRoundBreak({
-      room: seenBy(withMatch({ pause: { since: 0, missingTeams: [] } }), 'Anna'),
+      room: seenBy(
+        withMatch({ pause: { since: 0, missingTeams: [], forMissingTeam: false } }),
+        'Anna',
+      ),
     })
 
     expect(screen.getByRole('status')).toHaveTextContent('Das Spiel ist angehalten.')

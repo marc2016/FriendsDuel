@@ -650,6 +650,24 @@ describe('App', () => {
     expect(FakeWebSocket.latest.sent).toEqual([])
   })
 
+  it('keeps its seat for later and says so when the room of the seat is not available right now', () => {
+    const firstVisit = render(<App />)
+    act(() => FakeWebSocket.latest.receive({ type: 'seatGranted', sessionKey: 's3cret' }))
+    act(() =>
+      FakeWebSocket.latest.receive({
+        type: 'rejected',
+        message: 'Dieser Raum ist gerade nicht verfügbar.',
+      }),
+    )
+    expect(screen.getByRole('alert')).toHaveTextContent('Dieser Raum ist gerade nicht verfügbar.')
+    firstVisit.unmount()
+
+    render(<App />)
+    act(() => FakeWebSocket.latest.open())
+
+    expect(FakeWebSocket.latest.sent).toEqual([{ type: 'returnToSeat', sessionKey: 's3cret' }])
+  })
+
   it('asks the server to move or remove a player when the room admin says so', async () => {
     const user = userEvent.setup()
     render(<App />)
@@ -829,6 +847,36 @@ describe('App', () => {
     expect(FakeWebSocket.latest.sent).toEqual([{ type: 'buzz' }])
   })
 
+  it('shows no rejection of a buzz that the server answers only after the round ended', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    act(() => FakeWebSocket.latest.receive(ROUND_OF_ANNA_AND_BEN))
+    await user.click(screen.getByRole('button', { name: 'Buzzer' }))
+
+    act(() => FakeWebSocket.latest.receive(ROUND_BREAK_BEFORE_THE_SECOND_ROUND))
+    act(() =>
+      FakeWebSocket.latest.receive({ type: 'rejected', message: 'Das ist gerade nicht erlaubt.' }),
+    )
+
+    expect(screen.getByRole('region', { name: 'Als Nächstes' })).toBeInTheDocument()
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+  })
+
+  it('no longer shows a rejection once the evening moves on to the next phase', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    act(() => FakeWebSocket.latest.receive(ROUND_BREAK_BEFORE_THE_SECOND_ROUND))
+    await user.click(screen.getByRole('button', { name: 'Bereit' }))
+    act(() =>
+      FakeWebSocket.latest.receive({ type: 'rejected', message: 'Das Spiel ist angehalten.' }),
+    )
+    expect(screen.getByRole('alert')).toHaveTextContent('Das Spiel ist angehalten.')
+
+    act(() => FakeWebSocket.latest.receive(RESULT_WITH_RED_AT_30))
+
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+  })
+
   it('shows the round break once the server reports it and tells the server when the player is ready', async () => {
     const user = userEvent.setup()
     render(<App />)
@@ -896,7 +944,7 @@ describe('App', () => {
             ...ROUND_BREAK_BEFORE_THE_SECOND_ROUND,
             match: {
               ...ROUND_BREAK_BEFORE_THE_SECOND_ROUND.match!,
-              pause: { since: SERVER_TIME, missingTeams: [] },
+              pause: { since: SERVER_TIME, missingTeams: [], forMissingTeam: false },
             },
           },
           'Anna',

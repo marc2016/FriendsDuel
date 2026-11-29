@@ -48,6 +48,15 @@ class H2RoomStore implements RoomStore {
         .toList();
   }
 
+  @Override
+  public boolean holds(String code) {
+    return jdbc.sql("SELECT COUNT(*) FROM rooms WHERE code = ?")
+            .param(code)
+            .query(Integer.class)
+            .single()
+        > 0;
+  }
+
   // A room whose round type is no longer offered, say because the operator switched the test round
   // off, stays saved and comes back once its round type is offered again.
   private Optional<SavedRoom> readable(String saved) {

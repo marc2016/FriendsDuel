@@ -162,13 +162,15 @@ class RoomSocketHandler extends TextWebSocketHandler {
       case ReturnToSeat returnToSeat -> {
         participants.requireInNoRoom(session);
         String sessionKey = returnToSeat.sessionKey();
-        participants
-            .seatHeldWith(sessionKey)
-            .map(Seat::roomCode)
-            .filter(rooms::contains)
-            .ifPresentOrElse(
-                roomCode -> inTurnOf(roomCode, () -> resumeSeat(session, sessionKey)),
-                () -> tellWhyThereIsNoSeat(session, sessionKey));
+        Optional<String> roomCode = participants.seatHeldWith(sessionKey).map(Seat::roomCode);
+        if (roomCode.isEmpty()) {
+          tellWhyThereIsNoSeat(session, sessionKey);
+        } else if (!rooms.contains(roomCode.get())) {
+          // The room was left out at the restart; the browser keeps its key for when it is back.
+          throw new RejectionException("Dieser Raum ist gerade nicht verfügbar.");
+        } else {
+          inTurnOf(roomCode.get(), () -> resumeSeat(session, sessionKey));
+        }
       }
       case WatchRoom watchRoom -> {
         participants.requireInNoRoom(session);

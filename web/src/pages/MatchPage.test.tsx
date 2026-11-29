@@ -128,7 +128,9 @@ describe('MatchPage', () => {
   })
 
   it('keeps the remaining time where it stood when the game was paused', () => {
-    renderMatch({ room: withMatch({ pause: { since: 1_003_000, missingTeams: [] } }) })
+    renderMatch({
+      room: withMatch({ pause: { since: 1_003_000, missingTeams: [], forMissingTeam: false } }),
+    })
 
     expect(screen.getByRole('timer', { name: 'Restzeit' })).toHaveTextContent('12 s')
   })
@@ -138,7 +140,10 @@ describe('MatchPage', () => {
     renderMatch({
       room: {
         ...paused,
-        match: { ...paused.match!, pause: { since: 1_003_000, missingTeams: [] } },
+        match: {
+          ...paused.match!,
+          pause: { since: 1_003_000, missingTeams: [], forMissingTeam: false },
+        },
       },
     })
 
@@ -146,13 +151,31 @@ describe('MatchPage', () => {
   })
 
   it('tells every player that the game is paused', () => {
-    renderMatch({ room: withMatch({ pause: { since: 1_003_000, missingTeams: [] } }) })
+    renderMatch({
+      room: withMatch({ pause: { since: 1_003_000, missingTeams: [], forMissingTeam: false } }),
+    })
 
     expect(screen.getByRole('status')).toHaveTextContent('Das Spiel ist angehalten.')
   })
 
+  it('names a team that went missing while the game was paused for another reason', () => {
+    renderMatch({
+      room: withMatch({
+        pause: { since: 1_003_000, missingTeams: ['BLUE'], forMissingTeam: false },
+      }),
+    })
+
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'Das Spiel ist angehalten. Team Blau fehlt.',
+    )
+  })
+
   it('tells every player that the game is paused because a team is missing', () => {
-    renderMatch({ room: withMatch({ pause: { since: 1_003_000, missingTeams: ['BLUE'] } }) })
+    renderMatch({
+      room: withMatch({
+        pause: { since: 1_003_000, missingTeams: ['BLUE'], forMissingTeam: true },
+      }),
+    })
 
     expect(screen.getByRole('status')).toHaveTextContent(
       'Das Spiel ist angehalten, weil Team Blau fehlt.',
@@ -179,7 +202,9 @@ describe('MatchPage', () => {
 
   it('names both teams in the plural when both are missing', () => {
     renderMatch({
-      room: withMatch({ pause: { since: 1_003_000, missingTeams: ['RED', 'BLUE'] } }),
+      room: withMatch({
+        pause: { since: 1_003_000, missingTeams: ['RED', 'BLUE'], forMissingTeam: true },
+      }),
     })
 
     expect(screen.getByRole('status')).toHaveTextContent(

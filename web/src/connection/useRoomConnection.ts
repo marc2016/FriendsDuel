@@ -24,6 +24,11 @@ const changesOfTheRoom = new Set<ServerMessageUnion['type']>([
   'roundEffect',
 ])
 
+// The phase and the round of a room; a rejection belongs to the stage in which its action was taken.
+function stageOf(view: RoomView | undefined) {
+  return view && `${view.phase}:${view.match?.round.number ?? ''}`
+}
+
 export function useRoomConnection() {
   const socket = useRef<WebSocket | null>(null)
   const [watchedCode, setWatchedCode] = useState(watchedRoomCode)
@@ -35,6 +40,8 @@ export function useRoomConnection() {
   const [foundRoomCode, setFoundRoomCode] = useState<string>()
   const [problem, setProblem] = useState<string>()
   const [notice, setNotice] = useState<string>()
+  const shownStage = useRef<string>(undefined)
+  const stageOfOwnAction = useRef<string>(undefined)
 
   useEffect(() => {
     let givenUp = false
@@ -82,9 +89,13 @@ export function useRoomConnection() {
         forgetSessionKey()
         forgetShownRoom()
       }
+      const answersAnEarlierStage = () =>
+        stageOfOwnAction.current !== undefined && stageOfOwnAction.current !== shownStage.current
       connection.addEventListener('message', (event: MessageEvent<string>) => {
         const message = JSON.parse(event.data) as ServerMessageUnion
-        if (!changesOfTheRoom.has(message.type)) {
+        if (message.type === 'rejected' && answersAnEarlierStage()) {
+          setProblem(undefined)
+        } else if (!changesOfTheRoom.has(message.type)) {
           setProblem(message.type === 'rejected' ? message.message : undefined)
         }
         if (message.type === 'rejected' && watchUnanswered.current) {
@@ -98,6 +109,10 @@ export function useRoomConnection() {
           setShowMoments([])
           setEntrances(entrancesBetween(previousView, message))
           previousView = message
+          if (stageOf(message) !== shownStage.current) {
+            setProblem(undefined)
+          }
+          shownStage.current = stageOf(message)
         } else if (message.type === 'scoreChanged' || message.type === 'roundEffect') {
           const numbered = { id: ++showMomentsSoFar, moment: message }
           setShowMoments((earlier) => [...earlier, numbered])
@@ -137,6 +152,7 @@ export function useRoomConnection() {
 
   const send = useCallback((message: ClientMessageUnion) => {
     setProblem(undefined)
+    stageOfOwnAction.current = shownStage.current
     sendOver(socket.current, message, () => setProblem(NO_CONNECTION))
   }, [])
 

@@ -46,7 +46,7 @@ public class RoomRegistry implements AutoCloseable {
       Room room =
           Room.openedBy(codeSource.get(), nickname, team)
               .withOpenedAndLastActiveAt(clock.instant());
-      if (roomsByCode.putIfAbsent(room.code(), room) == null) {
+      if (!store.holds(room.code()) && roomsByCode.putIfAbsent(room.code(), room) == null) {
         return saved(room);
       }
     }

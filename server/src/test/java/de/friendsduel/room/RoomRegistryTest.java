@@ -36,6 +36,17 @@ class RoomRegistryTest {
   }
 
   @Test
+  void doesNotGiveANewRoomTheCodeOfASavedRoomThatWasLeftOutAtTheRestart() {
+    var codes = List.of("AAAAA", "BBBBB").iterator();
+    var registry =
+        new RoomRegistry(codes::next, new StoreHoldingAnUnreadableRoom(), Clock.systemUTC());
+
+    Room opened = registry.open(new Nickname("Anna"), Team.RED);
+
+    assertThat(opened.code()).isEqualTo("BBBBB");
+  }
+
+  @Test
   void treatsAMissingCodeAsARoomThatDoesNotExist() {
     var registry = new RoomRegistry(new InMemoryRoomStore(), Clock.systemUTC());
 
@@ -67,5 +78,24 @@ class RoomRegistryTest {
     Room unchanged = registry.change(code, room -> room);
 
     assertThat(unchanged.lastActivityAt()).isEqualTo(opening);
+  }
+
+  private static final class StoreHoldingAnUnreadableRoom implements RoomStore {
+
+    @Override
+    public void save(Room room, Instant savedAt) {}
+
+    @Override
+    public void delete(String code) {}
+
+    @Override
+    public List<SavedRoom> all() {
+      return List.of();
+    }
+
+    @Override
+    public boolean holds(String code) {
+      return code.equals("AAAAA");
+    }
   }
 }

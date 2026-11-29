@@ -63,7 +63,10 @@ describe('AdminBar', () => {
   it('lets the room admin resume a paused evening instead of pausing it again', async () => {
     const user = userEvent.setup()
     const onResume = vi.fn()
-    renderAdminBar({ onResume }, withMatch({ pause: { since: 1_000_000, missingTeams: [] } }))
+    renderAdminBar(
+      { onResume },
+      withMatch({ pause: { since: 1_000_000, missingTeams: [], forMissingTeam: false } }),
+    )
 
     await user.click(screen.getByRole('button', { name: 'Fortsetzen' }))
 

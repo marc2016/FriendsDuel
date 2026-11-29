@@ -16,8 +16,8 @@
 
 ## 3. Verbindung verlieren und auf den eigenen Platz zurückkehren
 
-- [ ] 3.1 Ein Spieler, dessen Gerät die Verbindung verliert, bleibt mit Platz und Team im Raum und ist für alle als abwesend erkennbar; derselbe Browser verbindet sich von selbst wieder und sitzt ohne erneute Eingabe auf demselben Platz mit dem aktuellen Stand. Prüfbar daran, dass der zweite Browser den getrennten Spieler als abwesend in seinem Team zeigt und dieser nach Unterbrechung und nach Neuladen der Seite wieder an seinem Platz ist.
-- [ ] 3.2 Der Platz hängt an einem geheimen Merkmal des Browsers, das nie ein anderes Gerät erreicht (design.md, Entscheidung 6); ein fremder Browser kann den Platz auch über den Spitznamen nicht übernehmen. Prüfbar daran, dass die von anderen Geräten empfangenen Daten dieses Merkmal nicht enthalten und ein Beitritt unter dem Namen eines vorhandenen Spielers als vergebener Name abgelehnt wird.
+- [x] 3.1 Ein Spieler, dessen Gerät die Verbindung verliert, bleibt mit Platz und Team im Raum und ist für alle als abwesend erkennbar; derselbe Browser verbindet sich von selbst wieder und sitzt ohne erneute Eingabe auf demselben Platz mit dem aktuellen Stand. Prüfbar daran, dass der zweite Browser den getrennten Spieler als abwesend in seinem Team zeigt und dieser nach Unterbrechung und nach Neuladen der Seite wieder an seinem Platz ist.
+- [x] 3.2 Der Platz hängt an einem geheimen Merkmal des Browsers, das nie ein anderes Gerät erreicht (design.md, Entscheidung 6); ein fremder Browser kann den Platz auch über den Spitznamen nicht übernehmen. Prüfbar daran, dass die von anderen Geräten empfangenen Daten dieses Merkmal nicht enthalten und ein Beitritt unter dem Namen eines vorhandenen Spielers als vergebener Name abgelehnt wird.
 
 ## 4. Raum-Admin ordnet die Lobby, und die Rolle wandert bei Ausfall weiter
 

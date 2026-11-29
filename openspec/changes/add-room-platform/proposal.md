@@ -15,7 +15,7 @@ Diese Änderung legt das Fundament: die Plattform, in die später Rundentypen al
 - **Selbstmoderierender Ablauf:** Zeitlimits laufen automatisch, zwischen den Runden wartet das Spiel, bis alle bereit sind. Der Raum-Admin kann pausieren, Runden überspringen, Punkte korrigieren und Spieler entfernen.
 - **Zwei Ansichten:** Das Handy zeigt alles und ist zugleich Buzzer und Eingabe. Ein Fernseher kann denselben Raum als Zuschaueransicht ohne Eingabe und ohne Platz im Team öffnen.
 - **Schnittstelle für Rundentypen:** Ein fester Vertrag, über den ein Rundentyp der Plattform mitteilt, wer dran ist, was jede Ansicht sieht und welches Team wie viele Punkte bekommt.
-- **Erscheinungsbild:** Moderne Spielshow mit dunkler Bühne und zwei Teamfarben, ruhiger und weniger verspielt als das Vorgängerspiel.
+- **Erscheinungsbild:** Spielshow im Geist des Vorgängerspiels: kräftige Anzeigeschrift, tiefblaue Bühne mit Gold-Akzenten und Lauflichtern, eigenes Logo und federnde Show-Momente (Einzelheiten in design.md, Entscheidung 9).
 - **Betrieb:** Zwei Docker-Container (Oberfläche und Server), gestartet per Compose.
 
 Nicht Teil dieser Änderung, sondern eigene spätere Änderungen:

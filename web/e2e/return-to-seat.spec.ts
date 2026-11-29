@@ -95,9 +95,10 @@ test('the secret of a browser reaches no other device, and another browser canno
   await followInvitation(ben, anna)
   await joinRoom(ben, 'Ben', 'Blau')
   await expect(playersIn(anna, 'Blau')).toHaveText(['Ben'])
-  const [{ localStorage: rememberedByBen }] = (await deviceOfBen.storageState()).origins
-  expect(rememberedByBen).toHaveLength(1)
-  const secretOfBen = rememberedByBen[0].value
+  const secretOfBen = await ben.evaluate(() =>
+    window.localStorage.getItem('friendsduel.sessionKey'),
+  )
+  expect(secretOfBen).toBeTruthy()
 
   await ben.close()
   await expect(seatOf(anna, 'Ben')).toContainText('Abwesend')
@@ -110,5 +111,5 @@ test('the secret of a browser reaches no other device, and another browser canno
   await expect(playersIn(anna, 'Blau')).toHaveText(['Ben'])
   await expect(playersIn(anna, 'Rot')).toHaveText(['Anna'])
   expect(receivedByAnna.join('\n')).toContain('"nickname":"Ben"')
-  expect(receivedByAnna.join('\n')).not.toContain(secretOfBen)
+  expect(receivedByAnna.join('\n')).not.toContain(secretOfBen!)
 })

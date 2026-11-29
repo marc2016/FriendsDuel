@@ -23,4 +23,30 @@ class RoomTest {
 
     assertThat(room.joinedBy(new Nickname("Spieler 12"), Team.BLUE).players()).hasSize(12);
   }
+
+  @Test
+  void marksOnlyThePlayerWhoLostTheConnectionAsNotConnected() {
+    Room room =
+        Room.openedBy("ABCDE", new Nickname("Anna"), Team.RED)
+            .joinedBy(new Nickname("Ben"), Team.BLUE);
+
+    Room withBenAway = room.withPlayerConnected(new Nickname("Ben"), false);
+
+    assertThat(withBenAway.players())
+        .containsExactly(
+            new Player(new Nickname("Anna"), Team.RED, true, true),
+            new Player(new Nickname("Ben"), Team.BLUE, false, false));
+  }
+
+  @Test
+  void aPlayerWhoIsMovedToTheOtherTeamWhileAwayStaysNotConnected() {
+    Room room =
+        Room.openedBy("ABCDE", new Nickname("Anna"), Team.RED)
+            .withPlayerConnected(new Nickname("Anna"), false);
+
+    Room withAnnaInBlue = room.withPlayerInTeam(new Nickname("Anna"), Team.BLUE);
+
+    assertThat(withAnnaInBlue.players())
+        .containsExactly(new Player(new Nickname("Anna"), Team.BLUE, true, false));
+  }
 }

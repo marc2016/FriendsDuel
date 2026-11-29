@@ -1,8 +1,10 @@
 package de.friendsduel.connection;
 
+import static java.lang.Thread.State.BLOCKED;
 import static java.util.concurrent.TimeUnit.MILLISECONDS;
 import static java.util.concurrent.TimeUnit.SECONDS;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.awaitility.Awaitility.await;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.atLeastOnce;
 import static org.mockito.Mockito.doAnswer;
@@ -12,8 +14,10 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import de.friendsduel.room.RoomRegistry;
+import java.io.IOException;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicReference;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.springframework.web.socket.CloseStatus;
@@ -30,6 +34,15 @@ class RoomSocketHandlerTest {
   private static final String OPEN_ROOM_AS_ANNA =
       """
       {"type":"openRoom","nickname":"Anna","team":"RED"}
+      """;
+
+  private static final String LEAVE_ROOM =
+      """
+      {"type":"leaveRoom"}
+      """;
+  private static final String CHANGE_TO_BLUE =
+      """
+      {"type":"changeTeam","team":"BLUE"}
       """;
 
   private final RoomSocketHandler handler =
@@ -61,11 +74,7 @@ class RoomSocketHandlerTest {
     receive(ben, joinRoom(lastMessageTo(anna).get("code").asString(), "Ben"));
     doThrow(new IllegalStateException("closed")).when(ben).sendMessage(any());
 
-    receive(
-        ben,
-        """
-        {"type":"leaveRoom"}
-        """);
+    receive(ben, LEAVE_ROOM);
 
     assertThat(lastMessageTo(anna).findValuesAsString("nickname")).containsExactly("Anna");
   }
@@ -92,18 +101,14 @@ class RoomSocketHandlerTest {
         .when(anna)
         .sendMessage(any());
 
-    receive(
-        anna,
-        """
-        {"type":"changeTeam","team":"BLUE"}
-        """);
+    receive(anna, CHANGE_TO_BLUE);
 
     assertThat(benJoinedWhileAnnaWasStillBeingShown).isFalse();
     assertThat(benJoined.await(5, SECONDS)).isTrue();
   }
 
   @Test
-  void aConnectionThatCannotBeWrittenToIsClosedInsteadOfLingeringWithoutASeat() throws Exception {
+  void aConnectionThatCannotBeShownAChangeOfItsRoomIsClosed() throws Exception {
     WebSocketSession anna = mock(WebSocketSession.class);
     WebSocketSession ben = mock(WebSocketSession.class);
     receive(anna, OPEN_ROOM_AS_ANNA);
@@ -192,6 +197,83 @@ class RoomSocketHandlerTest {
     assertThat(lastMessageTo(cleo).findValuesAsString("nickname"))
         .containsExactly("Anna", "Ben", "Cleo");
     verify(ben).close(CloseStatus.SERVER_ERROR);
+  }
+
+  @Test
+  void aBrowserThatReturnsWhileItsPlayerIsLeavingIsToldThatItSitsInNoRoom() throws Exception {
+    WebSocketSession anna = mock(WebSocketSession.class);
+    WebSocketSession ben = mock(WebSocketSession.class);
+    WebSocketSession benAgain = mock(WebSocketSession.class);
+    receive(anna, OPEN_ROOM_AS_ANNA);
+    receive(ben, joinRoom(lastMessageTo(anna).get("code").asString(), "Ben"));
+    String returnOfBen = returnToSeat(sessionKeyGrantedTo(ben));
+    var returning = new AtomicReference<Thread>();
+    doAnswer(
+            showingAnna -> {
+              returning.set(
+                  Thread.ofPlatform().start(() -> receiveUnchecked(benAgain, returnOfBen)));
+              await().atMost(5, SECONDS).until(() -> returning.get().getState() == BLOCKED);
+              receive(ben, LEAVE_ROOM);
+              return null;
+            })
+        .doNothing()
+        .when(anna)
+        .sendMessage(any());
+
+    receive(anna, CHANGE_TO_BLUE);
+    returning.get().join(5_000);
+
+    assertThat(lastMessageTo(benAgain).get("type").asString()).isEqualTo("roomLeft");
+  }
+
+  @Test
+  void aConnectionThatCannotBeToldThatItLeftTheRoomIsClosed() throws Exception {
+    WebSocketSession anna = mock(WebSocketSession.class);
+    WebSocketSession ben = mock(WebSocketSession.class);
+    receive(anna, OPEN_ROOM_AS_ANNA);
+    receive(ben, joinRoom(lastMessageTo(anna).get("code").asString(), "Ben"));
+    doThrow(new IllegalStateException("cannot write")).when(ben).sendMessage(any());
+
+    receive(ben, LEAVE_ROOM);
+
+    verify(ben).close(CloseStatus.SERVER_ERROR);
+  }
+
+  @Test
+  void aConnectionThatCannotBeToldTheRoomItAskedForIsClosed() throws Exception {
+    WebSocketSession anna = mock(WebSocketSession.class);
+    WebSocketSession visitor = mock(WebSocketSession.class);
+    receive(anna, OPEN_ROOM_AS_ANNA);
+    doThrow(new IOException("cannot write")).when(visitor).sendMessage(any());
+
+    receive(
+        visitor,
+        """
+        {"type":"findRoom","code":"%s"}
+        """
+            .formatted(lastMessageTo(anna).get("code").asString()));
+
+    verify(visitor).close(CloseStatus.SERVER_ERROR);
+  }
+
+  @Test
+  void aConnectionThatCannotBeToldWhyItWasRejectedIsClosed() throws Exception {
+    WebSocketSession visitor = mock(WebSocketSession.class);
+    doThrow(new IOException("cannot write")).when(visitor).sendMessage(any());
+
+    receive(visitor, LEAVE_ROOM);
+
+    verify(visitor).close(CloseStatus.SERVER_ERROR);
+  }
+
+  @Test
+  void aConnectionThatCannotBeToldThatItsSessionKeyHoldsNoSeatIsClosed() throws Exception {
+    WebSocketSession visitor = mock(WebSocketSession.class);
+    doThrow(new IOException("cannot write")).when(visitor).sendMessage(any());
+
+    receive(visitor, returnToSeat("made-up-key"));
+
+    verify(visitor).close(CloseStatus.SERVER_ERROR);
   }
 
   private void receiveUnchecked(WebSocketSession from, String json) {

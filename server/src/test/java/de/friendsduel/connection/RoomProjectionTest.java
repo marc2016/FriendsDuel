@@ -33,4 +33,19 @@ class RoomProjectionTest {
                     new PlayerView("Cleo", false, false, true))),
             new TeamView(Team.BLUE, "Blau", List.of(new PlayerView("Ben", false, true, true))));
   }
+
+  @Test
+  void lobbyViewShowsAPlayerWhoLostTheConnectionAsNotConnected() {
+    var anna = new Player(new Nickname("Anna"), Team.RED, true, true);
+    var ben = new Player(new Nickname("Ben"), Team.BLUE, false, false);
+    var room = new Room("ABCDE", List.of(anna, ben));
+
+    RoomView view = RoomProjection.viewFor(room, anna.nickname());
+
+    assertThat(view.teams())
+        .extracting(TeamView::players)
+        .containsExactly(
+            List.of(new PlayerView("Anna", true, true, true)),
+            List.of(new PlayerView("Ben", false, false, false)));
+  }
 }

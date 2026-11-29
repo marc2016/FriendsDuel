@@ -1,5 +1,6 @@
 package de.friendsduel.connection;
 
+import de.friendsduel.protocol.SeatGranted;
 import de.friendsduel.protocol.ServerMessage;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Room;
@@ -32,18 +33,20 @@ class Participants {
     this.json = json;
   }
 
-  String grantSeat(WebSocketSession session, Seat seat) {
+  // The key is sent without closing a connection that cannot take it: the view of the room follows
+  // at once, and showing that closes such a connection in the right order.
+  void seatWithNewSessionKey(WebSocketSession session, Seat seat) {
     String sessionKey = UUID.randomUUID().toString();
     seatsBySessionKey.put(sessionKey, seat);
-    seat(session, seat);
-    return sessionKey;
+    moveSeatTo(session, seat);
+    delivered(session, new SeatGranted(sessionKey));
   }
 
   Optional<Seat> seatHeldWith(String sessionKey) {
     return Optional.ofNullable(sessionKey).map(seatsBySessionKey::get);
   }
 
-  void seat(WebSocketSession session, Seat seat) {
+  void moveSeatTo(WebSocketSession session, Seat seat) {
     seats.values().removeIf(seat::equals);
     seats.put(session, seat);
   }
@@ -62,11 +65,14 @@ class Participants {
     }
   }
 
-  void giveUpSeat(WebSocketSession session) {
-    seatsBySessionKey.values().remove(seats.remove(session));
+  void surrenderSeatAndSessionKeyOf(WebSocketSession session) {
+    Seat seat = seats.remove(session);
+    if (seat != null) {
+      seatsBySessionKey.values().removeIf(seat::equals);
+    }
   }
 
-  boolean forget(WebSocketSession session) {
+  boolean vacateSeatStillHeldBy(WebSocketSession session) {
     return seats.remove(session) != null;
   }
 
@@ -77,18 +83,24 @@ class Participants {
     var unwritable = new ArrayList<WebSocketSession>();
     seats.forEach((session, seat) -> {
       if (seat.roomCode().equals(room.code())
-          && !tell(session, RoomProjection.viewFor(room, seat.nickname()))) {
+          && !delivered(session, RoomProjection.viewFor(room, seat.nickname()))) {
         unwritable.add(session);
       }
     });
     unwritable.forEach(Participants::closeQuietly);
   }
 
+  void reply(WebSocketSession session, ServerMessage message) {
+    if (!delivered(session, message)) {
+      closeQuietly(session);
+    }
+  }
+
   // A connection can break at any moment. That must not keep the remaining participants from
   // getting their view, nor fail the action of the player who caused it. Writing to a connection
   // that is closing is reported as an illegal state, sometimes while it still claims to be open;
   // one that stopped taking messages, like a phone with a locked screen, as an exceeded limit.
-  boolean tell(WebSocketSession session, ServerMessage message) {
+  private boolean delivered(WebSocketSession session, ServerMessage message) {
     try {
       send(session, message);
       return true;
@@ -107,7 +119,7 @@ class Participants {
     }
   }
 
-  void send(WebSocketSession session, ServerMessage message) throws IOException {
+  private void send(WebSocketSession session, ServerMessage message) throws IOException {
     writers
         .computeIfAbsent(
             session,
@@ -117,7 +129,7 @@ class Participants {
         .sendMessage(new TextMessage(json.writeValueAsString(message)));
   }
 
-  void disconnected(WebSocketSession session) {
+  void discardWriterOf(WebSocketSession session) {
     writers.remove(session);
   }
 }

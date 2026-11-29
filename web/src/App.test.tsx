@@ -4,6 +4,9 @@ import type { RoomView } from '@/generated/messages'
 import { App } from './App'
 import { FakeWebSocket } from './test/FakeWebSocket'
 
+const SESSION_KEY_STORAGE_NAME = 'friendsduel.sessionKey'
+const RECONNECT_DELAY_MILLIS = 1000
+
 const LOBBY_OF_ANNA_AND_BEN: RoomView = {
   type: 'roomView',
   code: 'K7PQM',
@@ -283,7 +286,7 @@ describe('App', () => {
   })
 
   it('first returns to its seat and then looks up the room of an invitation link', () => {
-    window.localStorage.setItem('friendsduel.sessionKey', 's3cret')
+    window.localStorage.setItem(SESSION_KEY_STORAGE_NAME, 's3cret')
     window.history.replaceState(null, '', '/r/K7PQM')
     render(<App />)
 
@@ -304,7 +307,7 @@ describe('App', () => {
       act(() => lostConnection.receive(LOBBY_OF_ANNA_AND_BEN))
 
       act(() => lostConnection.fail())
-      act(() => vi.advanceTimersByTime(1000))
+      act(() => vi.advanceTimersByTime(RECONNECT_DELAY_MILLIS))
 
       expect(FakeWebSocket.latest).not.toBe(lostConnection)
       act(() => FakeWebSocket.latest.open())

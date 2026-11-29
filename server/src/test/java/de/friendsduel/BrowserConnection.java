@@ -107,6 +107,10 @@ final class BrowserConnection implements AutoCloseable {
     return everythingReceived;
   }
 
+  void loseConnection() throws IOException {
+    session.close();
+  }
+
   @Override
   public void close() throws IOException {
     session.close();

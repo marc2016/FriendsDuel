@@ -19,13 +19,13 @@ class ReturnToSeatAcceptanceTest {
 
   @Test
   void playerWhoLosesTheConnectionIsShownAsAbsentToTheOthersAndKeepsTheSeat() throws Exception {
-    try (var anna = BrowserConnection.open(port)) {
-      BrowserConnection ben = BrowserConnection.open(port);
+    try (var anna = BrowserConnection.open(port);
+        var ben = BrowserConnection.open(port)) {
       String code = anna.openRoom("Anna");
       ben.joinRoom(code, "Ben", "BLUE");
       anna.nextMessage();
 
-      ben.close();
+      ben.loseConnection();
 
       JsonNode viewOfAnna = anna.nextMessage();
       assertThat(nicknamesIn(teamOf(viewOfAnna, "BLUE"))).containsExactly("Ben");
@@ -56,12 +56,12 @@ class ReturnToSeatAcceptanceTest {
   void sameBrowserThatConnectsAgainSitsOnItsSeatWithoutNewInputAndSeesTheCurrentState()
       throws Exception {
     try (var anna = BrowserConnection.open(port);
+        var ben = BrowserConnection.open(port);
         var benAgain = BrowserConnection.open(port)) {
-      BrowserConnection ben = BrowserConnection.open(port);
       String code = anna.openRoom("Anna");
       ben.joinRoom(code, "Ben", "BLUE");
       anna.nextMessage();
-      ben.close();
+      ben.loseConnection();
       anna.nextMessage();
       anna.send(
           """
@@ -108,12 +108,12 @@ class ReturnToSeatAcceptanceTest {
       throws Exception {
     try (var anna = BrowserConnection.open(port);
         var otherBrowser = BrowserConnection.open(port);
+        var marc = BrowserConnection.open(port);
         var marcAgain = BrowserConnection.open(port)) {
-      BrowserConnection marc = BrowserConnection.open(port);
       String code = anna.openRoom("Anna");
       marc.joinRoom(code, "Marc", "BLUE");
       anna.nextMessage();
-      marc.close();
+      marc.loseConnection();
       anna.nextMessage();
 
       JsonNode reply = otherBrowser.joinRoom(code, "Marc", "RED");
@@ -132,7 +132,12 @@ class ReturnToSeatAcceptanceTest {
       JsonNode reply = visitor.returnToSeat("made-up-key");
 
       assertThat(reply.get("type").asString()).isEqualTo("roomLeft");
+    }
+  }
 
+  @Test
+  void browserThatAsksForItsSeatWithoutASessionKeyIsToldThatItSitsInNoRoom() throws Exception {
+    try (var visitor = BrowserConnection.open(port)) {
       visitor.send(
           """
           {"type":"returnToSeat"}

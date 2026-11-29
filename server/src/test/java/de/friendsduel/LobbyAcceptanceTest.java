@@ -129,7 +129,7 @@ class LobbyAcceptanceTest {
           passerBy.joinRoom(code, "Gast " + number, "BLUE");
           anna.nextMessage();
         }
-        anna.nextMessage();
+        awaitViewThatShowsThePasserByAsAbsent(anna);
       }
 
       JsonNode viewOfCleo = cleo.joinRoom(code, "Cleo", "RED");
@@ -154,6 +154,11 @@ class LobbyAcceptanceTest {
         assertThat(ben.nextMessage().get("type").asString()).isEqualTo("roomView");
       }
     }
+  }
+
+  private static void awaitViewThatShowsThePasserByAsAbsent(BrowserConnection participant)
+      throws Exception {
+    participant.nextMessage();
   }
 
   private static void changeTeamBackAndForthAtTheSameMoment(BrowserConnection... players) {

@@ -5,8 +5,10 @@ import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Room;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import org.springframework.stereotype.Component;
@@ -27,6 +29,7 @@ class Participants {
   private final Map<WebSocketSession, Seat> seats = new ConcurrentHashMap<>();
   private final Map<String, Seat> seatsBySessionKey = new ConcurrentHashMap<>();
   private final Map<WebSocketSession, WebSocketSession> writers = new ConcurrentHashMap<>();
+  private final Set<String> sessionKeysOfRemovedPlayers = ConcurrentHashMap.newKeySet();
 
   Participants(JsonMapper json) {
     this.json = json;
@@ -41,6 +44,10 @@ class Participants {
 
   Optional<Seat> seatHeldWith(String sessionKey) {
     return Optional.ofNullable(sessionKey).map(seatsBySessionKey::get);
+  }
+
+  boolean forgetRemovalOfPlayerWith(String sessionKey) {
+    return sessionKey != null && sessionKeysOfRemovedPlayers.remove(sessionKey);
   }
 
   void moveSeatTo(WebSocketSession session, Seat seat) {
@@ -69,14 +76,23 @@ class Participants {
     }
   }
 
-  Optional<WebSocketSession> surrenderSeatAndSessionKey(Seat seat) {
-    seatsBySessionKey.values().removeIf(seat::equals);
+  // A removed player who is away is told about the removal once the browser returns with its key.
+  Optional<WebSocketSession> surrenderSeatOfRemovedPlayer(Seat seat) {
     Optional<WebSocketSession> holder =
         seats.entrySet().stream()
             .filter(entry -> entry.getValue().equals(seat))
             .map(Map.Entry::getKey)
             .findFirst();
     holder.ifPresent(seats::remove);
+    List<String> sessionKeys =
+        seatsBySessionKey.entrySet().stream()
+            .filter(entry -> entry.getValue().equals(seat))
+            .map(Map.Entry::getKey)
+            .toList();
+    seatsBySessionKey.keySet().removeAll(sessionKeys);
+    if (holder.isEmpty()) {
+      sessionKeysOfRemovedPlayers.addAll(sessionKeys);
+    }
     return holder;
   }
 

@@ -99,7 +99,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
             .map(Seat::roomCode)
             .ifPresentOrElse(
                 roomCode -> inTurnOf(roomCode, () -> resumeSeat(session, sessionKey)),
-                () -> participants.reply(session, new RoomLeft()));
+                () -> tellWhyThereIsNoSeat(session, sessionKey));
       }
       case ChangeTeam changeTeam -> {
         Seat seat = participants.seatOf(session);
@@ -153,7 +153,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
             removed.roomCode(),
             found -> found.withPlayerRemovedBy(seatOfRequester.nickname(), removed.nickname()));
     participants
-        .surrenderSeatAndSessionKey(removed)
+        .surrenderSeatOfRemovedPlayer(removed)
         .ifPresent(connection -> participants.reply(connection, new RemovedFromRoom()));
     participants.showToEveryoneIn(room);
   }
@@ -180,7 +180,15 @@ class RoomSocketHandler extends TextWebSocketHandler {
               participants.showToEveryoneIn(
                   rooms.change(seat.roomCode(), room -> room.withPlayerBack(seat.nickname())));
             },
-            () -> participants.reply(session, new RoomLeft()));
+            () -> tellWhyThereIsNoSeat(session, sessionKey));
+  }
+
+  private void tellWhyThereIsNoSeat(WebSocketSession session, String sessionKey) {
+    participants.reply(
+        session,
+        participants.forgetRemovalOfPlayerWith(sessionKey)
+            ? new RemovedFromRoom()
+            : new RoomLeft());
   }
 
   private void leaveSeatBehind(WebSocketSession session, Seat seat) {

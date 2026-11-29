@@ -10,9 +10,13 @@ test.afterEach(async () => {
 })
 
 async function phone(browser: Browser) {
+  return (await device(browser)).newPage()
+}
+
+async function device(browser: Browser) {
   const context = await browser.newContext()
   openDevices.push(context)
-  return context.newPage()
+  return context
 }
 
 test('the room admin removes a player, who lands on the start page with a message', async ({
@@ -68,4 +72,28 @@ test('when the room admin leaves the lobby, the player longest in the room becom
     await expect(page.getByRole('listitem').filter({ hasText: 'Raum-Admin' })).toHaveText(/Ben/)
   }
   await expect(ben.getByRole('button', { name: 'Cleo entfernen' })).toBeVisible()
+})
+
+test('a player removed while away lands on the start page with the message once the browser returns', async ({
+  browser,
+}) => {
+  const anna = await phone(browser)
+  const deviceOfBen = await device(browser)
+  const ben = await deviceOfBen.newPage()
+  await openRoom(anna, 'Anna', 'Rot')
+  await followInvitation(ben, anna)
+  await joinRoom(ben, 'Ben', 'Blau')
+  await expect(playersIn(anna, 'Blau')).toHaveText(['Ben'])
+  await ben.close()
+  await expect(anna.getByRole('listitem').filter({ hasText: 'Ben' })).toContainText('Abwesend')
+
+  await anna.getByRole('button', { name: 'Ben entfernen' }).click()
+  await expect(playersIn(anna, 'Blau')).toHaveCount(0)
+  const benAgain = await deviceOfBen.newPage()
+  await benAgain.goto('/')
+
+  await expect(benAgain.getByRole('status')).toHaveText(
+    'Der Raum-Admin hat dich aus dem Raum entfernt.',
+  )
+  await expect(benAgain.getByRole('button', { name: 'Raum eröffnen' })).toBeVisible()
 })

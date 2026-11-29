@@ -1,22 +1,22 @@
 package de.friendsduel.room;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
 class RoomRegistryTest {
 
-  private final RoomRegistry rooms = new RoomRegistry();
-
   @Test
-  void keepsAnOpenedRoomWithItsOpener() {
-    var opener = new Player("Marc", Team.RED, true);
+  void keepsNoRoomWhenOpeningIsRejected() {
+    var codes = List.of("AAAAA", "AAAAA").iterator();
+    var registry = new RoomRegistry(codes::next);
 
-    Room room = rooms.open(opener);
+    assertThatThrownBy(() -> registry.open(new Nickname("Marc"), null))
+        .isInstanceOf(RejectionException.class);
 
-    assertThat(room.players()).containsExactly(opener);
-    assertThat(rooms.count()).isEqualTo(1);
+    assertThat(registry.open(new Nickname("Marc"), Team.RED).code()).isEqualTo("AAAAA");
   }
 
   @Test
@@ -24,8 +24,8 @@ class RoomRegistryTest {
     var codes = List.of("AAAAA", "AAAAA", "BBBBB").iterator();
     var registry = new RoomRegistry(codes::next);
 
-    Room first = registry.open(new Player("Anna", Team.RED, true));
-    Room second = registry.open(new Player("Ben", Team.BLUE, true));
+    Room first = registry.open(new Nickname("Anna"), Team.RED);
+    Room second = registry.open(new Nickname("Ben"), Team.BLUE);
 
     assertThat(first.code()).isEqualTo("AAAAA");
     assertThat(second.code()).isEqualTo("BBBBB");

@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
+import { openRoom, roomCode } from './lobby'
 
 const DARK_STAGE = 'rgb(11, 16, 32)'
 const TEAM_RED = 'rgb(217, 38, 56)'
@@ -40,11 +41,8 @@ test('start page is a dark stage that fits a 360 × 640 phone with readable text
 test('lobby is a dark stage with both team colours that fits a 360 × 640 phone with readable text', async ({
   page,
 }) => {
-  await page.goto('/')
-  await page.getByLabel('Spitzname').fill('Maximilian-Alexander')
-  await page.getByRole('radio', { name: 'Blau' }).check()
-  await page.getByRole('button', { name: 'Raum eröffnen' }).click()
-  await expect(page.getByLabel('Raum-Code')).toBeVisible()
+  await openRoom(page, 'Maximilian-Alexander', 'Blau')
+  await expect(roomCode(page)).toBeVisible()
 
   await expect(page.locator('body')).toHaveCSS('background-color', DARK_STAGE)
   await expect(page.getByRole('region', { name: 'Team Rot' })).toHaveCSS(

@@ -23,20 +23,16 @@ describe('LobbyPage', () => {
   it('shows the room code and the invitation link that contains it', () => {
     render(<LobbyPage room={room} />)
 
-    expect(screen.getByLabelText('Raum-Code')).toHaveTextContent('K7PQM')
-    expect(screen.getByLabelText('Einladungslink')).toHaveTextContent(
-      `${window.location.origin}/r/K7PQM`,
-    )
+    expect(describedAs('Raum-Code')).toHaveTextContent('K7PQM')
+    expect(describedAs('Einladungslink')).toHaveTextContent(`${window.location.origin}/r/K7PQM`)
   })
 
-  it('shows both teams with their name, their colour and their players', () => {
+  it('shows both teams with their name and their players', () => {
     render(<LobbyPage room={room} />)
 
     const red = screen.getByRole('region', { name: 'Team Rot' })
-    expect(red).toHaveAttribute('data-team', 'RED')
     expect(playersIn(red)).toEqual(['Anna', 'Cleo'])
     const blue = screen.getByRole('region', { name: 'Team Blau' })
-    expect(blue).toHaveAttribute('data-team', 'BLUE')
     expect(playersIn(blue)).toEqual(['Ben'])
   })
 
@@ -49,6 +45,10 @@ describe('LobbyPage', () => {
     expect(seatOf('Ben')).not.toHaveTextContent('Raum-Admin')
   })
 })
+
+function describedAs(term: string) {
+  return screen.getByText(term, { selector: 'dt' }).nextElementSibling
+}
 
 function seatOf(nickname: string) {
   return screen.getByText(nickname).closest('li')

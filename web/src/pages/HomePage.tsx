@@ -3,11 +3,12 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import type { Team } from '@/generated/messages'
+import { TEAM_COLOURS } from '@/lib/teamColours'
 import { cn } from '@/lib/utils'
 
-const TEAM_CHOICES: { id: Team; name: string; colours: string }[] = [
-  { id: 'RED', name: 'Rot', colours: 'border-team-red has-checked:bg-team-red' },
-  { id: 'BLUE', name: 'Blau', colours: 'border-team-blue has-checked:bg-team-blue' },
+const TEAM_CHOICES: { id: Team; name: string }[] = [
+  { id: 'RED', name: 'Rot' },
+  { id: 'BLUE', name: 'Blau' },
 ]
 
 type HomePageProps = {
@@ -57,7 +58,7 @@ export function HomePage({ onOpenRoom, problem }: HomePageProps) {
                 key={choice.id}
                 className={cn(
                   'relative flex h-14 items-center justify-center rounded-md border-2 font-semibold has-checked:text-white has-focus-visible:ring-2 has-focus-visible:ring-ring',
-                  choice.colours,
+                  TEAM_COLOURS[choice.id].choice,
                 )}
               >
                 <input

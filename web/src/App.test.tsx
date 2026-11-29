@@ -37,7 +37,7 @@ describe('App', () => {
       }),
     )
 
-    expect(screen.getByLabelText('Raum-Code')).toHaveTextContent('K7PQM')
+    expect(screen.getByText('K7PQM')).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Raum eröffnen' })).not.toBeInTheDocument()
   })
 

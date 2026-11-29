@@ -1,18 +1,12 @@
-import { expect, test, type Page } from '@playwright/test'
-
-async function openRoom(page: Page, nickname: string, team: 'Rot' | 'Blau') {
-  await page.goto('/')
-  await page.getByLabel('Spitzname').fill(nickname)
-  await page.getByRole('radio', { name: team }).check()
-  await page.getByRole('button', { name: 'Raum eröffnen' }).click()
-}
+import { expect, test } from '@playwright/test'
+import { invitationLink, openRoom, roomCode } from './lobby'
 
 test('visitor opens a room and sees the lobby with the own name in the chosen team', async ({
   page,
 }) => {
   await openRoom(page, 'Marc', 'Blau')
 
-  await expect(page.getByLabel('Raum-Code')).toHaveText(/^[A-HJ-NP-Z2-9]{5}$/)
+  await expect(roomCode(page)).toHaveText(/^[A-HJ-NP-Z2-9]{5}$/)
   const ownSeat = page.getByRole('region', { name: 'Team Blau' }).getByRole('listitem')
   await expect(ownSeat).toContainText('Marc')
   await expect(ownSeat).toContainText('Du')
@@ -27,33 +21,33 @@ test('no room is opened when the nickname is too short, too long or empty', asyn
     await expect(page.getByRole('alert')).toHaveText(
       'Der Spitzname muss 2 bis 20 Zeichen lang sein.',
     )
-    await expect(page.getByLabel('Raum-Code')).toHaveCount(0)
+    await expect(roomCode(page)).toHaveCount(0)
     await expect(page.getByRole('button', { name: 'Raum eröffnen' })).toBeVisible()
   }
 })
 
 test('two rooms opened one after the other have different codes and only their own players', async ({
   browser,
+  baseURL,
 }) => {
   const firstBrowser = await browser.newContext()
   const secondBrowser = await browser.newContext()
-  const first = await firstBrowser.newPage()
-  const second = await secondBrowser.newPage()
+  try {
+    const first = await firstBrowser.newPage()
+    const second = await secondBrowser.newPage()
 
-  await openRoom(first, 'Anna', 'Rot')
-  await expect(first.getByLabel('Raum-Code')).toBeVisible()
-  await openRoom(second, 'Ben', 'Rot')
-  await expect(second.getByLabel('Raum-Code')).toBeVisible()
+    await openRoom(first, 'Anna', 'Rot')
+    await expect(roomCode(first)).toBeVisible()
+    await openRoom(second, 'Ben', 'Rot')
+    await expect(roomCode(second)).toBeVisible()
 
-  expect(await first.getByLabel('Raum-Code').textContent()).not.toBe(
-    await second.getByLabel('Raum-Code').textContent(),
-  )
-  await expect(first.getByTestId('nickname')).toHaveText(['Anna'])
-  await expect(second.getByTestId('nickname')).toHaveText(['Ben'])
-  await expect(first.getByLabel('Einladungslink')).toHaveText(
-    `http://localhost:5173/r/${await first.getByLabel('Raum-Code').textContent()}`,
-  )
-
-  await firstBrowser.close()
-  await secondBrowser.close()
+    const firstCode = await roomCode(first).textContent()
+    expect(firstCode).not.toBe(await roomCode(second).textContent())
+    await expect(first.getByTestId('nickname')).toHaveText(['Anna'])
+    await expect(second.getByTestId('nickname')).toHaveText(['Ben'])
+    await expect(invitationLink(first)).toHaveText(`${baseURL}/r/${firstCode}`)
+  } finally {
+    await firstBrowser.close()
+    await secondBrowser.close()
+  }
 })

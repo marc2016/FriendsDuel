@@ -55,6 +55,7 @@
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-surefire-plugin</artifactId>
         <configuration>
+          <!-- Mockito attaches itself as an agent at runtime; without these flags the JVM prints warnings into every test run. -->
           <argLine>-XX:+EnableDynamicAgentLoading -Xshare:off</argLine>
         </configuration>
       </plugin>

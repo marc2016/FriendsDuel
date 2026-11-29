@@ -5,8 +5,8 @@ import de.friendsduel.protocol.OpenRoom;
 import de.friendsduel.protocol.Rejected;
 import de.friendsduel.protocol.ServerMessage;
 import de.friendsduel.room.Nickname;
-import de.friendsduel.room.Player;
 import de.friendsduel.room.RejectionException;
+import de.friendsduel.room.Room;
 import de.friendsduel.room.RoomRegistry;
 import java.io.IOException;
 import org.springframework.stereotype.Component;
@@ -44,7 +44,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
   }
 
   private ServerMessage openRoom(OpenRoom request) {
-    var opener = new Player(Nickname.validated(request.nickname()), request.team(), true);
-    return rooms.open(opener).viewFor(opener);
+    Room room = rooms.open(new Nickname(request.nickname()), request.team());
+    return RoomProjection.viewFor(room, room.admin());
   }
 }

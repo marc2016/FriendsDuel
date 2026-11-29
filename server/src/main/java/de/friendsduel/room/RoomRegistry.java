@@ -21,16 +21,12 @@ public class RoomRegistry {
     this.codeSource = codeSource;
   }
 
-  public Room open(Player opener) {
+  public Room open(Nickname nickname, Team team) {
     while (true) {
-      Room room = Room.openedBy(codeSource.get(), opener);
+      Room room = Room.openedBy(codeSource.get(), nickname, team);
       if (roomsByCode.putIfAbsent(room.code(), room) == null) {
         return room;
       }
     }
-  }
-
-  public int count() {
-    return roomsByCode.size();
   }
 }

@@ -1,8 +1,11 @@
 package de.friendsduel.room;
 
-public record Player(String nickname, Team team, boolean admin) {
+import java.util.Objects;
+
+public record Player(Nickname nickname, Team team, boolean admin) {
 
   public Player {
+    Objects.requireNonNull(nickname);
     if (team == null) {
       throw new RejectionException("Bitte wähle ein Team.");
     }

@@ -2,13 +2,11 @@ package de.friendsduel;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import de.friendsduel.room.RoomRegistry;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
 import org.springframework.boot.test.web.server.LocalServerPort;
@@ -18,7 +16,6 @@ import tools.jackson.databind.JsonNode;
 class OpenRoomAcceptanceTest {
 
   @LocalServerPort private int port;
-  @Autowired private RoomRegistry rooms;
 
   @Test
   void visitorOpensRoomAndBecomesPlayerInChosenTeamAndRoomAdmin() throws Exception {
@@ -44,9 +41,8 @@ class OpenRoomAcceptanceTest {
 
   @ParameterizedTest
   @ValueSource(strings = {"M", "Einundzwanzig Zeichen"})
-  void openingWithNicknameOfInvalidLengthCreatesNoRoomAndTellsTheAllowedLength(String nickname)
+  void openingWithNicknameOfInvalidLengthIsRejectedWithTheAllowedLength(String nickname)
       throws Exception {
-    int roomsBefore = rooms.count();
     try (var visitor = BrowserConnection.open(port)) {
       visitor.send(
           """
@@ -58,13 +54,11 @@ class OpenRoomAcceptanceTest {
 
       assertThat(reply.get("type").asString()).isEqualTo("rejected");
       assertThat(reply.get("message").asString()).contains("2 bis 20 Zeichen");
-      assertThat(rooms.count()).isEqualTo(roomsBefore);
     }
   }
 
   @Test
-  void openingWithoutChoosingATeamCreatesNoRoomAndAsksForATeam() throws Exception {
-    int roomsBefore = rooms.count();
+  void openingWithoutChoosingATeamIsRejectedAndAsksForATeam() throws Exception {
     try (var visitor = BrowserConnection.open(port)) {
       visitor.send(
           """
@@ -75,13 +69,11 @@ class OpenRoomAcceptanceTest {
 
       assertThat(reply.get("type").asString()).isEqualTo("rejected");
       assertThat(reply.get("message").asString()).isEqualTo("Bitte wähle ein Team.");
-      assertThat(rooms.count()).isEqualTo(roomsBefore);
     }
   }
 
   @Test
   void severalRoomsExistSideBySideAndEachShowsOnlyItsOwnPlayers() throws Exception {
-    int roomsBefore = rooms.count();
     try (var firstVisitor = BrowserConnection.open(port);
         var otherVisitor = BrowserConnection.open(port)) {
       firstVisitor.send(
@@ -96,7 +88,6 @@ class OpenRoomAcceptanceTest {
           """);
       JsonNode otherRoom = otherVisitor.nextMessage();
 
-      assertThat(rooms.count()).isEqualTo(roomsBefore + 2);
       assertThat(firstRoom.get("code").asString())
           .isNotBlank()
           .isNotEqualTo(otherRoom.get("code").asString());

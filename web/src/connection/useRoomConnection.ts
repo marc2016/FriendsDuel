@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { forgetSessionKey, rememberedSessionKey, rememberSessionKey } from '@/connection/sessionKey'
 import { invitedRoomCode } from '@/lib/invitation'
 import type { ClientMessageUnion, RoomView, ServerMessageUnion } from '@/generated/messages'
+
+const RECONNECT_DELAY_MILLIS = 1000
 
 function serverUrl() {
   const scheme = window.location.protocol === 'https:' ? 'wss' : 'ws'
@@ -33,29 +36,53 @@ export function useRoomConnection() {
   const [problem, setProblem] = useState<string>()
 
   useEffect(() => {
-    const connection = new WebSocket(serverUrl())
-    socket.current = connection
     let givenUp = false
-    connection.addEventListener('open', () => {
-      const code = invitedRoomCode()
-      if (code && !givenUp) {
-        connection.send(JSON.stringify({ type: 'findRoom', code } satisfies ClientMessageUnion))
-      }
-    })
-    connection.addEventListener('message', (event: MessageEvent<string>) => {
-      const message = JSON.parse(event.data) as ServerMessageUnion
-      setProblem(message.type === 'rejected' ? message.message : undefined)
-      if (message.type === 'roomView') {
-        setRoom(message)
-      } else if (message.type === 'roomFound') {
-        setFoundRoomCode(message.code)
-      } else if (message.type === 'roomLeft') {
-        setRoom(null)
-        setFoundRoomCode(undefined)
-      }
-    })
+    let nextAttempt: ReturnType<typeof setTimeout> | undefined
+    let connection: WebSocket
+
+    function connect() {
+      connection = new WebSocket(serverUrl())
+      socket.current = connection
+      const sendNow = (message: ClientMessageUnion) => connection.send(JSON.stringify(message))
+      connection.addEventListener('open', () => {
+        if (givenUp) {
+          return
+        }
+        const sessionKey = rememberedSessionKey()
+        if (sessionKey) {
+          sendNow({ type: 'returnToSeat', sessionKey })
+        }
+        const code = invitedRoomCode()
+        if (code) {
+          sendNow({ type: 'findRoom', code })
+        }
+      })
+      connection.addEventListener('message', (event: MessageEvent<string>) => {
+        const message = JSON.parse(event.data) as ServerMessageUnion
+        setProblem(message.type === 'rejected' ? message.message : undefined)
+        if (message.type === 'roomView') {
+          setRoom(message)
+        } else if (message.type === 'seatGranted') {
+          rememberSessionKey(message.sessionKey)
+        } else if (message.type === 'roomFound') {
+          setFoundRoomCode(message.code)
+        } else if (message.type === 'roomLeft') {
+          forgetSessionKey()
+          setRoom(null)
+          setFoundRoomCode(undefined)
+        }
+      })
+      connection.addEventListener('close', () => {
+        if (!givenUp) {
+          nextAttempt = setTimeout(connect, RECONNECT_DELAY_MILLIS)
+        }
+      })
+    }
+
+    connect()
     return () => {
       givenUp = true
+      clearTimeout(nextAttempt)
       closeWithoutAbortingHandshake(connection)
     }
   }, [])

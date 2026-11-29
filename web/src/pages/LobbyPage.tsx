@@ -73,6 +73,7 @@ function Seat({ player }: { player: PlayerView }) {
       </span>
       {player.self && <Badge>Du</Badge>}
       {player.admin && <Badge>Raum-Admin</Badge>}
+      {!player.connected && <Badge>Abwesend</Badge>}
     </li>
   )
 }

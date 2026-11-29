@@ -91,7 +91,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
         participants
             .seatHeldWith(returnToSeat.sessionKey())
             .ifPresentOrElse(
-                seat -> inTurnOf(seat.roomCode(), () -> returnToSeat(session, seat)),
+                seat -> inTurnOf(seat.roomCode(), () -> resumeSeat(session, seat)),
                 () -> participants.tell(session, new RoomLeft()));
       }
       case ChangeTeam changeTeam -> {
@@ -126,7 +126,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
     }
   }
 
-  private void returnToSeat(WebSocketSession session, Seat seat) {
+  private void resumeSeat(WebSocketSession session, Seat seat) {
     participants.seat(session, seat);
     showPresence(seat, true);
   }

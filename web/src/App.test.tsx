@@ -9,8 +9,16 @@ const LOBBY_OF_ANNA_AND_BEN: RoomView = {
   code: 'K7PQM',
   phase: 'LOBBY',
   teams: [
-    { id: 'RED', name: 'Rot', players: [{ nickname: 'Anna', admin: true, self: false }] },
-    { id: 'BLUE', name: 'Blau', players: [{ nickname: 'Ben', admin: false, self: true }] },
+    {
+      id: 'RED',
+      name: 'Rot',
+      players: [{ nickname: 'Anna', admin: true, self: false, connected: true }],
+    },
+    {
+      id: 'BLUE',
+      name: 'Blau',
+      players: [{ nickname: 'Ben', admin: false, self: true, connected: true }],
+    },
   ],
 }
 
@@ -21,6 +29,7 @@ describe('App', () => {
 
   afterEach(() => {
     window.history.replaceState(null, '', '/')
+    window.localStorage.clear()
     vi.unstubAllGlobals()
   })
 
@@ -44,7 +53,11 @@ describe('App', () => {
         phase: 'LOBBY',
         teams: [
           { id: 'RED', name: 'Rot', players: [] },
-          { id: 'BLUE', name: 'Blau', players: [{ nickname: 'Marc', admin: true, self: true }] },
+          {
+            id: 'BLUE',
+            name: 'Blau',
+            players: [{ nickname: 'Marc', admin: true, self: true, connected: true }],
+          },
         ],
       }),
     )
@@ -216,8 +229,8 @@ describe('App', () => {
             id: 'RED',
             name: 'Rot',
             players: [
-              { nickname: 'Anna', admin: true, self: false },
-              { nickname: 'Ben', admin: false, self: true },
+              { nickname: 'Anna', admin: true, self: false, connected: true },
+              { nickname: 'Ben', admin: false, self: true, connected: true },
             ],
           },
           { id: 'BLUE', name: 'Blau', players: [] },
@@ -253,5 +266,64 @@ describe('App', () => {
     connection.open()
 
     expect(connection.sent).toEqual([])
+  })
+
+  it('returns to its seat without new input when the page is loaded again', () => {
+    const firstVisit = render(<App />)
+    act(() => FakeWebSocket.latest.receive({ type: 'seatGranted', sessionKey: 's3cret' }))
+    act(() => FakeWebSocket.latest.receive(LOBBY_OF_ANNA_AND_BEN))
+    firstVisit.unmount()
+
+    render(<App />)
+    act(() => FakeWebSocket.latest.open())
+    expect(FakeWebSocket.latest.sent).toEqual([{ type: 'returnToSeat', sessionKey: 's3cret' }])
+    act(() => FakeWebSocket.latest.receive(LOBBY_OF_ANNA_AND_BEN))
+
+    expect(screen.getByRole('region', { name: 'Team Blau' })).toHaveTextContent('Ben')
+  })
+
+  it('first returns to its seat and then looks up the room of an invitation link', () => {
+    window.localStorage.setItem('friendsduel.sessionKey', 's3cret')
+    window.history.replaceState(null, '', '/r/K7PQM')
+    render(<App />)
+
+    act(() => FakeWebSocket.latest.open())
+
+    expect(FakeWebSocket.latest.sent).toEqual([
+      { type: 'returnToSeat', sessionKey: 's3cret' },
+      { type: 'findRoom', code: 'K7PQM' },
+    ])
+  })
+
+  it('connects again by itself after losing the connection and returns to its seat', () => {
+    vi.useFakeTimers()
+    try {
+      render(<App />)
+      const lostConnection = FakeWebSocket.latest
+      act(() => lostConnection.receive({ type: 'seatGranted', sessionKey: 's3cret' }))
+      act(() => lostConnection.receive(LOBBY_OF_ANNA_AND_BEN))
+
+      act(() => lostConnection.fail())
+      act(() => vi.advanceTimersByTime(1000))
+
+      expect(FakeWebSocket.latest).not.toBe(lostConnection)
+      act(() => FakeWebSocket.latest.open())
+      expect(FakeWebSocket.latest.sent).toEqual([{ type: 'returnToSeat', sessionKey: 's3cret' }])
+      expect(screen.getByRole('region', { name: 'Team Blau' })).toHaveTextContent('Ben')
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('no longer returns to a seat the server says it does not have', () => {
+    const firstVisit = render(<App />)
+    act(() => FakeWebSocket.latest.receive({ type: 'seatGranted', sessionKey: 's3cret' }))
+    act(() => FakeWebSocket.latest.receive({ type: 'roomLeft' }))
+    firstVisit.unmount()
+
+    render(<App />)
+    act(() => FakeWebSocket.latest.open())
+
+    expect(FakeWebSocket.latest.sent).toEqual([])
   })
 })

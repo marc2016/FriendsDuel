@@ -14,6 +14,7 @@ import org.springframework.web.socket.CloseStatus;
 import org.springframework.web.socket.TextMessage;
 import org.springframework.web.socket.WebSocketSession;
 import org.springframework.web.socket.handler.ConcurrentWebSocketSessionDecorator;
+import org.springframework.web.socket.handler.SessionLimitExceededException;
 import tools.jackson.databind.json.JsonMapper;
 
 @Component
@@ -85,12 +86,15 @@ class Participants {
 
   // A connection can break at any moment. That must not keep the remaining participants from
   // getting their view, nor fail the action of the player who caused it. Writing to a connection
-  // that is closing is reported as an illegal state, sometimes while it still claims to be open.
+  // that is closing is reported as an illegal state, sometimes while it still claims to be open;
+  // one that stopped taking messages, like a phone with a locked screen, as an exceeded limit.
   boolean tell(WebSocketSession session, ServerMessage message) {
     try {
       send(session, message);
       return true;
-    } catch (IOException | IllegalStateException cannotBeWrittenTo) {
+    } catch (IOException
+        | IllegalStateException
+        | SessionLimitExceededException cannotBeWrittenTo) {
       return false;
     }
   }

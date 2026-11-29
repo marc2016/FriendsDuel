@@ -12,11 +12,15 @@ const room: RoomView = {
       id: 'RED',
       name: 'Rot',
       players: [
-        { nickname: 'Anna', admin: true, self: false },
-        { nickname: 'Cleo', admin: false, self: false },
+        { nickname: 'Anna', admin: true, self: false, connected: true },
+        { nickname: 'Cleo', admin: false, self: false, connected: false },
       ],
     },
-    { id: 'BLUE', name: 'Blau', players: [{ nickname: 'Ben', admin: false, self: true }] },
+    {
+      id: 'BLUE',
+      name: 'Blau',
+      players: [{ nickname: 'Ben', admin: false, self: true, connected: true }],
+    },
   ],
 }
 
@@ -44,6 +48,14 @@ describe('LobbyPage', () => {
     expect(seatOf('Anna')).not.toHaveTextContent('Du')
     expect(seatOf('Ben')).toHaveTextContent('Du')
     expect(seatOf('Ben')).not.toHaveTextContent('Raum-Admin')
+  })
+
+  it('marks players who lost their connection as absent', () => {
+    render(<LobbyPage room={room} onChangeTeam={vi.fn()} onLeave={vi.fn()} />)
+
+    expect(seatOf('Cleo')).toHaveTextContent('Abwesend')
+    expect(seatOf('Anna')).not.toHaveTextContent('Abwesend')
+    expect(seatOf('Ben')).not.toHaveTextContent('Abwesend')
   })
 
   it('lets the viewer change to the other team', async () => {

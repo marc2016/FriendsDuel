@@ -59,9 +59,13 @@ test('lobby is a dark stage with both team colours that fits a 360 × 640 phone 
 
 test('join page is a dark stage that fits a 360 × 640 phone with readable text', async ({
   page,
+  browser,
 }) => {
-  await openRoom(page, 'Anna', 'Rot')
-  await followInvitation(page, page)
+  const deviceOfAnna = await browser.newContext()
+  const anna = await deviceOfAnna.newPage()
+  await openRoom(anna, 'Anna', 'Rot')
+  await followInvitation(page, anna)
+  await deviceOfAnna.close()
 
   await expect(page.locator('body')).toHaveCSS('background-color', DARK_STAGE)
   await expectNoHorizontalScrolling(page)

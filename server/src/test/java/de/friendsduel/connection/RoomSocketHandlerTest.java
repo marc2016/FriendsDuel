@@ -19,6 +19,7 @@ import org.mockito.ArgumentCaptor;
 import org.springframework.web.socket.CloseStatus;
 import org.springframework.web.socket.TextMessage;
 import org.springframework.web.socket.WebSocketSession;
+import org.springframework.web.socket.handler.SessionLimitExceededException;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
 
@@ -39,11 +40,7 @@ class RoomSocketHandlerTest {
     WebSocketSession anna = mock(WebSocketSession.class);
     WebSocketSession ben = mock(WebSocketSession.class);
     WebSocketSession cleo = mock(WebSocketSession.class);
-    receive(
-        anna,
-        """
-        {"type":"openRoom","nickname":"Anna","team":"RED"}
-        """);
+    receive(anna, OPEN_ROOM_AS_ANNA);
     String code = lastMessageTo(anna).get("code").asString();
     receive(ben, joinRoom(code, "Ben"));
     doThrow(new IllegalStateException("closed")).when(ben).sendMessage(any());
@@ -60,11 +57,7 @@ class RoomSocketHandlerTest {
   void aPlayerWhoseConnectionBreaksWhileLeavingStillDisappearsForTheOthers() throws Exception {
     WebSocketSession anna = mock(WebSocketSession.class);
     WebSocketSession ben = mock(WebSocketSession.class);
-    receive(
-        anna,
-        """
-        {"type":"openRoom","nickname":"Anna","team":"RED"}
-        """);
+    receive(anna, OPEN_ROOM_AS_ANNA);
     receive(ben, joinRoom(lastMessageTo(anna).get("code").asString(), "Ben"));
     doThrow(new IllegalStateException("closed")).when(ben).sendMessage(any());
 
@@ -81,11 +74,7 @@ class RoomSocketHandlerTest {
   void handlesTheNextEventOfARoomOnlyOnceEveryoneWasShownThePreviousOne() throws Exception {
     WebSocketSession anna = mock(WebSocketSession.class);
     WebSocketSession ben = mock(WebSocketSession.class);
-    receive(
-        anna,
-        """
-        {"type":"openRoom","nickname":"Anna","team":"RED"}
-        """);
+    receive(anna, OPEN_ROOM_AS_ANNA);
     String code = lastMessageTo(anna).get("code").asString();
     var benJoined = new CountDownLatch(1);
     var benJoinedWhileAnnaWasStillBeingShown = new AtomicBoolean();
@@ -117,11 +106,7 @@ class RoomSocketHandlerTest {
   void aConnectionThatCannotBeWrittenToIsClosedInsteadOfLingeringWithoutASeat() throws Exception {
     WebSocketSession anna = mock(WebSocketSession.class);
     WebSocketSession ben = mock(WebSocketSession.class);
-    receive(
-        anna,
-        """
-        {"type":"openRoom","nickname":"Anna","team":"RED"}
-        """);
+    receive(anna, OPEN_ROOM_AS_ANNA);
     String code = lastMessageTo(anna).get("code").asString();
     when(anna.isOpen()).thenReturn(true);
     doThrow(new IllegalStateException("cannot write")).when(anna).sendMessage(any());
@@ -185,6 +170,28 @@ class RoomSocketHandlerTest {
       assertThat(view.findValuesAsString("nickname")).containsExactly("Anna", "Ben", "Cleo");
       assertThat(connectedIn(view, "Ben")).isFalse();
     }
+  }
+
+  @Test
+  void aConnectionThatNoLongerTakesMessagesDoesNotKeepTheOthersFromSeeingChanges()
+      throws Exception {
+    WebSocketSession anna = mock(WebSocketSession.class);
+    WebSocketSession ben = mock(WebSocketSession.class);
+    WebSocketSession cleo = mock(WebSocketSession.class);
+    receive(anna, OPEN_ROOM_AS_ANNA);
+    String code = lastMessageTo(anna).get("code").asString();
+    receive(ben, joinRoom(code, "Ben"));
+    doThrow(new SessionLimitExceededException("too slow", CloseStatus.SESSION_NOT_RELIABLE))
+        .when(ben)
+        .sendMessage(any());
+
+    receive(cleo, joinRoom(code, "Cleo"));
+
+    assertThat(lastMessageTo(anna).findValuesAsString("nickname"))
+        .containsExactly("Anna", "Ben", "Cleo");
+    assertThat(lastMessageTo(cleo).findValuesAsString("nickname"))
+        .containsExactly("Anna", "Ben", "Cleo");
+    verify(ben).close(CloseStatus.SERVER_ERROR);
   }
 
   private void receiveUnchecked(WebSocketSession from, String json) {

@@ -10,9 +10,9 @@
 
 ## 2. Mit Link oder Code beitreten und gemeinsam in der Lobby stehen
 
-- [ ] 2.1 Ein zweites Gerät gelangt über den Einladungslink oder den eingetippten Code, in beliebiger Groß- und Kleinschreibung, zur Beitrittsseite genau dieses Raums; ein unbekannter Code führt zu einer verständlichen Meldung mit Ausweg. Prüfbar daran, dass Link und Code denselben Raum öffnen und ein erfundener Code die Meldung zeigt.
-- [ ] 2.2 Ein Besucher tritt mit Spitzname und Teamwahl als Spieler bei und erscheint sofort bei allen Teilnehmern; vergebene Namen (auch in anderer Schreibweise oder mit Leerzeichen am Rand), Namen falscher Länge und ein voller Raum mit 12 Spielern werden mit passender Meldung abgelehnt. Prüfbar daran, dass zwei Browser dieselbe Lobby mit beiden Namen zeigen und jeder der Ablehnungsfälle seine Meldung liefert.
-- [ ] 2.3 Spieler wechseln in der Lobby ihr Team und können den Raum verlassen, wodurch Platz und Spitzname frei werden; alle Teilnehmer sehen jede Änderung ohne Neuladen. Prüfbar daran, dass ein Teamwechsel und ein Verlassen im zweiten Browser sofort sichtbar sind.
+- [x] 2.1 Ein zweites Gerät gelangt über den Einladungslink oder den eingetippten Code, in beliebiger Groß- und Kleinschreibung, zur Beitrittsseite genau dieses Raums; ein unbekannter Code führt zu einer verständlichen Meldung mit Ausweg. Prüfbar daran, dass Link und Code denselben Raum öffnen und ein erfundener Code die Meldung zeigt.
+- [x] 2.2 Ein Besucher tritt mit Spitzname und Teamwahl als Spieler bei und erscheint sofort bei allen Teilnehmern; vergebene Namen (auch in anderer Schreibweise oder mit Leerzeichen am Rand), Namen falscher Länge und ein voller Raum mit 12 Spielern werden mit passender Meldung abgelehnt. Prüfbar daran, dass zwei Browser dieselbe Lobby mit beiden Namen zeigen und jeder der Ablehnungsfälle seine Meldung liefert.
+- [x] 2.3 Spieler wechseln in der Lobby ihr Team und können den Raum verlassen, wodurch Platz und Spitzname frei werden; alle Teilnehmer sehen jede Änderung ohne Neuladen. Prüfbar daran, dass ein Teamwechsel und ein Verlassen im zweiten Browser sofort sichtbar sind.
 
 ## 3. Verbindung verlieren und auf den eigenen Platz zurückkehren
 

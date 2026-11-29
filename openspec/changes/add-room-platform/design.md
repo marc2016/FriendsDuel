@@ -146,8 +146,12 @@ HANDY (hochkant)                 FERNSEHER (quer)
 
 - Das Handy ist für sich allein vollständig. Eingaben liegen immer unten und sind mit dem Daumen erreichbar.
 - Die Zuschaueransicht ist dieselbe Spielsicht in groß, ohne Aktionen.
-- Stil: moderne Spielshow. Dunkle Bühne, zwei kräftige Teamfarben, sonst zurückhaltend. Klare, gerade gesetzte Schrift; groß und fett nur bei Punkten und Titeln. Keine Figuren oder Comic-Elemente.
-- Bewegung nur an drei Stellen: Buzzer, Aufdecken, Wechsel des Punktestands.
+- Stil: Spielshow im Geist des Vorgängerspiels „Bis der Sack platzt“ (vom Nutzer nachträglich so festgelegt, ersetzt die frühere zurückhaltende Richtung):
+  - Schrift und Farben: kräftige Anzeigeschrift (Anton, wie im Vorgängerspiel) für Titel, Punkte und Raum-Code; tiefblaue Bühne statt fast Schwarz; Gold als Akzentfarbe mit Leuchten; kräftige Teamfarben Rot und Blau.
+  - Bühnenlicht: Lauflichter bzw. ein Glühbirnen-Rahmen wie an einer Showbühne um die Show-Flächen (Raum-Code, Punktestand, Ergebnis).
+  - Logo: ein eigenes FriendsDuel-Logo im Show-Stil auf Start- und Lobbyseite, leicht schwebend. Kein Sack, keine Figur und kein Name aus dem Vorgängerspiel oder aus einer Fernsehsendung.
+  - Bewegung: federnde Pop-Animationen bei den Show-Momenten (Buzzer, Aufdecken, Wechsel des Punktestands) und zusätzlich beim Erscheinen eines Spielers und beim Start einer Runde; dazu ruhige Dauerbewegung von Logo und Lauflichtern.
+- Grenzen der Bewegung: Jede Bewegung steht unter `motion-safe`; bei abgeschalteten Animationen zeigt jede Seite denselben Stand ohne Bewegung. Show-Momente kommen weiterhin nur aus Effekt-Nachrichten und spielen nach Neuverbinden oder Neuladen nicht erneut ab. Lesbarkeit geht vor: Textkontrast mindestens 4,5 zu 1, kein waagerechtes Scrollen bei 360 × 640.
 - shadcn liefert die Bedienelemente für Lobby, Playlist und Admin. Die Show-Momente sind eigene Bausteine.
 - Der Punktetopf einer Runde heißt vorläufig „Topf“.
 

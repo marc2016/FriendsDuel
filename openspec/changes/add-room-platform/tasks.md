@@ -80,6 +80,12 @@
 - [ ] 12.2 Die Oberfläche lässt sich austauschen, ohne laufende Spiele zu beenden. Prüfbar daran, dass nach einem Neustart nur des Web-Containers die Handys von selbst wieder im selben Spielstand sind.
 - [ ] 12.3 Die `README.md` beschreibt den Betrieb per Compose und alle Einstellungen des Betreibers: Geheimnis des Hauptadmins, Einschalten der Testrunde, Ablageort der Daten. Prüfbar daran, dass jemand allein nach dieser Anleitung ein spielbares System startet.
 
+## 13. Alle Seiten tragen den Show-Look
+
+- [ ] 13.1 Start-, Beitritts-, Lobby-, Spiel-, Pausen- und Ergebnisseite zeigen den Show-Look aus design.md, Entscheidung 9: Anton-Schrift für Titel, Punkte und Raum-Code, tiefblaue Bühne, Gold-Akzente mit Leuchten, kräftige Teamfarben und Lauflichter um Raum-Code, Punktestand und Ergebnis. Prüfbar daran, dass Screenshots aller Seiten bei 360 × 640 den neuen Look zeigen und die bestehenden Prüfungen auf Kontrast (mindestens 4,5 zu 1) und waagerechtes Scrollen weiter bestehen.
+- [ ] 13.2 Ein eigenes FriendsDuel-Logo im Show-Stil steht auf Start- und Lobbyseite und schwebt leicht; es übernimmt weder Sack noch Figur noch Namen des Vorgängerspiels. Prüfbar daran, dass das Logo auf beiden Seiten erscheint und bei abgeschalteten Animationen still steht.
+- [ ] 13.3 Federnde Pop-Animationen begleiten zusätzlich das Erscheinen eines Spielers in der Lobby und den Start einer Runde; alle Bewegungen stehen unter `motion-safe`, und Show-Momente spielen nach Neuverbinden oder Neuladen nicht erneut ab. Prüfbar daran, dass Komponententests die Animation beim Ereignis und keine beim bloßen Neuladen zeigen und der Browser-Test bei abgeschalteten Animationen denselben Stand ohne Bewegung findet.
+
 ## Workflow follow-up
 
 - Die Änderung nach der Prüfung archivieren, damit die fünf Specs in `openspec/specs/` landen.

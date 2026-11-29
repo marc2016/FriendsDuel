@@ -21,7 +21,7 @@ public record Room(String code, List<Player> players) {
     }
     return new Room(
         code,
-        Stream.concat(players.stream(), Stream.of(new Player(nickname, team, false, true)))
+        Stream.concat(players.stream(), Stream.of(new Player(nickname, team, !hasAdmin(), true)))
             .toList());
   }
 
@@ -55,14 +55,33 @@ public record Room(String code, List<Player> players) {
   }
 
   private void requireAdmin(Nickname requester) {
-    if (players.stream()
-        .noneMatch(player -> player.nickname().equals(requester) && player.admin())) {
+    if (!isAdmin(requester)) {
       throw new RejectionException("Das darf nur der Raum-Admin.");
     }
   }
 
+  private boolean hasAdmin() {
+    return players.stream().anyMatch(Player::admin);
+  }
+
+  private boolean isAdmin(Nickname nickname) {
+    return players.stream()
+        .anyMatch(player -> player.nickname().equals(nickname) && player.admin());
+  }
+
   public Room leftBy(Nickname nickname) {
-    return new Room(
-        code, players.stream().filter(player -> !player.nickname().equals(nickname)).toList());
+    boolean adminLeft = isAdmin(nickname);
+    var remaining =
+        new Room(
+            code, players.stream().filter(player -> !player.nickname().equals(nickname)).toList());
+    return adminLeft ? remaining.withAdminRoleForTheConnectedPlayerLongestInTheRoom() : remaining;
+  }
+
+  private Room withAdminRoleForTheConnectedPlayerLongestInTheRoom() {
+    return players.stream()
+        .filter(Player::connected)
+        .findFirst()
+        .map(successor -> withPlayerChanged(successor.nickname(), player -> player.withAdmin(true)))
+        .orElse(this);
   }
 }

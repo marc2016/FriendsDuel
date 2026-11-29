@@ -1,5 +1,6 @@
 package de.friendsduel;
 
+import static de.friendsduel.RoomViews.adminsIn;
 import static de.friendsduel.RoomViews.nicknamesIn;
 import static de.friendsduel.RoomViews.teamOf;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -77,6 +78,45 @@ class RoomAdminAcceptanceTest {
         assertThat(nicknamesIn(teamOf(view, "RED"))).containsExactly("Anna", "Ben");
         assertThat(nicknamesIn(teamOf(view, "BLUE"))).isEmpty();
       }
+    }
+  }
+
+  @Test
+  void roomAdminWhoLeavesTheLobbyHandsTheRoleAtOnceToTheConnectedPlayerLongestInTheRoom()
+      throws Exception {
+    try (var anna = BrowserConnection.open(port);
+        var ben = BrowserConnection.open(port);
+        var cleo = BrowserConnection.open(port)) {
+      String code = anna.openRoom("Anna");
+      ben.joinRoom(code, "Ben", "BLUE");
+      cleo.joinRoom(code, "Cleo", "RED");
+      ben.nextMessage();
+
+      anna.send(
+          """
+          {"type":"leaveRoom"}
+          """);
+
+      for (JsonNode view : new JsonNode[] {ben.nextMessage(), cleo.nextMessage()}) {
+        assertThat(adminsIn(view)).containsExactly("Ben");
+      }
+    }
+  }
+
+  @Test
+  void roomWhoseOnlyPlayerLeftTheLobbyHasNoRoomAdminUntilTheNextPlayerJoinsAndGetsTheRole()
+      throws Exception {
+    try (var anna = BrowserConnection.open(port);
+        var ben = BrowserConnection.open(port)) {
+      String code = anna.openRoom("Anna");
+
+      anna.send(
+          """
+          {"type":"leaveRoom"}
+          """);
+      anna.nextMessage();
+
+      assertThat(adminsIn(ben.joinRoom(code, "Ben", "BLUE"))).containsExactly("Ben");
     }
   }
 }

@@ -1,5 +1,6 @@
 package de.friendsduel;
 
+import java.util.ArrayList;
 import java.util.List;
 import tools.jackson.databind.JsonNode;
 
@@ -20,6 +21,18 @@ final class RoomViews {
       }
     }
     throw new AssertionError("nobody is marked as self in " + view);
+  }
+
+  static List<String> adminsIn(JsonNode view) {
+    var admins = new ArrayList<String>();
+    for (JsonNode team : view.get("teams")) {
+      for (JsonNode player : team.get("players")) {
+        if (player.get("admin").asBoolean()) {
+          admins.add(player.get("nickname").asString());
+        }
+      }
+    }
+    return admins;
   }
 
   static JsonNode playerIn(JsonNode view, String nickname) {

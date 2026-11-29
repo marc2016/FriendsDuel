@@ -15,6 +15,10 @@ public record Player(Nickname nickname, Team team, boolean admin, boolean connec
     return new Player(nickname, newTeam, admin, connected);
   }
 
+  Player withAdmin(boolean nowAdmin) {
+    return new Player(nickname, team, nowAdmin, connected);
+  }
+
   Player withConnected(boolean nowConnected) {
     return new Player(nickname, team, admin, nowConnected);
   }

@@ -160,13 +160,23 @@ HANDY (hochkant)                 FERNSEHER (quer)
 - [Java-Server braucht mehr Speicher und startet langsamer als das Vorgängerspiel] → Auf einem eigenen Server unkritisch; durch die zwei Container trifft ein Neustart der Oberfläche den Server nicht.
 - [Der Raum-Admin spielt mit und könnte über Admin-Funktionen verdeckte Inhalte sehen] → Siehe offene Fragen.
 
+## Geklärte Fragen
+
+Vom Nutzer bestätigt:
+
+1. **Rechte des Hauptadmins:** Alle Räume sehen und schließen, später Inhalte pflegen. In laufende Spiele greift er nicht ein.
+2. **Raum-Admin verliert die Verbindung oder geht:** Die Rolle bleibt eine Frist lang an seinem Platz und geht danach an den verbundenen Spieler, der am längsten im Raum ist.
+3. **Verdeckte Antworten:** Der Raum-Admin sieht sie nicht, solange er mitspielt.
+
+Beim Schreiben der Specs festgelegt, vom Nutzer noch nicht einzeln bestätigt:
+
+- Die Frist für den Übergang der Raum-Admin-Rolle beträgt 2 Minuten.
+- Ein Raum fasst höchstens 12 Spieler.
+- Ein Raum wird gelöscht, wenn 24 Stunden lang niemand verbunden war.
+- Bei Punktgleichheit am Ende weist die Plattform ein Unentschieden aus. Eine Entscheidungsrunde kann später ein Rundentyp beisteuern.
+- Die Testrunde ist Teil dieser Änderung und nur per Server-Konfiguration auswählbar.
+- Wer während eines laufenden Abends beitritt, spielt ab der nächsten Runde mit.
+
 ## Open Questions
 
-Diese Punkte sind noch nicht entschieden. Die ersten drei beeinflussen die Specs und müssen geklärt sein, bevor die Specs geschrieben werden.
-
-1. **Rechte des Hauptadmins:** Vorschlag: alle Räume sehen, Räume schließen, später Inhalte pflegen. In laufende Spiele greift er nicht ein.
-2. **Raum-Admin verliert die Verbindung oder geht:** Vorschlag: Die Rolle bleibt eine Frist lang an seinem Platz und geht danach an den Spieler, der am längsten im Raum ist.
-3. **Darf der Raum-Admin verdeckte Antworten sehen?** Vorschlag: Nein, solange er mitspielt. Korrekturen wie „Antwort doch gelten lassen“ sind dann nur auf Antworten möglich, die bereits offen liegen, oder über den Hauptadmin.
-4. **Testrunde:** Soll die minimale Testrunde aus Entscheidung 3 Teil dieser Änderung sein?
-5. **Lebensdauer eines Raums:** Nach welcher Frist ohne Teilnehmer wird ein Raum gelöscht?
-6. **Bauwerkzeug und Datenbankprodukt:** Maven oder Gradle; H2 oder SQLite. Rein technisch, kann bei der Aufgabenplanung entschieden werden.
+- **Bauwerkzeug und Datenbankprodukt:** Die Aufgabenliste geht von Maven und H2 im Dateimodus aus. Beides ist rein technisch und lässt sich bei der Umsetzung ohne Folgen für die Specs ändern.

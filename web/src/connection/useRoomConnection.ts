@@ -38,7 +38,7 @@ function sendOnceConnected(connection: WebSocket, data: string, onFailure: () =>
 
 export function useRoomConnection() {
   const socket = useRef<WebSocket | null>(null)
-  const [spectating, setSpectating] = useState(() => watchedRoomCode() !== undefined)
+  const [watchedCode, setWatchedCode] = useState(watchedRoomCode)
   const watchUnanswered = useRef(false)
   const [room, setRoom] = useState<RoomView | null>(null)
   const [serverClockOffset, setServerClockOffset] = useState(0)
@@ -57,7 +57,7 @@ export function useRoomConnection() {
     function stopSpectating() {
       watchUnanswered.current = false
       leaveSpectatorAddress()
-      setSpectating(false)
+      setWatchedCode(undefined)
     }
 
     function connect() {
@@ -69,10 +69,10 @@ export function useRoomConnection() {
         if (givenUp) {
           return
         }
-        const watchedCode = watchedRoomCode()
-        if (watchedCode) {
+        const codeToWatch = watchedRoomCode()
+        if (codeToWatch) {
           watchUnanswered.current = true
-          sendNow({ type: 'watchRoom', code: watchedCode })
+          sendNow({ type: 'watchRoom', code: codeToWatch })
           return
         }
         const sessionKey = rememberedSessionKey()
@@ -84,17 +84,21 @@ export function useRoomConnection() {
           sendNow({ type: 'findRoom', code })
         }
       })
-      const forgetRoom = () => {
+      const forgetShownRoom = () => {
         previousView = undefined
-        forgetSessionKey()
         setRoom(null)
         setFoundRoomCode(undefined)
+      }
+      const forgetRoom = () => {
+        forgetSessionKey()
+        forgetShownRoom()
       }
       connection.addEventListener('message', (event: MessageEvent<string>) => {
         const message = JSON.parse(event.data) as ServerMessageUnion
         setProblem(message.type === 'rejected' ? message.message : undefined)
         if (message.type === 'rejected' && watchUnanswered.current) {
           stopSpectating()
+          forgetShownRoom()
         } else if (message.type === 'roomView') {
           watchUnanswered.current = false
           setNotice(undefined)
@@ -108,7 +112,6 @@ export function useRoomConnection() {
           setShowMoments((earlier) => [...earlier, numbered])
         } else if (message.type === 'seatGranted') {
           rememberSessionKey(message.sessionKey)
-          stopSpectating()
         } else if (message.type === 'roomFound') {
           setFoundRoomCode(message.code)
         } else if (message.type === 'roomLeft') {
@@ -148,15 +151,15 @@ export function useRoomConnection() {
     }
   }, [])
 
-  const watch = useCallback(
-    (code: string) => {
-      moveToSpectatorAddressOf(code)
+  // A connection that is not open yet asks to watch by itself once it opens, from the address.
+  const watch = useCallback((code: string) => {
+    moveToSpectatorAddressOf(code)
+    setWatchedCode(code)
+    if (socket.current?.readyState === WebSocket.OPEN) {
       watchUnanswered.current = true
-      setSpectating(true)
-      send({ type: 'watchRoom', code })
-    },
-    [send],
-  )
+      socket.current.send(JSON.stringify({ type: 'watchRoom', code } satisfies ClientMessageUnion))
+    }
+  }, [])
 
   return {
     room,
@@ -166,7 +169,7 @@ export function useRoomConnection() {
     foundRoomCode,
     problem,
     notice,
-    spectating,
+    watchedCode,
     send,
     watch,
   }

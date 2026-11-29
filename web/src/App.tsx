@@ -3,7 +3,6 @@ import { type InterventionControls } from '@/components/AdminBar'
 import { EntrancesContext } from '@/connection/entrances'
 import { ShowMomentsContext } from '@/connection/showMoments'
 import { useRoomConnection } from '@/connection/useRoomConnection'
-import { watchedRoomCode } from '@/lib/invitation'
 import { HomePage } from '@/pages/HomePage'
 import { JoinPage } from '@/pages/JoinPage'
 import { LobbyPage } from '@/pages/LobbyPage'
@@ -21,7 +20,7 @@ export function App() {
     foundRoomCode,
     problem,
     notice,
-    spectating,
+    watchedCode,
     send,
     watch,
   } = useRoomConnection()
@@ -43,7 +42,7 @@ export function App() {
     return (
       <EntrancesContext value={entrances}>
         <ShowMomentsContext value={showMoments}>
-          {spectating ? (
+          {watchedCode ? (
             <SpectatorPage room={room} serverClockOffset={serverClockOffset} />
           ) : (
             <>
@@ -95,8 +94,8 @@ export function App() {
       </EntrancesContext>
     )
   }
-  if (spectating) {
-    return <SpectatorWaitingPage code={watchedRoomCode()!} />
+  if (watchedCode) {
+    return <SpectatorWaitingPage code={watchedCode} />
   }
   if (foundRoomCode) {
     return (

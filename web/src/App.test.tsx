@@ -505,10 +505,55 @@ describe('App', () => {
     }
   })
 
-  it('shows the player pages to a device that was spectating once it takes a seat, and returns it to the seat after a reload', () => {
+  it('forgets the watched room and returns to the start page when the server rejects watching it again after a lost connection', () => {
+    vi.useFakeTimers()
+    try {
+      window.history.replaceState(null, '', '/r/K7PQM/zuschauen')
+      render(<App />)
+      act(() => FakeWebSocket.latest.open())
+      act(() => FakeWebSocket.latest.receive(seenBy(ROUND_OF_ANNA_AND_BEN, 'nobody')))
+
+      act(() => FakeWebSocket.latest.fail())
+      act(() => vi.advanceTimersByTime(RECONNECT_DELAY_MILLIS))
+      act(() => FakeWebSocket.latest.open())
+      act(() =>
+        FakeWebSocket.latest.receive({ type: 'rejected', message: 'Diesen Raum gibt es nicht.' }),
+      )
+
+      expect(screen.getByRole('alert')).toHaveTextContent('Diesen Raum gibt es nicht.')
+      expect(screen.getByRole('button', { name: 'Raum eröffnen' })).toBeInTheDocument()
+      expect(screen.queryByRole('region', { name: 'Punktestand' })).not.toBeInTheDocument()
+      act(() => FakeWebSocket.latest.fail())
+      act(() => vi.advanceTimersByTime(RECONNECT_DELAY_MILLIS))
+      act(() => FakeWebSocket.latest.open())
+      expect(FakeWebSocket.latest.sent).toEqual([])
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('keeps the address of the invitation link for a player who joined through it', () => {
+    window.history.replaceState(null, '', '/r/K7PQM')
+    render(<App />)
+
+    act(() => FakeWebSocket.latest.receive({ type: 'seatGranted', sessionKey: 's3cret' }))
+    act(() => FakeWebSocket.latest.receive(LOBBY_OF_ANNA_AND_BEN))
+
+    expect(window.location.pathname).toBe('/r/K7PQM')
+  })
+
+  it('shows the player pages to a device whose watch was rejected once it opens a room, and returns it to the seat after a reload', async () => {
+    const user = userEvent.setup()
     window.history.replaceState(null, '', '/r/K7PQM/zuschauen')
     const firstVisit = render(<App />)
+    act(() => FakeWebSocket.latest.open())
+    act(() =>
+      FakeWebSocket.latest.receive({ type: 'rejected', message: 'Diesen Raum gibt es nicht.' }),
+    )
 
+    await user.type(screen.getByLabelText('Spitzname'), 'Ben')
+    await user.click(screen.getByRole('radio', { name: 'Blau' }))
+    await user.click(screen.getByRole('button', { name: 'Raum eröffnen' }))
     act(() => FakeWebSocket.latest.receive({ type: 'seatGranted', sessionKey: 's3cret' }))
     act(() => FakeWebSocket.latest.receive(LOBBY_OF_ANNA_AND_BEN))
 
@@ -517,6 +562,18 @@ describe('App', () => {
     render(<App />)
     act(() => FakeWebSocket.latest.open())
     expect(FakeWebSocket.latest.sent).toEqual([{ type: 'returnToSeat', sessionKey: 's3cret' }])
+  })
+
+  it('asks only once to watch when the visitor chooses to watch while the connection is still being established', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    act(() => FakeWebSocket.latest.receive({ type: 'roomFound', code: 'K7PQM' }))
+    FakeWebSocket.latest.readyState = FakeWebSocket.CONNECTING
+
+    await user.click(screen.getByRole('button', { name: 'Zuschauen' }))
+    act(() => FakeWebSocket.latest.open())
+
+    expect(FakeWebSocket.latest.sent).toEqual([{ type: 'watchRoom', code: 'K7PQM' }])
   })
 
   it('shows a screen waiting for the view of its room that it is connecting instead of the start page', () => {

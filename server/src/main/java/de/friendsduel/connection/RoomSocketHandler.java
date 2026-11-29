@@ -18,6 +18,8 @@ import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Room;
 import de.friendsduel.room.RoomRegistry;
+import java.time.Clock;
+import java.time.Instant;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import org.springframework.stereotype.Component;
@@ -33,12 +35,21 @@ class RoomSocketHandler extends TextWebSocketHandler {
   private final JsonMapper json;
   private final RoomRegistry rooms;
   private final Participants participants;
+  private final Clock clock;
+  private final RoomTimer timer;
   private final Map<String, Object> turns = new ConcurrentHashMap<>();
 
-  RoomSocketHandler(JsonMapper json, RoomRegistry rooms, Participants participants) {
+  RoomSocketHandler(
+      JsonMapper json,
+      RoomRegistry rooms,
+      Participants participants,
+      Clock clock,
+      RoomTimer timer) {
     this.json = json;
     this.rooms = rooms;
     this.participants = participants;
+    this.clock = clock;
+    this.timer = timer;
   }
 
   @Override
@@ -166,20 +177,33 @@ class RoomSocketHandler extends TextWebSocketHandler {
         .ifPresentOrElse(
             seat -> {
               participants.moveSeatTo(session, seat);
-              showPresence(seat, true);
+              participants.showToEveryoneIn(
+                  rooms.change(seat.roomCode(), room -> room.withPlayerBack(seat.nickname())));
             },
             () -> participants.reply(session, new RoomLeft()));
   }
 
   private void leaveSeatBehind(WebSocketSession session, Seat seat) {
     if (participants.vacateSeatStillHeldBy(session)) {
-      showPresence(seat, false);
+      Room room =
+          rooms.change(
+              seat.roomCode(), found -> found.withPlayerAway(seat.nickname(), clock.instant()));
+      if (room.adminHandoverAt() != null) {
+        scheduleAdminHandover(room.code(), room.adminHandoverAt());
+      }
+      participants.showToEveryoneIn(room);
     }
   }
 
-  private void showPresence(Seat seat, boolean connected) {
-    participants.showToEveryoneIn(
-        rooms.change(
-            seat.roomCode(), room -> room.withPlayerConnected(seat.nickname(), connected)));
+  private void scheduleAdminHandover(String roomCode, Instant moment) {
+    timer.schedule(moment, () -> inTurnOf(roomCode, () -> handOverAdminIfDue(roomCode)));
+  }
+
+  private void handOverAdminIfDue(String roomCode) {
+    Room before = rooms.find(roomCode);
+    Room after = rooms.change(roomCode, room -> room.withAdminHandedOverIfDue(clock.instant()));
+    if (!after.equals(before)) {
+      participants.showToEveryoneIn(after);
+    }
   }
 }

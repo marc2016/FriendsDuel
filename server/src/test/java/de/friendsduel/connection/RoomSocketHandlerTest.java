@@ -15,6 +15,7 @@ import static org.mockito.Mockito.verify;
 
 import de.friendsduel.room.RoomRegistry;
 import java.io.IOException;
+import java.time.Clock;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
@@ -47,7 +48,12 @@ class RoomSocketHandlerTest {
       """;
 
   private final RoomSocketHandler handler =
-      new RoomSocketHandler(JSON, new RoomRegistry(), new Participants(JSON));
+      new RoomSocketHandler(
+          JSON,
+          new RoomRegistry(),
+          new Participants(JSON),
+          Clock.systemUTC(),
+          (moment, action) -> {});
 
   @Test
   void aBrokenConnectionDoesNotKeepTheOtherParticipantsFromSeeingChanges() throws Exception {

@@ -19,7 +19,7 @@ class RoomProjectionTest {
     var anna = new Player(new Nickname("Anna"), Team.RED, true, true);
     var ben = new Player(new Nickname("Ben"), Team.BLUE, false, true);
     var cleo = new Player(new Nickname("Cleo"), Team.RED, false, true);
-    var room = new Room("ABCDE", List.of(anna, ben, cleo));
+    var room = new Room("ABCDE", List.of(anna, ben, cleo), null);
 
     RoomView view = RoomProjection.viewFor(room, ben.nickname());
 
@@ -38,7 +38,7 @@ class RoomProjectionTest {
   void lobbyViewShowsAPlayerWhoLostTheConnectionAsNotConnected() {
     var anna = new Player(new Nickname("Anna"), Team.RED, true, true);
     var ben = new Player(new Nickname("Ben"), Team.BLUE, false, false);
-    var room = new Room("ABCDE", List.of(anna, ben));
+    var room = new Room("ABCDE", List.of(anna, ben), null);
 
     RoomView view = RoomProjection.viewFor(room, anna.nickname());
 

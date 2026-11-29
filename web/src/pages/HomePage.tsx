@@ -10,9 +10,10 @@ type HomePageProps = {
   onOpenRoom: (nickname: string, team: Team) => void
   onFindRoom: (code: string) => void
   problem?: string
+  notice?: string
 }
 
-export function HomePage({ onOpenRoom, onFindRoom, problem }: HomePageProps) {
+export function HomePage({ onOpenRoom, onFindRoom, problem, notice }: HomePageProps) {
   const [code, setCode] = useState('')
   const [lastAttempt, setLastAttempt] = useState<'findRoom' | 'openRoom'>('findRoom')
 
@@ -33,6 +34,11 @@ export function HomePage({ onOpenRoom, onFindRoom, problem }: HomePageProps) {
         <h1 className="text-4xl font-extrabold tracking-tight">FriendsDuel</h1>
         <p className="text-muted-foreground">Zwei Teams, ein Abend, ein Sieger.</p>
       </header>
+      {notice && (
+        <p role="status" className="rounded-lg border bg-card p-4 text-card-foreground">
+          {notice}
+        </p>
+      )}
       <form
         aria-label="Mit Code beitreten"
         onSubmit={findRoom}

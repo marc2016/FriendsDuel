@@ -3,6 +3,7 @@ package de.friendsduel.room;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import java.time.Instant;
 import org.junit.jupiter.api.Test;
 
 class RoomTest {
@@ -31,7 +32,7 @@ class RoomTest {
         Room.openedBy("ABCDE", new Nickname("Anna"), Team.RED)
             .joinedBy(new Nickname("Ben"), Team.BLUE);
 
-    Room withBenAway = room.withPlayerConnected(new Nickname("Ben"), false);
+    Room withBenAway = room.withPlayerAway(new Nickname("Ben"), Instant.EPOCH);
 
     assertThat(withBenAway.players())
         .containsExactly(
@@ -43,7 +44,7 @@ class RoomTest {
   void aPlayerWhoIsMovedToTheOtherTeamWhileAwayStaysNotConnected() {
     Room room =
         Room.openedBy("ABCDE", new Nickname("Anna"), Team.RED)
-            .withPlayerConnected(new Nickname("Anna"), false);
+            .withPlayerAway(new Nickname("Anna"), Instant.EPOCH);
 
     Room withAnnaInBlue = room.withPlayerInTeam(new Nickname("Anna"), Team.BLUE);
 
@@ -70,5 +71,22 @@ class RoomTest {
             () -> room.withPlayerMovedBy(new Nickname("Ben"), new Nickname("Anna"), Team.BLUE))
         .isInstanceOf(RejectionException.class)
         .hasMessage("Das darf nur der Raum-Admin.");
+  }
+
+  @Test
+  void whenTheRoomAdminLeavesWhileNobodyElseIsConnectedThePlayerWhoReturnsFirstGetsTheRole() {
+    Room room =
+        Room.openedBy("ABCDE", new Nickname("Anna"), Team.RED)
+            .joinedBy(new Nickname("Ben"), Team.BLUE)
+            .joinedBy(new Nickname("Cleo"), Team.BLUE)
+            .withPlayerAway(new Nickname("Ben"), Instant.EPOCH)
+            .withPlayerAway(new Nickname("Cleo"), Instant.EPOCH);
+
+    Room afterwards = room.leftBy(new Nickname("Anna")).withPlayerBack(new Nickname("Cleo"));
+
+    assertThat(afterwards.players())
+        .containsExactly(
+            new Player(new Nickname("Ben"), Team.BLUE, false, false),
+            new Player(new Nickname("Cleo"), Team.BLUE, true, true));
   }
 }

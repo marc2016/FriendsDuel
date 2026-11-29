@@ -84,3 +84,19 @@ test('join page is a dark stage that fits a 360 × 640 phone with readable text'
   await expectNoHorizontalScrolling(page)
   await expectTextContrastOfAtLeast4_5(page)
 })
+
+test('lobby of the room admin with actions on other players fits a 360 × 640 phone with readable text', async ({
+  page,
+  browser,
+}) => {
+  const deviceOfBen = await browser.newContext()
+  openDevices.push(deviceOfBen)
+  const ben = await deviceOfBen.newPage()
+  await openRoom(page, 'Anna', 'Rot')
+  await followInvitation(ben, page)
+  await joinRoom(ben, 'Maximilian-Alexander', 'Blau')
+
+  await expect(page.getByRole('button', { name: 'Maximilian-Alexander entfernen' })).toBeVisible()
+  await expectNoHorizontalScrolling(page)
+  await expectTextContrastOfAtLeast4_5(page)
+})

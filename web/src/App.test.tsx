@@ -25,6 +25,22 @@ const LOBBY_OF_ANNA_AND_BEN: RoomView = {
   ],
 }
 
+const LOBBY_OF_ANNA_AND_BEN_SEEN_BY_ANNA: RoomView = {
+  ...LOBBY_OF_ANNA_AND_BEN,
+  teams: [
+    {
+      id: 'RED',
+      name: 'Rot',
+      players: [{ nickname: 'Anna', admin: true, self: true, connected: true }],
+    },
+    {
+      id: 'BLUE',
+      name: 'Blau',
+      players: [{ nickname: 'Ben', admin: false, self: false, connected: true }],
+    },
+  ],
+}
+
 describe('App', () => {
   beforeEach(() => {
     vi.stubGlobal('WebSocket', FakeWebSocket)
@@ -328,5 +344,58 @@ describe('App', () => {
     act(() => FakeWebSocket.latest.open())
 
     expect(FakeWebSocket.latest.sent).toEqual([])
+  })
+
+  it('asks the server to move or remove a player when the room admin says so', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    act(() => FakeWebSocket.latest.receive(LOBBY_OF_ANNA_AND_BEN_SEEN_BY_ANNA))
+
+    await user.click(screen.getByRole('button', { name: 'Ben nach Rot verschieben' }))
+    await user.click(screen.getByRole('button', { name: 'Ben entfernen' }))
+
+    expect(FakeWebSocket.latest.sent).toEqual([
+      { type: 'movePlayer', nickname: 'Ben', team: 'RED' },
+      { type: 'removePlayer', nickname: 'Ben' },
+    ])
+  })
+
+  it('shows in the lobby why the server rejected a lobby action', () => {
+    render(<App />)
+    act(() => FakeWebSocket.latest.receive(LOBBY_OF_ANNA_AND_BEN))
+
+    act(() =>
+      FakeWebSocket.latest.receive({ type: 'rejected', message: 'Das darf nur der Raum-Admin.' }),
+    )
+
+    expect(screen.getByRole('alert')).toHaveTextContent('Das darf nur der Raum-Admin.')
+  })
+
+  it('returns a removed player to the start page, tells them so and forgets the seat', () => {
+    const firstVisit = render(<App />)
+    act(() => FakeWebSocket.latest.receive({ type: 'seatGranted', sessionKey: 's3cret' }))
+    act(() => FakeWebSocket.latest.receive(LOBBY_OF_ANNA_AND_BEN))
+
+    act(() => FakeWebSocket.latest.receive({ type: 'removedFromRoom' }))
+
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'Der Raum-Admin hat dich aus dem Raum entfernt.',
+    )
+    expect(screen.getByRole('button', { name: 'Raum eröffnen' })).toBeInTheDocument()
+    firstVisit.unmount()
+    render(<App />)
+    act(() => FakeWebSocket.latest.open())
+    expect(FakeWebSocket.latest.sent).toEqual([])
+  })
+
+  it('no longer tells a removed player about the removal once they are in a room again', () => {
+    render(<App />)
+    act(() => FakeWebSocket.latest.receive({ type: 'removedFromRoom' }))
+
+    act(() => FakeWebSocket.latest.receive(LOBBY_OF_ANNA_AND_BEN))
+    act(() => FakeWebSocket.latest.receive({ type: 'roomLeft' }))
+
+    expect(screen.getByRole('button', { name: 'Raum eröffnen' })).toBeInTheDocument()
+    expect(screen.queryByRole('status')).not.toBeInTheDocument()
   })
 })

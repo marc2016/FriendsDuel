@@ -34,6 +34,7 @@ export function useRoomConnection() {
   const [room, setRoom] = useState<RoomView | null>(null)
   const [foundRoomCode, setFoundRoomCode] = useState<string>()
   const [problem, setProblem] = useState<string>()
+  const [notice, setNotice] = useState<string>()
 
   useEffect(() => {
     let givenUp = false
@@ -57,19 +58,26 @@ export function useRoomConnection() {
           sendNow({ type: 'findRoom', code })
         }
       })
+      const forgetRoom = () => {
+        forgetSessionKey()
+        setRoom(null)
+        setFoundRoomCode(undefined)
+      }
       connection.addEventListener('message', (event: MessageEvent<string>) => {
         const message = JSON.parse(event.data) as ServerMessageUnion
         setProblem(message.type === 'rejected' ? message.message : undefined)
         if (message.type === 'roomView') {
+          setNotice(undefined)
           setRoom(message)
         } else if (message.type === 'seatGranted') {
           rememberSessionKey(message.sessionKey)
         } else if (message.type === 'roomFound') {
           setFoundRoomCode(message.code)
         } else if (message.type === 'roomLeft') {
-          forgetSessionKey()
-          setRoom(null)
-          setFoundRoomCode(undefined)
+          forgetRoom()
+        } else if (message.type === 'removedFromRoom') {
+          forgetRoom()
+          setNotice('Der Raum-Admin hat dich aus dem Raum entfernt.')
         }
       })
       connection.addEventListener('close', () => {
@@ -102,5 +110,5 @@ export function useRoomConnection() {
     }
   }, [])
 
-  return { room, foundRoomCode, problem, send }
+  return { room, foundRoomCode, problem, notice, send }
 }

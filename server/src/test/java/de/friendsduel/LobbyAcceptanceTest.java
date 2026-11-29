@@ -59,6 +59,39 @@ class LobbyAcceptanceTest {
   }
 
   @Test
+  void openingAnotherRoomWhileSittingInOneIsRejected() throws Exception {
+    try (var anna = BrowserConnection.open(port)) {
+      anna.openRoom("Anna");
+
+      anna.send(
+          """
+          {"type":"openRoom","nickname":"Anna","team":"RED"}
+          """);
+
+      JsonNode reply = anna.nextMessage();
+      assertThat(reply.get("type").asString()).isEqualTo("rejected");
+      assertThat(reply.get("message").asString()).isEqualTo("Du bist bereits in einem Raum.");
+    }
+  }
+
+  @Test
+  void joiningARoomWhileSittingInOneIsRejectedAndSeatsNobody() throws Exception {
+    try (var anna = BrowserConnection.open(port);
+        var ben = BrowserConnection.open(port);
+        var cleo = BrowserConnection.open(port)) {
+      String code = anna.openRoom("Anna");
+      ben.joinRoom(code, "Ben", "BLUE");
+
+      JsonNode reply = ben.joinRoom(code, "Benjamin", "BLUE");
+
+      assertThat(reply.get("type").asString()).isEqualTo("rejected");
+      assertThat(reply.get("message").asString()).isEqualTo("Du bist bereits in einem Raum.");
+      assertThat(nicknamesIn(cleo.joinRoom(code, "Cleo", "RED")))
+          .containsExactly("Anna", "Cleo", "Ben");
+    }
+  }
+
+  @Test
   void changingTeamWithoutSittingInARoomIsRejected() throws Exception {
     try (var visitor = BrowserConnection.open(port)) {
       visitor.send(

@@ -14,6 +14,8 @@ import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Room;
 import de.friendsduel.room.RoomRegistry;
 import java.io.IOException;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import org.springframework.stereotype.Component;
 import org.springframework.web.socket.CloseStatus;
 import org.springframework.web.socket.TextMessage;
@@ -27,6 +29,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
   private final JsonMapper json;
   private final RoomRegistry rooms;
   private final Participants participants;
+  private final Map<String, Object> turns = new ConcurrentHashMap<>();
 
   RoomSocketHandler(JsonMapper json, RoomRegistry rooms, Participants participants) {
     this.json = json;
@@ -46,37 +49,60 @@ class RoomSocketHandler extends TextWebSocketHandler {
 
   @Override
   public void afterConnectionClosed(WebSocketSession session, CloseStatus status) {
-    participants.forget(session);
+    participants.disconnected(session);
   }
 
   private void handle(WebSocketSession session, ClientMessage message) throws IOException {
     switch (message) {
       case OpenRoom openRoom -> {
+        participants.requireNoSeat(session);
         var nickname = new Nickname(openRoom.nickname());
-        takeSeat(session, rooms.open(nickname, openRoom.team()), nickname);
+        Room room = rooms.open(nickname, openRoom.team());
+        inTurnOf(room.code(), () -> takeSeat(session, room, nickname));
       }
       case FindRoom findRoom ->
           participants.send(session, new RoomFound(rooms.find(findRoom.code()).code()));
       case JoinRoom joinRoom -> {
+        participants.requireNoSeat(session);
         var nickname = new Nickname(joinRoom.nickname());
-        Room room =
-            rooms.change(joinRoom.code(), found -> found.joinedBy(nickname, joinRoom.team()));
-        takeSeat(session, room, nickname);
+        String code = rooms.find(joinRoom.code()).code();
+        inTurnOf(
+            code,
+            () ->
+                takeSeat(
+                    session,
+                    rooms.change(code, room -> room.joinedBy(nickname, joinRoom.team())),
+                    nickname));
       }
       case ChangeTeam changeTeam -> {
         Seat seat = participants.seatOf(session);
-        participants.showToEveryoneIn(
-            rooms.change(
-                seat.roomCode(),
-                room -> room.withPlayerInTeam(seat.nickname(), changeTeam.team())));
+        inTurnOf(
+            seat.roomCode(),
+            () ->
+                participants.showToEveryoneIn(
+                    rooms.change(
+                        seat.roomCode(),
+                        room -> room.withPlayerInTeam(seat.nickname(), changeTeam.team()))));
       }
       case LeaveRoom leaveRoom -> {
         Seat seat = participants.seatOf(session);
-        Room room = rooms.change(seat.roomCode(), found -> found.leftBy(seat.nickname()));
-        participants.forget(session);
-        participants.send(session, new RoomLeft());
-        participants.showToEveryoneIn(room);
+        inTurnOf(
+            seat.roomCode(),
+            () -> {
+              Room room = rooms.change(seat.roomCode(), found -> found.leftBy(seat.nickname()));
+              participants.forget(session);
+              participants.tell(session, new RoomLeft());
+              participants.showToEveryoneIn(room);
+            });
       }
+    }
+  }
+
+  // Events of one room are handled one after the other, each including the views it causes.
+  // Otherwise a participant could be shown an older state of the room after a newer one.
+  private void inTurnOf(String roomCode, Runnable event) {
+    synchronized (turns.computeIfAbsent(roomCode, code -> new Object())) {
+      event.run();
     }
   }
 

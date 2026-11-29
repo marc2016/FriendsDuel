@@ -44,6 +44,8 @@ npm run dev
 
 Dann <http://localhost:5173> im Browser öffnen, Spitzname eingeben, Team wählen und „Raum eröffnen“ drücken. Die Lobby zeigt den Raum-Code, den Einladungslink und beide Teams.
 
+Wer mitspielen will, öffnet in einem zweiten Browserfenster den Einladungslink oder gibt auf der Startseite den Raum-Code ein und drückt „Raum suchen“. Auf der Beitrittsseite Spitzname eingeben, Team wählen und „Beitreten“ drücken. In der Lobby kann jeder das Team wechseln oder den Raum verlassen; alle sehen jede Änderung sofort.
+
 Die Oberfläche reicht `/ws` an den Server auf Port 8080 weiter. Läuft der Server nicht, meldet die Startseite beim Eröffnen „Keine Verbindung zum Server“.
 
 ## Prüfen

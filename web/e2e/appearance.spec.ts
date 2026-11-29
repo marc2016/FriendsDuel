@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
-import { followInvitation, openRoom, roomCode } from './lobby'
+import { followInvitation, joinRoom, openRoom, roomCode } from './lobby'
 
 const DARK_STAGE = 'rgb(11, 16, 32)'
 const TEAM_RED = 'rgb(217, 38, 56)'
@@ -67,10 +67,8 @@ test('join page is a dark stage that fits a 360 × 640 phone with readable text'
   await expectNoHorizontalScrolling(page)
   await expectTextContrastOfAtLeast4_5(page)
 
-  await page.getByLabel('Spitzname').fill('Anna')
-  await page.getByRole('radio', { name: 'Blau' }).check()
-  await page.getByRole('button', { name: 'Beitreten' }).click()
-  await expect(page.getByRole('alert')).toBeVisible()
+  await joinRoom(page, 'A', 'Blau')
+  await expect(page.getByRole('alert')).toHaveText('Der Spitzname muss 2 bis 20 Zeichen lang sein.')
   await expectNoHorizontalScrolling(page)
   await expectTextContrastOfAtLeast4_5(page)
 })

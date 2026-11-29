@@ -69,27 +69,29 @@ test('a made-up code, typed or in a link, is answered with a message that leaves
   await expect(page.getByRole('button', { name: 'Raum eröffnen' })).toBeVisible()
 })
 
-test('joining is refused with the matching message for a taken nickname and for a nickname of the wrong length', async ({
-  browser,
-}) => {
-  const { anna, code } = await openRoomAsAnna(browser)
-  const visitorPage = await visitor(browser)
-  await followInvitation(visitorPage, anna)
+const NAME_TAKEN = 'Dieser Name ist schon vergeben.'
+const ALLOWED_LENGTH = 'Der Spitzname muss 2 bis 20 Zeichen lang sein.'
 
-  for (const [nickname, message] of [
-    ['Anna', 'Dieser Name ist schon vergeben.'],
-    ['anna ', 'Dieser Name ist schon vergeben.'],
-    ['A', 'Der Spitzname muss 2 bis 20 Zeichen lang sein.'],
-    ['Einundzwanzig Zeichen', 'Der Spitzname muss 2 bis 20 Zeichen lang sein.'],
-    ['   ', 'Der Spitzname muss 2 bis 20 Zeichen lang sein.'],
-  ]) {
+for (const { nickname, reason, message } of [
+  { nickname: 'Anna', reason: 'a player in the room has it', message: NAME_TAKEN },
+  { nickname: 'anna ', reason: 'a player has it in another spelling', message: NAME_TAKEN },
+  { nickname: 'A', reason: 'it is too short', message: ALLOWED_LENGTH },
+  { nickname: 'Einundzwanzig Zeichen', reason: 'it is too long', message: ALLOWED_LENGTH },
+  { nickname: '   ', reason: 'it consists of spaces only', message: ALLOWED_LENGTH },
+]) {
+  test(`joining as "${nickname}" is refused because ${reason}`, async ({ browser }) => {
+    const { anna, code } = await openRoomAsAnna(browser)
+    const visitorPage = await visitor(browser)
+    await followInvitation(visitorPage, anna)
+    await expect(visitorPage.getByRole('alert')).toHaveCount(0)
+
     await joinRoom(visitorPage, nickname, 'Blau')
 
     await expect(visitorPage.getByRole('alert')).toHaveText(message)
     await expect(visitorPage.getByRole('heading', { name: `Raum ${code}` })).toBeVisible()
-  }
-  await expect(anna.getByTestId('nickname')).toHaveText(['Anna'])
-})
+    await expect(anna.getByTestId('nickname')).toHaveText(['Anna'])
+  })
+}
 
 test('a change of team and leaving the room show up in the other browser at once, and the nickname is free again', async ({
   browser,

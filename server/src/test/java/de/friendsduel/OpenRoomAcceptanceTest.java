@@ -1,9 +1,9 @@
 package de.friendsduel;
 
+import static de.friendsduel.RoomViews.nicknamesIn;
+import static de.friendsduel.RoomViews.teamOf;
 import static org.assertj.core.api.Assertions.assertThat;
 
-import java.util.ArrayList;
-import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -94,24 +94,5 @@ class OpenRoomAcceptanceTest {
       assertThat(nicknamesIn(firstRoom)).containsExactly("Anna");
       assertThat(nicknamesIn(otherRoom)).containsExactly("Ben");
     }
-  }
-
-  private static List<String> nicknamesIn(JsonNode view) {
-    List<String> nicknames = new ArrayList<>();
-    for (JsonNode team : view.get("teams")) {
-      for (JsonNode player : team.get("players")) {
-        nicknames.add(player.get("nickname").asString());
-      }
-    }
-    return nicknames;
-  }
-
-  private static JsonNode teamOf(JsonNode view, String teamId) {
-    for (JsonNode team : view.get("teams")) {
-      if (team.get("id").asString().equals(teamId)) {
-        return team;
-      }
-    }
-    throw new AssertionError("no team " + teamId + " in " + view);
   }
 }

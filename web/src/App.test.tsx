@@ -1,7 +1,18 @@
-import { act, render, screen } from '@testing-library/react'
+import { act, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import type { RoomView } from '@/generated/messages'
 import { App } from './App'
 import { FakeWebSocket } from './test/FakeWebSocket'
+
+const LOBBY_OF_ANNA_AND_BEN: RoomView = {
+  type: 'roomView',
+  code: 'K7PQM',
+  phase: 'LOBBY',
+  teams: [
+    { id: 'RED', name: 'Rot', players: [{ nickname: 'Anna', admin: true, self: false }] },
+    { id: 'BLUE', name: 'Blau', players: [{ nickname: 'Ben', admin: false, self: true }] },
+  ],
+}
 
 describe('App', () => {
   beforeEach(() => {
@@ -9,6 +20,7 @@ describe('App', () => {
   })
 
   afterEach(() => {
+    window.history.replaceState(null, '', '/')
     vi.unstubAllGlobals()
   })
 
@@ -69,8 +81,24 @@ describe('App', () => {
     await user.click(screen.getByRole('radio', { name: 'Rot' }))
     await user.click(screen.getByRole('button', { name: 'Raum eröffnen' }))
 
+    act(() => FakeWebSocket.latest.fail())
+
     expect(screen.getByRole('alert')).toHaveTextContent('Keine Verbindung zum Server.')
     expect(FakeWebSocket.latest.sent).toEqual([])
+  })
+
+  it('sends what the visitor asked for as soon as the connection is established', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    FakeWebSocket.latest.readyState = FakeWebSocket.CONNECTING
+    await user.type(screen.getByLabelText('Raum-Code'), 'K7PQM')
+    await user.click(screen.getByRole('button', { name: 'Raum suchen' }))
+    expect(FakeWebSocket.latest.sent).toEqual([])
+
+    act(() => FakeWebSocket.latest.open())
+
+    expect(FakeWebSocket.latest.sent).toEqual([{ type: 'findRoom', code: 'K7PQM' }])
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
   })
 
   it('closes a connection that is still being established only once it is open', () => {
@@ -81,8 +109,149 @@ describe('App', () => {
     unmount()
     expect(connection.readyState).toBe(FakeWebSocket.CONNECTING)
 
-    connection.readyState = FakeWebSocket.OPEN
-    connection.dispatchEvent(new Event('open'))
+    connection.open()
     expect(connection.readyState).toBe(FakeWebSocket.CLOSED)
+  })
+
+  it('shows the join page of the room whose code was entered on the start page', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+
+    await user.type(screen.getByLabelText('Raum-Code'), 'k7pqm')
+    await user.click(screen.getByRole('button', { name: 'Raum suchen' }))
+    expect(FakeWebSocket.latest.sent).toEqual([{ type: 'findRoom', code: 'k7pqm' }])
+    act(() => FakeWebSocket.latest.receive({ type: 'roomFound', code: 'K7PQM' }))
+
+    expect(screen.getByRole('heading', { name: 'Raum K7PQM' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Beitreten' })).toBeInTheDocument()
+    expect(screen.queryByLabelText('Raum-Code')).not.toBeInTheDocument()
+  })
+
+  it('shows the join page of the room an invitation link points to without asking for the code', () => {
+    window.history.replaceState(null, '', '/r/K7PQM')
+    render(<App />)
+
+    act(() => FakeWebSocket.latest.open())
+    expect(FakeWebSocket.latest.sent).toEqual([{ type: 'findRoom', code: 'K7PQM' }])
+    act(() => FakeWebSocket.latest.receive({ type: 'roomFound', code: 'K7PQM' }))
+
+    expect(screen.getByRole('heading', { name: 'Raum K7PQM' })).toBeInTheDocument()
+    expect(screen.queryByLabelText('Raum-Code')).not.toBeInTheDocument()
+  })
+
+  it('says next to the code that no such room exists and leaves both ways out open', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    await user.type(screen.getByLabelText('Raum-Code'), 'NOROOM')
+    await user.click(screen.getByRole('button', { name: 'Raum suchen' }))
+
+    act(() =>
+      FakeWebSocket.latest.receive({ type: 'rejected', message: 'Diesen Raum gibt es nicht.' }),
+    )
+
+    const codeEntry = screen.getByRole('form', { name: 'Mit Code beitreten' })
+    expect(within(codeEntry).getByRole('alert')).toHaveTextContent('Diesen Raum gibt es nicht.')
+    expect(screen.getAllByRole('alert')).toHaveLength(1)
+    expect(screen.getByLabelText('Raum-Code')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Raum eröffnen' })).toBeInTheDocument()
+  })
+
+  it('no longer shows a rejection once the next attempt succeeds', () => {
+    render(<App />)
+    act(() =>
+      FakeWebSocket.latest.receive({ type: 'rejected', message: 'Diesen Raum gibt es nicht.' }),
+    )
+
+    act(() => FakeWebSocket.latest.receive({ type: 'roomFound', code: 'K7PQM' }))
+
+    expect(screen.getByRole('heading', { name: 'Raum K7PQM' })).toBeInTheDocument()
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+  })
+
+  it('joins the found room with nickname and team and then shows its lobby', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    act(() => FakeWebSocket.latest.receive({ type: 'roomFound', code: 'K7PQM' }))
+
+    await user.type(screen.getByLabelText('Spitzname'), 'Ben')
+    await user.click(screen.getByRole('radio', { name: 'Blau' }))
+    await user.click(screen.getByRole('button', { name: 'Beitreten' }))
+    expect(FakeWebSocket.latest.sent).toEqual([
+      { type: 'joinRoom', code: 'K7PQM', nickname: 'Ben', team: 'BLUE' },
+    ])
+    act(() => FakeWebSocket.latest.receive(LOBBY_OF_ANNA_AND_BEN))
+
+    expect(screen.getByRole('region', { name: 'Team Rot' })).toHaveTextContent('Anna')
+    expect(screen.getByRole('region', { name: 'Team Blau' })).toHaveTextContent('Ben')
+    expect(screen.queryByRole('button', { name: 'Beitreten' })).not.toBeInTheDocument()
+  })
+
+  it('stays on the join page and shows the reason when joining is rejected', () => {
+    render(<App />)
+    act(() => FakeWebSocket.latest.receive({ type: 'roomFound', code: 'K7PQM' }))
+
+    act(() =>
+      FakeWebSocket.latest.receive({
+        type: 'rejected',
+        message: 'Dieser Name ist schon vergeben.',
+      }),
+    )
+
+    expect(screen.getByRole('alert')).toHaveTextContent('Dieser Name ist schon vergeben.')
+    expect(screen.getByRole('button', { name: 'Beitreten' })).toBeInTheDocument()
+  })
+
+  it('asks the server to change the team and shows the line-up the server answers with', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    act(() => FakeWebSocket.latest.receive(LOBBY_OF_ANNA_AND_BEN))
+
+    await user.click(screen.getByRole('button', { name: 'Zu Rot wechseln' }))
+    expect(FakeWebSocket.latest.sent).toEqual([{ type: 'changeTeam', team: 'RED' }])
+    act(() =>
+      FakeWebSocket.latest.receive({
+        ...LOBBY_OF_ANNA_AND_BEN,
+        teams: [
+          {
+            id: 'RED',
+            name: 'Rot',
+            players: [
+              { nickname: 'Anna', admin: true, self: false },
+              { nickname: 'Ben', admin: false, self: true },
+            ],
+          },
+          { id: 'BLUE', name: 'Blau', players: [] },
+        ],
+      }),
+    )
+
+    expect(screen.getByRole('region', { name: 'Team Rot' })).toHaveTextContent('Ben')
+    expect(screen.getByRole('region', { name: 'Team Blau' })).not.toHaveTextContent('Ben')
+  })
+
+  it('asks the server to leave the room and returns to the start page once the server confirms', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    act(() => FakeWebSocket.latest.receive({ type: 'roomFound', code: 'K7PQM' }))
+    act(() => FakeWebSocket.latest.receive(LOBBY_OF_ANNA_AND_BEN))
+
+    await user.click(screen.getByRole('button', { name: 'Raum verlassen' }))
+    expect(FakeWebSocket.latest.sent).toEqual([{ type: 'leaveRoom' }])
+    act(() => FakeWebSocket.latest.receive({ type: 'roomLeft' }))
+
+    expect(screen.getByRole('button', { name: 'Raum eröffnen' })).toBeInTheDocument()
+    expect(screen.getByLabelText('Raum-Code')).toBeInTheDocument()
+  })
+
+  it('does not look up the invited room over a connection it has already given up', () => {
+    window.history.replaceState(null, '', '/r/K7PQM')
+    const { unmount } = render(<App />)
+    const connection = FakeWebSocket.latest
+    connection.readyState = FakeWebSocket.CONNECTING
+    unmount()
+
+    connection.open()
+
+    expect(connection.sent).toEqual([])
   })
 })

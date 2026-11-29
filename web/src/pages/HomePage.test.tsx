@@ -6,7 +6,7 @@ describe('HomePage', () => {
   it('asks to open a room with the entered nickname and the chosen team', async () => {
     const user = userEvent.setup()
     const onOpenRoom = vi.fn()
-    render(<HomePage onOpenRoom={onOpenRoom} />)
+    render(<HomePage onOpenRoom={onOpenRoom} onFindRoom={vi.fn()} />)
 
     await user.type(screen.getByLabelText('Spitzname'), 'Marc')
     await user.click(screen.getByRole('radio', { name: 'Blau' }))
@@ -18,7 +18,7 @@ describe('HomePage', () => {
   it('asks for a team instead of opening a room when none is chosen', async () => {
     const user = userEvent.setup()
     const onOpenRoom = vi.fn()
-    render(<HomePage onOpenRoom={onOpenRoom} />)
+    render(<HomePage onOpenRoom={onOpenRoom} onFindRoom={vi.fn()} />)
 
     await user.type(screen.getByLabelText('Spitzname'), 'Marc')
     await user.click(screen.getByRole('button', { name: 'Raum eröffnen' }))
@@ -29,11 +29,26 @@ describe('HomePage', () => {
 
   it('shows why the server rejected the attempt', () => {
     render(
-      <HomePage onOpenRoom={vi.fn()} problem="Der Spitzname muss 2 bis 20 Zeichen lang sein." />,
+      <HomePage
+        onOpenRoom={vi.fn()}
+        onFindRoom={vi.fn()}
+        problem="Der Spitzname muss 2 bis 20 Zeichen lang sein."
+      />,
     )
 
     expect(screen.getByRole('alert')).toHaveTextContent(
       'Der Spitzname muss 2 bis 20 Zeichen lang sein.',
     )
+  })
+
+  it('asks for the room with the entered code', async () => {
+    const user = userEvent.setup()
+    const onFindRoom = vi.fn()
+    render(<HomePage onOpenRoom={vi.fn()} onFindRoom={onFindRoom} />)
+
+    await user.type(screen.getByLabelText('Raum-Code'), 'k7pqm')
+    await user.click(screen.getByRole('button', { name: 'Raum suchen' }))
+
+    expect(onFindRoom).toHaveBeenCalledExactlyOnceWith('k7pqm')
   })
 })

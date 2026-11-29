@@ -22,6 +22,16 @@ export class FakeWebSocket extends EventTarget {
     this.readyState = FakeWebSocket.CLOSED
   }
 
+  open() {
+    this.readyState = FakeWebSocket.OPEN
+    this.dispatchEvent(new Event('open'))
+  }
+
+  fail() {
+    this.readyState = FakeWebSocket.CLOSED
+    this.dispatchEvent(new Event('close'))
+  }
+
   receive(message: ServerMessageUnion) {
     this.dispatchEvent(new MessageEvent('message', { data: JSON.stringify(message) }))
   }

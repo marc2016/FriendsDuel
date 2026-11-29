@@ -21,7 +21,7 @@ class RoomProjectionTest {
     var cleo = new Player(new Nickname("Cleo"), Team.RED, false);
     var room = new Room("ABCDE", List.of(anna, ben, cleo));
 
-    RoomView view = RoomProjection.viewFor(room, ben);
+    RoomView view = RoomProjection.viewFor(room, ben.nickname());
 
     assertThat(view.teams())
         .containsExactly(

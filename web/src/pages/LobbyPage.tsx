@@ -1,33 +1,39 @@
-import type { PlayerView, RoomView, TeamView } from '@/generated/messages'
+import { Button } from '@/components/ui/button'
+import type { PlayerView, RoomView, Team, TeamView } from '@/generated/messages'
+import { invitationLink } from '@/lib/invitation'
 import { TEAM_COLOURS } from '@/lib/teamColours'
 import { cn } from '@/lib/utils'
 
 type LobbyPageProps = {
   room: RoomView
+  onChangeTeam: (team: Team) => void
+  onLeave: () => void
 }
 
-export function LobbyPage({ room }: LobbyPageProps) {
-  const invitationLink = `${window.location.origin}/r/${room.code}`
-
+export function LobbyPage({ room, onChangeTeam, onLeave }: LobbyPageProps) {
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-4 px-4 py-6">
       <dl className="flex flex-col gap-1 rounded-lg border bg-card p-5 text-center text-card-foreground">
         <dt className="text-sm text-muted-foreground">Raum-Code</dt>
         <dd className="font-mono text-5xl font-extrabold tracking-widest">{room.code}</dd>
         <dt className="mt-3 text-sm text-muted-foreground">Einladungslink</dt>
-        <dd className="text-sm break-all select-all">{invitationLink}</dd>
+        <dd className="text-sm break-all select-all">{invitationLink(room.code)}</dd>
       </dl>
       <div className="grid grid-cols-2 gap-3">
         {room.teams.map((team) => (
-          <TeamPanel key={team.id} team={team} />
+          <TeamPanel key={team.id} team={team} onChangeHere={() => onChangeTeam(team.id)} />
         ))}
       </div>
+      <Button variant="secondary" className="mt-auto" onClick={onLeave}>
+        Raum verlassen
+      </Button>
     </main>
   )
 }
 
-function TeamPanel({ team }: { team: TeamView }) {
+function TeamPanel({ team, onChangeHere }: { team: TeamView; onChangeHere: () => void }) {
   const colours = TEAM_COLOURS[team.id]
+  const isOwnTeam = team.players.some((player) => player.self)
 
   return (
     <section
@@ -46,6 +52,15 @@ function TeamPanel({ team }: { team: TeamView }) {
           <Seat key={player.nickname} player={player} />
         ))}
       </ul>
+      {!isOwnTeam && (
+        <Button
+          variant="outline"
+          className="mt-auto h-auto min-h-10 px-2 py-2 whitespace-normal"
+          onClick={onChangeHere}
+        >
+          Zu {team.name} wechseln
+        </Button>
+      )}
     </section>
   )
 }

@@ -1,0 +1,79 @@
+import { useState, type FormEvent } from 'react'
+import { Problem } from '@/components/Problem'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import type { Team } from '@/generated/messages'
+import { TEAM_COLOURS } from '@/lib/teamColours'
+import { cn } from '@/lib/utils'
+
+const TEAM_CHOICES: { id: Team; name: string }[] = [
+  { id: 'RED', name: 'Rot' },
+  { id: 'BLUE', name: 'Blau' },
+]
+
+type SeatFormProps = {
+  submitLabel: string
+  onSubmit: (nickname: string, team: Team) => void
+  problem?: string
+}
+
+export function SeatForm({ submitLabel, onSubmit, problem }: SeatFormProps) {
+  const [nickname, setNickname] = useState('')
+  const [team, setTeam] = useState<Team | null>(null)
+  const [teamMissing, setTeamMissing] = useState(false)
+  const shownProblem = teamMissing && !team ? 'Bitte wähle ein Team.' : problem
+
+  function submit(event: FormEvent) {
+    event.preventDefault()
+    if (!team) {
+      setTeamMissing(true)
+      return
+    }
+    onSubmit(nickname, team)
+  }
+
+  return (
+    <form
+      onSubmit={submit}
+      className="flex flex-col gap-6 rounded-lg border bg-card p-5 text-card-foreground"
+    >
+      <div className="flex flex-col gap-2">
+        <Label htmlFor="nickname">Spitzname</Label>
+        <Input
+          id="nickname"
+          value={nickname}
+          onChange={(event) => setNickname(event.target.value)}
+          autoComplete="off"
+        />
+      </div>
+      <fieldset className="flex flex-col gap-2">
+        <legend className="mb-2 text-sm font-medium">Team</legend>
+        <div className="grid grid-cols-2 gap-3">
+          {TEAM_CHOICES.map((choice) => (
+            <label
+              key={choice.id}
+              className={cn(
+                'relative flex h-14 items-center justify-center rounded-md border-2 font-semibold has-checked:text-white has-focus-visible:ring-2 has-focus-visible:ring-ring',
+                TEAM_COLOURS[choice.id].choice,
+              )}
+            >
+              <input
+                type="radio"
+                name="team"
+                className="absolute inset-0 cursor-pointer opacity-0"
+                checked={team === choice.id}
+                onChange={() => setTeam(choice.id)}
+              />
+              {choice.name}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      {shownProblem && <Problem>{shownProblem}</Problem>}
+      <Button type="submit" size="lg">
+        {submitLabel}
+      </Button>
+    </form>
+  )
+}

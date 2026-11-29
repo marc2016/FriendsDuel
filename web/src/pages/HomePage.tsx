@@ -1,33 +1,29 @@
 import { useState, type FormEvent } from 'react'
+import { Problem } from '@/components/Problem'
+import { SeatForm } from '@/components/SeatForm'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import type { Team } from '@/generated/messages'
-import { TEAM_COLOURS } from '@/lib/teamColours'
-import { cn } from '@/lib/utils'
-
-const TEAM_CHOICES: { id: Team; name: string }[] = [
-  { id: 'RED', name: 'Rot' },
-  { id: 'BLUE', name: 'Blau' },
-]
 
 type HomePageProps = {
   onOpenRoom: (nickname: string, team: Team) => void
+  onFindRoom: (code: string) => void
   problem?: string
 }
 
-export function HomePage({ onOpenRoom, problem }: HomePageProps) {
-  const [nickname, setNickname] = useState('')
-  const [team, setTeam] = useState<Team | null>(null)
-  const [teamMissing, setTeamMissing] = useState(false)
-  const shownProblem = teamMissing && !team ? 'Bitte wähle ein Team.' : problem
+export function HomePage({ onOpenRoom, onFindRoom, problem }: HomePageProps) {
+  const [code, setCode] = useState('')
+  const [lastAttempt, setLastAttempt] = useState<'findRoom' | 'openRoom'>('findRoom')
 
-  function openRoom(event: FormEvent) {
+  function findRoom(event: FormEvent) {
     event.preventDefault()
-    if (!team) {
-      setTeamMissing(true)
-      return
-    }
+    setLastAttempt('findRoom')
+    onFindRoom(code)
+  }
+
+  function openRoom(nickname: string, team: Team) {
+    setLastAttempt('openRoom')
     onOpenRoom(nickname, team)
   }
 
@@ -38,50 +34,31 @@ export function HomePage({ onOpenRoom, problem }: HomePageProps) {
         <p className="text-muted-foreground">Zwei Teams, ein Abend, ein Sieger.</p>
       </header>
       <form
-        onSubmit={openRoom}
-        className="flex flex-col gap-6 rounded-lg border bg-card p-5 text-card-foreground"
+        aria-label="Mit Code beitreten"
+        onSubmit={findRoom}
+        className="flex flex-col gap-3 rounded-lg border bg-card p-5 text-card-foreground"
       >
-        <div className="flex flex-col gap-2">
-          <Label htmlFor="nickname">Spitzname</Label>
+        <Label htmlFor="code">Raum-Code</Label>
+        <div className="flex gap-3">
           <Input
-            id="nickname"
-            value={nickname}
-            onChange={(event) => setNickname(event.target.value)}
+            id="code"
+            value={code}
+            onChange={(event) => setCode(event.target.value)}
             autoComplete="off"
+            autoCapitalize="characters"
+            className="font-mono tracking-widest uppercase"
           />
+          <Button type="submit" variant="secondary" size="lg">
+            Raum suchen
+          </Button>
         </div>
-        <fieldset className="flex flex-col gap-2">
-          <legend className="mb-2 text-sm font-medium">Team</legend>
-          <div className="grid grid-cols-2 gap-3">
-            {TEAM_CHOICES.map((choice) => (
-              <label
-                key={choice.id}
-                className={cn(
-                  'relative flex h-14 items-center justify-center rounded-md border-2 font-semibold has-checked:text-white has-focus-visible:ring-2 has-focus-visible:ring-ring',
-                  TEAM_COLOURS[choice.id].choice,
-                )}
-              >
-                <input
-                  type="radio"
-                  name="team"
-                  className="absolute inset-0 cursor-pointer opacity-0"
-                  checked={team === choice.id}
-                  onChange={() => setTeam(choice.id)}
-                />
-                {choice.name}
-              </label>
-            ))}
-          </div>
-        </fieldset>
-        {shownProblem && (
-          <p role="alert" className="text-sm text-destructive">
-            {shownProblem}
-          </p>
-        )}
-        <Button type="submit" size="lg">
-          Raum eröffnen
-        </Button>
+        {problem && lastAttempt === 'findRoom' && <Problem>{problem}</Problem>}
       </form>
+      <SeatForm
+        submitLabel="Raum eröffnen"
+        onSubmit={openRoom}
+        problem={lastAttempt === 'openRoom' ? problem : undefined}
+      />
     </main>
   )
 }

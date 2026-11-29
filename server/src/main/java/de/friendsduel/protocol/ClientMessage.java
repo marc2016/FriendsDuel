@@ -4,5 +4,11 @@ import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type")
-@JsonSubTypes(@JsonSubTypes.Type(value = OpenRoom.class, name = "openRoom"))
-public sealed interface ClientMessage permits OpenRoom {}
+@JsonSubTypes({
+  @JsonSubTypes.Type(value = OpenRoom.class, name = "openRoom"),
+  @JsonSubTypes.Type(value = FindRoom.class, name = "findRoom"),
+  @JsonSubTypes.Type(value = JoinRoom.class, name = "joinRoom"),
+  @JsonSubTypes.Type(value = ChangeTeam.class, name = "changeTeam"),
+  @JsonSubTypes.Type(value = LeaveRoom.class, name = "leaveRoom")
+})
+public sealed interface ClientMessage permits OpenRoom, FindRoom, JoinRoom, ChangeTeam, LeaveRoom {}

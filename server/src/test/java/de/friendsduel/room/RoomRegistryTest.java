@@ -30,4 +30,13 @@ class RoomRegistryTest {
     assertThat(first.code()).isEqualTo("AAAAA");
     assertThat(second.code()).isEqualTo("BBBBB");
   }
+
+  @Test
+  void treatsAMissingCodeAsARoomThatDoesNotExist() {
+    var registry = new RoomRegistry();
+
+    assertThatThrownBy(() -> registry.find(null))
+        .isInstanceOf(RejectionException.class)
+        .hasMessageContaining("Diesen Raum gibt es nicht");
+  }
 }

@@ -47,6 +47,33 @@ final class BrowserConnection implements AutoCloseable {
     session.sendMessage(new TextMessage(json));
   }
 
+  String openRoom(String nickname) throws Exception {
+    send(
+        """
+        {"type":"openRoom","nickname":"%s","team":"RED"}
+        """
+            .formatted(nickname));
+    return nextMessage().get("code").asString();
+  }
+
+  JsonNode findRoom(String code) throws Exception {
+    send(
+        """
+        {"type":"findRoom","code":"%s"}
+        """
+            .formatted(code));
+    return nextMessage();
+  }
+
+  JsonNode joinRoom(String code, String nickname, String team) throws Exception {
+    send(
+        """
+        {"type":"joinRoom","code":"%s","nickname":"%s","team":"%s"}
+        """
+            .formatted(code, nickname, team));
+    return nextMessage();
+  }
+
   JsonNode nextMessage() throws Exception {
     String payload = received.poll(5, TimeUnit.SECONDS);
     assertThat(payload).as("message from server").isNotNull();

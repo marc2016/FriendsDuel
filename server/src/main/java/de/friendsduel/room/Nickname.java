@@ -12,4 +12,8 @@ public record Nickname(String value) {
           "Der Spitzname muss %d bis %d Zeichen lang sein.".formatted(MIN_LENGTH, MAX_LENGTH));
     }
   }
+
+  public boolean isSameAs(Nickname other) {
+    return value.equalsIgnoreCase(other.value);
+  }
 }

@@ -28,7 +28,10 @@ final class RoomProjection {
             .filter(player -> player.team() == team)
             .map(player ->
                 new PlayerView(
-                    player.nickname().value(), player.admin(), player.nickname().equals(viewer)))
+                    player.nickname().value(),
+                    player.admin(),
+                    player.nickname().equals(viewer),
+                    player.connected()))
             .toList());
   }
 }

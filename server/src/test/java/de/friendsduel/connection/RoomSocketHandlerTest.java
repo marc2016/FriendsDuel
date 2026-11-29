@@ -26,6 +26,11 @@ class RoomSocketHandlerTest {
 
   private static final JsonMapper JSON = JsonMapper.builder().build();
 
+  private static final String OPEN_ROOM_AS_ANNA =
+      """
+      {"type":"openRoom","nickname":"Anna","team":"RED"}
+      """;
+
   private final RoomSocketHandler handler =
       new RoomSocketHandler(JSON, new RoomRegistry(), new Participants(JSON));
 
@@ -127,6 +132,61 @@ class RoomSocketHandlerTest {
     assertThat(lastMessageTo(ben).findValuesAsString("nickname")).containsExactly("Anna", "Ben");
   }
 
+  @Test
+  void aPlayerWhoReturnedOverANewConnectionStaysPresentWhenTheOldConnectionClosesAfterwards()
+      throws Exception {
+    WebSocketSession anna = mock(WebSocketSession.class);
+    WebSocketSession ben = mock(WebSocketSession.class);
+    WebSocketSession benAgain = mock(WebSocketSession.class);
+    receive(anna, OPEN_ROOM_AS_ANNA);
+    receive(ben, joinRoom(lastMessageTo(anna).get("code").asString(), "Ben"));
+    receive(benAgain, returnToSeat(sessionKeyGrantedTo(ben)));
+
+    handler.afterConnectionClosed(ben, CloseStatus.GOING_AWAY);
+
+    assertThat(connectedIn(lastMessageTo(anna), "Ben")).isTrue();
+    assertThat(connectedIn(lastMessageTo(benAgain), "Ben")).isTrue();
+  }
+
+  @Test
+  void aConnectionThatAlreadyHasASeatCannotMoveToAnotherSeat() throws Exception {
+    WebSocketSession anna = mock(WebSocketSession.class);
+    WebSocketSession ben = mock(WebSocketSession.class);
+    receive(anna, OPEN_ROOM_AS_ANNA);
+    receive(ben, joinRoom(lastMessageTo(anna).get("code").asString(), "Ben"));
+
+    receive(anna, returnToSeat(sessionKeyGrantedTo(ben)));
+
+    assertThat(lastMessageTo(anna).get("type").asString()).isEqualTo("rejected");
+    assertThat(lastMessageTo(anna).get("message").asString())
+        .isEqualTo("Du bist bereits in einem Raum.");
+  }
+
+  @Test
+  void aPlayerWhoseConnectionCannotBeWrittenToIsShownAsAbsentToTheOthers() throws Exception {
+    WebSocketSession anna = mock(WebSocketSession.class);
+    WebSocketSession ben = mock(WebSocketSession.class);
+    WebSocketSession cleo = mock(WebSocketSession.class);
+    receive(anna, OPEN_ROOM_AS_ANNA);
+    String code = lastMessageTo(anna).get("code").asString();
+    receive(ben, joinRoom(code, "Ben"));
+    doThrow(new IllegalStateException("cannot write")).when(ben).sendMessage(any());
+    doAnswer(
+            closing -> {
+              handler.afterConnectionClosed(ben, CloseStatus.SERVER_ERROR);
+              return null;
+            })
+        .when(ben)
+        .close(any());
+
+    receive(cleo, joinRoom(code, "Cleo"));
+
+    for (JsonNode view : new JsonNode[] {lastMessageTo(anna), lastMessageTo(cleo)}) {
+      assertThat(view.findValuesAsString("nickname")).containsExactly("Anna", "Ben", "Cleo");
+      assertThat(connectedIn(view, "Ben")).isFalse();
+    }
+  }
+
   private void receiveUnchecked(WebSocketSession from, String json) {
     try {
       receive(from, json);
@@ -144,6 +204,36 @@ class RoomSocketHandlerTest {
     {"type":"joinRoom","code":"%s","nickname":"%s","team":"RED"}
     """
         .formatted(code, nickname);
+  }
+
+  private static String returnToSeat(String sessionKey) {
+    return """
+    {"type":"returnToSeat","sessionKey":"%s"}
+    """
+        .formatted(sessionKey);
+  }
+
+  private static String sessionKeyGrantedTo(WebSocketSession participant) throws Exception {
+    var sent = ArgumentCaptor.forClass(TextMessage.class);
+    verify(participant, atLeastOnce()).sendMessage(sent.capture());
+    for (TextMessage message : sent.getAllValues()) {
+      JsonNode content = JSON.readTree(message.getPayload());
+      if (content.get("type").asString().equals("seatGranted")) {
+        return content.get("sessionKey").asString();
+      }
+    }
+    throw new AssertionError("no session key was granted");
+  }
+
+  private static boolean connectedIn(JsonNode view, String nickname) {
+    for (JsonNode team : view.get("teams")) {
+      for (JsonNode player : team.get("players")) {
+        if (player.get("nickname").asString().equals(nickname)) {
+          return player.get("connected").asBoolean();
+        }
+      }
+    }
+    throw new AssertionError("no player " + nickname + " in " + view);
   }
 
   private static JsonNode lastMessageTo(WebSocketSession participant) throws Exception {

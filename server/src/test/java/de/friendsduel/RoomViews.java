@@ -22,6 +22,17 @@ final class RoomViews {
     throw new AssertionError("nobody is marked as self in " + view);
   }
 
+  static JsonNode playerIn(JsonNode view, String nickname) {
+    for (JsonNode team : view.get("teams")) {
+      for (JsonNode player : team.get("players")) {
+        if (player.get("nickname").asString().equals(nickname)) {
+          return player;
+        }
+      }
+    }
+    throw new AssertionError("no player " + nickname + " in " + view);
+  }
+
   static JsonNode teamOf(JsonNode view, String teamId) {
     for (JsonNode team : view.get("teams")) {
       if (team.get("id").asString().equals(teamId)) {

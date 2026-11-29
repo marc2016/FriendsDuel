@@ -10,7 +10,8 @@ class RoomTest {
   void whoeverOpensARoomIsItsPlayerInTheChosenTeamAndItsAdmin() {
     Room room = Room.openedBy("ABCDE", new Nickname("Marc"), Team.BLUE);
 
-    assertThat(room.players()).containsExactly(new Player(new Nickname("Marc"), Team.BLUE, true));
+    assertThat(room.players())
+        .containsExactly(new Player(new Nickname("Marc"), Team.BLUE, true, true));
   }
 
   @Test

@@ -16,9 +16,9 @@ class RoomProjectionTest {
 
   @Test
   void lobbyViewShowsBothTeamsWithNameAndTheirPlayers() {
-    var anna = new Player(new Nickname("Anna"), Team.RED, true);
-    var ben = new Player(new Nickname("Ben"), Team.BLUE, false);
-    var cleo = new Player(new Nickname("Cleo"), Team.RED, false);
+    var anna = new Player(new Nickname("Anna"), Team.RED, true, true);
+    var ben = new Player(new Nickname("Ben"), Team.BLUE, false, true);
+    var cleo = new Player(new Nickname("Cleo"), Team.RED, false, true);
     var room = new Room("ABCDE", List.of(anna, ben, cleo));
 
     RoomView view = RoomProjection.viewFor(room, ben.nickname());
@@ -28,7 +28,9 @@ class RoomProjectionTest {
             new TeamView(
                 Team.RED,
                 "Rot",
-                List.of(new PlayerView("Anna", true, false), new PlayerView("Cleo", false, false))),
-            new TeamView(Team.BLUE, "Blau", List.of(new PlayerView("Ben", false, true))));
+                List.of(
+                    new PlayerView("Anna", true, false, true),
+                    new PlayerView("Cleo", false, false, true))),
+            new TeamView(Team.BLUE, "Blau", List.of(new PlayerView("Ben", false, true, true))));
   }
 }

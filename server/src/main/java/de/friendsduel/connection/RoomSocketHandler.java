@@ -7,8 +7,10 @@ import de.friendsduel.protocol.JoinRoom;
 import de.friendsduel.protocol.LeaveRoom;
 import de.friendsduel.protocol.OpenRoom;
 import de.friendsduel.protocol.Rejected;
+import de.friendsduel.protocol.ReturnToSeat;
 import de.friendsduel.protocol.RoomFound;
 import de.friendsduel.protocol.RoomLeft;
+import de.friendsduel.protocol.SeatGranted;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Room;
@@ -49,7 +51,17 @@ class RoomSocketHandler extends TextWebSocketHandler {
 
   @Override
   public void afterConnectionClosed(WebSocketSession session, CloseStatus status) {
+    participants
+        .seatIfAny(session)
+        .ifPresent(seat -> inTurnOf(seat.roomCode(), () -> leaveSeatBehind(session, seat)));
     participants.disconnected(session);
+  }
+
+  // The seat may have moved to a newer connection of the same browser before this one closed.
+  private void leaveSeatBehind(WebSocketSession session, Seat seat) {
+    if (participants.forget(session)) {
+      showPresence(seat, false);
+    }
   }
 
   private void handle(WebSocketSession session, ClientMessage message) throws IOException {
@@ -74,6 +86,14 @@ class RoomSocketHandler extends TextWebSocketHandler {
                     rooms.change(code, room -> room.joinedBy(nickname, joinRoom.team())),
                     nickname));
       }
+      case ReturnToSeat returnToSeat -> {
+        participants.requireNoSeat(session);
+        participants
+            .seatHeldWith(returnToSeat.sessionKey())
+            .ifPresentOrElse(
+                seat -> inTurnOf(seat.roomCode(), () -> returnToSeat(session, seat)),
+                () -> participants.tell(session, new RoomLeft()));
+      }
       case ChangeTeam changeTeam -> {
         Seat seat = participants.seatOf(session);
         inTurnOf(
@@ -90,7 +110,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
             seat.roomCode(),
             () -> {
               Room room = rooms.change(seat.roomCode(), found -> found.leftBy(seat.nickname()));
-              participants.forget(session);
+              participants.giveUpSeat(session);
               participants.tell(session, new RoomLeft());
               participants.showToEveryoneIn(room);
             });
@@ -106,8 +126,20 @@ class RoomSocketHandler extends TextWebSocketHandler {
     }
   }
 
+  private void returnToSeat(WebSocketSession session, Seat seat) {
+    participants.seat(session, seat);
+    showPresence(seat, true);
+  }
+
+  private void showPresence(Seat seat, boolean connected) {
+    participants.showToEveryoneIn(
+        rooms.change(
+            seat.roomCode(), room -> room.withPlayerConnected(seat.nickname(), connected)));
+  }
+
   private void takeSeat(WebSocketSession session, Room room, Nickname nickname) {
-    participants.seat(session, new Seat(room.code(), nickname));
+    String sessionKey = participants.grantSeat(session, new Seat(room.code(), nickname));
+    participants.tell(session, new SeatGranted(sessionKey));
     participants.showToEveryoneIn(room);
   }
 }

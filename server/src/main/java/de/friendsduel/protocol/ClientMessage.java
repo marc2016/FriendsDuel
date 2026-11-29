@@ -8,7 +8,9 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
   @JsonSubTypes.Type(value = OpenRoom.class, name = "openRoom"),
   @JsonSubTypes.Type(value = FindRoom.class, name = "findRoom"),
   @JsonSubTypes.Type(value = JoinRoom.class, name = "joinRoom"),
+  @JsonSubTypes.Type(value = ReturnToSeat.class, name = "returnToSeat"),
   @JsonSubTypes.Type(value = ChangeTeam.class, name = "changeTeam"),
   @JsonSubTypes.Type(value = LeaveRoom.class, name = "leaveRoom")
 })
-public sealed interface ClientMessage permits OpenRoom, FindRoom, JoinRoom, ChangeTeam, LeaveRoom {}
+public sealed interface ClientMessage
+    permits OpenRoom, FindRoom, JoinRoom, ReturnToSeat, ChangeTeam, LeaveRoom {}

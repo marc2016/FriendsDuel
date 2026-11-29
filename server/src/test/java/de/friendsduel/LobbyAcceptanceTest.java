@@ -129,6 +129,7 @@ class LobbyAcceptanceTest {
           passerBy.joinRoom(code, "Gast " + number, "BLUE");
           anna.nextMessage();
         }
+        anna.nextMessage();
       }
 
       JsonNode viewOfCleo = cleo.joinRoom(code, "Cleo", "RED");

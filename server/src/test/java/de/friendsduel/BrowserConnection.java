@@ -4,6 +4,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import java.io.IOException;
 import java.net.URI;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.TimeUnit;
@@ -19,7 +21,9 @@ final class BrowserConnection implements AutoCloseable {
   private static final JsonMapper JSON = JsonMapper.builder().build();
 
   private final BlockingQueue<String> received;
+  private final List<String> everythingReceived = new ArrayList<>();
   private final WebSocketSession session;
+  private String sessionKey;
 
   private BrowserConnection(WebSocketSession session, BlockingQueue<String> received) {
     this.session = session;
@@ -74,10 +78,33 @@ final class BrowserConnection implements AutoCloseable {
     return nextMessage();
   }
 
+  JsonNode returnToSeat(String sessionKey) throws Exception {
+    send(
+        """
+        {"type":"returnToSeat","sessionKey":"%s"}
+        """
+            .formatted(sessionKey));
+    return nextMessage();
+  }
+
   JsonNode nextMessage() throws Exception {
     String payload = received.poll(5, TimeUnit.SECONDS);
     assertThat(payload).as("message from server").isNotNull();
-    return JSON.readTree(payload);
+    everythingReceived.add(payload);
+    JsonNode message = JSON.readTree(payload);
+    if (message.get("type").asString().equals("seatGranted")) {
+      sessionKey = message.get("sessionKey").asString();
+      return nextMessage();
+    }
+    return message;
+  }
+
+  String sessionKey() {
+    return sessionKey;
+  }
+
+  List<String> everythingReceived() {
+    return everythingReceived;
   }
 
   @Override

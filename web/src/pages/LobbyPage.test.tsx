@@ -8,6 +8,8 @@ const room: RoomView = {
   type: 'roomView',
   code: 'K7PQM',
   phase: 'LOBBY',
+  playlist: [],
+  roundTypes: [],
   teams: [
     {
       id: 'RED',
@@ -42,6 +44,21 @@ const roomSeenByItsAdmin: RoomView = {
       players: [{ nickname: 'Ben', admin: false, self: false, connected: true }],
     },
   ],
+}
+
+const roomWithPlaylist: RoomView = {
+  ...room,
+  roundTypes: [{ id: 'testRound', name: 'Testrunde', defaultSettings: { points: 10 } }],
+  playlist: [
+    { roundType: 'testRound', settings: { points: 30 }, multiplier: 2 },
+    { roundType: 'testRound', settings: { points: 10 }, multiplier: 1 },
+  ],
+}
+
+const roomWithPlaylistSeenByItsAdmin: RoomView = {
+  ...roomSeenByItsAdmin,
+  roundTypes: roomWithPlaylist.roundTypes,
+  playlist: roomWithPlaylist.playlist,
 }
 
 describe('LobbyPage', () => {
@@ -133,6 +150,97 @@ describe('LobbyPage', () => {
     expect(screen.queryByRole('button', { name: /entfernen|verschieben/ })).toBeNull()
   })
 
+  it('shows every participant the playlist in its order with round type, settings and multiplier', () => {
+    renderLobby({ room: roomWithPlaylist })
+
+    const entries = playlistEntries()
+    expect(entries).toHaveLength(2)
+    expect(entries[0]).toHaveTextContent(/Testrunde.*30 Punkte.*×2/)
+    expect(entries[1]).toHaveTextContent(/Testrunde.*10 Punkte.*×1/)
+  })
+
+  it('lets the room admin add a round type with its own settings to the playlist', async () => {
+    const user = userEvent.setup()
+    const onAddPlaylistEntry = vi.fn()
+    renderLobby({ room: roomWithPlaylistSeenByItsAdmin, onAddPlaylistEntry })
+
+    await user.selectOptions(screen.getByLabelText('Rundentyp'), 'Testrunde')
+    await user.clear(screen.getByLabelText('Punkte'))
+    await user.type(screen.getByLabelText('Punkte'), '30')
+    await user.click(screen.getByRole('button', { name: 'Zur Playlist hinzufügen' }))
+
+    expect(onAddPlaylistEntry).toHaveBeenCalledExactlyOnceWith('testRound', { points: 30 })
+  })
+
+  it('lets the room admin remove an entry from the playlist', async () => {
+    const user = userEvent.setup()
+    const onRemovePlaylistEntry = vi.fn()
+    renderLobby({ room: roomWithPlaylistSeenByItsAdmin, onRemovePlaylistEntry })
+
+    await user.click(screen.getByRole('button', { name: 'Runde 2 entfernen' }))
+
+    expect(onRemovePlaylistEntry).toHaveBeenCalledExactlyOnceWith(1)
+  })
+
+  it('lets the room admin move an entry up in the playlist', async () => {
+    const user = userEvent.setup()
+    const onMovePlaylistEntry = vi.fn()
+    renderLobby({ room: roomWithPlaylistSeenByItsAdmin, onMovePlaylistEntry })
+
+    await user.click(screen.getByRole('button', { name: 'Runde 2 nach oben' }))
+
+    expect(onMovePlaylistEntry).toHaveBeenCalledExactlyOnceWith(1, 0)
+  })
+
+  it('lets the room admin move an entry down in the playlist', async () => {
+    const user = userEvent.setup()
+    const onMovePlaylistEntry = vi.fn()
+    renderLobby({ room: roomWithPlaylistSeenByItsAdmin, onMovePlaylistEntry })
+
+    await user.click(screen.getByRole('button', { name: 'Runde 1 nach unten' }))
+
+    expect(onMovePlaylistEntry).toHaveBeenCalledExactlyOnceWith(0, 1)
+  })
+
+  it('offers no way up for the first entry and no way down for the last', () => {
+    renderLobby({ room: roomWithPlaylistSeenByItsAdmin })
+
+    expect(screen.queryByRole('button', { name: 'Runde 1 nach oben' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Runde 2 nach unten' })).toBeNull()
+  })
+
+  it('lets the room admin set the multiplier of an entry', async () => {
+    const user = userEvent.setup()
+    const onSetMultiplier = vi.fn()
+    renderLobby({ room: roomWithPlaylistSeenByItsAdmin, onSetMultiplier })
+
+    await user.selectOptions(screen.getByLabelText('Multiplikator Runde 2'), '3')
+
+    expect(onSetMultiplier).toHaveBeenCalledExactlyOnceWith(1, 3)
+  })
+
+  it('offers an ordinary player no way to change the playlist', () => {
+    renderLobby({ room: roomWithPlaylist })
+
+    const playlist = screen.getByRole('region', { name: 'Playlist' })
+    expect(within(playlist).queryByRole('button')).toBeNull()
+    expect(within(playlist).queryByRole('combobox')).toBeNull()
+  })
+
+  it('tells the room admin when no round type is offered', () => {
+    renderLobby({ room: roomSeenByItsAdmin })
+
+    const playlist = screen.getByRole('region', { name: 'Playlist' })
+    expect(playlist).toHaveTextContent('Zurzeit ist kein Rundentyp verfügbar.')
+    expect(within(playlist).queryByRole('button', { name: 'Zur Playlist hinzufügen' })).toBeNull()
+  })
+
+  it('says so while the playlist is still empty', () => {
+    renderLobby()
+
+    expect(screen.getByRole('region', { name: 'Playlist' })).toHaveTextContent('Noch keine Runden')
+  })
+
   it('shows why the server rejected a lobby action', () => {
     renderLobby({ problem: 'Das darf nur der Raum-Admin.' })
 
@@ -148,6 +256,10 @@ function renderLobby(props: Partial<ComponentProps<typeof LobbyPage>> = {}) {
       onLeave={vi.fn()}
       onRemovePlayer={vi.fn()}
       onMovePlayer={vi.fn()}
+      onAddPlaylistEntry={vi.fn()}
+      onRemovePlaylistEntry={vi.fn()}
+      onMovePlaylistEntry={vi.fn()}
+      onSetMultiplier={vi.fn()}
       {...props}
     />,
   )
@@ -165,4 +277,8 @@ function playersIn(team: HTMLElement) {
   return within(team)
     .getAllByTestId('nickname')
     .map((nickname) => nickname.textContent)
+}
+
+function playlistEntries() {
+  return within(screen.getByRole('region', { name: 'Playlist' })).getAllByRole('listitem')
 }

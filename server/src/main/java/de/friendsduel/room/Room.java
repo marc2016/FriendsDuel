@@ -2,17 +2,21 @@ package de.friendsduel.room;
 
 import java.time.Duration;
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.function.Consumer;
 import java.util.function.UnaryOperator;
 import java.util.stream.Stream;
 
-public record Room(String code, List<Player> players, Instant adminHandoverAt) {
+public record Room(
+    String code, List<Player> players, Instant adminHandoverAt, List<PlaylistEntry> playlist) {
 
   private static final int MAX_PLAYERS = 12;
   private static final Duration ADMIN_ABSENCE_LIMIT = Duration.ofMinutes(2);
 
   public static Room openedBy(String code, Nickname nickname, Team team) {
-    return new Room(code, List.of(new Player(nickname, team, true, true)), null);
+    return new Room(code, List.of(new Player(nickname, team, true, true)), null, List.of());
   }
 
   public Room joinedBy(Nickname nickname, Team team) {
@@ -76,6 +80,32 @@ public record Room(String code, List<Player> players, Instant adminHandoverAt) {
     return adminLeft ? remaining.withAdminRoleForTheConnectedPlayerLongestInTheRoom() : remaining;
   }
 
+  public Room withPlaylistEntryAddedBy(
+      Nickname requester, String roundType, Map<String, Object> settings) {
+    requireAdmin(requester);
+    return withPlaylistEdited(entries -> entries.add(new PlaylistEntry(roundType, settings, 1)));
+  }
+
+  public Room withPlaylistEntryRemovedBy(Nickname requester, int position) {
+    requireAdmin(requester);
+    requireEntryAt(position);
+    return withPlaylistEdited(entries -> entries.remove(position));
+  }
+
+  public Room withPlaylistEntryMovedBy(Nickname requester, int from, int to) {
+    requireAdmin(requester);
+    requireEntryAt(from);
+    requireEntryAt(to);
+    return withPlaylistEdited(entries -> entries.add(to, entries.remove(from)));
+  }
+
+  public Room withMultiplierSetBy(Nickname requester, int position, int multiplier) {
+    requireAdmin(requester);
+    requireEntryAt(position);
+    return withPlaylistEdited(
+        entries -> entries.set(position, entries.get(position).withMultiplier(multiplier)));
+  }
+
   private Room withAdminRoleForTheConnectedPlayerLongestInTheRoom() {
     return players.stream()
         .filter(Player::connected)
@@ -92,16 +122,28 @@ public record Room(String code, List<Player> players, Instant adminHandoverAt) {
   }
 
   private Room withPlayers(List<Player> changedPlayers) {
-    return new Room(code, changedPlayers, adminHandoverAt);
+    return new Room(code, changedPlayers, adminHandoverAt, playlist);
   }
 
   private Room withAdminHandoverAt(Instant moment) {
-    return new Room(code, players, moment);
+    return new Room(code, players, moment, playlist);
+  }
+
+  private Room withPlaylistEdited(Consumer<List<PlaylistEntry>> edit) {
+    var changedPlaylist = new ArrayList<>(playlist);
+    edit.accept(changedPlaylist);
+    return new Room(code, players, adminHandoverAt, List.copyOf(changedPlaylist));
   }
 
   private void requireAdmin(Nickname requester) {
     if (!isAdmin(requester)) {
       throw new RejectionException("Das darf nur der Raum-Admin.");
+    }
+  }
+
+  private void requireEntryAt(int position) {
+    if (position < 0 || position >= playlist.size()) {
+      throw new RejectionException("Diesen Eintrag gibt es nicht.");
     }
   }
 

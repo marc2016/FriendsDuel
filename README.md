@@ -46,7 +46,21 @@ Dann <http://localhost:5173> im Browser öffnen, Spitzname eingeben, Team wähle
 
 Wer mitspielen will, öffnet in einem anderen Browser oder in einem privaten Fenster den Einladungslink oder gibt dort auf der Startseite den Raum-Code ein und drückt „Raum suchen“. Ein zweites normales Fenster desselben Browsers eignet sich dafür nicht: Der Browser merkt sich seinen Platz und kehrt in jedem seiner Fenster auf ihn zurück, statt die Beitrittsseite zu zeigen. Auf der Beitrittsseite Spitzname eingeben, Team wählen und „Beitreten“ drücken. In der Lobby kann jeder das Team wechseln oder den Raum verlassen; alle sehen jede Änderung sofort.
 
+Der Raum-Admin stellt in der Lobby die Playlist für den Abend zusammen: Rundentyp wählen, dessen Einstellungen festlegen, „Zur Playlist hinzufügen“ drücken; Einträge lassen sich verschieben, entfernen und mit einem Multiplikator von ×1 bis ×5 versehen. Alle anderen sehen die Playlist, ändern können sie sie nicht. Solange es keinen echten Rundentyp gibt, ist die Auswahl leer, es sei denn, die Testrunde ist eingeschaltet (siehe unten).
+
 Die Oberfläche reicht `/ws` an den Server auf Port 8080 weiter. Läuft der Server nicht, meldet die Startseite beim Eröffnen „Keine Verbindung zum Server“.
+
+## Einstellungen des Betreibers
+
+| Einstellung | Umgebungsvariable | Standard | Wirkung |
+|---|---|---|---|
+| `friendsduel.test-round.enabled` | `FRIENDSDUEL_TEST_ROUND_ENABLED` | `false` | Bietet die Testrunde („wer zuerst buzzert, bekommt die Punkte“) in der Auswahl der Rundentypen an. Sie dient nur der Prüfung der Plattform. |
+
+Zum Beispiel lokal mit eingeschalteter Testrunde, in `server/`:
+
+```
+FRIENDSDUEL_TEST_ROUND_ENABLED=true ./mvnw spring-boot:run
+```
 
 ## Prüfen
 
@@ -67,6 +81,6 @@ Oberfläche, in `web/`:
 | `npm run format:check` | Formatierung (`npm run format` behebt sie) |
 | `npm run typecheck` | Erzeugt die Nachrichtentypen neu und prüft die Typen |
 | `npm run build` | Erzeugt die Nachrichtentypen neu und baut die Oberfläche |
-| `npm run e2e` | Browser-Tests (Playwright); startet Server und Oberfläche selbst, die Ports 8080 und 5173 müssen frei sein |
+| `npm run e2e` | Browser-Tests (Playwright); startet Server (mit eingeschalteter Testrunde) und Oberfläche selbst, die Ports 8080 und 5173 müssen frei sein |
 
 Für die Browser-Tests braucht Playwright einmalig einen Chromium: `npx playwright install chromium`.

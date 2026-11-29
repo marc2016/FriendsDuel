@@ -11,6 +11,8 @@ const LOBBY_OF_ANNA_AND_BEN: RoomView = {
   type: 'roomView',
   code: 'K7PQM',
   phase: 'LOBBY',
+  playlist: [],
+  roundTypes: [],
   teams: [
     {
       id: 'RED',
@@ -70,6 +72,8 @@ describe('App', () => {
         type: 'roomView',
         code: 'K7PQM',
         phase: 'LOBBY',
+        playlist: [],
+        roundTypes: [],
         teams: [
           { id: 'RED', name: 'Rot', players: [] },
           {
@@ -357,6 +361,33 @@ describe('App', () => {
     expect(FakeWebSocket.latest.sent).toEqual([
       { type: 'movePlayer', nickname: 'Ben', team: 'RED' },
       { type: 'removePlayer', nickname: 'Ben' },
+    ])
+  })
+
+  it('asks the server to change the playlist when the room admin says so', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    act(() =>
+      FakeWebSocket.latest.receive({
+        ...LOBBY_OF_ANNA_AND_BEN_SEEN_BY_ANNA,
+        roundTypes: [{ id: 'testRound', name: 'Testrunde', defaultSettings: { points: 10 } }],
+        playlist: [
+          { roundType: 'testRound', settings: { points: 10 }, multiplier: 1 },
+          { roundType: 'testRound', settings: { points: 20 }, multiplier: 1 },
+        ],
+      }),
+    )
+
+    await user.click(screen.getByRole('button', { name: 'Zur Playlist hinzufügen' }))
+    await user.click(screen.getByRole('button', { name: 'Runde 1 nach unten' }))
+    await user.selectOptions(screen.getByLabelText('Multiplikator Runde 2'), '4')
+    await user.click(screen.getByRole('button', { name: 'Runde 2 entfernen' }))
+
+    expect(FakeWebSocket.latest.sent).toEqual([
+      { type: 'addPlaylistEntry', roundType: 'testRound', settings: { points: 10 } },
+      { type: 'movePlaylistEntry', from: 0, to: 1 },
+      { type: 'setMultiplier', position: 1, multiplier: 4 },
+      { type: 'removePlaylistEntry', position: 1 },
     ])
   })
 

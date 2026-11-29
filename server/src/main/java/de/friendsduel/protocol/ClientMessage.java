@@ -12,7 +12,11 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
   @JsonSubTypes.Type(value = ChangeTeam.class, name = "changeTeam"),
   @JsonSubTypes.Type(value = LeaveRoom.class, name = "leaveRoom"),
   @JsonSubTypes.Type(value = RemovePlayer.class, name = "removePlayer"),
-  @JsonSubTypes.Type(value = MovePlayer.class, name = "movePlayer")
+  @JsonSubTypes.Type(value = MovePlayer.class, name = "movePlayer"),
+  @JsonSubTypes.Type(value = AddPlaylistEntry.class, name = "addPlaylistEntry"),
+  @JsonSubTypes.Type(value = RemovePlaylistEntry.class, name = "removePlaylistEntry"),
+  @JsonSubTypes.Type(value = MovePlaylistEntry.class, name = "movePlaylistEntry"),
+  @JsonSubTypes.Type(value = SetMultiplier.class, name = "setMultiplier")
 })
 public sealed interface ClientMessage
     permits OpenRoom,
@@ -22,4 +26,8 @@ public sealed interface ClientMessage
         ChangeTeam,
         LeaveRoom,
         RemovePlayer,
-        MovePlayer {}
+        MovePlayer,
+        AddPlaylistEntry,
+        RemovePlaylistEntry,
+        MovePlaylistEntry,
+        SetMultiplier {}

@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.time.Instant;
+import java.util.Map;
 import org.junit.jupiter.api.Test;
 
 class RoomTest {
@@ -88,5 +89,79 @@ class RoomTest {
         .containsExactly(
             new Player(new Nickname("Ben"), Team.BLUE, false, false),
             new Player(new Nickname("Cleo"), Team.BLUE, true, true));
+  }
+
+  @Test
+  void aPlayerWithoutTheRoleRoomAdminCannotRemoveAPlaylistEntry() {
+    Room room =
+        Room.openedBy("ABCDE", new Nickname("Anna"), Team.RED)
+            .joinedBy(new Nickname("Ben"), Team.BLUE)
+            .withPlaylistEntryAddedBy(new Nickname("Anna"), "testRound", Map.of("points", 10));
+
+    assertThatThrownBy(() -> room.withPlaylistEntryRemovedBy(new Nickname("Ben"), 0))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Das darf nur der Raum-Admin.");
+  }
+
+  @Test
+  void aPlayerWithoutTheRoleRoomAdminCannotMoveAPlaylistEntry() {
+    var anna = new Nickname("Anna");
+    Room room =
+        Room.openedBy("ABCDE", anna, Team.RED)
+            .joinedBy(new Nickname("Ben"), Team.BLUE)
+            .withPlaylistEntryAddedBy(anna, "testRound", Map.of("points", 10))
+            .withPlaylistEntryAddedBy(anna, "testRound", Map.of("points", 20));
+
+    assertThatThrownBy(() -> room.withPlaylistEntryMovedBy(new Nickname("Ben"), 1, 0))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Das darf nur der Raum-Admin.");
+  }
+
+  @Test
+  void removingAPlaylistEntryThatDoesNotExistIsRejected() {
+    var anna = new Nickname("Anna");
+    Room room =
+        Room.openedBy("ABCDE", anna, Team.RED)
+            .withPlaylistEntryAddedBy(anna, "testRound", Map.of("points", 10));
+
+    assertThatThrownBy(() -> room.withPlaylistEntryRemovedBy(anna, 1))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Diesen Eintrag gibt es nicht.");
+  }
+
+  @Test
+  void movingAPlaylistEntryBeyondThePlaylistIsRejected() {
+    var anna = new Nickname("Anna");
+    Room room =
+        Room.openedBy("ABCDE", anna, Team.RED)
+            .withPlaylistEntryAddedBy(anna, "testRound", Map.of("points", 10))
+            .withPlaylistEntryAddedBy(anna, "testRound", Map.of("points", 20));
+
+    assertThatThrownBy(() -> room.withPlaylistEntryMovedBy(anna, 0, 2))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Diesen Eintrag gibt es nicht.");
+  }
+
+  @Test
+  void aPlayerWithoutTheRoleRoomAdminCannotSetAMultiplier() {
+    var anna = new Nickname("Anna");
+    Room room =
+        Room.openedBy("ABCDE", anna, Team.RED)
+            .joinedBy(new Nickname("Ben"), Team.BLUE)
+            .withPlaylistEntryAddedBy(anna, "testRound", Map.of("points", 10));
+
+    assertThatThrownBy(() -> room.withMultiplierSetBy(new Nickname("Ben"), 0, 3))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Das darf nur der Raum-Admin.");
+  }
+
+  @Test
+  void settingTheMultiplierOfAPlaylistEntryThatDoesNotExistIsRejected() {
+    var anna = new Nickname("Anna");
+    Room room = Room.openedBy("ABCDE", anna, Team.RED);
+
+    assertThatThrownBy(() -> room.withMultiplierSetBy(anna, 0, 3))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Diesen Eintrag gibt es nicht.");
   }
 }

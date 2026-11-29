@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react'
+import { Badge } from '@/components/Badge'
+import { Playlist, type PlaylistControls } from '@/components/Playlist'
 import { Problem } from '@/components/Problem'
 import { Button } from '@/components/ui/button'
 import type { PlayerView, RoomView, Team, TeamView } from '@/generated/messages'
@@ -11,12 +13,13 @@ type AdminControls = {
   onMovePlayer: (nickname: string, team: Team) => void
 }
 
-type LobbyPageProps = AdminControls & {
-  room: RoomView
-  onChangeTeam: (team: Team) => void
-  onLeave: () => void
-  problem?: string
-}
+type LobbyPageProps = AdminControls &
+  PlaylistControls & {
+    room: RoomView
+    onChangeTeam: (team: Team) => void
+    onLeave: () => void
+    problem?: string
+  }
 
 export function LobbyPage({
   room,
@@ -25,6 +28,7 @@ export function LobbyPage({
   onRemovePlayer,
   onMovePlayer,
   problem,
+  ...playlistControls
 }: LobbyPageProps) {
   const viewerIsAdmin = room.teams.some((team) =>
     team.players.some((player) => player.self && player.admin),
@@ -49,6 +53,7 @@ export function LobbyPage({
           />
         ))}
       </div>
+      <Playlist room={room} controls={viewerIsAdmin ? playlistControls : undefined} />
       {problem && <Problem>{problem}</Problem>}
       <Button variant="secondary" className="mt-auto" onClick={onLeave}>
         Raum verlassen
@@ -142,13 +147,5 @@ function SeatActions({ player, otherTeam, controls }: SeatActionsProps) {
         Entfernen
       </Button>
     </>
-  )
-}
-
-function Badge({ children }: { children: string }) {
-  return (
-    <span className="rounded bg-secondary px-1.5 py-0.5 text-xs text-secondary-foreground">
-      {children}
-    </span>
   )
 }

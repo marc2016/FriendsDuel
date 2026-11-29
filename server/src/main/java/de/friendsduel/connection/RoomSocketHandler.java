@@ -1,27 +1,33 @@
 package de.friendsduel.connection;
 
+import de.friendsduel.protocol.AddPlaylistEntry;
 import de.friendsduel.protocol.ChangeTeam;
 import de.friendsduel.protocol.ClientMessage;
 import de.friendsduel.protocol.FindRoom;
 import de.friendsduel.protocol.JoinRoom;
 import de.friendsduel.protocol.LeaveRoom;
 import de.friendsduel.protocol.MovePlayer;
+import de.friendsduel.protocol.MovePlaylistEntry;
 import de.friendsduel.protocol.OpenRoom;
 import de.friendsduel.protocol.Rejected;
 import de.friendsduel.protocol.RemovePlayer;
+import de.friendsduel.protocol.RemovePlaylistEntry;
 import de.friendsduel.protocol.RemovedFromRoom;
 import de.friendsduel.protocol.ReturnToSeat;
 import de.friendsduel.protocol.RoomFound;
 import de.friendsduel.protocol.RoomLeft;
 import de.friendsduel.protocol.SeatGranted;
+import de.friendsduel.protocol.SetMultiplier;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Room;
 import de.friendsduel.room.RoomRegistry;
+import de.friendsduel.round.RoundTypes;
 import java.time.Clock;
 import java.time.Instant;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.BiFunction;
 import org.springframework.stereotype.Component;
 import org.springframework.web.socket.CloseStatus;
 import org.springframework.web.socket.TextMessage;
@@ -37,6 +43,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
   private final Participants participants;
   private final Clock clock;
   private final RoomTimer timer;
+  private final RoundTypes roundTypes;
   private final Map<String, Object> turns = new ConcurrentHashMap<>();
 
   RoomSocketHandler(
@@ -44,12 +51,14 @@ class RoomSocketHandler extends TextWebSocketHandler {
       RoomRegistry rooms,
       Participants participants,
       Clock clock,
-      RoomTimer timer) {
+      RoomTimer timer,
+      RoundTypes roundTypes) {
     this.json = json;
     this.rooms = rooms;
     this.participants = participants;
     this.clock = clock;
     this.timer = timer;
+    this.roundTypes = roundTypes;
   }
 
   @Override
@@ -119,7 +128,44 @@ class RoomSocketHandler extends TextWebSocketHandler {
               () -> removePlayer(session, removePlayer.nickname()));
       case MovePlayer movePlayer ->
           inTurnOf(participants.seatOf(session).roomCode(), () -> movePlayer(session, movePlayer));
+      case AddPlaylistEntry addPlaylistEntry ->
+          changeRoomOf(
+              session,
+              (room, requester) ->
+                  room.withPlaylistEntryAddedBy(
+                      requester,
+                      addPlaylistEntry.roundType(),
+                      roundTypes.validSettings(
+                          addPlaylistEntry.roundType(), addPlaylistEntry.settings())));
+      case RemovePlaylistEntry removePlaylistEntry ->
+          changeRoomOf(
+              session,
+              (room, requester) ->
+                  room.withPlaylistEntryRemovedBy(requester, removePlaylistEntry.position()));
+      case MovePlaylistEntry movePlaylistEntry ->
+          changeRoomOf(
+              session,
+              (room, requester) ->
+                  room.withPlaylistEntryMovedBy(
+                      requester, movePlaylistEntry.from(), movePlaylistEntry.to()));
+      case SetMultiplier setMultiplier ->
+          changeRoomOf(
+              session,
+              (room, requester) ->
+                  room.withMultiplierSetBy(
+                      requester, setMultiplier.position(), setMultiplier.multiplier()));
     }
+  }
+
+  private void changeRoomOf(
+      WebSocketSession session, BiFunction<Room, Nickname, Room> changeByRequester) {
+    Seat seat = participants.seatOf(session);
+    inTurnOf(
+        seat.roomCode(),
+        () ->
+            participants.showToEveryoneIn(
+                rooms.change(
+                    seat.roomCode(), room -> changeByRequester.apply(room, seat.nickname()))));
   }
 
   // Events of one room are handled one after the other, each including the views it causes.

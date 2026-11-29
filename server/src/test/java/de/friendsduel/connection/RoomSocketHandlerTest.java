@@ -14,8 +14,10 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 
 import de.friendsduel.room.RoomRegistry;
+import de.friendsduel.round.RoundTypes;
 import java.io.IOException;
 import java.time.Clock;
+import java.util.List;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
@@ -32,6 +34,7 @@ import tools.jackson.databind.json.JsonMapper;
 class RoomSocketHandlerTest {
 
   private static final JsonMapper JSON = JsonMapper.builder().build();
+  private static final RoundTypes NO_ROUND_TYPES = new RoundTypes(List.of(), JSON);
 
   private static final String OPEN_ROOM_AS_ANNA =
       """
@@ -51,9 +54,10 @@ class RoomSocketHandlerTest {
       new RoomSocketHandler(
           JSON,
           new RoomRegistry(),
-          new Participants(JSON),
+          new Participants(JSON, NO_ROUND_TYPES),
           Clock.systemUTC(),
-          (moment, action) -> {});
+          (moment, action) -> {},
+          NO_ROUND_TYPES);
 
   @Test
   void aBrokenConnectionDoesNotKeepTheOtherParticipantsFromSeeingChanges() throws Exception {

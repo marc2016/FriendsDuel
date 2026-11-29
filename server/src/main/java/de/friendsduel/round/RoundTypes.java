@@ -1,0 +1,72 @@
+package de.friendsduel.round;
+
+import de.friendsduel.room.PlaylistEntry;
+import de.friendsduel.room.RejectionException;
+import java.util.List;
+import java.util.Map;
+import org.springframework.stereotype.Component;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.DatabindException;
+import tools.jackson.databind.json.JsonMapper;
+
+@Component
+public class RoundTypes {
+
+  private static final TypeReference<Map<String, Object>> SETTINGS = new TypeReference<>() {};
+
+  private final List<RoundType<?>> available;
+  private final JsonMapper json;
+
+  public RoundTypes(List<RoundType<?>> available, JsonMapper json) {
+    this.available = List.copyOf(available);
+    this.json = json;
+  }
+
+  public List<RoundType<?>> available() {
+    return available;
+  }
+
+  public Map<String, Object> defaultSettingsOf(RoundType<?> roundType) {
+    return json.convertValue(roundType.defaultSettings(), SETTINGS);
+  }
+
+  public Map<String, Object> validSettings(String roundTypeId, Map<String, Object> settings) {
+    return json.convertValue(settingsFor(roundType(roundTypeId), settings), SETTINGS);
+  }
+
+  public Record start(PlaylistEntry entry) {
+    return startWith(roundType(entry.roundType()), entry.settings());
+  }
+
+  private <S extends Record> Record startWith(
+      RoundType<S> roundType, Map<String, Object> settings) {
+    return roundType.start(settingsFor(roundType, settings));
+  }
+
+  // Jackson wraps what the constructor of the settings record throws.
+  private <S extends Record> S settingsFor(RoundType<S> roundType, Map<String, Object> settings) {
+    if (settings == null) {
+      throw settingsNotFitting(roundType);
+    }
+    try {
+      return json.convertValue(settings, roundType.settingsType());
+    } catch (DatabindException invalid) {
+      if (invalid.getCause() instanceof RejectionException rejection) {
+        throw rejection;
+      }
+      throw settingsNotFitting(roundType);
+    }
+  }
+
+  private static RejectionException settingsNotFitting(RoundType<?> roundType) {
+    return new RejectionException(
+        "Diese Einstellungen passen nicht zum Rundentyp „%s“.".formatted(roundType.name()));
+  }
+
+  private RoundType<?> roundType(String roundTypeId) {
+    return available.stream()
+        .filter(roundType -> roundType.id().equals(roundTypeId))
+        .findFirst()
+        .orElseThrow(() -> new RejectionException("Diesen Rundentyp gibt es nicht."));
+  }
+}

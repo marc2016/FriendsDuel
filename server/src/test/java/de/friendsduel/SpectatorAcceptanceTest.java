@@ -93,7 +93,10 @@ class SpectatorAcceptanceTest {
       screen.skipRound();
 
       for (int action = 0; action < 3; action++) {
-        assertThat(screen.nextMessage().get("type").asString()).isEqualTo("rejected");
+        JsonNode rejection = screen.nextMessage();
+        assertThat(rejection.get("type").asString()).isEqualTo("rejected");
+        assertThat(rejection.get("message").asString())
+            .isEqualTo("Als Zuschauer kannst du nicht mitspielen.");
       }
       anna.buzz();
       JsonNode viewAfterBuzzOfAnna = screen.nextView();

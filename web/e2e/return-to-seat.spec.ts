@@ -1,7 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import {
   closeOpenDevices,
-  connectionSwitchOf,
   device,
   followInvitation,
   joinRoom,
@@ -9,6 +8,7 @@ import {
   playersIn,
   roomCode,
 } from './lobby'
+import { connectionSwitchOf } from './helpers'
 
 test.afterEach(closeOpenDevices)
 

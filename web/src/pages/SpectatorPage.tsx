@@ -33,6 +33,17 @@ export function SpectatorPage({ room, serverClockOffset }: SpectatorPageProps) {
   )
 }
 
+export function SpectatorWaitingPage({ code }: { code: string }) {
+  return (
+    <main className="flex min-h-dvh flex-col items-center justify-center gap-6 p-4 text-center">
+      <Logo className="text-3xl lg:text-6xl" />
+      <p role="status" className="text-muted-foreground lg:text-4xl">
+        Verbinde mit Raum {code} …
+      </p>
+    </main>
+  )
+}
+
 function SpectatorLobby({ room }: { room: RoomView }) {
   return (
     <div className="grid flex-1 gap-6 lg:min-h-0 lg:grid-cols-[3fr_2fr] lg:gap-10">

@@ -2,9 +2,7 @@ import { expect, test, type Page } from '@playwright/test'
 import {
   addTestRound,
   closeOpenDevices,
-  connectionSwitchOf,
   device,
-  expectTextContrastOfAtLeast4_5,
   followInvitation,
   invitationLink,
   joinRoom,
@@ -14,8 +12,12 @@ import {
   roomCode,
   scoreboardOf,
 } from './lobby'
+import { connectionSwitchOf, expectTextContrastOfAtLeast4_5 } from './helpers'
 
 test.afterEach(closeOpenDevices)
+
+// axe cannot tell a lone large digit from an icon and leaves its contrast undecided.
+const SCORE_DIGITS = '[aria-label="Punktestand"] .tabular-nums'
 
 const TELEVISION = { viewport: { width: 1920, height: 1080 } }
 
@@ -89,11 +91,13 @@ test('on a 1920 × 1080 screen the lobby, a test round and the result fit withou
   await expect(screen.getByText('Runde 1 von 1')).toBeVisible()
   await expect(screen.getByRole('timer', { name: 'Restzeit' })).toBeInViewport({ ratio: 1 })
   await expectAllInViewWithoutScrolling(screen, 'Punktestand', 'Runde', 'Raum-Code')
+  await expectTextContrastOfAtLeast4_5(screen, SCORE_DIGITS)
 
   await ben.getByRole('button', { name: 'Buzzer' }).click()
   await expect(screen.getByRole('heading', { name: 'Blau gewinnt' })).toBeVisible()
   await expect(scoreboardOf(screen)).toHaveText(/Rot\s*0.*Blau\s*30/)
   await expectAllInViewWithoutScrolling(screen, 'Punktestand', 'Letzte Runde', 'Raum-Code')
+  await expectTextContrastOfAtLeast4_5(screen, SCORE_DIGITS)
 })
 
 test('two screens follow an evening of two phones, and a screen that lost its connection is back on the current state by itself', async ({

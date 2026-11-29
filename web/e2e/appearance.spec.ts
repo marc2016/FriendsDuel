@@ -1,7 +1,6 @@
 import { expect, test, type Browser, type BrowserContext, type Page } from '@playwright/test'
 import {
   addTestRound,
-  expectTextContrastOfAtLeast4_5,
   followInvitation,
   joinRoom,
   openRoom,
@@ -9,6 +8,7 @@ import {
   roomCode,
   scoreboardOf,
 } from './lobby'
+import { expectTextContrastOfAtLeast4_5 } from './helpers'
 
 const DEEP_BLUE_STAGE = 'rgb(11, 19, 64)'
 const TEAM_RED = 'rgb(255, 59, 59)'

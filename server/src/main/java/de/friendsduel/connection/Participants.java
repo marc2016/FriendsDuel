@@ -71,7 +71,12 @@ class Participants {
   }
 
   Seat seatOf(WebSocketSession session) {
-    return seatIfAny(session).orElseThrow(() -> new RejectionException("Du bist in keinem Raum."));
+    return seatIfAny(session)
+        .orElseThrow(() ->
+            new RejectionException(
+                roomCodesOfSpectators.containsKey(session)
+                    ? "Als Zuschauer kannst du nicht mitspielen."
+                    : "Du bist in keinem Raum."));
   }
 
   void requireInNoRoom(WebSocketSession session) {

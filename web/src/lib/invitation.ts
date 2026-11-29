@@ -10,6 +10,10 @@ export function moveToSpectatorAddressOf(code: string) {
   window.history.replaceState(null, '', `/r/${code}/zuschauen`)
 }
 
+export function leaveSpectatorAddress() {
+  window.history.replaceState(null, '', '/')
+}
+
 export function watchedRoomCode() {
   return window.location.pathname.match(/^\/r\/([^/]+)\/zuschauen\/?$/)?.[1]
 }

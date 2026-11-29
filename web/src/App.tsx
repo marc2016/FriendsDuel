@@ -3,13 +3,14 @@ import { type InterventionControls } from '@/components/AdminBar'
 import { EntrancesContext } from '@/connection/entrances'
 import { ShowMomentsContext } from '@/connection/showMoments'
 import { useRoomConnection } from '@/connection/useRoomConnection'
+import { watchedRoomCode } from '@/lib/invitation'
 import { HomePage } from '@/pages/HomePage'
 import { JoinPage } from '@/pages/JoinPage'
 import { LobbyPage } from '@/pages/LobbyPage'
 import { MatchPage } from '@/pages/MatchPage'
 import { ResultPage } from '@/pages/ResultPage'
 import { RoundBreakPage } from '@/pages/RoundBreakPage'
-import { SpectatorPage } from '@/pages/SpectatorPage'
+import { SpectatorPage, SpectatorWaitingPage } from '@/pages/SpectatorPage'
 
 export function App() {
   const {
@@ -93,6 +94,9 @@ export function App() {
         </ShowMomentsContext>
       </EntrancesContext>
     )
+  }
+  if (spectating) {
+    return <SpectatorWaitingPage code={watchedRoomCode()!} />
   }
   if (foundRoomCode) {
     return (

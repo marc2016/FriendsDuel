@@ -2,7 +2,12 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { entrancesBetween, NO_ENTRANCES, type Entrances } from '@/connection/entrances'
 import { forgetSessionKey, rememberedSessionKey, rememberSessionKey } from '@/connection/sessionKey'
 import type { NumberedShowMoment } from '@/connection/showMoments'
-import { invitedRoomCode, moveToSpectatorAddressOf, watchedRoomCode } from '@/lib/invitation'
+import {
+  invitedRoomCode,
+  leaveSpectatorAddress,
+  moveToSpectatorAddressOf,
+  watchedRoomCode,
+} from '@/lib/invitation'
 import type { ClientMessageUnion, RoomView, ServerMessageUnion } from '@/generated/messages'
 
 const RECONNECT_DELAY_MILLIS = 1000
@@ -34,6 +39,7 @@ function sendOnceConnected(connection: WebSocket, data: string, onFailure: () =>
 export function useRoomConnection() {
   const socket = useRef<WebSocket | null>(null)
   const [spectating, setSpectating] = useState(() => watchedRoomCode() !== undefined)
+  const watchUnanswered = useRef(false)
   const [room, setRoom] = useState<RoomView | null>(null)
   const [serverClockOffset, setServerClockOffset] = useState(0)
   const [showMoments, setShowMoments] = useState<NumberedShowMoment[]>([])
@@ -48,6 +54,12 @@ export function useRoomConnection() {
     let nextAttempt: ReturnType<typeof setTimeout> | undefined
     let connection: WebSocket
 
+    function stopSpectating() {
+      watchUnanswered.current = false
+      leaveSpectatorAddress()
+      setSpectating(false)
+    }
+
     function connect() {
       let previousView: RoomView | undefined
       connection = new WebSocket(serverUrl())
@@ -59,6 +71,7 @@ export function useRoomConnection() {
         }
         const watchedCode = watchedRoomCode()
         if (watchedCode) {
+          watchUnanswered.current = true
           sendNow({ type: 'watchRoom', code: watchedCode })
           return
         }
@@ -80,7 +93,10 @@ export function useRoomConnection() {
       connection.addEventListener('message', (event: MessageEvent<string>) => {
         const message = JSON.parse(event.data) as ServerMessageUnion
         setProblem(message.type === 'rejected' ? message.message : undefined)
-        if (message.type === 'roomView') {
+        if (message.type === 'rejected' && watchUnanswered.current) {
+          stopSpectating()
+        } else if (message.type === 'roomView') {
+          watchUnanswered.current = false
           setNotice(undefined)
           setRoom(message)
           setServerClockOffset(message.serverTime - Date.now())
@@ -92,6 +108,7 @@ export function useRoomConnection() {
           setShowMoments((earlier) => [...earlier, numbered])
         } else if (message.type === 'seatGranted') {
           rememberSessionKey(message.sessionKey)
+          stopSpectating()
         } else if (message.type === 'roomFound') {
           setFoundRoomCode(message.code)
         } else if (message.type === 'roomLeft') {
@@ -134,6 +151,7 @@ export function useRoomConnection() {
   const watch = useCallback(
     (code: string) => {
       moveToSpectatorAddressOf(code)
+      watchUnanswered.current = true
       setSpectating(true)
       send({ type: 'watchRoom', code })
     },

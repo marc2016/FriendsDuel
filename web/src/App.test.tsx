@@ -482,6 +482,51 @@ describe('App', () => {
     expect(screen.getByRole('main', { name: 'Zuschaueransicht' })).toBeInTheDocument()
   })
 
+  it('returns to the start page with the reason and stops watching when the server rejects the watch', () => {
+    vi.useFakeTimers()
+    try {
+      window.history.replaceState(null, '', '/r/K7PQM/zuschauen')
+      render(<App />)
+      act(() => FakeWebSocket.latest.open())
+
+      act(() =>
+        FakeWebSocket.latest.receive({ type: 'rejected', message: 'Diesen Raum gibt es nicht.' }),
+      )
+
+      expect(screen.getByRole('alert')).toHaveTextContent('Diesen Raum gibt es nicht.')
+      expect(screen.getByRole('button', { name: 'Raum eröffnen' })).toBeInTheDocument()
+      expect(window.location.pathname).toBe('/')
+      act(() => FakeWebSocket.latest.fail())
+      act(() => vi.advanceTimersByTime(RECONNECT_DELAY_MILLIS))
+      act(() => FakeWebSocket.latest.open())
+      expect(FakeWebSocket.latest.sent).toEqual([])
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('shows the player pages to a device that was spectating once it takes a seat, and returns it to the seat after a reload', () => {
+    window.history.replaceState(null, '', '/r/K7PQM/zuschauen')
+    const firstVisit = render(<App />)
+
+    act(() => FakeWebSocket.latest.receive({ type: 'seatGranted', sessionKey: 's3cret' }))
+    act(() => FakeWebSocket.latest.receive(LOBBY_OF_ANNA_AND_BEN))
+
+    expect(screen.getByRole('button', { name: 'Raum verlassen' })).toBeInTheDocument()
+    firstVisit.unmount()
+    render(<App />)
+    act(() => FakeWebSocket.latest.open())
+    expect(FakeWebSocket.latest.sent).toEqual([{ type: 'returnToSeat', sessionKey: 's3cret' }])
+  })
+
+  it('shows a screen waiting for the view of its room that it is connecting instead of the start page', () => {
+    window.history.replaceState(null, '', '/r/K7PQM/zuschauen')
+    render(<App />)
+
+    expect(screen.getByRole('status')).toHaveTextContent('Verbinde mit Raum K7PQM …')
+    expect(screen.queryByRole('button', { name: 'Raum eröffnen' })).not.toBeInTheDocument()
+  })
+
   it('no longer returns to a seat the server says it does not have', () => {
     const firstVisit = render(<App />)
     act(() => FakeWebSocket.latest.receive({ type: 'seatGranted', sessionKey: 's3cret' }))

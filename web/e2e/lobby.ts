@@ -1,4 +1,22 @@
-import { expect, type Page } from '@playwright/test'
+import { expect, type Browser, type BrowserContext, type Page } from '@playwright/test'
+
+const openDevices: BrowserContext[] = []
+
+export async function device(browser: Browser) {
+  const context = await browser.newContext()
+  openDevices.push(context)
+  return context
+}
+
+export async function phone(browser: Browser) {
+  return (await device(browser)).newPage()
+}
+
+export async function closeOpenDevices() {
+  for (const openDevice of openDevices.splice(0)) {
+    await openDevice.close()
+  }
+}
 
 export async function openRoom(page: Page, nickname: string, team: 'Rot' | 'Blau') {
   await page.goto('/')

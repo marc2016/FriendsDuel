@@ -4,6 +4,17 @@ import type { ComponentProps } from 'react'
 import type { RoomView } from '@/generated/messages'
 import { LobbyPage } from './LobbyPage'
 
+vi.mock('@/rounds/roundTypes', async (importOriginal) => {
+  const original = await importOriginal<typeof import('@/rounds/roundTypes')>()
+  return {
+    ...original,
+    ROUND_TYPE_BLOCKS: {
+      ...original.ROUND_TYPE_BLOCKS,
+      guessingRound: { summary: () => '', SettingsFields: () => null },
+    },
+  }
+})
+
 const room: RoomView = {
   type: 'roomView',
   code: 'K7PQM',
@@ -241,6 +252,69 @@ describe('LobbyPage', () => {
     expect(screen.getByRole('region', { name: 'Playlist' })).toHaveTextContent('Noch keine Runden')
   })
 
+  it('shows an entry of a round type this version of the page does not know by its name', () => {
+    renderLobby({
+      room: {
+        ...roomWithPlaylist,
+        roundTypes: [{ id: 'quizRound', name: 'Quizrunde', defaultSettings: {} }],
+        playlist: [{ roundType: 'quizRound', settings: {}, multiplier: 1 }],
+      },
+    })
+
+    expect(playlistEntries()[0]).toHaveTextContent(/Quizrunde.*×1/)
+  })
+
+  it('offers the room admin only round types this version of the page can set up', async () => {
+    const user = userEvent.setup()
+    const onAddPlaylistEntry = vi.fn()
+    renderLobby({
+      room: {
+        ...roomWithPlaylistSeenByItsAdmin,
+        roundTypes: [
+          { id: 'quizRound', name: 'Quizrunde', defaultSettings: {} },
+          ...roomWithPlaylistSeenByItsAdmin.roundTypes,
+        ],
+      },
+      onAddPlaylistEntry,
+    })
+
+    const choices = within(screen.getByLabelText('Rundentyp')).getAllByRole('option')
+    expect(choices.map((choice) => choice.textContent)).toEqual(['Testrunde'])
+    await user.click(screen.getByRole('button', { name: 'Zur Playlist hinzufügen' }))
+    expect(onAddPlaylistEntry).toHaveBeenCalledExactlyOnceWith('testRound', { points: 10 })
+  })
+
+  it('keeps the choice of round type valid when the offered round types change', async () => {
+    const user = userEvent.setup()
+    const onAddPlaylistEntry = vi.fn()
+    const guessingRound = {
+      id: 'guessingRound',
+      name: 'Schätzrunde',
+      defaultSettings: { guesses: 3 },
+    }
+    const { rerender } = render(
+      lobbyWith({
+        room: {
+          ...roomWithPlaylistSeenByItsAdmin,
+          roundTypes: [guessingRound, ...roomWithPlaylistSeenByItsAdmin.roundTypes],
+        },
+        onAddPlaylistEntry,
+      }),
+    )
+    await user.selectOptions(screen.getByLabelText('Rundentyp'), 'Testrunde')
+
+    rerender(
+      lobbyWith({
+        room: { ...roomWithPlaylistSeenByItsAdmin, roundTypes: [guessingRound] },
+        onAddPlaylistEntry,
+      }),
+    )
+    await user.click(screen.getByRole('button', { name: 'Zur Playlist hinzufügen' }))
+
+    expect(screen.getByLabelText('Rundentyp')).toHaveValue('guessingRound')
+    expect(onAddPlaylistEntry).toHaveBeenCalledExactlyOnceWith('guessingRound', { guesses: 3 })
+  })
+
   it('shows why the server rejected a lobby action', () => {
     renderLobby({ problem: 'Das darf nur der Raum-Admin.' })
 
@@ -249,7 +323,11 @@ describe('LobbyPage', () => {
 })
 
 function renderLobby(props: Partial<ComponentProps<typeof LobbyPage>> = {}) {
-  render(
+  render(lobbyWith(props))
+}
+
+function lobbyWith(props: Partial<ComponentProps<typeof LobbyPage>>) {
+  return (
     <LobbyPage
       room={room}
       onChangeTeam={vi.fn()}
@@ -261,7 +339,7 @@ function renderLobby(props: Partial<ComponentProps<typeof LobbyPage>> = {}) {
       onMovePlaylistEntry={vi.fn()}
       onSetMultiplier={vi.fn()}
       {...props}
-    />,
+    />
   )
 }
 

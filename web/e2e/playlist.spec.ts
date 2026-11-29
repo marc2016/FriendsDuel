@@ -1,19 +1,7 @@
-import { expect, test, type Browser, type BrowserContext, type Page } from '@playwright/test'
-import { followInvitation, joinRoom, openRoom, playersIn } from './lobby'
+import { expect, test, type Page } from '@playwright/test'
+import { closeOpenDevices, followInvitation, joinRoom, openRoom, phone, playersIn } from './lobby'
 
-const openDevices: BrowserContext[] = []
-
-test.afterEach(async () => {
-  for (const device of openDevices.splice(0)) {
-    await device.close()
-  }
-})
-
-async function phone(browser: Browser) {
-  const context = await browser.newContext()
-  openDevices.push(context)
-  return context.newPage()
-}
+test.afterEach(closeOpenDevices)
 
 function playlistOf(page: Page) {
   return page.getByRole('region', { name: 'Playlist' })

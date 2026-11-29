@@ -14,6 +14,6 @@ export type RoundTypeBlocks = {
   SettingsFields: ComponentType<SettingsFieldsProps>
 }
 
-export const ROUND_TYPE_BLOCKS: Record<string, RoundTypeBlocks> = {
+export const ROUND_TYPE_BLOCKS: Partial<Record<string, RoundTypeBlocks>> = {
   testRound,
 }

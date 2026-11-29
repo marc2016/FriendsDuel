@@ -4,6 +4,7 @@ import de.friendsduel.room.PlaylistEntry;
 import de.friendsduel.room.RejectionException;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import org.springframework.stereotype.Component;
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.DatabindException;
@@ -43,7 +44,6 @@ public class RoundTypes {
     return roundType.start(settingsFor(roundType, settings));
   }
 
-  // Jackson wraps what the constructor of the settings record throws.
   private <S extends Record> S settingsFor(RoundType<S> roundType, Map<String, Object> settings) {
     if (settings == null) {
       throw settingsNotFitting(roundType);
@@ -51,11 +51,14 @@ public class RoundTypes {
     try {
       return json.convertValue(settings, roundType.settingsType());
     } catch (DatabindException invalid) {
-      if (invalid.getCause() instanceof RejectionException rejection) {
-        throw rejection;
-      }
-      throw settingsNotFitting(roundType);
+      throw rejectionInside(invalid).orElseGet(() -> settingsNotFitting(roundType));
     }
+  }
+
+  private static Optional<RejectionException> rejectionInside(DatabindException wrapper) {
+    return wrapper.getCause() instanceof RejectionException rejection
+        ? Optional.of(rejection)
+        : Optional.empty();
   }
 
   private static RejectionException settingsNotFitting(RoundType<?> roundType) {

@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
 import { NativeSelect } from '@/components/ui/native-select'
 import type { RoomView, RoundTypeView } from '@/generated/messages'
-import { ROUND_TYPE_BLOCKS, type RoundSettings } from '@/rounds/roundTypes'
+import { ROUND_TYPE_BLOCKS, type RoundSettings, type RoundTypeBlocks } from '@/rounds/roundTypes'
 
 export type PlaylistControls = {
   onAddPlaylistEntry: (roundType: string, settings: RoundSettings) => void
@@ -20,9 +20,19 @@ type PlaylistProps = {
   controls?: PlaylistControls
 }
 
+type SettableRoundType = RoundTypeView & Pick<RoundTypeBlocks, 'SettingsFields'>
+
+function settableAmong(roundTypes: RoundTypeView[]): SettableRoundType[] {
+  return roundTypes.flatMap((roundType) => {
+    const blocks = ROUND_TYPE_BLOCKS[roundType.id]
+    return blocks ? [{ ...roundType, SettingsFields: blocks.SettingsFields }] : []
+  })
+}
+
 export function Playlist({ room, controls }: PlaylistProps) {
   const nameOf = (roundType: string) =>
     room.roundTypes.find((offered) => offered.id === roundType)?.name ?? roundType
+  const settable = settableAmong(room.roundTypes)
 
   return (
     <section
@@ -40,7 +50,7 @@ export function Playlist({ room, controls }: PlaylistProps) {
               {position + 1}. {nameOf(entry.roundType)}
             </span>
             <span className="text-sm text-muted-foreground">
-              {ROUND_TYPE_BLOCKS[entry.roundType].summary(entry.settings)}
+              {ROUND_TYPE_BLOCKS[entry.roundType]?.summary(entry.settings)}
             </span>
             {!controls && <Badge>{`×${entry.multiplier}`}</Badge>}
             {controls && (
@@ -55,8 +65,8 @@ export function Playlist({ room, controls }: PlaylistProps) {
         ))}
       </ol>
       {controls &&
-        (room.roundTypes.length > 0 ? (
-          <NewEntry roundTypes={room.roundTypes} onAdd={controls.onAddPlaylistEntry} />
+        (settable.length > 0 ? (
+          <NewEntry roundTypes={settable} onAdd={controls.onAddPlaylistEntry} />
         ) : (
           <p className="text-sm text-muted-foreground">Zurzeit ist kein Rundentyp verfügbar.</p>
         ))}
@@ -120,20 +130,22 @@ function EntryActions({ position, multiplier, isLast, controls }: EntryActionsPr
 }
 
 type NewEntryProps = {
-  roundTypes: RoundTypeView[]
+  roundTypes: SettableRoundType[]
   onAdd: PlaylistControls['onAddPlaylistEntry']
 }
 
 function NewEntry({ roundTypes, onAdd }: NewEntryProps) {
-  const [chosen, setChosen] = useState(roundTypes[0])
-  const [settings, setSettings] = useState(chosen.defaultSettings)
-  const { SettingsFields } = ROUND_TYPE_BLOCKS[chosen.id]
+  const [draft, setDraft] = useState<{ roundType: string; settings?: RoundSettings }>({
+    roundType: roundTypes[0].id,
+  })
+  const chosen = roundTypes.find((offered) => offered.id === draft.roundType) ?? roundTypes[0]
+  const settings =
+    (chosen.id === draft.roundType ? draft.settings : undefined) ?? chosen.defaultSettings
+  const { SettingsFields } = chosen
 
-  const choose = (roundTypeId: string) => {
-    const roundType = roundTypes.find((offered) => offered.id === roundTypeId)!
-    setChosen(roundType)
-    setSettings(roundType.defaultSettings)
-  }
+  const choose = (roundType: string) => setDraft({ roundType })
+  const changeSettings = (changed: RoundSettings) =>
+    setDraft({ roundType: chosen.id, settings: changed })
 
   return (
     <div className="flex flex-col gap-3 border-t pt-3">
@@ -151,7 +163,7 @@ function NewEntry({ roundTypes, onAdd }: NewEntryProps) {
           ))}
         </NativeSelect>
       </div>
-      <SettingsFields settings={settings} onChange={setSettings} />
+      <SettingsFields settings={settings} onChange={changeSettings} />
       <Button onClick={() => onAdd(chosen.id, settings)}>Zur Playlist hinzufügen</Button>
     </div>
   )

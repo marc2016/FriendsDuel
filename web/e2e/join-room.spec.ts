@@ -1,22 +1,18 @@
-import { expect, test, type Browser, type BrowserContext } from '@playwright/test'
-import { followInvitation, joinRoom, openRoom, playersIn, roomCode } from './lobby'
+import { expect, test, type Browser } from '@playwright/test'
+import {
+  closeOpenDevices,
+  followInvitation,
+  joinRoom,
+  openRoom,
+  phone,
+  playersIn,
+  roomCode,
+} from './lobby'
 
-const openDevices: BrowserContext[] = []
-
-test.afterEach(async () => {
-  for (const device of openDevices.splice(0)) {
-    await device.close()
-  }
-})
-
-async function visitor(browser: Browser) {
-  const device = await browser.newContext()
-  openDevices.push(device)
-  return device.newPage()
-}
+test.afterEach(closeOpenDevices)
 
 async function openRoomAsAnna(browser: Browser) {
-  const anna = await visitor(browser)
+  const anna = await phone(browser)
   await openRoom(anna, 'Anna', 'Rot')
   await expect(roomCode(anna)).toBeVisible()
   return { anna, code: (await roomCode(anna).textContent())! }
@@ -26,8 +22,8 @@ test('invitation link and typed code in lower case lead to the same room, and bo
   browser,
 }) => {
   const { anna, code } = await openRoomAsAnna(browser)
-  const ben = await visitor(browser)
-  const cleo = await visitor(browser)
+  const ben = await phone(browser)
+  const cleo = await phone(browser)
 
   await followInvitation(ben, anna)
   await expect(ben.getByRole('heading', { name: `Raum ${code}` })).toBeVisible()
@@ -81,7 +77,7 @@ for (const { nickname, reason, message } of [
 ]) {
   test(`joining as "${nickname}" is refused because ${reason}`, async ({ browser }) => {
     const { anna, code } = await openRoomAsAnna(browser)
-    const visitorPage = await visitor(browser)
+    const visitorPage = await phone(browser)
     await followInvitation(visitorPage, anna)
     await expect(visitorPage.getByRole('alert')).toHaveCount(0)
 
@@ -97,7 +93,7 @@ test('a change of team and leaving the room show up in the other browser at once
   browser,
 }) => {
   const { anna } = await openRoomAsAnna(browser)
-  const ben = await visitor(browser)
+  const ben = await phone(browser)
   await followInvitation(ben, anna)
   await joinRoom(ben, 'Ben', 'Blau')
   await expect(playersIn(anna, 'Blau')).toHaveText(['Ben'])
@@ -113,7 +109,7 @@ test('a change of team and leaving the room show up in the other browser at once
   await expect(anna.getByTestId('nickname')).toHaveText(['Anna'])
   await expect(ben.getByRole('button', { name: 'Raum eröffnen' })).toBeVisible()
 
-  const newcomer = await visitor(browser)
+  const newcomer = await phone(browser)
   await followInvitation(newcomer, anna)
   await joinRoom(newcomer, 'Ben', 'Blau')
 

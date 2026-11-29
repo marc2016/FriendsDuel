@@ -55,12 +55,7 @@ class AnotherRoundTypeAcceptanceTest {
   @Test
   void roomAdminCanTakeAnotherProvidedRoundTypeIntoThePlaylist() throws Exception {
     try (var anna = BrowserConnection.open(port)) {
-      anna.openRoom("Anna");
-      anna.send(
-          """
-          {"type":"changeTeam","team":"BLUE"}
-          """);
-      JsonNode selection = anna.nextMessage().get("roundTypes");
+      JsonNode selection = anna.openRoomSeeingView("Anna").get("roundTypes");
       assertThat(selection.findValuesAsString("name")).contains("Schätzrunde");
 
       anna.send(

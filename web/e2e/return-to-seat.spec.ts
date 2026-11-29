@@ -1,26 +1,15 @@
+import { expect, test, type Page, type WebSocketRoute } from '@playwright/test'
 import {
-  expect,
-  test,
-  type Browser,
-  type BrowserContext,
-  type Page,
-  type WebSocketRoute,
-} from '@playwright/test'
-import { followInvitation, joinRoom, openRoom, playersIn, roomCode } from './lobby'
+  closeOpenDevices,
+  device,
+  followInvitation,
+  joinRoom,
+  openRoom,
+  playersIn,
+  roomCode,
+} from './lobby'
 
-const openDevices: BrowserContext[] = []
-
-test.afterEach(async () => {
-  for (const device of openDevices.splice(0)) {
-    await device.close()
-  }
-})
-
-async function device(browser: Browser) {
-  const context = await browser.newContext()
-  openDevices.push(context)
-  return context
-}
+test.afterEach(closeOpenDevices)
 
 async function connectionSwitchOf(page: Page) {
   let online = true

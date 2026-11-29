@@ -16,13 +16,7 @@ class TestRoundSwitchedOffAcceptanceTest {
   @Test
   void testRoundNotSwitchedOnInTheServerConfigurationIsMissingFromTheSelection() throws Exception {
     try (var anna = BrowserConnection.open(port)) {
-      anna.openRoom("Anna");
-      anna.send(
-          """
-          {"type":"changeTeam","team":"BLUE"}
-          """);
-
-      assertThat(anna.nextMessage().get("roundTypes").findValuesAsString("id"))
+      assertThat(anna.openRoomSeeingView("Anna").get("roundTypes").findValuesAsString("id"))
           .doesNotContain("testRound");
     }
   }

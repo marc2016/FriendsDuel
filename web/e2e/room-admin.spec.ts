@@ -1,23 +1,15 @@
-import { expect, test, type Browser, type BrowserContext } from '@playwright/test'
-import { followInvitation, joinRoom, openRoom, playersIn } from './lobby'
+import { expect, test } from '@playwright/test'
+import {
+  closeOpenDevices,
+  device,
+  followInvitation,
+  joinRoom,
+  openRoom,
+  phone,
+  playersIn,
+} from './lobby'
 
-const openDevices: BrowserContext[] = []
-
-test.afterEach(async () => {
-  for (const device of openDevices.splice(0)) {
-    await device.close()
-  }
-})
-
-async function phone(browser: Browser) {
-  return (await device(browser)).newPage()
-}
-
-async function device(browser: Browser) {
-  const context = await browser.newContext()
-  openDevices.push(context)
-  return context
-}
+test.afterEach(closeOpenDevices)
 
 test('the room admin removes a player, who lands on the start page with a message', async ({
   browser,

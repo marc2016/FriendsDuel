@@ -110,16 +110,9 @@ class RoomSocketHandler extends TextWebSocketHandler {
                 roomCode -> inTurnOf(roomCode, () -> resumeSeat(session, sessionKey)),
                 () -> tellWhyThereIsNoSeat(session, sessionKey));
       }
-      case ChangeTeam changeTeam -> {
-        Seat seat = participants.seatOf(session);
-        inTurnOf(
-            seat.roomCode(),
-            () ->
-                participants.showToEveryoneIn(
-                    rooms.change(
-                        seat.roomCode(),
-                        room -> room.withPlayerInTeam(seat.nickname(), changeTeam.team()))));
-      }
+      case ChangeTeam changeTeam ->
+          changeRoomOf(
+              session, (room, requester) -> room.withPlayerInTeam(requester, changeTeam.team()));
       case LeaveRoom leaveRoom ->
           inTurnOf(participants.seatOf(session).roomCode(), () -> leaveRoom(session));
       case RemovePlayer removePlayer ->

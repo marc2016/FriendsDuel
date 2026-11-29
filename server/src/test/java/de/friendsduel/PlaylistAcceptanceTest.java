@@ -141,13 +141,7 @@ class PlaylistAcceptanceTest {
   @Test
   void testRoundSwitchedOnInTheServerConfigurationIsOfferedWithItsOwnSettings() throws Exception {
     try (var anna = BrowserConnection.open(port)) {
-      anna.openRoom("Anna");
-      anna.send(
-          """
-          {"type":"changeTeam","team":"BLUE"}
-          """);
-
-      JsonNode testRound = anna.nextMessage().path("roundTypes").path(0);
+      JsonNode testRound = anna.openRoomSeeingView("Anna").path("roundTypes").path(0);
 
       assertThat(testRound.path("id").asString("")).isEqualTo("testRound");
       assertThat(testRound.path("name").asString("")).isEqualTo("Testrunde");

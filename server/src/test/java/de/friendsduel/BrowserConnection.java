@@ -52,12 +52,16 @@ final class BrowserConnection implements AutoCloseable {
   }
 
   String openRoom(String nickname) throws Exception {
+    return openRoomSeeingView(nickname).get("code").asString();
+  }
+
+  JsonNode openRoomSeeingView(String nickname) throws Exception {
     send(
         """
         {"type":"openRoom","nickname":"%s","team":"RED"}
         """
             .formatted(nickname));
-    return nextMessage().get("code").asString();
+    return nextMessage();
   }
 
   JsonNode findRoom(String code) throws Exception {

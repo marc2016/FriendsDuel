@@ -1,0 +1,60 @@
+import AxeBuilder from '@axe-core/playwright'
+import { expect, test, type Page } from '@playwright/test'
+
+const DARK_STAGE = 'rgb(11, 16, 32)'
+const TEAM_RED = 'rgb(217, 38, 56)'
+const TEAM_BLUE = 'rgb(37, 99, 235)'
+
+async function expectNoHorizontalScrolling(page: Page) {
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  )
+  expect(overflow).toBe(0)
+}
+
+async function expectTextContrastOfAtLeast4_5(page: Page) {
+  const audit = await new AxeBuilder({ page }).withRules(['color-contrast']).analyze()
+  expect(audit.violations).toEqual([])
+  expect(audit.incomplete).toEqual([])
+  expect(audit.passes.flatMap((rule) => rule.nodes)).not.toHaveLength(0)
+}
+
+test('start page is a dark stage that fits a 360 × 640 phone with readable text', async ({
+  page,
+}) => {
+  await page.goto('/')
+
+  await expect(page.locator('body')).toHaveCSS('background-color', DARK_STAGE)
+  await expect(page.getByText('Rot', { exact: true })).toHaveCSS('border-top-color', TEAM_RED)
+  await expect(page.getByText('Blau', { exact: true })).toHaveCSS('border-top-color', TEAM_BLUE)
+  await expectNoHorizontalScrolling(page)
+  await expectTextContrastOfAtLeast4_5(page)
+
+  await page.getByRole('radio', { name: 'Rot' }).check()
+  await page.getByRole('button', { name: 'Raum eröffnen' }).click()
+  await expect(page.getByRole('alert')).toBeVisible()
+  await expectNoHorizontalScrolling(page)
+  await expectTextContrastOfAtLeast4_5(page)
+})
+
+test('lobby is a dark stage with both team colours that fits a 360 × 640 phone with readable text', async ({
+  page,
+}) => {
+  await page.goto('/')
+  await page.getByLabel('Spitzname').fill('Maximilian-Alexander')
+  await page.getByRole('radio', { name: 'Blau' }).check()
+  await page.getByRole('button', { name: 'Raum eröffnen' }).click()
+  await expect(page.getByLabel('Raum-Code')).toBeVisible()
+
+  await expect(page.locator('body')).toHaveCSS('background-color', DARK_STAGE)
+  await expect(page.getByRole('region', { name: 'Team Rot' })).toHaveCSS(
+    'border-top-color',
+    TEAM_RED,
+  )
+  await expect(page.getByRole('region', { name: 'Team Blau' })).toHaveCSS(
+    'border-top-color',
+    TEAM_BLUE,
+  )
+  await expectNoHorizontalScrolling(page)
+  await expectTextContrastOfAtLeast4_5(page)
+})

@@ -1,0 +1,60 @@
+package de.friendsduel;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+import java.io.IOException;
+import java.net.URI;
+import java.util.concurrent.BlockingQueue;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.TimeUnit;
+import org.springframework.web.socket.TextMessage;
+import org.springframework.web.socket.WebSocketSession;
+import org.springframework.web.socket.client.standard.StandardWebSocketClient;
+import org.springframework.web.socket.handler.TextWebSocketHandler;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.json.JsonMapper;
+
+final class BrowserConnection implements AutoCloseable {
+
+  private static final JsonMapper JSON = JsonMapper.builder().build();
+
+  private final BlockingQueue<String> received;
+  private final WebSocketSession session;
+
+  private BrowserConnection(WebSocketSession session, BlockingQueue<String> received) {
+    this.session = session;
+    this.received = received;
+  }
+
+  static BrowserConnection open(int port) throws Exception {
+    var received = new LinkedBlockingQueue<String>();
+    var session =
+        new StandardWebSocketClient()
+            .execute(
+                new TextWebSocketHandler() {
+                  @Override
+                  protected void handleTextMessage(WebSocketSession session, TextMessage message) {
+                    received.add(message.getPayload());
+                  }
+                },
+                null,
+                URI.create("ws://localhost:" + port + "/ws"))
+            .get(5, TimeUnit.SECONDS);
+    return new BrowserConnection(session, received);
+  }
+
+  void send(String json) throws Exception {
+    session.sendMessage(new TextMessage(json));
+  }
+
+  JsonNode nextMessage() throws Exception {
+    String payload = received.poll(5, TimeUnit.SECONDS);
+    assertThat(payload).as("message from server").isNotNull();
+    return JSON.readTree(payload);
+  }
+
+  @Override
+  public void close() throws IOException {
+    session.close();
+  }
+}

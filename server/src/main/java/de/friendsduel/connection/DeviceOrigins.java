@@ -5,6 +5,7 @@ import java.net.InetSocketAddress;
 import java.net.UnknownHostException;
 import java.util.Arrays;
 import java.util.List;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import org.springframework.web.socket.WebSocketSession;
@@ -12,10 +13,21 @@ import org.springframework.web.socket.WebSocketSession;
 @Component
 class DeviceOrigins {
 
-  private final String trustedProxy;
+  interface HostResolver {
+    InetAddress[] addressesOf(String host) throws UnknownHostException;
+  }
 
+  private final String trustedProxy;
+  private final HostResolver resolver;
+
+  @Autowired
   DeviceOrigins(@Value("${friendsduel.trusted-proxy:localhost}") String trustedProxy) {
+    this(trustedProxy, InetAddress::getAllByName);
+  }
+
+  DeviceOrigins(String trustedProxy, HostResolver resolver) {
     this.trustedProxy = trustedProxy;
+    this.resolver = resolver;
   }
 
   // The trusted proxy appends the address of the device it was reached from, so the last
@@ -28,10 +40,12 @@ class DeviceOrigins {
         : forwarded.getLast();
   }
 
-  // Resolved on every check, because the web container gets a new address when it restarts.
+  // Resolved on every check, because the web container gets a new address when it is recreated.
+  // The JVM would answer from its own cache for 30 seconds; the server image switches that cache
+  // off with sun.net.inetaddr.ttl=0.
   private boolean isTrustedProxy(InetAddress peer) {
     try {
-      return Arrays.asList(InetAddress.getAllByName(trustedProxy)).contains(peer);
+      return Arrays.asList(resolver.addressesOf(trustedProxy)).contains(peer);
     } catch (UnknownHostException unknown) {
       return false;
     }

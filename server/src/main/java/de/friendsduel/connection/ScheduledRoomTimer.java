@@ -4,6 +4,7 @@ import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.concurrent.Executors;
+import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import org.slf4j.Logger;
@@ -25,13 +26,14 @@ class ScheduledRoomTimer implements RoomTimer, AutoCloseable {
 
   @Override
   public void schedule(Instant moment, Runnable action) {
-    if (executor.isShutdown()) {
-      return;
+    try {
+      executor.schedule(
+          () -> runLoggingFailure(action),
+          Duration.between(clock.instant(), moment).toMillis(),
+          TimeUnit.MILLISECONDS);
+    } catch (RejectedExecutionException shuttingDown) {
+      // Rooms are saved on shutdown and their deadlines scheduled again after the restart.
     }
-    executor.schedule(
-        () -> runLoggingFailure(action),
-        Duration.between(clock.instant(), moment).toMillis(),
-        TimeUnit.MILLISECONDS);
   }
 
   private static void runLoggingFailure(Runnable action) {

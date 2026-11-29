@@ -20,7 +20,7 @@ services:
       dockerfile: web/Dockerfile
     image: friendsduel-web
     ports:
-      - ${FRIENDSDUEL_PORT:-8000}:80
+      - ${FRIENDSDUEL_PORT:-8000}:8080
     networks:
       - internal
       - public

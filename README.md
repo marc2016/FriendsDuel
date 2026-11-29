@@ -64,10 +64,10 @@ Nach einer Änderung an `.env` übernimmt `docker compose up --detach --wait` di
 | `FRIENDSDUEL_TEST_ROUND_ENABLED` | `false` | `true` bietet die Testrunde in der Auswahl der Rundentypen an. Solange es keinen echten Rundentyp gibt, lässt sich nur damit ein Abend spielen. |
 | `FRIENDSDUEL_PORT` | `8000` | Port des Rechners, unter dem `web` erreichbar ist |
 
-Ablageort der Daten: Der Server speichert Räume und Plätze in der Datenbankdatei `friendsduel.mv.db` im Verzeichnis `/data` seines Containers (`FRIENDSDUEL_DATA_DIRECTORY` ist im Abbild auf `/data` gesetzt und bleibt so). Darauf liegt das Docker-Volume `friendsduel_data`. Es übersteht Neustarts, Neubauten und `docker compose down`. Eine Sicherung legt, bei angehaltenem Server (`docker compose stop server`), dieser Befehl als `friendsduel-data.tar.gz` im aktuellen Verzeichnis an:
+Ablageort der Daten: Der Server speichert Räume und Plätze in der Datenbankdatei `friendsduel.mv.db` im Verzeichnis `/data` seines Containers (`FRIENDSDUEL_DATA_DIRECTORY` ist im Abbild auf `/data` gesetzt und bleibt so). Darauf liegt das Docker-Volume `friendsduel_data`. Es übersteht Neustarts, Neubauten und `docker compose down`. Der Server läuft im Container als Benutzer mit der UID 10001, der `/data` gehört; wer statt des Volumes ein Verzeichnis des Rechners einbindet, muss es dieser UID schreibbar machen, etwa mit `sudo chown 10001 /pfad/zum/verzeichnis`. Eine Sicherung legt, bei angehaltenem Server (`docker compose stop server`), dieser Befehl als `friendsduel-data.tar.gz` im aktuellen Verzeichnis an:
 
 ```
-docker run --rm -v friendsduel_data:/data -v "$PWD":/backup alpine tar czf /backup/friendsduel-data.tar.gz -C /data .
+docker run --rm -v friendsduel_data:/data -v "$PWD":/backup alpine:3.24.4 tar czf /backup/friendsduel-data.tar.gz -C /data .
 ```
 
 Die Sperre nach Fehlanmeldungen im Admin-Bereich trifft im Compose-Betrieb nur das Gerät, das sie ausgelöst hat: `web` hängt die Adresse des Geräts an `X-Forwarded-For` an, und der Server glaubt dieser Angabe nur, wenn sie von `web` kommt (`FRIENDSDUEL_TRUSTED_PROXY=web`, fest in `compose.yaml`). Läuft vor `web` ein weiterer Proxy, etwa für HTTPS, sieht der Server dessen Adresse als die des Geräts, und eine Sperre trifft alle, die über diesen Proxy kommen.
@@ -125,7 +125,7 @@ Die Oberfläche reicht `/ws` an den Server auf Port 8080 weiter und hängt dabei
 |---|---|---|---|
 | `friendsduel.data-directory` | `FRIENDSDUEL_DATA_DIRECTORY` | `./data` | Verzeichnis, in dem der Server Räume und Plätze als Datenbankdatei (`friendsduel.mv.db`, H2) speichert. Ein absoluter Pfad oder einer, der mit `./` beginnt; `./data` liegt im Verzeichnis, aus dem der Server gestartet wird, lokal also `server/data`. |
 | `friendsduel.site-admin.secret` | `FRIENDSDUEL_SITE_ADMIN_SECRET` | leer | Geheimnis, mit dem sich der Hauptadmin unter `/admin` anmeldet. Ohne Geheimnis kann sich niemand anmelden. Nach 5 falschen Geheimnissen hintereinander lehnt der Server weitere Versuche von derselben Netzadresse 5 Minuten lang ab; als Netzadresse zählt die zuletzt in `X-Forwarded-For` angehängte, wenn die Verbindung vom vertrauenswürdigen Proxy kommt, sonst die der Verbindung. |
-| `friendsduel.trusted-proxy` | `FRIENDSDUEL_TRUSTED_PROXY` | `localhost` | Name oder Adresse des Proxys, dessen Angabe in `X-Forwarded-For` der Server glaubt. Lokal ist das der Entwicklungsserver der Oberfläche, im Compose-Betrieb der Container `web`. Von jedem anderen Absender zählt die Adresse der Verbindung, eine mitgeschickte Angabe wird übergangen. |
+| `friendsduel.trusted-proxy` | `FRIENDSDUEL_TRUSTED_PROXY` | `localhost` | Name oder Adresse des Proxys, dessen Angabe in `X-Forwarded-For` der Server glaubt. Lokal ist das der Entwicklungsserver der Oberfläche, im Compose-Betrieb der Container `web`. Von jedem anderen Absender zählt die Adresse der Verbindung, eine mitgeschickte Angabe wird übergangen. Der Name wird bei jeder Anmeldung neu aufgelöst; das Server-Abbild schaltet dafür den DNS-Zwischenspeicher der JVM ab (`-Dsun.net.inetaddr.ttl=0`), damit ein neu erstelltes `web` mit neuer Adresse sofort gilt. |
 | `friendsduel.test-round.enabled` | `FRIENDSDUEL_TEST_ROUND_ENABLED` | `false` | Bietet die Testrunde („wer zuerst buzzert, bekommt die Punkte“) in der Auswahl der Rundentypen an. Sie dient nur der Prüfung der Plattform. |
 
 Zum Beispiel lokal mit eingeschalteter Testrunde und eingerichtetem Admin-Bereich, in `server/`:
@@ -154,6 +154,6 @@ Oberfläche, in `web/`:
 | `npm run typecheck` | Erzeugt die Nachrichtentypen neu und prüft die Typen |
 | `npm run build` | Erzeugt die Nachrichtentypen neu und baut die Oberfläche |
 | `npm run e2e` | Browser-Tests (Playwright); startet Server (mit eingeschalteter Testrunde und dem Geheimnis `sesam-oeffne-dich` für den Admin-Bereich) und Oberfläche selbst, die Ports 8080 und 5173 müssen frei sein |
-| `npm run e2e:compose` | Browser-Tests gegen die beiden Container: Abend über die eine Adresse, Neustart von `server` und von `web`, Sperre nur für das auslösende Gerät. Startet die Container selbst als eigenes Compose-Projekt `friendsduel-e2e` auf Port 8090 und entfernt sie samt Volume danach wieder; die Abbilder müssen vorher mit `docker compose build` gebaut sein. Braucht Docker und das Abbild `node:22-slim`. |
+| `npm run e2e:compose` | Browser-Tests gegen die beiden Container: Abend über die eine Adresse, Neustart von `server` und von `web`, Sperre nur für das auslösende Gerät. Baut die Abbilder mit `docker compose build`, startet die Container als eigenes Compose-Projekt `friendsduel-e2e` auf Port 8090 und entfernt sie samt Volume danach wieder, auch wenn der Start scheitert. Braucht Docker; als zweites Gerät dient ein Container aus dem Abbild `node:22.23.5-bookworm-slim`. |
 
 Für die Browser-Tests braucht Playwright einmalig einen Chromium: `npx playwright install chromium`.

@@ -7,6 +7,7 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.atomic.AtomicBoolean;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -48,10 +49,12 @@ class SiteAdmins implements AutoCloseable {
   // Rooms only mark the overview as due. One thread of its own takes the latest overview and
   // sends it, so a slow site admin holds up no room and overviews arrive in order.
   void roomsChanged() {
-    if (!signedIn.isEmpty()
-        && !overviewSender.isShutdown()
-        && overviewDue.compareAndSet(false, true)) {
-      overviewSender.execute(this::sendOverview);
+    if (!signedIn.isEmpty() && overviewDue.compareAndSet(false, true)) {
+      try {
+        overviewSender.execute(this::sendOverview);
+      } catch (RejectedExecutionException shuttingDown) {
+        overviewDue.set(false);
+      }
     }
   }
 

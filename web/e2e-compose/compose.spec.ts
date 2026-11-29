@@ -1,4 +1,4 @@
-import { expect, test, type Browser } from '@playwright/test'
+import { expect, test, type Browser, type Page } from '@playwright/test'
 import {
   addTestRound,
   closeOpenDevices,
@@ -11,7 +11,7 @@ import {
   scoreboardOf,
 } from '../e2e/lobby'
 import { SITE_ADMIN_SECRET } from '../e2e/siteAdminSecret'
-import { compose, signInFromAnotherDevice } from './stack'
+import { addressOfWeb, compose, recreateWebWithNewAddress, signInFromAnotherDevice } from './stack'
 
 test.afterEach(closeOpenDevices)
 
@@ -29,6 +29,19 @@ async function startEveningOfAnnaAndBen(browser: Browser) {
     await expect(page.getByText('Runde 1 von 1')).toBeVisible()
   }
   return { anna, ben, code }
+}
+
+async function expectALockOfAnotherDeviceToLeaveThisOneOut(page: Page) {
+  const elsewhere = signInFromAnotherDevice([
+    ...Array(5).fill('Sesam schließe dich'),
+    SITE_ADMIN_SECRET,
+  ])
+  expect(elsewhere.at(-1)).toBe('Zu viele Fehlversuche. Versuche es in 5 Minuten noch einmal.')
+  await page.goto('/admin')
+  await page.getByLabel('Geheimnis').fill(SITE_ADMIN_SECRET)
+  await page.getByRole('button', { name: 'Anmelden' }).click()
+
+  await expect(page.getByRole('heading', { name: 'Räume' })).toBeVisible()
 }
 
 test('two browsers play an evening over the one address, and the room survives a restart of the server container', async ({
@@ -69,17 +82,20 @@ test('a round running when the server container restarts keeps the remaining tim
 test('after failed sign-ins through the web container only the device that caused them is locked', async ({
   page,
 }) => {
-  const elsewhere = signInFromAnotherDevice([
-    ...Array(5).fill('Sesam schließe dich'),
-    SITE_ADMIN_SECRET,
-  ])
-  expect(elsewhere.at(-1)).toBe('Zu viele Fehlversuche. Versuche es in 5 Minuten noch einmal.')
+  await expectALockOfAnotherDeviceToLeaveThisOneOut(page)
+})
 
-  await page.goto('/admin')
-  await page.getByLabel('Geheimnis').fill(SITE_ADMIN_SECRET)
-  await page.getByRole('button', { name: 'Anmelden' }).click()
+test('after the web container is recreated with a new address a lock still hits only the device that caused it', async ({
+  page,
+}) => {
+  signInFromAnotherDevice([SITE_ADMIN_SECRET])
+  const addressBefore = addressOfWeb()
 
-  await expect(page.getByRole('heading', { name: 'Räume' })).toBeVisible()
+  recreateWebWithNewAddress()
+
+  expect(addressOfWeb()).not.toBe(addressBefore)
+
+  await expectALockOfAnotherDeviceToLeaveThisOneOut(page)
 })
 
 test('after a restart of only the web container the phones are back in the same game by themselves', async ({

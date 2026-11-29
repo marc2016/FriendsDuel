@@ -57,8 +57,8 @@ Die Aktionen sind die Werte von `RoundAction`. Heute gibt es `BUZZ`; das Handy s
 
 Jeder Effekt ist ein `RoundEffect` und nennt, wer ihn erfährt:
 
-- `ForEveryone(content)`: alle Teilnehmer.
-- `ForTeam(team, content)`: nur die Spieler dieses Teams.
+- `ForEveryone(content)`: alle Teilnehmer, auch Zuschaueransichten.
+- `ForTeam(team, content)`: nur die Spieler dieses Teams, keine Zuschaueransicht.
 
 Für den Inhalt eines Effekts gelten dieselben Regeln wie für Sichten: Was verdeckt ist, gehört in keinen Effekt, bevor der Rundentyp es aufdeckt, und was nur ein Team sehen darf, gehört in einen `ForTeam`-Effekt. Die Effekte eines Rundentyps sind geschlossen wie sein Zustand: eine versiegelte Schnittstelle mit Records, jeder Record mit einem Namen in `@JsonTypeName`, über den die Oberfläche ihn erkennt. Die Testrunde hat einen Effekt, `TestRoundEffect.Buzzed` (Name `buzzed`) mit dem Spitznamen des ersten Buzzers, für alle.
 
@@ -71,7 +71,7 @@ Die Sicht muss ohne jeden Effekt richtig sein. Ein Gerät, das sich neu verbinde
 `viewFor` beantwortet für jeden Empfänger einzeln, was er sieht. Die Plattform schickt nur diese Sicht, nie den Zustand selbst. Daraus folgen zwei Regeln für jeden Rundentyp:
 
 - Was verdeckt ist, steht in keiner Sicht, bis der Rundentyp es aufdeckt. Das gilt auch für den Raum-Admin, weil er mitspielt.
-- Was nur ein Team sehen darf, steht nur in den Sichten von Empfängern dieses Teams. `Viewer` nennt dafür Spitzname und Team des Empfängers.
+- Was nur ein Team sehen darf, steht nur in den Sichten von Empfängern dieses Teams. `Viewer` ist dafür geschlossen: `Viewer.Player` nennt Spitzname und Team eines Spielers, `Viewer.Spectator` steht für eine Zuschaueransicht. Eine Zuschaueransicht gehört zu keinem Team und bekommt nur, was beide Teams sehen dürfen.
 
 Die Testrunde hat nichts zu verbergen: Wer zuerst gebuzzert hat, sehen alle in `TestRoundView`.
 
@@ -89,12 +89,13 @@ Aus Records, deren Name auf `Settings` oder `View` endet und die unter `de.frien
 
 Je Rundentyp gibt es in `web/src/rounds/roundTypes.ts` einen Eintrag in `ROUND_TYPE_BLOCKS` unter seiner `id`, mit diesen Bausteinen (`RoundTypeBlocks`):
 
-| Baustein         | Aufgabe                                                          | Testrunde                                       |
-| ---------------- | ---------------------------------------------------------------- | ----------------------------------------------- |
-| `summary`        | Kurzbeschreibung der Einstellungen in der Playlist               | „30 Punkte“                                     |
-| `SettingsFields` | Eingabefelder für die Einstellungen beim Hinzufügen zur Playlist | ein Zahlenfeld „Punkte“                         |
-| `PhoneView`      | Inhalt der Runde auf dem Handy, aus dem `content` der Sicht      | „Wer buzzert zuerst?“, danach „Anna war zuerst“ |
+| Baustein         | Aufgabe                                                                                            | Testrunde                                       |
+| ---------------- | -------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| `summary`        | Kurzbeschreibung der Einstellungen in der Playlist                                                 | „30 Punkte“                                     |
+| `SettingsFields` | Eingabefelder für die Einstellungen beim Hinzufügen zur Playlist                                   | ein Zahlenfeld „Punkte“                         |
+| `PhoneView`      | Inhalt der Runde auf dem Handy, aus dem `content` der Sicht                                        | „Wer buzzert zuerst?“, danach „Anna war zuerst“ |
+| `SpectatorView`  | Inhalt der Runde groß auf der Zuschaueransicht, aus dem `content` der Sicht für `Viewer.Spectator` | dieselben Sätze in Anzeigeschrift               |
 
-Den Rahmen um den Inhalt stellt die Plattform: Punktestand beider Teams, Runde und Multiplikator, wer am Zug ist, Restzeit mit Zeitbalken und unten den Bereich für die Eingabe. Den Buzzer zeigt sie, wenn `allows` dem Spieler `BUZZ` erlaubt. Restzeit und Zeitbalken rechnet sie aus Beginn und Ende des Zeitlimits und der Serverzeit, die mit jeder Sicht kommen, sodass eine falsch gehende Geräteuhr nichts ausmacht.
+Den Rahmen um den Inhalt stellt die Plattform: Punktestand beider Teams, Runde und Multiplikator, wer am Zug ist, Restzeit mit Zeitbalken und unten den Bereich für die Eingabe. Auf der Zuschaueransicht stellt sie denselben Rahmen groß und quer, mit dem Raum-Code und ohne Eingabe. Den Buzzer zeigt sie, wenn `allows` dem Spieler `BUZZ` erlaubt. Restzeit und Zeitbalken rechnet sie aus Beginn und Ende des Zeitlimits und der Serverzeit, die mit jeder Sicht kommen, sodass eine falsch gehende Geräteuhr nichts ausmacht.
 
 Bewegung gibt es nur in den Show-Momenten, und nur, wenn das Gerät Animationen nicht abgeschaltet hat. Ausgelöst werden sie allein von Effekten, nie vom Erscheinen einer Sicht; die Oberfläche merkt sich die Effekte, die seit der letzten Sicht eingetroffen sind, und vergisst sie mit der nächsten Sicht. Ein Baustein findet den jüngsten passenden Effekt über `useLatestShowMoment`. Die Testrunde lässt „Anna war zuerst“ aufspringen, sobald ihr Effekt `buzzed` eintrifft; den Wechsel des Punktestands lässt die Plattform beim Effekt `scoreChanged` aufspringen.

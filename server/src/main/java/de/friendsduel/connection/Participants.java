@@ -7,6 +7,7 @@ import de.friendsduel.room.Room;
 import de.friendsduel.round.RoundTypes;
 import java.io.IOException;
 import java.time.Clock;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -35,6 +36,7 @@ class Participants {
 
   private final Map<WebSocketSession, Seat> seats = new ConcurrentHashMap<>();
   private final Map<String, Seat> seatsBySessionKey = new ConcurrentHashMap<>();
+  private final Map<WebSocketSession, String> roomCodesOfSpectators = new ConcurrentHashMap<>();
   private final Map<WebSocketSession, WebSocketSession> writers = new ConcurrentHashMap<>();
   private final Set<String> sessionKeysOfRemovedPlayers = ConcurrentHashMap.newKeySet();
 
@@ -72,8 +74,8 @@ class Participants {
     return seatIfAny(session).orElseThrow(() -> new RejectionException("Du bist in keinem Raum."));
   }
 
-  void requireNoSeat(WebSocketSession session) {
-    if (seats.containsKey(session)) {
+  void requireInNoRoom(WebSocketSession session) {
+    if (seats.containsKey(session) || roomCodesOfSpectators.containsKey(session)) {
       throw new RejectionException("Du bist bereits in einem Raum.");
     }
   }
@@ -109,14 +111,24 @@ class Participants {
     return seats.remove(session) != null;
   }
 
+  void watch(WebSocketSession session, Room room) {
+    roomCodesOfSpectators.put(session, room.code());
+    reply(session, RoomProjection.spectatorViewFor(room, roundTypes, clock.instant()));
+  }
+
+  void stopWatching(WebSocketSession session) {
+    roomCodesOfSpectators.remove(session);
+  }
+
   // Closing a connection makes the server report it as closed at once, which shows the room with
   // that player absent. Unwritable connections are therefore closed only after everyone was shown
   // this room, or the others would be shown it after the newer one.
   void showToEveryoneIn(Room room) {
+    Instant now = clock.instant();
     deliverToEveryoneIn(
         room,
-        seat ->
-            Stream.of(RoomProjection.viewFor(room, seat.nickname(), roundTypes, clock.instant())));
+        seat -> Stream.of(RoomProjection.viewFor(room, seat.nickname(), roundTypes, now)),
+        List.of(RoomProjection.spectatorViewFor(room, roundTypes, now)));
   }
 
   // Effects follow the view they belong to, and each participant gets only those it may know.
@@ -126,14 +138,26 @@ class Participants {
         seat ->
             effects.stream()
                 .flatMap(
-                    effect -> RoomProjection.effectFor(effect, room, seat.nickname()).stream()));
+                    effect -> RoomProjection.effectFor(effect, room, seat.nickname()).stream()),
+        effects.stream()
+            .flatMap(effect -> RoomProjection.spectatorEffectFor(effect).stream())
+            .toList());
   }
 
-  private void deliverToEveryoneIn(Room room, Function<Seat, Stream<ServerMessage>> messagesFor) {
+  private void deliverToEveryoneIn(
+      Room room,
+      Function<Seat, Stream<ServerMessage>> messagesForPlayer,
+      List<ServerMessage> messagesForSpectators) {
     var unwritable = new ArrayList<WebSocketSession>();
     seats.forEach((session, seat) -> {
       if (seat.roomCode().equals(room.code())
-          && !messagesFor.apply(seat).allMatch(message -> delivered(session, message))) {
+          && !messagesForPlayer.apply(seat).allMatch(message -> delivered(session, message))) {
+        unwritable.add(session);
+      }
+    });
+    roomCodesOfSpectators.forEach((session, roomCode) -> {
+      if (roomCode.equals(room.code())
+          && !messagesForSpectators.stream().allMatch(message -> delivered(session, message))) {
         unwritable.add(session);
       }
     });

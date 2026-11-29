@@ -8,6 +8,7 @@ import { Scoreboard } from '@/components/Scoreboard'
 import { StageLights } from '@/components/StageLights'
 import { useRoundStarted } from '@/connection/entrances'
 import type { RoomView } from '@/generated/messages'
+import { whoIsAtTurn } from '@/lib/atTurn'
 import { cn } from '@/lib/utils'
 import { viewerIn } from '@/lib/viewer'
 
@@ -28,7 +29,6 @@ export function MatchPage({
 }: MatchPageProps) {
   const match = room.match!
   const { round } = match
-  const playerCount = room.teams.flatMap((team) => team.players).length
   const roundStarted = useRoundStarted()
   const ownTeam = room.teams.find((team) => team.players.some((player) => player.self))!.id
 
@@ -54,9 +54,7 @@ export function MatchPage({
           <RoundPhoneView round={round} />
         </section>
         <div className="flex flex-col gap-2 rounded-lg border bg-card px-4 py-2">
-          <p className="wrap-anywhere">
-            Am Zug: {round.atTurn.length === playerCount ? 'alle' : round.atTurn.join(', ')}
-          </p>
+          <p className="wrap-anywhere">{whoIsAtTurn(room)}</p>
           {round.timeLimitStart !== null && round.deadline !== null && (
             <RemainingTime
               timeLimitStart={round.timeLimitStart}

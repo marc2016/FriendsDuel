@@ -1,6 +1,7 @@
-import { expect, test, type Page, type WebSocketRoute } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 import {
   closeOpenDevices,
+  connectionSwitchOf,
   device,
   followInvitation,
   joinRoom,
@@ -10,29 +11,6 @@ import {
 } from './lobby'
 
 test.afterEach(closeOpenDevices)
-
-async function connectionSwitchOf(page: Page) {
-  let online = true
-  const established: WebSocketRoute[] = []
-  await page.routeWebSocket(/\/ws$/, (toPage) => {
-    if (!online) {
-      void toPage.close()
-      return
-    }
-    established.push(toPage, toPage.connectToServer())
-  })
-  return {
-    async cut() {
-      online = false
-      for (const side of established.splice(0)) {
-        await side.close()
-      }
-    },
-    restore() {
-      online = true
-    },
-  }
-}
 
 function seatOf(page: Page, nickname: string) {
   return page.getByRole('listitem').filter({ hasText: nickname })

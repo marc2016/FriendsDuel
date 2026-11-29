@@ -1,13 +1,15 @@
 import { SeatForm } from '@/components/SeatForm'
+import { Button } from '@/components/ui/button'
 import type { Team } from '@/generated/messages'
 
 type JoinPageProps = {
   code: string
   onJoin: (nickname: string, team: Team) => void
+  onWatch: () => void
   problem?: string
 }
 
-export function JoinPage({ code, onJoin, problem }: JoinPageProps) {
+export function JoinPage({ code, onJoin, onWatch, problem }: JoinPageProps) {
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center gap-8 px-4 py-8">
       <header className="flex flex-col items-center gap-2 text-center">
@@ -17,6 +19,14 @@ export function JoinPage({ code, onJoin, problem }: JoinPageProps) {
         <p className="text-muted-foreground">Wähle deinen Spitznamen und dein Team.</p>
       </header>
       <SeatForm submitLabel="Beitreten" onSubmit={onJoin} problem={problem} />
+      <section aria-label="Zuschauen" className="flex flex-col gap-2 text-center">
+        <p className="text-sm text-muted-foreground">
+          Für einen Fernseher: ohne Spitznamen und ohne Team, nur zum Anschauen.
+        </p>
+        <Button variant="secondary" onClick={onWatch}>
+          Zuschauen
+        </Button>
+      </section>
     </main>
   )
 }

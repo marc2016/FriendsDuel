@@ -15,10 +15,15 @@ export type PhoneViewProps = {
   content: RoundContent
 }
 
+export type SpectatorViewProps = {
+  content: RoundContent
+}
+
 export type RoundTypeBlocks = {
   summary: (settings: RoundSettings) => string
   SettingsFields: ComponentType<SettingsFieldsProps>
   PhoneView: ComponentType<PhoneViewProps>
+  SpectatorView: ComponentType<SpectatorViewProps>
 }
 
 export const ROUND_TYPE_BLOCKS: Partial<Record<string, RoundTypeBlocks>> = {

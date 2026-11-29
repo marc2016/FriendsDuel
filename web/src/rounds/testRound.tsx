@@ -3,7 +3,13 @@ import { Label } from '@/components/ui/label'
 import { useLatestShowMoment } from '@/connection/showMoments'
 import type { TestRoundSettings, TestRoundView } from '@/generated/messages'
 import { cn } from '@/lib/utils'
-import type { PhoneViewProps, RoundTypeBlocks, SettingsFieldsProps } from '@/rounds/roundTypes'
+import type {
+  PhoneViewProps,
+  RoundContent,
+  RoundTypeBlocks,
+  SettingsFieldsProps,
+  SpectatorViewProps,
+} from '@/rounds/roundTypes'
 
 function TestRoundSettingsFields({ settings, onChange }: SettingsFieldsProps) {
   const { points } = settings as TestRoundSettings
@@ -21,7 +27,7 @@ function TestRoundSettingsFields({ settings, onChange }: SettingsFieldsProps) {
   )
 }
 
-function TestRoundPhoneView({ content }: PhoneViewProps) {
+function FirstBuzzer({ content, className }: { content: RoundContent; className: string }) {
   const { firstBuzzer } = content as TestRoundView
   const buzz = useLatestShowMoment(
     (moment) => moment.type === 'roundEffect' && moment.roundType === 'testRound',
@@ -29,10 +35,23 @@ function TestRoundPhoneView({ content }: PhoneViewProps) {
   return (
     <p
       key={buzz?.id ?? 'no buzz'}
-      className={cn('text-center text-2xl font-extrabold', buzz && 'motion-safe:animate-pop')}
+      className={cn('text-center', className, buzz && 'motion-safe:animate-pop')}
     >
       {firstBuzzer ? `${firstBuzzer} war zuerst` : 'Wer buzzert zuerst?'}
     </p>
+  )
+}
+
+function TestRoundPhoneView({ content }: PhoneViewProps) {
+  return <FirstBuzzer content={content} className="text-2xl font-extrabold" />
+}
+
+function TestRoundSpectatorView({ content }: SpectatorViewProps) {
+  return (
+    <FirstBuzzer
+      content={content}
+      className="font-display text-4xl tracking-wide wrap-anywhere uppercase lg:text-8xl"
+    />
   )
 }
 
@@ -40,4 +59,5 @@ export const testRound: RoundTypeBlocks = {
   summary: (settings) => `${(settings as TestRoundSettings).points} Punkte`,
   SettingsFields: TestRoundSettingsFields,
   PhoneView: TestRoundPhoneView,
+  SpectatorView: TestRoundSpectatorView,
 }

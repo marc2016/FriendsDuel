@@ -315,6 +315,19 @@ describe('App', () => {
     expect(screen.queryByRole('button', { name: 'Beitreten' })).not.toBeInTheDocument()
   })
 
+  it('shows the found room as a spectator view without nickname or team once the visitor chooses to watch', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    act(() => FakeWebSocket.latest.receive({ type: 'roomFound', code: 'K7PQM' }))
+
+    await user.click(screen.getByRole('button', { name: 'Zuschauen' }))
+    expect(FakeWebSocket.latest.sent).toEqual([{ type: 'watchRoom', code: 'K7PQM' }])
+    act(() => FakeWebSocket.latest.receive(seenBy(LOBBY_OF_ANNA_AND_BEN, 'nobody')))
+
+    expect(screen.getByRole('main', { name: 'Zuschaueransicht' })).toHaveTextContent('K7PQM')
+    expect(screen.queryByRole('button')).not.toBeInTheDocument()
+  })
+
   it('stays on the join page and shows the reason when joining is rejected', () => {
     render(<App />)
     act(() => FakeWebSocket.latest.receive({ type: 'roomFound', code: 'K7PQM' }))
@@ -429,6 +442,44 @@ describe('App', () => {
     } finally {
       vi.useRealTimers()
     }
+  })
+
+  it('watches the same room again by itself after losing the connection and shows its current state', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    act(() => FakeWebSocket.latest.receive({ type: 'roomFound', code: 'K7PQM' }))
+    await user.click(screen.getByRole('button', { name: 'Zuschauen' }))
+    vi.useFakeTimers()
+    try {
+      const lostConnection = FakeWebSocket.latest
+      act(() => lostConnection.receive(seenBy(LOBBY_OF_ANNA_AND_BEN, 'nobody')))
+
+      act(() => lostConnection.fail())
+      act(() => vi.advanceTimersByTime(RECONNECT_DELAY_MILLIS))
+      act(() => FakeWebSocket.latest.open())
+      expect(FakeWebSocket.latest.sent).toEqual([{ type: 'watchRoom', code: 'K7PQM' }])
+      act(() => FakeWebSocket.latest.receive(seenBy(LOBBY_AFTER_CLEO_JOINED, 'nobody')))
+
+      expect(screen.getByRole('main', { name: 'Zuschaueransicht' })).toHaveTextContent('Cleo')
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('keeps watching the room when the page of the spectator view is loaded again', async () => {
+    const user = userEvent.setup()
+    window.localStorage.setItem(SESSION_KEY_STORAGE_NAME, 's3cret')
+    const firstVisit = render(<App />)
+    act(() => FakeWebSocket.latest.receive({ type: 'roomFound', code: 'K7PQM' }))
+    await user.click(screen.getByRole('button', { name: 'Zuschauen' }))
+    firstVisit.unmount()
+
+    render(<App />)
+    act(() => FakeWebSocket.latest.open())
+    expect(FakeWebSocket.latest.sent).toEqual([{ type: 'watchRoom', code: 'K7PQM' }])
+    act(() => FakeWebSocket.latest.receive(seenBy(LOBBY_OF_ANNA_AND_BEN, 'nobody')))
+
+    expect(screen.getByRole('main', { name: 'Zuschaueransicht' })).toBeInTheDocument()
   })
 
   it('no longer returns to a seat the server says it does not have', () => {
@@ -690,6 +741,26 @@ describe('App', () => {
       }),
     )
 
+    expect(screen.getByText('Anna war zuerst')).toHaveClass('motion-safe:animate-pop')
+  })
+
+  it('plays the show moments on a spectator view as on the phones', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    act(() => FakeWebSocket.latest.receive({ type: 'roomFound', code: 'K7PQM' }))
+    await user.click(screen.getByRole('button', { name: 'Zuschauen' }))
+    act(() => FakeWebSocket.latest.receive(seenBy(RESULT_WITH_RED_AT_30, 'nobody')))
+
+    act(() => FakeWebSocket.latest.receive({ type: 'scoreChanged', team: 'RED', points: 30 }))
+    act(() =>
+      FakeWebSocket.latest.receive({
+        type: 'roundEffect',
+        roundType: 'testRound',
+        effect: { type: 'buzzed', player: 'Anna' },
+      }),
+    )
+
+    expect(scoreShown('30')).toHaveClass('motion-safe:animate-pop')
     expect(screen.getByText('Anna war zuerst')).toHaveClass('motion-safe:animate-pop')
   })
 

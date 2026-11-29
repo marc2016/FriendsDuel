@@ -1,7 +1,7 @@
-import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Browser, type BrowserContext, type Page } from '@playwright/test'
 import {
   addTestRound,
+  expectTextContrastOfAtLeast4_5,
   followInvitation,
   joinRoom,
   openRoom,
@@ -43,13 +43,6 @@ async function startEveningOfAnnaAndBen(anna: Page, browser: Browser, roundPoint
     await addTestRound(anna, points)
   }
   await anna.getByRole('button', { name: 'Abend starten' }).click()
-}
-
-async function expectTextContrastOfAtLeast4_5(page: Page) {
-  const audit = await new AxeBuilder({ page }).withRules(['color-contrast']).analyze()
-  expect(audit.violations).toEqual([])
-  expect(audit.incomplete).toEqual([])
-  expect(audit.passes.flatMap((rule) => rule.nodes)).not.toHaveLength(0)
 }
 
 test('start page is a deep blue stage that fits a 360 × 640 phone with readable text', async ({

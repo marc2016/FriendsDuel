@@ -82,6 +82,15 @@ final class BrowserConnection implements AutoCloseable {
     return nextMessage();
   }
 
+  JsonNode watchRoom(String code) throws Exception {
+    send(
+        """
+        {"type":"watchRoom","code":"%s"}
+        """
+            .formatted(code));
+    return nextMessage();
+  }
+
   JsonNode returnToSeat(String sessionKey) throws Exception {
     send(
         """

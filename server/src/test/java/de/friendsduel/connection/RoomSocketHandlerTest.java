@@ -11,6 +11,7 @@ import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.inOrder;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 
 import de.friendsduel.room.RoomRegistry;
@@ -332,6 +333,50 @@ class RoomSocketHandlerTest {
     assertThat(lastMessageTo(anna).findValuesAsString("nickname")).containsExactly("Anna", "Ben");
   }
 
+  @Test
+  void aScreenWhoseConnectionClosedIsShownNoFurtherChanges() throws Exception {
+    WebSocketSession anna = mock(WebSocketSession.class);
+    WebSocketSession ben = mock(WebSocketSession.class);
+    WebSocketSession screen = mock(WebSocketSession.class);
+    receive(anna, OPEN_ROOM_AS_ANNA);
+    String code = lastMessageTo(anna).get("code").asString();
+    receive(screen, watchRoom(code));
+
+    handler.afterConnectionClosed(screen, CloseStatus.GOING_AWAY);
+    receive(ben, joinRoom(code, "Ben"));
+
+    verify(screen, times(1)).sendMessage(any());
+  }
+
+  @Test
+  void aConnectionThatWatchesARoomCannotTakeASeat() throws Exception {
+    WebSocketSession anna = mock(WebSocketSession.class);
+    WebSocketSession screen = mock(WebSocketSession.class);
+    receive(anna, OPEN_ROOM_AS_ANNA);
+    String code = lastMessageTo(anna).get("code").asString();
+    receive(screen, watchRoom(code));
+
+    receive(screen, joinRoom(code, "Ben"));
+
+    assertThat(lastMessageTo(screen).get("type").asString()).isEqualTo("rejected");
+    assertThat(lastMessageTo(screen).get("message").asString())
+        .isEqualTo("Du bist bereits in einem Raum.");
+    assertThat(lastMessageTo(anna).findValuesAsString("nickname")).containsExactly("Anna");
+  }
+
+  @Test
+  void aConnectionThatHasASeatCannotAlsoWatchARoom() throws Exception {
+    WebSocketSession anna = mock(WebSocketSession.class);
+    receive(anna, OPEN_ROOM_AS_ANNA);
+    String code = lastMessageTo(anna).get("code").asString();
+
+    receive(anna, watchRoom(code));
+
+    assertThat(lastMessageTo(anna).get("type").asString()).isEqualTo("rejected");
+    assertThat(lastMessageTo(anna).get("message").asString())
+        .isEqualTo("Du bist bereits in einem Raum.");
+  }
+
   private void receiveUnchecked(WebSocketSession from, String json) {
     try {
       receive(from, json);
@@ -349,6 +394,13 @@ class RoomSocketHandlerTest {
     {"type":"joinRoom","code":"%s","nickname":"%s","team":"RED"}
     """
         .formatted(code, nickname);
+  }
+
+  private static String watchRoom(String code) {
+    return """
+    {"type":"watchRoom","code":"%s"}
+    """
+        .formatted(code);
   }
 
   private static String returnToSeat(String sessionKey) {

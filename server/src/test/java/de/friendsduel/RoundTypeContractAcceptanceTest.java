@@ -138,7 +138,9 @@ class RoundTypeContractAcceptanceTest {
               state.guesser().value(),
               state.revealed() ? state.solution() : null,
               state.revealed() ? state.points() : null,
-              viewer.team() == Team.RED ? HINT_FOR_RED : null);
+              viewer instanceof Viewer.Player player && player.team() == Team.RED
+                  ? HINT_FOR_RED
+                  : null);
         }
 
         @Override
@@ -255,6 +257,23 @@ class RoundTypeContractAcceptanceTest {
       cleo.joinRoom(code, "Cleo", "BLUE");
       assertThat(ben.nextMessage().get("type").asString()).isEqualTo("roomView");
       assertThat(String.join("\n", ben.everythingReceived())).doesNotContain(HINT_FOR_RED);
+    }
+  }
+
+  @Test
+  void contentTheRoundTypeShowsOnlyToOneTeamDoesNotAppearOnAScreen() throws Exception {
+    try (var anna = BrowserConnection.open(port);
+        var ben = BrowserConnection.open(port);
+        var screen = BrowserConnection.open(port)) {
+      String code = startSecretRoundOfAnnaInRedAndBenInBlue(anna, ben);
+      screen.watchRoom(code);
+
+      anna.buzz();
+
+      assertThat(contentOf(screen.nextMessage()).get("solution").asString()).isEqualTo(SOLUTION);
+      assertThat(screen.nextMessage().get("effect").get("solution").asString()).isEqualTo(SOLUTION);
+      assertThat(screen.findRoom(code).get("type").asString()).isEqualTo("roomFound");
+      assertThat(String.join("\n", screen.everythingReceived())).doesNotContain(HINT_FOR_RED);
     }
   }
 

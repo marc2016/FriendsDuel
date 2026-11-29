@@ -35,6 +35,15 @@ final class RoomProjection {
   private RoomProjection() {}
 
   static RoomView viewFor(Room room, Nickname viewer, RoundTypes roundTypes, Instant now) {
+    return view(room, Optional.of(viewer), roundTypes, now);
+  }
+
+  static RoomView spectatorViewFor(Room room, RoundTypes roundTypes, Instant now) {
+    return view(room, Optional.empty(), roundTypes, now);
+  }
+
+  private static RoomView view(
+      Room room, Optional<Nickname> viewer, RoundTypes roundTypes, Instant now) {
     return new RoomView(
         room.code(),
         room.phase(),
@@ -53,9 +62,17 @@ final class RoomProjection {
   }
 
   static Optional<ServerMessage> effectFor(MatchEffect effect, Room room, Nickname viewer) {
+    return effectFor(effect, room.teamOf(viewer));
+  }
+
+  static Optional<ServerMessage> spectatorEffectFor(MatchEffect effect) {
+    return effectFor(effect, Optional.empty());
+  }
+
+  private static Optional<ServerMessage> effectFor(MatchEffect effect, Optional<Team> viewerTeam) {
     return switch (effect) {
       case MatchEffect.OfRound(String roundType, RoundEffect roundEffect) ->
-          reaches(roundEffect, room.teamOf(viewer).orElseThrow())
+          reaches(roundEffect, viewerTeam)
               ? Optional.of(new RoundEffectOccurred(roundType, roundEffect.content()))
               : Optional.empty();
       case MatchEffect.ScoreChanged(Team team, int points) ->
@@ -63,14 +80,14 @@ final class RoomProjection {
     };
   }
 
-  private static boolean reaches(RoundEffect effect, Team viewerTeam) {
+  private static boolean reaches(RoundEffect effect, Optional<Team> viewerTeam) {
     return switch (effect) {
       case RoundEffect.ForEveryone forEveryone -> true;
-      case RoundEffect.ForTeam forTeam -> forTeam.team() == viewerTeam;
+      case RoundEffect.ForTeam forTeam -> viewerTeam.equals(Optional.of(forTeam.team()));
     };
   }
 
-  private static MatchView matchView(Room room, Nickname viewer) {
+  private static MatchView matchView(Room room, Optional<Nickname> viewer) {
     Match match = room.match();
     return new MatchView(
         Arrays.stream(Team.values())
@@ -96,7 +113,7 @@ final class RoomProjection {
         entry.multiplier());
   }
 
-  private static RoundView roundView(Room room, Nickname viewer) {
+  private static RoundView roundView(Room room, Optional<Nickname> viewer) {
     Match match = room.match();
     Round<?> round = match.round();
     PlaylistEntry entry = room.playlist().get(match.roundIndex());
@@ -112,8 +129,14 @@ final class RoomProjection {
             .filter(player -> !actionsAllowed(room, player).isEmpty())
             .map(Nickname::value)
             .toList(),
-        actionsAllowed(room, viewer),
-        round.viewFor(new Viewer(viewer, room.teamOf(viewer).orElseThrow())));
+        viewer.map(player -> actionsAllowed(room, player)).orElse(List.of()),
+        round.viewFor(roundViewer(room, viewer)));
+  }
+
+  private static Viewer roundViewer(Room room, Optional<Nickname> viewer) {
+    return viewer
+        .<Viewer>map(player -> new Viewer.Player(player, room.teamOf(player).orElseThrow()))
+        .orElseGet(Viewer.Spectator::new);
   }
 
   private static List<RoundAction> actionsAllowed(Room room, Nickname player) {
@@ -122,7 +145,7 @@ final class RoomProjection {
         .toList();
   }
 
-  private static TeamView teamView(Room room, Team team, Nickname viewer) {
+  private static TeamView teamView(Room room, Team team, Optional<Nickname> viewer) {
     return new TeamView(
         team,
         team.displayName(),
@@ -132,7 +155,7 @@ final class RoomProjection {
                 new PlayerView(
                     player.nickname().value(),
                     player.admin(),
-                    player.nickname().equals(viewer),
+                    viewer.equals(Optional.of(player.nickname())),
                     player.connected()))
             .toList());
   }

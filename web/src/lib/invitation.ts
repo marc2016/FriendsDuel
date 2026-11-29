@@ -5,3 +5,11 @@ export function invitationLink(code: string) {
 export function invitedRoomCode() {
   return window.location.pathname.match(/^\/r\/([^/]+)\/?$/)?.[1]
 }
+
+export function moveToSpectatorAddressOf(code: string) {
+  window.history.replaceState(null, '', `/r/${code}/zuschauen`)
+}
+
+export function watchedRoomCode() {
+  return window.location.pathname.match(/^\/r\/([^/]+)\/zuschauen\/?$/)?.[1]
+}

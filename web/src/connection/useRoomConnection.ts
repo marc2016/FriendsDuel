@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { entrancesBetween, NO_ENTRANCES, type Entrances } from '@/connection/entrances'
 import { forgetSessionKey, rememberedSessionKey, rememberSessionKey } from '@/connection/sessionKey'
 import type { NumberedShowMoment } from '@/connection/showMoments'
-import { invitedRoomCode } from '@/lib/invitation'
+import { invitedRoomCode, moveToSpectatorAddressOf, watchedRoomCode } from '@/lib/invitation'
 import type { ClientMessageUnion, RoomView, ServerMessageUnion } from '@/generated/messages'
 
 const RECONNECT_DELAY_MILLIS = 1000
@@ -33,6 +33,7 @@ function sendOnceConnected(connection: WebSocket, data: string, onFailure: () =>
 
 export function useRoomConnection() {
   const socket = useRef<WebSocket | null>(null)
+  const [spectating, setSpectating] = useState(() => watchedRoomCode() !== undefined)
   const [room, setRoom] = useState<RoomView | null>(null)
   const [serverClockOffset, setServerClockOffset] = useState(0)
   const [showMoments, setShowMoments] = useState<NumberedShowMoment[]>([])
@@ -54,6 +55,11 @@ export function useRoomConnection() {
       const sendNow = (message: ClientMessageUnion) => connection.send(JSON.stringify(message))
       connection.addEventListener('open', () => {
         if (givenUp) {
+          return
+        }
+        const watchedCode = watchedRoomCode()
+        if (watchedCode) {
+          sendNow({ type: 'watchRoom', code: watchedCode })
           return
         }
         const sessionKey = rememberedSessionKey()
@@ -125,5 +131,25 @@ export function useRoomConnection() {
     }
   }, [])
 
-  return { room, serverClockOffset, showMoments, entrances, foundRoomCode, problem, notice, send }
+  const watch = useCallback(
+    (code: string) => {
+      moveToSpectatorAddressOf(code)
+      setSpectating(true)
+      send({ type: 'watchRoom', code })
+    },
+    [send],
+  )
+
+  return {
+    room,
+    serverClockOffset,
+    showMoments,
+    entrances,
+    foundRoomCode,
+    problem,
+    notice,
+    spectating,
+    send,
+    watch,
+  }
 }

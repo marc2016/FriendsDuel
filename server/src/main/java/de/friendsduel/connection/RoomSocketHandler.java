@@ -27,6 +27,7 @@ import de.friendsduel.protocol.SetScore;
 import de.friendsduel.protocol.SkipRound;
 import de.friendsduel.protocol.StartMatch;
 import de.friendsduel.protocol.StartNextRound;
+import de.friendsduel.protocol.WatchRoom;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Room;
@@ -89,13 +90,14 @@ class RoomSocketHandler extends TextWebSocketHandler {
     participants
         .seatIfAny(session)
         .ifPresent(seat -> inTurnOf(seat.roomCode(), () -> leaveSeatBehind(session, seat)));
+    participants.stopWatching(session);
     participants.discardWriterOf(session);
   }
 
   private void handle(WebSocketSession session, ClientMessage message) {
     switch (message) {
       case OpenRoom openRoom -> {
-        participants.requireNoSeat(session);
+        participants.requireInNoRoom(session);
         var nickname = new Nickname(openRoom.nickname());
         Room room = rooms.open(nickname, openRoom.team());
         inTurnOf(room.code(), () -> takeSeat(session, room, nickname));
@@ -103,7 +105,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
       case FindRoom findRoom ->
           participants.reply(session, new RoomFound(rooms.find(findRoom.code()).code()));
       case JoinRoom joinRoom -> {
-        participants.requireNoSeat(session);
+        participants.requireInNoRoom(session);
         var nickname = new Nickname(joinRoom.nickname());
         String code = rooms.find(joinRoom.code()).code();
         inTurnOf(
@@ -115,7 +117,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
                     nickname));
       }
       case ReturnToSeat returnToSeat -> {
-        participants.requireNoSeat(session);
+        participants.requireInNoRoom(session);
         String sessionKey = returnToSeat.sessionKey();
         participants
             .seatHeldWith(sessionKey)
@@ -123,6 +125,11 @@ class RoomSocketHandler extends TextWebSocketHandler {
             .ifPresentOrElse(
                 roomCode -> inTurnOf(roomCode, () -> resumeSeat(session, sessionKey)),
                 () -> tellWhyThereIsNoSeat(session, sessionKey));
+      }
+      case WatchRoom watchRoom -> {
+        participants.requireInNoRoom(session);
+        String code = rooms.find(watchRoom.code()).code();
+        inTurnOf(code, () -> participants.watch(session, rooms.find(code)));
       }
       case ChangeTeam changeTeam ->
           changeRoomOf(

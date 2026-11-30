@@ -66,7 +66,15 @@ Nach einer Änderung an `.env` übernimmt `docker compose up --detach --wait` di
 | `FRIENDSDUEL_TEST_ROUND_ENABLED` | `false` | `true` bietet die Testrunde in der Auswahl der Rundentypen an. Solange es keinen echten Rundentyp gibt, lässt sich nur damit ein Abend spielen. |
 | `FRIENDSDUEL_PORT` | `8000` | Port des Rechners, unter dem `web` erreichbar ist |
 
-Ablageort der Daten: Räume und Plätze liegen in der Datenbank `friendsduel` im Container `db`, deren Dateien auf dem Docker-Volume `friendsduel_db`. Es übersteht Neustarts, Neubauten und `docker compose down`. Der Container `server` speichert selbst nichts.
+Ablageort der Daten: Räume, Plätze und der Fragenkatalog liegen in der Datenbank `friendsduel` im Container `db`, deren Dateien auf dem Docker-Volume `friendsduel_db`. Es übersteht Neustarts, Neubauten und `docker compose down`. Der Container `server` speichert selbst nichts.
+
+Der Fragenkatalog besteht aus den Tabellen `categories` (Kategorien mit Anzeigenamen und Reihenfolge), `questions` (eine Zeile je Frage: Kategorie, ob sie eingeschaltet ist, und in `content` Fragetext und Antworten mit Punkten und Synonymen) und `question_usage` (wann jede Frage zuletzt gestellt wurde und wie oft). Beim ersten Start legt der Server ihn mit 400 Startfragen in 8 Kategorien an; spätere Starts und Updates setzen ihn nicht zurück. Bis es eine Pflege-Seite gibt, lassen sich Fragen nur direkt in der Datenbank ändern, zum Beispiel abschalten:
+
+```
+docker compose exec -T db psql -U friendsduel -d friendsduel -c "UPDATE questions SET enabled = false WHERE id = 'q0001'"
+```
+
+Eine Frage, die gegen die Regeln für Fragen verstößt oder deren `content` sich nicht lesen lässt, bleibt in der Datenbank, wird aber nicht verwendet; das Log des Servers (`docker compose logs server`) nennt sie mit Kennung und Grund.
 
 Eine Sicherung legt dieser Befehl im laufenden Betrieb als `friendsduel.sql` im aktuellen Verzeichnis an; der Server und laufende Spiele werden dabei nicht unterbrochen:
 
@@ -82,7 +90,13 @@ docker compose exec -T db psql -v ON_ERROR_STOP=1 -U friendsduel -d friendsduel 
 docker compose start server
 ```
 
-Beim Einspielen löscht die Sicherung zuerst die vorhandenen Tabellen. Danach gilt genau der gesicherte Stand; Räume, die erst nach der Sicherung entstanden sind, gibt es nicht mehr. Der Server muss dabei angehalten sein, weil er seine Räume im Speicher hält und beim Herunterfahren noch einmal alle speichert.
+Die Sicherung umfasst auch den Fragenkatalog samt der Angaben, wann welche Frage gestellt wurde. Beim Einspielen löscht die Sicherung zuerst die vorhandenen Tabellen. Danach gilt genau der gesicherte Stand; Räume, die erst nach der Sicherung entstanden sind, gibt es nicht mehr, und Änderungen am Fragenkatalog seit der Sicherung sind verloren. Der Server muss dabei angehalten sein, weil er seine Räume im Speicher hält und beim Herunterfahren noch einmal alle speichert.
+
+Eine Sicherung von vor dem Update auf die Version mit Fragenkatalog löscht beim Einspielen nur die Tabellen, die sie selbst enthält. Die Tabellen des Fragenkatalogs bleiben dann zurück, während die Datenbank wieder als Stand ohne Fragenkatalog gilt, und der nächste Start des Servers scheitert beim Anlegen des Katalogs. Deshalb nach dem Einspielen einer solchen Sicherung und vor `docker compose start server` die Tabellen des Katalogs löschen; der Server legt ihn beim Start mit den Startfragen neu an:
+
+```
+docker compose exec -T db psql -v ON_ERROR_STOP=1 -U friendsduel -d friendsduel -c "DROP TABLE question_usage, questions, categories"
+```
 
 Umstieg von einer Version, die die Daten im Volume `friendsduel_data` des Servers gespeichert hat: `FRIENDSDUEL_DB_PASSWORD` in `.env` eintragen und `docker compose up --detach --build --wait` ausführen. Vorhandene Räume und Plätze werden dabei nicht übernommen, das Spiel beginnt ohne Räume. Das alte Volume wird nicht mehr eingebunden, bleibt aber liegen; wer nicht zur alten Version zurückkehren will, entfernt es mit:
 

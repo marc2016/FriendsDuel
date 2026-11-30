@@ -3,9 +3,17 @@ package de.friendsduel.storage;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.entry;
 
+import de.friendsduel.ArtificialTime;
 import de.friendsduel.TestDatabase;
 import de.friendsduel.catalog.CatalogCategory;
+import de.friendsduel.catalog.CatalogQuestion;
+import java.time.Duration;
+import java.time.Instant;
+import java.time.OffsetDateTime;
 import java.util.List;
+import java.util.Optional;
+import java.util.Random;
+import java.util.Set;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.boot.test.system.CapturedOutput;
@@ -20,7 +28,9 @@ class PostgresQuestionCatalogTest {
 
   private final TestDatabase database = TestDatabase.createFresh();
   private final JdbcClient jdbc = JdbcClient.create(database.migratedDataSource());
-  private final PostgresQuestionCatalog catalog = new PostgresQuestionCatalog(jdbc, JSON);
+  private final ArtificialTime time = new ArtificialTime();
+  private final PostgresQuestionCatalog catalog =
+      new PostgresQuestionCatalog(jdbc, JSON, time, new Random(1));
 
   @Test
   void onTheFirstStartTheCatalogHolds400EnabledQuestions50InEachOfThe8Categories() {
@@ -165,6 +175,159 @@ class PostgresQuestionCatalogTest {
     assertThat(catalog.categories())
         .contains(new CatalogCategory("essen-trinken", "Essen & Trinken", 49));
     assertThat(log).contains("Question q0002 could not be read");
+  }
+
+  @Test
+  void askedFor410QuestionsFromTheWholeCatalogItDeliversExactlyThe400EachOnce() {
+    List<CatalogQuestion> picked = catalog.pick(Optional.empty(), 410, Set.of());
+
+    assertThat(picked).hasSize(400);
+    assertThat(picked).extracting(CatalogQuestion::id).doesNotHaveDuplicates();
+  }
+
+  @Test
+  void askedFor55QuestionsOfACategoryWith50ItFillsUpWith5FromOtherCategories() {
+    List<CatalogQuestion> picked = catalog.pick(Optional.of("it"), 55, Set.of());
+
+    assertThat(picked).hasSize(55).extracting(CatalogQuestion::id).doesNotHaveDuplicates();
+    assertThat(picked).filteredOn(question -> question.category().equals("it")).hasSize(50);
+    assertThat(picked).filteredOn(question -> !question.category().equals("it")).hasSize(5);
+  }
+
+  @Test
+  void anExcludedQuestionIsNotPickedEvenWhenAllOfItsCategoryAreAskedFor() {
+    List<CatalogQuestion> picked = catalog.pick(Optional.of("it"), 50, Set.of("q0102"));
+
+    assertThat(picked).extracting(CatalogQuestion::id).doesNotContain("q0102");
+  }
+
+  @Test
+  void whenNoQuestionIsSelectableNoneIsPicked() {
+    jdbc.sql("UPDATE questions SET enabled = false").update();
+
+    assertThat(catalog.pick(Optional.of("it"), 5, Set.of())).isEmpty();
+  }
+
+  @Test
+  void aDisabledQuestionIsNotPickedAmongAllSelectableQuestionsOfItsCategory() {
+    jdbc.sql("UPDATE questions SET enabled = false WHERE id = 'q0102'").update();
+
+    List<CatalogQuestion> picked = pickAllSelectableOf("it");
+
+    assertThat(picked).hasSize(49).allMatch(question -> question.category().equals("it"));
+    assertThat(picked).extracting(CatalogQuestion::id).doesNotContain("q0102");
+  }
+
+  @Test
+  void aQuestionEnabledAgainIsPickedAgainAmongAllSelectableQuestionsOfItsCategory() {
+    jdbc.sql("UPDATE questions SET enabled = false WHERE id = 'q0102'").update();
+    jdbc.sql("UPDATE questions SET enabled = true WHERE id = 'q0102'").update();
+
+    assertThat(pickAllSelectableOf("it")).extracting(CatalogQuestion::id).contains("q0102");
+  }
+
+  @Test
+  void aQuestionWithAPointSumOf105IsNeverPickedButStaysInTheCatalog() {
+    jdbc.sql(
+            "UPDATE questions SET content = jsonb_set(content, '{answers,0,points}', '30')"
+                + " WHERE id = 'q0102'")
+        .update();
+
+    assertThat(catalog.pick(Optional.empty(), 400, Set.of()))
+        .extracting(CatalogQuestion::id)
+        .doesNotContain("q0102");
+    assertThat(
+            jdbc.sql("SELECT count(*) FROM questions WHERE id = 'q0102'")
+                .query(Integer.class)
+                .single())
+        .isEqualTo(1);
+  }
+
+  @Test
+  void questionsNeverAskedArePickedBeforeQuestionsAskedBefore() {
+    jdbc.sql(
+            """
+            INSERT INTO question_usage (question_id, last_asked_at, times_asked)
+            SELECT id, now(), 1 FROM questions
+            WHERE category = 'it' AND id NOT IN ('q0454', 'q0455')
+            """)
+        .update();
+
+    assertThat(catalog.pick(Optional.of("it"), 2, Set.of()))
+        .extracting(CatalogQuestion::id)
+        .containsExactlyInAnyOrder("q0454", "q0455");
+  }
+
+  @Test
+  void whenAllQuestionsWereAskedTheOneAskedLongestAgoIsPickedFirst() {
+    jdbc.sql(
+            """
+            INSERT INTO question_usage (question_id, last_asked_at, times_asked)
+            SELECT id,
+              CASE WHEN id = 'q0455' THEN now() - interval '1 month'
+                ELSE now() - interval '1 day' END,
+              1
+            FROM questions WHERE category = 'it'
+            """)
+        .update();
+
+    assertThat(catalog.pick(Optional.of("it"), 1, Set.of()))
+        .extracting(CatalogQuestion::id)
+        .containsExactly("q0455");
+  }
+
+  @Test
+  void aQuestionJustMarkedAsAskedComesLastWhenAll50OfItsCategoryArePicked() {
+    catalog.markAsked("q0102");
+
+    assertThat(catalog.pick(Optional.of("it"), 50, Set.of()))
+        .hasSize(50)
+        .last()
+        .extracting(CatalogQuestion::id)
+        .isEqualTo("q0102");
+  }
+
+  @Test
+  void aQuestionMarkedAsAskedTwiceIsStillNotedAsAskedTwiceAtTheSecondTimeAfterARestart() {
+    catalog.markAsked("q0102");
+    time.advanceBy(Duration.ofMinutes(10));
+    catalog.markAsked("q0102");
+    Instant secondTime = time.instant();
+
+    var restarted = JdbcClient.create(database.migratedDataSource());
+    var restartedCatalog = new PostgresQuestionCatalog(restarted, JSON, time, new Random(2));
+
+    assertThat(
+            restarted
+                .sql(
+                    "SELECT times_asked, last_asked_at FROM question_usage"
+                        + " WHERE question_id = 'q0102'")
+                .query((row, number) ->
+                    entry(row.getInt(1), row.getObject(2, OffsetDateTime.class).toInstant()))
+                .single())
+        .isEqualTo(entry(2, secondTime));
+    assertThat(restartedCatalog.pick(Optional.of("it"), 50, Set.of()))
+        .last()
+        .extracting(CatalogQuestion::id)
+        .isEqualTo("q0102");
+  }
+
+  @Test
+  void markingAnUnknownQuestionAsAskedLeavesTheCatalogUnchanged() {
+    catalog.markAsked("q9999");
+
+    assertThat(jdbc.sql("SELECT count(*) FROM question_usage").query(Integer.class).single())
+        .isZero();
+    assertThat(questionsInTheDatabase()).isEqualTo(400);
+  }
+
+  private List<CatalogQuestion> pickAllSelectableOf(String category) {
+    int selectable =
+        catalog.categories().stream()
+            .filter(named -> named.id().equals(category))
+            .mapToInt(CatalogCategory::selectableQuestions)
+            .sum();
+    return catalog.pick(Optional.of(category), selectable, Set.of());
   }
 
   private int questionsInTheDatabase() {

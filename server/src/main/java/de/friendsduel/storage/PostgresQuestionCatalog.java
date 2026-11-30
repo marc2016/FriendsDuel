@@ -5,12 +5,23 @@ import de.friendsduel.catalog.CatalogCategory;
 import de.friendsduel.catalog.CatalogQuestion;
 import de.friendsduel.catalog.QuestionCatalog;
 import de.friendsduel.catalog.QuestionRules;
+import de.friendsduel.catalog.QuestionSelection;
+import de.friendsduel.catalog.QuestionSelection.Candidate;
+import java.time.Clock;
+import java.time.Instant;
+import java.time.OffsetDateTime;
+import java.time.ZoneOffset;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Random;
+import java.util.Set;
+import java.util.random.RandomGenerator;
 import java.util.stream.Collectors;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Component;
 import tools.jackson.databind.DatabindException;
@@ -24,17 +35,27 @@ class PostgresQuestionCatalog implements QuestionCatalog {
 
   private final JdbcClient jdbc;
   private final JsonMapper json;
+  private final Clock clock;
+  private final RandomGenerator random;
 
-  PostgresQuestionCatalog(JdbcClient jdbc, JsonMapper json) {
+  @Autowired
+  PostgresQuestionCatalog(JdbcClient jdbc, JsonMapper json, Clock clock) {
+    this(jdbc, json, clock, new Random());
+  }
+
+  PostgresQuestionCatalog(JdbcClient jdbc, JsonMapper json, Clock clock, RandomGenerator random) {
     this.jdbc = jdbc;
     this.json =
         json.rebuild().enable(DeserializationFeature.FAIL_ON_NULL_CREATOR_PROPERTIES).build();
+    this.clock = clock;
+    this.random = random;
   }
 
   @Override
   public List<CatalogCategory> categories() {
     Map<String, Long> selectableByCategory =
-        selectableQuestions().stream()
+        selectableCandidates().stream()
+            .map(Candidate::question)
             .collect(Collectors.groupingBy(CatalogQuestion::category, Collectors.counting()));
     return jdbc
         .sql("SELECT id, name FROM categories ORDER BY position")
@@ -49,15 +70,48 @@ class PostgresQuestionCatalog implements QuestionCatalog {
         .toList();
   }
 
-  private List<CatalogQuestion> selectableQuestions() {
+  @Override
+  public List<CatalogQuestion> pick(Optional<String> category, int count, Set<String> excluded) {
+    return QuestionSelection.pick(selectableCandidates(), category, count, excluded, random);
+  }
+
+  @Override
+  public void markAsked(String questionId) {
+    try {
+      jdbc.sql(
+              """
+              INSERT INTO question_usage (question_id, last_asked_at, times_asked)
+              VALUES (?, ?, 1)
+              ON CONFLICT (question_id) DO UPDATE SET
+                last_asked_at = excluded.last_asked_at,
+                times_asked = question_usage.times_asked + 1
+              """)
+          .params(questionId, clock.instant().atOffset(ZoneOffset.UTC))
+          .update();
+    } catch (DataIntegrityViolationException unknownQuestion) {
+      LOG.debug("Question {} is not in the catalog, nothing to mark", questionId);
+    }
+  }
+
+  private List<Candidate> selectableCandidates() {
     return jdbc
-        .sql("SELECT id, category, content::text AS content FROM questions WHERE enabled")
-        .query((row, number) ->
-            readable(row.getString("id"), row.getString("category"), row.getString("content")))
+        .sql(
+            """
+            SELECT id, category, content::text AS content, last_asked_at
+            FROM questions LEFT JOIN question_usage ON question_id = id
+            WHERE enabled
+            """)
+        .query((row, number) -> {
+          Optional<Instant> lastAskedAt =
+              Optional.ofNullable(row.getObject("last_asked_at", OffsetDateTime.class))
+                  .map(OffsetDateTime::toInstant);
+          return readable(row.getString("id"), row.getString("category"), row.getString("content"))
+              .map(question -> new Candidate(question, lastAskedAt));
+        })
         .list()
         .stream()
         .flatMap(Optional::stream)
-        .filter(PostgresQuestionCatalog::isValid)
+        .filter(candidate -> isValid(candidate.question()))
         .toList();
   }
 

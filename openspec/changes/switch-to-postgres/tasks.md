@@ -11,8 +11,8 @@
 
 ## 2. Wer den Server lokal startet, bekommt die Datenbank von selbst dazu
 
-- [ ] 2.1 Ein lokaler Start des Servers aus `server/` startet die PostgreSQL-Datenbank aus `server/compose.yaml` selbst und verbindet sich damit. Das ausgelieferte JAR enthält diese Entwicklungshilfe nicht (design.md, Entscheidungen 1 und 4). Prüfbar daran, dass der lokal gestartete Server ohne weitere Einrichtung einen Raum eröffnen lässt und das gebaute JAR keine Compose-Unterstützung enthält.
-- [ ] 2.2 Die README-Anleitung zum lokalen Starten und Prüfen des Servers nennt Docker als Voraussetzung für Start und Tests und beschreibt die automatisch gestartete Datenbank (design.md, Entscheidungen 4 und 7). Prüfbar daran, dass jemand allein nach dieser Anleitung den Server lokal startet und die Server-Tests ausführt.
+- [x] 2.1 Ein lokaler Start des Servers aus `server/` startet die PostgreSQL-Datenbank aus `server/compose.yaml` selbst und verbindet sich damit. Das ausgelieferte JAR enthält diese Entwicklungshilfe nicht (design.md, Entscheidungen 1 und 4). Prüfbar daran, dass der lokal gestartete Server ohne weitere Einrichtung einen Raum eröffnen lässt und das gebaute JAR keine Compose-Unterstützung enthält.
+- [x] 2.2 Die README-Anleitung zum lokalen Starten und Prüfen des Servers nennt Docker als Voraussetzung für Start und Tests und beschreibt die automatisch gestartete Datenbank (design.md, Entscheidungen 4 und 7). Prüfbar daran, dass jemand allein nach dieser Anleitung den Server lokal startet und die Server-Tests ausführt.
 
 ## 3. Gastgeber sichern die Daten im laufenden Betrieb, und die PostgreSQL-Version bleibt überall gleich
 

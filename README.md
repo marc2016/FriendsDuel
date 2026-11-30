@@ -142,7 +142,7 @@ Server, in `server/`:
 
 | Befehl | Prüft |
 |---|---|
-| `./mvnw test` | Tests. Braucht Docker: Die Tests starten einmal je Lauf einen eigenen PostgreSQL-Container und geben jedem Test eine frische, leere Datenbank darin; die Datenbank aus `server/compose.yaml` bleibt dabei unberührt. |
+| `./mvnw test` | Tests. Braucht Docker: Die Tests starten einmal je Lauf einen eigenen PostgreSQL-Container und legen darin für jeden Spring-Kontext und jeden Speichertest eine frische, leere Datenbank an; die Datenbank aus `server/compose.yaml` bleibt dabei unberührt. |
 | `./mvnw spotless:check` | Formatierung (`./mvnw spotless:apply` behebt sie) |
 | `./mvnw verify` | Vollständiger Bau; Warnungen des Compilers gelten als Fehler |
 

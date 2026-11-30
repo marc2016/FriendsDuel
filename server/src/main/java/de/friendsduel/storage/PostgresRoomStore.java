@@ -15,23 +15,25 @@ import tools.jackson.databind.DatabindException;
 import tools.jackson.databind.json.JsonMapper;
 
 @Component
-class H2RoomStore implements RoomStore {
+class PostgresRoomStore implements RoomStore {
 
-  private static final Logger LOG = LoggerFactory.getLogger(H2RoomStore.class);
+  private static final Logger LOG = LoggerFactory.getLogger(PostgresRoomStore.class);
 
   private final JdbcClient jdbc;
   private final JsonMapper json;
 
-  H2RoomStore(JdbcClient jdbc, JsonMapper json, RoundTypes roundTypes) {
+  PostgresRoomStore(JdbcClient jdbc, JsonMapper json, RoundTypes roundTypes) {
     this.jdbc = jdbc;
     this.json = RoomJson.mapperFrom(json, roundTypes);
-    jdbc.sql("CREATE TABLE IF NOT EXISTS rooms (code VARCHAR(16) PRIMARY KEY, saved CLOB NOT NULL)")
-        .update();
   }
 
   @Override
   public void save(Room room, Instant savedAt) {
-    jdbc.sql("MERGE INTO rooms (code, saved) KEY (code) VALUES (?, ?)")
+    jdbc.sql(
+            """
+            INSERT INTO rooms (code, saved) VALUES (?, CAST(? AS jsonb))
+            ON CONFLICT (code) DO UPDATE SET saved = excluded.saved
+            """)
         .params(room.code(), json.writeValueAsString(new SavedRoom(room, savedAt)))
         .update();
   }
@@ -43,18 +45,17 @@ class H2RoomStore implements RoomStore {
 
   @Override
   public List<SavedRoom> all() {
-    return jdbc.sql("SELECT saved FROM rooms").query(String.class).list().stream()
+    return jdbc.sql("SELECT saved::text FROM rooms").query(String.class).list().stream()
         .flatMap(saved -> readable(saved).stream())
         .toList();
   }
 
   @Override
   public boolean holds(String code) {
-    return jdbc.sql("SELECT COUNT(*) FROM rooms WHERE code = ?")
-            .param(code)
-            .query(Integer.class)
-            .single()
-        > 0;
+    return jdbc.sql("SELECT EXISTS(SELECT 1 FROM rooms WHERE code = ?)")
+        .param(code)
+        .query(Boolean.class)
+        .single();
   }
 
   // A room whose round type is no longer offered, say because the operator switched the test round

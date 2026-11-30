@@ -2,6 +2,7 @@ package de.friendsduel.storage;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import de.friendsduel.TestDatabase;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.Room;
 import de.friendsduel.room.SavedRoom;
@@ -20,14 +21,12 @@ import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import java.util.UUID;
 import org.junit.jupiter.api.Test;
 import org.springframework.jdbc.core.simple.JdbcClient;
-import org.springframework.jdbc.datasource.DriverManagerDataSource;
 import tools.jackson.databind.json.JsonMapper;
 import tools.jackson.databind.node.ObjectNode;
 
-class H2RoomStoreTest {
+class PostgresRoomStoreTest {
 
   private static final JsonMapper JSON = JsonMapper.builder().build();
   private static final TimedRound TIMED_ROUND = new TimedRound();
@@ -35,10 +34,9 @@ class H2RoomStoreTest {
   private static final Nickname BEN = new Nickname("Ben");
 
   private final JdbcClient jdbc =
-      JdbcClient.create(
-          new DriverManagerDataSource("jdbc:h2:mem:" + UUID.randomUUID() + ";DB_CLOSE_DELAY=-1"));
-  private final H2RoomStore store =
-      new H2RoomStore(jdbc, JSON, new RoundTypes(List.of(TIMED_ROUND), JSON));
+      JdbcClient.create(TestDatabase.createFresh().migratedDataSource());
+  private final PostgresRoomStore store =
+      new PostgresRoomStore(jdbc, JSON, new RoundTypes(List.of(TIMED_ROUND), JSON));
 
   @Test
   void aSavedRoomWithARunningRoundComesBackAsItWasSaved() {
@@ -48,6 +46,19 @@ class H2RoomStoreTest {
     store.save(room, savedAt);
 
     assertThat(store.all()).containsExactly(new SavedRoom(room, savedAt));
+  }
+
+  @Test
+  void aRoomSavedAgainComesBackAsItWasSavedLast() {
+    Instant savedFirstAt = Instant.parse("2026-11-28T20:00:08Z");
+    Instant savedAgainAt = Instant.parse("2026-11-28T20:00:09Z");
+    Room room = Room.openedBy("ABCDE", ANNA, Team.RED);
+    store.save(room, savedFirstAt);
+    Room joined = room.joinedBy(BEN, Team.BLUE);
+
+    store.save(joined, savedAgainAt);
+
+    assertThat(store.all()).containsExactly(new SavedRoom(joined, savedAgainAt));
   }
 
   @Test
@@ -69,7 +80,8 @@ class H2RoomStoreTest {
     Room lobby = Room.openedBy("FGHJK", BEN, Team.BLUE);
     store.save(lobby, savedAt);
 
-    var storeWithoutTheRoundType = new H2RoomStore(jdbc, JSON, new RoundTypes(List.of(), JSON));
+    var storeWithoutTheRoundType =
+        new PostgresRoomStore(jdbc, JSON, new RoundTypes(List.of(), JSON));
 
     assertThat(storeWithoutTheRoundType.all()).containsExactly(new SavedRoom(lobby, savedAt));
   }
@@ -81,7 +93,8 @@ class H2RoomStoreTest {
     store.save(Room.openedBy("FGHJK", BEN, Team.BLUE), savedAt);
     store.delete("FGHJK");
 
-    var storeWithoutTheRoundType = new H2RoomStore(jdbc, JSON, new RoundTypes(List.of(), JSON));
+    var storeWithoutTheRoundType =
+        new PostgresRoomStore(jdbc, JSON, new RoundTypes(List.of(), JSON));
 
     assertThat(storeWithoutTheRoundType.holds("ABCDE")).isTrue();
     assertThat(storeWithoutTheRoundType.holds("FGHJK")).isFalse();
@@ -94,7 +107,7 @@ class H2RoomStoreTest {
     ObjectNode saved = (ObjectNode) JSON.readTree(savedJsonOf("ABCDE"));
     ((ObjectNode) saved.at("/room/match/pauses"))
         .retain("pausedSince", "timeShift", "resumedWithout", "turnEndsOnResume");
-    jdbc.sql("UPDATE rooms SET saved = ? WHERE code = ?")
+    jdbc.sql("UPDATE rooms SET saved = CAST(? AS jsonb) WHERE code = ?")
         .params(JSON.writeValueAsString(saved), "ABCDE")
         .update();
 
@@ -107,7 +120,7 @@ class H2RoomStoreTest {
   }
 
   private String savedJsonOf(String code) {
-    return jdbc.sql("SELECT saved FROM rooms WHERE code = ?")
+    return jdbc.sql("SELECT saved::text FROM rooms WHERE code = ?")
         .param(code)
         .query(String.class)
         .single();

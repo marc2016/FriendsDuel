@@ -8,29 +8,24 @@ import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Component;
 
 @Component
-class H2SeatKeyStore implements SeatKeyStore {
+class PostgresSeatKeyStore implements SeatKeyStore {
 
   private final JdbcClient jdbc;
 
-  H2SeatKeyStore(JdbcClient jdbc) {
+  PostgresSeatKeyStore(JdbcClient jdbc) {
     this.jdbc = jdbc;
-    jdbc.sql(
-            """
-            CREATE TABLE IF NOT EXISTS seat_keys (
-              session_key VARCHAR(64) PRIMARY KEY,
-              room_code VARCHAR(16) NOT NULL,
-              nickname VARCHAR(64) NOT NULL,
-              of_removed_player BOOLEAN NOT NULL)
-            """)
-        .update();
   }
 
   @Override
   public void save(SeatKey seatKey) {
     jdbc.sql(
             """
-            MERGE INTO seat_keys (session_key, room_code, nickname, of_removed_player)
-            KEY (session_key) VALUES (?, ?, ?, ?)
+            INSERT INTO seat_keys (session_key, room_code, nickname, of_removed_player)
+            VALUES (?, ?, ?, ?)
+            ON CONFLICT (session_key) DO UPDATE SET
+              room_code = excluded.room_code,
+              nickname = excluded.nickname,
+              of_removed_player = excluded.of_removed_player
             """)
         .params(
             seatKey.sessionKey(),

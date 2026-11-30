@@ -7,10 +7,8 @@ import static de.friendsduel.RoomViews.pointsOf;
 import static de.friendsduel.RoomViews.teamOf;
 import static org.assertj.core.api.Assertions.assertThat;
 
-import java.nio.file.Path;
 import java.time.Duration;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.io.TempDir;
 import org.springframework.boot.builder.SpringApplicationBuilder;
 import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.context.support.GenericApplicationContext;
@@ -21,7 +19,7 @@ class RestartAcceptanceTest {
   private static final Duration TEST_ROUND_TIME_LIMIT = Duration.ofSeconds(20);
   private static final Duration TWELVE_SECONDS = Duration.ofSeconds(12);
 
-  @TempDir private Path dataDirectory;
+  private final TestDatabase database = TestDatabase.createFresh();
 
   @Test
   void afterARestartDuringTheEveningTheRoomGoesOnPausedWithItsPlayersTeamsPointsAndTimeLeft()
@@ -170,7 +168,9 @@ class RestartAcceptanceTest {
         .run(
             "--server.port=0",
             "--friendsduel.test-round.enabled=true",
-            "--spring.datasource.url=jdbc:h2:file:" + dataDirectory.resolve("friendsduel"));
+            "--spring.datasource.url=" + database.url(),
+            "--spring.datasource.username=" + database.username(),
+            "--spring.datasource.password=" + database.password());
   }
 
   private static int portOf(ConfigurableApplicationContext server) {

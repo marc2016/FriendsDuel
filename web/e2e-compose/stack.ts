@@ -12,6 +12,7 @@ export function compose(...args: string[]) {
       FRIENDSDUEL_PORT: String(PORT),
       FRIENDSDUEL_TEST_ROUND_ENABLED: 'true',
       FRIENDSDUEL_SITE_ADMIN_SECRET: SITE_ADMIN_SECRET,
+      FRIENDSDUEL_DB_PASSWORD: 'e2e-db-password',
     },
     encoding: 'utf8',
   })

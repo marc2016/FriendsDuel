@@ -8,10 +8,29 @@ services:
       FRIENDSDUEL_SITE_ADMIN_SECRET: ${FRIENDSDUEL_SITE_ADMIN_SECRET:-}
       FRIENDSDUEL_TEST_ROUND_ENABLED: ${FRIENDSDUEL_TEST_ROUND_ENABLED:-false}
       FRIENDSDUEL_TRUSTED_PROXY: web
-    volumes:
-      - data:/data
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/friendsduel
+      SPRING_DATASOURCE_USERNAME: friendsduel
+      SPRING_DATASOURCE_PASSWORD: ${FRIENDSDUEL_DB_PASSWORD:?FRIENDSDUEL_DB_PASSWORD muss gesetzt sein, etwa in .env}
     networks:
       - internal
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  db:
+    image: postgres:17.12-bookworm
+    environment:
+      POSTGRES_DB: friendsduel
+      POSTGRES_USER: friendsduel
+      POSTGRES_PASSWORD: ${FRIENDSDUEL_DB_PASSWORD:?FRIENDSDUEL_DB_PASSWORD muss gesetzt sein, etwa in .env}
+    volumes:
+      - db:/var/lib/postgresql/data
+    networks:
+      - internal
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "friendsduel", "-d", "friendsduel"]
+      interval: 5s
     restart: unless-stopped
 
   web:
@@ -35,4 +54,4 @@ networks:
   public:
 
 volumes:
-  data:
+  db:

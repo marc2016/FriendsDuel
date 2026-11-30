@@ -16,8 +16,8 @@
 
 ## 3. Gastgeber sichern die Daten im laufenden Betrieb, und die PostgreSQL-Version bleibt überall gleich
 
-- [ ] 3.1 Die PostgreSQL-Version in `compose.yaml`, `server/compose.yaml` und der Test-Hilfe kann nicht auseinanderlaufen (design.md, Entscheidung 7). Prüfbar daran, dass ein Server-Test fehlschlägt, sobald eine der drei Stellen eine andere Version nennt.
-- [ ] 3.2 Das README beschreibt für den Betrieb die neue `.env`-Zeile `FRIENDSDUEL_DB_PASSWORD`, wo die Daten jetzt liegen, das Sichern im laufenden Betrieb, das Wiederherstellen, das Entfernen des alten Volumes und dass vorhandene Räume beim Umstieg nicht übernommen werden. Die H2-Angaben zur Datenablage und zur Sicherung bei angehaltenem Server entfallen (design.md, Migration Plan). Prüfbar daran, dass eine nach der Anleitung angelegte Sicherung eines laufenden Stapels sich nach dem Anlegen eines weiteren Raums wieder einspielen lässt und danach genau den gesicherten Stand zeigt.
+- [x] 3.1 Die PostgreSQL-Version in `compose.yaml`, `server/compose.yaml` und der Test-Hilfe kann nicht auseinanderlaufen (design.md, Entscheidung 7). Prüfbar daran, dass ein Server-Test fehlschlägt, sobald eine der drei Stellen eine andere Version nennt.
+- [x] 3.2 Das README beschreibt für den Betrieb die neue `.env`-Zeile `FRIENDSDUEL_DB_PASSWORD`, wo die Daten jetzt liegen, das Sichern im laufenden Betrieb, das Wiederherstellen, das Entfernen des alten Volumes und dass vorhandene Räume beim Umstieg nicht übernommen werden. Die H2-Angaben zur Datenablage und zur Sicherung bei angehaltenem Server entfallen (design.md, Migration Plan). Prüfbar daran, dass eine nach der Anleitung angelegte Sicherung eines laufenden Stapels sich nach dem Anlegen eines weiteren Raums wieder einspielen lässt und danach genau den gesicherten Stand zeigt.
 
 ## Workflow follow-up
 

@@ -10,7 +10,7 @@ friendsduel/
 +-- web/       React, Vite, Tailwind, shadcn: die Oberfläche
 +-- docs/      Beschreibungen für Entwickler, etwa der Vertrag für Rundentypen
 +-- openspec/  Specs, Design und Aufgaben der Änderungen
-+-- compose.yaml  Betrieb in zwei Containern
++-- compose.yaml  Betrieb in drei Containern
 ```
 
 Server und Oberfläche liegen in einem Repository, weil fast jede Änderung an den Nachrichten beide Seiten betrifft.
@@ -19,19 +19,20 @@ Die Nachrichten zwischen Server und Oberfläche sind genau einmal beschrieben: a
 
 ## Betrieb per Compose
 
-FriendsDuel läuft in zwei Containern: `web` liefert die Oberfläche aus und reicht die Spielverbindungen unter `/ws` an `server` weiter. Nur `web` ist von außen erreichbar; `server` hängt allein in einem internen Netz, und seine Datenbank liegt auf einem Volume.
+FriendsDuel läuft in drei Containern: `web` liefert die Oberfläche aus und reicht die Spielverbindungen unter `/ws` an `server` weiter, und `server` speichert Räume und Plätze in der PostgreSQL-Datenbank im Container `db`. Nur `web` ist von außen erreichbar; `server` und `db` hängen allein in einem internen Netz, und die Daten der Datenbank liegen auf einem Volume.
 
 Voraussetzung ist Docker mit dem Compose-Plugin (`docker compose version`). Java und Node braucht es dafür nicht, beide Abbilder werden in Docker gebaut.
 
 1. Im Wurzelverzeichnis des Repositories eine Datei `.env` mit den Einstellungen anlegen (siehe [Einstellungen im Compose-Betrieb](#einstellungen-im-compose-betrieb)), zum Beispiel:
 
    ```
+   FRIENDSDUEL_DB_PASSWORD=ein-anderes-langes-geheimnis
    FRIENDSDUEL_SITE_ADMIN_SECRET=ein-langes-geheimnis
    FRIENDSDUEL_TEST_ROUND_ENABLED=true
    FRIENDSDUEL_PORT=8000
    ```
 
-   Compose liest `.env` von selbst. Die Datei enthält das Geheimnis und gehört nicht ins Repository.
+   Compose liest `.env` von selbst. Die Datei enthält Geheimnisse und gehört nicht ins Repository. Ohne `FRIENDSDUEL_DB_PASSWORD` bricht `docker compose up` mit einer Meldung ab, die die Variable nennt.
 
 2. Bauen und starten:
 
@@ -39,7 +40,7 @@ Voraussetzung ist Docker mit dem Compose-Plugin (`docker compose version`). Java
    docker compose up --detach --build --wait
    ```
 
-   Der erste Bau lädt Maven- und npm-Pakete und dauert einige Minuten. `--wait` kehrt zurück, sobald beide Container bereit sind.
+   Der erste Bau lädt Maven- und npm-Pakete und dauert einige Minuten. `--wait` kehrt zurück, sobald alle drei Container bereit sind. Der Server startet erst, wenn die Datenbank bereit ist, und legt beim ersten Start ihre Tabellen an.
 
 3. <http://localhost:8000> öffnen (bzw. die Adresse des Rechners mit dem gewählten Port). Alle Handys und Bildschirme nutzen diese eine Adresse. Den Abend spielt man wie unter [Lokal starten](#lokal-starten) beschrieben; ohne eingeschaltete Testrunde ist die Auswahl der Rundentypen noch leer, und es lässt sich kein Abend starten.
 
@@ -47,11 +48,11 @@ Weitere Befehle, ebenfalls im Wurzelverzeichnis:
 
 | Befehl | Wirkung |
 |---|---|
-| `docker compose ps` | Zeigt, ob beide Container laufen und bereit sind |
+| `docker compose ps` | Zeigt, ob alle drei Container laufen und bereit sind |
 | `docker compose logs -f server` | Zeigt die Ausgaben des Servers (`web` für die Oberfläche) |
 | `docker compose up --detach --build --wait --no-deps web` | Baut und tauscht nur die Oberfläche aus. Laufende Spiele bleiben bestehen; die Handys verbinden sich von selbst wieder. Weil dabei kurz alle Verbindungen abreißen, hält ein laufender Abend an, und der Raum-Admin setzt ihn fort. |
 | `docker compose up --detach --build --wait --no-deps server` | Baut und startet den Server neu. Räume, Plätze und Punktestände bleiben; ein laufender Abend ist danach angehalten, behält seine Restzeit, und der Raum-Admin setzt ihn fort. |
-| `docker compose down` | Hält beide Container an und entfernt sie. Die Daten bleiben im Volume erhalten. |
+| `docker compose down` | Hält alle Container an und entfernt sie. Die Daten bleiben im Volume erhalten. |
 | `docker compose down --volumes` | Wie oben, löscht aber auch alle Räume unwiderruflich |
 
 Nach einer Änderung an `.env` übernimmt `docker compose up --detach --wait` die neuen Werte.
@@ -60,14 +61,33 @@ Nach einer Änderung an `.env` übernimmt `docker compose up --detach --wait` di
 
 | Umgebungsvariable in `.env` | Standard | Wirkung |
 |---|---|---|
+| `FRIENDSDUEL_DB_PASSWORD` | keiner, muss gesetzt sein | Passwort, mit dem sich `server` bei der Datenbank in `db` anmeldet. Die Datenbank übernimmt es nur, wenn ihr Volume neu angelegt wird; wer es danach in `.env` ändert, muss es auch in der Datenbank ändern, sonst startet der Server nicht. Für Sonderzeichen gilt dasselbe wie beim Geheimnis für den Admin-Bereich. |
 | `FRIENDSDUEL_SITE_ADMIN_SECRET` | leer | Geheimnis für den Admin-Bereich unter `/admin`, siehe [Einstellungen des Betreibers](#einstellungen-des-betreibers). Ohne Geheimnis kann sich niemand anmelden. Umlaute und andere Zeichen außerhalb von ASCII sind erlaubt; `.env` muss dafür als UTF-8 gespeichert sein. Enthält das Geheimnis `$`, `#`, Leerzeichen oder Anführungszeichen, gehört es in einfache Anführungszeichen, etwa `FRIENDSDUEL_SITE_ADMIN_SECRET='Sesam öffne dich'`. |
 | `FRIENDSDUEL_TEST_ROUND_ENABLED` | `false` | `true` bietet die Testrunde in der Auswahl der Rundentypen an. Solange es keinen echten Rundentyp gibt, lässt sich nur damit ein Abend spielen. |
 | `FRIENDSDUEL_PORT` | `8000` | Port des Rechners, unter dem `web` erreichbar ist |
 
-Ablageort der Daten: Der Server speichert Räume und Plätze in der Datenbankdatei `friendsduel.mv.db` im Verzeichnis `/data` seines Containers (`FRIENDSDUEL_DATA_DIRECTORY` ist im Abbild auf `/data` gesetzt und bleibt so). Darauf liegt das Docker-Volume `friendsduel_data`. Es übersteht Neustarts, Neubauten und `docker compose down`. Der Server läuft im Container als Benutzer mit der UID 10001, der `/data` gehört; wer statt des Volumes ein Verzeichnis des Rechners einbindet, muss es dieser UID schreibbar machen, etwa mit `sudo chown 10001 /pfad/zum/verzeichnis`. Eine Sicherung legt, bei angehaltenem Server (`docker compose stop server`), dieser Befehl als `friendsduel-data.tar.gz` im aktuellen Verzeichnis an:
+Ablageort der Daten: Räume und Plätze liegen in der Datenbank `friendsduel` im Container `db`, deren Dateien auf dem Docker-Volume `friendsduel_db`. Es übersteht Neustarts, Neubauten und `docker compose down`. Der Container `server` speichert selbst nichts.
+
+Eine Sicherung legt dieser Befehl im laufenden Betrieb als `friendsduel.sql` im aktuellen Verzeichnis an; der Server und laufende Spiele werden dabei nicht unterbrochen:
 
 ```
-docker run --rm -v friendsduel_data:/data -v "$PWD":/backup alpine:3.24.4 tar czf /backup/friendsduel-data.tar.gz -C /data .
+docker compose exec -T db pg_dump --clean --if-exists -U friendsduel friendsduel > friendsduel.sql
+```
+
+Zum Wiederherstellen den Server anhalten, die Sicherung einspielen und den Server wieder starten:
+
+```
+docker compose stop server
+docker compose exec -T db psql -U friendsduel -d friendsduel < friendsduel.sql
+docker compose start server
+```
+
+Beim Einspielen löscht die Sicherung zuerst die vorhandenen Tabellen. Danach gilt genau der gesicherte Stand; Räume, die erst nach der Sicherung entstanden sind, gibt es nicht mehr. Der Server muss dabei angehalten sein, weil er seine Räume im Speicher hält und beim Herunterfahren noch einmal alle speichert.
+
+Umstieg von einer Version, die die Daten im Volume `friendsduel_data` des Servers gespeichert hat: `FRIENDSDUEL_DB_PASSWORD` in `.env` eintragen und `docker compose up --detach --build --wait` ausführen. Vorhandene Räume und Plätze werden dabei nicht übernommen, das Spiel beginnt ohne Räume. Das alte Volume wird nicht mehr eingebunden, bleibt aber liegen; wer nicht zur alten Version zurückkehren will, entfernt es mit:
+
+```
+docker volume rm friendsduel_data
 ```
 
 Die Sperre nach Fehlanmeldungen im Admin-Bereich trifft im Compose-Betrieb nur das Gerät, das sie ausgelöst hat: `web` hängt die Adresse des Geräts an `X-Forwarded-For` an, und der Server glaubt dieser Angabe nur, wenn sie von `web` kommt (`FRIENDSDUEL_TRUSTED_PROXY=web`, fest in `compose.yaml`). Läuft vor `web` ein weiterer Proxy, etwa für HTTPS, sieht der Server dessen Adresse als die des Geräts, und eine Sperre trifft alle, die über diesen Proxy kommen.

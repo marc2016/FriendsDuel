@@ -9,6 +9,8 @@ import org.testcontainers.postgresql.PostgreSQLContainer;
 
 public record TestDatabase(String url, String username, String password) {
 
+  static final String POSTGRES_IMAGE = "postgres:17.12-bookworm";
+
   private static final PostgreSQLContainer SERVER = startedServer();
 
   public static TestDatabase createFresh() {
@@ -36,7 +38,7 @@ public record TestDatabase(String url, String username, String password) {
     // Every cached Spring context keeps its own pool of ten connections open, more than the default
     // limit of 100 allows for all acceptance tests together.
     var server =
-        new PostgreSQLContainer("postgres:17.12-bookworm")
+        new PostgreSQLContainer(POSTGRES_IMAGE)
             .withCommand("postgres", "-c", "fsync=off", "-c", "max_connections=500");
     server.start();
     return server;

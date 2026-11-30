@@ -668,6 +668,55 @@ describe('App', () => {
     expect(FakeWebSocket.latest.sent).toEqual([{ type: 'returnToSeat', sessionKey: 's3cret' }])
   })
 
+  it('returns to the start page with the reason and keeps its seat when the room is not available after reconnecting', () => {
+    vi.useFakeTimers()
+    try {
+      const firstVisit = render(<App />)
+      const lostConnection = FakeWebSocket.latest
+      act(() => lostConnection.receive({ type: 'seatGranted', sessionKey: 's3cret' }))
+      act(() => lostConnection.receive(ROUND_BREAK_BEFORE_THE_SECOND_ROUND))
+      fireEvent.click(screen.getByRole('button', { name: 'Bereit' }))
+      act(() => lostConnection.receive(ROUND_OF_ANNA_AND_BEN))
+
+      act(() => lostConnection.fail())
+      act(() => vi.advanceTimersByTime(RECONNECT_DELAY_MILLIS))
+      act(() => FakeWebSocket.latest.open())
+      act(() =>
+        FakeWebSocket.latest.receive({
+          type: 'rejected',
+          message: 'Dieser Raum ist gerade nicht verfügbar.',
+        }),
+      )
+
+      expect(screen.getByRole('button', { name: 'Raum eröffnen' })).toBeInTheDocument()
+      expect(screen.getByRole('alert')).toHaveTextContent('Dieser Raum ist gerade nicht verfügbar.')
+      expect(localStorage.getItem(SESSION_KEY_STORAGE_NAME)).toBe('s3cret')
+      firstVisit.unmount()
+      render(<App />)
+      act(() => FakeWebSocket.latest.open())
+      expect(FakeWebSocket.latest.sent).toEqual([{ type: 'returnToSeat', sessionKey: 's3cret' }])
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('judges a later rejection no longer by an action whose answer has already arrived', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    act(() => FakeWebSocket.latest.receive(ROUND_BREAK_BEFORE_THE_SECOND_ROUND))
+    await user.click(screen.getByRole('button', { name: 'Bereit' }))
+    act(() =>
+      FakeWebSocket.latest.receive({ type: 'rejected', message: 'Das Spiel ist angehalten.' }),
+    )
+    act(() => FakeWebSocket.latest.receive(ROUND_OF_ANNA_AND_BEN))
+
+    act(() =>
+      FakeWebSocket.latest.receive({ type: 'rejected', message: 'Das ist gerade nicht erlaubt.' }),
+    )
+
+    expect(screen.getByRole('alert')).toHaveTextContent('Das ist gerade nicht erlaubt.')
+  })
+
   it('asks the server to move or remove a player when the room admin says so', async () => {
     const user = userEvent.setup()
     render(<App />)

@@ -57,6 +57,8 @@ export function useRoomConnection() {
 
     function connect() {
       let previousView: RoomView | undefined
+      // The server answers the return to the seat first, before anything else sent with it.
+      let returnUnanswered = false
       connection = new WebSocket(serverUrl())
       socket.current = connection
       const sendNow = (message: ClientMessageUnion) => connection.send(JSON.stringify(message))
@@ -65,6 +67,7 @@ export function useRoomConnection() {
           return
         }
         setProblem((shown) => (shown === NO_CONNECTION ? undefined : shown))
+        stageOfOwnAction.current = undefined
         const codeToWatch = watchedRoomCode()
         if (codeToWatch) {
           watchUnanswered.current = true
@@ -73,6 +76,7 @@ export function useRoomConnection() {
         }
         const sessionKey = rememberedSessionKey()
         if (sessionKey) {
+          returnUnanswered = true
           sendNow({ type: 'returnToSeat', sessionKey })
         }
         const code = invitedRoomCode()
@@ -93,13 +97,19 @@ export function useRoomConnection() {
         stageOfOwnAction.current !== undefined && stageOfOwnAction.current !== shownStage.current
       connection.addEventListener('message', (event: MessageEvent<string>) => {
         const message = JSON.parse(event.data) as ServerMessageUnion
-        if (message.type === 'rejected' && answersAnEarlierStage()) {
-          setProblem(undefined)
-        } else if (!changesOfTheRoom.has(message.type)) {
-          setProblem(message.type === 'rejected' ? message.message : undefined)
+        // Anything but a change of the room answers the action; later answers belong to no stage.
+        if (!changesOfTheRoom.has(message.type)) {
+          setProblem(
+            message.type === 'rejected' && !answersAnEarlierStage() ? message.message : undefined,
+          )
+          stageOfOwnAction.current = undefined
         }
+        const answersTheReturn = returnUnanswered
+        returnUnanswered = false
         if (message.type === 'rejected' && watchUnanswered.current) {
           stopSpectating()
+          forgetShownRoom()
+        } else if (message.type === 'rejected' && answersTheReturn) {
           forgetShownRoom()
         } else if (message.type === 'roomView') {
           watchUnanswered.current = false

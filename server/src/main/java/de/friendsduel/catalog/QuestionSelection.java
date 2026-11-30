@@ -24,12 +24,13 @@ public final class QuestionSelection {
       int count,
       Set<String> excluded,
       RandomGenerator random) {
-    Map<Boolean, List<Candidate>> byCategory =
+    Map<Boolean, List<Candidate>> isOfCategory =
         selectable.stream()
             .filter(candidate -> !excluded.contains(candidate.question().id()))
             .collect(Collectors.partitioningBy(candidate -> isOf(category, candidate.question())));
-    return Stream.concat(
-            inOrder(byCategory.get(true), random), inOrder(byCategory.get(false), random))
+    List<Candidate> ofCategory = isOfCategory.get(true);
+    List<Candidate> fillingUp = isOfCategory.get(false);
+    return Stream.concat(inOrder(ofCategory, random), inOrder(fillingUp, random))
         .limit(count)
         .toList();
   }

@@ -7,6 +7,7 @@ import de.friendsduel.catalog.QuestionCatalog;
 import de.friendsduel.catalog.QuestionRules;
 import de.friendsduel.catalog.QuestionSelection;
 import de.friendsduel.catalog.QuestionSelection.Candidate;
+import java.sql.SQLException;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.OffsetDateTime;
@@ -32,6 +33,7 @@ import tools.jackson.databind.json.JsonMapper;
 class PostgresQuestionCatalog implements QuestionCatalog {
 
   private static final Logger LOG = LoggerFactory.getLogger(PostgresQuestionCatalog.class);
+  private static final String FOREIGN_KEY_VIOLATION = "23503";
 
   private final JdbcClient jdbc;
   private final JsonMapper json;
@@ -88,9 +90,17 @@ class PostgresQuestionCatalog implements QuestionCatalog {
               """)
           .params(questionId, clock.instant().atOffset(ZoneOffset.UTC))
           .update();
-    } catch (DataIntegrityViolationException unknownQuestion) {
+    } catch (DataIntegrityViolationException violation) {
+      if (!isForeignKeyViolation(violation)) {
+        throw violation;
+      }
       LOG.debug("Question {} is not in the catalog, nothing to mark", questionId);
     }
+  }
+
+  private static boolean isForeignKeyViolation(DataIntegrityViolationException violation) {
+    return violation.getMostSpecificCause() instanceof SQLException cause
+        && FOREIGN_KEY_VIOLATION.equals(cause.getSQLState());
   }
 
   private List<Candidate> selectableCandidates() {

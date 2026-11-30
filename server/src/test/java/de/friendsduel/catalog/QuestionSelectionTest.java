@@ -55,6 +55,44 @@ class QuestionSelectionTest {
         .containsExactly("it-1", "alltag-3", "alltag-2", "alltag-1");
   }
 
+  @Test
+  void anExcludedQuestionIsNeverPicked() {
+    List<Candidate> neverAsked = neverAskedIn("it", 3);
+
+    assertThat(
+            QuestionSelection.pick(
+                neverAsked, Optional.of("it"), 3, Set.of("it-02"), new Random(1)))
+        .extracting(CatalogQuestion::id)
+        .containsExactlyInAnyOrder("it-01", "it-03");
+  }
+
+  @Test
+  void noMoreQuestionsThanRequestedArePicked() {
+    assertThat(
+            QuestionSelection.pick(
+                neverAskedIn("it", 10), Optional.of("it"), 3, Set.of(), new Random(1)))
+        .hasSize(3);
+  }
+
+  @Test
+  void askedForMoreThanThereAreAllArePickedEachOnce() {
+    List<Candidate> selectable =
+        List.of(
+            candidate("it-1", "it", Optional.empty()),
+            candidate("alltag-1", "alltag", Optional.empty()),
+            candidate("alltag-2", "alltag", Optional.of(Instant.parse("2026-11-28T20:00:00Z"))));
+
+    assertThat(QuestionSelection.pick(selectable, Optional.of("it"), 5, Set.of(), new Random(1)))
+        .extracting(CatalogQuestion::id)
+        .containsExactlyInAnyOrder("it-1", "alltag-1", "alltag-2");
+  }
+
+  @Test
+  void withoutSelectableQuestionsNoneIsPicked() {
+    assertThat(QuestionSelection.pick(List.of(), Optional.of("it"), 5, Set.of(), new Random(1)))
+        .isEmpty();
+  }
+
   private static Candidate candidate(String id, String category, Optional<Instant> lastAskedAt) {
     return new Candidate(new CatalogQuestion(id, category, "Nenne etwas.", List.of()), lastAskedAt);
   }

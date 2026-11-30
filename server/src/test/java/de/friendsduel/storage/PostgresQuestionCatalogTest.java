@@ -1,6 +1,7 @@
 package de.friendsduel.storage;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.assertj.core.api.Assertions.entry;
 
 import de.friendsduel.ArtificialTime;
@@ -18,6 +19,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.boot.test.system.CapturedOutput;
 import org.springframework.boot.test.system.OutputCaptureExtension;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import tools.jackson.databind.json.JsonMapper;
 
@@ -319,6 +321,12 @@ class PostgresQuestionCatalogTest {
     assertThat(jdbc.sql("SELECT count(*) FROM question_usage").query(Integer.class).single())
         .isZero();
     assertThat(questionsInTheDatabase()).isEqualTo(400);
+  }
+
+  @Test
+  void markingAnIdTooLongForTheCatalogAsAskedIsAnError() {
+    assertThatThrownBy(() -> catalog.markAsked("q".repeat(17)))
+        .isInstanceOf(DataIntegrityViolationException.class);
   }
 
   private List<CatalogQuestion> pickAllSelectableOf(String category) {

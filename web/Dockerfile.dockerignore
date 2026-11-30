@@ -1,7 +1,6 @@
 .git
 .env
 server/target
-server/data
 web/node_modules
 web/dist
 web/src/generated

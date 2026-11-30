@@ -31,6 +31,7 @@ services:
     healthcheck:
       test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "friendsduel", "-d", "friendsduel"]
       interval: 5s
+      start_period: 30s
     restart: unless-stopped
 
   web:

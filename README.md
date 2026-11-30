@@ -78,7 +78,7 @@ Zum Wiederherstellen den Server anhalten, die Sicherung einspielen und den Serve
 
 ```
 docker compose stop server
-docker compose exec -T db psql -U friendsduel -d friendsduel < friendsduel.sql
+docker compose exec -T db psql -v ON_ERROR_STOP=1 -U friendsduel -d friendsduel < friendsduel.sql
 docker compose start server
 ```
 
@@ -176,6 +176,6 @@ Oberfläche, in `web/`:
 | `npm run typecheck` | Erzeugt die Nachrichtentypen neu und prüft die Typen |
 | `npm run build` | Erzeugt die Nachrichtentypen neu und baut die Oberfläche |
 | `npm run e2e` | Browser-Tests (Playwright); startet Server (mit eingeschalteter Testrunde und dem Geheimnis `sesam-oeffne-dich` für den Admin-Bereich) und Oberfläche selbst, die Ports 8080 und 5173 müssen frei sein; braucht Docker, weil der Server dabei wie unter [Lokal starten](#lokal-starten) seine Datenbank startet |
-| `npm run e2e:compose` | Browser-Tests gegen die beiden Container: Abend über die eine Adresse, Neustart von `server` und von `web`, Sperre nur für das auslösende Gerät. Baut die Abbilder mit `docker compose build`, startet die Container als eigenes Compose-Projekt `friendsduel-e2e` auf Port 8090 und entfernt sie samt Volume danach wieder, auch wenn der Start scheitert. Braucht Docker; als zweites Gerät dient ein Container aus dem Abbild `node:22.23.5-bookworm-slim`. |
+| `npm run e2e:compose` | Browser-Tests gegen die drei Container: Abend über die eine Adresse, Neustart von `server` und von `web`, Sperre nur für das auslösende Gerät. Baut die Abbilder mit `docker compose build`, startet die Container als eigenes Compose-Projekt `friendsduel-e2e` auf Port 8090 und entfernt sie samt Volume danach wieder, auch wenn der Start scheitert. Braucht Docker; als zweites Gerät dient ein Container aus dem Abbild `node:22.23.5-bookworm-slim`. |
 
 Für die Browser-Tests braucht Playwright einmalig einen Chromium: `npx playwright install chromium`.

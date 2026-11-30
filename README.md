@@ -76,6 +76,7 @@ Die Sperre nach Fehlanmeldungen im Admin-Bereich trifft im Compose-Betrieb nur d
 
 - Java 21
 - Node 22 mit npm 10
+- Docker mit dem Compose-Plugin (`docker compose version`), für die Datenbank beim lokalen Start und für die Server-Tests
 - Linux oder macOS (die npm-Skripte rufen `./mvnw` auf)
 
 Maven muss nicht installiert sein, `server/mvnw` lädt es selbst.
@@ -90,6 +91,8 @@ Terminal 1, der Server auf Port 8080:
 cd server
 ./mvnw spring-boot:run
 ```
+
+Der Server startet dabei seine PostgreSQL-Datenbank aus `server/compose.yaml` selbst als Docker-Container `friendsduel-dev-db-1` und verbindet sich mit ihr; einzurichten ist nichts. Die Datenbank ist nur von diesem Rechner aus erreichbar, auf einem zufälligen Port. Beim Beenden des Servers hält er den Container an; Räume und Plätze bleiben darin bis zum nächsten Start erhalten. Wer lokal mit leerer Datenbank beginnen will, entfernt den Container samt Daten bei beendetem Server mit `docker compose down --volumes` in `server/`. Ohne laufendes Docker startet der Server nicht.
 
 Terminal 2, die Oberfläche auf Port 5173:
 
@@ -139,7 +142,7 @@ Server, in `server/`:
 
 | Befehl | Prüft |
 |---|---|
-| `./mvnw test` | Tests |
+| `./mvnw test` | Tests. Braucht Docker: Die Tests starten einmal je Lauf einen eigenen PostgreSQL-Container und geben jedem Test eine frische, leere Datenbank darin; die Datenbank aus `server/compose.yaml` bleibt dabei unberührt. |
 | `./mvnw spotless:check` | Formatierung (`./mvnw spotless:apply` behebt sie) |
 | `./mvnw verify` | Vollständiger Bau; Warnungen des Compilers gelten als Fehler |
 
@@ -152,7 +155,7 @@ Oberfläche, in `web/`:
 | `npm run format:check` | Formatierung (`npm run format` behebt sie) |
 | `npm run typecheck` | Erzeugt die Nachrichtentypen neu und prüft die Typen |
 | `npm run build` | Erzeugt die Nachrichtentypen neu und baut die Oberfläche |
-| `npm run e2e` | Browser-Tests (Playwright); startet Server (mit eingeschalteter Testrunde und dem Geheimnis `sesam-oeffne-dich` für den Admin-Bereich) und Oberfläche selbst, die Ports 8080 und 5173 müssen frei sein |
+| `npm run e2e` | Browser-Tests (Playwright); startet Server (mit eingeschalteter Testrunde und dem Geheimnis `sesam-oeffne-dich` für den Admin-Bereich) und Oberfläche selbst, die Ports 8080 und 5173 müssen frei sein; braucht Docker, weil der Server dabei wie unter [Lokal starten](#lokal-starten) seine Datenbank startet |
 | `npm run e2e:compose` | Browser-Tests gegen die beiden Container: Abend über die eine Adresse, Neustart von `server` und von `web`, Sperre nur für das auslösende Gerät. Baut die Abbilder mit `docker compose build`, startet die Container als eigenes Compose-Projekt `friendsduel-e2e` auf Port 8090 und entfernt sie samt Volume danach wieder, auch wenn der Start scheitert. Braucht Docker; als zweites Gerät dient ein Container aus dem Abbild `node:22.23.5-bookworm-slim`. |
 
 Für die Browser-Tests braucht Playwright einmalig einen Chromium: `npx playwright install chromium`.

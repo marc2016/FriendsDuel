@@ -7,13 +7,14 @@ Der Fragenkatalog ist der Bestand an Fragen mit Antworten, Punkten und Synonymen
 ## ADDED Requirements
 
 ### Requirement: Startbestand
-Das System SHALL beim ersten Start mit leerer Datenbank die 60 Fragen aus „Bis der Sack platzt“ unverändert in den Fragenkatalog übernehmen: 45 Fragen der Kategorie „alltag“ und 15 der Kategorie „it“, jede mit Kennung, Fragetext und Antworten samt Antwortkennung, Punkten und Synonymen in der ursprünglichen Reihenfolge. Alle übernommenen Fragen SHALL eingeschaltet sein.
+Das System SHALL beim ersten Start mit leerer Datenbank den Startbestand übernehmen: 8 Kategorien mit je 50 Fragen, zusammen 400. Jede Frage SHALL mit Kennung, Kategorie, Fragetext und Antworten samt Antwortkennung, Punkten und Synonymen in fester Reihenfolge übernommen werden. Die 60 Fragen aus „Bis der Sack platzt“ SHALL dabei bis auf ihre Kategorie unverändert bleiben. Alle Fragen SHALL eingeschaltet sein.
 
 #### Scenario: Erster Start
 - **GIVEN** die Datenbank ist leer
 - **WHEN** der Server zum ersten Mal startet
-- **THEN** enthält der Fragenkatalog 60 eingeschaltete Fragen, 45 in „alltag“ und 15 in „it“
-- **AND** die Frage „q0001“ („Nenne etwas, das man morgens als Erstes macht.“) hat als erste Antwort „a1“ „Wecker ausmachen“ mit 31 Punkten und unter anderem dem Synonym „Schlummertaste“
+- **THEN** enthält der Fragenkatalog 400 eingeschaltete Fragen, je 50 in jeder der 8 Kategorien
+- **AND** die Frage „q0001“ gehört zur Kategorie „zuhause-familie“
+- **AND** sie („Nenne etwas, das man morgens als Erstes macht.“) hat als erste Antwort „a1“ „Wecker ausmachen“ mit 31 Punkten und unter anderem dem Synonym „Schlummertaste“
 
 ### Requirement: Katalog gehört nach der Übernahme der App
 Das System SHALL den Startbestand nur einmal übernehmen. Spätere Starts SHALL den Katalog weder zurücksetzen noch Änderungen daran überschreiben, und der Katalog SHALL Neustarts überdauern.
@@ -22,16 +23,16 @@ Das System SHALL den Startbestand nur einmal übernehmen. Spätere Starts SHALL 
 - **GIVEN** der Startbestand wurde übernommen
 - **AND** eine Frage wurde danach abgeschaltet
 - **WHEN** der Server neu startet
-- **THEN** enthält der Katalog weiterhin 60 Fragen
+- **THEN** enthält der Katalog weiterhin 400 Fragen
 - **AND** die abgeschaltete Frage ist weiterhin abgeschaltet
 
 ### Requirement: Gültige Frage
-Das System SHALL eine Frage nur dann als gültig ansehen, wenn Kennung, Kategorie und Fragetext nicht leer sind, sie 5 bis 8 Antworten hat und jede Antwort eine nicht leere Antwortkennung, einen nicht leeren Text, eine positive ganze Zahl als Punkte und 2 bis 6 nicht leere Synonyme hat. Zudem SHALL die Punkte nicht steigen, ihre Summe zwischen 70 und 100 einschließlich liegen und keine Antwortkennung in der Frage doppelt vorkommen. Die Kennung einer Frage ist im Katalog eindeutig.
+Das System SHALL eine Frage nur dann als gültig ansehen, wenn Kennung und Fragetext nicht leer sind, sie 5 bis 8 Antworten hat und jede Antwort eine nicht leere Antwortkennung, einen nicht leeren Text, eine positive ganze Zahl als Punkte und 2 bis 6 nicht leere Synonyme hat. Zudem SHALL die Punkte nicht steigen, ihre Summe zwischen 70 und 100 einschließlich liegen und keine Antwortkennung in der Frage doppelt vorkommen.
 
 #### Scenario: Startbestand ist gültig
 - **GIVEN** der Startbestand wurde übernommen
 - **WHEN** alle Fragen des Katalogs gegen die Regeln geprüft werden
-- **THEN** sind alle 60 Fragen gültig
+- **THEN** sind alle 400 Fragen gültig
 
 #### Scenario: Grenzen der Regeln
 - **GIVEN** eine Frage mit genau 5 Antworten, je genau 2 Synonymen, gleichen Punkten bei zwei aufeinanderfolgenden Antworten und einer Punktesumme von genau 70
@@ -63,7 +64,7 @@ Das System SHALL zu jeder Frage festhalten, ob sie eingeschaltet ist. Eine abges
 #### Scenario: Abgeschaltete Frage wird nicht ausgewählt
 - **GIVEN** in der Kategorie „it“ ist eine Frage abgeschaltet
 - **WHEN** alle auswählbaren Fragen der Kategorie „it“ ausgewählt werden
-- **THEN** sind es 14 Fragen
+- **THEN** sind es 49 Fragen
 - **AND** die abgeschaltete ist nicht darunter
 
 #### Scenario: Wieder eingeschaltete Frage
@@ -72,25 +73,27 @@ Das System SHALL zu jeder Frage festhalten, ob sie eingeschaltet ist. Eine abges
 - **THEN** ist sie wieder darunter
 
 ### Requirement: Kategorien
-Das System SHALL die Kategorien des Katalogs mit der Zahl ihrer auswählbaren Fragen nennen. Auswählbar ist eine Frage, die gültig und eingeschaltet ist. Eine Kategorie ohne auswählbare Frage SHALL nicht genannt werden.
+Jede Frage SHALL zu genau einer vorhandenen Kategorie gehören, und ihre Kennung SHALL im Katalog eindeutig sein. Das System SHALL die Kategorien in ihrer festen Reihenfolge nennen, jede mit Kennung, Anzeigenamen und der Zahl ihrer auswählbaren Fragen. Auswählbar ist eine Frage, die gültig und eingeschaltet ist. Eine Kategorie ohne auswählbare Frage SHALL nicht genannt werden.
 
 #### Scenario: Kategorien des Startbestands
 - **GIVEN** der Startbestand wurde übernommen und nichts daran geändert
 - **WHEN** die Kategorien abgefragt werden
-- **THEN** werden „alltag“ mit 45 und „it“ mit 15 Fragen genannt
+- **THEN** werden in dieser Reihenfolge „Essen & Trinken“, „Feste & Feiern“, „Unterwegs & Urlaub“, „Zuhause & Familie“, „Freizeit & Sport“, „Arbeit & Schule“, „Alltag & Leute“ und „IT & Nerdkram“ genannt
+- **AND** jede mit 50 auswählbaren Fragen
 
 #### Scenario: Kategorie ohne auswählbare Frage
 - **GIVEN** alle Fragen der Kategorie „it“ sind abgeschaltet
 - **WHEN** die Kategorien abgefragt werden
-- **THEN** wird nur „alltag“ genannt
+- **THEN** werden die übrigen 7 Kategorien genannt
+- **BUT** „IT & Nerdkram“ nicht
 
 ### Requirement: Fragen auswählen
 Das System SHALL auf Anfrage eine gewünschte Anzahl auswählbarer Fragen liefern, aus einer Kategorie oder dem ganzen Katalog und ohne ausdrücklich ausgeschlossene Fragen. Jede Frage SHALL mit Kennung, Kategorie, Fragetext und Antworten samt Punkten und Synonymen geliefert werden. Reichen die Fragen der gewünschten Kategorie nicht aus, SHALL es aus den übrigen Kategorien auffüllen. Gibt es insgesamt weniger auswählbare Fragen als gewünscht, SHALL es alle auswählbaren liefern, keine doppelt.
 
 #### Scenario: Auffüllen aus anderen Kategorien
-- **GIVEN** die Kategorie „it“ hat 15 auswählbare Fragen
-- **WHEN** 20 Fragen der Kategorie „it“ angefordert werden
-- **THEN** werden 20 Fragen geliefert, darunter alle 15 aus „it“ und 5 aus „alltag“
+- **GIVEN** die Kategorie „it“ hat 50 auswählbare Fragen
+- **WHEN** 55 Fragen der Kategorie „it“ angefordert werden
+- **THEN** werden 55 Fragen geliefert, darunter alle 50 aus „it“ und 5 aus anderen Kategorien
 
 #### Scenario: Ausgeschlossene Fragen
 - **GIVEN** eine Frage der Kategorie „it“ wird ausdrücklich ausgeschlossen
@@ -98,9 +101,9 @@ Das System SHALL auf Anfrage eine gewünschte Anzahl auswählbarer Fragen liefer
 - **THEN** ist die ausgeschlossene nicht darunter
 
 #### Scenario: Mehr gewünscht als vorhanden
-- **GIVEN** der Katalog hat 60 auswählbare Fragen
-- **WHEN** 70 Fragen aus dem ganzen Katalog angefordert werden
-- **THEN** werden genau die 60 Fragen geliefert, jede einmal
+- **GIVEN** der Katalog hat 400 auswählbare Fragen
+- **WHEN** 410 Fragen aus dem ganzen Katalog angefordert werden
+- **THEN** werden genau die 400 Fragen geliefert, jede einmal
 
 #### Scenario: Leerer Katalog
 - **GIVEN** keine Frage des Katalogs ist auswählbar
@@ -111,7 +114,7 @@ Das System SHALL auf Anfrage eine gewünschte Anzahl auswählbarer Fragen liefer
 Das System SHALL zuerst Fragen liefern, die noch nie gestellt wurden, in zufälliger Reihenfolge, und danach die am längsten nicht mehr gestellten. Beim Auffüllen aus anderen Kategorien SHALL dieselbe Reihenfolge gelten.
 
 #### Scenario: Nie gestellte Fragen zuerst
-- **GIVEN** in der Kategorie „it“ wurden 13 Fragen schon einmal gestellt und 2 noch nie
+- **GIVEN** in der Kategorie „it“ wurden 48 Fragen schon einmal gestellt und 2 noch nie
 - **WHEN** 2 Fragen der Kategorie „it“ angefordert werden
 - **THEN** sind es genau die 2 noch nie gestellten
 
@@ -126,7 +129,7 @@ Das System SHALL auf Meldung eines Rundentyps vermerken, dass eine Frage gestell
 #### Scenario: Gestellte Frage rückt nach hinten
 - **GIVEN** in der Kategorie „it“ wurde noch keine Frage gestellt
 - **WHEN** Frage B als gestellt gemeldet wird
-- **AND** danach alle 15 Fragen der Kategorie „it“ angefordert werden
+- **AND** danach alle 50 Fragen der Kategorie „it“ angefordert werden
 - **THEN** steht Frage B an letzter Stelle
 
 #### Scenario: Vermerk übersteht Neustart

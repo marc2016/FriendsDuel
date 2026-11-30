@@ -8,7 +8,7 @@ Siehe proposal.md – Why und specs/question-catalog/spec.md für das verlangte 
 - Pakete sind nach Fachgebiet geschnitten: `room`, `round`, `connection`, `siteadmin`, `storage`, `protocol`. Postgres-Umsetzungen liegen in `storage`, die Schnittstellen im Fachpaket.
 - Die Zeit kommt überall aus der Spring-Bean `java.time.Clock` (`RoomRegistry`, `Participants`, `SiteAdminSignIn`). Tests ersetzen sie durch `ArtificialTime`.
 - Tests: `TestDatabase` startet einen gemeinsamen PostgreSQL-Container je Testlauf und liefert frische, per Flyway migrierte Datenbanken (`migratedDataSource()`). `FreshDatabaseInitializer` gibt jedem Spring-Kontext eine eigene.
-- Die 60 Startfragen liegen als vier JSON-Dateien im Quellarchiv von „Bis der Sack platzt“: je Frage `id`, `category`, `question` und `answers[]` mit `id`, `text`, `points` und `synonyms[]`. Das Archiv liegt nicht im Repository.
+- Der Startbestand liegt als Entwurf in `openspec/changes/add-question-catalog/startbestand.json` (nach dem Archivieren im Archiv der Änderung). Er enthält `categories[]` mit `id`, `name` und `position` sowie `questions[]` mit `id`, `category`, `question`, `answers[]` (`id`, `text`, `points`, `synonyms[]`) und `source`. Die 60 Fragen aus „Bis der Sack platzt“ haben ihre alten Kennungen (bis `q0115`), die 340 neuen die Kennungen `q0116` bis `q0455`. `source` dient nur der Durchsicht und kommt nicht in die Datenbank.
 
 ## Goals / Non-Goals
 
@@ -30,10 +30,11 @@ Siehe proposal.md – Why und specs/question-catalog/spec.md für das verlangte 
 
 | Baustein | Art | Aufgabe |
 |---|---|---|
+| `CatalogCategory` | Record | Kennung, Anzeigename und Zahl der auswählbaren Fragen einer Kategorie. |
 | `CatalogQuestion`, `CatalogAnswer` | Records | Eine Frage mit Kennung, Kategorie, Fragetext und Antworten, jede Antwort mit Kennung, Text, Punkten und Synonymen. Unveränderlich, Listen als Kopien. |
 | `QuestionRules` | reine Logik | Prüft eine `CatalogQuestion` gegen die Regeln der Spec „Gültige Frage“ und liefert die Liste der Verstöße. Leer heißt gültig. Die Texte sind deutsch wie im Vorgängerspiel, damit sie in Warnungen und später auf der Pflege-Seite lesbar sind. |
 | `QuestionSelection` | reine Logik | Ordnet auswählbare Fragen nach der Spec „Reihenfolge der Auswahl“ und „Fragen auswählen“: Kategorie zuerst, danach Auffüllen aus den übrigen Kategorien. Innerhalb jeder Gruppe kommen nie gestellte Fragen in zufälliger Reihenfolge, dann gestellte nach ältestem `lastAskedAt`. Ausgeschlossene Kennungen fallen weg, die Anzahl wird begrenzt. Den Zufall bekommt sie als `java.util.random.RandomGenerator` übergeben. |
-| `QuestionCatalog` | Schnittstelle | `categories()` liefert Kategorie und Zahl der auswählbaren Fragen. `pick(Optional<String> category, int count, Set<String> excluded)` liefert `List<CatalogQuestion>`. `markAsked(String questionId)` vermerkt, dass die Frage gestellt wurde. |
+| `QuestionCatalog` | Schnittstelle | `categories()` liefert `List<CatalogCategory>` in der Reihenfolge `position`, nur Kategorien mit mindestens einer auswählbaren Frage. `pick(Optional<String> category, int count, Set<String> excluded)` liefert `List<CatalogQuestion>`. `markAsked(String questionId)` vermerkt, dass die Frage gestellt wurde. |
 | `PostgresQuestionCatalog` | Umsetzung in `de.friendsduel.storage` | Liest Fragen und Nutzung mit `JdbcClient`, wendet `QuestionRules` und `QuestionSelection` an und schreibt die Nutzung. Die Zeit kommt aus der `Clock`-Bean. Den Zufall erzeugt die Klasse selbst (`RandomGenerator.getDefault()`). Ein zweiter, paketinterner Konstruktor nimmt einen festen `RandomGenerator` für Tests an, nach dem Muster von `RoomRegistry`. Eine neue Bean ist dafür nicht nötig. |
 
 Die Fachlogik liegt nicht in SQL. So lässt sich die Reihenfolge ohne Datenbank und mit festem Zufall prüfen, und die Datenbankschicht bleibt so dünn wie bei den Räumen.
@@ -42,7 +43,8 @@ Die Fachlogik liegt nicht in SQL. So lässt sich die Reihenfolge ohne Datenbank 
 
 | Tabelle | Spalten | Schlüssel und Bedingungen |
 |---|---|---|
-| `questions` | `id varchar(16)`, `category varchar(32) not null`, `enabled boolean not null default true`, `content jsonb not null` | Primärschlüssel `id`, also eindeutige Kennung. Kein weiterer Index, denn gefiltert wird in Java (Entscheidung 4). |
+| `categories` | `id varchar(32)`, `name varchar(64) not null`, `position integer not null` | Primärschlüssel `id`, `position` eindeutig. |
+| `questions` | `id varchar(16)`, `category varchar(32) not null` (Fremdschlüssel auf `categories(id)`), `enabled boolean not null default true`, `content jsonb not null` | Primärschlüssel `id`, also eindeutige Kennung. Kein weiterer Index, denn gefiltert wird in Java (Entscheidung 4). |
 | `question_usage` | `question_id varchar(16)`, `last_asked_at timestamptz not null`, `times_asked integer not null` | Primärschlüssel `question_id`, Fremdschlüssel auf `questions(id)` mit `on delete cascade`. |
 
 - `content` hält das Dokument einer Frage in der Form der Vorlage: `{"question": "...", "answers": [{"id", "text", "points", "synonyms": [...]}]}`. Kennung und Kategorie stehen nur in den Spalten, nicht doppelt im Dokument.
@@ -51,8 +53,8 @@ Die Fachlogik liegt nicht in SQL. So lässt sich die Reihenfolge ohne Datenbank 
 
 ### 3. Startbestand per Flyway `V3__question_catalog_seed.sql`
 
-- Die Migration enthält die 60 Fragen als `INSERT`-Zeilen. Das Dokument steht als `jsonb`-Literal in Dollar-Quoting (`$q$…$q$`), damit Anführungszeichen und Apostrophe im Text nichts brechen.
-- Sie wird einmalig aus den vier JSON-Dateien erzeugt. Das Erzeugerskript liegt nicht im Repository, maßgeblich ist danach die SQL-Datei. Kennungen, Reihenfolge, Texte, Punkte und Synonyme bleiben unverändert.
+- Die Migration enthält die 8 Kategorien und die 400 Fragen als `INSERT`-Zeilen. Das Dokument steht als `jsonb`-Literal in Dollar-Quoting (`$q$…$q$`), damit Anführungszeichen und Apostrophe im Text nichts brechen.
+- Sie wird einmalig aus `startbestand.json` erzeugt. Das Erzeugerskript liegt nicht im Repository, maßgeblich ist danach die SQL-Datei. Kennungen, Kategorien, Reihenfolge, Texte, Punkte und Synonyme werden unverändert übernommen.
 - „Nur einmal“ ergibt sich aus Flyway: Jede Version läuft genau einmal, ihr Verlauf liegt in `flyway_schema_history`. Ein späterer Start setzt nichts zurück. Eine per `pg_dump` wiederhergestellte Datenbank enthält den Verlauf und wird ebenfalls nicht neu befüllt.
 - Schema und Daten stehen in getrennten Versionen, damit das Schema lesbar bleibt.
 
@@ -74,8 +76,8 @@ Die Fachlogik liegt nicht in SQL. So lässt sich die Reihenfolge ohne Datenbank 
  List<CatalogQuestion>
 ```
 
-- `pick` liest bei jeder Anfrage alle eingeschalteten Fragen mit ihrer Nutzung in einer Abfrage. Bei 60 bis wenigen tausend Fragen ist das billig, und es gibt keinen Zwischenspeicher, der veralten könnte.
-- `categories()` nutzt dieselbe Lese- und Prüfstrecke und zählt nur auswählbare Fragen, also gültige und eingeschaltete.
+- `pick` liest bei jeder Anfrage alle eingeschalteten Fragen mit ihrer Nutzung in einer Abfrage. Bei 400 bis wenigen tausend Fragen ist das billig, und es gibt keinen Zwischenspeicher, der veralten könnte.
+- `categories()` nutzt dieselbe Lese- und Prüfstrecke, liest dazu Namen und Reihenfolge aus `categories` und zählt nur auswählbare Fragen, also gültige und eingeschaltete.
 - Schreibend greift nur `markAsked` zu, und nur auf `question_usage`. Gegen gleichzeitige Meldungen aus mehreren Räumen hilft das atomare Upsert.
 
 ### 5. Fehlerverhalten
@@ -91,8 +93,8 @@ Die Fachlogik liegt nicht in SQL. So lässt sich die Reihenfolge ohne Datenbank 
 |---|---|---|
 | Unit | `QuestionRules`: alle Regeln einschließlich der Grenzen | keine |
 | Unit | `QuestionSelection`: Reihenfolge, Auffüllen, Ausschluss, Begrenzung, leerer Bestand | fester `RandomGenerator` |
-| Datenbank | `PostgresQuestionCatalog`: Startbestand (Anzahl, Kategorien, Beispielfrage `q0001`, alle gültig), Schalten, ungültige und unlesbare Zeilen, `markAsked` mit Neustart-Simulation (neue Instanz auf derselben Datenbank), unbekannte Kennung | `TestDatabase.migratedDataSource()` mit V1 bis V3, `ArtificialTime` |
-| Spring-Kontext | Der Katalog ist als Bean verfügbar und liefert nach dem Start 60 Fragen | `FreshDatabaseInitializer` |
+| Datenbank | `PostgresQuestionCatalog`: Startbestand (400 Fragen, 8 Kategorien mit Namen und Reihenfolge, je 50, Beispielfrage `q0001`, alle gültig), Schalten, ungültige und unlesbare Zeilen, `markAsked` mit Neustart-Simulation (neue Instanz auf derselben Datenbank), unbekannte Kennung | `TestDatabase.migratedDataSource()` mit V1 bis V3, `ArtificialTime` |
+| Spring-Kontext | Der Katalog ist als Bean verfügbar und liefert nach dem Start 8 Kategorien mit je 50 Fragen | `FreshDatabaseInitializer` |
 
 Fragen werden in Datenbanktests per SQL abgeschaltet oder kaputt gemacht. Dafür braucht es keinen Schreibweg in der App.
 
@@ -105,6 +107,6 @@ Fragen werden in Datenbanktests per SQL abgeschaltet oder kaputt gemacht. Dafür
 
 ## Migration Plan
 
-1. Mit der neuen Version legt Flyway beim nächsten Start `questions` und `question_usage` an und spielt die 60 Fragen ein. Das läuft ohne Zutun des Gastgebers und ohne neue Einstellung.
+1. Mit der neuen Version legt Flyway beim nächsten Start `categories`, `questions` und `question_usage` an und spielt die 8 Kategorien und 400 Fragen ein. Das läuft ohne Zutun des Gastgebers und ohne neue Einstellung.
 2. Die bestehende Sicherung per `pg_dump` umfasst den Katalog und seine Nutzung. Das README ergänzt dort einen Satz.
 3. **Rückweg:** Die Vorversion auschecken und neu starten. Flyway (ab Version 9, hier 12.x) ignoriert beim Prüfen angewandte Migrationen, die es nicht kennt (`ignoreMigrationPatterns` ist standardmäßig `*:future`). Die Vorversion startet also normal und beachtet die Tabellen `questions` und `question_usage` nicht. Katalog und Nutzung bleiben dabei erhalten, und ein erneutes Update findet V2 und V3 bereits angewandt vor. Eine Sicherung muss dafür nicht eingespielt werden. Wird trotzdem eine Sicherung von vor dem Update eingespielt, löscht `pg_dump --clean` nur Objekte, die in der Sicherung stehen. Die beiden Tabellen bleiben dann zurück, während der Flyway-Verlauf auf V1 zurückfällt, und das nächste Update scheitert an `V2`. In diesem Fall müssen `question_usage` und `questions` nach dem Einspielen von Hand gelöscht werden.

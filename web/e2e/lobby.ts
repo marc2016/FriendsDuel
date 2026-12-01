@@ -42,6 +42,17 @@ export async function joinRoom(page: Page, nickname: string, team: 'Rot' | 'Blau
   await page.getByRole('button', { name: 'Beitreten' }).click()
 }
 
+export async function rememberedSeat(page: Page) {
+  let sessionKey: string | null = null
+  await expect
+    .poll(async () => {
+      sessionKey = await page.evaluate(() => window.localStorage.getItem('friendsduel.sessionKey'))
+      return sessionKey
+    })
+    .toBeTruthy()
+  return sessionKey!
+}
+
 export function playersIn(page: Page, team: 'Rot' | 'Blau') {
   return page.getByRole('region', { name: `Team ${team}` }).getByTestId('nickname')
 }

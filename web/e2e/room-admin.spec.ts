@@ -7,6 +7,7 @@ import {
   openRoom,
   phone,
   playersIn,
+  rememberedSeat,
 } from './lobby'
 
 test.afterEach(closeOpenDevices)
@@ -76,6 +77,7 @@ test('a player removed while away lands on the start page with the message once 
   await followInvitation(ben, anna)
   await joinRoom(ben, 'Ben', 'Blau')
   await expect(playersIn(anna, 'Blau')).toHaveText(['Ben'])
+  await rememberedSeat(ben)
   await ben.close()
   await expect(anna.getByRole('listitem').filter({ hasText: 'Ben' })).toContainText('Abwesend')
 

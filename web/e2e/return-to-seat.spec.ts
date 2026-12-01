@@ -6,6 +6,7 @@ import {
   joinRoom,
   openRoom,
   playersIn,
+  rememberedSeat,
   roomCode,
 } from './lobby'
 import { connectionSwitchOf } from './helpers'
@@ -62,10 +63,7 @@ test('the secret of a browser reaches no other device, and another browser canno
   await followInvitation(ben, anna)
   await joinRoom(ben, 'Ben', 'Blau')
   await expect(playersIn(anna, 'Blau')).toHaveText(['Ben'])
-  const secretOfBen = await ben.evaluate(() =>
-    window.localStorage.getItem('friendsduel.sessionKey'),
-  )
-  expect(secretOfBen).toBeTruthy()
+  const secretOfBen = await rememberedSeat(ben)
 
   await ben.close()
   await expect(seatOf(anna, 'Ben')).toContainText('Abwesend')
@@ -78,5 +76,5 @@ test('the secret of a browser reaches no other device, and another browser canno
   await expect(playersIn(anna, 'Blau')).toHaveText(['Ben'])
   await expect(playersIn(anna, 'Rot')).toHaveText(['Anna'])
   expect(receivedByAnna.join('\n')).toContain('"nickname":"Ben"')
-  expect(receivedByAnna.join('\n')).not.toContain(secretOfBen!)
+  expect(receivedByAnna.join('\n')).not.toContain(secretOfBen)
 })

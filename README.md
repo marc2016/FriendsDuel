@@ -23,7 +23,7 @@ FriendsDuel läuft in drei Containern: `web` liefert die Oberfläche aus und rei
 
 Voraussetzung ist Docker mit dem Compose-Plugin (`docker compose version`). Java und Node braucht es dafür nicht: Die Abbilder von `server` und `web` baut GitHub und legt sie in der GitHub-Registry ab (siehe [Abbilder aus GitHub](#abbilder-aus-github)); Compose lädt sie von dort, für `amd64` und `arm64`, also auch für einen Raspberry Pi. Wer stattdessen selbst bauen will, siehe [Abbilder selbst bauen](#abbilder-selbst-bauen).
 
-1. Im Wurzelverzeichnis des Repositories eine Datei `.env` mit den Einstellungen anlegen (siehe [Einstellungen im Compose-Betrieb](#einstellungen-im-compose-betrieb)), zum Beispiel:
+1. Im Wurzelverzeichnis des Repositories eine Datei `.env` mit den Einstellungen anlegen (siehe [Einstellungen im Compose-Betrieb](#einstellungen-im-compose-betrieb)). Am einfachsten aus der Vorlage `cp .env.example .env` und dann die Geheimnisse ersetzen. Das Wichtigste sieht so aus:
 
    ```
    FRIENDSDUEL_DB_PASSWORD=ein-anderes-langes-geheimnis

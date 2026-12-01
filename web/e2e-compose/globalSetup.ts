@@ -5,6 +5,7 @@ export default function startStack() {
   try {
     compose('up', '--detach', '--wait')
   } catch (failure) {
+    console.error(compose('logs', '--no-color'))
     compose('down', '--volumes')
     throw failure
   }

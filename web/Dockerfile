@@ -21,4 +21,4 @@ RUN npm run build --ignore-scripts
 FROM nginxinc/nginx-unprivileged:1.29.8-alpine3.23
 COPY web/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /src/web/dist /usr/share/nginx/html
-HEALTHCHECK --interval=5s CMD wget -q --spider http://localhost:8080/
+HEALTHCHECK --interval=5s CMD wget -q --spider http://127.0.0.1:8080/

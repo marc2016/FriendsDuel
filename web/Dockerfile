@@ -1,6 +1,6 @@
 # Built from the root of the repository: the message types of the web come from the Java records
 # of the server.
-FROM eclipse-temurin:21.0.13.1_2-jdk-noble AS messages
+FROM --platform=$BUILDPLATFORM eclipse-temurin:21.0.13.1_2-jdk-noble AS messages
 WORKDIR /src/server
 COPY server/.mvn .mvn
 COPY server/mvnw server/pom.xml ./
@@ -8,7 +8,7 @@ COPY server/src src
 RUN --mount=type=cache,target=/root/.m2/repository \
     ./mvnw -q compile typescript-generator:generate
 
-FROM node:22.23.5-bookworm-slim AS build
+FROM --platform=$BUILDPLATFORM node:22.23.5-bookworm-slim AS build
 WORKDIR /src/web
 COPY web/package.json web/package-lock.json ./
 RUN npm ci

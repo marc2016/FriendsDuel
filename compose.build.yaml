@@ -1,0 +1,11 @@
+# Builds the images from this checkout instead of pulling them from the GitHub registry:
+#   docker compose -f compose.yaml -f compose.build.yaml up --detach --build --wait
+services:
+  server:
+    build: ./server
+    image: friendsduel-server:local
+  web:
+    build:
+      context: .
+      dockerfile: web/Dockerfile
+    image: friendsduel-web:local

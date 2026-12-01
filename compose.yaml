@@ -2,8 +2,7 @@ name: friendsduel
 
 services:
   server:
-    build: ./server
-    image: friendsduel-server
+    image: ghcr.io/marc2016/friendsduel-server:${FRIENDSDUEL_VERSION:-latest}
     environment:
       FRIENDSDUEL_SITE_ADMIN_SECRET: ${FRIENDSDUEL_SITE_ADMIN_SECRET:-}
       FRIENDSDUEL_TEST_ROUND_ENABLED: ${FRIENDSDUEL_TEST_ROUND_ENABLED:-false}
@@ -35,10 +34,7 @@ services:
     restart: unless-stopped
 
   web:
-    build:
-      context: .
-      dockerfile: web/Dockerfile
-    image: friendsduel-web
+    image: ghcr.io/marc2016/friendsduel-web:${FRIENDSDUEL_VERSION:-latest}
     ports:
       - ${FRIENDSDUEL_PORT:-8000}:8080
     networks:

@@ -21,7 +21,7 @@ Die Nachrichten zwischen Server und Oberfläche sind genau einmal beschrieben: a
 
 FriendsDuel läuft in drei Containern: `web` liefert die Oberfläche aus und reicht die Spielverbindungen unter `/ws` an `server` weiter, und `server` speichert Räume und Plätze in der PostgreSQL-Datenbank im Container `db`. Nur `web` ist von außen erreichbar; `server` und `db` hängen allein in einem internen Netz, und die Daten der Datenbank liegen auf einem Volume.
 
-Voraussetzung ist Docker mit dem Compose-Plugin (`docker compose version`). Java und Node braucht es dafür nicht, beide Abbilder werden in Docker gebaut.
+Voraussetzung ist Docker mit dem Compose-Plugin (`docker compose version`). Java und Node braucht es dafür nicht: Die Abbilder von `server` und `web` baut GitHub und legt sie in der GitHub-Registry ab (siehe [Abbilder aus GitHub](#abbilder-aus-github)); Compose lädt sie von dort, für `amd64` und `arm64`, also auch für einen Raspberry Pi. Wer stattdessen selbst bauen will, siehe [Abbilder selbst bauen](#abbilder-selbst-bauen).
 
 1. Im Wurzelverzeichnis des Repositories eine Datei `.env` mit den Einstellungen anlegen (siehe [Einstellungen im Compose-Betrieb](#einstellungen-im-compose-betrieb)), zum Beispiel:
 
@@ -34,13 +34,14 @@ Voraussetzung ist Docker mit dem Compose-Plugin (`docker compose version`). Java
 
    Compose liest `.env` von selbst. Die Datei enthält Geheimnisse und gehört nicht ins Repository. Ohne `FRIENDSDUEL_DB_PASSWORD` bricht `docker compose up` mit einer Meldung ab, die die Variable nennt.
 
-2. Bauen und starten:
+2. Abbilder laden und starten:
 
    ```
-   docker compose up --detach --build --wait
+   docker compose pull
+   docker compose up --detach --wait
    ```
 
-   Der erste Bau lädt Maven- und npm-Pakete und dauert einige Minuten. `--wait` kehrt zurück, sobald alle drei Container bereit sind. Der Server startet erst, wenn die Datenbank bereit ist, und legt beim ersten Start ihre Tabellen an.
+   `--wait` kehrt zurück, sobald alle drei Container bereit sind. Der Server startet erst, wenn die Datenbank bereit ist, und legt beim ersten Start ihre Tabellen an.
 
 3. <http://localhost:8000> öffnen (bzw. die Adresse des Rechners mit dem gewählten Port). Alle Handys und Bildschirme nutzen diese eine Adresse. Den Abend spielt man wie unter [Lokal starten](#lokal-starten) beschrieben; ohne eingeschaltete Testrunde ist die Auswahl der Rundentypen noch leer, und es lässt sich kein Abend starten.
 
@@ -50,12 +51,36 @@ Weitere Befehle, ebenfalls im Wurzelverzeichnis:
 |---|---|
 | `docker compose ps` | Zeigt, ob alle drei Container laufen und bereit sind |
 | `docker compose logs -f server` | Zeigt die Ausgaben des Servers (`web` für die Oberfläche) |
-| `docker compose up --detach --build --wait --no-deps web` | Baut und tauscht nur die Oberfläche aus. Laufende Spiele bleiben bestehen; die Handys verbinden sich von selbst wieder. Weil dabei kurz alle Verbindungen abreißen, hält ein laufender Abend an, und der Raum-Admin setzt ihn fort. |
-| `docker compose up --detach --build --wait --no-deps server` | Baut und startet den Server neu. Räume, Plätze und Punktestände bleiben; ein laufender Abend ist danach angehalten, behält seine Restzeit, und der Raum-Admin setzt ihn fort. |
+| `docker compose pull` und danach `docker compose up --detach --wait` | Holt die neuesten Abbilder der eingestellten Version und tauscht die Container aus, deren Abbild sich geändert hat. Räume, Plätze und Punktestände bleiben; ein laufender Abend ist danach angehalten, behält seine Restzeit, und der Raum-Admin setzt ihn fort. |
+| `docker compose up --detach --wait --no-deps web` | Startet nur die Oberfläche neu. Laufende Spiele bleiben bestehen; die Handys verbinden sich von selbst wieder. Weil dabei kurz alle Verbindungen abreißen, hält ein laufender Abend an, und der Raum-Admin setzt ihn fort. |
+| `docker compose up --detach --wait --no-deps server` | Startet nur den Server neu. Räume, Plätze und Punktestände bleiben; ein laufender Abend ist danach angehalten, behält seine Restzeit, und der Raum-Admin setzt ihn fort. |
 | `docker compose down` | Hält alle Container an und entfernt sie. Die Daten bleiben im Volume erhalten. |
 | `docker compose down --volumes` | Wie oben, löscht aber auch alle Räume unwiderruflich |
 
 Nach einer Änderung an `.env` übernimmt `docker compose up --detach --wait` die neuen Werte.
+
+### Abbilder aus GitHub
+
+Der Workflow `.github/workflows/build.yml` prüft jeden Pull Request und jeden Push auf `main` mit allen Tests: Server-Tests, Prüfungen und Browser-Tests der Oberfläche und die Compose-Tests gegen die drei Container. Danach baut er die Abbilder für `linux/amd64` und `linux/arm64` und legt sie in der GitHub-Registry ab:
+
+| Abbild | Tags |
+|---|---|
+| `ghcr.io/marc2016/friendsduel-server` | `latest` und `sha-<commit>` bei jedem Push auf `main`; `1.2.0` und `1.2` bei einem Git-Tag `v1.2.0` |
+| `ghcr.io/marc2016/friendsduel-web` | ebenso |
+
+Bei Pull Requests werden die Abbilder nur zur Probe gebaut (für `amd64`) und nicht abgelegt. Eine neue Version entsteht mit einem Git-Tag, etwa `git tag v1.2.0 && git push origin v1.2.0`.
+
+Lädt `docker compose pull` die Abbilder nicht (`denied` oder `unauthorized`), sind die Pakete in der Registry noch privat. Entweder in den Paket-Einstellungen auf GitHub die Sichtbarkeit auf „Public“ stellen oder sich vorher mit einem Token mit dem Recht `read:packages` anmelden: `docker login ghcr.io -u <github-name>`.
+
+### Abbilder selbst bauen
+
+Wer aus dem eigenen Arbeitsstand bauen will, nimmt `compose.build.yaml` dazu. Sie baut beide Abbilder aus diesem Repository und nennt sie `friendsduel-server:local` und `friendsduel-web:local`:
+
+```
+docker compose -f compose.yaml -f compose.build.yaml up --detach --build --wait
+```
+
+Der erste Bau lädt Maven- und npm-Pakete und dauert einige Minuten. Alle übrigen Befehle dieses Abschnitts gelten dann ebenso, jeweils mit `-f compose.yaml -f compose.build.yaml`; bequemer ist `COMPOSE_FILE=compose.yaml:compose.build.yaml` in `.env`.
 
 ### Einstellungen im Compose-Betrieb
 
@@ -65,6 +90,7 @@ Nach einer Änderung an `.env` übernimmt `docker compose up --detach --wait` di
 | `FRIENDSDUEL_SITE_ADMIN_SECRET` | leer | Geheimnis für den Admin-Bereich unter `/admin`, siehe [Einstellungen des Betreibers](#einstellungen-des-betreibers). Ohne Geheimnis kann sich niemand anmelden. Umlaute und andere Zeichen außerhalb von ASCII sind erlaubt; `.env` muss dafür als UTF-8 gespeichert sein. Enthält das Geheimnis `$`, `#`, Leerzeichen oder Anführungszeichen, gehört es in einfache Anführungszeichen, etwa `FRIENDSDUEL_SITE_ADMIN_SECRET='Sesam öffne dich'`. |
 | `FRIENDSDUEL_TEST_ROUND_ENABLED` | `false` | `true` bietet die Testrunde in der Auswahl der Rundentypen an. Solange es keinen echten Rundentyp gibt, lässt sich nur damit ein Abend spielen. |
 | `FRIENDSDUEL_PORT` | `8000` | Port des Rechners, unter dem `web` erreichbar ist |
+| `FRIENDSDUEL_VERSION` | `latest` | Welche Abbilder Compose aus der GitHub-Registry lädt: `latest` ist der neueste Stand von `main`, eine Versionsnummer wie `1.2.0` oder `1.2` hält den Betrieb auf einer Version fest. |
 
 Ablageort der Daten: Räume, Plätze und der Fragenkatalog liegen in der Datenbank `friendsduel` im Container `db`, deren Dateien auf dem Docker-Volume `friendsduel_db`. Es übersteht Neustarts, Neubauten und `docker compose down`. Der Container `server` speichert selbst nichts.
 
@@ -98,7 +124,7 @@ Eine Sicherung von vor dem Update auf die Version mit Fragenkatalog löscht beim
 docker compose exec -T db psql -v ON_ERROR_STOP=1 -U friendsduel -d friendsduel -c "DROP TABLE question_usage, questions, categories"
 ```
 
-Umstieg von einer Version, die die Daten im Volume `friendsduel_data` des Servers gespeichert hat: `FRIENDSDUEL_DB_PASSWORD` in `.env` eintragen und `docker compose up --detach --build --wait` ausführen. Vorhandene Räume und Plätze werden dabei nicht übernommen, das Spiel beginnt ohne Räume. Das alte Volume wird nicht mehr eingebunden, bleibt aber liegen; wer nicht zur alten Version zurückkehren will, entfernt es mit:
+Umstieg von einer Version, die die Daten im Volume `friendsduel_data` des Servers gespeichert hat: `FRIENDSDUEL_DB_PASSWORD` in `.env` eintragen und `docker compose pull` sowie `docker compose up --detach --wait` ausführen. Vorhandene Räume und Plätze werden dabei nicht übernommen, das Spiel beginnt ohne Räume. Das alte Volume wird nicht mehr eingebunden, bleibt aber liegen; wer nicht zur alten Version zurückkehren will, entfernt es mit:
 
 ```
 docker volume rm friendsduel_data
@@ -190,6 +216,6 @@ Oberfläche, in `web/`:
 | `npm run typecheck` | Erzeugt die Nachrichtentypen neu und prüft die Typen |
 | `npm run build` | Erzeugt die Nachrichtentypen neu und baut die Oberfläche |
 | `npm run e2e` | Browser-Tests (Playwright); startet Server (mit eingeschalteter Testrunde und dem Geheimnis `sesam-oeffne-dich` für den Admin-Bereich) und Oberfläche selbst, die Ports 8080 und 5173 müssen frei sein; braucht Docker, weil der Server dabei wie unter [Lokal starten](#lokal-starten) seine Datenbank startet |
-| `npm run e2e:compose` | Browser-Tests gegen die drei Container: Abend über die eine Adresse, Neustart von `server` und von `web`, Sperre nur für das auslösende Gerät. Baut die Abbilder mit `docker compose build`, startet die Container als eigenes Compose-Projekt `friendsduel-e2e` auf Port 8090 und entfernt sie samt Volume danach wieder, auch wenn der Start scheitert. Braucht Docker; als zweites Gerät dient ein Container aus dem Abbild `node:22.23.5-bookworm-slim`. |
+| `npm run e2e:compose` | Browser-Tests gegen die drei Container: Abend über die eine Adresse, Neustart von `server` und von `web`, Sperre nur für das auslösende Gerät. Baut die Abbilder aus dem Arbeitsstand mit `compose.build.yaml` (`docker compose build`), startet die Container als eigenes Compose-Projekt `friendsduel-e2e` auf Port 8090 und entfernt sie samt Volume danach wieder, auch wenn der Start scheitert. Braucht Docker; als zweites Gerät dient ein Container aus dem Abbild `node:22.23.5-bookworm-slim`. |
 
 Für die Browser-Tests braucht Playwright einmalig einen Chromium: `npx playwright install chromium`.

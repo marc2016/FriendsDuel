@@ -1,4 +1,4 @@
-FROM eclipse-temurin:21.0.13.1_2-jdk-noble AS build
+FROM --platform=$BUILDPLATFORM eclipse-temurin:21.0.13.1_2-jdk-noble AS build
 WORKDIR /build
 COPY .mvn .mvn
 COPY mvnw pom.xml ./

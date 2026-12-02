@@ -1,6 +1,7 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { StrictMode } from 'react'
+import { ShowMomentOverlays } from '@/components/ShowMomentOverlays'
 import { ShowMomentsContext, type NumberedShowMoment } from '@/connection/showMoments'
 import type { RoomView } from '@/generated/messages'
 import { installFakeAudioContext, namesOf } from '@/test/FakeAudioContext'
@@ -274,20 +275,21 @@ const BEN_BUZZED: NumberedShowMoment = {
   },
 }
 
-function renderWatching(room: RoomView, showMoments: NumberedShowMoment[]) {
-  const page = render(
+function watching(room: RoomView, showMoments: NumberedShowMoment[]) {
+  return (
     <ShowMomentsContext value={showMoments}>
       <SpectatorPage room={room} serverClockOffset={0} />
-    </ShowMomentsContext>,
+      <ShowMomentOverlays teams={room.teams} large />
+    </ShowMomentsContext>
   )
+}
+
+function renderWatching(room: RoomView, showMoments: NumberedShowMoment[]) {
+  const page = render(watching(room, showMoments))
   return {
     unmount: page.unmount,
     receive(room: RoomView, showMoments: NumberedShowMoment[]) {
-      page.rerender(
-        <ShowMomentsContext value={showMoments}>
-          <SpectatorPage room={room} serverClockOffset={0} />
-        </ShowMomentsContext>,
-      )
+      page.rerender(watching(room, showMoments))
     },
   }
 }
@@ -419,7 +421,7 @@ describe('SpectatorPage sound', () => {
   })
 
   it('stays muted on this device after a reload and then does not ask to switch the sound on', async () => {
-    installFakeAudioContext({ startsRunning: false })
+    installFakeAudioContext({ startsRunning: true })
     const television = renderWatching(roundSeenByAScreen, [])
     await userEvent.click(screen.getByRole('button', { name: 'Ton stumm schalten' }))
     television.unmount()
@@ -440,6 +442,18 @@ describe('SpectatorPage sound', () => {
     television.receive(roundSeenByAScreen, [BEN_BUZZED])
 
     expect(screen.queryByText('Ton an – einmal klicken oder tippen')).not.toBeInTheDocument()
+    expect(soundsPlayed()).toEqual(['buzzer'])
+  })
+
+  it('only switches the sound on, without muting it, when the click asking for sound hits the mute switch', async () => {
+    installFakeAudioContext({ startsRunning: false })
+    const television = renderWatching(roundSeenByAScreen, [])
+
+    await userEvent.click(screen.getByRole('button', { name: 'Ton stumm schalten' }))
+    television.receive(roundSeenByAScreen, [BEN_BUZZED])
+
+    expect(screen.queryByText('Ton an – einmal klicken oder tippen')).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Ton stumm schalten' })).toBeInTheDocument()
     expect(soundsPlayed()).toEqual(['buzzer'])
   })
 

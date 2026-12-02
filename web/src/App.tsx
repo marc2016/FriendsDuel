@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { type InterventionControls } from '@/components/AdminBar'
+import { ShowMomentOverlays } from '@/components/ShowMomentOverlays'
 import { EntrancesContext } from '@/connection/entrances'
 import { PreviousScoresContext } from '@/connection/previousScores'
 import { ShowMomentsContext } from '@/connection/showMoments'
@@ -119,6 +120,7 @@ function PlayerAndSpectatorArea() {
                 )}
               </>
             )}
+            <ShowMomentOverlays teams={room.teams} large={Boolean(watchedCode)} />
           </PreviousScoresContext>
         </ShowMomentsContext>
       </EntrancesContext>

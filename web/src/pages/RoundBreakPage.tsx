@@ -1,5 +1,4 @@
 import { AdminBar, type InterventionControls } from '@/components/AdminBar'
-import { BuzzShockwave } from '@/components/BuzzShockwave'
 import { HowOftenItCounts } from '@/components/HowOftenItCounts'
 import { PauseNotice } from '@/components/PauseNotice'
 import { Problem } from '@/components/Problem'
@@ -69,7 +68,6 @@ export function RoundBreakPage({
           )}
         </section>
       </main>
-      <BuzzShockwave teams={room.teams} />
       {self.admin && (
         <div className="mx-auto w-full max-w-md px-4 pb-6">
           <AdminBar room={room} controls={interventions} problem={problem} />

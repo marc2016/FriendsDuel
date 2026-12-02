@@ -1,5 +1,4 @@
 import { AdminBar, type InterventionControls } from '@/components/AdminBar'
-import { BuzzShockwave } from '@/components/BuzzShockwave'
 import { Buzzer } from '@/components/Buzzer'
 import { HowOftenItCounts } from '@/components/HowOftenItCounts'
 import { PauseNotice } from '@/components/PauseNotice'
@@ -75,7 +74,6 @@ export function MatchPage({
           {round.allowedActions.includes('BUZZ') && <Buzzer team={ownTeam} onBuzz={onBuzz} />}
         </section>
       </main>
-      <BuzzShockwave teams={room.teams} />
       {viewerIsAdmin && (
         <div className="mx-auto w-full max-w-md px-4 pb-6">
           <AdminBar room={room} controls={interventions} problem={problem} />

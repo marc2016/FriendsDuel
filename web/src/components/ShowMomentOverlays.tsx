@@ -1,0 +1,13 @@
+import { BuzzShockwave } from '@/components/BuzzShockwave'
+import { Confetti } from '@/components/Confetti'
+import type { TeamView } from '@/generated/messages'
+
+// Lies above every page, so that a page change does not cut a show moment short.
+export function ShowMomentOverlays({ teams, large }: { teams: TeamView[]; large: boolean }) {
+  return (
+    <>
+      <BuzzShockwave teams={teams} large={large} />
+      <Confetti large={large} />
+    </>
+  )
+}

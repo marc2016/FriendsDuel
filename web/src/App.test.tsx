@@ -1092,6 +1092,17 @@ describe('App', () => {
     expect(screen.getByTestId('confetti')).toBeInTheDocument()
   })
 
+  it('lets the confetti fall on when the room admin leads everyone back into the lobby meanwhile', () => {
+    render(<App />)
+    act(() => FakeWebSocket.latest.receive(RESULT_WITH_RED_AT_30))
+    act(() => FakeWebSocket.latest.receive({ type: 'eveningFinished', winner: 'RED' }))
+
+    act(() => FakeWebSocket.latest.receive(LOBBY_OF_ANNA_AND_BEN))
+
+    expect(screen.getByRole('region', { name: 'Team Rot' })).toBeInTheDocument()
+    expect(screen.getByTestId('confetti')).toBeInTheDocument()
+  })
+
   it('plays the show moments on a spectator view as on the phones', async () => {
     const user = userEvent.setup()
     render(<App />)

@@ -1,14 +1,10 @@
 import { usePlayingShowMoment } from '@/connection/showMoments'
-import type { Team, TeamView } from '@/generated/messages'
+import type { TeamView } from '@/generated/messages'
 import { centreOfTheLastBuzzerShown } from '@/lib/buzzerCentre'
+import { TEAM_COLOURS } from '@/lib/teamColours'
 import { cn } from '@/lib/utils'
 
 const SHOWN_MILLIS = 1_000
-
-const GLOW_COLOURS: Record<Team, string> = {
-  RED: '[--glow:var(--team-red)]',
-  BLUE: '[--glow:var(--team-blue)]',
-}
 
 export function BuzzShockwave({ teams, large = false }: { teams: TeamView[]; large?: boolean }) {
   const buzz = usePlayingShowMoment(
@@ -27,7 +23,7 @@ export function BuzzShockwave({ teams, large = false }: { teams: TeamView[]; lar
       <span
         data-testid="edge-glow"
         style={{ animationDuration: `${SHOWN_MILLIS}ms` }}
-        className={cn('edge-glow motion-safe:animate-edge-glow', GLOW_COLOURS[team.id])}
+        className={cn('edge-glow motion-safe:animate-edge-glow', TEAM_COLOURS[team.id].team)}
       />
       <span
         data-testid="shockwave"
@@ -35,7 +31,7 @@ export function BuzzShockwave({ teams, large = false }: { teams: TeamView[]; lar
         className={cn(
           'shockwave animate-shockwave motion-reduce:hidden',
           large && 'shockwave-large',
-          GLOW_COLOURS[team.id],
+          TEAM_COLOURS[team.id].team,
         )}
       />
     </div>

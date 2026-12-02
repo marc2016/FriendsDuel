@@ -96,8 +96,8 @@ final class RoomProjection {
               : Optional.empty();
       case MatchEffect.ScoreChanged(Team team, int points) ->
           Optional.of(new ScoreChanged(team, points));
-      case MatchEffect.RoundStarted(int number, int of) ->
-          Optional.of(new RoundStarted(number, of));
+      case MatchEffect.RoundStarted(int number, int count) ->
+          Optional.of(new RoundStarted(number, count));
       case MatchEffect.EveningFinished(Optional<Team> winner) ->
           Optional.of(new EveningFinished(winner.orElse(null)));
     };

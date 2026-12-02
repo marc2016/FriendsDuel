@@ -1,5 +1,3 @@
-import { BuzzShockwave } from '@/components/BuzzShockwave'
-import { Confetti } from '@/components/Confetti'
 import { Problem } from '@/components/Problem'
 import { RoundPhoneView } from '@/components/RoundPhoneView'
 import { RoundSkippedNotice } from '@/components/RoundSkippedNotice'
@@ -40,8 +38,6 @@ export function ResultPage({ room, onReturnToLobby, problem }: ResultPageProps) 
           </Button>
         )}
       </main>
-      <BuzzShockwave teams={room.teams} />
-      <Confetti />
     </Stage>
   )
 }

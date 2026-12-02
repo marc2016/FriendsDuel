@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react'
 import { usePlayingShowMoment } from '@/connection/showMoments'
 import type { Team } from '@/generated/messages'
+import { TEAM_COLOURS } from '@/lib/teamColours'
 import { cn } from '@/lib/utils'
 
 const PIECES = 80
@@ -10,11 +11,7 @@ const LATEST_START_MILLIS = 1_200
 const SHORTEST_FALL_MILLIS = 2_200
 const LONGEST_FALL_MILLIS = 2_700
 const FALLING_MILLIS = 4_000
-const GOLD = 'var(--gold)'
-const TEAM_PIECE_COLOURS: Record<Team, string> = {
-  RED: 'var(--team-red)',
-  BLUE: 'var(--team-blue)',
-}
+const GOLD_PIECE = '[--piece:var(--gold)]'
 
 export function Confetti({ large = false }: { large?: boolean }) {
   const finish = usePlayingShowMoment((moment) => moment.type === 'eveningFinished', FALLING_MILLIS)
@@ -22,10 +19,8 @@ export function Confetti({ large = false }: { large?: boolean }) {
     return null
   }
   const { winner } = finish.moment
-  const colours = [
-    GOLD,
-    ...(winner ? [TEAM_PIECE_COLOURS[winner]] : Object.values(TEAM_PIECE_COLOURS)),
-  ]
+  const teams: Team[] = winner ? [winner] : ['RED', 'BLUE']
+  const colours = [GOLD_PIECE, ...teams.map((team) => TEAM_COLOURS[team].team)]
   return (
     <div
       key={finish.id}
@@ -37,13 +32,12 @@ export function Confetti({ large = false }: { large?: boolean }) {
         <span
           key={piece}
           data-testid="confetti-piece"
-          className={cn('confetti-piece animate-confetti-fall', large && 'confetti-piece-large')}
-          style={
-            {
-              '--piece': colours[piece % colours.length],
-              ...scatteringOf(piece),
-            } as CSSProperties
-          }
+          className={cn(
+            'confetti-piece animate-confetti-fall',
+            colours[piece % colours.length],
+            large && 'confetti-piece-large',
+          )}
+          style={scatteringOf(piece) as CSSProperties}
         />
       ))}
     </div>

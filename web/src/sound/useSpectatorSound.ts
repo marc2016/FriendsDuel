@@ -47,7 +47,11 @@ export function useSpectatorSound() {
     available: board !== undefined,
     asksToUnlock,
     muted,
+    // The click that switches the sound on reaches the whole view, the mute switch included.
     toggleMuted: () => {
+      if (asksToUnlock) {
+        return
+      }
       rememberSpectatorMuted(!muted)
       setMuted(!muted)
     },

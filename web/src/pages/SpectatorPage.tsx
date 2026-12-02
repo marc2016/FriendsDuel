@@ -1,5 +1,3 @@
-import { BuzzShockwave } from '@/components/BuzzShockwave'
-import { Confetti } from '@/components/Confetti'
 import { HowOftenItCounts } from '@/components/HowOftenItCounts'
 import { Logo } from '@/components/Logo'
 import { PauseNotice } from '@/components/PauseNotice'
@@ -40,8 +38,6 @@ export function SpectatorPage({ room, serverClockOffset }: SpectatorPageProps) {
       </main>
       {sound.asksToUnlock && <SoundUnlockBand />}
       {sound.available && <MuteSwitch muted={sound.muted} onToggle={sound.toggleMuted} />}
-      <BuzzShockwave teams={room.teams} large />
-      <Confetti large />
     </Stage>
   )
 }

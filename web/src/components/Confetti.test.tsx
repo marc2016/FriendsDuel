@@ -14,7 +14,9 @@ function renderConfetti(showMoments: NumberedShowMoment[]) {
 
 function coloursOfThePieces() {
   return new Set(
-    screen.getAllByTestId('confetti-piece').map((piece) => piece.style.getPropertyValue('--piece')),
+    screen
+      .getAllByTestId('confetti-piece')
+      .map((piece) => [...piece.classList].find((name) => name.startsWith('[--'))),
   )
 }
 
@@ -23,14 +25,16 @@ describe('Confetti', () => {
     renderConfetti([RED_WON])
 
     expect(screen.getAllByTestId('confetti-piece')).toHaveLength(80)
-    expect(coloursOfThePieces()).toEqual(new Set(['var(--gold)', 'var(--team-red)']))
+    expect(coloursOfThePieces()).toEqual(
+      new Set(['[--piece:var(--gold)]', '[--team:var(--team-red)]']),
+    )
   })
 
   it('rains in gold and both team colours for a draw', () => {
     renderConfetti([{ id: 1, moment: { type: 'eveningFinished', winner: null } }])
 
     expect(coloursOfThePieces()).toEqual(
-      new Set(['var(--gold)', 'var(--team-red)', 'var(--team-blue)']),
+      new Set(['[--piece:var(--gold)]', '[--team:var(--team-red)]', '[--team:var(--team-blue)]']),
     )
   })
 

@@ -351,8 +351,9 @@ test('a television muted with the speaker switch stays muted after a reload with
     }
   })
 
-  await screen.getByRole('button', { name: 'Ton stumm schalten' }).click()
+  await screen.getByRole('main', { name: 'Zuschaueransicht' }).click()
   await expect(soundUnlockBandOf(screen)).toBeHidden()
+  await screen.getByRole('button', { name: 'Ton stumm schalten' }).click()
   await screen.reload()
 
   await expect(screen.getByRole('button', { name: 'Ton einschalten' })).toBeVisible()
@@ -367,6 +368,30 @@ test('a television muted with the speaker switch stays muted after a reload with
     await expect(page.getByRole('timer', { name: 'Restzeit' })).toBeVisible()
     await expect(page.getByText('Das Spiel ist angehalten.')).toBeHidden()
   }
+})
+
+test('a click on the speaker switch while the television asks for sound switches the sound on and leaves it on', async ({
+  browser,
+}) => {
+  const anna = await phone(browser)
+  const ben = await phone(browser)
+  const screen = await (await withFakeAudio(await device(browser, TELEVISION))).newPage()
+  await openRoom(anna, 'Anna', 'Rot')
+  await followInvitation(ben, anna)
+  await joinRoom(ben, 'Ben', 'Blau')
+  await watch(screen, anna)
+  await addTestRound(anna, 30)
+  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await expect(screen.getByText('Runde 1 von 1', { exact: true })).toBeVisible()
+  await expect(soundUnlockBandOf(screen)).toBeVisible()
+
+  await screen.getByRole('button', { name: 'Ton stumm schalten' }).click()
+
+  await expect(soundUnlockBandOf(screen)).toBeHidden()
+  await expect(screen.getByRole('button', { name: 'Ton stumm schalten' })).toBeVisible()
+  await ben.getByRole('button', { name: 'Buzzer' }).click()
+  await expect.poll(async () => (await soundsPlayedBy(screen)).at(-1)).toEqual('fanfare')
+  expect(await soundsPlayedBy(screen)).toContain('buzzer')
 })
 
 test('a television whose browser allows sound without a touch does not ask for one and sounds the buzzer', async ({

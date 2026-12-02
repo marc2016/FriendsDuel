@@ -9,7 +9,7 @@ public sealed interface MatchEffect {
 
   record ScoreChanged(Team team, int points) implements MatchEffect {}
 
-  record RoundStarted(int number, int of) implements MatchEffect {}
+  record RoundStarted(int number, int count) implements MatchEffect {}
 
   record EveningFinished(Optional<Team> winner) implements MatchEffect {}
 }

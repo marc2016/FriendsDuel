@@ -232,19 +232,19 @@
     position: absolute;
     inset: 0;
     box-shadow:
-      inset 0 0 0 6px var(--glow),
-      inset 0 0 3.5rem var(--glow);
+      inset 0 0 0 6px var(--team),
+      inset 0 0 3.5rem var(--team);
   }
 
   .shockwave {
     position: absolute;
     width: 10rem;
     height: 10rem;
-    border: 6px solid var(--glow);
+    border: 6px solid var(--team);
     border-radius: 9999px;
     box-shadow:
-      0 0 24px var(--glow),
-      inset 0 0 24px var(--glow);
+      0 0 24px var(--team),
+      inset 0 0 24px var(--team);
     transform: translate(-50%, -50%);
   }
 
@@ -260,8 +260,8 @@
     width: 0.6rem;
     height: 1rem;
     border-radius: 2px;
-    background-color: var(--piece);
-    box-shadow: 0 0 6px var(--piece);
+    background-color: var(--piece, var(--team));
+    box-shadow: 0 0 6px var(--piece, var(--team));
   }
 
   .confetti-piece-large {

@@ -7,11 +7,6 @@ import type { Team, TeamScoreView } from '@/generated/messages'
 import { TEAM_COLOURS } from '@/lib/teamColours'
 import { cn } from '@/lib/utils'
 
-const DIGIT_GLOW: Record<Team, string> = {
-  RED: '[text-shadow:0_0_10px_var(--team-red)]',
-  BLUE: '[text-shadow:0_0_10px_var(--team-blue)]',
-}
-
 type ScoreboardProps = {
   scores: TeamScoreView[]
   large?: boolean
@@ -66,8 +61,8 @@ function TeamScore({ score, large, winning }: TeamScoreProps) {
         key={change?.id ?? 'unchanged'}
         aria-hidden="true"
         className={cn(
-          'relative font-display text-4xl tabular-nums',
-          DIGIT_GLOW[score.team],
+          'relative font-display text-4xl tabular-nums [text-shadow:0_0_10px_var(--team)]',
+          TEAM_COLOURS[score.team].team,
           large && 'lg:text-8xl',
           change && 'motion-safe:animate-pop',
         )}

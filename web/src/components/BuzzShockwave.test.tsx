@@ -38,7 +38,7 @@ describe('BuzzShockwave', () => {
     renderShockwave([BEN_BUZZED])
 
     expect(screen.getByTestId('shockwave')).toBeInTheDocument()
-    expect(screen.getByTestId('edge-glow')).toHaveClass('[--glow:var(--team-blue)]')
+    expect(screen.getByTestId('edge-glow')).toHaveClass('[--team:var(--team-blue)]')
   })
 
   it('leaves only the glowing edge while animations are off', () => {

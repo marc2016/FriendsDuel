@@ -19,7 +19,7 @@ describe('RoundStartBand', () => {
   it('announces which round of how many starts once the server reports its start', () => {
     renderBand([SECOND_OF_THREE_ROUNDS_STARTED])
 
-    expect(screen.getByRole('status')).toHaveTextContent('RUNDE 2 von 3')
+    expect(screen.getByTestId('round-start-band')).toHaveTextContent('RUNDE 2 von 3')
   })
 
   it('leaves the round after about two seconds', () => {
@@ -29,7 +29,7 @@ describe('RoundStartBand', () => {
 
       act(() => vi.advanceTimersByTime(2_000))
 
-      expect(screen.queryByRole('status')).not.toBeInTheDocument()
+      expect(screen.queryByTestId('round-start-band')).not.toBeInTheDocument()
     } finally {
       vi.useRealTimers()
     }
@@ -46,7 +46,7 @@ describe('RoundStartBand', () => {
       )
       act(() => vi.advanceTimersByTime(1_000))
 
-      expect(screen.getByRole('status')).toHaveTextContent('RUNDE 2 von 3')
+      expect(screen.getByTestId('round-start-band')).toHaveTextContent('RUNDE 2 von 3')
     } finally {
       vi.useRealTimers()
     }
@@ -54,12 +54,12 @@ describe('RoundStartBand', () => {
   it('lets every click through to the round beneath', () => {
     renderBand([SECOND_OF_THREE_ROUNDS_STARTED])
 
-    expect(screen.getByRole('status')).toHaveClass('pointer-events-none')
+    expect(screen.getByTestId('round-start-band')).toHaveClass('pointer-events-none')
   })
   it('counts down 3, 2, 1 only while animations are on', () => {
     renderBand([SECOND_OF_THREE_ROUNDS_STARTED])
 
-    const countdown = within(screen.getByRole('status')).getByTestId('countdown')
+    const countdown = within(screen.getByTestId('round-start-band')).getByTestId('countdown')
     expect(countdown).toHaveTextContent('321')
     expect(countdown).toHaveClass('motion-reduce:hidden')
   })

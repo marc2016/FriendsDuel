@@ -88,12 +88,16 @@ test('on a 1920 × 1080 screen the lobby, a test round and the result fit withou
   await expect(screen.getByText('Runde 1 von 1', { exact: true })).toBeVisible()
   await expect(screen.getByRole('timer', { name: 'Restzeit' })).toBeInViewport({ ratio: 1 })
   await expectAllInViewWithoutScrolling(screen, 'Punktestand', 'Runde', 'Raum-Code')
+  // axe cannot judge text in the middle of the band's animation; the band leaves after two seconds.
+  await expect(screen.getByTestId('round-start-band')).toBeHidden()
   await expectTextContrastOfAtLeast4_5(screen, SCORE_DIGITS)
 
   await ben.getByRole('button', { name: 'Buzzer' }).click()
   await expect(screen.getByRole('heading', { name: 'Blau gewinnt' })).toBeVisible()
   await expect(scoreboardOf(screen)).toHaveText(/Rot\s*0.*Blau\s*30/)
   await expectAllInViewWithoutScrolling(screen, 'Punktestand', 'Letzte Runde', 'Raum-Code')
+  // Confetti falls over the text for four seconds after the result.
+  await expect(screen.getByTestId('confetti')).toBeHidden({ timeout: 6_000 })
   await expectTextContrastOfAtLeast4_5(screen, SCORE_DIGITS)
 })
 
@@ -165,4 +169,49 @@ test('a spectator view opened on a 360 × 640 phone does not scroll sideways', a
   await ben.getByRole('button', { name: 'Buzzer' }).click()
   await expect(screen.getByRole('heading', { name: 'Blau gewinnt' })).toBeVisible()
   await expectNoHorizontalScrolling(screen)
+})
+
+test('the win lets confetti rain over the whole television and puts the winner under a spotlight, a screen without animations keeps only the spotlight, and a reload brings no confetti back', async ({
+  browser,
+}) => {
+  const anna = await phone(browser)
+  const ben = await phone(browser)
+  const screen = await (await device(browser, TELEVISION)).newPage()
+  const stillScreen = await (
+    await device(browser, { ...TELEVISION, reducedMotion: 'reduce' })
+  ).newPage()
+  await openRoom(anna, 'Anna', 'Rot')
+  await followInvitation(ben, anna)
+  await joinRoom(ben, 'Ben', 'Blau')
+  await watch(screen, anna)
+  await watch(stillScreen, anna)
+  await addTestRound(anna, 30)
+  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await expect(screen.getByText('Runde 1 von 1', { exact: true })).toBeVisible()
+
+  await ben.getByRole('button', { name: 'Buzzer' }).click()
+
+  const confetti = screen.getByTestId('confetti')
+  await expect(confetti).toBeVisible()
+  expect(await confetti.boundingBox()).toEqual({ x: 0, y: 0, width: 1920, height: 1080 })
+  await expect(confetti.getByTestId('confetti-piece').first()).toHaveCSS(
+    'animation-name',
+    'confetti-fall',
+  )
+  for (const page of [screen, stillScreen]) {
+    const blau = scoreboardOf(page).getByRole('group', { name: 'Blau 30' })
+    await expect(blau.getByTestId('winner-spotlight')).toBeVisible()
+    await expect(blau.getByTestId('stage-lights')).toBeVisible()
+    await expect(blau.getByRole('img', { name: 'Pokal' })).toBeVisible()
+  }
+  await expect(stillScreen.getByTestId('confetti')).toBeHidden()
+  await expect(confetti).toHaveCount(0, { timeout: 6_000 })
+
+  await screen.reload()
+
+  await expect(screen.getByRole('heading', { name: 'Blau gewinnt' })).toBeVisible()
+  await expect(
+    scoreboardOf(screen).getByRole('group', { name: 'Blau 30' }).getByTestId('winner-spotlight'),
+  ).toBeVisible()
+  await expect(screen.getByTestId('confetti')).toHaveCount(0)
 })

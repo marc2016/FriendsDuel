@@ -1,4 +1,5 @@
 import { act, render, screen, within } from '@testing-library/react'
+import { EntrancesContext, NO_ENTRANCES } from '@/connection/entrances'
 import { ShowMomentsContext, type NumberedShowMoment } from '@/connection/showMoments'
 import type { TeamScoreView } from '@/generated/messages'
 import { Scoreboard } from './Scoreboard'
@@ -88,5 +89,17 @@ describe('Scoreboard', () => {
     expect(within(red).getByRole('img', { name: 'Pokal' })).toBeInTheDocument()
     const blue = screen.getByRole('group', { name: 'Blau 0' })
     expect(within(blue).queryByTestId('stage-lights')).not.toBeInTheDocument()
+  })
+  it('counts up from the points of the view before when it appears with the page of the next phase', () => {
+    render(
+      <EntrancesContext value={{ ...NO_ENTRANCES, pointsBefore: { RED: 10, BLUE: 0 } }}>
+        {scoreboard(scoresWithRedAt(30), [RED_AT_30_REPORTED])}
+      </EntrancesContext>,
+    )
+
+    expect(shownPointsOfRed()).toBe(10)
+    act(() => vi.advanceTimersByTime(400))
+    expect(shownPointsOfRed()).toBeGreaterThan(10)
+    expect(shownPointsOfRed()).toBeLessThan(30)
   })
 })

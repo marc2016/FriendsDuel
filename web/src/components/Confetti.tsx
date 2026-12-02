@@ -5,6 +5,8 @@ import { cn } from '@/lib/utils'
 
 const PIECES = 80
 const GOLDEN_RATIO = 0.618_033_988_7
+const PLASTIC_RATIO = 0.754_877_666_2
+const LATEST_START_MILLIS = 1_200
 const FALLING_MILLIS = 4_000
 const GOLD = 'var(--gold)'
 const TEAM_PIECE_COLOURS: Record<Team, string> = {
@@ -50,10 +52,11 @@ export function Confetti({ large = false }: { large?: boolean }) {
 // so that the last of them has landed before the confetti ends.
 function scatteringOf(piece: number) {
   const spread = (piece * GOLDEN_RATIO) % 1
+  const start = (piece * PLASTIC_RATIO) % 1
   return {
     left: `${spread * 100}%`,
-    animationDelay: `${((piece * 7) % 13) * 90}ms`,
-    animationDuration: `${2_400 + spread * 400}ms`,
+    animationDelay: `${start * LATEST_START_MILLIS}ms`,
+    animationDuration: `${2_200 + spread * 500}ms`,
     '--drift': `${(spread - 0.5) * 12}rem`,
     '--spin': `${360 + spread * 720}deg`,
   }

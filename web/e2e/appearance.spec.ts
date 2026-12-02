@@ -224,7 +224,43 @@ test('game page shows the points in the Anton show typeface and fits a 360 × 64
 
   await expect(scoreboardOf(page).getByText('0').first()).toHaveCSS('font-family', /Anton/)
   await expectNoHorizontalScrolling(page)
+  // axe cannot judge text in the middle of an animation; the band of the round start leaves soon.
+  await expect(roundStartBandOf(page)).toHaveCount(0)
   await expectTextContrastOfAtLeast4_5(page)
+})
+
+function roundStartBandOf(page: Page) {
+  return page.getByTestId('round-start-band')
+}
+
+type Box = { x: number; y: number; width: number; height: number }
+
+function overlap(one: Box, other: Box) {
+  return (
+    one.x < other.x + other.width &&
+    other.x < one.x + one.width &&
+    one.y < other.y + other.height &&
+    other.y < one.y + one.height
+  )
+}
+
+test('the band of the round start covers neither the content of the round nor any input of a 360 × 640 phone', async ({
+  page,
+  browser,
+}) => {
+  await startEveningOfAnnaAndBen(page, browser, [30])
+
+  const band = (await roundStartBandOf(page).boundingBox())!
+  await expect(roundStartBandOf(page)).toHaveCSS('pointer-events', 'none')
+  for (const covered of [
+    page.getByText('Wer buzzert zuerst?'),
+    page.getByRole('button', { name: 'Buzzer' }),
+    page.getByRole('timer', { name: 'Restzeit' }),
+    scoreboardOf(page),
+    page.getByText('Runde 1 von 1', { exact: true }),
+  ]) {
+    expect(overlap(band, (await covered.boundingBox())!)).toBe(false)
+  }
 })
 
 test('round break names the next round in the Anton show typeface and fits a 360 × 640 phone with readable text', async ({
@@ -251,6 +287,8 @@ test('result page announces the winner in the Anton show typeface and fits a 360
 
   await expect(page.getByRole('heading', { name: 'Rot gewinnt' })).toHaveCSS('font-family', /Anton/)
   await expectNoHorizontalScrolling(page)
+  // Confetti falls over the text for four seconds after the result.
+  await expect(page.getByTestId('confetti')).toHaveCount(0, { timeout: 6_000 })
   await expectTextContrastOfAtLeast4_5(page)
 })
 

@@ -155,4 +155,110 @@ test('a phone that reloads the result shows the same result without replaying th
   await expect(scoreboardOf(anna)).toHaveText(/Rot\s*30.*Blau\s*0/)
   await expect(scoreboardOf(anna).getByText('30')).toHaveCSS('animation-name', 'none')
   await expect(anna.getByText('Anna war zuerst')).toHaveCSS('animation-name', 'none')
+  await expect(anna.getByTestId('shockwave')).toHaveCount(0)
+  await expect(anna.getByTestId('confetti')).toHaveCount(0)
+})
+
+function roundStartBandOf(page: Page) {
+  return page.getByTestId('round-start-band')
+}
+
+test('a new round is announced by a band with a countdown while the buzzer stays usable, and not again after a reload', async ({
+  browser,
+}) => {
+  const anna = await phone(browser)
+  const ben = await phone(browser)
+  await openRoom(anna, 'Anna', 'Rot')
+  await followInvitation(ben, anna)
+  await joinRoom(ben, 'Ben', 'Blau')
+  await expect(playersIn(anna, 'Blau')).toHaveText(['Ben'])
+  await addTestRound(anna, 10)
+  await addTestRound(anna, 20)
+
+  await anna.getByRole('button', { name: 'Abend starten' }).click()
+
+  for (const page of [anna, ben]) {
+    await expect(roundStartBandOf(page)).toHaveText(/RUNDE 1 von 2/)
+    await expect(page.getByTestId('countdown')).toBeVisible()
+  }
+  await ben.getByRole('button', { name: 'Buzzer' }).click()
+  await expect(anna.getByRole('region', { name: 'Als Nächstes' })).toBeVisible()
+  await anna.getByRole('button', { name: 'Nächste Runde starten' }).click()
+  await expect(roundStartBandOf(anna)).toHaveText(/RUNDE 2 von 2/)
+
+  await anna.reload()
+
+  await expect(anna.getByText('Runde 2 von 2', { exact: true })).toBeVisible()
+  await expect(roundStartBandOf(anna)).toHaveCount(0)
+})
+
+type RecordingWindow = Window & { scoreOfBlau: [string, string][] }
+
+// Records every value the digits of team Blau show, together with the accessible value of the
+// board, across the pages of the phases of the evening.
+async function recordScoreOfBlau(page: Page) {
+  await page.evaluate(() => {
+    const record: [string, string][] = []
+    ;(window as unknown as RecordingWindow).scoreOfBlau = record
+    new MutationObserver(() => {
+      const blau = document.querySelector(
+        '[aria-label="Punktestand"] [role="group"][aria-label^="Blau"]',
+      )
+      if (blau) {
+        record.push([
+          blau.getAttribute('aria-label')!,
+          blau.querySelector('.tabular-nums')!.textContent!,
+        ])
+      }
+    }).observe(document.body, {
+      subtree: true,
+      childList: true,
+      characterData: true,
+      attributes: true,
+    })
+  })
+}
+
+async function recordedScoreOfBlau(page: Page) {
+  return page.evaluate(() => (window as unknown as RecordingWindow).scoreOfBlau)
+}
+
+test('a buzz sends a shockwave out of the buzzer, lets the edge glow in the team colour and counts the score up from where it stood, and without animations only the edge glows and the score jumps', async ({
+  browser,
+}) => {
+  const anna = await phone(browser)
+  const ben = await phone(browser, { reducedMotion: 'reduce' })
+  await openRoom(anna, 'Anna', 'Rot')
+  await followInvitation(ben, anna)
+  await joinRoom(ben, 'Ben', 'Blau')
+  await expect(playersIn(anna, 'Blau')).toHaveText(['Ben'])
+  await addTestRound(anna, 10)
+  await addTestRound(anna, 20)
+  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await ben.getByRole('button', { name: 'Buzzer' }).click()
+  await anna.getByRole('button', { name: 'Nächste Runde starten' }).click()
+  for (const page of [anna, ben]) {
+    await expect(scoreboardOf(page)).toHaveText(/Rot\s*0.*Blau\s*10/)
+    await expect(page.getByRole('button', { name: 'Buzzer' })).toBeVisible()
+    await recordScoreOfBlau(page)
+  }
+
+  await ben.getByRole('button', { name: 'Buzzer' }).click()
+
+  await expect(anna.getByTestId('shockwave')).toHaveCSS('animation-name', 'shockwave')
+  await expect(anna.getByTestId('edge-glow')).toBeVisible()
+  await expect(ben.getByTestId('shockwave')).toBeHidden()
+  await expect(ben.getByTestId('edge-glow')).toBeVisible()
+  await expect(ben.getByTestId('edge-glow')).toHaveCSS('animation-name', 'none')
+  for (const page of [anna, ben]) {
+    await expect(scoreboardOf(page).getByRole('group', { name: 'Blau 30' })).toBeVisible()
+    await expect(scoreboardOf(page)).toHaveText(/Rot\s*0.*Blau\s*30/)
+  }
+  const countedOnAnna = (await recordedScoreOfBlau(anna)).filter(([label]) => label === 'Blau 30')
+  const digitsOnAnna = countedOnAnna.map(([, digits]) => Number(digits))
+  expect(Math.min(...digitsOnAnna)).toBe(10)
+  expect(digitsOnAnna.some((digits) => digits > 10 && digits < 30)).toBe(true)
+  const digitsOnBen = (await recordedScoreOfBlau(ben)).map(([, digits]) => Number(digits))
+  expect(digitsOnBen).toContain(30)
+  expect(digitsOnBen.every((digits) => digits === 10 || digits === 30)).toBe(true)
 })

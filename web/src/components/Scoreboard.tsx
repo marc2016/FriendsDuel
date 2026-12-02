@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { StageLights } from '@/components/StageLights'
+import { WinnerSpotlight } from '@/components/WinnerSpotlight'
+import { usePointsBefore } from '@/connection/entrances'
 import { useLastShowMoment } from '@/connection/showMoments'
 import type { Team, TeamScoreView } from '@/generated/messages'
 import { TEAM_COLOURS } from '@/lib/teamColours'
@@ -35,7 +37,7 @@ function TeamScore({ score, large, winning }: TeamScoreProps) {
   const change = useLastShowMoment(
     (moment) => moment.type === 'scoreChanged' && moment.team === score.team,
   )
-  const countedPoints = useCountUp(score.points, change?.id)
+  const countedPoints = useCountUp(score.points, change?.id, usePointsBefore(score.team))
   const shownPoints = animationsAreOff() ? score.points : countedPoints
   const tile = (
     <div
@@ -82,11 +84,7 @@ function TeamScore({ score, large, winning }: TeamScoreProps) {
     <div role="group" aria-label={`${score.name} ${score.points}`} className="relative">
       {winning ? (
         <>
-          <span
-            data-testid="winner-spotlight"
-            aria-hidden="true"
-            className={cn('winner-spotlight', large && 'winner-spotlight-large')}
-          />
+          <WinnerSpotlight />
           <StageLights>{tile}</StageLights>
         </>
       ) : (
@@ -106,10 +104,10 @@ function Trophy() {
 
 // The view with the new points arrives just before their change is reported and the count starts.
 // A view whose change is never reported, as after reconnecting, shows its points a moment later.
-function useCountUp(points: number, changeId: number | undefined) {
-  const [shownPoints, setShownPoints] = useState(points)
-  const lastShown = useRef(points)
-  const countedChangeId = useRef(changeId)
+function useCountUp(points: number, changeId: number | undefined, pointsBefore = points) {
+  const [shownPoints, setShownPoints] = useState(pointsBefore)
+  const lastShown = useRef(pointsBefore)
+  const countedChangeId = useRef<number>(undefined)
 
   useEffect(() => {
     const show = (shown: number) => {

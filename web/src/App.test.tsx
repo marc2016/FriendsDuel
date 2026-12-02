@@ -854,7 +854,7 @@ describe('App', () => {
     act(() => FakeWebSocket.latest.receive({ type: 'roomLeft' }))
 
     expect(screen.getByRole('button', { name: 'Raum eröffnen' })).toBeInTheDocument()
-    expect(screen.queryByRole('status')).not.toBeInTheDocument()
+    expect(screen.queryByTestId('round-start-band')).not.toBeInTheDocument()
   })
 
   it('counts down the remaining time of the server even when the clock of the device is minutes off', () => {
@@ -1023,15 +1023,24 @@ describe('App', () => {
   })
 
   it('plays no show moment when a view arrives without an effect, as after reconnecting', () => {
-    render(<App />)
-    act(() => FakeWebSocket.latest.receive(ROUND_OF_ANNA_AND_BEN))
+    vi.useFakeTimers()
+    try {
+      render(<App />)
+      const lostConnection = FakeWebSocket.latest
+      act(() => lostConnection.receive(ROUND_OF_ANNA_AND_BEN))
+      act(() => lostConnection.fail())
+      act(() => vi.advanceTimersByTime(RECONNECT_DELAY_MILLIS))
+      act(() => FakeWebSocket.latest.open())
 
-    act(() => FakeWebSocket.latest.receive(RESULT_WITH_RED_AT_30))
+      act(() => FakeWebSocket.latest.receive(RESULT_WITH_RED_AT_30))
 
-    expect(scoreShown('30')).not.toHaveClass('motion-safe:animate-pop')
-    expect(screen.getByText('Anna war zuerst')).not.toHaveClass('motion-safe:animate-pop')
-    expect(screen.queryByTestId('shockwave')).not.toBeInTheDocument()
-    expect(screen.queryByTestId('confetti')).not.toBeInTheDocument()
+      expect(scoreShown('30')).not.toHaveClass('motion-safe:animate-pop')
+      expect(screen.getByText('Anna war zuerst')).not.toHaveClass('motion-safe:animate-pop')
+      expect(screen.queryByTestId('shockwave')).not.toBeInTheDocument()
+      expect(screen.queryByTestId('confetti')).not.toBeInTheDocument()
+    } finally {
+      vi.useRealTimers()
+    }
   })
 
   it('pops the score of the team the server reports a change for', () => {
@@ -1188,7 +1197,7 @@ describe('App', () => {
 
     act(() => FakeWebSocket.latest.receive({ type: 'roundStarted', number: 1, count: 1 }))
 
-    expect(screen.getByRole('status')).toHaveTextContent('RUNDE 1 von 1')
+    expect(screen.getByTestId('round-start-band')).toHaveTextContent('RUNDE 1 von 1')
   })
 
   it('shows no band of the round start when the page is loaded again during the round', () => {
@@ -1196,7 +1205,7 @@ describe('App', () => {
 
     act(() => FakeWebSocket.latest.receive(ROUND_OF_ANNA_AND_BEN))
 
-    expect(screen.queryByRole('status')).not.toBeInTheDocument()
+    expect(screen.queryByTestId('round-start-band')).not.toBeInTheDocument()
   })
 
   it('announces the round with a band on a spectator view as on the phones', async () => {
@@ -1208,7 +1217,7 @@ describe('App', () => {
 
     act(() => FakeWebSocket.latest.receive({ type: 'roundStarted', number: 1, count: 1 }))
 
-    expect(screen.getByRole('status')).toHaveTextContent('RUNDE 1 von 1')
+    expect(screen.getByTestId('round-start-band')).toHaveTextContent('RUNDE 1 von 1')
   })
 
   it('shortens the time bar by the time of the server even when the clock of the device is minutes off', () => {
@@ -1334,7 +1343,7 @@ describe('App', () => {
       act(() => vi.advanceTimersByTime(RECONNECT_DELAY_MILLIS))
       act(() => FakeWebSocket.latest.open())
       act(() => FakeWebSocket.latest.receive({ type: 'roomOverview', rooms: [ROOM_K7PQM] }))
-      expect(screen.queryByRole('status')).not.toBeInTheDocument()
+      expect(screen.queryByTestId('round-start-band')).not.toBeInTheDocument()
     } finally {
       vi.useRealTimers()
     }

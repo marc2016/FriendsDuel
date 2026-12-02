@@ -272,27 +272,27 @@
     height: 2rem;
   }
 
-  .winner-spotlight {
-    position: absolute;
-    left: 50%;
-    bottom: 40%;
+  .winner-backdrop {
+    position: fixed;
+    inset: 0;
     z-index: -1;
-    width: 180%;
-    height: 70dvh;
-    translate: -50% 0;
+    overflow: hidden;
     pointer-events: none;
-    clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%);
-    background: radial-gradient(
-      ellipse 50% 100% at 50% 100%,
-      rgb(255 236 180 / 0.35),
-      rgb(255 236 180 / 0.1) 60%,
-      transparent 90%
-    );
   }
 
-  .winner-spotlight-large {
-    width: 140%;
-    height: 100dvh;
+  .winner-spotlight {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    translate: -50% 0;
+    scale: 1.6 1;
+    clip-path: polygon(40% 0, 60% 0, 100% 100%, 0 100%);
+    background: radial-gradient(
+      ellipse 60% 60% at 50% 0%,
+      rgb(255 236 180 / 0.38),
+      rgb(255 236 180 / 0.12) 55%,
+      transparent 90%
+    );
   }
 
   .stage-backdrop {

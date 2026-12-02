@@ -47,6 +47,10 @@
   --animate-lamp-chase: lamp-chase 2.4s ease-in-out infinite;
   --animate-star-twinkle: star-twinkle 3.2s ease-in-out infinite;
   --animate-spotlight-sweep: spotlight-sweep 9s ease-in-out infinite alternate;
+  --animate-countdown-step: countdown-step 667ms ease-out both;
+  --animate-shockwave: shockwave 900ms ease-out both;
+  --animate-edge-glow: edge-glow 1s ease-out both;
+  --animate-confetti-fall: confetti-fall 2.6s cubic-bezier(0.3, 0.1, 0.6, 1) both;
 
   @keyframes logo-float {
     0% {
@@ -86,6 +90,52 @@
     }
     100% {
       rotate: calc(var(--spotlight-tilt) + 12deg);
+    }
+  }
+
+  @keyframes countdown-step {
+    0% {
+      opacity: 0;
+      transform: scale(1.8);
+    }
+    20%,
+    80% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(0.8);
+    }
+  }
+
+  @keyframes shockwave {
+    0% {
+      opacity: 0.9;
+      transform: translate(-50%, 50%) scale(0.2);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(-50%, 50%) scale(6);
+    }
+  }
+
+  @keyframes edge-glow {
+    0%,
+    40% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes confetti-fall {
+    0% {
+      transform: translate3d(0, -2rem, 0) rotate(0deg);
+    }
+    100% {
+      transform: translate3d(var(--drift), 105dvh, 0) rotate(var(--spin));
     }
   }
 
@@ -176,6 +226,73 @@
       inset 0 1px 0 rgb(255 255 255 / 0.22),
       inset 0 3rem 3rem -2.5rem rgb(255 255 255 / 0.07),
       0 10px 24px rgb(2 5 25 / 0.55);
+  }
+
+  .edge-glow {
+    position: absolute;
+    inset: 0;
+    box-shadow:
+      inset 0 0 0 6px var(--glow),
+      inset 0 0 3.5rem var(--glow);
+  }
+
+  .shockwave {
+    position: absolute;
+    left: 50%;
+    bottom: var(--shockwave-origin, 6.5rem);
+    width: 10rem;
+    height: 10rem;
+    border: 6px solid var(--glow);
+    border-radius: 9999px;
+    box-shadow:
+      0 0 24px var(--glow),
+      inset 0 0 24px var(--glow);
+    transform: translate(-50%, 50%);
+  }
+
+  .shockwave-large {
+    --shockwave-origin: 50%;
+    width: 20rem;
+    height: 20rem;
+    border-width: 10px;
+  }
+
+  .confetti-piece {
+    position: absolute;
+    top: 0;
+    width: 0.6rem;
+    height: 1rem;
+    border-radius: 2px;
+    background-color: var(--piece);
+    box-shadow: 0 0 6px var(--piece);
+  }
+
+  .confetti-piece-large {
+    width: 1.2rem;
+    height: 2rem;
+  }
+
+  .winner-spotlight {
+    position: absolute;
+    left: 50%;
+    bottom: 40%;
+    z-index: -1;
+    width: 180%;
+    height: 70dvh;
+    translate: -50% 0;
+    pointer-events: none;
+    clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%);
+    background: radial-gradient(
+      ellipse 50% 100% at 50% 100%,
+      rgb(255 236 180 / 0.35),
+      rgb(255 236 180 / 0.1) 60%,
+      transparent 90%
+    );
+  }
+
+  .winner-spotlight-large {
+    width: 140%;
+    height: 100dvh;
   }
 
   .stage-backdrop {

@@ -1,0 +1,50 @@
+import { render, screen } from '@testing-library/react'
+import { ShowMomentsContext, type NumberedShowMoment } from '@/connection/showMoments'
+import type { TeamView } from '@/generated/messages'
+import { BuzzShockwave } from './BuzzShockwave'
+
+const TEAMS: TeamView[] = [
+  {
+    id: 'RED',
+    name: 'Rot',
+    players: [{ nickname: 'Anna', admin: true, self: false, connected: true }],
+  },
+  {
+    id: 'BLUE',
+    name: 'Blau',
+    players: [{ nickname: 'Ben', admin: false, self: true, connected: true }],
+  },
+]
+
+const BEN_BUZZED: NumberedShowMoment = {
+  id: 1,
+  moment: {
+    type: 'roundEffect',
+    roundType: 'testRound',
+    effect: { type: 'buzzed', player: 'Ben' },
+  },
+}
+
+function renderShockwave(showMoments: NumberedShowMoment[]) {
+  return render(
+    <ShowMomentsContext value={showMoments}>
+      <BuzzShockwave teams={TEAMS} />
+    </ShowMomentsContext>,
+  )
+}
+
+describe('BuzzShockwave', () => {
+  it('sends a shockwave out of the buzzer and lets the edge glow in the team colour of the player who buzzed', () => {
+    renderShockwave([BEN_BUZZED])
+
+    expect(screen.getByTestId('shockwave')).toBeInTheDocument()
+    expect(screen.getByTestId('edge-glow')).toHaveClass('[--glow:var(--team-blue)]')
+  })
+
+  it('leaves only the glowing edge while animations are off', () => {
+    renderShockwave([BEN_BUZZED])
+
+    expect(screen.getByTestId('shockwave')).toHaveClass('motion-reduce:hidden')
+    expect(screen.getByTestId('edge-glow')).not.toHaveClass('motion-reduce:hidden')
+  })
+})

@@ -1,3 +1,5 @@
+import { BuzzShockwave } from '@/components/BuzzShockwave'
+import { Confetti } from '@/components/Confetti'
 import { Problem } from '@/components/Problem'
 import { RoundPhoneView } from '@/components/RoundPhoneView'
 import { RoundSkippedNotice } from '@/components/RoundSkippedNotice'
@@ -26,7 +28,7 @@ export function ResultPage({ room, onReturnToLobby, problem }: ResultPageProps) 
           <h1 className="text-center font-display text-5xl tracking-wide text-gold uppercase">
             {winner ? `${winner.name} gewinnt` : 'Unentschieden'}
           </h1>
-          <Scoreboard scores={match.scores} />
+          <Scoreboard scores={match.scores} winner={match.winner} />
         </StageLights>
         <section aria-label="Letzte Runde" className="rounded-lg border bg-card p-4">
           {match.roundSkipped ? <RoundSkippedNotice /> : <RoundPhoneView round={match.round} />}
@@ -38,6 +40,8 @@ export function ResultPage({ room, onReturnToLobby, problem }: ResultPageProps) 
           </Button>
         )}
       </main>
+      <BuzzShockwave teams={room.teams} />
+      <Confetti />
     </Stage>
   )
 }

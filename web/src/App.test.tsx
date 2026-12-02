@@ -1030,6 +1030,8 @@ describe('App', () => {
 
     expect(scoreShown('30')).not.toHaveClass('motion-safe:animate-pop')
     expect(screen.getByText('Anna war zuerst')).not.toHaveClass('motion-safe:animate-pop')
+    expect(screen.queryByTestId('shockwave')).not.toBeInTheDocument()
+    expect(screen.queryByTestId('confetti')).not.toBeInTheDocument()
   })
 
   it('pops the score of the team the server reports a change for', () => {
@@ -1057,6 +1059,30 @@ describe('App', () => {
     expect(screen.getByText('Anna war zuerst')).toHaveClass('motion-safe:animate-pop')
   })
 
+  it('sends a shockwave out of the buzzer when the server reports the buzz that ended the round', () => {
+    render(<App />)
+    act(() => FakeWebSocket.latest.receive(RESULT_WITH_RED_AT_30))
+
+    act(() =>
+      FakeWebSocket.latest.receive({
+        type: 'roundEffect',
+        roundType: 'testRound',
+        effect: { type: 'buzzed', player: 'Anna' },
+      }),
+    )
+
+    expect(screen.getByTestId('shockwave')).toBeInTheDocument()
+  })
+
+  it('lets confetti rain on the result when the server reports the end of the evening', () => {
+    render(<App />)
+    act(() => FakeWebSocket.latest.receive(RESULT_WITH_RED_AT_30))
+
+    act(() => FakeWebSocket.latest.receive({ type: 'eveningFinished', winner: 'RED' }))
+
+    expect(screen.getByTestId('confetti')).toBeInTheDocument()
+  })
+
   it('plays the show moments on a spectator view as on the phones', async () => {
     const user = userEvent.setup()
     render(<App />)
@@ -1073,8 +1099,12 @@ describe('App', () => {
       }),
     )
 
+    act(() => FakeWebSocket.latest.receive({ type: 'eveningFinished', winner: 'RED' }))
+
     expect(scoreShown('30')).toHaveClass('motion-safe:animate-pop')
     expect(screen.getByText('Anna war zuerst')).toHaveClass('motion-safe:animate-pop')
+    expect(screen.getByTestId('shockwave')).toBeInTheDocument()
+    expect(screen.getByTestId('confetti')).toBeInTheDocument()
   })
 
   it('pops the seat of a player who joins while the lobby is shown', () => {
@@ -1150,6 +1180,35 @@ describe('App', () => {
     act(() => FakeWebSocket.latest.receive(ROUND_OF_ANNA_AND_BEN))
 
     expect(screen.getByText('Runde 1 von 1')).not.toHaveClass('motion-safe:animate-pop')
+  })
+
+  it('announces the round with a band once the server reports its start', () => {
+    render(<App />)
+    act(() => FakeWebSocket.latest.receive(ROUND_OF_ANNA_AND_BEN))
+
+    act(() => FakeWebSocket.latest.receive({ type: 'roundStarted', number: 1, count: 1 }))
+
+    expect(screen.getByRole('status')).toHaveTextContent('RUNDE 1 von 1')
+  })
+
+  it('shows no band of the round start when the page is loaded again during the round', () => {
+    render(<App />)
+
+    act(() => FakeWebSocket.latest.receive(ROUND_OF_ANNA_AND_BEN))
+
+    expect(screen.queryByRole('status')).not.toBeInTheDocument()
+  })
+
+  it('announces the round with a band on a spectator view as on the phones', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    act(() => FakeWebSocket.latest.receive({ type: 'roomFound', code: 'K7PQM' }))
+    await user.click(screen.getByRole('button', { name: 'Zuschauen' }))
+    act(() => FakeWebSocket.latest.receive(seenBy(ROUND_OF_ANNA_AND_BEN, 'nobody')))
+
+    act(() => FakeWebSocket.latest.receive({ type: 'roundStarted', number: 1, count: 1 }))
+
+    expect(screen.getByRole('status')).toHaveTextContent('RUNDE 1 von 1')
   })
 
   it('shortens the time bar by the time of the server even when the clock of the device is minutes off', () => {

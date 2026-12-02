@@ -8,7 +8,7 @@ import {
   serverUrl,
 } from '@/connection/socket'
 import { forgetSessionKey, rememberedSessionKey, rememberSessionKey } from '@/connection/sessionKey'
-import type { NumberedShowMoment } from '@/connection/showMoments'
+import { isShowMoment, type NumberedShowMoment } from '@/connection/showMoments'
 import {
   invitedRoomCode,
   leaveSpectatorAddress,
@@ -18,11 +18,9 @@ import {
 import type { ClientMessageUnion, RoomView, ServerMessageUnion } from '@/generated/messages'
 
 // A change of the room may come from anyone, so it leaves a rejection of the viewer's action shown.
-const changesOfTheRoom = new Set<ServerMessageUnion['type']>([
-  'roomView',
-  'scoreChanged',
-  'roundEffect',
-])
+function changesTheRoom(message: ServerMessageUnion) {
+  return message.type === 'roomView' || isShowMoment(message)
+}
 
 // The phase and the round of a room; a rejection belongs to the stage in which its action was taken.
 function stageOf(view: RoomView | undefined) {
@@ -98,7 +96,7 @@ export function useRoomConnection() {
       connection.addEventListener('message', (event: MessageEvent<string>) => {
         const message = JSON.parse(event.data) as ServerMessageUnion
         // Anything but a change of the room answers the action; later answers belong to no stage.
-        if (!changesOfTheRoom.has(message.type)) {
+        if (!changesTheRoom(message)) {
           setProblem(
             message.type === 'rejected' && !answersAnEarlierStage() ? message.message : undefined,
           )
@@ -123,7 +121,7 @@ export function useRoomConnection() {
             setProblem(undefined)
           }
           shownStage.current = stageOf(message)
-        } else if (message.type === 'scoreChanged' || message.type === 'roundEffect') {
+        } else if (isShowMoment(message)) {
           const numbered = { id: ++showMomentsSoFar, moment: message }
           setShowMoments((earlier) => [...earlier, numbered])
         } else if (message.type === 'seatGranted') {

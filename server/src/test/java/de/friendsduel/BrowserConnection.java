@@ -270,6 +270,10 @@ final class BrowserConnection implements AutoCloseable {
         .isNull();
   }
 
+  void skipEverythingSoFar() throws InterruptedException {
+    while (received.poll(300, TimeUnit.MILLISECONDS) != null) {}
+  }
+
   String sessionKey() {
     return sessionKey;
   }

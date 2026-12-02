@@ -260,7 +260,7 @@ class RoundTypeContractAcceptanceTest {
       assertThat(ben.nextMessage().get("type").asString()).isEqualTo("roomView");
       assertThat(ben.nextMessage().get("effect").get("solution").asString()).isEqualTo(SOLUTION);
       cleo.joinRoom(code, "Cleo", "BLUE");
-      assertThat(ben.nextMessage().get("type").asString()).isEqualTo("roomView");
+      ben.nextView();
       assertThat(String.join("\n", ben.everythingReceived())).doesNotContain(HINT_FOR_RED);
     }
   }
@@ -277,6 +277,7 @@ class RoundTypeContractAcceptanceTest {
 
       assertThat(contentOf(screen.nextMessage()).get("solution").asString()).isEqualTo(SOLUTION);
       assertThat(screen.nextMessage().get("effect").get("solution").asString()).isEqualTo(SOLUTION);
+      screen.nextMessageOfType("eveningFinished");
       assertThat(screen.findRoom(code).get("type").asString()).isEqualTo("roomFound");
       assertThat(String.join("\n", screen.everythingReceived())).doesNotContain(HINT_FOR_RED);
     }
@@ -291,8 +292,8 @@ class RoundTypeContractAcceptanceTest {
     anna.nextMessage();
     ben.nextMessage();
     anna.startEvening();
-    anna.nextMessage();
-    ben.nextMessage();
+    anna.nextMessageOfType("roundStarted");
+    ben.nextMessageOfType("roundStarted");
     return code;
   }
 

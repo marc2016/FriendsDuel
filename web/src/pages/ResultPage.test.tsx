@@ -69,9 +69,17 @@ describe('ResultPage', () => {
   it('frames the winner and the final score with stage lights', () => {
     render(<ResultPage room={roomWithResult} onReturnToLobby={vi.fn()} />)
 
-    const stageLights = within(screen.getByTestId('stage-lights'))
+    const stageLights = within(screen.getAllByTestId('stage-lights')[0])
     expect(stageLights.getByRole('heading', { name: 'Rot gewinnt' })).toBeInTheDocument()
     expect(stageLights.getByRole('region', { name: 'Punktestand' })).toBeInTheDocument()
+  })
+
+  it('puts the winning team under a spotlight in its own frame of stage lights', () => {
+    render(<ResultPage room={roomWithResult} onReturnToLobby={vi.fn()} />)
+
+    const red = within(screen.getByRole('group', { name: 'Rot 30' }))
+    expect(red.getByTestId('winner-spotlight')).toBeInTheDocument()
+    expect(red.getByTestId('stage-lights')).toBeInTheDocument()
   })
 
   it('shows the final score and a draw when both teams have the same points', () => {

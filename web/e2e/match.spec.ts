@@ -26,7 +26,7 @@ test('two phones in different teams play an evening of one test round up to the 
   await anna.getByRole('button', { name: 'Abend starten' }).click()
 
   for (const page of [anna, ben]) {
-    await expect(page.getByText('Runde 1 von 1')).toBeVisible()
+    await expect(page.getByText('Runde 1 von 1', { exact: true })).toBeVisible()
     await expect(scoreboardOf(page)).toHaveText(/Rot\s*0.*Blau\s*0/)
   }
 
@@ -110,11 +110,11 @@ test('the game frame fits a 360 × 640 phone and shows the same state without mo
 
   await anna.getByRole('button', { name: 'Abend starten' }).click()
 
-  await expect(anna.getByText('Runde 1 von 1')).toHaveCSS('animation-name', 'pop')
-  await expect(ben.getByText('Runde 1 von 1')).toHaveCSS('animation-name', 'none')
+  await expect(anna.getByText('Runde 1 von 1', { exact: true })).toHaveCSS('animation-name', 'pop')
+  await expect(ben.getByText('Runde 1 von 1', { exact: true })).toHaveCSS('animation-name', 'none')
   for (const page of [anna, ben]) {
     await expect(scoreboardOf(page)).toBeInViewport()
-    await expect(page.getByText('Runde 1 von 1')).toBeInViewport()
+    await expect(page.getByText('Runde 1 von 1', { exact: true })).toBeInViewport()
     await expect(page.getByRole('timer', { name: 'Restzeit' })).toBeInViewport()
     await expect(page.getByRole('progressbar', { name: 'Zeitbalken' })).toBeInViewport()
     await expect(page.getByText('Am Zug: alle')).toBeInViewport()

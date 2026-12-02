@@ -1,9 +1,12 @@
+import { BuzzShockwave } from '@/components/BuzzShockwave'
+import { Confetti } from '@/components/Confetti'
 import { HowOftenItCounts } from '@/components/HowOftenItCounts'
 import { Logo } from '@/components/Logo'
 import { PauseNotice } from '@/components/PauseNotice'
 import { RemainingTime } from '@/components/RemainingTime'
 import { RoundSkippedNotice } from '@/components/RoundSkippedNotice'
 import { RoundSpectatorView } from '@/components/RoundSpectatorView'
+import { RoundStartBand } from '@/components/RoundStartBand'
 import { Scoreboard } from '@/components/Scoreboard'
 import { Stage } from '@/components/Stage'
 import { StageLights } from '@/components/StageLights'
@@ -32,6 +35,8 @@ export function SpectatorPage({ room, serverClockOffset }: SpectatorPageProps) {
           <SpectatorMatch room={room} serverClockOffset={serverClockOffset} />
         )}
       </main>
+      <BuzzShockwave teams={room.teams} large />
+      <Confetti large />
     </Stage>
   )
 }
@@ -85,7 +90,7 @@ function SpectatorMatch({ room, serverClockOffset }: SpectatorPageProps) {
     <>
       <div className="grid items-center gap-4 lg:grid-cols-[1fr_auto] lg:gap-10">
         <StageLights className="p-3 lg:p-6">
-          <Scoreboard scores={match.scores} large />
+          <Scoreboard scores={match.scores} winner={match.winner} large />
         </StageLights>
         <section aria-label="Raum-Code" className="flex flex-col items-center gap-1">
           <p className="text-sm text-muted-foreground lg:text-2xl">Raum-Code</p>
@@ -117,7 +122,11 @@ function SpectatorRound({ room, serverClockOffset }: SpectatorPageProps) {
         </span>
         <HowOftenItCounts multiplier={round.multiplier} />
       </p>
-      <section aria-label="Runde" className="flex min-h-0 flex-1 items-center justify-center">
+      <section
+        aria-label="Runde"
+        className="relative flex min-h-0 flex-1 items-center justify-center"
+      >
+        <RoundStartBand large />
         <RoundSpectatorView round={round} />
       </section>
       <div className="grid items-center gap-2 rounded-lg border bg-card px-4 py-2 lg:grid-cols-2 lg:gap-10 lg:px-8 lg:py-6 lg:text-4xl">

@@ -134,7 +134,7 @@ class MatchAcceptanceTest {
       anna.addTestRound(10);
       anna.nextMessage();
       anna.startEvening();
-      anna.nextMessage();
+      anna.nextMessageOfType("roundStarted");
 
       anna.addTestRound(30);
 
@@ -340,8 +340,8 @@ class MatchAcceptanceTest {
     anna.nextMessage();
     ben.nextMessage();
     anna.startEvening();
-    anna.nextMessage();
-    ben.nextMessage();
+    anna.nextMessageOfType("roundStarted");
+    ben.nextMessageOfType("roundStarted");
     return code;
   }
 }

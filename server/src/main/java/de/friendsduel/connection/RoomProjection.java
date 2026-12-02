@@ -1,5 +1,6 @@
 package de.friendsduel.connection;
 
+import de.friendsduel.protocol.EveningFinished;
 import de.friendsduel.protocol.MatchView;
 import de.friendsduel.protocol.PauseView;
 import de.friendsduel.protocol.PlayerView;
@@ -8,6 +9,7 @@ import de.friendsduel.protocol.RoomOverview;
 import de.friendsduel.protocol.RoomSummaryView;
 import de.friendsduel.protocol.RoomView;
 import de.friendsduel.protocol.RoundEffectOccurred;
+import de.friendsduel.protocol.RoundStarted;
 import de.friendsduel.protocol.RoundTypeView;
 import de.friendsduel.protocol.RoundView;
 import de.friendsduel.protocol.ScoreChanged;
@@ -94,6 +96,10 @@ final class RoomProjection {
               : Optional.empty();
       case MatchEffect.ScoreChanged(Team team, int points) ->
           Optional.of(new ScoreChanged(team, points));
+      case MatchEffect.RoundStarted(int number, int of) ->
+          Optional.of(new RoundStarted(number, of));
+      case MatchEffect.EveningFinished(Optional<Team> winner) ->
+          Optional.of(new EveningFinished(winner.orElse(null)));
     };
   }
 

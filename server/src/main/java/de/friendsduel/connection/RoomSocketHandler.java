@@ -48,6 +48,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.BiFunction;
 import java.util.function.Function;
+import java.util.stream.Stream;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;
@@ -276,17 +277,9 @@ class RoomSocketHandler extends TextWebSocketHandler {
 
   private void changeRoomOf(
       WebSocketSession session, BiFunction<Room, Nickname, Room> changeByRequester) {
-    Seat seat = participants.seatOf(session);
-    inTurnOf(
-        seat.roomCode(),
-        () ->
-            participants.showToEveryoneIn(
-                changeKeepingTime(
-                        seat.roomCode(),
-                        room ->
-                            RoomChange.withoutEffects(
-                                changeByRequester.apply(room, seat.nickname())))
-                    .room()));
+    changeRoomAndTell(
+        session,
+        (room, requester) -> RoomChange.withoutEffects(changeByRequester.apply(room, requester)));
   }
 
   // Runs within the turn of the room, so no other change can come between finding and storing.
@@ -295,7 +288,12 @@ class RoomSocketHandler extends TextWebSocketHandler {
     RoomChange changed = change.apply(before);
     rooms.change(roomCode, room -> changed.room());
     scheduleRoundTimeUpIfNew(before, changed.room());
-    return changed;
+    return new RoomChange(
+        changed.room(),
+        Stream.concat(
+                changed.effects().stream(),
+                TransitionEffects.between(before, changed.room()).stream())
+            .toList());
   }
 
   private void showAndTell(RoomChange change) {
@@ -418,19 +416,18 @@ class RoomSocketHandler extends TextWebSocketHandler {
 
   private void leaveSeatBehind(WebSocketSession session, Seat seat) {
     if (participants.vacateSeatStillHeldBy(session)) {
-      Room room =
+      RoomChange change =
           changeKeepingTime(
-                  seat.roomCode(),
-                  found ->
-                      RoomChange.withoutEffects(
-                          found
-                              .withPlayerAway(seat.nickname(), clock.instant())
-                              .withNextRoundIfEveryConnectedPlayerIsReady(
-                                  clock.instant(), roundTypes)))
-              .room();
-      scheduleAdminHandoverIfPending(room);
-      scheduleDeletionIfAbandoned(room);
-      participants.showToEveryoneIn(room);
+              seat.roomCode(),
+              found ->
+                  RoomChange.withoutEffects(
+                      found
+                          .withPlayerAway(seat.nickname(), clock.instant())
+                          .withNextRoundIfEveryConnectedPlayerIsReady(
+                              clock.instant(), roundTypes)));
+      scheduleAdminHandoverIfPending(change.room());
+      scheduleDeletionIfAbandoned(change.room());
+      showAndTell(change);
     }
   }
 

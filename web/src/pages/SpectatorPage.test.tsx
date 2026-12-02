@@ -215,6 +215,23 @@ describe('SpectatorPage', () => {
     )
   })
 
+  it('puts the winning team under a spotlight in its own frame of stage lights', () => {
+    render(
+      <SpectatorPage
+        room={{
+          ...roundSeenByAScreen,
+          phase: 'RESULT',
+          match: { ...roundSeenByAScreen.match!, winner: 'RED' },
+        }}
+        serverClockOffset={0}
+      />,
+    )
+
+    const red = within(screen.getByRole('group', { name: 'Rot 10' }))
+    expect(red.getByTestId('winner-spotlight')).toBeInTheDocument()
+    expect(red.getByTestId('stage-lights')).toBeInTheDocument()
+  })
+
   it('shows a tie as such and says when the last round was skipped', () => {
     render(
       <SpectatorPage

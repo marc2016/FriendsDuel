@@ -1,10 +1,12 @@
 import { AdminBar, type InterventionControls } from '@/components/AdminBar'
+import { BuzzShockwave } from '@/components/BuzzShockwave'
 import { Buzzer } from '@/components/Buzzer'
 import { HowOftenItCounts } from '@/components/HowOftenItCounts'
 import { PauseNotice } from '@/components/PauseNotice'
 import { Problem } from '@/components/Problem'
 import { RemainingTime } from '@/components/RemainingTime'
 import { RoundPhoneView } from '@/components/RoundPhoneView'
+import { RoundStartBand } from '@/components/RoundStartBand'
 import { Scoreboard } from '@/components/Scoreboard'
 import { Stage } from '@/components/Stage'
 import { StageLights } from '@/components/StageLights'
@@ -53,7 +55,8 @@ export function MatchPage({
           <HowOftenItCounts multiplier={round.multiplier} />
         </p>
         {match.pause && <PauseNotice pause={match.pause} teams={room.teams} />}
-        <section aria-label="Runde" className="flex flex-1 flex-col justify-center">
+        <section aria-label="Runde" className="relative flex flex-1 flex-col justify-center">
+          <RoundStartBand />
           <RoundPhoneView round={round} />
         </section>
         <div className="flex flex-col gap-2 rounded-lg border bg-card px-4 py-2">
@@ -72,6 +75,7 @@ export function MatchPage({
           {round.allowedActions.includes('BUZZ') && <Buzzer team={ownTeam} onBuzz={onBuzz} />}
         </section>
       </main>
+      <BuzzShockwave teams={room.teams} />
       {viewerIsAdmin && (
         <div className="mx-auto w-full max-w-md px-4 pb-6">
           <AdminBar room={room} controls={interventions} problem={problem} />

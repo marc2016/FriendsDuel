@@ -33,7 +33,7 @@ test('two evenings in a row in the same room, the first with two rounds', async 
 
   await anna.getByRole('button', { name: 'Abend starten' }).click()
   for (const page of [anna, ben]) {
-    await expect(page.getByText('Runde 1 von 2')).toBeVisible()
+    await expect(page.getByText('Runde 1 von 2', { exact: true })).toBeVisible()
   }
   await ben.getByRole('button', { name: 'Buzzer' }).click()
 
@@ -47,7 +47,7 @@ test('two evenings in a row in the same room, the first with two rounds', async 
   await ben.getByRole('button', { name: 'Bereit' }).click()
 
   for (const page of [anna, ben]) {
-    await expect(page.getByText('Runde 2 von 2')).toBeVisible()
+    await expect(page.getByText('Runde 2 von 2', { exact: true })).toBeVisible()
     await expect(page.getByText('Zählt ×3')).toBeVisible()
   }
   await anna.getByRole('button', { name: 'Buzzer' }).click()
@@ -70,14 +70,14 @@ test('two evenings in a row in the same room, the first with two rounds', async 
   await anna.getByRole('button', { name: 'Abend starten' }).click()
 
   for (const page of [anna, ben]) {
-    await expect(page.getByText('Runde 1 von 2')).toBeVisible()
+    await expect(page.getByText('Runde 1 von 2', { exact: true })).toBeVisible()
     await expect(scoreboardOf(page)).toHaveText(/Rot\s*0.*Blau\s*0/)
   }
   await ben.getByRole('button', { name: 'Buzzer' }).click()
   await expect(upcomingOn(anna)).toContainText('Runde 2 von 2')
   await expect(ben.getByRole('button', { name: 'Nächste Runde starten' })).toBeHidden()
   await anna.getByRole('button', { name: 'Nächste Runde starten' }).click()
-  await expect(ben.getByText('Runde 2 von 2')).toBeVisible()
+  await expect(ben.getByText('Runde 2 von 2', { exact: true })).toBeVisible()
   await ben.getByRole('button', { name: 'Buzzer' }).click()
 
   for (const page of [anna, ben]) {
@@ -100,18 +100,18 @@ test('a latecomer watches the running round without a buzzer, and a closed and r
   const invitation = await invitationLink(anna).textContent()
   await addTestRound(anna, 30)
   await anna.getByRole('button', { name: 'Abend starten' }).click()
-  await expect(ben.getByText('Runde 1 von 1')).toBeVisible()
+  await expect(ben.getByText('Runde 1 von 1', { exact: true })).toBeVisible()
 
   await cleo.goto(invitation!)
   await expect(cleo.getByRole('heading', { name: /^Raum / })).toBeVisible()
   await joinRoom(cleo, 'Cleo', 'Blau')
-  await expect(cleo.getByText('Runde 1 von 1')).toBeVisible()
+  await expect(cleo.getByText('Runde 1 von 1', { exact: true })).toBeVisible()
   await expect(cleo.getByRole('button', { name: 'Buzzer' })).toBeHidden()
 
   await ben.close()
   const benAgain = await benDevice.newPage()
   await benAgain.goto('/')
-  await expect(benAgain.getByText('Runde 1 von 1')).toBeVisible()
+  await expect(benAgain.getByText('Runde 1 von 1', { exact: true })).toBeVisible()
   await benAgain.getByRole('button', { name: 'Buzzer' }).click()
 
   for (const page of [anna, cleo, benAgain]) {

@@ -85,7 +85,7 @@ test('on a 1920 × 1080 screen the lobby, a test round and the result fit withou
 
   await addTestRound(anna, 30)
   await anna.getByRole('button', { name: 'Abend starten' }).click()
-  await expect(screen.getByText('Runde 1 von 1')).toBeVisible()
+  await expect(screen.getByText('Runde 1 von 1', { exact: true })).toBeVisible()
   await expect(screen.getByRole('timer', { name: 'Restzeit' })).toBeInViewport({ ratio: 1 })
   await expectAllInViewWithoutScrolling(screen, 'Punktestand', 'Runde', 'Raum-Code')
   await expectTextContrastOfAtLeast4_5(screen, SCORE_DIGITS)
@@ -118,7 +118,7 @@ test('two screens follow an evening of two phones, and a screen that lost its co
 
   await anna.getByRole('button', { name: 'Abend starten' }).click()
   for (const page of [anna, ben, screen, secondScreen]) {
-    await expect(page.getByText('Runde 1 von 2')).toBeVisible()
+    await expect(page.getByText('Runde 1 von 2', { exact: true })).toBeVisible()
   }
   await connectionOfScreen.cut()
   await ben.getByRole('button', { name: 'Buzzer' }).click()
@@ -135,7 +135,7 @@ test('two screens follow an evening of two phones, and a screen that lost its co
   await expect(screen.getByText('Bereit: Anna')).toBeVisible()
   await ben.getByRole('button', { name: 'Bereit' }).click()
   for (const page of [screen, secondScreen]) {
-    await expect(page.getByText('Runde 2 von 2')).toBeVisible()
+    await expect(page.getByText('Runde 2 von 2', { exact: true })).toBeVisible()
   }
   await anna.getByRole('button', { name: 'Buzzer' }).click()
   for (const page of [anna, ben, screen, secondScreen]) {
@@ -159,7 +159,7 @@ test('a spectator view opened on a 360 × 640 phone does not scroll sideways', a
 
   await addTestRound(anna, 30)
   await anna.getByRole('button', { name: 'Abend starten' }).click()
-  await expect(screen.getByText('Runde 1 von 1')).toBeVisible()
+  await expect(screen.getByText('Runde 1 von 1', { exact: true })).toBeVisible()
   await expectNoHorizontalScrolling(screen)
 
   await ben.getByRole('button', { name: 'Buzzer' }).click()

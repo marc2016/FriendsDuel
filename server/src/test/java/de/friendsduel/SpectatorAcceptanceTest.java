@@ -86,7 +86,7 @@ class SpectatorAcceptanceTest {
       watchRoomOfAnnaInRedAndBenInBlue(screen, anna, ben);
       anna.addTestRound(10);
       anna.startEvening();
-      skipViews(2, screen);
+      screen.nextMessageOfType("roundStarted");
 
       screen.buzz();
       screen.setScore("BLUE", 500);
@@ -139,8 +139,8 @@ class SpectatorAcceptanceTest {
       watchRoomOfAnnaInRedAndBenInBlue(screen, anna, ben);
       anna.addTestRound(10);
       anna.startEvening();
-      skipViews(3, anna);
-      skipViews(2, screen);
+      anna.nextMessageOfType("roundStarted");
+      screen.nextMessageOfType("roundStarted");
 
       ben.buzz();
 

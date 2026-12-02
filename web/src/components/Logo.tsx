@@ -39,10 +39,7 @@ export function Logo({ shape = 'full', className }: LogoProps) {
       role="img"
       aria-label="FriendsDuel"
       viewBox="0 0 200 222"
-      className={cn(
-        'h-[2.6em] w-auto overflow-visible font-display motion-safe:animate-logo-float',
-        className,
-      )}
+      className={cn('h-[2.6em] w-auto overflow-visible motion-safe:animate-logo-float', className)}
     >
       <defs>
         <clipPath id={shieldInside}>
@@ -61,9 +58,11 @@ export function Logo({ shape = 'full', className }: LogoProps) {
         <rect x="93" y="0" width="14" height="222" fill="var(--gold)" />
         <ellipse cx="70" cy="70" rx="70" ry="40" fill="#ffffff" opacity="0.14" />
       </g>
-      <circle cx="100" cy="118" r="36" fill="var(--gold)" strokeWidth="4" {...OUTLINE} />
-      <circle cx="100" cy="118" r="27" fill="var(--ink)" />
-      <path data-testid="crest-medal" d={VS_LETTERS} fill="var(--gold)" />
+      <g data-testid="crest-medal">
+        <circle cx="100" cy="118" r="36" fill="var(--gold)" strokeWidth="4" {...OUTLINE} />
+        <circle cx="100" cy="118" r="27" fill="var(--ink)" />
+        <path d={VS_LETTERS} fill="var(--gold)" />
+      </g>
       {shape === 'full' && <Banner />}
       {STARS.map((star, place) => (
         <g

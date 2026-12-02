@@ -40,6 +40,10 @@ async function startEveningOfAnnaAndBen(anna: Page, browser: Browser, roundPoint
   await anna.getByRole('button', { name: 'Abend starten' }).click()
 }
 
+function escapeRegExp(text: string) {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+}
+
 test('start page is a deep blue stage that fits a 360 × 640 phone with readable text', async ({
   page,
 }) => {
@@ -66,12 +70,16 @@ test('the main action on the start page shines in gold', async ({ page }) => {
   await expect(openRoomButton).toHaveCSS('box-shadow', /rgba\(255, 200, 61/)
 })
 
-test('the logo heading the start page is set in the Anton show typeface', async ({ page }) => {
+test('the crest heading the start page shows its VS medal and its FRIENDSDUEL banner', async ({
+  page,
+}) => {
   await page.goto('/')
 
-  await expect(
-    page.getByRole('heading', { name: 'FriendsDuel' }).getByRole('img', { name: 'FriendsDuel' }),
-  ).toHaveCSS('font-family', /Anton/)
+  const crest = page
+    .getByRole('heading', { name: 'FriendsDuel' })
+    .getByRole('img', { name: 'FriendsDuel' })
+  await expect(crest.getByTestId('crest-medal')).toBeVisible()
+  await expect(crest.getByTestId('crest-banner')).toBeVisible()
 })
 
 test('the logo on start page and lobby floats while animations are on and stands still while they are off', async ({
@@ -465,10 +473,6 @@ test('the score is a light board of glowing digits in the team colour on a dark 
     await expect(board.getByText('0')).toHaveCSS('text-shadow', new RegExp(escapeRegExp(colour)))
   }
 })
-
-function escapeRegExp(text: string) {
-  return text.replace(/[()]/g, '\\$&')
-}
 
 test('the buzzer is a shiny red mushroom button with a ring and a light edge', async ({
   page,

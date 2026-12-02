@@ -72,6 +72,16 @@ describe('RoundBreakPage', () => {
     expect(upcoming).toHaveTextContent('40 Punkte')
   })
 
+  it('stands on the studio stage together with the control bar of the room admin', () => {
+    renderRoundBreak({ room: seenBy(roomInRoundBreak, 'Anna') })
+
+    const stage = screen.getByTestId('stage')
+    expect(within(stage).getByRole('main')).toBeInTheDocument()
+    expect(
+      within(stage).getByRole('region', { name: 'Bedienleiste Raum-Admin' }),
+    ).toBeInTheDocument()
+  })
+
   it('frames the score with stage lights', () => {
     renderRoundBreak()
 

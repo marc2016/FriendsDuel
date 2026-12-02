@@ -13,6 +13,12 @@ describe('HomePage', () => {
     ).toBeInTheDocument()
   })
 
+  it('stands on the studio stage', () => {
+    render(<HomePage onOpenRoom={vi.fn()} onFindRoom={vi.fn()} />)
+
+    expect(within(screen.getByTestId('stage')).getByRole('main')).toBeInTheDocument()
+  })
+
   it('asks to open a room with the entered nickname and the chosen team', async () => {
     const user = userEvent.setup()
     const onOpenRoom = vi.fn()

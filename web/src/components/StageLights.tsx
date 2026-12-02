@@ -8,7 +8,10 @@ export function StageLights({ children, className }: { children: ReactNode; clas
   return (
     <div
       data-testid="stage-lights"
-      className={cn('relative rounded-xl border-2 border-gold bg-card shadow-glow', className)}
+      className={cn(
+        'relative rounded-xl border-2 border-gold bg-card shadow-glow-mirrored',
+        className,
+      )}
     >
       <LampRow className="top-0 -translate-y-1/2" />
       {children}

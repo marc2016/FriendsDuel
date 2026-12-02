@@ -143,4 +143,19 @@ describe('SiteAdminPage', () => {
         .map((room) => room.getAttribute('aria-label')),
     ).toEqual(['Raum K7PQM', 'Raum ZX3RT'])
   })
+
+  it('shows the compact FriendsDuel crest without the banner', () => {
+    render(<SiteAdminPage onSignIn={() => {}} onCloseRoom={() => {}} />)
+
+    const crest = screen.getByRole('img', { name: 'FriendsDuel' })
+    expect(within(crest).getByTestId('crest-medal')).toBeInTheDocument()
+    expect(within(crest).queryByTestId('crest-banner')).not.toBeInTheDocument()
+  })
+
+  it('keeps the plain look without the studio stage', () => {
+    render(<SiteAdminPage onSignIn={() => {}} onCloseRoom={() => {}} />)
+
+    expect(screen.getByRole('main')).toBeInTheDocument()
+    expect(screen.queryByTestId('stage')).not.toBeInTheDocument()
+  })
 })

@@ -4,6 +4,7 @@ import { Logo } from '@/components/Logo'
 import { PlayerActions, type PlayerControls } from '@/components/PlayerActions'
 import { Playlist, type PlaylistControls } from '@/components/Playlist'
 import { Problem } from '@/components/Problem'
+import { Stage } from '@/components/Stage'
 import { StageLights } from '@/components/StageLights'
 import { Button } from '@/components/ui/button'
 import { usePlayerEntered } from '@/connection/entrances'
@@ -35,34 +36,36 @@ export function LobbyPage({
   const viewerIsAdmin = viewerIn(room).admin
 
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-4 px-4 py-6">
-      <Logo className="self-center text-3xl" />
-      <StageLights>
-        <dl className="flex flex-col gap-1 p-5 text-center text-card-foreground">
-          <dt className="text-sm text-muted-foreground">Raum-Code</dt>
-          <dd className="font-display text-6xl tracking-widest text-gold">{room.code}</dd>
-          <dt className="mt-3 text-sm text-muted-foreground">Einladungslink</dt>
-          <dd className="text-sm break-all select-all">{invitationLink(room.code)}</dd>
-        </dl>
-      </StageLights>
-      <div className="grid grid-cols-2 gap-3">
-        {room.teams.map((team) => (
-          <TeamPanel
-            key={team.id}
-            team={team}
-            otherTeam={room.teams.find((other) => other.id !== team.id)!}
-            onChangeHere={() => onChangeTeam(team.id)}
-            adminControls={viewerIsAdmin ? { onRemovePlayer, onMovePlayer } : undefined}
-          />
-        ))}
-      </div>
-      <Playlist room={room} controls={viewerIsAdmin ? playlistControls : undefined} />
-      {viewerIsAdmin && <Button onClick={onStartMatch}>Abend starten</Button>}
-      {problem && <Problem>{problem}</Problem>}
-      <Button variant="secondary" className="mt-auto" onClick={onLeave}>
-        Raum verlassen
-      </Button>
-    </main>
+    <Stage>
+      <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-4 px-4 py-6">
+        <Logo className="self-center text-3xl" />
+        <StageLights>
+          <dl className="flex flex-col gap-1 p-5 text-center text-card-foreground">
+            <dt className="text-sm text-muted-foreground">Raum-Code</dt>
+            <dd className="font-display text-6xl tracking-widest text-gold">{room.code}</dd>
+            <dt className="mt-3 text-sm text-muted-foreground">Einladungslink</dt>
+            <dd className="text-sm break-all select-all">{invitationLink(room.code)}</dd>
+          </dl>
+        </StageLights>
+        <div className="grid grid-cols-2 gap-3">
+          {room.teams.map((team) => (
+            <TeamPanel
+              key={team.id}
+              team={team}
+              otherTeam={room.teams.find((other) => other.id !== team.id)!}
+              onChangeHere={() => onChangeTeam(team.id)}
+              adminControls={viewerIsAdmin ? { onRemovePlayer, onMovePlayer } : undefined}
+            />
+          ))}
+        </div>
+        <Playlist room={room} controls={viewerIsAdmin ? playlistControls : undefined} />
+        {viewerIsAdmin && <Button onClick={onStartMatch}>Abend starten</Button>}
+        {problem && <Problem>{problem}</Problem>}
+        <Button variant="secondary" className="mt-auto" onClick={onLeave}>
+          Raum verlassen
+        </Button>
+      </main>
+    </Stage>
   )
 }
 
@@ -85,7 +88,7 @@ function TeamPanel({ team, otherTeam, onChangeHere, adminControls }: TeamPanelPr
         colours.panel,
       )}
     >
-      <h2 className={cn('font-display text-2xl tracking-wide uppercase', colours.name)}>
+      <h2 className={cn('title-band font-display text-2xl tracking-wide uppercase', colours.name)}>
         {team.name}
       </h2>
       {team.players.length === 0 && (

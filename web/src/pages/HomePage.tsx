@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { Logo } from '@/components/Logo'
 import { Problem } from '@/components/Problem'
 import { SeatForm } from '@/components/SeatForm'
+import { Stage } from '@/components/Stage'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -30,44 +31,46 @@ export function HomePage({ onOpenRoom, onFindRoom, problem, notice }: HomePagePr
   }
 
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center gap-8 px-4 py-8">
-      <header className="flex flex-col items-center gap-3 text-center">
-        <h1 className="flex justify-center">
-          <Logo className="text-5xl" />
-        </h1>
-        <p className="text-muted-foreground">Zwei Teams, ein Abend, ein Sieger.</p>
-      </header>
-      {notice && (
-        <p role="status" className="rounded-lg border bg-card p-4 text-card-foreground">
-          {notice}
-        </p>
-      )}
-      <form
-        aria-label="Mit Code beitreten"
-        onSubmit={findRoom}
-        className="flex flex-col gap-3 rounded-lg border bg-card p-5 text-card-foreground"
-      >
-        <Label htmlFor="code">Raum-Code</Label>
-        <div className="flex gap-3">
-          <Input
-            id="code"
-            value={code}
-            onChange={(event) => setCode(event.target.value)}
-            autoComplete="off"
-            autoCapitalize="characters"
-            className="font-mono tracking-widest uppercase"
-          />
-          <Button type="submit" variant="secondary" size="lg">
-            Raum suchen
-          </Button>
-        </div>
-        {problem && lastAttempt === 'findRoom' && <Problem>{problem}</Problem>}
-      </form>
-      <SeatForm
-        submitLabel="Raum eröffnen"
-        onSubmit={openRoom}
-        problem={lastAttempt === 'openRoom' ? problem : undefined}
-      />
-    </main>
+    <Stage>
+      <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center gap-8 px-4 py-8">
+        <header className="flex flex-col items-center gap-3 text-center">
+          <h1 className="flex justify-center">
+            <Logo className="text-5xl" />
+          </h1>
+          <p className="text-muted-foreground">Zwei Teams, ein Abend, ein Sieger.</p>
+        </header>
+        {notice && (
+          <p role="status" className="rounded-lg border bg-card p-4 text-card-foreground">
+            {notice}
+          </p>
+        )}
+        <form
+          aria-label="Mit Code beitreten"
+          onSubmit={findRoom}
+          className="flex flex-col gap-3 rounded-lg border bg-card p-5 text-card-foreground"
+        >
+          <Label htmlFor="code">Raum-Code</Label>
+          <div className="flex gap-3">
+            <Input
+              id="code"
+              value={code}
+              onChange={(event) => setCode(event.target.value)}
+              autoComplete="off"
+              autoCapitalize="characters"
+              className="font-mono tracking-widest uppercase"
+            />
+            <Button type="submit" variant="secondary" size="lg">
+              Raum suchen
+            </Button>
+          </div>
+          {problem && lastAttempt === 'findRoom' && <Problem>{problem}</Problem>}
+        </form>
+        <SeatForm
+          submitLabel="Raum eröffnen"
+          onSubmit={openRoom}
+          problem={lastAttempt === 'openRoom' ? problem : undefined}
+        />
+      </main>
+    </Stage>
   )
 }

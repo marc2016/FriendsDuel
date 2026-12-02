@@ -1,7 +1,12 @@
 import { useLatestShowMoment } from '@/connection/showMoments'
-import type { TeamScoreView } from '@/generated/messages'
+import type { Team, TeamScoreView } from '@/generated/messages'
 import { TEAM_COLOURS } from '@/lib/teamColours'
 import { cn } from '@/lib/utils'
+
+const DIGIT_GLOW: Record<Team, string> = {
+  RED: '[text-shadow:0_0_10px_var(--team-red)]',
+  BLUE: '[text-shadow:0_0_10px_var(--team-blue)]',
+}
 
 type ScoreboardProps = {
   scores: TeamScoreView[]
@@ -24,15 +29,24 @@ function TeamScore({ score, large }: { score: TeamScoreView; large: boolean }) {
   )
   return (
     <div
+      data-testid="team-score"
       className={cn(
-        'flex items-baseline justify-between rounded-lg border border-t-4 bg-card px-4 py-2',
-        large && 'lg:border-t-8 lg:px-8 lg:py-4',
-        TEAM_COLOURS[score.team].panel,
+        'relative flex items-baseline justify-between rounded-lg px-4 pt-3 pb-2',
+        large && 'lg:px-8 lg:pt-6 lg:pb-4',
       )}
     >
       <span
+        aria-hidden="true"
+        data-testid="light-board"
         className={cn(
-          'font-display text-lg tracking-wide uppercase',
+          'light-board border border-t-4',
+          large && 'lg:border-t-8',
+          TEAM_COLOURS[score.team].panel,
+        )}
+      />
+      <span
+        className={cn(
+          'relative font-display text-lg tracking-wide uppercase',
           large && 'lg:text-5xl',
           TEAM_COLOURS[score.team].name,
         )}
@@ -42,7 +56,8 @@ function TeamScore({ score, large }: { score: TeamScoreView; large: boolean }) {
       <span
         key={change?.id ?? 'unchanged'}
         className={cn(
-          'font-display text-4xl tabular-nums',
+          'relative font-display text-4xl tabular-nums',
+          DIGIT_GLOW[score.team],
           large && 'lg:text-8xl',
           change && 'motion-safe:animate-pop',
         )}

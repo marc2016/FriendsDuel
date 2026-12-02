@@ -63,6 +63,16 @@ describe('MatchPage', () => {
     expect(screen.getByText('Zählt ×2')).toBeInTheDocument()
   })
 
+  it('stands on the studio stage together with the control bar of the room admin', () => {
+    renderMatch({ room: seenBy(roomInRound, 'Anna') })
+
+    const stage = screen.getByTestId('stage')
+    expect(within(stage).getByRole('main')).toBeInTheDocument()
+    expect(
+      within(stage).getByRole('region', { name: 'Bedienleiste Raum-Admin' }),
+    ).toBeInTheDocument()
+  })
+
   it('frames the score with stage lights', () => {
     renderMatch()
 

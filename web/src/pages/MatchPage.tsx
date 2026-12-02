@@ -6,6 +6,7 @@ import { Problem } from '@/components/Problem'
 import { RemainingTime } from '@/components/RemainingTime'
 import { RoundPhoneView } from '@/components/RoundPhoneView'
 import { Scoreboard } from '@/components/Scoreboard'
+import { Stage } from '@/components/Stage'
 import { StageLights } from '@/components/StageLights'
 import { useRoundStarted } from '@/connection/entrances'
 import type { RoomView } from '@/generated/messages'
@@ -35,7 +36,7 @@ export function MatchPage({
   const viewerIsAdmin = viewerIn(room).admin
 
   return (
-    <>
+    <Stage>
       <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-4 px-4 py-4">
         <StageLights className="p-3">
           <Scoreboard scores={match.scores} />
@@ -76,6 +77,6 @@ export function MatchPage({
           <AdminBar room={room} controls={interventions} problem={problem} />
         </div>
       )}
-    </>
+    </Stage>
   )
 }

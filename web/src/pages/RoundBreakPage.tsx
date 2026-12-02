@@ -4,6 +4,7 @@ import { PauseNotice } from '@/components/PauseNotice'
 import { Problem } from '@/components/Problem'
 import { RoundSkippedNotice } from '@/components/RoundSkippedNotice'
 import { Scoreboard } from '@/components/Scoreboard'
+import { Stage } from '@/components/Stage'
 import { StageLights } from '@/components/StageLights'
 import { Button } from '@/components/ui/button'
 import type { RoomView } from '@/generated/messages'
@@ -30,7 +31,7 @@ export function RoundBreakPage({
   const self = viewerIn(room)
 
   return (
-    <>
+    <Stage>
       <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-4 px-4 py-4">
         <StageLights className="p-3">
           <Scoreboard scores={match.scores} />
@@ -72,6 +73,6 @@ export function RoundBreakPage({
           <AdminBar room={room} controls={interventions} problem={problem} />
         </div>
       )}
-    </>
+    </Stage>
   )
 }

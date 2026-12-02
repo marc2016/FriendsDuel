@@ -60,6 +60,12 @@ describe('ResultPage', () => {
     )
   })
 
+  it('stands on the studio stage', () => {
+    render(<ResultPage room={roomWithResult} onReturnToLobby={vi.fn()} />)
+
+    expect(within(screen.getByTestId('stage')).getByRole('main')).toBeInTheDocument()
+  })
+
   it('frames the winner and the final score with stage lights', () => {
     render(<ResultPage room={roomWithResult} onReturnToLobby={vi.fn()} />)
 

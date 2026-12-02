@@ -1,6 +1,6 @@
 import { render, screen, within } from '@testing-library/react'
 import type { RoomView } from '@/generated/messages'
-import { SpectatorPage } from './SpectatorPage'
+import { SpectatorPage, SpectatorWaitingPage } from './SpectatorPage'
 
 const lobbySeenByAScreen: RoomView = {
   type: 'roomView',
@@ -111,6 +111,18 @@ describe('SpectatorPage', () => {
     }
   })
 
+  it('stands on the studio stage in the lobby as during a round', () => {
+    const { rerender } = render(<SpectatorPage room={lobbySeenByAScreen} serverClockOffset={0} />)
+    expect(
+      within(screen.getByTestId('stage')).getByRole('main', { name: 'Zuschaueransicht' }),
+    ).toBeInTheDocument()
+
+    rerender(<SpectatorPage room={roundSeenByAScreen} serverClockOffset={0} />)
+    expect(
+      within(screen.getByTestId('stage')).getByRole('main', { name: 'Zuschaueransicht' }),
+    ).toBeInTheDocument()
+  })
+
   it('offers neither buzzer nor input field nor admin functions while a round runs', () => {
     render(<SpectatorPage room={roundSeenByAScreen} serverClockOffset={0} />)
 
@@ -219,5 +231,15 @@ describe('SpectatorPage', () => {
     expect(screen.getByRole('region', { name: 'Letzte Runde' })).toHaveTextContent(
       'Der Raum-Admin hat die Runde übersprungen.',
     )
+  })
+
+  it('waits for the room on the studio stage with the full crest', () => {
+    render(<SpectatorWaitingPage code="K7PQM" />)
+
+    const stage = screen.getByTestId('stage')
+    expect(within(stage).getByRole('status')).toHaveTextContent('Verbinde mit Raum K7PQM')
+    expect(
+      within(within(stage).getByRole('img', { name: 'FriendsDuel' })).getByTestId('crest-banner'),
+    ).toBeInTheDocument()
   })
 })

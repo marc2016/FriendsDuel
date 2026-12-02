@@ -37,7 +37,7 @@ export function SiteAdminPage({
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-8 px-4 py-8">
       <header className="flex flex-col items-center gap-3 text-center">
-        <Logo className="text-4xl" />
+        <Logo shape="compact" className="text-4xl" />
         <h1 className="font-display text-2xl tracking-wide uppercase">Admin-Bereich</h1>
       </header>
       {rooms ? (

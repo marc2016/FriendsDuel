@@ -1,9 +1,9 @@
 import type { Team } from '@/generated/messages'
 import { cn } from '@/lib/utils'
 
-const BUZZER_COLOURS: Record<Team, string> = {
-  RED: 'bg-team-red shadow-[0_0_32px_var(--team-red)]',
-  BLUE: 'bg-team-blue shadow-[0_0_32px_var(--team-blue)]',
+const RING_COLOURS: Record<Team, string> = {
+  RED: '[--buzzer-ring:var(--team-red)]',
+  BLUE: '[--buzzer-ring:var(--team-blue)]',
 }
 
 export function Buzzer({ team, onBuzz }: { team: Team; onBuzz: () => void }) {
@@ -12,8 +12,8 @@ export function Buzzer({ team, onBuzz }: { team: Team; onBuzz: () => void }) {
       type="button"
       onClick={onBuzz}
       className={cn(
-        'size-40 rounded-full font-display text-3xl tracking-wide text-ink uppercase outline-none focus-visible:ring-4 focus-visible:ring-ring',
-        BUZZER_COLOURS[team],
+        'size-40 rounded-full bg-team-red font-display text-3xl tracking-wide text-ink uppercase shadow-[var(--shadow-buzzer-cap),0_0_0_6px_var(--ink),0_0_0_10px_var(--buzzer-ring),0_0_32px_var(--buzzer-ring)] outline-none focus-visible:ring-4 focus-visible:ring-ring active:translate-y-1',
+        RING_COLOURS[team],
       )}
     >
       Buzzer

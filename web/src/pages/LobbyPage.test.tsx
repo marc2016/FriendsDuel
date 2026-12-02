@@ -82,6 +82,12 @@ describe('LobbyPage', () => {
     expect(describedAs('Einladungslink')).toHaveTextContent(`${window.location.origin}/r/K7PQM`)
   })
 
+  it('stands on the studio stage', () => {
+    renderLobby()
+
+    expect(within(screen.getByTestId('stage')).getByRole('main')).toBeInTheDocument()
+  })
+
   it('shows the FriendsDuel logo', () => {
     renderLobby()
 

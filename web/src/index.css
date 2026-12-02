@@ -27,12 +27,26 @@
   --radius-lg: 0.75rem;
 }
 
+@custom-variant on-stage (&:where(.stage *));
+
 @theme {
   --shadow-glow: 0 0 18px #ffc83d8c;
+  --shadow-glow-mirrored: 0 0 18px #ffc83d8c, 0 28px 36px -14px rgb(255 200 61 / 0.35);
+  --shadow-buzzer-cap:
+    inset 0 4px 0 rgb(255 255 255 / 0.55), inset 0 1.75rem 1.5rem -1rem rgb(255 255 255 / 0.3),
+    inset 0 -8px 0 rgb(150 10 10 / 0.85);
+  --shadow-gloss-gold:
+    inset 0 1px 0 rgb(255 255 255 / 0.7), inset 0 0.75rem 0.6rem -0.5rem rgb(255 255 255 / 0.35),
+    inset 0 -3px 0 rgb(176 112 0 / 0.9), 0 0 18px #ffc83d8c;
+  --shadow-gloss:
+    inset 0 1px 0 rgb(255 255 255 / 0.3), inset 0 0.75rem 0.6rem -0.5rem rgb(255 255 255 / 0.08),
+    inset 0 -3px 0 rgb(2 5 25 / 0.6), 0 4px 10px rgb(2 5 25 / 0.5);
   --animate-pop: pop 600ms cubic-bezier(0.2, 1.6, 0.4, 1);
 
   --animate-logo-float: logo-float 2.6s ease-in-out infinite alternate;
   --animate-lamp-chase: lamp-chase 2.4s ease-in-out infinite;
+  --animate-star-twinkle: star-twinkle 3.2s ease-in-out infinite;
+  --animate-spotlight-sweep: spotlight-sweep 9s ease-in-out infinite alternate;
 
   @keyframes logo-float {
     0% {
@@ -50,6 +64,28 @@
     }
     50% {
       opacity: 1;
+    }
+  }
+
+  @keyframes star-twinkle {
+    0%,
+    80%,
+    100% {
+      scale: 1;
+      filter: brightness(1);
+    }
+    88% {
+      scale: 1.18;
+      filter: brightness(1.35);
+    }
+  }
+
+  @keyframes spotlight-sweep {
+    0% {
+      rotate: calc(var(--spotlight-tilt) - 12deg);
+    }
+    100% {
+      rotate: calc(var(--spotlight-tilt) + 12deg);
     }
   }
 
@@ -108,6 +144,78 @@
     flex: none;
     border-radius: 9999px;
     background: radial-gradient(circle at 35% 35%, #fffbe0, var(--gold) 45%, var(--amber));
-    box-shadow: 0 0 6px var(--amber);
+    box-shadow:
+      0 0 6px var(--amber),
+      0 0 14px rgb(255 200 61 / 0.45);
+  }
+
+  .title-band {
+    margin-inline: -1rem;
+    padding: 0.25rem 1.25rem;
+    border-block: 2px solid var(--gold);
+    background-color: var(--ink);
+    box-shadow: 0 4px 10px rgb(2 5 25 / 0.5);
+    text-align: center;
+    clip-path: polygon(0 0, 100% 0, calc(100% - 0.6rem) 50%, 100% 100%, 0 100%, 0.6rem 50%);
+  }
+
+  .light-board {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background-color: var(--ink);
+    box-shadow: inset 0 2px 10px rgb(0 0 0 / 0.6);
+    mask-image: radial-gradient(circle, transparent 0.75px, #000 1.25px);
+    mask-size: 6px 6px;
+  }
+
+  .stage .bg-card {
+    border-color: rgb(255 200 61 / 0.45);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.22),
+      inset 0 3rem 3rem -2.5rem rgb(255 255 255 / 0.07),
+      0 10px 24px rgb(2 5 25 / 0.55);
+  }
+
+  .stage-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    background: radial-gradient(
+      ellipse 120% 90% at 50% 35%,
+      transparent 55%,
+      rgb(2 5 25 / 0.65) 100%
+    );
+  }
+
+  .spotlight {
+    position: absolute;
+    top: -4%;
+    width: min(75vw, 56rem);
+    height: 110%;
+    translate: -50% 0;
+    transform-origin: 50% 0;
+    rotate: var(--spotlight-tilt);
+    clip-path: polygon(45% 0, 55% 0, 100% 100%, 0 100%);
+    background: radial-gradient(
+      ellipse 55% 90% at 50% 0%,
+      rgb(255 236 180 / 0.2),
+      rgb(255 236 180 / 0.06) 55%,
+      transparent 85%
+    );
+  }
+
+  .stage-floor {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 26%;
+    border-top: 1px solid rgb(255 200 61 / 0.18);
+    background:
+      radial-gradient(ellipse 70% 60% at 50% 0%, rgb(255 236 180 / 0.1), transparent 70%),
+      linear-gradient(to bottom, rgb(28 47 138 / 0.15), rgb(28 73 200 / 0.3));
   }
 }

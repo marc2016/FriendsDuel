@@ -5,6 +5,7 @@ import { RemainingTime } from '@/components/RemainingTime'
 import { RoundSkippedNotice } from '@/components/RoundSkippedNotice'
 import { RoundSpectatorView } from '@/components/RoundSpectatorView'
 import { Scoreboard } from '@/components/Scoreboard'
+import { Stage } from '@/components/Stage'
 import { StageLights } from '@/components/StageLights'
 import type { RoomView, TeamView } from '@/generated/messages'
 import { whoIsAtTurn } from '@/lib/atTurn'
@@ -20,27 +21,31 @@ type SpectatorPageProps = {
 
 export function SpectatorPage({ room, serverClockOffset }: SpectatorPageProps) {
   return (
-    <main
-      aria-label="Zuschaueransicht"
-      className="flex min-h-dvh flex-col gap-4 p-4 lg:h-dvh lg:gap-8 lg:p-10"
-    >
-      {room.phase === 'LOBBY' ? (
-        <SpectatorLobby room={room} />
-      ) : (
-        <SpectatorMatch room={room} serverClockOffset={serverClockOffset} />
-      )}
-    </main>
+    <Stage sweeping>
+      <main
+        aria-label="Zuschaueransicht"
+        className="flex min-h-dvh flex-col gap-4 p-4 lg:h-dvh lg:gap-8 lg:p-10"
+      >
+        {room.phase === 'LOBBY' ? (
+          <SpectatorLobby room={room} />
+        ) : (
+          <SpectatorMatch room={room} serverClockOffset={serverClockOffset} />
+        )}
+      </main>
+    </Stage>
   )
 }
 
 export function SpectatorWaitingPage({ code }: { code: string }) {
   return (
-    <main className="flex min-h-dvh flex-col items-center justify-center gap-6 p-4 text-center">
-      <Logo className="text-3xl lg:text-6xl" />
-      <p role="status" className="text-muted-foreground lg:text-4xl">
-        Verbinde mit Raum {code} …
-      </p>
-    </main>
+    <Stage sweeping>
+      <main className="flex min-h-dvh flex-col items-center justify-center gap-6 p-4 text-center">
+        <Logo className="text-3xl lg:text-6xl" />
+        <p role="status" className="text-muted-foreground lg:text-4xl">
+          Verbinde mit Raum {code} …
+        </p>
+      </main>
+    </Stage>
   )
 }
 

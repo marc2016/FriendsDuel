@@ -7,7 +7,7 @@ FriendsDuel trägt seit `add-room-platform` einen Spielshow-Look: tiefblaue Büh
 ## What Changes
 
 - **TV-Studio-Look:** Der bestehende Show-Look wird zum Fernsehstudio ausgebaut. Dazu gehören Licht von Scheinwerfern, ein Bühnenboden, Tiefe statt flacher Karten, glänzende Knöpfe, der Punktestand als Leuchttafel und Glühbirnenrahmen um die Show-Flächen. Das gilt für alle Seiten der Spieler und für die Zuschaueransicht, auch für die Lobby.
-- **Neues Logo als Wappen:** Ein Schild ist senkrecht in Rot und Blau geteilt, in der Mitte sitzt eine VS-Medaille, darunter ein goldenes Banner mit „FRIENDSDUEL“. Drei goldene Sterne stehen im Vordergrund über dem oberen Schildrand, der mittlere ist der größte. Für kleine Größen wie Browser-Symbol und App-Symbol gibt es eine vereinfachte Form ohne Banner. Das Wappen ersetzt das bisherige Logo überall.
+- **Neues Logo als Wappen:** Ein Schild ist senkrecht in Rot und Blau geteilt, in der Mitte sitzt eine VS-Medaille, darunter ein goldenes Banner mit „FRIENDSDUEL“. Drei goldene Sterne stehen im Vordergrund über dem oberen Schildrand, der mittlere ist der größte. Für kleine Größen wie das Browser-Symbol gibt es eine vereinfachte Form ohne Banner. Das Wappen ersetzt das bisherige Logo überall.
 - **Show-Momente:**
   - **Rundenstart:** eine Einblendung „Runde N“ mit einem Countdown 3-2-1. Er ist reine Darstellung: Die Zeitlimits laufen unverändert, und während ein Zeitlimit läuft, verdeckt er weder den Inhalt der Runde noch die Eingaben.
   - **Buzzer:** eine Schockwelle und ein kurzes Aufleuchten in der Teamfarbe.
@@ -37,7 +37,7 @@ Keine.
 
 ## Impact
 
-- **Oberfläche:** Erscheinungsbild aller Seiten der Spieler und der Zuschaueransicht, neues Logo samt Browser-Symbol, neue Show-Momente, Klangdateien, Tests für Aussehen und Bewegung.
+- **Oberfläche:** Erscheinungsbild aller Seiten der Spieler und der Zuschaueransicht, neues Logo samt Browser-Symbol, neue Show-Momente, im Browser erzeugte Klänge, Tests für Aussehen und Bewegung.
 - **Server:** Für Buzzer und Punkte gibt es schon Effekt-Nachrichten. Für Rundenstart und Sieg gibt es noch keine. Der Server bekommt sie möglicherweise dazu, damit diese Momente nur live spielen. Das entscheidet das Design. An Spielregeln und Ablauf ändert sich nichts.
 - **Dokumentation:** Das README erwähnt den Ton am Fernseher und wie man ihn freischaltet und stumm schaltet.
 - **Nicht betroffen:** Spielablauf, Räume, Teams, Fragenkatalog, Betrieb und Compose.

@@ -7,6 +7,7 @@ import {
   openRoom,
   phone,
   playersIn,
+  roundStartBandOf,
   scoreboardOf,
 } from './lobby'
 
@@ -159,10 +160,6 @@ test('a phone that reloads the result shows the same result without replaying th
   await expect(anna.getByTestId('confetti')).toHaveCount(0)
 })
 
-function roundStartBandOf(page: Page) {
-  return page.getByTestId('round-start-band')
-}
-
 test('a new round is announced by a band with a countdown while the buzzer stays usable, and not again after a reload', async ({
   browser,
 }) => {
@@ -191,6 +188,10 @@ test('a new round is announced by a band with a countdown while the buzzer stays
   await expect(anna.getByText('Runde 2 von 2', { exact: true })).toBeVisible()
   await expect(roundStartBandOf(anna)).toHaveCount(0)
 })
+
+function centreOf(box: { x: number; y: number; width: number; height: number }) {
+  return { x: box.x + box.width / 2, y: box.y + box.height / 2 }
+}
 
 type RecordingWindow = Window & { scoreOfBlau: [string, string][] }
 
@@ -242,10 +243,15 @@ test('a buzz sends a shockwave out of the buzzer, lets the edge glow in the team
     await expect(page.getByRole('button', { name: 'Buzzer' })).toBeVisible()
     await recordScoreOfBlau(page)
   }
+  const buzzerOfAnna = (await anna.getByRole('button', { name: 'Buzzer' }).boundingBox())!
 
   await ben.getByRole('button', { name: 'Buzzer' }).click()
 
   await expect(anna.getByTestId('shockwave')).toHaveCSS('animation-name', 'shockwave')
+  await expect(anna.getByTestId('shockwave')).toHaveCSS('animation-duration', '1s')
+  const shockwave = (await anna.getByTestId('shockwave').boundingBox())!
+  expect(centreOf(shockwave).x).toBeCloseTo(centreOf(buzzerOfAnna).x, -1)
+  expect(centreOf(shockwave).y).toBeCloseTo(centreOf(buzzerOfAnna).y, -1)
   await expect(anna.getByTestId('edge-glow')).toBeVisible()
   await expect(ben.getByTestId('shockwave')).toBeHidden()
   await expect(ben.getByTestId('edge-glow')).toBeVisible()

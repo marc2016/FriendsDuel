@@ -10,6 +10,7 @@ import {
   phone,
   playersIn,
   roomCode,
+  roundStartBandOf,
   scoreboardOf,
 } from './lobby'
 import {
@@ -89,7 +90,7 @@ test('on a 1920 × 1080 screen the lobby, a test round and the result fit withou
   await expect(screen.getByRole('timer', { name: 'Restzeit' })).toBeInViewport({ ratio: 1 })
   await expectAllInViewWithoutScrolling(screen, 'Punktestand', 'Runde', 'Raum-Code')
   // axe cannot judge text in the middle of the band's animation; the band leaves after two seconds.
-  await expect(screen.getByTestId('round-start-band')).toBeHidden()
+  await expect(roundStartBandOf(screen)).toBeHidden()
   await expectTextContrastOfAtLeast4_5(screen, SCORE_DIGITS)
 
   await ben.getByRole('button', { name: 'Buzzer' }).click()

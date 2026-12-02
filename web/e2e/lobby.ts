@@ -74,3 +74,7 @@ export async function addTestRound(page: Page, points: number) {
 export function scoreboardOf(page: Page) {
   return page.getByRole('region', { name: 'Punktestand' })
 }
+
+export function roundStartBandOf(page: Page) {
+  return page.getByTestId('round-start-band')
+}

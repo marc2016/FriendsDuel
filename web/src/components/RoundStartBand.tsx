@@ -30,7 +30,10 @@ export function RoundStartBand({ large = false }: { large?: boolean }) {
           <span
             key={digit}
             className="animate-countdown-step text-foreground [grid-area:1/1]"
-            style={{ animationDelay: `${step * COUNTDOWN_STEP_MILLIS}ms` }}
+            style={{
+              animationDelay: `${step * COUNTDOWN_STEP_MILLIS}ms`,
+              animationDuration: `${COUNTDOWN_STEP_MILLIS}ms`,
+            }}
           >
             {digit}
           </span>

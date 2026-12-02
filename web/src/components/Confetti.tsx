@@ -7,6 +7,8 @@ const PIECES = 80
 const GOLDEN_RATIO = 0.618_033_988_7
 const PLASTIC_RATIO = 0.754_877_666_2
 const LATEST_START_MILLIS = 1_200
+const SHORTEST_FALL_MILLIS = 2_200
+const LONGEST_FALL_MILLIS = 2_700
 const FALLING_MILLIS = 4_000
 const GOLD = 'var(--gold)'
 const TEAM_PIECE_COLOURS: Record<Team, string> = {
@@ -56,7 +58,7 @@ function scatteringOf(piece: number) {
   return {
     left: `${spread * 100}%`,
     animationDelay: `${start * LATEST_START_MILLIS}ms`,
-    animationDuration: `${2_200 + spread * 500}ms`,
+    animationDuration: `${SHORTEST_FALL_MILLIS + spread * (LONGEST_FALL_MILLIS - SHORTEST_FALL_MILLIS)}ms`,
     '--drift': `${(spread - 0.5) * 12}rem`,
     '--spin': `${360 + spread * 720}deg`,
   }

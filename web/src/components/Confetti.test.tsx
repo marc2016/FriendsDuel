@@ -25,6 +25,7 @@ describe('Confetti', () => {
     expect(screen.getAllByTestId('confetti-piece')).toHaveLength(80)
     expect(coloursOfThePieces()).toEqual(new Set(['var(--gold)', 'var(--team-red)']))
   })
+
   it('rains in gold and both team colours for a draw', () => {
     renderConfetti([{ id: 1, moment: { type: 'eveningFinished', winner: null } }])
 
@@ -32,6 +33,7 @@ describe('Confetti', () => {
       new Set(['var(--gold)', 'var(--team-red)', 'var(--team-blue)']),
     )
   })
+
   it('ends after about four seconds even when the next view of the room arrives meanwhile', () => {
     vi.useFakeTimers()
     try {

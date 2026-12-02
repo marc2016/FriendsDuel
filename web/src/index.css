@@ -47,10 +47,10 @@
   --animate-lamp-chase: lamp-chase 2.4s ease-in-out infinite;
   --animate-star-twinkle: star-twinkle 3.2s ease-in-out infinite;
   --animate-spotlight-sweep: spotlight-sweep 9s ease-in-out infinite alternate;
-  --animate-countdown-step: countdown-step 667ms ease-out both;
-  --animate-shockwave: shockwave 900ms ease-out both;
-  --animate-edge-glow: edge-glow 1s ease-out both;
-  --animate-confetti-fall: confetti-fall 2.6s cubic-bezier(0.3, 0.1, 0.6, 1) both;
+  --animate-countdown-step: countdown-step ease-out both;
+  --animate-shockwave: shockwave ease-out both;
+  --animate-edge-glow: edge-glow ease-out both;
+  --animate-confetti-fall: confetti-fall cubic-bezier(0.3, 0.1, 0.6, 1) both;
 
   @keyframes logo-float {
     0% {
@@ -112,11 +112,11 @@
   @keyframes shockwave {
     0% {
       opacity: 0.9;
-      transform: translate(-50%, 50%) scale(0.2);
+      transform: translate(-50%, -50%) scale(0.2);
     }
     100% {
       opacity: 0;
-      transform: translate(-50%, 50%) scale(6);
+      transform: translate(-50%, -50%) scale(6);
     }
   }
 
@@ -238,8 +238,6 @@
 
   .shockwave {
     position: absolute;
-    left: 50%;
-    bottom: var(--shockwave-origin, 6.5rem);
     width: 10rem;
     height: 10rem;
     border: 6px solid var(--glow);
@@ -247,11 +245,10 @@
     box-shadow:
       0 0 24px var(--glow),
       inset 0 0 24px var(--glow);
-    transform: translate(-50%, 50%);
+    transform: translate(-50%, -50%);
   }
 
   .shockwave-large {
-    --shockwave-origin: 50%;
     width: 20rem;
     height: 20rem;
     border-width: 10px;

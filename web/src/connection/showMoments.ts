@@ -30,8 +30,7 @@ export function useLatestShowMoment(matches: (moment: ShowMoment) => boolean) {
     .at(-1)
 }
 
-// Every view of the room empties the show moments, so a moment is kept until a newer one arrives.
-export function useLastShowMoment(matches: (moment: ShowMoment) => boolean) {
+export function useShowMomentKeptAcrossViews(matches: (moment: ShowMoment) => boolean) {
   const latest = useLatestShowMoment(matches)
   const [last, setLast] = useState(latest)
   if (latest && latest !== last) {
@@ -44,7 +43,7 @@ export function usePlayingShowMoment(
   matches: (moment: ShowMoment) => boolean,
   durationMillis: number,
 ) {
-  const last = useLastShowMoment(matches)
+  const last = useShowMomentKeptAcrossViews(matches)
   const [endedId, setEndedId] = useState<number>()
 
   useEffect(() => {

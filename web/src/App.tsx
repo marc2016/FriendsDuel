@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { type InterventionControls } from '@/components/AdminBar'
 import { EntrancesContext } from '@/connection/entrances'
+import { PreviousScoresContext } from '@/connection/previousScores'
 import { ShowMomentsContext } from '@/connection/showMoments'
 import { useRoomConnection } from '@/connection/useRoomConnection'
 import { useSiteAdminConnection } from '@/connection/useSiteAdminConnection'
@@ -37,6 +38,7 @@ function PlayerAndSpectatorArea() {
     serverClockOffset,
     showMoments,
     entrances,
+    previousScores,
     foundRoomCode,
     problem,
     notice,
@@ -62,58 +64,62 @@ function PlayerAndSpectatorArea() {
     return (
       <EntrancesContext value={entrances}>
         <ShowMomentsContext value={showMoments}>
-          {watchedCode ? (
-            <SpectatorPage room={room} serverClockOffset={serverClockOffset} />
-          ) : (
-            <>
-              {room.phase === 'LOBBY' && (
-                <LobbyPage
-                  room={room}
-                  problem={problem}
-                  onChangeTeam={(team) => send({ type: 'changeTeam', team })}
-                  onLeave={() => send({ type: 'leaveRoom' })}
-                  onRemovePlayer={interventions.onRemovePlayer}
-                  onMovePlayer={interventions.onMovePlayer}
-                  onAddPlaylistEntry={(roundType, settings) =>
-                    send({ type: 'addPlaylistEntry', roundType, settings })
-                  }
-                  onRemovePlaylistEntry={(position) =>
-                    send({ type: 'removePlaylistEntry', position })
-                  }
-                  onMovePlaylistEntry={(from, to) => send({ type: 'movePlaylistEntry', from, to })}
-                  onSetMultiplier={(position, multiplier) =>
-                    send({ type: 'setMultiplier', position, multiplier })
-                  }
-                  onStartMatch={() => send({ type: 'startMatch' })}
-                />
-              )}
-              {room.phase === 'ROUND' && (
-                <MatchPage
-                  room={room}
-                  serverClockOffset={serverClockOffset}
-                  onBuzz={() => send({ type: 'buzz' })}
-                  interventions={interventions}
-                  problem={problem}
-                />
-              )}
-              {room.phase === 'ROUND_BREAK' && (
-                <RoundBreakPage
-                  room={room}
-                  onDeclareReady={() => send({ type: 'declareReady' })}
-                  onStartNextRound={() => send({ type: 'startNextRound' })}
-                  interventions={interventions}
-                  problem={problem}
-                />
-              )}
-              {room.phase === 'RESULT' && (
-                <ResultPage
-                  room={room}
-                  onReturnToLobby={() => send({ type: 'returnToLobby' })}
-                  problem={problem}
-                />
-              )}
-            </>
-          )}
+          <PreviousScoresContext value={previousScores}>
+            {watchedCode ? (
+              <SpectatorPage room={room} serverClockOffset={serverClockOffset} />
+            ) : (
+              <>
+                {room.phase === 'LOBBY' && (
+                  <LobbyPage
+                    room={room}
+                    problem={problem}
+                    onChangeTeam={(team) => send({ type: 'changeTeam', team })}
+                    onLeave={() => send({ type: 'leaveRoom' })}
+                    onRemovePlayer={interventions.onRemovePlayer}
+                    onMovePlayer={interventions.onMovePlayer}
+                    onAddPlaylistEntry={(roundType, settings) =>
+                      send({ type: 'addPlaylistEntry', roundType, settings })
+                    }
+                    onRemovePlaylistEntry={(position) =>
+                      send({ type: 'removePlaylistEntry', position })
+                    }
+                    onMovePlaylistEntry={(from, to) =>
+                      send({ type: 'movePlaylistEntry', from, to })
+                    }
+                    onSetMultiplier={(position, multiplier) =>
+                      send({ type: 'setMultiplier', position, multiplier })
+                    }
+                    onStartMatch={() => send({ type: 'startMatch' })}
+                  />
+                )}
+                {room.phase === 'ROUND' && (
+                  <MatchPage
+                    room={room}
+                    serverClockOffset={serverClockOffset}
+                    onBuzz={() => send({ type: 'buzz' })}
+                    interventions={interventions}
+                    problem={problem}
+                  />
+                )}
+                {room.phase === 'ROUND_BREAK' && (
+                  <RoundBreakPage
+                    room={room}
+                    onDeclareReady={() => send({ type: 'declareReady' })}
+                    onStartNextRound={() => send({ type: 'startNextRound' })}
+                    interventions={interventions}
+                    problem={problem}
+                  />
+                )}
+                {room.phase === 'RESULT' && (
+                  <ResultPage
+                    room={room}
+                    onReturnToLobby={() => send({ type: 'returnToLobby' })}
+                    problem={problem}
+                  />
+                )}
+              </>
+            )}
+          </PreviousScoresContext>
         </ShowMomentsContext>
       </EntrancesContext>
     )

@@ -6,6 +6,7 @@ import {
   openRoom,
   playersIn,
   roomCode,
+  roundStartBandOf,
   scoreboardOf,
 } from './lobby'
 import { expectNoHorizontalScrolling, expectTextContrastOfAtLeast4_5 } from './helpers'
@@ -228,10 +229,6 @@ test('game page shows the points in the Anton show typeface and fits a 360 × 64
   await expect(roundStartBandOf(page)).toHaveCount(0)
   await expectTextContrastOfAtLeast4_5(page)
 })
-
-function roundStartBandOf(page: Page) {
-  return page.getByTestId('round-start-band')
-}
 
 type Box = { x: number; y: number; width: number; height: number }
 

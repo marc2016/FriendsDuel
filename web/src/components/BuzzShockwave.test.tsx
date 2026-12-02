@@ -47,4 +47,10 @@ describe('BuzzShockwave', () => {
     expect(screen.getByTestId('shockwave')).toHaveClass('motion-reduce:hidden')
     expect(screen.getByTestId('edge-glow')).not.toHaveClass('motion-reduce:hidden')
   })
+
+  it('starts the shockwave in the middle of the screen on a device that showed no buzzer', () => {
+    renderShockwave([BEN_BUZZED])
+
+    expect(screen.getByTestId('shockwave')).toHaveStyle({ left: '50%', top: '50%' })
+  })
 })

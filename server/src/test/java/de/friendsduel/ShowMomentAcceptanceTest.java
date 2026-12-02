@@ -79,20 +79,6 @@ class ShowMomentAcceptanceTest {
     }
   }
 
-  private static String lobbyOfAnnaInRedAndBenInBlueWatchedByAScreenWithTestRounds(
-      int rounds, BrowserConnection anna, BrowserConnection ben, BrowserConnection screen)
-      throws Exception {
-    String code = anna.openRoom("Anna");
-    ben.joinRoom(code, "Ben", "BLUE");
-    screen.watchRoom(code);
-    anna.nextMessage();
-    for (int round = 0; round < rounds; round++) {
-      anna.addTestRound(10);
-    }
-    skipViews(rounds, anna, ben, screen);
-    return code;
-  }
-
   @Test
   void whenTheLastConnectedPlayerDeclaresReadyEveryPlayerAndScreenIsToldOnceThatTheNextRoundStarts()
       throws Exception {
@@ -225,6 +211,20 @@ class ShowMomentAcceptanceTest {
         benOnceMore.expectNoFurtherMessage();
       }
     }
+  }
+
+  private static String lobbyOfAnnaInRedAndBenInBlueWatchedByAScreenWithTestRounds(
+      int rounds, BrowserConnection anna, BrowserConnection ben, BrowserConnection screen)
+      throws Exception {
+    String code = anna.openRoom("Anna");
+    ben.joinRoom(code, "Ben", "BLUE");
+    screen.watchRoom(code);
+    anna.nextMessage();
+    for (int round = 0; round < rounds; round++) {
+      anna.addTestRound(10);
+    }
+    skipViews(rounds, anna, ben, screen);
+    return code;
   }
 
   private static void roundBreakOfAnnaInRedAndBenInBlueWatchedByAScreen(

@@ -7,6 +7,7 @@ import {
   sendOver,
   serverUrl,
 } from '@/connection/socket'
+import { scoresIn, type PreviousScores } from '@/connection/previousScores'
 import { forgetSessionKey, rememberedSessionKey, rememberSessionKey } from '@/connection/sessionKey'
 import { isShowMoment, type NumberedShowMoment } from '@/connection/showMoments'
 import {
@@ -35,6 +36,7 @@ export function useRoomConnection() {
   const [serverClockOffset, setServerClockOffset] = useState(0)
   const [showMoments, setShowMoments] = useState<NumberedShowMoment[]>([])
   const [entrances, setEntrances] = useState<Entrances>(NO_ENTRANCES)
+  const [previousScores, setPreviousScores] = useState<PreviousScores>({})
   const [foundRoomCode, setFoundRoomCode] = useState<string>()
   const [problem, setProblem] = useState<string>()
   const [notice, setNotice] = useState<string>()
@@ -116,6 +118,7 @@ export function useRoomConnection() {
           setServerClockOffset(message.serverTime - Date.now())
           setShowMoments([])
           setEntrances(entrancesBetween(previousView, message))
+          setPreviousScores(scoresIn(previousView))
           previousView = message
           if (stageOf(message) !== shownStage.current) {
             setProblem(undefined)
@@ -179,6 +182,7 @@ export function useRoomConnection() {
     serverClockOffset,
     showMoments,
     entrances,
+    previousScores,
     foundRoomCode,
     problem,
     notice,

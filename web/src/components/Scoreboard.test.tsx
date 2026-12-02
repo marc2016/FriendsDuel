@@ -1,5 +1,5 @@
 import { act, render, screen, within } from '@testing-library/react'
-import { EntrancesContext, NO_ENTRANCES } from '@/connection/entrances'
+import { PreviousScoresContext } from '@/connection/previousScores'
 import { ShowMomentsContext, type NumberedShowMoment } from '@/connection/showMoments'
 import type { TeamScoreView } from '@/generated/messages'
 import { Scoreboard } from './Scoreboard'
@@ -62,6 +62,7 @@ describe('Scoreboard', () => {
     act(() => vi.advanceTimersByTime(600))
     expect(shownPointsOfRed()).toBe(30)
   })
+
   it('shows the new points at once while animations are off', () => {
     vi.stubGlobal('matchMedia', (query: string) => ({
       matches: query === '(prefers-reduced-motion: reduce)',
@@ -72,6 +73,7 @@ describe('Scoreboard', () => {
 
     expect(shownPointsOfRed()).toBe(30)
   })
+
   it('shows the new points of a view whose change is never reported, as after reconnecting', () => {
     const board = render(scoreboard(scoresWithRedAt(10)))
 
@@ -80,6 +82,7 @@ describe('Scoreboard', () => {
 
     expect(shownPointsOfRed()).toBe(30)
   })
+
   it('puts the winner under a spotlight in a frame of stage lights with a trophy', () => {
     render(<Scoreboard scores={scoresWithRedAt(30)} winner="RED" />)
 
@@ -90,11 +93,12 @@ describe('Scoreboard', () => {
     const blue = screen.getByRole('group', { name: 'Blau 0' })
     expect(within(blue).queryByTestId('stage-lights')).not.toBeInTheDocument()
   })
+
   it('counts up from the points of the view before when it appears with the page of the next phase', () => {
     render(
-      <EntrancesContext value={{ ...NO_ENTRANCES, pointsBefore: { RED: 10, BLUE: 0 } }}>
+      <PreviousScoresContext value={{ RED: 10, BLUE: 0 }}>
         {scoreboard(scoresWithRedAt(30), [RED_AT_30_REPORTED])}
-      </EntrancesContext>,
+      </PreviousScoresContext>,
     )
 
     expect(shownPointsOfRed()).toBe(10)

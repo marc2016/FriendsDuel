@@ -34,6 +34,7 @@ describe('RoundStartBand', () => {
       vi.useRealTimers()
     }
   })
+
   it('stays for its two seconds when the next view of the room empties the show moments', () => {
     vi.useFakeTimers()
     try {
@@ -51,11 +52,13 @@ describe('RoundStartBand', () => {
       vi.useRealTimers()
     }
   })
+
   it('lets every click through to the round beneath', () => {
     renderBand([SECOND_OF_THREE_ROUNDS_STARTED])
 
     expect(screen.getByTestId('round-start-band')).toHaveClass('pointer-events-none')
   })
+
   it('counts down 3, 2, 1 only while animations are on', () => {
     renderBand([SECOND_OF_THREE_ROUNDS_STARTED])
 

@@ -389,3 +389,49 @@ test('a television whose browser allows sound without a touch does not ask for o
   await ben.getByRole('button', { name: 'Buzzer' }).click()
   await expect.poll(() => soundsPlayedBy(screen)).toContain('buzzer')
 })
+
+test('the request to switch the sound on and the speaker switch cover nothing of a round on a television or a 360 × 640 phone', async ({
+  browser,
+}) => {
+  const anna = await phone(browser)
+  const ben = await phone(browser)
+  const screen = await (await withFakeAudio(await device(browser, TELEVISION))).newPage()
+  const phoneScreen = await (await withFakeAudio(await device(browser))).newPage()
+  await openRoom(anna, 'Anna', 'Rot')
+  await followInvitation(ben, anna)
+  await joinRoom(ben, 'Ben', 'Blau')
+  await watch(screen, anna)
+  await watch(phoneScreen, anna)
+  await addTestRound(anna, 30)
+  await anna.getByRole('button', { name: 'Abend starten' }).click()
+
+  for (const page of [screen, phoneScreen]) {
+    await expect(page.getByText('Runde 1 von 1', { exact: true })).toBeVisible()
+    for (const sound of [
+      soundUnlockBandOf(page),
+      page.getByRole('button', { name: 'Ton stumm schalten' }),
+    ]) {
+      const box = (await sound.boundingBox())!
+      for (const covered of [
+        scoreboardOf(page),
+        page.getByText('Runde 1 von 1', { exact: true }),
+        page.getByText('Wer buzzert zuerst?'),
+        page.getByText('Am Zug: alle'),
+        page.getByRole('timer', { name: 'Restzeit' }),
+      ]) {
+        expect(overlap(box, (await covered.boundingBox())!)).toBe(false)
+      }
+    }
+  }
+})
+
+type Box = { x: number; y: number; width: number; height: number }
+
+function overlap(one: Box, other: Box) {
+  return (
+    one.x < other.x + other.width &&
+    other.x < one.x + one.width &&
+    one.y < other.y + other.height &&
+    other.y < one.y + one.height
+  )
+}

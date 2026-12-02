@@ -1,6 +1,7 @@
 declare global {
   interface Window {
     playedSounds?: string[][]
+    openAudioContexts?: number
   }
 }
 
@@ -10,6 +11,7 @@ export type FakeAudioOptions = { startsRunning: boolean }
 export function installFakeAudioContext({ startsRunning }: FakeAudioOptions) {
   const playedSounds: string[][] = []
   window.playedSounds = playedSounds
+  window.openAudioContexts = 0
 
   class FakeAudioParam {
     value = 1
@@ -70,6 +72,10 @@ export function installFakeAudioContext({ startsRunning }: FakeAudioOptions) {
     state: AudioContextState = startsRunning ? 'running' : 'suspended'
     readonly currentTime = 0
     readonly destination = destination
+    constructor() {
+      super()
+      window.openAudioContexts! += 1
+    }
     createGain() {
       return new FakeGain()
     }
@@ -79,6 +85,10 @@ export function installFakeAudioContext({ startsRunning }: FakeAudioOptions) {
     async resume() {
       this.state = 'running'
       this.dispatchEvent(new Event('statechange'))
+    }
+    async close() {
+      this.state = 'closed'
+      window.openAudioContexts! -= 1
     }
   }
 

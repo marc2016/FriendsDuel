@@ -1,5 +1,5 @@
 import { expect, test, type BrowserContext, type Page } from '@playwright/test'
-import { installFakeAudioContext, namesOf } from '../src/sound/FakeAudioContext'
+import { installFakeAudioContext, namesOf } from '../src/test/FakeAudioContext'
 import {
   addTestRound,
   closeOpenDevices,
@@ -18,6 +18,7 @@ import {
   connectionSwitchOf,
   expectNoHorizontalScrolling,
   expectTextContrastOfAtLeast4_5,
+  overlap,
 } from './helpers'
 
 test.afterEach(closeOpenDevices)
@@ -424,14 +425,3 @@ test('the request to switch the sound on and the speaker switch cover nothing of
     }
   }
 })
-
-type Box = { x: number; y: number; width: number; height: number }
-
-function overlap(one: Box, other: Box) {
-  return (
-    one.x < other.x + other.width &&
-    other.x < one.x + one.width &&
-    one.y < other.y + other.height &&
-    other.y < one.y + one.height
-  )
-}

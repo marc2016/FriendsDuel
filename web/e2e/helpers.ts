@@ -40,3 +40,14 @@ export async function expectNoHorizontalScrolling(page: Page) {
   )
   expect(overflow).toBe(0)
 }
+
+export type Box = { x: number; y: number; width: number; height: number }
+
+export function overlap(one: Box, other: Box) {
+  return (
+    one.x < other.x + other.width &&
+    other.x < one.x + one.width &&
+    one.y < other.y + other.height &&
+    other.y < one.y + one.height
+  )
+}

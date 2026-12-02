@@ -30,42 +30,70 @@ const TONES: Record<Sound, Tone[]> = {
 }
 
 export class SoundBoard {
-  private readonly context = new AudioContext()
+  private context?: AudioContext
+  private readonly listeners = new Set<() => void>()
 
   get unlocked() {
-    return this.context.state === 'running'
+    return this.context && this.context.state === 'running'
+  }
+
+  open() {
+    this.context = new AudioContext()
+    this.context.addEventListener('statechange', this.tellListeners)
+    this.tellListeners()
+  }
+
+  close() {
+    void this.context?.close()
+    this.context = undefined
+    this.tellListeners()
   }
 
   unlock() {
-    void this.context.resume()
+    void this.context?.resume()
   }
 
   onUnlockChange = (listener: () => void) => {
-    this.context.addEventListener('statechange', listener)
-    return () => this.context.removeEventListener('statechange', listener)
+    this.listeners.add(listener)
+    return () => {
+      this.listeners.delete(listener)
+    }
+  }
+
+  private readonly tellListeners = () => {
+    for (const listener of this.listeners) {
+      listener()
+    }
   }
 
   play(sound: Sound) {
+    if (!this.context) {
+      return
+    }
     const voice = this.context.createGain()
     voice.gain.value = VOLUME
     voice.connect(this.context.destination)
     for (const tone of TONES[sound]) {
-      this.playInto(voice, tone)
+      playTone(this.context, voice, tone)
     }
   }
+}
 
-  private playInto(voice: GainNode, { type, frequency, endFrequency, delay, duration }: Tone) {
-    const start = this.context.currentTime + delay
-    const end = start + duration
-    const oscillator = this.context.createOscillator()
-    oscillator.type = type
-    oscillator.frequency.setValueAtTime(frequency, start)
-    oscillator.frequency.exponentialRampToValueAtTime(endFrequency ?? frequency, end)
-    const envelope = this.context.createGain()
-    envelope.gain.setValueAtTime(1, start)
-    envelope.gain.exponentialRampToValueAtTime(SILENCE, end)
-    oscillator.connect(envelope).connect(voice)
-    oscillator.start(start)
-    oscillator.stop(end)
-  }
+function playTone(
+  context: AudioContext,
+  voice: GainNode,
+  { type, frequency, endFrequency, delay, duration }: Tone,
+) {
+  const start = context.currentTime + delay
+  const end = start + duration
+  const oscillator = context.createOscillator()
+  oscillator.type = type
+  oscillator.frequency.setValueAtTime(frequency, start)
+  oscillator.frequency.exponentialRampToValueAtTime(endFrequency ?? frequency, end)
+  const envelope = context.createGain()
+  envelope.gain.setValueAtTime(1, start)
+  envelope.gain.exponentialRampToValueAtTime(SILENCE, end)
+  oscillator.connect(envelope).connect(voice)
+  oscillator.start(start)
+  oscillator.stop(end)
 }

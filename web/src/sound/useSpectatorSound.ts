@@ -17,6 +17,11 @@ export function useSpectatorSound() {
   const asksToUnlock = unlocked === false && !muted
 
   useEffect(() => {
+    board?.open()
+    return () => board?.close()
+  }, [board])
+
+  useEffect(() => {
     for (const { id, moment } of showMoments) {
       if (id <= lastHandled.current) {
         continue

@@ -9,7 +9,7 @@ import {
   roundStartBandOf,
   scoreboardOf,
 } from './lobby'
-import { expectNoHorizontalScrolling, expectTextContrastOfAtLeast4_5 } from './helpers'
+import { expectNoHorizontalScrolling, expectTextContrastOfAtLeast4_5, overlap } from './helpers'
 
 const DEEP_BLUE_STAGE = 'rgb(11, 19, 64)'
 const TEAM_RED = 'rgb(255, 59, 59)'
@@ -229,17 +229,6 @@ test('game page shows the points in the Anton show typeface and fits a 360 × 64
   await expect(roundStartBandOf(page)).toHaveCount(0)
   await expectTextContrastOfAtLeast4_5(page)
 })
-
-type Box = { x: number; y: number; width: number; height: number }
-
-function overlap(one: Box, other: Box) {
-  return (
-    one.x < other.x + other.width &&
-    other.x < one.x + one.width &&
-    one.y < other.y + other.height &&
-    other.y < one.y + one.height
-  )
-}
 
 test('the band of the round start covers neither the content of the round nor any input of a 360 × 640 phone', async ({
   page,

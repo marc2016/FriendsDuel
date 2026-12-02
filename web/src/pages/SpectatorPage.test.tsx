@@ -1,8 +1,9 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { StrictMode } from 'react'
 import { ShowMomentsContext, type NumberedShowMoment } from '@/connection/showMoments'
 import type { RoomView } from '@/generated/messages'
-import { installFakeAudioContext, namesOf } from '@/sound/FakeAudioContext'
+import { installFakeAudioContext, namesOf } from '@/test/FakeAudioContext'
 import { SpectatorPage, SpectatorWaitingPage } from './SpectatorPage'
 
 const lobbySeenByAScreen: RoomView = {
@@ -447,5 +448,19 @@ describe('SpectatorPage sound', () => {
 
     expect(screen.queryByText('Ton an – einmal klicken oder tippen')).not.toBeInTheDocument()
     expect(screen.queryByRole('button')).not.toBeInTheDocument()
+  })
+
+  it('leaves no audio open once the spectator view is left, also when React mounts it twice', () => {
+    installFakeAudioContext({ startsRunning: true })
+    const page = render(
+      <StrictMode>
+        <SpectatorPage room={roundSeenByAScreen} serverClockOffset={0} />
+      </StrictMode>,
+    )
+    expect(window.openAudioContexts).toBe(1)
+
+    page.unmount()
+
+    expect(window.openAudioContexts).toBe(0)
   })
 })

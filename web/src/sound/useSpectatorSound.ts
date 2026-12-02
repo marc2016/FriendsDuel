@@ -1,0 +1,63 @@
+import { useContext, useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { ShowMomentsContext, type ShowMoment } from '@/connection/showMoments'
+import { SoundBoard, type Sound } from './SoundBoard'
+import { rememberedSpectatorMuted, rememberSpectatorMuted } from './spectatorMuted'
+
+const NOTHING_TO_SUBSCRIBE = () => () => {}
+
+export function useSpectatorSound() {
+  const [board] = useState(() => ('AudioContext' in window ? new SoundBoard() : undefined))
+  const unlocked = useSyncExternalStore(
+    board?.onUnlockChange ?? NOTHING_TO_SUBSCRIBE,
+    () => board?.unlocked,
+  )
+  const [muted, setMuted] = useState(rememberedSpectatorMuted)
+  const showMoments = useContext(ShowMomentsContext)
+  const lastHandled = useRef(0)
+  const asksToUnlock = unlocked === false && !muted
+
+  useEffect(() => {
+    for (const { id, moment } of showMoments) {
+      if (id <= lastHandled.current) {
+        continue
+      }
+      lastHandled.current = id
+      const sound = soundOf(moment)
+      if (board?.unlocked && !muted && sound) {
+        board.play(sound)
+      }
+    }
+  }, [board, muted, showMoments])
+
+  useEffect(() => {
+    if (!board || unlocked !== false) {
+      return
+    }
+    const unlock = () => board.unlock()
+    document.addEventListener('click', unlock)
+    return () => document.removeEventListener('click', unlock)
+  }, [board, unlocked])
+
+  return {
+    available: board !== undefined,
+    asksToUnlock,
+    muted,
+    toggleMuted: () => {
+      rememberSpectatorMuted(!muted)
+      setMuted(!muted)
+    },
+  }
+}
+
+function soundOf(moment: ShowMoment): Sound | undefined {
+  switch (moment.type) {
+    case 'roundEffect':
+      return moment.effect.type === 'buzzed' ? 'buzzer' : undefined
+    case 'roundStarted':
+      return 'roundStart'
+    case 'scoreChanged':
+      return 'points'
+    case 'eveningFinished':
+      return 'fanfare'
+  }
+}

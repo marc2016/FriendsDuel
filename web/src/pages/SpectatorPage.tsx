@@ -10,12 +10,14 @@ import { RoundStartBand } from '@/components/RoundStartBand'
 import { Scoreboard } from '@/components/Scoreboard'
 import { Stage } from '@/components/Stage'
 import { StageLights } from '@/components/StageLights'
+import { Button } from '@/components/ui/button'
 import type { RoomView, TeamView } from '@/generated/messages'
 import { whoIsAtTurn } from '@/lib/atTurn'
 import { invitationLink } from '@/lib/invitation'
 import { TEAM_COLOURS } from '@/lib/teamColours'
 import { cn } from '@/lib/utils'
 import { nameOfRoundType, ROUND_TYPE_BLOCKS } from '@/rounds/roundTypes'
+import { useSpectatorSound } from '@/sound/useSpectatorSound'
 
 type SpectatorPageProps = {
   room: RoomView
@@ -23,6 +25,7 @@ type SpectatorPageProps = {
 }
 
 export function SpectatorPage({ room, serverClockOffset }: SpectatorPageProps) {
+  const sound = useSpectatorSound()
   return (
     <Stage sweeping>
       <main
@@ -35,6 +38,8 @@ export function SpectatorPage({ room, serverClockOffset }: SpectatorPageProps) {
           <SpectatorMatch room={room} serverClockOffset={serverClockOffset} />
         )}
       </main>
+      {sound.asksToUnlock && <SoundUnlockBand />}
+      {sound.available && <MuteSwitch muted={sound.muted} onToggle={sound.toggleMuted} />}
       <BuzzShockwave teams={room.teams} large />
       <Confetti large />
     </Stage>
@@ -51,6 +56,27 @@ export function SpectatorWaitingPage({ code }: { code: string }) {
         </p>
       </main>
     </Stage>
+  )
+}
+
+function SoundUnlockBand() {
+  return (
+    <p className="pointer-events-none fixed inset-x-0 bottom-4 z-40 mx-auto w-fit max-w-[calc(100%-9rem)] rounded-full border-2 border-gold bg-ink px-5 py-2 text-center font-semibold shadow-glow lg:bottom-8 lg:max-w-[calc(100%-16rem)] lg:px-10 lg:py-4 lg:text-3xl">
+      <span aria-hidden="true">🔊 </span>Ton an – einmal klicken oder tippen
+    </p>
+  )
+}
+
+function MuteSwitch({ muted, onToggle }: { muted: boolean; onToggle: () => void }) {
+  return (
+    <Button
+      variant="outline"
+      aria-label={muted ? 'Ton einschalten' : 'Ton stumm schalten'}
+      onClick={onToggle}
+      className="fixed right-4 bottom-4 z-40 size-12 rounded-full bg-ink text-xl lg:right-8 lg:bottom-8 lg:size-20 lg:text-4xl"
+    >
+      <span aria-hidden="true">{muted ? '🔇' : '🔊'}</span>
+    </Button>
   )
 }
 

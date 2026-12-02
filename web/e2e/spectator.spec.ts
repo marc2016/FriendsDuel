@@ -1,4 +1,5 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type BrowserContext, type Page } from '@playwright/test'
+import { installFakeAudioContext, namesOf } from '../src/sound/FakeAudioContext'
 import {
   addTestRound,
   closeOpenDevices,
@@ -30,6 +31,19 @@ async function watch(screen: Page, memberOfRoom: Page) {
   await followInvitation(screen, memberOfRoom)
   await screen.getByRole('button', { name: 'Zuschauen' }).click()
   await expect(screen.getByRole('main', { name: 'Zuschaueransicht' })).toBeVisible()
+}
+
+async function withFakeAudio(context: BrowserContext, { startsRunning = false } = {}) {
+  await context.addInitScript(installFakeAudioContext, { startsRunning })
+  return context
+}
+
+async function soundsPlayedBy(page: Page) {
+  return namesOf(await page.evaluate(() => window.playedSounds))
+}
+
+function soundUnlockBandOf(page: Page) {
+  return page.getByText('Ton an – einmal klicken oder tippen')
 }
 
 async function expectAllInViewWithoutScrolling(screen: Page, ...shown: string[]) {
@@ -215,4 +229,163 @@ test('the win lets confetti rain over the whole television and puts the winner u
     scoreboardOf(screen).getByRole('group', { name: 'Blau 30' }).getByTestId('winner-spotlight'),
   ).toBeVisible()
   await expect(screen.getByTestId('confetti')).toHaveCount(0)
+})
+
+test('a television asks after opening to switch the sound on, sounds the show moments live after one click, and the phones stay silent', async ({
+  browser,
+}) => {
+  const anna = await (await withFakeAudio(await device(browser), { startsRunning: true })).newPage()
+  const ben = await (await withFakeAudio(await device(browser), { startsRunning: true })).newPage()
+  const screen = await (await withFakeAudio(await device(browser, TELEVISION))).newPage()
+  await openRoom(anna, 'Anna', 'Rot')
+  await followInvitation(ben, anna)
+  await joinRoom(ben, 'Ben', 'Blau')
+  await watch(screen, anna)
+  await addTestRound(anna, 30)
+
+  await expect(playersIn(screen, 'Blau')).toHaveText(['Ben'])
+  await expect(soundUnlockBandOf(screen)).toBeVisible()
+  await screen.getByRole('main', { name: 'Zuschaueransicht' }).click()
+  await expect(soundUnlockBandOf(screen)).toBeHidden()
+
+  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await expect.poll(() => soundsPlayedBy(screen)).toEqual(['roundStart'])
+  await ben.getByRole('button', { name: 'Buzzer' }).click()
+  await expect(screen.getByRole('heading', { name: 'Blau gewinnt' })).toBeVisible()
+  await expect
+    .poll(() => soundsPlayedBy(screen))
+    .toEqual(['roundStart', 'buzzer', 'points', 'fanfare'])
+  for (const player of [anna, ben]) {
+    await expect(player.getByRole('heading', { name: 'Blau gewinnt' })).toBeVisible()
+    expect(await soundsPlayedBy(player)).toEqual([])
+  }
+})
+
+test('two televisions each sound a buzzer, and a television that missed a buzzer while its connection was lost does not play it afterwards', async ({
+  browser,
+}) => {
+  const anna = await phone(browser)
+  const ben = await phone(browser)
+  const screen = await (
+    await withFakeAudio(await device(browser, TELEVISION), { startsRunning: true })
+  ).newPage()
+  const secondScreen = await (
+    await withFakeAudio(await device(browser, TELEVISION), { startsRunning: true })
+  ).newPage()
+  const connectionOfScreen = await connectionSwitchOf(screen)
+  await openRoom(anna, 'Anna', 'Rot')
+  await followInvitation(ben, anna)
+  await joinRoom(ben, 'Ben', 'Blau')
+  await watch(screen, anna)
+  await watch(secondScreen, anna)
+  await addTestRound(anna, 30)
+  await addTestRound(anna, 40)
+  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  for (const page of [screen, secondScreen]) {
+    await expect.poll(() => soundsPlayedBy(page)).toEqual(['roundStart'])
+  }
+
+  await connectionOfScreen.cut()
+  await ben.getByRole('button', { name: 'Buzzer' }).click()
+  await expect.poll(() => soundsPlayedBy(secondScreen)).toEqual(['roundStart', 'buzzer', 'points'])
+  connectionOfScreen.restore()
+  await expect(screen.getByRole('region', { name: 'Als Nächstes' })).toContainText('Runde 2 von 2')
+  await expect(scoreboardOf(screen)).toHaveText(/Rot\s*0.*Blau\s*30/)
+  expect(await soundsPlayedBy(screen)).toEqual(['roundStart'])
+
+  await anna.getByRole('button', { name: 'Bereit' }).click()
+  await ben.getByRole('button', { name: 'Bereit' }).click()
+  await expect(screen.getByText('Runde 2 von 2', { exact: true })).toBeVisible()
+  await anna.getByRole('button', { name: 'Buzzer' }).click()
+  await expect
+    .poll(() => soundsPlayedBy(screen))
+    .toEqual(['roundStart', 'roundStart', 'buzzer', 'points', 'fanfare'])
+  await expect
+    .poll(() => soundsPlayedBy(secondScreen))
+    .toEqual(['roundStart', 'buzzer', 'points', 'roundStart', 'buzzer', 'points', 'fanfare'])
+})
+
+test('a television that played the fanfare shows the result again after a reload without playing it again', async ({
+  browser,
+}) => {
+  const anna = await phone(browser)
+  const ben = await phone(browser)
+  const screen = await (
+    await withFakeAudio(await device(browser, TELEVISION), { startsRunning: true })
+  ).newPage()
+  await openRoom(anna, 'Anna', 'Rot')
+  await followInvitation(ben, anna)
+  await joinRoom(ben, 'Ben', 'Blau')
+  await watch(screen, anna)
+  await addTestRound(anna, 30)
+  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await ben.getByRole('button', { name: 'Buzzer' }).click()
+  await expect.poll(async () => (await soundsPlayedBy(screen)).at(-1)).toEqual('fanfare')
+
+  await screen.reload()
+
+  await expect(screen.getByRole('heading', { name: 'Blau gewinnt' })).toBeVisible()
+  await expect(scoreboardOf(screen)).toHaveText(/Rot\s*0.*Blau\s*30/)
+  expect(await soundsPlayedBy(screen)).toEqual([])
+})
+
+test('a television muted with the speaker switch stays muted after a reload without asking for a click, and the switch changes nothing in the game', async ({
+  browser,
+}) => {
+  const anna = await phone(browser)
+  const ben = await phone(browser)
+  const screen = await (await withFakeAudio(await device(browser, TELEVISION))).newPage()
+  await openRoom(anna, 'Anna', 'Rot')
+  await followInvitation(ben, anna)
+  await joinRoom(ben, 'Ben', 'Blau')
+  await watch(screen, anna)
+  const code = await roomCode(anna).textContent()
+  await addTestRound(anna, 30)
+  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await expect(screen.getByText('Runde 1 von 1', { exact: true })).toBeVisible()
+  const sentByScreen: unknown[] = []
+  screen.on('websocket', (socket) => {
+    if (socket.url().endsWith('/ws')) {
+      socket.on('framesent', (frame) => sentByScreen.push(JSON.parse(frame.payload as string)))
+    }
+  })
+
+  await screen.getByRole('button', { name: 'Ton stumm schalten' }).click()
+  await expect(soundUnlockBandOf(screen)).toBeHidden()
+  await screen.reload()
+
+  await expect(screen.getByRole('button', { name: 'Ton einschalten' })).toBeVisible()
+  await expect(screen.getByText('Runde 1 von 1', { exact: true })).toBeVisible()
+  await expect(soundUnlockBandOf(screen)).toBeHidden()
+  await screen.getByRole('button', { name: 'Ton einschalten' }).click()
+  await expect(screen.getByRole('button', { name: 'Ton stumm schalten' })).toBeVisible()
+  expect(sentByScreen).toEqual([{ type: 'watchRoom', code }])
+  for (const page of [anna, ben, screen]) {
+    await expect(page.getByText('Runde 1 von 1', { exact: true })).toBeVisible()
+    await expect(scoreboardOf(page)).toHaveText(/Rot\s*0.*Blau\s*0/)
+    await expect(page.getByRole('timer', { name: 'Restzeit' })).toBeVisible()
+    await expect(page.getByText('Das Spiel ist angehalten.')).toBeHidden()
+  }
+})
+
+test('a television whose browser allows sound without a touch does not ask for one and sounds the buzzer', async ({
+  browser,
+}) => {
+  const anna = await phone(browser)
+  const ben = await phone(browser)
+  const screen = await (
+    await withFakeAudio(await device(browser, TELEVISION), { startsRunning: true })
+  ).newPage()
+  await openRoom(anna, 'Anna', 'Rot')
+  await followInvitation(ben, anna)
+  await joinRoom(ben, 'Ben', 'Blau')
+  await watch(screen, anna)
+  await addTestRound(anna, 30)
+
+  await expect(playersIn(screen, 'Blau')).toHaveText(['Ben'])
+  await expect(soundUnlockBandOf(screen)).toBeHidden()
+  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await expect(screen.getByText('Runde 1 von 1', { exact: true })).toBeVisible()
+  await ben.getByRole('button', { name: 'Buzzer' }).click()
+  await expect.poll(() => soundsPlayedBy(screen)).toContain('buzzer')
 })

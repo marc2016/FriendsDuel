@@ -1,5 +1,8 @@
 import { render, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { ShowMomentsContext, type NumberedShowMoment } from '@/connection/showMoments'
 import type { RoomView } from '@/generated/messages'
+import { installFakeAudioContext, namesOf } from '@/sound/FakeAudioContext'
 import { SpectatorPage, SpectatorWaitingPage } from './SpectatorPage'
 
 const lobbySeenByAScreen: RoomView = {
@@ -258,5 +261,191 @@ describe('SpectatorPage', () => {
     expect(
       within(within(stage).getByRole('img', { name: 'FriendsDuel' })).getByTestId('crest-banner'),
     ).toBeInTheDocument()
+  })
+})
+
+const BEN_BUZZED: NumberedShowMoment = {
+  id: 1,
+  moment: {
+    type: 'roundEffect',
+    roundType: 'testRound',
+    effect: { type: 'buzzed', player: 'Ben' },
+  },
+}
+
+function renderWatching(room: RoomView, showMoments: NumberedShowMoment[]) {
+  const page = render(
+    <ShowMomentsContext value={showMoments}>
+      <SpectatorPage room={room} serverClockOffset={0} />
+    </ShowMomentsContext>,
+  )
+  return {
+    unmount: page.unmount,
+    receive(room: RoomView, showMoments: NumberedShowMoment[]) {
+      page.rerender(
+        <ShowMomentsContext value={showMoments}>
+          <SpectatorPage room={room} serverClockOffset={0} />
+        </ShowMomentsContext>,
+      )
+    },
+  }
+}
+
+function soundsPlayed() {
+  return namesOf(window.playedSounds)
+}
+
+describe('SpectatorPage sound', () => {
+  afterEach(() => {
+    Reflect.deleteProperty(window, 'AudioContext')
+    window.localStorage.clear()
+  })
+
+  it('plays the buzzer sound once when a player buzzes', () => {
+    installFakeAudioContext({ startsRunning: true })
+    const television = renderWatching(roundSeenByAScreen, [])
+
+    television.receive(roundSeenByAScreen, [BEN_BUZZED])
+    television.receive(roundSeenByAScreen, [BEN_BUZZED])
+
+    expect(soundsPlayed()).toEqual(['buzzer'])
+  })
+
+  it('plays the round start sound once when a new round begins', () => {
+    installFakeAudioContext({ startsRunning: true })
+    const television = renderWatching(roundBreakSeenByAScreen, [])
+
+    const roundStarted: NumberedShowMoment = {
+      id: 1,
+      moment: { type: 'roundStarted', number: 2, count: 2 },
+    }
+    television.receive(roundSeenByAScreen, [roundStarted])
+    television.receive(roundSeenByAScreen, [roundStarted])
+
+    expect(soundsPlayed()).toEqual(['roundStart'])
+  })
+
+  it('plays the points sound once when a team scores', () => {
+    installFakeAudioContext({ startsRunning: true })
+    const television = renderWatching(roundSeenByAScreen, [])
+
+    const blueScored: NumberedShowMoment = {
+      id: 1,
+      moment: { type: 'scoreChanged', team: 'BLUE', points: 30 },
+    }
+    television.receive(roundBreakSeenByAScreen, [blueScored])
+    television.receive(roundBreakSeenByAScreen, [blueScored])
+
+    expect(soundsPlayed()).toEqual(['points'])
+  })
+
+  it('plays the fanfare once when the result appears after the last round', () => {
+    installFakeAudioContext({ startsRunning: true })
+    const television = renderWatching(roundSeenByAScreen, [])
+
+    const redWon: NumberedShowMoment = { id: 1, moment: { type: 'eveningFinished', winner: 'RED' } }
+    const result: RoomView = {
+      ...roundSeenByAScreen,
+      phase: 'RESULT',
+      match: { ...roundSeenByAScreen.match!, winner: 'RED' },
+    }
+    television.receive(result, [redWon])
+    television.receive(result, [redWon])
+
+    expect(soundsPlayed()).toEqual(['fanfare'])
+  })
+
+  it('shows the current game on first opening and asks visibly for a touch or click to switch the sound on', () => {
+    installFakeAudioContext({ startsRunning: false })
+
+    renderWatching(roundSeenByAScreen, [])
+
+    expect(screen.getByRole('region', { name: 'Runde' })).toHaveTextContent('Wer buzzert zuerst?')
+    expect(screen.getByText('Ton an – einmal klicken oder tippen')).toBeVisible()
+  })
+
+  it('lets the request disappear after one click on the view, and the following show moments are heard', async () => {
+    installFakeAudioContext({ startsRunning: false })
+    const television = renderWatching(roundSeenByAScreen, [])
+
+    await userEvent.click(screen.getByRole('main', { name: 'Zuschaueransicht' }))
+
+    expect(screen.queryByText('Ton an – einmal klicken oder tippen')).not.toBeInTheDocument()
+    television.receive(roundSeenByAScreen, [BEN_BUZZED])
+    expect(soundsPlayed()).toEqual(['buzzer'])
+  })
+
+  it('shows the buzzer and the new state without playing a sound while nobody switched the sound on', () => {
+    installFakeAudioContext({ startsRunning: false })
+    const television = renderWatching(roundSeenByAScreen, [])
+
+    television.receive(roundBreakSeenByAScreen, [BEN_BUZZED])
+
+    expect(screen.getByTestId('shockwave')).toBeInTheDocument()
+    expect(screen.getByRole('region', { name: 'Als Nächstes' })).toHaveTextContent('Runde 2 von 2')
+    expect(soundsPlayed()).toEqual([])
+  })
+
+  it('does not play the sound for a buzzer that came before the sound was switched on', async () => {
+    installFakeAudioContext({ startsRunning: false })
+    const television = renderWatching(roundSeenByAScreen, [])
+    television.receive(roundSeenByAScreen, [BEN_BUZZED])
+
+    await userEvent.click(screen.getByRole('main', { name: 'Zuschaueransicht' }))
+    television.receive(roundSeenByAScreen, [BEN_BUZZED])
+
+    expect(soundsPlayed()).toEqual([])
+  })
+
+  it('does not ask for a touch when the browser allows sound without one', () => {
+    installFakeAudioContext({ startsRunning: true })
+
+    renderWatching(roundSeenByAScreen, [])
+
+    expect(screen.getByRole('main', { name: 'Zuschaueransicht' })).toBeInTheDocument()
+    expect(screen.queryByText('Ton an – einmal klicken oder tippen')).not.toBeInTheDocument()
+  })
+
+  it('plays no sound once muted, but shows the buzzer as always', async () => {
+    installFakeAudioContext({ startsRunning: true })
+    const television = renderWatching(roundSeenByAScreen, [])
+    await userEvent.click(screen.getByRole('button', { name: 'Ton stumm schalten' }))
+
+    television.receive(roundSeenByAScreen, [BEN_BUZZED])
+
+    expect(soundsPlayed()).toEqual([])
+    expect(screen.getByTestId('shockwave')).toBeInTheDocument()
+  })
+
+  it('stays muted on this device after a reload and then does not ask to switch the sound on', async () => {
+    installFakeAudioContext({ startsRunning: false })
+    const television = renderWatching(roundSeenByAScreen, [])
+    await userEvent.click(screen.getByRole('button', { name: 'Ton stumm schalten' }))
+    television.unmount()
+    installFakeAudioContext({ startsRunning: false })
+
+    renderWatching(roundSeenByAScreen, [])
+
+    expect(screen.getByRole('button', { name: 'Ton einschalten' })).toBeInTheDocument()
+    expect(screen.queryByText('Ton an – einmal klicken oder tippen')).not.toBeInTheDocument()
+  })
+
+  it('switches the sound on with the same click that unmutes it', async () => {
+    window.localStorage.setItem('friendsduel.spectatorMuted', 'true')
+    installFakeAudioContext({ startsRunning: false })
+    const television = renderWatching(roundSeenByAScreen, [])
+
+    await userEvent.click(screen.getByRole('button', { name: 'Ton einschalten' }))
+    television.receive(roundSeenByAScreen, [BEN_BUZZED])
+
+    expect(screen.queryByText('Ton an – einmal klicken oder tippen')).not.toBeInTheDocument()
+    expect(soundsPlayed()).toEqual(['buzzer'])
+  })
+
+  it('offers neither the request nor the mute switch in a browser without Web Audio', () => {
+    renderWatching(roundSeenByAScreen, [BEN_BUZZED])
+
+    expect(screen.queryByText('Ton an – einmal klicken oder tippen')).not.toBeInTheDocument()
+    expect(screen.queryByRole('button')).not.toBeInTheDocument()
   })
 })

@@ -26,7 +26,7 @@ async function startEveningOfAnnaAndBen(browser: Browser) {
   await addTestRound(anna, 30)
   await anna.getByRole('button', { name: 'Abend starten' }).click()
   for (const page of [anna, ben]) {
-    await expect(page.getByText('Runde 1 von 1')).toBeVisible()
+    await expect(page.getByText('Runde 1 von 1', { exact: true })).toBeVisible()
   }
   return { anna, ben, code }
 }
@@ -53,7 +53,7 @@ test('two browsers play an evening over the one address, and the room survives a
 
   for (const page of [anna, ben]) {
     await expect(page.getByText('Das Spiel ist angehalten.')).toBeVisible({ timeout: 60_000 })
-    await expect(page.getByText('Runde 1 von 1')).toBeVisible()
+    await expect(page.getByText('Runde 1 von 1', { exact: true })).toBeVisible()
   }
   await anna.getByRole('button', { name: 'Fortsetzen' }).click()
   await ben.getByRole('button', { name: 'Buzzer' }).click()
@@ -110,7 +110,7 @@ test('after a restart of only the web container the phones are back in the same 
     await expect(ben.getByText('Das Spiel ist angehalten.')).toBeHidden({ timeout: 1_000 })
   }).toPass({ timeout: 60_000 })
   for (const page of [anna, ben]) {
-    await expect(page.getByText('Runde 1 von 1')).toBeVisible()
+    await expect(page.getByText('Runde 1 von 1', { exact: true })).toBeVisible()
     await expect(scoreboardOf(page)).toHaveText(/Rot\s*0.*Blau\s*0/)
   }
   await ben.getByRole('button', { name: 'Buzzer' }).click()

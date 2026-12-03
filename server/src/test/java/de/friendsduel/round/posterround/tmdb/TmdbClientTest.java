@@ -1,17 +1,22 @@
 package de.friendsduel.round.posterround.tmdb;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import de.friendsduel.round.posterround.FakeTmdb;
 import de.friendsduel.round.posterround.PosterGenre;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
 import java.util.List;
+import javax.imageio.ImageIO;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
+import org.springframework.web.client.RestClientException;
 
 class TmdbClientTest {
 
   private final FakeTmdb tmdb = FakeTmdb.start();
-  private final TmdbClient client = new TmdbClient("test-key", tmdb.apiUrl());
+  private final TmdbClient client = new TmdbClient("test-key", tmdb.apiUrl(), tmdb.imageUrl());
 
   @AfterEach
   void stopTmdb() {
@@ -40,12 +45,54 @@ class TmdbClientTest {
   }
 
   @Test
+  void prefersTheBestRatedPosterWithoutLanguageWhichMostlyHasNoTitleOnIt() {
+    tmdb.offerPosters(
+        603,
+        List.of(
+            new FakeTmdb.Poster("/with-title.jpg", "de", 9.0),
+            new FakeTmdb.Poster("/textless-good.jpg", null, 5.5),
+            new FakeTmdb.Poster("/textless-best.jpg", null, 6.1)));
+
+    assertThat(client.textlessPosterPath(603)).contains("/textless-best.jpg");
+    assertThat(tmdb.imagesQueries().getFirst())
+        .containsEntry("api_key", "test-key")
+        .containsEntry("include_image_language", "null");
+  }
+
+  @Test
+  void loadsAPosterInWidthFiveHundredFromTheImageAddressAsItsCompressedBytes() throws IOException {
+    byte[] poster = client.poster("/poster-603.jpg");
+
+    assertThat(poster).startsWith((byte) 0xff, (byte) 0xd8);
+    assertThat(ImageIO.read(new ByteArrayInputStream(poster)).getWidth())
+        .isEqualTo(FakeTmdb.POSTER_WIDTH);
+    assertThat(tmdb.imageRequests()).containsExactly("/t/p/w500/poster-603.jpg");
+  }
+
+  @Test
+  void aPosterOfMoreThanTwoMegabytesIsNotLoaded() {
+    tmdb.offerOversizedPoster("/huge.jpg");
+
+    assertThatThrownBy(() -> client.poster("/huge.jpg")).isInstanceOf(RestClientException.class);
+  }
+
+  @Test
   void leavesOutMoviesWithoutPosterOrTitle() {
     tmdb.offerPopular(
         List.of(
             new FakeTmdb.Movie(1, "Film 1", "Movie 1", null),
             new FakeTmdb.Movie(2, null, "Movie 2", "/poster-2.jpg"),
             FakeTmdb.movie(3)));
+
+    assertThat(client.discover(new MovieSelection.Popular(), 1))
+        .extracting(Movie::id)
+        .containsExactly(3);
+  }
+
+  @Test
+  void skipsAnEmptyEntryInTheResults() {
+    tmdb.offerPopular(List.of(FakeTmdb.movie(3)));
+    tmdb.switchTo(FakeTmdb.Mode.ANSWERING_WITH_AN_EMPTY_ENTRY);
 
     assertThat(client.discover(new MovieSelection.Popular(), 1))
         .extracting(Movie::id)
@@ -89,7 +136,8 @@ class TmdbClientTest {
   @Test
   void sendsAReadAccessTokenAsBearerInsteadOfAsParameter() {
     var withToken =
-        new TmdbClient("eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJ4In0.c2lnbmF0dXJl", tmdb.apiUrl());
+        new TmdbClient(
+            "eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJ4In0.c2lnbmF0dXJl", tmdb.apiUrl(), tmdb.imageUrl());
 
     withToken.discover(new MovieSelection.Popular(), 1);
 

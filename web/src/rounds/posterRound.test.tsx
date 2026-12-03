@@ -1,8 +1,32 @@
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { GamesSection } from '@/components/settings/GamesSection'
-import type { PosterRoundSettings, PosterRoundView } from '@/generated/messages'
+import { RoundSpectatorView } from '@/components/RoundSpectatorView'
+import type { PosterRoundSettings, PosterRoundView, RoundView } from '@/generated/messages'
 import { posterRound } from './posterRound'
+
+const REVEALING: PosterRoundView = {
+  phase: 'revealing',
+  posterNumber: 3,
+  posterCount: 5,
+  imageUrl: '/poster-images/stage-4',
+  stage: 4,
+  revealMode: 'PIXELS',
+  pointsNow: 34,
+  solution: null,
+}
+
+const RESOLVED: PosterRoundView = {
+  ...REVEALING,
+  phase: 'resolved',
+  imageUrl: '/poster-images/sharp',
+  stage: 10,
+  pointsNow: 0,
+  solution: { title: 'Der Pate', originalTitle: 'The Godfather' },
+}
+
+const TMDB_NOTE =
+  'Diese Anwendung verwendet die TMDB-API, wird aber von TMDB weder unterstützt noch zertifiziert.'
 
 const DEFAULTS: PosterRoundSettings = {
   posterCount: 5,
@@ -85,17 +109,134 @@ describe('posterRound', () => {
   it('names TMDB as the source of the posters next to the settings', () => {
     renderSettings(DEFAULTS)
 
-    expect(
-      screen.getByText(
-        'Diese Anwendung verwendet die TMDB-API, wird aber von TMDB weder unterstützt noch zertifiziert.',
-      ),
-    ).toBeVisible()
+    expect(screen.getByText(TMDB_NOTE)).toBeVisible()
+  })
+
+  it('shows the phone the poster at its stage with its number and current value', () => {
+    render(<posterRound.PhoneView content={REVEALING} allowedActions={[]} act={vi.fn()} />)
+
+    expect(screen.getByRole('img', { name: 'Plakat 3 von 5' })).toHaveAttribute(
+      'src',
+      '/poster-images/stage-4',
+    )
+    expect(screen.getByText('Plakat 3 von 5')).toBeVisible()
+    expect(screen.getByText('34 Punkte')).toBeVisible()
+  })
+
+  it('keeps showing the previous stage until the next one has loaded, so nothing flickers', () => {
+    const { rerender } = render(
+      <posterRound.PhoneView content={REVEALING} allowedActions={[]} act={vi.fn()} />,
+    )
+
+    rerender(
+      <posterRound.PhoneView
+        content={view({ stage: 5, imageUrl: '/poster-images/stage-5' })}
+        allowedActions={[]}
+        act={vi.fn()}
+      />,
+    )
+    const shown = screen.getByRole('img', { name: 'Plakat 3 von 5' })
+    expect(shown).toHaveAttribute('src', '/poster-images/stage-4')
+
+    fireEvent.load(document.querySelector('img[src="/poster-images/stage-5"]')!)
+
+    expect(screen.getByRole('img', { name: 'Plakat 3 von 5' })).toHaveAttribute(
+      'src',
+      '/poster-images/stage-5',
+    )
+  })
+
+  it('says so when the poster does not load and keeps the round going', () => {
+    render(<posterRound.PhoneView content={REVEALING} allowedActions={[]} act={vi.fn()} />)
+
+    fireEvent.error(screen.getByRole('img', { name: 'Plakat 3 von 5' }))
+
+    expect(screen.getByText('Plakat lädt nicht')).toBeVisible()
+    expect(screen.getByText('34 Punkte')).toBeVisible()
+  })
+
+  it('says so when the next stage of the poster does not load', () => {
+    const { rerender } = render(
+      <posterRound.PhoneView content={REVEALING} allowedActions={[]} act={vi.fn()} />,
+    )
+    rerender(
+      <posterRound.PhoneView
+        content={view({ stage: 5, imageUrl: '/poster-images/stage-5' })}
+        allowedActions={[]}
+        act={vi.fn()}
+      />,
+    )
+
+    fireEvent.error(document.querySelector('img[src="/poster-images/stage-5"]')!)
+
+    expect(screen.getByText('Plakat lädt nicht')).toBeVisible()
+  })
+
+  it('shows the phone the sharp poster with its German and original title once it is resolved', () => {
+    render(<posterRound.PhoneView content={RESOLVED} allowedActions={[]} act={vi.fn()} />)
+
+    expect(screen.getByRole('img', { name: 'Plakat 3 von 5' })).toHaveAttribute(
+      'src',
+      '/poster-images/sharp',
+    )
+    expect(screen.getByRole('heading', { name: 'Der Pate' })).toBeVisible()
+    expect(screen.getByText('The Godfather')).toBeVisible()
+    expect(screen.queryByText(/Punkte/)).toBeNull()
+  })
+
+  it('names a title only once when the original title is the same', () => {
+    render(
+      <posterRound.PhoneView
+        content={view({ ...RESOLVED, solution: { title: 'Alien', originalTitle: 'Alien' } })}
+        allowedActions={[]}
+        act={vi.fn()}
+      />,
+    )
+
+    expect(screen.getAllByText('Alien')).toHaveLength(1)
+  })
+
+  it('names TMDB as the source on the phone of a player during the round', () => {
+    render(<posterRound.PhoneView content={REVEALING} allowedActions={[]} act={vi.fn()} />)
+
+    expect(screen.getByText(TMDB_NOTE)).toBeVisible()
+  })
+
+  it('shows the screen the poster large with its number, current value and TMDB in the footer', () => {
+    render(<posterRound.SpectatorView content={REVEALING} />)
+
+    expect(screen.getByRole('img', { name: 'Plakat 3 von 5' })).toHaveAttribute(
+      'src',
+      '/poster-images/stage-4',
+    )
+    expect(screen.getByText('Plakat 3 von 5')).toBeVisible()
+    expect(screen.getByText('34 Punkte')).toBeVisible()
+    expect(screen.getByText(TMDB_NOTE).closest('footer')).not.toBeNull()
+  })
+
+  it('shows the screen the sharp poster with its title once it is resolved', () => {
+    render(<posterRound.SpectatorView content={RESOLVED} />)
+
+    expect(screen.getByRole('img', { name: 'Plakat 3 von 5' })).toHaveAttribute(
+      'src',
+      '/poster-images/sharp',
+    )
+    expect(screen.getByRole('heading', { name: 'Der Pate' })).toBeVisible()
+  })
+
+  it('names TMDB on the screen only while a round of movie posters runs', () => {
+    const { rerender } = render(<RoundSpectatorView round={roundOf('posterRound', REVEALING)} />)
+    expect(screen.getByText(TMDB_NOTE)).toBeVisible()
+
+    rerender(<RoundSpectatorView round={roundOf('testRound', { firstBuzzer: null })} />)
+
+    expect(screen.queryByText(TMDB_NOTE)).toBeNull()
   })
 
   it('tells the players on their phones that no movie posters can be loaded right now', () => {
     render(
       <posterRound.PhoneView
-        content={{ phase: 'unavailable', posterCount: 0 } satisfies PosterRoundView}
+        content={view({ phase: 'unavailable' })}
         allowedActions={[]}
         act={vi.fn()}
       />,
@@ -104,12 +245,20 @@ describe('posterRound', () => {
     expect(screen.getByText('Gerade können keine Filmplakate geladen werden.')).toBeVisible()
   })
 
-  it('tells everyone on the screen that no movie posters can be loaded right now', () => {
+  it('names TMDB as the source on the phone even while no movie posters can be loaded', () => {
     render(
-      <posterRound.SpectatorView
-        content={{ phase: 'unavailable', posterCount: 0 } satisfies PosterRoundView}
+      <posterRound.PhoneView
+        content={view({ phase: 'unavailable' })}
+        allowedActions={[]}
+        act={vi.fn()}
       />,
     )
+
+    expect(screen.getByText(TMDB_NOTE)).toBeVisible()
+  })
+
+  it('tells everyone on the screen that no movie posters can be loaded right now', () => {
+    render(<posterRound.SpectatorView content={view({ phase: 'unavailable' })} />)
 
     expect(screen.getByText('Gerade können keine Filmplakate geladen werden.')).toBeVisible()
   })
@@ -167,4 +316,23 @@ function renderSettings(settings: PosterRoundSettings, onChange = vi.fn()) {
     />,
   )
   return onChange
+}
+
+function roundOf(roundType: string, content: RoundView['content']): RoundView {
+  return {
+    number: 1,
+    count: 1,
+    multiplier: 1,
+    roundType,
+    timeLimitStart: null,
+    deadline: null,
+    atTurn: [],
+    everyoneAtTurn: false,
+    allowedActions: [],
+    content,
+  }
+}
+
+function view(changed: Partial<PosterRoundView>): PosterRoundView {
+  return { ...REVEALING, ...changed }
 }

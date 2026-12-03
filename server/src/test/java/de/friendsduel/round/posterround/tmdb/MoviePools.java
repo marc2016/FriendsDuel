@@ -9,7 +9,8 @@ public final class MoviePools {
   private MoviePools() {}
 
   public static MoviePool loadedFrom(FakeTmdb tmdb, ArtificialTime time) {
-    var pool = new MoviePool(new TmdbClient("test-key", tmdb.apiUrl()), time, time);
+    var pool =
+        new MoviePool(new TmdbClient("test-key", tmdb.apiUrl(), tmdb.imageUrl()), time, time);
     time.advanceBy(Duration.ZERO);
     return pool;
   }

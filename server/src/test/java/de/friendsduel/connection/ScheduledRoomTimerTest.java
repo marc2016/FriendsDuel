@@ -10,6 +10,7 @@ import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneOffset;
 import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.atomic.AtomicInteger;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.boot.test.system.CapturedOutput;
@@ -28,6 +29,29 @@ class ScheduledRoomTimerTest {
 
       assertThat(ran.await(100, MILLISECONDS)).isFalse();
       assertThat(ran.await(5, SECONDS)).isTrue();
+    }
+  }
+
+  @Test
+  void runsTheActionNotEvenAFractionOfAMillisecondBeforeTheMoment() throws Exception {
+    Clock clock = Clock.systemUTC();
+    var early = new AtomicInteger();
+    var ran = new CountDownLatch(20);
+    try (var timer = new ScheduledRoomTimer(clock)) {
+      for (int i = 0; i < 20; i++) {
+        Instant moment = clock.instant().plusMillis(10 + i * 5L);
+        timer.schedule(
+            moment,
+            () -> {
+              if (clock.instant().isBefore(moment)) {
+                early.incrementAndGet();
+              }
+              ran.countDown();
+            });
+      }
+
+      assertThat(ran.await(5, SECONDS)).isTrue();
+      assertThat(early).hasValue(0);
     }
   }
 

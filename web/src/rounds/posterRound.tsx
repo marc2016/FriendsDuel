@@ -7,7 +7,10 @@ import type {
   PosterReveal,
   PosterRoundSettings,
   PosterRoundView,
+  PosterSolution,
 } from '@/generated/messages'
+import { cn } from '@/lib/utils'
+import { PosterImage } from '@/rounds/poster/PosterImage'
 import { TmdbAttribution } from '@/rounds/poster/TmdbAttribution'
 import type {
   PhoneViewProps,
@@ -230,22 +233,74 @@ function PosterRoundSettingsFields({ settings, onChange, idPrefix }: SettingsFie
   )
 }
 
+function Solution({ solution, className }: { solution: PosterSolution; className: string }) {
+  return (
+    <div className={cn('text-center', className)}>
+      <h2 className="font-extrabold">{solution.title}</h2>
+      {solution.originalTitle !== solution.title && (
+        <p className="text-[0.5em] text-muted-foreground">{solution.originalTitle}</p>
+      )}
+    </div>
+  )
+}
+
+const posterName = ({ posterNumber, posterCount }: PosterRoundView) =>
+  `Plakat ${posterNumber} von ${posterCount}`
+
 function PosterRoundPhoneView({ content }: PhoneViewProps) {
-  const { phase } = content as PosterRoundView
-  return phase === 'unavailable' ? (
-    <p className="text-center text-xl font-bold">{UNAVAILABLE_NOTICE}</p>
-  ) : null
+  const poster = content as PosterRoundView
+  return (
+    <div className="flex flex-col items-center gap-2">
+      {poster.phase === 'unavailable' ? (
+        <p className="text-center text-xl font-bold">{UNAVAILABLE_NOTICE}</p>
+      ) : (
+        <>
+          {poster.imageUrl && (
+            <PosterImage url={poster.imageUrl} name={posterName(poster)} className="max-h-[50vh]" />
+          )}
+          <p className="text-sm text-muted-foreground">{posterName(poster)}</p>
+          {poster.solution ? (
+            <Solution solution={poster.solution} className="text-2xl" />
+          ) : (
+            <p className="text-2xl font-extrabold">{poster.pointsNow} Punkte</p>
+          )}
+        </>
+      )}
+      <TmdbAttribution className="text-center" />
+    </div>
+  )
 }
 
 function PosterRoundSpectatorView({ content }: SpectatorViewProps) {
-  const { phase } = content as PosterRoundView
+  const poster = content as PosterRoundView
   return (
-    <div className="flex h-full w-full items-center justify-center [container-type:size]">
-      {phase === 'unavailable' && (
-        <p className="text-center font-display text-[4cqw] tracking-wide uppercase">
+    <div className="flex h-full w-full flex-col gap-[2cqh] [container-type:size]">
+      {poster.phase === 'unavailable' ? (
+        <p className="m-auto text-center font-display text-[4cqw] tracking-wide uppercase">
           {UNAVAILABLE_NOTICE}
         </p>
+      ) : (
+        <div className="flex min-h-0 flex-1 items-center justify-center gap-[4cqw]">
+          {poster.imageUrl && (
+            <PosterImage
+              url={poster.imageUrl}
+              name={posterName(poster)}
+              className="aspect-[2/3] h-full max-w-[45cqw] rounded-[1cqw]"
+            />
+          )}
+          <div className="flex max-w-[45cqw] flex-col gap-[2cqh]">
+            <p className="text-[2.5cqw] text-muted-foreground">{posterName(poster)}</p>
+            {poster.solution ? (
+              <Solution solution={poster.solution} className="font-display text-[5cqw]" />
+            ) : (
+              <p className="font-display text-[6cqw] tracking-wide">{poster.pointsNow} Punkte</p>
+            )}
+          </div>
+        </div>
       )}
+      <footer className="flex justify-center">
+        <TmdbAttribution className="text-[1.2cqw]" />
+      </footer>
     </div>
   )
 }

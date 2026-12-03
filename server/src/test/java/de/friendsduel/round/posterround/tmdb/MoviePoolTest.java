@@ -236,9 +236,19 @@ class MoviePoolTest {
   }
 
   @Test
+  void anEmptyEntryAmongTheResultsIsSkippedAndTheOtherMoviesAreLoaded(CapturedOutput log) {
+    tmdb.offerPopular(FakeTmdb.movies(1, 5));
+    tmdb.switchTo(FakeTmdb.Mode.ANSWERING_WITH_AN_EMPTY_ENTRY);
+    MoviePool pool = loadedPool();
+
+    assertThat(pool.pick(POPULAR, 5, 1)).hasSize(5);
+    assertThat(log).doesNotContain("TMDB failed");
+  }
+
+  @Test
   void aPickFromAnEmptyListAfterThePoolWasClosedDoesNotThrow() {
     tmdb.offerPopular(FakeTmdb.movies(1, 5));
-    var pool = new MoviePool(new TmdbClient("test-key", tmdb.apiUrl()), time);
+    var pool = new MoviePool(new TmdbClient("test-key", tmdb.apiUrl(), tmdb.imageUrl()), time);
     await().until(() -> !pool.pick(POPULAR, 1, 1).isEmpty());
     pool.close();
 

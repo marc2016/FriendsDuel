@@ -1,3 +1,13 @@
 package de.friendsduel.round.posterround;
 
-public record PosterRoundView(PosterPhase phase, int posterCount) {}
+import org.jspecify.annotations.Nullable;
+
+public record PosterRoundView(
+    PosterPhase phase,
+    int posterNumber,
+    int posterCount,
+    @Nullable String imageUrl,
+    int stage,
+    @Nullable PosterReveal revealMode,
+    int pointsNow,
+    @Nullable PosterSolution solution) {}

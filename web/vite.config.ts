@@ -3,6 +3,8 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vitest/config'
 
+const serverPort = process.env.SERVER_PORT ?? '8080'
+
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: {
@@ -10,7 +12,8 @@ export default defineConfig({
   },
   server: {
     proxy: {
-      '/ws': { target: 'ws://localhost:8080', ws: true, xfwd: true },
+      '/ws': { target: `ws://localhost:${serverPort}`, ws: true, xfwd: true },
+      '/poster-images': { target: `http://localhost:${serverPort}`, xfwd: true },
     },
   },
   test: {

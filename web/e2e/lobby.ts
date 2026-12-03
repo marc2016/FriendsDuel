@@ -123,3 +123,30 @@ export function scoreboardOf(page: Page) {
 export function roundStartBandOf(page: Page) {
   return page.getByTestId('round-start-band')
 }
+
+export async function addPosterRound(
+  page: Page,
+  { posterCount, secondsUntilSharp }: { posterCount: number; secondsUntilSharp: number },
+) {
+  const menu = await openSettings(page, 'Playlist')
+  const entries = menu.getByRole('listitem')
+  const position = await entries.count()
+  await menu.getByLabel('Rundentyp').selectOption({ label: 'Filmplakate' })
+  await menu.getByRole('button', { name: 'Zur Playlist hinzufügen' }).click()
+  await expect(entries).toHaveCount(position + 1)
+  const round = (await showSettingsSection(page, 'Spiele')).getByRole('listitem').nth(position)
+  await round.getByLabel('Plakate pro Runde').fill(String(posterCount))
+  await round.getByLabel('Sekunden bis scharf').fill(String(secondsUntilSharp))
+  await round.getByLabel('Hilfe ab Sekunde').fill('0')
+  await round.getByRole('button', { name: `Runde ${position + 1} übernehmen` }).click()
+  await expect(
+    (await showSettingsSection(page, 'Playlist')).getByRole('listitem').nth(position),
+  ).toContainText(posterCount === 1 ? '1 Plakat' : `${posterCount} Plakate`)
+  await closeSettings(page)
+}
+
+export async function watchOn(screen: Page, memberOfRoom: Page) {
+  await followInvitation(screen, memberOfRoom)
+  await screen.getByRole('button', { name: 'Zuschauen' }).click()
+  await expect(screen.getByRole('main', { name: 'Zuschaueransicht' })).toBeVisible()
+}

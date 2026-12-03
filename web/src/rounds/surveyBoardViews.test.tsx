@@ -1,4 +1,5 @@
 import { render, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import type {
   RoomView,
   RoundAction,
@@ -33,6 +34,7 @@ const annaCounters: SurveyBoardView = {
   pot: 17,
   strikes: 0,
   controlTeam: null,
+  stealingTeam: null,
   lastResult: {
     player: 'Cem',
     input: 'Kaffee',
@@ -43,6 +45,7 @@ const annaCounters: SurveyBoardView = {
   },
   rankToBeat: 3,
   roundPoints: { RED: 0, BLUE: 0 },
+  suggestions: [],
 }
 
 const doraAtTurnForBlue: SurveyBoardView = {
@@ -71,7 +74,20 @@ const benAtTurnForRed: SurveyBoardView = {
   controlTeam: 'RED',
 }
 
-function renderMatchSeenBy(nickname: string, allowedActions: RoundAction[]) {
+const blueSteals: SurveyBoardView = {
+  ...benAtTurnForRed,
+  phase: 'STEALING',
+  actor: 'Cem',
+  strikes: 3,
+  stealingTeam: 'BLUE',
+  suggestions: [{ player: 'Dora', text: 'Handy' }],
+}
+
+function renderMatchSeenBy(
+  nickname: string,
+  allowedActions: RoundAction[],
+  content: SurveyBoardView = benAtTurnForRed,
+) {
   const room: RoomView = {
     type: 'roomView',
     code: 'K7PQM',
@@ -94,7 +110,12 @@ function renderMatchSeenBy(nickname: string, allowedActions: RoundAction[]) {
       {
         id: 'BLUE',
         name: 'Blau',
-        players: [{ nickname: 'Cem', admin: false, self: false, connected: true }],
+        players: ['Cem', 'Dora'].map((player) => ({
+          nickname: player,
+          admin: false,
+          self: false,
+          connected: true,
+        })),
       },
     ],
     match: {
@@ -112,7 +133,7 @@ function renderMatchSeenBy(nickname: string, allowedActions: RoundAction[]) {
         atTurn: ['Ben'],
         everyoneAtTurn: false,
         allowedActions,
-        content: benAtTurnForRed,
+        content,
       },
       winner: null,
       upcoming: null,
@@ -135,8 +156,14 @@ function renderMatchSeenBy(nickname: string, allowedActions: RoundAction[]) {
   )
 }
 
-function renderPhoneView(content: SurveyBoardView = annaCounters) {
-  return render(<surveyBoard.PhoneView content={content} allowedActions={[]} act={vi.fn()} />)
+function renderPhoneView(
+  content: SurveyBoardView = annaCounters,
+  allowedActions: RoundAction[] = [],
+  act = vi.fn(),
+) {
+  return render(
+    <surveyBoard.PhoneView content={content} allowedActions={allowedActions} act={act} />,
+  )
 }
 
 describe('surveyBoard views', () => {
@@ -346,6 +373,70 @@ describe('surveyBoard views', () => {
     )
 
     expect(screen.getByText('Cem antwortet')).toHaveClass('motion-safe:animate-pop')
+  })
+  it('shows the stealing team the suggestions with names and a field to suggest at most 140 characters', async () => {
+    const act = vi.fn()
+    renderPhoneView(blueSteals, ['SUGGEST'], act)
+
+    expect(
+      within(screen.getByRole('list', { name: 'Vorschläge' })).getByRole('listitem'),
+    ).toHaveTextContent('Dora: Handy')
+    const field = screen.getByRole('textbox', { name: 'Vorschlag' })
+    expect(field).toHaveAttribute('placeholder', 'Vorschlag eingeben')
+    expect(field).toHaveAttribute('maxLength', '140')
+    await userEvent.type(field, 'Smartphone')
+    await userEvent.click(screen.getByRole('button', { name: 'Vorschlagen' }))
+    expect(act).toHaveBeenCalledWith('SUGGEST', { text: 'Smartphone' })
+  })
+  it('shows the rejection of a suggestion at the suggestion field', () => {
+    render(
+      <surveyBoard.PhoneView
+        content={blueSteals}
+        allowedActions={['SUGGEST']}
+        act={vi.fn()}
+        problem="Der Vorschlag ist zu lang."
+      />,
+    )
+
+    expect(screen.getByText('Der Vorschlag ist zu lang.')).toBeInTheDocument()
+  })
+  it('names the stealing team and who submits for it', () => {
+    renderPhoneView(blueSteals)
+
+    expect(screen.getByText('Team Blau klaut, Cem reicht ein')).toBeInTheDocument()
+    expect(screen.getByText('Klaut: Team Blau')).toBeInTheDocument()
+    expect(screen.getByText('Strikes: 3')).toBeInTheDocument()
+  })
+  it('gives Cem who submits for the stealing team the platform answer field and the suggestion field, Dora only the suggestion field', () => {
+    const cem = renderMatchSeenBy('Cem', ['ANSWER', 'SUGGEST'], blueSteals)
+
+    expect(screen.getByRole('textbox', { name: 'Antwort' })).toHaveAttribute(
+      'placeholder',
+      'Antwort eingeben',
+    )
+    expect(screen.getByRole('textbox', { name: 'Vorschlag' })).toBeInTheDocument()
+    expect(screen.getByRole('list', { name: 'Vorschläge' })).toHaveTextContent('Dora: Handy')
+    cem.unmount()
+
+    renderMatchSeenBy('Dora', ['SUGGEST'], blueSteals)
+
+    expect(screen.queryByRole('textbox', { name: 'Antwort' })).toBeNull()
+    expect(screen.getByRole('textbox', { name: 'Vorschlag' })).toBeInTheDocument()
+  })
+  it('shows the TV question, board, pot, strikes, the stealing team and the round points, but no suggestions and no input', () => {
+    render(
+      <surveyBoard.SpectatorView content={{ ...blueSteals, roundPoints: { RED: 39, BLUE: 0 } }} />,
+    )
+
+    expect(screen.getByRole('heading', { name: annaCounters.question! })).toBeInTheDocument()
+    expect(screen.getByRole('list', { name: 'Brett' })).toBeInTheDocument()
+    expect(screen.getByText('Topf: 17')).toBeInTheDocument()
+    expect(screen.getByText('Strikes: 3')).toBeInTheDocument()
+    expect(screen.getByText('Klaut: Team Blau')).toBeInTheDocument()
+    expect(screen.getByText('Punkte dieser Runde: Rot 39 · Blau 0')).toBeInTheDocument()
+    expect(screen.queryByRole('list', { name: 'Vorschläge' })).toBeNull()
+    expect(screen.queryByText(/Handy/)).toBeNull()
+    expect(screen.queryByRole('textbox')).toBeNull()
   })
   it('says that the catalog had no question for a round without questions', () => {
     const { container } = render(

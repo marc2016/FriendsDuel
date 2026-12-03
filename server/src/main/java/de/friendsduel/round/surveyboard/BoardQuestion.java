@@ -17,4 +17,8 @@ record BoardQuestion(String id, String question, List<CatalogAnswer> answers) {
             .limit(boardSize == null ? question.answers().size() : boardSize)
             .toList());
   }
+
+  int potOf(List<Integer> revealed) {
+    return revealed.stream().mapToInt(position -> answers.get(position - 1).points()).sum();
+  }
 }

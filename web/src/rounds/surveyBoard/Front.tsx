@@ -3,7 +3,7 @@ import { cn } from '@/lib/utils'
 import { TEAM_NAMES } from '@/rounds/surveyBoard/teamNames'
 import { useLatestEffect } from '@/rounds/surveyBoard/useLatestEffect'
 
-function whoActs({ phase, front, actor }: SurveyBoardView) {
+function whoActs({ phase, front, actor, stealingTeam }: SurveyBoardView) {
   switch (phase) {
     case 'INTRO':
       return 'Gleich geht’s los'
@@ -13,6 +13,8 @@ function whoActs({ phase, front, actor }: SurveyBoardView) {
       return `${actor} antwortet`
     case 'TEAM_TURN':
       return `${actor} ist am Zug`
+    case 'STEALING':
+      return `Team ${TEAM_NAMES[stealingTeam!]} klaut, ${actor} reicht ein`
     case 'VERDICT':
       return actor && `Als Nächstes: ${actor}`
     case 'REVEAL':

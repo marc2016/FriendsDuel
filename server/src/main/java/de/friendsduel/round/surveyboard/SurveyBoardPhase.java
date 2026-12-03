@@ -6,6 +6,7 @@ public enum SurveyBoardPhase {
   FACEOFF_ANSWER,
   VERDICT,
   TEAM_TURN,
+  STEALING,
   REVEAL,
   DONE
 }

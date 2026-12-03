@@ -2,10 +2,10 @@ package de.friendsduel.round.surveyboard;
 
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.Team;
+import de.friendsduel.round.Viewer;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 import org.jspecify.annotations.Nullable;
@@ -21,9 +21,11 @@ public record SurveyBoardView(
     int pot,
     int strikes,
     @Nullable Team controlTeam,
+    @Nullable Team stealingTeam,
     @Nullable SurveyBoardResult lastResult,
     @Nullable Integer rankToBeat,
-    Map<Team, Integer> roundPoints) {
+    Map<Team, Integer> roundPoints,
+    List<SurveyBoardSuggestion> suggestions) {
 
   public record SurveyBoardSlot(
       int position,
@@ -37,6 +39,8 @@ public record SurveyBoardView(
     }
   }
 
+  public record SurveyBoardSuggestion(String player, String text) {}
+
   public record SurveyBoardResult(
       String player,
       @Nullable String input,
@@ -45,7 +49,7 @@ public record SurveyBoardView(
       @Nullable String text,
       @Nullable Integer points) {}
 
-  static SurveyBoardView of(SurveyBoard round) {
+  static SurveyBoardView of(SurveyBoard round, Viewer viewer) {
     if (round.questions().isEmpty()) {
       return new SurveyBoardView(
           SurveyBoardPhase.DONE,
@@ -60,7 +64,9 @@ public record SurveyBoardView(
           null,
           null,
           null,
-          Map.of());
+          null,
+          Map.of(),
+          List.of());
     }
     BoardQuestion question = round.currentQuestion();
     QuestionPlay shown = round.play().shown();
@@ -77,19 +83,26 @@ public record SurveyBoardView(
         shown.front().entrySet().stream()
             .collect(Collectors.toMap(Map.Entry::getKey, entry -> entry.getValue().value())),
         shown.actorAtTurn().map(Nickname::value).orElse(null),
-        slots.stream()
-            .filter(SurveyBoardSlot::scored)
-            .map(SurveyBoardSlot::points)
-            .filter(Objects::nonNull)
-            .mapToInt(p -> p)
-            .sum(),
+        question.potOf(shown.revealed()),
         shown.strikes(),
         shown.controlTeam(),
+        shown.stealingTeam(),
         round.lastResult() == null ? null : result(question, round.lastResult()),
         shown.rankToBeat(),
         Arrays.stream(Team.values())
             .collect(
-                Collectors.toMap(team -> team, team -> round.roundPoints().getOrDefault(team, 0))));
+                Collectors.toMap(team -> team, team -> round.roundPoints().getOrDefault(team, 0))),
+        suggestionsFor(viewer, shown));
+  }
+
+  private static List<SurveyBoardSuggestion> suggestionsFor(Viewer viewer, QuestionPlay shown) {
+    if (!(viewer instanceof Viewer.Player player) || player.team() != shown.stealingTeam()) {
+      return List.of();
+    }
+    return shown.suggestions().stream()
+        .map(
+            suggestion -> new SurveyBoardSuggestion(suggestion.player().value(), suggestion.text()))
+        .toList();
   }
 
   private static SurveyBoardSlot slot(BoardQuestion question, int position, QuestionPlay shown) {

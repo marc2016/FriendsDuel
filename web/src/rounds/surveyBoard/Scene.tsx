@@ -28,6 +28,7 @@ export function Scene({ view }: { view: SurveyBoardView }) {
           Strikes: {view.strikes}
         </span>
         {view.controlTeam && <span>Kontrolle: Team {TEAM_NAMES[view.controlTeam]}</span>}
+        {view.stealingTeam && <span>Klaut: Team {TEAM_NAMES[view.stealingTeam]}</span>}
       </div>
       <p className="font-semibold">
         Punkte dieser Runde: {TEAM_NAMES.RED} {view.roundPoints.RED} · {TEAM_NAMES.BLUE}{' '}

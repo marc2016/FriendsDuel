@@ -200,6 +200,62 @@ class SurveyBoardAcceptanceTest {
     }
   }
 
+  @Test
+  void suggestionWhileBlueStealsReachesEveryPlayerOfBlueButNoPlayerOfRedAndNoSpectator()
+      throws Exception {
+    try (var anna = BrowserConnection.open(port);
+        var ben = BrowserConnection.open(port);
+        var dora = BrowserConnection.open(port);
+        var screen = BrowserConnection.open(port)) {
+      String code = anna.openRoom("Anna");
+      ben.joinRoom(code, "Ben", "BLUE");
+      dora.joinRoom(code, "Dora", "BLUE");
+      screen.watchRoom(code);
+      anna.addPlaylistEntry("surveyBoard", TWO_QUESTIONS);
+      anna.startEvening();
+      for (var device : new BrowserConnection[] {anna, ben, dora, screen}) {
+        device.nextMessageOfType("roundStarted");
+      }
+      List<JsonNode> asked = questionsAskedLast();
+      time.advanceBy(INTRO);
+      JsonNode buzzing = viewWhere(anna, view -> phaseIn(view).equals("BUZZING"));
+      JsonNode current = questionWithText(asked, contentIn(buzzing).get("question").asString());
+      anna.actInRound("BUZZ", null, null);
+      viewWhere(anna, view -> phaseIn(view).equals("FACEOFF_ANSWER"));
+      anna.actInRound("ANSWER", answerAt(current, 1).get("text").asString(), null);
+      viewWhere(anna, view -> phaseIn(view).equals("VERDICT"));
+      time.advanceBy(VERDICT);
+      threeWrongAnswersBy(anna);
+      viewWhere(anna, view -> phaseIn(view).equals("STEALING"));
+
+      dora.actInRound("SUGGEST", "Zzzz Vorschlag", null);
+
+      for (var blue : List.of(ben, dora)) {
+        JsonNode suggestions =
+            contentIn(viewWhere(blue, view -> !contentIn(view).get("suggestions").isEmpty()))
+                .get("suggestions");
+        assertThat(suggestions).hasSize(1);
+        assertThat(suggestions.get(0).get("player").asString()).isEqualTo("Dora");
+        assertThat(suggestions.get(0).get("text").asString()).isEqualTo("Zzzz Vorschlag");
+      }
+      ben.actInRound("ANSWER", "Zzzz Quatsch", null);
+      for (var notStealing : List.of(anna, screen)) {
+        viewWhere(notStealing, view -> phaseIn(view).equals("VERDICT"));
+        assertThat(String.join("\n", notStealing.everythingReceived()))
+            .doesNotContain("Zzzz Vorschlag");
+      }
+    }
+  }
+
+  private void threeWrongAnswersBy(BrowserConnection atTurn) throws Exception {
+    for (int strike = 1; strike <= 3; strike++) {
+      viewWhere(atTurn, view -> phaseIn(view).equals("TEAM_TURN"));
+      atTurn.actInRound("ANSWER", "Zzzz Quatsch", null);
+      viewWhere(atTurn, view -> phaseIn(view).equals("VERDICT"));
+      time.advanceBy(VERDICT);
+    }
+  }
+
   private int questionWonByTheTeamOf(
       BrowserConnection buzzer, BrowserConnection watcher, List<JsonNode> asked) throws Exception {
     time.advanceBy(INTRO);

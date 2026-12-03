@@ -29,6 +29,7 @@ class SurveyBoardRoundType implements RoundType<SurveyBoardSettings, SurveyBoard
 
   private static final Duration CATEGORIES_STAY_FRESH = Duration.ofMinutes(1);
   private static final int MAX_ANSWER_LENGTH = 80;
+  private static final int MAX_SUGGESTION_LENGTH = 140;
 
   private record ReadCategories(List<CatalogCategory> categories, Instant readAt) {}
 
@@ -115,16 +116,22 @@ class SurveyBoardRoundType implements RoundType<SurveyBoardSettings, SurveyBoard
 
   @Override
   public void checkInput(SurveyBoard state, Nickname player, RoundAction action, RoundInput input) {
-    if (action == RoundAction.ANSWER
-        && input.text() != null
-        && input.text().length() > MAX_ANSWER_LENGTH) {
-      throw new RejectionException("Die Antwort ist zu lang.");
+    switch (action) {
+      case ANSWER -> rejectLongerThan(MAX_ANSWER_LENGTH, input, "Die Antwort ist zu lang.");
+      case SUGGEST -> rejectLongerThan(MAX_SUGGESTION_LENGTH, input, "Der Vorschlag ist zu lang.");
+      case BUZZ, ACCEPT_ANSWER -> {}
+    }
+  }
+
+  private static void rejectLongerThan(int maxLength, RoundInput input, String message) {
+    if (input.text() != null && input.text().length() > maxLength) {
+      throw new RejectionException(message);
     }
   }
 
   @Override
   public SurveyBoardView viewFor(SurveyBoard state, Viewer viewer) {
-    return state.view();
+    return state.viewFor(viewer);
   }
 
   @Override

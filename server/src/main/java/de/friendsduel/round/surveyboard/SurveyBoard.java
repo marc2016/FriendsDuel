@@ -1,15 +1,19 @@
 package de.friendsduel.round.surveyboard;
 
+import static java.util.function.Predicate.not;
+
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.Team;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEffect.ForEveryone;
 import de.friendsduel.round.RoundEvent;
 import de.friendsduel.round.RoundEvent.PlayerActed;
+import de.friendsduel.round.RoundEvent.PlayerLeft;
 import de.friendsduel.round.RoundEvent.TimeUp;
 import de.friendsduel.round.RoundEvent.WakeUp;
 import de.friendsduel.round.RoundStep;
 import de.friendsduel.round.TimeLimit;
+import de.friendsduel.round.Viewer;
 import de.friendsduel.round.surveyboard.AnswerMatcher.AlreadyRevealed;
 import de.friendsduel.round.surveyboard.AnswerMatcher.Hit;
 import de.friendsduel.round.surveyboard.AnswerMatcher.NoMatch;
@@ -20,12 +24,12 @@ import de.friendsduel.round.surveyboard.QuestionPlay.FaceoffAnswer;
 import de.friendsduel.round.surveyboard.QuestionPlay.FaceoffTry;
 import de.friendsduel.round.surveyboard.QuestionPlay.Intro;
 import de.friendsduel.round.surveyboard.QuestionPlay.Reveal;
+import de.friendsduel.round.surveyboard.QuestionPlay.Stealing;
 import de.friendsduel.round.surveyboard.QuestionPlay.TeamTurn;
 import de.friendsduel.round.surveyboard.QuestionPlay.Verdict;
 import de.friendsduel.round.surveyboard.SurveyBoardEffect.SurveyBoardBuzzed;
 import de.friendsduel.round.surveyboard.SurveyBoardEffect.SurveyBoardPotWon;
 import de.friendsduel.round.surveyboard.SurveyBoardEffect.SurveyBoardRevealed;
-import de.friendsduel.round.surveyboard.SurveyBoardEffect.SurveyBoardStruck;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.Arrays;
@@ -58,11 +62,10 @@ record SurveyBoard(
       @Nullable Integer position) {}
 
   private static final Duration INTRO = Duration.ofSeconds(3);
-  private static final Duration VERDICT = Duration.ofSeconds(3);
+  static final Duration VERDICT = Duration.ofSeconds(3);
   private static final Duration REVEAL_STEP = Duration.ofMillis(1200);
   private static final Duration REVEAL_END = Duration.ofSeconds(3);
   private static final int MAX_FACEOFFS = 3;
-  private static final int MAX_STRIKES = 3;
 
   static SurveyBoard first(
       SurveyBoardSettings settings,
@@ -98,12 +101,19 @@ record SurveyBoard(
           faceoffTimeUp(answer, timeUp);
       case TeamTurn turn
           when event instanceof PlayerActed acted && acted.action() == RoundAction.ANSWER ->
-          teamAnswered(turn, acted);
+          new TeamPlay(this).answered(turn, acted);
       case TeamTurn turn when event instanceof TimeUp timeUp ->
-          struck(
-              turn,
-              new Result(turn.actor(), null, SurveyBoardOutcome.TIME_UP, null),
-              timeUp.at().plus(VERDICT));
+          new TeamPlay(this).timeUp(turn, timeUp);
+      case Stealing stealing
+          when event instanceof PlayerActed acted && acted.action() == RoundAction.ANSWER ->
+          new TeamPlay(this).submitted(stealing, acted);
+      case Stealing stealing
+          when event instanceof PlayerActed acted && acted.action() == RoundAction.SUGGEST ->
+          new TeamPlay(this).suggested(stealing, acted);
+      case Stealing stealing when event instanceof TimeUp timeUp ->
+          new TeamPlay(this).stealTimeUp(stealing, timeUp.at());
+      case Stealing stealing when event instanceof PlayerLeft left ->
+          new TeamPlay(this).left(stealing, left);
       case Reveal reveal when event instanceof WakeUp wakeUp -> revealStep(reveal, wakeUp.at());
       case Verdict verdict when event instanceof WakeUp wakeUp ->
           RoundStep.withoutEffects(with(verdict.next()));
@@ -129,7 +139,8 @@ record SurveyBoard(
         acted.input().text(), currentQuestion().answers(), answer.revealed())) {
       case Hit hit ->
           shownAsHit(
-              acted,
+              acted.player(),
+              acted.input().text(),
               hit.position(),
               afterFaceoffTry(
                   answer,
@@ -186,51 +197,8 @@ record SurveyBoard(
         timeLimitFrom(from, settings.turnSeconds()));
   }
 
-  private RoundStep<SurveyBoard> teamAnswered(TeamTurn turn, PlayerActed acted) {
-    Instant verdictEnds = acted.at().plus(VERDICT);
-    return switch (AnswerMatcher.match(
-        acted.input().text(), currentQuestion().answers(), turn.revealed())) {
-      case Hit hit -> {
-        List<Integer> revealed = appended(turn.revealed(), hit.position());
-        if (revealed.size() == currentQuestion().answers().size()) {
-          yield wonBy(
-              turn.controlTeam(),
-              revealed,
-              shownAsHit(
-                  acted,
-                  hit.position(),
-                  resolution(turn, turn.strikes(), revealed, verdictEnds),
-                  verdictEnds));
-        }
-        yield shownAsHit(
-            acted,
-            hit.position(),
-            nextTeamTurn(turn, revealed, turn.strikes(), verdictEnds),
-            verdictEnds);
-      }
-      case NoMatch noMatch ->
-          struck(
-              turn,
-              new Result(acted.player(), acted.input().text(), SurveyBoardOutcome.STRIKE, null),
-              verdictEnds);
-      case AlreadyRevealed alreadyRevealed -> stayingAfterAlreadyRevealed(acted, alreadyRevealed);
-    };
-  }
-
-  private TeamTurn nextTeamTurn(
-      TeamTurn turn, List<Integer> revealed, int strikes, Instant verdictEnds) {
-    return new TeamTurn(
-        turn.front(),
-        turn.controlTeam(),
-        nextInTeamAfter(turn.actor()),
-        revealed,
-        strikes,
-        timeLimitFrom(verdictEnds, settings.turnSeconds()));
-  }
-
-  private RoundStep<SurveyBoard> wonBy(
-      Team team, List<Integer> revealed, RoundStep<SurveyBoard> shown) {
-    int pot = revealed.stream().mapToInt(this::pointsAt).sum();
+  RoundStep<SurveyBoard> wonBy(Team team, List<Integer> revealed, RoundStep<SurveyBoard> shown) {
+    int pot = currentQuestion().potOf(revealed);
     return new RoundStep<>(
         shown.state().withPotAddedFor(team, pot),
         Stream.concat(
@@ -239,8 +207,13 @@ record SurveyBoard(
             .toList());
   }
 
-  private Reveal resolution(TeamTurn turn, int strikes, List<Integer> revealed, Instant from) {
-    return revealing(turn.front(), turn.controlTeam(), strikes, revealed, List.of(), from);
+  Reveal resolution(
+      Map<Team, Nickname> front,
+      Team controlTeam,
+      int strikes,
+      List<Integer> revealed,
+      Instant from) {
+    return revealing(front, controlTeam, strikes, revealed, List.of(), from);
   }
 
   private RoundStep<SurveyBoard> revealStep(Reveal reveal, Instant at) {
@@ -251,7 +224,7 @@ record SurveyBoard(
               ? with(new Done())
               : startingQuestion(questionIndex + 1, at));
     }
-    int lowestHidden = hidden.getLast();
+    int bottomMostHidden = hidden.getLast();
     return new RoundStep<>(
         with(
             revealing(
@@ -259,9 +232,9 @@ record SurveyBoard(
                 reveal.controlTeam(),
                 reveal.strikes(),
                 reveal.revealed(),
-                appended(reveal.uncovered(), lowestHidden),
+                appended(reveal.uncovered(), bottomMostHidden),
                 at)),
-        List.of(new ForEveryone(new SurveyBoardRevealed(lowestHidden, false))));
+        List.of(new ForEveryone(new SurveyBoardRevealed(bottomMostHidden, false))));
   }
 
   private Reveal revealing(
@@ -282,40 +255,13 @@ record SurveyBoard(
         .toList();
   }
 
-  private int pointsAt(int position) {
-    return currentQuestion().answers().get(position - 1).points();
-  }
-
   private SurveyBoard withPotAddedFor(Team team, int pot) {
     Map<Team, Integer> added = new HashMap<>(roundPoints);
     added.merge(team, pot, Integer::sum);
     return copy(questionIndex, play, draws, Map.copyOf(added), lastResult);
   }
 
-  private RoundStep<SurveyBoard> struck(TeamTurn turn, Result result, Instant verdictEnds) {
-    int strikes = turn.strikes() + 1;
-    if (strikes == MAX_STRIKES && !settings.stealEnabled()) {
-      return wonBy(
-          turn.controlTeam(),
-          turn.revealed(),
-          shownAsStrike(
-              strikes,
-              result,
-              resolution(turn, strikes, turn.revealed(), verdictEnds),
-              verdictEnds));
-    }
-    return shownAsStrike(
-        strikes, result, nextTeamTurn(turn, turn.revealed(), strikes, verdictEnds), verdictEnds);
-  }
-
-  private RoundStep<SurveyBoard> shownAsStrike(
-      int strikes, Result result, QuestionPlay next, Instant verdictEnds) {
-    return new RoundStep<>(
-        with(new Verdict(next, verdictEnds)).withResult(result),
-        List.of(new ForEveryone(new SurveyBoardStruck(strikes))));
-  }
-
-  private RoundStep<SurveyBoard> stayingAfterAlreadyRevealed(
+  RoundStep<SurveyBoard> stayingAfterAlreadyRevealed(
       PlayerActed acted, AlreadyRevealed alreadyRevealed) {
     return RoundStep.withoutEffects(
         withResult(
@@ -326,12 +272,15 @@ record SurveyBoard(
                 alreadyRevealed.position())));
   }
 
-  private RoundStep<SurveyBoard> shownAsHit(
-      PlayerActed acted, int position, QuestionPlay next, Instant verdictEnds) {
+  RoundStep<SurveyBoard> shownAsHit(
+      Nickname player,
+      @Nullable String input,
+      int position,
+      QuestionPlay next,
+      Instant verdictEnds) {
     return new RoundStep<>(
         with(new Verdict(next, verdictEnds))
-            .withResult(
-                new Result(acted.player(), acted.input().text(), SurveyBoardOutcome.HIT, position)),
+            .withResult(new Result(player, input, SurveyBoardOutcome.HIT, position)),
         List.of(new ForEveryone(new SurveyBoardRevealed(position, true))));
   }
 
@@ -344,16 +293,15 @@ record SurveyBoard(
         verdictEnds);
   }
 
-  private RoundStep<SurveyBoard> shownWithoutHit(
-      Result result, QuestionPlay next, Instant verdictEnds) {
+  RoundStep<SurveyBoard> shownWithoutHit(Result result, QuestionPlay next, Instant verdictEnds) {
     return RoundStep.withoutEffects(with(new Verdict(next, verdictEnds)).withResult(result));
   }
 
-  private SurveyBoard withResult(Result result) {
+  SurveyBoard withResult(Result result) {
     return copy(questionIndex, play, draws, roundPoints, result);
   }
 
-  private Nickname nextInTeamAfter(Nickname player) {
+  Nickname nextInTeamAfter(Nickname player) {
     List<Nickname> order = teams.get(teamOf(player));
     return order.get((order.indexOf(player) + 1) % order.size());
   }
@@ -391,7 +339,9 @@ record SurveyBoard(
     return switch (action) {
       case BUZZ -> play instanceof Buzzing buzzing && buzzing.front().containsValue(player);
       case ANSWER -> play.actorAtTurn().filter(player::equals).isPresent();
-      case SUGGEST, ACCEPT_ANSWER -> false;
+      case SUGGEST ->
+          play instanceof Stealing stealing && teams.get(stealing.stealingTeam()).contains(player);
+      case ACCEPT_ANSWER -> false;
     };
   }
 
@@ -407,8 +357,8 @@ record SurveyBoard(
     return play instanceof Done ? Optional.of(roundPoints) : Optional.empty();
   }
 
-  SurveyBoardView view() {
-    return SurveyBoardView.of(this);
+  SurveyBoardView viewFor(Viewer viewer) {
+    return SurveyBoardView.of(this, viewer);
   }
 
   BoardQuestion currentQuestion() {
@@ -423,7 +373,18 @@ record SurveyBoard(
                 Map.Entry::getKey, team -> team.getValue().get(question % team.getValue().size())));
   }
 
-  private SurveyBoard with(QuestionPlay changed) {
+  SurveyBoard without(Nickname player) {
+    Map<Team, List<Nickname>> remaining =
+        teams.entrySet().stream()
+            .collect(
+                Collectors.toMap(
+                    Map.Entry::getKey,
+                    team -> team.getValue().stream().filter(not(player::equals)).toList()));
+    return new SurveyBoard(
+        settings, remaining, questions, questionIndex, play, seed, draws, roundPoints, lastResult);
+  }
+
+  SurveyBoard with(QuestionPlay changed) {
     return copy(questionIndex, changed, draws, roundPoints, lastResult);
   }
 
@@ -437,15 +398,15 @@ record SurveyBoard(
         settings, teams, questions, questionIndex, play, seed, draws, roundPoints, lastResult);
   }
 
-  private static TimeLimit timeLimitFrom(Instant from, int seconds) {
+  static TimeLimit timeLimitFrom(Instant from, int seconds) {
     return new TimeLimit(from, from.plusSeconds(seconds));
   }
 
-  private static Team other(Team team) {
+  static Team other(Team team) {
     return team == Team.RED ? Team.BLUE : Team.RED;
   }
 
-  private static List<Integer> appended(List<Integer> revealed, int position) {
+  static List<Integer> appended(List<Integer> revealed, int position) {
     return Stream.concat(revealed.stream(), Stream.of(position)).toList();
   }
 }

@@ -10,6 +10,7 @@ import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.stream.Stream;
 import org.jspecify.annotations.Nullable;
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "phase")
@@ -19,6 +20,7 @@ import org.jspecify.annotations.Nullable;
   @JsonSubTypes.Type(QuestionPlay.FaceoffAnswer.class),
   @JsonSubTypes.Type(QuestionPlay.Verdict.class),
   @JsonSubTypes.Type(QuestionPlay.TeamTurn.class),
+  @JsonSubTypes.Type(QuestionPlay.Stealing.class),
   @JsonSubTypes.Type(QuestionPlay.Reveal.class),
   @JsonSubTypes.Type(QuestionPlay.Done.class)
 })
@@ -52,6 +54,14 @@ sealed interface QuestionPlay {
 
   default @Nullable Team controlTeam() {
     return null;
+  }
+
+  default @Nullable Team stealingTeam() {
+    return null;
+  }
+
+  default List<Suggestion> suggestions() {
+    return List.of();
   }
 
   default @Nullable Integer rankToBeat() {
@@ -191,6 +201,57 @@ sealed interface QuestionPlay {
       return Optional.of(timeLimit);
     }
   }
+
+  @JsonTypeName("stealing")
+  record Stealing(
+      Map<Team, Nickname> front,
+      Team controlTeam,
+      Team stealingTeam,
+      Nickname submitter,
+      List<Integer> revealed,
+      int strikes,
+      List<Suggestion> suggestions,
+      TimeLimit timeLimit)
+      implements QuestionPlay {
+
+    private static final int MAX_SUGGESTIONS = 50;
+
+    @Override
+    public SurveyBoardPhase phase() {
+      return SurveyBoardPhase.STEALING;
+    }
+
+    Stealing withSubmitter(Nickname next) {
+      return new Stealing(
+          front, controlTeam, stealingTeam, next, revealed, strikes, suggestions, timeLimit);
+    }
+
+    Stealing withSuggestion(Suggestion suggestion) {
+      return new Stealing(
+          front,
+          controlTeam,
+          stealingTeam,
+          submitter,
+          revealed,
+          strikes,
+          Stream.concat(suggestions.stream(), Stream.of(suggestion))
+              .skip(Math.max(0, suggestions.size() + 1 - MAX_SUGGESTIONS))
+              .toList(),
+          timeLimit);
+    }
+
+    @Override
+    public Optional<Nickname> actorAtTurn() {
+      return Optional.of(submitter);
+    }
+
+    @Override
+    public Optional<TimeLimit> runningTimeLimit() {
+      return Optional.of(timeLimit);
+    }
+  }
+
+  record Suggestion(Nickname player, String text) {}
 
   @JsonTypeName("reveal")
   record Reveal(

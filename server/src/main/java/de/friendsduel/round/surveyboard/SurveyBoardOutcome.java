@@ -5,5 +5,6 @@ public enum SurveyBoardOutcome {
   MISS,
   TIME_UP,
   ALREADY_REVEALED,
-  STRIKE
+  STRIKE,
+  ACCEPTED
 }

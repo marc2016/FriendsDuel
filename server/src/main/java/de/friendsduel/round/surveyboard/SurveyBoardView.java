@@ -25,7 +25,8 @@ public record SurveyBoardView(
     @Nullable SurveyBoardResult lastResult,
     @Nullable Integer rankToBeat,
     Map<Team, Integer> roundPoints,
-    List<SurveyBoardSuggestion> suggestions) {
+    List<SurveyBoardSuggestion> suggestions,
+    @Nullable SurveyBoardCorrection correction) {
 
   public record SurveyBoardSlot(
       int position,
@@ -40,6 +41,8 @@ public record SurveyBoardView(
   }
 
   public record SurveyBoardSuggestion(String player, String text) {}
+
+  public record SurveyBoardCorrection(String player, String input, List<Integer> hiddenPositions) {}
 
   public record SurveyBoardResult(
       String player,
@@ -66,7 +69,8 @@ public record SurveyBoardView(
           null,
           null,
           Map.of(),
-          List.of());
+          List.of(),
+          null);
     }
     BoardQuestion question = round.currentQuestion();
     QuestionPlay shown = round.play().shown();
@@ -92,7 +96,8 @@ public record SurveyBoardView(
         Arrays.stream(Team.values())
             .collect(
                 Collectors.toMap(team -> team, team -> round.roundPoints().getOrDefault(team, 0))),
-        suggestionsFor(viewer, shown));
+        suggestionsFor(viewer, shown),
+        round.correction() == null ? null : correction(round, round.correction()));
   }
 
   private static List<SurveyBoardSuggestion> suggestionsFor(Viewer viewer, QuestionPlay shown) {
@@ -103,6 +108,11 @@ public record SurveyBoardView(
         .map(
             suggestion -> new SurveyBoardSuggestion(suggestion.player().value(), suggestion.text()))
         .toList();
+  }
+
+  private static SurveyBoardCorrection correction(SurveyBoard round, Correction correction) {
+    return new SurveyBoardCorrection(
+        correction.player().value(), correction.input(), round.hiddenAtCorrection());
   }
 
   private static SurveyBoardSlot slot(BoardQuestion question, int position, QuestionPlay shown) {
@@ -117,6 +127,7 @@ public record SurveyBoardView(
   private static SurveyBoardResult result(BoardQuestion question, SurveyBoard.Result result) {
     var answer =
         result.outcome() == SurveyBoardOutcome.HIT
+                || result.outcome() == SurveyBoardOutcome.ACCEPTED
             ? question.answers().get(result.position() - 1)
             : null;
     return new SurveyBoardResult(

@@ -7,6 +7,7 @@ import java.time.Duration;
 import java.util.Comparator;
 import java.util.List;
 import java.util.function.Predicate;
+import java.util.stream.IntStream;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -245,6 +246,82 @@ class SurveyBoardAcceptanceTest {
             .doesNotContain("Zzzz Vorschlag");
       }
     }
+  }
+
+  @Test
+  void roomAdminAcceptsBensWrongAnswerWithAHiddenSlotWhileBenAndThePausedEveningAreRejected()
+      throws Exception {
+    try (var anna = BrowserConnection.open(port);
+        var ben = BrowserConnection.open(port);
+        var screen = BrowserConnection.open(port)) {
+      BrowserConnection[] everyone = {anna, ben, screen};
+      startSurveyBoardOfAnnaInRedAndBenInBlueWatchedByAScreen(anna, ben, screen, TWO_QUESTIONS);
+      List<JsonNode> asked = questionsAskedLast();
+      time.advanceBy(INTRO);
+      JsonNode buzzing = viewWhere(anna, view -> phaseIn(view).equals("BUZZING"));
+      JsonNode current = questionWithText(asked, contentIn(buzzing).get("question").asString());
+      JsonNode later = asked.stream().filter(question -> question != current).findFirst().get();
+      ben.actInRound("BUZZ", null, null);
+      for (var device : everyone) {
+        viewWhere(device, view -> phaseIn(view).equals("FACEOFF_ANSWER"));
+      }
+      ben.actInRound("ANSWER", "Zzzz Quatsch", null);
+      JsonNode annaSeesVerdict = viewWhere(anna, view -> phaseIn(view).equals("VERDICT"));
+      JsonNode benSeesVerdict = viewWhere(ben, view -> phaseIn(view).equals("VERDICT"));
+      JsonNode correction = contentIn(annaSeesVerdict).get("correction");
+      assertThat(correction.get("player").asString()).isEqualTo("Ben");
+      assertThat(correction.get("input").asString()).isEqualTo("Zzzz Quatsch");
+      assertThat(correction.get("hiddenPositions").valueStream().map(JsonNode::asInt))
+          .containsExactlyElementsOf(
+              IntStream.rangeClosed(1, current.get("answers").size()).boxed().toList());
+      assertThat(allowedActionsIn(annaSeesVerdict)).contains("ACCEPT_ANSWER");
+      assertThat(allowedActionsIn(benSeesVerdict)).doesNotContain("ACCEPT_ANSWER");
+
+      ben.actInRound("ACCEPT_ANSWER", null, 2);
+
+      assertThat(ben.nextRejection().get("message").asString())
+          .isEqualTo("Das darf nur der Raum-Admin.");
+      anna.expectNoFurtherMessage();
+      anna.pauseEvening();
+      viewWhere(anna, view -> !view.get("match").get("pause").isNull());
+      anna.actInRound("ACCEPT_ANSWER", null, 2);
+      anna.nextRejection();
+      anna.resumeEvening();
+      viewWhere(anna, view -> view.get("match").get("pause").isNull());
+
+      anna.actInRound("ACCEPT_ANSWER", null, 2);
+
+      for (var device : everyone) {
+        JsonNode content =
+            contentIn(
+                viewWhere(
+                    device,
+                    view ->
+                        !contentIn(view).get("lastResult").isNull()
+                            && contentIn(view)
+                                .get("lastResult")
+                                .get("outcome")
+                                .asString()
+                                .equals("ACCEPTED")));
+        assertThat(content.get("lastResult").get("player").asString()).isEqualTo("Ben");
+        assertThat(content.get("lastResult").get("input").asString()).isEqualTo("Zzzz Quatsch");
+        assertThat(content.get("slots").get(1).get("text").asString())
+            .isEqualTo(answerAt(current, 2).get("text").asString());
+        assertThat(content.get("correction").isNull()).isTrue();
+      }
+      for (var device : everyone) {
+        assertNothingHiddenIn(device.everythingReceived(), current, later);
+      }
+    }
+  }
+
+  private static List<String> allowedActionsIn(JsonNode view) {
+    return view.get("match")
+        .get("round")
+        .get("allowedActions")
+        .valueStream()
+        .map(JsonNode::asString)
+        .toList();
   }
 
   private void threeWrongAnswersBy(BrowserConnection atTurn) throws Exception {

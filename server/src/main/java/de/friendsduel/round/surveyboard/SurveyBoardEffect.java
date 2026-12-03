@@ -10,7 +10,8 @@ import de.friendsduel.room.Team;
   @JsonSubTypes.Type(SurveyBoardEffect.SurveyBoardBuzzed.class),
   @JsonSubTypes.Type(SurveyBoardEffect.SurveyBoardRevealed.class),
   @JsonSubTypes.Type(SurveyBoardEffect.SurveyBoardStruck.class),
-  @JsonSubTypes.Type(SurveyBoardEffect.SurveyBoardPotWon.class)
+  @JsonSubTypes.Type(SurveyBoardEffect.SurveyBoardPotWon.class),
+  @JsonSubTypes.Type(SurveyBoardEffect.SurveyBoardAnswerAccepted.class)
 })
 public sealed interface SurveyBoardEffect {
 
@@ -25,4 +26,7 @@ public sealed interface SurveyBoardEffect {
 
   @JsonTypeName("potWon")
   record SurveyBoardPotWon(Team team, int pot) implements SurveyBoardEffect {}
+
+  @JsonTypeName("answerAccepted")
+  record SurveyBoardAnswerAccepted(String player, int position) implements SurveyBoardEffect {}
 }

@@ -12,6 +12,8 @@ function whatHappened({ input, outcome, position, text, points }: SurveyBoardRes
       return 'Zeit abgelaufen'
     case 'ALREADY_REVEALED':
       return `„${input}“ – schon aufgedeckt (Platz ${position})`
+    case 'ACCEPTED':
+      return `„${input}“ – vom Raum-Admin anerkannt: Platz ${position} „${text}“ mit ${points} Punkten`
   }
 }
 

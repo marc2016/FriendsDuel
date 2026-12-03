@@ -46,6 +46,7 @@ const annaCounters: SurveyBoardView = {
   rankToBeat: 3,
   roundPoints: { RED: 0, BLUE: 0 },
   suggestions: [],
+  correction: null,
 }
 
 const doraAtTurnForBlue: SurveyBoardView = {
@@ -81,6 +82,14 @@ const blueSteals: SurveyBoardView = {
   strikes: 3,
   stealingTeam: 'BLUE',
   suggestions: [{ player: 'Dora', text: 'Handy' }],
+}
+
+const bensStrikeAcceptable: SurveyBoardView = {
+  ...benAtTurnForRed,
+  phase: 'VERDICT',
+  actor: 'Carla',
+  lastResult: { ...noSlot, player: 'Ben', input: 'Morgenkaffee', outcome: 'STRIKE' },
+  correction: { player: 'Ben', input: 'Morgenkaffee', hiddenPositions: [1, 2, 4, 5, 6] },
 }
 
 function renderMatchSeenBy(
@@ -244,6 +253,10 @@ describe('surveyBoard views', () => {
     [
       { ...noSlot, player: 'Anna', input: 'Kaffee', outcome: 'ALREADY_REVEALED', position: 3 },
       'Anna: „Kaffee“ – schon aufgedeckt (Platz 3)',
+    ],
+    [
+      { ...annaCounters.lastResult!, player: 'Ben', input: 'Morgenkaffee', outcome: 'ACCEPTED' },
+      'Ben: „Morgenkaffee“ – vom Raum-Admin anerkannt: Platz 3 „Kaffee kochen“ mit 17 Punkten',
     ],
   ])('shows the result of the last input %#', (lastResult, sentence) => {
     renderPhoneView({ ...annaCounters, lastResult })
@@ -437,6 +450,55 @@ describe('surveyBoard views', () => {
     expect(screen.queryByRole('list', { name: 'Vorschläge' })).toBeNull()
     expect(screen.queryByText(/Handy/)).toBeNull()
     expect(screen.queryByRole('textbox')).toBeNull()
+  })
+  it('offers “Doch richtig” to the room admin only', () => {
+    const anna = renderMatchSeenBy('Anna', ['ACCEPT_ANSWER'], bensStrikeAcceptable)
+
+    expect(screen.getByRole('button', { name: 'Doch richtig' })).toBeInTheDocument()
+    anna.unmount()
+
+    renderMatchSeenBy('Ben', [], bensStrikeAcceptable)
+
+    expect(screen.queryByRole('button', { name: 'Doch richtig' })).toBeNull()
+  })
+  it('lets the room admin choose one of the slots hidden back then for Bens typed answer', async () => {
+    const act = vi.fn()
+    renderPhoneView(bensStrikeAcceptable, ['ACCEPT_ANSWER'], act)
+
+    await userEvent.click(screen.getByRole('button', { name: 'Doch richtig' }))
+
+    const choice = screen.getByRole('group', { name: 'Doch richtig' })
+    expect(choice).toHaveTextContent('Ben: „Morgenkaffee“')
+    expect(
+      within(choice)
+        .getAllByRole('button')
+        .map((slot) => slot.textContent),
+    ).toEqual(['Platz 1', 'Platz 2', 'Platz 4', 'Platz 5', 'Platz 6'])
+    await userEvent.click(within(choice).getByRole('button', { name: 'Platz 4' }))
+    expect(act).toHaveBeenCalledWith('ACCEPT_ANSWER', { choice: 4 })
+  })
+  it('shows the rejection of an acceptance at “Doch richtig”, not at the suggestion field', async () => {
+    const content = { ...blueSteals, correction: bensStrikeAcceptable.correction }
+    const allowedActions: RoundAction[] = ['SUGGEST', 'ACCEPT_ANSWER']
+    const { rerender } = render(
+      <surveyBoard.PhoneView content={content} allowedActions={allowedActions} act={vi.fn()} />,
+    )
+    await userEvent.click(screen.getByRole('button', { name: 'Doch richtig' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Platz 4' }))
+
+    rerender(
+      <surveyBoard.PhoneView
+        content={content}
+        allowedActions={allowedActions}
+        act={vi.fn()}
+        problem="Dieser Platz war nicht verdeckt."
+      />,
+    )
+
+    expect(screen.getAllByText('Dieser Platz war nicht verdeckt.')).toHaveLength(1)
+    expect(screen.getByRole('group', { name: 'Doch richtig' })).toHaveTextContent(
+      'Dieser Platz war nicht verdeckt.',
+    )
   })
   it('says that the catalog had no question for a round without questions', () => {
     const { container } = render(

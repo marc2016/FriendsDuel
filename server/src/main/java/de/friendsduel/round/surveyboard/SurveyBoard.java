@@ -53,7 +53,8 @@ record SurveyBoard(
     long seed,
     int draws,
     Map<Team, Integer> roundPoints,
-    @Nullable Result lastResult) {
+    @Nullable Result lastResult,
+    @Nullable Correction correction) {
 
   record Result(
       Nickname player,
@@ -74,15 +75,21 @@ record SurveyBoard(
       Instant at,
       long seed) {
     SurveyBoard round =
-        new SurveyBoard(settings, teams, questions, 0, new Done(), seed, 0, Map.of(), null);
+        new SurveyBoard(settings, teams, questions, 0, new Done(), seed, 0, Map.of(), null, null);
     return questions.isEmpty() ? round : round.startingQuestion(0, at);
   }
 
   SurveyBoard startingQuestion(int index, Instant at) {
-    return copy(index, new Intro(frontOf(index), at.plus(INTRO)), draws, roundPoints, null);
+    return copy(index, new Intro(frontOf(index), at.plus(INTRO)), draws, roundPoints, null)
+        .withCorrection(null);
   }
 
   RoundStep<SurveyBoard> handle(RoundEvent event) {
+    if (event instanceof PlayerActed acted
+        && acted.action() == RoundAction.ACCEPT_ANSWER
+        && correction != null) {
+      return correction.accepted(this, Objects.requireNonNull(acted.input().choice()), acted.at());
+    }
     return switch (play) {
       case Intro intro when event instanceof WakeUp wakeUp ->
           RoundStep.withoutEffects(with(afterIntro(intro, wakeUp.at())));
@@ -93,7 +100,9 @@ record SurveyBoard(
               List.of(new ForEveryone(new SurveyBoardBuzzed(acted.player().value()))));
       case Buzzing buzzing when event instanceof TimeUp timeUp ->
           RoundStep.withoutEffects(
-              withOneMoreDraw().answeringAfterBuzz(buzzing, drawnFrom(buzzing), timeUp.at()));
+              withOneMoreDraw()
+                  .withCorrection(null)
+                  .answeringAfterBuzz(buzzing, drawnFrom(buzzing), timeUp.at()));
       case FaceoffAnswer answer
           when event instanceof PlayerActed acted && acted.action() == RoundAction.ANSWER ->
           faceoffAnswered(answer, acted);
@@ -133,28 +142,38 @@ record SurveyBoard(
   }
 
   private RoundStep<SurveyBoard> faceoffAnswered(FaceoffAnswer answer, PlayerActed acted) {
-    Team team = teamOf(acted.player());
     Instant verdictEnds = acted.at().plus(VERDICT);
     return switch (AnswerMatcher.match(
         acted.input().text(), currentQuestion().answers(), answer.revealed())) {
       case Hit hit ->
-          shownAsHit(
-              acted.player(),
-              acted.input().text(),
-              hit.position(),
-              afterFaceoffTry(
-                  answer,
-                  new FaceoffTry(team, hit.position()),
-                  appended(answer.revealed(), hit.position()),
-                  verdictEnds),
-              verdictEnds);
+          faceoffHit(answer, acted.player(), acted.input().text(), hit.position(), acted.at());
       case NoMatch noMatch ->
           shownWithoutHit(
               new Result(acted.player(), acted.input().text(), SurveyBoardOutcome.MISS, null),
-              afterFaceoffTry(answer, FaceoffTry.missedBy(team), answer.revealed(), verdictEnds),
-              verdictEnds);
+              afterFaceoffTry(
+                  answer,
+                  FaceoffTry.missedBy(teamOf(acted.player())),
+                  answer.revealed(),
+                  verdictEnds),
+              verdictEnds,
+              correctionFor(acted.player(), acted.input().text()));
       case AlreadyRevealed alreadyRevealed -> stayingAfterAlreadyRevealed(acted, alreadyRevealed);
     };
+  }
+
+  RoundStep<SurveyBoard> faceoffHit(
+      FaceoffAnswer answer, Nickname player, @Nullable String input, int position, Instant at) {
+    Instant verdictEnds = at.plus(VERDICT);
+    return shownAsHit(
+        player,
+        input,
+        position,
+        afterFaceoffTry(
+            answer,
+            new FaceoffTry(teamOf(player), position),
+            appended(answer.revealed(), position),
+            verdictEnds),
+        verdictEnds);
   }
 
   private QuestionPlay afterFaceoffTry(
@@ -221,7 +240,7 @@ record SurveyBoard(
     if (hidden.isEmpty()) {
       return RoundStep.withoutEffects(
           questionIndex + 1 == questions.size()
-              ? with(new Done())
+              ? with(new Done()).withCorrection(null)
               : startingQuestion(questionIndex + 1, at));
     }
     int bottomMostHidden = hidden.getLast();
@@ -246,6 +265,10 @@ record SurveyBoard(
       Instant from) {
     Duration shownFor = hiddenIn(revealed, uncovered).isEmpty() ? REVEAL_END : REVEAL_STEP;
     return new Reveal(front, controlTeam, strikes, revealed, uncovered, from.plus(shownFor));
+  }
+
+  List<Integer> hiddenAtCorrection() {
+    return correction == null ? List.of() : hiddenIn(correction.play().revealed(), List.of());
   }
 
   private List<Integer> hiddenIn(List<Integer> revealed, List<Integer> uncovered) {
@@ -279,8 +302,8 @@ record SurveyBoard(
       QuestionPlay next,
       Instant verdictEnds) {
     return new RoundStep<>(
-        with(new Verdict(next, verdictEnds))
-            .withResult(new Result(player, input, SurveyBoardOutcome.HIT, position)),
+        showingVerdict(
+            next, verdictEnds, new Result(player, input, SurveyBoardOutcome.HIT, position), null),
         List.of(new ForEveryone(new SurveyBoardRevealed(position, true))));
   }
 
@@ -290,11 +313,18 @@ record SurveyBoard(
         new Result(answer.actor(), null, SurveyBoardOutcome.TIME_UP, null),
         afterFaceoffTry(
             answer, FaceoffTry.missedBy(teamOf(answer.actor())), answer.revealed(), verdictEnds),
-        verdictEnds);
+        verdictEnds,
+        null);
   }
 
-  RoundStep<SurveyBoard> shownWithoutHit(Result result, QuestionPlay next, Instant verdictEnds) {
-    return RoundStep.withoutEffects(with(new Verdict(next, verdictEnds)).withResult(result));
+  RoundStep<SurveyBoard> shownWithoutHit(
+      Result result, QuestionPlay next, Instant verdictEnds, @Nullable Correction correction) {
+    return RoundStep.withoutEffects(showingVerdict(next, verdictEnds, result, correction));
+  }
+
+  SurveyBoard showingVerdict(
+      QuestionPlay next, Instant until, Result result, @Nullable Correction correction) {
+    return with(new Verdict(next, until)).withResult(result).withCorrection(correction);
   }
 
   SurveyBoard withResult(Result result) {
@@ -341,7 +371,7 @@ record SurveyBoard(
       case ANSWER -> play.actorAtTurn().filter(player::equals).isPresent();
       case SUGGEST ->
           play instanceof Stealing stealing && teams.get(stealing.stealingTeam()).contains(player);
-      case ACCEPT_ANSWER -> false;
+      case ACCEPT_ANSWER -> correction != null;
     };
   }
 
@@ -381,7 +411,39 @@ record SurveyBoard(
                     Map.Entry::getKey,
                     team -> team.getValue().stream().filter(not(player::equals)).toList()));
     return new SurveyBoard(
-        settings, remaining, questions, questionIndex, play, seed, draws, roundPoints, lastResult);
+        settings,
+        remaining,
+        questions,
+        questionIndex,
+        play,
+        seed,
+        draws,
+        roundPoints,
+        lastResult,
+        correction == null || correction.player().equals(player) ? null : correction);
+  }
+
+  SurveyBoard restoredTo(Correction correction) {
+    return copy(questionIndex, correction.play(), draws, correction.roundPoints(), lastResult)
+        .withCorrection(null);
+  }
+
+  Correction correctionFor(Nickname player, String input) {
+    return new Correction(player, input, play, roundPoints);
+  }
+
+  SurveyBoard withCorrection(@Nullable Correction changed) {
+    return new SurveyBoard(
+        settings,
+        teams,
+        questions,
+        questionIndex,
+        play,
+        seed,
+        draws,
+        roundPoints,
+        lastResult,
+        changed);
   }
 
   SurveyBoard with(QuestionPlay changed) {
@@ -395,7 +457,16 @@ record SurveyBoard(
       Map<Team, Integer> roundPoints,
       @Nullable Result lastResult) {
     return new SurveyBoard(
-        settings, teams, questions, questionIndex, play, seed, draws, roundPoints, lastResult);
+        settings,
+        teams,
+        questions,
+        questionIndex,
+        play,
+        seed,
+        draws,
+        roundPoints,
+        lastResult,
+        correction);
   }
 
   static TimeLimit timeLimitFrom(Instant from, int seconds) {

@@ -139,7 +139,7 @@ class SurveyBoardRoundType implements RoundType<SurveyBoardSettings, SurveyBoard
 
   @Override
   public Optional<Map<Team, Integer>> pointsOnceOver(SurveyBoard state) {
-    return state.isOver() ? Optional.of(Map.of()) : Optional.empty();
+    return state.pointsOnceOver();
   }
 
   private List<CatalogCategory> categories() {

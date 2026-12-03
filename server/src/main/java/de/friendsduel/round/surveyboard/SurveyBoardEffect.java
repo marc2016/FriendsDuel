@@ -3,11 +3,14 @@ package de.friendsduel.round.surveyboard;
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import com.fasterxml.jackson.annotation.JsonTypeName;
+import de.friendsduel.room.Team;
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type")
 @JsonSubTypes({
   @JsonSubTypes.Type(SurveyBoardEffect.SurveyBoardBuzzed.class),
-  @JsonSubTypes.Type(SurveyBoardEffect.SurveyBoardRevealed.class)
+  @JsonSubTypes.Type(SurveyBoardEffect.SurveyBoardRevealed.class),
+  @JsonSubTypes.Type(SurveyBoardEffect.SurveyBoardStruck.class),
+  @JsonSubTypes.Type(SurveyBoardEffect.SurveyBoardPotWon.class)
 })
 public sealed interface SurveyBoardEffect {
 
@@ -15,5 +18,11 @@ public sealed interface SurveyBoardEffect {
   record SurveyBoardBuzzed(String player) implements SurveyBoardEffect {}
 
   @JsonTypeName("revealed")
-  record SurveyBoardRevealed(int position) implements SurveyBoardEffect {}
+  record SurveyBoardRevealed(int position, boolean scored) implements SurveyBoardEffect {}
+
+  @JsonTypeName("struck")
+  record SurveyBoardStruck(int count) implements SurveyBoardEffect {}
+
+  @JsonTypeName("potWon")
+  record SurveyBoardPotWon(Team team, int pot) implements SurveyBoardEffect {}
 }

@@ -12,7 +12,7 @@ import { ignoredInterventions, ignoredSettingsControls, seenBy } from '@/test/ro
 import { surveyBoard } from './surveyBoard'
 
 function hidden(position: number): SurveyBoardSlot {
-  return { position, revealed: false, text: null, points: null }
+  return { position, revealed: false, scored: false, text: null, points: null }
 }
 
 const annaCounters: SurveyBoardView = {
@@ -23,7 +23,7 @@ const annaCounters: SurveyBoardView = {
   slots: [
     hidden(1),
     hidden(2),
-    { position: 3, revealed: true, text: 'Kaffee kochen', points: 17 },
+    { position: 3, revealed: true, scored: true, text: 'Kaffee kochen', points: 17 },
     hidden(4),
     hidden(5),
     hidden(6),
@@ -42,6 +42,7 @@ const annaCounters: SurveyBoardView = {
     points: 17,
   },
   rankToBeat: 3,
+  roundPoints: { RED: 0, BLUE: 0 },
 }
 
 const doraAtTurnForBlue: SurveyBoardView = {
@@ -160,12 +161,32 @@ describe('surveyBoard views', () => {
       '6',
     ])
   })
+  it('dims slots the resolution revealed without points for the pot', () => {
+    renderPhoneView({
+      ...annaCounters,
+      phase: 'REVEAL',
+      slots: [
+        { position: 1, revealed: true, scored: true, text: 'Wecker ausmachen', points: 31 },
+        { position: 2, revealed: true, scored: false, text: 'Toilette', points: 22 },
+      ],
+    })
+
+    const slots = within(screen.getByRole('list', { name: 'Brett' })).getAllByRole('listitem')
+    expect(slots[0]).not.toHaveClass('opacity-60')
+    expect(slots[1]).toHaveClass('opacity-60')
+  })
   it('shows the pot, the strikes and the team in control', () => {
     renderPhoneView(doraAtTurnForBlue)
 
     expect(screen.getByText('Topf: 17')).toBeInTheDocument()
     expect(screen.getByText('Strikes: 1')).toBeInTheDocument()
     expect(screen.getByText('Kontrolle: Team Blau')).toBeInTheDocument()
+  })
+  it('shows the strikes and the points of both teams in this round', () => {
+    renderPhoneView({ ...doraAtTurnForBlue, roundPoints: { RED: 96, BLUE: 0 } })
+
+    expect(screen.getByText('Strikes: 1')).toBeInTheDocument()
+    expect(screen.getByText('Punkte dieser Runde: Rot 96 · Blau 0')).toBeInTheDocument()
   })
   it('names the two front players, who answers and the place to beat in a counter', () => {
     renderPhoneView()
@@ -179,6 +200,7 @@ describe('surveyBoard views', () => {
     [{ phase: 'BUZZING', actor: null }, 'Anna und Cem buzzern'],
     [{ phase: 'TEAM_TURN', actor: 'Dora' }, 'Dora ist am Zug'],
     [{ phase: 'VERDICT', actor: 'Dora' }, 'Als Nächstes: Dora'],
+    [{ phase: 'REVEAL', actor: null }, 'Auflösung'],
   ] as const)('says who acts in the phase %o', (phaseAndActor, sentence) => {
     renderPhoneView({ ...annaCounters, ...phaseAndActor, rankToBeat: null })
 
@@ -235,6 +257,16 @@ describe('surveyBoard views', () => {
     expect(screen.getByText('Dora ist am Zug')).toBeInTheDocument()
     expect(screen.getByRole('status')).toHaveTextContent('Ben: „Duschen“ – Strike')
   })
+  it('shows the TV the strikes and the points of both teams in this round', () => {
+    render(
+      <surveyBoard.SpectatorView
+        content={{ ...doraAtTurnForBlue, roundPoints: { RED: 0, BLUE: 80 } }}
+      />,
+    )
+
+    expect(screen.getByText('Strikes: 1')).toBeInTheDocument()
+    expect(screen.getByText('Punkte dieser Runde: Rot 0 · Blau 80')).toBeInTheDocument()
+  })
   it('lets the slot that was just revealed pop up', () => {
     const revealed: NumberedShowMoment = {
       id: 1,
@@ -254,6 +286,44 @@ describe('surveyBoard views', () => {
     const slots = within(screen.getByRole('list', { name: 'Brett' })).getAllByRole('listitem')
     expect(slots[2]).toHaveClass('motion-safe:animate-pop')
     expect(slots[0]).not.toHaveClass('motion-safe:animate-pop')
+  })
+  it('lets the strikes pop up on a strike', () => {
+    const struck: NumberedShowMoment = {
+      id: 1,
+      moment: {
+        type: 'roundEffect',
+        roundType: 'surveyBoard',
+        effect: { type: 'struck', count: 1 },
+      },
+    }
+
+    render(
+      <ShowMomentsContext value={[struck]}>
+        <surveyBoard.SpectatorView content={doraAtTurnForBlue} />
+      </ShowMomentsContext>,
+    )
+
+    expect(screen.getByText('Strikes: 1')).toHaveClass('motion-safe:animate-pop')
+  })
+  it('announces the team that won the pot with a pop', () => {
+    const potWon: NumberedShowMoment = {
+      id: 1,
+      moment: {
+        type: 'roundEffect',
+        roundType: 'surveyBoard',
+        effect: { type: 'potWon', team: 'RED', pot: 96 },
+      },
+    }
+
+    render(
+      <ShowMomentsContext value={[potWon]}>
+        <surveyBoard.PhoneView content={doraAtTurnForBlue} allowedActions={[]} act={vi.fn()} />
+      </ShowMomentsContext>,
+    )
+
+    expect(screen.getByText('Team Rot gewinnt den Topf mit 96 Punkten')).toHaveClass(
+      'motion-safe:animate-pop',
+    )
   })
   it('lets the line with who buzzed first pop up', () => {
     const buzzed: NumberedShowMoment = {

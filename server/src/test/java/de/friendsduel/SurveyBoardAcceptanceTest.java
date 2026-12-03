@@ -6,6 +6,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import java.time.Duration;
 import java.util.Comparator;
 import java.util.List;
+import java.util.function.Predicate;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -29,8 +30,15 @@ class SurveyBoardAcceptanceTest {
       {"questions":2,"category":null,"categoryName":null,"boardSize":null,"buzzSeconds":15,
        "faceoffAnswerSeconds":25,"turnSeconds":40,"stealSeconds":60,"stealEnabled":true}
       """;
+  private static final String THREE_QUESTIONS_OF_3_ANSWERS_WITHOUT_STEALING =
+      """
+      {"questions":3,"category":null,"categoryName":null,"boardSize":3,"buzzSeconds":15,
+       "faceoffAnswerSeconds":25,"turnSeconds":40,"stealSeconds":60,"stealEnabled":false}
+      """;
   private static final Duration INTRO = Duration.ofSeconds(3);
   private static final Duration VERDICT = Duration.ofSeconds(3);
+  private static final Duration REVEAL_STEP = Duration.ofMillis(1200);
+  private static final Duration REVEAL_END = Duration.ofSeconds(3);
 
   @TestConfiguration
   static class ArtificialTimeProvided {
@@ -119,6 +127,130 @@ class SurveyBoardAcceptanceTest {
     }
   }
 
+  @Test
+  void roundOf3QuestionsWithMultiplier2CreditsTheDoubledPotsToTheEveningOnlyOnceItIsOver()
+      throws Exception {
+    try (var anna = BrowserConnection.open(port);
+        var ben = BrowserConnection.open(port);
+        var screen = BrowserConnection.open(port)) {
+      startSurveyBoardOfAnnaInRedAndBenInBlueWatchedByAScreen(
+          anna, ben, screen, THREE_QUESTIONS_OF_3_ANSWERS_WITHOUT_STEALING, 2);
+      List<JsonNode> asked = questionsAskedLast();
+
+      int firstPot = questionWonByTheTeamOf(ben, anna, asked);
+      JsonNode secondQuestion = viewWhere(anna, view -> phaseIn(view).equals("INTRO"));
+      assertThat(pointsOf(secondQuestion, "RED")).isZero();
+      assertThat(pointsOf(secondQuestion, "BLUE")).isZero();
+      assertThat(contentIn(secondQuestion).get("questionNumber").asInt()).isEqualTo(2);
+      assertThat(contentIn(secondQuestion).get("roundPoints").get("BLUE").asInt())
+          .isEqualTo(firstPot);
+      assertThat(contentIn(secondQuestion).get("roundPoints").get("RED").asInt()).isZero();
+      int secondPot = questionWonByTheTeamOf(anna, anna, asked);
+      viewWhere(anna, view -> phaseIn(view).equals("INTRO"));
+      int thirdPot = questionWonByTheTeamOf(ben, anna, asked);
+
+      JsonNode result = viewWhere(anna, view -> view.get("phase").asString().equals("RESULT"));
+      assertThat(pointsOf(result, "RED")).isEqualTo(2 * secondPot);
+      assertThat(pointsOf(result, "BLUE")).isEqualTo(2 * (firstPot + thirdPot));
+    }
+  }
+
+  @Test
+  void playerReloadingInTeamPlayWithTwoRevealedSlotsAndOneStrikeSeesTheSameQuestionPotAndStrike()
+      throws Exception {
+    try (var anna = BrowserConnection.open(port);
+        var ben = BrowserConnection.open(port);
+        var screen = BrowserConnection.open(port);
+        var benAgain = BrowserConnection.open(port)) {
+      startSurveyBoardOfAnnaInRedAndBenInBlueWatchedByAScreen(anna, ben, screen, TWO_QUESTIONS);
+      List<JsonNode> asked = questionsAskedLast();
+      time.advanceBy(INTRO);
+      JsonNode buzzing = viewWhere(ben, view -> phaseIn(view).equals("BUZZING"));
+      JsonNode current = questionWithText(asked, contentIn(buzzing).get("question").asString());
+      ben.actInRound("BUZZ", null, null);
+      viewWhere(ben, view -> phaseIn(view).equals("FACEOFF_ANSWER"));
+      ben.actInRound("ANSWER", answerAt(current, 1).get("text").asString(), null);
+      viewWhere(ben, view -> phaseIn(view).equals("VERDICT"));
+      time.advanceBy(VERDICT);
+      viewWhere(ben, view -> phaseIn(view).equals("TEAM_TURN"));
+      ben.actInRound("ANSWER", answerAt(current, 2).get("text").asString(), null);
+      viewWhere(ben, view -> phaseIn(view).equals("VERDICT"));
+      time.advanceBy(VERDICT);
+      viewWhere(ben, view -> phaseIn(view).equals("TEAM_TURN"));
+      ben.actInRound("ANSWER", "Zzzz Quatsch", null);
+      viewWhere(ben, view -> phaseIn(view).equals("VERDICT"));
+      time.advanceBy(VERDICT);
+      JsonNode before = contentIn(viewWhere(ben, view -> phaseIn(view).equals("TEAM_TURN")));
+
+      JsonNode reloaded = contentIn(benAgain.returnToSeat(ben.sessionKey()));
+
+      assertThat(reloaded.get("question").asString()).isEqualTo(current.get("question").asString());
+      assertThat(
+              reloaded.get("slots").valueStream().filter(slot -> slot.get("revealed").asBoolean()))
+          .extracting(slot -> slot.get("text").asString())
+          .containsExactly(
+              answerAt(current, 1).get("text").asString(),
+              answerAt(current, 2).get("text").asString());
+      assertThat(reloaded.get("pot").asInt())
+          .isEqualTo(
+              answerAt(current, 1).get("points").asInt()
+                  + answerAt(current, 2).get("points").asInt());
+      assertThat(reloaded.get("strikes").asInt()).isEqualTo(1);
+      assertThat(reloaded).isEqualTo(before);
+    }
+  }
+
+  private int questionWonByTheTeamOf(
+      BrowserConnection buzzer, BrowserConnection watcher, List<JsonNode> asked) throws Exception {
+    time.advanceBy(INTRO);
+    JsonNode buzzing = viewWhere(watcher, view -> phaseIn(view).equals("BUZZING"));
+    JsonNode current = questionWithText(asked, contentIn(buzzing).get("question").asString());
+    buzzer.actInRound("BUZZ", null, null);
+    viewWhere(watcher, view -> phaseIn(view).equals("FACEOFF_ANSWER"));
+    buzzer.actInRound("ANSWER", answerAt(current, 1).get("text").asString(), null);
+    viewWhere(watcher, view -> phaseIn(view).equals("VERDICT"));
+    time.advanceBy(VERDICT);
+    viewWhere(watcher, view -> phaseIn(view).equals("TEAM_TURN"));
+    for (int strike = 1; strike <= 3; strike++) {
+      buzzer.actInRound("ANSWER", "Zzzz Quatsch", null);
+      viewWhere(watcher, view -> phaseIn(view).equals("VERDICT"));
+      time.advanceBy(VERDICT);
+      watcher.nextView();
+    }
+    time.advanceBy(REVEAL_STEP);
+    watcher.nextView();
+    time.advanceBy(REVEAL_STEP);
+    JsonNode allRevealed = watcher.nextView();
+    assertThat(contentIn(allRevealed).get("slots").valueStream())
+        .allMatch(slot -> slot.get("revealed").asBoolean());
+    time.advanceBy(REVEAL_END);
+    return answerAt(current, 1).get("points").asInt();
+  }
+
+  private static JsonNode viewWhere(BrowserConnection device, Predicate<JsonNode> wanted)
+      throws Exception {
+    JsonNode view = device.nextView();
+    while (!wanted.test(view)) {
+      view = device.nextView();
+    }
+    return view;
+  }
+
+  private static String phaseIn(JsonNode view) {
+    return contentIn(view).get("phase").asString();
+  }
+
+  private static int pointsOf(JsonNode view, String team) {
+    return view.get("match")
+        .get("scores")
+        .valueStream()
+        .filter(score -> score.get("team").asString().equals(team))
+        .findFirst()
+        .orElseThrow()
+        .get("points")
+        .asInt();
+  }
+
   private static void assertNothingHiddenIn(
       List<String> received, JsonNode current, JsonNode later) {
     String everything = String.join("\n", received);
@@ -147,11 +279,23 @@ class SurveyBoardAcceptanceTest {
   private void startSurveyBoardOfAnnaInRedAndBenInBlueWatchedByAScreen(
       BrowserConnection anna, BrowserConnection ben, BrowserConnection screen, String settings)
       throws Exception {
+    startSurveyBoardOfAnnaInRedAndBenInBlueWatchedByAScreen(anna, ben, screen, settings, 1);
+  }
+
+  private void startSurveyBoardOfAnnaInRedAndBenInBlueWatchedByAScreen(
+      BrowserConnection anna,
+      BrowserConnection ben,
+      BrowserConnection screen,
+      String settings,
+      int multiplier)
+      throws Exception {
     String code = anna.openRoom("Anna");
     ben.joinRoom(code, "Ben", "BLUE");
     anna.nextView();
     screen.watchRoom(code);
     anna.addPlaylistEntry("surveyBoard", settings);
+    skipViews(1, anna, ben, screen);
+    anna.setMultiplier(0, multiplier);
     skipViews(1, anna, ben, screen);
     anna.startEvening();
     for (var device : new BrowserConnection[] {anna, ben, screen}) {

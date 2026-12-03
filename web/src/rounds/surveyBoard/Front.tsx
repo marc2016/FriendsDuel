@@ -15,6 +15,8 @@ function whoActs({ phase, front, actor }: SurveyBoardView) {
       return `${actor} ist am Zug`
     case 'VERDICT':
       return actor && `Als Nächstes: ${actor}`
+    case 'REVEAL':
+      return 'Auflösung'
     case 'DONE':
       return null
   }

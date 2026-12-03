@@ -9,6 +9,7 @@ import de.friendsduel.round.TimeLimit;
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import org.jspecify.annotations.Nullable;
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "phase")
@@ -18,16 +19,81 @@ import org.jspecify.annotations.Nullable;
   @JsonSubTypes.Type(QuestionPlay.FaceoffAnswer.class),
   @JsonSubTypes.Type(QuestionPlay.Verdict.class),
   @JsonSubTypes.Type(QuestionPlay.TeamTurn.class),
+  @JsonSubTypes.Type(QuestionPlay.Reveal.class),
   @JsonSubTypes.Type(QuestionPlay.Done.class)
 })
 sealed interface QuestionPlay {
 
+  SurveyBoardPhase phase();
+
+  default QuestionPlay shown() {
+    return this;
+  }
+
+  default Map<Team, Nickname> front() {
+    return Map.of();
+  }
+
+  default List<Integer> revealed() {
+    return List.of();
+  }
+
+  default List<Integer> uncovered() {
+    return List.of();
+  }
+
+  default Optional<Nickname> actorAtTurn() {
+    return Optional.empty();
+  }
+
+  default int strikes() {
+    return 0;
+  }
+
+  default @Nullable Team controlTeam() {
+    return null;
+  }
+
+  default @Nullable Integer rankToBeat() {
+    return null;
+  }
+
+  default Optional<TimeLimit> runningTimeLimit() {
+    return Optional.empty();
+  }
+
+  default Optional<Instant> wakeUpAt() {
+    return Optional.empty();
+  }
+
   @JsonTypeName("intro")
-  record Intro(Map<Team, Nickname> front, Instant until) implements QuestionPlay {}
+  record Intro(Map<Team, Nickname> front, Instant until) implements QuestionPlay {
+
+    @Override
+    public SurveyBoardPhase phase() {
+      return SurveyBoardPhase.INTRO;
+    }
+
+    @Override
+    public Optional<Instant> wakeUpAt() {
+      return Optional.of(until);
+    }
+  }
 
   @JsonTypeName("buzzing")
-  record Buzzing(Map<Team, Nickname> front, Faceoff faceoff, TimeLimit timeLimit)
-      implements QuestionPlay {}
+  record Buzzing(Map<Team, Nickname> front, @Nullable Faceoff faceoff, TimeLimit timeLimit)
+      implements QuestionPlay {
+
+    @Override
+    public SurveyBoardPhase phase() {
+      return SurveyBoardPhase.BUZZING;
+    }
+
+    @Override
+    public Optional<TimeLimit> runningTimeLimit() {
+      return Optional.of(timeLimit);
+    }
+  }
 
   @JsonTypeName("faceoffAnswer")
   record FaceoffAnswer(
@@ -37,9 +103,30 @@ sealed interface QuestionPlay {
       Nickname actor,
       List<Integer> revealed,
       TimeLimit timeLimit)
-      implements QuestionPlay {}
+      implements QuestionPlay {
 
-  record Faceoff(int attempt, @Nullable Team firstBuzzTeam) {}
+    @Override
+    public SurveyBoardPhase phase() {
+      return SurveyBoardPhase.FACEOFF_ANSWER;
+    }
+
+    @Override
+    public Optional<Nickname> actorAtTurn() {
+      return Optional.of(actor);
+    }
+
+    @Override
+    public @Nullable Integer rankToBeat() {
+      return firstTry == null ? null : firstTry.position();
+    }
+
+    @Override
+    public Optional<TimeLimit> runningTimeLimit() {
+      return Optional.of(timeLimit);
+    }
+  }
+
+  record Faceoff(int attempt, Team firstBuzzTeam) {}
 
   record FaceoffTry(Team team, @Nullable Integer position) {
 
@@ -61,7 +148,23 @@ sealed interface QuestionPlay {
   }
 
   @JsonTypeName("verdict")
-  record Verdict(QuestionPlay next, Instant until) implements QuestionPlay {}
+  record Verdict(QuestionPlay next, Instant until) implements QuestionPlay {
+
+    @Override
+    public SurveyBoardPhase phase() {
+      return SurveyBoardPhase.VERDICT;
+    }
+
+    @Override
+    public QuestionPlay shown() {
+      return next;
+    }
+
+    @Override
+    public Optional<Instant> wakeUpAt() {
+      return Optional.of(until);
+    }
+  }
 
   @JsonTypeName("teamTurn")
   record TeamTurn(
@@ -71,8 +174,51 @@ sealed interface QuestionPlay {
       List<Integer> revealed,
       int strikes,
       TimeLimit timeLimit)
-      implements QuestionPlay {}
+      implements QuestionPlay {
+
+    @Override
+    public SurveyBoardPhase phase() {
+      return SurveyBoardPhase.TEAM_TURN;
+    }
+
+    @Override
+    public Optional<Nickname> actorAtTurn() {
+      return Optional.of(actor);
+    }
+
+    @Override
+    public Optional<TimeLimit> runningTimeLimit() {
+      return Optional.of(timeLimit);
+    }
+  }
+
+  @JsonTypeName("reveal")
+  record Reveal(
+      Map<Team, Nickname> front,
+      Team controlTeam,
+      int strikes,
+      List<Integer> revealed,
+      List<Integer> uncovered,
+      Instant until)
+      implements QuestionPlay {
+
+    @Override
+    public SurveyBoardPhase phase() {
+      return SurveyBoardPhase.REVEAL;
+    }
+
+    @Override
+    public Optional<Instant> wakeUpAt() {
+      return Optional.of(until);
+    }
+  }
 
   @JsonTypeName("done")
-  record Done() implements QuestionPlay {}
+  record Done() implements QuestionPlay {
+
+    @Override
+    public SurveyBoardPhase phase() {
+      return SurveyBoardPhase.DONE;
+    }
+  }
 }

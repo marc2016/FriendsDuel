@@ -19,15 +19,17 @@ import de.friendsduel.round.surveyboard.QuestionPlay.Faceoff;
 import de.friendsduel.round.surveyboard.QuestionPlay.FaceoffAnswer;
 import de.friendsduel.round.surveyboard.QuestionPlay.FaceoffTry;
 import de.friendsduel.round.surveyboard.QuestionPlay.Intro;
+import de.friendsduel.round.surveyboard.QuestionPlay.Reveal;
 import de.friendsduel.round.surveyboard.QuestionPlay.TeamTurn;
 import de.friendsduel.round.surveyboard.QuestionPlay.Verdict;
 import de.friendsduel.round.surveyboard.SurveyBoardEffect.SurveyBoardBuzzed;
+import de.friendsduel.round.surveyboard.SurveyBoardEffect.SurveyBoardPotWon;
 import de.friendsduel.round.surveyboard.SurveyBoardEffect.SurveyBoardRevealed;
-import de.friendsduel.round.surveyboard.SurveyBoardView.SurveyBoardResult;
-import de.friendsduel.round.surveyboard.SurveyBoardView.SurveyBoardSlot;
+import de.friendsduel.round.surveyboard.SurveyBoardEffect.SurveyBoardStruck;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -46,6 +48,7 @@ record SurveyBoard(
     QuestionPlay play,
     long seed,
     int draws,
+    Map<Team, Integer> roundPoints,
     @Nullable Result lastResult) {
 
   record Result(
@@ -56,7 +59,10 @@ record SurveyBoard(
 
   private static final Duration INTRO = Duration.ofSeconds(3);
   private static final Duration VERDICT = Duration.ofSeconds(3);
+  private static final Duration REVEAL_STEP = Duration.ofMillis(1200);
+  private static final Duration REVEAL_END = Duration.ofSeconds(3);
   private static final int MAX_FACEOFFS = 3;
+  private static final int MAX_STRIKES = 3;
 
   static SurveyBoard first(
       SurveyBoardSettings settings,
@@ -64,20 +70,13 @@ record SurveyBoard(
       List<BoardQuestion> questions,
       Instant at,
       long seed) {
-    SurveyBoard round = new SurveyBoard(settings, teams, questions, 0, new Done(), seed, 0, null);
+    SurveyBoard round =
+        new SurveyBoard(settings, teams, questions, 0, new Done(), seed, 0, Map.of(), null);
     return questions.isEmpty() ? round : round.startingQuestion(0, at);
   }
 
   SurveyBoard startingQuestion(int index, Instant at) {
-    return new SurveyBoard(
-        settings,
-        teams,
-        questions,
-        index,
-        new Intro(frontOf(index), at.plus(INTRO)),
-        seed,
-        draws,
-        null);
+    return copy(index, new Intro(frontOf(index), at.plus(INTRO)), draws, roundPoints, null);
   }
 
   RoundStep<SurveyBoard> handle(RoundEvent event) {
@@ -100,6 +99,12 @@ record SurveyBoard(
       case TeamTurn turn
           when event instanceof PlayerActed acted && acted.action() == RoundAction.ANSWER ->
           teamAnswered(turn, acted);
+      case TeamTurn turn when event instanceof TimeUp timeUp ->
+          struck(
+              turn,
+              new Result(turn.actor(), null, SurveyBoardOutcome.TIME_UP, null),
+              timeUp.at().plus(VERDICT));
+      case Reveal reveal when event instanceof WakeUp wakeUp -> revealStep(reveal, wakeUp.at());
       case Verdict verdict when event instanceof WakeUp wakeUp ->
           RoundStep.withoutEffects(with(verdict.next()));
       default -> RoundStep.withoutEffects(this);
@@ -107,12 +112,14 @@ record SurveyBoard(
   }
 
   private QuestionPlay afterIntro(Intro intro, Instant at) {
+    if (intro.front().isEmpty()) {
+      return new Done();
+    }
     if (intro.front().size() == 1) {
       Team onlyTeamWithPlayers = intro.front().keySet().iterator().next();
       return controlFor(onlyTeamWithPlayers, intro.front(), List.of(), at);
     }
-    return new Buzzing(
-        intro.front(), new Faceoff(1, null), timeLimitFrom(at, settings.buzzSeconds()));
+    return new Buzzing(intro.front(), null, timeLimitFrom(at, settings.buzzSeconds()));
   }
 
   private RoundStep<SurveyBoard> faceoffAnswered(FaceoffAnswer answer, PlayerActed acted) {
@@ -183,17 +190,28 @@ record SurveyBoard(
     Instant verdictEnds = acted.at().plus(VERDICT);
     return switch (AnswerMatcher.match(
         acted.input().text(), currentQuestion().answers(), turn.revealed())) {
-      case Hit hit ->
-          shownAsHit(
-              acted,
-              hit.position(),
-              nextTeamTurn(
-                  turn, appended(turn.revealed(), hit.position()), turn.strikes(), verdictEnds),
-              verdictEnds);
+      case Hit hit -> {
+        List<Integer> revealed = appended(turn.revealed(), hit.position());
+        if (revealed.size() == currentQuestion().answers().size()) {
+          yield wonBy(
+              turn.controlTeam(),
+              revealed,
+              shownAsHit(
+                  acted,
+                  hit.position(),
+                  resolution(turn, turn.strikes(), revealed, verdictEnds),
+                  verdictEnds));
+        }
+        yield shownAsHit(
+            acted,
+            hit.position(),
+            nextTeamTurn(turn, revealed, turn.strikes(), verdictEnds),
+            verdictEnds);
+      }
       case NoMatch noMatch ->
-          shownWithoutHit(
+          struck(
+              turn,
               new Result(acted.player(), acted.input().text(), SurveyBoardOutcome.STRIKE, null),
-              nextTeamTurn(turn, turn.revealed(), turn.strikes() + 1, verdictEnds),
               verdictEnds);
       case AlreadyRevealed alreadyRevealed -> stayingAfterAlreadyRevealed(acted, alreadyRevealed);
     };
@@ -208,6 +226,93 @@ record SurveyBoard(
         revealed,
         strikes,
         timeLimitFrom(verdictEnds, settings.turnSeconds()));
+  }
+
+  private RoundStep<SurveyBoard> wonBy(
+      Team team, List<Integer> revealed, RoundStep<SurveyBoard> shown) {
+    int pot = revealed.stream().mapToInt(this::pointsAt).sum();
+    return new RoundStep<>(
+        shown.state().withPotAddedFor(team, pot),
+        Stream.concat(
+                shown.effects().stream(),
+                Stream.of(new ForEveryone(new SurveyBoardPotWon(team, pot))))
+            .toList());
+  }
+
+  private Reveal resolution(TeamTurn turn, int strikes, List<Integer> revealed, Instant from) {
+    return revealing(turn.front(), turn.controlTeam(), strikes, revealed, List.of(), from);
+  }
+
+  private RoundStep<SurveyBoard> revealStep(Reveal reveal, Instant at) {
+    List<Integer> hidden = hiddenIn(reveal.revealed(), reveal.uncovered());
+    if (hidden.isEmpty()) {
+      return RoundStep.withoutEffects(
+          questionIndex + 1 == questions.size()
+              ? with(new Done())
+              : startingQuestion(questionIndex + 1, at));
+    }
+    int lowestHidden = hidden.getLast();
+    return new RoundStep<>(
+        with(
+            revealing(
+                reveal.front(),
+                reveal.controlTeam(),
+                reveal.strikes(),
+                reveal.revealed(),
+                appended(reveal.uncovered(), lowestHidden),
+                at)),
+        List.of(new ForEveryone(new SurveyBoardRevealed(lowestHidden, false))));
+  }
+
+  private Reveal revealing(
+      Map<Team, Nickname> front,
+      Team controlTeam,
+      int strikes,
+      List<Integer> revealed,
+      List<Integer> uncovered,
+      Instant from) {
+    Duration shownFor = hiddenIn(revealed, uncovered).isEmpty() ? REVEAL_END : REVEAL_STEP;
+    return new Reveal(front, controlTeam, strikes, revealed, uncovered, from.plus(shownFor));
+  }
+
+  private List<Integer> hiddenIn(List<Integer> revealed, List<Integer> uncovered) {
+    return IntStream.rangeClosed(1, currentQuestion().answers().size())
+        .filter(position -> !revealed.contains(position) && !uncovered.contains(position))
+        .boxed()
+        .toList();
+  }
+
+  private int pointsAt(int position) {
+    return currentQuestion().answers().get(position - 1).points();
+  }
+
+  private SurveyBoard withPotAddedFor(Team team, int pot) {
+    Map<Team, Integer> added = new HashMap<>(roundPoints);
+    added.merge(team, pot, Integer::sum);
+    return copy(questionIndex, play, draws, Map.copyOf(added), lastResult);
+  }
+
+  private RoundStep<SurveyBoard> struck(TeamTurn turn, Result result, Instant verdictEnds) {
+    int strikes = turn.strikes() + 1;
+    if (strikes == MAX_STRIKES && !settings.stealEnabled()) {
+      return wonBy(
+          turn.controlTeam(),
+          turn.revealed(),
+          shownAsStrike(
+              strikes,
+              result,
+              resolution(turn, strikes, turn.revealed(), verdictEnds),
+              verdictEnds));
+    }
+    return shownAsStrike(
+        strikes, result, nextTeamTurn(turn, turn.revealed(), strikes, verdictEnds), verdictEnds);
+  }
+
+  private RoundStep<SurveyBoard> shownAsStrike(
+      int strikes, Result result, QuestionPlay next, Instant verdictEnds) {
+    return new RoundStep<>(
+        with(new Verdict(next, verdictEnds)).withResult(result),
+        List.of(new ForEveryone(new SurveyBoardStruck(strikes))));
   }
 
   private RoundStep<SurveyBoard> stayingAfterAlreadyRevealed(
@@ -227,7 +332,7 @@ record SurveyBoard(
         with(new Verdict(next, verdictEnds))
             .withResult(
                 new Result(acted.player(), acted.input().text(), SurveyBoardOutcome.HIT, position)),
-        List.of(new ForEveryone(new SurveyBoardRevealed(position))));
+        List.of(new ForEveryone(new SurveyBoardRevealed(position, true))));
   }
 
   private RoundStep<SurveyBoard> faceoffTimeUp(FaceoffAnswer answer, TimeUp timeUp) {
@@ -245,7 +350,7 @@ record SurveyBoard(
   }
 
   private SurveyBoard withResult(Result result) {
-    return new SurveyBoard(settings, teams, questions, questionIndex, play, seed, draws, result);
+    return copy(questionIndex, play, draws, roundPoints, result);
   }
 
   private Nickname nextInTeamAfter(Nickname player) {
@@ -268,17 +373,14 @@ record SurveyBoard(
   }
 
   private SurveyBoard withOneMoreDraw() {
-    return new SurveyBoard(
-        settings, teams, questions, questionIndex, play, seed, draws + 1, lastResult);
+    return copy(questionIndex, play, draws + 1, roundPoints, lastResult);
   }
 
   private SurveyBoard answeringAfterBuzz(Buzzing buzzing, Nickname player, Instant at) {
     return with(
         new FaceoffAnswer(
             buzzing.front(),
-            buzzing.faceoff().firstBuzzTeam() == null
-                ? new Faceoff(buzzing.faceoff().attempt(), teamOf(player))
-                : buzzing.faceoff(),
+            buzzing.faceoff() == null ? new Faceoff(1, teamOf(player)) : buzzing.faceoff(),
             null,
             player,
             List.of(),
@@ -288,138 +390,29 @@ record SurveyBoard(
   boolean allows(Nickname player, RoundAction action) {
     return switch (action) {
       case BUZZ -> play instanceof Buzzing buzzing && buzzing.front().containsValue(player);
-      case ANSWER -> actorOf(play).filter(player::equals).isPresent();
+      case ANSWER -> play.actorAtTurn().filter(player::equals).isPresent();
       case SUGGEST, ACCEPT_ANSWER -> false;
     };
   }
 
   Optional<TimeLimit> timeLimit() {
-    return switch (play) {
-      case Buzzing buzzing -> Optional.of(buzzing.timeLimit());
-      case FaceoffAnswer answer -> Optional.of(answer.timeLimit());
-      case TeamTurn turn -> Optional.of(turn.timeLimit());
-      case Intro intro -> Optional.empty();
-      case Verdict verdict -> Optional.empty();
-      case Done done -> Optional.empty();
-    };
+    return play.runningTimeLimit();
   }
 
   Optional<Instant> wakeUpAt() {
-    return switch (play) {
-      case Intro intro -> Optional.of(intro.until());
-      case Verdict verdict -> Optional.of(verdict.until());
-      case Buzzing buzzing -> Optional.empty();
-      case FaceoffAnswer answer -> Optional.empty();
-      case TeamTurn turn -> Optional.empty();
-      case Done done -> Optional.empty();
-    };
+    return play.wakeUpAt();
   }
 
-  boolean isOver() {
-    return play instanceof Done;
+  Optional<Map<Team, Integer>> pointsOnceOver() {
+    return play instanceof Done ? Optional.of(roundPoints) : Optional.empty();
   }
 
   SurveyBoardView view() {
-    if (questions.isEmpty()) {
-      return new SurveyBoardView(
-          SurveyBoardPhase.DONE, 0, 0, null, List.of(), Map.of(), null, 0, 0, null, null, null);
-    }
-    QuestionPlay shown = play instanceof Verdict verdict ? verdict.next() : play;
-    List<Integer> revealed = revealedIn(shown);
-    List<SurveyBoardSlot> slots =
-        IntStream.rangeClosed(1, currentQuestion().answers().size())
-            .mapToObj(position -> slot(position, revealed))
-            .toList();
-    return new SurveyBoardView(
-        phase(),
-        questionIndex + 1,
-        questions.size(),
-        currentQuestion().question(),
-        slots,
-        frontIn(shown).entrySet().stream()
-            .collect(Collectors.toMap(Map.Entry::getKey, entry -> entry.getValue().value())),
-        actorOf(shown).map(Nickname::value).orElse(null),
-        slots.stream().map(SurveyBoardSlot::points).filter(Objects::nonNull).mapToInt(p -> p).sum(),
-        shown instanceof TeamTurn turn ? turn.strikes() : 0,
-        controlTeamIn(shown),
-        lastResult == null ? null : resultView(lastResult),
-        shown instanceof FaceoffAnswer answer && answer.firstTry() != null
-            ? answer.firstTry().position()
-            : null);
+    return SurveyBoardView.of(this);
   }
 
-  private SurveyBoardResult resultView(Result result) {
-    var answer =
-        result.outcome() == SurveyBoardOutcome.HIT
-            ? currentQuestion().answers().get(result.position() - 1)
-            : null;
-    return new SurveyBoardResult(
-        result.player().value(),
-        result.input(),
-        result.outcome(),
-        result.position(),
-        answer == null ? null : answer.text(),
-        answer == null ? null : answer.points());
-  }
-
-  private SurveyBoardSlot slot(int position, List<Integer> revealed) {
-    if (!revealed.contains(position)) {
-      return SurveyBoardSlot.hidden(position);
-    }
-    var answer = currentQuestion().answers().get(position - 1);
-    return new SurveyBoardSlot(position, true, answer.text(), answer.points());
-  }
-
-  private BoardQuestion currentQuestion() {
+  BoardQuestion currentQuestion() {
     return questions.get(questionIndex);
-  }
-
-  private SurveyBoardPhase phase() {
-    return switch (play) {
-      case Intro intro -> SurveyBoardPhase.INTRO;
-      case Buzzing buzzing -> SurveyBoardPhase.BUZZING;
-      case FaceoffAnswer answer -> SurveyBoardPhase.FACEOFF_ANSWER;
-      case Verdict verdict -> SurveyBoardPhase.VERDICT;
-      case TeamTurn turn -> SurveyBoardPhase.TEAM_TURN;
-      case Done done -> SurveyBoardPhase.DONE;
-    };
-  }
-
-  private static List<Integer> revealedIn(QuestionPlay shown) {
-    return switch (shown) {
-      case FaceoffAnswer answer -> answer.revealed();
-      case TeamTurn turn -> turn.revealed();
-      case Intro intro -> List.of();
-      case Buzzing buzzing -> List.of();
-      case Verdict verdict -> List.of();
-      case Done done -> List.of();
-    };
-  }
-
-  private static @Nullable Team controlTeamIn(QuestionPlay shown) {
-    return shown instanceof TeamTurn turn ? turn.controlTeam() : null;
-  }
-
-  private static Map<Team, Nickname> frontIn(QuestionPlay shown) {
-    return switch (shown) {
-      case Intro intro -> intro.front();
-      case Buzzing buzzing -> buzzing.front();
-      case FaceoffAnswer answer -> answer.front();
-      case TeamTurn turn -> turn.front();
-      case Verdict verdict -> frontIn(verdict.next());
-      case Done done -> Map.of();
-    };
-  }
-
-  private static Optional<Nickname> actorOf(QuestionPlay shown) {
-    return switch (shown) {
-      case FaceoffAnswer answer -> Optional.of(answer.actor());
-      case TeamTurn turn -> Optional.of(turn.actor());
-      case Intro intro -> Optional.empty();
-      case Buzzing buzzing -> Optional.empty();
-      case Verdict verdict -> Optional.empty();
-      case Done done -> Optional.empty();
-    };
   }
 
   private Map<Team, Nickname> frontOf(int question) {
@@ -431,8 +424,17 @@ record SurveyBoard(
   }
 
   private SurveyBoard with(QuestionPlay changed) {
+    return copy(questionIndex, changed, draws, roundPoints, lastResult);
+  }
+
+  private SurveyBoard copy(
+      int questionIndex,
+      QuestionPlay play,
+      int draws,
+      Map<Team, Integer> roundPoints,
+      @Nullable Result lastResult) {
     return new SurveyBoard(
-        settings, teams, questions, questionIndex, changed, seed, draws, lastResult);
+        settings, teams, questions, questionIndex, play, seed, draws, roundPoints, lastResult);
   }
 
   private static TimeLimit timeLimitFrom(Instant from, int seconds) {

@@ -4,9 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import de.friendsduel.ArtificialTime;
-import de.friendsduel.catalog.CatalogCategory;
 import de.friendsduel.catalog.CatalogQuestion;
-import de.friendsduel.catalog.QuestionCatalog;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Team;
@@ -26,11 +24,9 @@ import de.friendsduel.round.surveyboard.SurveyBoardEffect.SurveyBoardRevealed;
 import de.friendsduel.round.surveyboard.SurveyBoardView.SurveyBoardResult;
 import de.friendsduel.round.surveyboard.SurveyBoardView.SurveyBoardSlot;
 import java.time.Instant;
-import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 import java.util.Set;
 import org.junit.jupiter.api.Test;
 
@@ -213,11 +209,11 @@ class SurveyBoardPlayTest {
         surveyBoard.handle(cemAnswers, answer(CEM, "Schlummertaste", AT_ANSWER));
 
     SurveyBoard verdict = step.state();
-    assertThat(step.effects()).containsExactly(new ForEveryone(new SurveyBoardRevealed(1)));
+    assertThat(step.effects()).containsExactly(new ForEveryone(new SurveyBoardRevealed(1, true)));
     SurveyBoardView view = viewOf(verdict);
     assertThat(view.phase()).isEqualTo(SurveyBoardPhase.VERDICT);
     assertThat(view.slots().getFirst())
-        .isEqualTo(new SurveyBoardSlot(1, true, "Wecker ausmachen", 31));
+        .isEqualTo(new SurveyBoardSlot(1, true, true, "Wecker ausmachen", 31));
     assertThat(view.pot()).isEqualTo(31);
     assertThat(surveyBoard.timeLimit(verdict)).isEmpty();
     assertThat(surveyBoard.wakeUpAt(verdict)).contains(AT_ANSWER.plusSeconds(3));
@@ -251,7 +247,7 @@ class SurveyBoardPlayTest {
     SurveyBoard verdict = handled(annaCounters, answer(ANNA, "Klo", annaAnswers));
 
     SurveyBoardView view = viewOf(verdict);
-    assertThat(view.slots().get(1)).isEqualTo(new SurveyBoardSlot(2, true, "Toilette", 22));
+    assertThat(view.slots().get(1)).isEqualTo(new SurveyBoardSlot(2, true, true, "Toilette", 22));
     assertThat(view.pot()).isEqualTo(39);
     assertThat(viewOf(handled(verdict, new WakeUp(annaAnswers.plusSeconds(3)))).controlTeam())
         .isEqualTo(Team.RED);
@@ -265,7 +261,7 @@ class SurveyBoardPlayTest {
     SurveyBoard verdict = handled(annaCounters, answer(ANNA, "Duschen", annaAnswers));
 
     SurveyBoardView view = viewOf(verdict);
-    assertThat(view.slots().get(5)).isEqualTo(new SurveyBoardSlot(6, true, "Duschen", 5));
+    assertThat(view.slots().get(5)).isEqualTo(new SurveyBoardSlot(6, true, true, "Duschen", 5));
     assertThat(view.pot()).isEqualTo(22);
     assertThat(viewOf(handled(verdict, new WakeUp(annaAnswers.plusSeconds(3)))).controlTeam())
         .isEqualTo(Team.BLUE);
@@ -460,34 +456,5 @@ class SurveyBoardPlayTest {
   private static CatalogQuestion question(String id) {
     return new CatalogQuestion(
         id, "essen-trinken", "Frage " + id, MorningQuestion.QUESTION.answers());
-  }
-
-  private static final class PlannedCatalog implements QuestionCatalog {
-
-    private List<CatalogQuestion> offered = List.of();
-    private Optional<String> pickedCategory = Optional.empty();
-    private int pickedCount;
-    private final List<String> markedAsAsked = new ArrayList<>();
-
-    void offers(CatalogQuestion... questions) {
-      offered = List.of(questions);
-    }
-
-    @Override
-    public List<CatalogCategory> categories() {
-      return List.of();
-    }
-
-    @Override
-    public List<CatalogQuestion> pick(Optional<String> category, int count, Set<String> excluded) {
-      pickedCategory = category;
-      pickedCount = count;
-      return offered.stream().limit(count).toList();
-    }
-
-    @Override
-    public void markAsked(String questionId) {
-      markedAsAsked.add(questionId);
-    }
   }
 }

@@ -14,6 +14,7 @@ export function Board({ slots }: { slots: SurveyBoardSlot[] }) {
             className={cn(
               'flex items-center gap-[0.75em] rounded-lg border border-gold/60 bg-ink px-[0.75em] py-[0.5em] font-display tracking-wide uppercase',
               popping && 'motion-safe:animate-pop',
+              slot.revealed && !slot.scored && 'opacity-60',
             )}
           >
             <span className="grid size-[2em] shrink-0 place-items-center rounded-full bg-gold text-ink">

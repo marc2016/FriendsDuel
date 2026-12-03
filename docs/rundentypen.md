@@ -12,36 +12,66 @@ Die Plattform besitzt Raum, Teams, Playlist, Punktestand, Multiplikator, Zeitüb
 
 Ein Rundentyp implementiert `RoundType<S, R>` aus `de.friendsduel.round`. `S` ist der Record seiner Einstellungen, `R` der Typ seines Rundenzustands.
 
-| Methode                               | Frage der Plattform                                                                                  | Antwort der Testrunde                                                                                                          |
-| ------------------------------------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| `id()`                                | Unter welchem Namen steht der Rundentyp in der Playlist?                                             | `testRound`                                                                                                                    |
-| `name()`                              | Wie heißt er in der Auswahl?                                                                         | `Testrunde`                                                                                                                    |
-| `defaultSettings()`, `settingsType()` | Welche Einstellungen hat er, und womit beginnt ein neuer Eintrag?                                    | `TestRoundSettings(points)`, anfangs 10 Punkte                                                                                 |
-| `stateType()`                         | Als welcher Typ wird der gespeicherte Rundenzustand nach einem Neustart wieder gelesen?              | `TestRound`                                                                                                                    |
-| `start(settings, start)`              | Die Runde beginnt mit diesen Einstellungen und Teams. Wie sieht ihr Anfangszustand aus?              | `Open`: die Punkte aus dem Eintrag, die Teams und ein Zeitlimit von 20 Sekunden                                                |
-| `handle(state, event)`                | Dieses Ereignis ist eingetroffen. Wie sieht der Zustand danach aus, und welche Effekte gehören dazu? | Der erste Buzzer führt zu `Won` mit dem Effekt `Buzzed`, das abgelaufene Zeitlimit zu `TimedOut` ohne Effekt                   |
-| `allows(state, player, action)`       | Darf dieser Spieler diese Aktion gerade ausführen?                                                   | Buzzern darf jeder Spieler der beiden Teams, solange die Runde `Open` ist                                                      |
-| `viewFor(state, viewer)`              | Was sieht dieser Empfänger?                                                                          | `TestRoundView` mit dem Spieler, der zuerst gebuzzert hat, sonst leer                                                          |
-| `timeLimit(state)`                    | Läuft gerade ein Zeitlimit, wann hat es begonnen und wann endet es?                                  | Die 20 Sekunden ab dem Start, solange die Runde `Open` ist                                                                     |
-| `pointsOnceOver(state)`               | Ist die Runde zu Ende, und wie viele Punkte bekommt jedes Team?                                      | Bei `Won` die Punkte für das Team des ersten Buzzers, bei `TimedOut` keine Punkte; solange `Open`, ist die Runde nicht zu Ende |
+| Methode                                    | Frage der Plattform                                                                                  | Antwort der Testrunde                                                                                                          |
+| ------------------------------------------ | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `id()`                                     | Unter welchem Namen steht der Rundentyp in der Playlist?                                             | `testRound`                                                                                                                    |
+| `name()`                                   | Wie heißt er in der Auswahl?                                                                         | `Testrunde`                                                                                                                    |
+| `defaultSettings()`, `settingsType()`      | Welche Einstellungen hat er, und womit beginnt ein neuer Eintrag?                                    | `TestRoundSettings(points)`, anfangs 10 Punkte                                                                                 |
+| `checkSettings(settings)`                  | Passen die Einstellungen zu den Daten des Servers? (optional)                                        | prüft nichts                                                                                                                   |
+| `settingsChoices()`                        | Welche Auswahlwerte braucht das Formular der Einstellungen? (optional)                               | keine                                                                                                                          |
+| `stateType()`                              | Als welcher Typ wird der gespeicherte Rundenzustand nach einem Neustart wieder gelesen?              | `TestRound`                                                                                                                    |
+| `start(settings, start)`                   | Die Runde beginnt mit diesen Einstellungen und Teams. Wie sieht ihr Anfangszustand aus?              | `Open`: die Punkte aus dem Eintrag, die Teams und ein Zeitlimit von 20 Sekunden                                                |
+| `handle(state, event)`                     | Dieses Ereignis ist eingetroffen. Wie sieht der Zustand danach aus, und welche Effekte gehören dazu? | Der erste Buzzer führt zu `Won` mit dem Effekt `Buzzed`, das abgelaufene Zeitlimit zu `TimedOut` ohne Effekt                   |
+| `allows(state, player, action)`            | Darf dieser Spieler diese Aktion gerade ausführen?                                                   | Nur Buzzern, und das darf jeder Spieler der beiden Teams, solange die Runde `Open` ist                                         |
+| `checkInput(state, player, action, input)` | Ist diese Eingabe für den Rundentyp in Ordnung? (optional)                                           | prüft nichts                                                                                                                   |
+| `viewFor(state, viewer)`                   | Was sieht dieser Empfänger?                                                                          | `TestRoundView` mit dem Spieler, der zuerst gebuzzert hat, sonst leer                                                          |
+| `timeLimit(state)`                         | Läuft gerade ein Zeitlimit, wann hat es begonnen und wann endet es?                                  | Die 20 Sekunden ab dem Start, solange die Runde `Open` ist                                                                     |
+| `wakeUpAt(state)`                          | Wann will der Rundentyp als Nächstes von selbst weiterschalten? (optional)                           | nie                                                                                                                            |
+| `pointsOnceOver(state)`                    | Ist die Runde zu Ende, und wie viele Punkte bekommt jedes Team?                                      | Bei `Won` die Punkte für das Team des ersten Buzzers, bei `TimedOut` keine Punkte; solange `Open`, ist die Runde nicht zu Ende |
+
+Die mit „optional“ markierten Methoden haben in `RoundType` eine Vorgabe, die nichts tut; ein Rundentyp überschreibt nur, was er braucht.
 
 ### Einstellungen
 
-Die Einstellungen sind ein Record. Seine Prüfungen stehen im Konstruktor und lehnen mit `RejectionException` ab; die Meldung sieht der Raum-Admin. `TestRoundSettings` lehnt weniger als 1 Punkt mit „Die Testrunde braucht mindestens 1 Punkt.“ ab. Die Plattform speichert die geprüften Einstellungen am Playlist-Eintrag und übergibt sie beim Start der Runde an `start`.
+Die Einstellungen sind ein Record. Seine Prüfungen stehen im Konstruktor und lehnen mit `RejectionException` ab; die Meldung sieht der Raum-Admin. `TestRoundSettings` lehnt weniger als 1 Punkt mit „Die Testrunde braucht mindestens 1 Punkt.“ ab. Die Plattform speichert die geprüften Einstellungen am Playlist-Eintrag und übergibt sie beim Start der Runde an `start`. Zeitlimits einer Runde, die einstellbar sein sollen, sind Felder dieses Records; die Plattform hat keine eigenen.
+
+Was der Record allein nicht prüfen kann, etwa ob eine gewählte Kategorie im Katalog des Servers existiert, prüft `checkSettings(settings)`. Die Plattform ruft sie gleich nach dem Konstruktor; auch sie lehnt mit `RejectionException` und deutscher Meldung ab, die der Raum-Admin im Einstellungsmenü sieht.
+
+Braucht das Formular Auswahlwerte vom Server, etwa die Kategorien des Katalogs, liefert sie `settingsChoices()` als Record, dessen Name auf `Choices` endet. Die Plattform schickt ihn als `settingsChoices` im `RoundTypeView` an die Geräte (ohne Auswahlwerte `null`), und das Formular bekommt ihn als `choices`. Auswahlwerte gehen an alle Geräte; sie dürfen nichts Verdecktes enthalten.
 
 ### Anfang der Runde
 
-`RoundStart` bringt die Teams mit ihren Spielern (`teams`), den Zeitpunkt des Starts in Serverzeit (`at`) und einen Startwert für Zufall (`seed`).
+`RoundStart` bringt die Teams mit ihren Spielern (`teams`), den Zeitpunkt des Starts in der Zeit der Runde (`at`, siehe [Zeit der Runde](#zeit-der-runde)) und einen Startwert für Zufall (`seed`).
 
 Die Plattform legt beim Start des Abends je Team eine feste Reihenfolge der Spieler fest; wer während des Abends beitritt, kommt ans Ende seines Teams, wer entfernt wird, fällt heraus. In `teams` stehen je Team nur die Spieler, die beim Start der Runde verbunden sind, in dieser Reihenfolge und reihum so gedreht, dass vorne der Spieler steht, der in dieser Runde an der Reihe ist: in der ersten Runde der erste verbundene Spieler, danach jeweils der nächste verbundene nach dem, der in der Runde davor vorne stand. Wird der Spieler, der vorne stand, entfernt, ist der nächste nach ihm an der Reihe, nach dem letzten wieder der erste. Wer beim Start getrennt ist, fehlt in dieser Runde, behält aber seine Stelle in der Reihenfolge für die späteren Runden.
 
-Ein Rundentyp, der je Runde einen Spieler eines Teams nach vorne holt, nimmt den ersten; braucht er in der Runde weitere, geht er die Liste der Reihe nach durch. Die Liste gibt wieder, wer beim Start der Runde verbunden war, und ändert sich während der Runde nicht. Trennt sich ein Spieler mitten in der Runde, fängt das Zeitlimit der Runde das ab: Wer nicht handelt, lässt die Zeit ablaufen. Spieler, die erst während der laufenden Runde beigetreten oder zurückgekehrt sind, fehlen in `teams` und nehmen ab der nächsten Runde teil; ihre Aktionen lehnt die Plattform bis dahin ab. Wer mitten in der Runde entfernt wird, steht zwar weiter in `teams` des Rundenzustands, aber die Plattform reicht für ihn keine Aktion mehr weiter, auch nicht für einen Neuen, der unter demselben Spitznamen beitritt; der nimmt wie jeder Neue erst ab der nächsten Runde teil. Ein Rundentyp, der würfeln oder mischen will, nimmt dafür nur diesen Startwert; so ergibt dieselbe Folge von Ereignissen immer denselben Verlauf. Die Testrunde braucht keinen Zufall und lässt den Startwert liegen.
+Ein Rundentyp, der je Runde einen Spieler eines Teams nach vorne holt, nimmt den ersten; braucht er in der Runde weitere, geht er die Liste der Reihe nach durch. Die Liste gibt wieder, wer beim Start der Runde verbunden war, und ändert sich während der Runde nicht. Trennt sich ein Spieler mitten in der Runde, fängt das Zeitlimit der Runde das ab: Wer nicht handelt, lässt die Zeit ablaufen. Spieler, die erst während der laufenden Runde beigetreten oder zurückgekehrt sind, fehlen in `teams` und nehmen ab der nächsten Runde teil; ihre Aktionen lehnt die Plattform bis dahin ab. Wer mitten in der Runde entfernt wird, steht zwar weiter in `teams` des Rundenzustands, aber die Plattform reicht für ihn keine Aktion mehr weiter, auch nicht für einen Neuen, der unter demselben Spitznamen beitritt; der nimmt wie jeder Neue erst ab der nächsten Runde teil. Damit der Rundentyp ihn nicht mehr drannimmt, erfährt er das Entfernen über `PlayerLeft` (siehe [Entfernte Spieler](#entfernte-spieler)). Ein Rundentyp, der würfeln oder mischen will, nimmt dafür nur diesen Startwert; so ergibt dieselbe Folge von Ereignissen immer denselben Verlauf. Die Testrunde braucht keinen Zufall und lässt den Startwert liegen.
 
 ### Zustand
 
 Der Zustand ist unveränderlich und geschlossen: eine versiegelte Schnittstelle mit Records, damit der Compiler bei jedem `switch` prüft, dass kein Fall fehlt. Die Testrunde hat drei Zustände: `Open` (es läuft, niemand hat gebuzzert), `Won` (jemand war zuerst) und `TimedOut` (die Zeit ist abgelaufen).
 
-Zeitlimits stehen mit Beginn und Ende als `TimeLimit` im Zustand, wie die 20 Sekunden in `Open`. Die Plattform fragt sie über `timeLimit` ab. Hält der Raum-Admin den Abend an oder hält er von selbst an, merkt sich die Plattform die Dauer und verschiebt jedes Zeitlimit der Runde um sie; der Rundentyp bemerkt davon nichts. Solange angehalten ist, reicht die Plattform keine Aktion und kein `TimeUp` weiter. Überspringt der Raum-Admin die Runde, beendet die Plattform sie ohne Punkte, ohne den Rundentyp zu fragen.
+Zeitlimits stehen mit Beginn und Ende als `TimeLimit` im Zustand, wie die 20 Sekunden in `Open`. Die Plattform fragt sie über `timeLimit` ab. Hält der Raum-Admin den Abend an oder hält er von selbst an, merkt sich die Plattform die Dauer und verschiebt jedes Zeitlimit der Runde um sie; der Rundentyp bemerkt davon nichts. Solange angehalten ist, reicht die Plattform keine Aktion, kein `TimeUp` und kein `WakeUp` weiter. Überspringt der Raum-Admin die Runde, beendet die Plattform sie ohne Punkte, ohne den Rundentyp zu fragen.
+
+### Zeit der Runde
+
+Jeder Zeitpunkt, den ein Rundentyp sieht oder nennt, liegt auf der Zeitachse der Runde: Serverzeit minus die Dauer, die der Abend in dieser Runde bisher angehalten war. Solange angehalten ist, steht diese Zeit beim Beginn des Anhaltens still. Auf dieser Achse liegen `RoundStart.at`, das `at` jedes Ereignisses, jedes `TimeLimit` und jeder Weckzeitpunkt. Die Plattform rechnet beim Anzeigen und Planen in Serverzeit um.
+
+Eine Frist ab einem Ereignis setzt ein Rundentyp deshalb einfach als `at` plus Dauer. Gibt er einem Spieler 20 Sekunden ab dessen Buzzer, steht im Zustand `new TimeLimit(acted.at(), acted.at().plus(Duration.ofSeconds(20)))`, und alle Teilnehmer sehen 20 Sekunden Restzeit, auch wenn der Abend vorher eine Minute angehalten war oder der Server neu gestartet ist. Die Uhr des Servers (`Instant.now()`) fragt ein Rundentyp nie.
+
+| Ereignis                                | `at`                                                                                          |
+| --------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `PlayerActed`                           | Zeit der Runde beim Eintreffen der Aktion                                                     |
+| `TimeUp` nach Ablauf                    | das Ende des Zeitlimits, wie es im Zustand steht, auch wenn der Zeitgeber etwas später feuert |
+| `TimeUp` beim Entfernen oder Fortsetzen | Zeit der Runde in diesem Moment                                                               |
+| `WakeUp`                                | der Weckzeitpunkt, wie ihn `wakeUpAt` genannt hat                                             |
+| `PlayerLeft`                            | Zeit der Runde beim Entfernen, im angehaltenen Spiel der Beginn des Anhaltens                 |
+
+### Weckzeitpunkt
+
+Will ein Rundentyp ohne Aktion eines Spielers weiterschalten, etwa nach 3 Sekunden zur nächsten Aufdeckstufe, nennt er den Zeitpunkt in `wakeUpAt(state)`. Ist er erreicht, schickt die Plattform `WakeUp(at)` an `handle`. Danach muss `wakeUpAt` einen späteren Zeitpunkt oder nichts liefern; die Plattform fragt nach jedem Ereignis neu.
+
+Die Plattform behandelt den Weckzeitpunkt wie das Ende eines Zeitlimits: Sie verschiebt ihn um die Dauer des Anhaltens, schickt im angehaltenen Spiel nichts und plant nach dem Fortsetzen und nach einem Neustart neu. Anders als ein Zeitlimit steht er in keiner Sicht: Restzeit und Zeitbalken zeigen weiter nur `timeLimit`. Sind Weckzeitpunkt und Ende des Zeitlimits zugleich fällig, kommt `WakeUp` zuerst und dann `TimeUp`. Ist die Runde zu Ende, verfällt der Weckzeitpunkt. Die Testrunde braucht keinen und lässt die Vorgabe stehen; `WakeUp` lässt ihren Zustand unverändert.
 
 ### Speichern
 
@@ -52,16 +82,100 @@ Die Plattform speichert den Raum nach jeder Änderung, damit ein laufender Abend
 
 Ein Raum, dessen Rundentyp nach einem Neustart nicht mehr angeboten wird, lässt sich nicht wiederherstellen; ein Rundentyp sollte seine `id` deshalb nicht ändern.
 
-Nach dem Neustart ist ein laufender Abend angehalten. Der Rundentyp merkt davon nichts: Wie beim Anhalten durch den Raum-Admin verschiebt die Plattform das Zeitlimit um die Dauer des Anhaltens, gerechnet ab dem Zeitpunkt des Neustarts.
+Nach dem Neustart ist ein laufender Abend angehalten. Der Rundentyp merkt davon nichts: Wie beim Anhalten durch den Raum-Admin verschiebt die Plattform Zeitlimit und Weckzeitpunkt um die Dauer des Anhaltens, gerechnet ab dem Zeitpunkt des Neustarts.
 
 ### Ereignisse und Aktionen
 
-`handle` bekommt ein `RoundEvent`:
+`handle` bekommt ein `RoundEvent`; jedes trägt seinen Zeitpunkt `at` in der [Zeit der Runde](#zeit-der-runde):
 
-- `PlayerActed(player, action)`: Ein Spieler hat eine Aktion ausgeführt. Die Plattform reicht nur Aktionen weiter, die `allows` für diesen Spieler gerade erlaubt; alle anderen lehnt sie mit „Das ist gerade nicht erlaubt.“ ab, ohne dass sich etwas ändert.
-- `TimeUp()`: Das Zeitlimit aus `timeLimit` ist abgelaufen. Was dann geschieht, bestimmt der Rundentyp; in der Testrunde endet die Runde ohne Punkte. Dasselbe Ereignis schickt die Plattform, wenn der Raum-Admin einen Spieler entfernt, der gerade an der Reihe ist: `allows` erlaubt ihm eine Aktion, und entweder darf ein anderer Spieler der Runde gerade nichts tun, oder nach ihm darf niemand mehr etwas tun. Dürfen alle anderen Spieler der Runde ebenfalls handeln, wie beim Buzzern in der Testrunde, läuft die Runde ohne ihn weiter. Ist das Spiel beim Entfernen angehalten, schickt die Plattform `TimeUp` erst, wenn der Raum-Admin fortsetzt.
+- `PlayerActed(player, action, input, at)`: Ein Spieler hat eine Aktion ausgeführt, mit seiner Eingabe `input` (siehe [Eingaben](#eingaben)). Die Plattform reicht nur Aktionen weiter, die `allows` für diesen Spieler gerade erlaubt; alle anderen lehnt sie mit „Das ist gerade nicht erlaubt.“ ab, ohne dass sich etwas ändert.
+- `TimeUp(at)`: Das Zeitlimit aus `timeLimit` ist abgelaufen. Was dann geschieht, bestimmt der Rundentyp; in der Testrunde endet die Runde ohne Punkte. Dasselbe Ereignis schickt die Plattform, wenn ein Spieler entfernt wird, der gerade am Zug ist (siehe [Entfernte Spieler](#entfernte-spieler)).
+- `WakeUp(at)`: Der Weckzeitpunkt aus `wakeUpAt` ist erreicht (siehe [Weckzeitpunkt](#weckzeitpunkt)).
+- `PlayerLeft(player, at)`: Der Raum-Admin hat einen Spieler der Runde entfernt (siehe [Entfernte Spieler](#entfernte-spieler)).
 
-Die Aktionen sind die Werte von `RoundAction`. Heute gibt es `BUZZ`; das Handy schickt dafür die Nachricht `buzz`.
+Die Testrunde lässt ihren Zustand bei `WakeUp` und `PlayerLeft` unverändert und braucht `at` nicht.
+
+Die Aktionen sind die Werte von `RoundAction`:
+
+| Aktion          | Bedeutung                                                                                       | Wer sie schickt                                    |
+| --------------- | ----------------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| `BUZZ`          | Buzzern                                                                                         | der Buzzer der Plattform                           |
+| `ANSWER`        | eine Antwort, getippt oder durch Antippen einer angebotenen Auswahl                             | das Antwortfeld der Plattform oder der `PhoneView` |
+| `SUGGEST`       | ein Vorschlag, den der Rundentyp etwa nur dem eigenen Team zeigt                                | der `PhoneView`                                    |
+| `ACCEPT_ANSWER` | der Raum-Admin erkennt eine Eingabe nachträglich an; nur für den Raum-Admin (`roomAdminOnly()`) | der `PhoneView` des Raum-Admins                    |
+
+Das Handy schickt jede Aktion mit der Nachricht `actInRound` (`action`, dazu optional `text` und `choice`). Die Nachricht `buzz` ist eine gleichwertige Kurzform für `actInRound` mit `BUZZ`.
+
+### Eingaben
+
+Eine Eingabe ist ein `RoundInput(text, choice)`: getippter Text oder die Nummer einer Auswahl, die der Rundentyp in seiner Sicht angeboten hat, etwa ein Platz auf dem Brett. Beides kann fehlen; für Aktionen ohne Eingabe wie `BUZZ` steht dort `RoundInput.none()`, nie `null`.
+
+Die Plattform prüft jede Aktion in dieser Reihenfolge und lehnt bei der ersten Verletzung mit deutscher Meldung ab, ohne den Raum zu ändern:
+
+1. Das Spiel ist nicht angehalten („Das Spiel ist angehalten.“).
+2. Bei einer Aktion nur für den Raum-Admin hat der Spieler diese Rolle („Das darf nur der Raum-Admin.“), sonst nimmt er an der Runde teil.
+3. `allows` des Rundentyps erlaubt die Aktion („Das ist gerade nicht erlaubt.“).
+4. Text wird an den Rändern gekürzt. Ist er danach leer: „Bitte gib eine Antwort ein.“; hat er mehr als 200 Zeichen: „Die Eingabe ist zu lang.“ Das ist nur die Schutzgrenze der Plattform.
+5. `checkInput(state, player, action, input)` des Rundentyps mit dem gekürzten Text. Engere Grenzen und jede spielrelevante Regel gehören hierher; der Rundentyp lehnt mit `RejectionException` und eigener Meldung ab, etwa „Die Antwort ist zu lang.“. Eine Nummer prüft er hier ebenfalls, etwa ob der Platz frei ist.
+
+Erst danach bekommt `handle` das `PlayerActed` mit dem gekürzten Text. Die Meldung einer Ablehnung erscheint beim Spieler unter dem Antwortfeld, und sein Text bleibt stehen.
+
+### Aktionen nur für den Raum-Admin
+
+Eine Aktion, deren `roomAdminOnly()` wahr ist (heute `ACCEPT_ANSWER`), nimmt die Plattform nur vom Raum-Admin an, auch wenn er an der Runde nicht teilnimmt. Der Rundentyp entscheidet in `allows` nur, ob die Aktion im Zustand gerade möglich ist; die Rolle prüft die Plattform. Die Plattform bietet die Aktion in `allowedActions` nur dem Raum-Admin an und nur, solange die Runde läuft und nicht angehalten ist.
+
+Solche Aktionen zählen nicht für „am Zug“: Weder `atTurn` und `everyoneAtTurn` in der Sicht noch die Frage beim Entfernen, ob jemand am Zug war, betrachten sie. `Viewer` kennt keine Rolle. Was der Raum-Admin für eine solche Aktion sehen muss, etwa die Eingabe, die er anerkennen könnte, steht deshalb in der Sicht aller und darf nichts Verdecktes enthalten.
+
+### Entfernte Spieler
+
+Entfernt der Raum-Admin einen Spieler, der an der laufenden Runde teilnimmt, schickt die Plattform zuerst `PlayerLeft(player, at)`, auch im angehaltenen Spiel. Der Rundentyp nimmt ihn danach nicht mehr dran, etwa indem er ihn aus seiner Reihenfolge streicht; die Runde geht mit den übrigen Spielern weiter.
+
+War der Entfernte vor dem Entfernen am Zug und erlaubt ihm `allows` nach `PlayerLeft` noch eine Aktion, folgt `TimeUp`, im angehaltenen Spiel erst beim Fortsetzen. „Am Zug“ heißt: `allows` erlaubt ihm eine Aktion, und entweder darf ein anderer Spieler der Runde gerade nichts tun, oder nach ihm darf niemand mehr etwas tun. Gibt der Rundentyp den Zug bei `PlayerLeft` selbst weiter, folgt kein `TimeUp`. Wer `PlayerLeft` nicht beachtet, wie die Testrunde, bekommt wie bisher `TimeUp`, wenn der Entfernte am Zug war. Dürfen alle anderen Spieler der Runde ebenfalls handeln, wie beim Buzzern in der Testrunde, läuft die Runde ohne ihn weiter.
+
+### Beispiel: Antwortfrist ab dem Buzzern, Weckzeitpunkt, Aktion nur für den Raum-Admin
+
+Ein Rundentyp, der nach dem Buzzern 20 Sekunden für eine getippte Antwort lässt, nach einer falschen Antwort nach 3 Sekunden von selbst zum nächsten Spieler weiterschaltet und den Raum-Admin eine Antwort nachträglich anerkennen lässt, sieht in groben Zügen so aus:
+
+```java
+public RoundStep<State> handle(State state, RoundEvent event) {
+  return switch (event) {
+    case PlayerActed acted when acted.action() == RoundAction.BUZZ ->
+        RoundStep.withoutEffects(state.answering(
+            acted.player(), new TimeLimit(acted.at(), acted.at().plus(TIME_TO_ANSWER))));
+    case PlayerActed acted when acted.action() == RoundAction.ANSWER ->
+        RoundStep.withoutEffects(state.judged(acted.input().text(), acted.at().plusSeconds(3)));
+    case PlayerActed acted -> RoundStep.withoutEffects(state.accepted()); // ACCEPT_ANSWER
+    case TimeUp timeUp -> RoundStep.withoutEffects(state.nextPlayer());
+    case WakeUp wakeUp -> RoundStep.withoutEffects(state.nextPlayer());
+    case PlayerLeft left -> RoundStep.withoutEffects(state.without(left.player()));
+  };
+}
+
+public boolean allows(State state, Nickname player, RoundAction action) {
+  return switch (action) {
+    case BUZZ -> state.isOpenForBuzzing();
+    case ANSWER -> player.equals(state.answerer());
+    case ACCEPT_ANSWER -> state.hasJudgedAnswer();
+    case SUGGEST -> false;
+  };
+}
+
+public void checkInput(State state, Nickname player, RoundAction action, RoundInput input) {
+  if (action == RoundAction.ANSWER && input.text() != null && input.text().length() > 80) {
+    throw new RejectionException("Die Antwort ist zu lang.");
+  }
+}
+
+public Optional<TimeLimit> timeLimit(State state) {
+  return Optional.ofNullable(state.answerTime());
+}
+
+public Optional<Instant> wakeUpAt(State state) {
+  return Optional.ofNullable(state.nextPlayerAt()); // nextPlayer() setzt ihn wieder auf null
+}
+```
+
+Die Plattform sorgt dafür, dass die 20 Sekunden für alle gleich ablaufen, auch über Pausen und Neustarts, dass während der 3 Sekunden keine Restzeit erscheint und dass nur der Raum-Admin die Antwort anerkennen kann.
 
 ### Effekte
 
@@ -97,17 +211,43 @@ Ein Rundentyp ist eine Spring-Komponente. Die Plattform sammelt alle Komponenten
 
 ## Der Vertrag in der Oberfläche
 
-Aus Records, deren Name auf `Settings` oder `View` endet und die unter `de.friendsduel.round` liegen, sowie aus Schnittstellen, deren Name auf `Effect` endet und die im Paket eines Rundentyps liegen, entstehen beim Bau TypeScript-Typen in `web/src/generated/messages.ts`, für die Testrunde `TestRoundSettings`, `TestRoundView` und `TestRoundEffectUnion` mit `Buzzed`.
+Aus Records, deren Name auf `Settings`, `Choices` oder `View` endet und die unter `de.friendsduel.round` liegen, sowie aus Schnittstellen, deren Name auf `Effect` endet und die im Paket eines Rundentyps liegen, entstehen beim Bau TypeScript-Typen in `web/src/generated/messages.ts`, für die Testrunde `TestRoundSettings`, `TestRoundView` und `TestRoundEffectUnion` mit `Buzzed`.
 
 Je Rundentyp gibt es in `web/src/rounds/roundTypes.ts` einen Eintrag in `ROUND_TYPE_BLOCKS` unter seiner `id`, mit diesen Bausteinen (`RoundTypeBlocks`):
 
-| Baustein         | Aufgabe                                                                                            | Testrunde                                       |
-| ---------------- | -------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
-| `summary`        | Kurzbeschreibung der Einstellungen in der Playlist                                                 | „30 Punkte“                                     |
-| `SettingsFields` | Eingabefelder für die Einstellungen beim Hinzufügen zur Playlist                                   | ein Zahlenfeld „Punkte“                         |
-| `PhoneView`      | Inhalt der Runde auf dem Handy, aus dem `content` der Sicht                                        | „Wer buzzert zuerst?“, danach „Anna war zuerst“ |
-| `SpectatorView`  | Inhalt der Runde groß auf der Zuschaueransicht, aus dem `content` der Sicht für `Viewer.Spectator` | dieselben Sätze in Anzeigeschrift               |
+| Baustein         | Aufgabe                                                                                                          | Testrunde                                       |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| `summary`        | Kurzbeschreibung der Einstellungen in der Playlist                                                               | „30 Punkte“                                     |
+| `SettingsFields` | Eingabefelder für die Einstellungen eines Playlist-Eintrags im Abschnitt Spiele des Einstellungsmenüs            | ein Zahlenfeld „Punkte“                         |
+| `PhoneView`      | Inhalt der Runde auf dem Handy, aus dem `content` der Sicht                                                      | „Wer buzzert zuerst?“, danach „Anna war zuerst“ |
+| `SpectatorView`  | Inhalt der Runde groß auf der Zuschaueransicht, aus dem `content` der Sicht für `Viewer.Spectator`               | dieselben Sätze in Anzeigeschrift               |
+| `answerField`    | optional: `{ placeholder, maxLength }` für das Antwortfeld der Plattform; ohne Angabe „Antwort eingeben“ und 200 | keine Angabe                                    |
 
-Den Rahmen um den Inhalt stellt die Plattform: Punktestand beider Teams, Runde und Multiplikator, wer am Zug ist, Restzeit mit Zeitbalken und unten den Bereich für die Eingabe. Auf der Zuschaueransicht stellt sie denselben Rahmen groß und quer, mit dem Raum-Code und ohne Eingabe. Den Buzzer zeigt sie, wenn `allows` dem Spieler `BUZZ` erlaubt. Restzeit und Zeitbalken rechnet sie aus Beginn und Ende des Zeitlimits und der Serverzeit, die mit jeder Sicht kommen, sodass eine falsch gehende Geräteuhr nichts ausmacht.
+Die Bausteine bekommen diese Props:
+
+| Baustein         | Props                                                                                                                                                                                                                                                                                                                                                 |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `SettingsFields` | `settings` (aktueller Entwurf), `onChange(settings)` (meldet einen geänderten Entwurf, sendet nichts), `idPrefix` (eindeutiges Präfix je Eintrag, etwa `entry-2`; jede Element-Id und jedes `htmlFor` im Formular beginnt damit, weil mehrere Formulare zugleich im Abschnitt stehen), `choices` (die `settingsChoices` des Rundentyps, sonst `null`) |
+| `PhoneView`      | `content`, `allowedActions` (die Aktionen, die der Betrachter gerade ausführen darf), `act(action, input?)` (schickt `actInRound`; `input` ist `{ text?, choice? }`)                                                                                                                                                                                  |
+| `SpectatorView`  | `content`                                                                                                                                                                                                                                                                                                                                             |
+
+Mit `act` schickt der `PhoneView` alles, was nicht Buzzer oder Antwortfeld ist: Vorschläge, das Anerkennen durch den Raum-Admin und Antworten per Antippen, etwa `act('ANSWER', { choice: 3 })`. Er zeigt solche Bedienelemente nur, wenn `allowedActions` die Aktion enthält. Für eigene Texteingaben wie Vorschläge darf er den Baustein `AnswerField` aus `web/src/components/AnswerField.tsx` wiederverwenden. Dessen Props sind `placeholder`, `maxLength`, `view` (die aktuelle Sicht der Runde; ändert sie sich nach dem Absenden, leert sich das Feld), `onSubmit(text)`, `problem` (die Meldung einer Ablehnung, erscheint unter dem Feld), `label` (Name des Eingabefelds für Screenreader, ohne Angabe „Antwort“) und `submitLabel` (Beschriftung des Knopfs, ohne Angabe „Abschicken“), etwa `label="Vorschlag"` und `submitLabel="Vorschlagen"`.
+
+Den Rahmen um den Inhalt stellt die Plattform: Punktestand beider Teams, Runde und Multiplikator, wer am Zug ist, Restzeit mit Zeitbalken und unten den Bereich für die Eingabe. Auf der Zuschaueransicht stellt sie denselben Rahmen groß und quer, mit dem Raum-Code und ohne Eingabe. Den Buzzer zeigt sie, wenn `allows` dem Spieler `BUZZ` erlaubt. Erlaubt `allows` ihm `ANSWER`, zeigt sie im Bereich für die Eingabe ein Antwortfeld mit „Abschicken“, das `actInRound` mit `ANSWER` und dem getippten Text schickt. Lehnt die Plattform oder der Rundentyp ab, erscheint die Meldung unter dem Feld, auch beim Raum-Admin, und der Text bleibt stehen; mit der nächsten Sicht der Runde nach dem Absenden leert sich das Feld. Die Testrunde erlaubt nur `BUZZ` und hat deshalb kein Antwortfeld. Restzeit und Zeitbalken rechnet sie aus Beginn und Ende des Zeitlimits und der Serverzeit, die mit jeder Sicht kommen, sodass eine falsch gehende Geräteuhr nichts ausmacht.
 
 Bewegung gibt es nur in den Show-Momenten, und nur, wenn das Gerät Animationen nicht abgeschaltet hat. Ausgelöst werden sie allein von Effekten, nie vom Erscheinen einer Sicht; die Oberfläche merkt sich die Effekte, die seit der letzten Sicht eingetroffen sind, und vergisst sie mit der nächsten Sicht. Ein Baustein findet den jüngsten passenden Effekt über `useLatestShowMoment`. Die Testrunde lässt „Anna war zuerst“ aufspringen, sobald ihr Effekt `buzzed` eintrifft; den Wechsel des Punktestands lässt die Plattform beim Effekt `scoreChanged` aufspringen.
+
+## Was die Spiele nicht ändern
+
+Die Dateien des Vertrags gehören der Plattform. Ein neuer Rundentyp legt eigene Dateien an (sein Paket unter `de.friendsduel.round`, seine Bausteine unter `web/src/rounds/`, seine Tests) und trägt sich nur in `ROUND_TYPE_BLOCKS` ein. Diese Dateien ändert er nicht:
+
+| Bereich             | Dateien                                                                                                                                                                                                                                                                                             |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Vertrag             | `server/src/main/java/de/friendsduel/round/*.java` (`RoundType`, `RoundAction`, `RoundInput`, `RoundEvent`, `Round`, `RoundTypes`, `RoundStart`, `TimeLimit`, `Viewer`, `RoundEffect`, `RoundStep`, `RoundStarter`) und `round/testround/**`                                                        |
+| Ablauf              | `room/Room.java`, `room/Match.java`, `room/Pauses.java`, `connection/RoomSocketHandler.java`, `connection/RoomProjection.java`                                                                                                                                                                      |
+| Protokoll           | `protocol/ClientMessage.java`, `ActInRound.java`, `Buzz.java`, `RoundView.java`, `RoundTypeView.java`; `server/pom.xml`                                                                                                                                                                             |
+| Tests der Plattform | die Test-Rundentypen und ihre Tests unter `server/src/test/java/de/friendsduel/room/` und `round/`                                                                                                                                                                                                  |
+| Oberfläche          | die Typen in `web/src/rounds/roundTypes.ts` (alles außer der Tabelle `ROUND_TYPE_BLOCKS` und ihren Imports), `rounds/testRound.tsx`, `components/AnswerField.tsx`, `components/RoundPhoneView.tsx`, `components/RoundSpectatorView.tsx`, `pages/MatchPage.tsx`, `App.tsx`, `components/settings/**` |
+| Dokumentation       | die Abschnitte zum Vertrag in diesem Dokument                                                                                                                                                                                                                                                       |
+
+Braucht ein Spiel mehr vom Vertrag, ist das eine eigene, vorgezogene Änderung am Vertrag, nicht Teil des Spiels.

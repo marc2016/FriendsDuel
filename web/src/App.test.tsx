@@ -932,6 +932,27 @@ describe('App', () => {
     expect(FakeWebSocket.latest.sent).toEqual([{ type: 'buzz' }])
   })
 
+  it('tells the server the answer that the player typed as an action in the round', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    act(() =>
+      FakeWebSocket.latest.receive({
+        ...ROUND_OF_ANNA_AND_BEN,
+        match: {
+          ...ROUND_OF_ANNA_AND_BEN.match!,
+          round: { ...ROUND_OF_ANNA_AND_BEN.match!.round, allowedActions: ['ANSWER'] },
+        },
+      }),
+    )
+
+    await user.type(screen.getByRole('textbox', { name: 'Antwort' }), 'Kölner Dom')
+    await user.click(screen.getByRole('button', { name: 'Abschicken' }))
+
+    expect(FakeWebSocket.latest.sent).toEqual([
+      { type: 'actInRound', action: 'ANSWER', text: 'Kölner Dom', choice: null },
+    ])
+  })
+
   it('shows no rejection of a buzz that the server answers only after the round ended', async () => {
     const user = userEvent.setup()
     render(<App />)

@@ -6,7 +6,9 @@ import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEffect.ForEveryone;
 import de.friendsduel.round.RoundEvent;
 import de.friendsduel.round.RoundEvent.PlayerActed;
+import de.friendsduel.round.RoundEvent.PlayerLeft;
 import de.friendsduel.round.RoundEvent.TimeUp;
+import de.friendsduel.round.RoundEvent.WakeUp;
 import de.friendsduel.round.RoundStart;
 import de.friendsduel.round.RoundStep;
 import de.friendsduel.round.RoundType;
@@ -72,12 +74,16 @@ class TestRoundType implements RoundType<TestRoundSettings, TestRound> {
               new Won(open.points(), acted.player(), teamOf(open, acted.player()).orElseThrow()),
               List.of(new ForEveryone(new Buzzed(acted.player().value()))));
       case TimeUp timeUp -> RoundStep.withoutEffects(new TimedOut());
+      case WakeUp wakeUp -> RoundStep.withoutEffects(open);
+      case PlayerLeft left -> RoundStep.withoutEffects(open);
     };
   }
 
   @Override
   public boolean allows(TestRound state, Nickname player, RoundAction action) {
-    return state instanceof Open open && teamOf(open, player).isPresent();
+    return action == RoundAction.BUZZ
+        && state instanceof Open open
+        && teamOf(open, player).isPresent();
   }
 
   @Override

@@ -3,7 +3,10 @@ package de.friendsduel.room;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEvent;
 import de.friendsduel.round.RoundEvent.PlayerActed;
+import de.friendsduel.round.RoundEvent.PlayerLeft;
 import de.friendsduel.round.RoundEvent.TimeUp;
+import de.friendsduel.round.RoundEvent.WakeUp;
+import de.friendsduel.round.RoundInput;
 import de.friendsduel.round.RoundStarter;
 import de.friendsduel.round.RoundStep;
 import de.friendsduel.round.TimeLimit;
@@ -30,6 +33,7 @@ public record Room(
 
   private static final int MAX_PLAYERS = 12;
   private static final int MAX_SCORE = 99_999;
+  private static final int MAX_INPUT_LENGTH = 200;
   private static final Duration ADMIN_ABSENCE_LIMIT = Duration.ofMinutes(2);
   private static final Duration ABANDONMENT_LIMIT = Duration.ofHours(24);
 
@@ -128,18 +132,30 @@ public record Room(
     if (removed.equals(requester)) {
       throw new RejectionException("Du kannst dich nicht selbst entfernen.");
     }
+    RoomChange told = withRoundToldThatPlayerLeft(removed, now);
     Room withoutRemoved =
-        without(removed)
+        told.room()
+            .without(removed)
             .withRunningEveningChanged(evening -> evening.withoutPlayer(removed))
             .withPauseIfATeamIsMissing(now)
             .withNextRoundIfEveryConnectedPlayerIsReady(now, roundStarter);
-    if (!isAtTurn(removed)) {
-      return RoomChange.withoutEffects(withoutRemoved);
-    }
-    return withoutRemoved.isPaused()
-        ? RoomChange.withoutEffects(
-            withoutRemoved.withRunningEveningChanged(Match::withTurnEndingOnResume))
-        : withoutRemoved.withRoundEvent(new TimeUp());
+    RoomChange afterwards =
+        isAtTurn(removed) && told.room().mayActInTheRound(removed)
+            ? withoutRemoved.withTurnOfRemovedPlayerEnded(now)
+            : RoomChange.withoutEffects(withoutRemoved);
+    return inSequence(told, afterwards);
+  }
+
+  private RoomChange withTurnOfRemovedPlayerEnded(Instant now) {
+    return isPaused()
+        ? RoomChange.withoutEffects(withRunningEveningChanged(Match::withTurnEndingOnResume))
+        : withRoundEvent(new TimeUp(roundTimeAt(now)));
+  }
+
+  private RoomChange withRoundToldThatPlayerLeft(Nickname player, Instant now) {
+    return phase() == RoomPhase.ROUND && match.takesPartInTheRound(player)
+        ? withRoundEvent(new PlayerLeft(player, roundTimeAt(now)))
+        : RoomChange.withoutEffects(this);
   }
 
   public Room leftBy(Nickname nickname, Instant now) {
@@ -205,12 +221,35 @@ public record Room(
         Match.start(playlist.getFirst(), teams(), this::isConnected, now, seed, roundStarter));
   }
 
-  public RoomChange withRoundActionBy(Nickname player, RoundAction action) {
+  public RoomChange withRoundActionBy(
+      Nickname player, RoundAction action, RoundInput input, Instant now) {
     requireNotPaused();
+    if (action.roomAdminOnly()) {
+      requireAdmin(player);
+    }
     if (!allows(player, action)) {
       throw new RejectionException("Das ist gerade nicht erlaubt.");
     }
-    return withRoundEvent(new PlayerActed(player, action));
+    RoundInput trimmed = withTextTrimmed(input);
+    requireAcceptableText(trimmed.text());
+    match.round().checkInput(player, action, trimmed);
+    return withRoundEvent(new PlayerActed(player, action, trimmed, roundTimeAt(now)));
+  }
+
+  private static RoundInput withTextTrimmed(RoundInput input) {
+    return new RoundInput(input.text() == null ? null : input.text().strip(), input.choice());
+  }
+
+  private static void requireAcceptableText(String text) {
+    if (text == null) {
+      return;
+    }
+    if (text.isEmpty()) {
+      throw new RejectionException("Bitte gib eine Antwort ein.");
+    }
+    if (text.length() > MAX_INPUT_LENGTH) {
+      throw new RejectionException("Die Eingabe ist zu lang.");
+    }
   }
 
   public Room withReadyDeclaredBy(Nickname player, Instant now, RoundStarter roundStarter) {
@@ -251,7 +290,7 @@ public record Room(
         withMatch(match.resumedAt(now, missingTeams()))
             .withNextRoundIfEveryConnectedPlayerIsReady(now, roundStarter);
     return match.pauses().turnEndsOnResume()
-        ? resumed.withRoundEvent(new TimeUp())
+        ? resumed.withRoundEvent(new TimeUp(resumed.roundTimeAt(now)))
         : RoomChange.withoutEffects(resumed);
   }
 
@@ -275,7 +314,12 @@ public record Room(
   }
 
   public boolean allows(Nickname player, RoundAction action) {
-    return !isPaused() && mayActInTheRound(player, action);
+    if (isPaused()) {
+      return false;
+    }
+    return action.roomAdminOnly()
+        ? isAdmin(player) && phase() == RoomPhase.ROUND && match.round().allows(player, action)
+        : mayActInTheRound(player, action);
   }
 
   public Room withNewEveningPreparedBy(Nickname requester) {
@@ -287,10 +331,35 @@ public record Room(
     return withMatch(null);
   }
 
+  // A wake-up due at the same moment as the end of the time limit comes first.
   public RoomChange withRoundTimeUpIfDue(Instant now) {
-    return !isPaused() && roundDeadline().filter(deadline -> !now.isBefore(deadline)).isPresent()
-        ? withRoundEvent(new TimeUp())
+    Optional<Instant> deadline = dueAt(roundDeadline(), now);
+    if (deadline.isEmpty()) {
+      return RoomChange.withoutEffects(this);
+    }
+    RoomChange woken = withRoundWakeUpIfDue(deadline.get());
+    return inSequence(woken, woken.room().withRoundTimeUpOnlyIfDue(now));
+  }
+
+  private RoomChange withRoundTimeUpOnlyIfDue(Instant now) {
+    return dueAt(roundDeadline(), now).isPresent()
+        ? withRoundEvent(new TimeUp(match.round().timeLimit().orElseThrow().end()))
         : RoomChange.withoutEffects(this);
+  }
+
+  public RoomChange withRoundWakeUpIfDue(Instant now) {
+    return dueAt(roundWakeUp(), now).isPresent()
+        ? withRoundEvent(new WakeUp(match.round().wakeUpAt().orElseThrow()))
+        : RoomChange.withoutEffects(this);
+  }
+
+  private Optional<Instant> dueAt(Optional<Instant> moment, Instant now) {
+    return isPaused() ? Optional.empty() : moment.filter(due -> !now.isBefore(due));
+  }
+
+  private static RoomChange inSequence(RoomChange first, RoomChange then) {
+    return new RoomChange(
+        then.room(), Stream.concat(first.effects().stream(), then.effects().stream()).toList());
   }
 
   public boolean isAbandonedAt(Instant now) {
@@ -303,6 +372,10 @@ public record Room(
 
   public Optional<Instant> roundDeadline() {
     return roundTimeLimit().map(TimeLimit::end);
+  }
+
+  public Optional<Instant> roundWakeUp() {
+    return phase() == RoomPhase.ROUND ? match.wakeUpAt() : Optional.empty();
   }
 
   public Optional<TimeLimit> roundTimeLimit() {
@@ -371,8 +444,11 @@ public record Room(
     return !participants.isEmpty() && participants.stream().allMatch(this::mayActInTheRound);
   }
 
+  // An action only for the room admin makes nobody at turn.
   private boolean mayActInTheRound(Nickname player) {
-    return Arrays.stream(RoundAction.values()).anyMatch(action -> mayActInTheRound(player, action));
+    return Arrays.stream(RoundAction.values())
+        .filter(action -> !action.roomAdminOnly())
+        .anyMatch(action -> mayActInTheRound(player, action));
   }
 
   private boolean mayActInTheRound(Nickname player, RoundAction action) {
@@ -384,6 +460,10 @@ public record Room(
   private Map<Team, List<Nickname>> teams() {
     return Team.perTeam(team ->
         players.stream().filter(player -> player.team() == team).map(Player::nickname).toList());
+  }
+
+  private Instant roundTimeAt(Instant now) {
+    return match.pauses().roundTimeAt(now);
   }
 
   private RoomChange withRoundEvent(RoundEvent event) {

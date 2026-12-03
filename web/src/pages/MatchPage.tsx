@@ -1,4 +1,5 @@
 import { AdminBar, type InterventionControls } from '@/components/AdminBar'
+import { AnswerField } from '@/components/AnswerField'
 import { Buzzer } from '@/components/Buzzer'
 import { HowOftenItCounts } from '@/components/HowOftenItCounts'
 import { PauseNotice } from '@/components/PauseNotice'
@@ -15,11 +16,13 @@ import type { RoomView } from '@/generated/messages'
 import { whoIsAtTurn } from '@/lib/atTurn'
 import { cn } from '@/lib/utils'
 import { viewerIn } from '@/lib/viewer'
+import { DEFAULT_ANSWER_FIELD, ROUND_TYPE_BLOCKS, type Act } from '@/rounds/roundTypes'
 
 type MatchPageProps = {
   room: RoomView
   serverClockOffset: number
   onBuzz: () => void
+  onAct: Act
   interventions: InterventionControls
   settingsControls: SettingsControls
   problem?: string
@@ -29,6 +32,7 @@ export function MatchPage({
   room,
   serverClockOffset,
   onBuzz,
+  onAct,
   interventions,
   settingsControls,
   problem,
@@ -38,6 +42,8 @@ export function MatchPage({
   const roundStarted = useRoundStarted()
   const ownTeam = room.teams.find((team) => team.players.some((player) => player.self))!.id
   const viewerIsAdmin = viewerIn(room).admin
+  const mayAnswer = round.allowedActions.includes('ANSWER')
+  const answerField = ROUND_TYPE_BLOCKS[round.roundType]?.answerField ?? DEFAULT_ANSWER_FIELD
 
   return (
     <Stage>
@@ -59,7 +65,7 @@ export function MatchPage({
         {match.pause && <PauseNotice pause={match.pause} teams={room.teams} />}
         <section aria-label="Runde" className="relative flex flex-1 flex-col justify-center">
           <RoundStartBand />
-          <RoundPhoneView round={round} />
+          <RoundPhoneView round={round} act={onAct} />
         </section>
         <div className="flex flex-col gap-2 rounded-lg border bg-card px-4 py-2">
           {!match.pause && <p className="wrap-anywhere">{whoIsAtTurn(room)}</p>}
@@ -72,14 +78,26 @@ export function MatchPage({
             />
           )}
         </div>
-        {problem && !viewerIsAdmin && <Problem>{problem}</Problem>}
+        {problem && !viewerIsAdmin && !mayAnswer && <Problem>{problem}</Problem>}
         <section aria-label="Eingabe" className="mt-auto flex justify-center pb-2">
           {round.allowedActions.includes('BUZZ') && <Buzzer team={ownTeam} onBuzz={onBuzz} />}
+          {mayAnswer && (
+            <AnswerField
+              {...answerField}
+              view={round}
+              onSubmit={(text) => onAct('ANSWER', { text })}
+              problem={problem}
+            />
+          )}
         </section>
       </main>
       {viewerIsAdmin && (
         <div className="mx-auto flex w-full max-w-md flex-col gap-3 px-4 pb-6">
-          <AdminBar room={room} controls={interventions} problem={problem} />
+          <AdminBar
+            room={room}
+            controls={interventions}
+            problem={mayAnswer ? undefined : problem}
+          />
           <RoomSettingsMenu room={room} controls={settingsControls} problem={problem} />
         </div>
       )}

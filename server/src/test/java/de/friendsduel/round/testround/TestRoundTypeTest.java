@@ -10,6 +10,9 @@ import de.friendsduel.room.Team;
 import de.friendsduel.round.Round;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEvent.PlayerActed;
+import de.friendsduel.round.RoundEvent.PlayerLeft;
+import de.friendsduel.round.RoundEvent.WakeUp;
+import de.friendsduel.round.RoundInput;
 import de.friendsduel.round.RoundStart;
 import de.friendsduel.round.RoundTypes;
 import java.time.Instant;
@@ -37,7 +40,7 @@ class TestRoundTypeTest {
     Round<?> round =
         roundTypes
             .start(entry, ANNA_IN_RED_AND_BEN_IN_BLUE)
-            .after(new PlayerActed(ANNA, RoundAction.BUZZ))
+            .after(new PlayerActed(ANNA, RoundAction.BUZZ, RoundInput.none(), Instant.EPOCH))
             .state();
 
     assertThat(round.pointsOnceOver()).contains(Map.of(Team.RED, 30));
@@ -50,10 +53,30 @@ class TestRoundTypeTest {
             .start(
                 new PlaylistEntry("testRound", Map.of("points", 10), 1),
                 ANNA_IN_RED_AND_BEN_IN_BLUE)
-            .after(new PlayerActed(ANNA, RoundAction.BUZZ))
+            .after(new PlayerActed(ANNA, RoundAction.BUZZ, RoundInput.none(), Instant.EPOCH))
             .state();
 
     assertThat(round.allows(new Nickname("Ben"), RoundAction.BUZZ)).isFalse();
+  }
+
+  @Test
+  void allowsAPlayerOfTheRoundNoActionButBuzzing() {
+    Round<?> round =
+        roundTypes.start(
+            new PlaylistEntry("testRound", Map.of("points", 10), 1), ANNA_IN_RED_AND_BEN_IN_BLUE);
+
+    assertThat(RoundAction.values())
+        .filteredOn(action -> round.allows(ANNA, action))
+        .containsExactly(RoundAction.BUZZ);
+  }
+
+  @Test
+  void wakingUpOrLosingAPlayerLeavesTheOpenTestRoundAsItWas() {
+    var type = new TestRoundType();
+    TestRound open = type.start(new TestRoundSettings(10), ANNA_IN_RED_AND_BEN_IN_BLUE);
+
+    assertThat(type.handle(open, new WakeUp(Instant.EPOCH)).state()).isEqualTo(open);
+    assertThat(type.handle(open, new PlayerLeft(ANNA, Instant.EPOCH)).state()).isEqualTo(open);
   }
 
   @Test
@@ -82,7 +105,9 @@ class TestRoundTypeTest {
     var json = JsonMapper.builder().build();
     var type = new TestRoundType();
     TestRound open = type.start(new TestRoundSettings(10), ANNA_IN_RED_AND_BEN_IN_BLUE);
-    TestRound won = type.handle(open, new PlayerActed(ANNA, RoundAction.BUZZ)).state();
+    TestRound won =
+        type.handle(open, new PlayerActed(ANNA, RoundAction.BUZZ, RoundInput.none(), Instant.EPOCH))
+            .state();
 
     for (TestRound state : List.of(open, won, new TestRound.TimedOut())) {
       assertThat(json.readValue(json.writeValueAsString(state), type.stateType())).isEqualTo(state);

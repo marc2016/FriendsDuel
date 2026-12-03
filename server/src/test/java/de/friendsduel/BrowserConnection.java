@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import java.io.IOException;
 import java.net.URI;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingQueue;
@@ -168,6 +169,15 @@ final class BrowserConnection implements AutoCloseable {
         """
         {"type":"buzz"}
         """);
+  }
+
+  void actInRound(String action, String text, Integer choice) throws Exception {
+    var message = new LinkedHashMap<String, Object>();
+    message.put("type", "actInRound");
+    message.put("action", action);
+    message.put("text", text);
+    message.put("choice", choice);
+    send(JSON.writeValueAsString(message));
   }
 
   void declareReady() throws Exception {

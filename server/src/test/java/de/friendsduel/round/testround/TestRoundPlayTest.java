@@ -8,6 +8,7 @@ import de.friendsduel.room.RoomChange;
 import de.friendsduel.room.RoomPhase;
 import de.friendsduel.room.Team;
 import de.friendsduel.round.RoundAction;
+import de.friendsduel.round.RoundInput;
 import de.friendsduel.round.RoundTypes;
 import java.time.Duration;
 import java.time.Instant;
@@ -57,9 +58,11 @@ class TestRoundPlayTest {
 
   private Room playBenBuzzingThenAnnaBuzzingWithSeed(long seed) {
     Room afterBen =
-        eveningOfAnnaAndBenStartedAt(START, seed).withRoundActionBy(BEN, RoundAction.BUZZ).room();
+        eveningOfAnnaAndBenStartedAt(START, seed)
+            .withRoundActionBy(BEN, RoundAction.BUZZ, RoundInput.none(), START)
+            .room();
     return afterBen.match().round().allows(ANNA, RoundAction.BUZZ)
-        ? afterBen.withRoundActionBy(ANNA, RoundAction.BUZZ).room()
+        ? afterBen.withRoundActionBy(ANNA, RoundAction.BUZZ, RoundInput.none(), START).room()
         : afterBen;
   }
 

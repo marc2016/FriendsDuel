@@ -4,7 +4,15 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import de.friendsduel.round.RoundAction;
+import de.friendsduel.round.RoundEffect.ForEveryone;
+import de.friendsduel.round.RoundEvent;
+import de.friendsduel.round.RoundEvent.PlayerActed;
+import de.friendsduel.round.RoundEvent.PlayerLeft;
+import de.friendsduel.round.RoundEvent.TimeUp;
+import de.friendsduel.round.RoundEvent.WakeUp;
+import de.friendsduel.round.RoundInput;
 import de.friendsduel.round.RoundStarter;
+import de.friendsduel.round.TimeLimit;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
@@ -209,7 +217,8 @@ class RoomTest {
             .withPlaylistEntryAddedBy(anna, "buzzForPoints", Map.of("points", 20))
             .startedBy(anna, Instant.EPOCH, 7, BuzzForPointsRound::start);
 
-    Room afterFirstRound = started.withRoundActionBy(ben, RoundAction.BUZZ).room();
+    Room afterFirstRound =
+        started.withRoundActionBy(ben, RoundAction.BUZZ, RoundInput.none(), Instant.EPOCH).room();
 
     assertThat(afterFirstRound.phase()).isEqualTo(RoomPhase.ROUND_BREAK);
     assertThat(afterFirstRound.match().roundIndex()).isZero();
@@ -227,7 +236,8 @@ class RoomTest {
             .withMultiplierSetBy(anna, 0, 3)
             .startedBy(anna, Instant.EPOCH, 7, BuzzForPointsRound::start);
 
-    Room afterRound = started.withRoundActionBy(ben, RoundAction.BUZZ).room();
+    Room afterRound =
+        started.withRoundActionBy(ben, RoundAction.BUZZ, RoundInput.none(), Instant.EPOCH).room();
 
     assertThat(afterRound.match().scores()).isEqualTo(Map.of(Team.RED, 0, Team.BLUE, 30));
   }
@@ -328,12 +338,15 @@ class RoomTest {
             .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 40))
             .withMultiplierSetBy(ANNA, 1, 3)
             .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start)
-            .withRoundActionBy(BEN, RoundAction.BUZZ)
+            .withRoundActionBy(BEN, RoundAction.BUZZ, RoundInput.none(), Instant.EPOCH)
             .room()
             .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start);
     assertThat(secondRoundWithBlueAtFifty.match().scores().get(Team.BLUE)).isEqualTo(50);
 
-    Room afterwards = secondRoundWithBlueAtFifty.withRoundActionBy(BEN, RoundAction.BUZZ).room();
+    Room afterwards =
+        secondRoundWithBlueAtFifty
+            .withRoundActionBy(BEN, RoundAction.BUZZ, RoundInput.none(), Instant.EPOCH)
+            .room();
 
     assertThat(afterwards.match().scores().get(Team.BLUE)).isEqualTo(170);
   }
@@ -351,7 +364,7 @@ class RoomTest {
             .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
             .withPlaylistEntryAddedBy(ANNA, "timeUpForPoints", Map.of("points", 25))
             .startedBy(ANNA, Instant.EPOCH, 7, eitherRoundType)
-            .withRoundActionBy(ANNA, RoundAction.BUZZ)
+            .withRoundActionBy(ANNA, RoundAction.BUZZ, RoundInput.none(), Instant.EPOCH)
             .room()
             .withNextRoundStartedBy(ANNA, Instant.EPOCH, eitherRoundType);
 
@@ -379,7 +392,8 @@ class RoomTest {
 
     for (int round = 1; round <= 3; round++) {
       fronts.add(frontOf(room, Team.BLUE));
-      room = room.withRoundActionBy(ANNA, RoundAction.BUZZ).room();
+      room =
+          room.withRoundActionBy(ANNA, RoundAction.BUZZ, RoundInput.none(), Instant.EPOCH).room();
       if (room.phase() == RoomPhase.ROUND_BREAK) {
         room = room.withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start);
       }
@@ -398,7 +412,7 @@ class RoomTest {
             .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
             .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
             .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start)
-            .withRoundActionBy(ANNA, RoundAction.BUZZ)
+            .withRoundActionBy(ANNA, RoundAction.BUZZ, RoundInput.none(), Instant.EPOCH)
             .room()
             .withPlayerAway(CLEO, Instant.EPOCH);
     assertThat(frontOf(breakWithCleoAway, Team.BLUE)).isEqualTo(BEN);
@@ -436,7 +450,7 @@ class RoomTest {
 
     Room secondRound =
         cleoJoinedDuringTheFirstRound
-            .withRoundActionBy(ANNA, RoundAction.BUZZ)
+            .withRoundActionBy(ANNA, RoundAction.BUZZ, RoundInput.none(), Instant.EPOCH)
             .room()
             .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start);
 
@@ -455,7 +469,9 @@ class RoomTest {
             .joinedBy(CLEO, Team.BLUE);
 
     assertThat(cleoJoinedDuringTheRound.allows(CLEO, RoundAction.BUZZ)).isFalse();
-    assertThatThrownBy(() -> cleoJoinedDuringTheRound.withRoundActionBy(CLEO, RoundAction.BUZZ))
+    assertThatThrownBy(() ->
+            cleoJoinedDuringTheRound.withRoundActionBy(
+                CLEO, RoundAction.BUZZ, RoundInput.none(), Instant.EPOCH))
         .isInstanceOf(RejectionException.class)
         .hasMessage("Das ist gerade nicht erlaubt.");
   }
@@ -560,7 +576,7 @@ class RoomTest {
             .joinedBy(BEN, Team.RED);
     Room nextRound =
         newBenJoined
-            .withRoundActionBy(CLEO, RoundAction.BUZZ)
+            .withRoundActionBy(CLEO, RoundAction.BUZZ, RoundInput.none(), Instant.EPOCH)
             .room()
             .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start);
 
@@ -603,14 +619,14 @@ class RoomTest {
   void whenThePlayerInFrontIsRemovedTheTurnGoesToThePlayerAfterThemInTheOrder() {
     Room secondRoundWithCleoInFront =
         roundsOfAnnaInRedAndBenCleoAndDoraInBlue(3)
-            .withRoundActionBy(ANNA, RoundAction.BUZZ)
+            .withRoundActionBy(ANNA, RoundAction.BUZZ, RoundInput.none(), Instant.EPOCH)
             .room()
             .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start);
     assertThat(frontOf(secondRoundWithCleoInFront, Team.BLUE)).isEqualTo(CLEO);
 
     Room thirdRound =
         secondRoundWithCleoInFront
-            .withRoundActionBy(ANNA, RoundAction.BUZZ)
+            .withRoundActionBy(ANNA, RoundAction.BUZZ, RoundInput.none(), Instant.EPOCH)
             .room()
             .withPlayerRemovedBy(ANNA, CLEO, Instant.EPOCH, BuzzForPointsRound::start)
             .room()
@@ -623,17 +639,17 @@ class RoomTest {
   void whenThePlayerInFrontWhoIsLastInTheOrderIsRemovedTheTurnGoesBackToTheFirst() {
     Room thirdRoundWithDoraInFront =
         roundsOfAnnaInRedAndBenCleoAndDoraInBlue(4)
-            .withRoundActionBy(ANNA, RoundAction.BUZZ)
+            .withRoundActionBy(ANNA, RoundAction.BUZZ, RoundInput.none(), Instant.EPOCH)
             .room()
             .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start)
-            .withRoundActionBy(ANNA, RoundAction.BUZZ)
+            .withRoundActionBy(ANNA, RoundAction.BUZZ, RoundInput.none(), Instant.EPOCH)
             .room()
             .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start);
     assertThat(frontOf(thirdRoundWithDoraInFront, Team.BLUE)).isEqualTo(DORA);
 
     Room fourthRound =
         thirdRoundWithDoraInFront
-            .withRoundActionBy(ANNA, RoundAction.BUZZ)
+            .withRoundActionBy(ANNA, RoundAction.BUZZ, RoundInput.none(), Instant.EPOCH)
             .room()
             .withPlayerRemovedBy(ANNA, DORA, Instant.EPOCH, BuzzForPointsRound::start)
             .room()
@@ -738,7 +754,7 @@ class RoomTest {
             .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
             .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 20))
             .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start)
-            .withRoundActionBy(BEN, RoundAction.BUZZ)
+            .withRoundActionBy(BEN, RoundAction.BUZZ, RoundInput.none(), Instant.EPOCH)
             .room()
             .withReadyDeclaredBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start);
 
@@ -786,7 +802,7 @@ class RoomTest {
             .withPlayerAway(BEN, Instant.EPOCH)
             .resumedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start)
             .room()
-            .withRoundActionBy(ANNA, RoundAction.BUZZ)
+            .withRoundActionBy(ANNA, RoundAction.BUZZ, RoundInput.none(), Instant.EPOCH)
             .room()
             .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start);
 
@@ -870,7 +886,7 @@ class RoomTest {
             .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
             .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
             .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start)
-            .withRoundActionBy(ANNA, RoundAction.BUZZ)
+            .withRoundActionBy(ANNA, RoundAction.BUZZ, RoundInput.none(), Instant.EPOCH)
             .room();
 
     Room nextRound =
@@ -1044,7 +1060,7 @@ class RoomTest {
             .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
             .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
             .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start)
-            .withRoundActionBy(ANNA, RoundAction.BUZZ)
+            .withRoundActionBy(ANNA, RoundAction.BUZZ, RoundInput.none(), Instant.EPOCH)
             .room()
             .withPlayerAway(BEN, Instant.EPOCH)
             .resumedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start)
@@ -1067,7 +1083,7 @@ class RoomTest {
             .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
             .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
             .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start)
-            .withRoundActionBy(ANNA, RoundAction.BUZZ)
+            .withRoundActionBy(ANNA, RoundAction.BUZZ, RoundInput.none(), Instant.EPOCH)
             .room()
             .withReadyDeclaredBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start)
             .withPlayerAway(BEN, Instant.EPOCH);
@@ -1184,6 +1200,429 @@ class RoomTest {
         .startedBy(ANNA, Instant.EPOCH, 7, TurnForPointsRound::start);
   }
 
+  @Test
+  void aDeadlineThatTheRoundTypeSetsFromAnActionAfterAPauseRunsItsFullTimeFromTheAction() {
+    Instant start = Instant.parse("2026-11-28T20:00:00Z");
+    Room pausedForAMinute =
+        recordingRoundOfAnnaInRedAndBenAndCleoInBlue(start)
+            .pausedBy(ANNA, start.plusSeconds(5))
+            .resumedBy(ANNA, start.plusSeconds(65), RecordingRound::start)
+            .room();
+
+    Room afterBuzz =
+        pausedForAMinute
+            .withRoundActionBy(BEN, RoundAction.BUZZ, RoundInput.none(), start.plusSeconds(70))
+            .room();
+
+    assertThat(afterBuzz.roundTimeLimit())
+        .contains(
+            new TimeLimit(
+                start.plusSeconds(70), start.plusSeconds(70).plus(RecordingRound.TIME_TO_ANSWER)));
+  }
+
+  @Test
+  void theEndOfATimeLimitReachesTheRoundTypeAtItsMomentInTheTimeOfTheRoundEvenWhenNoticedLater() {
+    Instant start = Instant.parse("2026-11-28T20:00:00Z");
+    Room answering =
+        recordingRoundOfAnnaInRedAndBenAndCleoInBlue(start)
+            .pausedBy(ANNA, start.plusSeconds(5))
+            .resumedBy(ANNA, start.plusSeconds(65), RecordingRound::start)
+            .room()
+            .withRoundActionBy(BEN, RoundAction.BUZZ, RoundInput.none(), start.plusSeconds(70))
+            .room();
+
+    Room afterwards = answering.withRoundTimeUpIfDue(start.plusSeconds(92)).room();
+
+    assertThat(eventsOf(afterwards).getLast())
+        .isEqualTo(new TimeUp(start.plusSeconds(10).plus(RecordingRound.TIME_TO_ANSWER)));
+  }
+
+  @Test
+  void removingThePlayerAtTurnEndsTheirTimeAtTheMomentOfTheRemovalInTheTimeOfTheRound() {
+    Instant start = Instant.parse("2026-11-28T20:00:00Z");
+    Room benAnswering =
+        recordingRoundOfAnnaInRedAndBenAndCleoInBlue(start)
+            .pausedBy(ANNA, start.plusSeconds(5))
+            .resumedBy(ANNA, start.plusSeconds(65), RecordingRound::start)
+            .room()
+            .withRoundActionBy(BEN, RoundAction.BUZZ, RoundInput.none(), start.plusSeconds(70))
+            .room();
+
+    Room withoutBen =
+        benAnswering
+            .withPlayerRemovedBy(ANNA, BEN, start.plusSeconds(75), RecordingRound::start)
+            .room();
+
+    assertThat(eventsOf(withoutBen).getLast()).isEqualTo(new TimeUp(start.plusSeconds(15)));
+  }
+
+  @Test
+  void
+      thePlayerAtTurnRemovedDuringAPauseHasTheirTimeEndedOnResumingAtThatMomentInTheTimeOfTheRound() {
+    Instant start = Instant.parse("2026-11-28T20:00:00Z");
+    Room pausedWithoutBen =
+        recordingRoundOfAnnaInRedAndBenAndCleoInBlue(start)
+            .withRoundActionBy(BEN, RoundAction.BUZZ, RoundInput.none(), start.plusSeconds(10))
+            .room()
+            .pausedBy(ANNA, start.plusSeconds(15))
+            .withPlayerRemovedBy(ANNA, BEN, start.plusSeconds(20), RecordingRound::start)
+            .room();
+
+    Room resumed =
+        pausedWithoutBen.resumedBy(ANNA, start.plusSeconds(75), RecordingRound::start).room();
+
+    assertThat(eventsOf(resumed).getLast()).isEqualTo(new TimeUp(start.plusSeconds(15)));
+  }
+
+  @Test
+  void
+      aRemovedPlayerWhoWasNotYetAtTurnDoesNotComeToTurnInThatRoundAndTheRoundGoesOnWithTheOthers() {
+    Instant start = Instant.parse("2026-11-28T20:00:00Z");
+    Room annaAnswering =
+        recordingRoundOfAnnaInRedAndBenAndCleoInBlue(start)
+            .withRoundActionBy(ANNA, RoundAction.BUZZ, RoundInput.none(), start.plusSeconds(1))
+            .room();
+
+    Room afterAnnasTime =
+        annaAnswering
+            .withPlayerRemovedBy(ANNA, BEN, start.plusSeconds(2), RecordingRound::start)
+            .room()
+            .withRoundTimeUpIfDue(start.plusSeconds(1).plus(RecordingRound.TIME_TO_ANSWER))
+            .room();
+
+    assertThat(afterAnnasTime.allows(CLEO, RoundAction.ANSWER)).isTrue();
+  }
+
+  @Test
+  void
+      whenThePlayerAloneAtTurnIsRemovedTheRoundTypeLearnsOfItBeforeTheirTimeRunsOutAndGoesOnAsAfterIt() {
+    Instant start = Instant.parse("2026-11-28T20:00:00Z");
+    Room benAloneAtTurn =
+        recordingRoundOfAnnaInRedAndBenAndCleoInBlue(start)
+            .withRoundActionBy(BEN, RoundAction.BUZZ, RoundInput.none(), start.plusSeconds(1))
+            .room();
+
+    Room withoutBen =
+        benAloneAtTurn
+            .withPlayerRemovedBy(ANNA, BEN, start.plusSeconds(2), RecordingRound::start)
+            .room();
+
+    assertThat(eventsOf(withoutBen))
+        .endsWith(new PlayerLeft(BEN, start.plusSeconds(2)), new TimeUp(start.plusSeconds(2)));
+    assertThat(withoutBen.allows(ANNA, RoundAction.ANSWER)).isTrue();
+  }
+
+  @Test
+  void whenTheRoundTypePassesTheTurnOnItsOwnAsThePlayerAtTurnIsRemovedTheirTimeDoesNotRunOut() {
+    Instant start = Instant.parse("2026-11-28T20:00:00Z");
+    Room benAloneAtTurn =
+        recordingRoundOfAnnaInRedAndBenAndCleoInBlue(start, Map.of("passesTurnOnLeaving", true))
+            .withRoundActionBy(BEN, RoundAction.BUZZ, RoundInput.none(), start.plusSeconds(1))
+            .room();
+
+    Room withoutBen =
+        benAloneAtTurn
+            .withPlayerRemovedBy(ANNA, BEN, start.plusSeconds(2), RecordingRound::start)
+            .room();
+
+    assertThat(eventsOf(withoutBen)).doesNotHaveAnyElementsOfTypes(TimeUp.class);
+    assertThat(withoutBen.allows(ANNA, RoundAction.ANSWER)).isTrue();
+  }
+
+  @Test
+  void
+      aPlayerRemovedWhileTheEveningIsPausedLeavesTheRoundAtTheStartOfThePauseInTheTimeOfTheRound() {
+    Instant start = Instant.parse("2026-11-28T20:00:00Z");
+    Room paused =
+        recordingRoundOfAnnaInRedAndBenAndCleoInBlue(start).pausedBy(ANNA, start.plusSeconds(15));
+
+    Room withoutCleo =
+        paused.withPlayerRemovedBy(ANNA, CLEO, start.plusSeconds(20), RecordingRound::start).room();
+
+    assertThat(eventsOf(withoutCleo)).containsExactly(new PlayerLeft(CLEO, start.plusSeconds(15)));
+  }
+
+  @Test
+  void showMomentsOfTheRoundTypeOnLearningThatAPlayerLeftReachEveryone() {
+    Room round = recordingRoundOfAnnaInRedAndBenAndCleoInBlue(Instant.EPOCH);
+
+    RoomChange withoutCleo =
+        round.withPlayerRemovedBy(ANNA, CLEO, Instant.EPOCH, RecordingRound::start);
+
+    assertThat(withoutCleo.effects())
+        .containsExactly(
+            new MatchEffect.OfRound(
+                "recordingRound", new ForEveryone(new RecordingRound.Gone("Cleo"))));
+  }
+
+  @Test
+  void aRoundTypeThatWantsToGoOnAfterThreeSecondsIsWokenThenWithoutAnyRemainingTimeShownBefore() {
+    Instant start = Instant.parse("2026-11-28T20:00:00Z");
+    Room round =
+        recordingRoundOfAnnaInRedAndBenAndCleoInBlue(start, Map.of("wakeUpAfterSeconds", 3));
+
+    Room justBefore = round.withRoundWakeUpIfDue(start.plusMillis(2_999)).room();
+    Room afterwards = justBefore.withRoundWakeUpIfDue(start.plusSeconds(3)).room();
+
+    assertThat(justBefore).isEqualTo(round);
+    assertThat(round.roundTimeLimit()).isEmpty();
+    assertThat(eventsOf(afterwards)).containsExactly(new WakeUp(start.plusSeconds(3)));
+  }
+
+  @Test
+  void
+      aRoundTypeDueToGoOnWhileTheEveningIsPausedGoesOnOnceTheTimeThatWasLeftHasPassedAfterResuming() {
+    Instant start = Instant.parse("2026-11-28T20:00:00Z");
+    Room paused =
+        recordingRoundOfAnnaInRedAndBenAndCleoInBlue(start, Map.of("wakeUpAfterSeconds", 3))
+            .pausedBy(ANNA, start.plusSeconds(1));
+
+    Room duringThePause = paused.withRoundWakeUpIfDue(start.plusSeconds(30)).room();
+    Room resumed =
+        duringThePause.resumedBy(ANNA, start.plusSeconds(61), RecordingRound::start).room();
+    Room justBefore = resumed.withRoundWakeUpIfDue(start.plusMillis(62_999)).room();
+    Room afterwards = justBefore.withRoundWakeUpIfDue(start.plusSeconds(63)).room();
+
+    assertThat(duringThePause).isEqualTo(paused);
+    assertThat(justBefore).isEqualTo(resumed);
+    assertThat(resumed.roundWakeUp()).contains(start.plusSeconds(63));
+    assertThat(eventsOf(afterwards)).containsExactly(new WakeUp(start.plusSeconds(3)));
+  }
+
+  @Test
+  void afterARestartTheWakeUpOfARoundComesWithTheTimeThatWasLeftAtTheStopOnceTheRoomAdminResumes() {
+    Instant start = Instant.parse("2026-11-28T20:00:00Z");
+    Room restarted =
+        recordingRoundOfAnnaInRedAndBenAndCleoInBlue(start, Map.of("wakeUpAfterSeconds", 3))
+            .restartedAt(start.plusSeconds(1), start.plusSeconds(100))
+            .withPlayerBack(ANNA);
+
+    Room resumed = restarted.resumedBy(ANNA, start.plusSeconds(100), RecordingRound::start).room();
+
+    assertThat(restarted.withRoundWakeUpIfDue(start.plusSeconds(100)).room()).isEqualTo(restarted);
+    assertThat(resumed.roundWakeUp()).contains(start.plusSeconds(102));
+  }
+
+  @Test
+  void aWakeUpDueAtTheSameMomentAsTheEndOfATimeLimitReachesTheRoundTypeFirst() {
+    Instant start = Instant.parse("2026-11-28T20:00:00Z");
+    Instant endOfAnswer = start.plus(RecordingRound.TIME_TO_ANSWER);
+    Room benAnswering =
+        recordingRoundOfAnnaInRedAndBenAndCleoInBlue(
+                start,
+                Map.of("wakeUpAfterSeconds", (int) RecordingRound.TIME_TO_ANSWER.toSeconds()))
+            .withRoundActionBy(BEN, RoundAction.BUZZ, RoundInput.none(), start)
+            .room();
+
+    Room afterwards = benAnswering.withRoundTimeUpIfDue(endOfAnswer).room();
+
+    assertThat(eventsOf(afterwards)).endsWith(new WakeUp(endOfAnswer), new TimeUp(endOfAnswer));
+  }
+
+  @Test
+  void theWakeUpOfARoundLapsesOnceTheRoundIsOver() {
+    Room round =
+        recordingRoundOfAnnaInRedAndBenAndCleoInBlue(
+            Instant.EPOCH, Map.of("wakeUpAfterSeconds", 3));
+
+    Room skipped = round.withRoundSkippedBy(ANNA);
+
+    assertThat(skipped.roundWakeUp()).isEmpty();
+    assertThat(skipped.withRoundWakeUpIfDue(Instant.EPOCH.plusSeconds(3)).room())
+        .isEqualTo(skipped);
+  }
+
+  @Test
+  void theTextOfAnAnswerReachesTheRoundTypeWithoutTheSpacesAroundIt() {
+    Room annaAnswering = annaAnsweringInRecordingRound();
+
+    Room answered =
+        annaAnswering
+            .withRoundActionBy(
+                ANNA, RoundAction.ANSWER, new RoundInput("  Kölner Dom \n", null), Instant.EPOCH)
+            .room();
+
+    assertThat(eventsOf(answered).getLast())
+        .isEqualTo(
+            new PlayerActed(
+                ANNA, RoundAction.ANSWER, new RoundInput("Kölner Dom", null), Instant.EPOCH));
+  }
+
+  @Test
+  void anAnswerOfOnlySpacesIsRejectedWithoutBeingCounted() {
+    Room annaAnswering = annaAnsweringInRecordingRound();
+
+    assertThatThrownBy(() ->
+            annaAnswering.withRoundActionBy(
+                ANNA, RoundAction.ANSWER, new RoundInput("   ", null), Instant.EPOCH))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Bitte gib eine Antwort ein.");
+  }
+
+  @Test
+  void anAnswerOfMoreThan200CharactersIsRejectedWithoutBeingCounted() {
+    Room annaAnswering = annaAnsweringInRecordingRound();
+
+    assertThatThrownBy(() ->
+            annaAnswering.withRoundActionBy(
+                ANNA, RoundAction.ANSWER, new RoundInput("a".repeat(201), null), Instant.EPOCH))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Die Eingabe ist zu lang.");
+  }
+
+  @Test
+  void anAnswerOf200CharactersBetweenSpacesReachesTheRoundType() {
+    Room annaAnswering = annaAnsweringInRecordingRound();
+
+    Room answered =
+        annaAnswering
+            .withRoundActionBy(
+                ANNA,
+                RoundAction.ANSWER,
+                new RoundInput(" " + "a".repeat(200) + " ", null),
+                Instant.EPOCH)
+            .room();
+
+    assertThat(((PlayerActed) eventsOf(answered).getLast()).input().text()).hasSize(200);
+  }
+
+  @Test
+  void anAnswerThatTheRoundTypeRejectsIsNotCountedAndTheRoundTypeTellsWhy() {
+    Room annaAnswering = annaAnsweringInRecordingRound(Map.of("maxAnswerLength", 80));
+
+    assertThatThrownBy(() ->
+            annaAnswering.withRoundActionBy(
+                ANNA, RoundAction.ANSWER, new RoundInput("a".repeat(90), null), Instant.EPOCH))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage(RecordingRound.ANSWER_TOO_LONG);
+  }
+
+  @Test
+  void theRoundTypeChecksOnlyAnAnswerThatThePlatformAccepts() {
+    Room annaAnswering = annaAnsweringInRecordingRound(Map.of("maxAnswerLength", 80));
+
+    assertThatThrownBy(() ->
+            annaAnswering.withRoundActionBy(
+                ANNA, RoundAction.ANSWER, new RoundInput("a".repeat(201), null), Instant.EPOCH))
+        .hasMessage("Die Eingabe ist zu lang.");
+  }
+
+  @Test
+  void anActionOnlyForTheRoomAdminIsNeitherOfferedToNorTakenFromAnotherPlayer() {
+    Room benAnswering =
+        recordingRoundOfAnnaInRedAndBenAndCleoInBlue(Instant.EPOCH)
+            .withRoundActionBy(BEN, RoundAction.BUZZ, RoundInput.none(), Instant.EPOCH)
+            .room();
+
+    assertThat(benAnswering.allows(BEN, RoundAction.ACCEPT_ANSWER)).isFalse();
+    assertThatThrownBy(() ->
+            benAnswering.withRoundActionBy(
+                BEN, RoundAction.ACCEPT_ANSWER, RoundInput.none(), Instant.EPOCH))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Das darf nur der Raum-Admin.");
+  }
+
+  @Test
+  void theRoomAdminWhoTakesNoPartInTheRoundCanCarryOutAnActionOnlyForTheRoomAdmin() {
+    Room roundWithoutAnna =
+        Room.openedBy("ABCDE", ANNA, Team.RED)
+            .joinedBy(DORA, Team.RED)
+            .joinedBy(BEN, Team.BLUE)
+            .withPlaylistEntryAddedBy(ANNA, "recordingRound", Map.of())
+            .withPlayerAway(ANNA, Instant.EPOCH)
+            .startedBy(ANNA, Instant.EPOCH, 7, RecordingRound::start)
+            .withPlayerBack(ANNA);
+
+    Room accepted =
+        roundWithoutAnna
+            .withRoundActionBy(ANNA, RoundAction.ACCEPT_ANSWER, RoundInput.none(), Instant.EPOCH)
+            .room();
+
+    assertThat(roundWithoutAnna.allows(ANNA, RoundAction.ACCEPT_ANSWER)).isTrue();
+    assertThat(eventsOf(accepted))
+        .containsExactly(
+            new PlayerActed(ANNA, RoundAction.ACCEPT_ANSWER, RoundInput.none(), Instant.EPOCH));
+  }
+
+  @Test
+  void aTeammateOfTheAnsweringPlayerMakesASuggestionThatReachesTheRoundTypeTrimmedWithItsChoice() {
+    Room benAnswering = benAnsweringInRecordingRound();
+
+    Room suggested =
+        benAnswering
+            .withRoundActionBy(
+                CLEO, RoundAction.SUGGEST, new RoundInput("  Feld drei ", 3), Instant.EPOCH)
+            .room();
+
+    assertThat(eventsOf(suggested).getLast())
+        .isEqualTo(
+            new PlayerActed(
+                CLEO, RoundAction.SUGGEST, new RoundInput("Feld drei", 3), Instant.EPOCH));
+  }
+
+  @Test
+  void aSuggestionOfAPlayerFromTheOtherTeamIsRejectedWithoutBeingCounted() {
+    Room benAnswering = benAnsweringInRecordingRound();
+
+    assertThatThrownBy(() ->
+            benAnswering.withRoundActionBy(
+                ANNA, RoundAction.SUGGEST, new RoundInput("Feld drei", 3), Instant.EPOCH))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Das ist gerade nicht erlaubt.");
+    assertThat(benAnswering.allows(ANNA, RoundAction.SUGGEST)).isFalse();
+  }
+
+  @Test
+  void whenTheTimeOfTheLastWaitingPlayerIsUpTheRecordingRoundRunsWithoutAnyTimeLimit() {
+    Instant end = Instant.EPOCH.plus(RecordingRound.TIME_TO_ANSWER);
+    Room cleoAnswering =
+        annaAnsweringInRecordingRound()
+            .withRoundTimeUpIfDue(end)
+            .room()
+            .withRoundTimeUpIfDue(end.plus(RecordingRound.TIME_TO_ANSWER))
+            .room();
+
+    Room afterwards =
+        cleoAnswering
+            .withRoundTimeUpIfDue(end.plus(RecordingRound.TIME_TO_ANSWER.multipliedBy(2)))
+            .room();
+
+    assertThat(afterwards.roundTimeLimit()).isEmpty();
+  }
+
+  private static Room annaAnsweringInRecordingRound() {
+    return annaAnsweringInRecordingRound(Map.of());
+  }
+
+  private static Room benAnsweringInRecordingRound() {
+    return recordingRoundOfAnnaInRedAndBenAndCleoInBlue(Instant.EPOCH)
+        .withRoundActionBy(BEN, RoundAction.BUZZ, RoundInput.none(), Instant.EPOCH)
+        .room();
+  }
+
+  private static Room annaAnsweringInRecordingRound(Map<String, Object> settings) {
+    return recordingRoundOfAnnaInRedAndBenAndCleoInBlue(Instant.EPOCH, settings)
+        .withRoundActionBy(ANNA, RoundAction.BUZZ, RoundInput.none(), Instant.EPOCH)
+        .room();
+  }
+
+  private static List<RoundEvent> eventsOf(Room room) {
+    return ((RecordingRound.State) room.match().round().state()).events();
+  }
+
+  private static Room recordingRoundOfAnnaInRedAndBenAndCleoInBlue(Instant start) {
+    return recordingRoundOfAnnaInRedAndBenAndCleoInBlue(start, Map.of());
+  }
+
+  private static Room recordingRoundOfAnnaInRedAndBenAndCleoInBlue(
+      Instant start, Map<String, Object> settings) {
+    return Room.openedBy("ABCDE", ANNA, Team.RED)
+        .joinedBy(BEN, Team.BLUE)
+        .joinedBy(CLEO, Team.BLUE)
+        .withPlaylistEntryAddedBy(ANNA, "recordingRound", settings)
+        .startedBy(ANNA, start, 7, RecordingRound::start);
+  }
+
   private static Room roundOfAnnaInRedAndBenInBlue() {
     return Room.openedBy("ABCDE", ANNA, Team.RED)
         .joinedBy(BEN, Team.BLUE)
@@ -1207,7 +1646,7 @@ class RoomTest {
   private static Room resultOfAnnaInRedAndBenAndCleoInBlue() {
     return inRoundBreakOfAnnaInRedAndBenAndCleoInBlue()
         .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start)
-        .withRoundActionBy(BEN, RoundAction.BUZZ)
+        .withRoundActionBy(BEN, RoundAction.BUZZ, RoundInput.none(), Instant.EPOCH)
         .room();
   }
 
@@ -1218,7 +1657,7 @@ class RoomTest {
         .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
         .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 20))
         .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start)
-        .withRoundActionBy(BEN, RoundAction.BUZZ)
+        .withRoundActionBy(BEN, RoundAction.BUZZ, RoundInput.none(), Instant.EPOCH)
         .room();
   }
 

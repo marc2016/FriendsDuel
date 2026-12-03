@@ -2,6 +2,7 @@ package de.friendsduel.round;
 
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.Team;
+import java.time.Instant;
 import java.util.Map;
 import java.util.Optional;
 
@@ -16,12 +17,20 @@ public record Round<R>(RoundType<?, R> type, R state) {
     return type.allows(state, player, action);
   }
 
+  public void checkInput(Nickname player, RoundAction action, RoundInput input) {
+    type.checkInput(state, player, action, input);
+  }
+
   public Record viewFor(Viewer viewer) {
     return type.viewFor(state, viewer);
   }
 
   public Optional<TimeLimit> timeLimit() {
     return type.timeLimit(state);
+  }
+
+  public Optional<Instant> wakeUpAt() {
+    return type.wakeUpAt(state);
   }
 
   public Optional<Map<Team, Integer>> pointsOnceOver() {

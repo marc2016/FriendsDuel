@@ -1,5 +1,6 @@
 package de.friendsduel.connection;
 
+import de.friendsduel.protocol.ActInRound;
 import de.friendsduel.protocol.AddPlaylistEntry;
 import de.friendsduel.protocol.Buzz;
 import de.friendsduel.protocol.ChangeTeam;
@@ -39,9 +40,11 @@ import de.friendsduel.room.Room;
 import de.friendsduel.room.RoomChange;
 import de.friendsduel.room.RoomRegistry;
 import de.friendsduel.round.RoundAction;
+import de.friendsduel.round.RoundInput;
 import de.friendsduel.round.RoundTypes;
 import de.friendsduel.siteadmin.SiteAdminSignIn;
 import java.time.Clock;
+import java.time.Instant;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
@@ -224,7 +227,19 @@ class RoomSocketHandler extends TextWebSocketHandler {
                       roundTypes));
       case Buzz buzz ->
           changeRoomAndTell(
-              session, (room, requester) -> room.withRoundActionBy(requester, RoundAction.BUZZ));
+              session,
+              (room, requester) ->
+                  room.withRoundActionBy(
+                      requester, RoundAction.BUZZ, RoundInput.none(), clock.instant()));
+      case ActInRound actInRound ->
+          changeRoomAndTell(
+              session,
+              (room, requester) ->
+                  room.withRoundActionBy(
+                      requester,
+                      actInRound.action(),
+                      new RoundInput(actInRound.text(), actInRound.choice()),
+                      clock.instant()));
       case DeclareReady declareReady ->
           changeRoomOf(
               session,
@@ -292,6 +307,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
     RoomChange changed = change.apply(before);
     rooms.change(roomCode, room -> changed.room());
     scheduleRoundTimeUpIfNew(before, changed.room());
+    scheduleRoundWakeUpIfNew(before, changed.room());
     return new RoomChange(
         changed.room(),
         Stream.concat(
@@ -306,20 +322,39 @@ class RoomSocketHandler extends TextWebSocketHandler {
   }
 
   private void scheduleRoundTimeUpIfNew(Room before, Room after) {
-    after
-        .roundDeadline()
-        .filter(deadline -> !before.roundDeadline().equals(Optional.of(deadline)))
-        .ifPresent(deadline ->
-            timer.schedule(
-                deadline,
-                () ->
-                    inTurnOfRoomIfStillThere(after.code(), () -> endRoundIfTimeUp(after.code()))));
+    scheduleRoundChangeIfNew(
+        before.roundDeadline(),
+        after.roundDeadline(),
+        after.code(),
+        room -> room.withRoundTimeUpIfDue(clock.instant()));
   }
 
-  private void endRoundIfTimeUp(String roomCode) {
+  private void scheduleRoundWakeUpIfNew(Room before, Room after) {
+    scheduleRoundChangeIfNew(
+        before.roundWakeUp(),
+        after.roundWakeUp(),
+        after.code(),
+        room -> room.withRoundWakeUpIfDue(clock.instant()));
+  }
+
+  private void scheduleRoundChangeIfNew(
+      Optional<Instant> momentBefore,
+      Optional<Instant> momentAfter,
+      String roomCode,
+      Function<Room, RoomChange> changeIfDue) {
+    momentAfter
+        .filter(moment -> !momentBefore.equals(Optional.of(moment)))
+        .ifPresent(moment ->
+            timer.schedule(
+                moment,
+                () ->
+                    inTurnOfRoomIfStillThere(
+                        roomCode, () -> changeRoundIfDue(roomCode, changeIfDue))));
+  }
+
+  private void changeRoundIfDue(String roomCode, Function<Room, RoomChange> changeIfDue) {
     Room before = rooms.find(roomCode);
-    RoomChange change =
-        changeKeepingTime(roomCode, room -> room.withRoundTimeUpIfDue(clock.instant()));
+    RoomChange change = changeKeepingTime(roomCode, changeIfDue);
     if (!change.room().equals(before)) {
       showAndTell(change);
     }

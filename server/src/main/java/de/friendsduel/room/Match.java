@@ -123,6 +123,10 @@ public record Match(
     return round.timeLimit().map(pauses::shifted);
   }
 
+  Optional<Instant> wakeUpAt() {
+    return round.wakeUpAt().map(pauses::shifted);
+  }
+
   boolean isOver() {
     return roundSkipped || round.pointsOnceOver().isPresent();
   }

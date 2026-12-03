@@ -94,6 +94,14 @@ function PlayerAndSpectatorArea() {
                     room={room}
                     serverClockOffset={serverClockOffset}
                     onBuzz={() => send({ type: 'buzz' })}
+                    onAct={(action, input) =>
+                      send({
+                        type: 'actInRound',
+                        action,
+                        text: input?.text ?? null,
+                        choice: input?.choice ?? null,
+                      })
+                    }
                     interventions={interventions}
                     settingsControls={settingsControls}
                     problem={problem}

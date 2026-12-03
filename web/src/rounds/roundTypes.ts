@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react'
-import type { PlaylistEntryView, RoundTypeView, RoundView } from '@/generated/messages'
+import type { PlaylistEntryView, RoundAction, RoundTypeView, RoundView } from '@/generated/messages'
 import { testRound } from '@/rounds/testRound'
 
 export type RoundSettings = PlaylistEntryView['settings']
@@ -11,12 +11,26 @@ export type SettingsFieldsProps = {
 
 export type RoundContent = RoundView['content']
 
+export type Act = (action: RoundAction, input?: { text?: string; choice?: number }) => void
+
 export type PhoneViewProps = {
   content: RoundContent
+  allowedActions: RoundAction[]
+  act: Act
 }
 
 export type SpectatorViewProps = {
   content: RoundContent
+}
+
+export type AnswerFieldSettings = {
+  placeholder: string
+  maxLength: number
+}
+
+export const DEFAULT_ANSWER_FIELD: AnswerFieldSettings = {
+  placeholder: 'Antwort eingeben',
+  maxLength: 200,
 }
 
 export type RoundTypeBlocks = {
@@ -24,6 +38,7 @@ export type RoundTypeBlocks = {
   SettingsFields: ComponentType<SettingsFieldsProps>
   PhoneView: ComponentType<PhoneViewProps>
   SpectatorView: ComponentType<SpectatorViewProps>
+  answerField?: AnswerFieldSettings
 }
 
 export const ROUND_TYPE_BLOCKS: Partial<Record<string, RoundTypeBlocks>> = {

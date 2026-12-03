@@ -4,7 +4,9 @@ import de.friendsduel.round.Round;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEvent;
 import de.friendsduel.round.RoundEvent.PlayerActed;
+import de.friendsduel.round.RoundEvent.PlayerLeft;
 import de.friendsduel.round.RoundEvent.TimeUp;
+import de.friendsduel.round.RoundEvent.WakeUp;
 import de.friendsduel.round.RoundStart;
 import de.friendsduel.round.RoundStep;
 import de.friendsduel.round.RoundType;
@@ -68,6 +70,8 @@ final class BuzzForPointsRound
     return RoundStep.withoutEffects(
         switch (event) {
           case TimeUp timeUp -> new State(state.points(), state.teams(), null, true);
+          case WakeUp wakeUp -> state;
+          case PlayerLeft left -> state;
           case PlayerActed acted ->
               new State(
                   state.points(),

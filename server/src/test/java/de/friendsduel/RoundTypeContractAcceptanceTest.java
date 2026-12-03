@@ -9,7 +9,9 @@ import de.friendsduel.round.RoundEffect.ForEveryone;
 import de.friendsduel.round.RoundEffect.ForTeam;
 import de.friendsduel.round.RoundEvent;
 import de.friendsduel.round.RoundEvent.PlayerActed;
+import de.friendsduel.round.RoundEvent.PlayerLeft;
 import de.friendsduel.round.RoundEvent.TimeUp;
+import de.friendsduel.round.RoundEvent.WakeUp;
 import de.friendsduel.round.RoundStart;
 import de.friendsduel.round.RoundStep;
 import de.friendsduel.round.RoundType;
@@ -129,6 +131,8 @@ class RoundTypeContractAcceptanceTest {
                 RoundStep.withoutEffects(
                     state.withTurnOf(
                         state.firstOfTeam().get(Team.BLUE), state.deadline().plus(TIME_TO_GUESS)));
+            case WakeUp wakeUp -> RoundStep.withoutEffects(state);
+            case PlayerLeft left -> RoundStep.withoutEffects(state);
           };
         }
 

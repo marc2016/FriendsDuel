@@ -63,7 +63,17 @@ public record Pauses(
     return new Pauses(pausedSince, Duration.ZERO, resumedWithout, false, cause);
   }
 
+  // The round runs on its own time: server time without the time it was paused so far, which
+  // stands still at the start of a pause.
+  Instant roundTimeAt(Instant now) {
+    return (isPaused() ? pausedSince : now).minus(timeShift);
+  }
+
   TimeLimit shifted(TimeLimit timeLimit) {
-    return new TimeLimit(timeLimit.start().plus(timeShift), timeLimit.end().plus(timeShift));
+    return new TimeLimit(shifted(timeLimit.start()), shifted(timeLimit.end()));
+  }
+
+  Instant shifted(Instant moment) {
+    return moment.plus(timeShift);
   }
 }

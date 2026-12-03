@@ -152,7 +152,7 @@ final class RoomProjection {
         room.roundDeadline().map(Instant::toEpochMilli).orElse(null),
         room.players().stream()
             .map(Player::nickname)
-            .filter(player -> !actionsAllowed(room, player).isEmpty())
+            .filter(player -> isAtTurn(room, player))
             .map(Nickname::value)
             .toList(),
         !room.isPaused() && room.everyParticipantMayAct(),
@@ -164,6 +164,10 @@ final class RoomProjection {
     return viewer
         .<Viewer>map(player -> new Viewer.Player(player, room.teamOf(player).orElseThrow()))
         .orElseGet(Viewer.Spectator::new);
+  }
+
+  private static boolean isAtTurn(Room room, Nickname player) {
+    return actionsAllowed(room, player).stream().anyMatch(action -> !action.roomAdminOnly());
   }
 
   private static List<RoundAction> actionsAllowed(Room room, Nickname player) {

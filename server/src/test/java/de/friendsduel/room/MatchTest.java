@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEvent.PlayerActed;
 import de.friendsduel.round.RoundEvent.TimeUp;
+import de.friendsduel.round.RoundInput;
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;
@@ -27,10 +28,10 @@ class MatchTest {
                 Instant.EPOCH,
                 7,
                 BuzzForPointsRound::start)
-            .after(new PlayerActed(BEN, RoundAction.BUZZ), 1)
+            .after(new PlayerActed(BEN, RoundAction.BUZZ, RoundInput.none(), Instant.EPOCH), 1)
             .state();
 
-    Match afterwards = won.after(new TimeUp(), 1).state();
+    Match afterwards = won.after(new TimeUp(Instant.EPOCH), 1).state();
 
     assertThat(afterwards.scores()).isEqualTo(Map.of(Team.RED, 0, Team.BLUE, 10));
   }

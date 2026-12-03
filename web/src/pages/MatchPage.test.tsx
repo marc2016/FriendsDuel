@@ -1,9 +1,32 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { ComponentProps } from 'react'
-import type { MatchView, RoomView, RoundView } from '@/generated/messages'
+import type { MatchView, RoomView, RoundAction, RoundView } from '@/generated/messages'
 import { ignoredInterventions, ignoredSettingsControls, seenBy } from '@/test/rooms'
+import type { PhoneViewProps } from '@/rounds/roundTypes'
 import { MatchPage } from './MatchPage'
+
+vi.mock('@/rounds/roundTypes', async (importOriginal) => {
+  const original = await importOriginal<typeof import('@/rounds/roundTypes')>()
+  return {
+    ...original,
+    ROUND_TYPE_BLOCKS: {
+      ...original.ROUND_TYPE_BLOCKS,
+      answerRound: {
+        summary: () => '',
+        SettingsFields: () => null,
+        PhoneView: ({ allowedActions, act }: PhoneViewProps) =>
+          allowedActions.includes('SUGGEST') && (
+            <button type="button" onClick={() => act('SUGGEST', { choice: 3 })}>
+              Feld 3 vorschlagen
+            </button>
+          ),
+        SpectatorView: () => null,
+        answerField: { placeholder: 'Name der Kathedrale', maxLength: 80 },
+      },
+    },
+  }
+})
 
 const roomInRound: RoomView = {
   type: 'roomView',
@@ -123,6 +146,70 @@ describe('MatchPage', () => {
     })
 
     expect(screen.queryByRole('button', { name: 'Buzzer' })).toBeNull()
+  })
+
+  it('offers an answer field with send button only to the player who may answer right now', () => {
+    const annaMayAnswer = withRound({
+      roundType: 'answerRound',
+      atTurn: ['Anna'],
+      everyoneAtTurn: false,
+      content: {},
+    })
+    const anna = renderMatch({
+      room: seenBy(withAllowedActions(annaMayAnswer, ['ANSWER']), 'Anna'),
+    })
+    expect(screen.getByRole('textbox', { name: 'Antwort' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Abschicken' })).toBeInTheDocument()
+    anna.unmount()
+
+    renderMatch({ room: seenBy(withAllowedActions(annaMayAnswer, []), 'Ben') })
+
+    expect(screen.queryByRole('textbox', { name: 'Antwort' })).toBeNull()
+  })
+
+  it('sends the typed answer as an action in the round', async () => {
+    const user = userEvent.setup()
+    const onAct = vi.fn()
+    renderMatch({ room: annaMayAnswer(), onAct })
+
+    await user.type(screen.getByRole('textbox', { name: 'Antwort' }), 'Kölner Dom')
+    await user.click(screen.getByRole('button', { name: 'Abschicken' }))
+
+    expect(onAct).toHaveBeenCalledExactlyOnceWith('ANSWER', { text: 'Kölner Dom' })
+  })
+
+  it('shows the rejection of an answer below the answer field, also to the room admin', () => {
+    renderMatch({ room: annaMayAnswer(), problem: 'Die Eingabe ist zu lang.' })
+
+    expect(
+      within(screen.getByRole('region', { name: 'Eingabe' })).getByRole('alert'),
+    ).toHaveTextContent('Die Eingabe ist zu lang.')
+    expect(screen.getAllByRole('alert')).toHaveLength(1)
+  })
+
+  it('shows a player of the test round the buzzer but no answer field', () => {
+    renderMatch()
+
+    expect(screen.getByRole('button', { name: 'Buzzer' })).toBeInTheDocument()
+    expect(screen.queryByRole('textbox', { name: 'Antwort' })).toBeNull()
+  })
+
+  it('lets the phone view of the round type send its own actions with the actions allowed to the viewer', async () => {
+    const user = userEvent.setup()
+    const onAct = vi.fn()
+    renderMatch({ room: withAllowedActions(annaMayAnswer(), ['SUGGEST']), onAct })
+
+    await user.click(screen.getByRole('button', { name: 'Feld 3 vorschlagen' }))
+
+    expect(onAct).toHaveBeenCalledExactlyOnceWith('SUGGEST', { choice: 3 })
+  })
+
+  it('takes placeholder and length of the answer field from the round type', () => {
+    renderMatch({ room: annaMayAnswer() })
+
+    const field = screen.getByRole('textbox', { name: 'Antwort' })
+    expect(field).toHaveAttribute('placeholder', 'Name der Kathedrale')
+    expect(field).toHaveAttribute('maxlength', '80')
   })
 
   it('shows the content of the round with the phone view of its round type', () => {
@@ -251,6 +338,20 @@ function withMatch(changes: Partial<MatchView>): RoomView {
   return { ...roomInRound, match: { ...roomInRound.match!, ...changes } }
 }
 
+function annaMayAnswer(): RoomView {
+  return seenBy(
+    withAllowedActions(
+      withRound({ roundType: 'answerRound', atTurn: ['Anna'], everyoneAtTurn: false, content: {} }),
+      ['ANSWER'],
+    ),
+    'Anna',
+  )
+}
+
+function withAllowedActions(room: RoomView, allowedActions: RoundAction[]): RoomView {
+  return { ...room, match: { ...room.match!, round: { ...room.match!.round, allowedActions } } }
+}
+
 function withRound(changes: Partial<RoundView>): RoomView {
   return {
     ...roomInRound,
@@ -259,11 +360,12 @@ function withRound(changes: Partial<RoundView>): RoomView {
 }
 
 function renderMatch(props: Partial<ComponentProps<typeof MatchPage>> = {}) {
-  render(
+  return render(
     <MatchPage
       room={roomInRound}
       serverClockOffset={0}
       onBuzz={vi.fn()}
+      onAct={vi.fn()}
       interventions={ignoredInterventions()}
       settingsControls={ignoredSettingsControls()}
       {...props}

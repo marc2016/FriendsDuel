@@ -11,7 +11,8 @@ Siehe proposal.md – Why und die Specs unter `specs/`. Ausgangslage im Code:
 - **Rundentyp-Vertrag:** `RoundType<S, R>` hat `defaultSettings()` und `settingsType()`. `RoundTypes.validSettings` wandelt die Einstellungen in den Record `S`; dessen Konstruktor prüft und wirft `RejectionException` mit deutscher Meldung. `RoomProjection` gibt `RoundTypeView(id, name, defaultSettings)` nur für verfügbare Rundentypen aus. Rundentypen sind Spring-Beans und können bedingt fehlen (Testrunde per Konfiguration).
 - **Verbindung:** `RoomSocketHandler.handle` verteilt `ClientMessage`s; `changeRoomOf`/`changeRoomAndTell` ändern den Raum in seinem Zug und senden Effekte. Das Schließen durch den Hauptadmin läuft über `delete(code, new RoomClosed())`. Effekte erreichen Spieler und Zuschaueransicht über `RoomProjection.effectFor`. Im Browser landen sie als nummerierte Show-Momente in `ShowMomentsContext` und spielen nur live.
 - **Speicherung:** Räume liegen als JSON in `rooms.saved` (JSONB), geschrieben über die Felder der Records (`storage/RoomJson.java`). Neue Felder fehlen in schon gespeicherten Räumen.
-- **Nachrichten-Typen:** `web/src/generated/messages.ts` entsteht per typescript-generator aus den Java-Records.
+- **Nachrichten-Typen:** `web/src/generated/messages.ts` entsteht per typescript-generator aus den Java-Records (`server/pom.xml`: `de.friendsduel.protocol.*`, `de.friendsduel.round.**Settings`, `**View`, `*.*Effect`).
+- **Ablauf einer Runde:** `RoundEvent` kennt nur `PlayerActed(player, action)` und `TimeUp()`, `RoundAction` nur `BUZZ`; ein Ereignis trägt weder Text noch Zeitpunkt. `Room.withRoundActionBy` prüft Pause, Teilnahme und `allows`; `atTurn`, `everyoneAtTurn` und „war am Zug“ beim Entfernen leitet `Room` aus `allows` über alle Werte von `RoundAction` ab. Zeitlimits liegen als `TimeLimit` im Rundenzustand; `Match.timeLimit` verschiebt sie um `Pauses.timeShift`, `RoomSocketHandler.scheduleRoundTimeUpIfNew` plant genau deren Ende, und `RoundView` zeigt sie als Restzeit. Einen Weckzeitpunkt ohne Restzeit, Aktionen nur für den Raum-Admin und eine Nachricht an die Runde beim Entfernen gibt es nicht. Das Handy schickt für Runden nur `buzz`; `PhoneViewProps` hat nur `content`, und den Buzzer zeigt `MatchPage`. Die Testrunde erlaubt in `allows` jede Aktion, solange sie offen ist.
 
 ## Goals / Non-Goals
 
@@ -21,6 +22,7 @@ Siehe proposal.md – Why und die Specs unter `specs/`. Ausgangslage im Code:
 - Der Abschnitt Spiele kennt keinen Rundentyp. Jeder Rundentyp hängt sich allein über seinen Eintrag in `ROUND_TYPE_BLOCKS` (Web) und seine `RoundType`-Bean (Server) ein. `add-survey-board-round` und `add-poster-round` müssen am Menü nichts ändern.
 - Jede Regel prüft der Server. Das Menü blendet nur aus oder sperrt, was der Server ohnehin ablehnen würde.
 - Gespeicherte Räume laden nach dem Update weiter.
+- Der Vertrag für Rundentypen wird hier einmal so erweitert, dass Umfragebrett und Filmplakate darauf aufbauen können (Entscheidung 8). Danach setzen zwei Umsetzer die beiden Spiele parallel um, ohne die Vertragsdateien zu ändern.
 
 **Non-Goals:**
 
@@ -82,9 +84,11 @@ Jede Aktion ist eine Methode auf `Room` mit `requireAdmin`, wie die bestehenden.
 
 Das ist die Schnittstelle, auf die `add-survey-board-round` und `add-poster-round` bauen.
 
-- **Server (unverändert in der Form, jetzt verbindlich genutzt):** Ein Rundentyp liefert
+- **Server (jetzt verbindlich genutzt, ergänzt um zwei Vorgaben aus Entscheidung 8):** Ein Rundentyp liefert
   - `defaultSettings()` mit spielbaren Standardwerten (Spec „Rundentypen bringen ihre Einstellungen mit“),
   - `settingsType()` als Record, dessen Konstruktor jede Einstellung prüft und bei Ungültigkeit `RejectionException` mit verständlicher deutscher Meldung wirft. Diese Meldung erscheint im Menü.
+  - optional `checkSettings(settings)` für Prüfungen, die der Record allein nicht kann, etwa ob eine Kategorie im Katalog existiert; `RoundTypes.validSettings` ruft sie nach dem Konstruktor auf, die Meldung erscheint ebenso im Menü,
+  - optional `settingsChoices()` mit Auswahlwerten für das Formular, etwa den Kategorien; sie gehen als `settingsChoices` im `RoundTypeView` an die Geräte.
   - Zeitlimits einer Runde, die einstellbar sein sollen, sind Felder dieses Records. Die Plattform führt keine eigenen.
   - Fehlt ein Rundentyp (bedingte Bean, etwa ohne API-Schlüssel), erscheint er nicht in `roundTypes` des `RoomView` und damit nicht in der Auswahl.
 - **Web:** Ein Rundentyp registriert sich in `ROUND_TYPE_BLOCKS` unter seiner Id mit `summary`, `SettingsFields`, `PhoneView` und `SpectatorView`. `SettingsFieldsProps` wird erweitert:
@@ -94,6 +98,7 @@ Das ist die Schnittstelle, auf die `add-survey-board-round` und `add-poster-roun
 | `settings` | aktueller Entwurf der Einstellungen dieses Eintrags (wie bisher) |
 | `onChange(settings)` | meldet einen geänderten Entwurf, sendet noch nichts (wie bisher) |
 | `idPrefix` (neu) | eindeutiges Präfix je Eintrag, etwa `entry-2`. Alle Element-Ids und `htmlFor` im Formular MUST damit beginnen, weil mehrere Formulare gleichzeitig im Abschnitt stehen |
+| `choices` (neu) | die `settingsChoices` des Rundentyps aus `roomView.roundTypes`, sonst `null` (Entscheidung 8) |
 
   Die Testrunde wird darauf umgestellt (`${idPrefix}-points`).
 - **Ablauf in `GamesSection`:** Je Eintrag hält der Abschnitt einen Entwurf, anfangs `entry.settings`. Das Formular ändert nur den Entwurf. „Übernehmen“ sendet `setPlaylistEntrySettings(position, entwurf)`. Kommt ein `roomView` mit geänderten Einstellungen dieses Eintrags, wird der Entwurf darauf zurückgesetzt. Bei Ablehnung bleibt der Entwurf stehen, die Meldung erscheint am Abschnitt. Außerhalb der Lobby zeigt der Abschnitt statt Formularen nur `summary(entry.settings)`. Das Menü kennt dabei keinen einzigen Rundentyp.
@@ -128,11 +133,91 @@ Das ist die Schnittstelle, auf die `add-survey-board-round` und `add-poster-roun
 | Ebene | Werkzeug | Was |
 |---|---|---|
 | Domäne | JUnit (`RoomTest`, `MatchTest`, `PlaylistEntryTest`) | jede neue Room-Methode mit ihren Ablehnungen, Tallies bei Ende, Überspringen und Multiplikator, Korrekturen mit Bereichsgrenzen |
+| Vertrag | JUnit (`RoomTest`, `MatchTest`, `RoundTypesTest`, `TestRoundTypeTest`) mit einem Rundentyp nur für Tests, der Ereignisse aufzeichnet | Rundenzeit nach einer Pause und nach einem Neustart, Eingabeprüfung samt `checkInput`, `roomAdminOnly` (Ablehnung für andere, nicht „am Zug“, `allowedActions` nur beim Raum-Admin), `PlayerLeft` vor dem `TimeUp` beim Entfernen, Weckzeitpunkt (einmal, nicht angehalten, verschoben, Vorrang vor gleichzeitigem `TimeUp`, nicht in `RoundView`), `checkSettings`, `settingsChoices`; Testrunde unverändert; dazu ein Acceptance-Test, der `actInRound` mit Text und Nummer über WebSocket an den Test-Rundentyp schickt und Ablehnungen als `rejected` sieht |
 | Projektion | `RoomProjectionTest` | `maxPlayers`, `rounds`, `corrections`, `scoreCorrected` an Spieler und Zuschaueransicht |
 | Ablauf Server | Acceptance-Tests mit `BrowserConnection` (neu `RoomSettingsAcceptanceTest`; `InterventionAcceptanceTest` und `PlaylistAcceptanceTest` auf `correctScore` bzw. Standardeinstellungen umgestellt) | jedes Szenario der Specs dieser Änderung über die WebSocket-Schnittstelle, auch untergeschobene Nachrichten von Nicht-Admin und Zuschaueransicht |
 | Speicherung | `PostgresRoomStoreTest` mit Testcontainers | ein Raum-JSON ohne die neuen Felder lädt mit 12 Plätzen und leeren Listen |
-| Komponenten | Vitest + Testing Library | jeder Abschnitt in jeder Phase (bedienbar/gesperrt), Entwurf und Übernehmen in Spiele mit zwei Einträgen desselben Typs, Korrektur-Hinweis |
+| Komponenten | Vitest + Testing Library | jeder Abschnitt in jeder Phase (bedienbar/gesperrt), Entwurf und Übernehmen in Spiele mit zwei Einträgen desselben Typs, Korrektur-Hinweis; `AnswerField` und `MatchPage` mit erfundenen Rundentyp-Bausteinen (Antwortfeld nur bei `ANSWER`, `act` schickt `actInRound`, Ablehnung bleibt stehen), `choices` im Formular |
 | Ende-zu-Ende | Playwright (neu `room-settings.spec.ts`; `playlist.spec.ts`, `interventions.spec.ts`, `room-admin.spec.ts` auf das Menü umgestellt) | Menü nur beim Raum-Admin, Hinweis am Fernseher, Schließen mit Rückfrage; bestehende Prüfungen auf 360 × 640 und Kontrast auch für das geöffnete Menü |
+
+### 8. Erweiterter Vertrag für Rundentypen: Eingaben, Rundenzeit, Weckzeitpunkt, Raum-Admin-Aktionen
+
+Umfragebrett (`add-survey-board-round`) und Filmplakate (`add-poster-round`) brauchen beide mehr vom Vertrag, als die Testrunde nutzt: getippten Text, eine gewählte Nummer, Fristen ab einem Ereignis, Aktionen nur für den Raum-Admin, Weckzeitpunkte ohne angezeigte Restzeit, die Nachricht über entfernte Spieler und Auswahlwerte für ihr Formular. Bisher planten beide eigene, unterschiedliche Erweiterungen. Diese Änderung erweitert den Vertrag einmal für beide. Die Spiele werden danach parallel auf genau diesem Vertrag umgesetzt und ändern die Vertragsdateien (unten) nicht mehr.
+
+**Server, `de.friendsduel.round`:**
+
+| Stelle | Heute | Neu |
+|---|---|---|
+| `RoundAction` | `BUZZ` | `BUZZ`, `ANSWER` (getippter Text oder angetippte Auswahl als Antwort), `SUGGEST` (Vorschlag, den der Rundentyp etwa nur dem eigenen Team zeigt), `ACCEPT_ANSWER` (der Raum-Admin erkennt eine Eingabe nachträglich an); Methode `roomAdminOnly()`, wahr nur für `ACCEPT_ANSWER` |
+| `RoundInput` (neu) | – | Record `RoundInput(@Nullable String text, @Nullable Integer choice)` mit `RoundInput.none()` für Aktionen ohne Eingabe wie `BUZZ`. `choice` ist eine Nummer, die der Rundentyp in seiner Sicht angeboten hat, etwa ein Platz auf dem Brett |
+| `RoundEvent.PlayerActed` | `(player, action)` | `(player, action, input, at)`; `input` nie `null` |
+| `RoundEvent.TimeUp` | `()` | `(at)` |
+| `RoundEvent.WakeUp` (neu) | – | `(at)` |
+| `RoundEvent.PlayerLeft` (neu) | – | `(player, at)` |
+| `RoundType.wakeUpAt(state)` (neu) | – | `default Optional<Instant> wakeUpAt(R state)`, leer |
+| `RoundType.checkInput(state, player, action, input)` (neu) | – | `default void`, prüft nichts. Lehnt der Rundentyp eine Eingabe ab, wirft er `RejectionException` mit deutscher Meldung, etwa „Die Antwort ist zu lang.“ |
+| `RoundType.checkSettings(settings)` (neu) | – | `default void`, prüft nichts (Entscheidung 3) |
+| `RoundType.settingsChoices()` (neu) | – | `default Optional<Record> settingsChoices()`, leer (Entscheidung 3). Der Name des Records endet auf `Choices` |
+| `start`, `handle`, `allows`, `viewFor`, `timeLimit`, `pointsOnceOver`, `RoundStart`, `TimeLimit`, `Viewer`, `RoundEffect`, `RoundStep` | | unverändert in der Form |
+
+`handle(state, event)` behält seine Signatur; der Zeitpunkt steckt im Ereignis.
+
+**Rundenzeit.** Jedes `at` liegt auf der Zeitachse der Runde: Serverzeit minus die in dieser Runde bisher angehaltene Dauer (`Pauses.timeShift`); im angehaltenen Spiel gilt der Beginn des Anhaltens als „jetzt“. Auf derselben Achse liegen `RoundStart.at`, jedes `TimeLimit` und `wakeUpAt`. Ein Rundentyp setzt eine Frist ab einem Ereignis also als `at + Dauer` und merkt von Pausen und Neustarts nichts. `Pauses` bekommt dafür eine Umrechnung von Serverzeit in Rundenzeit, und `Room` rechnet bei jedem Rundenereignis damit um.
+
+| Ereignis | `at` |
+|---|---|
+| `PlayerActed` | Rundenzeit beim Eintreffen der Aktion |
+| `TimeUp` nach Ablauf | unverschobenes Ende des Zeitlimits, auch wenn der Zeitgeber etwas später feuert |
+| `TimeUp` nach dem Entfernen oder beim Fortsetzen | Rundenzeit in diesem Moment |
+| `WakeUp` | unverschobener Weckzeitpunkt |
+| `PlayerLeft` | Rundenzeit beim Entfernen, im angehaltenen Spiel der Beginn des Anhaltens |
+
+**Eingaben.** Neue Client-Nachricht `actInRound` mit `action` und optional `text` und `choice`; alle Aktionen eines Rundentyps laufen darüber. `buzz` bleibt als gleichwertige Kurzform für `actInRound` mit `BUZZ`, damit Buzzer und bestehende Tests unverändert bleiben. `Room.withRoundActionBy(player, action, input, now)` prüft in dieser Reihenfolge und lehnt jeweils ohne Änderung am Raum ab:
+
+1. Das Spiel ist nicht angehalten.
+2. Bei einer `roomAdminOnly`-Aktion hat der Spieler die Rolle Raum-Admin, sonst nimmt er an der Runde teil.
+3. `allows` des Rundentyps gilt („Das ist gerade nicht erlaubt.“).
+4. Text wird an den Rändern gekürzt. Ist er danach leer: „Bitte gib eine Antwort ein.“; mehr als 200 Zeichen: „Die Eingabe ist zu lang.“ Das ist nur die Schutzgrenze der Plattform; engere Grenzen setzt der Rundentyp.
+5. `checkInput` des Rundentyps mit dem gekürzten Text.
+
+Danach geht `PlayerActed` mit dem gekürzten Text an die Runde.
+
+**Raum-Admin-Aktionen.** `roomAdminOnly`-Aktionen zählen nicht für „am Zug“: `atTurn` und `everyoneAtTurn` in `RoundView` und die Frage beim Entfernen, ob der Entfernte am Zug war, betrachten nur die übrigen Aktionen. `allowedActions` enthält eine `roomAdminOnly`-Aktion nur beim Raum-Admin, nur in einer laufenden, nicht angehaltenen Runde und nur, wenn `allows` des Rundentyps sie gerade erlaubt; das gilt auch, wenn der Raum-Admin an der Runde nicht teilnimmt. Der Rundentyp entscheidet bei einer solchen Aktion nur, ob sie im Zustand gerade möglich ist; die Rolle prüft die Plattform. `Viewer` bekommt keine Rolle: Was der Raum-Admin für eine solche Aktion sehen muss, steht in der Sicht aller und darf deshalb nichts Verdecktes enthalten.
+
+**Entfernen.** `Room.withPlayerRemovedBy` schickt der laufenden Runde zuerst `PlayerLeft`, wenn der Entfernte an ihr teilnimmt, auch im angehaltenen Spiel. Danach gilt die bisherige Regel mit einer Ergänzung: War der Entfernte vor dem Entfernen am Zug und erlaubt ihm `allows` des Rundentyps nach `PlayerLeft` noch eine Aktion, folgt `TimeUp`, im angehaltenen Spiel erst beim Fortsetzen. Hat der Rundentyp den Zug bei `PlayerLeft` schon weitergegeben, folgt kein `TimeUp`. Wer `PlayerLeft` nicht beachtet, wie die Testrunde, verhält sich wie bisher.
+
+**Weckzeitpunkt.** `wakeUpAt` nennt den nächsten Zeitpunkt, zu dem der Rundentyp ohne Aktion eines Spielers weiterschalten will, etwa zur nächsten Aufdeckstufe. Die Plattform verschiebt ihn wie Zeitlimits um die angehaltene Dauer (`Match.wakeUpAt`, `Room.roundWakeUp`), plant ihn wie das Ende des Zeitlimits (`RoomSocketHandler.scheduleRoundWakeUpIfNew`, `Room.withRoundWakeUpIfDue`), schickt im angehaltenen Spiel nichts und plant nach Fortsetzen und Neustart neu, weil sich der verschobene Zeitpunkt dann ändert. Er steht in keiner Sicht: `RoundView` bekommt kein Feld dafür, und Restzeit und Zeitbalken zeigen weiter nur `timeLimit`. Sind Weckzeitpunkt und Ende des Zeitlimits zugleich fällig, kommt das frühere zuerst, bei Gleichstand `WakeUp`. Ist die Runde zu Ende, verfällt er.
+
+**Einstellungen.** `RoundTypes.validSettings` ruft nach dem Konstruktor `checkSettings`. `RoundTypeView` bekommt `settingsChoices` (`null` ohne Auswahlwerte). `server/pom.xml` erzeugt TypeScript-Typen zusätzlich aus `de.friendsduel.round.**Choices`.
+
+**Web:**
+
+| Stelle | Neu |
+|---|---|
+| `PhoneViewProps` | `content`, `allowedActions: RoundAction[]`, `act(action, input?: { text?: string; choice?: number })` |
+| `SettingsFieldsProps` | `settings`, `onChange`, `idPrefix`, `choices` (Entscheidung 3) |
+| `RoundTypeBlocks` | optional `answerField: { placeholder, maxLength }` für das Antwortfeld der Plattform; ohne Angabe „Antwort eingeben“ und 200 |
+| `AnswerField` (neu, `web/src/components/`) | Textfeld mit „Abschicken“, sendet über eine übergebene Funktion. Nach einer Ablehnung bleiben Text und Meldung stehen; mit der nächsten Sicht der Runde nach dem Absenden leert es sich. Rundentypen dürfen es für eigene Eingaben wie Vorschläge wiederverwenden |
+| `MatchPage` | zeigt im Bereich „Eingabe“ den Buzzer bei `BUZZ` (wie bisher) und `AnswerField` bei `ANSWER`; das Feld schickt `actInRound` mit `ANSWER` und Text. `SUGGEST`, `ACCEPT_ANSWER` und Antworten per Antippen schickt der `PhoneView` selbst über `act`. Ablehnungen erscheinen unter dem Antwortfeld, auch beim Raum-Admin |
+| `RoundPhoneView`, `App.tsx` | reichen `allowedActions` und `act` durch; `act` sendet `actInRound` |
+| `SpectatorViewProps` | unverändert |
+
+**Testrunde und Test-Rundentypen.** Die Testrunde erlaubt in `allows` nur noch `BUZZ`, damit bei ihr kein Antwortfeld erscheint; `WakeUp` und `PlayerLeft` lassen ihren Zustand unverändert, `at` braucht sie nicht. Ihre gespeicherten Zustände bleiben lesbar, weil sich nur Ereignisse ändern. Die Test-Rundentypen der Server-Tests (`BuzzForPointsRound`, `TimeUpForPointsRound`, `TurnForPointsRound`) bekommen dieselben Ergänzungen. Für die neuen Wege kommt ein Rundentyp nur für Tests dazu, der Antworten, Vorschläge, eine Raum-Admin-Aktion, Weckzeitpunkte und `PlayerLeft` nutzt und die Ereignisse aufzeichnet.
+
+**Dokumentation.** `docs/rundentypen.md` beschreibt die Erweiterungen im Stil des bisherigen Vertrags: Rundenzeit, Eingaben samt Prüfreihenfolge, Raum-Admin-Aktionen, `PlayerLeft`, Weckzeitpunkt, `checkSettings`, `settingsChoices` und die neuen Props.
+
+**Vertragsdateien.** `add-survey-board-round` und `add-poster-round` ändern nach dieser Änderung diese Dateien nicht mehr:
+
+| Bereich | Dateien |
+|---|---|
+| Vertrag | `server/src/main/java/de/friendsduel/round/*.java` (`RoundType`, `RoundAction`, `RoundInput`, `RoundEvent`, `Round`, `RoundTypes`, `RoundStart`, `TimeLimit`, `Viewer`, `RoundEffect`, `RoundStep`, `RoundStarter`) und `round/testround/**` |
+| Ablauf | `room/Room.java`, `room/Match.java`, `room/Pauses.java`, `connection/RoomSocketHandler.java`, `connection/RoomProjection.java` |
+| Protokoll | `protocol/ClientMessage.java`, `ActInRound.java`, `Buzz.java`, `RoundView.java`, `RoundTypeView.java`; `server/pom.xml` |
+| Tests der Plattform | die Test-Rundentypen und ihre Tests unter `server/src/test/java/de/friendsduel/room/` und `round/` |
+| Web | die Typen in `web/src/rounds/roundTypes.ts` (alles außer der Tabelle `ROUND_TYPE_BLOCKS` und ihren Imports), `rounds/testRound.tsx`, `components/AnswerField.tsx`, `components/RoundPhoneView.tsx`, `components/RoundSpectatorView.tsx`, `pages/MatchPage.tsx`, `App.tsx`, `components/settings/**` |
+| Dokumentation | die Abschnitte zum Vertrag in `docs/rundentypen.md` |
+
+Braucht ein Spiel doch mehr vom Vertrag, ist das eine eigene, vorgezogene Änderung am Vertrag, nicht Teil des Spiels.
 
 ## Risks / Trade-offs
 
@@ -143,3 +228,7 @@ Das ist die Schnittstelle, auf die `add-survey-board-round` und `add-poster-roun
 - **Daten je Runde für alle:** `rounds` und `corrections` gehen auch an Nicht-Admins. → Sie enthalten nur ohnehin öffentliche Punkte; kein verdeckter Inhalt. Der Vorteil ist eine einzige Projektion für alle Empfänger.
 - **Ältere Abende ohne Übersicht:** Räume, die über das Update hinweg laufen, haben für vorher gespielte Runden keine Zeilen. → Hinnehmbar, betrifft nur Abende während des Updates.
 - **Volles Handy-Menü:** Fünf Abschnitte auf 360 px Breite. → Tabs brechen um; jeder Abschnitt scrollt senkrecht im Dialog; die bestehende Prüfung auf waagerechtes Scrollen läuft auch mit geöffnetem Menü.
+- **Vertrag ohne echten Nutzer:** Die Erweiterungen aus Entscheidung 8 nutzt in dieser Änderung nur ein Rundentyp für Tests; ob sie für die Spiele reichen, zeigt sich erst bei deren Umsetzung. → Die Form ist aus den Entwürfen beider Spiele abgeleitet, die je ein Szenario jeder Erweiterung brauchen. Fehlt doch etwas, wird es vor dem Spiel als eigene Änderung am Vertrag nachgezogen, nicht im Spiel, damit die parallelen Umsetzer nicht dieselben Dateien ändern.
+- **Aktionswerte für noch nicht vorhandene Spiele:** `SUGGEST` und `ACCEPT_ANSWER` stehen im Vertrag, bevor ein Spiel sie nutzt. → Sie sind allgemein beschrieben (Vorschlag, nachträgliches Anerkennen), damit spätere Rundentypen sie ebenso nutzen können, und der Test-Rundentyp prüft sie.
+- **Zwei Wege zum Buzzern:** `buzz` und `actInRound` mit `BUZZ` tun dasselbe. → Bewusst, damit Buzzer und vorhandene Tests unverändert bleiben; beide führen in dieselbe `Room`-Methode.
+- **Grenzen für Text an zwei Stellen:** Die Plattform kürzt und begrenzt auf 200 Zeichen, der Rundentyp setzt engere Grenzen in `checkInput`. → Die Plattform schützt nur vor Missbrauch; jede spielrelevante Grenze und Meldung gehört dem Rundentyp.

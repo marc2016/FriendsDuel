@@ -16,11 +16,12 @@ Mit dem Umfragebrett (`add-survey-board-round`) und dem Filmplakat-Raten (`add-p
 - **Abschnitt Spiele:** Für jeden Playlist-Eintrag zeigt er das Einstellungsformular seines Rundentyps. Jeder Rundentyp bringt sein Formular und sinnvolle Standardwerte mit, und die Einstellungen gelten je Playlist-Eintrag. Der Raum-Admin kann sie neu auch nach dem Hinzufügen ändern. Ein neuer Rundentyp erscheint hier, ohne dass das Menü angepasst werden muss. Ungültige Einstellungen lehnt das System mit einer verständlichen Meldung ab.
 - **Abschnitt Spieler:** Spieler ins andere Team verschieben und aus dem Raum entfernen, wie bisher an zwei Stellen, jetzt an einer. Neu kann der Raum-Admin die Rolle Raum-Admin bewusst an einen anderen verbundenen Spieler übergeben. Bisher geht sie nur von selbst über, wenn er lange weg ist oder die Lobby verlässt.
 - **Abschnitt Punkte:** Eine Übersicht zeigt je Runde, welches Team wie viele Punkte bekommen hat, mit Multiplikator, übersprungene Runden und die Korrekturen. Dazu kommt die Korrektur des Punktestands. Statt einen festen Wert zu setzen, gibt der Raum-Admin an, wie viele Punkte ein Team dazu- oder abbekommt. Jede Korrektur sehen alle Teilnehmer, auch der Fernseher, etwa „Punkte korrigiert: Rot +20“. **BREAKING:** Das Setzen des Punktestands auf einen festen Wert entfällt und wird durch die Korrektur ersetzt.
+- **Erweiterter Vertrag für Rundentypen:** Damit Umfragebrett und Filmplakat-Raten danach parallel und ohne gegenseitige Abstimmung entstehen können, erweitert diese Änderung den Vertrag einmal für beide. Ein Rundentyp kann dann getippte Antworten und eine angetippte Auswahl empfangen und mit eigener Meldung ablehnen, Aktionen nur dem Raum-Admin erlauben, Fristen ab einem Ereignis setzen, die Pausen von selbst berücksichtigen, sich zu eigenen Zeitpunkten wecken lassen, ohne dass dafür eine Restzeit erscheint, erfahren, dass ein Spieler entfernt wurde, und seinem Einstellungsformular Auswahlwerte wie Kategorien mitgeben. Das Handy bekommt ein Antwortfeld, sobald ein Spieler antworten darf. Die Testrunde verhält sich unverändert.
 - **Was während des Abends änderbar bleibt:** Sobald der Abend gestartet ist, kann der Raum-Admin nur noch Spieler verwalten, Punkte korrigieren und das Spiel anhalten oder fortsetzen. Dazu kommt das Schließen des Raums. Playlist, Einstellungen der Runden und die Zahl der Plätze bleiben fest, damit sich die Regeln laufender Runden nicht ändern. Das Menü zeigt sie dann nur an.
 
 Nicht Teil dieser Änderung:
 
-- Die Rundentypen Umfragebrett und Filmplakat-Raten und der Inhalt ihrer Einstellungsformulare. Diese Änderung liefert nur den Abschnitt Spiele, in den sie sich einhängen.
+- Die Rundentypen Umfragebrett und Filmplakat-Raten und der Inhalt ihrer Einstellungsformulare. Diese Änderung liefert nur den Abschnitt Spiele, in den sie sich einhängen, und den erweiterten Vertrag, auf dem sie aufbauen.
 - Neue Zeitlimits der Plattform, etwa für die Rundenpause. Die Rundenpause bleibt ohne Zeitlimit.
 - Änderungen an Playlist oder Einstellungen während eines laufenden Abends, auch nicht für noch nicht gespielte Runden.
 - Teamnamen, Teamfarben oder mehr als zwei Teams.
@@ -38,13 +39,14 @@ Nicht Teil dieser Änderung:
 ### Modified Capabilities
 
 - `rooms`: Die Obergrenze an Spielern ist je Raum einstellbar, höchstens 12. Der Raum-Admin kann seinen Raum schließen und die Rolle Raum-Admin bewusst an einen anderen Spieler übergeben.
-- `match-flow`: Neue Playlist-Einträge bekommen die Standardeinstellungen ihres Rundentyps, und ihre Einstellungen sind in der Lobby änderbar. Der Rundentyp-Vertrag verlangt Standardwerte und eine Prüfung der Einstellungen. Das Setzen des Punktestands wird zu einer Korrektur um einen Betrag, die alle Teilnehmer sehen.
+- `match-flow`: Neue Playlist-Einträge bekommen die Standardeinstellungen ihres Rundentyps, und ihre Einstellungen sind in der Lobby änderbar. Der Rundentyp-Vertrag verlangt Standardwerte und eine Prüfung der Einstellungen, erlaubt Auswahlwerte für das Formular und nimmt getippte Eingaben, Aktionen nur für den Raum-Admin, Fristen in der Zeit der Runde und Weckzeitpunkte ohne angezeigte Restzeit auf. Das Setzen des Punktestands wird zu einer Korrektur um einen Betrag, die alle Teilnehmer sehen.
 
 ## Impact
 
 - **Oberfläche:** neues Einstellungsmenü für den Raum-Admin auf Lobby, Spiel, Rundenpause und Ergebnis. Der Playlist-Bereich der Lobby wird zur reinen Anzeige, die Bedienelemente für Spieler in Lobby und Bedienleiste ziehen ins Menü. Neuer Hinweis auf Punktekorrekturen für Handys und Fernseher. Die Schnittstelle der Einstellungsformulare der Rundentypen wird so erweitert, dass mehrere Formulare gleichzeitig nebeneinander stehen können.
 - **Server:** neue Admin-Aktionen für Spielerplätze, Raum schließen, Rolle übergeben, Einstellungen eines Eintrags ändern und Punkte korrigieren. Die Punkte je Runde und die Korrekturen werden im Spielstand mitgeführt und überdauern einen Neustart. Bereits gespeicherte Räume laden weiter.
-- **Nachrichten zwischen Browser und Server:** neue Nachrichten für die Aktionen oben und für den Hinweis auf eine Korrektur. Die Nachricht zum Setzen des Punktestands entfällt.
+- **Nachrichten zwischen Browser und Server:** neue Nachrichten für die Aktionen oben und für den Hinweis auf eine Korrektur. Die Nachricht zum Setzen des Punktestands entfällt. Eine neue Nachricht trägt jede Aktion in einer Runde samt Text oder Nummer; die Beschreibung der Rundentypen bekommt ihre Auswahlwerte.
+- **Vertrag für Rundentypen:** Aktionen, Ereignisse und Rundentyp-Schnittstelle auf dem Server, die Bausteine eines Rundentyps im Web und `docs/rundentypen.md` werden erweitert. Die Testrunde und die Test-Rundentypen der Server-Tests ziehen mit, ohne ihr Verhalten zu ändern.
 - **Tests:** Server-, Komponenten- und Ablauftests für Menü und Aktionen. Bestehende Tests für Playlist, Eingriffe und Raum-Admin werden auf das Menü umgestellt.
-- **Abhängige Änderungen:** `add-survey-board-round` und `add-poster-round` bauen auf dem Abschnitt Spiele auf.
+- **Abhängige Änderungen:** `add-survey-board-round` und `add-poster-round` bauen auf dem Abschnitt Spiele und auf dem erweiterten Vertrag auf. Sie werden danach parallel umgesetzt und ändern die Dateien des Vertrags nicht mehr.
 - **Nicht betroffen:** Fragenkatalog, Hauptadmin-Seite, Betrieb und Compose.

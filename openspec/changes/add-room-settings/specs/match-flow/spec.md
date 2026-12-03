@@ -169,3 +169,94 @@ Das System SHALL dem Raum-Admin erlauben, die Einstellungen eines Playlist-Eintr
 - **GIVEN** ein Raum zeigt das Ergebnis eines Abends, dessen Runden geänderte Einstellungen hatten
 - **WHEN** der Raum-Admin einen neuen Abend vorbereitet
 - **THEN** hat jeder Eintrag der Playlist weiterhin seine geänderten Einstellungen
+
+### Requirement: Eingaben in einer Runde
+Das System SHALL einem Rundentyp erlauben, getippten Text oder eine angetippte Auswahl als Eingabe eines Spielers zu empfangen und mit eigener Meldung abzulehnen. Dem Spieler, der gerade antworten darf, SHALL das Handy ein Antwortfeld anbieten. Leere Eingaben und Eingaben über 200 Zeichen SHALL die Plattform selbst mit Meldung ablehnen, ohne sie zu werten.
+
+#### Scenario: Antwortfeld für den Spieler, der antworten darf
+- **GIVEN** in einer Runde darf gerade nur Anna eine Antwort tippen
+- **WHEN** Anna und Ben ihre Handys ansehen
+- **THEN** sieht Anna ein Antwortfeld mit „Abschicken“
+- **BUT** Ben sieht keines
+
+#### Scenario: Leere oder überlange Eingabe
+- **GIVEN** Anna darf in einer Runde gerade eine Antwort tippen
+- **WHEN** sie nur Leerzeichen oder mehr als 200 Zeichen abschickt
+- **THEN** wird die Eingabe mit einer Meldung abgelehnt, ohne gewertet zu werden
+- **AND** Anna darf weiter antworten, und ihr getippter Text steht noch im Feld
+
+#### Scenario: Rundentyp lehnt Eingabe ab
+- **GIVEN** ein Rundentyp erlaubt Antworten nur bis 80 Zeichen, und Anna darf gerade antworten
+- **WHEN** Anna 90 Zeichen abschickt
+- **THEN** sieht sie die Meldung des Rundentyps
+- **AND** die Eingabe wird nicht gewertet
+
+#### Scenario: Testrunde ohne Antwortfeld
+- **GIVEN** eine Testrunde läuft
+- **WHEN** ein Spieler sein Handy ansieht
+- **THEN** sieht er den Buzzer
+- **BUT** kein Antwortfeld
+
+### Requirement: Aktionen nur für den Raum-Admin
+Das System SHALL einem Rundentyp erlauben, eine Aktion nur dem Raum-Admin zu erlauben. Eine solche Aktion SHALL niemandem sonst angeboten oder abgenommen werden, im angehaltenen Spiel auch dem Raum-Admin nicht, und SHALL den Raum-Admin nicht als „am Zug“ ausweisen.
+
+#### Scenario: Aktion nur für den Raum-Admin
+- **GIVEN** in einer Runde ist gerade eine Aktion möglich, die der Rundentyp nur dem Raum-Admin erlaubt
+- **WHEN** ein anderer Spieler diese Aktion ausführt
+- **THEN** wird die Aktion abgelehnt und nicht gewertet
+- **AND** nur dem Raum-Admin wird die Aktion angeboten
+- **BUT** der Raum-Admin erscheint deswegen nicht als „am Zug“
+
+#### Scenario: Raum-Admin-Aktion im angehaltenen Spiel
+- **GIVEN** eine Aktion nur für den Raum-Admin ist gerade möglich
+- **WHEN** der Raum-Admin den Abend anhält und die Aktion ausführen will
+- **THEN** wird sie ihm nicht angeboten und nicht gewertet
+
+### Requirement: Zeit der Runde für Fristen und Weiterschalten
+Das System SHALL einem Rundentyp erlauben, Fristen ab einem Ereignis zu setzen, deren angezeigte Restzeit Pausen und Neustarts von selbst berücksichtigt, und zu selbst gewählten Zeitpunkten ohne Zutun eines Spielers weiterzuschalten. Für ein solches Weiterschalten SHALL keine Restzeit angezeigt werden; im angehaltenen Spiel SHALL es ausbleiben und sich um die Dauer des Anhaltens verschieben.
+
+#### Scenario: Frist nach einer Pause
+- **GIVEN** der Abend war in der laufenden Runde eine Minute lang angehalten
+- **AND** der Rundentyp gibt einem Spieler ab seiner Aktion 20 Sekunden Zeit
+- **WHEN** der Spieler nach dem Fortsetzen handelt
+- **THEN** sehen alle Teilnehmer 20 Sekunden Restzeit für diesen Spieler
+
+#### Scenario: Weiterschalten ohne angezeigte Restzeit
+- **GIVEN** in einer Runde schaltet der Rundentyp nach 3 Sekunden von selbst zum nächsten Schritt, ohne dass jemand handeln muss
+- **WHEN** die 3 Sekunden um sind
+- **THEN** sehen alle Teilnehmer den nächsten Schritt
+- **BUT** für diese 3 Sekunden wurde keine Restzeit angezeigt
+
+#### Scenario: Weiterschalten im angehaltenen Spiel
+- **GIVEN** ein Rundentyp will in 3 Sekunden von selbst weiterschalten
+- **WHEN** der Raum-Admin den Abend vorher für eine Minute anhält und dann fortsetzt
+- **THEN** schaltet die Runde während des Anhaltens nicht weiter
+- **AND** sie schaltet weiter, wenn nach dem Fortsetzen die verbliebene Zeit um ist
+
+### Requirement: Entfernte Spieler in der Runde
+Das System SHALL einem Rundentyp mitteilen, dass der Raum-Admin einen Spieler der laufenden Runde entfernt hat, damit der Rundentyp ihn nicht mehr drannimmt. War der Entfernte am Zug und gibt der Rundentyp den Zug nicht selbst weiter, SHALL die Zeit dieses Spielers wie bisher als abgelaufen gelten.
+
+#### Scenario: Entfernter Spieler kommt nicht mehr dran
+- **GIVEN** in einer Runde sind die Spieler eines Teams reihum dran, und Ben ist noch nicht dran gewesen
+- **WHEN** der Raum-Admin Ben aus dem Raum entfernt
+- **THEN** kommt Ben in dieser Runde nicht mehr dran
+- **AND** die Runde geht mit den übrigen Spielern weiter
+
+#### Scenario: Spieler am Zug wird entfernt
+- **GIVEN** Ben ist in einer Runde gerade allein am Zug, und der Rundentyp gibt den Zug beim Entfernen nicht selbst weiter
+- **WHEN** der Raum-Admin Ben aus dem Raum entfernt
+- **THEN** geht die Runde weiter, wie es der Rundentyp für abgelaufene Zeit vorsieht
+
+### Requirement: Auswahlwerte für Einstellungsformulare
+Das System SHALL einem Rundentyp erlauben, seinem Einstellungsformular Auswahlwerte mitzugeben, die nur der Server kennt, etwa die Kategorien eines Katalogs, und Einstellungen auch gegen solche Daten zu prüfen.
+
+#### Scenario: Auswahlwerte des Rundentyps im Formular
+- **GIVEN** ein Rundentyp bietet für eine Einstellung Werte an, die nur der Server kennt
+- **WHEN** der Raum-Admin das Formular eines Eintrags dieses Rundentyps im Abschnitt Spiele öffnet
+- **THEN** kann er unter genau diesen Werten wählen
+
+#### Scenario: Wert, den der Server nicht kennt
+- **GIVEN** ein Rundentyp bietet für eine Einstellung nur Werte an, die der Server kennt
+- **WHEN** jemand für einen Eintrag dieses Rundentyps einen anderen Wert übermittelt, auch am Formular vorbei
+- **THEN** wird die Änderung mit der Meldung des Rundentyps abgelehnt
+- **AND** der Eintrag behält seine bisherigen Einstellungen

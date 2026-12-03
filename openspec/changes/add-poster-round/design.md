@@ -4,15 +4,15 @@
 
 Siehe proposal.md – Why und specs/poster-round/spec.md für das verlangte Verhalten. Ausgangslage im Code:
 
-- **Rundentyp-Vertrag** (`server/src/main/java/de/friendsduel/round/`, beschrieben in `docs/rundentypen.md`): `RoundType<S, R>` mit `start`, `handle(state, event)`, `allows`, `viewFor`, `timeLimit`, `pointsOnceOver`. `RoundAction` kennt nur `BUZZ`, `RoundEvent` nur `PlayerActed(player, action)` und `TimeUp()`. Ein Ereignis trägt keine Uhrzeit und keinen Text. Ein Rundentyp kann also weder eine getippte Antwort empfangen noch eine Antwortfrist ab dem Buzzern berechnen.
-- **Zeit:** Die Plattform kennt je Runde genau ein `TimeLimit`. Sie zeigt es als Restzeit mit Zeitbalken an (`RoundView.timeLimitStart`/`deadline`), plant genau dessen Ende (`RoomSocketHandler.scheduleRoundTimeUpIfNew`, `Room.withRoundTimeUpIfDue`) und verschiebt es beim Anhalten um die angehaltene Dauer (`Pauses.shifted`). Einen Weckzeitpunkt, der nicht als Restzeit erscheint, gibt es nicht.
+- **Rundentyp-Vertrag** (`server/src/main/java/de/friendsduel/round/`, beschrieben in `docs/rundentypen.md`), so wie ihn `add-room-settings` vorher erweitert (dort design.md, Entscheidung 8): `RoundType<S, R>` mit `start`, `handle(state, event)`, `allows`, `viewFor`, `timeLimit`, `pointsOnceOver`, dazu `wakeUpAt`, `checkInput`, `checkSettings` und `settingsChoices`. `RoundAction` kennt `BUZZ`, `ANSWER`, `SUGGEST` und `ACCEPT_ANSWER`. `RoundEvent` kennt `PlayerActed(player, action, input, at)` mit `RoundInput(text, choice)`, `TimeUp(at)`, `WakeUp(at)` und `PlayerLeft(player, at)`; jedes `at` liegt auf der Zeitachse der Runde, also Serverzeit minus angehaltene Dauer.
+- **Zeit:** Die Plattform zeigt das `TimeLimit` der Runde als Restzeit mit Zeitbalken an, plant dessen Ende und verschiebt es beim Anhalten. Den Weckzeitpunkt aus `wakeUpAt` verschiebt und plant sie ebenso, zeigt ihn aber nirgends an und schickt dann `WakeUp`.
 - **Ablauf einer Änderung:** `RoomRegistry.change` ruft die Änderung innerhalb von `ConcurrentHashMap.compute` auf. `RoundType.start` läuft also mitten in einer Raumänderung, etwa in `Match.withNextRound`, und darf weder blockieren noch Netzwerkzugriffe machen.
 - **Speichern:** Der Rundenzustand wird nach jeder Änderung als JSON im Raum gespeichert und nach einem Neustart als `stateType()` gelesen. Nach dem Neustart ist der Abend angehalten.
 - **Sichten:** `viewFor` liefert je Empfänger einen Record. Er geht bei jeder Änderung als Teil von `RoomView`/`MatchView` per WebSocket an jedes Gerät. Effekte gehen als `roundEffect`.
-- **Oberfläche:** `web/src/rounds/roundTypes.ts` hängt je Rundentyp `summary`, `SettingsFields`, `PhoneView` und `SpectatorView` ein. `PhoneViewProps` enthält nur `content`. Eingaben stellt die Plattform in `MatchPage.tsx` bereit, heute nur den `Buzzer`, wenn `allowedActions` `BUZZ` enthält. TypeScript-Typen entstehen aus `de.friendsduel.round.**Settings`, `**View` und `*.*Effect`.
+- **Oberfläche:** `web/src/rounds/roundTypes.ts` hängt je Rundentyp `summary`, `SettingsFields`, `PhoneView` und `SpectatorView` ein, optional `answerField` (Platzhalter und Länge des Antwortfelds). Nach `add-room-settings` bekommt `PhoneView` `content`, `allowedActions` und `act(action, input)`, `SettingsFields` zusätzlich `idPrefix` und `choices`. `MatchPage.tsx` zeigt den `Buzzer` bei `BUZZ` und das Antwortfeld der Plattform bei `ANSWER`; es schickt `actInRound`. TypeScript-Typen entstehen aus `de.friendsduel.round.**Settings`, `**View`, `**Choices` und `*.*Effect`.
 - **Betrieb:** In `compose.yaml` hängt `server` nur am Netz `internal` (`internal: true`) und erreicht das Internet nicht. `web/nginx.conf` reicht nur `/ws` an den Server weiter, `web/vite.config.ts` ebenso. Einstellungen kommen über Umgebungsvariablen nach dem Muster `FRIENDSDUEL_TEST_ROUND_ENABLED` → `friendsduel.test-round.enabled`. Die Testrunde ist über `@ConditionalOnBooleanProperty` abschaltbar.
 - **Server-Abhängigkeiten:** `spring-boot-starter-websocket` bringt `spring-web` mit und damit Springs `RestClient`. Bild- und Kryptografie-Funktionen liefert das JDK (`javax.imageio`, `java.awt.image`, `javax.crypto`), ebenso einen kleinen HTTP-Server für Tests (`com.sun.net.httpserver`). Es kommt **keine neue Bibliothek** hinzu.
-- **Geschwisteränderungen:** `add-room-settings` wird vorher umgesetzt und zeigt `SettingsFields` je Playlist-Eintrag im Abschnitt „Spiele“. `add-survey-board-round` entsteht parallel und braucht ebenfalls getippte Antworten (siehe Risiken).
+- **Geschwisteränderungen:** `add-room-settings` wird vorher umgesetzt. Es zeigt `SettingsFields` je Playlist-Eintrag im Abschnitt „Spiele“ und liefert den erweiterten Vertrag, auf dem diese Änderung aufbaut. `add-survey-board-round` entsteht parallel auf demselben Vertrag (siehe Risiken).
 
 ## Goals / Non-Goals
 
@@ -20,7 +20,7 @@ Siehe proposal.md – Why und specs/poster-round/spec.md für das verlangte Verh
 
 - Das unaufgedeckte Plakat und der Titel sind *konstruktiv* verborgen: Kein Gerät erhält je Bytes, aus denen mehr folgt als die aktuelle Stufe zeigt. Es reicht nicht, dass die Oberfläche sie bloß nicht anzeigt.
 - Der Rundentyp bleibt eine reine Zustandsmaschine nach dem Vertrag: Netzwerk, Bildbearbeitung und Zwischenspeicher liegen außerhalb von `start`/`handle`/`viewFor`.
-- Der Vertrag wird nur so weit erweitert, wie es der Rundentyp braucht: Textantwort, Weckzeitpunkt und Rundenzeit im Ereignis. Die Testrunde verhält sich danach unverändert.
+- Der Rundentyp nutzt nur den Vertrag aus `add-room-settings` und ändert keine seiner Dateien (dort design.md, Entscheidung 8, „Vertragsdateien“). Fehlt etwas, kommt es als eigene Änderung am Vertrag vor dieser.
 - Ein Ausfall von TMDB hält keinen Abend auf und blockiert keine Raumänderung.
 - Alle Tests laufen ohne echtes TMDB.
 
@@ -60,15 +60,22 @@ So sieht das Verbergen insgesamt aus:
 | Plakatbild | Token der aktuellen Stufe; Bild ohne verdeckte Kacheln und ohne feinere Blöcke | Token der Stufe „scharf“ |
 | falsche Titel anderer Spieler | in der Sicht (öffentlich) | in der Sicht |
 
-### 2. Erweiterungen des Rundentyp-Vertrags
+### 2. Nutzung des Vertrags aus `add-room-settings`
 
-| Erweiterung | Server | Oberfläche | Wirkung auf die Testrunde |
-|---|---|---|---|
-| **Rundenzeit im Ereignis** | `handle(R state, RoundEvent event, Instant now)`. `now` ist die *Rundenzeit*: Serverzeit minus die bisher angehaltene Dauer der Runde (`Pauses`). Damit liegt sie auf derselben Achse wie die `TimeLimit`s im Zustand, die die Plattform beim Anzeigen um dieselbe Dauer verschiebt. `Round.after`, `Match.after` und `Room.withRoundEvent` reichen sie durch, `RoomSocketHandler` gibt `clock.instant()` mit. | – | ignoriert `now` |
-| **Textantwort** | `RoundAction.ANSWER` und `RoundEvent.PlayerAnswered(Nickname player, String answer)`. Die neue Client-Nachricht `submitAnswer {text}` führt zu `Room.withRoundAnswerBy(player, text, now)`. Die Plattform kürzt Leerraum an den Rändern, lehnt leeren Text („Bitte gib eine Antwort ein.“) und mehr als 100 Zeichen („Die Antwort ist zu lang.“) ab und reicht die Antwort nur weiter, wenn `allows(state, player, ANSWER)` gilt, sonst „Das ist gerade nicht erlaubt.“. | `PhoneViewProps` bekommt `allowedActions` und `onAnswer(text)`. `MatchPage` zeigt ein Antwortfeld („Titel eingeben“, „Abschicken“), sobald `allowedActions` `ANSWER` enthält, im selben Eingabebereich wie den Buzzer. | `allows` gilt nur noch für `BUZZ`, damit kein Antwortfeld erscheint; `PlayerAnswered` lässt den Zustand unverändert |
-| **Weckzeitpunkt** | `default Optional<Instant> wakeUpAt(R state)` (leer) und `RoundEvent.WakeUp()`. Die Plattform verschiebt den Weckzeitpunkt wie Zeitlimits um die angehaltene Dauer (`Pauses.shifted(Instant)`), plant ihn wie das Ende des Zeitlimits (`scheduleRoundWakeUpIfNew`, `Room.withRoundWakeUpIfDue`) und schickt ihn im angehaltenen Spiel nicht. Er erscheint in keiner Sicht. | – | keiner; `WakeUp` lässt den Zustand unverändert |
+Diese Änderung erweitert den Vertrag nicht. Sie nutzt die Erweiterungen, die `add-room-settings` vorher einführt (dort design.md, Entscheidung 8), und ändert keine der dort genannten Vertragsdateien.
 
-`atTurn`, `everyoneAtTurn` und die Behandlung entfernter Spieler bleiben, wie sie sind. Weil der Antwortende als Einziger `ANSWER` darf, gilt er als „am Zug“. Wird er entfernt, schickt die Plattform `TimeUp`, und der Rundentyp wertet das wie eine abgelaufene Antwortzeit. `docs/rundentypen.md` beschreibt die drei Erweiterungen.
+| Vertragsteil | Nutzung durch „Filmplakate“ |
+|---|---|
+| Rundenzeit `at` in jedem Ereignis | Alle Zeitpunkte im Zustand (`revealStartedAt`, Antwortfrist, Auflösung) entstehen aus `RoundStart.at` oder dem `at` des auslösenden Ereignisses. Für `TimeUp` und `WakeUp` ist `at` der fällige Zeitpunkt selbst. |
+| `RoundAction.ANSWER`, `PlayerActed(player, ANSWER, input, at)` | Der Titel steht in `input.text`, von der Plattform an den Rändern gekürzt und nie leer. Ein angetippter Titel der Hilfe kommt ebenso als Text. `allows` erlaubt `ANSWER` nur dem Antwortenden in `Answering`. |
+| `checkInput` | lehnt mehr als 100 Zeichen mit „Die Antwort ist zu lang.“ ab. Leere Eingaben lehnt schon die Plattform mit „Bitte gib eine Antwort ein.“ ab. |
+| `wakeUpAt`, `WakeUp(at)` | nächste Aufdeckstufe oder Erscheinen der Hilfe (Entscheidung 4). Der Weckzeitpunkt erscheint in keiner Sicht. |
+| `PlayerLeft(player, at)` | Der Entfernte fällt aus der Menge der Spieler, die für „alle gesperrt“ zählen. Ist er der Antwortende, lässt der Rundentyp ihm `ANSWER`; die Plattform schickt daraufhin `TimeUp`, das wie eine abgelaufene Antwortzeit wirkt. |
+| `RoundAction.SUGGEST`, `ACCEPT_ANSWER` | nicht genutzt; `allows` erlaubt sie nie. |
+| `checkSettings`, `settingsChoices` | nicht genutzt; die Prüfungen stehen im Konstruktor von `PosterRoundSettings`, die Genres sind ein festes Enum. |
+| Web: `answerField`, `PhoneViewProps.allowedActions`, `act` | Der Eintrag in `ROUND_TYPE_BLOCKS` setzt `answerField` auf Platzhalter „Titel eingeben“ und Länge 100; das Antwortfeld zeigt die Plattform. Die Hilfe-Titel im `PhoneView` schicken bei erlaubtem `ANSWER` `act(ANSWER, { text: titel })`. |
+
+`atTurn` und die Behandlung entfernter Spieler übernimmt die Plattform: Weil der Antwortende als Einziger `ANSWER` darf, gilt er als „am Zug“.
 
 ### 3. Rundentyp im Paket `de.friendsduel.round.posterround`
 

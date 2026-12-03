@@ -1,5 +1,6 @@
 import { useId } from 'react'
 import type { Avatar, AvatarBuild, AvatarExtra, Team } from '@/generated/messages'
+import { cn } from '@/lib/utils'
 import { BODY_BOTTOM, BODY_TOP, OUTLINE } from './figureLines'
 import { HairBehind, HairInFront } from './HairDrawing'
 import { FIXED_COLOURS, HAIR_COLOURS, SKINS, TOP_COLOURS } from './parts'
@@ -15,15 +16,29 @@ function beanOf(width: number) {
 }
 
 export type AvatarMood = 'idle' | 'happy' | 'shocked' | 'sad'
+export type AvatarMotion = 'idle' | 'jump' | 'none'
+
+const MOTIONS: Record<AvatarMotion, string> = {
+  idle: 'motion-safe:animate-avatar-bob',
+  jump: 'motion-safe:animate-avatar-jump',
+  none: '',
+}
 
 type AvatarFigureProps = {
   avatar: Avatar
   team?: Team
   mood?: AvatarMood
   name: string
+  motion?: AvatarMotion
 }
 
-export function AvatarFigure({ avatar, team, mood = 'idle', name }: AvatarFigureProps) {
+export function AvatarFigure({
+  avatar,
+  team,
+  mood = 'idle',
+  name,
+  motion = 'none',
+}: AvatarFigureProps) {
   const bodyInside = useId()
   const width = BODY_WIDTHS[avatar.build]
   // A colour this web does not know, say from a newer server, leaves its shape without a fill
@@ -35,42 +50,44 @@ export function AvatarFigure({ avatar, team, mood = 'idle', name }: AvatarFigure
   const capColour = avatar.topColour === 'WHITE' ? TOP_COLOURS.ROSE.hex : topColour
   return (
     <svg role="img" aria-label={name} viewBox="0 -10 100 142">
-      <ellipse cx="50" cy="128" rx={width / 2 + 4} ry="4" fill={FIXED_COLOURS.shadow} />
-      {([-1, 1] as const).map((side) => (
-        <ellipse
-          key={side}
-          data-testid="avatar-foot"
-          cx={50 + (side * width) / 4}
-          cy="125"
-          rx="8"
-          ry="5"
-          fill="var(--ink)"
-        />
-      ))}
-      {([-1, 1] as const).map((side) => (
-        <Arm
-          key={side}
-          side={side}
-          bodyWidth={width}
-          raised={mood === 'happy'}
-          sleeve={topColour}
-          hand={skin}
-        />
-      ))}
-      <clipPath id={bodyInside}>
-        <path d={beanOf(width)} />
-      </clipPath>
-      <path data-testid="avatar-body" d={beanOf(width)} fill={topColour} />
-      <g data-testid="avatar-top" clipPath={`url(#${bodyInside})`}>
-        <TopDetails top={avatar.top} bodyWidth={width} skin={skin} />
+      <g data-testid="avatar-motion" className={cn('avatar-motion', MOTIONS[motion])}>
+        <ellipse cx="50" cy="128" rx={width / 2 + 4} ry="4" fill={FIXED_COLOURS.shadow} />
+        {([-1, 1] as const).map((side) => (
+          <ellipse
+            key={side}
+            data-testid="avatar-foot"
+            cx={50 + (side * width) / 4}
+            cy="125"
+            rx="8"
+            ry="5"
+            fill="var(--ink)"
+          />
+        ))}
+        {([-1, 1] as const).map((side) => (
+          <Arm
+            key={side}
+            side={side}
+            bodyWidth={width}
+            raised={mood === 'happy'}
+            sleeve={topColour}
+            hand={skin}
+          />
+        ))}
+        <clipPath id={bodyInside}>
+          <path d={beanOf(width)} />
+        </clipPath>
+        <path data-testid="avatar-body" d={beanOf(width)} fill={topColour} />
+        <g data-testid="avatar-top" clipPath={`url(#${bodyInside})`}>
+          <TopDetails top={avatar.top} bodyWidth={width} skin={skin} />
+        </g>
+        <path d={beanOf(width)} fill="none" {...OUTLINE} />
+        <HairBehind hair={avatar.hair} colour={hairColour} />
+        <circle data-testid="avatar-head" cx="50" cy="40" r="22" fill={skin} {...OUTLINE} />
+        <Face mood={mood} />
+        <Extras extras={avatar.extras} beardColour={hairColour} />
+        <HairInFront hair={avatar.hair} colour={hairColour} capColour={capColour} />
+        <Scarf colour={team ? SCARF_COLOURS[team] : 'var(--gold)'} />
       </g>
-      <path d={beanOf(width)} fill="none" {...OUTLINE} />
-      <HairBehind hair={avatar.hair} colour={hairColour} />
-      <circle data-testid="avatar-head" cx="50" cy="40" r="22" fill={skin} {...OUTLINE} />
-      <Face mood={mood} />
-      <Extras extras={avatar.extras} beardColour={hairColour} />
-      <HairInFront hair={avatar.hair} colour={hairColour} capColour={capColour} />
-      <Scarf colour={team ? SCARF_COLOURS[team] : 'var(--gold)'} />
     </svg>
   )
 }

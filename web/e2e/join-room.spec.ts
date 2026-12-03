@@ -15,7 +15,11 @@ test.afterEach(closeOpenDevices)
 
 async function drawingOf(figure: Locator) {
   return figure.evaluate((svg) =>
-    Array.from(svg.querySelectorAll('[data-testid^="avatar-"]:not([data-testid="avatar-scarf"])'))
+    Array.from(
+      svg.querySelectorAll(
+        '[data-testid^="avatar-"]:not([data-testid="avatar-scarf"], [data-testid="avatar-motion"])',
+      ),
+    )
       .map((part) => part.outerHTML.replace(/clip-path="[^"]*"/g, ''))
       .join(''),
   )

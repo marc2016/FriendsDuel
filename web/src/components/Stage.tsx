@@ -1,8 +1,11 @@
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 
+// The light from the middle keeps a slight tilt: an untilted beam behind an open dialog makes the
+// contrast audit of axe give up on the text above it.
 const SPOTLIGHTS = [
   'left-[22%] [--spotlight-tilt:-14deg]',
+  'left-1/2 [--spotlight-tilt:4deg]',
   'left-[78%] [--spotlight-tilt:14deg] [animation-direction:alternate-reverse]',
 ]
 

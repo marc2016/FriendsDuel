@@ -96,6 +96,22 @@ describe('LobbyPage', () => {
     expect(describedAs('Einladungslink')).toHaveTextContent(`${window.location.origin}/r/K7PQM`)
   })
 
+  it('shows the room code on an LED wall, both podiums with figures and the playlist, and offers changing team and leaving', () => {
+    renderLobby({ room: roomWithPlaylist })
+
+    const ledWall = screen.getByTestId('led-wall')
+    expect(within(ledWall).getByText('K7PQM')).toBeInTheDocument()
+    expect(within(ledWall).getAllByTestId('led').length).toBeGreaterThan(0)
+    for (const team of ['Team Rot', 'Team Blau']) {
+      expect(
+        within(screen.getByRole('region', { name: team })).getAllByRole('img').length,
+      ).toBeGreaterThan(0)
+    }
+    expect(playlistEntries()).toHaveLength(2)
+    expect(screen.getByRole('button', { name: 'Zu Rot wechseln' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Raum verlassen' })).toBeInTheDocument()
+  })
+
   it('stands on the studio stage', () => {
     renderLobby()
 
@@ -114,13 +130,34 @@ describe('LobbyPage', () => {
     expect(within(screen.getByTestId('stage-lights')).getByText('K7PQM')).toBeInTheDocument()
   })
 
-  it('shows both teams with their name and their players', () => {
+  it('shows both teams as podiums with name and colour, the figures of their players standing on them with their nicknames', () => {
     renderLobby()
 
-    const red = screen.getByRole('region', { name: 'Team Rot' })
-    expect(playersIn(red)).toEqual(['Anna', 'Cleo'])
-    const blue = screen.getByRole('region', { name: 'Team Blau' })
-    expect(playersIn(blue)).toEqual(['Ben'])
+    for (const [team, name, players] of [
+      ['Team Rot', 'Rot', ['Anna', 'Cleo']],
+      ['Team Blau', 'Blau', ['Ben']],
+    ] as const) {
+      const podium = screen.getByRole('region', { name: team })
+      expect(within(podium).getByRole('heading', { name })).toBeInTheDocument()
+      expect(within(podium).getByTestId('podium-desk')).toHaveClass(
+        `podium-desk-${name === 'Rot' ? 'red' : 'blue'}`,
+      )
+      expect(playersIn(podium)).toEqual(players)
+      for (const nickname of players) {
+        expect(seatOf(nickname)).toHaveTextContent(nickname)
+      }
+    }
+  })
+
+  it('puts the podium of the own team with the own figure large in front of the podium of the other team', () => {
+    renderLobby()
+
+    const [first, second] = screen.getAllByRole('region', { name: /^Team / })
+    expect(first).toHaveAccessibleName('Team Blau')
+    expect(within(first).getByRole('img', { name: 'Ben' })).toBeInTheDocument()
+    expect(first).toHaveAttribute('data-size', 'hero')
+    expect(second).toHaveAccessibleName('Team Rot')
+    expect(second).toHaveAttribute('data-size', 'compact')
   })
 
   it('shows the figure of every player named after the player, with the scarf of the team', () => {
@@ -198,17 +235,14 @@ describe('LobbyPage', () => {
     expect(onLeave).toHaveBeenCalledOnce()
   })
 
-  it('offers the room admin no moving, removing or handing over in the team panels, but changing the own team', () => {
-    renderLobby({ room: roomSeenByItsAdmin })
+  it('offers the room admin no controls on any figure or podium, but starting the evening and the settings menu', () => {
+    renderLobby({ room: roomWithPlaylistSeenByItsAdmin })
 
     for (const team of ['Team Rot', 'Team Blau']) {
-      expect(
-        within(screen.getByRole('region', { name: team })).queryByRole('button', {
-          name: /entfernen|verschieben|Raum-Admin/,
-        }),
-      ).toBeNull()
+      expect(within(screen.getByRole('region', { name: team })).queryByRole('button')).toBeNull()
     }
-    expect(screen.getByRole('button', { name: 'Zu Blau wechseln' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Abend starten' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Einstellungen' })).toBeInTheDocument()
   })
 
   it('offers the room admin no actions on their own seat, where changing team is enough', () => {
@@ -337,13 +371,13 @@ function describedAs(term: string) {
 }
 
 function seatOf(nickname: string) {
-  return screen.getByText(nickname).closest('li')
+  return screen.getByRole('img', { name: nickname }).closest('li')
 }
 
 function playersIn(team: HTMLElement) {
   return within(team)
-    .getAllByTestId('nickname')
-    .map((nickname) => nickname.textContent)
+    .getAllByRole('img')
+    .map((figure) => figure.getAttribute('aria-label'))
 }
 
 function playlistEntries() {

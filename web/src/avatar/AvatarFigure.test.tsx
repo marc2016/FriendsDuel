@@ -198,4 +198,18 @@ describe('AvatarFigure', () => {
 
     expect(screen.getByTestId('avatar-body')).toHaveAttribute('fill', hex)
   })
+
+  it('bobs while it stands idle on the stage, only while animations are on', () => {
+    render(<AvatarFigure avatar={MARC} name="Marc" motion="idle" />)
+
+    expect(screen.getByTestId('avatar-motion')).toHaveClass('motion-safe:animate-avatar-bob')
+  })
+
+  it('jumps onto the stage instead of bobbing, only while animations are on', () => {
+    render(<AvatarFigure avatar={MARC} name="Marc" motion="jump" />)
+
+    const motion = screen.getByTestId('avatar-motion')
+    expect(motion).toHaveClass('motion-safe:animate-avatar-jump')
+    expect(motion).not.toHaveClass('motion-safe:animate-avatar-bob')
+  })
 })

@@ -5,9 +5,10 @@ import { Scoreboard } from '@/components/Scoreboard'
 import { RoomSettingsMenu, type SettingsControls } from '@/components/settings/RoomSettingsMenu'
 import { Stage } from '@/components/Stage'
 import { StageLights } from '@/components/StageLights'
+import { TeamPodium } from '@/components/stage/TeamPodium'
 import { Button } from '@/components/ui/button'
 import type { RoomView } from '@/generated/messages'
-import { viewerIn } from '@/lib/viewer'
+import { ownTeamIn, viewerIn } from '@/lib/viewer'
 
 type ResultPageProps = {
   room: RoomView
@@ -20,6 +21,7 @@ export function ResultPage({ room, onReturnToLobby, settingsControls, problem }:
   const match = room.match!
   const winner = match.scores.find((score) => score.team === match.winner)
   const viewerIsAdmin = viewerIn(room).admin
+  const ownTeam = ownTeamIn(room)
 
   return (
     <Stage>
@@ -30,6 +32,7 @@ export function ResultPage({ room, onReturnToLobby, settingsControls, problem }:
           </h1>
           <Scoreboard scores={match.scores} winner={match.winner} />
         </StageLights>
+        <TeamPodium team={ownTeam} size="compact" winner={ownTeam.id === match.winner} />
         <section aria-label="Letzte Runde" className="rounded-lg border bg-card p-4">
           {match.roundSkipped ? <RoundSkippedNotice /> : <RoundPhoneView round={match.round} />}
         </section>

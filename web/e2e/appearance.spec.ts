@@ -1,6 +1,7 @@
 import { expect, test, type Browser, type BrowserContext, type Page } from '@playwright/test'
 import {
   addTestRound,
+  figureIn,
   followInvitation,
   joinRoom,
   openRoom,
@@ -17,8 +18,6 @@ const TEAM_RED = 'rgb(255, 59, 59)'
 const TEAM_BLUE = 'rgb(39, 196, 255)'
 const GOLD = 'rgb(255, 200, 61)'
 const INK = 'rgb(10, 15, 46)'
-const SPRINGY = 'cubic-bezier(0.2, 1.6, 0.4, 1)'
-const FINE_GOLD_RIM = 'rgba(255, 200, 61, 0.45)'
 
 const openDevices: BrowserContext[] = []
 
@@ -40,6 +39,20 @@ async function startEveningOfAnnaAndBen(anna: Page, browser: Browser, roundPoint
     await addTestRound(anna, points)
   }
   await anna.getByRole('button', { name: 'Abend starten' }).click()
+}
+
+async function seatTeamOfEleven(anna: Page, browser: Browser) {
+  const teammates: Page[] = []
+  for (let place = 1; place <= 10; place++) {
+    const device = await browser.newContext()
+    openDevices.push(device)
+    const teammate = await device.newPage()
+    await followInvitation(teammate, anna)
+    await joinRoom(teammate, place === 1 ? 'Maximilian-Alexander' : `Kandidat ${place}`, 'Rot')
+    teammates.push(teammate)
+  }
+  await expect(playersIn(anna, 'Rot')).toHaveCount(11)
+  return teammates
 }
 
 function escapeRegExp(text: string) {
@@ -70,6 +83,29 @@ test('the main action on the start page shines in gold', async ({ page }) => {
   const openRoomButton = page.getByRole('button', { name: 'Raum eröffnen' })
   await expect(openRoomButton).toHaveCSS('background-color', GOLD)
   await expect(openRoomButton).toHaveCSS('box-shadow', /rgba\(255, 200, 61/)
+})
+
+test('the main action on the stage has a thick dark outline with a fixed bottom edge, the main action of the site admin page does not', async ({
+  page,
+  browser,
+}) => {
+  const deviceOfSiteAdmin = await browser.newContext()
+  openDevices.push(deviceOfSiteAdmin)
+  const siteAdmin = await deviceOfSiteAdmin.newPage()
+  await page.goto('/')
+  await siteAdmin.goto('/admin')
+
+  const mainAction = page.getByRole('button', { name: 'Raum eröffnen' })
+  await expect(mainAction).toHaveCSS('border-top-width', '3px')
+  await expect(mainAction).toHaveCSS('border-bottom-color', INK)
+  await expect(mainAction).toHaveCSS(
+    'box-shadow',
+    new RegExp(`${escapeRegExp(INK)} 0px 5px 0px 0px`),
+  )
+  await expect(siteAdmin.getByRole('button', { name: 'Anmelden' })).not.toHaveCSS(
+    'border-top-width',
+    '3px',
+  )
 })
 
 test('the crest heading the start page shows its VS medal and its FRIENDSDUEL banner', async ({
@@ -106,28 +142,74 @@ test('the logo on start page and lobby floats while animations are on and stands
   await expect(logoOn(withoutAnimations)).toHaveCSS('animation-name', 'none')
 })
 
-test('a player appearing in the lobby springs in while animations are on and simply stands there while they are off', async ({
+test('a player joining jumps onto the podium of the team and onto the spectator view while animations are on and simply stands there while they are off', async ({
   page,
   browser,
 }) => {
   const deviceWithoutAnimations = await browser.newContext({ reducedMotion: 'reduce' })
   const deviceOfCleo = await browser.newContext()
-  openDevices.push(deviceWithoutAnimations, deviceOfCleo)
+  const screenDevice = await browser.newContext()
+  const screenDeviceWithoutAnimations = await browser.newContext({ reducedMotion: 'reduce' })
+  openDevices.push(
+    deviceWithoutAnimations,
+    deviceOfCleo,
+    screenDevice,
+    screenDeviceWithoutAnimations,
+  )
   const withoutAnimations = await deviceWithoutAnimations.newPage()
   const cleo = await deviceOfCleo.newPage()
+  const screen = await screenDevice.newPage()
+  const screenWithoutAnimations = await screenDeviceWithoutAnimations.newPage()
   await openRoom(page, 'Anna', 'Rot')
   await followInvitation(withoutAnimations, page)
   await joinRoom(withoutAnimations, 'Ben', 'Blau')
   await expect(playersIn(page, 'Blau')).toHaveText(['Ben'])
+  for (const onScreen of [screen, screenWithoutAnimations]) {
+    await followInvitation(onScreen, page)
+    await onScreen.getByRole('button', { name: 'Zuschauen' }).click()
+    await expect(onScreen.getByRole('main', { name: 'Zuschaueransicht' })).toBeVisible()
+  }
 
   await followInvitation(cleo, page)
   await joinRoom(cleo, 'Cleo', 'Rot')
 
-  const seatOfCleoOn = (onPage: Page) => onPage.getByRole('listitem').filter({ hasText: 'Cleo' })
-  await expect(seatOfCleoOn(page)).toHaveCSS('animation-name', 'pop')
-  await expect(seatOfCleoOn(page)).toHaveCSS('animation-timing-function', SPRINGY)
-  await expect(seatOfCleoOn(withoutAnimations)).toHaveCSS('animation-name', 'none')
+  const motionOfCleoOn = (onPage: Page) =>
+    figureIn(onPage, 'Rot', 'Cleo').getByTestId('avatar-motion')
+  await expect(motionOfCleoOn(page)).toHaveCSS('animation-name', 'avatar-jump')
+  await expect(motionOfCleoOn(screen)).toHaveCSS('animation-name', 'avatar-jump')
+  await expect(motionOfCleoOn(withoutAnimations)).toHaveCSS('animation-name', 'none')
+  await expect(motionOfCleoOn(screenWithoutAnimations)).toHaveCSS('animation-name', 'none')
   await expect(playersIn(withoutAnimations, 'Rot')).toHaveText(['Anna', 'Cleo'])
+  await expect(figureIn(withoutAnimations, 'Rot', 'Anna').getByTestId('avatar-motion')).toHaveCSS(
+    'animation-name',
+    'none',
+  )
+})
+
+test('after reloading the lobby every figure already stands on its podium and bobs, none jumps', async ({
+  page,
+  browser,
+}) => {
+  const deviceOfBen = await browser.newContext()
+  openDevices.push(deviceOfBen)
+  const ben = await deviceOfBen.newPage()
+  await openRoom(page, 'Anna', 'Rot')
+  await followInvitation(ben, page)
+  await joinRoom(ben, 'Ben', 'Blau')
+  await expect(playersIn(page, 'Blau')).toHaveText(['Ben'])
+
+  await page.reload()
+
+  await expect(playersIn(page, 'Blau')).toHaveText(['Ben'])
+  for (const [team, nickname] of [
+    ['Rot', 'Anna'],
+    ['Blau', 'Ben'],
+  ] as const) {
+    await expect(figureIn(page, team, nickname).getByTestId('avatar-motion')).toHaveCSS(
+      'animation-name',
+      'avatar-bob',
+    )
+  }
 })
 
 test('lobby is a deep blue stage with both team colours that fits a 360 × 640 phone with readable text', async ({
@@ -137,16 +219,34 @@ test('lobby is a deep blue stage with both team colours that fits a 360 × 640 p
   await expect(roomCode(page)).toBeVisible()
 
   await expect(page.locator('body')).toHaveCSS('background-color', DEEP_BLUE_STAGE)
-  await expect(page.getByRole('region', { name: 'Team Rot' })).toHaveCSS(
-    'border-top-color',
-    TEAM_RED,
-  )
-  await expect(page.getByRole('region', { name: 'Team Blau' })).toHaveCSS(
-    'border-top-color',
-    TEAM_BLUE,
-  )
+  for (const [team, colour] of [
+    ['Team Rot', TEAM_RED],
+    ['Team Blau', TEAM_BLUE],
+  ]) {
+    await expect(page.getByRole('region', { name: team }).getByTestId('podium-desk')).toHaveCSS(
+      'background-image',
+      new RegExp(escapeRegExp(colour)),
+    )
+  }
   await expectNoHorizontalScrolling(page)
   await expectTextContrastOfAtLeast4_5(page)
+})
+
+test('a team of eleven stands with all figures and nicknames on its podium in the lobby of a 360 × 640 phone, without horizontal scrolling and with readable text', async ({
+  page,
+  browser,
+}) => {
+  test.setTimeout(60_000)
+  await openRoom(page, 'Anna', 'Rot')
+
+  const [, , cleo] = await seatTeamOfEleven(page, browser)
+
+  const podium = cleo.getByRole('region', { name: 'Team Rot' })
+  await expect(podium.getByRole('img')).toHaveCount(11)
+  await expect(podium.getByTestId('nickname')).toHaveCount(11)
+  await expect(podium.getByTestId('nickname').first()).toHaveText('Anna')
+  await expectNoHorizontalScrolling(cleo)
+  await expectTextContrastOfAtLeast4_5(cleo)
 })
 
 test('the room code in the lobby is set in the Anton show typeface', async ({ page }) => {
@@ -169,6 +269,28 @@ test('the stage lights around the room code chase while animations are on and st
   await expect(lampOf(page)).toHaveCSS('animation-name', 'lamp-chase')
   await expect(lampOf(withoutAnimations)).toHaveCSS('animation-name', 'none')
   await expect(lampOf(withoutAnimations)).toHaveCSS('opacity', '1')
+})
+
+test('the room code in the lobby stands on an LED wall with a thick dark outline whose LEDs blink while animations are on and stay lit while they are off', async ({
+  page,
+  browser,
+}) => {
+  const deviceWithoutAnimations = await browser.newContext({ reducedMotion: 'reduce' })
+  openDevices.push(deviceWithoutAnimations)
+  const withoutAnimations = await deviceWithoutAnimations.newPage()
+  await openRoom(page, 'Anna', 'Rot')
+  await openRoom(withoutAnimations, 'Ben', 'Blau')
+
+  const ledWall = page.getByTestId('led-wall')
+  await expect(ledWall.locator(roomCode(page))).toBeVisible()
+  await expect(ledWall).toHaveCSS('border-top-width', '3px')
+  await expect(ledWall).toHaveCSS('border-top-color', INK)
+  await expect(ledWall).toHaveCSS('box-shadow', new RegExp(`${escapeRegExp(INK)} 0px 5px 0px 0px`))
+  const ledOf = (onPage: Page) => onPage.getByTestId('led-wall').getByTestId('led').first()
+  await expect(ledOf(page)).toHaveCSS('background-color', GOLD)
+  await expect(ledOf(page)).toHaveCSS('animation-name', 'led-blink')
+  await expect(ledOf(withoutAnimations)).toHaveCSS('animation-name', 'none')
+  await expect(ledOf(withoutAnimations)).toHaveCSS('opacity', '1')
 })
 
 test('join page is a deep blue stage that fits a 360 × 640 phone with readable text', async ({
@@ -246,17 +368,45 @@ test('the settings menu during a round fits a 360 × 640 phone with readable tex
   await expectTextContrastOfAtLeast4_5(page)
 })
 
-test('game page shows the points in the Anton show typeface and fits a 360 × 640 phone with readable text', async ({
+test('game page shows the points in the Anton show typeface and fits a 360 × 640 phone with readable text and the buzzer of the room admin in view', async ({
   page,
   browser,
 }) => {
   await startEveningOfAnnaAndBen(page, browser, [30])
+
+  await expect(page.getByRole('button', { name: 'Buzzer' })).toBeInViewport({ ratio: 1 })
 
   await expect(scoreboardOf(page).getByText('0').first()).toHaveCSS('font-family', /Anton/)
   await expectNoHorizontalScrolling(page)
   // axe cannot judge text in the middle of an animation; the band of the round start leaves soon.
   await expect(roundStartBandOf(page)).toHaveCount(0)
   await expectTextContrastOfAtLeast4_5(page)
+})
+
+test('with eleven players in one team and one in the other the game page keeps the buzzer within a 360 × 640 phone without scrolling, with readable text', async ({
+  page,
+  browser,
+}) => {
+  test.setTimeout(60_000)
+  await openRoom(page, 'Anna', 'Rot')
+  const [, , cleo] = await seatTeamOfEleven(page, browser)
+  const deviceOfBen = await browser.newContext()
+  openDevices.push(deviceOfBen)
+  const ben = await deviceOfBen.newPage()
+  await followInvitation(ben, page)
+  await joinRoom(ben, 'Ben', 'Blau')
+  await expect(playersIn(page, 'Blau')).toHaveText(['Ben'])
+  await addTestRound(page, 30)
+
+  await page.getByRole('button', { name: 'Abend starten' }).click()
+
+  await expect(cleo.getByRole('region', { name: 'Team Rot' }).getByRole('img')).toHaveCount(11)
+  await expect(cleo.getByRole('button', { name: 'Buzzer' })).toBeInViewport({ ratio: 1 })
+  await expect(ben.getByRole('button', { name: 'Buzzer' })).toBeInViewport({ ratio: 1 })
+  await expect(page.getByRole('button', { name: 'Buzzer' })).toBeInViewport({ ratio: 1 })
+  await expectNoHorizontalScrolling(cleo)
+  await expect(roundStartBandOf(cleo)).toHaveCount(0)
+  await expectTextContrastOfAtLeast4_5(cleo)
 })
 
 test('the band of the round start covers neither the content of the round nor any input of a 360 × 640 phone', async ({
@@ -309,8 +459,15 @@ test('result page announces the winner in the Anton show typeface and fits a 360
 
 async function expectOnTheStudioStage(onPage: Page) {
   await expect(onPage.getByTestId('stage')).toBeVisible()
-  await expect(onPage.getByTestId('spotlight')).toHaveCount(2)
-  await expect(onPage.getByTestId('stage-floor')).toBeVisible()
+  await expect(onPage.getByTestId('spotlight')).toHaveCount(3)
+  const floor = onPage.getByTestId('stage-floor')
+  await expect(floor).toBeVisible()
+  for (const colour of ['rgba(255, 200, 61', 'rgba(255, 59, 59', 'rgba(39, 196, 255']) {
+    await expect(floor).toHaveCSS(
+      'background-image',
+      new RegExp(`repeating-linear-gradient\\(90deg.*${escapeRegExp(colour)}`),
+    )
+  }
 }
 
 test('start, join, lobby, game, round break, result and spectator view stand on the studio stage', async ({
@@ -445,7 +602,7 @@ test('start page, lobby and spectator view show the full crest, the site admin p
   await expect(crestOn(siteAdmin).getByTestId('crest-banner')).toHaveCount(0)
 })
 
-test('cards on the stage have a fine gold rim, a light edge on top and depth, cards of the site admin page do not', async ({
+test('cards on the stage have a thick dark outline with a fixed bottom edge and a light edge on top, cards of the site admin page do not', async ({
   page,
   browser,
 }) => {
@@ -457,11 +614,12 @@ test('cards on the stage have a fine gold rim, a light edge on top and depth, ca
   await siteAdmin.goto('/admin')
 
   const card = page.getByRole('form', { name: 'Mit Code beitreten' })
-  await expect(card).toHaveCSS('border-top-color', FINE_GOLD_RIM)
+  await expect(card).toHaveCSS('border-top-color', INK)
   await expect(card).toHaveCSS('box-shadow', /inset/)
-  await expect(card).toHaveCSS('box-shadow', /0px \d+px \d+px/)
+  await expect(card).toHaveCSS('box-shadow', new RegExp(`${escapeRegExp(INK)} 0px 0px 0px 2px`))
+  await expect(card).toHaveCSS('box-shadow', new RegExp(`${escapeRegExp(INK)} 0px 5px 0px 2px`))
   const plainCard = siteAdmin.getByRole('form', { name: 'Anmeldung' })
-  await expect(plainCard).not.toHaveCSS('border-top-color', FINE_GOLD_RIM)
+  await expect(plainCard).not.toHaveCSS('border-top-color', INK)
   await expect(plainCard).toHaveCSS('box-shadow', 'none')
 })
 
@@ -486,7 +644,7 @@ test('buttons on the stage shine with a light top edge and a dark bottom edge an
   const box = (await otherAction.boundingBox())!
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
   await page.mouse.down()
-  await expect(otherAction).toHaveCSS('translate', '0px 2px')
+  await expect(otherAction).toHaveCSS('translate', '0px 4px')
   await page.mouse.up()
 
   await expect(siteAdmin.getByRole('button', { name: 'Anmelden' })).not.toHaveCSS(
@@ -537,15 +695,25 @@ test('the buzzer is a shiny red mushroom button with a ring and a light edge', a
   await expect(buzzer).toHaveCSS('background-color', TEAM_RED)
   await expect(buzzer).toHaveCSS('box-shadow', /0px 4px 0px 0px inset.*0px -8px 0px 0px inset/)
   await expect(buzzer).toHaveCSS('box-shadow', /0px 0px 0px 6px/)
+  await expect(buzzer).toHaveCSS('box-shadow', new RegExp(`${escapeRegExp(INK)} 0px 10px 0px 6px`))
 })
 
-test('the stage lights around the room code glow and are mirrored on the stage floor', async ({
+test('the stage lights around the room code glow, are mirrored on the stage floor and have a thick dark outline with a fixed bottom edge', async ({
   page,
 }) => {
   await openRoom(page, 'Anna', 'Rot')
 
-  await expect(page.getByTestId('stage-lights')).toHaveCSS(
+  const stageLights = page.getByTestId('stage-lights')
+  await expect(stageLights).toHaveCSS(
     'box-shadow',
     /rgba\(255, 200, 61, [\d.]+\) 0px 0px \d+px 0px, rgba\(255, 200, 61, [\d.]+\) 0px \d+px \d+px -\d+px/,
+  )
+  await expect(stageLights).toHaveCSS(
+    'box-shadow',
+    new RegExp(`${escapeRegExp(INK)} 0px 0px 0px 3px`),
+  )
+  await expect(stageLights).toHaveCSS(
+    'box-shadow',
+    new RegExp(`${escapeRegExp(INK)} 0px 5px 0px 3px`),
   )
 })

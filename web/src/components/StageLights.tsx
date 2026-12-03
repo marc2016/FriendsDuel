@@ -9,7 +9,7 @@ export function StageLights({ children, className }: { children: ReactNode; clas
     <div
       data-testid="stage-lights"
       className={cn(
-        'relative rounded-xl border-2 border-gold bg-card shadow-glow-mirrored',
+        'relative rounded-xl border-2 border-gold bg-card shadow-stage-lights',
         className,
       )}
     >

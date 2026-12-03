@@ -2,6 +2,7 @@ import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { StrictMode } from 'react'
 import { ShowMomentOverlays } from '@/components/ShowMomentOverlays'
+import { EntrancesContext, NO_ENTRANCES } from '@/connection/entrances'
 import { ShowMomentsContext, type NumberedShowMoment } from '@/connection/showMoments'
 import type { RoomView } from '@/generated/messages'
 import { installFakeAudioContext, namesOf } from '@/test/FakeAudioContext'
@@ -114,6 +115,20 @@ describe('SpectatorPage', () => {
     expect(within(red).getByRole('img', { name: 'Cleo' })).toBeInTheDocument()
     const blue = screen.getByRole('region', { name: 'Team Blau' })
     expect(within(blue).getByRole('img', { name: 'Ben' })).toBeInTheDocument()
+  })
+
+  it('lets the figure of a player who just joined jump onto the stage while the others bob', () => {
+    render(
+      <EntrancesContext value={{ ...NO_ENTRANCES, players: ['Cleo'] }}>
+        <SpectatorPage room={lobbySeenByAScreen} serverClockOffset={0} />
+      </EntrancesContext>,
+    )
+
+    const motionOf = (nickname: string) =>
+      within(screen.getByRole('img', { name: nickname })).getByTestId('avatar-motion')
+    expect(motionOf('Cleo')).toHaveClass('motion-safe:animate-avatar-jump')
+    expect(motionOf('Anna')).toHaveClass('motion-safe:animate-avatar-bob')
+    expect(motionOf('Ben')).toHaveClass('motion-safe:animate-avatar-bob')
   })
 
   it('shows during a round the score, which round of how many with its multiplier, the content of the round, who is at turn and the remaining time', () => {

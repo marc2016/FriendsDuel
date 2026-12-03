@@ -79,6 +79,18 @@ describe('RoundBreakPage', () => {
     expect(upcoming).toHaveTextContent('40 Punkte')
   })
 
+  it('shows the viewer the compact podium of the own team under the score', () => {
+    renderRoundBreak()
+
+    const podium = screen.getByRole('region', { name: 'Team Blau' })
+    expect(podium).toHaveAttribute('data-size', 'compact')
+    expect(within(podium).getByRole('img', { name: 'Ben' })).toBeInTheDocument()
+    expect(screen.queryByRole('region', { name: 'Team Rot' })).toBeNull()
+    expect(
+      screen.getByRole('region', { name: 'Punktestand' }).compareDocumentPosition(podium),
+    ).toBe(Node.DOCUMENT_POSITION_FOLLOWING)
+  })
+
   it('stands on the studio stage together with the control bar of the room admin', () => {
     renderRoundBreak({ room: seenBy(roomInRoundBreak, 'Anna') })
 

@@ -142,6 +142,37 @@ describe('MatchPage', () => {
     expect(screen.getByText('Am Zug: Anna')).toBeInTheDocument()
   })
 
+  it('shows the viewer the compact podium of the own team with the figures of the teammates, and keeps the round and the buzzer at hand', async () => {
+    const user = userEvent.setup()
+    const onBuzz = vi.fn()
+    renderMatch({ room: withTeammateOfBen(), onBuzz })
+
+    const podium = screen.getByRole('region', { name: 'Team Blau' })
+    expect(podium).toHaveAttribute('data-size', 'compact')
+    expect(within(podium).getByRole('img', { name: 'Ben' })).toBeInTheDocument()
+    expect(within(podium).getByRole('img', { name: 'Dana' })).toBeInTheDocument()
+    expect(screen.queryByRole('region', { name: 'Team Rot' })).toBeNull()
+    expect(screen.getByRole('region', { name: 'Runde' })).toHaveTextContent('Wer buzzert zuerst?')
+    await user.click(screen.getByRole('button', { name: 'Buzzer' }))
+    expect(onBuzz).toHaveBeenCalledOnce()
+  })
+
+  it('puts the teammate at turn under the spotlight on the own podium', () => {
+    const withDana = withTeammateOfBen()
+    const danaAtTurn = {
+      ...withRound({ atTurn: ['Dana'], everyoneAtTurn: false }),
+      teams: withDana.teams,
+    }
+
+    renderMatch({ room: danaAtTurn })
+
+    const podium = screen.getByRole('region', { name: 'Team Blau' })
+    const seatOf = (nickname: string) =>
+      within(podium).getByRole('img', { name: nickname }).closest('li')!
+    expect(within(seatOf('Dana')).getByTestId('podium-spotlight')).toBeInTheDocument()
+    expect(within(seatOf('Ben')).queryByTestId('podium-spotlight')).toBeNull()
+  })
+
   it('lets the viewer buzz when the round allows it', async () => {
     const user = userEvent.setup()
     const onBuzz = vi.fn()
@@ -474,6 +505,12 @@ describe('MatchPage', () => {
     )
   })
 })
+
+function withTeammateOfBen(): RoomView {
+  const [red, blue] = roomInRound.teams
+  const dana = { nickname: 'Dana', admin: false, self: false, connected: true, avatar: ANY_AVATAR }
+  return { ...roomInRound, teams: [red, { ...blue, players: [...blue.players, dana] }] }
+}
 
 function withMatch(changes: Partial<MatchView>): RoomView {
   return { ...roomInRound, match: { ...roomInRound.match!, ...changes } }

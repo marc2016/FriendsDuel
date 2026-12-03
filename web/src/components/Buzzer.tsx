@@ -20,7 +20,7 @@ export function Buzzer({ team, onBuzz }: { team: Team; onBuzz: () => void }) {
         onBuzz()
       }}
       className={cn(
-        'size-40 rounded-full bg-team-red font-display text-3xl tracking-wide text-ink uppercase shadow-[var(--shadow-buzzer-cap),0_0_0_6px_var(--ink),0_0_0_10px_var(--team),0_0_32px_var(--team)] outline-none focus-visible:ring-4 focus-visible:ring-ring active:translate-y-1',
+        'size-40 rounded-full bg-team-red font-display text-3xl tracking-wide text-ink uppercase shadow-[var(--shadow-buzzer-cap),0_0_0_6px_var(--ink),0_0_0_10px_var(--team),0_10px_0_6px_var(--ink),0_0_32px_var(--team)] outline-none focus-visible:ring-4 focus-visible:ring-ring active:translate-y-1',
         TEAM_COLOURS[team].team,
       )}
     >

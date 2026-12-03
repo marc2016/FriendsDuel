@@ -57,6 +57,10 @@ export function playersIn(page: Page, team: 'Rot' | 'Blau') {
   return page.getByRole('region', { name: `Team ${team}` }).getByTestId('nickname')
 }
 
+export function figureIn(page: Page, team: 'Rot' | 'Blau', nickname: string) {
+  return page.getByRole('region', { name: `Team ${team}` }).getByRole('img', { name: nickname })
+}
+
 export function playlistOf(page: Page) {
   return page.getByRole('region', { name: 'Playlist' })
 }

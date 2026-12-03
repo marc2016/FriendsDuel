@@ -151,8 +151,8 @@ function scoreShown(points: string) {
   return within(screen.getByRole('region', { name: 'Punktestand' })).getByText(points)
 }
 
-function seatOf(nickname: string) {
-  return screen.getByText(nickname).closest('li')
+function motionOf(nickname: string) {
+  return within(screen.getByRole('img', { name: nickname })).getByTestId('avatar-motion')
 }
 
 describe('App', () => {
@@ -1285,18 +1285,18 @@ describe('App', () => {
     expect(screen.getByTestId('confetti')).toBeInTheDocument()
   })
 
-  it('pops the seat of a player who joins while the lobby is shown', () => {
+  it('lets the figure of a player who joins while the lobby is shown jump onto the podium', () => {
     render(<App />)
     act(() => FakeWebSocket.latest.receive(LOBBY_OF_ANNA_AND_BEN))
 
     act(() => FakeWebSocket.latest.receive(LOBBY_AFTER_CLEO_JOINED))
 
-    expect(seatOf('Cleo')).toHaveClass('motion-safe:animate-pop')
-    expect(seatOf('Anna')).not.toHaveClass('motion-safe:animate-pop')
-    expect(seatOf('Ben')).not.toHaveClass('motion-safe:animate-pop')
+    expect(motionOf('Cleo')).toHaveClass('motion-safe:animate-avatar-jump')
+    expect(motionOf('Anna')).not.toHaveClass('motion-safe:animate-avatar-jump')
+    expect(motionOf('Ben')).not.toHaveClass('motion-safe:animate-avatar-jump')
   })
 
-  it('pops no seat when the page is loaded again into a lobby with players', () => {
+  it('lets no figure jump when the page is loaded again into a lobby with players', () => {
     const firstVisit = render(<App />)
     act(() => FakeWebSocket.latest.receive(LOBBY_OF_ANNA_AND_BEN))
     act(() => FakeWebSocket.latest.receive(LOBBY_AFTER_CLEO_JOINED))
@@ -1306,11 +1306,11 @@ describe('App', () => {
     act(() => FakeWebSocket.latest.receive(LOBBY_AFTER_CLEO_JOINED))
 
     for (const nickname of ['Anna', 'Ben', 'Cleo']) {
-      expect(seatOf(nickname)).not.toHaveClass('motion-safe:animate-pop')
+      expect(motionOf(nickname)).not.toHaveClass('motion-safe:animate-avatar-jump')
     }
   })
 
-  it('pops no seat when the view after reconnecting shows a player who joined meanwhile', () => {
+  it('lets no figure jump when the view after reconnecting shows a player who joined meanwhile', () => {
     vi.useFakeTimers()
     try {
       render(<App />)
@@ -1322,13 +1322,13 @@ describe('App', () => {
       act(() => FakeWebSocket.latest.open())
       act(() => FakeWebSocket.latest.receive(LOBBY_AFTER_CLEO_JOINED))
 
-      expect(seatOf('Cleo')).not.toHaveClass('motion-safe:animate-pop')
+      expect(motionOf('Cleo')).not.toHaveClass('motion-safe:animate-avatar-jump')
     } finally {
       vi.useRealTimers()
     }
   })
 
-  it('pops no seat when the first view of another room arrives after leaving a room', () => {
+  it('lets no figure jump when the first view of another room arrives after leaving a room', () => {
     render(<App />)
     act(() => FakeWebSocket.latest.receive(LOBBY_OF_ANNA_AND_BEN))
     act(() => FakeWebSocket.latest.receive({ type: 'roomLeft' }))
@@ -1340,7 +1340,7 @@ describe('App', () => {
       }),
     )
 
-    expect(seatOf('Cleo')).not.toHaveClass('motion-safe:animate-pop')
+    expect(motionOf('Cleo')).not.toHaveClass('motion-safe:animate-avatar-jump')
   })
 
   it('lets the announcement of the round pop when the round starts', () => {

@@ -113,6 +113,45 @@ describe('ResultPage', () => {
     expect(red.getByTestId('stage-lights')).toBeInTheDocument()
   })
 
+  it('shows the viewer the compact podium of the own team under the score', () => {
+    render(
+      <ResultPage
+        settingsControls={ignoredSettingsControls()}
+        room={roomWithResult}
+        onReturnToLobby={vi.fn()}
+      />,
+    )
+
+    const podium = screen.getByRole('region', { name: 'Team Blau' })
+    expect(podium).toHaveAttribute('data-size', 'compact')
+    expect(within(podium).getByRole('img', { name: 'Ben' })).toBeInTheDocument()
+    expect(screen.queryByRole('region', { name: 'Team Rot' })).toBeNull()
+  })
+
+  it('highlights the podium of the viewer when the own team won, not when it lost', () => {
+    const { unmount } = render(
+      <ResultPage
+        settingsControls={ignoredSettingsControls()}
+        room={seenBy(roomWithResult, 'Anna')}
+        onReturnToLobby={vi.fn()}
+      />,
+    )
+    const winners = screen.getByRole('region', { name: 'Team Rot' })
+    expect(within(winners).getByTestId('stage-lights')).toBeInTheDocument()
+    unmount()
+
+    render(
+      <ResultPage
+        settingsControls={ignoredSettingsControls()}
+        room={roomWithResult}
+        onReturnToLobby={vi.fn()}
+      />,
+    )
+
+    const losers = screen.getByRole('region', { name: 'Team Blau' })
+    expect(within(losers).queryByTestId('stage-lights')).toBeNull()
+  })
+
   it('shows the final score and a draw when both teams have the same points', () => {
     const draw: MatchView = {
       ...finalMatch,

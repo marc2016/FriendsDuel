@@ -17,6 +17,11 @@ class WebSocketConfig implements WebSocketConfigurer {
 
   @Override
   public void registerWebSocketHandlers(WebSocketHandlerRegistry registry) {
-    registry.addHandler(roomSocketHandler, "/ws");
+    // The interceptor replaces Spring's same-origin check, which compares the scheme too and so
+    // turns away every browser behind a proxy that ends HTTPS.
+    registry
+        .addHandler(roomSocketHandler, "/ws")
+        .setAllowedOriginPatterns("*")
+        .addInterceptors(new SameHostOrigin());
   }
 }

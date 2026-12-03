@@ -194,7 +194,7 @@ Danach geht `PlayerActed` mit dem gekürzten Text an die Runde.
 
 | Stelle | Neu |
 |---|---|
-| `PhoneViewProps` | `content`, `allowedActions: RoundAction[]`, `act(action, input?: { text?: string; choice?: number })` |
+| `PhoneViewProps` | `content`, `allowedActions: RoundAction[]`, `act(action, input?: { text?: string; choice?: number })`, `problem?: string` (die letzte Ablehnung für dieses Gerät, solange die Runde läuft; ein Rundentyp gibt sie an sein eigenes `AnswerField` weiter) |
 | `SettingsFieldsProps` | `settings`, `onChange`, `idPrefix`, `choices` (Entscheidung 3) |
 | `RoundTypeBlocks` | optional `answerField: { placeholder, maxLength }` für das Antwortfeld der Plattform; ohne Angabe „Antwort eingeben“ und 200 |
 | `AnswerField` (neu, `web/src/components/`) | Textfeld mit „Abschicken“, sendet über eine übergebene Funktion. Nach einer Ablehnung bleiben Text und Meldung stehen; mit der nächsten Sicht der Runde nach dem Absenden leert es sich. Rundentypen dürfen es für eigene Eingaben wie Vorschläge wiederverwenden |

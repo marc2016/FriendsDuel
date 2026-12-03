@@ -3,6 +3,8 @@ import { Label } from '@/components/ui/label'
 import { NativeSelect } from '@/components/ui/native-select'
 import type { SurveyBoardChoices, SurveyBoardSettings } from '@/generated/messages'
 import type { RoundTypeBlocks, SettingsFieldsProps } from '@/rounds/roundTypes'
+import { SurveyBoardPhoneView } from '@/rounds/surveyBoard/SurveyBoardPhoneView'
+import { SurveyBoardSpectatorView } from '@/rounds/surveyBoard/SurveyBoardSpectatorView'
 
 const BOARD_SIZES = [3, 4, 5, 6, 7, 8]
 
@@ -129,6 +131,7 @@ function SurveyBoardSettingsFields({ settings, onChange, idPrefix, choices }: Se
 export const surveyBoard: RoundTypeBlocks = {
   summary: (settings) => summary(settings as SurveyBoardSettings),
   SettingsFields: SurveyBoardSettingsFields,
-  PhoneView: () => null,
-  SpectatorView: () => null,
+  PhoneView: SurveyBoardPhoneView,
+  answerField: { placeholder: 'Antwort eingeben', maxLength: 80 },
+  SpectatorView: SurveyBoardSpectatorView,
 }

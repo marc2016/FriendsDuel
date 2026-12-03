@@ -1,0 +1,301 @@
+import { render, screen, within } from '@testing-library/react'
+import type {
+  RoomView,
+  RoundAction,
+  SurveyBoardResult,
+  SurveyBoardSlot,
+  SurveyBoardView,
+} from '@/generated/messages'
+import { ShowMomentsContext, type NumberedShowMoment } from '@/connection/showMoments'
+import { MatchPage } from '@/pages/MatchPage'
+import { ignoredInterventions, ignoredSettingsControls, seenBy } from '@/test/rooms'
+import { surveyBoard } from './surveyBoard'
+
+function hidden(position: number): SurveyBoardSlot {
+  return { position, revealed: false, text: null, points: null }
+}
+
+const annaCounters: SurveyBoardView = {
+  phase: 'FACEOFF_ANSWER',
+  questionNumber: 1,
+  questionCount: 2,
+  question: 'Nenne etwas, das man morgens als Erstes macht.',
+  slots: [
+    hidden(1),
+    hidden(2),
+    { position: 3, revealed: true, text: 'Kaffee kochen', points: 17 },
+    hidden(4),
+    hidden(5),
+    hidden(6),
+  ],
+  front: { RED: 'Anna', BLUE: 'Cem' },
+  actor: 'Anna',
+  pot: 17,
+  strikes: 0,
+  controlTeam: null,
+  lastResult: {
+    player: 'Cem',
+    input: 'Kaffee',
+    outcome: 'HIT',
+    position: 3,
+    text: 'Kaffee kochen',
+    points: 17,
+  },
+  rankToBeat: 3,
+}
+
+const doraAtTurnForBlue: SurveyBoardView = {
+  ...annaCounters,
+  phase: 'TEAM_TURN',
+  actor: 'Dora',
+  strikes: 1,
+  controlTeam: 'BLUE',
+  lastResult: {
+    player: 'Ben',
+    input: 'Duschen',
+    outcome: 'STRIKE',
+    position: null,
+    text: null,
+    points: null,
+  },
+  rankToBeat: null,
+}
+
+const noSlot = { position: null, text: null, points: null }
+
+const benAtTurnForRed: SurveyBoardView = {
+  ...doraAtTurnForBlue,
+  front: { RED: 'Anna', BLUE: 'Cem' },
+  actor: 'Ben',
+  controlTeam: 'RED',
+}
+
+function renderMatchSeenBy(nickname: string, allowedActions: RoundAction[]) {
+  const room: RoomView = {
+    type: 'roomView',
+    code: 'K7PQM',
+    phase: 'ROUND',
+    serverTime: 1_000_000,
+    maxPlayers: 12,
+    playlist: [{ roundType: 'surveyBoard', settings: {}, multiplier: 1 }],
+    roundTypes: [],
+    teams: [
+      {
+        id: 'RED',
+        name: 'Rot',
+        players: ['Anna', 'Ben', 'Carla'].map((player) => ({
+          nickname: player,
+          admin: player === 'Anna',
+          self: false,
+          connected: true,
+        })),
+      },
+      {
+        id: 'BLUE',
+        name: 'Blau',
+        players: [{ nickname: 'Cem', admin: false, self: false, connected: true }],
+      },
+    ],
+    match: {
+      scores: [
+        { team: 'RED', name: 'Rot', points: 0 },
+        { team: 'BLUE', name: 'Blau', points: 0 },
+      ],
+      round: {
+        number: 1,
+        count: 1,
+        multiplier: 1,
+        roundType: 'surveyBoard',
+        timeLimitStart: 995_000,
+        deadline: 1_035_000,
+        atTurn: ['Ben'],
+        everyoneAtTurn: false,
+        allowedActions,
+        content: benAtTurnForRed,
+      },
+      winner: null,
+      upcoming: null,
+      ready: [],
+      pause: null,
+      roundSkipped: false,
+      rounds: [],
+      corrections: [],
+    },
+  }
+  return render(
+    <MatchPage
+      room={seenBy(room, nickname)}
+      serverClockOffset={0}
+      onBuzz={vi.fn()}
+      onAct={vi.fn()}
+      interventions={ignoredInterventions()}
+      settingsControls={ignoredSettingsControls()}
+    />,
+  )
+}
+
+function renderPhoneView(content: SurveyBoardView = annaCounters) {
+  return render(<surveyBoard.PhoneView content={content} allowedActions={[]} act={vi.fn()} />)
+}
+
+describe('surveyBoard views', () => {
+  it('shows which question of how many and its text on the phone', () => {
+    renderPhoneView()
+
+    expect(screen.getByText('Frage 1 von 2')).toBeInTheDocument()
+    expect(
+      screen.getByRole('heading', { name: 'Nenne etwas, das man morgens als Erstes macht.' }),
+    ).toBeInTheDocument()
+  })
+  it('shows hidden slots only with their number and revealed slots with text and points', () => {
+    renderPhoneView()
+
+    const slots = within(screen.getByRole('list', { name: 'Brett' })).getAllByRole('listitem')
+    expect(slots.map((slot) => slot.textContent)).toEqual([
+      '1',
+      '2',
+      '3Kaffee kochen17',
+      '4',
+      '5',
+      '6',
+    ])
+  })
+  it('shows the pot, the strikes and the team in control', () => {
+    renderPhoneView(doraAtTurnForBlue)
+
+    expect(screen.getByText('Topf: 17')).toBeInTheDocument()
+    expect(screen.getByText('Strikes: 1')).toBeInTheDocument()
+    expect(screen.getByText('Kontrolle: Team Blau')).toBeInTheDocument()
+  })
+  it('names the two front players, who answers and the place to beat in a counter', () => {
+    renderPhoneView()
+
+    expect(screen.getByText('Vorne: Anna (Rot) gegen Cem (Blau)')).toBeInTheDocument()
+    expect(screen.getByText('Anna antwortet')).toBeInTheDocument()
+    expect(screen.getByText('Zu schlagen: Platz 3')).toBeInTheDocument()
+  })
+  it.each([
+    [{ phase: 'INTRO', actor: null }, 'Gleich geht’s los'],
+    [{ phase: 'BUZZING', actor: null }, 'Anna und Cem buzzern'],
+    [{ phase: 'TEAM_TURN', actor: 'Dora' }, 'Dora ist am Zug'],
+    [{ phase: 'VERDICT', actor: 'Dora' }, 'Als Nächstes: Dora'],
+  ] as const)('says who acts in the phase %o', (phaseAndActor, sentence) => {
+    renderPhoneView({ ...annaCounters, ...phaseAndActor, rankToBeat: null })
+
+    expect(screen.getByText(sentence)).toBeInTheDocument()
+  })
+  it.each<[SurveyBoardResult, string]>([
+    [annaCounters.lastResult!, 'Cem: „Kaffee“ – Platz 3 „Kaffee kochen“ mit 17 Punkten'],
+    [
+      { ...noSlot, player: 'Cem', input: 'Fahrrad fahren', outcome: 'MISS' },
+      'Cem: „Fahrrad fahren“ – nicht auf dem Brett',
+    ],
+    [{ ...noSlot, player: 'Ben', input: 'Duschen', outcome: 'STRIKE' }, 'Ben: „Duschen“ – Strike'],
+    [{ ...noSlot, player: 'Cem', input: null, outcome: 'TIME_UP' }, 'Cem: Zeit abgelaufen'],
+    [
+      { ...noSlot, player: 'Anna', input: 'Kaffee', outcome: 'ALREADY_REVEALED', position: 3 },
+      'Anna: „Kaffee“ – schon aufgedeckt (Platz 3)',
+    ],
+  ])('shows the result of the last input %#', (lastResult, sentence) => {
+    renderPhoneView({ ...annaCounters, lastResult })
+
+    expect(screen.getByRole('status')).toHaveTextContent(sentence)
+  })
+  it('lets the platform answer field ask for an answer of at most 80 characters', () => {
+    expect(surveyBoard.answerField).toEqual({ placeholder: 'Antwort eingeben', maxLength: 80 })
+  })
+  it('shows the player at turn question, board, pot, strikes and an answer field, but not Carla', () => {
+    const ben = renderMatchSeenBy('Ben', ['ANSWER'])
+
+    expect(screen.getByRole('heading', { name: annaCounters.question! })).toBeInTheDocument()
+    expect(screen.getByRole('list', { name: 'Brett' })).toBeInTheDocument()
+    expect(screen.getByText('Topf: 17')).toBeInTheDocument()
+    expect(screen.getByText('Strikes: 1')).toBeInTheDocument()
+    expect(screen.getByRole('textbox', { name: 'Antwort' })).toHaveAttribute(
+      'placeholder',
+      'Antwort eingeben',
+    )
+    ben.unmount()
+
+    renderMatchSeenBy('Carla', [])
+
+    expect(screen.queryByRole('textbox', { name: 'Antwort' })).toBeNull()
+  })
+  it('shows the TV the question, board, pot and last result in a container filling its slot', () => {
+    const { container } = render(<surveyBoard.SpectatorView content={doraAtTurnForBlue} />)
+
+    expect(container.firstChild).toHaveClass('h-full', 'w-full', '[container-type:size]')
+    expect(screen.getByText('Frage 1 von 2')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: annaCounters.question! })).toBeInTheDocument()
+    expect(
+      within(screen.getByRole('list', { name: 'Brett' })).getAllByRole('listitem'),
+    ).toHaveLength(6)
+    expect(screen.getByText('Topf: 17')).toBeInTheDocument()
+    expect(screen.getByText('Kontrolle: Team Blau')).toBeInTheDocument()
+    expect(screen.getByText('Dora ist am Zug')).toBeInTheDocument()
+    expect(screen.getByRole('status')).toHaveTextContent('Ben: „Duschen“ – Strike')
+  })
+  it('lets the slot that was just revealed pop up', () => {
+    const revealed: NumberedShowMoment = {
+      id: 1,
+      moment: {
+        type: 'roundEffect',
+        roundType: 'surveyBoard',
+        effect: { type: 'revealed', position: 3 },
+      },
+    }
+
+    render(
+      <ShowMomentsContext value={[revealed]}>
+        <surveyBoard.SpectatorView content={annaCounters} />
+      </ShowMomentsContext>,
+    )
+
+    const slots = within(screen.getByRole('list', { name: 'Brett' })).getAllByRole('listitem')
+    expect(slots[2]).toHaveClass('motion-safe:animate-pop')
+    expect(slots[0]).not.toHaveClass('motion-safe:animate-pop')
+  })
+  it('lets the line with who buzzed first pop up', () => {
+    const buzzed: NumberedShowMoment = {
+      id: 1,
+      moment: {
+        type: 'roundEffect',
+        roundType: 'surveyBoard',
+        effect: { type: 'buzzed', player: 'Cem' },
+      },
+    }
+
+    render(
+      <ShowMomentsContext value={[buzzed]}>
+        <surveyBoard.PhoneView
+          content={{ ...annaCounters, actor: 'Cem', rankToBeat: null, lastResult: null }}
+          allowedActions={[]}
+          act={vi.fn()}
+        />
+      </ShowMomentsContext>,
+    )
+
+    expect(screen.getByText('Cem antwortet')).toHaveClass('motion-safe:animate-pop')
+  })
+  it('says that the catalog had no question for a round without questions', () => {
+    const { container } = render(
+      <surveyBoard.SpectatorView
+        content={{
+          ...annaCounters,
+          phase: 'DONE',
+          questionNumber: 0,
+          questionCount: 0,
+          question: null,
+          slots: [],
+          front: {},
+          actor: null,
+          pot: 0,
+          lastResult: null,
+          rankToBeat: null,
+        }}
+      />,
+    )
+
+    expect(container).toHaveTextContent(/^Der Fragenkatalog hatte keine Frage für diese Runde\.$/)
+  })
+})

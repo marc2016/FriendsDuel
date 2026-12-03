@@ -7,6 +7,7 @@ import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Team;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEvent;
+import de.friendsduel.round.RoundInput;
 import de.friendsduel.round.RoundStart;
 import de.friendsduel.round.RoundStep;
 import de.friendsduel.round.RoundType;
@@ -19,6 +20,7 @@ import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import org.jspecify.annotations.Nullable;
 import org.springframework.stereotype.Component;
 
@@ -26,6 +28,7 @@ import org.springframework.stereotype.Component;
 class SurveyBoardRoundType implements RoundType<SurveyBoardSettings, SurveyBoard> {
 
   private static final Duration CATEGORIES_STAY_FRESH = Duration.ofMinutes(1);
+  private static final int MAX_ANSWER_LENGTH = 80;
 
   private record ReadCategories(List<CatalogCategory> categories, Instant readAt) {}
 
@@ -90,32 +93,53 @@ class SurveyBoardRoundType implements RoundType<SurveyBoardSettings, SurveyBoard
 
   @Override
   public SurveyBoard start(SurveyBoardSettings settings, RoundStart start) {
-    return new SurveyBoard(settings);
+    List<BoardQuestion> questions =
+        catalog
+            .pick(Optional.ofNullable(settings.category()), settings.questions(), Set.of())
+            .stream()
+            .map(question -> BoardQuestion.of(question, settings.boardSize()))
+            .toList();
+    questions.forEach(question -> catalog.markAsked(question.id()));
+    return SurveyBoard.first(settings, start.teams(), questions, start.at(), start.seed());
   }
 
   @Override
   public RoundStep<SurveyBoard> handle(SurveyBoard state, RoundEvent event) {
-    return RoundStep.withoutEffects(state);
+    return state.handle(event);
   }
 
   @Override
   public boolean allows(SurveyBoard state, Nickname player, RoundAction action) {
-    return false;
+    return state.allows(player, action);
   }
 
   @Override
-  public Record viewFor(SurveyBoard state, Viewer viewer) {
-    return state;
+  public void checkInput(SurveyBoard state, Nickname player, RoundAction action, RoundInput input) {
+    if (action == RoundAction.ANSWER
+        && input.text() != null
+        && input.text().length() > MAX_ANSWER_LENGTH) {
+      throw new RejectionException("Die Antwort ist zu lang.");
+    }
+  }
+
+  @Override
+  public SurveyBoardView viewFor(SurveyBoard state, Viewer viewer) {
+    return state.view();
   }
 
   @Override
   public Optional<TimeLimit> timeLimit(SurveyBoard state) {
-    return Optional.empty();
+    return state.timeLimit();
+  }
+
+  @Override
+  public Optional<Instant> wakeUpAt(SurveyBoard state) {
+    return state.wakeUpAt();
   }
 
   @Override
   public Optional<Map<Team, Integer>> pointsOnceOver(SurveyBoard state) {
-    return Optional.of(Map.of());
+    return state.isOver() ? Optional.of(Map.of()) : Optional.empty();
   }
 
   private List<CatalogCategory> categories() {

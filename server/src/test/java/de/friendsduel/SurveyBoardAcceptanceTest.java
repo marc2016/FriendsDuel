@@ -1,19 +1,201 @@
 package de.friendsduel;
 
+import static de.friendsduel.BrowserConnection.skipViews;
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.time.Duration;
+import java.util.Comparator;
+import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
+import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.boot.test.web.server.LocalServerPort;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Primary;
+import org.springframework.jdbc.core.simple.JdbcClient;
 import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.json.JsonMapper;
 
 @SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT)
 class SurveyBoardAcceptanceTest {
 
+  private static final JsonMapper JSON = JsonMapper.builder().build();
+  private static final String TWO_QUESTIONS =
+      """
+      {"questions":2,"category":null,"categoryName":null,"boardSize":null,"buzzSeconds":15,
+       "faceoffAnswerSeconds":25,"turnSeconds":40,"stealSeconds":60,"stealEnabled":true}
+      """;
+  private static final Duration INTRO = Duration.ofSeconds(3);
+  private static final Duration VERDICT = Duration.ofSeconds(3);
+
+  @TestConfiguration
+  static class ArtificialTimeProvided {
+
+    @Bean
+    @Primary
+    ArtificialTime artificialTime() {
+      return new ArtificialTime();
+    }
+  }
+
   @LocalServerPort private int port;
+  @Autowired private ArtificialTime time;
+  @Autowired private JdbcClient jdbc;
+
+  @Test
+  void
+      duelOverActInRoundRevealsTheHitSlotToEveryoneWhileNoDeviceReceivesHiddenSlotsOrTheLaterQuestion()
+          throws Exception {
+    try (var anna = BrowserConnection.open(port);
+        var ben = BrowserConnection.open(port);
+        var screen = BrowserConnection.open(port)) {
+      BrowserConnection[] everyone = {anna, ben, screen};
+      startSurveyBoardOfAnnaInRedAndBenInBlueWatchedByAScreen(anna, ben, screen, TWO_QUESTIONS);
+      List<JsonNode> asked = questionsAskedLast();
+      time.advanceBy(INTRO);
+      String questionText = contentIn(ben.nextView()).get("question").asString();
+      skipViews(1, anna, screen);
+      JsonNode current = questionWithText(asked, questionText);
+      JsonNode later = asked.stream().filter(question -> question != current).findFirst().get();
+      ben.actInRound("BUZZ", null, null);
+      skipViews(1, everyone);
+
+      ben.actInRound("ANSWER", answerAt(current, 2).get("text").asString(), null);
+
+      for (var device : everyone) {
+        JsonNode content = contentIn(device.nextView());
+        JsonNode secondSlot = content.get("slots").get(1);
+        assertThat(secondSlot.get("revealed").asBoolean()).isTrue();
+        assertThat(secondSlot.get("text").asString())
+            .isEqualTo(answerAt(current, 2).get("text").asString());
+        assertThat(secondSlot.get("points").asInt())
+            .isEqualTo(answerAt(current, 2).get("points").asInt());
+        assertThat(content.get("lastResult").get("player").asString()).isEqualTo("Ben");
+        assertThat(content.get("lastResult").get("outcome").asString()).isEqualTo("HIT");
+      }
+      time.advanceBy(VERDICT);
+      skipViews(1, everyone);
+      anna.actInRound("ANSWER", "Zzzz Quatsch", null);
+      skipViews(1, everyone);
+      time.advanceBy(VERDICT);
+      for (var device : everyone) {
+        assertThat(contentIn(device.nextView()).get("controlTeam").asString()).isEqualTo("BLUE");
+      }
+      for (var device : everyone) {
+        assertNothingHiddenIn(device.everythingReceived(), current, later);
+      }
+    }
+  }
+
+  @Test
+  void onlySpacesOrMoreThan80CharactersAreRejectedWithoutBeingCountedAndThePlayerStaysAtTurn()
+      throws Exception {
+    try (var anna = BrowserConnection.open(port);
+        var ben = BrowserConnection.open(port);
+        var screen = BrowserConnection.open(port)) {
+      startSurveyBoardOfAnnaInRedAndBenInBlueWatchedByAScreen(anna, ben, screen, TWO_QUESTIONS);
+      time.advanceBy(INTRO);
+      skipViews(1, anna, ben, screen);
+      ben.actInRound("BUZZ", null, null);
+      skipViews(1, anna, ben, screen);
+      anna.skipEverythingSoFar();
+
+      ben.actInRound("ANSWER", "   ", null);
+      JsonNode onlySpaces = ben.nextRejection();
+      ben.actInRound("ANSWER", "a".repeat(81), null);
+      JsonNode tooLong = ben.nextRejection();
+
+      assertThat(onlySpaces.get("message").asString()).isEqualTo("Bitte gib eine Antwort ein.");
+      assertThat(tooLong.get("message").asString()).isEqualTo("Die Antwort ist zu lang.");
+      anna.expectNoFurtherMessage();
+      ben.actInRound("ANSWER", "Zzzz Quatsch", null);
+      JsonNode lastResult = contentIn(ben.nextView()).get("lastResult");
+      assertThat(lastResult.get("player").asString()).isEqualTo("Ben");
+      assertThat(lastResult.get("input").asString()).isEqualTo("Zzzz Quatsch");
+    }
+  }
+
+  private static void assertNothingHiddenIn(
+      List<String> received, JsonNode current, JsonNode later) {
+    String everything = String.join("\n", received);
+    assertThat(everything).doesNotContain(later.get("question").asString());
+    List<JsonNode> answers = sortedAnswers(current);
+    for (int position = 1; position <= answers.size(); position++) {
+      if (position != 2) {
+        assertThat(everything)
+            .doesNotContain("\"" + answers.get(position - 1).get("text").asString() + "\"");
+      }
+    }
+    for (String message : received) {
+      JsonNode round = JSON.readTree(message).path("match").path("round");
+      round
+          .path("content")
+          .path("slots")
+          .valueStream()
+          .filter(slot -> !slot.get("revealed").asBoolean())
+          .forEach(slot -> {
+            assertThat(slot.get("text").isNull()).isTrue();
+            assertThat(slot.get("points").isNull()).isTrue();
+          });
+    }
+  }
+
+  private void startSurveyBoardOfAnnaInRedAndBenInBlueWatchedByAScreen(
+      BrowserConnection anna, BrowserConnection ben, BrowserConnection screen, String settings)
+      throws Exception {
+    String code = anna.openRoom("Anna");
+    ben.joinRoom(code, "Ben", "BLUE");
+    anna.nextView();
+    screen.watchRoom(code);
+    anna.addPlaylistEntry("surveyBoard", settings);
+    skipViews(1, anna, ben, screen);
+    anna.startEvening();
+    for (var device : new BrowserConnection[] {anna, ben, screen}) {
+      device.nextMessageOfType("roundStarted");
+    }
+  }
+
+  private List<JsonNode> questionsAskedLast() {
+    return jdbc
+        .sql(
+            """
+            SELECT content::text FROM questions JOIN question_usage ON question_id = id
+            WHERE last_asked_at = (SELECT max(last_asked_at) FROM question_usage)
+            """)
+        .query(String.class)
+        .list()
+        .stream()
+        .map(JSON::readTree)
+        .toList();
+  }
+
+  private static JsonNode questionWithText(List<JsonNode> questions, String text) {
+    return questions.stream()
+        .filter(question -> question.get("question").asString().equals(text))
+        .findFirst()
+        .orElseThrow();
+  }
+
+  private static JsonNode answerAt(JsonNode question, int position) {
+    return sortedAnswers(question).get(position - 1);
+  }
+
+  private static List<JsonNode> sortedAnswers(JsonNode question) {
+    return question
+        .get("answers")
+        .valueStream()
+        .sorted(
+            Comparator.comparingInt((JsonNode answer) -> answer.get("points").asInt()).reversed())
+        .toList();
+  }
+
+  private static JsonNode contentIn(JsonNode view) {
+    return view.get("match").get("round").get("content");
+  }
 
   @Test
   void roomAdminAddsTheSurveyBoardAndTheEntryStartsWithItsDefaultSettings() throws Exception {

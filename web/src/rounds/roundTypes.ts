@@ -1,6 +1,7 @@
 import type { ComponentType } from 'react'
 import type { PlaylistEntryView, RoundAction, RoundTypeView, RoundView } from '@/generated/messages'
 import { testRound } from '@/rounds/testRound'
+import { surveyBoard } from '@/rounds/surveyBoard'
 
 export type RoundSettings = PlaylistEntryView['settings']
 
@@ -46,6 +47,7 @@ export type RoundTypeBlocks = {
 
 export const ROUND_TYPE_BLOCKS: Partial<Record<string, RoundTypeBlocks>> = {
   testRound,
+  surveyBoard,
 }
 
 export function nameOfRoundType(roundTypes: RoundTypeView[], roundType: string) {

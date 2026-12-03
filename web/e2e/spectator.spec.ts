@@ -1,4 +1,4 @@
-import { expect, test, type BrowserContext, type Page } from '@playwright/test'
+import { expect, test, type BrowserContext, type Page, type WebSocketRoute } from '@playwright/test'
 import { installFakeAudioContext, namesOf } from '../src/test/FakeAudioContext'
 import {
   addTestRound,
@@ -10,6 +10,7 @@ import {
   openRoom,
   phone,
   playersIn,
+  openSettings,
   roomCode,
   roundStartBandOf,
   scoreboardOf,
@@ -104,6 +105,11 @@ test('on a 1920 × 1080 screen the lobby, a test round and the result fit withou
   await expect(screen.getByText('Runde 1 von 1', { exact: true })).toBeVisible()
   await expect(screen.getByRole('timer', { name: 'Restzeit' })).toBeInViewport({ ratio: 1 })
   await expectAllInViewWithoutScrolling(screen, 'Punktestand', 'Runde', 'Raum-Code')
+  const roundView = (await screen.getByTestId('round-view').boundingBox())!
+  expect(roundView.width).toBeGreaterThanOrEqual(950)
+  expect(roundView.height).toBeGreaterThanOrEqual(650)
+  expect(roundView.width / roundView.height).toBeGreaterThanOrEqual(1.3)
+  expect(roundView.width / roundView.height).toBeLessThanOrEqual(1.55)
   // axe cannot judge text in the middle of the band's animation; the band leaves after two seconds.
   await expect(roundStartBandOf(screen)).toBeHidden()
   await expectTextContrastOfAtLeast4_5(screen, SCORE_DIGITS)
@@ -112,9 +118,180 @@ test('on a 1920 × 1080 screen the lobby, a test round and the result fit withou
   await expect(screen.getByRole('heading', { name: 'Blau gewinnt' })).toBeVisible()
   await expect(scoreboardOf(screen)).toHaveText(/Rot\s*0.*Blau\s*30/)
   await expectAllInViewWithoutScrolling(screen, 'Punktestand', 'Letzte Runde', 'Raum-Code')
+  const podiumOfRed = (await screen.getByRole('region', { name: 'Team Rot' }).boundingBox())!
+  const podiumOfBlue = (await screen.getByRole('region', { name: 'Team Blau' }).boundingBox())!
+  const lastRound = (await screen.getByRole('region', { name: 'Letzte Runde' }).boundingBox())!
+  expect(podiumOfRed.x + podiumOfRed.width).toBeLessThanOrEqual(lastRound.x)
+  expect(lastRound.x + lastRound.width).toBeLessThanOrEqual(podiumOfBlue.x)
   // Confetti falls over the text for four seconds after the result.
   await expect(screen.getByTestId('confetti')).toBeHidden({ timeout: 6_000 })
   await expectTextContrastOfAtLeast4_5(screen, SCORE_DIGITS)
+})
+
+test('with twelve players, eight of them in team red, a 1920 × 1080 television stands all figures with nicknames on the podium of red on the left and of blue on the right, the test round in the middle between them, without scrolling', async ({
+  browser,
+}) => {
+  test.setTimeout(90_000)
+  const anna = await phone(browser)
+  await openRoom(anna, 'Anna', 'Rot')
+  const red = ['Anna']
+  const blue: string[] = []
+  for (let place = 2; place <= 12; place++) {
+    const player = await phone(browser)
+    const nickname = place === 2 ? 'Maximilian-Alexander' : `Kandidat ${place}`
+    const team = place <= 8 ? 'Rot' : 'Blau'
+    await followInvitation(player, anna)
+    await joinRoom(player, nickname, team)
+    ;(team === 'Rot' ? red : blue).push(nickname)
+  }
+  await expect(playersIn(anna, 'Blau')).toHaveCount(4)
+  const screen = await (await device(browser, TELEVISION)).newPage()
+  await watch(screen, anna)
+  await addTestRound(anna, 30)
+
+  await anna.getByRole('button', { name: 'Abend starten' }).click()
+
+  await expect(screen.getByText('Runde 1 von 1', { exact: true })).toBeVisible()
+  await expect(playersIn(screen, 'Rot')).toHaveText(red)
+  await expect(playersIn(screen, 'Blau')).toHaveText(blue)
+  await expect(roundStartBandOf(screen)).toBeHidden()
+  await expectAllInViewWithoutScrolling(
+    screen,
+    'Team Rot',
+    'Team Blau',
+    'Punktestand',
+    'Runde',
+    'Raum-Code',
+  )
+  for (const figure of await screen
+    .getByRole('region', { name: 'Punktestand' })
+    .getByRole('img')
+    .all()) {
+    await expect(figure).toBeInViewport({ ratio: 1 })
+  }
+  const podiumOfRed = (await screen.getByRole('region', { name: 'Team Rot' }).boundingBox())!
+  const podiumOfBlue = (await screen.getByRole('region', { name: 'Team Blau' }).boundingBox())!
+  const roundView = (await screen.getByTestId('round-view').boundingBox())!
+  expect(podiumOfRed.x + podiumOfRed.width).toBeLessThanOrEqual(roundView.x)
+  expect(roundView.x + roundView.width).toBeLessThanOrEqual(podiumOfBlue.x)
+  for (const shownByTheFrame of [
+    screen.getByText(/^Am Zug/),
+    screen.getByRole('timer', { name: 'Restzeit' }),
+    screen.getByText('Runde 1 von 1', { exact: true }),
+  ]) {
+    const box = (await shownByTheFrame.boundingBox())!
+    expect(overlap(box, podiumOfRed) || overlap(box, podiumOfBlue)).toBe(false)
+  }
+  expect(await screen.getByTestId('round-view').locator('> *').boundingBox()).toEqual(roundView)
+})
+
+type SeenRoomView = { type: string; phase: string; match: { round: object } }
+
+// The test round lets everybody act at once, so the turn is handed on in the views the screen sees.
+async function turnHandedOnBeforeTheScreenOf(screen: Page) {
+  let toScreen: WebSocketRoute | undefined
+  let latestView: SeenRoomView | undefined
+  await screen.routeWebSocket(/\/ws$/, (route) => {
+    toScreen = route
+    route.connectToServer().onMessage((message) => {
+      const received = JSON.parse(message as string) as SeenRoomView
+      if (received.type === 'roomView') {
+        latestView = received
+      }
+      route.send(message)
+    })
+  })
+  return async (atTurn: string[]) => {
+    await expect.poll(() => latestView?.phase).toBe('ROUND')
+    const { match } = latestView!
+    toScreen!.send(
+      JSON.stringify({
+        ...latestView,
+        match: { ...match, round: { ...match.round, atTurn, everyoneAtTurn: false } },
+      }),
+    )
+  }
+}
+
+function spotlitFiguresOn(screen: Page) {
+  return screen
+    .getByRole('listitem')
+    .filter({ has: screen.getByTestId('podium-spotlight') })
+    .getByRole('img')
+}
+
+test('the spotlight on the television moves with the turn from figure to figure and stands still on a screen without animations', async ({
+  browser,
+}) => {
+  const anna = await phone(browser)
+  const ben = await phone(browser)
+  const screen = await (await device(browser, TELEVISION)).newPage()
+  const stillScreen = await (
+    await device(browser, { ...TELEVISION, reducedMotion: 'reduce' })
+  ).newPage()
+  const handOnTheTurnOn = [
+    await turnHandedOnBeforeTheScreenOf(screen),
+    await turnHandedOnBeforeTheScreenOf(stillScreen),
+  ]
+  await openRoom(anna, 'Anna', 'Rot')
+  await followInvitation(ben, anna)
+  await joinRoom(ben, 'Ben', 'Blau')
+  await watch(screen, anna)
+  await watch(stillScreen, anna)
+  await addTestRound(anna, 30)
+  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await expect(screen.getByText('Runde 1 von 1', { exact: true })).toBeVisible()
+  await expect(spotlitFiguresOn(screen)).toHaveCount(0)
+
+  for (const handOnTheTurn of handOnTheTurnOn) {
+    await handOnTheTurn(['Anna'])
+  }
+  for (const page of [screen, stillScreen]) {
+    await expect(spotlitFiguresOn(page)).toHaveAccessibleName('Anna')
+  }
+
+  for (const handOnTheTurn of handOnTheTurnOn) {
+    await handOnTheTurn(['Ben'])
+  }
+  for (const page of [screen, stillScreen]) {
+    await expect(spotlitFiguresOn(page)).toHaveAccessibleName('Ben')
+    await expect(page.getByTestId('podium-spotlight')).toBeVisible()
+  }
+  await expect(stillScreen.getByTestId('podium-spotlight')).toHaveCSS('animation-name', 'none')
+  await expect(stillScreen.getByTestId('podium-spotlight')).toHaveCSS('transition-duration', '0s')
+})
+
+test('the hint of a score correction on a 1920 × 1080 television sits at the top of the stage, covering neither the room code nor the points on the podiums nor the round view', async ({
+  browser,
+}) => {
+  const anna = await phone(browser)
+  const ben = await phone(browser)
+  const screen = await (await device(browser, TELEVISION)).newPage()
+  await openRoom(anna, 'Anna', 'Rot')
+  await followInvitation(ben, anna)
+  await joinRoom(ben, 'Ben', 'Blau')
+  await watch(screen, anna)
+  await addTestRound(anna, 30)
+  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await expect(screen.getByText('Runde 1 von 1', { exact: true })).toBeVisible()
+
+  const menu = await openSettings(anna, 'Punkte')
+  await menu.getByLabel('Team').selectOption({ label: 'Rot' })
+  await menu.getByLabel('Punkte dazu (+) oder ab (−)').fill('20')
+  await menu.getByRole('button', { name: 'Korrigieren' }).click()
+
+  const notice = screen.getByText(/^Punkte korrigiert:/)
+  await expect(notice).toBeVisible()
+  const box = (await notice.boundingBox())!
+  const roundView = (await screen.getByTestId('round-view').boundingBox())!
+  expect(box.y + box.height).toBeLessThanOrEqual(roundView.y)
+  for (const covered of [
+    screen.getByRole('region', { name: 'Raum-Code' }),
+    screen.getByRole('group', { name: 'Rot 20' }),
+    screen.getByRole('group', { name: 'Blau 0' }),
+  ]) {
+    expect(overlap(box, (await covered.boundingBox())!)).toBe(false)
+  }
 })
 
 test('two screens follow an evening of two phones, and a screen that lost its connection is back on the current state by itself', async ({

@@ -1,22 +1,31 @@
 import type { CSSProperties } from 'react'
 import { AvatarFigure } from '@/avatar/AvatarFigure'
 import { Badge } from '@/components/Badge'
+import { Trophy } from '@/components/Scoreboard'
 import { PodiumSpotlight } from '@/components/stage/PodiumSpotlight'
 import { StageLights } from '@/components/StageLights'
+import { useShownPoints } from '@/components/useShownPoints'
+import { WinnerSpotlight } from '@/components/WinnerSpotlight'
 import { usePlayerEntered } from '@/connection/entrances'
-import type { PlayerView, Team, TeamView } from '@/generated/messages'
+import type { PlayerView, Team, TeamScoreView, TeamView } from '@/generated/messages'
 import { TEAM_COLOURS } from '@/lib/teamColours'
 import { cn } from '@/lib/utils'
 
 const DESKS: Record<Team, string> = { RED: 'podium-desk-red', BLUE: 'podium-desk-blue' }
 const BOB_STEP_SECONDS = 0.7
 
-type PodiumSize = 'hero' | 'compact'
+type PodiumSize = 'hero' | 'compact' | 'tv'
 
-const SIZES: Record<
-  PodiumSize,
-  { least: number; most: number; nickname: string; badges: string; desk: string; title: string }
-> = {
+type PodiumLook = {
+  least: number
+  most: number
+  nickname: string
+  badges: string
+  desk: string
+  title: string
+}
+
+const SIZES: Record<PodiumSize, PodiumLook> = {
   hero: {
     least: 3,
     most: 6,
@@ -33,6 +42,16 @@ const SIZES: Record<
     desk: 'pt-1 pb-0.5',
     title: 'text-base',
   },
+  tv: {
+    least: 2,
+    most: 4,
+    nickname: 'text-sm lg:text-lg',
+    badges: 'flex-wrap justify-center lg:*:text-base',
+    desk: 'pt-2 pb-1 lg:pt-4 lg:pb-3',
+    // A tighter line leaves the tall glyphs of Anton outside the title band, and contrast audits
+    // then take the band for something covering its own name.
+    title: 'text-xl lg:text-4xl lg:leading-normal',
+  },
 }
 
 // The figures shrink with their number until a row is full and the rest stand in a second row.
@@ -46,9 +65,10 @@ type TeamPodiumProps = {
   size: PodiumSize
   spotlit?: string[]
   winner?: boolean
+  score?: TeamScoreView
 }
 
-export function TeamPodium({ team, size, spotlit = [], winner = false }: TeamPodiumProps) {
+export function TeamPodium({ team, size, spotlit = [], winner = false, score }: TeamPodiumProps) {
   const desk = (
     <div
       data-testid="podium-desk"
@@ -63,8 +83,10 @@ export function TeamPodium({ team, size, spotlit = [], winner = false }: TeamPod
       >
         {team.name}
       </h2>
+      {score && <PodiumScore score={score} winner={winner} />}
     </div>
   )
+  const framedDesk = winner ? <StageLights className="p-1">{desk}</StageLights> : desk
   return (
     <section
       aria-label={`Team ${team.name}`}
@@ -89,8 +111,39 @@ export function TeamPodium({ team, size, spotlit = [], winner = false }: TeamPod
           />
         ))}
       </ul>
-      {winner ? <StageLights className="p-1">{desk}</StageLights> : desk}
+      {score ? (
+        <div role="group" aria-label={`${score.name} ${score.points}`} className="relative">
+          {winner && <WinnerSpotlight />}
+          {framedDesk}
+        </div>
+      ) : (
+        framedDesk
+      )}
     </section>
+  )
+}
+
+function PodiumScore({ score, winner }: { score: TeamScoreView; winner: boolean }) {
+  const { shownPoints, changeId } = useShownPoints(score.team, score.points)
+  return (
+    <p
+      className={cn(
+        'my-1 flex items-center justify-center gap-2 rounded-lg bg-ink px-3 font-display lg:my-3 lg:gap-4',
+        TEAM_COLOURS[score.team].team,
+      )}
+    >
+      {winner && <Trophy />}
+      <span
+        key={changeId ?? 'unchanged'}
+        aria-hidden="true"
+        className={cn(
+          'text-4xl text-(--team) tabular-nums [text-shadow:0_0_10px_var(--team)] lg:text-8xl',
+          changeId !== undefined && 'motion-safe:animate-pop',
+        )}
+      >
+        {shownPoints}
+      </span>
+    </p>
   )
 }
 
@@ -99,7 +152,7 @@ type PodiumSeatProps = {
   team: Team
   place: number
   spotlit: boolean
-  look: { nickname: string; badges: string }
+  look: PodiumLook
 }
 
 function PodiumSeat({ player, team, place, spotlit, look }: PodiumSeatProps) {

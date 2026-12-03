@@ -48,10 +48,12 @@ function TestRoundPhoneView({ content }: PhoneViewProps) {
 
 function TestRoundSpectatorView({ content }: SpectatorViewProps) {
   return (
-    <FirstBuzzer
-      content={content}
-      className="font-display text-4xl tracking-wide wrap-anywhere uppercase lg:text-8xl"
-    />
+    <div className="flex h-full w-full items-center justify-center">
+      <FirstBuzzer
+        content={content}
+        className="font-display text-[12cqmin] tracking-wide wrap-anywhere uppercase"
+      />
+    </div>
   )
 }
 

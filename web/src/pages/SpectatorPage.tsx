@@ -1,4 +1,3 @@
-import { AvatarFigure } from '@/avatar/AvatarFigure'
 import { HowOftenItCounts } from '@/components/HowOftenItCounts'
 import { Logo } from '@/components/Logo'
 import { PauseNotice } from '@/components/PauseNotice'
@@ -6,18 +5,21 @@ import { RemainingTime } from '@/components/RemainingTime'
 import { RoundSkippedNotice } from '@/components/RoundSkippedNotice'
 import { RoundSpectatorView } from '@/components/RoundSpectatorView'
 import { RoundStartBand } from '@/components/RoundStartBand'
-import { Scoreboard } from '@/components/Scoreboard'
+import { LedWall } from '@/components/stage/LedWall'
+import { SpectatorStage } from '@/components/stage/SpectatorStage'
 import { Stage } from '@/components/Stage'
 import { StageLights } from '@/components/StageLights'
 import { Button } from '@/components/ui/button'
-import { usePlayerEntered } from '@/connection/entrances'
-import type { PlayerView, RoomView, Team, TeamView } from '@/generated/messages'
+import type { RoomView } from '@/generated/messages'
 import { whoIsAtTurn } from '@/lib/atTurn'
 import { invitationLink } from '@/lib/invitation'
-import { TEAM_COLOURS } from '@/lib/teamColours'
 import { cn } from '@/lib/utils'
 import { nameOfRoundType, ROUND_TYPE_BLOCKS } from '@/rounds/roundTypes'
 import { useSpectatorSound } from '@/sound/useSpectatorSound'
+
+// The views of the round types size themselves by this area, see docs/rundentypen.md.
+const ROUND_VIEW_AREA =
+  'relative flex min-h-[30svh] flex-1 items-center justify-center [container:round-view/size] lg:min-h-0'
 
 type SpectatorPageProps = {
   room: RoomView
@@ -30,13 +32,15 @@ export function SpectatorPage({ room, serverClockOffset }: SpectatorPageProps) {
     <Stage sweeping>
       <main
         aria-label="Zuschaueransicht"
-        className="flex min-h-dvh flex-col gap-4 p-4 pb-20 lg:h-dvh lg:gap-8 lg:p-10 lg:pb-32"
+        className="flex min-h-dvh flex-col gap-4 p-4 pb-20 lg:h-dvh lg:gap-6 lg:px-10 lg:pt-6 lg:pb-32"
       >
-        {room.phase === 'LOBBY' ? (
-          <SpectatorLobby room={room} />
-        ) : (
-          <SpectatorMatch room={room} serverClockOffset={serverClockOffset} />
-        )}
+        <SpectatorStage room={room}>
+          {room.phase === 'LOBBY' ? (
+            <SpectatorLobby room={room} />
+          ) : (
+            <SpectatorMatch room={room} serverClockOffset={serverClockOffset} />
+          )}
+        </SpectatorStage>
       </main>
       {sound.asksToUnlock && <SoundUnlockBand />}
       {sound.available && <MuteSwitch muted={sound.muted} onToggle={sound.toggleMuted} />}
@@ -80,16 +84,16 @@ function MuteSwitch({ muted, onToggle }: { muted: boolean; onToggle: () => void 
 
 function SpectatorLobby({ room }: { room: RoomView }) {
   return (
-    <div className="grid flex-1 gap-6 lg:min-h-0 lg:grid-cols-[3fr_2fr] lg:gap-10">
-      <div className="flex min-w-0 flex-col items-center justify-center gap-6 lg:gap-10">
-        <Logo className="text-5xl lg:text-8xl" />
-        <StageLights className="w-full">
+    <div className="flex flex-1 flex-col items-center justify-center gap-6 lg:min-h-0 lg:gap-10">
+      <Logo className="text-5xl lg:text-8xl" />
+      <StageLights className="w-full">
+        <LedWall>
           <section
             aria-label="Einladung"
-            className="flex flex-col items-center gap-2 p-5 text-center lg:gap-4 lg:p-10"
+            className="flex flex-col items-center gap-2 p-5 text-center lg:gap-4 lg:p-8"
           >
             <p className="text-sm text-muted-foreground lg:text-3xl">Raum-Code</p>
-            <p className="font-display text-6xl leading-none tracking-widest text-gold lg:text-[10rem]">
+            <p className="font-display text-6xl leading-none tracking-widest text-gold lg:text-[9rem]">
               {room.code}
             </p>
             <p className="mt-2 text-sm text-muted-foreground lg:mt-4 lg:text-3xl">
@@ -97,13 +101,8 @@ function SpectatorLobby({ room }: { room: RoomView }) {
             </p>
             <p className="font-semibold break-all lg:text-4xl">{invitationLink(room.code)}</p>
           </section>
-        </StageLights>
-      </div>
-      <div className="grid gap-4 lg:min-h-0 lg:grid-rows-2 lg:gap-8">
-        {room.teams.map((team) => (
-          <TeamLineUp key={team.id} team={team} />
-        ))}
-      </div>
+        </LedWall>
+      </StageLights>
     </div>
   )
 }
@@ -112,15 +111,6 @@ function SpectatorMatch({ room, serverClockOffset }: SpectatorPageProps) {
   const match = room.match!
   return (
     <>
-      <div className="grid items-center gap-4 lg:grid-cols-[1fr_auto] lg:gap-10">
-        <StageLights className="p-3 lg:p-6">
-          <Scoreboard scores={match.scores} winner={match.winner} large />
-        </StageLights>
-        <section aria-label="Raum-Code" className="flex flex-col items-center gap-1">
-          <p className="text-sm text-muted-foreground lg:text-2xl">Raum-Code</p>
-          <p className="font-display text-3xl tracking-widest text-gold lg:text-6xl">{room.code}</p>
-        </section>
-      </div>
       {match.pause && (
         <div className="lg:text-4xl">
           <PauseNotice pause={match.pause} teams={room.teams} />
@@ -141,19 +131,16 @@ function SpectatorRound({ room, serverClockOffset }: SpectatorPageProps) {
   return (
     <>
       <p className="flex flex-wrap items-baseline justify-center gap-x-8 lg:text-4xl">
-        <span className="font-display text-3xl tracking-wide text-gold uppercase lg:text-6xl">
+        <span className="font-display text-3xl tracking-wide text-gold uppercase lg:text-5xl">
           Runde {round.number} von {round.count}
         </span>
         <HowOftenItCounts multiplier={round.multiplier} />
       </p>
-      <section
-        aria-label="Runde"
-        className="relative flex min-h-0 flex-1 items-center justify-center"
-      >
-        <RoundStartBand large />
+      <RoundStartBand large />
+      <section aria-label="Runde" data-testid="round-view" className={ROUND_VIEW_AREA}>
         <RoundSpectatorView round={round} />
       </section>
-      <div className="grid items-center gap-2 rounded-lg border bg-card px-4 py-2 lg:grid-cols-2 lg:gap-10 lg:px-8 lg:py-6 lg:text-4xl">
+      <div className="grid items-center gap-2 rounded-lg border bg-card px-4 py-2 lg:grid-cols-2 lg:gap-10 lg:px-8 lg:py-4 lg:text-3xl">
         {!match.pause && <p className="wrap-anywhere lg:truncate">{whoIsAtTurn(room)}</p>}
         {round.timeLimitStart !== null && round.deadline !== null && (
           <RemainingTime
@@ -203,54 +190,13 @@ function SpectatorResult({ room }: { room: RoomView }) {
   const match = room.match!
   const winner = match.scores.find((score) => score.team === match.winner)
   return (
-    <div className="flex flex-1 flex-col items-center justify-center gap-6 text-center lg:min-h-0 lg:gap-10">
+    <div className="flex flex-1 flex-col gap-6 text-center lg:min-h-0 lg:gap-10">
       <h1 className="font-display text-5xl tracking-wide text-gold uppercase lg:text-9xl">
         {winner ? `${winner.name} gewinnt` : 'Unentschieden'}
       </h1>
-      <section aria-label="Letzte Runde" className="lg:text-4xl">
+      <section aria-label="Letzte Runde" className={cn(ROUND_VIEW_AREA, 'lg:text-4xl')}>
         {match.roundSkipped ? <RoundSkippedNotice /> : <RoundSpectatorView round={match.round} />}
       </section>
     </div>
-  )
-}
-
-function TeamLineUp({ team }: { team: TeamView }) {
-  const colours = TEAM_COLOURS[team.id]
-  return (
-    <section
-      aria-label={`Team ${team.name}`}
-      className={cn(
-        'flex min-w-0 flex-col gap-3 rounded-lg border border-t-4 bg-card p-4 lg:min-h-0 lg:gap-4 lg:border-t-8 lg:p-6',
-        colours.panel,
-      )}
-    >
-      <h2 className={cn('font-display text-2xl tracking-wide uppercase lg:text-5xl', colours.name)}>
-        {team.name}
-      </h2>
-      <ul className="grid grid-cols-2 gap-x-6 gap-y-2">
-        {team.players.map((player) => (
-          <LineUpSeat key={player.nickname} player={player} team={team.id} />
-        ))}
-      </ul>
-    </section>
-  )
-}
-
-function LineUpSeat({ player, team }: { player: PlayerView; team: Team }) {
-  const entered = usePlayerEntered(player.nickname)
-  return (
-    <li className="flex min-w-0 items-center gap-2 lg:gap-4">
-      <div className="w-10 shrink-0 lg:w-20">
-        <AvatarFigure
-          avatar={player.avatar}
-          team={team}
-          name={player.nickname}
-          motion={entered ? 'jump' : 'idle'}
-        />
-      </div>
-      <span data-testid="nickname" className="truncate text-lg font-medium lg:text-3xl">
-        {player.nickname}
-      </span>
-    </li>
   )
 }

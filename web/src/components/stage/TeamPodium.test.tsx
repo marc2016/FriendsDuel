@@ -49,6 +49,20 @@ describe('TeamPodium', () => {
     expect(screen.getByRole('list')).toHaveStyle({ '--figures-per-row': '6' })
   })
 
+  it('stands eight figures with their nicknames on a television podium in two rows of four', () => {
+    const nicknames = Array.from({ length: 8 }, (_, place) => `Spieler ${place + 1}`)
+
+    render(<TeamPodium team={red(...nicknames.map((nickname) => player(nickname)))} size="tv" />)
+
+    expect(screen.getAllByRole('img').map((figure) => figure.getAttribute('aria-label'))).toEqual(
+      nicknames,
+    )
+    expect(screen.getAllByTestId('nickname').map((nickname) => nickname.textContent)).toEqual(
+      nicknames,
+    )
+    expect(screen.getByRole('list')).toHaveStyle({ '--figures-per-row': '4' })
+  })
+
   it('lets the figure of a player who just entered jump onto the podium while the others bob', () => {
     render(
       <EntrancesContext value={{ ...NO_ENTRANCES, players: ['Cleo'] }}>

@@ -1,56 +1,42 @@
 import { StageLights } from '@/components/StageLights'
-import { useCountUp } from '@/components/useCountUp'
+import { useShownPoints } from '@/components/useShownPoints'
 import { WinnerSpotlight } from '@/components/WinnerSpotlight'
-import { usePreviousPointsOf } from '@/connection/previousScores'
-import { useShowMomentKeptAcrossViews } from '@/connection/showMoments'
 import type { Team, TeamScoreView } from '@/generated/messages'
 import { TEAM_COLOURS } from '@/lib/teamColours'
 import { cn } from '@/lib/utils'
 
 type ScoreboardProps = {
   scores: TeamScoreView[]
-  large?: boolean
   winner?: Team | null
 }
 
-export function Scoreboard({ scores, large = false, winner }: ScoreboardProps) {
+export function Scoreboard({ scores, winner }: ScoreboardProps) {
   return (
-    <section aria-label="Punktestand" className={cn('grid grid-cols-2 gap-3', large && 'lg:gap-8')}>
+    <section aria-label="Punktestand" className="grid grid-cols-2 gap-3">
       {scores.map((score) => (
-        <TeamScore key={score.team} score={score} large={large} winning={score.team === winner} />
+        <TeamScore key={score.team} score={score} winning={score.team === winner} />
       ))}
     </section>
   )
 }
 
-type TeamScoreProps = { score: TeamScoreView; large: boolean; winning: boolean }
+type TeamScoreProps = { score: TeamScoreView; winning: boolean }
 
-function TeamScore({ score, large, winning }: TeamScoreProps) {
-  const change = useShowMomentKeptAcrossViews(
-    (moment) => moment.type === 'scoreChanged' && moment.team === score.team,
-  )
-  const shownPoints = useCountUp(score.points, change?.id, usePreviousPointsOf(score.team))
+function TeamScore({ score, winning }: TeamScoreProps) {
+  const { shownPoints, changeId } = useShownPoints(score.team, score.points)
   const tile = (
     <div
       data-testid="team-score"
-      className={cn(
-        'relative flex items-baseline justify-between rounded-lg px-4 pt-3 pb-2',
-        large && 'lg:px-8 lg:pt-6 lg:pb-4',
-      )}
+      className="relative flex items-baseline justify-between rounded-lg px-4 pt-3 pb-2"
     >
       <span
         aria-hidden="true"
         data-testid="light-board"
-        className={cn(
-          'light-board border border-t-4',
-          large && 'lg:border-t-8',
-          TEAM_COLOURS[score.team].panel,
-        )}
+        className={cn('light-board border border-t-4', TEAM_COLOURS[score.team].panel)}
       />
       <span
         className={cn(
           'relative flex items-center gap-2 font-display text-lg tracking-wide uppercase',
-          large && 'lg:gap-4 lg:text-5xl',
           TEAM_COLOURS[score.team].name,
         )}
       >
@@ -58,13 +44,12 @@ function TeamScore({ score, large, winning }: TeamScoreProps) {
         {score.name}
       </span>
       <span
-        key={change?.id ?? 'unchanged'}
+        key={changeId ?? 'unchanged'}
         aria-hidden="true"
         className={cn(
           'relative font-display text-4xl tabular-nums [text-shadow:0_0_10px_var(--team)]',
           TEAM_COLOURS[score.team].team,
-          large && 'lg:text-8xl',
-          change && 'motion-safe:animate-pop',
+          changeId !== undefined && 'motion-safe:animate-pop',
         )}
       >
         {shownPoints}
@@ -85,7 +70,7 @@ function TeamScore({ score, large, winning }: TeamScoreProps) {
   )
 }
 
-function Trophy() {
+export function Trophy() {
   return (
     <svg role="img" aria-label="Pokal" viewBox="0 0 24 24" className="size-[1.2em] fill-gold">
       <path d="M6 2h12v2h4v3a5 5 0 0 1-4.6 5A6 6 0 0 1 13 16v3h4v3H7v-3h4v-3a6 6 0 0 1-4.4-4A5 5 0 0 1 2 7V4h4zm0 4H4v1a3 3 0 0 0 2 2.8zm12 0v3.8A3 3 0 0 0 20 7V6z" />

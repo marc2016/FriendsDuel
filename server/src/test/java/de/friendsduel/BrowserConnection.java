@@ -132,6 +132,14 @@ final class BrowserConnection implements AutoCloseable {
     addPlaylistEntry("testRound", "{\"points\":%d}".formatted(points));
   }
 
+  void addPlaylistEntry(String roundType) throws Exception {
+    send(
+        """
+        {"type":"addPlaylistEntry","roundType":"%s"}
+        """
+            .formatted(roundType));
+  }
+
   void addPlaylistEntry(String roundType, String settings) throws Exception {
     send(
         """

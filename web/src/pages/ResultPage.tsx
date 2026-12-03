@@ -2,6 +2,7 @@ import { Problem } from '@/components/Problem'
 import { RoundPhoneView } from '@/components/RoundPhoneView'
 import { RoundSkippedNotice } from '@/components/RoundSkippedNotice'
 import { Scoreboard } from '@/components/Scoreboard'
+import { RoomSettingsMenu, type SettingsControls } from '@/components/settings/RoomSettingsMenu'
 import { Stage } from '@/components/Stage'
 import { StageLights } from '@/components/StageLights'
 import { Button } from '@/components/ui/button'
@@ -11,10 +12,11 @@ import { viewerIn } from '@/lib/viewer'
 type ResultPageProps = {
   room: RoomView
   onReturnToLobby: () => void
+  settingsControls: SettingsControls
   problem?: string
 }
 
-export function ResultPage({ room, onReturnToLobby, problem }: ResultPageProps) {
+export function ResultPage({ room, onReturnToLobby, settingsControls, problem }: ResultPageProps) {
   const match = room.match!
   const winner = match.scores.find((score) => score.team === match.winner)
   const viewerIsAdmin = viewerIn(room).admin
@@ -33,9 +35,10 @@ export function ResultPage({ room, onReturnToLobby, problem }: ResultPageProps) 
         </section>
         {problem && <Problem>{problem}</Problem>}
         {viewerIsAdmin && (
-          <Button className="mt-auto" onClick={onReturnToLobby}>
-            Zurück in die Lobby
-          </Button>
+          <div className="mt-auto flex flex-col gap-3">
+            <RoomSettingsMenu room={room} controls={settingsControls} problem={problem} />
+            <Button onClick={onReturnToLobby}>Zurück in die Lobby</Button>
+          </div>
         )}
       </main>
     </Stage>

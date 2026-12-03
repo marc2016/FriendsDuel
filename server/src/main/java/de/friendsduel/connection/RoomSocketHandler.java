@@ -195,10 +195,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
               session,
               (room, requester) ->
                   room.withPlaylistEntryAddedBy(
-                      requester,
-                      addPlaylistEntry.roundType(),
-                      roundTypes.validSettings(
-                          addPlaylistEntry.roundType(), addPlaylistEntry.settings())));
+                      requester, addPlaylistEntry.roundType(), settingsOf(addPlaylistEntry)));
       case RemovePlaylistEntry removePlaylistEntry ->
           changeRoomOf(
               session,
@@ -262,6 +259,13 @@ class RoomSocketHandler extends TextWebSocketHandler {
         inTurnOfRoomIfStillThere(code, () -> delete(code, new RoomClosed()));
       }
     }
+  }
+
+  private Map<String, Object> settingsOf(AddPlaylistEntry addPlaylistEntry) {
+    Map<String, Object> settings = addPlaylistEntry.settings();
+    return settings == null
+        ? roundTypes.defaultSettingsOf(roundTypes.roundType(addPlaylistEntry.roundType()))
+        : roundTypes.validSettings(addPlaylistEntry.roundType(), settings);
   }
 
   private void changeRoomAndTell(

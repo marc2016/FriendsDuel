@@ -4,6 +4,7 @@ import {
   followInvitation,
   joinRoom,
   openRoom,
+  openSettings,
   playersIn,
   roomCode,
   roundStartBandOf,
@@ -201,7 +202,7 @@ test('the title of the join page is set in the Anton show typeface', async ({ pa
   await expect(page.getByRole('heading', { name: /^Raum / })).toHaveCSS('font-family', /Anton/)
 })
 
-test('lobby of the room admin with actions on other players fits a 360 × 640 phone with readable text', async ({
+test('lobby of the room admin and the settings menu with actions on other players fit a 360 × 640 phone with readable text', async ({
   page,
   browser,
 }) => {
@@ -212,7 +213,35 @@ test('lobby of the room admin with actions on other players fits a 360 × 640 ph
   await followInvitation(ben, page)
   await joinRoom(ben, 'Maximilian-Alexander', 'Blau')
 
-  await expect(page.getByRole('button', { name: 'Maximilian-Alexander entfernen' })).toBeVisible()
+  await expect(playersIn(page, 'Blau')).toHaveText(['Maximilian-Alexander'])
+  await expectNoHorizontalScrolling(page)
+  await expectTextContrastOfAtLeast4_5(page)
+
+  const menu = await openSettings(page, 'Spieler')
+
+  await expect(menu.getByRole('button', { name: 'Maximilian-Alexander entfernen' })).toBeVisible()
+  await expectNoHorizontalScrolling(page)
+  await expectTextContrastOfAtLeast4_5(page)
+  await menu.getByRole('tab', { name: 'Playlist' }).click()
+  await expectNoHorizontalScrolling(page)
+  await expectTextContrastOfAtLeast4_5(page)
+})
+
+test('the settings menu during a round fits a 360 × 640 phone with readable text', async ({
+  page,
+  browser,
+}) => {
+  await startEveningOfAnnaAndBen(page, browser, [30])
+  await expect(page.getByRole('button', { name: 'Buzzer' })).toBeVisible()
+  // axe cannot judge text in the middle of an animation; the band of the round start leaves soon.
+  await expect(roundStartBandOf(page)).toHaveCount(0)
+
+  const menu = await openSettings(page, 'Spieler')
+
+  await expect(menu).toContainText('Spieler lassen sich erst nach der Runde verschieben.')
+  await expectNoHorizontalScrolling(page)
+  await expectTextContrastOfAtLeast4_5(page)
+  await menu.getByRole('tab', { name: 'Punkte' }).click()
   await expectNoHorizontalScrolling(page)
   await expectTextContrastOfAtLeast4_5(page)
 })

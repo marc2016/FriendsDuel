@@ -4,6 +4,7 @@ import { PauseNotice } from '@/components/PauseNotice'
 import { Problem } from '@/components/Problem'
 import { RoundSkippedNotice } from '@/components/RoundSkippedNotice'
 import { Scoreboard } from '@/components/Scoreboard'
+import { RoomSettingsMenu, type SettingsControls } from '@/components/settings/RoomSettingsMenu'
 import { Stage } from '@/components/Stage'
 import { StageLights } from '@/components/StageLights'
 import { Button } from '@/components/ui/button'
@@ -16,6 +17,7 @@ type RoundBreakPageProps = {
   onDeclareReady: () => void
   onStartNextRound: () => void
   interventions: InterventionControls
+  settingsControls: SettingsControls
   problem?: string
 }
 
@@ -24,6 +26,7 @@ export function RoundBreakPage({
   onDeclareReady,
   onStartNextRound,
   interventions,
+  settingsControls,
   problem,
 }: RoundBreakPageProps) {
   const match = room.match!
@@ -69,8 +72,9 @@ export function RoundBreakPage({
         </section>
       </main>
       {self.admin && (
-        <div className="mx-auto w-full max-w-md px-4 pb-6">
+        <div className="mx-auto flex w-full max-w-md flex-col gap-3 px-4 pb-6">
           <AdminBar room={room} controls={interventions} problem={problem} />
+          <RoomSettingsMenu room={room} controls={settingsControls} problem={problem} />
         </div>
       )}
     </Stage>

@@ -90,85 +90,15 @@ describe('AdminBar', () => {
     expect(screen.queryByRole('button', { name: 'Runde überspringen' })).toBeNull()
   })
 
-  it('lets the room admin set the score of a team', async () => {
-    const user = userEvent.setup()
-    const onSetScore = vi.fn()
-    renderAdminBar({ onSetScore })
-
-    const scoreOfRed = screen.getByLabelText('Punktestand Rot')
-    expect(scoreOfRed).toHaveValue(120)
-    await user.clear(scoreOfRed)
-    await user.type(scoreOfRed, '100')
-    await user.click(screen.getByRole('button', { name: 'Punktestand Rot setzen' }))
-
-    expect(onSetScore).toHaveBeenCalledExactlyOnceWith('RED', 100)
-  })
-
-  it('does not set a score whose field was cleared', async () => {
-    const user = userEvent.setup()
-    const onSetScore = vi.fn()
-    renderAdminBar({ onSetScore })
-
-    await user.clear(screen.getByLabelText('Punktestand Rot'))
-    await user.click(screen.getByRole('button', { name: 'Punktestand Rot setzen' }))
-
-    expect(onSetScore).not.toHaveBeenCalled()
-  })
-
-  it('does not set a score above 99 999', async () => {
-    const user = userEvent.setup()
-    const onSetScore = vi.fn()
-    renderAdminBar({ onSetScore })
-
-    const scoreOfRed = screen.getByLabelText('Punktestand Rot')
-    await user.clear(scoreOfRed)
-    await user.type(scoreOfRed, '99999999999')
-    await user.click(screen.getByRole('button', { name: 'Punktestand Rot setzen' }))
-
-    expect(onSetScore).not.toHaveBeenCalled()
-  })
-
-  it('does not set a score below 0', async () => {
-    const user = userEvent.setup()
-    const onSetScore = vi.fn()
-    renderAdminBar({ onSetScore })
-
-    const scoreOfRed = screen.getByLabelText('Punktestand Rot')
-    await user.clear(scoreOfRed)
-    await user.type(scoreOfRed, '-5')
-    await user.click(screen.getByRole('button', { name: 'Punktestand Rot setzen' }))
-
-    expect(onSetScore).not.toHaveBeenCalled()
-  })
-
-  it('lets the room admin remove another player but not themselves', async () => {
-    const user = userEvent.setup()
-    const onRemovePlayer = vi.fn()
-    renderAdminBar({ onRemovePlayer })
-
-    await user.click(screen.getByRole('button', { name: 'Ben entfernen' }))
-
-    expect(onRemovePlayer).toHaveBeenCalledExactlyOnceWith('Ben')
-    expect(screen.queryByRole('button', { name: 'Anna entfernen' })).toBeNull()
-  })
-
-  it('lets the room admin move a player to the other team in the round break', async () => {
-    const user = userEvent.setup()
-    const onMovePlayer = vi.fn()
-    renderAdminBar({ onMovePlayer }, { ...roomInRound, phase: 'ROUND_BREAK' })
-
-    await user.click(screen.getByRole('button', { name: 'Ben nach Rot verschieben' }))
-
-    expect(onMovePlayer).toHaveBeenCalledExactlyOnceWith('Ben', 'RED')
-  })
-
-  it('offers no moving during a round and says that it is possible after the round', () => {
+  it('offers nothing but pausing and skipping the round', () => {
     renderAdminBar()
 
-    expect(screen.queryByRole('button', { name: 'Ben nach Rot verschieben' })).toBeNull()
     expect(
-      screen.getByText('Spieler lassen sich erst nach der Runde verschieben.'),
-    ).toBeInTheDocument()
+      screen
+        .getAllByRole('button')
+        .map((button) => button.getAttribute('aria-label') ?? button.textContent),
+    ).toEqual(['Anhalten', 'Runde überspringen'])
+    expect(screen.queryByRole('spinbutton')).toBeNull()
   })
 
   it('shows why the server rejected an intervention', () => {

@@ -1,9 +1,8 @@
-import type { ReactNode } from 'react'
 import { Badge } from '@/components/Badge'
 import { Logo } from '@/components/Logo'
-import { PlayerActions, type PlayerControls } from '@/components/PlayerActions'
-import { Playlist, type PlaylistControls } from '@/components/Playlist'
+import { Playlist } from '@/components/Playlist'
 import { Problem } from '@/components/Problem'
+import { RoomSettingsMenu, type SettingsControls } from '@/components/settings/RoomSettingsMenu'
 import { Stage } from '@/components/Stage'
 import { StageLights } from '@/components/StageLights'
 import { Button } from '@/components/ui/button'
@@ -14,24 +13,22 @@ import { TEAM_COLOURS } from '@/lib/teamColours'
 import { cn } from '@/lib/utils'
 import { viewerIn } from '@/lib/viewer'
 
-type LobbyPageProps = PlayerControls &
-  PlaylistControls & {
-    room: RoomView
-    onChangeTeam: (team: Team) => void
-    onLeave: () => void
-    onStartMatch: () => void
-    problem?: string
-  }
+type LobbyPageProps = {
+  room: RoomView
+  onChangeTeam: (team: Team) => void
+  onLeave: () => void
+  onStartMatch: () => void
+  settingsControls: SettingsControls
+  problem?: string
+}
 
 export function LobbyPage({
   room,
   onChangeTeam,
   onLeave,
-  onRemovePlayer,
-  onMovePlayer,
   onStartMatch,
+  settingsControls,
   problem,
-  ...playlistControls
 }: LobbyPageProps) {
   const viewerIsAdmin = viewerIn(room).admin
 
@@ -49,16 +46,13 @@ export function LobbyPage({
         </StageLights>
         <div className="grid grid-cols-2 gap-3">
           {room.teams.map((team) => (
-            <TeamPanel
-              key={team.id}
-              team={team}
-              otherTeam={room.teams.find((other) => other.id !== team.id)!}
-              onChangeHere={() => onChangeTeam(team.id)}
-              adminControls={viewerIsAdmin ? { onRemovePlayer, onMovePlayer } : undefined}
-            />
+            <TeamPanel key={team.id} team={team} onChangeHere={() => onChangeTeam(team.id)} />
           ))}
         </div>
-        <Playlist room={room} controls={viewerIsAdmin ? playlistControls : undefined} />
+        <Playlist room={room} />
+        {viewerIsAdmin && (
+          <RoomSettingsMenu room={room} controls={settingsControls} problem={problem} />
+        )}
         {viewerIsAdmin && <Button onClick={onStartMatch}>Abend starten</Button>}
         {problem && <Problem>{problem}</Problem>}
         <Button variant="secondary" className="mt-auto" onClick={onLeave}>
@@ -71,12 +65,10 @@ export function LobbyPage({
 
 type TeamPanelProps = {
   team: TeamView
-  otherTeam: TeamView
   onChangeHere: () => void
-  adminControls?: PlayerControls
 }
 
-function TeamPanel({ team, otherTeam, onChangeHere, adminControls }: TeamPanelProps) {
+function TeamPanel({ team, onChangeHere }: TeamPanelProps) {
   const colours = TEAM_COLOURS[team.id]
   const isOwnTeam = team.players.some((player) => player.self)
 
@@ -96,16 +88,7 @@ function TeamPanel({ team, otherTeam, onChangeHere, adminControls }: TeamPanelPr
       )}
       <ul className="flex flex-col gap-3">
         {team.players.map((player) => (
-          <Seat key={player.nickname} player={player}>
-            {adminControls && !player.self && (
-              <PlayerActions
-                player={player}
-                otherTeam={otherTeam}
-                controls={adminControls}
-                movable
-              />
-            )}
-          </Seat>
+          <Seat key={player.nickname} player={player} />
         ))}
       </ul>
       {!isOwnTeam && (
@@ -121,7 +104,7 @@ function TeamPanel({ team, otherTeam, onChangeHere, adminControls }: TeamPanelPr
   )
 }
 
-function Seat({ player, children }: { player: PlayerView; children?: ReactNode }) {
+function Seat({ player }: { player: PlayerView }) {
   const entered = usePlayerEntered(player.nickname)
   return (
     <li className={cn('flex flex-col items-start gap-1', entered && 'motion-safe:animate-pop')}>
@@ -131,7 +114,6 @@ function Seat({ player, children }: { player: PlayerView; children?: ReactNode }
       {player.self && <Badge>Du</Badge>}
       {player.admin && <Badge>Raum-Admin</Badge>}
       {!player.connected && <Badge>Abwesend</Badge>}
-      {children}
     </li>
   )
 }

@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { type InterventionControls } from '@/components/AdminBar'
+import { type SettingsControls } from '@/components/settings/RoomSettingsMenu'
 import { ShowMomentOverlays } from '@/components/ShowMomentOverlays'
 import { EntrancesContext } from '@/connection/entrances'
 import { PreviousScoresContext } from '@/connection/previousScores'
@@ -58,9 +59,17 @@ function PlayerAndSpectatorArea() {
       onPause: () => send({ type: 'pauseMatch' }),
       onResume: () => send({ type: 'resumeMatch' }),
       onSkipRound: () => send({ type: 'skipRound' }),
-      onSetScore: (team, points) => send({ type: 'setScore', team, points }),
+    }
+    const settingsControls: SettingsControls = {
+      onAddPlaylistEntry: (roundType) =>
+        send({ type: 'addPlaylistEntry', roundType, settings: null }),
+      onRemovePlaylistEntry: (position) => send({ type: 'removePlaylistEntry', position }),
+      onMovePlaylistEntry: (from, to) => send({ type: 'movePlaylistEntry', from, to }),
+      onSetMultiplier: (position, multiplier) =>
+        send({ type: 'setMultiplier', position, multiplier }),
       onRemovePlayer: (nickname) => send({ type: 'removePlayer', nickname }),
       onMovePlayer: (nickname, team) => send({ type: 'movePlayer', nickname, team }),
+      onSetScore: (team, points) => send({ type: 'setScore', team, points }),
     }
     return (
       <EntrancesContext value={entrances}>
@@ -76,21 +85,8 @@ function PlayerAndSpectatorArea() {
                     problem={problem}
                     onChangeTeam={(team) => send({ type: 'changeTeam', team })}
                     onLeave={() => send({ type: 'leaveRoom' })}
-                    onRemovePlayer={interventions.onRemovePlayer}
-                    onMovePlayer={interventions.onMovePlayer}
-                    onAddPlaylistEntry={(roundType, settings) =>
-                      send({ type: 'addPlaylistEntry', roundType, settings })
-                    }
-                    onRemovePlaylistEntry={(position) =>
-                      send({ type: 'removePlaylistEntry', position })
-                    }
-                    onMovePlaylistEntry={(from, to) =>
-                      send({ type: 'movePlaylistEntry', from, to })
-                    }
-                    onSetMultiplier={(position, multiplier) =>
-                      send({ type: 'setMultiplier', position, multiplier })
-                    }
                     onStartMatch={() => send({ type: 'startMatch' })}
+                    settingsControls={settingsControls}
                   />
                 )}
                 {room.phase === 'ROUND' && (
@@ -99,6 +95,7 @@ function PlayerAndSpectatorArea() {
                     serverClockOffset={serverClockOffset}
                     onBuzz={() => send({ type: 'buzz' })}
                     interventions={interventions}
+                    settingsControls={settingsControls}
                     problem={problem}
                   />
                 )}
@@ -108,6 +105,7 @@ function PlayerAndSpectatorArea() {
                     onDeclareReady={() => send({ type: 'declareReady' })}
                     onStartNextRound={() => send({ type: 'startNextRound' })}
                     interventions={interventions}
+                    settingsControls={settingsControls}
                     problem={problem}
                   />
                 )}
@@ -115,6 +113,7 @@ function PlayerAndSpectatorArea() {
                   <ResultPage
                     room={room}
                     onReturnToLobby={() => send({ type: 'returnToLobby' })}
+                    settingsControls={settingsControls}
                     problem={problem}
                   />
                 )}

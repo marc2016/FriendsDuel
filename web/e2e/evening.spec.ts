@@ -2,11 +2,13 @@ import { expect, test, type Page } from '@playwright/test'
 import {
   addTestRound,
   closeOpenDevices,
+  closeSettings,
   device,
   followInvitation,
   invitationLink,
   joinRoom,
   openRoom,
+  openSettings,
   phone,
   playersIn,
   roomCode,
@@ -29,7 +31,8 @@ test('two evenings in a row in the same room, the first with two rounds', async 
   const code = await roomCode(anna).textContent()
   await addTestRound(anna, 30)
   await addTestRound(anna, 40)
-  await anna.getByLabel('Multiplikator Runde 2').selectOption('3')
+  await (await openSettings(anna, 'Playlist')).getByLabel('Multiplikator Runde 2').selectOption('3')
+  await closeSettings(anna)
 
   await anna.getByRole('button', { name: 'Abend starten' }).click()
   for (const page of [anna, ben]) {

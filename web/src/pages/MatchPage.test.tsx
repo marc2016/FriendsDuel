@@ -2,7 +2,7 @@ import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { ComponentProps } from 'react'
 import type { MatchView, RoomView, RoundView } from '@/generated/messages'
-import { ignoredInterventions, seenBy } from '@/test/rooms'
+import { ignoredInterventions, ignoredSettingsControls, seenBy } from '@/test/rooms'
 import { MatchPage } from './MatchPage'
 
 const roomInRound: RoomView = {
@@ -198,10 +198,34 @@ describe('MatchPage', () => {
     expect(screen.getByRole('region', { name: 'Bedienleiste Raum-Admin' })).toBeInTheDocument()
   })
 
+  it('offers the room admin during a round the settings menu with all five sections, whose opening leaves the round running', async () => {
+    const user = userEvent.setup()
+    const interventions = ignoredInterventions()
+    renderMatch({ room: seenBy(roomInRound, 'Anna'), interventions })
+
+    await user.click(screen.getByRole('button', { name: 'Einstellungen' }))
+
+    const menu = screen.getByRole('dialog', { name: 'Einstellungen' })
+    expect(
+      within(menu)
+        .getAllByRole('tab')
+        .map((tab) => tab.textContent),
+    ).toEqual(['Raum', 'Playlist', 'Spiele', 'Spieler', 'Punkte'])
+    for (const intervention of Object.values(interventions)) {
+      expect(intervention).not.toHaveBeenCalled()
+    }
+  })
+
   it('shows a player without the role room admin why the server rejected an action', () => {
     renderMatch({ problem: 'Das Spiel ist angehalten.' })
 
     expect(screen.getByRole('alert')).toHaveTextContent('Das Spiel ist angehalten.')
+  })
+
+  it('offers a player without the role room admin no settings menu', () => {
+    renderMatch()
+
+    expect(screen.queryByRole('button', { name: 'Einstellungen' })).toBeNull()
   })
 
   it('shows a player without the role room admin no control bar', () => {
@@ -241,6 +265,7 @@ function renderMatch(props: Partial<ComponentProps<typeof MatchPage>> = {}) {
       serverClockOffset={0}
       onBuzz={vi.fn()}
       interventions={ignoredInterventions()}
+      settingsControls={ignoredSettingsControls()}
       {...props}
     />,
   )

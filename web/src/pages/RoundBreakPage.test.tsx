@@ -2,7 +2,7 @@ import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { ComponentProps } from 'react'
 import type { MatchView, RoomView } from '@/generated/messages'
-import { ignoredInterventions, seenBy } from '@/test/rooms'
+import { ignoredInterventions, ignoredSettingsControls, seenBy } from '@/test/rooms'
 import { RoundBreakPage } from './RoundBreakPage'
 
 const roomInRoundBreak: RoomView = {
@@ -162,6 +162,21 @@ describe('RoundBreakPage', () => {
     expect(screen.getByRole('alert')).toHaveTextContent('Das Spiel ist angehalten.')
   })
 
+  it('offers the room admin the settings menu', async () => {
+    const user = userEvent.setup()
+    renderRoundBreak({ room: seenBy(roomInRoundBreak, 'Anna') })
+
+    await user.click(screen.getByRole('button', { name: 'Einstellungen' }))
+
+    expect(screen.getByRole('dialog', { name: 'Einstellungen' })).toBeInTheDocument()
+  })
+
+  it('offers a player without the role room admin no settings menu', () => {
+    renderRoundBreak()
+
+    expect(screen.queryByRole('button', { name: 'Einstellungen' })).toBeNull()
+  })
+
   it('shows a player without the role room admin no control bar', () => {
     renderRoundBreak()
 
@@ -180,6 +195,7 @@ function renderRoundBreak(props: Partial<ComponentProps<typeof RoundBreakPage>> 
       onDeclareReady={vi.fn()}
       onStartNextRound={vi.fn()}
       interventions={ignoredInterventions()}
+      settingsControls={ignoredSettingsControls()}
       {...props}
     />,
   )

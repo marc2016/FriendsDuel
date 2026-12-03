@@ -5,14 +5,47 @@ import {
   followInvitation,
   joinRoom,
   openRoom,
+  openSettings,
   phone,
   playersIn,
   rememberedSeat,
+  roomCode,
 } from './lobby'
 
 test.afterEach(closeOpenDevices)
 
-test('the room admin removes a player, who lands on the start page with a message', async ({
+test('only the room admin is offered the settings menu, neither the other player nor the television', async ({
+  browser,
+}) => {
+  const anna = await phone(browser)
+  const ben = await phone(browser)
+  const screen = await phone(browser)
+  await openRoom(anna, 'Anna', 'Rot')
+  await followInvitation(ben, anna)
+  await joinRoom(ben, 'Ben', 'Blau')
+  await followInvitation(screen, anna)
+  await screen.getByRole('button', { name: 'Zuschauen' }).click()
+  await expect(screen.getByRole('main', { name: 'Zuschaueransicht' })).toBeVisible()
+  await expect(playersIn(anna, 'Blau')).toHaveText(['Ben'])
+
+  const menu = await openSettings(anna, 'Raum')
+
+  await expect(menu.getByRole('tab')).toHaveText([
+    'Raum',
+    'Playlist',
+    'Spiele',
+    'Spieler',
+    'Punkte',
+  ])
+  await expect(menu.getByRole('tabpanel', { name: 'Raum' })).toContainText(
+    (await roomCode(ben).textContent())!,
+  )
+  for (const page of [ben, screen]) {
+    await expect(page.getByRole('button', { name: 'Einstellungen' })).toHaveCount(0)
+  }
+})
+
+test('the room admin removes a player in the settings menu, who lands on the start page with a message', async ({
   browser,
 }) => {
   const anna = await phone(browser)
@@ -22,14 +55,15 @@ test('the room admin removes a player, who lands on the start page with a messag
   await joinRoom(ben, 'Ben', 'Blau')
   await expect(playersIn(anna, 'Blau')).toHaveText(['Ben'])
 
-  await anna.getByRole('button', { name: 'Ben entfernen' }).click()
+  const menu = await openSettings(anna, 'Spieler')
+  await menu.getByRole('button', { name: 'Ben entfernen' }).click()
 
   await expect(ben.getByRole('status')).toHaveText('Der Raum-Admin hat dich aus dem Raum entfernt.')
   await expect(ben.getByRole('button', { name: 'Raum eröffnen' })).toBeVisible()
-  await expect(playersIn(anna, 'Blau')).toHaveCount(0)
+  await expect(menu.getByRole('region', { name: 'Spieler Blau' })).not.toContainText('Ben')
 })
 
-test('the room admin moves a player to the other team for everyone, an ordinary player cannot', async ({
+test('the room admin moves a player to the other team for everyone in the settings menu, the lobby offers no such controls', async ({
   browser,
 }) => {
   const anna = await phone(browser)
@@ -39,9 +73,18 @@ test('the room admin moves a player to the other team for everyone, an ordinary 
   await joinRoom(ben, 'Ben', 'Blau')
   await expect(playersIn(anna, 'Blau')).toHaveText(['Ben'])
 
-  await anna.getByRole('button', { name: 'Ben nach Rot verschieben' }).click()
+  for (const team of ['Team Rot', 'Team Blau']) {
+    await expect(
+      anna
+        .getByRole('region', { name: team })
+        .getByRole('button', { name: /entfernen|verschieben/ }),
+    ).toHaveCount(0)
+  }
 
-  await expect(playersIn(anna, 'Rot')).toHaveText(['Anna', 'Ben'])
+  const menu = await openSettings(anna, 'Spieler')
+  await menu.getByRole('button', { name: 'Ben nach Rot verschieben' }).click()
+
+  await expect(menu.getByRole('region', { name: 'Spieler Rot' })).toContainText('Ben')
   await expect(playersIn(ben, 'Rot')).toHaveText(['Anna', 'Ben'])
   await expect(ben.getByRole('button', { name: /entfernen|verschieben/ })).toHaveCount(0)
 })
@@ -64,7 +107,10 @@ test('when the room admin leaves the lobby, the player longest in the room becom
   for (const page of [ben, cleo]) {
     await expect(page.getByRole('listitem').filter({ hasText: 'Raum-Admin' })).toHaveText(/Ben/)
   }
-  await expect(ben.getByRole('button', { name: 'Cleo entfernen' })).toBeVisible()
+  await expect(anna.getByRole('button', { name: 'Einstellungen' })).toHaveCount(0)
+  const menuOfBen = await openSettings(ben, 'Spieler')
+  await expect(menuOfBen.getByRole('button', { name: 'Cleo entfernen' })).toBeVisible()
+  await expect(cleo.getByRole('button', { name: 'Einstellungen' })).toHaveCount(0)
 })
 
 test('a player removed while away lands on the start page with the message once the browser returns', async ({
@@ -81,8 +127,9 @@ test('a player removed while away lands on the start page with the message once 
   await ben.close()
   await expect(anna.getByRole('listitem').filter({ hasText: 'Ben' })).toContainText('Abwesend')
 
-  await anna.getByRole('button', { name: 'Ben entfernen' }).click()
-  await expect(playersIn(anna, 'Blau')).toHaveCount(0)
+  const menu = await openSettings(anna, 'Spieler')
+  await menu.getByRole('button', { name: 'Ben entfernen' }).click()
+  await expect(menu.getByRole('region', { name: 'Spieler Blau' })).not.toContainText('Ben')
   const benAgain = await deviceOfBen.newPage()
   await benAgain.goto('/')
 

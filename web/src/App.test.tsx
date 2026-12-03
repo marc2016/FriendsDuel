@@ -136,6 +136,8 @@ const ROUND_BREAK_BEFORE_THE_SECOND_ROUND: RoomView = {
   },
 }
 
+const TEST_ROUND_OFFERED = [{ id: 'testRound', name: 'Testrunde', defaultSettings: { points: 10 } }]
+
 function scoreShown(points: string) {
   return within(screen.getByRole('region', { name: 'Punktestand' })).getByText(points)
 }
@@ -717,10 +719,12 @@ describe('App', () => {
     expect(screen.getByRole('alert')).toHaveTextContent('Das ist gerade nicht erlaubt.')
   })
 
-  it('asks the server to move or remove a player when the room admin says so', async () => {
+  it('asks the server to move or remove a player when the room admin says so in the settings menu', async () => {
     const user = userEvent.setup()
     render(<App />)
     act(() => FakeWebSocket.latest.receive(LOBBY_OF_ANNA_AND_BEN_SEEN_BY_ANNA))
+    await user.click(screen.getByRole('button', { name: 'Einstellungen' }))
+    await user.click(screen.getByRole('tab', { name: 'Spieler' }))
 
     await user.click(screen.getByRole('button', { name: 'Ben nach Rot verschieben' }))
     await user.click(screen.getByRole('button', { name: 'Ben entfernen' }))
@@ -731,7 +735,7 @@ describe('App', () => {
     ])
   })
 
-  it('asks the server to change the playlist when the room admin says so', async () => {
+  it('asks the server to change the playlist when the room admin says so in the settings menu', async () => {
     const user = userEvent.setup()
     render(<App />)
     act(() =>
@@ -744,6 +748,8 @@ describe('App', () => {
         ],
       }),
     )
+    await user.click(screen.getByRole('button', { name: 'Einstellungen' }))
+    await user.click(screen.getByRole('tab', { name: 'Playlist' }))
 
     await user.click(screen.getByRole('button', { name: 'Zur Playlist hinzufügen' }))
     await user.click(screen.getByRole('button', { name: 'Runde 1 nach unten' }))
@@ -751,10 +757,40 @@ describe('App', () => {
     await user.click(screen.getByRole('button', { name: 'Runde 2 entfernen' }))
 
     expect(FakeWebSocket.latest.sent).toEqual([
-      { type: 'addPlaylistEntry', roundType: 'testRound', settings: { points: 10 } },
+      { type: 'addPlaylistEntry', roundType: 'testRound', settings: null },
       { type: 'movePlaylistEntry', from: 0, to: 1 },
       { type: 'setMultiplier', position: 1, multiplier: 4 },
       { type: 'removePlaylistEntry', position: 1 },
+    ])
+  })
+
+  it('offers the room admin to change the playlist in the settings menu again once a new evening is prepared after the result', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    act(() =>
+      FakeWebSocket.latest.receive(
+        seenBy({ ...RESULT_WITH_RED_AT_30, roundTypes: TEST_ROUND_OFFERED }, 'Anna'),
+      ),
+    )
+    await user.click(screen.getByRole('button', { name: 'Zurück in die Lobby' }))
+    act(() =>
+      FakeWebSocket.latest.receive({
+        ...LOBBY_OF_ANNA_AND_BEN_SEEN_BY_ANNA,
+        roundTypes: TEST_ROUND_OFFERED,
+        playlist: RESULT_WITH_RED_AT_30.playlist,
+      }),
+    )
+
+    await user.click(screen.getByRole('button', { name: 'Einstellungen' }))
+    await user.click(screen.getByRole('tab', { name: 'Playlist' }))
+    await user.click(screen.getByRole('button', { name: 'Zur Playlist hinzufügen' }))
+    await user.click(screen.getByRole('button', { name: 'Runde 1 entfernen' }))
+
+    expect(screen.queryByText('Die Playlist steht während des Abends fest.')).toBeNull()
+    expect(FakeWebSocket.latest.sent).toEqual([
+      { type: 'returnToLobby' },
+      { type: 'addPlaylistEntry', roundType: 'testRound', settings: null },
+      { type: 'removePlaylistEntry', position: 0 },
     ])
   })
 
@@ -954,9 +990,12 @@ describe('App', () => {
 
     await user.click(screen.getByRole('button', { name: 'Anhalten' }))
     await user.click(screen.getByRole('button', { name: 'Runde überspringen' }))
+    await user.click(screen.getByRole('button', { name: 'Einstellungen' }))
+    await user.click(screen.getByRole('tab', { name: 'Punkte' }))
     await user.clear(screen.getByLabelText('Punktestand Blau'))
     await user.type(screen.getByLabelText('Punktestand Blau'), '25')
     await user.click(screen.getByRole('button', { name: 'Punktestand Blau setzen' }))
+    await user.click(screen.getByRole('tab', { name: 'Spieler' }))
     await user.click(screen.getByRole('button', { name: 'Ben entfernen' }))
 
     expect(FakeWebSocket.latest.sent).toEqual([
@@ -983,7 +1022,7 @@ describe('App', () => {
     )
   })
 
-  it('asks the server to move a player and to resume when the room admin says so in the round break', async () => {
+  it('asks the server to resume and to move a player when the room admin says so in the round break', async () => {
     const user = userEvent.setup()
     render(<App />)
     act(() =>
@@ -1001,12 +1040,14 @@ describe('App', () => {
       ),
     )
 
-    await user.click(screen.getByRole('button', { name: 'Ben nach Rot verschieben' }))
     await user.click(screen.getByRole('button', { name: 'Fortsetzen' }))
+    await user.click(screen.getByRole('button', { name: 'Einstellungen' }))
+    await user.click(screen.getByRole('tab', { name: 'Spieler' }))
+    await user.click(screen.getByRole('button', { name: 'Ben nach Rot verschieben' }))
 
     expect(FakeWebSocket.latest.sent).toEqual([
-      { type: 'movePlayer', nickname: 'Ben', team: 'RED' },
       { type: 'resumeMatch' },
+      { type: 'movePlayer', nickname: 'Ben', team: 'RED' },
     ])
   })
 

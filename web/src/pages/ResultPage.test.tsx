@@ -1,7 +1,7 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { MatchView, RoomView } from '@/generated/messages'
-import { seenBy } from '@/test/rooms'
+import { ignoredSettingsControls, seenBy } from '@/test/rooms'
 import { ResultPage } from './ResultPage'
 
 const finalMatch: MatchView = {
@@ -52,7 +52,13 @@ const roomWithResult: RoomView = {
 
 describe('ResultPage', () => {
   it('shows the final score and the team with more points as winner', () => {
-    render(<ResultPage room={roomWithResult} onReturnToLobby={vi.fn()} />)
+    render(
+      <ResultPage
+        settingsControls={ignoredSettingsControls()}
+        room={roomWithResult}
+        onReturnToLobby={vi.fn()}
+      />,
+    )
 
     expect(screen.getByRole('heading', { name: 'Rot gewinnt' })).toBeInTheDocument()
     expect(screen.getByRole('region', { name: 'Punktestand' })).toHaveTextContent(
@@ -61,13 +67,25 @@ describe('ResultPage', () => {
   })
 
   it('stands on the studio stage', () => {
-    render(<ResultPage room={roomWithResult} onReturnToLobby={vi.fn()} />)
+    render(
+      <ResultPage
+        settingsControls={ignoredSettingsControls()}
+        room={roomWithResult}
+        onReturnToLobby={vi.fn()}
+      />,
+    )
 
     expect(within(screen.getByTestId('stage')).getByRole('main')).toBeInTheDocument()
   })
 
   it('frames the winner and the final score with stage lights', () => {
-    render(<ResultPage room={roomWithResult} onReturnToLobby={vi.fn()} />)
+    render(
+      <ResultPage
+        settingsControls={ignoredSettingsControls()}
+        room={roomWithResult}
+        onReturnToLobby={vi.fn()}
+      />,
+    )
 
     const stageLights = within(screen.getAllByTestId('stage-lights')[0])
     expect(stageLights.getByRole('heading', { name: 'Rot gewinnt' })).toBeInTheDocument()
@@ -75,7 +93,13 @@ describe('ResultPage', () => {
   })
 
   it('puts the winning team under a spotlight in its own frame of stage lights', () => {
-    render(<ResultPage room={roomWithResult} onReturnToLobby={vi.fn()} />)
+    render(
+      <ResultPage
+        settingsControls={ignoredSettingsControls()}
+        room={roomWithResult}
+        onReturnToLobby={vi.fn()}
+      />,
+    )
 
     const red = within(screen.getByRole('group', { name: 'Rot 30' }))
     expect(red.getByTestId('winner-spotlight')).toBeInTheDocument()
@@ -92,7 +116,13 @@ describe('ResultPage', () => {
       winner: null,
     }
 
-    render(<ResultPage room={{ ...roomWithResult, match: draw }} onReturnToLobby={vi.fn()} />)
+    render(
+      <ResultPage
+        settingsControls={ignoredSettingsControls()}
+        room={{ ...roomWithResult, match: draw }}
+        onReturnToLobby={vi.fn()}
+      />,
+    )
 
     expect(screen.getByRole('heading', { name: 'Unentschieden' })).toBeInTheDocument()
     expect(screen.getByRole('region', { name: 'Punktestand' })).toHaveTextContent(
@@ -101,7 +131,13 @@ describe('ResultPage', () => {
   })
 
   it('still shows how the last round ended', () => {
-    render(<ResultPage room={roomWithResult} onReturnToLobby={vi.fn()} />)
+    render(
+      <ResultPage
+        settingsControls={ignoredSettingsControls()}
+        room={roomWithResult}
+        onReturnToLobby={vi.fn()}
+      />,
+    )
 
     expect(screen.getByRole('region', { name: 'Letzte Runde' })).toHaveTextContent(
       'Anna war zuerst',
@@ -111,6 +147,7 @@ describe('ResultPage', () => {
   it('tells every player that the room admin skipped the last round', () => {
     render(
       <ResultPage
+        settingsControls={ignoredSettingsControls()}
         room={{ ...roomWithResult, match: { ...finalMatch, roundSkipped: true } }}
         onReturnToLobby={vi.fn()}
       />,
@@ -122,7 +159,13 @@ describe('ResultPage', () => {
   it('lets the room admin lead everyone back into the lobby of the room', async () => {
     const user = userEvent.setup()
     const onReturnToLobby = vi.fn()
-    render(<ResultPage room={seenBy(roomWithResult, 'Anna')} onReturnToLobby={onReturnToLobby} />)
+    render(
+      <ResultPage
+        settingsControls={ignoredSettingsControls()}
+        room={seenBy(roomWithResult, 'Anna')}
+        onReturnToLobby={onReturnToLobby}
+      />,
+    )
 
     await user.click(screen.getByRole('button', { name: 'Zurück in die Lobby' }))
 
@@ -132,6 +175,7 @@ describe('ResultPage', () => {
   it('shows why the server rejected an action', () => {
     render(
       <ResultPage
+        settingsControls={ignoredSettingsControls()}
         room={roomWithResult}
         onReturnToLobby={vi.fn()}
         problem="Das darf nur der Raum-Admin."
@@ -141,8 +185,41 @@ describe('ResultPage', () => {
     expect(screen.getByRole('alert')).toHaveTextContent('Das darf nur der Raum-Admin.')
   })
 
+  it('offers the room admin the settings menu', async () => {
+    const user = userEvent.setup()
+    render(
+      <ResultPage
+        settingsControls={ignoredSettingsControls()}
+        room={seenBy(roomWithResult, 'Anna')}
+        onReturnToLobby={vi.fn()}
+      />,
+    )
+
+    await user.click(screen.getByRole('button', { name: 'Einstellungen' }))
+
+    expect(screen.getByRole('dialog', { name: 'Einstellungen' })).toBeInTheDocument()
+  })
+
+  it('offers a player without the role room admin no settings menu', () => {
+    render(
+      <ResultPage
+        settingsControls={ignoredSettingsControls()}
+        room={roomWithResult}
+        onReturnToLobby={vi.fn()}
+      />,
+    )
+
+    expect(screen.queryByRole('button', { name: 'Einstellungen' })).toBeNull()
+  })
+
   it('offers a player without the role room admin no way back into the lobby', () => {
-    render(<ResultPage room={roomWithResult} onReturnToLobby={vi.fn()} />)
+    render(
+      <ResultPage
+        settingsControls={ignoredSettingsControls()}
+        room={roomWithResult}
+        onReturnToLobby={vi.fn()}
+      />,
+    )
 
     expect(screen.queryByRole('button', { name: 'Zurück in die Lobby' })).toBeNull()
   })

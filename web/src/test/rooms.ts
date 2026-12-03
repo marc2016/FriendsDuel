@@ -1,4 +1,5 @@
 import type { InterventionControls } from '@/components/AdminBar'
+import type { SettingsControls } from '@/components/settings/RoomSettingsMenu'
 import type { RoomView } from '@/generated/messages'
 
 export function seenBy(room: RoomView, nickname: string): RoomView {
@@ -16,8 +17,17 @@ export function ignoredInterventions(): InterventionControls {
     onPause: vi.fn(),
     onResume: vi.fn(),
     onSkipRound: vi.fn(),
-    onSetScore: vi.fn(),
+  }
+}
+
+export function ignoredSettingsControls(): SettingsControls {
+  return {
+    onAddPlaylistEntry: vi.fn(),
+    onRemovePlaylistEntry: vi.fn(),
+    onMovePlaylistEntry: vi.fn(),
+    onSetMultiplier: vi.fn(),
     onRemovePlayer: vi.fn(),
     onMovePlayer: vi.fn(),
+    onSetScore: vi.fn(),
   }
 }

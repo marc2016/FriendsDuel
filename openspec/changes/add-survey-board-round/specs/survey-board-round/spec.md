@@ -316,7 +316,7 @@ Das System SHALL eine getippte Antwort einem Platz zuordnen, wenn sie dem Text o
 - **AND** er bleibt in derselben Zeit am Zug
 
 ### Requirement: Doch richtig
-Das System SHALL dem Raum-Admin erlauben, die zuletzt als falsch gewertete getippte Antwort nachträglich anzuerkennen, indem er einen Platz wählt, der zum Zeitpunkt der Antwort verdeckt war. Das Spiel SHALL dann so weiterlaufen, als wäre die Antwort ein Treffer auf diesem Platz gewesen. Das geht, bis die nächste Antwort gewertet wird oder die nächste Frage beginnt, und bei der letzten Frage, bis die Runde endet.
+Das System SHALL dem Raum-Admin erlauben, die zuletzt als falsch gewertete getippte Antwort nachträglich anzuerkennen, indem er einen Platz wählt, der zum Zeitpunkt der Antwort verdeckt war. Das Spiel SHALL dann so weiterlaufen, als wäre die Antwort ein Treffer auf diesem Platz gewesen. Das geht, bis die nächste Eingabe gewertet wird, die Zeit eines Spielers abläuft oder die nächste Frage beginnt, bei der letzten Frage bis die Runde endet.
 
 #### Scenario: Strike wird zum Treffer
 - **GIVEN** im Teamspiel um die Morgen-Frage hat Ben „Morgenkaffee“ eingegeben, es wurde als Strike gewertet, und Platz 3 war verdeckt

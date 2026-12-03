@@ -1,12 +1,21 @@
 package de.friendsduel.round.posterround;
 
+import static java.util.function.Predicate.not;
+
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import com.fasterxml.jackson.annotation.JsonTypeName;
+import de.friendsduel.room.Nickname;
+import de.friendsduel.room.Team;
 import de.friendsduel.round.TimeLimit;
 import java.time.Duration;
 import java.time.Instant;
+import java.util.EnumMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.stream.Stream;
+import org.jspecify.annotations.Nullable;
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "state")
 @JsonSubTypes({
@@ -20,7 +29,13 @@ sealed interface PosterRound {
   record Unavailable(TimeLimit timeLimit) implements PosterRound {}
 
   @JsonTypeName("playing")
-  record Playing(PosterRoundSettings settings, List<Poster> posters, int current, Phase phase)
+  record Playing(
+      PosterRoundSettings settings,
+      Map<Team, List<Nickname>> teams,
+      List<Poster> posters,
+      int current,
+      Phase phase,
+      Map<Team, Integer> scores)
       implements PosterRound {
 
     Poster poster() {
@@ -32,37 +47,100 @@ sealed interface PosterRound {
     }
 
     Playing in(Phase next) {
-      return new Playing(settings, posters, current, next);
+      return new Playing(settings, teams, posters, current, next, scores);
     }
 
     Playing next(Instant at) {
-      return new Playing(settings, posters, current + 1, Revealing.beginningAt(at));
+      return new Playing(settings, teams, posters, current + 1, Revealing.beginningAt(at), scores);
+    }
+
+    Playing scoring(Team team, int points) {
+      var scored = new EnumMap<Team, Integer>(Team.class);
+      scored.putAll(scores);
+      scored.merge(team, points, Integer::sum);
+      return new Playing(settings, teams, posters, current, phase, Map.copyOf(scored));
+    }
+
+    Playing without(Nickname player) {
+      var remaining = new EnumMap<Team, List<Nickname>>(Team.class);
+      teams.forEach((team, players) ->
+          remaining.put(team, players.stream().filter(not(player::equals)).toList()));
+      return new Playing(settings, Map.copyOf(remaining), posters, current, phase, scores);
+    }
+
+    Optional<Team> teamOf(Nickname player) {
+      return teams.entrySet().stream()
+          .filter(team -> team.getValue().contains(player))
+          .map(Map.Entry::getKey)
+          .findFirst();
     }
   }
 
   record Poster(int tmdbId, String title, String originalTitle, String posterPath, long tileSeed) {}
 
   @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "phase")
-  @JsonSubTypes({@JsonSubTypes.Type(Revealing.class), @JsonSubTypes.Type(Resolved.class)})
+  @JsonSubTypes({
+    @JsonSubTypes.Type(Revealing.class),
+    @JsonSubTypes.Type(Answering.class),
+    @JsonSubTypes.Type(Resolved.class)
+  })
   sealed interface Phase {}
 
   @JsonTypeName("revealing")
-  record Revealing(Instant revealStartedAt, int stage) implements Phase {
+  record Revealing(Instant revealStartedAt, int stage, Guesses guesses) implements Phase {
 
     static Revealing beginningAt(Instant at) {
-      return new Revealing(at, 0);
+      return new Revealing(at, 0, Guesses.NONE);
     }
 
     Revealing at(Instant moment, int secondsUntilSharp) {
       return new Revealing(
           revealStartedAt,
-          Reveal.stageAfter(Duration.between(revealStartedAt, moment), secondsUntilSharp));
+          Reveal.stageAfter(Duration.between(revealStartedAt, moment), secondsUntilSharp),
+          guesses);
     }
   }
 
+  @JsonTypeName("answering")
+  record Answering(
+      Nickname answerer,
+      Team team,
+      Instant revealStartedAt,
+      int stage,
+      TimeLimit timeLimit,
+      Guesses guesses)
+      implements Phase {
+
+    Revealing revealingOnAt(Instant at, Guesses after) {
+      return new Revealing(
+          revealStartedAt.plus(Duration.between(timeLimit.start(), at)), stage, after);
+    }
+  }
+
+  record Guesses(List<Nickname> lockedOut, List<WrongTitle> wrongTitles) {
+
+    static final Guesses NONE = new Guesses(List.of(), List.of());
+
+    Guesses wrong(Nickname player, String text) {
+      return new Guesses(with(lockedOut, player), with(wrongTitles, new WrongTitle(player, text)));
+    }
+
+    Guesses lockingOut(Nickname player) {
+      return new Guesses(with(lockedOut, player), wrongTitles);
+    }
+
+    private static <T> List<T> with(List<T> list, T added) {
+      return Stream.concat(list.stream(), Stream.of(added)).toList();
+    }
+  }
+
+  record WrongTitle(Nickname player, String text) {}
+
   @JsonTypeName("resolved")
-  record Resolved(TimeLimit timeLimit) implements Phase {}
+  record Resolved(TimeLimit timeLimit, @Nullable Solved solved) implements Phase {}
+
+  record Solved(Nickname player, Team team, int points) {}
 
   @JsonTypeName("over")
-  record Over() implements PosterRound {}
+  record Over(Map<Team, Integer> points, boolean withoutPosters) implements PosterRound {}
 }

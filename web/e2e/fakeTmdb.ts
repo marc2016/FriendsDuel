@@ -17,6 +17,16 @@ export const FAKE_MOVIES = [1, 2, 3, 4, 5].map((n) => ({
   poster_path: `/poster-${n}.jpg`,
 }))
 
+const WESTERN_GENRE = '37'
+
+// The only western, so that a test choosing westerns knows which title is right.
+export const FAKE_WESTERN = {
+  id: 7101,
+  title: 'Spiel mir das Lied vom Tod',
+  original_title: "C'era una volta il West",
+  poster_path: '/poster-1.jpg',
+}
+
 const POSTERS = new URL('./fake-tmdb/', import.meta.url)
 
 function answerJson(response: ServerResponse, body: unknown) {
@@ -38,11 +48,13 @@ const server = createServer((request, response) => {
   const url = new URL(request.url ?? '/', 'http://localhost')
   if (url.pathname === '/3/discover/movie') {
     const page = Number(url.searchParams.get('page') ?? '1')
+    const movies =
+      url.searchParams.get('with_genres') === WESTERN_GENRE ? [FAKE_WESTERN] : FAKE_MOVIES
     answerJson(response, {
       page,
-      results: page === 1 ? FAKE_MOVIES : [],
+      results: page === 1 ? movies : [],
       total_pages: 1,
-      total_results: FAKE_MOVIES.length,
+      total_results: movies.length,
     })
   } else if (/^\/3\/movie\/\d+\/images$/.test(url.pathname)) {
     answerJson(response, { posters: [] })

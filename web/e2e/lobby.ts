@@ -150,3 +150,16 @@ export async function watchOn(screen: Page, memberOfRoom: Page) {
   await screen.getByRole('button', { name: 'Zuschauen' }).click()
   await expect(screen.getByRole('main', { name: 'Zuschaueransicht' })).toBeVisible()
 }
+
+export async function playOnlyWesternsWithoutHelp(page: Page, position: number) {
+  await openSettings(page, 'Spiele')
+  const round = (await showSettingsSection(page, 'Spiele')).getByRole('listitem').nth(position)
+  await round.getByLabel('Hilfe mit Titeln').uncheck()
+  await round.getByLabel('Filmauswahl').selectOption({ label: 'Ein Genre' })
+  await round.getByLabel('Genre').selectOption({ label: 'Western' })
+  await round.getByRole('button', { name: `Runde ${position + 1} übernehmen` }).click()
+  await expect(
+    (await showSettingsSection(page, 'Playlist')).getByRole('listitem').nth(position),
+  ).toContainText('Western')
+  await closeSettings(page)
+}

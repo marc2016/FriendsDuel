@@ -1,23 +1,34 @@
 package de.friendsduel.round.posterround;
 
 import de.friendsduel.room.Nickname;
+import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Team;
 import de.friendsduel.round.RoundAction;
+import de.friendsduel.round.RoundEffect;
 import de.friendsduel.round.RoundEffect.ForEveryone;
 import de.friendsduel.round.RoundEvent;
+import de.friendsduel.round.RoundEvent.PlayerActed;
+import de.friendsduel.round.RoundEvent.PlayerLeft;
 import de.friendsduel.round.RoundEvent.TimeUp;
 import de.friendsduel.round.RoundEvent.WakeUp;
+import de.friendsduel.round.RoundInput;
 import de.friendsduel.round.RoundStart;
 import de.friendsduel.round.RoundStep;
 import de.friendsduel.round.RoundType;
 import de.friendsduel.round.TimeLimit;
 import de.friendsduel.round.Viewer;
+import de.friendsduel.round.posterround.PosterRound.Answering;
+import de.friendsduel.round.posterround.PosterRound.Guesses;
 import de.friendsduel.round.posterround.PosterRound.Over;
 import de.friendsduel.round.posterround.PosterRound.Playing;
 import de.friendsduel.round.posterround.PosterRound.Poster;
 import de.friendsduel.round.posterround.PosterRound.Resolved;
 import de.friendsduel.round.posterround.PosterRound.Revealing;
+import de.friendsduel.round.posterround.PosterRound.Solved;
 import de.friendsduel.round.posterround.PosterRound.Unavailable;
+import de.friendsduel.round.posterround.PosterRoundEffect.PosterBuzzed;
+import de.friendsduel.round.posterround.PosterRoundEffect.PosterSolved;
+import de.friendsduel.round.posterround.PosterRoundEffect.PosterTitleWrong;
 import de.friendsduel.round.posterround.PosterRoundEffect.PosterUnsolved;
 import de.friendsduel.round.posterround.tmdb.Movie;
 import de.friendsduel.round.posterround.tmdb.MoviePool;
@@ -32,6 +43,8 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Random;
+import java.util.stream.Stream;
+import org.jspecify.annotations.Nullable;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -41,8 +54,8 @@ class PosterRoundType implements RoundType<PosterRoundSettings, PosterRound> {
   private static final Duration UNAVAILABLE_NOTICE = Duration.ofSeconds(5);
   private static final Duration OVERTIME = Duration.ofSeconds(10);
   private static final Duration RESOLUTION = Duration.ofSeconds(5);
-  private static final PosterRoundView NO_POSTER =
-      new PosterRoundView(PosterPhase.UNAVAILABLE, 0, 0, null, 0, null, 0, null);
+  private static final Duration TIME_TO_ANSWER = Duration.ofSeconds(20);
+  private static final int MAX_TITLE_LENGTH = 100;
   private static final String IMAGE_PATH = "/poster-images/";
 
   private final MoviePool movies;
@@ -99,14 +112,15 @@ class PosterRoundType implements RoundType<PosterRoundSettings, PosterRound> {
                     tileSeeds.nextLong()))
             .toList();
     images.preload(posters.stream().map(poster -> imageOf(poster, settings.reveal(), 0)).toList());
-    return new Playing(settings, posters, 0, Revealing.beginningAt(start.at()));
+    return new Playing(
+        settings, start.teams(), posters, 0, Revealing.beginningAt(start.at()), Map.of());
   }
 
   @Override
   public RoundStep<PosterRound> handle(PosterRound state, RoundEvent event) {
     return switch (state) {
       case Unavailable unavailable when event instanceof TimeUp ->
-          RoundStep.withoutEffects(new Over());
+          RoundStep.withoutEffects(new Over(Map.of(), true));
       case Playing playing -> playing(playing, event);
       default -> RoundStep.withoutEffects(state);
     };
@@ -114,30 +128,148 @@ class PosterRoundType implements RoundType<PosterRoundSettings, PosterRound> {
 
   private static RoundStep<PosterRound> playing(Playing playing, RoundEvent event) {
     return switch (event) {
+      case PlayerActed acted
+          when acted.action() == RoundAction.BUZZ
+              && playing.phase() instanceof Revealing revealing ->
+          buzzed(playing, revealing, acted);
+      case PlayerActed acted
+          when acted.action() == RoundAction.ANSWER
+              && playing.phase() instanceof Answering answering ->
+          answered(playing, answering, Objects.requireNonNull(acted.input().text()), acted.at());
       case WakeUp wakeUp when playing.phase() instanceof Revealing revealing ->
           RoundStep.withoutEffects(
               playing.in(revealing.at(wakeUp.at(), playing.settings().secondsUntilSharp())));
       case TimeUp timeUp when playing.phase() instanceof Revealing ->
-          new RoundStep<>(
-              playing.in(new Resolved(new TimeLimit(timeUp.at(), timeUp.at().plus(RESOLUTION)))),
-              List.of(new ForEveryone(new PosterUnsolved(playing.poster().title()))));
+          unsolved(playing, timeUp.at(), List.of());
+      case TimeUp timeUp when playing.phase() instanceof Answering answering ->
+          timedOut(playing, answering, timeUp.at());
       case TimeUp timeUp when playing.phase() instanceof Resolved ->
-          RoundStep.withoutEffects(playing.isLastPoster() ? new Over() : playing.next(timeUp.at()));
+          RoundStep.withoutEffects(
+              playing.isLastPoster()
+                  ? new Over(playing.scores(), false)
+                  : playing.next(timeUp.at()));
+      case PlayerLeft left when playing.phase() instanceof Revealing revealing ->
+          revealingOnUnlessAllLockedOut(
+              playing.without(left.player()), revealing, left.at(), List.of());
+      case PlayerLeft left -> RoundStep.withoutEffects(playing.without(left.player()));
       default -> RoundStep.withoutEffects(playing);
     };
   }
 
+  private static RoundStep<PosterRound> buzzed(
+      Playing playing, Revealing revealing, PlayerActed acted) {
+    Revealing now = revealing.at(acted.at(), playing.settings().secondsUntilSharp());
+    var answering =
+        new Answering(
+            acted.player(),
+            playing.teamOf(acted.player()).orElseThrow(),
+            now.revealStartedAt(),
+            now.stage(),
+            new TimeLimit(acted.at(), acted.at().plus(TIME_TO_ANSWER)),
+            now.guesses());
+    return new RoundStep<>(
+        playing.in(answering), List.of(new ForEveryone(new PosterBuzzed(acted.player().value()))));
+  }
+
+  private static RoundStep<PosterRound> answered(
+      Playing playing, Answering answering, String title, Instant at) {
+    Poster poster = playing.poster();
+    return TitleMatcher.matches(title, poster.title(), poster.originalTitle())
+        ? solved(playing, answering, at)
+        : wrong(playing, answering, title, at);
+  }
+
+  private static RoundStep<PosterRound> solved(Playing playing, Answering answering, Instant at) {
+    int points = Reveal.pointsAt(answering.stage());
+    return new RoundStep<>(
+        playing
+            .scoring(answering.team(), points)
+            .in(
+                new Resolved(
+                    resolutionFrom(at),
+                    new Solved(answering.answerer(), answering.team(), points))),
+        List.of(
+            new ForEveryone(
+                new PosterSolved(
+                    answering.answerer().value(),
+                    answering.team(),
+                    points,
+                    playing.poster().title()))));
+  }
+
+  private static RoundStep<PosterRound> wrong(
+      Playing playing, Answering answering, String title, Instant at) {
+    return revealingOnUnlessAllLockedOut(
+        playing,
+        answering.revealingOnAt(at, answering.guesses().wrong(answering.answerer(), title)),
+        at,
+        List.of(new ForEveryone(new PosterTitleWrong(answering.answerer().value(), title))));
+  }
+
+  private static RoundStep<PosterRound> timedOut(Playing playing, Answering answering, Instant at) {
+    return revealingOnUnlessAllLockedOut(
+        playing,
+        answering.revealingOnAt(at, answering.guesses().lockingOut(answering.answerer())),
+        at,
+        List.of());
+  }
+
+  private static RoundStep<PosterRound> revealingOnUnlessAllLockedOut(
+      Playing playing, Revealing revealing, Instant at, List<RoundEffect> effects) {
+    boolean allLockedOut =
+        playing.teams().values().stream()
+            .flatMap(List::stream)
+            .allMatch(revealing.guesses().lockedOut()::contains);
+    return allLockedOut
+        ? unsolved(playing, at, effects)
+        : new RoundStep<>(playing.in(revealing), effects);
+  }
+
+  private static RoundStep<PosterRound> unsolved(
+      Playing playing, Instant at, List<RoundEffect> effectsBefore) {
+    return new RoundStep<>(
+        playing.in(new Resolved(resolutionFrom(at), null)),
+        Stream.concat(
+                effectsBefore.stream(),
+                Stream.of(new ForEveryone(new PosterUnsolved(playing.poster().title()))))
+            .toList());
+  }
+
+  private static TimeLimit resolutionFrom(Instant at) {
+    return new TimeLimit(at, at.plus(RESOLUTION));
+  }
+
   @Override
   public boolean allows(PosterRound state, Nickname player, RoundAction action) {
-    return false;
+    if (!(state instanceof Playing playing)) {
+      return false;
+    }
+    return switch (action) {
+      case BUZZ ->
+          playing.phase() instanceof Revealing revealing
+              && playing.teamOf(player).isPresent()
+              && !revealing.guesses().lockedOut().contains(player);
+      case ANSWER ->
+          playing.phase() instanceof Answering answering && answering.answerer().equals(player);
+      case SUGGEST, ACCEPT_ANSWER -> false;
+    };
+  }
+
+  @Override
+  public void checkInput(PosterRound state, Nickname player, RoundAction action, RoundInput input) {
+    if (input.text() != null && input.text().length() > MAX_TITLE_LENGTH) {
+      throw new RejectionException("Die Antwort ist zu lang.");
+    }
   }
 
   @Override
   public PosterRoundView viewFor(PosterRound state, Viewer viewer) {
     return switch (state) {
-      case Unavailable unavailable -> NO_POSTER;
+      case Unavailable unavailable -> withoutPoster(PosterPhase.UNAVAILABLE, Map.of());
       case Playing playing -> viewOf(playing);
-      case Over over -> NO_POSTER;
+      case Over over ->
+          withoutPoster(
+              over.withoutPosters() ? PosterPhase.UNAVAILABLE : PosterPhase.OVER, over.points());
     };
   }
 
@@ -159,6 +291,7 @@ class PosterRoundType implements RoundType<PosterRoundSettings, PosterRound> {
                   .revealStartedAt()
                   .plusSeconds(playing.settings().secondsUntilSharp())
                   .plus(OVERTIME));
+      case Answering answering -> answering.timeLimit();
       case Resolved resolved -> resolved.timeLimit();
     };
   }
@@ -176,35 +309,84 @@ class PosterRoundType implements RoundType<PosterRoundSettings, PosterRound> {
     return switch (state) {
       case Unavailable unavailable -> Optional.empty();
       case Playing playing -> Optional.empty();
-      case Over over -> Optional.of(Map.of());
+      case Over over -> Optional.of(over.points());
     };
   }
 
+  private static PosterRoundView withoutPoster(PosterPhase phase, Map<Team, Integer> scores) {
+    return new PosterRoundView(
+        phase, 0, 0, null, 0, null, 0, null, List.of(), List.of(), null, scores);
+  }
+
   private PosterRoundView viewOf(Playing playing) {
-    PosterReveal reveal = playing.settings().reveal();
-    Poster poster = playing.poster();
     return switch (playing.phase()) {
       case Revealing revealing ->
-          new PosterRoundView(
+          viewOf(
+              playing,
               PosterPhase.REVEALING,
-              playing.current() + 1,
-              playing.posters().size(),
-              imageUrlOf(poster, reveal, revealing.stage()),
               revealing.stage(),
-              reveal,
               Reveal.pointsAt(revealing.stage()),
+              null,
+              revealing.guesses(),
+              null);
+      case Answering answering ->
+          viewOf(
+              playing,
+              PosterPhase.ANSWERING,
+              answering.stage(),
+              Reveal.pointsAt(answering.stage()),
+              answering.answerer().value(),
+              answering.guesses(),
               null);
       case Resolved resolved ->
-          new PosterRoundView(
+          viewOf(
+              playing,
               PosterPhase.RESOLVED,
-              playing.current() + 1,
-              playing.posters().size(),
-              imageUrlOf(poster, reveal, Reveal.SHARP),
               Reveal.SHARP,
-              reveal,
               0,
-              new PosterSolution(poster.title(), poster.originalTitle()));
+              null,
+              Guesses.NONE,
+              solutionOf(playing, resolved));
     };
+  }
+
+  private PosterRoundView viewOf(
+      Playing playing,
+      PosterPhase phase,
+      int stage,
+      int pointsNow,
+      @Nullable String answering,
+      Guesses guesses,
+      @Nullable PosterSolution solution) {
+    PosterReveal reveal = playing.settings().reveal();
+    return new PosterRoundView(
+        phase,
+        playing.current() + 1,
+        playing.posters().size(),
+        imageUrlOf(playing.poster(), reveal, stage),
+        stage,
+        reveal,
+        pointsNow,
+        answering,
+        guesses.lockedOut().stream().map(Nickname::value).toList(),
+        guesses.wrongTitles().stream()
+            .map(wrong -> new PosterGuess(wrong.player().value(), wrong.text()))
+            .toList(),
+        solution,
+        playing.scores());
+  }
+
+  private static PosterSolution solutionOf(Playing playing, Resolved resolved) {
+    Poster poster = playing.poster();
+    Solved solved = resolved.solved();
+    return solved == null
+        ? new PosterSolution(poster.title(), poster.originalTitle(), null, null, 0)
+        : new PosterSolution(
+            poster.title(),
+            poster.originalTitle(),
+            solved.player().value(),
+            solved.team(),
+            solved.points());
   }
 
   private String imageUrlOf(Poster poster, PosterReveal reveal, int stage) {

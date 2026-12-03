@@ -2,7 +2,13 @@ import { fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { GamesSection } from '@/components/settings/GamesSection'
 import { RoundSpectatorView } from '@/components/RoundSpectatorView'
-import type { PosterRoundSettings, PosterRoundView, RoundView } from '@/generated/messages'
+import { ShowMomentsContext, type NumberedShowMoment } from '@/connection/showMoments'
+import type {
+  PosterRoundEffectUnion,
+  PosterRoundSettings,
+  PosterRoundView,
+  RoundView,
+} from '@/generated/messages'
 import { posterRound } from './posterRound'
 
 const REVEALING: PosterRoundView = {
@@ -13,7 +19,11 @@ const REVEALING: PosterRoundView = {
   stage: 4,
   revealMode: 'PIXELS',
   pointsNow: 34,
+  answering: null,
+  lockedOut: [],
+  wrongTitles: [],
   solution: null,
+  scores: {},
 }
 
 const RESOLVED: PosterRoundView = {
@@ -22,7 +32,25 @@ const RESOLVED: PosterRoundView = {
   imageUrl: '/poster-images/sharp',
   stage: 10,
   pointsNow: 0,
-  solution: { title: 'Der Pate', originalTitle: 'The Godfather' },
+  solution: {
+    title: 'Der Pate',
+    originalTitle: 'The Godfather',
+    solvedBy: null,
+    team: null,
+    points: 0,
+  },
+}
+
+const OVER: PosterRoundView = {
+  ...REVEALING,
+  phase: 'over',
+  posterNumber: 0,
+  posterCount: 0,
+  imageUrl: null,
+  stage: 0,
+  revealMode: null,
+  pointsNow: 0,
+  scores: { RED: 60, BLUE: 34 },
 }
 
 const TMDB_NOTE =
@@ -184,16 +212,166 @@ describe('posterRound', () => {
     expect(screen.queryByText(/Punkte/)).toBeNull()
   })
 
+  it('tells everyone who was right and how many points the team got', () => {
+    render(
+      <posterRound.PhoneView
+        content={view({
+          ...RESOLVED,
+          solution: { ...RESOLVED.solution!, solvedBy: 'Anna', team: 'RED', points: 34 },
+        })}
+        allowedActions={[]}
+        act={vi.fn()}
+      />,
+    )
+
+    expect(screen.getByText('Anna lag richtig: 34 Punkte für Rot')).toBeVisible()
+  })
+
+  it('shows the screen the points each team has collected in this round so far', () => {
+    render(<posterRound.SpectatorView content={view({ scores: { RED: 34 } })} />)
+
+    expect(screen.getByText('Rot 34 · Blau 0')).toBeVisible()
+  })
+
+  it('shows the phone the points each team has collected in this round so far', () => {
+    render(
+      <posterRound.PhoneView
+        content={view({ scores: { RED: 50, BLUE: 34 } })}
+        allowedActions={[]}
+        act={vi.fn()}
+      />,
+    )
+
+    expect(screen.getByText('Rot 50 · Blau 34')).toBeVisible()
+  })
+
+  it('tells everyone when nobody recognised the poster', () => {
+    render(<posterRound.SpectatorView content={RESOLVED} />)
+
+    expect(screen.getByText('Niemand hat das Plakat erkannt.')).toBeVisible()
+  })
+
   it('names a title only once when the original title is the same', () => {
     render(
       <posterRound.PhoneView
-        content={view({ ...RESOLVED, solution: { title: 'Alien', originalTitle: 'Alien' } })}
+        content={view({
+          ...RESOLVED,
+          solution: { ...RESOLVED.solution!, title: 'Alien', originalTitle: 'Alien' },
+        })}
         allowedActions={[]}
         act={vi.fn()}
       />,
     )
 
     expect(screen.getAllByText('Alien')).toHaveLength(1)
+  })
+
+  it('shows the phone who is answering', () => {
+    render(
+      <posterRound.PhoneView
+        content={view({ phase: 'answering', answering: 'Anna' })}
+        allowedActions={[]}
+        act={vi.fn()}
+      />,
+    )
+
+    expect(screen.getByText('Anna antwortet')).toBeVisible()
+  })
+
+  it('shows the phone who typed which wrong title and who is locked out of this poster', () => {
+    render(
+      <posterRound.PhoneView
+        content={view({
+          lockedOut: ['Anna', 'Ben'],
+          wrongTitles: [{ player: 'Anna', text: 'Titanic' }],
+        })}
+        allowedActions={[]}
+        act={vi.fn()}
+      />,
+    )
+
+    expect(screen.getByRole('listitem')).toHaveTextContent('Anna: „Titanic“ – falsch')
+    expect(screen.getByText('Gesperrt: Anna, Ben')).toBeVisible()
+  })
+
+  it('lets the answerer type a title of at most 100 characters into the answer field', () => {
+    expect(posterRound.answerField).toEqual({ placeholder: 'Titel eingeben', maxLength: 100 })
+  })
+
+  it('lets the name of the answerer pop up once the buzz arrives', () => {
+    render(
+      <ShowMomentsContext value={[effect({ type: 'buzzed', player: 'Anna' })]}>
+        <posterRound.SpectatorView content={view({ phase: 'answering', answering: 'Anna' })} />
+      </ShowMomentsContext>,
+    )
+
+    expect(screen.getByText('Anna antwortet')).toHaveClass('motion-safe:animate-pop')
+  })
+
+  it('lets the newest wrong title pop up once it arrives', () => {
+    render(
+      <ShowMomentsContext value={[effect({ type: 'wrongTitle', player: 'Ben', text: 'Alien' })]}>
+        <posterRound.PhoneView
+          content={view({
+            lockedOut: ['Anna', 'Ben'],
+            wrongTitles: [
+              { player: 'Anna', text: 'Titanic' },
+              { player: 'Ben', text: 'Alien' },
+            ],
+          })}
+          allowedActions={[]}
+          act={vi.fn()}
+        />
+      </ShowMomentsContext>,
+    )
+
+    const [first, newest] = screen.getAllByRole('listitem')
+    expect(first).not.toHaveClass('motion-safe:animate-pop')
+    expect(newest).toHaveClass('motion-safe:animate-pop')
+  })
+
+  it('lets the solution pop up once the right title arrives', () => {
+    render(
+      <ShowMomentsContext
+        value={[
+          effect({ type: 'solved', player: 'Anna', team: 'RED', points: 34, title: 'Der Pate' }),
+        ]}
+      >
+        <posterRound.SpectatorView content={RESOLVED} />
+      </ShowMomentsContext>,
+    )
+
+    expect(screen.getByRole('heading', { name: 'Der Pate' }).parentElement).toHaveClass(
+      'motion-safe:animate-pop',
+    )
+  })
+
+  it('lets the solution pop up once the poster is resolved without a right title', () => {
+    render(
+      <ShowMomentsContext value={[effect({ type: 'unsolved', title: 'Der Pate' })]}>
+        <posterRound.PhoneView content={RESOLVED} allowedActions={[]} act={vi.fn()} />
+      </ShowMomentsContext>,
+    )
+
+    expect(screen.getByRole('heading', { name: 'Der Pate' }).parentElement).toHaveClass(
+      'motion-safe:animate-pop',
+    )
+  })
+
+  it('shows the screen the points of each team once the round is over', () => {
+    render(<posterRound.SpectatorView content={OVER} />)
+
+    expect(screen.getByText('Alle Plakate gespielt')).toBeVisible()
+    expect(screen.getByText('Rot 60 · Blau 34')).toBeVisible()
+    expect(screen.queryByText(/Plakat 0/)).toBeNull()
+  })
+
+  it('shows the phone the points of each team once the round is over', () => {
+    render(<posterRound.PhoneView content={OVER} allowedActions={[]} act={vi.fn()} />)
+
+    expect(screen.getByText('Alle Plakate gespielt')).toBeVisible()
+    expect(screen.getByText('Rot 60 · Blau 34')).toBeVisible()
+    expect(screen.queryByText(/Plakat 0/)).toBeNull()
   })
 
   it('names TMDB as the source on the phone of a player during the round', () => {
@@ -212,6 +390,23 @@ describe('posterRound', () => {
     expect(screen.getByText('Plakat 3 von 5')).toBeVisible()
     expect(screen.getByText('34 Punkte')).toBeVisible()
     expect(screen.getByText(TMDB_NOTE).closest('footer')).not.toBeNull()
+  })
+
+  it('shows the screen who is answering, who typed which wrong title and who is locked out', () => {
+    render(
+      <posterRound.SpectatorView
+        content={view({
+          phase: 'answering',
+          answering: 'Ben',
+          lockedOut: ['Anna'],
+          wrongTitles: [{ player: 'Anna', text: 'Titanic' }],
+        })}
+      />,
+    )
+
+    expect(screen.getByText('Ben antwortet')).toBeVisible()
+    expect(screen.getByRole('listitem')).toHaveTextContent('Anna: „Titanic“ – falsch')
+    expect(screen.getByText('Gesperrt: Anna')).toBeVisible()
   })
 
   it('shows the screen the sharp poster with its title once it is resolved', () => {
@@ -331,6 +526,10 @@ function roundOf(roundType: string, content: RoundView['content']): RoundView {
     allowedActions: [],
     content,
   }
+}
+
+function effect(content: PosterRoundEffectUnion): NumberedShowMoment {
+  return { id: 1, moment: { type: 'roundEffect', roundType: 'posterRound', effect: content } }
 }
 
 function view(changed: Partial<PosterRoundView>): PosterRoundView {

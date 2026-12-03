@@ -7,6 +7,10 @@ public enum PosterPhase {
   UNAVAILABLE,
   @JsonProperty("revealing")
   REVEALING,
+  @JsonProperty("answering")
+  ANSWERING,
   @JsonProperty("resolved")
-  RESOLVED
+  RESOLVED,
+  @JsonProperty("over")
+  OVER
 }

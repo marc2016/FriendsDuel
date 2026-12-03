@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { FAKE_MOVIES, POSTER_APP_PORT } from './fakeTmdb'
+import { FAKE_MOVIES, FAKE_WESTERN, POSTER_APP_PORT } from './fakeTmdb'
 import {
   addPosterRound,
   closeOpenDevices,
@@ -9,6 +9,7 @@ import {
   openRoom,
   phone,
   playersIn,
+  playOnlyWesternsWithoutHelp,
   roundStartBandOf,
   scoreboardOf,
   watchOn,
@@ -77,5 +78,57 @@ test('a poster appears on the phones and the screen, reveals itself and resolves
       timeout: 10_000,
     })
     await expect(scoreboardOf(page)).toHaveText(/Rot\s*0.*Blau\s*0/)
+  }
+})
+
+test('a wrong title locks the player out, a right title of another player scores for every device', async ({
+  browser,
+}) => {
+  const anna = await phone(browser)
+  const ben = await phone(browser)
+  const screen = await (await device(browser, TELEVISION)).newPage()
+  await openRoom(anna, 'Anna', 'Rot')
+  await followInvitation(ben, anna)
+  await joinRoom(ben, 'Ben', 'Blau')
+  await expect(playersIn(anna, 'Blau')).toHaveText(['Ben'])
+  await watchOn(screen, anna)
+  await addPosterRound(anna, { posterCount: 1, secondsUntilSharp: 60 })
+  await playOnlyWesternsWithoutHelp(anna, 0)
+  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await expect(anna.getByRole('img', POSTER)).toBeVisible()
+
+  await anna.getByRole('button', { name: 'Buzzer' }).click()
+
+  for (const page of [anna, ben, screen]) {
+    await expect(page.getByText('Anna antwortet')).toBeVisible()
+  }
+  await expect(ben.getByPlaceholder('Titel eingeben')).toBeHidden()
+  await anna.getByPlaceholder('Titel eingeben').fill('Titanic')
+  await anna.getByRole('button', { name: 'Abschicken' }).click()
+
+  for (const page of [anna, ben, screen]) {
+    await expect(page.getByRole('listitem').filter({ hasText: 'Titanic' })).toHaveText(
+      'Anna: „Titanic“ – falsch',
+    )
+    await expect(page.getByText('Gesperrt: Anna')).toBeVisible()
+  }
+  await expect(anna.getByRole('button', { name: 'Buzzer' })).toBeHidden()
+
+  await ben.getByRole('button', { name: 'Buzzer' }).click()
+  await ben.getByPlaceholder('Titel eingeben').fill('spiel mir das lied vom tod')
+  await ben.getByRole('button', { name: 'Abschicken' }).click()
+
+  for (const page of [anna, ben, screen]) {
+    await expect(page.getByRole('heading', { name: FAKE_WESTERN.title })).toBeVisible()
+    await expect(page.getByText(/^Ben lag richtig: \d+ Punkte für Blau$/)).toBeVisible()
+    await expect(page.getByText(/^Rot 0 · Blau \d+$/)).toBeVisible()
+  }
+  const points = (await screen.getByText(/^Rot 0 · Blau \d+$/).textContent())!.split(' ').at(-1)
+
+  for (const page of [anna, ben]) {
+    await expect(page.getByRole('heading', { name: 'Blau gewinnt' })).toBeVisible({
+      timeout: 10_000,
+    })
+    await expect(scoreboardOf(page)).toHaveText(new RegExp(`Rot\\s*0.*Blau\\s*${points}`))
   }
 })

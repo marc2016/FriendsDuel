@@ -1,5 +1,8 @@
 package de.friendsduel.round.posterround;
 
+import de.friendsduel.room.Team;
+import java.util.List;
+import java.util.Map;
 import org.jspecify.annotations.Nullable;
 
 public record PosterRoundView(
@@ -10,4 +13,8 @@ public record PosterRoundView(
     int stage,
     @Nullable PosterReveal revealMode,
     int pointsNow,
-    @Nullable PosterSolution solution) {}
+    @Nullable String answering,
+    List<String> lockedOut,
+    List<PosterGuess> wrongTitles,
+    @Nullable PosterSolution solution,
+    Map<Team, Integer> scores) {}

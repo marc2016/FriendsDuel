@@ -1,13 +1,16 @@
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { NativeSelect } from '@/components/ui/native-select'
+import { useLatestShowMoment } from '@/connection/showMoments'
 import type {
   PosterGenre,
   PosterMovies,
   PosterReveal,
+  PosterRoundEffectUnion,
   PosterRoundSettings,
   PosterRoundView,
   PosterSolution,
+  Team,
 } from '@/generated/messages'
 import { cn } from '@/lib/utils'
 import { PosterImage } from '@/rounds/poster/PosterImage'
@@ -19,7 +22,10 @@ import type {
   SpectatorViewProps,
 } from '@/rounds/roundTypes'
 
+const TEAM_NAMES: Record<Team, string> = { RED: 'Rot', BLUE: 'Blau' }
+
 const UNAVAILABLE_NOTICE = 'Gerade können keine Filmplakate geladen werden.'
+const OVER_NOTICE = 'Alle Plakate gespielt'
 
 const REVEAL_NAMES: Record<PosterReveal, string> = {
   PIXELS: 'verpixelt',
@@ -234,15 +240,73 @@ function PosterRoundSettingsFields({ settings, onChange, idPrefix }: SettingsFie
 }
 
 function Solution({ solution, className }: { solution: PosterSolution; className: string }) {
+  const resolved = usePosterShowMoment('solved', 'unsolved')
   return (
-    <div className={cn('text-center', className)}>
+    <div
+      key={resolved?.id ?? 'no resolution'}
+      className={cn('text-center', className, resolved && 'motion-safe:animate-pop')}
+    >
       <h2 className="font-extrabold">{solution.title}</h2>
       {solution.originalTitle !== solution.title && (
         <p className="text-[0.5em] text-muted-foreground">{solution.originalTitle}</p>
       )}
+      <p className="text-[0.5em]">
+        {solution.solvedBy && solution.team
+          ? `${solution.solvedBy} lag richtig: ${solution.points} Punkte für ${TEAM_NAMES[solution.team]}`
+          : 'Niemand hat das Plakat erkannt.'}
+      </p>
     </div>
   )
 }
+
+function usePosterShowMoment(...types: PosterRoundEffectUnion['type'][]) {
+  return useLatestShowMoment(
+    (moment) =>
+      moment.type === 'roundEffect' &&
+      moment.roundType === 'posterRound' &&
+      types.includes(moment.effect.type),
+  )
+}
+
+function Answerer({ name, className }: { name: string; className: string }) {
+  const buzz = usePosterShowMoment('buzzed')
+  return (
+    <p key={buzz?.id ?? 'no buzz'} className={cn(className, buzz && 'motion-safe:animate-pop')}>
+      {name} antwortet
+    </p>
+  )
+}
+
+function Guesses({ poster, className }: { poster: PosterRoundView; className: string }) {
+  const wrong = usePosterShowMoment('wrongTitle')
+  const newest = poster.wrongTitles.length - 1
+  return (
+    <div className={cn('flex flex-col items-center gap-1 text-center', className)}>
+      {poster.wrongTitles.length > 0 && (
+        <ul aria-label="Falsche Titel">
+          {poster.wrongTitles.map(({ player, text }, index) => (
+            <li
+              key={index === newest ? `newest-${wrong?.id}` : index}
+              className={cn(index === newest && wrong && 'motion-safe:animate-pop')}
+            >
+              {player}: <span className="line-through">„{text}“</span> – falsch
+            </li>
+          ))}
+        </ul>
+      )}
+      {poster.lockedOut.length > 0 && (
+        <p className="text-muted-foreground">Gesperrt: {poster.lockedOut.join(', ')}</p>
+      )}
+    </div>
+  )
+}
+
+const roundScores = ({ scores }: PosterRoundView) =>
+  (Object.keys(TEAM_NAMES) as Team[])
+    .map((team) => `${TEAM_NAMES[team]} ${scores[team] ?? 0}`)
+    .join(' · ')
+
+const showsPoster = ({ phase }: PosterRoundView) => phase !== 'unavailable' && phase !== 'over'
 
 const posterName = ({ posterNumber, posterCount }: PosterRoundView) =>
   `Plakat ${posterNumber} von ${posterCount}`
@@ -251,9 +315,16 @@ function PosterRoundPhoneView({ content }: PhoneViewProps) {
   const poster = content as PosterRoundView
   return (
     <div className="flex flex-col items-center gap-2">
-      {poster.phase === 'unavailable' ? (
+      {poster.phase === 'unavailable' && (
         <p className="text-center text-xl font-bold">{UNAVAILABLE_NOTICE}</p>
-      ) : (
+      )}
+      {poster.phase === 'over' && (
+        <>
+          <p className="text-center text-xl font-bold">{OVER_NOTICE}</p>
+          <p className="text-lg font-semibold">{roundScores(poster)}</p>
+        </>
+      )}
+      {showsPoster(poster) && (
         <>
           {poster.imageUrl && (
             <PosterImage url={poster.imageUrl} name={posterName(poster)} className="max-h-[50vh]" />
@@ -264,6 +335,9 @@ function PosterRoundPhoneView({ content }: PhoneViewProps) {
           ) : (
             <p className="text-2xl font-extrabold">{poster.pointsNow} Punkte</p>
           )}
+          {poster.answering && <Answerer name={poster.answering} className="text-xl font-bold" />}
+          <Guesses poster={poster} className="text-sm" />
+          <p className="text-sm font-semibold">{roundScores(poster)}</p>
         </>
       )}
       <TmdbAttribution className="text-center" />
@@ -275,11 +349,18 @@ function PosterRoundSpectatorView({ content }: SpectatorViewProps) {
   const poster = content as PosterRoundView
   return (
     <div className="flex h-full w-full flex-col gap-[2cqh] [container-type:size]">
-      {poster.phase === 'unavailable' ? (
+      {poster.phase === 'unavailable' && (
         <p className="m-auto text-center font-display text-[4cqw] tracking-wide uppercase">
           {UNAVAILABLE_NOTICE}
         </p>
-      ) : (
+      )}
+      {poster.phase === 'over' && (
+        <div className="m-auto flex flex-col items-center gap-[2cqh] text-center">
+          <p className="font-display text-[5cqw] tracking-wide uppercase">{OVER_NOTICE}</p>
+          <p className="text-[4cqw]">{roundScores(poster)}</p>
+        </div>
+      )}
+      {showsPoster(poster) && (
         <div className="flex min-h-0 flex-1 items-center justify-center gap-[4cqw]">
           {poster.imageUrl && (
             <PosterImage
@@ -295,6 +376,14 @@ function PosterRoundSpectatorView({ content }: SpectatorViewProps) {
             ) : (
               <p className="font-display text-[6cqw] tracking-wide">{poster.pointsNow} Punkte</p>
             )}
+            {poster.answering && (
+              <Answerer
+                name={poster.answering}
+                className="font-display text-[3.5cqw] tracking-wide"
+              />
+            )}
+            <Guesses poster={poster} className="text-[2cqw]" />
+            <p className="text-[2.5cqw]">{roundScores(poster)}</p>
           </div>
         </div>
       )}
@@ -310,4 +399,5 @@ export const posterRound: RoundTypeBlocks = {
   SettingsFields: PosterRoundSettingsFields,
   PhoneView: PosterRoundPhoneView,
   SpectatorView: PosterRoundSpectatorView,
+  answerField: { placeholder: 'Titel eingeben', maxLength: 100 },
 }

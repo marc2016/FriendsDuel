@@ -118,7 +118,8 @@ class PosterRoundTypeTest {
 
     PosterRoundView view = type.viewFor(unsolved.state(), new Viewer.Spectator());
     assertThat(view.phase()).isEqualTo(PosterPhase.RESOLVED);
-    assertThat(view.solution()).isEqualTo(new PosterSolution(first.title(), first.originalTitle()));
+    assertThat(view.solution())
+        .isEqualTo(new PosterSolution(first.title(), first.originalTitle(), null, null, 0));
     assertThat(imageOf(view).stage()).isEqualTo(10);
     assertThat(unsolved.effects())
         .containsExactly(new ForEveryone(new PosterRoundEffect.PosterUnsolved(first.title())));
@@ -226,6 +227,18 @@ class PosterRoundTypeTest {
   }
 
   @Test
+  void aRoundEndedWithoutMoviesKeepsShowingThatNoMoviePostersCouldBeLoaded() {
+    tmdb.switchTo(FakeTmdb.Mode.UNREACHABLE);
+    var type = loadedType();
+    PosterRound unavailable = type.start(type.defaultSettings(), ANNA_IN_RED_AND_BEN_IN_BLUE);
+
+    PosterRound over = type.handle(unavailable, new TimeUp(Instant.EPOCH.plusSeconds(5))).state();
+
+    assertThat(type.viewFor(over, new Viewer.Spectator()).phase())
+        .isEqualTo(PosterPhase.UNAVAILABLE);
+  }
+
+  @Test
   void eachStateOfTheRoundComesBackFromJsonAsItWas() {
     tmdb.offerPopular(FakeTmdb.movies(1, 5));
     var type = loadedType();
@@ -239,7 +252,12 @@ class PosterRoundTypeTest {
         new PosterRound.Unavailable(new TimeLimit(Instant.EPOCH, Instant.EPOCH.plusSeconds(5)));
 
     for (PosterRound state :
-        List.of(playing, atStageFour, resolved, unavailable, new PosterRound.Over())) {
+        List.of(
+            playing,
+            atStageFour,
+            resolved,
+            unavailable,
+            new PosterRound.Over(Map.of(Team.RED, 50), false))) {
       assertThat(json.readValue(json.writeValueAsString(state), type.stateType())).isEqualTo(state);
     }
   }

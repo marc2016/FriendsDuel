@@ -162,9 +162,9 @@ npm install
 npm run dev
 ```
 
-Dann <http://localhost:5173> im Browser öffnen, Spitzname eingeben, Team wählen und „Raum eröffnen“ drücken. Die Lobby zeigt den Raum-Code, den Einladungslink und beide Teams.
+Dann <http://localhost:5173> im Browser öffnen, Spitzname eingeben, Figur bauen, Team wählen und „Raum eröffnen“ drücken. Die Lobby zeigt den Raum-Code, den Einladungslink und beide Teams.
 
-Wer mitspielen will, öffnet in einem anderen Browser oder in einem privaten Fenster den Einladungslink oder gibt dort auf der Startseite den Raum-Code ein und drückt „Raum suchen“. Ein zweites normales Fenster desselben Browsers eignet sich dafür nicht: Der Browser merkt sich seinen Platz und kehrt in jedem seiner Fenster auf ihn zurück, statt die Beitrittsseite zu zeigen. Auf der Beitrittsseite Spitzname eingeben, Team wählen und „Beitreten“ drücken. In der Lobby kann jeder das Team wechseln oder den Raum verlassen; alle sehen jede Änderung sofort.
+Wer mitspielen will, öffnet in einem anderen Browser oder in einem privaten Fenster den Einladungslink oder gibt dort auf der Startseite den Raum-Code ein und drückt „Raum suchen“. Ein zweites normales Fenster desselben Browsers eignet sich dafür nicht: Der Browser merkt sich seinen Platz und kehrt in jedem seiner Fenster auf ihn zurück, statt die Beitrittsseite zu zeigen. Auf der Beitrittsseite Spitzname eingeben, Figur bauen, Team wählen und „Beitreten“ drücken. Im Baukasten für die Figur wählt man Stufe, Hautfarbe, Frisur oder Kopfbedeckung, Haarfarbe, Oberteil mit Farbe und bis zu drei Extras; die Vorschau zeigt jede Wahl sofort, mit einem Schal in der Farbe des gewählten Teams, und „Zufall“ würfelt eine ganze Figur. Das Gerät merkt sich die Figur und wählt sie beim nächsten Eröffnen oder Beitreten wieder vor, sonst steht dort eine Zufallsfigur. Nach dem Beitritt bleibt die Figur fest; alle Teilnehmer und die Zuschaueransicht sehen sie. In der Lobby kann jeder das Team wechseln oder den Raum verlassen; alle sehen jede Änderung sofort.
 
 Der Raum-Admin verwaltet den Raum über den Knopf „Einstellungen“, den er in jeder Phase hat. Das Menü hat fünf Abschnitte:
 

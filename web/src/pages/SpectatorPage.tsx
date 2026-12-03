@@ -1,3 +1,4 @@
+import { AvatarFigure } from '@/avatar/AvatarFigure'
 import { HowOftenItCounts } from '@/components/HowOftenItCounts'
 import { Logo } from '@/components/Logo'
 import { PauseNotice } from '@/components/PauseNotice'
@@ -227,12 +228,13 @@ function TeamLineUp({ team }: { team: TeamView }) {
       </h2>
       <ul className="grid grid-cols-2 gap-x-6 gap-y-2">
         {team.players.map((player) => (
-          <li
-            key={player.nickname}
-            data-testid="nickname"
-            className="truncate text-lg font-medium lg:text-3xl"
-          >
-            {player.nickname}
+          <li key={player.nickname} className="flex min-w-0 items-center gap-2 lg:gap-4">
+            <div className="w-10 shrink-0 lg:w-20">
+              <AvatarFigure avatar={player.avatar} team={team.id} name={player.nickname} />
+            </div>
+            <span data-testid="nickname" className="truncate text-lg font-medium lg:text-3xl">
+              {player.nickname}
+            </span>
           </li>
         ))}
       </ul>

@@ -146,7 +146,9 @@ function PlayerAndSpectatorArea() {
       <JoinPage
         code={foundRoomCode}
         problem={problem}
-        onJoin={(nickname, team) => send({ type: 'joinRoom', code: foundRoomCode, nickname, team })}
+        onJoin={(nickname, team, avatar) =>
+          send({ type: 'joinRoom', code: foundRoomCode, nickname, team, avatar })
+        }
         onWatch={() => watch(foundRoomCode)}
       />
     )
@@ -155,7 +157,7 @@ function PlayerAndSpectatorArea() {
     <HomePage
       notice={notice}
       problem={problem}
-      onOpenRoom={(nickname, team) => send({ type: 'openRoom', nickname, team })}
+      onOpenRoom={(nickname, team, avatar) => send({ type: 'openRoom', nickname, team, avatar })}
       onFindRoom={(code) => send({ type: 'findRoom', code })}
     />
   )

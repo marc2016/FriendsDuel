@@ -1,6 +1,7 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { RoomView } from '@/generated/messages'
+import { ANY_AVATAR } from '@/test/rooms'
 import { PointsSection } from './PointsSection'
 
 const lobby: RoomView = {
@@ -16,12 +17,14 @@ const lobby: RoomView = {
     {
       id: 'RED',
       name: 'Rot',
-      players: [{ nickname: 'Anna', admin: true, self: true, connected: true }],
+      players: [{ nickname: 'Anna', admin: true, self: true, connected: true, avatar: ANY_AVATAR }],
     },
     {
       id: 'BLUE',
       name: 'Blau',
-      players: [{ nickname: 'Ben', admin: false, self: false, connected: true }],
+      players: [
+        { nickname: 'Ben', admin: false, self: false, connected: true, avatar: ANY_AVATAR },
+      ],
     },
   ],
 }

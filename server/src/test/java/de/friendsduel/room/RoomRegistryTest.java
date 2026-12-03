@@ -17,10 +17,20 @@ class RoomRegistryTest {
     var codes = List.of("AAAAA", "AAAAA").iterator();
     var registry = new RoomRegistry(codes::next, new InMemoryRoomStore(), Clock.systemUTC());
 
-    assertThatThrownBy(() -> registry.open(new Nickname("Marc"), null))
+    assertThatThrownBy(() -> registry.open(new Nickname("Marc"), null, null))
         .isInstanceOf(RejectionException.class);
 
-    assertThat(registry.open(new Nickname("Marc"), Team.RED).code()).isEqualTo("AAAAA");
+    assertThat(registry.open(new Nickname("Marc"), Team.RED, null).code()).isEqualTo("AAAAA");
+  }
+
+  @Test
+  void opensTheRoomWithTheFigureOfWhoeverOpensIt() {
+    var registry = new RoomRegistry(new InMemoryRoomStore(), Clock.systemUTC());
+    var figure = Avatar.fallbackFor(new Nickname("Ben"));
+
+    Room opened = registry.open(new Nickname("Marc"), Team.RED, figure);
+
+    assertThat(opened.players()).extracting(Player::avatar).containsExactly(figure);
   }
 
   @Test
@@ -28,8 +38,8 @@ class RoomRegistryTest {
     var codes = List.of("AAAAA", "AAAAA", "BBBBB").iterator();
     var registry = new RoomRegistry(codes::next, new InMemoryRoomStore(), Clock.systemUTC());
 
-    Room first = registry.open(new Nickname("Anna"), Team.RED);
-    Room second = registry.open(new Nickname("Ben"), Team.BLUE);
+    Room first = registry.open(new Nickname("Anna"), Team.RED, null);
+    Room second = registry.open(new Nickname("Ben"), Team.BLUE, null);
 
     assertThat(first.code()).isEqualTo("AAAAA");
     assertThat(second.code()).isEqualTo("BBBBB");
@@ -41,7 +51,7 @@ class RoomRegistryTest {
     var registry =
         new RoomRegistry(codes::next, new StoreHoldingAnUnreadableRoom(), Clock.systemUTC());
 
-    Room opened = registry.open(new Nickname("Anna"), Team.RED);
+    Room opened = registry.open(new Nickname("Anna"), Team.RED, null);
 
     assertThat(opened.code()).isEqualTo("BBBBB");
   }
@@ -72,7 +82,7 @@ class RoomRegistryTest {
     var time = new ArtificialTime();
     var registry = new RoomRegistry(new InMemoryRoomStore(), time);
     Instant opening = time.instant();
-    String code = registry.open(new Nickname("Anna"), Team.RED).code();
+    String code = registry.open(new Nickname("Anna"), Team.RED, null).code();
     time.advanceBy(Duration.ofMinutes(1));
 
     Room unchanged = registry.change(code, room -> room);

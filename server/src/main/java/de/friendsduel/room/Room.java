@@ -48,9 +48,13 @@ public record Room(
   }
 
   public static Room openedBy(String code, Nickname nickname, Team team) {
+    return openedBy(code, nickname, team, null);
+  }
+
+  public static Room openedBy(String code, Nickname nickname, Team team, Avatar avatar) {
     return new Room(
         code,
-        List.of(new Player(nickname, team, true, true)),
+        List.of(new Player(nickname, team, true, true, avatar)),
         null,
         null,
         List.of(),
@@ -87,6 +91,10 @@ public record Room(
   }
 
   public Room joinedBy(Nickname nickname, Team team) {
+    return joinedBy(nickname, team, null);
+  }
+
+  public Room joinedBy(Nickname nickname, Team team, Avatar avatar) {
     if (players.size() >= maxPlayers) {
       throw new RejectionException("Der Raum ist voll.");
     }
@@ -96,7 +104,8 @@ public record Room(
     Room joined =
         withPlayers(
             Stream.concat(
-                    players.stream(), Stream.of(new Player(nickname, team, !hasAdmin(), true)))
+                    players.stream(),
+                    Stream.of(new Player(nickname, team, !hasAdmin(), true, avatar)))
                 .toList());
     return joined
         .withRunningEveningChanged(evening -> evening.withLateJoiner(nickname, team))

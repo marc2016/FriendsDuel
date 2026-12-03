@@ -2,7 +2,7 @@ import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { ComponentProps } from 'react'
 import type { RoomView } from '@/generated/messages'
-import { ignoredSettingsControls } from '@/test/rooms'
+import { ANY_AVATAR, ignoredSettingsControls } from '@/test/rooms'
 import { RoomSettingsMenu } from './RoomSettingsMenu'
 
 const lobbySeenByItsAdmin: RoomView = {
@@ -20,12 +20,14 @@ const lobbySeenByItsAdmin: RoomView = {
     {
       id: 'RED',
       name: 'Rot',
-      players: [{ nickname: 'Anna', admin: true, self: true, connected: true }],
+      players: [{ nickname: 'Anna', admin: true, self: true, connected: true, avatar: ANY_AVATAR }],
     },
     {
       id: 'BLUE',
       name: 'Blau',
-      players: [{ nickname: 'Ben', admin: false, self: false, connected: true }],
+      players: [
+        { nickname: 'Ben', admin: false, self: false, connected: true, avatar: ANY_AVATAR },
+      ],
     },
   ],
 }

@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event'
 import type { RoomSummaryView, RoomView } from '@/generated/messages'
 import { App } from './App'
 import { FakeWebSocket } from './test/FakeWebSocket'
-import { seenBy } from './test/rooms'
+import { ANY_AVATAR, seenBy } from './test/rooms'
 
 const SESSION_KEY_STORAGE_NAME = 'friendsduel.sessionKey'
 const RECONNECT_DELAY_MILLIS = 1000
@@ -21,12 +21,14 @@ const LOBBY_OF_ANNA_AND_BEN: RoomView = {
     {
       id: 'RED',
       name: 'Rot',
-      players: [{ nickname: 'Anna', admin: true, self: false, connected: true }],
+      players: [
+        { nickname: 'Anna', admin: true, self: false, connected: true, avatar: ANY_AVATAR },
+      ],
     },
     {
       id: 'BLUE',
       name: 'Blau',
-      players: [{ nickname: 'Ben', admin: false, self: true, connected: true }],
+      players: [{ nickname: 'Ben', admin: false, self: true, connected: true, avatar: ANY_AVATAR }],
     },
   ],
 }
@@ -37,12 +39,14 @@ const LOBBY_OF_ANNA_AND_BEN_SEEN_BY_ANNA: RoomView = {
     {
       id: 'RED',
       name: 'Rot',
-      players: [{ nickname: 'Anna', admin: true, self: true, connected: true }],
+      players: [{ nickname: 'Anna', admin: true, self: true, connected: true, avatar: ANY_AVATAR }],
     },
     {
       id: 'BLUE',
       name: 'Blau',
-      players: [{ nickname: 'Ben', admin: false, self: false, connected: true }],
+      players: [
+        { nickname: 'Ben', admin: false, self: false, connected: true, avatar: ANY_AVATAR },
+      ],
     },
   ],
 }
@@ -54,7 +58,7 @@ const LOBBY_AFTER_CLEO_JOINED: RoomView = {
       ...LOBBY_OF_ANNA_AND_BEN.teams[0],
       players: [
         ...LOBBY_OF_ANNA_AND_BEN.teams[0].players,
-        { nickname: 'Cleo', admin: false, self: false, connected: true },
+        { nickname: 'Cleo', admin: false, self: false, connected: true, avatar: ANY_AVATAR },
       ],
     },
     LOBBY_OF_ANNA_AND_BEN.teams[1],
@@ -162,17 +166,23 @@ describe('App', () => {
     vi.unstubAllGlobals()
   })
 
-  it('opens a room over the server connection and then shows its lobby', async () => {
+  it('opens a room with the built figure over the server connection and then shows its lobby', async () => {
     const user = userEvent.setup()
     render(<App />)
 
     await user.type(screen.getByLabelText('Spitzname'), 'Marc')
+    await user.click(screen.getByRole('radio', { name: 'Afro' }))
     await user.click(screen.getByRole('radio', { name: 'Blau' }))
     await user.click(screen.getByRole('button', { name: 'Raum eröffnen' }))
 
     expect(FakeWebSocket.latest.url).toBe('ws://localhost:3000/ws')
     expect(FakeWebSocket.latest.sent).toEqual([
-      { type: 'openRoom', nickname: 'Marc', team: 'BLUE' },
+      {
+        type: 'openRoom',
+        nickname: 'Marc',
+        team: 'BLUE',
+        avatar: expect.objectContaining({ hair: 'AFRO' }),
+      },
     ])
 
     act(() =>
@@ -190,7 +200,9 @@ describe('App', () => {
           {
             id: 'BLUE',
             name: 'Blau',
-            players: [{ nickname: 'Marc', admin: true, self: true, connected: true }],
+            players: [
+              { nickname: 'Marc', admin: true, self: true, connected: true, avatar: ANY_AVATAR },
+            ],
           },
         ],
       }),
@@ -315,16 +327,23 @@ describe('App', () => {
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
   })
 
-  it('joins the found room with nickname and team and then shows its lobby', async () => {
+  it('joins the found room with nickname, team and figure and then shows its lobby', async () => {
     const user = userEvent.setup()
     render(<App />)
     act(() => FakeWebSocket.latest.receive({ type: 'roomFound', code: 'K7PQM' }))
 
     await user.type(screen.getByLabelText('Spitzname'), 'Ben')
+    await user.click(screen.getByRole('radio', { name: 'Zylinder' }))
     await user.click(screen.getByRole('radio', { name: 'Blau' }))
     await user.click(screen.getByRole('button', { name: 'Beitreten' }))
     expect(FakeWebSocket.latest.sent).toEqual([
-      { type: 'joinRoom', code: 'K7PQM', nickname: 'Ben', team: 'BLUE' },
+      {
+        type: 'joinRoom',
+        code: 'K7PQM',
+        nickname: 'Ben',
+        team: 'BLUE',
+        avatar: expect.objectContaining({ hair: 'TOP_HAT' }),
+      },
     ])
     act(() => FakeWebSocket.latest.receive(LOBBY_OF_ANNA_AND_BEN))
 
@@ -376,8 +395,8 @@ describe('App', () => {
             id: 'RED',
             name: 'Rot',
             players: [
-              { nickname: 'Anna', admin: true, self: false, connected: true },
-              { nickname: 'Ben', admin: false, self: true, connected: true },
+              { nickname: 'Anna', admin: true, self: false, connected: true, avatar: ANY_AVATAR },
+              { nickname: 'Ben', admin: false, self: true, connected: true, avatar: ANY_AVATAR },
             ],
           },
           { id: 'BLUE', name: 'Blau', players: [] },

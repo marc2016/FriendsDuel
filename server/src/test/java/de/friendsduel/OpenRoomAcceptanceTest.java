@@ -1,6 +1,7 @@
 package de.friendsduel;
 
 import static de.friendsduel.RoomViews.nicknamesIn;
+import static de.friendsduel.RoomViews.playerIn;
 import static de.friendsduel.RoomViews.teamOf;
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -11,9 +12,17 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.json.JsonMapper;
 
 @SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT)
 class OpenRoomAcceptanceTest {
+
+  private static final JsonMapper JSON = JsonMapper.builder().build();
+  private static final String BUN_IN_DUNGAREES =
+      """
+      {"build":"SLIM","skin":"LILAC","hair":"BUN","hairColour":"BLOND","top":"DUNGAREES",\
+      "topColour":"WHITE","extras":["FRECKLES"]}\
+      """;
 
   @LocalServerPort private int port;
 
@@ -36,6 +45,38 @@ class OpenRoomAcceptanceTest {
       assertThat(self.get("self").asBoolean()).isTrue();
       assertThat(self.get("admin").asBoolean()).isTrue();
       assertThat(teamOf(view, "RED").get("players")).isEmpty();
+    }
+  }
+
+  @Test
+  void visitorWhoOpensARoomWithAFigureHasThatFigureAtTheirSeat() throws Exception {
+    try (var visitor = BrowserConnection.open(port)) {
+      visitor.send(
+          """
+          {"type":"openRoom","nickname":"Marc","team":"BLUE","avatar":%s}
+          """
+              .formatted(BUN_IN_DUNGAREES));
+
+      JsonNode view = visitor.nextMessage();
+
+      assertThat(playerIn(view, "Marc").get("avatar")).isEqualTo(JSON.readTree(BUN_IN_DUNGAREES));
+    }
+  }
+
+  @Test
+  void openingWithAFigureTheKitDoesNotOfferIsRejectedWithoutARoom() throws Exception {
+    try (var visitor = BrowserConnection.open(port)) {
+      visitor.send(
+          """
+          {"type":"openRoom","nickname":"Marc","team":"BLUE","avatar":%s}
+          """
+              .formatted(BUN_IN_DUNGAREES.replace("BUN", "PONYTAIL")));
+
+      JsonNode reply = visitor.nextMessage();
+
+      assertThat(reply.get("type").asString()).isEqualTo("rejected");
+      assertThat(reply.get("message").asString()).isEqualTo("Diese Figur gibt es so nicht.");
+      assertThat(visitor.everythingReceived()).noneMatch(message -> message.contains("roomView"));
     }
   }
 

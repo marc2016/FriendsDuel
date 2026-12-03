@@ -5,6 +5,7 @@ import { ShowMomentOverlays } from '@/components/ShowMomentOverlays'
 import { ShowMomentsContext, type NumberedShowMoment } from '@/connection/showMoments'
 import type { RoomView } from '@/generated/messages'
 import { installFakeAudioContext, namesOf } from '@/test/FakeAudioContext'
+import { ANY_AVATAR } from '@/test/rooms'
 import { SpectatorPage, SpectatorWaitingPage } from './SpectatorPage'
 
 const lobbySeenByAScreen: RoomView = {
@@ -22,14 +23,16 @@ const lobbySeenByAScreen: RoomView = {
       id: 'RED',
       name: 'Rot',
       players: [
-        { nickname: 'Anna', admin: true, self: false, connected: true },
-        { nickname: 'Cleo', admin: false, self: false, connected: true },
+        { nickname: 'Anna', admin: true, self: false, connected: true, avatar: ANY_AVATAR },
+        { nickname: 'Cleo', admin: false, self: false, connected: true, avatar: ANY_AVATAR },
       ],
     },
     {
       id: 'BLUE',
       name: 'Blau',
-      players: [{ nickname: 'Ben', admin: false, self: false, connected: true }],
+      players: [
+        { nickname: 'Ben', admin: false, self: false, connected: true, avatar: ANY_AVATAR },
+      ],
     },
   ],
   match: null,
@@ -101,6 +104,16 @@ describe('SpectatorPage', () => {
     expect(invitation).toHaveTextContent('http://localhost:3000/r/K7PQM')
     expect(playersIn('Rot')).toEqual(['Anna', 'Cleo'])
     expect(playersIn('Blau')).toEqual(['Ben'])
+  })
+
+  it('shows in the lobby the figure of every player named after the player', () => {
+    render(<SpectatorPage room={lobbySeenByAScreen} serverClockOffset={0} />)
+
+    const red = screen.getByRole('region', { name: 'Team Rot' })
+    expect(within(red).getByRole('img', { name: 'Anna' })).toBeInTheDocument()
+    expect(within(red).getByRole('img', { name: 'Cleo' })).toBeInTheDocument()
+    const blue = screen.getByRole('region', { name: 'Team Blau' })
+    expect(within(blue).getByRole('img', { name: 'Ben' })).toBeInTheDocument()
   })
 
   it('shows during a round the score, which round of how many with its multiplier, the content of the round, who is at turn and the remaining time', () => {

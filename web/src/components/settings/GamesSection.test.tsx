@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event'
 import type { ComponentProps } from 'react'
 import type { RoomView } from '@/generated/messages'
 import type { SettingsFieldsProps } from '@/rounds/roundTypes'
+import { ANY_AVATAR } from '@/test/rooms'
 import { GamesSection } from './GamesSection'
 
 vi.mock('@/rounds/roundTypes', async (importOriginal) => {
@@ -47,7 +48,7 @@ const roundBreak: RoomView = {
     {
       id: 'RED',
       name: 'Rot',
-      players: [{ nickname: 'Anna', admin: true, self: true, connected: true }],
+      players: [{ nickname: 'Anna', admin: true, self: true, connected: true, avatar: ANY_AVATAR }],
     },
     { id: 'BLUE', name: 'Blau', players: [] },
   ],

@@ -1,6 +1,16 @@
 import type { InterventionControls } from '@/components/AdminBar'
 import type { SettingsControls } from '@/components/settings/RoomSettingsMenu'
-import type { RoomView } from '@/generated/messages'
+import type { Avatar, RoomView } from '@/generated/messages'
+
+export const ANY_AVATAR: Avatar = {
+  build: 'MEDIUM',
+  skin: 'TAN',
+  hair: 'SHORT',
+  hairColour: 'BROWN',
+  top: 'TEE',
+  topColour: 'TEAL',
+  extras: [],
+}
 
 export function seenBy(room: RoomView, nickname: string): RoomView {
   return {

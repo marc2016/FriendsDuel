@@ -84,8 +84,8 @@ Das System SHALL die Figur beim Eröffnen oder Beitreten mit dem Platz des Spiel
 
 #### Scenario: Alle sehen die Figur
 - **GIVEN** ein Raum mit einem Spieler und einer Zuschaueransicht
-- **WHEN** ein Besucher mit einer Figur mit Afro und Krone beitritt
-- **THEN** zeigen das Handy des anderen Spielers und die Zuschaueransicht seine Figur mit Afro und Krone
+- **WHEN** ein Besucher mit einer Figur mit Afro und Sonnenbrille beitritt
+- **THEN** zeigen das Handy des anderen Spielers und die Zuschaueransicht seine Figur mit Afro und Sonnenbrille
 
 #### Scenario: Rückkehr mit derselben Figur
 - **GIVEN** ein Spieler mit seiner Figur hat die Verbindung verloren

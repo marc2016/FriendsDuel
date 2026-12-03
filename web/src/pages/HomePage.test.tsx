@@ -19,16 +19,33 @@ describe('HomePage', () => {
     expect(within(screen.getByTestId('stage')).getByRole('main')).toBeInTheDocument()
   })
 
-  it('asks to open a room with the entered nickname and the chosen team', async () => {
+  it('offers the figure kit with its preview beside nickname and team for opening a room', () => {
+    render(<HomePage onOpenRoom={vi.fn()} onFindRoom={vi.fn()} />)
+
+    const seatForm = screen.getByRole('form', { name: 'Raum eröffnen' })
+    expect(within(seatForm).getByLabelText('Spitzname')).toBeInTheDocument()
+    expect(within(seatForm).getByRole('group', { name: 'Team' })).toBeInTheDocument()
+    expect(within(seatForm).getByRole('img', { name: 'Vorschau' })).toBeInTheDocument()
+    expect(
+      within(seatForm).getByRole('group', { name: 'Frisur oder Kopfbedeckung' }),
+    ).toBeInTheDocument()
+  })
+
+  it('asks to open a room with the entered nickname, the chosen team and the built figure', async () => {
     const user = userEvent.setup()
     const onOpenRoom = vi.fn()
     render(<HomePage onOpenRoom={onOpenRoom} onFindRoom={vi.fn()} />)
 
     await user.type(screen.getByLabelText('Spitzname'), 'Marc')
+    await user.click(screen.getByRole('radio', { name: 'Krone' }))
     await user.click(screen.getByRole('radio', { name: 'Blau' }))
     await user.click(screen.getByRole('button', { name: 'Raum eröffnen' }))
 
-    expect(onOpenRoom).toHaveBeenCalledExactlyOnceWith('Marc', 'BLUE')
+    expect(onOpenRoom).toHaveBeenCalledExactlyOnceWith(
+      'Marc',
+      'BLUE',
+      expect.objectContaining({ hair: 'CROWN' }),
+    )
   })
 
   it('asks for a team instead of opening a room when none is chosen', async () => {

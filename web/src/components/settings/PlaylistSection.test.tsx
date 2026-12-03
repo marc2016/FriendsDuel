@@ -2,6 +2,7 @@ import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { ComponentProps } from 'react'
 import type { RoomView } from '@/generated/messages'
+import { ANY_AVATAR } from '@/test/rooms'
 import { PlaylistSection } from './PlaylistSection'
 
 vi.mock('@/rounds/roundTypes', async (importOriginal) => {
@@ -40,7 +41,7 @@ const lobbyWithPlaylist: RoomView = {
     {
       id: 'RED',
       name: 'Rot',
-      players: [{ nickname: 'Anna', admin: true, self: true, connected: true }],
+      players: [{ nickname: 'Anna', admin: true, self: true, connected: true, avatar: ANY_AVATAR }],
     },
     { id: 'BLUE', name: 'Blau', players: [] },
   ],

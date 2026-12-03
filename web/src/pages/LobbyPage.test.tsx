@@ -2,7 +2,7 @@ import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { ComponentProps } from 'react'
 import type { RoomView } from '@/generated/messages'
-import { ignoredSettingsControls } from '@/test/rooms'
+import { ANY_AVATAR, ignoredSettingsControls } from '@/test/rooms'
 import { LobbyPage } from './LobbyPage'
 
 const room: RoomView = {
@@ -19,14 +19,14 @@ const room: RoomView = {
       id: 'RED',
       name: 'Rot',
       players: [
-        { nickname: 'Anna', admin: true, self: false, connected: true },
-        { nickname: 'Cleo', admin: false, self: false, connected: false },
+        { nickname: 'Anna', admin: true, self: false, connected: true, avatar: ANY_AVATAR },
+        { nickname: 'Cleo', admin: false, self: false, connected: false, avatar: ANY_AVATAR },
       ],
     },
     {
       id: 'BLUE',
       name: 'Blau',
-      players: [{ nickname: 'Ben', admin: false, self: true, connected: true }],
+      players: [{ nickname: 'Ben', admin: false, self: true, connected: true, avatar: ANY_AVATAR }],
     },
   ],
 }
@@ -38,14 +38,16 @@ const roomSeenByItsAdmin: RoomView = {
       id: 'RED',
       name: 'Rot',
       players: [
-        { nickname: 'Anna', admin: true, self: true, connected: true },
-        { nickname: 'Cleo', admin: false, self: false, connected: false },
+        { nickname: 'Anna', admin: true, self: true, connected: true, avatar: ANY_AVATAR },
+        { nickname: 'Cleo', admin: false, self: false, connected: false, avatar: ANY_AVATAR },
       ],
     },
     {
       id: 'BLUE',
       name: 'Blau',
-      players: [{ nickname: 'Ben', admin: false, self: false, connected: true }],
+      players: [
+        { nickname: 'Ben', admin: false, self: false, connected: true, avatar: ANY_AVATAR },
+      ],
     },
   ],
 }
@@ -57,14 +59,14 @@ const roleMovedOnFromTheViewerToBen: RoomView = {
       id: 'RED',
       name: 'Rot',
       players: [
-        { nickname: 'Anna', admin: false, self: true, connected: true },
-        { nickname: 'Cleo', admin: false, self: false, connected: false },
+        { nickname: 'Anna', admin: false, self: true, connected: true, avatar: ANY_AVATAR },
+        { nickname: 'Cleo', admin: false, self: false, connected: false, avatar: ANY_AVATAR },
       ],
     },
     {
       id: 'BLUE',
       name: 'Blau',
-      players: [{ nickname: 'Ben', admin: true, self: false, connected: true }],
+      players: [{ nickname: 'Ben', admin: true, self: false, connected: true, avatar: ANY_AVATAR }],
     },
   ],
 }
@@ -119,6 +121,43 @@ describe('LobbyPage', () => {
     expect(playersIn(red)).toEqual(['Anna', 'Cleo'])
     const blue = screen.getByRole('region', { name: 'Team Blau' })
     expect(playersIn(blue)).toEqual(['Ben'])
+  })
+
+  it('shows the figure of every player named after the player, with the scarf of the team', () => {
+    renderLobby()
+
+    const red = screen.getByRole('region', { name: 'Team Rot' })
+    const blue = screen.getByRole('region', { name: 'Team Blau' })
+    expect(within(red).getByRole('img', { name: 'Anna' })).toBeInTheDocument()
+    expect(within(red).getByRole('img', { name: 'Cleo' })).toBeInTheDocument()
+    const ben = within(blue).getByRole('img', { name: 'Ben' })
+    for (const scarf of within(ben).getAllByTestId('avatar-scarf')) {
+      expect(scarf).toHaveAttribute('fill', 'var(--team-blue)')
+    }
+  })
+
+  it('shows a player who changed from team red to blue with a blue scarf and otherwise the same figure', () => {
+    const { rerender } = render(lobbyWith({}))
+    const beforeChange = within(screen.getByRole('img', { name: 'Anna' })).getByTestId(
+      'avatar-body',
+    ).outerHTML
+    const annaInBlue: RoomView = {
+      ...room,
+      teams: [
+        { ...room.teams[0], players: [room.teams[0].players[1]] },
+        { ...room.teams[1], players: [...room.teams[1].players, room.teams[0].players[0]] },
+      ],
+    }
+
+    rerender(lobbyWith({ room: annaInBlue }))
+
+    const anna = within(screen.getByRole('region', { name: 'Team Blau' })).getByRole('img', {
+      name: 'Anna',
+    })
+    for (const scarf of within(anna).getAllByTestId('avatar-scarf')) {
+      expect(scarf).toHaveAttribute('fill', 'var(--team-blue)')
+    }
+    expect(within(anna).getByTestId('avatar-body').outerHTML).toBe(beforeChange)
   })
 
   it('marks the viewer and the room admin among the players', () => {

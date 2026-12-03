@@ -1,3 +1,4 @@
+import { AvatarFigure } from '@/avatar/AvatarFigure'
 import { Badge } from '@/components/Badge'
 import { Logo } from '@/components/Logo'
 import { Playlist } from '@/components/Playlist'
@@ -88,7 +89,7 @@ function TeamPanel({ team, onChangeHere }: TeamPanelProps) {
       )}
       <ul className="flex flex-col gap-3">
         {team.players.map((player) => (
-          <Seat key={player.nickname} player={player} />
+          <Seat key={player.nickname} player={player} team={team.id} />
         ))}
       </ul>
       {!isOwnTeam && (
@@ -104,10 +105,13 @@ function TeamPanel({ team, onChangeHere }: TeamPanelProps) {
   )
 }
 
-function Seat({ player }: { player: PlayerView }) {
+function Seat({ player, team }: { player: PlayerView; team: Team }) {
   const entered = usePlayerEntered(player.nickname)
   return (
     <li className={cn('flex flex-col items-start gap-1', entered && 'motion-safe:animate-pop')}>
+      <div className="w-12">
+        <AvatarFigure avatar={player.avatar} team={team} name={player.nickname} />
+      </div>
       <span data-testid="nickname" className="max-w-full font-medium wrap-anywhere">
         {player.nickname}
       </span>

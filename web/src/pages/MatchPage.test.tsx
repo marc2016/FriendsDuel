@@ -2,7 +2,7 @@ import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { ComponentProps } from 'react'
 import type { MatchView, RoomView, RoundAction, RoundView } from '@/generated/messages'
-import { ignoredInterventions, ignoredSettingsControls, seenBy } from '@/test/rooms'
+import { ANY_AVATAR, ignoredInterventions, ignoredSettingsControls, seenBy } from '@/test/rooms'
 import type { PhoneViewProps } from '@/rounds/roundTypes'
 import { NO_CONNECTION } from '@/connection/socket'
 import { MatchPage } from './MatchPage'
@@ -50,12 +50,14 @@ const roomInRound: RoomView = {
     {
       id: 'RED',
       name: 'Rot',
-      players: [{ nickname: 'Anna', admin: true, self: false, connected: true }],
+      players: [
+        { nickname: 'Anna', admin: true, self: false, connected: true, avatar: ANY_AVATAR },
+      ],
     },
     {
       id: 'BLUE',
       name: 'Blau',
-      players: [{ nickname: 'Ben', admin: false, self: true, connected: true }],
+      players: [{ nickname: 'Ben', admin: false, self: true, connected: true, avatar: ANY_AVATAR }],
     },
   ],
   match: {

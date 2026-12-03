@@ -126,8 +126,16 @@ class RoomSocketHandler extends TextWebSocketHandler {
     try {
       return json.readValue(message.getPayload(), ClientMessage.class);
     } catch (JacksonException unreadable) {
-      throw new RejectionException("Diese Nachricht verstehe ich nicht.");
+      throw new RejectionException(
+          isAboutTheAvatar(unreadable)
+              ? "Diese Figur gibt es so nicht."
+              : "Diese Nachricht verstehe ich nicht.");
     }
+  }
+
+  private static boolean isAboutTheAvatar(JacksonException unreadable) {
+    return unreadable.getPath().stream()
+        .anyMatch(reference -> "avatar".equals(reference.getPropertyName()));
   }
 
   @Override
@@ -150,7 +158,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
       case OpenRoom openRoom -> {
         participants.requireInNoRoom(session);
         var nickname = new Nickname(openRoom.nickname());
-        Room room = rooms.open(nickname, openRoom.team());
+        Room room = rooms.open(nickname, openRoom.team(), openRoom.avatar());
         inTurnOf(room.code(), () -> takeSeat(session, room, nickname));
       }
       case FindRoom findRoom ->
@@ -164,7 +172,8 @@ class RoomSocketHandler extends TextWebSocketHandler {
             () ->
                 takeSeat(
                     session,
-                    rooms.change(code, room -> room.joinedBy(nickname, joinRoom.team())),
+                    rooms.change(
+                        code, room -> room.joinedBy(nickname, joinRoom.team(), joinRoom.avatar())),
                     nickname));
       }
       case ReturnToSeat returnToSeat -> {

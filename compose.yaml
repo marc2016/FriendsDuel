@@ -6,12 +6,14 @@ services:
     environment:
       FRIENDSDUEL_SITE_ADMIN_SECRET: ${FRIENDSDUEL_SITE_ADMIN_SECRET:-}
       FRIENDSDUEL_TEST_ROUND_ENABLED: ${FRIENDSDUEL_TEST_ROUND_ENABLED:-false}
+      FRIENDSDUEL_TMDB_API_KEY: ${FRIENDSDUEL_TMDB_API_KEY:-}
       FRIENDSDUEL_TRUSTED_PROXY: web
       SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/friendsduel
       SPRING_DATASOURCE_USERNAME: friendsduel
       SPRING_DATASOURCE_PASSWORD: ${FRIENDSDUEL_DB_PASSWORD:?FRIENDSDUEL_DB_PASSWORD muss gesetzt sein, etwa in .env}
     networks:
       - internal
+      - egress
     depends_on:
       db:
         condition: service_healthy
@@ -48,6 +50,7 @@ services:
 networks:
   internal:
     internal: true
+  egress:
   public:
 
 volumes:

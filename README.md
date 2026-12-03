@@ -19,7 +19,7 @@ Die Nachrichten zwischen Server und Oberfläche sind genau einmal beschrieben: a
 
 ## Betrieb per Compose
 
-FriendsDuel läuft in drei Containern: `web` liefert die Oberfläche aus und reicht die Spielverbindungen unter `/ws` an `server` weiter, und `server` speichert Räume und Plätze in der PostgreSQL-Datenbank im Container `db`. Nur `web` ist von außen erreichbar; `server` und `db` hängen allein in einem internen Netz, und die Daten der Datenbank liegen auf einem Volume.
+FriendsDuel läuft in drei Containern: `web` liefert die Oberfläche aus und reicht die Spielverbindungen unter `/ws` an `server` weiter, und `server` speichert Räume und Plätze in der PostgreSQL-Datenbank im Container `db`. Nur `web` ist von außen erreichbar; `db` hängt allein in einem internen Netz, `server` zusätzlich in einem ausgehenden Netz für TMDB (siehe [Rundentyp „Filmplakate“](#rundentyp-filmplakate)), und die Daten der Datenbank liegen auf einem Volume.
 
 Voraussetzung ist Docker mit dem Compose-Plugin (`docker compose version`). Java und Node braucht es dafür nicht: Die Abbilder von `server` und `web` baut GitHub und legt sie in der GitHub-Registry ab (siehe [Abbilder aus GitHub](#abbilder-aus-github)); Compose lädt sie von dort, für `amd64` und `arm64`, also auch für einen Raspberry Pi. Wer stattdessen selbst bauen will, siehe [Abbilder selbst bauen](#abbilder-selbst-bauen).
 
@@ -91,6 +91,7 @@ Der erste Bau lädt Maven- und npm-Pakete und dauert einige Minuten. Alle übrig
 | `FRIENDSDUEL_TEST_ROUND_ENABLED` | `false` | `true` bietet die Testrunde in der Auswahl der Rundentypen an. Solange es keinen echten Rundentyp gibt, lässt sich nur damit ein Abend spielen. |
 | `FRIENDSDUEL_PORT` | `8000` | Port des Rechners, unter dem `web` erreichbar ist |
 | `FRIENDSDUEL_VERSION` | `latest` | Welche Abbilder Compose aus der GitHub-Registry lädt: `latest` ist der neueste Stand von `main`, eine Versionsnummer wie `1.2.0` oder `1.2` hält den Betrieb auf einer Version fest. |
+| `FRIENDSDUEL_TMDB_API_KEY` | leer | API-Schlüssel von TMDB für den Rundentyp „Filmplakate“, siehe [Rundentyp „Filmplakate“](#rundentyp-filmplakate). Leer oder nicht gesetzt bietet der Server den Rundentyp nicht an und verbindet sich nicht mit TMDB. |
 
 Ablageort der Daten: Räume, Plätze und der Fragenkatalog liegen in der Datenbank `friendsduel` im Container `db`, deren Dateien auf dem Docker-Volume `friendsduel_db`. Es übersteht Neustarts, Neubauten und `docker compose down`. Der Container `server` speichert selbst nichts.
 
@@ -131,6 +132,20 @@ docker volume rm friendsduel_data
 ```
 
 Die Sperre nach Fehlanmeldungen im Admin-Bereich trifft im Compose-Betrieb nur das Gerät, das sie ausgelöst hat: `web` hängt die Adresse des Geräts an `X-Forwarded-For` an, und der Server glaubt dieser Angabe nur, wenn sie von `web` kommt (`FRIENDSDUEL_TRUSTED_PROXY=web`, fest in `compose.yaml`). Läuft vor `web` ein weiterer Proxy, etwa für HTTPS, sieht der Server dessen Adresse als die des Geräts, und eine Sperre trifft alle, die über diesen Proxy kommen.
+
+### Rundentyp „Filmplakate“
+
+Der Rundentyp „Filmplakate“ holt Filme und Plakate von [TMDB](https://www.themoviedb.org) und erscheint nur, wenn der Server einen TMDB-Schlüssel hat. So schaltet man ihn ein:
+
+1. Bei TMDB ein kostenloses Konto anlegen und unter Einstellungen → API (<https://www.themoviedb.org/settings/api>) einen API-Schlüssel beantragen. Der API-Schlüssel (v3) und das Lesezugriffs-Token (v4) gehen beide.
+2. Den Schlüssel in `.env` eintragen, etwa `FRIENDSDUEL_TMDB_API_KEY=0123456789abcdef`.
+3. `docker compose up --detach --wait` ausführen. Der Server startet neu, und „Filmplakate“ steht in der Auswahl der Rundentypen.
+
+Mit Schlüssel verbindet sich `server` von selbst mit `api.themoviedb.org`: Er lädt beim Start einen Vorrat bekannter Filme, erneuert ihn täglich und versucht es nach einem Fehler alle 5 Minuten wieder. Dafür hängt `server` zusätzlich am Netz `egress`, das ins Internet führt; `db` bleibt allein im internen Netz, und von außen erreichbar ist weiterhin nur `web`. Ohne Schlüssel baut der Server keine Verbindung nach außen auf, das Netz `egress` ist dann nur angelegt. Lehnt TMDB den Schlüssel ab oder ist TMDB nicht erreichbar, steht das in `docker compose logs server`; eine Runde „Filmplakate“ zeigt dann allen kurz „Gerade können keine Filmplakate geladen werden.“ und endet ohne Punkte, und der Abend geht weiter.
+
+Die Daten der API sind für nicht kommerzielle Nutzung frei, wenn TMDB als Quelle genannt wird. Wer seinen Schlüssel einträgt, stimmt selbst den [Nutzungsbedingungen von TMDB](https://www.themoviedb.org/api-terms-of-use) zu. FriendsDuel nennt die Quelle bei den Einstellungen des Rundentyps mit dem Hinweis „Diese Anwendung verwendet die TMDB-API, wird aber von TMDB weder unterstützt noch zertifiziert.“
+
+Wird der Schlüssel wieder entfernt, verhalten sich Räume mit einer Runde „Filmplakate“ in der Playlist wie Räume mit abgeschalteter Testrunde: Sie bleiben gespeichert, sind aber nach dem Neustart nicht da, bis der Server wieder mit Schlüssel läuft (siehe `friendsduel.test-round.enabled` unter [Einstellungen des Betreibers](#einstellungen-des-betreibers)). Räume ohne Filmplakat-Runde betrifft das nicht.
 
 ## Voraussetzungen für die Entwicklung
 
@@ -199,6 +214,8 @@ Die Oberfläche reicht `/ws` an den Server auf Port 8080 weiter und hängt dabei
 | `friendsduel.site-admin.secret` | `FRIENDSDUEL_SITE_ADMIN_SECRET` | leer | Geheimnis, mit dem sich der Hauptadmin unter `/admin` anmeldet. Ohne Geheimnis kann sich niemand anmelden. Nach 5 falschen Geheimnissen hintereinander lehnt der Server weitere Versuche von derselben Netzadresse 5 Minuten lang ab; als Netzadresse zählt die zuletzt in `X-Forwarded-For` angehängte, wenn die Verbindung vom vertrauenswürdigen Proxy kommt, sonst die der Verbindung. |
 | `friendsduel.trusted-proxy` | `FRIENDSDUEL_TRUSTED_PROXY` | `localhost` | Name oder Adresse des Proxys, dessen Angabe in `X-Forwarded-For` der Server glaubt. Lokal ist das der Entwicklungsserver der Oberfläche, im Compose-Betrieb der Container `web`. Von jedem anderen Absender zählt die Adresse der Verbindung, eine mitgeschickte Angabe wird übergangen. Der Name wird bei jeder Anmeldung neu aufgelöst; das Server-Abbild schaltet dafür den DNS-Zwischenspeicher der JVM ab (`-Dsun.net.inetaddr.ttl=0`), damit ein neu erstelltes `web` mit neuer Adresse sofort gilt. |
 | `friendsduel.test-round.enabled` | `FRIENDSDUEL_TEST_ROUND_ENABLED` | `false` | Bietet die Testrunde („wer zuerst buzzert, bekommt die Punkte“) in der Auswahl der Rundentypen an. Sie dient nur der Prüfung der Plattform. Wird sie abgeschaltet, bleiben Räume mit einer Testrunde gespeichert, sind aber nach dem Neustart nicht da: Ihr Code ist nicht zu finden und nicht neu vergeben, ihre Spieler landen mit der Meldung „Dieser Raum ist gerade nicht verfügbar.“ auf der Startseite, behalten aber ihren Platz und kehren auf ihn zurück, sobald der Server mit eingeschalteter Testrunde neu gestartet ist (offene Seiten verbinden sich dabei von selbst neu). |
+| `friendsduel.tmdb.api-key` | `FRIENDSDUEL_TMDB_API_KEY` | leer | API-Schlüssel (v3) oder Lesezugriffs-Token (v4) von TMDB. Nur mit Schlüssel bietet der Server den Rundentyp „Filmplakate“ an und verbindet sich mit TMDB; ein leerer Wert gilt wie keiner. Siehe [Rundentyp „Filmplakate“](#rundentyp-filmplakate). |
+| `friendsduel.tmdb.api-url` | `FRIENDSDUEL_TMDB_API_URL` | `https://api.themoviedb.org/3` | Nur für Tests: Basisadresse der TMDB-API, damit Tests auf eine Nachbildung zeigen können. Im Betrieb nicht setzen. |
 
 Zum Beispiel lokal mit eingeschalteter Testrunde und eingerichtetem Admin-Bereich, in `server/`:
 

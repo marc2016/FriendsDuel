@@ -39,14 +39,14 @@ Nicht Teil dieser Änderung:
 
 ### Modified Capabilities
 
-Keine. Die Plattform-Regeln aus `match-flow` („Vertrag für Rundentypen“, „Verdeckte Inhalte bleiben verdeckt“, „Zeitlimits laufen von selbst“) gelten unverändert. Der neue Rundentyp erfüllt sie.
+Keine. Die Plattform-Regeln aus `match-flow` („Vertrag für Rundentypen“, „Verdeckte Inhalte bleiben verdeckt“, „Zeitlimits laufen von selbst“) gelten unverändert. Der neue Rundentyp erfüllt sie und nutzt die Anforderungen, die `add-room-settings` in `match-flow` hinzufügt: „Eingaben in einer Runde“, „Zeit der Runde für Fristen und Weiterschalten“ und „Entfernte Spieler in der Runde“.
 
 ## Impact
 
-- **Server:** ein neuer Rundentyp mit Einstellungen, Zustand, Sichten und Effekten, ein Zugang zu TMDB und eine Auslieferung der jeweils erlaubten Plakatstufe an die Geräte. Der Rundentyp-Vertrag braucht zwei Erweiterungen: Spieler müssen Text als Antwort schicken können, und ein Rundentyp muss zu Zeitpunkten geweckt werden können, die kein angezeigtes Zeitlimit sind. Die Testrunde bleibt im Verhalten gleich.
-- **Oberfläche:** Bausteine des Rundentyps für Handy, Fernseher und Einstellungen. Eine Eingabe für den getippten Titel und die Auswahl. Die TMDB-Quellenangabe mit Logo.
+- **Server:** ein neuer Rundentyp mit Einstellungen, Zustand, Sichten und Effekten, ein Zugang zu TMDB und eine Auslieferung der jeweils erlaubten Plakatstufe an die Geräte. Der Rundentyp nutzt den Vertrag, den `add-room-settings` vorher erweitert: getippte Antworten, Fristen in der Zeit der Runde und Weckzeitpunkte, die kein angezeigtes Zeitlimit sind. Am Vertrag selbst ändert diese Änderung nichts.
+- **Oberfläche:** Bausteine des Rundentyps für Handy, Fernseher und Einstellungen. Das Antwortfeld für den Titel stellt die Plattform aus `add-room-settings`; der Rundentyp gibt ihm Platzhalter und Länge vor und macht die Titel der Hilfe antippbar. Die TMDB-Quellenangabe mit Logo.
 - **Betrieb:** neue Umgebungsvariable `FRIENDSDUEL_TMDB_API_KEY` in `.env.example`, `compose.yaml` und README. Der Server braucht im Compose-Betrieb ausgehenden Zugang zu TMDB; bisher hängt er nur im internen Netz. Der Web-Container reicht die Plakatbilder an den Server weiter.
 - **Tests:** eine nachgebaute TMDB-Schnittstelle für Server-, Browser- und Compose-Tests.
-- **Dokumentation:** `docs/rundentypen.md` beschreibt die Vertragserweiterungen. Das README beschreibt Schlüssel, Netz und Quellenangabe.
-- **Überschneidung mit `add-survey-board-round`:** Auch das Umfragebrett braucht getippte Antworten und einen toleranten Abgleich. Beide Änderungen können dieselben Stellen des Vertrags berühren. Wer später fertig wird, gleicht sich an die bereits vorhandene Form an.
-- **Abhängigkeit:** `add-room-settings` wird vorher umgesetzt. Die Einstellungen dieses Rundentyps erscheinen in dessen Abschnitt „Spiele“.
+- **Dokumentation:** Das README beschreibt Schlüssel, Netz und Quellenangabe. `docs/rundentypen.md` bleibt unverändert; die genutzten Erweiterungen beschreibt `add-room-settings`.
+- **Parallel zu `add-survey-board-round`:** Beide bauen auf demselben Vertrag aus `add-room-settings` auf und ändern dessen Dateien nicht. Gemeinsam berührt bleiben nur die Liste der Rundentyp-Bausteine im Web, das README und Hilfen der Browser-Tests; dort wird nur angehängt (design.md, Risiken). Den toleranten Abgleich hat jedes Spiel für sich.
+- **Abhängigkeit:** `add-room-settings` wird vorher umgesetzt. Die Einstellungen dieses Rundentyps erscheinen in dessen Abschnitt „Spiele“, und es liefert den erweiterten Vertrag.

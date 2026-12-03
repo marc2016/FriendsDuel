@@ -34,7 +34,7 @@ Nicht Teil dieser Änderung:
 - **Lösungsansicht für einen Admin:** Es gibt keinen Weg, die Antworten vor dem Aufdecken einzusehen, auch nicht für den Raum-Admin oder den Hauptadmin.
 - **Erkennung per KI:** Abgeglichen wird nur gegen Text und Synonyme aus dem Katalog.
 - **Pflege des Katalogs:** Fragen anlegen, ändern oder abschalten kommt mit einer eigenen Änderung.
-- **Das Einstellungsmenü selbst:** Es kommt mit `add-room-settings`. Diese Änderung liefert nur das Einstellungsformular des Rundentyps.
+- **Das Einstellungsmenü selbst und der Vertrag für Rundentypen:** Beides kommt mit `add-room-settings`, auch die Erweiterungen für getippte Eingaben, Aktionen nur für den Raum-Admin, Zeitpunkte der Runde und Auswahlwerte im Formular. Diese Änderung liefert nur das Einstellungsformular und die Bausteine des Rundentyps und ändert den Vertrag nicht.
 - **Der Rundentyp Filmplakate:** Er kommt mit `add-poster-round`. Diese Änderung setzt ihn nicht voraus und umgekehrt.
 
 ## Capabilities
@@ -45,13 +45,13 @@ Nicht Teil dieser Änderung:
 
 ### Modified Capabilities
 
-Keine. Der Rundentyp nutzt die vorhandenen Anforderungen von `match-flow` („Vertrag für Rundentypen“, „Verdeckte Inhalte bleiben verdeckt“, „Zeitlimits laufen von selbst“, „Anhalten und Fortsetzen“, „Multiplikator je Eintrag“) und `question-catalog` („Fragen auswählen“, „Gestellte Fragen vermerken“), ohne sie zu ändern.
+Keine. Der Rundentyp nutzt die vorhandenen Anforderungen von `match-flow` („Vertrag für Rundentypen“, „Verdeckte Inhalte bleiben verdeckt“, „Zeitlimits laufen von selbst“, „Anhalten und Fortsetzen“, „Multiplikator je Eintrag“) und `question-catalog` („Fragen auswählen“, „Gestellte Fragen vermerken“), ohne sie zu ändern. Dazu nutzt er die Anforderungen, die `add-room-settings` in `match-flow` hinzufügt: „Eingaben in einer Runde“, „Aktionen nur für den Raum-Admin“, „Zeit der Runde für Fristen und Weiterschalten“, „Entfernte Spieler in der Runde“ und „Auswahlwerte für Einstellungsformulare“.
 
 ## Impact
 
-- **Server:** neuer Rundentyp im Bereich der Rundentypen. Der Vertrag für Rundentypen wird erweitert, damit ein Rundentyp freie Texteingaben, Eingriffe des Raum-Admins und den Zeitpunkt eines Ereignisses empfangen kann. Dazu kommen neue Nachrichten im Protokoll zwischen Handy und Server. Der Rundentyp nutzt die vorhandene Schnittstelle des Fragenkatalogs.
-- **Web:** Einstellungsformular, Handy- und Fernsehersicht für das Umfragebrett. Die Bausteine eines Rundentyps im Web bekommen einen Weg, eigene Eingaben an den Server zu schicken.
-- **Gemeinsam genutzte Stellen:** Vertrag für Rundentypen, Protokoll und Bausteine eines Rundentyps im Web ändert auch `add-poster-round`, das parallel umgesetzt wird. Wer zuerst fertig ist, legt die Form fest, der andere übernimmt sie.
+- **Server:** neuer Rundentyp im Bereich der Rundentypen. Er nutzt den Vertrag, den `add-room-settings` vorher erweitert: freie Texteingaben, Eingriffe des Raum-Admins, den Zeitpunkt eines Ereignisses und Auswahlwerte für das Formular. Am Vertrag und am Protokoll ändert sich nichts. Der Rundentyp nutzt die vorhandene Schnittstelle des Fragenkatalogs.
+- **Web:** Einstellungsformular, Handy- und Fernsehersicht für das Umfragebrett. Antworten laufen über das Antwortfeld der Plattform, Vorschläge und „Doch richtig“ über den Sendeweg, den `add-room-settings` den Bausteinen eines Rundentyps gibt.
+- **Parallel zu `add-poster-round`:** Beide bauen auf demselben Vertrag aus `add-room-settings` auf und ändern dessen Dateien nicht. Gemeinsam berührt bleiben nur die Liste der Rundentyp-Bausteine im Web, das README und Hilfen der Browser-Tests; dort wird nur angehängt (design.md, Risiken).
 - **Tests:** Server-Tests für Ablauf, Erkennung, Verdecktes und Einstellungen, Web-Tests für die Sichten und ein Ende-zu-Ende-Test für einen Abend mit dem Umfragebrett.
-- **Dokumentation:** `docs/rundentypen.md` beschreibt die Erweiterung des Vertrags. Das README nennt das Umfragebrett.
+- **Dokumentation:** Das README nennt das Umfragebrett. `docs/rundentypen.md` bleibt unverändert; die genutzten Erweiterungen beschreibt `add-room-settings`.
 - **Nicht betroffen:** Datenbankschema, Fragenkatalog, Räume, Teams und Hauptadmin.

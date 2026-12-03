@@ -38,7 +38,7 @@ export function LobbyPage({
   return (
     <Stage>
       <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-4 px-4 py-6">
-        <Logo className="self-center text-3xl" />
+        <Logo className="self-center text-5xl" />
         <StageLights>
           <dl className="flex flex-col gap-1 p-5 text-center text-card-foreground">
             <dt className="text-sm text-muted-foreground">Raum-Code</dt>

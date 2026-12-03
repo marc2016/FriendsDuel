@@ -30,13 +30,22 @@ public record Room(
     List<PlaylistEntry> playlist,
     Match match,
     Instant openedAt,
-    Instant lastActivityAt) {
+    Instant lastActivityAt,
+    Integer maxPlayers) {
 
+  private static final int MIN_PLAYERS = 2;
   private static final int MAX_PLAYERS = 12;
   private static final int MAX_SCORE = 99_999;
   private static final int MAX_INPUT_LENGTH = 200;
   private static final Duration ADMIN_ABSENCE_LIMIT = Duration.ofMinutes(2);
   private static final Duration ABANDONMENT_LIMIT = Duration.ofHours(24);
+
+  // Rooms saved before they kept their number of places have twelve.
+  public Room {
+    if (maxPlayers == null) {
+      maxPlayers = MAX_PLAYERS;
+    }
+  }
 
   public static Room openedBy(String code, Nickname nickname, Team team) {
     return new Room(
@@ -47,21 +56,38 @@ public record Room(
         List.of(),
         null,
         null,
-        null);
+        null,
+        MAX_PLAYERS);
   }
 
   Room withOpenedAndLastActiveAt(Instant moment) {
     return new Room(
-        code, players, adminHandoverAt, nobodyConnectedSince, playlist, match, moment, moment);
+        code,
+        players,
+        adminHandoverAt,
+        nobodyConnectedSince,
+        playlist,
+        match,
+        moment,
+        moment,
+        maxPlayers);
   }
 
   Room withLastActivityAt(Instant moment) {
     return new Room(
-        code, players, adminHandoverAt, nobodyConnectedSince, playlist, match, openedAt, moment);
+        code,
+        players,
+        adminHandoverAt,
+        nobodyConnectedSince,
+        playlist,
+        match,
+        openedAt,
+        moment,
+        maxPlayers);
   }
 
   public Room joinedBy(Nickname nickname, Team team) {
-    if (players.size() >= MAX_PLAYERS) {
+    if (players.size() >= maxPlayers) {
       throw new RejectionException("Der Raum ist voll.");
     }
     if (players.stream().anyMatch(player -> player.nickname().isSameAs(nickname))) {
@@ -75,6 +101,30 @@ public record Room(
     return joined
         .withRunningEveningChanged(evening -> evening.withLateJoiner(nickname, team))
         .withTeamsBackNoted();
+  }
+
+  public Room withMaxPlayersSetBy(Nickname requester, int changedMaxPlayers) {
+    requireAdmin(requester);
+    if (phase() != RoomPhase.LOBBY) {
+      throw new RejectionException(
+          "Die Zahl der Spielerplätze lässt sich nur in der Lobby ändern.");
+    }
+    if (changedMaxPlayers < MIN_PLAYERS || changedMaxPlayers > MAX_PLAYERS) {
+      throw new RejectionException("Die Zahl der Spielerplätze muss zwischen 2 und 12 liegen.");
+    }
+    if (changedMaxPlayers < players.size()) {
+      throw new RejectionException("Im Raum sind schon %d Spieler.".formatted(players.size()));
+    }
+    return new Room(
+        code,
+        players,
+        adminHandoverAt,
+        nobodyConnectedSince,
+        playlist,
+        match,
+        openedAt,
+        lastActivityAt,
+        changedMaxPlayers);
   }
 
   public Room withOwnTeamChangedBy(Nickname nickname, Team team) {
@@ -122,9 +172,22 @@ public record Room(
     if (adminHandoverAt == null || now.isBefore(adminHandoverAt)) {
       return this;
     }
-    return withPlayers(players.stream().map(player -> player.withAdmin(false)).toList())
+    return withoutAdmin()
         .withAdminHandoverAt(null)
         .withAdminRoleForTheConnectedPlayerLongestInTheRoom();
+  }
+
+  public Room withAdminHandedOverBy(Nickname requester, Nickname successor) {
+    requireAdmin(requester);
+    if (successor.equals(requester)) {
+      throw new RejectionException("Du hast die Rolle Raum-Admin schon.");
+    }
+    if (!isConnected(successor)) {
+      throw new RejectionException("Die Rolle Raum-Admin kann nur an verbundene Spieler gehen.");
+    }
+    return withoutAdmin()
+        .withAdminHandoverAt(null)
+        .withPlayerChanged(successor, player -> player.withAdmin(true));
   }
 
   public RoomChange withPlayerRemovedBy(
@@ -157,6 +220,10 @@ public record Room(
     return phase() == RoomPhase.ROUND && match.takesPartInTheRound(player)
         ? withRoundEvent(new PlayerLeft(player, roundTimeAt(now)))
         : RoomChange.withoutEffects(this);
+  }
+
+  public void requireClosableBy(Nickname requester) {
+    requireAdmin(requester);
   }
 
   public Room leftBy(Nickname nickname, Instant now) {
@@ -540,7 +607,8 @@ public record Room(
         playlist,
         changedMatch,
         openedAt,
-        lastActivityAt);
+        lastActivityAt,
+        maxPlayers);
   }
 
   private Room without(Nickname nickname) {
@@ -549,6 +617,10 @@ public record Room(
         withPlayers(
             players.stream().filter(player -> !player.nickname().equals(nickname)).toList());
     return adminLeft ? remaining.withAdminRoleForTheConnectedPlayerLongestInTheRoom() : remaining;
+  }
+
+  private Room withoutAdmin() {
+    return withPlayers(players.stream().map(player -> player.withAdmin(false)).toList());
   }
 
   private Room withAdminRoleForTheConnectedPlayerLongestInTheRoom() {
@@ -575,12 +647,21 @@ public record Room(
         playlist,
         match,
         openedAt,
-        lastActivityAt);
+        lastActivityAt,
+        maxPlayers);
   }
 
   private Room withAdminHandoverAt(Instant moment) {
     return new Room(
-        code, players, moment, nobodyConnectedSince, playlist, match, openedAt, lastActivityAt);
+        code,
+        players,
+        moment,
+        nobodyConnectedSince,
+        playlist,
+        match,
+        openedAt,
+        lastActivityAt,
+        maxPlayers);
   }
 
   private Room withPauseOfARunningEveningAt(Instant moment) {
@@ -601,7 +682,15 @@ public record Room(
 
   private Room withNobodyConnectedSince(Instant moment) {
     return new Room(
-        code, players, adminHandoverAt, moment, playlist, match, openedAt, lastActivityAt);
+        code,
+        players,
+        adminHandoverAt,
+        moment,
+        playlist,
+        match,
+        openedAt,
+        lastActivityAt,
+        maxPlayers);
   }
 
   private Room withPlaylistEdited(Consumer<List<PlaylistEntry>> edit) {
@@ -618,7 +707,8 @@ public record Room(
         List.copyOf(changedPlaylist),
         match,
         openedAt,
-        lastActivityAt);
+        lastActivityAt,
+        maxPlayers);
   }
 
   private void requireAdmin(Nickname requester) {

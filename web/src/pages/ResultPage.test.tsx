@@ -33,6 +33,7 @@ const roomWithResult: RoomView = {
   code: 'K7PQM',
   phase: 'RESULT',
   serverTime: 0,
+  maxPlayers: 12,
   playlist: [{ roundType: 'testRound', settings: { points: 30 }, multiplier: 1 }],
   roundTypes: [
     { id: 'testRound', name: 'Testrunde', defaultSettings: { points: 10 }, settingsChoices: null },

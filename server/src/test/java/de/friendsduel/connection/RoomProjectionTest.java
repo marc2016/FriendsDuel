@@ -37,7 +37,8 @@ class RoomProjectionTest {
     var anna = new Player(new Nickname("Anna"), Team.RED, true, true);
     var ben = new Player(new Nickname("Ben"), Team.BLUE, false, true);
     var cleo = new Player(new Nickname("Cleo"), Team.RED, false, true);
-    var room = new Room("ABCDE", List.of(anna, ben, cleo), null, null, List.of(), null, null, null);
+    var room =
+        new Room("ABCDE", List.of(anna, ben, cleo), null, null, List.of(), null, null, null, 12);
 
     RoomView view = RoomProjection.viewFor(room, ben.nickname(), NO_ROUND_TYPES, Instant.EPOCH);
 
@@ -56,7 +57,7 @@ class RoomProjectionTest {
   void lobbyViewShowsAPlayerWhoLostTheConnectionAsNotConnected() {
     var anna = new Player(new Nickname("Anna"), Team.RED, true, true);
     var ben = new Player(new Nickname("Ben"), Team.BLUE, false, false);
-    var room = new Room("ABCDE", List.of(anna, ben), null, null, List.of(), null, null, null);
+    var room = new Room("ABCDE", List.of(anna, ben), null, null, List.of(), null, null, null, 12);
 
     RoomView view = RoomProjection.viewFor(room, anna.nickname(), NO_ROUND_TYPES, Instant.EPOCH);
 
@@ -65,6 +66,16 @@ class RoomProjectionTest {
         .containsExactly(
             List.of(new PlayerView("Anna", true, true, true)),
             List.of(new PlayerView("Ben", false, false, false)));
+  }
+
+  @Test
+  void viewShowsTheNumberOfPlacesTheRoomAdminSet() {
+    var anna = new Nickname("Anna");
+    Room room = Room.openedBy("ABCDE", anna, Team.RED).withMaxPlayersSetBy(anna, 6);
+
+    RoomView view = RoomProjection.viewFor(room, anna, NO_ROUND_TYPES, Instant.EPOCH);
+
+    assertThat(view.maxPlayers()).isEqualTo(6);
   }
 
   @Test
@@ -127,7 +138,7 @@ class RoomProjectionTest {
   @Test
   void theStartOfARoundReachesPlayersAndScreensWithItsNumberAndTheNumberOfRounds() {
     var anna = new Player(new Nickname("Anna"), Team.RED, true, true);
-    var room = new Room("ABCDE", List.of(anna), null, null, List.of(), null, null, null);
+    var room = new Room("ABCDE", List.of(anna), null, null, List.of(), null, null, null, 12);
     var roundStarted = new MatchEffect.RoundStarted(2, 3);
 
     assertThat(RoomProjection.effectFor(roundStarted, room, anna.nickname()))
@@ -138,7 +149,7 @@ class RoomProjectionTest {
   @Test
   void theEndOfTheEveningReachesPlayersAndScreensWithTheWinnerOrNoneForADraw() {
     var anna = new Player(new Nickname("Anna"), Team.RED, true, true);
-    var room = new Room("ABCDE", List.of(anna), null, null, List.of(), null, null, null);
+    var room = new Room("ABCDE", List.of(anna), null, null, List.of(), null, null, null, 12);
     var wonByBlue = new MatchEffect.EveningFinished(Optional.of(Team.BLUE));
     var draw = new MatchEffect.EveningFinished(Optional.empty());
 

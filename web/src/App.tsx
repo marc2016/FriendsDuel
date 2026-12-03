@@ -61,6 +61,8 @@ function PlayerAndSpectatorArea() {
       onSkipRound: () => send({ type: 'skipRound' }),
     }
     const settingsControls: SettingsControls = {
+      onSetMaxPlayers: (maxPlayers) => send({ type: 'setMaxPlayers', maxPlayers }),
+      onCloseRoom: () => send({ type: 'closeOwnRoom' }),
       onAddPlaylistEntry: (roundType) =>
         send({ type: 'addPlaylistEntry', roundType, settings: null }),
       onRemovePlaylistEntry: (position) => send({ type: 'removePlaylistEntry', position }),
@@ -71,6 +73,7 @@ function PlayerAndSpectatorArea() {
         send({ type: 'setPlaylistEntrySettings', position, settings }),
       onRemovePlayer: (nickname) => send({ type: 'removePlayer', nickname }),
       onMovePlayer: (nickname, team) => send({ type: 'movePlayer', nickname, team }),
+      onHandOverAdmin: (nickname) => send({ type: 'handOverAdmin', nickname }),
       onSetScore: (team, points) => send({ type: 'setScore', team, points }),
     }
     return (

@@ -5,9 +5,11 @@ import de.friendsduel.protocol.AddPlaylistEntry;
 import de.friendsduel.protocol.Buzz;
 import de.friendsduel.protocol.ChangeTeam;
 import de.friendsduel.protocol.ClientMessage;
+import de.friendsduel.protocol.CloseOwnRoom;
 import de.friendsduel.protocol.CloseRoom;
 import de.friendsduel.protocol.DeclareReady;
 import de.friendsduel.protocol.FindRoom;
+import de.friendsduel.protocol.HandOverAdmin;
 import de.friendsduel.protocol.JoinRoom;
 import de.friendsduel.protocol.LeaveRoom;
 import de.friendsduel.protocol.MovePlayer;
@@ -27,6 +29,7 @@ import de.friendsduel.protocol.RoomFound;
 import de.friendsduel.protocol.RoomLeft;
 import de.friendsduel.protocol.SeatGranted;
 import de.friendsduel.protocol.ServerMessage;
+import de.friendsduel.protocol.SetMaxPlayers;
 import de.friendsduel.protocol.SetMultiplier;
 import de.friendsduel.protocol.SetPlaylistEntrySettings;
 import de.friendsduel.protocol.SetScore;
@@ -194,6 +197,15 @@ class RoomSocketHandler extends TextWebSocketHandler {
               () -> removePlayer(session, removePlayer.nickname()));
       case MovePlayer movePlayer ->
           inTurnOf(participants.seatOf(session).roomCode(), () -> movePlayer(session, movePlayer));
+      case HandOverAdmin handOverAdmin ->
+          changeRoomOf(
+              session,
+              (room, requester) ->
+                  room.withAdminHandedOverBy(requester, new Nickname(handOverAdmin.nickname())));
+      case SetMaxPlayers setMaxPlayers ->
+          changeRoomOf(
+              session,
+              (room, requester) -> room.withMaxPlayersSetBy(requester, setMaxPlayers.maxPlayers()));
       case AddPlaylistEntry addPlaylistEntry ->
           changeRoomOf(
               session,
@@ -283,6 +295,8 @@ class RoomSocketHandler extends TextWebSocketHandler {
         String code = rooms.find(closeRoom.code()).code();
         inTurnOfRoomIfStillThere(code, () -> delete(code, new RoomClosed()));
       }
+      case CloseOwnRoom closeOwnRoom ->
+          inTurnOf(participants.seatOf(session).roomCode(), () -> closeOwnRoom(session));
     }
   }
 
@@ -427,6 +441,12 @@ class RoomSocketHandler extends TextWebSocketHandler {
         .surrenderSeatOfRemovedPlayer(removed)
         .ifPresent(connection -> participants.reply(connection, new RemovedFromRoom()));
     showAndTell(change);
+  }
+
+  private void closeOwnRoom(WebSocketSession session) {
+    Seat seat = participants.seatOf(session);
+    rooms.find(seat.roomCode()).requireClosableBy(seat.nickname());
+    delete(seat.roomCode(), new RoomClosed());
   }
 
   private void movePlayer(WebSocketSession session, MovePlayer movePlayer) {

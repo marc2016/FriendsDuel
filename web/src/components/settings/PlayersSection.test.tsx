@@ -9,6 +9,7 @@ const lobbySeenByItsAdmin: RoomView = {
   code: 'K7QM',
   phase: 'LOBBY',
   serverTime: 0,
+  maxPlayers: 12,
   match: null,
   roundTypes: [],
   playlist: [],
@@ -74,7 +75,7 @@ describe('PlayersSection', () => {
       const { unmount } = render(
         <PlayersSection
           room={{ ...lobbySeenByItsAdmin, phase }}
-          controls={{ onMovePlayer: vi.fn(), onRemovePlayer: vi.fn() }}
+          controls={{ onMovePlayer: vi.fn(), onRemovePlayer: vi.fn(), onHandOverAdmin: vi.fn() }}
         />,
       )
 
@@ -82,6 +83,35 @@ describe('PlayersSection', () => {
       expect(screen.queryByText(/erst nach der Runde/)).toBeNull()
       unmount()
     }
+  })
+
+  it('hands the role room admin to another player', async () => {
+    const user = userEvent.setup()
+    const onHandOverAdmin = vi.fn()
+    renderSection({ onHandOverAdmin })
+
+    await user.click(screen.getByRole('button', { name: 'Ben zum Raum-Admin machen' }))
+
+    expect(onHandOverAdmin).toHaveBeenCalledExactlyOnceWith('Ben')
+  })
+
+  it('offers the role room admin only to connected players and says why', () => {
+    const benAway = {
+      ...lobbySeenByItsAdmin,
+      teams: lobbySeenByItsAdmin.teams.map((team) => ({
+        ...team,
+        players: team.players.map((player) =>
+          player.nickname === 'Ben' ? { ...player, connected: false } : player,
+        ),
+      })),
+    }
+    renderSection({}, benAway)
+
+    expect(screen.getByRole('button', { name: 'Ben zum Raum-Admin machen' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'Cleo zum Raum-Admin machen' })).toBeEnabled()
+    expect(
+      screen.getByText('Die Rolle Raum-Admin kann nur an verbundene Spieler gehen.'),
+    ).toBeInTheDocument()
   })
 })
 
@@ -92,7 +122,12 @@ function renderSection(
   render(
     <PlayersSection
       room={room}
-      controls={{ onMovePlayer: vi.fn(), onRemovePlayer: vi.fn(), ...controls }}
+      controls={{
+        onMovePlayer: vi.fn(),
+        onRemovePlayer: vi.fn(),
+        onHandOverAdmin: vi.fn(),
+        ...controls,
+      }}
     />,
   )
 }

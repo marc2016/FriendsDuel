@@ -1666,6 +1666,131 @@ class RoomTest {
     assertThat(afterwards.roundTimeLimit()).isEmpty();
   }
 
+  @Test
+  void withSixPlacesSetForFourPlayersTwoVisitorsJoinAndTheThirdIsToldTheRoomIsFull() {
+    Room withSixPlaces = lobbyOfAnnaWith(3).withMaxPlayersSetBy(ANNA, 6);
+    Room full =
+        withSixPlaces
+            .joinedBy(new Nickname("Besucher 1"), Team.RED)
+            .joinedBy(new Nickname("Besucher 2"), Team.BLUE);
+
+    assertThat(full.players()).hasSize(6);
+    assertThatThrownBy(() -> full.joinedBy(new Nickname("Besucher 3"), Team.RED))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Der Raum ist voll.");
+  }
+
+  @Test
+  void fewerPlacesThanThePlayersInTheRoomAreRejectedWithTheNumberOfPlayers() {
+    Room withFivePlayers = lobbyOfAnnaWith(4);
+
+    assertThatThrownBy(() -> withFivePlayers.withMaxPlayersSetBy(ANNA, 4))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Im Raum sind schon 5 Spieler.");
+  }
+
+  @ParameterizedTest
+  @ValueSource(ints = {1, 13})
+  void aNumberOfPlacesOutsideTwoToTwelveIsRejectedAndTheTwelvePlacesStay(int maxPlayers) {
+    Room lobby = Room.openedBy("ABCDE", ANNA, Team.RED);
+
+    assertThatThrownBy(() -> lobby.withMaxPlayersSetBy(ANNA, maxPlayers))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Die Zahl der Spielerplätze muss zwischen 2 und 12 liegen.");
+    assertThat(lobby.maxPlayers()).isEqualTo(12);
+  }
+
+  @Test
+  void theNumberOfPlacesCannotBeChangedDuringTheEvening() {
+    Room round = roundOfAnnaInRedAndBenInBlue();
+
+    assertThatThrownBy(() -> round.withMaxPlayersSetBy(ANNA, 6))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Die Zahl der Spielerplätze lässt sich nur in der Lobby ändern.");
+  }
+
+  @Test
+  void aPlayerWithoutTheRoleRoomAdminCannotChangeTheNumberOfPlaces() {
+    Room lobby = Room.openedBy("ABCDE", ANNA, Team.RED).joinedBy(BEN, Team.BLUE);
+
+    assertThatThrownBy(() -> lobby.withMaxPlayersSetBy(BEN, 6))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Das darf nur der Raum-Admin.");
+  }
+
+  @Test
+  void theRoomAdminHandsTheRoleToAConnectedPlayerAndStaysOnTheSeatAsAnOrdinaryPlayer() {
+    var marc = new Nickname("Marc");
+    Room room = Room.openedBy("ABCDE", ANNA, Team.RED).joinedBy(marc, Team.BLUE);
+
+    Room handedOver = room.withAdminHandedOverBy(ANNA, marc);
+
+    assertThat(handedOver.players())
+        .containsExactly(
+            new Player(ANNA, Team.RED, false, true), new Player(marc, Team.BLUE, true, true));
+  }
+
+  @Test
+  void aPlayerWithoutTheRoleRoomAdminCannotHandItToAnotherPlayer() {
+    Room room =
+        Room.openedBy("ABCDE", ANNA, Team.RED).joinedBy(BEN, Team.BLUE).joinedBy(CLEO, Team.BLUE);
+
+    assertThatThrownBy(() -> room.withAdminHandedOverBy(BEN, CLEO))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Das darf nur der Raum-Admin.");
+  }
+
+  @Test
+  void theRoleRoomAdminCannotBeHandedToAPlayerWhoIsAway() {
+    Room room =
+        Room.openedBy("ABCDE", ANNA, Team.RED)
+            .joinedBy(BEN, Team.BLUE)
+            .withPlayerAway(BEN, Instant.EPOCH);
+
+    assertThatThrownBy(() -> room.withAdminHandedOverBy(ANNA, BEN))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Die Rolle Raum-Admin kann nur an verbundene Spieler gehen.");
+  }
+
+  @Test
+  void theRoomAdminCannotHandTheRoleToThemselves() {
+    Room room = Room.openedBy("ABCDE", ANNA, Team.RED).joinedBy(BEN, Team.BLUE);
+
+    assertThatThrownBy(() -> room.withAdminHandedOverBy(ANNA, ANNA))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Du hast die Rolle Raum-Admin schon.");
+  }
+
+  @Test
+  void afterTheRoomAdminHandedTheRoleOverNoPlannedHandoverFallsDue() {
+    Room awayAdmin =
+        Room.openedBy("ABCDE", ANNA, Team.RED)
+            .joinedBy(BEN, Team.BLUE)
+            .joinedBy(CLEO, Team.BLUE)
+            .withPlayerAway(ANNA, Instant.EPOCH);
+
+    Room handedOver = awayAdmin.withAdminHandedOverBy(ANNA, CLEO);
+
+    assertThat(handedOver.adminHandoverAt()).isNull();
+  }
+
+  @Test
+  void aPlayerWithoutTheRoleRoomAdminCannotCloseTheRoom() {
+    Room room = Room.openedBy("ABCDE", ANNA, Team.RED).joinedBy(BEN, Team.BLUE);
+
+    assertThatThrownBy(() -> room.requireClosableBy(BEN))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Das darf nur der Raum-Admin.");
+  }
+
+  private static Room lobbyOfAnnaWith(int otherPlayers) {
+    Room room = Room.openedBy("ABCDE", ANNA, Team.RED);
+    for (int number = 1; number <= otherPlayers; number++) {
+      room = room.joinedBy(new Nickname("Spieler " + number), Team.BLUE);
+    }
+    return room;
+  }
+
   private static Room annaAnsweringInRecordingRound() {
     return annaAnsweringInRecordingRound(Map.of());
   }

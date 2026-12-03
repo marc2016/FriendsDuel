@@ -54,6 +54,7 @@ final class RoomProjection {
         room.phase(),
         now.toEpochMilli(),
         Arrays.stream(Team.values()).map(team -> teamView(room, team, viewer)).toList(),
+        room.maxPlayers(),
         room.playlist().stream()
             .map(entry ->
                 new PlaylistEntryView(entry.roundType(), entry.settings(), entry.multiplier()))

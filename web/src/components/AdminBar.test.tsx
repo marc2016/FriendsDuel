@@ -10,6 +10,7 @@ const roomInRound: RoomView = {
   code: 'K7PQM',
   phase: 'ROUND',
   serverTime: 1_000_000,
+  maxPlayers: 12,
   playlist: [{ roundType: 'testRound', settings: { points: 10 }, multiplier: 1 }],
   roundTypes: [
     { id: 'testRound', name: 'Testrunde', defaultSettings: { points: 10 }, settingsChoices: null },

@@ -22,6 +22,8 @@ export function ignoredInterventions(): InterventionControls {
 
 export function ignoredSettingsControls(): SettingsControls {
   return {
+    onSetMaxPlayers: vi.fn(),
+    onCloseRoom: vi.fn(),
     onAddPlaylistEntry: vi.fn(),
     onRemovePlaylistEntry: vi.fn(),
     onMovePlaylistEntry: vi.fn(),
@@ -29,6 +31,7 @@ export function ignoredSettingsControls(): SettingsControls {
     onSetPlaylistEntrySettings: vi.fn(),
     onRemovePlayer: vi.fn(),
     onMovePlayer: vi.fn(),
+    onHandOverAdmin: vi.fn(),
     onSetScore: vi.fn(),
   }
 }

@@ -8,6 +8,7 @@ const lobby: RoomView = {
   code: 'K7QM',
   phase: 'LOBBY',
   serverTime: 0,
+  maxPlayers: 12,
   match: null,
   roundTypes: [],
   playlist: [],

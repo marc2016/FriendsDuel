@@ -4,6 +4,7 @@ import type { PlayerView, RoomView, Team, TeamView } from '@/generated/messages'
 export type PlayerControls = {
   onRemovePlayer: (nickname: string) => void
   onMovePlayer: (nickname: string, team: Team) => void
+  onHandOverAdmin: (nickname: string) => void
 }
 
 type PlayersSectionProps = {
@@ -13,12 +14,20 @@ type PlayersSectionProps = {
 
 export function PlayersSection({ room, controls }: PlayersSectionProps) {
   const movable = room.phase !== 'ROUND'
+  const someoneAway = room.teams.some((team) =>
+    team.players.some((player) => !player.self && !player.connected),
+  )
 
   return (
     <div className="flex flex-col gap-4">
       {!movable && (
         <p className="text-sm text-muted-foreground">
           Spieler lassen sich erst nach der Runde verschieben.
+        </p>
+      )}
+      {someoneAway && (
+        <p className="text-sm text-muted-foreground">
+          Die Rolle Raum-Admin kann nur an verbundene Spieler gehen.
         </p>
       )}
       {room.teams.map((team) => {
@@ -80,6 +89,15 @@ function PlayerActions({ player, otherTeam, controls, movable }: PlayerActionsPr
         onClick={() => controls.onRemovePlayer(player.nickname)}
       >
         Entfernen
+      </Button>
+      <Button
+        variant="outline"
+        size="sm"
+        disabled={!player.connected}
+        aria-label={`${player.nickname} zum Raum-Admin machen`}
+        onClick={() => controls.onHandOverAdmin(player.nickname)}
+      >
+        Zum Raum-Admin machen
       </Button>
     </>
   )

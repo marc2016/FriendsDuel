@@ -10,6 +10,7 @@ const room: RoomView = {
   code: 'K7PQM',
   phase: 'LOBBY',
   serverTime: 0,
+  maxPlayers: 12,
   match: null,
   playlist: [],
   roundTypes: [],

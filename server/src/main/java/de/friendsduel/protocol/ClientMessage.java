@@ -14,6 +14,8 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
   @JsonSubTypes.Type(value = LeaveRoom.class, name = "leaveRoom"),
   @JsonSubTypes.Type(value = RemovePlayer.class, name = "removePlayer"),
   @JsonSubTypes.Type(value = MovePlayer.class, name = "movePlayer"),
+  @JsonSubTypes.Type(value = HandOverAdmin.class, name = "handOverAdmin"),
+  @JsonSubTypes.Type(value = SetMaxPlayers.class, name = "setMaxPlayers"),
   @JsonSubTypes.Type(value = AddPlaylistEntry.class, name = "addPlaylistEntry"),
   @JsonSubTypes.Type(value = RemovePlaylistEntry.class, name = "removePlaylistEntry"),
   @JsonSubTypes.Type(value = MovePlaylistEntry.class, name = "movePlaylistEntry"),
@@ -30,7 +32,8 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
   @JsonSubTypes.Type(value = SkipRound.class, name = "skipRound"),
   @JsonSubTypes.Type(value = SetScore.class, name = "setScore"),
   @JsonSubTypes.Type(value = SignInAsSiteAdmin.class, name = "signInAsSiteAdmin"),
-  @JsonSubTypes.Type(value = CloseRoom.class, name = "closeRoom")
+  @JsonSubTypes.Type(value = CloseRoom.class, name = "closeRoom"),
+  @JsonSubTypes.Type(value = CloseOwnRoom.class, name = "closeOwnRoom")
 })
 public sealed interface ClientMessage
     permits OpenRoom,
@@ -42,6 +45,8 @@ public sealed interface ClientMessage
         LeaveRoom,
         RemovePlayer,
         MovePlayer,
+        HandOverAdmin,
+        SetMaxPlayers,
         AddPlaylistEntry,
         RemovePlaylistEntry,
         MovePlaylistEntry,
@@ -58,4 +63,5 @@ public sealed interface ClientMessage
         SkipRound,
         SetScore,
         SignInAsSiteAdmin,
-        CloseRoom {}
+        CloseRoom,
+        CloseOwnRoom {}

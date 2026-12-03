@@ -12,6 +12,7 @@ const lobbySeenByAScreen: RoomView = {
   code: 'K7PQM',
   phase: 'LOBBY',
   serverTime: 1_000_000,
+  maxPlayers: 12,
   playlist: [],
   roundTypes: [
     { id: 'testRound', name: 'Testrunde', defaultSettings: { points: 10 }, settingsChoices: null },

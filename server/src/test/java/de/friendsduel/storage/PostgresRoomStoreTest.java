@@ -119,6 +119,21 @@ class PostgresRoomStoreTest {
         });
   }
 
+  @Test
+  void aRoomSavedBeforeRoomsKeptTheirNumberOfPlacesComesBackWithTwelvePlaces() {
+    Instant savedAt = Instant.parse("2026-11-28T20:00:08Z");
+    store.save(Room.openedBy("ABCDE", ANNA, Team.RED), savedAt);
+    ObjectNode saved = (ObjectNode) JSON.readTree(savedJsonOf("ABCDE"));
+    ((ObjectNode) saved.get("room")).remove("maxPlayers");
+    jdbc.sql("UPDATE rooms SET saved = CAST(? AS jsonb) WHERE code = ?")
+        .params(JSON.writeValueAsString(saved), "ABCDE")
+        .update();
+
+    assertThat(store.all())
+        .singleElement()
+        .satisfies(restored -> assertThat(restored.room().maxPlayers()).isEqualTo(12));
+  }
+
   private String savedJsonOf(String code) {
     return jdbc.sql("SELECT saved::text FROM rooms WHERE code = ?")
         .param(code)

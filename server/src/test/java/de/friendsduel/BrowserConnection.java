@@ -120,6 +120,13 @@ final class BrowserConnection implements AutoCloseable {
             .formatted(code));
   }
 
+  void closeOwnRoom() throws Exception {
+    send(
+        """
+        {"type":"closeOwnRoom"}
+        """);
+  }
+
   JsonNode returnToSeat(String sessionKey) throws Exception {
     send(
         """
@@ -163,6 +170,14 @@ final class BrowserConnection implements AutoCloseable {
         {"type":"setPlaylistEntrySettings","position":%d,"settings":%s}
         """
             .formatted(position, settings));
+  }
+
+  void setMaxPlayers(int maxPlayers) throws Exception {
+    send(
+        """
+        {"type":"setMaxPlayers","maxPlayers":%d}
+        """
+            .formatted(maxPlayers));
   }
 
   void startEvening() throws Exception {
@@ -245,6 +260,14 @@ final class BrowserConnection implements AutoCloseable {
         {"type":"movePlayer","nickname":"%s","team":"%s"}
         """
             .formatted(nickname, team));
+  }
+
+  void handOverAdmin(String nickname) throws Exception {
+    send(
+        """
+        {"type":"handOverAdmin","nickname":"%s"}
+        """
+            .formatted(nickname));
   }
 
   void returnToLobby() throws Exception {

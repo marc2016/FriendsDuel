@@ -28,6 +28,7 @@ import de.friendsduel.protocol.RoomLeft;
 import de.friendsduel.protocol.SeatGranted;
 import de.friendsduel.protocol.ServerMessage;
 import de.friendsduel.protocol.SetMultiplier;
+import de.friendsduel.protocol.SetPlaylistEntrySettings;
 import de.friendsduel.protocol.SetScore;
 import de.friendsduel.protocol.SignInAsSiteAdmin;
 import de.friendsduel.protocol.SkipRound;
@@ -216,6 +217,15 @@ class RoomSocketHandler extends TextWebSocketHandler {
               (room, requester) ->
                   room.withMultiplierSetBy(
                       requester, setMultiplier.position(), setMultiplier.multiplier()));
+      case SetPlaylistEntrySettings setPlaylistEntrySettings ->
+          changeRoomOf(
+              session,
+              (room, requester) ->
+                  room.withPlaylistEntrySettingsSetBy(
+                      requester,
+                      setPlaylistEntrySettings.position(),
+                      setPlaylistEntrySettings.settings(),
+                      roundTypes));
       case StartMatch startMatch ->
           changeRoomOf(
               session,

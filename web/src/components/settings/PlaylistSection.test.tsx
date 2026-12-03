@@ -15,7 +15,12 @@ vi.mock('@/rounds/roundTypes', async (importOriginal) => {
   }
 })
 
-const guessingRound = { id: 'guessingRound', name: 'Schätzrunde', defaultSettings: { guesses: 3 } }
+const guessingRound = {
+  id: 'guessingRound',
+  name: 'Schätzrunde',
+  defaultSettings: { guesses: 3 },
+  settingsChoices: null,
+}
 
 const lobbyWithPlaylist: RoomView = {
   type: 'roomView',
@@ -23,7 +28,9 @@ const lobbyWithPlaylist: RoomView = {
   phase: 'LOBBY',
   serverTime: 0,
   match: null,
-  roundTypes: [{ id: 'testRound', name: 'Testrunde', defaultSettings: { points: 10 } }],
+  roundTypes: [
+    { id: 'testRound', name: 'Testrunde', defaultSettings: { points: 10 }, settingsChoices: null },
+  ],
   playlist: [
     { roundType: 'testRound', settings: { points: 30 }, multiplier: 2 },
     { roundType: 'testRound', settings: { points: 10 }, multiplier: 1 },
@@ -142,7 +149,7 @@ describe('PlaylistSection', () => {
       {
         ...lobbyWithPlaylist,
         roundTypes: [
-          { id: 'quizRound', name: 'Quizrunde', defaultSettings: {} },
+          { id: 'quizRound', name: 'Quizrunde', defaultSettings: {}, settingsChoices: null },
           ...lobbyWithPlaylist.roundTypes,
         ],
       },

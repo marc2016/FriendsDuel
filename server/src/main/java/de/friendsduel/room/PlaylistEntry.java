@@ -18,4 +18,8 @@ public record PlaylistEntry(String roundType, Map<String, Object> settings, int 
   PlaylistEntry withMultiplier(int newMultiplier) {
     return new PlaylistEntry(roundType, settings, newMultiplier);
   }
+
+  PlaylistEntry withSettings(Map<String, Object> newSettings) {
+    return new PlaylistEntry(roundType, newSettings, multiplier);
+  }
 }

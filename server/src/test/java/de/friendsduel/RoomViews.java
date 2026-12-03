@@ -63,4 +63,11 @@ final class RoomViews {
     }
     throw new AssertionError("no score of team " + team + " in " + view);
   }
+
+  static List<Integer> pointsOfEntriesIn(JsonNode view) {
+    return view.get("playlist")
+        .valueStream()
+        .map(entry -> entry.get("settings").get("points").asInt())
+        .toList();
+  }
 }

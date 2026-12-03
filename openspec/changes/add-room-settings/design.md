@@ -210,7 +210,7 @@ Danach geht `PlayerActed` mit dem gekürzten Text an die Runde.
 
 | Bereich | Dateien |
 |---|---|
-| Vertrag | `server/src/main/java/de/friendsduel/round/*.java` (`RoundType`, `RoundAction`, `RoundInput`, `RoundEvent`, `Round`, `RoundTypes`, `RoundStart`, `TimeLimit`, `Viewer`, `RoundEffect`, `RoundStep`, `RoundStarter`) und `round/testround/**` |
+| Vertrag | `server/src/main/java/de/friendsduel/round/*.java` (`RoundType`, `RoundAction`, `RoundInput`, `RoundEvent`, `Round`, `RoundTypes`, `RoundStart`, `TimeLimit`, `Viewer`, `RoundEffect`, `RoundStep`, `RoundStarter`, `SettingsValidator`) und `round/testround/**` |
 | Ablauf | `room/Room.java`, `room/Match.java`, `room/Pauses.java`, `connection/RoomSocketHandler.java`, `connection/RoomProjection.java` |
 | Protokoll | `protocol/ClientMessage.java`, `ActInRound.java`, `Buzz.java`, `RoundView.java`, `RoundTypeView.java`; `server/pom.xml` |
 | Tests der Plattform | die Test-Rundentypen und ihre Tests unter `server/src/test/java/de/friendsduel/room/` und `round/` |

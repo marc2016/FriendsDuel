@@ -34,7 +34,9 @@ const roomWithResult: RoomView = {
   phase: 'RESULT',
   serverTime: 0,
   playlist: [{ roundType: 'testRound', settings: { points: 30 }, multiplier: 1 }],
-  roundTypes: [{ id: 'testRound', name: 'Testrunde', defaultSettings: { points: 10 } }],
+  roundTypes: [
+    { id: 'testRound', name: 'Testrunde', defaultSettings: { points: 10 }, settingsChoices: null },
+  ],
   teams: [
     {
       id: 'RED',

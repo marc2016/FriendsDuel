@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test } from '@playwright/test'
 import {
   closeOpenDevices,
   closeSettings,
@@ -8,13 +8,10 @@ import {
   openSettings,
   phone,
   playersIn,
+  playlistOf,
 } from './lobby'
 
 test.afterEach(closeOpenDevices)
-
-function playlistOf(page: Page) {
-  return page.getByRole('region', { name: 'Playlist' })
-}
 
 test('the room admin puts the playlist together in the settings menu and every change shows in the lobby of the other phone', async ({
   browser,

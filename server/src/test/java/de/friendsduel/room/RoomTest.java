@@ -12,6 +12,7 @@ import de.friendsduel.round.RoundEvent.TimeUp;
 import de.friendsduel.round.RoundEvent.WakeUp;
 import de.friendsduel.round.RoundInput;
 import de.friendsduel.round.RoundStarter;
+import de.friendsduel.round.SettingsValidator;
 import de.friendsduel.round.TimeLimit;
 import java.time.Duration;
 import java.time.Instant;
@@ -28,6 +29,7 @@ class RoomTest {
   private static final Nickname BEN = new Nickname("Ben");
   private static final Nickname CLEO = new Nickname("Cleo");
   private static final Nickname DORA = new Nickname("Dora");
+  private static final SettingsValidator ACCEPT_ANY_SETTINGS = (roundType, settings) -> settings;
 
   @Test
   void whoeverOpensARoomIsItsPlayerInTheChosenTeamAndItsAdmin() {
@@ -190,6 +192,80 @@ class RoomTest {
     assertThatThrownBy(() -> room.withMultiplierSetBy(anna, 0, 3))
         .isInstanceOf(RejectionException.class)
         .hasMessage("Diesen Eintrag gibt es nicht.");
+  }
+
+  @Test
+  void theRoomAdminChangesTheSettingsOfOnlyTheChosenEntryInTheLobby() {
+    Room room =
+        Room.openedBy("ABCDE", ANNA, Team.RED)
+            .withPlaylistEntryAddedBy(ANNA, "testRound", Map.of("points", 10))
+            .withPlaylistEntryAddedBy(ANNA, "testRound", Map.of("points", 10));
+
+    Room changed =
+        room.withPlaylistEntrySettingsSetBy(ANNA, 1, Map.of("points", 30), ACCEPT_ANY_SETTINGS);
+
+    assertThat(changed.playlist())
+        .containsExactly(
+            new PlaylistEntry("testRound", Map.of("points", 10), 1),
+            new PlaylistEntry("testRound", Map.of("points", 30), 1));
+  }
+
+  @Test
+  void aPlayerWithoutTheRoleRoomAdminCannotChangeTheSettingsOfAnEntry() {
+    Room room =
+        Room.openedBy("ABCDE", ANNA, Team.RED)
+            .joinedBy(BEN, Team.BLUE)
+            .withPlaylistEntryAddedBy(ANNA, "testRound", Map.of("points", 10));
+
+    assertThatThrownBy(() ->
+            room.withPlaylistEntrySettingsSetBy(BEN, 0, Map.of("points", 30), ACCEPT_ANY_SETTINGS))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Das darf nur der Raum-Admin.");
+  }
+
+  @Test
+  void changingTheSettingsOfAThirdEntryOfTwoIsRejected() {
+    Room room =
+        Room.openedBy("ABCDE", ANNA, Team.RED)
+            .withPlaylistEntryAddedBy(ANNA, "testRound", Map.of("points", 10))
+            .withPlaylistEntryAddedBy(ANNA, "testRound", Map.of("points", 20));
+
+    assertThatThrownBy(() ->
+            room.withPlaylistEntrySettingsSetBy(ANNA, 2, Map.of("points", 30), ACCEPT_ANY_SETTINGS))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Diesen Eintrag gibt es nicht.");
+  }
+
+  @Test
+  void onceTheEveningHasStartedTheSettingsOfALaterRoundCannotBeChanged() {
+    Room started =
+        Room.openedBy("ABCDE", ANNA, Team.RED)
+            .joinedBy(BEN, Team.BLUE)
+            .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
+            .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 20))
+            .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start);
+
+    assertThatThrownBy(() ->
+            started.withPlaylistEntrySettingsSetBy(
+                ANNA, 1, Map.of("points", 30), ACCEPT_ANY_SETTINGS))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Während des Abends lässt sich die Playlist nicht ändern.");
+  }
+
+  @Test
+  void settingsThatTheRoundTypeOfTheEntryRejectsAreRejectedWithItsMessage() {
+    Room room =
+        Room.openedBy("ABCDE", ANNA, Team.RED)
+            .withPlaylistEntryAddedBy(ANNA, "testRound", Map.of("points", 10));
+    SettingsValidator rejectingAnySettings =
+        (roundType, settings) -> {
+          throw new RejectionException("Rejected for " + roundType);
+        };
+
+    assertThatThrownBy(() ->
+            room.withPlaylistEntrySettingsSetBy(ANNA, 0, Map.of("points", 0), rejectingAnySettings))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Rejected for testRound");
   }
 
   @Test

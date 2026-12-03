@@ -5,13 +5,14 @@ import de.friendsduel.room.RejectionException;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import org.jspecify.annotations.Nullable;
 import org.springframework.stereotype.Component;
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.DatabindException;
 import tools.jackson.databind.json.JsonMapper;
 
 @Component
-public class RoundTypes implements RoundStarter {
+public class RoundTypes implements RoundStarter, SettingsValidator {
 
   private static final TypeReference<Map<String, Object>> SETTINGS = new TypeReference<>() {};
 
@@ -31,8 +32,23 @@ public class RoundTypes implements RoundStarter {
     return json.convertValue(roundType.defaultSettings(), SETTINGS);
   }
 
+  public @Nullable Map<String, Object> settingsChoicesOf(RoundType<?, ?> roundType) {
+    return roundType
+        .settingsChoices()
+        .map(choices -> json.convertValue(choices, SETTINGS))
+        .orElse(null);
+  }
+
+  @Override
   public Map<String, Object> validSettings(String roundTypeId, Map<String, Object> settings) {
-    return json.convertValue(settingsFor(roundType(roundTypeId), settings), SETTINGS);
+    return json.convertValue(checkedSettingsFor(roundType(roundTypeId), settings), SETTINGS);
+  }
+
+  private <S extends Record> S checkedSettingsFor(
+      RoundType<S, ?> roundType, Map<String, Object> settings) {
+    S valid = settingsFor(roundType, settings);
+    roundType.checkSettings(valid);
+    return valid;
   }
 
   @Override

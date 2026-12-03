@@ -1,6 +1,7 @@
 package de.friendsduel;
 
 import static de.friendsduel.BrowserConnection.skipViews;
+import static de.friendsduel.RoomViews.pointsOfEntriesIn;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import java.util.List;
@@ -222,13 +223,6 @@ class PlaylistAcceptanceTest {
     return view.get("playlist")
         .valueStream()
         .map(entry -> entry.get("multiplier").asInt())
-        .toList();
-  }
-
-  private static List<Integer> pointsOfEntriesIn(JsonNode view) {
-    return view.get("playlist")
-        .valueStream()
-        .map(entry -> entry.get("settings").get("points").asInt())
         .toList();
   }
 }

@@ -26,6 +26,7 @@ export function ignoredSettingsControls(): SettingsControls {
     onRemovePlaylistEntry: vi.fn(),
     onMovePlaylistEntry: vi.fn(),
     onSetMultiplier: vi.fn(),
+    onSetPlaylistEntrySettings: vi.fn(),
     onRemovePlayer: vi.fn(),
     onMovePlayer: vi.fn(),
     onSetScore: vi.fn(),

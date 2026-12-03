@@ -16,6 +16,12 @@ public interface RoundType<S extends Record, R> {
 
   Class<S> settingsType();
 
+  default void checkSettings(S settings) {}
+
+  default Optional<Record> settingsChoices() {
+    return Optional.empty();
+  }
+
   Class<R> stateType();
 
   R start(S settings, RoundStart start);

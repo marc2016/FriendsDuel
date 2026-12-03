@@ -7,6 +7,8 @@ export type RoundSettings = PlaylistEntryView['settings']
 export type SettingsFieldsProps = {
   settings: RoundSettings
   onChange: (settings: RoundSettings) => void
+  idPrefix: string
+  choices: RoundTypeView['settingsChoices']
 }
 
 export type RoundContent = RoundView['content']

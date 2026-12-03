@@ -13,7 +13,9 @@ const lobbySeenByAScreen: RoomView = {
   phase: 'LOBBY',
   serverTime: 1_000_000,
   playlist: [],
-  roundTypes: [{ id: 'testRound', name: 'Testrunde', defaultSettings: { points: 10 } }],
+  roundTypes: [
+    { id: 'testRound', name: 'Testrunde', defaultSettings: { points: 10 }, settingsChoices: null },
+  ],
   teams: [
     {
       id: 'RED',

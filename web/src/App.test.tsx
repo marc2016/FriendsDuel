@@ -136,7 +136,9 @@ const ROUND_BREAK_BEFORE_THE_SECOND_ROUND: RoomView = {
   },
 }
 
-const TEST_ROUND_OFFERED = [{ id: 'testRound', name: 'Testrunde', defaultSettings: { points: 10 } }]
+const TEST_ROUND_OFFERED = [
+  { id: 'testRound', name: 'Testrunde', defaultSettings: { points: 10 }, settingsChoices: null },
+]
 
 function scoreShown(points: string) {
   return within(screen.getByRole('region', { name: 'Punktestand' })).getByText(points)
@@ -741,7 +743,14 @@ describe('App', () => {
     act(() =>
       FakeWebSocket.latest.receive({
         ...LOBBY_OF_ANNA_AND_BEN_SEEN_BY_ANNA,
-        roundTypes: [{ id: 'testRound', name: 'Testrunde', defaultSettings: { points: 10 } }],
+        roundTypes: [
+          {
+            id: 'testRound',
+            name: 'Testrunde',
+            defaultSettings: { points: 10 },
+            settingsChoices: null,
+          },
+        ],
         playlist: [
           { roundType: 'testRound', settings: { points: 10 }, multiplier: 1 },
           { roundType: 'testRound', settings: { points: 20 }, multiplier: 1 },
@@ -761,6 +770,29 @@ describe('App', () => {
       { type: 'movePlaylistEntry', from: 0, to: 1 },
       { type: 'setMultiplier', position: 1, multiplier: 4 },
       { type: 'removePlaylistEntry', position: 1 },
+    ])
+  })
+
+  it('asks the server to change the settings of a round when the room admin applies them in the settings menu', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    act(() =>
+      FakeWebSocket.latest.receive({
+        ...LOBBY_OF_ANNA_AND_BEN_SEEN_BY_ANNA,
+        roundTypes: TEST_ROUND_OFFERED,
+        playlist: [{ roundType: 'testRound', settings: { points: 10 }, multiplier: 1 }],
+      }),
+    )
+    await user.click(screen.getByRole('button', { name: 'Einstellungen' }))
+    await user.click(screen.getByRole('tab', { name: 'Spiele' }))
+    const section = screen.getByRole('tabpanel', { name: 'Spiele' })
+
+    await user.clear(within(section).getByLabelText('Punkte'))
+    await user.type(within(section).getByLabelText('Punkte'), '30')
+    await user.click(within(section).getByRole('button', { name: 'Runde 1 übernehmen' }))
+
+    expect(FakeWebSocket.latest.sent).toEqual([
+      { type: 'setPlaylistEntrySettings', position: 0, settings: { points: 30 } },
     ])
   })
 

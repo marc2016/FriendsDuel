@@ -67,6 +67,8 @@ function PlayerAndSpectatorArea() {
       onMovePlaylistEntry: (from, to) => send({ type: 'movePlaylistEntry', from, to }),
       onSetMultiplier: (position, multiplier) =>
         send({ type: 'setMultiplier', position, multiplier }),
+      onSetPlaylistEntrySettings: (position, settings) =>
+        send({ type: 'setPlaylistEntrySettings', position, settings }),
       onRemovePlayer: (nickname) => send({ type: 'removePlayer', nickname }),
       onMovePlayer: (nickname, team) => send({ type: 'movePlayer', nickname, team }),
       onSetScore: (team, points) => send({ type: 'setScore', team, points }),

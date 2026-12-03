@@ -15,7 +15,9 @@ const roomInRoundBreak: RoomView = {
     { roundType: 'testRound', settings: { points: 40 }, multiplier: 1 },
     { roundType: 'testRound', settings: { points: 10 }, multiplier: 1 },
   ],
-  roundTypes: [{ id: 'testRound', name: 'Testrunde', defaultSettings: { points: 10 } }],
+  roundTypes: [
+    { id: 'testRound', name: 'Testrunde', defaultSettings: { points: 10 }, settingsChoices: null },
+  ],
   teams: [
     {
       id: 'RED',

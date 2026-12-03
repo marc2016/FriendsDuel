@@ -3,13 +3,13 @@ import type { ReactNode } from 'react'
 import { Problem } from '@/components/Problem'
 import { Button } from '@/components/ui/button'
 import type { RoomView } from '@/generated/messages'
-import { GamesSection } from './GamesSection'
+import { GamesSection, type GamesControls } from './GamesSection'
 import { PlayersSection, type PlayerControls } from './PlayersSection'
 import { PointsSection, type ScoreControls } from './PointsSection'
 import { PlaylistSection, type PlaylistControls } from './PlaylistSection'
 import { RoomSection } from './RoomSection'
 
-export type SettingsControls = PlaylistControls & PlayerControls & ScoreControls
+export type SettingsControls = PlaylistControls & GamesControls & PlayerControls & ScoreControls
 
 type RoomSettingsMenuProps = {
   room: RoomView
@@ -21,7 +21,7 @@ export function RoomSettingsMenu({ room, controls, problem }: RoomSettingsMenuPr
   const sections: [string, ReactNode][] = [
     ['Raum', <RoomSection room={room} />],
     ['Playlist', <PlaylistSection room={room} controls={controls} />],
-    ['Spiele', <GamesSection room={room} />],
+    ['Spiele', <GamesSection room={room} controls={controls} />],
     ['Spieler', <PlayersSection room={room} controls={controls} />],
     ['Punkte', <PointsSection room={room} controls={controls} />],
   ]

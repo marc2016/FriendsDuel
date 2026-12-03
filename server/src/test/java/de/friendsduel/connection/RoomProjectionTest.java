@@ -6,6 +6,7 @@ import de.friendsduel.protocol.EveningFinished;
 import de.friendsduel.protocol.PlayerView;
 import de.friendsduel.protocol.RoomView;
 import de.friendsduel.protocol.RoundStarted;
+import de.friendsduel.protocol.RoundTypeView;
 import de.friendsduel.protocol.RoundView;
 import de.friendsduel.protocol.TeamView;
 import de.friendsduel.room.MatchEffect;
@@ -14,6 +15,7 @@ import de.friendsduel.room.Player;
 import de.friendsduel.room.RecordingRound;
 import de.friendsduel.room.Room;
 import de.friendsduel.room.Team;
+import de.friendsduel.round.CategoryRound;
 import de.friendsduel.round.Round;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundInput;
@@ -63,6 +65,22 @@ class RoomProjectionTest {
         .containsExactly(
             List.of(new PlayerView("Anna", true, true, true)),
             List.of(new PlayerView("Ben", false, false, false)));
+  }
+
+  @Test
+  void everyRoundTypeComesWithTheChoicesForItsSettingsFormOrWithoutAny() {
+    var anna = new Nickname("Anna");
+    var roundTypes =
+        new RoundTypes(
+            List.of(new CategoryRound(), new RecordingRound()), JsonMapper.builder().build());
+
+    RoomView view =
+        RoomProjection.viewFor(
+            Room.openedBy("ABCDE", anna, Team.RED), anna, roundTypes, Instant.EPOCH);
+
+    assertThat(view.roundTypes())
+        .extracting(RoundTypeView::settingsChoices)
+        .containsExactly(Map.of("categories", CategoryRound.CATEGORIES), null);
   }
 
   @Test

@@ -9,6 +9,7 @@ import de.friendsduel.round.RoundEvent.WakeUp;
 import de.friendsduel.round.RoundInput;
 import de.friendsduel.round.RoundStarter;
 import de.friendsduel.round.RoundStep;
+import de.friendsduel.round.SettingsValidator;
 import de.friendsduel.round.TimeLimit;
 import java.time.Duration;
 import java.time.Instant;
@@ -206,6 +207,21 @@ public record Room(
     requireEntryAt(position);
     return withPlaylistEdited(
         entries -> entries.set(position, entries.get(position).withMultiplier(multiplier)));
+  }
+
+  public Room withPlaylistEntrySettingsSetBy(
+      Nickname requester,
+      int position,
+      Map<String, Object> settings,
+      SettingsValidator settingsValidator) {
+    requireAdmin(requester);
+    requireEntryAt(position);
+    return withPlaylistEdited(entries -> {
+      PlaylistEntry entry = entries.get(position);
+      entries.set(
+          position,
+          entry.withSettings(settingsValidator.validSettings(entry.roundType(), settings)));
+    });
   }
 
   public Room startedBy(Nickname requester, Instant now, long seed, RoundStarter roundStarter) {

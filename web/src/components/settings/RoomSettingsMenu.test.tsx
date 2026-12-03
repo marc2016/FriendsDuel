@@ -12,7 +12,9 @@ const lobbySeenByItsAdmin: RoomView = {
   serverTime: 0,
   match: null,
   playlist: [],
-  roundTypes: [{ id: 'testRound', name: 'Testrunde', defaultSettings: { points: 10 } }],
+  roundTypes: [
+    { id: 'testRound', name: 'Testrunde', defaultSettings: { points: 10 }, settingsChoices: null },
+  ],
   teams: [
     {
       id: 'RED',
@@ -109,6 +111,36 @@ describe('RoomSettingsMenu', () => {
     expect(screen.getByRole('tabpanel', { name: 'Punkte' })).toHaveTextContent(
       'Punkte gibt es erst mit dem Abend.',
     )
+  })
+
+  it('keeps the rejected settings of a round in the section Spiele and shows what does not fit', async () => {
+    const user = userEvent.setup()
+    const controls = ignoredSettingsControls()
+    const room = {
+      ...lobbySeenByItsAdmin,
+      playlist: [{ roundType: 'testRound', settings: { points: 10 }, multiplier: 1 }],
+    }
+    const { rerender } = render(<RoomSettingsMenu room={room} controls={controls} />)
+    await user.click(screen.getByRole('button', { name: 'Einstellungen' }))
+    await user.click(screen.getByRole('tab', { name: 'Spiele' }))
+    const section = screen.getByRole('tabpanel', { name: 'Spiele' })
+    await user.clear(within(section).getByLabelText('Punkte'))
+    await user.type(within(section).getByLabelText('Punkte'), '0')
+    await user.click(within(section).getByRole('button', { name: 'Runde 1 übernehmen' }))
+
+    rerender(
+      <RoomSettingsMenu
+        room={room}
+        controls={controls}
+        problem="Die Testrunde braucht mindestens 1 Punkt."
+      />,
+    )
+
+    expect(controls.onSetPlaylistEntrySettings).toHaveBeenCalledExactlyOnceWith(0, { points: 0 })
+    expect(within(section).getByRole('alert')).toHaveTextContent(
+      'Die Testrunde braucht mindestens 1 Punkt.',
+    )
+    expect(within(section).getByLabelText('Punkte')).toHaveValue(0)
   })
 })
 

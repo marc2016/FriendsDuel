@@ -157,6 +157,14 @@ final class BrowserConnection implements AutoCloseable {
             .formatted(position, multiplier));
   }
 
+  void setPlaylistEntrySettings(int position, String settings) throws Exception {
+    send(
+        """
+        {"type":"setPlaylistEntrySettings","position":%d,"settings":%s}
+        """
+            .formatted(position, settings));
+  }
+
   void startEvening() throws Exception {
     send(
         """

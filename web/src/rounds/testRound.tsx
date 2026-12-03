@@ -11,13 +11,13 @@ import type {
   SpectatorViewProps,
 } from '@/rounds/roundTypes'
 
-function TestRoundSettingsFields({ settings, onChange }: SettingsFieldsProps) {
+function TestRoundSettingsFields({ settings, onChange, idPrefix }: SettingsFieldsProps) {
   const { points } = settings as TestRoundSettings
   return (
     <div className="flex flex-col gap-2">
-      <Label htmlFor="test-round-points">Punkte</Label>
+      <Label htmlFor={`${idPrefix}-points`}>Punkte</Label>
       <Input
-        id="test-round-points"
+        id={`${idPrefix}-points`}
         type="number"
         min={1}
         value={points}

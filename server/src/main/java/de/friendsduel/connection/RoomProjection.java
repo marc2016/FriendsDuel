@@ -61,7 +61,10 @@ final class RoomProjection {
         roundTypes.available().stream()
             .map(roundType ->
                 new RoundTypeView(
-                    roundType.id(), roundType.name(), roundTypes.defaultSettingsOf(roundType)))
+                    roundType.id(),
+                    roundType.name(),
+                    roundTypes.defaultSettingsOf(roundType),
+                    roundTypes.settingsChoicesOf(roundType)))
             .toList(),
         room.match() == null ? null : matchView(room, viewer));
   }

@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react'
 import { AvatarFigure } from '@/avatar/AvatarFigure'
+import { useAvatarMood } from '@/avatar/moods'
 import { Badge } from '@/components/Badge'
 import { Trophy } from '@/components/Scoreboard'
 import { PodiumSpotlight } from '@/components/stage/PodiumSpotlight'
@@ -157,6 +158,7 @@ type PodiumSeatProps = {
 
 function PodiumSeat({ player, team, place, spotlit, look }: PodiumSeatProps) {
   const entered = usePlayerEntered(player.nickname)
+  const mood = useAvatarMood(player.nickname, team)
   return (
     <li
       style={{ '--avatar-bob-delay': `${-place * BOB_STEP_SECONDS}s` } as CSSProperties}
@@ -170,6 +172,7 @@ function PodiumSeat({ player, team, place, spotlit, look }: PodiumSeatProps) {
           avatar={player.avatar}
           team={team}
           name={player.nickname}
+          mood={mood}
           motion={entered ? 'jump' : 'idle'}
         />
       </div>

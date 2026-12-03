@@ -186,6 +186,40 @@ test('a player joining jumps onto the podium of the team and onto the spectator 
   )
 })
 
+test('on a device without animations a joining figure neither jumps nor bobs, and the figures of its team still rejoice when the team scores', async ({
+  page,
+  browser,
+}) => {
+  const deviceOfBen = await browser.newContext()
+  const deviceWithoutAnimations = await browser.newContext({ reducedMotion: 'reduce' })
+  openDevices.push(deviceOfBen, deviceWithoutAnimations)
+  const ben = await deviceOfBen.newPage()
+  const cleo = await deviceWithoutAnimations.newPage()
+  await openRoom(page, 'Anna', 'Rot')
+  await followInvitation(ben, page)
+  await joinRoom(ben, 'Ben', 'Blau')
+  await addTestRound(page, 30)
+  await followInvitation(cleo, page)
+
+  await joinRoom(cleo, 'Cleo', 'Rot')
+
+  for (const nickname of ['Anna', 'Cleo']) {
+    await expect(figureIn(cleo, 'Rot', nickname).getByTestId('avatar-motion')).toHaveCSS(
+      'animation-name',
+      'none',
+    )
+  }
+  await page.getByRole('button', { name: 'Abend starten' }).click()
+  await cleo.getByRole('button', { name: 'Buzzer' }).click()
+  for (const nickname of ['Anna', 'Cleo']) {
+    await expect(figureIn(cleo, 'Rot', nickname)).toHaveAttribute('data-mood', 'happy')
+    await expect(figureIn(cleo, 'Rot', nickname).getByTestId('avatar-motion')).toHaveCSS(
+      'animation-name',
+      'none',
+    )
+  }
+})
+
 test('after reloading the lobby every figure already stands on its podium and bobs, none jumps', async ({
   page,
   browser,

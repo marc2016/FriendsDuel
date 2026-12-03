@@ -215,13 +215,14 @@ Aus Records, deren Name auf `Settings`, `Choices` oder `View` endet und die unte
 
 Je Rundentyp gibt es in `web/src/rounds/roundTypes.ts` einen Eintrag in `ROUND_TYPE_BLOCKS` unter seiner `id`, mit diesen Bausteinen (`RoundTypeBlocks`):
 
-| Baustein         | Aufgabe                                                                                                          | Testrunde                                       |
-| ---------------- | ---------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
-| `summary`        | Kurzbeschreibung der Einstellungen in der Playlist                                                               | „30 Punkte“                                     |
-| `SettingsFields` | Eingabefelder für die Einstellungen eines Playlist-Eintrags im Abschnitt Spiele des Einstellungsmenüs            | ein Zahlenfeld „Punkte“                         |
-| `PhoneView`      | Inhalt der Runde auf dem Handy, aus dem `content` der Sicht                                                      | „Wer buzzert zuerst?“, danach „Anna war zuerst“ |
-| `SpectatorView`  | Inhalt der Runde groß auf der Zuschaueransicht, aus dem `content` der Sicht für `Viewer.Spectator`               | dieselben Sätze in Anzeigeschrift               |
-| `answerField`    | optional: `{ placeholder, maxLength }` für das Antwortfeld der Plattform; ohne Angabe „Antwort eingeben“ und 200 | keine Angabe                                    |
+| Baustein         | Aufgabe                                                                                                                  | Testrunde                                       |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------- |
+| `summary`        | Kurzbeschreibung der Einstellungen in der Playlist                                                                       | „30 Punkte“                                     |
+| `SettingsFields` | Eingabefelder für die Einstellungen eines Playlist-Eintrags im Abschnitt Spiele des Einstellungsmenüs                    | ein Zahlenfeld „Punkte“                         |
+| `PhoneView`      | Inhalt der Runde auf dem Handy, aus dem `content` der Sicht                                                              | „Wer buzzert zuerst?“, danach „Anna war zuerst“ |
+| `SpectatorView`  | Inhalt der Runde groß auf der Zuschaueransicht, aus dem `content` der Sicht für `Viewer.Spectator`                       | dieselben Sätze in Anzeigeschrift               |
+| `answerField`    | optional: `{ placeholder, maxLength }` für das Antwortfeld der Plattform; ohne Angabe „Antwort eingeben“ und 200         | keine Angabe                                    |
+| `avatarCues`     | optional: welche Effekte Figuren erschrecken oder traurig machen (siehe [Gesichter der Figuren](#gesichter-der-figuren)) | keine Angabe                                    |
 
 Die Bausteine bekommen diese Props:
 
@@ -252,6 +253,21 @@ Die Zuschaueransicht steht in allen Phasen im selben Rahmen: links das Podest vo
 Die Plattform sorgt dafür, dass Podeste und Fuß nie über der Rundenansicht liegen, auch wenn ein Team 11 Spieler hat. Die Testrunde zeigt ihren Satz mittig in Anzeigeschrift mit der Größe `12cqmin`. Auf dem Handy ändert sich nichts: Dort steht der `PhoneView` im Bereich `Runde` der Spielseite, das Podest darunter.
 
 Bewegung gibt es nur in den Show-Momenten, und nur, wenn das Gerät Animationen nicht abgeschaltet hat. Ausgelöst werden sie allein von Effekten, nie vom Erscheinen einer Sicht; die Oberfläche merkt sich die Effekte, die seit der letzten Sicht eingetroffen sind, und vergisst sie mit der nächsten Sicht. Ein Baustein findet den jüngsten passenden Effekt über `useLatestShowMoment`. Die Testrunde lässt „Anna war zuerst“ aufspringen, sobald ihr Effekt `buzzed` eintrifft; den Wechsel des Punktestands lässt die Plattform beim Effekt `scoreChanged` aufspringen.
+
+### Gesichter der Figuren
+
+Die Figuren auf den Podesten schauen normal, solange nichts passiert. Ihre Gesichter wählt niemand; die Plattform leitet sie aus den Show-Momenten ab, und jede Reaktion dauert etwa 2 Sekunden. Bekommt ein Team Punkte (`scoreChanged` über dem vorigen Stand), freuen sich seine Figuren, und die des anderen Teams schauen traurig, außer es bekommt im selben Schritt selbst Punkte; dann freuen sich beide. Verliert ein Team Punkte, etwa durch eine Korrektur des Raum-Admins, schauen seine Figuren traurig. Wie alle Show-Momente gibt es Gesichter nur live: Nach Neuladen oder Neuverbinden schauen alle normal.
+
+Was ein Effekt der Runde für die Figuren bedeutet, weiß nur der Rundentyp. Er sagt es optional mit `avatarCues(effect)`: Die Plattform ruft die Funktion für jeden `roundEffect` seiner `id` mit dem Inhalt des Effekts und bekommt eine Liste von `AvatarCue = { mood, team?, player? }` zurück. `mood` ist `'shocked'` (Strike, Fehler) oder `'sad'` (daneben, leer ausgegangen). `team` trifft alle Figuren eines Teams, `player` die Figur mit diesem Spitznamen. Für eine Figur gilt ein Cue für ihren Spieler vor einem Cue für ihr Team; trifft sie keiner, ändert der Effekt ihr Gesicht nicht. Kommen mehrere Show-Momente kurz hintereinander, zeigt jede Figur die Reaktion auf den jüngsten, der sie betrifft. Ein Rundentyp mit Strikes gibt sie etwa so an:
+
+```ts
+avatarCues: (effect) => {
+  const { type, team } = effect as BoardEffect
+  return type === 'strike' ? [{ mood: 'shocked', team }] : []
+},
+```
+
+Ohne `avatarCues` bleiben die Gesichter bei Effekten der Runde normal; Punkte bewegen sie trotzdem, weil die von der Plattform kommen. Die Testrunde braucht deshalb keine Angabe: Ihr Buzzern bringt Punkte und damit `scoreChanged`. `avatarCues` liest nur den Effekt, schickt nichts und ändert nichts. Die Funktion läuft auf jedem Gerät, das den Effekt bekommt, also für einen `ForTeam`-Effekt nur bei diesem Team.
 
 ## Was die Spiele nicht ändern
 

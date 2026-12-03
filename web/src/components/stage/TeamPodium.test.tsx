@@ -1,5 +1,7 @@
 import { render, screen, within } from '@testing-library/react'
 import { EntrancesContext, NO_ENTRANCES } from '@/connection/entrances'
+import { PreviousScoresContext } from '@/connection/previousScores'
+import { ShowMomentsContext } from '@/connection/showMoments'
 import type { PlayerView, TeamView } from '@/generated/messages'
 import { ANY_AVATAR } from '@/test/rooms'
 import { TeamPodium } from './TeamPodium'
@@ -90,6 +92,20 @@ describe('TeamPodium', () => {
 
     expect(within(seatOf('Cleo')).getByTestId('podium-spotlight')).toBeInTheDocument()
     expect(within(seatOf('Anna')).queryByTestId('podium-spotlight')).toBeNull()
+  })
+
+  it('shows the faces its figures make as the game goes on', () => {
+    render(
+      <PreviousScoresContext value={{ RED: 10 }}>
+        <ShowMomentsContext
+          value={[{ id: 1, moment: { type: 'scoreChanged', team: 'RED', points: 20 } }]}
+        >
+          <TeamPodium team={red(player('Anna'))} size="tv" />
+        </ShowMomentsContext>
+      </PreviousScoresContext>,
+    )
+
+    expect(screen.getByRole('img', { name: 'Anna' })).toHaveAttribute('data-mood', 'happy')
   })
 
   it('says so while no player stands on the podium', () => {

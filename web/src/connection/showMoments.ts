@@ -33,29 +33,36 @@ export function useLatestShowMoment(matches: (moment: ShowMoment) => boolean) {
     .at(-1)
 }
 
-export function useShowMomentKeptAcrossViews(matches: (moment: ShowMoment) => boolean) {
-  const latest = useLatestShowMoment(matches)
+export function useKeptAcrossViews<T extends { id: number }>(latest: T | undefined) {
   const [last, setLast] = useState(latest)
-  if (latest && latest !== last) {
+  if (latest && latest.id !== last?.id) {
     setLast(latest)
   }
   return latest ?? last
+}
+
+export function useShowMomentKeptAcrossViews(matches: (moment: ShowMoment) => boolean) {
+  return useKeptAcrossViews(useLatestShowMoment(matches))
+}
+
+export function usePlaying<T extends { id: number }>(last: T | undefined, durationMillis: number) {
+  const [endedId, setEndedId] = useState<number>()
+  const lastId = last?.id
+
+  useEffect(() => {
+    if (lastId === undefined) {
+      return
+    }
+    const ending = setTimeout(() => setEndedId(lastId), durationMillis)
+    return () => clearTimeout(ending)
+  }, [lastId, durationMillis])
+
+  return last && last.id !== endedId ? last : undefined
 }
 
 export function usePlayingShowMoment(
   matches: (moment: ShowMoment) => boolean,
   durationMillis: number,
 ) {
-  const last = useShowMomentKeptAcrossViews(matches)
-  const [endedId, setEndedId] = useState<number>()
-
-  useEffect(() => {
-    if (!last) {
-      return
-    }
-    const ending = setTimeout(() => setEndedId(last.id), durationMillis)
-    return () => clearTimeout(ending)
-  }, [last, durationMillis])
-
-  return last && last.id !== endedId ? last : undefined
+  return usePlaying(useShowMomentKeptAcrossViews(matches), durationMillis)
 }

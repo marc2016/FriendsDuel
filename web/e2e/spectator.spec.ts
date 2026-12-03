@@ -4,6 +4,7 @@ import {
   addTestRound,
   closeOpenDevices,
   device,
+  figureIn,
   followInvitation,
   invitationLink,
   joinRoom,
@@ -407,6 +408,43 @@ test('the win lets confetti rain over the whole television and puts the winner u
     scoreboardOf(screen).getByRole('group', { name: 'Blau 30' }).getByTestId('winner-spotlight'),
   ).toBeVisible()
   await expect(screen.getByTestId('confetti')).toHaveCount(0)
+})
+
+test('after a buzzer of the test round the figures of the scoring team rejoice on the television and the phones while the others look sad, all look normal again a moment later, and a reloaded television shows no face', async ({
+  browser,
+}) => {
+  const anna = await phone(browser)
+  const ben = await phone(browser)
+  const screen = await (await device(browser, TELEVISION)).newPage()
+  await openRoom(anna, 'Anna', 'Rot')
+  await followInvitation(ben, anna)
+  await joinRoom(ben, 'Ben', 'Blau')
+  await watch(screen, anna)
+  await addTestRound(anna, 30)
+  await addTestRound(anna, 30)
+  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await expect(screen.getByText('Runde 1 von 2', { exact: true })).toBeVisible()
+  await expect(figureIn(screen, 'Blau', 'Ben')).toHaveAttribute('data-mood', 'idle')
+
+  await ben.getByRole('button', { name: 'Buzzer' }).click()
+
+  await expect(figureIn(screen, 'Blau', 'Ben')).toHaveAttribute('data-mood', 'happy')
+  await expect(figureIn(screen, 'Rot', 'Anna')).toHaveAttribute('data-mood', 'sad')
+  await expect(figureIn(ben, 'Blau', 'Ben')).toHaveAttribute('data-mood', 'happy')
+  await expect(figureIn(anna, 'Rot', 'Anna')).toHaveAttribute('data-mood', 'sad')
+  await expect(figureIn(ben, 'Blau', 'Ben')).toHaveAttribute('data-mood', 'idle')
+  await expect(figureIn(anna, 'Rot', 'Anna')).toHaveAttribute('data-mood', 'idle')
+
+  await anna.getByRole('button', { name: 'Nächste Runde starten' }).click()
+  await expect(screen.getByText('Runde 2 von 2', { exact: true })).toBeVisible()
+  await anna.getByRole('button', { name: 'Buzzer' }).click()
+  await expect(figureIn(screen, 'Rot', 'Anna')).toHaveAttribute('data-mood', 'happy')
+
+  await screen.reload()
+
+  await expect(figureIn(screen, 'Rot', 'Anna')).toBeVisible()
+  expect(await figureIn(screen, 'Rot', 'Anna').getAttribute('data-mood')).toBe('idle')
+  expect(await figureIn(screen, 'Blau', 'Ben').getAttribute('data-mood')).toBe('idle')
 })
 
 test('a television asks after opening to switch the sound on, sounds the show moments live after one click, and the phones stay silent', async ({

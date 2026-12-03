@@ -49,7 +49,7 @@ export function AvatarFigure({
   const hairColour = HAIR_COLOURS[avatar.hairColour]?.hex
   const capColour = avatar.topColour === 'WHITE' ? TOP_COLOURS.ROSE.hex : topColour
   return (
-    <svg role="img" aria-label={name} viewBox="0 -10 100 142">
+    <svg role="img" aria-label={name} data-mood={mood} viewBox="0 -10 100 142">
       <g data-testid="avatar-motion" className={cn('avatar-motion', MOTIONS[motion])}>
         <ellipse cx="50" cy="128" rx={width / 2 + 4} ry="4" fill={FIXED_COLOURS.shadow} />
         {([-1, 1] as const).map((side) => (

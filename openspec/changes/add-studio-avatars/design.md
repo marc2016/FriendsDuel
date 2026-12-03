@@ -74,7 +74,7 @@ Neues Verzeichnis `web/src/avatar/`:
 
 ### 4. Gesichter aus Show-Momenten
 
-- **`useAvatarMood(nickname, team)`** (`web/src/avatar/moods.ts`) liefert `'idle' | 'happy' | 'shocked' | 'sad'`. Der Hook hört über `useLatestShowMoment` auf die Show-Momente und spielt jede Reaktion etwa 2 Sekunden lang, nach dem Muster von `usePlayingShowMoment`. Danach ist das Gesicht wieder `idle`. Weil Show-Momente nur live kommen, gibt es nach Neuladen oder Neuverbinden kein Gesicht (Spec „Kein Gesicht nach Neuladen“).
+- **`useAvatarMood(nickname, team)`** (`web/src/avatar/moods.ts`) liefert `'idle' | 'happy' | 'shocked' | 'sad'`. Der Hook liest die Show-Momente seit der letzten Raum-Sicht gemeinsam aus `ShowMomentsContext` (sie gehören zu einem Schritt) und spielt jede Reaktion etwa 2 Sekunden lang, nach dem Muster von `usePlayingShowMoment`. Danach ist das Gesicht wieder `idle`. Weil Show-Momente nur live kommen, gibt es nach Neuladen oder Neuverbinden kein Gesicht (Spec „Kein Gesicht nach Neuladen“).
 - **Regeln:**
 
 | Show-Moment | Wirkung |
@@ -83,7 +83,7 @@ Neues Verzeichnis `web/src/avatar/`:
 | `scoreChanged` mit `points` unter dem vorigen Stand (etwa nach einer Korrektur aus `add-room-settings`) | `team` ist traurig |
 | `roundEffect(roundType, effect)` | `ROUND_TYPE_BLOCKS[roundType]?.avatarCues?.(effect)` liefert eine Liste `AvatarCue = { mood, team?, player? }`. Ohne `avatarCues` passiert nichts. |
 
-- **Vorrang:** Der jüngste Moment gewinnt. Innerhalb eines Moments gilt ein Cue für einen Spieler vor einem Cue für sein Team.
+- **Vorrang:** Alle `scoreChanged` eines Schritts zählen zusammen: Jedes Team mit mehr Punkten freut sich, traurig ist das andere Team nur, wenn es im selben Schritt nicht selbst gepunktet hat. Sonst gewinnt der jüngste Moment. Innerhalb eines Moments gilt ein Cue für einen Spieler vor einem Cue für sein Team.
 - **Erweiterung von `RoundTypeBlocks`:** Ein Rundentyp kann optional `avatarCues(effect): AvatarCue[]` angeben. Ein Strike oder Fehler wird `shocked` für das betroffene Team oder den Spieler, „daneben“ wird `sad`. Die Testrunde braucht keine Cues: Ihr Buzzern bringt Punkte und damit `scoreChanged`. Umfragebrett und Filmplakate tragen ihre Cues nach (Workflow follow-up in tasks.md). Ihre Dateien ändert diese Änderung nicht.
 - **Bewegung:** Die Figuren wippen im Stand mit der CSS-Animation `avatar-bob` unter `motion-safe`. Die Verzögerung je Figur ist versetzt, damit nicht alle im Gleichtakt wippen. Wer gerade beitritt (`usePlayerEntered`), bekommt einmal `avatar-jump`. Ohne Bewegung wechseln nur die Gesichter.
 

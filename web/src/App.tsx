@@ -74,7 +74,7 @@ function PlayerAndSpectatorArea() {
       onRemovePlayer: (nickname) => send({ type: 'removePlayer', nickname }),
       onMovePlayer: (nickname, team) => send({ type: 'movePlayer', nickname, team }),
       onHandOverAdmin: (nickname) => send({ type: 'handOverAdmin', nickname }),
-      onSetScore: (team, points) => send({ type: 'setScore', team, points }),
+      onCorrectScore: (team, amount) => send({ type: 'correctScore', team, amount }),
     }
     return (
       <EntrancesContext value={entrances}>

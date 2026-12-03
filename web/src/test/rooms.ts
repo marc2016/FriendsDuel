@@ -32,6 +32,6 @@ export function ignoredSettingsControls(): SettingsControls {
     onRemovePlayer: vi.fn(),
     onMovePlayer: vi.fn(),
     onHandOverAdmin: vi.fn(),
-    onSetScore: vi.fn(),
+    onCorrectScore: vi.fn(),
   }
 }

@@ -1,11 +1,14 @@
 import { useState } from 'react'
+import { HowOftenItCounts } from '@/components/HowOftenItCounts'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import type { RoomView, Team, TeamScoreView } from '@/generated/messages'
+import { NativeSelect } from '@/components/ui/native-select'
+import { signedAmount } from '@/lib/signedAmount'
+import type { MatchView, RoomView, Team, TeamScoreView } from '@/generated/messages'
 
 export type ScoreControls = {
-  onSetScore: (team: Team, points: number) => void
+  onCorrectScore: (team: Team, amount: number) => void
 }
 
 type PointsSectionProps = {
@@ -17,69 +20,144 @@ export function PointsSection({ room, controls }: PointsSectionProps) {
   if (!room.match) {
     return <p className="text-sm text-muted-foreground">Punkte gibt es erst mit dem Abend.</p>
   }
-  if (room.phase === 'RESULT') {
-    return (
-      <ul aria-label="Punktestand" className="flex flex-col gap-1">
-        {room.match.scores.map((score) => (
-          <li key={score.team} className="flex justify-between gap-2 font-medium">
-            <span>{score.name}</span>
-            <span className="tabular-nums">{score.points}</span>
-          </li>
-        ))}
-      </ul>
-    )
-  }
   return (
     <div className="flex flex-col gap-3">
-      {room.match.scores.map((score) => (
-        <ScoreSetter
-          key={`${score.team}-${score.points}`}
-          score={score}
-          onSetScore={controls.onSetScore}
-        />
-      ))}
+      <Overview match={room.match} roundRunning={room.phase === 'ROUND'} />
+      <Corrections match={room.match} />
+      {room.phase !== 'RESULT' && (
+        <ScoreCorrector scores={room.match.scores} onCorrectScore={controls.onCorrectScore} />
+      )}
     </div>
   )
 }
 
-type ScoreSetterProps = {
-  score: TeamScoreView
-  onSetScore: ScoreControls['onSetScore']
+type ScoreCorrectorProps = {
+  scores: TeamScoreView[]
+  onCorrectScore: ScoreControls['onCorrectScore']
 }
 
-function ScoreSetter({ score, onSetScore }: ScoreSetterProps) {
-  const [points, setPoints] = useState(String(score.points))
-  const inputId = `score-${score.team}`
+function ScoreCorrector({ scores, onCorrectScore }: ScoreCorrectorProps) {
+  const [team, setTeam] = useState<Team>(scores[0].team)
+  const [amount, setAmount] = useState('')
 
   return (
     <form
-      className="flex items-end gap-2"
+      aria-label="Punkte korrigieren"
+      className="flex flex-col gap-3"
       onSubmit={(event) => {
         event.preventDefault()
-        onSetScore(score.team, Number(points))
+        onCorrectScore(team, Number(amount))
+        setAmount('')
       }}
     >
-      <div className="flex min-w-0 flex-1 flex-col gap-1">
-        <Label htmlFor={inputId}>Punktestand {score.name}</Label>
+      <div className="flex flex-col gap-1">
+        <Label htmlFor="correction-team">Team</Label>
+        <NativeSelect
+          id="correction-team"
+          value={team}
+          onChange={(event) => setTeam(event.target.value as Team)}
+        >
+          {scores.map((score) => (
+            <option key={score.team} value={score.team}>
+              {score.name}
+            </option>
+          ))}
+        </NativeSelect>
+      </div>
+      <div className="flex flex-col gap-1">
+        <Label htmlFor="correction-amount">Punkte dazu (+) oder ab (−)</Label>
         <Input
-          id={inputId}
+          id="correction-amount"
           type="number"
           inputMode="numeric"
           required
-          min={0}
-          max={99_999}
-          value={points}
-          onChange={(event) => setPoints(event.target.value)}
+          step={1}
+          value={amount}
+          onChange={(event) => setAmount(event.target.value)}
         />
       </div>
-      <Button
-        type="submit"
-        variant="outline"
-        className="h-12"
-        aria-label={`Punktestand ${score.name} setzen`}
-      >
-        Setzen
+      <Button type="submit" variant="outline" disabled={Number(amount) === 0}>
+        Korrigieren
       </Button>
     </form>
+  )
+}
+
+function Overview({ match, roundRunning }: { match: MatchView; roundRunning: boolean }) {
+  const teams = match.scores.length
+  return (
+    <table aria-label="Punkte je Runde" className="w-full text-left tabular-nums">
+      <thead>
+        <tr>
+          <th scope="col">Runde</th>
+          {match.scores.map((score) => (
+            <th key={score.team} scope="col" className="text-right">
+              {score.name}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {match.rounds.map((round) => (
+          <tr key={round.number}>
+            <RoundHeader number={round.number} multiplier={round.multiplier} />
+            {round.skipped ? (
+              <td colSpan={teams} className="text-right text-muted-foreground">
+                übersprungen
+              </td>
+            ) : (
+              round.points.map((points) => (
+                <td key={points.team} className="text-right">
+                  {points.points}
+                </td>
+              ))
+            )}
+          </tr>
+        ))}
+        {roundRunning && (
+          <tr>
+            <RoundHeader number={match.round.number} multiplier={match.round.multiplier} />
+            <td colSpan={teams} className="text-right text-muted-foreground">
+              läuft
+            </td>
+          </tr>
+        )}
+      </tbody>
+      <tfoot>
+        <tr>
+          <th scope="row">Stand</th>
+          {match.scores.map((score) => (
+            <td key={score.team} className="text-right font-semibold">
+              {score.points}
+            </td>
+          ))}
+        </tr>
+      </tfoot>
+    </table>
+  )
+}
+
+function RoundHeader({ number, multiplier }: { number: number; multiplier: number }) {
+  return (
+    <th scope="row" className="font-normal">
+      Runde {number} <HowOftenItCounts multiplier={multiplier} />
+    </th>
+  )
+}
+
+function Corrections({ match }: { match: MatchView }) {
+  if (match.corrections.length === 0) {
+    return null
+  }
+  return (
+    <ul aria-label="Korrekturen" className="flex flex-col gap-1 text-sm">
+      {match.corrections.map((correction, index) => (
+        <li key={index}>
+          Runde {correction.roundNumber}:{' '}
+          {match.scores.find((score) => score.team === correction.team)?.name}{' '}
+          {signedAmount(correction.amount)}
+        </li>
+      ))}
+    </ul>
   )
 }

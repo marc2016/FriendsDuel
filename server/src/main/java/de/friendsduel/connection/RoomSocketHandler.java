@@ -7,6 +7,7 @@ import de.friendsduel.protocol.ChangeTeam;
 import de.friendsduel.protocol.ClientMessage;
 import de.friendsduel.protocol.CloseOwnRoom;
 import de.friendsduel.protocol.CloseRoom;
+import de.friendsduel.protocol.CorrectScore;
 import de.friendsduel.protocol.DeclareReady;
 import de.friendsduel.protocol.FindRoom;
 import de.friendsduel.protocol.HandOverAdmin;
@@ -32,7 +33,6 @@ import de.friendsduel.protocol.ServerMessage;
 import de.friendsduel.protocol.SetMaxPlayers;
 import de.friendsduel.protocol.SetMultiplier;
 import de.friendsduel.protocol.SetPlaylistEntrySettings;
-import de.friendsduel.protocol.SetScore;
 import de.friendsduel.protocol.SignInAsSiteAdmin;
 import de.friendsduel.protocol.SkipRound;
 import de.friendsduel.protocol.StartMatch;
@@ -281,11 +281,11 @@ class RoomSocketHandler extends TextWebSocketHandler {
               session, (room, requester) -> room.resumedBy(requester, clock.instant(), roundTypes));
       case SkipRound skipRound ->
           changeRoomOf(session, (room, requester) -> room.withRoundSkippedBy(requester));
-      case SetScore setScore ->
+      case CorrectScore correctScore ->
           changeRoomAndTell(
               session,
               (room, requester) ->
-                  room.withScoreSetBy(requester, setScore.team(), setScore.points()));
+                  room.withScoreCorrectedBy(requester, correctScore.team(), correctScore.amount()));
       case SignInAsSiteAdmin signInAsSiteAdmin -> {
         siteAdminSignIn.signIn(deviceOrigins.of(session), signInAsSiteAdmin.secret());
         siteAdmins.admit(session);

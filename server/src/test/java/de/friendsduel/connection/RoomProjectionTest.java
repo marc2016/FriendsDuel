@@ -3,12 +3,18 @@ package de.friendsduel.connection;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import de.friendsduel.protocol.EveningFinished;
+import de.friendsduel.protocol.MatchView;
 import de.friendsduel.protocol.PlayerView;
 import de.friendsduel.protocol.RoomView;
 import de.friendsduel.protocol.RoundStarted;
+import de.friendsduel.protocol.RoundTallyView;
 import de.friendsduel.protocol.RoundTypeView;
 import de.friendsduel.protocol.RoundView;
+import de.friendsduel.protocol.ScoreCorrected;
+import de.friendsduel.protocol.ScoreCorrectionView;
+import de.friendsduel.protocol.TeamScoreView;
 import de.friendsduel.protocol.TeamView;
+import de.friendsduel.room.BuzzForPointsRound;
 import de.friendsduel.room.MatchEffect;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.Player;
@@ -29,6 +35,8 @@ import tools.jackson.databind.json.JsonMapper;
 
 class RoomProjectionTest {
 
+  private static final Nickname ANNA = new Nickname("Anna");
+  private static final Nickname BEN = new Nickname("Ben");
   private static final RoundTypes NO_ROUND_TYPES =
       new RoundTypes(List.of(), JsonMapper.builder().build());
 
@@ -156,6 +164,88 @@ class RoomProjectionTest {
     assertThat(RoomProjection.effectFor(wonByBlue, room, anna.nickname()))
         .contains(new EveningFinished(Team.BLUE));
     assertThat(RoomProjection.spectatorEffectFor(draw)).contains(new EveningFinished(null));
+  }
+
+  @Test
+  void aCorrectionReachesPlayersAndScreensWithTeamAndAmount() {
+    var anna = new Player(new Nickname("Anna"), Team.RED, true, true);
+    var room = new Room("ABCDE", List.of(anna), null, null, List.of(), null, null, null, 12);
+    var corrected = new MatchEffect.ScoreCorrected(Team.BLUE, -20);
+
+    assertThat(RoomProjection.effectFor(corrected, room, anna.nickname()))
+        .contains(new ScoreCorrected(Team.BLUE, -20));
+    assertThat(RoomProjection.spectatorEffectFor(corrected))
+        .contains(new ScoreCorrected(Team.BLUE, -20));
+  }
+
+  @Test
+  void everyRoundThatEndedShowsItsNumberMultiplierAndThePointsOfEachTeamWithTheMultiplier() {
+    Room inSecondRoundBreak =
+        Room.openedBy("ABCDE", ANNA, Team.RED)
+            .joinedBy(BEN, Team.BLUE)
+            .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 30))
+            .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 40))
+            .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
+            .withMultiplierSetBy(ANNA, 1, 2)
+            .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start)
+            .withRoundActionBy(ANNA, RoundAction.BUZZ, RoundInput.none(), Instant.EPOCH)
+            .room()
+            .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start)
+            .withRoundActionBy(BEN, RoundAction.BUZZ, RoundInput.none(), Instant.EPOCH)
+            .room();
+
+    MatchView view =
+        RoomProjection.viewFor(inSecondRoundBreak, ANNA, NO_ROUND_TYPES, Instant.EPOCH).match();
+
+    assertThat(view.rounds())
+        .containsExactly(
+            new RoundTallyView(
+                1,
+                1,
+                List.of(
+                    new TeamScoreView(Team.RED, "Rot", 30),
+                    new TeamScoreView(Team.BLUE, "Blau", 0)),
+                false),
+            new RoundTallyView(
+                2,
+                2,
+                List.of(
+                    new TeamScoreView(Team.RED, "Rot", 0),
+                    new TeamScoreView(Team.BLUE, "Blau", 80)),
+                false));
+  }
+
+  @Test
+  void aSkippedRoundShowsAsSkippedWithoutPointsAndTheRunningRoundHasNoRowYet() {
+    Room secondRoundRunning =
+        Room.openedBy("ABCDE", ANNA, Team.RED)
+            .joinedBy(BEN, Team.BLUE)
+            .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
+            .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
+            .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start)
+            .withRoundSkippedBy(ANNA)
+            .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start);
+
+    MatchView view =
+        RoomProjection.viewFor(secondRoundRunning, ANNA, NO_ROUND_TYPES, Instant.EPOCH).match();
+
+    assertThat(view.rounds()).containsExactly(new RoundTallyView(1, 1, List.of(), true));
+    assertThat(view.round().number()).isEqualTo(2);
+  }
+
+  @Test
+  void everyCorrectionShowsWithTheNumberOfItsRoundItsTeamAndItsAmount() {
+    Room corrected =
+        Room.openedBy("ABCDE", ANNA, Team.RED)
+            .joinedBy(BEN, Team.BLUE)
+            .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
+            .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start)
+            .withScoreCorrectedBy(ANNA, Team.RED, 20)
+            .room();
+
+    MatchView view = RoomProjection.viewFor(corrected, BEN, NO_ROUND_TYPES, Instant.EPOCH).match();
+
+    assertThat(view.corrections()).containsExactly(new ScoreCorrectionView(1, Team.RED, 20));
   }
 
   private static Room withRecordingRoundStartedBy(Nickname admin, Nickname answerer, Room room) {

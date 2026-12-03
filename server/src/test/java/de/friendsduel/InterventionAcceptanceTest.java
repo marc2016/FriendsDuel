@@ -71,16 +71,72 @@ class InterventionAcceptanceTest {
   }
 
   @Test
-  void whenTheRoomAdminSetsTheScoreOfATeamAtOneHundredTwentyToOneHundredEveryoneSeesItAtOneHundred()
+  void whenTheRoomAdminCorrectsRedAtOneHundredTwentyByTwentyEveryoneSeesOneHundredFortyAndTheHint()
       throws Exception {
     try (var anna = BrowserConnection.open(port);
         var ben = BrowserConnection.open(port)) {
       roundBreakWithRedAtOneHundredTwenty(anna, ben);
 
-      anna.setScore("RED", 100);
+      anna.correctScore("RED", 20);
+
+      for (BrowserConnection device : new BrowserConnection[] {anna, ben}) {
+        assertThat(pointsOf(device.nextView(), "RED")).isEqualTo(140);
+        JsonNode hint = device.nextMessageOfType("scoreCorrected");
+        assertThat(hint.get("team").asString()).isEqualTo("RED");
+        assertThat(hint.get("amount").asInt()).isEqualTo(20);
+      }
+    }
+  }
+
+  @Test
+  void whenTheRoomAdminCorrectsBlueAtOneHundredTwentyByMinusTwentyEveryoneSeesOneHundredAndTheHint()
+      throws Exception {
+    try (var anna = BrowserConnection.open(port);
+        var ben = BrowserConnection.open(port)) {
+      roundBreakWithBlueAtOneHundredTwenty(anna, ben);
+
+      anna.correctScore("BLUE", -20);
+
+      for (BrowserConnection device : new BrowserConnection[] {anna, ben}) {
+        assertThat(pointsOf(device.nextView(), "BLUE")).isEqualTo(100);
+        JsonNode hint = device.nextMessageOfType("scoreCorrected");
+        assertThat(hint.get("team").asString()).isEqualTo("BLUE");
+        assertThat(hint.get("amount").asInt()).isEqualTo(-20);
+      }
+    }
+  }
+
+  @Test
+  void aPlayerWhoConnectsAgainAfterACorrectionSeesTheCorrectedScoreButNotTheHintAgain()
+      throws Exception {
+    try (var anna = BrowserConnection.open(port);
+        var ben = BrowserConnection.open(port);
+        var benAgain = BrowserConnection.open(port)) {
+      roundBreakWithRedAtOneHundredTwenty(anna, ben);
+      anna.correctScore("RED", 20);
+      ben.nextMessageOfType("scoreCorrected");
+      ben.loseConnection();
+
+      JsonNode viewAfterReturning = benAgain.returnToSeat(ben.sessionKey());
+
+      assertThat(pointsOf(viewAfterReturning, "RED")).isEqualTo(140);
+      benAgain.expectNoFurtherMessage();
+    }
+  }
+
+  @Test
+  void aCorrectionWhileTheEveningIsPausedCountsAndTheEveningStaysPaused() throws Exception {
+    try (var anna = BrowserConnection.open(port);
+        var ben = BrowserConnection.open(port)) {
+      firstRoundOfAnnaInRedAndBenInBlueOf(2, anna, ben);
+      anna.pauseEvening();
+      skipViews(1, anna, ben);
+
+      anna.correctScore("BLUE", 20);
 
       for (JsonNode view : new JsonNode[] {anna.nextView(), ben.nextView()}) {
-        assertThat(pointsOf(view, "RED")).isEqualTo(100);
+        assertThat(pointsOf(view, "BLUE")).isEqualTo(20);
+        assertThat(view.at("/match/pause").isObject()).isTrue();
       }
     }
   }
@@ -91,7 +147,7 @@ class InterventionAcceptanceTest {
         var ben = BrowserConnection.open(port)) {
       roundBreakWithRedAtOneHundredTwenty(anna, ben);
 
-      anna.setScore("RED", 100);
+      anna.correctScore("RED", -20);
       skipViews(1, anna, ben);
 
       for (JsonNode effect : new JsonNode[] {anna.nextMessage(), ben.nextMessage()}) {
@@ -103,20 +159,61 @@ class InterventionAcceptanceTest {
   }
 
   @ParameterizedTest
-  @ValueSource(ints = {-1, 100_000})
+  @ValueSource(ints = {-121, 99_880})
   void
-      aScoreBelowZeroOrAboveNinetyNineThousandNineHundredNinetyNineIsRejectedAndTheTeamStaysAtOneHundredTwenty(
-          int points) throws Exception {
+      aCorrectionThatTakesTheScoreBelowZeroOrAboveNinetyNineThousandNineHundredNinetyNineIsRejectedAndTheTeamStaysAtOneHundredTwenty(
+          int amount) throws Exception {
     try (var anna = BrowserConnection.open(port);
         var ben = BrowserConnection.open(port)) {
       roundBreakWithRedAtOneHundredTwenty(anna, ben);
 
-      anna.setScore("RED", points);
+      anna.correctScore("RED", amount);
 
       assertThat(anna.nextRejection().get("message").asString())
-          .isEqualTo("Der Punktestand muss zwischen 0 und 99 999 liegen.");
+          .isEqualTo("Der Punktestand muss danach zwischen 0 und 99 999 liegen.");
       ben.declareReady();
       assertThat(pointsOf(anna.nextView(), "RED")).isEqualTo(120);
+    }
+  }
+
+  @Test
+  void aCorrectionByZeroIsRejectedAndNobodySeesAHint() throws Exception {
+    try (var anna = BrowserConnection.open(port);
+        var ben = BrowserConnection.open(port)) {
+      firstRoundOfAnnaInRedAndBenInBlueOf(2, anna, ben);
+      anna.skipEverythingSoFar();
+      ben.skipEverythingSoFar();
+
+      anna.correctScore("RED", 0);
+
+      assertThat(anna.nextRejection().get("message").asString())
+          .isEqualTo("Eine Korrektur braucht einen Betrag ungleich 0.");
+      anna.expectNoFurtherMessage();
+      ben.expectNoFurtherMessage();
+    }
+  }
+
+  @Test
+  void aCorrectionInTheLobbyOrAtTheResultOfTheEveningIsRejected() throws Exception {
+    try (var anna = BrowserConnection.open(port);
+        var ben = BrowserConnection.open(port)) {
+      String code = anna.openRoom("Anna");
+      ben.joinRoom(code, "Ben", "BLUE");
+
+      anna.correctScore("RED", 10);
+
+      assertThat(anna.nextRejection().get("message").asString())
+          .isEqualTo("Gerade läuft kein Abend.");
+      anna.addTestRound(10);
+      anna.startEvening();
+      ben.nextMessageOfType("roundStarted");
+      ben.buzz();
+      anna.nextMessageOfType("eveningFinished");
+
+      anna.correctScore("RED", 10);
+
+      assertThat(anna.nextRejection().get("message").asString())
+          .isEqualTo("Gerade läuft kein Abend.");
     }
   }
 
@@ -125,7 +222,7 @@ class InterventionAcceptanceTest {
       strings = {
         "{\"type\":\"pauseMatch\"}",
         "{\"type\":\"skipRound\"}",
-        "{\"type\":\"setScore\",\"team\":\"RED\",\"points\":50}"
+        "{\"type\":\"correctScore\",\"team\":\"RED\",\"amount\":50}"
       })
   void anInterventionByAPlayerWithoutTheRoleRoomAdminIsRejectedAndTheGameStaysUnchanged(
       String intervention) throws Exception {
@@ -230,6 +327,16 @@ class InterventionAcceptanceTest {
 
   private static void roundBreakWithRedAtOneHundredTwenty(
       BrowserConnection anna, BrowserConnection ben) throws Exception {
+    roundBreakWithOneHundredTwentyPointsBuzzedBy(anna, anna, ben);
+  }
+
+  private static void roundBreakWithBlueAtOneHundredTwenty(
+      BrowserConnection anna, BrowserConnection ben) throws Exception {
+    roundBreakWithOneHundredTwentyPointsBuzzedBy(ben, anna, ben);
+  }
+
+  private static void roundBreakWithOneHundredTwentyPointsBuzzedBy(
+      BrowserConnection buzzer, BrowserConnection anna, BrowserConnection ben) throws Exception {
     String code = anna.openRoom("Anna");
     ben.joinRoom(code, "Ben", "BLUE");
     anna.nextMessage();
@@ -238,7 +345,7 @@ class InterventionAcceptanceTest {
     skipViews(2, anna, ben);
     anna.startEvening();
     skipViews(1, anna, ben);
-    anna.buzz();
+    buzzer.buzz();
     skipViews(1, anna, ben);
   }
 

@@ -16,7 +16,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-final class BuzzForPointsRound
+public final class BuzzForPointsRound
     implements RoundType<BuzzForPointsRound.Settings, BuzzForPointsRound.State> {
 
   record Settings(int points) {}
@@ -25,7 +25,7 @@ final class BuzzForPointsRound
 
   private static final BuzzForPointsRound TYPE = new BuzzForPointsRound();
 
-  static Round<?> start(PlaylistEntry entry, RoundStart start) {
+  public static Round<?> start(PlaylistEntry entry, RoundStart start) {
     int points = ((Number) entry.settings().get("points")).intValue();
     return new Round<>(TYPE, TYPE.start(new Settings(points), start));
   }

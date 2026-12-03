@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { RoomView } from '@/generated/messages'
 import { PointsSection } from './PointsSection'
@@ -51,61 +51,161 @@ const roundRunning: RoomView = {
     ready: [],
     pause: null,
     roundSkipped: false,
+    rounds: [],
+    corrections: [],
   },
 }
 
+const roundBreakAfterTwoRounds: RoomView = {
+  ...roundRunning,
+  phase: 'ROUND_BREAK',
+  match: {
+    ...roundRunning.match!,
+    scores: [
+      { team: 'RED', name: 'Rot', points: 30 },
+      { team: 'BLUE', name: 'Blau', points: 80 },
+    ],
+    round: { ...roundRunning.match!.round, number: 2, count: 3, multiplier: 2 },
+    rounds: [
+      {
+        number: 1,
+        multiplier: 1,
+        skipped: false,
+        points: [
+          { team: 'RED', name: 'Rot', points: 30 },
+          { team: 'BLUE', name: 'Blau', points: 0 },
+        ],
+      },
+      {
+        number: 2,
+        multiplier: 2,
+        skipped: false,
+        points: [
+          { team: 'RED', name: 'Rot', points: 0 },
+          { team: 'BLUE', name: 'Blau', points: 80 },
+        ],
+      },
+    ],
+  },
+}
+
+function rowsOfTheOverview() {
+  return within(screen.getByRole('table', { name: 'Punkte je Runde' })).getAllByRole('row')
+}
+
 describe('PointsSection', () => {
+  it('shows the points of each team per round with the multiplier and the score', () => {
+    render(<PointsSection room={roundBreakAfterTwoRounds} controls={{ onCorrectScore: vi.fn() }} />)
+
+    const rows = rowsOfTheOverview()
+    expect(rows).toHaveLength(4)
+    expect(rows[0]).toHaveTextContent(/Runde\s*Rot\s*Blau/)
+    expect(rows[1]).toHaveTextContent(/^Runde 1\s*30\s*0$/)
+    expect(rows[2]).toHaveTextContent(/^Runde 2\s*Zählt ×2\s*0\s*80$/)
+    expect(rows[3]).toHaveTextContent(/^Stand\s*30\s*80$/)
+  })
+
+  it('shows a skipped round as skipped and the running round as running, both without points', () => {
+    const secondRoundAfterASkippedOne: RoomView = {
+      ...roundRunning,
+      match: {
+        ...roundRunning.match!,
+        round: { ...roundRunning.match!.round, number: 2, count: 2 },
+        rounds: [{ number: 1, multiplier: 1, skipped: true, points: [] }],
+      },
+    }
+    render(
+      <PointsSection room={secondRoundAfterASkippedOne} controls={{ onCorrectScore: vi.fn() }} />,
+    )
+
+    const rows = rowsOfTheOverview()
+    expect(rows).toHaveLength(4)
+    expect(rows[1]).toHaveTextContent(/^Runde 1\s*übersprungen$/)
+    expect(rows[2]).toHaveTextContent(/^Runde 2\s*läuft$/)
+  })
+
+  it('shows every correction with team, amount and the round in which it happened', () => {
+    const correctedInTheFirstRound: RoomView = {
+      ...roundRunning,
+      match: {
+        ...roundRunning.match!,
+        scores: [
+          { team: 'RED', name: 'Rot', points: 140 },
+          { team: 'BLUE', name: 'Blau', points: 0 },
+        ],
+        corrections: [{ roundNumber: 1, team: 'RED', amount: 20 }],
+      },
+    }
+    render(<PointsSection room={correctedInTheFirstRound} controls={{ onCorrectScore: vi.fn() }} />)
+
+    expect(screen.getByRole('list', { name: 'Korrekturen' })).toHaveTextContent(
+      /^Runde 1: Rot \+20$/,
+    )
+    expect(rowsOfTheOverview().at(-1)).toHaveTextContent(/^Stand\s*140\s*0$/)
+  })
+
   it('says in the lobby that there are points only once the evening runs', () => {
-    render(<PointsSection room={lobby} controls={{ onSetScore: vi.fn() }} />)
+    render(<PointsSection room={lobby} controls={{ onCorrectScore: vi.fn() }} />)
 
     expect(screen.getByText('Punkte gibt es erst mit dem Abend.')).toBeInTheDocument()
     expect(screen.queryByRole('spinbutton')).toBeNull()
   })
 
-  it('lets the room admin set the score of a team during the evening', async () => {
-    const user = userEvent.setup()
-    const onSetScore = vi.fn()
-    render(<PointsSection room={roundRunning} controls={{ onSetScore }} />)
-
-    const scoreOfRed = screen.getByLabelText('Punktestand Rot')
-    expect(scoreOfRed).toHaveValue(120)
-    await user.clear(scoreOfRed)
-    await user.type(scoreOfRed, '100')
-    await user.click(screen.getByRole('button', { name: 'Punktestand Rot setzen' }))
-
-    expect(onSetScore).toHaveBeenCalledExactlyOnceWith('RED', 100)
-  })
-
   it.each([
-    ['a cleared field', ''],
-    ['a score above 99 999', '99999999999'],
-    ['a score below 0', '-5'],
-  ])('does not set %s', async (_, typed) => {
+    ['adds points to', 'Rot', '20', 'RED', 20],
+    ['takes points from', 'Blau', '-20', 'BLUE', -20],
+  ])(
+    'lets the room admin correct the score during the evening: %s a team',
+    async (_, teamName, typed, team, amount) => {
+      const user = userEvent.setup()
+      const onCorrectScore = vi.fn()
+      render(<PointsSection room={roundRunning} controls={{ onCorrectScore }} />)
+
+      await user.selectOptions(screen.getByLabelText('Team'), teamName)
+      await user.type(screen.getByLabelText('Punkte dazu (+) oder ab (−)'), typed)
+      await user.click(screen.getByRole('button', { name: 'Korrigieren' }))
+
+      expect(onCorrectScore).toHaveBeenCalledExactlyOnceWith(team, amount)
+    },
+  )
+
+  it('empties the amount once the correction is sent, so that a second tap does not repeat it', async () => {
     const user = userEvent.setup()
-    const onSetScore = vi.fn()
-    render(<PointsSection room={roundRunning} controls={{ onSetScore }} />)
+    const onCorrectScore = vi.fn()
+    render(<PointsSection room={roundRunning} controls={{ onCorrectScore }} />)
+    const amount = screen.getByLabelText('Punkte dazu (+) oder ab (−)')
 
-    const scoreOfRed = screen.getByLabelText('Punktestand Rot')
-    await user.clear(scoreOfRed)
-    if (typed) {
-      await user.type(scoreOfRed, typed)
-    }
-    await user.click(screen.getByRole('button', { name: 'Punktestand Rot setzen' }))
+    await user.type(amount, '20')
+    await user.click(screen.getByRole('button', { name: 'Korrigieren' }))
 
-    expect(onSetScore).not.toHaveBeenCalled()
+    expect(amount).toHaveValue(null)
+    expect(screen.getByRole('button', { name: 'Korrigieren' })).toBeDisabled()
+    expect(onCorrectScore).toHaveBeenCalledOnce()
   })
 
-  it('shows the final score at the result but offers no way to set it', () => {
+  it('does not send a correction by 0', async () => {
+    const user = userEvent.setup()
+    const onCorrectScore = vi.fn()
+    render(<PointsSection room={roundRunning} controls={{ onCorrectScore }} />)
+
+    await user.type(screen.getByLabelText('Punkte dazu (+) oder ab (−)'), '0')
+    await user.click(screen.getByRole('button', { name: 'Korrigieren' }))
+
+    expect(onCorrectScore).not.toHaveBeenCalled()
+  })
+
+  it('shows the overview of every round at the result but offers no correction', () => {
     render(
       <PointsSection
-        room={{ ...roundRunning, phase: 'RESULT' }}
-        controls={{ onSetScore: vi.fn() }}
+        room={{ ...roundBreakAfterTwoRounds, phase: 'RESULT' }}
+        controls={{ onCorrectScore: vi.fn() }}
       />,
     )
 
-    expect(screen.queryByRole('spinbutton')).toBeNull()
-    expect(screen.getByRole('list', { name: 'Punktestand' })).toHaveTextContent(
-      /Rot\s*120.*Blau\s*0/,
-    )
+    const rows = rowsOfTheOverview()
+    expect(rows[1]).toHaveTextContent(/^Runde 1\s*30\s*0$/)
+    expect(rows[2]).toHaveTextContent(/^Runde 2\s*Zählt ×2\s*0\s*80$/)
+    expect(rows[3]).toHaveTextContent(/^Stand\s*30\s*80$/)
+    expect(screen.queryByRole('form', { name: 'Punkte korrigieren' })).toBeNull()
   })
 })

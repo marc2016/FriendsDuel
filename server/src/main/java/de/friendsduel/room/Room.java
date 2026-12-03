@@ -385,15 +385,21 @@ public record Room(
     return withMatch(match.withRoundSkipped());
   }
 
-  public RoomChange withScoreSetBy(Nickname requester, Team team, int points) {
+  public RoomChange withScoreCorrectedBy(Nickname requester, Team team, int amount) {
     requireAdmin(requester);
     requireRunningEvening();
-    if (points < 0 || points > MAX_SCORE) {
-      throw new RejectionException("Der Punktestand muss zwischen 0 und 99 999 liegen.");
+    if (amount == 0) {
+      throw new RejectionException("Eine Korrektur braucht einen Betrag ungleich 0.");
+    }
+    int correctedScore = match.scores().get(team) + amount;
+    if (correctedScore < 0 || correctedScore > MAX_SCORE) {
+      throw new RejectionException("Der Punktestand muss danach zwischen 0 und 99 999 liegen.");
     }
     return new RoomChange(
-        withMatch(match.withScore(team, points)),
-        List.of(new MatchEffect.ScoreChanged(team, points)));
+        withMatch(match.withScoreCorrected(team, amount)),
+        List.of(
+            new MatchEffect.ScoreChanged(team, correctedScore),
+            new MatchEffect.ScoreCorrected(team, amount)));
   }
 
   public boolean allows(Nickname player, RoundAction action) {

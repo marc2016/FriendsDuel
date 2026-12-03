@@ -63,7 +63,7 @@ class TransitionEffectsTest {
     Room lastRound =
         lobbyOfAnnaInRedAndBenInBlueWithRounds(1)
             .startedBy(ANNA, Instant.EPOCH, 7, ENDLESS_ROUNDS)
-            .withScoreSetBy(ANNA, Team.RED, 10)
+            .withScoreCorrectedBy(ANNA, Team.RED, 10)
             .room();
 
     Room result = lastRound.withRoundSkippedBy(ANNA);

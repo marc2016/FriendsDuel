@@ -919,23 +919,151 @@ class RoomTest {
         .hasMessage("Gerade läuft keine Runde.");
   }
 
-  @ParameterizedTest
-  @ValueSource(ints = {0, 99_999})
-  void theRoomAdminCanSetTheScoreOfATeamToTheLimitsOfTheAllowedRange(int points) {
-    Room inBreak = inRoundBreakOfAnnaInRedAndBenAndCleoInBlue();
+  @Test
+  void everyRoundThatEndedKeepsThePointsOfEachTeamWithItsMultiplier() {
+    Room inSecondRoundBreak =
+        Room.openedBy("ABCDE", ANNA, Team.RED)
+            .joinedBy(BEN, Team.BLUE)
+            .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 30))
+            .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 40))
+            .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
+            .withMultiplierSetBy(ANNA, 1, 2)
+            .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start)
+            .withRoundActionBy(ANNA, RoundAction.BUZZ, RoundInput.none(), Instant.EPOCH)
+            .room()
+            .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start)
+            .withRoundActionBy(BEN, RoundAction.BUZZ, RoundInput.none(), Instant.EPOCH)
+            .room();
 
-    Room afterwards = inBreak.withScoreSetBy(ANNA, Team.BLUE, points).room();
-
-    assertThat(afterwards.match().scores()).isEqualTo(Map.of(Team.RED, 0, Team.BLUE, points));
+    assertThat(inSecondRoundBreak.match().tallies())
+        .containsExactly(
+            new RoundTally(0, Map.of(Team.RED, 30, Team.BLUE, 0), false),
+            new RoundTally(1, Map.of(Team.RED, 0, Team.BLUE, 80), false));
   }
 
   @Test
-  void theScoreCannotBeSetInTheLobby() {
-    Room lobby = Room.openedBy("ABCDE", ANNA, Team.RED);
+  void aSkippedRoundIsKeptAsSkippedWithoutPoints() {
+    Room skipped = roundOfAnnaInRedAndBenInBlue().withRoundSkippedBy(ANNA);
 
-    assertThatThrownBy(() -> lobby.withScoreSetBy(ANNA, Team.RED, 10))
+    assertThat(skipped.match().tallies()).containsExactly(new RoundTally(0, Map.of(), true));
+  }
+
+  @Test
+  void aNewEveningBeginsWithoutTheRoundsOfThePreviousOne() {
+    Room result = resultOfAnnaInRedAndBenAndCleoInBlue();
+
+    Room newEvening =
+        result
+            .withNewEveningPreparedBy(ANNA)
+            .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start);
+
+    assertThat(result.match().tallies()).hasSize(2);
+    assertThat(newEvening.match().tallies()).isEmpty();
+  }
+
+  @Test
+  void
+      whenTheRoomAdminCorrectsRedAtOneHundredTwentyByTwentyRedHasOneHundredFortyAndEveryoneIsTold() {
+    Room redAtOneHundredTwenty = roundBreakOfAnnaInRedAtOneHundredTwentyAndBenInBlue();
+
+    RoomChange corrected = redAtOneHundredTwenty.withScoreCorrectedBy(ANNA, Team.RED, 20);
+
+    assertThat(corrected.room().match().scores()).isEqualTo(Map.of(Team.RED, 140, Team.BLUE, 0));
+    assertThat(corrected.effects())
+        .containsExactly(
+            new MatchEffect.ScoreChanged(Team.RED, 140),
+            new MatchEffect.ScoreCorrected(Team.RED, 20));
+  }
+
+  @Test
+  void everyCorrectionIsKeptWithTheRoundInWhichItHappened() {
+    Room secondRound =
+        roundBreakOfAnnaInRedAtOneHundredTwentyAndBenInBlue()
+            .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start);
+
+    Room corrected = secondRound.withScoreCorrectedBy(ANNA, Team.RED, 20).room();
+
+    assertThat(corrected.match().corrections())
+        .containsExactly(new ScoreCorrection(1, Team.RED, 20));
+  }
+
+  @Test
+  void whenTheRoomAdminCorrectsBlueAtOneHundredTwentyByMinusTwentyBlueHasOneHundred() {
+    Room blueAtOneHundredTwenty =
+        Room.openedBy("ABCDE", ANNA, Team.RED)
+            .joinedBy(BEN, Team.BLUE)
+            .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 120))
+            .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
+            .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start)
+            .withRoundActionBy(BEN, RoundAction.BUZZ, RoundInput.none(), Instant.EPOCH)
+            .room();
+
+    RoomChange corrected = blueAtOneHundredTwenty.withScoreCorrectedBy(ANNA, Team.BLUE, -20);
+
+    assertThat(corrected.room().match().scores()).isEqualTo(Map.of(Team.RED, 0, Team.BLUE, 100));
+    assertThat(corrected.effects()).contains(new MatchEffect.ScoreCorrected(Team.BLUE, -20));
+  }
+
+  @Test
+  void aCorrectionWhileTheEveningIsPausedCountsAndTheEveningStaysPaused() {
+    Room paused = roundOfAnnaInRedAndBenInBlue().pausedBy(ANNA, Instant.EPOCH);
+
+    Room corrected = paused.withScoreCorrectedBy(ANNA, Team.BLUE, 20).room();
+
+    assertThat(corrected.match().scores()).isEqualTo(Map.of(Team.RED, 0, Team.BLUE, 20));
+    assertThat(corrected.isPaused()).isTrue();
+  }
+
+  @ParameterizedTest
+  @ValueSource(ints = {-121, 99_880})
+  void
+      aCorrectionThatTakesTheScoreBelowZeroOrAboveNinetyNineThousandNineHundredNinetyNineIsRejected(
+          int amount) {
+    Room redAtOneHundredTwenty = roundBreakOfAnnaInRedAtOneHundredTwentyAndBenInBlue();
+
+    assertThatThrownBy(() -> redAtOneHundredTwenty.withScoreCorrectedBy(ANNA, Team.RED, amount))
         .isInstanceOf(RejectionException.class)
-        .hasMessage("Gerade läuft kein Abend.");
+        .hasMessage("Der Punktestand muss danach zwischen 0 und 99 999 liegen.");
+  }
+
+  @ParameterizedTest
+  @ValueSource(ints = {-120, 99_879})
+  void aCorrectionMayTakeTheScoreToTheLimitsOfTheAllowedRange(int amount) {
+    Room redAtOneHundredTwenty = roundBreakOfAnnaInRedAtOneHundredTwentyAndBenInBlue();
+
+    Room corrected = redAtOneHundredTwenty.withScoreCorrectedBy(ANNA, Team.RED, amount).room();
+
+    assertThat(corrected.match().scores().get(Team.RED)).isEqualTo(120 + amount);
+  }
+
+  @Test
+  void aCorrectionByZeroIsRejected() {
+    Room round = roundOfAnnaInRedAndBenInBlue();
+
+    assertThatThrownBy(() -> round.withScoreCorrectedBy(ANNA, Team.RED, 0))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Eine Korrektur braucht einen Betrag ungleich 0.");
+  }
+
+  @Test
+  void theScoreCannotBeCorrectedInTheLobbyNorAtTheResult() {
+    Room lobby = Room.openedBy("ABCDE", ANNA, Team.RED);
+    Room result = resultOfAnnaInRedAndBenAndCleoInBlue();
+
+    for (Room room : List.of(lobby, result)) {
+      assertThatThrownBy(() -> room.withScoreCorrectedBy(ANNA, Team.RED, 10))
+          .isInstanceOf(RejectionException.class)
+          .hasMessage("Gerade läuft kein Abend.");
+    }
+  }
+
+  @Test
+  void aPlayerWithoutTheRoleRoomAdminCannotCorrectTheScore() {
+    Room round = roundOfAnnaInRedAndBenInBlue();
+
+    assertThatThrownBy(() -> round.withScoreCorrectedBy(BEN, Team.BLUE, 10))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Das darf nur der Raum-Admin.");
   }
 
   @Test
@@ -1848,6 +1976,16 @@ class RoomTest {
     return inRoundBreakOfAnnaInRedAndBenAndCleoInBlue()
         .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start)
         .withRoundActionBy(BEN, RoundAction.BUZZ, RoundInput.none(), Instant.EPOCH)
+        .room();
+  }
+
+  private static Room roundBreakOfAnnaInRedAtOneHundredTwentyAndBenInBlue() {
+    return Room.openedBy("ABCDE", ANNA, Team.RED)
+        .joinedBy(BEN, Team.BLUE)
+        .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 120))
+        .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
+        .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start)
+        .withRoundActionBy(ANNA, RoundAction.BUZZ, RoundInput.none(), Instant.EPOCH)
         .room();
   }
 

@@ -99,6 +99,8 @@ const ROUND_OF_ANNA_AND_BEN: RoomView = {
     ready: [],
     pause: null,
     roundSkipped: false,
+    rounds: [],
+    corrections: [],
   },
 }
 
@@ -1047,16 +1049,16 @@ describe('App', () => {
     await user.click(screen.getByRole('button', { name: 'Runde überspringen' }))
     await user.click(screen.getByRole('button', { name: 'Einstellungen' }))
     await user.click(screen.getByRole('tab', { name: 'Punkte' }))
-    await user.clear(screen.getByLabelText('Punktestand Blau'))
-    await user.type(screen.getByLabelText('Punktestand Blau'), '25')
-    await user.click(screen.getByRole('button', { name: 'Punktestand Blau setzen' }))
+    await user.selectOptions(screen.getByLabelText('Team'), 'Blau')
+    await user.type(screen.getByLabelText('Punkte dazu (+) oder ab (−)'), '-25')
+    await user.click(screen.getByRole('button', { name: 'Korrigieren' }))
     await user.click(screen.getByRole('tab', { name: 'Spieler' }))
     await user.click(screen.getByRole('button', { name: 'Ben entfernen' }))
 
     expect(FakeWebSocket.latest.sent).toEqual([
       { type: 'pauseMatch' },
       { type: 'skipRound' },
-      { type: 'setScore', team: 'BLUE', points: 25 },
+      { type: 'correctScore', team: 'BLUE', amount: -25 },
       { type: 'removePlayer', nickname: 'Ben' },
     ])
   })
@@ -1068,12 +1070,12 @@ describe('App', () => {
     act(() =>
       FakeWebSocket.latest.receive({
         type: 'rejected',
-        message: 'Der Punktestand muss zwischen 0 und 99 999 liegen.',
+        message: 'Der Punktestand muss danach zwischen 0 und 99 999 liegen.',
       }),
     )
 
     expect(screen.getByRole('alert')).toHaveTextContent(
-      'Der Punktestand muss zwischen 0 und 99 999 liegen.',
+      'Der Punktestand muss danach zwischen 0 und 99 999 liegen.',
     )
   })
 
@@ -1147,6 +1149,47 @@ describe('App', () => {
 
     expect(scoreShown('30')).toHaveClass('motion-safe:animate-pop')
     expect(scoreShown('0')).not.toHaveClass('motion-safe:animate-pop')
+  })
+
+  it('tells a player about a correction of the score when the server reports it', () => {
+    render(<App />)
+    act(() => FakeWebSocket.latest.receive(ROUND_OF_ANNA_AND_BEN))
+
+    act(() => FakeWebSocket.latest.receive({ type: 'scoreCorrected', team: 'RED', amount: 20 }))
+
+    expect(correctionNotice()).toHaveTextContent('Punkte korrigiert: Rot +20')
+  })
+
+  it('tells a spectator view about a correction of the score in large', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    act(() => FakeWebSocket.latest.receive({ type: 'roomFound', code: 'K7PQM' }))
+    await user.click(screen.getByRole('button', { name: 'Zuschauen' }))
+    act(() => FakeWebSocket.latest.receive(seenBy(ROUND_OF_ANNA_AND_BEN, 'nobody')))
+
+    act(() => FakeWebSocket.latest.receive({ type: 'scoreCorrected', team: 'BLUE', amount: -20 }))
+
+    expect(correctionNotice()).toHaveTextContent('Punkte korrigiert: Blau −20')
+    expect(correctionNotice()).toHaveClass('lg:text-5xl')
+  })
+
+  it('shows no notice of a correction again after connecting anew', () => {
+    vi.useFakeTimers()
+    try {
+      render(<App />)
+      act(() => FakeWebSocket.latest.receive(ROUND_OF_ANNA_AND_BEN))
+      act(() => FakeWebSocket.latest.receive({ type: 'scoreCorrected', team: 'RED', amount: 20 }))
+      act(() => vi.advanceTimersByTime(4_000))
+      act(() => FakeWebSocket.latest.fail())
+      act(() => vi.advanceTimersByTime(RECONNECT_DELAY_MILLIS))
+      act(() => FakeWebSocket.latest.open())
+
+      act(() => FakeWebSocket.latest.receive(ROUND_OF_ANNA_AND_BEN))
+
+      expect(correctionNotice()).toBeUndefined()
+    } finally {
+      vi.useRealTimers()
+    }
   })
 
   it('lets the announcement of the first buzzer pop when the server reports the buzz', () => {
@@ -1486,3 +1529,9 @@ describe('App', () => {
     }
   })
 })
+
+function correctionNotice() {
+  return screen
+    .queryAllByRole('status')
+    .find((status) => status.textContent?.startsWith('Punkte korrigiert'))
+}

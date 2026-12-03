@@ -89,7 +89,7 @@ class SpectatorAcceptanceTest {
       screen.nextMessageOfType("roundStarted");
 
       screen.buzz();
-      screen.setScore("BLUE", 500);
+      screen.correctScore("BLUE", 500);
       screen.skipRound();
 
       for (int action = 0; action < 3; action++) {
@@ -103,6 +103,26 @@ class SpectatorAcceptanceTest {
       assertThat(viewAfterBuzzOfAnna.get("phase").asString()).isEqualTo("RESULT");
       assertThat(pointsOf(viewAfterBuzzOfAnna, "RED")).isEqualTo(10);
       assertThat(pointsOf(viewAfterBuzzOfAnna, "BLUE")).isZero();
+    }
+  }
+
+  @Test
+  void whenTheRoomAdminCorrectsAScoreTheScreenShowsTheNewScoreAndTheHintWithTeamAndAmount()
+      throws Exception {
+    try (var anna = BrowserConnection.open(port);
+        var ben = BrowserConnection.open(port);
+        var screen = BrowserConnection.open(port)) {
+      watchRoomOfAnnaInRedAndBenInBlue(screen, anna, ben);
+      anna.addTestRound(10);
+      anna.startEvening();
+      screen.nextMessageOfType("roundStarted");
+
+      anna.correctScore("BLUE", 30);
+
+      assertThat(pointsOf(screen.nextView(), "BLUE")).isEqualTo(30);
+      JsonNode hint = screen.nextMessageOfType("scoreCorrected");
+      assertThat(hint.get("team").asString()).isEqualTo("BLUE");
+      assertThat(hint.get("amount").asInt()).isEqualTo(30);
     }
   }
 

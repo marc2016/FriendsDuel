@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 import {
   addTestRound,
   closeOpenDevices,
@@ -8,6 +8,7 @@ import {
   openSettings,
   phone,
   playersIn,
+  scoreboardOf,
 } from './lobby'
 
 test.afterEach(closeOpenDevices)
@@ -104,3 +105,45 @@ test('during a round the room admin finds all sections in the settings menu, can
   await expect(menu.getByRole('region', { name: 'Spieler Blau' })).not.toContainText('Cleo')
   await expect(ben.getByRole('button', { name: 'Buzzer' })).toBeVisible()
 })
+
+test('when the room admin corrects a score in the settings menu, players and television see the new score and the hint, which a reload does not bring back', async ({
+  browser,
+}) => {
+  const anna = await phone(browser)
+  const ben = await phone(browser)
+  const television = await phone(browser, { viewport: { width: 1920, height: 1080 } })
+  await openRoom(anna, 'Anna', 'Rot')
+  await followInvitation(ben, anna)
+  await joinRoom(ben, 'Ben', 'Blau')
+  await followInvitation(television, anna)
+  await television.getByRole('button', { name: 'Zuschauen' }).click()
+  await expect(playersIn(anna, 'Blau')).toHaveText(['Ben'])
+  await addTestRound(anna, 10)
+  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await expect(ben.getByRole('button', { name: 'Buzzer' })).toBeVisible()
+
+  const menu = await openSettings(anna, 'Punkte')
+  await menu.getByLabel('Team').selectOption({ label: 'Rot' })
+  await menu.getByLabel('Punkte dazu (+) oder ab (−)').fill('20')
+  await menu.getByRole('button', { name: 'Korrigieren' }).click()
+
+  for (const page of [anna, ben, television]) {
+    await expect(correctionNoticeOf(page)).toHaveText('Punkte korrigiert: Rot +20')
+  }
+  for (const page of [ben, television]) {
+    await expect(scoreboardOf(page).getByRole('group', { name: 'Rot 20' })).toBeVisible()
+  }
+  await expect(correctionNoticeOf(television)).toHaveCSS('font-size', '48px')
+  await expect(menu.getByRole('row', { name: /^Stand/ })).toHaveText(/Stand\s*20\s*0/)
+  await expect(menu.getByRole('list', { name: 'Korrekturen' })).toHaveText('Runde 1: Rot +20')
+
+  await television.reload()
+
+  await expect(scoreboardOf(television).getByRole('group', { name: 'Rot 20' })).toBeVisible()
+  await expect(correctionNoticeOf(television)).toHaveCount(0)
+})
+
+// The open settings menu hides the rest of the page from the accessibility tree, not from sight.
+function correctionNoticeOf(page: Page) {
+  return page.getByText(/^Punkte korrigiert:/)
+}

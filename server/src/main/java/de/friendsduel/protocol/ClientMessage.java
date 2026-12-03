@@ -30,7 +30,7 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
   @JsonSubTypes.Type(value = PauseMatch.class, name = "pauseMatch"),
   @JsonSubTypes.Type(value = ResumeMatch.class, name = "resumeMatch"),
   @JsonSubTypes.Type(value = SkipRound.class, name = "skipRound"),
-  @JsonSubTypes.Type(value = SetScore.class, name = "setScore"),
+  @JsonSubTypes.Type(value = CorrectScore.class, name = "correctScore"),
   @JsonSubTypes.Type(value = SignInAsSiteAdmin.class, name = "signInAsSiteAdmin"),
   @JsonSubTypes.Type(value = CloseRoom.class, name = "closeRoom"),
   @JsonSubTypes.Type(value = CloseOwnRoom.class, name = "closeOwnRoom")
@@ -61,7 +61,7 @@ public sealed interface ClientMessage
         PauseMatch,
         ResumeMatch,
         SkipRound,
-        SetScore,
+        CorrectScore,
         SignInAsSiteAdmin,
         CloseRoom,
         CloseOwnRoom {}

@@ -4,14 +4,17 @@ import type {
   RoundEffectOccurred,
   RoundStarted,
   ScoreChanged,
+  ScoreCorrected,
   ServerMessageUnion,
 } from '@/generated/messages'
 
-export type ShowMoment = RoundEffectOccurred | ScoreChanged | RoundStarted | EveningFinished
+export type ShowMoment =
+  RoundEffectOccurred | ScoreChanged | ScoreCorrected | RoundStarted | EveningFinished
 
 const SHOW_MOMENT_TYPES: ReadonlySet<ServerMessageUnion['type']> = new Set<ShowMoment['type']>([
   'roundEffect',
   'scoreChanged',
+  'scoreCorrected',
   'roundStarted',
   'eveningFinished',
 ])

@@ -134,6 +134,24 @@ class PostgresRoomStoreTest {
         .satisfies(restored -> assertThat(restored.room().maxPlayers()).isEqualTo(12));
   }
 
+  @Test
+  void aRoomSavedBeforeEveningsKeptTheirRoundsAndCorrectionsComesBackWithoutAny() {
+    Instant savedAt = Instant.parse("2026-11-28T20:00:08Z");
+    store.save(roomInARunningRound(savedAt), savedAt);
+    ObjectNode saved = (ObjectNode) JSON.readTree(savedJsonOf("ABCDE"));
+    ((ObjectNode) saved.at("/room/match")).remove(List.of("tallies", "corrections"));
+    jdbc.sql("UPDATE rooms SET saved = CAST(? AS jsonb) WHERE code = ?")
+        .params(JSON.writeValueAsString(saved), "ABCDE")
+        .update();
+
+    assertThat(store.all())
+        .singleElement()
+        .satisfies(restored -> {
+          assertThat(restored.room().match().tallies()).isEmpty();
+          assertThat(restored.room().match().corrections()).isEmpty();
+        });
+  }
+
   private String savedJsonOf(String code) {
     return jdbc.sql("SELECT saved::text FROM rooms WHERE code = ?")
         .param(code)

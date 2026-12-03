@@ -75,6 +75,8 @@ const roomInRound: RoomView = {
     ready: [],
     pause: null,
     roundSkipped: false,
+    rounds: [],
+    corrections: [],
   },
 }
 

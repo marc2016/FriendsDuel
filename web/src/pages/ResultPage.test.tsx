@@ -26,6 +26,8 @@ const finalMatch: MatchView = {
   ready: [],
   pause: null,
   roundSkipped: false,
+  rounds: [],
+  corrections: [],
 }
 
 const roomWithResult: RoomView = {

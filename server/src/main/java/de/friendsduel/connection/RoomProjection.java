@@ -10,9 +10,12 @@ import de.friendsduel.protocol.RoomSummaryView;
 import de.friendsduel.protocol.RoomView;
 import de.friendsduel.protocol.RoundEffectOccurred;
 import de.friendsduel.protocol.RoundStarted;
+import de.friendsduel.protocol.RoundTallyView;
 import de.friendsduel.protocol.RoundTypeView;
 import de.friendsduel.protocol.RoundView;
 import de.friendsduel.protocol.ScoreChanged;
+import de.friendsduel.protocol.ScoreCorrected;
+import de.friendsduel.protocol.ScoreCorrectionView;
 import de.friendsduel.protocol.ServerMessage;
 import de.friendsduel.protocol.TeamScoreView;
 import de.friendsduel.protocol.TeamView;
@@ -23,6 +26,7 @@ import de.friendsduel.room.Nickname;
 import de.friendsduel.room.Player;
 import de.friendsduel.room.PlaylistEntry;
 import de.friendsduel.room.Room;
+import de.friendsduel.room.RoundTally;
 import de.friendsduel.room.Team;
 import de.friendsduel.round.Round;
 import de.friendsduel.round.RoundAction;
@@ -100,6 +104,8 @@ final class RoomProjection {
               : Optional.empty();
       case MatchEffect.ScoreChanged(Team team, int points) ->
           Optional.of(new ScoreChanged(team, points));
+      case MatchEffect.ScoreCorrected(Team team, int amount) ->
+          Optional.of(new ScoreCorrected(team, amount));
       case MatchEffect.RoundStarted(int number, int count) ->
           Optional.of(new RoundStarted(number, count));
       case MatchEffect.EveningFinished(Optional<Team> winner) ->
@@ -118,7 +124,7 @@ final class RoomProjection {
     Match match = room.match();
     return new MatchView(
         Arrays.stream(Team.values())
-            .map(team -> new TeamScoreView(team, team.displayName(), match.scores().get(team)))
+            .map(team -> teamScoreView(team, match.scores().get(team)))
             .toList(),
         roundView(room, viewer),
         room.winner().orElse(null),
@@ -130,7 +136,28 @@ final class RoomProjection {
                 room.missingTeams(),
                 match.pauses().isForMissingTeam())
             : null,
-        match.roundSkipped());
+        match.roundSkipped(),
+        match.tallies().stream().map(tally -> roundTallyView(room, tally)).toList(),
+        match.corrections().stream()
+            .map(correction ->
+                new ScoreCorrectionView(
+                    correction.roundIndex() + 1, correction.team(), correction.amount()))
+            .toList());
+  }
+
+  private static RoundTallyView roundTallyView(Room room, RoundTally tally) {
+    return new RoundTallyView(
+        tally.roundIndex() + 1,
+        room.playlist().get(tally.roundIndex()).multiplier(),
+        Arrays.stream(Team.values())
+            .filter(tally.points()::containsKey)
+            .map(team -> teamScoreView(team, tally.points().get(team)))
+            .toList(),
+        tally.skipped());
+  }
+
+  private static TeamScoreView teamScoreView(Team team, int points) {
+    return new TeamScoreView(team, team.displayName(), points);
   }
 
   private static UpcomingRoundView upcomingRoundView(Room room, PlaylistEntry entry) {

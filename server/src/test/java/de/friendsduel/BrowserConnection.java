@@ -238,12 +238,12 @@ final class BrowserConnection implements AutoCloseable {
         """);
   }
 
-  void setScore(String team, int points) throws Exception {
+  void correctScore(String team, int amount) throws Exception {
     send(
         """
-        {"type":"setScore","team":"%s","points":%d}
+        {"type":"correctScore","team":"%s","amount":%d}
         """
-            .formatted(team, points));
+            .formatted(team, amount));
   }
 
   void removePlayer(String nickname) throws Exception {

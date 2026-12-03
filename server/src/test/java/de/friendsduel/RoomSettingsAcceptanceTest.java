@@ -24,6 +24,7 @@ import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.context.annotation.Bean;
 import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.json.JsonMapper;
 
 @SpringBootTest(
     webEnvironment = WebEnvironment.RANDOM_PORT,
@@ -38,6 +39,8 @@ class RoomSettingsAcceptanceTest {
       return new CategoryRound();
     }
   }
+
+  private static final JsonMapper JSON = JsonMapper.builder().build();
 
   @LocalServerPort private int port;
   @Autowired private RoomRegistry rooms;
@@ -517,6 +520,135 @@ class RoomSettingsAcceptanceTest {
           .isEqualTo("Das darf nur der Raum-Admin.");
       anna.expectNoFurtherMessage();
       assertThat(cleo.joinRoom(code, "Cleo", "RED").get("maxPlayers").asInt()).isEqualTo(12);
+    }
+  }
+
+  @Test
+  void afterTwoRoundsEveryoneIsShownThePointsOfEachTeamPerRoundWithTheMultiplierAndTheScore()
+      throws Exception {
+    try (var anna = BrowserConnection.open(port);
+        var ben = BrowserConnection.open(port)) {
+      String code = anna.openRoom("Anna");
+      ben.joinRoom(code, "Ben", "BLUE");
+      anna.addTestRound(30);
+      anna.addTestRound(40);
+      anna.addTestRound(10);
+      anna.setMultiplier(1, 2);
+      anna.startEvening();
+      anna.buzz();
+      anna.nextMessageOfType("roundStarted");
+      anna.startNextRound();
+      anna.nextMessageOfType("roundStarted");
+
+      ben.buzz();
+
+      JsonNode view = anna.nextView();
+      assertThat(view.at("/match/rounds"))
+          .containsExactly(
+              JSON.readTree(
+                  """
+                  {"number":1,"multiplier":1,"skipped":false,"points":[
+                    {"team":"RED","name":"Rot","points":30},
+                    {"team":"BLUE","name":"Blau","points":0}]}
+                  """),
+              JSON.readTree(
+                  """
+                  {"number":2,"multiplier":2,"skipped":false,"points":[
+                    {"team":"RED","name":"Rot","points":0},
+                    {"team":"BLUE","name":"Blau","points":80}]}
+                  """));
+      assertThat(pointsOf(view, "RED")).isEqualTo(30);
+      assertThat(pointsOf(view, "BLUE")).isEqualTo(80);
+    }
+  }
+
+  @Test
+  void aSkippedRoundIsShownAsSkippedWithoutPointsWhileTheRunningRoundHasNoRowYet()
+      throws Exception {
+    try (var anna = BrowserConnection.open(port);
+        var ben = BrowserConnection.open(port)) {
+      String code = anna.openRoom("Anna");
+      ben.joinRoom(code, "Ben", "BLUE");
+      anna.addTestRound(10);
+      anna.addTestRound(10);
+      anna.startEvening();
+      anna.nextMessageOfType("roundStarted");
+      anna.skipRound();
+      anna.nextView();
+
+      anna.startNextRound();
+
+      JsonNode view = anna.nextView();
+      assertThat(view.at("/match/round/number").asInt()).isEqualTo(2);
+      assertThat(view.at("/match/rounds"))
+          .containsExactly(
+              JSON.readTree(
+                  """
+                  {"number":1,"multiplier":1,"skipped":true,"points":[]}
+                  """));
+    }
+  }
+
+  @Test
+  void aCorrectionIsShownWithTheRoundInWhichItHappenedAndTheScoreContainsIt() throws Exception {
+    try (var anna = BrowserConnection.open(port);
+        var ben = BrowserConnection.open(port)) {
+      String code = anna.openRoom("Anna");
+      ben.joinRoom(code, "Ben", "BLUE");
+      anna.addTestRound(10);
+      anna.startEvening();
+      anna.nextMessageOfType("roundStarted");
+
+      anna.correctScore("RED", 20);
+
+      JsonNode view = anna.nextView();
+      assertThat(view.at("/match/corrections"))
+          .containsExactly(
+              JSON.readTree(
+                  """
+                  {"roundNumber":1,"team":"RED","amount":20}
+                  """));
+      assertThat(pointsOf(view, "RED")).isEqualTo(20);
+    }
+  }
+
+  @Test
+  void aRoomInTheLobbyThatHasNotPlayedAnEveningHasNoPointsAndTakesNoCorrection() throws Exception {
+    try (var anna = BrowserConnection.open(port)) {
+      JsonNode view = anna.openRoomSeeingView("Anna");
+
+      anna.correctScore("RED", 20);
+
+      assertThat(view.get("match").isNull()).isTrue();
+      assertThat(anna.nextRejection().get("message").asString())
+          .isEqualTo("Gerade läuft kein Abend.");
+    }
+  }
+
+  @Test
+  void theResultShowsEveryRoundOfTheEveningButTakesNoCorrection() throws Exception {
+    try (var anna = BrowserConnection.open(port);
+        var ben = BrowserConnection.open(port)) {
+      String code = anna.openRoom("Anna");
+      ben.joinRoom(code, "Ben", "BLUE");
+      anna.addTestRound(10);
+      anna.addTestRound(20);
+      anna.startEvening();
+      anna.nextMessageOfType("roundStarted");
+      anna.skipRound();
+      anna.startNextRound();
+      anna.nextMessageOfType("roundStarted");
+      ben.buzz();
+      JsonNode result = anna.nextView();
+
+      anna.correctScore("RED", 20);
+
+      assertThat(result.get("phase").asString()).isEqualTo("RESULT");
+      assertThat(result.at("/match/rounds"))
+          .extracting(round -> round.get("number").asInt())
+          .containsExactly(1, 2);
+      assertThat(anna.nextRejection().get("message").asString())
+          .isEqualTo("Gerade läuft kein Abend.");
     }
   }
 }

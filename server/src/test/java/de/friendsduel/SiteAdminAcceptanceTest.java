@@ -231,7 +231,7 @@ class SiteAdminAcceptanceTest {
           .containsExactlyInAnyOrder(
               "code", "phase", "players", "connectedPlayers", "openedAt", "lastActivityAt");
       assertThat(room.get("phase").asString()).isEqualTo("ROUND");
-      siteAdmin.setScore("RED", 99_999);
+      siteAdmin.correctScore("RED", 99_999);
       assertThat(siteAdmin.nextRejection().get("message").asString())
           .isEqualTo("Du bist in keinem Raum.");
       siteAdmin.skipRound();

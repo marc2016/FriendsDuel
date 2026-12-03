@@ -342,11 +342,11 @@ class RoomSocketHandlerTest {
   }
 
   @Test
-  void aScoreBeyondTheRangeOfNumbersIsRejectedWithoutClosingTheConnection() throws Exception {
+  void aCorrectionBeyondTheRangeOfNumbersIsRejectedWithoutClosingTheConnection() throws Exception {
     WebSocketSession anna = mock(WebSocketSession.class);
     receive(anna, OPEN_ROOM_AS_ANNA);
 
-    receive(anna, "{\"type\":\"setScore\",\"team\":\"RED\",\"points\":99999999999}");
+    receive(anna, "{\"type\":\"correctScore\",\"team\":\"RED\",\"amount\":99999999999}");
 
     assertThat(lastMessageTo(anna).get("message").asString())
         .isEqualTo("Diese Nachricht verstehe ich nicht.");

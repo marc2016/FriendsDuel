@@ -59,6 +59,8 @@ const roomInRoundBreak: RoomView = {
     ready: [],
     pause: null,
     roundSkipped: false,
+    rounds: [],
+    corrections: [],
   },
 }
 

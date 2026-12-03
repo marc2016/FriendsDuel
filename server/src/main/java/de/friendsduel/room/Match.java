@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.Predicate;
+import java.util.stream.Stream;
 
 public record Match(
     Map<Team, Integer> scores,
@@ -20,7 +21,19 @@ public record Match(
     TurnOrder turnOrder,
     List<Nickname> ready,
     Pauses pauses,
-    boolean roundSkipped) {
+    boolean roundSkipped,
+    List<RoundTally> tallies,
+    List<ScoreCorrection> corrections) {
+
+  // Evenings saved before they kept their rounds and corrections have none of either.
+  public Match {
+    if (tallies == null) {
+      tallies = List.of();
+    }
+    if (corrections == null) {
+      corrections = List.of();
+    }
+  }
 
   static Match start(
       PlaylistEntry firstEntry,
@@ -38,7 +51,9 @@ public record Match(
         firstTurnOrder,
         List.of(),
         Pauses.none(),
-        false);
+        false,
+        List.of(),
+        List.of());
   }
 
   Match withNextRound(
@@ -53,7 +68,9 @@ public record Match(
         nextTurnOrder,
         List.of(),
         pauses.forNextRound(),
-        false);
+        false,
+        tallies,
+        corrections);
   }
 
   Match withLateJoiner(Nickname player, Team team) {
@@ -91,16 +108,18 @@ public record Match(
     return withPauses(pauses.withTeamsBack(missingTeams));
   }
 
-  Match withScore(Team team, int points) {
+  Match withScoreCorrected(Team team, int amount) {
     return new Match(
-        Team.perTeam(each -> each == team ? points : scores.get(each)),
+        Team.perTeam(each -> scores.get(each) + (each == team ? amount : 0)),
         roundIndex,
         round,
         seed,
         turnOrder,
         ready,
         pauses,
-        roundSkipped);
+        roundSkipped,
+        tallies,
+        appended(corrections, new ScoreCorrection(roundIndex, team, amount)));
   }
 
   Match withRoundSkipped() {
@@ -112,7 +131,9 @@ public record Match(
         turnOrder,
         ready,
         pauses.withoutTurnEndingOnResume(),
-        true);
+        true,
+        appended(tallies, new RoundTally(roundIndex, Map.of(), true)),
+        corrections);
   }
 
   boolean takesPartInTheRound(Nickname player) {
@@ -144,29 +165,58 @@ public record Match(
     }
     RoundStep<? extends Round<?>> step = round.after(event);
     Round<?> roundAfter = step.state();
-    Map<Team, Integer> pointsOfRound = roundAfter.pointsOnceOver().orElse(Map.of());
+    Optional<Map<Team, Integer>> pointsOfRound =
+        roundAfter
+            .pointsOnceOver()
+            .map(points -> Team.perTeam(team -> multiplier * points.getOrDefault(team, 0)));
     return new RoundStep<>(
         new Match(
             Team.perTeam(
-                team -> scores.get(team) + multiplier * pointsOfRound.getOrDefault(team, 0)),
+                team -> scores.get(team) + pointsOfRound.map(points -> points.get(team)).orElse(0)),
             roundIndex,
             roundAfter,
             seed,
             turnOrder,
             ready,
             pauses,
-            roundSkipped),
+            roundSkipped,
+            pointsOfRound
+                .map(points -> appended(tallies, new RoundTally(roundIndex, points, false)))
+                .orElse(tallies),
+            corrections),
         step.effects());
   }
 
   private Match withTurnOrder(TurnOrder changedTurnOrder, List<Nickname> changedReady) {
     return new Match(
-        scores, roundIndex, round, seed, changedTurnOrder, changedReady, pauses, roundSkipped);
+        scores,
+        roundIndex,
+        round,
+        seed,
+        changedTurnOrder,
+        changedReady,
+        pauses,
+        roundSkipped,
+        tallies,
+        corrections);
   }
 
   private Match withPauses(Pauses changedPauses) {
     return new Match(
-        scores, roundIndex, round, seed, turnOrder, ready, changedPauses, roundSkipped);
+        scores,
+        roundIndex,
+        round,
+        seed,
+        turnOrder,
+        ready,
+        changedPauses,
+        roundSkipped,
+        tallies,
+        corrections);
+  }
+
+  private static <T> List<T> appended(List<T> list, T element) {
+    return Stream.concat(list.stream(), Stream.of(element)).toList();
   }
 
   // Each round draws its chance from its own seed, so that rounds do not repeat each other.

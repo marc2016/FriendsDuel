@@ -4,6 +4,7 @@ import type { ComponentProps } from 'react'
 import { AnswerField } from './AnswerField'
 
 const VIEW = { step: 1 }
+const NEXT_VIEW = { step: 2 }
 
 describe('AnswerField', () => {
   it('sends the typed answer', async () => {
@@ -35,7 +36,7 @@ describe('AnswerField', () => {
     await user.type(screen.getByRole('textbox', { name: 'Antwort' }), 'Kölner Dom')
     await user.click(screen.getByRole('button', { name: 'Abschicken' }))
 
-    field.rerender(<AnswerField {...props({ view: { step: 2 } })} />)
+    field.rerender(<AnswerField {...props({ view: NEXT_VIEW })} />)
 
     expect(screen.getByRole('textbox', { name: 'Antwort' })).toHaveValue('')
   })
@@ -48,10 +49,52 @@ describe('AnswerField', () => {
     field.rerender(<AnswerField {...props({ problem: 'Die Antwort ist zu lang.' })} />)
 
     field.rerender(
-      <AnswerField {...props({ view: { step: 2 }, problem: 'Die Antwort ist zu lang.' })} />,
+      <AnswerField {...props({ view: NEXT_VIEW, problem: 'Die Antwort ist zu lang.' })} />,
     )
 
     expect(screen.getByRole('textbox', { name: 'Antwort' })).toHaveValue('Kölner Dom')
+  })
+
+  it('brings the sent text back when its rejection arrives after a view caused by somebody else', async () => {
+    const user = userEvent.setup()
+    const field = render(<AnswerField {...props()} />)
+    await user.type(screen.getByRole('textbox', { name: 'Antwort' }), 'Kölner Dom')
+    await user.click(screen.getByRole('button', { name: 'Abschicken' }))
+    field.rerender(<AnswerField {...props({ view: NEXT_VIEW })} />)
+
+    field.rerender(
+      <AnswerField {...props({ view: NEXT_VIEW, problem: 'Die Antwort ist zu lang.' })} />,
+    )
+
+    expect(screen.getByRole('textbox', { name: 'Antwort' })).toHaveValue('Kölner Dom')
+  })
+
+  it('keeps a new text typed after the view of somebody else when the rejection arrives', async () => {
+    const user = userEvent.setup()
+    const field = render(<AnswerField {...props()} />)
+    await user.type(screen.getByRole('textbox', { name: 'Antwort' }), 'Kölner Dom')
+    await user.click(screen.getByRole('button', { name: 'Abschicken' }))
+    field.rerender(<AnswerField {...props({ view: NEXT_VIEW })} />)
+    await user.type(screen.getByRole('textbox', { name: 'Antwort' }), 'Aachener Dom')
+
+    field.rerender(
+      <AnswerField {...props({ view: NEXT_VIEW, problem: 'Die Antwort ist zu lang.' })} />,
+    )
+
+    expect(screen.getByRole('textbox', { name: 'Antwort' })).toHaveValue('Aachener Dom')
+  })
+
+  it('keeps a new text typed after the answer was taken when the round changes again', async () => {
+    const user = userEvent.setup()
+    const field = render(<AnswerField {...props()} />)
+    await user.type(screen.getByRole('textbox', { name: 'Antwort' }), 'Kölner Dom')
+    await user.click(screen.getByRole('button', { name: 'Abschicken' }))
+    field.rerender(<AnswerField {...props({ view: NEXT_VIEW })} />)
+    await user.type(screen.getByRole('textbox', { name: 'Antwort' }), 'Aachener Dom')
+
+    field.rerender(<AnswerField {...props({ view: { step: 3 } })} />)
+
+    expect(screen.getByRole('textbox', { name: 'Antwort' })).toHaveValue('Aachener Dom')
   })
 
   it('can be reused for another input of the round with its own labels', async () => {

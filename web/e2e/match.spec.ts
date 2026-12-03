@@ -220,6 +220,46 @@ async function recordScoreOfBlau(page: Page) {
   })
 }
 
+type ShockwaveWindow = Window & {
+  shockwaveBox?: {
+    x: number
+    y: number
+    width: number
+    height: number
+    animationName: string
+    animationDuration: string
+  }
+}
+
+// Remembers where and how the shockwave appears the moment it is added, because it is gone a second later.
+async function recordShockwaveBox(page: Page) {
+  await page.evaluate(() => {
+    new MutationObserver((_, observer) => {
+      const shockwave = document.querySelector('[data-testid="shockwave"]')
+      if (shockwave) {
+        const { x, y, width, height } = shockwave.getBoundingClientRect()
+        const { animationName, animationDuration } = getComputedStyle(shockwave)
+        ;(window as unknown as ShockwaveWindow).shockwaveBox = {
+          x,
+          y,
+          width,
+          height,
+          animationName,
+          animationDuration,
+        }
+        observer.disconnect()
+      }
+    }).observe(document.body, { subtree: true, childList: true })
+  })
+}
+
+async function recordedShockwaveBox(page: Page) {
+  await expect
+    .poll(() => page.evaluate(() => (window as unknown as ShockwaveWindow).shockwaveBox))
+    .toBeDefined()
+  return (await page.evaluate(() => (window as unknown as ShockwaveWindow).shockwaveBox))!
+}
+
 async function recordedScoreOfBlau(page: Page) {
   return page.evaluate(() => (window as unknown as RecordingWindow).scoreOfBlau)
 }
@@ -244,12 +284,13 @@ test('a buzz sends a shockwave out of the buzzer, lets the edge glow in the team
     await recordScoreOfBlau(page)
   }
   const buzzerOfAnna = (await anna.getByRole('button', { name: 'Buzzer' }).boundingBox())!
+  await recordShockwaveBox(anna)
 
   await ben.getByRole('button', { name: 'Buzzer' }).click()
 
-  await expect(anna.getByTestId('shockwave')).toHaveCSS('animation-name', 'shockwave')
-  await expect(anna.getByTestId('shockwave')).toHaveCSS('animation-duration', '1s')
-  const shockwave = (await anna.getByTestId('shockwave').boundingBox())!
+  const shockwave = await recordedShockwaveBox(anna)
+  expect(shockwave.animationName).toBe('shockwave')
+  expect(shockwave.animationDuration).toBe('1s')
   expect(centreOf(shockwave).x).toBeCloseTo(centreOf(buzzerOfAnna).x, -1)
   expect(centreOf(shockwave).y).toBeCloseTo(centreOf(buzzerOfAnna).y, -1)
   await expect(anna.getByTestId('edge-glow')).toBeVisible()

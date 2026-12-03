@@ -23,19 +23,25 @@ export function AnswerField({
   submitLabel = 'Abschicken',
 }: AnswerFieldProps) {
   const [text, setText] = useState('')
-  const [sentDuring, setSentDuring] = useState<{ view: unknown } | null>(null)
+  const [sent, setSent] = useState<{ text: string; view: unknown; cleared: boolean } | null>(null)
 
-  // A sent answer was taken once the round shows a new view; a rejection keeps it for correcting.
-  if (sentDuring && problem) {
-    setSentDuring(null)
-  } else if (sentDuring && sentDuring.view !== view) {
-    setSentDuring(null)
+  // A sent answer counts as taken once the round shows a new view. That view may come from
+  // somebody else's action, so a rejection right after it brings the cleared text back.
+  if (sent && problem) {
+    setSent(null)
+    if (sent.cleared && text === '') {
+      setText(sent.text)
+    }
+  } else if (sent?.cleared && sent.view !== view) {
+    setSent(null)
+  } else if (sent && sent.view !== view) {
+    setSent({ ...sent, view, cleared: true })
     setText('')
   }
 
   function submit(event: FormEvent) {
     event.preventDefault()
-    setSentDuring({ view })
+    setSent({ text, view, cleared: false })
     onSubmit(text)
   }
 

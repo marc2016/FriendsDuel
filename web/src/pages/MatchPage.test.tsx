@@ -4,6 +4,7 @@ import type { ComponentProps } from 'react'
 import type { MatchView, RoomView, RoundAction, RoundView } from '@/generated/messages'
 import { ignoredInterventions, ignoredSettingsControls, seenBy } from '@/test/rooms'
 import type { PhoneViewProps } from '@/rounds/roundTypes'
+import { NO_CONNECTION } from '@/connection/socket'
 import { MatchPage } from './MatchPage'
 
 vi.mock('@/rounds/roundTypes', async (importOriginal) => {
@@ -15,12 +16,16 @@ vi.mock('@/rounds/roundTypes', async (importOriginal) => {
       answerRound: {
         summary: () => '',
         SettingsFields: () => null,
-        PhoneView: ({ allowedActions, act }: PhoneViewProps) =>
-          allowedActions.includes('SUGGEST') && (
-            <button type="button" onClick={() => act('SUGGEST', { choice: 3 })}>
-              Feld 3 vorschlagen
-            </button>
-          ),
+        PhoneView: ({ allowedActions, act, problem }: PhoneViewProps) => (
+          <>
+            {allowedActions.includes('SUGGEST') && (
+              <button type="button" onClick={() => act('SUGGEST', { choice: 3 })}>
+                Feld 3 vorschlagen
+              </button>
+            )}
+            {problem && <p role="alert">{problem}</p>}
+          </>
+        ),
         SpectatorView: () => null,
         answerField: { placeholder: 'Name der Kathedrale', maxLength: 80 },
       },
@@ -192,6 +197,21 @@ describe('MatchPage', () => {
     expect(screen.getAllByRole('alert')).toHaveLength(1)
   })
 
+  it('shows the rejection of an answer only once below the answer field while the room admin may also accept answers', async () => {
+    const user = userEvent.setup()
+    const room = withAllowedActions(annaMayAnswer(), ['ANSWER', 'ACCEPT_ANSWER'])
+    const page = renderMatch({ room })
+    await user.type(screen.getByRole('textbox', { name: 'Antwort' }), 'Kölner Dom')
+    await user.click(screen.getByRole('button', { name: 'Abschicken' }))
+
+    page.rerender(matchPage({ room, problem: 'Die Antwort ist zu lang.' }))
+
+    expect(screen.getAllByRole('alert')).toHaveLength(1)
+    expect(
+      within(screen.getByRole('region', { name: 'Eingabe' })).getByRole('alert'),
+    ).toHaveTextContent('Die Antwort ist zu lang.')
+  })
+
   it('shows a player of the test round the buzzer but no answer field', () => {
     renderMatch()
 
@@ -207,6 +227,120 @@ describe('MatchPage', () => {
     await user.click(screen.getByRole('button', { name: 'Feld 3 vorschlagen' }))
 
     expect(onAct).toHaveBeenCalledExactlyOnceWith('SUGGEST', { choice: 3 })
+  })
+
+  it('shows the rejection of an action sent by the phone view of the round type only there', async () => {
+    const user = userEvent.setup()
+    for (const viewer of ['Anna', 'Ben']) {
+      const room = seenBy(withAllowedActions(annaMayAnswer(), ['BUZZ', 'SUGGEST']), viewer)
+      const page = renderMatch({ room })
+      await user.click(screen.getByRole('button', { name: 'Feld 3 vorschlagen' }))
+
+      page.rerender(matchPage({ room, problem: 'Dieser Platz ist schon vergeben.' }))
+
+      expect(screen.getAllByRole('alert')).toHaveLength(1)
+      expect(
+        within(screen.getByRole('region', { name: 'Runde' })).getByRole('alert'),
+      ).toHaveTextContent('Dieser Platz ist schon vergeben.')
+      page.unmount()
+    }
+  })
+
+  it('shows the rejection of an intervention in the control bar while the room admin may accept answers', async () => {
+    const user = userEvent.setup()
+    const room = withAllowedActions(annaMayAnswer(), ['ACCEPT_ANSWER'])
+    const page = renderMatch({ room })
+    await user.click(screen.getByRole('button', { name: 'Anhalten' }))
+
+    page.rerender(matchPage({ room, problem: 'Das Spiel ist schon angehalten.' }))
+
+    expect(screen.getAllByRole('alert')).toHaveLength(1)
+    expect(
+      within(screen.getByRole('region', { name: 'Bedienleiste Raum-Admin' })).getByRole('alert'),
+    ).toHaveTextContent('Das Spiel ist schon angehalten.')
+  })
+
+  it('shows the rejection of a late buzz at the buzzer although the round type offers its own input', async () => {
+    const user = userEvent.setup()
+    for (const viewer of ['Anna', 'Ben']) {
+      const page = renderMatch({
+        room: seenBy(withAllowedActions(annaMayAnswer(), ['BUZZ']), viewer),
+      })
+      await user.click(screen.getByRole('button', { name: 'Buzzer' }))
+
+      page.rerender(
+        matchPage({
+          room: seenBy(withAllowedActions(annaMayAnswer(), ['SUGGEST']), viewer),
+          problem: 'Das ist gerade nicht erlaubt.',
+        }),
+      )
+
+      expect(screen.getAllByRole('alert')).toHaveLength(1)
+      expect(within(screen.getByRole('region', { name: 'Runde' })).queryByRole('alert')).toBeNull()
+      expect(within(screen.getByRole('main')).getByRole('alert')).toHaveTextContent(
+        'Das ist gerade nicht erlaubt.',
+      )
+      page.unmount()
+    }
+  })
+
+  it('brings no sent answer back into the answer field when an intervention is rejected', async () => {
+    const user = userEvent.setup()
+    const room = withAllowedActions(annaMayAnswer(), ['ANSWER'])
+    const page = renderMatch({ room })
+    await user.type(screen.getByRole('textbox', { name: 'Antwort' }), 'Kölner Dom')
+    await user.click(screen.getByRole('button', { name: 'Abschicken' }))
+    const nextView = withAllowedActions(annaMayAnswer(), ['ANSWER'])
+    page.rerender(matchPage({ room: nextView }))
+    await user.click(screen.getByRole('button', { name: 'Anhalten' }))
+
+    page.rerender(matchPage({ room: nextView, problem: 'Das Spiel ist schon angehalten.' }))
+
+    expect(screen.getByRole('textbox', { name: 'Antwort' })).toHaveValue('')
+  })
+
+  it('shows the rejection of an action of the phone view at the platform once the round no longer offers that action', async () => {
+    const user = userEvent.setup()
+    for (const [viewer, placeOfPlatform] of [
+      ['Anna', () => screen.getByRole('region', { name: 'Bedienleiste Raum-Admin' })],
+      ['Ben', () => screen.getByRole('main')],
+    ] as const) {
+      const page = renderMatch({
+        room: seenBy(withAllowedActions(annaMayAnswer(), ['BUZZ', 'SUGGEST']), viewer),
+      })
+      await user.click(screen.getByRole('button', { name: 'Feld 3 vorschlagen' }))
+      const withoutSuggestions = seenBy(withAllowedActions(annaMayAnswer(), ['BUZZ']), viewer)
+      page.rerender(matchPage({ room: withoutSuggestions }))
+
+      page.rerender(
+        matchPage({ room: withoutSuggestions, problem: 'Das ist gerade nicht erlaubt.' }),
+      )
+
+      expect(screen.getAllByRole('alert')).toHaveLength(1)
+      expect(within(screen.getByRole('region', { name: 'Runde' })).queryByRole('alert')).toBeNull()
+      expect(within(placeOfPlatform()).getByRole('alert')).toHaveTextContent(
+        'Das ist gerade nicht erlaubt.',
+      )
+      page.unmount()
+    }
+  })
+
+  it('shows a failed send of the phone view at the platform, not in the phone view or the answer field', async () => {
+    const user = userEvent.setup()
+    for (const viewer of ['Anna', 'Ben']) {
+      const room = seenBy(withAllowedActions(annaMayAnswer(), ['ANSWER', 'SUGGEST']), viewer)
+      const page = renderMatch({ room })
+      await user.click(screen.getByRole('button', { name: 'Feld 3 vorschlagen' }))
+
+      page.rerender(matchPage({ room, problem: NO_CONNECTION }))
+
+      expect(screen.getAllByRole('alert')).toHaveLength(1)
+      expect(within(screen.getByRole('region', { name: 'Runde' })).queryByRole('alert')).toBeNull()
+      expect(
+        within(screen.getByRole('region', { name: 'Eingabe' })).queryByRole('alert'),
+      ).toBeNull()
+      page.unmount()
+    }
   })
 
   it('takes placeholder and length of the answer field from the round type', () => {
@@ -365,7 +499,11 @@ function withRound(changes: Partial<RoundView>): RoomView {
 }
 
 function renderMatch(props: Partial<ComponentProps<typeof MatchPage>> = {}) {
-  return render(
+  return render(matchPage(props))
+}
+
+function matchPage(props: Partial<ComponentProps<typeof MatchPage>> = {}) {
+  return (
     <MatchPage
       room={roomInRound}
       serverClockOffset={0}
@@ -374,6 +512,6 @@ function renderMatch(props: Partial<ComponentProps<typeof MatchPage>> = {}) {
       interventions={ignoredInterventions()}
       settingsControls={ignoredSettingsControls()}
       {...props}
-    />,
+    />
   )
 }

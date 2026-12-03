@@ -19,6 +19,7 @@ export type PhoneViewProps = {
   content: RoundContent
   allowedActions: RoundAction[]
   act: Act
+  problem?: string
 }
 
 export type SpectatorViewProps = {

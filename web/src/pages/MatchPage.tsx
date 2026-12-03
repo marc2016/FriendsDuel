@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { AdminBar, type InterventionControls } from '@/components/AdminBar'
 import { AnswerField } from '@/components/AnswerField'
 import { Buzzer } from '@/components/Buzzer'
@@ -12,7 +13,8 @@ import { RoomSettingsMenu, type SettingsControls } from '@/components/settings/R
 import { Stage } from '@/components/Stage'
 import { StageLights } from '@/components/StageLights'
 import { useRoundStarted } from '@/connection/entrances'
-import type { RoomView } from '@/generated/messages'
+import { NO_CONNECTION } from '@/connection/socket'
+import type { RoomView, RoundAction } from '@/generated/messages'
 import { whoIsAtTurn } from '@/lib/atTurn'
 import { cn } from '@/lib/utils'
 import { viewerIn } from '@/lib/viewer'
@@ -43,6 +45,24 @@ export function MatchPage({
   const ownTeam = room.teams.find((team) => team.players.some((player) => player.self))!.id
   const viewerIsAdmin = viewerIn(room).admin
   const mayAnswer = round.allowedActions.includes('ANSWER')
+  const [sender, setSender] = useState<Sender>()
+  const placeOfProblem = placeOf(sender, problem, round.allowedActions, viewerIsAdmin)
+  const problemAt = (place: Place) => (placeOfProblem === place ? problem : undefined)
+  const platformProblem = problemAt('platform')
+  const actInRoundView: Act = (action, input) => {
+    setSender({ roundView: action })
+    onAct(action, input)
+  }
+  const buzz = () => {
+    setSender('buzzer')
+    onBuzz()
+  }
+  const answer = (text: string) => {
+    setSender('answerField')
+    onAct('ANSWER', { text })
+  }
+  const controlsSending = <T extends Controls>(controls: T) =>
+    reportingSends(controls, () => setSender('controls'))
   const answerField = ROUND_TYPE_BLOCKS[round.roundType]?.answerField ?? DEFAULT_ANSWER_FIELD
 
   return (
@@ -65,7 +85,7 @@ export function MatchPage({
         {match.pause && <PauseNotice pause={match.pause} teams={room.teams} />}
         <section aria-label="Runde" className="relative flex flex-1 flex-col justify-center">
           <RoundStartBand />
-          <RoundPhoneView round={round} act={onAct} />
+          <RoundPhoneView round={round} act={actInRoundView} problem={problemAt('roundView')} />
         </section>
         <div className="flex flex-col gap-2 rounded-lg border bg-card px-4 py-2">
           {!match.pause && <p className="wrap-anywhere">{whoIsAtTurn(room)}</p>}
@@ -78,15 +98,15 @@ export function MatchPage({
             />
           )}
         </div>
-        {problem && !viewerIsAdmin && !mayAnswer && <Problem>{problem}</Problem>}
+        {platformProblem && <Problem>{platformProblem}</Problem>}
         <section aria-label="Eingabe" className="mt-auto flex justify-center pb-2">
-          {round.allowedActions.includes('BUZZ') && <Buzzer team={ownTeam} onBuzz={onBuzz} />}
+          {round.allowedActions.includes('BUZZ') && <Buzzer team={ownTeam} onBuzz={buzz} />}
           {mayAnswer && (
             <AnswerField
               {...answerField}
               view={round}
-              onSubmit={(text) => onAct('ANSWER', { text })}
-              problem={problem}
+              onSubmit={answer}
+              problem={problemAt('answerField')}
             />
           )}
         </section>
@@ -95,12 +115,52 @@ export function MatchPage({
         <div className="mx-auto flex w-full max-w-md flex-col gap-3 px-4 pb-6">
           <AdminBar
             room={room}
-            controls={interventions}
-            problem={mayAnswer ? undefined : problem}
+            controls={controlsSending(interventions)}
+            problem={problemAt('controls')}
           />
-          <RoomSettingsMenu room={room} controls={settingsControls} problem={problem} />
+          <RoomSettingsMenu
+            room={room}
+            controls={controlsSending(settingsControls)}
+            problem={problemAt('controls')}
+          />
         </div>
       )}
     </Stage>
   )
+}
+
+type Sender = { roundView: RoundAction } | 'buzzer' | 'answerField' | 'controls'
+type Place = 'roundView' | 'answerField' | 'controls' | 'platform'
+type Controls = Record<string, (...args: never[]) => void>
+
+// A rejection answers this device's last send, so it appears where that send came from. A failed
+// send or a rejection of unknown origin falls back to the platform's own places.
+function placeOf(
+  sender: Sender | undefined,
+  problem: string | undefined,
+  allowedActions: RoundAction[],
+  viewerIsAdmin: boolean,
+): Place {
+  const fallback = viewerIsAdmin ? 'controls' : 'platform'
+  if (typeof sender === 'object') {
+    // Once its action is gone, the phone view no longer shows the control that sent it.
+    const stillOffered = allowedActions.includes(sender.roundView)
+    return stillOffered && problem !== NO_CONNECTION ? 'roundView' : fallback
+  }
+  if (sender === 'buzzer') return 'platform'
+  if (sender === 'controls') return 'controls'
+  if (allowedActions.includes('ANSWER')) return 'answerField'
+  return fallback
+}
+
+function reportingSends<T extends Controls>(controls: T, onSend: () => void): T {
+  return Object.fromEntries(
+    Object.entries(controls).map(([name, control]) => [
+      name,
+      (...args: never[]) => {
+        onSend()
+        control(...args)
+      },
+    ]),
+  ) as T
 }

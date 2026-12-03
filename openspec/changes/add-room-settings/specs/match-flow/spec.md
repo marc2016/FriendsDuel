@@ -52,7 +52,7 @@ Das System SHALL dem Raum-Admin erlauben, die laufende Runde ohne Wertung zu üb
 - **THEN** endet die Runde ohne Punkte für ein Team
 - **AND** alle Teilnehmer sehen das Ergebnis des Abends
 
-#### Scenario: Punkte dazugeben
+#### Scenario: Punktestand korrigieren
 - **GIVEN** ein Abend läuft und Team Rot steht bei 120 Punkten
 - **WHEN** der Raum-Admin Rot um +20 korrigiert
 - **THEN** sehen alle Teilnehmer Rot bei 140 Punkten
@@ -105,7 +105,7 @@ Das System SHALL dem Raum-Admin erlauben, die laufende Runde ohne Wertung zu üb
 - **AND** das Spiel bleibt unverändert
 
 ### Requirement: Vertrag für Rundentypen
-Das System SHALL Rundentypen über einen einheitlichen Vertrag einbinden, sodass ein neuer Rundentyp ohne Änderung am Ablauf des Abends und am Einstellungsmenü spielbar wird. Ein Rundentyp bestimmt, wer gerade handeln darf, was jeder Empfänger sieht und wie viele Punkte jedes Team am Ende der Runde erhält. Er bringt außerdem seine Einstellungen mit: sinnvolle Standardwerte, die Prüfung, welche Einstellungen erlaubt sind, und ein Formular, um sie einzustellen. Punktestand, Multiplikator, Zeitüberwachung und Reihenfolge der Runden SHALL allein die Plattform führen.
+Das System SHALL Rundentypen über einen einheitlichen Vertrag einbinden, sodass ein neuer Rundentyp ohne Änderung am Ablauf des Abends und am Einstellungsmenü spielbar wird. Ein Rundentyp bestimmt, wer gerade handeln darf, was jeder Empfänger sieht, welche Einstellungen er hat und wie viele Punkte jedes Team am Ende der Runde erhält. Punktestand, Multiplikator, Zeitüberwachung und Reihenfolge der Runden SHALL allein die Plattform führen.
 
 #### Scenario: Neuer Rundentyp erscheint in der Auswahl
 - **GIVEN** ein weiterer Rundentyp wurde bereitgestellt
@@ -123,13 +123,21 @@ Das System SHALL Rundentypen über einen einheitlichen Vertrag einbinden, sodass
 - **WHEN** dieser Spieler dennoch eine Aktion ausführt
 - **THEN** wird die Aktion nicht gewertet
 
+## ADDED Requirements
+
+### Requirement: Rundentypen bringen ihre Einstellungen mit
+Das System SHALL von jedem Rundentyp verlangen, dass er seine Einstellungen selbst mitbringt: sinnvolle Standardwerte, eine Prüfung, welche Einstellungen erlaubt sind, mit verständlicher Meldung bei Ablehnung, und ein Formular zum Einstellen. Zeitlimits einer Runde SHALL zu diesen Einstellungen gehören, wenn der Rundentyp sie einstellbar macht.
+
+#### Scenario: Standardwerte sind spielbar
+- **GIVEN** ein Rundentyp ist bereitgestellt
+- **WHEN** der Raum-Admin ihn mit den Standardeinstellungen in die Playlist aufnimmt und den Abend startet
+- **THEN** lässt sich die Runde ohne weitere Einstellung spielen
+
 #### Scenario: Rundentyp lehnt Einstellungen ab
 - **GIVEN** ein Rundentyp erlaubt für eine Einstellung nur bestimmte Werte
 - **WHEN** jemand für einen Eintrag dieses Rundentyps einen anderen Wert übermittelt, auch am Formular vorbei
 - **THEN** wird die Änderung mit der Meldung des Rundentyps abgelehnt
 - **AND** der Eintrag behält seine bisherigen Einstellungen
-
-## ADDED Requirements
 
 ### Requirement: Einstellungen je Playlist-Eintrag
 Das System SHALL dem Raum-Admin erlauben, die Einstellungen eines Playlist-Eintrags in der Lobby jederzeit zu ändern. Die Einstellungen gelten nur für diesen Eintrag und werden mit seinem Rundentyp geprüft. Mit dem Start des Abends SHALL die Einstellungen aller Einträge bis zur Rückkehr in die Lobby feststehen, damit sich die Regeln einer Runde nicht ändern.

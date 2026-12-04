@@ -31,7 +31,7 @@
 
 ## 5. Im Compose-Betrieb spielt ein Abend eine Runde „Filmplakate“ über die eine Adresse
 
-- [ ] 5.1 Die Compose-Tests starten zusätzlich die nachgebaute TMDB-Schnittstelle als eigenen Dienst über eine Override-Datei in `web/e2e-compose/` und richten `server` mit Schlüssel und Basisadressen darauf ein. Ein Test spielt ein Plakat bis zur Auflösung und lädt die Plakatbilder über `/poster-images/` von `web` (design.md, Entscheidungen 9 und 10). Prüfbar daran, dass `npm run e2e:compose` mit diesem Test besteht und die übrigen Compose-Tests unverändert bestehen.
+- [x] 5.1 Die Compose-Tests starten zusätzlich die nachgebaute TMDB-Schnittstelle als eigenen Dienst über eine Override-Datei in `web/e2e-compose/` und richten `server` mit Schlüssel und Basisadressen darauf ein. Ein Test spielt ein Plakat bis zur Auflösung und lädt die Plakatbilder über `/poster-images/` von `web` (design.md, Entscheidungen 9 und 10). Prüfbar daran, dass `npm run e2e:compose` mit diesem Test besteht und die übrigen Compose-Tests unverändert bestehen.
 
 ## Workflow follow-up
 

@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import { createServer, type ServerResponse } from 'node:http'
 
-// A stand-in for TMDB in browser tests: a few known movies and their posters, no key check.
+// A stand-in for TMDB in browser and Compose tests: a few known movies and their posters, no key check.
 
 export const FAKE_TMDB_PORT = 8091
 

@@ -1,5 +1,7 @@
 import { expect, test, type Browser, type Page } from '@playwright/test'
+import { FAKE_MOVIES } from '../e2e/fakeTmdb'
 import {
+  addPosterRound,
   addTestRound,
   closeOpenDevices,
   followInvitation,
@@ -9,19 +11,25 @@ import {
   playersIn,
   roomCode,
   scoreboardOf,
+  switchHelpOff,
 } from '../e2e/lobby'
 import { SITE_ADMIN_SECRET } from '../e2e/siteAdminSecret'
 import { addressOfWeb, compose, recreateWebWithNewAddress, signInFromAnotherDevice } from './stack'
 
 test.afterEach(closeOpenDevices)
 
-async function startEveningOfAnnaAndBen(browser: Browser) {
+async function seatAnnaAndBen(browser: Browser) {
   const anna = await phone(browser)
   const ben = await phone(browser)
   await openRoom(anna, 'Anna', 'Rot')
   await followInvitation(ben, anna)
   await joinRoom(ben, 'Ben', 'Blau')
   await expect(playersIn(anna, 'Blau')).toHaveText(['Ben'])
+  return { anna, ben }
+}
+
+async function startEveningOfAnnaAndBen(browser: Browser) {
+  const { anna, ben } = await seatAnnaAndBen(browser)
   const code = await roomCode(anna).textContent()
   await addTestRound(anna, 30)
   await anna.getByRole('button', { name: 'Abend starten' }).click()
@@ -116,5 +124,40 @@ test('after a restart of only the web container the phones are back in the same 
   await ben.getByRole('button', { name: 'Buzzer' }).click()
   for (const page of [anna, ben]) {
     await expect(page.getByRole('heading', { name: 'Blau gewinnt' })).toBeVisible()
+  }
+})
+
+test('two browsers play a poster over the one address until it resolves unsolved, with the poster images coming from the web container', async ({
+  browser,
+  request,
+}) => {
+  const { anna, ben } = await seatAnnaAndBen(browser)
+  await addPosterRound(anna, { posterCount: 1, secondsUntilSharp: 10 })
+  await switchHelpOff(anna, 0)
+
+  await anna.getByRole('button', { name: 'Abend starten' }).click()
+
+  const poster = anna.getByRole('img', { name: 'Plakat 1 von 1' })
+  await expect(poster).toBeVisible()
+  await expect
+    .poll(() => poster.evaluate((image: HTMLImageElement) => image.naturalWidth))
+    .toBeGreaterThan(0)
+  const address = (await poster.getAttribute('src'))!
+  expect(address).toMatch(/^\/poster-images\//)
+  const image = await request.get(address)
+  expect(image.status()).toBe(200)
+  expect(image.headers()['content-type']).toBe('image/jpeg')
+
+  const titles = FAKE_MOVIES.map((movie) => movie.title)
+  for (const page of [anna, ben]) {
+    await expect(page.getByRole('heading', { name: new RegExp(titles.join('|')) })).toBeVisible({
+      timeout: 25_000,
+    })
+  }
+  for (const page of [anna, ben]) {
+    await expect(page.getByRole('heading', { name: 'Unentschieden' })).toBeVisible({
+      timeout: 10_000,
+    })
+    await expect(scoreboardOf(page)).toHaveText(/Rot\s*0.*Blau\s*0/)
   }
 })

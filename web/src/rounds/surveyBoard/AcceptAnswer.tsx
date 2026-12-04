@@ -13,7 +13,12 @@ export function AcceptAnswer({ correction, onAccept, problem }: AcceptAnswerProp
   const [choosing, setChoosing] = useState(false)
   return (
     <div className="flex flex-col gap-2">
-      <Button type="button" variant="outline" onClick={() => setChoosing(true)}>
+      <Button
+        type="button"
+        variant="outline"
+        aria-expanded={choosing}
+        onClick={() => setChoosing(!choosing)}
+      >
         Doch richtig
       </Button>
       {choosing && (

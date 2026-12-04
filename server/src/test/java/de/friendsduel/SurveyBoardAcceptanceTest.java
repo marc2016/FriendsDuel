@@ -31,6 +31,11 @@ class SurveyBoardAcceptanceTest {
       {"questions":2,"category":null,"categoryName":null,"boardSize":null,"buzzSeconds":15,
        "faceoffAnswerSeconds":25,"turnSeconds":40,"stealSeconds":60,"stealEnabled":true}
       """;
+  private static final String ONE_QUESTION =
+      """
+      {"questions":1,"category":null,"categoryName":null,"boardSize":null,"buzzSeconds":15,
+       "faceoffAnswerSeconds":25,"turnSeconds":40,"stealSeconds":60,"stealEnabled":true}
+      """;
   private static final String THREE_QUESTIONS_OF_3_ANSWERS_WITHOUT_STEALING =
       """
       {"questions":3,"category":null,"categoryName":null,"boardSize":3,"buzzSeconds":15,
@@ -285,7 +290,8 @@ class SurveyBoardAcceptanceTest {
       anna.pauseEvening();
       viewWhere(anna, view -> !view.get("match").get("pause").isNull());
       anna.actInRound("ACCEPT_ANSWER", null, 2);
-      anna.nextRejection();
+      assertThat(anna.nextRejection().get("message").asString())
+          .isEqualTo("Das Spiel ist angehalten.");
       anna.resumeEvening();
       viewWhere(anna, view -> view.get("match").get("pause").isNull());
 
@@ -313,6 +319,193 @@ class SurveyBoardAcceptanceTest {
         assertNothingHiddenIn(device.everythingReceived(), current, later);
       }
     }
+  }
+
+  @Test
+  void answerOfBenAtTurnWhilePausedIsNotJudgedAndAfterResumingBenIsAtTurnWith12SecondsLeft()
+      throws Exception {
+    try (var anna = BrowserConnection.open(port);
+        var ben = BrowserConnection.open(port);
+        var screen = BrowserConnection.open(port)) {
+      startSurveyBoardOfAnnaInRedAndBenInBlueWatchedByAScreen(anna, ben, screen, TWO_QUESTIONS);
+      List<JsonNode> asked = questionsAskedLast();
+      time.advanceBy(INTRO);
+      JsonNode buzzing = viewWhere(ben, view -> phaseIn(view).equals("BUZZING"));
+      JsonNode current = questionWithText(asked, contentIn(buzzing).get("question").asString());
+      ben.actInRound("BUZZ", null, null);
+      viewWhere(ben, view -> phaseIn(view).equals("FACEOFF_ANSWER"));
+      ben.actInRound("ANSWER", answerAt(current, 1).get("text").asString(), null);
+      viewWhere(ben, view -> phaseIn(view).equals("VERDICT"));
+      time.advanceBy(VERDICT);
+      viewWhere(ben, view -> phaseIn(view).equals("TEAM_TURN"));
+      time.advanceBy(Duration.ofSeconds(28));
+      anna.pauseEvening();
+      viewWhere(ben, view -> !view.get("match").get("pause").isNull());
+      anna.skipEverythingSoFar();
+
+      ben.actInRound("ANSWER", answerAt(current, 2).get("text").asString(), null);
+
+      assertThat(ben.nextRejection().get("message").asString())
+          .isEqualTo("Das Spiel ist angehalten.");
+      anna.expectNoFurtherMessage();
+      time.advanceBy(Duration.ofMinutes(1));
+      anna.resumeEvening();
+      JsonNode resumed = viewWhere(ben, view -> view.get("match").get("pause").isNull());
+      assertThat(phaseIn(resumed)).isEqualTo("TEAM_TURN");
+      assertThat(contentIn(resumed).get("actor").asString()).isEqualTo("Ben");
+      assertThat(contentIn(resumed).get("slots").get(1).get("revealed").asBoolean()).isFalse();
+      assertThat(allowedActionsIn(resumed)).contains("ANSWER");
+      assertThat(remainingTimeIn(resumed)).isEqualTo(Duration.ofSeconds(12));
+    }
+  }
+
+  @Test
+  void removingBenAtTurnInTeamPlayCountsAsHisTimeRunningOutAndBenNeverComesAgainInTheQuestion()
+      throws Exception {
+    try (var anna = BrowserConnection.open(port);
+        var ben = BrowserConnection.open(port);
+        var carla = BrowserConnection.open(port);
+        var cem = BrowserConnection.open(port)) {
+      String code = anna.openRoom("Anna");
+      ben.joinRoom(code, "Ben", "RED");
+      carla.joinRoom(code, "Carla", "RED");
+      cem.joinRoom(code, "Cem", "BLUE");
+      anna.addPlaylistEntry("surveyBoard", TWO_QUESTIONS);
+      anna.startEvening();
+      for (var device : new BrowserConnection[] {anna, ben, carla, cem}) {
+        device.nextMessageOfType("roundStarted");
+      }
+      List<JsonNode> asked = questionsAskedLast();
+      time.advanceBy(INTRO);
+      JsonNode buzzing = viewWhere(anna, view -> phaseIn(view).equals("BUZZING"));
+      JsonNode current = questionWithText(asked, contentIn(buzzing).get("question").asString());
+      anna.actInRound("BUZZ", null, null);
+      viewWhere(anna, view -> phaseIn(view).equals("FACEOFF_ANSWER"));
+      anna.actInRound("ANSWER", answerAt(current, 1).get("text").asString(), null);
+      viewWhere(anna, view -> phaseIn(view).equals("VERDICT"));
+      time.advanceBy(VERDICT);
+      JsonNode benAtTurn = viewWhere(carla, view -> phaseIn(view).equals("TEAM_TURN"));
+      assertThat(contentIn(benAtTurn).get("actor").asString()).isEqualTo("Ben");
+      for (var device : List.of(anna, cem)) {
+        viewWhere(device, view -> phaseIn(view).equals("TEAM_TURN"));
+      }
+
+      anna.removePlayer("Ben");
+
+      for (var device : List.of(anna, carla, cem)) {
+        JsonNode verdict = contentIn(viewWhere(device, view -> phaseIn(view).equals("VERDICT")));
+        assertThat(verdict.get("lastResult").get("player").asString()).isEqualTo("Ben");
+        assertThat(verdict.get("lastResult").get("outcome").asString()).isEqualTo("TIME_UP");
+        assertThat(verdict.get("strikes").asInt()).isEqualTo(1);
+      }
+      time.advanceBy(VERDICT);
+      JsonNode carlaAtTurn = viewWhere(carla, view -> phaseIn(view).equals("TEAM_TURN"));
+      assertThat(contentIn(carlaAtTurn).get("actor").asString()).isEqualTo("Carla");
+      carla.actInRound("ANSWER", answerAt(current, 2).get("text").asString(), null);
+      viewWhere(carla, view -> phaseIn(view).equals("VERDICT"));
+      time.advanceBy(VERDICT);
+      JsonNode annaAtTurn = viewWhere(carla, view -> phaseIn(view).equals("TEAM_TURN"));
+      assertThat(contentIn(annaAtTurn).get("actor").asString()).isEqualTo("Anna");
+      anna.actInRound("ANSWER", answerAt(current, 3).get("text").asString(), null);
+      viewWhere(carla, view -> phaseIn(view).equals("VERDICT"));
+      time.advanceBy(VERDICT);
+      JsonNode carlaAgain = viewWhere(carla, view -> phaseIn(view).equals("TEAM_TURN"));
+      assertThat(contentIn(carlaAgain).get("actor").asString()).isEqualTo("Carla");
+    }
+  }
+
+  @Test
+  void fritzJoiningRedDuringTheRoundIsNeitherAtTurnNorMaySuggestButPlaysInTheNextRound()
+      throws Exception {
+    try (var anna = BrowserConnection.open(port);
+        var ben = BrowserConnection.open(port);
+        var fritz = BrowserConnection.open(port)) {
+      String code = anna.openRoom("Anna");
+      ben.joinRoom(code, "Ben", "BLUE");
+      anna.addPlaylistEntry("surveyBoard", ONE_QUESTION);
+      anna.addPlaylistEntry("surveyBoard", ONE_QUESTION);
+      anna.startEvening();
+      for (var device : new BrowserConnection[] {anna, ben}) {
+        device.nextMessageOfType("roundStarted");
+      }
+      List<JsonNode> asked = questionsAskedLast();
+      time.advanceBy(INTRO);
+      JsonNode buzzing = viewWhere(ben, view -> phaseIn(view).equals("BUZZING"));
+      JsonNode current = questionWithText(asked, contentIn(buzzing).get("question").asString());
+
+      fritz.joinRoom(code, "Fritz", "RED");
+
+      ben.actInRound("BUZZ", null, null);
+      viewWhere(ben, view -> phaseIn(view).equals("FACEOFF_ANSWER"));
+      ben.actInRound("ANSWER", answerAt(current, 1).get("text").asString(), null);
+      viewWhere(ben, view -> phaseIn(view).equals("VERDICT"));
+      time.advanceBy(VERDICT);
+      threeWrongAnswersBy(ben);
+      JsonNode annaSeesStealing = viewWhere(anna, view -> phaseIn(view).equals("STEALING"));
+      JsonNode fritzSeesStealing = viewWhere(fritz, view -> phaseIn(view).equals("STEALING"));
+      assertThat(allowedActionsIn(annaSeesStealing)).contains("SUGGEST", "ANSWER");
+      assertThat(allowedActionsIn(fritzSeesStealing)).isEmpty();
+      fritz.actInRound("SUGGEST", "Zzzz Vorschlag", null);
+      fritz.nextRejection();
+      anna.actInRound("ANSWER", "Zzzz Quatsch", null);
+      viewWhere(anna, view -> phaseIn(view).equals("VERDICT"));
+      time.advanceBy(VERDICT);
+      JsonNode afterTheSteal;
+      do {
+        time.advanceBy(REVEAL_END);
+        afterTheSteal = anna.nextView();
+      } while (!afterTheSteal.get("phase").asString().equals("ROUND_BREAK"));
+
+      anna.startNextRound();
+
+      fritz.nextMessageOfType("roundStarted");
+      time.advanceBy(INTRO);
+      JsonNode nextRound =
+          viewWhere(
+              fritz,
+              view ->
+                  view.get("match").get("round").get("number").asInt() == 2
+                      && phaseIn(view).equals("BUZZING"));
+      assertThat(contentIn(nextRound).get("front").get("RED").asString()).isEqualTo("Fritz");
+      assertThat(allowedActionsIn(nextRound)).contains("BUZZ");
+    }
+  }
+
+  @Test
+  void annasMissInTheDuelAcceptedAsTheTopAnswerGivesRedControlOnceTheVerdictIsOver()
+      throws Exception {
+    try (var anna = BrowserConnection.open(port);
+        var ben = BrowserConnection.open(port);
+        var screen = BrowserConnection.open(port)) {
+      startSurveyBoardOfAnnaInRedAndBenInBlueWatchedByAScreen(anna, ben, screen, TWO_QUESTIONS);
+      time.advanceBy(INTRO);
+      viewWhere(anna, view -> phaseIn(view).equals("BUZZING"));
+      anna.actInRound("BUZZ", null, null);
+      viewWhere(anna, view -> phaseIn(view).equals("FACEOFF_ANSWER"));
+      anna.actInRound("ANSWER", "Zzzz Quatsch", null);
+      viewWhere(anna, view -> phaseIn(view).equals("VERDICT"));
+
+      anna.actInRound("ACCEPT_ANSWER", null, 1);
+
+      viewWhere(
+          anna,
+          view ->
+              !contentIn(view).get("lastResult").isNull()
+                  && contentIn(view)
+                      .get("lastResult")
+                      .get("outcome")
+                      .asString()
+                      .equals("ACCEPTED"));
+      time.advanceBy(VERDICT);
+      JsonNode teamTurn = viewWhere(anna, view -> phaseIn(view).equals("TEAM_TURN"));
+      assertThat(contentIn(teamTurn).get("controlTeam").asString()).isEqualTo("RED");
+      assertThat(contentIn(teamTurn).get("actor").asString()).isEqualTo("Anna");
+    }
+  }
+
+  private static Duration remainingTimeIn(JsonNode view) {
+    return Duration.ofMillis(
+        view.get("match").get("round").get("deadline").asLong() - view.get("serverTime").asLong());
   }
 
   private static List<String> allowedActionsIn(JsonNode view) {

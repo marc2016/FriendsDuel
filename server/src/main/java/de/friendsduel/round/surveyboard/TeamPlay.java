@@ -4,7 +4,6 @@ import de.friendsduel.room.Nickname;
 import de.friendsduel.room.Team;
 import de.friendsduel.round.RoundEffect.ForEveryone;
 import de.friendsduel.round.RoundEvent.PlayerActed;
-import de.friendsduel.round.RoundEvent.PlayerLeft;
 import de.friendsduel.round.RoundEvent.TimeUp;
 import de.friendsduel.round.RoundStep;
 import de.friendsduel.round.surveyboard.AnswerMatcher.AlreadyRevealed;
@@ -38,21 +37,22 @@ final class TeamPlay {
 
   RoundStep<SurveyBoard> answered(TeamTurn turn, PlayerActed acted) {
     BoardQuestion question = round.currentQuestion();
-    return switch (AnswerMatcher.match(acted.input().text(), question.answers(), turn.revealed())) {
-      case Hit hit -> hit(turn, acted.player(), acted.input().text(), hit.position(), acted.at());
+    String input = SurveyBoard.typedIn(acted);
+    return switch (AnswerMatcher.match(input, question.answers(), turn.revealed())) {
+      case Hit hit -> hit(turn, acted.player(), input, hit.position(), acted.at());
       case NoMatch noMatch ->
           struck(
               turn,
-              new Result(acted.player(), acted.input().text(), SurveyBoardOutcome.STRIKE, null),
+              new Result(acted.player(), input, SurveyBoardOutcome.STRIKE, null),
               acted.at().plus(SurveyBoard.VERDICT),
-              round.correctionFor(acted.player(), acted.input().text()));
+              round.correctionFor(acted.player(), input));
       case AlreadyRevealed alreadyRevealed ->
           round.stayingAfterAlreadyRevealed(acted, alreadyRevealed);
     };
   }
 
   RoundStep<SurveyBoard> hit(
-      TeamTurn turn, Nickname player, @Nullable String input, int position, Instant at) {
+      TeamTurn turn, Nickname player, String input, int position, Instant at) {
     Instant verdictEnds = at.plus(SurveyBoard.VERDICT);
     List<Integer> revealed = SurveyBoard.appended(turn.revealed(), position);
     if (revealed.size() == round.currentQuestion().answers().size()) {
@@ -84,15 +84,16 @@ final class TeamPlay {
   }
 
   RoundStep<SurveyBoard> submitted(Stealing stealing, PlayerActed acted) {
-    Match match = matchWhileStealing(stealing, acted.input().text());
+    String input = SurveyBoard.typedIn(acted);
+    Match match = matchWhileStealing(stealing, input);
     if (match instanceof AlreadyRevealed alreadyRevealed) {
       return round.stayingAfterAlreadyRevealed(acted, alreadyRevealed);
     }
-    return stealJudged(stealing, acted.player(), acted.input().text(), acted.at(), match);
+    return stealJudged(stealing, acted.player(), input, acted.at(), match);
   }
 
   private RoundStep<SurveyBoard> stealJudged(
-      Stealing stealing, Nickname player, @Nullable String input, Instant at, Match match) {
+      Stealing stealing, Nickname player, String input, Instant at, Match match) {
     Instant verdictEnds = at.plus(SurveyBoard.VERDICT);
     return switch (match) {
       case Hit hit -> stolen(stealing, player, input, hit.position(), at);
@@ -113,7 +114,7 @@ final class TeamPlay {
   }
 
   RoundStep<SurveyBoard> stolen(
-      Stealing stealing, Nickname player, @Nullable String input, int position, Instant at) {
+      Stealing stealing, Nickname player, String input, int position, Instant at) {
     Instant verdictEnds = at.plus(SurveyBoard.VERDICT);
     List<Integer> revealed = SurveyBoard.appended(stealing.revealed(), position);
     return round.wonBy(
@@ -127,13 +128,14 @@ final class TeamPlay {
             verdictEnds));
   }
 
-  private Match matchWhileStealing(Stealing stealing, @Nullable String input) {
+  private Match matchWhileStealing(Stealing stealing, String input) {
     return AnswerMatcher.match(input, round.currentQuestion().answers(), stealing.revealed());
   }
 
   RoundStep<SurveyBoard> suggested(Stealing stealing, PlayerActed acted) {
     return RoundStep.withoutEffects(
-        round.with(stealing.withSuggestion(new Suggestion(acted.player(), acted.input().text()))));
+        round.with(
+            stealing.withSuggestion(new Suggestion(acted.player(), SurveyBoard.typedIn(acted)))));
   }
 
   RoundStep<SurveyBoard> stealTimeUp(Stealing stealing, Instant at) {
@@ -167,18 +169,6 @@ final class TeamPlay {
 
   private static String sameAnswer(Suggestion suggestion) {
     return AnswerText.of(suggestion.text()).together();
-  }
-
-  RoundStep<SurveyBoard> left(Stealing stealing, PlayerLeft left) {
-    SurveyBoard withoutLeft = round.without(left.player());
-    if (!left.player().equals(stealing.submitter())) {
-      return RoundStep.withoutEffects(withoutLeft);
-    }
-    Nickname next = round.nextInTeamAfter(left.player());
-    if (next.equals(left.player())) {
-      return new TeamPlay(withoutLeft).stealTimeUp(stealing, left.at());
-    }
-    return RoundStep.withoutEffects(withoutLeft.with(stealing.withSubmitter(next)));
   }
 
   private RoundStep<SurveyBoard> keptByControlTeam(

@@ -120,6 +120,14 @@ sealed interface QuestionPlay {
       return SurveyBoardPhase.FACEOFF_ANSWER;
     }
 
+    FaceoffAnswer withFront(Map<Team, Nickname> movedUp) {
+      return new FaceoffAnswer(movedUp, faceoff, firstTry, actor, revealed, timeLimit);
+    }
+
+    FaceoffAnswer withActor(Nickname next) {
+      return new FaceoffAnswer(front, faceoff, firstTry, next, revealed, timeLimit);
+    }
+
     @Override
     public Optional<Nickname> actorAtTurn() {
       return Optional.of(actor);
@@ -191,6 +199,14 @@ sealed interface QuestionPlay {
       return SurveyBoardPhase.TEAM_TURN;
     }
 
+    TeamTurn withFront(Map<Team, Nickname> movedUp) {
+      return new TeamTurn(movedUp, controlTeam, actor, revealed, strikes, timeLimit);
+    }
+
+    TeamTurn withActor(Nickname next) {
+      return new TeamTurn(front, controlTeam, next, revealed, strikes, timeLimit);
+    }
+
     @Override
     public Optional<Nickname> actorAtTurn() {
       return Optional.of(actor);
@@ -219,6 +235,11 @@ sealed interface QuestionPlay {
     @Override
     public SurveyBoardPhase phase() {
       return SurveyBoardPhase.STEALING;
+    }
+
+    Stealing withFront(Map<Team, Nickname> movedUp) {
+      return new Stealing(
+          movedUp, controlTeam, stealingTeam, submitter, revealed, strikes, suggestions, timeLimit);
     }
 
     Stealing withSubmitter(Nickname next) {
@@ -266,6 +287,10 @@ sealed interface QuestionPlay {
     @Override
     public SurveyBoardPhase phase() {
       return SurveyBoardPhase.REVEAL;
+    }
+
+    Reveal withFront(Map<Team, Nickname> movedUp) {
+      return new Reveal(movedUp, controlTeam, strikes, revealed, uncovered, until);
     }
 
     @Override

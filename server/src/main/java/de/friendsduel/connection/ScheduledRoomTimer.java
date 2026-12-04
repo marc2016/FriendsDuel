@@ -29,8 +29,8 @@ class ScheduledRoomTimer implements RoomTimer, AutoCloseable {
     try {
       executor.schedule(
           () -> runLoggingFailure(action),
-          Duration.between(clock.instant(), moment).toMillis(),
-          TimeUnit.MILLISECONDS);
+          Duration.between(clock.instant(), moment).toNanos(),
+          TimeUnit.NANOSECONDS);
     } catch (RejectedExecutionException shuttingDown) {
       // Rooms are saved on shutdown and their deadlines scheduled again after the restart.
     }

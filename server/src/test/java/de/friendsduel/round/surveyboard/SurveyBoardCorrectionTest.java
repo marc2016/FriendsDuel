@@ -190,6 +190,20 @@ class SurveyBoardCorrectionTest {
   }
 
   @Test
+  void carlaTypingAnAlreadyRevealedAnswerIsNotJudgedSoBensAnswerCanStillBeAccepted() {
+    SurveyBoard carlaAtTurn =
+        judged(redInControlAfterAnnaFoundTheTopAnswer(), answer(BEN, "Morgenkaffee", TEAM_PLAY));
+
+    SurveyBoard alreadyRevealed =
+        handled(carlaAtTurn, answer(CARLA, "Schlummertaste", TEAM_PLAY.plusSeconds(10)));
+
+    assertThat(viewOf(alreadyRevealed).lastResult().outcome())
+        .isEqualTo(SurveyBoardOutcome.ALREADY_REVEALED);
+    assertThat(surveyBoard.allows(alreadyRevealed, ROOM_ADMIN, RoundAction.ACCEPT_ANSWER)).isTrue();
+    assertThat(viewOf(alreadyRevealed).correction()).isEqualTo(viewOf(carlaAtTurn).correction());
+  }
+
+  @Test
   void whenBensTimeRunsOutWithoutInputThereIsNoAnswerToAccept() {
     SurveyBoard benAtTurn = redInControlAfterAnnaFoundTheTopAnswer();
 

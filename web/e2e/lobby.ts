@@ -123,3 +123,24 @@ export function scoreboardOf(page: Page) {
 export function roundStartBandOf(page: Page) {
   return page.getByTestId('round-start-band')
 }
+
+type SurveyBoardChanges = { questions: number; boardSize: number; stealEnabled: boolean }
+
+export async function addSurveyBoard(page: Page, changes: SurveyBoardChanges) {
+  const menu = await openSettings(page, 'Playlist')
+  const entries = menu.getByRole('listitem')
+  const position = await entries.count()
+  await menu.getByLabel('Rundentyp').selectOption({ label: 'Umfragebrett' })
+  await menu.getByRole('button', { name: 'Zur Playlist hinzufügen' }).click()
+  await expect(entries).toHaveCount(position + 1)
+  const round = (await showSettingsSection(page, 'Spiele')).getByRole('listitem').nth(position)
+  await round.getByLabel('Zahl der Fragen').fill(String(changes.questions))
+  await round.getByLabel('Antworten auf dem Brett').selectOption(String(changes.boardSize))
+  await round.getByLabel('Klauen erlaubt').setChecked(changes.stealEnabled)
+  await round.getByRole('button', { name: `Runde ${position + 1} übernehmen` }).click()
+  const questions = changes.questions === 1 ? '1 Frage' : `${changes.questions} Fragen`
+  await expect(
+    (await showSettingsSection(page, 'Playlist')).getByRole('listitem').nth(position),
+  ).toContainText(questions)
+  await closeSettings(page)
+}

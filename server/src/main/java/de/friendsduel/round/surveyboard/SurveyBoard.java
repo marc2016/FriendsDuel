@@ -38,6 +38,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.Set;
 import java.util.SplittableRandom;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
@@ -47,6 +48,7 @@ import org.jspecify.annotations.Nullable;
 record SurveyBoard(
     SurveyBoardSettings settings,
     Map<Team, List<Nickname>> teams,
+    Set<Nickname> removed,
     List<BoardQuestion> questions,
     int questionIndex,
     QuestionPlay play,
@@ -75,7 +77,8 @@ record SurveyBoard(
       Instant at,
       long seed) {
     SurveyBoard round =
-        new SurveyBoard(settings, teams, questions, 0, new Done(), seed, 0, Map.of(), null, null);
+        new SurveyBoard(
+            settings, teams, Set.of(), questions, 0, new Done(), seed, 0, Map.of(), null, null);
     return questions.isEmpty() ? round : round.startingQuestion(0, at);
   }
 
@@ -89,6 +92,9 @@ record SurveyBoard(
         && acted.action() == RoundAction.ACCEPT_ANSWER
         && correction != null) {
       return correction.accepted(this, Objects.requireNonNull(acted.input().choice()), acted.at());
+    }
+    if (event instanceof PlayerLeft left) {
+      return new PlayerRemoval(this, left.player()).removed(left.at());
     }
     return switch (play) {
       case Intro intro when event instanceof WakeUp wakeUp ->
@@ -121,8 +127,6 @@ record SurveyBoard(
           new TeamPlay(this).suggested(stealing, acted);
       case Stealing stealing when event instanceof TimeUp timeUp ->
           new TeamPlay(this).stealTimeUp(stealing, timeUp.at());
-      case Stealing stealing when event instanceof PlayerLeft left ->
-          new TeamPlay(this).left(stealing, left);
       case Reveal reveal when event instanceof WakeUp wakeUp -> revealStep(reveal, wakeUp.at());
       case Verdict verdict when event instanceof WakeUp wakeUp ->
           RoundStep.withoutEffects(with(verdict.next()));
@@ -143,26 +147,25 @@ record SurveyBoard(
 
   private RoundStep<SurveyBoard> faceoffAnswered(FaceoffAnswer answer, PlayerActed acted) {
     Instant verdictEnds = acted.at().plus(VERDICT);
-    return switch (AnswerMatcher.match(
-        acted.input().text(), currentQuestion().answers(), answer.revealed())) {
-      case Hit hit ->
-          faceoffHit(answer, acted.player(), acted.input().text(), hit.position(), acted.at());
+    String input = typedIn(acted);
+    return switch (AnswerMatcher.match(input, currentQuestion().answers(), answer.revealed())) {
+      case Hit hit -> faceoffHit(answer, acted.player(), input, hit.position(), acted.at());
       case NoMatch noMatch ->
           shownWithoutHit(
-              new Result(acted.player(), acted.input().text(), SurveyBoardOutcome.MISS, null),
+              new Result(acted.player(), input, SurveyBoardOutcome.MISS, null),
               afterFaceoffTry(
                   answer,
                   FaceoffTry.missedBy(teamOf(acted.player())),
                   answer.revealed(),
                   verdictEnds),
               verdictEnds,
-              correctionFor(acted.player(), acted.input().text()));
+              correctionFor(acted.player(), input));
       case AlreadyRevealed alreadyRevealed -> stayingAfterAlreadyRevealed(acted, alreadyRevealed);
     };
   }
 
   RoundStep<SurveyBoard> faceoffHit(
-      FaceoffAnswer answer, Nickname player, @Nullable String input, int position, Instant at) {
+      FaceoffAnswer answer, Nickname player, String input, int position, Instant at) {
     Instant verdictEnds = at.plus(VERDICT);
     return shownAsHit(
         player,
@@ -290,17 +293,13 @@ record SurveyBoard(
         withResult(
             new Result(
                 acted.player(),
-                acted.input().text(),
+                typedIn(acted),
                 SurveyBoardOutcome.ALREADY_REVEALED,
                 alreadyRevealed.position())));
   }
 
   RoundStep<SurveyBoard> shownAsHit(
-      Nickname player,
-      @Nullable String input,
-      int position,
-      QuestionPlay next,
-      Instant verdictEnds) {
+      Nickname player, String input, int position, QuestionPlay next, Instant verdictEnds) {
     return new RoundStep<>(
         showingVerdict(
             next, verdictEnds, new Result(player, input, SurveyBoardOutcome.HIT, position), null),
@@ -333,7 +332,12 @@ record SurveyBoard(
 
   Nickname nextInTeamAfter(Nickname player) {
     List<Nickname> order = teams.get(teamOf(player));
-    return order.get((order.indexOf(player) + 1) % order.size());
+    int position = order.indexOf(player);
+    return IntStream.rangeClosed(1, order.size())
+        .mapToObj(step -> order.get((position + step) % order.size()))
+        .filter(not(removed::contains))
+        .findFirst()
+        .orElse(player);
   }
 
   private Team teamOf(Nickname player) {
@@ -370,7 +374,7 @@ record SurveyBoard(
       case BUZZ -> play instanceof Buzzing buzzing && buzzing.front().containsValue(player);
       case ANSWER -> play.actorAtTurn().filter(player::equals).isPresent();
       case SUGGEST ->
-          play instanceof Stealing stealing && teams.get(stealing.stealingTeam()).contains(player);
+          play instanceof Stealing stealing && playing(stealing.stealingTeam()).contains(player);
       case ACCEPT_ANSWER -> correction != null;
     };
   }
@@ -396,23 +400,22 @@ record SurveyBoard(
   }
 
   private Map<Team, Nickname> frontOf(int question) {
-    return teams.entrySet().stream()
-        .filter(team -> !team.getValue().isEmpty())
+    return Arrays.stream(Team.values())
+        .filter(team -> !playing(team).isEmpty())
         .collect(
             Collectors.toMap(
-                Map.Entry::getKey, team -> team.getValue().get(question % team.getValue().size())));
+                team -> team, team -> playing(team).get(question % playing(team).size())));
+  }
+
+  private List<Nickname> playing(Team team) {
+    return teams.getOrDefault(team, List.of()).stream().filter(not(removed::contains)).toList();
   }
 
   SurveyBoard without(Nickname player) {
-    Map<Team, List<Nickname>> remaining =
-        teams.entrySet().stream()
-            .collect(
-                Collectors.toMap(
-                    Map.Entry::getKey,
-                    team -> team.getValue().stream().filter(not(player::equals)).toList()));
     return new SurveyBoard(
         settings,
-        remaining,
+        teams,
+        Stream.concat(removed.stream(), Stream.of(player)).collect(Collectors.toUnmodifiableSet()),
         questions,
         questionIndex,
         play,
@@ -436,6 +439,7 @@ record SurveyBoard(
     return new SurveyBoard(
         settings,
         teams,
+        removed,
         questions,
         questionIndex,
         play,
@@ -459,6 +463,7 @@ record SurveyBoard(
     return new SurveyBoard(
         settings,
         teams,
+        removed,
         questions,
         questionIndex,
         play,
@@ -467,6 +472,10 @@ record SurveyBoard(
         roundPoints,
         lastResult,
         correction);
+  }
+
+  static String typedIn(PlayerActed acted) {
+    return Objects.requireNonNull(acted.input().text());
   }
 
   static TimeLimit timeLimitFrom(Instant from, int seconds) {

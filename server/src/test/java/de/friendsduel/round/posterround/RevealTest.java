@@ -30,7 +30,7 @@ class RevealTest {
   @ParameterizedTest
   @CsvSource({"0, 50", "1, 46", "5, 30", "10, 10"})
   void aPosterIsWorthFiftyPointsAtFirstAndFourPointsLessWithEachStage(int stage, int points) {
-    assertThat(Reveal.pointsAt(stage)).isEqualTo(points);
+    assertThat(Reveal.pointsAt(stage, false)).isEqualTo(points);
   }
 
   @Test

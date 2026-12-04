@@ -159,6 +159,8 @@ public class MoviePool implements AutoCloseable {
               + " check FRIENDSDUEL_TMDB_API_KEY");
     } catch (RestClientException failed) {
       LOG.warn("TMDB failed, no movies loaded for posters: {}", failed.getMessage());
+    } catch (RuntimeException unexpected) {
+      LOG.error("Loading movies for posters failed unexpectedly", unexpected);
     }
     return false;
   }
@@ -197,8 +199,8 @@ public class MoviePool implements AutoCloseable {
       try {
         executor.schedule(
             () -> runLoggingFailure(action),
-            Duration.between(clock.instant(), moment).toMillis(),
-            TimeUnit.MILLISECONDS);
+            Duration.between(clock.instant(), moment).toNanos(),
+            TimeUnit.NANOSECONDS);
       } catch (RejectedExecutionException closed) {
         // A closed pool loads nothing any more; the server is shutting down.
       }

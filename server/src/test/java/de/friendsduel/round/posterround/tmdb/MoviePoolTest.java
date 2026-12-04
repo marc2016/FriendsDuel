@@ -8,6 +8,7 @@ import de.friendsduel.round.posterround.FakeTmdb;
 import de.friendsduel.round.posterround.PosterGenre;
 import java.time.Duration;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicBoolean;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -230,6 +231,31 @@ class MoviePoolTest {
     tmdb.switchTo(FakeTmdb.Mode.ANSWERING);
 
     assertThat(log).contains("TMDB failed");
+    time.advanceBy(Duration.ofMinutes(5));
+
+    assertThat(pool.pick(POPULAR, 5, 1)).hasSize(5);
+  }
+
+  @Test
+  void anUnexpectedFailureWhileLoadingCountsAsAFailureAndThePoolTriesAgainFiveMinutesLater(
+      CapturedOutput log) {
+    tmdb.offerPopular(FakeTmdb.movies(1, 5));
+    var failing = new AtomicBoolean(true);
+    var client =
+        new TmdbClient("test-key", tmdb.apiUrl(), tmdb.imageUrl()) {
+          @Override
+          public List<Movie> discover(MovieSelection selection, int page) {
+            if (failing.get()) {
+              throw new IllegalStateException("unexpected");
+            }
+            return super.discover(selection, page);
+          }
+        };
+    var pool = new MoviePool(client, time, time);
+    time.advanceBy(Duration.ZERO);
+    failing.set(false);
+
+    assertThat(log).contains("Loading movies for posters failed unexpectedly");
     time.advanceBy(Duration.ofMinutes(5));
 
     assertThat(pool.pick(POPULAR, 5, 1)).hasSize(5);

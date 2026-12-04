@@ -34,12 +34,8 @@ public final class Reveal {
         : Optional.empty();
   }
 
-  public static int pointsAt(int stage) {
-    return POINTS_AT_FIRST - POINTS_LESS_PER_STAGE * stage;
-  }
-
   public static int pointsAt(int stage, boolean helpShown) {
-    return helpShown ? POINTS_WITH_HELP : pointsAt(stage);
+    return helpShown ? POINTS_WITH_HELP : POINTS_AT_FIRST - POINTS_LESS_PER_STAGE * stage;
   }
 
   public static OptionalInt blocksAcross(int stage) {

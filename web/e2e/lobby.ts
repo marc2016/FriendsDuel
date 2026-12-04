@@ -169,6 +169,14 @@ export async function switchHelpOff(page: Page, position: number) {
   const round = (await showSettingsSection(page, 'Spiele')).getByRole('listitem').nth(position)
   await round.getByLabel('Hilfe mit Titeln').uncheck()
   await round.getByRole('button', { name: `Runde ${position + 1} übernehmen` }).click()
+  // The playlist names no help; leaving the tab drops the draft, so coming back shows the room.
+  await showSettingsSection(page, 'Playlist')
+  await expect(
+    (await showSettingsSection(page, 'Spiele'))
+      .getByRole('listitem')
+      .nth(position)
+      .getByLabel('Hilfe mit Titeln'),
+  ).not.toBeChecked()
   await closeSettings(page)
 }
 

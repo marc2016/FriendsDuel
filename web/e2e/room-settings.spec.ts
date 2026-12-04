@@ -26,6 +26,7 @@ test('the room admin changes the points of a test round in the section Spiele an
   await joinRoom(ben, 'Ben', 'Blau')
   await expect(playersIn(anna, 'Blau')).toHaveText(['Ben'])
   const menu = await openSettings(anna, 'Playlist')
+  await menu.getByLabel('Rundentyp').selectOption({ label: 'Testrunde' })
   await menu.getByRole('button', { name: 'Zur Playlist hinzufügen' }).click()
   await expect(playlistOf(ben).getByRole('listitem')).toHaveText([/Testrunde.*10 Punkte/])
 

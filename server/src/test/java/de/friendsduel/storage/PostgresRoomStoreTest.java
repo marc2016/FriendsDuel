@@ -10,17 +10,20 @@ import de.friendsduel.room.Team;
 import de.friendsduel.round.Round;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEvent;
+import de.friendsduel.round.RoundInput;
 import de.friendsduel.round.RoundStart;
 import de.friendsduel.round.RoundStep;
 import de.friendsduel.round.RoundType;
 import de.friendsduel.round.RoundTypes;
 import de.friendsduel.round.TimeLimit;
 import de.friendsduel.round.Viewer;
+import de.friendsduel.round.surveyboard.SurveyBoardRoundTypes;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import tools.jackson.databind.json.JsonMapper;
@@ -30,13 +33,16 @@ class PostgresRoomStoreTest {
 
   private static final JsonMapper JSON = JsonMapper.builder().build();
   private static final TimedRound TIMED_ROUND = new TimedRound();
+  private static final RoundType<?, ?> SURVEY_BOARD =
+      SurveyBoardRoundTypes.offeringTheMorningQuestion();
+  private static final RoundTypes ROUND_TYPES =
+      new RoundTypes(List.of(TIMED_ROUND, SURVEY_BOARD), JSON);
   private static final Nickname ANNA = new Nickname("Anna");
   private static final Nickname BEN = new Nickname("Ben");
 
   private final JdbcClient jdbc =
       JdbcClient.create(TestDatabase.createFresh().migratedDataSource());
-  private final PostgresRoomStore store =
-      new PostgresRoomStore(jdbc, JSON, new RoundTypes(List.of(TIMED_ROUND), JSON));
+  private final PostgresRoomStore store = new PostgresRoomStore(jdbc, JSON, ROUND_TYPES);
 
   @Test
   void aSavedRoomWithARunningRoundComesBackAsItWasSaved() {
@@ -46,6 +52,44 @@ class PostgresRoomStoreTest {
     store.save(room, savedAt);
 
     assertThat(store.all()).containsExactly(new SavedRoom(room, savedAt));
+  }
+
+  @Test
+  void aRoomInTeamPlayOfASurveyBoardComesBackWithTheSameBoardPotStrikesAndCorrectionPoint() {
+    Instant start = Instant.parse("2026-11-28T20:00:00Z");
+    Room room =
+        acted(
+            acted(
+                acted(
+                    Room.openedBy("ABCDE", ANNA, Team.RED)
+                        .joinedBy(BEN, Team.BLUE)
+                        .withPlaylistEntryAddedBy(
+                            ANNA, "surveyBoard", ROUND_TYPES.defaultSettingsOf(SURVEY_BOARD))
+                        .startedBy(ANNA, start, 7, ROUND_TYPES)
+                        .withRoundWakeUpIfDue(start.plusSeconds(3))
+                        .room(),
+                    RoundAction.BUZZ,
+                    null,
+                    start.plusSeconds(5)),
+                RoundAction.ANSWER,
+                "Schlummertaste",
+                start.plusSeconds(8)),
+            RoundAction.ANSWER,
+            "Fahrrad fahren",
+            start.plusSeconds(15));
+    assertThat(room.allows(ANNA, RoundAction.ACCEPT_ANSWER)).isTrue();
+    Instant savedAt = start.plusSeconds(20);
+
+    store.save(room, savedAt);
+
+    assertThat(store.all()).containsExactly(new SavedRoom(room, savedAt));
+  }
+
+  private static Room acted(Room room, RoundAction action, @Nullable String text, Instant at) {
+    return room.withRoundActionBy(ANNA, action, new RoundInput(text, null), at)
+        .room()
+        .withRoundWakeUpIfDue(at.plusSeconds(3))
+        .room();
   }
 
   @Test

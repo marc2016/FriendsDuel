@@ -59,6 +59,7 @@ test('once the evening has started, the settings menu only shows the playlist an
   await joinRoom(ben, 'Ben', 'Blau')
   await expect(playersIn(anna, 'Blau')).toHaveText(['Ben'])
   const menu = await openSettings(anna, 'Playlist')
+  await menu.getByLabel('Rundentyp').selectOption({ label: 'Testrunde' })
   await menu.getByRole('button', { name: 'Zur Playlist hinzufügen' }).click()
   await menu.getByLabel('Multiplikator Runde 1').selectOption('2')
   await expect(playlistOf(ben).getByRole('listitem')).toHaveText([/×2/])

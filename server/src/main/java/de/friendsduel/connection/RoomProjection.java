@@ -218,7 +218,8 @@ final class RoomProjection {
                     player.nickname().value(),
                     player.admin(),
                     viewer.equals(Optional.of(player.nickname())),
-                    player.connected()))
+                    player.connected(),
+                    player.avatar()))
             .toList());
   }
 }

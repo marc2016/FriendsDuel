@@ -29,6 +29,15 @@ class RoomTest {
   private static final Nickname BEN = new Nickname("Ben");
   private static final Nickname CLEO = new Nickname("Cleo");
   private static final Nickname DORA = new Nickname("Dora");
+  private static final Avatar ROUND_AFRO_WITH_BEARD =
+      new Avatar(
+          AvatarBuild.ROUND,
+          AvatarSkin.DEEP,
+          AvatarHair.AFRO,
+          AvatarHairColour.PINK,
+          AvatarTop.JACKET,
+          AvatarColour.BLUE,
+          List.of(AvatarExtra.BEARD));
   private static final SettingsValidator ACCEPT_ANY_SETTINGS = (roundType, settings) -> settings;
 
   @Test
@@ -36,7 +45,43 @@ class RoomTest {
     Room room = Room.openedBy("ABCDE", new Nickname("Marc"), Team.BLUE);
 
     assertThat(room.players())
-        .containsExactly(new Player(new Nickname("Marc"), Team.BLUE, true, true));
+        .containsExactly(new Player(new Nickname("Marc"), Team.BLUE, true, true, null));
+  }
+
+  @Test
+  void aPlayerWithoutAFigureGetsTheFallbackFigureOfTheirNickname() {
+    var marc = new Nickname("Marc");
+
+    assertThat(new Player(marc, Team.BLUE, true, true, null).avatar())
+        .isEqualTo(Avatar.fallbackFor(marc));
+  }
+
+  @Test
+  void whoeverOpensARoomWithAFigureHasThatFigureAtTheirSeat() {
+    Room room = Room.openedBy("ABCDE", new Nickname("Marc"), Team.BLUE, ROUND_AFRO_WITH_BEARD);
+
+    assertThat(room.players()).extracting(Player::avatar).containsExactly(ROUND_AFRO_WITH_BEARD);
+  }
+
+  @Test
+  void whoeverJoinsWithAFigureHasThatFigureAtTheirSeat() {
+    Room room =
+        Room.openedBy("ABCDE", ANNA, Team.RED).joinedBy(BEN, Team.BLUE, ROUND_AFRO_WITH_BEARD);
+
+    assertThat(room.players())
+        .extracting(Player::avatar)
+        .containsExactly(Avatar.fallbackFor(ANNA), ROUND_AFRO_WITH_BEARD);
+  }
+
+  @Test
+  void aPlayerWhoChangesTeamKeepsTheirFigure() {
+    Room room = Room.openedBy("ABCDE", ANNA, Team.RED, ROUND_AFRO_WITH_BEARD);
+
+    Room withAnnaInBlue = room.withOwnTeamChangedBy(ANNA, Team.BLUE);
+
+    assertThat(withAnnaInBlue.players())
+        .extracting(Player::avatar)
+        .containsExactly(ROUND_AFRO_WITH_BEARD);
   }
 
   @Test
@@ -59,8 +104,8 @@ class RoomTest {
 
     assertThat(withBenAway.players())
         .containsExactly(
-            new Player(new Nickname("Anna"), Team.RED, true, true),
-            new Player(new Nickname("Ben"), Team.BLUE, false, false));
+            new Player(new Nickname("Anna"), Team.RED, true, true, null),
+            new Player(new Nickname("Ben"), Team.BLUE, false, false, null));
   }
 
   @Test
@@ -72,7 +117,7 @@ class RoomTest {
     Room withAnnaInBlue = room.withPlayerInTeam(new Nickname("Anna"), Team.BLUE);
 
     assertThat(withAnnaInBlue.players())
-        .containsExactly(new Player(new Nickname("Anna"), Team.BLUE, true, false));
+        .containsExactly(new Player(new Nickname("Anna"), Team.BLUE, true, false, null));
   }
 
   @Test
@@ -116,8 +161,8 @@ class RoomTest {
 
     assertThat(afterwards.players())
         .containsExactly(
-            new Player(new Nickname("Ben"), Team.BLUE, false, false),
-            new Player(new Nickname("Cleo"), Team.BLUE, true, true));
+            new Player(new Nickname("Ben"), Team.BLUE, false, false, null),
+            new Player(new Nickname("Cleo"), Team.BLUE, true, true, null));
   }
 
   @Test
@@ -1855,7 +1900,8 @@ class RoomTest {
 
     assertThat(handedOver.players())
         .containsExactly(
-            new Player(ANNA, Team.RED, false, true), new Player(marc, Team.BLUE, true, true));
+            new Player(ANNA, Team.RED, false, true, null),
+            new Player(marc, Team.BLUE, true, true, null));
   }
 
   @Test

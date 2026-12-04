@@ -41,10 +41,10 @@ public class RoomRegistry implements AutoCloseable {
     return restored.openedAt() == null ? restored.withOpenedAndLastActiveAt(savedAt) : restored;
   }
 
-  public Room open(Nickname nickname, Team team) {
+  public Room open(Nickname nickname, Team team, Avatar avatar) {
     while (true) {
       Room room =
-          Room.openedBy(codeSource.get(), nickname, team)
+          Room.openedBy(codeSource.get(), nickname, team, avatar)
               .withOpenedAndLastActiveAt(clock.instant());
       if (!store.holds(room.code()) && roomsByCode.putIfAbsent(room.code(), room) == null) {
         return saved(room);

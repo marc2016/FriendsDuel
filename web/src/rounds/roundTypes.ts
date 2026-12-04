@@ -1,5 +1,13 @@
 import type { ComponentType } from 'react'
-import type { PlaylistEntryView, RoundAction, RoundTypeView, RoundView } from '@/generated/messages'
+import type { AvatarMood } from '@/avatar/AvatarFigure'
+import type {
+  PlaylistEntryView,
+  RoundAction,
+  RoundEffectOccurred,
+  RoundTypeView,
+  RoundView,
+  Team,
+} from '@/generated/messages'
 import { testRound } from '@/rounds/testRound'
 import { surveyBoard } from '@/rounds/surveyBoard'
 
@@ -27,6 +35,14 @@ export type SpectatorViewProps = {
   content: RoundContent
 }
 
+export type RoundEffect = RoundEffectOccurred['effect']
+
+export type AvatarCue = {
+  mood: Extract<AvatarMood, 'shocked' | 'sad'>
+  team?: Team
+  player?: string
+}
+
 export type AnswerFieldSettings = {
   placeholder: string
   maxLength: number
@@ -43,6 +59,7 @@ export type RoundTypeBlocks = {
   PhoneView: ComponentType<PhoneViewProps>
   SpectatorView: ComponentType<SpectatorViewProps>
   answerField?: AnswerFieldSettings
+  avatarCues?: (effect: RoundEffect) => AvatarCue[]
 }
 
 export const ROUND_TYPE_BLOCKS: Partial<Record<string, RoundTypeBlocks>> = {

@@ -1,0 +1,215 @@
+import { render, screen } from '@testing-library/react'
+import type {
+  Avatar,
+  AvatarBuild,
+  AvatarColour,
+  AvatarExtra,
+  AvatarHair,
+  AvatarHairColour,
+  AvatarSkin,
+  AvatarTop,
+} from '@/generated/messages'
+import { AvatarFigure } from './AvatarFigure'
+import { BUILDS, EXTRAS, HAIR_COLOURS, HAIRS, SKINS, TOP_COLOURS, TOPS } from './parts'
+
+const MARC: Avatar = {
+  build: 'MEDIUM',
+  skin: 'TAN',
+  hair: 'AFRO',
+  hairColour: 'BROWN',
+  top: 'HOODIE',
+  topColour: 'BLUE',
+  extras: [],
+}
+
+function widthOfPath(testId: string) {
+  const xs = (screen.getByTestId(testId).getAttribute('d') ?? '')
+    .match(/-?\d+(\.\d+)?/g)!
+    .map(Number)
+    .filter((_, index) => index % 2 === 0)
+  return Math.max(...xs) - Math.min(...xs)
+}
+
+function spanOfArms() {
+  const xs = screen.getAllByTestId('avatar-arm').map((arm) => Number(arm.getAttribute('cx')))
+  return Math.max(...xs) - Math.min(...xs)
+}
+
+describe('AvatarFigure', () => {
+  it('is named after the nickname of its player', () => {
+    render(<AvatarFigure avatar={MARC} name="Marc" />)
+
+    expect(screen.getByRole('img', { name: 'Marc' })).toBeInTheDocument()
+  })
+
+  it.each(
+    (Object.keys(BUILDS) as AvatarBuild[]).map((build, place, builds) => [
+      build,
+      builds[place - 1],
+    ]),
+  )('draws the build %s with a wider body and arms than the build before it', (build, before) => {
+    let bodyBefore = 0
+    let armsBefore = 0
+    if (before) {
+      const { unmount } = render(<AvatarFigure avatar={{ ...MARC, build: before }} name="Marc" />)
+      bodyBefore = widthOfPath('avatar-body')
+      armsBefore = spanOfArms()
+      unmount()
+    }
+
+    render(<AvatarFigure avatar={{ ...MARC, build }} name="Marc" />)
+
+    expect(widthOfPath('avatar-body')).toBeGreaterThan(bodyBefore)
+    expect(spanOfArms()).toBeGreaterThan(armsBefore)
+  })
+
+  it('stands on two feet', () => {
+    render(<AvatarFigure avatar={MARC} name="Marc" />)
+
+    expect(screen.getAllByTestId('avatar-foot')).toHaveLength(2)
+  })
+
+  it.each([
+    ['RED', 'var(--team-red)'],
+    ['BLUE', 'var(--team-blue)'],
+  ] as const)('wears a scarf in the colour of team %s and keeps its blue top', (team, colour) => {
+    render(<AvatarFigure avatar={{ ...MARC, topColour: 'BLUE' }} team={team} name="Marc" />)
+
+    for (const scarf of screen.getAllByTestId('avatar-scarf')) {
+      expect(scarf).toHaveAttribute('fill', colour)
+    }
+    expect(screen.getByTestId('avatar-body')).toHaveAttribute('fill', TOP_COLOURS.BLUE.hex)
+  })
+
+  it('wears a neutral gold scarf without a team', () => {
+    render(<AvatarFigure avatar={MARC} name="Marc" />)
+
+    for (const scarf of screen.getAllByTestId('avatar-scarf')) {
+      expect(scarf).toHaveAttribute('fill', 'var(--gold)')
+    }
+  })
+
+  it('draws every hairstyle and headwear differently and nothing for bald', () => {
+    const drawings = Object.keys(HAIRS).map((hair) => {
+      const { unmount } = render(
+        <AvatarFigure avatar={{ ...MARC, hair: hair as AvatarHair }} name="Marc" />,
+      )
+      const drawing = screen
+        .queryAllByTestId('avatar-hair')
+        .map((part) => part.outerHTML)
+        .join('')
+      unmount()
+      return [hair, drawing]
+    })
+
+    expect(Object.fromEntries(drawings).BALD).toBe('')
+    const drawn = drawings.filter(([hair]) => hair !== 'BALD').map(([, drawing]) => drawing)
+    expect(drawn.every((drawing) => drawing !== '')).toBe(true)
+    expect(new Set(drawn).size).toBe(drawn.length)
+  })
+
+  it('shows a different face for each mood and the normal one without a mood', () => {
+    const faces = (['idle', 'happy', 'shocked', 'sad'] as const).map((mood) => {
+      const { unmount } = render(<AvatarFigure avatar={MARC} mood={mood} name="Marc" />)
+      const face = screen.getByTestId('avatar-face').innerHTML
+      unmount()
+      return face
+    })
+    render(<AvatarFigure avatar={MARC} name="Marc" />)
+
+    expect(new Set(faces).size).toBe(4)
+    expect(screen.getByTestId('avatar-face').innerHTML).toBe(faces[0])
+  })
+
+  it('raises its arms when happy', () => {
+    const { unmount } = render(<AvatarFigure avatar={MARC} name="Marc" />)
+    const idleArms = screen
+      .getAllByTestId('avatar-arm')
+      .map((arm) => Number(arm.getAttribute('cy')))
+    unmount()
+
+    render(<AvatarFigure avatar={MARC} mood="happy" name="Marc" />)
+
+    screen.getAllByTestId('avatar-arm').forEach((arm, side) => {
+      expect(Number(arm.getAttribute('cy'))).toBeLessThan(idleArms[side])
+    })
+  })
+
+  it('lets no part act as markup, not even one it does not know', () => {
+    const markup = '<img src=x onerror=alert(1)>'
+    const smuggled = { ...MARC, topColour: markup, hair: markup } as unknown as Avatar
+
+    const { container } = render(<AvatarFigure avatar={smuggled} name={markup} />)
+
+    expect(container.querySelector('img')).not.toBeInTheDocument()
+    expect(container.innerHTML).not.toContain('<img')
+    expect(screen.getByRole('img', { name: markup })).toBeInTheDocument()
+  })
+
+  it('draws every top differently', () => {
+    const drawings = Object.keys(TOPS).map((top) => {
+      const { unmount } = render(
+        <AvatarFigure avatar={{ ...MARC, top: top as AvatarTop }} name="Marc" />,
+      )
+      const drawing = screen.getByTestId('avatar-top').innerHTML
+      unmount()
+      return drawing
+    })
+
+    expect(drawings.every((drawing) => drawing !== '')).toBe(true)
+    expect(new Set(drawings).size).toBe(drawings.length)
+  })
+
+  it.each(Object.entries(HAIR_COLOURS))('colours hair and beard %s', (hairColour, { hex }) => {
+    render(
+      <AvatarFigure
+        avatar={{
+          ...MARC,
+          hair: 'SHORT',
+          hairColour: hairColour as AvatarHairColour,
+          extras: ['BEARD'],
+        }}
+        name="Marc"
+      />,
+    )
+
+    expect(screen.getByTestId('avatar-hair')).toHaveAttribute('fill', hex)
+    expect(screen.getByTestId('avatar-extra-BEARD')).toHaveAttribute('fill', hex)
+  })
+
+  it.each(Object.keys(EXTRAS))('draws the extra %s only when chosen', (extra) => {
+    const { unmount } = render(<AvatarFigure avatar={MARC} name="Marc" />)
+    expect(screen.queryByTestId(`avatar-extra-${extra}`)).not.toBeInTheDocument()
+    unmount()
+
+    render(<AvatarFigure avatar={{ ...MARC, extras: [extra as AvatarExtra] }} name="Marc" />)
+
+    expect(screen.getByTestId(`avatar-extra-${extra}`)).toBeInTheDocument()
+  })
+
+  it.each(Object.entries(SKINS))('paints the head in the skin colour %s', (skin, { hex }) => {
+    render(<AvatarFigure avatar={{ ...MARC, skin: skin as AvatarSkin }} name="Marc" />)
+
+    expect(screen.getByTestId('avatar-head')).toHaveAttribute('fill', hex)
+  })
+
+  it.each(Object.entries(TOP_COLOURS))('dresses the body in the colour %s', (colour, { hex }) => {
+    render(<AvatarFigure avatar={{ ...MARC, topColour: colour as AvatarColour }} name="Marc" />)
+
+    expect(screen.getByTestId('avatar-body')).toHaveAttribute('fill', hex)
+  })
+
+  it('bobs while it stands idle on the stage, only while animations are on', () => {
+    render(<AvatarFigure avatar={MARC} name="Marc" motion="idle" />)
+
+    expect(screen.getByTestId('avatar-motion')).toHaveClass('motion-safe:animate-avatar-bob')
+  })
+
+  it('jumps onto the stage instead of bobbing, only while animations are on', () => {
+    render(<AvatarFigure avatar={MARC} name="Marc" motion="jump" />)
+
+    const motion = screen.getByTestId('avatar-motion')
+    expect(motion).toHaveClass('motion-safe:animate-avatar-jump')
+    expect(motion).not.toHaveClass('motion-safe:animate-avatar-bob')
+  })
+})

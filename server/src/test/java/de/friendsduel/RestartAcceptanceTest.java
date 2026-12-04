@@ -3,19 +3,29 @@ package de.friendsduel;
 import static de.friendsduel.BrowserConnection.skipViews;
 import static de.friendsduel.RoomViews.adminsIn;
 import static de.friendsduel.RoomViews.nicknamesIn;
+import static de.friendsduel.RoomViews.playerIn;
 import static de.friendsduel.RoomViews.pointsOf;
 import static de.friendsduel.RoomViews.teamOf;
 import static org.assertj.core.api.Assertions.assertThat;
 
+import de.friendsduel.room.Avatar;
+import de.friendsduel.room.Nickname;
 import java.time.Duration;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.builder.SpringApplicationBuilder;
 import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.context.support.GenericApplicationContext;
 import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.json.JsonMapper;
 
 class RestartAcceptanceTest {
 
+  private static final JsonMapper JSON = JsonMapper.builder().build();
+  private static final String CROWN_IN_A_SWEATER =
+      """
+      {"build":"MEDIUM","skin":"GOLD","hair":"CROWN","hairColour":"GREY","top":"SWEATER",\
+      "topColour":"PURPLE","extras":[]}\
+      """;
   private static final Duration TEST_ROUND_TIME_LIMIT = Duration.ofSeconds(20);
   private static final Duration TWELVE_SECONDS = Duration.ofSeconds(12);
 
@@ -68,6 +78,34 @@ class RestartAcceptanceTest {
         assertThat(view.get("match").get("pause").isNull()).isFalse();
         assertThat(remainingTimeWhilePausedIn(view)).isEqualTo(TWELVE_SECONDS);
       }
+    }
+  }
+
+  @Test
+  void afterARestartEveryPlayerHasTheSameFigureAsBefore() throws Exception {
+    String sessionKeyOfAnna;
+    String sessionKeyOfBen;
+    ConfigurableApplicationContext server = startServer(new ArtificialTime());
+    try (var anna = BrowserConnection.open(portOf(server));
+        var ben = BrowserConnection.open(portOf(server))) {
+      String code = anna.openRoom("Anna");
+      ben.joinRoomWithAvatar(code, "Ben", "BLUE", CROWN_IN_A_SWEATER);
+      anna.nextMessage();
+      sessionKeyOfAnna = anna.sessionKey();
+      sessionKeyOfBen = ben.sessionKey();
+
+      server.close();
+    }
+    try (var restarted = startServer(new ArtificialTime());
+        var anna = BrowserConnection.open(portOf(restarted));
+        var ben = BrowserConnection.open(portOf(restarted))) {
+      anna.returnToSeat(sessionKeyOfAnna);
+      JsonNode viewOfBen = ben.returnToSeat(sessionKeyOfBen);
+
+      assertThat(playerIn(viewOfBen, "Ben").get("avatar"))
+          .isEqualTo(JSON.readTree(CROWN_IN_A_SWEATER));
+      assertThat(playerIn(viewOfBen, "Anna").get("avatar"))
+          .isEqualTo(JSON.valueToTree(Avatar.fallbackFor(new Nickname("Anna"))));
     }
   }
 

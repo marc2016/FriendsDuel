@@ -35,7 +35,7 @@ Die Figur ist ein Record `Avatar` in `room/`. Jedes Feld ist ein Java-Enum. type
 | `build` | `AvatarBuild` | `SLIM`, `MEDIUM`, `STURDY`, `ROUND` (schmal, mittel, kräftig, rund) |
 | `skin` | `AvatarSkin` | 6 realistische und 4 Fantasiefarben, etwa `PORCELAIN` … `DEEP`, `SKY`, `MINT`, `LILAC`, `GOLD` |
 | `hair` | `AvatarHair` | 12: `BALD`, `SHORT`, `CURLY`, `LONG`, `BUN`, `AFRO`, `MOHAWK`, `CAP`, `BEANIE`, `TOP_HAT`, `CROWN`, `HEADPHONES` |
-| `hairColour` | `AvatarHairColour` | 8, wie im Entwurf: dunkelbraun, braun, rotblond, blond, grau, pink, blau, grün |
+| `hairColour` | `AvatarHairColour` | 8, wie im Entwurf: dunkelbraun, braun, rotblond, blond, grau, pink, blau (in der Auswahl „Eisig“), grün |
 | `top` | `AvatarTop` | 6: `TEE`, `HOODIE`, `STRIPES`, `DUNGAREES`, `JACKET`, `SWEATER` |
 | `topColour` | `AvatarColour` | 12 Farben einer Studio-Palette |
 | `extras` | `List<AvatarExtra>` | `GLASSES`, `SUNGLASSES`, `BEARD`, `FRECKLES` |
@@ -74,7 +74,7 @@ Neues Verzeichnis `web/src/avatar/`:
 
 ### 4. Gesichter aus Show-Momenten
 
-- **`useAvatarMood(nickname, team)`** (`web/src/avatar/moods.ts`) liefert `'idle' | 'happy' | 'shocked' | 'sad'`. Der Hook hört über `useLatestShowMoment` auf die Show-Momente und spielt jede Reaktion etwa 2 Sekunden lang, nach dem Muster von `usePlayingShowMoment`. Danach ist das Gesicht wieder `idle`. Weil Show-Momente nur live kommen, gibt es nach Neuladen oder Neuverbinden kein Gesicht (Spec „Kein Gesicht nach Neuladen“).
+- **`useAvatarMood(nickname, team)`** (`web/src/avatar/moods.ts`) liefert `'idle' | 'happy' | 'shocked' | 'sad'`. Der Hook liest die Show-Momente seit der letzten Raum-Sicht gemeinsam aus `ShowMomentsContext` (sie gehören zu einem Schritt) und spielt jede Reaktion etwa 2 Sekunden lang, nach dem Muster von `usePlayingShowMoment`. Danach ist das Gesicht wieder `idle`. Weil Show-Momente nur live kommen, gibt es nach Neuladen oder Neuverbinden kein Gesicht (Spec „Kein Gesicht nach Neuladen“).
 - **Regeln:**
 
 | Show-Moment | Wirkung |
@@ -83,7 +83,7 @@ Neues Verzeichnis `web/src/avatar/`:
 | `scoreChanged` mit `points` unter dem vorigen Stand (etwa nach einer Korrektur aus `add-room-settings`) | `team` ist traurig |
 | `roundEffect(roundType, effect)` | `ROUND_TYPE_BLOCKS[roundType]?.avatarCues?.(effect)` liefert eine Liste `AvatarCue = { mood, team?, player? }`. Ohne `avatarCues` passiert nichts. |
 
-- **Vorrang:** Der jüngste Moment gewinnt. Innerhalb eines Moments gilt ein Cue für einen Spieler vor einem Cue für sein Team.
+- **Vorrang:** Alle `scoreChanged` eines Schritts zählen zusammen: Jedes Team mit mehr Punkten freut sich, traurig ist das andere Team nur, wenn es im selben Schritt nicht selbst gepunktet hat. Sonst gewinnt der jüngste Moment. Innerhalb eines Moments gilt ein Cue für einen Spieler vor einem Cue für sein Team.
 - **Erweiterung von `RoundTypeBlocks`:** Ein Rundentyp kann optional `avatarCues(effect): AvatarCue[]` angeben. Ein Strike oder Fehler wird `shocked` für das betroffene Team oder den Spieler, „daneben“ wird `sad`. Die Testrunde braucht keine Cues: Ihr Buzzern bringt Punkte und damit `scoreChanged`. Umfragebrett und Filmplakate tragen ihre Cues nach (Workflow follow-up in tasks.md). Ihre Dateien ändert diese Änderung nicht.
 - **Bewegung:** Die Figuren wippen im Stand mit der CSS-Animation `avatar-bob` unter `motion-safe`. Die Verzögerung je Figur ist versetzt, damit nicht alle im Gleichtakt wippen. Wer gerade beitritt (`usePlayerEntered`), bekommt einmal `avatar-jump`. Ohne Bewegung wechseln nur die Gesichter.
 
@@ -93,13 +93,13 @@ Neue Bausteine unter `web/src/components/stage/`:
 
 | Baustein | Aufgabe |
 |---|---|
-| `TeamPodium` | Ein Pult in Teamfarbe mit dicker dunkler Kontur, darauf die Figuren mit Spitznamen. Props: `team: TeamView`, `score?: TeamScoreView` (Punkte auf dem Pult, Hochzählen wie im `Scoreboard`), `spotlit: string[]`, `winner?`, `size: 'hero' \| 'compact' \| 'tv'`. Abwesende Figuren sind abgedunkelt und tragen „Abwesend“. „Du“ und „Raum-Admin“ erscheinen als kleine Abzeichen. Bedienelemente gibt es keine. Die Figuren liegen in einem Raster, das per Container-Query die Figurgröße an die Zahl anpasst und bei Bedarf in eine zweite Reihe bricht. So passen 12 Figuren ohne waagerechtes Scrollen. |
+| `TeamPodium` | Ein Pult in Teamfarbe mit dicker dunkler Kontur, darauf die Figuren mit Spitznamen. Props: `team: TeamView`, `score?: TeamScoreView` (Punkte auf dem Pult, Hochzählen wie im `Scoreboard`), `spotlit?: string[]` (Standard `[]`; Lobby und Rundenpause geben nichts mit), `winner?`, `size: 'hero' \| 'compact' \| 'tv'`. Abwesende Figuren sind abgedunkelt und tragen „Abwesend“. „Du“ und „Raum-Admin“ erscheinen als kleine Abzeichen. Bedienelemente gibt es keine. Die Figuren liegen in einem Raster, das per Container-Query die Figurgröße an die Zahl anpasst und bei Bedarf in eine zweite Reihe bricht. So passen 12 Figuren ohne waagerechtes Scrollen. |
 | `PodiumSpotlight` | Lichtkegel über einer Figur. Nur Transform und Deckkraft. |
 | `LedWall` | Reihe(n) von LED-Punkten mit Raum-Code. Das Blinken läuft nur unter `motion-safe`. |
 | `SpectatorStage` | Der Rahmen der Fernseher-Ansicht (Entscheidung 6) |
 
 - **Punkte hochzählen:** Die Logik aus `Scoreboard.TeamScore` wird in einen Hook `useShownPoints(team, points)` herausgezogen. `Scoreboard` und `TeamPodium` nutzen ihn gemeinsam. Der zugängliche Endwert bleibt als `role="group"` mit `aria-label="Rot 120"` in einem `section aria-label="Punktestand"`. Bestehende Tests finden ihn so weiter.
-- **Wer im Scheinwerfer steht:** `spotlit = phase === 'ROUND' && !match.pause && !round.everyoneAtTurn ? round.atTurn : []`. Am Fernseher ist das Pflicht (Spec spectator-display „Wer dran ist, steht im Scheinwerfer“). Auf dem Handy steht dasselbe Licht auf dem eigenen Podest, wie im Entwurf.
+- **Wer im Scheinwerfer steht:** `spotlit = phase === 'ROUND' && !match.pause && !round.everyoneAtTurn ? round.atTurn : []`. Am Fernseher ist das Pflicht (Spec spectator-display „Wer dran ist, steht im Scheinwerfer“). Auf dem Handy steht dasselbe Licht auf dem eigenen Podest, wie im Entwurf. Das Startband der Runde (`RoundStartBand`) liegt auf dem Handy etwa 2 Sekunden über dem eigenen Podest, damit es weder Rundeninhalt noch Eingaben verdeckt.
 - **Handy:**
 
 | Seite | Podeste |
@@ -124,6 +124,7 @@ Neue Bausteine unter `web/src/components/stage/`:
 ```
 
 - **Spalten** ab `lg`: `minmax(0,22%) minmax(0,1fr) minmax(0,22%)`, die Höhe ist `100dvh`. Unter `lg` stapeln sich die Teile: zwei Podeste nebeneinander oben, die Mitte darunter. So bleiben die bestehenden Prüfungen auf 360 × 640 grün.
+- **Kopf:** Der Kopf mit kleinem Wappen und Raum-Code erscheint, sobald ein Abend läuft. In der Lobby steht der Code groß in der Mitte.
 - **Lobby:** In der Mitte stehen Wappen, `LedWall` mit Code und Einladungslink. Die Podeste zeigen die beigetretenen Spieler, mit Sprung beim Beitritt.
 - **Runde:** Die Mitte enthält Rundenkopf, `RoundStartBand large`, die Rundenansicht und den Fuß mit „Am Zug“ und `RemainingTime`, wie heute in `SpectatorRound`. Die Leuchttafel oben entfällt, die Punkte stehen auf den Pulten.
 - **Rundenpause:** In der Mitte steht „Als Nächstes“. **Ergebnis:** In der Mitte stehen Sieger-Titel und die letzte Runde. Das Siegerpodest bekommt `StageLights` und `WinnerSpotlight`.

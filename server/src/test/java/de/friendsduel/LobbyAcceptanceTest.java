@@ -11,11 +11,18 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.json.JsonMapper;
 
 @SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT)
 class LobbyAcceptanceTest {
 
   private static final int CHANGES_PER_PLAYER = 200;
+  private static final JsonMapper JSON = JsonMapper.builder().build();
+  private static final String CURLS_IN_A_HOODIE =
+      """
+      {"build":"SLIM","skin":"SKY","hair":"CURLY","hairColour":"BROWN","top":"HOODIE",\
+      "topColour":"BLUE","extras":[]}\
+      """;
 
   @LocalServerPort private int port;
 
@@ -35,6 +42,32 @@ class LobbyAcceptanceTest {
       for (JsonNode view : new JsonNode[] {ben.nextMessage(), anna.nextMessage()}) {
         assertThat(nicknamesIn(teamOf(view, "RED"))).containsExactly("Anna");
         assertThat(nicknamesIn(teamOf(view, "BLUE"))).containsExactly("Ben");
+      }
+    }
+  }
+
+  @Test
+  void playerWhoChangesTeamOrIsMovedKeepsTheirFigureForEveryone() throws Exception {
+    try (var anna = BrowserConnection.open(port);
+        var ben = BrowserConnection.open(port)) {
+      String code = anna.openRoom("Anna");
+      ben.joinRoomWithAvatar(code, "Ben", "RED", CURLS_IN_A_HOODIE);
+      anna.nextMessage();
+
+      ben.send(
+          """
+          {"type":"changeTeam","team":"BLUE"}
+          """);
+      ben.nextMessage();
+      JsonNode afterChange = anna.nextMessage();
+      anna.movePlayer("Ben", "RED");
+      ben.nextMessage();
+      JsonNode afterMove = anna.nextMessage();
+
+      assertThat(nicknamesIn(teamOf(afterChange, "BLUE"))).containsExactly("Ben");
+      assertThat(nicknamesIn(teamOf(afterMove, "RED"))).containsExactly("Anna", "Ben");
+      for (JsonNode view : new JsonNode[] {afterChange, afterMove}) {
+        assertThat(playerIn(view, "Ben").get("avatar")).isEqualTo(JSON.readTree(CURLS_IN_A_HOODIE));
       }
     }
   }

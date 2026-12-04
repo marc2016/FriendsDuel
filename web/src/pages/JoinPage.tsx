@@ -1,11 +1,11 @@
 import { SeatForm } from '@/components/SeatForm'
 import { Stage } from '@/components/Stage'
 import { Button } from '@/components/ui/button'
-import type { Team } from '@/generated/messages'
+import type { Avatar, Team } from '@/generated/messages'
 
 type JoinPageProps = {
   code: string
-  onJoin: (nickname: string, team: Team) => void
+  onJoin: (nickname: string, team: Team, avatar: Avatar) => void
   onWatch: () => void
   problem?: string
 }

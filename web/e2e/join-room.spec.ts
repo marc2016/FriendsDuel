@@ -1,6 +1,8 @@
-import { expect, test, type Browser } from '@playwright/test'
+import { expect, test, type Browser, type Locator } from '@playwright/test'
+import { expectNoHorizontalScrolling } from './helpers'
 import {
   closeOpenDevices,
+  device,
   followInvitation,
   joinRoom,
   openRoom,
@@ -10,6 +12,18 @@ import {
 } from './lobby'
 
 test.afterEach(closeOpenDevices)
+
+async function drawingOf(figure: Locator) {
+  return figure.evaluate((svg) =>
+    Array.from(
+      svg.querySelectorAll(
+        '[data-testid^="avatar-"]:not([data-testid="avatar-scarf"], [data-testid="avatar-motion"])',
+      ),
+    )
+      .map((part) => part.outerHTML.replace(/clip-path="[^"]*"/g, ''))
+      .join(''),
+  )
+}
 
 async function openRoomAsAnna(browser: Browser) {
   const anna = await phone(browser)
@@ -41,6 +55,45 @@ test('invitation link and typed code in lower case lead to the same room, and bo
     await expect(playersIn(page, 'Rot')).toHaveText(['Anna', 'Cleo'])
     await expect(playersIn(page, 'Blau')).toHaveText(['Ben'])
   }
+})
+
+test('a figure built when joining appears on the phone of another player and on the television, and is chosen again the next time', async ({
+  browser,
+}) => {
+  const { anna } = await openRoomAsAnna(browser)
+  const television = await phone(browser, { viewport: { width: 1920, height: 1080 } })
+  await followInvitation(television, anna)
+  await television.getByRole('button', { name: 'Zuschauen' }).click()
+  const deviceOfBen = await device(browser)
+  const ben = await deviceOfBen.newPage()
+  await followInvitation(ben, anna)
+  await expectNoHorizontalScrolling(ben)
+
+  await ben.getByRole('radio', { name: 'Afro' }).check()
+  await ben.getByRole('checkbox', { name: 'Sonnenbrille', exact: true }).check()
+  await ben.getByRole('radio', { name: 'Latzhose' }).check()
+  const builtFigure = await drawingOf(ben.getByRole('img', { name: 'Vorschau' }))
+  await joinRoom(ben, 'Ben', 'Blau')
+
+  for (const page of [anna, television]) {
+    const figureOfBen = page
+      .getByRole('region', { name: 'Team Blau' })
+      .getByRole('img', { name: 'Ben' })
+    await expect(figureOfBen).toBeVisible()
+    await expect(figureOfBen.getByTestId('avatar-extra-SUNGLASSES')).toBeVisible()
+    expect(await drawingOf(figureOfBen)).toBe(builtFigure)
+  }
+
+  await ben.getByRole('button', { name: 'Raum verlassen' }).click()
+  const dora = await phone(browser)
+  await openRoom(dora, 'Dora', 'Rot')
+  const nextEvening = await deviceOfBen.newPage()
+  await followInvitation(nextEvening, dora)
+  await expect(nextEvening.getByRole('radio', { name: 'Afro' })).toBeChecked()
+  await expect(nextEvening.getByRole('radio', { name: 'Latzhose' })).toBeChecked()
+  await expect(
+    nextEvening.getByRole('checkbox', { name: 'Sonnenbrille', exact: true }),
+  ).toBeChecked()
 })
 
 test('a made-up code, typed or in a link, is answered with a message that leaves both ways out open', async ({

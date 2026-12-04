@@ -2,9 +2,11 @@ import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { StrictMode } from 'react'
 import { ShowMomentOverlays } from '@/components/ShowMomentOverlays'
+import { EntrancesContext, NO_ENTRANCES } from '@/connection/entrances'
 import { ShowMomentsContext, type NumberedShowMoment } from '@/connection/showMoments'
 import type { RoomView } from '@/generated/messages'
 import { installFakeAudioContext, namesOf } from '@/test/FakeAudioContext'
+import { ANY_AVATAR } from '@/test/rooms'
 import { SpectatorPage, SpectatorWaitingPage } from './SpectatorPage'
 
 const lobbySeenByAScreen: RoomView = {
@@ -22,14 +24,16 @@ const lobbySeenByAScreen: RoomView = {
       id: 'RED',
       name: 'Rot',
       players: [
-        { nickname: 'Anna', admin: true, self: false, connected: true },
-        { nickname: 'Cleo', admin: false, self: false, connected: true },
+        { nickname: 'Anna', admin: true, self: false, connected: true, avatar: ANY_AVATAR },
+        { nickname: 'Cleo', admin: false, self: false, connected: true, avatar: ANY_AVATAR },
       ],
     },
     {
       id: 'BLUE',
       name: 'Blau',
-      players: [{ nickname: 'Ben', admin: false, self: false, connected: true }],
+      players: [
+        { nickname: 'Ben', admin: false, self: false, connected: true, avatar: ANY_AVATAR },
+      ],
     },
   ],
   match: null,
@@ -92,6 +96,41 @@ function playersIn(team: string) {
     .map((nickname) => nickname.textContent)
 }
 
+const roundOfMarcAndLea: RoomView = {
+  ...roundSeenByAScreen,
+  teams: [
+    {
+      id: 'RED',
+      name: 'Rot',
+      players: [
+        { nickname: 'Marc', admin: true, self: false, connected: true, avatar: ANY_AVATAR },
+        { nickname: 'Anna', admin: false, self: false, connected: true, avatar: ANY_AVATAR },
+      ],
+    },
+    {
+      id: 'BLUE',
+      name: 'Blau',
+      players: [
+        { nickname: 'Lea', admin: false, self: false, connected: true, avatar: ANY_AVATAR },
+        { nickname: 'Ben', admin: false, self: false, connected: true, avatar: ANY_AVATAR },
+      ],
+    },
+  ],
+}
+
+function withAtTurn(room: RoomView, atTurn: string[], everyoneAtTurn = false): RoomView {
+  const match = room.match!
+  return { ...room, match: { ...match, round: { ...match.round, atTurn, everyoneAtTurn } } }
+}
+
+function spotlitFigures() {
+  return screen
+    .queryAllByTestId('podium-spotlight')
+    .map((spotlight) =>
+      within(spotlight.closest('li')!).getByRole('img').getAttribute('aria-label'),
+    )
+}
+
 describe('SpectatorPage', () => {
   it('shows in the lobby the room code and the address to join large, and the players by team', () => {
     render(<SpectatorPage room={lobbySeenByAScreen} serverClockOffset={0} />)
@@ -101,6 +140,44 @@ describe('SpectatorPage', () => {
     expect(invitation).toHaveTextContent('http://localhost:3000/r/K7PQM')
     expect(playersIn('Rot')).toEqual(['Anna', 'Cleo'])
     expect(playersIn('Blau')).toEqual(['Ben'])
+  })
+
+  it('stands in the lobby the joined players on the podiums of their teams around an LED wall with the room code and the address to join', () => {
+    render(<SpectatorPage room={lobbySeenByAScreen} serverClockOffset={0} />)
+
+    const invitation = screen.getByRole('region', { name: 'Einladung' })
+    expect(invitation.closest('[data-testid="led-wall"]')).not.toBeNull()
+    expect(invitation).toHaveTextContent('K7PQM')
+    expect(invitation).toHaveTextContent('http://localhost:3000/r/K7PQM')
+    for (const team of ['Rot', 'Blau']) {
+      const podium = screen.getByRole('region', { name: `Team ${team}` })
+      expect(within(podium).getByTestId('podium-desk')).toHaveTextContent(team)
+    }
+    expect(screen.queryByRole('region', { name: 'Punktestand' })).toBeNull()
+  })
+
+  it('shows in the lobby the figure of every player named after the player', () => {
+    render(<SpectatorPage room={lobbySeenByAScreen} serverClockOffset={0} />)
+
+    const red = screen.getByRole('region', { name: 'Team Rot' })
+    expect(within(red).getByRole('img', { name: 'Anna' })).toBeInTheDocument()
+    expect(within(red).getByRole('img', { name: 'Cleo' })).toBeInTheDocument()
+    const blue = screen.getByRole('region', { name: 'Team Blau' })
+    expect(within(blue).getByRole('img', { name: 'Ben' })).toBeInTheDocument()
+  })
+
+  it('lets the figure of a player who just joined jump onto the stage while the others bob', () => {
+    render(
+      <EntrancesContext value={{ ...NO_ENTRANCES, players: ['Cleo'] }}>
+        <SpectatorPage room={lobbySeenByAScreen} serverClockOffset={0} />
+      </EntrancesContext>,
+    )
+
+    const motionOf = (nickname: string) =>
+      within(screen.getByRole('img', { name: nickname })).getByTestId('avatar-motion')
+    expect(motionOf('Cleo')).toHaveClass('motion-safe:animate-avatar-jump')
+    expect(motionOf('Anna')).toHaveClass('motion-safe:animate-avatar-bob')
+    expect(motionOf('Ben')).toHaveClass('motion-safe:animate-avatar-bob')
   })
 
   it('shows during a round the score, which round of how many with its multiplier, the content of the round, who is at turn and the remaining time', () => {
@@ -119,6 +196,76 @@ describe('SpectatorPage', () => {
     } finally {
       vi.useRealTimers()
     }
+  })
+
+  it('stands during a round the podiums of both teams with figures and points around the round view', () => {
+    render(<SpectatorPage room={roundSeenByAScreen} serverClockOffset={0} />)
+
+    const red = within(screen.getByRole('region', { name: 'Team Rot' }))
+    expect(red.getAllByRole('img').map((figure) => figure.getAttribute('aria-label'))).toEqual([
+      'Anna',
+      'Cleo',
+    ])
+    expect(red.getByRole('group', { name: 'Rot 10' })).toHaveTextContent('10')
+    const blue = within(screen.getByRole('region', { name: 'Team Blau' }))
+    expect(blue.getByRole('img', { name: 'Ben' })).toBeInTheDocument()
+    expect(blue.getByRole('group', { name: 'Blau 0' })).toHaveTextContent('0')
+    const roundView = screen.getByTestId('round-view')
+    expect(roundView).toBe(screen.getByRole('region', { name: 'Runde' }))
+    expect(roundView).toHaveTextContent('Wer buzzert zuerst?')
+    expect(within(roundView).queryByRole('img')).toBeNull()
+  })
+
+  it('puts the figure of Marc under the spotlight when only he is at turn, and no other figure', () => {
+    render(<SpectatorPage room={withAtTurn(roundOfMarcAndLea, ['Marc'])} serverClockOffset={0} />)
+
+    expect(spotlitFigures()).toEqual(['Marc'])
+  })
+
+  it('puts both figures under the spotlight when one player of each team is at turn', () => {
+    render(
+      <SpectatorPage room={withAtTurn(roundOfMarcAndLea, ['Marc', 'Lea'])} serverClockOffset={0} />,
+    )
+
+    expect(spotlitFigures()).toEqual(['Marc', 'Lea'])
+  })
+
+  it('moves the spotlight from Marc to Lea when Lea comes to turn and Marc no longer is', () => {
+    const { rerender } = render(
+      <SpectatorPage room={withAtTurn(roundOfMarcAndLea, ['Marc'])} serverClockOffset={0} />,
+    )
+
+    rerender(<SpectatorPage room={withAtTurn(roundOfMarcAndLea, ['Lea'])} serverClockOffset={0} />)
+
+    expect(spotlitFigures()).toEqual(['Lea'])
+  })
+
+  it('puts no single figure under the spotlight when all players are at turn', () => {
+    render(
+      <SpectatorPage
+        room={withAtTurn(roundOfMarcAndLea, ['Marc', 'Anna', 'Lea', 'Ben'], true)}
+        serverClockOffset={0}
+      />,
+    )
+
+    expect(spotlitFigures()).toEqual([])
+  })
+
+  it('puts no figure under the spotlight while the game is paused, until it goes on', () => {
+    const marcAtTurn = withAtTurn(roundOfMarcAndLea, ['Marc'])
+    const pause = { since: 1_000_000, missingTeams: [], forMissingTeam: false }
+    const { rerender } = render(<SpectatorPage room={marcAtTurn} serverClockOffset={0} />)
+
+    rerender(
+      <SpectatorPage
+        room={{ ...marcAtTurn, match: { ...marcAtTurn.match!, pause } }}
+        serverClockOffset={0}
+      />,
+    )
+    expect(spotlitFigures()).toEqual([])
+
+    rerender(<SpectatorPage room={marcAtTurn} serverClockOffset={0} />)
+    expect(spotlitFigures()).toEqual(['Marc'])
   })
 
   it('stands on the studio stage in the lobby as during a round', () => {
@@ -240,6 +387,36 @@ describe('SpectatorPage', () => {
     const red = within(screen.getByRole('group', { name: 'Rot 10' }))
     expect(red.getByTestId('winner-spotlight')).toBeInTheDocument()
     expect(red.getByTestId('stage-lights')).toBeInTheDocument()
+  })
+
+  it('stands both podiums in the result and highlights the podium of the winning team blue', () => {
+    render(
+      <SpectatorPage
+        room={{
+          ...roundSeenByAScreen,
+          phase: 'RESULT',
+          match: {
+            ...roundSeenByAScreen.match!,
+            scores: [
+              { team: 'RED', name: 'Rot', points: 10 },
+              { team: 'BLUE', name: 'Blau', points: 30 },
+            ],
+            winner: 'BLUE',
+          },
+        }}
+        serverClockOffset={0}
+      />,
+    )
+
+    const red = within(screen.getByRole('region', { name: 'Team Rot' }))
+    const blue = within(screen.getByRole('region', { name: 'Team Blau' }))
+    expect(red.getByRole('group', { name: 'Rot 10' })).toBeInTheDocument()
+    expect(red.queryByTestId('stage-lights')).toBeNull()
+    expect(red.queryByTestId('winner-spotlight')).toBeNull()
+    const winner = within(blue.getByRole('group', { name: 'Blau 30' }))
+    expect(winner.getByTestId('stage-lights')).toBeInTheDocument()
+    expect(winner.getByTestId('winner-spotlight')).toBeInTheDocument()
+    expect(winner.getByRole('img', { name: 'Pokal' })).toBeInTheDocument()
   })
 
   it('shows a tie as such and says when the last round was skipped', () => {

@@ -2,7 +2,7 @@ import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { ComponentProps } from 'react'
 import type { MatchView, RoomView } from '@/generated/messages'
-import { ignoredInterventions, ignoredSettingsControls, seenBy } from '@/test/rooms'
+import { ANY_AVATAR, ignoredInterventions, ignoredSettingsControls, seenBy } from '@/test/rooms'
 import { RoundBreakPage } from './RoundBreakPage'
 
 const roomInRoundBreak: RoomView = {
@@ -23,12 +23,14 @@ const roomInRoundBreak: RoomView = {
     {
       id: 'RED',
       name: 'Rot',
-      players: [{ nickname: 'Anna', admin: true, self: false, connected: true }],
+      players: [
+        { nickname: 'Anna', admin: true, self: false, connected: true, avatar: ANY_AVATAR },
+      ],
     },
     {
       id: 'BLUE',
       name: 'Blau',
-      players: [{ nickname: 'Ben', admin: false, self: true, connected: true }],
+      players: [{ nickname: 'Ben', admin: false, self: true, connected: true, avatar: ANY_AVATAR }],
     },
   ],
   match: {
@@ -75,6 +77,18 @@ describe('RoundBreakPage', () => {
     expect(upcoming).toHaveTextContent('Runde 2 von 3')
     expect(upcoming).toHaveTextContent('Testrunde')
     expect(upcoming).toHaveTextContent('40 Punkte')
+  })
+
+  it('shows the viewer the compact podium of the own team under the score', () => {
+    renderRoundBreak()
+
+    const podium = screen.getByRole('region', { name: 'Team Blau' })
+    expect(podium).toHaveAttribute('data-size', 'compact')
+    expect(within(podium).getByRole('img', { name: 'Ben' })).toBeInTheDocument()
+    expect(screen.queryByRole('region', { name: 'Team Rot' })).toBeNull()
+    expect(
+      screen.getByRole('region', { name: 'Punktestand' }).compareDocumentPosition(podium),
+    ).toBe(Node.DOCUMENT_POSITION_FOLLOWING)
   })
 
   it('stands on the studio stage together with the control bar of the room admin', () => {

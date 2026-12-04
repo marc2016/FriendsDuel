@@ -1,18 +1,19 @@
 import { render, screen } from '@testing-library/react'
 import { ShowMomentsContext, type NumberedShowMoment } from '@/connection/showMoments'
 import type { TeamView } from '@/generated/messages'
+import { ANY_AVATAR } from '@/test/rooms'
 import { BuzzShockwave } from './BuzzShockwave'
 
 const TEAMS: TeamView[] = [
   {
     id: 'RED',
     name: 'Rot',
-    players: [{ nickname: 'Anna', admin: true, self: false, connected: true }],
+    players: [{ nickname: 'Anna', admin: true, self: false, connected: true, avatar: ANY_AVATAR }],
   },
   {
     id: 'BLUE',
     name: 'Blau',
-    players: [{ nickname: 'Ben', admin: false, self: true, connected: true }],
+    players: [{ nickname: 'Ben', admin: false, self: true, connected: true, avatar: ANY_AVATAR }],
   },
 ]
 

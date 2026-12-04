@@ -14,6 +14,14 @@ import de.friendsduel.protocol.ScoreCorrected;
 import de.friendsduel.protocol.ScoreCorrectionView;
 import de.friendsduel.protocol.TeamScoreView;
 import de.friendsduel.protocol.TeamView;
+import de.friendsduel.room.Avatar;
+import de.friendsduel.room.AvatarBuild;
+import de.friendsduel.room.AvatarColour;
+import de.friendsduel.room.AvatarExtra;
+import de.friendsduel.room.AvatarHair;
+import de.friendsduel.room.AvatarHairColour;
+import de.friendsduel.room.AvatarSkin;
+import de.friendsduel.room.AvatarTop;
 import de.friendsduel.room.BuzzForPointsRound;
 import de.friendsduel.room.MatchEffect;
 import de.friendsduel.room.Nickname;
@@ -42,9 +50,9 @@ class RoomProjectionTest {
 
   @Test
   void lobbyViewShowsBothTeamsWithNameAndTheirPlayers() {
-    var anna = new Player(new Nickname("Anna"), Team.RED, true, true);
-    var ben = new Player(new Nickname("Ben"), Team.BLUE, false, true);
-    var cleo = new Player(new Nickname("Cleo"), Team.RED, false, true);
+    var anna = new Player(new Nickname("Anna"), Team.RED, true, true, null);
+    var ben = new Player(new Nickname("Ben"), Team.BLUE, false, true, null);
+    var cleo = new Player(new Nickname("Cleo"), Team.RED, false, true, null);
     var room =
         new Room("ABCDE", List.of(anna, ben, cleo), null, null, List.of(), null, null, null, 12);
 
@@ -56,15 +64,22 @@ class RoomProjectionTest {
                 Team.RED,
                 "Rot",
                 List.of(
-                    new PlayerView("Anna", true, false, true),
-                    new PlayerView("Cleo", false, false, true))),
-            new TeamView(Team.BLUE, "Blau", List.of(new PlayerView("Ben", false, true, true))));
+                    new PlayerView(
+                        "Anna", true, false, true, Avatar.fallbackFor(new Nickname("Anna"))),
+                    new PlayerView(
+                        "Cleo", false, false, true, Avatar.fallbackFor(new Nickname("Cleo"))))),
+            new TeamView(
+                Team.BLUE,
+                "Blau",
+                List.of(
+                    new PlayerView(
+                        "Ben", false, true, true, Avatar.fallbackFor(new Nickname("Ben"))))));
   }
 
   @Test
   void lobbyViewShowsAPlayerWhoLostTheConnectionAsNotConnected() {
-    var anna = new Player(new Nickname("Anna"), Team.RED, true, true);
-    var ben = new Player(new Nickname("Ben"), Team.BLUE, false, false);
+    var anna = new Player(new Nickname("Anna"), Team.RED, true, true, null);
+    var ben = new Player(new Nickname("Ben"), Team.BLUE, false, false, null);
     var room = new Room("ABCDE", List.of(anna, ben), null, null, List.of(), null, null, null, 12);
 
     RoomView view = RoomProjection.viewFor(room, anna.nickname(), NO_ROUND_TYPES, Instant.EPOCH);
@@ -72,8 +87,37 @@ class RoomProjectionTest {
     assertThat(view.teams())
         .extracting(TeamView::players)
         .containsExactly(
-            List.of(new PlayerView("Anna", true, true, true)),
-            List.of(new PlayerView("Ben", false, false, false)));
+            List.of(
+                new PlayerView("Anna", true, true, true, Avatar.fallbackFor(new Nickname("Anna")))),
+            List.of(
+                new PlayerView(
+                    "Ben", false, false, false, Avatar.fallbackFor(new Nickname("Ben")))));
+  }
+
+  @Test
+  void playersAndTheSpectatorViewSeeTheFigureOfEveryPlayer() {
+    var figure =
+        new Avatar(
+            AvatarBuild.ROUND,
+            AvatarSkin.MINT,
+            AvatarHair.AFRO,
+            AvatarHairColour.GREEN,
+            AvatarTop.STRIPES,
+            AvatarColour.GOLD,
+            List.of(AvatarExtra.SUNGLASSES));
+    Room room = Room.openedBy("ABCDE", ANNA, Team.RED).joinedBy(BEN, Team.BLUE, figure);
+
+    RoomView ownView = RoomProjection.viewFor(room, ANNA, NO_ROUND_TYPES, Instant.EPOCH);
+    RoomView spectatorView = RoomProjection.spectatorViewFor(room, NO_ROUND_TYPES, Instant.EPOCH);
+
+    assertThat(ownView.teams())
+        .flatExtracting(TeamView::players)
+        .extracting(PlayerView::avatar)
+        .containsExactly(Avatar.fallbackFor(ANNA), figure);
+    assertThat(spectatorView.teams())
+        .flatExtracting(TeamView::players)
+        .extracting(PlayerView::avatar)
+        .containsExactly(Avatar.fallbackFor(ANNA), figure);
   }
 
   @Test
@@ -145,7 +189,7 @@ class RoomProjectionTest {
 
   @Test
   void theStartOfARoundReachesPlayersAndScreensWithItsNumberAndTheNumberOfRounds() {
-    var anna = new Player(new Nickname("Anna"), Team.RED, true, true);
+    var anna = new Player(new Nickname("Anna"), Team.RED, true, true, null);
     var room = new Room("ABCDE", List.of(anna), null, null, List.of(), null, null, null, 12);
     var roundStarted = new MatchEffect.RoundStarted(2, 3);
 
@@ -156,7 +200,7 @@ class RoomProjectionTest {
 
   @Test
   void theEndOfTheEveningReachesPlayersAndScreensWithTheWinnerOrNoneForADraw() {
-    var anna = new Player(new Nickname("Anna"), Team.RED, true, true);
+    var anna = new Player(new Nickname("Anna"), Team.RED, true, true, null);
     var room = new Room("ABCDE", List.of(anna), null, null, List.of(), null, null, null, 12);
     var wonByBlue = new MatchEffect.EveningFinished(Optional.of(Team.BLUE));
     var draw = new MatchEffect.EveningFinished(Optional.empty());
@@ -168,7 +212,7 @@ class RoomProjectionTest {
 
   @Test
   void aCorrectionReachesPlayersAndScreensWithTeamAndAmount() {
-    var anna = new Player(new Nickname("Anna"), Team.RED, true, true);
+    var anna = new Player(new Nickname("Anna"), Team.RED, true, true, null);
     var room = new Room("ABCDE", List.of(anna), null, null, List.of(), null, null, null, 12);
     var corrected = new MatchEffect.ScoreCorrected(Team.BLUE, -20);
 

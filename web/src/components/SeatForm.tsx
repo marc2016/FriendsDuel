@@ -1,9 +1,12 @@
 import { useState, type FormEvent } from 'react'
+import { AvatarBuilder } from '@/avatar/AvatarBuilder'
+import { randomAvatar } from '@/avatar/randomAvatar'
+import { rememberAvatar, rememberedAvatar } from '@/avatar/rememberedAvatar'
 import { Problem } from '@/components/Problem'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import type { Team } from '@/generated/messages'
+import type { Avatar, Team } from '@/generated/messages'
 import { TEAM_COLOURS } from '@/lib/teamColours'
 import { cn } from '@/lib/utils'
 
@@ -14,7 +17,7 @@ const TEAM_CHOICES: { id: Team; name: string }[] = [
 
 type SeatFormProps = {
   submitLabel: string
-  onSubmit: (nickname: string, team: Team) => void
+  onSubmit: (nickname: string, team: Team, avatar: Avatar) => void
   problem?: string
 }
 
@@ -22,6 +25,7 @@ export function SeatForm({ submitLabel, onSubmit, problem }: SeatFormProps) {
   const [nickname, setNickname] = useState('')
   const [team, setTeam] = useState<Team | null>(null)
   const [teamMissing, setTeamMissing] = useState(false)
+  const [avatar, setAvatar] = useState(() => rememberedAvatar() ?? randomAvatar())
   const shownProblem = teamMissing && !team ? 'Bitte wähle ein Team.' : problem
 
   function submit(event: FormEvent) {
@@ -30,11 +34,13 @@ export function SeatForm({ submitLabel, onSubmit, problem }: SeatFormProps) {
       setTeamMissing(true)
       return
     }
-    onSubmit(nickname, team)
+    rememberAvatar(avatar)
+    onSubmit(nickname, team, avatar)
   }
 
   return (
     <form
+      aria-label={submitLabel}
       onSubmit={submit}
       className="flex flex-col gap-6 rounded-lg border bg-card p-5 text-card-foreground"
     >
@@ -47,6 +53,7 @@ export function SeatForm({ submitLabel, onSubmit, problem }: SeatFormProps) {
           autoComplete="off"
         />
       </div>
+      <AvatarBuilder avatar={avatar} team={team ?? undefined} onChange={setAvatar} />
       <fieldset className="flex flex-col gap-2">
         <legend className="mb-2 text-sm font-medium">Team</legend>
         <div className="grid grid-cols-2 gap-3">

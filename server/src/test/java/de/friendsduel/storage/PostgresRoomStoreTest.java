@@ -3,7 +3,9 @@ package de.friendsduel.storage;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import de.friendsduel.TestDatabase;
+import de.friendsduel.room.Avatar;
 import de.friendsduel.room.Nickname;
+import de.friendsduel.room.Player;
 import de.friendsduel.room.Room;
 import de.friendsduel.room.SavedRoom;
 import de.friendsduel.room.Team;
@@ -194,6 +196,27 @@ class PostgresRoomStoreTest {
           assertThat(restored.room().match().tallies()).isEmpty();
           assertThat(restored.room().match().corrections()).isEmpty();
         });
+  }
+
+  @Test
+  void aRoomSavedBeforeThereWereFiguresComesBackWithTheSameFallbackFiguresOnEveryLoad() {
+    Instant savedAt = Instant.parse("2026-11-28T20:00:08Z");
+    store.save(Room.openedBy("ABCDE", ANNA, Team.RED).joinedBy(BEN, Team.BLUE), savedAt);
+    ObjectNode saved = (ObjectNode) JSON.readTree(savedJsonOf("ABCDE"));
+    saved.at("/room/players").forEach(player -> ((ObjectNode) player).remove("avatar"));
+    jdbc.sql("UPDATE rooms SET saved = CAST(? AS jsonb) WHERE code = ?")
+        .params(JSON.writeValueAsString(saved), "ABCDE")
+        .update();
+
+    List<Avatar> firstLoad = figuresIn(store.all());
+    List<Avatar> secondLoad = figuresIn(store.all());
+
+    assertThat(firstLoad).containsExactly(Avatar.fallbackFor(ANNA), Avatar.fallbackFor(BEN));
+    assertThat(secondLoad).isEqualTo(firstLoad);
+  }
+
+  private static List<Avatar> figuresIn(List<SavedRoom> savedRooms) {
+    return savedRooms.getFirst().room().players().stream().map(Player::avatar).toList();
   }
 
   private String savedJsonOf(String code) {

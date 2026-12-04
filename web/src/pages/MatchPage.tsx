@@ -12,12 +12,13 @@ import { Scoreboard } from '@/components/Scoreboard'
 import { RoomSettingsMenu, type SettingsControls } from '@/components/settings/RoomSettingsMenu'
 import { Stage } from '@/components/Stage'
 import { StageLights } from '@/components/StageLights'
+import { TeamPodium } from '@/components/stage/TeamPodium'
 import { useRoundStarted } from '@/connection/entrances'
 import { NO_CONNECTION } from '@/connection/socket'
 import type { RoomView, RoundAction } from '@/generated/messages'
-import { whoIsAtTurn } from '@/lib/atTurn'
+import { spotlitIn, whoIsAtTurn } from '@/lib/atTurn'
 import { cn } from '@/lib/utils'
-import { viewerIn } from '@/lib/viewer'
+import { ownTeamIn, viewerIn } from '@/lib/viewer'
 import { DEFAULT_ANSWER_FIELD, ROUND_TYPE_BLOCKS, type Act } from '@/rounds/roundTypes'
 
 type MatchPageProps = {
@@ -42,7 +43,7 @@ export function MatchPage({
   const match = room.match!
   const { round } = match
   const roundStarted = useRoundStarted()
-  const ownTeam = room.teams.find((team) => team.players.some((player) => player.self))!.id
+  const ownTeam = ownTeamIn(room)
   const viewerIsAdmin = viewerIn(room).admin
   const mayAnswer = round.allowedActions.includes('ANSWER')
   const [sender, setSender] = useState<Sender>()
@@ -83,8 +84,7 @@ export function MatchPage({
           <HowOftenItCounts multiplier={round.multiplier} />
         </p>
         {match.pause && <PauseNotice pause={match.pause} teams={room.teams} />}
-        <section aria-label="Runde" className="relative flex flex-1 flex-col justify-center">
-          <RoundStartBand />
+        <section aria-label="Runde" className="flex flex-1 flex-col justify-center">
           <RoundPhoneView round={round} act={actInRoundView} problem={problemAt('roundView')} />
         </section>
         <div className="flex flex-col gap-2 rounded-lg border bg-card px-4 py-2">
@@ -99,8 +99,12 @@ export function MatchPage({
           )}
         </div>
         {platformProblem && <Problem>{platformProblem}</Problem>}
+        <div className="relative">
+          <RoundStartBand />
+          <TeamPodium team={ownTeam} size="compact" spotlit={spotlitIn(room)} />
+        </div>
         <section aria-label="Eingabe" className="mt-auto flex justify-center pb-2">
-          {round.allowedActions.includes('BUZZ') && <Buzzer team={ownTeam} onBuzz={buzz} />}
+          {round.allowedActions.includes('BUZZ') && <Buzzer team={ownTeam.id} onBuzz={buzz} />}
           {mayAnswer && (
             <AnswerField
               {...answerField}

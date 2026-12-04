@@ -1,0 +1,62 @@
+import type { MatchView, RoomView, RoundView } from '@/generated/messages'
+import { spotlitIn } from './atTurn'
+
+function roomInRound(round: Partial<RoundView> = {}, match: Partial<MatchView> = {}): RoomView {
+  return {
+    type: 'roomView',
+    code: 'K7PQM',
+    phase: 'ROUND',
+    serverTime: 0,
+    maxPlayers: 12,
+    playlist: [],
+    roundTypes: [],
+    teams: [],
+    match: {
+      scores: [],
+      round: {
+        number: 1,
+        count: 1,
+        multiplier: 1,
+        roundType: 'testRound',
+        timeLimitStart: null,
+        deadline: null,
+        atTurn: ['Anna'],
+        everyoneAtTurn: false,
+        allowedActions: [],
+        content: {},
+        ...round,
+      },
+      winner: null,
+      upcoming: null,
+      ready: [],
+      pause: null,
+      roundSkipped: false,
+      rounds: [],
+      corrections: [],
+      ...match,
+    },
+  }
+}
+
+describe('spotlitIn', () => {
+  it('puts the players at turn in a running round into the spotlight', () => {
+    expect(spotlitIn(roomInRound({ atTurn: ['Anna', 'Cleo'] }))).toEqual(['Anna', 'Cleo'])
+  })
+
+  it('puts no single player into the spotlight while everyone is at turn', () => {
+    expect(spotlitIn(roomInRound({ atTurn: ['Anna', 'Ben'], everyoneAtTurn: true }))).toEqual([])
+  })
+
+  it('puts no one into the spotlight while the game is paused', () => {
+    const paused = { since: 0, missingTeams: [], forMissingTeam: false }
+
+    expect(spotlitIn(roomInRound({}, { pause: paused }))).toEqual([])
+  })
+
+  it.each(['ROUND_BREAK', 'RESULT'] as const)(
+    'puts no one into the spotlight in phase %s',
+    (phase) => {
+      expect(spotlitIn({ ...roomInRound(), phase })).toEqual([])
+    },
+  )
+})

@@ -1,10 +1,12 @@
 package de.friendsduel;
 
 import static de.friendsduel.RoomViews.nicknamesIn;
+import static de.friendsduel.RoomViews.playerIn;
 import static de.friendsduel.RoomViews.selfIn;
 import static de.friendsduel.RoomViews.teamOf;
 import static org.assertj.core.api.Assertions.assertThat;
 
+import de.friendsduel.room.Avatar;
 import java.util.ArrayList;
 import java.util.Locale;
 import org.junit.jupiter.api.Test;
@@ -14,9 +16,17 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.json.JsonMapper;
 
 @SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT)
 class JoinRoomAcceptanceTest {
+
+  private static final JsonMapper JSON = JsonMapper.builder().build();
+  private static final String AFRO_WITH_SUNGLASSES =
+      """
+      {"build":"ROUND","skin":"DEEP","hair":"AFRO","hairColour":"PINK","top":"JACKET",\
+      "topColour":"BLUE","extras":["BEARD","SUNGLASSES"]}\
+      """;
 
   @LocalServerPort private int port;
 
@@ -72,6 +82,89 @@ class JoinRoomAcceptanceTest {
       JsonNode viewOfAdmin = admin.nextMessage();
       assertThat(nicknamesIn(viewOfAdmin)).containsExactly("Anna", "Ben");
       assertThat(selfIn(viewOfAdmin)).isEqualTo("Anna");
+    }
+  }
+
+  @Test
+  void everyoneIncludingTheSpectatorViewSeesAVisitorWhoJoinsWithAfroAndSunglasses()
+      throws Exception {
+    try (var admin = BrowserConnection.open(port);
+        var screen = BrowserConnection.open(port);
+        var visitor = BrowserConnection.open(port)) {
+      String code = admin.openRoom("Anna");
+      screen.watchRoom(code);
+
+      visitor.joinRoomWithAvatar(code, "Ben", "BLUE", AFRO_WITH_SUNGLASSES);
+
+      JsonNode figureSeenByAnna = playerIn(admin.nextMessage(), "Ben").get("avatar");
+      JsonNode figureSeenByTheScreen = playerIn(screen.nextMessage(), "Ben").get("avatar");
+      for (JsonNode figure : new JsonNode[] {figureSeenByAnna, figureSeenByTheScreen}) {
+        assertThat(figure.get("hair").asString()).isEqualTo("AFRO");
+        assertThat(figure.get("extras").valueStream().map(JsonNode::asString))
+            .contains("SUNGLASSES");
+        assertThat(figure).isEqualTo(JSON.readTree(AFRO_WITH_SUNGLASSES));
+      }
+    }
+  }
+
+  @Test
+  void joiningWithAHairstyleTheKitDoesNotOfferIsRejectedWithoutASeat() throws Exception {
+    assertJoiningIsRejectedWithoutASeat(AFRO_WITH_SUNGLASSES.replace("AFRO", "DREADLOCKS"));
+  }
+
+  @Test
+  void joiningWithMarkupInAColourIsRejectedAndTheMarkupReachesNoDevice() throws Exception {
+    String markup = "<img src=x onerror=alert(1)>";
+    try (var admin = BrowserConnection.open(port);
+        var screen = BrowserConnection.open(port);
+        var visitor = BrowserConnection.open(port)) {
+      String code = admin.openRoom("Anna");
+      screen.watchRoom(code);
+
+      JsonNode reply =
+          visitor.joinRoomWithAvatar(
+              code,
+              "Ben",
+              "BLUE",
+              AFRO_WITH_SUNGLASSES.replace("\"BLUE\"", "\"%s\"".formatted(markup)));
+      waitUntilBothDevicesSawAJoinWithoutMarkup(visitor, code, admin, screen);
+
+      assertThat(reply.get("message").asString()).isEqualTo("Diese Figur gibt es so nicht.");
+      assertThat(admin.everythingReceived()).noneMatch(message -> message.contains("<img"));
+      assertThat(screen.everythingReceived()).noneMatch(message -> message.contains("<img"));
+      assertThat(reply.toString()).doesNotContain("<img");
+    }
+  }
+
+  @Test
+  void joiningWithGlassesAndSunglassesAtOnceIsRejectedWithoutASeat() throws Exception {
+    assertJoiningIsRejectedWithoutASeat(AFRO_WITH_SUNGLASSES.replace("\"BEARD\"", "\"GLASSES\""));
+  }
+
+  @Test
+  void joiningWithMoreExtrasThanTheKitOffersIsRejectedWithoutASeat() throws Exception {
+    assertJoiningIsRejectedWithoutASeat(
+        AFRO_WITH_SUNGLASSES.replace(
+            "[\"BEARD\",\"SUNGLASSES\"]", "[\"BEARD\",\"SUNGLASSES\",\"FRECKLES\",\"BEARD\"]"));
+  }
+
+  @Test
+  void joiningWithAnOverlongPartIsRejectedWithoutASeat() throws Exception {
+    assertJoiningIsRejectedWithoutASeat(AFRO_WITH_SUNGLASSES.replace("AFRO", "AFRO".repeat(1000)));
+  }
+
+  @Test
+  void visitorWhoJoinsWithoutAFigureIsAPlayerWhomEveryoneSeesWithAFigureOfTheKit()
+      throws Exception {
+    try (var admin = BrowserConnection.open(port);
+        var visitor = BrowserConnection.open(port)) {
+      String code = admin.openRoom("Anna");
+
+      JsonNode ownView = visitor.joinRoom(code, "Ben", "BLUE");
+
+      assertThat(nicknamesIn(ownView)).containsExactly("Anna", "Ben");
+      JsonNode figure = playerIn(admin.nextMessage(), "Ben").get("avatar");
+      assertThat(JSON.treeToValue(figure, Avatar.class)).isNotNull();
     }
   }
 
@@ -161,6 +254,27 @@ class JoinRoomAcceptanceTest {
       for (BrowserConnection player : players) {
         player.close();
       }
+    }
+  }
+
+  private static void waitUntilBothDevicesSawAJoinWithoutMarkup(
+      BrowserConnection visitor, String code, BrowserConnection admin, BrowserConnection screen)
+      throws Exception {
+    visitor.joinRoom(code, "Ben", "BLUE");
+    admin.nextMessage();
+    screen.nextMessage();
+  }
+
+  private void assertJoiningIsRejectedWithoutASeat(String avatarJson) throws Exception {
+    try (var admin = BrowserConnection.open(port);
+        var visitor = BrowserConnection.open(port)) {
+      String code = admin.openRoom("Anna");
+
+      JsonNode reply = visitor.joinRoomWithAvatar(code, "Ben", "BLUE", avatarJson);
+
+      assertThat(reply.get("type").asString()).isEqualTo("rejected");
+      assertThat(reply.get("message").asString()).isEqualTo("Diese Figur gibt es so nicht.");
+      assertThat(nicknamesIn(visitor.joinRoom(code, "Ben", "BLUE"))).containsExactly("Anna", "Ben");
     }
   }
 }

@@ -11,9 +11,17 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.json.JsonMapper;
 
 @SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT)
 class ReturnToSeatAcceptanceTest {
+
+  private static final JsonMapper JSON = JsonMapper.builder().build();
+  private static final String MOHAWK_IN_STRIPES =
+      """
+      {"build":"STURDY","skin":"PORCELAIN","hair":"MOHAWK","hairColour":"GREEN","top":"STRIPES",\
+      "topColour":"ORANGE","extras":["GLASSES","BEARD","FRECKLES"]}\
+      """;
 
   @LocalServerPort private int port;
 
@@ -76,6 +84,26 @@ class ReturnToSeatAcceptanceTest {
       assertThat(nicknamesIn(teamOf(viewOfBen, "BLUE"))).containsExactly("Anna", "Ben");
       assertThat(playerIn(viewOfBen, "Ben").get("connected").asBoolean()).isTrue();
       assertThat(playerIn(anna.nextMessage(), "Ben").get("connected").asBoolean()).isTrue();
+    }
+  }
+
+  @Test
+  void sameBrowserThatConnectsAgainSitsOnItsSeatWithTheSameFigure() throws Exception {
+    try (var anna = BrowserConnection.open(port);
+        var ben = BrowserConnection.open(port);
+        var benAgain = BrowserConnection.open(port)) {
+      String code = anna.openRoom("Anna");
+      ben.joinRoomWithAvatar(code, "Ben", "BLUE", MOHAWK_IN_STRIPES);
+      anna.nextMessage();
+      ben.loseConnection();
+      anna.nextMessage();
+
+      JsonNode viewOfBen = benAgain.returnToSeat(ben.sessionKey());
+
+      assertThat(playerIn(viewOfBen, "Ben").get("avatar"))
+          .isEqualTo(JSON.readTree(MOHAWK_IN_STRIPES));
+      assertThat(playerIn(anna.nextMessage(), "Ben").get("avatar"))
+          .isEqualTo(JSON.readTree(MOHAWK_IN_STRIPES));
     }
   }
 

@@ -7,9 +7,10 @@ import { Scoreboard } from '@/components/Scoreboard'
 import { RoomSettingsMenu, type SettingsControls } from '@/components/settings/RoomSettingsMenu'
 import { Stage } from '@/components/Stage'
 import { StageLights } from '@/components/StageLights'
+import { TeamPodium } from '@/components/stage/TeamPodium'
 import { Button } from '@/components/ui/button'
 import type { RoomView } from '@/generated/messages'
-import { viewerIn } from '@/lib/viewer'
+import { ownTeamIn, viewerIn } from '@/lib/viewer'
 import { nameOfRoundType, ROUND_TYPE_BLOCKS } from '@/rounds/roundTypes'
 
 type RoundBreakPageProps = {
@@ -39,6 +40,7 @@ export function RoundBreakPage({
         <StageLights className="p-3">
           <Scoreboard scores={match.scores} />
         </StageLights>
+        <TeamPodium team={ownTeamIn(room)} size="compact" />
         {match.roundSkipped && <RoundSkippedNotice />}
         <section
           aria-label="Als Nächstes"

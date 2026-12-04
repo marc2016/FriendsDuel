@@ -94,6 +94,16 @@ final class BrowserConnection implements AutoCloseable {
     return nextMessage();
   }
 
+  JsonNode joinRoomWithAvatar(String code, String nickname, String team, String avatarJson)
+      throws Exception {
+    send(
+        """
+        {"type":"joinRoom","code":"%s","nickname":"%s","team":"%s","avatar":%s}
+        """
+            .formatted(code, nickname, team, avatarJson));
+    return nextMessage();
+  }
+
   JsonNode watchRoom(String code) throws Exception {
     send(
         """

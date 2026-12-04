@@ -6,10 +6,10 @@ import { Stage } from '@/components/Stage'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import type { Team } from '@/generated/messages'
+import type { Avatar, Team } from '@/generated/messages'
 
 type HomePageProps = {
-  onOpenRoom: (nickname: string, team: Team) => void
+  onOpenRoom: (nickname: string, team: Team, avatar: Avatar) => void
   onFindRoom: (code: string) => void
   problem?: string
   notice?: string
@@ -25,9 +25,9 @@ export function HomePage({ onOpenRoom, onFindRoom, problem, notice }: HomePagePr
     onFindRoom(code)
   }
 
-  function openRoom(nickname: string, team: Team) {
+  function openRoom(nickname: string, team: Team, avatar: Avatar) {
     setLastAttempt('openRoom')
-    onOpenRoom(nickname, team)
+    onOpenRoom(nickname, team, avatar)
   }
 
   return (

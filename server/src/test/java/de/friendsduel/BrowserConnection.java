@@ -303,6 +303,14 @@ final class BrowserConnection implements AutoCloseable {
     }
   }
 
+  JsonNode nextViewOfARound() throws Exception {
+    JsonNode view = nextView();
+    while (!view.get("phase").asString().equals("ROUND")) {
+      view = nextView();
+    }
+    return view;
+  }
+
   JsonNode nextMessageOfType(String type) throws Exception {
     JsonNode message = nextMessage();
     while (!message.get("type").asString().equals(type)) {

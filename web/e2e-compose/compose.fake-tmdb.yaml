@@ -1,0 +1,29 @@
+# Compose tests only: the stand-in for TMDB from the browser tests as a service of its own, so
+# that the server offers the poster round and never reaches the real TMDB.
+services:
+  tmdb:
+    image: node:22.23.5-bookworm-slim
+    command: ['node', '/fake-tmdb/fakeTmdb.ts']
+    environment:
+      PORT: '8091'
+    volumes:
+      - ./web/e2e/fakeTmdb.ts:/fake-tmdb/fakeTmdb.ts:ro
+      - ./web/e2e/fake-tmdb:/fake-tmdb/fake-tmdb:ro
+    networks:
+      - egress
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:8091/3/discover/movie').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"
+      interval: 2s
+
+  server:
+    environment:
+      FRIENDSDUEL_TMDB_API_KEY: fake-tmdb-key
+      FRIENDSDUEL_TMDB_API_URL: http://tmdb:8091/3
+      FRIENDSDUEL_TMDB_IMAGE_URL: http://tmdb:8091/t/p
+    depends_on:
+      tmdb:
+        condition: service_healthy

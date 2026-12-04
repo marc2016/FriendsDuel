@@ -8,7 +8,7 @@ export function compose(...args: string[]) {
   return execFileSync('docker', ['compose', '--project-name', PROJECT, ...args], {
     cwd: '..',
     env: {
-      COMPOSE_FILE: 'compose.yaml:compose.build.yaml',
+      COMPOSE_FILE: 'compose.yaml:compose.build.yaml:web/e2e-compose/compose.fake-tmdb.yaml',
       ...process.env,
       FRIENDSDUEL_PORT: String(PORT),
       FRIENDSDUEL_TEST_ROUND_ENABLED: 'true',

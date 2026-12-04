@@ -70,4 +70,8 @@ final class RoomViews {
         .map(entry -> entry.get("settings").get("points").asInt())
         .toList();
   }
+
+  static JsonNode contentOfRoundIn(JsonNode view) {
+    return view.get("match").get("round").get("content");
+  }
 }

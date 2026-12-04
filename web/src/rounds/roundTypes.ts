@@ -9,6 +9,7 @@ import type {
   Team,
 } from '@/generated/messages'
 import { testRound } from '@/rounds/testRound'
+import { posterRound } from '@/rounds/posterRound'
 import { surveyBoard } from '@/rounds/surveyBoard'
 
 export type RoundSettings = PlaylistEntryView['settings']
@@ -65,6 +66,7 @@ export type RoundTypeBlocks = {
 export const ROUND_TYPE_BLOCKS: Partial<Record<string, RoundTypeBlocks>> = {
   testRound,
   surveyBoard,
+  posterRound,
 }
 
 export function nameOfRoundType(roundTypes: RoundTypeView[], roundType: string) {

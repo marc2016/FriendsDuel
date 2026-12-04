@@ -101,12 +101,13 @@ Alle Beans des Rundentyps hängen an einer gemeinsamen Bedingung `@ConditionalOn
    (Zeitlimit 5 s)           │            v                              │
         │ TimeUp           Playing[poster i, phase]                       │
         v                    │                                            │
-      Over{}                 │  phase:                                    │
-                             │  Revealing ──BUZZ──> Answering ──richtig──> Resolved
+Over(keine Punkte,           │  phase:                                    │
+  withoutPosters = true)     │  Revealing ──BUZZ──> Answering ──richtig──> Resolved
                              │     ^  │  WakeUp:      │ falsch / TimeUp      │ TimeUp (5 s)
                              │     │  │  nächste Stufe│ (Spieler gesperrt)   v
                              │     │  │  oder Hilfe   v                  i+1 < n ? Revealing(i+1)
-                             │     └──┼───────── Revealing (Rest)            : Over{Punkte je Team}
+                             │     └──┼───────── Revealing (Rest)            : Over(Punkte je Team,
+                             │        │                                             withoutPosters = false)
                              │        │ TimeUp (scharf + 10 s) oder alle gesperrt
                              │        └──────────────> Resolved (ungelöst, 0 Punkte)
 ```
@@ -115,6 +116,7 @@ Alle Beans des Rundentyps hängen an einer gemeinsamen Bedingung `@ConditionalOn
 - **Revealing** hält `revealStartedAt` (Rundenzeit), die gesperrten Spieler und die falschen Titel. Die Stufe ergibt sich aus `at − revealStartedAt`, mit `at` des jeweiligen Ereignisses. Das `TimeLimit` reicht von `revealStartedAt` bis `revealStartedAt + secondsUntilSharp + 10 s`, sodass der Zeitbalken das ganze Plakat samt Nachspielzeit zeigt. `wakeUpAt` ist der früheste der Zeitpunkte „nächste Stufe“ und „Hilfe erscheint“, solange einer bevorsteht. Bei `WakeUp` speichert der Zustand die neue Stufe und gegebenenfalls `helpShown`. Die Sicht ändert sich dadurch, und die Plattform schickt sie an alle.
 - **Answering** hält den Antwortenden mit Team, die Stufe beim Buzzern, ob die Hilfe sichtbar war, die schon verstrichene Aufdeckdauer und ein `TimeLimit` von 20 s ab dem Buzzern. `allows` erlaubt nur ihm `ANSWER` und niemandem `BUZZ`. Bei falschem Titel oder `TimeUp` geht es zurück nach Revealing mit `revealStartedAt = at − verstrichene Aufdeckdauer`. Das Aufdecken und die Frist bis zur Hilfe stehen so während des Antwortens still.
 - **Resolved** hält das Ergebnis des Plakats und ein `TimeLimit` von 5 s für die Auflösung. Danach folgt das nächste Plakat oder `Over`.
+- **Over** hält `points` (Punkte je Team) und `withoutPosters`. Nach dem Hinweis von `Unavailable` endet die Runde mit `Over(keine Punkte, withoutPosters = true)` und zeigt weiter den Hinweis; nach dem letzten Plakat mit `Over(Punkte je Team, withoutPosters = false)`.
 - `pointsOnceOver` liefert bei `Over` die Summe je Team, sonst nichts. Den Multiplikator rechnet die Plattform.
 - Alle Zeitpunkte stehen in Rundenzeit im Zustand. Anhalten und Neustart verschiebt die Plattform, der Rundentyp bemerkt nichts. Der Zustand ist mit Jackson hin und zurück lesbar (`@JsonTypeInfo`/`@JsonSubTypes`, Namen `unavailable`, `playing`, `over`; Phasen `revealing`, `answering`, `resolved`).
 
@@ -128,8 +130,8 @@ Alle Beans des Rundentyps hängen an einer gemeinsamen Bedingung `@ConditionalOn
 - **`MoviePool`** hält je Filmauswahl eine Liste: populär, 7 Jahrzehnte und 17 Genres, also 25 Listen mit zusammen etwa 75 Abrufen. Ein eigener Hintergrund-Thread lädt sie beim Start und danach alle 24 Stunden. Schlägt das Laden fehl, versucht er es alle 5 Minuten erneut. `pick(selection, count, seed)` läuft ohne Netzwerk und blockiert nicht:
   - Es wählt `count` Plakate. Zuerst kommen Filme, die in den letzten 24 Stunden in keiner Runde gezeigt wurden. Das merkt sich der Vorrat im Speicher.
   - Innerhalb der Gruppen ist die Reihenfolge per `seed` zufällig.
-  - Danach wählt es je Plakat `helpOptions − 1` Ablenker aus derselben Liste, ohne die anderen Plakate der Runde und ohne Filme mit gleichem normalisiertem Haupttitel (`TitleMatcher`). Reicht die Liste nicht, wird aus „populär“ aufgefüllt.
   - Die gewählten Filme gelten ab dann als gezeigt.
+- **Ablenker der Hilfe:** `PosterRoundType.start` fragt für jedes Plakat mit eingeschalteter Hilfe `MoviePool.distractorsFor(movie, round, selection, helpOptions − 1, seed)`. Das läuft ebenfalls ohne Netzwerk und wählt per `seed` zufällig aus derselben Liste, ohne die Plakate der Runde und ohne Filme, deren Titel oder Haupttitel als der Titel des Plakats oder eines schon gewählten Ablenkers gelten könnte (`TitleMatcher.mightBeTakenFor`). So kommt jeder Titel nur einmal vor. Reicht die Liste nicht, wird aus „populär“ aufgefüllt.
 - **Leerer Vorrat:** `PosterRoundType.start` startet `Unavailable`, und der Vorrat stößt einen sofortigen Ladeversuch an. Gibt es weniger passende Filme als gewünscht, spielt die Runde so viele, wie da sind.
 
 ### 6. Titelabgleich
@@ -148,7 +150,7 @@ Getippte Titel aus der Hilfe sind genau die Titeltexte. Sie laufen über denselb
 ### 7. Sicht, Effekte und Bausteine der Oberfläche
 
 - **`PosterRoundView`** ist für alle Empfänger gleich. Es gibt nichts Teaminternes, und das Antwortfeld steuert `allowedActions`. Felder:
-  - `phase` (`unavailable` \| `revealing` \| `answering` \| `resolved`)
+  - `phase` (`unavailable` \| `revealing` \| `answering` \| `resolved` \| `over`); `Over` mit `withoutPosters` zeigt weiter `unavailable`, sonst `over` mit den Punkten der Runde
   - `posterNumber`, `posterCount`
   - `imageUrl` (Token-Adresse oder null), `stage`, `revealMode`
   - `pointsNow`
@@ -163,6 +165,7 @@ Getippte Titel aus der Hilfe sind genau die Titeltexte. Sie laufen über denselb
   - `SettingsFields` mit Zahlenfeldern, Auswahlfeldern und Schalter nach dem Muster der Testrunde, darunter der TMDB-Hinweis.
   - `PhoneView` zeigt Plakat, „Plakat 3 von 5“, Punktwert, Antwortenden, falsche Titel und Hilfe. Ist `ANSWER` in `allowedActions`, werden die Hilfe-Titel zu Knöpfen, die `act(ANSWER, { text: titel })` schicken. Das Antwortfeld darunter stellt die Plattform mit „Titel eingeben“ und höchstens 100 Zeichen (`answerField`). Darunter steht klein die Quellenangabe.
   - `SpectatorView` zeigt dasselbe groß und quer: Plakat links in voller Höhe, Angaben rechts. Am Fuß stehen TMDB-Logo und Hinweis.
+  - In der Phase `over` zeigen beide statt des Plakats den Hinweis „Alle Plakate gespielt“ und die Punkte der Runde je Team.
 - **Bild:** Ein `<img>` mit `imageUrl`. Beim Stufenwechsel wird das neue Bild erst getauscht, wenn es geladen ist, damit nichts flackert. Bewegung gibt es nur über Effekte, wie im Vertrag.
 - **Quellenangabe:** Das offizielle TMDB-Logo aus der Logo-Seite von TMDB liegt als SVG unter `web/src/rounds/poster/`. Der Hinweistext lautet „Diese Anwendung verwendet die TMDB-API, wird aber von TMDB weder unterstützt noch zertifiziert.“ Das Logo ist kleiner und unauffälliger als das FriendsDuel-Logo, wie TMDB es verlangt.
 
@@ -172,6 +175,7 @@ Getippte Titel aus der Hilfe sind genau die Titeltexte. Sie laufen über denselb
 |---|---|---|
 | TMDB nicht erreichbar, Zeitüberschreitung, 5xx beim Vorwärmen | `MoviePool` | Warnung im Log; Vorrat bleibt leer oder behält den alten Stand; neuer Versuch nach 5 min |
 | TMDB lehnt den Schlüssel ab (401) | `MoviePool` | Fehler im Log mit dem Hinweis auf `FRIENDSDUEL_TMDB_API_KEY`; Vorrat bleibt leer; Rundenstart → `Unavailable` |
+| unerwarteter Fehler beim Laden (keine `RestClientException`) | `MoviePool` | Fehler im Log samt Stacktrace; Vorrat bleibt leer oder behält den alten Stand; neuer Versuch nach 5 min |
 | Vorrat beim Rundenstart leer | `PosterRoundType.start` | Zustand `Unavailable`: Hinweis für alle, nach 5 s Ende ohne Punkte |
 | Original oder Bildliste nicht ladbar beim Bildabruf | `PosterImages` | `503`; die Oberfläche zeigt statt des Bilds „Plakat lädt nicht“, und die Runde läuft weiter. Bei textfreien Plakaten wird auf `posterPath` zurückgegriffen. |
 | ungültiger oder veränderter Token | `PosterImageController` | `404`, ohne Unterscheidung des Grundes |
@@ -188,7 +192,7 @@ Keine dieser Stellen läuft in `RoomRegistry.change`, daher blockiert keine Raum
 - **Zusammenspiel mit dem Vertrag:** keine Plattform-Tests in dieser Änderung; Rundenzeit, Weckzeitpunkt, `actInRound` und Antwortfeld prüft `add-room-settings`. Hier prüfen Tests der Zustandsmaschine `checkInput` (100 Zeichen), `PlayerLeft` (Antwortender und „alle gesperrt“) und `WakeUp` mit festen `at`, und die Abnahmetests schicken Titel über `actInRound`.
 - **Nachgebautes TMDB:**
   - **Server-Tests:** ein `com.sun.net.httpserver.HttpServer` im Test auf zufälligem Port mit festen JSON-Antworten für `discover`, `images` und erzeugten Testbildern. Er kann auf „nicht erreichbar“ und „401“ umgeschaltet werden. Abnahmetests im Stil von `RoomViews`/`BrowserConnection` spielen eine Runde über WebSocket und prüfen auch, dass keine Nachricht den Titel enthält und ein veränderter Bild-Token 404 ergibt.
-  - **Browser-Tests** (`npm run e2e`): ein kleines Node-Skript `web/e2e/fakeTmdb.ts` (`node:http`) mit Fixture-Plakaten als zusätzlicher `webServer` in `playwright.config.ts`. Der Server bekommt `FRIENDSDUEL_TMDB_API_KEY` und die beiden Basisadressen auf die Nachbildung.
+  - **Browser-Tests** (`npm run e2e`): ein kleines Node-Skript `web/e2e/fakeTmdb.ts` (`node:http`) mit Fixture-Plakaten als zusätzlicher `webServer` in `playwright.config.ts` auf Port 8091. Damit die übrigen Browser-Tests ohne Schlüssel laufen, startet `playwright.config.ts` ein zweites Paar aus Server und Oberfläche auf den Ports 8082 und 5174. Dieser Server bekommt den Schlüssel `fake-tmdb-key` (`FRIENDSDUEL_TMDB_API_KEY`) und die beiden Basisadressen auf die Nachbildung. `web/vite.config.ts` liest dafür `SERVER_PORT` (Standard 8080) als Ziel der Weiterleitung.
   - **Compose-Tests:** dieselbe Nachbildung als Dienst `tmdb` in einer Override-Datei `web/e2e-compose/compose.fake-tmdb.yaml`. Sie setzt auch die Basisadressen für `server`. Ein Test spielt ein Plakat über die eine Adresse und lädt das Bild über `/poster-images/` von `web`.
 - **Oberfläche** (Vitest): Bausteine des Rundentyps mit Sichten jeder Phase, Antwortfeld der Plattform, Quellenangabe auf Fernseher und Handy und keine Quellenangabe bei anderen Rundentypen.
 
@@ -221,6 +225,8 @@ Keine dieser Stellen läuft in `RoomRegistry.change`, daher blockiert keine Raum
 - **[Haupttitel genügt]** „Fluch der Karibik“ zählt für jeden Teil der Reihe. → Das ist gewollte Großzügigkeit. Unter den Ablenkern gibt es keinen Film mit gleichem Haupttitel, und innerhalb einer Runde ist der Film eindeutig.
 - **[Raum mit laufender Filmplakat-Runde, Schlüssel entfernt]** Wie bei der abgeschalteten Testrunde lässt sich der Raum nach dem Neustart nicht wiederherstellen. → Das README sagt es. Das ist dasselbe Verhalten wie bisher.
 - **[Logo-Datei]** Das offizielle TMDB-Logo muss bei der Umsetzung von der TMDB-Logo-Seite geladen werden. Diese Umgebung erreicht TMDB möglicherweise nicht. → Die Aufgabe nennt die Quelle. Ist sie nicht erreichbar, fragt der Umsetzer nach, statt ein Logo nachzubauen.
+- **[Logo fehlt noch]** Abweichung von Entscheidung 7 und Aufgabe 2.4: Die TMDB-Logo-Seite war bei der Umsetzung nicht erreichbar, deshalb zeigen Einstellungen, Fernseher und Handys bisher nur den Hinweistext ohne Logo. → Das Logo kommt unter `web/src/rounds/poster/` dazu, sobald der Nutzer die Logo-Datei liefert.
+- **[Nanosekunden in `ScheduledRoomTimer`]** Während dieser Änderung plant `ScheduledRoomTimer` Fristen mit `toNanos()` und `TimeUnit.NANOSECONDS` statt in Millisekunden, weil das Abschneiden auf ganze Millisekunden Aktionen bis zu einer Millisekunde vor ihrem Zeitpunkt laufen ließ (`ScheduledRoomTimerTest`). Das ist eine Korrektur der Plattform außerhalb der Aufgaben und als solche angenommen; `MoviePool` plant seinen eigenen Thread ebenso.
 
 ## Migration Plan
 

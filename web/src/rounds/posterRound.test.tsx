@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { GamesSection } from '@/components/settings/GamesSection'
 import { RoundSpectatorView } from '@/components/RoundSpectatorView'
@@ -22,6 +22,7 @@ const REVEALING: PosterRoundView = {
   answering: null,
   lockedOut: [],
   wrongTitles: [],
+  options: null,
   solution: null,
   scores: {},
 }
@@ -52,6 +53,8 @@ const OVER: PosterRoundView = {
   pointsNow: 0,
   scores: { RED: 60, BLUE: 34 },
 }
+
+const HELP = ['Der Pate', 'Alien', 'Titanic', 'Vertigo']
 
 const TMDB_NOTE =
   'Diese Anwendung verwendet die TMDB-API, wird aber von TMDB weder unterstützt noch zertifiziert.'
@@ -294,6 +297,38 @@ describe('posterRound', () => {
     expect(screen.getByText('Gesperrt: Anna, Ben')).toBeVisible()
   })
 
+  it('shows every phone the titles of the help, but no buttons to those not answering', () => {
+    render(
+      <posterRound.PhoneView
+        content={view({ options: HELP })}
+        allowedActions={['BUZZ']}
+        act={vi.fn()}
+      />,
+    )
+
+    expect(
+      within(screen.getByRole('list', { name: 'Hilfe' })).getAllByRole('listitem'),
+    ).toHaveLength(4)
+    expect(screen.getByText('Vertigo')).toBeVisible()
+    expect(screen.queryByRole('button', { name: 'Vertigo' })).toBeNull()
+  })
+
+  it('lets the answerer tap a title of the help, which sends it like a typed title', async () => {
+    const user = userEvent.setup()
+    const act = vi.fn()
+    render(
+      <posterRound.PhoneView
+        content={view({ phase: 'answering', answering: 'Anna', options: HELP })}
+        allowedActions={['ANSWER']}
+        act={act}
+      />,
+    )
+
+    await user.click(screen.getByRole('button', { name: 'Vertigo' }))
+
+    expect(act).toHaveBeenCalledExactlyOnceWith('ANSWER', { text: 'Vertigo' })
+  })
+
   it('lets the answerer type a title of at most 100 characters into the answer field', () => {
     expect(posterRound.answerField).toEqual({ placeholder: 'Titel eingeben', maxLength: 100 })
   })
@@ -328,6 +363,16 @@ describe('posterRound', () => {
     const [first, newest] = screen.getAllByRole('listitem')
     expect(first).not.toHaveClass('motion-safe:animate-pop')
     expect(newest).toHaveClass('motion-safe:animate-pop')
+  })
+
+  it('lets the help pop up once it appears', () => {
+    render(
+      <ShowMomentsContext value={[effect({ type: 'helpShown' })]}>
+        <posterRound.SpectatorView content={view({ options: HELP, pointsNow: 5 })} />
+      </ShowMomentsContext>,
+    )
+
+    expect(screen.getByRole('list', { name: 'Hilfe' })).toHaveClass('motion-safe:animate-pop')
   })
 
   it('lets the solution pop up once the right title arrives', () => {
@@ -407,6 +452,16 @@ describe('posterRound', () => {
     expect(screen.getByText('Ben antwortet')).toBeVisible()
     expect(screen.getByRole('listitem')).toHaveTextContent('Anna: „Titanic“ – falsch')
     expect(screen.getByText('Gesperrt: Anna')).toBeVisible()
+  })
+
+  it('shows the screen the titles of the help and the lower value', () => {
+    render(<posterRound.SpectatorView content={view({ options: HELP, pointsNow: 5 })} />)
+
+    expect(
+      within(screen.getByRole('list', { name: 'Hilfe' })).getAllByRole('listitem'),
+    ).toHaveLength(4)
+    expect(screen.getByText('Der Pate')).toBeVisible()
+    expect(screen.getByText('5 Punkte')).toBeVisible()
   })
 
   it('shows the screen the sharp poster with its title once it is resolved', () => {

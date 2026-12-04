@@ -10,8 +10,10 @@ import de.friendsduel.room.Nickname;
 import de.friendsduel.room.Team;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEffect.ForEveryone;
+import de.friendsduel.round.RoundEvent.PlayerActed;
 import de.friendsduel.round.RoundEvent.TimeUp;
 import de.friendsduel.round.RoundEvent.WakeUp;
+import de.friendsduel.round.RoundInput;
 import de.friendsduel.round.RoundStart;
 import de.friendsduel.round.RoundStep;
 import de.friendsduel.round.TimeLimit;
@@ -81,7 +83,9 @@ class PosterRoundTypeTest {
   void withThirtySecondsUntilSharpThePosterWakesUpEveryThreeSecondsForItsNextStageUntilSharp() {
     tmdb.offerPopular(FakeTmdb.movies(1, 3));
     var type = loadedType();
-    PosterRound round = type.start(type.defaultSettings(), ANNA_IN_RED_AND_BEN_IN_BLUE);
+    var withoutHelp =
+        new PosterRoundSettings(5, PIXELS, 30, false, 20, 4, PosterMovies.POPULAR, null, null);
+    PosterRound round = type.start(withoutHelp, ANNA_IN_RED_AND_BEN_IN_BLUE);
 
     for (int stage = 1; stage <= 10; stage++) {
       Instant nextStage = Instant.EPOCH.plusSeconds(3L * stage);
@@ -246,6 +250,14 @@ class PosterRoundTypeTest {
     PosterRound playing = type.start(type.defaultSettings(), ANNA_IN_RED_AND_BEN_IN_BLUE);
     PosterRound atStageFour =
         type.handle(playing, new WakeUp(Instant.EPOCH.plusSeconds(12))).state();
+    PosterRound withHelp =
+        type.handle(atStageFour, new WakeUp(Instant.EPOCH.plusSeconds(20))).state();
+    PosterRound answeringWithHelp =
+        type.handle(
+                withHelp,
+                new PlayerActed(
+                    ANNA, RoundAction.BUZZ, RoundInput.none(), Instant.EPOCH.plusSeconds(21)))
+            .state();
     PosterRound resolved =
         type.handle(atStageFour, new TimeUp(Instant.EPOCH.plusSeconds(40))).state();
     PosterRound unavailable =
@@ -255,9 +267,12 @@ class PosterRoundTypeTest {
         List.of(
             playing,
             atStageFour,
+            withHelp,
+            answeringWithHelp,
             resolved,
             unavailable,
-            new PosterRound.Over(Map.of(Team.RED, 50), false))) {
+            new PosterRound.Over(Map.of(Team.RED, 50), false),
+            new PosterRound.Over(Map.of(), true))) {
       assertThat(json.readValue(json.writeValueAsString(state), type.stateType())).isEqualTo(state);
     }
   }

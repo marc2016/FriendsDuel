@@ -2,6 +2,8 @@ package de.friendsduel.round.posterround.tmdb;
 
 import de.friendsduel.connection.RoomTimer;
 import de.friendsduel.round.posterround.ConditionalOnTmdbApiKey;
+import de.friendsduel.round.posterround.TitleMatcher;
+import de.friendsduel.round.posterround.tmdb.MovieSelection.Popular;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
@@ -66,6 +68,34 @@ public class MoviePool implements AutoCloseable {
     List<Movie> picked = List.copyOf(inOrder.subList(0, Math.min(count, inOrder.size())));
     picked.forEach(movie -> shownAt.put(movie.id(), clock.instant()));
     return picked;
+  }
+
+  public synchronized List<Movie> distractorsFor(
+      Movie movie, List<Movie> round, MovieSelection selection, int count, long seed) {
+    var random = new Random(seed);
+    var candidates = shuffled(moviesBySelection.getOrDefault(selection, List.of()), random);
+    candidates.addAll(shuffled(moviesBySelection.getOrDefault(new Popular(), List.of()), random));
+    candidates.removeAll(round);
+    var offered = new ArrayList<>(List.of(movie));
+    for (Movie candidate : candidates) {
+      if (offered.size() > count) {
+        break;
+      }
+      if (offered.stream().noneMatch(other -> mightBeTakenFor(candidate, other))) {
+        offered.add(candidate);
+      }
+    }
+    return List.copyOf(offered.subList(1, offered.size()));
+  }
+
+  private static List<Movie> shuffled(List<Movie> movies, Random random) {
+    var shuffled = new ArrayList<>(movies);
+    Collections.shuffle(shuffled, random);
+    return shuffled;
+  }
+
+  private static boolean mightBeTakenFor(Movie candidate, Movie other) {
+    return TitleMatcher.mightBeTakenFor(candidate.title(), other.title(), other.originalTitle());
   }
 
   private List<Movie> notShownLatelyFirst(List<Movie> candidates, Random random) {

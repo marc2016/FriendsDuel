@@ -248,11 +248,93 @@ class MoviePoolTest {
   @Test
   void aPickFromAnEmptyListAfterThePoolWasClosedDoesNotThrow() {
     tmdb.offerPopular(FakeTmdb.movies(1, 5));
+    tmdb.offerGenre(10402, FakeTmdb.movies(301, 5));
     var pool = new MoviePool(new TmdbClient("test-key", tmdb.apiUrl(), tmdb.imageUrl()), time);
-    await().until(() -> !pool.pick(POPULAR, 1, 1).isEmpty());
+    await().until(() -> !pool.pick(new MovieSelection.Genre(PosterGenre.MUSIC), 1, 1).isEmpty());
     pool.close();
 
     assertThat(pool.pick(new MovieSelection.Decade(1980), 5, 1)).isEmpty();
+  }
+
+  @Test
+  void theHelpOfAPosterOffersOtherMoviesOfTheSameListButNoOtherPosterOfTheRound() {
+    tmdb.offerPopular(FakeTmdb.movies(1, 10));
+    MoviePool pool = loadedPool();
+    List<Movie> round = pool.pick(POPULAR, 3, 1);
+
+    List<Movie> distractors = pool.distractorsFor(round.getFirst(), round, POPULAR, 3, 1);
+
+    assertThat(distractors)
+        .hasSize(3)
+        .doesNotHaveDuplicates()
+        .doesNotContainAnyElementsOf(round)
+        .allSatisfy(movie -> assertThat(movie.id()).isBetween(1, 10));
+  }
+
+  @Test
+  void theHelpOffersNoMovieWithTheSameMainTitleAsThePoster() {
+    var poster =
+        new FakeTmdb.Movie(1, "Star Wars: Eine neue Hoffnung", "Star Wars", "/poster-1.jpg");
+    var sameMainTitle =
+        new FakeTmdb.Movie(
+            2,
+            "Star Wars: Das Imperium schlägt zurück",
+            "The Empire Strikes Back",
+            "/poster-2.jpg");
+    tmdb.offerPopular(List.of(poster, sameMainTitle, FakeTmdb.movie(3), FakeTmdb.movie(4)));
+    MoviePool pool = loadedPool();
+    List<Movie> round = pool.pick(POPULAR, 4, 1).stream().filter(movie -> movie.id() == 1).toList();
+
+    List<Movie> distractors = pool.distractorsFor(round.getFirst(), round, POPULAR, 3, 1);
+
+    assertThat(distractors).extracting(Movie::id).containsExactlyInAnyOrder(3, 4);
+  }
+
+  @Test
+  void theHelpOffersNoMovieWhoseTitleWouldCountAsTheRightOne() {
+    var poster = new FakeTmdb.Movie(1, "Alien: Covenant", "Alien: Covenant", "/poster-1.jpg");
+    var almostTheSame =
+        new FakeTmdb.Movie(2, "Aliens: Covenant", "Aliens: Covenant", "/poster-2.jpg");
+    tmdb.offerPopular(List.of(poster, almostTheSame, FakeTmdb.movie(3), FakeTmdb.movie(4)));
+    MoviePool pool = loadedPool();
+    List<Movie> round = pool.pick(POPULAR, 4, 1).stream().filter(movie -> movie.id() == 1).toList();
+
+    List<Movie> distractors = pool.distractorsFor(round.getFirst(), round, POPULAR, 3, 1);
+
+    assertThat(distractors).extracting(Movie::id).containsExactlyInAnyOrder(3, 4);
+  }
+
+  @Test
+  void theHelpOffersEachTitleOnlyOnceEvenIfTwoMoviesShareIt() {
+    var original = new FakeTmdb.Movie(2, "Ben Hur", "Ben-Hur", "/poster-2.jpg");
+    var remake = new FakeTmdb.Movie(3, "Ben Hur", "Ben-Hur", "/poster-3.jpg");
+    tmdb.offerPopular(List.of(FakeTmdb.movie(1), original, remake));
+    MoviePool pool = loadedPool();
+    List<Movie> round = pool.pick(POPULAR, 3, 1).stream().filter(movie -> movie.id() == 1).toList();
+
+    List<Movie> distractors = pool.distractorsFor(round.getFirst(), round, POPULAR, 3, 1);
+
+    assertThat(distractors).extracting(Movie::title).containsExactly("Ben Hur");
+  }
+
+  @Test
+  void whenItsOwnListHasTooFewMoviesTheHelpIsFilledUpWithPopularMovies() {
+    tmdb.offerPopular(FakeTmdb.movies(1, 5));
+    tmdb.offerDecade(
+        1980,
+        List.of(
+            new FakeTmdb.Movie(
+                101, "Zurück in die Zukunft", "Back to the Future", "/poster-101.jpg"),
+            new FakeTmdb.Movie(102, "Die Goonies", "The Goonies", "/poster-102.jpg")));
+    MoviePool pool = loadedPool();
+    var eighties = new MovieSelection.Decade(1980);
+    List<Movie> round =
+        pool.pick(eighties, 2, 1).stream().filter(movie -> movie.id() == 101).toList();
+
+    List<Movie> distractors = pool.distractorsFor(round.getFirst(), round, eighties, 3, 1);
+
+    assertThat(distractors).hasSize(3).doesNotHaveDuplicates();
+    assertThat(distractors).extracting(Movie::id).contains(102);
   }
 
   private MoviePool loadedPool() {

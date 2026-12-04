@@ -51,7 +51,8 @@ sealed interface PosterRound {
     }
 
     Playing next(Instant at) {
-      return new Playing(settings, teams, posters, current + 1, Revealing.beginningAt(at), scores);
+      return new Playing(
+          settings, teams, posters, current + 1, Revealing.beginningAt(at, settings), scores);
     }
 
     Playing scoring(Team team, int points) {
@@ -76,7 +77,13 @@ sealed interface PosterRound {
     }
   }
 
-  record Poster(int tmdbId, String title, String originalTitle, String posterPath, long tileSeed) {}
+  record Poster(
+      int tmdbId,
+      String title,
+      String originalTitle,
+      String posterPath,
+      List<String> helpTitles,
+      long tileSeed) {}
 
   @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "phase")
   @JsonSubTypes({
@@ -87,17 +94,26 @@ sealed interface PosterRound {
   sealed interface Phase {}
 
   @JsonTypeName("revealing")
-  record Revealing(Instant revealStartedAt, int stage, Guesses guesses) implements Phase {
+  record Revealing(Instant revealStartedAt, int stage, boolean helpShown, Guesses guesses)
+      implements Phase {
 
-    static Revealing beginningAt(Instant at) {
-      return new Revealing(at, 0, Guesses.NONE);
+    static Revealing beginningAt(Instant at, PosterRoundSettings settings) {
+      return new Revealing(at, 0, false, Guesses.NONE).at(at, settings);
     }
 
-    Revealing at(Instant moment, int secondsUntilSharp) {
+    Revealing at(Instant moment, PosterRoundSettings settings) {
+      Duration revealed = Duration.between(revealStartedAt, moment);
       return new Revealing(
           revealStartedAt,
-          Reveal.stageAfter(Duration.between(revealStartedAt, moment), secondsUntilSharp),
+          Reveal.stageAfter(revealed, settings.secondsUntilSharp()),
+          helpShown || helpAt(settings).filter(not(moment::isBefore)).isPresent(),
           guesses);
+    }
+
+    Optional<Instant> helpAt(PosterRoundSettings settings) {
+      return settings.help() && !helpShown
+          ? Optional.of(revealStartedAt.plusSeconds(settings.helpAfterSeconds()))
+          : Optional.empty();
     }
   }
 
@@ -107,13 +123,14 @@ sealed interface PosterRound {
       Team team,
       Instant revealStartedAt,
       int stage,
+      boolean helpShown,
       TimeLimit timeLimit,
       Guesses guesses)
       implements Phase {
 
     Revealing revealingOnAt(Instant at, Guesses after) {
       return new Revealing(
-          revealStartedAt.plus(Duration.between(timeLimit.start(), at)), stage, after);
+          revealStartedAt.plus(Duration.between(timeLimit.start(), at)), stage, helpShown, after);
     }
   }
 

@@ -9,9 +9,11 @@ import {
   openRoom,
   phone,
   playersIn,
+  playOnlyWesternsWithHelpFromTheStart,
   playOnlyWesternsWithoutHelp,
   roundStartBandOf,
   scoreboardOf,
+  switchHelpOff,
   watchOn,
 } from './lobby'
 
@@ -34,6 +36,7 @@ async function expectNoScrolling(screen: Page) {
 test('a poster appears on the phones and the screen, reveals itself and resolves unsolved', async ({
   browser,
 }) => {
+  test.slow()
   const anna = await phone(browser)
   const ben = await phone(browser)
   const screen = await (await device(browser, TELEVISION)).newPage()
@@ -43,6 +46,7 @@ test('a poster appears on the phones and the screen, reveals itself and resolves
   await expect(playersIn(anna, 'Blau')).toHaveText(['Ben'])
   await watchOn(screen, anna)
   await addPosterRound(anna, { posterCount: 1, secondsUntilSharp: 10 })
+  await switchHelpOff(anna, 0)
 
   await anna.getByRole('button', { name: 'Abend starten' }).click()
 
@@ -130,5 +134,43 @@ test('a wrong title locks the player out, a right title of another player scores
       timeout: 10_000,
     })
     await expect(scoreboardOf(page)).toHaveText(new RegExp(`Rot\\s*0.*Blau\\s*${points}`))
+  }
+})
+
+test('the answerer taps the right title of the help and the team gets five points', async ({
+  browser,
+}) => {
+  const anna = await phone(browser)
+  const ben = await phone(browser)
+  const screen = await (await device(browser, TELEVISION)).newPage()
+  await openRoom(anna, 'Anna', 'Rot')
+  await followInvitation(ben, anna)
+  await joinRoom(ben, 'Ben', 'Blau')
+  await expect(playersIn(anna, 'Blau')).toHaveText(['Ben'])
+  await watchOn(screen, anna)
+  await addPosterRound(anna, { posterCount: 1, secondsUntilSharp: 60 })
+  await playOnlyWesternsWithHelpFromTheStart(anna, 0)
+  await anna.getByRole('button', { name: 'Abend starten' }).click()
+
+  for (const page of [anna, ben, screen]) {
+    const help = page.getByRole('list', { name: 'Hilfe' })
+    await expect(help.getByRole('listitem')).toHaveCount(4)
+    await expect(help).toContainText(FAKE_WESTERN.title)
+    await expect(page.getByText('5 Punkte', { exact: true })).toBeVisible()
+  }
+  await expect(anna.getByRole('button', { name: FAKE_WESTERN.title })).toBeHidden()
+
+  await anna.getByRole('button', { name: 'Buzzer' }).click()
+  await expect(ben.getByRole('button', { name: FAKE_WESTERN.title })).toBeHidden()
+  await anna.getByRole('button', { name: FAKE_WESTERN.title }).click()
+
+  for (const page of [anna, ben, screen]) {
+    await expect(page.getByText('Anna lag richtig: 5 Punkte für Rot')).toBeVisible()
+  }
+  for (const page of [anna, ben]) {
+    await expect(page.getByRole('heading', { name: 'Rot gewinnt' })).toBeVisible({
+      timeout: 10_000,
+    })
+    await expect(scoreboardOf(page)).toHaveText(/Rot\s*5.*Blau\s*0/)
   }
 })

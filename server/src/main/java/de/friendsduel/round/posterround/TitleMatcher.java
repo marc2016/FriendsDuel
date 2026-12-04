@@ -5,7 +5,7 @@ import java.util.Locale;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
-final class TitleMatcher {
+public final class TitleMatcher {
 
   private static final Pattern SUBTITLE = Pattern.compile(":| – | - ");
   private static final Pattern ACCENTS = Pattern.compile("\\p{M}");
@@ -21,6 +21,12 @@ final class TitleMatcher {
         .flatMap(TitleMatcher::withMainTitle)
         .map(candidate -> joined(normalized(candidate)))
         .anyMatch(candidate -> distance(joinedTyped, candidate) <= toleranceFor(candidate));
+  }
+
+  public static boolean mightBeTakenFor(
+      String title, String otherTitle, String otherOriginalTitle) {
+    return withMainTitle(title)
+        .anyMatch(candidate -> matches(candidate, otherTitle, otherOriginalTitle));
   }
 
   private static Stream<String> withMainTitle(String title) {

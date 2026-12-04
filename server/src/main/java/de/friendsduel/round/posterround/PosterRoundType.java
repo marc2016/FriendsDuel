@@ -27,6 +27,7 @@ import de.friendsduel.round.posterround.PosterRound.Revealing;
 import de.friendsduel.round.posterround.PosterRound.Solved;
 import de.friendsduel.round.posterround.PosterRound.Unavailable;
 import de.friendsduel.round.posterround.PosterRoundEffect.PosterBuzzed;
+import de.friendsduel.round.posterround.PosterRoundEffect.PosterHelpShown;
 import de.friendsduel.round.posterround.PosterRoundEffect.PosterSolved;
 import de.friendsduel.round.posterround.PosterRoundEffect.PosterTitleWrong;
 import de.friendsduel.round.posterround.PosterRoundEffect.PosterUnsolved;
@@ -38,6 +39,9 @@ import de.friendsduel.round.posterround.tmdb.PosterImageTokens;
 import de.friendsduel.round.posterround.tmdb.PosterImages;
 import java.time.Duration;
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -100,7 +104,7 @@ class PosterRoundType implements RoundType<PosterRoundSettings, PosterRound> {
     if (picked.isEmpty()) {
       return new Unavailable(new TimeLimit(start.at(), start.at().plus(UNAVAILABLE_NOTICE)));
     }
-    var tileSeeds = new Random(start.seed());
+    var random = new Random(start.seed());
     List<Poster> posters =
         picked.stream()
             .map(movie ->
@@ -109,11 +113,27 @@ class PosterRoundType implements RoundType<PosterRoundSettings, PosterRound> {
                     movie.title(),
                     movie.originalTitle(),
                     movie.posterPath(),
-                    tileSeeds.nextLong()))
+                    helpTitlesOf(movie, picked, settings, random),
+                    random.nextLong()))
             .toList();
     images.preload(posters.stream().map(poster -> imageOf(poster, settings.reveal(), 0)).toList());
     return new Playing(
-        settings, start.teams(), posters, 0, Revealing.beginningAt(start.at()), Map.of());
+        settings, start.teams(), posters, 0, Revealing.beginningAt(start.at(), settings), Map.of());
+  }
+
+  private List<String> helpTitlesOf(
+      Movie movie, List<Movie> round, PosterRoundSettings settings, Random random) {
+    if (!settings.help()) {
+      return List.of();
+    }
+    var titles = new ArrayList<String>();
+    titles.add(movie.title());
+    movies
+        .distractorsFor(
+            movie, round, selectionOf(settings), settings.helpOptions() - 1, random.nextLong())
+        .forEach(distractor -> titles.add(distractor.title()));
+    Collections.shuffle(titles, random);
+    return List.copyOf(titles);
   }
 
   @Override
@@ -137,8 +157,7 @@ class PosterRoundType implements RoundType<PosterRoundSettings, PosterRound> {
               && playing.phase() instanceof Answering answering ->
           answered(playing, answering, Objects.requireNonNull(acted.input().text()), acted.at());
       case WakeUp wakeUp when playing.phase() instanceof Revealing revealing ->
-          RoundStep.withoutEffects(
-              playing.in(revealing.at(wakeUp.at(), playing.settings().secondsUntilSharp())));
+          revealedFurther(playing, revealing, wakeUp.at());
       case TimeUp timeUp when playing.phase() instanceof Revealing ->
           unsolved(playing, timeUp.at(), List.of());
       case TimeUp timeUp when playing.phase() instanceof Answering answering ->
@@ -156,15 +175,26 @@ class PosterRoundType implements RoundType<PosterRoundSettings, PosterRound> {
     };
   }
 
+  private static RoundStep<PosterRound> revealedFurther(
+      Playing playing, Revealing revealing, Instant at) {
+    Revealing later = revealing.at(at, playing.settings());
+    List<RoundEffect> effects =
+        later.helpShown() && !revealing.helpShown()
+            ? List.of(new ForEveryone(new PosterHelpShown()))
+            : List.of();
+    return new RoundStep<>(playing.in(later), effects);
+  }
+
   private static RoundStep<PosterRound> buzzed(
       Playing playing, Revealing revealing, PlayerActed acted) {
-    Revealing now = revealing.at(acted.at(), playing.settings().secondsUntilSharp());
+    Revealing now = revealing.at(acted.at(), playing.settings());
     var answering =
         new Answering(
             acted.player(),
             playing.teamOf(acted.player()).orElseThrow(),
             now.revealStartedAt(),
             now.stage(),
+            now.helpShown(),
             new TimeLimit(acted.at(), acted.at().plus(TIME_TO_ANSWER)),
             now.guesses());
     return new RoundStep<>(
@@ -180,7 +210,7 @@ class PosterRoundType implements RoundType<PosterRoundSettings, PosterRound> {
   }
 
   private static RoundStep<PosterRound> solved(Playing playing, Answering answering, Instant at) {
-    int points = Reveal.pointsAt(answering.stage());
+    int points = Reveal.pointsAt(answering.stage(), answering.helpShown());
     return new RoundStep<>(
         playing
             .scoring(answering.team(), points)
@@ -298,10 +328,15 @@ class PosterRoundType implements RoundType<PosterRoundSettings, PosterRound> {
 
   @Override
   public Optional<Instant> wakeUpAt(PosterRound state) {
-    return state instanceof Playing playing && playing.phase() instanceof Revealing revealing
-        ? Reveal.nextStageAfter(revealing.stage(), playing.settings().secondsUntilSharp())
-            .map(revealing.revealStartedAt()::plus)
-        : Optional.empty();
+    if (!(state instanceof Playing playing && playing.phase() instanceof Revealing revealing)) {
+      return Optional.empty();
+    }
+    Optional<Instant> nextStage =
+        Reveal.nextStageAfter(revealing.stage(), playing.settings().secondsUntilSharp())
+            .map(revealing.revealStartedAt()::plus);
+    return Stream.of(nextStage, revealing.helpAt(playing.settings()))
+        .flatMap(Optional::stream)
+        .min(Comparator.naturalOrder());
   }
 
   @Override
@@ -315,7 +350,7 @@ class PosterRoundType implements RoundType<PosterRoundSettings, PosterRound> {
 
   private static PosterRoundView withoutPoster(PosterPhase phase, Map<Team, Integer> scores) {
     return new PosterRoundView(
-        phase, 0, 0, null, 0, null, 0, null, List.of(), List.of(), null, scores);
+        phase, 0, 0, null, 0, null, 0, null, List.of(), List.of(), null, null, scores);
   }
 
   private PosterRoundView viewOf(Playing playing) {
@@ -325,18 +360,20 @@ class PosterRoundType implements RoundType<PosterRoundSettings, PosterRound> {
               playing,
               PosterPhase.REVEALING,
               revealing.stage(),
-              Reveal.pointsAt(revealing.stage()),
+              Reveal.pointsAt(revealing.stage(), revealing.helpShown()),
               null,
               revealing.guesses(),
+              helpTitlesIf(revealing.helpShown(), playing),
               null);
       case Answering answering ->
           viewOf(
               playing,
               PosterPhase.ANSWERING,
               answering.stage(),
-              Reveal.pointsAt(answering.stage()),
+              Reveal.pointsAt(answering.stage(), answering.helpShown()),
               answering.answerer().value(),
               answering.guesses(),
+              helpTitlesIf(answering.helpShown(), playing),
               null);
       case Resolved resolved ->
           viewOf(
@@ -346,6 +383,7 @@ class PosterRoundType implements RoundType<PosterRoundSettings, PosterRound> {
               0,
               null,
               Guesses.NONE,
+              null,
               solutionOf(playing, resolved));
     };
   }
@@ -357,6 +395,7 @@ class PosterRoundType implements RoundType<PosterRoundSettings, PosterRound> {
       int pointsNow,
       @Nullable String answering,
       Guesses guesses,
+      @Nullable List<String> options,
       @Nullable PosterSolution solution) {
     PosterReveal reveal = playing.settings().reveal();
     return new PosterRoundView(
@@ -372,8 +411,13 @@ class PosterRoundType implements RoundType<PosterRoundSettings, PosterRound> {
         guesses.wrongTitles().stream()
             .map(wrong -> new PosterGuess(wrong.player().value(), wrong.text()))
             .toList(),
+        options,
         solution,
         playing.scores());
+  }
+
+  private static @Nullable List<String> helpTitlesIf(boolean helpShown, Playing playing) {
+    return helpShown ? playing.poster().helpTitles() : null;
   }
 
   private static PosterSolution solutionOf(Playing playing, Resolved resolved) {

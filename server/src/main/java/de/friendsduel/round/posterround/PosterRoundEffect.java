@@ -9,6 +9,7 @@ import de.friendsduel.room.Team;
 @JsonSubTypes({
   @JsonSubTypes.Type(PosterRoundEffect.PosterBuzzed.class),
   @JsonSubTypes.Type(PosterRoundEffect.PosterTitleWrong.class),
+  @JsonSubTypes.Type(PosterRoundEffect.PosterHelpShown.class),
   @JsonSubTypes.Type(PosterRoundEffect.PosterSolved.class),
   @JsonSubTypes.Type(PosterRoundEffect.PosterUnsolved.class)
 })
@@ -19,6 +20,9 @@ public sealed interface PosterRoundEffect {
 
   @JsonTypeName("wrongTitle")
   record PosterTitleWrong(String player, String text) implements PosterRoundEffect {}
+
+  @JsonTypeName("helpShown")
+  record PosterHelpShown() implements PosterRoundEffect {}
 
   @JsonTypeName("solved")
   record PosterSolved(String player, Team team, int points, String title)

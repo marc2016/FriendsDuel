@@ -163,3 +163,26 @@ export async function playOnlyWesternsWithoutHelp(page: Page, position: number) 
   ).toContainText('Western')
   await closeSettings(page)
 }
+
+export async function switchHelpOff(page: Page, position: number) {
+  await openSettings(page, 'Spiele')
+  const round = (await showSettingsSection(page, 'Spiele')).getByRole('listitem').nth(position)
+  await round.getByLabel('Hilfe mit Titeln').uncheck()
+  await round.getByRole('button', { name: `Runde ${position + 1} übernehmen` }).click()
+  await closeSettings(page)
+}
+
+export async function playOnlyWesternsWithHelpFromTheStart(page: Page, position: number) {
+  await openSettings(page, 'Spiele')
+  const round = (await showSettingsSection(page, 'Spiele')).getByRole('listitem').nth(position)
+  await round.getByLabel('Hilfe mit Titeln').check()
+  await round.getByLabel('Hilfe ab Sekunde').fill('0')
+  await round.getByLabel('Titel in der Hilfe').fill('4')
+  await round.getByLabel('Filmauswahl').selectOption({ label: 'Ein Genre' })
+  await round.getByLabel('Genre').selectOption({ label: 'Western' })
+  await round.getByRole('button', { name: `Runde ${position + 1} übernehmen` }).click()
+  await expect(
+    (await showSettingsSection(page, 'Playlist')).getByRole('listitem').nth(position),
+  ).toContainText('Western')
+  await closeSettings(page)
+}

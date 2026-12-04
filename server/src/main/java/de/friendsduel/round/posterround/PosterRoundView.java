@@ -16,5 +16,6 @@ public record PosterRoundView(
     @Nullable String answering,
     List<String> lockedOut,
     List<PosterGuess> wrongTitles,
+    @Nullable List<String> options,
     @Nullable PosterSolution solution,
     Map<Team, Integer> scores) {}

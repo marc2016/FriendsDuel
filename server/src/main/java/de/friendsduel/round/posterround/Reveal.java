@@ -20,6 +20,7 @@ public final class Reveal {
   private static final int[] BLOCKS_ACROSS = {5, 7, 9, 12, 16, 22, 30, 42, 60, 90};
   private static final int POINTS_AT_FIRST = 50;
   private static final int POINTS_LESS_PER_STAGE = 4;
+  private static final int POINTS_WITH_HELP = 5;
 
   private Reveal() {}
 
@@ -35,6 +36,10 @@ public final class Reveal {
 
   public static int pointsAt(int stage) {
     return POINTS_AT_FIRST - POINTS_LESS_PER_STAGE * stage;
+  }
+
+  public static int pointsAt(int stage, boolean helpShown) {
+    return helpShown ? POINTS_WITH_HELP : pointsAt(stage);
   }
 
   public static OptionalInt blocksAcross(int stage) {

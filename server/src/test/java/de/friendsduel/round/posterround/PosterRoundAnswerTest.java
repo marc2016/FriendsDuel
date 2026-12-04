@@ -127,10 +127,12 @@ class PosterRoundAnswerTest {
 
   @ParameterizedTest(name = "buzzed at second {0} gives {1} points")
   @CsvSource({"0, 50", "12, 34", "30, 10", "35, 10"})
-  void aRightTitleGivesFiftyPointsAtStageZeroFourLessEachStageAndTenAtStageTenAndInOvertime(
+  void withoutHelpARightTitleGivesFiftyPointsAtStageZeroFourLessEachStageAndTenInOvertime(
       int buzzedAt, int points) {
-    PosterRound revealed =
-        atSecond(buzzedAt, type.start(type.defaultSettings(), ANNA_IN_RED_AND_BEN_IN_BLUE));
+    var withoutHelp =
+        new PosterRoundSettings(
+            5, PosterReveal.PIXELS, 30, false, 20, 4, PosterMovies.POPULAR, null, null);
+    PosterRound revealed = atSecond(buzzedAt, type.start(withoutHelp, ANNA_IN_RED_AND_BEN_IN_BLUE));
     PosterRound answering = type.handle(revealed, acted(BEN, BUZZ, buzzedAt)).state();
     assertThat(type.viewFor(answering, new Viewer.Spectator()).pointsNow()).isEqualTo(points);
 

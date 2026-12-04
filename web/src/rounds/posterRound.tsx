@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { NativeSelect } from '@/components/ui/native-select'
@@ -301,6 +302,45 @@ function Guesses({ poster, className }: { poster: PosterRoundView; className: st
   )
 }
 
+type HelpProps = {
+  options: string[]
+  className: string
+  onTap?: (title: string) => void
+}
+
+function Help({ options, className, onTap }: HelpProps) {
+  const shown = usePosterShowMoment('helpShown')
+  return (
+    <ul
+      key={shown?.id ?? 'no help shown'}
+      aria-label="Hilfe"
+      className={cn(
+        'flex flex-wrap justify-center gap-[0.5em]',
+        className,
+        shown && 'motion-safe:animate-pop',
+      )}
+    >
+      {options.map((title) => (
+        <li key={title}>
+          {onTap ? (
+            <Button
+              variant="outline"
+              className="h-auto min-h-10 py-2 whitespace-normal"
+              onClick={() => onTap(title)}
+            >
+              {title}
+            </Button>
+          ) : (
+            <span className="inline-block rounded-[0.4em] border px-[0.7em] py-[0.25em]">
+              {title}
+            </span>
+          )}
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 const roundScores = ({ scores }: PosterRoundView) =>
   (Object.keys(TEAM_NAMES) as Team[])
     .map((team) => `${TEAM_NAMES[team]} ${scores[team] ?? 0}`)
@@ -311,7 +351,7 @@ const showsPoster = ({ phase }: PosterRoundView) => phase !== 'unavailable' && p
 const posterName = ({ posterNumber, posterCount }: PosterRoundView) =>
   `Plakat ${posterNumber} von ${posterCount}`
 
-function PosterRoundPhoneView({ content }: PhoneViewProps) {
+function PosterRoundPhoneView({ content, allowedActions, act }: PhoneViewProps) {
   const poster = content as PosterRoundView
   return (
     <div className="flex flex-col items-center gap-2">
@@ -336,6 +376,17 @@ function PosterRoundPhoneView({ content }: PhoneViewProps) {
             <p className="text-2xl font-extrabold">{poster.pointsNow} Punkte</p>
           )}
           {poster.answering && <Answerer name={poster.answering} className="text-xl font-bold" />}
+          {poster.options && (
+            <Help
+              options={poster.options}
+              className="text-base"
+              onTap={
+                allowedActions.includes('ANSWER')
+                  ? (title) => act('ANSWER', { text: title })
+                  : undefined
+              }
+            />
+          )}
           <Guesses poster={poster} className="text-sm" />
           <p className="text-sm font-semibold">{roundScores(poster)}</p>
         </>
@@ -382,6 +433,7 @@ function PosterRoundSpectatorView({ content }: SpectatorViewProps) {
                 className="font-display text-[3.5cqw] tracking-wide"
               />
             )}
+            {poster.options && <Help options={poster.options} className="text-[2.2cqw]" />}
             <Guesses poster={poster} className="text-[2cqw]" />
             <p className="text-[2.5cqw]">{roundScores(poster)}</p>
           </div>

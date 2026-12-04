@@ -10,11 +10,20 @@ export const FAKE_TMDB_PORT = 8091
 export const POSTER_SERVER_PORT = 8082
 export const POSTER_APP_PORT = 5174
 
-export const FAKE_MOVIES = [1, 2, 3, 4, 5].map((n) => ({
-  id: 7000 + n,
-  title: `Testfilm ${n}`,
-  original_title: `Test Movie ${n}`,
-  poster_path: `/poster-${n}.jpg`,
+// Titles far enough apart that none counts as another, so all of them may appear in a help.
+const TITLES = [
+  ['Nebelhafen', 'Harbour of Fog'],
+  ['Sternenstaub', 'Stardust Road'],
+  ['Der lange Winter', 'The Long Winter'],
+  ['Kaltes Feuer', 'Cold Fire'],
+  ['Möwenflug', 'Flight of Gulls'],
+]
+
+export const FAKE_MOVIES = TITLES.map(([title, originalTitle], index) => ({
+  id: 7001 + index,
+  title,
+  original_title: originalTitle,
+  poster_path: `/poster-${index + 1}.jpg`,
 }))
 
 const WESTERN_GENRE = '37'

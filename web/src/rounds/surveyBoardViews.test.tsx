@@ -9,7 +9,7 @@ import type {
 } from '@/generated/messages'
 import { ShowMomentsContext, type NumberedShowMoment } from '@/connection/showMoments'
 import { MatchPage } from '@/pages/MatchPage'
-import { ignoredInterventions, ignoredSettingsControls, seenBy } from '@/test/rooms'
+import { ANY_AVATAR, ignoredInterventions, ignoredSettingsControls, seenBy } from '@/test/rooms'
 import { surveyBoard } from './surveyBoard'
 
 function hidden(position: number): SurveyBoardSlot {
@@ -122,6 +122,7 @@ function renderMatchSeenBy(
           admin: player === 'Anna',
           self: false,
           connected: true,
+          avatar: ANY_AVATAR,
         })),
       },
       {
@@ -132,6 +133,7 @@ function renderMatchSeenBy(
           admin: false,
           self: false,
           connected: true,
+          avatar: ANY_AVATAR,
         })),
       },
     ],

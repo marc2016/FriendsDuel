@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { GamesSection } from '@/components/settings/GamesSection'
 import type { RoomView, SurveyBoardChoices, SurveyBoardSettings } from '@/generated/messages'
 import type { RoundSettings } from '@/rounds/roundTypes'
+import { ANY_AVATAR } from '@/test/rooms'
 import { surveyBoard } from './surveyBoard'
 
 const defaults: SurveyBoardSettings = {
@@ -196,7 +197,9 @@ describe('surveyBoard', () => {
         {
           id: 'RED',
           name: 'Rot',
-          players: [{ nickname: 'Anna', admin: true, self: true, connected: true }],
+          players: [
+            { nickname: 'Anna', admin: true, self: true, connected: true, avatar: ANY_AVATAR },
+          ],
         },
         { id: 'BLUE', name: 'Blau', players: [] },
       ],

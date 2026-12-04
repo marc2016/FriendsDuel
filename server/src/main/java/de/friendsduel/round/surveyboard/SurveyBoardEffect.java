@@ -22,7 +22,7 @@ public sealed interface SurveyBoardEffect {
   record SurveyBoardRevealed(int position, boolean scored) implements SurveyBoardEffect {}
 
   @JsonTypeName("struck")
-  record SurveyBoardStruck(int count) implements SurveyBoardEffect {}
+  record SurveyBoardStruck(Team team, int count) implements SurveyBoardEffect {}
 
   @JsonTypeName("potWon")
   record SurveyBoardPotWon(Team team, int pot) implements SurveyBoardEffect {}

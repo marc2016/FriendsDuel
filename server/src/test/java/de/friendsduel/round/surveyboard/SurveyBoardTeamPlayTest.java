@@ -79,7 +79,7 @@ class SurveyBoardTeamPlayTest {
     RoundStep<SurveyBoard> step =
         surveyBoard.handle(benAtTurn, answer(BEN, "Fahrrad fahren", TEAM_PLAY));
 
-    assertThat(step.effects()).containsExactly(new ForEveryone(new SurveyBoardStruck(1)));
+    assertThat(step.effects()).containsExactly(new ForEveryone(new SurveyBoardStruck(Team.RED, 1)));
     SurveyBoardView view = viewOf(step.state());
     assertThat(view.strikes()).isEqualTo(1);
     assertThat(view.lastResult())
@@ -91,6 +91,29 @@ class SurveyBoardTeamPlayTest {
   }
 
   @Test
+  void strikeNamesBlueWhenBlueIsInControl() {
+    catalog.offers(MorningQuestion.QUESTION, laterQuestion("q2"), laterQuestion("q3"));
+    SurveyBoard buzzing =
+        handled(
+            surveyBoard.start(settings(1, true), new RoundStart(TEAMS, START, 1)),
+            new WakeUp(START.plusSeconds(3)));
+    SurveyBoard cemAnswers =
+        handled(
+            buzzing,
+            new PlayerActed(CEM, RoundAction.BUZZ, RoundInput.none(), START.plusSeconds(5)));
+    SurveyBoard blueInControl =
+        judged(cemAnswers, answer(CEM, "Schlummertaste", START.plusSeconds(10)));
+    assertThat(viewOf(blueInControl).controlTeam()).isEqualTo(Team.BLUE);
+    Nickname actor = new Nickname(viewOf(blueInControl).actor());
+
+    RoundStep<SurveyBoard> step =
+        surveyBoard.handle(blueInControl, answer(actor, "Fahrrad fahren", TEAM_PLAY));
+
+    assertThat(step.effects())
+        .containsExactly(new ForEveryone(new SurveyBoardStruck(Team.BLUE, 1)));
+  }
+
+  @Test
   void turnTimeRunningOutWithoutAnAnswerIsAStrikeAndTheNextPlayerIsAtTurn() {
     SurveyBoard benAtTurn = redInControlAfterAnnaFoundTheTopAnswer();
     Instant timeUp = TEAM_PLAY.plusSeconds(40);
@@ -98,7 +121,7 @@ class SurveyBoardTeamPlayTest {
 
     RoundStep<SurveyBoard> step = surveyBoard.handle(benAtTurn, new TimeUp(timeUp));
 
-    assertThat(step.effects()).containsExactly(new ForEveryone(new SurveyBoardStruck(1)));
+    assertThat(step.effects()).containsExactly(new ForEveryone(new SurveyBoardStruck(Team.RED, 1)));
     SurveyBoardView view = viewOf(step.state());
     assertThat(view.strikes()).isEqualTo(1);
     assertThat(view.lastResult())
@@ -212,7 +235,7 @@ class SurveyBoardTeamPlayTest {
 
     assertThat(step.effects())
         .containsExactly(
-            new ForEveryone(new SurveyBoardStruck(3)),
+            new ForEveryone(new SurveyBoardStruck(Team.RED, 3)),
             new ForEveryone(new SurveyBoardPotWon(Team.RED, 39)));
     assertThat(viewOf(step.state()).roundPoints()).isEqualTo(Map.of(Team.RED, 39, Team.BLUE, 0));
     SurveyBoard ended = handled(step.state(), new WakeUp(benAnswers.plusSeconds(3)));

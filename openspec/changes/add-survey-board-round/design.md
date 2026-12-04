@@ -62,7 +62,7 @@ Diese Änderung erweitert den Vertrag nicht. Sie nutzt die Erweiterungen aus `ad
 | `AnswerText` | reine Funktion | Normalisierung wie `normalize.ts`: klein, Umlaute und ß ausgeschrieben, Akzente entfernt, alles außer Buchstaben und Ziffern zu einem Leerzeichen, ein führender Artikel (der, die, das, ein, eine) entfernt; dazu die Fassung ohne Leerzeichen. |
 | `AnswerMatcher` | reine Funktion | Wie `localMatcher.ts`: Stufen exakt, Tippfehler, enthalten; die erste Stufe mit einem Kandidaten entscheidet, zwei gleich gute Plätze heißen „kein Treffer“. Erlaubte Tippfehler nach Länge ohne Leerzeichen: unter 6 Zeichen 0, unter 10 Zeichen 1, sonst 2 (Levenshtein). Ergebnis: Treffer auf Platz, schon aufgedeckt oder kein Treffer. |
 | `SurveyBoardView` | Record, Sicht | siehe Entscheidung 4 |
-| `SurveyBoardEffect` | versiegelte Schnittstelle | `Buzzed`, `Revealed(position, scored)`, `Struck(count)`, `PotWon(team, pot)`, `AnswerAccepted(player, position)`, alle `ForEveryone`. Keine Effekte mit Lösungen vor dem Aufdecken; `Revealed` folgt im selben Zug wie die Sicht, die den Platz zeigt. |
+| `SurveyBoardEffect` | versiegelte Schnittstelle | `Buzzed`, `Revealed(position, scored)`, `Struck(team, count)` (`team` ist das Team mit der Kontrolle, das den Strike bekommt), `PotWon(team, pot)`, `AnswerAccepted(player, position)`, alle `ForEveryone`. Keine Effekte mit Lösungen vor dem Aufdecken; `Revealed` folgt im selben Zug wie die Sicht, die den Platz zeigt. |
 
 Die Zustandsmaschine bildet die Regeln des Vorgängers ab, mit diesen Festlegungen:
 

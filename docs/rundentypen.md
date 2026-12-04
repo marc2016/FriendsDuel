@@ -267,6 +267,8 @@ avatarCues: (effect) => {
 },
 ```
 
+Die mitgelieferten Rundentypen geben diese Cues: Beim Umfragebrett erschreckt `struck` die Figuren des Teams, das den Strike bekommt; der Effekt nennt es in `team`, es ist das Team mit der Kontrolle, auch bei abgelaufener Zeit und beim dritten Strike vor dem Klauen. Ein gescheitertes Klauen ist kein Strike: Der Topf geht an das Team mit der Kontrolle, und dessen Punkte machen das klauende Team ohnehin traurig. Bei den Filmplakaten erschreckt `wrongTitle` die Figur des Spielers, der den falschen Titel geraten hat, und bei `unsolved` schauen die Figuren beider Teams traurig.
+
 Ohne `avatarCues` bleiben die Gesichter bei Effekten der Runde normal; Punkte bewegen sie trotzdem, weil die von der Plattform kommen. Die Testrunde braucht deshalb keine Angabe: Ihr Buzzern bringt Punkte und damit `scoreChanged`. `avatarCues` liest nur den Effekt, schickt nichts und ändert nichts. Die Funktion läuft auf jedem Gerät, das den Effekt bekommt, also für einen `ForTeam`-Effekt nur bei diesem Team.
 
 ## Was die Spiele nicht ändern

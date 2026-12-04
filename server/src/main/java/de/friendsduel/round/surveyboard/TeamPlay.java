@@ -204,6 +204,7 @@ final class TeamPlay {
     int strikes = turn.strikes() + 1;
     if (strikes < MAX_STRIKES) {
       return shownAsStrike(
+          turn,
           strikes,
           result,
           nextTurn(turn, turn.revealed(), strikes, verdictEnds),
@@ -214,6 +215,7 @@ final class TeamPlay {
     Nickname stealingFront = turn.front().get(stealingTeam);
     if (round.settings().stealEnabled() && stealingFront != null) {
       return shownAsStrike(
+          turn,
           strikes,
           result,
           stealingBy(stealingTeam, stealingFront, turn, strikes, verdictEnds),
@@ -224,6 +226,7 @@ final class TeamPlay {
         turn.controlTeam(),
         turn.revealed(),
         shownAsStrike(
+            turn,
             strikes,
             result,
             round.resolution(
@@ -245,7 +248,10 @@ final class TeamPlay {
         SurveyBoard.timeLimitFrom(verdictEnds, round.settings().stealSeconds()));
   }
 
+  // The struck team is the one in control: a failed steal is never a strike, the pot goes back to
+  // the control team instead.
   private RoundStep<SurveyBoard> shownAsStrike(
+      TeamTurn turn,
       int strikes,
       Result result,
       QuestionPlay next,
@@ -253,6 +259,6 @@ final class TeamPlay {
       @Nullable Correction correction) {
     return new RoundStep<>(
         round.showingVerdict(next, verdictEnds, result, correction),
-        List.of(new ForEveryone(new SurveyBoardStruck(strikes))));
+        List.of(new ForEveryone(new SurveyBoardStruck(turn.controlTeam(), strikes))));
   }
 }

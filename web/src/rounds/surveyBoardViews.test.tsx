@@ -343,7 +343,7 @@ describe('surveyBoard views', () => {
       moment: {
         type: 'roundEffect',
         roundType: 'surveyBoard',
-        effect: { type: 'struck', count: 1 },
+        effect: { type: 'struck', team: 'BLUE', count: 1 },
       },
     }
 

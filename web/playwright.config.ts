@@ -2,6 +2,13 @@ import { defineConfig } from '@playwright/test'
 import { FAKE_TMDB_PORT, POSTER_APP_PORT, POSTER_SERVER_PORT } from './e2e/fakeTmdb'
 import { SITE_ADMIN_SECRET } from './e2e/siteAdminSecret'
 
+// Both Spring servers run from the same server/target. Playwright starts the web servers one after
+// the other, each once the one before is listening, so the first compiles the server once and both
+// then start without compiling: the second never rewrites the classes the first is running from.
+const SPRING_BOOT_RUN =
+  './mvnw -q spring-boot:run ' +
+  '-Dmaven.resources.skip=true -Dmaven.main.skip=true -Dmaven.test.skip=true'
+
 export default defineConfig({
   testDir: './e2e',
   fullyParallel: true,
@@ -18,7 +25,7 @@ export default defineConfig({
       reuseExistingServer: false,
     },
     {
-      command: './mvnw -q spring-boot:run',
+      command: `./mvnw -q compile && ${SPRING_BOOT_RUN}`,
       cwd: '../server',
       env: {
         FRIENDSDUEL_TEST_ROUND_ENABLED: 'true',
@@ -34,7 +41,7 @@ export default defineConfig({
       reuseExistingServer: false,
     },
     {
-      command: './mvnw -q spring-boot:run',
+      command: SPRING_BOOT_RUN,
       cwd: '../server',
       env: {
         SERVER_PORT: `${POSTER_SERVER_PORT}`,

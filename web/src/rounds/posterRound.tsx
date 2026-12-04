@@ -17,7 +17,9 @@ import { cn } from '@/lib/utils'
 import { PosterImage } from '@/rounds/poster/PosterImage'
 import { TmdbAttribution } from '@/rounds/poster/TmdbAttribution'
 import type {
+  AvatarCue,
   PhoneViewProps,
+  RoundEffect,
   RoundTypeBlocks,
   SettingsFieldsProps,
   SpectatorViewProps,
@@ -446,10 +448,23 @@ function PosterRoundSpectatorView({ content }: SpectatorViewProps) {
   )
 }
 
+function avatarCues(effect: RoundEffect): AvatarCue[] {
+  const posterEffect = effect as PosterRoundEffectUnion
+  switch (posterEffect.type) {
+    case 'wrongTitle':
+      return [{ mood: 'shocked', player: posterEffect.player }]
+    case 'unsolved':
+      return (Object.keys(TEAM_NAMES) as Team[]).map((team) => ({ mood: 'sad', team }))
+    default:
+      return []
+  }
+}
+
 export const posterRound: RoundTypeBlocks = {
   summary: (settings) => summary(settings as PosterRoundSettings),
   SettingsFields: PosterRoundSettingsFields,
   PhoneView: PosterRoundPhoneView,
   SpectatorView: PosterRoundSpectatorView,
   answerField: { placeholder: 'Titel eingeben', maxLength: 100 },
+  avatarCues,
 }

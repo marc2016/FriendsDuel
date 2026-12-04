@@ -57,7 +57,7 @@ class SurveyBoardStealTest {
     RoundStep<SurveyBoard> step =
         surveyBoard.handle(twoStrikes, answer(BEN, "Bügeln", THIRD_STRIKE));
 
-    assertThat(step.effects()).containsExactly(new ForEveryone(new SurveyBoardStruck(3)));
+    assertThat(step.effects()).containsExactly(new ForEveryone(new SurveyBoardStruck(Team.RED, 3)));
     SurveyBoard stealing = handled(step.state(), new WakeUp(STEALING));
     SurveyBoardView view = viewOf(stealing);
     assertThat(view.phase()).isEqualTo(SurveyBoardPhase.STEALING);
@@ -319,7 +319,7 @@ class SurveyBoardStealTest {
 
     assertThat(step.effects())
         .containsExactly(
-            new ForEveryone(new SurveyBoardStruck(3)),
+            new ForEveryone(new SurveyBoardStruck(Team.RED, 3)),
             new ForEveryone(new SurveyBoardPotWon(Team.RED, 0)));
     SurveyBoard resolution = handled(step.state(), new WakeUp(at.plusSeconds(3)));
     assertThat(viewOf(resolution).phase()).isEqualTo(SurveyBoardPhase.REVEAL);

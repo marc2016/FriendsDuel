@@ -554,6 +554,31 @@ describe('posterRound', () => {
       '5 Plakate · verpixelt',
     )
   })
+
+  describe('avatarCues', () => {
+    const cuesFor = (effect: PosterRoundEffectUnion) => posterRound.avatarCues?.(effect)
+
+    it('shocks the figure of the player who guessed a wrong title', () => {
+      expect(cuesFor({ type: 'wrongTitle', player: 'Anna', text: 'Der Pate 2' })).toEqual([
+        { mood: 'shocked', player: 'Anna' },
+      ])
+    })
+
+    it('makes the figures of both teams sad when nobody recognised the poster', () => {
+      expect(cuesFor({ type: 'unsolved', title: 'Der Pate' })).toEqual([
+        { mood: 'sad', team: 'RED' },
+        { mood: 'sad', team: 'BLUE' },
+      ])
+    })
+
+    it('leaves the faces alone for the other effects of the poster', () => {
+      expect(cuesFor({ type: 'buzzed', player: 'Anna' })).toEqual([])
+      expect(cuesFor({ type: 'helpShown' })).toEqual([])
+      expect(
+        cuesFor({ type: 'solved', player: 'Anna', team: 'RED', points: 34, title: 'Der Pate' }),
+      ).toEqual([])
+    })
+  })
 })
 
 function renderSettings(settings: PosterRoundSettings, onChange = vi.fn()) {

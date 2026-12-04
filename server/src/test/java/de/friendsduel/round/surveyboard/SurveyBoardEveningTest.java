@@ -50,7 +50,7 @@ class SurveyBoardEveningTest {
     assertThat(surveyBoard.allows(withoutBen, BEN, RoundAction.ANSWER)).isTrue();
     RoundStep<SurveyBoard> step = surveyBoard.handle(withoutBen, new TimeUp(benLeaves));
 
-    assertThat(step.effects()).containsExactly(new ForEveryone(new SurveyBoardStruck(1)));
+    assertThat(step.effects()).containsExactly(new ForEveryone(new SurveyBoardStruck(Team.RED, 1)));
     assertThat(viewOf(step.state()).lastResult())
         .isEqualTo(
             new SurveyBoardResult("Ben", null, SurveyBoardOutcome.TIME_UP, null, null, null));

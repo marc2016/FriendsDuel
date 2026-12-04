@@ -1,7 +1,12 @@
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { GamesSection } from '@/components/settings/GamesSection'
-import type { RoomView, SurveyBoardChoices, SurveyBoardSettings } from '@/generated/messages'
+import type {
+  RoomView,
+  SurveyBoardChoices,
+  SurveyBoardEffectUnion,
+  SurveyBoardSettings,
+} from '@/generated/messages'
 import type { RoundSettings } from '@/rounds/roundTypes'
 import { ANY_AVATAR } from '@/test/rooms'
 import { surveyBoard } from './surveyBoard'
@@ -210,5 +215,25 @@ describe('surveyBoard', () => {
     const round = screen.getByRole('listitem')
     expect(round).toHaveTextContent('Runde 1 · Umfragebrett')
     expect(within(round).getByRole('option', { name: 'IT & Nerdkram' })).toBeInTheDocument()
+  })
+
+  describe('avatarCues', () => {
+    const cuesFor = (effect: SurveyBoardEffectUnion) => surveyBoard.avatarCues?.(effect)
+
+    it('shocks the figures of the team that got the strike', () => {
+      expect(cuesFor({ type: 'struck', team: 'BLUE', count: 2 })).toEqual([
+        { mood: 'shocked', team: 'BLUE' },
+      ])
+      expect(cuesFor({ type: 'struck', team: 'RED', count: 3 })).toEqual([
+        { mood: 'shocked', team: 'RED' },
+      ])
+    })
+
+    it('leaves the faces alone for the other effects of the board', () => {
+      expect(cuesFor({ type: 'buzzed', player: 'Anna' })).toEqual([])
+      expect(cuesFor({ type: 'revealed', position: 2, scored: true })).toEqual([])
+      expect(cuesFor({ type: 'potWon', team: 'RED', pot: 39 })).toEqual([])
+      expect(cuesFor({ type: 'answerAccepted', player: 'Cem', position: 3 })).toEqual([])
+    })
   })
 })

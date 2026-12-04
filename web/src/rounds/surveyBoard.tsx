@@ -1,8 +1,17 @@
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { NativeSelect } from '@/components/ui/native-select'
-import type { SurveyBoardChoices, SurveyBoardSettings } from '@/generated/messages'
-import type { RoundTypeBlocks, SettingsFieldsProps } from '@/rounds/roundTypes'
+import type {
+  SurveyBoardChoices,
+  SurveyBoardEffectUnion,
+  SurveyBoardSettings,
+} from '@/generated/messages'
+import type {
+  AvatarCue,
+  RoundEffect,
+  RoundTypeBlocks,
+  SettingsFieldsProps,
+} from '@/rounds/roundTypes'
 import { SurveyBoardPhoneView } from '@/rounds/surveyBoard/SurveyBoardPhoneView'
 import { SurveyBoardSpectatorView } from '@/rounds/surveyBoard/SurveyBoardSpectatorView'
 
@@ -128,10 +137,18 @@ function SurveyBoardSettingsFields({ settings, onChange, idPrefix, choices }: Se
   )
 }
 
+// A failed steal is no strike: the pot goes back to the control team, and its points already make
+// the stealing team sad.
+function avatarCues(effect: RoundEffect): AvatarCue[] {
+  const boardEffect = effect as SurveyBoardEffectUnion
+  return boardEffect.type === 'struck' ? [{ mood: 'shocked', team: boardEffect.team }] : []
+}
+
 export const surveyBoard: RoundTypeBlocks = {
   summary: (settings) => summary(settings as SurveyBoardSettings),
   SettingsFields: SurveyBoardSettingsFields,
   PhoneView: SurveyBoardPhoneView,
   answerField: { placeholder: 'Antwort eingeben', maxLength: 80 },
   SpectatorView: SurveyBoardSpectatorView,
+  avatarCues,
 }

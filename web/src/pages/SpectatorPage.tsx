@@ -31,7 +31,7 @@ export function SpectatorPage({ room, serverClockOffset }: SpectatorPageProps) {
     <Stage sweeping>
       <main
         aria-label="Zuschaueransicht"
-        className="flex min-h-dvh flex-col gap-4 p-4 pb-20 lg:h-dvh lg:gap-6 lg:px-10 lg:pt-6 lg:pb-32"
+        className="flex min-h-dvh flex-col gap-4 p-4 pb-24 lg:h-dvh lg:gap-6 lg:px-10 lg:pt-6 lg:pb-32"
       >
         <SpectatorStage room={room}>
           {room.phase === 'LOBBY' ? (
@@ -60,9 +60,11 @@ export function SpectatorWaitingPage({ code }: { code: string }) {
   )
 }
 
+// On a phone the band takes the width left of the speaker switch and small text, so it stays at
+// two lines even in a wide system font and fits the space the page keeps free below the round.
 function SoundUnlockBand() {
   return (
-    <p className="pointer-events-none fixed inset-x-0 bottom-4 z-40 mx-auto w-fit max-w-[calc(100%-9rem)] rounded-full border-2 border-gold bg-ink px-5 py-2 text-center font-semibold shadow-glow lg:bottom-8 lg:max-w-[calc(100%-16rem)] lg:px-10 lg:py-4 lg:text-3xl">
+    <p className="pointer-events-none fixed right-20 bottom-4 left-4 z-40 mx-auto w-fit rounded-2xl border-2 border-gold bg-ink px-4 py-2 text-center text-sm font-semibold shadow-glow lg:inset-x-0 lg:bottom-8 lg:max-w-[calc(100%-16rem)] lg:rounded-full lg:px-10 lg:py-4 lg:text-3xl">
       <span aria-hidden="true">🔊 </span>Ton an – einmal klicken oder tippen
     </p>
   )

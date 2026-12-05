@@ -666,20 +666,39 @@ test('the request to switch the sound on and the speaker switch cover nothing of
 
   for (const page of [screen, phoneScreen]) {
     await expect(page.getByText('Runde 1 von 1', { exact: true })).toBeVisible()
-    for (const sound of [
-      soundUnlockBandOf(page),
-      page.getByRole('button', { name: 'Ton stumm schalten' }),
-    ]) {
-      const box = (await sound.boundingBox())!
-      for (const covered of [
-        scoreboardOf(page),
-        page.getByText('Runde 1 von 1', { exact: true }),
-        page.getByText('Wer buzzert zuerst?'),
-        page.getByText('Am Zug: alle'),
-        page.getByRole('timer', { name: 'Restzeit' }),
-      ]) {
-        expect(overlap(box, (await covered.boundingBox())!)).toBe(false)
-      }
+    // The phone page scrolls: the band and the switch stay at the bottom of the screen, and the
+    // page keeps room below the round for them, so nothing lies under them at either end.
+    for (const scrolled of ['oben', 'unten']) {
+      await page.evaluate(
+        (down) => window.scrollTo(0, down ? document.body.scrollHeight : 0),
+        scrolled === 'unten',
+      )
+      await expectNoSoundControlOverRound(page, scrolled)
     }
   }
 })
+
+async function expectNoSoundControlOverRound(page: Page, scrolled: string) {
+  const sounds = {
+    'Bitte um Ton': soundUnlockBandOf(page),
+    Lautsprecherschalter: page.getByRole('button', { name: 'Ton stumm schalten' }),
+  }
+  const rounds = {
+    Punktestand: scoreboardOf(page),
+    Rundenkopf: page.getByText('Runde 1 von 1', { exact: true }),
+    Rundenansicht: page.getByText('Wer buzzert zuerst?'),
+    'Am Zug': page.getByText('Am Zug: alle'),
+    Restzeit: page.getByRole('timer', { name: 'Restzeit' }),
+  }
+  const width = page.viewportSize()!.width
+  for (const [soundName, sound] of Object.entries(sounds)) {
+    const box = (await sound.boundingBox())!
+    for (const [roundName, round] of Object.entries(rounds)) {
+      const roundBox = (await round.boundingBox())!
+      expect(
+        overlap(box, roundBox),
+        `${soundName} ${JSON.stringify(box)} covers ${roundName} ${JSON.stringify(roundBox)} at ${width} px, scrolled ${scrolled}`,
+      ).toBe(false)
+    }
+  }
+}

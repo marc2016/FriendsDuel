@@ -14,6 +14,7 @@ public record PosterRoundView(
     @Nullable PosterReveal revealMode,
     int pointsNow,
     @Nullable String answering,
+    @Nullable Team answeringTeam,
     List<String> lockedOut,
     List<PosterGuess> wrongTitles,
     @Nullable List<String> options,

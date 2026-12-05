@@ -1,5 +1,5 @@
 import { cn } from '@/lib/utils'
-import { Cross } from '@/rounds/surveyBoard/Cross'
+import { Cross } from '@/rounds/show/Cross'
 import { useLatestEffect } from '@/rounds/surveyBoard/useLatestEffect'
 
 const SLOTS = [1, 2, 3]

@@ -28,6 +28,7 @@ import de.friendsduel.round.posterround.PosterRound.Solved;
 import de.friendsduel.round.posterround.PosterRound.Unavailable;
 import de.friendsduel.round.posterround.PosterRoundEffect.PosterBuzzed;
 import de.friendsduel.round.posterround.PosterRoundEffect.PosterHelpShown;
+import de.friendsduel.round.posterround.PosterRoundEffect.PosterPointsDropped;
 import de.friendsduel.round.posterround.PosterRoundEffect.PosterSolved;
 import de.friendsduel.round.posterround.PosterRoundEffect.PosterTitleWrong;
 import de.friendsduel.round.posterround.PosterRoundEffect.PosterUnsolved;
@@ -178,10 +179,16 @@ class PosterRoundType implements RoundType<PosterRoundSettings, PosterRound> {
   private static RoundStep<PosterRound> revealedFurther(
       Playing playing, Revealing revealing, Instant at) {
     Revealing later = revealing.at(at, playing.settings());
-    List<RoundEffect> effects =
-        later.helpShown() && !revealing.helpShown()
-            ? List.of(new ForEveryone(new PosterHelpShown()))
-            : List.of();
+    int pointsBefore = Reveal.pointsAt(revealing.stage(), revealing.helpShown());
+    int pointsNow = Reveal.pointsAt(later.stage(), later.helpShown());
+    List<RoundEffect> effects;
+    if (later.helpShown() && !revealing.helpShown()) {
+      effects = List.of(new ForEveryone(new PosterHelpShown()));
+    } else if (pointsNow < pointsBefore) {
+      effects = List.of(new ForEveryone(new PosterPointsDropped(pointsNow)));
+    } else {
+      effects = List.of();
+    }
     return new RoundStep<>(playing.in(later), effects);
   }
 
@@ -350,7 +357,7 @@ class PosterRoundType implements RoundType<PosterRoundSettings, PosterRound> {
 
   private static PosterRoundView withoutPoster(PosterPhase phase, Map<Team, Integer> scores) {
     return new PosterRoundView(
-        phase, 0, 0, null, 0, null, 0, null, List.of(), List.of(), null, null, scores);
+        phase, 0, 0, null, 0, null, 0, null, null, List.of(), List.of(), null, null, scores);
   }
 
   private PosterRoundView viewOf(Playing playing) {
@@ -362,6 +369,7 @@ class PosterRoundType implements RoundType<PosterRoundSettings, PosterRound> {
               revealing.stage(),
               Reveal.pointsAt(revealing.stage(), revealing.helpShown()),
               null,
+              null,
               revealing.guesses(),
               helpTitlesIf(revealing.helpShown(), playing),
               null);
@@ -372,6 +380,7 @@ class PosterRoundType implements RoundType<PosterRoundSettings, PosterRound> {
               answering.stage(),
               Reveal.pointsAt(answering.stage(), answering.helpShown()),
               answering.answerer().value(),
+              answering.team(),
               answering.guesses(),
               helpTitlesIf(answering.helpShown(), playing),
               null);
@@ -381,6 +390,7 @@ class PosterRoundType implements RoundType<PosterRoundSettings, PosterRound> {
               PosterPhase.RESOLVED,
               Reveal.SHARP,
               0,
+              null,
               null,
               Guesses.NONE,
               null,
@@ -394,6 +404,7 @@ class PosterRoundType implements RoundType<PosterRoundSettings, PosterRound> {
       int stage,
       int pointsNow,
       @Nullable String answering,
+      @Nullable Team answeringTeam,
       Guesses guesses,
       @Nullable List<String> options,
       @Nullable PosterSolution solution) {
@@ -407,6 +418,7 @@ class PosterRoundType implements RoundType<PosterRoundSettings, PosterRound> {
         reveal,
         pointsNow,
         answering,
+        answeringTeam,
         guesses.lockedOut().stream().map(Nickname::value).toList(),
         guesses.wrongTitles().stream()
             .map(wrong -> new PosterGuess(wrong.player().value(), wrong.text()))

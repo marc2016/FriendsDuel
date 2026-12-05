@@ -19,13 +19,17 @@ export function RoundStartBand({ large = false }: { large?: boolean }) {
       aria-hidden="true"
       className={cn(
         'pointer-events-none absolute inset-x-0 top-0 z-10 flex items-center justify-center gap-4 border-y-2 border-gold bg-ink py-1 font-display text-2xl tracking-wide text-gold shadow-glow motion-safe:animate-pop',
-        large && 'lg:gap-10 lg:border-y-4 lg:py-3 lg:text-7xl',
+        // On the television the band fills the head of the round and no more.
+        large && 'lg:inset-y-0 lg:gap-12 lg:border-y-4 lg:py-0 lg:text-6xl lg:leading-none',
       )}
     >
       <span>
         RUNDE {start.number} von {start.count}
       </span>
-      <span data-testid="countdown" className="inline-grid motion-reduce:hidden">
+      <span
+        data-testid="countdown"
+        className="inline-grid size-[1.4em] place-items-center rounded-full border-2 border-gold text-[0.8em] leading-none motion-reduce:hidden"
+      >
         {COUNTDOWN.map((digit, step) => (
           <span
             key={digit}

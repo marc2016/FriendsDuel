@@ -65,6 +65,8 @@ export function MatchPage({
   const controlsSending = <T extends Controls>(controls: T) =>
     reportingSends(controls, () => setSender('controls'))
   const answerField = ROUND_TYPE_BLOCKS[round.roundType]?.answerField ?? DEFAULT_ANSWER_FIELD
+  const atTurn = match.pause ? null : whoIsAtTurn(room)
+  const timeRuns = round.timeLimitStart !== null && round.deadline !== null
 
   return (
     <Stage>
@@ -87,17 +89,19 @@ export function MatchPage({
         <section aria-label="Runde" className="flex flex-1 flex-col justify-center">
           <RoundPhoneView round={round} act={actInRoundView} problem={problemAt('roundView')} />
         </section>
-        <div className="flex flex-col gap-2 rounded-lg border bg-card px-4 py-2">
-          {!match.pause && <p className="wrap-anywhere">{whoIsAtTurn(room)}</p>}
-          {round.timeLimitStart !== null && round.deadline !== null && (
-            <RemainingTime
-              timeLimitStart={round.timeLimitStart}
-              deadline={round.deadline}
-              serverClockOffset={serverClockOffset}
-              pausedAt={match.pause?.since}
-            />
-          )}
-        </div>
+        {(atTurn || timeRuns) && (
+          <div className="flex flex-col gap-2 rounded-lg border bg-card px-4 py-2">
+            {atTurn && <p className="wrap-anywhere">{atTurn}</p>}
+            {round.timeLimitStart !== null && round.deadline !== null && (
+              <RemainingTime
+                timeLimitStart={round.timeLimitStart}
+                deadline={round.deadline}
+                serverClockOffset={serverClockOffset}
+                pausedAt={match.pause?.since}
+              />
+            )}
+          </div>
+        )}
         {platformProblem && <Problem>{platformProblem}</Problem>}
         <div className="relative">
           <RoundStartBand />

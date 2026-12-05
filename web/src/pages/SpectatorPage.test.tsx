@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { StrictMode } from 'react'
 import { ShowMomentOverlays } from '@/components/ShowMomentOverlays'
 import { EntrancesContext, NO_ENTRANCES } from '@/connection/entrances'
+import { PreviousScoresContext } from '@/connection/previousScores'
 import { ShowMomentsContext, type NumberedShowMoment } from '@/connection/showMoments'
 import type { RoomView } from '@/generated/messages'
 import { installFakeAudioContext, namesOf } from '@/test/FakeAudioContext'
@@ -347,7 +348,48 @@ describe('SpectatorPage', () => {
     expect(screen.queryByText(/Am Zug/)).toBeNull()
   })
 
-  it('shows the result of the evening with the winner, the score and the last round', () => {
+  it('names nobody at turn and leaves no empty label while nobody is at turn and no time runs', () => {
+    const match = roundSeenByAScreen.match!
+    render(
+      <SpectatorPage
+        room={{
+          ...withAtTurn(roundSeenByAScreen, []),
+          match: {
+            ...match,
+            round: { ...match.round, atTurn: [], everyoneAtTurn: false, deadline: null },
+          },
+        }}
+        serverClockOffset={0}
+      />,
+    )
+
+    expect(screen.queryByText(/Am Zug/)).toBeNull()
+    expect(screen.getByTestId('round-footer')).toHaveClass('invisible')
+  })
+
+  it('says that the round goes on by itself when time runs while nobody is at turn', () => {
+    render(<SpectatorPage room={withAtTurn(roundSeenByAScreen, [])} serverClockOffset={0} />)
+
+    expect(screen.queryByText(/Am Zug/)).toBeNull()
+    expect(screen.getByTestId('round-footer')).toHaveTextContent('Gleich geht es weiter')
+    expect(screen.getByRole('timer', { name: 'Restzeit' })).toBeInTheDocument()
+  })
+
+  it('lets the band announcing the round lie over the head of the round, never over the round view', () => {
+    render(
+      <ShowMomentsContext
+        value={[{ id: 1, moment: { type: 'roundStarted', number: 2, count: 2 } }]}
+      >
+        <SpectatorPage room={roundSeenByAScreen} serverClockOffset={0} />
+      </ShowMomentsContext>,
+    )
+
+    const band = screen.getByTestId('round-start-band')
+    expect(band.closest('[data-testid="round-head"]')).not.toBeNull()
+    expect(within(screen.getByTestId('round-head')).getByText('Runde 2 von 2')).toBeInTheDocument()
+  })
+
+  it('shows the result of the evening with the winner and the final score, without leftovers of the last round', () => {
     render(
       <SpectatorPage
         room={{
@@ -367,9 +409,34 @@ describe('SpectatorPage', () => {
     expect(screen.getByRole('region', { name: 'Punktestand' })).toHaveTextContent(
       /Rot\s*10.*Blau\s*0/,
     )
-    expect(screen.getByRole('region', { name: 'Letzte Runde' })).toHaveTextContent(
-      'Anna war zuerst',
+    expect(screen.getByRole('region', { name: 'Ergebnis' })).toHaveTextContent(
+      'Endstand: Rot 10 · Blau 0',
     )
+    expect(screen.queryByText('Anna war zuerst')).toBeNull()
+    expect(screen.queryByRole('region', { name: 'Letzte Runde' })).toBeNull()
+  })
+
+  it('lets the figures of the winning team rejoice and those of the losing team look sad on the result, whatever scored last', () => {
+    render(
+      <PreviousScoresContext value={{ RED: 10, BLUE: 0 }}>
+        <ShowMomentsContext
+          value={[{ id: 1, moment: { type: 'scoreChanged', team: 'BLUE', points: 5 } }]}
+        >
+          <SpectatorPage
+            room={{
+              ...roundSeenByAScreen,
+              phase: 'RESULT',
+              match: { ...roundSeenByAScreen.match!, winner: 'RED' },
+            }}
+            serverClockOffset={0}
+          />
+        </ShowMomentsContext>
+      </PreviousScoresContext>,
+    )
+
+    expect(screen.getByRole('img', { name: 'Anna' })).toHaveAttribute('data-mood', 'happy')
+    expect(screen.getByRole('img', { name: 'Cleo' })).toHaveAttribute('data-mood', 'happy')
+    expect(screen.getByRole('img', { name: 'Ben' })).toHaveAttribute('data-mood', 'sad')
   })
 
   it('puts the winning team under a spotlight in its own frame of stage lights', () => {
@@ -419,7 +486,7 @@ describe('SpectatorPage', () => {
     expect(winner.getByRole('img', { name: 'Pokal' })).toBeInTheDocument()
   })
 
-  it('shows a tie as such and says when the last round was skipped', () => {
+  it('shows a tie as such, with both teams happy and no word on the skipped last round', () => {
     render(
       <SpectatorPage
         room={{
@@ -432,9 +499,10 @@ describe('SpectatorPage', () => {
     )
 
     expect(screen.getByRole('heading', { name: 'Unentschieden' })).toBeInTheDocument()
-    expect(screen.getByRole('region', { name: 'Letzte Runde' })).toHaveTextContent(
-      'Der Raum-Admin hat die Runde übersprungen.',
-    )
+    expect(screen.queryByText('Der Raum-Admin hat die Runde übersprungen.')).toBeNull()
+    for (const nickname of ['Anna', 'Cleo', 'Ben']) {
+      expect(screen.getByRole('img', { name: nickname })).toHaveAttribute('data-mood', 'happy')
+    }
   })
 
   it('waits for the room on the studio stage with the full crest', () => {

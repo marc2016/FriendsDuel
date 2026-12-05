@@ -64,9 +64,20 @@ function reactionTo(moment: ShowMoment, figure: Figure, step: Step): AvatarMood 
   }
 }
 
+// How the evening ended for a team, as long as the result is shown.
+export type EveningOutcome = 'won' | 'lost' | 'tie'
+
+export function outcomeFor(winner: Team | null, team: Team): EveningOutcome {
+  if (winner === null) {
+    return 'tie'
+  }
+  return winner === team ? 'won' : 'lost'
+}
+
 // The previous points move on with the next view of the room, so each reaction is worked out while
-// its moment is still among the live ones and kept from then on.
-export function useAvatarMood(nickname: string, team: Team): AvatarMood {
+// its moment is still among the live ones and kept from then on. On the result the outcome of the
+// evening decides the face for as long as it is shown, whatever moment came last.
+export function useAvatarMood(nickname: string, team: Team, outcome?: EveningOutcome): AvatarMood {
   const previousScores = useContext(PreviousScoresContext)
   const moments = useContext(ShowMomentsContext)
   const step = stepOf(
@@ -79,5 +90,9 @@ export function useAvatarMood(nickname: string, team: Team): AvatarMood {
       return mood ? [{ id, mood }] : []
     })
     .at(-1)
-  return usePlaying(useKeptAcrossViews(latest), REACTION_MILLIS)?.mood ?? 'idle'
+  const reaction = usePlaying(useKeptAcrossViews(latest), REACTION_MILLIS)?.mood ?? 'idle'
+  if (outcome) {
+    return outcome === 'lost' ? 'sad' : 'happy'
+  }
+  return reaction
 }

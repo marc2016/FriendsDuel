@@ -142,6 +142,29 @@ describe('MatchPage', () => {
     expect(screen.getByText('Am Zug: Anna')).toBeInTheDocument()
   })
 
+  it('names nobody at turn and shows no empty label while nobody is at turn and no time runs', () => {
+    renderMatch({
+      room: withRound({
+        atTurn: [],
+        everyoneAtTurn: false,
+        allowedActions: [],
+        timeLimitStart: null,
+        deadline: null,
+      }),
+    })
+
+    expect(screen.queryByText(/Am Zug/)).toBeNull()
+    expect(screen.queryByRole('timer', { name: 'Restzeit' })).toBeNull()
+  })
+
+  it('says that the round goes on by itself when time runs while nobody is at turn', () => {
+    renderMatch({ room: withRound({ atTurn: [], everyoneAtTurn: false, allowedActions: [] }) })
+
+    expect(screen.queryByText(/Am Zug/)).toBeNull()
+    expect(screen.getByText('Gleich geht es weiter')).toBeInTheDocument()
+    expect(screen.getByRole('timer', { name: 'Restzeit' })).toBeInTheDocument()
+  })
+
   it('shows the viewer the compact podium of the own team with the figures of the teammates, and keeps the round and the buzzer at hand', async () => {
     const user = userEvent.setup()
     const onBuzz = vi.fn()

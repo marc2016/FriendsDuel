@@ -53,6 +53,12 @@ describe('RoundStartBand', () => {
     }
   })
 
+  it('sets the countdown apart from the title as a round badge of its own', () => {
+    renderBand([SECOND_OF_THREE_ROUNDS_STARTED])
+
+    expect(screen.getByTestId('countdown')).toHaveClass('rounded-full', 'border-gold')
+  })
+
   it('lets every click through to the round beneath', () => {
     renderBand([SECOND_OF_THREE_ROUNDS_STARTED])
 

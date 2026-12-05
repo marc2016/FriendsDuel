@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright'
-import { expect, type Page, type WebSocketRoute } from '@playwright/test'
+import { expect, type Locator, type Page, type WebSocketRoute } from '@playwright/test'
 
 export async function connectionSwitchOf(page: Page) {
   let online = true
@@ -50,4 +50,22 @@ export function overlap(one: Box, other: Box) {
     one.y < other.y + other.height &&
     other.y < one.y + one.height
   )
+}
+
+// Figures in one row of a podium carry their nicknames on one line, whether or not a figure wears
+// badges such as "Raum-Admin" below its name. All seats are measured in the same frame.
+export async function expectNicknamesOfARowOnOneLine(podium: Locator) {
+  await expect(podium.getByRole('listitem').first()).toBeVisible()
+  const rows = await podium.evaluate((element) => {
+    const nicknamesByRow: Record<number, number[]> = {}
+    for (const seat of element.querySelectorAll('li')) {
+      const row = Math.round(seat.getBoundingClientRect().bottom)
+      const nickname = seat.querySelector('[data-testid="nickname"]')!.getBoundingClientRect().top
+      nicknamesByRow[row] = [...(nicknamesByRow[row] ?? []), nickname]
+    }
+    return Object.values(nicknamesByRow)
+  })
+  for (const nicknames of rows) {
+    expect(Math.max(...nicknames) - Math.min(...nicknames)).toBeLessThanOrEqual(1)
+  }
 }

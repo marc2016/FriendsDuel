@@ -437,6 +437,12 @@ describe('posterRound', () => {
     expect(screen.getByText(TMDB_NOTE).closest('footer')).not.toBeNull()
   })
 
+  it('names TMDB on the screen in letters that scale with the round view and stay readable from the sofa', () => {
+    render(<posterRound.SpectatorView content={REVEALING} />)
+
+    expect(screen.getByText(TMDB_NOTE)).toHaveClass('text-[1.8cqw]')
+  })
+
   it('shows the screen who is answering, who typed which wrong title and who is locked out', () => {
     render(
       <posterRound.SpectatorView

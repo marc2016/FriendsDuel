@@ -108,6 +108,19 @@ const ROUND_OF_ANNA_AND_BEN: RoomView = {
   },
 }
 
+// The test round ends with its first buzz, so this view only serves to show its content once more.
+const ROUND_WON_BY_ANNA: RoomView = {
+  ...ROUND_OF_ANNA_AND_BEN,
+  match: {
+    ...ROUND_OF_ANNA_AND_BEN.match!,
+    scores: [
+      { team: 'RED', name: 'Rot', points: 30 },
+      { team: 'BLUE', name: 'Blau', points: 0 },
+    ],
+    round: { ...ROUND_OF_ANNA_AND_BEN.match!.round, content: { firstBuzzer: 'Anna' } },
+  },
+}
+
 const RESULT_WITH_RED_AT_30: RoomView = {
   ...ROUND_OF_ANNA_AND_BEN,
   phase: 'RESULT',
@@ -1152,7 +1165,6 @@ describe('App', () => {
       act(() => FakeWebSocket.latest.receive(RESULT_WITH_RED_AT_30))
 
       expect(scoreShown('30')).not.toHaveClass('motion-safe:animate-pop')
-      expect(screen.getByText('Anna war zuerst')).not.toHaveClass('motion-safe:animate-pop')
       expect(screen.queryByTestId('shockwave')).not.toBeInTheDocument()
       expect(screen.queryByTestId('confetti')).not.toBeInTheDocument()
     } finally {
@@ -1213,7 +1225,7 @@ describe('App', () => {
 
   it('lets the announcement of the first buzzer pop when the server reports the buzz', () => {
     render(<App />)
-    act(() => FakeWebSocket.latest.receive(RESULT_WITH_RED_AT_30))
+    act(() => FakeWebSocket.latest.receive(ROUND_WON_BY_ANNA))
 
     act(() =>
       FakeWebSocket.latest.receive({
@@ -1280,7 +1292,6 @@ describe('App', () => {
     act(() => FakeWebSocket.latest.receive({ type: 'eveningFinished', winner: 'RED' }))
 
     expect(scoreShown('30')).toHaveClass('motion-safe:animate-pop')
-    expect(screen.getByText('Anna war zuerst')).toHaveClass('motion-safe:animate-pop')
     expect(screen.getByTestId('shockwave')).toBeInTheDocument()
     expect(screen.getByTestId('confetti')).toBeInTheDocument()
   })

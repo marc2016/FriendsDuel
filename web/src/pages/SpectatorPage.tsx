@@ -2,7 +2,6 @@ import { HowOftenItCounts } from '@/components/HowOftenItCounts'
 import { Logo } from '@/components/Logo'
 import { PauseNotice } from '@/components/PauseNotice'
 import { RemainingTime } from '@/components/RemainingTime'
-import { RoundSkippedNotice } from '@/components/RoundSkippedNotice'
 import { RoundSpectatorView } from '@/components/RoundSpectatorView'
 import { RoundStartBand } from '@/components/RoundStartBand'
 import { LedWall } from '@/components/stage/LedWall'
@@ -128,20 +127,35 @@ function SpectatorMatch({ room, serverClockOffset }: SpectatorPageProps) {
 function SpectatorRound({ room, serverClockOffset }: SpectatorPageProps) {
   const match = room.match!
   const { round } = match
+  const atTurn = match.pause ? null : whoIsAtTurn(room)
+  const timeRuns = round.timeLimitStart !== null && round.deadline !== null
   return (
     <>
-      <p className="flex flex-wrap items-baseline justify-center gap-x-8 lg:text-4xl">
-        <span className="font-display text-3xl tracking-wide text-gold uppercase lg:text-5xl">
-          Runde {round.number} von {round.count}
-        </span>
-        <HowOftenItCounts multiplier={round.multiplier} />
-      </p>
-      <RoundStartBand large />
+      {/* The band announcing the round lies over this head alone, which is tall enough for it. */}
+      <div
+        data-testid="round-head"
+        className="relative flex min-h-11 items-center justify-center lg:h-20"
+      >
+        <p className="flex flex-wrap items-baseline justify-center gap-x-8 lg:text-4xl">
+          <span className="font-display text-3xl tracking-wide text-gold uppercase lg:text-5xl">
+            Runde {round.number} von {round.count}
+          </span>
+          <HowOftenItCounts multiplier={round.multiplier} />
+        </p>
+        <RoundStartBand large />
+      </div>
       <section aria-label="Runde" data-testid="round-view" className={ROUND_VIEW_AREA}>
         <RoundSpectatorView round={round} />
       </section>
-      <div className="grid items-center gap-2 rounded-lg border bg-card px-4 py-2 lg:grid-cols-2 lg:gap-10 lg:px-8 lg:py-4 lg:text-3xl">
-        {!match.pause && <p className="wrap-anywhere lg:truncate">{whoIsAtTurn(room)}</p>}
+      {/* The footer keeps its place while it has nothing to say, so the round view does not jump. */}
+      <div
+        data-testid="round-footer"
+        className={cn(
+          'grid items-center gap-2 rounded-lg border bg-card px-4 py-2 lg:min-h-[4.5rem] lg:grid-cols-2 lg:gap-10 lg:px-8 lg:py-4 lg:text-3xl',
+          !atTurn && !timeRuns && 'invisible',
+        )}
+      >
+        <p className="wrap-anywhere lg:truncate">{atTurn}</p>
         {round.timeLimitStart !== null && round.deadline !== null && (
           <RemainingTime
             timeLimitStart={round.timeLimitStart}
@@ -186,17 +200,21 @@ function SpectatorRoundBreak({ room }: { room: RoomView }) {
   )
 }
 
+// The result shows the evening, not what the last round left behind.
 function SpectatorResult({ room }: { room: RoomView }) {
   const match = room.match!
   const winner = match.scores.find((score) => score.team === match.winner)
   return (
-    <div className="flex flex-1 flex-col gap-6 text-center lg:min-h-0 lg:gap-10">
+    <section
+      aria-label="Ergebnis"
+      className="flex flex-1 flex-col items-center justify-center gap-6 text-center lg:min-h-0 lg:gap-10"
+    >
       <h1 className="font-display text-5xl tracking-wide text-gold uppercase lg:text-9xl">
         {winner ? `${winner.name} gewinnt` : 'Unentschieden'}
       </h1>
-      <section aria-label="Letzte Runde" className={cn(ROUND_VIEW_AREA, 'lg:text-4xl')}>
-        {match.roundSkipped ? <RoundSkippedNotice /> : <RoundSpectatorView round={match.round} />}
-      </section>
-    </div>
+      <p className="text-xl lg:text-5xl">
+        Endstand: {match.scores.map((score) => `${score.name} ${score.points}`).join(' · ')}
+      </p>
+    </section>
   )
 }

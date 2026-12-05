@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 import { AvatarFigure } from '@/avatar/AvatarFigure'
-import { useAvatarMood } from '@/avatar/moods'
+import { useAvatarMood, type EveningOutcome } from '@/avatar/moods'
 import { Badge } from '@/components/Badge'
 import { Trophy } from '@/components/Scoreboard'
 import { PodiumSpotlight } from '@/components/stage/PodiumSpotlight'
@@ -67,9 +67,18 @@ type TeamPodiumProps = {
   spotlit?: string[]
   winner?: boolean
   score?: TeamScoreView
+  // Set while the result of the evening is shown.
+  outcome?: EveningOutcome
 }
 
-export function TeamPodium({ team, size, spotlit = [], winner = false, score }: TeamPodiumProps) {
+export function TeamPodium({
+  team,
+  size,
+  spotlit = [],
+  winner = false,
+  score,
+  outcome,
+}: TeamPodiumProps) {
   const desk = (
     <div
       data-testid="podium-desk"
@@ -97,8 +106,10 @@ export function TeamPodium({ team, size, spotlit = [], winner = false, score }: 
       {team.players.length === 0 && (
         <p className="pb-2 text-center text-sm text-muted-foreground">Noch keine Spieler</p>
       )}
+      {/* The seats of a row stretch to the tallest one and start with the figure, so the names of a
+          row stand on one line, and badges below a name never lift it above its neighbours. */}
       <ul
-        className="flex flex-wrap items-end justify-center gap-y-1"
+        className="flex flex-wrap items-stretch justify-center gap-y-1"
         style={{ '--figures-per-row': figuresPerRow(team.players.length, size) } as CSSProperties}
       >
         {team.players.map((player, place) => (
@@ -109,6 +120,7 @@ export function TeamPodium({ team, size, spotlit = [], winner = false, score }: 
             place={place}
             spotlit={spotlit.includes(player.nickname)}
             look={SIZES[size]}
+            outcome={outcome}
           />
         ))}
       </ul>
@@ -154,11 +166,12 @@ type PodiumSeatProps = {
   place: number
   spotlit: boolean
   look: PodiumLook
+  outcome?: EveningOutcome
 }
 
-function PodiumSeat({ player, team, place, spotlit, look }: PodiumSeatProps) {
+function PodiumSeat({ player, team, place, spotlit, look, outcome }: PodiumSeatProps) {
   const entered = usePlayerEntered(player.nickname)
-  const mood = useAvatarMood(player.nickname, team)
+  const mood = useAvatarMood(player.nickname, team, outcome)
   return (
     <li
       style={{ '--avatar-bob-delay': `${-place * BOB_STEP_SECONDS}s` } as CSSProperties}

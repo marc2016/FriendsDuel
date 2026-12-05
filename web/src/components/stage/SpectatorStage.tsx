@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { outcomeFor } from '@/avatar/moods'
 import { Logo } from '@/components/Logo'
 import { TeamPodium } from '@/components/stage/TeamPodium'
 import type { RoomView, Team } from '@/generated/messages'
@@ -21,6 +22,7 @@ export function SpectatorStage({ room, children }: { room: RoomView; children: R
         score={match?.scores.find((score) => score.team === team.id)}
         winner={match?.winner === team.id}
         spotlit={spotlit}
+        outcome={room.phase === 'RESULT' ? outcomeFor(match!.winner, team.id) : undefined}
       />
     </div>
   ))

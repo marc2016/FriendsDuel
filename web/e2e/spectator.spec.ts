@@ -18,6 +18,7 @@ import {
 } from './lobby'
 import {
   connectionSwitchOf,
+  expectNicknamesOfARowOnOneLine,
   expectNoHorizontalScrolling,
   expectTextContrastOfAtLeast4_5,
   overlap,
@@ -104,6 +105,10 @@ test('on a 1920 × 1080 screen the lobby, a test round and the result fit withou
   await addTestRound(anna, 30)
   await anna.getByRole('button', { name: 'Abend starten' }).click()
   await expect(screen.getByText('Runde 1 von 1', { exact: true })).toBeVisible()
+  const band = (await roundStartBandOf(screen).boundingBox())!
+  expect(band.y + band.height).toBeLessThanOrEqual(
+    (await screen.getByTestId('round-view').boundingBox())!.y,
+  )
   await expect(screen.getByRole('timer', { name: 'Restzeit' })).toBeInViewport({ ratio: 1 })
   await expectAllInViewWithoutScrolling(screen, 'Punktestand', 'Runde', 'Raum-Code')
   const roundView = (await screen.getByTestId('round-view').boundingBox())!
@@ -118,12 +123,15 @@ test('on a 1920 × 1080 screen the lobby, a test round and the result fit withou
   await ben.getByRole('button', { name: 'Buzzer' }).click()
   await expect(screen.getByRole('heading', { name: 'Blau gewinnt' })).toBeVisible()
   await expect(scoreboardOf(screen)).toHaveText(/Rot\s*0.*Blau\s*30/)
-  await expectAllInViewWithoutScrolling(screen, 'Punktestand', 'Letzte Runde', 'Raum-Code')
+  await expectAllInViewWithoutScrolling(screen, 'Punktestand', 'Ergebnis', 'Raum-Code')
+  await expect(screen.getByRole('region', { name: 'Ergebnis' })).not.toContainText('zuerst')
+  await expect(figureIn(screen, 'Blau', 'Ben')).toHaveAttribute('data-mood', 'happy')
+  await expect(figureIn(screen, 'Rot', 'Anna')).toHaveAttribute('data-mood', 'sad')
   const podiumOfRed = (await screen.getByRole('region', { name: 'Team Rot' }).boundingBox())!
   const podiumOfBlue = (await screen.getByRole('region', { name: 'Team Blau' }).boundingBox())!
-  const lastRound = (await screen.getByRole('region', { name: 'Letzte Runde' }).boundingBox())!
-  expect(podiumOfRed.x + podiumOfRed.width).toBeLessThanOrEqual(lastRound.x)
-  expect(lastRound.x + lastRound.width).toBeLessThanOrEqual(podiumOfBlue.x)
+  const result = (await screen.getByRole('region', { name: 'Ergebnis' }).boundingBox())!
+  expect(podiumOfRed.x + podiumOfRed.width).toBeLessThanOrEqual(result.x)
+  expect(result.x + result.width).toBeLessThanOrEqual(podiumOfBlue.x)
   // Confetti falls over the text for four seconds after the result.
   await expect(screen.getByTestId('confetti')).toBeHidden({ timeout: 6_000 })
   await expectTextContrastOfAtLeast4_5(screen, SCORE_DIGITS)
@@ -146,6 +154,8 @@ test('with twelve players, eight of them in team red, a 1920 × 1080 television 
     ;(team === 'Rot' ? red : blue).push(nickname)
   }
   await expect(playersIn(anna, 'Blau')).toHaveCount(4)
+  await expectNicknamesOfARowOnOneLine(anna.getByRole('region', { name: 'Team Rot' }))
+  await expectNicknamesOfARowOnOneLine(anna.getByRole('region', { name: 'Team Blau' }))
   const screen = await (await device(browser, TELEVISION)).newPage()
   await watch(screen, anna)
   await addTestRound(anna, 30)
@@ -156,6 +166,8 @@ test('with twelve players, eight of them in team red, a 1920 × 1080 television 
   await expect(playersIn(screen, 'Rot')).toHaveText(red)
   await expect(playersIn(screen, 'Blau')).toHaveText(blue)
   await expect(roundStartBandOf(screen)).toBeHidden()
+  await expectNicknamesOfARowOnOneLine(screen.getByRole('region', { name: 'Team Rot' }))
+  await expectNicknamesOfARowOnOneLine(screen.getByRole('region', { name: 'Team Blau' }))
   await expectAllInViewWithoutScrolling(
     screen,
     'Team Rot',
@@ -410,7 +422,7 @@ test('the win lets confetti rain over the whole television and puts the winner u
   await expect(screen.getByTestId('confetti')).toHaveCount(0)
 })
 
-test('after a buzzer of the test round the figures of the scoring team rejoice on the television and the phones while the others look sad, all look normal again a moment later, and a reloaded television shows no face', async ({
+test('after a buzzer of the test round the figures of the scoring team rejoice on the television and the phones while the others look sad, all look normal again a moment later, a reloaded television shows no face, and a tie on the result lets both teams rejoice for good', async ({
   browser,
 }) => {
   const anna = await phone(browser)
@@ -432,19 +444,25 @@ test('after a buzzer of the test round the figures of the scoring team rejoice o
   await expect(figureIn(screen, 'Rot', 'Anna')).toHaveAttribute('data-mood', 'sad')
   await expect(figureIn(ben, 'Blau', 'Ben')).toHaveAttribute('data-mood', 'happy')
   await expect(figureIn(anna, 'Rot', 'Anna')).toHaveAttribute('data-mood', 'sad')
-  await expect(figureIn(ben, 'Blau', 'Ben')).toHaveAttribute('data-mood', 'idle')
-  await expect(figureIn(anna, 'Rot', 'Anna')).toHaveAttribute('data-mood', 'idle')
-
-  await anna.getByRole('button', { name: 'Nächste Runde starten' }).click()
-  await expect(screen.getByText('Runde 2 von 2', { exact: true })).toBeVisible()
-  await anna.getByRole('button', { name: 'Buzzer' }).click()
-  await expect(figureIn(screen, 'Rot', 'Anna')).toHaveAttribute('data-mood', 'happy')
 
   await screen.reload()
 
   await expect(figureIn(screen, 'Rot', 'Anna')).toBeVisible()
   expect(await figureIn(screen, 'Rot', 'Anna').getAttribute('data-mood')).toBe('idle')
   expect(await figureIn(screen, 'Blau', 'Ben').getAttribute('data-mood')).toBe('idle')
+  await expect(figureIn(ben, 'Blau', 'Ben')).toHaveAttribute('data-mood', 'idle')
+  await expect(figureIn(anna, 'Rot', 'Anna')).toHaveAttribute('data-mood', 'idle')
+
+  await anna.getByRole('button', { name: 'Nächste Runde starten' }).click()
+  await expect(screen.getByText('Runde 2 von 2', { exact: true })).toBeVisible()
+  await anna.getByRole('button', { name: 'Buzzer' }).click()
+  await expect(screen.getByRole('heading', { name: 'Unentschieden' })).toBeVisible()
+
+  await screen.reload()
+
+  await expect(screen.getByRole('heading', { name: 'Unentschieden' })).toBeVisible()
+  await expect(figureIn(screen, 'Rot', 'Anna')).toHaveAttribute('data-mood', 'happy')
+  await expect(figureIn(screen, 'Blau', 'Ben')).toHaveAttribute('data-mood', 'happy')
 })
 
 test('a television asks after opening to switch the sound on, sounds the show moments live after one click, and the phones stay silent', async ({

@@ -108,6 +108,28 @@ describe('TeamPodium', () => {
     expect(screen.getByRole('img', { name: 'Anna' })).toHaveAttribute('data-mood', 'happy')
   })
 
+  it.each([
+    ['won', 'happy'],
+    ['lost', 'sad'],
+    ['tie', 'happy'],
+  ] as const)(
+    'shows the figures of a team that %s the evening %s, whatever the last points were',
+    (outcome, mood) => {
+      render(
+        <PreviousScoresContext value={{ RED: 10, BLUE: 0 }}>
+          <ShowMomentsContext
+            value={[{ id: 1, moment: { type: 'scoreChanged', team: 'BLUE', points: 5 } }]}
+          >
+            <TeamPodium team={red(player('Anna'), player('Cleo'))} size="tv" outcome={outcome} />
+          </ShowMomentsContext>
+        </PreviousScoresContext>,
+      )
+
+      expect(screen.getByRole('img', { name: 'Anna' })).toHaveAttribute('data-mood', mood)
+      expect(screen.getByRole('img', { name: 'Cleo' })).toHaveAttribute('data-mood', mood)
+    },
+  )
+
   it('says so while no player stands on the podium', () => {
     render(<TeamPodium team={red()} size="compact" />)
 

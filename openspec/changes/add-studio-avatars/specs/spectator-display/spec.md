@@ -45,6 +45,7 @@ Das System SHALL in der Zuschaueransicht während Runde, Rundenpause und Ergebni
 - **WHEN** die Zuschaueransicht das Ergebnis zeigt
 - **THEN** stehen beide Podeste links und rechts
 - **AND** das Podest von Team Blau ist als Sieger hervorgehoben
+- **AND** in der Mitte stehen nur der Sieger und der Endstand des Abends, nichts aus der letzten Runde
 
 ### Requirement: Wer dran ist, steht im Scheinwerfer
 Das System SHALL in der Zuschaueransicht die Figuren der Spieler, die gerade an der Reihe sind, mit einem Scheinwerfer hervorheben. Sind alle an der Reihe oder ist das Spiel angehalten, SHALL keine einzelne Figur im Scheinwerfer stehen.

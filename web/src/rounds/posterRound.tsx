@@ -442,7 +442,7 @@ function PosterRoundSpectatorView({ content }: SpectatorViewProps) {
         </div>
       )}
       <footer className="flex justify-center">
-        <TmdbAttribution className="text-[1.2cqw]" />
+        <TmdbAttribution className="text-[1.8cqw]" />
       </footer>
     </div>
   )

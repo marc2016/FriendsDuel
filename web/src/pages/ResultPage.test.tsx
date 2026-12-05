@@ -1,5 +1,7 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { PreviousScoresContext } from '@/connection/previousScores'
+import { ShowMomentsContext } from '@/connection/showMoments'
 import type { MatchView, RoomView } from '@/generated/messages'
 import { ANY_AVATAR, ignoredSettingsControls, seenBy } from '@/test/rooms'
 import { ResultPage } from './ResultPage'
@@ -176,7 +178,7 @@ describe('ResultPage', () => {
     )
   })
 
-  it('still shows how the last round ended', () => {
+  it('shows only the result of the evening, without leftovers of the last round', () => {
     render(
       <ResultPage
         settingsControls={ignoredSettingsControls()}
@@ -185,12 +187,11 @@ describe('ResultPage', () => {
       />,
     )
 
-    expect(screen.getByRole('region', { name: 'Letzte Runde' })).toHaveTextContent(
-      'Anna war zuerst',
-    )
+    expect(screen.queryByText('Anna war zuerst')).toBeNull()
+    expect(screen.queryByRole('region', { name: 'Letzte Runde' })).toBeNull()
   })
 
-  it('tells every player that the room admin skipped the last round', () => {
+  it('says nothing about a skipped last round on the result', () => {
     render(
       <ResultPage
         settingsControls={ignoredSettingsControls()}
@@ -199,7 +200,37 @@ describe('ResultPage', () => {
       />,
     )
 
-    expect(screen.getByText('Der Raum-Admin hat die Runde übersprungen.')).toBeInTheDocument()
+    expect(screen.queryByText('Der Raum-Admin hat die Runde übersprungen.')).toBeNull()
+  })
+
+  it('lets the figures of a losing team look sad on the result, although their team scored last', () => {
+    render(
+      <PreviousScoresContext value={{ RED: 30, BLUE: 0 }}>
+        <ShowMomentsContext
+          value={[{ id: 1, moment: { type: 'scoreChanged', team: 'BLUE', points: 5 } }]}
+        >
+          <ResultPage
+            settingsControls={ignoredSettingsControls()}
+            room={roomWithResult}
+            onReturnToLobby={vi.fn()}
+          />
+        </ShowMomentsContext>
+      </PreviousScoresContext>,
+    )
+
+    expect(screen.getByRole('img', { name: 'Ben' })).toHaveAttribute('data-mood', 'sad')
+  })
+
+  it('lets the figures of the winning team rejoice on the result, also after a reload', () => {
+    render(
+      <ResultPage
+        settingsControls={ignoredSettingsControls()}
+        room={seenBy(roomWithResult, 'Anna')}
+        onReturnToLobby={vi.fn()}
+      />,
+    )
+
+    expect(screen.getByRole('img', { name: 'Anna' })).toHaveAttribute('data-mood', 'happy')
   })
 
   it('lets the room admin lead everyone back into the lobby of the room', async () => {

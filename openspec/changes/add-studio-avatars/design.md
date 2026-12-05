@@ -74,13 +74,14 @@ Neues Verzeichnis `web/src/avatar/`:
 
 ### 4. Gesichter aus Show-Momenten
 
-- **`useAvatarMood(nickname, team)`** (`web/src/avatar/moods.ts`) liefert `'idle' | 'happy' | 'shocked' | 'sad'`. Der Hook liest die Show-Momente seit der letzten Raum-Sicht gemeinsam aus `ShowMomentsContext` (sie gehören zu einem Schritt) und spielt jede Reaktion etwa 2 Sekunden lang, nach dem Muster von `usePlayingShowMoment`. Danach ist das Gesicht wieder `idle`. Weil Show-Momente nur live kommen, gibt es nach Neuladen oder Neuverbinden kein Gesicht (Spec „Kein Gesicht nach Neuladen“).
+- **`useAvatarMood(nickname, team, outcome?)`** (`web/src/avatar/moods.ts`) liefert `'idle' | 'happy' | 'shocked' | 'sad'`. Der Hook liest die Show-Momente seit der letzten Raum-Sicht gemeinsam aus `ShowMomentsContext` (sie gehören zu einem Schritt) und spielt jede Reaktion etwa 2 Sekunden lang, nach dem Muster von `usePlayingShowMoment`. Danach ist das Gesicht wieder `idle`. Weil Show-Momente nur live kommen, gibt es nach Neuladen oder Neuverbinden kein Gesicht (Spec „Kein Gesicht nach Neuladen“). Ausnahme ist das Ergebnis des Abends: Mit `outcome` bestimmt es das Gesicht, solange es zu sehen ist (Spec „Sieger freuen sich beim Ergebnis“).
 - **Regeln:**
 
 | Show-Moment | Wirkung |
 |---|---|
 | `scoreChanged(team, points)` mit `points` über dem vorigen Stand (`usePreviousPointsOf`) | `team` freut sich, das andere Team ist traurig |
 | `scoreChanged` mit `points` unter dem vorigen Stand (etwa nach einer Korrektur aus `add-room-settings`) | `team` ist traurig |
+| kein Show-Moment: das Ergebnis des Abends ist zu sehen (`phase === 'RESULT'`) | Das Siegerteam freut sich, das andere ist traurig, bei Unentschieden freuen sich beide. Das gilt, solange das Ergebnis zu sehen ist, auch nach Neuladen, und geht jeder kurzen Reaktion vor. `TeamPodium` bekommt dafür `outcome?: 'won' \| 'lost' \| 'tie'`. (Nachtrag nach dem ersten echten Abend: Vorher bestimmten die letzten Punkte der letzten Runde die Gesichter, und die Sieger schauten traurig.) |
 | `roundEffect(roundType, effect)` | `ROUND_TYPE_BLOCKS[roundType]?.avatarCues?.(effect)` liefert eine Liste `AvatarCue = { mood, team?, player? }`. Ohne `avatarCues` passiert nichts. |
 
 - **Vorrang:** Alle `scoreChanged` eines Schritts zählen zusammen: Jedes Team mit mehr Punkten freut sich, traurig ist das andere Team nur, wenn es im selben Schritt nicht selbst gepunktet hat. Sonst gewinnt der jüngste Moment. Innerhalb eines Moments gilt ein Cue für einen Spieler vor einem Cue für sein Team.
@@ -93,7 +94,7 @@ Neue Bausteine unter `web/src/components/stage/`:
 
 | Baustein | Aufgabe |
 |---|---|
-| `TeamPodium` | Ein Pult in Teamfarbe mit dicker dunkler Kontur, darauf die Figuren mit Spitznamen. Props: `team: TeamView`, `score?: TeamScoreView` (Punkte auf dem Pult, Hochzählen wie im `Scoreboard`), `spotlit?: string[]` (Standard `[]`; Lobby und Rundenpause geben nichts mit), `winner?`, `size: 'hero' \| 'compact' \| 'tv'`. Abwesende Figuren sind abgedunkelt und tragen „Abwesend“. „Du“ und „Raum-Admin“ erscheinen als kleine Abzeichen. Bedienelemente gibt es keine. Die Figuren liegen in einem Raster, das per Container-Query die Figurgröße an die Zahl anpasst und bei Bedarf in eine zweite Reihe bricht. So passen 12 Figuren ohne waagerechtes Scrollen. |
+| `TeamPodium` | Ein Pult in Teamfarbe mit dicker dunkler Kontur, darauf die Figuren mit Spitznamen. Props: `team: TeamView`, `score?: TeamScoreView` (Punkte auf dem Pult, Hochzählen wie im `Scoreboard`), `spotlit?: string[]` (Standard `[]`; Lobby und Rundenpause geben nichts mit), `winner?`, `size: 'hero' \| 'compact' \| 'tv'`. Abwesende Figuren sind abgedunkelt und tragen „Abwesend“. „Du“ und „Raum-Admin“ erscheinen als kleine Abzeichen unter dem Namen; die Plätze einer Reihe sind gleich hoch und beginnen mit der Figur, damit alle Namen einer Reihe auf einer Linie stehen. Bedienelemente gibt es keine. Die Figuren liegen in einem Raster, das per Container-Query die Figurgröße an die Zahl anpasst und bei Bedarf in eine zweite Reihe bricht. So passen 12 Figuren ohne waagerechtes Scrollen. |
 | `PodiumSpotlight` | Lichtkegel über einer Figur. Nur Transform und Deckkraft. |
 | `LedWall` | Reihe(n) von LED-Punkten mit Raum-Code. Das Blinken läuft nur unter `motion-safe`. |
 | `SpectatorStage` | Der Rahmen der Fernseher-Ansicht (Entscheidung 6) |
@@ -126,8 +127,8 @@ Neue Bausteine unter `web/src/components/stage/`:
 - **Spalten** ab `lg`: `minmax(0,22%) minmax(0,1fr) minmax(0,22%)`, die Höhe ist `100dvh`. Unter `lg` stapeln sich die Teile: zwei Podeste nebeneinander oben, die Mitte darunter. So bleiben die bestehenden Prüfungen auf 360 × 640 grün.
 - **Kopf:** Der Kopf mit kleinem Wappen und Raum-Code erscheint, sobald ein Abend läuft. In der Lobby steht der Code groß in der Mitte.
 - **Lobby:** In der Mitte stehen Wappen, `LedWall` mit Code und Einladungslink. Die Podeste zeigen die beigetretenen Spieler, mit Sprung beim Beitritt.
-- **Runde:** Die Mitte enthält Rundenkopf, `RoundStartBand large`, die Rundenansicht und den Fuß mit „Am Zug“ und `RemainingTime`, wie heute in `SpectatorRound`. Die Leuchttafel oben entfällt, die Punkte stehen auf den Pulten.
-- **Rundenpause:** In der Mitte steht „Als Nächstes“. **Ergebnis:** In der Mitte stehen Sieger-Titel und die letzte Runde. Das Siegerpodest bekommt `StageLights` und `WinnerSpotlight`.
+- **Runde:** Die Mitte enthält Rundenkopf, `RoundStartBand large`, die Rundenansicht und den Fuß mit „Am Zug“ und `RemainingTime`, wie heute in `SpectatorRound`. Das Startband liegt nur über dem Rundenkopf, der dafür hoch genug ist, nie über der Rundenansicht. Ist niemand am Zug, steht im Fuß kein „Am Zug“; läuft dann ein Zeitlimit, heißt es „Gleich geht es weiter“, sonst bleibt der Fuß leer und unsichtbar an seinem Platz. Die Leuchttafel oben entfällt, die Punkte stehen auf den Pulten.
+- **Rundenpause:** In der Mitte steht „Als Nächstes“. **Ergebnis:** In der Mitte stehen Sieger-Titel und Endstand. Das Siegerpodest bekommt `StageLights` und `WinnerSpotlight`. (Nachtrag: Anfangs stand hier auch die letzte Runde. Am echten Abend widersprach ihr Rest, etwa „Alle Plakate gespielt · Rot 0 · Blau 5“ unter „Rot gewinnt“, dem Ergebnis; Fernseher und Handy zeigen beim Ergebnis deshalb nur noch das Ergebnis des Abends. Übersprungene Runden nennt der Abschnitt Punkte des Einstellungsmenüs.)
 
 **Schnittstelle für die Fernseher-Ansicht eines Rundentyps.** `add-survey-board-round` und `add-poster-round` bauen darauf:
 

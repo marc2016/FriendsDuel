@@ -135,7 +135,9 @@ Das System MUST eine Figur nur annehmen, wenn jedes Teil aus den angebotenen Tei
 - **AND** alle sehen ihn mit einer Figur aus den angebotenen Teilen
 
 ### Requirement: Gesicht folgt dem Spiel
-Das System SHALL den Gesichtsausdruck jeder Figur aus dem Spiel ableiten; niemand wählt ihn. Ohne Anlass SHALL das Gesicht normal sein. Bekommt ein Team Punkte, SHALL es sich kurz freuen und das andere Team kurz traurig sein. Verliert ein Team Punkte, SHALL es kurz traurig sein. Meldet die Runde einen Strike oder Fehler, SHALL das betroffene Team kurz erschrecken; meldet sie, dass etwas danebengeht, SHALL es kurz traurig sein. Danach SHALL das Gesicht wieder normal werden.
+Das System SHALL den Gesichtsausdruck jeder Figur aus dem Spiel ableiten; niemand wählt ihn. Ohne Anlass SHALL das Gesicht normal sein. Bekommt ein Team Punkte, SHALL es sich kurz freuen und das andere Team kurz traurig sein. Verliert ein Team Punkte, SHALL es kurz traurig sein. Meldet die Runde einen Strike oder Fehler, SHALL das betroffene Team kurz erschrecken; meldet sie, dass etwas danebengeht, SHALL es kurz traurig sein. Danach SHALL das Gesicht wieder normal werden. Solange das Ergebnis des Abends zu sehen ist, SHALL das Ergebnis die Gesichter bestimmen statt der kurzen Reaktionen: Die Figuren des Siegerteams SHALL sich freuen und die des anderen Teams traurig schauen, bei einem Unentschieden SHALL sich beide Teams freuen.
+
+> Nachtrag: Am echten Abend schauten beim Ergebnis die Sieger traurig und die Verlierer froh, weil die letzten Punkte der letzten Runde an die Verlierer gingen. Das Ergebnis des Abends geht deshalb jeder kurzen Reaktion vor und gilt, solange es zu sehen ist, auch nach Neuladen.
 
 #### Scenario: Freude bei Punkten
 - **GIVEN** eine laufende Runde, alle Figuren schauen normal
@@ -165,8 +167,20 @@ Das System SHALL den Gesichtsausdruck jeder Figur aus dem Spiel ableiten; nieman
 - **WHEN** in der Runde etwas ohne Punkte passiert
 - **THEN** bleiben die Gesichter normal
 
+#### Scenario: Sieger freuen sich beim Ergebnis
+- **GIVEN** die letzte Runde ist vorbei, Team Rot hat den Abend gewonnen
+- **AND** die letzten Punkte der letzten Runde gingen an Team Blau
+- **WHEN** alle Geräte das Ergebnis zeigen
+- **THEN** freuen sich die Figuren von Team Rot und die von Team Blau schauen traurig
+- **AND** das bleibt so, solange das Ergebnis zu sehen ist, auch nach Neuladen
+
+#### Scenario: Unentschieden
+- **GIVEN** die letzte Runde ist vorbei, beide Teams haben gleich viele Punkte
+- **WHEN** alle Geräte das Ergebnis zeigen
+- **THEN** freuen sich die Figuren beider Teams
+
 #### Scenario: Kein Gesicht nach Neuladen
-- **GIVEN** Team Rot hat gerade Punkte bekommen, während ein Handy getrennt war
+- **GIVEN** während einer Runde hat Team Rot gerade Punkte bekommen, während ein Handy getrennt war
 - **WHEN** sich das Handy wieder verbindet oder neu geladen wird
 - **THEN** schauen alle Figuren normal
 

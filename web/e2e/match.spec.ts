@@ -36,7 +36,8 @@ test('two phones in different teams play an evening of one test round up to the 
   for (const page of [anna, ben]) {
     await expect(page.getByRole('heading', { name: 'Blau gewinnt' })).toBeVisible()
     await expect(scoreboardOf(page)).toHaveText(/Rot\s*0.*Blau\s*30/)
-    await expect(page.getByText('Ben war zuerst')).toBeVisible()
+    // The result shows the evening, not what the last round left behind.
+    await expect(page.getByText('Ben war zuerst')).toHaveCount(0)
   }
 })
 
@@ -127,13 +128,10 @@ test('the game frame fits a 360 × 640 phone and shows the same state without mo
 
   for (const page of [anna, ben]) {
     await expect(scoreboardOf(page)).toHaveText(/Rot\s*30.*Blau\s*0/)
-    await expect(page.getByText('Anna war zuerst')).toBeVisible()
     await expectNoHorizontalScrolling(page)
   }
   await expect(scoreboardOf(anna).getByText('30')).toHaveCSS('animation-name', 'pop')
-  await expect(anna.getByText('Anna war zuerst')).toHaveCSS('animation-name', 'pop')
   await expect(scoreboardOf(ben).getByText('30')).toHaveCSS('animation-name', 'none')
-  await expect(ben.getByText('Anna war zuerst')).toHaveCSS('animation-name', 'none')
 })
 
 test('a phone that reloads the result shows the same result without replaying the show moments', async ({
@@ -155,7 +153,6 @@ test('a phone that reloads the result shows the same result without replaying th
   await expect(anna.getByRole('heading', { name: 'Rot gewinnt' })).toBeVisible()
   await expect(scoreboardOf(anna)).toHaveText(/Rot\s*30.*Blau\s*0/)
   await expect(scoreboardOf(anna).getByText('30')).toHaveCSS('animation-name', 'none')
-  await expect(anna.getByText('Anna war zuerst')).toHaveCSS('animation-name', 'none')
   await expect(anna.getByTestId('shockwave')).toHaveCount(0)
   await expect(anna.getByTestId('confetti')).toHaveCount(0)
 })

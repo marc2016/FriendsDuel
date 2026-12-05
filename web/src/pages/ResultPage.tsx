@@ -1,6 +1,5 @@
+import { outcomeFor } from '@/avatar/moods'
 import { Problem } from '@/components/Problem'
-import { RoundPhoneView } from '@/components/RoundPhoneView'
-import { RoundSkippedNotice } from '@/components/RoundSkippedNotice'
 import { Scoreboard } from '@/components/Scoreboard'
 import { RoomSettingsMenu, type SettingsControls } from '@/components/settings/RoomSettingsMenu'
 import { Stage } from '@/components/Stage'
@@ -32,10 +31,12 @@ export function ResultPage({ room, onReturnToLobby, settingsControls, problem }:
           </h1>
           <Scoreboard scores={match.scores} winner={match.winner} />
         </StageLights>
-        <TeamPodium team={ownTeam} size="compact" winner={ownTeam.id === match.winner} />
-        <section aria-label="Letzte Runde" className="rounded-lg border bg-card p-4">
-          {match.roundSkipped ? <RoundSkippedNotice /> : <RoundPhoneView round={match.round} />}
-        </section>
+        <TeamPodium
+          team={ownTeam}
+          size="compact"
+          winner={ownTeam.id === match.winner}
+          outcome={outcomeFor(match.winner, ownTeam.id)}
+        />
         {problem && <Problem>{problem}</Problem>}
         {viewerIsAdmin && (
           <div className="mt-auto flex flex-col gap-3">

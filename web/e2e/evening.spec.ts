@@ -119,6 +119,6 @@ test('a latecomer watches the running round without a buzzer, and a closed and r
 
   for (const page of [anna, cleo, benAgain]) {
     await expect(page.getByRole('heading', { name: 'Blau gewinnt' })).toBeVisible()
-    await expect(page.getByText('Ben war zuerst')).toBeVisible()
+    await expect(scoreboardOf(page)).toHaveText(/Blau\s*30/)
   }
 })

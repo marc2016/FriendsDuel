@@ -1,4 +1,5 @@
 import type { SurveyBoardResult } from '@/generated/messages'
+import { cn } from '@/lib/utils'
 
 function whatHappened({ input, outcome, position, text, points }: SurveyBoardResult) {
   switch (outcome) {
@@ -17,9 +18,15 @@ function whatHappened({ input, outcome, position, text, points }: SurveyBoardRes
   }
 }
 
-export function LastResult({ result }: { result: SurveyBoardResult | null }) {
+export function LastResult({
+  result,
+  className = 'min-h-[1.5em] font-semibold wrap-anywhere',
+}: {
+  result: SurveyBoardResult | null
+  className?: string
+}) {
   return (
-    <p role="status" className="min-h-[1.5em] font-semibold wrap-anywhere">
+    <p role="status" data-outcome={result?.outcome} className={cn(className)}>
       {result && `${result.player}: ${whatHappened(result)}`}
     </p>
   )

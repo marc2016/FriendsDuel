@@ -88,7 +88,7 @@ Diese Änderung erweitert den Vertrag nicht. Sie nutzt die Erweiterungen, die `a
 | `Reveal` | reine Logik | Stufe zu einer Aufdeckdauer, Zeitpunkt der nächsten Stufe, Punkte (`50 − 4·Stufe`, in der Nachspielzeit 10, mit Hilfe 5), Blockbreite, Zahl und Reihenfolge der Kacheln |
 | `TitleMatcher` | reine Logik | Entscheidung 6 |
 | `PosterRoundView` | Record | Entscheidung 7 |
-| `PosterRoundEffect` | versiegelte Effekte | `buzzed(player)`, `wrongTitle(player, text)`, `helpShown`, `solved(player, team, points, title)`, `unsolved(title)` – alle `ForEveryone` |
+| `PosterRoundEffect` | versiegelte Effekte | `buzzed(player)`, `wrongTitle(player, text)`, `helpShown`, `pointsDropped(points)`, `solved(player, team, points, title)`, `unsolved(title)` – alle `ForEveryone` |
 | `TmdbClient`, `MoviePool`, `PosterImages`, `PosterImageTokens`, `PosterRenderer`, `PosterImageController` | Unterpaket `…posterround.tmdb` | Entscheidungen 1 und 5 |
 
 Alle Beans des Rundentyps hängen an einer gemeinsamen Bedingung `@ConditionalOnTmdbApiKey`. Sie greift nur, wenn `friendsduel.tmdb.api-key` gesetzt und nicht leer ist. `@ConditionalOnProperty` reicht nicht, weil Compose die Variable als leeren Text setzt, wenn sie in `.env` fehlt. Ohne Schlüssel gibt es weder den Rundentyp noch den Bildendpunkt.
@@ -113,7 +113,7 @@ Over(keine Punkte,           │  phase:                                    │
 ```
 
 - `Playing` enthält die Plakate der Runde: je Plakat `tmdbId`, `title`, `originalTitle`, `posterPath`, die vorab gemischten Titel der Hilfe und `tileSeed`. Außerdem die Einstellungen, die Teams aus `RoundStart`, die bisherigen Punkte je Team und den Index des aktuellen Plakats.
-- **Revealing** hält `revealStartedAt` (Rundenzeit), die gesperrten Spieler und die falschen Titel. Die Stufe ergibt sich aus `at − revealStartedAt`, mit `at` des jeweiligen Ereignisses. Das `TimeLimit` reicht von `revealStartedAt` bis `revealStartedAt + secondsUntilSharp + 10 s`, sodass der Zeitbalken das ganze Plakat samt Nachspielzeit zeigt. `wakeUpAt` ist der früheste der Zeitpunkte „nächste Stufe“ und „Hilfe erscheint“, solange einer bevorsteht. Bei `WakeUp` speichert der Zustand die neue Stufe und gegebenenfalls `helpShown`. Die Sicht ändert sich dadurch, und die Plattform schickt sie an alle.
+- **Revealing** hält `revealStartedAt` (Rundenzeit), die gesperrten Spieler und die falschen Titel. Die Stufe ergibt sich aus `at − revealStartedAt`, mit `at` des jeweiligen Ereignisses. Das `TimeLimit` reicht von `revealStartedAt` bis `revealStartedAt + secondsUntilSharp + 10 s`, sodass der Zeitbalken das ganze Plakat samt Nachspielzeit zeigt. `wakeUpAt` ist der früheste der Zeitpunkte „nächste Stufe“ und „Hilfe erscheint“, solange einer bevorsteht. Bei `WakeUp` speichert der Zustand die neue Stufe und gegebenenfalls `helpShown`. Die Sicht ändert sich dadurch, und die Plattform schickt sie an alle. Sinkt dabei der Punktwert durch eine neue Stufe, kommt der Effekt `pointsDropped` mit dem neuen Wert; erscheint die Hilfe, kommt stattdessen `helpShown`. Der Fernseher lässt den Punktwert nur bei diesen Effekten herunterzählen.
 - **Answering** hält den Antwortenden mit Team, die Stufe beim Buzzern, ob die Hilfe sichtbar war, die schon verstrichene Aufdeckdauer und ein `TimeLimit` von 20 s ab dem Buzzern. `allows` erlaubt nur ihm `ANSWER` und niemandem `BUZZ`. Bei falschem Titel oder `TimeUp` geht es zurück nach Revealing mit `revealStartedAt = at − verstrichene Aufdeckdauer`. Das Aufdecken und die Frist bis zur Hilfe stehen so während des Antwortens still.
 - **Resolved** hält das Ergebnis des Plakats und ein `TimeLimit` von 5 s für die Auflösung. Danach folgt das nächste Plakat oder `Over`.
 - **Over** hält `points` (Punkte je Team) und `withoutPosters`. Nach dem Hinweis von `Unavailable` endet die Runde mit `Over(keine Punkte, withoutPosters = true)` und zeigt weiter den Hinweis; nach dem letzten Plakat mit `Over(Punkte je Team, withoutPosters = false)`.
@@ -155,6 +155,7 @@ Getippte Titel aus der Hilfe sind genau die Titeltexte. Sie laufen über denselb
   - `imageUrl` (Token-Adresse oder null), `stage`, `revealMode`
   - `pointsNow`
   - `answering` (Spitzname oder null)
+  - `answeringTeam` (Team des Antwortenden oder null), damit der Fernseher ihn in seiner Teamfarbe zeigt
   - `lockedOut` (Spitznamen)
   - `wrongTitles` (`{player, text}` dieses Plakats)
   - `options` (Titel der Hilfe oder null)
@@ -164,7 +165,8 @@ Getippte Titel aus der Hilfe sind genau die Titeltexte. Sie laufen über denselb
   - `summary`, etwa „5 Plakate · verpixelt · Komödie“.
   - `SettingsFields` mit Zahlenfeldern, Auswahlfeldern und Schalter nach dem Muster der Testrunde, darunter der TMDB-Hinweis.
   - `PhoneView` zeigt Plakat, „Plakat 3 von 5“, Punktwert, Antwortenden, falsche Titel und Hilfe. Ist `ANSWER` in `allowedActions`, werden die Hilfe-Titel zu Knöpfen, die `act(ANSWER, { text: titel })` schicken. Das Antwortfeld darunter stellt die Plattform mit „Titel eingeben“ und höchstens 100 Zeichen (`answerField`). Darunter steht klein die Quellenangabe.
-  - `SpectatorView` zeigt dasselbe groß und quer: Plakat links in voller Höhe, Angaben rechts. Am Fuß stehen TMDB-Logo und Hinweis.
+  - `SpectatorView` zeigt dasselbe groß und quer als Show, in der Bildsprache des Umfragebretts: Plakat links in voller Höhe in einem goldenen Bühnenrahmen, rechts oben klein „Plakat 3 von 5“ und ein Phasenschild („Buzzer frei!“, „Anna antwortet“ in Teamfarbe, „Gelöst!“, „Nicht erkannt“), darunter der Punktwert als großer goldener Zähler, die Hilfe als große Antwortkacheln (A, B, C …), die falschen Titel klein und unten dezent die Punkte der Runde je Team. Am Fuß stehen TMDB-Logo und Hinweis.
+  - Show-Momente am Fernseher, nur live und nur mit Animationen: `pointsDropped` und `helpShown` zählen den Zähler mit einem kleinen Sprung herunter; `helpShown` klappt die Kacheln nacheinander auf; `wrongTitle` blitzt ein rotes ✕ mit dem durchgestrichenen Titel auf; `solved` lässt das Plakat mit kurzem Blitz scharf werden und den Titel groß als Band über dem unteren Rand der Bühne aufklappen; bei `unsolved` gleitet der Titel gedämpft und grau herein, das Plakat wird blass. Ohne den Effekt, etwa nach Neuladen, steht alles still an seinem Platz. Den Titel zeigt der Fernseher erst, wenn die Sicht ihn mit `solution` bringt.
   - In der Phase `over` zeigen beide statt des Plakats den Hinweis „Alle Plakate gespielt“ und die Punkte der Runde je Team.
 - **Bild:** Ein `<img>` mit `imageUrl`. Beim Stufenwechsel wird das neue Bild erst getauscht, wenn es geladen ist, damit nichts flackert. Bewegung gibt es nur über Effekte, wie im Vertrag.
 - **Quellenangabe:** Das offizielle TMDB-Logo aus der Logo-Seite von TMDB liegt als SVG unter `web/src/rounds/poster/`. Der Hinweistext lautet „Diese Anwendung verwendet die TMDB-API, wird aber von TMDB weder unterstützt noch zertifiziert.“ Das Logo ist kleiner und unauffälliger als das FriendsDuel-Logo, wie TMDB es verlangt.

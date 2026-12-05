@@ -90,6 +90,18 @@ class PosterRoundAnswerTest {
   }
 
   @Test
+  void everyoneSeesTheTeamOfTheAnswererSoTheScreenCanShowItInItsColour() {
+    PosterRound atStageFour =
+        atSecond(12, type.start(type.defaultSettings(), ANNA_IN_RED_AND_BEN_IN_BLUE));
+    assertThat(type.viewFor(atStageFour, new Viewer.Spectator()).answeringTeam()).isNull();
+
+    PosterRound benAnswers = type.handle(atStageFour, acted(BEN, BUZZ, 12)).state();
+
+    assertThat(type.viewFor(benAnswers, new Viewer.Spectator()).answeringTeam())
+        .isEqualTo(Team.BLUE);
+  }
+
+  @Test
   void aTitleOfMoreThanOneHundredCharactersIsTurnedDownSoTheAnswererMayGoOnAnswering() {
     PosterRound answering = answeringAnna();
 

@@ -1,6 +1,6 @@
 import { usePlayingShowMoment } from '@/connection/showMoments'
 import type { SurveyBoardStruck } from '@/generated/messages'
-import { Cross } from '@/rounds/surveyBoard/Cross'
+import { Cross } from '@/rounds/show/Cross'
 import { isSurveyBoardEffect } from '@/rounds/surveyBoard/useLatestEffect'
 
 const SHOWN_MILLIS = 1300

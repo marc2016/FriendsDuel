@@ -99,6 +99,24 @@ class PosterRoundTypeTest {
   }
 
   @Test
+  void eachNewStageThatLowersThePointsIsAShowMomentForEveryoneWithThePointsNow() {
+    tmdb.offerPopular(FakeTmdb.movies(1, 3));
+    var type = loadedType();
+    var withoutHelp =
+        new PosterRoundSettings(5, PIXELS, 30, false, 20, 4, PosterMovies.POPULAR, null, null);
+    PosterRound round = type.start(withoutHelp, ANNA_IN_RED_AND_BEN_IN_BLUE);
+
+    RoundStep<PosterRound> stageOne = type.handle(round, new WakeUp(Instant.EPOCH.plusSeconds(3)));
+    RoundStep<PosterRound> stageTwo =
+        type.handle(stageOne.state(), new WakeUp(Instant.EPOCH.plusSeconds(6)));
+
+    assertThat(stageOne.effects())
+        .containsExactly(new ForEveryone(new PosterRoundEffect.PosterPointsDropped(46)));
+    assertThat(stageTwo.effects())
+        .containsExactly(new ForEveryone(new PosterRoundEffect.PosterPointsDropped(42)));
+  }
+
+  @Test
   void thePosterRunsUntilTenSecondsAfterItIsSharpWithoutATimeLimitOfItsOwnForEachStage() {
     tmdb.offerPopular(FakeTmdb.movies(1, 3));
     var type = loadedType();

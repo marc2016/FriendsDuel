@@ -20,6 +20,7 @@ const REVEALING: PosterRoundView = {
   revealMode: 'PIXELS',
   pointsNow: 34,
   answering: null,
+  answeringTeam: null,
   lockedOut: [],
   wrongTitles: [],
   options: null,
@@ -365,24 +366,28 @@ describe('posterRound', () => {
     expect(newest).toHaveClass('motion-safe:animate-pop')
   })
 
-  it('lets the help pop up once it appears', () => {
+  it('lets the help pop up on the phone once it appears', () => {
     render(
       <ShowMomentsContext value={[effect({ type: 'helpShown' })]}>
-        <posterRound.SpectatorView content={view({ options: HELP, pointsNow: 5 })} />
+        <posterRound.PhoneView
+          content={view({ options: HELP, pointsNow: 5 })}
+          allowedActions={[]}
+          act={vi.fn()}
+        />
       </ShowMomentsContext>,
     )
 
     expect(screen.getByRole('list', { name: 'Hilfe' })).toHaveClass('motion-safe:animate-pop')
   })
 
-  it('lets the solution pop up once the right title arrives', () => {
+  it('lets the solution pop up on the phone once the right title arrives', () => {
     render(
       <ShowMomentsContext
         value={[
           effect({ type: 'solved', player: 'Anna', team: 'RED', points: 34, title: 'Der Pate' }),
         ]}
       >
-        <posterRound.SpectatorView content={RESOLVED} />
+        <posterRound.PhoneView content={RESOLVED} allowedActions={[]} act={vi.fn()} />
       </ShowMomentsContext>,
     )
 

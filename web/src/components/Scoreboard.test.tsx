@@ -20,7 +20,7 @@ function scoreboard(scores: TeamScoreView[], showMoments: NumberedShowMoment[] =
 }
 
 function digitsOfRed() {
-  return screen.getByRole('group', { name: 'Rot 30' }).querySelector('.tabular-nums')
+  return screen.getByRole('group', { name: 'Rot 30' }).querySelector('.show-number')
 }
 
 const RED_AT_30_REPORTED: NumberedShowMoment = {

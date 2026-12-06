@@ -4,7 +4,6 @@ import { PauseNotice } from '@/components/PauseNotice'
 import { RemainingTime } from '@/components/RemainingTime'
 import { RoundSpectatorView } from '@/components/RoundSpectatorView'
 import { RoundStartBand } from '@/components/RoundStartBand'
-import { LedWall } from '@/components/stage/LedWall'
 import { SpectatorStage } from '@/components/stage/SpectatorStage'
 import { Stage } from '@/components/Stage'
 import { StageLights } from '@/components/StageLights'
@@ -88,21 +87,19 @@ function SpectatorLobby({ room }: { room: RoomView }) {
     <div className="flex flex-1 flex-col items-center justify-center gap-6 lg:min-h-0 lg:gap-10">
       <Logo className="text-5xl lg:text-8xl" />
       <StageLights className="w-full">
-        <LedWall>
-          <section
-            aria-label="Einladung"
-            className="flex flex-col items-center gap-2 p-5 text-center lg:gap-4 lg:p-8"
-          >
-            <p className="text-sm text-muted-foreground lg:text-3xl">Raum-Code</p>
-            <p className="font-display text-6xl leading-none tracking-widest text-gold lg:text-[9rem]">
-              {room.code}
-            </p>
-            <p className="mt-2 text-sm text-muted-foreground lg:mt-4 lg:text-3xl">
-              Zum Mitspielen öffnen
-            </p>
-            <p className="font-semibold break-all lg:text-4xl">{invitationLink(room.code)}</p>
-          </section>
-        </LedWall>
+        <section
+          aria-label="Einladung"
+          className="flex flex-col items-center gap-2 p-5 text-center lg:gap-4 lg:p-8"
+        >
+          <p className="text-sm text-muted-foreground lg:text-3xl">Raum-Code</p>
+          <p className="show-number text-6xl leading-none tracking-widest lg:text-[9rem]">
+            {room.code}
+          </p>
+          <p className="mt-2 text-sm text-muted-foreground lg:mt-4 lg:text-3xl">
+            Zum Mitspielen öffnen
+          </p>
+          <p className="font-semibold break-all lg:text-4xl">{invitationLink(room.code)}</p>
+        </section>
       </StageLights>
     </div>
   )
@@ -153,7 +150,7 @@ function SpectatorRound({ room, serverClockOffset }: SpectatorPageProps) {
       <div
         data-testid="round-footer"
         className={cn(
-          'grid items-center gap-2 rounded-lg border bg-card px-4 py-2 lg:min-h-[4.5rem] lg:grid-cols-2 lg:gap-10 lg:px-8 lg:py-4 lg:text-3xl',
+          'panel-quiet grid items-center gap-2 rounded-full px-6 py-2 lg:min-h-[4.5rem] lg:grid-cols-2 lg:gap-10 lg:px-8 lg:py-4 lg:text-3xl',
           !atTurn && !timeRuns && 'invisible',
         )}
       >

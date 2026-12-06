@@ -1,7 +1,7 @@
 import { useId } from 'react'
 import type { Avatar, AvatarBuild, AvatarExtra, Team } from '@/generated/messages'
 import { cn } from '@/lib/utils'
-import { BODY_BOTTOM, BODY_TOP, OUTLINE } from './figureLines'
+import { BODY_BOTTOM, BODY_TOP, OUTLINE, outlineTimes } from './figureLines'
 import { HairBehind, HairInFront } from './HairDrawing'
 import { FIXED_COLOURS, HAIR_COLOURS, SKINS, TOP_COLOURS } from './parts'
 import { TopDetails } from './TopDrawing'
@@ -49,9 +49,22 @@ export function AvatarFigure({
   const hairColour = HAIR_COLOURS[avatar.hairColour]?.hex
   const capColour = avatar.topColour === 'WHITE' ? TOP_COLOURS.ROSE.hex : topColour
   return (
-    <svg role="img" aria-label={name} data-mood={mood} viewBox="0 -10 100 142">
+    <svg
+      role="img"
+      aria-label={name}
+      data-mood={mood}
+      viewBox="0 -10 100 142"
+      style={{ filter: 'var(--figure-light)' }}
+    >
       <g data-testid="avatar-motion" className={cn('avatar-motion', MOTIONS[motion])}>
-        <ellipse cx="50" cy="128" rx={width / 2 + 4} ry="4" fill={FIXED_COLOURS.shadow} />
+        <ellipse
+          data-testid="avatar-shadow"
+          cx="50"
+          cy="128"
+          rx={width / 2 + 4}
+          ry="4"
+          fill="var(--figure-shadow)"
+        />
         {([-1, 1] as const).map((side) => (
           <ellipse
             key={side}
@@ -60,7 +73,7 @@ export function AvatarFigure({
             cy="125"
             rx="8"
             ry="5"
-            fill="var(--ink)"
+            fill="var(--figure-outline)"
           />
         ))}
         {([-1, 1] as const).map((side) => (
@@ -78,14 +91,19 @@ export function AvatarFigure({
         </clipPath>
         <path data-testid="avatar-body" d={beanOf(width)} fill={topColour} />
         <g data-testid="avatar-top" clipPath={`url(#${bodyInside})`}>
-          <TopDetails top={avatar.top} bodyWidth={width} skin={skin} />
+          <TopDetails key={avatar.top} top={avatar.top} bodyWidth={width} skin={skin} />
         </g>
         <path d={beanOf(width)} fill="none" {...OUTLINE} />
-        <HairBehind hair={avatar.hair} colour={hairColour} />
+        <HairBehind key={`behind-${avatar.hair}`} hair={avatar.hair} colour={hairColour} />
         <circle data-testid="avatar-head" cx="50" cy="40" r="22" fill={skin} {...OUTLINE} />
         <Face mood={mood} />
         <Extras extras={avatar.extras} beardColour={hairColour} />
-        <HairInFront hair={avatar.hair} colour={hairColour} capColour={capColour} />
+        <HairInFront
+          key={`front-${avatar.hair}`}
+          hair={avatar.hair}
+          colour={hairColour}
+          capColour={capColour}
+        />
         <Scarf colour={team ? SCARF_COLOURS[team] : 'var(--gold)'} />
       </g>
     </svg>
@@ -164,7 +182,7 @@ function Extras({ extras, beardColour }: { extras: AvatarExtra[]; beardColour: s
   )
 }
 
-const LINE = { stroke: 'var(--ink)', strokeWidth: 2.5, strokeLinecap: 'round' } as const
+const LINE = { ...OUTLINE, strokeLinecap: 'round' } as const
 
 function Face({ mood }: { mood: AvatarMood }) {
   const eyeY = mood === 'shocked' ? 37 : 39
@@ -179,22 +197,22 @@ function Face({ mood }: { mood: AvatarMood }) {
             d="M38 40 Q42 35 46 40 M54 40 Q58 35 62 40"
             fill="none"
             {...LINE}
-            strokeWidth="2.8"
+            {...outlineTimes(1.12)}
           />
-          <path d="M41 47 Q50 60 59 47Z" fill="var(--ink)" />
+          <path d="M41 47 Q50 60 59 47Z" fill="var(--figure-outline)" />
           <path d="M45 53 Q50 57 55 53" fill={FIXED_COLOURS.blush} />
         </>
       ) : (
         <>
-          <circle cx="42" cy={eyeY} r={eyeSize} fill="var(--ink)" />
-          <circle cx="58" cy={eyeY} r={eyeSize} fill="var(--ink)" />
+          <circle cx="42" cy={eyeY} r={eyeSize} fill="var(--figure-outline)" />
+          <circle cx="58" cy={eyeY} r={eyeSize} fill="var(--figure-outline)" />
         </>
       )}
       {mood === 'idle' && <path d="M44 50 Q50 54 56 50" fill="none" {...LINE} />}
       {mood === 'shocked' && (
         <>
           <path d="M36 30 L46 28 M54 28 L64 30" {...LINE} />
-          <ellipse cx="50" cy="52" rx="4.5" ry="6" fill="var(--ink)" />
+          <ellipse cx="50" cy="52" rx="4.5" ry="6" fill="var(--figure-outline)" />
         </>
       )}
       {mood === 'sad' && (

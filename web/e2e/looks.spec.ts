@@ -1,0 +1,126 @@
+import { readFileSync } from 'node:fs'
+import { expect, test, type Page } from '@playwright/test'
+import { FIXED_COLOUR } from '../src/looks/fixedColour'
+
+const LOOK_VARIABLES = [
+  '--background',
+  '--foreground',
+  '--card',
+  '--card-foreground',
+  '--primary',
+  '--primary-foreground',
+  '--secondary',
+  '--secondary-foreground',
+  '--muted',
+  '--muted-foreground',
+  '--destructive',
+  '--border',
+  '--input',
+  '--ring',
+  '--ink',
+  '--outline',
+  '--gold',
+  '--amber',
+  '--team-red',
+  '--team-red-soft',
+  '--team-red-deep',
+  '--team-blue',
+  '--team-blue-soft',
+  '--team-blue-deep',
+  '--font-display',
+  '--font-sans',
+  '--frame-width',
+  '--frame-top',
+  '--frame-right',
+  '--frame-bottom',
+  '--frame-left',
+  '--frame-quiet-top',
+  '--frame-quiet-side',
+  '--frame-quiet-bottom',
+  '--panel',
+  '--panel-quiet',
+  '--panel-shadow',
+  '--drop-shadow',
+  '--glow',
+  '--glow-soft',
+  '--gloss-light',
+  '--gloss-light-soft',
+  '--gloss-faint',
+  '--gloss-shade',
+  '--gloss-gold-rim',
+  '--buzzer-rim',
+  '--spotlight',
+  '--winner-light',
+  '--winner-light-soft',
+  '--show-number',
+  '--show-number-glow',
+  '--show-number-stroke',
+  '--sticker-tilt',
+  '--figure-outline',
+  '--figure-outline-width',
+  '--figure-light',
+  '--figure-shadow',
+]
+
+function lookVariablesOf(page: Page, look?: string | null) {
+  return page.evaluate(
+    ({ names, look }) => {
+      const root = document.documentElement
+      if (look) {
+        root.dataset.look = look
+      } else if (look === null) {
+        delete root.dataset.look
+      }
+      const style = getComputedStyle(root)
+      return Object.fromEntries(names.map((name) => [name, style.getPropertyValue(name).trim()]))
+    },
+    { names: LOOK_VARIABLES, look },
+  )
+}
+
+test('Primetime fills the whole set of look variables, with or without the look named on the page', async ({
+  page,
+}) => {
+  await page.goto('/')
+
+  const withoutLook = await lookVariablesOf(page, null)
+  const withPrimetime = await lookVariablesOf(page, 'primetime')
+
+  for (const name of LOOK_VARIABLES) {
+    expect(withoutLook[name], name).not.toBe('')
+  }
+  expect(withPrimetime).toEqual(withoutLook)
+})
+
+test('outside the variables of a look and the classes of its backdrop, the shadow tokens and every other rule take their colours from the look variables', () => {
+  const css = readFileSync(new URL('../src/index.css', import.meta.url), 'utf8')
+  const looks = [...css.matchAll(/\[data-look='([\w-]+)'\]/g)].map(([, look]) => look)
+  expect(looks).toContain('primetime')
+  const ownedByALook = new RegExp(
+    `[^{}]*(?:\\[data-look=|\\.(?:${looks.join('|')})-)[^{}]*\\{[^}]*\\}`,
+    'g',
+  )
+
+  const lines = css.replace(ownedByALook, '').split('\n')
+  expect(lines.filter((line) => /--shadow-/.test(line))).not.toHaveLength(0)
+  expect(lines.filter((line) => FIXED_COLOUR.test(line))).toEqual([])
+})
+
+async function expectToShowPrimetime(page: Page) {
+  const shown = await lookVariablesOf(page)
+  expect(shown).toEqual(await lookVariablesOf(page, 'primetime'))
+}
+
+test('the start page shows Primetime', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.getByRole('button', { name: 'Raum eröffnen' })).toBeVisible()
+
+  await expectToShowPrimetime(page)
+})
+
+test('the site admin area shows Primetime', async ({ page }) => {
+  await page.goto('/admin')
+  await expect(page.getByLabel('Geheimnis')).toBeVisible()
+
+  await expectToShowPrimetime(page)
+})

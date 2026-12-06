@@ -137,17 +137,17 @@ describe('SpectatorPage', () => {
     render(<SpectatorPage room={lobbySeenByAScreen} serverClockOffset={0} />)
 
     const invitation = screen.getByRole('region', { name: 'Einladung' })
-    expect(within(invitation).getByText('K7PQM')).toHaveClass('font-display')
+    expect(within(invitation).getByText('K7PQM')).toHaveClass('show-number')
     expect(invitation).toHaveTextContent('http://localhost:3000/r/K7PQM')
     expect(playersIn('Rot')).toEqual(['Anna', 'Cleo'])
     expect(playersIn('Blau')).toEqual(['Ben'])
   })
 
-  it('stands in the lobby the joined players on the podiums of their teams around an LED wall with the room code and the address to join', () => {
+  it('stands in the lobby the joined players on the podiums of their teams around a framed panel with the room code and the address to join', () => {
     render(<SpectatorPage room={lobbySeenByAScreen} serverClockOffset={0} />)
 
     const invitation = screen.getByRole('region', { name: 'Einladung' })
-    expect(invitation.closest('[data-testid="led-wall"]')).not.toBeNull()
+    expect(invitation.closest('[data-testid="stage-lights"]')).toHaveClass('panel')
     expect(invitation).toHaveTextContent('K7PQM')
     expect(invitation).toHaveTextContent('http://localhost:3000/r/K7PQM')
     for (const team of ['Rot', 'Blau']) {

@@ -1,5 +1,5 @@
 import type { AvatarHair } from '@/generated/messages'
-import { OUTLINE } from './figureLines'
+import { OUTLINE, outlineTimes } from './figureLines'
 import { FIXED_COLOURS } from './parts'
 
 export function HairBehind({ hair, colour }: { hair: AvatarHair; colour: string }) {
@@ -133,12 +133,7 @@ export function HairInFront({ hair, colour, capColour }: HairInFrontProps) {
     case 'HEADPHONES':
       return (
         <g data-testid="avatar-hair">
-          <path
-            d="M27 40 Q27 12 50 12 Q73 12 73 40"
-            fill="none"
-            stroke="var(--ink)"
-            strokeWidth="5"
-          />
+          <path d="M27 40 Q27 12 50 12 Q73 12 73 40" fill="none" {...outlineTimes(2)} />
           <rect
             x="21"
             y="34"

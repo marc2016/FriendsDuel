@@ -8,7 +8,7 @@ export function Playlist({ room }: { room: RoomView }) {
       aria-label="Playlist"
       className="flex flex-col gap-3 rounded-lg border bg-card p-4 text-card-foreground"
     >
-      <h2 className="title-band font-display text-2xl tracking-wide uppercase">Playlist</h2>
+      <h2 className="title-band font-display text-2xl uppercase">Playlist</h2>
       {room.playlist.length === 0 && (
         <p className="text-sm text-muted-foreground">Noch keine Runden</p>
       )}

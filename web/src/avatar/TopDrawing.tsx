@@ -1,5 +1,5 @@
 import type { AvatarTop } from '@/generated/messages'
-import { BODY_BOTTOM, BODY_TOP, OUTLINE } from './figureLines'
+import { BODY_BOTTOM, BODY_TOP, OUTLINE, outlineTimes } from './figureLines'
 import { FIXED_COLOURS } from './parts'
 
 type TopDetailsProps = { top: AvatarTop; bodyWidth: number; skin: string }
@@ -11,19 +11,14 @@ export function TopDetails({ top, bodyWidth, skin }: TopDetailsProps) {
   switch (top) {
     case 'TEE':
       return (
-        <path
-          d={`M43 ${y + 2} L50 ${y + 12} L57 ${y + 2}`}
-          fill={skin}
-          stroke="var(--ink)"
-          strokeWidth="2"
-        />
+        <path d={`M43 ${y + 2} L50 ${y + 12} L57 ${y + 2}`} fill={skin} {...outlineTimes(0.8)} />
       )
     case 'HOODIE':
       return (
         <>
           <path d={`M38 ${y + 4} Q50 ${y + 18} 62 ${y + 4}`} fill="none" {...OUTLINE} />
-          <line x1="46" y1={y + 10} x2="46" y2={y + 22} stroke="var(--ink)" strokeWidth="2" />
-          <line x1="54" y1={y + 10} x2="54" y2={y + 22} stroke="var(--ink)" strokeWidth="2" />
+          <line x1="46" y1={y + 10} x2="46" y2={y + 22} {...outlineTimes(0.8)} />
+          <line x1="54" y1={y + 10} x2="54" y2={y + 22} {...outlineTimes(0.8)} />
           <rect
             x="38"
             y={y + 34}
@@ -31,8 +26,7 @@ export function TopDetails({ top, bodyWidth, skin }: TopDetailsProps) {
             height="12"
             rx="4"
             fill="none"
-            stroke="var(--ink)"
-            strokeWidth="2"
+            {...outlineTimes(0.8)}
           />
         </>
       )
@@ -46,7 +40,7 @@ export function TopDetails({ top, bodyWidth, skin }: TopDetailsProps) {
               y={stripe}
               width="100"
               height="4"
-              fill="var(--ink)"
+              fill="var(--figure-outline)"
               opacity=".28"
             />
           ))}
@@ -62,8 +56,7 @@ export function TopDetails({ top, bodyWidth, skin }: TopDetailsProps) {
             width="22"
             height="18"
             fill={FIXED_COLOURS.dungarees}
-            stroke="var(--ink)"
-            strokeWidth="2"
+            {...outlineTimes(0.8)}
           />
           <line
             x1="40"
@@ -90,11 +83,10 @@ export function TopDetails({ top, bodyWidth, skin }: TopDetailsProps) {
           <path
             d={`M42 ${y + 2} L50 ${y + 16} L58 ${y + 2}`}
             fill={FIXED_COLOURS.collar}
-            stroke="var(--ink)"
-            strokeWidth="2"
+            {...outlineTimes(0.8)}
           />
-          <circle cx="54" cy={y + 28} r="1.8" fill="var(--ink)" />
-          <circle cx="54" cy={y + 40} r="1.8" fill="var(--ink)" />
+          <circle cx="54" cy={y + 28} r="1.8" fill="var(--figure-outline)" />
+          <circle cx="54" cy={y + 40} r="1.8" fill="var(--figure-outline)" />
         </>
       )
     case 'SWEATER':
@@ -107,8 +99,7 @@ export function TopDetails({ top, bodyWidth, skin }: TopDetailsProps) {
               y1={BODY_BOTTOM - 8}
               x2={rib}
               y2={BODY_BOTTOM}
-              stroke="var(--ink)"
-              strokeWidth="1.5"
+              {...outlineTimes(0.6)}
               opacity=".5"
             />
           ))}

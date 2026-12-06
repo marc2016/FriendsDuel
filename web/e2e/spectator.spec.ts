@@ -26,9 +26,6 @@ import {
 
 test.afterEach(closeOpenDevices)
 
-// axe cannot tell a lone large digit from an icon and leaves its contrast undecided.
-const SCORE_DIGITS = '[aria-label="Punktestand"] .tabular-nums'
-
 const TELEVISION = { viewport: { width: 1920, height: 1080 } }
 
 async function watch(screen: Page, memberOfRoom: Page) {
@@ -118,7 +115,7 @@ test('on a 1920 × 1080 screen the lobby, a test round and the result fit withou
   expect(roundView.width / roundView.height).toBeLessThanOrEqual(1.55)
   // axe cannot judge text in the middle of the band's animation; the band leaves after two seconds.
   await expect(roundStartBandOf(screen)).toBeHidden()
-  await expectTextContrastOfAtLeast4_5(screen, SCORE_DIGITS)
+  await expectTextContrastOfAtLeast4_5(screen)
 
   await ben.getByRole('button', { name: 'Buzzer' }).click()
   await expect(screen.getByRole('heading', { name: 'Blau gewinnt' })).toBeVisible()
@@ -134,7 +131,7 @@ test('on a 1920 × 1080 screen the lobby, a test round and the result fit withou
   expect(result.x + result.width).toBeLessThanOrEqual(podiumOfBlue.x)
   // Confetti falls over the text for four seconds after the result.
   await expect(screen.getByTestId('confetti')).toBeHidden({ timeout: 6_000 })
-  await expectTextContrastOfAtLeast4_5(screen, SCORE_DIGITS)
+  await expectTextContrastOfAtLeast4_5(screen)
 })
 
 test('with twelve players, eight of them in team red, a 1920 × 1080 television stands all figures with nicknames on the podium of red on the left and of blue on the right, the test round in the middle between them, without scrolling', async ({

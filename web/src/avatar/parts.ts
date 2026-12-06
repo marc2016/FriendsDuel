@@ -103,5 +103,4 @@ export const FIXED_COLOURS = {
   sunglasses: '#111111',
   freckles: '#a0522d',
   blush: '#ff7a86',
-  shadow: '#00000088',
 }

@@ -29,7 +29,7 @@ export function StudioScene({ view }: { view: SurveyBoardView }) {
           <PhaseBadge view={view} />
         </div>
       </div>
-      <h2 className="line-clamp-3 shrink-0 rounded-[2cqmin] border-y-[0.4cqmin] border-gold/80 bg-ink/75 px-[3cqmin] py-[1.4cqmin] text-center font-display text-[5.6cqmin] leading-[1.15] tracking-wide wrap-anywhere text-white shadow-[0_0_3cqmin_rgb(255_200_61/0.25)]">
+      <h2 className="panel line-clamp-3 shrink-0 rounded-[2cqmin] px-[3cqmin] py-[1.4cqmin] text-center font-display text-[5.6cqmin] leading-[1.15] wrap-anywhere text-foreground">
         {view.question}
       </h2>
       <div className="min-h-0 flex-1">
@@ -49,8 +49,8 @@ export function StudioScene({ view }: { view: SurveyBoardView }) {
           {view.roundPoints.BLUE}
         </p>
       </div>
-      <div className="pointer-events-none absolute inset-0 z-10 grid place-items-center p-[4cqmin]">
-        <PotWon className="rounded-[2cqmin] border-[0.5cqmin] border-ink px-[4cqmin] py-[2cqmin] text-[6.5cqmin] leading-tight shadow-[0_0_6cqmin_rgb(255_200_61/0.7),0_0.8cqmin_0_var(--ink)]" />
+      <div className="pointer-events-none absolute inset-0 z-10 grid place-items-center p-[4cqmin] empty:hidden">
+        <PotWon className="frame rounded-[2cqmin] px-[4cqmin] py-[2cqmin] text-[6.5cqmin] leading-tight shadow-glow" />
       </div>
       <StrikeFlash />
     </>

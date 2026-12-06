@@ -1,4 +1,5 @@
 import AxeBuilder from '@axe-core/playwright'
+import axe from 'axe-core'
 import { expect, type Locator, type Page, type WebSocketRoute } from '@playwright/test'
 
 export async function connectionSwitchOf(page: Page) {
@@ -24,14 +25,46 @@ export async function connectionSwitchOf(page: Page) {
   }
 }
 
+// axe lets large text pass at 3 to 1; the show asks 4.5 to 1 of every text, big digits included.
+const AXE_WITH_LARGE_TEXT_AS_STRICT_AS_ANY = `${axe.source};axe.configure(${JSON.stringify({
+  checks: [
+    {
+      id: 'color-contrast',
+      options: { contrastRatio: { normal: { expected: 4.5 }, large: { expected: 4.5 } } },
+    },
+  ],
+})})`
+
 export async function expectTextContrastOfAtLeast4_5(page: Page, ...excluded: string[]) {
   const audit = await excluded
-    .reduce((builder, selector) => builder.exclude(selector), new AxeBuilder({ page }))
+    .reduce(
+      (builder, selector) => builder.exclude(selector),
+      new AxeBuilder({ page, axeSource: AXE_WITH_LARGE_TEXT_AS_STRICT_AS_ANY }),
+    )
     .withRules(['color-contrast'])
     .analyze()
   expect(audit.violations).toEqual([])
   expect(audit.incomplete).toEqual([])
   expect(audit.passes.flatMap((rule) => rule.nodes)).not.toHaveLength(0)
+}
+
+// The computed font-family only names the wish list; the browser reports which face it drew.
+export async function renderedFontsOf(locator: Locator) {
+  await locator.evaluate(() => document.fonts.ready)
+  const session = await locator.page().context().newCDPSession(locator.page())
+  await session.send('DOM.enable')
+  await session.send('CSS.enable')
+  const { root } = await session.send('DOM.getDocument', { depth: -1 })
+  const marker = `rendered-font-${Math.random().toString(36).slice(2)}`
+  await locator.evaluate((element, attribute) => element.setAttribute(attribute, ''), marker)
+  const { nodeId } = await session.send('DOM.querySelector', {
+    nodeId: root.nodeId,
+    selector: `[${marker}]`,
+  })
+  const { fonts } = await session.send('CSS.getPlatformFontsForNode', { nodeId })
+  await locator.evaluate((element, attribute) => element.removeAttribute(attribute), marker)
+  await session.detach()
+  return fonts.map((font) => font.familyName)
 }
 
 export async function expectNoHorizontalScrolling(page: Page) {
@@ -68,4 +101,90 @@ export async function expectNicknamesOfARowOnOneLine(podium: Locator) {
   for (const nicknames of rows) {
     expect(Math.max(...nicknames) - Math.min(...nicknames)).toBeLessThanOrEqual(1)
   }
+}
+
+// axe cannot measure text while it fades or pops in; looping motion such as a bobbing figure stays.
+export async function settled(page: Page) {
+  await page.waitForFunction(() =>
+    document
+      .getAnimations()
+      .every(
+        (animation) =>
+          animation.playState !== 'running' ||
+          animation.effect?.getComputedTiming().iterations === Infinity,
+      ),
+  )
+}
+
+// Texts line by line, as high as their line, since the show typeface draws far less than its
+// glyph boxes claim. Controls, figures and podium desks; momentary overlays of show moments and
+// the decoration of the stage are hidden from screen readers and let every touch through.
+export function overlappingPiecesOn(page: Page) {
+  return page.evaluate(() => {
+    const decorative = (element: Element) => {
+      for (let node: Element | null = element; node; node = node.parentElement) {
+        const style = getComputedStyle(node)
+        if (
+          node.matches('[aria-hidden]:not([aria-hidden="false"])') &&
+          style.pointerEvents === 'none' &&
+          (style.position === 'absolute' || style.position === 'fixed')
+        ) {
+          return true
+        }
+      }
+      return false
+    }
+    const forScreenReadersOnly = (element: Element) => element.closest('.sr-only') !== null
+    const shown = (element: Element) =>
+      element.checkVisibility({ opacityProperty: true, visibilityProperty: true }) &&
+      !decorative(element) &&
+      !forScreenReadersOnly(element)
+    const pieces: { owner: Element; name: string; box: DOMRect }[] = []
+    const texts = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
+    while (texts.nextNode()) {
+      const text = texts.currentNode
+      const owner = text.parentElement!
+      if (!text.textContent!.trim() || !shown(owner)) {
+        continue
+      }
+      const range = document.createRange()
+      range.selectNodeContents(text)
+      const lineHeight = parseFloat(getComputedStyle(owner).lineHeight)
+      for (const glyphs of range.getClientRects()) {
+        const height = Number.isNaN(lineHeight) ? glyphs.height : lineHeight
+        const top = glyphs.top + (glyphs.height - height) / 2
+        const box = new DOMRect(glyphs.left, top, glyphs.width, height)
+        pieces.push({ owner, name: `„${text.textContent!.trim()}“`, box })
+      }
+    }
+    for (const element of document.querySelectorAll(
+      'button, input, select, textarea, img, [role="img"], [role="progressbar"], .podium-desk',
+    )) {
+      if (shown(element)) {
+        const name = element.getAttribute('aria-label') ?? element.textContent!.trim()
+        pieces.push({
+          owner: element,
+          name: `${element.tagName} ${name}`,
+          box: element.getBoundingClientRect(),
+        })
+      }
+    }
+    const TOLERANCE = 1
+    const overlapping: string[] = []
+    pieces.forEach((one, index) => {
+      for (const other of pieces.slice(index + 1)) {
+        if (one.owner.contains(other.owner) || other.owner.contains(one.owner)) {
+          continue
+        }
+        const across =
+          Math.min(one.box.right, other.box.right) - Math.max(one.box.left, other.box.left)
+        const down =
+          Math.min(one.box.bottom, other.box.bottom) - Math.max(one.box.top, other.box.top)
+        if (across > TOLERANCE && down > TOLERANCE) {
+          overlapping.push(`${one.name} / ${other.name}`)
+        }
+      }
+    })
+    return overlapping
+  })
 }

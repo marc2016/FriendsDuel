@@ -56,7 +56,7 @@ export function Logo({ shape = 'full', className }: LogoProps) {
         <rect x="0" y="0" width="100" height="222" fill="var(--team-red)" />
         <rect x="100" y="0" width="100" height="222" fill="var(--team-blue)" />
         <rect x="93" y="0" width="14" height="222" fill="var(--gold)" />
-        <ellipse cx="70" cy="70" rx="70" ry="40" fill="#ffffff" opacity="0.14" />
+        <ellipse cx="70" cy="70" rx="70" ry="40" fill="var(--foreground)" opacity="0.14" />
       </g>
       <g data-testid="crest-medal">
         <circle cx="100" cy="118" r="36" fill="var(--gold)" strokeWidth="4" {...OUTLINE} />

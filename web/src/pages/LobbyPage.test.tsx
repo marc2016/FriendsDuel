@@ -96,12 +96,10 @@ describe('LobbyPage', () => {
     expect(describedAs('Einladungslink')).toHaveTextContent(`${window.location.origin}/r/K7PQM`)
   })
 
-  it('shows the room code on an LED wall, both podiums with figures and the playlist, and offers changing team and leaving', () => {
+  it('shows the room code as a show number, both podiums with figures and the playlist, and offers changing team and leaving', () => {
     renderLobby({ room: roomWithPlaylist })
 
-    const ledWall = screen.getByTestId('led-wall')
-    expect(within(ledWall).getByText('K7PQM')).toBeInTheDocument()
-    expect(within(ledWall).getAllByTestId('led').length).toBeGreaterThan(0)
+    expect(screen.getByText('K7PQM')).toHaveClass('show-number')
     for (const team of ['Team Rot', 'Team Blau']) {
       expect(
         within(screen.getByRole('region', { name: team })).getAllByRole('img').length,
@@ -140,7 +138,8 @@ describe('LobbyPage', () => {
       const podium = screen.getByRole('region', { name: team })
       expect(within(podium).getByRole('heading', { name })).toBeInTheDocument()
       expect(within(podium).getByTestId('podium-desk')).toHaveClass(
-        `podium-desk-${name === 'Rot' ? 'red' : 'blue'}`,
+        'panel-team',
+        `[--team:var(--team-${name === 'Rot' ? 'red' : 'blue'})]`,
       )
       expect(playersIn(podium)).toEqual(players)
       for (const nickname of players) {

@@ -9,7 +9,7 @@ export function PosterResult({ solution }: { solution: PosterSolution }) {
   const solved = usePosterShowMoment('solved')
   if (!solution.solvedBy || !solution.team) {
     return (
-      <p className="rounded-[2cqmin] border-[0.3cqmin] border-white/15 bg-ink/60 px-[3cqmin] py-[1.6cqmin] text-center text-[3.6cqmin] font-semibold text-muted-foreground italic">
+      <p className="rounded-[2cqmin] border-[0.3cqmin] border-border bg-ink/60 px-[3cqmin] py-[1.6cqmin] text-center text-[3.6cqmin] font-semibold text-muted-foreground italic">
         Niemand hat das Plakat erkannt.
       </p>
     )

@@ -24,7 +24,7 @@ export function StrikeSlots({ strikes }: { strikes: number }) {
               className={cn(
                 'grid size-[8.5cqmin] place-items-center rounded-[1.4cqmin] border-[0.4cqmin] p-[1.6cqmin]',
                 lit
-                  ? 'border-ink bg-[linear-gradient(#ff6b6b,var(--team-red)_45%,#a5122a)] text-white shadow-[0_0_2.4cqmin_rgb(255_59_59/0.7),0_0.6cqmin_0_var(--ink)]'
+                  ? 'border-team-red-soft bg-team-red text-foreground shadow-[0_0_2.4cqmin_var(--team-red)]'
                   : 'border-team-red/35 bg-ink/70 text-team-red/15',
                 popping && 'motion-safe:animate-pop',
               )}

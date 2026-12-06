@@ -12,7 +12,6 @@ import type { PlayerView, Team, TeamScoreView, TeamView } from '@/generated/mess
 import { TEAM_COLOURS } from '@/lib/teamColours'
 import { cn } from '@/lib/utils'
 
-const DESKS: Record<Team, string> = { RED: 'podium-desk-red', BLUE: 'podium-desk-blue' }
 const BOB_STEP_SECONDS = 0.7
 
 type PodiumSize = 'hero' | 'compact' | 'tv'
@@ -49,9 +48,7 @@ const SIZES: Record<PodiumSize, PodiumLook> = {
     nickname: 'text-sm lg:text-lg',
     badges: 'flex-wrap justify-center lg:*:text-base',
     desk: 'pt-2 pb-1 lg:pt-4 lg:pb-3',
-    // A tighter line leaves the tall glyphs of Anton outside the title band, and contrast audits
-    // then take the band for something covering its own name.
-    title: 'text-xl lg:text-4xl lg:leading-normal',
+    title: 'text-xl lg:text-4xl',
   },
 }
 
@@ -82,11 +79,11 @@ export function TeamPodium({
   const desk = (
     <div
       data-testid="podium-desk"
-      className={cn('podium-desk studio-outline', DESKS[team.id], SIZES[size].desk)}
+      className={cn('podium-desk', TEAM_COLOURS[team.id].glass, SIZES[size].desk)}
     >
       <h2
         className={cn(
-          'title-band font-display tracking-wide uppercase',
+          'title-band font-display uppercase',
           SIZES[size].title,
           TEAM_COLOURS[team.id].name,
         )}
@@ -139,18 +136,13 @@ export function TeamPodium({
 function PodiumScore({ score, winner }: { score: TeamScoreView; winner: boolean }) {
   const { shownPoints, changeId } = useShownPoints(score.team, score.points)
   return (
-    <p
-      className={cn(
-        'my-1 flex items-center justify-center gap-2 rounded-lg bg-ink px-3 font-display lg:my-3 lg:gap-4',
-        TEAM_COLOURS[score.team].team,
-      )}
-    >
+    <p className="my-1 flex items-center justify-center gap-2 overflow-hidden px-3 font-display lg:my-3 lg:gap-4">
       {winner && <Trophy />}
       <span
         key={changeId ?? 'unchanged'}
         aria-hidden="true"
         className={cn(
-          'text-4xl text-(--team) tabular-nums [text-shadow:0_0_10px_var(--team)] lg:text-8xl',
+          'show-number text-4xl text-(--team-soft) lg:text-8xl',
           changeId !== undefined && 'motion-safe:animate-pop',
         )}
       >

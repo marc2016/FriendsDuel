@@ -22,6 +22,15 @@ const MARC: Avatar = {
   extras: [],
 }
 
+// Attributes in any order, and without the id each figure clips with.
+function drawingOf(element: Element): string {
+  const attributes = [...element.attributes]
+    .map(({ name, value }) => `${name}="${value.replace(/_r_\w+_/g, 'id')}"`)
+    .sort()
+  const children = [...element.children].map(drawingOf).join('')
+  return `<${element.tagName} ${attributes.join(' ')}>${children}</${element.tagName}>`
+}
+
 function widthOfPath(testId: string) {
   const xs = (screen.getByTestId(testId).getAttribute('d') ?? '')
     .match(/-?\d+(\.\d+)?/g)!
@@ -62,6 +71,63 @@ describe('AvatarFigure', () => {
     expect(widthOfPath('avatar-body')).toBeGreaterThan(bodyBefore)
     expect(spanOfArms()).toBeGreaterThan(armsBefore)
   })
+
+  it('takes its outline, light and shadow from the look', () => {
+    render(<AvatarFigure avatar={MARC} name="Marc" />)
+
+    const head = screen.getByTestId('avatar-head')
+    expect(head).toHaveAttribute('stroke', 'var(--figure-outline)')
+    expect(head.style.strokeWidth).toMatch(/var\(--figure-outline-width\)/)
+    expect(screen.getByRole('img', { name: 'Marc' }).style.filter).toBe('var(--figure-light)')
+    expect(screen.getByTestId('avatar-shadow')).toHaveAttribute('fill', 'var(--figure-shadow)')
+  })
+
+  it.each(['idle', 'happy', 'sad', 'shocked'] as const)(
+    'draws every line in the outline colour as wide as the look says, in every part, looking %s',
+    (mood) => {
+      for (const hair of Object.keys(HAIRS) as AvatarHair[]) {
+        for (const top of Object.keys(TOPS) as AvatarTop[]) {
+          const { container, unmount } = render(
+            <AvatarFigure
+              avatar={{ ...MARC, hair, top, extras: Object.keys(EXTRAS) as AvatarExtra[] }}
+              name="Marc"
+              mood={mood}
+            />,
+          )
+          for (const line of container.querySelectorAll('[stroke="var(--figure-outline)"]')) {
+            expect(
+              (line as SVGElement).style.strokeWidth,
+              `${hair} ${top} ${line.outerHTML}`,
+            ).toMatch(/var\(--figure-outline-width\)/)
+          }
+          unmount()
+        }
+      }
+    },
+  )
+
+  it.each([
+    ['top', Object.keys(TOPS)],
+    ['hair', Object.keys(HAIRS)],
+  ] as const)(
+    'draws the same after changing its %s as a figure that wore the new one from the start',
+    (part, kinds) => {
+      const wearing = (kind: string) => (
+        <AvatarFigure avatar={{ ...MARC, [part]: kind }} name="Marc" />
+      )
+      for (const before of kinds) {
+        for (const after of kinds) {
+          const fresh = render(wearing(after))
+          const expected = drawingOf(fresh.container)
+          fresh.unmount()
+          const changed = render(wearing(before))
+          changed.rerender(wearing(after))
+          expect(drawingOf(changed.container), `${before} to ${after}`).toBe(expected)
+          changed.unmount()
+        }
+      }
+    },
+  )
 
   it('stands on two feet', () => {
     render(<AvatarFigure avatar={MARC} name="Marc" />)

@@ -27,16 +27,14 @@ function TeamScore({ score, winning }: TeamScoreProps) {
   const tile = (
     <div
       data-testid="team-score"
-      className="relative flex items-baseline justify-between rounded-lg px-4 pt-3 pb-2"
+      className={cn(
+        'flex items-baseline justify-between overflow-hidden rounded-xl px-4 py-2',
+        TEAM_COLOURS[score.team].glass,
+      )}
     >
       <span
-        aria-hidden="true"
-        data-testid="light-board"
-        className={cn('light-board border border-t-4', TEAM_COLOURS[score.team].panel)}
-      />
-      <span
         className={cn(
-          'relative flex items-center gap-2 font-display text-lg tracking-wide uppercase',
+          'flex items-center gap-2 font-display text-lg tracking-[0.2em] uppercase',
           TEAM_COLOURS[score.team].name,
         )}
       >
@@ -47,8 +45,7 @@ function TeamScore({ score, winning }: TeamScoreProps) {
         key={changeId ?? 'unchanged'}
         aria-hidden="true"
         className={cn(
-          'relative font-display text-4xl tabular-nums [text-shadow:0_0_10px_var(--team)]',
-          TEAM_COLOURS[score.team].team,
+          'show-number text-4xl text-(--team-soft)',
           changeId !== undefined && 'motion-safe:animate-pop',
         )}
       >

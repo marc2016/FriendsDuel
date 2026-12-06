@@ -205,7 +205,7 @@ async function recordScoreOfBlau(page: Page) {
       if (blau) {
         record.push([
           blau.getAttribute('aria-label')!,
-          blau.querySelector('.tabular-nums')!.textContent!,
+          blau.querySelector('.show-number')!.textContent!,
         ])
       }
     }).observe(document.body, {

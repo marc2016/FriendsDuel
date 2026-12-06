@@ -23,10 +23,8 @@ export function PosterFrame({ view }: { view: PosterRoundView }) {
       data-testid="poster-frame"
       data-outcome={outcome}
       className={cn(
-        'relative aspect-[2/3] h-full max-w-[48cqw] shrink-0 overflow-hidden rounded-[1.6cqmin] border-[0.5cqmin] bg-ink',
-        outcome === 'unsolved'
-          ? 'border-white/25 shadow-[0_0.7cqmin_0_var(--ink)]'
-          : 'border-gold shadow-[0_0_4cqmin_rgb(255_200_61/0.45),inset_0_0_2cqmin_rgb(255_200_61/0.25),0_0.7cqmin_0_var(--ink)]',
+        'relative aspect-[2/3] h-full max-w-[48cqw] shrink-0 overflow-hidden rounded-[1.6cqmin] bg-ink',
+        outcome === 'unsolved' ? 'frame-quiet shadow-(--drop-shadow)' : 'panel shadow-glow',
         snapping && 'motion-safe:animate-poster-snap',
       )}
     >
@@ -45,7 +43,7 @@ export function PosterFrame({ view }: { view: PosterRoundView }) {
           key={solved.id}
           aria-hidden
           data-testid="poster-flash"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle,white,rgb(255_200_61/0.6)_70%)] opacity-0 motion-reduce:hidden motion-safe:animate-poster-flash"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle,var(--foreground),var(--glow)_70%)] opacity-0 motion-reduce:hidden motion-safe:animate-poster-flash"
         />
       )}
     </div>
@@ -66,10 +64,10 @@ export function PosterTitle({ view }: { view: PosterRoundView }) {
         key={resolved?.id ?? 'still'}
         data-outcome={outcome}
         className={cn(
-          'max-w-full rounded-[2cqmin] border-[0.5cqmin] px-[4cqmin] py-[1.4cqmin] text-center',
+          'max-w-full rounded-[2cqmin] px-[4cqmin] py-[1.4cqmin] text-center',
           outcome === 'solved'
-            ? 'border-gold bg-ink/95 text-white shadow-[0_0_5cqmin_rgb(255_200_61/0.55),0_0.8cqmin_0_var(--ink)]'
-            : 'border-white/20 bg-[linear-gradient(#3a4066,#242944)] text-white/70 shadow-[0_0.8cqmin_0_var(--ink)]',
+            ? 'panel text-foreground shadow-glow'
+            : 'panel-quiet text-muted-foreground',
           resolved &&
             (outcome === 'solved' ? 'motion-safe:animate-flip-in' : 'motion-safe:animate-sad-in'),
         )}
@@ -77,7 +75,7 @@ export function PosterTitle({ view }: { view: PosterRoundView }) {
         <h2
           className={cn(
             'line-clamp-2 font-display text-[8cqmin] leading-[1.15] tracking-wide wrap-anywhere',
-            outcome === 'solved' && 'text-gold [text-shadow:0_0_2.5cqmin_rgb(255_200_61/0.5)]',
+            outcome === 'solved' && 'text-gold [text-shadow:var(--show-number-glow)]',
           )}
         >
           {title}

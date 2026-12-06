@@ -22,7 +22,7 @@ export function Versus({ view }: { view: SurveyBoardView }) {
           'inline-block',
           TEAM_TEXT[team],
           acting &&
-            'text-white underline decoration-gold decoration-[0.4cqmin] underline-offset-[0.8cqmin]',
+            'text-foreground underline decoration-gold decoration-[0.4cqmin] underline-offset-[0.8cqmin]',
           popping && 'motion-safe:animate-pop',
         )}
       >

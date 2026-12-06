@@ -404,7 +404,7 @@ test('the win lets confetti rain over the whole television and puts the winner u
   for (const page of [screen, stillScreen]) {
     const blau = scoreboardOf(page).getByRole('group', { name: 'Blau 30' })
     await expect(blau.getByTestId('winner-spotlight')).toBeVisible()
-    await expect(blau.getByTestId('stage-lights')).toBeVisible()
+    await expect(blau.getByTestId('lit-panel')).toBeVisible()
     await expect(blau.getByRole('img', { name: 'Pokal' })).toBeVisible()
   }
   await expect(stillScreen.getByTestId('confetti')).toBeHidden()

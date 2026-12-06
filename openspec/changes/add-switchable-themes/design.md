@@ -65,7 +65,7 @@ Die festen Farbwerte in Komponenten und Schatten-Tokens werden durch Variablen b
 
 Bei der Umsetzung festgelegt:
 
-- **Bausteine:** Zu Rahmen, Panel, Show-Zahl und Sticker-Neigung kommen ruhige Varianten (`frame-quiet`, `panel-quiet`), das Teampult `panel-team` und der Grund hinter Show-Momenten (`flash-backdrop`). Der Variablensatz enthält dafür auch Teamwerte (tiefer Grund, Kante, Ziffernfarbe, Text auf dem Pult), Glanz, Leuchten und das Licht des Siegers. Die vollständige Liste führt `docs/rundentypen.md`.
+- **Bausteine:** Zu Rahmen, Panel, Show-Zahl und Sticker-Neigung kommen ruhige Varianten (`frame-quiet`, `panel-quiet`), das Teampult `panel-team`, das leuchtende Panel `panel-lit` (früher `StageLights`) und der Grund hinter Show-Momenten (`flash-backdrop`). Der Variablensatz enthält dafür auch Teamwerte (tiefer Grund, Kante, Ziffernfarbe, Text auf dem Pult), Glanz, Leuchten und das Licht des Siegers. Die vollständige Liste führt `docs/rundentypen.md`.
 - **Kontur gegen Tinte:** `--outline` ist die Konturfarbe (Figuren, Wappen, Kreuze, Buzzer-Ring) und in beiden Looks dunkel. `--ink` ist die Farbe, die sich von Gold abhebt; in Comic-Pop ist sie weiß. Komponenten nehmen für eine Kontur immer `--outline`.
 - **Entfallen:** Die LED-Wand, die Lampenreihen und ihre Animationen gehören zum alten Studio-Bild und fallen mit Entwurf A weg.
 

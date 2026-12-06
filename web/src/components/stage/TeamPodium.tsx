@@ -4,7 +4,7 @@ import { useAvatarMood, type EveningOutcome } from '@/avatar/moods'
 import { Badge } from '@/components/Badge'
 import { Trophy } from '@/components/Scoreboard'
 import { PodiumSpotlight } from '@/components/stage/PodiumSpotlight'
-import { StageLights } from '@/components/StageLights'
+import { LitPanel } from '@/components/LitPanel'
 import { useShownPoints } from '@/components/useShownPoints'
 import { WinnerSpotlight } from '@/components/WinnerSpotlight'
 import { usePlayerEntered } from '@/connection/entrances'
@@ -85,7 +85,7 @@ export function TeamPodium({
       {score && <PodiumScore score={score} winner={winner} />}
     </div>
   )
-  const framedDesk = winner ? <StageLights className="p-1">{desk}</StageLights> : desk
+  const framedDesk = winner ? <LitPanel className="p-1">{desk}</LitPanel> : desk
   return (
     <section
       aria-label={`Team ${team.name}`}

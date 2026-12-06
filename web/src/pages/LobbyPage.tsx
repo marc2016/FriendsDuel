@@ -3,7 +3,7 @@ import { Playlist } from '@/components/Playlist'
 import { Problem } from '@/components/Problem'
 import { RoomSettingsMenu, type SettingsControls } from '@/components/settings/RoomSettingsMenu'
 import { Stage } from '@/components/Stage'
-import { StageLights } from '@/components/StageLights'
+import { LitPanel } from '@/components/LitPanel'
 import { TeamPodium } from '@/components/stage/TeamPodium'
 import { Button } from '@/components/ui/button'
 import type { RoomView, Team } from '@/generated/messages'
@@ -35,14 +35,14 @@ export function LobbyPage({
     <Stage>
       <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-4 px-4 py-6">
         <Logo className="self-center text-5xl" />
-        <StageLights className="p-3">
+        <LitPanel className="p-3">
           <dl className="flex flex-col gap-1 px-2 py-3 text-center">
             <dt className="text-sm text-muted-foreground">Raum-Code</dt>
             <dd className="show-number text-6xl tracking-widest">{room.code}</dd>
             <dt className="mt-3 text-sm text-muted-foreground">Einladungslink</dt>
             <dd className="text-sm break-all select-all">{invitationLink(room.code)}</dd>
           </dl>
-        </StageLights>
+        </LitPanel>
         <TeamPodium team={ownTeam} size="hero" />
         {otherTeams.map((team) => (
           <div key={team.id} className="flex flex-col gap-3">

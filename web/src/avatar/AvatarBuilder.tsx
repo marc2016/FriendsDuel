@@ -147,7 +147,7 @@ function Swatches<Id extends string>({
         {colours.map(([id, colour]) => (
           <label
             key={id}
-            className="relative size-11 rounded-full border-[3px] border-ink has-checked:outline-3 has-checked:outline-offset-2 has-checked:outline-gold has-focus-visible:ring-2 has-focus-visible:ring-ring"
+            className="relative size-11 rounded-full border-[3px] border-(--outline) has-checked:outline-3 has-checked:outline-offset-2 has-checked:outline-gold has-focus-visible:ring-2 has-focus-visible:ring-ring"
             style={{ backgroundColor: colour.hex }}
           >
             <input

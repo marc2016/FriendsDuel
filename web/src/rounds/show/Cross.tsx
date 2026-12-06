@@ -15,7 +15,7 @@ export function Cross({ className, outlined = false }: { className?: string; out
       strokeLinecap="round"
       strokeWidth={20}
     >
-      {outlined && <path d={STROKES} stroke="var(--ink)" strokeWidth={30} />}
+      {outlined && <path d={STROKES} stroke="var(--outline)" strokeWidth={30} />}
       <path d={STROKES} />
     </svg>
   )

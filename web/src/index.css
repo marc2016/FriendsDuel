@@ -31,8 +31,6 @@
 
 @theme {
   --shadow-glow: 0 0 18px var(--glow);
-  --shadow-stage-lights:
-    0 0 18px var(--glow), 0 28px 36px -14px var(--glow-soft), var(--panel-shadow);
   --shadow-buzzer-cap:
     inset 0 4px 0 var(--gloss-light), inset 0 1.75rem 1.5rem -1rem var(--gloss-light-soft),
     inset 0 -8px 0 var(--buzzer-rim);
@@ -444,10 +442,19 @@
 @layer components {
   /* Cards on the stage become panels and keep their own border width. */
   .panel,
+  .panel-lit,
   .stage .bg-card {
     @apply frame;
     background-color: var(--panel);
     box-shadow: var(--panel-shadow);
+  }
+
+  /* A panel in the light of the stage, glowing with --glow and --glow-soft around it. */
+  .panel-lit {
+    box-shadow:
+      0 0 18px var(--glow),
+      0 28px 36px -14px var(--glow-soft),
+      var(--panel-shadow);
   }
 
   .panel-quiet {
@@ -458,8 +465,8 @@
       var(--drop-shadow);
   }
 
-  /* Glass in the colour of a team; the team comes from --team, --team-on-deep, --team-deep,
-     --team-edge and --team-edge-top. */
+  /* Glass in the colour of a team; the team comes from --team, --team-on-deep, --team-number,
+     --team-deep, --team-edge and --team-edge-top. */
   .panel-team {
     border: var(--frame-width) solid var(--team-edge);
     border-top-color: var(--team-edge-top);
@@ -655,7 +662,7 @@
    fades towards the edges. Only this backdrop knows these colours. */
 @layer components {
   .comic-pop-backdrop {
-    background-color: #ffd23f;
+    background-color: var(--background);
   }
 
   .comic-pop-rays {

@@ -3,7 +3,7 @@ import { Problem } from '@/components/Problem'
 import { Scoreboard } from '@/components/Scoreboard'
 import { RoomSettingsMenu, type SettingsControls } from '@/components/settings/RoomSettingsMenu'
 import { Stage } from '@/components/Stage'
-import { StageLights } from '@/components/StageLights'
+import { LitPanel } from '@/components/LitPanel'
 import { TeamPodium } from '@/components/stage/TeamPodium'
 import { Button } from '@/components/ui/button'
 import type { RoomView } from '@/generated/messages'
@@ -25,12 +25,12 @@ export function ResultPage({ room, onReturnToLobby, settingsControls, problem }:
   return (
     <Stage>
       <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-4 px-4 py-6">
-        <StageLights className="flex flex-col gap-4 p-4">
+        <LitPanel className="flex flex-col gap-4 p-4">
           <h1 className="text-center font-display text-5xl tracking-wide text-gold uppercase">
             {winner ? `${winner.name} gewinnt` : 'Unentschieden'}
           </h1>
           <Scoreboard scores={match.scores} winner={match.winner} />
-        </StageLights>
+        </LitPanel>
         <TeamPodium
           team={ownTeam}
           size="compact"

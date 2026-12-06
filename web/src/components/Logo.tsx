@@ -1,7 +1,7 @@
 import { useId } from 'react'
 import { cn } from '@/lib/utils'
 
-const OUTLINE = { stroke: 'var(--ink)', strokeLinejoin: 'round' } as const
+const OUTLINE = { stroke: 'var(--outline)', strokeLinejoin: 'round' } as const
 
 // Anton glyph outlines: the lettering needs no loaded font and holds no text that contrast
 // checks would have to measure against the drawn shapes beneath it.
@@ -73,7 +73,7 @@ export function Logo({ shape = 'full', className }: LogoProps) {
         >
           <polygon
             points={starPoints(star.x + 3, star.y + 4, star.size)}
-            fill="var(--ink)"
+            fill="var(--outline)"
             opacity="0.6"
           />
           <polygon

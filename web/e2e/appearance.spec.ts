@@ -345,7 +345,7 @@ test('the room code in the lobby glows as a gold show number on a panel in a gol
 
   await expect(roomCode(page)).toHaveCSS('color', SHOW_NUMBER)
   await expectToGlowInItsOwnColour(roomCode(page))
-  const frame = page.getByTestId('stage-lights')
+  const frame = page.getByTestId('lit-panel')
   await expect(frame.locator(roomCode(page))).toBeVisible()
   await expect(frame).toHaveCSS('border-top-color', GOLD_FRAME_TOP)
   await expect(frame).toHaveCSS('background-color', PANEL)

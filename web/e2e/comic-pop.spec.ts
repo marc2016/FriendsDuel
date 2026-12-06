@@ -1,16 +1,21 @@
-import { expect, test, type Browser, type Page } from '@playwright/test'
+import { expect, test, type Browser, type Locator, type Page } from '@playwright/test'
 import { renderedFontsOf, settled } from './helpers'
 import {
+  addSurveyBoard,
   addTestRound,
   chooseLook,
   closeOpenDevices,
+  device,
   followInvitation,
   joinRoom,
   openRoom,
+  openSettings,
   phone,
   playersIn,
   roomCode,
+  roundStartBandOf,
   scoreboardOf,
+  watchOn,
 } from './lobby'
 
 test.afterEach(closeOpenDevices)
@@ -51,6 +56,8 @@ test('Comic-Pop never fakes a bold Lilita One, which comes in a single weight', 
 
 const INK = 'rgb(17, 17, 17)'
 const WHITE = 'rgb(255, 255, 255)'
+// Tailwind mixes the veil in oklab; a lightness below 0.2 is close to black.
+const DARK_VEIL = /^oklab\(0\.[01]\d* .* \/ 0\.8\)$/
 const TEAM_RED_DESK = 'rgb(230, 57, 70)'
 const TEAM_BLUE_DESK = 'rgb(58, 134, 255)'
 
@@ -59,7 +66,7 @@ test('Comic-Pop frames panels with a thick black outline and a black shadow set 
 }) => {
   await openRoomInComicPop(page)
 
-  const frame = page.getByTestId('stage-lights')
+  const frame = page.getByTestId('lit-panel')
   await expect(frame.locator(roomCode(page))).toBeVisible()
   await expect(frame).toHaveCSS('border-top-width', '5px')
   await expect(frame).toHaveCSS('border-top-color', INK)
@@ -107,4 +114,61 @@ test('on a 360 × 640 phone in Comic-Pop the score of the winning team shows its
     })
   })
   expect(inside).toBe(true)
+})
+
+test('Comic-Pop outlines the crest, the cross of a strike and the buzzer in black', async ({
+  page,
+  browser,
+}) => {
+  await openRoomInComicPop(page)
+  const television = await device(browser, { viewport: { width: 1920, height: 1080 } })
+  const screen = await television.newPage()
+  await watchOn(screen, page)
+  await expect(screen.locator('html')).toHaveAttribute('data-look', 'comic-pop')
+  const strokeOf = (outline: Locator) => outline.evaluate((shape) => getComputedStyle(shape).stroke)
+
+  expect(
+    await strokeOf(page.getByRole('img', { name: 'FriendsDuel' }).locator(':scope > path').first()),
+  ).toBe(INK)
+  const starShadow = page.getByTestId('crest-star').first().locator('polygon').first()
+  expect(await starShadow.evaluate((shape) => getComputedStyle(shape).fill)).toBe(INK)
+
+  const ben = await phone(browser)
+  await followInvitation(ben, page)
+  await joinRoom(ben, 'Ben', 'Blau')
+  await expect(playersIn(page, 'Blau')).toHaveText(['Ben'])
+  await addSurveyBoard(page, { questions: 1, boardSize: 3, stealEnabled: false })
+  await page.getByRole('button', { name: 'Abend starten' }).click()
+  await expect(roundStartBandOf(screen)).toBeHidden({ timeout: 10_000 })
+  const buzzer = page.getByRole('button', { name: 'Buzzer' })
+  await expect(buzzer).toHaveCSS('box-shadow', /rgb\(17, 17, 17\) 0px 0px 0px 6px/)
+
+  await buzzer.click()
+  await page.getByLabel('Antwort', { exact: true }).fill('Zzzz Quatsch')
+  await page.getByRole('button', { name: 'Abschicken' }).click()
+  await page.getByRole('button', { name: 'Doch richtig' }).click()
+  await page
+    .getByRole('group', { name: 'Doch richtig' })
+    .getByRole('button', { name: 'Platz 1' })
+    .click()
+  await page.getByLabel('Antwort', { exact: true }).fill('Zzzz Strike')
+  await page.getByRole('button', { name: 'Abschicken' }).click()
+  expect(await strokeOf(screen.getByTestId('strike-flash').locator('path').first())).toBe(INK)
+})
+
+test('Comic-Pop outlines the colour swatches of the figure in black and keeps a dark veil behind the room menu', async ({
+  page,
+  browser,
+}) => {
+  await openRoomInComicPop(page)
+  const ben = await phone(browser)
+  await followInvitation(ben, page)
+  await expect(ben.locator('html')).toHaveAttribute('data-look', 'comic-pop')
+
+  const swatch = ben.getByRole('group', { name: 'Haarfarbe' }).locator('label').first()
+  await expect(swatch).toHaveCSS('border-top-color', INK)
+
+  await openSettings(page, 'Raum')
+  const veil = page.locator('body > [data-state="open"]:not(.settings-menu)')
+  await expect(veil).toHaveCSS('background-color', DARK_VEIL)
 })

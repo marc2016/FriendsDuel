@@ -6,7 +6,7 @@ import { RoundSkippedNotice } from '@/components/RoundSkippedNotice'
 import { Scoreboard } from '@/components/Scoreboard'
 import { RoomSettingsMenu, type SettingsControls } from '@/components/settings/RoomSettingsMenu'
 import { Stage } from '@/components/Stage'
-import { StageLights } from '@/components/StageLights'
+import { LitPanel } from '@/components/LitPanel'
 import { TeamPodium } from '@/components/stage/TeamPodium'
 import { Button } from '@/components/ui/button'
 import type { RoomView } from '@/generated/messages'
@@ -37,9 +37,9 @@ export function RoundBreakPage({
   return (
     <Stage>
       <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-4 px-4 py-4">
-        <StageLights className="p-3">
+        <LitPanel className="p-3">
           <Scoreboard scores={match.scores} />
-        </StageLights>
+        </LitPanel>
         <TeamPodium team={ownTeamIn(room)} size="compact" />
         {match.roundSkipped && <RoundSkippedNotice />}
         <section

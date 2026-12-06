@@ -97,9 +97,9 @@ describe('ResultPage', () => {
       />,
     )
 
-    const stageLights = within(screen.getAllByTestId('stage-lights')[0])
-    expect(stageLights.getByRole('heading', { name: 'Rot gewinnt' })).toBeInTheDocument()
-    expect(stageLights.getByRole('region', { name: 'Punktestand' })).toBeInTheDocument()
+    const litPanel = within(screen.getAllByTestId('lit-panel')[0])
+    expect(litPanel.getByRole('heading', { name: 'Rot gewinnt' })).toBeInTheDocument()
+    expect(litPanel.getByRole('region', { name: 'Punktestand' })).toBeInTheDocument()
   })
 
   it('puts the winning team under a spotlight in its own frame of stage lights', () => {
@@ -113,7 +113,7 @@ describe('ResultPage', () => {
 
     const red = within(screen.getByRole('group', { name: 'Rot 30' }))
     expect(red.getByTestId('winner-spotlight')).toBeInTheDocument()
-    expect(red.getByTestId('stage-lights')).toBeInTheDocument()
+    expect(red.getByTestId('lit-panel')).toBeInTheDocument()
   })
 
   it('shows the viewer the compact podium of the own team under the score', () => {
@@ -140,7 +140,7 @@ describe('ResultPage', () => {
       />,
     )
     const winners = screen.getByRole('region', { name: 'Team Rot' })
-    expect(within(winners).getByTestId('stage-lights')).toBeInTheDocument()
+    expect(within(winners).getByTestId('lit-panel')).toBeInTheDocument()
     unmount()
 
     render(
@@ -152,7 +152,7 @@ describe('ResultPage', () => {
     )
 
     const losers = screen.getByRole('region', { name: 'Team Blau' })
-    expect(within(losers).queryByTestId('stage-lights')).toBeNull()
+    expect(within(losers).queryByTestId('lit-panel')).toBeNull()
   })
 
   it('shows the final score and a draw when both teams have the same points', () => {

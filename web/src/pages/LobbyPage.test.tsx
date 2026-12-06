@@ -126,7 +126,7 @@ describe('LobbyPage', () => {
   it('frames the room code with stage lights', () => {
     renderLobby()
 
-    expect(within(screen.getByTestId('stage-lights')).getByText('K7PQM')).toBeInTheDocument()
+    expect(within(screen.getByTestId('lit-panel')).getByText('K7PQM')).toBeInTheDocument()
   })
 
   it('shows both teams as podiums with name and colour, the figures of their players standing on them with their nicknames', () => {

@@ -1,4 +1,4 @@
-import { FIXED_COLOUR } from '@/looks/fixedColour'
+import { FIXED_COLOUR } from '@/test/fixedColour'
 
 // The colours a player picks for the parts of a figure belong to the figure, not to the look.
 const SOURCES = import.meta.glob<string>(

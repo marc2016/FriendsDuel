@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
-import { FIXED_COLOUR } from '../src/looks/fixedColour'
+import { FIXED_COLOUR } from '../src/test/fixedColour'
 
 const LOOK_VARIABLES = [
   '--background',

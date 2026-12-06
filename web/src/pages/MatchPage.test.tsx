@@ -113,7 +113,7 @@ describe('MatchPage', () => {
     renderMatch()
 
     expect(
-      within(screen.getByTestId('stage-lights')).getByRole('region', { name: 'Punktestand' }),
+      within(screen.getByTestId('lit-panel')).getByRole('region', { name: 'Punktestand' }),
     ).toBeInTheDocument()
   })
 

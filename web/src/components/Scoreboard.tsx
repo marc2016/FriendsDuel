@@ -1,4 +1,4 @@
-import { StageLights } from '@/components/StageLights'
+import { LitPanel } from '@/components/LitPanel'
 import { useShownPoints } from '@/components/useShownPoints'
 import { WinnerSpotlight } from '@/components/WinnerSpotlight'
 import type { Team, TeamScoreView } from '@/generated/messages'
@@ -53,7 +53,7 @@ function TeamScore({ score, winning }: TeamScoreProps) {
       {winning ? (
         <>
           <WinnerSpotlight />
-          <StageLights>{tile}</StageLights>
+          <LitPanel>{tile}</LitPanel>
         </>
       ) : (
         tile

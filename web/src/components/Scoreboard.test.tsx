@@ -87,11 +87,11 @@ describe('Scoreboard', () => {
     render(<Scoreboard scores={scoresWithRedAt(30)} winner="RED" />)
 
     const red = screen.getByRole('group', { name: 'Rot 30' })
-    expect(within(red).getByTestId('stage-lights')).toBeInTheDocument()
+    expect(within(red).getByTestId('lit-panel')).toBeInTheDocument()
     expect(within(red).getByTestId('winner-spotlight')).toBeInTheDocument()
     expect(within(red).getByRole('img', { name: 'Pokal' })).toBeInTheDocument()
     const blue = screen.getByRole('group', { name: 'Blau 0' })
-    expect(within(blue).queryByTestId('stage-lights')).not.toBeInTheDocument()
+    expect(within(blue).queryByTestId('lit-panel')).not.toBeInTheDocument()
   })
 
   it('counts up from the points of the view before when it appears with the page of the next phase', () => {

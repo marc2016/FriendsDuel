@@ -148,7 +148,7 @@ describe('SpectatorPage', () => {
     render(<SpectatorPage room={lobbySeenByAScreen} serverClockOffset={0} />)
 
     const invitation = screen.getByRole('region', { name: 'Einladung' })
-    expect(invitation.closest('[data-testid="stage-lights"]')).toHaveClass('panel')
+    expect(invitation.closest('[data-testid="lit-panel"]')).toHaveClass('panel-lit')
     expect(invitation).toHaveTextContent('K7PQM')
     expect(invitation).toHaveTextContent('http://localhost:3000/r/K7PQM')
     for (const team of ['Rot', 'Blau']) {
@@ -454,7 +454,7 @@ describe('SpectatorPage', () => {
 
     const red = within(screen.getByRole('group', { name: 'Rot 10' }))
     expect(red.getByTestId('winner-spotlight')).toBeInTheDocument()
-    expect(red.getByTestId('stage-lights')).toBeInTheDocument()
+    expect(red.getByTestId('lit-panel')).toBeInTheDocument()
   })
 
   it('stands both podiums in the result and highlights the podium of the winning team blue', () => {
@@ -479,10 +479,10 @@ describe('SpectatorPage', () => {
     const red = within(screen.getByRole('region', { name: 'Team Rot' }))
     const blue = within(screen.getByRole('region', { name: 'Team Blau' }))
     expect(red.getByRole('group', { name: 'Rot 10' })).toBeInTheDocument()
-    expect(red.queryByTestId('stage-lights')).toBeNull()
+    expect(red.queryByTestId('lit-panel')).toBeNull()
     expect(red.queryByTestId('winner-spotlight')).toBeNull()
     const winner = within(blue.getByRole('group', { name: 'Blau 30' }))
-    expect(winner.getByTestId('stage-lights')).toBeInTheDocument()
+    expect(winner.getByTestId('lit-panel')).toBeInTheDocument()
     expect(winner.getByTestId('winner-spotlight')).toBeInTheDocument()
     expect(winner.getByRole('img', { name: 'Pokal' })).toBeInTheDocument()
   })

@@ -11,7 +11,7 @@ import { RoundStartBand } from '@/components/RoundStartBand'
 import { Scoreboard } from '@/components/Scoreboard'
 import { RoomSettingsMenu, type SettingsControls } from '@/components/settings/RoomSettingsMenu'
 import { Stage } from '@/components/Stage'
-import { StageLights } from '@/components/StageLights'
+import { LitPanel } from '@/components/LitPanel'
 import { TeamPodium } from '@/components/stage/TeamPodium'
 import { useRoundStarted } from '@/connection/entrances'
 import { NO_CONNECTION } from '@/connection/socket'
@@ -71,9 +71,9 @@ export function MatchPage({
   return (
     <Stage>
       <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-4 px-4 py-4">
-        <StageLights className="p-3">
+        <LitPanel className="p-3">
           <Scoreboard scores={match.scores} />
-        </StageLights>
+        </LitPanel>
         <p className="flex items-center justify-between text-sm text-muted-foreground">
           <span
             className={cn(

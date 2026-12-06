@@ -35,7 +35,7 @@ export function RoomSettingsMenu({ room, controls, problem }: RoomSettingsMenuPr
         <Button variant="outline">Einstellungen</Button>
       </Dialog.Trigger>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-40 bg-ink/80" />
+        <Dialog.Overlay className="fixed inset-0 z-40 bg-(--outline)/80" />
         <Dialog.Content
           aria-describedby={undefined}
           className="settings-menu fixed inset-0 z-50 mx-auto flex w-full max-w-md flex-col gap-4 overflow-y-auto bg-background px-4 py-6 text-foreground"

@@ -6,7 +6,7 @@ import { RoundSpectatorView } from '@/components/RoundSpectatorView'
 import { RoundStartBand } from '@/components/RoundStartBand'
 import { SpectatorStage } from '@/components/stage/SpectatorStage'
 import { Stage } from '@/components/Stage'
-import { StageLights } from '@/components/StageLights'
+import { LitPanel } from '@/components/LitPanel'
 import { Button } from '@/components/ui/button'
 import type { RoomView } from '@/generated/messages'
 import { whoIsAtTurn } from '@/lib/atTurn'
@@ -86,7 +86,7 @@ function SpectatorLobby({ room }: { room: RoomView }) {
   return (
     <div className="flex flex-1 flex-col items-center justify-center gap-6 lg:min-h-0 lg:gap-10">
       <Logo className="text-5xl lg:text-8xl" />
-      <StageLights className="w-full">
+      <LitPanel className="w-full">
         <section
           aria-label="Einladung"
           className="flex flex-col items-center gap-2 p-5 text-center lg:gap-4 lg:p-8"
@@ -100,7 +100,7 @@ function SpectatorLobby({ room }: { room: RoomView }) {
           </p>
           <p className="font-semibold break-all lg:text-4xl">{invitationLink(room.code)}</p>
         </section>
-      </StageLights>
+      </LitPanel>
     </div>
   )
 }

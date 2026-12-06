@@ -19,6 +19,7 @@ import {
 } from '@/lib/invitation'
 import type {
   ClientMessageUnion,
+  LeaderboardView,
   ProfileView,
   RoomFound,
   RoomView,
@@ -49,6 +50,7 @@ export function useRoomConnection() {
   const [notice, setNotice] = useState<string>()
   const [account, setAccount] = useState<SignedInPlayer>()
   const [profile, setProfile] = useState<ProfileView>()
+  const [leaderboard, setLeaderboard] = useState<LeaderboardView>()
   const shownStage = useRef<string>(undefined)
   const stageOfOwnAction = useRef<string>(undefined)
 
@@ -153,6 +155,8 @@ export function useRoomConnection() {
           setAccount(rememberAccountFrom(message))
         } else if (message.type === 'profileView') {
           setProfile(message)
+        } else if (message.type === 'leaderboardView') {
+          setLeaderboard(message)
         } else if (message.type === 'roomFound') {
           setFoundRoom(message)
         } else if (message.type === 'roomLeft') {
@@ -217,6 +221,7 @@ export function useRoomConnection() {
     watchedCode,
     account,
     profile,
+    leaderboard,
     send,
     watch,
   }

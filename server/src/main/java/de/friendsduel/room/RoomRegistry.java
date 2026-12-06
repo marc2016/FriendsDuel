@@ -21,17 +21,28 @@ public class RoomRegistry implements AutoCloseable {
   private final Supplier<String> codeSource;
   private final RoomStore store;
   private final Clock clock;
+  private final BeforeSaving beforeSaving;
   private volatile boolean closed;
 
-  @Autowired
   public RoomRegistry(RoomStore store, Clock clock) {
-    this(RoomCode::random, store, clock);
+    this(store, clock, BeforeSaving.NOTHING);
+  }
+
+  @Autowired
+  public RoomRegistry(RoomStore store, Clock clock, BeforeSaving beforeSaving) {
+    this(RoomCode::random, store, clock, beforeSaving);
   }
 
   RoomRegistry(Supplier<String> codeSource, RoomStore store, Clock clock) {
+    this(codeSource, store, clock, BeforeSaving.NOTHING);
+  }
+
+  private RoomRegistry(
+      Supplier<String> codeSource, RoomStore store, Clock clock, BeforeSaving beforeSaving) {
     this.codeSource = codeSource;
     this.store = store;
     this.clock = clock;
+    this.beforeSaving = beforeSaving;
     for (SavedRoom saved : store.all()) {
       Room restored = saved.room().restartedAt(saved.savedAt(), clock.instant());
       roomsByCode.put(restored.code(), withTimesOfOldSaves(restored, saved.savedAt()));
@@ -75,12 +86,15 @@ public class RoomRegistry implements AutoCloseable {
     return List.copyOf(roomsByCode.values());
   }
 
+  // Changes run within the turn of their room, so nothing comes between finding and storing.
   public Room change(String code, UnaryOperator<Room> change) {
     Instant now = clock.instant();
-    return saved(
+    Room before = find(code);
+    Room after =
         roomsByCode.compute(
-            find(code).code(),
-            (key, room) -> withActivityIfChanged(room, change.apply(room), now)));
+            before.code(), (key, room) -> withActivityIfChanged(room, change.apply(room), now));
+    beforeSaving.changing(before, after);
+    return saved(after);
   }
 
   private static Room withActivityIfChanged(Room before, Room after, Instant now) {

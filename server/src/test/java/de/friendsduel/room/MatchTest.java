@@ -21,18 +21,39 @@ class MatchTest {
   @Test
   void anEventOnARoundThatIsAlreadyOverAddsNoPointsAgain() {
     Match won =
-        Match.start(
-                BuzzForPointsRound.entryOf(10),
-                TEAMS,
-                player -> true,
-                Instant.EPOCH,
-                7,
-                BuzzForPointsRound::start)
+        startedMatch()
             .after(new PlayerActed(BEN, RoundAction.BUZZ, RoundInput.none(), Instant.EPOCH), 1)
             .state();
 
     Match afterwards = won.after(new TimeUp(Instant.EPOCH), 1).state();
 
     assertThat(afterwards.scores()).isEqualTo(Map.of(Team.RED, 0, Team.BLUE, 10));
+  }
+
+  @Test
+  void everyEveningGetsAnIdOfItsOwnWhenItStarts() {
+    Match first = startedMatch(7);
+    Match second = startedMatch(8);
+
+    assertThat(first.evening()).isNotNull().isNotEqualTo(second.evening());
+  }
+
+  @Test
+  void anEveningStartedTheSameWayGetsTheSameIdSoThatTheSameEventsLeadToTheSameEvening() {
+    assertThat(startedMatch(7).evening()).isEqualTo(startedMatch(7).evening());
+  }
+
+  private static Match startedMatch() {
+    return startedMatch(7);
+  }
+
+  private static Match startedMatch(long seed) {
+    return Match.start(
+        BuzzForPointsRound.entryOf(10),
+        TEAMS,
+        player -> true,
+        Instant.EPOCH,
+        seed,
+        BuzzForPointsRound::start);
   }
 }

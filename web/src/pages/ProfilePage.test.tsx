@@ -1,12 +1,14 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { SignedInPlayer } from '@/account/account'
-import type { Avatar } from '@/generated/messages'
+import type { Avatar, PastEveningView } from '@/generated/messages'
 import { ANY_AVATAR } from '@/test/rooms'
 import { ProfilePage } from './ProfilePage'
 
 const WITH_CROWN: Avatar = { ...ANY_AVATAR, hair: 'CROWN' }
 const MARC: SignedInPlayer = { username: 'marc_l', nickname: 'Marc', avatar: WITH_CROWN }
+
+const NOT_PLAYED_YET = { played: 0, won: 0, winRate: null, history: [] }
 
 const ACTIONS = {
   onShowProfile: vi.fn(),
@@ -35,7 +37,13 @@ describe('ProfilePage', () => {
       <ProfilePage
         {...ACTIONS}
         account={MARC}
-        profile={{ type: 'profileView', username: 'marc_l', nickname: 'Marc', avatar: WITH_CROWN }}
+        profile={{
+          type: 'profileView',
+          username: 'marc_l',
+          nickname: 'Marc',
+          avatar: WITH_CROWN,
+          ...NOT_PLAYED_YET,
+        }}
       />,
     )
 
@@ -53,7 +61,13 @@ describe('ProfilePage', () => {
         {...ACTIONS}
         onSaveProfile={onSaveProfile}
         account={MARC}
-        profile={{ type: 'profileView', username: 'marc_l', nickname: 'marc_l', avatar: null }}
+        profile={{
+          type: 'profileView',
+          username: 'marc_l',
+          nickname: 'marc_l',
+          avatar: null,
+          ...NOT_PLAYED_YET,
+        }}
       />,
     )
 
@@ -72,7 +86,13 @@ describe('ProfilePage', () => {
       <ProfilePage
         {...ACTIONS}
         account={MARC}
-        profile={{ type: 'profileView', username: 'marc_l', nickname: 'Marc', avatar: null }}
+        profile={{
+          type: 'profileView',
+          username: 'marc_l',
+          nickname: 'Marc',
+          avatar: null,
+          ...NOT_PLAYED_YET,
+        }}
         problem="Der Spitzname muss 2 bis 20 Zeichen lang sein."
       />,
     )
@@ -80,6 +100,134 @@ describe('ProfilePage', () => {
     expect(
       within(screen.getByRole('form', { name: 'Profil' })).getByRole('alert'),
     ).toHaveTextContent('Der Spitzname muss 2 bis 20 Zeichen lang sein.')
+  })
+  it('shows four evenings played, two won and a win rate of 50 %', () => {
+    render(
+      <ProfilePage
+        {...ACTIONS}
+        account={MARC}
+        profile={{
+          type: 'profileView',
+          username: 'marc_l',
+          nickname: 'Marc',
+          avatar: null,
+          played: 4,
+          won: 2,
+          winRate: 50,
+          history: [],
+        }}
+      />,
+    )
+
+    const evenings = screen.getByRole('region', { name: 'Abende' })
+    expect(evenings).toHaveTextContent('4 gespielt')
+    expect(evenings).toHaveTextContent('2 gewonnen')
+    expect(evenings).toHaveTextContent('50 % Siegquote')
+  })
+  it('shows no evenings played or won and instead of a win rate that no evening has counted yet', () => {
+    render(
+      <ProfilePage
+        {...ACTIONS}
+        account={MARC}
+        profile={{
+          type: 'profileView',
+          username: 'marc_l',
+          nickname: 'Marc',
+          avatar: null,
+          ...NOT_PLAYED_YET,
+        }}
+      />,
+    )
+
+    const evenings = screen.getByRole('region', { name: 'Abende' })
+    expect(evenings).toHaveTextContent('0 gespielt')
+    expect(evenings).toHaveTextContent('0 gewonnen')
+    expect(evenings).not.toHaveTextContent('Siegquote')
+    expect(evenings).toHaveTextContent('Noch kein Abend gezählt.')
+    expect(screen.queryByRole('list', { name: 'Verlauf' })).not.toBeInTheDocument()
+  })
+  it('shows an evening won in red with its date, score and every player of both teams', () => {
+    render(
+      <ProfilePage
+        {...ACTIONS}
+        account={MARC}
+        profile={{
+          type: 'profileView',
+          username: 'marc_l',
+          nickname: 'Marc',
+          avatar: null,
+          played: 1,
+          won: 1,
+          winRate: 100,
+          history: [
+            {
+              evening: 'e1',
+              finishedAt: Date.parse('2026-12-05T21:30:00Z'),
+              ownTeam: 'RED',
+              outcome: 'WON',
+              teams: [
+                { team: 'RED', name: 'Rot', score: 120, nicknames: ['Marc', 'Anna'] },
+                { team: 'BLUE', name: 'Blau', score: 90, nicknames: ['Ben', 'Clara'] },
+              ],
+            },
+          ],
+        }}
+      />,
+    )
+
+    const [entry] = within(screen.getByRole('list', { name: 'Verlauf' })).getAllByRole('listitem')
+    expect(entry).toHaveTextContent('5. Dezember 2026')
+    expect(entry).toHaveTextContent('Team Rot')
+    expect(entry).toHaveTextContent('gewonnen')
+    expect(entry).toHaveTextContent('120 : 90')
+    expect(entry).toHaveTextContent('Rot: Marc, Anna')
+    expect(entry).toHaveTextContent('Blau: Ben, Clara')
+  })
+  it('shows two evenings that finished at the same moment as two entries of their own', () => {
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {})
+    const atTheSameMoment: Omit<PastEveningView, 'evening'> = {
+      finishedAt: Date.parse('2026-12-05T21:30:00Z'),
+      ownTeam: 'RED',
+      outcome: 'DRAW',
+      teams: [
+        { team: 'RED', name: 'Rot', score: 10, nicknames: ['Marc'] },
+        { team: 'BLUE', name: 'Blau', score: 10, nicknames: ['Ben'] },
+      ],
+    }
+    render(
+      <ProfilePage
+        {...ACTIONS}
+        account={MARC}
+        profile={{
+          type: 'profileView',
+          username: 'marc_l',
+          nickname: 'Marc',
+          avatar: null,
+          played: 2,
+          won: 0,
+          winRate: 0,
+          history: [
+            { evening: 'e1', ...atTheSameMoment },
+            { evening: 'e2', ...atTheSameMoment },
+          ],
+        }}
+      />,
+    )
+
+    expect(
+      within(screen.getByRole('list', { name: 'Verlauf' })).getAllByRole('listitem'),
+    ).toHaveLength(2)
+    expect(consoleError).not.toHaveBeenCalled()
+    consoleError.mockRestore()
+  })
+
+  it('leads a signed-in player to the leaderboard', () => {
+    render(<ProfilePage {...ACTIONS} account={MARC} />)
+
+    expect(screen.getByRole('link', { name: 'Zur Bestenliste' })).toHaveAttribute(
+      'href',
+      '/bestenliste',
+    )
   })
   it('leads back to the start page', () => {
     render(<ProfilePage {...ACTIONS} />)

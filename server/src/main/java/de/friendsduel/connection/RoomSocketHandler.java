@@ -20,7 +20,6 @@ import de.friendsduel.protocol.MovePlayer;
 import de.friendsduel.protocol.MovePlaylistEntry;
 import de.friendsduel.protocol.OpenRoom;
 import de.friendsduel.protocol.PauseMatch;
-import de.friendsduel.protocol.ProfileView;
 import de.friendsduel.protocol.Register;
 import de.friendsduel.protocol.Rejected;
 import de.friendsduel.protocol.RemovePlayer;
@@ -42,6 +41,7 @@ import de.friendsduel.protocol.SetMaxPlayers;
 import de.friendsduel.protocol.SetMultiplier;
 import de.friendsduel.protocol.SetPlaylistEntrySettings;
 import de.friendsduel.protocol.SetRoomLook;
+import de.friendsduel.protocol.ShowLeaderboard;
 import de.friendsduel.protocol.ShowProfile;
 import de.friendsduel.protocol.SignIn;
 import de.friendsduel.protocol.SignInAsSiteAdmin;
@@ -62,6 +62,7 @@ import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundInput;
 import de.friendsduel.round.RoundTypes;
 import de.friendsduel.siteadmin.SiteAdminSignIn;
+import de.friendsduel.stats.Evenings;
 import java.time.Clock;
 import java.time.Instant;
 import java.util.Map;
@@ -98,6 +99,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
   private final DeviceOrigins deviceOrigins;
   private final Accounts accounts;
   private final AccountSessions accountSessions;
+  private final Evenings evenings;
   private final Map<String, Object> turns = new ConcurrentHashMap<>();
 
   RoomSocketHandler(
@@ -111,7 +113,8 @@ class RoomSocketHandler extends TextWebSocketHandler {
       SiteAdmins siteAdmins,
       DeviceOrigins deviceOrigins,
       Accounts accounts,
-      AccountSessions accountSessions) {
+      AccountSessions accountSessions,
+      Evenings evenings) {
     this.json = json;
     this.rooms = rooms;
     this.participants = participants;
@@ -123,6 +126,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
     this.deviceOrigins = deviceOrigins;
     this.accounts = accounts;
     this.accountSessions = accountSessions;
+    this.evenings = evenings;
   }
 
   @EventListener(ApplicationReadyEvent.class)
@@ -358,20 +362,24 @@ class RoomSocketHandler extends TextWebSocketHandler {
         participants.reply(session, new SignedOut());
       }
       case SaveProfile saveProfile ->
-          participants.reply(
+          replyWithProfileOf(
               session,
-              profileViewOf(
-                  accounts.saveProfile(
-                      accountSessions.requireSignedIn(session),
-                      saveProfile.nickname(),
-                      saveProfile.avatar())));
+              accounts.saveProfile(
+                  accountSessions.requireSignedIn(session),
+                  saveProfile.nickname(),
+                  saveProfile.avatar()));
       case ShowProfile showProfile ->
-          participants.reply(session, profileViewOf(accountSessions.requireSignedIn(session)));
+          replyWithProfileOf(session, accountSessions.requireSignedIn(session));
+      case ShowLeaderboard showLeaderboard -> {
+        accountSessions.requireSignedIn(session);
+        participants.reply(session, StatsProjection.leaderboardViewOf(evenings.leaderboard()));
+      }
     }
   }
 
-  private static ProfileView profileViewOf(Account account) {
-    return new ProfileView(account.username(), account.nickname().value(), account.avatar());
+  private void replyWithProfileOf(WebSocketSession session, Account account) {
+    participants.reply(
+        session, StatsProjection.profileViewOf(account, evenings.historyOf(account.id())));
   }
 
   private void signIn(WebSocketSession session, Account account) {

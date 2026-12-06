@@ -9,12 +9,14 @@ import { ShowMomentsContext } from '@/connection/showMoments'
 import { useRoomConnection } from '@/connection/useRoomConnection'
 import { useSiteAdminConnection } from '@/connection/useSiteAdminConnection'
 import { isAdminAreaAddress } from '@/lib/adminArea'
+import { isLeaderboardAddress } from '@/lib/leaderboardAddress'
 import { isProfileAddress } from '@/lib/profileAddress'
 import type { ClientMessageUnion } from '@/generated/messages'
 import { DEFAULT_LOOK } from '@/looks/looks'
 import { LookOfTheScreen } from '@/looks/LookOfTheScreen'
 import { HomePage } from '@/pages/HomePage'
 import { JoinPage } from '@/pages/JoinPage'
+import { LeaderboardPage } from '@/pages/LeaderboardPage'
 import { LobbyPage } from '@/pages/LobbyPage'
 import { MatchPage } from '@/pages/MatchPage'
 import { ProfilePage } from '@/pages/ProfilePage'
@@ -51,6 +53,13 @@ function PlayerAndSpectatorArea() {
       </LookOfTheScreen>
     )
   }
+  if (isLeaderboardAddress()) {
+    return (
+      <LookOfTheScreen look={DEFAULT_LOOK}>
+        <LeaderboardScreen connection={connection} />
+      </LookOfTheScreen>
+    )
+  }
   return (
     <LookOfTheScreen look={connection.room?.look ?? connection.foundRoomLook ?? DEFAULT_LOOK}>
       <PlayerAndSpectatorScreens connection={connection} />
@@ -77,6 +86,20 @@ function ProfileScreen({ connection }: { connection: ReturnType<typeof useRoomCo
       problem={problem}
       onShowProfile={showProfile}
       onSaveProfile={(nickname, avatar) => send({ type: 'saveProfile', nickname, avatar })}
+      {...accountActionsOver(send)}
+    />
+  )
+}
+
+function LeaderboardScreen({ connection }: { connection: ReturnType<typeof useRoomConnection> }) {
+  const { account, leaderboard, problem, send } = connection
+  const showLeaderboard = useCallback(() => send({ type: 'showLeaderboard' }), [send])
+  return (
+    <LeaderboardPage
+      account={account}
+      leaderboard={leaderboard}
+      problem={problem}
+      onShowLeaderboard={showLeaderboard}
       {...accountActionsOver(send)}
     />
   )

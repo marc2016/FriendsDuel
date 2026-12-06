@@ -6,12 +6,15 @@ import de.friendsduel.round.RoundStart;
 import de.friendsduel.round.RoundStarter;
 import de.friendsduel.round.RoundStep;
 import de.friendsduel.round.TimeLimit;
+import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.UUID;
 import java.util.function.Predicate;
 import java.util.stream.Stream;
+import org.jspecify.annotations.Nullable;
 
 public record Match(
     Map<Team, Integer> scores,
@@ -23,9 +26,11 @@ public record Match(
     Pauses pauses,
     boolean roundSkipped,
     List<RoundTally> tallies,
-    List<ScoreCorrection> corrections) {
+    List<ScoreCorrection> corrections,
+    @Nullable UUID evening) {
 
-  // Evenings saved before they kept their rounds and corrections have none of either.
+  // Evenings saved before they kept their rounds and corrections have none of either; those
+  // started before there were accounts have no id and do not count.
   public Match {
     if (tallies == null) {
       tallies = List.of();
@@ -53,7 +58,8 @@ public record Match(
         Pauses.none(),
         false,
         List.of(),
-        List.of());
+        List.of(),
+        eveningIdOf(now, seed));
   }
 
   Match withNextRound(
@@ -70,7 +76,8 @@ public record Match(
         pauses.forNextRound(),
         false,
         tallies,
-        corrections);
+        corrections,
+        evening);
   }
 
   Match withLateJoiner(Nickname player, Team team) {
@@ -119,7 +126,8 @@ public record Match(
         pauses,
         roundSkipped,
         tallies,
-        appended(corrections, new ScoreCorrection(roundIndex, team, amount)));
+        appended(corrections, new ScoreCorrection(roundIndex, team, amount)),
+        evening);
   }
 
   Match withRoundSkipped() {
@@ -133,7 +141,8 @@ public record Match(
         pauses.withoutTurnEndingOnResume(),
         true,
         appended(tallies, new RoundTally(roundIndex, Map.of(), true)),
-        corrections);
+        corrections,
+        evening);
   }
 
   boolean takesPartInTheRound(Nickname player) {
@@ -183,7 +192,8 @@ public record Match(
             pointsOfRound
                 .map(points -> appended(tallies, new RoundTally(roundIndex, points, false)))
                 .orElse(tallies),
-            corrections),
+            corrections,
+            evening),
         step.effects());
   }
 
@@ -198,7 +208,8 @@ public record Match(
         pauses,
         roundSkipped,
         tallies,
-        corrections);
+        corrections,
+        evening);
   }
 
   private Match withPauses(Pauses changedPauses) {
@@ -212,11 +223,18 @@ public record Match(
         changedPauses,
         roundSkipped,
         tallies,
-        corrections);
+        corrections,
+        evening);
   }
 
   private static <T> List<T> appended(List<T> list, T element) {
     return Stream.concat(list.stream(), Stream.of(element)).toList();
+  }
+
+  // Derived like any chance from the seed, so that the same events lead to the same evening. The
+  // seed drawn at random for every start keeps the evenings of the server apart.
+  private static UUID eveningIdOf(Instant start, long seed) {
+    return UUID.nameUUIDFromBytes((start + "/" + seed).getBytes(StandardCharsets.UTF_8));
   }
 
   // Each round draws its chance from its own seed, so that rounds do not repeat each other.

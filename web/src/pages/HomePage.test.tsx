@@ -186,6 +186,23 @@ describe('HomePage', () => {
     ).toHaveAttribute('href', '/profil')
   })
 
+  it('leads a signed-in player to the leaderboard', () => {
+    render(
+      <HomePage
+        {...ACCOUNT_ACTIONS}
+        onOpenRoom={vi.fn()}
+        onFindRoom={vi.fn()}
+        account={{ username: 'marc_l', nickname: 'Marc', avatar: null }}
+      />,
+    )
+
+    expect(
+      within(screen.getByRole('region', { name: 'Konto' })).getByRole('link', {
+        name: 'Bestenliste',
+      }),
+    ).toHaveAttribute('href', '/bestenliste')
+  })
+
   it('shows why the server rejected a registration in the account form', async () => {
     const user = userEvent.setup()
     const { rerender } = render(

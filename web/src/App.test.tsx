@@ -568,6 +568,32 @@ describe('App', () => {
     expect(screen.getByRole('radio', { name: 'Krone' })).toBeChecked()
   })
 
+  it('shows the leaderboard to the signed-in account at the leaderboard address after asking the server for it', () => {
+    window.history.replaceState(null, '', '/bestenliste')
+    window.localStorage.setItem(SIGN_IN_KEY_STORAGE_NAME, 'k3y')
+    render(<App />)
+    act(() => FakeWebSocket.latest.open())
+    act(() =>
+      FakeWebSocket.latest.receive({
+        type: 'signedIn',
+        signInKey: null,
+        username: 'marc_l',
+        nickname: 'Marc',
+        avatar: null,
+      }),
+    )
+    expect(FakeWebSocket.latest.sent).toContainEqual({ type: 'showLeaderboard' })
+
+    act(() =>
+      FakeWebSocket.latest.receive({
+        type: 'leaderboardView',
+        entries: [{ place: 1, nickname: 'Marc', won: 1, played: 2, winRate: 50 }],
+      }),
+    )
+
+    expect(screen.getByRole('table', { name: 'Bestenliste' })).toHaveTextContent('Marc')
+  })
+
   it('shows the profile of the signed-in account at the profile address after asking the server for it', () => {
     window.history.replaceState(null, '', '/profil')
     window.localStorage.setItem(SIGN_IN_KEY_STORAGE_NAME, 'k3y')
@@ -590,6 +616,10 @@ describe('App', () => {
         username: 'marc_l',
         nickname: 'Marc',
         avatar: { ...ANY_AVATAR, hair: 'CROWN' },
+        played: 0,
+        won: 0,
+        winRate: null,
+        history: [],
       }),
     )
 

@@ -24,6 +24,7 @@ import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RoomRegistry;
 import de.friendsduel.round.RoundTypes;
 import de.friendsduel.siteadmin.SiteAdminSignIn;
+import de.friendsduel.stats.Evenings;
 import java.io.IOException;
 import java.net.InetSocketAddress;
 import java.time.Clock;
@@ -88,7 +89,8 @@ class RoomSocketHandlerTest {
           new SiteAdmins(rooms, participants),
           new DeviceOrigins("localhost"),
           mock(Accounts.class),
-          accountSessions);
+          accountSessions,
+          mock(Evenings.class));
 
   @Test
   void aBrokenConnectionDoesNotKeepTheOtherParticipantsFromSeeingChanges() throws Exception {
@@ -537,7 +539,8 @@ class RoomSocketHandlerTest {
         new SiteAdmins(rooms, participantsWithKey),
         new DeviceOrigins("localhost"),
         mock(Accounts.class),
-        mock(AccountSessions.class));
+        mock(AccountSessions.class),
+        mock(Evenings.class));
   }
 
   private void receiveUnchecked(WebSocketSession from, String json) {

@@ -127,9 +127,12 @@ function SignedInAccount({
       className="flex flex-wrap items-center justify-between gap-3 rounded-lg border bg-card p-5 text-card-foreground"
     >
       <p className="min-w-0 break-words">Angemeldet als {account.nickname}</p>
-      <div className="flex gap-3">
+      <div className="flex flex-wrap gap-3">
         <Button asChild variant="secondary">
           <a href="/profil">Profil</a>
+        </Button>
+        <Button asChild variant="secondary">
+          <a href="/bestenliste">Bestenliste</a>
         </Button>
         <Button type="button" variant="secondary" onClick={onSignOut}>
           Abmelden

@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import {
+  addTestRound,
   closeOpenDevices,
   device,
   figureIn,
@@ -184,4 +185,64 @@ test('the account field in the room fits a 360 × 640 phone with readable text, 
   await expectTextContrastOfAtLeast4_5(page)
   await field.getByRole('button', { name: 'Schließen' }).click()
   await expect(playersIn(page, 'Rot')).toHaveText(['Anna'])
+})
+
+test('an evening of two accounts and a guest counts in the profile and on the leaderboard', async ({
+  browser,
+}) => {
+  const usernameOfMarc = uniqueUsername()
+  const usernameOfAnna = uniqueUsername()
+  const marc = await phone(browser)
+  await register(marc, usernameOfMarc, 'geheim12')
+  await expect(account(marc)).toBeVisible()
+  await marc.getByLabel('Spitzname').fill('Marc')
+  await marc.getByRole('radio', { name: 'Rot' }).check()
+  await marc.getByRole('button', { name: 'Raum eröffnen' }).click()
+  const anna = await phone(browser)
+  await register(anna, usernameOfAnna, 'geheim12')
+  await expect(account(anna)).toBeVisible()
+  await followInvitation(anna, marc)
+  await joinRoom(anna, 'Anna', 'Rot')
+  const ben = await phone(browser)
+  await followInvitation(ben, marc)
+  await joinRoom(ben, 'Ben', 'Blau')
+  await expect(playersIn(marc, 'Blau')).toHaveText(['Ben'])
+  await addTestRound(marc, 30)
+  await marc.getByRole('button', { name: 'Abend starten' }).click()
+  await marc.getByRole('button', { name: 'Buzzer' }).click()
+  await expect(marc.getByRole('heading', { name: 'Rot gewinnt' })).toBeVisible()
+
+  await marc.goto('/profil')
+
+  const evenings = marc.getByRole('region', { name: 'Abende' })
+  await expect(evenings).toContainText('1 gespielt')
+  await expect(evenings).toContainText('1 gewonnen')
+  await expect(evenings).toContainText('100 % Siegquote')
+  const entry = marc.getByRole('list', { name: 'Verlauf' }).getByRole('listitem')
+  await expect(entry).toContainText('Team Rot')
+  await expect(entry).toContainText('gewonnen')
+  await expect(entry).toContainText('30 : 0')
+  await expect(entry).toContainText('Rot: Marc, Anna')
+  await expect(entry).toContainText('Blau: Ben')
+  await expectNoHorizontalScrolling(marc)
+  await expectTextContrastOfAtLeast4_5(marc)
+
+  await marc.getByRole('link', { name: 'Zur Bestenliste' }).click()
+
+  const leaderboard = marc.getByRole('table', { name: 'Bestenliste' })
+  await expect(leaderboard.getByRole('row', { name: usernameOfMarc })).toContainText('100 %')
+  await expect(leaderboard.getByRole('row', { name: usernameOfAnna })).toContainText('100 %')
+  await expectNoHorizontalScrolling(marc)
+  await expectTextContrastOfAtLeast4_5(marc)
+})
+
+test('the leaderboard offers a visitor who is not signed in to sign in, fitting a 360 × 640 phone', async ({
+  page,
+}) => {
+  await page.goto('/bestenliste')
+
+  await expect(page.getByRole('form', { name: 'Konto' })).toBeVisible()
+  await expect(page.getByRole('table', { name: 'Bestenliste' })).toBeHidden()
+  await expectNoHorizontalScrolling(page)
+  await expectTextContrastOfAtLeast4_5(page)
 })

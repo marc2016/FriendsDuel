@@ -7,6 +7,7 @@ import de.friendsduel.ArtificialTime;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
@@ -88,6 +89,29 @@ class RoomRegistryTest {
     Room unchanged = registry.change(code, room -> room);
 
     assertThat(unchanged.lastActivityAt()).isEqualTo(opening);
+  }
+
+  @Test
+  void showsEveryChangeOfARoomBeforeAndAfterToTheHookBeforeTheRoomIsSaved() {
+    var store = new InMemoryRoomStore();
+    var seenByTheHook = new ArrayList<String>();
+    var registry =
+        new RoomRegistry(
+            store,
+            Clock.systemUTC(),
+            (before, after) ->
+                seenByTheHook.add(
+                    before.players().size()
+                        + " -> "
+                        + after.players().size()
+                        + ", saved with "
+                        + store.all().getFirst().room().players().size()));
+    String code = registry.open(new Nickname("Anna"), Team.RED, null).code();
+
+    registry.change(code, room -> room.joinedBy(new Nickname("Ben"), Team.BLUE));
+
+    assertThat(seenByTheHook).containsExactly("1 -> 2, saved with 1");
+    assertThat(store.all().getFirst().room().players()).hasSize(2);
   }
 
   private static final class StoreHoldingAnUnreadableRoom implements RoomStore {

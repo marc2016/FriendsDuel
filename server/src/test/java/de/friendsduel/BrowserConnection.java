@@ -21,6 +21,14 @@ import tools.jackson.databind.json.JsonMapper;
 final class BrowserConnection implements AutoCloseable {
 
   private static final JsonMapper JSON = JsonMapper.builder().build();
+  private static final String SHOW_PROFILE =
+      """
+      {"type":"showProfile"}
+      """;
+  private static final String SHOW_LEADERBOARD =
+      """
+      {"type":"showLeaderboard"}
+      """;
 
   private final BlockingQueue<String> received;
   private final List<String> everythingReceived = new ArrayList<>();
@@ -159,11 +167,23 @@ final class BrowserConnection implements AutoCloseable {
   }
 
   JsonNode showProfile() throws Exception {
-    send(
-        """
-        {"type":"showProfile"}
-        """);
+    send(SHOW_PROFILE);
     return nextMessage();
+  }
+
+  JsonNode showProfileWaitingForIt() throws Exception {
+    send(SHOW_PROFILE);
+    return nextMessageOfType("profileView");
+  }
+
+  JsonNode showLeaderboard() throws Exception {
+    send(SHOW_LEADERBOARD);
+    return nextMessage();
+  }
+
+  JsonNode showLeaderboardWaitingForIt() throws Exception {
+    send(SHOW_LEADERBOARD);
+    return nextMessageOfType("leaderboardView");
   }
 
   JsonNode signOut() throws Exception {
@@ -366,6 +386,14 @@ final class BrowserConnection implements AutoCloseable {
   JsonNode nextViewOfARound() throws Exception {
     JsonNode view = nextView();
     while (!view.get("phase").asString().equals("ROUND")) {
+      view = nextView();
+    }
+    return view;
+  }
+
+  JsonNode nextViewIn(String phase) throws Exception {
+    JsonNode view = nextView();
+    while (!view.get("phase").asString().equals(phase)) {
       view = nextView();
     }
     return view;

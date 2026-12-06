@@ -111,6 +111,7 @@ function renderMatchSeenBy(
     phase: 'ROUND',
     serverTime: 1_000_000,
     maxPlayers: 12,
+    look: 'primetime',
     playlist: [{ roundType: 'surveyBoard', settings: {}, multiplier: 1 }],
     roundTypes: [],
     teams: [

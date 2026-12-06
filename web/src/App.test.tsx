@@ -14,6 +14,7 @@ const LOBBY_OF_ANNA_AND_BEN: RoomView = {
   phase: 'LOBBY',
   serverTime: 0,
   maxPlayers: 12,
+  look: 'primetime',
   match: null,
   playlist: [],
   roundTypes: [],
@@ -205,6 +206,7 @@ describe('App', () => {
         phase: 'LOBBY',
         serverTime: 0,
         maxPlayers: 12,
+        look: 'primetime',
         match: null,
         playlist: [],
         roundTypes: [],
@@ -292,7 +294,7 @@ describe('App', () => {
     await user.type(screen.getByLabelText('Raum-Code'), 'k7pqm')
     await user.click(screen.getByRole('button', { name: 'Raum suchen' }))
     expect(FakeWebSocket.latest.sent).toEqual([{ type: 'findRoom', code: 'k7pqm' }])
-    act(() => FakeWebSocket.latest.receive({ type: 'roomFound', code: 'K7PQM' }))
+    act(() => FakeWebSocket.latest.receive({ type: 'roomFound', code: 'K7PQM', look: 'primetime' }))
 
     expect(screen.getByRole('heading', { name: 'Raum K7PQM' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Beitreten' })).toBeInTheDocument()
@@ -305,7 +307,7 @@ describe('App', () => {
 
     act(() => FakeWebSocket.latest.open())
     expect(FakeWebSocket.latest.sent).toEqual([{ type: 'findRoom', code: 'K7PQM' }])
-    act(() => FakeWebSocket.latest.receive({ type: 'roomFound', code: 'K7PQM' }))
+    act(() => FakeWebSocket.latest.receive({ type: 'roomFound', code: 'K7PQM', look: 'primetime' }))
 
     expect(screen.getByRole('heading', { name: 'Raum K7PQM' })).toBeInTheDocument()
     expect(screen.queryByLabelText('Raum-Code')).not.toBeInTheDocument()
@@ -334,7 +336,7 @@ describe('App', () => {
       FakeWebSocket.latest.receive({ type: 'rejected', message: 'Diesen Raum gibt es nicht.' }),
     )
 
-    act(() => FakeWebSocket.latest.receive({ type: 'roomFound', code: 'K7PQM' }))
+    act(() => FakeWebSocket.latest.receive({ type: 'roomFound', code: 'K7PQM', look: 'primetime' }))
 
     expect(screen.getByRole('heading', { name: 'Raum K7PQM' })).toBeInTheDocument()
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
@@ -343,7 +345,7 @@ describe('App', () => {
   it('joins the found room with nickname, team and figure and then shows its lobby', async () => {
     const user = userEvent.setup()
     render(<App />)
-    act(() => FakeWebSocket.latest.receive({ type: 'roomFound', code: 'K7PQM' }))
+    act(() => FakeWebSocket.latest.receive({ type: 'roomFound', code: 'K7PQM', look: 'primetime' }))
 
     await user.type(screen.getByLabelText('Spitzname'), 'Ben')
     await user.click(screen.getByRole('radio', { name: 'Zylinder' }))
@@ -368,7 +370,7 @@ describe('App', () => {
   it('shows the found room as a spectator view without nickname or team once the visitor chooses to watch', async () => {
     const user = userEvent.setup()
     render(<App />)
-    act(() => FakeWebSocket.latest.receive({ type: 'roomFound', code: 'K7PQM' }))
+    act(() => FakeWebSocket.latest.receive({ type: 'roomFound', code: 'K7PQM', look: 'primetime' }))
 
     await user.click(screen.getByRole('button', { name: 'Zuschauen' }))
     expect(FakeWebSocket.latest.sent).toEqual([{ type: 'watchRoom', code: 'K7PQM' }])
@@ -380,7 +382,7 @@ describe('App', () => {
 
   it('stays on the join page and shows the reason when joining is rejected', () => {
     render(<App />)
-    act(() => FakeWebSocket.latest.receive({ type: 'roomFound', code: 'K7PQM' }))
+    act(() => FakeWebSocket.latest.receive({ type: 'roomFound', code: 'K7PQM', look: 'primetime' }))
 
     act(() =>
       FakeWebSocket.latest.receive({
@@ -424,7 +426,7 @@ describe('App', () => {
   it('asks the server to leave the room and returns to the start page once the server confirms', async () => {
     const user = userEvent.setup()
     render(<App />)
-    act(() => FakeWebSocket.latest.receive({ type: 'roomFound', code: 'K7PQM' }))
+    act(() => FakeWebSocket.latest.receive({ type: 'roomFound', code: 'K7PQM', look: 'primetime' }))
     act(() => FakeWebSocket.latest.receive(LOBBY_OF_ANNA_AND_BEN))
 
     await user.click(screen.getByRole('button', { name: 'Raum verlassen' }))
@@ -497,7 +499,7 @@ describe('App', () => {
   it('watches the same room again by itself after losing the connection and shows its current state', async () => {
     const user = userEvent.setup()
     render(<App />)
-    act(() => FakeWebSocket.latest.receive({ type: 'roomFound', code: 'K7PQM' }))
+    act(() => FakeWebSocket.latest.receive({ type: 'roomFound', code: 'K7PQM', look: 'primetime' }))
     await user.click(screen.getByRole('button', { name: 'Zuschauen' }))
     vi.useFakeTimers()
     try {
@@ -520,7 +522,7 @@ describe('App', () => {
     const user = userEvent.setup()
     window.localStorage.setItem(SESSION_KEY_STORAGE_NAME, 's3cret')
     const firstVisit = render(<App />)
-    act(() => FakeWebSocket.latest.receive({ type: 'roomFound', code: 'K7PQM' }))
+    act(() => FakeWebSocket.latest.receive({ type: 'roomFound', code: 'K7PQM', look: 'primetime' }))
     await user.click(screen.getByRole('button', { name: 'Zuschauen' }))
     firstVisit.unmount()
 
@@ -661,7 +663,7 @@ describe('App', () => {
   it('asks only once to watch when the visitor chooses to watch while the connection is still being established', async () => {
     const user = userEvent.setup()
     render(<App />)
-    act(() => FakeWebSocket.latest.receive({ type: 'roomFound', code: 'K7PQM' }))
+    act(() => FakeWebSocket.latest.receive({ type: 'roomFound', code: 'K7PQM', look: 'primetime' }))
     FakeWebSocket.latest.readyState = FakeWebSocket.CONNECTING
 
     await user.click(screen.getByRole('button', { name: 'Zuschauen' }))
@@ -1194,7 +1196,7 @@ describe('App', () => {
   it('tells a spectator view about a correction of the score in large', async () => {
     const user = userEvent.setup()
     render(<App />)
-    act(() => FakeWebSocket.latest.receive({ type: 'roomFound', code: 'K7PQM' }))
+    act(() => FakeWebSocket.latest.receive({ type: 'roomFound', code: 'K7PQM', look: 'primetime' }))
     await user.click(screen.getByRole('button', { name: 'Zuschauen' }))
     act(() => FakeWebSocket.latest.receive(seenBy(ROUND_OF_ANNA_AND_BEN, 'nobody')))
 
@@ -1276,7 +1278,7 @@ describe('App', () => {
   it('plays the show moments on a spectator view as on the phones', async () => {
     const user = userEvent.setup()
     render(<App />)
-    act(() => FakeWebSocket.latest.receive({ type: 'roomFound', code: 'K7PQM' }))
+    act(() => FakeWebSocket.latest.receive({ type: 'roomFound', code: 'K7PQM', look: 'primetime' }))
     await user.click(screen.getByRole('button', { name: 'Zuschauen' }))
     act(() => FakeWebSocket.latest.receive(seenBy(RESULT_WITH_RED_AT_30, 'nobody')))
 
@@ -1391,7 +1393,7 @@ describe('App', () => {
   it('announces the round with a band on a spectator view as on the phones', async () => {
     const user = userEvent.setup()
     render(<App />)
-    act(() => FakeWebSocket.latest.receive({ type: 'roomFound', code: 'K7PQM' }))
+    act(() => FakeWebSocket.latest.receive({ type: 'roomFound', code: 'K7PQM', look: 'primetime' }))
     await user.click(screen.getByRole('button', { name: 'Zuschauen' }))
     act(() => FakeWebSocket.latest.receive(seenBy(ROUND_OF_ANNA_AND_BEN, 'nobody')))
 
@@ -1557,6 +1559,158 @@ describe('App', () => {
     } finally {
       vi.useRealTimers()
     }
+  })
+})
+
+describe('look of the screens', () => {
+  beforeEach(() => {
+    vi.stubGlobal('WebSocket', FakeWebSocket)
+  })
+
+  afterEach(() => {
+    window.history.replaceState(null, '', '/')
+    window.localStorage.clear()
+    vi.unstubAllGlobals()
+    delete document.documentElement.dataset.look
+  })
+
+  function shownLook() {
+    return document.documentElement.dataset.look
+  }
+
+  it('shows the look of the room on every screen of the room', () => {
+    render(<App />)
+
+    act(() => FakeWebSocket.latest.receive({ ...LOBBY_OF_ANNA_AND_BEN, look: 'comic-pop' }))
+
+    expect(shownLook()).toBe('comic-pop')
+  })
+
+  it('puts the screens of a room in Comic-Pop in front of the stage backdrop of Comic-Pop', () => {
+    render(<App />)
+
+    act(() => FakeWebSocket.latest.receive({ ...LOBBY_OF_ANNA_AND_BEN, look: 'comic-pop' }))
+
+    expect(screen.getByTestId('look-backdrop')).toHaveAttribute('data-backdrop', 'comic-pop')
+  })
+
+  it('leaves the look and the stage backdrop untouched when the room sends the same look again', () => {
+    render(<App />)
+    act(() => FakeWebSocket.latest.receive({ ...LOBBY_OF_ANNA_AND_BEN, look: 'comic-pop' }))
+    const backdrop = screen.getByTestId('look-backdrop')
+    const changesOfTheRoot: MutationRecord[] = []
+    const observer = new MutationObserver((records) => changesOfTheRoot.push(...records))
+    observer.observe(document.documentElement, { attributes: true })
+
+    act(() => FakeWebSocket.latest.receive({ ...LOBBY_OF_ANNA_AND_BEN, look: 'comic-pop' }))
+
+    changesOfTheRoot.push(...observer.takeRecords())
+    observer.disconnect()
+    expect(changesOfTheRoot).toEqual([])
+    expect(screen.getByTestId('look-backdrop')).toBe(backdrop)
+    expect(shownLook()).toBe('comic-pop')
+  })
+
+  it('shows the join page of a room in the look of that room', () => {
+    window.history.replaceState(null, '', '/r/K7PQM')
+    render(<App />)
+
+    act(() => FakeWebSocket.latest.open())
+    act(() => FakeWebSocket.latest.receive({ type: 'roomFound', code: 'K7PQM', look: 'comic-pop' }))
+
+    expect(screen.getByRole('heading', { name: 'Raum K7PQM' })).toBeInTheDocument()
+    expect(shownLook()).toBe('comic-pop')
+  })
+
+  it('shows Primetime when the invitation link points to a room that does not exist', () => {
+    window.history.replaceState(null, '', '/r/NOROOM')
+    render(<App />)
+
+    act(() => FakeWebSocket.latest.open())
+    act(() =>
+      FakeWebSocket.latest.receive({ type: 'rejected', message: 'Diesen Raum gibt es nicht.' }),
+    )
+
+    expect(screen.getByRole('alert')).toHaveTextContent('Diesen Raum gibt es nicht.')
+    expect(shownLook()).toBe('primetime')
+  })
+
+  it('shows the start page in Primetime once the player left a room in Comic-Pop', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    act(() => FakeWebSocket.latest.receive({ type: 'roomFound', code: 'K7PQM', look: 'comic-pop' }))
+    act(() => FakeWebSocket.latest.receive({ ...LOBBY_OF_ANNA_AND_BEN, look: 'comic-pop' }))
+
+    await user.click(screen.getByRole('button', { name: 'Raum verlassen' }))
+    act(() => FakeWebSocket.latest.receive({ type: 'roomLeft' }))
+
+    expect(screen.getByRole('button', { name: 'Raum eröffnen' })).toBeInTheDocument()
+    expect(shownLook()).toBe('primetime')
+  })
+
+  it('shows a spectator view of a room in Comic-Pop in Comic-Pop', () => {
+    window.history.replaceState(null, '', '/r/K7PQM/zuschauen')
+    render(<App />)
+
+    act(() => FakeWebSocket.latest.open())
+    act(() =>
+      FakeWebSocket.latest.receive({
+        ...seenBy(LOBBY_OF_ANNA_AND_BEN, 'nobody'),
+        look: 'comic-pop',
+      }),
+    )
+
+    expect(screen.getByRole('main', { name: 'Zuschaueransicht' })).toBeInTheDocument()
+    expect(shownLook()).toBe('comic-pop')
+  })
+
+  it('keeps no look of its own and waits after a reload for the look the room sends', () => {
+    const firstVisit = render(<App />)
+    act(() => FakeWebSocket.latest.receive({ type: 'seatGranted', sessionKey: 's3cret' }))
+    act(() => FakeWebSocket.latest.receive({ ...LOBBY_OF_ANNA_AND_BEN, look: 'comic-pop' }))
+    firstVisit.unmount()
+    delete document.documentElement.dataset.look
+
+    render(<App />)
+
+    expect(shownLook()).toBe('primetime')
+    expect(Object.keys(window.localStorage)).toEqual([SESSION_KEY_STORAGE_NAME])
+  })
+
+  it('asks the server for Comic-Pop when the room admin chooses it in the section Raum of the settings menu', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    act(() => FakeWebSocket.latest.receive(LOBBY_OF_ANNA_AND_BEN_SEEN_BY_ANNA))
+    await user.click(screen.getByRole('button', { name: 'Einstellungen' }))
+
+    await user.click(screen.getByRole('radio', { name: 'Comic-Pop' }))
+
+    expect(FakeWebSocket.latest.sent).toEqual([{ type: 'setRoomLook', look: 'comic-pop' }])
+  })
+
+  it('gives a player without the role room admin no way to choose a look of their own', () => {
+    render(<App />)
+
+    act(() => FakeWebSocket.latest.receive({ ...LOBBY_OF_ANNA_AND_BEN, look: 'comic-pop' }))
+
+    expect(screen.queryByRole('button', { name: 'Einstellungen' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('radio', { name: 'Primetime' })).not.toBeInTheDocument()
+    expect(shownLook()).toBe('comic-pop')
+  })
+
+  it('shows the start page in Primetime', () => {
+    render(<App />)
+
+    expect(screen.getByRole('button', { name: 'Raum eröffnen' })).toBeInTheDocument()
+    expect(shownLook()).toBe('primetime')
+  })
+
+  it('shows the admin area in Primetime', () => {
+    window.history.replaceState(null, '', '/admin')
+    render(<App />)
+
+    expect(screen.getByLabelText('Geheimnis')).toBeInTheDocument()
+    expect(shownLook()).toBe('primetime')
   })
 })
 

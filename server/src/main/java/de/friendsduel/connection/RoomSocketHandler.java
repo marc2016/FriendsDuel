@@ -33,6 +33,7 @@ import de.friendsduel.protocol.ServerMessage;
 import de.friendsduel.protocol.SetMaxPlayers;
 import de.friendsduel.protocol.SetMultiplier;
 import de.friendsduel.protocol.SetPlaylistEntrySettings;
+import de.friendsduel.protocol.SetRoomLook;
 import de.friendsduel.protocol.SignInAsSiteAdmin;
 import de.friendsduel.protocol.SkipRound;
 import de.friendsduel.protocol.StartMatch;
@@ -161,8 +162,10 @@ class RoomSocketHandler extends TextWebSocketHandler {
         Room room = rooms.open(nickname, openRoom.team(), openRoom.avatar());
         inTurnOf(room.code(), () -> takeSeat(session, room, nickname));
       }
-      case FindRoom findRoom ->
-          participants.reply(session, new RoomFound(rooms.find(findRoom.code()).code()));
+      case FindRoom findRoom -> {
+        Room found = rooms.find(findRoom.code());
+        participants.reply(session, new RoomFound(found.code(), found.look()));
+      }
       case JoinRoom joinRoom -> {
         participants.requireInNoRoom(session);
         var nickname = new Nickname(joinRoom.nickname());
@@ -215,6 +218,9 @@ class RoomSocketHandler extends TextWebSocketHandler {
           changeRoomOf(
               session,
               (room, requester) -> room.withMaxPlayersSetBy(requester, setMaxPlayers.maxPlayers()));
+      case SetRoomLook setRoomLook ->
+          changeRoomOf(
+              session, (room, requester) -> room.withLookSetBy(requester, setRoomLook.look()));
       case AddPlaylistEntry addPlaylistEntry ->
           changeRoomOf(
               session,

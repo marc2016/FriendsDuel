@@ -11,6 +11,7 @@ const roomInRoundBreak: RoomView = {
   phase: 'ROUND_BREAK',
   serverTime: 0,
   maxPlayers: 12,
+  look: 'primetime',
   playlist: [
     { roundType: 'testRound', settings: { points: 10 }, multiplier: 1 },
     { roundType: 'testRound', settings: { points: 40 }, multiplier: 1 },

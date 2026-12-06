@@ -4,9 +4,11 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import type { RoomView } from '@/generated/messages'
 import { invitationLink } from '@/lib/invitation'
+import { LOOKS, type LookId } from '@/looks/looks'
 
 export type RoomControls = {
   onSetMaxPlayers: (maxPlayers: number) => void
+  onSetRoomLook: (look: LookId) => void
   onCloseRoom: () => void
 }
 
@@ -38,8 +40,39 @@ export function RoomSection({ room, controls }: RoomSectionProps) {
           onApply={controls.onSetMaxPlayers}
         />
       )}
+      <LookChoice look={room.look} onChoose={controls.onSetRoomLook} />
       <CloseRoom code={room.code} onClose={controls.onCloseRoom} />
     </div>
+  )
+}
+
+type LookChoiceProps = {
+  look: LookId
+  onChoose: (look: LookId) => void
+}
+
+function LookChoice({ look, onChoose }: LookChoiceProps) {
+  return (
+    <fieldset className="flex flex-col gap-2">
+      <legend className="mb-2 text-sm font-medium">Look</legend>
+      <div className="grid grid-cols-2 gap-3">
+        {Object.values(LOOKS).map((choice) => (
+          <label
+            key={choice.id}
+            className="relative flex h-12 items-center justify-center rounded-md border-2 border-input font-semibold has-checked:border-primary has-checked:bg-primary has-checked:text-primary-foreground has-focus-visible:ring-2 has-focus-visible:ring-ring"
+          >
+            <input
+              type="radio"
+              name="look"
+              className="absolute inset-0 cursor-pointer opacity-0"
+              checked={look === choice.id}
+              onChange={() => onChoose(choice.id)}
+            />
+            {choice.name}
+          </label>
+        ))}
+      </div>
+    </fieldset>
   )
 }
 

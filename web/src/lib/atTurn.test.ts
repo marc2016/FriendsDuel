@@ -8,6 +8,7 @@ function roomInRound(round: Partial<RoundView> = {}, match: Partial<MatchView> =
     phase: 'ROUND',
     serverTime: 0,
     maxPlayers: 12,
+    look: 'primetime',
     playlist: [],
     roundTypes: [],
     teams: [],

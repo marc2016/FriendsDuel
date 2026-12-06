@@ -11,6 +11,7 @@ const room: RoomView = {
   phase: 'LOBBY',
   serverTime: 0,
   maxPlayers: 12,
+  look: 'primetime',
   match: null,
   playlist: [],
   roundTypes: [],

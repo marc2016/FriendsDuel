@@ -183,7 +183,7 @@ Wer mitspielen will, öffnet in einem anderen Browser oder in einem privaten Fen
 
 Der Raum-Admin verwaltet den Raum über den Knopf „Einstellungen“, den er in jeder Phase hat. Das Menü hat fünf Abschnitte:
 
-- **Raum:** Raum-Code und Einladungslink, in der Lobby die Zahl der Spielerplätze, und „Raum schließen“ nach einer Rückfrage; alle landen dann mit einer Meldung auf der Startseite.
+- **Raum:** Raum-Code und Einladungslink, in der Lobby die Zahl der Spielerplätze, der Look des Raums, und „Raum schließen“ nach einer Rückfrage; alle landen dann mit einer Meldung auf der Startseite. Als Look stehen „Primetime“ und „Comic-Pop“ zur Wahl, der aktuelle ist markiert. Der Look gilt in jeder Phase, auch mitten in einer Runde, ohne dass sich an Punkten, Zeit oder Spielzug etwas ändert: Fernseher, Handys und Zuschaueransichten des Raums wechseln sofort, ohne Neuladen, und wer später beitritt oder sich neu verbindet, sieht gleich den aktuellen Look. Ein neuer Raum beginnt mit Primetime, der Server speichert den Look mit dem Raum, und kein Gerät wählt einen eigenen. Startseite und Admin-Bereich zeigen immer Primetime, die Beitrittsseite zeigt den Look des Raums.
 - **Playlist:** in der Lobby Rundentyp wählen und „Zur Playlist hinzufügen“ drücken; Einträge lassen sich verschieben, entfernen und mit einem Multiplikator von ×1 bis ×5 versehen. Während des Abends steht die Playlist fest.
 - **Spiele:** die Einstellungen jeder Runde der Playlist, in der Lobby änderbar.
 - **Spieler:** Spieler ins andere Team verschieben (nicht während einer Runde), entfernen und zum Raum-Admin machen.

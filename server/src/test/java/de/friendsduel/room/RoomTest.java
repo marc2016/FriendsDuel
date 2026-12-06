@@ -1892,6 +1892,44 @@ class RoomTest {
   }
 
   @Test
+  void aNewRoomHasTheLookPrimetime() {
+    Room room = Room.openedBy("ABCDE", ANNA, Team.RED);
+
+    assertThat(room.look()).isEqualTo(RoomLook.PRIMETIME);
+  }
+
+  @Test
+  void theRoomAdminChoosesComicPopForARoomInPrimetime() {
+    Room room = Room.openedBy("ABCDE", ANNA, Team.RED);
+
+    Room inComicPop = room.withLookSetBy(ANNA, RoomLook.COMIC_POP);
+
+    assertThat(inComicPop.look()).isEqualTo(RoomLook.COMIC_POP);
+  }
+
+  @Test
+  void aPlayerWithoutTheRoleRoomAdminCannotChangeTheLookAndPrimetimeStays() {
+    Room room = Room.openedBy("ABCDE", ANNA, Team.RED).joinedBy(BEN, Team.BLUE);
+
+    assertThatThrownBy(() -> room.withLookSetBy(BEN, RoomLook.COMIC_POP))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Das darf nur der Raum-Admin.");
+    assertThat(room.look()).isEqualTo(RoomLook.PRIMETIME);
+  }
+
+  @Test
+  void theRoomAdminChangesTheLookDuringARoundWhichRunsOnWithTheSameScoresTimeAndTurn() {
+    Room round = annaAnsweringInRecordingRound();
+
+    Room inComicPop = round.withLookSetBy(ANNA, RoomLook.COMIC_POP);
+
+    assertThat(inComicPop.look()).isEqualTo(RoomLook.COMIC_POP);
+    assertThat(inComicPop.phase()).isEqualTo(RoomPhase.ROUND);
+    assertThat(inComicPop.match()).isEqualTo(round.match());
+    assertThat(inComicPop.roundTimeLimit()).isEqualTo(round.roundTimeLimit());
+  }
+
+  @Test
   void theRoomAdminHandsTheRoleToAConnectedPlayerAndStaysOnTheSeatAsAnOrdinaryPlayer() {
     var marc = new Nickname("Marc");
     Room room = Room.openedBy("ABCDE", ANNA, Team.RED).joinedBy(marc, Team.BLUE);

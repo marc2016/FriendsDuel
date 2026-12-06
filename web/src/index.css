@@ -318,6 +318,67 @@
   --figure-shadow: rgb(0 0 0 / 0.45);
 }
 
+[data-look='comic-pop'] {
+  color-scheme: light;
+  --background: #ffd23f;
+  --foreground: #111111;
+  --card: #ffffff;
+  --card-foreground: #111111;
+  --primary: #d62828;
+  --primary-foreground: #ffffff;
+  --secondary: #ffffff;
+  --secondary-foreground: #111111;
+  --muted: #fff3c4;
+  --muted-foreground: #4a3b00;
+  --destructive: #b00020;
+  --border: #111111;
+  --input: var(--border);
+  --ring: #1d4ed8;
+  --ink: #111111;
+  --outline: var(--ink);
+  --gold: #a4161a;
+  --amber: #f77f00;
+  --team-red: #e63946;
+  --team-red-soft: #a4161a;
+  --team-red-deep: #ffe1e1;
+  --team-blue: #1d6fe0;
+  --team-blue-soft: #0b4aa8;
+  --team-blue-deep: #dceaff;
+  --font-display: 'Lilita One', 'Arial Rounded MT Bold', 'Trebuchet MS', sans-serif;
+  --font-sans: 'Nunito', ui-rounded, 'Segoe UI', Roboto, sans-serif;
+  --frame-width: 3px;
+  --frame-top: #111111;
+  --frame-right: #111111;
+  --frame-bottom: #111111;
+  --frame-left: #111111;
+  --frame-quiet-top: #111111;
+  --frame-quiet-side: #111111;
+  --frame-quiet-bottom: #111111;
+  --panel: var(--card);
+  --panel-quiet: #fff8dc;
+  --panel-shadow: 6px 6px 0 #111111;
+  --drop-shadow: 4px 4px 0 #111111;
+  --glow: rgb(255 255 255 / 0);
+  --glow-soft: rgb(255 255 255 / 0);
+  --gloss-light: rgb(255 255 255 / 0.5);
+  --gloss-light-soft: rgb(255 255 255 / 0.25);
+  --gloss-faint: rgb(255 255 255 / 0);
+  --gloss-shade: rgb(0 0 0 / 0.25);
+  --gloss-gold-rim: rgb(0 0 0 / 0.6);
+  --buzzer-rim: rgb(0 0 0 / 0.6);
+  --spotlight: rgb(255 255 255 / 0.35);
+  --winner-light: rgb(255 255 255 / 0.5);
+  --winner-light-soft: rgb(255 255 255 / 0.15);
+  --show-number: #ffffff;
+  --show-number-glow: 0.06em 0.06em 0 #111111;
+  --show-number-stroke: 0.04em #111111;
+  --sticker-tilt: -2deg;
+  --figure-outline: #111111;
+  --figure-outline-width: 3px;
+  --figure-light: drop-shadow(0 0 0 rgb(0 0 0 / 0));
+  --figure-shadow: rgb(0 0 0 / 0.6);
+}
+
 @layer base {
   * {
     border-color: var(--border);
@@ -548,5 +609,15 @@
     bottom: 23%;
     height: 2px;
     background: linear-gradient(90deg, transparent, rgb(242 205 107 / 0.55), transparent);
+  }
+}
+
+/* The stage of Comic-Pop: a yellow ground with halftone dots below a burst of rays. Only this
+   backdrop knows these colours. */
+@layer components {
+  .comic-pop-backdrop {
+    background:
+      radial-gradient(circle, rgb(17 17 17 / 0.14) 1.5px, transparent 2px) 0 0 / 14px 14px,
+      repeating-conic-gradient(from 0deg at 50% 40%, #ffdf6b 0deg 9deg, #ffd23f 9deg 18deg);
   }
 }

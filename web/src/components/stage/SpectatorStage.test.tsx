@@ -15,6 +15,7 @@ function roundOf(roundType: string, content: RoundContent): RoomView {
     phase: 'ROUND',
     serverTime: 1_000_000,
     maxPlayers: 12,
+    look: 'primetime',
     playlist: [],
     roundTypes: [],
     teams: [

@@ -16,7 +16,12 @@ import {
   moveToSpectatorAddressOf,
   watchedRoomCode,
 } from '@/lib/invitation'
-import type { ClientMessageUnion, RoomView, ServerMessageUnion } from '@/generated/messages'
+import type {
+  ClientMessageUnion,
+  RoomFound,
+  RoomView,
+  ServerMessageUnion,
+} from '@/generated/messages'
 
 // A change of the room may come from anyone, so it leaves a rejection of the viewer's action shown.
 function changesTheRoom(message: ServerMessageUnion) {
@@ -37,7 +42,7 @@ export function useRoomConnection() {
   const [showMoments, setShowMoments] = useState<NumberedShowMoment[]>([])
   const [entrances, setEntrances] = useState<Entrances>(NO_ENTRANCES)
   const [previousScores, setPreviousScores] = useState<PreviousScores>({})
-  const [foundRoomCode, setFoundRoomCode] = useState<string>()
+  const [foundRoom, setFoundRoom] = useState<RoomFound>()
   const [problem, setProblem] = useState<string>()
   const [notice, setNotice] = useState<string>()
   const shownStage = useRef<string>(undefined)
@@ -87,7 +92,7 @@ export function useRoomConnection() {
       const forgetShownRoom = () => {
         previousView = undefined
         setRoom(null)
-        setFoundRoomCode(undefined)
+        setFoundRoom(undefined)
       }
       const forgetRoom = () => {
         forgetSessionKey()
@@ -130,7 +135,7 @@ export function useRoomConnection() {
         } else if (message.type === 'seatGranted') {
           rememberSessionKey(message.sessionKey)
         } else if (message.type === 'roomFound') {
-          setFoundRoomCode(message.code)
+          setFoundRoom(message)
         } else if (message.type === 'roomLeft') {
           forgetRoom()
         } else if (message.type === 'removedFromRoom') {
@@ -183,7 +188,8 @@ export function useRoomConnection() {
     showMoments,
     entrances,
     previousScores,
-    foundRoomCode,
+    foundRoomCode: foundRoom?.code,
+    foundRoomLook: foundRoom?.look,
     problem,
     notice,
     watchedCode,

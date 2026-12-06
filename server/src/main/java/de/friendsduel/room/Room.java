@@ -31,7 +31,8 @@ public record Room(
     Match match,
     Instant openedAt,
     Instant lastActivityAt,
-    Integer maxPlayers) {
+    Integer maxPlayers,
+    RoomLook look) {
 
   private static final int MIN_PLAYERS = 2;
   private static final int MAX_PLAYERS = 12;
@@ -40,10 +41,14 @@ public record Room(
   private static final Duration ADMIN_ABSENCE_LIMIT = Duration.ofMinutes(2);
   private static final Duration ABANDONMENT_LIMIT = Duration.ofHours(24);
 
-  // Rooms saved before they kept their number of places have twelve.
+  // Rooms saved before they kept their number of places have twelve, and those saved before they
+  // had a look, or with a look no longer offered, have Primetime.
   public Room {
     if (maxPlayers == null) {
       maxPlayers = MAX_PLAYERS;
+    }
+    if (look == null) {
+      look = RoomLook.PRIMETIME;
     }
   }
 
@@ -61,7 +66,8 @@ public record Room(
         null,
         null,
         null,
-        MAX_PLAYERS);
+        MAX_PLAYERS,
+        RoomLook.PRIMETIME);
   }
 
   Room withOpenedAndLastActiveAt(Instant moment) {
@@ -74,7 +80,8 @@ public record Room(
         match,
         moment,
         moment,
-        maxPlayers);
+        maxPlayers,
+        look);
   }
 
   Room withLastActivityAt(Instant moment) {
@@ -87,7 +94,8 @@ public record Room(
         match,
         openedAt,
         moment,
-        maxPlayers);
+        maxPlayers,
+        look);
   }
 
   public Room joinedBy(Nickname nickname, Team team) {
@@ -133,7 +141,23 @@ public record Room(
         match,
         openedAt,
         lastActivityAt,
-        changedMaxPlayers);
+        changedMaxPlayers,
+        look);
+  }
+
+  public Room withLookSetBy(Nickname requester, RoomLook changedLook) {
+    requireAdmin(requester);
+    return new Room(
+        code,
+        players,
+        adminHandoverAt,
+        nobodyConnectedSince,
+        playlist,
+        match,
+        openedAt,
+        lastActivityAt,
+        maxPlayers,
+        changedLook);
   }
 
   public Room withOwnTeamChangedBy(Nickname nickname, Team team) {
@@ -623,7 +647,8 @@ public record Room(
         changedMatch,
         openedAt,
         lastActivityAt,
-        maxPlayers);
+        maxPlayers,
+        look);
   }
 
   private Room without(Nickname nickname) {
@@ -663,7 +688,8 @@ public record Room(
         match,
         openedAt,
         lastActivityAt,
-        maxPlayers);
+        maxPlayers,
+        look);
   }
 
   private Room withAdminHandoverAt(Instant moment) {
@@ -676,7 +702,8 @@ public record Room(
         match,
         openedAt,
         lastActivityAt,
-        maxPlayers);
+        maxPlayers,
+        look);
   }
 
   private Room withPauseOfARunningEveningAt(Instant moment) {
@@ -705,7 +732,8 @@ public record Room(
         match,
         openedAt,
         lastActivityAt,
-        maxPlayers);
+        maxPlayers,
+        look);
   }
 
   private Room withPlaylistEdited(Consumer<List<PlaylistEntry>> edit) {
@@ -723,7 +751,8 @@ public record Room(
         match,
         openedAt,
         lastActivityAt,
-        maxPlayers);
+        maxPlayers,
+        look);
   }
 
   private void requireAdmin(Nickname requester) {

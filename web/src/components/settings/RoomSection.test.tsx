@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { ComponentProps } from 'react'
 import type { RoomView } from '@/generated/messages'
@@ -11,6 +11,7 @@ const lobbySeenByItsAdmin: RoomView = {
   phase: 'LOBBY',
   serverTime: 0,
   maxPlayers: 12,
+  look: 'primetime',
   match: null,
   roundTypes: [],
   playlist: [],
@@ -53,6 +54,27 @@ describe('RoomSection', () => {
     expect(screen.getByText('Spielerplätze').nextElementSibling).toHaveTextContent('8')
   })
 
+  it('offers the room admin Primetime and Comic-Pop with the look of the room marked as chosen', () => {
+    renderSection({}, { ...lobbySeenByItsAdmin, look: 'comic-pop' })
+
+    const looks = screen.getByRole('group', { name: 'Look' })
+    const primetime = within(looks).getByRole('radio', { name: 'Primetime' })
+    const comicPop = within(looks).getByRole('radio', { name: 'Comic-Pop' })
+    expect(within(looks).getAllByRole('radio')).toEqual([primetime, comicPop])
+    expect(comicPop).toBeChecked()
+    expect(primetime).not.toBeChecked()
+  })
+
+  it('asks for Comic-Pop once the room admin chooses it', async () => {
+    const user = userEvent.setup()
+    const onSetRoomLook = vi.fn()
+    renderSection({ onSetRoomLook })
+
+    await user.click(screen.getByRole('radio', { name: 'Comic-Pop' }))
+
+    expect(onSetRoomLook).toHaveBeenCalledExactlyOnceWith('comic-pop')
+  })
+
   it('closes the room only once the room admin confirms it', async () => {
     const user = userEvent.setup()
     const onCloseRoom = vi.fn()
@@ -87,7 +109,12 @@ function renderSection(
   render(
     <RoomSection
       room={room}
-      controls={{ onSetMaxPlayers: vi.fn(), onCloseRoom: vi.fn(), ...controls }}
+      controls={{
+        onSetMaxPlayers: vi.fn(),
+        onSetRoomLook: vi.fn(),
+        onCloseRoom: vi.fn(),
+        ...controls,
+      }}
     />,
   )
 }

@@ -190,6 +190,14 @@ final class BrowserConnection implements AutoCloseable {
             .formatted(maxPlayers));
   }
 
+  void setRoomLook(String look) throws Exception {
+    send(
+        """
+        {"type":"setRoomLook","look":"%s"}
+        """
+            .formatted(look));
+  }
+
   void startEvening() throws Exception {
     send(
         """

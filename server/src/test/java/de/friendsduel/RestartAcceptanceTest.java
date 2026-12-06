@@ -110,6 +110,26 @@ class RestartAcceptanceTest {
   }
 
   @Test
+  void aRoomInComicPopIsStillInComicPopAfterARestart() throws Exception {
+    String sessionKeyOfAnna;
+    ConfigurableApplicationContext server = startServer(new ArtificialTime());
+    try (var anna = BrowserConnection.open(portOf(server))) {
+      anna.openRoom("Anna");
+      anna.setRoomLook("comic-pop");
+      anna.nextView();
+      sessionKeyOfAnna = anna.sessionKey();
+
+      server.close();
+    }
+    try (var restarted = startServer(new ArtificialTime());
+        var anna = BrowserConnection.open(portOf(restarted))) {
+      JsonNode view = anna.returnToSeat(sessionKeyOfAnna);
+
+      assertThat(view.get("look").asString()).isEqualTo("comic-pop");
+    }
+  }
+
+  @Test
   void afterARestartDuringTheEveningEveryoneSeesWhichTeamHasNotReturned() throws Exception {
     String sessionKeyOfAnna;
     ConfigurableApplicationContext server = startServer(new ArtificialTime());

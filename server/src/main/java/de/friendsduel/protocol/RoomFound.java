@@ -1,3 +1,5 @@
 package de.friendsduel.protocol;
 
-public record RoomFound(String code) implements ServerMessage {}
+import de.friendsduel.room.RoomLook;
+
+public record RoomFound(String code, RoomLook look) implements ServerMessage {}

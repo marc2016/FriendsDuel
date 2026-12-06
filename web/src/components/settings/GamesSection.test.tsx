@@ -36,6 +36,7 @@ const roundBreak: RoomView = {
   phase: 'ROUND_BREAK',
   serverTime: 0,
   maxPlayers: 12,
+  look: 'primetime',
   match: null,
   roundTypes: [
     { id: 'testRound', name: 'Testrunde', defaultSettings: { points: 10 }, settingsChoices: null },

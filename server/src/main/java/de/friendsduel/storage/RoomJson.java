@@ -1,6 +1,7 @@
 package de.friendsduel.storage;
 
 import com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility;
+import de.friendsduel.room.RoomLook;
 import de.friendsduel.round.Round;
 import de.friendsduel.round.RoundType;
 import de.friendsduel.round.RoundTypes;
@@ -9,6 +10,7 @@ import tools.jackson.core.JsonParser;
 import tools.jackson.databind.DeserializationContext;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.SerializationContext;
+import tools.jackson.databind.deser.DeserializationProblemHandler;
 import tools.jackson.databind.deser.std.StdDeserializer;
 import tools.jackson.databind.json.JsonMapper;
 import tools.jackson.databind.module.SimpleModule;
@@ -30,7 +32,19 @@ final class RoomJson {
             new SimpleModule()
                 .addSerializer(new RoundSerializer())
                 .addDeserializer(Round.class, new RoundDeserializer(roundTypes)))
+        .addHandler(new LookNoLongerOffered())
         .build();
+  }
+
+  // Only a saved room may hold a look that is no longer offered, say after a rollback; it is read
+  // as none, which the room takes as Primetime. A message asking for such a look stays unreadable.
+  private static final class LookNoLongerOffered extends DeserializationProblemHandler {
+
+    @Override
+    public Object handleWeirdStringValue(
+        DeserializationContext context, Class<?> targetType, String value, String failure) {
+      return targetType == RoomLook.class ? null : NOT_HANDLED;
+    }
   }
 
   private static final class RoundSerializer extends StdSerializer<Round<?>> {

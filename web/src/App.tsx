@@ -8,6 +8,8 @@ import { ShowMomentsContext } from '@/connection/showMoments'
 import { useRoomConnection } from '@/connection/useRoomConnection'
 import { useSiteAdminConnection } from '@/connection/useSiteAdminConnection'
 import { isAdminAreaAddress } from '@/lib/adminArea'
+import { DEFAULT_LOOK } from '@/looks/looks'
+import { LookOfTheScreen } from '@/looks/LookOfTheScreen'
 import { HomePage } from '@/pages/HomePage'
 import { JoinPage } from '@/pages/JoinPage'
 import { LobbyPage } from '@/pages/LobbyPage'
@@ -24,17 +26,32 @@ export function App() {
 function AdminArea() {
   const { rooms, overviewCurrent, problem, signIn, closeRoom } = useSiteAdminConnection()
   return (
-    <SiteAdminPage
-      rooms={rooms}
-      overviewCurrent={overviewCurrent}
-      problem={problem}
-      onSignIn={signIn}
-      onCloseRoom={closeRoom}
-    />
+    <LookOfTheScreen look={DEFAULT_LOOK}>
+      <SiteAdminPage
+        rooms={rooms}
+        overviewCurrent={overviewCurrent}
+        problem={problem}
+        onSignIn={signIn}
+        onCloseRoom={closeRoom}
+      />
+    </LookOfTheScreen>
   )
 }
 
 function PlayerAndSpectatorArea() {
+  const connection = useRoomConnection()
+  return (
+    <LookOfTheScreen look={connection.room?.look ?? connection.foundRoomLook ?? DEFAULT_LOOK}>
+      <PlayerAndSpectatorScreens connection={connection} />
+    </LookOfTheScreen>
+  )
+}
+
+function PlayerAndSpectatorScreens({
+  connection,
+}: {
+  connection: ReturnType<typeof useRoomConnection>
+}) {
   const {
     room,
     serverClockOffset,
@@ -47,7 +64,7 @@ function PlayerAndSpectatorArea() {
     watchedCode,
     send,
     watch,
-  } = useRoomConnection()
+  } = connection
   const phase = room?.phase
 
   useEffect(() => {
@@ -62,6 +79,7 @@ function PlayerAndSpectatorArea() {
     }
     const settingsControls: SettingsControls = {
       onSetMaxPlayers: (maxPlayers) => send({ type: 'setMaxPlayers', maxPlayers }),
+      onSetRoomLook: (look) => send({ type: 'setRoomLook', look }),
       onCloseRoom: () => send({ type: 'closeOwnRoom' }),
       onAddPlaylistEntry: (roundType) =>
         send({ type: 'addPlaylistEntry', roundType, settings: null }),

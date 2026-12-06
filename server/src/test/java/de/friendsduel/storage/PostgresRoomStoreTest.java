@@ -7,6 +7,7 @@ import de.friendsduel.room.Avatar;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.Player;
 import de.friendsduel.room.Room;
+import de.friendsduel.room.RoomLook;
 import de.friendsduel.room.SavedRoom;
 import de.friendsduel.room.Team;
 import de.friendsduel.round.Round;
@@ -178,6 +179,47 @@ class PostgresRoomStoreTest {
     assertThat(store.all())
         .singleElement()
         .satisfies(restored -> assertThat(restored.room().maxPlayers()).isEqualTo(12));
+  }
+
+  @Test
+  void aRoomInComicPopComesBackInComicPop() {
+    Instant savedAt = Instant.parse("2026-11-28T20:00:08Z");
+    store.save(
+        Room.openedBy("ABCDE", ANNA, Team.RED).withLookSetBy(ANNA, RoomLook.COMIC_POP), savedAt);
+
+    assertThat(store.all())
+        .singleElement()
+        .satisfies(restored -> assertThat(restored.room().look()).isEqualTo(RoomLook.COMIC_POP));
+  }
+
+  @Test
+  void aRoomSavedBeforeThereWereLooksComesBackWithTheLookPrimetime() {
+    Instant savedAt = Instant.parse("2026-11-28T20:00:08Z");
+    store.save(Room.openedBy("ABCDE", ANNA, Team.RED), savedAt);
+    ObjectNode saved = (ObjectNode) JSON.readTree(savedJsonOf("ABCDE"));
+    ((ObjectNode) saved.get("room")).remove("look");
+    jdbc.sql("UPDATE rooms SET saved = CAST(? AS jsonb) WHERE code = ?")
+        .params(JSON.writeValueAsString(saved), "ABCDE")
+        .update();
+
+    assertThat(store.all())
+        .singleElement()
+        .satisfies(restored -> assertThat(restored.room().look()).isEqualTo(RoomLook.PRIMETIME));
+  }
+
+  @Test
+  void aRoomSavedWithALookNoLongerOfferedComesBackWithTheLookPrimetime() {
+    Instant savedAt = Instant.parse("2026-11-28T20:00:08Z");
+    store.save(Room.openedBy("ABCDE", ANNA, Team.RED), savedAt);
+    ObjectNode saved = (ObjectNode) JSON.readTree(savedJsonOf("ABCDE"));
+    ((ObjectNode) saved.get("room")).put("look", "retro");
+    jdbc.sql("UPDATE rooms SET saved = CAST(? AS jsonb) WHERE code = ?")
+        .params(JSON.writeValueAsString(saved), "ABCDE")
+        .update();
+
+    assertThat(store.all())
+        .singleElement()
+        .satisfies(restored -> assertThat(restored.room().look()).isEqualTo(RoomLook.PRIMETIME));
   }
 
   @Test

@@ -1,0 +1,29 @@
+# Tasks
+
+## 1. Alle Bildschirme zeigen den neuen Look Primetime, gebaut aus Look-Variablen und Bausteinen
+
+- [ ] 1.1 Primetime-Schriften Saira Condensed und Manrope als @fontsource-Pakete mit nur den nötigen Schnitten einbinden. Dazu Anton entfernen und Ersatzketten für `--font-display` und `--font-sans` setzen. Prüfbar: Web-Build ohne `@fontsource/anton`, und im Browser-Test rendern Überschriften in Saira Condensed.
+- [ ] 1.2 Den festen Variablensatz eines Looks unter `[data-look="primetime"]` und `:root` in `web/src/index.css` definieren: Farben, Schriften, Rahmen, Schatten, Leuchten, Ziffernstil sowie Kontur und Licht der Figuren. Schatten-Tokens dürfen keine festen Farbwerte mehr enthalten. Prüfbar: Unit- bzw. Browser-Test, dass ohne `data-look` und mit `primetime` dieselben Werte gelten.
+- [ ] 1.3 Die gemeinsamen Bausteine Rahmen, Panel, Show-Zahl und Sticker-Neigung als Komponentenklassen anlegen, die nur Variablen lesen. Damit Lobby, Raum-Menü, Fernseher-Bühne mit Podesten, Umfragebrett, Filmplakate, Pause und Ergebnis auf den Primetime-Entwurf A heben: Goldrahmen, Glaspodeste, leuchtende Ziffern, Pill-Footer. Prüfbar: bestehende Web- und e2e-Tests grün, und Screenshots von Fernseher und Handy entsprechen Entwurf A.
+- [ ] 1.4 Die etwa 19 festen Farbwerte in Komponenten (`ShowBadge`, `Board`, `StrikeSlots`, `PosterStage`, `HelpTiles`, `Logo`) durch Variablen oder Bausteine ersetzen. Figuren in `web/src/avatar/*` lesen Kontur, Licht und Schatten aus Variablen, Form und Teile bleiben gleich. Prüfbar: Eine Suche findet in Komponenten keine look-abhängigen festen Farbwerte mehr, und die Figuren-Tests sind grün.
+- [ ] 1.5 Look-Liste in `web/src/looks/` mit dem Eintrag Primetime (Kennung, Anzeigename, Bühnenhintergrund mit Lichtkegeln und Boden mit Fluchtlinien, Bewegung nur `motion-safe:`). Bühne, Lobby und Pause holen den Hintergrund über die Liste. Prüfbar: Unit-Test, dass die Liste für jede Kennung einen Hintergrund liefert, und ohne Animationen bewegt sich nichts.
+- [ ] 1.6 Kontrast (aller Text mindestens 4,5 zu 1, auch große Ziffern), Überdeckung am Fernseher und 360 × 640 ohne waagerechtes Scrollen für Primetime auf allen Bildschirmen des Raums und auf den Seiten ohne Raum absichern. Prüfbar: komplette e2e-Suite grün, auch mit der DejaVu-Fontconfig wie in der CI. `docs/rundentypen.md` beschreibt, dass Rundentypen nur Variablen und Bausteine nutzen.
+
+## 2. Der Raum-Admin wählt im Raum-Menü den Look, und alle Geräte im Raum folgen sofort
+
+- [ ] 2.1 Den Look als Raum-Einstellung auf dem Server einführen: Enum `RoomLook` mit Primetime und Comic-Pop, Standard Primetime, gespeichert im Raum-Dokument. Ein fehlender oder unbekannter Wert in einem gespeicherten Raum wird nur beim Laden als Primetime gelesen. Prüfbar: Server-Tests für neuen Raum, Laden ohne Look, Laden mit unbekanntem Look und Neustart mit Comic-Pop.
+- [ ] 2.2 Die Nachricht `setRoomLook` umsetzen: Nur der Raum-Admin darf sie schicken, in jeder Phase, auch mitten in einer Runde ohne Einfluss auf Punkte, Zeit und Spielzug. Nicht-Admins und unbekannte Looks erhalten `Rejected`, und kein neuer Zustand geht hinaus. `RoomView.look` geht an alle Geräte, `RoomFound.look` an die Beitrittsseite. Prüfbar: Room- und Socket-Tests decken die Szenarien „Raum-Admin wählt den Look“ ab.
+- [ ] 2.3 Die Look-Wurzel im Web: `data-look` an `<html>` aus dem Raum-Zustand. Auf der Beitrittsseite gilt der Look aus `RoomFound`, bei unbekanntem Raum, ohne Raum und nach dem Verlassen gilt Primetime. Kein Gerät speichert den Look selbst. Prüfbar: Vitest für alle diese Fälle.
+- [ ] 2.4 Die Look-Wahl im Abschnitt „Raum“ des Raum-Menüs aus der Look-Liste. Nur der Raum-Admin sieht sie, der aktuelle Look ist markiert, und andere Spieler haben keine Wahl. Comic-Pop bekommt dazu einen ersten Variablensatz und einen Eintrag in der Look-Liste. Prüfbar: Vitest für `RoomSection`, und das README beschreibt die Look-Wahl im Raum-Menü.
+- [ ] 2.5 Live-Folgen im Browser absichern: Fernseher und zwei Handys wechseln ohne Neuladen. Ein später Beitritt, ein Wiederverbinden und die Zuschauer-Ansicht zeigen den aktuellen Look. Ein Wechsel während eines Show-Moments spielt diesen weder erneut ab, noch löst er seinen Ton aus. Bei abgeschalteten Animationen erscheint der neue Look sofort und ohne Übergang. Den gleichen Look erneut zu wählen ändert nichts sichtbar. Prüfbar: neue e2e-Tests grün.
+
+## 3. Comic-Pop sieht auf allen Bildschirmen wie Entwurf E aus und hält alle Grenzen ein
+
+- [ ] 3.1 Comic-Pop-Schriften Lilita One und Nunito als @fontsource-Pakete mit nur den nötigen Schnitten einbinden und den Variablensatz vervollständigen: Gelb mit Teamfarben Rot und Blau, 5px-Kontur mit versetztem Schatten, Ziffern mit Kontur, Sticker-Neigung, Figuren-Kontur und -Licht. Farben, die 4,5 zu 1 verfehlen, werden abgedunkelt. Prüfbar: Screenshots von Fernseher und Handy entsprechen Entwurf E.
+- [ ] 3.2 Den Comic-Pop-Bühnenhintergrund mit Rasterpunkten und Strahlenkranz in der Look-Liste ergänzen, Bewegung nur `motion-safe:`. Prüfbar: Unit-Test der Look-Liste, und ohne Animationen bewegt sich nichts.
+- [ ] 3.3 Kontrast, Überdeckung am Fernseher und 360 × 640 ohne waagerechtes Scrollen für Comic-Pop auf allen Bildschirmen des Raums prüfen. Dazu gehören Beitrittsseite, Lobby, Raum-Menü, Umfragebrett und Filmplakate mit Show-Momenten, Pause und Ergebnis. Seiten ohne Raum werden nur in Primetime geprüft. Prüfbar: e2e-Suite für beide Looks grün, auch mit der DejaVu-Fontconfig.
+- [ ] 3.4 Gleiche Show-Momente, Töne und Abläufe in beiden Looks sicherstellen, ebenso dass Figuren beim Wechsel Form, Teile und Farben behalten. Prüfbar: e2e-Test, der dieselbe Runde in beiden Looks spielt und dieselben Show-Momente und Punkte sieht. Server-Verify, Web-Tests und e2e-Suite sind grün.
+
+## Workflow follow-up
+
+- Nach der Umsetzung und Prüfung die Archivierung von `add-switchable-themes` vorschlagen (nicht automatisch).

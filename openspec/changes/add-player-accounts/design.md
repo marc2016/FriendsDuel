@@ -52,7 +52,7 @@
 - **Anmelde-Schlüssel:** Nach Registrieren oder Anmelden bekommt das Gerät einen zufälligen, langen Schlüssel und speichert ihn im `localStorage` wie den Platz-Schlüssel. Bei jeder neuen Verbindung schickt das Web ihn mit `ResumeAccount`. Der Server ordnet damit die WebSocket-Sitzung dem Konto zu, solange sie besteht. In der Datenbank liegt nur ein Hash des Schlüssels, damit eine Sicherung keine gültigen Schlüssel enthält. Das Risiko eines Schlüssels im Browser-Speicher wird bewusst getragen: Die Seite lädt keine fremden Skripte, und der Platz-Schlüssel liegt heute schon genauso.
 - **Pakete:** `account` (Konten, Passwörter, Anmelde-Schlüssel, Sperre nach Fehlversuchen) und `stats` (Abende festhalten, Zahlen, Verlauf, Bestenliste) sind neu. `room` bekommt nur die optionale Konto-Kennung am Platz und die Kennung des Abends.
 - **Passwörter:** BCrypt aus `spring-security-crypto`, die Version verwaltet Spring Boot. Vom Nutzer gewählt.
-- **Speicher:** neue Tabellen per Flyway V4. Konten und Abende sind echte Tabellen und kein jsonb, weil die Bestenliste über alle Konten zählt und sortiert.
+- **Speicher:** neue Tabellen per Flyway: V4 für `accounts` und `account_sessions`, V5 für `evenings` und `evening_players`. Konten und Abende sind echte Tabellen und kein jsonb, weil die Bestenliste über alle Konten zählt und sortiert.
 - **Web:** Auf der Startseite gibt es Registrieren, Anmelden und Abmelden. Im Raum bekommt jeder Spieler ein eigenes Konto-Feld zum Anmelden und Abmelden, denn ein Gerät mit Platz landet nach jeder Verbindung im Raum und nicht auf der Startseite. Neu sind die Profilseite `/profil`, die Bestenliste `/bestenliste` und im Admin-Bereich ein Abschnitt „Konten“. Alle Seiten nutzen die Look-Bausteine und zeigen ohne Raum Primetime.
 
 ### 2. Bausteine
@@ -143,7 +143,7 @@ Web (neue Verbindung) --ResumeAccount(schlüssel)--> AccountSessions.prüfen -->
 - **Server, Integration mit Testcontainers-PostgreSQL** (wie `PostgresRoomStoreTest`):
   - `AccountStore`: Eindeutigkeit ohne Schreibweise, Löschen.
   - `EveningStore`: genau einmal je Abend-Kennung, Verlauf, Bestenliste mit `RANK()`, Löschen leert nur die Konto-Kennung.
-  - Flyway V4 auf einer Datenbank mit vorhandenen Räumen.
+  - Flyway V4 und V5 auf einer Datenbank mit vorhandenen Räumen.
 - **Server, Socket-Akzeptanztests** (wie `RoomLookAcceptanceTest`), je Anforderung der Spezifikation:
   - Registrieren, Anmelden, Abmelden.
   - `ResumeAccount` nach neuer Verbindung, Widerruf beim Passwort ändern oder zurücksetzen.
@@ -165,7 +165,7 @@ Web (neue Verbindung) --ResumeAccount(schlüssel)--> AccountSessions.prüfen -->
 
 ### 6. Einführung und Migration
 
-- **Flyway V4** legt `accounts`, `account_sessions`, `evenings` und `evening_players` an. Bestehende Tabellen bleiben unverändert. Es gibt keine Datenübernahme, weil Abende vor der Einführung nicht zählen.
+- **Flyway V4** legt `accounts` und `account_sessions` an, **V5** `evenings` und `evening_players`, damit jeder Umsetzungsschritt seine eigene Migration hat. Bestehende Tabellen bleiben unverändert. Es gibt keine Datenübernahme, weil Abende vor der Einführung nicht zählen.
 - **Gespeicherte Räume:** Fehlt `account` am Spieler, gilt er als Gast, nachsichtig wie bei `maxPlayers` und `look`.
 - **Zurückrollen:** Eine ältere Server-Version ignoriert die neuen Tabellen und, weil der Raum-Mapper auf dem Jackson-3-Mapper von Spring aufbaut, auch das Feld `account` im jsonb. Zurückrollen geht ohne Aufräumen.
 - **Betrieb:**

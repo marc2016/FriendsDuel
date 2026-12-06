@@ -17,6 +17,8 @@ import {
   moveToSpectatorAddressOf,
   watchedRoomCode,
 } from '@/lib/invitation'
+import { isLeaderboardAddress } from '@/lib/leaderboardAddress'
+import { isProfileAddress } from '@/lib/profileAddress'
 import type {
   ClientMessageUnion,
   LeaderboardView,
@@ -92,6 +94,11 @@ export function useRoomConnection() {
         if (resumeAccount) {
           resumeUnanswered = true
           sendNow(resumeAccount)
+        }
+        // The profile and the leaderboard may be open in another tab beside the room; returning to
+        // the seat there would take the seat away from the tab of the room.
+        if (isProfileAddress() || isLeaderboardAddress()) {
+          return
         }
         const codeToWatch = watchedRoomCode()
         if (codeToWatch) {

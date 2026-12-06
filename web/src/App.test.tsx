@@ -530,6 +530,21 @@ describe('App', () => {
     ])
   })
 
+  it.each(['/profil', '/bestenliste'])(
+    'only resumes the account at %s and leaves the remembered seat to the tab of the room',
+    (address) => {
+      window.history.replaceState(null, '', address)
+      window.localStorage.setItem(SIGN_IN_KEY_STORAGE_NAME, 'k3y')
+      window.localStorage.setItem(SESSION_KEY_STORAGE_NAME, 's3cret')
+      render(<App />)
+
+      act(() => FakeWebSocket.latest.open())
+
+      expect(FakeWebSocket.latest.sent).toEqual([{ type: 'resumeAccount', signInKey: 'k3y' }])
+      expect(window.localStorage.getItem(SESSION_KEY_STORAGE_NAME)).toBe('s3cret')
+    },
+  )
+
   it('registers over the server connection and then shows the signed-in nickname on the start page', async () => {
     const user = userEvent.setup()
     render(<App />)

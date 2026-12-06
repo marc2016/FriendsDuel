@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { outcomeFor } from '@/avatar/moods'
 import { Problem } from '@/components/Problem'
 import { Scoreboard } from '@/components/Scoreboard'
@@ -13,10 +14,17 @@ type ResultPageProps = {
   room: RoomView
   onReturnToLobby: () => void
   settingsControls: SettingsControls
+  accountField?: ReactNode
   problem?: string
 }
 
-export function ResultPage({ room, onReturnToLobby, settingsControls, problem }: ResultPageProps) {
+export function ResultPage({
+  room,
+  onReturnToLobby,
+  settingsControls,
+  accountField,
+  problem,
+}: ResultPageProps) {
   const match = room.match!
   const winner = match.scores.find((score) => score.team === match.winner)
   const viewerIsAdmin = viewerIn(room).admin
@@ -25,6 +33,7 @@ export function ResultPage({ room, onReturnToLobby, settingsControls, problem }:
   return (
     <Stage>
       <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-4 px-4 py-6">
+        {accountField && <div className="self-end">{accountField}</div>}
         <LitPanel className="flex flex-col gap-4 p-4">
           <h1 className="text-center font-display text-5xl tracking-wide text-gold uppercase">
             {winner ? `${winner.name} gewinnt` : 'Unentschieden'}

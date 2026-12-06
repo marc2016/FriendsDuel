@@ -18,9 +18,11 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.UUID;
 import java.util.function.Consumer;
 import java.util.function.UnaryOperator;
 import java.util.stream.Stream;
+import org.jspecify.annotations.Nullable;
 
 public record Room(
     String code,
@@ -57,9 +59,14 @@ public record Room(
   }
 
   public static Room openedBy(String code, Nickname nickname, Team team, Avatar avatar) {
+    return openedBy(code, nickname, team, avatar, null);
+  }
+
+  public static Room openedBy(
+      String code, Nickname nickname, Team team, Avatar avatar, @Nullable UUID account) {
     return new Room(
         code,
-        List.of(new Player(nickname, team, true, true, avatar)),
+        List.of(new Player(nickname, team, true, true, avatar, account)),
         null,
         null,
         List.of(),
@@ -103,6 +110,10 @@ public record Room(
   }
 
   public Room joinedBy(Nickname nickname, Team team, Avatar avatar) {
+    return joinedBy(nickname, team, avatar, null);
+  }
+
+  public Room joinedBy(Nickname nickname, Team team, Avatar avatar, @Nullable UUID account) {
     if (players.size() >= maxPlayers) {
       throw new RejectionException("Der Raum ist voll.");
     }
@@ -113,11 +124,18 @@ public record Room(
         withPlayers(
             Stream.concat(
                     players.stream(),
-                    Stream.of(new Player(nickname, team, !hasAdmin(), true, avatar)))
+                    Stream.of(new Player(nickname, team, !hasAdmin(), true, avatar, account)))
                 .toList());
     return joined
         .withRunningEveningChanged(evening -> evening.withLateJoiner(nickname, team))
         .withTeamsBackNoted();
+  }
+
+  public Optional<Nickname> seatOf(UUID account) {
+    return players.stream()
+        .filter(player -> account.equals(player.account()))
+        .map(Player::nickname)
+        .findFirst();
   }
 
   public Room withMaxPlayersSetBy(Nickname requester, int changedMaxPlayers) {
@@ -199,6 +217,16 @@ public record Room(
       return withPlayerBack.withPlayerChanged(nickname, player -> player.withAdmin(true));
     }
     return isAdmin(nickname) ? withPlayerBack.withAdminHandoverAt(null) : withPlayerBack;
+  }
+
+  public Room withSeatTakenOverBy(Nickname nickname, Avatar avatar) {
+    return withPlayerBack(nickname)
+        .withPlayerChanged(nickname, player -> player.withAvatar(avatar));
+  }
+
+  public Room withAccountEndedAt(Nickname nickname, UUID account) {
+    return withPlayerChanged(
+        nickname, player -> account.equals(player.account()) ? player.withoutAccount() : player);
   }
 
   public Room withAdminHandedOverIfDue(Instant now) {

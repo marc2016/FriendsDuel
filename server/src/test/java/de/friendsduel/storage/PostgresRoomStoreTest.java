@@ -26,6 +26,7 @@ import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.UUID;
 import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 import org.springframework.jdbc.core.simple.JdbcClient;
@@ -255,6 +256,37 @@ class PostgresRoomStoreTest {
 
     assertThat(firstLoad).containsExactly(Avatar.fallbackFor(ANNA), Avatar.fallbackFor(BEN));
     assertThat(secondLoad).isEqualTo(firstLoad);
+  }
+
+  @Test
+  void aSeatLinkedToAnAccountComesBackLinkedToIt() {
+    Instant savedAt = Instant.parse("2026-11-28T20:00:08Z");
+    UUID accountOfBen = UUID.fromString("00000000-0000-0000-0000-00000000000b");
+    Room room = Room.openedBy("ABCDE", ANNA, Team.RED).joinedBy(BEN, Team.BLUE, null, accountOfBen);
+
+    store.save(room, savedAt);
+
+    assertThat(store.all().getFirst().room().players())
+        .extracting(Player::account)
+        .containsExactly(null, accountOfBen);
+  }
+
+  @Test
+  void aRoomSavedBeforeThereWereAccountsComesBackWithGuestSeats() {
+    Instant savedAt = Instant.parse("2026-11-28T20:00:08Z");
+    UUID accountOfBen = UUID.fromString("00000000-0000-0000-0000-00000000000b");
+    store.save(
+        Room.openedBy("ABCDE", ANNA, Team.RED).joinedBy(BEN, Team.BLUE, null, accountOfBen),
+        savedAt);
+    ObjectNode saved = (ObjectNode) JSON.readTree(savedJsonOf("ABCDE"));
+    saved.at("/room/players").forEach(player -> ((ObjectNode) player).remove("account"));
+    jdbc.sql("UPDATE rooms SET saved = CAST(? AS jsonb) WHERE code = ?")
+        .params(JSON.writeValueAsString(saved), "ABCDE")
+        .update();
+
+    assertThat(store.all().getFirst().room().players())
+        .extracting(Player::account)
+        .containsExactly(null, null);
   }
 
   private static List<Avatar> figuresIn(List<SavedRoom> savedRooms) {

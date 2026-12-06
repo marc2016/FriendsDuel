@@ -1,5 +1,6 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { ANY_AVATAR } from '@/test/rooms'
 import { HomePage } from './HomePage'
 
 const ACCOUNT_ACTIONS = { onRegister: vi.fn(), onSignIn: vi.fn(), onSignOut: vi.fn() }
@@ -54,6 +55,21 @@ describe('HomePage', () => {
       'BLUE',
       expect.objectContaining({ hair: 'CROWN' }),
     )
+  })
+
+  it('prefills the saved nickname and figure of a signed-in player for opening a room', () => {
+    render(
+      <HomePage
+        {...ACCOUNT_ACTIONS}
+        account={{ username: 'marc_l', nickname: 'Marc', avatar: { ...ANY_AVATAR, hair: 'CROWN' } }}
+        onOpenRoom={vi.fn()}
+        onFindRoom={vi.fn()}
+      />,
+    )
+
+    const seatForm = screen.getByRole('form', { name: 'Raum eröffnen' })
+    expect(within(seatForm).getByLabelText('Spitzname')).toHaveValue('Marc')
+    expect(within(seatForm).getByRole('radio', { name: 'Krone' })).toBeChecked()
   })
 
   it('asks for a team instead of opening a room when none is chosen', async () => {
@@ -142,7 +158,7 @@ describe('HomePage', () => {
         {...ACCOUNT_ACTIONS}
         onOpenRoom={vi.fn()}
         onFindRoom={vi.fn()}
-        account={{ username: 'marc_l', nickname: 'Marc' }}
+        account={{ username: 'marc_l', nickname: 'Marc', avatar: null }}
         onSignOut={onSignOut}
       />,
     )
@@ -153,6 +169,21 @@ describe('HomePage', () => {
     await user.click(within(account).getByRole('button', { name: 'Abmelden' }))
 
     expect(onSignOut).toHaveBeenCalledOnce()
+  })
+
+  it('leads a signed-in player to the profile', () => {
+    render(
+      <HomePage
+        {...ACCOUNT_ACTIONS}
+        onOpenRoom={vi.fn()}
+        onFindRoom={vi.fn()}
+        account={{ username: 'marc_l', nickname: 'Marc', avatar: null }}
+      />,
+    )
+
+    expect(
+      within(screen.getByRole('region', { name: 'Konto' })).getByRole('link', { name: 'Profil' }),
+    ).toHaveAttribute('href', '/profil')
   })
 
   it('shows why the server rejected a registration in the account form', async () => {

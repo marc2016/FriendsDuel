@@ -106,13 +106,16 @@ class Participants {
     }
   }
 
+  Optional<WebSocketSession> withdrawSeat(Seat seat) {
+    Optional<WebSocketSession> holder = holderOf(seat);
+    holder.ifPresent(seats::remove);
+    sessionKeysOf(seat).forEach(this::forgetSessionKey);
+    return holder;
+  }
+
   // A removed player who is away is told about the removal once the browser returns with its key.
   Optional<WebSocketSession> surrenderSeatOfRemovedPlayer(Seat seat) {
-    Optional<WebSocketSession> holder =
-        seats.entrySet().stream()
-            .filter(entry -> entry.getValue().equals(seat))
-            .map(Map.Entry::getKey)
-            .findFirst();
+    Optional<WebSocketSession> holder = holderOf(seat);
     holder.ifPresent(seats::remove);
     for (String sessionKey : sessionKeysOf(seat)) {
       forgetSessionKey(sessionKey);
@@ -122,6 +125,13 @@ class Participants {
       }
     }
     return holder;
+  }
+
+  private Optional<WebSocketSession> holderOf(Seat seat) {
+    return seats.entrySet().stream()
+        .filter(entry -> entry.getValue().equals(seat))
+        .map(Map.Entry::getKey)
+        .findFirst();
   }
 
   private List<String> sessionKeysOf(Seat seat) {

@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { AdminBar, type InterventionControls } from '@/components/AdminBar'
 import { HowOftenItCounts } from '@/components/HowOftenItCounts'
 import { PauseNotice } from '@/components/PauseNotice'
@@ -19,6 +20,7 @@ type RoundBreakPageProps = {
   onStartNextRound: () => void
   interventions: InterventionControls
   settingsControls: SettingsControls
+  accountField?: ReactNode
   problem?: string
 }
 
@@ -28,6 +30,7 @@ export function RoundBreakPage({
   onStartNextRound,
   interventions,
   settingsControls,
+  accountField,
   problem,
 }: RoundBreakPageProps) {
   const match = room.match!
@@ -37,6 +40,7 @@ export function RoundBreakPage({
   return (
     <Stage>
       <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-4 px-4 py-4">
+        {accountField && <div className="self-end">{accountField}</div>}
         <LitPanel className="p-3">
           <Scoreboard scores={match.scores} />
         </LitPanel>

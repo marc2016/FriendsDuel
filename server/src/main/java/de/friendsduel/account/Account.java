@@ -1,15 +1,22 @@
 package de.friendsduel.account;
 
+import de.friendsduel.room.Avatar;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.util.UUID;
 import java.util.regex.Pattern;
+import org.jspecify.annotations.Nullable;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 public record Account(
-    UUID id, String username, Nickname nickname, String passwordHash, Instant registeredAt) {
+    UUID id,
+    String username,
+    Nickname nickname,
+    @Nullable Avatar avatar,
+    String passwordHash,
+    Instant registeredAt) {
 
   private static final Pattern USERNAME = Pattern.compile("[A-Za-z0-9_-]{3,20}");
   private static final int MIN_PASSWORD_LENGTH = 8;
@@ -21,7 +28,11 @@ public record Account(
     requireValidUsername(username);
     requireValidPassword(password);
     return new Account(
-        UUID.randomUUID(), username, new Nickname(username), encoder.encode(password), now);
+        UUID.randomUUID(), username, new Nickname(username), null, encoder.encode(password), now);
+  }
+
+  public Account withProfile(Nickname newNickname, @Nullable Avatar newAvatar) {
+    return new Account(id, username, newNickname, newAvatar, passwordHash, registeredAt);
   }
 
   private static void requireValidUsername(String username) {

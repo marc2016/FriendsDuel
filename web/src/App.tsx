@@ -1,5 +1,6 @@
-import { useEffect } from 'react'
+import { useCallback, useEffect } from 'react'
 import { type InterventionControls } from '@/components/AdminBar'
+import { RoomAccountField } from '@/components/RoomAccountField'
 import { type SettingsControls } from '@/components/settings/RoomSettingsMenu'
 import { ShowMomentOverlays } from '@/components/ShowMomentOverlays'
 import { EntrancesContext } from '@/connection/entrances'
@@ -8,12 +9,15 @@ import { ShowMomentsContext } from '@/connection/showMoments'
 import { useRoomConnection } from '@/connection/useRoomConnection'
 import { useSiteAdminConnection } from '@/connection/useSiteAdminConnection'
 import { isAdminAreaAddress } from '@/lib/adminArea'
+import { isProfileAddress } from '@/lib/profileAddress'
+import type { ClientMessageUnion } from '@/generated/messages'
 import { DEFAULT_LOOK } from '@/looks/looks'
 import { LookOfTheScreen } from '@/looks/LookOfTheScreen'
 import { HomePage } from '@/pages/HomePage'
 import { JoinPage } from '@/pages/JoinPage'
 import { LobbyPage } from '@/pages/LobbyPage'
 import { MatchPage } from '@/pages/MatchPage'
+import { ProfilePage } from '@/pages/ProfilePage'
 import { ResultPage } from '@/pages/ResultPage'
 import { RoundBreakPage } from '@/pages/RoundBreakPage'
 import { SiteAdminPage } from '@/pages/SiteAdminPage'
@@ -40,10 +44,41 @@ function AdminArea() {
 
 function PlayerAndSpectatorArea() {
   const connection = useRoomConnection()
+  if (isProfileAddress()) {
+    return (
+      <LookOfTheScreen look={DEFAULT_LOOK}>
+        <ProfileScreen connection={connection} />
+      </LookOfTheScreen>
+    )
+  }
   return (
     <LookOfTheScreen look={connection.room?.look ?? connection.foundRoomLook ?? DEFAULT_LOOK}>
       <PlayerAndSpectatorScreens connection={connection} />
     </LookOfTheScreen>
+  )
+}
+
+function accountActionsOver(send: (message: ClientMessageUnion) => void) {
+  return {
+    onRegister: (username: string, password: string) =>
+      send({ type: 'register', username, password }),
+    onSignIn: (username: string, password: string) => send({ type: 'signIn', username, password }),
+    onSignOut: () => send({ type: 'signOut' }),
+  }
+}
+
+function ProfileScreen({ connection }: { connection: ReturnType<typeof useRoomConnection> }) {
+  const { account, profile, problem, send } = connection
+  const showProfile = useCallback(() => send({ type: 'showProfile' }), [send])
+  return (
+    <ProfilePage
+      account={account}
+      profile={profile}
+      problem={problem}
+      onShowProfile={showProfile}
+      onSaveProfile={(nickname, avatar) => send({ type: 'saveProfile', nickname, avatar })}
+      {...accountActionsOver(send)}
+    />
   )
 }
 
@@ -95,6 +130,9 @@ function PlayerAndSpectatorScreens({
       onHandOverAdmin: (nickname) => send({ type: 'handOverAdmin', nickname }),
       onCorrectScore: (team, amount) => send({ type: 'correctScore', team, amount }),
     }
+    const accountField = (
+      <RoomAccountField account={account} problem={problem} {...accountActionsOver(send)} />
+    )
     return (
       <EntrancesContext value={entrances}>
         <ShowMomentsContext value={showMoments}>
@@ -111,6 +149,7 @@ function PlayerAndSpectatorScreens({
                     onLeave={() => send({ type: 'leaveRoom' })}
                     onStartMatch={() => send({ type: 'startMatch' })}
                     settingsControls={settingsControls}
+                    accountField={accountField}
                   />
                 )}
                 {room.phase === 'ROUND' && (
@@ -128,6 +167,7 @@ function PlayerAndSpectatorScreens({
                     }
                     interventions={interventions}
                     settingsControls={settingsControls}
+                    accountField={accountField}
                     problem={problem}
                   />
                 )}
@@ -138,6 +178,7 @@ function PlayerAndSpectatorScreens({
                     onStartNextRound={() => send({ type: 'startNextRound' })}
                     interventions={interventions}
                     settingsControls={settingsControls}
+                    accountField={accountField}
                     problem={problem}
                   />
                 )}
@@ -146,6 +187,7 @@ function PlayerAndSpectatorScreens({
                     room={room}
                     onReturnToLobby={() => send({ type: 'returnToLobby' })}
                     settingsControls={settingsControls}
+                    accountField={accountField}
                     problem={problem}
                   />
                 )}
@@ -169,6 +211,7 @@ function PlayerAndSpectatorScreens({
           send({ type: 'joinRoom', code: foundRoomCode, nickname, team, avatar })
         }
         onWatch={() => watch(foundRoomCode)}
+        account={account}
       />
     )
   }
@@ -179,9 +222,7 @@ function PlayerAndSpectatorScreens({
       onOpenRoom={(nickname, team, avatar) => send({ type: 'openRoom', nickname, team, avatar })}
       onFindRoom={(code) => send({ type: 'findRoom', code })}
       account={account}
-      onRegister={(username, password) => send({ type: 'register', username, password })}
-      onSignIn={(username, password) => send({ type: 'signIn', username, password })}
-      onSignOut={() => send({ type: 'signOut' })}
+      {...accountActionsOver(send)}
     />
   )
 }

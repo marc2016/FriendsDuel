@@ -149,6 +149,23 @@ final class BrowserConnection implements AutoCloseable {
     return nextMessage();
   }
 
+  JsonNode saveProfile(String nickname, String avatarJson) throws Exception {
+    send(
+        """
+        {"type":"saveProfile","nickname":"%s","avatar":%s}
+        """
+            .formatted(nickname, avatarJson));
+    return nextMessage();
+  }
+
+  JsonNode showProfile() throws Exception {
+    send(
+        """
+        {"type":"showProfile"}
+        """);
+    return nextMessage();
+  }
+
   JsonNode signOut() throws Exception {
     send(
         """

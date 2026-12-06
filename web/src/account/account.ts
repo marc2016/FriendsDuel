@@ -1,8 +1,8 @@
-import type { ClientMessageUnion, SignedIn, SignedOut } from '@/generated/messages'
+import type { Avatar, ClientMessageUnion, SignedIn, SignedOut } from '@/generated/messages'
 
 const STORAGE_NAME = 'friendsduel.signInKey'
 
-export type SignedInPlayer = { username: string; nickname: string }
+export type SignedInPlayer = { username: string; nickname: string; avatar: Avatar | null }
 
 export function rememberAccountFrom(message: SignedIn | SignedOut): SignedInPlayer | undefined {
   if (message.type === 'signedOut') {
@@ -12,7 +12,7 @@ export function rememberAccountFrom(message: SignedIn | SignedOut): SignedInPlay
   if (message.signInKey) {
     window.localStorage.setItem(STORAGE_NAME, message.signInKey)
   }
-  return { username: message.username, nickname: message.nickname }
+  return { username: message.username, nickname: message.nickname, avatar: message.avatar }
 }
 
 export function resumeAccountMessage(): ClientMessageUnion | undefined {

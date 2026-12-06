@@ -1,5 +1,6 @@
 package de.friendsduel.account;
 
+import de.friendsduel.room.Avatar;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
@@ -24,6 +25,17 @@ public final class InMemoryAccountStore implements AccountStore {
     return accounts.values().stream()
         .filter(account -> account.username().equalsIgnoreCase(username))
         .findFirst();
+  }
+
+  @Override
+  public void saveProfile(Account account) {
+    accounts.put(account.id(), account);
+  }
+
+  @Override
+  public Account saveAvatar(UUID accountId, Avatar avatar) {
+    return accounts.computeIfPresent(
+        accountId, (id, account) -> account.withProfile(account.nickname(), avatar));
   }
 
   @Override

@@ -2,25 +2,31 @@ package de.friendsduel.storage;
 
 import de.friendsduel.account.Account;
 import de.friendsduel.account.AccountStore;
+import de.friendsduel.room.Avatar;
 import de.friendsduel.room.Nickname;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Timestamp;
 import java.util.Optional;
 import java.util.UUID;
+import org.jspecify.annotations.Nullable;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Component;
+import tools.jackson.databind.json.JsonMapper;
 
 @Component
 class PostgresAccountStore implements AccountStore {
 
-  private static final String SELECT_ACCOUNTS =
-      "SELECT id, username, nickname, password_hash, registered_at FROM accounts ";
+  private static final String ACCOUNT_COLUMNS =
+      "id, username, nickname, avatar::text, password_hash, registered_at";
+  private static final String SELECT_ACCOUNTS = "SELECT " + ACCOUNT_COLUMNS + " FROM accounts ";
 
   private final JdbcClient jdbc;
+  private final JsonMapper json;
 
-  PostgresAccountStore(JdbcClient jdbc) {
+  PostgresAccountStore(JdbcClient jdbc, JsonMapper json) {
     this.jdbc = jdbc;
+    this.json = json;
   }
 
   @Override
@@ -45,8 +51,29 @@ class PostgresAccountStore implements AccountStore {
   public Optional<Account> withUsername(String username) {
     return jdbc.sql(SELECT_ACCOUNTS + "WHERE lower(username) = lower(?)")
         .param(username)
-        .query(PostgresAccountStore::account)
+        .query(this::account)
         .optional();
+  }
+
+  @Override
+  public void saveProfile(Account account) {
+    jdbc.sql("UPDATE accounts SET nickname = ?, avatar = CAST(? AS jsonb) WHERE id = ?")
+        .params(account.nickname().value(), jsonOf(account.avatar()), account.id())
+        .update();
+  }
+
+  @Override
+  public Account saveAvatar(UUID accountId, Avatar avatar) {
+    return jdbc.sql(
+            "UPDATE accounts SET avatar = CAST(? AS jsonb) WHERE id = ? RETURNING "
+                + ACCOUNT_COLUMNS)
+        .params(jsonOf(avatar), accountId)
+        .query(this::account)
+        .single();
+  }
+
+  private @Nullable String jsonOf(@Nullable Avatar avatar) {
+    return avatar == null ? null : json.writeValueAsString(avatar);
   }
 
   @Override
@@ -63,7 +90,7 @@ class PostgresAccountStore implements AccountStore {
                 + "JOIN account_sessions ON account_sessions.account_id = accounts.id"
                 + " WHERE sign_in_key_hash = ?")
         .param(signInKeyHash)
-        .query(PostgresAccountStore::account)
+        .query(this::account)
         .optional();
   }
 
@@ -74,11 +101,13 @@ class PostgresAccountStore implements AccountStore {
         .update();
   }
 
-  private static Account account(ResultSet row, int number) throws SQLException {
+  private Account account(ResultSet row, int number) throws SQLException {
+    String avatar = row.getString("avatar");
     return new Account(
         row.getObject("id", UUID.class),
         row.getString("username"),
         new Nickname(row.getString("nickname")),
+        avatar == null ? null : json.readValue(avatar, Avatar.class),
         row.getString("password_hash"),
         row.getTimestamp("registered_at").toInstant());
   }

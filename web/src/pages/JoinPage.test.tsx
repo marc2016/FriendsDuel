@@ -1,7 +1,11 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { TOP_COLOURS } from '@/avatar/parts'
+import type { Avatar } from '@/generated/messages'
+import { ANY_AVATAR } from '@/test/rooms'
 import { JoinPage } from './JoinPage'
+
+const WITH_CROWN: Avatar = { ...ANY_AVATAR, hair: 'CROWN' }
 
 async function joinAs(nickname: string) {
   const user = userEvent.setup()
@@ -55,6 +59,78 @@ describe('JoinPage', () => {
 
     expect(chosenIn('Frisur oder Kopfbedeckung')).toEqual(['Krone'])
     expect(chosenIn('Oberteil')).toEqual(['Latzhose'])
+  })
+
+  it('prefills the saved nickname and figure of a signed-in player and joins with them', async () => {
+    const user = userEvent.setup()
+    const onJoin = vi.fn()
+    render(
+      <JoinPage
+        code="K7PQM"
+        account={{ username: 'marc_l', nickname: 'Marc', avatar: WITH_CROWN }}
+        onJoin={onJoin}
+        onWatch={vi.fn()}
+      />,
+    )
+
+    expect(screen.getByLabelText('Spitzname')).toHaveValue('Marc')
+    expect(chosenIn('Frisur oder Kopfbedeckung')).toEqual(['Krone'])
+    await user.click(screen.getByRole('radio', { name: 'Rot' }))
+    await user.click(screen.getByRole('button', { name: 'Beitreten' }))
+    expect(onJoin).toHaveBeenCalledExactlyOnceWith('Marc', 'RED', WITH_CROWN)
+  })
+
+  it('prefers the saved figure of the account to the figure this device remembers', async () => {
+    const firstEvening = render(<JoinPage code="K7PQM" onJoin={vi.fn()} onWatch={vi.fn()} />)
+    await userEvent.setup().click(screen.getByRole('radio', { name: 'Mütze' }))
+    await joinAs('Ben')
+    firstEvening.unmount()
+
+    render(
+      <JoinPage
+        code="M3XQZ"
+        account={{ username: 'marc_l', nickname: 'Marc', avatar: WITH_CROWN }}
+        onJoin={vi.fn()}
+        onWatch={vi.fn()}
+      />,
+    )
+
+    expect(chosenIn('Frisur oder Kopfbedeckung')).toEqual(['Krone'])
+  })
+
+  it('prefills the saved nickname and figure once the account is resumed after the page is shown', () => {
+    const page = render(<JoinPage code="K7PQM" onJoin={vi.fn()} onWatch={vi.fn()} />)
+
+    page.rerender(
+      <JoinPage
+        code="K7PQM"
+        account={{ username: 'marc_l', nickname: 'Marc', avatar: WITH_CROWN }}
+        onJoin={vi.fn()}
+        onWatch={vi.fn()}
+      />,
+    )
+
+    expect(screen.getByLabelText('Spitzname')).toHaveValue('Marc')
+    expect(chosenIn('Frisur oder Kopfbedeckung')).toEqual(['Krone'])
+  })
+
+  it('keeps the nickname and figure already entered when the account is resumed afterwards', async () => {
+    const user = userEvent.setup()
+    const page = render(<JoinPage code="K7PQM" onJoin={vi.fn()} onWatch={vi.fn()} />)
+    await user.type(screen.getByLabelText('Spitzname'), 'Marc L')
+    await user.click(screen.getByRole('radio', { name: 'Mütze' }))
+
+    page.rerender(
+      <JoinPage
+        code="K7PQM"
+        account={{ username: 'marc_l', nickname: 'Marc', avatar: WITH_CROWN }}
+        onJoin={vi.fn()}
+        onWatch={vi.fn()}
+      />,
+    )
+
+    expect(screen.getByLabelText('Spitzname')).toHaveValue('Marc L')
+    expect(chosenIn('Frisur oder Kopfbedeckung')).toEqual(['Mütze'])
   })
 
   it('shows a random figure on a device that never built one', () => {

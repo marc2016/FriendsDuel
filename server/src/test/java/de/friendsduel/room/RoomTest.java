@@ -19,6 +19,7 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -38,6 +39,10 @@ class RoomTest {
           AvatarTop.JACKET,
           AvatarColour.BLUE,
           List.of(AvatarExtra.BEARD));
+  private static final UUID ACCOUNT_OF_ANNA =
+      UUID.fromString("00000000-0000-0000-0000-00000000000a");
+  private static final UUID ACCOUNT_OF_BEN =
+      UUID.fromString("00000000-0000-0000-0000-00000000000b");
   private static final SettingsValidator ACCEPT_ANY_SETTINGS = (roundType, settings) -> settings;
 
   @Test
@@ -71,6 +76,40 @@ class RoomTest {
     assertThat(room.players())
         .extracting(Player::avatar)
         .containsExactly(Avatar.fallbackFor(ANNA), ROUND_AFRO_WITH_BEARD);
+  }
+
+  @Test
+  void whoeverJoinsWithAnAccountHasTheSeatLinkedToIt() {
+    Room room =
+        Room.openedBy("ABCDE", ANNA, Team.RED)
+            .joinedBy(BEN, Team.BLUE, ROUND_AFRO_WITH_BEARD, ACCOUNT_OF_BEN);
+
+    assertThat(room.players()).extracting(Player::account).containsExactly(null, ACCOUNT_OF_BEN);
+  }
+
+  @Test
+  void theSeatOfAnAccountIsFoundByTheAccountAndAGuestSeatByNone() {
+    Room room =
+        Room.openedBy("ABCDE", ANNA, Team.RED)
+            .joinedBy(BEN, Team.BLUE, ROUND_AFRO_WITH_BEARD, ACCOUNT_OF_BEN);
+
+    assertThat(room.seatOf(ACCOUNT_OF_BEN)).contains(BEN);
+    assertThat(room.seatOf(ACCOUNT_OF_ANNA)).isEmpty();
+  }
+
+  @Test
+  void aSeatTakenOverOnAnotherDeviceKeepsNicknameTeamRoleAndAccountAndTakesTheNewFigure() {
+    Room room =
+        Room.openedBy("ABCDE", ANNA, Team.RED, null, ACCOUNT_OF_ANNA)
+            .joinedBy(BEN, Team.BLUE)
+            .withPlayerAway(ANNA, Instant.parse("2026-11-28T20:00:00Z"));
+
+    Room takenOver = room.withSeatTakenOverBy(ANNA, ROUND_AFRO_WITH_BEARD);
+
+    assertThat(takenOver.players())
+        .first()
+        .isEqualTo(new Player(ANNA, Team.RED, true, true, ROUND_AFRO_WITH_BEARD, ACCOUNT_OF_ANNA));
+    assertThat(takenOver.adminHandoverAt()).isNull();
   }
 
   @Test

@@ -4,6 +4,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import de.friendsduel.ArtificialTime;
+import de.friendsduel.room.Avatar;
+import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.junit.jupiter.api.Test;
@@ -13,6 +15,8 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 class AccountsTest {
 
   private static final String ORIGIN = "203.0.113.1";
+
+  private static final Avatar ANY_AVATAR = Avatar.fallbackFor(new Nickname("Anna"));
 
   private final InMemoryAccountStore store = new InMemoryAccountStore();
   private final ArtificialTime time = new ArtificialTime();
@@ -66,6 +70,17 @@ class AccountsTest {
     assertThatThrownBy(() -> accounts.signIn(ORIGIN, "marc_l", null))
         .isInstanceOf(RejectionException.class)
         .hasMessage("Benutzername oder Passwort stimmt nicht.");
+  }
+
+  @Test
+  void savingTheProfileWithANewNicknameKeepsTheUsernameForSigningIn() {
+    Account marc = accounts.register("marc_l", "geheim12");
+
+    accounts.saveProfile(marc, "Marc", ANY_AVATAR);
+
+    Account saved = store.withUsername("marc_l").orElseThrow();
+    assertThat(saved.nickname()).isEqualTo(new Nickname("Marc"));
+    assertThat(saved.username()).isEqualTo("marc_l");
   }
 
   @Test

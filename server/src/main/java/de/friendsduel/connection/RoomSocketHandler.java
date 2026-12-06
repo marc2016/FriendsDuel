@@ -20,6 +20,7 @@ import de.friendsduel.protocol.MovePlayer;
 import de.friendsduel.protocol.MovePlaylistEntry;
 import de.friendsduel.protocol.OpenRoom;
 import de.friendsduel.protocol.PauseMatch;
+import de.friendsduel.protocol.ProfileView;
 import de.friendsduel.protocol.Register;
 import de.friendsduel.protocol.Rejected;
 import de.friendsduel.protocol.RemovePlayer;
@@ -33,12 +34,15 @@ import de.friendsduel.protocol.RoomClosed;
 import de.friendsduel.protocol.RoomDeleted;
 import de.friendsduel.protocol.RoomFound;
 import de.friendsduel.protocol.RoomLeft;
+import de.friendsduel.protocol.SaveProfile;
 import de.friendsduel.protocol.SeatGranted;
+import de.friendsduel.protocol.SeatMovedAway;
 import de.friendsduel.protocol.ServerMessage;
 import de.friendsduel.protocol.SetMaxPlayers;
 import de.friendsduel.protocol.SetMultiplier;
 import de.friendsduel.protocol.SetPlaylistEntrySettings;
 import de.friendsduel.protocol.SetRoomLook;
+import de.friendsduel.protocol.ShowProfile;
 import de.friendsduel.protocol.SignIn;
 import de.friendsduel.protocol.SignInAsSiteAdmin;
 import de.friendsduel.protocol.SignOut;
@@ -48,6 +52,7 @@ import de.friendsduel.protocol.SkipRound;
 import de.friendsduel.protocol.StartMatch;
 import de.friendsduel.protocol.StartNextRound;
 import de.friendsduel.protocol.WatchRoom;
+import de.friendsduel.room.Avatar;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Room;
@@ -62,11 +67,13 @@ import java.time.Instant;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.BiFunction;
 import java.util.function.Function;
 import java.util.stream.Stream;
+import org.jspecify.annotations.Nullable;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;
@@ -176,8 +183,14 @@ class RoomSocketHandler extends TextWebSocketHandler {
       case OpenRoom openRoom -> {
         participants.requireInNoRoom(session);
         var nickname = new Nickname(openRoom.nickname());
-        Room room = rooms.open(nickname, openRoom.team(), openRoom.avatar());
-        inTurnOf(room.code(), () -> takeSeat(session, room, nickname));
+        Optional<Account> account = accountSessions.signedInAccount(session);
+        Room room = rooms.open(nickname, openRoom.team(), openRoom.avatar(), idOf(account));
+        inTurnOf(
+            room.code(),
+            () -> {
+              takeSeat(session, room, nickname);
+              account.ifPresent(signedIn -> saveFigureOfSeat(session, signedIn, openRoom.avatar()));
+            });
       }
       case FindRoom findRoom -> {
         Room found = rooms.find(findRoom.code());
@@ -185,16 +198,9 @@ class RoomSocketHandler extends TextWebSocketHandler {
       }
       case JoinRoom joinRoom -> {
         participants.requireInNoRoom(session);
-        var nickname = new Nickname(joinRoom.nickname());
         String code = rooms.find(joinRoom.code()).code();
-        inTurnOf(
-            code,
-            () ->
-                takeSeat(
-                    session,
-                    rooms.change(
-                        code, room -> room.joinedBy(nickname, joinRoom.team(), joinRoom.avatar())),
-                    nickname));
+        Optional<Account> account = accountSessions.signedInAccount(session);
+        inTurnOf(code, () -> takeOrMoveSeat(session, code, joinRoom, account));
       }
       case ReturnToSeat returnToSeat -> {
         participants.requireInNoRoom(session);
@@ -342,28 +348,92 @@ class RoomSocketHandler extends TextWebSocketHandler {
           accountSessions
               .resume(session, resumeAccount.signInKey())
               .ifPresentOrElse(
-                  account -> participants.reply(session, resumed(account)),
+                  account -> participants.reply(session, signedIn(null, account)),
                   () -> participants.reply(session, new SignedOut()));
       case SignOut signOut -> {
+        accountSessions
+            .signedInAccount(session)
+            .ifPresent(signedOut -> endAccountOfSeatHeldBy(session, signedOut.id()));
         tellSignedOut(accountSessions.signOut(session));
         participants.reply(session, new SignedOut());
       }
+      case SaveProfile saveProfile ->
+          participants.reply(
+              session,
+              profileViewOf(
+                  accounts.saveProfile(
+                      accountSessions.requireSignedIn(session),
+                      saveProfile.nickname(),
+                      saveProfile.avatar())));
+      case ShowProfile showProfile ->
+          participants.reply(session, profileViewOf(accountSessions.requireSignedIn(session)));
     }
+  }
+
+  private static ProfileView profileViewOf(Account account) {
+    return new ProfileView(account.username(), account.nickname().value(), account.avatar());
   }
 
   private void signIn(WebSocketSession session, Account account) {
     AccountSessions.SignInGranted granted = accountSessions.signIn(session, account);
     tellSignedOut(granted.signedOutElsewhere());
-    participants.reply(
-        session, new SignedIn(granted.signInKey(), account.username(), account.nickname().value()));
+    participants.reply(session, signedIn(granted.signInKey(), account));
+  }
+
+  private void takeOrMoveSeat(
+      WebSocketSession session, String code, JoinRoom request, Optional<Account> account) {
+    Optional<Nickname> earlierSeat =
+        account.flatMap(signedIn -> rooms.find(code).seatOf(signedIn.id()));
+    var nickname = new Nickname(request.nickname());
+    Nickname seated = earlierSeat.orElse(nickname);
+    Room joined =
+        earlierSeat.isPresent()
+            ? seatMovedHere(code, seated, request.avatar())
+            : rooms.change(
+                code,
+                room -> room.joinedBy(nickname, request.team(), request.avatar(), idOf(account)));
+    takeSeat(session, joined, seated);
+    account.ifPresent(signedIn -> saveFigureOfSeat(session, signedIn, request.avatar()));
+  }
+
+  private Room seatMovedHere(String code, Nickname nickname, Avatar avatar) {
+    participants
+        .withdrawSeat(new Seat(code, nickname))
+        .ifPresent(earlierDevice -> participants.reply(earlierDevice, new SeatMovedAway()));
+    return rooms.change(code, room -> room.withSeatTakenOverBy(nickname, avatar));
+  }
+
+  private static @Nullable UUID idOf(Optional<Account> account) {
+    return account.map(Account::id).orElse(null);
+  }
+
+  private void saveFigureOfSeat(WebSocketSession session, Account account, Avatar figureOfSeat) {
+    participants.reply(session, signedIn(null, accounts.saveAvatar(account, figureOfSeat)));
+  }
+
+  // The seat is looked up again within the turn of its room: it may have moved to another device.
+  private void endAccountOfSeatHeldBy(WebSocketSession session, UUID account) {
+    participants
+        .seatIfAny(session)
+        .ifPresent(seat ->
+            inTurnOfRoomIfStillThere(
+                seat.roomCode(),
+                () ->
+                    participants
+                        .seatIfAny(session)
+                        .ifPresent(held ->
+                            rooms.change(
+                                held.roomCode(),
+                                room -> room.withAccountEndedAt(held.nickname(), account)))));
   }
 
   private void tellSignedOut(Set<WebSocketSession> connections) {
     connections.forEach(connection -> participants.reply(connection, new SignedOut()));
   }
 
-  private static SignedIn resumed(Account account) {
-    return new SignedIn(null, account.username(), account.nickname().value());
+  private static SignedIn signedIn(@Nullable String signInKey, Account account) {
+    return new SignedIn(
+        signInKey, account.username(), account.nickname().value(), account.avatar());
   }
 
   private Map<String, Object> settingsOf(AddPlaylistEntry addPlaylistEntry) {

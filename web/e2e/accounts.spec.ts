@@ -1,5 +1,14 @@
 import { expect, test, type Page } from '@playwright/test'
-import { closeOpenDevices, device, phone } from './lobby'
+import {
+  closeOpenDevices,
+  device,
+  figureIn,
+  followInvitation,
+  joinRoom,
+  openRoom,
+  phone,
+  playersIn,
+} from './lobby'
 import { expectNoHorizontalScrolling, expectTextContrastOfAtLeast4_5 } from './helpers'
 
 test.afterEach(closeOpenDevices)
@@ -69,4 +78,110 @@ test('the account parts of the start page fit a 360 × 640 phone with readable t
   await expect(account(page)).toBeVisible()
   await expectNoHorizontalScrolling(page)
   await expectTextContrastOfAtLeast4_5(page)
+})
+
+async function signIn(page: Page, username: string, password: string) {
+  await page.goto('/')
+  await page.getByLabel('Benutzername').fill(username)
+  await page.getByLabel('Passwort').fill(password)
+  await page.getByRole('button', { name: 'Anmelden' }).click()
+  await expect(account(page)).toContainText('Angemeldet als')
+}
+
+test('a figure saved in the profile on the phone is prefilled on the join page of a laptop', async ({
+  browser,
+}) => {
+  const username = uniqueUsername()
+  const phoneOfMarc = await phone(browser)
+  await register(phoneOfMarc, username, 'geheim12')
+  await account(phoneOfMarc).getByRole('link', { name: 'Profil' }).click()
+  const profile = phoneOfMarc.getByRole('form', { name: 'Profil' })
+  await profile.getByLabel('Spitzname').fill('Marc')
+  await profile.getByRole('radio', { name: 'Krone' }).check()
+  await profile.getByRole('button', { name: 'Speichern' }).click()
+  await phoneOfMarc.reload()
+  await expect(
+    phoneOfMarc.getByRole('form', { name: 'Profil' }).getByRole('radio', { name: 'Krone' }),
+  ).toBeChecked()
+  const host = await phone(browser)
+  await openRoom(host, 'Anna', 'Rot')
+  const laptop = await phone(browser)
+  await signIn(laptop, username, 'geheim12')
+
+  await followInvitation(laptop, host)
+
+  await expect(laptop.getByLabel('Spitzname')).toHaveValue('Marc')
+  await expect(laptop.getByRole('radio', { name: 'Krone' })).toBeChecked()
+  await joinRoom(laptop, 'Marc', 'Blau')
+  await expect(figureIn(host, 'Blau', 'Marc')).toBeVisible()
+})
+
+test('a room admin who joins the room from a second phone with the same account takes the seat there', async ({
+  browser,
+}) => {
+  const username = uniqueUsername()
+  const firstPhone = await phone(browser)
+  await register(firstPhone, username, 'geheim12')
+  await expect(account(firstPhone)).toBeVisible()
+  await firstPhone.getByLabel('Spitzname').fill('Marc')
+  await firstPhone.getByRole('radio', { name: 'Rot' }).check()
+  await firstPhone.getByRole('button', { name: 'Raum eröffnen' }).click()
+  const ben = await phone(browser)
+  await followInvitation(ben, firstPhone)
+  await joinRoom(ben, 'Ben', 'Blau')
+  await expect(playersIn(firstPhone, 'Blau')).toHaveText(['Ben'])
+  const secondPhone = await phone(browser)
+  await signIn(secondPhone, username, 'geheim12')
+
+  await followInvitation(secondPhone, firstPhone)
+  await joinRoom(secondPhone, 'Marc', 'Blau')
+
+  await expect(playersIn(secondPhone, 'Rot')).toHaveText(['Marc'])
+  await expect(secondPhone.getByRole('button', { name: 'Einstellungen' })).toBeVisible()
+  await expect(firstPhone.getByRole('status')).toHaveText(
+    'Dein Platz ist auf ein anderes Gerät umgezogen.',
+  )
+  await expect(firstPhone.getByRole('button', { name: 'Raum eröffnen' })).toBeVisible()
+  await expect(playersIn(ben, 'Rot')).toHaveText(['Marc'])
+})
+
+test('the profile fits a 360 × 640 phone with readable text, signed out and signed in', async ({
+  page,
+}) => {
+  await page.goto('/profil')
+  await expect(page.getByRole('form', { name: 'Konto' })).toBeVisible()
+  await expectNoHorizontalScrolling(page)
+  await expectTextContrastOfAtLeast4_5(page)
+
+  await register(page, uniqueUsername(), 'geheim12')
+  await account(page).getByRole('link', { name: 'Profil' }).click()
+  await page.getByRole('form', { name: 'Profil' }).getByLabel('Spitzname').fill('M')
+  await page.getByRole('button', { name: 'Speichern' }).click()
+  await expect(page.getByRole('form', { name: 'Profil' }).getByRole('alert')).toBeVisible()
+  await expectNoHorizontalScrolling(page)
+  await expectTextContrastOfAtLeast4_5(page)
+})
+
+test('the account field in the room fits a 360 × 640 phone with readable text, as guest and signed in', async ({
+  page,
+}) => {
+  await openRoom(page, 'Anna', 'Rot')
+  await expect(page.getByRole('button', { name: 'Konto' })).toBeInViewport({ ratio: 1 })
+  await page.getByRole('button', { name: 'Konto' }).click()
+  const field = page.getByRole('dialog', { name: 'Konto' })
+  await field.getByLabel('Benutzername').fill('x')
+  await field.getByLabel('Passwort').fill('kurz')
+  await field.getByRole('button', { name: 'Registrieren' }).click()
+  await expect(field.getByRole('alert')).toBeVisible()
+  await expectNoHorizontalScrolling(page)
+  await expectTextContrastOfAtLeast4_5(page)
+
+  await field.getByLabel('Benutzername').fill(uniqueUsername())
+  await field.getByLabel('Passwort').fill('geheim12')
+  await field.getByRole('button', { name: 'Registrieren' }).click()
+  await expect(field).toContainText('Angemeldet als')
+  await expectNoHorizontalScrolling(page)
+  await expectTextContrastOfAtLeast4_5(page)
+  await field.getByRole('button', { name: 'Schließen' }).click()
+  await expect(playersIn(page, 'Rot')).toHaveText(['Anna'])
 })

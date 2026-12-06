@@ -1,3 +1,4 @@
+import { ANY_AVATAR } from '@/test/rooms'
 import { rememberAccountFrom, resumeAccountMessage } from './account'
 
 describe('account', () => {
@@ -9,6 +10,7 @@ describe('account', () => {
       signInKey: 'k3y',
       username: 'marc_l',
       nickname: 'marc_l',
+      avatar: null,
     })
 
     expect(resumeAccountMessage()).toEqual({ type: 'resumeAccount', signInKey: 'k3y' })
@@ -20,6 +22,7 @@ describe('account', () => {
       signInKey: 'k3y',
       username: 'marc_l',
       nickname: 'marc_l',
+      avatar: null,
     })
 
     rememberAccountFrom({ type: 'signedOut' })
@@ -27,15 +30,16 @@ describe('account', () => {
     expect(resumeAccountMessage()).toBeUndefined()
   })
 
-  it('holds the signed-in player with username and nickname, and no one once signed out', () => {
+  it('holds the signed-in player with username, nickname and figure, and no one once signed out', () => {
     expect(
       rememberAccountFrom({
         type: 'signedIn',
         signInKey: 'k3y',
         username: 'marc_l',
         nickname: 'Marc',
+        avatar: ANY_AVATAR,
       }),
-    ).toEqual({ username: 'marc_l', nickname: 'Marc' })
+    ).toEqual({ username: 'marc_l', nickname: 'Marc', avatar: ANY_AVATAR })
     expect(rememberAccountFrom({ type: 'signedOut' })).toBeUndefined()
   })
 
@@ -45,6 +49,7 @@ describe('account', () => {
       signInKey: 'k3y',
       username: 'marc_l',
       nickname: 'marc_l',
+      avatar: null,
     })
 
     rememberAccountFrom({
@@ -52,6 +57,7 @@ describe('account', () => {
       signInKey: null,
       username: 'marc_l',
       nickname: 'marc_l',
+      avatar: null,
     })
 
     expect(resumeAccountMessage()).toEqual({ type: 'resumeAccount', signInKey: 'k3y' })

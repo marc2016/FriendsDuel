@@ -1,5 +1,6 @@
 package de.friendsduel.account;
 
+import de.friendsduel.room.RejectionException;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
@@ -46,6 +47,15 @@ public class AccountSessions {
     Optional<Account> account = store.withSignInKey(hash);
     account.ifPresent(signedIn -> signInKeyHashes.put(connection, hash));
     return account;
+  }
+
+  public synchronized Optional<Account> signedInAccount(WebSocketSession connection) {
+    return Optional.ofNullable(signInKeyHashes.get(connection)).flatMap(store::withSignInKey);
+  }
+
+  public Account requireSignedIn(WebSocketSession connection) {
+    return signedInAccount(connection)
+        .orElseThrow(() -> new RejectionException("Dafür musst du angemeldet sein."));
   }
 
   public synchronized Set<WebSocketSession> signOut(WebSocketSession connection) {

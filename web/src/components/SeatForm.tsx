@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react'
+import type { SignedInPlayer } from '@/account/account'
 import { AvatarBuilder } from '@/avatar/AvatarBuilder'
 import { randomAvatar } from '@/avatar/randomAvatar'
 import { rememberAvatar, rememberedAvatar } from '@/avatar/rememberedAvatar'
@@ -18,14 +19,27 @@ const TEAM_CHOICES: { id: Team; name: string }[] = [
 type SeatFormProps = {
   submitLabel: string
   onSubmit: (nickname: string, team: Team, avatar: Avatar) => void
+  account?: SignedInPlayer
   problem?: string
 }
 
-export function SeatForm({ submitLabel, onSubmit, problem }: SeatFormProps) {
-  const [nickname, setNickname] = useState('')
+export function SeatForm({ submitLabel, onSubmit, account, problem }: SeatFormProps) {
+  const [nickname, setNickname] = useState(account?.nickname ?? '')
   const [team, setTeam] = useState<Team | null>(null)
   const [teamMissing, setTeamMissing] = useState(false)
-  const [avatar, setAvatar] = useState(() => rememberedAvatar() ?? randomAvatar())
+  const [avatar, setAvatar] = useState(
+    () => account?.avatar ?? rememberedAvatar() ?? randomAvatar(),
+  )
+  const [prefilledFor, setPrefilledFor] = useState(account?.username)
+  const [edited, setEdited] = useState(false)
+  // An account resumed after the form is shown prefills it, unless the player already began.
+  if (account && account.username !== prefilledFor) {
+    setPrefilledFor(account.username)
+    if (!edited) {
+      setNickname(account.nickname)
+      setAvatar(account.avatar ?? avatar)
+    }
+  }
   const shownProblem = teamMissing && !team ? 'Bitte wähle ein Team.' : problem
 
   function submit(event: FormEvent) {
@@ -49,11 +63,21 @@ export function SeatForm({ submitLabel, onSubmit, problem }: SeatFormProps) {
         <Input
           id="nickname"
           value={nickname}
-          onChange={(event) => setNickname(event.target.value)}
+          onChange={(event) => {
+            setEdited(true)
+            setNickname(event.target.value)
+          }}
           autoComplete="off"
         />
       </div>
-      <AvatarBuilder avatar={avatar} team={team ?? undefined} onChange={setAvatar} />
+      <AvatarBuilder
+        avatar={avatar}
+        team={team ?? undefined}
+        onChange={(changed) => {
+          setEdited(true)
+          setAvatar(changed)
+        }}
+      />
       <fieldset className="flex flex-col gap-2">
         <legend className="mb-2 text-sm font-medium">Team</legend>
         <div className="grid grid-cols-2 gap-3">

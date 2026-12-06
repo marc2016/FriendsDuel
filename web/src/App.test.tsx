@@ -506,6 +506,7 @@ describe('App', () => {
         signInKey: 'k3y',
         username: 'marc_l',
         nickname: 'marc_l',
+        avatar: null,
       }),
     )
 
@@ -524,6 +525,7 @@ describe('App', () => {
         signInKey: null,
         username: 'marc_l',
         nickname: 'marc_l',
+        avatar: null,
       }),
     )
 
@@ -546,6 +548,54 @@ describe('App', () => {
     expect(screen.getByRole('form', { name: 'Konto' })).toBeInTheDocument()
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
     expect(window.localStorage.getItem(SIGN_IN_KEY_STORAGE_NAME)).toBeNull()
+  })
+
+  it('prefills the join page with the saved nickname and figure of the signed-in account', () => {
+    render(<App />)
+    act(() =>
+      FakeWebSocket.latest.receive({
+        type: 'signedIn',
+        signInKey: 'k3y',
+        username: 'marc_l',
+        nickname: 'Marc',
+        avatar: { ...ANY_AVATAR, hair: 'CROWN' },
+      }),
+    )
+
+    act(() => FakeWebSocket.latest.receive({ type: 'roomFound', code: 'K7PQM', look: 'primetime' }))
+
+    expect(screen.getByLabelText('Spitzname')).toHaveValue('Marc')
+    expect(screen.getByRole('radio', { name: 'Krone' })).toBeChecked()
+  })
+
+  it('shows the profile of the signed-in account at the profile address after asking the server for it', () => {
+    window.history.replaceState(null, '', '/profil')
+    window.localStorage.setItem(SIGN_IN_KEY_STORAGE_NAME, 'k3y')
+    render(<App />)
+    act(() => FakeWebSocket.latest.open())
+    act(() =>
+      FakeWebSocket.latest.receive({
+        type: 'signedIn',
+        signInKey: null,
+        username: 'marc_l',
+        nickname: 'Marc',
+        avatar: null,
+      }),
+    )
+    expect(FakeWebSocket.latest.sent).toContainEqual({ type: 'showProfile' })
+
+    act(() =>
+      FakeWebSocket.latest.receive({
+        type: 'profileView',
+        username: 'marc_l',
+        nickname: 'Marc',
+        avatar: { ...ANY_AVATAR, hair: 'CROWN' },
+      }),
+    )
+
+    const profile = screen.getByRole('form', { name: 'Profil' })
+    expect(within(profile).getByLabelText('Spitzname')).toHaveValue('Marc')
+    expect(within(profile).getByRole('radio', { name: 'Krone' })).toBeChecked()
   })
 
   it('signs in over the server connection with username and password', async () => {
@@ -844,6 +894,7 @@ describe('App', () => {
           signInKey: null,
           username: 'marc_l',
           nickname: 'marc_l',
+          avatar: null,
         }),
       )
       act(() =>
@@ -1035,6 +1086,58 @@ describe('App', () => {
       expect(screen.queryByRole('alert')).not.toBeInTheDocument()
     } finally {
       vi.useRealTimers()
+    }
+  })
+
+  it('returns a device whose seat moved to another device to the start page, tells it so and forgets the seat', () => {
+    const firstVisit = render(<App />)
+    act(() => FakeWebSocket.latest.receive({ type: 'seatGranted', sessionKey: 's3cret' }))
+    act(() => FakeWebSocket.latest.receive(LOBBY_OF_ANNA_AND_BEN))
+
+    act(() => FakeWebSocket.latest.receive({ type: 'seatMovedAway' }))
+
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'Dein Platz ist auf ein anderes Gerät umgezogen.',
+    )
+    expect(screen.getByRole('button', { name: 'Raum eröffnen' })).toBeInTheDocument()
+    firstVisit.unmount()
+    render(<App />)
+    act(() => FakeWebSocket.latest.open())
+    expect(FakeWebSocket.latest.sent).toEqual([])
+  })
+
+  it('offers every player of the room an account field in the lobby and during the evening', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    act(() => FakeWebSocket.latest.receive(LOBBY_OF_ANNA_AND_BEN))
+    expect(screen.getByRole('button', { name: 'Konto' })).toBeInTheDocument()
+
+    act(() => FakeWebSocket.latest.receive(ROUND_OF_ANNA_AND_BEN))
+    await user.click(screen.getByRole('button', { name: 'Konto' }))
+    const dialog = screen.getByRole('dialog', { name: 'Konto' })
+    await user.type(within(dialog).getByLabelText('Benutzername'), 'ben_k')
+    await user.type(within(dialog).getByLabelText('Passwort'), 'geheim12')
+    await user.click(within(dialog).getByRole('button', { name: 'Anmelden' }))
+
+    expect(FakeWebSocket.latest.sent).toContainEqual({
+      type: 'signIn',
+      username: 'ben_k',
+      password: 'geheim12',
+    })
+  })
+
+  it('puts the account field on the stage of every room view of a player', () => {
+    render(<App />)
+    for (const view of [
+      LOBBY_OF_ANNA_AND_BEN,
+      ROUND_OF_ANNA_AND_BEN,
+      ROUND_BREAK_BEFORE_THE_SECOND_ROUND,
+      RESULT_WITH_RED_AT_30,
+    ]) {
+      act(() => FakeWebSocket.latest.receive(view))
+      expect(
+        within(screen.getByTestId('stage')).getByRole('button', { name: 'Konto' }),
+      ).toBeInTheDocument()
     }
   })
 

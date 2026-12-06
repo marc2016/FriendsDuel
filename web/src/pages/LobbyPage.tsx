@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { Logo } from '@/components/Logo'
 import { Playlist } from '@/components/Playlist'
 import { Problem } from '@/components/Problem'
@@ -16,6 +17,7 @@ type LobbyPageProps = {
   onLeave: () => void
   onStartMatch: () => void
   settingsControls: SettingsControls
+  accountField?: ReactNode
   problem?: string
 }
 
@@ -25,6 +27,7 @@ export function LobbyPage({
   onLeave,
   onStartMatch,
   settingsControls,
+  accountField,
   problem,
 }: LobbyPageProps) {
   const viewerIsAdmin = viewerIn(room).admin
@@ -34,6 +37,7 @@ export function LobbyPage({
   return (
     <Stage>
       <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-4 px-4 py-6">
+        {accountField && <div className="self-end">{accountField}</div>}
         <Logo className="self-center text-5xl" />
         <LitPanel className="p-3">
           <dl className="flex flex-col gap-1 px-2 py-3 text-center">

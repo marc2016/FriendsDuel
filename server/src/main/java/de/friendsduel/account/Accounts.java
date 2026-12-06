@@ -1,8 +1,11 @@
 package de.friendsduel.account;
 
+import de.friendsduel.room.Avatar;
+import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
 import java.time.Clock;
 import java.util.Optional;
+import org.jspecify.annotations.Nullable;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -52,5 +55,15 @@ public class Accounts {
     }
     guard.succeeded(origin);
     return account.get();
+  }
+
+  public Account saveProfile(Account account, String nickname, @Nullable Avatar avatar) {
+    Account saved = account.withProfile(new Nickname(nickname), avatar);
+    store.saveProfile(saved);
+    return saved;
+  }
+
+  public Account saveAvatar(Account account, Avatar avatar) {
+    return store.saveAvatar(account.id(), avatar);
   }
 }

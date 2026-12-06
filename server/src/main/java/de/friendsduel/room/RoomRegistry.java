@@ -6,9 +6,11 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Supplier;
 import java.util.function.UnaryOperator;
+import org.jspecify.annotations.Nullable;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -42,9 +44,13 @@ public class RoomRegistry implements AutoCloseable {
   }
 
   public Room open(Nickname nickname, Team team, Avatar avatar) {
+    return open(nickname, team, avatar, null);
+  }
+
+  public Room open(Nickname nickname, Team team, Avatar avatar, @Nullable UUID account) {
     while (true) {
       Room room =
-          Room.openedBy(codeSource.get(), nickname, team, avatar)
+          Room.openedBy(codeSource.get(), nickname, team, avatar, account)
               .withOpenedAndLastActiveAt(clock.instant());
       if (!store.holds(room.code()) && roomsByCode.putIfAbsent(room.code(), room) == null) {
         return saved(room);

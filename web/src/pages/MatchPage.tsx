@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { AdminBar, type InterventionControls } from '@/components/AdminBar'
 import { AnswerField } from '@/components/AnswerField'
 import { Buzzer } from '@/components/Buzzer'
@@ -28,6 +28,7 @@ type MatchPageProps = {
   onAct: Act
   interventions: InterventionControls
   settingsControls: SettingsControls
+  accountField?: ReactNode
   problem?: string
 }
 
@@ -38,6 +39,7 @@ export function MatchPage({
   onAct,
   interventions,
   settingsControls,
+  accountField,
   problem,
 }: MatchPageProps) {
   const match = room.match!
@@ -84,6 +86,7 @@ export function MatchPage({
             Runde {round.number} von {round.count}
           </span>
           <HowOftenItCounts multiplier={round.multiplier} />
+          {accountField}
         </p>
         {match.pause && <PauseNotice pause={match.pause} teams={room.teams} />}
         <section aria-label="Runde" className="flex flex-1 flex-col justify-center">

@@ -19,6 +19,7 @@ import {
 } from '@/lib/invitation'
 import type {
   ClientMessageUnion,
+  ProfileView,
   RoomFound,
   RoomView,
   ServerMessageUnion,
@@ -47,6 +48,7 @@ export function useRoomConnection() {
   const [problem, setProblem] = useState<string>()
   const [notice, setNotice] = useState<string>()
   const [account, setAccount] = useState<SignedInPlayer>()
+  const [profile, setProfile] = useState<ProfileView>()
   const shownStage = useRef<string>(undefined)
   const stageOfOwnAction = useRef<string>(undefined)
 
@@ -149,6 +151,8 @@ export function useRoomConnection() {
           rememberSessionKey(message.sessionKey)
         } else if (message.type === 'signedIn' || message.type === 'signedOut') {
           setAccount(rememberAccountFrom(message))
+        } else if (message.type === 'profileView') {
+          setProfile(message)
         } else if (message.type === 'roomFound') {
           setFoundRoom(message)
         } else if (message.type === 'roomLeft') {
@@ -156,6 +160,9 @@ export function useRoomConnection() {
         } else if (message.type === 'removedFromRoom') {
           forgetRoom()
           setNotice('Der Raum-Admin hat dich aus dem Raum entfernt.')
+        } else if (message.type === 'seatMovedAway') {
+          forgetRoom()
+          setNotice('Dein Platz ist auf ein anderes Gerät umgezogen.')
         } else if (message.type === 'roomClosed') {
           stopSpectating()
           forgetRoom()
@@ -209,6 +216,7 @@ export function useRoomConnection() {
     notice,
     watchedCode,
     account,
+    profile,
     send,
     watch,
   }

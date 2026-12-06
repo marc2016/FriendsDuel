@@ -13,6 +13,12 @@ describe('HomePage', () => {
     ).toBeInTheDocument()
   })
 
+  it('offers the site admin a way into the admin area', () => {
+    render(<HomePage onOpenRoom={vi.fn()} onFindRoom={vi.fn()} />)
+
+    expect(screen.getByRole('link', { name: 'Admin-Bereich' })).toHaveAttribute('href', '/admin')
+  })
+
   it('stands on the studio stage', () => {
     render(<HomePage onOpenRoom={vi.fn()} onFindRoom={vi.fn()} />)
 

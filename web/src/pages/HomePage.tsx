@@ -70,6 +70,14 @@ export function HomePage({ onOpenRoom, onFindRoom, problem, notice }: HomePagePr
           onSubmit={openRoom}
           problem={lastAttempt === 'openRoom' ? problem : undefined}
         />
+        <footer className="text-center">
+          <a
+            href="/admin"
+            className="text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+          >
+            Admin-Bereich
+          </a>
+        </footer>
       </main>
     </Stage>
   )

@@ -20,6 +20,18 @@ async function signInAsSiteAdmin(page: Page) {
   await expect(page.getByRole('heading', { name: 'Räume' })).toBeVisible()
 }
 
+test('the start page leads the site admin to the sign-in of the admin area', async ({
+  browser,
+}) => {
+  const siteAdmin = await phone(browser)
+  await siteAdmin.goto('/')
+
+  await siteAdmin.getByRole('link', { name: 'Admin-Bereich' }).click()
+
+  await expect(siteAdmin).toHaveURL(/\/admin$/)
+  await expect(siteAdmin.getByLabel('Geheimnis')).toBeVisible()
+})
+
 test('the site admin sees a new room appear by itself and closes it, which sends everyone in it to the start page', async ({
   browser,
 }) => {

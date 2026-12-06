@@ -1,0 +1,92 @@
+package de.friendsduel.account;
+
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.security.SecureRandom;
+import java.util.Base64;
+import java.util.HashMap;
+import java.util.HexFormat;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
+import java.util.stream.Collectors;
+import org.springframework.stereotype.Component;
+import org.springframework.web.socket.WebSocketSession;
+
+@Component
+public class AccountSessions {
+
+  private static final int SIGN_IN_KEY_BYTES = 32;
+
+  private final AccountStore store;
+  private final SecureRandom random = new SecureRandom();
+  private final Map<WebSocketSession, String> signInKeyHashes = new HashMap<>();
+
+  AccountSessions(AccountStore store) {
+    this.store = store;
+  }
+
+  public record SignInGranted(String signInKey, Set<WebSocketSession> signedOutElsewhere) {}
+
+  public synchronized SignInGranted signIn(WebSocketSession connection, Account account) {
+    Set<WebSocketSession> signedOutElsewhere = signOut(connection);
+    String signInKey = newSignInKey();
+    String hash = hashOf(signInKey);
+    store.addSignInKey(hash, account.id());
+    signInKeyHashes.put(connection, hash);
+    return new SignInGranted(signInKey, signedOutElsewhere);
+  }
+
+  public synchronized Optional<Account> resume(WebSocketSession connection, String signInKey) {
+    if (signInKey == null) {
+      return Optional.empty();
+    }
+    String hash = hashOf(signInKey);
+    Optional<Account> account = store.withSignInKey(hash);
+    account.ifPresent(signedIn -> signInKeyHashes.put(connection, hash));
+    return account;
+  }
+
+  public synchronized Set<WebSocketSession> signOut(WebSocketSession connection) {
+    String hash = signInKeyHashes.get(connection);
+    if (hash == null) {
+      return Set.of();
+    }
+    return withdrawFromEveryConnection(hash).stream()
+        .filter(signedOut -> !signedOut.equals(connection))
+        .collect(Collectors.toUnmodifiableSet());
+  }
+
+  private Set<WebSocketSession> withdrawFromEveryConnection(String signInKeyHash) {
+    store.deleteSignInKey(signInKeyHash);
+    Set<WebSocketSession> usingTheKey =
+        signInKeyHashes.entrySet().stream()
+            .filter(binding -> binding.getValue().equals(signInKeyHash))
+            .map(Map.Entry::getKey)
+            .collect(Collectors.toUnmodifiableSet());
+    signInKeyHashes.keySet().removeAll(usingTheKey);
+    return usingTheKey;
+  }
+
+  public synchronized void forget(WebSocketSession connection) {
+    signInKeyHashes.remove(connection);
+  }
+
+  private String newSignInKey() {
+    var bytes = new byte[SIGN_IN_KEY_BYTES];
+    random.nextBytes(bytes);
+    return Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
+  }
+
+  private static String hashOf(String signInKey) {
+    try {
+      return HexFormat.of()
+          .formatHex(
+              MessageDigest.getInstance("SHA-256")
+                  .digest(signInKey.getBytes(StandardCharsets.UTF_8)));
+    } catch (NoSuchAlgorithmException missing) {
+      throw new IllegalStateException(missing);
+    }
+  }
+}

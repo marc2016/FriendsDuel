@@ -1,0 +1,95 @@
+package de.friendsduel.account;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
+import de.friendsduel.ArtificialTime;
+import de.friendsduel.room.RejectionException;
+import java.util.concurrent.atomic.AtomicInteger;
+import org.junit.jupiter.api.Test;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
+
+class AccountsTest {
+
+  private static final String ORIGIN = "203.0.113.1";
+
+  private final InMemoryAccountStore store = new InMemoryAccountStore();
+  private final ArtificialTime time = new ArtificialTime();
+  private final Accounts accounts =
+      new Accounts(store, new AccountSignInGuard(time), new BCryptPasswordEncoder(4), time);
+
+  @Test
+  void aRegisteredAccountIsAdded() {
+    Account marc = accounts.register("marc_l", "geheim12");
+
+    assertThat(store.withUsername("marc_l")).contains(marc);
+  }
+
+  @Test
+  void aUsernameTakenInAnotherSpellingIsRejectedWithoutANewAccount() {
+    Account marc = accounts.register("Marc_L", "geheim12");
+
+    assertThatThrownBy(() -> accounts.register("marc_l", "anderes1"))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Dieser Benutzername ist schon vergeben.");
+    assertThat(store.withUsername("marc_l")).contains(marc);
+  }
+
+  @Test
+  void theRightPasswordSignsInWithTheUsernameInAnySpelling() {
+    Account marc = accounts.register("marc_l", "geheim12");
+
+    assertThat(accounts.signIn(ORIGIN, "MARC_L", "geheim12")).isEqualTo(marc);
+  }
+
+  @Test
+  void aWrongPasswordIsRejected() {
+    accounts.register("marc_l", "geheim12");
+
+    assertThatThrownBy(() -> accounts.signIn(ORIGIN, "marc_l", "falsch12"))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Benutzername oder Passwort stimmt nicht.");
+  }
+
+  @Test
+  void anUnknownUsernameIsRejectedWithTheSameMessageAsAWrongPassword() {
+    assertThatThrownBy(() -> accounts.signIn(ORIGIN, "niemand", "irgendwas"))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Benutzername oder Passwort stimmt nicht.");
+  }
+
+  @Test
+  void aMissingPasswordIsAWrongOne() {
+    accounts.register("marc_l", "geheim12");
+
+    assertThatThrownBy(() -> accounts.signIn(ORIGIN, "marc_l", null))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Benutzername oder Passwort stimmt nicht.");
+  }
+
+  @Test
+  void anUnknownUsernameTakesAsLongAsAWrongPasswordBecauseAPasswordIsCheckedAllTheSame() {
+    var checks = new AtomicInteger();
+    var bcrypt = new BCryptPasswordEncoder(4);
+    PasswordEncoder countingChecks =
+        new PasswordEncoder() {
+          @Override
+          public String encode(CharSequence password) {
+            return bcrypt.encode(password);
+          }
+
+          @Override
+          public boolean matches(CharSequence password, String hash) {
+            checks.incrementAndGet();
+            return bcrypt.matches(password, hash);
+          }
+        };
+    var accountsCountingChecks =
+        new Accounts(store, new AccountSignInGuard(time), countingChecks, time);
+
+    assertThatThrownBy(() -> accountsCountingChecks.signIn(ORIGIN, "niemand", "irgendwas"))
+        .isInstanceOf(RejectionException.class);
+    assertThat(checks).hasValue(1);
+  }
+}

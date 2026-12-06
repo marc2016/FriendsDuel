@@ -17,6 +17,8 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import de.friendsduel.account.AccountSessions;
+import de.friendsduel.account.Accounts;
 import de.friendsduel.room.InMemoryRoomStore;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RoomRegistry;
@@ -73,6 +75,7 @@ class RoomSocketHandlerTest {
   private final Participants participants =
       new Participants(JSON, NO_ROUND_TYPES, Clock.systemUTC(), new InMemorySeatKeyStore());
   private final List<Runnable> scheduled = new CopyOnWriteArrayList<>();
+  private final AccountSessions accountSessions = mock(AccountSessions.class);
   private final RoomSocketHandler handler =
       new RoomSocketHandler(
           JSON,
@@ -83,7 +86,9 @@ class RoomSocketHandlerTest {
           NO_ROUND_TYPES,
           new SiteAdminSignIn(SITE_ADMIN_SECRET, Clock.systemUTC()),
           new SiteAdmins(rooms, participants),
-          new DeviceOrigins("localhost"));
+          new DeviceOrigins("localhost"),
+          mock(Accounts.class),
+          accountSessions);
 
   @Test
   void aBrokenConnectionDoesNotKeepTheOtherParticipantsFromSeeingChanges() throws Exception {
@@ -380,6 +385,15 @@ class RoomSocketHandlerTest {
   }
 
   @Test
+  void aClosedConnectionIsNoLongerKeptAsSignedIn() {
+    WebSocketSession browser = mock(WebSocketSession.class);
+
+    handler.afterConnectionClosed(browser, CloseStatus.GOING_AWAY);
+
+    verify(accountSessions).forget(browser);
+  }
+
+  @Test
   void aConnectionThatLostItsSeatToANewerOneWhileLeavingDoesNotTakeThePlayerOutOfTheRoom()
       throws Exception {
     WebSocketSession anna = mock(WebSocketSession.class);
@@ -521,7 +535,9 @@ class RoomSocketHandlerTest {
         NO_ROUND_TYPES,
         new SiteAdminSignIn(SITE_ADMIN_SECRET, Clock.systemUTC()),
         new SiteAdmins(rooms, participantsWithKey),
-        new DeviceOrigins("localhost"));
+        new DeviceOrigins("localhost"),
+        mock(Accounts.class),
+        mock(AccountSessions.class));
   }
 
   private void receiveUnchecked(WebSocketSession from, String json) {

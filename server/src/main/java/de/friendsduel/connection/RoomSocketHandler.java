@@ -1,5 +1,8 @@
 package de.friendsduel.connection;
 
+import de.friendsduel.account.Account;
+import de.friendsduel.account.AccountSessions;
+import de.friendsduel.account.Accounts;
 import de.friendsduel.protocol.ActInRound;
 import de.friendsduel.protocol.AddPlaylistEntry;
 import de.friendsduel.protocol.Buzz;
@@ -17,10 +20,12 @@ import de.friendsduel.protocol.MovePlayer;
 import de.friendsduel.protocol.MovePlaylistEntry;
 import de.friendsduel.protocol.OpenRoom;
 import de.friendsduel.protocol.PauseMatch;
+import de.friendsduel.protocol.Register;
 import de.friendsduel.protocol.Rejected;
 import de.friendsduel.protocol.RemovePlayer;
 import de.friendsduel.protocol.RemovePlaylistEntry;
 import de.friendsduel.protocol.RemovedFromRoom;
+import de.friendsduel.protocol.ResumeAccount;
 import de.friendsduel.protocol.ResumeMatch;
 import de.friendsduel.protocol.ReturnToLobby;
 import de.friendsduel.protocol.ReturnToSeat;
@@ -34,7 +39,11 @@ import de.friendsduel.protocol.SetMaxPlayers;
 import de.friendsduel.protocol.SetMultiplier;
 import de.friendsduel.protocol.SetPlaylistEntrySettings;
 import de.friendsduel.protocol.SetRoomLook;
+import de.friendsduel.protocol.SignIn;
 import de.friendsduel.protocol.SignInAsSiteAdmin;
+import de.friendsduel.protocol.SignOut;
+import de.friendsduel.protocol.SignedIn;
+import de.friendsduel.protocol.SignedOut;
 import de.friendsduel.protocol.SkipRound;
 import de.friendsduel.protocol.StartMatch;
 import de.friendsduel.protocol.StartNextRound;
@@ -52,6 +61,7 @@ import java.time.Clock;
 import java.time.Instant;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.BiFunction;
@@ -79,6 +89,8 @@ class RoomSocketHandler extends TextWebSocketHandler {
   private final SiteAdminSignIn siteAdminSignIn;
   private final SiteAdmins siteAdmins;
   private final DeviceOrigins deviceOrigins;
+  private final Accounts accounts;
+  private final AccountSessions accountSessions;
   private final Map<String, Object> turns = new ConcurrentHashMap<>();
 
   RoomSocketHandler(
@@ -90,7 +102,9 @@ class RoomSocketHandler extends TextWebSocketHandler {
       RoundTypes roundTypes,
       SiteAdminSignIn siteAdminSignIn,
       SiteAdmins siteAdmins,
-      DeviceOrigins deviceOrigins) {
+      DeviceOrigins deviceOrigins,
+      Accounts accounts,
+      AccountSessions accountSessions) {
     this.json = json;
     this.rooms = rooms;
     this.participants = participants;
@@ -100,6 +114,8 @@ class RoomSocketHandler extends TextWebSocketHandler {
     this.siteAdminSignIn = siteAdminSignIn;
     this.siteAdmins = siteAdmins;
     this.deviceOrigins = deviceOrigins;
+    this.accounts = accounts;
+    this.accountSessions = accountSessions;
   }
 
   @EventListener(ApplicationReadyEvent.class)
@@ -150,6 +166,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
       participants.vacateSeatStillHeldBy(session);
       participants.stopWatching(session);
       siteAdmins.dismiss(session);
+      accountSessions.forget(session);
       participants.discardWriterOf(session);
     }
   }
@@ -312,7 +329,41 @@ class RoomSocketHandler extends TextWebSocketHandler {
       }
       case CloseOwnRoom closeOwnRoom ->
           inTurnOf(participants.seatOf(session).roomCode(), () -> closeOwnRoom(session));
+      case Register register ->
+          signIn(session, accounts.register(register.username(), register.password()));
+      case SignIn signInWithPassword ->
+          signIn(
+              session,
+              accounts.signIn(
+                  deviceOrigins.of(session),
+                  signInWithPassword.username(),
+                  signInWithPassword.password()));
+      case ResumeAccount resumeAccount ->
+          accountSessions
+              .resume(session, resumeAccount.signInKey())
+              .ifPresentOrElse(
+                  account -> participants.reply(session, resumed(account)),
+                  () -> participants.reply(session, new SignedOut()));
+      case SignOut signOut -> {
+        tellSignedOut(accountSessions.signOut(session));
+        participants.reply(session, new SignedOut());
+      }
     }
+  }
+
+  private void signIn(WebSocketSession session, Account account) {
+    AccountSessions.SignInGranted granted = accountSessions.signIn(session, account);
+    tellSignedOut(granted.signedOutElsewhere());
+    participants.reply(
+        session, new SignedIn(granted.signInKey(), account.username(), account.nickname().value()));
+  }
+
+  private void tellSignedOut(Set<WebSocketSession> connections) {
+    connections.forEach(connection -> participants.reply(connection, new SignedOut()));
+  }
+
+  private static SignedIn resumed(Account account) {
+    return new SignedIn(null, account.username(), account.nickname().value());
   }
 
   private Map<String, Object> settingsOf(AddPlaylistEntry addPlaylistEntry) {

@@ -34,7 +34,11 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
   @JsonSubTypes.Type(value = CorrectScore.class, name = "correctScore"),
   @JsonSubTypes.Type(value = SignInAsSiteAdmin.class, name = "signInAsSiteAdmin"),
   @JsonSubTypes.Type(value = CloseRoom.class, name = "closeRoom"),
-  @JsonSubTypes.Type(value = CloseOwnRoom.class, name = "closeOwnRoom")
+  @JsonSubTypes.Type(value = CloseOwnRoom.class, name = "closeOwnRoom"),
+  @JsonSubTypes.Type(value = Register.class, name = "register"),
+  @JsonSubTypes.Type(value = SignIn.class, name = "signIn"),
+  @JsonSubTypes.Type(value = ResumeAccount.class, name = "resumeAccount"),
+  @JsonSubTypes.Type(value = SignOut.class, name = "signOut")
 })
 public sealed interface ClientMessage
     permits OpenRoom,
@@ -66,4 +70,8 @@ public sealed interface ClientMessage
         CorrectScore,
         SignInAsSiteAdmin,
         CloseRoom,
-        CloseOwnRoom {}
+        CloseOwnRoom,
+        Register,
+        SignIn,
+        ResumeAccount,
+        SignOut {}

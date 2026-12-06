@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { rememberAccountFrom, resumeAccountMessage, type SignedInPlayer } from '@/account/account'
 import { entrancesBetween, NO_ENTRANCES, type Entrances } from '@/connection/entrances'
 import {
   closeWithoutAbortingHandshake,
@@ -45,6 +46,7 @@ export function useRoomConnection() {
   const [foundRoom, setFoundRoom] = useState<RoomFound>()
   const [problem, setProblem] = useState<string>()
   const [notice, setNotice] = useState<string>()
+  const [account, setAccount] = useState<SignedInPlayer>()
   const shownStage = useRef<string>(undefined)
   const stageOfOwnAction = useRef<string>(undefined)
 
@@ -64,6 +66,7 @@ export function useRoomConnection() {
       let previousView: RoomView | undefined
       // The server answers the return to the seat first, before anything else sent with it.
       let returnUnanswered = false
+      let resumeUnanswered = false
       connection = new WebSocket(serverUrl())
       socket.current = connection
       const sendNow = (message: ClientMessageUnion) => connection.send(JSON.stringify(message))
@@ -73,6 +76,11 @@ export function useRoomConnection() {
         }
         setProblem((shown) => (shown === NO_CONNECTION ? undefined : shown))
         stageOfOwnAction.current = undefined
+        const resumeAccount = resumeAccountMessage()
+        if (resumeAccount) {
+          resumeUnanswered = true
+          sendNow(resumeAccount)
+        }
         const codeToWatch = watchedRoomCode()
         if (codeToWatch) {
           watchUnanswered.current = true
@@ -102,6 +110,11 @@ export function useRoomConnection() {
         stageOfOwnAction.current !== undefined && stageOfOwnAction.current !== shownStage.current
       connection.addEventListener('message', (event: MessageEvent<string>) => {
         const message = JSON.parse(event.data) as ServerMessageUnion
+        if (resumeUnanswered && (message.type === 'signedIn' || message.type === 'signedOut')) {
+          resumeUnanswered = false
+          setAccount(rememberAccountFrom(message))
+          return
+        }
         // Anything but a change of the room answers the action; later answers belong to no stage.
         if (!changesTheRoom(message)) {
           setProblem(
@@ -134,6 +147,8 @@ export function useRoomConnection() {
           setShowMoments((earlier) => [...earlier, numbered])
         } else if (message.type === 'seatGranted') {
           rememberSessionKey(message.sessionKey)
+        } else if (message.type === 'signedIn' || message.type === 'signedOut') {
+          setAccount(rememberAccountFrom(message))
         } else if (message.type === 'roomFound') {
           setFoundRoom(message)
         } else if (message.type === 'roomLeft') {
@@ -193,6 +208,7 @@ export function useRoomConnection() {
     problem,
     notice,
     watchedCode,
+    account,
     send,
     watch,
   }

@@ -62,6 +62,7 @@ function PlayerAndSpectatorScreens({
     problem,
     notice,
     watchedCode,
+    account,
     send,
     watch,
   } = connection
@@ -177,6 +178,10 @@ function PlayerAndSpectatorScreens({
       problem={problem}
       onOpenRoom={(nickname, team, avatar) => send({ type: 'openRoom', nickname, team, avatar })}
       onFindRoom={(code) => send({ type: 'findRoom', code })}
+      account={account}
+      onRegister={(username, password) => send({ type: 'register', username, password })}
+      onSignIn={(username, password) => send({ type: 'signIn', username, password })}
+      onSignOut={() => send({ type: 'signOut' })}
     />
   )
 }

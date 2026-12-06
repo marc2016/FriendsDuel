@@ -6,6 +6,7 @@ import { FakeWebSocket } from './test/FakeWebSocket'
 import { ANY_AVATAR, seenBy } from './test/rooms'
 
 const SESSION_KEY_STORAGE_NAME = 'friendsduel.sessionKey'
+const SIGN_IN_KEY_STORAGE_NAME = 'friendsduel.signInKey'
 const RECONNECT_DELAY_MILLIS = 1000
 
 const LOBBY_OF_ANNA_AND_BEN: RoomView = {
@@ -476,6 +477,89 @@ describe('App', () => {
     ])
   })
 
+  it('first resumes the remembered account and then returns to its seat on every connection', () => {
+    window.localStorage.setItem(SIGN_IN_KEY_STORAGE_NAME, 'k3y')
+    window.localStorage.setItem(SESSION_KEY_STORAGE_NAME, 's3cret')
+    render(<App />)
+
+    act(() => FakeWebSocket.latest.open())
+
+    expect(FakeWebSocket.latest.sent).toEqual([
+      { type: 'resumeAccount', signInKey: 'k3y' },
+      { type: 'returnToSeat', sessionKey: 's3cret' },
+    ])
+  })
+
+  it('registers over the server connection and then shows the signed-in nickname on the start page', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    await user.type(screen.getByLabelText('Benutzername'), 'marc_l')
+    await user.type(screen.getByLabelText('Passwort'), 'geheim12')
+    await user.click(screen.getByRole('button', { name: 'Registrieren' }))
+    expect(FakeWebSocket.latest.sent).toEqual([
+      { type: 'register', username: 'marc_l', password: 'geheim12' },
+    ])
+
+    act(() =>
+      FakeWebSocket.latest.receive({
+        type: 'signedIn',
+        signInKey: 'k3y',
+        username: 'marc_l',
+        nickname: 'marc_l',
+      }),
+    )
+
+    expect(screen.getByRole('region', { name: 'Konto' })).toHaveTextContent('Angemeldet als marc_l')
+    expect(window.localStorage.getItem(SIGN_IN_KEY_STORAGE_NAME)).toBe('k3y')
+  })
+
+  it('signs out a resumed account, forgets its key and offers registering and signing in again', async () => {
+    const user = userEvent.setup()
+    window.localStorage.setItem(SIGN_IN_KEY_STORAGE_NAME, 'k3y')
+    render(<App />)
+    act(() => FakeWebSocket.latest.open())
+    act(() =>
+      FakeWebSocket.latest.receive({
+        type: 'signedIn',
+        signInKey: null,
+        username: 'marc_l',
+        nickname: 'marc_l',
+      }),
+    )
+
+    await user.click(screen.getByRole('button', { name: 'Abmelden' }))
+    expect(FakeWebSocket.latest.sent).toContainEqual({ type: 'signOut' })
+    act(() => FakeWebSocket.latest.receive({ type: 'signedOut' }))
+
+    expect(screen.getByRole('button', { name: 'Registrieren' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Anmelden' })).toBeInTheDocument()
+    expect(window.localStorage.getItem(SIGN_IN_KEY_STORAGE_NAME)).toBeNull()
+  })
+
+  it('shows the guest view without any problem when the server no longer knows the remembered sign-in key', () => {
+    window.localStorage.setItem(SIGN_IN_KEY_STORAGE_NAME, 'k3y')
+    render(<App />)
+    act(() => FakeWebSocket.latest.open())
+
+    act(() => FakeWebSocket.latest.receive({ type: 'signedOut' }))
+
+    expect(screen.getByRole('form', { name: 'Konto' })).toBeInTheDocument()
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+    expect(window.localStorage.getItem(SIGN_IN_KEY_STORAGE_NAME)).toBeNull()
+  })
+
+  it('signs in over the server connection with username and password', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    await user.type(screen.getByLabelText('Benutzername'), 'MARC_L')
+    await user.type(screen.getByLabelText('Passwort'), 'geheim12')
+    await user.click(screen.getByRole('button', { name: 'Anmelden' }))
+
+    expect(FakeWebSocket.latest.sent).toEqual([
+      { type: 'signIn', username: 'MARC_L', password: 'geheim12' },
+    ])
+  })
+
   it('connects again by itself after losing the connection and returns to its seat', () => {
     vi.useFakeTimers()
     try {
@@ -737,6 +821,40 @@ describe('App', () => {
       render(<App />)
       act(() => FakeWebSocket.latest.open())
       expect(FakeWebSocket.latest.sent).toEqual([{ type: 'returnToSeat', sessionKey: 's3cret' }])
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('takes the answer to resuming the account as no answer to returning to the seat', () => {
+    vi.useFakeTimers()
+    try {
+      window.localStorage.setItem(SIGN_IN_KEY_STORAGE_NAME, 'k3y')
+      render(<App />)
+      const lostConnection = FakeWebSocket.latest
+      act(() => lostConnection.receive({ type: 'seatGranted', sessionKey: 's3cret' }))
+      act(() => lostConnection.receive(LOBBY_OF_ANNA_AND_BEN))
+
+      act(() => lostConnection.fail())
+      act(() => vi.advanceTimersByTime(RECONNECT_DELAY_MILLIS))
+      act(() => FakeWebSocket.latest.open())
+      act(() =>
+        FakeWebSocket.latest.receive({
+          type: 'signedIn',
+          signInKey: null,
+          username: 'marc_l',
+          nickname: 'marc_l',
+        }),
+      )
+      act(() =>
+        FakeWebSocket.latest.receive({
+          type: 'rejected',
+          message: 'Dieser Raum ist gerade nicht verfügbar.',
+        }),
+      )
+
+      expect(screen.getByRole('button', { name: 'Raum eröffnen' })).toBeInTheDocument()
+      expect(screen.getByRole('alert')).toHaveTextContent('Dieser Raum ist gerade nicht verfügbar.')
     } finally {
       vi.useRealTimers()
     }

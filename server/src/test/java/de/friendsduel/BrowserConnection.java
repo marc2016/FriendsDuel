@@ -122,6 +122,41 @@ final class BrowserConnection implements AutoCloseable {
     return nextMessage();
   }
 
+  JsonNode register(String username, String password) throws Exception {
+    send(
+        """
+        {"type":"register","username":"%s","password":"%s"}
+        """
+            .formatted(username, password));
+    return nextMessage();
+  }
+
+  JsonNode signIn(String username, String password) throws Exception {
+    send(
+        """
+        {"type":"signIn","username":"%s","password":"%s"}
+        """
+            .formatted(username, password));
+    return nextMessage();
+  }
+
+  JsonNode resumeAccount(String signInKey) throws Exception {
+    send(
+        """
+        {"type":"resumeAccount","signInKey":"%s"}
+        """
+            .formatted(signInKey));
+    return nextMessage();
+  }
+
+  JsonNode signOut() throws Exception {
+    send(
+        """
+        {"type":"signOut"}
+        """);
+    return nextMessage();
+  }
+
   void closeRoom(String code) throws Exception {
     send(
         """

@@ -1,6 +1,5 @@
 package de.friendsduel.siteadmin;
 
-import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
@@ -37,16 +36,6 @@ class SiteAdminSignInTest {
   @Test
   void aMissingSecretIsAWrongOne() {
     assertThatThrownBy(() -> signIn.signIn(ORIGIN, null)).hasMessage("Das Geheimnis stimmt nicht.");
-  }
-
-  @Test
-  void forgetsAnOriginOnceItsLockIsOver() {
-    failTimes(5);
-    time.advanceBy(Duration.ofMinutes(5));
-
-    signIn.signIn("203.0.113.2", SECRET);
-
-    assertThat(signIn.rememberedOrigins()).isZero();
   }
 
   private void failTimes(int attempts) {

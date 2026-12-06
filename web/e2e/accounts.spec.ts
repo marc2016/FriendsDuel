@@ -9,21 +9,12 @@ import {
   openRoom,
   phone,
   playersIn,
+  register,
+  uniqueUsername,
 } from './lobby'
 import { expectNoHorizontalScrolling, expectTextContrastOfAtLeast4_5 } from './helpers'
 
 test.afterEach(closeOpenDevices)
-
-function uniqueUsername() {
-  return `e2e_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`
-}
-
-async function register(page: Page, username: string, password: string) {
-  await page.goto('/')
-  await page.getByLabel('Benutzername').fill(username)
-  await page.getByLabel('Passwort').fill(password)
-  await page.getByRole('button', { name: 'Registrieren' }).click()
-}
 
 function account(page: Page) {
   return page.getByRole('region', { name: 'Konto' })
@@ -161,6 +152,68 @@ test('the profile fits a 360 × 640 phone with readable text, signed out and sig
   await expect(page.getByRole('form', { name: 'Profil' }).getByRole('alert')).toBeVisible()
   await expectNoHorizontalScrolling(page)
   await expectTextContrastOfAtLeast4_5(page)
+
+  await page.getByRole('button', { name: 'Konto löschen' }).click()
+  await page.getByLabel('Passwort zur Bestätigung').fill('falsch12')
+  await page.getByRole('button', { name: 'Endgültig löschen' }).click()
+  await expect(page.getByRole('alertdialog').getByRole('alert')).toBeVisible()
+  await expectNoHorizontalScrolling(page)
+  await expectTextContrastOfAtLeast4_5(page)
+})
+
+test('a player who changes the password on the phone signs in with the new one from then on and the laptop is signed out', async ({
+  browser,
+}) => {
+  const username = uniqueUsername()
+  const phoneOfMarc = await phone(browser)
+  await register(phoneOfMarc, username, 'geheim12')
+  await expect(account(phoneOfMarc)).toBeVisible()
+  const laptop = await phone(browser)
+  await signIn(laptop, username, 'geheim12')
+
+  await phoneOfMarc.goto('/profil')
+  const passwordForm = phoneOfMarc.getByRole('form', { name: 'Passwort ändern' })
+  await passwordForm.getByLabel('Bisheriges Passwort').fill('geheim12')
+  await passwordForm.getByLabel('Neues Passwort').fill('neues-pw10')
+  await passwordForm.getByRole('button', { name: 'Passwort ändern' }).click()
+
+  await expect(phoneOfMarc.getByRole('status')).toHaveText(
+    'Dein Passwort ist geändert. Alle anderen Geräte sind abgemeldet.',
+  )
+  await expect(laptop.getByRole('button', { name: 'Registrieren' })).toBeVisible()
+  await phoneOfMarc.reload()
+  await expect(phoneOfMarc.getByRole('form', { name: 'Profil' })).toBeVisible()
+  await laptop.getByLabel('Benutzername').fill(username)
+  await laptop.getByLabel('Passwort').fill('geheim12')
+  await laptop.getByRole('button', { name: 'Anmelden' }).click()
+  await expect(laptop.getByRole('form', { name: 'Konto' }).getByRole('alert')).toHaveText(
+    'Benutzername oder Passwort stimmt nicht.',
+  )
+  await signIn(laptop, username, 'neues-pw10')
+})
+
+test('a player who deletes the account with the password is signed out and the username is free again', async ({
+  browser,
+}) => {
+  const username = uniqueUsername()
+  const phoneOfMarc = await phone(browser)
+  await register(phoneOfMarc, username, 'geheim12')
+  await expect(account(phoneOfMarc)).toBeVisible()
+
+  await phoneOfMarc.goto('/profil')
+  await phoneOfMarc.getByRole('button', { name: 'Konto löschen' }).click()
+  await phoneOfMarc.getByLabel('Passwort zur Bestätigung').fill('geheim12')
+  await phoneOfMarc.getByRole('button', { name: 'Endgültig löschen' }).click()
+
+  await expect(phoneOfMarc.getByRole('status')).toHaveText('Dein Konto ist gelöscht.')
+  await expect(phoneOfMarc.getByRole('form', { name: 'Konto' })).toBeVisible()
+  const newVisitor = await phone(browser)
+  await register(newVisitor, username, 'anderes1')
+  await expect(account(newVisitor)).toContainText(`Angemeldet als ${username}`)
+  await account(newVisitor).getByRole('link', { name: 'Profil' }).click()
+  await expect(newVisitor.getByRole('region', { name: 'Abende' })).toContainText(
+    'Noch kein Abend gezählt.',
+  )
 })
 
 test('the account field in the room fits a 360 × 640 phone with readable text, as guest and signed in', async ({

@@ -5,6 +5,7 @@ import de.friendsduel.room.Room;
 import de.friendsduel.room.RoomPhase;
 import java.time.Clock;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -45,6 +46,10 @@ public class Evenings implements BeforeSaving {
 
   public List<LeaderboardEntry> leaderboard() {
     return store.leaderboard();
+  }
+
+  public Map<UUID, Integer> eveningsPerAccount() {
+    return store.eveningsPerAccount();
   }
 
   private static boolean reachesTheResult(Room before, Room after) {

@@ -312,6 +312,41 @@ class AccountSeatAcceptanceTest {
     }
   }
 
+  @Test
+  void aPlayerWhoDeletesTheAccountDuringTheEveningPlaysOnOnTheSameSeatAsAGuest() throws Exception {
+    try (var anna = BrowserConnection.open(port);
+        var ben = BrowserConnection.open(port)) {
+      ben.register("ben_k", "geheim12");
+      String code = eveningOfAnnaAndBen(anna, ben);
+      ben.skipEverythingSoFar();
+
+      ben.deleteOwnAccount("geheim12");
+
+      assertThat(accountOfSeat(code, "Ben")).isNull();
+      ben.buzz();
+      JsonNode view = ben.nextView();
+      assertThat(selfIn(view)).isEqualTo("Ben");
+      assertThat(pointsOf(view, "BLUE")).isEqualTo(10);
+    }
+  }
+
+  @Test
+  void aPhoneWithTheSeatThatIsSignedOutByAPasswordChangeOnTheLaptopKeepsTheSeatLinkedToTheAccount()
+      throws Exception {
+    try (var anna = BrowserConnection.open(port);
+        var ben = BrowserConnection.open(port);
+        var laptop = BrowserConnection.open(port)) {
+      ben.register("ben_k", "geheim12");
+      String code = eveningOfAnnaAndBen(anna, ben);
+      laptop.signIn("ben_k", "geheim12");
+
+      laptop.changePassword("geheim12", "neues-pw10");
+
+      ben.nextMessageOfType("signedOut");
+      assertThat(accountOfSeat(code, "Ben")).isEqualTo(accountIdOf("ben_k"));
+    }
+  }
+
   private String eveningOfAnnaAndBen(BrowserConnection anna, BrowserConnection ben)
       throws Exception {
     String code = anna.openRoom("Anna");

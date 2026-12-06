@@ -30,7 +30,18 @@ export function App() {
 }
 
 function AdminArea() {
-  const { rooms, overviewCurrent, problem, signIn, closeRoom } = useSiteAdminConnection()
+  const {
+    rooms,
+    overviewCurrent,
+    problem,
+    signIn,
+    closeRoom,
+    accounts,
+    accountNotice,
+    showAccounts,
+    resetPassword,
+    deleteAccount,
+  } = useSiteAdminConnection()
   return (
     <LookOfTheScreen look={DEFAULT_LOOK}>
       <SiteAdminPage
@@ -39,6 +50,11 @@ function AdminArea() {
         problem={problem}
         onSignIn={signIn}
         onCloseRoom={closeRoom}
+        accounts={accounts}
+        accountNotice={accountNotice}
+        onShowAccounts={showAccounts}
+        onResetPassword={resetPassword}
+        onDeleteAccount={deleteAccount}
       />
     </LookOfTheScreen>
   )
@@ -77,7 +93,7 @@ function accountActionsOver(send: (message: ClientMessageUnion) => void) {
 }
 
 function ProfileScreen({ connection }: { connection: ReturnType<typeof useRoomConnection> }) {
-  const { account, profile, problem, send } = connection
+  const { account, profile, problem, notice, send } = connection
   const showProfile = useCallback(() => send({ type: 'showProfile' }), [send])
   return (
     <ProfilePage
@@ -85,7 +101,12 @@ function ProfileScreen({ connection }: { connection: ReturnType<typeof useRoomCo
       profile={profile}
       problem={problem}
       onShowProfile={showProfile}
+      notice={notice}
       onSaveProfile={(nickname, avatar) => send({ type: 'saveProfile', nickname, avatar })}
+      onChangePassword={(currentPassword, newPassword) =>
+        send({ type: 'changePassword', currentPassword, newPassword })
+      }
+      onDeleteOwnAccount={(password) => send({ type: 'deleteOwnAccount', password })}
       {...accountActionsOver(send)}
     />
   )

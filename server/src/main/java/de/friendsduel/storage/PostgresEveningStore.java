@@ -106,6 +106,22 @@ class PostgresEveningStore implements EveningStore {
         .list();
   }
 
+  @Override
+  public Map<UUID, Integer> eveningsPerAccount() {
+    return jdbc
+        .sql(
+            """
+            SELECT account_id, count(*) AS evenings FROM evening_players
+            WHERE account_id IS NOT NULL
+            GROUP BY account_id
+            """)
+        .query((row, number) ->
+            Map.entry(row.getObject("account_id", UUID.class), row.getInt("evenings")))
+        .list()
+        .stream()
+        .collect(Collectors.toUnmodifiableMap(Map.Entry::getKey, Map.Entry::getValue));
+  }
+
   private record SeatAtEvening(FinishedEvening evening, EveningPlayer player) {}
 
   private static SeatAtEvening seat(ResultSet row, int number) throws SQLException {

@@ -123,4 +123,35 @@ class AccountSessionsTest {
 
     assertThat(signIn.signedOutElsewhere()).containsExactly(secondTab);
   }
+
+  @Test
+  void signingOutEverywhereElseEndsEveryOtherSignInKeyOfTheAccountButKeepsTheOwnConnection() {
+    store.addIfUsernameFree(marc);
+    var phone = mock(WebSocketSession.class);
+    var laptop = mock(WebSocketSession.class);
+    sessions.signIn(phone, marc);
+    String keyOfTheLaptop = sessions.signIn(laptop, marc).signInKey();
+
+    Set<WebSocketSession> signedOut = sessions.signOutEverywhereElse(phone, marc.id());
+
+    assertThat(signedOut).containsExactly(laptop);
+    assertThat(sessions.signedInAccount(phone)).contains(marc);
+    assertThat(sessions.signedInAccount(laptop)).isEmpty();
+    assertThat(sessions.resume(mock(WebSocketSession.class), keyOfTheLaptop)).isEmpty();
+  }
+
+  @Test
+  void signingOutEverywhereEndsEverySignInKeyOfTheAccount() {
+    store.addIfUsernameFree(marc);
+    var phone = mock(WebSocketSession.class);
+    var laptop = mock(WebSocketSession.class);
+    sessions.signIn(phone, marc);
+    sessions.signIn(laptop, marc);
+
+    Set<WebSocketSession> signedOut = sessions.signOutEverywhere(marc.id());
+
+    assertThat(signedOut).containsExactlyInAnyOrder(phone, laptop);
+    assertThat(sessions.signedInAccount(phone)).isEmpty();
+    assertThat(sessions.signedInAccount(laptop)).isEmpty();
+  }
 }

@@ -4,6 +4,7 @@ import de.friendsduel.room.Avatar;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
 import java.time.Clock;
+import java.util.List;
 import java.util.Optional;
 import org.jspecify.annotations.Nullable;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -57,10 +58,47 @@ public class Accounts {
     return account.get();
   }
 
+  public List<Account> all() {
+    return store.all();
+  }
+
   public Account saveProfile(Account account, String nickname, @Nullable Avatar avatar) {
     Account saved = account.withProfile(new Nickname(nickname), avatar);
     store.saveProfile(saved);
     return saved;
+  }
+
+  public Account changePassword(Account account, String currentPassword, String newPassword) {
+    requirePassword(account, currentPassword, "Das bisherige Passwort stimmt nicht.");
+    Account changed = account.withPassword(newPassword, encoder);
+    store.savePassword(changed);
+    return changed;
+  }
+
+  public Account resetPassword(String username, String newPassword) {
+    Account reset = withUsername(username).withPassword(newPassword, encoder);
+    store.savePassword(reset);
+    return reset;
+  }
+
+  public Account withUsername(String username) {
+    return store
+        .withUsername(username)
+        .orElseThrow(() -> new RejectionException("Dieses Konto gibt es nicht."));
+  }
+
+  public void requirePassword(Account account, String password) {
+    requirePassword(account, password, "Das Passwort stimmt nicht.");
+  }
+
+  private void requirePassword(Account account, String password, String rejection) {
+    if (!encoder.matches(password, account.passwordHash())) {
+      throw new RejectionException(rejection);
+    }
+  }
+
+  public void delete(Account account) {
+    store.delete(account.id());
   }
 
   public Account saveAvatar(Account account, Avatar avatar) {

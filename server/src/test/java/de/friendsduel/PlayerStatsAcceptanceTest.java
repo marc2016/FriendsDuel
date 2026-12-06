@@ -19,7 +19,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
 import org.springframework.boot.test.web.server.LocalServerPort;
-import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.annotation.DirtiesContext.ClassMode;
 import tools.jackson.databind.JsonNode;
@@ -34,7 +33,6 @@ class PlayerStatsAcceptanceTest {
   @LocalServerPort private int port;
   @Autowired private AccountStore accounts;
   @Autowired private EveningStore evenings;
-  @Autowired private JdbcClient jdbc;
 
   @Test
   void aPlayerWithFourEveningsTwoWonOneDrawnAndOneLostSeesFourPlayedTwoWonAndAWinRateOf50()
@@ -160,7 +158,7 @@ class PlayerStatsAcceptanceTest {
       anna.register("anna", "geheim12");
       playedTogether("marc_l", "Marc", "anna", "Anna");
 
-      jdbc.sql("DELETE FROM accounts WHERE username = 'anna'").update();
+      anna.deleteOwnAccount("geheim12");
 
       JsonNode history = marc.showProfile().get("history");
       assertThat(history).hasSize(1);
@@ -245,7 +243,7 @@ class PlayerStatsAcceptanceTest {
       playedEvenings("anna", 1, 2);
       playedEvenings("ben", 2, 2);
 
-      jdbc.sql("DELETE FROM accounts WHERE username = 'ben'").update();
+      ben.deleteOwnAccount("geheim12");
 
       assertThat(placesIn(anna.showLeaderboard())).containsExactly("1 anna");
     }

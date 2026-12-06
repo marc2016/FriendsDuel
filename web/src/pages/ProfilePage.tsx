@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { useEffect, useId, useState, type FormEvent } from 'react'
 import type { SignedInPlayer } from '@/account/account'
 import { AvatarBuilder } from '@/avatar/AvatarBuilder'
 import { randomAvatar } from '@/avatar/randomAvatar'
@@ -16,9 +16,12 @@ type ProfilePageProps = {
   onSaveProfile: (nickname: string, avatar: Avatar) => void
   onRegister: (username: string, password: string) => void
   onSignIn: (username: string, password: string) => void
+  onChangePassword: (currentPassword: string, newPassword: string) => void
+  onDeleteOwnAccount: (password: string) => void
   account?: SignedInPlayer
   profile?: ProfileView
   problem?: string
+  notice?: string
 }
 
 export function ProfilePage({
@@ -26,11 +29,15 @@ export function ProfilePage({
   onSaveProfile,
   onRegister,
   onSignIn,
+  onChangePassword,
+  onDeleteOwnAccount,
   account,
   profile,
   problem,
+  notice,
 }: ProfilePageProps) {
   const signedInAs = account?.username
+  const [lastAsked, setLastAsked] = useState<'profile' | 'password' | 'deletion'>('profile')
 
   useEffect(() => {
     if (signedInAs) {
@@ -42,17 +49,39 @@ export function ProfilePage({
     <Stage>
       <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-8 px-4 py-8">
         <h1 className="text-center font-display text-5xl tracking-wide uppercase">Profil</h1>
+        {notice && (
+          <p role="status" className="rounded-lg border bg-card p-4 text-card-foreground">
+            {notice}
+          </p>
+        )}
         {account ? (
           profile && (
             <>
               <ProfileForm
                 key={JSON.stringify([profile.nickname, profile.avatar])}
                 profile={profile}
-                onSave={onSaveProfile}
-                problem={problem}
+                onSave={(nickname, avatar) => {
+                  setLastAsked('profile')
+                  onSaveProfile(nickname, avatar)
+                }}
+                problem={lastAsked === 'profile' ? problem : undefined}
               />
               <Evenings profile={profile} />
               {profile.history.length > 0 && <History evenings={profile.history} />}
+              <PasswordForm
+                onChange={(currentPassword, newPassword) => {
+                  setLastAsked('password')
+                  onChangePassword(currentPassword, newPassword)
+                }}
+                problem={lastAsked === 'password' ? problem : undefined}
+              />
+              <OwnAccountDeletion
+                onDelete={(password) => {
+                  setLastAsked('deletion')
+                  onDeleteOwnAccount(password)
+                }}
+                problem={lastAsked === 'deletion' ? problem : undefined}
+              />
             </>
           )
         ) : (
@@ -119,6 +148,110 @@ function ProfileForm({
         Speichern
       </Button>
     </form>
+  )
+}
+
+function PasswordForm({
+  onChange,
+  problem,
+}: {
+  onChange: (currentPassword: string, newPassword: string) => void
+  problem?: string
+}) {
+  const [currentPassword, setCurrentPassword] = useState('')
+  const [newPassword, setNewPassword] = useState('')
+
+  function change(event: FormEvent) {
+    event.preventDefault()
+    onChange(currentPassword, newPassword)
+  }
+
+  return (
+    <form
+      aria-label="Passwort ändern"
+      onSubmit={change}
+      className="flex flex-col gap-3 rounded-lg border bg-card p-5 text-card-foreground"
+    >
+      <h2 className="font-display text-2xl tracking-wide uppercase">Passwort ändern</h2>
+      <Label htmlFor="current-password">Bisheriges Passwort</Label>
+      <Input
+        id="current-password"
+        type="password"
+        value={currentPassword}
+        onChange={(event) => setCurrentPassword(event.target.value)}
+        autoComplete="current-password"
+      />
+      <Label htmlFor="new-password">Neues Passwort</Label>
+      <Input
+        id="new-password"
+        type="password"
+        value={newPassword}
+        onChange={(event) => setNewPassword(event.target.value)}
+        autoComplete="new-password"
+      />
+      {problem && <Problem>{problem}</Problem>}
+      <Button type="submit" variant="secondary" size="lg">
+        Passwort ändern
+      </Button>
+    </form>
+  )
+}
+
+function OwnAccountDeletion({
+  onDelete,
+  problem,
+}: {
+  onDelete: (password: string) => void
+  problem?: string
+}) {
+  const [confirming, setConfirming] = useState(false)
+  const [password, setPassword] = useState('')
+  const questionId = useId()
+
+  function confirm(event: FormEvent) {
+    event.preventDefault()
+    onDelete(password)
+  }
+
+  return (
+    <section
+      aria-label="Konto löschen"
+      className="flex flex-col gap-3 rounded-lg border bg-card p-5 text-card-foreground"
+    >
+      <h2 className="font-display text-2xl tracking-wide uppercase">Konto löschen</h2>
+      {confirming ? (
+        <form
+          role="alertdialog"
+          aria-labelledby={questionId}
+          onSubmit={confirm}
+          className="flex flex-col gap-3"
+        >
+          <p id={questionId}>
+            Konto wirklich löschen? Deine Anmeldung, dein Spitzname, deine Figur, deine Zahlen und
+            dein Verlauf sind dann weg, und alle Geräte werden abgemeldet.
+          </p>
+          <Label htmlFor="deletion-password">Passwort zur Bestätigung</Label>
+          <Input
+            id="deletion-password"
+            type="password"
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
+            autoComplete="current-password"
+          />
+          {problem && <Problem>{problem}</Problem>}
+          <div className="flex flex-wrap gap-3">
+            <Button type="submit">Endgültig löschen</Button>
+            <Button type="button" variant="outline" onClick={() => setConfirming(false)}>
+              Abbrechen
+            </Button>
+          </div>
+        </form>
+      ) : (
+        <Button variant="outline" onClick={() => setConfirming(true)}>
+          Konto löschen
+        </Button>
+      )}
+    </section>
   )
 }
 

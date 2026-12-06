@@ -155,6 +155,26 @@ class PostgresEveningStoreTest {
         .containsExactly(tuple(1, "anna"), tuple(1, "ben"), tuple(3, "clara"));
   }
 
+  @Test
+  void theEveningsPerAccountCountOnlyAccountsWithEveningsAndNoGuests() {
+    Account marc = registered("marc_l");
+    Account anna = registered("anna");
+    registered("dora");
+    playedEvenings(marc, 1, 3);
+    store.add(
+        new FinishedEvening(
+            UUID.randomUUID(),
+            "ABCDE",
+            Instant.parse("2026-12-05T21:30:00Z"),
+            Map.of(Team.RED, 30, Team.BLUE, 20),
+            Team.RED,
+            List.of(
+                new EveningPlayer(new Nickname("Anna"), Team.RED, anna.id()),
+                new EveningPlayer(new Nickname("Ben"), Team.BLUE, null))));
+
+    assertThat(store.eveningsPerAccount()).isEqualTo(Map.of(marc.id(), 3, anna.id(), 1));
+  }
+
   private void playedEvenings(Account account, int won, int played) {
     for (int evening = 0; evening < played; evening++) {
       store.add(

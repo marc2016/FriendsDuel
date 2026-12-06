@@ -6,11 +6,14 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
 import java.util.Base64;
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.HexFormat;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import java.util.UUID;
 import java.util.stream.Collectors;
 import org.springframework.stereotype.Component;
 import org.springframework.web.socket.WebSocketSession;
@@ -68,15 +71,29 @@ public class AccountSessions {
         .collect(Collectors.toUnmodifiableSet());
   }
 
+  public synchronized Set<WebSocketSession> signOutEverywhereElse(
+      WebSocketSession connection, UUID account) {
+    return unbindConnectionsUsing(
+        store.deleteSignInKeysOf(account, signInKeyHashes.get(connection)));
+  }
+
+  public synchronized Set<WebSocketSession> signOutEverywhere(UUID account) {
+    return unbindConnectionsUsing(store.deleteSignInKeysOf(account, null));
+  }
+
   private Set<WebSocketSession> withdrawFromEveryConnection(String signInKeyHash) {
     store.deleteSignInKey(signInKeyHash);
-    Set<WebSocketSession> usingTheKey =
-        signInKeyHashes.entrySet().stream()
-            .filter(binding -> binding.getValue().equals(signInKeyHash))
+    return unbindConnectionsUsing(List.of(signInKeyHash));
+  }
+
+  private Set<WebSocketSession> unbindConnectionsUsing(Collection<String> signInKeyHashes) {
+    Set<WebSocketSession> usingTheKeys =
+        this.signInKeyHashes.entrySet().stream()
+            .filter(binding -> signInKeyHashes.contains(binding.getValue()))
             .map(Map.Entry::getKey)
             .collect(Collectors.toUnmodifiableSet());
-    signInKeyHashes.keySet().removeAll(usingTheKey);
-    return usingTheKey;
+    this.signInKeyHashes.keySet().removeAll(usingTheKeys);
+    return usingTheKeys;
   }
 
   public synchronized void forget(WebSocketSession connection) {

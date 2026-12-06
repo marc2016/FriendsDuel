@@ -186,6 +186,50 @@ final class BrowserConnection implements AutoCloseable {
     return nextMessageOfType("leaderboardView");
   }
 
+  JsonNode changePassword(String currentPassword, String newPassword) throws Exception {
+    send(
+        """
+        {"type":"changePassword","currentPassword":"%s","newPassword":"%s"}
+        """
+            .formatted(currentPassword, newPassword));
+    return nextMessage();
+  }
+
+  JsonNode deleteOwnAccount(String password) throws Exception {
+    send(
+        """
+        {"type":"deleteOwnAccount","password":"%s"}
+        """
+            .formatted(password));
+    return nextMessage();
+  }
+
+  JsonNode showAccounts() throws Exception {
+    send(
+        """
+        {"type":"showAccounts"}
+        """);
+    return nextMessage();
+  }
+
+  JsonNode resetPassword(String username, String newPassword) throws Exception {
+    send(
+        """
+        {"type":"resetPassword","username":"%s","newPassword":"%s"}
+        """
+            .formatted(username, newPassword));
+    return nextMessage();
+  }
+
+  JsonNode deleteAccount(String username) throws Exception {
+    send(
+        """
+        {"type":"deleteAccount","username":"%s"}
+        """
+            .formatted(username));
+    return nextMessage();
+  }
+
   JsonNode signOut() throws Exception {
     send(
         """

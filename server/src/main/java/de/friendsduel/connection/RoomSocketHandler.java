@@ -6,12 +6,15 @@ import de.friendsduel.account.Accounts;
 import de.friendsduel.protocol.ActInRound;
 import de.friendsduel.protocol.AddPlaylistEntry;
 import de.friendsduel.protocol.Buzz;
+import de.friendsduel.protocol.ChangePassword;
 import de.friendsduel.protocol.ChangeTeam;
 import de.friendsduel.protocol.ClientMessage;
 import de.friendsduel.protocol.CloseOwnRoom;
 import de.friendsduel.protocol.CloseRoom;
 import de.friendsduel.protocol.CorrectScore;
 import de.friendsduel.protocol.DeclareReady;
+import de.friendsduel.protocol.DeleteAccount;
+import de.friendsduel.protocol.DeleteOwnAccount;
 import de.friendsduel.protocol.FindRoom;
 import de.friendsduel.protocol.HandOverAdmin;
 import de.friendsduel.protocol.JoinRoom;
@@ -25,6 +28,7 @@ import de.friendsduel.protocol.Rejected;
 import de.friendsduel.protocol.RemovePlayer;
 import de.friendsduel.protocol.RemovePlaylistEntry;
 import de.friendsduel.protocol.RemovedFromRoom;
+import de.friendsduel.protocol.ResetPassword;
 import de.friendsduel.protocol.ResumeAccount;
 import de.friendsduel.protocol.ResumeMatch;
 import de.friendsduel.protocol.ReturnToLobby;
@@ -41,6 +45,7 @@ import de.friendsduel.protocol.SetMaxPlayers;
 import de.friendsduel.protocol.SetMultiplier;
 import de.friendsduel.protocol.SetPlaylistEntrySettings;
 import de.friendsduel.protocol.SetRoomLook;
+import de.friendsduel.protocol.ShowAccounts;
 import de.friendsduel.protocol.ShowLeaderboard;
 import de.friendsduel.protocol.ShowProfile;
 import de.friendsduel.protocol.SignIn;
@@ -368,13 +373,67 @@ class RoomSocketHandler extends TextWebSocketHandler {
                   accountSessions.requireSignedIn(session),
                   saveProfile.nickname(),
                   saveProfile.avatar()));
+      case ChangePassword changePassword -> {
+        Account account = accountSessions.requireSignedIn(session);
+        Account changed =
+            accounts.changePassword(
+                account, changePassword.currentPassword(), changePassword.newPassword());
+        tellSignedOut(accountSessions.signOutEverywhereElse(session, account.id()));
+        replyWithProfileOf(session, changed);
+      }
+      case DeleteOwnAccount deleteOwnAccount -> {
+        Account account = accountSessions.requireSignedIn(session);
+        accounts.requirePassword(account, deleteOwnAccount.password());
+        deleteAccount(account);
+      }
       case ShowProfile showProfile ->
           replyWithProfileOf(session, accountSessions.requireSignedIn(session));
+      case ShowAccounts showAccounts -> {
+        siteAdmins.require(session);
+        replyWithAccountOverview(session);
+      }
+      case ResetPassword resetPassword -> {
+        siteAdmins.require(session);
+        Account reset =
+            accounts.resetPassword(resetPassword.username(), resetPassword.newPassword());
+        tellSignedOut(accountSessions.signOutEverywhere(reset.id()));
+        replyWithAccountOverview(session);
+      }
+      case DeleteAccount deleteAccount -> {
+        siteAdmins.require(session);
+        deleteAccount(accounts.withUsername(deleteAccount.username()));
+        replyWithAccountOverview(session);
+      }
       case ShowLeaderboard showLeaderboard -> {
         accountSessions.requireSignedIn(session);
         participants.reply(session, StatsProjection.leaderboardViewOf(evenings.leaderboard()));
       }
     }
+  }
+
+  // Signed out first, so that the devices signed in so far take no seat of the account meanwhile. A
+  // device signing in anew before the deletion is harmless: evenings store unknown accounts as
+  // empty.
+  private void deleteAccount(Account account) {
+    Set<WebSocketSession> signedOut = accountSessions.signOutEverywhere(account.id());
+    rooms
+        .all()
+        .forEach(room ->
+            inTurnOfRoomIfStillThere(room.code(), () -> endAccountIn(room.code(), account.id())));
+    accounts.delete(account);
+    tellSignedOut(signedOut);
+  }
+
+  private void endAccountIn(String roomCode, UUID account) {
+    rooms
+        .find(roomCode)
+        .seatOf(account)
+        .ifPresent(seat -> rooms.change(roomCode, room -> room.withAccountEndedAt(seat, account)));
+  }
+
+  private void replyWithAccountOverview(WebSocketSession session) {
+    participants.reply(
+        session, AccountProjection.overviewOf(accounts.all(), evenings.eveningsPerAccount()));
   }
 
   private void replyWithProfileOf(WebSocketSession session, Account account) {

@@ -1,10 +1,14 @@
 package de.friendsduel.account;
 
 import de.friendsduel.room.Avatar;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import org.jspecify.annotations.Nullable;
 
 public final class InMemoryAccountStore implements AccountStore {
 
@@ -28,6 +32,13 @@ public final class InMemoryAccountStore implements AccountStore {
   }
 
   @Override
+  public List<Account> all() {
+    return accounts.values().stream()
+        .sorted(Comparator.comparing(account -> account.username().toLowerCase(Locale.ROOT)))
+        .toList();
+  }
+
+  @Override
   public void saveProfile(Account account) {
     accounts.put(account.id(), account);
   }
@@ -36,6 +47,17 @@ public final class InMemoryAccountStore implements AccountStore {
   public Account saveAvatar(UUID accountId, Avatar avatar) {
     return accounts.computeIfPresent(
         accountId, (id, account) -> account.withProfile(account.nickname(), avatar));
+  }
+
+  @Override
+  public void savePassword(Account account) {
+    accounts.put(account.id(), account);
+  }
+
+  @Override
+  public void delete(UUID accountId) {
+    accounts.remove(accountId);
+    accountIdsBySignInKeyHash.values().removeIf(accountId::equals);
   }
 
   @Override
@@ -51,5 +73,18 @@ public final class InMemoryAccountStore implements AccountStore {
   @Override
   public void deleteSignInKey(String signInKeyHash) {
     accountIdsBySignInKeyHash.remove(signInKeyHash);
+  }
+
+  @Override
+  public synchronized List<String> deleteSignInKeysOf(
+      UUID accountId, @Nullable String keptSignInKeyHash) {
+    List<String> deleted =
+        accountIdsBySignInKeyHash.entrySet().stream()
+            .filter(binding -> binding.getValue().equals(accountId))
+            .map(Map.Entry::getKey)
+            .filter(signInKeyHash -> !signInKeyHash.equals(keptSignInKeyHash))
+            .toList();
+    accountIdsBySignInKeyHash.keySet().removeAll(deleted);
+    return deleted;
   }
 }

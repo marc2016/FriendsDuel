@@ -7,6 +7,7 @@ import de.friendsduel.room.Nickname;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Timestamp;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import org.jspecify.annotations.Nullable;
@@ -56,6 +57,11 @@ class PostgresAccountStore implements AccountStore {
   }
 
   @Override
+  public List<Account> all() {
+    return jdbc.sql(SELECT_ACCOUNTS + "ORDER BY lower(username)").query(this::account).list();
+  }
+
+  @Override
   public void saveProfile(Account account) {
     jdbc.sql("UPDATE accounts SET nickname = ?, avatar = CAST(? AS jsonb) WHERE id = ?")
         .params(account.nickname().value(), jsonOf(account.avatar()), account.id())
@@ -70,6 +76,18 @@ class PostgresAccountStore implements AccountStore {
         .params(jsonOf(avatar), accountId)
         .query(this::account)
         .single();
+  }
+
+  @Override
+  public void savePassword(Account account) {
+    jdbc.sql("UPDATE accounts SET password_hash = ? WHERE id = ?")
+        .params(account.passwordHash(), account.id())
+        .update();
+  }
+
+  @Override
+  public void delete(UUID accountId) {
+    jdbc.sql("DELETE FROM accounts WHERE id = ?").param(accountId).update();
   }
 
   private @Nullable String jsonOf(@Nullable Avatar avatar) {
@@ -99,6 +117,19 @@ class PostgresAccountStore implements AccountStore {
     jdbc.sql("DELETE FROM account_sessions WHERE sign_in_key_hash = ?")
         .param(signInKeyHash)
         .update();
+  }
+
+  @Override
+  public List<String> deleteSignInKeysOf(UUID accountId, @Nullable String keptSignInKeyHash) {
+    return jdbc.sql(
+            """
+            DELETE FROM account_sessions
+            WHERE account_id = ? AND sign_in_key_hash IS DISTINCT FROM ?
+            RETURNING sign_in_key_hash
+            """)
+        .params(accountId, keptSignInKeyHash)
+        .query(String.class)
+        .list();
   }
 
   private Account account(ResultSet row, int number) throws SQLException {

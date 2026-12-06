@@ -1,6 +1,7 @@
 package de.friendsduel.stats;
 
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 public interface EveningStore {
@@ -10,4 +11,6 @@ public interface EveningStore {
   List<FinishedEvening> historyOf(UUID account);
 
   List<LeaderboardEntry> leaderboard();
+
+  Map<UUID, Integer> eveningsPerAccount();
 }

@@ -1,6 +1,6 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import type { RoomSummaryView } from '@/generated/messages'
+import type { AccountSummaryView, RoomSummaryView } from '@/generated/messages'
 import { SiteAdminPage } from './SiteAdminPage'
 
 const EVENING_OF_K7PQM: RoomSummaryView = {
@@ -21,10 +21,33 @@ const LOBBY_OF_ZX3RT: RoomSummaryView = {
   lastActivityAt: new Date(2026, 10, 28, 21, 0).getTime(),
 }
 
+const MARC_L: AccountSummaryView = {
+  username: 'marc_l',
+  nickname: 'Marc',
+  registeredAt: new Date(2026, 11, 6, 20, 0).getTime(),
+  evenings: 3,
+}
+
+const ANNA: AccountSummaryView = {
+  username: 'anna',
+  nickname: 'anna',
+  registeredAt: new Date(2026, 11, 1, 18, 30).getTime(),
+  evenings: 0,
+}
+
+const ACCOUNT_CONTROLS = {
+  onShowAccounts: vi.fn(),
+  onResetPassword: vi.fn(),
+  onDeleteAccount: vi.fn(),
+}
+
 function detailsOf(code: string) {
-  const room = screen.getByRole('region', { name: `Raum ${code}` })
+  return detailsIn(screen.getByRole('region', { name: `Raum ${code}` }))
+}
+
+function detailsIn(region: HTMLElement) {
   return Object.fromEntries(
-    within(room)
+    within(region)
       .getAllByRole('term')
       .map((term) => [term.textContent, term.nextElementSibling?.textContent]),
   )
@@ -37,6 +60,7 @@ describe('SiteAdminPage', () => {
         rooms={[EVENING_OF_K7PQM, LOBBY_OF_ZX3RT]}
         onSignIn={() => {}}
         onCloseRoom={() => {}}
+        {...ACCOUNT_CONTROLS}
       />,
     )
 
@@ -64,6 +88,7 @@ describe('SiteAdminPage', () => {
         rooms={[EVENING_OF_K7PQM, LOBBY_OF_ZX3RT]}
         onSignIn={() => {}}
         onCloseRoom={onCloseRoom}
+        {...ACCOUNT_CONTROLS}
       />,
     )
     const room = screen.getByRole('region', { name: 'Raum K7PQM' })
@@ -82,7 +107,12 @@ describe('SiteAdminPage', () => {
     const user = userEvent.setup()
     const onCloseRoom = vi.fn()
     render(
-      <SiteAdminPage rooms={[EVENING_OF_K7PQM]} onSignIn={() => {}} onCloseRoom={onCloseRoom} />,
+      <SiteAdminPage
+        rooms={[EVENING_OF_K7PQM]}
+        onSignIn={() => {}}
+        onCloseRoom={onCloseRoom}
+        {...ACCOUNT_CONTROLS}
+      />,
     )
     const room = screen.getByRole('region', { name: 'Raum K7PQM' })
     await user.click(within(room).getByRole('button', { name: 'Schließen' }))
@@ -95,7 +125,14 @@ describe('SiteAdminPage', () => {
   })
 
   it('offers nothing for a running room but closing it, so no score can be changed and no round steered', () => {
-    render(<SiteAdminPage rooms={[EVENING_OF_K7PQM]} onSignIn={() => {}} onCloseRoom={() => {}} />)
+    render(
+      <SiteAdminPage
+        rooms={[EVENING_OF_K7PQM]}
+        onSignIn={() => {}}
+        onCloseRoom={() => {}}
+        {...ACCOUNT_CONTROLS}
+      />,
+    )
     const room = screen.getByRole('region', { name: 'Raum K7PQM' })
 
     expect(
@@ -114,6 +151,7 @@ describe('SiteAdminPage', () => {
         problem="Diesen Raum gibt es nicht. Prüfe den Code oder eröffne selbst einen Raum."
         onSignIn={() => {}}
         onCloseRoom={() => {}}
+        {...ACCOUNT_CONTROLS}
       />,
     )
 
@@ -123,7 +161,9 @@ describe('SiteAdminPage', () => {
   })
 
   it('says so when there are no rooms', () => {
-    render(<SiteAdminPage rooms={[]} onSignIn={() => {}} onCloseRoom={() => {}} />)
+    render(
+      <SiteAdminPage rooms={[]} onSignIn={() => {}} onCloseRoom={() => {}} {...ACCOUNT_CONTROLS} />,
+    )
 
     expect(screen.getByText('Gerade gibt es keine Räume.')).toBeInTheDocument()
   })
@@ -134,6 +174,7 @@ describe('SiteAdminPage', () => {
         rooms={[LOBBY_OF_ZX3RT, EVENING_OF_K7PQM]}
         onSignIn={() => {}}
         onCloseRoom={() => {}}
+        {...ACCOUNT_CONTROLS}
       />,
     )
 
@@ -145,7 +186,7 @@ describe('SiteAdminPage', () => {
   })
 
   it('shows the compact FriendsDuel crest without the banner', () => {
-    render(<SiteAdminPage onSignIn={() => {}} onCloseRoom={() => {}} />)
+    render(<SiteAdminPage onSignIn={() => {}} onCloseRoom={() => {}} {...ACCOUNT_CONTROLS} />)
 
     const crest = screen.getByRole('img', { name: 'FriendsDuel' })
     expect(within(crest).getByTestId('crest-medal')).toBeInTheDocument()
@@ -153,9 +194,244 @@ describe('SiteAdminPage', () => {
   })
 
   it('keeps the plain look without the studio stage', () => {
-    render(<SiteAdminPage onSignIn={() => {}} onCloseRoom={() => {}} />)
+    render(<SiteAdminPage onSignIn={() => {}} onCloseRoom={() => {}} {...ACCOUNT_CONTROLS} />)
 
     expect(screen.getByRole('main')).toBeInTheDocument()
     expect(screen.queryByTestId('stage')).not.toBeInTheDocument()
+  })
+
+  it('shows every account with its nickname, registration and number of evenings', () => {
+    render(
+      <SiteAdminPage
+        rooms={[]}
+        accounts={[ANNA, MARC_L]}
+        onSignIn={() => {}}
+        onCloseRoom={() => {}}
+        {...ACCOUNT_CONTROLS}
+      />,
+    )
+
+    const accounts = screen.getByRole('region', { name: 'Konten' })
+    expect(detailsIn(within(accounts).getByRole('region', { name: 'Konto marc_l' }))).toEqual({
+      Spitzname: 'Marc',
+      Registriert: '06.12.26',
+      Abende: '3',
+    })
+    expect(detailsIn(within(accounts).getByRole('region', { name: 'Konto anna' }))).toEqual({
+      Spitzname: 'anna',
+      Registriert: '01.12.26',
+      Abende: '0',
+    })
+  })
+
+  it('says so when there are no accounts yet', () => {
+    render(
+      <SiteAdminPage
+        rooms={[]}
+        accounts={[]}
+        onSignIn={() => {}}
+        onCloseRoom={() => {}}
+        {...ACCOUNT_CONTROLS}
+      />,
+    )
+
+    expect(screen.getByRole('region', { name: 'Konten' })).toHaveTextContent(
+      'Es gibt noch keine Konten.',
+    )
+  })
+
+  it('asks for the accounts once the site admin is signed in', () => {
+    const onShowAccounts = vi.fn()
+    render(
+      <SiteAdminPage
+        rooms={[]}
+        onSignIn={() => {}}
+        onCloseRoom={() => {}}
+        {...ACCOUNT_CONTROLS}
+        onShowAccounts={onShowAccounts}
+      />,
+    )
+
+    expect(onShowAccounts).toHaveBeenCalledOnce()
+  })
+
+  it('does not ask for the accounts before the site admin is signed in', () => {
+    const onShowAccounts = vi.fn()
+    render(
+      <SiteAdminPage
+        onSignIn={() => {}}
+        onCloseRoom={() => {}}
+        {...ACCOUNT_CONTROLS}
+        onShowAccounts={onShowAccounts}
+      />,
+    )
+
+    expect(onShowAccounts).not.toHaveBeenCalled()
+  })
+
+  it('sets a new password for an account without knowing the current one', async () => {
+    const user = userEvent.setup()
+    const onResetPassword = vi.fn()
+    render(
+      <SiteAdminPage
+        rooms={[]}
+        accounts={[MARC_L]}
+        onSignIn={() => {}}
+        onCloseRoom={() => {}}
+        {...ACCOUNT_CONTROLS}
+        onResetPassword={onResetPassword}
+      />,
+    )
+    const account = screen.getByRole('region', { name: 'Konto marc_l' })
+
+    await user.click(within(account).getByRole('button', { name: 'Passwort zurücksetzen' }))
+    await user.type(within(account).getByLabelText('Neues Passwort'), 'neues-pw9')
+    await user.click(within(account).getByRole('button', { name: 'Festlegen' }))
+
+    expect(onResetPassword).toHaveBeenCalledExactlyOnceWith('marc_l', 'neues-pw9')
+  })
+
+  it('deletes an account once the site admin confirms the question', async () => {
+    const user = userEvent.setup()
+    const onDeleteAccount = vi.fn()
+    render(
+      <SiteAdminPage
+        rooms={[]}
+        accounts={[MARC_L]}
+        onSignIn={() => {}}
+        onCloseRoom={() => {}}
+        {...ACCOUNT_CONTROLS}
+        onDeleteAccount={onDeleteAccount}
+      />,
+    )
+    const account = screen.getByRole('region', { name: 'Konto marc_l' })
+
+    await user.click(within(account).getByRole('button', { name: 'Löschen' }))
+    expect(onDeleteAccount).not.toHaveBeenCalled()
+    expect(within(account).getByRole('alertdialog')).toHaveTextContent(
+      'Konto marc_l wirklich löschen?',
+    )
+    await user.click(within(account).getByRole('button', { name: 'Ja, löschen' }))
+
+    expect(onDeleteAccount).toHaveBeenCalledExactlyOnceWith('marc_l')
+  })
+
+  it('leaves the account as it is when the site admin cancels the question', async () => {
+    const user = userEvent.setup()
+    const onDeleteAccount = vi.fn()
+    render(
+      <SiteAdminPage
+        rooms={[]}
+        accounts={[ANNA]}
+        onSignIn={() => {}}
+        onCloseRoom={() => {}}
+        {...ACCOUNT_CONTROLS}
+        onDeleteAccount={onDeleteAccount}
+      />,
+    )
+    const account = screen.getByRole('region', { name: 'Konto anna' })
+    await user.click(within(account).getByRole('button', { name: 'Löschen' }))
+
+    await user.click(within(account).getByRole('button', { name: 'Abbrechen' }))
+
+    expect(onDeleteAccount).not.toHaveBeenCalled()
+    expect(within(account).queryByRole('alertdialog')).not.toBeInTheDocument()
+    expect(within(account).getByRole('button', { name: 'Löschen' })).toBeInTheDocument()
+  })
+
+  it('shows why setting a new password was rejected at the account and not at the rooms', async () => {
+    const user = userEvent.setup()
+    const accounts = [MARC_L, ANNA]
+    const page = (problem?: string) => (
+      <SiteAdminPage
+        rooms={[EVENING_OF_K7PQM]}
+        accounts={accounts}
+        problem={problem}
+        onSignIn={() => {}}
+        onCloseRoom={() => {}}
+        {...ACCOUNT_CONTROLS}
+      />
+    )
+    const { rerender } = render(page())
+    const account = screen.getByRole('region', { name: 'Konto marc_l' })
+    await user.click(within(account).getByRole('button', { name: 'Passwort zurücksetzen' }))
+    await user.click(within(account).getByRole('button', { name: 'Festlegen' }))
+
+    rerender(page('Das Passwort muss mindestens 8 Zeichen lang sein.'))
+
+    expect(within(account).getByRole('alert')).toHaveTextContent(
+      'Das Passwort muss mindestens 8 Zeichen lang sein.',
+    )
+    expect(screen.getAllByRole('alert')).toHaveLength(1)
+  })
+
+  it('closes the new password of an account once the server sends the accounts anew', async () => {
+    const user = userEvent.setup()
+    const page = (accounts: AccountSummaryView[]) => (
+      <SiteAdminPage
+        rooms={[]}
+        accounts={accounts}
+        onSignIn={() => {}}
+        onCloseRoom={() => {}}
+        {...ACCOUNT_CONTROLS}
+      />
+    )
+    const { rerender } = render(page([MARC_L]))
+    const account = screen.getByRole('region', { name: 'Konto marc_l' })
+    await user.click(within(account).getByRole('button', { name: 'Passwort zurücksetzen' }))
+    await user.type(within(account).getByLabelText('Neues Passwort'), 'neues-pw9')
+    await user.click(within(account).getByRole('button', { name: 'Festlegen' }))
+
+    rerender(page([{ ...MARC_L }]))
+
+    expect(within(account).queryByLabelText('Neues Passwort')).not.toBeInTheDocument()
+    expect(
+      within(account).getByRole('button', { name: 'Passwort zurücksetzen' }),
+    ).toBeInTheDocument()
+  })
+
+  it('shows a later problem at the rooms once the server has answered the question about an account', async () => {
+    const user = userEvent.setup()
+    const page = (accounts: AccountSummaryView[], problem?: string) => (
+      <SiteAdminPage
+        rooms={[EVENING_OF_K7PQM]}
+        accounts={accounts}
+        problem={problem}
+        onSignIn={() => {}}
+        onCloseRoom={() => {}}
+        {...ACCOUNT_CONTROLS}
+      />
+    )
+    const { rerender } = render(page([MARC_L, ANNA]))
+    const account = screen.getByRole('region', { name: 'Konto marc_l' })
+    await user.click(within(account).getByRole('button', { name: 'Passwort zurücksetzen' }))
+    await user.type(within(account).getByLabelText('Neues Passwort'), 'neues-pw9')
+    await user.click(within(account).getByRole('button', { name: 'Festlegen' }))
+    const answered = [{ ...MARC_L }, ANNA]
+    rerender(page(answered))
+
+    rerender(page(answered, 'Keine Verbindung zum Server.'))
+
+    expect(within(account).queryByRole('alert')).not.toBeInTheDocument()
+    expect(screen.getByRole('alert')).toHaveTextContent('Keine Verbindung zum Server.')
+  })
+
+  it('tells the site admin at the accounts what the server has done', () => {
+    render(
+      <SiteAdminPage
+        rooms={[]}
+        accounts={[MARC_L]}
+        accountNotice="Das neue Passwort von marc_l gilt. Alle Geräte des Kontos sind abgemeldet."
+        onSignIn={() => {}}
+        onCloseRoom={() => {}}
+        {...ACCOUNT_CONTROLS}
+      />,
+    )
+
+    expect(
+      within(screen.getByRole('region', { name: 'Konten' })).getByRole('status'),
+    ).toHaveTextContent(
+      'Das neue Passwort von marc_l gilt. Alle Geräte des Kontos sind abgemeldet.',
+    )
   })
 })

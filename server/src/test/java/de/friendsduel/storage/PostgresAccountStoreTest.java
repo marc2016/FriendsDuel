@@ -68,6 +68,37 @@ class PostgresAccountStoreTest {
   }
 
   @Test
+  void deletingTheSignInKeysOfAnAccountButOneKeepsThatOneAndTheKeysOfOtherAccounts() {
+    Account marc = account("marc_l");
+    Account anna = account("anna");
+    store.addIfUsernameFree(marc);
+    store.addIfUsernameFree(anna);
+    store.addSignInKey("key-of-the-phone", marc.id());
+    store.addSignInKey("key-of-the-laptop", marc.id());
+    store.addSignInKey("key-of-anna", anna.id());
+
+    List<String> deleted = store.deleteSignInKeysOf(marc.id(), "key-of-the-phone");
+
+    assertThat(deleted).containsExactly("key-of-the-laptop");
+    assertThat(store.withSignInKey("key-of-the-laptop")).isEmpty();
+    assertThat(store.withSignInKey("key-of-the-phone")).contains(marc);
+    assertThat(store.withSignInKey("key-of-anna")).contains(anna);
+  }
+
+  @Test
+  void aDeletedAccountIsGoneWithItsSignInKeysAndItsUsernameIsFreeAgain() {
+    Account marc = account("marc_l");
+    store.addIfUsernameFree(marc);
+    store.addSignInKey("key-of-the-phone", marc.id());
+
+    store.delete(marc.id());
+
+    assertThat(store.withUsername("marc_l")).isEmpty();
+    assertThat(store.withSignInKey("key-of-the-phone")).isEmpty();
+    assertThat(store.addIfUsernameFree(account("marc_l"))).isTrue();
+  }
+
+  @Test
   void aSavedProfileComesBackWithItsNicknameAndFigure() {
     Account marc = account("marc_l");
     store.addIfUsernameFree(marc);

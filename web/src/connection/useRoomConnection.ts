@@ -31,6 +31,13 @@ function changesTheRoom(message: ServerMessageUnion) {
   return message.type === 'roomView' || isShowMoment(message)
 }
 
+// A new profile action makes the notice about the previous one stale.
+const PROFILE_ACTIONS: ReadonlySet<ClientMessageUnion['type']> = new Set([
+  'saveProfile',
+  'changePassword',
+  'deleteOwnAccount',
+])
+
 // The phase and the round of a room; a rejection belongs to the stage in which its action was taken.
 function stageOf(view: RoomView | undefined) {
   return view && `${view.phase}:${view.match?.round.number ?? ''}`
@@ -53,6 +60,7 @@ export function useRoomConnection() {
   const [leaderboard, setLeaderboard] = useState<LeaderboardView>()
   const shownStage = useRef<string>(undefined)
   const stageOfOwnAction = useRef<string>(undefined)
+  const unansweredAction = useRef<ClientMessageUnion['type']>(undefined)
 
   useEffect(() => {
     let givenUp = false
@@ -120,11 +128,14 @@ export function useRoomConnection() {
           return
         }
         // Anything but a change of the room answers the action; later answers belong to no stage.
+        let answeredAction: ClientMessageUnion['type'] | undefined
         if (!changesTheRoom(message)) {
           setProblem(
             message.type === 'rejected' && !answersAnEarlierStage() ? message.message : undefined,
           )
           stageOfOwnAction.current = undefined
+          answeredAction = unansweredAction.current
+          unansweredAction.current = undefined
         }
         const answersTheReturn = returnUnanswered
         returnUnanswered = false
@@ -153,8 +164,14 @@ export function useRoomConnection() {
           rememberSessionKey(message.sessionKey)
         } else if (message.type === 'signedIn' || message.type === 'signedOut') {
           setAccount(rememberAccountFrom(message))
+          if (message.type === 'signedOut' && answeredAction === 'deleteOwnAccount') {
+            setNotice('Dein Konto ist gelöscht.')
+          }
         } else if (message.type === 'profileView') {
           setProfile(message)
+          if (answeredAction === 'changePassword') {
+            setNotice('Dein Passwort ist geändert. Alle anderen Geräte sind abgemeldet.')
+          }
         } else if (message.type === 'leaderboardView') {
           setLeaderboard(message)
         } else if (message.type === 'roomFound') {
@@ -194,6 +211,10 @@ export function useRoomConnection() {
 
   const send = useCallback((message: ClientMessageUnion) => {
     setProblem(undefined)
+    if (PROFILE_ACTIONS.has(message.type)) {
+      setNotice(undefined)
+    }
+    unansweredAction.current = message.type
     stageOfOwnAction.current = shownStage.current
     sendOver(socket.current, message, () => setProblem(NO_CONNECTION))
   }, [])

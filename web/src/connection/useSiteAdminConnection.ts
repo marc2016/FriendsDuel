@@ -6,7 +6,12 @@ import {
   sendOver,
   serverUrl,
 } from '@/connection/socket'
-import type { ClientMessageUnion, RoomSummaryView, ServerMessageUnion } from '@/generated/messages'
+import type {
+  AccountSummaryView,
+  ClientMessageUnion,
+  RoomSummaryView,
+  ServerMessageUnion,
+} from '@/generated/messages'
 
 function signInAs(secret: string): ClientMessageUnion {
   return { type: 'signInAsSiteAdmin', secret }
@@ -18,6 +23,9 @@ export function useSiteAdminConnection() {
   const signedInWith = useRef<string>(undefined)
   const signInAgainUnanswered = useRef(false)
   const [rooms, setRooms] = useState<RoomSummaryView[]>()
+  const [accounts, setAccounts] = useState<AccountSummaryView[]>()
+  const [accountNotice, setAccountNotice] = useState<string>()
+  const noticeOnceAnswered = useRef<string>(undefined)
   const [problem, setProblem] = useState<string>()
   const [overviewCurrent, setOverviewCurrent] = useState(true)
 
@@ -30,6 +38,7 @@ export function useSiteAdminConnection() {
       connection = new WebSocket(serverUrl())
       socket.current = connection
       connection.addEventListener('open', () => {
+        setProblem((shown) => (shown === NO_CONNECTION ? undefined : shown))
         const secret = signedInWith.current
         if (!givenUp && secret !== undefined) {
           signInAgainUnanswered.current = true
@@ -38,7 +47,10 @@ export function useSiteAdminConnection() {
       })
       connection.addEventListener('message', (event: MessageEvent<string>) => {
         const message = JSON.parse(event.data) as ServerMessageUnion
-        setProblem(message.type === 'rejected' ? message.message : undefined)
+        if (message.type === 'rejected') {
+          setProblem(message.message)
+          noticeOnceAnswered.current = undefined
+        }
         if (message.type === 'rejected' && signInAgainUnanswered.current) {
           signInAgainUnanswered.current = false
           signedInWith.current = undefined
@@ -48,6 +60,10 @@ export function useSiteAdminConnection() {
           signedInWith.current ??= attemptedSecret.current
           setRooms(message.rooms)
           setOverviewCurrent(true)
+        } else if (message.type === 'accountOverview') {
+          setAccounts(message.accounts)
+          setAccountNotice(noticeOnceAnswered.current)
+          noticeOnceAnswered.current = undefined
         }
       })
       connection.addEventListener('close', () => {
@@ -67,6 +83,7 @@ export function useSiteAdminConnection() {
   }, [])
 
   const send = useCallback((message: ClientMessageUnion) => {
+    setProblem(undefined)
     sendOver(socket.current, message, () => setProblem(NO_CONNECTION))
   }, [])
 
@@ -78,6 +95,34 @@ export function useSiteAdminConnection() {
     [send],
   )
   const closeRoom = useCallback((code: string) => send({ type: 'closeRoom', code }), [send])
+  const showAccounts = useCallback(() => send({ type: 'showAccounts' }), [send])
+  const resetPassword = useCallback(
+    (username: string, newPassword: string) => {
+      setAccountNotice(undefined)
+      noticeOnceAnswered.current = `Das neue Passwort von ${username} gilt. Alle Geräte des Kontos sind abgemeldet.`
+      send({ type: 'resetPassword', username, newPassword })
+    },
+    [send],
+  )
+  const deleteAccount = useCallback(
+    (username: string) => {
+      setAccountNotice(undefined)
+      noticeOnceAnswered.current = `Das Konto ${username} ist gelöscht.`
+      send({ type: 'deleteAccount', username })
+    },
+    [send],
+  )
 
-  return { rooms, overviewCurrent, problem, signIn, closeRoom }
+  return {
+    rooms,
+    overviewCurrent,
+    problem,
+    signIn,
+    closeRoom,
+    accounts,
+    accountNotice,
+    showAccounts,
+    resetPassword,
+    deleteAccount,
+  }
 }

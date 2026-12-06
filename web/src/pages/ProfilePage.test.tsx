@@ -1,7 +1,7 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { SignedInPlayer } from '@/account/account'
-import type { Avatar, PastEveningView } from '@/generated/messages'
+import type { Avatar, PastEveningView, ProfileView } from '@/generated/messages'
 import { ANY_AVATAR } from '@/test/rooms'
 import { ProfilePage } from './ProfilePage'
 
@@ -15,6 +15,16 @@ const ACTIONS = {
   onSaveProfile: vi.fn(),
   onRegister: vi.fn(),
   onSignIn: vi.fn(),
+  onChangePassword: vi.fn(),
+  onDeleteOwnAccount: vi.fn(),
+}
+
+const PROFILE_OF_MARC: ProfileView = {
+  type: 'profileView',
+  username: 'marc_l',
+  nickname: 'Marc',
+  avatar: null,
+  ...NOT_PLAYED_YET,
 }
 
 describe('ProfilePage', () => {
@@ -219,6 +229,124 @@ describe('ProfilePage', () => {
     ).toHaveLength(2)
     expect(consoleError).not.toHaveBeenCalled()
     consoleError.mockRestore()
+  })
+  it('changes the password with the current one and the new one', async () => {
+    const user = userEvent.setup()
+    const onChangePassword = vi.fn()
+    render(
+      <ProfilePage
+        {...ACTIONS}
+        onChangePassword={onChangePassword}
+        account={MARC}
+        profile={PROFILE_OF_MARC}
+      />,
+    )
+
+    const form = screen.getByRole('form', { name: 'Passwort ändern' })
+    await user.type(within(form).getByLabelText('Bisheriges Passwort'), 'geheim12')
+    await user.type(within(form).getByLabelText('Neues Passwort'), 'neues-pw10')
+    await user.click(within(form).getByRole('button', { name: 'Passwort ändern' }))
+
+    expect(onChangePassword).toHaveBeenCalledExactlyOnceWith('geheim12', 'neues-pw10')
+  })
+  it('shows why changing the password was rejected next to the password and not in the profile', async () => {
+    const user = userEvent.setup()
+    const { rerender } = render(
+      <ProfilePage {...ACTIONS} account={MARC} profile={PROFILE_OF_MARC} />,
+    )
+    const form = screen.getByRole('form', { name: 'Passwort ändern' })
+    await user.click(within(form).getByRole('button', { name: 'Passwort ändern' }))
+
+    rerender(
+      <ProfilePage
+        {...ACTIONS}
+        account={MARC}
+        profile={PROFILE_OF_MARC}
+        problem="Das bisherige Passwort stimmt nicht."
+      />,
+    )
+
+    expect(within(form).getByRole('alert')).toHaveTextContent(
+      'Das bisherige Passwort stimmt nicht.',
+    )
+    expect(
+      within(screen.getByRole('form', { name: 'Profil' })).queryByRole('alert'),
+    ).not.toBeInTheDocument()
+  })
+  it('tells the player that the password is changed and every other device is signed out', () => {
+    render(
+      <ProfilePage
+        {...ACTIONS}
+        account={MARC}
+        profile={PROFILE_OF_MARC}
+        notice="Dein Passwort ist geändert. Alle anderen Geräte sind abgemeldet."
+      />,
+    )
+
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'Dein Passwort ist geändert. Alle anderen Geräte sind abgemeldet.',
+    )
+  })
+  it('deletes the own account only once the player confirms it with the password', async () => {
+    const user = userEvent.setup()
+    const onDeleteOwnAccount = vi.fn()
+    render(
+      <ProfilePage
+        {...ACTIONS}
+        onDeleteOwnAccount={onDeleteOwnAccount}
+        account={MARC}
+        profile={PROFILE_OF_MARC}
+      />,
+    )
+
+    await user.click(screen.getByRole('button', { name: 'Konto löschen' }))
+    const confirmation = screen.getByRole('alertdialog')
+    await user.type(within(confirmation).getByLabelText('Passwort zur Bestätigung'), 'geheim12')
+    expect(onDeleteOwnAccount).not.toHaveBeenCalled()
+    await user.click(within(confirmation).getByRole('button', { name: 'Endgültig löschen' }))
+
+    expect(onDeleteOwnAccount).toHaveBeenCalledExactlyOnceWith('geheim12')
+  })
+  it('shows why deleting the own account was rejected in the confirmation', async () => {
+    const user = userEvent.setup()
+    const { rerender } = render(
+      <ProfilePage {...ACTIONS} account={MARC} profile={PROFILE_OF_MARC} />,
+    )
+    await user.click(screen.getByRole('button', { name: 'Konto löschen' }))
+    await user.click(screen.getByRole('button', { name: 'Endgültig löschen' }))
+
+    rerender(
+      <ProfilePage
+        {...ACTIONS}
+        account={MARC}
+        profile={PROFILE_OF_MARC}
+        problem="Das Passwort stimmt nicht."
+      />,
+    )
+
+    expect(within(screen.getByRole('alertdialog')).getByRole('alert')).toHaveTextContent(
+      'Das Passwort stimmt nicht.',
+    )
+    expect(screen.getAllByRole('alert')).toHaveLength(1)
+  })
+
+  it('keeps the own account when the player cancels the confirmation', async () => {
+    const user = userEvent.setup()
+    const onDeleteOwnAccount = vi.fn()
+    render(
+      <ProfilePage
+        {...ACTIONS}
+        onDeleteOwnAccount={onDeleteOwnAccount}
+        account={MARC}
+        profile={PROFILE_OF_MARC}
+      />,
+    )
+    await user.click(screen.getByRole('button', { name: 'Konto löschen' }))
+
+    await user.click(screen.getByRole('button', { name: 'Abbrechen' }))
+
+    expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument()
+    expect(onDeleteOwnAccount).not.toHaveBeenCalled()
   })
 
   it('leads a signed-in player to the leaderboard', () => {

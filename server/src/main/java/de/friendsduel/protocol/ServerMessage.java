@@ -23,7 +23,8 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
   @JsonSubTypes.Type(value = SignedOut.class, name = "signedOut"),
   @JsonSubTypes.Type(value = ProfileView.class, name = "profileView"),
   @JsonSubTypes.Type(value = SeatMovedAway.class, name = "seatMovedAway"),
-  @JsonSubTypes.Type(value = LeaderboardView.class, name = "leaderboardView")
+  @JsonSubTypes.Type(value = LeaderboardView.class, name = "leaderboardView"),
+  @JsonSubTypes.Type(value = AccountOverview.class, name = "accountOverview")
 })
 public sealed interface ServerMessage
     permits RoomView,
@@ -44,4 +45,5 @@ public sealed interface ServerMessage
         SignedOut,
         ProfileView,
         SeatMovedAway,
-        LeaderboardView {}
+        LeaderboardView,
+        AccountOverview {}

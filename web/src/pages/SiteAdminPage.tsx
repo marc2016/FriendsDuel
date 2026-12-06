@@ -1,10 +1,10 @@
-import { useId, useState, type FormEvent, type ReactNode } from 'react'
+import { useEffect, useId, useState, type FormEvent, type ReactNode } from 'react'
 import { Logo } from '@/components/Logo'
 import { Problem } from '@/components/Problem'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import type { RoomPhase, RoomSummaryView } from '@/generated/messages'
+import type { AccountSummaryView, RoomPhase, RoomSummaryView } from '@/generated/messages'
 
 const STAGES: Record<RoomPhase, string> = {
   LOBBY: 'Lobby',
@@ -14,6 +14,7 @@ const STAGES: Record<RoomPhase, string> = {
 }
 
 const MOMENT = new Intl.DateTimeFormat('de-DE', { dateStyle: 'short', timeStyle: 'short' })
+const DAY = new Intl.DateTimeFormat('de-DE', { dateStyle: 'short' })
 
 function byOpening(one: RoomSummaryView, other: RoomSummaryView) {
   return one.openedAt - other.openedAt || one.code.localeCompare(other.code)
@@ -25,6 +26,11 @@ type SiteAdminPageProps = {
   problem?: string
   onSignIn: (secret: string) => void
   onCloseRoom: (code: string) => void
+  accounts?: AccountSummaryView[]
+  accountNotice?: string
+  onShowAccounts: () => void
+  onResetPassword: (username: string, newPassword: string) => void
+  onDeleteAccount: (username: string) => void
 }
 
 export function SiteAdminPage({
@@ -33,7 +39,20 @@ export function SiteAdminPage({
   problem,
   onSignIn,
   onCloseRoom,
+  accounts,
+  accountNotice,
+  onShowAccounts,
+  onResetPassword,
+  onDeleteAccount,
 }: SiteAdminPageProps) {
+  const [askedAboutAccount, setAskedAboutAccount] = useState<string>()
+  const [answeredAccounts, setAnsweredAccounts] = useState(accounts)
+  // Accounts sent anew answer the question, so a later problem belongs to the rooms again.
+  if (accounts !== answeredAccounts) {
+    setAnsweredAccounts(accounts)
+    setAskedAboutAccount(undefined)
+  }
+
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-8 px-4 py-8">
       <header className="flex flex-col items-center gap-3 text-center">
@@ -41,12 +60,32 @@ export function SiteAdminPage({
         <h1 className="font-display text-2xl tracking-wide uppercase">Admin-Bereich</h1>
       </header>
       {rooms ? (
-        <Overview
-          rooms={rooms}
-          overviewCurrent={overviewCurrent}
-          problem={problem}
-          onCloseRoom={onCloseRoom}
-        />
+        <>
+          <Overview
+            rooms={rooms}
+            overviewCurrent={overviewCurrent}
+            problem={askedAboutAccount === undefined ? problem : undefined}
+            onCloseRoom={(code) => {
+              setAskedAboutAccount(undefined)
+              onCloseRoom(code)
+            }}
+          />
+          <Accounts
+            accounts={accounts}
+            notice={accountNotice}
+            askedAboutAccount={askedAboutAccount}
+            problem={problem}
+            onShowAccounts={onShowAccounts}
+            onResetPassword={(username, newPassword) => {
+              setAskedAboutAccount(username)
+              onResetPassword(username, newPassword)
+            }}
+            onDeleteAccount={(username) => {
+              setAskedAboutAccount(username)
+              onDeleteAccount(username)
+            }}
+          />
+        </>
       ) : (
         <SignIn problem={problem} onSignIn={onSignIn} />
       )}
@@ -147,6 +186,147 @@ function RoomCard({ room, onClose }: { room: RoomSummaryView; onClose: () => voi
         </Button>
       )}
     </section>
+  )
+}
+
+function Accounts({
+  accounts,
+  notice,
+  askedAboutAccount,
+  problem,
+  onShowAccounts,
+  onResetPassword,
+  onDeleteAccount,
+}: Pick<
+  SiteAdminPageProps,
+  'accounts' | 'problem' | 'onShowAccounts' | 'onResetPassword' | 'onDeleteAccount'
+> & { notice?: string; askedAboutAccount?: string }) {
+  useEffect(() => {
+    onShowAccounts()
+  }, [onShowAccounts])
+
+  return (
+    <section aria-labelledby="accounts" className="flex flex-col gap-4">
+      <h2 id="accounts" className="font-display text-xl tracking-wide uppercase">
+        Konten
+      </h2>
+      {notice && (
+        <p role="status" className="rounded-lg border bg-card p-4 text-card-foreground">
+          {notice}
+        </p>
+      )}
+      {accounts?.length === 0 && (
+        <p className="text-muted-foreground">Es gibt noch keine Konten.</p>
+      )}
+      {accounts?.map((account) => (
+        <AccountCard
+          key={account.username}
+          account={account}
+          problem={askedAboutAccount === account.username ? problem : undefined}
+          onResetPassword={(newPassword) => onResetPassword(account.username, newPassword)}
+          onDelete={() => onDeleteAccount(account.username)}
+        />
+      ))}
+    </section>
+  )
+}
+
+function AccountCard({
+  account,
+  problem,
+  onResetPassword,
+  onDelete,
+}: {
+  account: AccountSummaryView
+  problem?: string
+  onResetPassword: (newPassword: string) => void
+  onDelete: () => void
+}) {
+  const [asking, setAsking] = useState<'nothing' | 'newPassword' | 'deletion'>('nothing')
+  const [accountAskedAbout, setAccountAskedAbout] = useState(account)
+  const questionId = useId()
+
+  // A new overview from the server answers what was asked about the account.
+  if (account !== accountAskedAbout) {
+    setAccountAskedAbout(account)
+    setAsking('nothing')
+  }
+
+  return (
+    <section
+      aria-label={`Konto ${account.username}`}
+      className="flex flex-col gap-3 rounded-lg border bg-card p-4 text-card-foreground"
+    >
+      <p className="min-w-0 font-display text-2xl break-words">{account.username}</p>
+      <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
+        <Detail term="Spitzname">{account.nickname}</Detail>
+        <Detail term="Registriert">{DAY.format(account.registeredAt)}</Detail>
+        <Detail term="Abende">{account.evenings}</Detail>
+      </dl>
+      {problem && <Problem>{problem}</Problem>}
+      {asking === 'newPassword' && (
+        <PasswordReset onReset={onResetPassword} onCancel={() => setAsking('nothing')} />
+      )}
+      {asking === 'deletion' && (
+        <div role="alertdialog" aria-labelledby={questionId} className="flex flex-col gap-3">
+          <p id={questionId}>
+            Konto {account.username} wirklich löschen? Anmeldung, Spitzname, Figur, Zahlen und
+            Verlauf sind dann weg, und alle Geräte des Kontos werden abgemeldet.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <Button onClick={onDelete}>Ja, löschen</Button>
+            <Button variant="outline" onClick={() => setAsking('nothing')}>
+              Abbrechen
+            </Button>
+          </div>
+        </div>
+      )}
+      {asking === 'nothing' && (
+        <div className="flex flex-wrap gap-3">
+          <Button variant="outline" onClick={() => setAsking('newPassword')}>
+            Passwort zurücksetzen
+          </Button>
+          <Button variant="outline" onClick={() => setAsking('deletion')}>
+            Löschen
+          </Button>
+        </div>
+      )}
+    </section>
+  )
+}
+
+function PasswordReset({
+  onReset,
+  onCancel,
+}: {
+  onReset: (newPassword: string) => void
+  onCancel: () => void
+}) {
+  const [newPassword, setNewPassword] = useState('')
+  const passwordId = useId()
+
+  function reset(event: FormEvent) {
+    event.preventDefault()
+    onReset(newPassword)
+  }
+
+  return (
+    <form aria-label="Passwort zurücksetzen" onSubmit={reset} className="flex flex-col gap-3">
+      <Label htmlFor={passwordId}>Neues Passwort</Label>
+      <Input
+        id={passwordId}
+        type="password"
+        value={newPassword}
+        onChange={(event) => setNewPassword(event.target.value)}
+        autoComplete="new-password"
+      />
+      <div className="flex flex-wrap gap-3">
+        <Button type="submit">Festlegen</Button>
+        <Button type="button" variant="outline" onClick={onCancel}>
+          Abbrechen
+        </Button>
+      </div>
+    </form>
   )
 }
 

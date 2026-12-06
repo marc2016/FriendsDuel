@@ -235,3 +235,20 @@ export async function playOnlyWesternsWithHelpFromTheStart(page: Page, position:
   ).toContainText('Western')
   await closeSettings(page)
 }
+
+export function uniqueUsername() {
+  return `e2e_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`
+}
+
+export async function register(page: Page, username: string, password = 'geheim12') {
+  await page.goto('/')
+  await page.getByLabel('Benutzername').fill(username)
+  await page.getByLabel('Passwort').fill(password)
+  await page.getByRole('button', { name: 'Registrieren' }).click()
+}
+
+export async function expectSignedInAs(page: Page, username: string) {
+  await expect(page.getByRole('region', { name: 'Konto' })).toContainText(
+    `Angemeldet als ${username}`,
+  )
+}

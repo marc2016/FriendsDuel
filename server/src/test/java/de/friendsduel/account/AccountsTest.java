@@ -107,4 +107,11 @@ class AccountsTest {
         .isInstanceOf(RejectionException.class);
     assertThat(checks).hasValue(1);
   }
+
+  @Test
+  void resettingThePasswordOfAnUnknownUsernameIsRejected() {
+    assertThatThrownBy(() -> accounts.resetPassword("niemand", "neues-pw9"))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Dieses Konto gibt es nicht.");
+  }
 }

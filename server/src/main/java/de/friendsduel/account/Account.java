@@ -35,6 +35,11 @@ public record Account(
     return new Account(id, username, newNickname, newAvatar, passwordHash, registeredAt);
   }
 
+  public Account withPassword(String newPassword, PasswordEncoder encoder) {
+    requireValidPassword(newPassword);
+    return new Account(id, username, nickname, avatar, encoder.encode(newPassword), registeredAt);
+  }
+
   private static void requireValidUsername(String username) {
     if (username == null || !USERNAME.matcher(username).matches()) {
       throw new RejectionException(

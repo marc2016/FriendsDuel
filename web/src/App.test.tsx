@@ -1,6 +1,11 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import type { RoomSummaryView, RoomView } from '@/generated/messages'
+import type {
+  AccountSummaryView,
+  ProfileView,
+  RoomSummaryView,
+  RoomView,
+} from '@/generated/messages'
 import { App } from './App'
 import { FakeWebSocket } from './test/FakeWebSocket'
 import { ANY_AVATAR, seenBy } from './test/rooms'
@@ -168,6 +173,41 @@ function scoreShown(points: string) {
 
 function motionOf(nickname: string) {
   return within(screen.getByRole('img', { name: nickname })).getByTestId('avatar-motion')
+}
+
+const MARC_L: AccountSummaryView = {
+  username: 'marc_l',
+  nickname: 'Marc',
+  registeredAt: SERVER_TIME,
+  evenings: 3,
+}
+
+const PROFILE_OF_MARC: ProfileView = {
+  type: 'profileView',
+  username: 'marc_l',
+  nickname: 'Marc',
+  avatar: null,
+  played: 0,
+  won: 0,
+  winRate: null,
+  history: [],
+}
+
+function showProfileOfMarc() {
+  window.history.replaceState(null, '', '/profil')
+  window.localStorage.setItem(SIGN_IN_KEY_STORAGE_NAME, 'k3y')
+  render(<App />)
+  act(() => FakeWebSocket.latest.open())
+  act(() =>
+    FakeWebSocket.latest.receive({
+      type: 'signedIn',
+      signInKey: null,
+      username: 'marc_l',
+      nickname: 'Marc',
+      avatar: null,
+    }),
+  )
+  act(() => FakeWebSocket.latest.receive(PROFILE_OF_MARC))
 }
 
 describe('App', () => {
@@ -626,6 +666,64 @@ describe('App', () => {
     const profile = screen.getByRole('form', { name: 'Profil' })
     expect(within(profile).getByLabelText('Spitzname')).toHaveValue('Marc')
     expect(within(profile).getByRole('radio', { name: 'Krone' })).toBeChecked()
+  })
+
+  it('changes the password over the server connection and says so once the server answers with the profile', async () => {
+    const user = userEvent.setup()
+    showProfileOfMarc()
+    const form = screen.getByRole('form', { name: 'Passwort ändern' })
+    await user.type(within(form).getByLabelText('Bisheriges Passwort'), 'geheim12')
+    await user.type(within(form).getByLabelText('Neues Passwort'), 'neues-pw10')
+    await user.click(within(form).getByRole('button', { name: 'Passwort ändern' }))
+    expect(FakeWebSocket.latest.sent).toContainEqual({
+      type: 'changePassword',
+      currentPassword: 'geheim12',
+      newPassword: 'neues-pw10',
+    })
+
+    act(() => FakeWebSocket.latest.receive(PROFILE_OF_MARC))
+
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'Dein Passwort ist geändert. Alle anderen Geräte sind abgemeldet.',
+    )
+  })
+
+  it('deletes the own account over the server connection and says so once the server signs the device out', async () => {
+    const user = userEvent.setup()
+    showProfileOfMarc()
+    await user.click(screen.getByRole('button', { name: 'Konto löschen' }))
+    await user.type(screen.getByLabelText('Passwort zur Bestätigung'), 'geheim12')
+    await user.click(screen.getByRole('button', { name: 'Endgültig löschen' }))
+    expect(FakeWebSocket.latest.sent).toContainEqual({
+      type: 'deleteOwnAccount',
+      password: 'geheim12',
+    })
+
+    act(() => FakeWebSocket.latest.receive({ type: 'signedOut' }))
+
+    expect(screen.getByRole('status')).toHaveTextContent('Dein Konto ist gelöscht.')
+    expect(screen.getByRole('form', { name: 'Konto' })).toBeInTheDocument()
+    expect(window.localStorage.getItem(SIGN_IN_KEY_STORAGE_NAME)).toBeNull()
+  })
+
+  it('no longer says that the password was changed once the player sends the next profile action', async () => {
+    const user = userEvent.setup()
+    showProfileOfMarc()
+    const form = screen.getByRole('form', { name: 'Passwort ändern' })
+    await user.type(within(form).getByLabelText('Bisheriges Passwort'), 'geheim12')
+    await user.type(within(form).getByLabelText('Neues Passwort'), 'neues-pw10')
+    await user.click(within(form).getByRole('button', { name: 'Passwort ändern' }))
+    act(() => FakeWebSocket.latest.receive(PROFILE_OF_MARC))
+    await user.click(screen.getByRole('button', { name: 'Konto löschen' }))
+    await user.type(screen.getByLabelText('Passwort zur Bestätigung'), 'falsch12')
+
+    await user.click(screen.getByRole('button', { name: 'Endgültig löschen' }))
+    act(() =>
+      FakeWebSocket.latest.receive({ type: 'rejected', message: 'Das Passwort stimmt nicht.' }),
+    )
+
+    expect(screen.queryByRole('status')).not.toBeInTheDocument()
+    expect(screen.getByRole('alert')).toHaveTextContent('Das Passwort stimmt nicht.')
   })
 
   it('signs in over the server connection with username and password', async () => {
@@ -1732,7 +1830,149 @@ describe('App', () => {
     await user.click(within(room).getByRole('button', { name: 'Schließen' }))
     await user.click(within(room).getByRole('button', { name: 'Ja, schließen' }))
 
-    expect(FakeWebSocket.latest.sent).toEqual([{ type: 'closeRoom', code: 'K7PQM' }])
+    expect(FakeWebSocket.latest.sent).toEqual([
+      { type: 'showAccounts' },
+      { type: 'closeRoom', code: 'K7PQM' },
+    ])
+  })
+
+  it('asks the server for the accounts once signed in as site admin and shows them in the admin area', () => {
+    window.history.replaceState(null, '', '/admin')
+    render(<App />)
+    act(() => FakeWebSocket.latest.receive({ type: 'roomOverview', rooms: [] }))
+    expect(FakeWebSocket.latest.sent).toEqual([{ type: 'showAccounts' }])
+
+    act(() => FakeWebSocket.latest.receive({ type: 'accountOverview', accounts: [MARC_L] }))
+
+    expect(screen.getByRole('region', { name: 'Konto marc_l' })).toHaveTextContent('Marc')
+  })
+
+  it('sets a new password for an account in the admin area and says so once the server answers', async () => {
+    const user = userEvent.setup()
+    window.history.replaceState(null, '', '/admin')
+    render(<App />)
+    act(() => FakeWebSocket.latest.receive({ type: 'roomOverview', rooms: [] }))
+    act(() => FakeWebSocket.latest.receive({ type: 'accountOverview', accounts: [MARC_L] }))
+    const account = screen.getByRole('region', { name: 'Konto marc_l' })
+    await user.click(within(account).getByRole('button', { name: 'Passwort zurücksetzen' }))
+    await user.type(within(account).getByLabelText('Neues Passwort'), 'neues-pw9')
+    await user.click(within(account).getByRole('button', { name: 'Festlegen' }))
+    expect(FakeWebSocket.latest.sent).toContainEqual({
+      type: 'resetPassword',
+      username: 'marc_l',
+      newPassword: 'neues-pw9',
+    })
+
+    act(() => FakeWebSocket.latest.receive({ type: 'accountOverview', accounts: [MARC_L] }))
+
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'Das neue Passwort von marc_l gilt. Alle Geräte des Kontos sind abgemeldet.',
+    )
+  })
+
+  it('deletes an account in the admin area once confirmed and says so once the server answers', async () => {
+    const user = userEvent.setup()
+    window.history.replaceState(null, '', '/admin')
+    render(<App />)
+    act(() => FakeWebSocket.latest.receive({ type: 'roomOverview', rooms: [] }))
+    act(() => FakeWebSocket.latest.receive({ type: 'accountOverview', accounts: [MARC_L] }))
+    const account = screen.getByRole('region', { name: 'Konto marc_l' })
+    await user.click(within(account).getByRole('button', { name: 'Löschen' }))
+    await user.click(within(account).getByRole('button', { name: 'Ja, löschen' }))
+    expect(FakeWebSocket.latest.sent).toContainEqual({ type: 'deleteAccount', username: 'marc_l' })
+
+    act(() => FakeWebSocket.latest.receive({ type: 'accountOverview', accounts: [] }))
+
+    expect(screen.getByRole('status')).toHaveTextContent('Das Konto marc_l ist gelöscht.')
+    expect(screen.queryByRole('region', { name: 'Konto marc_l' })).not.toBeInTheDocument()
+  })
+
+  it('tells nothing about a new password the server rejected once the accounts arrive anew', async () => {
+    const user = userEvent.setup()
+    window.history.replaceState(null, '', '/admin')
+    render(<App />)
+    act(() => FakeWebSocket.latest.receive({ type: 'roomOverview', rooms: [] }))
+    act(() => FakeWebSocket.latest.receive({ type: 'accountOverview', accounts: [MARC_L] }))
+    const account = screen.getByRole('region', { name: 'Konto marc_l' })
+    await user.click(within(account).getByRole('button', { name: 'Passwort zurücksetzen' }))
+    await user.click(within(account).getByRole('button', { name: 'Festlegen' }))
+    act(() =>
+      FakeWebSocket.latest.receive({
+        type: 'rejected',
+        message: 'Das Passwort muss mindestens 8 Zeichen lang sein.',
+      }),
+    )
+
+    act(() => FakeWebSocket.latest.receive({ type: 'accountOverview', accounts: [MARC_L] }))
+
+    expect(screen.queryByRole('status')).not.toBeInTheDocument()
+  })
+
+  it('no longer tells about an earlier new password once the site admin starts the next account action', async () => {
+    const user = userEvent.setup()
+    window.history.replaceState(null, '', '/admin')
+    render(<App />)
+    act(() => FakeWebSocket.latest.receive({ type: 'roomOverview', rooms: [] }))
+    act(() => FakeWebSocket.latest.receive({ type: 'accountOverview', accounts: [MARC_L] }))
+    const account = screen.getByRole('region', { name: 'Konto marc_l' })
+    await user.click(within(account).getByRole('button', { name: 'Passwort zurücksetzen' }))
+    await user.type(within(account).getByLabelText('Neues Passwort'), 'neues-pw9')
+    await user.click(within(account).getByRole('button', { name: 'Festlegen' }))
+    act(() => FakeWebSocket.latest.receive({ type: 'accountOverview', accounts: [MARC_L] }))
+    await user.click(within(account).getByRole('button', { name: 'Löschen' }))
+
+    await user.click(within(account).getByRole('button', { name: 'Ja, löschen' }))
+    act(() =>
+      FakeWebSocket.latest.receive({ type: 'rejected', message: 'Dieses Konto gibt es nicht.' }),
+    )
+
+    expect(screen.queryByRole('status')).not.toBeInTheDocument()
+    expect(within(account).getByRole('alert')).toHaveTextContent('Dieses Konto gibt es nicht.')
+  })
+
+  it('keeps showing why a new password was rejected when the overview of the rooms changes meanwhile', async () => {
+    const user = userEvent.setup()
+    window.history.replaceState(null, '', '/admin')
+    render(<App />)
+    act(() => FakeWebSocket.latest.receive({ type: 'roomOverview', rooms: [] }))
+    act(() => FakeWebSocket.latest.receive({ type: 'accountOverview', accounts: [MARC_L] }))
+    const account = screen.getByRole('region', { name: 'Konto marc_l' })
+    await user.click(within(account).getByRole('button', { name: 'Passwort zurücksetzen' }))
+    await user.click(within(account).getByRole('button', { name: 'Festlegen' }))
+    act(() =>
+      FakeWebSocket.latest.receive({
+        type: 'rejected',
+        message: 'Das Passwort muss mindestens 8 Zeichen lang sein.',
+      }),
+    )
+
+    act(() => FakeWebSocket.latest.receive({ type: 'roomOverview', rooms: [ROOM_K7PQM] }))
+
+    expect(within(account).getByRole('alert')).toHaveTextContent(
+      'Das Passwort muss mindestens 8 Zeichen lang sein.',
+    )
+  })
+
+  it('no longer says in the admin area that the server cannot be reached once the connection is back', async () => {
+    const user = userEvent.setup()
+    window.history.replaceState(null, '', '/admin')
+    render(<App />)
+    act(() => FakeWebSocket.latest.receive({ type: 'roomOverview', rooms: [ROOM_K7PQM] }))
+    act(() => FakeWebSocket.latest.fail())
+    const room = screen.getByRole('region', { name: 'Raum K7PQM' })
+    await user.click(within(room).getByRole('button', { name: 'Schließen' }))
+    await user.click(within(room).getByRole('button', { name: 'Ja, schließen' }))
+    expect(screen.getByRole('alert')).toHaveTextContent('Keine Verbindung zum Server.')
+    vi.useFakeTimers()
+    try {
+      act(() => vi.advanceTimersByTime(RECONNECT_DELAY_MILLIS))
+
+      act(() => FakeWebSocket.latest.open())
+
+      expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+    } finally {
+      vi.useRealTimers()
+    }
   })
 
   it('connects again by itself after losing the connection and signs in again as site admin', async () => {

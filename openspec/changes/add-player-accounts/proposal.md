@@ -8,6 +8,7 @@ Wer mitspielt, gibt in jedem Raum seinen Namen neu ein und stellt seine Figur ne
 
 - **Freiwillige Konten:**
   - Jeder kann sich mit Benutzername und Passwort registrieren und anmelden. E-Mail braucht man nicht.
+  - Wiederholte falsche Anmeldungen werden wie beim Hauptadmin für kurze Zeit gesperrt.
   - Mitspielen ohne Konto bleibt wie heute möglich, mit Name und Raum-Code als Gast.
 - **Figur und Name mitbringen:**
   - Angemeldete Spieler haben einen gespeicherten Namen und eine gespeicherte Figur.
@@ -18,9 +19,9 @@ Wer mitspielt, gibt in jedem Raum seinen Namen neu ein und stellt seine Figur ne
   - Dazu gibt es eine Liste ihrer vergangenen Abende mit Datum, eigenem Team, Mitspielern und Endstand.
   - Gezählt werden nur Abende, die nach der Einführung bis zum Ergebnis gespielt wurden.
 - **Bestenliste:**
-  - Angemeldete Spieler sehen eine Rangliste aller Konten auf dem Server.
+  - Angemeldete Spieler sehen eine Rangliste aller Konten auf dem Server, die schon einen Abend gezählt haben.
 - **Konto verwalten:**
-  - Jeder kann sein eigenes Konto mitsamt Statistik und Verlauf löschen.
+  - Jeder kann sein Passwort im Profil ändern und sein eigenes Konto mitsamt Statistik und Verlauf löschen.
   - Der Hauptadmin sieht im Admin-Bereich eine Liste aller Konten. Dort kann er ein Passwort zurücksetzen, wenn jemand es vergessen hat, und Konten löschen.
 
 Nicht Teil dieser Änderung:
@@ -37,7 +38,7 @@ Nicht Teil dieser Änderung:
 
 ### New Capabilities
 
-- `player-accounts`: Registrieren, Anmelden und Abmelden mit Benutzername und Passwort. Gespeicherter Name und gespeicherte Figur, die angemeldete Spieler in jeden Raum mitbringen. Ein Konto selbst löschen. Gäste spielen weiter ohne Konto.
+- `player-accounts`: Registrieren, Anmelden und Abmelden mit Benutzername und Passwort. Gespeicherter Name und gespeicherte Figur, die angemeldete Spieler in jeden Raum mitbringen. Passwort ändern und ein Konto selbst löschen. Gäste spielen weiter ohne Konto.
 - `player-stats`: welche Abende für ein Konto zählen, die Zahlen zu Abenden, Siegen und Siegquote, der Verlauf vergangener Abende und die Bestenliste aller Konten.
 
 ### Modified Capabilities

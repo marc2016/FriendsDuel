@@ -56,19 +56,25 @@ Raum-Admin wählt Look ──> Server speichert ihn im Raum ──> RoomView an 
 | `SetRoomLook(look)` | Server, `protocol` | neue Client-Nachricht, in `RoomSocketHandler` wie `SetMaxPlayers` verdrahtet |
 | `RoomView.look`, `RoomFound.look` | Server, `protocol` | Look an alle Geräte im Raum und an die Beitrittsseite |
 | Look-Liste | Web, `src/looks/` | Kennung, Anzeigename, Bühnenhintergrund je Look |
-| Look-Wurzel | Web, im App-Rahmen | setzt `data-look` an `<html>`: Look des Raums, Look aus `RoomFound` auf der Beitrittsseite, sonst Primetime |
+| Look-Wurzel | Web, im App-Rahmen | setzt `data-look` an `<html>`: Look des Raums, Look aus `RoomFound` auf der Beitrittsseite, sonst Primetime; gibt denselben Look über einen React-Kontext (`useLook()`) weiter, aus dem die Bühne ihren Hintergrund wählt |
 | Variablensätze je Look | Web, `src/index.css` (bzw. eine Datei je Look, von dort importiert) | Farben, `--font-display`, `--font-sans`, Rahmen, Schatten, Leuchten, Ziffernstil, Figuren-Kontur und -Licht |
 | Look-Wahl | Web, `components/settings/RoomSection.tsx` | Auswahl aus der Look-Liste, nur für den Raum-Admin, sendet `setRoomLook` |
 | Figuren | Web, `src/avatar/*` | lesen Kontur, Licht und Schatten aus Variablen; Form und Teile unverändert |
 
 Die festen Farbwerte in Komponenten und Schatten-Tokens werden durch Variablen bzw. Bausteine ersetzt. Danach enthält keine Komponente mehr einen festen Farbwert, der vom Look abhängt.
 
+Bei der Umsetzung festgelegt:
+
+- **Bausteine:** Zu Rahmen, Panel, Show-Zahl und Sticker-Neigung kommen ruhige Varianten (`frame-quiet`, `panel-quiet`), das Teampult `panel-team` und der Grund hinter Show-Momenten (`flash-backdrop`). Der Variablensatz enthält dafür auch Teamwerte (tiefer Grund, Kante, Ziffernfarbe, Text auf dem Pult), Glanz, Leuchten und das Licht des Siegers. Die vollständige Liste führt `docs/rundentypen.md`.
+- **Kontur gegen Tinte:** `--outline` ist die Konturfarbe (Figuren, Wappen, Kreuze, Buzzer-Ring) und in beiden Looks dunkel. `--ink` ist die Farbe, die sich von Gold abhebt; in Comic-Pop ist sie weiß. Komponenten nehmen für eine Kontur immer `--outline`.
+- **Entfallen:** Die LED-Wand, die Lampenreihen und ihre Animationen gehören zum alten Studio-Bild und fallen mit Entwurf A weg.
+
 ### 3. Datenfluss und Zustand
 
 - Der Server ist die einzige Quelle für den Look eines Raums. Er wird mit dem Raum im jsonb-Dokument gespeichert und übersteht so einen Neustart.
 - Ein Wechsel läuft über `SetRoomLook`, erzeugt einen neuen Raum-Zustand und schickt `RoomView` an alle Geräte, wie jede andere Einstellung auch. Beitreten, Wiederverbinden und die Zuschauer-Ansicht bekommen ohnehin den vollen `RoomView` und damit sofort den Look.
 - Das Web leitet `data-look` nur aus dem Zustand ab und speichert nichts selbst. Ohne Raum (Startseite, Hauptadmin) oder nach Verlassen des Raums gilt Primetime.
-- Show-Momente hängen an Raum-Effekten und nicht am `RoomView`. Ein Look-Wechsel spielt sie deshalb weder erneut ab, noch löst er ihren Ton aus. Ein gleicher Look erzeugt keinen sichtbaren Wechsel, weil sich das Merkmal nicht ändert.
+- Show-Momente hängen an Raum-Effekten und nicht am `RoomView`. Ein Look-Wechsel spielt sie deshalb weder erneut ab, noch löst er ihren Ton aus. Ein gleicher Look erzeugt keinen sichtbaren Wechsel, weil sich das Merkmal nicht ändert. Der Server schickt dabei wie bei anderen Einstellungen einen unveränderten `RoomView`; das ist gewollt und harmlos.
 - Bewegung in den Bühnenhintergründen ist `motion-safe:`. Bei abgeschalteten Animationen wechselt der Look sofort und ohne Übergang.
 
 ### 4. Fehlerfälle
@@ -87,7 +93,7 @@ Die festen Farbwerte in Komponenten und Schatten-Tokens werden durch Variablen b
 
 - **Server (Unit, Integration):** `Room.withLookSetBy` für Admin, Nicht-Admin und jede Phase; Laden ohne bzw. mit unbekanntem Look; Socket-Test für `setRoomLook` mit `RoomView` an alle sowie `RoomFound.look`.
 - **Web (Vitest):** Look-Wurzel (Raum-Look, Beitrittsseite, ohne Raum, nach Verlassen); Look-Wahl im Abschnitt „Raum“ nur für den Raum-Admin; Look-Liste liefert für jede Kennung einen Hintergrund.
-- **Browser (Playwright):** Fernseher und zwei Handys wechseln live, ohne Neuladen; ein Gerät, das später beitritt, sieht den Look. Die bestehenden Prüfungen für Kontrast (aller Text, auch große Ziffern), Überdeckung am Fernseher und 360 × 640 ohne waagerechtes Scrollen laufen für beide Looks. Die Seiten ohne Raum werden nur in Primetime geprüft. Läufe für CI-nahe Schriften nutzen weiter die DejaVu-Fontconfig.
+- **Browser (Playwright):** Fernseher und zwei Handys wechseln live, ohne Neuladen; ein Gerät, das später beitritt, sieht den Look. Die bestehenden Prüfungen für Kontrast (aller Text, auch große Ziffern), Überdeckung am Fernseher und 360 × 640 ohne waagerechtes Scrollen laufen für beide Looks. Die Seiten ohne Raum werden nur in Primetime geprüft. Läufe für CI-nahe Schriften nutzen weiter die DejaVu-Fontconfig. Die Kontrastprüfung verlangt mit einer angepassten axe-Regel auch für großen Text 4,5 zu 1. Eine gemeinsame Prüfung auf feste Farbwerte (`FIXED_COLOUR`) nutzen Vitest und Playwright.
 
 ## Risks / Trade-offs
 

@@ -19,10 +19,10 @@
 
 ## 3. Comic-Pop sieht auf allen Bildschirmen wie Entwurf E aus und hält alle Grenzen ein
 
-- [ ] 3.1 Comic-Pop-Schriften Lilita One und Nunito als @fontsource-Pakete mit nur den nötigen Schnitten einbinden und den Variablensatz vervollständigen: Gelb mit Teamfarben Rot und Blau, 5px-Kontur mit versetztem Schatten, Ziffern mit Kontur, Sticker-Neigung, Figuren-Kontur und -Licht. Farben, die 4,5 zu 1 verfehlen, werden abgedunkelt. Prüfbar: Screenshots von Fernseher und Handy entsprechen Entwurf E.
-- [ ] 3.2 Den Comic-Pop-Bühnenhintergrund mit Rasterpunkten und Strahlenkranz in der Look-Liste ergänzen, Bewegung nur `motion-safe:`. Prüfbar: Unit-Test der Look-Liste, und ohne Animationen bewegt sich nichts.
-- [ ] 3.3 Kontrast, Überdeckung am Fernseher und 360 × 640 ohne waagerechtes Scrollen für Comic-Pop auf allen Bildschirmen des Raums prüfen. Dazu gehören Beitrittsseite, Lobby, Raum-Menü, Umfragebrett und Filmplakate mit Show-Momenten, Pause und Ergebnis. Seiten ohne Raum werden nur in Primetime geprüft. Prüfbar: e2e-Suite für beide Looks grün, auch mit der DejaVu-Fontconfig.
-- [ ] 3.4 Gleiche Show-Momente, Töne und Abläufe in beiden Looks sicherstellen, ebenso dass Figuren beim Wechsel Form, Teile und Farben behalten. Prüfbar: e2e-Test, der dieselbe Runde in beiden Looks spielt und dieselben Show-Momente und Punkte sieht. Server-Verify, Web-Tests und e2e-Suite sind grün.
+- [x] 3.1 Comic-Pop-Schriften Lilita One und Nunito als @fontsource-Pakete mit nur den nötigen Schnitten einbinden und den Variablensatz vervollständigen: Gelb mit Teamfarben Rot und Blau, 5px-Kontur mit versetztem Schatten, Ziffern mit Kontur, Sticker-Neigung, Figuren-Kontur und -Licht. Farben, die 4,5 zu 1 verfehlen, werden abgedunkelt. Prüfbar: Screenshots von Fernseher und Handy entsprechen Entwurf E.
+- [x] 3.2 Den Comic-Pop-Bühnenhintergrund mit Rasterpunkten und Strahlenkranz in der Look-Liste ergänzen, Bewegung nur `motion-safe:`. Prüfbar: Unit-Test der Look-Liste, und ohne Animationen bewegt sich nichts.
+- [x] 3.3 Kontrast, Überdeckung am Fernseher und 360 × 640 ohne waagerechtes Scrollen für Comic-Pop auf allen Bildschirmen des Raums prüfen. Dazu gehören Beitrittsseite, Lobby, Raum-Menü, Umfragebrett und Filmplakate mit Show-Momenten, Pause und Ergebnis. Seiten ohne Raum werden nur in Primetime geprüft. Prüfbar: e2e-Suite für beide Looks grün, auch mit der DejaVu-Fontconfig.
+- [x] 3.4 Gleiche Show-Momente, Töne und Abläufe in beiden Looks sicherstellen, ebenso dass Figuren beim Wechsel Form, Teile und Farben behalten. Prüfbar: e2e-Test, der dieselbe Runde in beiden Looks spielt und dieselben Show-Momente und Punkte sieht. Server-Verify, Web-Tests und e2e-Suite sind grün.
 
 ## Workflow follow-up
 

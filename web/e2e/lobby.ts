@@ -73,7 +73,8 @@ export function invitationLink(page: Page) {
   return page.locator('dt:text-is("Einladungslink") + dd')
 }
 
-type SettingsSection = 'Raum' | 'Playlist' | 'Spiele' | 'Spieler' | 'Punkte'
+export const SETTINGS_SECTIONS = ['Raum', 'Spieler', 'Playlist', 'Spiele', 'Punkte'] as const
+type SettingsSection = (typeof SETTINGS_SECTIONS)[number]
 
 export async function openSettings(page: Page, section: SettingsSection) {
   await page.getByRole('button', { name: 'Einstellungen' }).click()
@@ -81,7 +82,7 @@ export async function openSettings(page: Page, section: SettingsSection) {
   return settingsMenuOf(page)
 }
 
-async function showSettingsSection(page: Page, section: SettingsSection) {
+export async function showSettingsSection(page: Page, section: SettingsSection) {
   const menu = settingsMenuOf(page)
   await menu.getByRole('tab', { name: section, exact: true }).click()
   return menu.getByRole('tabpanel', { name: section, exact: true })
@@ -91,8 +92,23 @@ export function settingsMenuOf(page: Page) {
   return page.getByRole('dialog', { name: 'Einstellungen' })
 }
 
+export type LookName = 'Primetime' | 'Comic-Pop'
+
+export const LOOK_IDS: Record<LookName, string> = {
+  Primetime: 'primetime',
+  'Comic-Pop': 'comic-pop',
+}
+
+export async function chooseLook(page: Page, look: LookName) {
+  const menu = await openSettings(page, 'Raum')
+  await menu.getByRole('radio', { name: look }).click()
+  await expect(menu.getByRole('radio', { name: look })).toBeChecked()
+  await closeSettings(page)
+  await expect(page.locator('html')).toHaveAttribute('data-look', LOOK_IDS[look])
+}
+
 export async function closeSettings(page: Page) {
-  await settingsMenuOf(page).getByRole('button', { name: 'Schließen' }).click()
+  await settingsMenuOf(page).getByRole('button', { name: 'Schließen', exact: true }).click()
   await expect(settingsMenuOf(page)).toHaveCount(0)
 }
 

@@ -1,14 +1,22 @@
-import { expect, test, type BrowserContext, type Page, type WebSocketRoute } from '@playwright/test'
+import {
+  expect,
+  test,
+  type BrowserContext,
+  type Locator,
+  type Page,
+  type WebSocketRoute,
+} from '@playwright/test'
 import { installFakeAudioContext, namesOf } from '../src/test/FakeAudioContext'
 import { connectionSwitchOf } from './helpers'
 import {
   addTestRound,
+  chooseLook,
   closeOpenDevices,
   device,
+  figureIn,
   followInvitation,
   joinRoom,
   openRoom,
-  openSettings,
   phone,
   playersIn,
 } from './lobby'
@@ -21,14 +29,6 @@ async function watch(screen: Page, memberOfRoom: Page) {
   await followInvitation(screen, memberOfRoom)
   await screen.getByRole('button', { name: 'Zuschauen' }).click()
   await expect(screen.getByRole('main', { name: 'Zuschaueransicht' })).toBeVisible()
-}
-
-async function chooseLook(page: Page, look: 'Primetime' | 'Comic-Pop') {
-  const menu = await openSettings(page, 'Raum')
-  await menu.getByRole('radio', { name: look }).click()
-  await expect(menu.getByRole('radio', { name: look })).toBeChecked()
-  await menu.getByRole('button', { name: 'Schließen', exact: true }).click()
-  await expect(menu).toHaveCount(0)
 }
 
 async function withFakeAudio(context: BrowserContext) {
@@ -233,4 +233,50 @@ test('when the room sends Comic-Pop again to a television in Comic-Pop, nothing 
     ),
   ).toEqual([])
   await expect(screen.getByTestId('look-backdrop')).toHaveAttribute('data-shown-before')
+})
+
+const PRIMETIME_FIGURE_OUTLINE = 'rgb(26, 16, 32)'
+const COMIC_POP_FIGURE_OUTLINE = 'rgb(17, 17, 17)'
+const PRIMETIME_FIGURE_SHADOW = 'rgba(0, 0, 0, 0.45)'
+const COMIC_POP_FIGURE_SHADOW = 'rgba(0, 0, 0, 0.6)'
+
+async function drawingOf(figure: Locator) {
+  return figure.evaluate((svg) => {
+    const lines = [...svg.querySelectorAll('[stroke="var(--figure-outline)"]')]
+    return {
+      parts: svg.innerHTML,
+      chosenColours: [...svg.querySelectorAll('[fill]:not([fill^="var("])')].map(
+        (shape) => getComputedStyle(shape).fill,
+      ),
+      outlineWidths: lines.map((line) => parseFloat(getComputedStyle(line).strokeWidth)),
+      outlineColours: [...new Set(lines.map((line) => getComputedStyle(line).stroke))],
+      floorShadow: getComputedStyle(svg.querySelector('[data-testid="avatar-shadow"]')!).fill,
+      light: getComputedStyle(svg).filter,
+    }
+  })
+}
+
+test('when the room admin changes the look, a figure keeps its shape, parts and colours, and only its outline, light and shadow follow the new look', async ({
+  browser,
+}) => {
+  const anna = await phone(browser)
+  await openRoom(anna, 'Anna', 'Rot')
+  const figure = figureIn(anna, 'Rot', 'Anna')
+  await expect(figure).toBeVisible()
+  const inPrimetime = await drawingOf(figure)
+
+  await chooseLook(anna, 'Comic-Pop')
+
+  await expect(rootOf(anna)).toHaveAttribute('data-look', 'comic-pop')
+  const inComicPop = await drawingOf(figure)
+  expect(inComicPop.parts).toBe(inPrimetime.parts)
+  expect(inComicPop.chosenColours).toEqual(inPrimetime.chosenColours)
+  inComicPop.outlineWidths.forEach((width, index) =>
+    expect(width).toBeGreaterThan(inPrimetime.outlineWidths[index]),
+  )
+  expect(inPrimetime.outlineColours).toEqual([PRIMETIME_FIGURE_OUTLINE])
+  expect(inComicPop.outlineColours).toEqual([COMIC_POP_FIGURE_OUTLINE])
+  expect(inPrimetime.floorShadow).toBe(PRIMETIME_FIGURE_SHADOW)
+  expect(inComicPop.floorShadow).toBe(COMIC_POP_FIGURE_SHADOW)
+  expect(inComicPop.light).not.toBe(inPrimetime.light)
 })

@@ -38,7 +38,7 @@ export function RoomSettingsMenu({ room, controls, problem }: RoomSettingsMenuPr
         <Dialog.Overlay className="fixed inset-0 z-40 bg-ink/80" />
         <Dialog.Content
           aria-describedby={undefined}
-          className="fixed inset-0 z-50 mx-auto flex w-full max-w-md flex-col gap-4 overflow-y-auto bg-background px-4 py-6 text-foreground"
+          className="settings-menu fixed inset-0 z-50 mx-auto flex w-full max-w-md flex-col gap-4 overflow-y-auto bg-background px-4 py-6 text-foreground"
         >
           <div className="flex items-center justify-between gap-2">
             <Dialog.Title className="font-display text-3xl tracking-wide uppercase">

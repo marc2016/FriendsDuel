@@ -28,16 +28,11 @@ function TeamScore({ score, winning }: TeamScoreProps) {
     <div
       data-testid="team-score"
       className={cn(
-        'flex items-baseline justify-between overflow-hidden rounded-xl px-4 py-2',
+        'flex flex-wrap items-baseline justify-between gap-x-2 overflow-hidden rounded-xl px-4 py-2',
         TEAM_COLOURS[score.team].glass,
       )}
     >
-      <span
-        className={cn(
-          'flex items-center gap-2 font-display text-lg tracking-[0.2em] uppercase',
-          TEAM_COLOURS[score.team].name,
-        )}
-      >
+      <span className="flex items-center gap-2 font-display text-lg tracking-[0.2em] uppercase">
         {winning && <Trophy />}
         {score.name}
       </span>
@@ -45,7 +40,7 @@ function TeamScore({ score, winning }: TeamScoreProps) {
         key={changeId ?? 'unchanged'}
         aria-hidden="true"
         className={cn(
-          'show-number text-4xl text-(--team-soft)',
+          'show-number text-4xl text-(--team-number)',
           changeId !== undefined && 'motion-safe:animate-pop',
         )}
       >

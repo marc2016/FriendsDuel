@@ -81,15 +81,7 @@ export function TeamPodium({
       data-testid="podium-desk"
       className={cn('podium-desk', TEAM_COLOURS[team.id].glass, SIZES[size].desk)}
     >
-      <h2
-        className={cn(
-          'title-band font-display uppercase',
-          SIZES[size].title,
-          TEAM_COLOURS[team.id].name,
-        )}
-      >
-        {team.name}
-      </h2>
+      <h2 className={cn('title-band font-display uppercase', SIZES[size].title)}>{team.name}</h2>
       {score && <PodiumScore score={score} winner={winner} />}
     </div>
   )
@@ -142,7 +134,7 @@ function PodiumScore({ score, winner }: { score: TeamScoreView; winner: boolean 
         key={changeId ?? 'unchanged'}
         aria-hidden="true"
         className={cn(
-          'show-number text-4xl text-(--team-soft) lg:text-8xl',
+          'show-number text-4xl text-(--team-number) lg:text-8xl',
           changeId !== undefined && 'motion-safe:animate-pop',
         )}
       >

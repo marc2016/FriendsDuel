@@ -47,6 +47,7 @@
   --animate-logo-float: logo-float 2.6s ease-in-out infinite alternate;
   --animate-star-twinkle: star-twinkle 3.2s ease-in-out infinite;
   --animate-spotlight-sweep: spotlight-sweep 9s ease-in-out infinite alternate;
+  --animate-ray-turn: ray-turn 90s linear infinite;
   --animate-countdown-step: countdown-step ease-out both;
   --animate-shockwave: shockwave ease-out both;
   --animate-edge-glow: edge-glow ease-out both;
@@ -109,6 +110,12 @@
     }
     100% {
       rotate: calc(var(--spotlight-tilt) + 12deg);
+    }
+  }
+
+  @keyframes ray-turn {
+    100% {
+      rotate: 1turn;
     }
   }
 
@@ -280,9 +287,19 @@
   --team-red: #ff4d4d;
   --team-red-soft: #ff8a8a;
   --team-red-deep: #2a070c;
+  --team-red-on-deep: var(--team-red-soft);
+  --team-red-number: var(--team-red-soft);
+  --team-red-edge: var(--team-red);
+  --team-red-edge-top: var(--team-red-soft);
   --team-blue: #4dc3ff;
   --team-blue-soft: #8fd6ff;
   --team-blue-deep: #061a33;
+  --team-blue-on-deep: var(--team-blue-soft);
+  --team-blue-number: var(--team-blue-soft);
+  --team-blue-edge: var(--team-blue);
+  --team-blue-edge-top: var(--team-blue-soft);
+  --team-glow-share: 40%;
+  --team-panel-drop: 0 0 0 transparent;
   --font-display: 'Saira Condensed', 'Arial Narrow', 'Roboto Condensed', sans-serif;
   --font-sans: 'Manrope', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --frame-width: 2px;
@@ -320,6 +337,7 @@
 
 [data-look='comic-pop'] {
   color-scheme: light;
+  font-synthesis-weight: none;
   --background: #ffd23f;
   --foreground: #111111;
   --card: #ffffff;
@@ -334,19 +352,29 @@
   --border: #111111;
   --input: var(--border);
   --ring: #1d4ed8;
-  --ink: #111111;
-  --outline: var(--ink);
+  --ink: #ffffff;
+  --outline: #111111;
   --gold: #a4161a;
   --amber: #f77f00;
-  --team-red: #e63946;
+  --team-red: #d62828;
   --team-red-soft: #a4161a;
-  --team-red-deep: #ffe1e1;
-  --team-blue: #1d6fe0;
+  --team-red-deep: #e63946;
+  --team-red-on-deep: var(--foreground);
+  --team-red-number: #ffffff;
+  --team-red-edge: var(--outline);
+  --team-red-edge-top: var(--outline);
+  --team-blue: #1d4ed8;
   --team-blue-soft: #0b4aa8;
-  --team-blue-deep: #dceaff;
+  --team-blue-deep: #3a86ff;
+  --team-blue-on-deep: var(--foreground);
+  --team-blue-number: #ffffff;
+  --team-blue-edge: var(--outline);
+  --team-blue-edge-top: var(--outline);
+  --team-glow-share: 0%;
+  --team-panel-drop: 6px 6px 0 #111111;
   --font-display: 'Lilita One', 'Arial Rounded MT Bold', 'Trebuchet MS', sans-serif;
   --font-sans: 'Nunito', ui-rounded, 'Segoe UI', Roboto, sans-serif;
-  --frame-width: 3px;
+  --frame-width: 5px;
   --frame-top: #111111;
   --frame-right: #111111;
   --frame-bottom: #111111;
@@ -355,8 +383,8 @@
   --frame-quiet-side: #111111;
   --frame-quiet-bottom: #111111;
   --panel: var(--card);
-  --panel-quiet: #fff8dc;
-  --panel-shadow: 6px 6px 0 #111111;
+  --panel-quiet: #c2dbff;
+  --panel-shadow: 8px 8px 0 #111111;
   --drop-shadow: 4px 4px 0 #111111;
   --glow: rgb(255 255 255 / 0);
   --glow-soft: rgb(255 255 255 / 0);
@@ -369,13 +397,13 @@
   --spotlight: rgb(255 255 255 / 0.35);
   --winner-light: rgb(255 255 255 / 0.5);
   --winner-light-soft: rgb(255 255 255 / 0.15);
-  --show-number: #ffffff;
-  --show-number-glow: 0.06em 0.06em 0 #111111;
+  --show-number: #111111;
+  --show-number-glow: none;
   --show-number-stroke: 0.04em #111111;
   --sticker-tilt: -2deg;
   --figure-outline: #111111;
-  --figure-outline-width: 3px;
-  --figure-light: drop-shadow(0 0 0 rgb(0 0 0 / 0));
+  --figure-outline-width: 4px;
+  --figure-light: drop-shadow(0.2rem 0.2rem 0 rgb(17 17 17 / 0.35));
   --figure-shadow: rgb(0 0 0 / 0.6);
 }
 
@@ -389,6 +417,14 @@
     background-color: var(--background);
     color: var(--foreground);
     font-family: var(--font-sans);
+  }
+
+  /* The settings menu is max-w-md wide; on screens no wider it covers the whole page, which is then
+     hidden, so that nothing of it counts as lying under the text of the menu. */
+  @media (width <= theme(--container-md)) {
+    body:has(> .settings-menu[data-state='open']) > #root {
+      visibility: hidden;
+    }
   }
 }
 
@@ -422,16 +458,18 @@
       var(--drop-shadow);
   }
 
-  /* Glass in the colour of a team; the team comes from --team, --team-soft and --team-deep. */
+  /* Glass in the colour of a team; the team comes from --team, --team-on-deep, --team-deep,
+     --team-edge and --team-edge-top. */
   .panel-team {
-    border: var(--frame-width) solid var(--team);
-    border-top-color: var(--team-soft);
+    border: var(--frame-width) solid var(--team-edge);
+    border-top-color: var(--team-edge-top);
     background-color: var(--team-deep);
-    color: var(--team-soft);
+    color: var(--team-on-deep);
     box-shadow:
       inset 0 2px 0 var(--gloss-faint),
       inset 0 3rem 3rem -2.5rem var(--gloss-faint),
-      0 0 1.5rem color-mix(in srgb, var(--team) 40%, transparent);
+      0 0 1.5rem color-mix(in srgb, var(--team) var(--team-glow-share), transparent),
+      var(--team-panel-drop);
   }
 
   .show-number {
@@ -441,6 +479,7 @@
     color: var(--show-number);
     text-shadow: var(--show-number-glow);
     -webkit-text-stroke: var(--show-number-stroke);
+    paint-order: stroke fill;
   }
 
   .sticker {
@@ -612,12 +651,27 @@
   }
 }
 
-/* The stage of Comic-Pop: a yellow ground with halftone dots below a burst of rays. Only this
-   backdrop knows these colours. */
+/* The stage of Comic-Pop: a yellow ground with halftone dots below a burst of white rays that
+   fades towards the edges. Only this backdrop knows these colours. */
 @layer components {
   .comic-pop-backdrop {
-    background:
-      radial-gradient(circle, rgb(17 17 17 / 0.14) 1.5px, transparent 2px) 0 0 / 14px 14px,
-      repeating-conic-gradient(from 0deg at 50% 40%, #ffdf6b 0deg 9deg, #ffd23f 9deg 18deg);
+    background-color: #ffd23f;
+  }
+
+  .comic-pop-rays {
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    width: 240vmax;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    background: repeating-conic-gradient(rgb(255 255 255 / 0.35) 0deg 6deg, transparent 6deg 18deg);
+    mask-image: radial-gradient(circle, #000 10%, transparent 55%);
+  }
+
+  .comic-pop-halftone {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, rgb(0 0 0 / 0.12) 2.5px, transparent 3px) 0 0 / 22px 22px;
   }
 }

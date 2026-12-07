@@ -6,6 +6,8 @@ import static org.awaitility.Awaitility.await;
 import de.friendsduel.ArtificialTime;
 import de.friendsduel.round.posterround.FakeTmdb;
 import de.friendsduel.round.posterround.PosterGenre;
+import de.friendsduel.siteadmin.SiteSettings;
+import de.friendsduel.siteadmin.TestSiteSettings;
 import java.time.Duration;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -88,14 +90,18 @@ class MoviePoolTest {
   }
 
   @Test
-  void whenTmdbIsUnreachableThePoolStaysEmptyAndTheLogSaysSo(CapturedOutput log) {
+  void whenTmdbIsUnreachableThePoolStaysEmptyAndTheLogSaysSoWithoutAddressOrKey(
+      CapturedOutput log) {
     tmdb.offerPopular(FakeTmdb.movies(1, 5));
     tmdb.switchTo(FakeTmdb.Mode.UNREACHABLE);
 
     MoviePool pool = loadedPool();
 
     assertThat(pool.pick(POPULAR, 5, 1)).isEmpty();
-    assertThat(log).contains("TMDB is unreachable");
+    assertThat(log)
+        .contains("TMDB is unreachable")
+        .doesNotContain(tmdb.apiUrl())
+        .doesNotContain("test-key");
   }
 
   @Test
@@ -126,14 +132,14 @@ class MoviePoolTest {
   }
 
   @Test
-  void whenTmdbRejectsTheKeyThePoolStaysEmptyAndTheLogNamesTheKeySetting(CapturedOutput log) {
+  void whenTmdbRejectsTheKeyThePoolStaysEmptyAndTheLogPointsToTheSiteAdminArea(CapturedOutput log) {
     tmdb.offerPopular(FakeTmdb.movies(1, 5));
     tmdb.switchTo(FakeTmdb.Mode.REJECTING_THE_KEY);
 
     MoviePool pool = loadedPool();
 
     assertThat(pool.pick(POPULAR, 5, 1)).isEmpty();
-    assertThat(log).contains("TMDB rejected the API key").contains("FRIENDSDUEL_TMDB_API_KEY");
+    assertThat(log).contains("TMDB rejected the API key").contains("site admin area");
   }
 
   @Test
@@ -241,8 +247,9 @@ class MoviePoolTest {
       CapturedOutput log) {
     tmdb.offerPopular(FakeTmdb.movies(1, 5));
     var failing = new AtomicBoolean(true);
+    SiteSettings settings = TestSiteSettings.withTmdbApiKey("test-key");
     var client =
-        new TmdbClient("test-key", tmdb.apiUrl(), tmdb.imageUrl()) {
+        new TmdbClient(settings, tmdb.apiUrl(), tmdb.imageUrl()) {
           @Override
           public List<Movie> discover(MovieSelection selection, int page) {
             if (failing.get()) {
@@ -251,7 +258,7 @@ class MoviePoolTest {
             return super.discover(selection, page);
           }
         };
-    var pool = new MoviePool(client, time, time);
+    var pool = new MoviePool(client, settings, time, time);
     time.advanceBy(Duration.ZERO);
     failing.set(false);
 
@@ -275,7 +282,9 @@ class MoviePoolTest {
   void aPickFromAnEmptyListAfterThePoolWasClosedDoesNotThrow() {
     tmdb.offerPopular(FakeTmdb.movies(1, 5));
     tmdb.offerGenre(10402, FakeTmdb.movies(301, 5));
-    var pool = new MoviePool(new TmdbClient("test-key", tmdb.apiUrl(), tmdb.imageUrl()), time);
+    SiteSettings settings = TestSiteSettings.withTmdbApiKey("test-key");
+    var pool =
+        new MoviePool(new TmdbClient(settings, tmdb.apiUrl(), tmdb.imageUrl()), settings, time);
     await().until(() -> !pool.pick(new MovieSelection.Genre(PosterGenre.MUSIC), 1, 1).isEmpty());
     pool.close();
 
@@ -361,6 +370,75 @@ class MoviePoolTest {
 
     assertThat(distractors).hasSize(3).doesNotHaveDuplicates();
     assertThat(distractors).extracting(Movie::id).contains(102);
+  }
+
+  @Test
+  void withoutAKeyThePoolLoadsNothingNeitherAtTheStartNorForAPickNorLater(CapturedOutput log) {
+    tmdb.offerPopular(FakeTmdb.movies(1, 5));
+    MoviePool pool = loadedPoolWith(TestSiteSettings.withTmdbApiKey(""));
+
+    assertThat(pool.pick(POPULAR, 5, 1)).isEmpty();
+    time.advanceBy(Duration.ofHours(25));
+
+    assertThat(pool.pick(POPULAR, 5, 1)).isEmpty();
+    assertThat(tmdb.discoverQueries()).isEmpty();
+    assertThat(log).doesNotContain("TMDB");
+  }
+
+  @Test
+  void aReplacedKeyDiscardsTheMoviesAndLoadsThemAnewAtOnceWithTheNewKey() {
+    tmdb.offerPopular(FakeTmdb.movies(1, 5));
+    SiteSettings settings = TestSiteSettings.withTmdbApiKey("old-key");
+    MoviePool pool = loadedPoolWith(settings);
+    tmdb.offerPopular(FakeTmdb.movies(11, 5));
+
+    settings.saveTmdbApiKey("new-key");
+    pool.followTheTmdbKey();
+    time.advanceBy(Duration.ZERO);
+
+    assertThat(pool.pick(POPULAR, 5, 1)).extracting(Movie::id).containsOnly(11, 12, 13, 14, 15);
+    assertThat(tmdb.discoverQueries().getLast()).containsEntry("api_key", "new-key");
+  }
+
+  @Test
+  void aRemovedKeyDiscardsTheMoviesAndNoLoadFollowsNeitherForAPickNorLater(CapturedOutput log) {
+    tmdb.offerPopular(FakeTmdb.movies(1, 5));
+    SiteSettings settings = TestSiteSettings.withTmdbApiKey("test-key");
+    MoviePool pool = loadedPoolWith(settings);
+    int requestsBefore = tmdb.discoverQueries().size();
+
+    settings.removeTmdbApiKey();
+    pool.followTheTmdbKey();
+    time.advanceBy(Duration.ZERO);
+
+    assertThat(pool.pick(POPULAR, 5, 1)).isEmpty();
+    time.advanceBy(Duration.ofHours(25));
+    assertThat(pool.pick(POPULAR, 5, 1)).isEmpty();
+    assertThat(tmdb.discoverQueries()).hasSize(requestsBefore);
+    assertThat(log).doesNotContain("no movies loaded");
+  }
+
+  @Test
+  void aChangeOfAnotherSettingKeepsTheMoviesAndLoadsNothingAnew() {
+    tmdb.offerPopular(FakeTmdb.movies(1, 5));
+    SiteSettings settings = TestSiteSettings.withTmdbApiKey("test-key");
+    MoviePool pool = loadedPoolWith(settings);
+    int requestsBefore = tmdb.discoverQueries().size();
+
+    settings.switchTestRound(true);
+    pool.followTheTmdbKey();
+    time.advanceBy(Duration.ZERO);
+
+    assertThat(pool.pick(POPULAR, 5, 1)).extracting(Movie::id).containsOnly(1, 2, 3, 4, 5);
+    assertThat(tmdb.discoverQueries()).hasSize(requestsBefore);
+  }
+
+  private MoviePool loadedPoolWith(SiteSettings settings) {
+    var pool =
+        new MoviePool(
+            new TmdbClient(settings, tmdb.apiUrl(), tmdb.imageUrl()), settings, time, time);
+    time.advanceBy(Duration.ZERO);
+    return pool;
   }
 
   private MoviePool loadedPool() {

@@ -38,6 +38,7 @@ import de.friendsduel.round.posterround.tmdb.MovieSelection;
 import de.friendsduel.round.posterround.tmdb.PosterImage;
 import de.friendsduel.round.posterround.tmdb.PosterImageTokens;
 import de.friendsduel.round.posterround.tmdb.PosterImages;
+import de.friendsduel.siteadmin.SiteSettings;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
@@ -53,7 +54,6 @@ import org.jspecify.annotations.Nullable;
 import org.springframework.stereotype.Component;
 
 @Component
-@ConditionalOnTmdbApiKey
 class PosterRoundType implements RoundType<PosterRoundSettings, PosterRound> {
 
   private static final Duration UNAVAILABLE_NOTICE = Duration.ofSeconds(5);
@@ -63,11 +63,14 @@ class PosterRoundType implements RoundType<PosterRoundSettings, PosterRound> {
   private static final int MAX_TITLE_LENGTH = 100;
   private static final String IMAGE_PATH = "/poster-images/";
 
+  private final SiteSettings settings;
   private final MoviePool movies;
   private final PosterImageTokens tokens;
   private final PosterImages images;
 
-  PosterRoundType(MoviePool movies, PosterImageTokens tokens, PosterImages images) {
+  PosterRoundType(
+      SiteSettings settings, MoviePool movies, PosterImageTokens tokens, PosterImages images) {
+    this.settings = settings;
     this.movies = movies;
     this.tokens = tokens;
     this.images = images;
@@ -81,6 +84,11 @@ class PosterRoundType implements RoundType<PosterRoundSettings, PosterRound> {
   @Override
   public String name() {
     return "Filmplakate";
+  }
+
+  @Override
+  public boolean offered() {
+    return settings.tmdbApiKey().isPresent();
   }
 
   @Override

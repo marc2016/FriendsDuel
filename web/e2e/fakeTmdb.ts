@@ -1,9 +1,12 @@
 import { readFile } from 'node:fs/promises'
 import { createServer, type ServerResponse } from 'node:http'
 
-// A stand-in for TMDB in browser and Compose tests: a few known movies and their posters, no key check.
+// A stand-in for TMDB in browser and Compose tests: a few known movies and their posters. Only the
+// check of a key looks at it, and only the key of the test servers passes.
 
 export const FAKE_TMDB_PORT = 8091
+
+const ACCEPTED_KEY = 'fake-tmdb-key'
 
 // Only poster round tests talk to a server that knows a TMDB key; the others keep a server
 // without one, so that the round types offered to them stay as they were.
@@ -38,8 +41,8 @@ export const FAKE_WESTERN = {
 
 const POSTERS = new URL('./fake-tmdb/', import.meta.url)
 
-function answerJson(response: ServerResponse, body: unknown) {
-  response.writeHead(200, { 'Content-Type': 'application/json;charset=utf-8' })
+function answerJson(response: ServerResponse, body: unknown, status = 200) {
+  response.writeHead(status, { 'Content-Type': 'application/json;charset=utf-8' })
   response.end(JSON.stringify(body))
 }
 
@@ -55,7 +58,15 @@ async function answerPoster(response: ServerResponse, file: string) {
 
 const server = createServer((request, response) => {
   const url = new URL(request.url ?? '/', 'http://localhost')
-  if (url.pathname === '/3/discover/movie') {
+  if (url.pathname === '/3/authentication') {
+    const key =
+      request.headers.authorization?.replace(/^Bearer /, '') ?? url.searchParams.get('api_key')
+    if (key === ACCEPTED_KEY) {
+      answerJson(response, { success: true, status_code: 1 })
+    } else {
+      answerJson(response, { success: false, status_code: 7 }, 401)
+    }
+  } else if (url.pathname === '/3/discover/movie') {
     const page = Number(url.searchParams.get('page') ?? '1')
     const movies =
       url.searchParams.get('with_genres') === WESTERN_GENRE ? [FAKE_WESTERN] : FAKE_MOVIES

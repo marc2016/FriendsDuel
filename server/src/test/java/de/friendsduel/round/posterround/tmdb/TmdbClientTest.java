@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import de.friendsduel.round.posterround.FakeTmdb;
 import de.friendsduel.round.posterround.PosterGenre;
+import de.friendsduel.siteadmin.TestSiteSettings;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.util.List;
@@ -16,7 +17,8 @@ import org.springframework.web.client.RestClientException;
 class TmdbClientTest {
 
   private final FakeTmdb tmdb = FakeTmdb.start();
-  private final TmdbClient client = new TmdbClient("test-key", tmdb.apiUrl(), tmdb.imageUrl());
+  private final TmdbClient client =
+      new TmdbClient(TestSiteSettings.withTmdbApiKey("test-key"), tmdb.apiUrl(), tmdb.imageUrl());
 
   @AfterEach
   void stopTmdb() {
@@ -137,12 +139,73 @@ class TmdbClientTest {
   void sendsAReadAccessTokenAsBearerInsteadOfAsParameter() {
     var withToken =
         new TmdbClient(
-            "eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJ4In0.c2lnbmF0dXJl", tmdb.apiUrl(), tmdb.imageUrl());
+            TestSiteSettings.withTmdbApiKey("eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJ4In0.c2lnbmF0dXJl"),
+            tmdb.apiUrl(),
+            tmdb.imageUrl());
 
     withToken.discover(new MovieSelection.Popular(), 1);
 
     assertThat(tmdb.requestHeaders().getFirst())
         .containsEntry("Authorization", "Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJ4In0.c2lnbmF0dXJl");
     assertThat(tmdb.discoverQueries().getFirst()).doesNotContainKey("api_key");
+  }
+
+  @Test
+  void withoutAKeyNoRequestReachesTheApi() {
+    var withoutKey =
+        new TmdbClient(TestSiteSettings.withTmdbApiKey(""), tmdb.apiUrl(), tmdb.imageUrl());
+
+    assertThatThrownBy(() -> withoutKey.discover(new MovieSelection.Popular(), 1))
+        .isInstanceOf(RestClientException.class);
+    assertThatThrownBy(() -> withoutKey.textlessPosterPath(603))
+        .isInstanceOf(RestClientException.class);
+
+    assertThat(tmdb.discoverQueries()).isEmpty();
+    assertThat(tmdb.imagesQueries()).isEmpty();
+  }
+
+  @Test
+  void sendsAKeyWithBracesAsItIsInsteadOfReadingItAsTemplate() {
+    var withBraces =
+        new TmdbClient(TestSiteSettings.withTmdbApiKey("ab{cd}ef"), tmdb.apiUrl(), tmdb.imageUrl());
+
+    withBraces.discover(new MovieSelection.Popular(), 1);
+    withBraces.textlessPosterPath(603);
+
+    assertThat(tmdb.discoverQueries().getFirst()).containsEntry("api_key", "ab{cd}ef");
+    assertThat(tmdb.imagesQueries().getFirst()).containsEntry("api_key", "ab{cd}ef");
+  }
+
+  @Test
+  void aKeyTmdbAnswersWithOkIsAccepted() {
+    assertThat(client.check(FakeTmdb.ACCEPTED_KEY)).isEqualTo(TmdbClient.KeyCheck.ACCEPTED);
+    assertThat(tmdb.authenticationRequests()).isEqualTo(1);
+  }
+
+  @Test
+  void aReadAccessTokenTmdbAnswersWithOkIsAcceptedAndWasSentAsBearer() {
+    String token = "eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJ5In0.c2lnbmF0dXJl";
+    tmdb.acceptKey(token);
+
+    assertThat(client.check(token)).isEqualTo(TmdbClient.KeyCheck.ACCEPTED);
+  }
+
+  @Test
+  void aKeyTmdbAnswersWithUnauthorizedIsRejected() {
+    assertThat(client.check("wrong-key")).isEqualTo(TmdbClient.KeyCheck.REJECTED);
+  }
+
+  @Test
+  void anUnexpectedStatusCountsAsUnreachable() {
+    tmdb.switchTo(FakeTmdb.Mode.FAILING);
+
+    assertThat(client.check(FakeTmdb.ACCEPTED_KEY)).isEqualTo(TmdbClient.KeyCheck.UNREACHABLE);
+  }
+
+  @Test
+  void anUnreachableTmdbCountsAsUnreachable() {
+    tmdb.switchTo(FakeTmdb.Mode.UNREACHABLE);
+
+    assertThat(client.check(FakeTmdb.ACCEPTED_KEY)).isEqualTo(TmdbClient.KeyCheck.UNREACHABLE);
   }
 }

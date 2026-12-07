@@ -28,6 +28,8 @@ import de.friendsduel.round.posterround.tmdb.MoviePools;
 import de.friendsduel.round.posterround.tmdb.PosterImageTokens;
 import de.friendsduel.round.posterround.tmdb.PosterImages;
 import de.friendsduel.round.posterround.tmdb.TmdbClient;
+import de.friendsduel.siteadmin.SiteSettings;
+import de.friendsduel.siteadmin.TestSiteSettings;
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;
@@ -52,10 +54,12 @@ class PosterRoundAnswerTest {
   @BeforeEach
   void offerMovies() {
     tmdb.offerPopular(FakeTmdb.movies(1, 5));
-    var client = new TmdbClient("test-key", tmdb.apiUrl(), tmdb.imageUrl());
+    SiteSettings settings = TestSiteSettings.withTmdbApiKey("test-key");
+    var client = new TmdbClient(settings, tmdb.apiUrl(), tmdb.imageUrl());
     type =
         new PosterRoundType(
-            MoviePools.loadedFrom(tmdb, time),
+            settings,
+            MoviePools.loadedFrom(tmdb, settings, time),
             new PosterImageTokens(),
             new PosterImages(client, preload -> {}));
   }

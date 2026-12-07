@@ -1,25 +1,28 @@
 package de.friendsduel.round.posterround.tmdb;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import de.friendsduel.round.posterround.ConditionalOnTmdbApiKey;
+import de.friendsduel.siteadmin.SiteSettings;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.http.HttpClient;
 import java.time.Duration;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.client.JdkClientHttpRequestFactory;
 import org.springframework.stereotype.Component;
+import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
 import org.springframework.web.util.UriBuilder;
 
 @Component
-@ConditionalOnTmdbApiKey
 public class TmdbClient {
 
   private static final Duration CONNECT_TIMEOUT = Duration.ofSeconds(3);
@@ -42,43 +45,65 @@ public class TmdbClient {
       @JsonProperty("iso_639_1") @Nullable String language,
       @JsonProperty("vote_average") double voteAverage) {}
 
-  private final Optional<String> keyAsParameter;
+  public enum KeyCheck {
+    ACCEPTED,
+    REJECTED,
+    UNREACHABLE
+  }
+
+  static final class TmdbKeyMissing extends RestClientException {
+
+    private static final long serialVersionUID = 1L;
+
+    TmdbKeyMissing() {
+      super("No TMDB API key is set");
+    }
+  }
+
+  private final SiteSettings settings;
   private final RestClient rest;
   private final RestClient images;
 
   public TmdbClient(
-      @Value("${friendsduel.tmdb.api-key}") String apiKey,
+      SiteSettings settings,
       @Value("${friendsduel.tmdb.api-url:https://api.themoviedb.org/3}") String apiUrl,
       @Value("${friendsduel.tmdb.image-url:https://image.tmdb.org/t/p}") String imageUrl) {
-    // v4 read access tokens are JWTs and go into a header; v3 keys go into the query.
-    boolean readAccessToken = apiKey.contains(".");
-    this.keyAsParameter = readAccessToken ? Optional.empty() : Optional.of(apiKey);
+    this.settings = settings;
     var requests =
         new JdkClientHttpRequestFactory(
             HttpClient.newBuilder().connectTimeout(CONNECT_TIMEOUT).build());
     requests.setReadTimeout(READ_TIMEOUT);
-    var builder = RestClient.builder().requestFactory(requests).baseUrl(apiUrl);
-    if (readAccessToken) {
-      builder.defaultHeader(HttpHeaders.AUTHORIZATION, "Bearer " + apiKey);
-    }
-    this.rest = builder.build();
+    this.rest = RestClient.builder().requestFactory(requests).baseUrl(apiUrl).build();
     this.images = RestClient.builder().requestFactory(requests).baseUrl(imageUrl).build();
+  }
+
+  public KeyCheck check(String candidateKey) {
+    try {
+      withKey(candidateKey, uri -> uri.path("/authentication"), Map.of())
+          .retrieve()
+          .toBodilessEntity();
+      return KeyCheck.ACCEPTED;
+    } catch (HttpClientErrorException.Unauthorized rejected) {
+      return KeyCheck.REJECTED;
+    } catch (RuntimeException unreachable) {
+      return KeyCheck.UNREACHABLE;
+    }
   }
 
   public List<Movie> discover(MovieSelection selection, int page) {
     DiscoverPage found =
-        rest.get()
-            .uri(uri ->
-                narrowedTo(
+        withKey(
+                uri ->
+                    narrowedTo(
                         selection,
-                        withKey(uri.path("/discover/movie"))
+                        uri.path("/discover/movie")
                             .queryParam("language", "de-DE")
                             .queryParam("sort_by", "popularity.desc")
                             .queryParam("include_adult", false)
                             .queryParam("include_video", false)
                             .queryParam("vote_count.gte", 500)
-                            .queryParam("page", page))
-                    .build())
+                            .queryParam("page", page)),
+                Map.of())
             .retrieve()
             .body(DiscoverPage.class);
     if (found == null || found.results() == null) {
@@ -93,11 +118,9 @@ public class TmdbClient {
 
   public Optional<String> textlessPosterPath(int movieId) {
     MovieImages found =
-        rest.get()
-            .uri(uri ->
-                withKey(uri.path("/movie/{id}/images"))
-                    .queryParam("include_image_language", "null")
-                    .build(movieId))
+        withKey(
+                uri -> uri.path("/movie/{id}/images").queryParam("include_image_language", "null"),
+                Map.of("id", movieId))
             .retrieve()
             .body(MovieImages.class);
     return found == null || found.posters() == null
@@ -130,8 +153,24 @@ public class TmdbClient {
     return read;
   }
 
-  private UriBuilder withKey(UriBuilder uri) {
-    return uri.queryParamIfPresent("api_key", keyAsParameter);
+  private RestClient.RequestHeadersSpec<?> withKey(
+      Function<UriBuilder, UriBuilder> uri, Map<String, ?> variables) {
+    return withKey(settings.tmdbApiKey().orElseThrow(TmdbKeyMissing::new), uri, variables);
+  }
+
+  // The key goes in as a variable, so that braces in it are encoded instead of read as a template.
+  private RestClient.RequestHeadersSpec<?> withKey(
+      String key, Function<UriBuilder, UriBuilder> uri, Map<String, ?> variables) {
+    // v4 read access tokens are JWTs and go into a header; v3 keys go into the query.
+    if (key.contains(".")) {
+      return rest.get()
+          .uri(builder -> uri.apply(builder).build(variables))
+          .header(HttpHeaders.AUTHORIZATION, "Bearer " + key);
+    }
+    var withKey = new HashMap<String, Object>(variables);
+    withKey.put("apiKey", key);
+    return rest.get()
+        .uri(builder -> uri.apply(builder).queryParam("api_key", "{apiKey}").build(withKey));
   }
 
   private static UriBuilder narrowedTo(MovieSelection selection, UriBuilder uri) {

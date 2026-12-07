@@ -1,6 +1,5 @@
 package de.friendsduel.round.posterround.tmdb;
 
-import de.friendsduel.round.posterround.ConditionalOnTmdbApiKey;
 import de.friendsduel.round.posterround.PosterReveal;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
@@ -22,7 +21,6 @@ import javax.crypto.spec.SecretKeySpec;
 import org.springframework.stereotype.Component;
 
 @Component
-@ConditionalOnTmdbApiKey
 public class PosterImageTokens {
 
   private static final String CIPHER = "AES/GCM/NoPadding";

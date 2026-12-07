@@ -15,8 +15,8 @@ import de.friendsduel.round.RoundEvent.WakeUp;
 import de.friendsduel.round.RoundInput;
 import de.friendsduel.round.RoundStart;
 import de.friendsduel.round.RoundTypes;
-import de.friendsduel.siteadmin.InMemorySiteSettingsStore;
 import de.friendsduel.siteadmin.SiteSettings;
+import de.friendsduel.siteadmin.TestSiteSettings;
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;
@@ -25,8 +25,7 @@ import tools.jackson.databind.json.JsonMapper;
 
 class TestRoundTypeTest {
 
-  private static final SiteSettings SWITCHED_ON =
-      new SiteSettings(new InMemorySiteSettingsStore(), true, event -> {});
+  private static final SiteSettings SWITCHED_ON = TestSiteSettings.withTestRoundSwitchedOn();
 
   private final RoundTypes roundTypes =
       new RoundTypes(List.of(new TestRoundType(SWITCHED_ON)), JsonMapper.builder().build());

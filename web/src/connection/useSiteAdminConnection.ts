@@ -118,6 +118,11 @@ export function useSiteAdminConnection() {
   )
 
   const showSiteSettings = useCallback(() => send({ type: 'showSiteSettings' }), [send])
+  const saveTmdbApiKey = useCallback(
+    (apiKey: string) => send({ type: 'saveTmdbApiKey', apiKey }),
+    [send],
+  )
+  const removeTmdbApiKey = useCallback(() => send({ type: 'removeTmdbApiKey' }), [send])
   const switchTestRound = useCallback(
     (enabled: boolean) => send({ type: 'switchTestRound', enabled }),
     [send],
@@ -136,6 +141,8 @@ export function useSiteAdminConnection() {
     deleteAccount,
     siteSettings,
     showSiteSettings,
+    saveTmdbApiKey,
+    removeTmdbApiKey,
     switchTestRound,
   }
 }

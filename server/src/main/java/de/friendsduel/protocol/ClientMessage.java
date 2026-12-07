@@ -48,6 +48,8 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
   @JsonSubTypes.Type(value = ResetPassword.class, name = "resetPassword"),
   @JsonSubTypes.Type(value = DeleteAccount.class, name = "deleteAccount"),
   @JsonSubTypes.Type(value = ShowSiteSettings.class, name = "showSiteSettings"),
+  @JsonSubTypes.Type(value = SaveTmdbApiKey.class, name = "saveTmdbApiKey"),
+  @JsonSubTypes.Type(value = RemoveTmdbApiKey.class, name = "removeTmdbApiKey"),
   @JsonSubTypes.Type(value = SwitchTestRound.class, name = "switchTestRound")
 })
 public sealed interface ClientMessage
@@ -94,4 +96,6 @@ public sealed interface ClientMessage
         ResetPassword,
         DeleteAccount,
         ShowSiteSettings,
+        SaveTmdbApiKey,
+        RemoveTmdbApiKey,
         SwitchTestRound {}

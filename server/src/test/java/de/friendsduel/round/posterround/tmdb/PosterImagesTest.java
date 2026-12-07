@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import de.friendsduel.round.posterround.FakeTmdb;
 import de.friendsduel.round.posterround.PosterReveal;
+import de.friendsduel.siteadmin.TestSiteSettings;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
@@ -11,7 +12,11 @@ import java.util.List;
 import javax.imageio.ImageIO;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.springframework.boot.test.system.CapturedOutput;
+import org.springframework.boot.test.system.OutputCaptureExtension;
 
+@ExtendWith(OutputCaptureExtension.class)
 class PosterImagesTest {
 
   private static final PosterImage STAGE_TWO =
@@ -19,7 +24,10 @@ class PosterImagesTest {
 
   private final FakeTmdb tmdb = FakeTmdb.start();
   private final PosterImages images =
-      new PosterImages(new TmdbClient("test-key", tmdb.apiUrl(), tmdb.imageUrl()), Runnable::run);
+      new PosterImages(
+          new TmdbClient(
+              TestSiteSettings.withTmdbApiKey("test-key"), tmdb.apiUrl(), tmdb.imageUrl()),
+          Runnable::run);
 
   @AfterEach
   void stopTmdb() {
@@ -46,10 +54,11 @@ class PosterImagesTest {
   }
 
   @Test
-  void whileTmdbIsUnreachableThereIsNoImage() {
+  void whileTmdbIsUnreachableThereIsNoImageAndTheLogSaysSoWithoutTheAddress(CapturedOutput log) {
     tmdb.switchTo(FakeTmdb.Mode.UNREACHABLE);
 
     assertThat(images.jpegOf(STAGE_TWO)).isEmpty();
+    assertThat(log).contains("TMDB is unreachable").doesNotContain(tmdb.imageUrl());
   }
 
   @Test

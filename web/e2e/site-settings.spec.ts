@@ -8,10 +8,14 @@ import { SITE_ADMIN_SECRET } from './siteAdminSecret'
 test.use({ baseURL: `http://localhost:${POSTER_APP_PORT}` })
 test.afterEach(closeOpenDevices)
 
-async function testRoundSwitchOf(siteAdmin: Page) {
+async function signInAsSiteAdmin(siteAdmin: Page) {
   await siteAdmin.goto('/admin')
   await siteAdmin.getByLabel('Geheimnis').fill(SITE_ADMIN_SECRET)
   await siteAdmin.getByRole('button', { name: 'Anmelden' }).click()
+}
+
+async function testRoundSwitchOf(siteAdmin: Page) {
+  await signInAsSiteAdmin(siteAdmin)
   const testRound = siteAdmin
     .getByRole('region', { name: 'Einstellungen' })
     .getByRole('switch', { name: 'Testrunde' })
@@ -46,6 +50,30 @@ test('the test round switched on in the admin area appears in an open lobby with
 
   await expect(testRound).not.toBeChecked()
   await expect(offeredTestRound).toHaveCount(0)
+  await expectNoHorizontalScrolling(siteAdmin)
+  await expectTextContrastOfAtLeast4_5(siteAdmin)
+})
+
+test('the site admin sees a key rejected by TMDB at the field and a valid key as set afterwards', async ({
+  browser,
+}) => {
+  const siteAdmin = await phone(browser)
+  await signInAsSiteAdmin(siteAdmin)
+  const tmdbKey = siteAdmin.getByRole('form', { name: 'TMDB-Schlüssel' })
+  const field = tmdbKey.getByLabel('TMDB-API-Schlüssel')
+
+  await field.fill('kein-gueltiger-schluessel')
+  await tmdbKey.getByRole('button', { name: 'Speichern' }).click()
+
+  await expect(tmdbKey.getByRole('alert')).toHaveText('TMDB hat diesen Schlüssel nicht angenommen.')
+  await expect(field).toHaveValue('')
+
+  await field.fill('fake-tmdb-key')
+  await tmdbKey.getByRole('button', { name: 'Speichern' }).click()
+
+  await expect(tmdbKey).toContainText('TMDB-Schlüssel eingerichtet')
+  await expect(tmdbKey.getByRole('alert')).toHaveCount(0)
+  await expect(field).toHaveValue('')
   await expectNoHorizontalScrolling(siteAdmin)
   await expectTextContrastOfAtLeast4_5(siteAdmin)
 })

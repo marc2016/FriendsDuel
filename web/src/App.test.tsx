@@ -1882,13 +1882,60 @@ describe('App', () => {
     render(<App />)
     act(() => FakeWebSocket.latest.receive({ type: 'roomOverview', rooms: [] }))
     expect(FakeWebSocket.latest.sent).toContainEqual({ type: 'showSiteSettings' })
-    act(() => FakeWebSocket.latest.receive({ type: 'siteSettingsView', testRoundEnabled: false }))
+    act(() =>
+      FakeWebSocket.latest.receive({
+        type: 'siteSettingsView',
+        tmdbApiKeySet: false,
+        testRoundEnabled: false,
+      }),
+    )
 
     await user.click(screen.getByRole('switch', { name: 'Testrunde' }))
     expect(FakeWebSocket.latest.sent.at(-1)).toEqual({ type: 'switchTestRound', enabled: true })
-    act(() => FakeWebSocket.latest.receive({ type: 'siteSettingsView', testRoundEnabled: true }))
+    act(() =>
+      FakeWebSocket.latest.receive({
+        type: 'siteSettingsView',
+        tmdbApiKeySet: false,
+        testRoundEnabled: true,
+      }),
+    )
 
     expect(screen.getByRole('switch', { name: 'Testrunde' })).toBeChecked()
+  })
+
+  it('saves and removes the TMDB key in the admin area and shows the settings the server answers with', async () => {
+    const user = userEvent.setup()
+    window.history.replaceState(null, '', '/admin')
+    render(<App />)
+    act(() => FakeWebSocket.latest.receive({ type: 'roomOverview', rooms: [] }))
+    act(() =>
+      FakeWebSocket.latest.receive({
+        type: 'siteSettingsView',
+        tmdbApiKeySet: false,
+        testRoundEnabled: false,
+      }),
+    )
+
+    await user.type(screen.getByLabelText('TMDB-API-Schlüssel'), '0123456789abcdef')
+    await user.click(screen.getByRole('button', { name: 'Speichern' }))
+    expect(FakeWebSocket.latest.sent.at(-1)).toEqual({
+      type: 'saveTmdbApiKey',
+      apiKey: '0123456789abcdef',
+    })
+    act(() =>
+      FakeWebSocket.latest.receive({
+        type: 'siteSettingsView',
+        tmdbApiKeySet: true,
+        testRoundEnabled: false,
+      }),
+    )
+    expect(screen.getByRole('region', { name: 'Einstellungen' })).toHaveTextContent(
+      'TMDB-Schlüssel eingerichtet',
+    )
+
+    await user.click(screen.getByRole('button', { name: 'Entfernen' }))
+
+    expect(FakeWebSocket.latest.sent.at(-1)).toEqual({ type: 'removeTmdbApiKey' })
   })
 
   it('sets a new password for an account in the admin area and says so once the server answers', async () => {

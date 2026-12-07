@@ -43,6 +43,8 @@ function AdminArea() {
     deleteAccount,
     siteSettings,
     showSiteSettings,
+    saveTmdbApiKey,
+    removeTmdbApiKey,
     switchTestRound,
   } = useSiteAdminConnection()
   return (
@@ -60,6 +62,8 @@ function AdminArea() {
         onDeleteAccount={deleteAccount}
         siteSettings={siteSettings}
         onShowSiteSettings={showSiteSettings}
+        onSaveTmdbApiKey={saveTmdbApiKey}
+        onRemoveTmdbApiKey={removeTmdbApiKey}
         onSwitchTestRound={switchTestRound}
       />
     </LookOfTheScreen>

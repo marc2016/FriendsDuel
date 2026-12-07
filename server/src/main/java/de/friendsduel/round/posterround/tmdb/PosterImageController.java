@@ -1,6 +1,5 @@
 package de.friendsduel.round.posterround.tmdb;
 
-import de.friendsduel.round.posterround.ConditionalOnTmdbApiKey;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -10,7 +9,6 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@ConditionalOnTmdbApiKey
 class PosterImageController {
 
   private static final String ONE_HOUR_ON_THE_DEVICE = "private, max-age=3600";

@@ -23,6 +23,7 @@ import de.friendsduel.room.InMemoryRoomStore;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RoomRegistry;
 import de.friendsduel.round.RoundTypes;
+import de.friendsduel.round.posterround.tmdb.TmdbClient;
 import de.friendsduel.siteadmin.SiteAdminSignIn;
 import de.friendsduel.siteadmin.SiteSettings;
 import de.friendsduel.stats.Evenings;
@@ -89,6 +90,7 @@ class RoomSocketHandlerTest {
           new SiteAdminSignIn(SITE_ADMIN_SECRET, Clock.systemUTC()),
           new SiteAdmins(rooms, participants),
           mock(SiteSettings.class),
+          mock(TmdbClient.class),
           new DeviceOrigins("localhost"),
           mock(Accounts.class),
           accountSessions,
@@ -540,6 +542,7 @@ class RoomSocketHandlerTest {
         new SiteAdminSignIn(SITE_ADMIN_SECRET, Clock.systemUTC()),
         new SiteAdmins(rooms, participantsWithKey),
         mock(SiteSettings.class),
+        mock(TmdbClient.class),
         new DeviceOrigins("localhost"),
         mock(Accounts.class),
         mock(AccountSessions.class),

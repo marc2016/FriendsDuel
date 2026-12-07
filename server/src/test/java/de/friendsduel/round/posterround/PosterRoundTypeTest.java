@@ -23,6 +23,8 @@ import de.friendsduel.round.posterround.tmdb.PosterImage;
 import de.friendsduel.round.posterround.tmdb.PosterImageTokens;
 import de.friendsduel.round.posterround.tmdb.PosterImages;
 import de.friendsduel.round.posterround.tmdb.TmdbClient;
+import de.friendsduel.siteadmin.SiteSettings;
+import de.friendsduel.siteadmin.TestSiteSettings;
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;
@@ -185,10 +187,14 @@ class PosterRoundTypeTest {
   @Test
   void theStartOfARoundPreloadsTheOriginalsOfItsPosters() {
     tmdb.offerPopular(FakeTmdb.movies(1, 3));
-    var client = new TmdbClient("test-key", tmdb.apiUrl(), tmdb.imageUrl());
+    SiteSettings settings = TestSiteSettings.withTmdbApiKey("test-key");
+    var client = new TmdbClient(settings, tmdb.apiUrl(), tmdb.imageUrl());
     var type =
         new PosterRoundType(
-            MoviePools.loadedFrom(tmdb, time), tokens, new PosterImages(client, Runnable::run));
+            settings,
+            MoviePools.loadedFrom(tmdb, settings, time),
+            tokens,
+            new PosterImages(client, Runnable::run));
 
     type.start(type.defaultSettings(), ANNA_IN_RED_AND_BEN_IN_BLUE);
 
@@ -217,10 +223,33 @@ class PosterRoundTypeTest {
     assertThat(movieIdsOf(horror)).hasSize(5).allMatch(id -> id > 200 && id <= 210);
   }
 
+  @Test
+  void isOfferedExactlyWhileATmdbKeyIsSet() {
+    SiteSettings settings = TestSiteSettings.withTmdbApiKey("");
+    var client = new TmdbClient(settings, tmdb.apiUrl(), tmdb.imageUrl());
+    var type =
+        new PosterRoundType(
+            settings,
+            MoviePools.loadedFrom(tmdb, settings, time),
+            tokens,
+            new PosterImages(client, preload -> {}));
+    assertThat(type.offered()).isFalse();
+
+    settings.saveTmdbApiKey("test-key");
+    assertThat(type.offered()).isTrue();
+
+    settings.removeTmdbApiKey();
+    assertThat(type.offered()).isFalse();
+  }
+
   private PosterRoundType loadedType() {
-    var client = new TmdbClient("test-key", tmdb.apiUrl(), tmdb.imageUrl());
+    SiteSettings settings = TestSiteSettings.withTmdbApiKey("test-key");
+    var client = new TmdbClient(settings, tmdb.apiUrl(), tmdb.imageUrl());
     return new PosterRoundType(
-        MoviePools.loadedFrom(tmdb, time), tokens, new PosterImages(client, preload -> {}));
+        settings,
+        MoviePools.loadedFrom(tmdb, settings, time),
+        tokens,
+        new PosterImages(client, preload -> {}));
   }
 
   private PosterImage imageOf(PosterRoundView view) {

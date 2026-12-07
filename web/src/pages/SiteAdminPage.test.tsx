@@ -1,6 +1,6 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import type { AccountSummaryView, RoomSummaryView } from '@/generated/messages'
+import type { AccountSummaryView, RoomSummaryView, SiteSettingsView } from '@/generated/messages'
 import { SiteAdminPage } from './SiteAdminPage'
 
 const EVENING_OF_K7PQM: RoomSummaryView = {
@@ -43,7 +43,15 @@ const ACCOUNT_CONTROLS = {
 
 const SETTINGS_CONTROLS = {
   onShowSiteSettings: vi.fn(),
+  onSaveTmdbApiKey: vi.fn(),
+  onRemoveTmdbApiKey: vi.fn(),
   onSwitchTestRound: vi.fn(),
+}
+
+const NO_KEY_AND_TEST_ROUND_OFF: SiteSettingsView = {
+  type: 'siteSettingsView',
+  tmdbApiKeySet: false,
+  testRoundEnabled: false,
 }
 
 function detailsOf(code: string) {
@@ -510,7 +518,7 @@ describe('SiteAdminPage', () => {
     const { rerender } = render(
       <SiteAdminPage
         rooms={[]}
-        siteSettings={{ type: 'siteSettingsView', testRoundEnabled: false }}
+        siteSettings={{ type: 'siteSettingsView', tmdbApiKeySet: false, testRoundEnabled: false }}
         onSignIn={() => {}}
         onCloseRoom={() => {}}
         {...ACCOUNT_CONTROLS}
@@ -522,7 +530,7 @@ describe('SiteAdminPage', () => {
     rerender(
       <SiteAdminPage
         rooms={[]}
-        siteSettings={{ type: 'siteSettingsView', testRoundEnabled: true }}
+        siteSettings={{ type: 'siteSettingsView', tmdbApiKeySet: false, testRoundEnabled: true }}
         onSignIn={() => {}}
         onCloseRoom={() => {}}
         {...ACCOUNT_CONTROLS}
@@ -539,7 +547,7 @@ describe('SiteAdminPage', () => {
     const { rerender } = render(
       <SiteAdminPage
         rooms={[]}
-        siteSettings={{ type: 'siteSettingsView', testRoundEnabled: false }}
+        siteSettings={{ type: 'siteSettingsView', tmdbApiKeySet: false, testRoundEnabled: false }}
         onSignIn={() => {}}
         onCloseRoom={() => {}}
         {...ACCOUNT_CONTROLS}
@@ -553,7 +561,7 @@ describe('SiteAdminPage', () => {
     rerender(
       <SiteAdminPage
         rooms={[]}
-        siteSettings={{ type: 'siteSettingsView', testRoundEnabled: true }}
+        siteSettings={{ type: 'siteSettingsView', tmdbApiKeySet: false, testRoundEnabled: true }}
         onSignIn={() => {}}
         onCloseRoom={() => {}}
         {...ACCOUNT_CONTROLS}
@@ -564,5 +572,151 @@ describe('SiteAdminPage', () => {
     await user.click(screen.getByRole('switch', { name: 'Testrunde' }))
 
     expect(onSwitchTestRound).toHaveBeenLastCalledWith(false)
+  })
+
+  it('says whether a TMDB key is set as the server sends it', () => {
+    const page = (tmdbApiKeySet: boolean) => (
+      <SiteAdminPage
+        rooms={[]}
+        siteSettings={{ type: 'siteSettingsView', tmdbApiKeySet, testRoundEnabled: false }}
+        onSignIn={() => {}}
+        onCloseRoom={() => {}}
+        {...ACCOUNT_CONTROLS}
+        {...SETTINGS_CONTROLS}
+      />
+    )
+    const { rerender } = render(page(false))
+    const settings = screen.getByRole('region', { name: 'Einstellungen' })
+    expect(settings).toHaveTextContent('Kein TMDB-Schlüssel eingerichtet')
+
+    rerender(page(true))
+
+    expect(settings).toHaveTextContent('TMDB-Schlüssel eingerichtet')
+    expect(settings).not.toHaveTextContent('Kein TMDB-Schlüssel eingerichtet')
+  })
+
+  it('saves the key entered into an empty password field without autocompletion and empties the field', async () => {
+    const user = userEvent.setup()
+    const onSaveTmdbApiKey = vi.fn()
+    render(
+      <SiteAdminPage
+        rooms={[]}
+        siteSettings={{ type: 'siteSettingsView', tmdbApiKeySet: true, testRoundEnabled: false }}
+        onSignIn={() => {}}
+        onCloseRoom={() => {}}
+        {...ACCOUNT_CONTROLS}
+        {...SETTINGS_CONTROLS}
+        onSaveTmdbApiKey={onSaveTmdbApiKey}
+      />,
+    )
+    const field = screen.getByLabelText('TMDB-API-Schlüssel')
+    expect(field).toHaveAttribute('type', 'password')
+    expect(field).toHaveAttribute('autocomplete', 'off')
+    expect(field).toHaveValue('')
+
+    await user.type(field, '0123456789abcdef')
+    await user.click(screen.getByRole('button', { name: 'Speichern' }))
+
+    expect(onSaveTmdbApiKey).toHaveBeenCalledExactlyOnceWith('0123456789abcdef')
+    expect(field).toHaveValue('')
+  })
+
+  it('locks saving while TMDB checks the key until the server sends the settings anew', async () => {
+    const user = userEvent.setup()
+    const page = (tmdbApiKeySet: boolean) => (
+      <SiteAdminPage
+        rooms={[]}
+        siteSettings={{ type: 'siteSettingsView', tmdbApiKeySet, testRoundEnabled: false }}
+        onSignIn={() => {}}
+        onCloseRoom={() => {}}
+        {...ACCOUNT_CONTROLS}
+        {...SETTINGS_CONTROLS}
+      />
+    )
+    const { rerender } = render(page(false))
+    await user.type(screen.getByLabelText('TMDB-API-Schlüssel'), '0123456789abcdef')
+
+    await user.click(screen.getByRole('button', { name: 'Speichern' }))
+
+    expect(screen.getByRole('button', { name: 'Speichern' })).toBeDisabled()
+    expect(screen.getByRole('status')).toHaveTextContent('TMDB prüft den Schlüssel …')
+    rerender(page(true))
+    expect(screen.getByRole('button', { name: 'Speichern' })).toBeEnabled()
+    expect(screen.queryByRole('status')).not.toBeInTheDocument()
+  })
+
+  it('shows why the key was rejected at the field and not at the rooms and allows saving again', async () => {
+    const user = userEvent.setup()
+    const page = (problem?: string) => (
+      <SiteAdminPage
+        rooms={[EVENING_OF_K7PQM]}
+        problem={problem}
+        siteSettings={NO_KEY_AND_TEST_ROUND_OFF}
+        onSignIn={() => {}}
+        onCloseRoom={() => {}}
+        {...ACCOUNT_CONTROLS}
+        {...SETTINGS_CONTROLS}
+      />
+    )
+    const { rerender } = render(page())
+    await user.type(screen.getByLabelText('TMDB-API-Schlüssel'), 'falsch')
+    await user.click(screen.getByRole('button', { name: 'Speichern' }))
+
+    rerender(page('TMDB hat diesen Schlüssel nicht angenommen.'))
+
+    const key = screen.getByRole('form', { name: 'TMDB-Schlüssel' })
+    expect(within(key).getByRole('alert')).toHaveTextContent(
+      'TMDB hat diesen Schlüssel nicht angenommen.',
+    )
+    expect(screen.getAllByRole('alert')).toHaveLength(1)
+    expect(within(key).getByRole('button', { name: 'Speichern' })).toBeEnabled()
+  })
+
+  it('offers removing the key only while one is set', async () => {
+    const user = userEvent.setup()
+    const onRemoveTmdbApiKey = vi.fn()
+    const page = (tmdbApiKeySet: boolean) => (
+      <SiteAdminPage
+        rooms={[]}
+        siteSettings={{ type: 'siteSettingsView', tmdbApiKeySet, testRoundEnabled: false }}
+        onSignIn={() => {}}
+        onCloseRoom={() => {}}
+        {...ACCOUNT_CONTROLS}
+        {...SETTINGS_CONTROLS}
+        onRemoveTmdbApiKey={onRemoveTmdbApiKey}
+      />
+    )
+    const { rerender } = render(page(false))
+    expect(screen.queryByRole('button', { name: 'Entfernen' })).not.toBeInTheDocument()
+
+    rerender(page(true))
+    await user.click(screen.getByRole('button', { name: 'Entfernen' }))
+
+    expect(onRemoveTmdbApiKey).toHaveBeenCalledOnce()
+  })
+
+  it('shows why removing the key was rejected at the field and not at the rooms', async () => {
+    const user = userEvent.setup()
+    const keySet: SiteSettingsView = { ...NO_KEY_AND_TEST_ROUND_OFF, tmdbApiKeySet: true }
+    const page = (problem?: string) => (
+      <SiteAdminPage
+        rooms={[EVENING_OF_K7PQM]}
+        problem={problem}
+        siteSettings={keySet}
+        onSignIn={() => {}}
+        onCloseRoom={() => {}}
+        {...ACCOUNT_CONTROLS}
+        {...SETTINGS_CONTROLS}
+      />
+    )
+    const { rerender } = render(page())
+    await user.click(screen.getByRole('button', { name: 'Entfernen' }))
+
+    rerender(page('Das darf nur der Hauptadmin.'))
+
+    const key = screen.getByRole('form', { name: 'TMDB-Schlüssel' })
+    expect(within(key).getByRole('alert')).toHaveTextContent('Das darf nur der Hauptadmin.')
+    expect(screen.getAllByRole('alert')).toHaveLength(1)
+    expect(within(key).queryByRole('status')).not.toBeInTheDocument()
   })
 })

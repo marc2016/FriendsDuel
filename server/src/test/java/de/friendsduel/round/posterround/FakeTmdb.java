@@ -18,6 +18,7 @@ import java.util.Random;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.atomic.AtomicInteger;
 import javax.imageio.ImageIO;
 import org.jspecify.annotations.Nullable;
 import tools.jackson.databind.json.JsonMapper;
@@ -38,6 +39,8 @@ public final class FakeTmdb implements AutoCloseable {
 
   public record Poster(String path, @Nullable String language, double voteAverage) {}
 
+  public static final String ACCEPTED_KEY = "fake-tmdb-key";
+
   public static final int POSTER_WIDTH = 300;
   public static final int POSTER_HEIGHT = 450;
 
@@ -52,6 +55,8 @@ public final class FakeTmdb implements AutoCloseable {
   private final Set<String> oversizedPosters = ConcurrentHashMap.newKeySet();
   private final Set<String> unreadablePosters = ConcurrentHashMap.newKeySet();
   private final List<Map<String, String>> requestHeaders = new CopyOnWriteArrayList<>();
+  private final Set<String> acceptedKeys = ConcurrentHashMap.newKeySet();
+  private final AtomicInteger authenticationRequests = new AtomicInteger();
   private volatile Mode mode = Mode.ANSWERING;
   private volatile boolean imageListsFailing;
   private volatile boolean posterImagesWithheld;
@@ -59,6 +64,7 @@ public final class FakeTmdb implements AutoCloseable {
 
   private FakeTmdb(HttpServer server) {
     this.server = server;
+    acceptedKeys.add(ACCEPTED_KEY);
   }
 
   public static FakeTmdb start() {
@@ -67,6 +73,7 @@ public final class FakeTmdb implements AutoCloseable {
     try {
       var server = HttpServer.create(new InetSocketAddress("localhost", 0), 0);
       var tmdb = new FakeTmdb(server);
+      server.createContext("/3/authentication", tmdb::answerAuthentication);
       server.createContext("/3/discover/movie", tmdb::answerDiscover);
       server.createContext("/3/movie/", tmdb::answerImages);
       server.createContext("/t/p/w500/", tmdb::answerPosterImage);
@@ -133,8 +140,16 @@ public final class FakeTmdb implements AutoCloseable {
     this.pageSize = pageSize;
   }
 
+  public void acceptKey(String key) {
+    acceptedKeys.add(key);
+  }
+
   public void switchTo(Mode mode) {
     this.mode = mode;
+  }
+
+  public int authenticationRequests() {
+    return authenticationRequests.get();
   }
 
   public List<Map<String, String>> discoverQueries() {
@@ -151,6 +166,34 @@ public final class FakeTmdb implements AutoCloseable {
 
   public List<Map<String, String>> requestHeaders() {
     return List.copyOf(requestHeaders);
+  }
+
+  private void answerAuthentication(HttpExchange exchange) throws IOException {
+    try (exchange) {
+      authenticationRequests.incrementAndGet();
+      if (mode == Mode.UNREACHABLE) {
+        return;
+      }
+      if (mode == Mode.FAILING) {
+        answer(exchange, 503, Map.of("status_code", 9, "success", false));
+        return;
+      }
+      if (acceptedKeys.contains(keyOf(exchange))) {
+        answer(exchange, 200, Map.of("success", true, "status_code", 1));
+      } else {
+        answer(
+            exchange,
+            401,
+            Map.of("status_code", 7, "status_message", "Invalid API key", "success", false));
+      }
+    }
+  }
+
+  private static String keyOf(HttpExchange exchange) {
+    String authorization = exchange.getRequestHeaders().getFirst("Authorization");
+    return authorization != null
+        ? authorization.substring("Bearer ".length())
+        : queryOf(exchange).getOrDefault("api_key", "");
   }
 
   private void answerDiscover(HttpExchange exchange) throws IOException {

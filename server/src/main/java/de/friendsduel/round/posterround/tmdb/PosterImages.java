@@ -1,6 +1,5 @@
 package de.friendsduel.round.posterround.tmdb;
 
-import de.friendsduel.round.posterround.ConditionalOnTmdbApiKey;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
@@ -14,7 +13,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 @Component
-@ConditionalOnTmdbApiKey
 public class PosterImages {
 
   private static final Logger LOG = LoggerFactory.getLogger(PosterImages.class);
@@ -76,7 +74,10 @@ public class PosterImages {
     try {
       return Optional.of(tmdb.poster(textlessPathOf(image).orElse(image.posterPath())));
     } catch (RuntimeException failed) {
-      LOG.warn("Poster of movie {} could not be loaded: {}", image.tmdbId(), failed.getMessage());
+      LOG.warn(
+          "Poster of movie {} could not be loaded: {}",
+          image.tmdbId(),
+          TmdbFailures.describe(failed));
       return Optional.empty();
     }
   }

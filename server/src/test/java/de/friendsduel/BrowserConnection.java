@@ -238,6 +238,23 @@ final class BrowserConnection implements AutoCloseable {
     return nextMessage();
   }
 
+  JsonNode saveTmdbApiKey(String apiKey) throws Exception {
+    send(
+        """
+        {"type":"saveTmdbApiKey","apiKey":"%s"}
+        """
+            .formatted(apiKey));
+    return nextMessage();
+  }
+
+  JsonNode removeTmdbApiKey() throws Exception {
+    send(
+        """
+        {"type":"removeTmdbApiKey"}
+        """);
+    return nextMessage();
+  }
+
   JsonNode switchTestRound(boolean enabled) throws Exception {
     send(
         """

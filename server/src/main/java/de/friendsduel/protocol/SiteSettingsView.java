@@ -1,3 +1,4 @@
 package de.friendsduel.protocol;
 
-public record SiteSettingsView(boolean testRoundEnabled) implements ServerMessage {}
+public record SiteSettingsView(boolean tmdbApiKeySet, boolean testRoundEnabled)
+    implements ServerMessage {}

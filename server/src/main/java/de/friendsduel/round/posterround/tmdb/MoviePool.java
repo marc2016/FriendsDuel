@@ -1,9 +1,10 @@
 package de.friendsduel.round.posterround.tmdb;
 
 import de.friendsduel.connection.RoomTimer;
-import de.friendsduel.round.posterround.ConditionalOnTmdbApiKey;
 import de.friendsduel.round.posterround.TitleMatcher;
 import de.friendsduel.round.posterround.tmdb.MovieSelection.Popular;
+import de.friendsduel.siteadmin.SiteSettings;
+import de.friendsduel.siteadmin.SiteSettingsChanged;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
@@ -13,6 +14,7 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Random;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
@@ -24,13 +26,11 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;
-import org.springframework.web.client.HttpClientErrorException;
-import org.springframework.web.client.ResourceAccessException;
 import org.springframework.web.client.RestClientException;
 
 @Component
-@ConditionalOnTmdbApiKey
 public class MoviePool implements AutoCloseable {
 
   private static final Logger LOG = LoggerFactory.getLogger(MoviePool.class);
@@ -40,22 +40,37 @@ public class MoviePool implements AutoCloseable {
   private static final Duration RETRY = Duration.ofMinutes(5);
 
   private final TmdbClient tmdb;
+  private final SiteSettings settings;
   private final Clock clock;
   private final RoomTimer timer;
   private final Map<Integer, Instant> shownAt = new HashMap<>();
   private final Map<MovieSelection, List<Movie>> moviesBySelection = new ConcurrentHashMap<>();
   private final Set<MovieSelection> selectionsLoading = ConcurrentHashMap.newKeySet();
   private @Nullable Instant plannedLoad;
+  private Optional<String> keyOfTheMovies;
 
   @Autowired
-  public MoviePool(TmdbClient tmdb, Clock clock) {
-    this(tmdb, clock, new OwnThread(clock));
+  public MoviePool(TmdbClient tmdb, SiteSettings settings, Clock clock) {
+    this(tmdb, settings, clock, new OwnThread(clock));
   }
 
-  MoviePool(TmdbClient tmdb, Clock clock, RoomTimer timer) {
+  MoviePool(TmdbClient tmdb, SiteSettings settings, Clock clock, RoomTimer timer) {
     this.tmdb = tmdb;
+    this.settings = settings;
+    this.keyOfTheMovies = settings.tmdbApiKey();
     this.clock = clock;
     this.timer = timer;
+    planLoadAt(clock.instant());
+  }
+
+  @EventListener(SiteSettingsChanged.class)
+  public synchronized void followTheTmdbKey() {
+    Optional<String> key = settings.tmdbApiKey();
+    if (key.equals(keyOfTheMovies)) {
+      return;
+    }
+    keyOfTheMovies = key;
+    moviesBySelection.clear();
     planLoadAt(clock.instant());
   }
 
@@ -113,6 +128,9 @@ public class MoviePool implements AutoCloseable {
   }
 
   private void loadSoon(MovieSelection selection) {
+    if (withoutKey()) {
+      return;
+    }
     if (moviesBySelection.values().stream().allMatch(List::isEmpty)) {
       planLoadAt(clock.instant());
     } else if (selectionsLoading.add(selection)) {
@@ -143,22 +161,23 @@ public class MoviePool implements AutoCloseable {
       }
       plannedLoad = null;
     }
+    if (withoutKey()) {
+      return;
+    }
     planLoadAt(
         clock.instant().plus(loadedWithoutFailure(this::loadEverySelection) ? RENEWAL : RETRY));
+  }
+
+  private boolean withoutKey() {
+    return settings.tmdbApiKey().isEmpty();
   }
 
   private boolean loadedWithoutFailure(Runnable loading) {
     try {
       loading.run();
       return true;
-    } catch (ResourceAccessException unreachable) {
-      LOG.warn("TMDB is unreachable, no movies loaded for posters: {}", unreachable.getMessage());
-    } catch (HttpClientErrorException.Unauthorized rejected) {
-      LOG.error(
-          "TMDB rejected the API key, no movies loaded for posters;"
-              + " check FRIENDSDUEL_TMDB_API_KEY");
     } catch (RestClientException failed) {
-      LOG.warn("TMDB failed, no movies loaded for posters: {}", failed.getMessage());
+      LOG.warn("{}, no movies loaded for posters", TmdbFailures.describe(failed));
     } catch (RuntimeException unexpected) {
       LOG.error("Loading movies for posters failed unexpectedly", unexpected);
     }

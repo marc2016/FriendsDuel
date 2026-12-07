@@ -27,6 +27,7 @@ import de.friendsduel.protocol.Register;
 import de.friendsduel.protocol.Rejected;
 import de.friendsduel.protocol.RemovePlayer;
 import de.friendsduel.protocol.RemovePlaylistEntry;
+import de.friendsduel.protocol.RemoveTmdbApiKey;
 import de.friendsduel.protocol.RemovedFromRoom;
 import de.friendsduel.protocol.ResetPassword;
 import de.friendsduel.protocol.ResumeAccount;
@@ -38,6 +39,7 @@ import de.friendsduel.protocol.RoomDeleted;
 import de.friendsduel.protocol.RoomFound;
 import de.friendsduel.protocol.RoomLeft;
 import de.friendsduel.protocol.SaveProfile;
+import de.friendsduel.protocol.SaveTmdbApiKey;
 import de.friendsduel.protocol.SeatGranted;
 import de.friendsduel.protocol.SeatMovedAway;
 import de.friendsduel.protocol.ServerMessage;
@@ -69,6 +71,7 @@ import de.friendsduel.room.RoomRegistry;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundInput;
 import de.friendsduel.round.RoundTypes;
+import de.friendsduel.round.posterround.tmdb.TmdbClient;
 import de.friendsduel.siteadmin.SiteAdminSignIn;
 import de.friendsduel.siteadmin.SiteSettings;
 import de.friendsduel.siteadmin.SiteSettingsChanged;
@@ -107,6 +110,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
   private final SiteAdminSignIn siteAdminSignIn;
   private final SiteAdmins siteAdmins;
   private final SiteSettings siteSettings;
+  private final TmdbClient tmdb;
   private final DeviceOrigins deviceOrigins;
   private final Accounts accounts;
   private final AccountSessions accountSessions;
@@ -123,6 +127,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
       SiteAdminSignIn siteAdminSignIn,
       SiteAdmins siteAdmins,
       SiteSettings siteSettings,
+      TmdbClient tmdb,
       DeviceOrigins deviceOrigins,
       Accounts accounts,
       AccountSessions accountSessions,
@@ -136,6 +141,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
     this.siteAdminSignIn = siteAdminSignIn;
     this.siteAdmins = siteAdmins;
     this.siteSettings = siteSettings;
+    this.tmdb = tmdb;
     this.deviceOrigins = deviceOrigins;
     this.accounts = accounts;
     this.accountSessions = accountSessions;
@@ -427,6 +433,16 @@ class RoomSocketHandler extends TextWebSocketHandler {
         siteAdmins.require(session);
         replyWithSiteSettings(session);
       }
+      case SaveTmdbApiKey saveTmdbApiKey -> {
+        siteAdmins.require(session);
+        saveCheckedTmdbApiKey(saveTmdbApiKey.apiKey());
+        replyWithSiteSettings(session);
+      }
+      case RemoveTmdbApiKey removeTmdbApiKey -> {
+        siteAdmins.require(session);
+        siteSettings.removeTmdbApiKey();
+        replyWithSiteSettings(session);
+      }
       case SwitchTestRound switchTestRound -> {
         siteAdmins.require(session);
         siteSettings.switchTestRound(switchTestRound.enabled());
@@ -464,8 +480,25 @@ class RoomSocketHandler extends TextWebSocketHandler {
         session, AccountProjection.overviewOf(accounts.all(), evenings.eveningsPerAccount()));
   }
 
+  private void saveCheckedTmdbApiKey(String entered) {
+    String key = entered.strip();
+    if (key.isEmpty()) {
+      throw new RejectionException("Bitte einen TMDB-Schlüssel eingeben.");
+    }
+    switch (tmdb.check(key)) {
+      case ACCEPTED -> siteSettings.saveTmdbApiKey(key);
+      case REJECTED -> throw new RejectionException("TMDB hat diesen Schlüssel nicht angenommen.");
+      case UNREACHABLE ->
+          throw new RejectionException(
+              "TMDB ist gerade nicht erreichbar. Der Schlüssel wurde nicht gespeichert.");
+    }
+  }
+
   private void replyWithSiteSettings(WebSocketSession session) {
-    participants.reply(session, new SiteSettingsView(siteSettings.testRoundEnabled()));
+    participants.reply(
+        session,
+        new SiteSettingsView(
+            siteSettings.tmdbApiKey().isPresent(), siteSettings.testRoundEnabled()));
   }
 
   private void replyWithProfileOf(WebSocketSession session, Account account) {

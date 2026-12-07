@@ -25,6 +25,8 @@ function byOpening(one: RoomSummaryView, other: RoomSummaryView) {
   return one.openedAt - other.openedAt || one.code.localeCompare(other.code)
 }
 
+type AskedAbout = { account: string } | 'tmdbApiKeySave' | 'tmdbApiKeyRemoval'
+
 type SiteAdminPageProps = {
   rooms?: RoomSummaryView[]
   overviewCurrent?: boolean
@@ -38,6 +40,8 @@ type SiteAdminPageProps = {
   onDeleteAccount: (username: string) => void
   siteSettings?: SiteSettingsView
   onShowSiteSettings: () => void
+  onSaveTmdbApiKey: (apiKey: string) => void
+  onRemoveTmdbApiKey: () => void
   onSwitchTestRound: (enabled: boolean) => void
 }
 
@@ -54,15 +58,25 @@ export function SiteAdminPage({
   onDeleteAccount,
   siteSettings,
   onShowSiteSettings,
+  onSaveTmdbApiKey,
+  onRemoveTmdbApiKey,
   onSwitchTestRound,
 }: SiteAdminPageProps) {
-  const [askedAboutAccount, setAskedAboutAccount] = useState<string>()
+  const [askedAbout, setAskedAbout] = useState<AskedAbout>()
   const [answeredAccounts, setAnsweredAccounts] = useState(accounts)
+  const [answeredSettings, setAnsweredSettings] = useState(siteSettings)
+  const askedAboutTmdbApiKey = askedAbout === 'tmdbApiKeySave' || askedAbout === 'tmdbApiKeyRemoval'
   // Accounts sent anew answer the question, so a later problem belongs to the rooms again.
   if (accounts !== answeredAccounts) {
     setAnsweredAccounts(accounts)
-    setAskedAboutAccount(undefined)
+    if (typeof askedAbout === 'object') setAskedAbout(undefined)
   }
+  // Settings sent anew answer the question about the key.
+  if (siteSettings !== answeredSettings) {
+    setAnsweredSettings(siteSettings)
+    if (askedAboutTmdbApiKey) setAskedAbout(undefined)
+  }
+  const askedAboutAccount = typeof askedAbout === 'object' ? askedAbout.account : undefined
 
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-8 px-4 py-8">
@@ -75,9 +89,9 @@ export function SiteAdminPage({
           <Overview
             rooms={rooms}
             overviewCurrent={overviewCurrent}
-            problem={askedAboutAccount === undefined ? problem : undefined}
+            problem={askedAbout === undefined ? problem : undefined}
             onCloseRoom={(code) => {
-              setAskedAboutAccount(undefined)
+              setAskedAbout(undefined)
               onCloseRoom(code)
             }}
           />
@@ -88,17 +102,27 @@ export function SiteAdminPage({
             problem={problem}
             onShowAccounts={onShowAccounts}
             onResetPassword={(username, newPassword) => {
-              setAskedAboutAccount(username)
+              setAskedAbout({ account: username })
               onResetPassword(username, newPassword)
             }}
             onDeleteAccount={(username) => {
-              setAskedAboutAccount(username)
+              setAskedAbout({ account: username })
               onDeleteAccount(username)
             }}
           />
           <Settings
             siteSettings={siteSettings}
             onShowSiteSettings={onShowSiteSettings}
+            checkingTmdbApiKey={askedAbout === 'tmdbApiKeySave' && problem === undefined}
+            problem={askedAboutTmdbApiKey ? problem : undefined}
+            onSaveTmdbApiKey={(apiKey) => {
+              setAskedAbout('tmdbApiKeySave')
+              onSaveTmdbApiKey(apiKey)
+            }}
+            onRemoveTmdbApiKey={() => {
+              setAskedAbout('tmdbApiKeyRemoval')
+              onRemoveTmdbApiKey()
+            }}
             onSwitchTestRound={onSwitchTestRound}
           />
         </>
@@ -348,9 +372,21 @@ function PasswordReset({
 
 function Settings({
   siteSettings,
+  checkingTmdbApiKey,
+  problem,
   onShowSiteSettings,
+  onSaveTmdbApiKey,
+  onRemoveTmdbApiKey,
   onSwitchTestRound,
-}: Pick<SiteAdminPageProps, 'siteSettings' | 'onShowSiteSettings' | 'onSwitchTestRound'>) {
+}: Pick<
+  SiteAdminPageProps,
+  | 'siteSettings'
+  | 'problem'
+  | 'onShowSiteSettings'
+  | 'onSaveTmdbApiKey'
+  | 'onRemoveTmdbApiKey'
+  | 'onSwitchTestRound'
+> & { checkingTmdbApiKey: boolean }) {
   const testRoundId = useId()
   useEffect(() => {
     onShowSiteSettings()
@@ -361,6 +397,15 @@ function Settings({
       <h2 id="settings" className="font-display text-xl tracking-wide uppercase">
         Einstellungen
       </h2>
+      {siteSettings && (
+        <TmdbApiKey
+          siteSettings={siteSettings}
+          checking={checkingTmdbApiKey}
+          problem={problem}
+          onSave={onSaveTmdbApiKey}
+          onRemove={onRemoveTmdbApiKey}
+        />
+      )}
       {siteSettings && (
         <div className="flex items-center justify-between gap-4 rounded-lg border bg-card p-4 text-card-foreground">
           <div className="flex min-w-0 flex-col gap-1">
@@ -383,6 +428,69 @@ function Settings({
         </div>
       )}
     </section>
+  )
+}
+
+function TmdbApiKey({
+  siteSettings,
+  checking,
+  problem,
+  onSave,
+  onRemove,
+}: {
+  siteSettings: SiteSettingsView
+  checking: boolean
+  problem?: string
+  onSave: (apiKey: string) => void
+  onRemove: () => void
+}) {
+  const [apiKey, setApiKey] = useState('')
+  const keyId = useId()
+
+  function save(event: FormEvent) {
+    event.preventDefault()
+    onSave(apiKey)
+    setApiKey('')
+  }
+
+  return (
+    <form
+      aria-label="TMDB-Schlüssel"
+      onSubmit={save}
+      className="flex flex-col gap-3 rounded-lg border bg-card p-4 text-card-foreground"
+    >
+      <Label htmlFor={keyId} className="font-semibold">
+        TMDB-API-Schlüssel
+      </Label>
+      <p className="text-sm text-muted-foreground">
+        {siteSettings.tmdbApiKeySet
+          ? 'TMDB-Schlüssel eingerichtet'
+          : 'Kein TMDB-Schlüssel eingerichtet'}
+      </p>
+      <Input
+        id={keyId}
+        type="password"
+        value={apiKey}
+        onChange={(event) => setApiKey(event.target.value)}
+        autoComplete="off"
+      />
+      <div className="flex flex-wrap gap-3">
+        <Button type="submit" disabled={checking}>
+          Speichern
+        </Button>
+        {siteSettings.tmdbApiKeySet && (
+          <Button type="button" variant="outline" onClick={onRemove}>
+            Entfernen
+          </Button>
+        )}
+      </div>
+      {checking && (
+        <p role="status" className="text-sm text-muted-foreground">
+          TMDB prüft den Schlüssel …
+        </p>
+      )}
+      {problem && <Problem>{problem}</Problem>}
+    </form>
   )
 }
 

@@ -45,7 +45,7 @@ class SiteSettingsTest {
             throw new IllegalStateException("database unreachable");
           }
         };
-    var settings = new SiteSettings(failingStore, false, published::add);
+    var settings = new SiteSettings(failingStore, "", false, published::add);
 
     assertThatThrownBy(() -> settings.switchTestRound(true))
         .isInstanceOf(IllegalStateException.class);
@@ -54,7 +54,40 @@ class SiteSettingsTest {
     assertThat(published).isEmpty();
   }
 
+  @Test
+  void withoutASavedKeyTheTmdbKeyIsTheStartValueAndABlankStartValueCountsAsNone() {
+    assertThat(settingsStartingWithTmdbKey("start-key").tmdbApiKey()).contains("start-key");
+    assertThat(settingsStartingWithTmdbKey(" ").tmdbApiKey()).isEmpty();
+    assertThat(settingsStartingWithTmdbKey("").tmdbApiKey()).isEmpty();
+  }
+
+  @Test
+  void aSavedTmdbKeyAppliesAtOnceIsReportedAsChangeAndBeatsTheStartValueAfterARestart() {
+    SiteSettings settings = settingsStartingWithTmdbKey("start-key");
+
+    settings.saveTmdbApiKey("saved-key");
+
+    assertThat(settings.tmdbApiKey()).contains("saved-key");
+    assertThat(published).containsExactly(new SiteSettingsChanged());
+    assertThat(settingsStartingWithTmdbKey("start-key").tmdbApiKey()).contains("saved-key");
+  }
+
+  @Test
+  void aRemovedTmdbKeyIsGoneAtOnceIsReportedAsChangeAndBeatsTheStartValueAfterARestart() {
+    SiteSettings settings = settingsStartingWithTmdbKey("start-key");
+
+    settings.removeTmdbApiKey();
+
+    assertThat(settings.tmdbApiKey()).isEmpty();
+    assertThat(published).containsExactly(new SiteSettingsChanged());
+    assertThat(settingsStartingWithTmdbKey("start-key").tmdbApiKey()).isEmpty();
+  }
+
   private SiteSettings settingsStartingWith(boolean testRoundEnabled) {
-    return new SiteSettings(store, testRoundEnabled, published::add);
+    return new SiteSettings(store, "", testRoundEnabled, published::add);
+  }
+
+  private SiteSettings settingsStartingWithTmdbKey(String tmdbApiKey) {
+    return new SiteSettings(store, tmdbApiKey, false, published::add);
   }
 }

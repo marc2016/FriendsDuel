@@ -35,7 +35,7 @@
 
 ## 2. Der Hauptadmin trägt einen geprüften TMDB-Schlüssel ein, ersetzt oder entfernt ihn, und „Filmplakate“ wird ohne Neustart angeboten oder nicht mehr angeboten, ohne dass der Schlüssel einen Browser oder ein Log erreicht
 
-- [ ] 2.1 TMDB-Bausteine folgen dem gültigen Schlüssel.
+- [x] 2.1 TMDB-Bausteine folgen dem gültigen Schlüssel.
   - `@ConditionalOnTmdbApiKey` entfällt. `PosterRoundType`, `TmdbClient`, `MoviePool`, `PosterImages`, `PosterImageTokens` und `PosterImageController` sind immer registriert.
   - `SiteSettings` führt den Schlüssel mit dem Startwert aus `friendsduel.tmdb.api-key`. Ein leerer Startwert gilt als keiner.
   - `TmdbClient` liest den Schlüssel je Anfrage und wählt je Anfrage zwischen Bearer und `api_key`. Ohne Schlüssel baut er keine Verbindung zur API auf.
@@ -43,7 +43,7 @@
   - `PosterRoundType.offered()` fragt, ob ein Schlüssel da ist.
   - Deckt die geänderte Anforderung „Verfügbar nur mit TMDB-Schlüssel“ ab.
   - Prüfbar: Einheitstests mit `FakeTmdb` (keine Anfrage ohne Schlüssel, Neuladen mit neuem Schlüssel). Die bestehenden Akzeptanztests für angebotene, leere und abgelehnte Schlüssel bleiben grün.
-- [ ] 2.2 Schlüssel eintragen, ersetzen und entfernen mit Prüfung bei TMDB.
+- [x] 2.2 Schlüssel eintragen, ersetzen und entfernen mit Prüfung bei TMDB.
   - `TmdbClient.check` stellt eine Anfrage an `GET /authentication` und unterscheidet angenommen, abgelehnt und nicht erreichbar.
   - Neue Nachrichten `SaveTmdbApiKey` und `RemoveTmdbApiKey`, nur nach `SiteAdmins.require`. Die Prüfung läuft außerhalb jedes Zugs eines Raums.
   - Leerzeichen an den Enden werden entfernt. Eine leere Eingabe wird ohne Anfrage abgelehnt, und die deutschen Meldungen sind die aus dem Design.
@@ -51,17 +51,17 @@
   - `FakeTmdb` und `web/e2e/fakeTmdb.ts` beantworten `/3/authentication`.
   - Deckt in `site-admin` „TMDB-API-Schlüssel eintragen und ersetzen“, „TMDB-API-Schlüssel entfernen“ und für den Schlüssel „Startwerte aus der Server-Konfiguration“ ab.
   - Prüfbar: Akzeptanztests mit `FakeTmdb`, auch dafür, dass die Auswahl offener Räume nach Speichern und Entfernen live folgt.
-- [ ] 2.3 Der Schlüssel bleibt geheim.
+- [x] 2.3 Der Schlüssel bleibt geheim.
   - `SiteSettingsView` trägt nur `tmdbApiKeySet`. Keine Ablehnung und kein `RoomView` enthält den Schlüssel.
   - Fehler von TMDB loggen `MoviePool` und `PosterImages` nur noch über `TmdbFailures`, ohne Adresse und Meldungstext. Die Logzeile verweist auf den Admin-Bereich.
   - Deckt „TMDB-API-Schlüssel bleibt geheim“ ab.
   - Prüfbar: ein Akzeptanztest, der alle an den Hauptadmin gesendeten Nachrichten nach dem Schlüssel durchsucht, und einer mit `OutputCaptureExtension`, der beim Speichern, Ablehnen, Entfernen und bei einer abgelehnten Anfrage mit v3-Schlüssel keinen Schlüssel im Log findet.
-- [ ] 2.4 Schlüssel im Abschnitt „Einstellungen“ des Web.
+- [x] 2.4 Schlüssel im Abschnitt „Einstellungen“ des Web.
   - Der Abschnitt zeigt „TMDB-Schlüssel eingerichtet“ oder „Kein TMDB-Schlüssel eingerichtet“.
   - Ein Passwortfeld ohne Vorbelegung und Autovervollständigen dient zum Eintragen und Ersetzen. Es wird nach dem Speichern geleert.
   - „Speichern“ ist während der Prüfung gesperrt. „Entfernen“ erscheint nur mit eingerichtetem Schlüssel. Meldungen stehen am Feld.
   - Prüfbar: Vitest für die Seite. Ein Playwright-Test auf dem Paar mit Schlüssel trägt einen ungültigen Schlüssel ein und sieht die Meldung. Danach speichert er `fake-tmdb-key` und sieht „eingerichtet“. Den Schlüssel entfernt er dort nie.
-- [ ] 2.5 README für den Schlüssel.
+- [x] 2.5 README für den Schlüssel.
   - `FRIENDSDUEL_TMDB_API_KEY` und `friendsduel.tmdb.api-key` werden als optionaler Startwert beschrieben.
   - „Rundentyp ‚Filmplakate‘“ nennt das Eintragen im Admin-Bereich als ersten Weg, mit Prüfung bei TMDB.
   - Datenschutz und Sicherung sagen, dass der Schlüssel im Klartext in der Datenbank und damit in `pg_dump`-Sicherungen liegt und nie an Browser oder ins Log geht.

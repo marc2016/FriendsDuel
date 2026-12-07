@@ -171,6 +171,7 @@ public final class FakeTmdb implements AutoCloseable {
   private void answerAuthentication(HttpExchange exchange) throws IOException {
     try (exchange) {
       authenticationRequests.incrementAndGet();
+      requestHeaders.add(headersOf(exchange));
       if (mode == Mode.UNREACHABLE) {
         return;
       }

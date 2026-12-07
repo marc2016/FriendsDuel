@@ -206,6 +206,7 @@ class TmdbApiKeyAcceptanceTest {
       ben.joinRoom(code, "Ben", "BLUE");
       anna.addPlaylistEntry("posterRound");
       skipViews(2, anna);
+      siteAdmin.skipEverythingSoFar();
 
       siteAdmin.removeTmdbApiKey();
 

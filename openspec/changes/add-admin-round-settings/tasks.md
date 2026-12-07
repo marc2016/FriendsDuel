@@ -69,16 +69,16 @@
 
 ## 3. Runden „Filmplakate“, die schon in einer Playlist stehen, bleiben nach dem Entfernen des Schlüssels spielbar und überstehen einen Neustart
 
-- [ ] 3.1 Runde „Filmplakate“ ohne Schlüssel.
+- [x] 3.1 Runde „Filmplakate“ ohne Schlüssel.
   - Beginnt eine Runde „Filmplakate“ ohne Schlüssel, startet sie über den leeren Vorrat als `Unavailable`. Alle sehen den Hinweis, dass gerade keine Filmplakate geladen werden können, und die Runde endet ohne Punkte. Der Abend geht weiter.
   - Deckt die geänderte Anforderung „TMDB nicht erreichbar“ ab.
   - Prüfbar: Akzeptanztest mit einem Eintrag, der vor dem Entfernen hinzugefügt wurde, ohne Anfrage an `FakeTmdb`.
-- [ ] 3.2 Laufende Runde beim Entfernen.
+- [x] 3.2 Laufende Runde beim Entfernen.
   - Eine Runde, die beim Entfernen schon läuft, spielt alle gewählten Plakate zu Ende und vergibt die Punkte wie sonst.
   - Ihre Stufenbilder kommen weiter. Ohne Schlüssel fällt die Suche nach dem Plakat ohne Schrift auf das normale Plakat zurück, ohne Anfrage an die API.
   - Deckt „Laufende Runde beim Entfernen des Schlüssels“ ab.
   - Prüfbar: Akzeptanztest mit `FakeTmdb`, der die Anfragen an API und Bild-Adresse getrennt zählt.
-- [ ] 3.3 Neustart ohne Schlüssel.
+- [x] 3.3 Neustart ohne Schlüssel.
   - Ein Raum mit einer Runde „Filmplakate“ in der Playlist ist nach einem Neustart ohne Schlüssel unter seinem Code da, und die Runde steht weiter in der Playlist.
   - Deckt „Räume mit abgeschalteten Rundentypen überstehen einen Neustart“ für „Filmplakate“ ab.
   - README: Der Absatz „wie Räume mit abgeschalteter Testrunde“ im Abschnitt „Rundentyp ‚Filmplakate‘“ wird durch das neue Verhalten ersetzt, und der Satz über Verbindungen ohne Schlüssel nennt die Plakatbilder einer schon laufenden Runde.

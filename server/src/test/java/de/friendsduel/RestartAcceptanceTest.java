@@ -12,7 +12,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import de.friendsduel.room.Avatar;
 import de.friendsduel.room.Nickname;
+import de.friendsduel.round.posterround.FakeTmdb;
 import java.time.Duration;
+import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
 import org.springframework.context.ConfigurableApplicationContext;
 import tools.jackson.databind.JsonNode;
@@ -258,12 +260,56 @@ class RestartAcceptanceTest {
     }
   }
 
-  private ConfigurableApplicationContext startServer(ArtificialTime time) {
+  @Test
+  void aRoomPlayingMoviePostersIsBackUnderItsCodeWithItsPlaylistAfterARestartWithoutTmdbKey()
+      throws Exception {
+    String code;
+    String sessionKeyOfAnna;
+    try (var tmdb = FakeTmdb.start()) {
+      ConfigurableApplicationContext server =
+          startServer(
+              new ArtificialTime(),
+              "--friendsduel.tmdb.api-key=" + FakeTmdb.ACCEPTED_KEY,
+              "--friendsduel.tmdb.api-url=" + tmdb.apiUrl(),
+              "--friendsduel.tmdb.image-url=" + tmdb.imageUrl());
+      try (var anna = BrowserConnection.open(portOf(server));
+          var ben = BrowserConnection.open(portOf(server));
+          var siteAdmin = BrowserConnection.open(portOf(server))) {
+        code = anna.openRoom("Anna");
+        ben.joinRoom(code, "Ben", "BLUE");
+        anna.addPlaylistEntry("posterRound");
+        siteAdmin.signInAsSiteAdmin(SITE_ADMIN_SECRET);
+        siteAdmin.skipEverythingSoFar();
+        siteAdmin.removeTmdbApiKey();
+        anna.startEvening();
+        anna.nextViewOfARound();
+        sessionKeyOfAnna = anna.sessionKey();
+
+        server.close();
+      }
+    }
+    try (var restarted = startServer(new ArtificialTime());
+        var anna = BrowserConnection.open(portOf(restarted));
+        var visitor = BrowserConnection.open(portOf(restarted))) {
+      assertThat(visitor.findRoom(code).get("type").asString()).isEqualTo("roomFound");
+      JsonNode view = anna.returnToSeat(sessionKeyOfAnna);
+
+      assertThat(view.get("code").asString()).isEqualTo(code);
+      assertThat(view.get("playlist").findValuesAsString("roundType"))
+          .containsExactly("posterRound");
+    }
+  }
+
+  private ConfigurableApplicationContext startServer(ArtificialTime time, String... arguments) {
     return startServerOn(
         database,
         time,
-        "--friendsduel.test-round.enabled=true",
-        "--friendsduel.site-admin.secret=" + SITE_ADMIN_SECRET);
+        Stream.concat(
+                Stream.of(
+                    "--friendsduel.test-round.enabled=true",
+                    "--friendsduel.site-admin.secret=" + SITE_ADMIN_SECRET),
+                Stream.of(arguments))
+            .toArray(String[]::new));
   }
 
   private static Duration remainingTimeWhilePausedIn(JsonNode view) {

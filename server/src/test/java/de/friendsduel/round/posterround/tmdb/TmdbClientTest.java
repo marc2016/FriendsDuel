@@ -188,6 +188,10 @@ class TmdbClientTest {
     tmdb.acceptKey(token);
 
     assertThat(client.check(token)).isEqualTo(TmdbClient.KeyCheck.ACCEPTED);
+    assertThat(tmdb.requestHeaders())
+        .singleElement()
+        .satisfies(
+            headers -> assertThat(headers).containsEntry("Authorization", "Bearer " + token));
   }
 
   @Test

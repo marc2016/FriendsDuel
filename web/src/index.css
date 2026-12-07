@@ -417,9 +417,9 @@
     font-family: var(--font-sans);
   }
 
-  /* The settings menu and the account field of the room open as dialogs max-w-md wide; on screens no
-     wider they cover the whole page, which is then hidden, so that nothing of it counts as lying
-     under their text. */
+  /* The settings menu, the account field of the room and the figure kit open as dialogs max-w-md
+     wide; on screens no wider they cover the whole page, which is then hidden, so that nothing of it
+     counts as lying under their text. */
   @media (width <= theme(--container-md)) {
     body:has(> .settings-menu[data-state='open']) > #root {
       visibility: hidden;

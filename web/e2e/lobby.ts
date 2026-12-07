@@ -61,6 +61,21 @@ export function figureIn(page: Page, team: 'Rot' | 'Blau', nickname: string) {
   return page.getByRole('region', { name: `Team ${team}` }).getByRole('img', { name: nickname })
 }
 
+export function figureDialogOf(page: Page) {
+  return page.getByRole('dialog', { name: 'Figur' })
+}
+
+export async function openFigureDialog(page: Page) {
+  await page.getByRole('button', { name: 'Figur bearbeiten' }).click()
+  await expect(figureDialogOf(page)).toBeVisible()
+  return figureDialogOf(page)
+}
+
+export async function finishFigure(page: Page) {
+  await figureDialogOf(page).getByRole('button', { name: 'Fertig' }).click()
+  await expect(figureDialogOf(page)).toHaveCount(0)
+}
+
 export function playlistOf(page: Page) {
   return page.getByRole('region', { name: 'Playlist' })
 }

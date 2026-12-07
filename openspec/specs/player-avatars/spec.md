@@ -7,17 +7,17 @@ Jeder Spieler hat eine eigene Figur, die er sich vor dem Beitritt baut. Sie steh
 ## Requirements
 
 ### Requirement: Figur bauen
-Das System SHALL beim Eröffnen eines Raums und beim Beitritt neben dem Spitznamen einen Baukasten für die Figur anbieten. Eine Vorschau SHALL jede Wahl sofort zeigen. Der Baukasten SHALL diese Teile anbieten: vier Stufen der Figur (schmal, mittel, kräftig, rund), Hautfarben realistisch und als Fantasiefarben, etwa 12 Frisuren und Kopfbedeckungen mit Haarfarbe, etwa 6 Oberteile mit Farbe sowie die Extras Brille, Sonnenbrille, Bart und Sommersprossen.
+Das System SHALL beim Eröffnen eines Raums und beim Beitritt neben dem Spitznamen die Figur mit einem Knopf „Figur bearbeiten“ zeigen, der einen Dialog „Figur“ mit dem Baukasten öffnet. „Fertig“ SHALL den Dialog schließen und die Wahl übernehmen, „Abbrechen“ und Escape SHALL ihn schließen und die Figur wiederherstellen, mit der er geöffnet wurde. Eine Vorschau im Dialog SHALL jede Wahl sofort zeigen. Der Baukasten SHALL diese Teile anbieten: vier Stufen der Figur (schmal, mittel, kräftig, rund), Hautfarben realistisch und als Fantasiefarben, etwa 12 Frisuren und Kopfbedeckungen mit Haarfarbe, etwa 6 Oberteile mit Farbe sowie die Extras Brille, Sonnenbrille, Bart und Sommersprossen.
 
 #### Scenario: Figur beim Beitritt bauen
-- **GIVEN** ein Besucher ist auf der Beitrittsseite eines Raums
+- **GIVEN** ein Besucher hat auf der Beitrittsseite eines Raums den Dialog „Figur“ geöffnet
 - **WHEN** er eine Frisur, eine Haarfarbe und ein Oberteil wählt
 - **THEN** zeigt die Vorschau sofort die Figur mit dieser Frisur, dieser Haarfarbe und diesem Oberteil
 
 #### Scenario: Figur beim Eröffnen bauen
 - **GIVEN** ein Besucher ist auf der Startseite
 - **WHEN** er einen Raum eröffnen will
-- **THEN** bietet ihm die Seite neben Spitzname und Team den Baukasten mit Vorschau an
+- **THEN** bietet ihm die Seite neben Spitzname und Team den Baukasten mit Vorschau in einem Dialog an
 
 #### Scenario: Stufe der Figur
 - **GIVEN** die Vorschau zeigt eine Figur in der Stufe „schmal“
@@ -33,7 +33,7 @@ Das System SHALL beim Eröffnen eines Raums und beim Beitritt neben dem Spitznam
 
 #### Scenario: Baukasten auf kleinem Handy
 - **GIVEN** ein Handy mit 360 × 640 Bildpunkten
-- **WHEN** der Besucher die Beitrittsseite mit dem Baukasten öffnet
+- **WHEN** der Besucher auf der Beitrittsseite den Dialog mit dem Baukasten öffnet
 - **THEN** sind alle Teile des Baukastens erreichbar, ohne dass die Seite waagerecht scrollt
 
 ### Requirement: Neutrale Figur mit Teamschal

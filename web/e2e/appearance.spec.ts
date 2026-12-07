@@ -10,8 +10,10 @@ import {
   addSurveyBoard,
   addTestRound,
   figureIn,
+  finishFigure,
   followInvitation,
   joinRoom,
+  openFigureDialog,
   openRoom,
   openSettings,
   playersIn,
@@ -352,7 +354,7 @@ test('the room code in the lobby glows as a gold show number on a panel in a gol
   await expect(frame).toHaveCSS('box-shadow', /rgba\(242, 205, 107, 0\.45\) 0px 0px 18px 0px/)
 })
 
-test('join page is a deep blue stage that fits a 360 × 640 phone with readable text', async ({
+test('join page is a deep blue stage that fits a 360 × 640 phone with readable text, with the figure dialog open too', async ({
   page,
   browser,
 }) => {
@@ -365,6 +367,12 @@ test('join page is a deep blue stage that fits a 360 × 640 phone with readable 
   await expect(page.locator('body')).toHaveCSS('background-color', DEEP_BLUE_STAGE)
   await expectNoHorizontalScrolling(page)
   await expectTextContrastOfAtLeast4_5(page)
+
+  const dialog = await openFigureDialog(page)
+  await expectNoHorizontalScrolling(page)
+  await expectTextContrastOfAtLeast4_5(page)
+  await expect(dialog.getByRole('button', { name: 'Fertig' })).toBeInViewport({ ratio: 1 })
+  await finishFigure(page)
 
   await joinRoom(page, 'A', 'Blau')
   await expect(page.getByRole('alert')).toHaveText('Der Spitzname muss 2 bis 20 Zeichen lang sein.')

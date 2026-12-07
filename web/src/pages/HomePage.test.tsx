@@ -1,5 +1,6 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { buildFigure, openFigureDialog } from '@/test/figureDialog'
 import { ANY_AVATAR } from '@/test/rooms'
 import { HomePage } from './HomePage'
 
@@ -28,15 +29,21 @@ describe('HomePage', () => {
     expect(within(screen.getByTestId('stage')).getByRole('main')).toBeInTheDocument()
   })
 
-  it('offers the figure kit with its preview beside nickname and team for opening a room', () => {
+  it('offers the figure kit with its preview in a dialog beside nickname and team for opening a room', async () => {
+    const user = userEvent.setup()
     render(<HomePage {...ACCOUNT_ACTIONS} onOpenRoom={vi.fn()} onFindRoom={vi.fn()} />)
 
     const seatForm = screen.getByRole('form', { name: 'Raum eröffnen' })
     expect(within(seatForm).getByLabelText('Spitzname')).toBeInTheDocument()
     expect(within(seatForm).getByRole('group', { name: 'Team' })).toBeInTheDocument()
-    expect(within(seatForm).getByRole('img', { name: 'Vorschau' })).toBeInTheDocument()
+    expect(within(seatForm).getByRole('img', { name: 'Deine Figur' })).toBeInTheDocument()
     expect(
-      within(seatForm).getByRole('group', { name: 'Frisur oder Kopfbedeckung' }),
+      screen.queryByRole('group', { name: 'Frisur oder Kopfbedeckung' }),
+    ).not.toBeInTheDocument()
+    const dialog = await openFigureDialog(user, seatForm)
+    expect(within(dialog).getByRole('img', { name: 'Vorschau' })).toBeInTheDocument()
+    expect(
+      within(dialog).getByRole('group', { name: 'Frisur oder Kopfbedeckung' }),
     ).toBeInTheDocument()
   })
 
@@ -46,7 +53,7 @@ describe('HomePage', () => {
     render(<HomePage {...ACCOUNT_ACTIONS} onOpenRoom={onOpenRoom} onFindRoom={vi.fn()} />)
 
     await user.type(screen.getByLabelText('Spitzname'), 'Marc')
-    await user.click(screen.getByRole('radio', { name: 'Krone' }))
+    await buildFigure(user, 'Krone')
     await user.click(screen.getByRole('radio', { name: 'Blau' }))
     await user.click(screen.getByRole('button', { name: 'Raum eröffnen' }))
 
@@ -57,7 +64,8 @@ describe('HomePage', () => {
     )
   })
 
-  it('prefills the saved nickname and figure of a signed-in player for opening a room', () => {
+  it('prefills the saved nickname and figure of a signed-in player for opening a room', async () => {
+    const user = userEvent.setup()
     render(
       <HomePage
         {...ACCOUNT_ACTIONS}
@@ -69,7 +77,8 @@ describe('HomePage', () => {
 
     const seatForm = screen.getByRole('form', { name: 'Raum eröffnen' })
     expect(within(seatForm).getByLabelText('Spitzname')).toHaveValue('Marc')
-    expect(within(seatForm).getByRole('radio', { name: 'Krone' })).toBeChecked()
+    const dialog = await openFigureDialog(user, seatForm)
+    expect(within(dialog).getByRole('radio', { name: 'Krone' })).toBeChecked()
   })
 
   it('asks for a team instead of opening a room when none is chosen', async () => {

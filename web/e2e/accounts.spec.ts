@@ -3,9 +3,12 @@ import {
   addTestRound,
   closeOpenDevices,
   device,
+  figureDialogOf,
   figureIn,
+  finishFigure,
   followInvitation,
   joinRoom,
+  openFigureDialog,
   openRoom,
   phone,
   playersIn,
@@ -89,11 +92,13 @@ test('a figure saved in the profile on the phone is prefilled on the join page o
   await account(phoneOfMarc).getByRole('link', { name: 'Profil' }).click()
   const profile = phoneOfMarc.getByRole('form', { name: 'Profil' })
   await profile.getByLabel('Spitzname').fill('Marc')
-  await profile.getByRole('radio', { name: 'Krone' }).check()
+  await (await openFigureDialog(phoneOfMarc)).getByRole('radio', { name: 'Krone' }).check()
+  await finishFigure(phoneOfMarc)
   await profile.getByRole('button', { name: 'Speichern' }).click()
   await phoneOfMarc.reload()
+  await expect(phoneOfMarc.getByRole('form', { name: 'Profil' })).toBeVisible()
   await expect(
-    phoneOfMarc.getByRole('form', { name: 'Profil' }).getByRole('radio', { name: 'Krone' }),
+    (await openFigureDialog(phoneOfMarc)).getByRole('radio', { name: 'Krone' }),
   ).toBeChecked()
   const host = await phone(browser)
   await openRoom(host, 'Anna', 'Rot')
@@ -103,7 +108,8 @@ test('a figure saved in the profile on the phone is prefilled on the join page o
   await followInvitation(laptop, host)
 
   await expect(laptop.getByLabel('Spitzname')).toHaveValue('Marc')
-  await expect(laptop.getByRole('radio', { name: 'Krone' })).toBeChecked()
+  await expect((await openFigureDialog(laptop)).getByRole('radio', { name: 'Krone' })).toBeChecked()
+  await finishFigure(laptop)
   await joinRoom(laptop, 'Marc', 'Blau')
   await expect(figureIn(host, 'Blau', 'Marc')).toBeVisible()
 })
@@ -137,7 +143,7 @@ test('a room admin who joins the room from a second phone with the same account 
   await expect(playersIn(ben, 'Rot')).toHaveText(['Marc'])
 })
 
-test('the profile fits a 360 × 640 phone with readable text, signed out and signed in', async ({
+test('the profile fits a 360 × 640 phone with readable text, signed out, signed in and with the figure dialog open', async ({
   page,
 }) => {
   await page.goto('/profil')
@@ -152,6 +158,13 @@ test('the profile fits a 360 × 640 phone with readable text, signed out and sig
   await expect(page.getByRole('form', { name: 'Profil' }).getByRole('alert')).toBeVisible()
   await expectNoHorizontalScrolling(page)
   await expectTextContrastOfAtLeast4_5(page)
+
+  const dialog = await openFigureDialog(page)
+  await expectNoHorizontalScrolling(page)
+  await expectTextContrastOfAtLeast4_5(page)
+  await expect(dialog.getByRole('button', { name: 'Fertig' })).toBeInViewport({ ratio: 1 })
+  await page.keyboard.press('Escape')
+  await expect(figureDialogOf(page)).toHaveCount(0)
 
   await page.getByRole('button', { name: 'Konto löschen' }).click()
   await page.getByLabel('Passwort zur Bestätigung').fill('falsch12')

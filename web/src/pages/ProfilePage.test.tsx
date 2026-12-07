@@ -2,6 +2,7 @@ import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { SignedInPlayer } from '@/account/account'
 import type { Avatar, PastEveningView, ProfileView } from '@/generated/messages'
+import { buildFigure, openFigureDialog } from '@/test/figureDialog'
 import { ANY_AVATAR } from '@/test/rooms'
 import { ProfilePage } from './ProfilePage'
 
@@ -42,7 +43,8 @@ describe('ProfilePage', () => {
 
     expect(onShowProfile).toHaveBeenCalledOnce()
   })
-  it('shows the saved nickname and figure of the profile with the username for signing in', () => {
+  it('shows the saved nickname and figure of the profile with the username for signing in', async () => {
+    const user = userEvent.setup()
     render(
       <ProfilePage
         {...ACTIONS}
@@ -60,8 +62,11 @@ describe('ProfilePage', () => {
     const profile = screen.getByRole('form', { name: 'Profil' })
     expect(profile).toHaveTextContent('marc_l')
     expect(within(profile).getByLabelText('Spitzname')).toHaveValue('Marc')
-    expect(within(profile).getByRole('radio', { name: 'Krone' })).toBeChecked()
+    expect(within(profile).getByRole('img', { name: 'Deine Figur' })).toBeInTheDocument()
+    expect(within(profile).queryByRole('group', { name: 'Stufe' })).not.toBeInTheDocument()
     expect(screen.queryByRole('form', { name: 'Konto' })).not.toBeInTheDocument()
+    const dialog = await openFigureDialog(user, profile)
+    expect(within(dialog).getByRole('radio', { name: 'Krone' })).toBeChecked()
   })
   it('saves the changed nickname and the built figure of the profile', async () => {
     const user = userEvent.setup()
@@ -83,13 +88,31 @@ describe('ProfilePage', () => {
 
     await user.clear(screen.getByLabelText('Spitzname'))
     await user.type(screen.getByLabelText('Spitzname'), 'Marc')
-    await user.click(screen.getByRole('radio', { name: 'Krone' }))
+    await buildFigure(user, 'Krone')
     await user.click(screen.getByRole('button', { name: 'Speichern' }))
 
     expect(onSaveProfile).toHaveBeenCalledExactlyOnceWith(
       'Marc',
       expect.objectContaining({ hair: 'CROWN' }),
     )
+  })
+  it('keeps a figure finished in the dialog unsaved until Speichern is pressed', async () => {
+    const user = userEvent.setup()
+    const onSaveProfile = vi.fn()
+    render(
+      <ProfilePage
+        {...ACTIONS}
+        onSaveProfile={onSaveProfile}
+        account={MARC}
+        profile={{ ...PROFILE_OF_MARC, avatar: WITH_CROWN }}
+      />,
+    )
+
+    await buildFigure(user, 'Mütze')
+    expect(onSaveProfile).not.toHaveBeenCalled()
+    await user.click(screen.getByRole('button', { name: 'Speichern' }))
+
+    expect(onSaveProfile).toHaveBeenCalledExactlyOnceWith('Marc', { ...WITH_CROWN, hair: 'BEANIE' })
   })
   it('shows why saving the profile was rejected in the profile', () => {
     render(

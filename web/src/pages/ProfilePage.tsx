@@ -1,8 +1,8 @@
 import { useEffect, useId, useState, type FormEvent } from 'react'
 import type { SignedInPlayer } from '@/account/account'
-import { AvatarBuilder } from '@/avatar/AvatarBuilder'
 import { randomAvatar } from '@/avatar/randomAvatar'
 import { AccountForm } from '@/components/AccountForm'
+import { FigureField } from '@/components/FigureField'
 import { Problem } from '@/components/Problem'
 import { Stage } from '@/components/Stage'
 import { Button } from '@/components/ui/button'
@@ -142,7 +142,7 @@ function ProfileForm({
           autoComplete="off"
         />
       </div>
-      <AvatarBuilder avatar={avatar} onChange={setAvatar} />
+      <FigureField avatar={avatar} onChange={setAvatar} />
       {problem && <Problem>{problem}</Problem>}
       <Button type="submit" size="lg">
         Speichern

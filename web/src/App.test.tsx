@@ -8,6 +8,7 @@ import type {
 } from '@/generated/messages'
 import { App } from './App'
 import { FakeWebSocket } from './test/FakeWebSocket'
+import { buildFigure, openFigureDialog } from './test/figureDialog'
 import { ANY_AVATAR, seenBy } from './test/rooms'
 
 const SESSION_KEY_STORAGE_NAME = 'friendsduel.sessionKey'
@@ -226,7 +227,7 @@ describe('App', () => {
     render(<App />)
 
     await user.type(screen.getByLabelText('Spitzname'), 'Marc')
-    await user.click(screen.getByRole('radio', { name: 'Afro' }))
+    await buildFigure(user, 'Afro')
     await user.click(screen.getByRole('radio', { name: 'Blau' }))
     await user.click(screen.getByRole('button', { name: 'Raum eröffnen' }))
 
@@ -389,7 +390,7 @@ describe('App', () => {
     act(() => FakeWebSocket.latest.receive({ type: 'roomFound', code: 'K7PQM', look: 'primetime' }))
 
     await user.type(screen.getByLabelText('Spitzname'), 'Ben')
-    await user.click(screen.getByRole('radio', { name: 'Zylinder' }))
+    await buildFigure(user, 'Zylinder')
     await user.click(screen.getByRole('radio', { name: 'Blau' }))
     await user.click(screen.getByRole('button', { name: 'Beitreten' }))
     expect(FakeWebSocket.latest.sent).toEqual([
@@ -605,7 +606,7 @@ describe('App', () => {
     expect(window.localStorage.getItem(SIGN_IN_KEY_STORAGE_NAME)).toBeNull()
   })
 
-  it('prefills the join page with the saved nickname and figure of the signed-in account', () => {
+  it('prefills the join page with the saved nickname and figure of the signed-in account', async () => {
     render(<App />)
     act(() =>
       FakeWebSocket.latest.receive({
@@ -620,6 +621,7 @@ describe('App', () => {
     act(() => FakeWebSocket.latest.receive({ type: 'roomFound', code: 'K7PQM', look: 'primetime' }))
 
     expect(screen.getByLabelText('Spitzname')).toHaveValue('Marc')
+    await openFigureDialog(userEvent.setup())
     expect(screen.getByRole('radio', { name: 'Krone' })).toBeChecked()
   })
 
@@ -649,7 +651,7 @@ describe('App', () => {
     expect(screen.getByRole('table', { name: 'Bestenliste' })).toHaveTextContent('Marc')
   })
 
-  it('shows the profile of the signed-in account at the profile address after asking the server for it', () => {
+  it('shows the profile of the signed-in account at the profile address after asking the server for it', async () => {
     window.history.replaceState(null, '', '/profil')
     window.localStorage.setItem(SIGN_IN_KEY_STORAGE_NAME, 'k3y')
     render(<App />)
@@ -680,7 +682,8 @@ describe('App', () => {
 
     const profile = screen.getByRole('form', { name: 'Profil' })
     expect(within(profile).getByLabelText('Spitzname')).toHaveValue('Marc')
-    expect(within(profile).getByRole('radio', { name: 'Krone' })).toBeChecked()
+    const dialog = await openFigureDialog(userEvent.setup(), profile)
+    expect(within(dialog).getByRole('radio', { name: 'Krone' })).toBeChecked()
   })
 
   it('changes the password over the server connection and says so once the server answers with the profile', async () => {

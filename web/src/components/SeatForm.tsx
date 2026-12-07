@@ -1,8 +1,8 @@
 import { useState, type FormEvent } from 'react'
 import type { SignedInPlayer } from '@/account/account'
-import { AvatarBuilder } from '@/avatar/AvatarBuilder'
 import { randomAvatar } from '@/avatar/randomAvatar'
 import { rememberAvatar, rememberedAvatar } from '@/avatar/rememberedAvatar'
+import { FigureField } from '@/components/FigureField'
 import { Problem } from '@/components/Problem'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -70,7 +70,7 @@ export function SeatForm({ submitLabel, onSubmit, account, problem }: SeatFormPr
           autoComplete="off"
         />
       </div>
-      <AvatarBuilder
+      <FigureField
         avatar={avatar}
         team={team ?? undefined}
         onChange={(changed) => {

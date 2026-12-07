@@ -8,6 +8,7 @@ import {
   device,
   followInvitation,
   joinRoom,
+  openFigureDialog,
   openRoom,
   openSettings,
   phone,
@@ -165,7 +166,8 @@ test('Comic-Pop outlines the colour swatches of the figure in black and keeps a 
   await followInvitation(ben, page)
   await expect(ben.locator('html')).toHaveAttribute('data-look', 'comic-pop')
 
-  const swatch = ben.getByRole('group', { name: 'Haarfarbe' }).locator('label').first()
+  const kit = await openFigureDialog(ben)
+  const swatch = kit.getByRole('group', { name: 'Haarfarbe' }).locator('label').first()
   await expect(swatch).toHaveCSS('border-top-color', INK)
 
   await openSettings(page, 'Raum')

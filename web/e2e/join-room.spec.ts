@@ -3,8 +3,10 @@ import { expectNoHorizontalScrolling } from './helpers'
 import {
   closeOpenDevices,
   device,
+  finishFigure,
   followInvitation,
   joinRoom,
+  openFigureDialog,
   openRoom,
   phone,
   playersIn,
@@ -69,10 +71,14 @@ test('a figure built when joining appears on the phone of another player and on 
   await followInvitation(ben, anna)
   await expectNoHorizontalScrolling(ben)
 
-  await ben.getByRole('radio', { name: 'Afro' }).check()
-  await ben.getByRole('checkbox', { name: 'Sonnenbrille', exact: true }).check()
-  await ben.getByRole('radio', { name: 'Latzhose' }).check()
-  const builtFigure = await drawingOf(ben.getByRole('img', { name: 'Vorschau' }))
+  const kit = await openFigureDialog(ben)
+  await expectNoHorizontalScrolling(ben)
+  await kit.getByRole('radio', { name: 'Afro' }).check()
+  await kit.getByRole('checkbox', { name: 'Sonnenbrille', exact: true }).check()
+  await kit.getByRole('radio', { name: 'Latzhose' }).check()
+  const builtFigure = await drawingOf(kit.getByRole('img', { name: 'Vorschau' }))
+  await finishFigure(ben)
+  expect(await drawingOf(ben.getByRole('img', { name: 'Deine Figur' }))).toBe(builtFigure)
   await joinRoom(ben, 'Ben', 'Blau')
 
   for (const page of [anna, television]) {
@@ -89,11 +95,10 @@ test('a figure built when joining appears on the phone of another player and on 
   await openRoom(dora, 'Dora', 'Rot')
   const nextEvening = await deviceOfBen.newPage()
   await followInvitation(nextEvening, dora)
-  await expect(nextEvening.getByRole('radio', { name: 'Afro' })).toBeChecked()
-  await expect(nextEvening.getByRole('radio', { name: 'Latzhose' })).toBeChecked()
-  await expect(
-    nextEvening.getByRole('checkbox', { name: 'Sonnenbrille', exact: true }),
-  ).toBeChecked()
+  const nextKit = await openFigureDialog(nextEvening)
+  await expect(nextKit.getByRole('radio', { name: 'Afro' })).toBeChecked()
+  await expect(nextKit.getByRole('radio', { name: 'Latzhose' })).toBeChecked()
+  await expect(nextKit.getByRole('checkbox', { name: 'Sonnenbrille', exact: true })).toBeChecked()
 })
 
 test('a made-up code, typed or in a link, is answered with a message that leaves both ways out open', async ({

@@ -41,6 +41,11 @@ const ACCOUNT_CONTROLS = {
   onDeleteAccount: vi.fn(),
 }
 
+const SETTINGS_CONTROLS = {
+  onShowSiteSettings: vi.fn(),
+  onSwitchTestRound: vi.fn(),
+}
+
 function detailsOf(code: string) {
   return detailsIn(screen.getByRole('region', { name: `Raum ${code}` }))
 }
@@ -61,6 +66,7 @@ describe('SiteAdminPage', () => {
         onSignIn={() => {}}
         onCloseRoom={() => {}}
         {...ACCOUNT_CONTROLS}
+        {...SETTINGS_CONTROLS}
       />,
     )
 
@@ -89,6 +95,7 @@ describe('SiteAdminPage', () => {
         onSignIn={() => {}}
         onCloseRoom={onCloseRoom}
         {...ACCOUNT_CONTROLS}
+        {...SETTINGS_CONTROLS}
       />,
     )
     const room = screen.getByRole('region', { name: 'Raum K7PQM' })
@@ -112,6 +119,7 @@ describe('SiteAdminPage', () => {
         onSignIn={() => {}}
         onCloseRoom={onCloseRoom}
         {...ACCOUNT_CONTROLS}
+        {...SETTINGS_CONTROLS}
       />,
     )
     const room = screen.getByRole('region', { name: 'Raum K7PQM' })
@@ -131,6 +139,7 @@ describe('SiteAdminPage', () => {
         onSignIn={() => {}}
         onCloseRoom={() => {}}
         {...ACCOUNT_CONTROLS}
+        {...SETTINGS_CONTROLS}
       />,
     )
     const room = screen.getByRole('region', { name: 'Raum K7PQM' })
@@ -152,6 +161,7 @@ describe('SiteAdminPage', () => {
         onSignIn={() => {}}
         onCloseRoom={() => {}}
         {...ACCOUNT_CONTROLS}
+        {...SETTINGS_CONTROLS}
       />,
     )
 
@@ -162,7 +172,13 @@ describe('SiteAdminPage', () => {
 
   it('says so when there are no rooms', () => {
     render(
-      <SiteAdminPage rooms={[]} onSignIn={() => {}} onCloseRoom={() => {}} {...ACCOUNT_CONTROLS} />,
+      <SiteAdminPage
+        rooms={[]}
+        onSignIn={() => {}}
+        onCloseRoom={() => {}}
+        {...ACCOUNT_CONTROLS}
+        {...SETTINGS_CONTROLS}
+      />,
     )
 
     expect(screen.getByText('Gerade gibt es keine Räume.')).toBeInTheDocument()
@@ -175,6 +191,7 @@ describe('SiteAdminPage', () => {
         onSignIn={() => {}}
         onCloseRoom={() => {}}
         {...ACCOUNT_CONTROLS}
+        {...SETTINGS_CONTROLS}
       />,
     )
 
@@ -186,7 +203,14 @@ describe('SiteAdminPage', () => {
   })
 
   it('shows the compact FriendsDuel crest without the banner', () => {
-    render(<SiteAdminPage onSignIn={() => {}} onCloseRoom={() => {}} {...ACCOUNT_CONTROLS} />)
+    render(
+      <SiteAdminPage
+        onSignIn={() => {}}
+        onCloseRoom={() => {}}
+        {...ACCOUNT_CONTROLS}
+        {...SETTINGS_CONTROLS}
+      />,
+    )
 
     const crest = screen.getByRole('img', { name: 'FriendsDuel' })
     expect(within(crest).getByTestId('crest-medal')).toBeInTheDocument()
@@ -194,7 +218,14 @@ describe('SiteAdminPage', () => {
   })
 
   it('keeps the plain look without the studio stage', () => {
-    render(<SiteAdminPage onSignIn={() => {}} onCloseRoom={() => {}} {...ACCOUNT_CONTROLS} />)
+    render(
+      <SiteAdminPage
+        onSignIn={() => {}}
+        onCloseRoom={() => {}}
+        {...ACCOUNT_CONTROLS}
+        {...SETTINGS_CONTROLS}
+      />,
+    )
 
     expect(screen.getByRole('main')).toBeInTheDocument()
     expect(screen.queryByTestId('stage')).not.toBeInTheDocument()
@@ -208,6 +239,7 @@ describe('SiteAdminPage', () => {
         onSignIn={() => {}}
         onCloseRoom={() => {}}
         {...ACCOUNT_CONTROLS}
+        {...SETTINGS_CONTROLS}
       />,
     )
 
@@ -232,6 +264,7 @@ describe('SiteAdminPage', () => {
         onSignIn={() => {}}
         onCloseRoom={() => {}}
         {...ACCOUNT_CONTROLS}
+        {...SETTINGS_CONTROLS}
       />,
     )
 
@@ -248,6 +281,7 @@ describe('SiteAdminPage', () => {
         onSignIn={() => {}}
         onCloseRoom={() => {}}
         {...ACCOUNT_CONTROLS}
+        {...SETTINGS_CONTROLS}
         onShowAccounts={onShowAccounts}
       />,
     )
@@ -262,6 +296,7 @@ describe('SiteAdminPage', () => {
         onSignIn={() => {}}
         onCloseRoom={() => {}}
         {...ACCOUNT_CONTROLS}
+        {...SETTINGS_CONTROLS}
         onShowAccounts={onShowAccounts}
       />,
     )
@@ -279,6 +314,7 @@ describe('SiteAdminPage', () => {
         onSignIn={() => {}}
         onCloseRoom={() => {}}
         {...ACCOUNT_CONTROLS}
+        {...SETTINGS_CONTROLS}
         onResetPassword={onResetPassword}
       />,
     )
@@ -301,6 +337,7 @@ describe('SiteAdminPage', () => {
         onSignIn={() => {}}
         onCloseRoom={() => {}}
         {...ACCOUNT_CONTROLS}
+        {...SETTINGS_CONTROLS}
         onDeleteAccount={onDeleteAccount}
       />,
     )
@@ -326,6 +363,7 @@ describe('SiteAdminPage', () => {
         onSignIn={() => {}}
         onCloseRoom={() => {}}
         {...ACCOUNT_CONTROLS}
+        {...SETTINGS_CONTROLS}
         onDeleteAccount={onDeleteAccount}
       />,
     )
@@ -350,6 +388,7 @@ describe('SiteAdminPage', () => {
         onSignIn={() => {}}
         onCloseRoom={() => {}}
         {...ACCOUNT_CONTROLS}
+        {...SETTINGS_CONTROLS}
       />
     )
     const { rerender } = render(page())
@@ -374,6 +413,7 @@ describe('SiteAdminPage', () => {
         onSignIn={() => {}}
         onCloseRoom={() => {}}
         {...ACCOUNT_CONTROLS}
+        {...SETTINGS_CONTROLS}
       />
     )
     const { rerender } = render(page([MARC_L]))
@@ -400,6 +440,7 @@ describe('SiteAdminPage', () => {
         onSignIn={() => {}}
         onCloseRoom={() => {}}
         {...ACCOUNT_CONTROLS}
+        {...SETTINGS_CONTROLS}
       />
     )
     const { rerender } = render(page([MARC_L, ANNA]))
@@ -425,6 +466,7 @@ describe('SiteAdminPage', () => {
         onSignIn={() => {}}
         onCloseRoom={() => {}}
         {...ACCOUNT_CONTROLS}
+        {...SETTINGS_CONTROLS}
       />,
     )
 
@@ -433,5 +475,94 @@ describe('SiteAdminPage', () => {
     ).toHaveTextContent(
       'Das neue Passwort von marc_l gilt. Alle Geräte des Kontos sind abgemeldet.',
     )
+  })
+
+  it('asks for the settings once the site admin is signed in, but not before', () => {
+    const onShowSiteSettings = vi.fn()
+    const { rerender } = render(
+      <SiteAdminPage
+        onSignIn={() => {}}
+        onCloseRoom={() => {}}
+        {...ACCOUNT_CONTROLS}
+        {...SETTINGS_CONTROLS}
+        onShowSiteSettings={onShowSiteSettings}
+      />,
+    )
+    expect(onShowSiteSettings).not.toHaveBeenCalled()
+    expect(screen.queryByRole('heading', { name: 'Einstellungen' })).not.toBeInTheDocument()
+
+    rerender(
+      <SiteAdminPage
+        rooms={[]}
+        onSignIn={() => {}}
+        onCloseRoom={() => {}}
+        {...ACCOUNT_CONTROLS}
+        {...SETTINGS_CONTROLS}
+        onShowSiteSettings={onShowSiteSettings}
+      />,
+    )
+
+    expect(onShowSiteSettings).toHaveBeenCalledOnce()
+    expect(screen.getByRole('heading', { name: 'Einstellungen' })).toBeVisible()
+  })
+
+  it('shows the test round switched on or off as the server sends it', () => {
+    const { rerender } = render(
+      <SiteAdminPage
+        rooms={[]}
+        siteSettings={{ type: 'siteSettingsView', testRoundEnabled: false }}
+        onSignIn={() => {}}
+        onCloseRoom={() => {}}
+        {...ACCOUNT_CONTROLS}
+        {...SETTINGS_CONTROLS}
+      />,
+    )
+    expect(screen.getByRole('switch', { name: 'Testrunde' })).not.toBeChecked()
+
+    rerender(
+      <SiteAdminPage
+        rooms={[]}
+        siteSettings={{ type: 'siteSettingsView', testRoundEnabled: true }}
+        onSignIn={() => {}}
+        onCloseRoom={() => {}}
+        {...ACCOUNT_CONTROLS}
+        {...SETTINGS_CONTROLS}
+      />,
+    )
+
+    expect(screen.getByRole('switch', { name: 'Testrunde' })).toBeChecked()
+  })
+
+  it('switches the test round on when it is off and off when it is on', async () => {
+    const user = userEvent.setup()
+    const onSwitchTestRound = vi.fn()
+    const { rerender } = render(
+      <SiteAdminPage
+        rooms={[]}
+        siteSettings={{ type: 'siteSettingsView', testRoundEnabled: false }}
+        onSignIn={() => {}}
+        onCloseRoom={() => {}}
+        {...ACCOUNT_CONTROLS}
+        {...SETTINGS_CONTROLS}
+        onSwitchTestRound={onSwitchTestRound}
+      />,
+    )
+    await user.click(screen.getByRole('switch', { name: 'Testrunde' }))
+    expect(onSwitchTestRound).toHaveBeenLastCalledWith(true)
+
+    rerender(
+      <SiteAdminPage
+        rooms={[]}
+        siteSettings={{ type: 'siteSettingsView', testRoundEnabled: true }}
+        onSignIn={() => {}}
+        onCloseRoom={() => {}}
+        {...ACCOUNT_CONTROLS}
+        {...SETTINGS_CONTROLS}
+        onSwitchTestRound={onSwitchTestRound}
+      />,
+    )
+    await user.click(screen.getByRole('switch', { name: 'Testrunde' }))
+
+    expect(onSwitchTestRound).toHaveBeenLastCalledWith(false)
   })
 })

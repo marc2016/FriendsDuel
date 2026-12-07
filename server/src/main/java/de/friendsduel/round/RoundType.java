@@ -12,6 +12,10 @@ public interface RoundType<S extends Record, R> {
 
   String name();
 
+  default boolean offered() {
+    return true;
+  }
+
   S defaultSettings();
 
   Class<S> settingsType();

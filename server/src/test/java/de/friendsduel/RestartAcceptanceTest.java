@@ -1,6 +1,8 @@
 package de.friendsduel;
 
 import static de.friendsduel.BrowserConnection.skipViews;
+import static de.friendsduel.RestartableServers.portOf;
+import static de.friendsduel.RestartableServers.startServerOn;
 import static de.friendsduel.RoomViews.adminsIn;
 import static de.friendsduel.RoomViews.nicknamesIn;
 import static de.friendsduel.RoomViews.playerIn;
@@ -12,9 +14,7 @@ import de.friendsduel.room.Avatar;
 import de.friendsduel.room.Nickname;
 import java.time.Duration;
 import org.junit.jupiter.api.Test;
-import org.springframework.boot.builder.SpringApplicationBuilder;
 import org.springframework.context.ConfigurableApplicationContext;
-import org.springframework.context.support.GenericApplicationContext;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
 
@@ -28,6 +28,7 @@ class RestartAcceptanceTest {
       """;
   private static final Duration TEST_ROUND_TIME_LIMIT = Duration.ofSeconds(20);
   private static final Duration TWELVE_SECONDS = Duration.ofSeconds(12);
+  private static final String SITE_ADMIN_SECRET = "Sesam öffne dich";
 
   private final TestDatabase database = TestDatabase.createFresh();
 
@@ -217,22 +218,52 @@ class RestartAcceptanceTest {
     }
   }
 
-  private ConfigurableApplicationContext startServer(ArtificialTime time) {
-    return new SpringApplicationBuilder(FriendsDuelApplication.class)
-        .initializers(context ->
-            ((GenericApplicationContext) context)
-                .registerBean(
-                    ArtificialTime.class, () -> time, definition -> definition.setPrimary(true)))
-        .run(
-            "--server.port=0",
-            "--friendsduel.test-round.enabled=true",
-            "--spring.datasource.url=" + database.url(),
-            "--spring.datasource.username=" + database.username(),
-            "--spring.datasource.password=" + database.password());
+  @Test
+  void aRoomPlayingATestRoundSwitchedOffByTheSiteAdminIsBackAfterARestartWithPlayersAndPlaylist()
+      throws Exception {
+    String code;
+    String sessionKeyOfAnna;
+    String sessionKeyOfBen;
+    ConfigurableApplicationContext server = startServer(new ArtificialTime());
+    try (var anna = BrowserConnection.open(portOf(server));
+        var ben = BrowserConnection.open(portOf(server));
+        var siteAdmin = BrowserConnection.open(portOf(server))) {
+      code = anna.openRoom("Anna");
+      ben.joinRoom(code, "Ben", "BLUE");
+      anna.nextMessage();
+      anna.addTestRound(10);
+      skipViews(1, anna, ben);
+      anna.startEvening();
+      skipViews(1, anna, ben);
+      siteAdmin.signInAsSiteAdmin(SITE_ADMIN_SECRET);
+      siteAdmin.switchTestRound(false);
+      sessionKeyOfAnna = anna.sessionKey();
+      sessionKeyOfBen = ben.sessionKey();
+
+      server.close();
+    }
+    try (var restarted = startServer(new ArtificialTime());
+        var anna = BrowserConnection.open(portOf(restarted));
+        var ben = BrowserConnection.open(portOf(restarted));
+        var visitor = BrowserConnection.open(portOf(restarted))) {
+      assertThat(visitor.findRoom(code).get("type").asString()).isEqualTo("roomFound");
+      anna.returnToSeat(sessionKeyOfAnna);
+      JsonNode viewOfBen = ben.returnToSeat(sessionKeyOfBen);
+
+      assertThat(viewOfBen.get("code").asString()).isEqualTo(code);
+      assertThat(RoomViews.selfIn(viewOfBen)).isEqualTo("Ben");
+      assertThat(RoomViews.selfIn(anna.nextView())).isEqualTo("Anna");
+      assertThat(viewOfBen.get("playlist").findValuesAsString("roundType"))
+          .containsExactly("testRound");
+    }
   }
 
-  private static int portOf(ConfigurableApplicationContext server) {
-    return server.getEnvironment().getRequiredProperty("local.server.port", Integer.class);
+  private ConfigurableApplicationContext startServer(ArtificialTime time) {
+    return startServerOn(
+        database,
+        time,
+        "--friendsduel.test-round.enabled=true",
+        "--friendsduel.site-admin.secret=" + SITE_ADMIN_SECRET);
   }
 
   private static Duration remainingTimeWhilePausedIn(JsonNode view) {

@@ -165,7 +165,13 @@ const ROUND_BREAK_BEFORE_THE_SECOND_ROUND: RoomView = {
 }
 
 const TEST_ROUND_OFFERED = [
-  { id: 'testRound', name: 'Testrunde', defaultSettings: { points: 10 }, settingsChoices: null },
+  {
+    id: 'testRound',
+    name: 'Testrunde',
+    defaultSettings: { points: 10 },
+    settingsChoices: null,
+    offered: true,
+  },
 ]
 
 function scoreShown(points: string) {
@@ -1102,6 +1108,7 @@ describe('App', () => {
             name: 'Testrunde',
             defaultSettings: { points: 10 },
             settingsChoices: null,
+            offered: true,
           },
         ],
         playlist: [
@@ -1850,6 +1857,7 @@ describe('App', () => {
 
     expect(FakeWebSocket.latest.sent).toEqual([
       { type: 'showAccounts' },
+      { type: 'showSiteSettings' },
       { type: 'closeRoom', code: 'K7PQM' },
     ])
   })
@@ -1858,11 +1866,29 @@ describe('App', () => {
     window.history.replaceState(null, '', '/admin')
     render(<App />)
     act(() => FakeWebSocket.latest.receive({ type: 'roomOverview', rooms: [] }))
-    expect(FakeWebSocket.latest.sent).toEqual([{ type: 'showAccounts' }])
+    expect(FakeWebSocket.latest.sent).toEqual([
+      { type: 'showAccounts' },
+      { type: 'showSiteSettings' },
+    ])
 
     act(() => FakeWebSocket.latest.receive({ type: 'accountOverview', accounts: [MARC_L] }))
 
     expect(screen.getByRole('region', { name: 'Konto marc_l' })).toHaveTextContent('Marc')
+  })
+
+  it('asks the server for the settings once signed in as site admin and switches the test round there', async () => {
+    const user = userEvent.setup()
+    window.history.replaceState(null, '', '/admin')
+    render(<App />)
+    act(() => FakeWebSocket.latest.receive({ type: 'roomOverview', rooms: [] }))
+    expect(FakeWebSocket.latest.sent).toContainEqual({ type: 'showSiteSettings' })
+    act(() => FakeWebSocket.latest.receive({ type: 'siteSettingsView', testRoundEnabled: false }))
+
+    await user.click(screen.getByRole('switch', { name: 'Testrunde' }))
+    expect(FakeWebSocket.latest.sent.at(-1)).toEqual({ type: 'switchTestRound', enabled: true })
+    act(() => FakeWebSocket.latest.receive({ type: 'siteSettingsView', testRoundEnabled: true }))
+
+    expect(screen.getByRole('switch', { name: 'Testrunde' })).toBeChecked()
   })
 
   it('sets a new password for an account in the admin area and says so once the server answers', async () => {

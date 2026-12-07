@@ -28,6 +28,12 @@ public class RoundTypes implements RoundStarter, SettingsValidator {
     return available;
   }
 
+  public void requireOffered(String roundTypeId) {
+    if (!roundType(roundTypeId).offered()) {
+      throw new RejectionException("Dieser Rundentyp wird gerade nicht angeboten.");
+    }
+  }
+
   public Map<String, Object> defaultSettingsOf(RoundType<?, ?> roundType) {
     return json.convertValue(roundType.defaultSettings(), SETTINGS);
   }

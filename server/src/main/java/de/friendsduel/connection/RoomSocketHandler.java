@@ -48,14 +48,17 @@ import de.friendsduel.protocol.SetRoomLook;
 import de.friendsduel.protocol.ShowAccounts;
 import de.friendsduel.protocol.ShowLeaderboard;
 import de.friendsduel.protocol.ShowProfile;
+import de.friendsduel.protocol.ShowSiteSettings;
 import de.friendsduel.protocol.SignIn;
 import de.friendsduel.protocol.SignInAsSiteAdmin;
 import de.friendsduel.protocol.SignOut;
 import de.friendsduel.protocol.SignedIn;
 import de.friendsduel.protocol.SignedOut;
+import de.friendsduel.protocol.SiteSettingsView;
 import de.friendsduel.protocol.SkipRound;
 import de.friendsduel.protocol.StartMatch;
 import de.friendsduel.protocol.StartNextRound;
+import de.friendsduel.protocol.SwitchTestRound;
 import de.friendsduel.protocol.WatchRoom;
 import de.friendsduel.room.Avatar;
 import de.friendsduel.room.Nickname;
@@ -67,6 +70,8 @@ import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundInput;
 import de.friendsduel.round.RoundTypes;
 import de.friendsduel.siteadmin.SiteAdminSignIn;
+import de.friendsduel.siteadmin.SiteSettings;
+import de.friendsduel.siteadmin.SiteSettingsChanged;
 import de.friendsduel.stats.Evenings;
 import java.time.Clock;
 import java.time.Instant;
@@ -101,6 +106,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
   private final RoundTypes roundTypes;
   private final SiteAdminSignIn siteAdminSignIn;
   private final SiteAdmins siteAdmins;
+  private final SiteSettings siteSettings;
   private final DeviceOrigins deviceOrigins;
   private final Accounts accounts;
   private final AccountSessions accountSessions;
@@ -116,6 +122,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
       RoundTypes roundTypes,
       SiteAdminSignIn siteAdminSignIn,
       SiteAdmins siteAdmins,
+      SiteSettings siteSettings,
       DeviceOrigins deviceOrigins,
       Accounts accounts,
       AccountSessions accountSessions,
@@ -128,6 +135,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
     this.roundTypes = roundTypes;
     this.siteAdminSignIn = siteAdminSignIn;
     this.siteAdmins = siteAdmins;
+    this.siteSettings = siteSettings;
     this.deviceOrigins = deviceOrigins;
     this.accounts = accounts;
     this.accountSessions = accountSessions;
@@ -144,6 +152,15 @@ class RoomSocketHandler extends TextWebSocketHandler {
         scheduleDeletionIfAbandoned(room);
       }
     }
+  }
+
+  @EventListener(SiteSettingsChanged.class)
+  void showEveryRoomWithTheChangedSettings() {
+    rooms
+        .all()
+        .forEach(room ->
+            inTurnOfRoomIfStillThere(
+                room.code(), () -> participants.showToEveryoneIn(rooms.find(room.code()))));
   }
 
   @Override
@@ -218,7 +235,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
         if (roomCode.isEmpty()) {
           tellWhyThereIsNoSeat(session, sessionKey);
         } else if (!rooms.contains(roomCode.get())) {
-          // The room was left out at the restart; the browser keeps its key for when it is back.
+          // The saved room could not be read at the restart; the browser keeps its key meanwhile.
           throw new RejectionException("Dieser Raum ist gerade nicht verfügbar.");
         } else {
           inTurnOf(roomCode.get(), () -> resumeSeat(session, sessionKey));
@@ -253,12 +270,14 @@ class RoomSocketHandler extends TextWebSocketHandler {
       case SetRoomLook setRoomLook ->
           changeRoomOf(
               session, (room, requester) -> room.withLookSetBy(requester, setRoomLook.look()));
-      case AddPlaylistEntry addPlaylistEntry ->
-          changeRoomOf(
-              session,
-              (room, requester) ->
-                  room.withPlaylistEntryAddedBy(
-                      requester, addPlaylistEntry.roundType(), settingsOf(addPlaylistEntry)));
+      case AddPlaylistEntry addPlaylistEntry -> {
+        roundTypes.requireOffered(addPlaylistEntry.roundType());
+        changeRoomOf(
+            session,
+            (room, requester) ->
+                room.withPlaylistEntryAddedBy(
+                    requester, addPlaylistEntry.roundType(), settingsOf(addPlaylistEntry)));
+      }
       case RemovePlaylistEntry removePlaylistEntry ->
           changeRoomOf(
               session,
@@ -404,6 +423,15 @@ class RoomSocketHandler extends TextWebSocketHandler {
         deleteAccount(accounts.withUsername(deleteAccount.username()));
         replyWithAccountOverview(session);
       }
+      case ShowSiteSettings showSiteSettings -> {
+        siteAdmins.require(session);
+        replyWithSiteSettings(session);
+      }
+      case SwitchTestRound switchTestRound -> {
+        siteAdmins.require(session);
+        siteSettings.switchTestRound(switchTestRound.enabled());
+        replyWithSiteSettings(session);
+      }
       case ShowLeaderboard showLeaderboard -> {
         accountSessions.requireSignedIn(session);
         participants.reply(session, StatsProjection.leaderboardViewOf(evenings.leaderboard()));
@@ -434,6 +462,10 @@ class RoomSocketHandler extends TextWebSocketHandler {
   private void replyWithAccountOverview(WebSocketSession session) {
     participants.reply(
         session, AccountProjection.overviewOf(accounts.all(), evenings.eveningsPerAccount()));
+  }
+
+  private void replyWithSiteSettings(WebSocketSession session) {
+    participants.reply(session, new SiteSettingsView(siteSettings.testRoundEnabled()));
   }
 
   private void replyWithProfileOf(WebSocketSession session, Account account) {

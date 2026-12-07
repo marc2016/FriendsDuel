@@ -14,6 +14,22 @@ class RoundTypesTest {
       new RoundTypes(List.of(new CategoryRound()), JsonMapper.builder().build());
 
   @Test
+  void aRoundTypeThatIsNotOfferedRightNowIsRejectedAsNewEntry() {
+    var notOffered =
+        new CategoryRound() {
+          @Override
+          public boolean offered() {
+            return false;
+          }
+        };
+    var withIt = new RoundTypes(List.of(notOffered), JsonMapper.builder().build());
+
+    assertThatThrownBy(() -> withIt.requireOffered("categoryRound"))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Dieser Rundentyp wird gerade nicht angeboten.");
+  }
+
+  @Test
   void settingsThatTheRoundTypeRejectsAgainstDataOfTheServerAreRejectedWithItsMessage() {
     assertThatThrownBy(
             () -> roundTypes.validSettings("categoryRound", Map.of("category", "Kochen")))

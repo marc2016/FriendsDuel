@@ -15,7 +15,13 @@ const lobbySeenByItsAdmin: RoomView = {
   match: null,
   playlist: [],
   roundTypes: [
-    { id: 'testRound', name: 'Testrunde', defaultSettings: { points: 10 }, settingsChoices: null },
+    {
+      id: 'testRound',
+      name: 'Testrunde',
+      defaultSettings: { points: 10 },
+      settingsChoices: null,
+      offered: true,
+    },
   ],
   teams: [
     {

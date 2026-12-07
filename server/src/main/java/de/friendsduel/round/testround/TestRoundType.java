@@ -18,18 +18,23 @@ import de.friendsduel.round.testround.TestRound.Open;
 import de.friendsduel.round.testround.TestRound.TimedOut;
 import de.friendsduel.round.testround.TestRound.Won;
 import de.friendsduel.round.testround.TestRoundEffect.Buzzed;
+import de.friendsduel.siteadmin.SiteSettings;
 import java.time.Duration;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnBooleanProperty;
 import org.springframework.stereotype.Component;
 
 @Component
-@ConditionalOnBooleanProperty("friendsduel.test-round.enabled")
 class TestRoundType implements RoundType<TestRoundSettings, TestRound> {
 
   private static final Duration TIME_LIMIT = Duration.ofSeconds(20);
+
+  private final SiteSettings siteSettings;
+
+  TestRoundType(SiteSettings siteSettings) {
+    this.siteSettings = siteSettings;
+  }
 
   @Override
   public String id() {
@@ -39,6 +44,11 @@ class TestRoundType implements RoundType<TestRoundSettings, TestRound> {
   @Override
   public String name() {
     return "Testrunde";
+  }
+
+  @Override
+  public boolean offered() {
+    return siteSettings.testRoundEnabled();
   }
 
   @Override

@@ -75,7 +75,13 @@ const roleMovedOnFromTheViewerToBen: RoomView = {
 const roomWithPlaylist: RoomView = {
   ...room,
   roundTypes: [
-    { id: 'testRound', name: 'Testrunde', defaultSettings: { points: 10 }, settingsChoices: null },
+    {
+      id: 'testRound',
+      name: 'Testrunde',
+      defaultSettings: { points: 10 },
+      settingsChoices: null,
+      offered: true,
+    },
   ],
   playlist: [
     { roundType: 'testRound', settings: { points: 30 }, multiplier: 2 },
@@ -294,7 +300,13 @@ describe('LobbyPage', () => {
       room: {
         ...roomWithPlaylist,
         roundTypes: [
-          { id: 'quizRound', name: 'Quizrunde', defaultSettings: {}, settingsChoices: null },
+          {
+            id: 'quizRound',
+            name: 'Quizrunde',
+            defaultSettings: {},
+            settingsChoices: null,
+            offered: true,
+          },
         ],
         playlist: [{ roundType: 'quizRound', settings: {}, multiplier: 1 }],
       },

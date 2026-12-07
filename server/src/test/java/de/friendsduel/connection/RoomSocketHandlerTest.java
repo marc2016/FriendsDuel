@@ -24,6 +24,7 @@ import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RoomRegistry;
 import de.friendsduel.round.RoundTypes;
 import de.friendsduel.siteadmin.SiteAdminSignIn;
+import de.friendsduel.siteadmin.SiteSettings;
 import de.friendsduel.stats.Evenings;
 import java.io.IOException;
 import java.net.InetSocketAddress;
@@ -87,6 +88,7 @@ class RoomSocketHandlerTest {
           NO_ROUND_TYPES,
           new SiteAdminSignIn(SITE_ADMIN_SECRET, Clock.systemUTC()),
           new SiteAdmins(rooms, participants),
+          mock(SiteSettings.class),
           new DeviceOrigins("localhost"),
           mock(Accounts.class),
           accountSessions,
@@ -522,7 +524,7 @@ class RoomSocketHandlerTest {
     return connection;
   }
 
-  // A saved room is left out at a restart while its round type is not offered; its keys stay.
+  // A saved room that cannot be read is left out at a restart; its keys stay.
   private RoomSocketHandler handlerWithSeatKeyOfAMissingRoom() {
     var seatKeyStore = new InMemorySeatKeyStore();
     seatKeyStore.save(new SeatKey(KEY_OF_A_MISSING_ROOM, "ZZZZZ", new Nickname("Anna"), false));
@@ -537,6 +539,7 @@ class RoomSocketHandlerTest {
         NO_ROUND_TYPES,
         new SiteAdminSignIn(SITE_ADMIN_SECRET, Clock.systemUTC()),
         new SiteAdmins(rooms, participantsWithKey),
+        mock(SiteSettings.class),
         new DeviceOrigins("localhost"),
         mock(Accounts.class),
         mock(AccountSessions.class),

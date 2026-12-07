@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-public final class CategoryRound implements RoundType<CategoryRound.Settings, CategoryRound.State> {
+public class CategoryRound implements RoundType<CategoryRound.Settings, CategoryRound.State> {
 
   public static final List<String> CATEGORIES = List.of("Film", "Sport");
   public static final String UNKNOWN_CATEGORY = "Diese Kategorie gibt es nicht.";

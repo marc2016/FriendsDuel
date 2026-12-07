@@ -21,6 +21,7 @@ const guessingRound = {
   name: 'Schätzrunde',
   defaultSettings: { guesses: 3 },
   settingsChoices: null,
+  offered: true,
 }
 
 const lobbyWithPlaylist: RoomView = {
@@ -32,7 +33,13 @@ const lobbyWithPlaylist: RoomView = {
   look: 'primetime',
   match: null,
   roundTypes: [
-    { id: 'testRound', name: 'Testrunde', defaultSettings: { points: 10 }, settingsChoices: null },
+    {
+      id: 'testRound',
+      name: 'Testrunde',
+      defaultSettings: { points: 10 },
+      settingsChoices: null,
+      offered: true,
+    },
   ],
   playlist: [
     { roundType: 'testRound', settings: { points: 30 }, multiplier: 2 },
@@ -146,13 +153,76 @@ describe('PlaylistSection', () => {
     expect(onAddPlaylistEntry).toHaveBeenCalledExactlyOnceWith('guessingRound')
   })
 
+  it('jumps to the first offered round type when the chosen one is no longer offered', async () => {
+    const user = userEvent.setup()
+    const onAddPlaylistEntry = vi.fn()
+    const offeredTestRound = lobbyWithPlaylist.roundTypes[0]
+    const { rerender } = render(
+      sectionWith(
+        { onAddPlaylistEntry },
+        { ...lobbyWithPlaylist, roundTypes: [guessingRound, offeredTestRound] },
+      ),
+    )
+    await user.selectOptions(screen.getByLabelText('Rundentyp'), 'Testrunde')
+
+    rerender(
+      sectionWith(
+        { onAddPlaylistEntry },
+        {
+          ...lobbyWithPlaylist,
+          roundTypes: [guessingRound, { ...offeredTestRound, offered: false }],
+        },
+      ),
+    )
+    await user.click(screen.getByRole('button', { name: 'Zur Playlist hinzufügen' }))
+
+    expect(screen.getByLabelText('Rundentyp')).toHaveValue('guessingRound')
+    expect(onAddPlaylistEntry).toHaveBeenCalledExactlyOnceWith('guessingRound')
+  })
+
+  it('offers a round type in the open selection as soon as the server offers it', () => {
+    const { rerender } = render(
+      sectionWith({}, { ...lobbyWithPlaylist, roundTypes: [guessingRound] }),
+    )
+
+    rerender(
+      sectionWith(
+        {},
+        { ...lobbyWithPlaylist, roundTypes: [guessingRound, ...lobbyWithPlaylist.roundTypes] },
+      ),
+    )
+
+    const choices = within(screen.getByLabelText('Rundentyp')).getAllByRole('option')
+    expect(choices.map((choice) => choice.textContent)).toEqual(['Schätzrunde', 'Testrunde'])
+  })
+
+  it('offers only the round types the server offers right now, but keeps the name of an entry of another', () => {
+    renderSection(
+      {},
+      {
+        ...lobbyWithPlaylist,
+        roundTypes: [guessingRound, { ...lobbyWithPlaylist.roundTypes[0], offered: false }],
+      },
+    )
+
+    const choices = within(screen.getByLabelText('Rundentyp')).getAllByRole('option')
+    expect(choices.map((choice) => choice.textContent)).toEqual(['Schätzrunde'])
+    expect(screen.getAllByRole('listitem')[0]).toHaveTextContent(/1\. Testrunde.*30 Punkte/)
+  })
+
   it('offers only round types this version of the page can set up', () => {
     renderSection(
       {},
       {
         ...lobbyWithPlaylist,
         roundTypes: [
-          { id: 'quizRound', name: 'Quizrunde', defaultSettings: {}, settingsChoices: null },
+          {
+            id: 'quizRound',
+            name: 'Quizrunde',
+            defaultSettings: {},
+            settingsChoices: null,
+            offered: true,
+          },
           ...lobbyWithPlaylist.roundTypes,
         ],
       },

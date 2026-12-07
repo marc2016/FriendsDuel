@@ -70,7 +70,8 @@ final class RoomProjection {
                     roundType.id(),
                     roundType.name(),
                     roundTypes.defaultSettingsOf(roundType),
-                    roundTypes.settingsChoicesOf(roundType)))
+                    roundTypes.settingsChoicesOf(roundType),
+                    roundType.offered()))
             .toList(),
         room.match() == null ? null : matchView(room, viewer));
   }

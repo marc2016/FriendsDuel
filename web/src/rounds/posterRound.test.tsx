@@ -541,6 +541,7 @@ describe('posterRound', () => {
               name: 'Filmplakate',
               defaultSettings: DEFAULTS,
               settingsChoices: null,
+              offered: true,
             },
           ],
           playlist: [{ roundType: 'posterRound', settings: DEFAULTS, multiplier: 1 }],

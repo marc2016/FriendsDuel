@@ -11,6 +11,7 @@ import type {
   ClientMessageUnion,
   RoomSummaryView,
   ServerMessageUnion,
+  SiteSettingsView,
 } from '@/generated/messages'
 
 function signInAs(secret: string): ClientMessageUnion {
@@ -25,6 +26,7 @@ export function useSiteAdminConnection() {
   const [rooms, setRooms] = useState<RoomSummaryView[]>()
   const [accounts, setAccounts] = useState<AccountSummaryView[]>()
   const [accountNotice, setAccountNotice] = useState<string>()
+  const [siteSettings, setSiteSettings] = useState<SiteSettingsView>()
   const noticeOnceAnswered = useRef<string>(undefined)
   const [problem, setProblem] = useState<string>()
   const [overviewCurrent, setOverviewCurrent] = useState(true)
@@ -64,6 +66,8 @@ export function useSiteAdminConnection() {
           setAccounts(message.accounts)
           setAccountNotice(noticeOnceAnswered.current)
           noticeOnceAnswered.current = undefined
+        } else if (message.type === 'siteSettingsView') {
+          setSiteSettings(message)
         }
       })
       connection.addEventListener('close', () => {
@@ -113,6 +117,12 @@ export function useSiteAdminConnection() {
     [send],
   )
 
+  const showSiteSettings = useCallback(() => send({ type: 'showSiteSettings' }), [send])
+  const switchTestRound = useCallback(
+    (enabled: boolean) => send({ type: 'switchTestRound', enabled }),
+    [send],
+  )
+
   return {
     rooms,
     overviewCurrent,
@@ -124,5 +134,8 @@ export function useSiteAdminConnection() {
     showAccounts,
     resetPassword,
     deleteAccount,
+    siteSettings,
+    showSiteSettings,
+    switchTestRound,
   }
 }

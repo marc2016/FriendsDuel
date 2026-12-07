@@ -39,7 +39,13 @@ const roundBreak: RoomView = {
   look: 'primetime',
   match: null,
   roundTypes: [
-    { id: 'testRound', name: 'Testrunde', defaultSettings: { points: 10 }, settingsChoices: null },
+    {
+      id: 'testRound',
+      name: 'Testrunde',
+      defaultSettings: { points: 10 },
+      settingsChoices: null,
+      offered: true,
+    },
   ],
   playlist: [
     { roundType: 'testRound', settings: { points: 30 }, multiplier: 2 },
@@ -116,6 +122,17 @@ describe('GamesSection', () => {
     expect(within(second()).getByLabelText('Punkte')).toHaveValue(40)
   })
 
+  it('keeps the name and settings form of a round whose round type is no longer offered', () => {
+    renderSection({
+      room: { ...lobby, roundTypes: [{ ...lobby.roundTypes[0], offered: false }] },
+    })
+
+    const first = screen.getAllByRole('listitem')[0]
+    expect(first).toHaveTextContent('Runde 1 · Testrunde')
+    expect(within(first).getByLabelText('Punkte')).toHaveValue(30)
+    expect(within(first).getByRole('button', { name: 'Runde 1 übernehmen' })).toBeEnabled()
+  })
+
   it('says that there are no rounds to set up yet while the playlist is empty', () => {
     renderSection({ room: { ...lobby, playlist: [] } })
 
@@ -150,6 +167,7 @@ describe('GamesSection', () => {
             name: 'Kategorierunde',
             defaultSettings: { category: 'Film' },
             settingsChoices: { categories: ['Film', 'Sport'] },
+            offered: true,
           },
         ],
         playlist: [{ roundType: 'categoryRound', settings: { category: 'Film' }, multiplier: 1 }],
@@ -205,6 +223,7 @@ describe('GamesSection', () => {
             name: 'Serverrunde',
             defaultSettings: {},
             settingsChoices: null,
+            offered: true,
           },
         ],
         playlist: [{ roundType: 'serverOnlyRound', settings: {}, multiplier: 1 }],

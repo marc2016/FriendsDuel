@@ -12,6 +12,14 @@ final class RoomViews {
     return viewOrTeam.findValuesAsString("nickname");
   }
 
+  static List<String> offeredRoundTypesIn(JsonNode view) {
+    return view.get("roundTypes")
+        .valueStream()
+        .filter(roundType -> roundType.get("offered").asBoolean())
+        .map(roundType -> roundType.get("id").asString())
+        .toList();
+  }
+
   static String selfIn(JsonNode view) {
     for (JsonNode team : view.get("teams")) {
       for (JsonNode player : team.get("players")) {

@@ -7,4 +7,5 @@ public record RoundTypeView(
     String id,
     String name,
     Map<String, Object> defaultSettings,
-    @Nullable Map<String, Object> settingsChoices) {}
+    @Nullable Map<String, Object> settingsChoices,
+    boolean offered) {}

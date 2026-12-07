@@ -15,6 +15,8 @@ import de.friendsduel.round.RoundEvent.WakeUp;
 import de.friendsduel.round.RoundInput;
 import de.friendsduel.round.RoundStart;
 import de.friendsduel.round.RoundTypes;
+import de.friendsduel.siteadmin.InMemorySiteSettingsStore;
+import de.friendsduel.siteadmin.SiteSettings;
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;
@@ -23,8 +25,11 @@ import tools.jackson.databind.json.JsonMapper;
 
 class TestRoundTypeTest {
 
+  private static final SiteSettings SWITCHED_ON =
+      new SiteSettings(new InMemorySiteSettingsStore(), true, event -> {});
+
   private final RoundTypes roundTypes =
-      new RoundTypes(List.of(new TestRoundType()), JsonMapper.builder().build());
+      new RoundTypes(List.of(new TestRoundType(SWITCHED_ON)), JsonMapper.builder().build());
 
   private static final Nickname ANNA = new Nickname("Anna");
   private static final RoundStart ANNA_IN_RED_AND_BEN_IN_BLUE =
@@ -72,7 +77,7 @@ class TestRoundTypeTest {
 
   @Test
   void wakingUpOrLosingAPlayerLeavesTheOpenTestRoundAsItWas() {
-    var type = new TestRoundType();
+    var type = new TestRoundType(SWITCHED_ON);
     TestRound open = type.start(new TestRoundSettings(10), ANNA_IN_RED_AND_BEN_IN_BLUE);
 
     assertThat(type.handle(open, new WakeUp(Instant.EPOCH)).state()).isEqualTo(open);
@@ -103,7 +108,7 @@ class TestRoundTypeTest {
   @Test
   void eachStateOfTheRoundComesBackFromJsonAsItWas() {
     var json = JsonMapper.builder().build();
-    var type = new TestRoundType();
+    var type = new TestRoundType(SWITCHED_ON);
     TestRound open = type.start(new TestRoundSettings(10), ANNA_IN_RED_AND_BEN_IN_BLUE);
     TestRound won =
         type.handle(open, new PlayerActed(ANNA, RoundAction.BUZZ, RoundInput.none(), Instant.EPOCH))

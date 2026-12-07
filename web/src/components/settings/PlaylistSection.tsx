@@ -22,7 +22,9 @@ type PlaylistSectionProps = {
 const MULTIPLIERS = [1, 2, 3, 4, 5]
 
 export function PlaylistSection({ room, controls }: PlaylistSectionProps) {
-  const offered = room.roundTypes.filter((roundType) => ROUND_TYPE_BLOCKS[roundType.id])
+  const offered = room.roundTypes.filter(
+    (roundType) => roundType.offered && ROUND_TYPE_BLOCKS[roundType.id],
+  )
   const editable = room.phase === 'LOBBY'
 
   return (

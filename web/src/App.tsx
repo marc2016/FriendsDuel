@@ -41,6 +41,9 @@ function AdminArea() {
     showAccounts,
     resetPassword,
     deleteAccount,
+    siteSettings,
+    showSiteSettings,
+    switchTestRound,
   } = useSiteAdminConnection()
   return (
     <LookOfTheScreen look={DEFAULT_LOOK}>
@@ -55,6 +58,9 @@ function AdminArea() {
         onShowAccounts={showAccounts}
         onResetPassword={resetPassword}
         onDeleteAccount={deleteAccount}
+        siteSettings={siteSettings}
+        onShowSiteSettings={showSiteSettings}
+        onSwitchTestRound={switchTestRound}
       />
     </LookOfTheScreen>
   )

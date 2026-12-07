@@ -1,0 +1,11 @@
+name: friendsduel-e2e-poster
+
+services:
+  db:
+    image: postgres:17.12-bookworm
+    environment:
+      POSTGRES_DB: friendsduel
+      POSTGRES_USER: friendsduel
+      POSTGRES_PASSWORD: friendsduel
+    ports:
+      - 127.0.0.1::5432

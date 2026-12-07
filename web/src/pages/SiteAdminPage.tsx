@@ -4,7 +4,12 @@ import { Problem } from '@/components/Problem'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import type { AccountSummaryView, RoomPhase, RoomSummaryView } from '@/generated/messages'
+import type {
+  AccountSummaryView,
+  RoomPhase,
+  RoomSummaryView,
+  SiteSettingsView,
+} from '@/generated/messages'
 
 const STAGES: Record<RoomPhase, string> = {
   LOBBY: 'Lobby',
@@ -31,6 +36,9 @@ type SiteAdminPageProps = {
   onShowAccounts: () => void
   onResetPassword: (username: string, newPassword: string) => void
   onDeleteAccount: (username: string) => void
+  siteSettings?: SiteSettingsView
+  onShowSiteSettings: () => void
+  onSwitchTestRound: (enabled: boolean) => void
 }
 
 export function SiteAdminPage({
@@ -44,6 +52,9 @@ export function SiteAdminPage({
   onShowAccounts,
   onResetPassword,
   onDeleteAccount,
+  siteSettings,
+  onShowSiteSettings,
+  onSwitchTestRound,
 }: SiteAdminPageProps) {
   const [askedAboutAccount, setAskedAboutAccount] = useState<string>()
   const [answeredAccounts, setAnsweredAccounts] = useState(accounts)
@@ -84,6 +95,11 @@ export function SiteAdminPage({
               setAskedAboutAccount(username)
               onDeleteAccount(username)
             }}
+          />
+          <Settings
+            siteSettings={siteSettings}
+            onShowSiteSettings={onShowSiteSettings}
+            onSwitchTestRound={onSwitchTestRound}
           />
         </>
       ) : (
@@ -327,6 +343,46 @@ function PasswordReset({
         </Button>
       </div>
     </form>
+  )
+}
+
+function Settings({
+  siteSettings,
+  onShowSiteSettings,
+  onSwitchTestRound,
+}: Pick<SiteAdminPageProps, 'siteSettings' | 'onShowSiteSettings' | 'onSwitchTestRound'>) {
+  const testRoundId = useId()
+  useEffect(() => {
+    onShowSiteSettings()
+  }, [onShowSiteSettings])
+
+  return (
+    <section aria-labelledby="settings" className="flex flex-col gap-4">
+      <h2 id="settings" className="font-display text-xl tracking-wide uppercase">
+        Einstellungen
+      </h2>
+      {siteSettings && (
+        <div className="flex items-center justify-between gap-4 rounded-lg border bg-card p-4 text-card-foreground">
+          <div className="flex min-w-0 flex-col gap-1">
+            <p id={testRoundId} className="font-semibold">
+              Testrunde
+            </p>
+            <p className="text-sm text-muted-foreground">
+              Nur zur Prüfung der Plattform. Eingeschaltet steht sie in jedem Raum zur Auswahl.
+            </p>
+          </div>
+          <Button
+            role="switch"
+            aria-checked={siteSettings.testRoundEnabled}
+            aria-labelledby={testRoundId}
+            variant="outline"
+            onClick={() => onSwitchTestRound(!siteSettings.testRoundEnabled)}
+          >
+            {siteSettings.testRoundEnabled ? 'An' : 'Aus'}
+          </Button>
+        </div>
+      )}
+    </section>
   )
 }
 

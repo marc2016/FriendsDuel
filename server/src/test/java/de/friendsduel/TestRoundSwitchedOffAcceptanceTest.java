@@ -1,5 +1,6 @@
 package de.friendsduel;
 
+import static de.friendsduel.RoomViews.offeredRoundTypesIn;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import org.junit.jupiter.api.Test;
@@ -16,21 +17,29 @@ class TestRoundSwitchedOffAcceptanceTest {
   @Test
   void testRoundNotSwitchedOnInTheServerConfigurationIsMissingFromTheSelection() throws Exception {
     try (var anna = BrowserConnection.open(port)) {
-      assertThat(anna.openRoomSeeingView("Anna").get("roundTypes").findValuesAsString("id"))
-          .doesNotContain("testRound");
+      assertThat(offeredRoundTypesIn(anna.openRoomSeeingView("Anna"))).doesNotContain("testRound");
     }
   }
 
   @Test
-  void testRoundNotSwitchedOnCannotBeAddedToThePlaylist() throws Exception {
+  void aTestRoundAddedWhileSwitchedOffIsRejectedAsNotOfferedAndThePlaylistStaysUnchanged()
+      throws Exception {
     try (var anna = BrowserConnection.open(port)) {
-      anna.openRoom("Anna");
+      String code = anna.openRoom("Anna");
 
       anna.addTestRound(10);
 
       JsonNode reply = anna.nextMessage();
       assertThat(reply.get("type").asString()).isEqualTo("rejected");
-      assertThat(reply.get("message").asString()).isEqualTo("Diesen Rundentyp gibt es nicht.");
+      assertThat(reply.get("message").asString())
+          .isEqualTo("Dieser Rundentyp wird gerade nicht angeboten.");
+      assertThat(currentViewOfRoom(code).get("playlist").isEmpty()).isTrue();
+    }
+  }
+
+  private JsonNode currentViewOfRoom(String code) throws Exception {
+    try (var spectator = BrowserConnection.open(port)) {
+      return spectator.watchRoom(code);
     }
   }
 }

@@ -230,6 +230,23 @@ final class BrowserConnection implements AutoCloseable {
     return nextMessage();
   }
 
+  JsonNode showSiteSettings() throws Exception {
+    send(
+        """
+        {"type":"showSiteSettings"}
+        """);
+    return nextMessage();
+  }
+
+  JsonNode switchTestRound(boolean enabled) throws Exception {
+    send(
+        """
+        {"type":"switchTestRound","enabled":%s}
+        """
+            .formatted(enabled));
+    return nextMessage();
+  }
+
   JsonNode signOut() throws Exception {
     send(
         """

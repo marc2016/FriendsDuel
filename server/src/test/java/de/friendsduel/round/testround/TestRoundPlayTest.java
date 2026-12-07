@@ -10,6 +10,8 @@ import de.friendsduel.room.Team;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundInput;
 import de.friendsduel.round.RoundTypes;
+import de.friendsduel.siteadmin.InMemorySiteSettingsStore;
+import de.friendsduel.siteadmin.SiteSettings;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.List;
@@ -19,12 +21,15 @@ import tools.jackson.databind.json.JsonMapper;
 
 class TestRoundPlayTest {
 
+  private static final SiteSettings SWITCHED_ON =
+      new SiteSettings(new InMemorySiteSettingsStore(), true, event -> {});
+
   private static final Nickname ANNA = new Nickname("Anna");
   private static final Nickname BEN = new Nickname("Ben");
   private static final Instant START = Instant.parse("2026-11-28T20:00:00Z");
 
   private final RoundTypes roundTypes =
-      new RoundTypes(List.of(new TestRoundType()), JsonMapper.builder().build());
+      new RoundTypes(List.of(new TestRoundType(SWITCHED_ON)), JsonMapper.builder().build());
 
   @Test
   void roundWhoseTimeIsNotYetUpGoesOn() {

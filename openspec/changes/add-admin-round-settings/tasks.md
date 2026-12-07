@@ -2,32 +2,32 @@
 
 ## 1. Der Hauptadmin schaltet die Testrunde im Admin-Bereich ein und aus, und jede offene Lobby bietet sie sofort an oder nicht mehr an
 
-- [ ] 1.1 Gespeicherte Einstellungen mit Startwerten.
+- [x] 1.1 Gespeicherte Einstellungen mit Startwerten.
   - Flyway V6 legt `site_settings` mit `CREATE TABLE IF NOT EXISTS` an. Dazu kommen `PostgresSiteSettingsStore` im Paket `storage` und `SiteSettings` im Paket `siteadmin`.
   - `SiteSettings` hält den gültigen Stand im Speicher: gespeicherter Wert vor dem Startwert aus `friendsduel.test-round.enabled`.
   - Es schreibt zuerst in die Datenbank, ersetzt dann den Stand und meldet `SiteSettingsChanged`. Änderungen laufen nacheinander und werden ohne Wert geloggt.
   - Deckt „Einstellungen überstehen einen Neustart“ und für die Testrunde „Startwerte aus der Server-Konfiguration“ ab.
   - Prüfbar: Einheitstests für Startwert und gespeicherten Wert, Speichertest mit `TestDatabase.createFresh()`, auch für V6 auf einer Datenbank, in der `site_settings` schon besteht.
-- [ ] 1.2 Rundentypen werden zur Laufzeit angeboten.
+- [x] 1.2 Rundentypen werden zur Laufzeit angeboten.
   - `RoundType.offered()` kommt als optionale Methode mit der Vorgabe `true` dazu.
   - `TestRoundType` ist immer registriert, ohne `@ConditionalOnBooleanProperty`, und fragt `SiteSettings`.
-  - `RoundTypes.offered()` füllt `RoomView.roundTypes`. `requireOffered` lehnt `AddPlaylistEntry` eines nicht angebotenen Typs mit „Dieser Rundentyp wird gerade nicht angeboten.“ ab.
+  - `RoomView.roundTypes` behält alle registrierten Typen, und jeder `RoundTypeView` trägt `offered`. `requireOffered` lehnt `AddPlaylistEntry` eines nicht angebotenen Typs mit „Dieser Rundentyp wird gerade nicht angeboten.“ ab.
   - Bestehende Einträge lassen sich weiter verschieben, einstellen, entfernen und spielen, auch während eines Abends.
   - Deckt in `match-flow` die geänderte „Testrunde zur Prüfung der Plattform“, „Nur angebotene Rundentypen kommen neu in die Playlist“ und „Bestehende Einträge abgeschalteter Rundentypen bleiben“ ab.
   - `docs/rundentypen.md` beschreibt `offered()`.
   - Prüfbar: Akzeptanztests über den WebSocket.
-- [ ] 1.3 Räume mit ausgeschalteter Testrunde überstehen einen Neustart.
+- [x] 1.3 Räume mit ausgeschalteter Testrunde überstehen einen Neustart.
   - Ein Raum mit Testrunde in der Playlist ist bei ausgeschalteter Testrunde nach dem Neustart unter seinem Code da, und seine Spieler kehren auf ihre Plätze zurück.
   - Deckt „Räume mit abgeschalteten Rundentypen überstehen einen Neustart“ für die Testrunde ab.
   - Prüfbar: Erweiterung von `RestartAcceptanceTest` mit einem Startwert „an“ beim ersten Start und einer im Admin-Bereich ausgeschalteten Testrunde.
-- [ ] 1.4 Testrunde im Admin-Bereich umschalten, und die Auswahl folgt live.
+- [x] 1.4 Testrunde im Admin-Bereich umschalten, und die Auswahl folgt live.
   - Neue Nachrichten `ShowSiteSettings` und `SwitchTestRound` mit der Antwort `SiteSettingsView`. Beide verlangen zuerst `SiteAdmins.require`, auch gegenüber Raum-Admins und Spielerkonten.
   - Auf `SiteSettingsChanged` zeigt der Server jedem Raum in dessen Zug den `RoomView` neu.
   - Im Web kommt der Abschnitt „Einstellungen“ in `SiteAdminPage` und `useSiteAdminConnection`, nur nach der Anmeldung, mit dem Schalter für die Testrunde.
-  - `PlaylistSection` springt auf den ersten angebotenen Typ, wenn der gewählte verschwindet.
+  - `PlaylistSection` bietet nur Typen mit `offered` an und springt auf den ersten angebotenen Typ, wenn der gewählte nicht mehr angeboten wird. Bestehende Einträge behalten Namen und Einstellungen.
   - Deckt in `site-admin` „Abschnitt Einstellungen“ und „Testrunde ein- und ausschalten“ und in `room-settings` „Auswahl der Rundentypen folgt den Einstellungen sofort“ ab.
   - Prüfbar: Akzeptanztests (ohne Anmeldung abgelehnt, zwei offene Räume, Rückkehr in die Lobby nach dem Abend), Vitest für Seite und Auswahl.
-- [ ] 1.5 Im Browser erscheint die eingeschaltete Testrunde in einer offenen Lobby ohne Neuladen, und das README beschreibt den Schalter.
+- [x] 1.5 Im Browser erscheint die eingeschaltete Testrunde in einer offenen Lobby ohne Neuladen, und das README beschreibt den Schalter.
   - Das Server-Paar mit Schlüssel (8082/5174) bekommt über `spring.docker.compose.file` eine eigene Datenbank, damit dort gespeicherte Einstellungen weder das Paar auf 8080 noch die lokale Entwicklung verändern.
   - Ein Playwright-Test schaltet auf diesem Paar die Testrunde ein, sieht sie in einer offenen Lobby und schaltet sie danach wieder aus.
   - README: `FRIENDSDUEL_TEST_ROUND_ENABLED` und `friendsduel.test-round.enabled` werden als optionaler Startwert beschrieben, der Text über nicht verfügbare Räume nach dem Neustart entfällt, und der Admin-Bereich bekommt einen Absatz zum Abschnitt „Einstellungen“ mit dem Vorrang gespeicherter Werte. Die Zeile zu `npm run e2e` unter „Prüfen“ nennt die eigene Datenbank des zweiten Paars.

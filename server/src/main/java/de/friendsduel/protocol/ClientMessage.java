@@ -46,7 +46,9 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
   @JsonSubTypes.Type(value = DeleteOwnAccount.class, name = "deleteOwnAccount"),
   @JsonSubTypes.Type(value = ShowAccounts.class, name = "showAccounts"),
   @JsonSubTypes.Type(value = ResetPassword.class, name = "resetPassword"),
-  @JsonSubTypes.Type(value = DeleteAccount.class, name = "deleteAccount")
+  @JsonSubTypes.Type(value = DeleteAccount.class, name = "deleteAccount"),
+  @JsonSubTypes.Type(value = ShowSiteSettings.class, name = "showSiteSettings"),
+  @JsonSubTypes.Type(value = SwitchTestRound.class, name = "switchTestRound")
 })
 public sealed interface ClientMessage
     permits OpenRoom,
@@ -90,4 +92,6 @@ public sealed interface ClientMessage
         DeleteOwnAccount,
         ShowAccounts,
         ResetPassword,
-        DeleteAccount {}
+        DeleteAccount,
+        ShowSiteSettings,
+        SwitchTestRound {}

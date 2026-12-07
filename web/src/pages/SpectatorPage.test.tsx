@@ -19,7 +19,13 @@ const lobbySeenByAScreen: RoomView = {
   look: 'primetime',
   playlist: [],
   roundTypes: [
-    { id: 'testRound', name: 'Testrunde', defaultSettings: { points: 10 }, settingsChoices: null },
+    {
+      id: 'testRound',
+      name: 'Testrunde',
+      defaultSettings: { points: 10 },
+      settingsChoices: null,
+      offered: true,
+    },
   ],
   teams: [
     {

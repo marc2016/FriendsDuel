@@ -134,5 +134,12 @@ test('two rooms that play the same evening, one in Primetime and one in Comic-Po
   expect(inPrimetime.secondsOfTheFirstRoundStartBand).toBe(2)
   expect(inPrimetime.timeLimits.length).toBeGreaterThanOrEqual(2)
   expect(inPrimetime.scores).toEqual(['Rot 0', 'Blau 30'])
-  expect(inComicPop).toEqual(inPrimetime)
+  const { timeLimits: timeLimitsInComicPop, ...restInComicPop } = inComicPop
+  const { timeLimits: timeLimitsInPrimetime, ...restInPrimetime } = inPrimetime
+  expect(restInComicPop).toEqual(restInPrimetime)
+  expect(timeLimitsInComicPop).toHaveLength(timeLimitsInPrimetime.length)
+  timeLimitsInComicPop.forEach((seconds, round) => {
+    // The first second shown depends on how late the television renders the round.
+    expect(Math.abs(seconds - timeLimitsInPrimetime[round])).toBeLessThanOrEqual(1)
+  })
 })

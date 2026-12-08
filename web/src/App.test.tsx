@@ -2090,6 +2090,90 @@ describe('App', () => {
     }
   })
 
+  it('asks the server for the settings again once signed in again after a lost connection and allows saving the key again', async () => {
+    const user = userEvent.setup()
+    window.history.replaceState(null, '', '/admin')
+    render(<App />)
+    await user.type(screen.getByLabelText('Geheimnis'), 'Sesam öffne dich')
+    await user.click(screen.getByRole('button', { name: 'Anmelden' }))
+    act(() => FakeWebSocket.latest.receive({ type: 'roomOverview', rooms: [] }))
+    act(() =>
+      FakeWebSocket.latest.receive({
+        type: 'siteSettingsView',
+        tmdbApiKeySet: false,
+        testRoundEnabled: false,
+      }),
+    )
+    await user.type(screen.getByLabelText('TMDB-API-Schlüssel'), '0123456789abcdef')
+    await user.click(screen.getByRole('button', { name: 'Speichern' }))
+    vi.useFakeTimers()
+    try {
+      act(() => FakeWebSocket.latest.fail())
+      act(() => vi.advanceTimersByTime(RECONNECT_DELAY_MILLIS))
+      act(() => FakeWebSocket.latest.open())
+
+      act(() => FakeWebSocket.latest.receive({ type: 'roomOverview', rooms: [] }))
+
+      expect(FakeWebSocket.latest.sent).toContainEqual({ type: 'showSiteSettings' })
+      expect(screen.getByRole('button', { name: 'Speichern' })).toBeEnabled()
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('tells nothing about a new password that could not be sent once the accounts arrive after reconnecting', async () => {
+    const user = userEvent.setup()
+    window.history.replaceState(null, '', '/admin')
+    render(<App />)
+    await user.type(screen.getByLabelText('Geheimnis'), 'Sesam öffne dich')
+    await user.click(screen.getByRole('button', { name: 'Anmelden' }))
+    act(() => FakeWebSocket.latest.receive({ type: 'roomOverview', rooms: [] }))
+    act(() => FakeWebSocket.latest.receive({ type: 'accountOverview', accounts: [MARC_L] }))
+    act(() => FakeWebSocket.latest.fail())
+    const account = screen.getByRole('region', { name: 'Konto marc_l' })
+    await user.click(within(account).getByRole('button', { name: 'Passwort zurücksetzen' }))
+    await user.type(within(account).getByLabelText('Neues Passwort'), 'neues-pw9')
+    await user.click(within(account).getByRole('button', { name: 'Festlegen' }))
+    vi.useFakeTimers()
+    try {
+      act(() => vi.advanceTimersByTime(RECONNECT_DELAY_MILLIS))
+      act(() => FakeWebSocket.latest.open())
+      act(() => FakeWebSocket.latest.receive({ type: 'roomOverview', rooms: [] }))
+
+      act(() => FakeWebSocket.latest.receive({ type: 'accountOverview', accounts: [MARC_L] }))
+
+      expect(screen.queryByRole('status')).not.toBeInTheDocument()
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('tells nothing about a deletion left unanswered by a lost connection once the accounts arrive after reconnecting', async () => {
+    const user = userEvent.setup()
+    window.history.replaceState(null, '', '/admin')
+    render(<App />)
+    await user.type(screen.getByLabelText('Geheimnis'), 'Sesam öffne dich')
+    await user.click(screen.getByRole('button', { name: 'Anmelden' }))
+    act(() => FakeWebSocket.latest.receive({ type: 'roomOverview', rooms: [] }))
+    act(() => FakeWebSocket.latest.receive({ type: 'accountOverview', accounts: [MARC_L] }))
+    const account = screen.getByRole('region', { name: 'Konto marc_l' })
+    await user.click(within(account).getByRole('button', { name: 'Löschen' }))
+    await user.click(within(account).getByRole('button', { name: 'Ja, löschen' }))
+    vi.useFakeTimers()
+    try {
+      act(() => FakeWebSocket.latest.fail())
+      act(() => vi.advanceTimersByTime(RECONNECT_DELAY_MILLIS))
+      act(() => FakeWebSocket.latest.open())
+      act(() => FakeWebSocket.latest.receive({ type: 'roomOverview', rooms: [] }))
+
+      act(() => FakeWebSocket.latest.receive({ type: 'accountOverview', accounts: [MARC_L] }))
+
+      expect(screen.queryByRole('status')).not.toBeInTheDocument()
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
   it('marks the overview of the admin area as not current while the connection is lost', async () => {
     const user = userEvent.setup()
     window.history.replaceState(null, '', '/admin')

@@ -11,6 +11,7 @@ import de.friendsduel.siteadmin.TestSiteSettings;
 import java.time.Duration;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicReference;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -416,6 +417,59 @@ class MoviePoolTest {
     assertThat(pool.pick(POPULAR, 5, 1)).isEmpty();
     assertThat(tmdb.discoverQueries()).hasSize(requestsBefore);
     assertThat(log).doesNotContain("no movies loaded");
+  }
+
+  @Test
+  void moviesOfALoadStillRunningWhenTheKeyIsRemovedAreDiscarded() {
+    tmdb.offerPopular(FakeTmdb.movies(1, 5));
+    SiteSettings settings = TestSiteSettings.withTmdbApiKey("test-key");
+    var pool = new AtomicReference<MoviePool>();
+    var client =
+        new TmdbClient(settings, tmdb.apiUrl(), tmdb.imageUrl()) {
+          @Override
+          public List<Movie> discover(MovieSelection selection, int page) {
+            List<Movie> movies = super.discover(selection, page);
+            if (page == 3 && settings.tmdbApiKey().isPresent()) {
+              settings.removeTmdbApiKey();
+              pool.get().followTheTmdbKey();
+            }
+            return movies;
+          }
+        };
+    pool.set(new MoviePool(client, settings, time, time));
+
+    time.advanceBy(Duration.ZERO);
+
+    assertThat(pool.get().pick(POPULAR, 5, 1)).isEmpty();
+  }
+
+  @Test
+  void moviesOfALoadStillRunningWhenTheKeyIsReplacedAreNeverPicked() {
+    tmdb.offerPopular(FakeTmdb.movies(1, 5));
+    SiteSettings settings = TestSiteSettings.withTmdbApiKey("test-key");
+    var pool = new AtomicReference<MoviePool>();
+    var client =
+        new TmdbClient(settings, tmdb.apiUrl(), tmdb.imageUrl()) {
+          @Override
+          public List<Movie> discover(MovieSelection selection, int page) {
+            List<Movie> movies = super.discover(selection, page);
+            if (page == 3 && settings.tmdbApiKey().orElseThrow().equals("test-key")) {
+              tmdb.offerPopular(FakeTmdb.movies(11, 5));
+              settings.saveTmdbApiKey("other-key");
+              pool.get().followTheTmdbKey();
+            }
+            return movies;
+          }
+        };
+    pool.set(new MoviePool(client, settings, time, time));
+    time.advanceBy(Duration.ZERO);
+
+    assertThat(pool.get().pick(POPULAR, 5, 1)).extracting(Movie::id).doesNotContain(1, 2, 3, 4, 5);
+    time.advanceBy(Duration.ZERO);
+
+    assertThat(pool.get().pick(POPULAR, 5, 1))
+        .extracting(Movie::id)
+        .containsOnly(11, 12, 13, 14, 15);
   }
 
   @Test

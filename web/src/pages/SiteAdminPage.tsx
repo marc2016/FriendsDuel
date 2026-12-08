@@ -65,6 +65,7 @@ export function SiteAdminPage({
   const [askedAbout, setAskedAbout] = useState<AskedAbout>()
   const [answeredAccounts, setAnsweredAccounts] = useState(accounts)
   const [answeredSettings, setAnsweredSettings] = useState(siteSettings)
+  const [overviewCurrentBefore, setOverviewCurrentBefore] = useState(overviewCurrent)
   const askedAboutTmdbApiKey = askedAbout === 'tmdbApiKeySave' || askedAbout === 'tmdbApiKeyRemoval'
   // Accounts sent anew answer the question, so a later problem belongs to the rooms again.
   if (accounts !== answeredAccounts) {
@@ -75,6 +76,11 @@ export function SiteAdminPage({
   if (siteSettings !== answeredSettings) {
     setAnsweredSettings(siteSettings)
     if (askedAboutTmdbApiKey) setAskedAbout(undefined)
+  }
+  // A lost connection never answers the question about the key.
+  if (overviewCurrent !== overviewCurrentBefore) {
+    setOverviewCurrentBefore(overviewCurrent)
+    if (!overviewCurrent && askedAboutTmdbApiKey && problem === undefined) setAskedAbout(undefined)
   }
   const askedAboutAccount = typeof askedAbout === 'object' ? askedAbout.account : undefined
 
@@ -97,6 +103,7 @@ export function SiteAdminPage({
           />
           <Accounts
             accounts={accounts}
+            overviewCurrent={overviewCurrent}
             notice={accountNotice}
             askedAboutAccount={askedAboutAccount}
             problem={problem}
@@ -112,6 +119,7 @@ export function SiteAdminPage({
           />
           <Settings
             siteSettings={siteSettings}
+            overviewCurrent={overviewCurrent}
             onShowSiteSettings={onShowSiteSettings}
             checkingTmdbApiKey={askedAbout === 'tmdbApiKeySave' && problem === undefined}
             problem={askedAboutTmdbApiKey ? problem : undefined}
@@ -231,6 +239,7 @@ function RoomCard({ room, onClose }: { room: RoomSummaryView; onClose: () => voi
 
 function Accounts({
   accounts,
+  overviewCurrent,
   notice,
   askedAboutAccount,
   problem,
@@ -239,11 +248,16 @@ function Accounts({
   onDeleteAccount,
 }: Pick<
   SiteAdminPageProps,
-  'accounts' | 'problem' | 'onShowAccounts' | 'onResetPassword' | 'onDeleteAccount'
+  | 'accounts'
+  | 'overviewCurrent'
+  | 'problem'
+  | 'onShowAccounts'
+  | 'onResetPassword'
+  | 'onDeleteAccount'
 > & { notice?: string; askedAboutAccount?: string }) {
   useEffect(() => {
-    onShowAccounts()
-  }, [onShowAccounts])
+    if (overviewCurrent) onShowAccounts()
+  }, [overviewCurrent, onShowAccounts])
 
   return (
     <section aria-labelledby="accounts" className="flex flex-col gap-4">
@@ -372,6 +386,7 @@ function PasswordReset({
 
 function Settings({
   siteSettings,
+  overviewCurrent,
   checkingTmdbApiKey,
   problem,
   onShowSiteSettings,
@@ -386,11 +401,11 @@ function Settings({
   | 'onSaveTmdbApiKey'
   | 'onRemoveTmdbApiKey'
   | 'onSwitchTestRound'
-> & { checkingTmdbApiKey: boolean }) {
+> & { overviewCurrent: boolean; checkingTmdbApiKey: boolean }) {
   const testRoundId = useId()
   useEffect(() => {
-    onShowSiteSettings()
-  }, [onShowSiteSettings])
+    if (overviewCurrent) onShowSiteSettings()
+  }, [overviewCurrent, onShowSiteSettings])
 
   return (
     <section aria-labelledby="settings" className="flex flex-col gap-4">
@@ -400,6 +415,7 @@ function Settings({
       {siteSettings && (
         <TmdbApiKey
           siteSettings={siteSettings}
+          connected={overviewCurrent}
           checking={checkingTmdbApiKey}
           problem={problem}
           onSave={onSaveTmdbApiKey}
@@ -433,12 +449,14 @@ function Settings({
 
 function TmdbApiKey({
   siteSettings,
+  connected,
   checking,
   problem,
   onSave,
   onRemove,
 }: {
   siteSettings: SiteSettingsView
+  connected: boolean
   checking: boolean
   problem?: string
   onSave: (apiKey: string) => void
@@ -475,11 +493,11 @@ function TmdbApiKey({
         autoComplete="off"
       />
       <div className="flex flex-wrap gap-3">
-        <Button type="submit" disabled={checking}>
+        <Button type="submit" disabled={checking || !connected}>
           Speichern
         </Button>
         {siteSettings.tmdbApiKeySet && (
-          <Button type="button" variant="outline" onClick={onRemove}>
+          <Button type="button" variant="outline" disabled={!connected} onClick={onRemove}>
             Entfernen
           </Button>
         )}

@@ -297,6 +297,27 @@ describe('SiteAdminPage', () => {
     expect(onShowAccounts).toHaveBeenCalledOnce()
   })
 
+  it('asks for the accounts again once the overview is current again after a lost connection', () => {
+    const onShowAccounts = vi.fn()
+    const page = (overviewCurrent: boolean) => (
+      <SiteAdminPage
+        rooms={[]}
+        overviewCurrent={overviewCurrent}
+        onSignIn={() => {}}
+        onCloseRoom={() => {}}
+        {...ACCOUNT_CONTROLS}
+        {...SETTINGS_CONTROLS}
+        onShowAccounts={onShowAccounts}
+      />
+    )
+    const { rerender } = render(page(true))
+    rerender(page(false))
+
+    rerender(page(true))
+
+    expect(onShowAccounts).toHaveBeenCalledTimes(2)
+  })
+
   it('does not ask for the accounts before the site admin is signed in', () => {
     const onShowAccounts = vi.fn()
     render(
@@ -514,6 +535,27 @@ describe('SiteAdminPage', () => {
     expect(screen.getByRole('heading', { name: 'Einstellungen' })).toBeVisible()
   })
 
+  it('asks for the settings again once the overview is current again after a lost connection', () => {
+    const onShowSiteSettings = vi.fn()
+    const page = (overviewCurrent: boolean) => (
+      <SiteAdminPage
+        rooms={[]}
+        overviewCurrent={overviewCurrent}
+        onSignIn={() => {}}
+        onCloseRoom={() => {}}
+        {...ACCOUNT_CONTROLS}
+        {...SETTINGS_CONTROLS}
+        onShowSiteSettings={onShowSiteSettings}
+      />
+    )
+    const { rerender } = render(page(true))
+    rerender(page(false))
+
+    rerender(page(true))
+
+    expect(onShowSiteSettings).toHaveBeenCalledTimes(2)
+  })
+
   it('shows the test round switched on or off as the server sends it', () => {
     const { rerender } = render(
       <SiteAdminPage
@@ -643,6 +685,75 @@ describe('SiteAdminPage', () => {
     rerender(page(true))
     expect(screen.getByRole('button', { name: 'Speichern' })).toBeEnabled()
     expect(screen.queryByRole('status')).not.toBeInTheDocument()
+  })
+
+  it('no longer locks saving once the connection is back after it was lost while TMDB checked the key', async () => {
+    const user = userEvent.setup()
+    const page = (overviewCurrent: boolean) => (
+      <SiteAdminPage
+        rooms={[]}
+        overviewCurrent={overviewCurrent}
+        siteSettings={NO_KEY_AND_TEST_ROUND_OFF}
+        onSignIn={() => {}}
+        onCloseRoom={() => {}}
+        {...ACCOUNT_CONTROLS}
+        {...SETTINGS_CONTROLS}
+      />
+    )
+    const { rerender } = render(page(true))
+    await user.type(screen.getByLabelText('TMDB-API-Schlüssel'), '0123456789abcdef')
+    await user.click(screen.getByRole('button', { name: 'Speichern' }))
+
+    rerender(page(false))
+    expect(screen.queryByText('TMDB prüft den Schlüssel …')).not.toBeInTheDocument()
+
+    rerender(page(true))
+
+    expect(screen.getByRole('button', { name: 'Speichern' })).toBeEnabled()
+  })
+
+  it('keeps showing why the key was rejected at the field when the connection is lost afterwards', async () => {
+    const user = userEvent.setup()
+    const page = (overviewCurrent: boolean, problem?: string) => (
+      <SiteAdminPage
+        rooms={[]}
+        overviewCurrent={overviewCurrent}
+        problem={problem}
+        siteSettings={NO_KEY_AND_TEST_ROUND_OFF}
+        onSignIn={() => {}}
+        onCloseRoom={() => {}}
+        {...ACCOUNT_CONTROLS}
+        {...SETTINGS_CONTROLS}
+      />
+    )
+    const { rerender } = render(page(true))
+    await user.type(screen.getByLabelText('TMDB-API-Schlüssel'), '0123456789abcdef')
+    await user.click(screen.getByRole('button', { name: 'Speichern' }))
+    rerender(page(true, 'TMDB hat diesen Schlüssel nicht angenommen.'))
+
+    rerender(page(false, 'TMDB hat diesen Schlüssel nicht angenommen.'))
+
+    expect(
+      within(screen.getByRole('form', { name: 'TMDB-Schlüssel' })).getByRole('alert'),
+    ).toHaveTextContent('TMDB hat diesen Schlüssel nicht angenommen.')
+    expect(screen.getAllByRole('alert')).toHaveLength(1)
+  })
+
+  it('offers neither saving nor removing the key while the connection is lost', () => {
+    render(
+      <SiteAdminPage
+        rooms={[]}
+        overviewCurrent={false}
+        siteSettings={{ type: 'siteSettingsView', tmdbApiKeySet: true, testRoundEnabled: false }}
+        onSignIn={() => {}}
+        onCloseRoom={() => {}}
+        {...ACCOUNT_CONTROLS}
+        {...SETTINGS_CONTROLS}
+      />,
+    )
+
+    expect(screen.getByRole('button', { name: 'Speichern' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'Entfernen' })).toBeDisabled()
   })
 
   it('shows why the key was rejected at the field and not at the rooms and allows saving again', async () => {

@@ -72,6 +72,7 @@ export function useSiteAdminConnection() {
       })
       connection.addEventListener('close', () => {
         if (!givenUp) {
+          noticeOnceAnswered.current = undefined
           setOverviewCurrent(false)
           nextAttempt = setTimeout(connect, RECONNECT_DELAY_MILLIS)
         }
@@ -88,7 +89,10 @@ export function useSiteAdminConnection() {
 
   const send = useCallback((message: ClientMessageUnion) => {
     setProblem(undefined)
-    sendOver(socket.current, message, () => setProblem(NO_CONNECTION))
+    sendOver(socket.current, message, () => {
+      noticeOnceAnswered.current = undefined
+      setProblem(NO_CONNECTION)
+    })
   }, [])
 
   const signIn = useCallback(

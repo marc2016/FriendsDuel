@@ -189,11 +189,23 @@ public class MoviePool implements AutoCloseable {
   }
 
   private void load(MovieSelection selection) {
+    Optional<String> key = currentKey();
     var moviesById = new LinkedHashMap<Integer, Movie>();
     for (int page = 1; page <= PAGES; page++) {
       tmdb.discover(selection, page).forEach(movie -> moviesById.putIfAbsent(movie.id(), movie));
     }
-    moviesBySelection.put(selection, List.copyOf(moviesById.values()));
+    keepIfKeyUnchanged(key, selection, List.copyOf(moviesById.values()));
+  }
+
+  private synchronized Optional<String> currentKey() {
+    return keyOfTheMovies;
+  }
+
+  private synchronized void keepIfKeyUnchanged(
+      Optional<String> key, MovieSelection selection, List<Movie> movies) {
+    if (key.equals(keyOfTheMovies)) {
+      moviesBySelection.put(selection, movies);
+    }
   }
 
   @Override

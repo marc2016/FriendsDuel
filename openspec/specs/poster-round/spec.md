@@ -7,22 +7,36 @@ Der Rundentyp „Filmplakate“ zeigt Plakate bekannter Filme aus TMDB erst unke
 ## Requirements
 
 ### Requirement: Verfügbar nur mit TMDB-Schlüssel
-Das System SHALL den Rundentyp „Filmplakate“ in der Auswahl der Rundentypen nur anbieten, wenn der Betreiber einen TMDB-API-Schlüssel eingerichtet hat. Ein leerer oder fehlender Schlüssel SHALL wie kein Schlüssel gelten.
+Das System SHALL den Rundentyp „Filmplakate“ in der Auswahl der Rundentypen nur anbieten, solange ein TMDB-API-Schlüssel eingerichtet ist, ob vom Hauptadmin im Admin-Bereich oder als Startwert in der Server-Konfiguration. Ein leerer oder fehlender Schlüssel SHALL wie kein Schlüssel gelten. Eine Änderung des Schlüssels SHALL ohne Neustart des Servers gelten. Ohne Schlüssel MUST der Server keine Verbindung zur TMDB-API aufbauen.
 
 #### Scenario: Schlüssel eingerichtet
-- **GIVEN** der Server läuft mit einem TMDB-API-Schlüssel
+- **GIVEN** ein TMDB-API-Schlüssel ist eingerichtet
 - **WHEN** der Raum-Admin die Auswahl der Rundentypen öffnet
 - **THEN** kann er „Filmplakate“ in die Playlist aufnehmen
 
 #### Scenario: Kein Schlüssel
-- **GIVEN** der Server läuft ohne TMDB-API-Schlüssel
+- **GIVEN** es ist kein TMDB-API-Schlüssel eingerichtet
 - **WHEN** der Raum-Admin die Auswahl der Rundentypen öffnet
 - **THEN** erscheint „Filmplakate“ dort nicht
+- **AND** der Server fragt die TMDB-API nicht an
 
 #### Scenario: Leerer Schlüssel
 - **GIVEN** die Umgebungsvariable für den TMDB-API-Schlüssel ist gesetzt, aber leer
+- **AND** der Hauptadmin hat keinen Schlüssel gespeichert
 - **WHEN** der Raum-Admin die Auswahl der Rundentypen öffnet
 - **THEN** erscheint „Filmplakate“ dort nicht
+
+#### Scenario: Schlüssel im laufenden Betrieb eingetragen
+- **GIVEN** es ist kein TMDB-API-Schlüssel eingerichtet
+- **WHEN** der Hauptadmin einen gültigen Schlüssel speichert
+- **THEN** kann der Raum-Admin „Filmplakate“ ohne Neustart des Servers in die Playlist aufnehmen
+- **AND** eine danach beginnende Runde „Filmplakate“ zeigt Plakate, sobald der Server die Filme bei TMDB geladen hat
+
+#### Scenario: Schlüssel im laufenden Betrieb entfernt
+- **GIVEN** ein TMDB-API-Schlüssel ist eingerichtet
+- **WHEN** der Hauptadmin den Schlüssel entfernt
+- **THEN** bietet die Auswahl der Rundentypen „Filmplakate“ ohne Neustart nicht mehr an
+- **AND** der Server stellt keine neuen Anfragen an die TMDB-API mehr
 
 ### Requirement: Einstellungen je Playlist-Eintrag
 Das System SHALL für jeden Playlist-Eintrag „Filmplakate“ diese Einstellungen führen, mit Standardwerten in Klammern: Plakate pro Runde (5, erlaubt 1 bis 10), Art des Aufdeckens (verpixelt; wahlweise Kacheln oder beides), Sekunden bis scharf (30, erlaubt 10 bis 90), Hilfe an oder aus (an), Hilfe ab Sekunde (20, höchstens Sekunden bis scharf), Titel in der Hilfe (4, erlaubt 2 bis 6) und Filmauswahl (populäre Filme; wahlweise ein Jahrzehnt oder ein Genre).
@@ -70,7 +84,7 @@ Das System SHALL die Filme einer Runde aus TMDB passend zur Filmauswahl des Eint
 - **THEN** spielt sie diese 3 Plakate
 
 ### Requirement: TMDB nicht erreichbar
-Das System SHALL eine Runde „Filmplakate“, für die keine Filme verfügbar sind, etwa weil TMDB nicht erreichbar ist oder den Schlüssel ablehnt, nach einem für alle sichtbaren Hinweis ohne Punkte beenden. Der Abend SHALL danach wie nach jeder anderen Runde weitergehen.
+Das System SHALL eine Runde „Filmplakate“, für die keine Filme verfügbar sind, etwa weil TMDB nicht erreichbar ist, den Schlüssel ablehnt oder kein Schlüssel mehr eingerichtet ist, nach einem für alle sichtbaren Hinweis ohne Punkte beenden. Der Abend SHALL danach wie nach jeder anderen Runde weitergehen.
 
 #### Scenario: TMDB fällt aus
 - **GIVEN** ein Abend mit einer Runde „Filmplakate“ in der Playlist
@@ -85,6 +99,14 @@ Das System SHALL eine Runde „Filmplakate“, für die keine Filme verfügbar s
 - **WHEN** eine Runde „Filmplakate“ beginnt
 - **THEN** sehen alle Teilnehmer denselben Hinweis
 - **AND** die Runde endet ohne Punkte für ein Team
+
+#### Scenario: Schlüssel entfernt, Eintrag noch in der Playlist
+- **GIVEN** eine Playlist enthält eine Runde „Filmplakate“
+- **AND** der Hauptadmin hat den TMDB-Schlüssel danach entfernt
+- **WHEN** diese Runde beginnt
+- **THEN** sehen alle Teilnehmer denselben Hinweis
+- **AND** die Runde endet ohne Punkte für ein Team
+- **AND** der Ablauf geht mit der Rundenpause oder dem Ergebnis weiter
 
 ### Requirement: Plakat deckt sich schrittweise auf
 Das System SHALL jedes Plakat auf Stufe 0 unkenntlich beginnen und nach je einem Zehntel von „Sekunden bis scharf“ eine Stufe weiter aufdecken: verpixelt mit immer feineren Bildpunkten, als Kacheln mit immer mehr sichtbaren Ausschnitten oder kombiniert. Auf Stufe 10 SHALL das Plakat scharf und vollständig sein. Alle Teilnehmer SHALL dieselbe Stufe zur selben Zeit sehen.
@@ -394,3 +416,12 @@ Das System SHALL eine laufende Runde „Filmplakate“ nach einem Neustart des S
 - **THEN** zeigen alle Geräte das zweite Plakat auf Stufe 6
 - **AND** Ben ist für dieses Plakat weiterhin gesperrt
 - **AND** das Plakat deckt sich mit der verbliebenen Zeit weiter auf
+
+### Requirement: Laufende Runde beim Entfernen des Schlüssels
+Das System SHALL eine Runde „Filmplakate“, die beim Entfernen des TMDB-Schlüssels schon begonnen hat, mit den für sie schon gewählten Filmen zu Ende spielen. Die Bilder ihrer Plakate SHALL weiter erscheinen.
+
+#### Scenario: Schlüssel mitten in der Runde entfernt
+- **GIVEN** eine Runde „Filmplakate“ mit 5 Plakaten läuft, und das zweite Plakat wird gerade aufgedeckt
+- **WHEN** der Hauptadmin den TMDB-Schlüssel entfernt
+- **THEN** wird das zweite Plakat weiter aufgedeckt
+- **AND** die Runde spielt alle 5 Plakate und vergibt die Punkte wie sonst

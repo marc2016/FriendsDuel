@@ -2,6 +2,8 @@
 
 Ein Spieleabend für zwei Teams im Browser: Jemand eröffnet einen Raum, die anderen kommen per Link oder Code dazu, jeder spielt am eigenen Handy.
 
+Jedes Spiel soll, wo es geht, online (jeder an seinem Gerät) und am Tisch (ein Fernseher für alle, das Handy als Steuerung) spielbar sein; siehe [Spielmodi](docs/spielmodi.md).
+
 ## Aufbau
 
 ```

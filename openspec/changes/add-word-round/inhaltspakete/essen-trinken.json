@@ -1,0 +1,3186 @@
+{
+  "pack": "essen-trinken",
+  "name": "Essen & Trinken",
+  "language": "de",
+  "reviewed": false,
+  "categories": [
+    {
+      "id": "slf-et-obst-gemuese",
+      "name": "Obst oder Gemüse",
+      "description": "Obst, Gemüse, Salate und Hülsenfrüchte",
+      "letters": [
+        {
+          "letter": "A",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-et-obst-gemuese-0001",
+              "text": "Ananas",
+              "likely": true
+            },
+            {
+              "id": "slf-et-obst-gemuese-0002",
+              "text": "Apfel",
+              "likely": true
+            },
+            {
+              "id": "slf-et-obst-gemuese-0003",
+              "text": "Aubergine",
+              "likely": true
+            },
+            {
+              "id": "slf-et-obst-gemuese-0004",
+              "text": "Apfelsine",
+              "likely": false
+            },
+            {
+              "id": "slf-et-obst-gemuese-0005",
+              "text": "Aprikose",
+              "likely": false
+            },
+            {
+              "id": "slf-et-obst-gemuese-0006",
+              "text": "Artischocke",
+              "likely": false
+            },
+            {
+              "id": "slf-et-obst-gemuese-0007",
+              "text": "Avocado",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "B",
+          "difficulty": "leicht",
+          "answers": [
+            {
+              "id": "slf-et-obst-gemuese-0008",
+              "text": "Banane",
+              "likely": true
+            },
+            {
+              "id": "slf-et-obst-gemuese-0009",
+              "text": "Birne",
+              "likely": true
+            },
+            {
+              "id": "slf-et-obst-gemuese-0010",
+              "text": "Brokkoli",
+              "variants": [
+                "Broccoli"
+              ],
+              "likely": true
+            },
+            {
+              "id": "slf-et-obst-gemuese-0011",
+              "text": "Bärlauch",
+              "likely": false,
+              "uncertain": true
+            },
+            {
+              "id": "slf-et-obst-gemuese-0012",
+              "text": "Bataviasalat",
+              "likely": false
+            },
+            {
+              "id": "slf-et-obst-gemuese-0013",
+              "text": "Blaubeere",
+              "likely": false
+            },
+            {
+              "id": "slf-et-obst-gemuese-0014",
+              "text": "Blumenkohl",
+              "likely": false
+            },
+            {
+              "id": "slf-et-obst-gemuese-0015",
+              "text": "Blutorange",
+              "likely": false
+            },
+            {
+              "id": "slf-et-obst-gemuese-0016",
+              "text": "Bohne",
+              "likely": false
+            },
+            {
+              "id": "slf-et-obst-gemuese-0017",
+              "text": "Brombeere",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "D",
+          "difficulty": "schwer",
+          "answers": [
+            {
+              "id": "slf-et-obst-gemuese-0018",
+              "text": "Dattel",
+              "likely": true
+            },
+            {
+              "id": "slf-et-obst-gemuese-0019",
+              "text": "Dill",
+              "likely": false,
+              "uncertain": true
+            },
+            {
+              "id": "slf-et-obst-gemuese-0020",
+              "text": "Drachenfrucht",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "E",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-et-obst-gemuese-0021",
+              "text": "Erbse",
+              "likely": true
+            },
+            {
+              "id": "slf-et-obst-gemuese-0022",
+              "text": "Erdbeere",
+              "likely": true
+            },
+            {
+              "id": "slf-et-obst-gemuese-0023",
+              "text": "Eisbergsalat",
+              "likely": false
+            },
+            {
+              "id": "slf-et-obst-gemuese-0024",
+              "text": "Endivie",
+              "likely": false
+            },
+            {
+              "id": "slf-et-obst-gemuese-0025",
+              "text": "Erdnuss",
+              "likely": false,
+              "uncertain": true
+            }
+          ]
+        },
+        {
+          "letter": "F",
+          "difficulty": "schwer",
+          "answers": [
+            {
+              "id": "slf-et-obst-gemuese-0026",
+              "text": "Feige",
+              "likely": true
+            },
+            {
+              "id": "slf-et-obst-gemuese-0027",
+              "text": "Feldsalat",
+              "likely": false
+            },
+            {
+              "id": "slf-et-obst-gemuese-0028",
+              "text": "Fenchel",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "G",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-et-obst-gemuese-0029",
+              "text": "Grapefruit",
+              "likely": true
+            },
+            {
+              "id": "slf-et-obst-gemuese-0030",
+              "text": "Gurke",
+              "likely": true
+            },
+            {
+              "id": "slf-et-obst-gemuese-0031",
+              "text": "Granatapfel",
+              "likely": false
+            },
+            {
+              "id": "slf-et-obst-gemuese-0032",
+              "text": "Grüne Bohne",
+              "likely": false,
+              "uncertain": true
+            },
+            {
+              "id": "slf-et-obst-gemuese-0033",
+              "text": "Grünkohl",
+              "likely": false
+            },
+            {
+              "id": "slf-et-obst-gemuese-0034",
+              "text": "Guave",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "H",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-et-obst-gemuese-0035",
+              "text": "Himbeere",
+              "likely": true
+            },
+            {
+              "id": "slf-et-obst-gemuese-0036",
+              "text": "Hagebutte",
+              "likely": false
+            },
+            {
+              "id": "slf-et-obst-gemuese-0037",
+              "text": "Haselnuss",
+              "likely": false,
+              "uncertain": true
+            },
+            {
+              "id": "slf-et-obst-gemuese-0038",
+              "text": "Heidelbeere",
+              "likely": false
+            },
+            {
+              "id": "slf-et-obst-gemuese-0039",
+              "text": "Holunderbeere",
+              "likely": false
+            },
+            {
+              "id": "slf-et-obst-gemuese-0040",
+              "text": "Honigmelone",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "I",
+          "difficulty": "zu wenig",
+          "answers": [
+            {
+              "id": "slf-et-obst-gemuese-0041",
+              "text": "Ingwer",
+              "likely": true,
+              "uncertain": true
+            },
+            {
+              "id": "slf-et-obst-gemuese-0042",
+              "text": "Ingwerknolle",
+              "likely": false,
+              "uncertain": true
+            }
+          ]
+        },
+        {
+          "letter": "J",
+          "difficulty": "schwer",
+          "answers": [
+            {
+              "id": "slf-et-obst-gemuese-0043",
+              "text": "Johannisbeere",
+              "likely": true
+            },
+            {
+              "id": "slf-et-obst-gemuese-0044",
+              "text": "Jackfrucht",
+              "likely": false
+            },
+            {
+              "id": "slf-et-obst-gemuese-0045",
+              "text": "Jostabeere",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "K",
+          "difficulty": "leicht",
+          "answers": [
+            {
+              "id": "slf-et-obst-gemuese-0046",
+              "text": "Kartoffel",
+              "likely": true
+            },
+            {
+              "id": "slf-et-obst-gemuese-0047",
+              "text": "Kirsche",
+              "likely": true
+            },
+            {
+              "id": "slf-et-obst-gemuese-0048",
+              "text": "Kiwi",
+              "likely": true
+            },
+            {
+              "id": "slf-et-obst-gemuese-0049",
+              "text": "Kaki",
+              "likely": false
+            },
+            {
+              "id": "slf-et-obst-gemuese-0050",
+              "text": "Kaktusfeige",
+              "likely": false
+            },
+            {
+              "id": "slf-et-obst-gemuese-0051",
+              "text": "Karambole",
+              "likely": false
+            },
+            {
+              "id": "slf-et-obst-gemuese-0052",
+              "text": "Karotte",
+              "likely": false
+            },
+            {
+              "id": "slf-et-obst-gemuese-0053",
+              "text": "Kichererbse",
+              "likely": false
+            },
+            {
+              "id": "slf-et-obst-gemuese-0054",
+              "text": "Kidneybohne",
+              "likely": false
+            },
+            {
+              "id": "slf-et-obst-gemuese-0055",
+              "text": "Knoblauch",
+              "likely": false
+            },
+            {
+              "id": "slf-et-obst-gemuese-0056",
+              "text": "Kohlrabi",
+              "likely": false
+            },
+            {
+              "id": "slf-et-obst-gemuese-0057",
+              "text": "Kokosnuss",
+              "likely": false
+            },
+            {
+              "id": "slf-et-obst-gemuese-0058",
+              "text": "Kopfsalat",
+              "likely": false
+            },
+            {
+              "id": "slf-et-obst-gemuese-0059",
+              "text": "Kresse",
+              "likely": false
+            },
+            {
+              "id": "slf-et-obst-gemuese-0060",
+              "text": "Kürbis",
+              "likely": false
+            },
+            {
+              "id": "slf-et-obst-gemuese-0061",
+              "text": "Kumquat",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "L",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-et-obst-gemuese-0062",
+              "text": "Limette",
+              "likely": true
+            },
+            {
+              "id": "slf-et-obst-gemuese-0063",
+              "text": "Linse",
+              "likely": true
+            },
+            {
+              "id": "slf-et-obst-gemuese-0064",
+              "text": "Lauch",
+              "likely": false
+            },
+            {
+              "id": "slf-et-obst-gemuese-0065",
+              "text": "Litschi",
+              "likely": false
+            },
+            {
+              "id": "slf-et-obst-gemuese-0066",
+              "text": "Lollo rosso",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "M",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-et-obst-gemuese-0067",
+              "text": "Mandarine",
+              "likely": true
+            },
+            {
+              "id": "slf-et-obst-gemuese-0068",
+              "text": "Mango",
+              "likely": true
+            },
+            {
+              "id": "slf-et-obst-gemuese-0069",
+              "text": "Möhre",
+              "likely": true
+            },
+            {
+              "id": "slf-et-obst-gemuese-0070",
+              "text": "Mais",
+              "likely": false
+            },
+            {
+              "id": "slf-et-obst-gemuese-0071",
+              "text": "Mangold",
+              "likely": false
+            },
+            {
+              "id": "slf-et-obst-gemuese-0072",
+              "text": "Maracuja",
+              "likely": false
+            },
+            {
+              "id": "slf-et-obst-gemuese-0073",
+              "text": "Maronen",
+              "variants": [
+                "Marone"
+              ],
+              "likely": false
+            },
+            {
+              "id": "slf-et-obst-gemuese-0074",
+              "text": "Melone",
+              "likely": false
+            },
+            {
+              "id": "slf-et-obst-gemuese-0075",
+              "text": "Mirabelle",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "N",
+          "difficulty": "zu wenig",
+          "answers": [
+            {
+              "id": "slf-et-obst-gemuese-0076",
+              "text": "Nektarine",
+              "likely": true
+            },
+            {
+              "id": "slf-et-obst-gemuese-0077",
+              "text": "Nashi-Birne",
+              "likely": false,
+              "uncertain": true
+            }
+          ]
+        },
+        {
+          "letter": "O",
+          "difficulty": "schwer",
+          "answers": [
+            {
+              "id": "slf-et-obst-gemuese-0078",
+              "text": "Orange",
+              "likely": true
+            },
+            {
+              "id": "slf-et-obst-gemuese-0079",
+              "text": "Okra",
+              "likely": false
+            },
+            {
+              "id": "slf-et-obst-gemuese-0080",
+              "text": "Oliven",
+              "variants": [
+                "Olive"
+              ],
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "P",
+          "difficulty": "leicht",
+          "answers": [
+            {
+              "id": "slf-et-obst-gemuese-0081",
+              "text": "Paprika",
+              "likely": true
+            },
+            {
+              "id": "slf-et-obst-gemuese-0082",
+              "text": "Pfirsich",
+              "likely": true
+            },
+            {
+              "id": "slf-et-obst-gemuese-0083",
+              "text": "Pflaume",
+              "likely": true
+            },
+            {
+              "id": "slf-et-obst-gemuese-0084",
+              "text": "Papaya",
+              "likely": false
+            },
+            {
+              "id": "slf-et-obst-gemuese-0085",
+              "text": "Pastinake",
+              "likely": false
+            },
+            {
+              "id": "slf-et-obst-gemuese-0086",
+              "text": "Petersilienwurzel",
+              "likely": false
+            },
+            {
+              "id": "slf-et-obst-gemuese-0087",
+              "text": "Physalis",
+              "likely": false
+            },
+            {
+              "id": "slf-et-obst-gemuese-0088",
+              "text": "Pilze",
+              "likely": false,
+              "uncertain": true
+            },
+            {
+              "id": "slf-et-obst-gemuese-0089",
+              "text": "Pomelo",
+              "likely": false
+            },
+            {
+              "id": "slf-et-obst-gemuese-0090",
+              "text": "Porree",
+              "likely": false
+            },
+            {
+              "id": "slf-et-obst-gemuese-0091",
+              "text": "Preiselbeere",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "R",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-et-obst-gemuese-0092",
+              "text": "Radieschen",
+              "likely": true
+            },
+            {
+              "id": "slf-et-obst-gemuese-0093",
+              "text": "Rotkohl",
+              "likely": true
+            },
+            {
+              "id": "slf-et-obst-gemuese-0094",
+              "text": "Rettich",
+              "likely": false
+            },
+            {
+              "id": "slf-et-obst-gemuese-0095",
+              "text": "Rhabarber",
+              "likely": false
+            },
+            {
+              "id": "slf-et-obst-gemuese-0096",
+              "text": "Romanesco",
+              "likely": false
+            },
+            {
+              "id": "slf-et-obst-gemuese-0097",
+              "text": "Rosenkohl",
+              "likely": false
+            },
+            {
+              "id": "slf-et-obst-gemuese-0098",
+              "text": "Rote Bete",
+              "variants": [
+                "Rote Beete"
+              ],
+              "likely": false
+            },
+            {
+              "id": "slf-et-obst-gemuese-0099",
+              "text": "Rucola",
+              "variants": [
+                "Rauke"
+              ],
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "S",
+          "difficulty": "leicht",
+          "answers": [
+            {
+              "id": "slf-et-obst-gemuese-0100",
+              "text": "Salat",
+              "likely": true
+            },
+            {
+              "id": "slf-et-obst-gemuese-0101",
+              "text": "Spinat",
+              "likely": true
+            },
+            {
+              "id": "slf-et-obst-gemuese-0102",
+              "text": "Sauerkirsche",
+              "likely": false
+            },
+            {
+              "id": "slf-et-obst-gemuese-0103",
+              "text": "Schalotte",
+              "likely": false
+            },
+            {
+              "id": "slf-et-obst-gemuese-0104",
+              "text": "Schwarzwurzel",
+              "likely": false
+            },
+            {
+              "id": "slf-et-obst-gemuese-0105",
+              "text": "Sellerie",
+              "likely": false
+            },
+            {
+              "id": "slf-et-obst-gemuese-0106",
+              "text": "Spargel",
+              "likely": false
+            },
+            {
+              "id": "slf-et-obst-gemuese-0107",
+              "text": "Stachelbeere",
+              "likely": false
+            },
+            {
+              "id": "slf-et-obst-gemuese-0108",
+              "text": "Steckrübe",
+              "likely": false
+            },
+            {
+              "id": "slf-et-obst-gemuese-0109",
+              "text": "Sternfrucht",
+              "likely": false
+            },
+            {
+              "id": "slf-et-obst-gemuese-0110",
+              "text": "Süßkartoffel",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "T",
+          "difficulty": "schwer",
+          "answers": [
+            {
+              "id": "slf-et-obst-gemuese-0111",
+              "text": "Tomate",
+              "likely": true
+            },
+            {
+              "id": "slf-et-obst-gemuese-0112",
+              "text": "Topinambur",
+              "likely": false
+            },
+            {
+              "id": "slf-et-obst-gemuese-0113",
+              "text": "Traube",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "U",
+          "difficulty": "zu wenig",
+          "answers": [
+            {
+              "id": "slf-et-obst-gemuese-0114",
+              "text": "Ugli",
+              "likely": true,
+              "uncertain": true
+            }
+          ]
+        },
+        {
+          "letter": "V",
+          "difficulty": "zu wenig",
+          "answers": []
+        },
+        {
+          "letter": "W",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-et-obst-gemuese-0115",
+              "text": "Wassermelone",
+              "likely": true
+            },
+            {
+              "id": "slf-et-obst-gemuese-0116",
+              "text": "Weintraube",
+              "likely": true
+            },
+            {
+              "id": "slf-et-obst-gemuese-0117",
+              "text": "Walnuss",
+              "likely": false,
+              "uncertain": true
+            },
+            {
+              "id": "slf-et-obst-gemuese-0118",
+              "text": "Weißkohl",
+              "likely": false
+            },
+            {
+              "id": "slf-et-obst-gemuese-0119",
+              "text": "Wirsing",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "Z",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-et-obst-gemuese-0120",
+              "text": "Zitrone",
+              "likely": true
+            },
+            {
+              "id": "slf-et-obst-gemuese-0121",
+              "text": "Zucchini",
+              "likely": true
+            },
+            {
+              "id": "slf-et-obst-gemuese-0122",
+              "text": "Zwiebel",
+              "likely": true
+            },
+            {
+              "id": "slf-et-obst-gemuese-0123",
+              "text": "Zuckermais",
+              "likely": false
+            },
+            {
+              "id": "slf-et-obst-gemuese-0124",
+              "text": "Zuckerschote",
+              "likely": false
+            },
+            {
+              "id": "slf-et-obst-gemuese-0125",
+              "text": "Zwetschge",
+              "variants": [
+                "Zwetschke"
+              ],
+              "likely": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slf-et-gericht",
+      "name": "Gericht",
+      "description": "Gerichte und Speisen",
+      "letters": [
+        {
+          "letter": "A",
+          "difficulty": "schwer",
+          "answers": [
+            {
+              "id": "slf-et-gericht-0001",
+              "text": "Auflauf",
+              "likely": true
+            },
+            {
+              "id": "slf-et-gericht-0002",
+              "text": "Arme Ritter",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gericht-0003",
+              "text": "Avocado-Toast",
+              "likely": false,
+              "uncertain": true
+            }
+          ]
+        },
+        {
+          "letter": "B",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-et-gericht-0004",
+              "text": "Bratwurst",
+              "likely": true
+            },
+            {
+              "id": "slf-et-gericht-0005",
+              "text": "Burger",
+              "likely": true
+            },
+            {
+              "id": "slf-et-gericht-0006",
+              "text": "Bami Goreng",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gericht-0007",
+              "text": "Bohneneintopf",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gericht-0008",
+              "text": "Borschtsch",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gericht-0009",
+              "text": "Bouillabaisse",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gericht-0010",
+              "text": "Brathähnchen",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gericht-0011",
+              "text": "Bratkartoffeln",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gericht-0012",
+              "text": "Buletten",
+              "variants": [
+                "Bulette"
+              ],
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "D",
+          "difficulty": "schwer",
+          "answers": [
+            {
+              "id": "slf-et-gericht-0013",
+              "text": "Döner",
+              "variants": [
+                "Döner Kebab"
+              ],
+              "likely": true
+            },
+            {
+              "id": "slf-et-gericht-0014",
+              "text": "Dal",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gericht-0015",
+              "text": "Dampfnudeln",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gericht-0016",
+              "text": "Dim Sum",
+              "likely": false,
+              "uncertain": true
+            }
+          ]
+        },
+        {
+          "letter": "E",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-et-gericht-0017",
+              "text": "Eintopf",
+              "likely": true
+            },
+            {
+              "id": "slf-et-gericht-0018",
+              "text": "Eierkuchen",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gericht-0019",
+              "text": "Enchiladas",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gericht-0020",
+              "text": "Entenbraten",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gericht-0021",
+              "text": "Erbsensuppe",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "F",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-et-gericht-0022",
+              "text": "Fischstäbchen",
+              "likely": true
+            },
+            {
+              "id": "slf-et-gericht-0023",
+              "text": "Frikadelle",
+              "likely": true
+            },
+            {
+              "id": "slf-et-gericht-0024",
+              "text": "Fajitas",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gericht-0025",
+              "text": "Falafel",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gericht-0026",
+              "text": "Fish and Chips",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gericht-0027",
+              "text": "Flammkuchen",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gericht-0028",
+              "text": "Fondue",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gericht-0029",
+              "text": "Frühlingsrolle",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "G",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-et-gericht-0030",
+              "text": "Gulasch",
+              "likely": true
+            },
+            {
+              "id": "slf-et-gericht-0031",
+              "text": "Gyros",
+              "likely": true
+            },
+            {
+              "id": "slf-et-gericht-0032",
+              "text": "Gazpacho",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gericht-0033",
+              "text": "Gemüsepfanne",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gericht-0034",
+              "text": "Germknödel",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gericht-0035",
+              "text": "Geschnetzeltes",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gericht-0036",
+              "text": "Gnocchi",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gericht-0037",
+              "text": "Grünkohl mit Pinkel",
+              "likely": false,
+              "uncertain": true
+            }
+          ]
+        },
+        {
+          "letter": "H",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-et-gericht-0038",
+              "text": "Hühnersuppe",
+              "likely": true
+            },
+            {
+              "id": "slf-et-gericht-0039",
+              "text": "Hackbraten",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gericht-0040",
+              "text": "Hamburger",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gericht-0041",
+              "text": "Himmel und Erde",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gericht-0042",
+              "text": "Hotdog",
+              "variants": [
+                "Hot Dog"
+              ],
+              "likely": false
+            },
+            {
+              "id": "slf-et-gericht-0043",
+              "text": "Hühnerfrikassee",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gericht-0044",
+              "text": "Hummus",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "I",
+          "difficulty": "zu wenig",
+          "answers": [
+            {
+              "id": "slf-et-gericht-0045",
+              "text": "Irish Stew",
+              "likely": true
+            }
+          ]
+        },
+        {
+          "letter": "J",
+          "difficulty": "zu wenig",
+          "answers": [
+            {
+              "id": "slf-et-gericht-0046",
+              "text": "Jägerschnitzel",
+              "likely": true
+            },
+            {
+              "id": "slf-et-gericht-0047",
+              "text": "Jambalaya",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "K",
+          "difficulty": "leicht",
+          "answers": [
+            {
+              "id": "slf-et-gericht-0048",
+              "text": "Käsespätzle",
+              "likely": true
+            },
+            {
+              "id": "slf-et-gericht-0049",
+              "text": "Kartoffelsalat",
+              "likely": true
+            },
+            {
+              "id": "slf-et-gericht-0050",
+              "text": "Königsberger Klopse",
+              "likely": true
+            },
+            {
+              "id": "slf-et-gericht-0051",
+              "text": "Kaiserschmarrn",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gericht-0052",
+              "text": "Kartoffelgratin",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gericht-0053",
+              "text": "Kartoffelpuffer",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gericht-0054",
+              "text": "Kartoffelsuppe",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gericht-0055",
+              "text": "Kassler",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gericht-0056",
+              "text": "Kebab",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gericht-0057",
+              "text": "Klöße",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gericht-0058",
+              "text": "Kohlrouladen",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gericht-0059",
+              "text": "Kroketten",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "L",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-et-gericht-0060",
+              "text": "Lasagne",
+              "likely": true
+            },
+            {
+              "id": "slf-et-gericht-0061",
+              "text": "Labskaus",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gericht-0062",
+              "text": "Leberkäse",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gericht-0063",
+              "text": "Leberknödelsuppe",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gericht-0064",
+              "text": "Linseneintopf",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gericht-0065",
+              "text": "Linsensuppe",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "M",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-et-gericht-0066",
+              "text": "Maultaschen",
+              "likely": true
+            },
+            {
+              "id": "slf-et-gericht-0067",
+              "text": "Matjes",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gericht-0068",
+              "text": "Milchreis",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gericht-0069",
+              "text": "Minestrone",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gericht-0070",
+              "text": "Moussaka",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gericht-0071",
+              "text": "Muscheln",
+              "likely": false,
+              "uncertain": true
+            }
+          ]
+        },
+        {
+          "letter": "N",
+          "difficulty": "schwer",
+          "answers": [
+            {
+              "id": "slf-et-gericht-0072",
+              "text": "Nudelauflauf",
+              "likely": true
+            },
+            {
+              "id": "slf-et-gericht-0073",
+              "text": "Nachos",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gericht-0074",
+              "text": "Nasi Goreng",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gericht-0075",
+              "text": "Nudelsalat",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "O",
+          "difficulty": "zu wenig",
+          "answers": [
+            {
+              "id": "slf-et-gericht-0076",
+              "text": "Omelett",
+              "likely": true
+            },
+            {
+              "id": "slf-et-gericht-0077",
+              "text": "Ofenkartoffel",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "P",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-et-gericht-0078",
+              "text": "Pfannkuchen",
+              "likely": true
+            },
+            {
+              "id": "slf-et-gericht-0079",
+              "text": "Pizza",
+              "likely": true
+            },
+            {
+              "id": "slf-et-gericht-0080",
+              "text": "Pommes",
+              "variants": [
+                "Pommes frites"
+              ],
+              "likely": true
+            },
+            {
+              "id": "slf-et-gericht-0081",
+              "text": "Pad Thai",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gericht-0082",
+              "text": "Paella",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gericht-0083",
+              "text": "Pasta",
+              "likely": false,
+              "uncertain": true
+            },
+            {
+              "id": "slf-et-gericht-0084",
+              "text": "Pellkartoffeln",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gericht-0085",
+              "text": "Pilzrisotto",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "R",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-et-gericht-0086",
+              "text": "Risotto",
+              "likely": true
+            },
+            {
+              "id": "slf-et-gericht-0087",
+              "text": "Rouladen",
+              "variants": [
+                "Rinderrouladen"
+              ],
+              "likely": true
+            },
+            {
+              "id": "slf-et-gericht-0088",
+              "text": "Ratatouille",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gericht-0089",
+              "text": "Ravioli",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gericht-0090",
+              "text": "Reibekuchen",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gericht-0091",
+              "text": "Rinderbraten",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gericht-0092",
+              "text": "Rührei",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "S",
+          "difficulty": "leicht",
+          "answers": [
+            {
+              "id": "slf-et-gericht-0093",
+              "text": "Sauerbraten",
+              "likely": true
+            },
+            {
+              "id": "slf-et-gericht-0094",
+              "text": "Schnitzel",
+              "likely": true
+            },
+            {
+              "id": "slf-et-gericht-0095",
+              "text": "Spaghetti Bolognese",
+              "variants": [
+                "Spaghetti"
+              ],
+              "likely": true
+            },
+            {
+              "id": "slf-et-gericht-0096",
+              "text": "Sauerkraut",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gericht-0097",
+              "text": "Schaschlik",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gericht-0098",
+              "text": "Schweinebraten",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gericht-0099",
+              "text": "Senfeier",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gericht-0100",
+              "text": "Spätzle",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gericht-0101",
+              "text": "Spiegelei",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gericht-0102",
+              "text": "Steak",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gericht-0103",
+              "text": "Strammer Max",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gericht-0104",
+              "text": "Sushi",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "T",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-et-gericht-0105",
+              "text": "Tacos",
+              "likely": true
+            },
+            {
+              "id": "slf-et-gericht-0106",
+              "text": "Tortellini",
+              "likely": true
+            },
+            {
+              "id": "slf-et-gericht-0107",
+              "text": "Tafelspitz",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gericht-0108",
+              "text": "Thunfischsalat",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gericht-0109",
+              "text": "Tomatensuppe",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "U",
+          "difficulty": "zu wenig",
+          "answers": [
+            {
+              "id": "slf-et-gericht-0110",
+              "text": "Ungarisches Gulasch",
+              "likely": false,
+              "uncertain": true
+            }
+          ]
+        },
+        {
+          "letter": "V",
+          "difficulty": "zu wenig",
+          "answers": []
+        },
+        {
+          "letter": "W",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-et-gericht-0111",
+              "text": "Weißwurst",
+              "likely": true
+            },
+            {
+              "id": "slf-et-gericht-0112",
+              "text": "Wiener Schnitzel",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gericht-0113",
+              "text": "Wiener Würstchen",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gericht-0114",
+              "text": "Wok-Gemüse",
+              "likely": false,
+              "uncertain": true
+            },
+            {
+              "id": "slf-et-gericht-0115",
+              "text": "Wrap",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "Z",
+          "difficulty": "schwer",
+          "answers": [
+            {
+              "id": "slf-et-gericht-0116",
+              "text": "Zwiebelkuchen",
+              "likely": true
+            },
+            {
+              "id": "slf-et-gericht-0117",
+              "text": "Zucchinipuffer",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gericht-0118",
+              "text": "Zürcher Geschnetzeltes",
+              "likely": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slf-et-getraenk",
+      "name": "Getränk",
+      "description": "Getränke mit und ohne Alkohol",
+      "letters": [
+        {
+          "letter": "A",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-et-getraenk-0001",
+              "text": "Apfelsaft",
+              "likely": true
+            },
+            {
+              "id": "slf-et-getraenk-0002",
+              "text": "Apfelschorle",
+              "likely": true
+            },
+            {
+              "id": "slf-et-getraenk-0003",
+              "text": "Absinth",
+              "likely": false
+            },
+            {
+              "id": "slf-et-getraenk-0004",
+              "text": "Ale",
+              "likely": false
+            },
+            {
+              "id": "slf-et-getraenk-0005",
+              "text": "Amaretto",
+              "likely": false
+            },
+            {
+              "id": "slf-et-getraenk-0006",
+              "text": "Aperol Spritz",
+              "likely": false
+            },
+            {
+              "id": "slf-et-getraenk-0007",
+              "text": "Ayran",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "B",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-et-getraenk-0008",
+              "text": "Bier",
+              "likely": true
+            },
+            {
+              "id": "slf-et-getraenk-0009",
+              "text": "Buttermilch",
+              "likely": true
+            },
+            {
+              "id": "slf-et-getraenk-0010",
+              "text": "Bananensaft",
+              "likely": false
+            },
+            {
+              "id": "slf-et-getraenk-0011",
+              "text": "Bitter Lemon",
+              "likely": false
+            },
+            {
+              "id": "slf-et-getraenk-0012",
+              "text": "Bowle",
+              "likely": false
+            },
+            {
+              "id": "slf-et-getraenk-0013",
+              "text": "Brause",
+              "likely": false
+            },
+            {
+              "id": "slf-et-getraenk-0014",
+              "text": "Bubble Tea",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "D",
+          "difficulty": "schwer",
+          "answers": [
+            {
+              "id": "slf-et-getraenk-0015",
+              "text": "Dosenbier",
+              "likely": true,
+              "uncertain": true
+            },
+            {
+              "id": "slf-et-getraenk-0016",
+              "text": "Daiquiri",
+              "likely": false
+            },
+            {
+              "id": "slf-et-getraenk-0017",
+              "text": "Diät-Cola",
+              "likely": false,
+              "uncertain": true
+            }
+          ]
+        },
+        {
+          "letter": "E",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-et-getraenk-0018",
+              "text": "Eistee",
+              "likely": true
+            },
+            {
+              "id": "slf-et-getraenk-0019",
+              "text": "Espresso",
+              "likely": true
+            },
+            {
+              "id": "slf-et-getraenk-0020",
+              "text": "Eierlikör",
+              "likely": false
+            },
+            {
+              "id": "slf-et-getraenk-0021",
+              "text": "Eiskaffee",
+              "likely": false
+            },
+            {
+              "id": "slf-et-getraenk-0022",
+              "text": "Energydrink",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "F",
+          "difficulty": "schwer",
+          "answers": [
+            {
+              "id": "slf-et-getraenk-0023",
+              "text": "Fanta",
+              "likely": true,
+              "uncertain": true
+            },
+            {
+              "id": "slf-et-getraenk-0024",
+              "text": "Federweißer",
+              "likely": false
+            },
+            {
+              "id": "slf-et-getraenk-0025",
+              "text": "Fruchtsaft",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "G",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-et-getraenk-0026",
+              "text": "Gin",
+              "likely": true
+            },
+            {
+              "id": "slf-et-getraenk-0027",
+              "text": "Glühwein",
+              "likely": true
+            },
+            {
+              "id": "slf-et-getraenk-0028",
+              "text": "Ginger Ale",
+              "likely": false
+            },
+            {
+              "id": "slf-et-getraenk-0029",
+              "text": "Gin Tonic",
+              "likely": false
+            },
+            {
+              "id": "slf-et-getraenk-0030",
+              "text": "Grog",
+              "likely": false
+            },
+            {
+              "id": "slf-et-getraenk-0031",
+              "text": "Grüntee",
+              "variants": [
+                "Grüner Tee"
+              ],
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "H",
+          "difficulty": "schwer",
+          "answers": [
+            {
+              "id": "slf-et-getraenk-0032",
+              "text": "Heiße Schokolade",
+              "likely": true
+            },
+            {
+              "id": "slf-et-getraenk-0033",
+              "text": "Hefeweizen",
+              "likely": false
+            },
+            {
+              "id": "slf-et-getraenk-0034",
+              "text": "Holundersaft",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "I",
+          "difficulty": "zu wenig",
+          "answers": [
+            {
+              "id": "slf-et-getraenk-0035",
+              "text": "Ingwertee",
+              "likely": true
+            },
+            {
+              "id": "slf-et-getraenk-0036",
+              "text": "Irish Coffee",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "J",
+          "difficulty": "zu wenig",
+          "answers": [
+            {
+              "id": "slf-et-getraenk-0037",
+              "text": "Johannisbeersaft",
+              "likely": true
+            },
+            {
+              "id": "slf-et-getraenk-0038",
+              "text": "Jägermeister",
+              "likely": false,
+              "uncertain": true
+            }
+          ]
+        },
+        {
+          "letter": "K",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-et-getraenk-0039",
+              "text": "Kaffee",
+              "likely": true
+            },
+            {
+              "id": "slf-et-getraenk-0040",
+              "text": "Kakao",
+              "likely": true
+            },
+            {
+              "id": "slf-et-getraenk-0041",
+              "text": "Kirschsaft",
+              "likely": true
+            },
+            {
+              "id": "slf-et-getraenk-0042",
+              "text": "Kamillentee",
+              "likely": false
+            },
+            {
+              "id": "slf-et-getraenk-0043",
+              "text": "Kefir",
+              "likely": false
+            },
+            {
+              "id": "slf-et-getraenk-0044",
+              "text": "Kokoswasser",
+              "likely": false
+            },
+            {
+              "id": "slf-et-getraenk-0045",
+              "text": "Korn",
+              "likely": false
+            },
+            {
+              "id": "slf-et-getraenk-0046",
+              "text": "Kräutertee",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "L",
+          "difficulty": "schwer",
+          "answers": [
+            {
+              "id": "slf-et-getraenk-0047",
+              "text": "Limonade",
+              "likely": true
+            },
+            {
+              "id": "slf-et-getraenk-0048",
+              "text": "Lassi",
+              "likely": false
+            },
+            {
+              "id": "slf-et-getraenk-0049",
+              "text": "Latte macchiato",
+              "likely": false
+            },
+            {
+              "id": "slf-et-getraenk-0050",
+              "text": "Likör",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "M",
+          "difficulty": "leicht",
+          "answers": [
+            {
+              "id": "slf-et-getraenk-0051",
+              "text": "Milch",
+              "likely": true
+            },
+            {
+              "id": "slf-et-getraenk-0052",
+              "text": "Mineralwasser",
+              "likely": true
+            },
+            {
+              "id": "slf-et-getraenk-0053",
+              "text": "Malzbier",
+              "likely": false
+            },
+            {
+              "id": "slf-et-getraenk-0054",
+              "text": "Margarita",
+              "likely": false
+            },
+            {
+              "id": "slf-et-getraenk-0055",
+              "text": "Martini",
+              "likely": false
+            },
+            {
+              "id": "slf-et-getraenk-0056",
+              "text": "Mate",
+              "likely": false
+            },
+            {
+              "id": "slf-et-getraenk-0057",
+              "text": "Met",
+              "likely": false
+            },
+            {
+              "id": "slf-et-getraenk-0058",
+              "text": "Milchshake",
+              "likely": false
+            },
+            {
+              "id": "slf-et-getraenk-0059",
+              "text": "Mojito",
+              "likely": false
+            },
+            {
+              "id": "slf-et-getraenk-0060",
+              "text": "Multivitaminsaft",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "N",
+          "difficulty": "zu wenig",
+          "answers": []
+        },
+        {
+          "letter": "O",
+          "difficulty": "schwer",
+          "answers": [
+            {
+              "id": "slf-et-getraenk-0061",
+              "text": "Orangensaft",
+              "likely": true
+            },
+            {
+              "id": "slf-et-getraenk-0062",
+              "text": "Oolong-Tee",
+              "likely": false
+            },
+            {
+              "id": "slf-et-getraenk-0063",
+              "text": "Ouzo",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "P",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-et-getraenk-0064",
+              "text": "Pfefferminztee",
+              "likely": true
+            },
+            {
+              "id": "slf-et-getraenk-0065",
+              "text": "Pils",
+              "likely": false
+            },
+            {
+              "id": "slf-et-getraenk-0066",
+              "text": "Pina Colada",
+              "likely": false
+            },
+            {
+              "id": "slf-et-getraenk-0067",
+              "text": "Prosecco",
+              "likely": false
+            },
+            {
+              "id": "slf-et-getraenk-0068",
+              "text": "Punsch",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "R",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-et-getraenk-0069",
+              "text": "Rotwein",
+              "likely": true
+            },
+            {
+              "id": "slf-et-getraenk-0070",
+              "text": "Rum",
+              "likely": true
+            },
+            {
+              "id": "slf-et-getraenk-0071",
+              "text": "Radler",
+              "likely": false
+            },
+            {
+              "id": "slf-et-getraenk-0072",
+              "text": "Rooibostee",
+              "likely": false
+            },
+            {
+              "id": "slf-et-getraenk-0073",
+              "text": "Rosé",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "S",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-et-getraenk-0074",
+              "text": "Saft",
+              "likely": true
+            },
+            {
+              "id": "slf-et-getraenk-0075",
+              "text": "Sekt",
+              "likely": true
+            },
+            {
+              "id": "slf-et-getraenk-0076",
+              "text": "Sprudel",
+              "likely": true
+            },
+            {
+              "id": "slf-et-getraenk-0077",
+              "text": "Sake",
+              "likely": false
+            },
+            {
+              "id": "slf-et-getraenk-0078",
+              "text": "Sangria",
+              "likely": false
+            },
+            {
+              "id": "slf-et-getraenk-0079",
+              "text": "Schnaps",
+              "likely": false
+            },
+            {
+              "id": "slf-et-getraenk-0080",
+              "text": "Schorle",
+              "likely": false
+            },
+            {
+              "id": "slf-et-getraenk-0081",
+              "text": "Sherry",
+              "likely": false
+            },
+            {
+              "id": "slf-et-getraenk-0082",
+              "text": "Smoothie",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "T",
+          "difficulty": "schwer",
+          "answers": [
+            {
+              "id": "slf-et-getraenk-0083",
+              "text": "Tee",
+              "likely": true
+            },
+            {
+              "id": "slf-et-getraenk-0084",
+              "text": "Tomatensaft",
+              "likely": true
+            },
+            {
+              "id": "slf-et-getraenk-0085",
+              "text": "Tequila",
+              "likely": false
+            },
+            {
+              "id": "slf-et-getraenk-0086",
+              "text": "Tonic Water",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "U",
+          "difficulty": "zu wenig",
+          "answers": []
+        },
+        {
+          "letter": "V",
+          "difficulty": "zu wenig",
+          "answers": []
+        },
+        {
+          "letter": "W",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-et-getraenk-0087",
+              "text": "Wasser",
+              "likely": true
+            },
+            {
+              "id": "slf-et-getraenk-0088",
+              "text": "Wein",
+              "likely": true
+            },
+            {
+              "id": "slf-et-getraenk-0089",
+              "text": "Weißwein",
+              "likely": true
+            },
+            {
+              "id": "slf-et-getraenk-0090",
+              "text": "Weinschorle",
+              "likely": false
+            },
+            {
+              "id": "slf-et-getraenk-0091",
+              "text": "Weißbier",
+              "likely": false
+            },
+            {
+              "id": "slf-et-getraenk-0092",
+              "text": "Whisky",
+              "likely": false
+            },
+            {
+              "id": "slf-et-getraenk-0093",
+              "text": "Wodka",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "Z",
+          "difficulty": "zu wenig",
+          "answers": [
+            {
+              "id": "slf-et-getraenk-0094",
+              "text": "Zitronenlimonade",
+              "likely": true
+            },
+            {
+              "id": "slf-et-getraenk-0095",
+              "text": "Zitronentee",
+              "likely": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slf-et-suesses",
+      "name": "Süßes oder Gebäck",
+      "description": "Süßigkeiten, Kuchen, Kekse und Desserts",
+      "letters": [
+        {
+          "letter": "A",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-et-suesses-0001",
+              "text": "Apfelkuchen",
+              "likely": true
+            },
+            {
+              "id": "slf-et-suesses-0002",
+              "text": "Apfelstrudel",
+              "likely": true
+            },
+            {
+              "id": "slf-et-suesses-0003",
+              "text": "Aachener Printen",
+              "likely": false,
+              "uncertain": true
+            },
+            {
+              "id": "slf-et-suesses-0004",
+              "text": "Amerikaner",
+              "likely": false
+            },
+            {
+              "id": "slf-et-suesses-0005",
+              "text": "Apfeltasche",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "B",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-et-suesses-0006",
+              "text": "Berliner",
+              "likely": true
+            },
+            {
+              "id": "slf-et-suesses-0007",
+              "text": "Bonbon",
+              "likely": true
+            },
+            {
+              "id": "slf-et-suesses-0008",
+              "text": "Baiser",
+              "likely": false
+            },
+            {
+              "id": "slf-et-suesses-0009",
+              "text": "Baumkuchen",
+              "likely": false
+            },
+            {
+              "id": "slf-et-suesses-0010",
+              "text": "Bienenstich",
+              "likely": false
+            },
+            {
+              "id": "slf-et-suesses-0011",
+              "text": "Brausepulver",
+              "likely": false
+            },
+            {
+              "id": "slf-et-suesses-0012",
+              "text": "Brezel",
+              "likely": false,
+              "uncertain": true
+            },
+            {
+              "id": "slf-et-suesses-0013",
+              "text": "Brownie",
+              "likely": false
+            },
+            {
+              "id": "slf-et-suesses-0014",
+              "text": "Butterkeks",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "D",
+          "difficulty": "schwer",
+          "answers": [
+            {
+              "id": "slf-et-suesses-0015",
+              "text": "Donut",
+              "variants": [
+                "Doughnut"
+              ],
+              "likely": true
+            },
+            {
+              "id": "slf-et-suesses-0016",
+              "text": "Dampfnudel",
+              "likely": false
+            },
+            {
+              "id": "slf-et-suesses-0017",
+              "text": "Dominostein",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "E",
+          "difficulty": "schwer",
+          "answers": [
+            {
+              "id": "slf-et-suesses-0018",
+              "text": "Eis",
+              "likely": true
+            },
+            {
+              "id": "slf-et-suesses-0019",
+              "text": "Eclair",
+              "likely": false
+            },
+            {
+              "id": "slf-et-suesses-0020",
+              "text": "Eierlikörtorte",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "F",
+          "difficulty": "schwer",
+          "answers": [
+            {
+              "id": "slf-et-suesses-0021",
+              "text": "Frankfurter Kranz",
+              "likely": true
+            },
+            {
+              "id": "slf-et-suesses-0022",
+              "text": "Florentiner",
+              "likely": false
+            },
+            {
+              "id": "slf-et-suesses-0023",
+              "text": "Fruchtgummi",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "G",
+          "difficulty": "schwer",
+          "answers": [
+            {
+              "id": "slf-et-suesses-0024",
+              "text": "Gummibärchen",
+              "likely": true
+            },
+            {
+              "id": "slf-et-suesses-0025",
+              "text": "Gebrannte Mandeln",
+              "likely": false
+            },
+            {
+              "id": "slf-et-suesses-0026",
+              "text": "Grießpudding",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "H",
+          "difficulty": "schwer",
+          "answers": [
+            {
+              "id": "slf-et-suesses-0027",
+              "text": "Haribo",
+              "likely": true,
+              "uncertain": true
+            },
+            {
+              "id": "slf-et-suesses-0028",
+              "text": "Hefezopf",
+              "likely": false
+            },
+            {
+              "id": "slf-et-suesses-0029",
+              "text": "Himbeertorte",
+              "likely": false
+            },
+            {
+              "id": "slf-et-suesses-0030",
+              "text": "Honigkuchen",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "I",
+          "difficulty": "zu wenig",
+          "answers": []
+        },
+        {
+          "letter": "J",
+          "difficulty": "zu wenig",
+          "answers": []
+        },
+        {
+          "letter": "K",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-et-suesses-0031",
+              "text": "Käsekuchen",
+              "likely": true
+            },
+            {
+              "id": "slf-et-suesses-0032",
+              "text": "Kaugummi",
+              "likely": true
+            },
+            {
+              "id": "slf-et-suesses-0033",
+              "text": "Keks",
+              "likely": true
+            },
+            {
+              "id": "slf-et-suesses-0034",
+              "text": "Kandis",
+              "likely": false
+            },
+            {
+              "id": "slf-et-suesses-0035",
+              "text": "Karamell",
+              "likely": false
+            },
+            {
+              "id": "slf-et-suesses-0036",
+              "text": "Kokosmakronen",
+              "likely": false
+            },
+            {
+              "id": "slf-et-suesses-0037",
+              "text": "Krapfen",
+              "likely": false
+            },
+            {
+              "id": "slf-et-suesses-0038",
+              "text": "Krokant",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "L",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-et-suesses-0039",
+              "text": "Lakritz",
+              "variants": [
+                "Lakritze"
+              ],
+              "likely": true
+            },
+            {
+              "id": "slf-et-suesses-0040",
+              "text": "Lebkuchen",
+              "likely": true
+            },
+            {
+              "id": "slf-et-suesses-0041",
+              "text": "Linzer Torte",
+              "likely": false
+            },
+            {
+              "id": "slf-et-suesses-0042",
+              "text": "Löffelbiskuit",
+              "likely": false
+            },
+            {
+              "id": "slf-et-suesses-0043",
+              "text": "Lolli",
+              "variants": [
+                "Lutscher"
+              ],
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "M",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-et-suesses-0044",
+              "text": "Marzipan",
+              "likely": true
+            },
+            {
+              "id": "slf-et-suesses-0045",
+              "text": "Muffin",
+              "likely": true
+            },
+            {
+              "id": "slf-et-suesses-0046",
+              "text": "Makrone",
+              "likely": false
+            },
+            {
+              "id": "slf-et-suesses-0047",
+              "text": "Mandelhörnchen",
+              "likely": false
+            },
+            {
+              "id": "slf-et-suesses-0048",
+              "text": "Marmorkuchen",
+              "likely": false
+            },
+            {
+              "id": "slf-et-suesses-0049",
+              "text": "Milchschnitte",
+              "likely": false,
+              "uncertain": true
+            },
+            {
+              "id": "slf-et-suesses-0050",
+              "text": "Mohnkuchen",
+              "likely": false
+            },
+            {
+              "id": "slf-et-suesses-0051",
+              "text": "Mousse au Chocolat",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "N",
+          "difficulty": "schwer",
+          "answers": [
+            {
+              "id": "slf-et-suesses-0052",
+              "text": "Nougat",
+              "likely": true
+            },
+            {
+              "id": "slf-et-suesses-0053",
+              "text": "Nussecke",
+              "likely": false
+            },
+            {
+              "id": "slf-et-suesses-0054",
+              "text": "Nusskuchen",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "O",
+          "difficulty": "zu wenig",
+          "answers": [
+            {
+              "id": "slf-et-suesses-0055",
+              "text": "Obstkuchen",
+              "likely": true
+            },
+            {
+              "id": "slf-et-suesses-0056",
+              "text": "Ostereier",
+              "likely": false,
+              "uncertain": true
+            }
+          ]
+        },
+        {
+          "letter": "P",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-et-suesses-0057",
+              "text": "Pralinen",
+              "variants": [
+                "Praline"
+              ],
+              "likely": true
+            },
+            {
+              "id": "slf-et-suesses-0058",
+              "text": "Pudding",
+              "likely": true
+            },
+            {
+              "id": "slf-et-suesses-0059",
+              "text": "Panna cotta",
+              "likely": false
+            },
+            {
+              "id": "slf-et-suesses-0060",
+              "text": "Pfannkuchen",
+              "likely": false
+            },
+            {
+              "id": "slf-et-suesses-0061",
+              "text": "Pfeffernüsse",
+              "likely": false
+            },
+            {
+              "id": "slf-et-suesses-0062",
+              "text": "Plätzchen",
+              "likely": false
+            },
+            {
+              "id": "slf-et-suesses-0063",
+              "text": "Popcorn",
+              "likely": false
+            },
+            {
+              "id": "slf-et-suesses-0064",
+              "text": "Printen",
+              "likely": false,
+              "uncertain": true
+            }
+          ]
+        },
+        {
+          "letter": "R",
+          "difficulty": "schwer",
+          "answers": [
+            {
+              "id": "slf-et-suesses-0065",
+              "text": "Rote Grütze",
+              "likely": true
+            },
+            {
+              "id": "slf-et-suesses-0066",
+              "text": "Rührkuchen",
+              "likely": false
+            },
+            {
+              "id": "slf-et-suesses-0067",
+              "text": "Rumkugel",
+              "likely": false
+            },
+            {
+              "id": "slf-et-suesses-0068",
+              "text": "Russisch Brot",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "S",
+          "difficulty": "leicht",
+          "answers": [
+            {
+              "id": "slf-et-suesses-0069",
+              "text": "Schokolade",
+              "likely": true
+            },
+            {
+              "id": "slf-et-suesses-0070",
+              "text": "Schwarzwälder Kirschtorte",
+              "likely": true
+            },
+            {
+              "id": "slf-et-suesses-0071",
+              "text": "Sachertorte",
+              "likely": false
+            },
+            {
+              "id": "slf-et-suesses-0072",
+              "text": "Sahnetorte",
+              "likely": false
+            },
+            {
+              "id": "slf-et-suesses-0073",
+              "text": "Schaumkuss",
+              "likely": false
+            },
+            {
+              "id": "slf-et-suesses-0074",
+              "text": "Schokokuss",
+              "likely": false
+            },
+            {
+              "id": "slf-et-suesses-0075",
+              "text": "Spekulatius",
+              "likely": false
+            },
+            {
+              "id": "slf-et-suesses-0076",
+              "text": "Stollen",
+              "likely": false
+            },
+            {
+              "id": "slf-et-suesses-0077",
+              "text": "Streuselkuchen",
+              "likely": false
+            },
+            {
+              "id": "slf-et-suesses-0078",
+              "text": "Strudel",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "T",
+          "difficulty": "schwer",
+          "answers": [
+            {
+              "id": "slf-et-suesses-0079",
+              "text": "Tiramisu",
+              "likely": true
+            },
+            {
+              "id": "slf-et-suesses-0080",
+              "text": "Tarte",
+              "likely": false
+            },
+            {
+              "id": "slf-et-suesses-0081",
+              "text": "Torte",
+              "likely": false
+            },
+            {
+              "id": "slf-et-suesses-0082",
+              "text": "Trüffel",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "U",
+          "difficulty": "zu wenig",
+          "answers": []
+        },
+        {
+          "letter": "V",
+          "difficulty": "zu wenig",
+          "answers": [
+            {
+              "id": "slf-et-suesses-0083",
+              "text": "Vanillekipferl",
+              "likely": true
+            },
+            {
+              "id": "slf-et-suesses-0084",
+              "text": "Vanillepudding",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "W",
+          "difficulty": "schwer",
+          "answers": [
+            {
+              "id": "slf-et-suesses-0085",
+              "text": "Waffel",
+              "likely": true
+            },
+            {
+              "id": "slf-et-suesses-0086",
+              "text": "Weihnachtsplätzchen",
+              "likely": false
+            },
+            {
+              "id": "slf-et-suesses-0087",
+              "text": "Weingummi",
+              "likely": false
+            },
+            {
+              "id": "slf-et-suesses-0088",
+              "text": "Windbeutel",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "Z",
+          "difficulty": "schwer",
+          "answers": [
+            {
+              "id": "slf-et-suesses-0089",
+              "text": "Zimtschnecke",
+              "likely": true
+            },
+            {
+              "id": "slf-et-suesses-0090",
+              "text": "Zuckerwatte",
+              "likely": true
+            },
+            {
+              "id": "slf-et-suesses-0091",
+              "text": "Zitronenkuchen",
+              "likely": false
+            },
+            {
+              "id": "slf-et-suesses-0092",
+              "text": "Zwieback",
+              "likely": false,
+              "uncertain": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slf-et-gewuerz",
+      "name": "Gewürz oder Kraut",
+      "description": "Gewürze und Küchenkräuter",
+      "letters": [
+        {
+          "letter": "A",
+          "difficulty": "zu wenig",
+          "answers": [
+            {
+              "id": "slf-et-gewuerz-0001",
+              "text": "Anis",
+              "likely": true
+            },
+            {
+              "id": "slf-et-gewuerz-0002",
+              "text": "Ajwain",
+              "likely": false,
+              "uncertain": true
+            }
+          ]
+        },
+        {
+          "letter": "B",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-et-gewuerz-0003",
+              "text": "Basilikum",
+              "likely": true
+            },
+            {
+              "id": "slf-et-gewuerz-0004",
+              "text": "Bärlauch",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gewuerz-0005",
+              "text": "Bockshornklee",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gewuerz-0006",
+              "text": "Bohnenkraut",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gewuerz-0007",
+              "text": "Borretsch",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "D",
+          "difficulty": "zu wenig",
+          "answers": [
+            {
+              "id": "slf-et-gewuerz-0008",
+              "text": "Dill",
+              "likely": true
+            }
+          ]
+        },
+        {
+          "letter": "E",
+          "difficulty": "zu wenig",
+          "answers": [
+            {
+              "id": "slf-et-gewuerz-0009",
+              "text": "Estragon",
+              "likely": true
+            }
+          ]
+        },
+        {
+          "letter": "F",
+          "difficulty": "zu wenig",
+          "answers": [
+            {
+              "id": "slf-et-gewuerz-0010",
+              "text": "Fenchelsamen",
+              "variants": [
+                "Fenchel"
+              ],
+              "likely": true
+            }
+          ]
+        },
+        {
+          "letter": "G",
+          "difficulty": "zu wenig",
+          "answers": [
+            {
+              "id": "slf-et-gewuerz-0011",
+              "text": "Gewürznelke",
+              "likely": true,
+              "uncertain": true
+            },
+            {
+              "id": "slf-et-gewuerz-0012",
+              "text": "Galgant",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "H",
+          "difficulty": "zu wenig",
+          "answers": []
+        },
+        {
+          "letter": "I",
+          "difficulty": "zu wenig",
+          "answers": [
+            {
+              "id": "slf-et-gewuerz-0013",
+              "text": "Ingwer",
+              "likely": true
+            }
+          ]
+        },
+        {
+          "letter": "J",
+          "difficulty": "zu wenig",
+          "answers": []
+        },
+        {
+          "letter": "K",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-et-gewuerz-0014",
+              "text": "Kardamom",
+              "likely": true
+            },
+            {
+              "id": "slf-et-gewuerz-0015",
+              "text": "Kapern",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gewuerz-0016",
+              "text": "Kerbel",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gewuerz-0017",
+              "text": "Knoblauch",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gewuerz-0018",
+              "text": "Koriander",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gewuerz-0019",
+              "text": "Kresse",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gewuerz-0020",
+              "text": "Kreuzkümmel",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gewuerz-0021",
+              "text": "Kümmel",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gewuerz-0022",
+              "text": "Kurkuma",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "L",
+          "difficulty": "schwer",
+          "answers": [
+            {
+              "id": "slf-et-gewuerz-0023",
+              "text": "Lorbeer",
+              "variants": [
+                "Lorbeerblatt"
+              ],
+              "likely": true
+            },
+            {
+              "id": "slf-et-gewuerz-0024",
+              "text": "Lavendel",
+              "likely": false,
+              "uncertain": true
+            },
+            {
+              "id": "slf-et-gewuerz-0025",
+              "text": "Liebstöckel",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "M",
+          "difficulty": "schwer",
+          "answers": [
+            {
+              "id": "slf-et-gewuerz-0026",
+              "text": "Minze",
+              "likely": true
+            },
+            {
+              "id": "slf-et-gewuerz-0027",
+              "text": "Muskat",
+              "variants": [
+                "Muskatnuss"
+              ],
+              "likely": true
+            },
+            {
+              "id": "slf-et-gewuerz-0028",
+              "text": "Majoran",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gewuerz-0029",
+              "text": "Meerrettich",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "N",
+          "difficulty": "zu wenig",
+          "answers": [
+            {
+              "id": "slf-et-gewuerz-0030",
+              "text": "Nelke",
+              "likely": false,
+              "uncertain": true
+            }
+          ]
+        },
+        {
+          "letter": "O",
+          "difficulty": "zu wenig",
+          "answers": [
+            {
+              "id": "slf-et-gewuerz-0031",
+              "text": "Oregano",
+              "likely": true
+            }
+          ]
+        },
+        {
+          "letter": "P",
+          "difficulty": "schwer",
+          "answers": [
+            {
+              "id": "slf-et-gewuerz-0032",
+              "text": "Petersilie",
+              "likely": true
+            },
+            {
+              "id": "slf-et-gewuerz-0033",
+              "text": "Pfeffer",
+              "likely": true
+            },
+            {
+              "id": "slf-et-gewuerz-0034",
+              "text": "Paprika",
+              "variants": [
+                "Paprikapulver"
+              ],
+              "likely": false
+            },
+            {
+              "id": "slf-et-gewuerz-0035",
+              "text": "Piment",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "R",
+          "difficulty": "zu wenig",
+          "answers": [
+            {
+              "id": "slf-et-gewuerz-0036",
+              "text": "Rosmarin",
+              "likely": true
+            }
+          ]
+        },
+        {
+          "letter": "S",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-et-gewuerz-0037",
+              "text": "Salbei",
+              "likely": true
+            },
+            {
+              "id": "slf-et-gewuerz-0038",
+              "text": "Salz",
+              "likely": true
+            },
+            {
+              "id": "slf-et-gewuerz-0039",
+              "text": "Safran",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gewuerz-0040",
+              "text": "Schnittlauch",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gewuerz-0041",
+              "text": "Senf",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gewuerz-0042",
+              "text": "Sternanis",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "T",
+          "difficulty": "zu wenig",
+          "answers": [
+            {
+              "id": "slf-et-gewuerz-0043",
+              "text": "Thymian",
+              "likely": true
+            }
+          ]
+        },
+        {
+          "letter": "U",
+          "difficulty": "zu wenig",
+          "answers": []
+        },
+        {
+          "letter": "V",
+          "difficulty": "zu wenig",
+          "answers": [
+            {
+              "id": "slf-et-gewuerz-0044",
+              "text": "Vanille",
+              "likely": true
+            }
+          ]
+        },
+        {
+          "letter": "W",
+          "difficulty": "zu wenig",
+          "answers": [
+            {
+              "id": "slf-et-gewuerz-0045",
+              "text": "Wacholder",
+              "variants": [
+                "Wacholderbeeren"
+              ],
+              "likely": true
+            },
+            {
+              "id": "slf-et-gewuerz-0046",
+              "text": "Waldmeister",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "Z",
+          "difficulty": "schwer",
+          "answers": [
+            {
+              "id": "slf-et-gewuerz-0047",
+              "text": "Zimt",
+              "likely": true
+            },
+            {
+              "id": "slf-et-gewuerz-0048",
+              "text": "Zitronengras",
+              "likely": false
+            },
+            {
+              "id": "slf-et-gewuerz-0049",
+              "text": "Zitronenmelisse",
+              "likely": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

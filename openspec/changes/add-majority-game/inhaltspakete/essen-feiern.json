@@ -2,7 +2,7 @@
   "pack": "essen-feiern",
   "name": "Essen, Trinken & Feiern",
   "language": "de",
-  "reviewed": false,
+  "reviewed": true,
   "questions": [
     {
       "id": "maj-ef-0001",
@@ -342,8 +342,7 @@
           "text": "Schokokuchen",
           "share": 11,
           "variants": [
-            "Schokoladenkuchen",
-            "Brownies"
+            "Schokoladenkuchen"
           ]
         },
         {
@@ -724,8 +723,7 @@
           "text": "Wein",
           "share": 20,
           "variants": [
-            "Flasche Wein",
-            "Sekt"
+            "Flasche Wein"
           ]
         },
         {
@@ -919,8 +917,7 @@
           "text": "Stifte",
           "share": 8,
           "variants": [
-            "Buntstifte",
-            "Radiergummi"
+            "Buntstifte"
           ]
         },
         {
@@ -3579,65 +3576,6 @@
       ]
     },
     {
-      "id": "maj-ef-0063",
-      "question": "Was macht man bei einem Junggesellenabschied?",
-      "difficulty": "schwer",
-      "likelyAnswers": [
-        {
-          "text": "Trinken",
-          "share": 22,
-          "variants": [
-            "Saufen",
-            "Alkohol"
-          ]
-        },
-        {
-          "text": "Bauchladen",
-          "share": 15,
-          "variants": [
-            "Sachen verkaufen",
-            "Schnaps verkaufen"
-          ]
-        },
-        {
-          "text": "Verkleiden",
-          "share": 11,
-          "variants": [
-            "Kostüm",
-            "Lustige Shirts",
-            "T-Shirts"
-          ]
-        },
-        {
-          "text": "Kneipentour",
-          "share": 9,
-          "variants": [
-            "Kneipen",
-            "Bar-Hopping",
-            "Pub Crawl"
-          ]
-        },
-        {
-          "text": "Aufgaben",
-          "share": 6,
-          "variants": [
-            "Challenges",
-            "Mutproben",
-            "Spiele"
-          ]
-        },
-        {
-          "text": "Party",
-          "share": 4,
-          "variants": [
-            "Feiern",
-            "Club",
-            "Disco"
-          ]
-        }
-      ]
-    },
-    {
       "id": "maj-ef-0064",
       "question": "Was verbindet man mit dem Oktoberfest?",
       "difficulty": "mittel",
@@ -4971,8 +4909,7 @@
           "text": "Spinat",
           "share": 12,
           "variants": [
-            "Blattspinat",
-            "Grünkohl"
+            "Blattspinat"
           ]
         },
         {
@@ -5129,65 +5066,6 @@
           "share": 4,
           "variants": [
             "Whiskey"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "maj-ef-0090",
-      "question": "Was isst man auf der Kirmes?",
-      "difficulty": "schwer",
-      "likelyAnswers": [
-        {
-          "text": "Zuckerwatte",
-          "share": 22,
-          "variants": [
-            "Zuckerwolle"
-          ]
-        },
-        {
-          "text": "Bratwurst",
-          "share": 18,
-          "variants": [
-            "Rostbratwurst",
-            "Wurst"
-          ]
-        },
-        {
-          "text": "Gebrannte Mandeln",
-          "share": 18,
-          "variants": [
-            "Mandeln",
-            "Gebrannte"
-          ]
-        },
-        {
-          "text": "Pommes",
-          "share": 9,
-          "variants": [
-            "Fritten"
-          ]
-        },
-        {
-          "text": "Liebesapfel",
-          "share": 7,
-          "variants": [
-            "Kandierter Apfel",
-            "Paradiesapfel"
-          ]
-        },
-        {
-          "text": "Crêpes",
-          "share": 5,
-          "variants": [
-            "Crêpe"
-          ]
-        },
-        {
-          "text": "Backfisch",
-          "share": 4,
-          "variants": [
-            "Fischbrötchen"
           ]
         }
       ]
@@ -5820,69 +5698,6 @@
       ]
     },
     {
-      "id": "maj-ef-0102",
-      "question": "Was hilft gegen einen Kater?",
-      "difficulty": "mittel",
-      "likelyAnswers": [
-        {
-          "text": "Wasser",
-          "share": 30,
-          "variants": [
-            "Viel Wasser",
-            "Viel trinken"
-          ]
-        },
-        {
-          "text": "Aspirin",
-          "share": 20,
-          "variants": [
-            "Kopfschmerztablette",
-            "Ibuprofen",
-            "Schmerztablette"
-          ]
-        },
-        {
-          "text": "Rollmops",
-          "share": 15,
-          "variants": [
-            "Hering",
-            "Matjes"
-          ]
-        },
-        {
-          "text": "Schlafen",
-          "share": 15,
-          "variants": [
-            "Ausschlafen"
-          ]
-        },
-        {
-          "text": "Konterbier",
-          "share": 8,
-          "variants": [
-            "Bier",
-            "Reparaturbier"
-          ]
-        },
-        {
-          "text": "Fettiges Essen",
-          "share": 5,
-          "variants": [
-            "Döner",
-            "Pommes",
-            "Burger"
-          ]
-        },
-        {
-          "text": "Kaffee",
-          "share": 4,
-          "variants": [
-            "Espresso"
-          ]
-        }
-      ]
-    },
-    {
       "id": "maj-ef-0103",
       "question": "Was steckt der Nikolaus in den Stiefel?",
       "difficulty": "mittel",
@@ -5901,7 +5716,6 @@
           "share": 20,
           "variants": [
             "Mandarine",
-            "Orangen",
             "Clementinen"
           ]
         },
@@ -6621,9 +6435,7 @@
         {
           "text": "Honig",
           "share": 4,
-          "variants": [
-            "Ahornsirup"
-          ]
+          "variants": []
         }
       ]
     },
@@ -6745,68 +6557,6 @@
       ]
     },
     {
-      "id": "maj-ef-0118",
-      "question": "Was passiert auf einer Firmenweihnachtsfeier?",
-      "difficulty": "schwer",
-      "likelyAnswers": [
-        {
-          "text": "Zu viel trinken",
-          "share": 22,
-          "variants": [
-            "Betrunken",
-            "Besoffen",
-            "Alkohol"
-          ]
-        },
-        {
-          "text": "Wichteln",
-          "share": 15,
-          "variants": [
-            "Schrottwichteln",
-            "Julklapp"
-          ]
-        },
-        {
-          "text": "Rede vom Chef",
-          "share": 11,
-          "variants": [
-            "Rede",
-            "Ansprache"
-          ]
-        },
-        {
-          "text": "Tanzen",
-          "share": 7,
-          "variants": [
-            "Tanz"
-          ]
-        },
-        {
-          "text": "Essen",
-          "share": 7,
-          "variants": [
-            "Buffet",
-            "Weihnachtsessen"
-          ]
-        },
-        {
-          "text": "Karaoke",
-          "share": 4,
-          "variants": [
-            "Singen"
-          ]
-        },
-        {
-          "text": "Peinlichkeiten",
-          "share": 4,
-          "variants": [
-            "Blamage",
-            "Peinlich"
-          ]
-        }
-      ]
-    },
-    {
       "id": "maj-ef-0119",
       "question": "Was tut man in den Kaffee?",
       "difficulty": "leicht",
@@ -6815,7 +6565,6 @@
           "text": "Milch",
           "share": 50,
           "variants": [
-            "Kaffeesahne",
             "Kondensmilch",
             "Milchschaum"
           ]
@@ -6832,7 +6581,8 @@
           "text": "Sahne",
           "share": 6,
           "variants": [
-            "Schlagsahne"
+            "Schlagsahne",
+            "Kaffeesahne"
           ]
         },
         {
@@ -7508,9 +7258,7 @@
         {
           "text": "Kefir",
           "share": 3,
-          "variants": [
-            "Buttermilch"
-          ]
+          "variants": []
         }
       ]
     },
@@ -7674,9 +7422,7 @@
         {
           "text": "Teller",
           "share": 30,
-          "variants": [
-            "Teller und Besteck"
-          ]
+          "variants": []
         },
         {
           "text": "Besteck",
@@ -8445,52 +8191,6 @@
           "variants": [
             "Kein Ei",
             "Mag keine Eier"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "maj-ef-0149",
-      "question": "Was isst man am Lagerfeuer?",
-      "difficulty": "mittel",
-      "likelyAnswers": [
-        {
-          "text": "Stockbrot",
-          "share": 37,
-          "variants": [
-            "Stockbrote",
-            "Knüppelbrot"
-          ]
-        },
-        {
-          "text": "Marshmallows",
-          "share": 28,
-          "variants": [
-            "Marshmallow",
-            "Mäusespeck"
-          ]
-        },
-        {
-          "text": "Würstchen",
-          "share": 14,
-          "variants": [
-            "Wurst",
-            "Stockwurst"
-          ]
-        },
-        {
-          "text": "Folienkartoffeln",
-          "share": 6,
-          "variants": [
-            "Kartoffeln",
-            "Ofenkartoffeln"
-          ]
-        },
-        {
-          "text": "Popcorn",
-          "share": 3,
-          "variants": [
-            "Pfannenpopcorn"
           ]
         }
       ]

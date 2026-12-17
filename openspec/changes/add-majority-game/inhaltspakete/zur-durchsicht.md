@@ -1,10 +1,8 @@
 # Mehrheitsfragen – Entwurf zur Durchsicht
 
-Erzeugt aus den Paketen in diesem Ordner. Alle Einträge sind ungeprüft (`reviewed: false`). Die Anteile sind Schätzungen, keine Umfragedaten. Prüfen heißt: passt die Frage an den Tisch, meinen die Formen (in Klammern) dasselbe wie die Antwort und passt keine zu einer anderen Antwort, Dubletten über alle Pakete, Schwierigkeit.
+Erzeugt aus den Paketen in diesem Ordner. Stand: geprüft am 17.12.2026 (`reviewed: true`). Die Anteile sind Schätzungen, keine Umfragedaten. Geprüft wurde: passt die Frage an den Tisch, meinen die Formen (in Klammern) dasselbe wie die Antwort und passt keine zu einer anderen Antwort, Dubletten über alle Pakete, Schwierigkeit. Entschieden: „Mohrenkopf“ gestrichen, „Personen im Gleis“ gestrichen, Fragen rund ums Betrinken gestrichen (Kater, Junggesellenabschied, Weihnachtsfeier), Marken als Antworten bleiben, lange Titel ohne natürliche Kurzform bleiben. Der Prüfvermerk am Ende nennt jede Änderung.
 
-Vom Erzeuger zur Entscheidung genannt: Alkohol-Fragen (Cocktails, Spirituosen, Junggesellenabschied, Katermittel), Marken als Antworten (McDonald's, IKEA, Milka), „Personen im Gleis“ als Grund für Bahnverspätung, „Mohrenkopf“ als Form von „Schokokuss“, künstliche Formen wie „Goofy Goof“, mögliche Überschneidungen bei Essen-Fragen zwischen „Freizeit, Sport & Unterwegs“ und „Essen, Trinken & Feiern“.
-
-## Alltag & Zuhause (`alltag`, 150 Fragen: 53 leicht, 58 mittel, 39 schwer)
+## Alltag & Zuhause (`alltag`, 147 Fragen: 53 leicht, 56 mittel, 38 schwer)
 
 - `maj-al-0001` Nenne etwas, das man im Kühlschrank fast immer hat. (mittel)  
   Milch 30 (Milchtüte, Vollmilch, H-Milch) · Butter 22 (Margarine, Butterstück) · Käse 12 (Gouda, Scheibenkäse, Käsescheiben) · Eier 8 (Ei, Hühnereier) · Wurst 7 (Aufschnitt, Salami, Wurstaufschnitt) · Joghurt 5 (Jogurt, Joghurts, Naturjoghurt) · Ketchup 4 (Tomatenketchup, Ketschup)
@@ -17,7 +15,7 @@ Vom Erzeuger zur Entscheidung genannt: Alkohol-Fragen (Cocktails, Spirituosen, J
 - `maj-al-0005` Nenne eine Hausarbeit, die kaum jemand gern macht. (mittel)  
   Bügeln 30 (Bügelwäsche, Wäsche bügeln) · Fenster putzen 25 (Fenster, Scheiben putzen) · Bad putzen 15 (Klo putzen, Toilette putzen) · Staubsaugen 10 (Saugen) · Wäsche aufhängen 7 (Aufhängen, Wäsche) · Abwaschen 6 (Spülen, Abwasch, Geschirr spülen)
 - `maj-al-0006` Nenne etwas, das man in jedem Badezimmer findet. (schwer)  
-  Zahnbürste 22 (Zahnbürsten, Zahnputzbecher) · Toilette 18 (Klo, WC, Kloschüssel) · Handtuch 15 (Handtücher, Badetuch) · Dusche 12 (Duschkabine, Brause) · Waschbecken 10 (Waschtisch, Becken) · Spiegel 10 (Badspiegel, Spiegelschrank) · Seife 8 (Flüssigseife, Seifenspender)
+  Zahnbürste 22 (Zahnbürsten) · Toilette 18 (Klo, WC, Kloschüssel) · Handtuch 15 (Handtücher, Badetuch) · Dusche 12 (Duschkabine, Brause) · Waschbecken 10 (Waschtisch, Becken) · Spiegel 10 (Badspiegel, Spiegelschrank) · Seife 8 (Flüssigseife, Seifenspender)
 - `maj-al-0007` Nenne ein typisches Haustier für Kinder. (mittel)  
   Kaninchen 30 (Hase, Hasen, Häschen, Zwergkaninchen) · Meerschweinchen 25 (Meeri, Meerschwein) · Hamster 15 (Goldhamster, Zwerghamster) · Hund 12 (Hunde, Welpe, Hündchen) · Katze 10 (Kätzchen, Kater, Katzen) · Wellensittich 4 (Sittich, Vogel, Wellensittiche)
 - `maj-al-0008` Was macht man, wenn morgens der Wecker klingelt? (leicht)  
@@ -39,9 +37,9 @@ Vom Erzeuger zur Entscheidung genannt: Alkohol-Fragen (Cocktails, Spirituosen, J
 - `maj-al-0016` Nenne etwas, das in fast jeder Handtasche steckt. (schwer)  
   Geldbeutel 22 (Portemonnaie, Geldbörse, Brieftasche) · Taschentücher 18 (Taschentuch, Tempo, Tempos) · Schlüssel 13 (Schlüsselbund, Hausschlüssel) · Handy 11 (Smartphone, Telefon) · Lippenstift 7 (Lipgloss, Labello, Lippenpflege) · Kaugummi 4 (Kaugummis, Pfefferminz) · Bürste 4 (Haarbürste, Kamm)
 - `maj-al-0017` Nenne etwas, das in der Krimskrams-Schublade liegt. (schwer)  
-  Batterien 22 (Batterie, Akkus) · Gummibänder 13 (Gummiband, Gummis, Haushaltsgummis) · Kugelschreiber 11 (Kuli, Stifte, Kulis) · Klebeband 9 (Tesa, Tesafilm, Klebefilm) · Schere 9 (Scheren) · Feuerzeug 7 (Streichhölzer, Feuerzeuge) · Kabel 4 (Ladekabel, Kabelsalat)
+  Batterien 22 (Batterie, Akkus) · Gummibänder 13 (Gummiband, Gummis, Haushaltsgummis) · Kugelschreiber 11 (Kuli, Stifte, Kulis) · Klebeband 9 (Tesa, Tesafilm, Klebefilm) · Schere 9 (Scheren) · Feuerzeug 7 (Feuerzeuge) · Kabel 4 (Ladekabel, Kabelsalat)
 - `maj-al-0018` Nenne ein Werkzeug, das in jedem Haushalt liegt. (leicht)  
-  Hammer 45 (Hämmer, Hammerchen) · Schraubenzieher 30 (Schraubendreher, Kreuzschlitz) · Zange 10 (Kombizange, Rohrzange, Zangen) · Akkuschrauber 5 (Bohrmaschine, Bohrer) · Zollstock 4 (Meterstab, Maßband) · Säge 3 (Fuchsschwanz, Handsäge)
+  Hammer 45 (Hämmer, Hammerchen) · Schraubenzieher 30 (Schraubendreher, Kreuzschlitz) · Zange 10 (Kombizange, Rohrzange, Zangen) · Akkuschrauber 5 (Bohrmaschine, Bohrer) · Zollstock 4 (Meterstab) · Säge 3 (Fuchsschwanz, Handsäge)
 - `maj-al-0019` Nenne einen Beruf, den kleine Kinder werden wollen. (schwer)  
   Polizist 22 (Polizistin, Polizei) · Feuerwehrmann 19 (Feuerwehr, Feuerwehrfrau) · Tierarzt 13 (Tierärztin) · Arzt 9 (Ärztin, Doktor) · Lehrer 5 (Lehrerin) · Astronaut 4 (Astronautin, Raumfahrer) · Fußballer 4 (Fußballspieler, Fußballprofi, Fußballerin)
 - `maj-al-0020` Nenne etwas, das im Büro auf dem Schreibtisch steht. (schwer)  
@@ -55,7 +53,7 @@ Vom Erzeuger zur Entscheidung genannt: Alkohol-Fragen (Cocktails, Spirituosen, J
 - `maj-al-0024` Nenne eine Automarke. (mittel)  
   VW 35 (Volkswagen, Golf) · BMW 18 (Bayerische Motorenwerke) · Mercedes 15 (Mercedes-Benz, Benz, Daimler) · Audi 12 (Audis) · Opel 7 (Opel Corsa) · Porsche 4 (Porsche 911) · Ford 4 (Ford Fiesta)
 - `maj-al-0025` Nenne etwas, das man an einer Haustür findet. (schwer)  
-  Klingel 22 (Türklingel, Klingelschild, Glocke) · Briefkasten 11 (Briefschlitz, Postkasten) · Namensschild 9 (Türschild, Name) · Fußmatte 9 (Fußabtreter, Abtreter) · Schloss 7 (Türschloss, Schlüsselloch) · Türklinke 6 (Klinke, Türgriff, Knauf)
+  Klingel 22 (Türklingel, Glocke) · Briefkasten 11 (Briefschlitz, Postkasten) · Namensschild 9 (Türschild, Name, Klingelschild) · Fußmatte 9 (Fußabtreter, Abtreter) · Schloss 7 (Türschloss, Schlüsselloch) · Türklinke 6 (Klinke, Türgriff, Knauf)
 - `maj-al-0026` Nenne etwas, das man auf dem Balkon hat. (mittel)  
   Pflanzen 35 (Blumen, Pflanze, Blumenkasten, Topfpflanzen) · Stuhl 15 (Stühle, Balkonstuhl, Gartenstuhl) · Tisch 10 (Balkontisch, Tischchen) · Grill 10 (Elektrogrill, Balkongrill) · Wäscheständer 8 (Wäschetrockner, Wäschespinne) · Liegestuhl 5 (Liege, Sonnenliege)
 - `maj-al-0027` Nenne etwas, das in der Stadt nervt. (schwer)  
@@ -63,7 +61,7 @@ Vom Erzeuger zur Entscheidung genannt: Alkohol-Fragen (Cocktails, Spirituosen, J
 - `maj-al-0028` Nenne ein Geschäft, das man in jeder Innenstadt findet. (schwer)  
   Bäckerei 22 (Bäcker, Backshop) · Drogerie 13 (dm, Rossmann, Drogeriemarkt) · Supermarkt 11 (Edeka, Rewe, Aldi, Lidl) · Klamottenladen 9 (Modegeschäft, H&M, Bekleidungsgeschäft, Kleidungsgeschäft) · Apotheke 9 (Apotheken) · Handyladen 7 (Handyshop, Mobilfunkladen) · Optiker 4 (Brillenladen, Fielmann)
 - `maj-al-0029` Nenne ein öffentliches Verkehrsmittel. (mittel)  
-  Bus 37 (Busse, Linienbus, Stadtbus) · U-Bahn 14 (Untergrundbahn, Metro, Subway) · Straßenbahn 14 (Tram, Bim, Trambahn) · S-Bahn 11 (Schnellbahn, Stadtbahn) · Zug 9 (Regionalzug, ICE, Fernzug, Regionalbahn) · Taxi 3 (Taxen, Taxis)
+  Bus 37 (Busse, Linienbus, Stadtbus) · U-Bahn 14 (Untergrundbahn, Metro, Subway) · Straßenbahn 14 (Tram, Bim, Trambahn) · S-Bahn 11 (Schnellbahn) · Zug 9 (Regionalzug, ICE, Fernzug, Regionalbahn) · Taxi 3 (Taxen, Taxis)
 - `maj-al-0030` Nenne etwas, das man in jedem Kinderzimmer findet. (schwer)  
   Spielzeug 22 (Spielsachen, Spielzeuge) · Kuscheltier 18 (Teddy, Teddybär, Plüschtier, Stofftier) · Bett 13 (Kinderbett, Hochbett) · Lego 11 (Legosteine, Duplo) · Bücher 7 (Buch, Kinderbücher) · Puppe 4 (Puppen, Barbie)
 - `maj-al-0031` Nenne einen Grund, zu spät zur Arbeit zu kommen. (leicht)  
@@ -71,15 +69,13 @@ Vom Erzeuger zur Entscheidung genannt: Alkohol-Fragen (Cocktails, Spirituosen, J
 - `maj-al-0032` Nenne eine typische Farbe für eine Wohnzimmerwand. (leicht)  
   Weiß 60 (Reinweiß, Schneeweiß, Weiße Wand) · Beige 10 (Creme, Sand, Sandfarben) · Grau 10 (Hellgrau, Grautöne) · Gelb 5 (Hellgelb, Pastellgelb) · Grün 5 (Salbei, Mintgrün, Hellgrün) · Blau 3 (Hellblau, Pastellblau)
 - `maj-al-0033` Nenne etwas, das man im Keller aufbewahrt. (schwer)  
-  Getränke 18 (Getränkekisten, Wasserkisten, Bierkästen, Wein) · Werkzeug 15 (Werkzeugkasten, Werkzeuge) · Fahrrad 12 (Räder, Fahrräder) · Gerümpel 12 (Krempel, Kram, Plunder) · Vorräte 10 (Konserven, Vorratsregal, Eingemachtes) · Kartons 10 (Umzugskartons, Karton, Kisten) · Weihnachtsdeko 8 (Weihnachtsschmuck, Deko) · Waschmaschine 6 (Trockner, Waschküche)
+  Getränke 18 (Getränkekisten, Wasserkisten, Bierkästen, Wein) · Werkzeug 15 (Werkzeugkasten, Werkzeuge) · Fahrrad 12 (Räder, Fahrräder) · Gerümpel 12 (Krempel, Kram, Plunder) · Vorräte 10 (Konserven, Vorratsregal, Eingemachtes) · Kartons 10 (Umzugskartons, Karton, Kisten) · Weihnachtsdeko 8 (Weihnachtsschmuck, Deko) · Waschmaschine 6 (Waschküche)
 - `maj-al-0034` Nenne etwas, worüber Paare oft streiten. (schwer)  
   Geld 22 (Finanzen, Ausgaben) · Haushalt 19 (Putzen, Abwasch, Hausarbeit) · Eifersucht 11 (Eifersüchtig) · Schwiegereltern 9 (Schwiegermutter, Eltern, Schwiegerfamilie) · Kinder 7 (Erziehung, Kindererziehung) · Fernbedienung 4 (Fernsehprogramm, Fernsehen) · Urlaub 4 (Urlaubsziel, Reiseziel)
 - `maj-al-0035` Nenne etwas, das man im Wartezimmer beim Arzt macht. (leicht)  
   Handy 45 (Am Handy, Handy spielen, Smartphone, Aufs Handy schauen) · Zeitschriften lesen 30 (Zeitschrift, Lesen, Zeitung lesen, Illustrierte) · Warten 10 (Rumsitzen, Sitzen) · Leute beobachten 5 (Leute angucken, Beobachten, Rumgucken) · Schlafen 3 (Dösen, Nickerchen)
 - `maj-al-0036` Nenne etwas, das man zum Wäschewaschen braucht. (leicht)  
-  Waschmittel 45 (Waschpulver, Persil, Flüssigwaschmittel) · Waschmaschine 25 (Waschmaschinen, Maschine) · Weichspüler 10 (Lenor, Spüler) · Wäscheklammern 8 (Klammern, Wäscheklammer) · Wäschekorb 5 (Wäschekörbe, Korb) · Wäscheleine 3 (Wäscheständer, Leine)
-- `maj-al-0037` Nenne ein Spiel, das Familien am Tisch spielen. (mittel)  
-  Mensch ärgere dich nicht 30 (Mensch ärgere, Ludo, MÄDN) · Uno 25 (Uno spielen, Uno Karten) · Monopoly 15 (Monopoly Junior) · Kniffel 8 (Yahtzee, Kniffeln) · Mau-Mau 5 (Mau Mau spielen, Mau-Mau-Kartenspiel) · Skat 5 (Skat spielen, Skatspiel) · Activity 4 (Activity spielen)
+  Waschmittel 45 (Waschpulver, Persil, Flüssigwaschmittel) · Waschmaschine 25 (Waschmaschinen, Maschine) · Weichspüler 10 (Lenor, Spüler) · Wäscheklammern 8 (Klammern, Wäscheklammer) · Wäschekorb 5 (Wäschekörbe, Korb) · Wäscheleine 3 (Leine)
 - `maj-al-0038` Nenne einen Satz, den Eltern ihren Kindern ständig sagen. (mittel)  
   Zimmer aufräumen 35 (Räum auf, Aufräumen, Räum dein Zimmer auf) · Hausaufgaben machen 15 (Hausaufgaben, Mach deine Hausaufgaben) · Jacke anziehen 12 (Zieh eine Jacke an, Jacke an) · Ab ins Bett 10 (Geh ins Bett, Schlafen gehen, Ins Bett) · Sei leise 8 (Leise sein, Ruhe, Psst) · Danke sagen 5 (Sag danke, Sag bitte, Bitte und Danke)
 - `maj-al-0039` Nenne etwas, das man in den Koffer packt. (mittel)  
@@ -107,7 +103,7 @@ Vom Erzeuger zur Entscheidung genannt: Alkohol-Fragen (Cocktails, Spirituosen, J
 - `maj-al-0050` Nenne ein Möbelstück im Schlafzimmer. (leicht)  
   Bett 60 (Doppelbett, Betten, Boxspringbett) · Kleiderschrank 25 (Schrank, Kleiderschränke) · Nachttisch 7 (Nachtschrank, Nachtkästchen, Nachttischchen) · Kommode 4 (Kommoden, Sideboard) · Spiegel 2 (Wandspiegel, Standspiegel)
 - `maj-al-0051` Wo kauft man Möbel? (leicht)  
-  IKEA 65 (Schweden, Ikea-Markt) · XXXLutz 8 (Lutz, XXL Lutz) · Online 5 (Internet, Amazon, Onlineshop) · Höffner 5 (Möbel Höffner) · Poco 5 (Poco Domäne) · Roller 4 (Möbel Roller)
+  IKEA 65 (Ikea-Markt) · XXXLutz 8 (Lutz, XXL Lutz) · Online 5 (Internet, Amazon, Onlineshop) · Höffner 5 (Möbel Höffner) · Poco 5 (Poco Domäne) · Roller 4 (Möbel Roller)
 - `maj-al-0052` Nenne einen Gegenstand, mit dem man putzt. (mittel)  
   Staubsauger 35 (Sauger, Staubsaugerroboter, Saugroboter) · Lappen 20 (Putzlappen, Tuch, Putztuch, Wischtuch) · Besen 15 (Kehrbesen, Handfeger) · Wischmopp 12 (Mopp, Feudel, Schrubber) · Schwamm 8 (Schwämme, Spülschwamm) · Putzmittel 5 (Reiniger, Allzweckreiniger)
 - `maj-al-0053` Warum kommt man morgens schwer aus dem Bett? (mittel)  
@@ -115,7 +111,7 @@ Vom Erzeuger zur Entscheidung genannt: Alkohol-Fragen (Cocktails, Spirituosen, J
 - `maj-al-0054` Nenne etwas, das man in jedem Klassenzimmer findet. (leicht)  
   Tafel 50 (Whiteboard, Smartboard, Wandtafel) · Tische 15 (Tisch, Schulbank, Bänke) · Stühle 10 (Stuhl) · Lehrerpult 8 (Pult, Lehrertisch, Pulte) · Kreide 7 (Kreiden, Tafelkreide) · Uhr 4 (Wanduhr, Schuluhr)
 - `maj-al-0055` Wo versteckt man zu Hause Weihnachtsgeschenke? (leicht)  
-  Kleiderschrank 45 (Schrank, Im Schrank) · Dachboden 15 (Speicher, Boden) · Keller 15 (Kellerraum) · Unterm Bett 10 (Bett, Unter dem Bett) · Auto 5 (Kofferraum) · Bei den Nachbarn 4 (Nachbarn, Bei Oma)
+  Kleiderschrank 45 (Schrank, Im Schrank) · Dachboden 15 (Speicher, Boden) · Keller 15 (Kellerraum) · Unterm Bett 10 (Bett, Unter dem Bett) · Auto 5 (Kofferraum) · Bei den Nachbarn 4 (Nachbarn)
 - `maj-al-0056` Nenne etwas, das man auf dem Weg zur Arbeit macht. (schwer)  
   Musik hören 22 (Musik, Radio hören, Radio) · Podcast hören 11 (Podcast, Hörbuch, Podcasts) · Kaffee trinken 9 (Kaffee, Coffee to go) · Aufs Handy schauen 9 (Am Handy, Handy, Scrollen, Social Media) · Telefonieren 7 (Anrufen, Telefon) · Nachrichten lesen 6 (Nachrichten, Zeitung, News) · Dösen 4 (Schlafen, Pennen)
 - `maj-al-0057` Was hängt an fast jedem Kühlschrank? (mittel)  
@@ -133,7 +129,7 @@ Vom Erzeuger zur Entscheidung genannt: Alkohol-Fragen (Cocktails, Spirituosen, J
 - `maj-al-0063` Nenne etwas, das Kinder in den Sommerferien machen. (schwer)  
   Ausschlafen 20 (Lange schlafen, Schlafen) · Schwimmen gehen 20 (Freibad, Baden, Schwimmbad, Schwimmen) · Urlaub 18 (Verreisen, In Urlaub fahren, Reisen) · Draußen spielen 15 (Spielen, Draußen sein) · Zocken 10 (Videospiele, Konsole, Computerspiele) · Freunde treffen 10 (Freunde, Verabreden)
 - `maj-al-0064` Nenne etwas, das man auf einem Marktplatz sieht. (mittel)  
-  Brunnen 30 (Springbrunnen, Marktbrunnen) · Rathaus 25 (Rathäuser, Stadthaus) · Kirche 15 (Dom, Kirchturm) · Marktstände 12 (Markt, Stände, Wochenmarkt) · Tauben 8 (Taube, Vögel) · Café 5 (Cafés, Eiscafé, Eisdiele)
+  Brunnen 30 (Springbrunnen, Marktbrunnen) · Rathaus 25 (Rathäuser, Stadthaus) · Kirche 15 (Dom, Kirchturm) · Marktstände 12 (Markt, Stände, Wochenmarkt) · Tauben 8 (Taube, Vögel) · Café 5 (Cafés, Eiscafé)
 - `maj-al-0065` Nenne etwas, das man in einer Postfiliale erledigt. (mittel)  
   Paket abholen 35 (Pakete abholen, Abholen, Sendung abholen) · Paket verschicken 20 (Paket aufgeben, Paket senden, Verschicken) · Briefmarken kaufen 20 (Briefmarken, Marken kaufen) · Brief abgeben 10 (Brief einwerfen, Briefe, Brief verschicken) · Schlange stehen 8 (Warten, Anstehen)
 - `maj-al-0066` Nenne etwas, das man bei einem Termin auf dem Amt braucht. (mittel)  
@@ -159,7 +155,7 @@ Vom Erzeuger zur Entscheidung genannt: Alkohol-Fragen (Cocktails, Spirituosen, J
 - `maj-al-0076` Nenne eine Aufgabe im Haushalt, die Kinder übernehmen. (mittel)  
   Zimmer aufräumen 35 (Aufräumen, Kinderzimmer aufräumen) · Tisch decken 20 (Eindecken, Tisch abräumen) · Müll rausbringen 15 (Müll, Mülleimer leeren, Abfall rausbringen) · Spülmaschine ausräumen 12 (Spülmaschine, Geschirrspüler ausräumen) · Staubsaugen 6 (Saugen) · Haustier füttern 5 (Tiere füttern, Hund füttern, Katze füttern)
 - `maj-al-0077` Nenne ein Spielzeug, das fast jedes Kind hatte. (mittel)  
-  Lego 35 (Legosteine, Duplo) · Puppe 15 (Barbie, Puppen, Babypuppe) · Kuscheltier 15 (Teddy, Teddybär, Stofftier) · Ball 10 (Fußball, Bälle) · Bauklötze 8 (Bauklötzchen, Holzbausteine) · Playmobil 8 (Playmobilfiguren, Playmo) · Spielzeugauto 5 (Matchbox, Bobbycar, Spielzeugautos)
+  Lego 35 (Legosteine, Duplo) · Puppe 15 (Barbie, Puppen, Babypuppe) · Kuscheltier 15 (Teddy, Teddybär, Stofftier) · Ball 10 (Fußball, Bälle) · Bauklötze 8 (Bauklötzchen, Holzbausteine) · Playmobil 8 (Playmobilfiguren, Playmo) · Spielzeugauto 5 (Matchbox, Spielzeugautos)
 - `maj-al-0078` Nenne etwas, das in einem Erste-Hilfe-Kasten ist. (leicht)  
   Pflaster 50 (Pflasterstrips, Hansaplast) · Verband 20 (Mullbinde, Binde, Verbände, Bandage) · Schere 8 (Verbandsschere) · Handschuhe 8 (Einmalhandschuhe, Latexhandschuhe) · Rettungsdecke 5 (Wärmedecke, Rettungsfolie, Goldfolie) · Desinfektionsmittel 4 (Desinfektion, Desinfektionsspray, Jod)
 - `maj-al-0079` Nenne einen Ort in der Stadt, an dem man Freunde trifft. (mittel)  
@@ -213,7 +209,7 @@ Vom Erzeuger zur Entscheidung genannt: Alkohol-Fragen (Cocktails, Spirituosen, J
 - `maj-al-0103` Was hört man bei der Arbeit gar nicht gern? (schwer)  
   Überstunden 22 (Überstunde, Länger bleiben, Mehrarbeit) · Meeting 18 (Besprechung, Meetings) · Kündigung 13 (Gekündigt, Rausschmiss, Entlassung) · Wochenendarbeit 9 (Am Wochenende arbeiten, Samstagsarbeit) · Deadline 9 (Frist, Abgabetermin, Bis morgen) · Personalgespräch 7 (Zum Chef, Chef will dich sprechen)
 - `maj-al-0104` Nenne einen Gegenstand, den man in einem Garten findet. (schwer)  
-  Gartenzwerg 20 (Gartenzwerge, Zwerg) · Rasenmäher 20 (Mäher, Rasenmähroboter, Mähroboter) · Grill 15 (Gasgrill, Holzkohlegrill, Kugelgrill) · Liegestuhl 10 (Sonnenliege, Liege, Gartenstuhl) · Blumen 10 (Blumenbeet, Beet, Pflanzen) · Schaukel 8 (Kinderschaukel) · Gießkanne 8 (Gießkannen)
+  Gartenzwerg 20 (Gartenzwerge, Zwerg) · Rasenmäher 20 (Mäher, Rasenmähroboter, Mähroboter) · Grill 15 (Gasgrill, Holzkohlegrill, Kugelgrill) · Liegestuhl 10 (Sonnenliege, Liege) · Blumen 10 (Blumenbeet, Beet, Pflanzen) · Schaukel 8 (Kinderschaukel) · Gießkanne 8 (Gießkannen)
 - `maj-al-0105` Nenne einen Ort, an dem man das Handy nicht benutzen soll. (schwer)  
   Kino 22 (Kinosaal) · Beim Autofahren 22 (Auto, Autofahren, Am Steuer) · Flugzeug 11 (Flieger, Flug) · Krankenhaus 9 (Klinik, Intensivstation) · Schule 9 (Unterricht, Klassenzimmer) · Kirche 5 (Gottesdienst) · Theater 4 (Oper, Konzert)
 - `maj-al-0106` Nenne einen typischen Streitpunkt in einer WG. (mittel)  
@@ -231,7 +227,7 @@ Vom Erzeuger zur Entscheidung genannt: Alkohol-Fragen (Cocktails, Spirituosen, J
 - `maj-al-0112` Nenne ein Gesprächsthema bei Familientreffen. (schwer)  
   Kinder 20 (Enkel, Nachwuchs) · Arbeit 18 (Job, Beruf) · Urlaub 15 (Reisen, Urlaubspläne) · Gesundheit 12 (Krankheiten, Wehwehchen) · Alte Zeiten 10 (Früher, Erinnerungen, Kindheit) · Tratsch 8 (Klatsch, Verwandte, Lästern) · Beziehung 6 (Partner, Freundin, Liebesleben)
 - `maj-al-0113` Was gibt man in der Arztpraxis an der Anmeldung ab? (leicht)  
-  Versichertenkarte 70 (Krankenkassenkarte, Gesundheitskarte, Kassenkarte, Karte) · Überweisung 12 (Überweisungsschein) · Ausweis 6 (Personalausweis, Perso) · Impfpass 5 (Impfausweis) · Rezept 4 (Rezepte)
+  Versichertenkarte 70 (Krankenkassenkarte, Gesundheitskarte, Kassenkarte, Karte, Chipkarte) · Überweisung 12 (Überweisungsschein) · Ausweis 6 (Personalausweis, Perso) · Impfpass 5 (Impfausweis) · Rezept 4 (Rezepte)
 - `maj-al-0114` Warum ruft man morgens beim Chef an? (leicht)  
   Krankmeldung 60 (Krank, Krankmelden) · Verspätung 20 (Zu spät, Komme später, Stau) · Urlaub 8 (Urlaubsantrag, Frei nehmen) · Frage 5 (Rückfrage, Problem) · Kündigung 4 (Kündigen)
 - `maj-al-0115` Was macht man in einer neuen Wohnung als Erstes? (schwer)  
@@ -239,13 +235,13 @@ Vom Erzeuger zur Entscheidung genannt: Alkohol-Fragen (Cocktails, Spirituosen, J
 - `maj-al-0116` Was macht man, wenn man im Stau steht? (mittel)  
   Radio hören 30 (Radio, Musik hören, Musik) · Fluchen 20 (Schimpfen, Meckern, Aufregen) · Aufs Handy schauen 12 (Handy, Handy checken) · Warten 10 (Abwarten, Stehen) · Singen 8 (Mitsingen) · Essen 5 (Snacken, Snacks) · Telefonieren 5 (Anrufen)
 - `maj-al-0117` Nenne etwas, das im Handschuhfach liegt. (schwer)  
-  Fahrzeugpapiere 20 (Fahrzeugschein, Papiere, Kfz-Schein) · Sonnenbrille 18 (Brille) · Bedienungsanleitung 12 (Handbuch, Betriebsanleitung, Anleitung) · Taschentücher 12 (Taschentuch, Tempos) · Parkscheibe 8 (Parkuhr) · Taschenlampe 6 (Lampe) · Kaugummi 6 (Kaugummis, Bonbons)
+  Fahrzeugpapiere 20 (Fahrzeugschein, Papiere, Kfz-Schein) · Sonnenbrille 18 (Brille) · Bedienungsanleitung 12 (Handbuch, Betriebsanleitung, Anleitung) · Taschentücher 12 (Taschentuch, Tempos) · Parkscheibe 8 · Taschenlampe 6 (Lampe) · Kaugummi 6 (Kaugummis, Bonbons)
 - `maj-al-0118` Nenne etwas, das ein Schüler in der Schultasche hat. (mittel)  
   Hefte 30 (Heft, Schulhefte, Collegeblock) · Federmappe 25 (Federmäppchen, Mäppchen, Etui, Federtasche) · Bücher 15 (Schulbücher, Buch) · Pausenbrot 15 (Brotdose, Vesper, Stulle, Butterbrot) · Trinkflasche 8 (Flasche, Wasserflasche, Getränk) · Hausaufgabenheft 5 (Hausaufgabenplaner, Schulplaner)
 - `maj-al-0119` Was macht man während einer langen Zugfahrt? (schwer)  
   Lesen 22 (Buch lesen, Zeitung lesen) · Schlafen 18 (Dösen, Pennen) · Rausschauen 13 (Aus dem Fenster schauen, Landschaft gucken, Fenster) · Musik hören 13 (Musik, Podcast) · Arbeiten 7 (Laptop, Mails) · Aufs Handy schauen 7 (Handy, Scrollen) · Essen 5 (Snacken, Picknick)
 - `maj-al-0120` Nenne einen Grund, warum der Zug Verspätung hat. (schwer)  
-  Signalstörung 22 (Signal, Signalausfall, Stellwerk) · Bauarbeiten 18 (Baustelle, Gleisarbeiten) · Personen im Gleis 13 (Personen auf dem Gleis, Unbefugte im Gleis) · Wetter 11 (Unwetter, Sturm, Schnee) · Technische Störung 9 (Technik, Defekt, Störung am Zug) · Streik 7 (Bahnstreik, Lokführerstreik)
+  Signalstörung 22 (Signal, Signalausfall, Stellwerk) · Bauarbeiten 18 (Baustelle, Gleisarbeiten) · Wetter 11 (Unwetter, Sturm, Schnee) · Technische Störung 9 (Technik, Defekt, Störung am Zug) · Streik 7 (Bahnstreik, Lokführerstreik)
 - `maj-al-0121` Was findet man unter dem Sofa? (mittel)  
   Staub 30 (Staubflusen, Wollmäuse, Dreck) · Krümel 15 (Brösel, Essensreste) · Spielzeug 15 (Legostein, Spielsachen) · Socken 12 (Socke, Strumpf) · Fernbedienung 10 (Fernsteuerung) · Kleingeld 8 (Münzen, Geld) · Haare 4 (Tierhaare, Katzenhaare)
 - `maj-al-0122` Was leiht man in der Stadtbücherei aus? (leicht)  
@@ -253,7 +249,7 @@ Vom Erzeuger zur Entscheidung genannt: Alkohol-Fragen (Cocktails, Spirituosen, J
 - `maj-al-0123` Nenne etwas, das man im Treppenhaus findet. (mittel)  
   Briefkästen 30 (Briefkasten, Postkästen) · Fahrräder 15 (Fahrrad) · Kinderwagen 12 (Buggy) · Schuhe 12 (Schuhregal) · Lichtschalter 8 (Treppenlicht, Zeitschalter) · Pflanzen 8 (Topfpflanze, Blumen) · Aushang 5 (Hausordnung, Infotafel, Zettel)
 - `maj-al-0124` Nenne einen typischen Vorsatz fürs neue Jahr. (mittel)  
-  Mehr Sport 37 (Sport, Sport machen, Fitter werden) · Abnehmen 18 (Gewicht verlieren, Diät, Weniger wiegen) · Rauchen aufhören 14 (Nichtraucher werden, Aufhören zu rauchen, Nicht mehr rauchen) · Gesünder essen 9 (Gesund ernähren, Weniger Süßes) · Weniger Handy 5 (Weniger Bildschirmzeit, Handy weglegen) · Weniger Alkohol 5 (Kein Alkohol, Dry January)
+  Mehr Sport 37 (Sport, Sport machen, Fitter werden, Sport treiben, Fitness) · Abnehmen 18 (Gewicht verlieren, Diät, Weniger wiegen) · Rauchen aufhören 14 (Nichtraucher werden, Aufhören zu rauchen, Nicht mehr rauchen) · Gesünder essen 9 (Gesund ernähren, Weniger Süßes) · Weniger Handy 5 (Weniger Bildschirmzeit, Handy weglegen) · Weniger Alkohol 5 (Kein Alkohol, Dry January)
 - `maj-al-0125` Was hängt in fast jedem Büro an der Wand? (mittel)  
   Kalender 30 (Wandkalender, Jahresplaner) · Bilder 20 (Bild, Poster, Kunstdruck) · Uhr 15 (Wanduhr) · Whiteboard 15 (Tafel, Flipchart) · Pinnwand 10 (Korkwand, Magnetwand) · Fluchtplan 5 (Rettungsplan, Fluchtwegplan)
 - `maj-al-0126` Was macht man nach Feierabend? (mittel)  
@@ -278,10 +274,6 @@ Vom Erzeuger zur Entscheidung genannt: Alkohol-Fragen (Cocktails, Spirituosen, J
   Spielzeug 22 (Spielsachen, Spielzeuge) · Sandkasten 19 (Sandkiste, Buddelkasten) · Erzieherin 13 (Erzieher, Betreuer, Kindergärtnerin) · Bastelsachen 9 (Basteln, Malsachen, Buntstifte) · Kinder 9 (Kids, Kleinkinder) · Garderobe 4 (Haken, Fächer)
 - `maj-al-0136` Nenne ein Wort, das mit „Haus“ beginnt. (mittel)  
   Hausaufgaben 30 (Hausaufgabe, Hausi) · Haustür 15 (Haustüre) · Hausschuhe 12 (Hausschuh) · Hausmeister 10 (Hausmeisterin) · Haustier 10 (Haustiere) · Hausarzt 5 (Hausärztin) · Hausfrau 5 (Hausmann)
-- `maj-al-0137` Was nimmt man aus einem Hotelzimmer mit? (mittel)  
-  Shampoo 30 (Duschgel, Pflegeprodukte, Fläschchen) · Seife 20 (Seifenstück, Seifen) · Kugelschreiber 15 (Kuli, Stift) · Handtuch 10 (Handtücher) · Bademantel 8 (Bademäntel) · Betthupferl 5 (Bonbon, Schokolade, Praline) · Hausschuhe 5 (Slipper, Badeschlappen)
-- `maj-al-0138` Was sammelt fast jedes Kind irgendwann? (schwer)  
-  Steine 20 (Kieselsteine, Stein) · Sammelbilder 18 (Panini, Fußballbilder, Sticker) · Briefmarken 12 (Briefmarke) · Muscheln 12 (Muschel) · Kastanien 10 (Kastanie) · Pokémon-Karten 10 (Pokémon, Sammelkarten) · Ü-Ei-Figuren 6 (Überraschungsei, Ü-Eier)
 - `maj-al-0139` Was bewahrt man unter dem Bett auf? (schwer)  
   Koffer 22 (Reisekoffer, Koffern) · Bettwäsche 13 (Decken, Bettzeug) · Kisten 13 (Boxen, Aufbewahrungsboxen, Kartons) · Schuhe 11 (Schuhkartons) · Kleidung 9 (Klamotten, Wintersachen) · Geschenke 5 (Weihnachtsgeschenke, Versteckte Geschenke) · Monster 4 (Monster unterm Bett, Gespenst)
 - `maj-al-0140` Nenne eine Eigenschaft eines guten Nachbarn. (mittel)  
@@ -307,7 +299,7 @@ Vom Erzeuger zur Entscheidung genannt: Alkohol-Fragen (Cocktails, Spirituosen, J
 - `maj-al-0150` Nenne einen Ort in einer Schule außer dem Klassenzimmer. (mittel)  
   Turnhalle 30 (Sporthalle, Halle) · Schulhof 25 (Pausenhof, Hof) · Lehrerzimmer 15 (Lehrerraum) · Mensa 12 (Kantine, Cafeteria) · Toiletten 8 (Klo, WC, Toilette) · Sekretariat 6 (Schulbüro, Büro)
 
-## Essen, Trinken & Feiern (`essen-feiern`, 150 Fragen: 51 leicht, 62 mittel, 37 schwer)
+## Essen, Trinken & Feiern (`essen-feiern`, 145 Fragen: 51 leicht, 60 mittel, 34 schwer)
 
 - `maj-ef-0001` Nenne einen Brotaufstrich. (mittel)  
   Nutella 35 (Nusscreme, Schokocreme, Nougatcreme) · Marmelade 25 (Konfitüre, Gelee, Erdbeermarmelade) · Butter 12 (Margarine, Süßrahmbutter) · Honig 10 (Blütenhonig, Waldhonig) · Frischkäse 6 (Philadelphia, Streichkäse) · Leberwurst 5 (Teewurst, Streichwurst) · Erdnussbutter 4 (Erdnusscreme, Peanutbutter)
@@ -320,7 +312,7 @@ Vom Erzeuger zur Entscheidung genannt: Alkohol-Fragen (Cocktails, Spirituosen, J
 - `maj-ef-0005` Nenne eine Zutat für einen Rührkuchen. (mittel)  
   Mehl 35 (Weizenmehl, Dinkelmehl) · Eier 25 (Ei, Hühnereier) · Zucker 20 (Kristallzucker, Rohrzucker) · Butter 10 (Margarine) · Backpulver 4 (Treibmittel) · Milch 4 (Vollmilch)
 - `maj-ef-0006` Nenne eine Kuchensorte. (schwer)  
-  Käsekuchen 22 (Quarkkuchen, Käsetorte) · Apfelkuchen 22 (Apfeltorte, Gedeckter Apfelkuchen) · Schokokuchen 11 (Schokoladenkuchen, Brownies) · Marmorkuchen 11 (Marmor, Gugelhupf) · Erdbeerkuchen 7 (Erdbeertorte) · Schwarzwälder Kirschtorte 7 (Schwarzwälder, Kirschtorte) · Bienenstich 4 (Bienenstichkuchen)
+  Käsekuchen 22 (Quarkkuchen, Käsetorte) · Apfelkuchen 22 (Apfeltorte, Gedeckter Apfelkuchen) · Schokokuchen 11 (Schokoladenkuchen) · Marmorkuchen 11 (Marmor, Gugelhupf) · Erdbeerkuchen 7 (Erdbeertorte) · Schwarzwälder Kirschtorte 7 (Schwarzwälder, Kirschtorte) · Bienenstich 4 (Bienenstichkuchen)
 - `maj-ef-0007` Nenne einen Dip. (mittel)  
   Tzatziki 30 (Zaziki, Joghurtdip) · Guacamole 15 (Avocadodip) · Salsa 15 (Tomatensalsa, Salsa-Dip) · Aioli 12 (Knoblauchdip, Knoblauchmayo) · Kräuterquark 10 (Quark, Kräuterdip) · Hummus 8 (Humus, Kichererbsendip) · Cocktailsoße 4 (Cocktailsauce)
 - `maj-ef-0008` Nenne eine Beilage zum Grillen. (mittel)  
@@ -334,13 +326,13 @@ Vom Erzeuger zur Entscheidung genannt: Alkohol-Fragen (Cocktails, Spirituosen, J
 - `maj-ef-0012` Was hängt an einem Weihnachtsbaum? (mittel)  
   Kugeln 37 (Christbaumkugeln, Weihnachtskugeln, Kugel) · Lichterkette 23 (Lichter, Kerzen, Beleuchtung) · Lametta 9 (Engelshaar) · Stern 9 (Spitze, Christbaumspitze) · Engel 5 (Engelchen) · Strohsterne 5 (Strohstern)
 - `maj-ef-0013` Was bringt man zu einer Einweihungsfeier mit? (mittel)  
-  Brot und Salz 37 (Brot, Salz, Salz und Brot) · Wein 20 (Flasche Wein, Sekt) · Pflanze 15 (Blumen, Zimmerpflanze, Topfpflanze) · Gutschein 8 (Gutscheine) · Klopapier 8 (Toilettenpapier) · Deko 5 (Dekoration, Kerze)
+  Brot und Salz 37 (Brot, Salz, Salz und Brot) · Wein 20 (Flasche Wein) · Pflanze 15 (Blumen, Zimmerpflanze, Topfpflanze) · Gutschein 8 (Gutscheine) · Klopapier 8 (Toilettenpapier) · Deko 5 (Dekoration, Kerze)
 - `maj-ef-0014` Nenne ein typisches Silvesteressen. (mittel)  
   Raclette 37 (Raclette essen, Raclettegrill) · Fondue 28 (Fleischfondue, Käsefondue) · Berliner 9 (Krapfen, Pfannkuchen, Kreppel) · Fingerfood 5 (Häppchen, Buffet) · Heringssalat 5 (Hering) · Linsensuppe 3 (Linsen)
 - `maj-ef-0015` Womit schmückt man einen Raum für eine Geburtstagsfeier? (leicht)  
   Luftballons 45 (Ballons, Luftballon, Ballon) · Girlanden 20 (Girlande, Wimpelkette) · Kerzen 12 (Kerze, Geburtstagskerzen) · Konfetti 8 (Tischkonfetti) · Luftschlangen 6 (Luftschlange) · Banner 5 (Happy-Birthday-Banner, Schild) · Partyhütchen 4 (Partyhüte, Hütchen)
 - `maj-ef-0016` Was bekommen Kinder als Mitgebsel vom Kindergeburtstag? (mittel)  
-  Süßigkeiten 35 (Süßes, Gummibärchen, Bonbons) · Seifenblasen 15 (Seifenblase) · Kleines Spielzeug 15 (Spielzeug, Krimskrams, Spielsachen) · Luftballon 8 (Ballon, Luftballons) · Stifte 8 (Buntstifte, Radiergummi) · Flummi 6 (Flummis, Springball) · Sticker 5 (Aufkleber)
+  Süßigkeiten 35 (Süßes, Gummibärchen, Bonbons) · Seifenblasen 15 (Seifenblase) · Kleines Spielzeug 15 (Spielzeug, Krimskrams, Spielsachen) · Luftballon 8 (Ballon, Luftballons) · Stifte 8 (Buntstifte) · Flummi 6 (Flummis, Springball) · Sticker 5 (Aufkleber)
 - `maj-ef-0017` Was singt man zum Geburtstag? (leicht)  
   Happy Birthday 65 (Happy Birthday to you, Häppi Börsdei) · Zum Geburtstag 22 (Zum Geburtstag viel Glück, Geburtstagslied) · Wie schön 6 (Wie schön dass du geboren bist, Geboren bist) · Er lebe hoch 5 (Hoch soll er leben, Hoch soll sie leben) · Viel Segen 2 (Viel Glück und viel Segen)
 - `maj-ef-0018` Was bekommt man oft zum Geburtstag geschenkt? (schwer)  
@@ -433,8 +425,6 @@ Vom Erzeuger zur Entscheidung genannt: Alkohol-Fragen (Cocktails, Spirituosen, J
   Brautstrauß werfen 22 (Brautstrauß, Strauß werfen) · Ja-Wort 18 (Ja sagen, Trauung) · Hochzeitstanz 13 (Eröffnungstanz, Tanzen, Erster Tanz) · Torte anschneiden 11 (Hochzeitstorte, Torte) · Reden 7 (Rede, Ansprache) · Kuss 7 (Küssen, Hochzeitskuss) · Brautentführung 4 (Entführung)
 - `maj-ef-0062` Was kann auf einer Hochzeit schiefgehen? (schwer)  
   Regen 22 (Schlechtes Wetter, Unwetter) · Betrunkene Gäste 18 (Betrunken, Besoffen, Onkel betrunken) · Ringe vergessen 13 (Ringe, Ring weg, Ring verloren) · Fleck aufs Kleid 9 (Kleid, Rotweinfleck, Kleid kaputt) · Braut zu spät 7 (Verspätung, Zu spät) · Torte fällt 7 (Torte runtergefallen, Torte kaputt) · Peinliche Rede 4 (Blamage, Rede peinlich)
-- `maj-ef-0063` Was macht man bei einem Junggesellenabschied? (schwer)  
-  Trinken 22 (Saufen, Alkohol) · Bauchladen 15 (Sachen verkaufen, Schnaps verkaufen) · Verkleiden 11 (Kostüm, Lustige Shirts, T-Shirts) · Kneipentour 9 (Kneipen, Bar-Hopping, Pub Crawl) · Aufgaben 6 (Challenges, Mutproben, Spiele) · Party 4 (Feiern, Club, Disco)
 - `maj-ef-0064` Was verbindet man mit dem Oktoberfest? (mittel)  
   Bier 37 (Maß, Maß Bier, Wiesnbier) · Dirndl 18 (Dirndln) · Lederhose 11 (Lederhosen, Krachlederne) · Bierzelt 9 (Zelt, Festzelt) · Fahrgeschäfte 6 (Karussell, Achterbahn, Riesenrad) · Brezel 5 (Brezn, Breze) · Hendl 4 (Brathendl, Hähnchen)
 - `maj-ef-0065` Nenne ein Motto für eine Mottoparty. (schwer)  
@@ -482,13 +472,11 @@ Vom Erzeuger zur Entscheidung genannt: Alkohol-Fragen (Cocktails, Spirituosen, J
 - `maj-ef-0086` Nenne einen Mitternachtssnack. (schwer)  
   Chips 20 (Kartoffelchips) · Reste 15 (Essensreste, Pizza von gestern) · Brot 15 (Butterbrot, Stulle, Käsebrot) · Schokolade 15 (Schoki, Schokoriegel) · Müsli 10 (Cornflakes, Cerealien) · Tiefkühlpizza 8 (Fertigpizza, Pizza) · Döner 8 (Kebab)
 - `maj-ef-0087` Was kommt in einen Smoothie? (leicht)  
-  Banane 40 (Bananen) · Erdbeeren 15 (Erdbeere) · Spinat 12 (Blattspinat, Grünkohl) · Beeren 10 (Blaubeeren, Himbeeren, Waldbeeren) · Mango 8 (Mangos) · Apfel 6 (Äpfel) · Joghurt 5 (Naturjoghurt)
+  Banane 40 (Bananen) · Erdbeeren 15 (Erdbeere) · Spinat 12 (Blattspinat) · Beeren 10 (Blaubeeren, Himbeeren, Waldbeeren) · Mango 8 (Mangos) · Apfel 6 (Äpfel) · Joghurt 5 (Naturjoghurt)
 - `maj-ef-0088` Nenne eine Nusssorte. (schwer)  
   Walnuss 22 (Walnüsse, Baumnuss) · Haselnuss 18 (Haselnüsse) · Erdnuss 15 (Erdnüsse) · Mandel 6 (Mandeln) · Cashew 6 (Cashewkerne, Cashewnuss, Cashews) · Kokosnuss 3 (Kokos) · Paranuss 2 (Paranüsse)
 - `maj-ef-0089` Nenne eine Spirituose. (schwer)  
   Wodka 22 (Vodka) · Korn 13 (Doppelkorn, Klarer) · Jägermeister 13 (Jägi, Jäger) · Rum 11 (Brauner Rum) · Ouzo 7 (Uzo) · Tequila 7 (Tequilla) · Obstler 5 (Obstbrand, Williams, Kirschwasser) · Whisky 4 (Whiskey)
-- `maj-ef-0090` Was isst man auf der Kirmes? (schwer)  
-  Zuckerwatte 22 (Zuckerwolle) · Bratwurst 18 (Rostbratwurst, Wurst) · Gebrannte Mandeln 18 (Mandeln, Gebrannte) · Pommes 9 (Fritten) · Liebesapfel 7 (Kandierter Apfel, Paradiesapfel) · Crêpes 5 (Crêpe) · Backfisch 4 (Fischbrötchen)
 - `maj-ef-0091` Was bekommt man im Restaurant am Ende? (leicht)  
   Rechnung 50 (Quittung, Beleg) · Schnaps 20 (Grappa, Verdauungsschnaps, Aufs Haus, Ouzo) · Espresso 10 (Kaffee) · Dessert 5 (Nachtisch) · Bonbon 5 (Pfefferminz, Minzbonbon) · Zahnstocher 5 (Zahnstocher aufs Haus)
 - `maj-ef-0092` Was reklamiert man im Restaurant? (mittel)  
@@ -511,10 +499,8 @@ Vom Erzeuger zur Entscheidung genannt: Alkohol-Fragen (Cocktails, Spirituosen, J
   Cola 22 (Coca-Cola, Coke) · Wasser 20 (Mineralwasser, Sprudel) · Alkoholfreies Bier 18 (Alkoholfreies, Bier ohne Alkohol) · Apfelschorle 15 (Schorle, Apfelsaftschorle) · Spezi 8 (Cola-Mix, Mezzo Mix) · Saft 5 (Orangensaft, O-Saft) · Kaffee 4 (Espresso)
 - `maj-ef-0101` Was räumt man nach einer Party weg? (mittel)  
   Flaschen 35 (Leergut, Bierflaschen, Pfandflaschen) · Gläser 15 (Glas) · Müll 15 (Abfall, Müllsäcke) · Geschirr 10 (Teller, Abwasch) · Konfetti 8 (Luftschlangen) · Essensreste 6 (Reste, Krümel) · Luftballons 5 (Ballons)
-- `maj-ef-0102` Was hilft gegen einen Kater? (mittel)  
-  Wasser 30 (Viel Wasser, Viel trinken) · Aspirin 20 (Kopfschmerztablette, Ibuprofen, Schmerztablette) · Rollmops 15 (Hering, Matjes) · Schlafen 15 (Ausschlafen) · Konterbier 8 (Bier, Reparaturbier) · Fettiges Essen 5 (Döner, Pommes, Burger) · Kaffee 4 (Espresso)
 - `maj-ef-0103` Was steckt der Nikolaus in den Stiefel? (mittel)  
-  Schokolade 37 (Schokonikolaus, Schoko-Weihnachtsmann, Schoki) · Mandarinen 20 (Mandarine, Orangen, Clementinen) · Nüsse 18 (Walnüsse, Erdnüsse) · Süßigkeiten 10 (Süßes, Bonbons) · Lebkuchen 6 (Printen) · Rute 4 (Zweig)
+  Schokolade 37 (Schokonikolaus, Schoko-Weihnachtsmann, Schoki) · Mandarinen 20 (Mandarine, Clementinen) · Nüsse 18 (Walnüsse, Erdnüsse) · Süßigkeiten 10 (Süßes, Bonbons) · Lebkuchen 6 (Printen) · Rute 4 (Zweig)
 - `maj-ef-0104` Was kann an Weihnachten schiefgehen? (schwer)  
   Braten verbrannt 22 (Gans verbrannt, Essen angebrannt, Gans angebrannt) · Streit 22 (Familienstreit, Krach, Zoff) · Baum fällt um 13 (Baum umgefallen, Weihnachtsbaum fällt) · Falsches Geschenk 11 (Doofes Geschenk, Geschenk gefällt nicht) · Lichterkette kaputt 9 (Lichter gehen nicht, Lichterkette) · Baum brennt 4 (Brand, Feuer, Adventskranz brennt)
 - `maj-ef-0105` Nenne ein Weihnachtsgeschenk, das keiner haben will. (leicht)  
@@ -538,15 +524,13 @@ Vom Erzeuger zur Entscheidung genannt: Alkohol-Fragen (Cocktails, Spirituosen, J
 - `maj-ef-0114` Was gehört in einen Hotdog? (leicht)  
   Würstchen 45 (Wurst, Wiener, Würstel) · Ketchup 15 (Tomatenketchup) · Senf 12 (Mittelscharfer Senf) · Röstzwiebeln 12 (Zwiebeln, Röstzwiebel) · Gurken 8 (Gewürzgurken, Gurkenscheiben) · Brötchen 5 (Hotdog-Brötchen, Bun)
 - `maj-ef-0115` Was gibt man ins Müsli? (mittel)  
-  Milch 37 (Vollmilch, Haferdrink) · Joghurt 23 (Jogurt, Naturjoghurt) · Obst 9 (Früchte, Beeren) · Banane 7 (Bananen) · Haferflocken 6 (Flocken) · Nüsse 5 (Nuss, Mandeln) · Honig 4 (Ahornsirup)
+  Milch 37 (Vollmilch, Haferdrink) · Joghurt 23 (Jogurt, Naturjoghurt) · Obst 9 (Früchte, Beeren) · Banane 7 (Bananen) · Haferflocken 6 (Flocken) · Nüsse 5 (Nuss, Mandeln) · Honig 4
 - `maj-ef-0116` Was isst man zum Abendbrot? (leicht)  
   Brot 40 (Butterbrot, Stulle, Schnitte, Belegtes Brot) · Käse 15 (Käsebrot, Aufschnittkäse) · Wurst 15 (Aufschnitt, Wurstbrot) · Salat 10 (Gemischter Salat) · Suppe 6 (Eintopf) · Tomaten 4 (Tomate) · Gurke 4 (Gurken)
 - `maj-ef-0117` Nenne ein Wort, das mit „Weihnachts“ beginnt. (schwer)  
   Weihnachtsbaum 22 (Weihnachtsbäume) · Weihnachtsmann 18 (Weihnachtsmänner) · Weihnachtsmarkt 11 (Weihnachtsmärkte) · Weihnachtsgeschenk 7 (Weihnachtsgeschenke) · Weihnachtsfeier 6 (Weihnachtsfeiern) · Weihnachtslied 4 (Weihnachtslieder) · Weihnachtsgans 3 (Weihnachtsgänse)
-- `maj-ef-0118` Was passiert auf einer Firmenweihnachtsfeier? (schwer)  
-  Zu viel trinken 22 (Betrunken, Besoffen, Alkohol) · Wichteln 15 (Schrottwichteln, Julklapp) · Rede vom Chef 11 (Rede, Ansprache) · Tanzen 7 (Tanz) · Essen 7 (Buffet, Weihnachtsessen) · Karaoke 4 (Singen) · Peinlichkeiten 4 (Blamage, Peinlich)
 - `maj-ef-0119` Was tut man in den Kaffee? (leicht)  
-  Milch 50 (Kaffeesahne, Kondensmilch, Milchschaum) · Zucker 30 (Würfelzucker, Zuckerwürfel) · Sahne 6 (Schlagsahne) · Sirup 4 (Karamellsirup, Vanillesirup) · Zimt 4 (Zimtpulver) · Süßstoff 3 (Süßungsmittel)
+  Milch 50 (Kondensmilch, Milchschaum) · Zucker 30 (Würfelzucker, Zuckerwürfel) · Sahne 6 (Schlagsahne, Kaffeesahne) · Sirup 4 (Karamellsirup, Vanillesirup) · Zimt 4 (Zimtpulver) · Süßstoff 3 (Süßungsmittel)
 - `maj-ef-0120` Nenne ein Essen, das man mit den Händen isst. (schwer)  
   Pizza 22 (Pizzastück) · Burger 22 (Hamburger) · Pommes 13 (Fritten) · Döner 9 (Kebab) · Chicken Wings 7 (Hähnchenschenkel, Hähnchenflügel) · Sandwich 5 (Belegtes Brötchen) · Tacos 4 (Taco)
 - `maj-ef-0121` Nenne ein typisches Kantinenessen. (schwer)  
@@ -570,7 +554,7 @@ Vom Erzeuger zur Entscheidung genannt: Alkohol-Fragen (Cocktails, Spirituosen, J
 - `maj-ef-0130` Was macht man am Martinstag? (leicht)  
   Laternenumzug 55 (Laterne laufen, Martinsumzug, Laternenlaufen, Umzug) · Martinslieder singen 15 (Singen, Laterne Laterne, Lieder) · Martinsfeuer 10 (Feuer, Lagerfeuer) · Weckmann essen 10 (Weckmann, Stutenkerl, Grittibänz, Weckmännchen) · Gans essen 5 (Martinsgans, Gans) · Laterne basteln 4 (Basteln)
 - `maj-ef-0131` Nenne ein Milchprodukt. (mittel)  
-  Käse 37 (Käsesorten) · Joghurt 23 (Jogurt, Naturjoghurt) · Butter 11 (Süßrahmbutter) · Quark 9 (Topfen) · Sahne 6 (Schlagsahne, Rahm) · Kefir 3 (Buttermilch)
+  Käse 37 (Käsesorten) · Joghurt 23 (Jogurt, Naturjoghurt) · Butter 11 (Süßrahmbutter) · Quark 9 (Topfen) · Sahne 6 (Schlagsahne, Rahm) · Kefir 3
 - `maj-ef-0132` Nenne ein Gericht aus dem Ofen. (schwer)  
   Auflauf 22 (Nudelauflauf, Kartoffelauflauf) · Pizza 22 (Pizzen) · Lasagne 13 (Lasagna) · Braten 11 (Schweinebraten, Sonntagsbraten) · Kuchen 9 (Blechkuchen) · Brathähnchen 4 (Hähnchen, Hendl) · Brot 4 (Selbstgebackenes Brot)
 - `maj-ef-0133` Warum kann man nicht mehr weiteressen? (leicht)  
@@ -578,7 +562,7 @@ Vom Erzeuger zur Entscheidung genannt: Alkohol-Fragen (Cocktails, Spirituosen, J
 - `maj-ef-0134` Was sagt man, bevor man mit dem Essen beginnt? (leicht)  
   Guten Appetit 75 (Lasst es euch schmecken, Guten Hunger, An Guadn) · Mahlzeit 12 (Mahlzeit zusammen) · Piep piep 6 (Piep piep piep, Piep piep piep guten Appetit) · Bon Appétit 4 · Tischgebet 2 (Gebet, Amen)
 - `maj-ef-0135` Was liegt auf einem gedeckten Tisch? (mittel)  
-  Teller 30 (Teller und Besteck) · Besteck 25 (Messer und Gabel, Gabel, Messer) · Servietten 15 (Serviette) · Gläser 12 (Glas, Weinglas) · Tischdecke 8 (Tischtuch) · Kerzen 5 (Kerze)
+  Teller 30 · Besteck 25 (Messer und Gabel, Gabel, Messer) · Servietten 15 (Serviette) · Gläser 12 (Glas, Weinglas) · Tischdecke 8 (Tischtuch) · Kerzen 5 (Kerze)
 - `maj-ef-0136` Nenne einen Fleischersatz. (leicht)  
   Tofu 45 (Räuchertofu) · Soja 12 (Sojaschnetzel, Sojawurst) · Seitan 10 (Weizeneiweiß) · Veggieburger 10 (Gemüseburger, Vegane Burger) · Halloumi 8 (Grillkäse) · Linsen 5 (Linsenbratling) · Jackfruit 4 (Jackfrucht)
 - `maj-ef-0137` Nenne eine Gemüsebeilage zum Sonntagsbraten. (leicht)  
@@ -605,12 +589,10 @@ Vom Erzeuger zur Entscheidung genannt: Alkohol-Fragen (Cocktails, Spirituosen, J
   Erdbeeren 50 (Erdbeere) · Pfirsich 15 (Pfirsiche) · Ananas 12 (Ananasstücke) · Melone 8 (Wassermelone) · Orangen 5 (Orange) · Kirschen 4 (Kirsche)
 - `maj-ef-0148` Wie isst man sein Frühstücksei am liebsten? (leicht)  
   Weich 45 (Weichgekocht, Weiches Ei) · Hart 25 (Hartgekocht, Hartes Ei) · Mit Salz 15 (Salz, Gesalzen) · Wachsweich 8 (Halbweich, Mittel) · Gar nicht 3 (Kein Ei, Mag keine Eier)
-- `maj-ef-0149` Was isst man am Lagerfeuer? (mittel)  
-  Stockbrot 37 (Stockbrote, Knüppelbrot) · Marshmallows 28 (Marshmallow, Mäusespeck) · Würstchen 14 (Wurst, Stockwurst) · Folienkartoffeln 6 (Kartoffeln, Ofenkartoffeln) · Popcorn 3 (Pfannenpopcorn)
 - `maj-ef-0150` Was trinkt man an einem heißen Sommertag? (schwer)  
   Wasser 22 (Mineralwasser, Sprudel) · Eistee 15 (Ice Tea) · Radler 15 (Alster, Alsterwasser) · Apfelschorle 12 (Schorle, Apfelsaftschorle) · Aperol Spritz 10 (Aperol, Spritz) · Limonade 8 (Limo, Zitronenlimonade) · Bier 8 (Pils, Helles)
 
-## Freizeit, Sport & Unterwegs (`freizeit-unterwegs`, 150 Fragen: 52 leicht, 60 mittel, 38 schwer)
+## Freizeit, Sport & Unterwegs (`freizeit-unterwegs`, 147 Fragen: 51 leicht, 59 mittel, 37 schwer)
 
 - `maj-fu-0001` Nenne eine Sportart, die mit einem Ball gespielt wird. (mittel)  
   Fußball 38 (Fussi, Soccer, Fußballspielen) · Basketball 14 (Basket, Basketballspielen) · Handball 12 (Handballspielen) · Volleyball 10 (Beachvolleyball, Volleyballspielen) · Tennis 9 (Tennisspielen) · Golf 3 (Golfen, Golfspielen) · Rugby 3 (Rugbyspielen)
@@ -619,7 +601,7 @@ Vom Erzeuger zur Entscheidung genannt: Alkohol-Fragen (Cocktails, Spirituosen, J
 - `maj-fu-0003` Nenne eine Insel, auf der Deutsche gern Urlaub machen. (mittel)  
   Mallorca 38 (Malle, Majorca) · Sylt 12 (Insel Sylt) · Rügen 8 (Insel Rügen) · Kreta 8 (Crete) · Teneriffa 7 (Tenerife) · Ibiza 5 (Eivissa) · Gran Canaria 5 (Gran Canaria Insel)
 - `maj-fu-0004` Nenne ein Brettspiel. (schwer)  
-  Monopoly 24 (Monopol) · Mensch ärgere dich nicht 22 (Mensch ärgere dich) · Schach 14 (Schachspiel) · Die Siedler von Catan 12 (Catan, Siedler) · Scrabble 7 (Scrabbel) · Risiko 6 (Risk) · Cluedo 5 (Clue)
+  Monopoly 24 (Monopol) · Mensch ärgere dich nicht 22 (Mensch ärgere dich) · Schach 14 (Schachspiel) · Catan 12 (Die Siedler von Catan, Siedler) · Scrabble 7 (Scrabbel) · Risiko 6 (Risk) · Cluedo 5 (Clue)
 - `maj-fu-0005` Nenne ein Kartenspiel. (mittel)  
   Uno 35 (Uno Karten) · Skat 20 (Skatspiel) · Poker 12 (Texas Holdem, Pokern) · Mau-Mau 10 (Mau) · Rommé 7 (Rommee, Rummy) · Doppelkopf 5 (Doko) · Solitär 3 (Solitaire, Patience)
 - `maj-fu-0006` Was nimmst du unbedingt mit an den Strand? (schwer)  
@@ -629,7 +611,7 @@ Vom Erzeuger zur Entscheidung genannt: Alkohol-Fragen (Cocktails, Spirituosen, J
 - `maj-fu-0008` Nenne ein Tier, das man im Streichelzoo trifft. (leicht)  
   Ziege 50 (Ziegen, Zicklein, Geiß) · Schaf 15 (Schafe, Lamm, Lämmchen) · Kaninchen 12 (Hase, Hasen, Häschen) · Esel 6 (Eselchen) · Meerschweinchen 5 (Meeri) · Pony 5 (Ponys, Pferd, Pferde) · Huhn 3 (Hühner, Henne, Küken)
 - `maj-fu-0009` Nenne ein Tier, das auf dem Bauernhof lebt. (mittel)  
-  Kuh 38 (Kühe, Rind, Rinder, Kalb) · Schwein 20 (Schweine, Sau, Ferkel) · Huhn 15 (Hühner, Henne, Hahn, Küken) · Pferd 10 (Pferde, Pony, Fohlen) · Schaf 7 (Schafe, Lamm) · Ziege 4 (Ziegen, Geiß) · Ente 2 (Enten, Gans, Gänse)
+  Kuh 38 (Kühe, Rind, Rinder, Kalb) · Schwein 20 (Schweine, Sau, Ferkel) · Huhn 15 (Hühner, Henne, Hahn, Küken) · Pferd 10 (Pferde, Pony, Fohlen) · Schaf 7 (Schafe, Lamm) · Ziege 4 (Ziegen, Geiß) · Ente 2 (Enten)
 - `maj-fu-0010` Nenne eine Wassersportart. (mittel)  
   Schwimmen 35 (Schwimmsport) · Surfen 20 (Wellenreiten, Windsurfen, Kitesurfen) · Segeln 12 (Segelsport) · Tauchen 8 (Schnorcheln, Sporttauchen) · Wasserball 6 (Wasserballspielen) · Kanufahren 5 (Kanu, Kajak, Paddeln) · Rudern 5 (Rudersport)
 - `maj-fu-0011` Was isst man im Freibad am liebsten? (leicht)  
@@ -655,7 +637,7 @@ Vom Erzeuger zur Entscheidung genannt: Alkohol-Fragen (Cocktails, Spirituosen, J
 - `maj-fu-0021` Nenne eine Sportart bei den Olympischen Sommerspielen. (schwer)  
   Leichtathletik 20 (Laufen, Athletik) · Schwimmen 18 (Schwimmsport) · Turnen 12 (Geräteturnen, Kunstturnen) · Fußball 8 (Fussi) · Boxen 6 (Boxsport) · Radfahren 5 (Radsport, Rad) · Rudern 4 (Rudersport) · Fechten 4 (Fechtsport)
 - `maj-fu-0022` Nenne eine Sportart, die man allein machen kann. (mittel)  
-  Joggen 35 (Laufen, Jogging, Rennen) · Schwimmen 18 (Bahnen ziehen) · Radfahren 12 (Fahrradfahren, Radeln) · Yoga 8 (Pilates) · Krafttraining 8 (Fitness, Gym, Pumpen) · Golf 4 (Golfen) · Klettern 3 (Bouldern)
+  Joggen 35 (Laufen, Jogging, Rennen) · Schwimmen 18 (Bahnen ziehen) · Radfahren 12 (Fahrradfahren, Radeln) · Yoga 8 · Krafttraining 8 (Fitness, Gym, Pumpen) · Golf 4 (Golfen) · Klettern 3 (Bouldern)
 - `maj-fu-0023` Nenne ein Ziel für einen Tagesausflug mit Kindern. (mittel)  
   Zoo 35 (Tierpark, Wildpark, Tiergarten) · Freizeitpark 25 (Vergnügungspark, Erlebnispark) · Schwimmbad 8 (Freibad, Hallenbad, Spaßbad) · Spielplatz 8 (Abenteuerspielplatz) · Bauernhof 5 (Erlebnisbauernhof) · Museum 5 (Museen) · Wald 4 (Waldspaziergang)
 - `maj-fu-0024` Nenne einen Freizeitpark in Deutschland. (leicht)  
@@ -683,7 +665,7 @@ Vom Erzeuger zur Entscheidung genannt: Alkohol-Fragen (Cocktails, Spirituosen, J
 - `maj-fu-0035` An welchem Meer machen Deutsche gern Urlaub? (mittel)  
   Ostsee 35 (Baltisches Meer) · Nordsee 28 (Wattenmeer) · Mittelmeer 25 (Mediterranes Meer) · Adria 6 (Adriatisches Meer) · Atlantik 3 (Atlantischer Ozean) · Rotes Meer 2 (das Rote Meer)
 - `maj-fu-0036` Was nimmst du ins Handgepäck für einen langen Flug? (schwer)  
-  Kopfhörer 18 (Headset, Ohrstöpsel) · Buch 18 (Bücher, Roman) · Reisepass 15 (Pass, Ausweis, Personalausweis) · Handy 12 (Smartphone, Telefon) · Snacks 8 (Essen, Proviant, Süßigkeiten) · Nackenkissen 6 (Reisekissen, Kissen) · Wasser 6 (Getränk, Wasserflasche) · Laptop 4 (Tablet, Notebook)
+  Kopfhörer 18 (Headset) · Buch 18 (Bücher, Roman) · Reisepass 15 (Pass, Ausweis, Personalausweis) · Handy 12 (Smartphone, Telefon) · Snacks 8 (Essen, Proviant, Süßigkeiten) · Nackenkissen 6 (Reisekissen, Kissen) · Wasser 6 (Getränk, Wasserflasche) · Laptop 4 (Tablet, Notebook)
 - `maj-fu-0037` In welches Land reist man für eine Safari? (mittel)  
   Kenia 35 (Kenya) · Südafrika 32 (South Africa, Krüger-Nationalpark) · Tansania 14 (Tanzania, Serengeti) · Namibia 8 (Etosha) · Botswana 3 (Botsuana)
 - `maj-fu-0038` Nenne eine Sehenswürdigkeit in Paris. (leicht)  
@@ -691,7 +673,7 @@ Vom Erzeuger zur Entscheidung genannt: Alkohol-Fragen (Cocktails, Spirituosen, J
 - `maj-fu-0039` Nenne ein berühmtes Bauwerk in Deutschland. (mittel)  
   Brandenburger Tor 35 (Brandenburger) · Kölner Dom 25 (Dom) · Schloss Neuschwanstein 20 (Neuschwanstein) · Reichstag 6 (Reichstagsgebäude, Bundestag) · Berliner Fernsehturm 4 (Fernsehturm) · Holstentor 2 (Lübecker Holstentor)
 - `maj-fu-0040` Nenne ein Wahrzeichen außerhalb Europas. (schwer)  
-  Freiheitsstatue 24 (Statue of Liberty, Freiheitsstatue New York) · Pyramiden 22 (Pyramide, Pyramiden von Gizeh) · Chinesische Mauer 20 (Große Mauer, Great Wall) · Taj Mahal 8 (Tadsch Mahal) · Opernhaus Sydney 6 (Sydney Opera House, Oper Sydney) · Golden Gate Bridge 5 (Golden Gate) · Christusstatue 4 (Cristo Redentor, Zuckerhut)
+  Freiheitsstatue 24 (Statue of Liberty, Freiheitsstatue New York) · Pyramiden 22 (Pyramide, Pyramiden von Gizeh) · Chinesische Mauer 20 (Große Mauer, Great Wall) · Taj Mahal 8 (Tadsch Mahal) · Opernhaus Sydney 6 (Sydney Opera House, Oper Sydney) · Golden Gate Bridge 5 (Golden Gate) · Christusstatue 4 (Cristo Redentor)
 - `maj-fu-0041` Nenne ein typisches Urlaubssouvenir. (schwer)  
   Magnet 24 (Kühlschrankmagnet, Magnete) · Postkarte 15 (Postkarten, Ansichtskarte) · Muscheln 12 (Muschel) · T-Shirt 10 (Shirt, T-Shirts) · Schneekugel 8 (Schneekugeln) · Tasse 6 (Kaffeebecher, Becher) · Schlüsselanhänger 6 (Anhänger)
 - `maj-fu-0042` Was kauft man an einer Autobahnraststätte? (mittel)  
@@ -711,7 +693,7 @@ Vom Erzeuger zur Entscheidung genannt: Alkohol-Fragen (Cocktails, Spirituosen, J
 - `maj-fu-0049` Nenne eine Position im Fußball. (mittel)  
   Torwart 38 (Torhüter, Keeper, Tormann) · Stürmer 30 (Angreifer, Mittelstürmer) · Verteidiger 15 (Abwehr, Innenverteidiger, Abwehrspieler) · Mittelfeld 10 (Mittelfeldspieler, Spielmacher) · Libero 3 (Ausputzer) · Außenverteidiger 2 (Außenverteidigung)
 - `maj-fu-0050` Was isst oder trinkt man im Fußballstadion? (leicht)  
-  Bier 40 (Pils, Becher Bier) · Bratwurst 35 (Wurst, Stadionwurst, Würstchen) · Pommes 8 (Pommes frites) · Brezel 5 (Brezeln, Laugenbrezel) · Cola 4 (Limo, Softdrink) · Currywurst 3 (Curry)
+  Bier 40 (Pils, Becher Bier) · Bratwurst 35 (Wurst, Stadionwurst, Würstchen) · Pommes 8 (Pommes frites) · Brezel 5 (Brezeln, Laugenbrezel) · Cola 4 (Softdrink) · Currywurst 3 (Curry)
 - `maj-fu-0051` Nenne ein Gerät im Fitnessstudio. (schwer)  
   Laufband 24 (Laufbänder) · Hantel 23 (Hanteln, Kurzhantel, Langhantel) · Crosstrainer 14 (Ellipsentrainer) · Ergometer 12 (Fahrradergometer, Heimtrainer, Spinningrad) · Rudergerät 9 (Rudermaschine) · Beinpresse 6 (Beinpressen) · Hantelbank 4 (Bankdrücken, Bank)
 - `maj-fu-0052` Wohin fährt eine Schulklasse auf Klassenfahrt? (schwer)  
@@ -727,7 +709,7 @@ Vom Erzeuger zur Entscheidung genannt: Alkohol-Fragen (Cocktails, Spirituosen, J
 - `maj-fu-0057` Nenne ein Tier, das fliegen kann, aber kein Vogel ist. (leicht)  
   Fledermaus 55 (Fledermäuse, Flughund) · Biene 12 (Bienen, Hummel) · Schmetterling 10 (Schmetterlinge, Falter) · Fliege 8 (Fliegen, Stubenfliege) · Libelle 4 (Libellen) · Mücke 3 (Mücken, Schnake) · Marienkäfer 2 (Käfer)
 - `maj-fu-0058` Nenne ein Tier, das Winterschlaf hält. (mittel)  
-  Igel 36 (Igelchen) · Bär 34 (Bären, Braunbär) · Murmeltier 10 (Murmeltiere) · Siebenschläfer 8 (Haselmaus) · Fledermaus 5 (Fledermäuse) · Hamster 2 (Feldhamster)
+  Igel 36 (Igelchen) · Bär 34 (Bären, Braunbär) · Murmeltier 10 (Murmeltiere) · Siebenschläfer 8 · Fledermaus 5 (Fledermäuse) · Hamster 2 (Feldhamster)
 - `maj-fu-0059` Nenne ein Tier, das besonders langsam ist. (leicht)  
   Schnecke 50 (Schnecken, Weinbergschnecke) · Schildkröte 28 (Schildkröten) · Faultier 15 (Faultiere) · Koala 2 (Koalabär) · Seestern 2 (Seesterne)
 - `maj-fu-0060` Nenne ein gefährliches Tier. (schwer)  
@@ -737,7 +719,7 @@ Vom Erzeuger zur Entscheidung genannt: Alkohol-Fragen (Cocktails, Spirituosen, J
 - `maj-fu-0062` Nenne ein Insekt. (schwer)  
   Biene 24 (Bienen, Honigbiene) · Ameise 22 (Ameisen) · Fliege 16 (Fliegen) · Marienkäfer 12 (Käfer) · Mücke 10 (Mücken, Schnake) · Schmetterling 7 (Falter) · Wespe 6 (Wespen)
 - `maj-fu-0063` Nenne eine Hunderasse. (schwer)  
-  Labrador 22 (Labrador Retriever, Labbi) · Schäferhund 20 (Deutscher Schäferhund) · Dackel 15 (Dachshund, Teckel) · Golden Retriever 10 (Retriever, Golden) · Mops 8 (Möpse) · Chihuahua 6 (Chiwawa) · Pudel 5 (Königspudel) · Husky 4 (Siberian Husky)
+  Labrador 22 (Labrador Retriever, Labbi) · Schäferhund 20 (Deutscher Schäferhund) · Dackel 15 (Dachshund, Teckel) · Golden Retriever 10 (Golden) · Mops 8 (Möpse) · Chihuahua 6 (Chiwawa) · Pudel 5 (Königspudel) · Husky 4 (Siberian Husky)
 - `maj-fu-0064` Nenne eine Katzenrasse. (mittel)  
   Perser 25 (Perserkatze) · Maine Coon 22 · Siam 15 (Siamkatze, Siamese) · Britisch Kurzhaar 12 (BKH, British Shorthair) · Bengal 5 (Bengalkatze) · Sphynx 5 (Nacktkatze) · Norwegische Waldkatze 4 (Waldkatze)
 - `maj-fu-0065` Nenne ein Spiel für eine Party. (schwer)  
@@ -753,13 +735,13 @@ Vom Erzeuger zur Entscheidung genannt: Alkohol-Fragen (Cocktails, Spirituosen, J
 - `maj-fu-0070` Nenne eine Farbe beim Kartenspiel. (mittel)  
   Herz 38 (Herzen) · Kreuz 22 (Treff, Kreuze) · Pik 20 (Schippe) · Karo 15 (Raute, Eckstein) · Eichel 3 (Eicheln) · Grün 2 (Laub, Blatt)
 - `maj-fu-0071` Nenne etwas, das man bei einem Picknick isst. (mittel)  
-  Belegte Brote 30 (Butterbrot, Sandwich, Stullen, Brote) · Obst 18 (Äpfel, Weintrauben, Erdbeeren) · Frikadellen 10 (Bouletten, Fleischpflanzerl) · Kuchen 8 (Muffins) · Nudelsalat 8 (Salat, Kartoffelsalat) · Eier 7 (Gekochte Eier, Ei) · Kekse 5 (Plätzchen)
+  Belegte Brote 30 (Butterbrot, Sandwich, Stullen, Brote) · Obst 18 (Äpfel, Weintrauben, Erdbeeren) · Frikadellen 10 (Bouletten, Fleischpflanzerl) · Kuchen 8 (Muffins) · Nudelsalat 8 (Salat) · Eier 7 (Gekochte Eier, Ei) · Kekse 5 (Plätzchen)
 - `maj-fu-0072` Was vergisst man oft beim Kofferpacken? (schwer)  
-  Zahnbürste 24 (Zahnbürsten, Zahnpasta) · Ladekabel 20 (Ladegerät, Handykabel, Kabel) · Sonnencreme 12 (Sonnenmilch) · Reisepass 10 (Pass, Ausweis, Personalausweis) · Unterwäsche 8 (Unterhose, Unterhosen) · Medikamente 5 (Tabletten) · Sonnenbrille 5 (Brille) · Socken 4 (Strümpfe)
+  Zahnbürste 24 (Zahnbürsten) · Ladekabel 20 (Ladegerät, Handykabel, Kabel) · Sonnencreme 12 (Sonnenmilch) · Reisepass 10 (Pass, Ausweis, Personalausweis) · Unterwäsche 8 (Unterhose, Unterhosen) · Medikamente 5 (Tabletten) · Sonnenbrille 5 (Brille) · Socken 4 (Strümpfe)
 - `maj-fu-0073` Was nehmen Hotelgäste gerne aus dem Zimmer mit? (mittel)  
   Shampoo 32 (Shampoos, Duschgel) · Seife 20 (Seifen) · Bademantel 12 (Bademäntel) · Handtuch 10 (Handtücher) · Kugelschreiber 8 (Kuli, Stift) · Hausschuhe 5 (Schlappen, Slipper) · Schokolade 4 (Betthupferl, Praline)
 - `maj-fu-0074` Was holst du dir zuerst am Frühstücksbuffet im Hotel? (schwer)  
-  Rührei 22 (Eier, Spiegelei, Ei) · Brötchen 20 (Semmel, Schrippe) · Kaffee 12 (Cappuccino) · Croissant 10 (Croissants, Hörnchen) · Müsli 10 (Cornflakes, Joghurt) · Obst 8 (Obstsalat) · Speck 6 (Bacon) · Pfannkuchen 4 (Pancakes)
+  Rührei 22 (Eier, Spiegelei, Ei) · Brötchen 20 (Semmel, Schrippe) · Kaffee 12 (Cappuccino) · Croissant 10 (Croissants, Hörnchen) · Müsli 10 (Cornflakes) · Obst 8 (Obstsalat) · Speck 6 (Bacon) · Pfannkuchen 4 (Pancakes)
 - `maj-fu-0075` Nenne eine Urlaubsart. (mittel)  
   Strandurlaub 35 (Badeurlaub, Strand) · Städtereise 18 (Städtetrip, Citytrip) · Camping 15 (Campingurlaub, Zelten) · Skiurlaub 10 (Winterurlaub, Skifahren) · Kreuzfahrt 8 (Schiffsreise) · Wanderurlaub 6 (Wandern) · Rundreise 4 (Roadtrip)
 - `maj-fu-0076` Nenne eine Fluggesellschaft. (leicht)  
@@ -773,19 +755,17 @@ Vom Erzeuger zur Entscheidung genannt: Alkohol-Fragen (Cocktails, Spirituosen, J
 - `maj-fu-0080` Nenne einen Fluss in Deutschland. (mittel)  
   Rhein 38 (Vater Rhein) · Elbe 22 · Donau 20 · Main 8 · Mosel 5 · Weser 4 · Spree 3
 - `maj-fu-0081` Nenne einen See in Deutschland. (leicht)  
-  Bodensee 55 (Schwäbisches Meer) · Chiemsee 15 (Bayerisches Meer) · Müritz 6 · Starnberger See 6 (Starnberger) · Tegernsee 6 (Tegernseer Tal) · Ammersee 3 (Ammer) · Steinhuder Meer 3 (Steinhude)
+  Bodensee 55 (Schwäbisches Meer) · Chiemsee 15 (Bayerisches Meer) · Müritz 6 · Starnberger See 6 (Starnberger) · Tegernsee 6 (Tegernseer Tal) · Ammersee 3 · Steinhuder Meer 3 (Steinhude)
 - `maj-fu-0082` Was macht man an einem Badesee? (mittel)  
-  Schwimmen 38 (Baden, Planschen) · Bootfahren 15 (Tretboot, Ruderboot) · Angeln 12 (Fischen) · Sonnen 8 (Sonnenbaden, Liegen, Chillen) · Picknick 8 (Grillen) · Spazierengehen 6 (Spazieren, Spaziergang) · SUP 5 (Stand-up-Paddling, Paddeln)
+  Schwimmen 38 (Baden, Planschen) · Bootfahren 15 (Tretboot, Ruderboot) · Angeln 12 (Fischen) · Sonnen 8 (Sonnenbaden, Liegen, Chillen) · Picknick 8 · Spazierengehen 6 (Spazieren, Spaziergang) · SUP 5 (Stand-up-Paddling, Paddeln)
 - `maj-fu-0083` Nenne einen Fisch, den Angler fangen. (mittel)  
   Forelle 35 (Forellen) · Karpfen 22 (Spiegelkarpfen) · Hecht 15 (Hechte) · Barsch 10 (Flussbarsch) · Zander 6 (Zanderfilet) · Aal 5 (Aale) · Lachs 3 (Lachse)
 - `maj-fu-0084` Was kauft man auf dem Weihnachtsmarkt? (leicht)  
-  Glühwein 50 (Glühwein mit Schuss, Feuerzangenbowle) · Bratwurst 12 (Wurst, Rostbratwurst) · Gebrannte Mandeln 12 (Mandeln) · Kinderpunsch 5 (Punsch) · Crêpes 5 (Crepe) · Lebkuchen 5 (Lebkuchenherz, Printen) · Christbaumschmuck 3 (Baumschmuck, Weihnachtsschmuck)
-- `maj-fu-0085` Nenne einen typischen Osterbrauch. (leicht)  
-  Eier suchen 45 (Ostereier suchen, Eiersuche, Ostereiersuche) · Eier färben 25 (Eier bemalen, Ostereier färben, Eier anmalen) · Osterfeuer 10 (Feuer) · Osterstrauß 5 (Ostereierbaum, Osterbaum) · Kirche 5 (Gottesdienst, Ostermesse) · Osterlamm 4 (Lammbraten, Lamm)
+  Glühwein 50 (Glühwein mit Schuss) · Bratwurst 12 (Wurst, Rostbratwurst) · Gebrannte Mandeln 12 (Mandeln) · Kinderpunsch 5 (Punsch) · Crêpes 5 (Crepe) · Lebkuchen 5 (Lebkuchenherz, Printen) · Christbaumschmuck 3 (Baumschmuck, Weihnachtsschmuck)
 - `maj-fu-0086` Was macht man an Silvester? (leicht)  
   Feuerwerk 45 (Böller, Raketen, Knallen) · Bleigießen 15 (Wachsgießen) · Anstoßen 12 (Sekt, Sekt trinken, Prosten) · Dinner for One 8 (Dinner for one schauen) · Raclette 8 (Raclette essen) · Fondue 4 (Fondue essen) · Party 4 (Feiern, Silvesterparty)
 - `maj-fu-0087` Nenne ein Kostüm für Karneval oder Fasching. (schwer)  
-  Pirat 20 (Piratin, Seeräuber) · Cowboy 15 (Cowgirl) · Prinzessin 12 (Prinz, Königin) · Clown 12 (Clownin) · Hexe 8 (Zauberer, Zauberin) · Polizist 6 (Polizei, Polizistin) · Superheld 6 (Superman, Batman, Spider-Man) · Katze 5 (Kätzchen, Tiger)
+  Pirat 20 (Piratin, Seeräuber) · Cowboy 15 (Cowgirl) · Prinzessin 12 (Prinz, Königin) · Clown 12 (Clownin) · Hexe 8 · Polizist 6 (Polizei, Polizistin) · Superheld 6 (Superman, Batman, Spider-Man) · Katze 5 (Kätzchen)
 - `maj-fu-0088` Nenne eine Sportart, bei der ein Netz eine Rolle spielt. (leicht)  
   Volleyball 40 (Beachvolleyball) · Tennis 30 (Tennisspielen) · Badminton 12 (Federball) · Tischtennis 8 (Pingpong) · Basketball 4 (Korbball) · Faustball 2 (Faust)
 - `maj-fu-0089` Nenne eine Trendsportart. (schwer)  
@@ -799,9 +779,9 @@ Vom Erzeuger zur Entscheidung genannt: Alkohol-Fragen (Cocktails, Spirituosen, J
 - `maj-fu-0093` Nenne ein Wasserfahrzeug. (mittel)  
   Boot 30 (Boote, Motorboot, Ruderboot) · Schiff 18 (Schiffe, Dampfer, Fähre) · Kanu 12 (Kanadier) · Segelboot 10 (Segler, Segelschiff, Yacht) · Tretboot 8 (Tretboote) · Kajak 5 (Paddelboot) · Floß 5 (Flöße) · Jetski 3 (Wasserscooter)
 - `maj-fu-0094` Nenne ein Strandspielzeug für Kinder. (mittel)  
-  Eimer 30 (Sandeimer, Eimerchen) · Schaufel 25 (Schippe, Spaten, Schäufelchen) · Sandförmchen 15 (Förmchen, Backförmchen) · Ball 10 (Wasserball, Beachball) · Schwimmflügel 8 (Schwimmärmel) · Luftmatratze 4 (Gummiboot, Schwimmring) · Drachen 3 (Lenkdrachen)
+  Eimer 30 (Sandeimer, Eimerchen) · Schaufel 25 (Schippe, Spaten, Schäufelchen) · Sandförmchen 15 (Förmchen, Backförmchen) · Ball 10 (Wasserball, Beachball) · Schwimmflügel 8 (Schwimmärmel) · Luftmatratze 4 · Drachen 3 (Lenkdrachen)
 - `maj-fu-0095` Welches Tier will man beim Camping nicht im Zelt haben? (mittel)  
-  Spinne 35 (Spinnen) · Mücke 25 (Mücken, Schnaken, Stechmücke) · Ameise 15 (Ameisen) · Schlange 8 (Schlangen) · Zecke 6 (Zecken) · Maus 5 (Mäuse, Ratte) · Wespe 3 (Wespen)
+  Spinne 35 (Spinnen) · Mücke 25 (Mücken, Schnaken, Stechmücke) · Ameise 15 (Ameisen) · Schlange 8 (Schlangen) · Zecke 6 (Zecken) · Maus 5 (Mäuse) · Wespe 3 (Wespen)
 - `maj-fu-0096` Was macht man am Lagerfeuer? (leicht)  
   Stockbrot 45 (Stockbrot backen, Stockbrot essen) · Marshmallows 20 (Marshmallows grillen, Mäusespeck) · Singen 15 (Lieder singen) · Würstchen grillen 10 (Würstchen, Grillen) · Geschichten erzählen 5 (Gruselgeschichten, Geschichten) · Gitarre spielen 3 (Gitarre)
 - `maj-fu-0097` Nenne einen Pilz, den man im Wald findet. (mittel)  
@@ -809,11 +789,11 @@ Vom Erzeuger zur Entscheidung genannt: Alkohol-Fragen (Cocktails, Spirituosen, J
 - `maj-fu-0098` Nenne eine Beere, die man im Wald pflückt. (leicht)  
   Heidelbeere 45 (Blaubeere, Heidelbeeren, Blaubeeren) · Brombeere 25 (Brombeeren) · Himbeere 15 (Himbeeren) · Walderdbeere 8 (Walderdbeeren, Erdbeere) · Preiselbeere 4 (Preiselbeeren)
 - `maj-fu-0099` Was sammelt man im Herbst beim Spaziergang? (leicht)  
-  Kastanien 50 (Kastanie, Rosskastanien) · Blätter 15 (Laub, Herbstlaub, Blatt) · Pilze 12 (Pilz) · Eicheln 10 (Eichel) · Walnüsse 5 (Nüsse, Haselnüsse) · Äpfel 4 (Fallobst, Apfel)
+  Kastanien 50 (Kastanie, Rosskastanien) · Blätter 15 (Laub, Herbstlaub, Blatt) · Pilze 12 (Pilz) · Eicheln 10 (Eichel) · Nüsse 5 (Walnüsse, Haselnüsse) · Äpfel 4 (Fallobst, Apfel)
 - `maj-fu-0100` Was macht man draußen im Schnee? (leicht)  
   Schneemann bauen 45 (Schneemann, Schneemänner) · Schneeballschlacht 25 (Schneebälle werfen, Schneeball) · Schlittenfahren 15 (Rodeln, Schlitten) · Schneeengel 8 (Schneeengel machen, Engel) · Skifahren 4 (Ski)
 - `maj-fu-0101` Was kann an einem Auto kaputtgehen? (schwer)  
-  Reifen 22 (Platten, Platter Reifen) · Motor 20 (Motorschaden) · Batterie 15 (Autobatterie, Akku) · Bremsen 10 (Bremse) · Auspuff 8 (Auspuffanlage) · Kupplung 7 (Getriebe) · Scheinwerfer 5 (Licht, Lampe) · Keilriemen 3 (Zahnriemen)
+  Reifen 22 (Platten, Platter Reifen) · Motor 20 (Motorschaden) · Batterie 15 (Autobatterie, Akku) · Bremsen 10 (Bremse) · Auspuff 8 (Auspuffanlage) · Kupplung 7 · Scheinwerfer 5 (Licht, Lampe) · Keilriemen 3
 - `maj-fu-0102` Nenne einen Autohersteller aus Japan. (leicht)  
   Toyota 45 (Toyotas) · Honda 15 (Hondas) · Nissan 12 (Datsun) · Mazda 12 (Mazdas) · Suzuki 6 (Suzukis) · Mitsubishi 5 (Mitsu) · Subaru 3 (Subarus)
 - `maj-fu-0103` Was ist ein typischer Grund für Stau? (leicht)  
@@ -827,7 +807,7 @@ Vom Erzeuger zur Entscheidung genannt: Alkohol-Fragen (Cocktails, Spirituosen, J
 - `maj-fu-0107` Nenne eine Motorsport-Rennserie. (leicht)  
   Formel 1 60 (F1, Formel Eins) · Rallye 10 (Rallye Dakar, Rallyesport) · DTM 10 (Deutsche Tourenwagen-Masters) · MotoGP 6 (Motorrad-WM) · NASCAR 5 (Nascar-Serie) · Motocross 4 (MX)
 - `maj-fu-0108` Nenne einen Tanz. (mittel)  
-  Walzer 35 (Wiener Walzer, Langsamer Walzer) · Tango 18 (Tango Argentino) · Salsa 15 (Salsatanz) · Discofox 8 (Fox) · Cha-Cha-Cha 6 (Cha Cha) · Foxtrott 6 (Foxtrot) · Samba 4 (Sambatanz) · Rumba 4 (Rumbatanz)
+  Walzer 35 (Wiener Walzer, Langsamer Walzer) · Tango 18 (Tango Argentino) · Salsa 15 (Salsatanz) · Discofox 8 · Cha-Cha-Cha 6 (Cha Cha) · Foxtrott 6 (Foxtrot) · Samba 4 (Sambatanz) · Rumba 4 (Rumbatanz)
 - `maj-fu-0109` Nenne ein Hobby, das viel Geld kostet. (schwer)  
   Golf 24 (Golfen, Golfspielen) · Reiten 22 (Pferd, Pferde, Reitsport) · Segeln 14 (Segelboot, Yacht) · Autos 9 (Oldtimer, Tuning) · Skifahren 7 (Ski, Skiurlaub) · Tauchen 6 (Tauchurlaub) · Fotografie 6 (Fotografieren, Kameras)
 - `maj-fu-0110` Nenne ein Hobby, das man mit Opa verbindet. (schwer)  
@@ -849,7 +829,7 @@ Vom Erzeuger zur Entscheidung genannt: Alkohol-Fragen (Cocktails, Spirituosen, J
 - `maj-fu-0118` Nenne ein Tier, das im ewigen Eis lebt. (leicht)  
   Eisbär 50 (Eisbären) · Pinguin 30 (Pinguine, Kaiserpinguin) · Robbe 8 (Seehund, Seelöwe) · Walross 5 (Walrosse) · Polarfuchs 3 (Eisfuchs) · Rentier 2 (Rentiere)
 - `maj-fu-0119` Nenne ein Tier, das schwimmen kann, aber kein Fisch ist. (schwer)  
-  Delfin 22 (Delfine, Delphin) · Wal 15 (Wale) · Hund 12 (Hunde) · Robbe 10 (Seehund, Seelöwe) · Ente 8 (Enten, Schwan) · Frosch 6 (Frösche) · Pinguin 5 (Pinguine) · Otter 5 (Fischotter, Seeotter)
+  Delfin 22 (Delfine, Delphin) · Wal 15 (Wale) · Hund 12 (Hunde) · Robbe 10 (Seehund, Seelöwe) · Ente 8 (Enten) · Frosch 6 (Frösche) · Pinguin 5 (Pinguine) · Otter 5 (Fischotter, Seeotter)
 - `maj-fu-0120` Nenne ein Tier, das nachts aktiv ist. (leicht)  
   Eule 50 (Eulen, Uhu, Kauz) · Fledermaus 25 (Fledermäuse) · Igel 6 (Igelchen) · Katze 6 (Katzen) · Fuchs 4 (Füchse) · Waschbär 3 (Waschbären) · Glühwürmchen 2 (Leuchtkäfer)
 - `maj-fu-0121` Nenne ein exotisches Haustier. (schwer)  
@@ -876,8 +856,6 @@ Vom Erzeuger zur Entscheidung genannt: Alkohol-Fragen (Cocktails, Spirituosen, J
   Spanisch 40 (Español) · Englisch 20 (English) · Italienisch 15 (Italiano) · Französisch 12 (Français) · Portugiesisch 4 (Português) · Griechisch 3 (Neugriechisch)
 - `maj-fu-0132` Was macht man im Wellness-Urlaub? (leicht)  
   Sauna 45 (Saunieren, Saunagang, Aufguss) · Massage 30 (Massagen, Massieren) · Schwimmen 8 (Pool, Hallenbad) · Whirlpool 6 (Jacuzzi, Sprudelbad) · Yoga 4 (Meditation) · Gesichtsmaske 3 (Maske, Kosmetikbehandlung)
-- `maj-fu-0133` Was braucht man im Schwimmbad? (mittel)  
-  Handtuch 35 (Badetuch, Handtücher) · Badehose 25 (Badeshorts) · Badeanzug 10 (Bikini) · Schwimmbrille 10 (Taucherbrille) · Badelatschen 8 (Schlappen, Flip-Flops, Badeschuhe) · Duschgel 5 (Shampoo) · Badekappe 4 (Badehaube)
 - `maj-fu-0134` Was macht man im Schwimmbad außer Schwimmen? (mittel)  
   Rutschen 32 (Wasserrutsche, Rutsche) · Springen 25 (Sprungturm, Arschbombe, Vom Brett springen) · Sonnen 15 (Sonnenbaden, Liegen) · Tauchen 12 (Untertauchen) · Pommes essen 6 (Pommes, Essen) · Planschen 4 (Spritzen)
 - `maj-fu-0135` Nenne einen Schwimmstil. (leicht)  
@@ -889,19 +867,17 @@ Vom Erzeuger zur Entscheidung genannt: Alkohol-Fragen (Cocktails, Spirituosen, J
 - `maj-fu-0138` Nenne ein Wahrzeichen von London. (leicht)  
   Big Ben 55 (Elizabeth Tower) · Tower Bridge 18 (Tower-Brücke) · London Eye 10 (Riesenrad) · Buckingham Palace 8 (Buckingham, Buckingham-Palast) · Tower of London 4 (Tower) · Westminster Abbey 2 (Westminster)
 - `maj-fu-0139` Was verbindest du mit einem Urlaub in Holland? (mittel)  
-  Tulpen 30 (Tulpe, Tulpenfelder) · Käse 25 (Gouda, Edamer) · Windmühle 20 (Windmühlen, Mühle) · Holzschuhe 10 (Klompen) · Fahrrad 6 (Fahrräder, Radfahren) · Pommes 3 (Frikandel) · Grachten 2 (Kanäle, Amsterdam)
+  Tulpen 30 (Tulpe, Tulpenfelder) · Käse 25 (Gouda, Edamer) · Windmühle 20 (Windmühlen, Mühle) · Holzschuhe 10 (Klompen) · Fahrrad 6 (Fahrräder, Radfahren) · Pommes 3 · Grachten 2 (Kanäle, Amsterdam)
 - `maj-fu-0140` Wohin geht man zu einem ersten Date? (mittel)  
-  Restaurant 25 (Essen gehen, Abendessen) · Café 20 (Kaffee trinken, Eiscafé) · Kino 20 (Film schauen) · Bar 10 (Kneipe, Drinks, Cocktailbar) · Spaziergang 8 (Spazieren, Park) · Zoo 3 (Tierpark) · Minigolf 3 (Bowling)
+  Restaurant 25 (Essen gehen, Abendessen) · Café 20 (Kaffee trinken, Eiscafé) · Kino 20 (Film schauen) · Bar 10 (Kneipe, Drinks, Cocktailbar) · Spaziergang 8 (Spazieren, Park) · Zoo 3 (Tierpark) · Minigolf 3
 - `maj-fu-0141` Was braucht man zum Angeln? (leicht)  
   Angel 55 (Angelrute, Rute) · Köder 15 (Blinker, Kunstköder) · Wurm 10 (Würmer, Regenwurm, Made) · Haken 8 (Angelhaken) · Kescher 5 (Netz, Käscher) · Angelschein 3 (Fischereischein)
-- `maj-fu-0142` Was kauft man auf dem Flohmarkt? (schwer)  
-  Bücher 22 (Buch) · Kleidung 18 (Klamotten, Kleider) · Geschirr 10 (Tassen, Teller) · Spielzeug 10 (Spielsachen) · Schallplatten 8 (Platten, Vinyl) · Möbel 6 (Stühle) · Antiquitäten 5 (Trödel, Antikes) · Schmuck 5 (Ketten, Ringe)
 - `maj-fu-0143` Nenne eine Fahrradart. (mittel)  
   Mountainbike 35 (MTB) · E-Bike 22 (Pedelec, Elektrofahrrad) · Rennrad 18 (Rennräder) · Hollandrad 8 (Hollandräder) · Klapprad 5 (Faltrad) · BMX 5 (BMX-Rad) · Tandem 3 (Tandems)
 - `maj-fu-0144` Was ruft man im Fußballstadion? (leicht)  
   Tor 55 (Toooor, Tooor) · Abseits 12 (Abseitz, Das war Abseits) · Elfmeter 8 (Elfer, Strafstoß) · Schiri 6 (Schiedsrichter) · Foul 6 (Foulspiel) · Hand 5 (Handspiel)
 - `maj-fu-0145` Nenne ein Turngerät. (mittel)  
-  Barren 25 (Stufenbarren) · Reck 22 (Reckstange) · Ringe 15 (Turnringe) · Pferd 12 (Seitpferd, Pauschenpferd) · Schwebebalken 10 (Balken) · Trampolin 6 (Minitrampolin) · Bock 5 (Sprungbock, Kasten)
+  Barren 25 (Stufenbarren) · Reck 22 (Reckstange) · Ringe 15 (Turnringe) · Pferd 12 (Seitpferd, Pauschenpferd) · Schwebebalken 10 (Balken) · Trampolin 6 (Minitrampolin) · Bock 5 (Sprungbock)
 - `maj-fu-0146` Was fotografiert man im Urlaub? (mittel)  
   Sonnenuntergang 35 (Sonnenaufgang) · Strand 20 (Meer) · Essen 12 (Speisen) · Sehenswürdigkeiten 10 (Gebäude, Denkmäler) · Selfie 8 (Selfies) · Berge 6 (Landschaft, Natur) · Familie 4 (Kinder)
 - `maj-fu-0147` Nenne eine Sportart mit einem Brett. (mittel)  
@@ -913,7 +889,7 @@ Vom Erzeuger zur Entscheidung genannt: Alkohol-Fragen (Cocktails, Spirituosen, J
 - `maj-fu-0150` Was bestellt man im Biergarten? (leicht)  
   Bier 45 (Maß, Weißbier, Helles) · Brezel 20 (Breze, Brezn) · Radler 10 (Alsterwasser) · Obatzda 8 (Obazda, Obatzter) · Hendl 6 (Hähnchen, Brathendl) · Schweinshaxe 5 (Haxe, Haxn)
 
-## Medien, Kindheit & Popkultur (`medien-kindheit`, 150 Fragen: 52 leicht, 60 mittel, 38 schwer)
+## Medien, Kindheit & Popkultur (`medien-kindheit`, 147 Fragen: 52 leicht, 59 mittel, 36 schwer)
 
 - `maj-mk-0001` Nenne ein Märchen der Brüder Grimm. (schwer)  
   Rotkäppchen 24 (Rotkäpchen, Little Red Riding Hood) · Schneewittchen 20 (Schneewittchen und die sieben Zwerge, Sneewittchen) · Hänsel und Gretel 16 (Hänsel, Gretel) · Aschenputtel 12 (Cinderella) · Rapunzel 10 (Rapunzel lass dein Haar herunter) · Dornröschen 9 (Sleeping Beauty) · Rumpelstilzchen 6 (Rumpelstilz)
@@ -922,7 +898,7 @@ Vom Erzeuger zur Entscheidung genannt: Alkohol-Fragen (Cocktails, Spirituosen, J
 - `maj-mk-0003` Nenne eine Disney-Prinzessin. (schwer)  
   Arielle 24 (Ariel, Arielle die Meerjungfrau) · Cinderella 22 (Aschenputtel) · Schneewittchen 18 (Snow White) · Elsa 12 (Eiskönigin) · Belle 8 (Die Schöne) · Rapunzel 6 (Rapunzel neu verföhnt) · Jasmin 5 (Jasmine) · Mulan 3 (Fa Mulan)
 - `maj-mk-0004` Nenne eine Figur aus Entenhausen. (leicht)  
-  Donald Duck 45 (Donald) · Dagobert Duck 20 (Dagobert, Onkel Dagobert, Scrooge) · Micky Maus 10 (Micky, Mickey Mouse, Mickey) · Tick, Trick, Track 8 (Tick, Trick, Track, Tick Trick und Track, Neffen) · Daisy Duck 5 (Daisy) · Goofy 5 (Goofy Goof) · Gustav Gans 3 (Gustav)
+  Donald Duck 45 (Donald) · Dagobert Duck 20 (Dagobert, Onkel Dagobert, Scrooge) · Micky Maus 10 (Micky, Mickey Mouse, Mickey) · Tick, Trick, Track 8 (Tick, Trick, Track, Tick Trick und Track, Neffen) · Daisy Duck 5 (Daisy) · Goofy 5 · Gustav Gans 3 (Gustav)
 - `maj-mk-0005` Nenne einen Superhelden. (schwer)  
   Superman 24 (Supermann, Clark Kent) · Batman 24 (Bruce Wayne, Fledermausmann) · Spider-Man 22 (Spinnenmann, Peter Parker) · Iron Man 8 (Tony Stark) · Hulk 7 (Der unglaubliche Hulk) · Wonder Woman 5 · Captain America 4 (Cap)
 - `maj-mk-0006` Nenne einen bekannten Filmbösewicht. (schwer)  
@@ -946,19 +922,19 @@ Vom Erzeuger zur Entscheidung genannt: Alkohol-Fragen (Cocktails, Spirituosen, J
 - `maj-mk-0015` Nenne ein magisches Fabelwesen. (schwer)  
   Einhorn 24 (Einhörner) · Drache 22 (Drachen) · Fee 16 (Feen, Elfe, Elfen) · Zwerg 10 (Zwerge, Wichtel) · Troll 8 (Trolle) · Kobold 6 (Kobolde) · Meerjungfrau 6 (Nixe, Meerjungfrauen)
 - `maj-mk-0016` Nenne ein Spielzeug für draußen. (schwer)  
-  Roller 22 (Tretroller, Scooter) · Fahrrad 20 (Rad, Laufrad) · Ball 15 (Fußball, Bälle) · Bobbycar 12 · Straßenkreide 8 (Kreide, Malkreide) · Springseil 8 (Seilspringen, Hüpfseil) · Inliner 5 (Rollschuhe, Inlineskates) · Drachen 4 (Flugdrachen)
+  Roller 22 (Tretroller, Scooter) · Fahrrad 20 (Rad, Laufrad) · Ball 15 (Fußball, Bälle) · Bobbycar 12 · Straßenkreide 8 (Kreide, Malkreide) · Springseil 8 (Seilspringen, Hüpfseil) · Inliner 5 (Inlineskates) · Drachen 4 (Flugdrachen)
 - `maj-mk-0017` Nenne ein typisches Kuscheltier. (leicht)  
   Teddybär 55 (Teddy, Bär, Teddybärchen) · Hase 12 (Häschen, Kaninchen, Stoffhase) · Hund 8 (Stoffhund, Hündchen) · Elefant 5 (Elefäntchen) · Katze 5 (Kätzchen) · Affe 4 (Äffchen) · Pinguin 3 (Pinguine)
 - `maj-mk-0018` Nenne ein Spiel auf dem Pausenhof. (schwer)  
   Fangen 24 (Fangis, Ticken, Nachlaufen) · Verstecken 22 (Versteckspiel) · Gummitwist 16 (Gummihüpfen) · Himmel und Hölle 14 (Hüpfekästchen, Hickelkasten) · Fußball 9 (Kicken) · Seilspringen 8 (Seilhüpfen) · Murmeln 5 (Murmelspiel, Klicker)
 - `maj-mk-0019` Nenne ein Spiel auf dem Kindergeburtstag. (mittel)  
-  Topfschlagen 38 · Sackhüpfen 15 (Sacklaufen) · Schokoladenessen 12 (Schokoladenwettessen, Schokolade essen) · Stopptanz 10 (Zeitungstanz) · Schatzsuche 8 (Schnitzeljagd) · Eierlaufen 8 (Eierlauf) · Blinde Kuh 5
+  Topfschlagen 38 · Sackhüpfen 15 (Sacklaufen) · Schokoladenessen 12 (Schokoladenwettessen, Schokolade essen) · Stopptanz 10 · Schatzsuche 8 (Schnitzeljagd) · Eierlaufen 8 (Eierlauf) · Blinde Kuh 5
 - `maj-mk-0020` Was hast du als Kind gesammelt? (schwer)  
   Sticker 24 (Panini-Bilder, Aufkleber, Sammelbilder, Panini) · Pokémon-Karten 16 (Pokémon) · Steine 12 (Steinchen, Kieselsteine) · Ü-Ei-Figuren 10 (Überraschungseier, Ü-Eier) · Briefmarken 10 (Marken) · Murmeln 9 (Klicker) · Kastanien 6 (Kastanie)
 - `maj-mk-0021` Was ist in einer Schultüte? (leicht)  
   Süßigkeiten 50 (Süßes, Schokolade, Bonbons) · Stifte 15 (Buntstifte, Bleistifte) · Spielzeug 10 (Spielsachen) · Radiergummi 5 (Radierer) · Buch 5 (Bücher) · Federmäppchen 5 (Mäppchen, Federmappe) · Brotdose 4 (Brotbox)
 - `maj-mk-0022` Nenne einen Zeichentrick-Hund. (mittel)  
-  Snoopy 30 (Snoopi) · Scooby-Doo 25 (Scooby) · Pluto 20 (Pluto der Hund) · Goofy 8 (Goofy Goof) · Struppi 6 (Snowy) · Idefix 6 (Dogmatix) · Odie 3 (Odi)
+  Snoopy 30 (Snoopi) · Scooby-Doo 25 (Scooby) · Pluto 20 (Pluto der Hund) · Goofy 8 · Struppi 6 (Snowy) · Idefix 6 (Dogmatix) · Odie 3 (Odi)
 - `maj-mk-0023` Nenne eine berühmte Katze aus Film oder Comic. (leicht)  
   Garfield 45 (Garfield der Kater) · Tom 20 (Tom und Jerry) · Gestiefelter Kater 10 (Der gestiefelte Kater, Puss in Boots) · Sylvester 8 (Kater Sylvester) · Findus 6 (Pettersson und Findus) · Hello Kitty 4 (Kitty) · Kater Karlo 3 (Karlo)
 - `maj-mk-0024` Nenne eine berühmte Maus. (mittel)  
@@ -966,7 +942,7 @@ Vom Erzeuger zur Entscheidung genannt: Alkohol-Fragen (Cocktails, Spirituosen, J
 - `maj-mk-0025` Nenne eine Figur aus den Simpsons. (leicht)  
   Homer 45 (Homer Simpson) · Bart 25 (Bart Simpson) · Marge 10 (Marge Simpson) · Lisa 8 (Lisa Simpson) · Maggie 4 (Maggie Simpson) · Mr. Burns 4 (Burns) · Ned Flanders 2 (Flanders)
 - `maj-mk-0026` Nenne eine bekannte Sitcom. (schwer)  
-  Friends 24 (Freunde) · The Big Bang Theory 22 (Big Bang Theory, Big Bang) · King of Queens 12 (The King of Queens) · Stromberg 10 (Bernd Stromberg) · Seinfeld 6 (Seinfeld Show) · Malcolm mittendrin 6 (Malcolm) · Modern Family 5 (Modern Family Serie)
+  Friends 24 (Freunde) · Big Bang Theory 22 (The Big Bang Theory, Big Bang) · King of Queens 12 (The King of Queens) · Stromberg 10 (Bernd Stromberg) · Seinfeld 6 (Seinfeld Show) · Malcolm mittendrin 6 (Malcolm) · Modern Family 5 (Modern Family Serie)
 - `maj-mk-0027` Nenne eine deutsche Krimiserie. (leicht)  
   Tatort 55 · Derrick 12 (Derek) · SOKO 8 (SOKO Leipzig, SOKO München, SOKO Köln) · Der Alte 6 · Polizeiruf 110 6 (Polizeiruf) · Großstadtrevier 5 (Grosstadtrevier, Revier) · Die Rosenheim-Cops 4
 - `maj-mk-0028` Nenne eine Serie von Netflix. (schwer)  
@@ -974,9 +950,9 @@ Vom Erzeuger zur Entscheidung genannt: Alkohol-Fragen (Cocktails, Spirituosen, J
 - `maj-mk-0029` Nenne ein Kinderlied. (schwer)  
   Alle meine Entchen 24 (Entchen) · Hänschen klein 15 (Hänschen klein ging allein) · Bruder Jakob 12 (Frère Jacques) · Kuckuck, Kuckuck 10 (Kuckuck ruft's aus dem Wald) · Backe, backe Kuchen 8 (Backe backe) · Summ, summ, summ 6 (Bienchen summ herum) · Hoppe, hoppe Reiter 6 (Hoppe hoppe)
 - `maj-mk-0030` Nenne ein Weihnachtslied. (mittel)  
-  Stille Nacht 32 (Stille Nacht, heilige Nacht, Silent Night) · O Tannenbaum 25 (Oh Tannenbaum) · Jingle Bells 12 (Jingle Bell Rock) · Last Christmas 10 (Last Christmas Wham) · O du fröhliche 8 (Oh du fröhliche) · Leise rieselt der Schnee 6 (Leise rieselt) · Kling, Glöckchen 5 (Kling Glöckchen klingelingeling)
+  Stille Nacht 32 (Stille Nacht, heilige Nacht, Silent Night) · O Tannenbaum 25 (Oh Tannenbaum) · Jingle Bells 12 · Last Christmas 10 (Last Christmas Wham) · O du fröhliche 8 (Oh du fröhliche) · Leise rieselt der Schnee 6 (Leise rieselt) · Kling, Glöckchen 5 (Kling Glöckchen klingelingeling)
 - `maj-mk-0031` Nenne einen Weihnachtsfilm. (leicht)  
-  Kevin – Allein zu Haus 45 (Kevin, Home Alone) · Drei Haselnüsse für Aschenbrödel 25 (Aschenbrödel, Drei Haselnüsse) · Der Grinch 8 · Tatsächlich… Liebe 8 (Love Actually) · Schöne Bescherung 5 (Christmas Vacation) · Der Polarexpress 3
+  Kevin 45 (Kevin – Allein zu Haus, Home Alone) · Drei Haselnüsse 25 (Drei Haselnüsse für Aschenbrödel, Aschenbrödel) · Der Grinch 8 · Tatsächlich… Liebe 8 (Love Actually) · Schöne Bescherung 5 (Christmas Vacation) · Der Polarexpress 3
 - `maj-mk-0032` Nenne einen Kultfilm aus den 80ern. (schwer)  
   Zurück in die Zukunft 22 (Back to the Future) · E.T. 18 (E.T. der Außerirdische) · Dirty Dancing 15 (Dirty Dancing Film) · Ghostbusters 10 (Geisterjäger) · Top Gun 8 (Top Gun Film) · Die unendliche Geschichte 6 · Indiana Jones 6 (Indy) · Die Goonies 4
 - `maj-mk-0033` Nenne eine Figur aus „Der König der Löwen“. (leicht)  
@@ -992,17 +968,17 @@ Vom Erzeuger zur Entscheidung genannt: Alkohol-Fragen (Cocktails, Spirituosen, J
 - `maj-mk-0038` Nenne eine Band, die jeder kennt. (schwer)  
   The Beatles 22 (Beatles) · Queen 20 (Queen Band) · ABBA 15 (Abba Band) · Die Toten Hosen 8 (Hosen) · Rammstein 8 (Rammstein Band) · The Rolling Stones 8 (Rolling Stones, Stones) · Die Ärzte 6 · Coldplay 4 (Coldplay Band)
 - `maj-mk-0039` Nenne eine Musikrichtung. (mittel)  
-  Pop 35 (Popmusik) · Rock 25 (Rockmusik) · Hip-Hop 12 (Rap) · Schlager 8 (Volksmusik) · Klassik 6 (Klassische Musik) · Techno 5 (Elektro, EDM) · Jazz 5 (Blues)
+  Pop 35 (Popmusik) · Rock 25 (Rockmusik) · Hip-Hop 12 (Rap) · Schlager 8 · Klassik 6 (Klassische Musik) · Techno 5 (Elektro, EDM) · Jazz 5
 - `maj-mk-0040` Nenne ein Instrument in einer Rockband. (leicht)  
   Gitarre 50 (E-Gitarre, Leadgitarre) · Schlagzeug 30 (Drums, Trommel) · Bass 12 (E-Bass, Bassgitarre) · Keyboard 5 (Synthesizer, Orgel) · Mundharmonika 2 (Harp) · Gesang 1 (Mikrofon)
 - `maj-mk-0041` Nenne ein Musical. (schwer)  
   König der Löwen 24 (Lion King) · Cats 22 (Cats Musical) · Phantom der Oper 18 · Mamma Mia 12 (Mama Mia) · Starlight Express 8 (Starlight) · Tanz der Vampire 8 (Vampire) · Grease 5 (Grease Musical)
 - `maj-mk-0042` Nenne eine Castingshow. (mittel)  
-  Deutschland sucht den Superstar 36 (DSDS, Superstar) · Germany's Next Topmodel 30 (GNTM, Topmodel) · The Voice of Germany 14 (The Voice) · Das Supertalent 12 · Popstars 5 (Popstars Show) · X Factor 2
+  DSDS 36 (Deutschland sucht den Superstar, Superstar) · Germany's Next Topmodel 30 (GNTM, Topmodel) · The Voice 14 (The Voice of Germany) · Das Supertalent 12 · Popstars 5 (Popstars Show) · X Factor 2
 - `maj-mk-0043` Nenne eine Spielshow im Fernsehen. (mittel)  
-  Wer wird Millionär 35 (WWM, Millionär) · Wetten, dass..? 20 (Wetten das) · Glücksrad 10 · Schlag den Raab 10 (Schlag den Star) · Familien-Duell 8 · Der Preis ist heiß 5 · Geh aufs Ganze 4 (Zonk)
+  Wer wird Millionär 35 (WWM, Millionär) · Wetten, dass..? 20 (Wetten das) · Glücksrad 10 · Schlag den Raab 10 · Familien-Duell 8 · Der Preis ist heiß 5 · Geh aufs Ganze 4 (Zonk)
 - `maj-mk-0044` Nenne eine Kindersendung im deutschen Fernsehen. (schwer)  
-  Die Sendung mit der Maus 24 (Die Maus) · Löwenzahn 18 (Peter Lustig) · Sesamstraße 18 (Sesame Street) · Sandmännchen 10 (Unser Sandmännchen, Sandmann) · Teletubbies 8 (Tinky Winky) · Pumuckl 6 (Meister Eder und sein Pumuckl) · Siebenstein 5 (Koffer Siebenstein)
+  Die Maus 24 (Die Sendung mit der Maus) · Löwenzahn 18 (Peter Lustig) · Sesamstraße 18 (Sesame Street) · Sandmännchen 10 (Unser Sandmännchen, Sandmann) · Teletubbies 8 (Tinky Winky) · Pumuckl 6 (Meister Eder und sein Pumuckl) · Siebenstein 5 (Koffer Siebenstein)
 - `maj-mk-0045` Nenne eine Figur aus der Augsburger Puppenkiste. (mittel)  
   Jim Knopf 35 (Jim) · Urmel 20 (Urmel aus dem Eis) · Lukas der Lokomotivführer 12 (Lukas) · Kater Mikesch 10 (Mikesch) · Kalle Wirsch 6 (Kalle) · Emma 5 (Lokomotive Emma) · Die kleine Hexe 5
 - `maj-mk-0046` Nenne einen Piraten aus Film oder Buch. (leicht)  
@@ -1030,19 +1006,17 @@ Vom Erzeuger zur Entscheidung genannt: Alkohol-Fragen (Cocktails, Spirituosen, J
 - `maj-mk-0057` Was hing im Kinderzimmer an der Wand? (leicht)  
   Poster 50 (Plakat, Bravo-Poster, Starschnitt) · Leuchtsterne 10 (Sterne, Leuchtaufkleber) · Bilder 10 (Gemälde, Gemaltes) · Stundenplan 8 (Schulplan) · Weltkarte 5 (Landkarte, Karte) · Fotos 5 (Foto, Bilderrahmen)
 - `maj-mk-0058` Nenne eine Süßigkeit aus deiner Kindheit. (schwer)  
-  Gummibärchen 20 (Gummibären, Haribo) · Brausepulver 18 (Brause, Ahoj-Brause) · Lolli 12 (Lutscher, Lollipop) · Kaugummi 12 (Hubba Bubba, Bubblegum) · Esspapier 8 (Oblaten) · Schokokuss 6 (Schaumkuss, Mohrenkopf) · Mr. Tom 4 (Mister Tom)
+  Gummibärchen 20 (Gummibären, Haribo) · Brausepulver 18 (Brause, Ahoj-Brause) · Lolli 12 (Lutscher, Lollipop) · Kaugummi 12 (Hubba Bubba, Bubblegum) · Esspapier 8 (Oblaten) · Schokokuss 6 (Schaumkuss, Dickmann's) · Mr. Tom 4 (Mister Tom)
 - `maj-mk-0059` Was war in deiner Brotdose für die Schule? (leicht)  
   Butterbrot 40 (Brot, Käsebrot, Wurstbrot, Pausenbrot) · Apfel 25 (Äpfel, Apfelschnitze) · Müsliriegel 8 (Riegel) · Milchschnitte 6 · Banane 6 (Bananen) · Karotte 5 (Möhre, Gemüse)
 - `maj-mk-0060` Nenne ein Schulfach. (mittel)  
   Mathe 38 (Mathematik) · Deutsch 22 (Deutschunterricht) · Sport 15 (Turnen) · Englisch 10 (English) · Kunst 5 (Zeichnen) · Biologie 5 (Bio) · Geschichte 3 (Geschi)
-- `maj-mk-0061` Was war in deinem Federmäppchen? (mittel)  
-  Bleistift 35 (Bleistifte) · Füller 25 (Füllfederhalter, Patronen) · Radiergummi 15 (Radierer, Radi) · Lineal 8 (Geodreieck) · Anspitzer 8 (Spitzer) · Kugelschreiber 5 (Kuli) · Buntstifte 4 (Farbstifte, Filzstifte)
 - `maj-mk-0062` Nenne etwas, das typisch für die 90er war. (schwer)  
-  Tamagotchi 24 (Tamagochi) · Gameboy 20 · Walkman 15 (Discman) · Nokia 3310 8 (Nokia, Knochen) · Kassette 8 (Kassetten, Mixtape) · Furby 5 (Furbies) · Buffalo-Schuhe 5 (Buffalos, Plateauschuhe)
+  Tamagotchi 24 (Tamagochi) · Gameboy 20 · Walkman 15 · Nokia 3310 8 (Nokia, Knochen) · Kassette 8 (Kassetten, Mixtape) · Furby 5 (Furbies) · Buffalo-Schuhe 5 (Buffalos, Plateauschuhe)
 - `maj-mk-0063` Nenne einen berühmten Hasen aus Buch oder Film, außer Bugs Bunny. (schwer)  
   Osterhase 22 · Klopfer 20 (Thumper) · Hase Felix 15 (Felix) · Peter Hase 12 (Peter Rabbit) · Hase Cäsar 10 (Cäsar) · Roger Rabbit 8 (Roger) · Oswald 3 (Oswald der lustige Hase)
 - `maj-mk-0064` Nenne einen berühmten Elefanten aus Film, Buch oder Fernsehen. (leicht)  
-  Benjamin Blümchen 50 (Benjamin) · Dumbo 30 (Dumbo der fliegende Elefant) · Babar 8 (König Babar) · Elefant aus der Maus 6 (Der kleine blaue Elefant, Blauer Elefant) · Elmar 4 (Elmer)
+  Benjamin Blümchen 50 (Benjamin) · Dumbo 30 (Dumbo der fliegende Elefant) · Babar 8 (König Babar) · Blauer Elefant 6 (Elefant aus der Maus, Der kleine blaue Elefant) · Elmar 4 (Elmer)
 - `maj-mk-0065` Nenne eine Figur aus der Muppet Show. (leicht)  
   Kermit 45 (Kermit der Frosch) · Miss Piggy 30 (Piggy) · Fozzie Bär 8 (Fozzie) · Gonzo 6 (Der große Gonzo) · Statler und Waldorf 5 (Statler, Waldorf) · Tier 3 (Animal)
 - `maj-mk-0066` Nenne eine Figur der Looney Tunes. (leicht)  
@@ -1062,9 +1036,9 @@ Vom Erzeuger zur Entscheidung genannt: Alkohol-Fragen (Cocktails, Spirituosen, J
 - `maj-mk-0073` Nenne einen Cowboy aus Film oder Comic. (leicht)  
   Lucky Luke 50 (Luke) · Woody 20 (Sheriff Woody) · Old Shatterhand 10 (Shatterhand) · Django 6 (Django Unchained) · Lone Ranger 3 (Der einsame Ranger) · Jessie 3 (Cowgirl Jessie)
 - `maj-mk-0074` Nenne eine Puppe oder Puppenmarke. (leicht)  
-  Barbie 60 (Barbiepuppe, Barbies) · Ken 10 (Barbie und Ken) · Baby Born 10 · Polly Pocket 6 (Polly) · Bratz 4 (Bratz-Puppen) · Diddl 4 (Diddlmaus)
+  Barbie 60 (Barbiepuppe, Barbies) · Ken 10 · Baby Born 10 · Polly Pocket 6 (Polly) · Bratz 4 (Bratz-Puppen) · Diddl 4 (Diddlmaus)
 - `maj-mk-0075` Nenne eine Spielzeugmarke. (mittel)  
-  Lego 38 (Legosteine, Duplo) · Playmobil 32 (Playmo) · Hot Wheels 6 (Matchbox) · Märklin 5 (Modelleisenbahn) · Schleich 4 (Schleichtiere) · Fisher-Price 4
+  Lego 38 (Legosteine, Duplo) · Playmobil 32 (Playmo) · Hot Wheels 6 · Märklin 5 (Modelleisenbahn) · Schleich 4 (Schleichtiere) · Fisher-Price 4
 - `maj-mk-0076` Nenne ein Spielzeug für Babys. (leicht)  
   Rassel 50 (Rasseln, Klapper) · Kuscheltier 15 (Teddy, Stofftier) · Beißring 12 (Zahnungsring) · Mobile 8 · Bauklötze 6 (Bausteine, Klötzchen) · Spieluhr 5 (Spieluhren)
 - `maj-mk-0077` Nenne ein Lieblingsessen von Kindern. (mittel)  
@@ -1072,9 +1046,9 @@ Vom Erzeuger zur Entscheidung genannt: Alkohol-Fragen (Cocktails, Spirituosen, J
 - `maj-mk-0078` Was hat Rotkäppchen in ihrem Korb? (leicht)  
   Kuchen 45 (Kuchenstücke) · Wein 35 (Flasche Wein, Rotwein) · Brot 8 (Brötchen) · Äpfel 5 (Apfel, Obst) · Blumen 4 (Blumenstrauß)
 - `maj-mk-0079` Nenne ein Märchen von Hans Christian Andersen. (mittel)  
-  Die kleine Meerjungfrau 30 (Meerjungfrau) · Des Kaisers neue Kleider 22 (Kaisers neue Kleider) · Das hässliche Entlein 20 (Entlein) · Die Prinzessin auf der Erbse 15 · Das Mädchen mit den Schwefelhölzern 8 (Schwefelhölzer, Streichholzmädchen) · Die Schneekönigin 5
+  Die kleine Meerjungfrau 30 (Meerjungfrau) · Kaisers neue Kleider 22 (Des Kaisers neue Kleider) · Das hässliche Entlein 20 (Entlein) · Die Prinzessin auf der Erbse 15 · Das Mädchen mit den Schwefelhölzern 8 (Schwefelhölzer, Streichholzmädchen) · Die Schneekönigin 5
 - `maj-mk-0080` Nenne einen verzauberten Gegenstand aus einem Märchen. (mittel)  
-  Spiegel 26 (Zauberspiegel, Spieglein an der Wand) · Zauberstab 20 (Zauberstäbe) · Apfel 12 (Vergifteter Apfel, Giftapfel) · Wunderlampe 10 (Lampe, Öllampe) · Spindel 10 (Spinnrad) · Siebenmeilenstiefel 8 (Stiefel) · Tarnkappe 6 (Tarnumhang)
+  Spiegel 26 (Zauberspiegel, Spieglein an der Wand) · Zauberstab 20 (Zauberstäbe) · Apfel 12 (Vergifteter Apfel, Giftapfel) · Wunderlampe 10 (Lampe, Öllampe) · Spindel 10 (Spinnrad) · Siebenmeilenstiefel 8 (Stiefel) · Tarnkappe 6
 - `maj-mk-0081` Nenne eine Figur aus „Aladdin“. (mittel)  
   Dschinni 35 (Genie, Flaschengeist, Dschinn) · Aladdin 30 (Aladin) · Jasmin 15 (Prinzessin Jasmin, Jasmine) · Dschafar 8 (Jafar) · Abu 8 (Affe) · Iago 4 (Papagei)
 - `maj-mk-0082` Nenne eine Figur aus „Die Eiskönigin“. (leicht)  
@@ -1086,11 +1060,11 @@ Vom Erzeuger zur Entscheidung genannt: Alkohol-Fragen (Cocktails, Spirituosen, J
 - `maj-mk-0085` Nenne einen Liebesfilm, aber nicht Titanic. (schwer)  
   Dirty Dancing 24 (Dirty Dancing Film) · Pretty Woman 22 (Pretty Women) · Notting Hill 12 (Notting Hill Film) · Tatsächlich… Liebe 10 (Love Actually) · Wie ein einziger Tag 10 (The Notebook) · Grease 6 (Grease Film) · Ghost 5 (Ghost Nachricht von Sam)
 - `maj-mk-0086` Nenne eine Filmreihe mit vielen Teilen. (schwer)  
-  Star Wars 24 (Krieg der Sterne) · Harry Potter 22 (Harry Potter Filme) · Fast & Furious 15 (Fast and Furious) · James Bond 15 (007, Bond) · Rocky 6 (Rocky Balboa) · Der Herr der Ringe 6 · Avengers 5 (Marvel)
+  Star Wars 24 (Krieg der Sterne) · Harry Potter 22 (Harry Potter Filme) · Fast & Furious 15 (Fast and Furious) · James Bond 15 (007, Bond) · Rocky 6 (Rocky Balboa) · Herr der Ringe 6 · Avengers 5 (Marvel)
 - `maj-mk-0087` Nenne ein Filmgenre. (mittel)  
-  Komödie 30 (Comedy, Lustiger Film) · Action 28 (Actionfilm) · Horror 12 (Horrorfilm) · Thriller 10 (Krimi) · Liebesfilm 8 (Romanze, Romantik) · Science-Fiction 6 (Sci-Fi) · Drama 4 (Dramen)
+  Komödie 30 (Comedy, Lustiger Film) · Action 28 (Actionfilm) · Horror 12 (Horrorfilm) · Thriller 10 · Liebesfilm 8 (Romanze, Romantik) · Science-Fiction 6 (Sci-Fi) · Drama 4 (Dramen)
 - `maj-mk-0088` Nenne ein Kinderbuch. (schwer)  
-  Die kleine Raupe Nimmersatt 24 (Raupe Nimmersatt, Raupe) · Der Grüffelo 12 · Pippi Langstrumpf 12 (Pippi) · Jim Knopf 8 (Jim Knopf und Lukas) · Der Struwwelpeter 8 · Das Sams 6 (Eine Woche voller Samstage) · Die unendliche Geschichte 6 · Max und Moritz 6 (Max & Moritz)
+  Raupe Nimmersatt 24 (Die kleine Raupe Nimmersatt, Raupe) · Der Grüffelo 12 · Pippi Langstrumpf 12 (Pippi) · Jim Knopf 8 (Jim Knopf und Lukas) · Der Struwwelpeter 8 · Das Sams 6 (Eine Woche voller Samstage) · Die unendliche Geschichte 6 · Max und Moritz 6 (Max & Moritz)
 - `maj-mk-0089` Nenne eine Figur aus dem „Struwwelpeter“. (mittel)  
   Struwwelpeter 35 · Suppenkaspar 25 (Suppenkasper, Kaspar) · Zappel-Philipp 15 (Philipp) · Paulinchen 8 (Paulinchen mit dem Feuerzeug) · Hans Guck-in-die-Luft 8 · Daumenlutscher 5 (Konrad)
 - `maj-mk-0090` Nenne einen Kinderbuchautor. (mittel)  
@@ -1108,7 +1082,7 @@ Vom Erzeuger zur Entscheidung genannt: Alkohol-Fragen (Cocktails, Spirituosen, J
 - `maj-mk-0096` Nenne eine Superheldin. (leicht)  
   Wonder Woman 50 (Diana) · Catwoman 15 (Catwomen) · Supergirl 10 · Black Widow 8 (Natasha Romanoff) · Batgirl 5 · Captain Marvel 4 (Carol Danvers) · Storm 3 (Sturm)
 - `maj-mk-0097` Welche Superkraft hättest du gern? (mittel)  
-  Fliegen 38 (Fliegen können) · Unsichtbarkeit 22 (Unsichtbar sein, Unsichtbar) · Gedankenlesen 14 · Teleportation 10 (Beamen, Teleportieren) · Zeitreisen 8 (Zeit zurückdrehen) · Superstärke 5 (Stärke, Superkraft)
+  Fliegen 38 (Fliegen können) · Unsichtbarkeit 22 (Unsichtbar sein, Unsichtbar) · Gedankenlesen 14 · Teleportation 10 (Beamen, Teleportieren) · Zeitreisen 8 (Zeit zurückdrehen) · Superstärke 5 (Stärke)
 - `maj-mk-0098` Nenne einen ausgedachten Ort aus Film, Buch oder Comic. (schwer)  
   Entenhausen 22 (Duckburg) · Hogwarts 20 (Hogwarts Schule) · Mittelerde 12 (Auenland) · Narnia 10 (Die Chroniken von Narnia) · Gotham City 10 (Gotham) · Taka-Tuka-Land 8 · Lummerland 6 · Springfield 5 (Springfield Simpsons)
 - `maj-mk-0099` Nenne eine Figur aus den Super-Mario-Spielen. (leicht)  
@@ -1118,7 +1092,7 @@ Vom Erzeuger zur Entscheidung genannt: Alkohol-Fragen (Cocktails, Spirituosen, J
 - `maj-mk-0101` Nenne ein Lied aus einem Disney-Film. (mittel)  
   Lass jetzt los 30 (Let It Go) · Hakuna Matata 25 (Hakuna Matata Lied) · Probier's mal mit Gemütlichkeit 15 (Gemütlichkeit, Bare Necessities) · Kann es wirklich Liebe sein 10 (Can You Feel the Love Tonight) · Unter dem Meer 8 (Under the Sea) · Ein Freund wie ich 4 (Friend Like Me)
 - `maj-mk-0102` Nenne einen deutschen Schlager. (schwer)  
-  Atemlos durch die Nacht 24 (Atemlos) · Griechischer Wein 14 (Griechischer Wein Lied) · Wahnsinn 12 (Hölle Hölle Hölle) · Ein Bett im Kornfeld 12 · Marmor, Stein und Eisen bricht 10 (Marmor Stein und Eisen, Dam Dam) · Fiesta Mexicana 6 (Hossa)
+  Atemlos 24 (Atemlos durch die Nacht) · Griechischer Wein 14 (Griechischer Wein Lied) · Wahnsinn 12 (Hölle Hölle Hölle) · Bett im Kornfeld 12 · Marmor, Stein und Eisen bricht 10 (Marmor Stein und Eisen, Dam Dam) · Fiesta Mexicana 6 (Hossa)
 - `maj-mk-0103` Nenne einen Mitmach-Tanz von Partys. (mittel)  
   Macarena 35 (Makarena) · Ententanz 20 (Vogerltanz, Chicken Dance) · YMCA 15 (Village People) · Polonaise 10 (Polonäse) · Gangnam Style 8 (Gangnam) · Fliegerlied 6 (Fliegerlied Tanz)
 - `maj-mk-0104` Nenne eine Fernsehserie mit einem Tier in der Hauptrolle. (mittel)  
@@ -1126,7 +1100,7 @@ Vom Erzeuger zur Entscheidung genannt: Alkohol-Fragen (Cocktails, Spirituosen, J
 - `maj-mk-0105` Nenne eine Arztserie. (mittel)  
   Grey's Anatomy 30 (Greys) · Dr. House 20 (House) · In aller Freundschaft 15 (IaF) · Emergency Room 15 (ER) · Scrubs 8 (Scrubs Die Anfänger) · Die Schwarzwaldklinik 8
 - `maj-mk-0106` Nenne eine deutsche Seifenoper. (leicht)  
-  Gute Zeiten, schlechte Zeiten 50 (GZSZ) · Lindenstraße 15 (Lindenstrasse Serie) · Verbotene Liebe 10 (VL) · Unter uns 8 (Unter Uns Serie) · Sturm der Liebe 6 (Sturm) · Rote Rosen 5 (Rosen)
+  GZSZ 50 (Gute Zeiten, schlechte Zeiten) · Lindenstraße 15 (Lindenstrasse Serie) · Verbotene Liebe 10 (VL) · Unter uns 8 (Unter Uns Serie) · Sturm der Liebe 6 (Sturm) · Rote Rosen 5 (Rosen)
 - `maj-mk-0107` Nenne eine Science-Fiction-Serie. (leicht)  
   Star Trek 45 (Raumschiff Enterprise, Enterprise) · Akte X 12 (X-Files) · Doctor Who 10 (Dr. Who) · Stranger Things 8 (Stranger) · Raumpatrouille Orion 5 (Orion) · Battlestar Galactica 4 (Galactica)
 - `maj-mk-0108` Nenne eine Figur aus „Star Trek“. (leicht)  
@@ -1140,7 +1114,7 @@ Vom Erzeuger zur Entscheidung genannt: Alkohol-Fragen (Cocktails, Spirituosen, J
 - `maj-mk-0112` Nenne eine Figur aus „Ice Age“. (leicht)  
   Sid 40 (Faultier) · Scrat 25 (Eichhörnchen) · Manni 20 (Mammut, Manny) · Diego 12 (Säbelzahntiger) · Ellie 3 (Elli)
 - `maj-mk-0113` Nenne einen Animationsfilm von DreamWorks. (leicht)  
-  Shrek 50 (Shrek 2) · Madagascar 20 (Madagaskar) · Kung Fu Panda 12 (Kung Fu Panda 2) · Drachenzähmen leicht gemacht 8 (How to Train Your Dragon, Ohnezahn) · Der Prinz von Ägypten 3
+  Shrek 50 (Shrek 2) · Madagascar 20 (Madagaskar) · Kung Fu Panda 12 (Kung Fu Panda 2) · Drachenzähmen leicht gemacht 8 (How to Train Your Dragon, Ohnezahn) · Prinz von Ägypten 3
 - `maj-mk-0114` Nenne eine Figur aus „Ich – Einfach unverbesserlich“. (leicht)  
   Minions 50 (Minion, Kevin, Bob, Stuart) · Gru 40 (Felonious Gru) · Agnes 5 (Agnes Gru) · Dr. Nefario 3 (Nefario) · Vector 2 (Victor)
 - `maj-mk-0115` Nenne eine blaue Figur aus Zeichentrick oder Fernsehen. (leicht)  
@@ -1176,11 +1150,11 @@ Vom Erzeuger zur Entscheidung genannt: Alkohol-Fragen (Cocktails, Spirituosen, J
 - `maj-mk-0130` Nenne etwas aus der Schulzeit, das es heute kaum noch gibt. (mittel)  
   Overheadprojektor 30 (Tageslichtprojektor, Polylux, Folien) · Kreidetafel 25 (Tafel, Kreide) · Diaprojektor 8 (Dias) · Poesiealbum 8 (Freundebuch) · Kassettenrekorder 6 (Kassettenspieler) · Matrizen 4 (Matrizendrucker)
 - `maj-mk-0131` Nenne eine Superhelden-Gruppe. (mittel)  
-  Avengers 35 (Die Rächer) · X-Men 28 · Justice League 12 (Gerechtigkeitsliga) · Fantastic Four 10 (Die Fantastischen Vier) · Teenage Mutant Ninja Turtles 8 (Ninja Turtles, Turtles) · Power Rangers 5 (Rangers)
+  Avengers 35 (Die Rächer) · X-Men 28 · Justice League 12 (Gerechtigkeitsliga) · Fantastic Four 10 (Die Fantastischen Vier) · Ninja Turtles 8 (Teenage Mutant Ninja Turtles, Turtles) · Power Rangers 5 (Rangers)
 - `maj-mk-0132` Womit hat man in den 80ern Musik gehört? (mittel)  
   Walkman 35 (Sony Walkman) · Kassettenrekorder 28 (Kassette, Tapedeck) · Plattenspieler 22 (Schallplatte, Platten) · Radio 8 (Radiowecker) · Ghettoblaster 5 (Boombox)
 - `maj-mk-0133` Nenne ein Tier, das in Fabeln vorkommt. (mittel)  
-  Fuchs 35 (Füchse, Reineke Fuchs) · Rabe 20 (Krähe) · Löwe 12 (Löwen) · Wolf 10 (Wölfe) · Hase 8 (Hasen, Igel) · Schildkröte 6 (Kröte) · Maus 4 (Mäuse)
+  Fuchs 35 (Füchse, Reineke Fuchs) · Rabe 20 (Krähe) · Löwe 12 (Löwen) · Wolf 10 (Wölfe) · Hase 8 (Hasen) · Schildkröte 6 · Maus 4 (Mäuse)
 - `maj-mk-0134` Nenne einen Tierfilm von Disney. (mittel)  
   König der Löwen 30 (Lion King) · Bambi 25 (Bambi Film) · Das Dschungelbuch 12 · Dumbo 12 (Dumbo Film) · Susi und Strolch 8 (Susi & Strolch) · 101 Dalmatiner 8 (Dalmatiner) · Robin Hood 3 (Robin Hood Disney)
 - `maj-mk-0135` Nenne eine Figur aus „Die Schöne und das Biest“. (mittel)  
@@ -1197,14 +1171,10 @@ Vom Erzeuger zur Entscheidung genannt: Alkohol-Fragen (Cocktails, Spirituosen, J
   Zylinder 35 (Hut, Zauberhut) · Zauberstab 30 (Stab) · Spielkarten 15 (Karten, Kartentricks) · Kaninchen 10 (Hase, Weißes Kaninchen) · Umhang 5 (Cape) · Tuch 3 (Tücher)
 - `maj-mk-0141` Nenne eine Figur aus „Schneewittchen“, aber nicht Schneewittchen. (mittel)  
   Böse Königin 35 (Königin, Stiefmutter, Hexe) · Sieben Zwerge 30 (Zwerge, Zwerg, Seppl, Brummbär) · Spiegel 10 (Zauberspiegel) · Prinz 10 (Königssohn) · Jäger 8
-- `maj-mk-0142` Welche Zeichentrickfigur hast du als Kind am meisten geliebt? (schwer)  
-  Micky Maus 14 (Micky, Mickey Mouse) · Biene Maja 12 (Maja) · Donald Duck 10 (Donald) · Bugs Bunny 8 (Bugs) · Pumuckl 8 (Pumukl) · Heidi 7 (Heidi Heidi) · Wickie 6 (Wicki) · Tom und Jerry 5 (Tom & Jerry)
 - `maj-mk-0143` Was stand als Kind ganz oben auf deinem Wunschzettel? (schwer)  
   Lego 22 (Legosteine, Lego-Set) · Puppe 14 (Barbie, Babypuppe) · Spielkonsole 12 (Gameboy, Playstation, Nintendo) · Fahrrad 12 (Rad, BMX) · Playmobil 10 (Playmo) · Ferngesteuertes Auto 8 (RC-Auto, Ferngesteuertes) · Haustier 6 (Hund, Katze, Pony) · Kuscheltier 5 (Teddy, Stofftier)
 - `maj-mk-0144` Nenne einen Filmtitel mit einer Zahl. (schwer)  
-  101 Dalmatiner 18 (Dalmatiner, Hundertundeins Dalmatiner) · Drei Haselnüsse für Aschenbrödel 12 (Drei Haselnüsse) · Ocean's Eleven 10 (Oceans 11) · 300 10 (Dreihundert) · Sieben 8 (Se7en) · Die drei Musketiere 8 · 2001: Odyssee im Weltraum 6 (2001, Odyssee im Weltraum) · Fünf Freunde 5 (5 Freunde)
-- `maj-mk-0145` Was hast du als Kind in den Sommerferien gemacht? (schwer)  
-  Schwimmen 22 (Freibad, Baden) · Draußen spielen 15 (Spielen, Rausgehen) · Eis essen 14 (Eis) · Fahrrad fahren 12 (Radfahren) · Zelten 8 (Camping, Zeltlager) · Baumhaus bauen 6 (Baumhaus, Hütte bauen) · Urlaub bei Oma 6 (Oma besuchen, Großeltern)
+  101 Dalmatiner 18 (Dalmatiner, Hundertundeins Dalmatiner) · Drei Haselnüsse 12 (Drei Haselnüsse für Aschenbrödel) · Ocean's Eleven 10 (Oceans 11) · 300 10 (Dreihundert) · Sieben 8 (Se7en) · Die drei Musketiere 8 · Odyssee im Weltraum 6 (2001: Odyssee im Weltraum, 2001) · Fünf Freunde 5 (5 Freunde)
 - `maj-mk-0146` Nenne eine Figur aus Mythen und Sagen. (schwer)  
   Herkules 18 (Herakles, Hercules) · Zeus 15 (Göttervater) · Odysseus 10 (Odyssee) · Medusa 10 (Gorgo) · Thor 8 (Donnergott) · Siegfried 8 (Drachentöter) · Achilles 8 (Achill) · Loreley 5 (Lorelei)
 - `maj-mk-0147` Nenne einen Hit aus den 80ern. (schwer)  
@@ -1215,3 +1185,97 @@ Vom Erzeuger zur Entscheidung genannt: Alkohol-Fragen (Cocktails, Spirituosen, J
   Hutmacher 18 (Verrückter Hutmacher, Mad Hatter) · Indiana Jones 16 (Indy) · Lucky Luke 12 (Luke) · Sherlock Holmes 10 (Sherlock) · Paddington 10 (Paddington Bär) · Charlie Chaplin 6 (Chaplin) · Hexe 6 (Hexen)
 - `maj-mk-0150` Nenne eine Figur mit einem langen Bart. (schwer)  
   Weihnachtsmann 22 (Nikolaus, Santa Claus) · Dumbledore 18 (Albus Dumbledore) · Gandalf 15 (Gandalf der Graue) · Rübezahl 8 (Berggeist) · Hagrid 8 (Rubeus Hagrid) · Zwerg 6 (Gartenzwerg, Zwerge) · Merlin 4 (Zauberer Merlin)
+
+## Prüfvermerk
+
+- `maj-al-0006` geändert: Zahnputzbecher is a different object.
+- `maj-al-0017` geändert: Streichhölzer are not a Feuerzeug; own group.
+- `maj-al-0018` geändert: Maßband is a different tool.
+- `maj-al-0025` geändert: Klingelschild is the name plate; moved from Klingel to Namensschild.
+- `maj-al-0029` geändert: Stadtbahn usually means light rail/tram, collides with Straßenbahn.
+- `maj-al-0033` geändert: Trockner is a different appliance.
+- `maj-al-0036` geändert: Wäscheständer is a different object.
+- `maj-al-0037` gestrichen: Near-duplicate of maj-fu-0004 (Brettspiel) (same idea); kept maj-fu-0004.
+- `maj-al-0051` geändert: "Schweden" is a country, not the store.
+- `maj-al-0055` geändert: Bei Oma is a different hiding place.
+- `maj-al-0064` geändert: Eisdiele is a different place.
+- `maj-al-0077` geändert: Bobbycar is a ride-on, not a toy car; own group.
+- `maj-al-0104` geändert: Gartenstuhl is not a Liegestuhl.
+- `maj-al-0113` geändert: Added common variant.
+- `maj-al-0117` geändert: Parkuhr is the street meter, not the disc.
+- `maj-al-0120` geändert: Removed "Personen im Gleis" per content decision.
+- `maj-al-0124` geändert: Added common variants.
+- `maj-al-0137` gestrichen: Near-duplicate of maj-fu-0073 (Hotelzimmer mitnehmen) (same idea); kept maj-fu-0073.
+- `maj-al-0138` gestrichen: Near-duplicate of maj-mk-0020 (als Kind gesammelt) (same idea); kept maj-mk-0020.
+- `maj-ef-0006` geändert: Brownies are a distinct bake.
+- `maj-ef-0013` geändert: Sekt is not Wein; own group.
+- `maj-ef-0016` geändert: Radiergummi is not a Stift.
+- `maj-ef-0063` gestrichen: Junggesellenabschied: top answers are drinking/Saufen, Schnaps, Kneipentour - centered on getting drunk.
+- `maj-ef-0087` geändert: Grünkohl is a different vegetable.
+- `maj-ef-0090` gestrichen: Near-duplicate of maj-fu-0026 (Jahrmarkt naschen = Kirmes essen) (same idea); kept maj-fu-0026 (clearer convergence).
+- `maj-ef-0102` gestrichen: Hangover prompt (Kater) - excluded by content decision.
+- `maj-ef-0103` geändert: Orangen are a different fruit.
+- `maj-ef-0115` geändert: Ahornsirup is not Honig.
+- `maj-ef-0118` gestrichen: Top answer is "Zu viel trinken/Besoffen" - prompt converges on excessive drinking.
+- `maj-ef-0119` geändert: Kaffeesahne fits Sahne, not Milch; moved.
+- `maj-ef-0131` geändert: Buttermilch is a different product.
+- `maj-ef-0135` geändert: "Teller und Besteck" also fits Besteck; removed.
+- `maj-ef-0149` gestrichen: Near-duplicate of maj-fu-0096 (Lagerfeuer: Stockbrot, Marshmallows, Würstchen) (same idea); kept maj-fu-0096.
+- `maj-fu-0004` geändert: Shortened to "Catan" (long form kept as variant). "Mensch ärgere dich nicht" kept: no common short form.
+- `maj-fu-0009` geändert: Gans is a different animal.
+- `maj-fu-0022` geändert: Pilates is a different sport.
+- `maj-fu-0036` geändert: Ohrstöpsel are earplugs, not headphones.
+- `maj-fu-0040` geändert: Zuckerhut is a different landmark.
+- `maj-fu-0050` geändert: Limo is not Cola.
+- `maj-fu-0058` geändert: Haselmaus is a different species.
+- `maj-fu-0063` geändert: "Retriever" also fits Labrador Retriever; removed.
+- `maj-fu-0071` geändert: Kartoffelsalat is a different dish.
+- `maj-fu-0072` geändert: Zahnpasta is a different item.
+- `maj-fu-0074` geändert: Joghurt is not Müsli.
+- `maj-fu-0081` geändert: Ammer is a river.
+- `maj-fu-0082` geändert: Grillen is a different activity.
+- `maj-fu-0084` geändert: Feuerzangenbowle is a different drink.
+- `maj-fu-0085` gestrichen: Near-duplicate of maj-ef-0054 (Was macht man an Ostern - identical answers) (same idea); kept maj-ef-0054.
+- `maj-fu-0087` geändert: Zauberer and Tiger are different costumes.
+- `maj-fu-0094` geändert: Gummiboot and Schwimmring are different toys.
+- `maj-fu-0095` geändert: Ratte is a different animal.
+- `maj-fu-0099` geändert: Answer renamed to "Nüsse" so the Haselnüsse variant fits; Walnüsse kept as variant.
+- `maj-fu-0101` geändert: Getriebe and Zahnriemen are different parts.
+- `maj-fu-0108` geändert: "Fox" also fits Foxtrott; removed.
+- `maj-fu-0119` geändert: Schwan is a different animal.
+- `maj-fu-0133` gestrichen: Near-duplicate of maj-al-0086 (ins Schwimmbad mitnehmen) (same idea); kept maj-al-0086 (better grouping via Badesachen).
+- `maj-fu-0139` geändert: Frikandel is a different food.
+- `maj-fu-0140` geändert: Bowling is a different activity.
+- `maj-fu-0142` gestrichen: Near-duplicate of maj-al-0109 (Flohmarkt) (same idea); kept maj-al-0109.
+- `maj-fu-0145` geändert: Kasten is a different apparatus.
+- `maj-mk-0004` geändert: Removed artificial variant "Goofy Goof".
+- `maj-mk-0016` geändert: Rollschuhe are different from Inliner.
+- `maj-mk-0019` geändert: Zeitungstanz is a different game.
+- `maj-mk-0022` geändert: Removed artificial variant "Goofy Goof".
+- `maj-mk-0026` geändert: Shortened answer text; long form kept as variant.
+- `maj-mk-0030` geändert: Jingle Bell Rock is a different song. "Leise rieselt der Schnee" kept (no common short form).
+- `maj-mk-0031` geändert: Shortened titles to common short forms; long forms kept as variants.
+- `maj-mk-0039` geändert: Volksmusik and Blues are different genres.
+- `maj-mk-0042` geändert: Shortened to common short forms; long forms kept as variants.
+- `maj-mk-0043` geändert: Schlag den Star is a different show. "Der Preis ist heiß" kept (no short form).
+- `maj-mk-0044` geändert: Shortened to "Die Maus"; long forms kept as variants.
+- `maj-mk-0058` geändert: Removed racist variant "Mohrenkopf"; added brand variant.
+- `maj-mk-0061` gestrichen: Near-duplicate of maj-al-0011 (Federmappe) (same idea); kept maj-al-0011 (cleaner variants).
+- `maj-mk-0062` geändert: Discman is a different device.
+- `maj-mk-0064` geändert: Shortened answer text; long form kept as variant.
+- `maj-mk-0074` geändert: "Barbie und Ken" also fits Barbie; removed.
+- `maj-mk-0075` geändert: Matchbox is a different brand.
+- `maj-mk-0079` geändert: Shortened; long form kept. "Die Prinzessin auf der Erbse" and "Das Mädchen mit den Schwefelhölzern" kept (no common short form).
+- `maj-mk-0080` geändert: Tarnumhang is a different object.
+- `maj-mk-0086` geändert: Shortened answer text; long form kept as variant.
+- `maj-mk-0087` geändert: Krimi is a separate genre.
+- `maj-mk-0088` geändert: Shortened answer text; long form kept as variant.
+- `maj-mk-0097` geändert: "Superkraft" is generic, not Superstärke.
+- `maj-mk-0102` geändert: Shortened titles; long forms kept. "Marmor, Stein und Eisen bricht" kept (no short form).
+- `maj-mk-0106` geändert: Shortened to GZSZ; long form kept as variant.
+- `maj-mk-0113` geändert: Shortened answer text; long form kept as variant.
+- `maj-mk-0131` geändert: Shortened answer text; long form kept as variant.
+- `maj-mk-0133` geändert: Igel and Kröte are different animals.
+- `maj-mk-0142` gestrichen: Personal-favourite prompt with no convergence (top share 14) and overlaps maj-mk-0010.
+- `maj-mk-0144` geändert: Shortened titles; long forms kept as variants.
+- `maj-mk-0145` gestrichen: Near-duplicate of maj-al-0063 (Kinder in den Sommerferien) (same idea); kept maj-al-0063.

@@ -2,7 +2,7 @@
   "pack": "medien-kindheit",
   "name": "Medien, Kindheit & Popkultur",
   "language": "de",
-  "reviewed": false,
+  "reviewed": true,
   "questions": [
     {
       "id": "maj-mk-0001",
@@ -229,9 +229,7 @@
         {
           "text": "Goofy",
           "share": 5,
-          "variants": [
-            "Goofy Goof"
-          ]
+          "variants": []
         },
         {
           "text": "Gustav Gans",
@@ -888,7 +886,6 @@
           "text": "Inliner",
           "share": 5,
           "variants": [
-            "Rollschuhe",
             "Inlineskates"
           ]
         },
@@ -1050,9 +1047,7 @@
         {
           "text": "Stopptanz",
           "share": 10,
-          "variants": [
-            "Zeitungstanz"
-          ]
+          "variants": []
         },
         {
           "text": "Schatzsuche",
@@ -1225,9 +1220,7 @@
         {
           "text": "Goofy",
           "share": 8,
-          "variants": [
-            "Goofy Goof"
-          ]
+          "variants": []
         },
         {
           "text": "Struppi",
@@ -1430,10 +1423,10 @@
           ]
         },
         {
-          "text": "The Big Bang Theory",
+          "text": "Big Bang Theory",
           "share": 22,
           "variants": [
-            "Big Bang Theory",
+            "The Big Bang Theory",
             "Big Bang"
           ]
         },
@@ -1663,9 +1656,7 @@
         {
           "text": "Jingle Bells",
           "share": 12,
-          "variants": [
-            "Jingle Bell Rock"
-          ]
+          "variants": []
         },
         {
           "text": "Last Christmas",
@@ -1703,19 +1694,19 @@
       "difficulty": "leicht",
       "likelyAnswers": [
         {
-          "text": "Kevin – Allein zu Haus",
+          "text": "Kevin",
           "share": 45,
           "variants": [
-            "Kevin",
+            "Kevin – Allein zu Haus",
             "Home Alone"
           ]
         },
         {
-          "text": "Drei Haselnüsse für Aschenbrödel",
+          "text": "Drei Haselnüsse",
           "share": 25,
           "variants": [
-            "Aschenbrödel",
-            "Drei Haselnüsse"
+            "Drei Haselnüsse für Aschenbrödel",
+            "Aschenbrödel"
           ]
         },
         {
@@ -2163,9 +2154,7 @@
         {
           "text": "Schlager",
           "share": 8,
-          "variants": [
-            "Volksmusik"
-          ]
+          "variants": []
         },
         {
           "text": "Klassik",
@@ -2185,9 +2174,7 @@
         {
           "text": "Jazz",
           "share": 5,
-          "variants": [
-            "Blues"
-          ]
+          "variants": []
         }
       ]
     },
@@ -2304,10 +2291,10 @@
       "difficulty": "mittel",
       "likelyAnswers": [
         {
-          "text": "Deutschland sucht den Superstar",
+          "text": "DSDS",
           "share": 36,
           "variants": [
-            "DSDS",
+            "Deutschland sucht den Superstar",
             "Superstar"
           ]
         },
@@ -2320,10 +2307,10 @@
           ]
         },
         {
-          "text": "The Voice of Germany",
+          "text": "The Voice",
           "share": 14,
           "variants": [
-            "The Voice"
+            "The Voice of Germany"
           ]
         },
         {
@@ -2373,9 +2360,7 @@
         {
           "text": "Schlag den Raab",
           "share": 10,
-          "variants": [
-            "Schlag den Star"
-          ]
+          "variants": []
         },
         {
           "text": "Familien-Duell",
@@ -2402,10 +2387,10 @@
       "difficulty": "schwer",
       "likelyAnswers": [
         {
-          "text": "Die Sendung mit der Maus",
+          "text": "Die Maus",
           "share": 24,
           "variants": [
-            "Die Maus"
+            "Die Sendung mit der Maus"
           ]
         },
         {
@@ -3159,7 +3144,7 @@
           "share": 6,
           "variants": [
             "Schaumkuss",
-            "Mohrenkopf"
+            "Dickmann's"
           ]
         },
         {
@@ -3280,65 +3265,6 @@
       ]
     },
     {
-      "id": "maj-mk-0061",
-      "question": "Was war in deinem Federmäppchen?",
-      "difficulty": "mittel",
-      "likelyAnswers": [
-        {
-          "text": "Bleistift",
-          "share": 35,
-          "variants": [
-            "Bleistifte"
-          ]
-        },
-        {
-          "text": "Füller",
-          "share": 25,
-          "variants": [
-            "Füllfederhalter",
-            "Patronen"
-          ]
-        },
-        {
-          "text": "Radiergummi",
-          "share": 15,
-          "variants": [
-            "Radierer",
-            "Radi"
-          ]
-        },
-        {
-          "text": "Lineal",
-          "share": 8,
-          "variants": [
-            "Geodreieck"
-          ]
-        },
-        {
-          "text": "Anspitzer",
-          "share": 8,
-          "variants": [
-            "Spitzer"
-          ]
-        },
-        {
-          "text": "Kugelschreiber",
-          "share": 5,
-          "variants": [
-            "Kuli"
-          ]
-        },
-        {
-          "text": "Buntstifte",
-          "share": 4,
-          "variants": [
-            "Farbstifte",
-            "Filzstifte"
-          ]
-        }
-      ]
-    },
-    {
       "id": "maj-mk-0062",
       "question": "Nenne etwas, das typisch für die 90er war.",
       "difficulty": "schwer",
@@ -3358,9 +3284,7 @@
         {
           "text": "Walkman",
           "share": 15,
-          "variants": [
-            "Discman"
-          ]
+          "variants": []
         },
         {
           "text": "Nokia 3310",
@@ -3476,11 +3400,11 @@
           ]
         },
         {
-          "text": "Elefant aus der Maus",
+          "text": "Blauer Elefant",
           "share": 6,
           "variants": [
-            "Der kleine blaue Elefant",
-            "Blauer Elefant"
+            "Elefant aus der Maus",
+            "Der kleine blaue Elefant"
           ]
         },
         {
@@ -3979,9 +3903,7 @@
         {
           "text": "Ken",
           "share": 10,
-          "variants": [
-            "Barbie und Ken"
-          ]
+          "variants": []
         },
         {
           "text": "Baby Born",
@@ -4034,9 +3956,7 @@
         {
           "text": "Hot Wheels",
           "share": 6,
-          "variants": [
-            "Matchbox"
-          ]
+          "variants": []
         },
         {
           "text": "Märklin",
@@ -4220,10 +4140,10 @@
           ]
         },
         {
-          "text": "Des Kaisers neue Kleider",
+          "text": "Kaisers neue Kleider",
           "share": 22,
           "variants": [
-            "Kaisers neue Kleider"
+            "Des Kaisers neue Kleider"
           ]
         },
         {
@@ -4306,9 +4226,7 @@
         {
           "text": "Tarnkappe",
           "share": 6,
-          "variants": [
-            "Tarnumhang"
-          ]
+          "variants": []
         }
       ]
     },
@@ -4611,7 +4529,7 @@
           ]
         },
         {
-          "text": "Der Herr der Ringe",
+          "text": "Herr der Ringe",
           "share": 6,
           "variants": []
         },
@@ -4654,9 +4572,7 @@
         {
           "text": "Thriller",
           "share": 10,
-          "variants": [
-            "Krimi"
-          ]
+          "variants": []
         },
         {
           "text": "Liebesfilm",
@@ -4688,10 +4604,10 @@
       "difficulty": "schwer",
       "likelyAnswers": [
         {
-          "text": "Die kleine Raupe Nimmersatt",
+          "text": "Raupe Nimmersatt",
           "share": 24,
           "variants": [
-            "Raupe Nimmersatt",
+            "Die kleine Raupe Nimmersatt",
             "Raupe"
           ]
         },
@@ -5194,8 +5110,7 @@
           "text": "Superstärke",
           "share": 5,
           "variants": [
-            "Stärke",
-            "Superkraft"
+            "Stärke"
           ]
         }
       ]
@@ -5419,10 +5334,10 @@
       "difficulty": "schwer",
       "likelyAnswers": [
         {
-          "text": "Atemlos durch die Nacht",
+          "text": "Atemlos",
           "share": 24,
           "variants": [
-            "Atemlos"
+            "Atemlos durch die Nacht"
           ]
         },
         {
@@ -5440,7 +5355,7 @@
           ]
         },
         {
-          "text": "Ein Bett im Kornfeld",
+          "text": "Bett im Kornfeld",
           "share": 12,
           "variants": []
         },
@@ -5620,10 +5535,10 @@
       "difficulty": "leicht",
       "likelyAnswers": [
         {
-          "text": "Gute Zeiten, schlechte Zeiten",
+          "text": "GZSZ",
           "share": 50,
           "variants": [
-            "GZSZ"
+            "Gute Zeiten, schlechte Zeiten"
           ]
         },
         {
@@ -5990,7 +5905,7 @@
           ]
         },
         {
-          "text": "Der Prinz von Ägypten",
+          "text": "Prinz von Ägypten",
           "share": 3,
           "variants": []
         }
@@ -6858,10 +6773,10 @@
           ]
         },
         {
-          "text": "Teenage Mutant Ninja Turtles",
+          "text": "Ninja Turtles",
           "share": 8,
           "variants": [
-            "Ninja Turtles",
+            "Teenage Mutant Ninja Turtles",
             "Turtles"
           ]
         },
@@ -6956,16 +6871,13 @@
           "text": "Hase",
           "share": 8,
           "variants": [
-            "Hasen",
-            "Igel"
+            "Hasen"
           ]
         },
         {
           "text": "Schildkröte",
           "share": 6,
-          "variants": [
-            "Kröte"
-          ]
+          "variants": []
         },
         {
           "text": "Maus",
@@ -7391,70 +7303,6 @@
       ]
     },
     {
-      "id": "maj-mk-0142",
-      "question": "Welche Zeichentrickfigur hast du als Kind am meisten geliebt?",
-      "difficulty": "schwer",
-      "likelyAnswers": [
-        {
-          "text": "Micky Maus",
-          "share": 14,
-          "variants": [
-            "Micky",
-            "Mickey Mouse"
-          ]
-        },
-        {
-          "text": "Biene Maja",
-          "share": 12,
-          "variants": [
-            "Maja"
-          ]
-        },
-        {
-          "text": "Donald Duck",
-          "share": 10,
-          "variants": [
-            "Donald"
-          ]
-        },
-        {
-          "text": "Bugs Bunny",
-          "share": 8,
-          "variants": [
-            "Bugs"
-          ]
-        },
-        {
-          "text": "Pumuckl",
-          "share": 8,
-          "variants": [
-            "Pumukl"
-          ]
-        },
-        {
-          "text": "Heidi",
-          "share": 7,
-          "variants": [
-            "Heidi Heidi"
-          ]
-        },
-        {
-          "text": "Wickie",
-          "share": 6,
-          "variants": [
-            "Wicki"
-          ]
-        },
-        {
-          "text": "Tom und Jerry",
-          "share": 5,
-          "variants": [
-            "Tom & Jerry"
-          ]
-        }
-      ]
-    },
-    {
       "id": "maj-mk-0143",
       "question": "Was stand als Kind ganz oben auf deinem Wunschzettel?",
       "difficulty": "schwer",
@@ -7540,10 +7388,10 @@
           ]
         },
         {
-          "text": "Drei Haselnüsse für Aschenbrödel",
+          "text": "Drei Haselnüsse",
           "share": 12,
           "variants": [
-            "Drei Haselnüsse"
+            "Drei Haselnüsse für Aschenbrödel"
           ]
         },
         {
@@ -7573,11 +7421,11 @@
           "variants": []
         },
         {
-          "text": "2001: Odyssee im Weltraum",
+          "text": "Odyssee im Weltraum",
           "share": 6,
           "variants": [
-            "2001",
-            "Odyssee im Weltraum"
+            "2001: Odyssee im Weltraum",
+            "2001"
           ]
         },
         {
@@ -7585,67 +7433,6 @@
           "share": 5,
           "variants": [
             "5 Freunde"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "maj-mk-0145",
-      "question": "Was hast du als Kind in den Sommerferien gemacht?",
-      "difficulty": "schwer",
-      "likelyAnswers": [
-        {
-          "text": "Schwimmen",
-          "share": 22,
-          "variants": [
-            "Freibad",
-            "Baden"
-          ]
-        },
-        {
-          "text": "Draußen spielen",
-          "share": 15,
-          "variants": [
-            "Spielen",
-            "Rausgehen"
-          ]
-        },
-        {
-          "text": "Eis essen",
-          "share": 14,
-          "variants": [
-            "Eis"
-          ]
-        },
-        {
-          "text": "Fahrrad fahren",
-          "share": 12,
-          "variants": [
-            "Radfahren"
-          ]
-        },
-        {
-          "text": "Zelten",
-          "share": 8,
-          "variants": [
-            "Camping",
-            "Zeltlager"
-          ]
-        },
-        {
-          "text": "Baumhaus bauen",
-          "share": 6,
-          "variants": [
-            "Baumhaus",
-            "Hütte bauen"
-          ]
-        },
-        {
-          "text": "Urlaub bei Oma",
-          "share": 6,
-          "variants": [
-            "Oma besuchen",
-            "Großeltern"
           ]
         }
       ]

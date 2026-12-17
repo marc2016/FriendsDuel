@@ -2,7 +2,7 @@
   "pack": "freizeit-unterwegs",
   "name": "Freizeit, Sport & Unterwegs",
   "language": "de",
-  "reviewed": false,
+  "reviewed": true,
   "questions": [
     {
       "id": "maj-fu-0001",
@@ -207,10 +207,10 @@
           ]
         },
         {
-          "text": "Die Siedler von Catan",
+          "text": "Catan",
           "share": 12,
           "variants": [
-            "Catan",
+            "Die Siedler von Catan",
             "Siedler"
           ]
         },
@@ -553,9 +553,7 @@
           "text": "Ente",
           "share": 2,
           "variants": [
-            "Enten",
-            "Gans",
-            "Gänse"
+            "Enten"
           ]
         }
       ]
@@ -1304,9 +1302,7 @@
         {
           "text": "Yoga",
           "share": 8,
-          "variants": [
-            "Pilates"
-          ]
+          "variants": []
         },
         {
           "text": "Krafttraining",
@@ -2062,8 +2058,7 @@
           "text": "Kopfhörer",
           "share": 18,
           "variants": [
-            "Headset",
-            "Ohrstöpsel"
+            "Headset"
           ]
         },
         {
@@ -2324,8 +2319,7 @@
           "text": "Christusstatue",
           "share": 4,
           "variants": [
-            "Cristo Redentor",
-            "Zuckerhut"
+            "Cristo Redentor"
           ]
         }
       ]
@@ -2915,7 +2909,6 @@
           "text": "Cola",
           "share": 4,
           "variants": [
-            "Limo",
             "Softdrink"
           ]
         },
@@ -3372,9 +3365,7 @@
         {
           "text": "Siebenschläfer",
           "share": 8,
-          "variants": [
-            "Haselmaus"
-          ]
+          "variants": []
         },
         {
           "text": "Fledermaus",
@@ -3654,7 +3645,6 @@
           "text": "Golden Retriever",
           "share": 10,
           "variants": [
-            "Retriever",
             "Golden"
           ]
         },
@@ -4112,8 +4102,7 @@
           "text": "Nudelsalat",
           "share": 8,
           "variants": [
-            "Salat",
-            "Kartoffelsalat"
+            "Salat"
           ]
         },
         {
@@ -4142,8 +4131,7 @@
           "text": "Zahnbürste",
           "share": 24,
           "variants": [
-            "Zahnbürsten",
-            "Zahnpasta"
+            "Zahnbürsten"
           ]
         },
         {
@@ -4303,8 +4291,7 @@
           "text": "Müsli",
           "share": 10,
           "variants": [
-            "Cornflakes",
-            "Joghurt"
+            "Cornflakes"
           ]
         },
         {
@@ -4695,9 +4682,7 @@
         {
           "text": "Ammersee",
           "share": 3,
-          "variants": [
-            "Ammer"
-          ]
+          "variants": []
         },
         {
           "text": "Steinhuder Meer",
@@ -4748,9 +4733,7 @@
         {
           "text": "Picknick",
           "share": 8,
-          "variants": [
-            "Grillen"
-          ]
+          "variants": []
         },
         {
           "text": "Spazierengehen",
@@ -4835,8 +4818,7 @@
           "text": "Glühwein",
           "share": 50,
           "variants": [
-            "Glühwein mit Schuss",
-            "Feuerzangenbowle"
+            "Glühwein mit Schuss"
           ]
         },
         {
@@ -4882,62 +4864,6 @@
           "variants": [
             "Baumschmuck",
             "Weihnachtsschmuck"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "maj-fu-0085",
-      "question": "Nenne einen typischen Osterbrauch.",
-      "difficulty": "leicht",
-      "likelyAnswers": [
-        {
-          "text": "Eier suchen",
-          "share": 45,
-          "variants": [
-            "Ostereier suchen",
-            "Eiersuche",
-            "Ostereiersuche"
-          ]
-        },
-        {
-          "text": "Eier färben",
-          "share": 25,
-          "variants": [
-            "Eier bemalen",
-            "Ostereier färben",
-            "Eier anmalen"
-          ]
-        },
-        {
-          "text": "Osterfeuer",
-          "share": 10,
-          "variants": [
-            "Feuer"
-          ]
-        },
-        {
-          "text": "Osterstrauß",
-          "share": 5,
-          "variants": [
-            "Ostereierbaum",
-            "Osterbaum"
-          ]
-        },
-        {
-          "text": "Kirche",
-          "share": 5,
-          "variants": [
-            "Gottesdienst",
-            "Ostermesse"
-          ]
-        },
-        {
-          "text": "Osterlamm",
-          "share": 4,
-          "variants": [
-            "Lammbraten",
-            "Lamm"
           ]
         }
       ]
@@ -5041,10 +4967,7 @@
         {
           "text": "Hexe",
           "share": 8,
-          "variants": [
-            "Zauberer",
-            "Zauberin"
-          ]
+          "variants": []
         },
         {
           "text": "Polizist",
@@ -5067,8 +4990,7 @@
           "text": "Katze",
           "share": 5,
           "variants": [
-            "Kätzchen",
-            "Tiger"
+            "Kätzchen"
           ]
         }
       ]
@@ -5456,10 +5378,7 @@
         {
           "text": "Luftmatratze",
           "share": 4,
-          "variants": [
-            "Gummiboot",
-            "Schwimmring"
-          ]
+          "variants": []
         },
         {
           "text": "Drachen",
@@ -5516,8 +5435,7 @@
           "text": "Maus",
           "share": 5,
           "variants": [
-            "Mäuse",
-            "Ratte"
+            "Mäuse"
           ]
         },
         {
@@ -5716,10 +5634,10 @@
           ]
         },
         {
-          "text": "Walnüsse",
+          "text": "Nüsse",
           "share": 5,
           "variants": [
-            "Nüsse",
+            "Walnüsse",
             "Haselnüsse"
           ]
         },
@@ -5824,9 +5742,7 @@
         {
           "text": "Kupplung",
           "share": 7,
-          "variants": [
-            "Getriebe"
-          ]
+          "variants": []
         },
         {
           "text": "Scheinwerfer",
@@ -5839,9 +5755,7 @@
         {
           "text": "Keilriemen",
           "share": 3,
-          "variants": [
-            "Zahnriemen"
-          ]
+          "variants": []
         }
       ]
     },
@@ -6206,9 +6120,7 @@
         {
           "text": "Discofox",
           "share": 8,
-          "variants": [
-            "Fox"
-          ]
+          "variants": []
         },
         {
           "text": "Cha-Cha-Cha",
@@ -6859,8 +6771,7 @@
           "text": "Ente",
           "share": 8,
           "variants": [
-            "Enten",
-            "Schwan"
+            "Enten"
           ]
         },
         {
@@ -7618,65 +7529,6 @@
       ]
     },
     {
-      "id": "maj-fu-0133",
-      "question": "Was braucht man im Schwimmbad?",
-      "difficulty": "mittel",
-      "likelyAnswers": [
-        {
-          "text": "Handtuch",
-          "share": 35,
-          "variants": [
-            "Badetuch",
-            "Handtücher"
-          ]
-        },
-        {
-          "text": "Badehose",
-          "share": 25,
-          "variants": [
-            "Badeshorts"
-          ]
-        },
-        {
-          "text": "Badeanzug",
-          "share": 10,
-          "variants": [
-            "Bikini"
-          ]
-        },
-        {
-          "text": "Schwimmbrille",
-          "share": 10,
-          "variants": [
-            "Taucherbrille"
-          ]
-        },
-        {
-          "text": "Badelatschen",
-          "share": 8,
-          "variants": [
-            "Schlappen",
-            "Flip-Flops",
-            "Badeschuhe"
-          ]
-        },
-        {
-          "text": "Duschgel",
-          "share": 5,
-          "variants": [
-            "Shampoo"
-          ]
-        },
-        {
-          "text": "Badekappe",
-          "share": 4,
-          "variants": [
-            "Badehaube"
-          ]
-        }
-      ]
-    },
-    {
       "id": "maj-fu-0134",
       "question": "Was macht man im Schwimmbad außer Schwimmen?",
       "difficulty": "mittel",
@@ -7998,9 +7850,7 @@
         {
           "text": "Pommes",
           "share": 3,
-          "variants": [
-            "Frikandel"
-          ]
+          "variants": []
         },
         {
           "text": "Grachten",
@@ -8067,9 +7917,7 @@
         {
           "text": "Minigolf",
           "share": 3,
-          "variants": [
-            "Bowling"
-          ]
+          "variants": []
         }
       ]
     },
@@ -8123,74 +7971,6 @@
           "share": 3,
           "variants": [
             "Fischereischein"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "maj-fu-0142",
-      "question": "Was kauft man auf dem Flohmarkt?",
-      "difficulty": "schwer",
-      "likelyAnswers": [
-        {
-          "text": "Bücher",
-          "share": 22,
-          "variants": [
-            "Buch"
-          ]
-        },
-        {
-          "text": "Kleidung",
-          "share": 18,
-          "variants": [
-            "Klamotten",
-            "Kleider"
-          ]
-        },
-        {
-          "text": "Geschirr",
-          "share": 10,
-          "variants": [
-            "Tassen",
-            "Teller"
-          ]
-        },
-        {
-          "text": "Spielzeug",
-          "share": 10,
-          "variants": [
-            "Spielsachen"
-          ]
-        },
-        {
-          "text": "Schallplatten",
-          "share": 8,
-          "variants": [
-            "Platten",
-            "Vinyl"
-          ]
-        },
-        {
-          "text": "Möbel",
-          "share": 6,
-          "variants": [
-            "Stühle"
-          ]
-        },
-        {
-          "text": "Antiquitäten",
-          "share": 5,
-          "variants": [
-            "Trödel",
-            "Antikes"
-          ]
-        },
-        {
-          "text": "Schmuck",
-          "share": 5,
-          "variants": [
-            "Ketten",
-            "Ringe"
           ]
         }
       ]
@@ -8356,8 +8136,7 @@
           "text": "Bock",
           "share": 5,
           "variants": [
-            "Sprungbock",
-            "Kasten"
+            "Sprungbock"
           ]
         }
       ]

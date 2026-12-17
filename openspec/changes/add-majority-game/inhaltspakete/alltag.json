@@ -2,7 +2,7 @@
   "pack": "alltag",
   "name": "Alltag & Zuhause",
   "language": "de",
-  "reviewed": false,
+  "reviewed": true,
   "questions": [
     {
       "id": "maj-al-0001",
@@ -312,8 +312,7 @@
           "text": "Zahnbürste",
           "share": 22,
           "variants": [
-            "Zahnbürsten",
-            "Zahnputzbecher"
+            "Zahnbürsten"
           ]
         },
         {
@@ -992,7 +991,6 @@
           "text": "Feuerzeug",
           "share": 7,
           "variants": [
-            "Streichhölzer",
             "Feuerzeuge"
           ]
         },
@@ -1048,8 +1046,7 @@
           "text": "Zollstock",
           "share": 4,
           "variants": [
-            "Meterstab",
-            "Maßband"
+            "Meterstab"
           ]
         },
         {
@@ -1438,7 +1435,6 @@
           "share": 22,
           "variants": [
             "Türklingel",
-            "Klingelschild",
             "Glocke"
           ]
         },
@@ -1455,7 +1451,8 @@
           "share": 9,
           "variants": [
             "Türschild",
-            "Name"
+            "Name",
+            "Klingelschild"
           ]
         },
         {
@@ -1705,8 +1702,7 @@
           "text": "S-Bahn",
           "share": 11,
           "variants": [
-            "Schnellbahn",
-            "Stadtbahn"
+            "Schnellbahn"
           ]
         },
         {
@@ -1973,7 +1969,6 @@
           "text": "Waschmaschine",
           "share": 6,
           "variants": [
-            "Trockner",
             "Waschküche"
           ]
         }
@@ -2145,70 +2140,7 @@
           "text": "Wäscheleine",
           "share": 3,
           "variants": [
-            "Wäscheständer",
             "Leine"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "maj-al-0037",
-      "question": "Nenne ein Spiel, das Familien am Tisch spielen.",
-      "difficulty": "mittel",
-      "likelyAnswers": [
-        {
-          "text": "Mensch ärgere dich nicht",
-          "share": 30,
-          "variants": [
-            "Mensch ärgere",
-            "Ludo",
-            "MÄDN"
-          ]
-        },
-        {
-          "text": "Uno",
-          "share": 25,
-          "variants": [
-            "Uno spielen",
-            "Uno Karten"
-          ]
-        },
-        {
-          "text": "Monopoly",
-          "share": 15,
-          "variants": [
-            "Monopoly Junior"
-          ]
-        },
-        {
-          "text": "Kniffel",
-          "share": 8,
-          "variants": [
-            "Yahtzee",
-            "Kniffeln"
-          ]
-        },
-        {
-          "text": "Mau-Mau",
-          "share": 5,
-          "variants": [
-            "Mau Mau spielen",
-            "Mau-Mau-Kartenspiel"
-          ]
-        },
-        {
-          "text": "Skat",
-          "share": 5,
-          "variants": [
-            "Skat spielen",
-            "Skatspiel"
-          ]
-        },
-        {
-          "text": "Activity",
-          "share": 4,
-          "variants": [
-            "Activity spielen"
           ]
         }
       ]
@@ -3006,7 +2938,6 @@
           "text": "IKEA",
           "share": 65,
           "variants": [
-            "Schweden",
             "Ikea-Markt"
           ]
         },
@@ -3279,8 +3210,7 @@
           "text": "Bei den Nachbarn",
           "share": 4,
           "variants": [
-            "Nachbarn",
-            "Bei Oma"
+            "Nachbarn"
           ]
         }
       ]
@@ -3839,8 +3769,7 @@
           "share": 5,
           "variants": [
             "Cafés",
-            "Eiscafé",
-            "Eisdiele"
+            "Eiscafé"
           ]
         }
       ]
@@ -4617,7 +4546,6 @@
           "share": 5,
           "variants": [
             "Matchbox",
-            "Bobbycar",
             "Spielzeugautos"
           ]
         }
@@ -6134,8 +6062,7 @@
           "share": 10,
           "variants": [
             "Sonnenliege",
-            "Liege",
-            "Gartenstuhl"
+            "Liege"
           ]
         },
         {
@@ -6674,7 +6601,8 @@
             "Krankenkassenkarte",
             "Gesundheitskarte",
             "Kassenkarte",
-            "Karte"
+            "Karte",
+            "Chipkarte"
           ]
         },
         {
@@ -6926,9 +6854,7 @@
         {
           "text": "Parkscheibe",
           "share": 8,
-          "variants": [
-            "Parkuhr"
-          ]
+          "variants": []
         },
         {
           "text": "Taschenlampe",
@@ -7092,14 +7018,6 @@
           "variants": [
             "Baustelle",
             "Gleisarbeiten"
-          ]
-        },
-        {
-          "text": "Personen im Gleis",
-          "share": 13,
-          "variants": [
-            "Personen auf dem Gleis",
-            "Unbefugte im Gleis"
           ]
         },
         {
@@ -7316,7 +7234,9 @@
           "variants": [
             "Sport",
             "Sport machen",
-            "Fitter werden"
+            "Fitter werden",
+            "Sport treiben",
+            "Fitness"
           ]
         },
         {
@@ -8056,130 +7976,6 @@
           "share": 5,
           "variants": [
             "Hausmann"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "maj-al-0137",
-      "question": "Was nimmt man aus einem Hotelzimmer mit?",
-      "difficulty": "mittel",
-      "likelyAnswers": [
-        {
-          "text": "Shampoo",
-          "share": 30,
-          "variants": [
-            "Duschgel",
-            "Pflegeprodukte",
-            "Fläschchen"
-          ]
-        },
-        {
-          "text": "Seife",
-          "share": 20,
-          "variants": [
-            "Seifenstück",
-            "Seifen"
-          ]
-        },
-        {
-          "text": "Kugelschreiber",
-          "share": 15,
-          "variants": [
-            "Kuli",
-            "Stift"
-          ]
-        },
-        {
-          "text": "Handtuch",
-          "share": 10,
-          "variants": [
-            "Handtücher"
-          ]
-        },
-        {
-          "text": "Bademantel",
-          "share": 8,
-          "variants": [
-            "Bademäntel"
-          ]
-        },
-        {
-          "text": "Betthupferl",
-          "share": 5,
-          "variants": [
-            "Bonbon",
-            "Schokolade",
-            "Praline"
-          ]
-        },
-        {
-          "text": "Hausschuhe",
-          "share": 5,
-          "variants": [
-            "Slipper",
-            "Badeschlappen"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "maj-al-0138",
-      "question": "Was sammelt fast jedes Kind irgendwann?",
-      "difficulty": "schwer",
-      "likelyAnswers": [
-        {
-          "text": "Steine",
-          "share": 20,
-          "variants": [
-            "Kieselsteine",
-            "Stein"
-          ]
-        },
-        {
-          "text": "Sammelbilder",
-          "share": 18,
-          "variants": [
-            "Panini",
-            "Fußballbilder",
-            "Sticker"
-          ]
-        },
-        {
-          "text": "Briefmarken",
-          "share": 12,
-          "variants": [
-            "Briefmarke"
-          ]
-        },
-        {
-          "text": "Muscheln",
-          "share": 12,
-          "variants": [
-            "Muschel"
-          ]
-        },
-        {
-          "text": "Kastanien",
-          "share": 10,
-          "variants": [
-            "Kastanie"
-          ]
-        },
-        {
-          "text": "Pokémon-Karten",
-          "share": 10,
-          "variants": [
-            "Pokémon",
-            "Sammelkarten"
-          ]
-        },
-        {
-          "text": "Ü-Ei-Figuren",
-          "share": 6,
-          "variants": [
-            "Überraschungsei",
-            "Ü-Eier"
           ]
         }
       ]

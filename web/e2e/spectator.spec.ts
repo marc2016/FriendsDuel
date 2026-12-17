@@ -910,7 +910,8 @@ test('in Primetime the lobby on a 1920 × 1080 television stands each character 
       expect(plateBox.x).toBeGreaterThan(before.x + before.width)
     }
   }
-  expect(await invitation.ariaSnapshot()).toContain(`- paragraph: ${code}\n`)
+  // The snapshot quotes a code that YAML would read as something else, a number such as 45837.
+  expect(await invitation.ariaSnapshot()).toMatch(new RegExp(`- paragraph: "?${code}"?\\n`))
   await expect(invitation).toContainText((await invitationLink(anna).textContent())!)
   await expectAllInViewWithoutScrolling(screen, 'Einladung', 'Team Rot', 'Team Blau')
   await expectTextContrastOfAtLeast4_5(screen)

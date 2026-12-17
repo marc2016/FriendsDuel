@@ -47,7 +47,7 @@ test('the size check names visible texts below the given size, but not texts for
   expect(await textsSmallerThan(page.locator('main'), 16)).toEqual(['„Topf“ 12.0 px'])
 })
 
-test('the cut check names texts cut short with an ellipsis on one line or after some lines, but not texts that fit', async ({
+test('the cut check names texts cut short with an ellipsis on one line or after some lines, but not texts that fit, even with letters reaching beyond their line', async ({
   page,
 }) => {
   await page.setContent(`
@@ -55,6 +55,7 @@ test('the cut check names texts cut short with an ellipsis on one line or after 
       <p style="width: 60px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis">Am Zug: Anna</p>
       <p style="width: 60px; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2">Eine lange Frage über drei Zeilen</p>
       <p style="width: 400px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis">Am Zug: Ben</p>
+      <p style="width: 200px; line-height: 0.8; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2">Nebelhafen</p>
     </main>
   `)
 

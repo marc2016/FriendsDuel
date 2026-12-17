@@ -19,7 +19,7 @@ import { useSpectatorSound } from '@/sound/useSpectatorSound'
 
 // The views of the round types size themselves by this area, see docs/rundentypen.md.
 const ROUND_VIEW_AREA =
-  'relative flex min-h-[50svh] flex-1 items-center justify-center [container:round-view/size] lg:min-h-0'
+  'relative flex min-h-[30svh] flex-1 items-center justify-center [container:round-view/size] md:min-h-[50svh] lg:min-h-0'
 
 type SpectatorPageProps = {
   room: RoomView
@@ -202,7 +202,7 @@ function SpectatorRound({ room, serverClockOffset }: SpectatorPageProps) {
       <div
         data-testid="round-footer"
         className={cn(
-          'panel-quiet grid items-center gap-2 rounded-full px-6 py-2 lg:min-h-[4.5rem] lg:grid-cols-[minmax(0,auto)_minmax(10rem,1fr)] lg:gap-10 lg:px-8 lg:py-4 lg:text-[clamp(1.25rem,1.5625vw,1.875rem)]',
+          'panel-quiet grid items-center gap-2 rounded-full px-6 py-2 lg:min-h-[4.5rem] lg:grid-cols-[minmax(0,auto)_minmax(10rem,1fr)] lg:gap-10 lg:px-8 lg:py-4 lg:text-[clamp(1.25rem,1.5625vw,1.875rem)] lg:leading-tight',
           !atTurn && !timeRuns && 'invisible',
         )}
       >

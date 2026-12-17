@@ -22,7 +22,7 @@ export function PosterStudio({ view }: { view: PosterRoundView }) {
             view.solution && 'pb-[26cqmin]',
           )}
         >
-          <div className="flex items-center justify-between gap-[2cqmin]">
+          <div className="flex flex-wrap items-center justify-between gap-[2cqmin]">
             <p className="min-w-0 text-round-label font-semibold tracking-[0.2em] wrap-anywhere text-muted-foreground uppercase">
               {posterName(view)}
             </p>

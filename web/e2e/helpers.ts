@@ -214,16 +214,19 @@ export function textsSmallerThan(area: Locator, pixels: number) {
   }, pixels)
 }
 
-// Texts the browser cuts short with "…", on one line or after a number of lines.
+// Texts the browser cuts short with "…", on one line or after a number of lines. A clamped text
+// counts as cut once at least half a line more is hidden: some fonts, such as Saira Condensed,
+// reach a little beyond their line, which is no line left out.
 export function textsCutShort(area: Locator) {
   return area.evaluate((element) =>
     [element, ...element.querySelectorAll('*')]
       .filter((piece) => {
         const style = getComputedStyle(piece)
+        const line = parseFloat(style.lineHeight) || parseFloat(style.fontSize) * 1.2
         const cutOnOneLine =
           style.textOverflow === 'ellipsis' && piece.scrollWidth > piece.clientWidth
         const cutAfterLines =
-          style.webkitLineClamp !== 'none' && piece.scrollHeight > piece.clientHeight
+          style.webkitLineClamp !== 'none' && piece.scrollHeight - piece.clientHeight >= line / 2
         return piece.checkVisibility() && (cutOnOneLine || cutAfterLines)
       })
       .map((piece) => `„${piece.textContent!.trim()}“`),

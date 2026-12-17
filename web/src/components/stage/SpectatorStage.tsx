@@ -7,6 +7,7 @@ import type { RoomView, RoundView, RoundTypeView, Team } from '@/generated/messa
 import { spotlitIn } from '@/lib/atTurn'
 import { cn } from '@/lib/utils'
 import { useLook } from '@/looks/lookContext'
+import { roundTypeOf } from '@/rounds/roundTypes'
 
 const PLACES: Record<Team, string> = { RED: 'lg:col-start-1', BLUE: 'lg:col-start-3' }
 
@@ -73,7 +74,7 @@ function BroadcastBar({ room, round }: { room: RoomView; round: RoundView }) {
 }
 
 function BroadcastRound({ round, roundTypes }: { round: RoundView; roundTypes: RoundTypeView[] }) {
-  const roundType = roundTypes.find((offered) => offered.id === round.roundType)
+  const roundType = roundTypeOf(roundTypes, round.roundType)
   return (
     <div className="order-last flex basis-full flex-wrap items-baseline justify-center gap-x-4 text-center lg:order-none lg:col-start-2 lg:flex-col lg:items-center lg:gap-1">
       <p className="flex flex-wrap items-baseline justify-center gap-x-6 lg:text-2xl">

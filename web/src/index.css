@@ -780,6 +780,10 @@
   border-width: 3px 0 0;
   border-image: var(--gold-edge) 1;
   border-radius: 0;
+}
+
+/* A clip-path also cuts off outer shadows, so the lit panel keeps square corners and its glow. */
+[data-look='primetime'] :is(.panel, .stage .bg-card):not(.panel-lit):not(:has(> .slot-number)) {
   clip-path: polygon(
     var(--cut) 0,
     calc(100% - var(--cut)) 0,

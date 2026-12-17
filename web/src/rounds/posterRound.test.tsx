@@ -542,6 +542,7 @@ describe('posterRound', () => {
               defaultSettings: DEFAULTS,
               settingsChoices: null,
               offered: true,
+              notOfferedReason: null,
             },
           ],
           playlist: [{ roundType: 'posterRound', settings: DEFAULTS, multiplier: 1 }],

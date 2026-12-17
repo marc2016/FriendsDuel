@@ -171,6 +171,7 @@ const TEST_ROUND_OFFERED = [
     defaultSettings: { points: 10 },
     settingsChoices: null,
     offered: true,
+    notOfferedReason: null,
   },
 ]
 
@@ -1109,6 +1110,7 @@ describe('App', () => {
             defaultSettings: { points: 10 },
             settingsChoices: null,
             offered: true,
+            notOfferedReason: null,
           },
         ],
         playlist: [

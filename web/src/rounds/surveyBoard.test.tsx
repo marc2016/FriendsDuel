@@ -197,6 +197,7 @@ describe('surveyBoard', () => {
           defaultSettings: defaults,
           settingsChoices: choices,
           offered: true,
+          notOfferedReason: null,
         },
       ],
       playlist: [{ roundType: 'surveyBoard', settings: defaults, multiplier: 1 }],

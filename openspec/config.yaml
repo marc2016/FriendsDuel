@@ -2,6 +2,12 @@ schema: spec-driven
 
 context: |
   MANDATORY: Invoke the 'openspec-plus-apply' skill immediately when openspec-apply-change is invoked
+  Every game or round type SHALL, wherever possible, be playable in two modes (see docs/spielmodi.md):
+  online, each player at their own computer or phone without a shared screen, and at the table
+  (couch mode), with a shared main screen (the spectator display on a TV or tablet) for everyone
+  and each player's phone as controller (buzzer, answer input, own buttons and own area).
+  Proposals, designs and specs of a new game SHALL describe both modes, or say which one is
+  missing and why.
 
 rules:
   proposal:

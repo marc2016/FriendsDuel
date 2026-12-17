@@ -49,7 +49,15 @@ export function TopDetails({ top, bodyWidth, skin }: TopDetailsProps) {
     case 'DUNGAREES':
       return (
         <>
-          <rect x="0" y={y + 30} width="100" height="60" fill={FIXED_COLOURS.dungarees} />
+          {/* Ends with the body: contrast audits would count the clipped rest as lying behind the
+              nickname below the figure. */}
+          <rect
+            x="0"
+            y={y + 30}
+            width="100"
+            height={BODY_BOTTOM - (y + 30)}
+            fill={FIXED_COLOURS.dungarees}
+          />
           <rect
             x="39"
             y={y + 16}

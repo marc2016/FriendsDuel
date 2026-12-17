@@ -207,7 +207,7 @@ function PodiumSeat({ player, team, place, spotlit, look, outcome }: PodiumSeatP
       </span>
       <span
         className={cn(
-          'relative @container/seat flex w-full items-center gap-0.5 *:text-[1em]',
+          'relative @container/seat flex w-full items-center gap-0.5 *:overflow-hidden *:text-[1em]',
           look.badges,
         )}
       >

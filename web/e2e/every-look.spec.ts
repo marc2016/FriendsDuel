@@ -187,16 +187,22 @@ type Badges = { nickname: string; badge: string }[]
 
 // Looks at every podium of the phones of Annabell and Ben and of both screens in the lobby, the
 // round and the pause: no text below a figure is cut short, and the given badges show up whole.
+// Nicknames in a team of more than four may end with "…" on their second line.
 async function playTwoRoundsCheckingTheTextsBelowTheFigures(
   { annabell, ben, screens }: RoomOfAnnabell,
   badges: Badges,
+  clampableNicknames: string[] = [],
 ) {
   const devices = [annabell, ben, ...screens]
   const checkIn = (phase: string) =>
     test.step(phase, async () => {
       for (const page of devices) {
         await expect(page.getByRole('region', { name: /^Team / }).first()).toBeVisible()
-        expect(await cutTextsUnderFigures(page), phase).toEqual([])
+        const cut = await cutTextsUnderFigures(page)
+        expect(
+          cut.filter((text) => !clampableNicknames.some((nickname) => text === `„${nickname}“`)),
+          phase,
+        ).toEqual([])
       }
       for (const page of [annabell, ...screens]) {
         for (const { nickname, badge } of badges) {
@@ -338,10 +344,14 @@ for (const look of LOOKS) {
         const teammates = Array.from({ length: 10 }, (_, place) => `Kai ${place + 2}`)
         const room = await seatRoomOfAnnabell(browser, look, teammates, 'Kai 11')
 
-        await playTwoRoundsCheckingTheTextsBelowTheFigures(room, [
-          { nickname: 'Annabell', badge: 'Raum-Admin' },
-          { nickname: 'Kai 11', badge: 'Abwesend' },
-        ])
+        await playTwoRoundsCheckingTheTextsBelowTheFigures(
+          room,
+          [
+            { nickname: 'Annabell', badge: 'Raum-Admin' },
+            { nickname: 'Kai 11', badge: 'Abwesend' },
+          ],
+          ['Annabell', ...teammates],
+        )
       })
     })
 

@@ -1,5 +1,9 @@
 import { expect, test } from '@playwright/test'
-import { expectTextContrastOfAtLeast4_5, overlappingPiecesOn } from './helpers'
+import {
+  cutTextsUnderFigures,
+  expectTextContrastOfAtLeast4_5,
+  overlappingPiecesOn,
+} from './helpers'
 
 test('the contrast check asks 4.5 to 1 of large digits too', async ({ page }) => {
   await page.setContent(
@@ -24,4 +28,33 @@ test('the overlap check names texts and controls that cover each other, but not 
   `)
 
   expect(await overlappingPiecesOn(page)).toEqual(['„Topf“ / „Weiter“', '„Topf“ / BUTTON Weiter'])
+})
+
+test('the check for cut texts below figures names texts cut with an ellipsis, clamped to their lines or sticking out of their seat, but not whole ones or texts for screen readers', async ({
+  page,
+}) => {
+  await page.setContent(`
+    <style>.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }</style>
+    <section aria-label="Team Rot" style="font: 12px/1 sans-serif">
+      <ul style="display: flex; list-style: none; padding: 0">
+        <li style="width: 40px">
+          <span style="display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis">Raum-Admin</span>
+          <span style="display: block">Du</span>
+          <span class="sr-only">Abwesend</span>
+        </li>
+        <li style="width: 40px">
+          <span style="display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere">Maximilian-Alexander</span>
+        </li>
+        <li style="width: 40px">
+          <span style="display: inline-block; white-space: nowrap">Annabell-Sophie</span>
+        </li>
+      </ul>
+    </section>
+  `)
+
+  expect(await cutTextsUnderFigures(page)).toEqual([
+    '„Raum-Admin“',
+    '„Maximilian-Alexander“',
+    '„Annabell-Sophie“',
+  ])
 })

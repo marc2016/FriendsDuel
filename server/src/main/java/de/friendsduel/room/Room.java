@@ -44,13 +44,13 @@ public record Room(
   private static final Duration ABANDONMENT_LIMIT = Duration.ofHours(24);
 
   // Rooms saved before they kept their number of places have twelve, and those saved before they
-  // had a look, or with a look no longer offered, have Primetime.
+  // had a look, or with a look no longer offered, have the default look Pixel.
   public Room {
     if (maxPlayers == null) {
       maxPlayers = MAX_PLAYERS;
     }
     if (look == null) {
-      look = RoomLook.PRIMETIME;
+      look = RoomLook.PIXEL;
     }
   }
 
@@ -74,7 +74,7 @@ public record Room(
         null,
         null,
         MAX_PLAYERS,
-        RoomLook.PRIMETIME);
+        RoomLook.PIXEL);
   }
 
   Room withOpenedAndLastActiveAt(Instant moment) {

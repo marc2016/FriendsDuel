@@ -54,14 +54,16 @@ describe('RoomSection', () => {
     expect(screen.getByText('Spielerplätze').nextElementSibling).toHaveTextContent('8')
   })
 
-  it('offers the room admin Primetime and Comic-Pop with the look of the room marked as chosen', () => {
+  it('offers the room admin Pixel, Primetime and Comic-Pop with the look of the room marked as chosen', () => {
     renderSection({}, { ...lobbySeenByItsAdmin, look: 'comic-pop' })
 
     const looks = screen.getByRole('group', { name: 'Look' })
+    const pixel = within(looks).getByRole('radio', { name: 'Pixel' })
     const primetime = within(looks).getByRole('radio', { name: 'Primetime' })
     const comicPop = within(looks).getByRole('radio', { name: 'Comic-Pop' })
-    expect(within(looks).getAllByRole('radio')).toEqual([primetime, comicPop])
+    expect(within(looks).getAllByRole('radio')).toEqual([pixel, primetime, comicPop])
     expect(comicPop).toBeChecked()
+    expect(pixel).not.toBeChecked()
     expect(primetime).not.toBeChecked()
   })
 

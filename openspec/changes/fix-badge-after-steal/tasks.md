@@ -8,7 +8,7 @@
 ## 2. Die Plakette am Fernseher nennt nach dem Klauen das Team mit dem Topf, in jedem Look
 
 - [x] 2.1 Die Plakette zeigt im Ergebnis nach vergebenem Topf „Topf für Team X“ in der Farbe dieses Teams und sonst die bisherigen Plaketten (Spec „Plakette am Fernseher nennt den Gewinner des Topfs“; design.md, Entscheidung 3). Prüfbar an Komponententests der Plakette für gelungenes und misslungenes Klauen, alle gefunden, Strike im Teamspiel und Ausgang des Duells, darunter der Fall aus Issue #12 (Blau mit Kontrolle, Rot klaut, Plakette „Topf für Team Rot“ statt „Team Blau spielt“).
-- [ ] 2.2 Die Plakette sieht in Pixel, Primetime und Comic-Pop gleich aus wie die übrigen Team-Plaketten und bleibt einzeilig im Kopf der Runde (Spec „Plakette am Fernseher nennt den Gewinner des Topfs“ – „Gleiche Plakette in jedem Look“). Prüfbar daran, dass der Durchlauf in allen Looks (`web/e2e/every-look.spec.ts`) mit Kontrast und ohne Überdeckung grün bleibt.
+- [x] 2.2 Die Plakette sieht in Pixel, Primetime und Comic-Pop gleich aus wie die übrigen Team-Plaketten und bleibt einzeilig im Kopf der Runde (Spec „Plakette am Fernseher nennt den Gewinner des Topfs“ – „Gleiche Plakette in jedem Look“). Prüfbar daran, dass der Durchlauf in allen Looks (`web/e2e/every-look.spec.ts`) mit Kontrast und ohne Überdeckung grün bleibt.
 
 ## Workflow follow-up
 

@@ -10,12 +10,12 @@
 
 ## 2. Der Fernseher zeigt in Primetime eine Kopfleiste mit Runde, Rundentyp und Raum-Code
 
-- [ ] 2.1 Kopfleiste in `SpectatorStage` für Primetime: links das Logo, in der Mitte während einer Runde „Runde N von M“ mit Multiplikator und darunter der Name des Rundentyps aus `room.roundTypes`, in Pause und Ergebnis ohne Rundentyp, rechts der Raum-Code als gold-schwarzes Schild. In Primetime entfällt die Rundenzeile von `SpectatorRound`, und das Rundenstart-Band bleibt sichtbar. Comic-Pop zeigt Kopfzeile und Rundenzeile wie bisher. Bei unbekanntem Rundentyp steht nur die Runde da. Prüfbar: Unit-Tests für beide Looks, Pause, Ergebnis und unbekannten Rundentyp.
-- [ ] 2.2 Die Kopfleiste auf 1920 × 1080 absichern, auch mit 12 Spielern (8 in Rot): Sie überdeckt weder Figuren noch Team-Tafeln noch die Runde, und nichts scrollt. Prüfbar: E2E-Szenarien „Runde läuft“ und „Viele Spieler“ grün.
+- [x] 2.1 Kopfleiste in `SpectatorStage` für Primetime: links das Logo, in der Mitte während einer Runde „Runde N von M“ mit Multiplikator und darunter der Name des Rundentyps aus `room.roundTypes`, in Pause und Ergebnis ohne Rundentyp, rechts der Raum-Code als gold-schwarzes Schild. In Primetime entfällt die Rundenzeile von `SpectatorRound`, und das Rundenstart-Band bleibt sichtbar. Comic-Pop zeigt Kopfzeile und Rundenzeile wie bisher. Bei unbekanntem Rundentyp steht nur die Runde da. Prüfbar: Unit-Tests für beide Looks, Pause, Ergebnis und unbekannten Rundentyp.
+- [x] 2.2 Die Kopfleiste auf 1920 × 1080 absichern, auch mit 12 Spielern (8 in Rot): Sie überdeckt weder Figuren noch Team-Tafeln noch die Runde, und nichts scrollt. Prüfbar: E2E-Szenarien „Runde läuft“ und „Viele Spieler“ grün.
 
 ## 3. Die Lobby am Fernseher zeigt in Primetime den Raum-Code im Fallblatt-Stil mit Beitrittsschritten
 
-- [ ] 3.1 Lobby in `SpectatorPage` für Primetime: Jedes Zeichen des Raum-Codes steht auf einer eigenen Tafel. Bildschirmleser hören den Code als ein Wort. Darüber stehen die Schritte „Handy zücken“, „Seite öffnen“ und „Code eingeben“, darunter der Einladungslink. Comic-Pop zeigt die Lobby wie bisher. Prüfbar: Unit-Tests für beide Looks und E2E-Szenario „Raum-Code in Einzelzeichen“ inklusive Kontrast.
+- [x] 3.1 Lobby in `SpectatorPage` für Primetime: Jedes Zeichen des Raum-Codes steht auf einer eigenen Tafel. Bildschirmleser hören den Code als ein Wort. Darüber stehen die Schritte „Handy zücken“, „Seite öffnen“ und „Code eingeben“, darunter der Einladungslink. Comic-Pop zeigt die Lobby wie bisher. Prüfbar: Unit-Tests für beide Looks und E2E-Szenario „Raum-Code in Einzelzeichen“ inklusive Kontrast.
 
 ## 4. Primetime auf allen Bildschirmen geprüft und dokumentiert
 

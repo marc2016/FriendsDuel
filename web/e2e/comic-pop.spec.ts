@@ -205,3 +205,28 @@ test('Comic-Pop keeps the television free of the studio of Primetime: no riser b
     await expect(desk).toHaveCSS('clip-path', 'none')
   }
 })
+
+test('Comic-Pop shows logo, room code and the round on the television as before, without the head bar of Primetime', async ({
+  browser,
+}) => {
+  const anna = await phone(browser)
+  const screen = await (
+    await device(browser, { viewport: { width: 1920, height: 1080 } })
+  ).newPage()
+  await openRoomInComicPop(anna)
+  const code = (await roomCode(anna).textContent())!
+  const ben = await phone(browser)
+  await followInvitation(ben, anna)
+  await joinRoom(ben, 'Ben', 'Blau')
+  await expect(playersIn(anna, 'Blau')).toHaveText(['Ben'])
+  await watchOn(screen, anna)
+  await addTestRound(anna, 30)
+  await anna.getByRole('button', { name: 'Abend starten' }).click()
+
+  await expect(
+    screen.getByTestId('round-head').getByText('Runde 1 von 1', { exact: true }),
+  ).toBeVisible()
+  await expect(screen.getByRole('region', { name: 'Raum-Code' })).toHaveText(`Raum-Code${code}`)
+  await expect(screen.getByRole('img', { name: 'FriendsDuel' })).toBeVisible()
+  await expect(screen.getByTestId('broadcast-bar')).toHaveCount(0)
+})

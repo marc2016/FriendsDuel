@@ -174,3 +174,34 @@ test('Comic-Pop outlines the colour swatches of the figure in black and keeps a 
   const veil = page.locator('body > [data-state="open"]:not(.settings-menu)')
   await expect(veil).toHaveCSS('background-color', DARK_VEIL)
 })
+
+test('Comic-Pop keeps the television free of the studio of Primetime: no riser below the figures, no hexagons on the board and no cut corners', async ({
+  browser,
+}) => {
+  const anna = await phone(browser)
+  const screen = await (
+    await device(browser, { viewport: { width: 1920, height: 1080 } })
+  ).newPage()
+  await openRoomInComicPop(anna)
+  const ben = await phone(browser)
+  await followInvitation(ben, anna)
+  await joinRoom(ben, 'Ben', 'Blau')
+  await expect(playersIn(anna, 'Blau')).toHaveText(['Ben'])
+  await watchOn(screen, anna)
+  await addSurveyBoard(anna, { questions: 1, boardSize: 3, stealEnabled: false })
+  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await expect(roundStartBandOf(screen)).toBeHidden({ timeout: 10_000 })
+
+  for (const riser of await screen.getByTestId('podium-riser').all()) {
+    await expect(riser).toBeHidden()
+  }
+  const board = screen.getByRole('list', { name: 'Brett' })
+  await expect(board.getByText('1', { exact: true })).toHaveCSS('clip-path', 'none')
+  await expect(screen.getByTestId('round-view').getByRole('heading', { level: 2 })).toHaveCSS(
+    'clip-path',
+    'none',
+  )
+  for (const desk of await screen.getByTestId('podium-desk').all()) {
+    await expect(desk).toHaveCSS('clip-path', 'none')
+  }
+})

@@ -1,7 +1,9 @@
 import { expect, test, type BrowserContext, type Page, type WebSocketRoute } from '@playwright/test'
 import { installFakeAudioContext, namesOf } from '../src/test/FakeAudioContext'
 import {
+  addSurveyBoard,
   addTestRound,
+  chooseLook,
   closeOpenDevices,
   device,
   figureIn,
@@ -698,4 +700,87 @@ async function expectNoSoundControlOverRound(page: Page, scrolled: string) {
       ).toBe(false)
     }
   }
+}
+
+const TEAM_PLATES = { Rot: 'rgb(184, 24, 44)', Blau: 'rgb(15, 95, 166)' }
+
+async function expectTeamPlatesUnderTheFigures(
+  screen: Page,
+  points: Record<'Rot' | 'Blau', number>,
+) {
+  for (const team of ['Rot', 'Blau'] as const) {
+    const podium = screen.getByRole('region', { name: `Team ${team}` })
+    const desk = podium.getByTestId('podium-desk')
+    await expect(desk).toHaveCSS('background-color', TEAM_PLATES[team])
+    await expect(desk).toContainText(team)
+    await expect(desk).toContainText(`${points[team]}`)
+    const deskTop = (await desk.boundingBox())!.y
+    for (const figure of await podium.getByRole('img').all()) {
+      const { y, height } = (await figure.boundingBox())!
+      expect(y + height).toBeLessThanOrEqual(deskTop)
+    }
+  }
+}
+
+test('in Primetime the television stands a plate in the team colour with team name and score under the figures of each team in a round, the pause and the result', async ({
+  browser,
+}) => {
+  const anna = await phone(browser)
+  const ben = await phone(browser)
+  const screen = await (await device(browser, TELEVISION)).newPage()
+  await openRoom(anna, 'Anna', 'Rot')
+  await followInvitation(ben, anna)
+  await joinRoom(ben, 'Ben', 'Blau')
+  await watch(screen, anna)
+  await addTestRound(anna, 30)
+  await addTestRound(anna, 30)
+  await anna.getByRole('button', { name: 'Abend starten' }).click()
+
+  await expect(screen.getByText('Runde 1 von 2', { exact: true })).toBeVisible()
+  await expectTeamPlatesUnderTheFigures(screen, { Rot: 0, Blau: 0 })
+
+  await ben.getByRole('button', { name: 'Buzzer' }).click()
+  await expect(screen.getByRole('region', { name: 'Als Nächstes' })).toBeVisible()
+  await expectTeamPlatesUnderTheFigures(screen, { Rot: 0, Blau: 30 })
+
+  await anna.getByRole('button', { name: 'Nächste Runde starten' }).click()
+  await expect(screen.getByText('Runde 2 von 2', { exact: true })).toBeVisible()
+  await anna.getByRole('button', { name: 'Buzzer' }).click()
+  await expect(screen.getByRole('heading', { name: 'Unentschieden' })).toBeVisible()
+  await expectTeamPlatesUnderTheFigures(screen, { Rot: 30, Blau: 30 })
+})
+
+const TEAM_RED_GLOW = /^rgb\(255, 77, 77\) 0px 0px /
+
+for (const look of ['Primetime', 'Comic-Pop'] as const) {
+  test(`in ${look} the television ${look === 'Primetime' ? 'lets' : 'does not let'} the name of Anna, who stands at the front of the survey board for team red, shine in the colour of her team, and never those of her teammates`, async ({
+    browser,
+  }) => {
+    const anna = await phone(browser)
+    const carla = await phone(browser)
+    const ben = await phone(browser)
+    const screen = await (await device(browser, TELEVISION)).newPage()
+    await openRoom(anna, 'Anna', 'Rot')
+    if (look === 'Comic-Pop') await chooseLook(anna, look)
+    await followInvitation(carla, anna)
+    await joinRoom(carla, 'Carla', 'Rot')
+    await followInvitation(ben, anna)
+    await joinRoom(ben, 'Ben', 'Blau')
+    await expect(playersIn(anna, 'Rot')).toHaveText(['Anna', 'Carla'])
+    await watch(screen, anna)
+    await addSurveyBoard(anna, { questions: 1, boardSize: 3, stealEnabled: false })
+    await anna.getByRole('button', { name: 'Abend starten' }).click()
+    await expect(anna.getByText('Vorne: Anna (Rot) gegen Ben (Blau)')).toBeVisible()
+
+    const nameOf = (nickname: string) =>
+      playersIn(screen, 'Rot').filter({ hasText: new RegExp(`^${nickname}$`) })
+    if (look === 'Primetime') {
+      await expect(nameOf('Anna')).toHaveCSS('background-color', TEAM_PLATES.Rot)
+      await expect(nameOf('Anna')).toHaveCSS('box-shadow', TEAM_RED_GLOW)
+    } else {
+      await expect(nameOf('Anna')).not.toHaveCSS('background-color', TEAM_PLATES.Rot)
+    }
+    await expect(nameOf('Carla')).not.toHaveCSS('background-color', TEAM_PLATES.Rot)
+    await expect(nameOf('Carla')).not.toHaveCSS('box-shadow', TEAM_RED_GLOW)
+  })
 }

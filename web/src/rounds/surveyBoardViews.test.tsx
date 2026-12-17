@@ -399,6 +399,18 @@ describe('surveyBoard views', () => {
 
     expect(screen.getByText('Punkte dieser Runde: Rot 0 · Blau 80')).toBeInTheDocument()
   })
+  it('shows the TV strikes, pot and the points of this round side by side in one bar below the board', () => {
+    render(<surveyBoard.SpectatorView content={doraAtTurnForBlue} />)
+
+    const bar = screen.getByTestId('status-bar')
+    expect(within(bar).getByText('Strikes: 1')).toBeInTheDocument()
+    expect(within(bar).getByText('Topf: 17')).toBeInTheDocument()
+    expect(within(bar).getByText('Punkte dieser Runde: Rot 0 · Blau 0')).toBeInTheDocument()
+    expect(
+      screen.getByRole('list', { name: 'Brett' }).compareDocumentPosition(bar) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy()
+  })
   it('lets the slot that was just revealed pop up on the phone', () => {
     const revealed: NumberedShowMoment = {
       id: 1,

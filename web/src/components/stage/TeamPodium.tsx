@@ -90,7 +90,8 @@ export function TeamPodium({
     <section
       aria-label={`Team ${team.name}`}
       data-size={size}
-      className="@container flex min-w-0 flex-col"
+      data-team={team.id}
+      className={cn('@container flex min-w-0 flex-col', TEAM_COLOURS[team.id].team)}
     >
       {team.players.length === 0 && (
         <p className="pb-2 text-center text-sm text-muted-foreground">Noch keine Spieler</p>
@@ -113,14 +114,15 @@ export function TeamPodium({
           />
         ))}
       </ul>
-      {score ? (
-        <div role="group" aria-label={`${score.name} ${score.points}`} className="relative">
-          {winner && <WinnerSpotlight />}
-          {framedDesk}
-        </div>
-      ) : (
-        framedDesk
-      )}
+      <div
+        role={score && 'group'}
+        aria-label={score && `${score.name} ${score.points}`}
+        className="relative"
+      >
+        <span data-testid="podium-riser" aria-hidden="true" className="podium-riser" />
+        {score && winner && <WinnerSpotlight />}
+        {framedDesk}
+      </div>
     </section>
   )
 }
@@ -175,6 +177,7 @@ function PodiumSeat({ player, team, place, spotlit, look, outcome }: PodiumSeatP
       </div>
       <span
         data-testid="nickname"
+        data-spotlit={spotlit || undefined}
         className={cn('relative max-w-full truncate font-medium', look.nickname)}
       >
         {player.nickname}

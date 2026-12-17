@@ -18,13 +18,13 @@ export function Board({ slots }: { slots: SurveyBoardSlot[] }) {
               slot.revealed && !slot.scored && 'opacity-60',
             )}
           >
-            <span className="grid size-[2em] shrink-0 place-items-center rounded-full bg-gold text-ink">
+            <span className="slot-number grid size-[2em] shrink-0 place-items-center rounded-full bg-gold text-ink">
               {slot.position}
             </span>
             {slot.revealed && (
               <>
                 <span className="flex-1 wrap-anywhere">{slot.text}</span>
-                <span className="show-number">{slot.points}</span>
+                <span className="slot-points show-number">{slot.points}</span>
               </>
             )}
           </li>
@@ -41,7 +41,7 @@ export function StudioBoard({ slots }: { slots: SurveyBoardSlot[] }) {
   return (
     <ol
       aria-label="Brett"
-      className="grid h-full grid-flow-col content-center gap-x-[2cqmin] gap-y-[1.4cqmin] [perspective:150cqmin]"
+      className="studio-board grid h-full grid-flow-col content-center gap-x-[2cqmin] gap-y-[1.4cqmin] [perspective:150cqmin]"
       style={{
         gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
         gridTemplateRows: `repeat(${rows}, minmax(0, 11.5cqmin))`,
@@ -61,7 +61,7 @@ export function StudioBoard({ slots }: { slots: SurveyBoardSlot[] }) {
           >
             <span
               className={cn(
-                'grid shrink-0 place-items-center rounded-full font-display leading-none',
+                'slot-number grid shrink-0 place-items-center rounded-full font-display leading-none',
                 slot.revealed
                   ? 'size-[5cqmin] bg-gold text-[3cqmin] text-primary-foreground'
                   : 'size-[7cqmin] border-[0.3cqmin] border-gold text-[4.4cqmin] text-gold',
@@ -74,7 +74,7 @@ export function StudioBoard({ slots }: { slots: SurveyBoardSlot[] }) {
                 <span className="min-w-0 flex-1 truncate leading-none">{slot.text}</span>
                 <span
                   className={cn(
-                    'show-number grid h-full min-w-[9cqmin] shrink-0 place-items-center border-l border-l-(--frame-right) bg-ink px-[1.4cqmin]',
+                    'slot-points show-number grid h-full min-w-[9cqmin] shrink-0 place-items-center border-l border-l-(--frame-right) bg-ink px-[1.4cqmin]',
                     flipping && 'motion-safe:animate-points-in',
                   )}
                 >

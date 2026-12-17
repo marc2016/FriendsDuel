@@ -41,6 +41,10 @@ const QUIET_FRAME_TOP = 'rgb(94, 116, 214)'
 const PANEL = 'rgb(10, 16, 51)'
 const QUIET_PANEL = 'rgb(16, 26, 74)'
 const SHOW_NUMBER = 'rgb(246, 212, 122)'
+const GOLD_FIELD = 'rgb(243, 210, 122)'
+const ON_GOLD = 'rgb(42, 24, 0)'
+const CHROME_TILE = 'rgb(29, 42, 140)'
+const CHROME_EDGE = 'rgb(138, 154, 224)'
 const RED_GLASS = 'rgb(42, 7, 12)'
 const BLUE_GLASS = 'rgb(6, 26, 51)'
 
@@ -606,7 +610,7 @@ test('the footer of a round on the television is a pill of quiet glass in a blue
   expect(radius).toBeGreaterThanOrEqual(height / 2)
 })
 
-test('on the phone the survey board shows found answers as panels in a gold metal frame and hidden ones as quiet glass', async ({
+test('on the phone the survey board shows found and hidden answers on chrome tiles and the points of found ones on a gold field', async ({
   page,
   browser,
 }) => {
@@ -624,13 +628,14 @@ test('on the phone the survey board shows found answers as panels in a gold meta
 
   const slots = page.getByRole('list', { name: 'Brett' }).getByRole('listitem')
   await expect(slots.first()).toHaveText(/^1.+\d$/)
-  await expect(slots.first()).toHaveCSS('background-color', PANEL)
-  await expect(slots.first()).toHaveCSS('border-top-color', GOLD_FRAME_TOP)
+  await expect(slots.first()).toHaveCSS('background-color', CHROME_TILE)
+  await expect(slots.first()).toHaveCSS('border-top-color', CHROME_EDGE)
   const points = slots.first().getByText(/^\d+$/).last()
-  await expect(points).toHaveCSS('color', SHOW_NUMBER)
+  await expect(points).toHaveCSS('color', ON_GOLD)
+  await expect(points).toHaveCSS('background-color', GOLD_FIELD)
   await expectToGlowInItsOwnColour(points)
-  await expect(slots.nth(1)).toHaveCSS('background-color', QUIET_PANEL)
-  await expect(slots.nth(1)).toHaveCSS('border-top-color', QUIET_FRAME_TOP)
+  await expect(slots.nth(1)).toHaveCSS('background-color', CHROME_TILE)
+  await expect(slots.nth(1)).toHaveCSS('border-top-color', CHROME_EDGE)
 })
 
 test('a look that draws a wider outline widens every line of a figure in the same share', async ({

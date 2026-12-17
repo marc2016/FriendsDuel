@@ -1047,3 +1047,97 @@
     inset 0 2px 6px rgb(0 0 0 / 0.6),
     inset 0 -1px 0 rgb(255 255 255 / 0.08);
 }
+
+/* The phone in Primetime: the board and the buzzer carry the round, the rest stays compact. */
+[data-look='primetime'] .match-scores {
+  padding: 0;
+}
+
+[data-look='primetime'] .match-scores [aria-label='Punktestand'] {
+  gap: 0;
+}
+
+[data-look='primetime'] .match-scores [data-testid='team-score'] {
+  border-radius: 0;
+}
+
+[data-look='primetime'] .match-scores [role='group']:first-child [data-testid='team-score'] {
+  border-radius: 0.75rem 0 0 0.75rem;
+}
+
+[data-look='primetime'] .match-scores [role='group']:last-child [data-testid='team-score'] {
+  flex-direction: row-reverse;
+  border-radius: 0 0.75rem 0.75rem 0;
+}
+
+[data-look='primetime'] main:has(> .match-round) {
+  gap: 0.625rem;
+}
+
+[data-look='primetime'] .match-round-line {
+  order: 1;
+  letter-spacing: 0.2em;
+}
+
+[data-look='primetime'] .match-pause {
+  order: 2;
+}
+
+[data-look='primetime'] .match-round {
+  order: 3;
+  flex: none;
+  font-size: 0.875rem;
+}
+
+[data-look='primetime'] .match-round h2 {
+  font-family: var(--font-display);
+  font-size: 1.5em;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+[data-look='primetime'] .phone-board > li {
+  padding-block: 0.25em;
+}
+
+[data-look='primetime'] .match-problem {
+  order: 4;
+}
+
+[data-look='primetime'] .match-turn {
+  order: 5;
+  padding-block: 0.375rem;
+  font-size: 0.875rem;
+}
+
+[data-look='primetime'] .match-input {
+  order: 6;
+  margin-top: 0;
+  padding-block: 0.5rem 1rem;
+}
+
+[data-look='primetime'] .match-team {
+  order: 7;
+  margin-top: auto;
+}
+
+[data-look='primetime'] .match-input .buzzer {
+  width: min(13rem, 60vw);
+  height: min(13rem, 60vw);
+  font-size: 2.5rem;
+  letter-spacing: 0.12em;
+}
+
+[data-look='primetime'] .phone-board {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(var(--board-rows), auto);
+  grid-auto-flow: column;
+  font-size: 0.875rem;
+}
+
+[data-look='primetime'] .board-stats {
+  font-family: var(--font-display);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}

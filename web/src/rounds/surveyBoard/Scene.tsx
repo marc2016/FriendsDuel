@@ -22,7 +22,7 @@ export function Scene({ view }: { view: SurveyBoardView }) {
       <LastResult result={view.lastResult} />
       <PotWon />
       <Board slots={view.slots} />
-      <div className="flex flex-wrap justify-between gap-x-[1em] gap-y-[0.25em] font-semibold">
+      <div className="board-stats flex flex-wrap justify-between gap-x-[1em] gap-y-[0.25em] font-semibold">
         <span>Topf: {view.pot}</span>
         <span key={struck?.id ?? 'no strike'} className={cn(struck && 'motion-safe:animate-pop')}>
           Strikes: {view.strikes}

@@ -15,13 +15,13 @@ Primetime sieht noch billig aus, vor allem auf dem Fernseher. Die Flächen sind 
 - **Team-Tafeln statt Glasfront-Podeste:** Die Podeste werden zu massiven Tafeln in Teamfarbe mit großer Punktzahl und einer Goldkante unten. Die Figuren stehen auf beleuchteten Sockeln, und der Name des Spielers, der gerade vorne steht, leuchtet in der Teamfarbe.
 - **Eine Statusleiste:** Strikes, Topf und die Punkte dieser Runde einer Umfragebrett-Runde stehen auf dem Fernseher in einer gemeinsamen Leiste statt als lose Beschriftungen.
 - **Raum-Code im Fallblatt-Stil:** Die Lobby am Fernseher zeigt den Raum-Code in großen Einzelziffern auf eigenen Tafeln. Darüber stehen die Schritte „Handy zücken · Seite öffnen · Code eingeben“, darunter der Einladungslink.
-- **Handys im selben Stil:** Auf dem Handy bekommen Karten, Brett, Punktestand, Knöpfe und Eingabefelder dieselben Flächen: Glas, Chrom, Gold und Teamfarben. Am Aufbau der Handy-Seiten ändert sich in dieser Änderung nichts.
+- **Handys im selben Stil:** Auf dem Handy bekommen Karten, Brett, Punktestand, Knöpfe und Eingabefelder dieselben Flächen: Glas, Chrom, Gold und Teamfarben. In der Runde ordnet Primetime das Handy neu: kompakte gemeinsame Punkteleiste oben, das Brett in zwei Spalten, darunter groß der Buzzer und ganz unten das eigene Team (Wunsch von Marc vom 17.12.).
 - **Grenzen bleiben:** Kontrast von mindestens 4,5 zu 1, kein waagerechtes Scrollen bei 360 × 640, keine Überdeckung auf dem Fernseher und keine Bewegung bei abgeschalteten Animationen. Das gilt weiter für jeden Bildschirm.
 
 Nicht Teil dieser Änderung:
 
 - **Comic-Pop:** Es sieht genauso aus wie heute.
-- **Neuer Aufbau der Handy-Ansicht in der Runde:** Gemeint sind eine kompakte gemeinsame Punkteleiste, der Buzzer als Hauptelement mit Countdown-Ring und das Admin-Menü hinter einem Knopf. Das betrifft beide Looks und kommt als eigene Änderung.
+- **Countdown-Ring um den Buzzer und Admin-Menü hinter einem Knopf:** Das kommt als eigene Änderung. Comic-Pop behält den bisherigen Aufbau des Handys.
 - Neue Show-Momente, Töne, Spielregeln oder Abläufe.
 - Ein QR-Code in der Lobby.
 - Die Seite des Hauptadmins.

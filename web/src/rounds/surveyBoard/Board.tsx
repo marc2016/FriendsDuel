@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import type { SurveyBoardSlot } from '@/generated/messages'
 import { cn } from '@/lib/utils'
 import { useLatestEffect } from '@/rounds/surveyBoard/useLatestEffect'
@@ -5,7 +6,11 @@ import { useLatestEffect } from '@/rounds/surveyBoard/useLatestEffect'
 export function Board({ slots }: { slots: SurveyBoardSlot[] }) {
   const justRevealed = useLatestEffect('revealed')
   return (
-    <ol aria-label="Brett" className="grid grid-cols-1 gap-[0.5em] @sm:grid-cols-2">
+    <ol
+      aria-label="Brett"
+      className="phone-board grid grid-cols-1 gap-[0.5em] @sm:grid-cols-2"
+      style={{ '--board-rows': Math.ceil(slots.length / 2) } as CSSProperties}
+    >
       {slots.map((slot) => {
         const popping = slot.position === justRevealed?.effect.position
         return (

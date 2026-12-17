@@ -17,6 +17,10 @@
 
 - [x] 3.1 Lobby in `SpectatorPage` für Primetime: Jedes Zeichen des Raum-Codes steht auf einer eigenen Tafel. Bildschirmleser hören den Code als ein Wort. Darüber stehen die Schritte „Handy zücken“, „Seite öffnen“ und „Code eingeben“, darunter der Einladungslink. Comic-Pop zeigt die Lobby wie bisher. Prüfbar: Unit-Tests für beide Looks und E2E-Szenario „Raum-Code in Einzelzeichen“ inklusive Kontrast.
 
-## 4. Primetime auf allen Bildschirmen geprüft und dokumentiert
+## 4. Das Handy zeigt in Primetime Brett und Buzzer als Hauptsache
 
-- [ ] 4.1 Vorher- und Nachher-Screenshots von Lobby, Umfragebrett, Filmplakaten, Pause und Ergebnis auf Fernseher und Handy in beiden Looks: Primetime entspricht Vorschlag C, Comic-Pop ist unverändert. Abweichungen werden behoben, und `README.md` bzw. `docs/` beschreiben den Look, wo sie Primetime erwähnen. Prüfbar: Die Screenshots hängen am PR.
+- [x] 4.1 `MatchPage`, `Board`, `Scene` und `Buzzer` bekommen Klassen, über die Primetime die Reihenfolge, die gemeinsame Punkteleiste, das zweispaltige Brett und den großen Buzzer per CSS setzt. Comic-Pop bleibt unverändert. Prüfbar: E2E-Szenarien „Buzzer groß und im Blick“ und „Comic-Pop bleibt beim alten Aufbau“.
+
+## 5. Primetime auf allen Bildschirmen geprüft und dokumentiert
+
+- [ ] 5.1 Vorher- und Nachher-Screenshots von Lobby, Umfragebrett, Filmplakaten, Pause und Ergebnis auf Fernseher und Handy in beiden Looks: Primetime entspricht Vorschlag C, Comic-Pop ist unverändert. Abweichungen werden behoben, und `README.md` bzw. `docs/` beschreiben den Look, wo sie Primetime erwähnen. Prüfbar: Die Screenshots hängen am PR.

@@ -11,12 +11,14 @@ Viele E2E-Tests sichern Grenzen ab: Kontrast mindestens 4,5:1 per axe, keine Üb
 ## Goals / Non-Goals
 
 **Goals:**
+
 - Primetime sieht auf Fernseher und Handy aus wie Vorschlag C.
 - Comic-Pop sieht aus wie vor dieser Änderung. Neue Markup-Teile erscheinen nur in Primetime oder sind in Comic-Pop unsichtbar.
 - Alle bestehenden Grenz-Tests bleiben grün, ohne gelockert zu werden.
 - Kein Eingriff in Server, Nachrichten oder Spielablauf.
 
 **Non-Goals:**
+
 - Kein neuer Aufbau der Handy-Seiten. Der kommt als eigene Änderung.
 - Kein allgemeines Theme-System und keine Look-spezifischen Komponentenbäume.
 - Keine neuen Animationen. Bestehende Show-Momente behalten ihre Bewegung.
@@ -27,14 +29,14 @@ Viele E2E-Tests sichern Grenzen ab: Kontrast mindestens 4,5:1 per axe, keine Üb
 
 Das Aussehen entsteht in `index.css` unter `[data-look='primetime']`, über neue Primetime-Variablen und Primetime-Varianten der bestehenden Komponentenklassen. Markup kommt nur dazu, wo CSS allein den Entwurf nicht trägt:
 
-| Element | Markup-Änderung | Schaltung |
-|---|---|---|
-| Kopfleiste | Der `<header>` von `SpectatorStage` bekommt eine Mitte. Sie leitet „Runde N von M“, den Multiplikator und den Rundentyp selbst aus `room.match.round` und `room.roundTypes` ab, solange `room.phase === 'ROUND'`. Dafür entfällt in `SpectatorRound` die Textzeile von `round-head`. Das Rundenstart-Band bleibt an seinem Platz zwischen Kopfleiste und Rundenansicht. Sein Block schrumpft auf die Höhe des Bands, und das Band liegt wie heute absolut darüber. | `useLook() === 'primetime'`; Comic-Pop behält Kopfzeile und `round-head` wie heute |
-| Fallblatt-Code | Raum-Code als einzelne `<span>` pro Zeichen mit `aria-hidden` und dazu ein `sr-only`-Text mit dem ganzen Code. Darüber stehen die drei Beitrittsschritte, darunter wie heute der Einladungslink. | nur Primetime; Comic-Pop rendert den heutigen Code |
-| Statusleiste | Die untere Zeile von `StudioScene` (Strikes, Topf, Punkte dieser Runde) bekommt einen Container mit der Klasse `status-bar` | Klasse wirkt nur unter Primetime-CSS |
-| Team-Tafel und Sockel | Am Podest kommt ein dekoratives Sockel-Element (`aria-hidden`, `pointer-events: none`) zwischen Figuren und Tafel dazu | in Comic-Pop `display: none` |
-| Leuchtender Name | `data-spotlit` am Namen eines Podestplatzes | Primetime-CSS färbt den Namen in Teamfarbe |
-| Brett-Nummer | Die Nummer verdeckter und aufgedeckter Felder bekommt die Klasse `slot-number` | Sechseck per CSS nur in Primetime |
+| Element               | Markup-Änderung                                                                                                                                                                                                                                                                                                                                                                                                                                                    | Schaltung                                                                          |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------- |
+| Kopfleiste            | Der `<header>` von `SpectatorStage` bekommt eine Mitte. Sie leitet „Runde N von M“, den Multiplikator und den Rundentyp selbst aus `room.match.round` und `room.roundTypes` ab, solange `room.phase === 'ROUND'`. Dafür entfällt in `SpectatorRound` die Textzeile von `round-head`. Das Rundenstart-Band bleibt an seinem Platz zwischen Kopfleiste und Rundenansicht. Sein Block schrumpft auf die Höhe des Bands, und das Band liegt wie heute absolut darüber. | `useLook() === 'primetime'`; Comic-Pop behält Kopfzeile und `round-head` wie heute |
+| Fallblatt-Code        | Raum-Code als einzelne `<span>` pro Zeichen mit `aria-hidden` und dazu ein `sr-only`-Text mit dem ganzen Code. Darüber stehen die drei Beitrittsschritte, darunter wie heute der Einladungslink.                                                                                                                                                                                                                                                                   | nur Primetime; Comic-Pop rendert den heutigen Code                                 |
+| Statusleiste          | Die untere Zeile von `StudioScene` (Strikes, Topf, Punkte dieser Runde) bekommt einen Container mit der Klasse `status-bar`                                                                                                                                                                                                                                                                                                                                        | Klasse wirkt nur unter Primetime-CSS                                               |
+| Team-Tafel und Sockel | Am Podest kommt ein dekoratives Sockel-Element (`aria-hidden`, `pointer-events: none`) zwischen Figuren und Tafel dazu                                                                                                                                                                                                                                                                                                                                             | in Comic-Pop `display: none`                                                       |
+| Leuchtender Name      | `data-spotlit` am Namen eines Podestplatzes                                                                                                                                                                                                                                                                                                                                                                                                                        | Primetime-CSS färbt den Namen in Teamfarbe                                         |
+| Brett-Nummer          | Die Nummer verdeckter und aufgedeckter Felder bekommt die Klasse `slot-number`                                                                                                                                                                                                                                                                                                                                                                                     | Sechseck per CSS nur in Primetime                                                  |
 
 Eine Look-Weiche im Markup gibt es nur bei Kopfleiste und Fallblatt-Code. Nur dort unterscheidet sich die Struktur. Alles andere ist dasselbe Markup mit Look-abhängigem CSS.
 
@@ -44,15 +46,15 @@ Verworfen wurde die Alternative, eigene Primetime-Komponenten für die Fernseher
 
 Die Werte stammen aus `docs/ui-vorschlaege/profi/mock.css` und werden auf die vorhandenen Klassen übertragen:
 
-| Baustein | Umsetzung | Ziel-Klassen |
-|---|---|---|
-| Studio | LED-Wand (senkrechte Lichtstreifen, maskiert), drei Lichtkegel, Boden mit goldener Horizontlinie, rote und blaue Seitenwäschen | `PrimetimeBackdrop` (neue Kinder-Elemente) + `.primetime-*` |
-| Glas-Karte | dunkler Glasverlauf, abgeschrägte Ecken per `clip-path`, Goldkante oben per `::before`, innerer heller Rand | `.panel`, `.panel-lit`, `.stage .bg-card` unter Primetime |
-| Chrom-Kachel | Chrom-Verlauf als Rahmen, blauer Kern mit Glanzlinie | `.panel-quiet` unter Primetime (verdeckte Felder); aufgedeckte Felder `.panel` |
-| Gold-Sechseck | `clip-path` Sechseck, Goldverlauf, dunkle Ziffer | `.slot-number` |
-| Team-Tafel | Verlauf in Teamfarbe, Goldkante unten, abgeschrägte obere Ecken, große weiße Zahl | `.panel-team` / `.podium-desk` unter Primetime |
-| Kopfleiste | Raum-Code als gold-schwarzes Schild, Runde als Kicker, Rundentyp in Goldschrift | neue Klassen `broadcast-*` |
-| Knöpfe, Eingaben | Gold-Knopf mit Tiefe, glänzend blaue Zweitknöpfe, eingelassene Eingabefelder | Button-Varianten über `on-stage:` bzw. Primetime-Selektoren |
+| Baustein         | Umsetzung                                                                                                                      | Ziel-Klassen                                                                   |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| Studio           | LED-Wand (senkrechte Lichtstreifen, maskiert), drei Lichtkegel, Boden mit goldener Horizontlinie, rote und blaue Seitenwäschen | `PrimetimeBackdrop` (neue Kinder-Elemente) + `.primetime-*`                    |
+| Glas-Karte       | dunkler Glasverlauf, abgeschrägte Ecken per `clip-path`, Goldkante oben per `::before`, innerer heller Rand                    | `.panel`, `.panel-lit`, `.stage .bg-card` unter Primetime                      |
+| Chrom-Kachel     | Chrom-Verlauf als Rahmen, blauer Kern mit Glanzlinie                                                                           | `.panel-quiet` unter Primetime (verdeckte Felder); aufgedeckte Felder `.panel` |
+| Gold-Sechseck    | `clip-path` Sechseck, Goldverlauf, dunkle Ziffer                                                                               | `.slot-number`                                                                 |
+| Team-Tafel       | Verlauf in Teamfarbe, Goldkante unten, abgeschrägte obere Ecken, große weiße Zahl                                              | `.panel-team` / `.podium-desk` unter Primetime                                 |
+| Kopfleiste       | Raum-Code als gold-schwarzes Schild, Runde als Kicker, Rundentyp in Goldschrift                                                | neue Klassen `broadcast-*`                                                     |
+| Knöpfe, Eingaben | Gold-Knopf mit Tiefe, glänzend blaue Zweitknöpfe, eingelassene Eingabefelder                                                   | Button-Varianten über `on-stage:` bzw. Primetime-Selektoren                    |
 
 `clip-path` schneidet auch `box-shadow` ab. Glühen nach außen kommt deshalb über `filter: drop-shadow` am Elternelement oder über ein Pseudo-Element, nicht über den Schatten der beschnittenen Fläche.
 

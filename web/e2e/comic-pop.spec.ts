@@ -230,3 +230,25 @@ test('Comic-Pop shows logo, room code and the round on the television as before,
   await expect(screen.getByRole('img', { name: 'FriendsDuel' })).toBeVisible()
   await expect(screen.getByTestId('broadcast-bar')).toHaveCount(0)
 })
+
+test('Comic-Pop keeps the phone of a survey board round as before: the board in one column and the buzzer in its usual size', async ({
+  browser,
+}) => {
+  const anna = await phone(browser, { viewport: { width: 390, height: 844 } })
+  await openRoomInComicPop(anna)
+  const ben = await phone(browser)
+  await followInvitation(ben, anna)
+  await joinRoom(ben, 'Ben', 'Blau')
+  await expect(playersIn(anna, 'Blau')).toHaveText(['Ben'])
+  await addSurveyBoard(anna, { questions: 1, boardSize: 4, stealEnabled: false })
+  await anna.getByRole('button', { name: 'Abend starten' }).click()
+
+  const slots = anna.getByRole('list', { name: 'Brett' }).getByRole('listitem')
+  await expect(slots).toHaveCount(4)
+  const first = (await slots.nth(0).boundingBox())!
+  const second = (await slots.nth(1).boundingBox())!
+  expect(second.y).toBeGreaterThan(first.y + first.height / 2)
+  expect(second.x).toBeCloseTo(first.x, 0)
+  const buzzer = anna.getByRole('button', { name: 'Buzzer' })
+  await expect(buzzer).toHaveCSS('width', '160px')
+})

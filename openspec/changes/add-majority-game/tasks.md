@@ -24,7 +24,7 @@
 
 ## 4. Am Tisch zeigt der Hauptbildschirm Frage, Fortschritt und die Antwortgruppen der Auflösung
 
-- [ ] 4.1 Die Zuschaueransicht zeigt während der Antwortzeit die Frage groß und alle Spieler in Teamfarbe mit Haken bei denen, die geantwortet haben, in der Auflösung die Gruppen als Balken der Größe nach mit der Mehrheit im Bühnenlicht, ohne Eingabe und ohne Zusammenlegen, ohne Scrollen bei 1920 × 1080; die Show-Momente `answered`, `revealed` und `merged` werden gezeigt, und Figuren eines Teams ohne Punkte in der Frage schauen traurig (Spec „Sichten in beiden Spielmodi“ – Hauptbildschirm; design.md, Entscheidungen 4 und 5). Prüfbar an Komponententests des `SpectatorView`, einem Test von `avatarCues` und am Browser-Test mit geöffneter Zuschaueransicht.
+- [x] 4.1 Die Zuschaueransicht zeigt während der Antwortzeit die Frage groß und alle Spieler in Teamfarbe mit Haken bei denen, die geantwortet haben, in der Auflösung die Gruppen als Balken der Größe nach mit der Mehrheit im Bühnenlicht, ohne Eingabe und ohne Zusammenlegen, ohne Scrollen bei 1920 × 1080; die Show-Momente `answered`, `revealed` und `merged` werden gezeigt, und Figuren eines Teams ohne Punkte in der Frage schauen traurig (Spec „Sichten in beiden Spielmodi“ – Hauptbildschirm; design.md, Entscheidungen 4 und 5). Prüfbar an Komponententests des `SpectatorView`, einem Test von `avatarCues` und am Browser-Test mit geöffneter Zuschaueransicht.
 
 ## 5. Der Raum-Admin stellt Zahl der Fragen, Paket, Zeit und Punkte je Eintrag ein
 

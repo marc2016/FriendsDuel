@@ -1,0 +1,989 @@
+{
+  "pack": "tiere-natur",
+  "name": "Tiere, Natur & Orte",
+  "language": "de",
+  "reviewed": false,
+  "pairs": [
+    {
+      "id": "uc-tn-0001",
+      "civilian": "Hund",
+      "undercover": "Katze",
+      "difficulty": "leicht",
+      "likelyHints": [
+        "Haustier",
+        "Fell",
+        "füttern"
+      ]
+    },
+    {
+      "id": "uc-tn-0002",
+      "civilian": "Hamster",
+      "undercover": "Meerschweinchen",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Käfig",
+        "Nagetier",
+        "Kinderzimmer"
+      ]
+    },
+    {
+      "id": "uc-tn-0003",
+      "civilian": "Kaninchen",
+      "undercover": "Hase",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Ohren",
+        "Karotte",
+        "hoppeln"
+      ]
+    },
+    {
+      "id": "uc-tn-0004",
+      "civilian": "Pferd",
+      "undercover": "Esel",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "reiten",
+        "Stall",
+        "Huf"
+      ]
+    },
+    {
+      "id": "uc-tn-0005",
+      "civilian": "Kuh",
+      "undercover": "Ziege",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Milch",
+        "Weide",
+        "Bauernhof"
+      ]
+    },
+    {
+      "id": "uc-tn-0006",
+      "civilian": "Schaf",
+      "undercover": "Alpaka",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Wolle",
+        "Weide",
+        "flauschig"
+      ]
+    },
+    {
+      "id": "uc-tn-0007",
+      "civilian": "Schwein",
+      "undercover": "Wildschwein",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Schnauze",
+        "grunzen",
+        "Schlamm"
+      ]
+    },
+    {
+      "id": "uc-tn-0008",
+      "civilian": "Huhn",
+      "undercover": "Ente",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Federn",
+        "Eier",
+        "Bauernhof"
+      ]
+    },
+    {
+      "id": "uc-tn-0009",
+      "civilian": "Gans",
+      "undercover": "Schwan",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "weiß",
+        "Teich",
+        "langer Hals"
+      ]
+    },
+    {
+      "id": "uc-tn-0010",
+      "civilian": "Taube",
+      "undercover": "Möwe",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Vogel",
+        "frech",
+        "Futter"
+      ]
+    },
+    {
+      "id": "uc-tn-0011",
+      "civilian": "Adler",
+      "undercover": "Falke",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Greifvogel",
+        "Beute",
+        "fliegen"
+      ]
+    },
+    {
+      "id": "uc-tn-0012",
+      "civilian": "Eule",
+      "undercover": "Uhu",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Nacht",
+        "Vogel",
+        "große Augen"
+      ]
+    },
+    {
+      "id": "uc-tn-0013",
+      "civilian": "Papagei",
+      "undercover": "Wellensittich",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "bunt",
+        "Käfig",
+        "sprechen"
+      ]
+    },
+    {
+      "id": "uc-tn-0014",
+      "civilian": "Spatz",
+      "undercover": "Amsel",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Vogel",
+        "Garten",
+        "klein"
+      ]
+    },
+    {
+      "id": "uc-tn-0015",
+      "civilian": "Pinguin",
+      "undercover": "Eisbär",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "kalt",
+        "Eis",
+        "Zoo"
+      ]
+    },
+    {
+      "id": "uc-tn-0016",
+      "civilian": "Löwe",
+      "undercover": "Tiger",
+      "difficulty": "leicht",
+      "likelyHints": [
+        "Raubkatze",
+        "Zoo",
+        "brüllen"
+      ]
+    },
+    {
+      "id": "uc-tn-0017",
+      "civilian": "Leopard",
+      "undercover": "Gepard",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Flecken",
+        "schnell",
+        "Savanne"
+      ]
+    },
+    {
+      "id": "uc-tn-0018",
+      "civilian": "Elefant",
+      "undercover": "Nashorn",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "groß",
+        "Afrika",
+        "grau"
+      ]
+    },
+    {
+      "id": "uc-tn-0019",
+      "civilian": "Giraffe",
+      "undercover": "Zebra",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Afrika",
+        "Savanne",
+        "Muster"
+      ]
+    },
+    {
+      "id": "uc-tn-0020",
+      "civilian": "Schimpanse",
+      "undercover": "Gorilla",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Affe",
+        "Dschungel",
+        "klettern"
+      ]
+    },
+    {
+      "id": "uc-tn-0021",
+      "civilian": "Bär",
+      "undercover": "Wolf",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Wald",
+        "Raubtier",
+        "gefährlich"
+      ]
+    },
+    {
+      "id": "uc-tn-0022",
+      "civilian": "Fuchs",
+      "undercover": "Dachs",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Wald",
+        "Bau",
+        "nachtaktiv"
+      ]
+    },
+    {
+      "id": "uc-tn-0023",
+      "civilian": "Reh",
+      "undercover": "Hirsch",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Wald",
+        "braun",
+        "Jäger"
+      ]
+    },
+    {
+      "id": "uc-tn-0024",
+      "civilian": "Igel",
+      "undercover": "Stachelschwein",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Stacheln",
+        "nachtaktiv",
+        "vorsichtig"
+      ]
+    },
+    {
+      "id": "uc-tn-0025",
+      "civilian": "Eichhörnchen",
+      "undercover": "Streifenhörnchen",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Nüsse",
+        "Baum",
+        "flink"
+      ]
+    },
+    {
+      "id": "uc-tn-0026",
+      "civilian": "Maus",
+      "undercover": "Ratte",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Nagetier",
+        "Keller",
+        "Schwanz"
+      ]
+    },
+    {
+      "id": "uc-tn-0027",
+      "civilian": "Frosch",
+      "undercover": "Kröte",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Teich",
+        "Amphibie",
+        "Laich"
+      ]
+    },
+    {
+      "id": "uc-tn-0028",
+      "civilian": "Schlange",
+      "undercover": "Eidechse",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Reptil",
+        "Sonne",
+        "Schuppen"
+      ]
+    },
+    {
+      "id": "uc-tn-0029",
+      "civilian": "Krokodil",
+      "undercover": "Alligator",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Reptil",
+        "Zähne",
+        "Fluss"
+      ]
+    },
+    {
+      "id": "uc-tn-0030",
+      "civilian": "Schildkröte",
+      "undercover": "Schnecke",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "langsam",
+        "Garten",
+        "zurückziehen"
+      ]
+    },
+    {
+      "id": "uc-tn-0031",
+      "civilian": "Hai",
+      "undercover": "Delfin",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Meer",
+        "Flosse",
+        "schwimmen"
+      ]
+    },
+    {
+      "id": "uc-tn-0032",
+      "civilian": "Wal",
+      "undercover": "Robbe",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Meer",
+        "Säugetier",
+        "kalt"
+      ]
+    },
+    {
+      "id": "uc-tn-0033",
+      "civilian": "Qualle",
+      "undercover": "Seestern",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Meer",
+        "Strand",
+        "Aquarium"
+      ]
+    },
+    {
+      "id": "uc-tn-0034",
+      "civilian": "Krabbe",
+      "undercover": "Hummer",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Scheren",
+        "Meer",
+        "rot"
+      ]
+    },
+    {
+      "id": "uc-tn-0035",
+      "civilian": "Biene",
+      "undercover": "Wespe",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "summen",
+        "stechen",
+        "gelb-schwarz"
+      ]
+    },
+    {
+      "id": "uc-tn-0036",
+      "civilian": "Ameise",
+      "undercover": "Termite",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Insekt",
+        "Staat",
+        "Hügel"
+      ]
+    },
+    {
+      "id": "uc-tn-0037",
+      "civilian": "Schmetterling",
+      "undercover": "Libelle",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Insekt",
+        "Flügel",
+        "Sommer"
+      ]
+    },
+    {
+      "id": "uc-tn-0038",
+      "civilian": "Marienkäfer",
+      "undercover": "Glühwürmchen",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Insekt",
+        "klein",
+        "Sommer"
+      ]
+    },
+    {
+      "id": "uc-tn-0039",
+      "civilian": "Spinne",
+      "undercover": "Zecke",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "acht Beine",
+        "eklig",
+        "klein"
+      ]
+    },
+    {
+      "id": "uc-tn-0040",
+      "civilian": "Mücke",
+      "undercover": "Motte",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "nervig",
+        "Insekt",
+        "Licht"
+      ]
+    },
+    {
+      "id": "uc-tn-0041",
+      "civilian": "Regenwurm",
+      "undercover": "Raupe",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "kriechen",
+        "Garten",
+        "Vogelfutter"
+      ]
+    },
+    {
+      "id": "uc-tn-0042",
+      "civilian": "Goldfisch",
+      "undercover": "Guppy",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Aquarium",
+        "Fisch",
+        "Haustier"
+      ]
+    },
+    {
+      "id": "uc-tn-0043",
+      "civilian": "Forelle",
+      "undercover": "Karpfen",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Fisch",
+        "Süßwasser",
+        "angeln"
+      ]
+    },
+    {
+      "id": "uc-tn-0044",
+      "civilian": "Baum",
+      "undercover": "Strauch",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Pflanze",
+        "Blätter",
+        "Garten"
+      ]
+    },
+    {
+      "id": "uc-tn-0045",
+      "civilian": "Eiche",
+      "undercover": "Buche",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Baum",
+        "Wald",
+        "Laub"
+      ]
+    },
+    {
+      "id": "uc-tn-0046",
+      "civilian": "Tanne",
+      "undercover": "Fichte",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Nadeln",
+        "Weihnachtsbaum",
+        "Wald"
+      ]
+    },
+    {
+      "id": "uc-tn-0047",
+      "civilian": "Rose",
+      "undercover": "Tulpe",
+      "difficulty": "leicht",
+      "likelyHints": [
+        "Blume",
+        "Strauß",
+        "Garten"
+      ]
+    },
+    {
+      "id": "uc-tn-0048",
+      "civilian": "Sonnenblume",
+      "undercover": "Gänseblümchen",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Blume",
+        "Sommer",
+        "Wiese"
+      ]
+    },
+    {
+      "id": "uc-tn-0049",
+      "civilian": "Kaktus",
+      "undercover": "Aloe vera",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Pflanze",
+        "wenig Wasser",
+        "Fensterbank"
+      ]
+    },
+    {
+      "id": "uc-tn-0050",
+      "civilian": "Moos",
+      "undercover": "Gras",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "grün",
+        "Boden",
+        "weich"
+      ]
+    },
+    {
+      "id": "uc-tn-0051",
+      "civilian": "Berg",
+      "undercover": "Hügel",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "hoch",
+        "wandern",
+        "Aussicht"
+      ]
+    },
+    {
+      "id": "uc-tn-0052",
+      "civilian": "See",
+      "undercover": "Teich",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Wasser",
+        "Enten",
+        "Ufer"
+      ]
+    },
+    {
+      "id": "uc-tn-0053",
+      "civilian": "Fluss",
+      "undercover": "Bach",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "fließen",
+        "Wasser",
+        "Brücke"
+      ]
+    },
+    {
+      "id": "uc-tn-0054",
+      "civilian": "Strand",
+      "undercover": "Sandkasten",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Sand",
+        "Schaufel",
+        "Kinder"
+      ]
+    },
+    {
+      "id": "uc-tn-0055",
+      "civilian": "Insel",
+      "undercover": "Halbinsel",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Wasser",
+        "Küste",
+        "Urlaub"
+      ]
+    },
+    {
+      "id": "uc-tn-0056",
+      "civilian": "Wald",
+      "undercover": "Dschungel",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Bäume",
+        "grün",
+        "Tiere"
+      ]
+    },
+    {
+      "id": "uc-tn-0057",
+      "civilian": "Wüste",
+      "undercover": "Steppe",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "trocken",
+        "weit",
+        "heiß"
+      ]
+    },
+    {
+      "id": "uc-tn-0058",
+      "civilian": "Vulkan",
+      "undercover": "Geysir",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "heiß",
+        "Island",
+        "ausbrechen"
+      ]
+    },
+    {
+      "id": "uc-tn-0059",
+      "civilian": "Höhle",
+      "undercover": "Bergwerk",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "dunkel",
+        "unter der Erde",
+        "Taschenlampe"
+      ]
+    },
+    {
+      "id": "uc-tn-0060",
+      "civilian": "Wasserfall",
+      "undercover": "Springbrunnen",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Wasser",
+        "plätschern",
+        "Foto"
+      ]
+    },
+    {
+      "id": "uc-tn-0061",
+      "civilian": "Gletscher",
+      "undercover": "Eisberg",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Eis",
+        "kalt",
+        "schmelzen"
+      ]
+    },
+    {
+      "id": "uc-tn-0062",
+      "civilian": "Schnee",
+      "undercover": "Hagel",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Wetter",
+        "kalt",
+        "vom Himmel"
+      ]
+    },
+    {
+      "id": "uc-tn-0063",
+      "civilian": "Gewitter",
+      "undercover": "Sturm",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Wetter",
+        "gefährlich",
+        "dunkle Wolken"
+      ]
+    },
+    {
+      "id": "uc-tn-0064",
+      "civilian": "Nebel",
+      "undercover": "Wolke",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "grau",
+        "Luft",
+        "Wetter"
+      ]
+    },
+    {
+      "id": "uc-tn-0065",
+      "civilian": "Regenbogen",
+      "undercover": "Polarlicht",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Himmel",
+        "bunt",
+        "Foto"
+      ]
+    },
+    {
+      "id": "uc-tn-0066",
+      "civilian": "Sonne",
+      "undercover": "Mond",
+      "difficulty": "leicht",
+      "likelyHints": [
+        "Himmel",
+        "rund",
+        "Licht"
+      ]
+    },
+    {
+      "id": "uc-tn-0067",
+      "civilian": "Stern",
+      "undercover": "Planet",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Himmel",
+        "Nacht",
+        "Teleskop"
+      ]
+    },
+    {
+      "id": "uc-tn-0068",
+      "civilian": "Mars",
+      "undercover": "Jupiter",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Planet",
+        "Sonnensystem",
+        "Weltraum"
+      ]
+    },
+    {
+      "id": "uc-tn-0069",
+      "civilian": "Komet",
+      "undercover": "Sternschnuppe",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Himmel",
+        "Schweif",
+        "Nacht"
+      ]
+    },
+    {
+      "id": "uc-tn-0070",
+      "civilian": "Rakete",
+      "undercover": "Flugzeug",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "fliegen",
+        "Start",
+        "schnell"
+      ]
+    },
+    {
+      "id": "uc-tn-0071",
+      "civilian": "Paris",
+      "undercover": "London",
+      "difficulty": "leicht",
+      "likelyHints": [
+        "Hauptstadt",
+        "Europa",
+        "Städtereise"
+      ]
+    },
+    {
+      "id": "uc-tn-0072",
+      "civilian": "Berlin",
+      "undercover": "Hamburg",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Großstadt",
+        "Deutschland",
+        "Nachtleben"
+      ]
+    },
+    {
+      "id": "uc-tn-0073",
+      "civilian": "München",
+      "undercover": "Wien",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Großstadt",
+        "Alpen",
+        "Altstadt"
+      ]
+    },
+    {
+      "id": "uc-tn-0074",
+      "civilian": "Köln",
+      "undercover": "Düsseldorf",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Rhein",
+        "Karneval",
+        "NRW"
+      ]
+    },
+    {
+      "id": "uc-tn-0075",
+      "civilian": "Rom",
+      "undercover": "Athen",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Antike",
+        "Ruinen",
+        "Hauptstadt"
+      ]
+    },
+    {
+      "id": "uc-tn-0076",
+      "civilian": "Venedig",
+      "undercover": "Amsterdam",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Kanäle",
+        "Boote",
+        "Touristen"
+      ]
+    },
+    {
+      "id": "uc-tn-0077",
+      "civilian": "New York",
+      "undercover": "Los Angeles",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "USA",
+        "Großstadt",
+        "Film"
+      ]
+    },
+    {
+      "id": "uc-tn-0078",
+      "civilian": "Italien",
+      "undercover": "Spanien",
+      "difficulty": "leicht",
+      "likelyHints": [
+        "Urlaub",
+        "Mittelmeer",
+        "Sonne"
+      ]
+    },
+    {
+      "id": "uc-tn-0079",
+      "civilian": "Schweiz",
+      "undercover": "Österreich",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Alpen",
+        "Skifahren",
+        "Nachbarland"
+      ]
+    },
+    {
+      "id": "uc-tn-0080",
+      "civilian": "Norwegen",
+      "undercover": "Schweden",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Skandinavien",
+        "Elche",
+        "kalt"
+      ]
+    },
+    {
+      "id": "uc-tn-0081",
+      "civilian": "Mallorca",
+      "undercover": "Ibiza",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Insel",
+        "Party",
+        "Spanien"
+      ]
+    },
+    {
+      "id": "uc-tn-0082",
+      "civilian": "Nordsee",
+      "undercover": "Ostsee",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Meer",
+        "Strand",
+        "Deutschland"
+      ]
+    },
+    {
+      "id": "uc-tn-0083",
+      "civilian": "Alpen",
+      "undercover": "Rocky Mountains",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Gebirge",
+        "Ski",
+        "wandern"
+      ]
+    },
+    {
+      "id": "uc-tn-0084",
+      "civilian": "Zoo",
+      "undercover": "Bauernhof",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Tiere",
+        "füttern",
+        "Ausflug"
+      ]
+    },
+    {
+      "id": "uc-tn-0085",
+      "civilian": "Aquarium",
+      "undercover": "Terrarium",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Glas",
+        "Tiere",
+        "Haustier"
+      ]
+    },
+    {
+      "id": "uc-tn-0086",
+      "civilian": "Kastanie",
+      "undercover": "Eichel",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Herbst",
+        "Baum",
+        "basteln"
+      ]
+    },
+    {
+      "id": "uc-tn-0087",
+      "civilian": "Efeu",
+      "undercover": "Weinrebe",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Ranke",
+        "Wand",
+        "grün"
+      ]
+    },
+    {
+      "id": "uc-tn-0088",
+      "civilian": "Pilz",
+      "undercover": "Schimmel",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "wächst",
+        "feucht",
+        "Sporen"
+      ]
+    },
+    {
+      "id": "uc-tn-0089",
+      "civilian": "Laus",
+      "undercover": "Floh",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "klein",
+        "jucken",
+        "Haare"
+      ],
+      "uncertain": true,
+      "note": "„Haare“ passt bei Flöhen eher zu Tierfell"
+    }
+  ]
+}

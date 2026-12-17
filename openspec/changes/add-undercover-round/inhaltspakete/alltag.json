@@ -1,0 +1,1141 @@
+{
+  "pack": "alltag",
+  "name": "Alltag & Zuhause",
+  "language": "de",
+  "reviewed": false,
+  "pairs": [
+    {
+      "id": "uc-al-0001",
+      "civilian": "Sofa",
+      "undercover": "Sessel",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Wohnzimmer",
+        "sitzen",
+        "Kissen"
+      ]
+    },
+    {
+      "id": "uc-al-0002",
+      "civilian": "Bett",
+      "undercover": "Schlafsack",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "schlafen",
+        "kuschelig",
+        "Nacht"
+      ]
+    },
+    {
+      "id": "uc-al-0003",
+      "civilian": "Kissen",
+      "undercover": "Decke",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Bett",
+        "weich",
+        "Bezug"
+      ]
+    },
+    {
+      "id": "uc-al-0004",
+      "civilian": "Tisch",
+      "undercover": "Stuhl",
+      "difficulty": "leicht",
+      "likelyHints": [
+        "Möbel",
+        "Holz",
+        "Beine"
+      ]
+    },
+    {
+      "id": "uc-al-0005",
+      "civilian": "Schrank",
+      "undercover": "Kommode",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Möbel",
+        "Schlafzimmer",
+        "aufbewahren"
+      ]
+    },
+    {
+      "id": "uc-al-0006",
+      "civilian": "Regal",
+      "undercover": "Vitrine",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Möbel",
+        "ausstellen",
+        "Deko"
+      ]
+    },
+    {
+      "id": "uc-al-0007",
+      "civilian": "Lampe",
+      "undercover": "Kerze",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Licht",
+        "Abend",
+        "gemütlich"
+      ]
+    },
+    {
+      "id": "uc-al-0008",
+      "civilian": "Fenster",
+      "undercover": "Tür",
+      "difficulty": "leicht",
+      "likelyHints": [
+        "öffnen",
+        "Rahmen",
+        "Haus"
+      ]
+    },
+    {
+      "id": "uc-al-0009",
+      "civilian": "Treppe",
+      "undercover": "Aufzug",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "hoch",
+        "Stockwerk",
+        "Haus"
+      ]
+    },
+    {
+      "id": "uc-al-0010",
+      "civilian": "Keller",
+      "undercover": "Dachboden",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Gerümpel",
+        "staubig",
+        "Kisten"
+      ]
+    },
+    {
+      "id": "uc-al-0011",
+      "civilian": "Balkon",
+      "undercover": "Terrasse",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "draußen",
+        "Pflanzen",
+        "Grill"
+      ]
+    },
+    {
+      "id": "uc-al-0012",
+      "civilian": "Garten",
+      "undercover": "Park",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "grün",
+        "Rasen",
+        "Bank"
+      ]
+    },
+    {
+      "id": "uc-al-0013",
+      "civilian": "Dusche",
+      "undercover": "Badewanne",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Wasser",
+        "Badezimmer",
+        "waschen"
+      ]
+    },
+    {
+      "id": "uc-al-0014",
+      "civilian": "Zahnbürste",
+      "undercover": "Zahnseide",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Zähne",
+        "Bad",
+        "morgens"
+      ]
+    },
+    {
+      "id": "uc-al-0015",
+      "civilian": "Shampoo",
+      "undercover": "Duschgel",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Flasche",
+        "Duft",
+        "Schaum"
+      ]
+    },
+    {
+      "id": "uc-al-0016",
+      "civilian": "Handtuch",
+      "undercover": "Bademantel",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "abtrocknen",
+        "Frottee",
+        "Bad"
+      ]
+    },
+    {
+      "id": "uc-al-0017",
+      "civilian": "Seife",
+      "undercover": "Desinfektionsmittel",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Hände",
+        "Waschbecken",
+        "sauber"
+      ]
+    },
+    {
+      "id": "uc-al-0018",
+      "civilian": "Föhn",
+      "undercover": "Glätteisen",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Haare",
+        "heiß",
+        "Bad"
+      ]
+    },
+    {
+      "id": "uc-al-0019",
+      "civilian": "Kamm",
+      "undercover": "Bürste",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Haare",
+        "morgens",
+        "Bad"
+      ]
+    },
+    {
+      "id": "uc-al-0020",
+      "civilian": "Waschmaschine",
+      "undercover": "Spülmaschine",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Gerät",
+        "Wasser",
+        "ausräumen"
+      ]
+    },
+    {
+      "id": "uc-al-0021",
+      "civilian": "Kühlschrank",
+      "undercover": "Gefriertruhe",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "kalt",
+        "Strom",
+        "Lebensmittel"
+      ]
+    },
+    {
+      "id": "uc-al-0022",
+      "civilian": "Herd",
+      "undercover": "Backofen",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Küche",
+        "heiß",
+        "kochen"
+      ]
+    },
+    {
+      "id": "uc-al-0023",
+      "civilian": "Mikrowelle",
+      "undercover": "Toaster",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Küche",
+        "Gerät",
+        "schnell"
+      ]
+    },
+    {
+      "id": "uc-al-0024",
+      "civilian": "Wasserkocher",
+      "undercover": "Kaffeemaschine",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Küche",
+        "morgens",
+        "heißes Wasser"
+      ]
+    },
+    {
+      "id": "uc-al-0025",
+      "civilian": "Pfanne",
+      "undercover": "Topf",
+      "difficulty": "leicht",
+      "likelyHints": [
+        "Herd",
+        "kochen",
+        "Deckel"
+      ]
+    },
+    {
+      "id": "uc-al-0026",
+      "civilian": "Messer",
+      "undercover": "Schere",
+      "difficulty": "leicht",
+      "likelyHints": [
+        "scharf",
+        "schneiden",
+        "Schublade"
+      ]
+    },
+    {
+      "id": "uc-al-0027",
+      "civilian": "Gabel",
+      "undercover": "Löffel",
+      "difficulty": "leicht",
+      "likelyHints": [
+        "Besteck",
+        "essen",
+        "Schublade"
+      ]
+    },
+    {
+      "id": "uc-al-0028",
+      "civilian": "Teller",
+      "undercover": "Schüssel",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Geschirr",
+        "essen",
+        "Spülmaschine"
+      ]
+    },
+    {
+      "id": "uc-al-0029",
+      "civilian": "Tasse",
+      "undercover": "Glas",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "trinken",
+        "Geschirr",
+        "spülen"
+      ]
+    },
+    {
+      "id": "uc-al-0030",
+      "civilian": "Staubsauger",
+      "undercover": "Besen",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "putzen",
+        "Boden",
+        "Krümel"
+      ]
+    },
+    {
+      "id": "uc-al-0031",
+      "civilian": "Putzlappen",
+      "undercover": "Schwamm",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "putzen",
+        "nass",
+        "Spüle"
+      ]
+    },
+    {
+      "id": "uc-al-0032",
+      "civilian": "Mülleimer",
+      "undercover": "Papierkorb",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Abfall",
+        "leeren",
+        "Ecke"
+      ]
+    },
+    {
+      "id": "uc-al-0033",
+      "civilian": "Schlüssel",
+      "undercover": "Türklinke",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Tür",
+        "Metall",
+        "drehen"
+      ]
+    },
+    {
+      "id": "uc-al-0034",
+      "civilian": "Wecker",
+      "undercover": "Uhr",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Zeit",
+        "Zeiger",
+        "Nachttisch"
+      ]
+    },
+    {
+      "id": "uc-al-0035",
+      "civilian": "Handy",
+      "undercover": "Tablet",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Bildschirm",
+        "Apps",
+        "aufladen"
+      ]
+    },
+    {
+      "id": "uc-al-0036",
+      "civilian": "Laptop",
+      "undercover": "Computer",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Bildschirm",
+        "Tastatur",
+        "arbeiten"
+      ]
+    },
+    {
+      "id": "uc-al-0037",
+      "civilian": "Fernseher",
+      "undercover": "Beamer",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Film",
+        "Bild",
+        "Wohnzimmer"
+      ]
+    },
+    {
+      "id": "uc-al-0038",
+      "civilian": "Radio",
+      "undercover": "Podcast",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "hören",
+        "Moderator",
+        "Auto"
+      ]
+    },
+    {
+      "id": "uc-al-0039",
+      "civilian": "Brief",
+      "undercover": "Postkarte",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Post",
+        "Absender",
+        "schreiben"
+      ]
+    },
+    {
+      "id": "uc-al-0040",
+      "civilian": "E-Mail",
+      "undercover": "SMS",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Nachricht",
+        "schreiben",
+        "Handy"
+      ]
+    },
+    {
+      "id": "uc-al-0041",
+      "civilian": "Kalender",
+      "undercover": "Tagebuch",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Datum",
+        "schreiben",
+        "Seiten"
+      ]
+    },
+    {
+      "id": "uc-al-0042",
+      "civilian": "Kugelschreiber",
+      "undercover": "Bleistift",
+      "difficulty": "leicht",
+      "likelyHints": [
+        "schreiben",
+        "Schreibtisch",
+        "Mine"
+      ]
+    },
+    {
+      "id": "uc-al-0043",
+      "civilian": "Radiergummi",
+      "undercover": "Tintenkiller",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Fehler",
+        "Schule",
+        "wegmachen"
+      ]
+    },
+    {
+      "id": "uc-al-0044",
+      "civilian": "Lineal",
+      "undercover": "Geodreieck",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Schule",
+        "messen",
+        "gerade Linien"
+      ]
+    },
+    {
+      "id": "uc-al-0045",
+      "civilian": "Klebeband",
+      "undercover": "Kleber",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "kleben",
+        "basteln",
+        "Schublade"
+      ]
+    },
+    {
+      "id": "uc-al-0046",
+      "civilian": "Rucksack",
+      "undercover": "Handtasche",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "tragen",
+        "Geldbeutel",
+        "Reißverschluss"
+      ]
+    },
+    {
+      "id": "uc-al-0047",
+      "civilian": "Koffer",
+      "undercover": "Reisetasche",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Urlaub",
+        "packen",
+        "Flughafen"
+      ]
+    },
+    {
+      "id": "uc-al-0048",
+      "civilian": "Regenschirm",
+      "undercover": "Regenjacke",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Regen",
+        "trocken",
+        "unterwegs"
+      ]
+    },
+    {
+      "id": "uc-al-0049",
+      "civilian": "Mütze",
+      "undercover": "Schal",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Winter",
+        "warm",
+        "Wolle"
+      ]
+    },
+    {
+      "id": "uc-al-0050",
+      "civilian": "Handschuhe",
+      "undercover": "Socken",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "warm",
+        "Paar",
+        "Wolle"
+      ]
+    },
+    {
+      "id": "uc-al-0051",
+      "civilian": "Jeans",
+      "undercover": "Jogginghose",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Hose",
+        "Beine",
+        "Kleiderschrank"
+      ]
+    },
+    {
+      "id": "uc-al-0052",
+      "civilian": "Hemd",
+      "undercover": "Bluse",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Knöpfe",
+        "Büro",
+        "bügeln"
+      ]
+    },
+    {
+      "id": "uc-al-0053",
+      "civilian": "Pullover",
+      "undercover": "Strickjacke",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "warm",
+        "Wolle",
+        "Herbst"
+      ]
+    },
+    {
+      "id": "uc-al-0054",
+      "civilian": "T-Shirt",
+      "undercover": "Top",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Sommer",
+        "kurz",
+        "Baumwolle"
+      ]
+    },
+    {
+      "id": "uc-al-0055",
+      "civilian": "Kleid",
+      "undercover": "Rock",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Sommer",
+        "Stoff",
+        "Saum"
+      ]
+    },
+    {
+      "id": "uc-al-0056",
+      "civilian": "Anzug",
+      "undercover": "Smoking",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "elegant",
+        "Jackett",
+        "Hochzeit"
+      ]
+    },
+    {
+      "id": "uc-al-0057",
+      "civilian": "Krawatte",
+      "undercover": "Fliege",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Hemd",
+        "Kragen",
+        "schick"
+      ]
+    },
+    {
+      "id": "uc-al-0058",
+      "civilian": "Turnschuhe",
+      "undercover": "Wanderschuhe",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Schuhe",
+        "Schnürsenkel",
+        "laufen"
+      ]
+    },
+    {
+      "id": "uc-al-0059",
+      "civilian": "Stiefel",
+      "undercover": "Gummistiefel",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Schuhe",
+        "hoch",
+        "Herbst"
+      ]
+    },
+    {
+      "id": "uc-al-0060",
+      "civilian": "Hausschuhe",
+      "undercover": "Flip-Flops",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "bequem",
+        "reinschlüpfen",
+        "flach"
+      ]
+    },
+    {
+      "id": "uc-al-0061",
+      "civilian": "Brille",
+      "undercover": "Sonnenbrille",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Augen",
+        "Gläser",
+        "Nase"
+      ]
+    },
+    {
+      "id": "uc-al-0062",
+      "civilian": "Ring",
+      "undercover": "Armband",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Schmuck",
+        "Gold",
+        "Geschenk"
+      ]
+    },
+    {
+      "id": "uc-al-0063",
+      "civilian": "Ohrringe",
+      "undercover": "Halskette",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Schmuck",
+        "Silber",
+        "Geschenk"
+      ]
+    },
+    {
+      "id": "uc-al-0064",
+      "civilian": "Smartwatch",
+      "undercover": "Fitnessarmband",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Handgelenk",
+        "Schritte",
+        "aufladen"
+      ]
+    },
+    {
+      "id": "uc-al-0065",
+      "civilian": "Geldbeutel",
+      "undercover": "Kreditkarte",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "bezahlen",
+        "Tasche",
+        "Geld"
+      ]
+    },
+    {
+      "id": "uc-al-0066",
+      "civilian": "Münze",
+      "undercover": "Geldschein",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Geld",
+        "Euro",
+        "Portemonnaie"
+      ]
+    },
+    {
+      "id": "uc-al-0067",
+      "civilian": "Supermarkt",
+      "undercover": "Kiosk",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "einkaufen",
+        "Kasse",
+        "Getränke"
+      ]
+    },
+    {
+      "id": "uc-al-0068",
+      "civilian": "Bäckerei",
+      "undercover": "Metzgerei",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Laden",
+        "Theke",
+        "Verkäuferin"
+      ]
+    },
+    {
+      "id": "uc-al-0069",
+      "civilian": "Apotheke",
+      "undercover": "Drogerie",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Laden",
+        "Pflaster",
+        "Creme"
+      ]
+    },
+    {
+      "id": "uc-al-0070",
+      "civilian": "Arzt",
+      "undercover": "Zahnarzt",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Praxis",
+        "Termin",
+        "Wartezimmer"
+      ]
+    },
+    {
+      "id": "uc-al-0071",
+      "civilian": "Post",
+      "undercover": "Bank",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Schalter",
+        "Filiale",
+        "Schlange"
+      ]
+    },
+    {
+      "id": "uc-al-0072",
+      "civilian": "Bus",
+      "undercover": "Straßenbahn",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Haltestelle",
+        "Fahrkarte",
+        "Stadt"
+      ]
+    },
+    {
+      "id": "uc-al-0073",
+      "civilian": "Fahrrad",
+      "undercover": "Roller",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "fahren",
+        "Lenker",
+        "Klingel"
+      ]
+    },
+    {
+      "id": "uc-al-0074",
+      "civilian": "Auto",
+      "undercover": "Motorrad",
+      "difficulty": "leicht",
+      "likelyHints": [
+        "fahren",
+        "Führerschein",
+        "Tankstelle"
+      ]
+    },
+    {
+      "id": "uc-al-0075",
+      "civilian": "Taxi",
+      "undercover": "Mietwagen",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Auto",
+        "Flughafen",
+        "bezahlen"
+      ]
+    },
+    {
+      "id": "uc-al-0076",
+      "civilian": "Zug",
+      "undercover": "U-Bahn",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Schienen",
+        "Fahrkarte",
+        "pendeln"
+      ]
+    },
+    {
+      "id": "uc-al-0077",
+      "civilian": "Ampel",
+      "undercover": "Zebrastreifen",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Straße",
+        "Fußgänger",
+        "überqueren"
+      ]
+    },
+    {
+      "id": "uc-al-0078",
+      "civilian": "Parkplatz",
+      "undercover": "Garage",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Auto",
+        "abstellen",
+        "parken"
+      ]
+    },
+    {
+      "id": "uc-al-0079",
+      "civilian": "Nachbar",
+      "undercover": "Mitbewohner",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "wohnen",
+        "Tür",
+        "Party"
+      ]
+    },
+    {
+      "id": "uc-al-0080",
+      "civilian": "Umzug",
+      "undercover": "Renovierung",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Stress",
+        "Wohnung",
+        "Wochenende"
+      ]
+    },
+    {
+      "id": "uc-al-0081",
+      "civilian": "Miete",
+      "undercover": "Nebenkosten",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Wohnung",
+        "monatlich",
+        "Überweisung"
+      ]
+    },
+    {
+      "id": "uc-al-0082",
+      "civilian": "Geburtstag",
+      "undercover": "Hochzeit",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Feier",
+        "Geschenke",
+        "Torte"
+      ]
+    },
+    {
+      "id": "uc-al-0083",
+      "civilian": "Weihnachten",
+      "undercover": "Ostern",
+      "difficulty": "leicht",
+      "likelyHints": [
+        "Feiertag",
+        "Familie",
+        "Geschenke"
+      ]
+    },
+    {
+      "id": "uc-al-0084",
+      "civilian": "Silvester",
+      "undercover": "Karneval",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Party",
+        "feiern",
+        "Konfetti"
+      ]
+    },
+    {
+      "id": "uc-al-0085",
+      "civilian": "Wochenende",
+      "undercover": "Urlaub",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "frei",
+        "ausschlafen",
+        "Freizeit"
+      ]
+    },
+    {
+      "id": "uc-al-0086",
+      "civilian": "Montag",
+      "undercover": "Freitag",
+      "difficulty": "leicht",
+      "likelyHints": [
+        "Wochentag",
+        "Arbeit",
+        "Büro"
+      ]
+    },
+    {
+      "id": "uc-al-0087",
+      "civilian": "Frühling",
+      "undercover": "Herbst",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Jahreszeit",
+        "Wetter",
+        "Jacke"
+      ]
+    },
+    {
+      "id": "uc-al-0088",
+      "civilian": "Kindergarten",
+      "undercover": "Schule",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Kinder",
+        "lernen",
+        "Pause"
+      ]
+    },
+    {
+      "id": "uc-al-0089",
+      "civilian": "Lehrer",
+      "undercover": "Professor",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "unterrichten",
+        "Prüfung",
+        "Wissen"
+      ]
+    },
+    {
+      "id": "uc-al-0090",
+      "civilian": "Hausaufgaben",
+      "undercover": "Klassenarbeit",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Schule",
+        "Heft",
+        "Mathe"
+      ]
+    },
+    {
+      "id": "uc-al-0091",
+      "civilian": "Büro",
+      "undercover": "Homeoffice",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Arbeit",
+        "Schreibtisch",
+        "Laptop"
+      ]
+    },
+    {
+      "id": "uc-al-0092",
+      "civilian": "Chef",
+      "undercover": "Kollege",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Arbeit",
+        "Büro",
+        "Meeting"
+      ]
+    },
+    {
+      "id": "uc-al-0093",
+      "civilian": "Meeting",
+      "undercover": "Telefonkonferenz",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Arbeit",
+        "Kalender",
+        "langweilig"
+      ]
+    },
+    {
+      "id": "uc-al-0094",
+      "civilian": "Kantine",
+      "undercover": "Mensa",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Tablett",
+        "Mittagessen",
+        "Schlange"
+      ]
+    },
+    {
+      "id": "uc-al-0095",
+      "civilian": "Feierabend",
+      "undercover": "Mittagspause",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Arbeit",
+        "endlich",
+        "Kollegen"
+      ]
+    },
+    {
+      "id": "uc-al-0096",
+      "civilian": "Gehalt",
+      "undercover": "Taschengeld",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Geld",
+        "monatlich",
+        "ausgeben"
+      ]
+    },
+    {
+      "id": "uc-al-0097",
+      "civilian": "Wäscheständer",
+      "undercover": "Trockner",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Wäsche",
+        "trocknen",
+        "Socken"
+      ]
+    },
+    {
+      "id": "uc-al-0098",
+      "civilian": "Pflaster",
+      "undercover": "Verband",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Wunde",
+        "Erste Hilfe",
+        "kleben"
+      ]
+    },
+    {
+      "id": "uc-al-0099",
+      "civilian": "Tablette",
+      "undercover": "Hustensaft",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "krank",
+        "Medizin",
+        "einnehmen"
+      ]
+    },
+    {
+      "id": "uc-al-0100",
+      "civilian": "Schnupfen",
+      "undercover": "Husten",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Erkältung",
+        "Winter",
+        "nervig"
+      ]
+    },
+    {
+      "id": "uc-al-0101",
+      "civilian": "Babysitter",
+      "undercover": "Tagesmutter",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Kinder",
+        "aufpassen",
+        "bezahlt"
+      ]
+    },
+    {
+      "id": "uc-al-0102",
+      "civilian": "Bügeleisen",
+      "undercover": "Nähmaschine",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Kleidung",
+        "Stoff",
+        "Hausarbeit"
+      ]
+    },
+    {
+      "id": "uc-al-0103",
+      "civilian": "Gießkanne",
+      "undercover": "Gartenschlauch",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Wasser",
+        "Pflanzen",
+        "Garten"
+      ]
+    }
+  ]
+}

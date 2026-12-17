@@ -235,7 +235,7 @@ final class BrowserConnection implements AutoCloseable {
         """
         {"type":"showSiteSettings"}
         """);
-    return nextMessage();
+    return nextMessageBesidesRoomOverviews();
   }
 
   JsonNode saveTmdbApiKey(String apiKey) throws Exception {
@@ -244,7 +244,7 @@ final class BrowserConnection implements AutoCloseable {
         {"type":"saveTmdbApiKey","apiKey":"%s"}
         """
             .formatted(apiKey));
-    return nextMessage();
+    return nextMessageBesidesRoomOverviews();
   }
 
   JsonNode removeTmdbApiKey() throws Exception {
@@ -252,7 +252,7 @@ final class BrowserConnection implements AutoCloseable {
         """
         {"type":"removeTmdbApiKey"}
         """);
-    return nextMessage();
+    return nextMessageBesidesRoomOverviews();
   }
 
   JsonNode switchTestRound(boolean enabled) throws Exception {
@@ -261,7 +261,7 @@ final class BrowserConnection implements AutoCloseable {
         {"type":"switchTestRound","enabled":%s}
         """
             .formatted(enabled));
-    return nextMessage();
+    return nextMessageBesidesRoomOverviews();
   }
 
   JsonNode signOut() throws Exception {
@@ -493,6 +493,16 @@ final class BrowserConnection implements AutoCloseable {
     if (message.get("type").asString().equals("seatGranted")) {
       sessionKey = message.get("sessionKey").asString();
       return nextMessage();
+    }
+    return message;
+  }
+
+  // A site admin is sent the overview of the rooms whenever a room changes, on a thread of its
+  // own. Saving site settings changes every room, so the overview can arrive before the reply.
+  JsonNode nextMessageBesidesRoomOverviews() throws Exception {
+    JsonNode message = nextMessage();
+    while (message.get("type").asString().equals("roomOverview")) {
+      message = nextMessage();
     }
     return message;
   }

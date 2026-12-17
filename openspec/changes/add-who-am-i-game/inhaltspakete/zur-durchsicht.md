@@ -1,0 +1,1072 @@
+# Begriffe für „Wer bin ich?“ – Entwurf zur Durchsicht
+
+Erzeugt aus den Paketen in diesem Ordner, 1032 Begriffe in 5 Paketen. Alle Einträge sind ungeprüft (`reviewed: false`). Zuerst prüfen: die Einträge unter „Unsicher“ je Paket. Prüfen heißt: Fakten der Eigenschaften (vor allem `lebt`, `land`, `geboren`), ob die Formen unter „gilt auch“ wirklich nur diesen Begriff meinen, Dubletten über alle Pakete und Schwierigkeit (leicht = kennt fast jeder am Tisch). Nur Pakete, die danach `reviewed: true` tragen, gehen in den Startbestand (Flyway-Datenmigration).
+
+Die Eigenschaften sind nur für spätere Hilfen oder Bots gedacht; im Spiel zählen sie nicht. `lebt` gibt den Wissensstand des Erzeugers wieder und muss bei der Durchsicht nachgesehen werden. Bewusst nicht aufgenommen: Diktatoren und Kriegsverbrecher, lebende Privatpersonen, Begriffe, die am Tisch verletzen könnten.
+
+## Promis & Stars (`promis`, 215 Begriffe: 71 leicht, 131 mittel, 13 schwer)
+
+### Unsicher (14)
+
+- `wer-pr-0009` **Gerhard Schröder** (mittel) · gilt auch: Schröder, Gerd Schröder · Mensch, männlich, land: Deutschland, aus D/A/CH, lebt, bereich: Politik · **unsicher:** lebt: hohes Alter, prüfen
+- `wer-pr-0012` **Joe Biden** (leicht) · gilt auch: Biden · Mensch, männlich, land: USA, nicht aus D/A/CH, lebt, bereich: Politik · **unsicher:** lebt: hohes Alter, prüfen
+- `wer-pr-0024` **Dalai Lama** (mittel) · Mensch, männlich, land: China, nicht aus D/A/CH, lebt, bereich: Religion · **unsicher:** lebt: hohes Alter, prüfen; Land (Tibet/China) prüfen
+- `wer-pr-0032` **Wolfgang Joop** (schwer) · gilt auch: Joop · Mensch, männlich, land: Deutschland, aus D/A/CH, lebt, bereich: Mode · **unsicher:** lebt: hohes Alter, prüfen
+- `wer-pr-0044` **Heino** (mittel) · Mensch, männlich, land: Deutschland, aus D/A/CH, lebt, bereich: Musik · **unsicher:** lebt: hohes Alter, prüfen
+- `wer-pr-0068` **Mick Jagger** (leicht) · gilt auch: Jagger · Mensch, männlich, land: Großbritannien, nicht aus D/A/CH, lebt, bereich: Musik · **unsicher:** lebt: hohes Alter, prüfen
+- `wer-pr-0069` **Paul McCartney** (leicht) · gilt auch: McCartney · Mensch, männlich, land: Großbritannien, nicht aus D/A/CH, lebt, bereich: Musik · **unsicher:** lebt: hohes Alter, prüfen
+- `wer-pr-0070` **Ringo Starr** (mittel) · gilt auch: Starr · Mensch, männlich, land: Großbritannien, nicht aus D/A/CH, lebt, bereich: Musik · **unsicher:** lebt: hohes Alter, prüfen
+- `wer-pr-0072` **Bob Dylan** (mittel) · gilt auch: Dylan · Mensch, männlich, land: USA, nicht aus D/A/CH, lebt, bereich: Musik · **unsicher:** lebt: hohes Alter, prüfen
+- `wer-pr-0113` **Dieter Hallervorden** (mittel) · gilt auch: Hallervorden, Didi · Mensch, männlich, land: Deutschland, aus D/A/CH, lebt, bereich: Film & Fernsehen · **unsicher:** lebt: hohes Alter, prüfen
+- `wer-pr-0136` **Morgan Freeman** (mittel) · gilt auch: Freeman · Mensch, männlich, land: USA, nicht aus D/A/CH, lebt, bereich: Film & Fernsehen · **unsicher:** lebt: hohes Alter, prüfen
+- `wer-pr-0139` **Robert De Niro** (mittel) · gilt auch: De Niro · Mensch, männlich, land: USA, nicht aus D/A/CH, lebt, bereich: Film & Fernsehen · **unsicher:** lebt: hohes Alter, prüfen
+- `wer-pr-0140` **Al Pacino** (mittel) · gilt auch: Pacino · Mensch, männlich, land: USA, nicht aus D/A/CH, lebt, bereich: Film & Fernsehen · **unsicher:** lebt: hohes Alter, prüfen
+- `wer-pr-0153` **Bruce Lee** (mittel) · Mensch, männlich, land: China, nicht aus D/A/CH, verstorben, bereich: Film & Fernsehen · **unsicher:** Land (USA/Hongkong) prüfen
+
+### Übrige
+
+- `wer-pr-0001` **Angela Merkel** (leicht) · gilt auch: Merkel, Angie · Mensch, weiblich, land: Deutschland, aus D/A/CH, lebt, bereich: Politik
+- `wer-pr-0002` **Olaf Scholz** (leicht) · gilt auch: Scholz · Mensch, männlich, land: Deutschland, aus D/A/CH, lebt, bereich: Politik
+- `wer-pr-0003` **Friedrich Merz** (mittel) · gilt auch: Merz · Mensch, männlich, land: Deutschland, aus D/A/CH, lebt, bereich: Politik
+- `wer-pr-0004` **Frank-Walter Steinmeier** (mittel) · gilt auch: Steinmeier · Mensch, männlich, land: Deutschland, aus D/A/CH, lebt, bereich: Politik
+- `wer-pr-0005` **Annalena Baerbock** (mittel) · gilt auch: Baerbock · Mensch, weiblich, land: Deutschland, aus D/A/CH, lebt, bereich: Politik
+- `wer-pr-0006` **Robert Habeck** (mittel) · gilt auch: Habeck · Mensch, männlich, land: Deutschland, aus D/A/CH, lebt, bereich: Politik
+- `wer-pr-0007` **Markus Söder** (mittel) · gilt auch: Söder · Mensch, männlich, land: Deutschland, aus D/A/CH, lebt, bereich: Politik
+- `wer-pr-0008` **Ursula von der Leyen** (mittel) · gilt auch: von der Leyen, Uschi von der Leyen · Mensch, weiblich, land: Deutschland, aus D/A/CH, lebt, bereich: Politik
+- `wer-pr-0010` **Barack Obama** (leicht) · gilt auch: Obama · Mensch, männlich, land: USA, nicht aus D/A/CH, lebt, bereich: Politik
+- `wer-pr-0011` **Donald Trump** (leicht) · gilt auch: Trump · Mensch, männlich, land: USA, nicht aus D/A/CH, lebt, bereich: Politik
+- `wer-pr-0013` **Kamala Harris** (mittel) · gilt auch: Harris · Mensch, weiblich, land: USA, nicht aus D/A/CH, lebt, bereich: Politik
+- `wer-pr-0014` **Wladimir Putin** (leicht) · gilt auch: Putin, Vladimir Putin · Mensch, männlich, land: Russland, nicht aus D/A/CH, lebt, bereich: Politik
+- `wer-pr-0015` **Emmanuel Macron** (mittel) · gilt auch: Macron · Mensch, männlich, land: Frankreich, nicht aus D/A/CH, lebt, bereich: Politik
+- `wer-pr-0016` **Wolodymyr Selenskyj** (mittel) · gilt auch: Selenskyj, Selenski, Zelensky, Zelenskyy, Wolodymyr Selenski · Mensch, männlich, land: Ukraine, nicht aus D/A/CH, lebt, bereich: Politik
+- `wer-pr-0017` **Queen Elizabeth II.** (leicht) · gilt auch: Elizabeth II, Queen Elizabeth, Elisabeth II, die Queen, Königin Elisabeth · Mensch, weiblich, land: Großbritannien, nicht aus D/A/CH, verstorben, bereich: Königshaus
+- `wer-pr-0018` **König Charles III.** (leicht) · gilt auch: Charles III, Prinz Charles, King Charles, König Charles · Mensch, männlich, land: Großbritannien, nicht aus D/A/CH, lebt, bereich: Königshaus
+- `wer-pr-0019` **Prinz Harry** (leicht) · gilt auch: Harry, Prince Harry · Mensch, männlich, land: Großbritannien, nicht aus D/A/CH, lebt, bereich: Königshaus
+- `wer-pr-0020` **Prinz William** (mittel) · gilt auch: William, Prince William · Mensch, männlich, land: Großbritannien, nicht aus D/A/CH, lebt, bereich: Königshaus
+- `wer-pr-0021` **Prinzessin Diana** (leicht) · gilt auch: Diana, Lady Di, Lady Diana, Prinzessin Di · Mensch, weiblich, land: Großbritannien, nicht aus D/A/CH, verstorben, bereich: Königshaus
+- `wer-pr-0022` **Papst Franziskus** (leicht) · gilt auch: Franziskus, Pope Francis · Mensch, männlich, land: Argentinien, nicht aus D/A/CH, verstorben, bereich: Religion
+- `wer-pr-0023` **Papst Leo XIV.** (mittel) · gilt auch: Leo XIV, Papst Leo, Robert Prevost · Mensch, männlich, land: USA, nicht aus D/A/CH, lebt, bereich: Religion
+- `wer-pr-0025` **Greta Thunberg** (leicht) · gilt auch: Greta, Thunberg · Mensch, weiblich, land: Schweden, nicht aus D/A/CH, lebt, bereich: Gesellschaft
+- `wer-pr-0026` **Elon Musk** (leicht) · gilt auch: Musk · Mensch, männlich, land: USA, nicht aus D/A/CH, lebt, bereich: Wirtschaft
+- `wer-pr-0027` **Bill Gates** (leicht) · gilt auch: Gates · Mensch, männlich, land: USA, nicht aus D/A/CH, lebt, bereich: Wirtschaft
+- `wer-pr-0028` **Mark Zuckerberg** (leicht) · gilt auch: Zuckerberg · Mensch, männlich, land: USA, nicht aus D/A/CH, lebt, bereich: Wirtschaft
+- `wer-pr-0029` **Jeff Bezos** (mittel) · gilt auch: Bezos · Mensch, männlich, land: USA, nicht aus D/A/CH, lebt, bereich: Wirtschaft
+- `wer-pr-0030` **Steve Jobs** (leicht) · gilt auch: Jobs · Mensch, männlich, land: USA, nicht aus D/A/CH, verstorben, bereich: Wirtschaft
+- `wer-pr-0031` **Karl Lagerfeld** (mittel) · gilt auch: Lagerfeld · Mensch, männlich, land: Deutschland, aus D/A/CH, verstorben, bereich: Mode
+- `wer-pr-0033` **Guido Maria Kretschmer** (schwer) · gilt auch: Kretschmer · Mensch, männlich, land: Deutschland, aus D/A/CH, lebt, bereich: Mode
+- `wer-pr-0034` **Heidi Klum** (leicht) · gilt auch: Klum · Mensch, weiblich, land: Deutschland, aus D/A/CH, lebt, bereich: Mode
+- `wer-pr-0035` **Helene Fischer** (leicht) · gilt auch: Helene · Mensch, weiblich, land: Deutschland, aus D/A/CH, lebt, bereich: Musik
+- `wer-pr-0036` **Herbert Grönemeyer** (mittel) · gilt auch: Grönemeyer · Mensch, männlich, land: Deutschland, aus D/A/CH, lebt, bereich: Musik
+- `wer-pr-0037` **Udo Lindenberg** (leicht) · gilt auch: Lindenberg · Mensch, männlich, land: Deutschland, aus D/A/CH, lebt, bereich: Musik
+- `wer-pr-0038` **Nena** (leicht) · gilt auch: Gabriele Kerner · Mensch, weiblich, land: Deutschland, aus D/A/CH, lebt, bereich: Musik
+- `wer-pr-0039` **Peter Maffay** (mittel) · gilt auch: Maffay · Mensch, männlich, land: Deutschland, aus D/A/CH, lebt, bereich: Musik
+- `wer-pr-0040` **Dieter Bohlen** (leicht) · gilt auch: Bohlen · Mensch, männlich, land: Deutschland, aus D/A/CH, lebt, bereich: Musik
+- `wer-pr-0041` **Andrea Berg** (mittel) · gilt auch: Berg · Mensch, weiblich, land: Deutschland, aus D/A/CH, lebt, bereich: Musik
+- `wer-pr-0042` **Roland Kaiser** (mittel) · gilt auch: Kaiser · Mensch, männlich, land: Deutschland, aus D/A/CH, lebt, bereich: Musik
+- `wer-pr-0043` **Florian Silbereisen** (mittel) · gilt auch: Silbereisen, Flori · Mensch, männlich, land: Deutschland, aus D/A/CH, lebt, bereich: Musik
+- `wer-pr-0045` **Mark Forster** (mittel) · gilt auch: Forster · Mensch, männlich, land: Deutschland, aus D/A/CH, lebt, bereich: Musik
+- `wer-pr-0046` **Sarah Connor** (mittel) · Mensch, weiblich, land: Deutschland, aus D/A/CH, lebt, bereich: Musik
+- `wer-pr-0047` **Lena Meyer-Landrut** (mittel) · gilt auch: Lena · Mensch, weiblich, land: Deutschland, aus D/A/CH, lebt, bereich: Musik
+- `wer-pr-0048` **Till Lindemann** (mittel) · gilt auch: Lindemann · Mensch, männlich, land: Deutschland, aus D/A/CH, lebt, bereich: Musik
+- `wer-pr-0049` **Campino** (mittel) · gilt auch: Andreas Frege · Mensch, männlich, land: Deutschland, aus D/A/CH, lebt, bereich: Musik
+- `wer-pr-0050` **Bill Kaulitz** (schwer) · gilt auch: Kaulitz · Mensch, männlich, land: Deutschland, aus D/A/CH, lebt, bereich: Musik
+- `wer-pr-0051` **Cro** (mittel) · Mensch, männlich, land: Deutschland, aus D/A/CH, lebt, bereich: Musik
+- `wer-pr-0052` **Udo Jürgens** (mittel) · gilt auch: Jürgens · Mensch, männlich, land: Österreich, aus D/A/CH, verstorben, bereich: Musik
+- `wer-pr-0053` **Falco** (mittel) · gilt auch: Hans Hölzel · Mensch, männlich, land: Österreich, aus D/A/CH, verstorben, bereich: Musik
+- `wer-pr-0054` **DJ Ötzi** (mittel) · gilt auch: Ötzi, Gerry Friedle · Mensch, männlich, land: Österreich, aus D/A/CH, lebt, bereich: Musik
+- `wer-pr-0055` **Andreas Gabalier** (mittel) · gilt auch: Gabalier · Mensch, männlich, land: Österreich, aus D/A/CH, lebt, bereich: Musik
+- `wer-pr-0056` **Michael Jackson** (leicht) · gilt auch: Jackson, Jacko, King of Pop · Mensch, männlich, land: USA, nicht aus D/A/CH, verstorben, bereich: Musik
+- `wer-pr-0057` **Madonna** (leicht) · Mensch, weiblich, land: USA, nicht aus D/A/CH, lebt, bereich: Musik
+- `wer-pr-0058` **Taylor Swift** (leicht) · gilt auch: Swift · Mensch, weiblich, land: USA, nicht aus D/A/CH, lebt, bereich: Musik
+- `wer-pr-0059` **Beyoncé** (leicht) · gilt auch: Beyoncé Knowles · Mensch, weiblich, land: USA, nicht aus D/A/CH, lebt, bereich: Musik
+- `wer-pr-0060` **Rihanna** (leicht) · Mensch, weiblich, land: Barbados, nicht aus D/A/CH, lebt, bereich: Musik
+- `wer-pr-0061` **Lady Gaga** (leicht) · gilt auch: Gaga · Mensch, weiblich, land: USA, nicht aus D/A/CH, lebt, bereich: Musik
+- `wer-pr-0062` **Adele** (leicht) · Mensch, weiblich, land: Großbritannien, nicht aus D/A/CH, lebt, bereich: Musik
+- `wer-pr-0063` **Ed Sheeran** (leicht) · gilt auch: Sheeran · Mensch, männlich, land: Großbritannien, nicht aus D/A/CH, lebt, bereich: Musik
+- `wer-pr-0064` **Justin Bieber** (leicht) · gilt auch: Bieber · Mensch, männlich, land: Kanada, nicht aus D/A/CH, lebt, bereich: Musik
+- `wer-pr-0065` **Billie Eilish** (mittel) · gilt auch: Eilish · Mensch, weiblich, land: USA, nicht aus D/A/CH, lebt, bereich: Musik
+- `wer-pr-0066` **Harry Styles** (mittel) · gilt auch: Styles · Mensch, männlich, land: Großbritannien, nicht aus D/A/CH, lebt, bereich: Musik
+- `wer-pr-0067` **Elton John** (leicht) · Mensch, männlich, land: Großbritannien, nicht aus D/A/CH, lebt, bereich: Musik
+- `wer-pr-0071` **Bruce Springsteen** (mittel) · gilt auch: Springsteen, The Boss · Mensch, männlich, land: USA, nicht aus D/A/CH, lebt, bereich: Musik
+- `wer-pr-0073` **Shakira** (leicht) · Mensch, weiblich, land: Kolumbien, nicht aus D/A/CH, lebt, bereich: Musik
+- `wer-pr-0074` **Eminem** (leicht) · gilt auch: Marshall Mathers, Slim Shady · Mensch, männlich, land: USA, nicht aus D/A/CH, lebt, bereich: Musik
+- `wer-pr-0075` **Snoop Dogg** (mittel) · gilt auch: Snoop · Mensch, männlich, land: USA, nicht aus D/A/CH, lebt, bereich: Musik
+- `wer-pr-0076` **Dua Lipa** (mittel) · gilt auch: Lipa · Mensch, weiblich, land: Großbritannien, nicht aus D/A/CH, lebt, bereich: Musik
+- `wer-pr-0077` **Cher** (mittel) · Mensch, weiblich, land: USA, nicht aus D/A/CH, lebt, bereich: Musik
+- `wer-pr-0078` **Céline Dion** (mittel) · gilt auch: Dion · Mensch, weiblich, land: Kanada, nicht aus D/A/CH, lebt, bereich: Musik
+- `wer-pr-0079` **Ozzy Osbourne** (mittel) · gilt auch: Ozzy, Osbourne · Mensch, männlich, land: Großbritannien, nicht aus D/A/CH, verstorben, bereich: Musik
+- `wer-pr-0080` **Freddie Mercury** (leicht) · gilt auch: Mercury · Mensch, männlich, land: Großbritannien, nicht aus D/A/CH, verstorben, bereich: Musik
+- `wer-pr-0081` **John Lennon** (leicht) · gilt auch: Lennon · Mensch, männlich, land: Großbritannien, nicht aus D/A/CH, verstorben, bereich: Musik
+- `wer-pr-0082` **Elvis Presley** (leicht) · gilt auch: Elvis, Presley, der King · Mensch, männlich, land: USA, nicht aus D/A/CH, verstorben, bereich: Musik
+- `wer-pr-0083` **David Bowie** (mittel) · gilt auch: Bowie · Mensch, männlich, land: Großbritannien, nicht aus D/A/CH, verstorben, bereich: Musik
+- `wer-pr-0084` **Whitney Houston** (mittel) · gilt auch: Whitney, Houston · Mensch, weiblich, land: USA, nicht aus D/A/CH, verstorben, bereich: Musik
+- `wer-pr-0085` **Amy Winehouse** (mittel) · gilt auch: Winehouse · Mensch, weiblich, land: Großbritannien, nicht aus D/A/CH, verstorben, bereich: Musik
+- `wer-pr-0086` **Bob Marley** (leicht) · gilt auch: Marley · Mensch, männlich, land: Jamaika, nicht aus D/A/CH, verstorben, bereich: Musik
+- `wer-pr-0087` **Johnny Cash** (mittel) · gilt auch: Cash · Mensch, männlich, land: USA, nicht aus D/A/CH, verstorben, bereich: Musik
+- `wer-pr-0088` **Tina Turner** (leicht) · gilt auch: Turner · Mensch, weiblich, land: USA, nicht aus D/A/CH, verstorben, bereich: Musik
+- `wer-pr-0089` **Kurt Cobain** (mittel) · gilt auch: Cobain · Mensch, männlich, land: USA, nicht aus D/A/CH, verstorben, bereich: Musik
+- `wer-pr-0090` **Prince** (mittel) · Mensch, männlich, land: USA, nicht aus D/A/CH, verstorben, bereich: Musik
+- `wer-pr-0091` **Til Schweiger** (leicht) · gilt auch: Schweiger · Mensch, männlich, land: Deutschland, aus D/A/CH, lebt, bereich: Film & Fernsehen
+- `wer-pr-0092` **Matthias Schweighöfer** (mittel) · gilt auch: Schweighöfer · Mensch, männlich, land: Deutschland, aus D/A/CH, lebt, bereich: Film & Fernsehen
+- `wer-pr-0093` **Elyas M'Barek** (mittel) · gilt auch: M'Barek · Mensch, männlich, land: Deutschland, aus D/A/CH, lebt, bereich: Film & Fernsehen
+- `wer-pr-0094` **Diane Kruger** (mittel) · gilt auch: Kruger, Diane Krüger · Mensch, weiblich, land: Deutschland, aus D/A/CH, lebt, bereich: Film & Fernsehen
+- `wer-pr-0095` **Christoph Waltz** (mittel) · gilt auch: Waltz · Mensch, männlich, land: Österreich, aus D/A/CH, lebt, bereich: Film & Fernsehen
+- `wer-pr-0096` **Daniel Brühl** (mittel) · gilt auch: Brühl · Mensch, männlich, land: Deutschland, aus D/A/CH, lebt, bereich: Film & Fernsehen
+- `wer-pr-0097` **Iris Berben** (mittel) · gilt auch: Berben · Mensch, weiblich, land: Deutschland, aus D/A/CH, lebt, bereich: Film & Fernsehen
+- `wer-pr-0098` **Veronica Ferres** (mittel) · gilt auch: Ferres · Mensch, weiblich, land: Deutschland, aus D/A/CH, lebt, bereich: Film & Fernsehen
+- `wer-pr-0099` **Thomas Gottschalk** (leicht) · gilt auch: Gottschalk, Thommy · Mensch, männlich, land: Deutschland, aus D/A/CH, lebt, bereich: Film & Fernsehen
+- `wer-pr-0100` **Günther Jauch** (leicht) · gilt auch: Jauch · Mensch, männlich, land: Deutschland, aus D/A/CH, lebt, bereich: Film & Fernsehen
+- `wer-pr-0101` **Stefan Raab** (leicht) · gilt auch: Raab · Mensch, männlich, land: Deutschland, aus D/A/CH, lebt, bereich: Film & Fernsehen
+- `wer-pr-0102` **Joko Winterscheidt** (mittel) · gilt auch: Joko, Winterscheidt · Mensch, männlich, land: Deutschland, aus D/A/CH, lebt, bereich: Film & Fernsehen
+- `wer-pr-0103` **Klaas Heufer-Umlauf** (mittel) · gilt auch: Klaas, Heufer-Umlauf · Mensch, männlich, land: Deutschland, aus D/A/CH, lebt, bereich: Film & Fernsehen
+- `wer-pr-0104` **Jan Böhmermann** (mittel) · gilt auch: Böhmermann · Mensch, männlich, land: Deutschland, aus D/A/CH, lebt, bereich: Film & Fernsehen
+- `wer-pr-0105` **Barbara Schöneberger** (mittel) · gilt auch: Schöneberger · Mensch, weiblich, land: Deutschland, aus D/A/CH, lebt, bereich: Film & Fernsehen
+- `wer-pr-0106` **Kai Pflaume** (mittel) · gilt auch: Pflaume · Mensch, männlich, land: Deutschland, aus D/A/CH, lebt, bereich: Film & Fernsehen
+- `wer-pr-0107` **Daniela Katzenberger** (mittel) · gilt auch: Katzenberger · Mensch, weiblich, land: Deutschland, aus D/A/CH, lebt, bereich: Film & Fernsehen
+- `wer-pr-0108` **Verona Pooth** (mittel) · gilt auch: Verona Feldbusch, Verona · Mensch, weiblich, land: Deutschland, aus D/A/CH, lebt, bereich: Film & Fernsehen
+- `wer-pr-0109` **Hape Kerkeling** (mittel) · gilt auch: Kerkeling, Hans-Peter Kerkeling · Mensch, männlich, land: Deutschland, aus D/A/CH, lebt, bereich: Film & Fernsehen
+- `wer-pr-0110` **Michael Bully Herbig** (mittel) · gilt auch: Bully, Herbig, Bully Herbig, Michael Herbig · Mensch, männlich, land: Deutschland, aus D/A/CH, lebt, bereich: Film & Fernsehen
+- `wer-pr-0111` **Otto Waalkes** (leicht) · gilt auch: Otto, Waalkes · Mensch, männlich, land: Deutschland, aus D/A/CH, lebt, bereich: Film & Fernsehen
+- `wer-pr-0112` **Loriot** (mittel) · gilt auch: Vicco von Bülow · Mensch, männlich, land: Deutschland, aus D/A/CH, verstorben, bereich: Film & Fernsehen
+- `wer-pr-0114` **Mario Barth** (mittel) · gilt auch: Barth · Mensch, männlich, land: Deutschland, aus D/A/CH, lebt, bereich: Film & Fernsehen
+- `wer-pr-0115` **Anke Engelke** (mittel) · gilt auch: Engelke · Mensch, weiblich, land: Deutschland, aus D/A/CH, lebt, bereich: Film & Fernsehen
+- `wer-pr-0116` **Carolin Kebekus** (mittel) · gilt auch: Kebekus · Mensch, weiblich, land: Deutschland, aus D/A/CH, lebt, bereich: Film & Fernsehen
+- `wer-pr-0117` **Bastian Pastewka** (mittel) · gilt auch: Pastewka · Mensch, männlich, land: Deutschland, aus D/A/CH, lebt, bereich: Film & Fernsehen
+- `wer-pr-0118` **Christoph Maria Herbst** (schwer) · gilt auch: Herbst · Mensch, männlich, land: Deutschland, aus D/A/CH, lebt, bereich: Film & Fernsehen
+- `wer-pr-0119` **Helge Schneider** (mittel) · gilt auch: Helge · Mensch, männlich, land: Deutschland, aus D/A/CH, lebt, bereich: Film & Fernsehen
+- `wer-pr-0120` **Tim Mälzer** (mittel) · gilt auch: Mälzer · Mensch, männlich, land: Deutschland, aus D/A/CH, lebt, bereich: Film & Fernsehen
+- `wer-pr-0121` **Horst Lichter** (mittel) · gilt auch: Lichter · Mensch, männlich, land: Deutschland, aus D/A/CH, lebt, bereich: Film & Fernsehen
+- `wer-pr-0122` **Tom Hanks** (leicht) · gilt auch: Hanks · Mensch, männlich, land: USA, nicht aus D/A/CH, lebt, bereich: Film & Fernsehen
+- `wer-pr-0123` **Leonardo DiCaprio** (leicht) · gilt auch: DiCaprio, Leo DiCaprio · Mensch, männlich, land: USA, nicht aus D/A/CH, lebt, bereich: Film & Fernsehen
+- `wer-pr-0124` **Brad Pitt** (leicht) · gilt auch: Pitt · Mensch, männlich, land: USA, nicht aus D/A/CH, lebt, bereich: Film & Fernsehen
+- `wer-pr-0125` **Angelina Jolie** (leicht) · gilt auch: Jolie · Mensch, weiblich, land: USA, nicht aus D/A/CH, lebt, bereich: Film & Fernsehen
+- `wer-pr-0126` **Julia Roberts** (mittel) · gilt auch: Roberts · Mensch, weiblich, land: USA, nicht aus D/A/CH, lebt, bereich: Film & Fernsehen
+- `wer-pr-0127` **Meryl Streep** (mittel) · gilt auch: Streep · Mensch, weiblich, land: USA, nicht aus D/A/CH, lebt, bereich: Film & Fernsehen
+- `wer-pr-0128` **Arnold Schwarzenegger** (leicht) · gilt auch: Schwarzenegger, Arnie · Mensch, männlich, land: Österreich, aus D/A/CH, lebt, bereich: Film & Fernsehen
+- `wer-pr-0129` **Johnny Depp** (leicht) · gilt auch: Depp · Mensch, männlich, land: USA, nicht aus D/A/CH, lebt, bereich: Film & Fernsehen
+- `wer-pr-0130` **Tom Cruise** (leicht) · gilt auch: Cruise · Mensch, männlich, land: USA, nicht aus D/A/CH, lebt, bereich: Film & Fernsehen
+- `wer-pr-0131` **Will Smith** (mittel) · Mensch, männlich, land: USA, nicht aus D/A/CH, lebt, bereich: Film & Fernsehen
+- `wer-pr-0132` **Scarlett Johansson** (mittel) · gilt auch: Johansson · Mensch, weiblich, land: USA, nicht aus D/A/CH, lebt, bereich: Film & Fernsehen
+- `wer-pr-0133` **Jennifer Aniston** (mittel) · gilt auch: Aniston · Mensch, weiblich, land: USA, nicht aus D/A/CH, lebt, bereich: Film & Fernsehen
+- `wer-pr-0134` **Jennifer Lopez** (mittel) · gilt auch: J.Lo · Mensch, weiblich, land: USA, nicht aus D/A/CH, lebt, bereich: Film & Fernsehen
+- `wer-pr-0135` **Keanu Reeves** (mittel) · gilt auch: Reeves · Mensch, männlich, land: Kanada, nicht aus D/A/CH, lebt, bereich: Film & Fernsehen
+- `wer-pr-0137` **Sylvester Stallone** (mittel) · gilt auch: Stallone, Sly · Mensch, männlich, land: USA, nicht aus D/A/CH, lebt, bereich: Film & Fernsehen
+- `wer-pr-0138` **Bruce Willis** (mittel) · gilt auch: Willis · Mensch, männlich, land: USA, nicht aus D/A/CH, lebt, bereich: Film & Fernsehen
+- `wer-pr-0141` **Marilyn Monroe** (leicht) · gilt auch: Monroe · Mensch, weiblich, land: USA, nicht aus D/A/CH, verstorben, bereich: Film & Fernsehen
+- `wer-pr-0142` **Charlie Chaplin** (leicht) · gilt auch: Chaplin · Mensch, männlich, land: Großbritannien, nicht aus D/A/CH, verstorben, bereich: Film & Fernsehen
+- `wer-pr-0143` **Audrey Hepburn** (mittel) · gilt auch: Hepburn · Mensch, weiblich, land: Großbritannien, nicht aus D/A/CH, verstorben, bereich: Film & Fernsehen
+- `wer-pr-0144` **Steven Spielberg** (mittel) · gilt auch: Spielberg · Mensch, männlich, land: USA, nicht aus D/A/CH, lebt, bereich: Film & Fernsehen
+- `wer-pr-0145` **Quentin Tarantino** (mittel) · gilt auch: Tarantino · Mensch, männlich, land: USA, nicht aus D/A/CH, lebt, bereich: Film & Fernsehen
+- `wer-pr-0146` **Emma Watson** (mittel) · Mensch, weiblich, land: Großbritannien, nicht aus D/A/CH, lebt, bereich: Film & Fernsehen
+- `wer-pr-0147` **Daniel Radcliffe** (mittel) · gilt auch: Radcliffe · Mensch, männlich, land: Großbritannien, nicht aus D/A/CH, lebt, bereich: Film & Fernsehen
+- `wer-pr-0148` **Rowan Atkinson** (mittel) · gilt auch: Atkinson · Mensch, männlich, land: Großbritannien, nicht aus D/A/CH, lebt, bereich: Film & Fernsehen
+- `wer-pr-0149` **Oprah Winfrey** (mittel) · gilt auch: Oprah, Winfrey · Mensch, weiblich, land: USA, nicht aus D/A/CH, lebt, bereich: Film & Fernsehen
+- `wer-pr-0150` **Kim Kardashian** (mittel) · gilt auch: Kardashian · Mensch, weiblich, land: USA, nicht aus D/A/CH, lebt, bereich: Film & Fernsehen
+- `wer-pr-0151` **Dwayne Johnson** (mittel) · gilt auch: The Rock, Dwayne The Rock Johnson · Mensch, männlich, land: USA, nicht aus D/A/CH, lebt, bereich: Film & Fernsehen
+- `wer-pr-0152` **Jackie Chan** (mittel) · Mensch, männlich, land: China, nicht aus D/A/CH, lebt, bereich: Film & Fernsehen
+- `wer-pr-0154` **David Hasselhoff** (mittel) · gilt auch: Hasselhoff, The Hoff · Mensch, männlich, land: USA, nicht aus D/A/CH, lebt, bereich: Film & Fernsehen
+- `wer-pr-0155` **Franz Beckenbauer** (leicht) · gilt auch: Beckenbauer, Kaiser Franz, der Kaiser · Mensch, männlich, land: Deutschland, aus D/A/CH, verstorben, bereich: Sport
+- `wer-pr-0156` **Michael Schumacher** (leicht) · gilt auch: Schumi, Schumacher · Mensch, männlich, land: Deutschland, aus D/A/CH, lebt, bereich: Sport
+- `wer-pr-0157` **Mick Schumacher** (mittel) · Mensch, männlich, land: Deutschland, aus D/A/CH, lebt, bereich: Sport
+- `wer-pr-0158` **Sebastian Vettel** (mittel) · gilt auch: Vettel · Mensch, männlich, land: Deutschland, aus D/A/CH, lebt, bereich: Sport
+- `wer-pr-0159` **Lewis Hamilton** (mittel) · gilt auch: Hamilton · Mensch, männlich, land: Großbritannien, nicht aus D/A/CH, lebt, bereich: Sport
+- `wer-pr-0160` **Max Verstappen** (mittel) · gilt auch: Verstappen · Mensch, männlich, land: Niederlande, nicht aus D/A/CH, lebt, bereich: Sport
+- `wer-pr-0161` **Niki Lauda** (mittel) · gilt auch: Lauda · Mensch, männlich, land: Österreich, aus D/A/CH, verstorben, bereich: Sport
+- `wer-pr-0162` **Ayrton Senna** (mittel) · gilt auch: Senna · Mensch, männlich, land: Brasilien, nicht aus D/A/CH, verstorben, bereich: Sport
+- `wer-pr-0163` **Boris Becker** (leicht) · gilt auch: Becker, Bobbele · Mensch, männlich, land: Deutschland, aus D/A/CH, lebt, bereich: Sport
+- `wer-pr-0164` **Steffi Graf** (leicht) · gilt auch: Graf · Mensch, weiblich, land: Deutschland, aus D/A/CH, lebt, bereich: Sport
+- `wer-pr-0165` **Angelique Kerber** (mittel) · gilt auch: Kerber, Angie Kerber · Mensch, weiblich, land: Deutschland, aus D/A/CH, lebt, bereich: Sport
+- `wer-pr-0166` **Alexander Zverev** (mittel) · gilt auch: Zverev, Sascha Zverev · Mensch, männlich, land: Deutschland, aus D/A/CH, lebt, bereich: Sport
+- `wer-pr-0167` **Roger Federer** (leicht) · gilt auch: Federer · Mensch, männlich, land: Schweiz, aus D/A/CH, lebt, bereich: Sport
+- `wer-pr-0168` **Serena Williams** (mittel) · gilt auch: Serena · Mensch, weiblich, land: USA, nicht aus D/A/CH, lebt, bereich: Sport
+- `wer-pr-0169` **Rafael Nadal** (mittel) · gilt auch: Nadal, Rafa · Mensch, männlich, land: Spanien, nicht aus D/A/CH, lebt, bereich: Sport
+- `wer-pr-0170` **Novak Djokovic** (mittel) · gilt auch: Djokovic, Nole · Mensch, männlich, land: Serbien, nicht aus D/A/CH, lebt, bereich: Sport
+- `wer-pr-0171` **Dirk Nowitzki** (leicht) · gilt auch: Nowitzki · Mensch, männlich, land: Deutschland, aus D/A/CH, lebt, bereich: Sport
+- `wer-pr-0172` **Michael Jordan** (leicht) · gilt auch: Jordan · Mensch, männlich, land: USA, nicht aus D/A/CH, lebt, bereich: Sport
+- `wer-pr-0173` **LeBron James** (mittel) · gilt auch: LeBron · Mensch, männlich, land: USA, nicht aus D/A/CH, lebt, bereich: Sport
+- `wer-pr-0174` **Lionel Messi** (leicht) · gilt auch: Messi, Leo Messi · Mensch, männlich, land: Argentinien, nicht aus D/A/CH, lebt, bereich: Sport
+- `wer-pr-0175` **Cristiano Ronaldo** (leicht) · gilt auch: Ronaldo, CR7 · Mensch, männlich, land: Portugal, nicht aus D/A/CH, lebt, bereich: Sport
+- `wer-pr-0176` **Pelé** (leicht) · Mensch, männlich, land: Brasilien, nicht aus D/A/CH, verstorben, bereich: Sport
+- `wer-pr-0177` **Diego Maradona** (mittel) · gilt auch: Maradona · Mensch, männlich, land: Argentinien, nicht aus D/A/CH, verstorben, bereich: Sport
+- `wer-pr-0178` **Ronaldinho** (mittel) · Mensch, männlich, land: Brasilien, nicht aus D/A/CH, lebt, bereich: Sport
+- `wer-pr-0179` **Zinedine Zidane** (mittel) · gilt auch: Zidane, Zizou · Mensch, männlich, land: Frankreich, nicht aus D/A/CH, lebt, bereich: Sport
+- `wer-pr-0180` **David Beckham** (leicht) · gilt auch: Beckham · Mensch, männlich, land: Großbritannien, nicht aus D/A/CH, lebt, bereich: Sport
+- `wer-pr-0181` **Erling Haaland** (mittel) · gilt auch: Haaland · Mensch, männlich, land: Norwegen, nicht aus D/A/CH, lebt, bereich: Sport
+- `wer-pr-0182` **Kylian Mbappé** (mittel) · gilt auch: Mbappe · Mensch, männlich, land: Frankreich, nicht aus D/A/CH, lebt, bereich: Sport
+- `wer-pr-0183` **Thomas Müller** (mittel) · Mensch, männlich, land: Deutschland, aus D/A/CH, lebt, bereich: Sport
+- `wer-pr-0184` **Manuel Neuer** (leicht) · gilt auch: Neuer · Mensch, männlich, land: Deutschland, aus D/A/CH, lebt, bereich: Sport
+- `wer-pr-0185` **Toni Kroos** (mittel) · gilt auch: Kroos · Mensch, männlich, land: Deutschland, aus D/A/CH, lebt, bereich: Sport
+- `wer-pr-0186` **Jamal Musiala** (mittel) · gilt auch: Musiala · Mensch, männlich, land: Deutschland, aus D/A/CH, lebt, bereich: Sport
+- `wer-pr-0187` **Florian Wirtz** (mittel) · gilt auch: Wirtz · Mensch, männlich, land: Deutschland, aus D/A/CH, lebt, bereich: Sport
+- `wer-pr-0188` **Jürgen Klopp** (leicht) · gilt auch: Klopp, Kloppo · Mensch, männlich, land: Deutschland, aus D/A/CH, lebt, bereich: Sport
+- `wer-pr-0189` **Joachim Löw** (leicht) · gilt auch: Löw, Jogi, Jogi Löw · Mensch, männlich, land: Deutschland, aus D/A/CH, lebt, bereich: Sport
+- `wer-pr-0190` **Oliver Kahn** (mittel) · gilt auch: Kahn, Titan · Mensch, männlich, land: Deutschland, aus D/A/CH, lebt, bereich: Sport
+- `wer-pr-0191` **Lothar Matthäus** (mittel) · gilt auch: Matthäus, Loddar · Mensch, männlich, land: Deutschland, aus D/A/CH, lebt, bereich: Sport
+- `wer-pr-0192` **Miroslav Klose** (mittel) · gilt auch: Klose · Mensch, männlich, land: Deutschland, aus D/A/CH, lebt, bereich: Sport
+- `wer-pr-0193` **Bastian Schweinsteiger** (mittel) · gilt auch: Schweinsteiger, Schweini · Mensch, männlich, land: Deutschland, aus D/A/CH, lebt, bereich: Sport
+- `wer-pr-0194` **Alexandra Popp** (schwer) · gilt auch: Popp, Poppi · Mensch, weiblich, land: Deutschland, aus D/A/CH, lebt, bereich: Sport
+- `wer-pr-0195` **Birgit Prinz** (schwer) · Mensch, weiblich, land: Deutschland, aus D/A/CH, lebt, bereich: Sport
+- `wer-pr-0196` **Usain Bolt** (leicht) · gilt auch: Bolt · Mensch, männlich, land: Jamaika, nicht aus D/A/CH, lebt, bereich: Sport
+- `wer-pr-0197` **Muhammad Ali** (leicht) · gilt auch: Ali, Cassius Clay · Mensch, männlich, land: USA, nicht aus D/A/CH, verstorben, bereich: Sport
+- `wer-pr-0198` **Wladimir Klitschko** (mittel) · gilt auch: Vladimir Klitschko · Mensch, männlich, land: Ukraine, nicht aus D/A/CH, lebt, bereich: Sport
+- `wer-pr-0199` **Henry Maske** (schwer) · gilt auch: Maske · Mensch, männlich, land: Deutschland, aus D/A/CH, lebt, bereich: Sport
+- `wer-pr-0200` **Katarina Witt** (mittel) · gilt auch: Witt, Kati Witt · Mensch, weiblich, land: Deutschland, aus D/A/CH, lebt, bereich: Sport
+- `wer-pr-0201` **Magdalena Neuner** (schwer) · gilt auch: Neuner, Lena Neuner · Mensch, weiblich, land: Deutschland, aus D/A/CH, lebt, bereich: Sport
+- `wer-pr-0202` **Mikaela Shiffrin** (schwer) · gilt auch: Shiffrin · Mensch, weiblich, land: USA, nicht aus D/A/CH, lebt, bereich: Sport
+- `wer-pr-0203` **Simone Biles** (mittel) · gilt auch: Biles · Mensch, weiblich, land: USA, nicht aus D/A/CH, lebt, bereich: Sport
+- `wer-pr-0204` **Tiger Woods** (mittel) · gilt auch: Woods · Mensch, männlich, land: USA, nicht aus D/A/CH, lebt, bereich: Sport
+- `wer-pr-0205` **Michael Phelps** (mittel) · gilt auch: Phelps · Mensch, männlich, land: USA, nicht aus D/A/CH, lebt, bereich: Sport
+- `wer-pr-0206` **Jan Ullrich** (mittel) · gilt auch: Ullrich · Mensch, männlich, land: Deutschland, aus D/A/CH, lebt, bereich: Sport
+- `wer-pr-0207` **Timo Boll** (schwer) · gilt auch: Boll · Mensch, männlich, land: Deutschland, aus D/A/CH, lebt, bereich: Sport
+- `wer-pr-0208` **Stephen Hawking** (mittel) · gilt auch: Hawking · Mensch, männlich, land: Großbritannien, nicht aus D/A/CH, verstorben, bereich: Wissenschaft
+- `wer-pr-0209` **Alexander Gerst** (mittel) · gilt auch: Gerst, Astro-Alex · Mensch, männlich, land: Deutschland, aus D/A/CH, lebt, bereich: Wissenschaft
+- `wer-pr-0210` **Harald Lesch** (schwer) · gilt auch: Lesch · Mensch, männlich, land: Deutschland, aus D/A/CH, lebt, bereich: Wissenschaft
+- `wer-pr-0211` **Ranga Yogeshwar** (schwer) · gilt auch: Yogeshwar · Mensch, männlich, land: Deutschland, aus D/A/CH, lebt, bereich: Wissenschaft
+- `wer-pr-0212` **J. K. Rowling** (leicht) · gilt auch: Rowling, Joanne K. Rowling, Joanne Rowling · Mensch, weiblich, land: Großbritannien, nicht aus D/A/CH, lebt, bereich: Literatur
+- `wer-pr-0213` **Stephen King** (mittel) · Mensch, männlich, land: USA, nicht aus D/A/CH, lebt, bereich: Literatur
+- `wer-pr-0214` **Sebastian Fitzek** (mittel) · gilt auch: Fitzek · Mensch, männlich, land: Deutschland, aus D/A/CH, lebt, bereich: Literatur
+- `wer-pr-0215` **Cornelia Funke** (schwer) · gilt auch: Funke · Mensch, weiblich, land: Deutschland, aus D/A/CH, lebt, bereich: Literatur
+
+## Köpfe der Geschichte (`geschichte`, 141 Begriffe: 32 leicht, 77 mittel, 32 schwer)
+
+### Unsicher (26)
+
+- `wer-gk-0005` **Marie Curie** (leicht) · gilt auch: Curie · Mensch, weiblich, land: Polen, nicht aus D/A/CH, verstorben, bereich: Wissenschaft, geboren: 1867 · **unsicher:** Land: geboren in Polen, forschte in Frankreich
+- `wer-gk-0012` **Gregor Mendel** (schwer) · gilt auch: Mendel · Mensch, männlich, land: Österreich, aus D/A/CH, verstorben, bereich: Wissenschaft, geboren: 1822 · **unsicher:** Land: geboren in Österreichisch-Schlesien (heute Tschechien)
+- `wer-gk-0015` **Archimedes** (mittel) · Mensch, männlich, land: Griechenland, nicht aus D/A/CH, verstorben, bereich: Wissenschaft, geboren: -287 · **unsicher:** Geburtsjahr nur ungefähr bekannt
+- `wer-gk-0016` **Nikola Tesla** (mittel) · gilt auch: Tesla · Mensch, männlich, verstorben, bereich: Erfindung & Technik, geboren: 1856 · **unsicher:** Land offen gelassen: geboren im heutigen Kroatien, wirkte in den USA
+- `wer-gk-0018` **Alexander Graham Bell** (mittel) · gilt auch: Graham Bell · Mensch, männlich, verstorben, bereich: Erfindung & Technik, geboren: 1847 · **unsicher:** Land offen gelassen: Schottland/USA
+- `wer-gk-0019` **Johannes Gutenberg** (leicht) · gilt auch: Gutenberg · Mensch, männlich, land: Deutschland, aus D/A/CH, verstorben, bereich: Erfindung & Technik, geboren: 1400 · **unsicher:** Geburtsjahr nur ungefähr bekannt
+- `wer-gk-0023` **Ferdinand Porsche** (mittel) · gilt auch: Porsche · Mensch, männlich, land: Österreich, aus D/A/CH, verstorben, bereich: Erfindung & Technik, geboren: 1875 · **unsicher:** Land: geboren in Böhmen (Österreich-Ungarn)
+- `wer-gk-0031` **Levi Strauss** (mittel) · Mensch, männlich, land: Deutschland, aus D/A/CH, verstorben, bereich: Wirtschaft, geboren: 1829 · **unsicher:** Land: geboren in Franken, wirkte in den USA
+- `wer-gk-0064` **Franz Kafka** (mittel) · gilt auch: Kafka · Mensch, männlich, land: Tschechien, nicht aus D/A/CH, verstorben, bereich: Literatur, geboren: 1883 · **unsicher:** Land: Prag, damals Österreich-Ungarn
+- `wer-gk-0079` **Anne Frank** (leicht) · Mensch, weiblich, land: Deutschland, aus D/A/CH, verstorben, bereich: Literatur, geboren: 1929 · **unsicher:** Land: geboren in Frankfurt, lebte in Amsterdam
+- `wer-gk-0080` **Sokrates** (mittel) · Mensch, männlich, land: Griechenland, nicht aus D/A/CH, verstorben, bereich: Philosophie, geboren: -469 · **unsicher:** Geburtsjahr nur ungefähr bekannt
+- `wer-gk-0081` **Platon** (mittel) · gilt auch: Plato · Mensch, männlich, land: Griechenland, nicht aus D/A/CH, verstorben, bereich: Philosophie, geboren: -428 · **unsicher:** Geburtsjahr nur ungefähr bekannt
+- `wer-gk-0083` **Konfuzius** (mittel) · Mensch, männlich, land: China, nicht aus D/A/CH, verstorben, bereich: Philosophie, geboren: -551 · **unsicher:** Geburtsjahr nur ungefähr bekannt
+- `wer-gk-0088` **Mutter Teresa** (mittel) · gilt auch: Mother Teresa, Teresa · Mensch, weiblich, land: Indien, nicht aus D/A/CH, verstorben, bereich: Religion, geboren: 1910 · **unsicher:** Land: geboren in Skopje, wirkte in Indien
+- `wer-gk-0091` **Alexander der Große** (mittel) · gilt auch: Alexander · Mensch, männlich, land: Griechenland, nicht aus D/A/CH, verstorben, bereich: Herrschaft & Politik, geboren: -356 · **unsicher:** Land: Makedonien
+- `wer-gk-0094` **Tutanchamun** (mittel) · gilt auch: Tut, Tutenchamun · Mensch, männlich, land: Ägypten, nicht aus D/A/CH, verstorben, bereich: Herrschaft & Politik, geboren: -1341 · **unsicher:** Geburtsjahr nur ungefähr bekannt
+- `wer-gk-0095` **Hannibal** (schwer) · Mensch, männlich, land: Karthago, nicht aus D/A/CH, verstorben, bereich: Herrschaft & Politik, geboren: -247 · **unsicher:** Geburtsjahr nur ungefähr bekannt
+- `wer-gk-0096` **Karl der Große** (mittel) · gilt auch: Charlemagne · Mensch, männlich, land: Frankenreich, nicht aus D/A/CH, verstorben, bereich: Herrschaft & Politik, geboren: 747 · **unsicher:** Geburtsjahr umstritten (747 oder 748)
+- `wer-gk-0097` **Friedrich Barbarossa** (mittel) · gilt auch: Barbarossa, Friedrich I. · Mensch, männlich, land: Deutschland, aus D/A/CH, verstorben, bereich: Herrschaft & Politik, geboren: 1122 · **unsicher:** Geburtsjahr nur ungefähr bekannt
+- `wer-gk-0098` **Dschingis Khan** (mittel) · gilt auch: Dschingis Chan, Genghis Khan · Mensch, männlich, land: Mongolei, nicht aus D/A/CH, verstorben, bereich: Herrschaft & Politik, geboren: 1162 · **unsicher:** Geburtsjahr nur ungefähr bekannt
+- `wer-gk-0099` **Jeanne d'Arc** (mittel) · gilt auch: Johanna von Orléans · Mensch, weiblich, land: Frankreich, nicht aus D/A/CH, verstorben, bereich: Herrschaft & Politik, geboren: 1412 · **unsicher:** Geburtsjahr nur ungefähr bekannt
+- `wer-gk-0103` **Friedrich der Große** (mittel) · gilt auch: Alter Fritz, Friedrich II. · Mensch, männlich, land: Deutschland, aus D/A/CH, verstorben, bereich: Herrschaft & Politik, geboren: 1712 · **unsicher:** Land: Preußen
+- `wer-gk-0106` **Marie Antoinette** (mittel) · Mensch, weiblich, land: Frankreich, nicht aus D/A/CH, verstorben, bereich: Herrschaft & Politik, geboren: 1755 · **unsicher:** Land: geboren in Wien
+- `wer-gk-0131` **Klaus Störtebeker** (mittel) · gilt auch: Störtebeker · Mensch, männlich, land: Deutschland, aus D/A/CH, verstorben, bereich: Gesellschaft, geboren: 1360 · **unsicher:** Lebensdaten großteils sagenhaft, Geburtsjahr unbekannt
+- `wer-gk-0133` **Christoph Kolumbus** (leicht) · gilt auch: Kolumbus, Columbus · Mensch, männlich, land: Italien, nicht aus D/A/CH, verstorben, bereich: Entdeckung, geboren: 1451 · **unsicher:** Geburtsjahr nur ungefähr bekannt
+- `wer-gk-0134` **Ferdinand Magellan** (mittel) · gilt auch: Magellan · Mensch, männlich, land: Portugal, nicht aus D/A/CH, verstorben, bereich: Entdeckung, geboren: 1480 · **unsicher:** Geburtsjahr nur ungefähr bekannt
+
+### Übrige
+
+- `wer-gk-0001` **Albert Einstein** (leicht) · gilt auch: Einstein · Mensch, männlich, land: Deutschland, aus D/A/CH, verstorben, bereich: Wissenschaft, geboren: 1879
+- `wer-gk-0002` **Isaac Newton** (leicht) · gilt auch: Newton · Mensch, männlich, land: England, nicht aus D/A/CH, verstorben, bereich: Wissenschaft, geboren: 1643
+- `wer-gk-0003` **Galileo Galilei** (mittel) · gilt auch: Galilei, Galileo · Mensch, männlich, land: Italien, nicht aus D/A/CH, verstorben, bereich: Wissenschaft, geboren: 1564
+- `wer-gk-0004` **Nikolaus Kopernikus** (mittel) · gilt auch: Kopernikus, Copernicus · Mensch, männlich, land: Polen, nicht aus D/A/CH, verstorben, bereich: Wissenschaft, geboren: 1473
+- `wer-gk-0006` **Charles Darwin** (leicht) · gilt auch: Darwin · Mensch, männlich, land: England, nicht aus D/A/CH, verstorben, bereich: Wissenschaft, geboren: 1809
+- `wer-gk-0007` **Sigmund Freud** (mittel) · gilt auch: Freud · Mensch, männlich, land: Österreich, aus D/A/CH, verstorben, bereich: Wissenschaft, geboren: 1856
+- `wer-gk-0008` **Robert Koch** (mittel) · gilt auch: Koch · Mensch, männlich, land: Deutschland, aus D/A/CH, verstorben, bereich: Wissenschaft, geboren: 1843
+- `wer-gk-0009` **Wilhelm Conrad Röntgen** (mittel) · gilt auch: Röntgen, Wilhelm Röntgen · Mensch, männlich, land: Deutschland, aus D/A/CH, verstorben, bereich: Wissenschaft, geboren: 1845
+- `wer-gk-0010` **Alexander von Humboldt** (mittel) · gilt auch: Humboldt · Mensch, männlich, land: Deutschland, aus D/A/CH, verstorben, bereich: Wissenschaft, geboren: 1769
+- `wer-gk-0011` **Carl Friedrich Gauß** (schwer) · gilt auch: Gauß · Mensch, männlich, land: Deutschland, aus D/A/CH, verstorben, bereich: Wissenschaft, geboren: 1777
+- `wer-gk-0013` **Louis Pasteur** (schwer) · gilt auch: Pasteur · Mensch, männlich, land: Frankreich, nicht aus D/A/CH, verstorben, bereich: Wissenschaft, geboren: 1822
+- `wer-gk-0014` **Ada Lovelace** (schwer) · gilt auch: Lovelace · Mensch, weiblich, land: England, nicht aus D/A/CH, verstorben, bereich: Wissenschaft, geboren: 1815
+- `wer-gk-0017` **Thomas Edison** (leicht) · gilt auch: Edison · Mensch, männlich, land: USA, nicht aus D/A/CH, verstorben, bereich: Erfindung & Technik, geboren: 1847
+- `wer-gk-0020` **Carl Benz** (mittel) · gilt auch: Benz, Karl Benz · Mensch, männlich, land: Deutschland, aus D/A/CH, verstorben, bereich: Erfindung & Technik, geboren: 1844
+- `wer-gk-0021` **Gottlieb Daimler** (schwer) · gilt auch: Daimler · Mensch, männlich, land: Deutschland, aus D/A/CH, verstorben, bereich: Erfindung & Technik, geboren: 1834
+- `wer-gk-0022` **Rudolf Diesel** (mittel) · gilt auch: Diesel · Mensch, männlich, land: Deutschland, aus D/A/CH, verstorben, bereich: Erfindung & Technik, geboren: 1858
+- `wer-gk-0024` **Ferdinand von Zeppelin** (mittel) · gilt auch: Graf Zeppelin, Zeppelin · Mensch, männlich, land: Deutschland, aus D/A/CH, verstorben, bereich: Erfindung & Technik, geboren: 1838
+- `wer-gk-0025` **Werner von Siemens** (schwer) · gilt auch: Siemens · Mensch, männlich, land: Deutschland, aus D/A/CH, verstorben, bereich: Erfindung & Technik, geboren: 1816
+- `wer-gk-0026` **Robert Bosch** (schwer) · gilt auch: Bosch · Mensch, männlich, land: Deutschland, aus D/A/CH, verstorben, bereich: Erfindung & Technik, geboren: 1861
+- `wer-gk-0027` **Konrad Zuse** (schwer) · gilt auch: Zuse · Mensch, männlich, land: Deutschland, aus D/A/CH, verstorben, bereich: Erfindung & Technik, geboren: 1910
+- `wer-gk-0028` **Otto Lilienthal** (mittel) · gilt auch: Lilienthal · Mensch, männlich, land: Deutschland, aus D/A/CH, verstorben, bereich: Erfindung & Technik, geboren: 1848
+- `wer-gk-0029` **Alfred Nobel** (mittel) · gilt auch: Nobel · Mensch, männlich, land: Schweden, nicht aus D/A/CH, verstorben, bereich: Erfindung & Technik, geboren: 1833
+- `wer-gk-0030` **Henry Ford** (mittel) · gilt auch: Ford · Mensch, männlich, land: USA, nicht aus D/A/CH, verstorben, bereich: Wirtschaft, geboren: 1863
+- `wer-gk-0032` **Walt Disney** (leicht) · gilt auch: Disney · Mensch, männlich, land: USA, nicht aus D/A/CH, verstorben, bereich: Film, geboren: 1901
+- `wer-gk-0033` **Coco Chanel** (mittel) · gilt auch: Chanel · Mensch, weiblich, land: Frankreich, nicht aus D/A/CH, verstorben, bereich: Mode, geboren: 1883
+- `wer-gk-0034` **Marlene Dietrich** (mittel) · gilt auch: Dietrich · Mensch, weiblich, land: Deutschland, aus D/A/CH, verstorben, bereich: Film, geboren: 1901
+- `wer-gk-0035` **Leonardo da Vinci** (leicht) · gilt auch: da Vinci, Leonardo · Mensch, männlich, land: Italien, nicht aus D/A/CH, verstorben, bereich: Kunst, geboren: 1452
+- `wer-gk-0036` **Michelangelo** (mittel) · gilt auch: Michelangelo Buonarroti · Mensch, männlich, land: Italien, nicht aus D/A/CH, verstorben, bereich: Kunst, geboren: 1475
+- `wer-gk-0037` **Albrecht Dürer** (mittel) · gilt auch: Dürer · Mensch, männlich, land: Deutschland, aus D/A/CH, verstorben, bereich: Kunst, geboren: 1471
+- `wer-gk-0038` **Rembrandt** (mittel) · gilt auch: Rembrandt van Rijn · Mensch, männlich, land: Niederlande, nicht aus D/A/CH, verstorben, bereich: Kunst, geboren: 1606
+- `wer-gk-0039` **Vincent van Gogh** (leicht) · gilt auch: van Gogh · Mensch, männlich, land: Niederlande, nicht aus D/A/CH, verstorben, bereich: Kunst, geboren: 1853
+- `wer-gk-0040` **Claude Monet** (mittel) · gilt auch: Monet · Mensch, männlich, land: Frankreich, nicht aus D/A/CH, verstorben, bereich: Kunst, geboren: 1840
+- `wer-gk-0041` **Pablo Picasso** (leicht) · gilt auch: Picasso · Mensch, männlich, land: Spanien, nicht aus D/A/CH, verstorben, bereich: Kunst, geboren: 1881
+- `wer-gk-0042` **Salvador Dalí** (mittel) · gilt auch: Dali · Mensch, männlich, land: Spanien, nicht aus D/A/CH, verstorben, bereich: Kunst, geboren: 1904
+- `wer-gk-0043` **Frida Kahlo** (mittel) · gilt auch: Kahlo, Frida · Mensch, weiblich, land: Mexiko, nicht aus D/A/CH, verstorben, bereich: Kunst, geboren: 1907
+- `wer-gk-0044` **Andy Warhol** (mittel) · gilt auch: Warhol · Mensch, männlich, land: USA, nicht aus D/A/CH, verstorben, bereich: Kunst, geboren: 1928
+- `wer-gk-0045` **Gustav Klimt** (schwer) · gilt auch: Klimt · Mensch, männlich, land: Österreich, aus D/A/CH, verstorben, bereich: Kunst, geboren: 1862
+- `wer-gk-0046` **Edvard Munch** (schwer) · gilt auch: Munch · Mensch, männlich, land: Norwegen, nicht aus D/A/CH, verstorben, bereich: Kunst, geboren: 1863
+- `wer-gk-0047` **Wolfgang Amadeus Mozart** (leicht) · gilt auch: Mozart, Amadeus · Mensch, männlich, land: Österreich, aus D/A/CH, verstorben, bereich: Musik, geboren: 1756
+- `wer-gk-0048` **Ludwig van Beethoven** (leicht) · gilt auch: Beethoven · Mensch, männlich, land: Deutschland, aus D/A/CH, verstorben, bereich: Musik, geboren: 1770
+- `wer-gk-0049` **Johann Sebastian Bach** (leicht) · gilt auch: Bach · Mensch, männlich, land: Deutschland, aus D/A/CH, verstorben, bereich: Musik, geboren: 1685
+- `wer-gk-0050` **Georg Friedrich Händel** (mittel) · gilt auch: Händel · Mensch, männlich, land: Deutschland, aus D/A/CH, verstorben, bereich: Musik, geboren: 1685
+- `wer-gk-0051` **Richard Wagner** (mittel) · gilt auch: Wagner · Mensch, männlich, land: Deutschland, aus D/A/CH, verstorben, bereich: Musik, geboren: 1813
+- `wer-gk-0052` **Johann Strauss (Sohn)** (mittel) · gilt auch: Johann Strauss, Walzerkönig · Mensch, männlich, land: Österreich, aus D/A/CH, verstorben, bereich: Musik, geboren: 1825
+- `wer-gk-0053` **Franz Schubert** (schwer) · gilt auch: Schubert · Mensch, männlich, land: Österreich, aus D/A/CH, verstorben, bereich: Musik, geboren: 1797
+- `wer-gk-0054` **Frédéric Chopin** (mittel) · gilt auch: Chopin · Mensch, männlich, land: Polen, nicht aus D/A/CH, verstorben, bereich: Musik, geboren: 1810
+- `wer-gk-0055` **Antonio Vivaldi** (mittel) · gilt auch: Vivaldi · Mensch, männlich, land: Italien, nicht aus D/A/CH, verstorben, bereich: Musik, geboren: 1678
+- `wer-gk-0056` **Giuseppe Verdi** (schwer) · gilt auch: Verdi · Mensch, männlich, land: Italien, nicht aus D/A/CH, verstorben, bereich: Musik, geboren: 1813
+- `wer-gk-0057` **Clara Schumann** (schwer) · Mensch, weiblich, land: Deutschland, aus D/A/CH, verstorben, bereich: Musik, geboren: 1819
+- `wer-gk-0058` **Hildegard von Bingen** (schwer) · gilt auch: Hildegard · Mensch, weiblich, land: Deutschland, aus D/A/CH, verstorben, bereich: Religion, geboren: 1098
+- `wer-gk-0059` **Johann Wolfgang von Goethe** (leicht) · gilt auch: Goethe · Mensch, männlich, land: Deutschland, aus D/A/CH, verstorben, bereich: Literatur, geboren: 1749
+- `wer-gk-0060` **Friedrich Schiller** (leicht) · gilt auch: Schiller, Friedrich von Schiller · Mensch, männlich, land: Deutschland, aus D/A/CH, verstorben, bereich: Literatur, geboren: 1759
+- `wer-gk-0061` **William Shakespeare** (leicht) · gilt auch: Shakespeare · Mensch, männlich, land: England, nicht aus D/A/CH, verstorben, bereich: Literatur, geboren: 1564
+- `wer-gk-0062` **Heinrich Heine** (schwer) · gilt auch: Heine · Mensch, männlich, land: Deutschland, aus D/A/CH, verstorben, bereich: Literatur, geboren: 1797
+- `wer-gk-0063` **Thomas Mann** (mittel) · Mensch, männlich, land: Deutschland, aus D/A/CH, verstorben, bereich: Literatur, geboren: 1875
+- `wer-gk-0065` **Bertolt Brecht** (mittel) · gilt auch: Brecht · Mensch, männlich, land: Deutschland, aus D/A/CH, verstorben, bereich: Literatur, geboren: 1898
+- `wer-gk-0066` **Hermann Hesse** (schwer) · gilt auch: Hesse · Mensch, männlich, land: Deutschland, aus D/A/CH, verstorben, bereich: Literatur, geboren: 1877
+- `wer-gk-0067` **Erich Kästner** (mittel) · gilt auch: Kästner · Mensch, männlich, land: Deutschland, aus D/A/CH, verstorben, bereich: Literatur, geboren: 1899
+- `wer-gk-0068` **Wilhelm Busch** (mittel) · gilt auch: Busch · Mensch, männlich, land: Deutschland, aus D/A/CH, verstorben, bereich: Literatur, geboren: 1832
+- `wer-gk-0069` **Karl May** (mittel) · Mensch, männlich, land: Deutschland, aus D/A/CH, verstorben, bereich: Literatur, geboren: 1842
+- `wer-gk-0070` **Hans Christian Andersen** (mittel) · gilt auch: Andersen · Mensch, männlich, land: Dänemark, nicht aus D/A/CH, verstorben, bereich: Literatur, geboren: 1805
+- `wer-gk-0071` **Astrid Lindgren** (leicht) · gilt auch: Lindgren · Mensch, weiblich, land: Schweden, nicht aus D/A/CH, verstorben, bereich: Literatur, geboren: 1907
+- `wer-gk-0072` **Agatha Christie** (mittel) · gilt auch: Christie · Mensch, weiblich, land: England, nicht aus D/A/CH, verstorben, bereich: Literatur, geboren: 1890
+- `wer-gk-0073` **Jane Austen** (schwer) · gilt auch: Austen · Mensch, weiblich, land: England, nicht aus D/A/CH, verstorben, bereich: Literatur, geboren: 1775
+- `wer-gk-0074` **Charles Dickens** (mittel) · gilt auch: Dickens · Mensch, männlich, land: England, nicht aus D/A/CH, verstorben, bereich: Literatur, geboren: 1812
+- `wer-gk-0075` **Mark Twain** (mittel) · gilt auch: Twain · Mensch, männlich, land: USA, nicht aus D/A/CH, verstorben, bereich: Literatur, geboren: 1835
+- `wer-gk-0076` **Ernest Hemingway** (mittel) · gilt auch: Hemingway · Mensch, männlich, land: USA, nicht aus D/A/CH, verstorben, bereich: Literatur, geboren: 1899
+- `wer-gk-0077` **Leo Tolstoi** (schwer) · gilt auch: Tolstoi, Lew Tolstoi · Mensch, männlich, land: Russland, nicht aus D/A/CH, verstorben, bereich: Literatur, geboren: 1828
+- `wer-gk-0078` **Dante Alighieri** (schwer) · gilt auch: Dante · Mensch, männlich, land: Italien, nicht aus D/A/CH, verstorben, bereich: Literatur, geboren: 1265
+- `wer-gk-0082` **Aristoteles** (mittel) · Mensch, männlich, land: Griechenland, nicht aus D/A/CH, verstorben, bereich: Philosophie, geboren: -384
+- `wer-gk-0084` **Immanuel Kant** (mittel) · gilt auch: Kant · Mensch, männlich, land: Deutschland, aus D/A/CH, verstorben, bereich: Philosophie, geboren: 1724
+- `wer-gk-0085` **Karl Marx** (mittel) · gilt auch: Marx · Mensch, männlich, land: Deutschland, aus D/A/CH, verstorben, bereich: Philosophie, geboren: 1818
+- `wer-gk-0086` **Friedrich Nietzsche** (schwer) · gilt auch: Nietzsche · Mensch, männlich, land: Deutschland, aus D/A/CH, verstorben, bereich: Philosophie, geboren: 1844
+- `wer-gk-0087` **Martin Luther** (leicht) · gilt auch: Luther · Mensch, männlich, land: Deutschland, aus D/A/CH, verstorben, bereich: Religion, geboren: 1483
+- `wer-gk-0089` **Julius Caesar** (leicht) · gilt auch: Caesar · Mensch, männlich, land: Römisches Reich, nicht aus D/A/CH, verstorben, bereich: Herrschaft & Politik, geboren: -100
+- `wer-gk-0090` **Kleopatra** (leicht) · gilt auch: Cleopatra · Mensch, weiblich, land: Ägypten, nicht aus D/A/CH, verstorben, bereich: Herrschaft & Politik, geboren: -69
+- `wer-gk-0092` **Kaiser Augustus** (schwer) · gilt auch: Augustus, Octavian · Mensch, männlich, land: Römisches Reich, nicht aus D/A/CH, verstorben, bereich: Herrschaft & Politik, geboren: -63
+- `wer-gk-0093` **Kaiser Nero** (mittel) · gilt auch: Nero · Mensch, männlich, land: Römisches Reich, nicht aus D/A/CH, verstorben, bereich: Herrschaft & Politik, geboren: 37
+- `wer-gk-0100` **Heinrich VIII.** (mittel) · gilt auch: Heinrich der Achte, Henry VIII · Mensch, männlich, land: England, nicht aus D/A/CH, verstorben, bereich: Herrschaft & Politik, geboren: 1491
+- `wer-gk-0101` **Elisabeth I.** (schwer) · gilt auch: Elizabeth I, Elisabeth die Erste · Mensch, weiblich, land: England, nicht aus D/A/CH, verstorben, bereich: Herrschaft & Politik, geboren: 1533
+- `wer-gk-0102` **Ludwig XIV.** (mittel) · gilt auch: Sonnenkönig, Ludwig der Vierzehnte, Louis XIV · Mensch, männlich, land: Frankreich, nicht aus D/A/CH, verstorben, bereich: Herrschaft & Politik, geboren: 1638
+- `wer-gk-0104` **Maria Theresia** (mittel) · Mensch, weiblich, land: Österreich, aus D/A/CH, verstorben, bereich: Herrschaft & Politik, geboren: 1717
+- `wer-gk-0105` **Katharina die Große** (schwer) · gilt auch: Katharina II. · Mensch, weiblich, land: Russland, nicht aus D/A/CH, verstorben, bereich: Herrschaft & Politik, geboren: 1729
+- `wer-gk-0107` **Napoleon Bonaparte** (leicht) · gilt auch: Napoleon, Bonaparte · Mensch, männlich, land: Frankreich, nicht aus D/A/CH, verstorben, bereich: Herrschaft & Politik, geboren: 1769
+- `wer-gk-0108` **Queen Victoria** (mittel) · gilt auch: Königin Victoria, Victoria · Mensch, weiblich, land: England, nicht aus D/A/CH, verstorben, bereich: Herrschaft & Politik, geboren: 1819
+- `wer-gk-0109` **Kaiserin Sisi** (leicht) · gilt auch: Sisi, Sissi, Kaiserin Elisabeth · Mensch, weiblich, land: Österreich, aus D/A/CH, verstorben, bereich: Herrschaft & Politik, geboren: 1837
+- `wer-gk-0110` **König Ludwig II.** (mittel) · gilt auch: Ludwig II, Märchenkönig, Kini · Mensch, männlich, land: Deutschland, aus D/A/CH, verstorben, bereich: Herrschaft & Politik, geboren: 1845
+- `wer-gk-0111` **Kaiser Wilhelm II.** (mittel) · gilt auch: Wilhelm II, Wilhelm der Zweite · Mensch, männlich, land: Deutschland, aus D/A/CH, verstorben, bereich: Herrschaft & Politik, geboren: 1859
+- `wer-gk-0112` **Otto von Bismarck** (mittel) · gilt auch: Bismarck · Mensch, männlich, land: Deutschland, aus D/A/CH, verstorben, bereich: Herrschaft & Politik, geboren: 1815
+- `wer-gk-0113` **George Washington** (mittel) · gilt auch: Washington · Mensch, männlich, land: USA, nicht aus D/A/CH, verstorben, bereich: Herrschaft & Politik, geboren: 1732
+- `wer-gk-0114` **Abraham Lincoln** (leicht) · gilt auch: Lincoln · Mensch, männlich, land: USA, nicht aus D/A/CH, verstorben, bereich: Herrschaft & Politik, geboren: 1809
+- `wer-gk-0115` **John F. Kennedy** (leicht) · gilt auch: Kennedy, JFK · Mensch, männlich, land: USA, nicht aus D/A/CH, verstorben, bereich: Herrschaft & Politik, geboren: 1917
+- `wer-gk-0116` **Winston Churchill** (leicht) · gilt auch: Churchill · Mensch, männlich, land: England, nicht aus D/A/CH, verstorben, bereich: Herrschaft & Politik, geboren: 1874
+- `wer-gk-0117` **Konrad Adenauer** (mittel) · gilt auch: Adenauer · Mensch, männlich, land: Deutschland, aus D/A/CH, verstorben, bereich: Herrschaft & Politik, geboren: 1876
+- `wer-gk-0118` **Ludwig Erhard** (schwer) · gilt auch: Erhard · Mensch, männlich, land: Deutschland, aus D/A/CH, verstorben, bereich: Herrschaft & Politik, geboren: 1897
+- `wer-gk-0119` **Willy Brandt** (mittel) · gilt auch: Brandt · Mensch, männlich, land: Deutschland, aus D/A/CH, verstorben, bereich: Herrschaft & Politik, geboren: 1913
+- `wer-gk-0120` **Helmut Schmidt** (mittel) · Mensch, männlich, land: Deutschland, aus D/A/CH, verstorben, bereich: Herrschaft & Politik, geboren: 1918
+- `wer-gk-0121` **Helmut Kohl** (leicht) · gilt auch: Kohl · Mensch, männlich, land: Deutschland, aus D/A/CH, verstorben, bereich: Herrschaft & Politik, geboren: 1930
+- `wer-gk-0122` **Michail Gorbatschow** (mittel) · gilt auch: Gorbatschow, Gorbi · Mensch, männlich, land: Russland, nicht aus D/A/CH, verstorben, bereich: Herrschaft & Politik, geboren: 1931
+- `wer-gk-0123` **Mahatma Gandhi** (leicht) · gilt auch: Gandhi · Mensch, männlich, land: Indien, nicht aus D/A/CH, verstorben, bereich: Gesellschaft, geboren: 1869
+- `wer-gk-0124` **Martin Luther King** (leicht) · gilt auch: Martin Luther King Jr., MLK · Mensch, männlich, land: USA, nicht aus D/A/CH, verstorben, bereich: Gesellschaft, geboren: 1929
+- `wer-gk-0125` **Nelson Mandela** (leicht) · gilt auch: Mandela · Mensch, männlich, land: Südafrika, nicht aus D/A/CH, verstorben, bereich: Gesellschaft, geboren: 1918
+- `wer-gk-0126` **Rosa Parks** (schwer) · gilt auch: Parks · Mensch, weiblich, land: USA, nicht aus D/A/CH, verstorben, bereich: Gesellschaft, geboren: 1913
+- `wer-gk-0127` **Sophie Scholl** (mittel) · gilt auch: Scholl · Mensch, weiblich, land: Deutschland, aus D/A/CH, verstorben, bereich: Gesellschaft, geboren: 1921
+- `wer-gk-0128` **Claus von Stauffenberg** (mittel) · gilt auch: Stauffenberg, Claus Schenk Graf von Stauffenberg · Mensch, männlich, land: Deutschland, aus D/A/CH, verstorben, bereich: Gesellschaft, geboren: 1907
+- `wer-gk-0129` **Florence Nightingale** (schwer) · gilt auch: Nightingale · Mensch, weiblich, land: England, nicht aus D/A/CH, verstorben, bereich: Gesellschaft, geboren: 1820
+- `wer-gk-0130` **Sebastian Kneipp** (schwer) · gilt auch: Kneipp, Pfarrer Kneipp · Mensch, männlich, land: Deutschland, aus D/A/CH, verstorben, bereich: Gesellschaft, geboren: 1821
+- `wer-gk-0132` **Marco Polo** (mittel) · Mensch, männlich, land: Italien, nicht aus D/A/CH, verstorben, bereich: Entdeckung, geboren: 1254
+- `wer-gk-0135` **James Cook** (mittel) · gilt auch: Captain Cook, Kapitän Cook · Mensch, männlich, land: England, nicht aus D/A/CH, verstorben, bereich: Entdeckung, geboren: 1728
+- `wer-gk-0136` **Roald Amundsen** (schwer) · gilt auch: Amundsen · Mensch, männlich, land: Norwegen, nicht aus D/A/CH, verstorben, bereich: Entdeckung, geboren: 1872
+- `wer-gk-0137` **Amelia Earhart** (schwer) · gilt auch: Earhart · Mensch, weiblich, land: USA, nicht aus D/A/CH, verstorben, bereich: Entdeckung, geboren: 1897
+- `wer-gk-0138` **Neil Armstrong** (leicht) · gilt auch: Armstrong · Mensch, männlich, land: USA, nicht aus D/A/CH, verstorben, bereich: Entdeckung, geboren: 1930
+- `wer-gk-0139` **Juri Gagarin** (mittel) · gilt auch: Gagarin, Yuri Gagarin · Mensch, männlich, land: Russland, nicht aus D/A/CH, verstorben, bereich: Entdeckung, geboren: 1934
+- `wer-gk-0140` **Max Schmeling** (schwer) · gilt auch: Schmeling · Mensch, männlich, land: Deutschland, aus D/A/CH, verstorben, bereich: Sport, geboren: 1905
+- `wer-gk-0141` **Jesse Owens** (schwer) · gilt auch: Owens · Mensch, männlich, land: USA, nicht aus D/A/CH, verstorben, bereich: Sport, geboren: 1913
+
+## Figuren aus Film, Buch & Märchen (`figuren`, 199 Begriffe: 68 leicht, 121 mittel, 10 schwer)
+
+### Unsicher (2)
+
+- `wer-fi-0022` **Frankensteins Monster** (mittel) · gilt auch: Frankenstein, Frankenstein-Monster · männlich, art: Fabelwesen, herkunft: Buch, nicht gezeichnet, nicht vor allem für Kinder, keine besonderen Kräfte · **unsicher:** „Frankenstein“ ist eigentlich der Erschaffer
+- `wer-fi-0097` **Baron Münchhausen** (mittel) · gilt auch: Münchhausen, Lügenbaron · männlich, art: Mensch, herkunft: Buch, nicht gezeichnet, nicht vor allem für Kinder, keine besonderen Kräfte · **unsicher:** beruht auf einer echten Person
+
+### Übrige
+
+- `wer-fi-0001` **Harry Potter** (leicht) · gilt auch: Harry · männlich, art: Mensch, herkunft: Buch, nicht gezeichnet, für Kinder, besondere Kräfte
+- `wer-fi-0002` **Hermine Granger** (leicht) · gilt auch: Hermine, Hermione · weiblich, art: Mensch, herkunft: Buch, nicht gezeichnet, für Kinder, besondere Kräfte
+- `wer-fi-0003` **Ron Weasley** (mittel) · gilt auch: Ron · männlich, art: Mensch, herkunft: Buch, nicht gezeichnet, für Kinder, besondere Kräfte
+- `wer-fi-0004` **Albus Dumbledore** (mittel) · gilt auch: Dumbledore · männlich, art: Mensch, herkunft: Buch, nicht gezeichnet, für Kinder, besondere Kräfte
+- `wer-fi-0005` **Lord Voldemort** (mittel) · gilt auch: Voldemort, Tom Riddle, Du-weißt-schon-wer · männlich, art: Mensch, herkunft: Buch, nicht gezeichnet, für Kinder, besondere Kräfte
+- `wer-fi-0006` **Dobby** (mittel) · gilt auch: Dobby der Hauself · männlich, art: Fabelwesen, herkunft: Buch, nicht gezeichnet, für Kinder, besondere Kräfte
+- `wer-fi-0007` **Frodo Beutlin** (mittel) · gilt auch: Frodo, Frodo Baggins · männlich, art: Fabelwesen, herkunft: Buch, nicht gezeichnet, nicht vor allem für Kinder, keine besonderen Kräfte
+- `wer-fi-0008` **Bilbo Beutlin** (mittel) · gilt auch: Bilbo, Bilbo Baggins · männlich, art: Fabelwesen, herkunft: Buch, nicht gezeichnet, nicht vor allem für Kinder, keine besonderen Kräfte
+- `wer-fi-0009` **Gandalf** (leicht) · gilt auch: Gandalf der Graue, Gandalf der Weiße · männlich, art: Fabelwesen, herkunft: Buch, nicht gezeichnet, nicht vor allem für Kinder, besondere Kräfte
+- `wer-fi-0010` **Gollum** (leicht) · gilt auch: Sméagol · männlich, art: Fabelwesen, herkunft: Buch, nicht gezeichnet, nicht vor allem für Kinder, keine besonderen Kräfte
+- `wer-fi-0011` **Darth Vader** (leicht) · gilt auch: Vader, Anakin Skywalker · männlich, art: Mensch, herkunft: Film, nicht gezeichnet, nicht vor allem für Kinder, besondere Kräfte
+- `wer-fi-0012` **Luke Skywalker** (leicht) · gilt auch: Luke · männlich, art: Mensch, herkunft: Film, nicht gezeichnet, nicht vor allem für Kinder, besondere Kräfte
+- `wer-fi-0013` **Prinzessin Leia** (mittel) · gilt auch: Leia, Leia Organa · weiblich, art: Mensch, herkunft: Film, nicht gezeichnet, nicht vor allem für Kinder, besondere Kräfte
+- `wer-fi-0014` **Han Solo** (mittel) · gilt auch: Solo · männlich, art: Mensch, herkunft: Film, nicht gezeichnet, nicht vor allem für Kinder, keine besonderen Kräfte
+- `wer-fi-0015` **Yoda** (leicht) · gilt auch: Meister Yoda · männlich, art: Fabelwesen, herkunft: Film, nicht gezeichnet, nicht vor allem für Kinder, besondere Kräfte
+- `wer-fi-0016` **Chewbacca** (mittel) · gilt auch: Chewie · männlich, art: Fabelwesen, herkunft: Film, nicht gezeichnet, nicht vor allem für Kinder, keine besonderen Kräfte
+- `wer-fi-0017` **R2-D2** (mittel) · gilt auch: Artoo · art: Roboter, herkunft: Film, nicht gezeichnet, nicht vor allem für Kinder, keine besonderen Kräfte
+- `wer-fi-0018` **James Bond** (leicht) · gilt auch: Bond, 007 · männlich, art: Mensch, herkunft: Buch, nicht gezeichnet, nicht vor allem für Kinder, keine besonderen Kräfte
+- `wer-fi-0019` **Indiana Jones** (leicht) · gilt auch: Indy · männlich, art: Mensch, herkunft: Film, nicht gezeichnet, nicht vor allem für Kinder, keine besonderen Kräfte
+- `wer-fi-0020` **Sherlock Holmes** (leicht) · gilt auch: Holmes, Sherlock · männlich, art: Mensch, herkunft: Buch, nicht gezeichnet, nicht vor allem für Kinder, keine besonderen Kräfte
+- `wer-fi-0021` **Graf Dracula** (leicht) · gilt auch: Dracula · männlich, art: Fabelwesen, herkunft: Buch, nicht gezeichnet, nicht vor allem für Kinder, besondere Kräfte
+- `wer-fi-0023` **King Kong** (mittel) · gilt auch: Kong · männlich, art: Tier, herkunft: Film, nicht gezeichnet, nicht vor allem für Kinder, keine besonderen Kräfte
+- `wer-fi-0024` **Godzilla** (mittel) · männlich, art: Fabelwesen, herkunft: Film, nicht gezeichnet, nicht vor allem für Kinder, besondere Kräfte
+- `wer-fi-0025` **E.T.** (mittel) · gilt auch: E.T. der Außerirdische · männlich, art: Fabelwesen, herkunft: Film, nicht gezeichnet, für Kinder, besondere Kräfte
+- `wer-fi-0026` **Terminator** (mittel) · gilt auch: T-800 · männlich, art: Roboter, herkunft: Film, nicht gezeichnet, nicht vor allem für Kinder, besondere Kräfte
+- `wer-fi-0027` **Rocky Balboa** (mittel) · gilt auch: Rocky · männlich, art: Mensch, herkunft: Film, nicht gezeichnet, nicht vor allem für Kinder, keine besonderen Kräfte
+- `wer-fi-0028` **Forrest Gump** (mittel) · gilt auch: Forrest · männlich, art: Mensch, herkunft: Film, nicht gezeichnet, nicht vor allem für Kinder, keine besonderen Kräfte
+- `wer-fi-0029` **Jack Sparrow** (leicht) · gilt auch: Captain Jack Sparrow, Käpt'n Jack Sparrow · männlich, art: Mensch, herkunft: Film, nicht gezeichnet, nicht vor allem für Kinder, keine besonderen Kräfte
+- `wer-fi-0030` **Mr. Bean** (leicht) · gilt auch: Mister Bean, Bean · männlich, art: Mensch, herkunft: Serie, nicht gezeichnet, nicht vor allem für Kinder, keine besonderen Kräfte
+- `wer-fi-0031` **Sheldon Cooper** (mittel) · gilt auch: Sheldon · männlich, art: Mensch, herkunft: Serie, nicht gezeichnet, nicht vor allem für Kinder, keine besonderen Kräfte
+- `wer-fi-0032` **Walter White** (mittel) · gilt auch: Heisenberg · männlich, art: Mensch, herkunft: Serie, nicht gezeichnet, nicht vor allem für Kinder, keine besonderen Kräfte
+- `wer-fi-0033` **Jon Snow** (mittel) · männlich, art: Mensch, herkunft: Buch, nicht gezeichnet, nicht vor allem für Kinder, keine besonderen Kräfte
+- `wer-fi-0034` **Daenerys Targaryen** (schwer) · gilt auch: Daenerys, Khaleesi, Mutter der Drachen · weiblich, art: Mensch, herkunft: Buch, nicht gezeichnet, nicht vor allem für Kinder, besondere Kräfte
+- `wer-fi-0035` **Elfi (Stranger Things)** (schwer) · gilt auch: Elfi, Eleven, Elf · weiblich, art: Mensch, herkunft: Serie, nicht gezeichnet, nicht vor allem für Kinder, besondere Kräfte
+- `wer-fi-0036` **Mr. Spock** (mittel) · gilt auch: Spock · männlich, art: Fabelwesen, herkunft: Serie, nicht gezeichnet, nicht vor allem für Kinder, besondere Kräfte
+- `wer-fi-0037` **Captain Kirk** (mittel) · gilt auch: Kirk, James T. Kirk · männlich, art: Mensch, herkunft: Serie, nicht gezeichnet, nicht vor allem für Kinder, keine besonderen Kräfte
+- `wer-fi-0038` **Alf** (mittel) · männlich, art: Fabelwesen, herkunft: Serie, nicht gezeichnet, nicht vor allem für Kinder, keine besonderen Kräfte
+- `wer-fi-0039` **Katniss Everdeen** (mittel) · gilt auch: Katniss · weiblich, art: Mensch, herkunft: Buch, nicht gezeichnet, nicht vor allem für Kinder, keine besonderen Kräfte
+- `wer-fi-0040` **Edward Cullen** (schwer) · gilt auch: Edward · männlich, art: Fabelwesen, herkunft: Buch, nicht gezeichnet, nicht vor allem für Kinder, besondere Kräfte
+- `wer-fi-0041` **Shrek** (leicht) · männlich, art: Fabelwesen, herkunft: Film, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0042` **Nemo** (leicht) · männlich, art: Tier, herkunft: Film, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0043` **Dorie** (mittel) · gilt auch: Dory · weiblich, art: Tier, herkunft: Film, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0044` **Simba** (leicht) · männlich, art: Tier, herkunft: Film, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0045` **Pumbaa** (mittel) · gilt auch: Pumba · männlich, art: Tier, herkunft: Film, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0046` **Timon** (mittel) · männlich, art: Tier, herkunft: Film, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0047` **Elsa** (leicht) · gilt auch: Eiskönigin, Königin Elsa · weiblich, art: Mensch, herkunft: Film, gezeichnet/animiert, für Kinder, besondere Kräfte
+- `wer-fi-0048` **Olaf** (mittel) · gilt auch: Olaf der Schneemann · männlich, art: Fabelwesen, herkunft: Film, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0049` **Arielle** (leicht) · gilt auch: Arielle die Meerjungfrau, Ariel · weiblich, art: Fabelwesen, herkunft: Film, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0050` **Stitch** (mittel) · männlich, art: Fabelwesen, herkunft: Film, gezeichnet/animiert, für Kinder, besondere Kräfte
+- `wer-fi-0051` **Gru** (mittel) · männlich, art: Mensch, herkunft: Film, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0052` **Woody** (mittel) · gilt auch: Sheriff Woody · männlich, art: Spielzeug, herkunft: Film, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0053` **Buzz Lightyear** (mittel) · gilt auch: Buzz · männlich, art: Spielzeug, herkunft: Film, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0054` **Lightning McQueen** (mittel) · gilt auch: McQueen · männlich, art: Fahrzeug, herkunft: Film, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0055` **Wall-E** (mittel) · männlich, art: Roboter, herkunft: Film, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0056` **Mulan** (mittel) · weiblich, art: Mensch, herkunft: Sage, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0057` **Aladdin** (leicht) · männlich, art: Mensch, herkunft: Märchen, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0058` **Dschinni** (mittel) · gilt auch: Flaschengeist, Dschinn, Genie · männlich, art: Fabelwesen, herkunft: Märchen, gezeichnet/animiert, für Kinder, besondere Kräfte
+- `wer-fi-0059` **Bambi** (leicht) · männlich, art: Tier, herkunft: Buch, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0060` **Dumbo** (leicht) · männlich, art: Tier, herkunft: Film, gezeichnet/animiert, für Kinder, besondere Kräfte
+- `wer-fi-0061` **Balu** (leicht) · gilt auch: Baloo, Balu der Bär · männlich, art: Tier, herkunft: Buch, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0062` **Mogli** (leicht) · gilt auch: Mowgli · männlich, art: Mensch, herkunft: Buch, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0063` **Shir Khan** (mittel) · gilt auch: Shere Khan · männlich, art: Tier, herkunft: Buch, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0064` **Schneewittchen** (leicht) · weiblich, art: Mensch, herkunft: Märchen, nicht gezeichnet, für Kinder, keine besonderen Kräfte
+- `wer-fi-0065` **Aschenputtel** (leicht) · gilt auch: Cinderella · weiblich, art: Mensch, herkunft: Märchen, nicht gezeichnet, für Kinder, keine besonderen Kräfte
+- `wer-fi-0066` **Rotkäppchen** (leicht) · weiblich, art: Mensch, herkunft: Märchen, nicht gezeichnet, für Kinder, keine besonderen Kräfte
+- `wer-fi-0067` **Der böse Wolf** (mittel) · gilt auch: böser Wolf · männlich, art: Tier, herkunft: Märchen, nicht gezeichnet, für Kinder, keine besonderen Kräfte
+- `wer-fi-0068` **Dornröschen** (leicht) · weiblich, art: Mensch, herkunft: Märchen, nicht gezeichnet, für Kinder, keine besonderen Kräfte
+- `wer-fi-0069` **Rapunzel** (leicht) · weiblich, art: Mensch, herkunft: Märchen, nicht gezeichnet, für Kinder, keine besonderen Kräfte
+- `wer-fi-0070` **Hänsel** (mittel) · männlich, art: Mensch, herkunft: Märchen, nicht gezeichnet, für Kinder, keine besonderen Kräfte
+- `wer-fi-0071` **Gretel** (mittel) · weiblich, art: Mensch, herkunft: Märchen, nicht gezeichnet, für Kinder, keine besonderen Kräfte
+- `wer-fi-0072` **Rumpelstilzchen** (leicht) · männlich, art: Fabelwesen, herkunft: Märchen, nicht gezeichnet, für Kinder, besondere Kräfte
+- `wer-fi-0073` **Frau Holle** (mittel) · weiblich, art: Fabelwesen, herkunft: Märchen, nicht gezeichnet, für Kinder, besondere Kräfte
+- `wer-fi-0074` **Der Froschkönig** (mittel) · männlich, art: Tier, herkunft: Märchen, nicht gezeichnet, für Kinder, keine besonderen Kräfte
+- `wer-fi-0075` **Der gestiefelte Kater** (mittel) · gilt auch: gestiefelter Kater · männlich, art: Tier, herkunft: Märchen, nicht gezeichnet, für Kinder, keine besonderen Kräfte
+- `wer-fi-0076` **Pinocchio** (leicht) · männlich, art: Fabelwesen, herkunft: Buch, nicht gezeichnet, für Kinder, keine besonderen Kräfte
+- `wer-fi-0077` **Peter Pan** (leicht) · männlich, art: Mensch, herkunft: Buch, nicht gezeichnet, für Kinder, besondere Kräfte
+- `wer-fi-0078` **Tinker Bell** (mittel) · weiblich, art: Fabelwesen, herkunft: Buch, nicht gezeichnet, für Kinder, besondere Kräfte
+- `wer-fi-0079` **Captain Hook** (mittel) · gilt auch: Käpt'n Hook, Kapitän Hook, Hook · männlich, art: Mensch, herkunft: Buch, nicht gezeichnet, für Kinder, keine besonderen Kräfte
+- `wer-fi-0080` **Alice im Wunderland** (mittel) · gilt auch: Alice · weiblich, art: Mensch, herkunft: Buch, nicht gezeichnet, für Kinder, keine besonderen Kräfte
+- `wer-fi-0081` **Der kleine Prinz** (mittel) · gilt auch: kleiner Prinz · männlich, art: Mensch, herkunft: Buch, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0082` **Der Weihnachtsmann** (leicht) · gilt auch: Santa Claus · männlich, art: Fabelwesen, herkunft: Brauchtum, nicht gezeichnet, für Kinder, besondere Kräfte
+- `wer-fi-0083` **Der Osterhase** (leicht) · männlich, art: Tier, herkunft: Brauchtum, nicht gezeichnet, für Kinder, keine besonderen Kräfte
+- `wer-fi-0084` **Die Zahnfee** (mittel) · weiblich, art: Fabelwesen, herkunft: Brauchtum, nicht gezeichnet, für Kinder, besondere Kräfte
+- `wer-fi-0085` **Rudolph mit der roten Nase** (mittel) · gilt auch: Rudolph, Rudolf, Rudolf das Rentier · männlich, art: Tier, herkunft: Lied, gezeichnet/animiert, für Kinder, besondere Kräfte
+- `wer-fi-0086` **Robin Hood** (leicht) · männlich, art: Mensch, herkunft: Sage, nicht gezeichnet, nicht vor allem für Kinder, keine besonderen Kräfte
+- `wer-fi-0087` **König Artus** (mittel) · gilt auch: Artus, King Arthur · männlich, art: Mensch, herkunft: Sage, nicht gezeichnet, nicht vor allem für Kinder, keine besonderen Kräfte
+- `wer-fi-0088` **Merlin** (mittel) · gilt auch: Zauberer Merlin · männlich, art: Mensch, herkunft: Sage, nicht gezeichnet, nicht vor allem für Kinder, besondere Kräfte
+- `wer-fi-0089` **Wilhelm Tell** (mittel) · gilt auch: Tell · männlich, art: Mensch, herkunft: Sage, nicht gezeichnet, nicht vor allem für Kinder, keine besonderen Kräfte
+- `wer-fi-0090` **Herkules** (mittel) · gilt auch: Herakles, Hercules · männlich, art: Fabelwesen, herkunft: Sage, nicht gezeichnet, nicht vor allem für Kinder, besondere Kräfte
+- `wer-fi-0091` **Zeus** (mittel) · männlich, art: Fabelwesen, herkunft: Sage, nicht gezeichnet, nicht vor allem für Kinder, besondere Kräfte
+- `wer-fi-0092` **Medusa** (mittel) · weiblich, art: Fabelwesen, herkunft: Sage, nicht gezeichnet, nicht vor allem für Kinder, besondere Kräfte
+- `wer-fi-0093` **Odysseus** (mittel) · männlich, art: Mensch, herkunft: Sage, nicht gezeichnet, nicht vor allem für Kinder, keine besonderen Kräfte
+- `wer-fi-0094` **Thor** (mittel) · männlich, art: Fabelwesen, herkunft: Sage, nicht gezeichnet, nicht vor allem für Kinder, besondere Kräfte
+- `wer-fi-0095` **Rübezahl** (schwer) · männlich, art: Fabelwesen, herkunft: Sage, nicht gezeichnet, für Kinder, besondere Kräfte
+- `wer-fi-0096` **Till Eulenspiegel** (mittel) · gilt auch: Eulenspiegel · männlich, art: Mensch, herkunft: Sage, nicht gezeichnet, nicht vor allem für Kinder, keine besonderen Kräfte
+- `wer-fi-0098` **Das Ungeheuer von Loch Ness** (mittel) · gilt auch: Nessie, Loch Ness Monster · art: Fabelwesen, herkunft: Sage, nicht gezeichnet, nicht vor allem für Kinder, keine besonderen Kräfte
+- `wer-fi-0099` **Superman** (leicht) · gilt auch: Clark Kent · männlich, art: Fabelwesen, herkunft: Comic, gezeichnet/animiert, nicht vor allem für Kinder, besondere Kräfte
+- `wer-fi-0100` **Batman** (leicht) · gilt auch: Bruce Wayne · männlich, art: Mensch, herkunft: Comic, gezeichnet/animiert, nicht vor allem für Kinder, keine besonderen Kräfte
+- `wer-fi-0101` **Spider-Man** (leicht) · gilt auch: Peter Parker · männlich, art: Mensch, herkunft: Comic, gezeichnet/animiert, nicht vor allem für Kinder, besondere Kräfte
+- `wer-fi-0102` **Wonder Woman** (mittel) · weiblich, art: Fabelwesen, herkunft: Comic, gezeichnet/animiert, nicht vor allem für Kinder, besondere Kräfte
+- `wer-fi-0103` **Iron Man** (mittel) · gilt auch: Tony Stark · männlich, art: Mensch, herkunft: Comic, gezeichnet/animiert, nicht vor allem für Kinder, keine besonderen Kräfte
+- `wer-fi-0104` **Hulk** (mittel) · gilt auch: Bruce Banner, der unglaubliche Hulk · männlich, art: Mensch, herkunft: Comic, gezeichnet/animiert, nicht vor allem für Kinder, besondere Kräfte
+- `wer-fi-0105` **Captain America** (mittel) · gilt auch: Steve Rogers · männlich, art: Mensch, herkunft: Comic, gezeichnet/animiert, nicht vor allem für Kinder, besondere Kräfte
+- `wer-fi-0106` **Der Joker** (mittel) · männlich, art: Mensch, herkunft: Comic, gezeichnet/animiert, nicht vor allem für Kinder, keine besonderen Kräfte
+- `wer-fi-0107` **Catwoman** (schwer) · weiblich, art: Mensch, herkunft: Comic, gezeichnet/animiert, nicht vor allem für Kinder, keine besonderen Kräfte
+- `wer-fi-0108` **Asterix** (leicht) · männlich, art: Mensch, herkunft: Comic, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0109` **Obelix** (leicht) · männlich, art: Mensch, herkunft: Comic, gezeichnet/animiert, für Kinder, besondere Kräfte
+- `wer-fi-0110` **Idefix** (mittel) · männlich, art: Tier, herkunft: Comic, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0111` **Miraculix** (mittel) · männlich, art: Mensch, herkunft: Comic, gezeichnet/animiert, für Kinder, besondere Kräfte
+- `wer-fi-0112` **Lucky Luke** (mittel) · männlich, art: Mensch, herkunft: Comic, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0113` **Tim (Tim und Struppi)** (mittel) · gilt auch: Tim, Tintin · männlich, art: Mensch, herkunft: Comic, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0114` **Papa Schlumpf** (mittel) · männlich, art: Fabelwesen, herkunft: Comic, gezeichnet/animiert, für Kinder, besondere Kräfte
+- `wer-fi-0115` **Schlumpfine** (mittel) · weiblich, art: Fabelwesen, herkunft: Comic, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0116` **Gargamel** (schwer) · männlich, art: Mensch, herkunft: Comic, gezeichnet/animiert, für Kinder, besondere Kräfte
+- `wer-fi-0117` **Micky Maus** (leicht) · gilt auch: Mickey Mouse, Micky, Mickey · männlich, art: Tier, herkunft: Zeichentrick, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0118` **Minnie Maus** (mittel) · gilt auch: Minnie Mouse, Minnie · weiblich, art: Tier, herkunft: Zeichentrick, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0119` **Donald Duck** (leicht) · gilt auch: Donald · männlich, art: Tier, herkunft: Zeichentrick, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0120` **Daisy Duck** (mittel) · gilt auch: Daisy · weiblich, art: Tier, herkunft: Zeichentrick, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0121` **Dagobert Duck** (leicht) · gilt auch: Dagobert, Onkel Dagobert, Scrooge McDuck · männlich, art: Tier, herkunft: Comic, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0122` **Goofy** (leicht) · männlich, art: Tier, herkunft: Zeichentrick, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0123` **Pluto** (mittel) · gilt auch: Pluto der Hund · männlich, art: Tier, herkunft: Zeichentrick, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0124` **Bugs Bunny** (leicht) · männlich, art: Tier, herkunft: Zeichentrick, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0125` **Tweety** (mittel) · männlich, art: Tier, herkunft: Zeichentrick, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0126` **Tom (Tom und Jerry)** (mittel) · gilt auch: Tom · männlich, art: Tier, herkunft: Zeichentrick, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0127` **Jerry (Tom und Jerry)** (mittel) · gilt auch: Jerry · männlich, art: Tier, herkunft: Zeichentrick, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0128` **Scooby-Doo** (mittel) · gilt auch: Scooby · männlich, art: Tier, herkunft: Zeichentrick, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0129` **Fred Feuerstein** (mittel) · gilt auch: Fred, Feuerstein · männlich, art: Mensch, herkunft: Zeichentrick, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0130` **Paulchen Panther** (mittel) · gilt auch: Pink Panther, Der rosarote Panther, rosaroter Panther · männlich, art: Tier, herkunft: Zeichentrick, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0131` **Garfield** (leicht) · männlich, art: Tier, herkunft: Comic, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0132` **Snoopy** (leicht) · männlich, art: Tier, herkunft: Comic, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0133` **Charlie Brown** (mittel) · männlich, art: Mensch, herkunft: Comic, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0134` **Homer Simpson** (leicht) · gilt auch: Homer · männlich, art: Mensch, herkunft: Serie, gezeichnet/animiert, nicht vor allem für Kinder, keine besonderen Kräfte
+- `wer-fi-0135` **Marge Simpson** (mittel) · gilt auch: Marge · weiblich, art: Mensch, herkunft: Serie, gezeichnet/animiert, nicht vor allem für Kinder, keine besonderen Kräfte
+- `wer-fi-0136` **Bart Simpson** (leicht) · gilt auch: Bart · männlich, art: Mensch, herkunft: Serie, gezeichnet/animiert, nicht vor allem für Kinder, keine besonderen Kräfte
+- `wer-fi-0137` **Lisa Simpson** (mittel) · gilt auch: Lisa · weiblich, art: Mensch, herkunft: Serie, gezeichnet/animiert, nicht vor allem für Kinder, keine besonderen Kräfte
+- `wer-fi-0138` **SpongeBob Schwammkopf** (leicht) · gilt auch: SpongeBob · männlich, art: Tier, herkunft: Serie, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0139` **Patrick Star** (mittel) · gilt auch: Patrick · männlich, art: Tier, herkunft: Serie, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0140` **Peppa Wutz** (mittel) · gilt auch: Peppa Pig, Peppa · weiblich, art: Tier, herkunft: Serie, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0141` **Bob der Baumeister** (mittel) · gilt auch: Bob · männlich, art: Mensch, herkunft: Serie, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0142` **Feuerwehrmann Sam** (mittel) · gilt auch: Sam · männlich, art: Mensch, herkunft: Serie, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0143` **Thomas die kleine Lokomotive** (mittel) · gilt auch: Thomas die Lokomotive, Thomas · männlich, art: Fahrzeug, herkunft: Serie, nicht gezeichnet, für Kinder, keine besonderen Kräfte
+- `wer-fi-0144` **Shaun das Schaf** (mittel) · gilt auch: Shaun · männlich, art: Tier, herkunft: Serie, nicht gezeichnet, für Kinder, keine besonderen Kräfte
+- `wer-fi-0145` **Pikachu** (leicht) · art: Fabelwesen, herkunft: Videospiel, gezeichnet/animiert, für Kinder, besondere Kräfte
+- `wer-fi-0146` **Super Mario** (leicht) · gilt auch: Mario · männlich, art: Mensch, herkunft: Videospiel, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0147` **Luigi** (mittel) · männlich, art: Mensch, herkunft: Videospiel, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0148` **Prinzessin Peach** (mittel) · gilt auch: Peach · weiblich, art: Mensch, herkunft: Videospiel, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0149` **Bowser** (mittel) · männlich, art: Fabelwesen, herkunft: Videospiel, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0150` **Sonic** (mittel) · gilt auch: Sonic the Hedgehog · männlich, art: Tier, herkunft: Videospiel, gezeichnet/animiert, für Kinder, besondere Kräfte
+- `wer-fi-0151` **Pac-Man** (mittel) · art: Fabelwesen, herkunft: Videospiel, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0152` **Lara Croft** (mittel) · weiblich, art: Mensch, herkunft: Videospiel, gezeichnet/animiert, nicht vor allem für Kinder, keine besonderen Kräfte
+- `wer-fi-0153` **Link (Zelda)** (schwer) · gilt auch: Link · männlich, art: Mensch, herkunft: Videospiel, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0154` **Die Maus (Sendung mit der Maus)** (leicht) · gilt auch: Sendung mit der Maus, Maus aus der Sendung mit der Maus · art: Tier, herkunft: Serie, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0155` **Das Sandmännchen** (leicht) · gilt auch: Sandmann · männlich, art: Fabelwesen, herkunft: Serie, nicht gezeichnet, für Kinder, besondere Kräfte
+- `wer-fi-0156` **Bernd das Brot** (mittel) · gilt auch: Bernd · männlich, art: Fabelwesen, herkunft: Serie, nicht gezeichnet, für Kinder, keine besonderen Kräfte
+- `wer-fi-0157` **Kermit** (leicht) · gilt auch: Kermit der Frosch · männlich, art: Tier, herkunft: Serie, nicht gezeichnet, für Kinder, keine besonderen Kräfte
+- `wer-fi-0158` **Miss Piggy** (mittel) · gilt auch: Piggy · weiblich, art: Tier, herkunft: Serie, nicht gezeichnet, für Kinder, keine besonderen Kräfte
+- `wer-fi-0159` **Krümelmonster** (leicht) · gilt auch: Krümel, Cookie Monster · männlich, art: Fabelwesen, herkunft: Serie, nicht gezeichnet, für Kinder, keine besonderen Kräfte
+- `wer-fi-0160` **Ernie** (mittel) · männlich, art: Fabelwesen, herkunft: Serie, nicht gezeichnet, für Kinder, keine besonderen Kräfte
+- `wer-fi-0161` **Bert** (mittel) · männlich, art: Fabelwesen, herkunft: Serie, nicht gezeichnet, für Kinder, keine besonderen Kräfte
+- `wer-fi-0162` **Elmo** (mittel) · männlich, art: Fabelwesen, herkunft: Serie, nicht gezeichnet, für Kinder, keine besonderen Kräfte
+- `wer-fi-0163` **Graf Zahl** (mittel) · männlich, art: Fabelwesen, herkunft: Serie, nicht gezeichnet, für Kinder, keine besonderen Kräfte
+- `wer-fi-0164` **Biene Maja** (leicht) · gilt auch: Maja · weiblich, art: Tier, herkunft: Buch, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0165` **Willi (Biene Maja)** (mittel) · gilt auch: Willi · männlich, art: Tier, herkunft: Buch, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0166` **Pumuckl** (leicht) · gilt auch: Meister Eders Pumuckl · männlich, art: Fabelwesen, herkunft: Hörspiel, gezeichnet/animiert, für Kinder, besondere Kräfte
+- `wer-fi-0167` **Benjamin Blümchen** (leicht) · gilt auch: Benjamin · männlich, art: Tier, herkunft: Hörspiel, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0168` **Bibi Blocksberg** (leicht) · gilt auch: Bibi · weiblich, art: Mensch, herkunft: Hörspiel, gezeichnet/animiert, für Kinder, besondere Kräfte
+- `wer-fi-0169` **Pippi Langstrumpf** (leicht) · gilt auch: Pippi · weiblich, art: Mensch, herkunft: Buch, nicht gezeichnet, für Kinder, besondere Kräfte
+- `wer-fi-0170` **Michel aus Lönneberga** (mittel) · gilt auch: Michel · männlich, art: Mensch, herkunft: Buch, nicht gezeichnet, für Kinder, keine besonderen Kräfte
+- `wer-fi-0171` **Karlsson vom Dach** (schwer) · gilt auch: Karlsson · männlich, art: Fabelwesen, herkunft: Buch, nicht gezeichnet, für Kinder, besondere Kräfte
+- `wer-fi-0172` **Ronja Räubertochter** (mittel) · gilt auch: Ronja · weiblich, art: Mensch, herkunft: Buch, nicht gezeichnet, für Kinder, keine besonderen Kräfte
+- `wer-fi-0173` **Heidi** (leicht) · weiblich, art: Mensch, herkunft: Buch, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0174` **Nils Holgersson** (mittel) · gilt auch: Nils · männlich, art: Mensch, herkunft: Buch, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0175` **Wickie** (mittel) · gilt auch: Wickie und die starken Männer · männlich, art: Mensch, herkunft: Buch, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0176` **Findus** (mittel) · gilt auch: Kater Findus · männlich, art: Tier, herkunft: Buch, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0177` **Jim Knopf** (leicht) · männlich, art: Mensch, herkunft: Buch, nicht gezeichnet, für Kinder, keine besonderen Kräfte
+- `wer-fi-0178` **Das Sams** (mittel) · art: Fabelwesen, herkunft: Buch, nicht gezeichnet, für Kinder, besondere Kräfte
+- `wer-fi-0179` **Die kleine Hexe** (mittel) · weiblich, art: Mensch, herkunft: Buch, nicht gezeichnet, für Kinder, besondere Kräfte
+- `wer-fi-0180` **Räuber Hotzenplotz** (mittel) · gilt auch: Hotzenplotz · männlich, art: Mensch, herkunft: Buch, nicht gezeichnet, für Kinder, keine besonderen Kräfte
+- `wer-fi-0181` **Der Struwwelpeter** (mittel) · männlich, art: Mensch, herkunft: Buch, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0182` **Momo** (schwer) · weiblich, art: Mensch, herkunft: Buch, nicht gezeichnet, für Kinder, keine besonderen Kräfte
+- `wer-fi-0183` **Fuchur** (schwer) · gilt auch: Fuchur der Glücksdrache · männlich, art: Fabelwesen, herkunft: Buch, nicht gezeichnet, für Kinder, besondere Kräfte
+- `wer-fi-0184` **Tabaluga** (mittel) · männlich, art: Fabelwesen, herkunft: Musik, gezeichnet/animiert, für Kinder, besondere Kräfte
+- `wer-fi-0185` **Die kleine Raupe Nimmersatt** (mittel) · gilt auch: Raupe Nimmersatt · art: Tier, herkunft: Buch, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0186` **Der Grüffelo** (mittel) · gilt auch: Gruffalo · männlich, art: Fabelwesen, herkunft: Buch, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0187` **Winnie Puuh** (leicht) · gilt auch: Winnie Pooh, Pu der Bär, Winnie the Pooh, Puuh · männlich, art: Tier, herkunft: Buch, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0188` **Tigger** (mittel) · männlich, art: Tier, herkunft: Buch, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0189` **Paddington** (mittel) · gilt auch: Paddington Bär · männlich, art: Tier, herkunft: Buch, nicht gezeichnet, für Kinder, keine besonderen Kräfte
+- `wer-fi-0190` **Der Grinch** (leicht) · männlich, art: Fabelwesen, herkunft: Buch, gezeichnet/animiert, für Kinder, keine besonderen Kräfte
+- `wer-fi-0191` **Kasperle** (mittel) · gilt auch: Kasper, Kasperl · männlich, art: Mensch, herkunft: Puppenspiel, nicht gezeichnet, für Kinder, keine besonderen Kräfte
+- `wer-fi-0192` **Winnetou** (leicht) · männlich, art: Mensch, herkunft: Buch, nicht gezeichnet, nicht vor allem für Kinder, keine besonderen Kräfte
+- `wer-fi-0193` **Old Shatterhand** (mittel) · männlich, art: Mensch, herkunft: Buch, nicht gezeichnet, nicht vor allem für Kinder, keine besonderen Kräfte
+- `wer-fi-0194` **Tarzan** (leicht) · männlich, art: Mensch, herkunft: Buch, nicht gezeichnet, nicht vor allem für Kinder, keine besonderen Kräfte
+- `wer-fi-0195` **Zorro** (leicht) · männlich, art: Mensch, herkunft: Buch, nicht gezeichnet, nicht vor allem für Kinder, keine besonderen Kräfte
+- `wer-fi-0196` **Lassie** (mittel) · weiblich, art: Tier, herkunft: Buch, nicht gezeichnet, für Kinder, keine besonderen Kräfte
+- `wer-fi-0197` **Kommissar Rex** (mittel) · gilt auch: Rex · männlich, art: Tier, herkunft: Serie, nicht gezeichnet, nicht vor allem für Kinder, keine besonderen Kräfte
+- `wer-fi-0198` **Flipper** (mittel) · männlich, art: Tier, herkunft: Serie, nicht gezeichnet, für Kinder, keine besonderen Kräfte
+- `wer-fi-0199` **Barbie** (leicht) · weiblich, art: Spielzeug, herkunft: Spielzeug, nicht gezeichnet, für Kinder, keine besonderen Kräfte
+
+## Tierreich (`tiere`, 190 Begriffe: 88 leicht, 86 mittel, 16 schwer)
+
+### Unsicher (8)
+
+- `wer-ti-0017` **Hamster** (leicht) · gilt auch: Goldhamster · kein Mensch, klasse: Säugetier, lebt wild in Deutschland, Haus- oder Nutztier, fliegt nicht, lebt nicht im Wasser, groesse: klein, nicht ausgestorben · **unsicher:** heimisch gilt nur für den Feldhamster
+- `wer-ti-0033` **Biber** (mittel) · kein Mensch, klasse: Säugetier, lebt wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: mittel, nicht ausgestorben · **unsicher:** wasser: lebt an Land und im Wasser
+- `wer-ti-0049` **Wisent** (schwer) · kein Mensch, klasse: Säugetier, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: gross, nicht ausgestorben · **unsicher:** heimisch: frei lebende Herde in Deutschland unsicher
+- `wer-ti-0086` **Schnabeltier** (mittel) · kein Mensch, klasse: Säugetier, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: klein, nicht ausgestorben · **unsicher:** wasser: lebt an Land und im Wasser
+- `wer-ti-0141` **Lachs** (mittel) · kein Mensch, klasse: Fisch, lebt wild in Deutschland, Haus- oder Nutztier, fliegt nicht, lebt im Wasser, groesse: mittel, nicht ausgestorben · **unsicher:** heimisch: kehrt in einzelne Flüsse zurück
+- `wer-ti-0173` **Raupe** (leicht) · kein Mensch, klasse: Insekt, lebt wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: klein, nicht ausgestorben · **unsicher:** eigentlich Larve des Schmetterlings
+- `wer-ti-0186` **Tyrannosaurus Rex** (leicht) · gilt auch: T-Rex, Tyrannosaurus · kein Mensch, klasse: Reptil, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: gross, ausgestorben · **unsicher:** Dinosaurier vereinfacht als Reptil eingeordnet
+- `wer-ti-0187` **Triceratops** (mittel) · kein Mensch, klasse: Reptil, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: gross, ausgestorben · **unsicher:** Dinosaurier vereinfacht als Reptil eingeordnet
+
+### Übrige
+
+- `wer-ti-0001` **Hund** (leicht) · gilt auch: Hündin, Haushund · kein Mensch, klasse: Säugetier, nicht wild in Deutschland, Haus- oder Nutztier, fliegt nicht, lebt nicht im Wasser, groesse: mittel, nicht ausgestorben
+- `wer-ti-0002` **Katze** (leicht) · gilt auch: Kater, Hauskatze, Mieze · kein Mensch, klasse: Säugetier, nicht wild in Deutschland, Haus- oder Nutztier, fliegt nicht, lebt nicht im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0003` **Pferd** (leicht) · gilt auch: Hengst, Stute · kein Mensch, klasse: Säugetier, nicht wild in Deutschland, Haus- oder Nutztier, fliegt nicht, lebt nicht im Wasser, groesse: gross, nicht ausgestorben
+- `wer-ti-0004` **Pony** (leicht) · kein Mensch, klasse: Säugetier, nicht wild in Deutschland, Haus- oder Nutztier, fliegt nicht, lebt nicht im Wasser, groesse: gross, nicht ausgestorben
+- `wer-ti-0005` **Esel** (leicht) · kein Mensch, klasse: Säugetier, nicht wild in Deutschland, Haus- oder Nutztier, fliegt nicht, lebt nicht im Wasser, groesse: gross, nicht ausgestorben
+- `wer-ti-0006` **Kuh** (leicht) · gilt auch: Rind, Hausrind · kein Mensch, klasse: Säugetier, nicht wild in Deutschland, Haus- oder Nutztier, fliegt nicht, lebt nicht im Wasser, groesse: gross, nicht ausgestorben
+- `wer-ti-0007` **Schwein** (leicht) · gilt auch: Hausschwein, Sau · kein Mensch, klasse: Säugetier, nicht wild in Deutschland, Haus- oder Nutztier, fliegt nicht, lebt nicht im Wasser, groesse: gross, nicht ausgestorben
+- `wer-ti-0008` **Schaf** (leicht) · gilt auch: Hausschaf · kein Mensch, klasse: Säugetier, nicht wild in Deutschland, Haus- oder Nutztier, fliegt nicht, lebt nicht im Wasser, groesse: mittel, nicht ausgestorben
+- `wer-ti-0009` **Ziege** (leicht) · gilt auch: Geiß, Hausziege · kein Mensch, klasse: Säugetier, nicht wild in Deutschland, Haus- oder Nutztier, fliegt nicht, lebt nicht im Wasser, groesse: mittel, nicht ausgestorben
+- `wer-ti-0010` **Huhn** (leicht) · gilt auch: Henne, Hahn · kein Mensch, klasse: Vogel, nicht wild in Deutschland, Haus- oder Nutztier, fliegt nicht, lebt nicht im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0011` **Ente** (leicht) · gilt auch: Erpel, Stockente · kein Mensch, klasse: Vogel, lebt wild in Deutschland, Haus- oder Nutztier, fliegt, lebt nicht im Wasser, groesse: mittel, nicht ausgestorben
+- `wer-ti-0012` **Gans** (leicht) · gilt auch: Hausgans, Graugans · kein Mensch, klasse: Vogel, lebt wild in Deutschland, Haus- oder Nutztier, fliegt, lebt nicht im Wasser, groesse: mittel, nicht ausgestorben
+- `wer-ti-0013` **Truthahn** (mittel) · gilt auch: Pute, Puter · kein Mensch, klasse: Vogel, nicht wild in Deutschland, Haus- oder Nutztier, fliegt nicht, lebt nicht im Wasser, groesse: mittel, nicht ausgestorben
+- `wer-ti-0014` **Kaninchen** (leicht) · gilt auch: Karnickel, Wildkaninchen · kein Mensch, klasse: Säugetier, lebt wild in Deutschland, Haus- oder Nutztier, fliegt nicht, lebt nicht im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0015` **Hase** (leicht) · gilt auch: Feldhase · kein Mensch, klasse: Säugetier, lebt wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: mittel, nicht ausgestorben
+- `wer-ti-0016` **Meerschweinchen** (leicht) · gilt auch: Meeri · kein Mensch, klasse: Säugetier, nicht wild in Deutschland, Haus- oder Nutztier, fliegt nicht, lebt nicht im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0018` **Maus** (leicht) · gilt auch: Hausmaus · kein Mensch, klasse: Säugetier, lebt wild in Deutschland, Haus- oder Nutztier, fliegt nicht, lebt nicht im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0019` **Ratte** (leicht) · gilt auch: Wanderratte · kein Mensch, klasse: Säugetier, lebt wild in Deutschland, Haus- oder Nutztier, fliegt nicht, lebt nicht im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0020` **Chinchilla** (mittel) · kein Mensch, klasse: Säugetier, nicht wild in Deutschland, Haus- oder Nutztier, fliegt nicht, lebt nicht im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0021` **Frettchen** (mittel) · kein Mensch, klasse: Säugetier, nicht wild in Deutschland, Haus- oder Nutztier, fliegt nicht, lebt nicht im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0022` **Wellensittich** (leicht) · gilt auch: Sittich · kein Mensch, klasse: Vogel, nicht wild in Deutschland, Haus- oder Nutztier, fliegt, lebt nicht im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0023` **Kanarienvogel** (mittel) · gilt auch: Kanari · kein Mensch, klasse: Vogel, nicht wild in Deutschland, Haus- oder Nutztier, fliegt, lebt nicht im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0024` **Papagei** (leicht) · kein Mensch, klasse: Vogel, nicht wild in Deutschland, Haus- oder Nutztier, fliegt, lebt nicht im Wasser, groesse: mittel, nicht ausgestorben
+- `wer-ti-0025` **Kakadu** (mittel) · kein Mensch, klasse: Vogel, nicht wild in Deutschland, Haus- oder Nutztier, fliegt, lebt nicht im Wasser, groesse: mittel, nicht ausgestorben
+- `wer-ti-0026` **Goldfisch** (leicht) · kein Mensch, klasse: Fisch, nicht wild in Deutschland, Haus- oder Nutztier, fliegt nicht, lebt im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0027` **Igel** (leicht) · kein Mensch, klasse: Säugetier, lebt wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0028` **Eichhörnchen** (leicht) · gilt auch: Eichkätzchen · kein Mensch, klasse: Säugetier, lebt wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0029` **Fuchs** (leicht) · gilt auch: Rotfuchs · kein Mensch, klasse: Säugetier, lebt wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: mittel, nicht ausgestorben
+- `wer-ti-0030` **Wolf** (leicht) · kein Mensch, klasse: Säugetier, lebt wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: mittel, nicht ausgestorben
+- `wer-ti-0031` **Luchs** (mittel) · kein Mensch, klasse: Säugetier, lebt wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: mittel, nicht ausgestorben
+- `wer-ti-0032` **Dachs** (mittel) · kein Mensch, klasse: Säugetier, lebt wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: mittel, nicht ausgestorben
+- `wer-ti-0034` **Fischotter** (mittel) · gilt auch: Otter · kein Mensch, klasse: Säugetier, lebt wild in Deutschland, kein Haustier, fliegt nicht, lebt im Wasser, groesse: mittel, nicht ausgestorben
+- `wer-ti-0035` **Waschbär** (mittel) · kein Mensch, klasse: Säugetier, lebt wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: mittel, nicht ausgestorben
+- `wer-ti-0036` **Maulwurf** (leicht) · kein Mensch, klasse: Säugetier, lebt wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0037` **Fledermaus** (leicht) · kein Mensch, klasse: Säugetier, lebt wild in Deutschland, kein Haustier, fliegt, lebt nicht im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0038` **Marder** (mittel) · gilt auch: Steinmarder, Automarder · kein Mensch, klasse: Säugetier, lebt wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0039` **Wiesel** (schwer) · kein Mensch, klasse: Säugetier, lebt wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0040` **Hermelin** (schwer) · kein Mensch, klasse: Säugetier, lebt wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0041` **Reh** (leicht) · kein Mensch, klasse: Säugetier, lebt wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: mittel, nicht ausgestorben
+- `wer-ti-0042` **Hirsch** (leicht) · gilt auch: Rothirsch · kein Mensch, klasse: Säugetier, lebt wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: gross, nicht ausgestorben
+- `wer-ti-0043` **Wildschwein** (leicht) · gilt auch: Wildsau, Keiler, Bache · kein Mensch, klasse: Säugetier, lebt wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: gross, nicht ausgestorben
+- `wer-ti-0044` **Murmeltier** (mittel) · kein Mensch, klasse: Säugetier, lebt wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: mittel, nicht ausgestorben
+- `wer-ti-0045` **Steinbock** (mittel) · kein Mensch, klasse: Säugetier, lebt wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: mittel, nicht ausgestorben
+- `wer-ti-0046` **Gämse** (schwer) · gilt auch: Gams · kein Mensch, klasse: Säugetier, lebt wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: mittel, nicht ausgestorben
+- `wer-ti-0047` **Elch** (mittel) · kein Mensch, klasse: Säugetier, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: gross, nicht ausgestorben
+- `wer-ti-0048` **Rentier** (leicht) · gilt auch: Ren · kein Mensch, klasse: Säugetier, nicht wild in Deutschland, Haus- oder Nutztier, fliegt nicht, lebt nicht im Wasser, groesse: gross, nicht ausgestorben
+- `wer-ti-0050` **Bär** (leicht) · gilt auch: Braunbär · kein Mensch, klasse: Säugetier, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: gross, nicht ausgestorben
+- `wer-ti-0051` **Eisbär** (leicht) · kein Mensch, klasse: Säugetier, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: gross, nicht ausgestorben
+- `wer-ti-0052` **Panda** (leicht) · gilt auch: Großer Panda, Pandabär · kein Mensch, klasse: Säugetier, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: gross, nicht ausgestorben
+- `wer-ti-0053` **Koala** (leicht) · gilt auch: Koalabär · kein Mensch, klasse: Säugetier, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: mittel, nicht ausgestorben
+- `wer-ti-0054` **Känguru** (leicht) · kein Mensch, klasse: Säugetier, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: mittel, nicht ausgestorben
+- `wer-ti-0055` **Löwe** (leicht) · gilt auch: Löwin · kein Mensch, klasse: Säugetier, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: gross, nicht ausgestorben
+- `wer-ti-0056` **Tiger** (leicht) · kein Mensch, klasse: Säugetier, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: gross, nicht ausgestorben
+- `wer-ti-0057` **Leopard** (mittel) · kein Mensch, klasse: Säugetier, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: mittel, nicht ausgestorben
+- `wer-ti-0058` **Gepard** (mittel) · kein Mensch, klasse: Säugetier, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: mittel, nicht ausgestorben
+- `wer-ti-0059` **Hyäne** (mittel) · kein Mensch, klasse: Säugetier, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: mittel, nicht ausgestorben
+- `wer-ti-0060` **Elefant** (leicht) · kein Mensch, klasse: Säugetier, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: gross, nicht ausgestorben
+- `wer-ti-0061` **Giraffe** (leicht) · kein Mensch, klasse: Säugetier, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: gross, nicht ausgestorben
+- `wer-ti-0062` **Zebra** (leicht) · kein Mensch, klasse: Säugetier, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: gross, nicht ausgestorben
+- `wer-ti-0063` **Nashorn** (leicht) · gilt auch: Rhinozeros · kein Mensch, klasse: Säugetier, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: gross, nicht ausgestorben
+- `wer-ti-0064` **Nilpferd** (leicht) · gilt auch: Flusspferd, Hippo · kein Mensch, klasse: Säugetier, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt im Wasser, groesse: gross, nicht ausgestorben
+- `wer-ti-0065` **Kamel** (leicht) · gilt auch: Trampeltier · kein Mensch, klasse: Säugetier, nicht wild in Deutschland, Haus- oder Nutztier, fliegt nicht, lebt nicht im Wasser, groesse: gross, nicht ausgestorben
+- `wer-ti-0066` **Dromedar** (mittel) · kein Mensch, klasse: Säugetier, nicht wild in Deutschland, Haus- oder Nutztier, fliegt nicht, lebt nicht im Wasser, groesse: gross, nicht ausgestorben
+- `wer-ti-0067` **Lama** (mittel) · kein Mensch, klasse: Säugetier, nicht wild in Deutschland, Haus- oder Nutztier, fliegt nicht, lebt nicht im Wasser, groesse: gross, nicht ausgestorben
+- `wer-ti-0068` **Alpaka** (mittel) · kein Mensch, klasse: Säugetier, nicht wild in Deutschland, Haus- oder Nutztier, fliegt nicht, lebt nicht im Wasser, groesse: mittel, nicht ausgestorben
+- `wer-ti-0069` **Bison** (mittel) · gilt auch: Büffel · kein Mensch, klasse: Säugetier, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: gross, nicht ausgestorben
+- `wer-ti-0070` **Antilope** (mittel) · kein Mensch, klasse: Säugetier, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: mittel, nicht ausgestorben
+- `wer-ti-0071` **Gazelle** (mittel) · kein Mensch, klasse: Säugetier, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: mittel, nicht ausgestorben
+- `wer-ti-0072` **Gnu** (schwer) · kein Mensch, klasse: Säugetier, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: gross, nicht ausgestorben
+- `wer-ti-0073` **Okapi** (schwer) · kein Mensch, klasse: Säugetier, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: gross, nicht ausgestorben
+- `wer-ti-0074` **Tapir** (schwer) · kein Mensch, klasse: Säugetier, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: gross, nicht ausgestorben
+- `wer-ti-0075` **Warzenschwein** (mittel) · kein Mensch, klasse: Säugetier, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: mittel, nicht ausgestorben
+- `wer-ti-0076` **Schimpanse** (leicht) · kein Mensch, klasse: Säugetier, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: mittel, nicht ausgestorben
+- `wer-ti-0077` **Gorilla** (leicht) · kein Mensch, klasse: Säugetier, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: gross, nicht ausgestorben
+- `wer-ti-0078` **Orang-Utan** (mittel) · kein Mensch, klasse: Säugetier, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: mittel, nicht ausgestorben
+- `wer-ti-0079` **Pavian** (mittel) · kein Mensch, klasse: Säugetier, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: mittel, nicht ausgestorben
+- `wer-ti-0080` **Katta** (schwer) · gilt auch: Lemur · kein Mensch, klasse: Säugetier, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0081` **Faultier** (leicht) · kein Mensch, klasse: Säugetier, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: mittel, nicht ausgestorben
+- `wer-ti-0082` **Erdmännchen** (leicht) · kein Mensch, klasse: Säugetier, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0083` **Stinktier** (mittel) · gilt auch: Skunk · kein Mensch, klasse: Säugetier, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0084` **Gürteltier** (mittel) · kein Mensch, klasse: Säugetier, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: mittel, nicht ausgestorben
+- `wer-ti-0085` **Ameisenbär** (mittel) · kein Mensch, klasse: Säugetier, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: mittel, nicht ausgestorben
+- `wer-ti-0087` **Stachelschwein** (mittel) · kein Mensch, klasse: Säugetier, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: mittel, nicht ausgestorben
+- `wer-ti-0088` **Blauwal** (mittel) · kein Mensch, klasse: Säugetier, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt im Wasser, groesse: gross, nicht ausgestorben
+- `wer-ti-0089` **Pottwal** (schwer) · kein Mensch, klasse: Säugetier, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt im Wasser, groesse: gross, nicht ausgestorben
+- `wer-ti-0090` **Orca** (mittel) · gilt auch: Schwertwal, Killerwal · kein Mensch, klasse: Säugetier, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt im Wasser, groesse: gross, nicht ausgestorben
+- `wer-ti-0091` **Narwal** (schwer) · kein Mensch, klasse: Säugetier, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt im Wasser, groesse: gross, nicht ausgestorben
+- `wer-ti-0092` **Delfin** (leicht) · gilt auch: Delphin, Großer Tümmler · kein Mensch, klasse: Säugetier, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt im Wasser, groesse: gross, nicht ausgestorben
+- `wer-ti-0093` **Seehund** (mittel) · kein Mensch, klasse: Säugetier, lebt wild in Deutschland, kein Haustier, fliegt nicht, lebt im Wasser, groesse: gross, nicht ausgestorben
+- `wer-ti-0094` **Walross** (mittel) · kein Mensch, klasse: Säugetier, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt im Wasser, groesse: gross, nicht ausgestorben
+- `wer-ti-0095` **Seekuh** (schwer) · gilt auch: Manati · kein Mensch, klasse: Säugetier, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt im Wasser, groesse: gross, nicht ausgestorben
+- `wer-ti-0096` **Pinguin** (leicht) · kein Mensch, klasse: Vogel, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt im Wasser, groesse: mittel, nicht ausgestorben
+- `wer-ti-0097` **Strauß** (leicht) · gilt auch: Vogel Strauß · kein Mensch, klasse: Vogel, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: gross, nicht ausgestorben
+- `wer-ti-0098` **Flamingo** (leicht) · kein Mensch, klasse: Vogel, nicht wild in Deutschland, kein Haustier, fliegt, lebt nicht im Wasser, groesse: mittel, nicht ausgestorben
+- `wer-ti-0099` **Pelikan** (mittel) · kein Mensch, klasse: Vogel, nicht wild in Deutschland, kein Haustier, fliegt, lebt nicht im Wasser, groesse: mittel, nicht ausgestorben
+- `wer-ti-0100` **Pfau** (mittel) · kein Mensch, klasse: Vogel, nicht wild in Deutschland, Haus- oder Nutztier, fliegt, lebt nicht im Wasser, groesse: mittel, nicht ausgestorben
+- `wer-ti-0101` **Kolibri** (leicht) · kein Mensch, klasse: Vogel, nicht wild in Deutschland, kein Haustier, fliegt, lebt nicht im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0102` **Tukan** (mittel) · kein Mensch, klasse: Vogel, nicht wild in Deutschland, kein Haustier, fliegt, lebt nicht im Wasser, groesse: mittel, nicht ausgestorben
+- `wer-ti-0103` **Adler** (leicht) · gilt auch: Steinadler · kein Mensch, klasse: Vogel, lebt wild in Deutschland, kein Haustier, fliegt, lebt nicht im Wasser, groesse: mittel, nicht ausgestorben
+- `wer-ti-0104` **Weißkopfseeadler** (schwer) · kein Mensch, klasse: Vogel, nicht wild in Deutschland, kein Haustier, fliegt, lebt nicht im Wasser, groesse: mittel, nicht ausgestorben
+- `wer-ti-0105` **Geier** (mittel) · kein Mensch, klasse: Vogel, nicht wild in Deutschland, kein Haustier, fliegt, lebt nicht im Wasser, groesse: mittel, nicht ausgestorben
+- `wer-ti-0106` **Uhu** (mittel) · kein Mensch, klasse: Vogel, lebt wild in Deutschland, kein Haustier, fliegt, lebt nicht im Wasser, groesse: mittel, nicht ausgestorben
+- `wer-ti-0107` **Eule** (leicht) · kein Mensch, klasse: Vogel, lebt wild in Deutschland, kein Haustier, fliegt, lebt nicht im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0108` **Storch** (leicht) · gilt auch: Weißstorch, Klapperstorch · kein Mensch, klasse: Vogel, lebt wild in Deutschland, kein Haustier, fliegt, lebt nicht im Wasser, groesse: mittel, nicht ausgestorben
+- `wer-ti-0109` **Kranich** (mittel) · kein Mensch, klasse: Vogel, lebt wild in Deutschland, kein Haustier, fliegt, lebt nicht im Wasser, groesse: mittel, nicht ausgestorben
+- `wer-ti-0110` **Schwan** (leicht) · gilt auch: Höckerschwan · kein Mensch, klasse: Vogel, lebt wild in Deutschland, kein Haustier, fliegt, lebt nicht im Wasser, groesse: mittel, nicht ausgestorben
+- `wer-ti-0111` **Möwe** (leicht) · kein Mensch, klasse: Vogel, lebt wild in Deutschland, kein Haustier, fliegt, lebt nicht im Wasser, groesse: mittel, nicht ausgestorben
+- `wer-ti-0112` **Taube** (leicht) · gilt auch: Stadttaube, Brieftaube · kein Mensch, klasse: Vogel, lebt wild in Deutschland, Haus- oder Nutztier, fliegt, lebt nicht im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0113` **Spatz** (leicht) · gilt auch: Sperling, Haussperling · kein Mensch, klasse: Vogel, lebt wild in Deutschland, kein Haustier, fliegt, lebt nicht im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0114` **Amsel** (leicht) · kein Mensch, klasse: Vogel, lebt wild in Deutschland, kein Haustier, fliegt, lebt nicht im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0115` **Meise** (leicht) · gilt auch: Kohlmeise, Blaumeise · kein Mensch, klasse: Vogel, lebt wild in Deutschland, kein Haustier, fliegt, lebt nicht im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0116` **Rotkehlchen** (mittel) · kein Mensch, klasse: Vogel, lebt wild in Deutschland, kein Haustier, fliegt, lebt nicht im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0117` **Rabe** (leicht) · gilt auch: Kolkrabe · kein Mensch, klasse: Vogel, lebt wild in Deutschland, kein Haustier, fliegt, lebt nicht im Wasser, groesse: mittel, nicht ausgestorben
+- `wer-ti-0118` **Elster** (mittel) · kein Mensch, klasse: Vogel, lebt wild in Deutschland, kein Haustier, fliegt, lebt nicht im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0119` **Specht** (leicht) · gilt auch: Buntspecht · kein Mensch, klasse: Vogel, lebt wild in Deutschland, kein Haustier, fliegt, lebt nicht im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0120` **Kuckuck** (mittel) · kein Mensch, klasse: Vogel, lebt wild in Deutschland, kein Haustier, fliegt, lebt nicht im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0121` **Eisvogel** (mittel) · kein Mensch, klasse: Vogel, lebt wild in Deutschland, kein Haustier, fliegt, lebt nicht im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0122` **Fasan** (mittel) · kein Mensch, klasse: Vogel, lebt wild in Deutschland, kein Haustier, fliegt, lebt nicht im Wasser, groesse: mittel, nicht ausgestorben
+- `wer-ti-0123` **Krokodil** (leicht) · kein Mensch, klasse: Reptil, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt im Wasser, groesse: gross, nicht ausgestorben
+- `wer-ti-0124` **Alligator** (mittel) · kein Mensch, klasse: Reptil, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt im Wasser, groesse: gross, nicht ausgestorben
+- `wer-ti-0125` **Schlange** (leicht) · kein Mensch, klasse: Reptil, lebt wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, nicht ausgestorben
+- `wer-ti-0126` **Kobra** (mittel) · kein Mensch, klasse: Reptil, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: mittel, nicht ausgestorben
+- `wer-ti-0127` **Klapperschlange** (mittel) · kein Mensch, klasse: Reptil, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: mittel, nicht ausgestorben
+- `wer-ti-0128` **Python** (mittel) · gilt auch: Würgeschlange · kein Mensch, klasse: Reptil, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: gross, nicht ausgestorben
+- `wer-ti-0129` **Schildkröte** (leicht) · kein Mensch, klasse: Reptil, nicht wild in Deutschland, Haus- oder Nutztier, fliegt nicht, groesse: mittel, nicht ausgestorben
+- `wer-ti-0130` **Eidechse** (leicht) · kein Mensch, klasse: Reptil, lebt wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0131` **Chamäleon** (mittel) · kein Mensch, klasse: Reptil, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0132` **Gecko** (mittel) · kein Mensch, klasse: Reptil, nicht wild in Deutschland, Haus- oder Nutztier, fliegt nicht, lebt nicht im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0133` **Leguan** (mittel) · kein Mensch, klasse: Reptil, nicht wild in Deutschland, Haus- oder Nutztier, fliegt nicht, lebt nicht im Wasser, groesse: mittel, nicht ausgestorben
+- `wer-ti-0134` **Komodowaran** (mittel) · kein Mensch, klasse: Reptil, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: gross, nicht ausgestorben
+- `wer-ti-0135` **Frosch** (leicht) · kein Mensch, klasse: Amphibie, lebt wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0136` **Kröte** (mittel) · gilt auch: Erdkröte · kein Mensch, klasse: Amphibie, lebt wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0137` **Feuersalamander** (mittel) · gilt auch: Salamander · kein Mensch, klasse: Amphibie, lebt wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0138` **Axolotl** (mittel) · kein Mensch, klasse: Amphibie, nicht wild in Deutschland, Haus- oder Nutztier, fliegt nicht, lebt im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0139` **Weißer Hai** (mittel) · kein Mensch, klasse: Fisch, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt im Wasser, groesse: gross, nicht ausgestorben
+- `wer-ti-0140` **Hammerhai** (schwer) · kein Mensch, klasse: Fisch, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt im Wasser, groesse: gross, nicht ausgestorben
+- `wer-ti-0142` **Forelle** (mittel) · kein Mensch, klasse: Fisch, lebt wild in Deutschland, Haus- oder Nutztier, fliegt nicht, lebt im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0143` **Hering** (mittel) · kein Mensch, klasse: Fisch, lebt wild in Deutschland, kein Haustier, fliegt nicht, lebt im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0144` **Karpfen** (mittel) · kein Mensch, klasse: Fisch, lebt wild in Deutschland, Haus- oder Nutztier, fliegt nicht, lebt im Wasser, groesse: mittel, nicht ausgestorben
+- `wer-ti-0145` **Hecht** (mittel) · kein Mensch, klasse: Fisch, lebt wild in Deutschland, kein Haustier, fliegt nicht, lebt im Wasser, groesse: mittel, nicht ausgestorben
+- `wer-ti-0146` **Wels** (schwer) · gilt auch: Waller · kein Mensch, klasse: Fisch, lebt wild in Deutschland, kein Haustier, fliegt nicht, lebt im Wasser, groesse: gross, nicht ausgestorben
+- `wer-ti-0147` **Aal** (mittel) · kein Mensch, klasse: Fisch, lebt wild in Deutschland, kein Haustier, fliegt nicht, lebt im Wasser, groesse: mittel, nicht ausgestorben
+- `wer-ti-0148` **Thunfisch** (mittel) · kein Mensch, klasse: Fisch, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt im Wasser, groesse: gross, nicht ausgestorben
+- `wer-ti-0149` **Schwertfisch** (schwer) · kein Mensch, klasse: Fisch, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt im Wasser, groesse: gross, nicht ausgestorben
+- `wer-ti-0150` **Clownfisch** (leicht) · gilt auch: Anemonenfisch · kein Mensch, klasse: Fisch, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0151` **Kugelfisch** (mittel) · kein Mensch, klasse: Fisch, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0152` **Piranha** (mittel) · kein Mensch, klasse: Fisch, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0153` **Seepferdchen** (leicht) · kein Mensch, klasse: Fisch, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0154` **Rochen** (mittel) · gilt auch: Mantarochen · kein Mensch, klasse: Fisch, lebt wild in Deutschland, kein Haustier, fliegt nicht, lebt im Wasser, nicht ausgestorben
+- `wer-ti-0155` **Qualle** (leicht) · kein Mensch, klasse: Nesseltier, lebt wild in Deutschland, kein Haustier, fliegt nicht, lebt im Wasser, nicht ausgestorben
+- `wer-ti-0156` **Seestern** (leicht) · kein Mensch, klasse: Stachelhäuter, lebt wild in Deutschland, kein Haustier, fliegt nicht, lebt im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0157` **Krake** (leicht) · gilt auch: Oktopus · kein Mensch, klasse: Weichtier, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt im Wasser, groesse: mittel, nicht ausgestorben
+- `wer-ti-0158` **Tintenfisch** (mittel) · gilt auch: Sepia · kein Mensch, klasse: Weichtier, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt im Wasser, groesse: mittel, nicht ausgestorben
+- `wer-ti-0159` **Schnecke** (leicht) · gilt auch: Weinbergschnecke · kein Mensch, klasse: Weichtier, lebt wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0160` **Muschel** (mittel) · gilt auch: Miesmuschel · kein Mensch, klasse: Weichtier, lebt wild in Deutschland, kein Haustier, fliegt nicht, lebt im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0161` **Hummer** (mittel) · kein Mensch, klasse: Krebstier, lebt wild in Deutschland, kein Haustier, fliegt nicht, lebt im Wasser, groesse: mittel, nicht ausgestorben
+- `wer-ti-0162` **Flusskrebs** (mittel) · gilt auch: Krebs · kein Mensch, klasse: Krebstier, lebt wild in Deutschland, kein Haustier, fliegt nicht, lebt im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0163` **Krabbe** (mittel) · gilt auch: Strandkrabbe · kein Mensch, klasse: Krebstier, lebt wild in Deutschland, kein Haustier, fliegt nicht, lebt im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0164` **Garnele** (mittel) · gilt auch: Shrimp · kein Mensch, klasse: Krebstier, lebt wild in Deutschland, kein Haustier, fliegt nicht, lebt im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0165` **Biene** (leicht) · gilt auch: Honigbiene · kein Mensch, klasse: Insekt, lebt wild in Deutschland, Haus- oder Nutztier, fliegt, lebt nicht im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0166` **Hummel** (leicht) · kein Mensch, klasse: Insekt, lebt wild in Deutschland, kein Haustier, fliegt, lebt nicht im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0167` **Wespe** (leicht) · kein Mensch, klasse: Insekt, lebt wild in Deutschland, kein Haustier, fliegt, lebt nicht im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0168` **Ameise** (leicht) · kein Mensch, klasse: Insekt, lebt wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0169` **Marienkäfer** (leicht) · kein Mensch, klasse: Insekt, lebt wild in Deutschland, kein Haustier, fliegt, lebt nicht im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0170` **Maikäfer** (mittel) · kein Mensch, klasse: Insekt, lebt wild in Deutschland, kein Haustier, fliegt, lebt nicht im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0171` **Glühwürmchen** (mittel) · gilt auch: Leuchtkäfer · kein Mensch, klasse: Insekt, lebt wild in Deutschland, kein Haustier, fliegt, lebt nicht im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0172` **Schmetterling** (leicht) · gilt auch: Falter · kein Mensch, klasse: Insekt, lebt wild in Deutschland, kein Haustier, fliegt, lebt nicht im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0174` **Libelle** (mittel) · kein Mensch, klasse: Insekt, lebt wild in Deutschland, kein Haustier, fliegt, lebt nicht im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0175` **Heuschrecke** (mittel) · gilt auch: Grashüpfer · kein Mensch, klasse: Insekt, lebt wild in Deutschland, kein Haustier, fliegt, lebt nicht im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0176` **Mücke** (leicht) · gilt auch: Stechmücke, Schnake · kein Mensch, klasse: Insekt, lebt wild in Deutschland, kein Haustier, fliegt, lebt nicht im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0177` **Fliege** (leicht) · gilt auch: Stubenfliege · kein Mensch, klasse: Insekt, lebt wild in Deutschland, kein Haustier, fliegt, lebt nicht im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0178` **Floh** (mittel) · kein Mensch, klasse: Insekt, lebt wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0179` **Kakerlake** (mittel) · gilt auch: Schabe · kein Mensch, klasse: Insekt, lebt wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0180` **Spinne** (leicht) · gilt auch: Kreuzspinne · kein Mensch, klasse: Spinnentier, lebt wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0181` **Vogelspinne** (mittel) · kein Mensch, klasse: Spinnentier, nicht wild in Deutschland, Haus- oder Nutztier, fliegt nicht, lebt nicht im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0182` **Skorpion** (mittel) · kein Mensch, klasse: Spinnentier, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0183` **Zecke** (mittel) · gilt auch: Holzbock · kein Mensch, klasse: Spinnentier, lebt wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0184` **Regenwurm** (leicht) · kein Mensch, klasse: Ringelwurm, lebt wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0185` **Blutegel** (schwer) · kein Mensch, klasse: Ringelwurm, lebt wild in Deutschland, kein Haustier, fliegt nicht, lebt im Wasser, groesse: klein, nicht ausgestorben
+- `wer-ti-0188` **Mammut** (leicht) · gilt auch: Wollhaarmammut · kein Mensch, klasse: Säugetier, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: gross, ausgestorben
+- `wer-ti-0189` **Säbelzahnkatze** (mittel) · gilt auch: Säbelzahntiger, Smilodon · kein Mensch, klasse: Säugetier, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: gross, ausgestorben
+- `wer-ti-0190` **Dodo** (mittel) · gilt auch: Dronte · kein Mensch, klasse: Vogel, nicht wild in Deutschland, kein Haustier, fliegt nicht, lebt nicht im Wasser, groesse: mittel, ausgestorben
+
+## Dinge des Alltags (`dinge`, 287 Begriffe: 145 leicht, 141 mittel, 1 schwer)
+
+- `wer-di-0001` **Kühlschrank** (leicht) · art: Küche, braucht Strom, groesse: gross
+- `wer-di-0002` **Herd** (leicht) · gilt auch: Küchenherd · art: Küche, braucht Strom, groesse: gross
+- `wer-di-0003` **Backofen** (leicht) · gilt auch: Ofen · art: Küche, braucht Strom, groesse: gross
+- `wer-di-0004` **Spülmaschine** (leicht) · gilt auch: Geschirrspüler, Geschirrspülmaschine · art: Küche, braucht Strom, groesse: gross
+- `wer-di-0005` **Mikrowelle** (leicht) · art: Küche, braucht Strom, groesse: mittel
+- `wer-di-0006` **Toaster** (leicht) · art: Küche, braucht Strom, groesse: mittel
+- `wer-di-0007` **Wasserkocher** (leicht) · art: Küche, braucht Strom, groesse: mittel
+- `wer-di-0008` **Kaffeemaschine** (leicht) · art: Küche, braucht Strom, groesse: mittel
+- `wer-di-0009` **Standmixer** (mittel) · gilt auch: Mixer · art: Küche, braucht Strom, groesse: mittel
+- `wer-di-0010` **Pürierstab** (mittel) · gilt auch: Stabmixer · art: Küche, braucht Strom, groesse: mittel
+- `wer-di-0011` **Waffeleisen** (mittel) · art: Küche, braucht Strom, groesse: mittel
+- `wer-di-0012` **Küchenwaage** (mittel) · gilt auch: Waage · art: Küche, braucht Strom, groesse: mittel
+- `wer-di-0013` **Pfanne** (leicht) · gilt auch: Bratpfanne · art: Küche, ohne Strom, groesse: mittel
+- `wer-di-0014` **Kochtopf** (leicht) · gilt auch: Topf · art: Küche, ohne Strom, groesse: mittel
+- `wer-di-0015` **Schneebesen** (mittel) · art: Küche, ohne Strom, groesse: mittel
+- `wer-di-0016` **Nudelholz** (mittel) · gilt auch: Teigrolle · art: Küche, ohne Strom, groesse: mittel
+- `wer-di-0017` **Korkenzieher** (mittel) · art: Küche, ohne Strom, groesse: klein
+- `wer-di-0018` **Dosenöffner** (mittel) · art: Küche, ohne Strom, groesse: klein
+- `wer-di-0019` **Sparschäler** (mittel) · gilt auch: Kartoffelschäler · art: Küche, ohne Strom, groesse: klein
+- `wer-di-0020` **Reibe** (mittel) · gilt auch: Küchenreibe, Käsereibe · art: Küche, ohne Strom, groesse: mittel
+- `wer-di-0021` **Nudelsieb** (mittel) · gilt auch: Sieb · art: Küche, ohne Strom, groesse: mittel
+- `wer-di-0022` **Eierbecher** (mittel) · art: Küche, ohne Strom, groesse: klein
+- `wer-di-0023` **Teekanne** (leicht) · art: Küche, ohne Strom, groesse: mittel
+- `wer-di-0024` **Thermoskanne** (mittel) · gilt auch: Isolierkanne · art: Küche, ohne Strom, groesse: mittel
+- `wer-di-0025` **Brotkasten** (mittel) · gilt auch: Brotbox · art: Küche, ohne Strom, groesse: mittel
+- `wer-di-0026` **Salzstreuer** (mittel) · art: Küche, ohne Strom, groesse: klein
+- `wer-di-0027` **Pfeffermühle** (mittel) · art: Küche, ohne Strom, groesse: klein
+- `wer-di-0028` **Gabel** (leicht) · art: Küche, ohne Strom, groesse: klein
+- `wer-di-0029` **Löffel** (leicht) · art: Küche, ohne Strom, groesse: klein
+- `wer-di-0030` **Messer** (leicht) · gilt auch: Küchenmesser · art: Küche, ohne Strom, groesse: klein
+- `wer-di-0031` **Teller** (leicht) · art: Küche, ohne Strom, groesse: mittel
+- `wer-di-0032` **Tasse** (leicht) · gilt auch: Kaffeetasse, Becher · art: Küche, ohne Strom, groesse: klein
+- `wer-di-0033` **Strohhalm** (mittel) · gilt auch: Trinkhalm · art: Küche, ohne Strom, groesse: klein
+- `wer-di-0034` **Zahnstocher** (mittel) · art: Küche, ohne Strom, groesse: klein
+- `wer-di-0035` **Alufolie** (mittel) · gilt auch: Aluminiumfolie · art: Küche, ohne Strom, groesse: mittel
+- `wer-di-0036` **Eieruhr** (mittel) · gilt auch: Küchenwecker, Küchentimer · art: Küche, groesse: klein
+- `wer-di-0037` **Zahnbürste** (leicht) · art: Bad, ohne Strom, groesse: klein
+- `wer-di-0038` **Zahnpasta** (leicht) · gilt auch: Zahncreme · art: Bad, ohne Strom, groesse: klein
+- `wer-di-0039` **Föhn** (leicht) · gilt auch: Haartrockner, Fön · art: Bad, braucht Strom, groesse: mittel
+- `wer-di-0040` **Rasierapparat** (mittel) · gilt auch: Rasierer, Elektrorasierer · art: Bad, braucht Strom, groesse: klein
+- `wer-di-0041` **Kamm** (leicht) · art: Bad, ohne Strom, groesse: klein
+- `wer-di-0042` **Haarbürste** (leicht) · gilt auch: Bürste · art: Bad, ohne Strom, groesse: klein
+- `wer-di-0043` **Badewanne** (leicht) · gilt auch: Wanne · art: Bad, ohne Strom, groesse: gross
+- `wer-di-0044` **Klopapier** (leicht) · gilt auch: Toilettenpapier, Klorolle · art: Bad, ohne Strom, groesse: mittel
+- `wer-di-0045` **Seife** (leicht) · gilt auch: Stück Seife · art: Bad, ohne Strom, groesse: klein
+- `wer-di-0046` **Handtuch** (leicht) · art: Bad, ohne Strom, groesse: mittel
+- `wer-di-0047` **Nagelschere** (mittel) · art: Bad, ohne Strom, groesse: klein
+- `wer-di-0048` **Pinzette** (mittel) · art: Bad, ohne Strom, groesse: klein
+- `wer-di-0049` **Lippenstift** (mittel) · art: Bad, ohne Strom, groesse: klein
+- `wer-di-0050` **Pflaster** (leicht) · gilt auch: Heftpflaster · art: Bad, ohne Strom, groesse: klein
+- `wer-di-0051` **Wattestäbchen** (mittel) · art: Bad, ohne Strom, groesse: klein
+- `wer-di-0052` **Waschmaschine** (leicht) · art: Haushalt, braucht Strom, groesse: gross
+- `wer-di-0053` **Bügeleisen** (leicht) · art: Haushalt, braucht Strom, groesse: mittel
+- `wer-di-0054` **Bügelbrett** (mittel) · art: Haushalt, ohne Strom, groesse: gross
+- `wer-di-0055` **Staubsauger** (leicht) · art: Haushalt, braucht Strom, groesse: mittel
+- `wer-di-0056` **Besen** (leicht) · art: Haushalt, ohne Strom, groesse: mittel
+- `wer-di-0057` **Wäscheklammer** (mittel) · art: Haushalt, ohne Strom, groesse: klein
+- `wer-di-0058` **Wäscheständer** (mittel) · art: Haushalt, ohne Strom, groesse: gross
+- `wer-di-0059` **Mülleimer** (leicht) · gilt auch: Abfalleimer, Mülltonne · art: Haushalt, ohne Strom, groesse: mittel
+- `wer-di-0060` **Leiter** (mittel) · gilt auch: Trittleiter · art: Haushalt, ohne Strom, groesse: gross
+- `wer-di-0061` **Regenschirm** (leicht) · gilt auch: Schirm · art: Haushalt, ohne Strom, groesse: mittel
+- `wer-di-0062` **Taschenlampe** (leicht) · art: Haushalt, braucht Strom, groesse: klein
+- `wer-di-0063` **Glühbirne** (leicht) · gilt auch: Glühlampe, Lampe, Leuchtmittel · art: Haushalt, braucht Strom, groesse: klein
+- `wer-di-0064` **Rauchmelder** (mittel) · art: Haushalt, braucht Strom, groesse: klein
+- `wer-di-0065` **Feuerlöscher** (mittel) · art: Haushalt, ohne Strom, groesse: mittel
+- `wer-di-0066` **Schlüssel** (leicht) · gilt auch: Haustürschlüssel · art: Haushalt, ohne Strom, groesse: klein
+- `wer-di-0067` **Kerze** (leicht) · art: Haushalt, ohne Strom, groesse: klein
+- `wer-di-0068` **Streichholz** (leicht) · gilt auch: Zündholz, Streichhölzer · art: Haushalt, ohne Strom, groesse: klein
+- `wer-di-0069` **Feuerzeug** (leicht) · art: Haushalt, ohne Strom, groesse: klein
+- `wer-di-0070` **Wärmflasche** (mittel) · art: Haushalt, ohne Strom, groesse: mittel
+- `wer-di-0071` **Kleiderbügel** (mittel) · gilt auch: Bügel · art: Haushalt, ohne Strom, groesse: mittel
+- `wer-di-0072` **Nähmaschine** (mittel) · art: Haushalt, braucht Strom, groesse: mittel
+- `wer-di-0073` **Nähnadel** (mittel) · gilt auch: Nadel · art: Haushalt, ohne Strom, groesse: klein
+- `wer-di-0074` **Sicherheitsnadel** (mittel) · art: Haushalt, ohne Strom, groesse: klein
+- `wer-di-0075` **Fingerhut** (schwer) · art: Haushalt, ohne Strom, groesse: klein
+- `wer-di-0076` **Wollknäuel** (mittel) · gilt auch: Wolle · art: Haushalt, ohne Strom, groesse: klein
+- `wer-di-0077` **Mausefalle** (mittel) · art: Haushalt, ohne Strom, groesse: klein
+- `wer-di-0078` **Sofa** (leicht) · gilt auch: Couch · art: Möbel, ohne Strom, groesse: gross
+- `wer-di-0079` **Sessel** (leicht) · gilt auch: Ohrensessel · art: Möbel, ohne Strom, groesse: gross
+- `wer-di-0080` **Bett** (leicht) · art: Möbel, ohne Strom, groesse: gross
+- `wer-di-0081` **Kleiderschrank** (leicht) · gilt auch: Schrank · art: Möbel, ohne Strom, groesse: gross
+- `wer-di-0082` **Bücherregal** (leicht) · gilt auch: Regal · art: Möbel, ohne Strom, groesse: gross
+- `wer-di-0083` **Esstisch** (leicht) · gilt auch: Tisch · art: Möbel, ohne Strom, groesse: gross
+- `wer-di-0084` **Stuhl** (leicht) · art: Möbel, ohne Strom, groesse: mittel
+- `wer-di-0085` **Schaukelstuhl** (mittel) · art: Möbel, ohne Strom, groesse: gross
+- `wer-di-0086` **Hängematte** (mittel) · art: Möbel, ohne Strom, groesse: gross
+- `wer-di-0087` **Stehlampe** (mittel) · art: Möbel, braucht Strom, groesse: gross
+- `wer-di-0088` **Teppich** (leicht) · art: Möbel, ohne Strom, groesse: gross
+- `wer-di-0089` **Vorhang** (mittel) · gilt auch: Gardine · art: Möbel, ohne Strom, groesse: gross
+- `wer-di-0090` **Kissen** (leicht) · gilt auch: Sofakissen, Kopfkissen · art: Möbel, ohne Strom, groesse: mittel
+- `wer-di-0091` **Bettdecke** (leicht) · gilt auch: Decke, Zudecke · art: Möbel, ohne Strom, groesse: gross
+- `wer-di-0092` **Spiegel** (leicht) · art: Möbel, ohne Strom
+- `wer-di-0093` **Blumenvase** (mittel) · gilt auch: Vase · art: Möbel, ohne Strom, groesse: mittel
+- `wer-di-0094` **Bilderrahmen** (mittel) · art: Möbel, ohne Strom, groesse: mittel
+- `wer-di-0095` **Kamin** (mittel) · gilt auch: Kaminofen · art: Möbel, ohne Strom, groesse: gross
+- `wer-di-0096` **Kuckucksuhr** (mittel) · art: Möbel, ohne Strom, groesse: mittel
+- `wer-di-0097` **Wecker** (leicht) · gilt auch: Radiowecker · art: Möbel, braucht Strom, groesse: klein
+- `wer-di-0098` **Fernseher** (leicht) · gilt auch: Fernsehgerät, TV, Fernseh · art: Elektronik, braucht Strom, groesse: gross
+- `wer-di-0099` **Fernbedienung** (leicht) · art: Elektronik, braucht Strom, groesse: klein
+- `wer-di-0100` **Handy** (leicht) · gilt auch: Smartphone, Mobiltelefon · art: Elektronik, braucht Strom, groesse: klein
+- `wer-di-0101` **Laptop** (leicht) · gilt auch: Notebook · art: Elektronik, braucht Strom, groesse: mittel
+- `wer-di-0102` **Tablet** (leicht) · art: Elektronik, braucht Strom, groesse: mittel
+- `wer-di-0103` **Computermaus** (mittel) · art: Elektronik, braucht Strom, groesse: klein
+- `wer-di-0104` **Tastatur** (mittel) · gilt auch: Keyboard · art: Elektronik, braucht Strom, groesse: mittel
+- `wer-di-0105` **Drucker** (mittel) · art: Elektronik, braucht Strom, groesse: mittel
+- `wer-di-0106` **Kopfhörer** (leicht) · art: Elektronik, braucht Strom, groesse: klein
+- `wer-di-0107` **Fotoapparat** (leicht) · gilt auch: Kamera, Digitalkamera · art: Elektronik, braucht Strom, groesse: mittel
+- `wer-di-0108` **Spielkonsole** (leicht) · gilt auch: Konsole · art: Elektronik, braucht Strom, groesse: mittel
+- `wer-di-0109` **Radio** (leicht) · art: Elektronik, braucht Strom, groesse: mittel
+- `wer-di-0110` **Plattenspieler** (mittel) · art: Elektronik, braucht Strom, groesse: mittel
+- `wer-di-0111` **Taschenrechner** (leicht) · art: Elektronik, braucht Strom, groesse: klein
+- `wer-di-0112` **Ladekabel** (mittel) · gilt auch: Kabel, Handykabel · art: Elektronik, braucht Strom, groesse: klein
+- `wer-di-0113` **Batterie** (leicht) · art: Elektronik, braucht Strom, groesse: klein
+- `wer-di-0114` **USB-Stick** (mittel) · art: Elektronik, braucht Strom, groesse: klein
+- `wer-di-0115` **Lautsprecher** (mittel) · gilt auch: Box, Bluetooth-Box · art: Elektronik, braucht Strom, groesse: mittel
+- `wer-di-0116` **Mikrofon** (mittel) · gilt auch: Mikro · art: Elektronik, braucht Strom, groesse: mittel
+- `wer-di-0117` **Walkie-Talkie** (mittel) · gilt auch: Funkgerät · art: Elektronik, braucht Strom, groesse: klein
+- `wer-di-0118` **Smartwatch** (mittel) · art: Elektronik, braucht Strom, groesse: klein
+- `wer-di-0119` **Navi** (mittel) · gilt auch: Navigationsgerät · art: Elektronik, braucht Strom, groesse: klein
+- `wer-di-0120` **Router** (mittel) · gilt auch: WLAN-Router · art: Elektronik, braucht Strom, groesse: mittel
+- `wer-di-0121` **Ventilator** (leicht) · art: Elektronik, braucht Strom, groesse: mittel
+- `wer-di-0122` **Bleistift** (leicht) · art: Schule & Büro, ohne Strom, groesse: klein
+- `wer-di-0123` **Kugelschreiber** (leicht) · gilt auch: Kuli · art: Schule & Büro, ohne Strom, groesse: klein
+- `wer-di-0124` **Füller** (leicht) · gilt auch: Füllfederhalter · art: Schule & Büro, ohne Strom, groesse: klein
+- `wer-di-0125` **Radiergummi** (leicht) · gilt auch: Radierer · art: Schule & Büro, ohne Strom, groesse: klein
+- `wer-di-0126` **Lineal** (leicht) · art: Schule & Büro, ohne Strom, groesse: mittel
+- `wer-di-0127` **Schere** (leicht) · art: Schule & Büro, ohne Strom, groesse: klein
+- `wer-di-0128` **Klebeband** (leicht) · gilt auch: Tesafilm, Tesa · art: Schule & Büro, ohne Strom, groesse: klein
+- `wer-di-0129` **Klebestift** (mittel) · gilt auch: Klebstoff · art: Schule & Büro, ohne Strom, groesse: klein
+- `wer-di-0130` **Locher** (mittel) · art: Schule & Büro, ohne Strom, groesse: mittel
+- `wer-di-0131` **Tacker** (mittel) · gilt auch: Hefter, Heftmaschine · art: Schule & Büro, ohne Strom, groesse: mittel
+- `wer-di-0132` **Büroklammer** (mittel) · art: Schule & Büro, ohne Strom, groesse: klein
+- `wer-di-0133` **Anspitzer** (mittel) · gilt auch: Spitzer · art: Schule & Büro, ohne Strom, groesse: klein
+- `wer-di-0134` **Zirkel** (mittel) · art: Schule & Büro, ohne Strom, groesse: klein
+- `wer-di-0135` **Textmarker** (mittel) · gilt auch: Leuchtstift · art: Schule & Büro, ohne Strom, groesse: klein
+- `wer-di-0136` **Schultüte** (mittel) · gilt auch: Zuckertüte · art: Schule & Büro, ohne Strom, groesse: mittel
+- `wer-di-0137` **Schulranzen** (leicht) · gilt auch: Ranzen, Schulrucksack · art: Schule & Büro, ohne Strom, groesse: mittel
+- `wer-di-0138` **Globus** (mittel) · art: Schule & Büro, ohne Strom, groesse: mittel
+- `wer-di-0139` **Tafel** (leicht) · gilt auch: Schultafel, Wandtafel · art: Schule & Büro, ohne Strom, groesse: gross
+- `wer-di-0140` **Kreide** (leicht) · art: Schule & Büro, ohne Strom, groesse: klein
+- `wer-di-0141` **Briefumschlag** (mittel) · gilt auch: Umschlag, Kuvert · art: Schule & Büro, ohne Strom, groesse: klein
+- `wer-di-0142` **Briefmarke** (mittel) · art: Schule & Büro, ohne Strom, groesse: klein
+- `wer-di-0143` **Stempel** (mittel) · art: Schule & Büro, ohne Strom, groesse: klein
+- `wer-di-0144` **Kalender** (mittel) · gilt auch: Wandkalender · art: Schule & Büro, ohne Strom, groesse: mittel
+- `wer-di-0145` **Brille** (leicht) · art: Schule & Büro, ohne Strom, groesse: klein
+- `wer-di-0146` **Buch** (leicht) · art: Schule & Büro, ohne Strom, groesse: mittel
+- `wer-di-0147` **Zeitung** (leicht) · gilt auch: Tageszeitung · art: Schule & Büro, ohne Strom, groesse: mittel
+- `wer-di-0148` **Landkarte** (mittel) · gilt auch: Karte, Straßenkarte · art: Schule & Büro, ohne Strom, groesse: mittel
+- `wer-di-0149` **Lupe** (mittel) · gilt auch: Vergrößerungsglas · art: Schule & Büro, ohne Strom, groesse: klein
+- `wer-di-0150` **Hammer** (leicht) · art: Werkzeug, ohne Strom, groesse: mittel
+- `wer-di-0151` **Schraubenzieher** (leicht) · gilt auch: Schraubendreher · art: Werkzeug, ohne Strom, groesse: mittel
+- `wer-di-0152` **Zange** (mittel) · gilt auch: Kombizange · art: Werkzeug, ohne Strom, groesse: mittel
+- `wer-di-0153` **Säge** (mittel) · gilt auch: Handsäge · art: Werkzeug, ohne Strom, groesse: mittel
+- `wer-di-0154` **Bohrmaschine** (leicht) · gilt auch: Bohrer · art: Werkzeug, braucht Strom, groesse: mittel
+- `wer-di-0155` **Akkuschrauber** (mittel) · art: Werkzeug, braucht Strom, groesse: mittel
+- `wer-di-0156` **Wasserwaage** (mittel) · art: Werkzeug, ohne Strom, groesse: mittel
+- `wer-di-0157` **Zollstock** (mittel) · gilt auch: Meterstab, Gliedermaßstab · art: Werkzeug, ohne Strom, groesse: mittel
+- `wer-di-0158` **Schraube** (leicht) · art: Werkzeug, ohne Strom, groesse: klein
+- `wer-di-0159` **Nagel** (leicht) · art: Werkzeug, ohne Strom, groesse: klein
+- `wer-di-0160` **Schraubenschlüssel** (mittel) · gilt auch: Maulschlüssel · art: Werkzeug, ohne Strom, groesse: mittel
+- `wer-di-0161` **Axt** (mittel) · gilt auch: Beil · art: Werkzeug, ohne Strom, groesse: mittel
+- `wer-di-0162` **Spaten** (mittel) · gilt auch: Schaufel · art: Werkzeug, ohne Strom, groesse: gross
+- `wer-di-0163` **Rasenmäher** (leicht) · art: Werkzeug, groesse: gross
+- `wer-di-0164` **Schubkarre** (mittel) · art: Werkzeug, ohne Strom, groesse: gross
+- `wer-di-0165` **Gartenschlauch** (mittel) · gilt auch: Schlauch · art: Werkzeug, ohne Strom, groesse: mittel
+- `wer-di-0166` **Gießkanne** (leicht) · art: Werkzeug, ohne Strom, groesse: mittel
+- `wer-di-0167` **Pinsel** (leicht) · art: Werkzeug, ohne Strom, groesse: klein
+- `wer-di-0168` **Taschenmesser** (mittel) · gilt auch: Schweizer Taschenmesser · art: Werkzeug, ohne Strom, groesse: klein
+- `wer-di-0169` **Vorhängeschloss** (mittel) · gilt auch: Schloss · art: Werkzeug, ohne Strom, groesse: klein
+- `wer-di-0170` **Hose** (leicht) · gilt auch: Jeans · art: Kleidung, ohne Strom, groesse: mittel
+- `wer-di-0171` **Socke** (leicht) · gilt auch: Strumpf, Socken · art: Kleidung, ohne Strom, groesse: klein
+- `wer-di-0172` **Schuh** (leicht) · gilt auch: Schuhe · art: Kleidung, ohne Strom, groesse: mittel
+- `wer-di-0173` **Gummistiefel** (leicht) · art: Kleidung, ohne Strom, groesse: mittel
+- `wer-di-0174` **Hausschuh** (mittel) · gilt auch: Pantoffel, Puschen · art: Kleidung, ohne Strom, groesse: mittel
+- `wer-di-0175` **Mütze** (leicht) · gilt auch: Wollmütze, Kappe · art: Kleidung, ohne Strom, groesse: klein
+- `wer-di-0176` **Hut** (leicht) · art: Kleidung, ohne Strom, groesse: mittel
+- `wer-di-0177` **Schal** (leicht) · art: Kleidung, ohne Strom, groesse: mittel
+- `wer-di-0178` **Handschuh** (leicht) · gilt auch: Handschuhe · art: Kleidung, ohne Strom, groesse: klein
+- `wer-di-0179` **Krawatte** (mittel) · gilt auch: Schlips · art: Kleidung, ohne Strom, groesse: klein
+- `wer-di-0180` **Gürtel** (mittel) · art: Kleidung, ohne Strom, groesse: mittel
+- `wer-di-0181` **Pullover** (leicht) · gilt auch: Pulli · art: Kleidung, ohne Strom, groesse: mittel
+- `wer-di-0182` **Jacke** (leicht) · art: Kleidung, ohne Strom, groesse: mittel
+- `wer-di-0183` **Kleid** (leicht) · art: Kleidung, ohne Strom, groesse: mittel
+- `wer-di-0184` **Schlafanzug** (mittel) · gilt auch: Pyjama · art: Kleidung, ohne Strom, groesse: mittel
+- `wer-di-0185` **Badehose** (mittel) · art: Kleidung, ohne Strom, groesse: klein
+- `wer-di-0186` **Bikini** (mittel) · art: Kleidung, ohne Strom, groesse: klein
+- `wer-di-0187` **Sonnenbrille** (leicht) · art: Kleidung, ohne Strom, groesse: klein
+- `wer-di-0188` **Armbanduhr** (leicht) · gilt auch: Uhr · art: Kleidung, groesse: klein
+- `wer-di-0189` **Ring** (leicht) · gilt auch: Fingerring · art: Kleidung, ohne Strom, groesse: klein
+- `wer-di-0190` **Halskette** (mittel) · gilt auch: Kette · art: Kleidung, ohne Strom, groesse: klein
+- `wer-di-0191` **Rucksack** (leicht) · art: Kleidung, ohne Strom, groesse: mittel
+- `wer-di-0192` **Handtasche** (mittel) · gilt auch: Tasche · art: Kleidung, ohne Strom, groesse: mittel
+- `wer-di-0193` **Geldbeutel** (leicht) · gilt auch: Portemonnaie, Geldbörse, Portmonee · art: Kleidung, ohne Strom, groesse: klein
+- `wer-di-0194` **Koffer** (leicht) · gilt auch: Reisekoffer · art: Kleidung, ohne Strom, groesse: mittel
+- `wer-di-0195` **Fahrrad** (leicht) · gilt auch: Rad, Velo · art: Fahrzeug, ohne Strom, groesse: gross
+- `wer-di-0196` **Auto** (leicht) · gilt auch: Pkw, Wagen · art: Fahrzeug, groesse: gross
+- `wer-di-0197` **Motorrad** (leicht) · art: Fahrzeug, groesse: gross
+- `wer-di-0198` **Bus** (leicht) · gilt auch: Omnibus, Linienbus · art: Fahrzeug, groesse: gross
+- `wer-di-0199` **Zug** (leicht) · gilt auch: Eisenbahn, Bahn · art: Fahrzeug, groesse: gross
+- `wer-di-0200` **Straßenbahn** (mittel) · gilt auch: Tram, Bim · art: Fahrzeug, braucht Strom, groesse: gross
+- `wer-di-0201` **Flugzeug** (leicht) · gilt auch: Flieger · art: Fahrzeug, ohne Strom, groesse: gross
+- `wer-di-0202` **Hubschrauber** (leicht) · gilt auch: Helikopter · art: Fahrzeug, ohne Strom, groesse: gross
+- `wer-di-0203` **Schiff** (leicht) · gilt auch: Dampfer · art: Fahrzeug, ohne Strom, groesse: gross
+- `wer-di-0204` **Segelboot** (mittel) · gilt auch: Segelschiff · art: Fahrzeug, ohne Strom, groesse: gross
+- `wer-di-0205` **U-Boot** (mittel) · gilt auch: Unterseeboot · art: Fahrzeug, ohne Strom, groesse: gross
+- `wer-di-0206` **Traktor** (leicht) · gilt auch: Trecker, Schlepper · art: Fahrzeug, ohne Strom, groesse: gross
+- `wer-di-0207` **Feuerwehrauto** (leicht) · gilt auch: Löschfahrzeug, Feuerwehrwagen · art: Fahrzeug, ohne Strom, groesse: gross
+- `wer-di-0208` **Rakete** (leicht) · art: Fahrzeug, ohne Strom, groesse: gross
+- `wer-di-0209` **Heißluftballon** (mittel) · gilt auch: Ballon · art: Fahrzeug, ohne Strom, groesse: gross
+- `wer-di-0210` **Kinderwagen** (leicht) · art: Fahrzeug, ohne Strom, groesse: gross
+- `wer-di-0211` **Tretroller** (leicht) · gilt auch: Roller, Scooter · art: Fahrzeug, ohne Strom, groesse: mittel
+- `wer-di-0212` **E-Scooter** (mittel) · gilt auch: Elektroroller · art: Fahrzeug, braucht Strom, groesse: mittel
+- `wer-di-0213` **Skateboard** (leicht) · art: Fahrzeug, ohne Strom, groesse: mittel
+- `wer-di-0214` **Schlitten** (leicht) · gilt auch: Rodel · art: Fahrzeug, ohne Strom, groesse: gross
+- `wer-di-0215` **Ball** (leicht) · gilt auch: Fußball · art: Spiel & Sport, ohne Strom, groesse: mittel
+- `wer-di-0216` **Teddybär** (leicht) · gilt auch: Teddy, Kuscheltier · art: Spiel & Sport, ohne Strom, groesse: mittel
+- `wer-di-0217` **Puppe** (leicht) · art: Spiel & Sport, ohne Strom, groesse: mittel
+- `wer-di-0218` **Legostein** (leicht) · gilt auch: Lego · art: Spiel & Sport, ohne Strom, groesse: klein
+- `wer-di-0219` **Würfel** (leicht) · gilt auch: Spielwürfel · art: Spiel & Sport, ohne Strom, groesse: klein
+- `wer-di-0220` **Puzzle** (leicht) · art: Spiel & Sport, ohne Strom, groesse: mittel
+- `wer-di-0221` **Drachen** (mittel) · gilt auch: Flugdrachen, Lenkdrachen · art: Spiel & Sport, ohne Strom, groesse: gross
+- `wer-di-0222` **Kreisel** (mittel) · art: Spiel & Sport, ohne Strom, groesse: klein
+- `wer-di-0223` **Jo-Jo** (mittel) · gilt auch: Yoyo · art: Spiel & Sport, ohne Strom, groesse: klein
+- `wer-di-0224` **Murmel** (mittel) · gilt auch: Murmeln, Klicker · art: Spiel & Sport, ohne Strom, groesse: klein
+- `wer-di-0225` **Schaukelpferd** (mittel) · art: Spiel & Sport, ohne Strom, groesse: gross
+- `wer-di-0226` **Rutsche** (leicht) · art: Spiel & Sport, ohne Strom, groesse: gross
+- `wer-di-0227` **Schaukel** (leicht) · art: Spiel & Sport, ohne Strom, groesse: gross
+- `wer-di-0228` **Trampolin** (leicht) · art: Spiel & Sport, ohne Strom, groesse: gross
+- `wer-di-0229` **Schachbrett** (mittel) · gilt auch: Schach, Schachspiel · art: Spiel & Sport, ohne Strom, groesse: mittel
+- `wer-di-0230` **Spielkarten** (leicht) · gilt auch: Kartenspiel, Karten · art: Spiel & Sport, ohne Strom, groesse: klein
+- `wer-di-0231` **Luftballon** (leicht) · gilt auch: Ballon · art: Spiel & Sport, ohne Strom, groesse: klein
+- `wer-di-0232` **Seifenblasen** (mittel) · gilt auch: Seifenblase · art: Spiel & Sport, ohne Strom, groesse: klein
+- `wer-di-0233` **Zauberwürfel** (mittel) · gilt auch: Rubik's Cube · art: Spiel & Sport, ohne Strom, groesse: klein
+- `wer-di-0234` **Wasserpistole** (mittel) · art: Spiel & Sport, ohne Strom, groesse: mittel
+- `wer-di-0235` **Quietscheente** (mittel) · gilt auch: Gummiente, Badeente · art: Spiel & Sport, ohne Strom, groesse: klein
+- `wer-di-0236` **Ski** (leicht) · gilt auch: Skier · art: Spiel & Sport, ohne Strom, groesse: gross
+- `wer-di-0237` **Tennisschläger** (mittel) · gilt auch: Schläger · art: Spiel & Sport, ohne Strom, groesse: mittel
+- `wer-di-0238` **Hantel** (mittel) · gilt auch: Kurzhantel · art: Spiel & Sport, ohne Strom, groesse: mittel
+- `wer-di-0239` **Springseil** (mittel) · gilt auch: Seilchen, Sprungseil · art: Spiel & Sport, ohne Strom, groesse: mittel
+- `wer-di-0240` **Frisbee** (mittel) · gilt auch: Frisbeescheibe, Wurfscheibe · art: Spiel & Sport, ohne Strom, groesse: mittel
+- `wer-di-0241` **Zelt** (leicht) · art: Spiel & Sport, ohne Strom, groesse: gross
+- `wer-di-0242` **Schlafsack** (mittel) · art: Spiel & Sport, ohne Strom, groesse: mittel
+- `wer-di-0243` **Angel** (mittel) · gilt auch: Angelrute · art: Spiel & Sport, ohne Strom, groesse: gross
+- `wer-di-0244` **Grill** (leicht) · gilt auch: Holzkohlegrill · art: Spiel & Sport, groesse: gross
+- `wer-di-0245` **Fernglas** (mittel) · art: Spiel & Sport, ohne Strom, groesse: mittel
+- `wer-di-0246` **Kompass** (mittel) · art: Spiel & Sport, ohne Strom, groesse: klein
+- `wer-di-0247` **Sonnenschirm** (mittel) · art: Spiel & Sport, ohne Strom, groesse: gross
+- `wer-di-0248` **Liegestuhl** (mittel) · art: Spiel & Sport, ohne Strom, groesse: gross
+- `wer-di-0249` **Gitarre** (leicht) · art: Musikinstrument, ohne Strom, groesse: mittel
+- `wer-di-0250` **E-Gitarre** (mittel) · gilt auch: Elektrogitarre · art: Musikinstrument, braucht Strom, groesse: mittel
+- `wer-di-0251` **Klavier** (leicht) · gilt auch: Piano · art: Musikinstrument, ohne Strom, groesse: gross
+- `wer-di-0252` **Geige** (leicht) · gilt auch: Violine · art: Musikinstrument, ohne Strom, groesse: mittel
+- `wer-di-0253` **Trommel** (leicht) · art: Musikinstrument, ohne Strom, groesse: mittel
+- `wer-di-0254` **Schlagzeug** (leicht) · art: Musikinstrument, ohne Strom, groesse: gross
+- `wer-di-0255` **Blockflöte** (leicht) · gilt auch: Flöte · art: Musikinstrument, ohne Strom, groesse: klein
+- `wer-di-0256` **Trompete** (leicht) · art: Musikinstrument, ohne Strom, groesse: mittel
+- `wer-di-0257` **Saxophon** (mittel) · gilt auch: Saxofon, Sax · art: Musikinstrument, ohne Strom, groesse: mittel
+- `wer-di-0258` **Mundharmonika** (mittel) · art: Musikinstrument, ohne Strom, groesse: klein
+- `wer-di-0259` **Akkordeon** (mittel) · gilt auch: Ziehharmonika, Schifferklavier · art: Musikinstrument, ohne Strom, groesse: mittel
+- `wer-di-0260` **Harfe** (mittel) · art: Musikinstrument, ohne Strom, groesse: gross
+- `wer-di-0261` **Triangel** (mittel) · art: Musikinstrument, ohne Strom, groesse: klein
+- `wer-di-0262` **Weihnachtsbaum** (leicht) · gilt auch: Tannenbaum, Christbaum · art: Sonstiges, ohne Strom, groesse: gross
+- `wer-di-0263` **Adventskranz** (leicht) · art: Sonstiges, ohne Strom, groesse: mittel
+- `wer-di-0264` **Osterei** (leicht) · art: Sonstiges, ohne Strom, groesse: klein
+- `wer-di-0265` **Briefkasten** (leicht) · art: Sonstiges, ohne Strom, groesse: mittel
+- `wer-di-0266` **Ampel** (leicht) · gilt auch: Verkehrsampel · art: Sonstiges, braucht Strom, groesse: gross
+- `wer-di-0267` **Straßenlaterne** (mittel) · gilt auch: Laterne · art: Sonstiges, braucht Strom, groesse: gross
+- `wer-di-0268` **Parkbank** (mittel) · gilt auch: Bank · art: Sonstiges, ohne Strom, groesse: gross
+- `wer-di-0269` **Sanduhr** (mittel) · art: Sonstiges, ohne Strom, groesse: klein
+- `wer-di-0270` **Thermometer** (mittel) · gilt auch: Fieberthermometer · art: Sonstiges, groesse: klein
+- `wer-di-0271` **Blumentopf** (mittel) · art: Sonstiges, ohne Strom, groesse: mittel
+- `wer-di-0272` **Sparschwein** (leicht) · gilt auch: Spardose · art: Sonstiges, ohne Strom, groesse: klein
+- `wer-di-0273` **Postkarte** (mittel) · gilt auch: Ansichtskarte · art: Sonstiges, ohne Strom, groesse: klein
+- `wer-di-0274` **Geldschein** (mittel) · gilt auch: Banknote, Schein · art: Sonstiges, ohne Strom, groesse: klein
+- `wer-di-0275` **Münze** (leicht) · gilt auch: Geldstück · art: Sonstiges, ohne Strom, groesse: klein
+- `wer-di-0276` **Personalausweis** (mittel) · gilt auch: Ausweis, Perso · art: Sonstiges, ohne Strom, groesse: klein
+- `wer-di-0277` **Fußmatte** (mittel) · art: Sonstiges, ohne Strom, groesse: mittel
+- `wer-di-0278` **Vogelhäuschen** (mittel) · gilt auch: Futterhäuschen · art: Sonstiges, ohne Strom, groesse: mittel
+- `wer-di-0279` **Hundeleine** (mittel) · gilt auch: Leine · art: Sonstiges, ohne Strom, groesse: mittel
+- `wer-di-0280` **Aquarium** (mittel) · art: Sonstiges, braucht Strom, groesse: mittel
+- `wer-di-0281` **Gartenzwerg** (leicht) · art: Sonstiges, ohne Strom, groesse: mittel
+- `wer-di-0282` **Schneekugel** (mittel) · art: Sonstiges, ohne Strom, groesse: klein
+- `wer-di-0283` **Schneemann** (leicht) · art: Sonstiges, ohne Strom, groesse: gross
+- `wer-di-0284` **Sandburg** (mittel) · art: Sonstiges, ohne Strom, groesse: mittel
+- `wer-di-0285` **Leuchtturm** (mittel) · art: Sonstiges, braucht Strom, groesse: gross
+- `wer-di-0286` **Windmühle** (mittel) · art: Sonstiges, ohne Strom, groesse: gross
+- `wer-di-0287` **Brunnen** (mittel) · gilt auch: Springbrunnen · art: Sonstiges, groesse: gross

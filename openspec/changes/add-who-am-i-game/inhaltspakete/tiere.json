@@ -1,0 +1,4107 @@
+{
+  "pack": "tiere",
+  "name": "Tierreich",
+  "language": "de",
+  "reviewed": false,
+  "terms": [
+    {
+      "id": "wer-ti-0001",
+      "term": "Hund",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Hund",
+        "Hündin",
+        "Haushund"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": false,
+        "haustier": true,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "mittel",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0002",
+      "term": "Katze",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Katze",
+        "Kater",
+        "Hauskatze",
+        "Mieze"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": false,
+        "haustier": true,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0003",
+      "term": "Pferd",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Pferd",
+        "Hengst",
+        "Stute"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": false,
+        "haustier": true,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "gross",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0004",
+      "term": "Pony",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Pony"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": false,
+        "haustier": true,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "gross",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0005",
+      "term": "Esel",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Esel"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": false,
+        "haustier": true,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "gross",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0006",
+      "term": "Kuh",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Kuh",
+        "Rind",
+        "Hausrind"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": false,
+        "haustier": true,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "gross",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0007",
+      "term": "Schwein",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Schwein",
+        "Hausschwein",
+        "Sau"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": false,
+        "haustier": true,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "gross",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0008",
+      "term": "Schaf",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Schaf",
+        "Hausschaf"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": false,
+        "haustier": true,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "mittel",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0009",
+      "term": "Ziege",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Ziege",
+        "Geiß",
+        "Hausziege"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": false,
+        "haustier": true,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "mittel",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0010",
+      "term": "Huhn",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Huhn",
+        "Henne",
+        "Hahn"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Vogel",
+        "saeugetier": false,
+        "heimisch": false,
+        "haustier": true,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0011",
+      "term": "Ente",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Ente",
+        "Erpel",
+        "Stockente"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Vogel",
+        "saeugetier": false,
+        "heimisch": true,
+        "haustier": true,
+        "fliegt": true,
+        "lebtImWasser": false,
+        "groesse": "mittel",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0012",
+      "term": "Gans",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Gans",
+        "Hausgans",
+        "Graugans"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Vogel",
+        "saeugetier": false,
+        "heimisch": true,
+        "haustier": true,
+        "fliegt": true,
+        "lebtImWasser": false,
+        "groesse": "mittel",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0013",
+      "term": "Truthahn",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Truthahn",
+        "Pute",
+        "Puter"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Vogel",
+        "saeugetier": false,
+        "heimisch": false,
+        "haustier": true,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "mittel",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0014",
+      "term": "Kaninchen",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Kaninchen",
+        "Karnickel",
+        "Wildkaninchen"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": true,
+        "haustier": true,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0015",
+      "term": "Hase",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Hase",
+        "Feldhase"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "mittel",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0016",
+      "term": "Meerschweinchen",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Meerschweinchen",
+        "Meeri"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": false,
+        "haustier": true,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0017",
+      "term": "Hamster",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Hamster",
+        "Goldhamster"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": true,
+        "haustier": true,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "klein",
+        "ausgestorben": false
+      },
+      "uncertain": "heimisch gilt nur für den Feldhamster"
+    },
+    {
+      "id": "wer-ti-0018",
+      "term": "Maus",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Maus",
+        "Hausmaus"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": true,
+        "haustier": true,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0019",
+      "term": "Ratte",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Ratte",
+        "Wanderratte"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": true,
+        "haustier": true,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0020",
+      "term": "Chinchilla",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Chinchilla"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": false,
+        "haustier": true,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0021",
+      "term": "Frettchen",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Frettchen"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": false,
+        "haustier": true,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0022",
+      "term": "Wellensittich",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Wellensittich",
+        "Sittich"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Vogel",
+        "saeugetier": false,
+        "heimisch": false,
+        "haustier": true,
+        "fliegt": true,
+        "lebtImWasser": false,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0023",
+      "term": "Kanarienvogel",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Kanarienvogel",
+        "Kanari"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Vogel",
+        "saeugetier": false,
+        "heimisch": false,
+        "haustier": true,
+        "fliegt": true,
+        "lebtImWasser": false,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0024",
+      "term": "Papagei",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Papagei"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Vogel",
+        "saeugetier": false,
+        "heimisch": false,
+        "haustier": true,
+        "fliegt": true,
+        "lebtImWasser": false,
+        "groesse": "mittel",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0025",
+      "term": "Kakadu",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Kakadu"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Vogel",
+        "saeugetier": false,
+        "heimisch": false,
+        "haustier": true,
+        "fliegt": true,
+        "lebtImWasser": false,
+        "groesse": "mittel",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0026",
+      "term": "Goldfisch",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Goldfisch"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Fisch",
+        "saeugetier": false,
+        "heimisch": false,
+        "haustier": true,
+        "fliegt": false,
+        "lebtImWasser": true,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0027",
+      "term": "Igel",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Igel"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0028",
+      "term": "Eichhörnchen",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Eichhörnchen",
+        "Eichkätzchen"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0029",
+      "term": "Fuchs",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Fuchs",
+        "Rotfuchs"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "mittel",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0030",
+      "term": "Wolf",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Wolf"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "mittel",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0031",
+      "term": "Luchs",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Luchs"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "mittel",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0032",
+      "term": "Dachs",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Dachs"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "mittel",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0033",
+      "term": "Biber",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Biber"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "mittel",
+        "ausgestorben": false
+      },
+      "uncertain": "wasser: lebt an Land und im Wasser"
+    },
+    {
+      "id": "wer-ti-0034",
+      "term": "Fischotter",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Fischotter",
+        "Otter"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": true,
+        "groesse": "mittel",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0035",
+      "term": "Waschbär",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Waschbär"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "mittel",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0036",
+      "term": "Maulwurf",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Maulwurf"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0037",
+      "term": "Fledermaus",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Fledermaus"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": true,
+        "lebtImWasser": false,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0038",
+      "term": "Marder",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Marder",
+        "Steinmarder",
+        "Automarder"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0039",
+      "term": "Wiesel",
+      "category": "Tier",
+      "difficulty": "schwer",
+      "accepted": [
+        "Wiesel"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0040",
+      "term": "Hermelin",
+      "category": "Tier",
+      "difficulty": "schwer",
+      "accepted": [
+        "Hermelin"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0041",
+      "term": "Reh",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Reh"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "mittel",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0042",
+      "term": "Hirsch",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Hirsch",
+        "Rothirsch"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "gross",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0043",
+      "term": "Wildschwein",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Wildschwein",
+        "Wildsau",
+        "Keiler",
+        "Bache"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "gross",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0044",
+      "term": "Murmeltier",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Murmeltier"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "mittel",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0045",
+      "term": "Steinbock",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Steinbock"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "mittel",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0046",
+      "term": "Gämse",
+      "category": "Tier",
+      "difficulty": "schwer",
+      "accepted": [
+        "Gämse",
+        "Gams"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "mittel",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0047",
+      "term": "Elch",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Elch"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "gross",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0048",
+      "term": "Rentier",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Rentier",
+        "Ren"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": false,
+        "haustier": true,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "gross",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0049",
+      "term": "Wisent",
+      "category": "Tier",
+      "difficulty": "schwer",
+      "accepted": [
+        "Wisent"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "gross",
+        "ausgestorben": false
+      },
+      "uncertain": "heimisch: frei lebende Herde in Deutschland unsicher"
+    },
+    {
+      "id": "wer-ti-0050",
+      "term": "Bär",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Bär",
+        "Braunbär"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "gross",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0051",
+      "term": "Eisbär",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Eisbär"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "gross",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0052",
+      "term": "Panda",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Panda",
+        "Großer Panda",
+        "Pandabär"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "gross",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0053",
+      "term": "Koala",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Koala",
+        "Koalabär"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "mittel",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0054",
+      "term": "Känguru",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Känguru"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "mittel",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0055",
+      "term": "Löwe",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Löwe",
+        "Löwin"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "gross",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0056",
+      "term": "Tiger",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Tiger"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "gross",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0057",
+      "term": "Leopard",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Leopard"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "mittel",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0058",
+      "term": "Gepard",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Gepard"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "mittel",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0059",
+      "term": "Hyäne",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Hyäne"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "mittel",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0060",
+      "term": "Elefant",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Elefant"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "gross",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0061",
+      "term": "Giraffe",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Giraffe"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "gross",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0062",
+      "term": "Zebra",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Zebra"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "gross",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0063",
+      "term": "Nashorn",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Nashorn",
+        "Rhinozeros"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "gross",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0064",
+      "term": "Nilpferd",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Nilpferd",
+        "Flusspferd",
+        "Hippo"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": true,
+        "groesse": "gross",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0065",
+      "term": "Kamel",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Kamel",
+        "Trampeltier"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": false,
+        "haustier": true,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "gross",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0066",
+      "term": "Dromedar",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Dromedar"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": false,
+        "haustier": true,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "gross",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0067",
+      "term": "Lama",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Lama"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": false,
+        "haustier": true,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "gross",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0068",
+      "term": "Alpaka",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Alpaka"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": false,
+        "haustier": true,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "mittel",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0069",
+      "term": "Bison",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Bison",
+        "Büffel"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "gross",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0070",
+      "term": "Antilope",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Antilope"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "mittel",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0071",
+      "term": "Gazelle",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Gazelle"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "mittel",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0072",
+      "term": "Gnu",
+      "category": "Tier",
+      "difficulty": "schwer",
+      "accepted": [
+        "Gnu"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "gross",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0073",
+      "term": "Okapi",
+      "category": "Tier",
+      "difficulty": "schwer",
+      "accepted": [
+        "Okapi"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "gross",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0074",
+      "term": "Tapir",
+      "category": "Tier",
+      "difficulty": "schwer",
+      "accepted": [
+        "Tapir"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "gross",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0075",
+      "term": "Warzenschwein",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Warzenschwein"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "mittel",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0076",
+      "term": "Schimpanse",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Schimpanse"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "mittel",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0077",
+      "term": "Gorilla",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Gorilla"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "gross",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0078",
+      "term": "Orang-Utan",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Orang-Utan"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "mittel",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0079",
+      "term": "Pavian",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Pavian"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "mittel",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0080",
+      "term": "Katta",
+      "category": "Tier",
+      "difficulty": "schwer",
+      "accepted": [
+        "Katta",
+        "Lemur"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0081",
+      "term": "Faultier",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Faultier"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "mittel",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0082",
+      "term": "Erdmännchen",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Erdmännchen"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0083",
+      "term": "Stinktier",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Stinktier",
+        "Skunk"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0084",
+      "term": "Gürteltier",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Gürteltier"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "mittel",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0085",
+      "term": "Ameisenbär",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Ameisenbär"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "mittel",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0086",
+      "term": "Schnabeltier",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Schnabeltier"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "klein",
+        "ausgestorben": false
+      },
+      "uncertain": "wasser: lebt an Land und im Wasser"
+    },
+    {
+      "id": "wer-ti-0087",
+      "term": "Stachelschwein",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Stachelschwein"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "mittel",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0088",
+      "term": "Blauwal",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Blauwal"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": true,
+        "groesse": "gross",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0089",
+      "term": "Pottwal",
+      "category": "Tier",
+      "difficulty": "schwer",
+      "accepted": [
+        "Pottwal"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": true,
+        "groesse": "gross",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0090",
+      "term": "Orca",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Orca",
+        "Schwertwal",
+        "Killerwal"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": true,
+        "groesse": "gross",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0091",
+      "term": "Narwal",
+      "category": "Tier",
+      "difficulty": "schwer",
+      "accepted": [
+        "Narwal"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": true,
+        "groesse": "gross",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0092",
+      "term": "Delfin",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Delfin",
+        "Delphin",
+        "Großer Tümmler"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": true,
+        "groesse": "gross",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0093",
+      "term": "Seehund",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Seehund"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": true,
+        "groesse": "gross",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0094",
+      "term": "Walross",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Walross"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": true,
+        "groesse": "gross",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0095",
+      "term": "Seekuh",
+      "category": "Tier",
+      "difficulty": "schwer",
+      "accepted": [
+        "Seekuh",
+        "Manati"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": true,
+        "groesse": "gross",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0096",
+      "term": "Pinguin",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Pinguin"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Vogel",
+        "saeugetier": false,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": true,
+        "groesse": "mittel",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0097",
+      "term": "Strauß",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Strauß",
+        "Vogel Strauß"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Vogel",
+        "saeugetier": false,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "gross",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0098",
+      "term": "Flamingo",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Flamingo"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Vogel",
+        "saeugetier": false,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": true,
+        "lebtImWasser": false,
+        "groesse": "mittel",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0099",
+      "term": "Pelikan",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Pelikan"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Vogel",
+        "saeugetier": false,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": true,
+        "lebtImWasser": false,
+        "groesse": "mittel",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0100",
+      "term": "Pfau",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Pfau"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Vogel",
+        "saeugetier": false,
+        "heimisch": false,
+        "haustier": true,
+        "fliegt": true,
+        "lebtImWasser": false,
+        "groesse": "mittel",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0101",
+      "term": "Kolibri",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Kolibri"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Vogel",
+        "saeugetier": false,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": true,
+        "lebtImWasser": false,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0102",
+      "term": "Tukan",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Tukan"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Vogel",
+        "saeugetier": false,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": true,
+        "lebtImWasser": false,
+        "groesse": "mittel",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0103",
+      "term": "Adler",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Adler",
+        "Steinadler"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Vogel",
+        "saeugetier": false,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": true,
+        "lebtImWasser": false,
+        "groesse": "mittel",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0104",
+      "term": "Weißkopfseeadler",
+      "category": "Tier",
+      "difficulty": "schwer",
+      "accepted": [
+        "Weißkopfseeadler"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Vogel",
+        "saeugetier": false,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": true,
+        "lebtImWasser": false,
+        "groesse": "mittel",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0105",
+      "term": "Geier",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Geier"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Vogel",
+        "saeugetier": false,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": true,
+        "lebtImWasser": false,
+        "groesse": "mittel",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0106",
+      "term": "Uhu",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Uhu"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Vogel",
+        "saeugetier": false,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": true,
+        "lebtImWasser": false,
+        "groesse": "mittel",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0107",
+      "term": "Eule",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Eule"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Vogel",
+        "saeugetier": false,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": true,
+        "lebtImWasser": false,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0108",
+      "term": "Storch",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Storch",
+        "Weißstorch",
+        "Klapperstorch"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Vogel",
+        "saeugetier": false,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": true,
+        "lebtImWasser": false,
+        "groesse": "mittel",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0109",
+      "term": "Kranich",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Kranich"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Vogel",
+        "saeugetier": false,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": true,
+        "lebtImWasser": false,
+        "groesse": "mittel",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0110",
+      "term": "Schwan",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Schwan",
+        "Höckerschwan"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Vogel",
+        "saeugetier": false,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": true,
+        "lebtImWasser": false,
+        "groesse": "mittel",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0111",
+      "term": "Möwe",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Möwe"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Vogel",
+        "saeugetier": false,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": true,
+        "lebtImWasser": false,
+        "groesse": "mittel",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0112",
+      "term": "Taube",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Taube",
+        "Stadttaube",
+        "Brieftaube"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Vogel",
+        "saeugetier": false,
+        "heimisch": true,
+        "haustier": true,
+        "fliegt": true,
+        "lebtImWasser": false,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0113",
+      "term": "Spatz",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Spatz",
+        "Sperling",
+        "Haussperling"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Vogel",
+        "saeugetier": false,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": true,
+        "lebtImWasser": false,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0114",
+      "term": "Amsel",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Amsel"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Vogel",
+        "saeugetier": false,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": true,
+        "lebtImWasser": false,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0115",
+      "term": "Meise",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Meise",
+        "Kohlmeise",
+        "Blaumeise"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Vogel",
+        "saeugetier": false,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": true,
+        "lebtImWasser": false,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0116",
+      "term": "Rotkehlchen",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Rotkehlchen"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Vogel",
+        "saeugetier": false,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": true,
+        "lebtImWasser": false,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0117",
+      "term": "Rabe",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Rabe",
+        "Kolkrabe"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Vogel",
+        "saeugetier": false,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": true,
+        "lebtImWasser": false,
+        "groesse": "mittel",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0118",
+      "term": "Elster",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Elster"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Vogel",
+        "saeugetier": false,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": true,
+        "lebtImWasser": false,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0119",
+      "term": "Specht",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Specht",
+        "Buntspecht"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Vogel",
+        "saeugetier": false,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": true,
+        "lebtImWasser": false,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0120",
+      "term": "Kuckuck",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Kuckuck"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Vogel",
+        "saeugetier": false,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": true,
+        "lebtImWasser": false,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0121",
+      "term": "Eisvogel",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Eisvogel"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Vogel",
+        "saeugetier": false,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": true,
+        "lebtImWasser": false,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0122",
+      "term": "Fasan",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Fasan"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Vogel",
+        "saeugetier": false,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": true,
+        "lebtImWasser": false,
+        "groesse": "mittel",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0123",
+      "term": "Krokodil",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Krokodil"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Reptil",
+        "saeugetier": false,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": true,
+        "groesse": "gross",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0124",
+      "term": "Alligator",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Alligator"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Reptil",
+        "saeugetier": false,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": true,
+        "groesse": "gross",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0125",
+      "term": "Schlange",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Schlange"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Reptil",
+        "saeugetier": false,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": null,
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0126",
+      "term": "Kobra",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Kobra"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Reptil",
+        "saeugetier": false,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "mittel",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0127",
+      "term": "Klapperschlange",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Klapperschlange"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Reptil",
+        "saeugetier": false,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "mittel",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0128",
+      "term": "Python",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Python",
+        "Würgeschlange"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Reptil",
+        "saeugetier": false,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "gross",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0129",
+      "term": "Schildkröte",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Schildkröte"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Reptil",
+        "saeugetier": false,
+        "heimisch": false,
+        "haustier": true,
+        "fliegt": false,
+        "lebtImWasser": null,
+        "groesse": "mittel",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0130",
+      "term": "Eidechse",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Eidechse"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Reptil",
+        "saeugetier": false,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0131",
+      "term": "Chamäleon",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Chamäleon"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Reptil",
+        "saeugetier": false,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0132",
+      "term": "Gecko",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Gecko"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Reptil",
+        "saeugetier": false,
+        "heimisch": false,
+        "haustier": true,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0133",
+      "term": "Leguan",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Leguan"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Reptil",
+        "saeugetier": false,
+        "heimisch": false,
+        "haustier": true,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "mittel",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0134",
+      "term": "Komodowaran",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Komodowaran"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Reptil",
+        "saeugetier": false,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "gross",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0135",
+      "term": "Frosch",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Frosch"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Amphibie",
+        "saeugetier": false,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0136",
+      "term": "Kröte",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Kröte",
+        "Erdkröte"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Amphibie",
+        "saeugetier": false,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0137",
+      "term": "Feuersalamander",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Feuersalamander",
+        "Salamander"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Amphibie",
+        "saeugetier": false,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0138",
+      "term": "Axolotl",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Axolotl"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Amphibie",
+        "saeugetier": false,
+        "heimisch": false,
+        "haustier": true,
+        "fliegt": false,
+        "lebtImWasser": true,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0139",
+      "term": "Weißer Hai",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Weißer Hai"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Fisch",
+        "saeugetier": false,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": true,
+        "groesse": "gross",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0140",
+      "term": "Hammerhai",
+      "category": "Tier",
+      "difficulty": "schwer",
+      "accepted": [
+        "Hammerhai"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Fisch",
+        "saeugetier": false,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": true,
+        "groesse": "gross",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0141",
+      "term": "Lachs",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Lachs"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Fisch",
+        "saeugetier": false,
+        "heimisch": true,
+        "haustier": true,
+        "fliegt": false,
+        "lebtImWasser": true,
+        "groesse": "mittel",
+        "ausgestorben": false
+      },
+      "uncertain": "heimisch: kehrt in einzelne Flüsse zurück"
+    },
+    {
+      "id": "wer-ti-0142",
+      "term": "Forelle",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Forelle"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Fisch",
+        "saeugetier": false,
+        "heimisch": true,
+        "haustier": true,
+        "fliegt": false,
+        "lebtImWasser": true,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0143",
+      "term": "Hering",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Hering"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Fisch",
+        "saeugetier": false,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": true,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0144",
+      "term": "Karpfen",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Karpfen"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Fisch",
+        "saeugetier": false,
+        "heimisch": true,
+        "haustier": true,
+        "fliegt": false,
+        "lebtImWasser": true,
+        "groesse": "mittel",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0145",
+      "term": "Hecht",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Hecht"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Fisch",
+        "saeugetier": false,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": true,
+        "groesse": "mittel",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0146",
+      "term": "Wels",
+      "category": "Tier",
+      "difficulty": "schwer",
+      "accepted": [
+        "Wels",
+        "Waller"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Fisch",
+        "saeugetier": false,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": true,
+        "groesse": "gross",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0147",
+      "term": "Aal",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Aal"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Fisch",
+        "saeugetier": false,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": true,
+        "groesse": "mittel",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0148",
+      "term": "Thunfisch",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Thunfisch"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Fisch",
+        "saeugetier": false,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": true,
+        "groesse": "gross",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0149",
+      "term": "Schwertfisch",
+      "category": "Tier",
+      "difficulty": "schwer",
+      "accepted": [
+        "Schwertfisch"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Fisch",
+        "saeugetier": false,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": true,
+        "groesse": "gross",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0150",
+      "term": "Clownfisch",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Clownfisch",
+        "Anemonenfisch"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Fisch",
+        "saeugetier": false,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": true,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0151",
+      "term": "Kugelfisch",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Kugelfisch"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Fisch",
+        "saeugetier": false,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": true,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0152",
+      "term": "Piranha",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Piranha"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Fisch",
+        "saeugetier": false,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": true,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0153",
+      "term": "Seepferdchen",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Seepferdchen"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Fisch",
+        "saeugetier": false,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": true,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0154",
+      "term": "Rochen",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Rochen",
+        "Mantarochen"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Fisch",
+        "saeugetier": false,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": true,
+        "groesse": null,
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0155",
+      "term": "Qualle",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Qualle"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Nesseltier",
+        "saeugetier": false,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": true,
+        "groesse": null,
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0156",
+      "term": "Seestern",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Seestern"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Stachelhäuter",
+        "saeugetier": false,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": true,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0157",
+      "term": "Krake",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Krake",
+        "Oktopus"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Weichtier",
+        "saeugetier": false,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": true,
+        "groesse": "mittel",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0158",
+      "term": "Tintenfisch",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Tintenfisch",
+        "Sepia"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Weichtier",
+        "saeugetier": false,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": true,
+        "groesse": "mittel",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0159",
+      "term": "Schnecke",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Schnecke",
+        "Weinbergschnecke"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Weichtier",
+        "saeugetier": false,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0160",
+      "term": "Muschel",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Muschel",
+        "Miesmuschel"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Weichtier",
+        "saeugetier": false,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": true,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0161",
+      "term": "Hummer",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Hummer"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Krebstier",
+        "saeugetier": false,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": true,
+        "groesse": "mittel",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0162",
+      "term": "Flusskrebs",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Flusskrebs",
+        "Krebs"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Krebstier",
+        "saeugetier": false,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": true,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0163",
+      "term": "Krabbe",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Krabbe",
+        "Strandkrabbe"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Krebstier",
+        "saeugetier": false,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": true,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0164",
+      "term": "Garnele",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Garnele",
+        "Shrimp"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Krebstier",
+        "saeugetier": false,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": true,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0165",
+      "term": "Biene",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Biene",
+        "Honigbiene"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Insekt",
+        "saeugetier": false,
+        "heimisch": true,
+        "haustier": true,
+        "fliegt": true,
+        "lebtImWasser": false,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0166",
+      "term": "Hummel",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Hummel"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Insekt",
+        "saeugetier": false,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": true,
+        "lebtImWasser": false,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0167",
+      "term": "Wespe",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Wespe"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Insekt",
+        "saeugetier": false,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": true,
+        "lebtImWasser": false,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0168",
+      "term": "Ameise",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Ameise"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Insekt",
+        "saeugetier": false,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0169",
+      "term": "Marienkäfer",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Marienkäfer"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Insekt",
+        "saeugetier": false,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": true,
+        "lebtImWasser": false,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0170",
+      "term": "Maikäfer",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Maikäfer"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Insekt",
+        "saeugetier": false,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": true,
+        "lebtImWasser": false,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0171",
+      "term": "Glühwürmchen",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Glühwürmchen",
+        "Leuchtkäfer"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Insekt",
+        "saeugetier": false,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": true,
+        "lebtImWasser": false,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0172",
+      "term": "Schmetterling",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Schmetterling",
+        "Falter"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Insekt",
+        "saeugetier": false,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": true,
+        "lebtImWasser": false,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0173",
+      "term": "Raupe",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Raupe"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Insekt",
+        "saeugetier": false,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "klein",
+        "ausgestorben": false
+      },
+      "uncertain": "eigentlich Larve des Schmetterlings"
+    },
+    {
+      "id": "wer-ti-0174",
+      "term": "Libelle",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Libelle"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Insekt",
+        "saeugetier": false,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": true,
+        "lebtImWasser": false,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0175",
+      "term": "Heuschrecke",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Heuschrecke",
+        "Grashüpfer"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Insekt",
+        "saeugetier": false,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": true,
+        "lebtImWasser": false,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0176",
+      "term": "Mücke",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Mücke",
+        "Stechmücke",
+        "Schnake"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Insekt",
+        "saeugetier": false,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": true,
+        "lebtImWasser": false,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0177",
+      "term": "Fliege",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Fliege",
+        "Stubenfliege"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Insekt",
+        "saeugetier": false,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": true,
+        "lebtImWasser": false,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0178",
+      "term": "Floh",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Floh"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Insekt",
+        "saeugetier": false,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0179",
+      "term": "Kakerlake",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Kakerlake",
+        "Schabe"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Insekt",
+        "saeugetier": false,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0180",
+      "term": "Spinne",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Spinne",
+        "Kreuzspinne"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Spinnentier",
+        "saeugetier": false,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0181",
+      "term": "Vogelspinne",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Vogelspinne"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Spinnentier",
+        "saeugetier": false,
+        "heimisch": false,
+        "haustier": true,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0182",
+      "term": "Skorpion",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Skorpion"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Spinnentier",
+        "saeugetier": false,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0183",
+      "term": "Zecke",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Zecke",
+        "Holzbock"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Spinnentier",
+        "saeugetier": false,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0184",
+      "term": "Regenwurm",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Regenwurm"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Ringelwurm",
+        "saeugetier": false,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0185",
+      "term": "Blutegel",
+      "category": "Tier",
+      "difficulty": "schwer",
+      "accepted": [
+        "Blutegel"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Ringelwurm",
+        "saeugetier": false,
+        "heimisch": true,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": true,
+        "groesse": "klein",
+        "ausgestorben": false
+      }
+    },
+    {
+      "id": "wer-ti-0186",
+      "term": "Tyrannosaurus Rex",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Tyrannosaurus Rex",
+        "T-Rex",
+        "Tyrannosaurus"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Reptil",
+        "saeugetier": false,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "gross",
+        "ausgestorben": true
+      },
+      "uncertain": "Dinosaurier vereinfacht als Reptil eingeordnet"
+    },
+    {
+      "id": "wer-ti-0187",
+      "term": "Triceratops",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Triceratops"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Reptil",
+        "saeugetier": false,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "gross",
+        "ausgestorben": true
+      },
+      "uncertain": "Dinosaurier vereinfacht als Reptil eingeordnet"
+    },
+    {
+      "id": "wer-ti-0188",
+      "term": "Mammut",
+      "category": "Tier",
+      "difficulty": "leicht",
+      "accepted": [
+        "Mammut",
+        "Wollhaarmammut"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "gross",
+        "ausgestorben": true
+      }
+    },
+    {
+      "id": "wer-ti-0189",
+      "term": "Säbelzahnkatze",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Säbelzahnkatze",
+        "Säbelzahntiger",
+        "Smilodon"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Säugetier",
+        "saeugetier": true,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "gross",
+        "ausgestorben": true
+      }
+    },
+    {
+      "id": "wer-ti-0190",
+      "term": "Dodo",
+      "category": "Tier",
+      "difficulty": "mittel",
+      "accepted": [
+        "Dodo",
+        "Dronte"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": false,
+        "klasse": "Vogel",
+        "saeugetier": false,
+        "heimisch": false,
+        "haustier": false,
+        "fliegt": false,
+        "lebtImWasser": false,
+        "groesse": "mittel",
+        "ausgestorben": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,4162 @@
+{
+  "pack": "figuren",
+  "name": "Figuren aus Film, Buch & Märchen",
+  "language": "de",
+  "reviewed": false,
+  "terms": [
+    {
+      "id": "wer-fi-0001",
+      "term": "Harry Potter",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "Harry Potter",
+        "Harry"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Buch",
+        "gezeichnet": false,
+        "fuerKinder": true,
+        "besondereKraefte": true
+      }
+    },
+    {
+      "id": "wer-fi-0002",
+      "term": "Hermine Granger",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "Hermine Granger",
+        "Hermine",
+        "Hermione"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": true,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Buch",
+        "gezeichnet": false,
+        "fuerKinder": true,
+        "besondereKraefte": true
+      }
+    },
+    {
+      "id": "wer-fi-0003",
+      "term": "Ron Weasley",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Ron Weasley",
+        "Ron"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Buch",
+        "gezeichnet": false,
+        "fuerKinder": true,
+        "besondereKraefte": true
+      }
+    },
+    {
+      "id": "wer-fi-0004",
+      "term": "Albus Dumbledore",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Albus Dumbledore",
+        "Dumbledore"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Buch",
+        "gezeichnet": false,
+        "fuerKinder": true,
+        "besondereKraefte": true
+      }
+    },
+    {
+      "id": "wer-fi-0005",
+      "term": "Lord Voldemort",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Lord Voldemort",
+        "Voldemort",
+        "Tom Riddle",
+        "Du-weißt-schon-wer"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Buch",
+        "gezeichnet": false,
+        "fuerKinder": true,
+        "besondereKraefte": true
+      }
+    },
+    {
+      "id": "wer-fi-0006",
+      "term": "Dobby",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Dobby",
+        "Dobby der Hauself"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Fabelwesen",
+        "mensch": false,
+        "tier": false,
+        "herkunft": "Buch",
+        "gezeichnet": false,
+        "fuerKinder": true,
+        "besondereKraefte": true
+      }
+    },
+    {
+      "id": "wer-fi-0007",
+      "term": "Frodo Beutlin",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Frodo Beutlin",
+        "Frodo",
+        "Frodo Baggins"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Fabelwesen",
+        "mensch": false,
+        "tier": false,
+        "herkunft": "Buch",
+        "gezeichnet": false,
+        "fuerKinder": false,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0008",
+      "term": "Bilbo Beutlin",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Bilbo Beutlin",
+        "Bilbo",
+        "Bilbo Baggins"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Fabelwesen",
+        "mensch": false,
+        "tier": false,
+        "herkunft": "Buch",
+        "gezeichnet": false,
+        "fuerKinder": false,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0009",
+      "term": "Gandalf",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "Gandalf",
+        "Gandalf der Graue",
+        "Gandalf der Weiße"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Fabelwesen",
+        "mensch": false,
+        "tier": false,
+        "herkunft": "Buch",
+        "gezeichnet": false,
+        "fuerKinder": false,
+        "besondereKraefte": true
+      }
+    },
+    {
+      "id": "wer-fi-0010",
+      "term": "Gollum",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "Gollum",
+        "Sméagol"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Fabelwesen",
+        "mensch": false,
+        "tier": false,
+        "herkunft": "Buch",
+        "gezeichnet": false,
+        "fuerKinder": false,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0011",
+      "term": "Darth Vader",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "Darth Vader",
+        "Vader",
+        "Anakin Skywalker"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Film",
+        "gezeichnet": false,
+        "fuerKinder": false,
+        "besondereKraefte": true
+      }
+    },
+    {
+      "id": "wer-fi-0012",
+      "term": "Luke Skywalker",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "Luke Skywalker",
+        "Luke"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Film",
+        "gezeichnet": false,
+        "fuerKinder": false,
+        "besondereKraefte": true
+      }
+    },
+    {
+      "id": "wer-fi-0013",
+      "term": "Prinzessin Leia",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Prinzessin Leia",
+        "Leia",
+        "Leia Organa"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": true,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Film",
+        "gezeichnet": false,
+        "fuerKinder": false,
+        "besondereKraefte": true
+      }
+    },
+    {
+      "id": "wer-fi-0014",
+      "term": "Han Solo",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Han Solo",
+        "Solo"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Film",
+        "gezeichnet": false,
+        "fuerKinder": false,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0015",
+      "term": "Yoda",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "Yoda",
+        "Meister Yoda"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Fabelwesen",
+        "mensch": false,
+        "tier": false,
+        "herkunft": "Film",
+        "gezeichnet": false,
+        "fuerKinder": false,
+        "besondereKraefte": true
+      }
+    },
+    {
+      "id": "wer-fi-0016",
+      "term": "Chewbacca",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Chewbacca",
+        "Chewie"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Fabelwesen",
+        "mensch": false,
+        "tier": false,
+        "herkunft": "Film",
+        "gezeichnet": false,
+        "fuerKinder": false,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0017",
+      "term": "R2-D2",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "R2-D2",
+        "Artoo"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": null,
+        "art": "Roboter",
+        "mensch": false,
+        "tier": false,
+        "herkunft": "Film",
+        "gezeichnet": false,
+        "fuerKinder": false,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0018",
+      "term": "James Bond",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "James Bond",
+        "Bond",
+        "007"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Buch",
+        "gezeichnet": false,
+        "fuerKinder": false,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0019",
+      "term": "Indiana Jones",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "Indiana Jones",
+        "Indy"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Film",
+        "gezeichnet": false,
+        "fuerKinder": false,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0020",
+      "term": "Sherlock Holmes",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "Sherlock Holmes",
+        "Holmes",
+        "Sherlock"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Buch",
+        "gezeichnet": false,
+        "fuerKinder": false,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0021",
+      "term": "Graf Dracula",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "Graf Dracula",
+        "Dracula"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Fabelwesen",
+        "mensch": false,
+        "tier": false,
+        "herkunft": "Buch",
+        "gezeichnet": false,
+        "fuerKinder": false,
+        "besondereKraefte": true
+      }
+    },
+    {
+      "id": "wer-fi-0022",
+      "term": "Frankensteins Monster",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Frankensteins Monster",
+        "Frankenstein",
+        "Frankenstein-Monster"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Fabelwesen",
+        "mensch": false,
+        "tier": false,
+        "herkunft": "Buch",
+        "gezeichnet": false,
+        "fuerKinder": false,
+        "besondereKraefte": false
+      },
+      "uncertain": "„Frankenstein“ ist eigentlich der Erschaffer"
+    },
+    {
+      "id": "wer-fi-0023",
+      "term": "King Kong",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "King Kong",
+        "Kong"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Tier",
+        "mensch": false,
+        "tier": true,
+        "herkunft": "Film",
+        "gezeichnet": false,
+        "fuerKinder": false,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0024",
+      "term": "Godzilla",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Godzilla"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Fabelwesen",
+        "mensch": false,
+        "tier": false,
+        "herkunft": "Film",
+        "gezeichnet": false,
+        "fuerKinder": false,
+        "besondereKraefte": true
+      }
+    },
+    {
+      "id": "wer-fi-0025",
+      "term": "E.T.",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "E.T.",
+        "E.T. der Außerirdische"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Fabelwesen",
+        "mensch": false,
+        "tier": false,
+        "herkunft": "Film",
+        "gezeichnet": false,
+        "fuerKinder": true,
+        "besondereKraefte": true
+      }
+    },
+    {
+      "id": "wer-fi-0026",
+      "term": "Terminator",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Terminator",
+        "T-800"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Roboter",
+        "mensch": false,
+        "tier": false,
+        "herkunft": "Film",
+        "gezeichnet": false,
+        "fuerKinder": false,
+        "besondereKraefte": true
+      }
+    },
+    {
+      "id": "wer-fi-0027",
+      "term": "Rocky Balboa",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Rocky Balboa",
+        "Rocky"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Film",
+        "gezeichnet": false,
+        "fuerKinder": false,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0028",
+      "term": "Forrest Gump",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Forrest Gump",
+        "Forrest"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Film",
+        "gezeichnet": false,
+        "fuerKinder": false,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0029",
+      "term": "Jack Sparrow",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "Jack Sparrow",
+        "Captain Jack Sparrow",
+        "Käpt'n Jack Sparrow"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Film",
+        "gezeichnet": false,
+        "fuerKinder": false,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0030",
+      "term": "Mr. Bean",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "Mr. Bean",
+        "Mister Bean",
+        "Bean"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Serie",
+        "gezeichnet": false,
+        "fuerKinder": false,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0031",
+      "term": "Sheldon Cooper",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Sheldon Cooper",
+        "Sheldon"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Serie",
+        "gezeichnet": false,
+        "fuerKinder": false,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0032",
+      "term": "Walter White",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Walter White",
+        "Heisenberg"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Serie",
+        "gezeichnet": false,
+        "fuerKinder": false,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0033",
+      "term": "Jon Snow",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Jon Snow"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Buch",
+        "gezeichnet": false,
+        "fuerKinder": false,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0034",
+      "term": "Daenerys Targaryen",
+      "category": "Figur",
+      "difficulty": "schwer",
+      "accepted": [
+        "Daenerys Targaryen",
+        "Daenerys",
+        "Khaleesi",
+        "Mutter der Drachen"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": true,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Buch",
+        "gezeichnet": false,
+        "fuerKinder": false,
+        "besondereKraefte": true
+      }
+    },
+    {
+      "id": "wer-fi-0035",
+      "term": "Elfi (Stranger Things)",
+      "category": "Figur",
+      "difficulty": "schwer",
+      "accepted": [
+        "Elfi (Stranger Things)",
+        "Elfi",
+        "Eleven",
+        "Elf"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": true,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Serie",
+        "gezeichnet": false,
+        "fuerKinder": false,
+        "besondereKraefte": true
+      }
+    },
+    {
+      "id": "wer-fi-0036",
+      "term": "Mr. Spock",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Mr. Spock",
+        "Spock"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Fabelwesen",
+        "mensch": false,
+        "tier": false,
+        "herkunft": "Serie",
+        "gezeichnet": false,
+        "fuerKinder": false,
+        "besondereKraefte": true
+      }
+    },
+    {
+      "id": "wer-fi-0037",
+      "term": "Captain Kirk",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Captain Kirk",
+        "Kirk",
+        "James T. Kirk"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Serie",
+        "gezeichnet": false,
+        "fuerKinder": false,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0038",
+      "term": "Alf",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Alf"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Fabelwesen",
+        "mensch": false,
+        "tier": false,
+        "herkunft": "Serie",
+        "gezeichnet": false,
+        "fuerKinder": false,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0039",
+      "term": "Katniss Everdeen",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Katniss Everdeen",
+        "Katniss"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": true,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Buch",
+        "gezeichnet": false,
+        "fuerKinder": false,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0040",
+      "term": "Edward Cullen",
+      "category": "Figur",
+      "difficulty": "schwer",
+      "accepted": [
+        "Edward Cullen",
+        "Edward"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Fabelwesen",
+        "mensch": false,
+        "tier": false,
+        "herkunft": "Buch",
+        "gezeichnet": false,
+        "fuerKinder": false,
+        "besondereKraefte": true
+      }
+    },
+    {
+      "id": "wer-fi-0041",
+      "term": "Shrek",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "Shrek"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Fabelwesen",
+        "mensch": false,
+        "tier": false,
+        "herkunft": "Film",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0042",
+      "term": "Nemo",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "Nemo"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Tier",
+        "mensch": false,
+        "tier": true,
+        "herkunft": "Film",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0043",
+      "term": "Dorie",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Dorie",
+        "Dory"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": true,
+        "art": "Tier",
+        "mensch": false,
+        "tier": true,
+        "herkunft": "Film",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0044",
+      "term": "Simba",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "Simba"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Tier",
+        "mensch": false,
+        "tier": true,
+        "herkunft": "Film",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0045",
+      "term": "Pumbaa",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Pumbaa",
+        "Pumba"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Tier",
+        "mensch": false,
+        "tier": true,
+        "herkunft": "Film",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0046",
+      "term": "Timon",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Timon"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Tier",
+        "mensch": false,
+        "tier": true,
+        "herkunft": "Film",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0047",
+      "term": "Elsa",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "Elsa",
+        "Eiskönigin",
+        "Königin Elsa"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": true,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Film",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": true
+      }
+    },
+    {
+      "id": "wer-fi-0048",
+      "term": "Olaf",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Olaf",
+        "Olaf der Schneemann"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Fabelwesen",
+        "mensch": false,
+        "tier": false,
+        "herkunft": "Film",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0049",
+      "term": "Arielle",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "Arielle",
+        "Arielle die Meerjungfrau",
+        "Ariel"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": true,
+        "art": "Fabelwesen",
+        "mensch": false,
+        "tier": false,
+        "herkunft": "Film",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0050",
+      "term": "Stitch",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Stitch"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Fabelwesen",
+        "mensch": false,
+        "tier": false,
+        "herkunft": "Film",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": true
+      }
+    },
+    {
+      "id": "wer-fi-0051",
+      "term": "Gru",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Gru"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Film",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0052",
+      "term": "Woody",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Woody",
+        "Sheriff Woody"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Spielzeug",
+        "mensch": false,
+        "tier": false,
+        "herkunft": "Film",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0053",
+      "term": "Buzz Lightyear",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Buzz Lightyear",
+        "Buzz"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Spielzeug",
+        "mensch": false,
+        "tier": false,
+        "herkunft": "Film",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0054",
+      "term": "Lightning McQueen",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Lightning McQueen",
+        "McQueen"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Fahrzeug",
+        "mensch": false,
+        "tier": false,
+        "herkunft": "Film",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0055",
+      "term": "Wall-E",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Wall-E"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Roboter",
+        "mensch": false,
+        "tier": false,
+        "herkunft": "Film",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0056",
+      "term": "Mulan",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Mulan"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": true,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Sage",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0057",
+      "term": "Aladdin",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "Aladdin"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Märchen",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0058",
+      "term": "Dschinni",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Dschinni",
+        "Flaschengeist",
+        "Dschinn",
+        "Genie"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Fabelwesen",
+        "mensch": false,
+        "tier": false,
+        "herkunft": "Märchen",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": true
+      }
+    },
+    {
+      "id": "wer-fi-0059",
+      "term": "Bambi",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "Bambi"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Tier",
+        "mensch": false,
+        "tier": true,
+        "herkunft": "Buch",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0060",
+      "term": "Dumbo",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "Dumbo"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Tier",
+        "mensch": false,
+        "tier": true,
+        "herkunft": "Film",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": true
+      }
+    },
+    {
+      "id": "wer-fi-0061",
+      "term": "Balu",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "Balu",
+        "Baloo",
+        "Balu der Bär"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Tier",
+        "mensch": false,
+        "tier": true,
+        "herkunft": "Buch",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0062",
+      "term": "Mogli",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "Mogli",
+        "Mowgli"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Buch",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0063",
+      "term": "Shir Khan",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Shir Khan",
+        "Shere Khan"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Tier",
+        "mensch": false,
+        "tier": true,
+        "herkunft": "Buch",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0064",
+      "term": "Schneewittchen",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "Schneewittchen"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": true,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Märchen",
+        "gezeichnet": false,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0065",
+      "term": "Aschenputtel",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "Aschenputtel",
+        "Cinderella"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": true,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Märchen",
+        "gezeichnet": false,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0066",
+      "term": "Rotkäppchen",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "Rotkäppchen"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": true,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Märchen",
+        "gezeichnet": false,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0067",
+      "term": "Der böse Wolf",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Der böse Wolf",
+        "böser Wolf"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Tier",
+        "mensch": false,
+        "tier": true,
+        "herkunft": "Märchen",
+        "gezeichnet": false,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0068",
+      "term": "Dornröschen",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "Dornröschen"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": true,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Märchen",
+        "gezeichnet": false,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0069",
+      "term": "Rapunzel",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "Rapunzel"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": true,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Märchen",
+        "gezeichnet": false,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0070",
+      "term": "Hänsel",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Hänsel"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Märchen",
+        "gezeichnet": false,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0071",
+      "term": "Gretel",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Gretel"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": true,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Märchen",
+        "gezeichnet": false,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0072",
+      "term": "Rumpelstilzchen",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "Rumpelstilzchen"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Fabelwesen",
+        "mensch": false,
+        "tier": false,
+        "herkunft": "Märchen",
+        "gezeichnet": false,
+        "fuerKinder": true,
+        "besondereKraefte": true
+      }
+    },
+    {
+      "id": "wer-fi-0073",
+      "term": "Frau Holle",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Frau Holle"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": true,
+        "art": "Fabelwesen",
+        "mensch": false,
+        "tier": false,
+        "herkunft": "Märchen",
+        "gezeichnet": false,
+        "fuerKinder": true,
+        "besondereKraefte": true
+      }
+    },
+    {
+      "id": "wer-fi-0074",
+      "term": "Der Froschkönig",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Der Froschkönig"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Tier",
+        "mensch": false,
+        "tier": true,
+        "herkunft": "Märchen",
+        "gezeichnet": false,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0075",
+      "term": "Der gestiefelte Kater",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Der gestiefelte Kater",
+        "gestiefelter Kater"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Tier",
+        "mensch": false,
+        "tier": true,
+        "herkunft": "Märchen",
+        "gezeichnet": false,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0076",
+      "term": "Pinocchio",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "Pinocchio"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Fabelwesen",
+        "mensch": false,
+        "tier": false,
+        "herkunft": "Buch",
+        "gezeichnet": false,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0077",
+      "term": "Peter Pan",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "Peter Pan"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Buch",
+        "gezeichnet": false,
+        "fuerKinder": true,
+        "besondereKraefte": true
+      }
+    },
+    {
+      "id": "wer-fi-0078",
+      "term": "Tinker Bell",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Tinker Bell"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": true,
+        "art": "Fabelwesen",
+        "mensch": false,
+        "tier": false,
+        "herkunft": "Buch",
+        "gezeichnet": false,
+        "fuerKinder": true,
+        "besondereKraefte": true
+      }
+    },
+    {
+      "id": "wer-fi-0079",
+      "term": "Captain Hook",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Captain Hook",
+        "Käpt'n Hook",
+        "Kapitän Hook",
+        "Hook"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Buch",
+        "gezeichnet": false,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0080",
+      "term": "Alice im Wunderland",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Alice im Wunderland",
+        "Alice"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": true,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Buch",
+        "gezeichnet": false,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0081",
+      "term": "Der kleine Prinz",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Der kleine Prinz",
+        "kleiner Prinz"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Buch",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0082",
+      "term": "Der Weihnachtsmann",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "Der Weihnachtsmann",
+        "Santa Claus"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Fabelwesen",
+        "mensch": false,
+        "tier": false,
+        "herkunft": "Brauchtum",
+        "gezeichnet": false,
+        "fuerKinder": true,
+        "besondereKraefte": true
+      }
+    },
+    {
+      "id": "wer-fi-0083",
+      "term": "Der Osterhase",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "Der Osterhase"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Tier",
+        "mensch": false,
+        "tier": true,
+        "herkunft": "Brauchtum",
+        "gezeichnet": false,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0084",
+      "term": "Die Zahnfee",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Die Zahnfee"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": true,
+        "art": "Fabelwesen",
+        "mensch": false,
+        "tier": false,
+        "herkunft": "Brauchtum",
+        "gezeichnet": false,
+        "fuerKinder": true,
+        "besondereKraefte": true
+      }
+    },
+    {
+      "id": "wer-fi-0085",
+      "term": "Rudolph mit der roten Nase",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Rudolph mit der roten Nase",
+        "Rudolph",
+        "Rudolf",
+        "Rudolf das Rentier"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Tier",
+        "mensch": false,
+        "tier": true,
+        "herkunft": "Lied",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": true
+      }
+    },
+    {
+      "id": "wer-fi-0086",
+      "term": "Robin Hood",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "Robin Hood"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Sage",
+        "gezeichnet": false,
+        "fuerKinder": false,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0087",
+      "term": "König Artus",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "König Artus",
+        "Artus",
+        "King Arthur"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Sage",
+        "gezeichnet": false,
+        "fuerKinder": false,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0088",
+      "term": "Merlin",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Merlin",
+        "Zauberer Merlin"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Sage",
+        "gezeichnet": false,
+        "fuerKinder": false,
+        "besondereKraefte": true
+      }
+    },
+    {
+      "id": "wer-fi-0089",
+      "term": "Wilhelm Tell",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Wilhelm Tell",
+        "Tell"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Sage",
+        "gezeichnet": false,
+        "fuerKinder": false,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0090",
+      "term": "Herkules",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Herkules",
+        "Herakles",
+        "Hercules"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Fabelwesen",
+        "mensch": false,
+        "tier": false,
+        "herkunft": "Sage",
+        "gezeichnet": false,
+        "fuerKinder": false,
+        "besondereKraefte": true
+      }
+    },
+    {
+      "id": "wer-fi-0091",
+      "term": "Zeus",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Zeus"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Fabelwesen",
+        "mensch": false,
+        "tier": false,
+        "herkunft": "Sage",
+        "gezeichnet": false,
+        "fuerKinder": false,
+        "besondereKraefte": true
+      }
+    },
+    {
+      "id": "wer-fi-0092",
+      "term": "Medusa",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Medusa"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": true,
+        "art": "Fabelwesen",
+        "mensch": false,
+        "tier": false,
+        "herkunft": "Sage",
+        "gezeichnet": false,
+        "fuerKinder": false,
+        "besondereKraefte": true
+      }
+    },
+    {
+      "id": "wer-fi-0093",
+      "term": "Odysseus",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Odysseus"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Sage",
+        "gezeichnet": false,
+        "fuerKinder": false,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0094",
+      "term": "Thor",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Thor"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Fabelwesen",
+        "mensch": false,
+        "tier": false,
+        "herkunft": "Sage",
+        "gezeichnet": false,
+        "fuerKinder": false,
+        "besondereKraefte": true
+      }
+    },
+    {
+      "id": "wer-fi-0095",
+      "term": "Rübezahl",
+      "category": "Figur",
+      "difficulty": "schwer",
+      "accepted": [
+        "Rübezahl"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Fabelwesen",
+        "mensch": false,
+        "tier": false,
+        "herkunft": "Sage",
+        "gezeichnet": false,
+        "fuerKinder": true,
+        "besondereKraefte": true
+      }
+    },
+    {
+      "id": "wer-fi-0096",
+      "term": "Till Eulenspiegel",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Till Eulenspiegel",
+        "Eulenspiegel"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Sage",
+        "gezeichnet": false,
+        "fuerKinder": false,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0097",
+      "term": "Baron Münchhausen",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Baron Münchhausen",
+        "Münchhausen",
+        "Lügenbaron"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Buch",
+        "gezeichnet": false,
+        "fuerKinder": false,
+        "besondereKraefte": false
+      },
+      "uncertain": "beruht auf einer echten Person"
+    },
+    {
+      "id": "wer-fi-0098",
+      "term": "Das Ungeheuer von Loch Ness",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Das Ungeheuer von Loch Ness",
+        "Nessie",
+        "Loch Ness Monster"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": null,
+        "art": "Fabelwesen",
+        "mensch": false,
+        "tier": false,
+        "herkunft": "Sage",
+        "gezeichnet": false,
+        "fuerKinder": false,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0099",
+      "term": "Superman",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "Superman",
+        "Clark Kent"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Fabelwesen",
+        "mensch": false,
+        "tier": false,
+        "herkunft": "Comic",
+        "gezeichnet": true,
+        "fuerKinder": false,
+        "besondereKraefte": true
+      }
+    },
+    {
+      "id": "wer-fi-0100",
+      "term": "Batman",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "Batman",
+        "Bruce Wayne"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Comic",
+        "gezeichnet": true,
+        "fuerKinder": false,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0101",
+      "term": "Spider-Man",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "Spider-Man",
+        "Peter Parker"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Comic",
+        "gezeichnet": true,
+        "fuerKinder": false,
+        "besondereKraefte": true
+      }
+    },
+    {
+      "id": "wer-fi-0102",
+      "term": "Wonder Woman",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Wonder Woman"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": true,
+        "art": "Fabelwesen",
+        "mensch": false,
+        "tier": false,
+        "herkunft": "Comic",
+        "gezeichnet": true,
+        "fuerKinder": false,
+        "besondereKraefte": true
+      }
+    },
+    {
+      "id": "wer-fi-0103",
+      "term": "Iron Man",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Iron Man",
+        "Tony Stark"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Comic",
+        "gezeichnet": true,
+        "fuerKinder": false,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0104",
+      "term": "Hulk",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Hulk",
+        "Bruce Banner",
+        "der unglaubliche Hulk"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Comic",
+        "gezeichnet": true,
+        "fuerKinder": false,
+        "besondereKraefte": true
+      }
+    },
+    {
+      "id": "wer-fi-0105",
+      "term": "Captain America",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Captain America",
+        "Steve Rogers"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Comic",
+        "gezeichnet": true,
+        "fuerKinder": false,
+        "besondereKraefte": true
+      }
+    },
+    {
+      "id": "wer-fi-0106",
+      "term": "Der Joker",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Der Joker"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Comic",
+        "gezeichnet": true,
+        "fuerKinder": false,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0107",
+      "term": "Catwoman",
+      "category": "Figur",
+      "difficulty": "schwer",
+      "accepted": [
+        "Catwoman"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": true,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Comic",
+        "gezeichnet": true,
+        "fuerKinder": false,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0108",
+      "term": "Asterix",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "Asterix"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Comic",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0109",
+      "term": "Obelix",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "Obelix"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Comic",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": true
+      }
+    },
+    {
+      "id": "wer-fi-0110",
+      "term": "Idefix",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Idefix"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Tier",
+        "mensch": false,
+        "tier": true,
+        "herkunft": "Comic",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0111",
+      "term": "Miraculix",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Miraculix"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Comic",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": true
+      }
+    },
+    {
+      "id": "wer-fi-0112",
+      "term": "Lucky Luke",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Lucky Luke"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Comic",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0113",
+      "term": "Tim (Tim und Struppi)",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Tim (Tim und Struppi)",
+        "Tim",
+        "Tintin"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Comic",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0114",
+      "term": "Papa Schlumpf",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Papa Schlumpf"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Fabelwesen",
+        "mensch": false,
+        "tier": false,
+        "herkunft": "Comic",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": true
+      }
+    },
+    {
+      "id": "wer-fi-0115",
+      "term": "Schlumpfine",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Schlumpfine"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": true,
+        "art": "Fabelwesen",
+        "mensch": false,
+        "tier": false,
+        "herkunft": "Comic",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0116",
+      "term": "Gargamel",
+      "category": "Figur",
+      "difficulty": "schwer",
+      "accepted": [
+        "Gargamel"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Comic",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": true
+      }
+    },
+    {
+      "id": "wer-fi-0117",
+      "term": "Micky Maus",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "Micky Maus",
+        "Mickey Mouse",
+        "Micky",
+        "Mickey"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Tier",
+        "mensch": false,
+        "tier": true,
+        "herkunft": "Zeichentrick",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0118",
+      "term": "Minnie Maus",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Minnie Maus",
+        "Minnie Mouse",
+        "Minnie"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": true,
+        "art": "Tier",
+        "mensch": false,
+        "tier": true,
+        "herkunft": "Zeichentrick",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0119",
+      "term": "Donald Duck",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "Donald Duck",
+        "Donald"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Tier",
+        "mensch": false,
+        "tier": true,
+        "herkunft": "Zeichentrick",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0120",
+      "term": "Daisy Duck",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Daisy Duck",
+        "Daisy"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": true,
+        "art": "Tier",
+        "mensch": false,
+        "tier": true,
+        "herkunft": "Zeichentrick",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0121",
+      "term": "Dagobert Duck",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "Dagobert Duck",
+        "Dagobert",
+        "Onkel Dagobert",
+        "Scrooge McDuck"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Tier",
+        "mensch": false,
+        "tier": true,
+        "herkunft": "Comic",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0122",
+      "term": "Goofy",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "Goofy"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Tier",
+        "mensch": false,
+        "tier": true,
+        "herkunft": "Zeichentrick",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0123",
+      "term": "Pluto",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Pluto",
+        "Pluto der Hund"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Tier",
+        "mensch": false,
+        "tier": true,
+        "herkunft": "Zeichentrick",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0124",
+      "term": "Bugs Bunny",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "Bugs Bunny"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Tier",
+        "mensch": false,
+        "tier": true,
+        "herkunft": "Zeichentrick",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0125",
+      "term": "Tweety",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Tweety"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Tier",
+        "mensch": false,
+        "tier": true,
+        "herkunft": "Zeichentrick",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0126",
+      "term": "Tom (Tom und Jerry)",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Tom (Tom und Jerry)",
+        "Tom"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Tier",
+        "mensch": false,
+        "tier": true,
+        "herkunft": "Zeichentrick",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0127",
+      "term": "Jerry (Tom und Jerry)",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Jerry (Tom und Jerry)",
+        "Jerry"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Tier",
+        "mensch": false,
+        "tier": true,
+        "herkunft": "Zeichentrick",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0128",
+      "term": "Scooby-Doo",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Scooby-Doo",
+        "Scooby"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Tier",
+        "mensch": false,
+        "tier": true,
+        "herkunft": "Zeichentrick",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0129",
+      "term": "Fred Feuerstein",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Fred Feuerstein",
+        "Fred",
+        "Feuerstein"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Zeichentrick",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0130",
+      "term": "Paulchen Panther",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Paulchen Panther",
+        "Pink Panther",
+        "Der rosarote Panther",
+        "rosaroter Panther"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Tier",
+        "mensch": false,
+        "tier": true,
+        "herkunft": "Zeichentrick",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0131",
+      "term": "Garfield",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "Garfield"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Tier",
+        "mensch": false,
+        "tier": true,
+        "herkunft": "Comic",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0132",
+      "term": "Snoopy",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "Snoopy"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Tier",
+        "mensch": false,
+        "tier": true,
+        "herkunft": "Comic",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0133",
+      "term": "Charlie Brown",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Charlie Brown"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Comic",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0134",
+      "term": "Homer Simpson",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "Homer Simpson",
+        "Homer"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Serie",
+        "gezeichnet": true,
+        "fuerKinder": false,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0135",
+      "term": "Marge Simpson",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Marge Simpson",
+        "Marge"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": true,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Serie",
+        "gezeichnet": true,
+        "fuerKinder": false,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0136",
+      "term": "Bart Simpson",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "Bart Simpson",
+        "Bart"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Serie",
+        "gezeichnet": true,
+        "fuerKinder": false,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0137",
+      "term": "Lisa Simpson",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Lisa Simpson",
+        "Lisa"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": true,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Serie",
+        "gezeichnet": true,
+        "fuerKinder": false,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0138",
+      "term": "SpongeBob Schwammkopf",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "SpongeBob Schwammkopf",
+        "SpongeBob"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Tier",
+        "mensch": false,
+        "tier": true,
+        "herkunft": "Serie",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0139",
+      "term": "Patrick Star",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Patrick Star",
+        "Patrick"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Tier",
+        "mensch": false,
+        "tier": true,
+        "herkunft": "Serie",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0140",
+      "term": "Peppa Wutz",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Peppa Wutz",
+        "Peppa Pig",
+        "Peppa"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": true,
+        "art": "Tier",
+        "mensch": false,
+        "tier": true,
+        "herkunft": "Serie",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0141",
+      "term": "Bob der Baumeister",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Bob der Baumeister",
+        "Bob"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Serie",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0142",
+      "term": "Feuerwehrmann Sam",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Feuerwehrmann Sam",
+        "Sam"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Serie",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0143",
+      "term": "Thomas die kleine Lokomotive",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Thomas die kleine Lokomotive",
+        "Thomas die Lokomotive",
+        "Thomas"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Fahrzeug",
+        "mensch": false,
+        "tier": false,
+        "herkunft": "Serie",
+        "gezeichnet": false,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0144",
+      "term": "Shaun das Schaf",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Shaun das Schaf",
+        "Shaun"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Tier",
+        "mensch": false,
+        "tier": true,
+        "herkunft": "Serie",
+        "gezeichnet": false,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0145",
+      "term": "Pikachu",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "Pikachu"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": null,
+        "art": "Fabelwesen",
+        "mensch": false,
+        "tier": false,
+        "herkunft": "Videospiel",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": true
+      }
+    },
+    {
+      "id": "wer-fi-0146",
+      "term": "Super Mario",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "Super Mario",
+        "Mario"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Videospiel",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0147",
+      "term": "Luigi",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Luigi"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Videospiel",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0148",
+      "term": "Prinzessin Peach",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Prinzessin Peach",
+        "Peach"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": true,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Videospiel",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0149",
+      "term": "Bowser",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Bowser"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Fabelwesen",
+        "mensch": false,
+        "tier": false,
+        "herkunft": "Videospiel",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0150",
+      "term": "Sonic",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Sonic",
+        "Sonic the Hedgehog"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Tier",
+        "mensch": false,
+        "tier": true,
+        "herkunft": "Videospiel",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": true
+      }
+    },
+    {
+      "id": "wer-fi-0151",
+      "term": "Pac-Man",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Pac-Man"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": null,
+        "art": "Fabelwesen",
+        "mensch": false,
+        "tier": false,
+        "herkunft": "Videospiel",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0152",
+      "term": "Lara Croft",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Lara Croft"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": true,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Videospiel",
+        "gezeichnet": true,
+        "fuerKinder": false,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0153",
+      "term": "Link (Zelda)",
+      "category": "Figur",
+      "difficulty": "schwer",
+      "accepted": [
+        "Link (Zelda)",
+        "Link"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Videospiel",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0154",
+      "term": "Die Maus (Sendung mit der Maus)",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "Die Maus (Sendung mit der Maus)",
+        "Sendung mit der Maus",
+        "Maus aus der Sendung mit der Maus"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": null,
+        "art": "Tier",
+        "mensch": false,
+        "tier": true,
+        "herkunft": "Serie",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0155",
+      "term": "Das Sandmännchen",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "Das Sandmännchen",
+        "Sandmann"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Fabelwesen",
+        "mensch": false,
+        "tier": false,
+        "herkunft": "Serie",
+        "gezeichnet": false,
+        "fuerKinder": true,
+        "besondereKraefte": true
+      }
+    },
+    {
+      "id": "wer-fi-0156",
+      "term": "Bernd das Brot",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Bernd das Brot",
+        "Bernd"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Fabelwesen",
+        "mensch": false,
+        "tier": false,
+        "herkunft": "Serie",
+        "gezeichnet": false,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0157",
+      "term": "Kermit",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "Kermit",
+        "Kermit der Frosch"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Tier",
+        "mensch": false,
+        "tier": true,
+        "herkunft": "Serie",
+        "gezeichnet": false,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0158",
+      "term": "Miss Piggy",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Miss Piggy",
+        "Piggy"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": true,
+        "art": "Tier",
+        "mensch": false,
+        "tier": true,
+        "herkunft": "Serie",
+        "gezeichnet": false,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0159",
+      "term": "Krümelmonster",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "Krümelmonster",
+        "Krümel",
+        "Cookie Monster"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Fabelwesen",
+        "mensch": false,
+        "tier": false,
+        "herkunft": "Serie",
+        "gezeichnet": false,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0160",
+      "term": "Ernie",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Ernie"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Fabelwesen",
+        "mensch": false,
+        "tier": false,
+        "herkunft": "Serie",
+        "gezeichnet": false,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0161",
+      "term": "Bert",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Bert"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Fabelwesen",
+        "mensch": false,
+        "tier": false,
+        "herkunft": "Serie",
+        "gezeichnet": false,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0162",
+      "term": "Elmo",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Elmo"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Fabelwesen",
+        "mensch": false,
+        "tier": false,
+        "herkunft": "Serie",
+        "gezeichnet": false,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0163",
+      "term": "Graf Zahl",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Graf Zahl"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Fabelwesen",
+        "mensch": false,
+        "tier": false,
+        "herkunft": "Serie",
+        "gezeichnet": false,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0164",
+      "term": "Biene Maja",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "Biene Maja",
+        "Maja"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": true,
+        "art": "Tier",
+        "mensch": false,
+        "tier": true,
+        "herkunft": "Buch",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0165",
+      "term": "Willi (Biene Maja)",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Willi (Biene Maja)",
+        "Willi"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Tier",
+        "mensch": false,
+        "tier": true,
+        "herkunft": "Buch",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0166",
+      "term": "Pumuckl",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "Pumuckl",
+        "Meister Eders Pumuckl"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Fabelwesen",
+        "mensch": false,
+        "tier": false,
+        "herkunft": "Hörspiel",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": true
+      }
+    },
+    {
+      "id": "wer-fi-0167",
+      "term": "Benjamin Blümchen",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "Benjamin Blümchen",
+        "Benjamin"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Tier",
+        "mensch": false,
+        "tier": true,
+        "herkunft": "Hörspiel",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0168",
+      "term": "Bibi Blocksberg",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "Bibi Blocksberg",
+        "Bibi"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": true,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Hörspiel",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": true
+      }
+    },
+    {
+      "id": "wer-fi-0169",
+      "term": "Pippi Langstrumpf",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "Pippi Langstrumpf",
+        "Pippi"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": true,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Buch",
+        "gezeichnet": false,
+        "fuerKinder": true,
+        "besondereKraefte": true
+      }
+    },
+    {
+      "id": "wer-fi-0170",
+      "term": "Michel aus Lönneberga",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Michel aus Lönneberga",
+        "Michel"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Buch",
+        "gezeichnet": false,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0171",
+      "term": "Karlsson vom Dach",
+      "category": "Figur",
+      "difficulty": "schwer",
+      "accepted": [
+        "Karlsson vom Dach",
+        "Karlsson"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Fabelwesen",
+        "mensch": false,
+        "tier": false,
+        "herkunft": "Buch",
+        "gezeichnet": false,
+        "fuerKinder": true,
+        "besondereKraefte": true
+      }
+    },
+    {
+      "id": "wer-fi-0172",
+      "term": "Ronja Räubertochter",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Ronja Räubertochter",
+        "Ronja"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": true,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Buch",
+        "gezeichnet": false,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0173",
+      "term": "Heidi",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "Heidi"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": true,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Buch",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0174",
+      "term": "Nils Holgersson",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Nils Holgersson",
+        "Nils"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Buch",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0175",
+      "term": "Wickie",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Wickie",
+        "Wickie und die starken Männer"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Buch",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0176",
+      "term": "Findus",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Findus",
+        "Kater Findus"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Tier",
+        "mensch": false,
+        "tier": true,
+        "herkunft": "Buch",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0177",
+      "term": "Jim Knopf",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "Jim Knopf"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Buch",
+        "gezeichnet": false,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0178",
+      "term": "Das Sams",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Das Sams"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": null,
+        "art": "Fabelwesen",
+        "mensch": false,
+        "tier": false,
+        "herkunft": "Buch",
+        "gezeichnet": false,
+        "fuerKinder": true,
+        "besondereKraefte": true
+      }
+    },
+    {
+      "id": "wer-fi-0179",
+      "term": "Die kleine Hexe",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Die kleine Hexe"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": true,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Buch",
+        "gezeichnet": false,
+        "fuerKinder": true,
+        "besondereKraefte": true
+      }
+    },
+    {
+      "id": "wer-fi-0180",
+      "term": "Räuber Hotzenplotz",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Räuber Hotzenplotz",
+        "Hotzenplotz"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Buch",
+        "gezeichnet": false,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0181",
+      "term": "Der Struwwelpeter",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Der Struwwelpeter"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Buch",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0182",
+      "term": "Momo",
+      "category": "Figur",
+      "difficulty": "schwer",
+      "accepted": [
+        "Momo"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": true,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Buch",
+        "gezeichnet": false,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0183",
+      "term": "Fuchur",
+      "category": "Figur",
+      "difficulty": "schwer",
+      "accepted": [
+        "Fuchur",
+        "Fuchur der Glücksdrache"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Fabelwesen",
+        "mensch": false,
+        "tier": false,
+        "herkunft": "Buch",
+        "gezeichnet": false,
+        "fuerKinder": true,
+        "besondereKraefte": true
+      }
+    },
+    {
+      "id": "wer-fi-0184",
+      "term": "Tabaluga",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Tabaluga"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Fabelwesen",
+        "mensch": false,
+        "tier": false,
+        "herkunft": "Musik",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": true
+      }
+    },
+    {
+      "id": "wer-fi-0185",
+      "term": "Die kleine Raupe Nimmersatt",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Die kleine Raupe Nimmersatt",
+        "Raupe Nimmersatt"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": null,
+        "art": "Tier",
+        "mensch": false,
+        "tier": true,
+        "herkunft": "Buch",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0186",
+      "term": "Der Grüffelo",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Der Grüffelo",
+        "Gruffalo"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Fabelwesen",
+        "mensch": false,
+        "tier": false,
+        "herkunft": "Buch",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0187",
+      "term": "Winnie Puuh",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "Winnie Puuh",
+        "Winnie Pooh",
+        "Pu der Bär",
+        "Winnie the Pooh",
+        "Puuh"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Tier",
+        "mensch": false,
+        "tier": true,
+        "herkunft": "Buch",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0188",
+      "term": "Tigger",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Tigger"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Tier",
+        "mensch": false,
+        "tier": true,
+        "herkunft": "Buch",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0189",
+      "term": "Paddington",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Paddington",
+        "Paddington Bär"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Tier",
+        "mensch": false,
+        "tier": true,
+        "herkunft": "Buch",
+        "gezeichnet": false,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0190",
+      "term": "Der Grinch",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "Der Grinch"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Fabelwesen",
+        "mensch": false,
+        "tier": false,
+        "herkunft": "Buch",
+        "gezeichnet": true,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0191",
+      "term": "Kasperle",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Kasperle",
+        "Kasper",
+        "Kasperl"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Puppenspiel",
+        "gezeichnet": false,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0192",
+      "term": "Winnetou",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "Winnetou"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Buch",
+        "gezeichnet": false,
+        "fuerKinder": false,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0193",
+      "term": "Old Shatterhand",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Old Shatterhand"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Buch",
+        "gezeichnet": false,
+        "fuerKinder": false,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0194",
+      "term": "Tarzan",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "Tarzan"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Buch",
+        "gezeichnet": false,
+        "fuerKinder": false,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0195",
+      "term": "Zorro",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "Zorro"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Mensch",
+        "mensch": true,
+        "tier": false,
+        "herkunft": "Buch",
+        "gezeichnet": false,
+        "fuerKinder": false,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0196",
+      "term": "Lassie",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Lassie"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": true,
+        "art": "Tier",
+        "mensch": false,
+        "tier": true,
+        "herkunft": "Buch",
+        "gezeichnet": false,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0197",
+      "term": "Kommissar Rex",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Kommissar Rex",
+        "Rex"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Tier",
+        "mensch": false,
+        "tier": true,
+        "herkunft": "Serie",
+        "gezeichnet": false,
+        "fuerKinder": false,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0198",
+      "term": "Flipper",
+      "category": "Figur",
+      "difficulty": "mittel",
+      "accepted": [
+        "Flipper"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": false,
+        "art": "Tier",
+        "mensch": false,
+        "tier": true,
+        "herkunft": "Serie",
+        "gezeichnet": false,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    },
+    {
+      "id": "wer-fi-0199",
+      "term": "Barbie",
+      "category": "Figur",
+      "difficulty": "leicht",
+      "accepted": [
+        "Barbie"
+      ],
+      "traits": {
+        "echt": false,
+        "weiblich": true,
+        "art": "Spielzeug",
+        "mensch": false,
+        "tier": false,
+        "herkunft": "Spielzeug",
+        "gezeichnet": false,
+        "fuerKinder": true,
+        "besondereKraefte": false
+      }
+    }
+  ]
+}

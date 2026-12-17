@@ -1,0 +1,4161 @@
+{
+  "pack": "promis",
+  "name": "Promis & Stars",
+  "language": "de",
+  "reviewed": false,
+  "terms": [
+    {
+      "id": "wer-pr-0001",
+      "term": "Angela Merkel",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Angela Merkel",
+        "Merkel",
+        "Angie"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": true,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Politik"
+      }
+    },
+    {
+      "id": "wer-pr-0002",
+      "term": "Olaf Scholz",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Olaf Scholz",
+        "Scholz"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Politik"
+      }
+    },
+    {
+      "id": "wer-pr-0003",
+      "term": "Friedrich Merz",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Friedrich Merz",
+        "Merz"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Politik"
+      }
+    },
+    {
+      "id": "wer-pr-0004",
+      "term": "Frank-Walter Steinmeier",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Frank-Walter Steinmeier",
+        "Steinmeier"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Politik"
+      }
+    },
+    {
+      "id": "wer-pr-0005",
+      "term": "Annalena Baerbock",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Annalena Baerbock",
+        "Baerbock"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": true,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Politik"
+      }
+    },
+    {
+      "id": "wer-pr-0006",
+      "term": "Robert Habeck",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Robert Habeck",
+        "Habeck"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Politik"
+      }
+    },
+    {
+      "id": "wer-pr-0007",
+      "term": "Markus Söder",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Markus Söder",
+        "Söder"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Politik"
+      }
+    },
+    {
+      "id": "wer-pr-0008",
+      "term": "Ursula von der Leyen",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Ursula von der Leyen",
+        "von der Leyen",
+        "Uschi von der Leyen"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": true,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Politik"
+      }
+    },
+    {
+      "id": "wer-pr-0009",
+      "term": "Gerhard Schröder",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Gerhard Schröder",
+        "Schröder",
+        "Gerd Schröder"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Politik"
+      },
+      "uncertain": "lebt: hohes Alter, prüfen"
+    },
+    {
+      "id": "wer-pr-0010",
+      "term": "Barack Obama",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Barack Obama",
+        "Obama"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "USA",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Politik"
+      }
+    },
+    {
+      "id": "wer-pr-0011",
+      "term": "Donald Trump",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Donald Trump",
+        "Trump"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "USA",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Politik"
+      }
+    },
+    {
+      "id": "wer-pr-0012",
+      "term": "Joe Biden",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Joe Biden",
+        "Biden"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "USA",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Politik"
+      },
+      "uncertain": "lebt: hohes Alter, prüfen"
+    },
+    {
+      "id": "wer-pr-0013",
+      "term": "Kamala Harris",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Kamala Harris",
+        "Harris"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": true,
+        "land": "USA",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Politik"
+      }
+    },
+    {
+      "id": "wer-pr-0014",
+      "term": "Wladimir Putin",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Wladimir Putin",
+        "Putin",
+        "Vladimir Putin"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Russland",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Politik"
+      }
+    },
+    {
+      "id": "wer-pr-0015",
+      "term": "Emmanuel Macron",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Emmanuel Macron",
+        "Macron"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Frankreich",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Politik"
+      }
+    },
+    {
+      "id": "wer-pr-0016",
+      "term": "Wolodymyr Selenskyj",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Wolodymyr Selenskyj",
+        "Selenskyj",
+        "Selenski",
+        "Zelensky",
+        "Zelenskyy",
+        "Wolodymyr Selenski"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Ukraine",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Politik"
+      }
+    },
+    {
+      "id": "wer-pr-0017",
+      "term": "Queen Elizabeth II.",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Queen Elizabeth II.",
+        "Elizabeth II",
+        "Queen Elizabeth",
+        "Elisabeth II",
+        "die Queen",
+        "Königin Elisabeth"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": true,
+        "land": "Großbritannien",
+        "dach": false,
+        "lebt": false,
+        "bereich": "Königshaus"
+      }
+    },
+    {
+      "id": "wer-pr-0018",
+      "term": "König Charles III.",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "König Charles III.",
+        "Charles III",
+        "Prinz Charles",
+        "King Charles",
+        "König Charles"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Großbritannien",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Königshaus"
+      }
+    },
+    {
+      "id": "wer-pr-0019",
+      "term": "Prinz Harry",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Prinz Harry",
+        "Harry",
+        "Prince Harry"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Großbritannien",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Königshaus"
+      }
+    },
+    {
+      "id": "wer-pr-0020",
+      "term": "Prinz William",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Prinz William",
+        "William",
+        "Prince William"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Großbritannien",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Königshaus"
+      }
+    },
+    {
+      "id": "wer-pr-0021",
+      "term": "Prinzessin Diana",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Prinzessin Diana",
+        "Diana",
+        "Lady Di",
+        "Lady Diana",
+        "Prinzessin Di"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": true,
+        "land": "Großbritannien",
+        "dach": false,
+        "lebt": false,
+        "bereich": "Königshaus"
+      }
+    },
+    {
+      "id": "wer-pr-0022",
+      "term": "Papst Franziskus",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Papst Franziskus",
+        "Franziskus",
+        "Pope Francis"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Argentinien",
+        "dach": false,
+        "lebt": false,
+        "bereich": "Religion"
+      }
+    },
+    {
+      "id": "wer-pr-0023",
+      "term": "Papst Leo XIV.",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Papst Leo XIV.",
+        "Leo XIV",
+        "Papst Leo",
+        "Robert Prevost"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "USA",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Religion"
+      }
+    },
+    {
+      "id": "wer-pr-0024",
+      "term": "Dalai Lama",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Dalai Lama"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "China",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Religion"
+      },
+      "uncertain": "lebt: hohes Alter, prüfen; Land (Tibet/China) prüfen"
+    },
+    {
+      "id": "wer-pr-0025",
+      "term": "Greta Thunberg",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Greta Thunberg",
+        "Greta",
+        "Thunberg"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": true,
+        "land": "Schweden",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Gesellschaft"
+      }
+    },
+    {
+      "id": "wer-pr-0026",
+      "term": "Elon Musk",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Elon Musk",
+        "Musk"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "USA",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Wirtschaft"
+      }
+    },
+    {
+      "id": "wer-pr-0027",
+      "term": "Bill Gates",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Bill Gates",
+        "Gates"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "USA",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Wirtschaft"
+      }
+    },
+    {
+      "id": "wer-pr-0028",
+      "term": "Mark Zuckerberg",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Mark Zuckerberg",
+        "Zuckerberg"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "USA",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Wirtschaft"
+      }
+    },
+    {
+      "id": "wer-pr-0029",
+      "term": "Jeff Bezos",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Jeff Bezos",
+        "Bezos"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "USA",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Wirtschaft"
+      }
+    },
+    {
+      "id": "wer-pr-0030",
+      "term": "Steve Jobs",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Steve Jobs",
+        "Jobs"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "USA",
+        "dach": false,
+        "lebt": false,
+        "bereich": "Wirtschaft"
+      }
+    },
+    {
+      "id": "wer-pr-0031",
+      "term": "Karl Lagerfeld",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Karl Lagerfeld",
+        "Lagerfeld"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": false,
+        "bereich": "Mode"
+      }
+    },
+    {
+      "id": "wer-pr-0032",
+      "term": "Wolfgang Joop",
+      "category": "Person",
+      "difficulty": "schwer",
+      "accepted": [
+        "Wolfgang Joop",
+        "Joop"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Mode"
+      },
+      "uncertain": "lebt: hohes Alter, prüfen"
+    },
+    {
+      "id": "wer-pr-0033",
+      "term": "Guido Maria Kretschmer",
+      "category": "Person",
+      "difficulty": "schwer",
+      "accepted": [
+        "Guido Maria Kretschmer",
+        "Kretschmer"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Mode"
+      }
+    },
+    {
+      "id": "wer-pr-0034",
+      "term": "Heidi Klum",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Heidi Klum",
+        "Klum"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": true,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Mode"
+      }
+    },
+    {
+      "id": "wer-pr-0035",
+      "term": "Helene Fischer",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Helene Fischer",
+        "Helene"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": true,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Musik"
+      }
+    },
+    {
+      "id": "wer-pr-0036",
+      "term": "Herbert Grönemeyer",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Herbert Grönemeyer",
+        "Grönemeyer"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Musik"
+      }
+    },
+    {
+      "id": "wer-pr-0037",
+      "term": "Udo Lindenberg",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Udo Lindenberg",
+        "Lindenberg"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Musik"
+      }
+    },
+    {
+      "id": "wer-pr-0038",
+      "term": "Nena",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Nena",
+        "Gabriele Kerner"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": true,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Musik"
+      }
+    },
+    {
+      "id": "wer-pr-0039",
+      "term": "Peter Maffay",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Peter Maffay",
+        "Maffay"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Musik"
+      }
+    },
+    {
+      "id": "wer-pr-0040",
+      "term": "Dieter Bohlen",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Dieter Bohlen",
+        "Bohlen"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Musik"
+      }
+    },
+    {
+      "id": "wer-pr-0041",
+      "term": "Andrea Berg",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Andrea Berg",
+        "Berg"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": true,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Musik"
+      }
+    },
+    {
+      "id": "wer-pr-0042",
+      "term": "Roland Kaiser",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Roland Kaiser",
+        "Kaiser"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Musik"
+      }
+    },
+    {
+      "id": "wer-pr-0043",
+      "term": "Florian Silbereisen",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Florian Silbereisen",
+        "Silbereisen",
+        "Flori"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Musik"
+      }
+    },
+    {
+      "id": "wer-pr-0044",
+      "term": "Heino",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Heino"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Musik"
+      },
+      "uncertain": "lebt: hohes Alter, prüfen"
+    },
+    {
+      "id": "wer-pr-0045",
+      "term": "Mark Forster",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Mark Forster",
+        "Forster"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Musik"
+      }
+    },
+    {
+      "id": "wer-pr-0046",
+      "term": "Sarah Connor",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Sarah Connor"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": true,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Musik"
+      }
+    },
+    {
+      "id": "wer-pr-0047",
+      "term": "Lena Meyer-Landrut",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Lena Meyer-Landrut",
+        "Lena"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": true,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Musik"
+      }
+    },
+    {
+      "id": "wer-pr-0048",
+      "term": "Till Lindemann",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Till Lindemann",
+        "Lindemann"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Musik"
+      }
+    },
+    {
+      "id": "wer-pr-0049",
+      "term": "Campino",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Campino",
+        "Andreas Frege"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Musik"
+      }
+    },
+    {
+      "id": "wer-pr-0050",
+      "term": "Bill Kaulitz",
+      "category": "Person",
+      "difficulty": "schwer",
+      "accepted": [
+        "Bill Kaulitz",
+        "Kaulitz"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Musik"
+      }
+    },
+    {
+      "id": "wer-pr-0051",
+      "term": "Cro",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Cro"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Musik"
+      }
+    },
+    {
+      "id": "wer-pr-0052",
+      "term": "Udo Jürgens",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Udo Jürgens",
+        "Jürgens"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Österreich",
+        "dach": true,
+        "lebt": false,
+        "bereich": "Musik"
+      }
+    },
+    {
+      "id": "wer-pr-0053",
+      "term": "Falco",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Falco",
+        "Hans Hölzel"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Österreich",
+        "dach": true,
+        "lebt": false,
+        "bereich": "Musik"
+      }
+    },
+    {
+      "id": "wer-pr-0054",
+      "term": "DJ Ötzi",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "DJ Ötzi",
+        "Ötzi",
+        "Gerry Friedle"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Österreich",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Musik"
+      }
+    },
+    {
+      "id": "wer-pr-0055",
+      "term": "Andreas Gabalier",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Andreas Gabalier",
+        "Gabalier"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Österreich",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Musik"
+      }
+    },
+    {
+      "id": "wer-pr-0056",
+      "term": "Michael Jackson",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Michael Jackson",
+        "Jackson",
+        "Jacko",
+        "King of Pop"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "USA",
+        "dach": false,
+        "lebt": false,
+        "bereich": "Musik"
+      }
+    },
+    {
+      "id": "wer-pr-0057",
+      "term": "Madonna",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Madonna"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": true,
+        "land": "USA",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Musik"
+      }
+    },
+    {
+      "id": "wer-pr-0058",
+      "term": "Taylor Swift",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Taylor Swift",
+        "Swift"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": true,
+        "land": "USA",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Musik"
+      }
+    },
+    {
+      "id": "wer-pr-0059",
+      "term": "Beyoncé",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Beyoncé",
+        "Beyoncé Knowles"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": true,
+        "land": "USA",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Musik"
+      }
+    },
+    {
+      "id": "wer-pr-0060",
+      "term": "Rihanna",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Rihanna"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": true,
+        "land": "Barbados",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Musik"
+      }
+    },
+    {
+      "id": "wer-pr-0061",
+      "term": "Lady Gaga",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Lady Gaga",
+        "Gaga"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": true,
+        "land": "USA",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Musik"
+      }
+    },
+    {
+      "id": "wer-pr-0062",
+      "term": "Adele",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Adele"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": true,
+        "land": "Großbritannien",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Musik"
+      }
+    },
+    {
+      "id": "wer-pr-0063",
+      "term": "Ed Sheeran",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Ed Sheeran",
+        "Sheeran"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Großbritannien",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Musik"
+      }
+    },
+    {
+      "id": "wer-pr-0064",
+      "term": "Justin Bieber",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Justin Bieber",
+        "Bieber"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Kanada",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Musik"
+      }
+    },
+    {
+      "id": "wer-pr-0065",
+      "term": "Billie Eilish",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Billie Eilish",
+        "Eilish"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": true,
+        "land": "USA",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Musik"
+      }
+    },
+    {
+      "id": "wer-pr-0066",
+      "term": "Harry Styles",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Harry Styles",
+        "Styles"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Großbritannien",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Musik"
+      }
+    },
+    {
+      "id": "wer-pr-0067",
+      "term": "Elton John",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Elton John"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Großbritannien",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Musik"
+      }
+    },
+    {
+      "id": "wer-pr-0068",
+      "term": "Mick Jagger",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Mick Jagger",
+        "Jagger"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Großbritannien",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Musik"
+      },
+      "uncertain": "lebt: hohes Alter, prüfen"
+    },
+    {
+      "id": "wer-pr-0069",
+      "term": "Paul McCartney",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Paul McCartney",
+        "McCartney"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Großbritannien",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Musik"
+      },
+      "uncertain": "lebt: hohes Alter, prüfen"
+    },
+    {
+      "id": "wer-pr-0070",
+      "term": "Ringo Starr",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Ringo Starr",
+        "Starr"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Großbritannien",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Musik"
+      },
+      "uncertain": "lebt: hohes Alter, prüfen"
+    },
+    {
+      "id": "wer-pr-0071",
+      "term": "Bruce Springsteen",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Bruce Springsteen",
+        "Springsteen",
+        "The Boss"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "USA",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Musik"
+      }
+    },
+    {
+      "id": "wer-pr-0072",
+      "term": "Bob Dylan",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Bob Dylan",
+        "Dylan"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "USA",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Musik"
+      },
+      "uncertain": "lebt: hohes Alter, prüfen"
+    },
+    {
+      "id": "wer-pr-0073",
+      "term": "Shakira",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Shakira"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": true,
+        "land": "Kolumbien",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Musik"
+      }
+    },
+    {
+      "id": "wer-pr-0074",
+      "term": "Eminem",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Eminem",
+        "Marshall Mathers",
+        "Slim Shady"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "USA",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Musik"
+      }
+    },
+    {
+      "id": "wer-pr-0075",
+      "term": "Snoop Dogg",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Snoop Dogg",
+        "Snoop"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "USA",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Musik"
+      }
+    },
+    {
+      "id": "wer-pr-0076",
+      "term": "Dua Lipa",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Dua Lipa",
+        "Lipa"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": true,
+        "land": "Großbritannien",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Musik"
+      }
+    },
+    {
+      "id": "wer-pr-0077",
+      "term": "Cher",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Cher"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": true,
+        "land": "USA",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Musik"
+      }
+    },
+    {
+      "id": "wer-pr-0078",
+      "term": "Céline Dion",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Céline Dion",
+        "Dion"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": true,
+        "land": "Kanada",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Musik"
+      }
+    },
+    {
+      "id": "wer-pr-0079",
+      "term": "Ozzy Osbourne",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Ozzy Osbourne",
+        "Ozzy",
+        "Osbourne"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Großbritannien",
+        "dach": false,
+        "lebt": false,
+        "bereich": "Musik"
+      }
+    },
+    {
+      "id": "wer-pr-0080",
+      "term": "Freddie Mercury",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Freddie Mercury",
+        "Mercury"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Großbritannien",
+        "dach": false,
+        "lebt": false,
+        "bereich": "Musik"
+      }
+    },
+    {
+      "id": "wer-pr-0081",
+      "term": "John Lennon",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "John Lennon",
+        "Lennon"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Großbritannien",
+        "dach": false,
+        "lebt": false,
+        "bereich": "Musik"
+      }
+    },
+    {
+      "id": "wer-pr-0082",
+      "term": "Elvis Presley",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Elvis Presley",
+        "Elvis",
+        "Presley",
+        "der King"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "USA",
+        "dach": false,
+        "lebt": false,
+        "bereich": "Musik"
+      }
+    },
+    {
+      "id": "wer-pr-0083",
+      "term": "David Bowie",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "David Bowie",
+        "Bowie"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Großbritannien",
+        "dach": false,
+        "lebt": false,
+        "bereich": "Musik"
+      }
+    },
+    {
+      "id": "wer-pr-0084",
+      "term": "Whitney Houston",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Whitney Houston",
+        "Whitney",
+        "Houston"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": true,
+        "land": "USA",
+        "dach": false,
+        "lebt": false,
+        "bereich": "Musik"
+      }
+    },
+    {
+      "id": "wer-pr-0085",
+      "term": "Amy Winehouse",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Amy Winehouse",
+        "Winehouse"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": true,
+        "land": "Großbritannien",
+        "dach": false,
+        "lebt": false,
+        "bereich": "Musik"
+      }
+    },
+    {
+      "id": "wer-pr-0086",
+      "term": "Bob Marley",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Bob Marley",
+        "Marley"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Jamaika",
+        "dach": false,
+        "lebt": false,
+        "bereich": "Musik"
+      }
+    },
+    {
+      "id": "wer-pr-0087",
+      "term": "Johnny Cash",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Johnny Cash",
+        "Cash"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "USA",
+        "dach": false,
+        "lebt": false,
+        "bereich": "Musik"
+      }
+    },
+    {
+      "id": "wer-pr-0088",
+      "term": "Tina Turner",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Tina Turner",
+        "Turner"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": true,
+        "land": "USA",
+        "dach": false,
+        "lebt": false,
+        "bereich": "Musik"
+      }
+    },
+    {
+      "id": "wer-pr-0089",
+      "term": "Kurt Cobain",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Kurt Cobain",
+        "Cobain"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "USA",
+        "dach": false,
+        "lebt": false,
+        "bereich": "Musik"
+      }
+    },
+    {
+      "id": "wer-pr-0090",
+      "term": "Prince",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Prince"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "USA",
+        "dach": false,
+        "lebt": false,
+        "bereich": "Musik"
+      }
+    },
+    {
+      "id": "wer-pr-0091",
+      "term": "Til Schweiger",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Til Schweiger",
+        "Schweiger"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Film & Fernsehen"
+      }
+    },
+    {
+      "id": "wer-pr-0092",
+      "term": "Matthias Schweighöfer",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Matthias Schweighöfer",
+        "Schweighöfer"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Film & Fernsehen"
+      }
+    },
+    {
+      "id": "wer-pr-0093",
+      "term": "Elyas M'Barek",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Elyas M'Barek",
+        "M'Barek"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Film & Fernsehen"
+      }
+    },
+    {
+      "id": "wer-pr-0094",
+      "term": "Diane Kruger",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Diane Kruger",
+        "Kruger",
+        "Diane Krüger"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": true,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Film & Fernsehen"
+      }
+    },
+    {
+      "id": "wer-pr-0095",
+      "term": "Christoph Waltz",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Christoph Waltz",
+        "Waltz"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Österreich",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Film & Fernsehen"
+      }
+    },
+    {
+      "id": "wer-pr-0096",
+      "term": "Daniel Brühl",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Daniel Brühl",
+        "Brühl"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Film & Fernsehen"
+      }
+    },
+    {
+      "id": "wer-pr-0097",
+      "term": "Iris Berben",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Iris Berben",
+        "Berben"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": true,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Film & Fernsehen"
+      }
+    },
+    {
+      "id": "wer-pr-0098",
+      "term": "Veronica Ferres",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Veronica Ferres",
+        "Ferres"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": true,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Film & Fernsehen"
+      }
+    },
+    {
+      "id": "wer-pr-0099",
+      "term": "Thomas Gottschalk",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Thomas Gottschalk",
+        "Gottschalk",
+        "Thommy"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Film & Fernsehen"
+      }
+    },
+    {
+      "id": "wer-pr-0100",
+      "term": "Günther Jauch",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Günther Jauch",
+        "Jauch"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Film & Fernsehen"
+      }
+    },
+    {
+      "id": "wer-pr-0101",
+      "term": "Stefan Raab",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Stefan Raab",
+        "Raab"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Film & Fernsehen"
+      }
+    },
+    {
+      "id": "wer-pr-0102",
+      "term": "Joko Winterscheidt",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Joko Winterscheidt",
+        "Joko",
+        "Winterscheidt"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Film & Fernsehen"
+      }
+    },
+    {
+      "id": "wer-pr-0103",
+      "term": "Klaas Heufer-Umlauf",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Klaas Heufer-Umlauf",
+        "Klaas",
+        "Heufer-Umlauf"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Film & Fernsehen"
+      }
+    },
+    {
+      "id": "wer-pr-0104",
+      "term": "Jan Böhmermann",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Jan Böhmermann",
+        "Böhmermann"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Film & Fernsehen"
+      }
+    },
+    {
+      "id": "wer-pr-0105",
+      "term": "Barbara Schöneberger",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Barbara Schöneberger",
+        "Schöneberger"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": true,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Film & Fernsehen"
+      }
+    },
+    {
+      "id": "wer-pr-0106",
+      "term": "Kai Pflaume",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Kai Pflaume",
+        "Pflaume"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Film & Fernsehen"
+      }
+    },
+    {
+      "id": "wer-pr-0107",
+      "term": "Daniela Katzenberger",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Daniela Katzenberger",
+        "Katzenberger"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": true,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Film & Fernsehen"
+      }
+    },
+    {
+      "id": "wer-pr-0108",
+      "term": "Verona Pooth",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Verona Pooth",
+        "Verona Feldbusch",
+        "Verona"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": true,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Film & Fernsehen"
+      }
+    },
+    {
+      "id": "wer-pr-0109",
+      "term": "Hape Kerkeling",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Hape Kerkeling",
+        "Kerkeling",
+        "Hans-Peter Kerkeling"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Film & Fernsehen"
+      }
+    },
+    {
+      "id": "wer-pr-0110",
+      "term": "Michael Bully Herbig",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Michael Bully Herbig",
+        "Bully",
+        "Herbig",
+        "Bully Herbig",
+        "Michael Herbig"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Film & Fernsehen"
+      }
+    },
+    {
+      "id": "wer-pr-0111",
+      "term": "Otto Waalkes",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Otto Waalkes",
+        "Otto",
+        "Waalkes"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Film & Fernsehen"
+      }
+    },
+    {
+      "id": "wer-pr-0112",
+      "term": "Loriot",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Loriot",
+        "Vicco von Bülow"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": false,
+        "bereich": "Film & Fernsehen"
+      }
+    },
+    {
+      "id": "wer-pr-0113",
+      "term": "Dieter Hallervorden",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Dieter Hallervorden",
+        "Hallervorden",
+        "Didi"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Film & Fernsehen"
+      },
+      "uncertain": "lebt: hohes Alter, prüfen"
+    },
+    {
+      "id": "wer-pr-0114",
+      "term": "Mario Barth",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Mario Barth",
+        "Barth"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Film & Fernsehen"
+      }
+    },
+    {
+      "id": "wer-pr-0115",
+      "term": "Anke Engelke",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Anke Engelke",
+        "Engelke"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": true,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Film & Fernsehen"
+      }
+    },
+    {
+      "id": "wer-pr-0116",
+      "term": "Carolin Kebekus",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Carolin Kebekus",
+        "Kebekus"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": true,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Film & Fernsehen"
+      }
+    },
+    {
+      "id": "wer-pr-0117",
+      "term": "Bastian Pastewka",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Bastian Pastewka",
+        "Pastewka"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Film & Fernsehen"
+      }
+    },
+    {
+      "id": "wer-pr-0118",
+      "term": "Christoph Maria Herbst",
+      "category": "Person",
+      "difficulty": "schwer",
+      "accepted": [
+        "Christoph Maria Herbst",
+        "Herbst"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Film & Fernsehen"
+      }
+    },
+    {
+      "id": "wer-pr-0119",
+      "term": "Helge Schneider",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Helge Schneider",
+        "Helge"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Film & Fernsehen"
+      }
+    },
+    {
+      "id": "wer-pr-0120",
+      "term": "Tim Mälzer",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Tim Mälzer",
+        "Mälzer"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Film & Fernsehen"
+      }
+    },
+    {
+      "id": "wer-pr-0121",
+      "term": "Horst Lichter",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Horst Lichter",
+        "Lichter"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Film & Fernsehen"
+      }
+    },
+    {
+      "id": "wer-pr-0122",
+      "term": "Tom Hanks",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Tom Hanks",
+        "Hanks"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "USA",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Film & Fernsehen"
+      }
+    },
+    {
+      "id": "wer-pr-0123",
+      "term": "Leonardo DiCaprio",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Leonardo DiCaprio",
+        "DiCaprio",
+        "Leo DiCaprio"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "USA",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Film & Fernsehen"
+      }
+    },
+    {
+      "id": "wer-pr-0124",
+      "term": "Brad Pitt",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Brad Pitt",
+        "Pitt"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "USA",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Film & Fernsehen"
+      }
+    },
+    {
+      "id": "wer-pr-0125",
+      "term": "Angelina Jolie",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Angelina Jolie",
+        "Jolie"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": true,
+        "land": "USA",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Film & Fernsehen"
+      }
+    },
+    {
+      "id": "wer-pr-0126",
+      "term": "Julia Roberts",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Julia Roberts",
+        "Roberts"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": true,
+        "land": "USA",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Film & Fernsehen"
+      }
+    },
+    {
+      "id": "wer-pr-0127",
+      "term": "Meryl Streep",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Meryl Streep",
+        "Streep"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": true,
+        "land": "USA",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Film & Fernsehen"
+      }
+    },
+    {
+      "id": "wer-pr-0128",
+      "term": "Arnold Schwarzenegger",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Arnold Schwarzenegger",
+        "Schwarzenegger",
+        "Arnie"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Österreich",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Film & Fernsehen"
+      }
+    },
+    {
+      "id": "wer-pr-0129",
+      "term": "Johnny Depp",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Johnny Depp",
+        "Depp"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "USA",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Film & Fernsehen"
+      }
+    },
+    {
+      "id": "wer-pr-0130",
+      "term": "Tom Cruise",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Tom Cruise",
+        "Cruise"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "USA",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Film & Fernsehen"
+      }
+    },
+    {
+      "id": "wer-pr-0131",
+      "term": "Will Smith",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Will Smith"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "USA",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Film & Fernsehen"
+      }
+    },
+    {
+      "id": "wer-pr-0132",
+      "term": "Scarlett Johansson",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Scarlett Johansson",
+        "Johansson"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": true,
+        "land": "USA",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Film & Fernsehen"
+      }
+    },
+    {
+      "id": "wer-pr-0133",
+      "term": "Jennifer Aniston",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Jennifer Aniston",
+        "Aniston"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": true,
+        "land": "USA",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Film & Fernsehen"
+      }
+    },
+    {
+      "id": "wer-pr-0134",
+      "term": "Jennifer Lopez",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Jennifer Lopez",
+        "J.Lo"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": true,
+        "land": "USA",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Film & Fernsehen"
+      }
+    },
+    {
+      "id": "wer-pr-0135",
+      "term": "Keanu Reeves",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Keanu Reeves",
+        "Reeves"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Kanada",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Film & Fernsehen"
+      }
+    },
+    {
+      "id": "wer-pr-0136",
+      "term": "Morgan Freeman",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Morgan Freeman",
+        "Freeman"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "USA",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Film & Fernsehen"
+      },
+      "uncertain": "lebt: hohes Alter, prüfen"
+    },
+    {
+      "id": "wer-pr-0137",
+      "term": "Sylvester Stallone",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Sylvester Stallone",
+        "Stallone",
+        "Sly"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "USA",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Film & Fernsehen"
+      }
+    },
+    {
+      "id": "wer-pr-0138",
+      "term": "Bruce Willis",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Bruce Willis",
+        "Willis"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "USA",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Film & Fernsehen"
+      }
+    },
+    {
+      "id": "wer-pr-0139",
+      "term": "Robert De Niro",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Robert De Niro",
+        "De Niro"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "USA",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Film & Fernsehen"
+      },
+      "uncertain": "lebt: hohes Alter, prüfen"
+    },
+    {
+      "id": "wer-pr-0140",
+      "term": "Al Pacino",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Al Pacino",
+        "Pacino"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "USA",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Film & Fernsehen"
+      },
+      "uncertain": "lebt: hohes Alter, prüfen"
+    },
+    {
+      "id": "wer-pr-0141",
+      "term": "Marilyn Monroe",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Marilyn Monroe",
+        "Monroe"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": true,
+        "land": "USA",
+        "dach": false,
+        "lebt": false,
+        "bereich": "Film & Fernsehen"
+      }
+    },
+    {
+      "id": "wer-pr-0142",
+      "term": "Charlie Chaplin",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Charlie Chaplin",
+        "Chaplin"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Großbritannien",
+        "dach": false,
+        "lebt": false,
+        "bereich": "Film & Fernsehen"
+      }
+    },
+    {
+      "id": "wer-pr-0143",
+      "term": "Audrey Hepburn",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Audrey Hepburn",
+        "Hepburn"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": true,
+        "land": "Großbritannien",
+        "dach": false,
+        "lebt": false,
+        "bereich": "Film & Fernsehen"
+      }
+    },
+    {
+      "id": "wer-pr-0144",
+      "term": "Steven Spielberg",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Steven Spielberg",
+        "Spielberg"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "USA",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Film & Fernsehen"
+      }
+    },
+    {
+      "id": "wer-pr-0145",
+      "term": "Quentin Tarantino",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Quentin Tarantino",
+        "Tarantino"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "USA",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Film & Fernsehen"
+      }
+    },
+    {
+      "id": "wer-pr-0146",
+      "term": "Emma Watson",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Emma Watson"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": true,
+        "land": "Großbritannien",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Film & Fernsehen"
+      }
+    },
+    {
+      "id": "wer-pr-0147",
+      "term": "Daniel Radcliffe",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Daniel Radcliffe",
+        "Radcliffe"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Großbritannien",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Film & Fernsehen"
+      }
+    },
+    {
+      "id": "wer-pr-0148",
+      "term": "Rowan Atkinson",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Rowan Atkinson",
+        "Atkinson"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Großbritannien",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Film & Fernsehen"
+      }
+    },
+    {
+      "id": "wer-pr-0149",
+      "term": "Oprah Winfrey",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Oprah Winfrey",
+        "Oprah",
+        "Winfrey"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": true,
+        "land": "USA",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Film & Fernsehen"
+      }
+    },
+    {
+      "id": "wer-pr-0150",
+      "term": "Kim Kardashian",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Kim Kardashian",
+        "Kardashian"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": true,
+        "land": "USA",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Film & Fernsehen"
+      }
+    },
+    {
+      "id": "wer-pr-0151",
+      "term": "Dwayne Johnson",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Dwayne Johnson",
+        "The Rock",
+        "Dwayne The Rock Johnson"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "USA",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Film & Fernsehen"
+      }
+    },
+    {
+      "id": "wer-pr-0152",
+      "term": "Jackie Chan",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Jackie Chan"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "China",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Film & Fernsehen"
+      }
+    },
+    {
+      "id": "wer-pr-0153",
+      "term": "Bruce Lee",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Bruce Lee"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "China",
+        "dach": false,
+        "lebt": false,
+        "bereich": "Film & Fernsehen"
+      },
+      "uncertain": "Land (USA/Hongkong) prüfen"
+    },
+    {
+      "id": "wer-pr-0154",
+      "term": "David Hasselhoff",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "David Hasselhoff",
+        "Hasselhoff",
+        "The Hoff"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "USA",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Film & Fernsehen"
+      }
+    },
+    {
+      "id": "wer-pr-0155",
+      "term": "Franz Beckenbauer",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Franz Beckenbauer",
+        "Beckenbauer",
+        "Kaiser Franz",
+        "der Kaiser"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": false,
+        "bereich": "Sport"
+      }
+    },
+    {
+      "id": "wer-pr-0156",
+      "term": "Michael Schumacher",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Michael Schumacher",
+        "Schumi",
+        "Schumacher"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Sport"
+      }
+    },
+    {
+      "id": "wer-pr-0157",
+      "term": "Mick Schumacher",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Mick Schumacher"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Sport"
+      }
+    },
+    {
+      "id": "wer-pr-0158",
+      "term": "Sebastian Vettel",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Sebastian Vettel",
+        "Vettel"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Sport"
+      }
+    },
+    {
+      "id": "wer-pr-0159",
+      "term": "Lewis Hamilton",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Lewis Hamilton",
+        "Hamilton"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Großbritannien",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Sport"
+      }
+    },
+    {
+      "id": "wer-pr-0160",
+      "term": "Max Verstappen",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Max Verstappen",
+        "Verstappen"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Niederlande",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Sport"
+      }
+    },
+    {
+      "id": "wer-pr-0161",
+      "term": "Niki Lauda",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Niki Lauda",
+        "Lauda"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Österreich",
+        "dach": true,
+        "lebt": false,
+        "bereich": "Sport"
+      }
+    },
+    {
+      "id": "wer-pr-0162",
+      "term": "Ayrton Senna",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Ayrton Senna",
+        "Senna"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Brasilien",
+        "dach": false,
+        "lebt": false,
+        "bereich": "Sport"
+      }
+    },
+    {
+      "id": "wer-pr-0163",
+      "term": "Boris Becker",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Boris Becker",
+        "Becker",
+        "Bobbele"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Sport"
+      }
+    },
+    {
+      "id": "wer-pr-0164",
+      "term": "Steffi Graf",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Steffi Graf",
+        "Graf"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": true,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Sport"
+      }
+    },
+    {
+      "id": "wer-pr-0165",
+      "term": "Angelique Kerber",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Angelique Kerber",
+        "Kerber",
+        "Angie Kerber"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": true,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Sport"
+      }
+    },
+    {
+      "id": "wer-pr-0166",
+      "term": "Alexander Zverev",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Alexander Zverev",
+        "Zverev",
+        "Sascha Zverev"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Sport"
+      }
+    },
+    {
+      "id": "wer-pr-0167",
+      "term": "Roger Federer",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Roger Federer",
+        "Federer"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Schweiz",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Sport"
+      }
+    },
+    {
+      "id": "wer-pr-0168",
+      "term": "Serena Williams",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Serena Williams",
+        "Serena"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": true,
+        "land": "USA",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Sport"
+      }
+    },
+    {
+      "id": "wer-pr-0169",
+      "term": "Rafael Nadal",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Rafael Nadal",
+        "Nadal",
+        "Rafa"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Spanien",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Sport"
+      }
+    },
+    {
+      "id": "wer-pr-0170",
+      "term": "Novak Djokovic",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Novak Djokovic",
+        "Djokovic",
+        "Nole"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Serbien",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Sport"
+      }
+    },
+    {
+      "id": "wer-pr-0171",
+      "term": "Dirk Nowitzki",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Dirk Nowitzki",
+        "Nowitzki"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Sport"
+      }
+    },
+    {
+      "id": "wer-pr-0172",
+      "term": "Michael Jordan",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Michael Jordan",
+        "Jordan"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "USA",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Sport"
+      }
+    },
+    {
+      "id": "wer-pr-0173",
+      "term": "LeBron James",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "LeBron James",
+        "LeBron"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "USA",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Sport"
+      }
+    },
+    {
+      "id": "wer-pr-0174",
+      "term": "Lionel Messi",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Lionel Messi",
+        "Messi",
+        "Leo Messi"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Argentinien",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Sport"
+      }
+    },
+    {
+      "id": "wer-pr-0175",
+      "term": "Cristiano Ronaldo",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Cristiano Ronaldo",
+        "Ronaldo",
+        "CR7"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Portugal",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Sport"
+      }
+    },
+    {
+      "id": "wer-pr-0176",
+      "term": "Pelé",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Pelé"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Brasilien",
+        "dach": false,
+        "lebt": false,
+        "bereich": "Sport"
+      }
+    },
+    {
+      "id": "wer-pr-0177",
+      "term": "Diego Maradona",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Diego Maradona",
+        "Maradona"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Argentinien",
+        "dach": false,
+        "lebt": false,
+        "bereich": "Sport"
+      }
+    },
+    {
+      "id": "wer-pr-0178",
+      "term": "Ronaldinho",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Ronaldinho"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Brasilien",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Sport"
+      }
+    },
+    {
+      "id": "wer-pr-0179",
+      "term": "Zinedine Zidane",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Zinedine Zidane",
+        "Zidane",
+        "Zizou"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Frankreich",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Sport"
+      }
+    },
+    {
+      "id": "wer-pr-0180",
+      "term": "David Beckham",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "David Beckham",
+        "Beckham"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Großbritannien",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Sport"
+      }
+    },
+    {
+      "id": "wer-pr-0181",
+      "term": "Erling Haaland",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Erling Haaland",
+        "Haaland"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Norwegen",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Sport"
+      }
+    },
+    {
+      "id": "wer-pr-0182",
+      "term": "Kylian Mbappé",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Kylian Mbappé",
+        "Mbappe"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Frankreich",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Sport"
+      }
+    },
+    {
+      "id": "wer-pr-0183",
+      "term": "Thomas Müller",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Thomas Müller"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Sport"
+      }
+    },
+    {
+      "id": "wer-pr-0184",
+      "term": "Manuel Neuer",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Manuel Neuer",
+        "Neuer"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Sport"
+      }
+    },
+    {
+      "id": "wer-pr-0185",
+      "term": "Toni Kroos",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Toni Kroos",
+        "Kroos"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Sport"
+      }
+    },
+    {
+      "id": "wer-pr-0186",
+      "term": "Jamal Musiala",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Jamal Musiala",
+        "Musiala"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Sport"
+      }
+    },
+    {
+      "id": "wer-pr-0187",
+      "term": "Florian Wirtz",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Florian Wirtz",
+        "Wirtz"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Sport"
+      }
+    },
+    {
+      "id": "wer-pr-0188",
+      "term": "Jürgen Klopp",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Jürgen Klopp",
+        "Klopp",
+        "Kloppo"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Sport"
+      }
+    },
+    {
+      "id": "wer-pr-0189",
+      "term": "Joachim Löw",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Joachim Löw",
+        "Löw",
+        "Jogi",
+        "Jogi Löw"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Sport"
+      }
+    },
+    {
+      "id": "wer-pr-0190",
+      "term": "Oliver Kahn",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Oliver Kahn",
+        "Kahn",
+        "Titan"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Sport"
+      }
+    },
+    {
+      "id": "wer-pr-0191",
+      "term": "Lothar Matthäus",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Lothar Matthäus",
+        "Matthäus",
+        "Loddar"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Sport"
+      }
+    },
+    {
+      "id": "wer-pr-0192",
+      "term": "Miroslav Klose",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Miroslav Klose",
+        "Klose"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Sport"
+      }
+    },
+    {
+      "id": "wer-pr-0193",
+      "term": "Bastian Schweinsteiger",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Bastian Schweinsteiger",
+        "Schweinsteiger",
+        "Schweini"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Sport"
+      }
+    },
+    {
+      "id": "wer-pr-0194",
+      "term": "Alexandra Popp",
+      "category": "Person",
+      "difficulty": "schwer",
+      "accepted": [
+        "Alexandra Popp",
+        "Popp",
+        "Poppi"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": true,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Sport"
+      }
+    },
+    {
+      "id": "wer-pr-0195",
+      "term": "Birgit Prinz",
+      "category": "Person",
+      "difficulty": "schwer",
+      "accepted": [
+        "Birgit Prinz"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": true,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Sport"
+      }
+    },
+    {
+      "id": "wer-pr-0196",
+      "term": "Usain Bolt",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Usain Bolt",
+        "Bolt"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Jamaika",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Sport"
+      }
+    },
+    {
+      "id": "wer-pr-0197",
+      "term": "Muhammad Ali",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "Muhammad Ali",
+        "Ali",
+        "Cassius Clay"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "USA",
+        "dach": false,
+        "lebt": false,
+        "bereich": "Sport"
+      }
+    },
+    {
+      "id": "wer-pr-0198",
+      "term": "Wladimir Klitschko",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Wladimir Klitschko",
+        "Vladimir Klitschko"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Ukraine",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Sport"
+      }
+    },
+    {
+      "id": "wer-pr-0199",
+      "term": "Henry Maske",
+      "category": "Person",
+      "difficulty": "schwer",
+      "accepted": [
+        "Henry Maske",
+        "Maske"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Sport"
+      }
+    },
+    {
+      "id": "wer-pr-0200",
+      "term": "Katarina Witt",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Katarina Witt",
+        "Witt",
+        "Kati Witt"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": true,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Sport"
+      }
+    },
+    {
+      "id": "wer-pr-0201",
+      "term": "Magdalena Neuner",
+      "category": "Person",
+      "difficulty": "schwer",
+      "accepted": [
+        "Magdalena Neuner",
+        "Neuner",
+        "Lena Neuner"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": true,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Sport"
+      }
+    },
+    {
+      "id": "wer-pr-0202",
+      "term": "Mikaela Shiffrin",
+      "category": "Person",
+      "difficulty": "schwer",
+      "accepted": [
+        "Mikaela Shiffrin",
+        "Shiffrin"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": true,
+        "land": "USA",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Sport"
+      }
+    },
+    {
+      "id": "wer-pr-0203",
+      "term": "Simone Biles",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Simone Biles",
+        "Biles"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": true,
+        "land": "USA",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Sport"
+      }
+    },
+    {
+      "id": "wer-pr-0204",
+      "term": "Tiger Woods",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Tiger Woods",
+        "Woods"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "USA",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Sport"
+      }
+    },
+    {
+      "id": "wer-pr-0205",
+      "term": "Michael Phelps",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Michael Phelps",
+        "Phelps"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "USA",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Sport"
+      }
+    },
+    {
+      "id": "wer-pr-0206",
+      "term": "Jan Ullrich",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Jan Ullrich",
+        "Ullrich"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Sport"
+      }
+    },
+    {
+      "id": "wer-pr-0207",
+      "term": "Timo Boll",
+      "category": "Person",
+      "difficulty": "schwer",
+      "accepted": [
+        "Timo Boll",
+        "Boll"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Sport"
+      }
+    },
+    {
+      "id": "wer-pr-0208",
+      "term": "Stephen Hawking",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Stephen Hawking",
+        "Hawking"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Großbritannien",
+        "dach": false,
+        "lebt": false,
+        "bereich": "Wissenschaft"
+      }
+    },
+    {
+      "id": "wer-pr-0209",
+      "term": "Alexander Gerst",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Alexander Gerst",
+        "Gerst",
+        "Astro-Alex"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Wissenschaft"
+      }
+    },
+    {
+      "id": "wer-pr-0210",
+      "term": "Harald Lesch",
+      "category": "Person",
+      "difficulty": "schwer",
+      "accepted": [
+        "Harald Lesch",
+        "Lesch"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Wissenschaft"
+      }
+    },
+    {
+      "id": "wer-pr-0211",
+      "term": "Ranga Yogeshwar",
+      "category": "Person",
+      "difficulty": "schwer",
+      "accepted": [
+        "Ranga Yogeshwar",
+        "Yogeshwar"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Wissenschaft"
+      }
+    },
+    {
+      "id": "wer-pr-0212",
+      "term": "J. K. Rowling",
+      "category": "Person",
+      "difficulty": "leicht",
+      "accepted": [
+        "J. K. Rowling",
+        "Rowling",
+        "Joanne K. Rowling",
+        "Joanne Rowling"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": true,
+        "land": "Großbritannien",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Literatur"
+      }
+    },
+    {
+      "id": "wer-pr-0213",
+      "term": "Stephen King",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Stephen King"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "USA",
+        "dach": false,
+        "lebt": true,
+        "bereich": "Literatur"
+      }
+    },
+    {
+      "id": "wer-pr-0214",
+      "term": "Sebastian Fitzek",
+      "category": "Person",
+      "difficulty": "mittel",
+      "accepted": [
+        "Sebastian Fitzek",
+        "Fitzek"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": false,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Literatur"
+      }
+    },
+    {
+      "id": "wer-pr-0215",
+      "term": "Cornelia Funke",
+      "category": "Person",
+      "difficulty": "schwer",
+      "accepted": [
+        "Cornelia Funke",
+        "Funke"
+      ],
+      "traits": {
+        "echt": true,
+        "mensch": true,
+        "weiblich": true,
+        "land": "Deutschland",
+        "dach": true,
+        "lebt": true,
+        "bereich": "Literatur"
+      }
+    }
+  ]
+}

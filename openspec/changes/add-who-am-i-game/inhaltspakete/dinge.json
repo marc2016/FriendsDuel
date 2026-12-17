@@ -1,0 +1,4808 @@
+{
+  "pack": "dinge",
+  "name": "Dinge des Alltags",
+  "language": "de",
+  "reviewed": false,
+  "terms": [
+    {
+      "id": "wer-di-0001",
+      "term": "Kühlschrank",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Kühlschrank"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Küche",
+        "elektrisch": true,
+        "groesse": "gross"
+      }
+    },
+    {
+      "id": "wer-di-0002",
+      "term": "Herd",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Herd",
+        "Küchenherd"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Küche",
+        "elektrisch": true,
+        "groesse": "gross"
+      }
+    },
+    {
+      "id": "wer-di-0003",
+      "term": "Backofen",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Backofen",
+        "Ofen"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Küche",
+        "elektrisch": true,
+        "groesse": "gross"
+      }
+    },
+    {
+      "id": "wer-di-0004",
+      "term": "Spülmaschine",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Spülmaschine",
+        "Geschirrspüler",
+        "Geschirrspülmaschine"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Küche",
+        "elektrisch": true,
+        "groesse": "gross"
+      }
+    },
+    {
+      "id": "wer-di-0005",
+      "term": "Mikrowelle",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Mikrowelle"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Küche",
+        "elektrisch": true,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0006",
+      "term": "Toaster",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Toaster"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Küche",
+        "elektrisch": true,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0007",
+      "term": "Wasserkocher",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Wasserkocher"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Küche",
+        "elektrisch": true,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0008",
+      "term": "Kaffeemaschine",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Kaffeemaschine"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Küche",
+        "elektrisch": true,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0009",
+      "term": "Standmixer",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Standmixer",
+        "Mixer"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Küche",
+        "elektrisch": true,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0010",
+      "term": "Pürierstab",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Pürierstab",
+        "Stabmixer"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Küche",
+        "elektrisch": true,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0011",
+      "term": "Waffeleisen",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Waffeleisen"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Küche",
+        "elektrisch": true,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0012",
+      "term": "Küchenwaage",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Küchenwaage",
+        "Waage"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Küche",
+        "elektrisch": true,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0013",
+      "term": "Pfanne",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Pfanne",
+        "Bratpfanne"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Küche",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0014",
+      "term": "Kochtopf",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Kochtopf",
+        "Topf"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Küche",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0015",
+      "term": "Schneebesen",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Schneebesen"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Küche",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0016",
+      "term": "Nudelholz",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Nudelholz",
+        "Teigrolle"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Küche",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0017",
+      "term": "Korkenzieher",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Korkenzieher"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Küche",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0018",
+      "term": "Dosenöffner",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Dosenöffner"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Küche",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0019",
+      "term": "Sparschäler",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Sparschäler",
+        "Kartoffelschäler"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Küche",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0020",
+      "term": "Reibe",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Reibe",
+        "Küchenreibe",
+        "Käsereibe"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Küche",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0021",
+      "term": "Nudelsieb",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Nudelsieb",
+        "Sieb"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Küche",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0022",
+      "term": "Eierbecher",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Eierbecher"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Küche",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0023",
+      "term": "Teekanne",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Teekanne"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Küche",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0024",
+      "term": "Thermoskanne",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Thermoskanne",
+        "Isolierkanne"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Küche",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0025",
+      "term": "Brotkasten",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Brotkasten",
+        "Brotbox"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Küche",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0026",
+      "term": "Salzstreuer",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Salzstreuer"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Küche",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0027",
+      "term": "Pfeffermühle",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Pfeffermühle"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Küche",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0028",
+      "term": "Gabel",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Gabel"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Küche",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0029",
+      "term": "Löffel",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Löffel"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Küche",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0030",
+      "term": "Messer",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Messer",
+        "Küchenmesser"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Küche",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0031",
+      "term": "Teller",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Teller"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Küche",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0032",
+      "term": "Tasse",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Tasse",
+        "Kaffeetasse",
+        "Becher"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Küche",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0033",
+      "term": "Strohhalm",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Strohhalm",
+        "Trinkhalm"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Küche",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0034",
+      "term": "Zahnstocher",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Zahnstocher"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Küche",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0035",
+      "term": "Alufolie",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Alufolie",
+        "Aluminiumfolie"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Küche",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0036",
+      "term": "Eieruhr",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Eieruhr",
+        "Küchenwecker",
+        "Küchentimer"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Küche",
+        "elektrisch": null,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0037",
+      "term": "Zahnbürste",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Zahnbürste"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Bad",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0038",
+      "term": "Zahnpasta",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Zahnpasta",
+        "Zahncreme"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Bad",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0039",
+      "term": "Föhn",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Föhn",
+        "Haartrockner",
+        "Fön"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Bad",
+        "elektrisch": true,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0040",
+      "term": "Rasierapparat",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Rasierapparat",
+        "Rasierer",
+        "Elektrorasierer"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Bad",
+        "elektrisch": true,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0041",
+      "term": "Kamm",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Kamm"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Bad",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0042",
+      "term": "Haarbürste",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Haarbürste",
+        "Bürste"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Bad",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0043",
+      "term": "Badewanne",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Badewanne",
+        "Wanne"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Bad",
+        "elektrisch": false,
+        "groesse": "gross"
+      }
+    },
+    {
+      "id": "wer-di-0044",
+      "term": "Klopapier",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Klopapier",
+        "Toilettenpapier",
+        "Klorolle"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Bad",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0045",
+      "term": "Seife",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Seife",
+        "Stück Seife"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Bad",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0046",
+      "term": "Handtuch",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Handtuch"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Bad",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0047",
+      "term": "Nagelschere",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Nagelschere"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Bad",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0048",
+      "term": "Pinzette",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Pinzette"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Bad",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0049",
+      "term": "Lippenstift",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Lippenstift"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Bad",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0050",
+      "term": "Pflaster",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Pflaster",
+        "Heftpflaster"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Bad",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0051",
+      "term": "Wattestäbchen",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Wattestäbchen"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Bad",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0052",
+      "term": "Waschmaschine",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Waschmaschine"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Haushalt",
+        "elektrisch": true,
+        "groesse": "gross"
+      }
+    },
+    {
+      "id": "wer-di-0053",
+      "term": "Bügeleisen",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Bügeleisen"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Haushalt",
+        "elektrisch": true,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0054",
+      "term": "Bügelbrett",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Bügelbrett"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Haushalt",
+        "elektrisch": false,
+        "groesse": "gross"
+      }
+    },
+    {
+      "id": "wer-di-0055",
+      "term": "Staubsauger",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Staubsauger"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Haushalt",
+        "elektrisch": true,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0056",
+      "term": "Besen",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Besen"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Haushalt",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0057",
+      "term": "Wäscheklammer",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Wäscheklammer"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Haushalt",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0058",
+      "term": "Wäscheständer",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Wäscheständer"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Haushalt",
+        "elektrisch": false,
+        "groesse": "gross"
+      }
+    },
+    {
+      "id": "wer-di-0059",
+      "term": "Mülleimer",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Mülleimer",
+        "Abfalleimer",
+        "Mülltonne"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Haushalt",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0060",
+      "term": "Leiter",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Leiter",
+        "Trittleiter"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Haushalt",
+        "elektrisch": false,
+        "groesse": "gross"
+      }
+    },
+    {
+      "id": "wer-di-0061",
+      "term": "Regenschirm",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Regenschirm",
+        "Schirm"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Haushalt",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0062",
+      "term": "Taschenlampe",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Taschenlampe"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Haushalt",
+        "elektrisch": true,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0063",
+      "term": "Glühbirne",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Glühbirne",
+        "Glühlampe",
+        "Lampe",
+        "Leuchtmittel"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Haushalt",
+        "elektrisch": true,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0064",
+      "term": "Rauchmelder",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Rauchmelder"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Haushalt",
+        "elektrisch": true,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0065",
+      "term": "Feuerlöscher",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Feuerlöscher"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Haushalt",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0066",
+      "term": "Schlüssel",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Schlüssel",
+        "Haustürschlüssel"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Haushalt",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0067",
+      "term": "Kerze",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Kerze"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Haushalt",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0068",
+      "term": "Streichholz",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Streichholz",
+        "Zündholz",
+        "Streichhölzer"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Haushalt",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0069",
+      "term": "Feuerzeug",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Feuerzeug"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Haushalt",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0070",
+      "term": "Wärmflasche",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Wärmflasche"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Haushalt",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0071",
+      "term": "Kleiderbügel",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Kleiderbügel",
+        "Bügel"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Haushalt",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0072",
+      "term": "Nähmaschine",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Nähmaschine"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Haushalt",
+        "elektrisch": true,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0073",
+      "term": "Nähnadel",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Nähnadel",
+        "Nadel"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Haushalt",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0074",
+      "term": "Sicherheitsnadel",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Sicherheitsnadel"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Haushalt",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0075",
+      "term": "Fingerhut",
+      "category": "Gegenstand",
+      "difficulty": "schwer",
+      "accepted": [
+        "Fingerhut"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Haushalt",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0076",
+      "term": "Wollknäuel",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Wollknäuel",
+        "Wolle"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Haushalt",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0077",
+      "term": "Mausefalle",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Mausefalle"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Haushalt",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0078",
+      "term": "Sofa",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Sofa",
+        "Couch"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Möbel",
+        "elektrisch": false,
+        "groesse": "gross"
+      }
+    },
+    {
+      "id": "wer-di-0079",
+      "term": "Sessel",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Sessel",
+        "Ohrensessel"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Möbel",
+        "elektrisch": false,
+        "groesse": "gross"
+      }
+    },
+    {
+      "id": "wer-di-0080",
+      "term": "Bett",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Bett"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Möbel",
+        "elektrisch": false,
+        "groesse": "gross"
+      }
+    },
+    {
+      "id": "wer-di-0081",
+      "term": "Kleiderschrank",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Kleiderschrank",
+        "Schrank"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Möbel",
+        "elektrisch": false,
+        "groesse": "gross"
+      }
+    },
+    {
+      "id": "wer-di-0082",
+      "term": "Bücherregal",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Bücherregal",
+        "Regal"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Möbel",
+        "elektrisch": false,
+        "groesse": "gross"
+      }
+    },
+    {
+      "id": "wer-di-0083",
+      "term": "Esstisch",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Esstisch",
+        "Tisch"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Möbel",
+        "elektrisch": false,
+        "groesse": "gross"
+      }
+    },
+    {
+      "id": "wer-di-0084",
+      "term": "Stuhl",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Stuhl"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Möbel",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0085",
+      "term": "Schaukelstuhl",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Schaukelstuhl"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Möbel",
+        "elektrisch": false,
+        "groesse": "gross"
+      }
+    },
+    {
+      "id": "wer-di-0086",
+      "term": "Hängematte",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Hängematte"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Möbel",
+        "elektrisch": false,
+        "groesse": "gross"
+      }
+    },
+    {
+      "id": "wer-di-0087",
+      "term": "Stehlampe",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Stehlampe"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Möbel",
+        "elektrisch": true,
+        "groesse": "gross"
+      }
+    },
+    {
+      "id": "wer-di-0088",
+      "term": "Teppich",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Teppich"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Möbel",
+        "elektrisch": false,
+        "groesse": "gross"
+      }
+    },
+    {
+      "id": "wer-di-0089",
+      "term": "Vorhang",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Vorhang",
+        "Gardine"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Möbel",
+        "elektrisch": false,
+        "groesse": "gross"
+      }
+    },
+    {
+      "id": "wer-di-0090",
+      "term": "Kissen",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Kissen",
+        "Sofakissen",
+        "Kopfkissen"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Möbel",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0091",
+      "term": "Bettdecke",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Bettdecke",
+        "Decke",
+        "Zudecke"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Möbel",
+        "elektrisch": false,
+        "groesse": "gross"
+      }
+    },
+    {
+      "id": "wer-di-0092",
+      "term": "Spiegel",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Spiegel"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Möbel",
+        "elektrisch": false,
+        "groesse": null
+      }
+    },
+    {
+      "id": "wer-di-0093",
+      "term": "Blumenvase",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Blumenvase",
+        "Vase"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Möbel",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0094",
+      "term": "Bilderrahmen",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Bilderrahmen"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Möbel",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0095",
+      "term": "Kamin",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Kamin",
+        "Kaminofen"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Möbel",
+        "elektrisch": false,
+        "groesse": "gross"
+      }
+    },
+    {
+      "id": "wer-di-0096",
+      "term": "Kuckucksuhr",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Kuckucksuhr"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Möbel",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0097",
+      "term": "Wecker",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Wecker",
+        "Radiowecker"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Möbel",
+        "elektrisch": true,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0098",
+      "term": "Fernseher",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Fernseher",
+        "Fernsehgerät",
+        "TV",
+        "Fernseh"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Elektronik",
+        "elektrisch": true,
+        "groesse": "gross"
+      }
+    },
+    {
+      "id": "wer-di-0099",
+      "term": "Fernbedienung",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Fernbedienung"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Elektronik",
+        "elektrisch": true,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0100",
+      "term": "Handy",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Handy",
+        "Smartphone",
+        "Mobiltelefon"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Elektronik",
+        "elektrisch": true,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0101",
+      "term": "Laptop",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Laptop",
+        "Notebook"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Elektronik",
+        "elektrisch": true,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0102",
+      "term": "Tablet",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Tablet"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Elektronik",
+        "elektrisch": true,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0103",
+      "term": "Computermaus",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Computermaus"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Elektronik",
+        "elektrisch": true,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0104",
+      "term": "Tastatur",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Tastatur",
+        "Keyboard"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Elektronik",
+        "elektrisch": true,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0105",
+      "term": "Drucker",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Drucker"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Elektronik",
+        "elektrisch": true,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0106",
+      "term": "Kopfhörer",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Kopfhörer"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Elektronik",
+        "elektrisch": true,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0107",
+      "term": "Fotoapparat",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Fotoapparat",
+        "Kamera",
+        "Digitalkamera"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Elektronik",
+        "elektrisch": true,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0108",
+      "term": "Spielkonsole",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Spielkonsole",
+        "Konsole"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Elektronik",
+        "elektrisch": true,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0109",
+      "term": "Radio",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Radio"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Elektronik",
+        "elektrisch": true,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0110",
+      "term": "Plattenspieler",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Plattenspieler"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Elektronik",
+        "elektrisch": true,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0111",
+      "term": "Taschenrechner",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Taschenrechner"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Elektronik",
+        "elektrisch": true,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0112",
+      "term": "Ladekabel",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Ladekabel",
+        "Kabel",
+        "Handykabel"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Elektronik",
+        "elektrisch": true,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0113",
+      "term": "Batterie",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Batterie"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Elektronik",
+        "elektrisch": true,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0114",
+      "term": "USB-Stick",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "USB-Stick"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Elektronik",
+        "elektrisch": true,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0115",
+      "term": "Lautsprecher",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Lautsprecher",
+        "Box",
+        "Bluetooth-Box"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Elektronik",
+        "elektrisch": true,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0116",
+      "term": "Mikrofon",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Mikrofon",
+        "Mikro"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Elektronik",
+        "elektrisch": true,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0117",
+      "term": "Walkie-Talkie",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Walkie-Talkie",
+        "Funkgerät"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Elektronik",
+        "elektrisch": true,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0118",
+      "term": "Smartwatch",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Smartwatch"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Elektronik",
+        "elektrisch": true,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0119",
+      "term": "Navi",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Navi",
+        "Navigationsgerät"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Elektronik",
+        "elektrisch": true,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0120",
+      "term": "Router",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Router",
+        "WLAN-Router"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Elektronik",
+        "elektrisch": true,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0121",
+      "term": "Ventilator",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Ventilator"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Elektronik",
+        "elektrisch": true,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0122",
+      "term": "Bleistift",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Bleistift"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Schule & Büro",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0123",
+      "term": "Kugelschreiber",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Kugelschreiber",
+        "Kuli"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Schule & Büro",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0124",
+      "term": "Füller",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Füller",
+        "Füllfederhalter"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Schule & Büro",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0125",
+      "term": "Radiergummi",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Radiergummi",
+        "Radierer"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Schule & Büro",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0126",
+      "term": "Lineal",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Lineal"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Schule & Büro",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0127",
+      "term": "Schere",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Schere"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Schule & Büro",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0128",
+      "term": "Klebeband",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Klebeband",
+        "Tesafilm",
+        "Tesa"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Schule & Büro",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0129",
+      "term": "Klebestift",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Klebestift",
+        "Klebstoff"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Schule & Büro",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0130",
+      "term": "Locher",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Locher"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Schule & Büro",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0131",
+      "term": "Tacker",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Tacker",
+        "Hefter",
+        "Heftmaschine"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Schule & Büro",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0132",
+      "term": "Büroklammer",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Büroklammer"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Schule & Büro",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0133",
+      "term": "Anspitzer",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Anspitzer",
+        "Spitzer"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Schule & Büro",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0134",
+      "term": "Zirkel",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Zirkel"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Schule & Büro",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0135",
+      "term": "Textmarker",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Textmarker",
+        "Leuchtstift"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Schule & Büro",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0136",
+      "term": "Schultüte",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Schultüte",
+        "Zuckertüte"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Schule & Büro",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0137",
+      "term": "Schulranzen",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Schulranzen",
+        "Ranzen",
+        "Schulrucksack"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Schule & Büro",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0138",
+      "term": "Globus",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Globus"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Schule & Büro",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0139",
+      "term": "Tafel",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Tafel",
+        "Schultafel",
+        "Wandtafel"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Schule & Büro",
+        "elektrisch": false,
+        "groesse": "gross"
+      }
+    },
+    {
+      "id": "wer-di-0140",
+      "term": "Kreide",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Kreide"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Schule & Büro",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0141",
+      "term": "Briefumschlag",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Briefumschlag",
+        "Umschlag",
+        "Kuvert"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Schule & Büro",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0142",
+      "term": "Briefmarke",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Briefmarke"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Schule & Büro",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0143",
+      "term": "Stempel",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Stempel"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Schule & Büro",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0144",
+      "term": "Kalender",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Kalender",
+        "Wandkalender"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Schule & Büro",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0145",
+      "term": "Brille",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Brille"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Schule & Büro",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0146",
+      "term": "Buch",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Buch"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Schule & Büro",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0147",
+      "term": "Zeitung",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Zeitung",
+        "Tageszeitung"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Schule & Büro",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0148",
+      "term": "Landkarte",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Landkarte",
+        "Karte",
+        "Straßenkarte"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Schule & Büro",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0149",
+      "term": "Lupe",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Lupe",
+        "Vergrößerungsglas"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Schule & Büro",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0150",
+      "term": "Hammer",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Hammer"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Werkzeug",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0151",
+      "term": "Schraubenzieher",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Schraubenzieher",
+        "Schraubendreher"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Werkzeug",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0152",
+      "term": "Zange",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Zange",
+        "Kombizange"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Werkzeug",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0153",
+      "term": "Säge",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Säge",
+        "Handsäge"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Werkzeug",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0154",
+      "term": "Bohrmaschine",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Bohrmaschine",
+        "Bohrer"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Werkzeug",
+        "elektrisch": true,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0155",
+      "term": "Akkuschrauber",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Akkuschrauber"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Werkzeug",
+        "elektrisch": true,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0156",
+      "term": "Wasserwaage",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Wasserwaage"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Werkzeug",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0157",
+      "term": "Zollstock",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Zollstock",
+        "Meterstab",
+        "Gliedermaßstab"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Werkzeug",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0158",
+      "term": "Schraube",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Schraube"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Werkzeug",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0159",
+      "term": "Nagel",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Nagel"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Werkzeug",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0160",
+      "term": "Schraubenschlüssel",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Schraubenschlüssel",
+        "Maulschlüssel"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Werkzeug",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0161",
+      "term": "Axt",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Axt",
+        "Beil"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Werkzeug",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0162",
+      "term": "Spaten",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Spaten",
+        "Schaufel"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Werkzeug",
+        "elektrisch": false,
+        "groesse": "gross"
+      }
+    },
+    {
+      "id": "wer-di-0163",
+      "term": "Rasenmäher",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Rasenmäher"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Werkzeug",
+        "elektrisch": null,
+        "groesse": "gross"
+      }
+    },
+    {
+      "id": "wer-di-0164",
+      "term": "Schubkarre",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Schubkarre"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Werkzeug",
+        "elektrisch": false,
+        "groesse": "gross"
+      }
+    },
+    {
+      "id": "wer-di-0165",
+      "term": "Gartenschlauch",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Gartenschlauch",
+        "Schlauch"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Werkzeug",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0166",
+      "term": "Gießkanne",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Gießkanne"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Werkzeug",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0167",
+      "term": "Pinsel",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Pinsel"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Werkzeug",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0168",
+      "term": "Taschenmesser",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Taschenmesser",
+        "Schweizer Taschenmesser"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Werkzeug",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0169",
+      "term": "Vorhängeschloss",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Vorhängeschloss",
+        "Schloss"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Werkzeug",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0170",
+      "term": "Hose",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Hose",
+        "Jeans"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Kleidung",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0171",
+      "term": "Socke",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Socke",
+        "Strumpf",
+        "Socken"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Kleidung",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0172",
+      "term": "Schuh",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Schuh",
+        "Schuhe"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Kleidung",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0173",
+      "term": "Gummistiefel",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Gummistiefel"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Kleidung",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0174",
+      "term": "Hausschuh",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Hausschuh",
+        "Pantoffel",
+        "Puschen"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Kleidung",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0175",
+      "term": "Mütze",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Mütze",
+        "Wollmütze",
+        "Kappe"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Kleidung",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0176",
+      "term": "Hut",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Hut"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Kleidung",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0177",
+      "term": "Schal",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Schal"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Kleidung",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0178",
+      "term": "Handschuh",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Handschuh",
+        "Handschuhe"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Kleidung",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0179",
+      "term": "Krawatte",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Krawatte",
+        "Schlips"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Kleidung",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0180",
+      "term": "Gürtel",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Gürtel"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Kleidung",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0181",
+      "term": "Pullover",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Pullover",
+        "Pulli"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Kleidung",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0182",
+      "term": "Jacke",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Jacke"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Kleidung",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0183",
+      "term": "Kleid",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Kleid"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Kleidung",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0184",
+      "term": "Schlafanzug",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Schlafanzug",
+        "Pyjama"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Kleidung",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0185",
+      "term": "Badehose",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Badehose"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Kleidung",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0186",
+      "term": "Bikini",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Bikini"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Kleidung",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0187",
+      "term": "Sonnenbrille",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Sonnenbrille"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Kleidung",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0188",
+      "term": "Armbanduhr",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Armbanduhr",
+        "Uhr"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Kleidung",
+        "elektrisch": null,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0189",
+      "term": "Ring",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Ring",
+        "Fingerring"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Kleidung",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0190",
+      "term": "Halskette",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Halskette",
+        "Kette"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Kleidung",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0191",
+      "term": "Rucksack",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Rucksack"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Kleidung",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0192",
+      "term": "Handtasche",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Handtasche",
+        "Tasche"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Kleidung",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0193",
+      "term": "Geldbeutel",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Geldbeutel",
+        "Portemonnaie",
+        "Geldbörse",
+        "Portmonee"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Kleidung",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0194",
+      "term": "Koffer",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Koffer",
+        "Reisekoffer"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Kleidung",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0195",
+      "term": "Fahrrad",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Fahrrad",
+        "Rad",
+        "Velo"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Fahrzeug",
+        "elektrisch": false,
+        "groesse": "gross"
+      }
+    },
+    {
+      "id": "wer-di-0196",
+      "term": "Auto",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Auto",
+        "Pkw",
+        "Wagen"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Fahrzeug",
+        "elektrisch": null,
+        "groesse": "gross"
+      }
+    },
+    {
+      "id": "wer-di-0197",
+      "term": "Motorrad",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Motorrad"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Fahrzeug",
+        "elektrisch": null,
+        "groesse": "gross"
+      }
+    },
+    {
+      "id": "wer-di-0198",
+      "term": "Bus",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Bus",
+        "Omnibus",
+        "Linienbus"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Fahrzeug",
+        "elektrisch": null,
+        "groesse": "gross"
+      }
+    },
+    {
+      "id": "wer-di-0199",
+      "term": "Zug",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Zug",
+        "Eisenbahn",
+        "Bahn"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Fahrzeug",
+        "elektrisch": null,
+        "groesse": "gross"
+      }
+    },
+    {
+      "id": "wer-di-0200",
+      "term": "Straßenbahn",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Straßenbahn",
+        "Tram",
+        "Bim"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Fahrzeug",
+        "elektrisch": true,
+        "groesse": "gross"
+      }
+    },
+    {
+      "id": "wer-di-0201",
+      "term": "Flugzeug",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Flugzeug",
+        "Flieger"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Fahrzeug",
+        "elektrisch": false,
+        "groesse": "gross"
+      }
+    },
+    {
+      "id": "wer-di-0202",
+      "term": "Hubschrauber",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Hubschrauber",
+        "Helikopter"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Fahrzeug",
+        "elektrisch": false,
+        "groesse": "gross"
+      }
+    },
+    {
+      "id": "wer-di-0203",
+      "term": "Schiff",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Schiff",
+        "Dampfer"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Fahrzeug",
+        "elektrisch": false,
+        "groesse": "gross"
+      }
+    },
+    {
+      "id": "wer-di-0204",
+      "term": "Segelboot",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Segelboot",
+        "Segelschiff"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Fahrzeug",
+        "elektrisch": false,
+        "groesse": "gross"
+      }
+    },
+    {
+      "id": "wer-di-0205",
+      "term": "U-Boot",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "U-Boot",
+        "Unterseeboot"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Fahrzeug",
+        "elektrisch": false,
+        "groesse": "gross"
+      }
+    },
+    {
+      "id": "wer-di-0206",
+      "term": "Traktor",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Traktor",
+        "Trecker",
+        "Schlepper"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Fahrzeug",
+        "elektrisch": false,
+        "groesse": "gross"
+      }
+    },
+    {
+      "id": "wer-di-0207",
+      "term": "Feuerwehrauto",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Feuerwehrauto",
+        "Löschfahrzeug",
+        "Feuerwehrwagen"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Fahrzeug",
+        "elektrisch": false,
+        "groesse": "gross"
+      }
+    },
+    {
+      "id": "wer-di-0208",
+      "term": "Rakete",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Rakete"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Fahrzeug",
+        "elektrisch": false,
+        "groesse": "gross"
+      }
+    },
+    {
+      "id": "wer-di-0209",
+      "term": "Heißluftballon",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Heißluftballon",
+        "Ballon"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Fahrzeug",
+        "elektrisch": false,
+        "groesse": "gross"
+      }
+    },
+    {
+      "id": "wer-di-0210",
+      "term": "Kinderwagen",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Kinderwagen"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Fahrzeug",
+        "elektrisch": false,
+        "groesse": "gross"
+      }
+    },
+    {
+      "id": "wer-di-0211",
+      "term": "Tretroller",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Tretroller",
+        "Roller",
+        "Scooter"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Fahrzeug",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0212",
+      "term": "E-Scooter",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "E-Scooter",
+        "Elektroroller"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Fahrzeug",
+        "elektrisch": true,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0213",
+      "term": "Skateboard",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Skateboard"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Fahrzeug",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0214",
+      "term": "Schlitten",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Schlitten",
+        "Rodel"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Fahrzeug",
+        "elektrisch": false,
+        "groesse": "gross"
+      }
+    },
+    {
+      "id": "wer-di-0215",
+      "term": "Ball",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Ball",
+        "Fußball"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Spiel & Sport",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0216",
+      "term": "Teddybär",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Teddybär",
+        "Teddy",
+        "Kuscheltier"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Spiel & Sport",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0217",
+      "term": "Puppe",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Puppe"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Spiel & Sport",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0218",
+      "term": "Legostein",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Legostein",
+        "Lego"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Spiel & Sport",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0219",
+      "term": "Würfel",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Würfel",
+        "Spielwürfel"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Spiel & Sport",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0220",
+      "term": "Puzzle",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Puzzle"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Spiel & Sport",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0221",
+      "term": "Drachen",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Drachen",
+        "Flugdrachen",
+        "Lenkdrachen"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Spiel & Sport",
+        "elektrisch": false,
+        "groesse": "gross"
+      }
+    },
+    {
+      "id": "wer-di-0222",
+      "term": "Kreisel",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Kreisel"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Spiel & Sport",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0223",
+      "term": "Jo-Jo",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Jo-Jo",
+        "Yoyo"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Spiel & Sport",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0224",
+      "term": "Murmel",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Murmel",
+        "Murmeln",
+        "Klicker"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Spiel & Sport",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0225",
+      "term": "Schaukelpferd",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Schaukelpferd"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Spiel & Sport",
+        "elektrisch": false,
+        "groesse": "gross"
+      }
+    },
+    {
+      "id": "wer-di-0226",
+      "term": "Rutsche",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Rutsche"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Spiel & Sport",
+        "elektrisch": false,
+        "groesse": "gross"
+      }
+    },
+    {
+      "id": "wer-di-0227",
+      "term": "Schaukel",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Schaukel"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Spiel & Sport",
+        "elektrisch": false,
+        "groesse": "gross"
+      }
+    },
+    {
+      "id": "wer-di-0228",
+      "term": "Trampolin",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Trampolin"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Spiel & Sport",
+        "elektrisch": false,
+        "groesse": "gross"
+      }
+    },
+    {
+      "id": "wer-di-0229",
+      "term": "Schachbrett",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Schachbrett",
+        "Schach",
+        "Schachspiel"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Spiel & Sport",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0230",
+      "term": "Spielkarten",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Spielkarten",
+        "Kartenspiel",
+        "Karten"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Spiel & Sport",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0231",
+      "term": "Luftballon",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Luftballon",
+        "Ballon"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Spiel & Sport",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0232",
+      "term": "Seifenblasen",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Seifenblasen",
+        "Seifenblase"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Spiel & Sport",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0233",
+      "term": "Zauberwürfel",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Zauberwürfel",
+        "Rubik's Cube"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Spiel & Sport",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0234",
+      "term": "Wasserpistole",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Wasserpistole"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Spiel & Sport",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0235",
+      "term": "Quietscheente",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Quietscheente",
+        "Gummiente",
+        "Badeente"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Spiel & Sport",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0236",
+      "term": "Ski",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Ski",
+        "Skier"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Spiel & Sport",
+        "elektrisch": false,
+        "groesse": "gross"
+      }
+    },
+    {
+      "id": "wer-di-0237",
+      "term": "Tennisschläger",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Tennisschläger",
+        "Schläger"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Spiel & Sport",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0238",
+      "term": "Hantel",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Hantel",
+        "Kurzhantel"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Spiel & Sport",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0239",
+      "term": "Springseil",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Springseil",
+        "Seilchen",
+        "Sprungseil"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Spiel & Sport",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0240",
+      "term": "Frisbee",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Frisbee",
+        "Frisbeescheibe",
+        "Wurfscheibe"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Spiel & Sport",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0241",
+      "term": "Zelt",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Zelt"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Spiel & Sport",
+        "elektrisch": false,
+        "groesse": "gross"
+      }
+    },
+    {
+      "id": "wer-di-0242",
+      "term": "Schlafsack",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Schlafsack"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Spiel & Sport",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0243",
+      "term": "Angel",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Angel",
+        "Angelrute"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Spiel & Sport",
+        "elektrisch": false,
+        "groesse": "gross"
+      }
+    },
+    {
+      "id": "wer-di-0244",
+      "term": "Grill",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Grill",
+        "Holzkohlegrill"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Spiel & Sport",
+        "elektrisch": null,
+        "groesse": "gross"
+      }
+    },
+    {
+      "id": "wer-di-0245",
+      "term": "Fernglas",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Fernglas"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Spiel & Sport",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0246",
+      "term": "Kompass",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Kompass"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Spiel & Sport",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0247",
+      "term": "Sonnenschirm",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Sonnenschirm"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Spiel & Sport",
+        "elektrisch": false,
+        "groesse": "gross"
+      }
+    },
+    {
+      "id": "wer-di-0248",
+      "term": "Liegestuhl",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Liegestuhl"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Spiel & Sport",
+        "elektrisch": false,
+        "groesse": "gross"
+      }
+    },
+    {
+      "id": "wer-di-0249",
+      "term": "Gitarre",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Gitarre"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Musikinstrument",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0250",
+      "term": "E-Gitarre",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "E-Gitarre",
+        "Elektrogitarre"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Musikinstrument",
+        "elektrisch": true,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0251",
+      "term": "Klavier",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Klavier",
+        "Piano"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Musikinstrument",
+        "elektrisch": false,
+        "groesse": "gross"
+      }
+    },
+    {
+      "id": "wer-di-0252",
+      "term": "Geige",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Geige",
+        "Violine"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Musikinstrument",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0253",
+      "term": "Trommel",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Trommel"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Musikinstrument",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0254",
+      "term": "Schlagzeug",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Schlagzeug"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Musikinstrument",
+        "elektrisch": false,
+        "groesse": "gross"
+      }
+    },
+    {
+      "id": "wer-di-0255",
+      "term": "Blockflöte",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Blockflöte",
+        "Flöte"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Musikinstrument",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0256",
+      "term": "Trompete",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Trompete"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Musikinstrument",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0257",
+      "term": "Saxophon",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Saxophon",
+        "Saxofon",
+        "Sax"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Musikinstrument",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0258",
+      "term": "Mundharmonika",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Mundharmonika"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Musikinstrument",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0259",
+      "term": "Akkordeon",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Akkordeon",
+        "Ziehharmonika",
+        "Schifferklavier"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Musikinstrument",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0260",
+      "term": "Harfe",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Harfe"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Musikinstrument",
+        "elektrisch": false,
+        "groesse": "gross"
+      }
+    },
+    {
+      "id": "wer-di-0261",
+      "term": "Triangel",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Triangel"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Musikinstrument",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0262",
+      "term": "Weihnachtsbaum",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Weihnachtsbaum",
+        "Tannenbaum",
+        "Christbaum"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Sonstiges",
+        "elektrisch": false,
+        "groesse": "gross"
+      }
+    },
+    {
+      "id": "wer-di-0263",
+      "term": "Adventskranz",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Adventskranz"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Sonstiges",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0264",
+      "term": "Osterei",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Osterei"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Sonstiges",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0265",
+      "term": "Briefkasten",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Briefkasten"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Sonstiges",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0266",
+      "term": "Ampel",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Ampel",
+        "Verkehrsampel"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Sonstiges",
+        "elektrisch": true,
+        "groesse": "gross"
+      }
+    },
+    {
+      "id": "wer-di-0267",
+      "term": "Straßenlaterne",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Straßenlaterne",
+        "Laterne"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Sonstiges",
+        "elektrisch": true,
+        "groesse": "gross"
+      }
+    },
+    {
+      "id": "wer-di-0268",
+      "term": "Parkbank",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Parkbank",
+        "Bank"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Sonstiges",
+        "elektrisch": false,
+        "groesse": "gross"
+      }
+    },
+    {
+      "id": "wer-di-0269",
+      "term": "Sanduhr",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Sanduhr"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Sonstiges",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0270",
+      "term": "Thermometer",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Thermometer",
+        "Fieberthermometer"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Sonstiges",
+        "elektrisch": null,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0271",
+      "term": "Blumentopf",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Blumentopf"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Sonstiges",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0272",
+      "term": "Sparschwein",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Sparschwein",
+        "Spardose"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Sonstiges",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0273",
+      "term": "Postkarte",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Postkarte",
+        "Ansichtskarte"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Sonstiges",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0274",
+      "term": "Geldschein",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Geldschein",
+        "Banknote",
+        "Schein"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Sonstiges",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0275",
+      "term": "Münze",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Münze",
+        "Geldstück"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Sonstiges",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0276",
+      "term": "Personalausweis",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Personalausweis",
+        "Ausweis",
+        "Perso"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Sonstiges",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0277",
+      "term": "Fußmatte",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Fußmatte"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Sonstiges",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0278",
+      "term": "Vogelhäuschen",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Vogelhäuschen",
+        "Futterhäuschen"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Sonstiges",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0279",
+      "term": "Hundeleine",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Hundeleine",
+        "Leine"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Sonstiges",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0280",
+      "term": "Aquarium",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Aquarium"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Sonstiges",
+        "elektrisch": true,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0281",
+      "term": "Gartenzwerg",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Gartenzwerg"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Sonstiges",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0282",
+      "term": "Schneekugel",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Schneekugel"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Sonstiges",
+        "elektrisch": false,
+        "groesse": "klein"
+      }
+    },
+    {
+      "id": "wer-di-0283",
+      "term": "Schneemann",
+      "category": "Gegenstand",
+      "difficulty": "leicht",
+      "accepted": [
+        "Schneemann"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Sonstiges",
+        "elektrisch": false,
+        "groesse": "gross"
+      }
+    },
+    {
+      "id": "wer-di-0284",
+      "term": "Sandburg",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Sandburg"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Sonstiges",
+        "elektrisch": false,
+        "groesse": "mittel"
+      }
+    },
+    {
+      "id": "wer-di-0285",
+      "term": "Leuchtturm",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Leuchtturm"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Sonstiges",
+        "elektrisch": true,
+        "groesse": "gross"
+      }
+    },
+    {
+      "id": "wer-di-0286",
+      "term": "Windmühle",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Windmühle"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Sonstiges",
+        "elektrisch": false,
+        "groesse": "gross"
+      }
+    },
+    {
+      "id": "wer-di-0287",
+      "term": "Brunnen",
+      "category": "Gegenstand",
+      "difficulty": "mittel",
+      "accepted": [
+        "Brunnen",
+        "Springbrunnen"
+      ],
+      "traits": {
+        "echt": true,
+        "lebendig": false,
+        "art": "Sonstiges",
+        "elektrisch": null,
+        "groesse": "gross"
+      }
+    }
+  ]
+}

@@ -1,0 +1,5101 @@
+{
+  "pack": "gegenstaende",
+  "name": "Alltagsgegenstände",
+  "language": "de",
+  "reviewed": false,
+  "pictures": [
+    {
+      "id": "pic-ge-0001",
+      "answer": "Schere",
+      "accepted": [
+        "Schere",
+        "Haushaltsschere",
+        "Papierschere"
+      ],
+      "tooGeneral": [
+        "Werkzeug"
+      ],
+      "confusions": [
+        "Zange"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Schere",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0002",
+      "answer": "Hammer",
+      "accepted": [
+        "Hammer",
+        "Schlosserhammer"
+      ],
+      "tooGeneral": [
+        "Werkzeug"
+      ],
+      "confusions": [
+        "Fäustel"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Hammer",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0003",
+      "answer": "Schraubenzieher",
+      "accepted": [
+        "Schraubenzieher",
+        "Schraubendreher"
+      ],
+      "tooGeneral": [
+        "Werkzeug"
+      ],
+      "confusions": [
+        "Bit"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Schraubendreher",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0004",
+      "answer": "Zange",
+      "accepted": [
+        "Zange",
+        "Kombizange"
+      ],
+      "tooGeneral": [
+        "Werkzeug"
+      ],
+      "confusions": [
+        "Schere"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Zange",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0005",
+      "answer": "Akkuschrauber",
+      "accepted": [
+        "Akkuschrauber",
+        "Bohrschrauber",
+        "Akku-Bohrschrauber"
+      ],
+      "tooGeneral": [
+        "Werkzeug",
+        "Maschine"
+      ],
+      "confusions": [
+        "Bohrmaschine"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Akkuschrauber",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0006",
+      "answer": "Bohrmaschine",
+      "accepted": [
+        "Bohrmaschine",
+        "Schlagbohrmaschine",
+        "Bohrer"
+      ],
+      "tooGeneral": [
+        "Werkzeug",
+        "Maschine"
+      ],
+      "confusions": [
+        "Akkuschrauber"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Bohrmaschine",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0007",
+      "answer": "Wasserwaage",
+      "accepted": [
+        "Wasserwaage",
+        "Richtwaage"
+      ],
+      "tooGeneral": [
+        "Werkzeug"
+      ],
+      "confusions": [
+        "Lineal"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Wasserwaage",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0008",
+      "answer": "Zollstock",
+      "accepted": [
+        "Zollstock",
+        "Gliedermaßstab",
+        "Meterstab"
+      ],
+      "tooGeneral": [
+        "Werkzeug"
+      ],
+      "confusions": [
+        "Maßband",
+        "Lineal"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Gliedermaßstab",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0009",
+      "answer": "Maßband",
+      "accepted": [
+        "Maßband",
+        "Rollmaßband",
+        "Bandmaß"
+      ],
+      "tooGeneral": [
+        "Werkzeug"
+      ],
+      "confusions": [
+        "Zollstock"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Bandmaß",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0010",
+      "answer": "Säge",
+      "accepted": [
+        "Säge",
+        "Handsäge",
+        "Fuchsschwanz"
+      ],
+      "tooGeneral": [
+        "Werkzeug"
+      ],
+      "confusions": [
+        "Feile"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Säge",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0011",
+      "answer": "Pinsel",
+      "accepted": [
+        "Pinsel",
+        "Malerpinsel"
+      ],
+      "tooGeneral": [
+        "Werkzeug"
+      ],
+      "confusions": [
+        "Bürste",
+        "Besen"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Pinsel",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0012",
+      "answer": "Farbrolle",
+      "accepted": [
+        "Farbrolle",
+        "Malerrolle",
+        "Farbroller",
+        "Rolle"
+      ],
+      "tooGeneral": [
+        "Werkzeug"
+      ],
+      "confusions": [
+        "Pinsel"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Farbrolle",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0013",
+      "answer": "Schraube",
+      "accepted": [
+        "Schraube",
+        "Holzschraube"
+      ],
+      "tooGeneral": [
+        "Befestigung"
+      ],
+      "confusions": [
+        "Nagel",
+        "Dübel"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Schraube",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0014",
+      "answer": "Nagel",
+      "accepted": [
+        "Nagel",
+        "Drahtstift"
+      ],
+      "tooGeneral": [
+        "Befestigung"
+      ],
+      "confusions": [
+        "Schraube"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Nagel",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0015",
+      "answer": "Dübel",
+      "accepted": [
+        "Dübel",
+        "Spreizdübel"
+      ],
+      "tooGeneral": [
+        "Befestigung"
+      ],
+      "confusions": [
+        "Schraube"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Dübel",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0016",
+      "answer": "Glühbirne",
+      "accepted": [
+        "Glühbirne",
+        "Glühlampe",
+        "Birne"
+      ],
+      "tooGeneral": [
+        "Lampe",
+        "Leuchtmittel"
+      ],
+      "confusions": [
+        "Leuchtstoffröhre"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Glühlampe",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0017",
+      "answer": "Steckdose",
+      "accepted": [
+        "Steckdose",
+        "Schutzkontaktsteckdose",
+        "Schuko-Steckdose"
+      ],
+      "tooGeneral": [
+        "Strom"
+      ],
+      "confusions": [
+        "Stecker",
+        "Lichtschalter"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Steckdose",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0018",
+      "answer": "Lichtschalter",
+      "accepted": [
+        "Lichtschalter",
+        "Schalter",
+        "Kippschalter"
+      ],
+      "tooGeneral": [
+        "Strom"
+      ],
+      "confusions": [
+        "Steckdose"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Lichtschalter",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0019",
+      "answer": "Steckdosenleiste",
+      "accepted": [
+        "Steckdosenleiste",
+        "Mehrfachsteckdose",
+        "Mehrfachstecker",
+        "Verlängerungskabel"
+      ],
+      "tooGeneral": [
+        "Kabel"
+      ],
+      "confusions": [
+        "Steckdose"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Steckdosenleiste",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0020",
+      "answer": "Batterie",
+      "accepted": [
+        "Batterie",
+        "Akku",
+        "Mignonzelle"
+      ],
+      "tooGeneral": [
+        "Strom"
+      ],
+      "confusions": [
+        "Knopfzelle"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Batterie",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0021",
+      "answer": "Taschenlampe",
+      "accepted": [
+        "Taschenlampe",
+        "Stablampe"
+      ],
+      "tooGeneral": [
+        "Lampe"
+      ],
+      "confusions": [
+        "Stirnlampe"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Taschenlampe",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0022",
+      "answer": "Kerze",
+      "accepted": [
+        "Kerze",
+        "Wachskerze",
+        "Stumpenkerze"
+      ],
+      "tooGeneral": [
+        "Licht"
+      ],
+      "confusions": [
+        "Teelicht",
+        "Fackel"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Kerze",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0023",
+      "answer": "Streichholz",
+      "accepted": [
+        "Streichholz",
+        "Zündholz",
+        "Streichhölzer"
+      ],
+      "tooGeneral": [
+        "Feuer"
+      ],
+      "confusions": [
+        "Feuerzeug"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Streichholz",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0024",
+      "answer": "Feuerzeug",
+      "accepted": [
+        "Feuerzeug",
+        "Gasfeuerzeug",
+        "Sturmfeuerzeug"
+      ],
+      "tooGeneral": [
+        "Feuer"
+      ],
+      "confusions": [
+        "Streichholz"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Feuerzeug",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0025",
+      "answer": "Schlüssel",
+      "accepted": [
+        "Schlüssel",
+        "Hausschlüssel",
+        "Türschlüssel"
+      ],
+      "tooGeneral": [
+        "Schloss"
+      ],
+      "confusions": [],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Schlüssel",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0026",
+      "answer": "Vorhängeschloss",
+      "accepted": [
+        "Vorhängeschloss",
+        "Hangschloss",
+        "Schloss"
+      ],
+      "tooGeneral": [
+        "Sicherung"
+      ],
+      "confusions": [
+        "Schlüssel"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Vorhängeschloss",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0027",
+      "answer": "Türklinke",
+      "accepted": [
+        "Türklinke",
+        "Klinke",
+        "Türdrücker",
+        "Drücker"
+      ],
+      "tooGeneral": [
+        "Tür"
+      ],
+      "confusions": [
+        "Türknauf"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Türklinke",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0028",
+      "answer": "Wäscheklammer",
+      "accepted": [
+        "Wäscheklammer",
+        "Wäscheklammern"
+      ],
+      "tooGeneral": [
+        "Haushalt",
+        "Klammer"
+      ],
+      "confusions": [
+        "Büroklammer"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Wäscheklammer",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0029",
+      "answer": "Kleiderbügel",
+      "accepted": [
+        "Kleiderbügel",
+        "Bügel"
+      ],
+      "tooGeneral": [
+        "Haushalt"
+      ],
+      "confusions": [
+        "Haken"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Kleiderbügel",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0030",
+      "answer": "Bügeleisen",
+      "accepted": [
+        "Bügeleisen",
+        "Dampfbügeleisen"
+      ],
+      "tooGeneral": [
+        "Haushaltsgerät"
+      ],
+      "confusions": [
+        "Glätteisen"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Bügeleisen",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0031",
+      "answer": "Staubsauger",
+      "accepted": [
+        "Staubsauger",
+        "Bodenstaubsauger",
+        "Sauger"
+      ],
+      "tooGeneral": [
+        "Haushaltsgerät"
+      ],
+      "confusions": [
+        "Saugroboter"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Staubsauger",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0032",
+      "answer": "Besen",
+      "accepted": [
+        "Besen",
+        "Kehrbesen",
+        "Handfeger"
+      ],
+      "tooGeneral": [
+        "Putzzeug"
+      ],
+      "confusions": [
+        "Wischmopp",
+        "Bürste"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Besen",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0033",
+      "answer": "Wischmopp",
+      "accepted": [
+        "Wischmopp",
+        "Mopp",
+        "Wischmop"
+      ],
+      "tooGeneral": [
+        "Putzzeug"
+      ],
+      "confusions": [
+        "Besen"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Mopp",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0034",
+      "answer": "Eimer",
+      "accepted": [
+        "Eimer",
+        "Putzeimer",
+        "Kübel"
+      ],
+      "tooGeneral": [
+        "Behälter"
+      ],
+      "confusions": [
+        "Gießkanne"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Eimer",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0035",
+      "answer": "Gießkanne",
+      "accepted": [
+        "Gießkanne"
+      ],
+      "tooGeneral": [
+        "Gartengerät",
+        "Kanne"
+      ],
+      "confusions": [
+        "Eimer"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Gießkanne",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0036",
+      "answer": "Schwamm",
+      "accepted": [
+        "Schwamm",
+        "Spülschwamm",
+        "Küchenschwamm"
+      ],
+      "tooGeneral": [
+        "Putzzeug"
+      ],
+      "confusions": [
+        "Lappen"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Schwamm",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0037",
+      "answer": "Zahnbürste",
+      "accepted": [
+        "Zahnbürste",
+        "elektrische Zahnbürste"
+      ],
+      "tooGeneral": [
+        "Bürste"
+      ],
+      "confusions": [
+        "Haarbürste"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Zahnbürste",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0038",
+      "answer": "Zahnpasta",
+      "accepted": [
+        "Zahnpasta",
+        "Zahncreme",
+        "Zahnpastatube"
+      ],
+      "tooGeneral": [
+        "Tube"
+      ],
+      "confusions": [
+        "Creme"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Zahnpasta",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0039",
+      "answer": "Kamm",
+      "accepted": [
+        "Kamm",
+        "Haarkamm"
+      ],
+      "tooGeneral": [
+        "Bürste"
+      ],
+      "confusions": [
+        "Haarbürste"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Kamm",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0040",
+      "answer": "Haarbürste",
+      "accepted": [
+        "Haarbürste",
+        "Bürste"
+      ],
+      "tooGeneral": [
+        "Pflege"
+      ],
+      "confusions": [
+        "Kamm"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Haarbürste",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0041",
+      "answer": "Föhn",
+      "accepted": [
+        "Föhn",
+        "Haartrockner",
+        "Fön"
+      ],
+      "tooGeneral": [
+        "Haushaltsgerät"
+      ],
+      "confusions": [
+        "Lockenstab"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Haartrockner",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0042",
+      "answer": "Rasierer",
+      "accepted": [
+        "Rasierer",
+        "Rasierapparat",
+        "Elektrorasierer",
+        "Nassrasierer"
+      ],
+      "tooGeneral": [
+        "Pflege"
+      ],
+      "confusions": [
+        "Haarschneider"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Rasierapparat",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0043",
+      "answer": "Nagelknipser",
+      "accepted": [
+        "Nagelknipser",
+        "Nagelzwicker",
+        "Nagelclipper"
+      ],
+      "tooGeneral": [
+        "Pflege"
+      ],
+      "confusions": [
+        "Nagelschere",
+        "Zange"
+      ],
+      "difficulty": "schwer",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Nagelknipser",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0044",
+      "answer": "Pinzette",
+      "accepted": [
+        "Pinzette",
+        "Zupfpinzette"
+      ],
+      "tooGeneral": [
+        "Werkzeug"
+      ],
+      "confusions": [
+        "Zange"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Pinzette",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0045",
+      "answer": "Spiegel",
+      "accepted": [
+        "Spiegel",
+        "Handspiegel",
+        "Badspiegel"
+      ],
+      "tooGeneral": [
+        "Glas"
+      ],
+      "confusions": [
+        "Fenster"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Spiegel",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0046",
+      "answer": "Seife",
+      "accepted": [
+        "Seife",
+        "Seifenstück",
+        "Handseife"
+      ],
+      "tooGeneral": [
+        "Pflege"
+      ],
+      "confusions": [
+        "Schwamm"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Seife",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0047",
+      "answer": "Toilettenpapier",
+      "accepted": [
+        "Toilettenpapier",
+        "Klopapier",
+        "Klorolle",
+        "Toilettenpapierrolle"
+      ],
+      "tooGeneral": [
+        "Papier"
+      ],
+      "confusions": [
+        "Küchenrolle"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Toilettenpapier",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0048",
+      "answer": "Badewanne",
+      "accepted": [
+        "Badewanne",
+        "Wanne"
+      ],
+      "tooGeneral": [
+        "Badezimmer"
+      ],
+      "confusions": [
+        "Dusche"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Badewanne",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0049",
+      "answer": "Duschkopf",
+      "accepted": [
+        "Duschkopf",
+        "Brausekopf",
+        "Dusche",
+        "Handbrause"
+      ],
+      "tooGeneral": [
+        "Badezimmer"
+      ],
+      "confusions": [
+        "Wasserhahn"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Duschkopf",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0050",
+      "answer": "Wasserhahn",
+      "accepted": [
+        "Wasserhahn",
+        "Armatur",
+        "Hahn",
+        "Mischbatterie"
+      ],
+      "tooGeneral": [
+        "Badezimmer",
+        "Küche"
+      ],
+      "confusions": [
+        "Duschkopf"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Armatur (Sanitär)",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      },
+      "uncertain": true,
+      "note": "Artikelname prüfen"
+    },
+    {
+      "id": "pic-ge-0051",
+      "answer": "Waschmaschine",
+      "accepted": [
+        "Waschmaschine",
+        "Waschautomat"
+      ],
+      "tooGeneral": [
+        "Haushaltsgerät"
+      ],
+      "confusions": [
+        "Trockner",
+        "Geschirrspüler"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Waschmaschine",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0052",
+      "answer": "Kühlschrank",
+      "accepted": [
+        "Kühlschrank",
+        "Kühlgerät"
+      ],
+      "tooGeneral": [
+        "Haushaltsgerät"
+      ],
+      "confusions": [
+        "Gefrierschrank"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Kühlschrank",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0053",
+      "answer": "Toaster",
+      "accepted": [
+        "Toaster",
+        "Brotröster"
+      ],
+      "tooGeneral": [
+        "Küchengerät"
+      ],
+      "confusions": [
+        "Waffeleisen"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Toaster",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0054",
+      "answer": "Wasserkocher",
+      "accepted": [
+        "Wasserkocher",
+        "Teekessel",
+        "Kocher"
+      ],
+      "tooGeneral": [
+        "Küchengerät"
+      ],
+      "confusions": [
+        "Kaffeemaschine"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Wasserkocher",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0055",
+      "answer": "Kaffeemaschine",
+      "accepted": [
+        "Kaffeemaschine",
+        "Filterkaffeemaschine"
+      ],
+      "tooGeneral": [
+        "Küchengerät"
+      ],
+      "confusions": [
+        "Espressomaschine",
+        "Wasserkocher"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Kaffeemaschine",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0056",
+      "answer": "Espressokocher",
+      "accepted": [
+        "Espressokocher",
+        "Mokkakanne",
+        "Caffettiera",
+        "Bialetti"
+      ],
+      "tooGeneral": [
+        "Küchengerät"
+      ],
+      "confusions": [
+        "Kaffeemaschine"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Espressokocher",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0057",
+      "answer": "Mikrowelle",
+      "accepted": [
+        "Mikrowelle",
+        "Mikrowellenherd",
+        "Mikrowellengerät"
+      ],
+      "tooGeneral": [
+        "Küchengerät"
+      ],
+      "confusions": [
+        "Backofen"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Mikrowellenherd",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0058",
+      "answer": "Mixer",
+      "accepted": [
+        "Mixer",
+        "Standmixer",
+        "Blender"
+      ],
+      "tooGeneral": [
+        "Küchengerät"
+      ],
+      "confusions": [
+        "Pürierstab"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Standmixer",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0059",
+      "answer": "Pürierstab",
+      "accepted": [
+        "Pürierstab",
+        "Stabmixer",
+        "Zauberstab"
+      ],
+      "tooGeneral": [
+        "Küchengerät"
+      ],
+      "confusions": [
+        "Mixer",
+        "Handrührgerät"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Stabmixer",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0060",
+      "answer": "Handrührgerät",
+      "accepted": [
+        "Handrührgerät",
+        "Handmixer",
+        "Rührgerät"
+      ],
+      "tooGeneral": [
+        "Küchengerät"
+      ],
+      "confusions": [
+        "Pürierstab",
+        "Mixer"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Handrührgerät",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0061",
+      "answer": "Schneebesen",
+      "accepted": [
+        "Schneebesen",
+        "Rührbesen"
+      ],
+      "tooGeneral": [
+        "Küchenutensil"
+      ],
+      "confusions": [
+        "Handrührgerät"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Schneebesen",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0062",
+      "answer": "Kochlöffel",
+      "accepted": [
+        "Kochlöffel",
+        "Holzlöffel",
+        "Rührlöffel"
+      ],
+      "tooGeneral": [
+        "Löffel"
+      ],
+      "confusions": [
+        "Pfannenwender"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Kochlöffel",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0063",
+      "answer": "Pfannenwender",
+      "accepted": [
+        "Pfannenwender",
+        "Wender",
+        "Bratenwender"
+      ],
+      "tooGeneral": [
+        "Küchenutensil"
+      ],
+      "confusions": [
+        "Kochlöffel"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Pfannenwender",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0064",
+      "answer": "Schöpfkelle",
+      "accepted": [
+        "Schöpfkelle",
+        "Kelle",
+        "Suppenkelle",
+        "Schöpflöffel"
+      ],
+      "tooGeneral": [
+        "Löffel"
+      ],
+      "confusions": [
+        "Kochlöffel"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Schöpfkelle",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0065",
+      "answer": "Nudelholz",
+      "accepted": [
+        "Nudelholz",
+        "Teigrolle",
+        "Wellholz"
+      ],
+      "tooGeneral": [
+        "Küchenutensil"
+      ],
+      "confusions": [
+        "Rolle"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Nudelholz",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0066",
+      "answer": "Reibe",
+      "accepted": [
+        "Reibe",
+        "Küchenreibe",
+        "Käsereibe",
+        "Vierkantreibe"
+      ],
+      "tooGeneral": [
+        "Küchenutensil"
+      ],
+      "confusions": [
+        "Hobel"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Reibe",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0067",
+      "answer": "Sieb",
+      "accepted": [
+        "Sieb",
+        "Küchensieb",
+        "Nudelsieb",
+        "Seiher"
+      ],
+      "tooGeneral": [
+        "Küchenutensil"
+      ],
+      "confusions": [
+        "Trichter"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Sieb",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0068",
+      "answer": "Trichter",
+      "accepted": [
+        "Trichter",
+        "Einfülltrichter"
+      ],
+      "tooGeneral": [
+        "Küchenutensil"
+      ],
+      "confusions": [
+        "Sieb"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Trichter",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0069",
+      "answer": "Dosenöffner",
+      "accepted": [
+        "Dosenöffner",
+        "Büchsenöffner"
+      ],
+      "tooGeneral": [
+        "Küchenutensil"
+      ],
+      "confusions": [
+        "Flaschenöffner"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Dosenöffner",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0070",
+      "answer": "Korkenzieher",
+      "accepted": [
+        "Korkenzieher",
+        "Kellnermesser"
+      ],
+      "tooGeneral": [
+        "Küchenutensil"
+      ],
+      "confusions": [
+        "Flaschenöffner"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Korkenzieher",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0071",
+      "answer": "Flaschenöffner",
+      "accepted": [
+        "Flaschenöffner",
+        "Kapselheber",
+        "Öffner"
+      ],
+      "tooGeneral": [
+        "Küchenutensil"
+      ],
+      "confusions": [
+        "Korkenzieher",
+        "Dosenöffner"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Flaschenöffner",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0072",
+      "answer": "Knoblauchpresse",
+      "accepted": [
+        "Knoblauchpresse"
+      ],
+      "tooGeneral": [
+        "Küchenutensil"
+      ],
+      "confusions": [
+        "Zitronenpresse"
+      ],
+      "difficulty": "schwer",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Knoblauchpresse",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0073",
+      "answer": "Zitronenpresse",
+      "accepted": [
+        "Zitronenpresse",
+        "Saftpresse"
+      ],
+      "tooGeneral": [
+        "Küchenutensil"
+      ],
+      "confusions": [
+        "Knoblauchpresse"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Zitronenpresse",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0074",
+      "answer": "Eierbecher",
+      "accepted": [
+        "Eierbecher"
+      ],
+      "tooGeneral": [
+        "Geschirr"
+      ],
+      "confusions": [
+        "Tasse"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Eierbecher",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0075",
+      "answer": "Teekanne",
+      "accepted": [
+        "Teekanne"
+      ],
+      "tooGeneral": [
+        "Geschirr",
+        "Kanne"
+      ],
+      "confusions": [
+        "Kaffeekanne",
+        "Wasserkocher"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Teekanne",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0076",
+      "answer": "Tasse",
+      "accepted": [
+        "Tasse",
+        "Kaffeetasse",
+        "Becher"
+      ],
+      "tooGeneral": [
+        "Geschirr"
+      ],
+      "confusions": [
+        "Glas"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Tasse",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0077",
+      "answer": "Gabel",
+      "accepted": [
+        "Gabel",
+        "Essgabel"
+      ],
+      "tooGeneral": [
+        "Besteck"
+      ],
+      "confusions": [
+        "Löffel"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Gabel",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0078",
+      "answer": "Löffel",
+      "accepted": [
+        "Löffel",
+        "Esslöffel",
+        "Teelöffel"
+      ],
+      "tooGeneral": [
+        "Besteck"
+      ],
+      "confusions": [
+        "Gabel"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Löffel",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0079",
+      "answer": "Messer",
+      "accepted": [
+        "Messer",
+        "Küchenmesser",
+        "Tafelmesser"
+      ],
+      "tooGeneral": [
+        "Besteck"
+      ],
+      "confusions": [
+        "Schere"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Messer",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0080",
+      "answer": "Essstäbchen",
+      "accepted": [
+        "Essstäbchen",
+        "Stäbchen"
+      ],
+      "tooGeneral": [
+        "Besteck"
+      ],
+      "confusions": [
+        "Spieß"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Essstäbchen",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0081",
+      "answer": "Pfanne",
+      "accepted": [
+        "Pfanne",
+        "Bratpfanne"
+      ],
+      "tooGeneral": [
+        "Kochgeschirr"
+      ],
+      "confusions": [
+        "Topf"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Pfanne",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0082",
+      "answer": "Kochtopf",
+      "accepted": [
+        "Kochtopf",
+        "Topf"
+      ],
+      "tooGeneral": [
+        "Kochgeschirr"
+      ],
+      "confusions": [
+        "Pfanne"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Kochtopf",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0083",
+      "answer": "Schneidebrett",
+      "accepted": [
+        "Schneidebrett",
+        "Brettchen",
+        "Frühstücksbrett",
+        "Küchenbrett"
+      ],
+      "tooGeneral": [
+        "Küchenutensil"
+      ],
+      "confusions": [
+        "Teller"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Schneidebrett",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0084",
+      "answer": "Teller",
+      "accepted": [
+        "Teller",
+        "Essteller"
+      ],
+      "tooGeneral": [
+        "Geschirr"
+      ],
+      "confusions": [
+        "Schüssel"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Teller",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0085",
+      "answer": "Weinglas",
+      "accepted": [
+        "Weinglas",
+        "Glas",
+        "Rotweinglas"
+      ],
+      "tooGeneral": [
+        "Gläser"
+      ],
+      "confusions": [
+        "Sektglas"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Weinglas",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0086",
+      "answer": "Thermoskanne",
+      "accepted": [
+        "Thermoskanne",
+        "Isolierkanne",
+        "Thermosflasche"
+      ],
+      "tooGeneral": [
+        "Kanne"
+      ],
+      "confusions": [
+        "Teekanne"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Isolierkanne",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0087",
+      "answer": "Brotdose",
+      "accepted": [
+        "Brotdose",
+        "Butterbrotdose",
+        "Lunchbox",
+        "Vesperdose"
+      ],
+      "tooGeneral": [
+        "Behälter"
+      ],
+      "confusions": [
+        "Tupperdose"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Brotdose",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0088",
+      "answer": "Zuckerwürfel",
+      "accepted": [
+        "Zuckerwürfel",
+        "Würfelzucker",
+        "Zucker"
+      ],
+      "tooGeneral": [
+        "Lebensmittel"
+      ],
+      "confusions": [
+        "Salz"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Würfelzucker",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0089",
+      "answer": "Brezel",
+      "accepted": [
+        "Brezel",
+        "Laugenbrezel",
+        "Breze"
+      ],
+      "tooGeneral": [
+        "Gebäck",
+        "Brot"
+      ],
+      "confusions": [
+        "Laugenstange"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Brezel",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0090",
+      "answer": "Croissant",
+      "accepted": [
+        "Croissant",
+        "Hörnchen"
+      ],
+      "tooGeneral": [
+        "Gebäck"
+      ],
+      "confusions": [
+        "Brötchen"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Croissant",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0091",
+      "answer": "Spiegelei",
+      "accepted": [
+        "Spiegelei",
+        "Ochsenauge"
+      ],
+      "tooGeneral": [
+        "Ei"
+      ],
+      "confusions": [
+        "Rührei"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Spiegelei",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0092",
+      "answer": "Ananas",
+      "accepted": [
+        "Ananas",
+        "Ananasfrucht"
+      ],
+      "tooGeneral": [
+        "Obst",
+        "Frucht"
+      ],
+      "confusions": [
+        "Mango"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Ananas",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0093",
+      "answer": "Erdbeere",
+      "accepted": [
+        "Erdbeere",
+        "Gartenerdbeere"
+      ],
+      "tooGeneral": [
+        "Obst",
+        "Frucht"
+      ],
+      "confusions": [
+        "Himbeere"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Erdbeeren",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0094",
+      "answer": "Kiwi",
+      "accepted": [
+        "Kiwi",
+        "Kiwifrucht"
+      ],
+      "tooGeneral": [
+        "Obst",
+        "Frucht"
+      ],
+      "confusions": [
+        "Feige"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Kiwifrucht",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0095",
+      "answer": "Granatapfel",
+      "accepted": [
+        "Granatapfel",
+        "Granatapfelfrucht"
+      ],
+      "tooGeneral": [
+        "Obst",
+        "Frucht"
+      ],
+      "confusions": [
+        "Apfel"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Granatapfel",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0096",
+      "answer": "Avocado",
+      "accepted": [
+        "Avocado",
+        "Avocadofrucht"
+      ],
+      "tooGeneral": [
+        "Obst",
+        "Gemüse"
+      ],
+      "confusions": [
+        "Kiwi"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Avocado",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0097",
+      "answer": "Brokkoli",
+      "accepted": [
+        "Brokkoli",
+        "Broccoli"
+      ],
+      "tooGeneral": [
+        "Gemüse"
+      ],
+      "confusions": [
+        "Blumenkohl"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Brokkoli",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0098",
+      "answer": "Blumenkohl",
+      "accepted": [
+        "Blumenkohl",
+        "Karfiol"
+      ],
+      "tooGeneral": [
+        "Gemüse"
+      ],
+      "confusions": [
+        "Brokkoli",
+        "Romanesco"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Blumenkohl",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0099",
+      "answer": "Paprika",
+      "accepted": [
+        "Paprika",
+        "Gemüsepaprika",
+        "Spitzpaprika"
+      ],
+      "tooGeneral": [
+        "Gemüse"
+      ],
+      "confusions": [
+        "Tomate",
+        "Chili"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Paprika",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0100",
+      "answer": "Zwiebel",
+      "accepted": [
+        "Zwiebel",
+        "Speisezwiebel",
+        "Küchenzwiebel"
+      ],
+      "tooGeneral": [
+        "Gemüse"
+      ],
+      "confusions": [
+        "Knoblauch"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Zwiebel",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0101",
+      "answer": "Knoblauch",
+      "accepted": [
+        "Knoblauch",
+        "Knoblauchknolle",
+        "Knolle"
+      ],
+      "tooGeneral": [
+        "Gemüse",
+        "Gewürz"
+      ],
+      "confusions": [
+        "Zwiebel"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Knoblauch",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0102",
+      "answer": "Kürbis",
+      "accepted": [
+        "Kürbis",
+        "Hokkaido",
+        "Hokkaidokürbis"
+      ],
+      "tooGeneral": [
+        "Gemüse"
+      ],
+      "confusions": [
+        "Melone"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Kürbisse",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0103",
+      "answer": "Artischocke",
+      "accepted": [
+        "Artischocke",
+        "Artischocken"
+      ],
+      "tooGeneral": [
+        "Gemüse"
+      ],
+      "confusions": [
+        "Distel"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Artischocke",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0104",
+      "answer": "Spargel",
+      "accepted": [
+        "Spargel",
+        "Gemüsespargel",
+        "Stangenspargel"
+      ],
+      "tooGeneral": [
+        "Gemüse"
+      ],
+      "confusions": [
+        "Lauch"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Gemüsespargel",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0105",
+      "answer": "Walnuss",
+      "accepted": [
+        "Walnuss",
+        "Walnüsse"
+      ],
+      "tooGeneral": [
+        "Nuss"
+      ],
+      "confusions": [
+        "Haselnuss"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Walnuss",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0106",
+      "answer": "Popcorn",
+      "accepted": [
+        "Popcorn",
+        "Puffmais"
+      ],
+      "tooGeneral": [
+        "Snack"
+      ],
+      "confusions": [
+        "Chips"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Popcorn",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0107",
+      "answer": "Sushi",
+      "accepted": [
+        "Sushi",
+        "Maki",
+        "Nigiri"
+      ],
+      "tooGeneral": [
+        "Essen",
+        "Fisch"
+      ],
+      "confusions": [
+        "Onigiri"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Sushi",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0108",
+      "answer": "Pizza",
+      "accepted": [
+        "Pizza",
+        "Pizza Margherita"
+      ],
+      "tooGeneral": [
+        "Essen"
+      ],
+      "confusions": [
+        "Flammkuchen"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Pizza",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0109",
+      "answer": "Bleistift",
+      "accepted": [
+        "Bleistift",
+        "Stift"
+      ],
+      "tooGeneral": [
+        "Schreibzeug"
+      ],
+      "confusions": [
+        "Buntstift"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Bleistift",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0110",
+      "answer": "Kugelschreiber",
+      "accepted": [
+        "Kugelschreiber",
+        "Kuli"
+      ],
+      "tooGeneral": [
+        "Stift",
+        "Schreibzeug"
+      ],
+      "confusions": [
+        "Füller"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Kugelschreiber",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0111",
+      "answer": "Füller",
+      "accepted": [
+        "Füller",
+        "Füllfederhalter",
+        "Füllhalter"
+      ],
+      "tooGeneral": [
+        "Stift",
+        "Schreibzeug"
+      ],
+      "confusions": [
+        "Kugelschreiber"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Füllfederhalter",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0112",
+      "answer": "Radiergummi",
+      "accepted": [
+        "Radiergummi",
+        "Radierer"
+      ],
+      "tooGeneral": [
+        "Schreibzeug"
+      ],
+      "confusions": [
+        "Spitzer"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Radiergummi",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0113",
+      "answer": "Anspitzer",
+      "accepted": [
+        "Anspitzer",
+        "Spitzer",
+        "Bleistiftspitzer"
+      ],
+      "tooGeneral": [
+        "Schreibzeug"
+      ],
+      "confusions": [
+        "Radiergummi"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Bleistiftspitzer",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0114",
+      "answer": "Büroklammer",
+      "accepted": [
+        "Büroklammer",
+        "Büroklammern"
+      ],
+      "tooGeneral": [
+        "Bürobedarf",
+        "Klammer"
+      ],
+      "confusions": [
+        "Wäscheklammer"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Büroklammer",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0115",
+      "answer": "Tacker",
+      "accepted": [
+        "Tacker",
+        "Heftgerät",
+        "Hefter",
+        "Klammeraffe"
+      ],
+      "tooGeneral": [
+        "Bürobedarf"
+      ],
+      "confusions": [
+        "Locher"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Heftgerät",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0116",
+      "answer": "Locher",
+      "accepted": [
+        "Locher",
+        "Bürolocher"
+      ],
+      "tooGeneral": [
+        "Bürobedarf"
+      ],
+      "confusions": [
+        "Tacker"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Locher",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0117",
+      "answer": "Textmarker",
+      "accepted": [
+        "Textmarker",
+        "Leuchtstift",
+        "Marker"
+      ],
+      "tooGeneral": [
+        "Stift"
+      ],
+      "confusions": [
+        "Filzstift"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Textmarker",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0118",
+      "answer": "Lineal",
+      "accepted": [
+        "Lineal",
+        "Geodreieck"
+      ],
+      "tooGeneral": [
+        "Schreibzeug"
+      ],
+      "confusions": [
+        "Zollstock"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Lineal",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0119",
+      "answer": "Zirkel",
+      "accepted": [
+        "Zirkel",
+        "Stechzirkel"
+      ],
+      "tooGeneral": [
+        "Schreibzeug"
+      ],
+      "confusions": [
+        "Geodreieck"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Zirkel",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0120",
+      "answer": "Taschenrechner",
+      "accepted": [
+        "Taschenrechner",
+        "Rechner"
+      ],
+      "tooGeneral": [
+        "Elektronik"
+      ],
+      "confusions": [
+        "Telefon"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Taschenrechner",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0121",
+      "answer": "Globus",
+      "accepted": [
+        "Globus",
+        "Erdglobus"
+      ],
+      "tooGeneral": [
+        "Karte"
+      ],
+      "confusions": [
+        "Ball"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Globus",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0122",
+      "answer": "Briefmarke",
+      "accepted": [
+        "Briefmarke",
+        "Postwertzeichen"
+      ],
+      "tooGeneral": [
+        "Papier"
+      ],
+      "confusions": [
+        "Aufkleber"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Briefmarke",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0123",
+      "answer": "Briefumschlag",
+      "accepted": [
+        "Briefumschlag",
+        "Kuvert",
+        "Umschlag",
+        "Couvert"
+      ],
+      "tooGeneral": [
+        "Papier"
+      ],
+      "confusions": [
+        "Brief"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Briefumschlag",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0124",
+      "answer": "Brille",
+      "accepted": [
+        "Brille",
+        "Lesebrille",
+        "Sonnenbrille"
+      ],
+      "tooGeneral": [
+        "Sehhilfe"
+      ],
+      "confusions": [
+        "Lupe"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Brille",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0125",
+      "answer": "Lupe",
+      "accepted": [
+        "Lupe",
+        "Vergrößerungsglas"
+      ],
+      "tooGeneral": [
+        "Optik"
+      ],
+      "confusions": [
+        "Brille"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Lupe",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0126",
+      "answer": "Fernglas",
+      "accepted": [
+        "Fernglas",
+        "Feldstecher",
+        "Binokular"
+      ],
+      "tooGeneral": [
+        "Optik"
+      ],
+      "confusions": [
+        "Fernrohr"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Fernglas",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0127",
+      "answer": "Armbanduhr",
+      "accepted": [
+        "Armbanduhr",
+        "Uhr",
+        "Taschenuhr"
+      ],
+      "tooGeneral": [
+        "Schmuck"
+      ],
+      "confusions": [
+        "Kompass"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Armbanduhr",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0128",
+      "answer": "Wecker",
+      "accepted": [
+        "Wecker",
+        "Weckuhr"
+      ],
+      "tooGeneral": [
+        "Uhr"
+      ],
+      "confusions": [
+        "Armbanduhr"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Wecker",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0129",
+      "answer": "Sanduhr",
+      "accepted": [
+        "Sanduhr",
+        "Stundenglas"
+      ],
+      "tooGeneral": [
+        "Uhr"
+      ],
+      "confusions": [
+        "Eieruhr"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Sanduhr",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0130",
+      "answer": "Kompass",
+      "accepted": [
+        "Kompass",
+        "Marschkompass"
+      ],
+      "tooGeneral": [
+        "Messgerät"
+      ],
+      "confusions": [
+        "Uhr"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Kompass",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0131",
+      "answer": "Regenschirm",
+      "accepted": [
+        "Regenschirm",
+        "Schirm",
+        "Stockschirm"
+      ],
+      "tooGeneral": [
+        "Accessoire"
+      ],
+      "confusions": [
+        "Sonnenschirm"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Regenschirm",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0132",
+      "answer": "Rucksack",
+      "accepted": [
+        "Rucksack",
+        "Ranzen"
+      ],
+      "tooGeneral": [
+        "Tasche"
+      ],
+      "confusions": [
+        "Koffer"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Rucksack",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0133",
+      "answer": "Koffer",
+      "accepted": [
+        "Koffer",
+        "Rollkoffer",
+        "Trolley"
+      ],
+      "tooGeneral": [
+        "Gepäck"
+      ],
+      "confusions": [
+        "Rucksack"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Koffer",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0134",
+      "answer": "Portemonnaie",
+      "accepted": [
+        "Portemonnaie",
+        "Geldbörse",
+        "Geldbeutel",
+        "Brieftasche",
+        "Portmonee"
+      ],
+      "tooGeneral": [
+        "Tasche"
+      ],
+      "confusions": [
+        "Handtasche"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Geldbörse",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0135",
+      "answer": "Reißverschluss",
+      "accepted": [
+        "Reißverschluss",
+        "Zipper"
+      ],
+      "tooGeneral": [
+        "Verschluss"
+      ],
+      "confusions": [
+        "Knopf"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Reißverschluss",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0136",
+      "answer": "Knopf",
+      "accepted": [
+        "Knopf",
+        "Hemdknopf"
+      ],
+      "tooGeneral": [
+        "Verschluss"
+      ],
+      "confusions": [
+        "Druckknopf"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Knopf (Verschluss)",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      },
+      "uncertain": true,
+      "note": "Artikelname prüfen"
+    },
+    {
+      "id": "pic-ge-0137",
+      "answer": "Sicherheitsnadel",
+      "accepted": [
+        "Sicherheitsnadel"
+      ],
+      "tooGeneral": [
+        "Nadel"
+      ],
+      "confusions": [
+        "Stecknadel",
+        "Büroklammer"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Sicherheitsnadel",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0138",
+      "answer": "Nähnadel",
+      "accepted": [
+        "Nähnadel",
+        "Nadel"
+      ],
+      "tooGeneral": [
+        "Nähzeug"
+      ],
+      "confusions": [
+        "Stecknadel"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Nähnadel",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0139",
+      "answer": "Fingerhut",
+      "accepted": [
+        "Fingerhut",
+        "Nähfingerhut"
+      ],
+      "tooGeneral": [
+        "Nähzeug"
+      ],
+      "confusions": [
+        "Hut"
+      ],
+      "difficulty": "schwer",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Fingerhut (Nähzubehör)",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      },
+      "uncertain": true,
+      "note": "Der Artikel „Fingerhut“ ist die Pflanze; Artikelname des Nähzubehörs prüfen"
+    },
+    {
+      "id": "pic-ge-0140",
+      "answer": "Wollknäuel",
+      "accepted": [
+        "Wollknäuel",
+        "Wolle",
+        "Knäuel"
+      ],
+      "tooGeneral": [
+        "Garn"
+      ],
+      "confusions": [
+        "Ball"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Knäuel",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0141",
+      "answer": "Turnschuh",
+      "accepted": [
+        "Turnschuh",
+        "Sneaker",
+        "Laufschuh",
+        "Sportschuh"
+      ],
+      "tooGeneral": [
+        "Schuh"
+      ],
+      "confusions": [
+        "Stiefel"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Turnschuh",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0142",
+      "answer": "Gummistiefel",
+      "accepted": [
+        "Gummistiefel",
+        "Stiefel"
+      ],
+      "tooGeneral": [
+        "Schuh"
+      ],
+      "confusions": [
+        "Turnschuh"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Gummistiefel",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0143",
+      "answer": "Krawatte",
+      "accepted": [
+        "Krawatte",
+        "Schlips"
+      ],
+      "tooGeneral": [
+        "Kleidung"
+      ],
+      "confusions": [
+        "Fliege"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Krawatte",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0144",
+      "answer": "Socke",
+      "accepted": [
+        "Socke",
+        "Strumpf",
+        "Socken"
+      ],
+      "tooGeneral": [
+        "Kleidung"
+      ],
+      "confusions": [
+        "Handschuh"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Socke",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0145",
+      "answer": "Handschuh",
+      "accepted": [
+        "Handschuh",
+        "Fingerhandschuh",
+        "Fäustling"
+      ],
+      "tooGeneral": [
+        "Kleidung"
+      ],
+      "confusions": [
+        "Socke"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Handschuh",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0146",
+      "answer": "Mütze",
+      "accepted": [
+        "Mütze",
+        "Wollmütze",
+        "Strickmütze",
+        "Beanie"
+      ],
+      "tooGeneral": [
+        "Kleidung"
+      ],
+      "confusions": [
+        "Hut"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Mütze",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0147",
+      "answer": "Fußball",
+      "accepted": [
+        "Fußball",
+        "Ball"
+      ],
+      "tooGeneral": [
+        "Sportgerät"
+      ],
+      "confusions": [
+        "Basketball",
+        "Volleyball"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Fußball",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0148",
+      "answer": "Tennisschläger",
+      "accepted": [
+        "Tennisschläger",
+        "Schläger"
+      ],
+      "tooGeneral": [
+        "Sportgerät"
+      ],
+      "confusions": [
+        "Badmintonschläger"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Tennisschläger",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0149",
+      "answer": "Federball",
+      "accepted": [
+        "Federball",
+        "Shuttlecock",
+        "Badmintonball"
+      ],
+      "tooGeneral": [
+        "Ball",
+        "Sportgerät"
+      ],
+      "confusions": [
+        "Tischtennisball"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Federball",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0150",
+      "answer": "Hantel",
+      "accepted": [
+        "Hantel",
+        "Kurzhantel",
+        "Langhantel"
+      ],
+      "tooGeneral": [
+        "Sportgerät"
+      ],
+      "confusions": [
+        "Kettlebell"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Hantel",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0151",
+      "answer": "Schlittschuh",
+      "accepted": [
+        "Schlittschuh",
+        "Schlittschuhe",
+        "Eislaufschuh"
+      ],
+      "tooGeneral": [
+        "Schuh",
+        "Sportgerät"
+      ],
+      "confusions": [
+        "Inlineskate"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Schlittschuh",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0152",
+      "answer": "Skateboard",
+      "accepted": [
+        "Skateboard",
+        "Rollbrett"
+      ],
+      "tooGeneral": [
+        "Sportgerät"
+      ],
+      "confusions": [
+        "Longboard"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Skateboard",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0153",
+      "answer": "Fahrrad",
+      "accepted": [
+        "Fahrrad",
+        "Rad",
+        "Velo"
+      ],
+      "tooGeneral": [
+        "Fahrzeug"
+      ],
+      "confusions": [
+        "Motorrad"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Fahrrad",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0154",
+      "answer": "Fahrradklingel",
+      "accepted": [
+        "Fahrradklingel",
+        "Klingel",
+        "Fahrradglocke"
+      ],
+      "tooGeneral": [
+        "Fahrradteil"
+      ],
+      "confusions": [
+        "Hupe"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Fahrradklingel",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0155",
+      "answer": "Würfel",
+      "accepted": [
+        "Würfel",
+        "Spielwürfel"
+      ],
+      "tooGeneral": [
+        "Spiel"
+      ],
+      "confusions": [
+        "Zuckerwürfel"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Spielwürfel",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0156",
+      "answer": "Spielkarte",
+      "accepted": [
+        "Spielkarte",
+        "Spielkarten",
+        "Kartenspiel"
+      ],
+      "tooGeneral": [
+        "Spiel"
+      ],
+      "confusions": [
+        "Tarotkarte"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Spielkarte",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0157",
+      "answer": "Schachfigur",
+      "accepted": [
+        "Schachfigur",
+        "Schach",
+        "Springer",
+        "Bauer",
+        "König"
+      ],
+      "tooGeneral": [
+        "Spiel"
+      ],
+      "confusions": [
+        "Damestein"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Schachfigur",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0158",
+      "answer": "Zauberwürfel",
+      "accepted": [
+        "Zauberwürfel",
+        "Rubik's Cube",
+        "Rubiks Würfel",
+        "Rubik-Würfel"
+      ],
+      "tooGeneral": [
+        "Spielzeug",
+        "Würfel"
+      ],
+      "confusions": [
+        "Spielwürfel"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Zauberwürfel",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0159",
+      "answer": "Puzzle",
+      "accepted": [
+        "Puzzle",
+        "Puzzleteil",
+        "Puzzlespiel"
+      ],
+      "tooGeneral": [
+        "Spielzeug"
+      ],
+      "confusions": [
+        "Domino"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Puzzle",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0160",
+      "answer": "Teddybär",
+      "accepted": [
+        "Teddybär",
+        "Teddy",
+        "Plüschbär",
+        "Kuscheltier"
+      ],
+      "tooGeneral": [
+        "Spielzeug"
+      ],
+      "confusions": [
+        "Puppe"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Teddybär",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0161",
+      "answer": "Kreisel",
+      "accepted": [
+        "Kreisel",
+        "Brummkreisel"
+      ],
+      "tooGeneral": [
+        "Spielzeug"
+      ],
+      "confusions": [
+        "Jo-Jo"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Kreisel",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0162",
+      "answer": "Jo-Jo",
+      "accepted": [
+        "Jo-Jo",
+        "Yo-Yo"
+      ],
+      "tooGeneral": [
+        "Spielzeug"
+      ],
+      "confusions": [
+        "Kreisel"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Jo-Jo",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0163",
+      "answer": "Murmel",
+      "accepted": [
+        "Murmel",
+        "Murmeln",
+        "Klicker",
+        "Glasmurmel"
+      ],
+      "tooGeneral": [
+        "Spielzeug"
+      ],
+      "confusions": [
+        "Perle"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Murmel",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0164",
+      "answer": "Luftballon",
+      "accepted": [
+        "Luftballon",
+        "Ballon"
+      ],
+      "tooGeneral": [
+        "Spielzeug"
+      ],
+      "confusions": [
+        "Wasserbombe"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Luftballon",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0165",
+      "answer": "Drachen",
+      "accepted": [
+        "Drachen",
+        "Flugdrache",
+        "Papierdrache",
+        "Lenkdrachen"
+      ],
+      "tooGeneral": [
+        "Spielzeug"
+      ],
+      "confusions": [
+        "Fallschirm"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Drachen (Fluggerät)",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      },
+      "uncertain": true,
+      "note": "Artikelname prüfen"
+    },
+    {
+      "id": "pic-ge-0166",
+      "answer": "Gitarre",
+      "accepted": [
+        "Gitarre",
+        "Akustikgitarre",
+        "Konzertgitarre",
+        "E-Gitarre"
+      ],
+      "tooGeneral": [
+        "Instrument",
+        "Musikinstrument"
+      ],
+      "confusions": [
+        "Ukulele",
+        "Bass"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Gitarre",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0167",
+      "answer": "Klavier",
+      "accepted": [
+        "Klavier",
+        "Piano",
+        "Flügel"
+      ],
+      "tooGeneral": [
+        "Instrument",
+        "Musikinstrument"
+      ],
+      "confusions": [
+        "Keyboard",
+        "Orgel"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Klavier",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0168",
+      "answer": "Geige",
+      "accepted": [
+        "Geige",
+        "Violine"
+      ],
+      "tooGeneral": [
+        "Instrument",
+        "Musikinstrument"
+      ],
+      "confusions": [
+        "Bratsche",
+        "Cello"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Violine",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0169",
+      "answer": "Trompete",
+      "accepted": [
+        "Trompete"
+      ],
+      "tooGeneral": [
+        "Instrument",
+        "Musikinstrument"
+      ],
+      "confusions": [
+        "Posaune",
+        "Horn"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Trompete",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0170",
+      "answer": "Blockflöte",
+      "accepted": [
+        "Blockflöte",
+        "Flöte"
+      ],
+      "tooGeneral": [
+        "Instrument",
+        "Musikinstrument"
+      ],
+      "confusions": [
+        "Querflöte"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Blockflöte",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0171",
+      "answer": "Mundharmonika",
+      "accepted": [
+        "Mundharmonika",
+        "Harmonika"
+      ],
+      "tooGeneral": [
+        "Instrument",
+        "Musikinstrument"
+      ],
+      "confusions": [
+        "Akkordeon"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Mundharmonika",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0172",
+      "answer": "Akkordeon",
+      "accepted": [
+        "Akkordeon",
+        "Ziehharmonika",
+        "Schifferklavier",
+        "Quetschkommode"
+      ],
+      "tooGeneral": [
+        "Instrument",
+        "Musikinstrument"
+      ],
+      "confusions": [
+        "Mundharmonika"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Akkordeon",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0173",
+      "answer": "Schlagzeug",
+      "accepted": [
+        "Schlagzeug",
+        "Drums",
+        "Drumset"
+      ],
+      "tooGeneral": [
+        "Instrument",
+        "Musikinstrument"
+      ],
+      "confusions": [
+        "Trommel"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Schlagzeug",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0174",
+      "answer": "Kopfhörer",
+      "accepted": [
+        "Kopfhörer",
+        "Headset",
+        "Ohrhörer"
+      ],
+      "tooGeneral": [
+        "Elektronik"
+      ],
+      "confusions": [
+        "Lautsprecher"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Kopfhörer",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0175",
+      "answer": "Mikrofon",
+      "accepted": [
+        "Mikrofon",
+        "Mikro"
+      ],
+      "tooGeneral": [
+        "Elektronik"
+      ],
+      "confusions": [
+        "Lautsprecher"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Mikrofon",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0176",
+      "answer": "Fernbedienung",
+      "accepted": [
+        "Fernbedienung",
+        "Fernsteuerung"
+      ],
+      "tooGeneral": [
+        "Elektronik"
+      ],
+      "confusions": [
+        "Telefon"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Fernbedienung",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0177",
+      "answer": "Computermaus",
+      "accepted": [
+        "Computermaus",
+        "Maus"
+      ],
+      "tooGeneral": [
+        "Elektronik"
+      ],
+      "confusions": [
+        "Tastatur"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Maus (Computer)",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0178",
+      "answer": "Tastatur",
+      "accepted": [
+        "Tastatur",
+        "Computertastatur",
+        "Keyboard"
+      ],
+      "tooGeneral": [
+        "Elektronik"
+      ],
+      "confusions": [
+        "Taschenrechner"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Tastatur",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0179",
+      "answer": "USB-Stick",
+      "accepted": [
+        "USB-Stick",
+        "Speicherstick",
+        "USB-Speicherstick"
+      ],
+      "tooGeneral": [
+        "Elektronik"
+      ],
+      "confusions": [
+        "Ladekabel"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "USB-Stick",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0180",
+      "answer": "Diskette",
+      "accepted": [
+        "Diskette",
+        "Floppy Disk",
+        "Floppy"
+      ],
+      "tooGeneral": [
+        "Datenträger"
+      ],
+      "confusions": [
+        "CD"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Diskette",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      },
+      "uncertain": true,
+      "note": "Jüngere Spieler kennen sie evtl. nicht; Schwierigkeit prüfen"
+    },
+    {
+      "id": "pic-ge-0181",
+      "answer": "Kassette",
+      "accepted": [
+        "Kassette",
+        "Musikkassette",
+        "Kompaktkassette",
+        "Tape"
+      ],
+      "tooGeneral": [
+        "Datenträger"
+      ],
+      "confusions": [
+        "Videokassette"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Kompaktkassette",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0182",
+      "answer": "Schallplatte",
+      "accepted": [
+        "Schallplatte",
+        "Platte",
+        "Vinyl",
+        "LP"
+      ],
+      "tooGeneral": [
+        "Datenträger"
+      ],
+      "confusions": [
+        "CD"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Schallplatte",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0183",
+      "answer": "Glühbirnenfassung",
+      "accepted": [
+        "Glühbirnenfassung",
+        "Fassung",
+        "Lampenfassung"
+      ],
+      "tooGeneral": [
+        "Lampe"
+      ],
+      "confusions": [
+        "Glühbirne"
+      ],
+      "difficulty": "schwer",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Lampenfassung",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      },
+      "uncertain": true,
+      "note": "Artikelname prüfen; als Zoom-Motiv eher schwer zu erkennen"
+    },
+    {
+      "id": "pic-ge-0184",
+      "answer": "Thermometer",
+      "accepted": [
+        "Thermometer",
+        "Fieberthermometer"
+      ],
+      "tooGeneral": [
+        "Messgerät"
+      ],
+      "confusions": [
+        "Barometer"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Thermometer",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0185",
+      "answer": "Pflaster",
+      "accepted": [
+        "Pflaster",
+        "Heftpflaster",
+        "Wundpflaster"
+      ],
+      "tooGeneral": [
+        "Verbandszeug"
+      ],
+      "confusions": [
+        "Verband"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Heftpflaster",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0186",
+      "answer": "Spritze",
+      "accepted": [
+        "Spritze",
+        "Einwegspritze"
+      ],
+      "tooGeneral": [
+        "Medizin"
+      ],
+      "confusions": [
+        "Pipette"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Spritze (Medizin)",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      },
+      "uncertain": true,
+      "note": "Artikelname prüfen"
+    },
+    {
+      "id": "pic-ge-0187",
+      "answer": "Stethoskop",
+      "accepted": [
+        "Stethoskop",
+        "Hörrohr"
+      ],
+      "tooGeneral": [
+        "Medizin"
+      ],
+      "confusions": [
+        "Kopfhörer"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Stethoskop",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0188",
+      "answer": "Kinderwagen",
+      "accepted": [
+        "Kinderwagen",
+        "Buggy",
+        "Sportwagen"
+      ],
+      "tooGeneral": [
+        "Fahrzeug"
+      ],
+      "confusions": [
+        "Einkaufswagen"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Kinderwagen",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0189",
+      "answer": "Einkaufswagen",
+      "accepted": [
+        "Einkaufswagen",
+        "Wagen"
+      ],
+      "tooGeneral": [
+        "Fahrzeug"
+      ],
+      "confusions": [
+        "Kinderwagen"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Einkaufswagen",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0190",
+      "answer": "Briefkasten",
+      "accepted": [
+        "Briefkasten",
+        "Postkasten"
+      ],
+      "tooGeneral": [
+        "Kasten"
+      ],
+      "confusions": [
+        "Mülltonne"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Briefkasten",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0191",
+      "answer": "Mülltonne",
+      "accepted": [
+        "Mülltonne",
+        "Abfalltonne",
+        "Tonne",
+        "Mülleimer"
+      ],
+      "tooGeneral": [
+        "Behälter"
+      ],
+      "confusions": [
+        "Briefkasten"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Mülltonne",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0192",
+      "answer": "Gartenzwerg",
+      "accepted": [
+        "Gartenzwerg",
+        "Zwerg"
+      ],
+      "tooGeneral": [
+        "Figur",
+        "Deko"
+      ],
+      "confusions": [
+        "Wichtel"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Gartenzwerg",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0193",
+      "answer": "Schubkarre",
+      "accepted": [
+        "Schubkarre",
+        "Schubkarren"
+      ],
+      "tooGeneral": [
+        "Gartengerät"
+      ],
+      "confusions": [
+        "Bollerwagen"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Schubkarre",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0194",
+      "answer": "Rechen",
+      "accepted": [
+        "Rechen",
+        "Harke"
+      ],
+      "tooGeneral": [
+        "Gartengerät"
+      ],
+      "confusions": [
+        "Heugabel"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Rechen",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0195",
+      "answer": "Schaufel",
+      "accepted": [
+        "Schaufel",
+        "Schippe",
+        "Spaten"
+      ],
+      "tooGeneral": [
+        "Gartengerät",
+        "Werkzeug"
+      ],
+      "confusions": [
+        "Rechen"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Schaufel",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0196",
+      "answer": "Liegestuhl",
+      "accepted": [
+        "Liegestuhl",
+        "Strandliegestuhl",
+        "Klappliegestuhl"
+      ],
+      "tooGeneral": [
+        "Möbel",
+        "Stuhl"
+      ],
+      "confusions": [
+        "Strandkorb"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Liegestuhl",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0197",
+      "answer": "Hängematte",
+      "accepted": [
+        "Hängematte"
+      ],
+      "tooGeneral": [
+        "Möbel"
+      ],
+      "confusions": [
+        "Schaukel"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Hängematte",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0198",
+      "answer": "Sparschwein",
+      "accepted": [
+        "Sparschwein",
+        "Spardose"
+      ],
+      "tooGeneral": [
+        "Behälter"
+      ],
+      "confusions": [
+        "Schwein"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Sparschwein",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0199",
+      "answer": "Anker",
+      "accepted": [
+        "Anker",
+        "Schiffsanker"
+      ],
+      "tooGeneral": [
+        "Schiffsteil"
+      ],
+      "confusions": [
+        "Haken"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Anker",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0200",
+      "answer": "Rettungsring",
+      "accepted": [
+        "Rettungsring",
+        "Rettungsboje"
+      ],
+      "tooGeneral": [
+        "Schiffsteil"
+      ],
+      "confusions": [
+        "Schwimmreifen"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Rettungsring",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0201",
+      "answer": "Schwimmreifen",
+      "accepted": [
+        "Schwimmreifen",
+        "Schwimmring",
+        "Schwimmflügel"
+      ],
+      "tooGeneral": [
+        "Spielzeug"
+      ],
+      "confusions": [
+        "Rettungsring"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Schwimmreifen",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0202",
+      "answer": "Wäscheständer",
+      "accepted": [
+        "Wäscheständer",
+        "Trockenständer"
+      ],
+      "tooGeneral": [
+        "Haushalt"
+      ],
+      "confusions": [
+        "Leiter"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Wäscheständer",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0203",
+      "answer": "Leiter",
+      "accepted": [
+        "Leiter",
+        "Stehleiter",
+        "Trittleiter"
+      ],
+      "tooGeneral": [
+        "Werkzeug"
+      ],
+      "confusions": [
+        "Treppe"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Leiter",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ge-0204",
+      "answer": "Sicherung",
+      "accepted": [
+        "Sicherung",
+        "Schmelzsicherung",
+        "Schraubsicherung"
+      ],
+      "tooGeneral": [
+        "Strom"
+      ],
+      "confusions": [
+        "Batterie"
+      ],
+      "difficulty": "schwer",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Schmelzsicherung",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      },
+      "uncertain": true,
+      "note": "Schmelzsicherung ist heute selten; Schwierigkeit prüfen"
+    }
+  ]
+}

@@ -1,0 +1,3910 @@
+{
+  "pack": "tiere",
+  "name": "Tiere",
+  "language": "de",
+  "reviewed": false,
+  "pictures": [
+    {
+      "id": "pic-ti-0001",
+      "answer": "Igel",
+      "accepted": [
+        "Igel",
+        "Braunbrustigel",
+        "Westeuropäischer Igel"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Säugetier"
+      ],
+      "confusions": [
+        "Stachelschwein",
+        "Ameisenigel"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Braunbrustigel",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0002",
+      "answer": "Eichhörnchen",
+      "accepted": [
+        "Eichhörnchen",
+        "Europäisches Eichhörnchen",
+        "Eichkätzchen",
+        "Eichkater"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Nagetier"
+      ],
+      "confusions": [
+        "Streifenhörnchen"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Eurasisches Eichhörnchen",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0003",
+      "answer": "Fuchs",
+      "accepted": [
+        "Fuchs",
+        "Rotfuchs"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Raubtier"
+      ],
+      "confusions": [
+        "Wolf",
+        "Hund"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Rotfuchs",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0004",
+      "answer": "Wolf",
+      "accepted": [
+        "Wolf",
+        "Grauwolf"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Raubtier"
+      ],
+      "confusions": [
+        "Hund",
+        "Fuchs",
+        "Husky"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Wolf",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0005",
+      "answer": "Braunbär",
+      "accepted": [
+        "Braunbär",
+        "Bär"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Raubtier"
+      ],
+      "confusions": [
+        "Grizzlybär"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Braunbär",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0006",
+      "answer": "Eisbär",
+      "accepted": [
+        "Eisbär",
+        "Polarbär"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Raubtier"
+      ],
+      "confusions": [
+        "Braunbär"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Eisbär",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0007",
+      "answer": "Pandabär",
+      "accepted": [
+        "Pandabär",
+        "Panda",
+        "Großer Panda"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Bär"
+      ],
+      "confusions": [
+        "Roter Panda"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Großer Panda",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0008",
+      "answer": "Koala",
+      "accepted": [
+        "Koala",
+        "Koalabär"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Beuteltier"
+      ],
+      "confusions": [
+        "Wombat"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Koala",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0009",
+      "answer": "Känguru",
+      "accepted": [
+        "Känguru",
+        "Riesenkänguru",
+        "Rotes Riesenkänguru"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Beuteltier"
+      ],
+      "confusions": [
+        "Wallaby"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Rotes Riesenkänguru",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0010",
+      "answer": "Löwe",
+      "accepted": [
+        "Löwe",
+        "Afrikanischer Löwe"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Katze",
+        "Raubkatze"
+      ],
+      "confusions": [
+        "Tiger",
+        "Puma"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Löwe",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0011",
+      "answer": "Tiger",
+      "accepted": [
+        "Tiger",
+        "Bengal-Tiger",
+        "Königstiger"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Katze",
+        "Raubkatze"
+      ],
+      "confusions": [
+        "Löwe",
+        "Leopard"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Tiger",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0012",
+      "answer": "Leopard",
+      "accepted": [
+        "Leopard",
+        "Panther"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Katze",
+        "Raubkatze"
+      ],
+      "confusions": [
+        "Gepard",
+        "Jaguar"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Leopard",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0013",
+      "answer": "Gepard",
+      "accepted": [
+        "Gepard",
+        "Cheetah"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Katze",
+        "Raubkatze"
+      ],
+      "confusions": [
+        "Leopard"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Gepard",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0014",
+      "answer": "Jaguar",
+      "accepted": [
+        "Jaguar"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Katze",
+        "Raubkatze"
+      ],
+      "confusions": [
+        "Leopard"
+      ],
+      "difficulty": "schwer",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Jaguar",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0015",
+      "answer": "Luchs",
+      "accepted": [
+        "Luchs",
+        "Eurasischer Luchs"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Katze",
+        "Raubkatze"
+      ],
+      "confusions": [
+        "Wildkatze"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Eurasischer Luchs",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0016",
+      "answer": "Hauskatze",
+      "accepted": [
+        "Hauskatze",
+        "Katze",
+        "Mieze"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Haustier"
+      ],
+      "confusions": [
+        "Luchs"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Hauskatze",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0017",
+      "answer": "Dackel",
+      "accepted": [
+        "Dackel",
+        "Dachshund",
+        "Teckel"
+      ],
+      "tooGeneral": [
+        "Hund",
+        "Tier"
+      ],
+      "confusions": [
+        "Basset"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Dackel",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0018",
+      "answer": "Mops",
+      "accepted": [
+        "Mops"
+      ],
+      "tooGeneral": [
+        "Hund",
+        "Tier"
+      ],
+      "confusions": [
+        "Französische Bulldogge"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Mops",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0019",
+      "answer": "Dalmatiner",
+      "accepted": [
+        "Dalmatiner"
+      ],
+      "tooGeneral": [
+        "Hund",
+        "Tier"
+      ],
+      "confusions": [
+        "Pointer"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Dalmatiner",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0020",
+      "answer": "Schäferhund",
+      "accepted": [
+        "Schäferhund",
+        "Deutscher Schäferhund"
+      ],
+      "tooGeneral": [
+        "Hund",
+        "Tier"
+      ],
+      "confusions": [
+        "Wolf",
+        "Malinois"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Deutscher Schäferhund",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0021",
+      "answer": "Pudel",
+      "accepted": [
+        "Pudel",
+        "Königspudel",
+        "Zwergpudel"
+      ],
+      "tooGeneral": [
+        "Hund",
+        "Tier"
+      ],
+      "confusions": [
+        "Bichon"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Pudel",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0022",
+      "answer": "Elefant",
+      "accepted": [
+        "Elefant",
+        "Afrikanischer Elefant",
+        "Asiatischer Elefant"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Säugetier"
+      ],
+      "confusions": [
+        "Mammut"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Afrikanischer Elefant",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0023",
+      "answer": "Giraffe",
+      "accepted": [
+        "Giraffe",
+        "Netzgiraffe"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Säugetier"
+      ],
+      "confusions": [
+        "Okapi"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Giraffen",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0024",
+      "answer": "Zebra",
+      "accepted": [
+        "Zebra",
+        "Steppenzebra"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Pferd"
+      ],
+      "confusions": [
+        "Okapi",
+        "Esel"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Steppenzebra",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0025",
+      "answer": "Nashorn",
+      "accepted": [
+        "Nashorn",
+        "Rhinozeros",
+        "Breitmaulnashorn",
+        "Spitzmaulnashorn"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Säugetier"
+      ],
+      "confusions": [
+        "Flusspferd"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Breitmaulnashorn",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0026",
+      "answer": "Flusspferd",
+      "accepted": [
+        "Flusspferd",
+        "Nilpferd",
+        "Hippo"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Säugetier"
+      ],
+      "confusions": [
+        "Nashorn"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Flusspferd",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0027",
+      "answer": "Kamel",
+      "accepted": [
+        "Kamel",
+        "Trampeltier",
+        "Dromedar"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Säugetier"
+      ],
+      "confusions": [
+        "Lama"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Trampeltier",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0028",
+      "answer": "Lama",
+      "accepted": [
+        "Lama"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Säugetier"
+      ],
+      "confusions": [
+        "Alpaka",
+        "Kamel"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Lama",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0029",
+      "answer": "Alpaka",
+      "accepted": [
+        "Alpaka"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Säugetier"
+      ],
+      "confusions": [
+        "Lama",
+        "Schaf"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Alpaka",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0030",
+      "answer": "Gorilla",
+      "accepted": [
+        "Gorilla",
+        "Westlicher Gorilla",
+        "Flachlandgorilla"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Affe"
+      ],
+      "confusions": [
+        "Schimpanse"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Westlicher Gorilla",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0031",
+      "answer": "Schimpanse",
+      "accepted": [
+        "Schimpanse",
+        "Gemeiner Schimpanse"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Affe"
+      ],
+      "confusions": [
+        "Gorilla",
+        "Bonobo"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Gemeiner Schimpanse",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0032",
+      "answer": "Orang-Utan",
+      "accepted": [
+        "Orang-Utan"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Affe"
+      ],
+      "confusions": [
+        "Gorilla"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Orang-Utans",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0033",
+      "answer": "Faultier",
+      "accepted": [
+        "Faultier",
+        "Dreifingerfaultier",
+        "Zweifingerfaultier"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Säugetier"
+      ],
+      "confusions": [
+        "Koala"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Faultiere",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0034",
+      "answer": "Erdmännchen",
+      "accepted": [
+        "Erdmännchen",
+        "Surikate"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Säugetier"
+      ],
+      "confusions": [
+        "Präriehund"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Erdmännchen",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0035",
+      "answer": "Waschbär",
+      "accepted": [
+        "Waschbär"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Säugetier"
+      ],
+      "confusions": [
+        "Marderhund",
+        "Dachs"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Waschbär",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0036",
+      "answer": "Dachs",
+      "accepted": [
+        "Dachs",
+        "Europäischer Dachs"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Marder"
+      ],
+      "confusions": [
+        "Waschbär"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Dachs",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0037",
+      "answer": "Biber",
+      "accepted": [
+        "Biber",
+        "Europäischer Biber"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Nagetier"
+      ],
+      "confusions": [
+        "Bisamratte",
+        "Otter"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Europäischer Biber",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0038",
+      "answer": "Fischotter",
+      "accepted": [
+        "Fischotter",
+        "Otter"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Marder"
+      ],
+      "confusions": [
+        "Biber",
+        "Robbe"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Eurasischer Fischotter",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0039",
+      "answer": "Maulwurf",
+      "accepted": [
+        "Maulwurf",
+        "Europäischer Maulwurf"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Säugetier"
+      ],
+      "confusions": [
+        "Wühlmaus"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Europäischer Maulwurf",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0040",
+      "answer": "Feldhase",
+      "accepted": [
+        "Feldhase",
+        "Hase"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Säugetier"
+      ],
+      "confusions": [
+        "Kaninchen"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Feldhase",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0041",
+      "answer": "Kaninchen",
+      "accepted": [
+        "Kaninchen",
+        "Hauskaninchen",
+        "Wildkaninchen"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Säugetier"
+      ],
+      "confusions": [
+        "Hase"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Hauskaninchen",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0042",
+      "answer": "Meerschweinchen",
+      "accepted": [
+        "Meerschweinchen",
+        "Hausmeerschweinchen"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Nagetier"
+      ],
+      "confusions": [
+        "Hamster"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Hausmeerschweinchen",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0043",
+      "answer": "Hamster",
+      "accepted": [
+        "Hamster",
+        "Goldhamster"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Nagetier"
+      ],
+      "confusions": [
+        "Meerschweinchen",
+        "Maus"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Goldhamster",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0044",
+      "answer": "Fledermaus",
+      "accepted": [
+        "Fledermaus",
+        "Flughund"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Säugetier"
+      ],
+      "confusions": [
+        "Vogel"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Fledertiere",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0045",
+      "answer": "Reh",
+      "accepted": [
+        "Reh",
+        "Rehbock",
+        "Ricke"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Hirsch"
+      ],
+      "confusions": [
+        "Rothirsch"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Reh",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0046",
+      "answer": "Rothirsch",
+      "accepted": [
+        "Rothirsch",
+        "Hirsch"
+      ],
+      "tooGeneral": [
+        "Tier"
+      ],
+      "confusions": [
+        "Reh",
+        "Elch"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Rothirsch",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0047",
+      "answer": "Elch",
+      "accepted": [
+        "Elch",
+        "Elchbulle"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Hirsch"
+      ],
+      "confusions": [
+        "Rothirsch",
+        "Rentier"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Elch",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0048",
+      "answer": "Rentier",
+      "accepted": [
+        "Rentier",
+        "Ren"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Hirsch"
+      ],
+      "confusions": [
+        "Elch"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Ren (Hirsch)",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0049",
+      "answer": "Wildschwein",
+      "accepted": [
+        "Wildschwein",
+        "Keiler",
+        "Bache"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Schwein"
+      ],
+      "confusions": [
+        "Hausschwein"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Wildschwein",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0050",
+      "answer": "Hausschwein",
+      "accepted": [
+        "Hausschwein",
+        "Schwein",
+        "Sau"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Nutztier"
+      ],
+      "confusions": [
+        "Wildschwein"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Hausschwein",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0051",
+      "answer": "Kuh",
+      "accepted": [
+        "Kuh",
+        "Hausrind",
+        "Rind"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Nutztier"
+      ],
+      "confusions": [
+        "Bulle",
+        "Büffel"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Hausrind",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0052",
+      "answer": "Schaf",
+      "accepted": [
+        "Schaf",
+        "Hausschaf"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Nutztier"
+      ],
+      "confusions": [
+        "Ziege",
+        "Alpaka"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Hausschaf",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0053",
+      "answer": "Ziege",
+      "accepted": [
+        "Ziege",
+        "Hausziege"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Nutztier"
+      ],
+      "confusions": [
+        "Schaf",
+        "Steinbock"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Hausziege",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0054",
+      "answer": "Steinbock",
+      "accepted": [
+        "Steinbock",
+        "Alpensteinbock"
+      ],
+      "tooGeneral": [
+        "Tier"
+      ],
+      "confusions": [
+        "Ziege",
+        "Gämse"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Alpensteinbock",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0055",
+      "answer": "Pferd",
+      "accepted": [
+        "Pferd",
+        "Hauspferd"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Nutztier"
+      ],
+      "confusions": [
+        "Esel",
+        "Pony"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Hauspferd",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0056",
+      "answer": "Esel",
+      "accepted": [
+        "Esel",
+        "Hausesel"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Nutztier"
+      ],
+      "confusions": [
+        "Pferd",
+        "Maultier"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Hausesel",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0057",
+      "answer": "Bison",
+      "accepted": [
+        "Bison",
+        "Amerikanischer Bison",
+        "Büffel"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Rind"
+      ],
+      "confusions": [
+        "Wisent"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Bison",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0058",
+      "answer": "Seehund",
+      "accepted": [
+        "Seehund",
+        "Robbe"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Säugetier"
+      ],
+      "confusions": [
+        "Seelöwe",
+        "Kegelrobbe"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Seehund",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0059",
+      "answer": "Walross",
+      "accepted": [
+        "Walross"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Robbe"
+      ],
+      "confusions": [
+        "Seelöwe"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Walross",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0060",
+      "answer": "Delfin",
+      "accepted": [
+        "Delfin",
+        "Delphin",
+        "Großer Tümmler"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Wal"
+      ],
+      "confusions": [
+        "Hai"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Großer Tümmler",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0061",
+      "answer": "Orca",
+      "accepted": [
+        "Orca",
+        "Schwertwal",
+        "Killerwal"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Wal"
+      ],
+      "confusions": [
+        "Delfin"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Schwertwal",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0062",
+      "answer": "Buckelwal",
+      "accepted": [
+        "Buckelwal",
+        "Wal"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Säugetier"
+      ],
+      "confusions": [
+        "Blauwal"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Buckelwal",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0063",
+      "answer": "Hai",
+      "accepted": [
+        "Hai",
+        "Weißer Hai"
+      ],
+      "tooGeneral": [
+        "Fisch",
+        "Tier"
+      ],
+      "confusions": [
+        "Delfin"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Weißer Hai",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0064",
+      "answer": "Hammerhai",
+      "accepted": [
+        "Hammerhai",
+        "Hammerhaie"
+      ],
+      "tooGeneral": [
+        "Fisch",
+        "Tier",
+        "Hai"
+      ],
+      "confusions": [
+        "Rochen"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Hammerhaie",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0065",
+      "answer": "Clownfisch",
+      "accepted": [
+        "Clownfisch",
+        "Anemonenfisch",
+        "Nemo"
+      ],
+      "tooGeneral": [
+        "Fisch",
+        "Tier"
+      ],
+      "confusions": [
+        "Goldfisch"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Clownfisch",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0066",
+      "answer": "Goldfisch",
+      "accepted": [
+        "Goldfisch"
+      ],
+      "tooGeneral": [
+        "Fisch",
+        "Tier"
+      ],
+      "confusions": [
+        "Koi"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Goldfisch",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0067",
+      "answer": "Kugelfisch",
+      "accepted": [
+        "Kugelfisch",
+        "Igelfisch"
+      ],
+      "tooGeneral": [
+        "Fisch",
+        "Tier"
+      ],
+      "confusions": [
+        "Kofferfisch"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Kugelfische",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0068",
+      "answer": "Seepferdchen",
+      "accepted": [
+        "Seepferdchen",
+        "Seepferd"
+      ],
+      "tooGeneral": [
+        "Fisch",
+        "Tier"
+      ],
+      "confusions": [
+        "Seenadel"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Seepferdchen",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0069",
+      "answer": "Rochen",
+      "accepted": [
+        "Rochen",
+        "Mantarochen",
+        "Stachelrochen"
+      ],
+      "tooGeneral": [
+        "Fisch",
+        "Tier"
+      ],
+      "confusions": [
+        "Hai"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Rochen",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0070",
+      "answer": "Krake",
+      "accepted": [
+        "Krake",
+        "Oktopus",
+        "Tintenfisch"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Weichtier"
+      ],
+      "confusions": [
+        "Kalmar",
+        "Qualle"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Gewöhnlicher Krake",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0071",
+      "answer": "Qualle",
+      "accepted": [
+        "Qualle",
+        "Ohrenqualle",
+        "Feuerqualle"
+      ],
+      "tooGeneral": [
+        "Tier"
+      ],
+      "confusions": [
+        "Krake"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Qualle",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0072",
+      "answer": "Seestern",
+      "accepted": [
+        "Seestern",
+        "Seesterne"
+      ],
+      "tooGeneral": [
+        "Tier"
+      ],
+      "confusions": [
+        "Seeigel"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Seestern",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0073",
+      "answer": "Hummer",
+      "accepted": [
+        "Hummer",
+        "Europäischer Hummer"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Krebs"
+      ],
+      "confusions": [
+        "Languste",
+        "Krabbe"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Europäischer Hummer",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0074",
+      "answer": "Krabbe",
+      "accepted": [
+        "Krabbe",
+        "Strandkrabbe"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Krebs"
+      ],
+      "confusions": [
+        "Hummer",
+        "Spinne"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Krabben",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0075",
+      "answer": "Schildkröte",
+      "accepted": [
+        "Schildkröte",
+        "Landschildkröte",
+        "Meeresschildkröte"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Reptil"
+      ],
+      "confusions": [
+        "Schnecke"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Schildkröten",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0076",
+      "answer": "Krokodil",
+      "accepted": [
+        "Krokodil",
+        "Nilkrokodil"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Reptil"
+      ],
+      "confusions": [
+        "Alligator",
+        "Waran"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Nilkrokodil",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0077",
+      "answer": "Chamäleon",
+      "accepted": [
+        "Chamäleon"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Reptil",
+        "Echse"
+      ],
+      "confusions": [
+        "Leguan",
+        "Gecko"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Chamäleons",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0078",
+      "answer": "Leguan",
+      "accepted": [
+        "Leguan",
+        "Grüner Leguan"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Reptil",
+        "Echse"
+      ],
+      "confusions": [
+        "Chamäleon",
+        "Waran"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Grüner Leguan",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0079",
+      "answer": "Gecko",
+      "accepted": [
+        "Gecko"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Reptil",
+        "Echse"
+      ],
+      "confusions": [
+        "Eidechse"
+      ],
+      "difficulty": "schwer",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Geckos",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0080",
+      "answer": "Klapperschlange",
+      "accepted": [
+        "Klapperschlange"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Reptil",
+        "Schlange"
+      ],
+      "confusions": [
+        "Kobra",
+        "Viper"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Klapperschlangen",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0081",
+      "answer": "Kobra",
+      "accepted": [
+        "Kobra",
+        "Brillenschlange",
+        "Königskobra"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Reptil",
+        "Schlange"
+      ],
+      "confusions": [
+        "Klapperschlange"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Echte Kobras",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0082",
+      "answer": "Frosch",
+      "accepted": [
+        "Frosch",
+        "Grasfrosch"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Amphibie"
+      ],
+      "confusions": [
+        "Kröte"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Grasfrosch",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0083",
+      "answer": "Laubfrosch",
+      "accepted": [
+        "Laubfrosch",
+        "Europäischer Laubfrosch"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Amphibie",
+        "Frosch"
+      ],
+      "confusions": [
+        "Grasfrosch"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Europäischer Laubfrosch",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0084",
+      "answer": "Feuersalamander",
+      "accepted": [
+        "Feuersalamander",
+        "Salamander"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Amphibie"
+      ],
+      "confusions": [
+        "Molch",
+        "Eidechse"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Feuersalamander",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0085",
+      "answer": "Axolotl",
+      "accepted": [
+        "Axolotl"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Amphibie"
+      ],
+      "confusions": [
+        "Molch"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Axolotl",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0086",
+      "answer": "Weißstorch",
+      "accepted": [
+        "Weißstorch",
+        "Storch",
+        "Klapperstorch"
+      ],
+      "tooGeneral": [
+        "Vogel",
+        "Tier"
+      ],
+      "confusions": [
+        "Reiher",
+        "Kranich"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Weißstorch",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0087",
+      "answer": "Graureiher",
+      "accepted": [
+        "Graureiher",
+        "Reiher",
+        "Fischreiher"
+      ],
+      "tooGeneral": [
+        "Vogel",
+        "Tier"
+      ],
+      "confusions": [
+        "Storch",
+        "Kranich"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Graureiher",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0088",
+      "answer": "Flamingo",
+      "accepted": [
+        "Flamingo",
+        "Rosaflamingo"
+      ],
+      "tooGeneral": [
+        "Vogel",
+        "Tier"
+      ],
+      "confusions": [
+        "Löffler"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Rosaflamingo",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0089",
+      "answer": "Pfau",
+      "accepted": [
+        "Pfau",
+        "Blauer Pfau"
+      ],
+      "tooGeneral": [
+        "Vogel",
+        "Tier"
+      ],
+      "confusions": [
+        "Fasan"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Blauer Pfau",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0090",
+      "answer": "Papagei",
+      "accepted": [
+        "Papagei",
+        "Ara",
+        "Hellroter Ara"
+      ],
+      "tooGeneral": [
+        "Vogel",
+        "Tier"
+      ],
+      "confusions": [
+        "Wellensittich",
+        "Kakadu"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Hellroter Ara",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0091",
+      "answer": "Kakadu",
+      "accepted": [
+        "Kakadu",
+        "Gelbhaubenkakadu"
+      ],
+      "tooGeneral": [
+        "Vogel",
+        "Tier",
+        "Papagei"
+      ],
+      "confusions": [
+        "Ara"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Gelbhaubenkakadu",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0092",
+      "answer": "Wellensittich",
+      "accepted": [
+        "Wellensittich",
+        "Sittich"
+      ],
+      "tooGeneral": [
+        "Vogel",
+        "Tier",
+        "Papagei"
+      ],
+      "confusions": [
+        "Kanarienvogel"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Wellensittich",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0093",
+      "answer": "Tukan",
+      "accepted": [
+        "Tukan",
+        "Riesentukan"
+      ],
+      "tooGeneral": [
+        "Vogel",
+        "Tier"
+      ],
+      "confusions": [
+        "Papagei",
+        "Nashornvogel"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Riesentukan",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0094",
+      "answer": "Pinguin",
+      "accepted": [
+        "Pinguin",
+        "Kaiserpinguin",
+        "Königspinguin"
+      ],
+      "tooGeneral": [
+        "Vogel",
+        "Tier"
+      ],
+      "confusions": [
+        "Papageitaucher"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Kaiserpinguin",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0095",
+      "answer": "Papageitaucher",
+      "accepted": [
+        "Papageitaucher",
+        "Puffin"
+      ],
+      "tooGeneral": [
+        "Vogel",
+        "Tier"
+      ],
+      "confusions": [
+        "Pinguin",
+        "Tukan"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Papageitaucher",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0096",
+      "answer": "Strauß",
+      "accepted": [
+        "Strauß",
+        "Afrikanischer Strauß"
+      ],
+      "tooGeneral": [
+        "Vogel",
+        "Tier"
+      ],
+      "confusions": [
+        "Emu",
+        "Nandu"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Afrikanischer Strauß",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0097",
+      "answer": "Emu",
+      "accepted": [
+        "Emu",
+        "Großer Emu"
+      ],
+      "tooGeneral": [
+        "Vogel",
+        "Tier"
+      ],
+      "confusions": [
+        "Strauß"
+      ],
+      "difficulty": "schwer",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Emu",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0098",
+      "answer": "Kolibri",
+      "accepted": [
+        "Kolibri",
+        "Kolibris"
+      ],
+      "tooGeneral": [
+        "Vogel",
+        "Tier"
+      ],
+      "confusions": [
+        "Biene"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Kolibris",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0099",
+      "answer": "Uhu",
+      "accepted": [
+        "Uhu",
+        "Europäischer Uhu"
+      ],
+      "tooGeneral": [
+        "Vogel",
+        "Tier",
+        "Eule"
+      ],
+      "confusions": [
+        "Waldkauz",
+        "Schleiereule"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Uhu",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0100",
+      "answer": "Schleiereule",
+      "accepted": [
+        "Schleiereule"
+      ],
+      "tooGeneral": [
+        "Vogel",
+        "Tier",
+        "Eule"
+      ],
+      "confusions": [
+        "Uhu",
+        "Waldkauz"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Schleiereule",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0101",
+      "answer": "Seeadler",
+      "accepted": [
+        "Seeadler",
+        "Adler",
+        "Weißkopfseeadler"
+      ],
+      "tooGeneral": [
+        "Vogel",
+        "Tier",
+        "Greifvogel"
+      ],
+      "confusions": [
+        "Bussard"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Weißkopfseeadler",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0102",
+      "answer": "Mäusebussard",
+      "accepted": [
+        "Mäusebussard",
+        "Bussard"
+      ],
+      "tooGeneral": [
+        "Vogel",
+        "Tier",
+        "Greifvogel"
+      ],
+      "confusions": [
+        "Adler",
+        "Habicht"
+      ],
+      "difficulty": "schwer",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Mäusebussard",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0103",
+      "answer": "Wanderfalke",
+      "accepted": [
+        "Wanderfalke",
+        "Falke"
+      ],
+      "tooGeneral": [
+        "Vogel",
+        "Tier",
+        "Greifvogel"
+      ],
+      "confusions": [
+        "Turmfalke"
+      ],
+      "difficulty": "schwer",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Wanderfalke",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0104",
+      "answer": "Eisvogel",
+      "accepted": [
+        "Eisvogel"
+      ],
+      "tooGeneral": [
+        "Vogel",
+        "Tier"
+      ],
+      "confusions": [
+        "Kolibri",
+        "Bienenfresser"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Eisvogel",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0105",
+      "answer": "Rotkehlchen",
+      "accepted": [
+        "Rotkehlchen"
+      ],
+      "tooGeneral": [
+        "Vogel",
+        "Tier"
+      ],
+      "confusions": [
+        "Gimpel",
+        "Dompfaff"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Rotkehlchen",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0106",
+      "answer": "Amsel",
+      "accepted": [
+        "Amsel",
+        "Schwarzdrossel"
+      ],
+      "tooGeneral": [
+        "Vogel",
+        "Tier"
+      ],
+      "confusions": [
+        "Star",
+        "Krähe"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Amsel",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0107",
+      "answer": "Blaumeise",
+      "accepted": [
+        "Blaumeise",
+        "Meise"
+      ],
+      "tooGeneral": [
+        "Vogel",
+        "Tier"
+      ],
+      "confusions": [
+        "Kohlmeise"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Blaumeise",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0108",
+      "answer": "Specht",
+      "accepted": [
+        "Specht",
+        "Buntspecht"
+      ],
+      "tooGeneral": [
+        "Vogel",
+        "Tier"
+      ],
+      "confusions": [
+        "Kleiber"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Buntspecht",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0109",
+      "answer": "Spatz",
+      "accepted": [
+        "Spatz",
+        "Haussperling",
+        "Sperling"
+      ],
+      "tooGeneral": [
+        "Vogel",
+        "Tier"
+      ],
+      "confusions": [
+        "Feldsperling",
+        "Meise"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Haussperling",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0110",
+      "answer": "Rabe",
+      "accepted": [
+        "Rabe",
+        "Kolkrabe",
+        "Krähe"
+      ],
+      "tooGeneral": [
+        "Vogel",
+        "Tier"
+      ],
+      "confusions": [
+        "Dohle",
+        "Amsel"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Kolkrabe",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0111",
+      "answer": "Taube",
+      "accepted": [
+        "Taube",
+        "Stadttaube",
+        "Haustaube"
+      ],
+      "tooGeneral": [
+        "Vogel",
+        "Tier"
+      ],
+      "confusions": [
+        "Turteltaube"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Straßentaube",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0112",
+      "answer": "Möwe",
+      "accepted": [
+        "Möwe",
+        "Silbermöwe"
+      ],
+      "tooGeneral": [
+        "Vogel",
+        "Tier"
+      ],
+      "confusions": [
+        "Seeschwalbe"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Silbermöwe",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0113",
+      "answer": "Schwan",
+      "accepted": [
+        "Schwan",
+        "Höckerschwan"
+      ],
+      "tooGeneral": [
+        "Vogel",
+        "Tier"
+      ],
+      "confusions": [
+        "Gans"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Höckerschwan",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0114",
+      "answer": "Stockente",
+      "accepted": [
+        "Stockente",
+        "Ente"
+      ],
+      "tooGeneral": [
+        "Vogel",
+        "Tier"
+      ],
+      "confusions": [
+        "Gans"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Stockente",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0115",
+      "answer": "Gans",
+      "accepted": [
+        "Gans",
+        "Hausgans",
+        "Graugans"
+      ],
+      "tooGeneral": [
+        "Vogel",
+        "Tier"
+      ],
+      "confusions": [
+        "Ente",
+        "Schwan"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Hausgans",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0116",
+      "answer": "Huhn",
+      "accepted": [
+        "Huhn",
+        "Haushuhn",
+        "Henne",
+        "Hahn"
+      ],
+      "tooGeneral": [
+        "Vogel",
+        "Tier",
+        "Geflügel"
+      ],
+      "confusions": [
+        "Fasan"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Haushuhn",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0117",
+      "answer": "Truthahn",
+      "accepted": [
+        "Truthahn",
+        "Pute",
+        "Puter"
+      ],
+      "tooGeneral": [
+        "Vogel",
+        "Tier",
+        "Geflügel"
+      ],
+      "confusions": [
+        "Huhn",
+        "Pfau"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Truthuhn",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0118",
+      "answer": "Biene",
+      "accepted": [
+        "Biene",
+        "Honigbiene",
+        "Westliche Honigbiene"
+      ],
+      "tooGeneral": [
+        "Insekt",
+        "Tier"
+      ],
+      "confusions": [
+        "Wespe",
+        "Hummel"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Westliche Honigbiene",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0119",
+      "answer": "Hummel",
+      "accepted": [
+        "Hummel",
+        "Erdhummel"
+      ],
+      "tooGeneral": [
+        "Insekt",
+        "Tier"
+      ],
+      "confusions": [
+        "Biene"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Dunkle Erdhummel",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0120",
+      "answer": "Wespe",
+      "accepted": [
+        "Wespe",
+        "Gemeine Wespe"
+      ],
+      "tooGeneral": [
+        "Insekt",
+        "Tier"
+      ],
+      "confusions": [
+        "Biene",
+        "Hornisse"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Gemeine Wespe",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0121",
+      "answer": "Marienkäfer",
+      "accepted": [
+        "Marienkäfer",
+        "Siebenpunkt"
+      ],
+      "tooGeneral": [
+        "Insekt",
+        "Käfer",
+        "Tier"
+      ],
+      "confusions": [
+        "Kartoffelkäfer"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Siebenpunkt-Marienkäfer",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0122",
+      "answer": "Hirschkäfer",
+      "accepted": [
+        "Hirschkäfer",
+        "Käfer"
+      ],
+      "tooGeneral": [
+        "Insekt",
+        "Tier"
+      ],
+      "confusions": [
+        "Nashornkäfer"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Hirschkäfer",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0123",
+      "answer": "Schmetterling",
+      "accepted": [
+        "Schmetterling",
+        "Tagpfauenauge",
+        "Falter"
+      ],
+      "tooGeneral": [
+        "Insekt",
+        "Tier"
+      ],
+      "confusions": [
+        "Motte"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Tagpfauenauge",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0124",
+      "answer": "Libelle",
+      "accepted": [
+        "Libelle",
+        "Libellen"
+      ],
+      "tooGeneral": [
+        "Insekt",
+        "Tier"
+      ],
+      "confusions": [
+        "Mücke"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Libellen",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0125",
+      "answer": "Ameise",
+      "accepted": [
+        "Ameise",
+        "Rote Waldameise"
+      ],
+      "tooGeneral": [
+        "Insekt",
+        "Tier"
+      ],
+      "confusions": [
+        "Termite"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Ameisen",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0126",
+      "answer": "Heuschrecke",
+      "accepted": [
+        "Heuschrecke",
+        "Grashüpfer",
+        "Grünes Heupferd"
+      ],
+      "tooGeneral": [
+        "Insekt",
+        "Tier"
+      ],
+      "confusions": [
+        "Grille"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Grünes Heupferd",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0127",
+      "answer": "Gottesanbeterin",
+      "accepted": [
+        "Gottesanbeterin",
+        "Fangschrecke"
+      ],
+      "tooGeneral": [
+        "Insekt",
+        "Tier"
+      ],
+      "confusions": [
+        "Heuschrecke",
+        "Stabschrecke"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Europäische Gottesanbeterin",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0128",
+      "answer": "Stubenfliege",
+      "accepted": [
+        "Stubenfliege",
+        "Fliege"
+      ],
+      "tooGeneral": [
+        "Insekt",
+        "Tier"
+      ],
+      "confusions": [
+        "Mücke"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Stubenfliege",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0129",
+      "answer": "Spinne",
+      "accepted": [
+        "Spinne",
+        "Kreuzspinne"
+      ],
+      "tooGeneral": [
+        "Tier"
+      ],
+      "confusions": [
+        "Weberknecht"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Gartenkreuzspinne",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0130",
+      "answer": "Vogelspinne",
+      "accepted": [
+        "Vogelspinne",
+        "Vogelspinnen"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Spinne"
+      ],
+      "confusions": [
+        "Tarantel"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Vogelspinnen",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0131",
+      "answer": "Skorpion",
+      "accepted": [
+        "Skorpion",
+        "Skorpione"
+      ],
+      "tooGeneral": [
+        "Tier"
+      ],
+      "confusions": [
+        "Krebs"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Skorpione",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0132",
+      "answer": "Schnecke",
+      "accepted": [
+        "Schnecke",
+        "Weinbergschnecke"
+      ],
+      "tooGeneral": [
+        "Tier"
+      ],
+      "confusions": [
+        "Nacktschnecke"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Weinbergschnecke",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0133",
+      "answer": "Regenwurm",
+      "accepted": [
+        "Regenwurm",
+        "Wurm"
+      ],
+      "tooGeneral": [
+        "Tier"
+      ],
+      "confusions": [
+        "Blindschleiche"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Gemeiner Regenwurm",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0134",
+      "answer": "Raupe",
+      "accepted": [
+        "Raupe",
+        "Schmetterlingsraupe"
+      ],
+      "tooGeneral": [
+        "Insekt",
+        "Tier"
+      ],
+      "confusions": [
+        "Wurm"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Raupe",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0135",
+      "answer": "Okapi",
+      "accepted": [
+        "Okapi",
+        "Waldgiraffe"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Säugetier"
+      ],
+      "confusions": [
+        "Zebra",
+        "Giraffe"
+      ],
+      "difficulty": "schwer",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Okapi",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0136",
+      "answer": "Gürteltier",
+      "accepted": [
+        "Gürteltier",
+        "Neunbinden-Gürteltier"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Säugetier"
+      ],
+      "confusions": [
+        "Schuppentier"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Gürteltiere",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0137",
+      "answer": "Ameisenbär",
+      "accepted": [
+        "Ameisenbär",
+        "Großer Ameisenbär"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Säugetier"
+      ],
+      "confusions": [
+        "Gürteltier"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Großer Ameisenbär",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0138",
+      "answer": "Schnabeltier",
+      "accepted": [
+        "Schnabeltier"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Säugetier"
+      ],
+      "confusions": [
+        "Biber",
+        "Ente"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Schnabeltier",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0139",
+      "answer": "Tapir",
+      "accepted": [
+        "Tapir",
+        "Flachlandtapir"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Säugetier"
+      ],
+      "confusions": [
+        "Schwein"
+      ],
+      "difficulty": "schwer",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Flachlandtapir",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0140",
+      "answer": "Hyäne",
+      "accepted": [
+        "Hyäne",
+        "Tüpfelhyäne"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Raubtier"
+      ],
+      "confusions": [
+        "Hund",
+        "Wolf"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Tüpfelhyäne",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0141",
+      "answer": "Lemur",
+      "accepted": [
+        "Lemur",
+        "Katta"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Affe"
+      ],
+      "confusions": [
+        "Waschbär"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Katta",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0142",
+      "answer": "Roter Panda",
+      "accepted": [
+        "Roter Panda",
+        "Kleiner Panda",
+        "Katzenbär"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Säugetier"
+      ],
+      "confusions": [
+        "Waschbär",
+        "Fuchs"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Kleiner Panda",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0143",
+      "answer": "Nacktmull",
+      "accepted": [
+        "Nacktmull"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Nagetier"
+      ],
+      "confusions": [
+        "Maulwurf"
+      ],
+      "difficulty": "schwer",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Nacktmull",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0144",
+      "answer": "Kiwi",
+      "accepted": [
+        "Kiwi",
+        "Kiwivogel"
+      ],
+      "tooGeneral": [
+        "Vogel",
+        "Tier"
+      ],
+      "confusions": [
+        "Schnepfe"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Kiwis",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0145",
+      "answer": "Wombat",
+      "accepted": [
+        "Wombat",
+        "Nacktnasenwombat"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Beuteltier"
+      ],
+      "confusions": [
+        "Koala",
+        "Murmeltier"
+      ],
+      "difficulty": "schwer",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Nacktnasenwombat",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0146",
+      "answer": "Murmeltier",
+      "accepted": [
+        "Murmeltier",
+        "Alpenmurmeltier"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Nagetier"
+      ],
+      "confusions": [
+        "Erdmännchen",
+        "Biber"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Alpenmurmeltier",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0147",
+      "answer": "Elster",
+      "accepted": [
+        "Elster"
+      ],
+      "tooGeneral": [
+        "Vogel",
+        "Tier"
+      ],
+      "confusions": [
+        "Rabe"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Elster",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0148",
+      "answer": "Pelikan",
+      "accepted": [
+        "Pelikan",
+        "Rosapelikan"
+      ],
+      "tooGeneral": [
+        "Vogel",
+        "Tier"
+      ],
+      "confusions": [
+        "Storch"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Rosapelikan",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0149",
+      "answer": "Seeigel",
+      "accepted": [
+        "Seeigel"
+      ],
+      "tooGeneral": [
+        "Tier"
+      ],
+      "confusions": [
+        "Igel",
+        "Seestern"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Seeigel",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0150",
+      "answer": "Koi",
+      "accepted": [
+        "Koi",
+        "Koikarpfen"
+      ],
+      "tooGeneral": [
+        "Fisch",
+        "Tier",
+        "Karpfen"
+      ],
+      "confusions": [
+        "Goldfisch"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Koi",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0151",
+      "answer": "Piranha",
+      "accepted": [
+        "Piranha",
+        "Roter Piranha"
+      ],
+      "tooGeneral": [
+        "Fisch",
+        "Tier"
+      ],
+      "confusions": [
+        "Barsch"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Roter Piranha",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-ti-0152",
+      "answer": "Kugelgürteltier",
+      "accepted": [
+        "Kugelgürteltier",
+        "Dreibinden-Kugelgürteltier"
+      ],
+      "tooGeneral": [
+        "Tier",
+        "Gürteltier"
+      ],
+      "confusions": [
+        "Igel"
+      ],
+      "difficulty": "schwer",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Dreibinden-Kugelgürteltier",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null
+      },
+      "uncertain": true,
+      "note": "Seltenes Tier, ein gutes freies Bild ist evtl. schwer zu finden"
+    }
+  ]
+}

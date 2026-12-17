@@ -1,0 +1,1350 @@
+# Tabu-Karten – Entwurf zur Durchsicht
+
+Insgesamt 1301 Karten in 4 Paketen.
+
+Erzeugt aus den Paketen in diesem Ordner. Alle Karten sind ungeprüft (`reviewed: false`). Zuerst prüfen: die Karten unter „Unsicher“ je Paket. Prüfen heißt: Ist der Begriff bekannt und erklärbar, sind die fünf verbotenen Wörter die naheliegendsten, sind die richtigen Varianten (in Klammern hinter dem Begriff) wirklich gleichbedeutend, fehlen wichtige Wortformen der verbotenen Wörter (in Klammern), Dubletten über alle Pakete, Schwierigkeit.
+
+Format: `Kennung` **Begriff** (richtige Varianten) – verboten: Wort (Formen) · … – Schwierigkeit. Verbformen auf -en, -ern und -eln haben zusätzlich ihren Stamm als Form, damit die automatische Prüfung auch „putzt“ oder „gesammelt“ als Teil eines Worts erkennt.
+
+## Alltag & Zuhause (`alltag`, 341 Karten: 187 leicht, 123 mittel, 31 schwer)
+
+**Unsicher:**
+
+- `tab-al-0094` **Brötchen** (Semmel, Schrippe) – verboten: Bäcker · Frühstück · Brot · Butter · Sonntag – leicht  
+  _Anmerkung: Regionale Varianten Semmel/Schrippe als richtige Antworten; ggf. Weck/Wecken ergänzen_
+- `tab-al-0248` **Brotzeit** (Vesper, Jause) – verboten: Brot · Pause · Wurst · Bayern · essen – mittel  
+  _Anmerkung: Regionale Begriffe Brotzeit/Vesper/Jause; als Varianten richtig?_
+- `tab-al-0262` **Maultaschen** (Maultasche) – verboten: Schwaben (schwäbisch) · Teig · Füllung · Tasche · Herrgottsbescheißerle – mittel  
+  _Anmerkung: Herrgottsbescheißerle als verbotenes Wort ist ein Mundartausdruck; prüfen, ob ein gängigeres Wort (z. B. Fleisch) besser passt_
+- `tab-al-0268` **Berliner** (Krapfen, Kreppel) – verboten: Berlin · Marmelade · Fasching (Silvester) · Teig · Zucker – mittel  
+  _Anmerkung: Regionale Namen: Berliner, Krapfen, Kreppel; in Berlin heißt er Pfannkuchen, das kollidiert mit der Karte Pfannkuchen_
+- `tab-al-0319` **Kehrwoche** – verboten: kehren (kehr) · Woche · Schwaben · Treppenhaus · putzen (putz) – schwer  
+  _Anmerkung: Regional (Schwaben); Schwierigkeit für Norddeutsche eher schwer_
+- `tab-al-0341` **Grabbeltisch** – verboten: grabbeln (grabbel) · Tisch · billig · Kaufhaus · wühlen (wühl) – schwer  
+  _Anmerkung: Sehr ähnlich zu Wühltisch; eine der beiden Karten streichen?_
+
+**Alle übrigen:**
+
+- `tab-al-0001` **Zahnbürste** (Zahnbürsten) – verboten: Zahn (Zähne) · putzen (geputzt, putz) · Mund (Münder) · Zahnpasta · Borste (Borsten) – leicht
+- `tab-al-0002` **Kühlschrank** (Kühlschränke) – verboten: kalt (kälter, Kälte) · Küche (Küchen) · Lebensmittel · kühlen (gekühlt, kühl) · Tür (Türen) – leicht
+- `tab-al-0003` **Waschmaschine** (Waschmaschinen) – verboten: waschen (gewaschen, wäscht, wasch) · Wäsche · Kleidung · Trommel (Trommeln) · schleudern (geschleudert, schleuder) – leicht
+- `tab-al-0004` **Staubsauger** (Staubsaugers) – verboten: Staub · saugen (gesaugt, saug) · Boden (Böden) · Teppich (Teppiche) · Krümel – leicht
+- `tab-al-0005` **Bügeleisen** – verboten: bügeln (gebügelt, bügel) · Falte (Falten) · Hemd (Hemden) · heiß (heißer) · Wäsche – leicht
+- `tab-al-0006` **Toaster** (Toastern) – verboten: Toast · Brot (Brote) · Scheibe (Scheiben) · Frühstück · knusprig – leicht
+- `tab-al-0007` **Wasserkocher** – verboten: Wasser · kochen (gekocht, kocht, koch) · Tee · heiß · Strom – leicht
+- `tab-al-0008` **Kaffeemaschine** (Kaffeemaschinen, Kaffeeautomat) – verboten: Kaffee · Tasse (Tassen) · Bohne (Bohnen) · Filter · Morgen (morgens) – leicht
+- `tab-al-0009` **Mikrowelle** (Mikrowellen) – verboten: warm (wärmer, aufwärmen) · Essen · Strahlung · Küche · schnell – leicht
+- `tab-al-0010` **Spülmaschine** (Geschirrspüler, Spülmaschinen) – verboten: Geschirr · spülen (gespült, spül) · Teller · Küche · sauber – leicht
+- `tab-al-0011` **Bett** (Betten) – verboten: schlafen (geschlafen, schläft, schlaf) · Kissen · Decke (Decken) · Matratze (Matratzen) · Schlafzimmer – leicht
+- `tab-al-0012` **Kopfkissen** (Kissen) – verboten: Kopf (Köpfe) · Bett (Betten) · schlafen (schlaf) · weich · Feder (Federn) – leicht
+- `tab-al-0013` **Sofa** (Couch, Sofas) – verboten: sitzen (sitzt, sitz) · Wohnzimmer · Kissen · fernsehen (fernseh) · bequem – leicht
+- `tab-al-0014` **Fernseher** (Fernsehgerät, TV) – verboten: sehen (schauen) · Bildschirm · Programm · Fernbedienung · Sendung (Sendungen) – leicht
+- `tab-al-0015` **Fernbedienung** (Fernbedienungen) – verboten: Fernseher · Knopf (Knöpfe) · Sender · Batterie (Batterien) · umschalten (umschalt) – leicht
+- `tab-al-0016` **Handy** (Smartphone, Mobiltelefon) – verboten: telefonieren (Telefon, telefonier) · Nachricht (Nachrichten) · App (Apps) · Akku · anrufen (anruf) – leicht
+- `tab-al-0017` **Ladekabel** (Ladegerät) – verboten: laden (geladen, lädt) · Akku · Strom · Steckdose · Handy – leicht
+- `tab-al-0018` **Steckdose** (Steckdosen) – verboten: Strom · Stecker · Wand (Wände) · Loch (Löcher) · Kabel – leicht
+- `tab-al-0019` **Glühbirne** (Glühbirnen, Glühlampe) – verboten: Licht · hell (heller) · Lampe (Lampen) · Strom · Fassung – leicht
+- `tab-al-0020` **Schlüssel** (Schlüsselbund) – verboten: Tür (Türen) · Schloss (Schlösser) · aufschließen (abschließen, aufschließ) · öffnen (öffn) · Haus – leicht
+- `tab-al-0021` **Klingel** (Türklingel) – verboten: Tür (Türen) · klingeln (klingelt, klingel) · Besuch · Knopf (drücken) · Glocke – leicht
+- `tab-al-0022` **Briefkasten** (Briefkästen) – verboten: Brief (Briefe) · Post · Zeitung · Schlitz · Postbote – leicht
+- `tab-al-0023` **Treppe** (Treppen) – verboten: Stufe (Stufen) · hoch (hinauf) · Stockwerk · Geländer · steigen (steig) – leicht
+- `tab-al-0024` **Aufzug** (Fahrstuhl, Lift) – verboten: Stockwerk (Stock) · hoch (runter) · Knopf (Knöpfe) · Etage (Etagen) · Treppe – leicht
+- `tab-al-0025` **Fenster** – verboten: Glas · Scheibe (Scheiben) · Rahmen · öffnen (öffn) · Gardine (Vorhang) – leicht
+- `tab-al-0026` **Vorhang** (Gardine, Vorhänge) – verboten: Fenster · zuziehen (ziehen, zuzieh) · Stoff · Stange · Theater – leicht
+- `tab-al-0027` **Teppich** (Teppiche) – verboten: Boden (Böden) · weich · Wohnzimmer · fliegend (fliegen) · Staubsauger – leicht
+- `tab-al-0028` **Spiegel** (Spiegeln) – verboten: Bild (Spiegelbild) · sehen (ansehen) · Glas · Bad (Badezimmer) · Schneewittchen – leicht
+- `tab-al-0029` **Badewanne** (Wanne) – verboten: baden (gebadet) · Wasser · Schaum · Bad (Badezimmer) · Dusche – leicht
+- `tab-al-0030` **Dusche** (Duschen) – verboten: Brause · Wasser · Bad (Badezimmer) · Kabine · Shampoo – leicht
+- `tab-al-0031` **Toilette** (Klo, WC) – verboten: Bad (Badezimmer) · Papier · spülen (spül) · sitzen (sitz) · Brille – leicht
+- `tab-al-0032` **Klopapier** (Toilettenpapier) – verboten: Toilette · Klo · Rolle (Rollen) · Hintern (Po) · wischen (wisch) – leicht
+- `tab-al-0033` **Handtuch** (Handtücher) – verboten: Hand (Hände) · abtrocknen (trocknen, abtrockn) · Bad · Frottee · Strand – leicht
+- `tab-al-0034` **Seife** (Seifen) – verboten: waschen (wasch) · Hand (Hände) · Schaum · sauber · Duft – leicht
+- `tab-al-0035` **Shampoo** (Haarshampoo) – verboten: Haar (Haare) · waschen (wasch) · Flasche · Schaum · Dusche – leicht
+- `tab-al-0036` **Föhn** (Fön, Haartrockner) – verboten: Haar (Haare) · trocknen (trocken, trockn) · warm · Luft · blasen (pusten, blas) – leicht
+- `tab-al-0037` **Kamm** (Kämme) – verboten: Haar (Haare) · kämmen (gekämmt, kämm) · Zinke (Zinken) · Bürste · Frisur – leicht
+- `tab-al-0038` **Rasierer** (Rasierapparat) – verboten: rasieren (rasiert, rasier) · Bart (Bärte) · Klinge (Klingen) · Schaum · Haut – leicht
+- `tab-al-0039` **Zahnpasta** (Zahncreme) – verboten: Zahn (Zähne) · Tube (Tuben) · putzen (putz) · Bürste · Minze – leicht
+- `tab-al-0040` **Pflaster** – verboten: Wunde (Wunden) · kleben (klebt, kleb) · Blut · Verletzung · Haut – leicht
+- `tab-al-0041` **Thermometer** – verboten: Fieber · Temperatur · Grad · messen (gemessen, mess) · krank – leicht
+- `tab-al-0042` **Wecker** (Weckers) – verboten: wecken (geweckt, aufwachen, weck) · klingeln (klingel) · morgens (Morgen) · Uhr · schlafen (schlaf) – leicht
+- `tab-al-0043` **Uhr** (Uhren, Armbanduhr) – verboten: Zeit · Zeiger · Stunde (Stunden) · Minute (Minuten) · Handgelenk – leicht
+- `tab-al-0044` **Kalender** (Kalendern) – verboten: Datum · Tag (Tage) · Monat (Monate) · Termin (Termine) · Jahr – leicht
+- `tab-al-0045` **Regenschirm** (Schirm) – verboten: Regen · nass · aufspannen (aufspann) · Wetter · tropfen (tropf) – leicht
+- `tab-al-0046` **Rucksack** (Rucksäcke) – verboten: Rücken · tragen (trag) · Schule · Wandern · Tasche – leicht
+- `tab-al-0047` **Portemonnaie** (Geldbeutel, Geldbörse, Portmonee) – verboten: Geld · Münze (Münzen) · Schein (Scheine) · Karte (Karten) · Tasche – leicht
+- `tab-al-0048` **Brille** (Brillen) – verboten: Auge (Augen) · sehen · Glas (Gläser) · Optiker · Nase – leicht
+- `tab-al-0049` **Socke** (Socken, Strumpf) – verboten: Fuß (Füße) · Paar · Schuh (Schuhe) · Wolle · waschen (wasch) – leicht
+- `tab-al-0050` **Schuh** (Schuhe) – verboten: Fuß (Füße) · Schnürsenkel · laufen (lauf) · Sohle · Paar – leicht
+- `tab-al-0051` **Jacke** (Jacken) – verboten: anziehen (anzieh) · warm · Ärmel · Winter · Reißverschluss – leicht
+- `tab-al-0052` **Mütze** (Mützen) – verboten: Kopf · Winter · warm · Wolle · Ohr (Ohren) – leicht
+- `tab-al-0053` **Schal** (Schals) – verboten: Hals · Winter · warm · Wolle · wickeln (wickel) – leicht
+- `tab-al-0054` **Handschuh** (Handschuhe) – verboten: Hand (Hände) · Finger · Winter · warm · Paar – leicht
+- `tab-al-0055` **Schlafanzug** (Pyjama) – verboten: schlafen (schlaf) · Bett · Nacht · anziehen (anzieh) · Hose – leicht
+- `tab-al-0056` **Gürtel** (Gürteln) – verboten: Hose (Hosen) · Schnalle · Bauch · Leder · Loch (Löcher) – leicht
+- `tab-al-0057` **Knopf** (Knöpfe) – verboten: Hemd (Hemden) · Loch (Knopfloch) · zumachen (zumach) · nähen · Jacke – leicht
+- `tab-al-0058` **Reißverschluss** (Reißverschlüsse) – verboten: zumachen (zumach) · Jacke (Jacken) · Zähne · ziehen (zieh) · Hose – leicht
+- `tab-al-0059` **Kleiderbügel** (Bügel) – verboten: Kleid (Kleider, Kleidung) · hängen (aufhängen, häng) · Schrank · Haken · Hemd – leicht
+- `tab-al-0060` **Kleiderschrank** (Schrank) – verboten: Kleidung (Kleider) · Tür (Türen) · Schlafzimmer · Fach (Fächer) · Bügel – leicht
+- `tab-al-0061` **Schublade** (Schubladen) – verboten: ziehen (aufziehen, zieh) · Schrank · Kommode · Tisch · Fach – leicht
+- `tab-al-0062` **Mülleimer** (Abfalleimer, Mülltonne) – verboten: Müll · Abfall · Deckel · wegwerfen (wegwerf) · Tüte – leicht
+- `tab-al-0063` **Besen** – verboten: fegen (gefegt) · Boden · Kehrblech · Hexe (Hexen) · Staub – leicht
+- `tab-al-0064` **Eimer** – verboten: Wasser · Henkel · tragen (trag) · Putzen · Plastik – leicht
+- `tab-al-0065` **Schwamm** (Schwämme) – verboten: spülen (spül) · Wasser · nass · weich · Küche – leicht
+- `tab-al-0066` **Wäscheklammer** (Wäscheklammern) – verboten: Wäsche · Leine · aufhängen (aufhäng) · trocknen (trockn) · klemmen (klemm) – leicht
+- `tab-al-0067` **Bügelbrett** – verboten: bügeln (bügel) · Bügeleisen · Hemd · Brett · Falte – leicht
+- `tab-al-0068` **Kerze** (Kerzen) – verboten: Wachs · Flamme · Docht · anzünden (anzünd) · Licht – leicht
+- `tab-al-0069` **Streichholz** (Streichhölzer) – verboten: Feuer · anzünden (anzünd) · Schachtel · Holz · Kerze – leicht
+- `tab-al-0070` **Feuerzeug** (Feuerzeuge) – verboten: Feuer · anzünden (anzünd) · Flamme · Zigarette (Zigaretten) · Gas – leicht
+- `tab-al-0071` **Rauchmelder** – verboten: Rauch · Feuer · Alarm · piepen (piepst, piep) · Decke – leicht
+- `tab-al-0072` **Heizung** (Heizkörper) – verboten: warm · Winter · heizen (geheizt, heiz) · Wärme · Thermostat – leicht
+- `tab-al-0073` **Klimaanlage** – verboten: kalt · Sommer · Luft · kühlen (kühl) · warm – leicht
+- `tab-al-0074` **Ventilator** (Ventilatoren) – verboten: Luft · Wind · drehen (dreht, dreh) · Sommer · kühl – leicht
+- `tab-al-0075` **Pfanne** (Pfannen) – verboten: braten (gebraten, brat) · Herd · Stiel · Ei (Eier) · Öl – leicht
+- `tab-al-0076` **Topf** (Töpfe) – verboten: kochen (koch) · Herd · Deckel · Suppe · Wasser – leicht
+- `tab-al-0077` **Herd** (Herde) – verboten: kochen (koch) · Platte (Platten) · Küche · heiß · Topf – leicht
+- `tab-al-0078` **Backofen** (Ofen, Öfen) – verboten: backen (gebacken, back) · Kuchen · heiß · Küche · Blech – leicht
+- `tab-al-0079` **Kochlöffel** – verboten: kochen (koch) · rühren (umrühren, rühr) · Holz · Topf · Küche – leicht
+- `tab-al-0080` **Schneebesen** – verboten: Sahne · schlagen (geschlagen, schlag) · rühren (rühr) · Ei · Draht – leicht
+- `tab-al-0081` **Nudelholz** (Teigrolle) – verboten: Teig · rollen (ausrollen, roll) · backen (back) · Holz · Plätzchen – leicht
+- `tab-al-0082` **Dosenöffner** – verboten: Dose (Dosen) · öffnen (aufmachen, öffn) · Konserve · Deckel · Küche – leicht
+- `tab-al-0083` **Korkenzieher** (Flaschenöffner) – verboten: Korken · Wein · Flasche (Flaschen) · öffnen (öffn) · drehen (dreh) – leicht
+- `tab-al-0084` **Teller** – verboten: Essen · Geschirr · flach · Besteck · Tisch – leicht
+- `tab-al-0085` **Gabel** (Gabeln) – verboten: Besteck · Messer · essen · Zinke (Zinken) · Löffel – leicht
+- `tab-al-0086` **Messer** – verboten: schneiden (geschnitten, schneid) · scharf · Klinge · Besteck · Gabel – leicht
+- `tab-al-0087` **Löffel** – verboten: Suppe · Besteck · essen · Gabel · Tee – leicht
+- `tab-al-0088` **Tasse** (Tassen) – verboten: Kaffee · Tee · Henkel · trinken (trink) · Untertasse – leicht
+- `tab-al-0089` **Thermoskanne** (Thermosflasche) – verboten: warm · Kaffee · Tee · Kanne · halten (halt) – leicht
+- `tab-al-0090` **Strohhalm** (Trinkhalm) – verboten: trinken (trink) · saugen (saug) · Glas · Plastik · Röhrchen – leicht
+- `tab-al-0091` **Serviette** (Servietten) – verboten: Mund · abwischen (abwisch) · Papier · Tisch · Essen – leicht
+- `tab-al-0092` **Tischdecke** (Tischdecken) – verboten: Tisch · Stoff · decken (deck) · Fleck · Essen – leicht
+- `tab-al-0093` **Frühstück** – verboten: morgens (Morgen) · Brötchen · essen · Kaffee · Mahlzeit – leicht
+- `tab-al-0095` **Butter** – verboten: Brot · Kuh · Milch · Fett · streichen (streich) – leicht
+- `tab-al-0096` **Marmelade** (Konfitüre) – verboten: Erdbeere (Erdbeeren) · Glas · Brot · süß · Frucht (Früchte) – leicht
+- `tab-al-0097` **Honig** – verboten: Biene (Bienen) · süß · Glas · Brot · Tee – leicht
+- `tab-al-0098` **Müsli** – verboten: Frühstück · Milch · Haferflocken · Schüssel · gesund – leicht
+- `tab-al-0099` **Spiegelei** (Spiegeleier) – verboten: Ei (Eier) · Pfanne · braten (brat) · Spiegel · Eigelb – leicht
+- `tab-al-0100` **Pfannkuchen** (Eierkuchen, Crêpe) – verboten: Pfanne · Teig · Ei (Eier) · Mehl · süß – leicht
+- `tab-al-0101` **Spaghetti** (Nudeln) – verboten: Italien · Tomatensoße (Soße) · Gabel · lang · Pasta – leicht
+- `tab-al-0102` **Pizza** (Pizzen) – verboten: Italien · Käse · Teig · Tomate (Tomaten) · Ofen – leicht
+- `tab-al-0103` **Pommes** (Pommes frites) – verboten: Kartoffel (Kartoffeln) · Ketchup · Mayonnaise (Mayo) · frittieren (Fritteuse, frittier) · rot-weiß – leicht
+- `tab-al-0104` **Bratwurst** (Bratwürste) – verboten: Wurst (Würste) · grillen (grill) · Senf · Brötchen · Thüringen – leicht
+- `tab-al-0105` **Currywurst** – verboten: Curry · Wurst · Berlin · Ketchup · Pommes – leicht
+- `tab-al-0106` **Döner** (Dönerkebab, Döner Kebab) – verboten: Fleisch · Türkei (türkisch) · Brot · Spieß · Soße – leicht
+- `tab-al-0107` **Brezel** (Breze, Brezeln) – verboten: Salz · Bayern · Teig · Bäcker · verschlungen (verschlung) – leicht
+- `tab-al-0108` **Kartoffel** (Kartoffeln, Erdapfel) – verboten: Knolle · Pommes · Erde · Püree · schälen (schäl) – leicht
+- `tab-al-0109` **Gurke** (Gurken) – verboten: grün · Salat · Gemüse · Gewürzgurke · Glas – leicht
+- `tab-al-0110` **Tomate** (Tomaten) – verboten: rot · Salat · Gemüse · Ketchup · Soße – leicht
+- `tab-al-0111` **Zwiebel** (Zwiebeln) – verboten: weinen (wein) · schneiden (schneid) · Schale (Schalen) · Gemüse · Auge (Augen) – leicht
+- `tab-al-0112` **Banane** (Bananen) – verboten: gelb · Affe (Affen) · Obst · krumm · schälen (schäl) – leicht
+- `tab-al-0113` **Apfel** (Äpfel) – verboten: Obst · Baum (Bäume) · rot · grün · Kern (Kerne) – leicht
+- `tab-al-0114` **Zitrone** (Zitronen) – verboten: sauer · gelb · Saft · Frucht · Limonade – leicht
+- `tab-al-0115` **Erdbeere** (Erdbeeren) – verboten: rot · Frucht (Früchte) · Sommer · Marmelade · Beere (Beeren) – leicht
+- `tab-al-0116` **Ketchup** (Ketschup) – verboten: Tomate (Tomaten) · rot · Pommes · Flasche · Soße – leicht
+- `tab-al-0117` **Senf** – verboten: Wurst · gelb · scharf · Bratwurst · Tube – leicht
+- `tab-al-0118` **Salz** – verboten: Pfeffer · würzen (würz) · Meer · Streuer · weiß – leicht
+- `tab-al-0119` **Zucker** – verboten: süß · Kaffee · weiß · backen (back) · Würfel – leicht
+- `tab-al-0120` **Schokolade** (Schokoladen) – verboten: Kakao · süß · Tafel · braun · Milch – leicht
+- `tab-al-0121` **Gummibärchen** (Gummibär) – verboten: Bär (Bären) · Haribo · bunt · Gummi · süß – leicht
+- `tab-al-0122` **Popcorn** – verboten: Kino · Mais · platzen (platz) · süß · salzig – leicht
+- `tab-al-0123` **Kuchen** – verboten: backen (gebacken, back) · Geburtstag · Torte · Stück · Kaffee – leicht
+- `tab-al-0124` **Geburtstagstorte** (Torte) – verboten: Geburtstag · Kerze (Kerzen) · Kuchen · Sahne · Feier – leicht
+- `tab-al-0125` **Eis** (Speiseeis) – verboten: kalt · Kugel (Kugeln) · Waffel · Sommer · lecken (leck) – leicht
+- `tab-al-0126` **Limonade** (Limo) – verboten: Zitrone · süß · trinken (trink) · Sprudel · Flasche – leicht
+- `tab-al-0127` **Mineralwasser** (Sprudel) – verboten: Wasser · Kohlensäure · Flasche · trinken (trink) · Blubber (blubbern) – leicht
+- `tab-al-0128` **Bier** – verboten: Alkohol · Hopfen · Glas · Fass · Brauerei – leicht
+- `tab-al-0129` **Wein** – verboten: Traube (Trauben) · rot · weiß · Alkohol · Flasche – leicht
+- `tab-al-0130` **Supermarkt** (Supermärkte) – verboten: einkaufen (Einkauf) · Kasse · Lebensmittel · Wagen · Regal (Regale) – leicht
+- `tab-al-0131` **Einkaufswagen** (Einkaufswagens) – verboten: einkaufen (einkauf) · Supermarkt · schieben (schieb) · Münze (Chip) · Korb – leicht
+- `tab-al-0132` **Kasse** (Kassen) – verboten: bezahlen (zahlen, bezahl) · Geld · Supermarkt · Kassierer (Kassiererin) · Bon – leicht
+- `tab-al-0133` **Kassenbon** (Kassenzettel, Quittung) – verboten: Kasse · bezahlen (bezahl) · Papier · Beleg · Einkauf – leicht
+- `tab-al-0134` **Pfandflasche** (Pfand) – verboten: Flasche (Flaschen) · zurückgeben (zurückgeb) · Automat · Geld · Cent – leicht
+- `tab-al-0135` **Bäckerei** (Bäcker) – verboten: Brot · Brötchen · backen (back) · Kuchen · Laden – leicht
+- `tab-al-0136` **Apotheke** (Apotheken) – verboten: Medikament (Medikamente) · Tablette (Tabletten) · Rezept · Arzt · krank – leicht
+- `tab-al-0137` **Arzt** (Ärztin, Doktor) – verboten: krank · Praxis · Patient (Patienten) · Spritze · Medizin – leicht
+- `tab-al-0138` **Zahnarzt** (Zahnärztin) – verboten: Zahn (Zähne) · bohren (bohr) · Karies · Praxis · Spritze – leicht
+- `tab-al-0139` **Friseur** (Frisör, Friseurin) – verboten: Haar (Haare) · schneiden (schneid) · Frisur · Schere · Salon – leicht
+- `tab-al-0140` **Post** (Postamt) – verboten: Brief (Briefe) · Paket (Pakete) · Briefmarke · schicken (schick) · gelb – leicht
+- `tab-al-0141` **Paket** (Pakete) – verboten: schicken (verschicken, schick) · Post · Karton · Bote · liefern (liefer) – leicht
+- `tab-al-0142` **Briefmarke** (Briefmarken) – verboten: Brief · Post · kleben (kleb) · Porto · Umschlag – leicht
+- `tab-al-0143` **Rechnung** (Rechnungen) – verboten: bezahlen (zahlen, bezahl) · Geld · Betrag · Kellner · Mahnung – leicht
+- `tab-al-0144` **Miete** (Mieten) – verboten: Wohnung · bezahlen (bezahl) · Vermieter · Monat · Geld – leicht
+- `tab-al-0145` **Nachbar** (Nachbarn, Nachbarin) – verboten: nebenan · wohnen (wohn) · Haus · Tür · Zaun – leicht
+- `tab-al-0146` **Hausmeister** (Hausmeisterin) – verboten: Haus · reparieren (reparier) · Treppenhaus · Keller · Schlüssel – leicht
+- `tab-al-0147` **Keller** – verboten: unten · dunkel · Treppe · Haus · Wein – leicht
+- `tab-al-0148` **Dachboden** (Speicher) – verboten: Dach · oben · Haus · Gerümpel · Staub – leicht
+- `tab-al-0149` **Garage** (Garagen) – verboten: Auto (Autos) · parken (park) · Tor · Haus · Werkzeug – leicht
+- `tab-al-0150` **Balkon** (Balkone) – verboten: draußen (drauß) · Wohnung · Pflanze (Pflanzen) · Geländer · sitzen (sitz) – leicht
+- `tab-al-0151` **Garten** (Gärten) – verboten: Blume (Blumen) · Rasen · Pflanze (Pflanzen) · Gemüse · grün – leicht
+- `tab-al-0152` **Rasenmäher** – verboten: Rasen · mähen (gemäht) · Gras · Garten · Motor – leicht
+- `tab-al-0153` **Gießkanne** (Gießkannen) – verboten: gießen (gegossen, gieß) · Wasser · Blume (Blumen) · Garten · Pflanze – leicht
+- `tab-al-0154` **Gartenzwerg** (Gartenzwerge) – verboten: Garten · Zwerg (Zwerge) · Mütze · Figur · Kitsch – leicht
+- `tab-al-0155` **Hängematte** (Hängematten) – verboten: hängen (häng) · schaukeln (schaukel) · Baum (Bäume) · liegen (lieg) · Urlaub – leicht
+- `tab-al-0156` **Grill** (Grillen) – verboten: Kohle · Wurst (Würstchen) · Sommer · Fleisch · Feuer – leicht
+- `tab-al-0157` **Werkzeugkasten** – verboten: Werkzeug · Hammer · Schraube (Schrauben) · Kiste · reparieren (reparier) – leicht
+- `tab-al-0158` **Hammer** – verboten: Nagel (Nägel) · schlagen (schlag) · Werkzeug · Stiel · Thor – leicht
+- `tab-al-0159` **Schraubenzieher** (Schraubendreher) – verboten: Schraube (Schrauben) · drehen (dreh) · Werkzeug · Kreuz · Schlitz – leicht
+- `tab-al-0160` **Bohrmaschine** (Bohrer) – verboten: bohren (gebohrt, bohr) · Loch (Löcher) · Wand · Werkzeug · Dübel – leicht
+- `tab-al-0161` **Leiter** (Leitern) – verboten: klettern (steigen, kletter) · Sprosse (Sprossen) · hoch · Stufe · Feuerwehr – leicht
+- `tab-al-0162` **Taschenlampe** (Taschenlampen) – verboten: Licht · Batterie (Batterien) · dunkel · leuchten (leucht) · Tasche – leicht
+- `tab-al-0163` **Batterie** (Batterien) – verboten: Strom · Energie · aufladen (laden, auflad) · leer · Plus (Minus) – leicht
+- `tab-al-0164` **Klebeband** (Tesafilm, Tesa) – verboten: kleben (klebt, kleb) · Rolle · durchsichtig · Band · Paket – leicht
+- `tab-al-0165` **Schere** (Scheren) – verboten: schneiden (schneid) · Papier · scharf · Klinge · basteln (bastel) – leicht
+- `tab-al-0166` **Kleber** (Klebstoff, Leim) – verboten: kleben (klebt, kleb) · Tube · basteln (bastel) · Papier · halten (halt) – leicht
+- `tab-al-0167` **Bleistift** (Bleistifte) – verboten: schreiben (schreib) · Mine · spitzen (Spitzer, spitz) · Radiergummi · Holz – leicht
+- `tab-al-0168` **Kugelschreiber** (Kuli) – verboten: schreiben (schreib) · Mine · Tinte · Kugel · Stift – leicht
+- `tab-al-0169` **Radiergummi** (Radierer) – verboten: radieren (wegradieren, radier) · Bleistift · Fehler · Gummi · Papier – leicht
+- `tab-al-0170` **Notizbuch** (Notizblock) – verboten: Notiz (Notizen) · schreiben (schreib) · Seite (Seiten) · Papier · Buch – leicht
+- `tab-al-0171` **Briefumschlag** (Kuvert, Umschlag) – verboten: Brief · Post · Briefmarke · zukleben (zukleb) · Papier – leicht
+- `tab-al-0172` **Hausschuh** (Hausschuhe, Pantoffel, Pantoffeln) – verboten: Schuh (Schuhe) · Haus · Fuß (Füße) · warm · Filz – leicht
+- `tab-al-0173` **Wärmflasche** (Wärmflaschen) – verboten: warm · Bett · Bauch · Wasser · Gummi – leicht
+- `tab-al-0174` **Wäschekorb** – verboten: Wäsche · Korb · schmutzig · waschen (wasch) · tragen (trag) – leicht
+- `tab-al-0175` **Fußmatte** (Fußabtreter) – verboten: Fuß (Füße) · Tür · Schuh (Schuhe) · Schmutz · Eingang – leicht
+- `tab-al-0176` **Kinderwagen** – verboten: Baby (Babys) · schieben (schieb) · Kind (Kinder) · spazieren (spazier) · Räder – leicht
+- `tab-al-0177` **Schnuller** – verboten: Baby (Babys) · saugen (nuckeln, saug) · Mund · beruhigen (beruhig) · Kind – leicht
+- `tab-al-0178` **Windel** (Windeln) – verboten: Baby (Babys) · wechseln (wechsel) · Po · Pampers · Kind – leicht
+- `tab-al-0179` **Teddybär** (Teddy, Kuscheltier) – verboten: Bär (Bären) · kuscheln (kuschel) · Stofftier · Kind (Kinder) · weich – leicht
+- `tab-al-0180` **Spielplatz** (Spielplätze) – verboten: Kind (Kinder) · Schaukel · Rutsche · Sandkasten · spielen (spiel) – leicht
+- `tab-al-0181` **Schaukel** (Schaukeln) – verboten: schwingen (schwing) · hin (her) · Spielplatz · Kind (Kinder) · Seil (Kette) – leicht
+- `tab-al-0182` **Rutsche** (Rutschen) – verboten: sausen (saus) · Spielplatz · Kind (Kinder) · runter · glatt – leicht
+- `tab-al-0183` **Sandkasten** – verboten: Sand · Spielplatz · Kind (Kinder) · Schaufel · Eimer – leicht
+- `tab-al-0184` **Hausaufgaben** (Hausaufgabe) – verboten: Schule · Lehrer · Heft · machen (mach) · Schüler – leicht
+- `tab-al-0185` **Schultüte** (Zuckertüte) – verboten: Schule · Einschulung · Süßigkeiten · Tüte · erster Schultag (Schultag) – leicht
+- `tab-al-0186` **Zeugnis** (Zeugnisse) – verboten: Note (Noten) · Schule · Halbjahr · Schuljahr · Lehrer – leicht
+- `tab-al-0187` **Tafel** (Schultafel) – verboten: Kreide · Schule · Lehrer · schreiben (schreib) · grün – leicht
+- `tab-al-0188` **Kaffeefilter** (Filtertüte) – verboten: Kaffee · Papier · Maschine · Tüte · Pulver – mittel
+- `tab-al-0189` **Eierbecher** – verboten: Ei (Eier) · Frühstück · Becher · Löffel · gekocht (kochen) – mittel
+- `tab-al-0190` **Brotkasten** (Brotdose) – verboten: Brot · Kasten (Dose) · Pause · Schule · Butterbrot – mittel
+- `tab-al-0191` **Tupperdose** (Frischhaltedose, Tupperware) – verboten: Plastik · Deckel · Essen · frisch · Party – mittel
+- `tab-al-0192` **Alufolie** (Aluminiumfolie) – verboten: Alu (Aluminium) · Folie · silber · einpacken (einpack) · Grill – mittel
+- `tab-al-0193` **Frischhaltefolie** – verboten: Folie · frisch · Plastik · durchsichtig · einpacken (einpack) – mittel
+- `tab-al-0194` **Backpapier** – verboten: backen (back) · Papier · Blech · Ofen · Kekse – mittel
+- `tab-al-0195` **Spülmittel** (Spüli) – verboten: spülen (abspülen, spül) · Geschirr · Schaum · Flasche · Fett – mittel
+- `tab-al-0196` **Waschpulver** (Waschmittel) – verboten: waschen (wasch) · Wäsche · Pulver · Maschine · sauber – mittel
+- `tab-al-0197` **Wäscheständer** – verboten: Wäsche · trocknen (trockn) · aufhängen (aufhäng) · stehen (steh) · Leine – mittel
+- `tab-al-0198` **Trockner** (Wäschetrockner) – verboten: trocken (trocknen, trock) · Wäsche · Maschine · warm · Flusen – mittel
+- `tab-al-0199` **Abzugshaube** (Dunstabzugshaube) – verboten: Herd · Dunst (Dampf) · Küche · Filter · saugen (saug) – mittel
+- `tab-al-0200` **Steckdosenleiste** (Mehrfachsteckdose) – verboten: Steckdose · Stecker · Kabel · Strom · Schalter – mittel
+- `tab-al-0201` **Verlängerungskabel** – verboten: Kabel · lang (länger) · Strom · Steckdose · Stecker – mittel
+- `tab-al-0202` **Lichtschalter** (Schalter) – verboten: Licht · an (aus) · drücken (drück) · Wand · Lampe – mittel
+- `tab-al-0203` **Dimmer** – verboten: Licht · dunkler (dunkel) · heller (hell) · drehen (dreh) · Lampe – mittel
+- `tab-al-0204` **Rollladen** (Rolladen, Rollläden) – verboten: Fenster · dunkel · hoch (runter) · Gurt · Lamelle (Lamellen) – mittel
+- `tab-al-0205` **Jalousie** (Jalousien) – verboten: Fenster · Lamelle (Lamellen) · Sonne · dunkel · ziehen (zieh) – mittel
+- `tab-al-0206` **Fliegengitter** – verboten: Fliege (Fliegen) · Fenster · Gitter · Insekt (Insekten) · Mücke – mittel
+- `tab-al-0207` **Türspion** – verboten: Tür · gucken (schauen, guck) · Loch · Besuch · Auge – mittel
+- `tab-al-0208` **Gegensprechanlage** – verboten: Klingel · sprechen (sprech) · Tür · Haus · Lautsprecher – mittel
+- `tab-al-0209` **Abstellkammer** (Rumpelkammer) – verboten: Kammer · abstellen (abstell) · Zimmer · Besen · Gerümpel – mittel
+- `tab-al-0210` **Wohngemeinschaft** (WG) – verboten: wohnen (wohn) · Mitbewohner · Zimmer · Küche · Studenten – mittel
+- `tab-al-0211` **Umzug** (Umzüge) – verboten: umziehen (umzieh) · Karton (Kartons) · Wohnung · Möbel · Transporter – mittel
+- `tab-al-0212` **Umzugskarton** (Umzugskiste) – verboten: Umzug · Karton · Kiste · packen (pack) · Möbel – mittel
+- `tab-al-0213` **Hausrat** – verboten: Haus · Versicherung · Möbel · Geschirr · Besitz – mittel
+- `tab-al-0214` **Nebenkosten** – verboten: Miete · Heizung · Wasser · Abrechnung · Kosten – mittel
+- `tab-al-0215` **Mietvertrag** – verboten: Miete · Vertrag · unterschreiben (unterschreib) · Vermieter · Wohnung – mittel
+- `tab-al-0216` **Kaution** (Mietkaution) – verboten: Miete · Geld · Vermieter · zurück · Sicherheit – mittel
+- `tab-al-0217` **Hausschlüssel** – verboten: Haus · Schlüssel · Tür · verlieren (verlier) · Schlüsselbund – mittel
+- `tab-al-0218` **Zweitschlüssel** (Ersatzschlüssel) – verboten: Schlüssel · zweite (zwei) · Ersatz · Nachbar · verlieren (verlier) – mittel
+- `tab-al-0219` **Schlüsseldienst** – verboten: Schlüssel · Tür · aussperren (ausgesperrt, aussperr) · teuer · Notdienst – mittel
+- `tab-al-0220` **Handwerker** (Handwerkerin) – verboten: reparieren (reparier) · Werkzeug · Rechnung · Haus · Termin – mittel
+- `tab-al-0221` **Klempner** (Installateur) – verboten: Rohr (Rohre) · Wasser · verstopft · Toilette · Handwerker – mittel
+- `tab-al-0222` **Elektriker** (Elektrikerin) – verboten: Strom · Kabel · Handwerker · Steckdose · Sicherung – mittel
+- `tab-al-0223` **Sicherung** (Sicherungskasten) – verboten: Strom · raus (rausfliegen) · Kasten · Elektriker · Keller – mittel
+- `tab-al-0224` **Wasserhahn** – verboten: Wasser · aufdrehen (aufdreh) · tropfen (tropf) · Waschbecken · Küche – mittel
+- `tab-al-0225` **Abfluss** – verboten: Wasser · verstopft · Rohr · Waschbecken · Loch – mittel
+- `tab-al-0226` **Pümpel** (Saugglocke) – verboten: verstopft · Toilette · Abfluss · Gummi · saugen (saug) – mittel
+- `tab-al-0227` **Kehrblech** (Kehrschaufel) – verboten: Besen · fegen · Schaufel · Dreck · Schmutz – mittel
+- `tab-al-0228` **Staubwedel** (Staubwischer) – verboten: Staub · wedeln (wedel) · Feder (Federn) · putzen (putz) · Regal – mittel
+- `tab-al-0229` **Putzlappen** (Lappen) – verboten: putzen (putz) · wischen (wisch) · nass · Tuch · sauber – mittel
+- `tab-al-0230` **Wischmopp** (Mopp) – verboten: wischen (wisch) · Boden · nass · Eimer · putzen (putz) – mittel
+- `tab-al-0231` **Gelber Sack** (Gelbe Tonne) – verboten: gelb · Müll · Plastik · Verpackung · Tonne – mittel
+- `tab-al-0232` **Biotonne** (Biomüll) – verboten: Bio · Müll · Kompost · Essensreste · braun – mittel
+- `tab-al-0233` **Altpapier** (Papiertonne) – verboten: Papier · Müll · blau · Zeitung · Karton – mittel
+- `tab-al-0234` **Altglascontainer** (Glascontainer) – verboten: Glas · Flasche (Flaschen) · Container · weiß (grün, braun) · einwerfen (einwerf) – mittel
+- `tab-al-0235` **Sperrmüll** – verboten: Müll · Möbel · Straße · abholen (abhol) · groß – mittel
+- `tab-al-0236` **Mülltrennung** – verboten: Müll · trennen (getrennt, trenn) · Tonne (Tonnen) · Plastik · Papier – mittel
+- `tab-al-0237` **Pfandautomat** (Leergutautomat) – verboten: Pfand · Flasche (Flaschen) · Automat · Bon · Supermarkt – mittel
+- `tab-al-0238` **Kundenkarte** (Payback) – verboten: Karte · Punkte · sammeln (sammel) · Kasse · Rabatt – mittel
+- `tab-al-0239` **Sonderangebot** (Angebot) – verboten: billig · günstig · Preis · Rabatt · Prospekt – mittel
+- `tab-al-0240` **Wochenmarkt** (Markt) – verboten: einkaufen (einkauf) · Stand (Stände) · Gemüse · Woche · Samstag – mittel
+- `tab-al-0241` **Tiefkühltruhe** (Gefriertruhe, Gefrierschrank) – verboten: gefrieren (gefroren, gefrier) · kalt · Eis · Truhe · Keller – mittel
+- `tab-al-0242` **Vorratskammer** (Speisekammer) – verboten: Vorrat · Lebensmittel · Kammer · Konserve (Konserven) · Küche – mittel
+- `tab-al-0243` **Konservendose** (Dose, Konserve) – verboten: Büchse · Blech · Dosenöffner · haltbar · Erbsen – mittel
+- `tab-al-0244` **Mindesthaltbarkeitsdatum** (MHD) – verboten: haltbar · Datum · abgelaufen (abgelauf) · Lebensmittel · Verpackung – mittel
+- `tab-al-0245` **Einkaufszettel** (Einkaufsliste) – verboten: einkaufen (einkauf) · Zettel · Liste · Supermarkt · vergessen (vergess) – mittel
+- `tab-al-0246` **Lieferdienst** (Lieferando) – verboten: liefern (geliefert, liefer) · Essen · bestellen (bestell) · Pizza · Fahrrad – mittel
+- `tab-al-0247` **Reste** (Resteessen) – verboten: übrig (übriggeblieben) · Essen · aufwärmen (aufwärm) · gestern (gester) · Kühlschrank – mittel
+- `tab-al-0249` **Abendbrot** (Abendessen) – verboten: Abend · Brot · essen · Familie · Tisch – mittel
+- `tab-al-0250` **Sonntagsbraten** (Braten) – verboten: Sonntag · Fleisch · Ofen · Soße · Familie – mittel
+- `tab-al-0251` **Kaffeeklatsch** (Kaffeekränzchen) – verboten: Kaffee · Kuchen · quatschen (Klatsch, quatsch) · Nachmittag · Oma – mittel
+- `tab-al-0252` **Bratkartoffeln** – verboten: Kartoffel (Kartoffeln) · braten (brat) · Pfanne · Speck · Zwiebel – mittel
+- `tab-al-0253` **Kartoffelsalat** – verboten: Kartoffel (Kartoffeln) · Salat · Mayonnaise · Würstchen · Heiligabend – mittel
+- `tab-al-0254` **Schnitzel** (Wiener Schnitzel) – verboten: Fleisch · paniert (Panade) · Kalb (Schwein) · Wien (Wiener) · Pommes – mittel
+- `tab-al-0255` **Frikadelle** (Bulette, Fleischpflanzerl) – verboten: Hackfleisch (Hack) · braten (brat) · rund · Brötchen · Fleisch – mittel
+- `tab-al-0256` **Rouladen** (Roulade) – verboten: Fleisch · Rind · wickeln (gewickelt, wickel) · Gurke · Rotkohl – mittel
+- `tab-al-0257` **Rotkohl** (Blaukraut, Rotkraut) – verboten: Kohl · rot · blau · Gemüse · Rouladen – mittel
+- `tab-al-0258` **Sauerkraut** – verboten: Kohl · sauer · Kraut · Wurst · Deutsche – mittel
+- `tab-al-0259` **Leberkäse** (Fleischkäse) – verboten: Leber · Käse · Bayern · Semmel · Metzger – mittel
+- `tab-al-0260` **Weißwurst** (Weißwürste) – verboten: Wurst · weiß · Bayern · Brezel · Senf – mittel
+- `tab-al-0261` **Spätzle** – verboten: Schwaben (schwäbisch) · Nudel (Nudeln) · Käse · Teig · Hobel – mittel
+- `tab-al-0263` **Dampfnudel** (Dampfnudeln) – verboten: Dampf · Nudel · Hefe · Vanillesoße · süß – mittel
+- `tab-al-0264` **Kaiserschmarrn** – verboten: Kaiser · Schmarrn · Österreich · Pfannkuchen · Puderzucker – mittel
+- `tab-al-0265` **Apfelstrudel** (Strudel) – verboten: Apfel (Äpfel) · Teig · Österreich · Vanillesoße · Rosinen – mittel
+- `tab-al-0266` **Schwarzwälder Kirschtorte** – verboten: Schwarzwald · Kirsche (Kirschen) · Torte · Sahne · Schokolade – mittel
+- `tab-al-0267` **Bienenstich** – verboten: Biene · Stich · Kuchen · Mandeln · Pudding (Creme) – mittel
+- `tab-al-0269` **Lebkuchen** – verboten: Weihnachten · Nürnberg · Gewürz (Gewürze) · Herz · Pfeffer – mittel
+- `tab-al-0270` **Adventskranz** – verboten: Advent · Kerze (Kerzen) · Kranz · Tanne · vier – mittel
+- `tab-al-0271` **Adventskalender** – verboten: Advent · Türchen (Tür) · Schokolade · Dezember · Kalender – mittel
+- `tab-al-0272` **Weihnachtsbaum** (Christbaum, Tannenbaum) – verboten: Weihnachten · Tanne · Kugel (Kugeln) · schmücken (geschmückt, schmück) · Lametta – mittel
+- `tab-al-0273` **Lametta** – verboten: Weihnachtsbaum · silber · glitzern (glitzer) · Fäden · Loriot – mittel
+- `tab-al-0274` **Osterei** (Ostereier) – verboten: Ostern · Ei (Eier) · bemalen (färben, bemal) · Hase · verstecken (versteck) – mittel
+- `tab-al-0275` **Osterhase** (Osterhasen) – verboten: Ostern · Hase (Hasen) · Ei (Eier) · Schokolade · verstecken (versteck) – mittel
+- `tab-al-0276` **Sternsinger** – verboten: Stern · singen (sing) · Heilige Drei Könige (Könige) · Januar · Kreide – mittel
+- `tab-al-0277` **Silvester** – verboten: Neujahr (Jahr) · Feuerwerk · Mitternacht · Sekt · Dezember – mittel
+- `tab-al-0278` **Bleigießen** (Wachsgießen) – verboten: Blei · Wachs · gießen (gieß) · Silvester · Zukunft – mittel
+- `tab-al-0279` **Geschenkpapier** – verboten: Geschenk (Geschenke) · Papier · einpacken (einpack) · Schleife · Weihnachten – mittel
+- `tab-al-0280` **Wunschzettel** – verboten: Wunsch (Wünsche) · Zettel · Weihnachten · Christkind · Geschenk – mittel
+- `tab-al-0281` **Polterabend** – verboten: Hochzeit · Porzellan · Scherben · Abend · kaputt – mittel
+- `tab-al-0282` **Junggesellenabschied** – verboten: Junggeselle · Hochzeit · Feier · Bräutigam (Braut) · Abschied – mittel
+- `tab-al-0283` **Brautstrauß** – verboten: Braut · Strauß · werfen (werf) · Hochzeit · Blumen – mittel
+- `tab-al-0284` **Taufe** (Taufen) – verboten: Baby · Kirche · Wasser · Pate (Paten) · Name – mittel
+- `tab-al-0285` **Konfirmation** (Kommunion, Firmung) – verboten: Kirche · Jugendliche · Geschenk (Geld) · feiern (feier) · evangelisch (katholisch) – mittel
+- `tab-al-0286` **Kindergeburtstag** – verboten: Kind (Kinder) · Geburtstag · Party · Kuchen · Spiele – mittel
+- `tab-al-0287` **Topfschlagen** – verboten: Topf · schlagen (schlag) · Augenbinde (Augen) · Löffel · Kindergeburtstag – mittel
+- `tab-al-0288` **Reise nach Jerusalem** – verboten: Stuhl (Stühle) · Musik · Jerusalem · Reise · setzen (setz) – mittel
+- `tab-al-0289` **Schnitzeljagd** (Schatzsuche) – verboten: Schatz · suchen (such) · Hinweis (Hinweise) · Pfeil (Pfeile) · Kinder – mittel
+- `tab-al-0290` **Babysitter** (Babysitterin) – verboten: Baby · aufpassen (aufpass) · Kind (Kinder) · Abend · Eltern – mittel
+- `tab-al-0291` **Elternabend** – verboten: Eltern · Abend · Schule · Lehrer · Klasse – mittel
+- `tab-al-0292` **Pausenbrot** – verboten: Pause · Brot · Schule · Dose · Butter – mittel
+- `tab-al-0293` **Klassenfahrt** – verboten: Klasse · Fahrt · Schule · Jugendherberge · Lehrer – mittel
+- `tab-al-0294` **Jugendherberge** – verboten: Jugend · Herberge · übernachten (übernacht) · Klassenfahrt · Stockbett – mittel
+- `tab-al-0295` **Federmäppchen** (Mäppchen, Federmappe) – verboten: Stift (Stifte) · Schule · Feder · Reißverschluss · Lineal – mittel
+- `tab-al-0296` **Lineal** – verboten: messen (mess) · gerade · Zentimeter · Schule · Strich – mittel
+- `tab-al-0297` **Geodreieck** – verboten: Dreieck · Winkel · Mathe · Schule · Lineal – mittel
+- `tab-al-0298` **Taschenrechner** – verboten: rechnen (rechn) · Mathe · Zahl (Zahlen) · Taste (Tasten) · Tasche – mittel
+- `tab-al-0299` **Spitzer** (Anspitzer) – verboten: spitzen (spitz) · Bleistift · Schule · scharf · Holz – mittel
+- `tab-al-0300` **Pausenhof** (Schulhof) – verboten: Pause · Hof · Schule · Klingel · spielen (spiel) – mittel
+- `tab-al-0301` **Nachsitzen** – verboten: Strafe · Schule · sitzen (sitz) · bleiben (bleib) · Lehrer – mittel
+- `tab-al-0302` **Spickzettel** – verboten: spicken (spick) · Zettel · Prüfung · Klassenarbeit · schummeln (schummel) – mittel
+- `tab-al-0303` **Klassenbuch** – verboten: Klasse · Buch · Lehrer · eintragen (eintrag) · Schule – mittel
+- `tab-al-0304` **Bademantel** – verboten: baden · Mantel · Bad · flauschig · Hotel – mittel
+- `tab-al-0305` **Unterhose** (Unterhosen) – verboten: unten (unter) · Hose · Wäsche · anziehen (anzieh) · Boxershorts – mittel
+- `tab-al-0306` **Hosenträger** – verboten: Hose · tragen (trag) · Schulter · Gürtel · Bayern – mittel
+- `tab-al-0307` **Krawatte** (Schlips) – verboten: Hals · Anzug · Knoten · binden (bind) · Hemd – mittel
+- `tab-al-0308` **Gummistiefel** – verboten: Gummi · Stiefel · Regen · Pfütze (Pfützen) · nass – mittel
+- `tab-al-0309` **Flip-Flops** (Badelatschen, Zehentrenner) – verboten: Sommer · Zeh (Zehen) · Strand · Schuh (Schuhe) · Sandale – mittel
+- `tab-al-0310` **Jogginghose** – verboten: joggen (jogg) · Hose · bequem · Sport · Sofa – mittel
+- `tab-al-0311` **Steckdosenadapter** (Reiseadapter) – verboten: Steckdose · Ausland · Stecker · Reise · Strom – schwer
+- `tab-al-0312` **Entkalker** – verboten: Kalk · Wasserkocher · Kaffeemaschine · Essig · sauber – schwer
+- `tab-al-0313` **Wasserenthärter** – verboten: Wasser · Kalk · hart (weich) · Salz · Spülmaschine – schwer
+- `tab-al-0314` **Fugen** (Fliesenfuge) – verboten: Fliese (Fliesen) · Bad · Zwischenraum · Silikon · Spalt – schwer
+- `tab-al-0315` **Silikonfuge** (Silikon) – verboten: Bad · Fuge · Dusche · schimmeln (Schimmel) · Kartusche – schwer
+- `tab-al-0316` **Schimmel** – verboten: Wand · grün (schwarz) · feucht · lüften (lüft) · Brot – schwer
+- `tab-al-0317` **Stoßlüften** – verboten: lüften (lüft) · Fenster · Luft · Winter · kurz – schwer
+- `tab-al-0318` **Kalkfleck** (Kalkflecken) – verboten: Kalk · Fleck (Flecken) · Wasser · weiß · Bad – schwer
+- `tab-al-0320` **Hausordnung** – verboten: Haus · Regel (Regeln) · Ruhe · Mieter · Ordnung – schwer
+- `tab-al-0321` **Mittagsruhe** – verboten: Mittag · Ruhe · leise · Nachbar (Nachbarn) · Lärm – schwer
+- `tab-al-0322` **Stromzähler** – verboten: Strom · zählen (Zähler, zähl) · ablesen (ables) · Keller · Kilowatt – schwer
+- `tab-al-0323` **Heizkostenabrechnung** – verboten: Heizung · Kosten · Abrechnung · Nebenkosten · nachzahlen (nachzahl) – schwer
+- `tab-al-0324` **Grundbuch** – verboten: Grund (Grundstück) · Buch · Haus · Notar · Eigentümer – schwer
+- `tab-al-0325` **Bausparvertrag** – verboten: bauen (Haus) · sparen (spar) · Vertrag · Bank · Kredit – schwer
+- `tab-al-0326` **Eigenheim** – verboten: eigen · Haus · Familie · bauen · kaufen (kauf) – schwer
+- `tab-al-0327` **Reihenhaus** – verboten: Reihe · Haus · Nachbar (Nachbarn) · Wand · Vorstadt – schwer
+- `tab-al-0328` **Schrebergarten** (Kleingarten) – verboten: Garten · Verein · Laube · Kleingärtner · Gartenzwerg – schwer
+- `tab-al-0329` **Kompost** (Komposthaufen) – verboten: Erde · Garten · Biomüll · verrotten (verrott) · Wurm (Würmer) – schwer
+- `tab-al-0330` **Hecke** (Hecken) – verboten: Garten · schneiden (schneid) · Zaun · grün · Busch (Büsche) – schwer
+- `tab-al-0331` **Vertikutierer** (vertikutieren) – verboten: Rasen · Moos · Garten · Gerät · lüften (lüft) – schwer
+- `tab-al-0332` **Laubbläser** – verboten: Laub · blasen (blas) · Herbst · laut · Blätter – schwer
+- `tab-al-0333` **Schneeschaufel** (Schneeschieber) – verboten: Schnee · Schaufel · Winter · räumen (räum) · Gehweg – schwer
+- `tab-al-0334` **Streusalz** – verboten: Salz · Glatteis · Winter · streuen (streu) · Straße – schwer
+- `tab-al-0335` **Eiskratzer** – verboten: Eis · kratzen (kratz) · Auto · Scheibe · Winter – schwer
+- `tab-al-0336` **Wasserwaage** – verboten: Wasser · gerade · Blase · Handwerker · Waage – schwer
+- `tab-al-0337` **Dübel** – verboten: Wand · Loch · Schraube (Schrauben) · bohren (bohr) · Plastik – schwer
+- `tab-al-0338` **Inbusschlüssel** (Imbusschlüssel) – verboten: Schlüssel · Ikea · sechseckig (Sechskant) · Schraube · Möbel – schwer
+- `tab-al-0339` **Aufbauanleitung** (Bauanleitung) – verboten: aufbauen (aufbau) · Anleitung · Ikea · Möbel · Schritt – schwer
+- `tab-al-0340` **Wühltisch** – verboten: wühlen (wühl) · Tisch · Kaufhaus · billig · Angebot – schwer
+
+## Freizeit, Sport & Reisen (`freizeit`, 333 Karten: 155 leicht, 135 mittel, 43 schwer)
+
+**Unsicher:**
+
+- `tab-fr-0161` **Hattrick** – verboten: drei · Tor (Tore) · Fußball · Spieler · Spiel – mittel  
+  _Anmerkung: Definition schwankt (drei Tore in Folge oder in einer Halbzeit); als Begriff unkritisch_
+- `tab-fr-0230` **Vignette** (Pickerl) – verboten: Autobahn · Aufkleber · Österreich (Schweiz) · Maut · Windschutzscheibe – mittel  
+  _Anmerkung: Variante Pickerl ist österreichisch; als richtige Antwort sinnvoll?_
+- `tab-fr-0316` **Butterfahrt** – verboten: Butter · Fahrt · Schiff · zollfrei · einkaufen (einkauf) – schwer  
+  _Anmerkung: Butterfahrten gibt es kaum noch; für Jüngere evtl. unbekannt_
+- `tab-fr-0317` **Sommerfrische** – verboten: Sommer · frisch · Urlaub · Land · früher – schwer  
+  _Anmerkung: Altmodischer Begriff; Schwierigkeit prüfen_
+
+**Alle übrigen:**
+
+- `tab-fr-0001` **Fußball** – verboten: Ball · Tor (Tore) · Spiel (Spieler) · Elf · Bundesliga – leicht
+- `tab-fr-0002` **Elfmeter** (Strafstoß) – verboten: Fußball · Tor · Torwart · Punkt · schießen (Schuss, schieß) – leicht
+- `tab-fr-0003` **Torwart** (Torhüter, Keeper) – verboten: Tor (Tore) · halten (halt) · Handschuhe · Fußball · Elfmeter – leicht
+- `tab-fr-0004` **Schiedsrichter** (Schiri) – verboten: Pfeife (pfeifen) · Spiel · Karte (Karten) · Regel (Regeln) · Foul – leicht
+- `tab-fr-0005` **Gelbe Karte** – verboten: gelb · Karte · Schiedsrichter · Foul · Verwarnung – leicht
+- `tab-fr-0006` **Abseits** – verboten: Fußball · Linie · Stürmer · Fahne · Regel – leicht
+- `tab-fr-0007` **Weltmeisterschaft** (WM) – verboten: Welt · Meister · Pokal · Fußball · vier Jahre (Jahre) – leicht
+- `tab-fr-0008` **Tennis** – verboten: Schläger · Ball · Netz · Wimbledon · Satz – leicht
+- `tab-fr-0009` **Tischtennis** (Ping-Pong) – verboten: Tisch · Platte · Schläger · Ball · Netz – leicht
+- `tab-fr-0010` **Basketball** – verboten: Korb (Körbe) · Ball · werfen (werf) · NBA · dribbeln (dribbel) – leicht
+- `tab-fr-0011` **Volleyball** – verboten: Netz · Ball · Strand (Beach) · baggern (bagger) · pritschen (pritsch) – leicht
+- `tab-fr-0012` **Handball** – verboten: Hand · Ball · Tor · werfen (werf) · Halle – leicht
+- `tab-fr-0013` **Eishockey** – verboten: Eis · Puck · Schläger · Kufen (Schlittschuh) · Tor – leicht
+- `tab-fr-0014` **Golf** – verboten: Loch (Löcher) · Schläger · Ball · Rasen (Green) · Handicap – leicht
+- `tab-fr-0015` **Minigolf** – verboten: Golf · Loch · klein · Bahn (Bahnen) · Schläger – leicht
+- `tab-fr-0016` **Schwimmen** – verboten: Wasser · Becken · Bad · kraulen (kraul) · Brust – leicht
+- `tab-fr-0017` **Freibad** – verboten: Bad · Schwimmbad · Sommer · draußen (drauß) · Becken – leicht
+- `tab-fr-0018` **Sprungbrett** (Dreimeterbrett) – verboten: springen (spring) · Brett · Schwimmbad · Meter · Wasser – leicht
+- `tab-fr-0019` **Rutschbahn** (Wasserrutsche) – verboten: rutschen (rutsch) · Wasser · Schwimmbad · Rutsche · nass – leicht
+- `tab-fr-0020` **Seepferdchen** – verboten: Pferd · See · Abzeichen · schwimmen (schwimm) · Kind – leicht
+- `tab-fr-0021` **Joggen** (Jogging) – verboten: laufen (rennen, lauf) · Sport · Schuhe · Park · Kondition – leicht
+- `tab-fr-0022` **Marathon** – verboten: laufen (lauf) · Kilometer · 42 · Lauf · Ziel – leicht
+- `tab-fr-0023` **Fahrrad** (Rad) – verboten: fahren (fahr) · Pedal (Pedale) · Lenker · Reifen · Klingel – leicht
+- `tab-fr-0024` **Helm** (Fahrradhelm) – verboten: Kopf · Schutz · Fahrrad · tragen (trag) · Unfall – leicht
+- `tab-fr-0025` **Rollschuh** (Rollschuhe, Inliner) – verboten: Rolle (Rollen) · Schuh (Schuhe) · fahren (fahr) · Rad (Räder) · Skates – leicht
+- `tab-fr-0026` **Skateboard** – verboten: Brett · Rolle (Rollen) · fahren (fahr) · Trick (Tricks) · Halfpipe – leicht
+- `tab-fr-0027` **Schlittschuh** (Schlittschuhe) – verboten: Eis · Kufe (Kufen) · laufen (lauf) · Winter · Schuh – leicht
+- `tab-fr-0028` **Schlitten** – verboten: Schnee · rodeln (rodel) · Berg · Winter · Kufe (Kufen) – leicht
+- `tab-fr-0029` **Ski** (Skier, Skifahren) – verboten: Schnee · Berg (Berge) · Piste · Lift · Stöcke – leicht
+- `tab-fr-0030` **Snowboard** – verboten: Schnee · Brett · Berg · Piste · Ski – leicht
+- `tab-fr-0031` **Schneemann** (Schneemänner) – verboten: Schnee · Karotte (Möhre) · Winter · bauen · Kugel (Kugeln) – leicht
+- `tab-fr-0032` **Schneeballschlacht** – verboten: Schnee · Ball (Bälle) · werfen (werf) · Winter · Schlacht – leicht
+- `tab-fr-0033` **Zelt** (Zelte) – verboten: Camping · schlafen (schlaf) · Hering (Heringe) · aufbauen (aufbau) · Plane – leicht
+- `tab-fr-0034` **Schlafsack** – verboten: schlafen (schlaf) · Sack · Zelt · Camping · Reißverschluss – leicht
+- `tab-fr-0035` **Lagerfeuer** – verboten: Feuer · Holz · Stockbrot · Camping · Abend – leicht
+- `tab-fr-0036` **Picknick** – verboten: Decke · Korb · Wiese · essen · draußen (drauß) – leicht
+- `tab-fr-0037` **Wandern** (Wanderung) – verboten: Berg (Berge) · laufen (gehen, lauf) · Stiefel · Weg · Natur – leicht
+- `tab-fr-0038` **Angeln** (Angel) – verboten: Fisch (Fische) · Haken · Wurm · See · Rute – leicht
+- `tab-fr-0039` **Drachen** (Flugdrache) – verboten: steigen (steig) · Wind · Schnur · Herbst · fliegen (flieg) – leicht
+- `tab-fr-0040` **Puzzle** – verboten: Teil (Teile) · legen · Bild · zusammensetzen (zusammensetz) · tausend – leicht
+- `tab-fr-0041` **Kreuzworträtsel** – verboten: Kreuz · Wort (Wörter) · Rätsel · Kästchen · Zeitung – leicht
+- `tab-fr-0042` **Sudoku** – verboten: Zahl (Zahlen) · Rätsel · neun · Kästchen · Japan – leicht
+- `tab-fr-0043` **Schach** – verboten: König · Dame · Brett · matt · Figur (Figuren) – leicht
+- `tab-fr-0044` **Würfel** – verboten: sechs · Augen · werfen (würfeln, werf) · Spiel · Zahl – leicht
+- `tab-fr-0045` **Mensch ärgere Dich nicht** – verboten: ärgern (ärger) · Spiel · Würfel · Figur (Figuren) · rausschmeißen (rauswerfen, rausschmeiß) – leicht
+- `tab-fr-0046` **Monopoly** – verboten: Spiel · Straße (Straßen) · Geld · Hotel · Gefängnis – leicht
+- `tab-fr-0047` **Memory** – verboten: Karte (Karten) · Paar (Paare) · merken (merk) · Gedächtnis · umdrehen (umdreh) – leicht
+- `tab-fr-0048` **Kartenspiel** – verboten: Karte (Karten) · mischen (misch) · geben · Spiel · Skat – leicht
+- `tab-fr-0049` **Verstecken** (Versteckspiel) – verboten: verbergen (verberg) · suchen (such) · zählen (zähl) · Kinder · finden (find) – leicht
+- `tab-fr-0050` **Fangen** (Fangspiel) – verboten: Fänger · rennen (renn) · Kinder · abschlagen (abschlag) · Spiel – leicht
+- `tab-fr-0051` **Seilspringen** (Seilhüpfen) – verboten: Seil · springen (hüpfen, spring) · Kinder · Pausenhof · drehen (dreh) – leicht
+- `tab-fr-0052` **Gummitwist** – verboten: Gummi · springen (hüpfen, spring) · Band · Mädchen · Beine – leicht
+- `tab-fr-0053` **Kino** (Kinos) – verboten: Film (Filme) · Leinwand · Popcorn · Ticket (Karte) · Saal – leicht
+- `tab-fr-0054` **Theater** (Theatern) – verboten: Bühne · Schauspieler · Vorhang · Stück · Applaus – leicht
+- `tab-fr-0055` **Konzert** (Konzerte) – verboten: Musik · Band · Bühne · live · Karte (Tickets) – leicht
+- `tab-fr-0056` **Zoo** (Tierpark) – verboten: Tier (Tiere) · Gehege · Elefant · Affe (Affen) · Wärter (Pfleger) – leicht
+- `tab-fr-0057` **Zirkus** – verboten: Clown (Clowns) · Manege · Zelt · Akrobat (Akrobaten) · Löwe – leicht
+- `tab-fr-0058` **Freizeitpark** (Vergnügungspark) – verboten: Achterbahn · Park · Fahrgeschäft (Fahrgeschäfte) · Eintritt · Spaß – leicht
+- `tab-fr-0059` **Achterbahn** (Achterbahnen) – verboten: Looping · schnell · Freizeitpark · schreien (schrei) · Wagen – leicht
+- `tab-fr-0060` **Riesenrad** – verboten: Rad · groß (riesig) · Kirmes · drehen (dreh) · Gondel (Gondeln) – leicht
+- `tab-fr-0061` **Karussell** (Karussells) – verboten: drehen (dreh) · Kirmes · Pferd (Pferde) · Kinder · rund – leicht
+- `tab-fr-0062` **Kirmes** (Jahrmarkt, Rummel) – verboten: Fahrgeschäft · Riesenrad · Zuckerwatte · Fest · Karussell – leicht
+- `tab-fr-0063` **Zuckerwatte** – verboten: Zucker · Watte · rosa · Kirmes · Stiel – leicht
+- `tab-fr-0064` **Oktoberfest** (Wiesn) – verboten: München · Bier · Zelt · Oktober · Dirndl – leicht
+- `tab-fr-0065` **Dirndl** – verboten: Kleid · Bayern · Oktoberfest · Schürze · Tracht – leicht
+- `tab-fr-0066` **Lederhose** (Lederhosen) – verboten: Leder · Hose · Bayern · Tracht · Oktoberfest – leicht
+- `tab-fr-0067` **Karneval** (Fasching, Fastnacht) – verboten: Kostüm (verkleiden) · Köln (Mainz) · Helau (Alaaf) · Umzug · Februar – leicht
+- `tab-fr-0068` **Kostüm** (Verkleidung) – verboten: verkleiden (verkleid) · Fasching (Karneval) · Party · Maske · anziehen (anzieh) – leicht
+- `tab-fr-0069` **Party** (Feier) – verboten: feiern (feier) · Musik · tanzen (tanz) · Gäste · Getränke – leicht
+- `tab-fr-0070` **Disco** (Diskothek, Club) – verboten: tanzen (tanz) · Musik · DJ · Nacht · Tanzfläche – leicht
+- `tab-fr-0071` **Karaoke** – verboten: singen (sing) · Mikrofon · Lied (Lieder) · Text · Bildschirm – leicht
+- `tab-fr-0072` **Urlaub** (Ferien) – verboten: Reise (reisen) · frei · Strand · Hotel · Koffer – leicht
+- `tab-fr-0073` **Koffer** – verboten: packen (pack) · Reise · Urlaub · Rollen · Flughafen – leicht
+- `tab-fr-0074` **Reisepass** (Pass) – verboten: Ausweis · Grenze · Foto · Reise · Behörde – leicht
+- `tab-fr-0075` **Flughafen** (Airport) – verboten: Flugzeug (Flugzeuge) · Terminal · Gate · Abflug · Koffer – leicht
+- `tab-fr-0076` **Flugzeug** (Flieger) – verboten: fliegen (flieg) · Pilot · Flügel · Flughafen · Himmel – leicht
+- `tab-fr-0077` **Pilot** (Pilotin) – verboten: fliegen (flieg) · Flugzeug · Cockpit · Kapitän · Uniform – leicht
+- `tab-fr-0078` **Zug** (Bahn, Eisenbahn) – verboten: Gleis (Gleise) · Bahnhof · Lok (Lokomotive) · Schaffner · fahren (fahr) – leicht
+- `tab-fr-0079` **Bahnhof** (Bahnhöfe) – verboten: Zug (Züge) · Gleis · Bahn · Fahrkarte · Bahnsteig – leicht
+- `tab-fr-0080` **Fahrkarte** (Ticket, Fahrschein) – verboten: Bahn · Zug · kaufen (kauf) · Automat · Kontrolle – leicht
+- `tab-fr-0081` **Schaffner** (Zugbegleiter) – verboten: Zug · Fahrkarte · kontrollieren (Kontrolle, kontrollier) · Bahn · Uniform – leicht
+- `tab-fr-0082` **Bus** (Busse) – verboten: Haltestelle · fahren (fahr) · Fahrer · Linie · Ticket – leicht
+- `tab-fr-0083` **Taxi** (Taxis) – verboten: fahren (fahr) · Fahrer · Geld · gelb · Taxameter – leicht
+- `tab-fr-0084` **Auto** (Wagen, PKW) – verboten: fahren (fahr) · Reifen · Motor · Lenkrad · Straße – leicht
+- `tab-fr-0085` **Tankstelle** (Tankstellen) – verboten: tanken (tank) · Benzin · Diesel · Auto · Säule – leicht
+- `tab-fr-0086` **Stau** (Staus) – verboten: Autobahn · stehen (steh) · Auto (Autos) · Verkehr · Ferien – leicht
+- `tab-fr-0087` **Autobahn** (Autobahnen) – verboten: Auto · schnell · Spur · Raststätte · Straße – leicht
+- `tab-fr-0088` **Ampel** (Ampeln) – verboten: rot · grün · gelb · Kreuzung · Verkehr – leicht
+- `tab-fr-0089` **Zebrastreifen** – verboten: Zebra · Streifen · Fußgänger · Straße · überqueren (überquer) – leicht
+- `tab-fr-0090` **Führerschein** – verboten: fahren (fahr) · Prüfung · Auto · Fahrschule · Lappen – leicht
+- `tab-fr-0091` **Navi** (Navigationsgerät) – verboten: Weg · Karte · Route · Auto · Stimme – leicht
+- `tab-fr-0092` **Wohnmobil** (Wohnwagen) – verboten: wohnen (wohn) · Camping · fahren (fahr) · Auto · Urlaub – leicht
+- `tab-fr-0093` **Schiff** (Schiffe) – verboten: Meer · Kapitän · Hafen · Wasser · Dampfer – leicht
+- `tab-fr-0094` **Fähre** (Fähren) – verboten: Schiff · übersetzen (übersetz) · Auto (Autos) · Insel · Hafen – leicht
+- `tab-fr-0095` **Kreuzfahrt** (Kreuzfahrtschiff) – verboten: Schiff · Meer · Urlaub · Kabine · Hafen – leicht
+- `tab-fr-0096` **Segelboot** (Segeln) – verboten: Segel · Wind · Boot · Wasser · Mast – leicht
+- `tab-fr-0097` **Hotel** (Hotels) – verboten: übernachten (übernacht) · Zimmer · Rezeption · Urlaub · Sterne – leicht
+- `tab-fr-0098` **Strand** (Strände) – verboten: Sand · Meer · Sonne · Urlaub · baden – leicht
+- `tab-fr-0099` **Sandburg** (Sandburgen) – verboten: Sand · Burg · Strand · bauen · Eimer – leicht
+- `tab-fr-0100` **Sonnencreme** (Sonnenschutz) – verboten: Sonne · Creme · eincremen (eincrem) · Sonnenbrand · Lichtschutzfaktor – leicht
+- `tab-fr-0101` **Sonnenbrille** – verboten: Sonne · Brille · Augen · dunkel · Sommer – leicht
+- `tab-fr-0102` **Badehose** (Badeanzug, Bikini) – verboten: baden · Hose · schwimmen (schwimm) · Strand · anziehen (anzieh) – leicht
+- `tab-fr-0103` **Luftmatratze** – verboten: Luft · Matratze · aufblasen (pumpen, aufblas) · Wasser · schwimmen (schwimm) – leicht
+- `tab-fr-0104` **Strandkorb** (Strandkörbe) – verboten: Strand · Korb · Nordsee (Ostsee) · sitzen (sitz) · Wind – leicht
+- `tab-fr-0105` **Postkarte** (Ansichtskarte) – verboten: Karte · Urlaub · schreiben (schreib) · Post · Gruß (Grüße) – leicht
+- `tab-fr-0106` **Souvenir** (Andenken, Mitbringsel) – verboten: Urlaub · mitbringen (mitbring) · Erinnerung · kaufen (kauf) · Reise – leicht
+- `tab-fr-0107` **Reiseführer** – verboten: Reise · Buch · Führer · Sehenswürdigkeiten · Stadt – leicht
+- `tab-fr-0108` **Sehenswürdigkeit** (Sehenswürdigkeiten) – verboten: sehen · Tourist (Touristen) · Stadt · besichtigen (besichtig) · Denkmal – leicht
+- `tab-fr-0109` **Eiffelturm** – verboten: Paris · Turm · Frankreich · Eisen · hoch – leicht
+- `tab-fr-0110` **Brandenburger Tor** – verboten: Berlin · Tor · Quadriga · Mauer · Wahrzeichen – leicht
+- `tab-fr-0111` **Kölner Dom** – verboten: Köln · Kirche · Turm (Türme) · Rhein · gotisch – leicht
+- `tab-fr-0112` **Schloss Neuschwanstein** (Neuschwanstein) – verboten: Schloss · König · Ludwig · Bayern · Disney – leicht
+- `tab-fr-0113` **Freiheitsstatue** – verboten: Freiheit · Statue · New York · Fackel · Amerika – leicht
+- `tab-fr-0114` **Pyramide** (Pyramiden) – verboten: Ägypten · Pharao · Wüste · Spitze · Grab – leicht
+- `tab-fr-0115` **Kamera** (Fotoapparat) – verboten: Foto (Fotos) · Bild (Bilder) · Objektiv · knipsen (knips) · Linse – leicht
+- `tab-fr-0116` **Selfie** (Selfies) – verboten: Foto · selbst · Handy · Kamera · Stick – leicht
+- `tab-fr-0117` **Gitarre** (Gitarren) – verboten: Saite (Saiten) · spielen (spiel) · Instrument · Akkord (Akkorde) · Lagerfeuer – leicht
+- `tab-fr-0118` **Klavier** (Piano, Flügel) – verboten: Taste (Tasten) · schwarz · weiß · Instrument · spielen (spiel) – leicht
+- `tab-fr-0119` **Schlagzeug** – verboten: Trommel (Trommeln) · Stock (Stöcke) · Becken · Band · laut – leicht
+- `tab-fr-0120` **Blockflöte** (Flöte) – verboten: blasen (blas) · Schule · Loch (Löcher) · Instrument · Holz – leicht
+- `tab-fr-0121` **Geige** (Violine) – verboten: Bogen · Saite (Saiten) · Instrument · Orchester · Kinn – leicht
+- `tab-fr-0122` **Trompete** (Trompeten) – verboten: blasen (blas) · Blech · Instrument · laut · Jazz – leicht
+- `tab-fr-0123` **Chor** (Chöre) – verboten: singen (sing) · Stimme (Stimmen) · Gruppe · Kirche · Dirigent – leicht
+- `tab-fr-0124` **Tanzen** (Tanz) – verboten: Musik · bewegen (beweg) · Paar · Tanzschule · Walzer – leicht
+- `tab-fr-0125` **Yoga** – verboten: Matte · dehnen (dehn) · Entspannung · Pose (Übung) · Indien – leicht
+- `tab-fr-0126` **Fitnessstudio** (Gym) – verboten: Fitness · Studio · Geräte · Hantel (Hanteln) · trainieren (trainier) – leicht
+- `tab-fr-0127` **Hantel** (Hanteln) – verboten: Gewicht · heben · Fitnessstudio · Muskel (Muskeln) · Stange – leicht
+- `tab-fr-0128` **Liegestütz** (Liegestütze) – verboten: Arm (Arme) · Boden · Sport · drücken (drück) · hoch – leicht
+- `tab-fr-0129` **Trampolin** – verboten: springen (hüpfen, spring) · Garten · Netz · hoch · Federn – leicht
+- `tab-fr-0130` **Bowling** (Kegeln) – verboten: Kugel · Bahn · Pins (Kegel) · werfen (werf) · Strike – leicht
+- `tab-fr-0131` **Dart** (Darts) – verboten: Pfeil (Pfeile) · Scheibe · werfen (werf) · Kneipe · Punkte – leicht
+- `tab-fr-0132` **Billard** – verboten: Kugel (Kugeln) · Queue · Tisch · Loch (Löcher) · Kneipe – leicht
+- `tab-fr-0133` **Kicker** (Tischfußball) – verboten: Fußball · Tisch · Stange (Stangen) · drehen (dreh) · Kneipe – leicht
+- `tab-fr-0134` **Spielkonsole** (Konsole) – verboten: spielen (spiel) · Videospiel (Spiele) · Controller · Fernseher · Playstation – leicht
+- `tab-fr-0135` **Videospiel** (Computerspiel) – verboten: spielen (spiel) · Konsole · Computer · Level · Controller – leicht
+- `tab-fr-0136` **Fernsehserie** (Serie) – verboten: Folge (Folgen) · Staffel · Fernsehen · schauen (schau) · Streaming – leicht
+- `tab-fr-0137` **Buch** (Bücher) – verboten: lesen · Seite (Seiten) · Autor · Bibliothek · Geschichte – leicht
+- `tab-fr-0138` **Bibliothek** (Bücherei) – verboten: Buch (Bücher) · ausleihen (ausleih) · leise · lesen · Regal – leicht
+- `tab-fr-0139` **Zeitung** (Zeitungen) – verboten: lesen · Nachrichten · Papier · Artikel · morgens – leicht
+- `tab-fr-0140` **Comic** (Comics) – verboten: Bild (Bilder) · Sprechblase (Sprechblasen) · Heft · lesen · Superheld – leicht
+- `tab-fr-0141` **Malen** (Bild) – verboten: Pinsel · Farbe (Farben) · Leinwand · Kunst · zeichnen (zeichn) – leicht
+- `tab-fr-0142` **Stricken** – verboten: Wolle · Nadel (Nadeln) · Masche (Maschen) · Schal · Oma – leicht
+- `tab-fr-0143` **Häkeln** – verboten: Wolle · Nadel · Masche (Maschen) · Faden · Handarbeit – leicht
+- `tab-fr-0144` **Fotoalbum** – verboten: Foto (Fotos) · Album · Erinnerung · einkleben (einkleb) · Seiten – leicht
+- `tab-fr-0145` **Spaziergang** (Spazierengehen) – verboten: gehen · laufen (lauf) · Park · Sonntag · Hund – leicht
+- `tab-fr-0146` **Gassi gehen** (Gassi) – verboten: Hund · gehen · Leine · spazieren (spazier) · Straße – leicht
+- `tab-fr-0147` **Grillparty** – verboten: grillen (grill) · Party · Wurst · Sommer · Garten – leicht
+- `tab-fr-0148` **Biergarten** – verboten: Bier · Garten · Bayern · draußen (drauß) · Kastanie (Kastanien) – leicht
+- `tab-fr-0149` **Stammtisch** – verboten: Tisch · Kneipe · Bier · regelmäßig · Stamm – leicht
+- `tab-fr-0150` **Kneipe** (Bar) – verboten: Bier · trinken (trink) · Theke · Wirt · Abend – leicht
+- `tab-fr-0151` **Restaurant** (Gaststätte) – verboten: essen · Kellner · Speisekarte · Tisch · bestellen (bestell) – leicht
+- `tab-fr-0152` **Trinkgeld** – verboten: Kellner · Geld · Restaurant · geben · Rechnung – leicht
+- `tab-fr-0153` **Speisekarte** – verboten: essen · Restaurant · bestellen (bestell) · Gericht (Gerichte) · Preise – leicht
+- `tab-fr-0154` **Brunch** – verboten: Frühstück · Mittagessen · Sonntag · Buffet · spät – leicht
+- `tab-fr-0155` **Buffet** (Büfett) – verboten: essen · Teller · nehmen (nehm) · Hotel · all you can eat – leicht
+- `tab-fr-0156` **Bundesliga** – verboten: Fußball · Liga · Deutschland · Tabelle · Verein – mittel
+- `tab-fr-0157` **Pokalfinale** (DFB-Pokal) – verboten: Pokal · Finale · Berlin · Fußball · Sieger – mittel
+- `tab-fr-0158` **Eckball** (Ecke) – verboten: Fußball · Corner · Fahne · Kopfball · Flanke – mittel
+- `tab-fr-0159` **Fallrückzieher** – verboten: Fußball · Fall (fallen) · Rücken · Schuss · Tor – mittel
+- `tab-fr-0160` **Kopfball** – verboten: Kopf · Ball · Fußball · Tor · Flanke – mittel
+- `tab-fr-0162` **Fanmeile** (Public Viewing) – verboten: Fan (Fans) · Leinwand · Fußball · draußen (drauß) · gucken (guck) – mittel
+- `tab-fr-0163` **Trikot** (Trikots) – verboten: Fußball · Spieler · Nummer · Hemd · Verein – mittel
+- `tab-fr-0164` **Stadion** (Stadien) – verboten: Fußball · Zuschauer · Arena · Rasen · Tribüne – mittel
+- `tab-fr-0165` **La Ola** (Welle) – verboten: Mexiko · Stadion · Zuschauer · aufstehen (aufsteh) · Arme – mittel
+- `tab-fr-0166` **Olympische Spiele** (Olympia) – verboten: Fackel · Ringe · Medaille (Medaillen) · Sport · vier Jahre – mittel
+- `tab-fr-0167` **Goldmedaille** – verboten: Gold · Medaille · erster · Olympia · Sieger – mittel
+- `tab-fr-0168` **Siegertreppchen** (Podest) – verboten: Sieger · Treppe (Treppchen) · erster (zweiter, dritter) · Medaille · stehen (steh) – mittel
+- `tab-fr-0169` **Staffellauf** (Staffel) – verboten: Stab · laufen (lauf) · Team · übergeben (übergeb) · vier – mittel
+- `tab-fr-0170` **Hürdenlauf** (Hürden) – verboten: Hürde · laufen (lauf) · springen (spring) · Leichtathletik · Bahn – mittel
+- `tab-fr-0171` **Hochsprung** – verboten: hoch · springen (spring) · Latte · Matte · Leichtathletik – mittel
+- `tab-fr-0172` **Weitsprung** – verboten: weit · springen (spring) · Sand · Grube · Anlauf – mittel
+- `tab-fr-0173` **Kugelstoßen** – verboten: Kugel · stoßen (werfen, stoß) · schwer · Leichtathletik · Ring – mittel
+- `tab-fr-0174` **Speerwurf** – verboten: Speer · werfen (werf) · Leichtathletik · weit · Spitze – mittel
+- `tab-fr-0175` **Zehnkampf** – verboten: zehn · Kampf · Disziplin (Disziplinen) · Leichtathletik · Olympia – mittel
+- `tab-fr-0176` **Triathlon** – verboten: drei · schwimmen (schwimm) · Radfahren · laufen (lauf) · Ironman – mittel
+- `tab-fr-0177` **Biathlon** – verboten: Ski · schießen (schieß) · Gewehr · Langlauf · Winter – mittel
+- `tab-fr-0178` **Skispringen** – verboten: Ski · springen (spring) · Schanze · weit · Flug – mittel
+- `tab-fr-0179` **Langlauf** (Skilanglauf) – verboten: Ski · laufen (lauf) · Loipe · Winter · Stöcke – mittel
+- `tab-fr-0180` **Bobfahren** (Bob) – verboten: Eiskanal · Bahn · Schlitten · schnell · anschieben (anschieb) – mittel
+- `tab-fr-0181` **Rodeln** (Rodelbahn) – verboten: Schlitten · Bahn · Schnee · Berg · Winter – mittel
+- `tab-fr-0182` **Eiskunstlauf** – verboten: Eis · Kunst · Schlittschuh · Pirouette (Sprung) · Kür – mittel
+- `tab-fr-0183` **Sessellift** (Skilift) – verboten: Lift · Sessel · Ski · Berg · hoch – mittel
+- `tab-fr-0184` **Après-Ski** – verboten: Ski · Party · Hütte · nach · Alm – mittel
+- `tab-fr-0185` **Hüttenzauber** (Berghütte) – verboten: Hütte · Berg · Alm · Wandern · übernachten (übernacht) – mittel
+- `tab-fr-0186` **Gipfelkreuz** – verboten: Gipfel · Kreuz · Berg · oben · Wandern – mittel
+- `tab-fr-0187` **Klettersteig** – verboten: klettern (kletter) · Seil · Berg · Steig · Sicherung – mittel
+- `tab-fr-0188` **Bergsteigen** (Bergsteiger) – verboten: Berg · steigen (steig) · klettern (kletter) · Gipfel · Seil – mittel
+- `tab-fr-0189` **Bouldern** – verboten: klettern (kletter) · Halle · Wand · Griff (Griffe) · ohne Seil (Seil) – mittel
+- `tab-fr-0190` **Paragliding** (Gleitschirm) – verboten: fliegen (flieg) · Schirm · Berg · Wind · Luft – mittel
+- `tab-fr-0191` **Fallschirmspringen** (Fallschirm) – verboten: springen (spring) · Flugzeug · Schirm · fallen (fall) · Luft – mittel
+- `tab-fr-0192` **Bungee-Jumping** (Bungee) – verboten: springen (spring) · Seil · Brücke · Gummi · Mut – mittel
+- `tab-fr-0193` **Tauchen** (Taucher) – verboten: Wasser · Flasche · Meer · unter · Brille – mittel
+- `tab-fr-0194` **Schnorcheln** (Schnorchel) – verboten: Rohr · Wasser · Maske · Taucherbrille · atmen – mittel
+- `tab-fr-0195` **Surfen** (Surfbrett) – verboten: Welle (Wellen) · Brett · Meer · Wasser · Strand – mittel
+- `tab-fr-0196` **Kanu** (Kajak) – verboten: Paddel · Boot · Fluss · Wasser · paddeln (paddel) – mittel
+- `tab-fr-0197` **Tretboot** – verboten: treten (tret) · Boot · See · Pedal (Pedale) · Schwan – mittel
+- `tab-fr-0198` **Ruderboot** (Rudern) – verboten: Ruder · Boot · Wasser · See · Achter – mittel
+- `tab-fr-0199` **Hausboot** – verboten: Haus · Boot · wohnen (wohn) · Kanal · Urlaub – mittel
+- `tab-fr-0200` **Leuchtturm** (Leuchttürme) – verboten: Licht · Turm · Meer · Küste · Schiff (Schiffe) – mittel
+- `tab-fr-0201` **Wattwanderung** – verboten: Watt · Nordsee · Ebbe · Schlick · Wanderung – mittel
+- `tab-fr-0202` **Ebbe und Flut** (Gezeiten) – verboten: Ebbe · Flut · Meer · Wasser · Mond – mittel
+- `tab-fr-0203` **Jugendherbergsausweis** (Herbergsausweis) – verboten: Jugendherberge · Ausweis · übernachten (übernacht) · Karte · Mitglied – mittel
+- `tab-fr-0204` **Campingplatz** – verboten: Camping · Zelt · Platz · Wohnwagen · Urlaub – mittel
+- `tab-fr-0205` **Ferienwohnung** (FeWo) – verboten: Ferien · Wohnung · mieten (miet) · Urlaub · Vermieter – mittel
+- `tab-fr-0206` **All inclusive** – verboten: alles · inklusive · Hotel · Urlaub · Essen – mittel
+- `tab-fr-0207` **Pauschalreise** – verboten: Reise · Pauschal · Reisebüro · Hotel · Flug – mittel
+- `tab-fr-0208` **Reisebüro** – verboten: Reise · Büro · buchen (buch) · Urlaub · Katalog – mittel
+- `tab-fr-0209` **Last Minute** (Last-Minute-Reise) – verboten: letzte · Minute · Reise · billig · kurzfristig – mittel
+- `tab-fr-0210` **Rucksacktour** (Backpacking) – verboten: Rucksack · reisen (reis) · Hostel · billig · Welt – mittel
+- `tab-fr-0211` **Interrail** – verboten: Zug · Europa · reisen (reis) · Ticket · Bahn – mittel
+- `tab-fr-0212` **Jetlag** – verboten: Zeit · Zeitzone (Zeitverschiebung) · müde · Flug · schlafen (schlaf) – mittel
+- `tab-fr-0213` **Handgepäck** – verboten: Hand · Gepäck · Flugzeug · Koffer · Kilo – mittel
+- `tab-fr-0214` **Sicherheitskontrolle** – verboten: Sicherheit · Kontrolle · Flughafen · Scanner · Flüssigkeit – mittel
+- `tab-fr-0215` **Gepäckband** – verboten: Gepäck · Band · Koffer · Flughafen · warten (wart) – mittel
+- `tab-fr-0216` **Bordkarte** (Boarding Pass) – verboten: Bord · Karte · Flugzeug · Sitzplatz · Gate – mittel
+- `tab-fr-0217` **Notausgang** – verboten: Not · Ausgang · grün · Flugzeug · Schild – mittel
+- `tab-fr-0218` **Schwimmweste** – verboten: schwimmen (schwimm) · Weste · Wasser · aufblasen (aufblas) · Notfall – mittel
+- `tab-fr-0219` **Turbulenzen** – verboten: Flugzeug · wackeln (wackel) · Luft · Pilot · anschnallen (anschnall) – mittel
+- `tab-fr-0220` **Duty Free** – verboten: zollfrei · Flughafen · Laden · Parfüm · billig – mittel
+- `tab-fr-0221` **Zoll** – verboten: Grenze · Steuer · Flughafen · anmelden (anmeld) · Beamter – mittel
+- `tab-fr-0222` **Visum** (Visa) – verboten: Pass · Einreise · Botschaft · Antrag · Land – mittel
+- `tab-fr-0223` **Wechselkurs** – verboten: Geld · Währung · wechseln (wechsel) · Euro · Bank – mittel
+- `tab-fr-0224` **Schlafwagen** (Liegewagen) – verboten: schlafen (schlaf) · Wagen · Zug · Nacht · Bett – mittel
+- `tab-fr-0225` **Bahncard** – verboten: Bahn · Karte · Rabatt · Prozent · Zug – mittel
+- `tab-fr-0226` **Verspätung** (Verspätungen) – verboten: spät · Zug · warten (wart) · Minuten · Bahn – mittel
+- `tab-fr-0227` **Schienenersatzverkehr** – verboten: Schiene (Schienen) · Ersatz · Bus · Bahn · Baustelle – mittel
+- `tab-fr-0228` **Raststätte** (Rasthof) – verboten: Autobahn · Pause · rasten (rast) · Toilette · Tankstelle – mittel
+- `tab-fr-0229` **Mautstelle** (Maut) – verboten: Geld · Autobahn · bezahlen (bezahl) · Schranke · Österreich (Frankreich) – mittel
+- `tab-fr-0231` **Mietwagen** (Leihwagen) – verboten: mieten (miet) · Auto · Urlaub · Verleih · Flughafen – mittel
+- `tab-fr-0232` **Fahrradverleih** (Leihfahrrad) – verboten: Fahrrad · leihen (leih) · mieten (miet) · Station · Stadt – mittel
+- `tab-fr-0233` **E-Scooter** (Elektroroller) – verboten: Roller · Strom · Elektro · App · Stadt – mittel
+- `tab-fr-0234` **Tandem** – verboten: Fahrrad · zwei · zu zweit · treten (tret) · hintereinander – mittel
+- `tab-fr-0235` **Einrad** – verboten: Rad · eins · Zirkus · balancieren (balancier) · Sattel – mittel
+- `tab-fr-0236` **Tretroller** (Roller, Cityroller) – verboten: Rad (Räder) · treten (tret) · Kinder · Lenker · fahren (fahr) – mittel
+- `tab-fr-0237` **Seifenkiste** – verboten: Seife · Kiste · Rennen · bauen · Berg – mittel
+- `tab-fr-0238` **Autoscooter** – verboten: Auto · stoßen (stoß) · Kirmes · fahren (fahr) · Chip – mittel
+- `tab-fr-0239` **Geisterbahn** – verboten: Geist (Geister) · Bahn · Kirmes · Angst · dunkel – mittel
+- `tab-fr-0240` **Spiegelkabinett** (Spiegellabyrinth) – verboten: Spiegel · Labyrinth · Kirmes · Bild · verzerrt – mittel
+- `tab-fr-0241` **Losbude** (Tombola) – verboten: Los (Lose) · gewinnen (gewinn) · Preis (Preise) · Niete · ziehen (zieh) – mittel
+- `tab-fr-0242` **Schießbude** – verboten: schießen (schieß) · Gewehr · Kirmes · Rose (Rosen) · zielen (ziel) – mittel
+- `tab-fr-0243` **Dosenwerfen** – verboten: Dose (Dosen) · werfen (werf) · Ball · umwerfen (umwerf) · Kirmes – mittel
+- `tab-fr-0244` **Weihnachtsmarkt** – verboten: Weihnachten · Markt · Glühwein · Stand (Stände) · Dezember – mittel
+- `tab-fr-0245` **Glühwein** – verboten: Wein · warm · Weihnachtsmarkt · Zimt · Tasse – mittel
+- `tab-fr-0246` **Feuerwerk** – verboten: Silvester · Rakete (Raketen) · bunt · Himmel · knallen (knall) – mittel
+- `tab-fr-0247` **Laternenumzug** (Sankt Martin, Martinsumzug) – verboten: Laterne (Laternen) · Martin · Umzug · Kinder · singen (sing) – mittel
+- `tab-fr-0248` **Maibaum** – verboten: Mai · Baum · aufstellen (aufstell) · Bayern · Kranz – mittel
+- `tab-fr-0249` **Schützenfest** – verboten: Schützen · Fest · König · schießen (schieß) · Verein – mittel
+- `tab-fr-0250` **Straßenfest** – verboten: Straße · Fest · Nachbarn · feiern (feier) · Stände – mittel
+- `tab-fr-0251` **Flohmarkt** (Trödelmarkt) – verboten: Floh · Markt · gebraucht · verkaufen (verkauf) · Stand – mittel
+- `tab-fr-0252` **Museum** (Museen) – verboten: Ausstellung · Kunst · Bild (Bilder) · besichtigen (besichtig) · Eintritt – mittel
+- `tab-fr-0253` **Planetarium** – verboten: Sterne · Kuppel · Himmel · Weltall · Projektion – mittel
+- `tab-fr-0254` **Aquarium** (Aquarien) – verboten: Fisch (Fische) · Wasser · Glas · Becken · Zoo – mittel
+- `tab-fr-0255` **Escape Room** – verboten: Raum · Rätsel · fliehen (ausbrechen, flieh) · Team · Zeit – mittel
+- `tab-fr-0256` **Lasertag** – verboten: Laser · schießen (schieß) · Team · dunkel · Weste – mittel
+- `tab-fr-0257` **Paintball** – verboten: Farbe · schießen (schieß) · Kugel (Kugeln) · Team · Maske – mittel
+- `tab-fr-0258` **Kartbahn** (Gokart, Go-Kart) – verboten: Kart · fahren (fahr) · Bahn · Rennen · schnell – mittel
+- `tab-fr-0259` **Kegelbahn** (Kegelabend) – verboten: Kegel · Kugel · Bahn · Verein · Abend – mittel
+- `tab-fr-0260` **Spieleabend** – verboten: Spiel (Spiele) · Abend · Freunde · Brettspiel · Karten – mittel
+- `tab-fr-0261` **Brettspiel** (Gesellschaftsspiel) – verboten: Brett · Spiel · Würfel · Figur (Figuren) · Abend – mittel
+- `tab-fr-0262` **Siedler von Catan** (Catan) – verboten: Siedler · Insel · Rohstoff (Rohstoffe) · Schaf (Schafe) · Brettspiel – mittel
+- `tab-fr-0263` **Uno** – verboten: Karte (Karten) · rufen · Farbe (Farben) · Kartenspiel · Aussetzen – mittel
+- `tab-fr-0264` **Skat** – verboten: Karte (Karten) · drei · reizen (reiz) · Bube (Buben) · Kartenspiel – mittel
+- `tab-fr-0265` **Doppelkopf** – verboten: Karte (Karten) · vier · Dame (Damen) · Kartenspiel · Kopf – mittel
+- `tab-fr-0266` **Poker** – verboten: Karte (Karten) · bluffen (bluff) · Chips · Casino · setzen (setz) – mittel
+- `tab-fr-0267` **Roulette** – verboten: Kugel · rot · schwarz · Casino · Rad – mittel
+- `tab-fr-0268` **Lotto** – verboten: Zahl (Zahlen) · Sechs · Gewinn · Ziehung · Schein – mittel
+- `tab-fr-0269` **Tamagotchi** – verboten: Ei · Tier · elektronisch · füttern (fütter) · Japan – mittel
+- `tab-fr-0270` **Zauberwürfel** (Rubiks Cube) – verboten: Würfel · drehen (dreh) · Farbe (Farben) · Rubik · lösen – mittel
+- `tab-fr-0271` **Jenga** – verboten: Turm · Klotz (Klötze) · Holz · ziehen (zieh) · umfallen (umfall) – mittel
+- `tab-fr-0272` **Twister** – verboten: Matte · Kreis (Kreise) · Farbe (Farben) · Hand (Hände) · verknoten (verknot) – mittel
+- `tab-fr-0273` **Activity** – verboten: zeichnen (zeichn) · erklären (erklär) · pantomime · Spiel · Begriff – mittel
+- `tab-fr-0274` **Pantomime** – verboten: Gesten (Geste) · ohne Worte (Worte) · spielen (spiel) · stumm · darstellen (darstell) – mittel
+- `tab-fr-0275` **Stille Post** – verboten: still · Post · flüstern (flüster) · Ohr · weitersagen (weitersag) – mittel
+- `tab-fr-0276` **Flaschendrehen** – verboten: Flasche · drehen (dreh) · küssen (küss) · Party · Wahrheit – mittel
+- `tab-fr-0277` **Wahrheit oder Pflicht** – verboten: Wahrheit · Pflicht · Spiel · Party · Frage – mittel
+- `tab-fr-0278` **Wer bin ich** – verboten: Zettel · Stirn · raten · Person · Ja (Nein) – mittel
+- `tab-fr-0279` **Ich sehe was, was du nicht siehst** – verboten: sehen · Farbe · raten · Spiel · Kinder – mittel
+- `tab-fr-0280` **Schiffe versenken** – verboten: Schiff (Schiffe) · versenken (versenk) · Kästchen · Treffer · Feld – mittel
+- `tab-fr-0281` **Galgenmännchen** – verboten: Galgen · Männchen · Buchstabe (Buchstaben) · raten · Wort – mittel
+- `tab-fr-0282` **Stadt, Land, Fluss** – verboten: Stadt · Land · Fluss · Buchstabe · Kategorie – mittel
+- `tab-fr-0283` **Topfpflanze** – verboten: Topf · Pflanze · gießen (gieß) · Zimmer · grün – mittel
+- `tab-fr-0284` **Podcast** (Podcasts) – verboten: hören · Folge (Folgen) · Audio · Episode · Mikrofon – mittel
+- `tab-fr-0285` **Hörbuch** (Hörbücher) – verboten: hören · Buch · vorlesen (vorles) · Sprecher · CD – mittel
+- `tab-fr-0286` **Streamingdienst** (Streaming) – verboten: Netflix · Serie (Serien) · Film (Filme) · Abo · online – mittel
+- `tab-fr-0287` **Binge-Watching** (Bingewatching) – verboten: Serie (Serien) · Folge (Folgen) · am Stück (Stück) · Netflix · Nacht – mittel
+- `tab-fr-0288` **Kinokarte** (Kinoticket) – verboten: Kino · Karte · Ticket · Film · Platz – mittel
+- `tab-fr-0289` **Spoiler** (spoilern) – verboten: verraten (verrat) · Ende · Film · Serie · Überraschung – mittel
+- `tab-fr-0290` **Abspann** (Nachspann) – verboten: Film · Ende · Namen · Musik · Credits – mittel
+- `tab-fr-0291` **Abstoß** – verboten: Fußball · Torwart · Strafraum · schießen (schieß) · Linie – schwer
+- `tab-fr-0292` **Viererkette** – verboten: vier · Kette · Abwehr · Verteidigung · Fußball – schwer
+- `tab-fr-0293` **Doppelpass** – verboten: doppelt (zwei) · Pass · Fußball · zuspielen (zuspiel) · schnell – schwer
+- `tab-fr-0294` **Nachspielzeit** – verboten: nach · spielen (spiel) · Zeit · Schiedsrichter · Minuten – schwer
+- `tab-fr-0295` **Elfmeterschießen** – verboten: Elfmeter · schießen (schieß) · Unentschieden · Torwart · fünf – schwer
+- `tab-fr-0296` **Golden Goal** (Silver Goal) – verboten: Tor · Gold (golden) · Verlängerung · Fußball · entscheiden (entscheid) – schwer
+- `tab-fr-0297` **Videobeweis** (Videoassistent, VAR) – verboten: Video · Beweis · Schiedsrichter · Bildschirm · Tor – schwer
+- `tab-fr-0298` **Relegation** – verboten: Abstieg · Aufstieg · Liga · Spiel (Spiele) · Saison – schwer
+- `tab-fr-0299` **Transferfenster** (Wechselfrist) – verboten: Transfer · Fenster · Spieler · wechseln (wechsel) · Verein – schwer
+- `tab-fr-0300` **Satzball** (Matchball) – verboten: Satz · Ball · Tennis · Punkt · gewinnen (gewinn) – schwer
+- `tab-fr-0301` **Aufschlag** – verboten: Tennis · Ball · schlagen (schlag) · Volleyball · Beginn – schwer
+- `tab-fr-0302` **Tie-Break** (Tiebreak) – verboten: Tennis · Satz · Gleichstand · Punkt · Entscheidung – schwer
+- `tab-fr-0303` **Birdie** – verboten: Golf · Vogel · Par · Schlag · Loch – schwer
+- `tab-fr-0304` **Handicap** – verboten: Golf · Behinderung · Nachteil · Vorgabe · Zahl – schwer
+- `tab-fr-0305` **Halfpipe** – verboten: Skateboard · Rampe · Snowboard · Trick · steil – schwer
+- `tab-fr-0306` **Purzelbaum** (Rolle vorwärts) – verboten: Rolle · Turnen · Boden · Matte · Kopf – schwer
+- `tab-fr-0307` **Bodenturnen** – verboten: Boden · Turnen · Matte · Rolle · Rad – schwer
+- `tab-fr-0308` **Stufenbarren** – verboten: Barren · Turnen · Holm (Holme) · Stufe · Frauen – schwer
+- `tab-fr-0309` **Seitpferd** (Pauschenpferd) – verboten: Pferd · Turnen · Pausche (Pauschen) · schwingen (schwing) · Bock – schwer
+- `tab-fr-0310` **Synchronschwimmen** – verboten: synchron · schwimmen (schwimm) · Wasser · Klammer · Ballett – schwer
+- `tab-fr-0311` **Sportabzeichen** – verboten: Sport · Abzeichen · Prüfung · Gold · Leistung – schwer
+- `tab-fr-0312` **Bundesjugendspiele** – verboten: Bund · Jugend · Spiele · Urkunde · Schule – schwer
+- `tab-fr-0313` **Ehrenurkunde** (Siegerurkunde) – verboten: Ehre · Urkunde · Bundesjugendspiele · Punkte · Schule – schwer
+- `tab-fr-0314` **Wandertag** – verboten: wandern (wander) · Tag · Schule · Klasse · Ausflug – schwer
+- `tab-fr-0315` **Kaffeefahrt** – verboten: Kaffee · Fahrt · Bus · Rentner · verkaufen (verkauf) – schwer
+- `tab-fr-0318` **Ballermann** – verboten: Mallorca · Party · Sangria · Strand · Eimer – schwer
+- `tab-fr-0319` **Bettenburg** – verboten: Hotel (Hotels) · Bett (Betten) · groß · Hochhaus · Strand – schwer
+- `tab-fr-0320` **Liegestuhl** (Sonnenliege) – verboten: liegen (lieg) · Stuhl · Strand · Handtuch · Pool – schwer
+- `tab-fr-0321` **Handtuchreservierung** – verboten: Handtuch · reservieren (reservier) · Liege · morgens · Pool – schwer
+- `tab-fr-0322` **Animateur** (Animation) – verboten: Hotel · Spiel (Spiele) · Urlaub · unterhalten (unterhalt) · Programm – schwer
+- `tab-fr-0323` **Reiserücktrittsversicherung** – verboten: Reise · Rücktritt · Versicherung · stornieren (stornier) · krank – schwer
+- `tab-fr-0324` **Overtourism** (Massentourismus) – verboten: Tourist (Touristen) · viel (viele) · Massen · Venedig · voll – schwer
+- `tab-fr-0325` **Couchsurfing** – verboten: Couch · surfen (surf) · übernachten (übernacht) · kostenlos · Fremde – schwer
+- `tab-fr-0326` **Glamping** – verboten: Camping · Luxus · Zelt · Glamour · Natur – schwer
+- `tab-fr-0327` **Roadtrip** – verboten: Straße · Reise · Auto · USA · fahren (fahr) – schwer
+- `tab-fr-0328` **Sternwarte** – verboten: Stern (Sterne) · Teleskop · Himmel · Nacht · beobachten (beobacht) – schwer
+- `tab-fr-0329` **Mittelaltermarkt** – verboten: Mittelalter · Markt · Ritter · Met · Kostüm – schwer
+- `tab-fr-0330` **Freilichtbühne** – verboten: frei · Licht · Bühne · Theater · draußen (drauß) – schwer
+- `tab-fr-0331` **Weinprobe** – verboten: Wein · probieren (probier) · Winzer · schmecken (schmeck) · Glas – schwer
+- `tab-fr-0332` **Autokorso** (Korso) – verboten: Auto (Autos) · hupen (Hupe) · Fahne (Fahnen) · Sieg · Straße – schwer
+- `tab-fr-0333` **Geocaching** – verboten: GPS · Schatz · Dose · suchen (such) · Koordinaten – schwer
+
+## Natur, Tiere & Wissen (`natur-wissen`, 348 Karten: 135 leicht, 148 mittel, 65 schwer)
+
+**Unsicher:**
+
+- `tab-nw-0164` **Rabe** (Raben, Krähe) – verboten: schwarz · Vogel · krächzen (krächz) · schlau · Galgen – mittel  
+  _Anmerkung: Rabe und Krähe sind biologisch verschieden; Krähe als richtige Antwort ok?_
+- `tab-nw-0189` **Hurrikan** (Orkan, Taifun) – verboten: Sturm · Wind · Wirbel · Amerika · stark – mittel  
+  _Anmerkung: Hurrikan, Orkan und Taifun sind fachlich verschieden; als Varianten ok?_
+- `tab-nw-0310` **Biosphärenreservat** – verboten: Natur · Schutz · Gebiet · UNESCO · Reservat – schwer  
+  _Anmerkung: Sehr schwer zu erklären; streichen?_
+- `tab-nw-0321` **Gezeitenkraftwerk** – verboten: Gezeiten · Ebbe · Flut · Strom · Meer – schwer  
+  _Anmerkung: In Deutschland kaum bekannt; Schwierigkeit prüfen_
+- `tab-nw-0328` **Hebelgesetz** – verboten: Hebel · Gesetz · Kraft · Archimedes · Physik – schwer  
+  _Anmerkung: Nahe an der Karte Hebel; eine der beiden streichen?_
+
+**Alle übrigen:**
+
+- `tab-nw-0001` **Hund** (Hunde) – verboten: bellen (bell) · Haustier · Gassi · Leine · Knochen – leicht
+- `tab-nw-0002` **Katze** (Katzen) – verboten: miauen (miau) · Haustier · Maus · schnurren (schnurr) · Kater – leicht
+- `tab-nw-0003` **Pferd** (Pferde) – verboten: reiten (reit) · Stall · Hufe (Huf) · wiehern (wieher) · Sattel – leicht
+- `tab-nw-0004` **Kuh** (Kühe) – verboten: Milch · muhen · Weide · Stall · Bauernhof – leicht
+- `tab-nw-0005` **Schwein** (Schweine) – verboten: Ferkel · grunzen (grunz) · rosa · Stall · Schnitzel – leicht
+- `tab-nw-0006` **Schaf** (Schafe) – verboten: Wolle · Lamm · mähen (blöken) · Herde · Schäfer – leicht
+- `tab-nw-0007` **Ziege** (Ziegen) – verboten: meckern (mecker) · Bock · Milch · Käse · Hörner – leicht
+- `tab-nw-0008` **Huhn** (Hühner) – verboten: Ei (Eier) · gackern (gacker) · Hahn · Feder (Federn) · Stall – leicht
+- `tab-nw-0009` **Hahn** (Hähne) – verboten: krähen (kräh) · Huhn (Hühner) · Morgen · Kamm · Feder – leicht
+- `tab-nw-0010` **Ente** (Enten) – verboten: quaken (quak) · Teich · schwimmen (schwimm) · Vogel · Schnabel – leicht
+- `tab-nw-0011` **Gans** (Gänse) – verboten: Martin (Martinsgans) · Weihnachten · Vogel · schnattern (schnatter) · Feder (Federn) – leicht
+- `tab-nw-0012` **Hase** (Hasen) – verboten: Ohr (Ohren) · Ostern · hoppeln (hoppel) · Möhre (Karotte) · Kaninchen – leicht
+- `tab-nw-0013` **Kaninchen** – verboten: Hase · Stall · Ohren · Haustier · Möhre (Karotte) – leicht
+- `tab-nw-0014` **Meerschweinchen** – verboten: Meer · Schwein · Haustier · Käfig · quieken (quiek) – leicht
+- `tab-nw-0015` **Hamster** – verboten: Backen (Hamsterbacke) · Rad (Laufrad) · Käfig · Haustier · Nager – leicht
+- `tab-nw-0016` **Maus** (Mäuse) – verboten: Käse · Falle · Katze · piepsen (pieps) · klein – leicht
+- `tab-nw-0017` **Ratte** (Ratten) – verboten: Nager · Kanal · Schwanz · Maus · Pest – leicht
+- `tab-nw-0018` **Igel** – verboten: Stachel (Stacheln) · Herbst · Laub · Winterschlaf · rollen (Kugel, roll) – leicht
+- `tab-nw-0019` **Eichhörnchen** – verboten: Nuss (Nüsse) · Baum · Schwanz · rot · klettern (kletter) – leicht
+- `tab-nw-0020` **Fuchs** (Füchse) – verboten: rot · schlau · Wald · Schwanz · Gans – leicht
+- `tab-nw-0021` **Wolf** (Wölfe) – verboten: heulen (heul) · Rudel · Rotkäppchen · Wald · Hund – leicht
+- `tab-nw-0022` **Bär** (Bären) – verboten: Winterschlaf · Honig · braun · groß · Teddy – leicht
+- `tab-nw-0023` **Hirsch** (Hirsche) – verboten: Geweih · Wald · Reh · röhren (röhr) · Brunft – leicht
+- `tab-nw-0024` **Reh** (Rehe) – verboten: Bambi · Wald · Hirsch · scheu · Kitz – leicht
+- `tab-nw-0025` **Wildschwein** (Wildschweine) – verboten: Schwein · Wald · Keiler · Frischling (Frischlinge) · wühlen (wühl) – leicht
+- `tab-nw-0026` **Elefant** (Elefanten) – verboten: Rüssel · groß · grau · Afrika · Stoßzahn (Stoßzähne) – leicht
+- `tab-nw-0027` **Giraffe** (Giraffen) – verboten: Hals · lang · Afrika · Flecken · groß – leicht
+- `tab-nw-0028` **Löwe** (Löwen) – verboten: König · Mähne · brüllen (brüll) · Afrika · Katze – leicht
+- `tab-nw-0029` **Tiger** – verboten: Streifen · Katze · Asien · gestreift · orange – leicht
+- `tab-nw-0030` **Zebra** (Zebras) – verboten: Streifen · schwarz · weiß · Afrika · Pferd – leicht
+- `tab-nw-0031` **Affe** (Affen) – verboten: Banane (Bananen) · klettern (kletter) · Urwald (Dschungel) · Schimpanse · Baum – leicht
+- `tab-nw-0032` **Krokodil** (Krokodile) – verboten: Zähne · Fluss · grün · Reptil · Maul – leicht
+- `tab-nw-0033` **Schlange** (Schlangen) – verboten: zischen (zisch) · Gift · lang · Reptil · kriechen (kriech) – leicht
+- `tab-nw-0034` **Schildkröte** (Schildkröten) – verboten: Panzer · langsam · Reptil · alt · Kröte – leicht
+- `tab-nw-0035` **Frosch** (Frösche) – verboten: quaken (quak) · grün · Teich · springen (hüpfen, spring) · Kaulquappe – leicht
+- `tab-nw-0036` **Pinguin** (Pinguine) – verboten: Eis · Antarktis · watscheln (watschel) · Frack · Vogel – leicht
+- `tab-nw-0037` **Eisbär** (Eisbären) – verboten: weiß · Eis · Bär · Arktis · Nordpol – leicht
+- `tab-nw-0038` **Delfin** (Delphin, Delfine) – verboten: Meer · schlau · Flosse · springen (spring) · Säugetier – leicht
+- `tab-nw-0039` **Wal** (Wale) – verboten: Meer · groß · Fontäne · Blauwal · Säugetier – leicht
+- `tab-nw-0040` **Hai** (Haie) – verboten: Zähne · Meer · Flosse · gefährlich · Fisch – leicht
+- `tab-nw-0041` **Krake** (Oktopus, Tintenfisch) – verboten: Arm (Arme) · acht · Tinte · Meer · Saugnapf (Saugnäpfe) – leicht
+- `tab-nw-0042` **Qualle** (Quallen) – verboten: Meer · glibberig · nesseln (nessel) · durchsichtig · Strand – leicht
+- `tab-nw-0043` **Seestern** (Seesterne) – verboten: Stern · Meer · fünf · Arm (Arme) · Strand – leicht
+- `tab-nw-0044` **Krebs** (Krebse, Krabbe) – verboten: Schere (Scheren) · Meer · rot · seitwärts · Panzer – leicht
+- `tab-nw-0045` **Muschel** (Muscheln) – verboten: Meer · Strand · Schale · Perle · sammeln (sammel) – leicht
+- `tab-nw-0046` **Goldfisch** (Goldfische) – verboten: Gold · Fisch · Glas · Aquarium · orange – leicht
+- `tab-nw-0047` **Papagei** (Papageien) – verboten: bunt · sprechen (nachsprechen, sprech) · Vogel · Feder (Federn) · Pirat – leicht
+- `tab-nw-0048` **Eule** (Eulen) – verboten: Nacht · Vogel · weise · Uhu · Augen – leicht
+- `tab-nw-0049` **Adler** – verboten: Vogel · Wappen · fliegen (flieg) · Raubvogel · Krallen – leicht
+- `tab-nw-0050` **Storch** (Störche) – verboten: Baby (Babys) · Nest · Vogel · klappern (klapper) · Frosch – leicht
+- `tab-nw-0051` **Specht** (Spechte) – verboten: Baum · klopfen (hämmern, klopf) · Vogel · Schnabel · Holz – leicht
+- `tab-nw-0052` **Taube** (Tauben) – verboten: Vogel · Stadt · gurren (gurr) · Frieden · Brief – leicht
+- `tab-nw-0053` **Spatz** (Spatzen, Sperling) – verboten: Vogel · klein · braun · Dach · piepen (piep) – leicht
+- `tab-nw-0054` **Schwan** (Schwäne) – verboten: weiß · Hals · See · Vogel · Ballett – leicht
+- `tab-nw-0055` **Schmetterling** (Schmetterlinge) – verboten: Raupe · Flügel · bunt · fliegen (flieg) · Blume – leicht
+- `tab-nw-0056` **Raupe** (Raupen) – verboten: Schmetterling · kriechen (kriech) · Blatt (Blätter) · Kokon · Nimmersatt – leicht
+- `tab-nw-0057` **Biene** (Bienen) – verboten: Honig · summen (summ) · Stachel · Wabe · Imker – leicht
+- `tab-nw-0058` **Wespe** (Wespen) – verboten: stechen (Stich, stech) · gelb · schwarz · Kuchen · Sommer – leicht
+- `tab-nw-0059` **Ameise** (Ameisen) – verboten: Haufen · klein · fleißig · Königin · krabbeln (krabbel) – leicht
+- `tab-nw-0060` **Marienkäfer** – verboten: Käfer · rot · Punkt (Punkte) · Glück · schwarz – leicht
+- `tab-nw-0061` **Spinne** (Spinnen) – verboten: Netz · acht · Bein (Beine) · Faden · krabbeln (krabbel) – leicht
+- `tab-nw-0062` **Mücke** (Mücken, Schnake) – verboten: stechen (Stich, stech) · jucken (juck) · Sommer · Blut · summen (summ) – leicht
+- `tab-nw-0063` **Fliege** (Fliegen) – verboten: summen (summ) · Fenster · Insekt · Klatsche · Mist – leicht
+- `tab-nw-0064` **Regenwurm** (Regenwürmer) – verboten: Regen · Wurm · Erde · Boden · Vogel – leicht
+- `tab-nw-0065` **Schnecke** (Schnecken) – verboten: langsam · Haus · Schleim · Salat · kriechen (kriech) – leicht
+- `tab-nw-0066` **Dinosaurier** (Dino) – verboten: ausgestorben (ausgestorb) · Urzeit · T-Rex · Saurier · Fossil – leicht
+- `tab-nw-0067` **Baum** (Bäume) – verboten: Blatt (Blätter) · Stamm · Wald · Ast (Äste) · Wurzel – leicht
+- `tab-nw-0068` **Wald** (Wälder) – verboten: Baum (Bäume) · Förster · grün · Pilze · Natur – leicht
+- `tab-nw-0069` **Tanne** (Tannen) – verboten: Nadel (Nadeln) · Weihnachten · Baum · grün · Zapfen – leicht
+- `tab-nw-0070` **Eiche** (Eichen) – verboten: Baum · Eichel (Eicheln) · Blatt · Holz · alt – leicht
+- `tab-nw-0071` **Blume** (Blumen) – verboten: Blüte · Duft · Garten · Strauß · Biene – leicht
+- `tab-nw-0072` **Rose** (Rosen) – verboten: rot · Dorn (Dornen) · Blume · Liebe · Duft – leicht
+- `tab-nw-0073` **Sonnenblume** (Sonnenblumen) – verboten: Sonne · gelb · Kern (Kerne) · Blume · groß – leicht
+- `tab-nw-0074` **Gänseblümchen** – verboten: Gans · Blume · weiß · Wiese · klein – leicht
+- `tab-nw-0075` **Löwenzahn** (Pusteblume) – verboten: Löwe · Zahn · gelb · pusten (pust) · Wiese – leicht
+- `tab-nw-0076` **Kaktus** (Kakteen) – verboten: Stachel (Stacheln) · Wüste · Pflanze · trocken (trock) · grün – leicht
+- `tab-nw-0077` **Pilz** (Pilze) – verboten: Wald · sammeln (sammel) · giftig · Hut · Fliegenpilz – leicht
+- `tab-nw-0078` **Gras** (Gräser) – verboten: grün · Wiese · Rasen · mähen · Halm – leicht
+- `tab-nw-0079` **Blatt** (Blätter) – verboten: Baum · grün · Herbst · fallen (fall) · Laub – leicht
+- `tab-nw-0080` **Wurzel** (Wurzeln) – verboten: Baum · Erde · Pflanze · unten · Wasser – leicht
+- `tab-nw-0081` **Sonne** – verboten: hell · warm · Stern · Himmel · scheinen (schein) – leicht
+- `tab-nw-0082` **Mond** – verboten: Nacht · Himmel · Vollmond · Erde · Astronaut – leicht
+- `tab-nw-0083` **Stern** (Sterne) – verboten: Himmel · Nacht · leuchten (leucht) · Sonne · funkeln (funkel) – leicht
+- `tab-nw-0084` **Regenbogen** – verboten: Regen · Farbe (Farben) · bunt · Bogen · Himmel – leicht
+- `tab-nw-0085` **Gewitter** – verboten: Blitz · Donner · Regen · Sturm · Wolke (Wolken) – leicht
+- `tab-nw-0086` **Blitz** (Blitze) – verboten: Gewitter · Donner · Strom · hell · einschlagen (einschlag) – leicht
+- `tab-nw-0087` **Wolke** (Wolken) – verboten: Himmel · weiß · Regen · grau · schweben (schweb) – leicht
+- `tab-nw-0088` **Regen** – verboten: nass · Wasser · Wolke (Wolken) · Schirm · tropfen (tropf) – leicht
+- `tab-nw-0089` **Schnee** – verboten: weiß · kalt · Winter · Flocke (Flocken) · Schneemann – leicht
+- `tab-nw-0090` **Nebel** – verboten: grau · sehen · Herbst · dicht · Wetter – leicht
+- `tab-nw-0091` **Wind** – verboten: wehen · Luft · Sturm · blasen (blas) · Windmühle – leicht
+- `tab-nw-0092` **Sturm** (Stürme) – verboten: Wind · stark · Orkan · Wetter · Baum – leicht
+- `tab-nw-0093` **Hagel** – verboten: Eis · Körner (Korn) · Gewitter · Regen · Schaden – leicht
+- `tab-nw-0094` **Wetterbericht** (Wettervorhersage) – verboten: Wetter · Bericht · Fernsehen · morgen (morg) · Regen – leicht
+- `tab-nw-0095` **Jahreszeit** (Jahreszeiten) – verboten: Frühling · Sommer · Herbst · Winter · vier – leicht
+- `tab-nw-0096` **Frühling** (Frühjahr) – verboten: Jahreszeit · Blume (Blumen) · März · warm · Ostern – leicht
+- `tab-nw-0097` **Sommer** – verboten: Jahreszeit · warm (heiß) · Sonne · Urlaub · Juli – leicht
+- `tab-nw-0098` **Herbst** – verboten: Jahreszeit · Blätter · bunt · Oktober · Laub – leicht
+- `tab-nw-0099` **Winter** – verboten: Jahreszeit · kalt · Schnee · Dezember · Weihnachten – leicht
+- `tab-nw-0100` **Berg** (Berge) – verboten: hoch · Gipfel · Alpen · steigen (steig) · Tal – leicht
+- `tab-nw-0101` **Vulkan** (Vulkane) – verboten: Lava · Ausbruch · Krater · Feuer · heiß – leicht
+- `tab-nw-0102` **Insel** (Inseln) – verboten: Wasser · Meer · Strand · Urlaub · Ufer – leicht
+- `tab-nw-0103` **Wüste** (Wüsten) – verboten: Sand · heiß · trocken (trock) · Kamel · Sahara – leicht
+- `tab-nw-0104` **Meer** (Meere) – verboten: Wasser · Salz · Welle (Wellen) · Ozean · Strand – leicht
+- `tab-nw-0105` **Fluss** (Flüsse) – verboten: Wasser · fließen (fließ) · Ufer · Rhein · Strom – leicht
+- `tab-nw-0106` **See** (Seen) – verboten: Wasser · Ufer · schwimmen (schwimm) · Boot · Teich – leicht
+- `tab-nw-0107` **Wasserfall** (Wasserfälle) – verboten: Wasser · fallen (fall) · Fluss · hoch · Niagara – leicht
+- `tab-nw-0108` **Höhle** (Höhlen) – verboten: dunkel · Berg · Fledermaus · Stein · Eingang – leicht
+- `tab-nw-0109` **Erde** – verboten: Planet · Welt · Boden · rund · blau – leicht
+- `tab-nw-0110` **Planet** (Planeten) – verboten: Sonne · Erde · Mars · Weltall · kreisen (kreis) – leicht
+- `tab-nw-0111` **Astronaut** (Astronauten) – verboten: Weltall · Rakete · Mond · Raumanzug · Raumfahrt – leicht
+- `tab-nw-0112` **Rakete** (Raketen) – verboten: Weltall · fliegen (flieg) · Start · Feuerwerk · Mond – leicht
+- `tab-nw-0113` **Weltall** (Weltraum, All) – verboten: Sterne · Planet (Planeten) · Astronaut · Universum · schwarz – leicht
+- `tab-nw-0114` **Magnet** (Magnete) – verboten: anziehen (anzieh) · Eisen · Kühlschrank · Pol (Pole) · Kompass – leicht
+- `tab-nw-0115` **Kompass** – verboten: Norden · Nadel · Richtung · Himmelsrichtung · Magnet – leicht
+- `tab-nw-0116` **Lupe** (Lupen) – verboten: vergrößern (vergrößer) · Glas · klein · Detektiv · sehen – leicht
+- `tab-nw-0117` **Mikroskop** (Mikroskope) – verboten: klein · vergrößern (vergrößer) · Linse · Labor · Zelle – leicht
+- `tab-nw-0118` **Fernglas** – verboten: sehen · weit · Auge (Augen) · Linse · Vogel – leicht
+- `tab-nw-0119` **Skelett** (Skelette) – verboten: Knochen · Körper · Totenkopf · Halloween · Gerippe – leicht
+- `tab-nw-0120` **Herz** (Herzen) – verboten: schlagen (klopfen, schlag) · Blut · Liebe · Organ · Brust – leicht
+- `tab-nw-0121` **Gehirn** (Hirn) – verboten: Kopf · denken (denk) · Organ · Nerven · klug – leicht
+- `tab-nw-0122` **Zunge** (Zungen) – verboten: Mund · schmecken (schmeck) · lecken (leck) · rot · sprechen (sprech) – leicht
+- `tab-nw-0123` **Nase** (Nasen) – verboten: riechen (riech) · Gesicht · Schnupfen · atmen · Loch (Löcher) – leicht
+- `tab-nw-0124` **Auge** (Augen) – verboten: sehen · Gesicht · Brille · blau · Wimper (Wimpern) – leicht
+- `tab-nw-0125` **Ohr** (Ohren) – verboten: hören · Kopf · Läppchen · laut · Muschel – leicht
+- `tab-nw-0126` **Daumen** – verboten: Finger · Hand · hoch · drücken (drück) · dick – leicht
+- `tab-nw-0127` **Schnupfen** (Erkältung) – verboten: Nase · krank · niesen (nies) · Taschentuch · Husten – leicht
+- `tab-nw-0128` **Fieber** – verboten: krank · Temperatur · Thermometer · heiß · Grad – leicht
+- `tab-nw-0129` **Gähnen** – verboten: müde · Mund · öffnen (öffn) · schlafen (schlaf) · ansteckend – leicht
+- `tab-nw-0130` **Schluckauf** – verboten: hicksen (Hicks) · Zwerchfell · erschrecken (erschreck) · Wasser · trinken (trink) – leicht
+- `tab-nw-0131` **Niesen** – verboten: Nase · Hatschi · Gesundheit · Schnupfen · Pollen – leicht
+- `tab-nw-0132` **Muskelkater** – verboten: Muskel (Muskeln) · Kater · Sport · Schmerz (Schmerzen) · Training – leicht
+- `tab-nw-0133` **Sonnenbrand** – verboten: Sonne · Haut · rot · brennen (Brand, brenn) · Creme – leicht
+- `tab-nw-0134` **Zahnlücke** – verboten: Zahn (Zähne) · Lücke · Kind · fehlen (fehl) · Milchzahn – leicht
+- `tab-nw-0135` **Gänsehaut** – verboten: Gans · Haut · kalt · Haare · Schauder – leicht
+- `tab-nw-0136` **Fledermaus** (Fledermäuse) – verboten: Maus · fliegen (flieg) · Nacht · Höhle · Ultraschall – mittel
+- `tab-nw-0137` **Maulwurf** (Maulwürfe) – verboten: graben (grab) · Hügel · blind · Erde · Garten – mittel
+- `tab-nw-0138` **Dachs** (Dachse) – verboten: Bau · Wald · Streifen · Marder · graben (grab) – mittel
+- `tab-nw-0139` **Biber** – verboten: Damm · Zähne · Holz · Fluss · Nager – mittel
+- `tab-nw-0140` **Otter** (Fischotter) – verboten: Fluss · schwimmen (schwimm) · Fisch · Marder · niedlich – mittel
+- `tab-nw-0141` **Waschbär** (Waschbären) – verboten: Bär · waschen (wasch) · Maske · Mülltonne · Nordamerika – mittel
+- `tab-nw-0142` **Luchs** (Luchse) – verboten: Katze · Ohren · Pinsel · Wald · Augen – mittel
+- `tab-nw-0143` **Elch** (Elche) – verboten: Schweden (Skandinavien) · Geweih · groß · Hirsch · Schild – mittel
+- `tab-nw-0144` **Rentier** (Rentiere) – verboten: Weihnachtsmann · Schlitten · Geweih · Rudolph · Lappland – mittel
+- `tab-nw-0145` **Kamel** (Kamele) – verboten: Höcker · Wüste · Dromedar · spucken (spuck) · Trampeltier – mittel
+- `tab-nw-0146` **Lama** (Lamas) – verboten: spucken (spuck) · Wolle · Südamerika · Alpaka · Anden – mittel
+- `tab-nw-0147` **Känguru** (Kängurus) – verboten: Beutel · springen (hüpfen, spring) · Australien · Baby · Schwanz – mittel
+- `tab-nw-0148` **Koala** (Koalas) – verboten: Australien · Eukalyptus · Bär · schlafen (schlaf) · Baum – mittel
+- `tab-nw-0149` **Panda** (Pandas) – verboten: Bambus · China · schwarz · weiß · Bär – mittel
+- `tab-nw-0150` **Nashorn** (Nashörner) – verboten: Horn · Nase · Afrika · grau · dick – mittel
+- `tab-nw-0151` **Nilpferd** (Flusspferd) – verboten: Nil · Pferd · Fluss · dick · Afrika – mittel
+- `tab-nw-0152` **Gorilla** (Gorillas) – verboten: Affe · groß · stark · Brust · Silberrücken – mittel
+- `tab-nw-0153` **Faultier** (Faultiere) – verboten: faul · langsam · hängen (häng) · Baum · schlafen (schlaf) – mittel
+- `tab-nw-0154` **Chamäleon** – verboten: Farbe · wechseln (wechsel) · Zunge · Echse · Tarnung – mittel
+- `tab-nw-0155` **Gecko** (Geckos) – verboten: Echse · Wand · klettern (kletter) · Haftzehen (Füße) · Terrarium – mittel
+- `tab-nw-0156` **Leguan** (Leguane) – verboten: Echse · grün · Reptil · Terrarium · Schuppen – mittel
+- `tab-nw-0157` **Flamingo** (Flamingos) – verboten: rosa · Bein · stehen (steh) · Vogel · Schnabel – mittel
+- `tab-nw-0158` **Pfau** (Pfauen) – verboten: Rad · Feder (Federn) · bunt · eitel · Schwanz – mittel
+- `tab-nw-0159` **Kolibri** (Kolibris) – verboten: klein · Vogel · schnell · Flügel · Nektar – mittel
+- `tab-nw-0160` **Strauß** (Strauße) – verboten: Vogel · Kopf · Sand · laufen (lauf) · Ei (Eier) – mittel
+- `tab-nw-0161` **Möwe** (Möwen) – verboten: Meer · Vogel · Strand · kreischen (kreisch) · Fischbrötchen – mittel
+- `tab-nw-0162` **Kuckuck** – verboten: Uhr · Vogel · Ei (Eier) · Nest · rufen – mittel
+- `tab-nw-0163` **Amsel** (Amseln) – verboten: schwarz · Vogel · singen (sing) · Garten · Drossel – mittel
+- `tab-nw-0165` **Glühwürmchen** – verboten: Glühen · Wurm · Licht · Nacht · Käfer – mittel
+- `tab-nw-0166` **Libelle** (Libellen) – verboten: fliegen (flieg) · Flügel · Teich · Insekt · schillern (schiller) – mittel
+- `tab-nw-0167` **Heuschrecke** (Grashüpfer) – verboten: springen (hüpfen, spring) · Gras · Insekt · zirpen (zirp) · Plage – mittel
+- `tab-nw-0168` **Hummel** (Hummeln) – verboten: summen (summ) · dick · Biene · pelzig · Blume – mittel
+- `tab-nw-0169` **Kaulquappe** (Kaulquappen) – verboten: Frosch · Teich · Schwanz · Laich · Ei (Eier) – mittel
+- `tab-nw-0170` **Schwertfisch** – verboten: Schwert · Fisch · Meer · spitz · Nase – mittel
+- `tab-nw-0171` **Lachs** (Lachse) – verboten: Fisch · rosa · Fluss · springen (spring) · geräuchert – mittel
+- `tab-nw-0172` **Hering** (Heringe) – verboten: Fisch · Matjes · Nordsee · Brötchen · Salz – mittel
+- `tab-nw-0173` **Aal** (Aale) – verboten: Fisch · glitschig · Schlange · geräuchert · lang – mittel
+- `tab-nw-0174` **Robbe** (Seehund) – verboten: Meer · Heuler · Fell · Sandbank · Flosse – mittel
+- `tab-nw-0175` **Walross** (Walrösser) – verboten: Stoßzahn (Stoßzähne) · Bart · Arktis · Robbe · dick – mittel
+- `tab-nw-0176` **Orca** (Schwertwal, Killerwal) – verboten: Wal · schwarz · weiß · Meer · Free Willy – mittel
+- `tab-nw-0177` **Koralle** (Korallen, Korallenriff) – verboten: Riff · Meer · bunt · tauchen (tauch) · Fisch – mittel
+- `tab-nw-0178` **Plankton** – verboten: Meer · klein · Wal · schweben (schweb) · Nahrung – mittel
+- `tab-nw-0179` **Fossil** (Fossilien) – verboten: Stein · versteinert · alt · Dinosaurier · Knochen – mittel
+- `tab-nw-0180` **Mammut** (Mammuts) – verboten: Elefant · Eiszeit · Fell · ausgestorben (ausgestorb) · Stoßzahn – mittel
+- `tab-nw-0181` **Säbelzahntiger** – verboten: Säbel · Zahn (Zähne) · Tiger · Eiszeit · ausgestorben (ausgestorb) – mittel
+- `tab-nw-0182` **Neandertaler** – verboten: Steinzeit · Mensch · Höhle · Urmensch · Keule – mittel
+- `tab-nw-0183` **Steinzeit** – verboten: Stein · Zeit · Mensch · Höhle · früher – mittel
+- `tab-nw-0184` **Eiszeit** – verboten: Eis · Zeit · kalt · Gletscher · Mammut – mittel
+- `tab-nw-0185` **Gletscher** – verboten: Eis · Berg (Berge) · schmelzen (schmelz) · Alpen · Schnee – mittel
+- `tab-nw-0186` **Lawine** (Lawinen) – verboten: Schnee · Berg · rutschen (rutsch) · Gefahr · Ski – mittel
+- `tab-nw-0187` **Erdbeben** – verboten: Erde · beben · wackeln (wackel) · Richterskala · Platte (Platten) – mittel
+- `tab-nw-0188` **Tsunami** (Tsunamis) – verboten: Welle · Meer · Erdbeben · Flut · Japan – mittel
+- `tab-nw-0190` **Tornado** (Wirbelsturm, Windhose) – verboten: Wirbel · Wind · Sturm · drehen (dreh) · Amerika – mittel
+- `tab-nw-0191` **Dürre** (Trockenheit) – verboten: trocken (trock) · Regen · Wasser · heiß · Ernte – mittel
+- `tab-nw-0192` **Hochwasser** (Überschwemmung) – verboten: Wasser · Fluss · Flut · Regen · Damm – mittel
+- `tab-nw-0193` **Klimawandel** – verboten: Klima · Erwärmung · CO2 · Wetter · warm – mittel
+- `tab-nw-0194` **Treibhauseffekt** – verboten: Treibhaus · Erde · warm · Gas · Klima – mittel
+- `tab-nw-0195` **Ozonloch** (Ozonschicht) – verboten: Ozon · Loch · Schicht · Sonne · Atmosphäre – mittel
+- `tab-nw-0196` **Regenwald** – verboten: Regen · Wald · Amazonas · Urwald · Tropen – mittel
+- `tab-nw-0197` **Savanne** (Savannen) – verboten: Afrika · Gras · Steppe · Löwe · trocken (trock) – mittel
+- `tab-nw-0198` **Moor** (Moore) – verboten: Sumpf · nass · Torf · versinken (versink) · Leiche – mittel
+- `tab-nw-0199` **Düne** (Dünen) – verboten: Sand · Strand · Wind · Wüste · Hügel – mittel
+- `tab-nw-0200` **Wattenmeer** (Watt) – verboten: Nordsee · Ebbe · Schlick · Meer · Weltnaturerbe – mittel
+- `tab-nw-0201` **Halbinsel** – verboten: halb · Insel · Wasser · Land · Meer – mittel
+- `tab-nw-0202` **Kontinent** (Kontinente) – verboten: Erdteil · Afrika · Europa · Land · sieben (sieb) – mittel
+- `tab-nw-0203` **Äquator** – verboten: Erde · Mitte · Linie · Hälfte (Halbkugel) · heiß – mittel
+- `tab-nw-0204` **Nordpol** – verboten: Norden · Pol · Eis · Arktis · Weihnachtsmann – mittel
+- `tab-nw-0205` **Südpol** – verboten: Süden · Pol · Antarktis · Pinguin · Eis – mittel
+- `tab-nw-0206` **Polarlicht** (Nordlicht) – verboten: Licht · Himmel · Norden · grün · Polar – mittel
+- `tab-nw-0207` **Sternschnuppe** (Sternschnuppen) – verboten: Stern · wünschen (Wunsch, wünsch) · Himmel · fallen (fall) · Nacht – mittel
+- `tab-nw-0208` **Komet** (Kometen) – verboten: Schweif · Himmel · Stern · Eis · Halley – mittel
+- `tab-nw-0209` **Meteorit** (Meteoriten) – verboten: Stein · Himmel · Einschlag · Weltall · Krater – mittel
+- `tab-nw-0210` **Mondfinsternis** (Sonnenfinsternis, Finsternis) – verboten: Mond · Sonne · dunkel · Schatten · Erde – mittel
+- `tab-nw-0211` **Vollmond** – verboten: Mond · rund · voll · Nacht · Werwolf – mittel
+- `tab-nw-0212` **Schwarzes Loch** – verboten: schwarz · Loch · Weltall · Licht · Schwerkraft – mittel
+- `tab-nw-0213` **Milchstraße** – verboten: Milch · Straße · Galaxie · Sterne · Himmel – mittel
+- `tab-nw-0214` **Urknall** (Big Bang) – verboten: Knall · Anfang · Universum · Explosion · Weltall – mittel
+- `tab-nw-0215` **Schwerkraft** (Gravitation) – verboten: schwer · Kraft · fallen (fall) · Erde · Newton – mittel
+- `tab-nw-0216` **Satellit** (Satelliten) – verboten: Weltall · Erde · kreisen (kreis) · Signal · Fernsehen – mittel
+- `tab-nw-0217` **Mondlandung** – verboten: Mond · landen (land) · Astronaut · Armstrong · 1969 – mittel
+- `tab-nw-0218` **Raumstation** (ISS) – verboten: Raum · Station · Weltall · Astronaut · kreisen (kreis) – mittel
+- `tab-nw-0219` **Teleskop** (Fernrohr) – verboten: Stern (Sterne) · sehen · weit · Linse · Himmel – mittel
+- `tab-nw-0220` **Sonnensystem** – verboten: Sonne · Planet (Planeten) · System · Erde · Bahn – mittel
+- `tab-nw-0221` **Photosynthese** (Fotosynthese) – verboten: Pflanze (Pflanzen) · Licht · Blatt · Sauerstoff · Chlorophyll – mittel
+- `tab-nw-0222` **Sauerstoff** – verboten: Luft · atmen · Gas · O2 · Pflanze – mittel
+- `tab-nw-0223` **Wasserstoff** – verboten: Wasser · Gas · Element · H · leicht – mittel
+- `tab-nw-0224` **Atom** (Atome) – verboten: klein · Kern · Elektron (Elektronen) · Teilchen · Physik – mittel
+- `tab-nw-0225` **Molekül** (Moleküle) – verboten: Atom (Atome) · Chemie · Verbindung · klein · Wasser – mittel
+- `tab-nw-0226` **Periodensystem** – verboten: Element (Elemente) · Chemie · Tabelle · Atom · Mendelejew – mittel
+- `tab-nw-0227` **Strom** (Elektrizität) – verboten: Steckdose · Kabel · Energie · Volt · Spannung – mittel
+- `tab-nw-0228` **Gefrierpunkt** – verboten: gefrieren (gefrier) · Punkt · null · Grad · Eis – mittel
+- `tab-nw-0229` **Siedepunkt** – verboten: sieden (kochen, sied) · Punkt · Wasser · hundert · Grad – mittel
+- `tab-nw-0230` **Echo** – verboten: Schall · zurück · Berg · rufen · wiederholen (wiederhol) – mittel
+- `tab-nw-0231` **Schall** (Schallgeschwindigkeit) – verboten: hören · Geschwindigkeit · Ton · Welle · Knall – mittel
+- `tab-nw-0232` **Lichtgeschwindigkeit** – verboten: Licht · Geschwindigkeit · schnell · Einstein · Kilometer – mittel
+- `tab-nw-0233` **Hebel** – verboten: Kraft · Stange · heben · Physik · Punkt – mittel
+- `tab-nw-0234` **Flaschenzug** – verboten: Flasche · ziehen (zieh) · Seil · Rolle (Rollen) · heben – mittel
+- `tab-nw-0235` **Zahnrad** (Zahnräder) – verboten: Zahn · Rad · drehen (dreh) · Maschine · Uhr – mittel
+- `tab-nw-0236` **Dampfmaschine** – verboten: Dampf · Maschine · Kohle · Watt · Industrie – mittel
+- `tab-nw-0237` **Blutgruppe** (Blutgruppen) – verboten: Blut · Gruppe · Spende · Rhesus · null – mittel
+- `tab-nw-0238` **Blutspende** (Blut spenden) – verboten: Blut · spenden (spend) · Rotes Kreuz · Nadel · Arm – mittel
+- `tab-nw-0239` **Impfung** (Impfen) – verboten: Spritze · Arzt · Virus · Schutz · Pieks – mittel
+- `tab-nw-0240` **Allergie** (Allergien) – verboten: Pollen · niesen (nies) · Reaktion · Heuschnupfen · Nüsse – mittel
+- `tab-nw-0241` **Heuschnupfen** – verboten: Heu · Schnupfen · Pollen · niesen (nies) · Frühling – mittel
+- `tab-nw-0242` **Herzschlag** (Puls) – verboten: Herz · schlagen (schlag) · messen (mess) · Takt · Blut – mittel
+- `tab-nw-0243` **Lunge** (Lungen) – verboten: atmen · Luft · Organ · Brust · rauchen (rauch) – mittel
+- `tab-nw-0244` **Leber** (Lebern) – verboten: Organ · Alkohol · Galle · Bauch · entgiften (entgift) – mittel
+- `tab-nw-0245` **Niere** (Nieren) – verboten: Organ · Urin · zwei · Blut · filtern (filter) – mittel
+- `tab-nw-0246` **Magen** (Mägen) – verboten: Bauch · Essen · verdauen (verdau) · Organ · knurren (knurr) – mittel
+- `tab-nw-0247` **Blinddarm** – verboten: blind · Darm · entzündet · Operation · Bauch – mittel
+- `tab-nw-0248` **Ellenbogen** (Ellbogen) – verboten: Arm · Gelenk · stoßen (stoß) · Knick · Musikantenknochen – mittel
+- `tab-nw-0249` **Kniescheibe** – verboten: Knie · Scheibe · Bein · Gelenk · Knochen – mittel
+- `tab-nw-0250` **Wirbelsäule** – verboten: Wirbel · Rücken · Knochen · Säule · gerade – mittel
+- `tab-nw-0251` **Gedächtnis** – verboten: erinnern (erinner) · merken (merk) · Gehirn · vergessen (vergess) · Kopf – mittel
+- `tab-nw-0252` **Traum** (Träume) – verboten: träumen (träum) · schlafen (schlaf) · Nacht · Albtraum · Bett – mittel
+- `tab-nw-0253` **Linkshänder** (Linkshänderin) – verboten: links · Hand · schreiben (schreib) · rechts · Schere – mittel
+- `tab-nw-0254` **Sommersprossen** – verboten: Sommer · Sonne · Gesicht · Punkt (Punkte) · braun – mittel
+- `tab-nw-0255` **Grübchen** – verboten: Wange (Wangen) · lachen (lach) · Delle · Gesicht · Lächeln – mittel
+- `tab-nw-0256` **Muttermal** – verboten: Mutter · Haut · Fleck · braun · Leberfleck – mittel
+- `tab-nw-0257` **Fingerabdruck** (Fingerabdrücke) – verboten: Finger · Abdruck · Polizei · Spur · einzigartig – mittel
+- `tab-nw-0258` **DNA** (DNS, Erbgut) – verboten: Gen (Gene) · Doppelhelix · Zelle · Vererbung · Chromosom (Chromosomen) – mittel
+- `tab-nw-0259` **Zwilling** (Zwillinge) – verboten: zwei · gleich · Geschwister · eineiig · Bruder (Schwester) – mittel
+- `tab-nw-0260` **Evolution** – verboten: Darwin · Entwicklung · Affe · Art (Arten) · Anpassung – mittel
+- `tab-nw-0261` **Winterschlaf** – verboten: Winter · schlafen (schlaf) · Igel · Bär · Höhle – mittel
+- `tab-nw-0262` **Vogelzug** (Zugvogel) – verboten: Vogel · Süden · fliegen (flieg) · Herbst · Storch – mittel
+- `tab-nw-0263` **Nahrungskette** – verboten: Nahrung · Kette · fressen (fress) · Tier (Tiere) · Raubtier – mittel
+- `tab-nw-0264` **Raubtier** (Raubtiere) – verboten: fressen (fress) · Fleisch · jagen · Löwe · Beute – mittel
+- `tab-nw-0265` **Säugetier** (Säugetiere) – verboten: säugen (säug) · Milch · Mutter · Tier · Mensch – mittel
+- `tab-nw-0266` **Insekt** (Insekten) – verboten: sechs · Bein (Beine) · Käfer · krabbeln (krabbel) · Fliege – mittel
+- `tab-nw-0267` **Reptil** (Reptilien) – verboten: Schuppe (Schuppen) · Echse · Schlange · Krokodil · kaltblütig – mittel
+- `tab-nw-0268` **Amphibie** (Amphibien, Lurch) – verboten: Frosch · Wasser · Land · Kröte · Molch – mittel
+- `tab-nw-0269` **Laich** (Froschlaich) – verboten: Frosch · Ei (Eier) · Teich · Kaulquappe · Wasser – mittel
+- `tab-nw-0270` **Bienenstock** – verboten: Biene (Bienen) · Honig · Imker · Wabe · Volk – mittel
+- `tab-nw-0271` **Ameisenhaufen** – verboten: Ameise (Ameisen) · Haufen · Wald · Königin · Hügel – mittel
+- `tab-nw-0272` **Spinnennetz** (Spinnwebe) – verboten: Spinne · Netz · Faden · Fliege · kleben (kleb) – mittel
+- `tab-nw-0273` **Vogelscheuche** – verboten: Vogel · Feld · erschrecken (Scheu, erschreck) · Stroh · Bauer – mittel
+- `tab-nw-0274` **Mähdrescher** – verboten: Getreide · mähen · dreschen (dresch) · Feld · Bauer – mittel
+- `tab-nw-0275` **Traktor** (Trecker, Schlepper) – verboten: Bauer · Feld · Landwirtschaft · Anhänger · fahren (fahr) – mittel
+- `tab-nw-0276` **Heuballen** (Strohballen) – verboten: Heu · Stroh · Ballen · Feld · rund – mittel
+- `tab-nw-0277` **Kuhfladen** – verboten: Kuh · Mist · Weide · stinken (stink) · treten (tret) – mittel
+- `tab-nw-0278` **Misthaufen** – verboten: Mist · Haufen · Bauernhof · Dünger · stinken (stink) – mittel
+- `tab-nw-0279` **Landkarte** (Atlas) – verboten: Karte · Land · Weg · Stadt · Maßstab – mittel
+- `tab-nw-0280` **Globus** (Globen) – verboten: Erde · Kugel · drehen (dreh) · Weltkarte · Land – mittel
+- `tab-nw-0281` **Zeitzone** (Zeitzonen) – verboten: Zeit · Zone · Uhr · Welt · verschieben (verschieb) – mittel
+- `tab-nw-0282` **Schaltjahr** – verboten: Februar · Jahr · Tag · vier · 29 – mittel
+- `tab-nw-0283` **Sommerzeit** (Zeitumstellung) – verboten: Uhr · Stunde · vorstellen (umstellen, vorstell) · März · Winterzeit – mittel
+- `tab-nw-0284` **Pubertät** – verboten: Jugend (Jugendliche) · Hormone · Teenager · Pickel · Stimmbruch – schwer
+- `tab-nw-0285` **Stimmbruch** – verboten: Stimme · Junge (Jungen) · tief · Pubertät · brechen (brech) – schwer
+- `tab-nw-0286` **Adamsapfel** – verboten: Adam · Apfel · Hals · Mann · Kehlkopf – schwer
+- `tab-nw-0287` **Zwerchfell** – verboten: Atmung (atmen) · Muskel · Schluckauf · Bauch · Lunge – schwer
+- `tab-nw-0288` **Trommelfell** – verboten: Ohr · Trommel · Fell · hören · Schall – schwer
+- `tab-nw-0289` **Hornhaut** – verboten: Horn · Haut · Fuß (Füße) · Auge · hart – schwer
+- `tab-nw-0290` **Schienbein** – verboten: Bein · Knochen · vorne · Knie · Fußball – schwer
+- `tab-nw-0291` **Musikantenknochen** – verboten: Musik · Knochen · Ellenbogen · Nerv · kribbeln (kribbel) – schwer
+- `tab-nw-0292` **Placebo** (Placeboeffekt) – verboten: Medikament · Wirkung · Zucker · Schein · Studie – schwer
+- `tab-nw-0293` **Antibiotikum** (Antibiotika) – verboten: Bakterien · Medikament · Penicillin · Infektion · Arzt – schwer
+- `tab-nw-0294` **Bakterie** (Bakterien) – verboten: klein · Keim (Keime) · Krankheit · Antibiotika · Mikroskop – schwer
+- `tab-nw-0295` **Virus** (Viren) – verboten: krank · Grippe · Ansteckung · klein · Computer – schwer
+- `tab-nw-0296` **Pandemie** (Epidemie) – verboten: Krankheit · Welt · Corona · Virus · ausbreiten (ausbreit) – schwer
+- `tab-nw-0297` **Quarantäne** – verboten: isolieren (isolier) · Krankheit · Tage · zu Hause (Hause) · Ansteckung – schwer
+- `tab-nw-0298` **Stoffwechsel** – verboten: Stoff · wechseln (wechsel) · Körper · Energie · verbrennen (verbrenn) – schwer
+- `tab-nw-0299` **Kalorie** (Kalorien) – verboten: Energie · essen · Diät · zählen (zähl) · dick – schwer
+- `tab-nw-0300` **Vitamin** (Vitamine) – verboten: gesund · Obst · C · Zitrone · Mangel – schwer
+- `tab-nw-0301` **Chlorophyll** (Blattgrün) – verboten: grün · Blatt · Pflanze · Photosynthese · Farbstoff – schwer
+- `tab-nw-0302` **Bestäubung** – verboten: Biene (Bienen) · Blüte · Pollen · Insekt · Frucht – schwer
+- `tab-nw-0303` **Jahresringe** – verboten: Jahr · Ring (Ringe) · Baum · Stamm · Alter – schwer
+- `tab-nw-0304` **Mischwald** – verboten: Wald · gemischt (mischen) · Laub · Nadel · Baum – schwer
+- `tab-nw-0305` **Nadelbaum** (Nadelbäume) – verboten: Nadel (Nadeln) · Baum · Tanne · Fichte · Zapfen – schwer
+- `tab-nw-0306` **Artenschutz** – verboten: Art (Arten) · Schutz · Tier (Tiere) · aussterben (aussterb) · Natur – schwer
+- `tab-nw-0307` **Aussterben** (ausgestorben) – verboten: Art (Arten) · Dinosaurier · sterben (sterb) · letzte · Tier – schwer
+- `tab-nw-0308` **Rote Liste** – verboten: rot · Liste · bedroht · Art (Arten) · Tier (Tiere) – schwer
+- `tab-nw-0309` **Nationalpark** – verboten: Natur · Park · Schutz · national · Wald – schwer
+- `tab-nw-0311` **Naturschutzgebiet** – verboten: Natur · Schutz · Gebiet · verboten (verbot) · Tiere – schwer
+- `tab-nw-0312` **Ökosystem** – verboten: Natur · System · Gleichgewicht · Lebensraum · Tiere – schwer
+- `tab-nw-0313` **Nachhaltigkeit** (nachhaltig) – verboten: Umwelt · Zukunft · Ressourcen · grün · Klima – schwer
+- `tab-nw-0314` **Recycling** – verboten: Müll · wiederverwerten (verwerten, wiederverwert) · Plastik · Papier · Kreislauf – schwer
+- `tab-nw-0315` **Mikroplastik** – verboten: Plastik · klein · Meer · Kosmetik · Umwelt – schwer
+- `tab-nw-0316` **Erneuerbare Energien** (Ökostrom) – verboten: Energie · Sonne · Wind · Strom · grün – schwer
+- `tab-nw-0317` **Windrad** (Windkraftanlage) – verboten: Wind · Rad · Strom · drehen (dreh) · Flügel – schwer
+- `tab-nw-0318` **Solarzelle** (Solaranlage, Photovoltaik) – verboten: Sonne · Strom · Dach · Zelle · Energie – schwer
+- `tab-nw-0319` **Atomkraftwerk** (Kernkraftwerk, AKW) – verboten: Atom · Kraft · Strom · Tschernobyl · Kern – schwer
+- `tab-nw-0320` **Kohlekraftwerk** – verboten: Kohle · Strom · Kraftwerk · CO2 · Schornstein – schwer
+- `tab-nw-0322` **Erdwärme** (Geothermie) – verboten: Erde · Wärme · heiß · Energie · Boden – schwer
+- `tab-nw-0323` **Grundwasser** – verboten: Grund · Wasser · Boden · Brunnen · trinken (trink) – schwer
+- `tab-nw-0324` **Kläranlage** – verboten: klären (klär) · Wasser · Abwasser · sauber · Becken – schwer
+- `tab-nw-0325` **Wasserkreislauf** – verboten: Wasser · Kreislauf · verdunsten (verdunst) · Regen · Wolke – schwer
+- `tab-nw-0326` **Verdunstung** (verdunsten) – verboten: Wasser · Dampf · Sonne · trocknen (trockn) · warm – schwer
+- `tab-nw-0327` **Aggregatzustand** (Aggregatzustände) – verboten: fest · flüssig · gasförmig · Wasser · Zustand – schwer
+- `tab-nw-0329` **Relativitätstheorie** – verboten: Einstein · relativ · Theorie · Zeit · Licht – schwer
+- `tab-nw-0330` **Quantenphysik** (Quantenmechanik) – verboten: Quant (Quanten) · Physik · klein · Teilchen · Planck – schwer
+- `tab-nw-0331` **Kernspaltung** – verboten: Kern · spalten (spalt) · Atom · Energie · Uran – schwer
+- `tab-nw-0332` **Halbwertszeit** – verboten: halb · Zeit · radioaktiv · zerfallen (zerfall) · Atom – schwer
+- `tab-nw-0333` **Lichtjahr** (Lichtjahre) – verboten: Licht · Jahr · Entfernung · Stern · Weltall – schwer
+- `tab-nw-0334` **Exoplanet** (Exoplaneten) – verboten: Planet · Stern · fremd · Weltall · Teleskop – schwer
+- `tab-nw-0335` **Mondphase** (Mondphasen) – verboten: Mond · Phase · Vollmond · Neumond · zunehmend – schwer
+- `tab-nw-0336` **Sonnenwende** – verboten: Sonne · Wende · Juni · längster Tag (Tag) · Dezember – schwer
+- `tab-nw-0337` **Tagundnachtgleiche** (Tag-und-Nacht-Gleiche) – verboten: Tag · Nacht · gleich · März · September – schwer
+- `tab-nw-0338` **Sternbild** (Sternbilder) – verboten: Stern (Sterne) · Bild · Himmel · Großer Wagen (Wagen) · Tierkreis – schwer
+- `tab-nw-0339` **Großer Wagen** – verboten: groß · Wagen · Sternbild · Bär · Himmel – schwer
+- `tab-nw-0340` **Morsezeichen** (Morsecode) – verboten: Morse · Zeichen · kurz · lang · SOS – schwer
+- `tab-nw-0341` **Binärcode** (Binärsystem) – verboten: Null · Eins · Computer · Bit · zwei – schwer
+- `tab-nw-0342` **Algorithmus** (Algorithmen) – verboten: Computer · Rechnung · Schritte · Programm · Anleitung – schwer
+- `tab-nw-0343` **Primzahl** (Primzahlen) – verboten: Zahl · teilbar · eins · sich selbst (selbst) · sieben (sieb) – schwer
+- `tab-nw-0344` **Pi** (Kreiszahl) – verboten: Kreis · Zahl · Mathe · Umfang · Archimedes – schwer
+- `tab-nw-0345` **Dreisatz** – verboten: drei · Satz · Mathe · rechnen (rechn) · Verhältnis – schwer
+- `tab-nw-0346` **Bruchrechnung** (Bruch) – verboten: Prozent · Zähler · Nenner · Mathe · teilen (teil) – schwer
+- `tab-nw-0347` **Wahrscheinlichkeit** – verboten: wahrscheinlich · Zufall · Prozent · Würfel · Chance – schwer
+- `tab-nw-0348` **Unendlichkeit** (unendlich) – verboten: endlos · Ende · liegende Acht (Acht) · Zahl · immer – schwer
+
+## Für Profis: Abstraktes & Redewendungen (`profis`, 279 Karten: 0 leicht, 117 mittel, 162 schwer)
+
+- `tab-pr-0001` **Freundschaft** (Freundschaften) – verboten: Freund (Freunde) · Vertrauen · Kumpel · beste · Beziehung – mittel
+- `tab-pr-0002` **Liebe** – verboten: Herz · verliebt · Partner · Gefühl · Romantik – mittel
+- `tab-pr-0003` **Eifersucht** (eifersüchtig) – verboten: Neid · Partner · Angst · Liebe · Misstrauen – mittel
+- `tab-pr-0004` **Neid** (neidisch) – verboten: Eifersucht · missgönnen (missgönn) · haben wollen (haben) · grün · Gier – mittel
+- `tab-pr-0005` **Heimweh** – verboten: Heim (Heimat) · Sehnsucht · Zuhause · vermissen (vermiss) · Familie – mittel
+- `tab-pr-0006` **Fernweh** – verboten: fern (Ferne) · Reise (reisen) · Sehnsucht · weg · Urlaub – mittel
+- `tab-pr-0007` **Langeweile** (langweilig) – verboten: lang · Weile · nichts · öde · Zeit – mittel
+- `tab-pr-0008` **Geduld** (geduldig) – verboten: warten (wart) · Ruhe · ungeduldig · Zeit · Faden – mittel
+- `tab-pr-0009` **Mut** (mutig) – verboten: Angst · tapfer · Held · wagen · feige – mittel
+- `tab-pr-0010` **Angst** (Ängste) – verboten: Furcht · fürchten (fürcht) · Panik · Gänsehaut · erschrecken (erschreck) – mittel
+- `tab-pr-0011` **Glück** (glücklich) – verboten: Zufall · Pech · Kleeblatt · Freude · Lotto – mittel
+- `tab-pr-0012` **Pech** – verboten: Unglück · Glück · schwarze Katze (Katze) · Freitag der Dreizehnte · Unfall – mittel
+- `tab-pr-0013` **Schadenfreude** – verboten: Schaden · Freude · lachen (lach) · Pech · andere – mittel
+- `tab-pr-0014` **Vorfreude** – verboten: vor (vorher) · Freude · warten (wart) · Weihnachten · freuen (freu) – mittel
+- `tab-pr-0015` **Gemütlichkeit** (gemütlich) – verboten: Sofa · Kerze · warm · bequem · Gemüt – mittel
+- `tab-pr-0016` **Feierabend** – verboten: Arbeit · Feier · Abend · Schluss · nach Hause – mittel
+- `tab-pr-0017` **Wochenende** – verboten: Woche · Ende · Samstag · Sonntag · frei – mittel
+- `tab-pr-0018` **Montag** (Montagmorgen) – verboten: Woche · Anfang · Arbeit · erster · Sonntag – mittel
+- `tab-pr-0019` **Mittagspause** – verboten: Mittag · Pause · essen · Arbeit · Kantine – mittel
+- `tab-pr-0020` **Kantine** (Mensa) – verboten: essen · Arbeit · Mittag · Tablett · Uni – mittel
+- `tab-pr-0021` **Großraumbüro** – verboten: groß · Raum · Büro · Kollegen · laut – mittel
+- `tab-pr-0022` **Homeoffice** (Home-Office) – verboten: zu Hause (Hause) · arbeiten (arbeit) · Büro · Laptop · Videokonferenz – mittel
+- `tab-pr-0023` **Videokonferenz** (Videocall) – verboten: Video · Kamera · Meeting · Zoom · online – mittel
+- `tab-pr-0024` **Überstunden** (Überstunde) – verboten: Stunde (Stunden) · länger · Arbeit · Chef · bezahlt – mittel
+- `tab-pr-0025` **Gehaltserhöhung** – verboten: Gehalt · Lohn · mehr · Chef · Geld – mittel
+- `tab-pr-0026` **Kündigung** (kündigen) – verboten: Job · Arbeit · Chef · Brief · entlassen (entlass) – mittel
+- `tab-pr-0027` **Vorstellungsgespräch** – verboten: Bewerbung · Job · Gespräch · Chef · vorstellen (vorstell) – mittel
+- `tab-pr-0028` **Lebenslauf** – verboten: Leben · Lauf · Bewerbung · Zeugnis · Stationen – mittel
+- `tab-pr-0029` **Praktikum** (Praktikant) – verboten: Student · Firma · lernen (lern) · Monate · unbezahlt – mittel
+- `tab-pr-0030` **Ausbildung** (Azubi) – verboten: lernen (lern) · Beruf · Lehre · Betrieb · Berufsschule – mittel
+- `tab-pr-0031` **Ruhestand** (Rente) – verboten: Rentner · alt · arbeiten (arbeit) · Pension · Ruhe – mittel
+- `tab-pr-0032` **Steuererklärung** – verboten: Steuer (Steuern) · Finanzamt · Formular · Jahr · Elster – mittel
+- `tab-pr-0033` **Finanzamt** – verboten: Steuer (Steuern) · Amt · Geld · Beamte · Erklärung – mittel
+- `tab-pr-0034` **Bürokratie** – verboten: Amt (Ämter) · Formular (Formulare) · Beamte · Papierkram · Stempel – mittel
+- `tab-pr-0035` **Behördengang** – verboten: Amt · Behörde · warten (wart) · Nummer · Formular – mittel
+- `tab-pr-0036` **Wartezimmer** – verboten: warten (wart) · Zimmer · Arzt · Zeitschrift · Termin – mittel
+- `tab-pr-0037` **Warteschleife** – verboten: warten (wart) · Schleife · Telefon · Musik · Hotline – mittel
+- `tab-pr-0038` **Kundenservice** (Hotline) – verboten: Kunde · Service · Telefon · Beschwerde · anrufen (anruf) – mittel
+- `tab-pr-0039` **Beschwerde** (beschweren) – verboten: Ärger · Kunde · meckern (mecker) · Brief · Chef – mittel
+- `tab-pr-0040` **Smalltalk** (Small Talk) – verboten: reden · Wetter · klein · Gespräch · Party – mittel
+- `tab-pr-0041` **Klatsch und Tratsch** (Tratsch, Klatsch) – verboten: reden · Gerücht (Gerüchte) · Nachbarn · lästern (läster) · erzählen (erzähl) – mittel
+- `tab-pr-0042` **Gerücht** (Gerüchte) – verboten: erzählen (erzähl) · wahr · hören · Klatsch · verbreiten (verbreit) – mittel
+- `tab-pr-0043` **Geheimnis** (Geheimnisse) – verboten: verraten (verrat) · niemand · sagen · flüstern (flüster) · geheim – mittel
+- `tab-pr-0044` **Lüge** (Lügen) – verboten: flunkern (flunker) · Wahrheit · Pinocchio · Nase · falsch – mittel
+- `tab-pr-0045` **Ausrede** (Ausreden) – verboten: Entschuldigung · lügen · Grund · Hund · Hausaufgaben – mittel
+- `tab-pr-0046` **Entschuldigung** (entschuldigen) – verboten: sorry · leid · Fehler · verzeihen (verzeih) · sagen – mittel
+- `tab-pr-0047` **Kompliment** (Komplimente) – verboten: loben · schön · sagen · nett · freuen (freu) – mittel
+- `tab-pr-0048` **Ironie** (ironisch) – verboten: Gegenteil · meinen (mein) · Sarkasmus · Witz · sagen – mittel
+- `tab-pr-0049` **Witz** (Witze) – verboten: lachen (lach) · lustig · Pointe · erzählen (erzähl) · Humor – mittel
+- `tab-pr-0050` **Humor** (humorvoll) – verboten: lachen (lach) · lustig · Witz · witzig · Spaß – mittel
+- `tab-pr-0051` **Nostalgie** (nostalgisch) – verboten: früher · Erinnerung · Vergangenheit · Sehnsucht · alt – mittel
+- `tab-pr-0052` **Déjà-vu** – verboten: schon · gesehen (geseh) · Gefühl · erleben (erleb) · wieder – mittel
+- `tab-pr-0053` **Bauchgefühl** (Intuition) – verboten: Bauch · Gefühl · Instinkt · Entscheidung · spüren (spür) – mittel
+- `tab-pr-0054` **Lampenfieber** – verboten: Lampe · Fieber · Bühne · nervös · Auftritt – mittel
+- `tab-pr-0055` **Prüfungsangst** – verboten: Prüfung · Angst · Schule · nervös · Blackout – mittel
+- `tab-pr-0056` **Ohrwurm** (Ohrwürmer) – verboten: Ohr (Ohren) · Wurm · Lied · Kopf · Melodie – mittel
+- `tab-pr-0057` **Kater** (Hangover) – verboten: Alkohol · Kopfschmerzen · Morgen · trinken (trink) · Katze – mittel
+- `tab-pr-0058` **Frühjahrsputz** – verboten: Frühjahr (Frühling) · putzen (putz) · sauber · Fenster · Haus – mittel
+- `tab-pr-0059` **Neujahrsvorsatz** (Vorsatz) – verboten: Neujahr (Jahr) · Januar · Silvester · vornehmen (vornehm) · abnehmen (abnehm) – mittel
+- `tab-pr-0060` **Diät** (Diäten) – verboten: abnehmen (abnehm) · essen · Gewicht · Kalorien · Waage – mittel
+- `tab-pr-0061` **Waage** (Waagen) – verboten: wiegen (wieg) · Gewicht · Kilo · Bad · Sternzeichen – mittel
+- `tab-pr-0062` **Horoskop** (Horoskope) – verboten: Sternzeichen · Zukunft · Zeitung · Stern (Sterne) · Astrologie – mittel
+- `tab-pr-0063` **Aberglaube** (abergläubisch) – verboten: glauben (glaub) · schwarze Katze (Katze) · Glück · Pech · Freitag der Dreizehnte (Dreizehn) – mittel
+- `tab-pr-0064` **Höflichkeit** (höflich) – verboten: bitte · danke · Benehmen · nett · Manieren – mittel
+- `tab-pr-0065` **Pünktlichkeit** (pünktlich) – verboten: Zeit · Uhr · spät · Termin · deutsch – mittel
+- `tab-pr-0066` **Ordnung** (ordentlich) – verboten: aufräumen (aufräum) · Chaos · sauber · Platz · Regel – mittel
+- `tab-pr-0067` **Chaos** (chaotisch) – verboten: Durcheinander · Ordnung · Unordnung · Zimmer · Krach – mittel
+- `tab-pr-0068` **Gewissen** – verboten: schlecht · Schuld · Moral · innere Stimme (Stimme) · rein – mittel
+- `tab-pr-0069` **Schuld** (schuldig) – verboten: Fehler · Gericht · unschuldig · Gewissen · Geld – mittel
+- `tab-pr-0070` **Gerechtigkeit** (gerecht) – verboten: Recht · fair · Gericht · Justiz · Waage – mittel
+- `tab-pr-0071` **Freiheit** (frei) – verboten: Gefangen (Gefängnis) · Statue · Demokratie · Recht · unabhängig – mittel
+- `tab-pr-0072` **Demokratie** – verboten: Volk · Wahl (wählen) · Herrschaft · Parlament · Regierung – mittel
+- `tab-pr-0073` **Wahl** (Wahlen) – verboten: wählen (wähl) · Stimme · Partei · Kreuz · Urne – mittel
+- `tab-pr-0074` **Briefwahl** – verboten: Brief · Wahl · wählen (wähl) · Post · Stimmzettel – mittel
+- `tab-pr-0075` **Bundestag** – verboten: Parlament · Berlin · Abgeordnete · Reichstag · Bund – mittel
+- `tab-pr-0076` **Bundeskanzler** (Kanzler, Kanzlerin) – verboten: Regierung · Chef · Berlin · Bund · Merkel – mittel
+- `tab-pr-0077` **Bürgermeister** (Bürgermeisterin) – verboten: Stadt · Rathaus · Chef · Bürger · Gemeinde – mittel
+- `tab-pr-0078` **Rathaus** (Rathäuser) – verboten: Stadt · Bürgermeister · Amt · Haus · Marktplatz – mittel
+- `tab-pr-0079` **Partei** (Parteien) – verboten: Politik · Wahl · Mitglied (Mitglieder) · Programm · Bundestag – mittel
+- `tab-pr-0080` **Opposition** – verboten: Regierung · gegen · Partei · Bundestag · Minderheit – mittel
+- `tab-pr-0081` **Steuer** (Steuern) – verboten: Geld · Staat · Finanzamt · zahlen (zahl) · Prozent – mittel
+- `tab-pr-0082` **Inflation** – verboten: Preise · steigen (steig) · Geld · Wert · teuer – mittel
+- `tab-pr-0083` **Zinsen** (Zins) – verboten: Bank · Geld · Prozent · Kredit · sparen (spar) – mittel
+- `tab-pr-0084` **Kredit** (Kredite) – verboten: Bank · Geld · leihen (leih) · Schulden · Zinsen – mittel
+- `tab-pr-0085` **Schulden** – verboten: Geld · leihen (leih) · Kredit · zurückzahlen (zurückzahl) · Bank – mittel
+- `tab-pr-0086` **Sparschwein** – verboten: sparen (spar) · Schwein · Geld · Münze (Münzen) · Kind – mittel
+- `tab-pr-0087` **Taschengeld** – verboten: Geld · Tasche · Kind (Kinder) · Eltern · Woche – mittel
+- `tab-pr-0088` **Erbschaft** (Erbe, erben) – verboten: Testament · tot (sterben) · Geld · Verwandte · Notar – mittel
+- `tab-pr-0089` **Testament** – verboten: Erbe · sterben (Tod, sterb) · Notar · letzter Wille (Wille) · Bibel – mittel
+- `tab-pr-0090` **Versicherung** (Versicherungen) – verboten: Schaden · zahlen (zahl) · Beitrag · Police · Unfall – mittel
+- `tab-pr-0091` **Kleingedrucktes** – verboten: klein · gedruckt · Vertrag · lesen · Schrift – mittel
+- `tab-pr-0092` **Abonnement** (Abo) – verboten: Zeitung · monatlich · kündigen (kündig) · Vertrag · regelmäßig – mittel
+- `tab-pr-0093` **Gutschein** (Gutscheine) – verboten: Geschenk · einlösen (einlös) · Wert · Laden · Karte – mittel
+- `tab-pr-0094` **Schnäppchen** – verboten: billig · günstig · Angebot · Preis · kaufen (kauf) – mittel
+- `tab-pr-0095` **Wucher** – verboten: teuer · Preis · überteuert · Zins (Zinsen) · Abzocke – mittel
+- `tab-pr-0096` **Pfennigfuchser** (Geizhals) – verboten: Pfennig · Fuchs · geizig · Geld · sparen (spar) – mittel
+- `tab-pr-0097` **Besserwisser** (Klugscheißer) – verboten: besser · wissen (wiss) · klug · alles · korrigieren (korrigier) – mittel
+- `tab-pr-0098` **Morgenmuffel** – verboten: Morgen · schlecht gelaunt (Laune) · aufstehen (aufsteh) · müde · Kaffee – mittel
+- `tab-pr-0099` **Nachteule** (Nachtmensch) – verboten: Nacht · Eule · spät · wach · Morgenmuffel – mittel
+- `tab-pr-0100` **Couchpotato** (Couch-Potato, Stubenhocker) – verboten: Couch · Sofa · faul · Fernsehen · Kartoffel – mittel
+- `tab-pr-0101` **Workaholic** (Arbeitstier) – verboten: Arbeit (arbeiten) · süchtig · viel · Überstunden · Karriere – mittel
+- `tab-pr-0102` **Sturkopf** (Dickkopf) – verboten: stur · Kopf · Meinung · bockig · Esel – mittel
+- `tab-pr-0103` **Angsthase** – verboten: Angst · Hase · feige · ängstlich · Mut – mittel
+- `tab-pr-0104` **Glückspilz** – verboten: Glück · Pilz · Pech · Zufall · Lotto – mittel
+- `tab-pr-0105` **Pechvogel** – verboten: Pech · Vogel · Glück · Unglück · Unfall – mittel
+- `tab-pr-0106` **Spaßvogel** (Witzbold) – verboten: Spaß · Vogel · Witz · lustig · Clown – mittel
+- `tab-pr-0107` **Leseratte** (Bücherwurm) – verboten: lesen · Ratte · Buch (Bücher) · Wurm · viel – mittel
+- `tab-pr-0108` **Naschkatze** – verboten: naschen (nasch) · Katze · süß · Schokolade · Süßigkeiten – mittel
+- `tab-pr-0109` **Schnapsidee** – verboten: Schnaps · Idee · verrückt · dumm · betrunken (betrunk) – mittel
+- `tab-pr-0110` **Eselsbrücke** – verboten: Esel · Brücke · merken (merk) · Spruch · Gedächtnis – mittel
+- `tab-pr-0111` **Fettnäpfchen** – verboten: Fett · Napf · treten (tret) · peinlich · Fehler – mittel
+- `tab-pr-0112` **Sündenbock** – verboten: Sünde · Bock · Schuld · beschuldigen (beschuldig) · Opfer – mittel
+- `tab-pr-0113` **Hängepartie** – verboten: hängen (häng) · Partie · Schach · offen · Entscheidung – mittel
+- `tab-pr-0114` **Katzenjammer** – verboten: Katze · Jammer · Kater · Reue · traurig – mittel
+- `tab-pr-0115` **Ohrfeige** (Backpfeife) – verboten: Ohr · schlagen (schlag) · Wange · Hand · Gesicht – mittel
+- `tab-pr-0116` **Galgenhumor** – verboten: Galgen · Humor · Witz · schlimm · lachen (lach) – mittel
+- `tab-pr-0117` **Kaffeesatzleserei** (Kaffeesatz lesen) – verboten: Kaffee · Satz · lesen · Zukunft · raten – mittel
+- `tab-pr-0118` **Tomaten auf den Augen haben** (Tomaten auf den Augen) – verboten: Tomate (Tomaten) · Auge (Augen) · sehen · übersehen (überseh) · blind – schwer
+- `tab-pr-0119` **Den Nagel auf den Kopf treffen** – verboten: Nagel · Kopf · treffen (treff) · Hammer · genau – schwer
+- `tab-pr-0120` **Die Katze im Sack kaufen** – verboten: Katze · Sack · kaufen (kauf) · unbesehen (unbeseh) · Ware – schwer
+- `tab-pr-0121` **Jemandem einen Bären aufbinden** (Einen Bären aufbinden) – verboten: Bär (Bären) · binden (bind) · lügen · veräppeln (veräppel) · glauben (glaub) – schwer
+- `tab-pr-0122` **Ins Gras beißen** – verboten: Gras · beißen (beiß) · sterben (sterb) · tot · Wiese – schwer
+- `tab-pr-0123` **Hals- und Beinbruch** – verboten: Hals · Bein · Bruch (brechen) · Glück · wünschen (wünsch) – schwer
+- `tab-pr-0124` **Daumen drücken** – verboten: Daumen · drücken (drück) · Glück · Finger · Hand – schwer
+- `tab-pr-0125` **Auf den Keks gehen** – verboten: Keks · nerven (nerv) · gehen · Plätzchen · stören (stör) – schwer
+- `tab-pr-0126` **Tote Hose** – verboten: tot · Hose · nichts los (los) · langweilig · leer – schwer
+- `tab-pr-0127` **Schwein haben** – verboten: Schwein · Glück · haben · Pech · Zufall – schwer
+- `tab-pr-0128` **Kohldampf** (Kohldampf haben) – verboten: Kohl · Dampf · Hunger · Magen · essen – schwer
+- `tab-pr-0129` **Blau machen** (Blaumachen) – verboten: blau · Arbeit · Schule · krank · schwänzen (schwänz) – schwer
+- `tab-pr-0130` **Die Kirche im Dorf lassen** – verboten: Kirche · Dorf · lassen (lass) · übertreiben (übertreib) · Maß – schwer
+- `tab-pr-0131` **Um den heißen Brei reden** (Um den heißen Brei herumreden) – verboten: heiß · Brei · reden · drumherum · direkt – schwer
+- `tab-pr-0132` **Das Haar in der Suppe** – verboten: Haar · Suppe · finden (find) · suchen (such) · Fehler – schwer
+- `tab-pr-0133` **Perlen vor die Säue** (Perlen vor die Säue werfen) – verboten: Perle (Perlen) · Sau (Säue) · Schwein · wert · verschwenden (verschwend) – schwer
+- `tab-pr-0134` **Wie ein Elefant im Porzellanladen** – verboten: Elefant · Porzellan · Laden · tollpatschig · kaputt – schwer
+- `tab-pr-0135` **Die Flinte ins Korn werfen** – verboten: Flinte · Korn · werfen (werf) · aufgeben (aufgeb) · Gewehr – schwer
+- `tab-pr-0136` **Jemandem auf den Schlips treten** (Auf den Schlips treten) – verboten: Schlips · Krawatte · treten (tret) · beleidigen (beleidig) · kränken (kränk) – schwer
+- `tab-pr-0137` **Etwas auf die lange Bank schieben** (Auf die lange Bank schieben) – verboten: Bank · lang · schieben (schieb) · verschieben (verschieb) · später – schwer
+- `tab-pr-0138` **Nur Bahnhof verstehen** – verboten: Bahnhof · verstehen (versteh) · nichts · Zug · kapieren (kapier) – schwer
+- `tab-pr-0139` **Unter vier Augen** – verboten: vier · Auge (Augen) · allein · zu zweit · Gespräch – schwer
+- `tab-pr-0140` **Mit dem falschen Fuß aufstehen** – verboten: Fuß · falsch · aufstehen (aufsteh) · Laune · Morgen – schwer
+- `tab-pr-0141` **Den Wald vor lauter Bäumen nicht sehen** – verboten: Wald · Baum (Bäume) · sehen · offensichtlich · übersehen (überseh) – schwer
+- `tab-pr-0142` **Eulen nach Athen tragen** – verboten: Eule (Eulen) · Athen · tragen (trag) · überflüssig · Griechenland – schwer
+- `tab-pr-0143` **Wer anderen eine Grube gräbt** – verboten: Grube · graben (grab) · fallen (fall) · selbst · Sprichwort – schwer
+- `tab-pr-0144` **Morgenstund hat Gold im Mund** – verboten: Morgen · Gold · Mund · früh · aufstehen (aufsteh) – schwer
+- `tab-pr-0145` **Lügen haben kurze Beine** – verboten: Lüge (lügen) · kurz · Bein (Beine) · Wahrheit · Sprichwort – schwer
+- `tab-pr-0146` **Aller Anfang ist schwer** – verboten: Anfang · schwer · alle · beginnen (beginn) · Sprichwort – schwer
+- `tab-pr-0147` **Übung macht den Meister** – verboten: Übung (üben) · Meister · machen (mach) · lernen (lern) · Sprichwort – schwer
+- `tab-pr-0148` **Ende gut, alles gut** – verboten: Ende · gut · alles · Schluss · Sprichwort – schwer
+- `tab-pr-0149` **Viele Köche verderben den Brei** – verboten: Koch (Köche) · Brei · verderben (verderb) · viele · Sprichwort – schwer
+- `tab-pr-0150` **Der Apfel fällt nicht weit vom Stamm** – verboten: Apfel · Stamm · fallen (fall) · weit · Eltern – schwer
+- `tab-pr-0151` **Reden ist Silber, Schweigen ist Gold** – verboten: reden · Silber · schweigen (schweig) · Gold · still – schwer
+- `tab-pr-0152` **Globalisierung** – verboten: global (Globus) · Welt · weltweit · Handel · international – schwer
+- `tab-pr-0153` **Digitalisierung** – verboten: digital · Computer · Internet · Technik · Papier – schwer
+- `tab-pr-0154` **Künstliche Intelligenz** (KI) – verboten: künstlich · Intelligenz · Computer · Roboter · ChatGPT – schwer
+- `tab-pr-0155` **Datenschutz** – verboten: Daten · Schutz · DSGVO · privat · persönlich – schwer
+- `tab-pr-0156` **Passwort** (Kennwort) – verboten: Wort · Login · geheim · anmelden (anmeld) · Sicherheit – schwer
+- `tab-pr-0157` **Cookie** (Cookies) – verboten: Keks (Kekse) · Internet · Browser · akzeptieren (akzeptier) · Daten – schwer
+- `tab-pr-0158` **Spam** – verboten: Mail (E-Mail) · Werbung · Müll · Ordner · unerwünscht – schwer
+- `tab-pr-0159` **Shitstorm** – verboten: Internet · Kritik · Sturm · Empörung · Kommentar (Kommentare) – schwer
+- `tab-pr-0160` **Influencer** (Influencerin) – verboten: Instagram · Werbung · Follower · beeinflussen (beeinfluss) · Social Media – schwer
+- `tab-pr-0161` **Hashtag** – verboten: Raute · Twitter · Instagram · Schlagwort · Zeichen – schwer
+- `tab-pr-0162` **Fake News** – verboten: falsch · Nachrichten · Lüge · Internet · gefälscht – schwer
+- `tab-pr-0163` **Verschwörungstheorie** – verboten: Verschwörung · Theorie · glauben (glaub) · geheim · Aluhut – schwer
+- `tab-pr-0164` **Bürgerinitiative** – verboten: Bürger · Initiative · protestieren (protestier) · Verein · gemeinsam – schwer
+- `tab-pr-0165` **Ehrenamt** (ehrenamtlich) – verboten: Ehre · Amt · freiwillig · unbezahlt · Verein – schwer
+- `tab-pr-0166` **Vereinsmeierei** (Vereinsmeier) – verboten: Verein · Mitglied · Satzung · Deutschland · Vorstand – schwer
+- `tab-pr-0167` **Spießbürger** (Spießer) – verboten: spießig · bürgerlich · Gartenzwerg · konservativ · langweilig – schwer
+- `tab-pr-0168` **Wutbürger** – verboten: Wut · Bürger · Protest · wütend · Politik – schwer
+- `tab-pr-0169` **Gutmensch** – verboten: gut · Mensch · Moral · naiv · helfen (helf) – schwer
+- `tab-pr-0170` **Midlife-Crisis** (Midlifecrisis) – verboten: Mitte · Leben · Krise · Sportwagen · vierzig – schwer
+- `tab-pr-0171` **Torschlusspanik** – verboten: Tor · Schluss · Panik · spät · Alter – schwer
+- `tab-pr-0172` **Zeitgeist** – verboten: Zeit · Geist · Mode · Epoche · Trend – schwer
+- `tab-pr-0173` **Weltschmerz** – verboten: Welt · Schmerz · traurig · Melancholie · Leid – schwer
+- `tab-pr-0174` **Wanderlust** – verboten: wandern (wander) · Lust · reisen (reis) · Fernweh · Sehnsucht – schwer
+- `tab-pr-0175` **Fremdscham** (fremdschämen) – verboten: fremd · Scham (schämen) · peinlich · andere · Gefühl – schwer
+- `tab-pr-0176` **Kopfkino** – verboten: Kopf · Kino · Fantasie · vorstellen (vorstell) · Bilder – schwer
+- `tab-pr-0177` **Verschlimmbessern** – verboten: schlimm (schlimmer) · besser · verbessern (verbesser) · Fehler · Versuch – schwer
+- `tab-pr-0178` **Ohnmacht** (ohnmächtig) – verboten: bewusstlos · umfallen (umfall) · Kreislauf · schwach · Macht – schwer
+- `tab-pr-0179` **Prokrastination** (Aufschieberitis) – verboten: aufschieben (aufschieb) · später · Arbeit · faul · morgen (morg) – schwer
+- `tab-pr-0180` **Perfektionismus** (Perfektionist) – verboten: perfekt · fehlerfrei · Fehler · Anspruch · genau – schwer
+- `tab-pr-0181` **Selbstbewusstsein** (selbstbewusst) – verboten: selbst · bewusst · Vertrauen · stark · Ego – schwer
+- `tab-pr-0182` **Verantwortung** (verantwortlich) – verboten: antworten (antwort) · Schuld · Pflicht · tragen (trag) · zuständig – schwer
+- `tab-pr-0183` **Toleranz** (tolerant) – verboten: akzeptieren (akzeptier) · Respekt · anders · Vorurteil · dulden (duld) – schwer
+- `tab-pr-0184` **Vorurteil** (Vorurteile) – verboten: Urteil · vorher · Meinung · Klischee · Rassismus – schwer
+- `tab-pr-0185` **Klischee** (Klischees) – verboten: Vorurteil · typisch · Stereotyp · Bild · Kitsch – schwer
+- `tab-pr-0186` **Kitsch** (kitschig) – verboten: Geschmack · Gartenzwerg · übertrieben (übertrieb) · Souvenir · rosa – schwer
+- `tab-pr-0187` **Ästhetik** (ästhetisch) – verboten: schön · Schönheit · Kunst · Geschmack · Design – schwer
+- `tab-pr-0188` **Philosophie** (Philosoph) – verboten: denken (denk) · Sokrates · Weisheit · Sinn · Frage – schwer
+- `tab-pr-0189` **Sinn des Lebens** – verboten: Sinn · Leben · 42 · Frage · Bedeutung – schwer
+- `tab-pr-0190` **Schicksal** – verboten: Zufall · Bestimmung · Zukunft · Fügung · Glück – schwer
+- `tab-pr-0191` **Zufall** (zufällig) – verboten: Glück · Würfel · Plan · geschehen (gescheh) · Schicksal – schwer
+- `tab-pr-0192` **Ewigkeit** (ewig) – verboten: immer · Zeit · unendlich · Ende · lange – schwer
+- `tab-pr-0193` **Gegenwart** – verboten: jetzt · Zeit · Vergangenheit · Zukunft · heute – schwer
+- `tab-pr-0194` **Vergangenheit** – verboten: früher · Zeit · gestern (gester) · Gegenwart · Geschichte – schwer
+- `tab-pr-0195` **Zukunft** – verboten: morgen (morg) · Zeit · später · Gegenwart · Prognose – schwer
+- `tab-pr-0196` **Erinnerung** (Erinnerungen) – verboten: erinnern (erinner) · Gedächtnis · früher · vergessen (vergess) · Foto – schwer
+- `tab-pr-0197` **Fantasie** (Phantasie) – verboten: vorstellen (vorstell) · Kopf · träumen (träum) · Ideen · kreativ – schwer
+- `tab-pr-0198` **Kreativität** (kreativ) – verboten: Ideen · Kunst · Fantasie · malen · erfinden (erfind) – schwer
+- `tab-pr-0199` **Inspiration** (inspirieren) – verboten: Idee · Muse · Kunst · Einfall · kreativ – schwer
+- `tab-pr-0200` **Motivation** (motiviert) – verboten: Antrieb · Lust · Ziel · Ansporn · Faulheit – schwer
+- `tab-pr-0201` **Disziplin** (diszipliniert) – verboten: Ordnung · Selbstbeherrschung · Regel · Training · Fleiß – schwer
+- `tab-pr-0202` **Ehrgeiz** (ehrgeizig) – verboten: Ziel · gewinnen (gewinn) · streben (streb) · Karriere · erster – schwer
+- `tab-pr-0203` **Konkurrenz** (Konkurrent) – verboten: Wettbewerb · Gegner · Markt · Firma · besser – schwer
+- `tab-pr-0204` **Kompromiss** (Kompromisse) – verboten: einigen (einig) · Mitte · Streit · nachgeben (nachgeb) · beide – schwer
+- `tab-pr-0205` **Diplomatie** (diplomatisch) – verboten: Diplomat · Botschaft · Verhandlung · Politik · Ausland – schwer
+- `tab-pr-0206` **Bestechung** (bestechen) – verboten: Geld · Korruption · Schmiergeld · Beamter · kaufen (kauf) – schwer
+- `tab-pr-0207` **Erpressung** (erpressen) – verboten: drohen (droh) · Geld · Lösegeld · Geheimnis · zwingen (zwing) – schwer
+- `tab-pr-0208` **Alibi** – verboten: Beweis · Täter · Krimi · Polizei · Ort – schwer
+- `tab-pr-0209` **Indiz** (Indizien) – verboten: Beweis · Spur · Krimi · Gericht · Verdacht – schwer
+- `tab-pr-0210` **Kronzeuge** – verboten: Zeuge · Krone · Gericht · aussagen (aussag) · Strafe – schwer
+- `tab-pr-0211` **Unschuldsvermutung** – verboten: unschuldig · Vermutung · Gericht · Beweis · Angeklagte – schwer
+- `tab-pr-0212` **Notwehr** – verboten: Not · wehren (wehr) · Angriff · verteidigen (verteidig) · Recht – schwer
+- `tab-pr-0213` **Hausfriedensbruch** – verboten: Haus · Frieden · brechen (Bruch, brech) · betreten (betret) · verboten (verbot) – schwer
+- `tab-pr-0214` **Schwarzfahren** (Schwarzfahrer) – verboten: schwarz · fahren (fahr) · Ticket (Fahrschein) · Bus · Kontrolle – schwer
+- `tab-pr-0215` **Steuerhinterziehung** – verboten: Steuer (Steuern) · hinterziehen (hinterzieh) · Finanzamt · Betrug · Schweiz – schwer
+- `tab-pr-0216` **Ordnungsamt** – verboten: Ordnung · Amt · Knöllchen · Strafzettel · Stadt – schwer
+- `tab-pr-0217` **Knöllchen** (Strafzettel) – verboten: Parken · Strafe · Zettel · Auto · Politesse – schwer
+- `tab-pr-0218` **Blitzer** (Radarfalle) – verboten: blitzen (blitz) · Foto · schnell · Auto · Strafe – schwer
+- `tab-pr-0219` **Punkte in Flensburg** – verboten: Flensburg · Punkte · Führerschein · Verkehr · Strafe – schwer
+- `tab-pr-0220` **Mittagstief** – verboten: Mittag · tief · müde · Essen · Pause – schwer
+- `tab-pr-0221` **Sekundenschlaf** – verboten: Sekunde · Schlaf · Auto · müde · einnicken (einnick) – schwer
+- `tab-pr-0222` **Winterdepression** (Winterblues) – verboten: Winter · Depression · dunkel · traurig · Licht – schwer
+- `tab-pr-0223` **Frühjahrsmüdigkeit** – verboten: Frühling (Frühjahr) · müde · Müdigkeit · Wetter · schlapp – schwer
+- `tab-pr-0224` **Fernbeziehung** – verboten: fern (weit) · Beziehung · Partner · Entfernung · vermissen (vermiss) – schwer
+- `tab-pr-0225` **Patchworkfamilie** (Patchwork-Familie) – verboten: Familie · Patchwork · Stief · Kinder · neu – schwer
+- `tab-pr-0226` **Helikoptereltern** – verboten: Helikopter · Eltern · Kind (Kinder) · überbehüten (überbehüt) · kreisen (kreis) – schwer
+- `tab-pr-0227` **Nesthäkchen** – verboten: Nest · jüngste · Kind · Familie · Baby – schwer
+- `tab-pr-0228` **Schwiegermutter** – verboten: Schwieger · Mutter · Ehe · Partner · Familie – schwer
+- `tab-pr-0229` **Silberhochzeit** – verboten: Silber · Hochzeit · Jahr (Jahre) · fünfundzwanzig (25) · Ehe – schwer
+- `tab-pr-0230` **Generationenkonflikt** – verboten: Generation · Konflikt · Eltern · Jugend · Streit – schwer
+- `tab-pr-0231` **Babyboomer** (Boomer) – verboten: Baby · Generation · Nachkriegszeit · alt · Sechziger – schwer
+- `tab-pr-0232` **Wirtschaftswunder** – verboten: Wirtschaft · Wunder · Fünfziger · Nachkriegszeit · Aufschwung – schwer
+- `tab-pr-0233` **Mauerfall** – verboten: Mauer · fallen (fall) · Berlin · 1989 · DDR – schwer
+- `tab-pr-0234` **Ostalgie** – verboten: Osten · Nostalgie · DDR · früher · Sehnsucht – schwer
+- `tab-pr-0235` **Wiedervereinigung** – verboten: wieder · vereinigt · Deutschland · 1990 · DDR – schwer
+- `tab-pr-0236` **Kalter Krieg** – verboten: kalt · Krieg · USA · Sowjetunion · Wettrüsten – schwer
+- `tab-pr-0237` **Reformation** – verboten: Luther · Kirche · Thesen · evangelisch · reformieren (reformier) – schwer
+- `tab-pr-0238` **Aufklärung** – verboten: Kant · Vernunft · Epoche · Wissen · aufklären (aufklär) – schwer
+- `tab-pr-0239` **Renaissance** – verboten: Wiedergeburt · Epoche · Kunst · Italien · Michelangelo – schwer
+- `tab-pr-0240` **Mittelalter** – verboten: Ritter · Burg · Epoche · alt · Pest – schwer
+- `tab-pr-0241` **Völkerwanderung** – verboten: Volk (Völker) · wandern (wander) · Germanen · Römer · Antike – schwer
+- `tab-pr-0242` **Industrialisierung** – verboten: Industrie · Fabrik · Maschine · Dampfmaschine · Arbeiter – schwer
+- `tab-pr-0243` **Gewaltenteilung** – verboten: Gewalt · teilen (teil) · Legislative · Justiz · Staat – schwer
+- `tab-pr-0244` **Grundgesetz** – verboten: Grund · Gesetz · Verfassung · Deutschland · Artikel – schwer
+- `tab-pr-0245` **Föderalismus** – verboten: Bundesland (Bundesländer) · Bund · Länder · Staat · Föderation – schwer
+- `tab-pr-0246` **Lobbyismus** (Lobby) – verboten: Einfluss · Interesse · Politik · beeinflussen (beeinfluss) · Verband – schwer
+- `tab-pr-0247` **Populismus** (Populist) – verboten: Volk · einfach · Politik · Stimmung · Parolen – schwer
+- `tab-pr-0248` **Satire** (satirisch) – verboten: Witz · Kritik · übertreiben (übertreib) · Humor · Postillon – schwer
+- `tab-pr-0249` **Zensur** (zensieren) – verboten: verbieten (verbiet) · Presse · Medien · Meinung · streichen (streich) – schwer
+- `tab-pr-0250` **Pressefreiheit** – verboten: Presse · Freiheit · Zeitung · Journalist · Zensur – schwer
+- `tab-pr-0251` **Meinungsfreiheit** – verboten: Meinung · Freiheit · sagen · Grundrecht · Zensur – schwer
+- `tab-pr-0252` **Sommerloch** – verboten: Sommer · Loch · Nachrichten · Zeitung · wenig – schwer
+- `tab-pr-0253` **Bauernregel** (Bauernregeln) – verboten: Bauer (Bauern) · Regel · Wetter · Spruch · kräht – schwer
+- `tab-pr-0254` **Schweinehund** (innerer Schweinehund) – verboten: Schwein · Hund · faul · innerer · überwinden (überwind) – schwer
+- `tab-pr-0255` **Blauer Brief** – verboten: blau · Brief · Schule · Versetzung · Warnung – schwer
+- `tab-pr-0256` **Ehrenrunde** (sitzenbleiben) – verboten: Ehre · Runde · Klasse · wiederholen (wiederhol) · Schule – schwer
+- `tab-pr-0257` **Zweiter Bildungsweg** – verboten: zwei (zweite) · Bildung · Weg · Abitur · Abendschule – schwer
+- `tab-pr-0258` **Elfenbeinturm** – verboten: Elfenbein · Turm · abgehoben (abgehob) · Wissenschaft · Realität – schwer
+- `tab-pr-0259` **Tellerrand** (Über den Tellerrand schauen) – verboten: Teller · Rand · schauen (schau) · Horizont · offen – schwer
+- `tab-pr-0260` **Grauzone** – verboten: grau · Zone · legal · Gesetz · unklar – schwer
+- `tab-pr-0261` **Kavaliersdelikt** – verboten: Kavalier · Delikt · harmlos · Straftat · klein – schwer
+- `tab-pr-0262` **Stammbaum** – verboten: Stamm · Baum · Familie · Vorfahren · Verwandte – schwer
+- `tab-pr-0263` **Muttersprache** – verboten: Mutter · Sprache · erste · Deutsch · Kind – schwer
+- `tab-pr-0264` **Dialekt** (Mundart) – verboten: Sprache · regional · Bayerisch · Platt · sprechen (sprech) – schwer
+- `tab-pr-0265` **Fremdwort** (Fremdwörter) – verboten: fremd · Wort · Sprache · Latein · Englisch – schwer
+- `tab-pr-0266` **Zungenbrecher** – verboten: Zunge · brechen (brech) · sprechen (sprech) · schwierig · Fischers Fritz – schwer
+- `tab-pr-0267` **Wortspiel** (Wortspiele) – verboten: Wort · Spiel · Witz · Kalauer · doppeldeutig – schwer
+- `tab-pr-0268` **Kalauer** – verboten: Witz · flach · Wortspiel · schlecht · Pointe – schwer
+- `tab-pr-0269` **Pointe** – verboten: Witz · Ende · lachen (lach) · Höhepunkt · erzählen (erzähl) – schwer
+- `tab-pr-0270` **Anekdote** (Anekdoten) – verboten: Geschichte · erzählen (erzähl) · kurz · lustig · wahr – schwer
+- `tab-pr-0271` **Floskel** (Floskeln) – verboten: Phrase · leer · sagen · Redewendung · Standard – schwer
+- `tab-pr-0272` **Abkürzung** (Abkürzungen) – verboten: kurz · Buchstabe (Buchstaben) · Wort · Weg · Punkt – schwer
+- `tab-pr-0273` **Paradox** (Paradoxon) – verboten: Widerspruch · Logik · unmöglich · Gegensatz · gleichzeitig – schwer
+- `tab-pr-0274` **Dilemma** – verboten: Entscheidung · zwei · Zwickmühle · schwierig · Wahl – schwer
+- `tab-pr-0275` **Teufelskreis** – verboten: Teufel · Kreis · Problem · immer wieder · Schleife – schwer
+- `tab-pr-0276` **Domino-Effekt** (Dominoeffekt) – verboten: Domino · Effekt · umfallen (umfall) · Kette · Reihe – schwer
+- `tab-pr-0277` **Schneeballsystem** – verboten: Schneeball · System · Betrug · Pyramide · Geld – schwer
+- `tab-pr-0278` **Butterfly-Effekt** (Schmetterlingseffekt) – verboten: Schmetterling · Effekt · klein · Chaos · Ursache – schwer
+- `tab-pr-0279` **Murphys Gesetz** – verboten: Murphy · Gesetz · schiefgehen (schiefgeh) · Pech · alles – schwer

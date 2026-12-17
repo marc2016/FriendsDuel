@@ -60,6 +60,10 @@ sealed interface QuestionPlay {
     return null;
   }
 
+  default @Nullable Team potWinner() {
+    return null;
+  }
+
   default List<Suggestion> suggestions() {
     return List.of();
   }
@@ -278,6 +282,7 @@ sealed interface QuestionPlay {
   record Reveal(
       Map<Team, Nickname> front,
       Team controlTeam,
+      @Nullable Team potWinner,
       int strikes,
       List<Integer> revealed,
       List<Integer> uncovered,
@@ -290,7 +295,7 @@ sealed interface QuestionPlay {
     }
 
     Reveal withFront(Map<Team, Nickname> movedUp) {
-      return new Reveal(movedUp, controlTeam, strikes, revealed, uncovered, until);
+      return new Reveal(movedUp, controlTeam, potWinner, strikes, revealed, uncovered, until);
     }
 
     @Override

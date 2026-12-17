@@ -1,0 +1,1867 @@
+{
+  "pack": "deutschland",
+  "name": "Deutschland in Zahlen",
+  "language": "de",
+  "reviewed": false,
+  "questions": [
+    {
+      "id": "est-de-0001",
+      "question": "Wie hoch ist die Zugspitze, Deutschlands höchster Berg, in Metern?",
+      "answer": 2962,
+      "unit": "Meter",
+      "source": "Bundesamt für Kartographie und Geodäsie (BKG)",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-de-0002",
+      "question": "Wie hoch ist der Feldberg im Schwarzwald in Metern?",
+      "answer": 1493,
+      "unit": "Meter",
+      "source": "Landesamt für Geoinformation und Landentwicklung Baden-Württemberg",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-de-0003",
+      "question": "Wie hoch ist der Brocken im Harz in Metern?",
+      "answer": 1141,
+      "unit": "Meter",
+      "source": "Landesamt für Vermessung und Geoinformation Sachsen-Anhalt",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-de-0004",
+      "question": "Wie hoch ist der Fichtelberg im Erzgebirge in Metern?",
+      "answer": 1215,
+      "unit": "Meter",
+      "source": "Staatsbetrieb Geobasisinformation und Vermessung Sachsen (GeoSN)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0005",
+      "question": "Wie hoch ist der Große Arber im Bayerischen Wald in Metern?",
+      "answer": 1456,
+      "unit": "Meter",
+      "source": "Landesamt für Digitalisierung, Breitband und Vermessung Bayern",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0006",
+      "question": "Wie hoch ist der Watzmann (Mittelspitze) in Metern?",
+      "answer": 2713,
+      "unit": "Meter",
+      "source": "Landesamt für Digitalisierung, Breitband und Vermessung Bayern",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-de-0007",
+      "question": "Wie hoch ist die Wasserkuppe, der höchste Berg Hessens, in Metern?",
+      "answer": 950,
+      "unit": "Meter",
+      "source": "Hessische Verwaltung für Bodenmanagement und Geoinformation",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0008",
+      "question": "Wie groß ist die Fläche des Bodensees in Quadratkilometern?",
+      "answer": 536,
+      "unit": "km²",
+      "source": "Internationale Gewässerschutzkommission für den Bodensee (IGKB)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0009",
+      "question": "Wie tief ist der Bodensee an seiner tiefsten Stelle in Metern?",
+      "answer": 251,
+      "unit": "Meter",
+      "source": "Internationale Gewässerschutzkommission für den Bodensee (IGKB)",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-de-0010",
+      "question": "Wie lang ist das Ufer des Bodensees insgesamt in Kilometern?",
+      "answer": 273,
+      "unit": "km",
+      "source": "Internationale Gewässerschutzkommission für den Bodensee (IGKB)",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-de-0011",
+      "question": "Wie groß ist Deutschland in Quadratkilometern (gerundet auf Tausend)?",
+      "answer": 358000,
+      "unit": "km²",
+      "source": "Statistisches Bundesamt (Destatis)",
+      "asOf": "2023",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0012",
+      "question": "Wie viele Kilometer misst Deutschland in seiner größten Nord-Süd-Ausdehnung?",
+      "answer": 876,
+      "unit": "km",
+      "source": "Statistisches Bundesamt (Destatis)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0013",
+      "question": "An wie viele Staaten grenzt Deutschland?",
+      "answer": 9,
+      "unit": "Staaten",
+      "source": "Auswärtiges Amt",
+      "asOf": "2024",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-de-0014",
+      "question": "Wie groß ist Rügen, Deutschlands größte Insel, in Quadratkilometern?",
+      "answer": 926,
+      "unit": "km²",
+      "source": "Statistisches Amt Mecklenburg-Vorpommern",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-de-0015",
+      "question": "Wie groß ist die Insel Sylt in Quadratkilometern (gerundet)?",
+      "answer": 99,
+      "unit": "km²",
+      "source": "Statistikamt Nord",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0016",
+      "question": "Wie viele der Ostfriesischen Inseln sind dauerhaft bewohnt?",
+      "answer": 7,
+      "unit": "Inseln",
+      "source": "Nationalparkverwaltung Niedersächsisches Wattenmeer",
+      "asOf": "2024",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0017",
+      "question": "Wie viele deutsche Städte haben mehr als eine Million Einwohner?",
+      "answer": 4,
+      "unit": "Städte",
+      "source": "Statistisches Bundesamt (Destatis)",
+      "asOf": "2023",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-de-0018",
+      "question": "Wie groß ist Bayern in Quadratkilometern (gerundet auf Tausend)?",
+      "answer": 71000,
+      "unit": "km²",
+      "source": "Bayerisches Landesamt für Statistik",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0019",
+      "question": "Wie groß ist das Bundesland Bremen in Quadratkilometern (gerundet)?",
+      "answer": 419,
+      "unit": "km²",
+      "source": "Statistisches Landesamt Bremen",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-de-0020",
+      "question": "Wie viele Millionen Einwohner hat Nordrhein-Westfalen (gerundet auf ganze Millionen, 2023)?",
+      "answer": 18,
+      "unit": "Millionen Einwohner",
+      "source": "IT.NRW – Statistisches Landesamt Nordrhein-Westfalen",
+      "asOf": "2023",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0021",
+      "question": "Wie hoch ist der Röthbachfall bei Berchtesgaden, Deutschlands höchster Wasserfall, in Metern?",
+      "answer": 470,
+      "unit": "Meter",
+      "source": "Nationalparkverwaltung Berchtesgaden",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-de-0022",
+      "question": "Wie viel Prozent der Fläche Deutschlands sind laut Bundeswaldinventur 2022 mit Wald bedeckt?",
+      "answer": 32,
+      "unit": "Prozent",
+      "source": "Bundeswaldinventur 2022 (Thünen-Institut / BMEL)",
+      "asOf": "2022",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0023",
+      "question": "Wie viele bestimmte Anbaugebiete für Qualitätswein gibt es in Deutschland?",
+      "answer": 13,
+      "unit": "Anbaugebiete",
+      "source": "Deutsches Weininstitut",
+      "asOf": "2024",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0024",
+      "question": "Wie viele Meter ragt der Loreley-Felsen über den Rhein empor?",
+      "answer": 132,
+      "unit": "Meter",
+      "source": "Zweckverband Welterbe Oberes Mittelrheintal",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-de-0025",
+      "question": "Wie lang ist der Nord-Ostsee-Kanal in Kilometern (gerundet auf ganze Kilometer)?",
+      "answer": 98,
+      "unit": "km",
+      "source": "Wasserstraßen- und Schifffahrtsverwaltung des Bundes",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0026",
+      "question": "In welchem Jahr wurde der Nord-Ostsee-Kanal (damals Kaiser-Wilhelm-Kanal) eröffnet?",
+      "answer": 1895,
+      "unit": "Jahr",
+      "source": "Wasserstraßen- und Schifffahrtsverwaltung des Bundes",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0027",
+      "question": "Wie lang ist das deutsche Autobahnnetz in Kilometern (gerundet auf Tausend)?",
+      "answer": 13000,
+      "unit": "km",
+      "source": "Die Autobahn GmbH des Bundes",
+      "asOf": "2023",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0028",
+      "question": "In welchem Jahr wurde die erste deutsche Autobahn zwischen Köln und Bonn eröffnet?",
+      "answer": 1932,
+      "unit": "Jahr",
+      "source": "Landschaftsverband Rheinland (LVR)",
+      "asOf": "zeitlos",
+      "difficulty": "schwer",
+      "typicalGuess": 1935
+    },
+    {
+      "id": "est-de-0029",
+      "question": "In welchem Jahr fuhr die erste deutsche Eisenbahn zwischen Nürnberg und Fürth?",
+      "answer": 1835,
+      "unit": "Jahr",
+      "source": "DB Museum Nürnberg",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0030",
+      "question": "Wie viele Kilometer lang war die Strecke der ersten deutschen Eisenbahn Nürnberg–Fürth (gerundet)?",
+      "answer": 6,
+      "unit": "km",
+      "source": "DB Museum Nürnberg",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-de-0031",
+      "question": "In welchem Jahr nahm der ICE in Deutschland den planmäßigen Betrieb auf?",
+      "answer": 1991,
+      "unit": "Jahr",
+      "source": "Deutsche Bahn AG",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-de-0032",
+      "question": "In welchem Jahr wurde der Berliner Hauptbahnhof eröffnet?",
+      "answer": 2006,
+      "unit": "Jahr",
+      "source": "Deutsche Bahn AG",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-de-0033",
+      "question": "In welchem Jahr wurde der Flughafen Berlin Brandenburg (BER) eröffnet?",
+      "answer": 2020,
+      "unit": "Jahr",
+      "source": "Flughafen Berlin Brandenburg GmbH",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-de-0034",
+      "question": "In welchem Jahr nahm die Wuppertaler Schwebebahn den Betrieb auf?",
+      "answer": 1901,
+      "unit": "Jahr",
+      "source": "Wuppertaler Stadtwerke (WSW)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0035",
+      "question": "Wie viel Euro kostete das Deutschlandticket bei seiner Einführung im Mai 2023 pro Monat?",
+      "answer": 49,
+      "unit": "Euro",
+      "source": "Bundesministerium für Digitales und Verkehr",
+      "asOf": "2023",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-de-0036",
+      "question": "Wie hoch ist der Kölner Dom in Metern (gerundet auf ganze Meter)?",
+      "answer": 157,
+      "unit": "Meter",
+      "source": "Hohe Domkirche Köln, Dombauverwaltung",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-de-0037",
+      "question": "In welchem Jahr wurde der Grundstein des Kölner Doms gelegt?",
+      "answer": 1248,
+      "unit": "Jahr",
+      "source": "Hohe Domkirche Köln, Dombauverwaltung",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0038",
+      "question": "In welchem Jahr wurde der Kölner Dom offiziell fertiggestellt?",
+      "answer": 1880,
+      "unit": "Jahr",
+      "source": "Hohe Domkirche Köln, Dombauverwaltung",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0039",
+      "question": "Wie viele Stufen führen auf den Südturm des Kölner Doms?",
+      "answer": 533,
+      "unit": "Stufen",
+      "source": "Hohe Domkirche Köln, Dombauverwaltung",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0040",
+      "question": "Wie schwer ist die Petersglocke im Kölner Dom in Kilogramm (gerundet auf Tausend)?",
+      "answer": 24000,
+      "unit": "kg",
+      "source": "Hohe Domkirche Köln, Dombauverwaltung",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-de-0041",
+      "question": "Wie hoch ist der Turm des Ulmer Münsters, der höchste Kirchturm der Welt, in Metern (gerundet)?",
+      "answer": 162,
+      "unit": "Meter",
+      "source": "Evangelische Gesamtkirchengemeinde Ulm, Münsterbauamt",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0042",
+      "question": "Wie hoch ist der Berliner Fernsehturm in Metern?",
+      "answer": 368,
+      "unit": "Meter",
+      "source": "Berliner Fernsehturm (TV-Turm Alexanderplatz)",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-de-0043",
+      "question": "In welchem Jahr wurde der Berliner Fernsehturm eröffnet?",
+      "answer": 1969,
+      "unit": "Jahr",
+      "source": "Berliner Fernsehturm (TV-Turm Alexanderplatz)",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-de-0044",
+      "question": "In welchem Jahr wurde das Brandenburger Tor fertiggestellt?",
+      "answer": 1791,
+      "unit": "Jahr",
+      "source": "Land Berlin (berlin.de)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0045",
+      "question": "Wie viele Säulen trägt das Brandenburger Tor?",
+      "answer": 12,
+      "unit": "Säulen",
+      "source": "Land Berlin (berlin.de)",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-de-0046",
+      "question": "Wie hoch ist die Berliner Siegessäule in Metern (gerundet)?",
+      "answer": 67,
+      "unit": "Meter",
+      "source": "Landesdenkmalamt Berlin",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0047",
+      "question": "In welchem Jahr wurde das Reichstagsgebäude in Berlin fertiggestellt?",
+      "answer": 1894,
+      "unit": "Jahr",
+      "source": "Deutscher Bundestag",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0048",
+      "question": "In welchem Jahr wurde die Glaskuppel des Reichstagsgebäudes eröffnet?",
+      "answer": 1999,
+      "unit": "Jahr",
+      "source": "Deutscher Bundestag",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-de-0049",
+      "question": "Wie lang war die Berliner Mauer rund um West-Berlin in Kilometern (gerundet)?",
+      "answer": 155,
+      "unit": "km",
+      "source": "Stiftung Berliner Mauer",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0050",
+      "question": "In welchem Jahr wurde die Berliner Mauer gebaut?",
+      "answer": 1961,
+      "unit": "Jahr",
+      "source": "Stiftung Berliner Mauer",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-de-0051",
+      "question": "In welchem Jahr wurde die wiederaufgebaute Dresdner Frauenkirche geweiht?",
+      "answer": 2005,
+      "unit": "Jahr",
+      "source": "Stiftung Frauenkirche Dresden",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-de-0052",
+      "question": "Wie hoch ist das Völkerschlachtdenkmal in Leipzig in Metern?",
+      "answer": 91,
+      "unit": "Meter",
+      "source": "Stadtgeschichtliches Museum Leipzig",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0053",
+      "question": "In welchem Jahr wurde das Völkerschlachtdenkmal in Leipzig eingeweiht?",
+      "answer": 1913,
+      "unit": "Jahr",
+      "source": "Stadtgeschichtliches Museum Leipzig",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0054",
+      "question": "In welchem Jahr wurde der Grundstein für Schloss Neuschwanstein gelegt?",
+      "answer": 1869,
+      "unit": "Jahr",
+      "source": "Bayerische Verwaltung der staatlichen Schlösser, Gärten und Seen",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0055",
+      "question": "In welchem Jahr wurde Schloss Sanssouci in Potsdam fertiggestellt?",
+      "answer": 1747,
+      "unit": "Jahr",
+      "source": "Stiftung Preußische Schlösser und Gärten Berlin-Brandenburg",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0056",
+      "question": "Wie hoch ist der Turm des Hamburger Michel (St. Michaelis) in Metern (gerundet)?",
+      "answer": 132,
+      "unit": "Meter",
+      "source": "Hauptkirche St. Michaelis Hamburg",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0057",
+      "question": "In welchem Jahr wurde die Elbphilharmonie in Hamburg eröffnet?",
+      "answer": 2017,
+      "unit": "Jahr",
+      "source": "Elbphilharmonie Hamburg (HamburgMusik gGmbH)",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-de-0058",
+      "question": "Wie hoch ist die Elbphilharmonie in Hamburg in Metern?",
+      "answer": 110,
+      "unit": "Meter",
+      "source": "Elbphilharmonie Hamburg (HamburgMusik gGmbH)",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-de-0059",
+      "question": "Wie viele Millionen Euro kostete der Bau der Elbphilharmonie die Stadt Hamburg insgesamt?",
+      "answer": 866,
+      "unit": "Millionen Euro",
+      "source": "Freie und Hansestadt Hamburg (Senatsangaben)",
+      "asOf": "2017",
+      "difficulty": "schwer",
+      "typicalGuess": 77
+    },
+    {
+      "id": "est-de-0060",
+      "question": "Wie viele Sitzplätze hat der Große Saal der Elbphilharmonie (gerundet auf Hundert)?",
+      "answer": 2100,
+      "unit": "Plätze",
+      "source": "Elbphilharmonie Hamburg (HamburgMusik gGmbH)",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-de-0061",
+      "question": "Wie viele Brücken hat Hamburg (gerundet auf Hundert)?",
+      "answer": 2500,
+      "unit": "Brücken",
+      "source": "Freie und Hansestadt Hamburg, Behörde für Verkehr und Mobilitätswende",
+      "asOf": "2023",
+      "difficulty": "mittel",
+      "typicalGuess": 400
+    },
+    {
+      "id": "est-de-0062",
+      "question": "Auf welches Jahr geht der Hafengeburtstag des Hamburger Hafens zurück?",
+      "answer": 1189,
+      "unit": "Jahr",
+      "source": "Hamburg Port Authority",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0063",
+      "question": "In welchem Jahr wurde der Alte Elbtunnel in Hamburg eröffnet?",
+      "answer": 1911,
+      "unit": "Jahr",
+      "source": "Hamburg Port Authority",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0064",
+      "question": "Wie hoch ist der Stuttgarter Fernsehturm, der erste seiner Art weltweit, in Metern (gerundet)?",
+      "answer": 217,
+      "unit": "Meter",
+      "source": "Südwestrundfunk (SWR)",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-de-0065",
+      "question": "Aus wie vielen Millionen Ziegelsteinen besteht die Göltzschtalbrücke im Vogtland (gerundet)?",
+      "answer": 26,
+      "unit": "Millionen Ziegel",
+      "source": "DB InfraGO AG",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-de-0066",
+      "question": "Wie hoch ist die Müngstener Brücke, Deutschlands höchste Eisenbahnbrücke, in Metern?",
+      "answer": 107,
+      "unit": "Meter",
+      "source": "DB InfraGO AG",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-de-0067",
+      "question": "Wie hoch ist die Kochertalbrücke, Deutschlands höchste Brücke, in Metern?",
+      "answer": 185,
+      "unit": "Meter",
+      "source": "Die Autobahn GmbH des Bundes",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-de-0068",
+      "question": "Wie lang wird der Fehmarnbelt-Tunnel zwischen Deutschland und Dänemark in Kilometern (gerundet)?",
+      "answer": 18,
+      "unit": "km",
+      "source": "Femern A/S",
+      "asOf": "2024",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0069",
+      "question": "In welchem Jahr wurde die Fuggerei in Augsburg gegründet?",
+      "answer": 1521,
+      "unit": "Jahr",
+      "source": "Fürstlich und Gräflich Fuggersche Stiftungen",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-de-0070",
+      "question": "Wie viele Cent beträgt die Jahreskaltmiete für eine Wohnung in der Augsburger Fuggerei?",
+      "answer": 88,
+      "unit": "Cent",
+      "source": "Fürstlich und Gräflich Fuggersche Stiftungen",
+      "asOf": "2024",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-de-0071",
+      "question": "In welchem Jahr wurde das Hermannsdenkmal im Teutoburger Wald eingeweiht?",
+      "answer": 1875,
+      "unit": "Jahr",
+      "source": "Landesverband Lippe",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0072",
+      "question": "In welchem Jahr wurde die Universität Heidelberg, die älteste Universität im heutigen Deutschland, gegründet?",
+      "answer": 1386,
+      "unit": "Jahr",
+      "source": "Universität Heidelberg",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0073",
+      "question": "In welchem Jahr wurde der Zoologische Garten Berlin eröffnet?",
+      "answer": 1844,
+      "unit": "Jahr",
+      "source": "Zoologischer Garten Berlin AG",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0074",
+      "question": "In welchem Jahr fand das erste Münchner Oktoberfest statt?",
+      "answer": 1810,
+      "unit": "Jahr",
+      "source": "Landeshauptstadt München",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0075",
+      "question": "In welchem Jahr wurde das bayerische Reinheitsgebot für Bier erlassen?",
+      "answer": 1516,
+      "unit": "Jahr",
+      "source": "Deutscher Brauer-Bund",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0076",
+      "question": "In welchem Jahr wurde der Dresdner Striezelmarkt erstmals abgehalten?",
+      "answer": 1434,
+      "unit": "Jahr",
+      "source": "Landeshauptstadt Dresden",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-de-0077",
+      "question": "In welchem Jahr wurde Karl der Große in Rom zum Kaiser gekrönt?",
+      "answer": 800,
+      "unit": "Jahr",
+      "source": "Deutsches Historisches Museum",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0078",
+      "question": "In welchem Jahr nach Christus fand die Varusschlacht statt?",
+      "answer": 9,
+      "unit": "Jahr",
+      "source": "Museum und Park Kalkriese",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0079",
+      "question": "In welchem Jahr wurde der Westfälische Friede geschlossen?",
+      "answer": 1648,
+      "unit": "Jahr",
+      "source": "Landschaftsverband Westfalen-Lippe (LWL)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0080",
+      "question": "In welchem Jahr wurde das Deutsche Kaiserreich gegründet?",
+      "answer": 1871,
+      "unit": "Jahr",
+      "source": "Deutsches Historisches Museum",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-de-0081",
+      "question": "In welchem Jahr fand das Hambacher Fest statt?",
+      "answer": 1832,
+      "unit": "Jahr",
+      "source": "Stiftung Hambacher Schloss",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0082",
+      "question": "In welchem Jahr tagte die erste deutsche Nationalversammlung in der Frankfurter Paulskirche?",
+      "answer": 1848,
+      "unit": "Jahr",
+      "source": "Deutsches Historisches Museum",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0083",
+      "question": "In welchem Jahr durften Frauen in Deutschland erstmals bei einer landesweiten Wahl wählen?",
+      "answer": 1919,
+      "unit": "Jahr",
+      "source": "Deutscher Bundestag",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0084",
+      "question": "In welchem Jahr kniete Willy Brandt am Denkmal für die Helden des Warschauer Ghettos nieder?",
+      "answer": 1970,
+      "unit": "Jahr",
+      "source": "Bundeskanzler-Willy-Brandt-Stiftung",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0085",
+      "question": "In welchem Jahr flog Sigmund Jähn als erster Deutscher ins All?",
+      "answer": 1978,
+      "unit": "Jahr",
+      "source": "Deutsches Zentrum für Luft- und Raumfahrt (DLR)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0086",
+      "question": "In welchem Jahr wurde die Goldene Bulle Kaiser Karls IV. erlassen?",
+      "answer": 1356,
+      "unit": "Jahr",
+      "source": "Deutsches Historisches Museum",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-de-0087",
+      "question": "In welchem Jahr unternahm Heinrich IV. seinen Gang nach Canossa?",
+      "answer": 1077,
+      "unit": "Jahr",
+      "source": "Deutsches Historisches Museum",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-de-0088",
+      "question": "Wie viele Kinder führte der Rattenfänger von Hameln laut Sage aus der Stadt?",
+      "answer": 130,
+      "unit": "Kinder",
+      "source": "Stadt Hameln",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0089",
+      "question": "In welchem Jahr soll der Rattenfänger die Kinder aus Hameln geführt haben?",
+      "answer": 1284,
+      "unit": "Jahr",
+      "source": "Stadt Hameln",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-de-0090",
+      "question": "In welchem Jahr wurde die Bundesrepublik Deutschland gegründet?",
+      "answer": 1949,
+      "unit": "Jahr",
+      "source": "Deutscher Bundestag",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-de-0091",
+      "question": "In welchem Jahr wurde die Bundeswehr gegründet?",
+      "answer": 1955,
+      "unit": "Jahr",
+      "source": "Bundesministerium der Verteidigung",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-de-0092",
+      "question": "In welchem Jahr wurde die D-Mark eingeführt?",
+      "answer": 1948,
+      "unit": "Jahr",
+      "source": "Deutsche Bundesbank",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-de-0093",
+      "question": "In welchem Jahr wurden Euro-Banknoten und -Münzen in Deutschland eingeführt?",
+      "answer": 2002,
+      "unit": "Jahr",
+      "source": "Deutsche Bundesbank",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-de-0094",
+      "question": "In welchem Jahr wurden in Deutschland die fünfstelligen Postleitzahlen eingeführt?",
+      "answer": 1993,
+      "unit": "Jahr",
+      "source": "Deutsche Post AG",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-de-0095",
+      "question": "In welchem Jahr wurde der Ötzi in den Ötztaler Alpen gefunden?",
+      "answer": 1991,
+      "unit": "Jahr",
+      "source": "Südtiroler Archäologiemuseum",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-de-0096",
+      "question": "Vor wie vielen Jahren lebte der Ötzi ungefähr (gerundet auf Hundert)?",
+      "answer": 5300,
+      "unit": "Jahre",
+      "source": "Südtiroler Archäologiemuseum",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0097",
+      "question": "In welchem Jahr wurde das Wattenmeer zum UNESCO-Weltnaturerbe erklärt?",
+      "answer": 2009,
+      "unit": "Jahr",
+      "source": "UNESCO World Heritage Centre",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-de-0098",
+      "question": "In welchem Jahr gelang die Erstbesteigung der Zugspitze?",
+      "answer": 1820,
+      "unit": "Jahr",
+      "source": "Deutscher Alpenverein (DAV)",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-de-0099",
+      "question": "In welchem Jahr fand die erste Bundesgartenschau statt?",
+      "answer": 1951,
+      "unit": "Jahr",
+      "source": "Deutsche Bundesgartenschau-Gesellschaft (DBG)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0100",
+      "question": "In welchem Jahr dichtete Hoffmann von Fallersleben das Lied der Deutschen?",
+      "answer": 1841,
+      "unit": "Jahr",
+      "source": "Deutscher Bundestag",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0101",
+      "question": "Wie viele Sitze hat der Deutsche Bundestag seit der Wahl 2025?",
+      "answer": 630,
+      "unit": "Sitze",
+      "source": "Deutscher Bundestag",
+      "asOf": "2025",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0102",
+      "question": "Wie viele Stimmen haben die Länder im Bundesrat insgesamt?",
+      "answer": 69,
+      "unit": "Stimmen",
+      "source": "Bundesrat",
+      "asOf": "2024",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-de-0103",
+      "question": "Welche Nummer trägt der letzte Artikel des Grundgesetzes?",
+      "answer": 146,
+      "unit": "Artikel",
+      "source": "Bundesministerium der Justiz (gesetze-im-internet.de)",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-de-0104",
+      "question": "Wie alt muss man laut Grundgesetz mindestens sein, um Bundespräsident zu werden?",
+      "answer": 40,
+      "unit": "Jahre",
+      "source": "Grundgesetz Art. 54 (gesetze-im-internet.de)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0105",
+      "question": "Wie viele Personen waren bis einschließlich Friedrich Merz Bundeskanzler der Bundesrepublik?",
+      "answer": 10,
+      "unit": "Kanzler",
+      "source": "Die Bundesregierung (bundesregierung.de)",
+      "asOf": "2025",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0106",
+      "question": "Wie viele Jahre war Helmut Kohl Bundeskanzler?",
+      "answer": 16,
+      "unit": "Jahre",
+      "source": "Konrad-Adenauer-Stiftung",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-de-0107",
+      "question": "Wie alt war Konrad Adenauer, als er 1949 zum ersten Bundeskanzler gewählt wurde?",
+      "answer": 73,
+      "unit": "Jahre",
+      "source": "Konrad-Adenauer-Stiftung",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-de-0108",
+      "question": "Wie viele Bundespräsidenten hatte die Bundesrepublik bis einschließlich Frank-Walter Steinmeier?",
+      "answer": 12,
+      "unit": "Bundespräsidenten",
+      "source": "Bundespräsidialamt",
+      "asOf": "2025",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-de-0109",
+      "question": "Wie viele bundesweit einheitliche gesetzliche Feiertage gibt es in Deutschland?",
+      "answer": 9,
+      "unit": "Feiertage",
+      "source": "Bundesministerium des Innern",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0110",
+      "question": "Wie viele Urlaubstage stehen Beschäftigten bei einer Fünftagewoche gesetzlich mindestens zu?",
+      "answer": 20,
+      "unit": "Tage",
+      "source": "Bundesurlaubsgesetz § 3 (gesetze-im-internet.de)",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-de-0111",
+      "question": "Wie viele Kantone hat die Schweiz?",
+      "answer": 26,
+      "unit": "Kantone",
+      "source": "Schweizerische Eidgenossenschaft (admin.ch)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0112",
+      "question": "Wie viele Bundesländer hat Österreich?",
+      "answer": 9,
+      "unit": "Bundesländer",
+      "source": "Statistik Austria",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-de-0113",
+      "question": "Wie viele Mitglieder hat der Schweizer Bundesrat?",
+      "answer": 7,
+      "unit": "Mitglieder",
+      "source": "Schweizerische Eidgenossenschaft (admin.ch)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0114",
+      "question": "Auf welches Jahr wird der Rütlischwur, die Gründung der Eidgenossenschaft, datiert?",
+      "answer": 1291,
+      "unit": "Jahr",
+      "source": "Schweizerische Eidgenossenschaft (admin.ch)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0115",
+      "question": "In welchem Jahr erhielten Frauen in der Schweiz das Wahlrecht auf Bundesebene?",
+      "answer": 1971,
+      "unit": "Jahr",
+      "source": "Schweizerische Eidgenossenschaft (admin.ch)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0116",
+      "question": "In welchem Jahr musste Appenzell Innerrhoden als letzter Kanton das Frauenstimmrecht einführen?",
+      "answer": 1990,
+      "unit": "Jahr",
+      "source": "Schweizerisches Bundesgericht",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-de-0117",
+      "question": "In welchem Jahr trat Österreich der Europäischen Union bei?",
+      "answer": 1995,
+      "unit": "Jahr",
+      "source": "Europäische Union (european-union.europa.eu)",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-de-0118",
+      "question": "In welchem Jahr trat die Schweiz den Vereinten Nationen bei?",
+      "answer": 2002,
+      "unit": "Jahr",
+      "source": "Eidgenössisches Departement für auswärtige Angelegenheiten (EDA)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0119",
+      "question": "In welchem Jahr fanden die ersten Bayreuther Festspiele statt?",
+      "answer": 1876,
+      "unit": "Jahr",
+      "source": "Bayreuther Festspiele",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0120",
+      "question": "In welchem Jahr fand die erste documenta in Kassel statt?",
+      "answer": 1955,
+      "unit": "Jahr",
+      "source": "documenta und Museum Fridericianum gGmbH",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0121",
+      "question": "In welchem Jahr fand die erste Berlinale statt?",
+      "answer": 1951,
+      "unit": "Jahr",
+      "source": "Internationale Filmfestspiele Berlin",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0122",
+      "question": "In welchem Jahr wurde das Bauhaus in Weimar gegründet?",
+      "answer": 1919,
+      "unit": "Jahr",
+      "source": "Bauhaus-Archiv / Museum für Gestaltung",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0123",
+      "question": "Wie viele Museen stehen auf der Berliner Museumsinsel?",
+      "answer": 5,
+      "unit": "Museen",
+      "source": "Staatliche Museen zu Berlin",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0124",
+      "question": "In welchem Jahr wurde die erste Tagesschau ausgestrahlt?",
+      "answer": 1952,
+      "unit": "Jahr",
+      "source": "ARD / Norddeutscher Rundfunk (NDR)",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-de-0125",
+      "question": "In welchem Jahr lief die erste Folge der Sendung mit der Maus?",
+      "answer": 1971,
+      "unit": "Jahr",
+      "source": "Westdeutscher Rundfunk (WDR)",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-de-0126",
+      "question": "In welchem Jahr wurde das Sandmännchen zum ersten Mal im Fernsehen gezeigt?",
+      "answer": 1959,
+      "unit": "Jahr",
+      "source": "Rundfunk Berlin-Brandenburg (rbb)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0127",
+      "question": "In welchem Jahr wurde der erste Tatort ausgestrahlt?",
+      "answer": 1970,
+      "unit": "Jahr",
+      "source": "ARD (DasErste.de)",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-de-0128",
+      "question": "In welchem Jahr lief die erste Ausgabe von „Wetten, dass..?“ im ZDF?",
+      "answer": 1981,
+      "unit": "Jahr",
+      "source": "Zweites Deutsches Fernsehen (ZDF)",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-de-0129",
+      "question": "Wie viele Folgen der Lindenstraße wurden insgesamt ausgestrahlt?",
+      "answer": 1758,
+      "unit": "Folgen",
+      "source": "Westdeutscher Rundfunk (WDR)",
+      "asOf": "zeitlos",
+      "difficulty": "schwer",
+      "typicalGuess": 1000
+    },
+    {
+      "id": "est-de-0130",
+      "question": "Aus wie vielen Streichen besteht Wilhelm Buschs „Max und Moritz“?",
+      "answer": 7,
+      "unit": "Streiche",
+      "source": "Wilhelm Busch – Deutsches Museum für Karikatur und Zeichenkunst",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-de-0131",
+      "question": "In welchem Jahr erschien „Max und Moritz“ von Wilhelm Busch?",
+      "answer": 1865,
+      "unit": "Jahr",
+      "source": "Wilhelm Busch – Deutsches Museum für Karikatur und Zeichenkunst",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0132",
+      "question": "Wie viele Thesen veröffentlichte Martin Luther 1517?",
+      "answer": 95,
+      "unit": "Thesen",
+      "source": "Stiftung Luthergedenkstätten in Sachsen-Anhalt",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-de-0133",
+      "question": "In welchem Jahr veröffentlichte Martin Luther seine Thesen gegen den Ablasshandel?",
+      "answer": 1517,
+      "unit": "Jahr",
+      "source": "Stiftung Luthergedenkstätten in Sachsen-Anhalt",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-de-0134",
+      "question": "In welchem Jahr erschien Luthers Übersetzung des Neuen Testaments (Septembertestament)?",
+      "answer": 1522,
+      "unit": "Jahr",
+      "source": "Stiftung Luthergedenkstätten in Sachsen-Anhalt",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-de-0135",
+      "question": "In welchem Jahr erschien der erste Band der Kinder- und Hausmärchen der Brüder Grimm?",
+      "answer": 1812,
+      "unit": "Jahr",
+      "source": "Brüder Grimm-Gesellschaft Kassel",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0136",
+      "question": "In welchem Jahr erschien Goethes „Faust. Der Tragödie erster Teil“?",
+      "answer": 1808,
+      "unit": "Jahr",
+      "source": "Klassik Stiftung Weimar",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0137",
+      "question": "In welchem Jahr wurde Johann Wolfgang von Goethe geboren?",
+      "answer": 1749,
+      "unit": "Jahr",
+      "source": "Klassik Stiftung Weimar",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0138",
+      "question": "Wie alt wurde Johann Wolfgang von Goethe?",
+      "answer": 82,
+      "unit": "Jahre",
+      "source": "Klassik Stiftung Weimar",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-de-0139",
+      "question": "In welchem Jahr wurde Friedrich Schiller geboren?",
+      "answer": 1759,
+      "unit": "Jahr",
+      "source": "Deutsches Literaturarchiv Marbach",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0140",
+      "question": "In welchem Jahr erhielt Thomas Mann den Literaturnobelpreis?",
+      "answer": 1929,
+      "unit": "Jahr",
+      "source": "Nobelstiftung (nobelprize.org)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0141",
+      "question": "In welchem Jahr wurde Ludwig van Beethoven in Bonn geboren?",
+      "answer": 1770,
+      "unit": "Jahr",
+      "source": "Beethoven-Haus Bonn",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-de-0142",
+      "question": "Wie viele Sinfonien hat Ludwig van Beethoven vollendet?",
+      "answer": 9,
+      "unit": "Sinfonien",
+      "source": "Beethoven-Haus Bonn",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-de-0143",
+      "question": "In welchem Jahr wurde Beethovens 9. Sinfonie uraufgeführt?",
+      "answer": 1824,
+      "unit": "Jahr",
+      "source": "Beethoven-Haus Bonn",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0144",
+      "question": "In welchem Jahr wurde Johann Sebastian Bach geboren?",
+      "answer": 1685,
+      "unit": "Jahr",
+      "source": "Bach-Archiv Leipzig",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0145",
+      "question": "Wie viele Kinder hatte Johann Sebastian Bach?",
+      "answer": 20,
+      "unit": "Kinder",
+      "source": "Bach-Archiv Leipzig",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-de-0146",
+      "question": "In welchem Jahr wurde Johann Sebastian Bach Thomaskantor in Leipzig?",
+      "answer": 1723,
+      "unit": "Jahr",
+      "source": "Bach-Archiv Leipzig",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0147",
+      "question": "In welchem Jahr wurde Wolfgang Amadeus Mozart in Salzburg geboren?",
+      "answer": 1756,
+      "unit": "Jahr",
+      "source": "Internationale Stiftung Mozarteum",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-de-0148",
+      "question": "Welche Nummer im Köchelverzeichnis trägt Mozarts Requiem?",
+      "answer": 626,
+      "unit": "KV-Nummer",
+      "source": "Internationale Stiftung Mozarteum",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-de-0149",
+      "question": "In welchem Jahr wurde die Sachertorte erfunden?",
+      "answer": 1832,
+      "unit": "Jahr",
+      "source": "Hotel Sacher Wien",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-de-0150",
+      "question": "In welchem Jahr wurde das Wiener Riesenrad im Prater errichtet?",
+      "answer": 1897,
+      "unit": "Jahr",
+      "source": "Wiener Riesenrad",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0151",
+      "question": "Wie hoch ist der Südturm des Wiener Stephansdoms in Metern (gerundet)?",
+      "answer": 136,
+      "unit": "Meter",
+      "source": "Dom- und Metropolitankapitel St. Stephan Wien",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0152",
+      "question": "In welchem Jahr wurde der Begriff Kindergarten von Friedrich Fröbel mit der ersten Einrichtung geprägt?",
+      "answer": 1840,
+      "unit": "Jahr",
+      "source": "Friedrich-Fröbel-Museum Bad Blankenburg",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-de-0153",
+      "question": "Wie viele Buchstaben hat das Wort „Rindfleischetikettierungsüberwachungsaufgabenübertragungsgesetz“?",
+      "answer": 63,
+      "unit": "Buchstaben",
+      "source": "Landtag Mecklenburg-Vorpommern (Gesetzestitel)",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-de-0154",
+      "question": "Wie hoch ist der Großglockner, Österreichs höchster Berg, in Metern?",
+      "answer": 3798,
+      "unit": "Meter",
+      "source": "Bundesamt für Eich- und Vermessungswesen (BEV)",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-de-0155",
+      "question": "Wie hoch ist die Dufourspitze, der höchste Gipfel der Schweiz, in Metern?",
+      "answer": 4634,
+      "unit": "Meter",
+      "source": "Bundesamt für Landestopografie swisstopo",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0156",
+      "question": "Wie hoch ist das Matterhorn in Metern?",
+      "answer": 4478,
+      "unit": "Meter",
+      "source": "Bundesamt für Landestopografie swisstopo",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-de-0157",
+      "question": "In welchem Jahr wurde das Matterhorn erstmals bestiegen?",
+      "answer": 1865,
+      "unit": "Jahr",
+      "source": "Schweizer Alpen-Club SAC",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0158",
+      "question": "Wie hoch ist der Säntis in Metern?",
+      "answer": 2502,
+      "unit": "Meter",
+      "source": "Bundesamt für Landestopografie swisstopo",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0159",
+      "question": "Auf wie vielen Metern Höhe liegt der Bahnhof Jungfraujoch?",
+      "answer": 3454,
+      "unit": "Meter",
+      "source": "Jungfraubahnen",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0160",
+      "question": "Wie lang ist der Gotthard-Basistunnel in Kilometern (gerundet)?",
+      "answer": 57,
+      "unit": "km",
+      "source": "Schweizerische Bundesbahnen (SBB)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0161",
+      "question": "In welchem Jahr wurde der Gotthard-Basistunnel eröffnet?",
+      "answer": 2016,
+      "unit": "Jahr",
+      "source": "Schweizerische Bundesbahnen (SBB)",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-de-0162",
+      "question": "Wie hoch ist der Rheinfall bei Schaffhausen in Metern?",
+      "answer": 23,
+      "unit": "Meter",
+      "source": "Kanton Schaffhausen / Rheinfall Tourismus",
+      "asOf": "zeitlos",
+      "difficulty": "schwer",
+      "typicalGuess": 60
+    },
+    {
+      "id": "est-de-0163",
+      "question": "Wie groß ist der Genfersee in Quadratkilometern?",
+      "answer": 580,
+      "unit": "km²",
+      "source": "Bundesamt für Umwelt BAFU",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-de-0164",
+      "question": "Wie groß ist Liechtenstein in Quadratkilometern?",
+      "answer": 160,
+      "unit": "km²",
+      "source": "Amt für Statistik Fürstentum Liechtenstein",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-de-0165",
+      "question": "Wie lang ist die Abfahrtsstrecke Streif in Kitzbühel in Metern?",
+      "answer": 3312,
+      "unit": "Meter",
+      "source": "Kitzbüheler Ski Club",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-de-0166",
+      "question": "Wie oft wurde die deutsche Fußball-Nationalmannschaft der Männer Weltmeister?",
+      "answer": 4,
+      "unit": "Titel",
+      "source": "Deutscher Fußball-Bund (DFB)",
+      "asOf": "2024",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-de-0167",
+      "question": "Wie viele WM-Tore erzielte Miroslav Klose, Rekordtorschütze bei Weltmeisterschaften?",
+      "answer": 16,
+      "unit": "Tore",
+      "source": "FIFA",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0168",
+      "question": "Wie viele Bundesligatore schoss Gerd Müller insgesamt?",
+      "answer": 365,
+      "unit": "Tore",
+      "source": "DFL Deutsche Fußball Liga",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-de-0169",
+      "question": "Wie viele Tore schoss Robert Lewandowski in der Bundesliga-Rekordsaison 2020/21?",
+      "answer": 41,
+      "unit": "Tore",
+      "source": "DFL Deutsche Fußball Liga",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0170",
+      "question": "In welchem Jahr startete die Fußball-Bundesliga?",
+      "answer": 1963,
+      "unit": "Jahr",
+      "source": "DFL Deutsche Fußball Liga",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-de-0171",
+      "question": "Wie viele Mannschaften spielen in der ersten Fußball-Bundesliga?",
+      "answer": 18,
+      "unit": "Mannschaften",
+      "source": "DFL Deutsche Fußball Liga",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-de-0172",
+      "question": "In welchem Jahr wurde der FC Bayern München gegründet?",
+      "answer": 1900,
+      "unit": "Jahr",
+      "source": "FC Bayern München AG",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-de-0173",
+      "question": "Auf welches Gründungsjahr beruft sich der Hamburger SV?",
+      "answer": 1887,
+      "unit": "Jahr",
+      "source": "Hamburger Sport-Verein e. V.",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-de-0174",
+      "question": "Wie oft in Folge wurde der FC Bayern von 2013 bis 2023 Deutscher Meister?",
+      "answer": 11,
+      "unit": "Titel",
+      "source": "DFL Deutsche Fußball Liga",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0175",
+      "question": "Wie viele Länderspiele bestritt Lothar Matthäus für Deutschland?",
+      "answer": 150,
+      "unit": "Länderspiele",
+      "source": "Deutscher Fußball-Bund (DFB)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0176",
+      "question": "In welchem Jahr fanden Olympische Sommerspiele in München statt?",
+      "answer": 1972,
+      "unit": "Jahr",
+      "source": "Internationales Olympisches Komitee (IOC)",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-de-0177",
+      "question": "In welchem Jahr fand die Fußball-WM in Deutschland statt, das sogenannte Sommermärchen?",
+      "answer": 2006,
+      "unit": "Jahr",
+      "source": "FIFA",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-de-0178",
+      "question": "Wie viele Formel-1-Rennen gewann Michael Schumacher?",
+      "answer": 91,
+      "unit": "Siege",
+      "source": "Formula 1 (formula1.com)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0179",
+      "question": "Wie viele Formel-1-Weltmeistertitel gewann Michael Schumacher?",
+      "answer": 7,
+      "unit": "Titel",
+      "source": "Formula 1 (formula1.com)",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-de-0180",
+      "question": "Wie viele Formel-1-Rennen gewann Sebastian Vettel?",
+      "answer": 53,
+      "unit": "Siege",
+      "source": "Formula 1 (formula1.com)",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-de-0181",
+      "question": "Wie viele Grand-Slam-Einzeltitel gewann Steffi Graf?",
+      "answer": 22,
+      "unit": "Titel",
+      "source": "Women's Tennis Association (WTA)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0182",
+      "question": "Wie viele Wochen stand Steffi Graf insgesamt auf Platz 1 der Tennis-Weltrangliste?",
+      "answer": 377,
+      "unit": "Wochen",
+      "source": "Women's Tennis Association (WTA)",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-de-0183",
+      "question": "Wie alt war Boris Becker bei seinem ersten Wimbledon-Sieg 1985?",
+      "answer": 17,
+      "unit": "Jahre",
+      "source": "All England Lawn Tennis Club (Wimbledon)",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-de-0184",
+      "question": "Wie viele Punkte erzielte Dirk Nowitzki in der NBA-Hauptrunde insgesamt?",
+      "answer": 31560,
+      "unit": "Punkte",
+      "source": "National Basketball Association (NBA)",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-de-0185",
+      "question": "Wie viele Grand-Slam-Einzeltitel gewann Roger Federer?",
+      "answer": 20,
+      "unit": "Titel",
+      "source": "ATP Tour",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-de-0186",
+      "question": "In welchem Jahr meldete Carl Benz seinen Motorwagen zum Patent an?",
+      "answer": 1886,
+      "unit": "Jahr",
+      "source": "Mercedes-Benz Group AG",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-de-0187",
+      "question": "In welchem Jahr unternahm Bertha Benz ihre erste Fernfahrt mit dem Automobil?",
+      "answer": 1888,
+      "unit": "Jahr",
+      "source": "Mercedes-Benz Group AG",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-de-0188",
+      "question": "In welchem Jahr stieg das erste Zeppelin-Luftschiff LZ 1 auf?",
+      "answer": 1900,
+      "unit": "Jahr",
+      "source": "Zeppelin Museum Friedrichshafen",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-de-0189",
+      "question": "Wie lang war das Luftschiff LZ 129 „Hindenburg“ in Metern?",
+      "answer": 245,
+      "unit": "Meter",
+      "source": "Zeppelin Museum Friedrichshafen",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-de-0190",
+      "question": "In welchem Jahr stellte Konrad Zuse den Rechner Z3 fertig?",
+      "answer": 1941,
+      "unit": "Jahr",
+      "source": "Deutsches Museum München",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-de-0191",
+      "question": "In welchem Jahr entdeckte Wilhelm Conrad Röntgen die Röntgenstrahlen?",
+      "answer": 1895,
+      "unit": "Jahr",
+      "source": "Deutsches Röntgen-Museum Remscheid",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0192",
+      "question": "In welchem Jahr wurde Albert Einstein in Ulm geboren?",
+      "answer": 1879,
+      "unit": "Jahr",
+      "source": "Einstein Papers Project (Caltech)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0193",
+      "question": "Wie viele Millionen VW Käfer wurden insgesamt gebaut (abgerundet auf ganze Millionen)?",
+      "answer": 21,
+      "unit": "Millionen",
+      "source": "Volkswagen AG",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-de-0194",
+      "question": "In welchem Jahr lief der letzte VW Käfer (in Mexiko) vom Band?",
+      "answer": 2003,
+      "unit": "Jahr",
+      "source": "Volkswagen AG",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-de-0195",
+      "question": "In welchem Jahr kam der erste VW Golf auf den Markt?",
+      "answer": 1974,
+      "unit": "Jahr",
+      "source": "Volkswagen AG",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-de-0196",
+      "question": "Wie viele Millionen Trabant wurden insgesamt gebaut (gerundet auf ganze Millionen)?",
+      "answer": 3,
+      "unit": "Millionen",
+      "source": "August Horch Museum Zwickau",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0197",
+      "question": "In welchem Jahr wurden die ersten Playmobil-Figuren vorgestellt?",
+      "answer": 1974,
+      "unit": "Jahr",
+      "source": "geobra Brandstätter Stiftung & Co. KG (Playmobil)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0198",
+      "question": "In welchem Jahr wurde die Firma Haribo in Bonn gegründet?",
+      "answer": 1920,
+      "unit": "Jahr",
+      "source": "HARIBO GmbH & Co. KG",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-de-0199",
+      "question": "In welchem Jahr wurde die Firma Adidas gegründet?",
+      "answer": 1949,
+      "unit": "Jahr",
+      "source": "adidas AG",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0200",
+      "question": "Wie viele Cent Pfand werden in Deutschland auf eine Einweg-Pfandflasche erhoben?",
+      "answer": 25,
+      "unit": "Cent",
+      "source": "Deutsche Pfandsystem GmbH (DPG)",
+      "asOf": "2024",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-de-0201",
+      "question": "Wie viele Cent Pfand kostet üblicherweise eine Mehrweg-Glasbierflasche in Deutschland?",
+      "answer": 8,
+      "unit": "Cent",
+      "source": "Verbraucherzentrale",
+      "asOf": "2024",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-de-0202",
+      "question": "Wie viele Zeichen hat eine deutsche IBAN?",
+      "answer": 22,
+      "unit": "Zeichen",
+      "source": "Deutsche Bundesbank",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-de-0203",
+      "question": "Wie viele Cent kostete 2025 das Porto für einen Standardbrief innerhalb Deutschlands?",
+      "answer": 95,
+      "unit": "Cent",
+      "source": "Deutsche Post AG",
+      "asOf": "2025",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-de-0204",
+      "question": "Wie viel Euro Kindergeld gab es 2025 pro Kind und Monat?",
+      "answer": 255,
+      "unit": "Euro",
+      "source": "Bundesagentur für Arbeit, Familienkasse",
+      "asOf": "2025",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-de-0205",
+      "question": "Nach wie vielen Monaten muss ein Neuwagen in Deutschland zum ersten Mal zur Hauptuntersuchung (TÜV)?",
+      "answer": 36,
+      "unit": "Monate",
+      "source": "Straßenverkehrs-Zulassungs-Ordnung, Anlage VIII (gesetze-im-internet.de)",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-de-0206",
+      "question": "Welche Ländervorwahl hat Deutschland beim Telefonieren?",
+      "answer": 49,
+      "unit": "Vorwahl",
+      "source": "Bundesnetzagentur",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    }
+  ]
+}

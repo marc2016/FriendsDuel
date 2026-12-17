@@ -1,0 +1,1841 @@
+{
+  "pack": "alltag-essen",
+  "name": "Alltag, Essen & Konsum",
+  "language": "de",
+  "reviewed": false,
+  "questions": [
+    {
+      "id": "est-ae-0001",
+      "question": "In welchem Jahr fand das erste Münchner Oktoberfest statt?",
+      "answer": 1810,
+      "unit": "Jahr",
+      "source": "Landeshauptstadt München, oktoberfest.de",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0002",
+      "question": "In welchem Jahr wurde das bayerische Reinheitsgebot für Bier erlassen?",
+      "answer": 1516,
+      "unit": "Jahr",
+      "source": "Deutscher Brauer-Bund",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-ae-0003",
+      "question": "Wie viele Zutaten erlaubte das ursprüngliche bayerische Reinheitsgebot für Bier?",
+      "answer": 3,
+      "unit": "Zutaten",
+      "source": "Deutscher Brauer-Bund",
+      "asOf": "zeitlos",
+      "difficulty": "mittel",
+      "typicalGuess": 4
+    },
+    {
+      "id": "est-ae-0004",
+      "question": "In welchem Jahr wurde Coca-Cola zum ersten Mal verkauft?",
+      "answer": 1886,
+      "unit": "Jahr",
+      "source": "The Coca-Cola Company, Unternehmensgeschichte",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0005",
+      "question": "In welchem Jahr kam Nutella unter diesem Namen erstmals auf den Markt?",
+      "answer": 1964,
+      "unit": "Jahr",
+      "source": "Ferrero, Unternehmensgeschichte",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0006",
+      "question": "In welchem Jahr wurde die Süßwarenfirma Haribo gegründet?",
+      "answer": 1920,
+      "unit": "Jahr",
+      "source": "HARIBO GmbH & Co. KG, Unternehmensgeschichte",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0007",
+      "question": "In welchem Jahr erfand Herta Heuwer in Berlin die Currywurst?",
+      "answer": 1949,
+      "unit": "Jahr",
+      "source": "Deutsches Currywurst Museum Berlin",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0008",
+      "question": "In welchem Jahr eröffnete die erste McDonald's-Filiale in Deutschland?",
+      "answer": 1971,
+      "unit": "Jahr",
+      "source": "McDonald's Deutschland, Unternehmensgeschichte",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0009",
+      "question": "Wie viele „Zähne“ hat der Rand eines Leibniz-Butterkekses?",
+      "answer": 52,
+      "unit": "Zähne",
+      "source": "Bahlsen GmbH & Co. KG",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0010",
+      "question": "Wie viele Gramm wiegt ein Hühnerei der Gewichtsklasse M mindestens?",
+      "answer": 53,
+      "unit": "Gramm",
+      "source": "EU-Verordnung (EG) Nr. 589/2008 (Vermarktungsnormen für Eier)",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-ae-0011",
+      "question": "Wie viele Kilokalorien liefert ein Gramm Fett laut EU-Nährwertkennzeichnung?",
+      "answer": 9,
+      "unit": "kcal",
+      "source": "EU-Lebensmittelinformationsverordnung (EU) Nr. 1169/2011, Anhang XIV",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0012",
+      "question": "Wie viele Kilokalorien liefert ein Gramm Alkohol (Ethanol) laut EU-Nährwertkennzeichnung?",
+      "answer": 7,
+      "unit": "kcal",
+      "source": "EU-Lebensmittelinformationsverordnung (EU) Nr. 1169/2011, Anhang XIV",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-ae-0013",
+      "question": "Wie viele Milligramm Koffein enthält eine 250-ml-Dose Red Bull Energy Drink?",
+      "answer": 80,
+      "unit": "mg",
+      "source": "Red Bull GmbH, Produktangaben",
+      "asOf": "2024",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0014",
+      "question": "Bis zu wie viel Milligramm Koffein pro Tag gelten laut EFSA für gesunde Erwachsene als unbedenklich?",
+      "answer": 400,
+      "unit": "mg",
+      "source": "Europäische Behörde für Lebensmittelsicherheit (EFSA), Gutachten zu Koffein 2015",
+      "asOf": "2015",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-ae-0015",
+      "question": "In welchem Jahr kam Red Bull in Österreich erstmals auf den Markt?",
+      "answer": 1987,
+      "unit": "Jahr",
+      "source": "Red Bull GmbH, Unternehmensgeschichte",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0016",
+      "question": "Wie viele Gramm Zucker enthält eine 330-ml-Dose Coca-Cola Original in Deutschland (gerundet)?",
+      "answer": 35,
+      "unit": "Gramm",
+      "source": "Coca-Cola Deutschland, Nährwertangaben (10,6 g/100 ml)",
+      "asOf": "2024",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0017",
+      "question": "Wie viele Liter fasst eine Champagnerflasche der Größe „Nebukadnezar“?",
+      "answer": 15,
+      "unit": "Liter",
+      "source": "Comité Champagne",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-ae-0018",
+      "question": "Wie viele Milliliter fasst eine Magnum-Weinflasche?",
+      "answer": 1500,
+      "unit": "ml",
+      "source": "Comité Champagne",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-ae-0019",
+      "question": "Unter wie viel Bar Druck steht ungefähr der Inhalt einer verschlossenen Champagnerflasche?",
+      "answer": 6,
+      "unit": "bar",
+      "source": "Comité Champagne",
+      "asOf": "zeitlos",
+      "difficulty": "schwer",
+      "typicalGuess": 2
+    },
+    {
+      "id": "est-ae-0020",
+      "question": "Wie viele Milliliter fasst eine klassische Kölsch-„Stange“?",
+      "answer": 200,
+      "unit": "ml",
+      "source": "Kölner Brauerei-Verband",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0021",
+      "question": "Wie viele Liter Bier fasst ein Kölner „Pittermännchen“-Fass?",
+      "answer": 10,
+      "unit": "Liter",
+      "source": "Kölner Brauerei-Verband",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-ae-0022",
+      "question": "In welchem Jahr erfand Melitta Bentz den Kaffeefilter?",
+      "answer": 1908,
+      "unit": "Jahr",
+      "source": "Melitta Group, Unternehmensgeschichte",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0023",
+      "question": "Wie viele Liter Wasser werden im Schnitt für ein Kilogramm Rindfleisch benötigt (Wasserfußabdruck, gerundet)?",
+      "answer": 15400,
+      "unit": "Liter",
+      "source": "Water Footprint Network (Mekonnen & Hoekstra 2012)",
+      "asOf": "2012",
+      "difficulty": "schwer",
+      "typicalGuess": 1000
+    },
+    {
+      "id": "est-ae-0024",
+      "question": "Wie viele Brotsorten sind im Deutschen Brotregister ungefähr eingetragen (gerundet auf Hunderter)?",
+      "answer": 3200,
+      "unit": "Brotsorten",
+      "source": "Deutsches Brotinstitut e.V., Deutsches Brotregister",
+      "asOf": "2023",
+      "difficulty": "schwer",
+      "typicalGuess": 300
+    },
+    {
+      "id": "est-ae-0025",
+      "question": "Wie viele Zentimeter Durchmesser darf eine echte neapolitanische Pizza laut AVPN höchstens haben?",
+      "answer": 35,
+      "unit": "cm",
+      "source": "Associazione Verace Pizza Napoletana, Disciplinare",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-ae-0026",
+      "question": "Wie viel Cent Pfand gibt es in Deutschland auf eine Einweg-Plastikflasche?",
+      "answer": 25,
+      "unit": "Cent",
+      "source": "Deutsche Pfandsystem GmbH (DPG)",
+      "asOf": "2025",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-ae-0027",
+      "question": "Wie viel Cent Pfand gibt es auf eine normale Mehrweg-Bierflasche aus Glas?",
+      "answer": 8,
+      "unit": "Cent",
+      "source": "Verbraucherzentrale Bundesverband",
+      "asOf": "2025",
+      "difficulty": "mittel",
+      "typicalGuess": 15
+    },
+    {
+      "id": "est-ae-0028",
+      "question": "In welchem Jahr kam das Kinder Überraschungsei auf den Markt?",
+      "answer": 1974,
+      "unit": "Jahr",
+      "source": "Ferrero, Markengeschichte",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0029",
+      "question": "Wie viele Gramm wiegt ein frischer Hefewürfel?",
+      "answer": 42,
+      "unit": "Gramm",
+      "source": "Deutscher Hefeverband",
+      "asOf": "zeitlos",
+      "difficulty": "schwer",
+      "typicalGuess": 50
+    },
+    {
+      "id": "est-ae-0030",
+      "question": "Für wie viel Gramm Mehl reicht ein Päckchen Backpulver Backin von Dr. Oetker?",
+      "answer": 500,
+      "unit": "Gramm",
+      "source": "Dr. August Oetker Nahrungsmittel KG, Verpackungsangabe",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0031",
+      "question": "Welche Typenzahl hat das übliche Haushalts-Weizenmehl in Deutschland?",
+      "answer": 405,
+      "unit": "Type",
+      "source": "DIN 10355 (Mahlerzeugnisse aus Getreide)",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-ae-0032",
+      "question": "Wie viele Gramm Frucht pro 100 Gramm muss „Konfitüre extra“ mindestens enthalten?",
+      "answer": 45,
+      "unit": "Gramm",
+      "source": "Konfitürenverordnung / EU-Richtlinie 2001/113/EG",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-ae-0033",
+      "question": "Wie viel Volumenprozent Alkohol muss ein Getränk in der EU mindestens haben, um als Spirituose zu gelten?",
+      "answer": 15,
+      "unit": "% vol",
+      "source": "EU-Spirituosenverordnung (EU) 2019/787",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-ae-0034",
+      "question": "Ab welchem Alter dürfen Jugendliche in Deutschland in der Öffentlichkeit Bier kaufen?",
+      "answer": 16,
+      "unit": "Jahre",
+      "source": "Jugendschutzgesetz (JuSchG), § 9",
+      "asOf": "2025",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-ae-0035",
+      "question": "Wie viele Gramm Salz pro Tag empfiehlt die DGE Erwachsenen höchstens?",
+      "answer": 6,
+      "unit": "Gramm",
+      "source": "Deutsche Gesellschaft für Ernährung (DGE)",
+      "asOf": "2024",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0036",
+      "question": "Wie viele Milliliter Wasser sollen Erwachsene laut DGE täglich ungefähr trinken?",
+      "answer": 1500,
+      "unit": "ml",
+      "source": "Deutsche Gesellschaft für Ernährung (DGE)",
+      "asOf": "2024",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0037",
+      "question": "Wie viele Gramm Kaffeepulver gehören laut italienischem Espresso-Institut INEI in einen Espresso (gerundet)?",
+      "answer": 7,
+      "unit": "Gramm",
+      "source": "Istituto Nazionale Espresso Italiano (INEI)",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-ae-0038",
+      "question": "In welchem Jahr ließen Levi Strauss und Jacob Davis die Nieten-Jeans patentieren?",
+      "answer": 1873,
+      "unit": "Jahr",
+      "source": "Levi Strauss & Co., Unternehmensgeschichte",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0039",
+      "question": "Wie lang ist die lange Seite eines DIN-A4-Blatts in Millimetern?",
+      "answer": 297,
+      "unit": "mm",
+      "source": "DIN EN ISO 216",
+      "asOf": "zeitlos",
+      "difficulty": "mittel",
+      "typicalGuess": 300
+    },
+    {
+      "id": "est-ae-0040",
+      "question": "Wie viele DIN-A4-Blätter ergeben zusammen die Fläche eines DIN-A0-Bogens?",
+      "answer": 16,
+      "unit": "Blätter",
+      "source": "DIN EN ISO 216",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0041",
+      "question": "Welches Flächengewicht in Gramm pro Quadratmeter hat normales Kopierpapier üblicherweise?",
+      "answer": 80,
+      "unit": "g/m²",
+      "source": "Die Papierindustrie e.V.",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-ae-0042",
+      "question": "Wie viele Blatt Papier enthält ein Standardpaket Kopierpapier (ein Ries)?",
+      "answer": 500,
+      "unit": "Blatt",
+      "source": "Die Papierindustrie e.V.",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-ae-0043",
+      "question": "Wie viele Millimeter liegen die beiden Löcher eines Standard-Bürolochers auseinander?",
+      "answer": 80,
+      "unit": "mm",
+      "source": "DIN ISO 838",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-ae-0044",
+      "question": "Wie viele Zeichen hat eine deutsche IBAN?",
+      "answer": 22,
+      "unit": "Zeichen",
+      "source": "Deutsche Bundesbank",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0045",
+      "question": "Wie viele Ziffern hat die deutsche Steuer-Identifikationsnummer?",
+      "answer": 11,
+      "unit": "Ziffern",
+      "source": "Bundeszentralamt für Steuern",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0046",
+      "question": "Wie viele Millimeter breit ist eine Bank- oder Kreditkarte im Scheckkartenformat (gerundet)?",
+      "answer": 86,
+      "unit": "mm",
+      "source": "ISO/IEC 7810 (Format ID-1)",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-ae-0047",
+      "question": "Wie viele Tasten hat eine deutsche PC-Standardtastatur in voller Größe?",
+      "answer": 105,
+      "unit": "Tasten",
+      "source": "DIN 2137 / ISO/IEC 9995",
+      "asOf": "zeitlos",
+      "difficulty": "schwer",
+      "typicalGuess": 100
+    },
+    {
+      "id": "est-ae-0048",
+      "question": "Wie viel Volt Nennspannung hat eine Haushaltssteckdose in Deutschland?",
+      "answer": 230,
+      "unit": "Volt",
+      "source": "DIN EN 60038 / VDE",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-ae-0049",
+      "question": "Mit wie viel Ampere ist ein typischer Steckdosen-Stromkreis im deutschen Haushalt abgesichert?",
+      "answer": 16,
+      "unit": "Ampere",
+      "source": "VDE / DIN VDE 0100",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0050",
+      "question": "Wie viele Watt Leistung darf ein neuer Staubsauger in der EU seit September 2017 höchstens haben?",
+      "answer": 900,
+      "unit": "Watt",
+      "source": "EU-Ökodesign-Verordnung (EU) Nr. 666/2013",
+      "asOf": "zeitlos",
+      "difficulty": "schwer",
+      "typicalGuess": 1600
+    },
+    {
+      "id": "est-ae-0051",
+      "question": "In welchem Jahr kam die NIVEA Creme erstmals auf den Markt?",
+      "answer": 1911,
+      "unit": "Jahr",
+      "source": "Beiersdorf AG, Unternehmensgeschichte",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0052",
+      "question": "In welchem Jahr wurde Aspirin als Marke eingetragen?",
+      "answer": 1899,
+      "unit": "Jahr",
+      "source": "Bayer AG, Unternehmensgeschichte",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0053",
+      "question": "In welchem Jahr kam das IKEA-Regal BILLY auf den Markt?",
+      "answer": 1979,
+      "unit": "Jahr",
+      "source": "Inter IKEA Systems B.V.",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0054",
+      "question": "In welchem Jahr wurde Amazon gegründet?",
+      "answer": 1994,
+      "unit": "Jahr",
+      "source": "Amazon.com, Inc., Unternehmensgeschichte",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0055",
+      "question": "Wie viele Millimeter lang ist eine Europalette?",
+      "answer": 1200,
+      "unit": "mm",
+      "source": "European Pallet Association (EPAL)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0056",
+      "question": "Mit wie vielen Nägeln wird eine EPAL-Europalette zusammengebaut?",
+      "answer": 78,
+      "unit": "Nägel",
+      "source": "European Pallet Association (EPAL), Baunorm",
+      "asOf": "zeitlos",
+      "difficulty": "schwer",
+      "typicalGuess": 30
+    },
+    {
+      "id": "est-ae-0057",
+      "question": "Wie viele Gramm darf ein Standardbrief der Deutschen Post höchstens wiegen?",
+      "answer": 20,
+      "unit": "Gramm",
+      "source": "Deutsche Post AG, Produktbedingungen",
+      "asOf": "2025",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0058",
+      "question": "Wie viel Cent kostet das Porto für einen Standardbrief innerhalb Deutschlands seit Januar 2025?",
+      "answer": 95,
+      "unit": "Cent",
+      "source": "Deutsche Post AG, Preisliste 2025",
+      "asOf": "2025",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-ae-0059",
+      "question": "Wie viele Sekunden hat ein Tag?",
+      "answer": 86400,
+      "unit": "Sekunden",
+      "source": "Physikalisch-Technische Bundesanstalt (PTB)",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-ae-0060",
+      "question": "Wie viele Liter Wasser fasst ein olympisches Schwimmbecken von 50 × 25 × 2 Metern?",
+      "answer": 2500000,
+      "unit": "Liter",
+      "source": "World Aquatics, Facilities Rules",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0061",
+      "question": "In welchem Jahr erschien die erste Ausgabe des Dudens?",
+      "answer": 1880,
+      "unit": "Jahr",
+      "source": "Dudenverlag",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0062",
+      "question": "Wie viele verschiedene Euro-Münzen (Nennwerte) gibt es?",
+      "answer": 8,
+      "unit": "Nennwerte",
+      "source": "Europäische Zentralbank",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-ae-0063",
+      "question": "Wie viele Milligramm wiegt eine 1-Euro-Münze?",
+      "answer": 7500,
+      "unit": "mg",
+      "source": "Europäische Zentralbank",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-ae-0064",
+      "question": "Wie viele Millimeter Durchmesser hat eine 2-Euro-Münze (gerundet)?",
+      "answer": 26,
+      "unit": "mm",
+      "source": "Europäische Zentralbank",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0065",
+      "question": "Wie viele 1-Cent-Münzen stecken in einer Standard-Münzrolle der Deutschen Bundesbank?",
+      "answer": 50,
+      "unit": "Münzen",
+      "source": "Deutsche Bundesbank",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0066",
+      "question": "Wie viele verschiedene Euro-Banknoten (Nennwerte) wurden insgesamt ausgegeben?",
+      "answer": 7,
+      "unit": "Nennwerte",
+      "source": "Europäische Zentralbank",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-ae-0067",
+      "question": "In welchem Jahr wurde in Westdeutschland die D-Mark eingeführt?",
+      "answer": 1948,
+      "unit": "Jahr",
+      "source": "Deutsche Bundesbank",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-ae-0068",
+      "question": "Wie viele D-Mark „Kopfgeld“ erhielt jeder Westdeutsche bei der Währungsreform als erste Rate?",
+      "answer": 40,
+      "unit": "DM",
+      "source": "Deutsche Bundesbank",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-ae-0069",
+      "question": "In welchem Jahr wurde der Euro in Deutschland als Bargeld eingeführt?",
+      "answer": 2002,
+      "unit": "Jahr",
+      "source": "Europäische Zentralbank",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-ae-0070",
+      "question": "Wie viel Cent pro Stunde betrug der erste gesetzliche Mindestlohn in Deutschland 2015?",
+      "answer": 850,
+      "unit": "Cent",
+      "source": "Bundesministerium für Arbeit und Soziales",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-ae-0071",
+      "question": "Wie viel Euro im Monat kostete das Deutschlandticket bei seiner Einführung im Mai 2023?",
+      "answer": 49,
+      "unit": "Euro",
+      "source": "Verband Deutscher Verkehrsunternehmen (VDV)",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-ae-0072",
+      "question": "In welchem Jahr wurde der LEGO-Stein in seiner heutigen Form patentiert?",
+      "answer": 1958,
+      "unit": "Jahr",
+      "source": "The LEGO Group, Unternehmensgeschichte",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0073",
+      "question": "Auf wie viele Arten lassen sich sechs gleichfarbige LEGO-2×4-Steine zusammenstecken?",
+      "answer": 915103765,
+      "unit": "Kombinationen",
+      "source": "The LEGO Group (Berechnung von Søren Eilers, 2005)",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-ae-0074",
+      "question": "In welchem Jahr kamen die ersten Playmobil-Figuren in den Handel?",
+      "answer": 1974,
+      "unit": "Jahr",
+      "source": "geobra Brandstätter (PLAYMOBIL), Unternehmensgeschichte",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0075",
+      "question": "In welchem Jahr erfand Ernő Rubik den Zauberwürfel?",
+      "answer": 1974,
+      "unit": "Jahr",
+      "source": "Rubik's Brand Ltd.",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0076",
+      "question": "Wie viele farbige Felder hat ein klassischer 3×3×3-Zauberwürfel insgesamt?",
+      "answer": 54,
+      "unit": "Felder",
+      "source": "Rubik's Brand Ltd.",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-ae-0077",
+      "question": "Wie viele Felder hat das Spielbrett von Monopoly?",
+      "answer": 40,
+      "unit": "Felder",
+      "source": "Hasbro, Spielanleitung Monopoly",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0078",
+      "question": "Wie viele Augen zählt ein vollständiges Skatblatt insgesamt?",
+      "answer": 120,
+      "unit": "Augen",
+      "source": "Deutscher Skatverband, Internationale Skatordnung",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0079",
+      "question": "Wie viele Steine hat ein Standard-Dominospiel (Doppel-Sechs)?",
+      "answer": 28,
+      "unit": "Steine",
+      "source": "Encyclopaedia Britannica, Artikel „Dominoes“",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0080",
+      "question": "Wie viele Augen hat ein normaler sechsseitiger Spielwürfel insgesamt?",
+      "answer": 21,
+      "unit": "Augen",
+      "source": "Encyclopaedia Britannica, Artikel „Dice“",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-ae-0081",
+      "question": "Wie viele verschiedene Züge kann Weiß im Schach als allerersten Zug machen?",
+      "answer": 20,
+      "unit": "Züge",
+      "source": "FIDE-Schachregeln",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-ae-0082",
+      "question": "Wie viele Spielfiguren gehören zu einem Mensch-ärgere-Dich-nicht-Spiel für vier Personen?",
+      "answer": 16,
+      "unit": "Figuren",
+      "source": "Schmidt Spiele, Spielanleitung",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-ae-0083",
+      "question": "Wie viele Pokémon gab es in der ersten Spielegeneration (Rot und Blau)?",
+      "answer": 151,
+      "unit": "Pokémon",
+      "source": "The Pokémon Company",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0084",
+      "question": "In welchem Jahr erschien das Videospiel Tetris erstmals?",
+      "answer": 1984,
+      "unit": "Jahr",
+      "source": "The Tetris Company",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0085",
+      "question": "In welchem Jahr erschien „Super Mario Bros.“ in Japan?",
+      "answer": 1985,
+      "unit": "Jahr",
+      "source": "Nintendo Co., Ltd.",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0086",
+      "question": "In welchem Jahr kam die erste Barbie-Puppe auf den Markt?",
+      "answer": 1959,
+      "unit": "Jahr",
+      "source": "Mattel, Inc.",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0087",
+      "question": "Wie viele Spielsteine enthält ein deutsches Scrabble-Spiel?",
+      "answer": 102,
+      "unit": "Steine",
+      "source": "Mattel, Spielanleitung Scrabble (deutsche Ausgabe)",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-ae-0088",
+      "question": "Wie viele Meter ist ein Marathon lang?",
+      "answer": 42195,
+      "unit": "Meter",
+      "source": "World Athletics",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-ae-0089",
+      "question": "Wie breit ist ein Fußballtor in Zentimetern (Innenmaß)?",
+      "answer": 732,
+      "unit": "cm",
+      "source": "IFAB, Fußball-Spielregeln",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0090",
+      "question": "Wie viele Zentimeter muss die Mauer bei einem Freistoß im Fußball mindestens vom Ball entfernt sein?",
+      "answer": 915,
+      "unit": "cm",
+      "source": "IFAB, Fußball-Spielregeln",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0091",
+      "question": "Aus wie vielen Fünf- und Sechsecken besteht ein klassischer schwarz-weißer Fußball?",
+      "answer": 32,
+      "unit": "Flächen",
+      "source": "adidas, Telstar (WM 1970)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0092",
+      "question": "In welcher Höhe hängt ein Basketballkorb, in Zentimetern?",
+      "answer": 305,
+      "unit": "cm",
+      "source": "FIBA, Offizielle Basketballregeln",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0093",
+      "question": "Wie hoch ist das Volleyballnetz bei den Männern in Zentimetern?",
+      "answer": 243,
+      "unit": "cm",
+      "source": "FIVB, Offizielle Volleyballregeln",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-ae-0094",
+      "question": "Wie viele Millimeter Durchmesser hat ein offizieller Tischtennisball?",
+      "answer": 40,
+      "unit": "mm",
+      "source": "ITTF, Handbook",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0095",
+      "question": "Wie viele Millimeter Durchmesser hat ein Golfloch?",
+      "answer": 108,
+      "unit": "mm",
+      "source": "R&A / USGA, Golfregeln",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-ae-0096",
+      "question": "Wie viele Zentimeter über dem Boden hängt die Mitte des Bullseye einer Steeldartscheibe?",
+      "answer": 173,
+      "unit": "cm",
+      "source": "World Darts Federation, Spielregeln",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-ae-0097",
+      "question": "Wie viele Zentimeter beträgt beim Steeldart der Abstand von der Abwurflinie zur Scheibe?",
+      "answer": 237,
+      "unit": "cm",
+      "source": "World Darts Federation, Spielregeln",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-ae-0098",
+      "question": "Wie viele Punkte hat das höchstmögliche reguläre Break beim Snooker?",
+      "answer": 147,
+      "unit": "Punkte",
+      "source": "World Snooker Tour",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0099",
+      "question": "Wie viele Punkte hat ein perfektes Bowlingspiel?",
+      "answer": 300,
+      "unit": "Punkte",
+      "source": "International Bowling Federation",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0100",
+      "question": "Wie viele Hürden stehen bei einem 110-Meter-Hürdenlauf auf der Bahn?",
+      "answer": 10,
+      "unit": "Hürden",
+      "source": "World Athletics, Wettkampfregeln",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0101",
+      "question": "Wie viele Gramm wiegt die Kugel beim Kugelstoßen der Männer?",
+      "answer": 7260,
+      "unit": "Gramm",
+      "source": "World Athletics, Wettkampfregeln",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-ae-0102",
+      "question": "In welchem Jahr fand die erste Fußball-Weltmeisterschaft statt?",
+      "answer": 1930,
+      "unit": "Jahr",
+      "source": "FIFA",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0103",
+      "question": "In welchem Jahr fanden die ersten Olympischen Spiele der Neuzeit statt?",
+      "answer": 1896,
+      "unit": "Jahr",
+      "source": "Internationales Olympisches Komitee (IOC)",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-ae-0104",
+      "question": "In welchem Jahr startete die erste Saison der Fußball-Bundesliga?",
+      "answer": 1963,
+      "unit": "Jahr",
+      "source": "Deutsche Fußball Liga (DFL)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0105",
+      "question": "In welchem Jahr fand die erste Tour de France statt?",
+      "answer": 1903,
+      "unit": "Jahr",
+      "source": "Amaury Sport Organisation (A.S.O.)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0106",
+      "question": "In welchem Jahr gewann Deutschland seinen ersten Fußball-WM-Titel?",
+      "answer": 1954,
+      "unit": "Jahr",
+      "source": "FIFA",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-ae-0107",
+      "question": "Wie viele Runden umfasst der Große Preis von Monaco in der Formel 1?",
+      "answer": 78,
+      "unit": "Runden",
+      "source": "Formula 1 / FIA",
+      "asOf": "2025",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-ae-0108",
+      "question": "Wie viele Grand-Slam-Titel im Einzel gewann Steffi Graf?",
+      "answer": 22,
+      "unit": "Titel",
+      "source": "WTA",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0109",
+      "question": "Wie alt war Boris Becker, als er 1985 zum ersten Mal Wimbledon gewann?",
+      "answer": 17,
+      "unit": "Jahre",
+      "source": "ATP Tour / Wimbledon",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-ae-0110",
+      "question": "Wie viele Bundesliga-Tore erzielte Gerd Müller insgesamt?",
+      "answer": 365,
+      "unit": "Tore",
+      "source": "Deutsche Fußball Liga (DFL)",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-ae-0111",
+      "question": "Wie viele Tore erzielte Robert Lewandowski in der Bundesliga-Rekordsaison 2020/21?",
+      "answer": 41,
+      "unit": "Tore",
+      "source": "Deutsche Fußball Liga (DFL)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0112",
+      "question": "Wie viele Tore erzielte Miroslav Klose bei Fußball-Weltmeisterschaften (Rekord)?",
+      "answer": 16,
+      "unit": "Tore",
+      "source": "FIFA",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0113",
+      "question": "Wie viele Tore fielen im WM-Halbfinale 2014 zwischen Brasilien und Deutschland insgesamt?",
+      "answer": 8,
+      "unit": "Tore",
+      "source": "FIFA",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-ae-0114",
+      "question": "Wie viele olympische Goldmedaillen gewann der Schwimmer Michael Phelps?",
+      "answer": 23,
+      "unit": "Goldmedaillen",
+      "source": "Internationales Olympisches Komitee (IOC)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0115",
+      "question": "Wie viele Formel-1-Weltmeistertitel gewann Sebastian Vettel?",
+      "answer": 4,
+      "unit": "Titel",
+      "source": "FIA / Formula 1",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-ae-0116",
+      "question": "Wie viele Zentimeter weit sprang Mike Powell 1991 beim noch gültigen Weitsprung-Weltrekord?",
+      "answer": 895,
+      "unit": "cm",
+      "source": "World Athletics",
+      "asOf": "2025",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0117",
+      "question": "Wie viele Zentimeter hoch sprang Javier Sotomayor beim noch gültigen Hochsprung-Weltrekord?",
+      "answer": 245,
+      "unit": "cm",
+      "source": "World Athletics",
+      "asOf": "2025",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0118",
+      "question": "In welchem Jahr lief Usain Bolt den 100-Meter-Weltrekord von 9,58 Sekunden?",
+      "answer": 2009,
+      "unit": "Jahr",
+      "source": "World Athletics",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0119",
+      "question": "Wie viele Minuten dauerte das längste Tennismatch der Geschichte, Isner gegen Mahut in Wimbledon 2010?",
+      "answer": 665,
+      "unit": "Minuten",
+      "source": "All England Lawn Tennis and Croquet Club / Guinness World Records",
+      "asOf": "zeitlos",
+      "difficulty": "schwer",
+      "typicalGuess": 300
+    },
+    {
+      "id": "est-ae-0120",
+      "question": "Wie viele Kilometer fährt man auf der Radstrecke eines Ironman-Triathlons (gerundet)?",
+      "answer": 180,
+      "unit": "km",
+      "source": "The IRONMAN Group",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0121",
+      "question": "Wie viele Minuten reine Spielzeit hat ein Basketballspiel nach FIBA-Regeln?",
+      "answer": 40,
+      "unit": "Minuten",
+      "source": "FIBA, Offizielle Basketballregeln",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-ae-0122",
+      "question": "Wie viele Runden hat ein Boxkampf um einen Profi-Weltmeistertitel höchstens?",
+      "answer": 12,
+      "unit": "Runden",
+      "source": "World Boxing Council (WBC)",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-ae-0123",
+      "question": "Wie viele Olympische Sommerspiele wurden bisher in Deutschland ausgetragen?",
+      "answer": 2,
+      "unit": "Spiele",
+      "source": "Internationales Olympisches Komitee (IOC)",
+      "asOf": "2025",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-ae-0124",
+      "question": "Wie viele Medaillen gewann Deutschland bei den Olympischen Sommerspielen 2024 in Paris insgesamt?",
+      "answer": 33,
+      "unit": "Medaillen",
+      "source": "Internationales Olympisches Komitee (IOC)",
+      "asOf": "2024",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-ae-0125",
+      "question": "Wie viele Zuschauer fasst das Londoner Wembley-Stadion?",
+      "answer": 90000,
+      "unit": "Plätze",
+      "source": "Wembley Stadium / The Football Association",
+      "asOf": "2024",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0126",
+      "question": "Wie viele Spieler einer Rugby-Union-Mannschaft stehen gleichzeitig auf dem Feld?",
+      "answer": 15,
+      "unit": "Spieler",
+      "source": "World Rugby, Spielregeln",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0127",
+      "question": "Wie viele Spieler pro Team (inklusive Torhüter) stehen beim Eishockey gleichzeitig auf dem Eis?",
+      "answer": 6,
+      "unit": "Spieler",
+      "source": "IIHF, Offizielle Regeln",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-ae-0128",
+      "question": "Wie viele Minuten Spielzeit hat ein Handballspiel bei Erwachsenen?",
+      "answer": 60,
+      "unit": "Minuten",
+      "source": "Internationale Handballföderation (IHF), Spielregeln",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-ae-0129",
+      "question": "Wie viele Tasten hat ein Standard-Konzertflügel?",
+      "answer": 88,
+      "unit": "Tasten",
+      "source": "Steinway & Sons",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0130",
+      "question": "Wie viele Saiten hat eine moderne Konzertharfe (Pedalharfe)?",
+      "answer": 47,
+      "unit": "Saiten",
+      "source": "Lyon & Healy Harps",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-ae-0131",
+      "question": "Auf wie viel Hertz ist der Kammerton a' international festgelegt?",
+      "answer": 440,
+      "unit": "Hz",
+      "source": "ISO 16",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0132",
+      "question": "Wie viele Sinfonien komponierte Ludwig van Beethoven?",
+      "answer": 9,
+      "unit": "Sinfonien",
+      "source": "Beethoven-Haus Bonn",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-ae-0133",
+      "question": "Wie viele nummerierte Sinfonien komponierte Joseph Haydn?",
+      "answer": 104,
+      "unit": "Sinfonien",
+      "source": "Joseph Haydn-Institut Köln / Hoboken-Verzeichnis",
+      "asOf": "zeitlos",
+      "difficulty": "schwer",
+      "typicalGuess": 20
+    },
+    {
+      "id": "est-ae-0134",
+      "question": "Welche Nummer im Köchelverzeichnis trägt Mozarts Requiem?",
+      "answer": 626,
+      "unit": "KV-Nummer",
+      "source": "Internationale Stiftung Mozarteum, Köchel-Verzeichnis",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-ae-0135",
+      "question": "In welchem Jahr wurde Ludwig van Beethoven geboren?",
+      "answer": 1770,
+      "unit": "Jahr",
+      "source": "Beethoven-Haus Bonn",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0136",
+      "question": "In welchem Jahr fand der erste Eurovision Song Contest statt?",
+      "answer": 1956,
+      "unit": "Jahr",
+      "source": "Europäische Rundfunkunion (EBU)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0137",
+      "question": "In welchem Jahr gewann Nicole mit „Ein bißchen Frieden“ den Eurovision Song Contest?",
+      "answer": 1982,
+      "unit": "Jahr",
+      "source": "Europäische Rundfunkunion (EBU)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0138",
+      "question": "In welchem Jahr gewann ABBA mit „Waterloo“ den Eurovision Song Contest?",
+      "answer": 1974,
+      "unit": "Jahr",
+      "source": "Europäische Rundfunkunion (EBU)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0139",
+      "question": "Wie viele Sekunden dauert die Albumversion von Queens „Bohemian Rhapsody“?",
+      "answer": 355,
+      "unit": "Sekunden",
+      "source": "Queen Productions / EMI, Album „A Night at the Opera“",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-ae-0140",
+      "question": "In welchem Jahr erschien Nenas Hit „99 Luftballons“?",
+      "answer": 1983,
+      "unit": "Jahr",
+      "source": "Offizielle Deutsche Charts (GfK Entertainment)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0141",
+      "question": "Mit wie vielen Umdrehungen pro Minute läuft eine 7-Zoll-Single-Schallplatte?",
+      "answer": 45,
+      "unit": "U/min",
+      "source": "IEC 60098 (Schallplatten)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0142",
+      "question": "In welchem Jahr ging der Musiksender MTV auf Sendung?",
+      "answer": 1981,
+      "unit": "Jahr",
+      "source": "Paramount Global (MTV)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0143",
+      "question": "Wie viele Studioalben hat ABBA bis einschließlich „Voyage“ (2021) veröffentlicht?",
+      "answer": 9,
+      "unit": "Alben",
+      "source": "Universal Music / Polar Music",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-ae-0144",
+      "question": "Wie viele Saiten hat eine Violine?",
+      "answer": 4,
+      "unit": "Saiten",
+      "source": "Encyclopaedia Britannica, Artikel „Violin“",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-ae-0145",
+      "question": "In welchem Jahr wurde der erste „Tatort“ ausgestrahlt?",
+      "answer": 1970,
+      "unit": "Jahr",
+      "source": "ARD / Das Erste",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0146",
+      "question": "In welchem Jahr lief „Die Sendung mit der Maus“ zum ersten Mal im Fernsehen?",
+      "answer": 1971,
+      "unit": "Jahr",
+      "source": "WDR",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0147",
+      "question": "In welchem Jahr lief die erste Ausgabe von „Wetten, dass..?“?",
+      "answer": 1981,
+      "unit": "Jahr",
+      "source": "ZDF",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0148",
+      "question": "In welchem Jahr wurde die erste „Tagesschau“ ausgestrahlt?",
+      "answer": 1952,
+      "unit": "Jahr",
+      "source": "ARD-aktuell / NDR",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0149",
+      "question": "Wie viele Folgen der „Lindenstraße“ wurden insgesamt ausgestrahlt?",
+      "answer": 1758,
+      "unit": "Folgen",
+      "source": "WDR",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-ae-0150",
+      "question": "Wie viele Folgen hat die Sitcom „Friends“ insgesamt?",
+      "answer": 236,
+      "unit": "Folgen",
+      "source": "Warner Bros. Television",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-ae-0151",
+      "question": "Wie viele Folgen hat die Originalserie „Raumschiff Enterprise“ (1966–1969)?",
+      "answer": 79,
+      "unit": "Folgen",
+      "source": "Paramount / CBS Studios",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-ae-0152",
+      "question": "Wie viele Oscars gewann der Film „Titanic“ (1997)?",
+      "answer": 11,
+      "unit": "Oscars",
+      "source": "Academy of Motion Picture Arts and Sciences",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0153",
+      "question": "Wie viele Zentimeter hoch ist eine Oscar-Statuette (gerundet)?",
+      "answer": 34,
+      "unit": "cm",
+      "source": "Academy of Motion Picture Arts and Sciences",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-ae-0154",
+      "question": "In welchem Jahr wurde „Dinner for One“ vom NDR aufgezeichnet?",
+      "answer": 1963,
+      "unit": "Jahr",
+      "source": "NDR",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-ae-0155",
+      "question": "Wie viele imaginäre Gäste sitzen in „Dinner for One“ mit Miss Sophie am Tisch?",
+      "answer": 4,
+      "unit": "Gäste",
+      "source": "NDR",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-ae-0156",
+      "question": "Wie viele offizielle James-Bond-Filme von EON gibt es bis einschließlich „Keine Zeit zu sterben“?",
+      "answer": 25,
+      "unit": "Filme",
+      "source": "EON Productions",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0157",
+      "question": "In welchem Jahr kam der erste James-Bond-Film „James Bond jagt Dr. No“ in die Kinos?",
+      "answer": 1962,
+      "unit": "Jahr",
+      "source": "EON Productions",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0158",
+      "question": "In welchem Jahr lief der erste „Star Wars“-Film in den US-Kinos an?",
+      "answer": 1977,
+      "unit": "Jahr",
+      "source": "Lucasfilm Ltd.",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-ae-0159",
+      "question": "In welchem Jahr kam Disneys „Schneewittchen und die sieben Zwerge“ in die Kinos?",
+      "answer": 1937,
+      "unit": "Jahr",
+      "source": "The Walt Disney Company",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0160",
+      "question": "In welchem Jahr hatte Micky Maus in „Steamboat Willie“ seinen ersten öffentlichen Auftritt?",
+      "answer": 1928,
+      "unit": "Jahr",
+      "source": "The Walt Disney Company",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0161",
+      "question": "In welchem Jahr lief die erste reguläre Folge der „Simpsons“ im US-Fernsehen?",
+      "answer": 1989,
+      "unit": "Jahr",
+      "source": "20th Television / Fox",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0162",
+      "question": "Wie viele Finger hat eine Simpsons-Figur an jeder Hand?",
+      "answer": 4,
+      "unit": "Finger",
+      "source": "20th Television / Fox",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-ae-0163",
+      "question": "Wie viele Kinofilme umfasst die Harry-Potter-Hauptreihe?",
+      "answer": 8,
+      "unit": "Filme",
+      "source": "Warner Bros. Pictures",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-ae-0164",
+      "question": "Wie viele Bilder pro Sekunde zeigt ein klassischer Kinofilm?",
+      "answer": 24,
+      "unit": "Bilder",
+      "source": "SMPTE (Society of Motion Picture and Television Engineers)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0165",
+      "question": "In welchem Jahr erschien das erste Asterix-Abenteuer in der Zeitschrift „Pilote“?",
+      "answer": 1959,
+      "unit": "Jahr",
+      "source": "Éditions Albert René / Hachette",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0166",
+      "question": "In welchem Jahr erschien das erste Buch über Pippi Langstrumpf?",
+      "answer": 1945,
+      "unit": "Jahr",
+      "source": "The Astrid Lindgren Company",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0167",
+      "question": "In welchem Jahr erschien Wilhelm Buschs „Max und Moritz“?",
+      "answer": 1865,
+      "unit": "Jahr",
+      "source": "Wilhelm Busch – Deutsches Museum für Karikatur und Zeichenkunst",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-ae-0168",
+      "question": "Wie viele Streiche spielen Max und Moritz im Buch von Wilhelm Busch?",
+      "answer": 7,
+      "unit": "Streiche",
+      "source": "Wilhelm Busch – Deutsches Museum für Karikatur und Zeichenkunst",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-ae-0169",
+      "question": "In welchem Jahr erschien der erste Band der „Kinder- und Hausmärchen“ der Brüder Grimm?",
+      "answer": 1812,
+      "unit": "Jahr",
+      "source": "Brüder Grimm-Gesellschaft Kassel",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-ae-0170",
+      "question": "In welchem Jahr erschien der erste Harry-Potter-Roman auf Englisch?",
+      "answer": 1997,
+      "unit": "Jahr",
+      "source": "Bloomsbury Publishing",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-ae-0171",
+      "question": "Wie viele Karten hat ein Skatblatt?",
+      "answer": 32,
+      "unit": "Karten",
+      "source": "Deutscher Skatverband, Internationale Skatordnung",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-ae-0172",
+      "question": "Mit wie vielen Spielsteinen startet jeder Spieler beim Mühlespiel?",
+      "answer": 9,
+      "unit": "Steine",
+      "source": "Encyclopaedia Britannica, Artikel „Nine men's morris“",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-ae-0173",
+      "question": "Wie viele Löcher hat eine reguläre Golfrunde?",
+      "answer": 18,
+      "unit": "Löcher",
+      "source": "R&A / USGA, Golfregeln",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-ae-0174",
+      "question": "Wie viele Gramm wiegt ein übliches Stück Butter im deutschen Supermarkt?",
+      "answer": 250,
+      "unit": "Gramm",
+      "source": "Milchindustrie-Verband e.V.",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-ae-0175",
+      "question": "Wie viele Milliliter fasst eine Standard-Getränkedose in Deutschland?",
+      "answer": 330,
+      "unit": "ml",
+      "source": "Forum Getränkedose",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-ae-0176",
+      "question": "Wie viele Milliliter fasst eine Standard-Weinflasche?",
+      "answer": 750,
+      "unit": "ml",
+      "source": "EU-Richtlinie 2007/45/EG (Nennfüllmengen)",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-ae-0177",
+      "question": "Wie viele Kilokalorien beträgt die Tages-Referenzmenge für Erwachsene auf EU-Lebensmittelverpackungen?",
+      "answer": 2000,
+      "unit": "kcal",
+      "source": "EU-Lebensmittelinformationsverordnung (EU) Nr. 1169/2011, Anhang XIII",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-ae-0178",
+      "question": "Wie viele Gramm Zucker beträgt die Tages-Referenzmenge auf EU-Lebensmittelverpackungen?",
+      "answer": 90,
+      "unit": "Gramm",
+      "source": "EU-Lebensmittelinformationsverordnung (EU) Nr. 1169/2011, Anhang XIII",
+      "asOf": "zeitlos",
+      "difficulty": "schwer",
+      "typicalGuess": 50
+    },
+    {
+      "id": "est-ae-0179",
+      "question": "Wie viele Stunden hat eine Woche?",
+      "answer": 168,
+      "unit": "Stunden",
+      "source": "Physikalisch-Technische Bundesanstalt (PTB)",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-ae-0180",
+      "question": "Welche internationale Telefonvorwahl hat Deutschland (ohne führende Nullen)?",
+      "answer": 49,
+      "unit": "Vorwahl",
+      "source": "Internationale Fernmeldeunion (ITU), E.164",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-ae-0181",
+      "question": "Wie viele Buchstaben hat das deutsche Alphabet einschließlich Ä, Ö, Ü und ß?",
+      "answer": 30,
+      "unit": "Buchstaben",
+      "source": "Dudenredaktion",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-ae-0182",
+      "question": "Wie viel Euro ist die höchste Euro-Banknote wert, die heute noch ausgegeben wird?",
+      "answer": 200,
+      "unit": "Euro",
+      "source": "Europäische Zentralbank",
+      "asOf": "2025",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-ae-0183",
+      "question": "Wie viele rote Kugeln liegen beim Snooker zu Beginn eines Frames auf dem Tisch?",
+      "answer": 15,
+      "unit": "Kugeln",
+      "source": "World Snooker Tour, Spielregeln",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0184",
+      "question": "Wie viele Pins werden beim Bowling für jeden Wurf aufgestellt?",
+      "answer": 10,
+      "unit": "Pins",
+      "source": "International Bowling Federation",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-ae-0185",
+      "question": "Wie viele Spieler einer Baseball-Mannschaft stehen in der Verteidigung auf dem Feld?",
+      "answer": 9,
+      "unit": "Spieler",
+      "source": "Major League Baseball, Official Rules",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-ae-0186",
+      "question": "Wie viele Gewinnsätze braucht ein Spieler im Herren-Einzel bei Grand-Slam-Turnieren?",
+      "answer": 3,
+      "unit": "Sätze",
+      "source": "International Tennis Federation (ITF)",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-ae-0187",
+      "question": "Wie viele Meter darf ein Fußballfeld bei Länderspielen höchstens lang sein?",
+      "answer": 110,
+      "unit": "Meter",
+      "source": "IFAB, Fußball-Spielregeln",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-ae-0188",
+      "question": "Wie viele Meter lang ist ein Becken für Kurzbahn-Schwimmwettkämpfe?",
+      "answer": 25,
+      "unit": "Meter",
+      "source": "World Aquatics, Facilities Rules",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-ae-0189",
+      "question": "Wie viele Saiten hat eine klassische Konzertgitarre?",
+      "answer": 6,
+      "unit": "Saiten",
+      "source": "Encyclopaedia Britannica, Artikel „Guitar“",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-ae-0190",
+      "question": "Aus wie vielen Halbtonschritten besteht eine Oktave?",
+      "answer": 12,
+      "unit": "Halbtöne",
+      "source": "Encyclopaedia Britannica, Artikel „Octave“",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0191",
+      "question": "Wie viele Episoden umfasst die „Star Wars“-Skywalker-Saga im Kino?",
+      "answer": 9,
+      "unit": "Episoden",
+      "source": "Lucasfilm Ltd.",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-ae-0192",
+      "question": "Wie viele Oscars im Wettbewerb gewann Walt Disney persönlich (Rekord)?",
+      "answer": 22,
+      "unit": "Oscars",
+      "source": "Guinness World Records / Academy of Motion Picture Arts and Sciences",
+      "asOf": "zeitlos",
+      "difficulty": "schwer",
+      "typicalGuess": 5
+    },
+    {
+      "id": "est-ae-0193",
+      "question": "Wie viele Sterne vergibt der Guide Michelin an ein Restaurant höchstens?",
+      "answer": 3,
+      "unit": "Sterne",
+      "source": "Guide Michelin",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-ae-0194",
+      "question": "Wie viele Gramm wiegt eine handelsübliche Tafel Schokolade in Deutschland meistens?",
+      "answer": 100,
+      "unit": "Gramm",
+      "source": "Bundesverband der Deutschen Süßwarenindustrie (BDSI)",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-ae-0195",
+      "question": "Wie viele Stunden darf ein Lkw-Fahrer in der EU pro Tag im Regelfall höchstens fahren?",
+      "answer": 9,
+      "unit": "Stunden",
+      "source": "EU-Verordnung (EG) Nr. 561/2006",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0196",
+      "question": "Ab wie vielen Punkten im Fahreignungsregister („Flensburg“) wird der Führerschein entzogen?",
+      "answer": 8,
+      "unit": "Punkte",
+      "source": "Kraftfahrt-Bundesamt (KBA)",
+      "asOf": "2025",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0197",
+      "question": "Wie viele km/h beträgt die Richtgeschwindigkeit auf deutschen Autobahnen?",
+      "answer": 130,
+      "unit": "km/h",
+      "source": "Autobahn-Richtgeschwindigkeits-Verordnung",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-ae-0198",
+      "question": "Alle wie viele Monate muss ein Pkw (ab der zweiten Prüfung) zur Hauptuntersuchung?",
+      "answer": 24,
+      "unit": "Monate",
+      "source": "Straßenverkehrs-Zulassungs-Ordnung (StVZO), Anlage VIII",
+      "asOf": "2025",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-ae-0199",
+      "question": "Wie viele Jahre ist ein deutscher Personalausweis gültig, wenn man ihn ab 24 Jahren beantragt?",
+      "answer": 10,
+      "unit": "Jahre",
+      "source": "Personalausweisgesetz (PAuswG), § 6",
+      "asOf": "2025",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-ae-0200",
+      "question": "Wie viele Werktage Mindesturlaub schreibt das Bundesurlaubsgesetz pro Jahr vor (Sechstagewoche)?",
+      "answer": 24,
+      "unit": "Werktage",
+      "source": "Bundesurlaubsgesetz (BUrlG), § 3",
+      "asOf": "zeitlos",
+      "difficulty": "schwer",
+      "typicalGuess": 20
+    },
+    {
+      "id": "est-ae-0201",
+      "question": "Wie viele Stunden darf ein Arbeitnehmer in Deutschland werktäglich regulär höchstens arbeiten?",
+      "answer": 8,
+      "unit": "Stunden",
+      "source": "Arbeitszeitgesetz (ArbZG), § 3",
+      "asOf": "2025",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-ae-0202",
+      "question": "Wie viele Wochen dauert in Deutschland der Mutterschutz nach einer Geburt im Regelfall?",
+      "answer": 8,
+      "unit": "Wochen",
+      "source": "Mutterschutzgesetz (MuSchG), § 3",
+      "asOf": "2025",
+      "difficulty": "mittel"
+    }
+  ]
+}

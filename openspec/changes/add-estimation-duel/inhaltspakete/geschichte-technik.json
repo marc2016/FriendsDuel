@@ -1,0 +1,1817 @@
+{
+  "pack": "geschichte-technik",
+  "name": "Geschichte, Technik & Rekorde",
+  "language": "de",
+  "reviewed": false,
+  "questions": [
+    {
+      "id": "est-gt-0001",
+      "question": "In welchem Jahr erreichte Christoph Kolumbus Amerika?",
+      "answer": 1492,
+      "unit": "Jahr",
+      "source": "Encyclopaedia Britannica, Artikel „Christopher Columbus“",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-gt-0002",
+      "question": "In welchem Jahr veröffentlichte Martin Luther seine Thesen gegen den Ablasshandel?",
+      "answer": 1517,
+      "unit": "Jahr",
+      "source": "Luther-Gedenkstätten in Sachsen-Anhalt",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-gt-0003",
+      "question": "In welchem Jahr endete der Dreißigjährige Krieg mit dem Westfälischen Frieden?",
+      "answer": 1648,
+      "unit": "Jahr",
+      "source": "LWL-Museum für Kunst und Kultur Münster / Encyclopaedia Britannica",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0004",
+      "question": "In welchem Jahr begann die Französische Revolution mit dem Sturm auf die Bastille?",
+      "answer": 1789,
+      "unit": "Jahr",
+      "source": "Encyclopaedia Britannica, Artikel „French Revolution“",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-gt-0005",
+      "question": "In welchem Jahr wurde Karl der Große in Rom zum Kaiser gekrönt?",
+      "answer": 800,
+      "unit": "Jahr",
+      "source": "Encyclopaedia Britannica, Artikel „Charlemagne“",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-gt-0006",
+      "question": "In welchem Jahr wurde die Unabhängigkeitserklärung der USA unterzeichnet?",
+      "answer": 1776,
+      "unit": "Jahr",
+      "source": "U.S. National Archives",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-gt-0007",
+      "question": "In welchem Jahr fand die Schlacht bei Waterloo statt?",
+      "answer": 1815,
+      "unit": "Jahr",
+      "source": "Encyclopaedia Britannica, Artikel „Battle of Waterloo“",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0008",
+      "question": "In welchem Jahr nach Christus wurde Pompeji beim Ausbruch des Vesuvs verschüttet?",
+      "answer": 79,
+      "unit": "Jahr",
+      "source": "Parco Archeologico di Pompei",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0009",
+      "question": "In welchem Jahr wurde mit dem Bau der Berliner Mauer begonnen?",
+      "answer": 1961,
+      "unit": "Jahr",
+      "source": "Stiftung Berliner Mauer",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-gt-0010",
+      "question": "In welchem Jahr trat das Grundgesetz der Bundesrepublik Deutschland in Kraft?",
+      "answer": 1949,
+      "unit": "Jahr",
+      "source": "Deutscher Bundestag",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-gt-0011",
+      "question": "In welchem Jahr erhielten Frauen in Deutschland das Wahlrecht?",
+      "answer": 1918,
+      "unit": "Jahr",
+      "source": "Deutscher Bundestag / Bundeszentrale für politische Bildung",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0012",
+      "question": "In welchem Jahr sank die Titanic?",
+      "answer": 1912,
+      "unit": "Jahr",
+      "source": "Encyclopedia Titanica / Encyclopaedia Britannica",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-gt-0013",
+      "question": "In welchem Jahr verunglückte das Luftschiff „Hindenburg“ in Lakehurst?",
+      "answer": 1937,
+      "unit": "Jahr",
+      "source": "Zeppelin Museum Friedrichshafen",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0014",
+      "question": "In welchem Jahr fuhr die erste deutsche Eisenbahn von Nürnberg nach Fürth?",
+      "answer": 1835,
+      "unit": "Jahr",
+      "source": "DB Museum Nürnberg",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0015",
+      "question": "In welchem Jahr meldete Carl Benz seinen Motorwagen zum Patent an?",
+      "answer": 1886,
+      "unit": "Jahr",
+      "source": "Mercedes-Benz Classic",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-gt-0016",
+      "question": "In welchem Jahr erhielt Alexander Graham Bell sein US-Patent auf das Telefon?",
+      "answer": 1876,
+      "unit": "Jahr",
+      "source": "Library of Congress",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0017",
+      "question": "In welchem Jahr entdeckte Wilhelm Conrad Röntgen die Röntgenstrahlen?",
+      "answer": 1895,
+      "unit": "Jahr",
+      "source": "Deutsches Röntgen-Museum Remscheid",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0018",
+      "question": "In welchem Jahr entdeckte Alexander Fleming das Penicillin?",
+      "answer": 1928,
+      "unit": "Jahr",
+      "source": "Nobel Foundation (nobelprize.org)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0019",
+      "question": "In welchem Jahr gelang die erste Herztransplantation beim Menschen?",
+      "answer": 1967,
+      "unit": "Jahr",
+      "source": "Encyclopaedia Britannica, Artikel „Christiaan Barnard“",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0020",
+      "question": "In welchem Jahr gelang den Brüdern Wright der erste Motorflug?",
+      "answer": 1903,
+      "unit": "Jahr",
+      "source": "Smithsonian National Air and Space Museum",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-gt-0021",
+      "question": "In welchem Jahr flog die Concorde zum letzten Mal im Linienverkehr?",
+      "answer": 2003,
+      "unit": "Jahr",
+      "source": "British Airways / Air France",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0022",
+      "question": "In welchem Jahr hatte die Boeing 747 ihren Erstflug?",
+      "answer": 1969,
+      "unit": "Jahr",
+      "source": "The Boeing Company",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0023",
+      "question": "In welchem Jahr stellte Konrad Zuse den Computer Z3 fertig?",
+      "answer": 1941,
+      "unit": "Jahr",
+      "source": "Deutsches Museum München",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0024",
+      "question": "In welchem Jahr wurde die Firma Apple gegründet?",
+      "answer": 1976,
+      "unit": "Jahr",
+      "source": "Apple Inc.",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-gt-0025",
+      "question": "In welchem Jahr wurde Google gegründet?",
+      "answer": 1998,
+      "unit": "Jahr",
+      "source": "Google LLC",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-gt-0026",
+      "question": "In welchem Jahr kam der IBM Personal Computer auf den Markt?",
+      "answer": 1981,
+      "unit": "Jahr",
+      "source": "IBM, Firmengeschichte",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0027",
+      "question": "In welchem Jahr kam der Nintendo Game Boy in Japan auf den Markt?",
+      "answer": 1989,
+      "unit": "Jahr",
+      "source": "Nintendo Co., Ltd.",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-gt-0028",
+      "question": "In welchem Jahr ging die erste Website der Welt am CERN online?",
+      "answer": 1991,
+      "unit": "Jahr",
+      "source": "CERN",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0029",
+      "question": "In welchem Jahr wurde die erste SMS verschickt?",
+      "answer": 1992,
+      "unit": "Jahr",
+      "source": "Vodafone Group",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0030",
+      "question": "In welchem Jahr kam die Audio-CD in Japan auf den Markt?",
+      "answer": 1982,
+      "unit": "Jahr",
+      "source": "Philips / Sony",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0031",
+      "question": "In welchem Jahr startete in der Bundesrepublik das Farbfernsehen?",
+      "answer": 1967,
+      "unit": "Jahr",
+      "source": "ARD / ZDF",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0032",
+      "question": "In welchem Jahr wurden die ersten Nobelpreise verliehen?",
+      "answer": 1901,
+      "unit": "Jahr",
+      "source": "Nobel Foundation (nobelprize.org)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0033",
+      "question": "In welchem Jahr entdeckten Otto Hahn und Fritz Straßmann die Kernspaltung?",
+      "answer": 1938,
+      "unit": "Jahr",
+      "source": "Deutsches Museum München",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0034",
+      "question": "In welchem Jahr veröffentlichten Watson und Crick die Doppelhelix-Struktur der DNA?",
+      "answer": 1953,
+      "unit": "Jahr",
+      "source": "Nobel Foundation (nobelprize.org)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0035",
+      "question": "In welchem Jahr wurde der Eiffelturm fertiggestellt?",
+      "answer": 1889,
+      "unit": "Jahr",
+      "source": "Société d'Exploitation de la Tour Eiffel (SETE)",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-gt-0036",
+      "question": "In welchem Jahr wurde das Empire State Building eröffnet?",
+      "answer": 1931,
+      "unit": "Jahr",
+      "source": "Empire State Realty Trust",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0037",
+      "question": "In welchem Jahr wurde der Panamakanal eröffnet?",
+      "answer": 1914,
+      "unit": "Jahr",
+      "source": "Autoridad del Canal de Panamá",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0038",
+      "question": "In welchem Jahr wurde der Burj Khalifa in Dubai eröffnet?",
+      "answer": 2010,
+      "unit": "Jahr",
+      "source": "Emaar Properties",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-gt-0039",
+      "question": "In welchem Jahr brachte Volvo den Dreipunkt-Sicherheitsgurt in Serie?",
+      "answer": 1959,
+      "unit": "Jahr",
+      "source": "Volvo Cars",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0040",
+      "question": "In welchem Jahr besiegte der IBM-Computer Deep Blue Schachweltmeister Garri Kasparow in einem Match?",
+      "answer": 1997,
+      "unit": "Jahr",
+      "source": "IBM, Firmengeschichte",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0041",
+      "question": "In welchem Jahr wurde der erste Block der Bitcoin-Blockchain erzeugt?",
+      "answer": 2009,
+      "unit": "Jahr",
+      "source": "Bitcoin-Blockchain (Genesis-Block, 3. Januar 2009)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0042",
+      "question": "Wie hoch ist der Burj Khalifa in Metern?",
+      "answer": 828,
+      "unit": "Meter",
+      "source": "Emaar Properties / Council on Tall Buildings and Urban Habitat",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-gt-0043",
+      "question": "Wie viele Stockwerke über der Erde hat der Burj Khalifa?",
+      "answer": 163,
+      "unit": "Stockwerke",
+      "source": "Emaar Properties / Council on Tall Buildings and Urban Habitat",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-gt-0044",
+      "question": "Wie hoch ist der Eiffelturm einschließlich Antennen in Metern?",
+      "answer": 330,
+      "unit": "Meter",
+      "source": "Société d'Exploitation de la Tour Eiffel (SETE)",
+      "asOf": "2022",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-gt-0045",
+      "question": "Wie viele Tonnen wiegt die Metallkonstruktion des Eiffelturms?",
+      "answer": 7300,
+      "unit": "Tonnen",
+      "source": "Société d'Exploitation de la Tour Eiffel (SETE)",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-gt-0046",
+      "question": "Wie viele Nieten halten den Eiffelturm zusammen (gerundet)?",
+      "answer": 2500000,
+      "unit": "Nieten",
+      "source": "Société d'Exploitation de la Tour Eiffel (SETE)",
+      "asOf": "zeitlos",
+      "difficulty": "schwer",
+      "typicalGuess": 100000
+    },
+    {
+      "id": "est-gt-0047",
+      "question": "Wie hoch ist das Empire State Building bis zum Dach in Metern?",
+      "answer": 381,
+      "unit": "Meter",
+      "source": "Empire State Realty Trust",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0048",
+      "question": "Wie viele Stockwerke hat das Empire State Building?",
+      "answer": 102,
+      "unit": "Stockwerke",
+      "source": "Empire State Realty Trust",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0049",
+      "question": "In wie vielen Tagen wurde das Empire State Building gebaut?",
+      "answer": 410,
+      "unit": "Tage",
+      "source": "Empire State Realty Trust",
+      "asOf": "zeitlos",
+      "difficulty": "schwer",
+      "typicalGuess": 1500
+    },
+    {
+      "id": "est-gt-0050",
+      "question": "Wie hoch ist die Freiheitsstatue ohne Sockel, vom Fuß bis zur Fackelspitze, in Metern?",
+      "answer": 46,
+      "unit": "Meter",
+      "source": "U.S. National Park Service",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0051",
+      "question": "Wie hoch war die Cheops-Pyramide ursprünglich in Metern (gerundet)?",
+      "answer": 147,
+      "unit": "Meter",
+      "source": "Encyclopaedia Britannica, Artikel „Pyramids of Giza“",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0052",
+      "question": "Aus wie vielen Steinblöcken besteht die Cheops-Pyramide ungefähr?",
+      "answer": 2300000,
+      "unit": "Blöcke",
+      "source": "Encyclopaedia Britannica, Artikel „Pyramids of Giza“",
+      "asOf": "zeitlos",
+      "difficulty": "schwer",
+      "typicalGuess": 10000
+    },
+    {
+      "id": "est-gt-0053",
+      "question": "Wie hoch sind die Türme des Kölner Doms in Metern (gerundet)?",
+      "answer": 157,
+      "unit": "Meter",
+      "source": "Hohe Domkirche Köln, Dombauhütte",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0054",
+      "question": "Wie viele Jahre lagen zwischen Grundsteinlegung und Vollendung des Kölner Doms?",
+      "answer": 632,
+      "unit": "Jahre",
+      "source": "Hohe Domkirche Köln, Dombauhütte",
+      "asOf": "zeitlos",
+      "difficulty": "schwer",
+      "typicalGuess": 200
+    },
+    {
+      "id": "est-gt-0055",
+      "question": "Wie hoch ist der Berliner Fernsehturm in Metern?",
+      "answer": 368,
+      "unit": "Meter",
+      "source": "Berliner Fernsehturm (TV-Turm Alexanderplatz Gastronomiegesellschaft)",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-gt-0056",
+      "question": "Wie hoch ist der Tokyo Skytree in Metern?",
+      "answer": 634,
+      "unit": "Meter",
+      "source": "Tobu Tower Skytree Co., Ltd.",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0057",
+      "question": "Wie hoch ist der CN Tower in Toronto in Metern (gerundet)?",
+      "answer": 553,
+      "unit": "Meter",
+      "source": "CN Tower / Canada Lands Company",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0058",
+      "question": "Wie hoch ist das One World Trade Center in New York in Fuß?",
+      "answer": 1776,
+      "unit": "Fuß",
+      "source": "The Port Authority of New York and New Jersey",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-gt-0059",
+      "question": "Wie lang ist die Hauptspannweite der Golden Gate Bridge in Metern?",
+      "answer": 1280,
+      "unit": "Meter",
+      "source": "Golden Gate Bridge, Highway and Transportation District",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0060",
+      "question": "Wie lang ist die Hauptspannweite der Çanakkale-1915-Brücke, der Hängebrücke mit der größten Spannweite, in Metern?",
+      "answer": 2023,
+      "unit": "Meter",
+      "source": "Guinness World Records",
+      "asOf": "2025",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-gt-0061",
+      "question": "Wie viele Kilometer lang ist die Danyang-Kunshan-Brücke, die längste Brücke der Welt (gerundet)?",
+      "answer": 165,
+      "unit": "km",
+      "source": "Guinness World Records",
+      "asOf": "2025",
+      "difficulty": "schwer",
+      "typicalGuess": 20
+    },
+    {
+      "id": "est-gt-0062",
+      "question": "Wie viele Kilometer lang ist die Chinesische Mauer laut der Vermessung von 2012 (gerundet)?",
+      "answer": 21196,
+      "unit": "km",
+      "source": "Staatliche Verwaltung für das Kulturerbe der Volksrepublik China (2012)",
+      "asOf": "2012",
+      "difficulty": "schwer",
+      "typicalGuess": 6000
+    },
+    {
+      "id": "est-gt-0063",
+      "question": "Wie viele Kilometer lang ist der Panamakanal (gerundet)?",
+      "answer": 82,
+      "unit": "km",
+      "source": "Autoridad del Canal de Panamá",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0064",
+      "question": "Wie viele Kilometer lang ist der Suezkanal (gerundet)?",
+      "answer": 193,
+      "unit": "km",
+      "source": "Suez Canal Authority",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0065",
+      "question": "Wie viele Kilometer lang ist der Gotthard-Basistunnel (gerundet)?",
+      "answer": 57,
+      "unit": "km",
+      "source": "Schweizerische Bundesbahnen (SBB)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0066",
+      "question": "Wie viele Kilometer lang ist der Eurotunnel unter dem Ärmelkanal (gerundet)?",
+      "answer": 50,
+      "unit": "km",
+      "source": "Getlink (Eurotunnel)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0067",
+      "question": "Wie viele Zuschauer fasste das Kolosseum in Rom schätzungsweise?",
+      "answer": 50000,
+      "unit": "Zuschauer",
+      "source": "Parco archeologico del Colosseo",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-gt-0068",
+      "question": "Wie viele Zentimeter hoch ist Michelangelos Marmorstatue „David“ (ohne Sockel)?",
+      "answer": 517,
+      "unit": "cm",
+      "source": "Galleria dell'Accademia di Firenze",
+      "asOf": "zeitlos",
+      "difficulty": "schwer",
+      "typicalGuess": 250
+    },
+    {
+      "id": "est-gt-0069",
+      "question": "Wie hoch ist der höchste Pfeiler des Viadukts von Millau in Metern (gerundet)?",
+      "answer": 343,
+      "unit": "Meter",
+      "source": "Compagnie Eiffage du Viaduc de Millau",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-gt-0070",
+      "question": "Wie hoch ist die Staumauer des Hoover Dam in Metern (gerundet)?",
+      "answer": 221,
+      "unit": "Meter",
+      "source": "U.S. Bureau of Reclamation",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-gt-0071",
+      "question": "Wie viele Kilometer lang ist die Transsibirische Eisenbahn von Moskau nach Wladiwostok (gerundet)?",
+      "answer": 9288,
+      "unit": "km",
+      "source": "Russische Eisenbahnen (RZD)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0072",
+      "question": "Wie viele Kilometer lang ist der Lærdalstunnel in Norwegen, der längste Straßentunnel der Welt (gerundet)?",
+      "answer": 25,
+      "unit": "km",
+      "source": "Statens vegvesen (Norwegische Straßenverwaltung)",
+      "asOf": "2025",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0073",
+      "question": "Wie viele Kilometer lang ist das Streckennetz der Londoner U-Bahn (gerundet)?",
+      "answer": 402,
+      "unit": "km",
+      "source": "Transport for London (TfL)",
+      "asOf": "2024",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-gt-0074",
+      "question": "Wie viele VW Käfer wurden insgesamt gebaut?",
+      "answer": 21529464,
+      "unit": "Fahrzeuge",
+      "source": "Volkswagen AG",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-gt-0075",
+      "question": "Wie viele Exemplare des Ford Model T wurden insgesamt gebaut (gerundet auf Millionen)?",
+      "answer": 15000000,
+      "unit": "Fahrzeuge",
+      "source": "Ford Motor Company",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0076",
+      "question": "Wie viele PS hatte der Motor des Trabant 601?",
+      "answer": 26,
+      "unit": "PS",
+      "source": "August Horch Museum Zwickau",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0077",
+      "question": "Wie viele PS hatte der VW Käfer zu Beginn der Serienproduktion 1945?",
+      "answer": 25,
+      "unit": "PS",
+      "source": "Volkswagen AG, Volkswagen Classic",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0078",
+      "question": "Wie viele km/h schaffte der Benz Patent-Motorwagen höchstens?",
+      "answer": 16,
+      "unit": "km/h",
+      "source": "Mercedes-Benz Classic",
+      "asOf": "zeitlos",
+      "difficulty": "mittel",
+      "typicalGuess": 30
+    },
+    {
+      "id": "est-gt-0079",
+      "question": "Wie viele PS hat der Bugatti Veyron 16.4?",
+      "answer": 1001,
+      "unit": "PS",
+      "source": "Bugatti Automobiles",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0080",
+      "question": "Wie viele km/h erreichte der ICE-Versuchszug 1988 bei seiner Rekordfahrt (gerundet)?",
+      "answer": 407,
+      "unit": "km/h",
+      "source": "Deutsche Bahn AG",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0081",
+      "question": "Wie viele km/h erreichte ein französischer TGV 2007 beim Rad-Schiene-Weltrekord (gerundet)?",
+      "answer": 575,
+      "unit": "km/h",
+      "source": "SNCF / Guinness World Records",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-gt-0082",
+      "question": "Wie viele km/h erreichte die japanische Magnetschwebebahn SCMaglev 2015 beim Weltrekord?",
+      "answer": 603,
+      "unit": "km/h",
+      "source": "Central Japan Railway Company (JR Central)",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-gt-0083",
+      "question": "Wie viele km/h schnell fährt ein ICE 3 im Regelbetrieb in Deutschland höchstens?",
+      "answer": 300,
+      "unit": "km/h",
+      "source": "Deutsche Bahn AG",
+      "asOf": "2025",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0084",
+      "question": "Wie viele km/h erreichte das Raketenauto ThrustSSC 1997 beim Landgeschwindigkeitsrekord (gerundet)?",
+      "answer": 1228,
+      "unit": "km/h",
+      "source": "Guinness World Records",
+      "asOf": "2025",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-gt-0085",
+      "question": "Wie viele km/h erreichte die Lockheed SR-71 „Blackbird“ beim Geschwindigkeitsrekord 1976 (gerundet)?",
+      "answer": 3530,
+      "unit": "km/h",
+      "source": "Guinness World Records / U.S. Air Force",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-gt-0086",
+      "question": "Wie lang war die Titanic in Metern (gerundet)?",
+      "answer": 269,
+      "unit": "Meter",
+      "source": "Encyclopaedia Britannica, Artikel „Titanic“",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-gt-0087",
+      "question": "Wie viele Rettungsboote (inklusive Faltboote) hatte die Titanic an Bord?",
+      "answer": 20,
+      "unit": "Boote",
+      "source": "British Wreck Commissioner's Inquiry 1912",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0088",
+      "question": "Wie lang war das Luftschiff „Hindenburg“ (LZ 129) in Metern (gerundet)?",
+      "answer": 245,
+      "unit": "Meter",
+      "source": "Zeppelin Museum Friedrichshafen",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0089",
+      "question": "Wie lang war die „Seawise Giant“, das längste je gebaute Schiff, in Metern (gerundet)?",
+      "answer": 458,
+      "unit": "Meter",
+      "source": "Guinness World Records",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0090",
+      "question": "Wie lang ist das Kreuzfahrtschiff „Queen Mary 2“ in Metern (gerundet)?",
+      "answer": 345,
+      "unit": "Meter",
+      "source": "Cunard Line",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0091",
+      "question": "Für wie viele Passagiere ist der Airbus A380 höchstens zugelassen?",
+      "answer": 853,
+      "unit": "Passagiere",
+      "source": "Airbus SE",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0092",
+      "question": "Wie viele Meter Spannweite hat der Airbus A380 (gerundet)?",
+      "answer": 80,
+      "unit": "Meter",
+      "source": "Airbus SE",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0093",
+      "question": "Wie viele Boeing 747 wurden insgesamt gebaut?",
+      "answer": 1574,
+      "unit": "Flugzeuge",
+      "source": "The Boeing Company",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-gt-0094",
+      "question": "Wie viele Sekunden dauerte der erste Motorflug der Brüder Wright?",
+      "answer": 12,
+      "unit": "Sekunden",
+      "source": "Smithsonian National Air and Space Museum",
+      "asOf": "zeitlos",
+      "difficulty": "mittel",
+      "typicalGuess": 60
+    },
+    {
+      "id": "est-gt-0095",
+      "question": "Wie viele Concorde-Flugzeuge wurden insgesamt gebaut (inklusive Prototypen)?",
+      "answer": 20,
+      "unit": "Flugzeuge",
+      "source": "Airbus SE / British Airways Heritage",
+      "asOf": "zeitlos",
+      "difficulty": "schwer",
+      "typicalGuess": 100
+    },
+    {
+      "id": "est-gt-0096",
+      "question": "Wie viele Triebwerke hatte die Antonow An-225 „Mrija“?",
+      "answer": 6,
+      "unit": "Triebwerke",
+      "source": "Antonov Company",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0097",
+      "question": "Wie viele Meter Spannweite hatte die Antonow An-225 „Mrija“ (gerundet)?",
+      "answer": 88,
+      "unit": "Meter",
+      "source": "Antonov Company",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-gt-0098",
+      "question": "Wie viele Kilometer lang war die erste deutsche Eisenbahnstrecke Nürnberg–Fürth (gerundet)?",
+      "answer": 6,
+      "unit": "km",
+      "source": "DB Museum Nürnberg",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0099",
+      "question": "Wie viele Millimeter beträgt die Normalspurweite bei der Eisenbahn?",
+      "answer": 1435,
+      "unit": "mm",
+      "source": "Internationaler Eisenbahnverband (UIC)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0100",
+      "question": "Mit wie viel Volt Wechselspannung fahren Züge im deutschen Bahnnetz?",
+      "answer": 15000,
+      "unit": "Volt",
+      "source": "DB InfraGO AG",
+      "asOf": "zeitlos",
+      "difficulty": "schwer",
+      "typicalGuess": 230
+    },
+    {
+      "id": "est-gt-0101",
+      "question": "Wie viele Passagiere waren auf der „Mayflower“ bei ihrer Überfahrt 1620?",
+      "answer": 102,
+      "unit": "Passagiere",
+      "source": "Plimoth Patuxet Museums",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-gt-0102",
+      "question": "Wie viele Zylinder hat der Motor eines klassischen VW Käfer?",
+      "answer": 4,
+      "unit": "Zylinder",
+      "source": "Volkswagen AG, Volkswagen Classic",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-gt-0103",
+      "question": "Wie viele Transistoren hatte der Intel 4004, der erste kommerzielle Mikroprozessor?",
+      "answer": 2300,
+      "unit": "Transistoren",
+      "source": "Intel Corporation",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0104",
+      "question": "Wie viele Elektronenröhren hatte der Röhrencomputer ENIAC?",
+      "answer": 17468,
+      "unit": "Röhren",
+      "source": "University of Pennsylvania / Smithsonian Institution",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-gt-0105",
+      "question": "Wie viele Tonnen wog der Röhrencomputer ENIAC (gerundet)?",
+      "answer": 27,
+      "unit": "Tonnen",
+      "source": "University of Pennsylvania",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0106",
+      "question": "Wie viele Kilobyte passen auf eine 3,5-Zoll-HD-Diskette?",
+      "answer": 1440,
+      "unit": "KB",
+      "source": "IBM / ECMA-125",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0107",
+      "question": "Wie viele Minuten Musik passten ursprünglich auf eine Audio-CD?",
+      "answer": 74,
+      "unit": "Minuten",
+      "source": "Philips / Sony, Red Book (IEC 60908)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0108",
+      "question": "Wie viele Millimeter Durchmesser hat eine Standard-CD?",
+      "answer": 120,
+      "unit": "mm",
+      "source": "IEC 60908 (Red Book)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0109",
+      "question": "Wie viele Megabyte Daten fasst eine Standard-CD-ROM mit 74 Minuten?",
+      "answer": 650,
+      "unit": "MB",
+      "source": "ECMA-130 (Yellow Book)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0110",
+      "question": "Mit wie vielen Bit pro Sample ist Musik auf einer Audio-CD gespeichert?",
+      "answer": 16,
+      "unit": "Bit",
+      "source": "IEC 60908 (Red Book)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0111",
+      "question": "Mit wie vielen Samples pro Sekunde ist Musik auf einer Audio-CD gespeichert?",
+      "answer": 44100,
+      "unit": "Hz",
+      "source": "IEC 60908 (Red Book)",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-gt-0112",
+      "question": "Wie viele Gigabyte fasst eine einlagige Blu-ray Disc?",
+      "answer": 25,
+      "unit": "GB",
+      "source": "Blu-ray Disc Association",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0113",
+      "question": "Wie viele Zeichen umfasst der ursprüngliche ASCII-Zeichensatz?",
+      "answer": 128,
+      "unit": "Zeichen",
+      "source": "ANSI X3.4-1968",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0114",
+      "question": "Wie viele Codepunkte umfasst der Unicode-Coderaum insgesamt?",
+      "answer": 1114112,
+      "unit": "Codepunkte",
+      "source": "Unicode Consortium",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-gt-0115",
+      "question": "Wie viele IPv4-Adressen gibt es theoretisch insgesamt?",
+      "answer": 4294967296,
+      "unit": "Adressen",
+      "source": "IETF, RFC 791",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-gt-0116",
+      "question": "Wie viele Bit lang ist eine IPv6-Adresse?",
+      "answer": 128,
+      "unit": "Bit",
+      "source": "IETF, RFC 8200",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0117",
+      "question": "Wie viele Zeichen darf eine klassische SMS höchstens enthalten?",
+      "answer": 160,
+      "unit": "Zeichen",
+      "source": "ETSI / 3GPP, GSM 03.38",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-gt-0118",
+      "question": "Wie viele Zeichen durfte ein Tweet ursprünglich höchstens haben?",
+      "answer": 140,
+      "unit": "Zeichen",
+      "source": "X Corp. (ehemals Twitter)",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-gt-0119",
+      "question": "Auf wie viele Zeichen wurde die Tweet-Länge 2017 verdoppelt?",
+      "answer": 280,
+      "unit": "Zeichen",
+      "source": "X Corp. (ehemals Twitter)",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-gt-0120",
+      "question": "Wie viele Bitcoins kann es nach dem Protokoll höchstens geben?",
+      "answer": 21000000,
+      "unit": "Bitcoins",
+      "source": "Bitcoin-Whitepaper / Bitcoin-Protokoll",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0121",
+      "question": "Wie viele Ziffern kann ein QR-Code der größten Version höchstens speichern?",
+      "answer": 7089,
+      "unit": "Ziffern",
+      "source": "ISO/IEC 18004 / Denso Wave",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-gt-0122",
+      "question": "Wie viele Pixel hat ein Full-HD-Bild (1920 × 1080)?",
+      "answer": 2073600,
+      "unit": "Pixel",
+      "source": "ITU-R BT.709",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0123",
+      "question": "Wie viele Pixel hatte das Bild der ersten Digitalkamera von Kodak (1975)?",
+      "answer": 10000,
+      "unit": "Pixel",
+      "source": "Eastman Kodak Company",
+      "asOf": "zeitlos",
+      "difficulty": "schwer",
+      "typicalGuess": 1000000
+    },
+    {
+      "id": "est-gt-0124",
+      "question": "Wie viele Graustufen konnte der Bildschirm des ersten Game Boy darstellen?",
+      "answer": 4,
+      "unit": "Stufen",
+      "source": "Nintendo Co., Ltd.",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0125",
+      "question": "Wie viele Meter lang darf ein Ethernet-Kupferkabel (Twisted Pair) laut Standard höchstens sein?",
+      "answer": 100,
+      "unit": "Meter",
+      "source": "IEEE 802.3",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0126",
+      "question": "Wie viele WLAN-Kanäle sind im 2,4-GHz-Band in Europa nutzbar?",
+      "answer": 13,
+      "unit": "Kanäle",
+      "source": "ETSI / Bundesnetzagentur",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-gt-0127",
+      "question": "Wie viele Zeichen darf ein einzelner Namensteil einer Internetadresse (Label) höchstens haben?",
+      "answer": 63,
+      "unit": "Zeichen",
+      "source": "IETF, RFC 1035",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-gt-0128",
+      "question": "Wie viele US-Dollar kostete das erste Handy, Motorola DynaTAC 8000X, 1983?",
+      "answer": 3995,
+      "unit": "US-Dollar",
+      "source": "Motorola Solutions",
+      "asOf": "zeitlos",
+      "difficulty": "schwer",
+      "typicalGuess": 500
+    },
+    {
+      "id": "est-gt-0129",
+      "question": "Wie viele Transistoren hat Apples M1-Chip (gerundet auf Milliarden)?",
+      "answer": 16000000000,
+      "unit": "Transistoren",
+      "source": "Apple Inc.",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-gt-0130",
+      "question": "Wie viele Byte hat ein Kibibyte?",
+      "answer": 1024,
+      "unit": "Byte",
+      "source": "IEC 80000-13",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-gt-0131",
+      "question": "Wie viele Zeilen hat ein Bild im analogen PAL-Fernsehen?",
+      "answer": 625,
+      "unit": "Zeilen",
+      "source": "ITU-R BT.470",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-gt-0132",
+      "question": "Wie viele Schaltsekunden wurden seit 1972 insgesamt eingefügt?",
+      "answer": 27,
+      "unit": "Schaltsekunden",
+      "source": "International Earth Rotation and Reference Systems Service (IERS)",
+      "asOf": "2025",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-gt-0133",
+      "question": "Wie viele chemische Elemente sind offiziell anerkannt?",
+      "answer": 118,
+      "unit": "Elemente",
+      "source": "IUPAC",
+      "asOf": "2025",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-gt-0134",
+      "question": "Wie viele Elemente enthielt Mendelejews erstes Periodensystem von 1869 ungefähr?",
+      "answer": 63,
+      "unit": "Elemente",
+      "source": "Royal Society of Chemistry",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-gt-0135",
+      "question": "Wie viele Basiseinheiten hat das Internationale Einheitensystem (SI)?",
+      "answer": 7,
+      "unit": "Basiseinheiten",
+      "source": "Bureau International des Poids et Mesures (BIPM)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0136",
+      "question": "Wie viele Meter pro Sekunde legt Schall in Luft bei 20 °C ungefähr zurück?",
+      "answer": 343,
+      "unit": "m/s",
+      "source": "Physikalisch-Technische Bundesanstalt (PTB)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0137",
+      "question": "Bei wie vielen Grad Fahrenheit kocht Wasser auf Meereshöhe?",
+      "answer": 212,
+      "unit": "°F",
+      "source": "National Institute of Standards and Technology (NIST)",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-gt-0138",
+      "question": "Wie viele Kelvin entsprechen 0 Grad Celsius (gerundet)?",
+      "answer": 273,
+      "unit": "Kelvin",
+      "source": "Bureau International des Poids et Mesures (BIPM)",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-gt-0139",
+      "question": "Bei wie vielen Grad Celsius schmilzt reines Eisen (gerundet)?",
+      "answer": 1538,
+      "unit": "°C",
+      "source": "Royal Society of Chemistry, Periodic Table",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0140",
+      "question": "Bei wie vielen Grad Celsius schmilzt Wolfram, das Metall mit dem höchsten Schmelzpunkt (gerundet)?",
+      "answer": 3422,
+      "unit": "°C",
+      "source": "Royal Society of Chemistry, Periodic Table",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-gt-0141",
+      "question": "Welche Ordnungszahl hat Gold im Periodensystem?",
+      "answer": 79,
+      "unit": "Ordnungszahl",
+      "source": "IUPAC / Royal Society of Chemistry",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0142",
+      "question": "Wie viele Karat hat reines Gold?",
+      "answer": 24,
+      "unit": "Karat",
+      "source": "Encyclopaedia Britannica, Artikel „Karat“",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-gt-0143",
+      "question": "Wie viele Milligramm wiegt ein metrisches Karat (Edelsteingewicht)?",
+      "answer": 200,
+      "unit": "mg",
+      "source": "Bureau International des Poids et Mesures (BIPM)",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-gt-0144",
+      "question": "Wie viele Meter misst eine Seemeile?",
+      "answer": 1852,
+      "unit": "Meter",
+      "source": "International Hydrographic Organization / BIPM",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0145",
+      "question": "Wie viele Meter misst eine englische Meile (gerundet)?",
+      "answer": 1609,
+      "unit": "Meter",
+      "source": "National Institute of Standards and Technology (NIST)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0146",
+      "question": "Wie viele Kilowatt entsprechen 100 PS (gerundet)?",
+      "answer": 74,
+      "unit": "kW",
+      "source": "Physikalisch-Technische Bundesanstalt (PTB)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0147",
+      "question": "Wie viele Patente erhielt Thomas Edison in den USA?",
+      "answer": 1093,
+      "unit": "Patente",
+      "source": "Thomas Edison National Historical Park (U.S. National Park Service)",
+      "asOf": "zeitlos",
+      "difficulty": "schwer",
+      "typicalGuess": 100
+    },
+    {
+      "id": "est-gt-0148",
+      "question": "Wie viele Kilometer Umfang hat der Teilchenbeschleuniger LHC am CERN (gerundet)?",
+      "answer": 27,
+      "unit": "km",
+      "source": "CERN",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0149",
+      "question": "Wie viele Tonnen wiegt der ATLAS-Detektor am CERN ungefähr?",
+      "answer": 7000,
+      "unit": "Tonnen",
+      "source": "CERN",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-gt-0150",
+      "question": "Wie viele Nobelpreise erhielt Marie Curie?",
+      "answer": 2,
+      "unit": "Nobelpreise",
+      "source": "Nobel Foundation (nobelprize.org)",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-gt-0151",
+      "question": "In wie vielen Kategorien werden die Nobelpreise (einschließlich Wirtschaft) vergeben?",
+      "answer": 6,
+      "unit": "Kategorien",
+      "source": "Nobel Foundation (nobelprize.org)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0152",
+      "question": "Wie viele Meter tief reicht die Kola-Bohrung, das tiefste Bohrloch der Welt (gerundet)?",
+      "answer": 12262,
+      "unit": "Meter",
+      "source": "Guinness World Records",
+      "asOf": "zeitlos",
+      "difficulty": "schwer",
+      "typicalGuess": 3000
+    },
+    {
+      "id": "est-gt-0153",
+      "question": "Wie viele Tonnen Gold besitzt die Deutsche Bundesbank (gerundet auf 50)?",
+      "answer": 3350,
+      "unit": "Tonnen",
+      "source": "Deutsche Bundesbank",
+      "asOf": "2024",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-gt-0154",
+      "question": "Wie viele Zentimeter groß war Robert Wadlow, der größte Mensch der dokumentierten Geschichte?",
+      "answer": 272,
+      "unit": "cm",
+      "source": "Guinness World Records",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-gt-0155",
+      "question": "Wie viele Jahre alt wurde Jeanne Calment, der älteste dokumentierte Mensch?",
+      "answer": 122,
+      "unit": "Jahre",
+      "source": "Guinness World Records",
+      "asOf": "2025",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-gt-0156",
+      "question": "Für wie viele US-Dollar wurde „Salvator Mundi“ 2017 versteigert (gerundet auf Millionen)?",
+      "answer": 450000000,
+      "unit": "US-Dollar",
+      "source": "Christie's",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-gt-0157",
+      "question": "Wie viele Karat hatte der Cullinan, der größte je gefundene Schmuckdiamant (gerundet)?",
+      "answer": 3106,
+      "unit": "Karat",
+      "source": "Royal Collection Trust",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-gt-0158",
+      "question": "Wie viele Jahre regierte Ludwig XIV. als König von Frankreich?",
+      "answer": 72,
+      "unit": "Jahre",
+      "source": "Encyclopaedia Britannica, Artikel „Louis XIV“",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-gt-0159",
+      "question": "Wie viele Jahre regierte Königin Elizabeth II.?",
+      "answer": 70,
+      "unit": "Jahre",
+      "source": "The Royal Household",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-gt-0160",
+      "question": "Wie viele Jahre regierte Kaiser Franz Joseph I. von Österreich?",
+      "answer": 68,
+      "unit": "Jahre",
+      "source": "Encyclopaedia Britannica, Artikel „Francis Joseph“",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-gt-0161",
+      "question": "Wie viele Jahre dauerte der Hundertjährige Krieg zwischen England und Frankreich?",
+      "answer": 116,
+      "unit": "Jahre",
+      "source": "Encyclopaedia Britannica, Artikel „Hundred Years' War“",
+      "asOf": "zeitlos",
+      "difficulty": "schwer",
+      "typicalGuess": 100
+    },
+    {
+      "id": "est-gt-0162",
+      "question": "Wie viele Kinder hatte die Habsburgerin Maria Theresia?",
+      "answer": 16,
+      "unit": "Kinder",
+      "source": "Schloß Schönbrunn Kultur- und Betriebsges.m.b.H.",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0163",
+      "question": "Wie viele Ehefrauen hatte der englische König Heinrich VIII.?",
+      "answer": 6,
+      "unit": "Ehefrauen",
+      "source": "Historic Royal Palaces",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-gt-0164",
+      "question": "Wie alt wurde Johann Wolfgang von Goethe?",
+      "answer": 82,
+      "unit": "Jahre",
+      "source": "Klassik Stiftung Weimar",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0165",
+      "question": "Wie viele Seeleute kehrten 1522 mit der „Victoria“ von Magellans Weltumsegelung zurück?",
+      "answer": 18,
+      "unit": "Seeleute",
+      "source": "Encyclopaedia Britannica, Artikel „Ferdinand Magellan“",
+      "asOf": "zeitlos",
+      "difficulty": "schwer",
+      "typicalGuess": 100
+    },
+    {
+      "id": "est-gt-0166",
+      "question": "Wie viele Schiffe hatte Kolumbus auf seiner ersten Amerikareise dabei?",
+      "answer": 3,
+      "unit": "Schiffe",
+      "source": "Encyclopaedia Britannica, Artikel „Christopher Columbus“",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-gt-0167",
+      "question": "Wie viele Thesen veröffentlichte Martin Luther 1517?",
+      "answer": 95,
+      "unit": "Thesen",
+      "source": "Luther-Gedenkstätten in Sachsen-Anhalt",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-gt-0168",
+      "question": "Wie viele Kilometer lang war die Berliner Mauer rund um West-Berlin (gerundet)?",
+      "answer": 155,
+      "unit": "km",
+      "source": "Stiftung Berliner Mauer",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0169",
+      "question": "Wie viele Personen unterzeichneten die Unabhängigkeitserklärung der USA?",
+      "answer": 56,
+      "unit": "Personen",
+      "source": "U.S. National Archives",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-gt-0170",
+      "question": "Welche Nummer trägt der letzte Artikel des Grundgesetzes?",
+      "answer": 146,
+      "unit": "Artikel-Nr.",
+      "source": "Deutscher Bundestag, Grundgesetz",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-gt-0171",
+      "question": "Wie viele Abgeordnete hat der Deutsche Bundestag seit der Wahlrechtsreform (Wahl 2025)?",
+      "answer": 630,
+      "unit": "Abgeordnete",
+      "source": "Deutscher Bundestag",
+      "asOf": "2025",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-gt-0172",
+      "question": "Wie viele Bundeskanzler hatte die Bundesrepublik Deutschland bisher (Friedrich Merz mitgezählt)?",
+      "answer": 10,
+      "unit": "Kanzler",
+      "source": "Bundesregierung",
+      "asOf": "2025",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-gt-0173",
+      "question": "Wie viele Bundespräsidenten hatte die Bundesrepublik Deutschland bisher (Frank-Walter Steinmeier mitgezählt)?",
+      "answer": 12,
+      "unit": "Bundespräsidenten",
+      "source": "Bundespräsidialamt",
+      "asOf": "2026",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0174",
+      "question": "Wie viele Mitgliedstaaten haben die Vereinten Nationen?",
+      "answer": 193,
+      "unit": "Staaten",
+      "source": "Vereinte Nationen",
+      "asOf": "2025",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0175",
+      "question": "Wie viele Mitgliedstaaten hat die Europäische Union?",
+      "answer": 27,
+      "unit": "Staaten",
+      "source": "Europäische Union",
+      "asOf": "2025",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-gt-0176",
+      "question": "Wie viele Sterne zeigt die Europaflagge?",
+      "answer": 12,
+      "unit": "Sterne",
+      "source": "Europäische Union",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-gt-0177",
+      "question": "Wie viele Streifen hat die Flagge der USA?",
+      "answer": 13,
+      "unit": "Streifen",
+      "source": "U.S. Code, Title 4",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-gt-0178",
+      "question": "Wie viele Buchstaben hat das griechische Alphabet?",
+      "answer": 24,
+      "unit": "Buchstaben",
+      "source": "Encyclopaedia Britannica, Artikel „Greek alphabet“",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0179",
+      "question": "Wie viele Bände umfasste die erste Ausgabe der Encyclopaedia Britannica?",
+      "answer": 3,
+      "unit": "Bände",
+      "source": "Encyclopaedia Britannica",
+      "asOf": "zeitlos",
+      "difficulty": "schwer",
+      "typicalGuess": 20
+    },
+    {
+      "id": "est-gt-0180",
+      "question": "Wie viele Zeilen hat eine Spalte der Gutenberg-Bibel in der Regel?",
+      "answer": 42,
+      "unit": "Zeilen",
+      "source": "Gutenberg-Museum Mainz",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0181",
+      "question": "Wie viele Weltwunder der Antike gab es?",
+      "answer": 7,
+      "unit": "Weltwunder",
+      "source": "Encyclopaedia Britannica, Artikel „Seven Wonders of the World“",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-gt-0182",
+      "question": "In welchem Jahr fiel die Berliner Mauer?",
+      "answer": 1989,
+      "unit": "Jahr",
+      "source": "Stiftung Berliner Mauer",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-gt-0183",
+      "question": "In welchem Jahr wurde Deutschland wiedervereinigt?",
+      "answer": 1990,
+      "unit": "Jahr",
+      "source": "Deutscher Bundestag",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-gt-0184",
+      "question": "In welchem Jahr begann der Erste Weltkrieg?",
+      "answer": 1914,
+      "unit": "Jahr",
+      "source": "Deutsches Historisches Museum",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-gt-0185",
+      "question": "In welchem Jahr endete der Zweite Weltkrieg in Europa?",
+      "answer": 1945,
+      "unit": "Jahr",
+      "source": "Deutsches Historisches Museum",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-gt-0186",
+      "question": "In welchem Jahr stellte Apple das erste iPhone vor?",
+      "answer": 2007,
+      "unit": "Jahr",
+      "source": "Apple Inc.",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-gt-0187",
+      "question": "In welchem Jahr wurde Facebook gegründet?",
+      "answer": 2004,
+      "unit": "Jahr",
+      "source": "Meta Platforms, Inc.",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-gt-0188",
+      "question": "In welchem Jahr wurde Microsoft gegründet?",
+      "answer": 1975,
+      "unit": "Jahr",
+      "source": "Microsoft Corporation",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0189",
+      "question": "In welchem Jahr ging die Videoplattform YouTube online?",
+      "answer": 2005,
+      "unit": "Jahr",
+      "source": "Google LLC / YouTube",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0190",
+      "question": "In welchem Jahr ging die deutschsprachige Wikipedia online?",
+      "answer": 2001,
+      "unit": "Jahr",
+      "source": "Wikimedia Deutschland e.V.",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0191",
+      "question": "Wie viele Bit hat ein Byte?",
+      "answer": 8,
+      "unit": "Bit",
+      "source": "IEC 80000-13",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-gt-0192",
+      "question": "Wie viele Ziffern hat eine ISBN seit 2007?",
+      "answer": 13,
+      "unit": "Ziffern",
+      "source": "ISO 2108 / Internationale ISBN-Agentur",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-gt-0193",
+      "question": "Wie viele Räder hatte der Benz Patent-Motorwagen?",
+      "answer": 3,
+      "unit": "Räder",
+      "source": "Mercedes-Benz Classic",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-gt-0194",
+      "question": "Wie viele Rotorblätter hat eine typische moderne Windkraftanlage?",
+      "answer": 3,
+      "unit": "Rotorblätter",
+      "source": "Bundesverband WindEnergie e.V.",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-gt-0195",
+      "question": "Wie viele Triebwerke hat ein Airbus A380?",
+      "answer": 4,
+      "unit": "Triebwerke",
+      "source": "Airbus SE",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-gt-0196",
+      "question": "Wie viele Besucheretagen hat der Eiffelturm?",
+      "answer": 3,
+      "unit": "Etagen",
+      "source": "Société d'Exploitation de la Tour Eiffel (SETE)",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-gt-0197",
+      "question": "Wie viele Zentimeter misst ein Fuß als Längenmaß (gerundet)?",
+      "answer": 30,
+      "unit": "cm",
+      "source": "National Institute of Standards and Technology (NIST)",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-gt-0198",
+      "question": "Wie viele Gramm wiegt eine Feinunze Gold (gerundet)?",
+      "answer": 31,
+      "unit": "Gramm",
+      "source": "London Bullion Market Association (LBMA)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-gt-0199",
+      "question": "Wie viele Hertz beträgt die Netzfrequenz im europäischen Stromnetz?",
+      "answer": 50,
+      "unit": "Hz",
+      "source": "ENTSO-E (Verband Europäischer Übertragungsnetzbetreiber)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    }
+  ]
+}

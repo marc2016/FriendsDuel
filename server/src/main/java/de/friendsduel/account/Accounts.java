@@ -46,7 +46,7 @@ public class Accounts {
 
   public Account signIn(String origin, String username, String password) {
     guard.requireNotLocked(origin);
-    Optional<Account> account = store.withUsername(username);
+    Optional<Account> account = store.withUsername(Account.withoutSpacesAround(username));
     // Without an account a password is checked all the same, so that the time taken for the answer
     // does not tell whether the username exists.
     String hash = account.map(Account::passwordHash).orElse(hashOfNoAccount);

@@ -1,0 +1,724 @@
+# Zeichenbegriffe – Entwurf zur Durchsicht
+
+Erzeugt aus den Paketen in diesem Ordner. Alle Einträge sind ungeprüft (`reviewed: false`). Zuerst prüfen: die Einträge unter „Unsicher“ je Paket. Prüfen heißt: Lässt sich der Begriff in der Zeichenzeit zeichnen? Stimmen die Varianten, die als richtig gelten (Synonyme, Schreibweisen, Singular/Plural, regionale Namen)? Sind die „knapp daneben“-Tipps wirklich falsch, aber nah dran? Dubletten, Schwierigkeit.
+
+Format je Eintrag: Kennung, **Begriff** (Schwierigkeit) · richtig auch: … · knapp daneben: …
+
+Insgesamt 669 Begriffe in 6 Paketen.
+
+## Tiere (`tiere`, 125 Begriffe: 41 leicht, 58 mittel, 26 schwer)
+
+**Unsicher:**
+
+- `draw-ti-0002` **Katze** (leicht) · richtig auch: Katzen, Mieze, Hauskatze, Kater · knapp daneben: Tiger, Löwe, Luchs – _„Kater“ als richtig gewertet._
+- `draw-ti-0012` **Hase** (leicht) · richtig auch: Hasen, Kaninchen · knapp daneben: Meerschweinchen, Maus – _„Kaninchen“ als richtig gewertet; zoologisch verschieden, beim Zeichnen nicht unterscheidbar._
+- `draw-ti-0035` **Krake** (leicht) · richtig auch: Kraken, Oktopus, Tintenfisch · knapp daneben: Qualle, Krabbe – _„Tintenfisch“ als richtig gewertet; zoologisch ungenau, umgangssprachlich üblich._
+- `draw-ti-0048` **Krabbe** (mittel) · richtig auch: Krabben, Krebs, Taschenkrebs · knapp daneben: Hummer, Spinne, Skorpion – _„Krebs“ als richtig gewertet._
+- `draw-ti-0071` **Leopard** (schwer) · richtig auch: Leoparden, Panther · knapp daneben: Gepard, Tiger, Jaguar – _„Panther“ als richtig gewertet (schwarzer Leopard)._
+- `draw-ti-0084` **Rabe** (mittel) · richtig auch: Raben, Krähe, Krähen · knapp daneben: Amsel, Vogel – _„Krähe“ als richtig gewertet._
+- `draw-ti-0099` **Drache** (mittel) · knapp daneben: Drachen, Dinosaurier, Krokodil, Einhorn – _Plural „Drachen“ nicht als richtig gewertet, weil der Flugdrachen ein eigener Begriff ist._
+- `draw-ti-0104` **Lama** (mittel) · richtig auch: Lamas, Alpaka · knapp daneben: Kamel, Schaf – _„Alpaka“ als richtig gewertet._
+- `draw-ti-0107` **Gürteltier** (schwer) · richtig auch: Gürteltiere · knapp daneben: Igel, Schildkröte, Ameisenbär – _Für „mittel“ eventuell zu schwer zu erkennen._
+- `draw-ti-0108` **Okapi** (schwer) · richtig auch: Okapis · knapp daneben: Giraffe, Zebra – _Bekanntheit prüfen._
+- `draw-ti-0112` **Axolotl** (schwer) · richtig auch: Axolotls · knapp daneben: Molch, Salamander, Fisch – _Bekanntheit prüfen._
+- `draw-ti-0114` **Schnabeltier** (schwer) · richtig auch: Schnabeltiere · knapp daneben: Ente, Biber, Otter – _Bekanntheit prüfen._
+
+**Alle Begriffe:**
+
+- `draw-ti-0001` **Hund** (leicht) · richtig auch: Hunde, Wauwau, Köter · knapp daneben: Wolf, Fuchs, Welpe
+- `draw-ti-0003` **Maus** (leicht) · richtig auch: Mäuse · knapp daneben: Ratte, Hamster
+- `draw-ti-0004` **Elefant** (leicht) · richtig auch: Elefanten · knapp daneben: Mammut, Nashorn, Nilpferd
+- `draw-ti-0005` **Giraffe** (leicht) · richtig auch: Giraffen · knapp daneben: Kamel, Okapi, Lama
+- `draw-ti-0006` **Fisch** (leicht) · richtig auch: Fische · knapp daneben: Hai, Wal, Goldfisch
+- `draw-ti-0007` **Vogel** (leicht) · richtig auch: Vögel · knapp daneben: Spatz, Meise, Taube
+- `draw-ti-0008` **Schwein** (leicht) · richtig auch: Schweine, Sau, Ferkel · knapp daneben: Wildschwein, Kuh
+- `draw-ti-0009` **Kuh** (leicht) · richtig auch: Kühe, Rind, Rinder · knapp daneben: Stier, Ochse, Ziege
+- `draw-ti-0010` **Pferd** (leicht) · richtig auch: Pferde, Ross, Gaul · knapp daneben: Esel, Pony, Zebra
+- `draw-ti-0011` **Schaf** (leicht) · richtig auch: Schafe · knapp daneben: Lamm, Ziege, Widder
+- `draw-ti-0013` **Schlange** (leicht) · richtig auch: Schlangen · knapp daneben: Wurm, Aal, Eidechse
+- `draw-ti-0014` **Schnecke** (leicht) · richtig auch: Schnecken, Weinbergschnecke · knapp daneben: Nacktschnecke, Muschel, Wurm
+- `draw-ti-0015` **Biene** (leicht) · richtig auch: Bienen, Honigbiene · knapp daneben: Wespe, Hummel, Fliege
+- `draw-ti-0016` **Spinne** (leicht) · richtig auch: Spinnen · knapp daneben: Käfer, Ameise, Krabbe
+- `draw-ti-0017` **Ente** (leicht) · richtig auch: Enten · knapp daneben: Gans, Schwan, Huhn
+- `draw-ti-0018` **Huhn** (leicht) · richtig auch: Hühner, Henne · knapp daneben: Hahn, Küken, Ente
+- `draw-ti-0019` **Frosch** (leicht) · richtig auch: Frösche · knapp daneben: Kröte, Laubfrosch
+- `draw-ti-0020` **Schildkröte** (leicht) · richtig auch: Schildkröten · knapp daneben: Schnecke, Igel
+- `draw-ti-0021` **Löwe** (leicht) · richtig auch: Löwen · knapp daneben: Tiger, Katze, Löwin
+- `draw-ti-0022` **Bär** (leicht) · richtig auch: Bären · knapp daneben: Teddy, Eisbär, Hund
+- `draw-ti-0023` **Affe** (leicht) · richtig auch: Affen · knapp daneben: Gorilla, Schimpanse, Orang-Utan
+- `draw-ti-0024` **Krokodil** (leicht) · richtig auch: Krokodile, Alligator · knapp daneben: Eidechse, Drache, Dinosaurier
+- `draw-ti-0025` **Pinguin** (leicht) · richtig auch: Pinguine · knapp daneben: Ente, Möwe, Papagei
+- `draw-ti-0026` **Igel** (leicht) · knapp daneben: Stachelschwein, Maus, Maulwurf
+- `draw-ti-0027` **Eule** (leicht) · richtig auch: Eulen, Uhu, Kauz · knapp daneben: Vogel, Rabe
+- `draw-ti-0028` **Wal** (leicht) · richtig auch: Wale, Walfisch · knapp daneben: Hai, Delfin, Fisch
+- `draw-ti-0029` **Hai** (leicht) · richtig auch: Haie, Haifisch · knapp daneben: Delfin, Wal, Fisch
+- `draw-ti-0030` **Schmetterling** (leicht) · richtig auch: Schmetterlinge, Falter · knapp daneben: Raupe, Libelle, Motte
+- `draw-ti-0031` **Marienkäfer** (leicht) · knapp daneben: Käfer, Biene
+- `draw-ti-0032` **Zebra** (leicht) · richtig auch: Zebras · knapp daneben: Pferd, Esel
+- `draw-ti-0033` **Hahn** (leicht) · richtig auch: Hähne, Gockel · knapp daneben: Huhn, Henne, Küken
+- `draw-ti-0034` **Ziege** (leicht) · richtig auch: Ziegen, Geiß · knapp daneben: Schaf, Bock, Steinbock
+- `draw-ti-0036` **Kamel** (leicht) · richtig auch: Kamele, Dromedar · knapp daneben: Lama, Pferd, Giraffe
+- `draw-ti-0037` **Delfin** (leicht) · richtig auch: Delfine, Delphin, Delphine · knapp daneben: Wal, Hai, Fisch
+- `draw-ti-0038` **Fuchs** (leicht) · richtig auch: Füchse · knapp daneben: Wolf, Hund, Katze
+- `draw-ti-0039` **Eichhörnchen** (leicht) · richtig auch: Eichkätzchen · knapp daneben: Maus, Streifenhörnchen, Fuchs
+- `draw-ti-0040` **Papagei** (mittel) · richtig auch: Papageien, Ara · knapp daneben: Wellensittich, Vogel, Tukan
+- `draw-ti-0041` **Känguru** (mittel) · richtig auch: Kängurus, Kanguru · knapp daneben: Hase, Koala
+- `draw-ti-0042` **Nashorn** (mittel) · richtig auch: Nashörner, Rhinozeros · knapp daneben: Nilpferd, Elefant, Einhorn
+- `draw-ti-0043` **Nilpferd** (mittel) · richtig auch: Nilpferde, Flusspferd, Hippo · knapp daneben: Nashorn, Elefant, Schwein
+- `draw-ti-0044` **Tiger** (leicht) · knapp daneben: Löwe, Leopard, Gepard
+- `draw-ti-0045` **Storch** (mittel) · richtig auch: Störche, Klapperstorch · knapp daneben: Kranich, Reiher, Flamingo
+- `draw-ti-0046` **Flamingo** (mittel) · richtig auch: Flamingos · knapp daneben: Storch, Reiher, Ente
+- `draw-ti-0047` **Qualle** (mittel) · richtig auch: Quallen · knapp daneben: Krake, Tintenfisch
+- `draw-ti-0049` **Hummer** (mittel) · knapp daneben: Krebs, Krabbe, Garnele
+- `draw-ti-0050` **Seepferdchen** (mittel) · knapp daneben: Pferd, Fisch, Seestern
+- `draw-ti-0051` **Seestern** (mittel) · richtig auch: Seesterne · knapp daneben: Stern, Qualle, Muschel
+- `draw-ti-0052` **Muschel** (mittel) · richtig auch: Muscheln · knapp daneben: Schnecke, Auster
+- `draw-ti-0053` **Maulwurf** (mittel) · richtig auch: Maulwürfe · knapp daneben: Maus, Igel, Wühlmaus
+- `draw-ti-0054` **Fledermaus** (mittel) · richtig auch: Fledermäuse · knapp daneben: Vogel, Vampir, Maus
+- `draw-ti-0055` **Wolf** (mittel) · richtig auch: Wölfe · knapp daneben: Hund, Fuchs, Husky
+- `draw-ti-0056` **Hirsch** (mittel) · richtig auch: Hirsche · knapp daneben: Reh, Elch, Rentier
+- `draw-ti-0057` **Reh** (mittel) · richtig auch: Rehe, Bambi · knapp daneben: Hirsch, Ziege
+- `draw-ti-0058` **Elch** (mittel) · richtig auch: Elche · knapp daneben: Hirsch, Rentier, Kuh
+- `draw-ti-0059` **Rentier** (mittel) · richtig auch: Rentiere · knapp daneben: Hirsch, Elch
+- `draw-ti-0060` **Koala** (mittel) · richtig auch: Koalas, Koalabär · knapp daneben: Bär, Faultier, Panda
+- `draw-ti-0061` **Panda** (mittel) · richtig auch: Pandas, Pandabär · knapp daneben: Bär, Koala, Waschbär
+- `draw-ti-0062` **Faultier** (mittel) · richtig auch: Faultiere · knapp daneben: Affe, Koala
+- `draw-ti-0063` **Waschbär** (mittel) · richtig auch: Waschbären · knapp daneben: Panda, Dachs, Fuchs
+- `draw-ti-0064` **Dachs** (schwer) · richtig auch: Dachse · knapp daneben: Waschbär, Maulwurf, Igel
+- `draw-ti-0065` **Biber** (mittel) · knapp daneben: Otter, Ratte, Maulwurf
+- `draw-ti-0066` **Otter** (mittel) · richtig auch: Fischotter, Seeotter · knapp daneben: Biber, Robbe
+- `draw-ti-0067` **Robbe** (mittel) · richtig auch: Robben, Seehund, Seehunde · knapp daneben: Seelöwe, Walross, Pinguin
+- `draw-ti-0068` **Walross** (mittel) · richtig auch: Walrosse · knapp daneben: Robbe, Seelöwe, Elefant
+- `draw-ti-0069` **Eisbär** (mittel) · richtig auch: Eisbären · knapp daneben: Bär, Pinguin
+- `draw-ti-0070` **Gorilla** (mittel) · richtig auch: Gorillas · knapp daneben: Affe, Schimpanse, King Kong
+- `draw-ti-0072` **Gepard** (schwer) · richtig auch: Geparden · knapp daneben: Leopard, Tiger, Jaguar
+- `draw-ti-0073` **Hyäne** (schwer) · richtig auch: Hyänen · knapp daneben: Hund, Wolf, Schakal
+- `draw-ti-0074` **Strauß** (mittel) · richtig auch: Strauße, Vogel Strauß · knapp daneben: Emu, Flamingo
+- `draw-ti-0075` **Pfau** (mittel) · richtig auch: Pfauen · knapp daneben: Truthahn, Fasan, Papagei
+- `draw-ti-0076` **Truthahn** (mittel) · richtig auch: Truthähne, Pute, Puter · knapp daneben: Huhn, Hahn, Pfau
+- `draw-ti-0077` **Gans** (mittel) · richtig auch: Gänse · knapp daneben: Ente, Schwan
+- `draw-ti-0078` **Schwan** (mittel) · richtig auch: Schwäne · knapp daneben: Ente, Gans
+- `draw-ti-0079` **Specht** (mittel) · richtig auch: Spechte · knapp daneben: Vogel, Kolibri
+- `draw-ti-0080` **Kolibri** (schwer) · richtig auch: Kolibris · knapp daneben: Vogel, Biene, Specht
+- `draw-ti-0081` **Adler** (mittel) · richtig auch: Steinadler, Weißkopfseeadler · knapp daneben: Falke, Geier, Bussard
+- `draw-ti-0082` **Geier** (schwer) · knapp daneben: Adler, Rabe
+- `draw-ti-0083` **Möwe** (mittel) · richtig auch: Möwen · knapp daneben: Taube, Albatros
+- `draw-ti-0085` **Taube** (mittel) · richtig auch: Tauben · knapp daneben: Möwe, Vogel
+- `draw-ti-0086` **Ameise** (mittel) · richtig auch: Ameisen · knapp daneben: Käfer, Termite, Spinne
+- `draw-ti-0087` **Wespe** (mittel) · richtig auch: Wespen · knapp daneben: Biene, Hornisse, Hummel
+- `draw-ti-0088` **Mücke** (mittel) · richtig auch: Mücken, Schnake, Stechmücke · knapp daneben: Fliege, Wespe
+- `draw-ti-0089` **Fliege** (mittel) · richtig auch: Fliegen, Stubenfliege · knapp daneben: Mücke, Biene
+- `draw-ti-0090` **Raupe** (mittel) · richtig auch: Raupen · knapp daneben: Wurm, Schmetterling
+- `draw-ti-0091` **Regenwurm** (mittel) · richtig auch: Regenwürmer, Wurm, Würmer · knapp daneben: Schlange, Raupe
+- `draw-ti-0092` **Libelle** (schwer) · richtig auch: Libellen · knapp daneben: Schmetterling, Mücke, Hubschrauber
+- `draw-ti-0093` **Heuschrecke** (schwer) · richtig auch: Heuschrecken, Grashüpfer · knapp daneben: Grille, Käfer
+- `draw-ti-0094` **Skorpion** (mittel) · richtig auch: Skorpione · knapp daneben: Krebs, Spinne, Hummer
+- `draw-ti-0095` **Eidechse** (mittel) · richtig auch: Eidechsen · knapp daneben: Echse, Krokodil, Gecko
+- `draw-ti-0096` **Chamäleon** (schwer) · richtig auch: Chamäleons · knapp daneben: Eidechse, Leguan, Gecko
+- `draw-ti-0097` **Dinosaurier** (mittel) · richtig auch: Dino, Dinos, Saurier · knapp daneben: Drache, Krokodil, T-Rex
+- `draw-ti-0098` **Einhorn** (leicht) · richtig auch: Einhörner · knapp daneben: Pferd, Pegasus, Nashorn
+- `draw-ti-0100` **Hamster** (mittel) · knapp daneben: Maus, Meerschweinchen
+- `draw-ti-0101` **Meerschweinchen** (mittel) · knapp daneben: Hamster, Hase, Maus
+- `draw-ti-0102` **Goldfisch** (mittel) · richtig auch: Goldfische · knapp daneben: Fisch, Karpfen
+- `draw-ti-0103` **Esel** (mittel) · knapp daneben: Pferd, Pony, Maultier
+- `draw-ti-0105` **Stachelschwein** (schwer) · richtig auch: Stachelschweine · knapp daneben: Igel, Schwein
+- `draw-ti-0106` **Ameisenbär** (schwer) · richtig auch: Ameisenbären · knapp daneben: Bär, Erdferkel, Ameise
+- `draw-ti-0109` **Erdmännchen** (mittel) · knapp daneben: Murmeltier, Maus, Eichhörnchen
+- `draw-ti-0110` **Murmeltier** (schwer) · richtig auch: Murmeltiere · knapp daneben: Erdmännchen, Biber, Hamster
+- `draw-ti-0111` **Tukan** (schwer) · richtig auch: Tukane · knapp daneben: Papagei, Vogel
+- `draw-ti-0113` **Pottwal** (schwer) · richtig auch: Pottwale · knapp daneben: Wal, Hai, Blauwal
+- `draw-ti-0115` **Hirschkäfer** (schwer) · knapp daneben: Käfer, Hirsch, Ameise
+- `draw-ti-0116` **Glühwürmchen** (schwer) · richtig auch: Leuchtkäfer · knapp daneben: Käfer, Fliege, Biene
+- `draw-ti-0117` **Kuckuck** (schwer) · richtig auch: Kuckucke · knapp daneben: Vogel, Uhr, Kuckucksuhr
+- `draw-ti-0118` **Wellensittich** (mittel) · richtig auch: Wellensittiche · knapp daneben: Papagei, Vogel, Kanarienvogel
+- `draw-ti-0119` **Küken** (mittel) · knapp daneben: Huhn, Ente, Vogel
+- `draw-ti-0120` **Kaulquappe** (schwer) · richtig auch: Kaulquappen · knapp daneben: Frosch, Fisch, Spermium
+- `draw-ti-0121` **Rochen** (schwer) · richtig auch: Mantarochen · knapp daneben: Hai, Fisch, Drachen
+- `draw-ti-0122` **Seelöwe** (schwer) · richtig auch: Seelöwen · knapp daneben: Robbe, Walross, Löwe
+- `draw-ti-0123` **Steinbock** (schwer) · richtig auch: Steinböcke · knapp daneben: Ziege, Gämse, Hirsch
+- `draw-ti-0124` **Blauwal** (schwer) · richtig auch: Blauwale · knapp daneben: Wal, Hai
+- `draw-ti-0125` **Wildschwein** (mittel) · richtig auch: Wildschweine, Keiler, Bache · knapp daneben: Schwein, Hirsch
+
+## Gegenstände & Alltag (`gegenstaende`, 149 Begriffe: 58 leicht, 80 mittel, 11 schwer)
+
+**Unsicher:**
+
+- `draw-ge-0092` **Ufo** (mittel) · richtig auch: Ufos, fliegende Untertasse · knapp daneben: Rakete, Raumschiff, Alien – _„fliegende Untertasse“ als richtig gewertet._
+
+**Alle Begriffe:**
+
+- `draw-ge-0001` **Haus** (leicht) · richtig auch: Häuser, Wohnhaus, Einfamilienhaus · knapp daneben: Hütte, Gebäude, Villa
+- `draw-ge-0002` **Auto** (leicht) · richtig auch: Autos, Wagen, PKW, Kfz · knapp daneben: Bus, Lastwagen, Taxi
+- `draw-ge-0003` **Baum** (leicht) · richtig auch: Bäume · knapp daneben: Busch, Strauch, Wald
+- `draw-ge-0004` **Sonne** (leicht) · richtig auch: Sonnen · knapp daneben: Stern, Mond, Blume
+- `draw-ge-0005` **Mond** (leicht) · richtig auch: Monde, Halbmond, Vollmond · knapp daneben: Sonne, Banane, Stern
+- `draw-ge-0006` **Stern** (leicht) · richtig auch: Sterne · knapp daneben: Sonne, Seestern, Schneeflocke
+- `draw-ge-0007` **Ball** (leicht) · richtig auch: Bälle · knapp daneben: Fußball, Kugel, Kreis, Luftballon
+- `draw-ge-0008` **Buch** (leicht) · richtig auch: Bücher · knapp daneben: Heft, Zeitung, Brief
+- `draw-ge-0009` **Stuhl** (leicht) · richtig auch: Stühle · knapp daneben: Sessel, Hocker, Tisch
+- `draw-ge-0010` **Tisch** (leicht) · richtig auch: Tische · knapp daneben: Stuhl, Bank, Schreibtisch
+- `draw-ge-0011` **Bett** (leicht) · richtig auch: Betten · knapp daneben: Sofa, Couch, Liege
+- `draw-ge-0012` **Tür** (leicht) · richtig auch: Türen, Haustür · knapp daneben: Tor, Fenster
+- `draw-ge-0013` **Fenster** (leicht) · knapp daneben: Tür, Bild, Spiegel
+- `draw-ge-0014` **Schlüssel** (leicht) · richtig auch: Hausschlüssel · knapp daneben: Schloss, Schlüsselloch
+- `draw-ge-0015` **Brille** (leicht) · richtig auch: Brillen · knapp daneben: Sonnenbrille, Lupe, Augen
+- `draw-ge-0016` **Schuh** (leicht) · richtig auch: Schuhe · knapp daneben: Stiefel, Socke, Turnschuh
+- `draw-ge-0017` **Hut** (leicht) · richtig auch: Hüte, Zylinder · knapp daneben: Mütze, Kappe, Krone
+- `draw-ge-0018` **Uhr** (leicht) · richtig auch: Uhren, Armbanduhr, Wanduhr · knapp daneben: Wecker, Kompass
+- `draw-ge-0019` **Regenschirm** (leicht) · richtig auch: Regenschirme, Schirm, Schirme · knapp daneben: Sonnenschirm, Pilz
+- `draw-ge-0020` **Kerze** (leicht) · richtig auch: Kerzen · knapp daneben: Fackel, Feuer, Streichholz
+- `draw-ge-0021` **Lampe** (leicht) · richtig auch: Lampen, Leuchte, Stehlampe, Tischlampe · knapp daneben: Kerze, Laterne
+- `draw-ge-0022` **Telefon** (leicht) · richtig auch: Telefone, Handy, Smartphone · knapp daneben: Tablet, Computer
+- `draw-ge-0023` **Fernseher** (leicht) · richtig auch: TV, Fernsehen, Fernsehgerät · knapp daneben: Bildschirm, Computer, Monitor
+- `draw-ge-0024` **Gitarre** (leicht) · richtig auch: Gitarren, E-Gitarre · knapp daneben: Geige, Bass, Ukulele
+- `draw-ge-0025` **Trommel** (leicht) · richtig auch: Trommeln, Schlagzeug · knapp daneben: Pauke, Eimer
+- `draw-ge-0026` **Flasche** (leicht) · richtig auch: Flaschen · knapp daneben: Glas, Vase, Dose
+- `draw-ge-0027` **Tasse** (leicht) · richtig auch: Tassen, Becher, Kaffeetasse · knapp daneben: Glas, Kanne, Kaffee
+- `draw-ge-0028` **Glas** (leicht) · richtig auch: Gläser, Trinkglas · knapp daneben: Becher, Tasse, Flasche
+- `draw-ge-0029` **Löffel** (leicht) · knapp daneben: Gabel, Kelle, Messer
+- `draw-ge-0030` **Gabel** (leicht) · richtig auch: Gabeln · knapp daneben: Löffel, Messer, Mistgabel
+- `draw-ge-0031` **Messer** (leicht) · knapp daneben: Schwert, Gabel, Dolch
+- `draw-ge-0032` **Teller** (leicht) · knapp daneben: Schüssel, Pfanne, Tasse
+- `draw-ge-0033` **Topf** (leicht) · richtig auch: Töpfe, Kochtopf · knapp daneben: Pfanne, Eimer, Schüssel
+- `draw-ge-0034` **Pfanne** (leicht) · richtig auch: Pfannen, Bratpfanne · knapp daneben: Topf, Teller, Tennisschläger
+- `draw-ge-0035` **Schere** (leicht) · richtig auch: Scheren · knapp daneben: Messer, Zange
+- `draw-ge-0036` **Stift** (leicht) · richtig auch: Stifte, Bleistift, Kugelschreiber, Kuli, Buntstift · knapp daneben: Pinsel, Füller, Kreide
+- `draw-ge-0037` **Pinsel** (mittel) · knapp daneben: Stift, Besen, Bürste
+- `draw-ge-0038` **Besen** (leicht) · knapp daneben: Bürste, Schaufel, Wischmopp
+- `draw-ge-0039` **Eimer** (leicht) · knapp daneben: Topf, Kübel, Gießkanne
+- `draw-ge-0040` **Leiter** (leicht) · richtig auch: Leitern · knapp daneben: Treppe, Zaun, Gitter
+- `draw-ge-0041` **Hammer** (leicht) · richtig auch: Hämmer · knapp daneben: Axt, Zange, Nagel
+- `draw-ge-0042` **Nagel** (mittel) · richtig auch: Nägel · knapp daneben: Schraube, Hammer, Nadel
+- `draw-ge-0043` **Schraube** (mittel) · richtig auch: Schrauben · knapp daneben: Nagel, Mutter, Schraubenzieher
+- `draw-ge-0044` **Säge** (mittel) · richtig auch: Sägen · knapp daneben: Messer, Axt
+- `draw-ge-0045` **Axt** (mittel) · richtig auch: Äxte, Beil · knapp daneben: Hammer, Säge
+- `draw-ge-0046` **Zange** (mittel) · richtig auch: Zangen · knapp daneben: Schere, Pinzette, Schraubenschlüssel
+- `draw-ge-0047` **Schaufel** (mittel) · richtig auch: Schaufeln, Spaten · knapp daneben: Besen, Löffel, Harke
+- `draw-ge-0048` **Rucksack** (mittel) · richtig auch: Rucksäcke · knapp daneben: Tasche, Koffer, Ranzen
+- `draw-ge-0049` **Koffer** (mittel) · knapp daneben: Tasche, Rucksack, Kiste
+- `draw-ge-0050` **Tasche** (leicht) · richtig auch: Taschen, Handtasche · knapp daneben: Rucksack, Koffer, Beutel
+- `draw-ge-0051` **Geschenk** (leicht) · richtig auch: Geschenke, Paket, Präsent · knapp daneben: Karton, Kiste, Schleife
+- `draw-ge-0052` **Kiste** (leicht) · richtig auch: Kisten, Karton, Box · knapp daneben: Paket, Truhe, Würfel
+- `draw-ge-0053` **Würfel** (leicht) · knapp daneben: Kiste, Quader, Zucker
+- `draw-ge-0054` **Luftballon** (leicht) · richtig auch: Luftballons, Ballon, Ballons · knapp daneben: Ball, Heißluftballon
+- `draw-ge-0055` **Drachen** (mittel) · richtig auch: Flugdrachen · knapp daneben: Drache, Luftballon, Segel
+- `draw-ge-0056` **Kamera** (mittel) · richtig auch: Kameras, Fotoapparat · knapp daneben: Handy, Fernglas, Foto
+- `draw-ge-0057` **Fernglas** (mittel) · richtig auch: Ferngläser · knapp daneben: Brille, Kamera, Fernrohr
+- `draw-ge-0058` **Lupe** (mittel) · richtig auch: Lupen, Vergrößerungsglas · knapp daneben: Brille, Spiegel, Pfanne
+- `draw-ge-0059` **Spiegel** (mittel) · knapp daneben: Fenster, Bild, Glas
+- `draw-ge-0060` **Kamm** (mittel) · richtig auch: Kämme · knapp daneben: Bürste, Gabel
+- `draw-ge-0061` **Zahnbürste** (mittel) · richtig auch: Zahnbürsten · knapp daneben: Bürste, Zahnpasta, Kamm
+- `draw-ge-0062` **Seife** (mittel) · richtig auch: Seifen · knapp daneben: Schwamm, Shampoo
+- `draw-ge-0063` **Handtuch** (mittel) · richtig auch: Handtücher · knapp daneben: Decke, Tuch, Teppich
+- `draw-ge-0064` **Badewanne** (mittel) · richtig auch: Badewannen, Wanne · knapp daneben: Dusche, Waschbecken, Boot
+- `draw-ge-0065` **Dusche** (mittel) · richtig auch: Duschen · knapp daneben: Badewanne, Gießkanne, Regen
+- `draw-ge-0066` **Toilette** (leicht) · richtig auch: Toiletten, Klo, WC, Klobrille · knapp daneben: Waschbecken, Badewanne
+- `draw-ge-0067` **Kühlschrank** (mittel) · richtig auch: Kühlschränke · knapp daneben: Schrank, Gefriertruhe, Ofen
+- `draw-ge-0068` **Waschmaschine** (mittel) · richtig auch: Waschmaschinen · knapp daneben: Trockner, Spülmaschine, Kühlschrank
+- `draw-ge-0069` **Staubsauger** (mittel) · knapp daneben: Besen, Föhn
+- `draw-ge-0070` **Föhn** (mittel) · richtig auch: Föhne, Fön, Haartrockner · knapp daneben: Pistole, Staubsauger
+- `draw-ge-0071` **Bügeleisen** (mittel) · knapp daneben: Schiff, Toaster
+- `draw-ge-0072` **Toaster** (mittel) · knapp daneben: Brot, Mikrowelle
+- `draw-ge-0073` **Mikrowelle** (mittel) · richtig auch: Mikrowellen · knapp daneben: Ofen, Fernseher, Toaster
+- `draw-ge-0074` **Wecker** (mittel) · knapp daneben: Uhr, Telefon
+- `draw-ge-0075` **Kissen** (mittel) · richtig auch: Kopfkissen · knapp daneben: Decke, Bett
+- `draw-ge-0076` **Sofa** (leicht) · richtig auch: Sofas, Couch, Couches · knapp daneben: Sessel, Bett, Bank
+- `draw-ge-0077` **Teppich** (mittel) · richtig auch: Teppiche · knapp daneben: Decke, Handtuch, Matte
+- `draw-ge-0078` **Vorhang** (mittel) · richtig auch: Vorhänge, Gardine, Gardinen · knapp daneben: Fenster, Decke
+- `draw-ge-0079` **Schrank** (mittel) · richtig auch: Schränke, Kleiderschrank · knapp daneben: Kommode, Regal, Kühlschrank
+- `draw-ge-0080` **Regal** (mittel) · richtig auch: Regale, Bücherregal · knapp daneben: Schrank, Leiter
+- `draw-ge-0081` **Kerzenständer** (schwer) · richtig auch: Kerzenhalter, Leuchter · knapp daneben: Kerze, Lampe
+- `draw-ge-0082` **Gießkanne** (mittel) · richtig auch: Gießkannen · knapp daneben: Eimer, Kanne, Dusche
+- `draw-ge-0083` **Schubkarre** (mittel) · richtig auch: Schubkarren · knapp daneben: Wagen, Eimer
+- `draw-ge-0084` **Zelt** (leicht) · richtig auch: Zelte · knapp daneben: Haus, Pyramide, Dreieck
+- `draw-ge-0085` **Fahne** (leicht) · richtig auch: Fahnen, Flagge, Flaggen · knapp daneben: Segel, Wimpel
+- `draw-ge-0086` **Krone** (leicht) · richtig auch: Kronen · knapp daneben: Hut, König, Diadem
+- `draw-ge-0087` **Schwert** (mittel) · richtig auch: Schwerter · knapp daneben: Messer, Säbel, Dolch
+- `draw-ge-0088` **Schild** (mittel) · richtig auch: Schilde · knapp daneben: Wappen, Ritter
+- `draw-ge-0089` **Pfeil** (mittel) · richtig auch: Pfeile · knapp daneben: Bogen, Speer
+- `draw-ge-0090` **Bogen** (mittel) · richtig auch: Bögen, Pfeil und Bogen · knapp daneben: Pfeil, Armbrust
+- `draw-ge-0091` **Rakete** (leicht) · richtig auch: Raketen · knapp daneben: Flugzeug, Ufo, Feuerwerk
+- `draw-ge-0093` **Roboter** (mittel) · knapp daneben: Mensch, Maschine, Ritter
+- `draw-ge-0094` **Puppe** (mittel) · richtig auch: Puppen · knapp daneben: Teddy, Mensch, Baby
+- `draw-ge-0095` **Teddybär** (mittel) · richtig auch: Teddybären, Teddy, Teddys, Kuscheltier · knapp daneben: Bär, Puppe
+- `draw-ge-0096` **Kreisel** (schwer) · knapp daneben: Pilz, Spirale
+- `draw-ge-0097` **Jojo** (schwer) · richtig auch: Jojos, Yo-Yo · knapp daneben: Kreisel, Rad
+- `draw-ge-0098` **Brief** (mittel) · richtig auch: Briefe, Umschlag, Briefumschlag · knapp daneben: Karte, Post, Paket
+- `draw-ge-0099` **Briefmarke** (schwer) · richtig auch: Briefmarken · knapp daneben: Brief, Stempel
+- `draw-ge-0100` **Zeitung** (mittel) · richtig auch: Zeitungen · knapp daneben: Buch, Zeitschrift, Brief
+- `draw-ge-0101` **Kalender** (mittel) · knapp daneben: Uhr, Buch, Tabelle
+- `draw-ge-0102` **Karte** (mittel) · richtig auch: Karten, Landkarte, Stadtplan · knapp daneben: Atlas, Plan, Brief
+- `draw-ge-0103` **Kompass** (schwer) · richtig auch: Kompasse · knapp daneben: Uhr, Karte
+- `draw-ge-0104` **Anker** (mittel) · knapp daneben: Haken, Kreuz, Schiff
+- `draw-ge-0105` **Glocke** (mittel) · richtig auch: Glocken · knapp daneben: Klingel, Kirche, Topf
+- `draw-ge-0106` **Trompete** (mittel) · richtig auch: Trompeten · knapp daneben: Posaune, Horn, Tröte
+- `draw-ge-0107` **Klavier** (mittel) · richtig auch: Klaviere, Piano, Flügel · knapp daneben: Orgel, Keyboard, Tisch
+- `draw-ge-0108` **Geige** (mittel) · richtig auch: Geigen, Violine · knapp daneben: Gitarre, Bratsche, Cello
+- `draw-ge-0109` **Mikrofon** (mittel) · richtig auch: Mikrofone, Mikro · knapp daneben: Lautsprecher, Eis, Fackel
+- `draw-ge-0110` **Kopfhörer** (mittel) · knapp daneben: Ohrenschützer, Ohrstöpsel, Mikrofon
+- `draw-ge-0111` **Computer** (leicht) · richtig auch: PC, Laptop, Rechner · knapp daneben: Fernseher, Tastatur, Bildschirm
+- `draw-ge-0112` **Tastatur** (mittel) · richtig auch: Tastaturen · knapp daneben: Computer, Klavier
+- `draw-ge-0113` **Batterie** (mittel) · richtig auch: Batterien, Akku · knapp daneben: Stecker, Strom
+- `draw-ge-0114` **Glühbirne** (mittel) · richtig auch: Glühbirnen, Glühlampe · knapp daneben: Birne, Kerze, Idee
+- `draw-ge-0115` **Steckdose** (mittel) · richtig auch: Steckdosen · knapp daneben: Stecker, Schweinenase, Gesicht
+- `draw-ge-0116` **Kabel** (mittel) · knapp daneben: Schnur, Seil, Schlange
+- `draw-ge-0117` **Magnet** (mittel) · richtig auch: Magnete, Hufeisenmagnet · knapp daneben: Hufeisen, Eisen
+- `draw-ge-0118` **Hufeisen** (mittel) · knapp daneben: Magnet, Pferd, Glück
+- `draw-ge-0119` **Kette** (mittel) · richtig auch: Ketten, Halskette · knapp daneben: Seil, Armband, Perlen
+- `draw-ge-0120` **Ring** (leicht) · richtig auch: Ringe, Ehering · knapp daneben: Kreis, Kette, Diamant
+- `draw-ge-0121` **Diamant** (mittel) · richtig auch: Diamanten, Edelstein, Kristall · knapp daneben: Ring, Schmuck
+- `draw-ge-0122` **Handschuh** (mittel) · richtig auch: Handschuhe, Fäustling · knapp daneben: Hand, Socke
+- `draw-ge-0123` **Schal** (mittel) · richtig auch: Schals · knapp daneben: Mütze, Krawatte, Tuch
+- `draw-ge-0124` **Mütze** (leicht) · richtig auch: Mützen, Wollmütze, Kappe · knapp daneben: Hut, Schal
+- `draw-ge-0125` **Krawatte** (mittel) · richtig auch: Krawatten, Schlips · knapp daneben: Schal, Fliege, Anzug
+- `draw-ge-0126` **Socke** (mittel) · richtig auch: Socken, Strumpf, Strümpfe · knapp daneben: Schuh, Stiefel
+- `draw-ge-0127` **Hose** (leicht) · richtig auch: Hosen, Jeans · knapp daneben: Rock, Shorts, Unterhose
+- `draw-ge-0128` **Kleid** (mittel) · richtig auch: Kleider · knapp daneben: Rock, Bluse, Hemd
+- `draw-ge-0129` **T-Shirt** (leicht) · richtig auch: T-Shirts, Shirt · knapp daneben: Pullover, Kleid
+- `draw-ge-0130` **Stiefel** (mittel) · richtig auch: Gummistiefel · knapp daneben: Schuh, Socke
+- `draw-ge-0131` **Knopf** (mittel) · richtig auch: Knöpfe · knapp daneben: Münze, Kreis
+- `draw-ge-0132` **Nadel** (schwer) · richtig auch: Nadeln, Nähnadel · knapp daneben: Nagel, Stecknadel
+- `draw-ge-0133` **Sicherheitsnadel** (schwer) · richtig auch: Sicherheitsnadeln · knapp daneben: Nadel, Büroklammer
+- `draw-ge-0134` **Büroklammer** (schwer) · richtig auch: Büroklammern · knapp daneben: Nadel, Draht
+- `draw-ge-0135` **Fahrrad** (leicht) · richtig auch: Fahrräder, Rad, Velo · knapp daneben: Drahtesel, Motorrad, Roller, Einrad
+- `draw-ge-0136` **Kinderwagen** (mittel) · knapp daneben: Einkaufswagen, Wagen, Baby
+- `draw-ge-0137` **Einkaufswagen** (mittel) · knapp daneben: Kinderwagen, Korb
+- `draw-ge-0138` **Korb** (mittel) · richtig auch: Körbe, Einkaufskorb, Picknickkorb · knapp daneben: Tasche, Eimer
+- `draw-ge-0139` **Thermometer** (schwer) · richtig auch: Fieberthermometer · knapp daneben: Spritze, Stift
+- `draw-ge-0140` **Spritze** (mittel) · richtig auch: Spritzen · knapp daneben: Thermometer, Nadel, Stift
+- `draw-ge-0141` **Pflaster** (mittel) · knapp daneben: Verband, Kreuz
+- `draw-ge-0142` **Zahnpasta** (mittel) · richtig auch: Zahnpasten, Zahncreme · knapp daneben: Zahnbürste, Tube, Creme
+- `draw-ge-0143` **Wäscheklammer** (schwer) · richtig auch: Wäscheklammern · knapp daneben: Klammer, Büroklammer
+- `draw-ge-0144` **Mausefalle** (schwer) · richtig auch: Mausefallen · knapp daneben: Maus, Käse, Falle
+- `draw-ge-0145` **Sanduhr** (mittel) · richtig auch: Sanduhren, Stundenglas · knapp daneben: Uhr, Wecker
+- `draw-ge-0146` **Fackel** (mittel) · richtig auch: Fackeln · knapp daneben: Kerze, Eis, Feuer
+- `draw-ge-0147` **Leuchtturm** (mittel) · richtig auch: Leuchttürme · knapp daneben: Turm, Rakete, Lampe
+- `draw-ge-0148` **Schneemann** (leicht) · richtig auch: Schneemänner · knapp daneben: Schneeball, Mensch
+- `draw-ge-0149` **Vogelscheuche** (mittel) · richtig auch: Vogelscheuchen · knapp daneben: Mensch, Puppe
+
+## Essen & Trinken (`essen`, 101 Begriffe: 33 leicht, 53 mittel, 15 schwer)
+
+**Unsicher:**
+
+- `draw-es-0037` **Brötchen** (mittel) · richtig auch: Semmel, Schrippe, Weckle, Weck · knapp daneben: Brot, Brezel, Hamburger – _Regionale Namen vollständig?_
+- `draw-es-0039` **Mais** (mittel) · richtig auch: Maiskolben, Kukuruz · knapp daneben: Popcorn, Banane – _Varianten prüfen: „Kukuruz“ ist österreichisch._
+- `draw-es-0067` **Pfannkuchen** (mittel) · richtig auch: Eierkuchen, Crêpe, Crepe · knapp daneben: Pizza, Waffel, Omelett – _„Crêpe“ als richtig gewertet; in Berlin heißt der Berliner auch Pfannkuchen._
+- `draw-es-0071` **Berliner** (schwer) · richtig auch: Krapfen, Kreppel, Berliner Pfannkuchen · knapp daneben: Donut, Muffin, Pfannkuchen – _Regionale Namen (Krapfen, Kreppel, Berliner Pfannkuchen); „Pfannkuchen“ allein ist ein eigener Begriff und nur knapp daneben._
+- `draw-es-0078` **Hähnchen** (mittel) · richtig auch: Brathähnchen, Hühnchen, Hendl, Broiler · knapp daneben: Huhn, Truthahn – _Regionale Namen (Hendl, Broiler) vollständig?_
+
+**Alle Begriffe:**
+
+- `draw-es-0001` **Apfel** (leicht) · richtig auch: Äpfel · knapp daneben: Birne, Tomate, Kirsche
+- `draw-es-0002` **Banane** (leicht) · richtig auch: Bananen · knapp daneben: Gurke, Mond, Zucchini
+- `draw-es-0003` **Birne** (leicht) · richtig auch: Birnen · knapp daneben: Apfel, Glühbirne, Avocado
+- `draw-es-0004` **Kirsche** (leicht) · richtig auch: Kirschen · knapp daneben: Tomate, Apfel, Beere
+- `draw-es-0005` **Erdbeere** (leicht) · richtig auch: Erdbeeren · knapp daneben: Himbeere, Tomate, Kirsche
+- `draw-es-0006` **Weintraube** (leicht) · richtig auch: Weintrauben, Trauben, Traube · knapp daneben: Beeren, Kirschen, Erbsen
+- `draw-es-0007` **Zitrone** (leicht) · richtig auch: Zitronen · knapp daneben: Limette, Orange, Ei
+- `draw-es-0008` **Orange** (leicht) · richtig auch: Orangen, Apfelsine, Apfelsinen · knapp daneben: Mandarine, Zitrone, Ball
+- `draw-es-0009` **Ananas** (leicht) · knapp daneben: Kokosnuss, Mango, Tannenzapfen
+- `draw-es-0010` **Wassermelone** (leicht) · richtig auch: Wassermelonen, Melone, Melonen · knapp daneben: Kürbis, Ball, Kiwi
+- `draw-es-0011` **Karotte** (leicht) · richtig auch: Karotten, Möhre, Möhren, Mohrrübe, Rübe · knapp daneben: Pastinake, Radieschen
+- `draw-es-0012` **Tomate** (leicht) · richtig auch: Tomaten · knapp daneben: Apfel, Kirsche, Paprika
+- `draw-es-0013` **Gurke** (leicht) · richtig auch: Gurken, Salatgurke, Essiggurke · knapp daneben: Zucchini, Banane
+- `draw-es-0014` **Kartoffel** (leicht) · richtig auch: Kartoffeln, Erdapfel · knapp daneben: Stein, Süßkartoffel
+- `draw-es-0015` **Pilz** (leicht) · richtig auch: Pilze, Champignon, Fliegenpilz · knapp daneben: Schirm, Baum
+- `draw-es-0016` **Brot** (leicht) · richtig auch: Brote, Brotlaib, Laib · knapp daneben: Brötchen, Toast, Kuchen
+- `draw-es-0017` **Brezel** (leicht) · richtig auch: Brezeln, Breze, Brezn · knapp daneben: Brot, Croissant, Knoten
+- `draw-es-0018` **Käse** (leicht) · richtig auch: Käsestück · knapp daneben: Butter, Kuchen, Brot
+- `draw-es-0019` **Ei** (leicht) · richtig auch: Eier, Hühnerei · knapp daneben: Spiegelei, Kartoffel, Kugel
+- `draw-es-0020` **Pizza** (leicht) · richtig auch: Pizzen, Pizzas · knapp daneben: Kuchen, Torte, Fladenbrot
+- `draw-es-0021` **Eis** (leicht) · richtig auch: Eiscreme, Eistüte, Speiseeis, Waffeleis · knapp daneben: Kuchen, Fackel, Softeis
+- `draw-es-0022` **Kuchen** (leicht) · knapp daneben: Torte, Pizza, Brot
+- `draw-es-0023` **Torte** (leicht) · richtig auch: Torten, Geburtstagstorte · knapp daneben: Kuchen, Muffin
+- `draw-es-0024` **Lutscher** (leicht) · richtig auch: Lolli, Lollipop · knapp daneben: Bonbon, Eis
+- `draw-es-0025` **Bonbon** (mittel) · richtig auch: Bonbons, Süßigkeit, Süßigkeiten, Zuckerl · knapp daneben: Lutscher, Kaugummi
+- `draw-es-0026` **Schokolade** (leicht) · richtig auch: Schokoladen, Schokoladentafel, Tafel Schokolade · knapp daneben: Waffel, Keks
+- `draw-es-0027` **Keks** (leicht) · richtig auch: Kekse, Plätzchen, Cookie · knapp daneben: Kuchen, Waffel, Taler
+- `draw-es-0028` **Wurst** (leicht) · richtig auch: Würste, Bratwurst, Würstchen, Wiener · knapp daneben: Hotdog, Salami
+- `draw-es-0029` **Hotdog** (mittel) · richtig auch: Hotdogs · knapp daneben: Wurst, Burger, Brötchen
+- `draw-es-0030` **Hamburger** (leicht) · richtig auch: Burger, Cheeseburger · knapp daneben: Sandwich, Brötchen, Hotdog
+- `draw-es-0031` **Pommes** (leicht) · richtig auch: Pommes frites, Fritten, Pommes rot-weiß · knapp daneben: Kartoffel, Chips
+- `draw-es-0032` **Spaghetti** (leicht) · richtig auch: Spagetti, Spaghetti Bolognese · knapp daneben: Nudeln, Pasta, Wurm
+- `draw-es-0033` **Suppe** (mittel) · richtig auch: Suppen, Eintopf · knapp daneben: Topf, Schüssel, Brühe
+- `draw-es-0034` **Salat** (mittel) · richtig auch: Salate · knapp daneben: Kohl, Gemüse, Kraut
+- `draw-es-0035` **Sandwich** (mittel) · richtig auch: Sandwiches, Sandwichs, Stulle, Butterbrot · knapp daneben: Toast, Hamburger, Brot
+- `draw-es-0036` **Croissant** (mittel) · richtig auch: Croissants, Hörnchen · knapp daneben: Brezel, Brötchen, Mond
+- `draw-es-0038` **Popcorn** (mittel) · knapp daneben: Kino, Mais, Watte
+- `draw-es-0040` **Zwiebel** (mittel) · richtig auch: Zwiebeln · knapp daneben: Knoblauch, Lauch
+- `draw-es-0041` **Knoblauch** (mittel) · richtig auch: Knoblauchzehe, Knolle Knoblauch · knapp daneben: Zwiebel, Vampir
+- `draw-es-0042` **Paprika** (mittel) · richtig auch: Paprikas, Paprikaschote · knapp daneben: Tomate, Peperoni, Chili
+- `draw-es-0043` **Brokkoli** (mittel) · richtig auch: Broccoli · knapp daneben: Blumenkohl, Baum
+- `draw-es-0044` **Kürbis** (mittel) · richtig auch: Kürbisse · knapp daneben: Melone, Halloween, Tomate
+- `draw-es-0045` **Erdnuss** (mittel) · richtig auch: Erdnüsse · knapp daneben: Nuss, Walnuss, Kartoffel
+- `draw-es-0046` **Walnuss** (mittel) · richtig auch: Walnüsse, Nuss, Nüsse · knapp daneben: Erdnuss, Gehirn
+- `draw-es-0047` **Kokosnuss** (mittel) · richtig auch: Kokosnüsse, Kokos · knapp daneben: Nuss, Ananas, Ball
+- `draw-es-0048` **Avocado** (mittel) · richtig auch: Avocados · knapp daneben: Birne, Ei, Gurke
+- `draw-es-0049` **Kiwi** (mittel) · richtig auch: Kiwis · knapp daneben: Kartoffel, Ei, Vogel
+- `draw-es-0050` **Pfirsich** (mittel) · richtig auch: Pfirsiche · knapp daneben: Aprikose, Apfel, Nektarine
+- `draw-es-0051` **Honig** (mittel) · richtig auch: Honigglas, Bienenhonig · knapp daneben: Marmelade, Biene
+- `draw-es-0052` **Marmelade** (mittel) · richtig auch: Marmeladen, Konfitüre · knapp daneben: Honig, Nutella
+- `draw-es-0053` **Butter** (mittel) · knapp daneben: Käse, Margarine
+- `draw-es-0054` **Milch** (leicht) · richtig auch: Milchtüte, Milchflasche · knapp daneben: Joghurt, Sahne
+- `draw-es-0055` **Kaffee** (leicht) · richtig auch: Kaffeetasse, Tasse Kaffee · knapp daneben: Tee, Kakao, Tasse
+- `draw-es-0056` **Tee** (mittel) · richtig auch: Teetasse, Tasse Tee, Teebeutel · knapp daneben: Kaffee, Kakao
+- `draw-es-0057` **Bier** (leicht) · richtig auch: Biere, Bierglas, Maß · knapp daneben: Wein, Sekt, Limo
+- `draw-es-0058` **Wein** (mittel) · richtig auch: Weine, Rotwein, Weißwein, Weinglas · knapp daneben: Sekt, Bier, Traube
+- `draw-es-0059` **Saft** (mittel) · richtig auch: Säfte, Orangensaft, Apfelsaft · knapp daneben: Limonade, Wasser
+- `draw-es-0060` **Limonade** (mittel) · richtig auch: Limonaden, Limo · knapp daneben: Saft, Cola, Zitrone
+- `draw-es-0061` **Cocktail** (mittel) · richtig auch: Cocktails · knapp daneben: Saft, Wein, Limonade
+- `draw-es-0062` **Sushi** (mittel) · richtig auch: Sushis · knapp daneben: Reis, Fisch, Maki
+- `draw-es-0063` **Reis** (mittel) · richtig auch: Reiskörner · knapp daneben: Nudeln, Sushi
+- `draw-es-0064` **Nudeln** (mittel) · richtig auch: Nudel, Pasta · knapp daneben: Spaghetti, Reis, Spätzle
+- `draw-es-0065` **Döner** (mittel) · richtig auch: Döner Kebab, Dönerkebab, Kebab · knapp daneben: Hamburger, Pizza, Dürüm
+- `draw-es-0066` **Taco** (mittel) · richtig auch: Tacos · knapp daneben: Burrito, Sandwich
+- `draw-es-0068` **Waffel** (mittel) · richtig auch: Waffeln · knapp daneben: Keks, Gitter, Pfannkuchen
+- `draw-es-0069` **Muffin** (mittel) · richtig auch: Muffins, Cupcake, Cupcakes · knapp daneben: Kuchen, Torte
+- `draw-es-0070` **Donut** (mittel) · richtig auch: Donuts, Doughnut · knapp daneben: Bagel, Reifen, Berliner
+- `draw-es-0072` **Lebkuchen** (schwer) · richtig auch: Lebkuchenherz, Lebkuchenmann · knapp daneben: Keks, Herz
+- `draw-es-0073` **Spiegelei** (mittel) · richtig auch: Spiegeleier · knapp daneben: Ei, Rührei, Sonne
+- `draw-es-0074` **Spieß** (schwer) · richtig auch: Spieße, Grillspieß, Schaschlik · knapp daneben: Wurst, Pfeil
+- `draw-es-0075` **Fondue** (schwer) · richtig auch: Fondues, Käsefondue · knapp daneben: Topf, Suppe, Raclette
+- `draw-es-0076` **Schnitzel** (mittel) · richtig auch: Wiener Schnitzel · knapp daneben: Steak, Fleisch
+- `draw-es-0077` **Steak** (mittel) · richtig auch: Steaks · knapp daneben: Schnitzel, Fleisch, Burger
+- `draw-es-0079` **Fischstäbchen** (schwer) · knapp daneben: Fisch, Pommes
+- `draw-es-0080` **Gummibärchen** (mittel) · richtig auch: Gummibär, Gummibären · knapp daneben: Bär, Teddy, Bonbon
+- `draw-es-0081` **Zuckerwatte** (mittel) · knapp daneben: Wolke, Eis, Watte
+- `draw-es-0082` **Kaugummi** (mittel) · richtig auch: Kaugummis · knapp daneben: Bonbon, Blase, Luftballon
+- `draw-es-0083` **Nutella** (mittel) · richtig auch: Nutellaglas, Nussnougatcreme, Schokocreme · knapp daneben: Marmelade, Honig
+- `draw-es-0084` **Müsli** (mittel) · richtig auch: Müslis, Müslischale, Schüssel Müsli · knapp daneben: Cornflakes, Haferflocken, Suppe
+- `draw-es-0085` **Joghurt** (mittel) · richtig auch: Joghurts, Jogurt · knapp daneben: Milch, Quark, Pudding
+- `draw-es-0086` **Pudding** (mittel) · richtig auch: Puddings · knapp daneben: Wackelpudding, Götterspeise, Kuchen
+- `draw-es-0087` **Wackelpudding** (schwer) · richtig auch: Götterspeise, Wackelpeter · knapp daneben: Pudding, Gelee
+- `draw-es-0088` **Ketchup** (mittel) · richtig auch: Ketschup, Tomatenketchup · knapp daneben: Senf, Mayo, Soße
+- `draw-es-0089` **Senf** (schwer) · richtig auch: Senftube, Mostrich · knapp daneben: Ketchup, Mayo
+- `draw-es-0090` **Salz** (mittel) · richtig auch: Salzstreuer · knapp daneben: Pfeffer, Zucker
+- `draw-es-0091` **Pfeffer** (schwer) · richtig auch: Pfefferstreuer, Pfeffermühle · knapp daneben: Salz, Chili
+- `draw-es-0092` **Zucker** (mittel) · richtig auch: Zuckerwürfel, Würfelzucker · knapp daneben: Salz, Würfel
+- `draw-es-0093` **Peperoni** (mittel) · richtig auch: Peperonis, Chili, Chilischote, Pfefferoni · knapp daneben: Paprika, Karotte
+- `draw-es-0094` **Spargel** (schwer) · richtig auch: Spargelstange, Spargelstangen · knapp daneben: Lauch, Bohne
+- `draw-es-0095` **Erbse** (mittel) · richtig auch: Erbsen, Erbsenschote · knapp daneben: Bohne, Bohnen, Linse
+- `draw-es-0096` **Radieschen** (schwer) · knapp daneben: Rübe, Rote Bete, Kirsche
+- `draw-es-0097` **Aubergine** (schwer) · richtig auch: Auberginen, Melanzani · knapp daneben: Zucchini, Gurke, Paprika
+- `draw-es-0098` **Artischocke** (schwer) · richtig auch: Artischocken · knapp daneben: Kaktus, Tannenzapfen, Kohl
+- `draw-es-0099` **Sauerkraut** (schwer) · knapp daneben: Kraut, Kohl, Spaghetti
+- `draw-es-0100` **Raclette** (schwer) · richtig auch: Raclettes · knapp daneben: Fondue, Grill, Käse
+- `draw-es-0101` **Lakritz** (schwer) · richtig auch: Lakritze, Lakritzschnecke · knapp daneben: Bonbon, Schnecke
+
+## Berufe & Figuren (`berufe`, 84 Begriffe: 20 leicht, 49 mittel, 15 schwer)
+
+**Unsicher:**
+
+- `draw-be-0043` **Detektiv** (mittel) · richtig auch: Detektivin, Detektive, Privatdetektiv, Sherlock Holmes · knapp daneben: Polizist, Spion – _„Sherlock Holmes“ als richtig gewertet._
+- `draw-be-0071` **Kassierer** (mittel) · richtig auch: Kassiererin, Verkäufer, Verkäuferin · knapp daneben: Kellner, Bankkaufmann – _„Verkäufer“ als richtig gewertet._
+- `draw-be-0077` **Weihnachtsmann** (leicht) · richtig auch: Nikolaus, Santa Claus · knapp daneben: Zwerg, Opa – _„Nikolaus“ als richtig gewertet._
+- `draw-be-0082` **Superheld** (mittel) · richtig auch: Superhelden, Superman, Superheldin · knapp daneben: Batman, Held – _„Superman“ als richtig gewertet, „Batman“ nur knapp daneben – einheitlich?_
+
+**Alle Begriffe:**
+
+- `draw-be-0001` **Arzt** (leicht) · richtig auch: Ärzte, Ärztin, Doktor, Doktorin, Hausarzt · knapp daneben: Krankenschwester, Zahnarzt, Sanitäter
+- `draw-be-0002` **Polizist** (leicht) · richtig auch: Polizisten, Polizistin, Polizei, Polizeibeamter, Schutzmann · knapp daneben: Detektiv, Soldat, Feuerwehrmann
+- `draw-be-0003` **Feuerwehrmann** (leicht) · richtig auch: Feuerwehrleute, Feuerwehrfrau, Feuerwehr, Feuerwehrmänner · knapp daneben: Polizist, Rettungssanitäter
+- `draw-be-0004` **Koch** (leicht) · richtig auch: Köchin, Köche, Chefkoch · knapp daneben: Bäcker, Kellner, Konditor
+- `draw-be-0005` **Bäcker** (leicht) · richtig auch: Bäckerin, Bäckerei · knapp daneben: Koch, Konditor, Metzger
+- `draw-be-0006` **Lehrer** (leicht) · richtig auch: Lehrerin, Lehrkraft · knapp daneben: Professor, Schüler, Erzieher
+- `draw-be-0007` **Pilot** (leicht) · richtig auch: Pilotin, Piloten, Flugkapitän · knapp daneben: Stewardess, Astronaut, Kapitän
+- `draw-be-0008` **Astronaut** (leicht) · richtig auch: Astronautin, Astronauten, Raumfahrer, Kosmonaut · knapp daneben: Pilot, Alien
+- `draw-be-0009` **Clown** (leicht) · richtig auch: Clowns, Clownin · knapp daneben: Zauberer, Pantomime, Narr
+- `draw-be-0010` **Zauberer** (leicht) · richtig auch: Zauberin, Magier, Zauberkünstler, Hexer · knapp daneben: Hexe, Clown, Wizard
+- `draw-be-0011` **Hexe** (leicht) · richtig auch: Hexen · knapp daneben: Zauberer, Fee, Oma
+- `draw-be-0012` **Pirat** (leicht) · richtig auch: Piraten, Seeräuber · knapp daneben: Kapitän, Matrose, Räuber
+- `draw-be-0013` **Ritter** (leicht) · knapp daneben: Soldat, Prinz, König
+- `draw-be-0014` **König** (leicht) · richtig auch: Könige, Königin, Kaiser · knapp daneben: Prinz, Prinzessin, Krone
+- `draw-be-0015` **Prinzessin** (leicht) · richtig auch: Prinzessinnen, Prinz · knapp daneben: Königin, Fee, Braut
+- `draw-be-0016` **Bauer** (leicht) · richtig auch: Bäuerin, Landwirt, Landwirtin, Bauern · knapp daneben: Gärtner, Cowboy
+- `draw-be-0017` **Gärtner** (mittel) · richtig auch: Gärtnerin · knapp daneben: Bauer, Förster, Landwirt
+- `draw-be-0018` **Maler** (mittel) · richtig auch: Malerin, Künstler, Künstlerin, Kunstmaler · knapp daneben: Anstreicher, Zeichner
+- `draw-be-0019` **Anstreicher** (schwer) · richtig auch: Anstreicherin, Malermeister · knapp daneben: Maler, Handwerker
+- `draw-be-0020` **Fotograf** (mittel) · richtig auch: Fotografin, Fotografen · knapp daneben: Kameramann, Reporter, Tourist
+- `draw-be-0021` **Friseur** (mittel) · richtig auch: Friseurin, Frisör, Frisörin, Coiffeur, Friseuse · knapp daneben: Barbier, Kosmetikerin
+- `draw-be-0022` **Zahnarzt** (mittel) · richtig auch: Zahnärztin, Zahnärzte · knapp daneben: Arzt, Dentist
+- `draw-be-0023` **Tierarzt** (mittel) · richtig auch: Tierärztin, Tierärzte, Veterinär · knapp daneben: Arzt, Bauer, Zoowärter
+- `draw-be-0024` **Krankenschwester** (mittel) · richtig auch: Krankenpfleger, Pflegerin, Pfleger, Pflegekraft · knapp daneben: Arzt, Ärztin
+- `draw-be-0025` **Sanitäter** (mittel) · richtig auch: Rettungssanitäter, Notfallsanitäter, Rettungsdienst · knapp daneben: Arzt, Feuerwehrmann
+- `draw-be-0026` **Briefträger** (mittel) · richtig auch: Briefträgerin, Postbote, Postbotin, Postler, Zusteller · knapp daneben: Bote, Kurier, Paketbote
+- `draw-be-0027` **Müllmann** (mittel) · richtig auch: Müllmänner, Müllabfuhr, Müllwerker · knapp daneben: Straßenkehrer, Hausmeister
+- `draw-be-0028` **Bauarbeiter** (mittel) · richtig auch: Bauarbeiterin · knapp daneben: Maurer, Handwerker, Architekt
+- `draw-be-0029` **Maurer** (schwer) · richtig auch: Maurerin · knapp daneben: Bauarbeiter, Handwerker
+- `draw-be-0030` **Schornsteinfeger** (mittel) · richtig auch: Schornsteinfegerin, Kaminkehrer, Rauchfangkehrer · knapp daneben: Dachdecker, Bauarbeiter
+- `draw-be-0031` **Elektriker** (mittel) · richtig auch: Elektrikerin, Elektroinstallateur · knapp daneben: Klempner, Handwerker
+- `draw-be-0032` **Klempner** (schwer) · richtig auch: Klempnerin, Installateur, Sanitärinstallateur · knapp daneben: Elektriker, Handwerker
+- `draw-be-0033` **Tischler** (mittel) · richtig auch: Tischlerin, Schreiner, Schreinerin · knapp daneben: Zimmermann, Handwerker
+- `draw-be-0034` **Mechaniker** (mittel) · richtig auch: Mechanikerin, Automechaniker, KFZ-Mechaniker, Kfz-Mechatroniker · knapp daneben: Elektriker, Ingenieur
+- `draw-be-0035` **Taxifahrer** (mittel) · richtig auch: Taxifahrerin, Taxi, Chauffeur · knapp daneben: Busfahrer, Fahrer
+- `draw-be-0036` **Busfahrer** (mittel) · richtig auch: Busfahrerin · knapp daneben: Taxifahrer, Lokführer
+- `draw-be-0037` **Lokführer** (mittel) · richtig auch: Lokführerin, Lokomotivführer, Zugführer · knapp daneben: Busfahrer, Schaffner
+- `draw-be-0038` **Kapitän** (mittel) · richtig auch: Kapitänin, Kapitäne · knapp daneben: Matrose, Pirat, Pilot
+- `draw-be-0039` **Matrose** (mittel) · richtig auch: Matrosen, Seemann, Seeleute · knapp daneben: Kapitän, Pirat
+- `draw-be-0040` **Kellner** (mittel) · richtig auch: Kellnerin, Bedienung, Ober, Servicekraft · knapp daneben: Koch, Barkeeper
+- `draw-be-0041` **Barkeeper** (mittel) · richtig auch: Barkeeperin, Barmann, Barfrau, Bartender · knapp daneben: Kellner, Wirt
+- `draw-be-0042` **Metzger** (mittel) · richtig auch: Metzgerin, Fleischer, Fleischerin, Schlachter · knapp daneben: Koch, Bäcker
+- `draw-be-0044` **Spion** (mittel) · richtig auch: Spionin, Agent, Agentin, Geheimagent · knapp daneben: Detektiv, Dieb
+- `draw-be-0045` **Dieb** (mittel) · richtig auch: Diebin, Räuber, Einbrecher, Gauner · knapp daneben: Pirat, Polizist
+- `draw-be-0046` **Richter** (mittel) · richtig auch: Richterin · knapp daneben: Anwalt, Polizist
+- `draw-be-0047` **Anwalt** (schwer) · richtig auch: Anwältin, Rechtsanwalt, Rechtsanwältin, Jurist · knapp daneben: Richter, Notar
+- `draw-be-0048` **Soldat** (mittel) · richtig auch: Soldatin, Soldaten, Krieger · knapp daneben: Ritter, Polizist
+- `draw-be-0049` **Cowboy** (mittel) · richtig auch: Cowboys, Cowgirl · knapp daneben: Sheriff, Bauer, Indianer
+- `draw-be-0050` **Sheriff** (mittel) · richtig auch: Sheriffs · knapp daneben: Cowboy, Polizist
+- `draw-be-0051` **Fußballer** (mittel) · richtig auch: Fußballspieler, Fußballspielerin, Kicker · knapp daneben: Torwart, Schiedsrichter
+- `draw-be-0052` **Torwart** (mittel) · richtig auch: Torhüter, Torhüterin, Tormann, Keeper · knapp daneben: Fußballer, Schiedsrichter
+- `draw-be-0053` **Schiedsrichter** (mittel) · richtig auch: Schiedsrichterin, Schiri, Referee · knapp daneben: Trainer, Fußballer
+- `draw-be-0054` **Trainer** (schwer) · richtig auch: Trainerin, Coach · knapp daneben: Schiedsrichter, Lehrer
+- `draw-be-0055` **Sänger** (mittel) · richtig auch: Sängerin, Popstar, Rockstar · knapp daneben: Musiker, Moderator
+- `draw-be-0056` **Musiker** (mittel) · richtig auch: Musikerin, Musikant · knapp daneben: Sänger, Dirigent
+- `draw-be-0057` **Dirigent** (schwer) · richtig auch: Dirigentin · knapp daneben: Musiker, Zauberer
+- `draw-be-0058` **Tänzer** (mittel) · richtig auch: Tänzerin, Ballerina, Balletttänzer · knapp daneben: Sänger, Turner
+- `draw-be-0059` **Schauspieler** (schwer) · richtig auch: Schauspielerin, Darsteller · knapp daneben: Regisseur, Sänger
+- `draw-be-0060` **Regisseur** (schwer) · richtig auch: Regisseurin · knapp daneben: Kameramann, Schauspieler
+- `draw-be-0061` **Reporter** (schwer) · richtig auch: Reporterin, Journalist, Journalistin · knapp daneben: Fotograf, Moderator
+- `draw-be-0062` **Wissenschaftler** (mittel) · richtig auch: Wissenschaftlerin, Forscher, Forscherin, Chemiker · knapp daneben: Professor, Erfinder, Arzt
+- `draw-be-0063` **Erfinder** (schwer) · richtig auch: Erfinderin · knapp daneben: Wissenschaftler, Ingenieur
+- `draw-be-0064` **Archäologe** (schwer) · richtig auch: Archäologin · knapp daneben: Forscher, Bauarbeiter
+- `draw-be-0065` **Taucher** (mittel) · richtig auch: Taucherin, Tiefseetaucher · knapp daneben: Schwimmer, Astronaut
+- `draw-be-0066` **Förster** (schwer) · richtig auch: Försterin, Jäger · knapp daneben: Gärtner, Holzfäller
+- `draw-be-0067` **Holzfäller** (mittel) · richtig auch: Holzfällerin · knapp daneben: Förster, Tischler
+- `draw-be-0068` **Imker** (schwer) · richtig auch: Imkerin, Bienenzüchter · knapp daneben: Bauer, Astronaut
+- `draw-be-0069` **Bergsteiger** (mittel) · richtig auch: Bergsteigerin, Kletterer · knapp daneben: Wanderer, Skifahrer
+- `draw-be-0070` **Bibliothekar** (schwer) · richtig auch: Bibliothekarin · knapp daneben: Lehrer, Verkäufer
+- `draw-be-0072` **Hausmeister** (schwer) · richtig auch: Hausmeisterin, Hauswart · knapp daneben: Handwerker, Müllmann
+- `draw-be-0073` **Babysitter** (mittel) · richtig auch: Babysitterin, Kindermädchen, Nanny · knapp daneben: Erzieher, Mutter
+- `draw-be-0074` **Erzieher** (mittel) · richtig auch: Erzieherin, Kindergärtner, Kindergärtnerin · knapp daneben: Lehrer, Babysitter
+- `draw-be-0075` **Zoowärter** (mittel) · richtig auch: Zoowärterin, Tierpfleger, Tierpflegerin · knapp daneben: Tierarzt, Förster
+- `draw-be-0076` **Schäfer** (mittel) · richtig auch: Schäferin, Hirte, Hirtin · knapp daneben: Bauer, Cowboy
+- `draw-be-0078` **Osterhase** (leicht) · richtig auch: Osterhasen · knapp daneben: Hase, Kaninchen
+- `draw-be-0079` **Vampir** (mittel) · richtig auch: Vampire, Dracula · knapp daneben: Fledermaus, Zombie
+- `draw-be-0080` **Gespenst** (leicht) · richtig auch: Gespenster, Geist, Geister · knapp daneben: Mumie, Engel
+- `draw-be-0081` **Engel** (leicht) · richtig auch: Schutzengel · knapp daneben: Fee, Gespenst
+- `draw-be-0083` **Meerjungfrau** (mittel) · richtig auch: Meerjungfrauen, Nixe, Arielle · knapp daneben: Fisch, Prinzessin
+- `draw-be-0084` **Mumie** (mittel) · richtig auch: Mumien · knapp daneben: Gespenst, Zombie, Pharao
+
+## Freizeit, Orte & Fahrzeuge (`freizeit`, 117 Begriffe: 31 leicht, 78 mittel, 8 schwer)
+
+**Unsicher:**
+
+- `draw-fr-0003` **Tischtennis** (mittel) · richtig auch: Pingpong, Ping-Pong · knapp daneben: Tennis, Federball – _„Pingpong“ als richtig gewertet._
+- `draw-fr-0019` **Bowling** (mittel) · richtig auch: Kegeln, Bowlingkugel · knapp daneben: Billard, Boccia – _„Kegeln“ als richtig gewertet._
+- `draw-fr-0022` **Karate** (schwer) · richtig auch: Kampfsport, Judo · knapp daneben: Boxen, Taekwondo – _„Judo“ und „Kampfsport“ als richtig gewertet – vielleicht zu großzügig._
+- `draw-fr-0117` **Oktoberfest** (schwer) · richtig auch: Wiesn · knapp daneben: Bier, Volksfest, Kirmes – _„Wiesn“ als richtig gewertet._
+
+**Alle Begriffe:**
+
+- `draw-fr-0001` **Fußball** (leicht) · richtig auch: Fußballspielen, Kicken · knapp daneben: Handball, Ball, Tor
+- `draw-fr-0002` **Tennis** (leicht) · richtig auch: Tennisspielen, Tennisschläger · knapp daneben: Federball, Badminton, Tischtennis
+- `draw-fr-0004` **Basketball** (leicht) · richtig auch: Basketballkorb, Korbball · knapp daneben: Fußball, Volleyball
+- `draw-fr-0005` **Schwimmen** (leicht) · richtig auch: Schwimmer, Schwimmerin, Baden · knapp daneben: Tauchen, Surfen
+- `draw-fr-0006` **Tauchen** (mittel) · richtig auch: Schnorcheln · knapp daneben: Taucher, Schwimmen, Fischen
+- `draw-fr-0007` **Surfen** (mittel) · richtig auch: Surfer, Wellenreiten, Surfbrett · knapp daneben: Segeln, Skateboard
+- `draw-fr-0008` **Skifahren** (leicht) · richtig auch: Ski, Skier, Skifahrer, Skilaufen, Schifahren · knapp daneben: Snowboard, Langlauf, Rodeln
+- `draw-fr-0009` **Snowboard** (mittel) · richtig auch: Snowboarden, Snowboarder · knapp daneben: Skifahren, Skateboard, Surfen
+- `draw-fr-0010` **Schlittschuhlaufen** (mittel) · richtig auch: Schlittschuh, Schlittschuhe, Eislaufen, Eiskunstlauf · knapp daneben: Rollschuh, Eishockey
+- `draw-fr-0011` **Schlitten** (leicht) · richtig auch: Schlitten fahren, Rodeln, Rodel, Schlittenfahren · knapp daneben: Ski, Bob
+- `draw-fr-0012` **Angeln** (mittel) · richtig auch: Angler, Angel, Fischen · knapp daneben: Tauchen, Jagen
+- `draw-fr-0013` **Reiten** (mittel) · richtig auch: Reiter, Reiterin, Pferd reiten · knapp daneben: Pferd, Cowboy
+- `draw-fr-0014` **Radfahren** (mittel) · richtig auch: Fahrradfahren, Radfahrer, Radeln · knapp daneben: Fahrrad, Motorrad
+- `draw-fr-0015` **Joggen** (mittel) · richtig auch: Jogger, Laufen, Rennen, Läufer · knapp daneben: Wandern, Marathon
+- `draw-fr-0016` **Wandern** (mittel) · richtig auch: Wanderer, Wanderung · knapp daneben: Joggen, Bergsteigen, Spazieren
+- `draw-fr-0017` **Klettern** (mittel) · richtig auch: Kletterer, Bergsteigen, Bouldern · knapp daneben: Wandern, Leiter
+- `draw-fr-0018` **Golf** (mittel) · richtig auch: Golfen, Golfspielen, Golfschläger · knapp daneben: Hockey, Minigolf
+- `draw-fr-0020` **Billard** (schwer) · richtig auch: Billardtisch, Pool · knapp daneben: Bowling, Snooker
+- `draw-fr-0021` **Boxen** (mittel) · richtig auch: Boxer, Boxhandschuhe · knapp daneben: Kampf, Karate
+- `draw-fr-0023` **Yoga** (mittel) · richtig auch: Yogaübung · knapp daneben: Turnen, Meditation, Gymnastik
+- `draw-fr-0024` **Gewichtheben** (mittel) · richtig auch: Hanteln, Hantel, Krafttraining, Gewichtheber · knapp daneben: Fitness, Turnen
+- `draw-fr-0025` **Fallschirmspringen** (schwer) · richtig auch: Fallschirm, Fallschirmspringer · knapp daneben: Paragliding, Drachenfliegen
+- `draw-fr-0026` **Bungeejumping** (schwer) · richtig auch: Bungee, Bungee-Springen, Bungeesprung · knapp daneben: Fallschirmspringen, Klippenspringen
+- `draw-fr-0027` **Zelten** (mittel) · richtig auch: Camping, Zeltlager · knapp daneben: Picknick, Wandern
+- `draw-fr-0028` **Picknick** (mittel) · richtig auch: Picknickdecke, Picknicken · knapp daneben: Grillen, Zelten
+- `draw-fr-0029` **Grillen** (mittel) · richtig auch: Grill, Barbecue, Grillparty · knapp daneben: Kochen, Lagerfeuer
+- `draw-fr-0030` **Lagerfeuer** (mittel) · richtig auch: Feuer, Lagerfeuerplatz · knapp daneben: Grillen, Kamin
+- `draw-fr-0031` **Kochen** (mittel) · richtig auch: am Herd kochen · knapp daneben: Koch, Backen, Grillen
+- `draw-fr-0032` **Backen** (mittel) · richtig auch: Kuchen backen, Plätzchen backen · knapp daneben: Bäcker, Kochen
+- `draw-fr-0033` **Lesen** (mittel) · richtig auch: Leser, Buch lesen · knapp daneben: Schreiben, Lernen
+- `draw-fr-0034` **Schlafen** (leicht) · richtig auch: Schlaf, Nickerchen · knapp daneben: Bett, Träumen, Gähnen
+- `draw-fr-0035` **Tanzen** (mittel) · richtig auch: Tanz, Disco · knapp daneben: Tänzer, Tänzerin, Singen, Springen
+- `draw-fr-0036` **Singen** (mittel) · richtig auch: Gesang, Karaoke · knapp daneben: Sänger, Tanzen, Schreien
+- `draw-fr-0037` **Fotografieren** (mittel) · richtig auch: Foto, Fotos · knapp daneben: Fotograf, Fotografin, Filmen, Kamera
+- `draw-fr-0038` **Malen** (mittel) · richtig auch: Zeichnen · knapp daneben: Maler, Malerin, Schreiben, Basteln
+- `draw-fr-0039` **Gärtnern** (schwer) · richtig auch: Gartenarbeit, Garten · knapp daneben: Pflanzen, Gießen
+- `draw-fr-0040` **Einkaufen** (mittel) · richtig auch: Shopping, Einkauf, Shoppen · knapp daneben: Kaufen, Supermarkt
+- `draw-fr-0041` **Staubsaugen** (mittel) · richtig auch: Saugen · knapp daneben: Staubsauger, Putzen, Fegen
+- `draw-fr-0042` **Zähneputzen** (mittel) · knapp daneben: Zahnbürste, Duschen, Waschen
+- `draw-fr-0043` **Niesen** (schwer) · richtig auch: Hatschi, Schnupfen · knapp daneben: Husten, Gähnen
+- `draw-fr-0044` **Gähnen** (schwer) · richtig auch: Müde, Müdigkeit · knapp daneben: Schlafen, Schreien
+- `draw-fr-0045` **Weinen** (mittel) · richtig auch: Tränen, Heulen · knapp daneben: Lachen, Regen
+- `draw-fr-0046` **Lachen** (mittel) · richtig auch: Lächeln, Gelächter · knapp daneben: Weinen, Freude
+- `draw-fr-0047` **Kino** (leicht) · richtig auch: Kinosaal, Film, Filme · knapp daneben: Fernsehen, Theater
+- `draw-fr-0048` **Theater** (mittel) · richtig auch: Bühne, Theaterstück · knapp daneben: Kino, Oper
+- `draw-fr-0049` **Zirkus** (mittel) · richtig auch: Zirkuszelt · knapp daneben: Zelt, Zoo, Clown
+- `draw-fr-0050` **Zoo** (mittel) · richtig auch: Tiergarten, Tierpark · knapp daneben: Zirkus, Bauernhof
+- `draw-fr-0051` **Bauernhof** (mittel) · richtig auch: Hof, Farm · knapp daneben: Zoo, Stall, Scheune
+- `draw-fr-0052` **Schloss** (leicht) · richtig auch: Schlösser, Burg, Burgen · knapp daneben: Palast, Turm
+- `draw-fr-0053` **Kirche** (leicht) · richtig auch: Kirchen, Kapelle · knapp daneben: Dom, Turm, Moschee
+- `draw-fr-0054` **Insel** (leicht) · richtig auch: Inseln, einsame Insel · knapp daneben: Strand, Palme
+- `draw-fr-0055` **Strand** (leicht) · richtig auch: Strände, Sandstrand · knapp daneben: Meer, Insel, Wüste
+- `draw-fr-0056` **Berg** (leicht) · richtig auch: Berge, Gebirge · knapp daneben: Hügel, Vulkan, Pyramide
+- `draw-fr-0057` **Vulkan** (leicht) · richtig auch: Vulkane, Vulkanausbruch · knapp daneben: Berg, Feuer
+- `draw-fr-0058` **Wüste** (mittel) · richtig auch: Wüsten, Sahara · knapp daneben: Strand, Düne
+- `draw-fr-0059` **Wasserfall** (mittel) · richtig auch: Wasserfälle · knapp daneben: Fluss, Dusche
+- `draw-fr-0060` **Regenbogen** (leicht) · richtig auch: Regenbögen · knapp daneben: Brücke, Bogen
+- `draw-fr-0061` **Wolke** (leicht) · richtig auch: Wolken · knapp daneben: Nebel, Schaf, Watte
+- `draw-fr-0062` **Blitz** (leicht) · richtig auch: Blitze, Gewitter, Donner · knapp daneben: Zickzack, Strom
+- `draw-fr-0063` **Regen** (leicht) · richtig auch: Regentropfen, Regenwetter · knapp daneben: Schnee, Dusche, Tränen
+- `draw-fr-0064` **Schnee** (leicht) · richtig auch: Schneeflocke, Schneeflocken, Schneefall · knapp daneben: Regen, Eis
+- `draw-fr-0065` **Tornado** (mittel) · richtig auch: Wirbelsturm, Tornados, Windhose · knapp daneben: Sturm, Wind, Strudel
+- `draw-fr-0066` **Fluss** (mittel) · richtig auch: Flüsse, Bach · knapp daneben: See, Meer, Straße
+- `draw-fr-0067` **Brücke** (leicht) · richtig auch: Brücken · knapp daneben: Regenbogen, Tunnel
+- `draw-fr-0068` **Tunnel** (mittel) · knapp daneben: Höhle, Brücke
+- `draw-fr-0069` **Höhle** (mittel) · richtig auch: Höhlen · knapp daneben: Tunnel, Berg
+- `draw-fr-0070` **Pyramide** (leicht) · richtig auch: Pyramiden · knapp daneben: Dreieck, Zelt, Berg
+- `draw-fr-0071` **Palme** (leicht) · richtig auch: Palmen · knapp daneben: Baum, Insel, Ananas
+- `draw-fr-0072` **Kaktus** (leicht) · richtig auch: Kakteen, Kaktusse · knapp daneben: Gurke, Baum
+- `draw-fr-0073` **Blume** (leicht) · richtig auch: Blumen, Blüte · knapp daneben: Rose, Tulpe, Sonnenblume
+- `draw-fr-0074` **Rose** (mittel) · richtig auch: Rosen · knapp daneben: Blume, Tulpe
+- `draw-fr-0075` **Sonnenblume** (mittel) · richtig auch: Sonnenblumen · knapp daneben: Blume, Sonne
+- `draw-fr-0076` **Tannenbaum** (leicht) · richtig auch: Weihnachtsbaum, Christbaum, Tanne · knapp daneben: Baum, Dreieck
+- `draw-fr-0077` **Spielplatz** (mittel) · richtig auch: Spielplätze · knapp daneben: Park, Rutsche, Schaukel
+- `draw-fr-0078` **Rutsche** (mittel) · richtig auch: Rutschen, Wasserrutsche · knapp daneben: Schaukel, Treppe
+- `draw-fr-0079` **Schaukel** (mittel) · richtig auch: Schaukeln · knapp daneben: Rutsche, Wippe
+- `draw-fr-0080` **Karussell** (mittel) · richtig auch: Karussells, Kinderkarussell · knapp daneben: Riesenrad, Kreisel
+- `draw-fr-0081` **Riesenrad** (mittel) · richtig auch: Riesenräder · knapp daneben: Rad, Karussell, Uhr
+- `draw-fr-0082` **Achterbahn** (mittel) · richtig auch: Achterbahnen · knapp daneben: Bahn, Zug, Looping
+- `draw-fr-0083` **Schwimmbad** (mittel) · richtig auch: Freibad, Hallenbad, Pool · knapp daneben: Badewanne, See
+- `draw-fr-0084` **Bahnhof** (mittel) · richtig auch: Bahnhöfe, Bahnsteig · knapp daneben: Zug, Haltestelle
+- `draw-fr-0085` **Flughafen** (mittel) · richtig auch: Flughäfen, Airport · knapp daneben: Flugzeug, Bahnhof
+- `draw-fr-0086` **Krankenhaus** (mittel) · richtig auch: Krankenhäuser, Klinik, Hospital · knapp daneben: Arzt, Apotheke
+- `draw-fr-0087` **Supermarkt** (mittel) · richtig auch: Supermärkte, Laden, Geschäft · knapp daneben: Einkaufen, Kiosk
+- `draw-fr-0088` **Bibliothek** (mittel) · richtig auch: Bücherei, Bibliotheken · knapp daneben: Buch, Schule, Regal
+- `draw-fr-0089` **Schule** (leicht) · richtig auch: Schulen, Klassenzimmer · knapp daneben: Lehrer, Universität
+- `draw-fr-0090` **Zug** (leicht) · richtig auch: Züge, Eisenbahn, Bahn, Lok, Lokomotive · knapp daneben: Straßenbahn, U-Bahn
+- `draw-fr-0091` **Flugzeug** (leicht) · richtig auch: Flugzeuge, Flieger · knapp daneben: Hubschrauber, Vogel, Rakete
+- `draw-fr-0092` **Hubschrauber** (mittel) · richtig auch: Helikopter · knapp daneben: Flugzeug, Libelle
+- `draw-fr-0093` **Schiff** (leicht) · richtig auch: Schiffe, Dampfer · knapp daneben: Boot, U-Boot, Segelboot
+- `draw-fr-0094` **Boot** (leicht) · richtig auch: Boote, Ruderboot, Segelboot · knapp daneben: Schiff, Kanu
+- `draw-fr-0095` **U-Boot** (mittel) · richtig auch: U-Boote, Unterseeboot · knapp daneben: Schiff, Wal
+- `draw-fr-0096` **Bus** (leicht) · richtig auch: Busse, Omnibus, Linienbus · knapp daneben: Straßenbahn, Lastwagen
+- `draw-fr-0097` **Lastwagen** (mittel) · richtig auch: LKW, Laster, Lastkraftwagen · knapp daneben: Bus, Auto, Traktor
+- `draw-fr-0098` **Traktor** (mittel) · richtig auch: Traktoren, Trecker, Schlepper · knapp daneben: Bagger, Lastwagen
+- `draw-fr-0099` **Bagger** (mittel) · knapp daneben: Kran, Traktor
+- `draw-fr-0100` **Kran** (mittel) · richtig auch: Kräne, Baukran · knapp daneben: Bagger, Galgen
+- `draw-fr-0101` **Motorrad** (mittel) · richtig auch: Motorräder, Motorbike · knapp daneben: Fahrrad, Roller, Moped
+- `draw-fr-0102` **Roller** (mittel) · richtig auch: Tretroller, Scooter · knapp daneben: Motorrad, Fahrrad
+- `draw-fr-0103` **Skateboard** (mittel) · richtig auch: Skateboards, Skaten · knapp daneben: Roller, Surfbrett, Snowboard
+- `draw-fr-0104` **Feuerwehrauto** (mittel) · richtig auch: Feuerwehrautos, Löschfahrzeug, Feuerwehr · knapp daneben: Krankenwagen, Polizeiauto
+- `draw-fr-0105` **Krankenwagen** (mittel) · richtig auch: Rettungswagen · knapp daneben: Feuerwehrauto, Polizeiauto
+- `draw-fr-0106` **Heißluftballon** (mittel) · richtig auch: Heißluftballone, Heißluftballons, Ballon · knapp daneben: Luftballon, Zeppelin
+- `draw-fr-0107` **Ampel** (mittel) · richtig auch: Ampeln · knapp daneben: Lampe, Schild
+- `draw-fr-0108` **Weltall** (mittel) · richtig auch: Weltraum, All, Universum, Kosmos · knapp daneben: Planet, Stern, Mond
+- `draw-fr-0109` **Planet** (mittel) · richtig auch: Planeten, Saturn · knapp daneben: Mond, Stern, Ball
+- `draw-fr-0110` **Feuerwerk** (mittel) · richtig auch: Feuerwerke, Silvesterfeuerwerk · knapp daneben: Rakete, Silvester, Wunderkerze
+- `draw-fr-0111` **Geburtstag** (mittel) · richtig auch: Geburtstagsfeier, Geburtstagsparty · knapp daneben: Party, Torte
+- `draw-fr-0112` **Hochzeit** (mittel) · richtig auch: Hochzeiten, Brautpaar, Heirat · knapp daneben: Verlobung, Kirche
+- `draw-fr-0113` **Weihnachten** (mittel) · richtig auch: Heiligabend, Weihnachtsfest · knapp daneben: Ostern, Tannenbaum
+- `draw-fr-0114` **Ostern** (mittel) · richtig auch: Osterfest · knapp daneben: Weihnachten, Osterhase, Ei
+- `draw-fr-0115` **Halloween** (mittel) · richtig auch: Halloweenparty · knapp daneben: Kürbis, Fasching, Gespenst
+- `draw-fr-0116` **Karneval** (mittel) · richtig auch: Fasching, Fastnacht, Fasnet · knapp daneben: Halloween, Party
+
+## Redewendungen & Wortbilder (`redewendungen`, 93 Begriffe: 1 leicht, 45 mittel, 47 schwer)
+
+**Unsicher:**
+
+- `draw-re-0013` **Schwein haben** (mittel) · richtig auch: Schwein gehabt, Glück haben · knapp daneben: Schwein, Glück – _„Glück haben“ als richtig gewertet – vielleicht zu großzügig._
+- `draw-re-0027` **Auf großem Fuß leben** (schwer) · richtig auch: großem Fuß leben, auf großem Fuß · knapp daneben: Fuß, Riese, reich – _Schwer zu zeichnen; eventuell streichen._
+- `draw-re-0044` **Eulen nach Athen tragen** (schwer) · richtig auch: Eulen nach Athen · knapp daneben: Eule, Athen, Griechenland – _Schwer zu zeichnen; eventuell streichen._
+- `draw-re-0067` **Wolkenkratzer** (mittel) · richtig auch: Hochhaus, Hochhäuser · knapp daneben: Wolke, Turm – _„Hochhaus“ als richtig gewertet._
+- `draw-re-0070` **Katzenjammer** (schwer) · knapp daneben: Katze, jammern – _Schwer zu zeichnen; eventuell streichen._
+- `draw-re-0072` **Schweinehund** (schwer) · richtig auch: innerer Schweinehund · knapp daneben: Schwein, Hund – _Schwer zu zeichnen; eventuell streichen._
+- `draw-re-0081` **Lampenfieber** (schwer) · richtig auch: Bühnenangst, Lampenfieber haben · knapp daneben: Lampe, Fieber, krank – _„Bühnenangst“ als richtig gewertet._
+- `draw-re-0086` **Geistesblitz** (mittel) · richtig auch: Geistesblitze, Idee, Einfall · knapp daneben: Blitz, Geist, Glühbirne – _„Idee“ und „Einfall“ als richtig gewertet – vielleicht zu großzügig._
+- `draw-re-0087` **Hexenschuss** (schwer) · richtig auch: Rückenschmerzen · knapp daneben: Hexe, Schuss, Rücken – _„Rückenschmerzen“ als richtig gewertet?_
+
+**Alle Begriffe:**
+
+- `draw-re-0001` **Tomaten auf den Augen haben** (mittel) · richtig auch: Tomaten auf den Augen, Tomaten auf Augen · knapp daneben: Tomate, Augen, blind sein
+- `draw-re-0002` **Schmetterlinge im Bauch haben** (mittel) · richtig auch: Schmetterlinge im Bauch, Schmetterlinge im Magen · knapp daneben: Schmetterling, verliebt, Bauchschmerzen
+- `draw-re-0003` **Ins Gras beißen** (mittel) · richtig auch: ins Gras gebissen, Gras beißen · knapp daneben: sterben, Gras, Rasen mähen
+- `draw-re-0004` **Den Nagel auf den Kopf treffen** (mittel) · richtig auch: Nagel auf den Kopf, Nagel auf Kopf treffen · knapp daneben: Hammer, Nagel, Kopfschmerzen
+- `draw-re-0005` **Mit dem Kopf durch die Wand** (mittel) · richtig auch: Kopf durch die Wand, mit dem Kopf durch die Wand wollen · knapp daneben: Kopf, Wand, Kopfschmerzen
+- `draw-re-0006` **Zwei Fliegen mit einer Klappe schlagen** (mittel) · richtig auch: zwei Fliegen mit einer Klappe, Fliegen mit einer Klappe · knapp daneben: Fliegenklatsche, Fliege, Fliegen fangen
+- `draw-re-0007` **Die Katze im Sack kaufen** (mittel) · richtig auch: Katze im Sack · knapp daneben: Katze, Sack, Einkaufen
+- `draw-re-0008` **Einen Vogel haben** (mittel) · richtig auch: Vogel haben, einen Vogel zeigen, Vogel im Kopf · knapp daneben: Vogel, verrückt
+- `draw-re-0009` **Auf dem Holzweg sein** (mittel) · richtig auch: Holzweg, auf dem Holzweg · knapp daneben: Weg, Holz, Waldweg
+- `draw-re-0010` **Ein Brett vor dem Kopf haben** (mittel) · richtig auch: Brett vor dem Kopf, Brett vorm Kopf · knapp daneben: Brett, Kopf, dumm
+- `draw-re-0011` **Die Nadel im Heuhaufen** (mittel) · richtig auch: Stecknadel im Heuhaufen · knapp daneben: Heuhaufen, Nadel, suchen
+- `draw-re-0012` **Jemandem einen Bären aufbinden** (schwer) · richtig auch: einen Bären aufbinden, Bären aufbinden, Bär aufbinden · knapp daneben: Bär, lügen, Teddy
+- `draw-re-0014` **Das Eis brechen** (schwer) · richtig auch: das Eis ist gebrochen · knapp daneben: Eis, Eisbrecher
+- `draw-re-0015` **Den Löffel abgeben** (mittel) · richtig auch: Löffel abgeben, Löffel abgegeben · knapp daneben: Löffel, sterben
+- `draw-re-0016` **Ins Fettnäpfchen treten** (mittel) · richtig auch: Fettnäpfchen, ins Fettnäpfchen · knapp daneben: Fett, Fuß, Pfütze
+- `draw-re-0017` **Alles in Butter** (schwer) · richtig auch: alles in Butter sein · knapp daneben: Butter, Brot
+- `draw-re-0018` **Die Kuh vom Eis holen** (schwer) · richtig auch: Kuh vom Eis · knapp daneben: Kuh, Eis
+- `draw-re-0019` **Wie ein Elefant im Porzellanladen** (mittel) · richtig auch: Elefant im Porzellanladen, Elefant im Porzellan · knapp daneben: Elefant, Porzellan, Laden
+- `draw-re-0020` **Mit Kanonen auf Spatzen schießen** (schwer) · richtig auch: Kanonen auf Spatzen, mit Kanonen auf Spatzen · knapp daneben: Kanone, Spatz, Jagd
+- `draw-re-0021` **Auf den Hund kommen** (schwer) · richtig auch: auf den Hund gekommen · knapp daneben: Hund, Hundehütte
+- `draw-re-0022` **Da liegt der Hund begraben** (schwer) · richtig auch: Hund begraben · knapp daneben: Hund, Grab, Friedhof
+- `draw-re-0023` **Ins kalte Wasser springen** (mittel) · richtig auch: ins kalte Wasser, kaltes Wasser springen, ins kalte Wasser geworfen · knapp daneben: schwimmen, springen, Wasser
+- `draw-re-0024` **Jemandem die Daumen drücken** (leicht) · richtig auch: Daumen drücken · knapp daneben: Daumen, Hand
+- `draw-re-0025` **Hals über Kopf** (schwer) · knapp daneben: Kopf, Hals, Purzelbaum
+- `draw-re-0026` **Die Haare zu Berge stehen** (schwer) · richtig auch: Haare zu Berge, die Haare stehen zu Berge · knapp daneben: Haare, Berg, Frisur
+- `draw-re-0028` **Etwas durch die Blume sagen** (schwer) · richtig auch: durch die Blume, durch die Blume sagen · knapp daneben: Blume, sagen, Strauß
+- `draw-re-0029` **Öl ins Feuer gießen** (mittel) · richtig auch: Öl ins Feuer · knapp daneben: Feuer, Öl, Brand
+- `draw-re-0030` **Mit dem Feuer spielen** (mittel) · richtig auch: Feuer spielen · knapp daneben: Feuer, Streichholz
+- `draw-re-0031` **Das Kind mit dem Bade ausschütten** (schwer) · richtig auch: Kind mit dem Bade, Kind mit dem Bad ausschütten · knapp daneben: Baby, Badewanne, baden
+- `draw-re-0032` **Unter einer Decke stecken** (mittel) · richtig auch: unter einer Decke · knapp daneben: Decke, Bett, schlafen
+- `draw-re-0033` **Auf Wolke sieben schweben** (mittel) · richtig auch: Wolke sieben, auf Wolke sieben, Wolke 7 · knapp daneben: Wolke, verliebt, Himmel
+- `draw-re-0034` **Die Ohren spitzen** (schwer) · knapp daneben: Ohr, hören, Elfe
+- `draw-re-0035` **Lange Ohren machen** (schwer) · richtig auch: lange Ohren · knapp daneben: Hase, Ohr, lauschen
+- `draw-re-0036` **Den Kopf in den Sand stecken** (mittel) · richtig auch: Kopf in den Sand, Kopf in den Sand stecken · knapp daneben: Strauß, Sand, Strand
+- `draw-re-0037` **Kalte Füße bekommen** (mittel) · richtig auch: kalte Füße · knapp daneben: Füße, frieren, Socken
+- `draw-re-0038` **Jemandem auf den Schlips treten** (schwer) · richtig auch: auf den Schlips treten, auf den Schlips getreten · knapp daneben: Krawatte, Schlips, beleidigt
+- `draw-re-0039` **Grünes Licht geben** (mittel) · richtig auch: grünes Licht · knapp daneben: Ampel, grün, Licht
+- `draw-re-0040` **Blau machen** (mittel) · richtig auch: blau gemacht · knapp daneben: blau, schwänzen, Farbe
+- `draw-re-0041` **Ein Auge zudrücken** (mittel) · knapp daneben: zwinkern, Auge
+- `draw-re-0042` **Sich die Hände in Unschuld waschen** (schwer) · richtig auch: Hände in Unschuld, Hände waschen in Unschuld · knapp daneben: Händewaschen, Seife
+- `draw-re-0043` **Den Wald vor lauter Bäumen nicht sehen** (schwer) · richtig auch: Wald vor lauter Bäumen, Wald vor Bäumen nicht sehen · knapp daneben: Wald, Baum, Brille
+- `draw-re-0045` **Ein Herz und eine Seele** (schwer) · richtig auch: Herz und Seele · knapp daneben: Herz, Liebe, Freunde
+- `draw-re-0046` **Jemandem das Herz brechen** (mittel) · richtig auch: Herz brechen, gebrochenes Herz · knapp daneben: Herz, Liebeskummer
+- `draw-re-0047` **Auf dem Teppich bleiben** (schwer) · knapp daneben: Teppich, fliegender Teppich
+- `draw-re-0048` **Etwas auf die lange Bank schieben** (schwer) · richtig auch: auf die lange Bank, lange Bank schieben · knapp daneben: Bank, aufschieben, Parkbank
+- `draw-re-0049` **Wie auf glühenden Kohlen sitzen** (schwer) · richtig auch: auf glühenden Kohlen, glühende Kohlen · knapp daneben: Kohle, Grill, Feuer
+- `draw-re-0050` **Seinen Senf dazugeben** (schwer) · richtig auch: Senf dazugeben · knapp daneben: Senf, Ketchup, Würstchen
+- `draw-re-0051` **Den Faden verlieren** (schwer) · richtig auch: Faden verlieren, Faden verloren · knapp daneben: Faden, Nadel, Wolle
+- `draw-re-0052` **Aus einer Mücke einen Elefanten machen** (mittel) · richtig auch: aus einer Mücke einen Elefanten, Mücke zum Elefanten · knapp daneben: Mücke, Elefant
+- `draw-re-0053` **Das fünfte Rad am Wagen** (schwer) · richtig auch: fünftes Rad am Wagen · knapp daneben: Rad, Wagen, Auto
+- `draw-re-0054` **Die Hosen anhaben** (schwer) · richtig auch: die Hose anhaben · knapp daneben: Hose, Chef
+- `draw-re-0055` **Ohrwurm** (mittel) · richtig auch: Ohrwürmer · knapp daneben: Ohr, Wurm, Musik
+- `draw-re-0056` **Löwenzahn** (mittel) · richtig auch: Pusteblume · knapp daneben: Löwe, Zahn, Blume
+- `draw-re-0057` **Fleischwolf** (schwer) · richtig auch: Fleischwölfe · knapp daneben: Wolf, Fleisch, Metzger
+- `draw-re-0058` **Hausschuh** (mittel) · richtig auch: Hausschuhe, Pantoffel, Pantoffeln, Puschen · knapp daneben: Schuh, Haus
+- `draw-re-0059` **Handschuhfach** (schwer) · richtig auch: Handschuhfächer · knapp daneben: Handschuh, Auto, Schublade
+- `draw-re-0060` **Glückspilz** (mittel) · richtig auch: Glückspilze · knapp daneben: Pilz, Glück, Kleeblatt
+- `draw-re-0061` **Pechvogel** (mittel) · richtig auch: Pechvögel · knapp daneben: Vogel, Pech, Rabe
+- `draw-re-0062` **Bücherwurm** (mittel) · richtig auch: Bücherwürmer · knapp daneben: Wurm, Buch, Leseratte
+- `draw-re-0063` **Leseratte** (mittel) · richtig auch: Leseratten · knapp daneben: Ratte, Buch
+- `draw-re-0064` **Schneckentempo** (schwer) · knapp daneben: Schnecke, langsam
+- `draw-re-0065` **Seifenblase** (mittel) · richtig auch: Seifenblasen · knapp daneben: Blase, Seife, Luftballon
+- `draw-re-0066` **Morgenmuffel** (schwer) · knapp daneben: Muffel, schlecht gelaunt, Wecker
+- `draw-re-0068` **Zebrastreifen** (mittel) · richtig auch: Fußgängerüberweg · knapp daneben: Zebra, Streifen, Ampel
+- `draw-re-0069` **Eselsbrücke** (schwer) · richtig auch: Eselsbrücken · knapp daneben: Esel, Brücke
+- `draw-re-0071` **Hühnerauge** (schwer) · richtig auch: Hühneraugen · knapp daneben: Huhn, Auge, Fuß
+- `draw-re-0073` **Angsthase** (mittel) · richtig auch: Angsthasen, Hasenfuß · knapp daneben: Hase, Angst
+- `draw-re-0074` **Tausendfüßler** (mittel) · richtig auch: Tausendfüßer · knapp daneben: Raupe, Wurm, Füße
+- `draw-re-0075` **Fußballfeld** (mittel) · richtig auch: Fußballplatz, Spielfeld · knapp daneben: Fußball, Stadion
+- `draw-re-0076` **Sternschnuppe** (mittel) · richtig auch: Sternschnuppen · knapp daneben: Stern, Komet, Meteor
+- `draw-re-0077` **Brillenschlange** (schwer) · richtig auch: Kobra, Brillenschlangen · knapp daneben: Schlange, Brille
+- `draw-re-0078` **Nachtigall** (schwer) · richtig auch: Nachtigallen · knapp daneben: Vogel, Nacht
+- `draw-re-0079` **Kuckucksuhr** (mittel) · richtig auch: Kuckucksuhren · knapp daneben: Uhr, Kuckuck, Vogel
+- `draw-re-0080` **Luftschloss** (schwer) · richtig auch: Luftschlösser · knapp daneben: Schloss, Wolke, Burg
+- `draw-re-0082` **Drahtesel** (schwer) · knapp daneben: Esel, Draht, Fahrrad
+- `draw-re-0083` **Hamsterkauf** (schwer) · richtig auch: Hamsterkäufe, hamstern · knapp daneben: Hamster, Einkaufen
+- `draw-re-0084` **Zungenbrecher** (schwer) · knapp daneben: Zunge, brechen
+- `draw-re-0085` **Brückentag** (schwer) · richtig auch: Brückentage · knapp daneben: Brücke, Urlaub, Feiertag
+- `draw-re-0088` **Kopfkino** (schwer) · knapp daneben: Kino, Kopf, Traum
+- `draw-re-0089` **Fingerspitzengefühl** (schwer) · knapp daneben: Finger, Gefühl, tasten
+- `draw-re-0090` **Gänsehaut** (mittel) · knapp daneben: Gans, Haut, frieren
+- `draw-re-0091` **Rabeneltern** (schwer) · richtig auch: Rabenmutter, Rabenvater · knapp daneben: Rabe, Eltern
+- `draw-re-0092` **Hummeln im Hintern haben** (mittel) · richtig auch: Hummeln im Hintern, Hummeln im Po · knapp daneben: Hummel, Biene, unruhig
+- `draw-re-0093` **Den Teufel an die Wand malen** (schwer) · richtig auch: Teufel an die Wand, Teufel an die Wand malen · knapp daneben: Teufel, malen, Wand

@@ -1,0 +1,1221 @@
+{
+  "pack": "redewendungen",
+  "name": "Redewendungen & Wortbilder",
+  "language": "de",
+  "reviewed": false,
+  "terms": [
+    {
+      "id": "draw-re-0001",
+      "term": "Tomaten auf den Augen haben",
+      "accepted": [
+        "Tomaten auf den Augen",
+        "Tomaten auf Augen"
+      ],
+      "nearMisses": [
+        "Tomate",
+        "Augen",
+        "blind sein"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-re-0002",
+      "term": "Schmetterlinge im Bauch haben",
+      "accepted": [
+        "Schmetterlinge im Bauch",
+        "Schmetterlinge im Magen"
+      ],
+      "nearMisses": [
+        "Schmetterling",
+        "verliebt",
+        "Bauchschmerzen"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-re-0003",
+      "term": "Ins Gras beißen",
+      "accepted": [
+        "ins Gras gebissen",
+        "Gras beißen"
+      ],
+      "nearMisses": [
+        "sterben",
+        "Gras",
+        "Rasen mähen"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-re-0004",
+      "term": "Den Nagel auf den Kopf treffen",
+      "accepted": [
+        "Nagel auf den Kopf",
+        "Nagel auf Kopf treffen"
+      ],
+      "nearMisses": [
+        "Hammer",
+        "Nagel",
+        "Kopfschmerzen"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-re-0005",
+      "term": "Mit dem Kopf durch die Wand",
+      "accepted": [
+        "Kopf durch die Wand",
+        "mit dem Kopf durch die Wand wollen"
+      ],
+      "nearMisses": [
+        "Kopf",
+        "Wand",
+        "Kopfschmerzen"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-re-0006",
+      "term": "Zwei Fliegen mit einer Klappe schlagen",
+      "accepted": [
+        "zwei Fliegen mit einer Klappe",
+        "Fliegen mit einer Klappe"
+      ],
+      "nearMisses": [
+        "Fliegenklatsche",
+        "Fliege",
+        "Fliegen fangen"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-re-0007",
+      "term": "Die Katze im Sack kaufen",
+      "accepted": [
+        "Katze im Sack"
+      ],
+      "nearMisses": [
+        "Katze",
+        "Sack",
+        "Einkaufen"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-re-0008",
+      "term": "Einen Vogel haben",
+      "accepted": [
+        "Vogel haben",
+        "einen Vogel zeigen",
+        "Vogel im Kopf"
+      ],
+      "nearMisses": [
+        "Vogel",
+        "verrückt"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-re-0009",
+      "term": "Auf dem Holzweg sein",
+      "accepted": [
+        "Holzweg",
+        "auf dem Holzweg"
+      ],
+      "nearMisses": [
+        "Weg",
+        "Holz",
+        "Waldweg"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-re-0010",
+      "term": "Ein Brett vor dem Kopf haben",
+      "accepted": [
+        "Brett vor dem Kopf",
+        "Brett vorm Kopf"
+      ],
+      "nearMisses": [
+        "Brett",
+        "Kopf",
+        "dumm"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-re-0011",
+      "term": "Die Nadel im Heuhaufen",
+      "accepted": [
+        "Stecknadel im Heuhaufen"
+      ],
+      "nearMisses": [
+        "Heuhaufen",
+        "Nadel",
+        "suchen"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-re-0012",
+      "term": "Jemandem einen Bären aufbinden",
+      "accepted": [
+        "einen Bären aufbinden",
+        "Bären aufbinden",
+        "Bär aufbinden"
+      ],
+      "nearMisses": [
+        "Bär",
+        "lügen",
+        "Teddy"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-re-0013",
+      "term": "Schwein haben",
+      "accepted": [
+        "Schwein gehabt",
+        "Glück haben"
+      ],
+      "nearMisses": [
+        "Schwein",
+        "Glück"
+      ],
+      "difficulty": "mittel",
+      "uncertain": "„Glück haben“ als richtig gewertet – vielleicht zu großzügig."
+    },
+    {
+      "id": "draw-re-0014",
+      "term": "Das Eis brechen",
+      "accepted": [
+        "das Eis ist gebrochen"
+      ],
+      "nearMisses": [
+        "Eis",
+        "Eisbrecher"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-re-0015",
+      "term": "Den Löffel abgeben",
+      "accepted": [
+        "Löffel abgeben",
+        "Löffel abgegeben"
+      ],
+      "nearMisses": [
+        "Löffel",
+        "sterben"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-re-0016",
+      "term": "Ins Fettnäpfchen treten",
+      "accepted": [
+        "Fettnäpfchen",
+        "ins Fettnäpfchen"
+      ],
+      "nearMisses": [
+        "Fett",
+        "Fuß",
+        "Pfütze"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-re-0017",
+      "term": "Alles in Butter",
+      "accepted": [
+        "alles in Butter sein"
+      ],
+      "nearMisses": [
+        "Butter",
+        "Brot"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-re-0018",
+      "term": "Die Kuh vom Eis holen",
+      "accepted": [
+        "Kuh vom Eis"
+      ],
+      "nearMisses": [
+        "Kuh",
+        "Eis"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-re-0019",
+      "term": "Wie ein Elefant im Porzellanladen",
+      "accepted": [
+        "Elefant im Porzellanladen",
+        "Elefant im Porzellan"
+      ],
+      "nearMisses": [
+        "Elefant",
+        "Porzellan",
+        "Laden"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-re-0020",
+      "term": "Mit Kanonen auf Spatzen schießen",
+      "accepted": [
+        "Kanonen auf Spatzen",
+        "mit Kanonen auf Spatzen"
+      ],
+      "nearMisses": [
+        "Kanone",
+        "Spatz",
+        "Jagd"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-re-0021",
+      "term": "Auf den Hund kommen",
+      "accepted": [
+        "auf den Hund gekommen"
+      ],
+      "nearMisses": [
+        "Hund",
+        "Hundehütte"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-re-0022",
+      "term": "Da liegt der Hund begraben",
+      "accepted": [
+        "Hund begraben"
+      ],
+      "nearMisses": [
+        "Hund",
+        "Grab",
+        "Friedhof"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-re-0023",
+      "term": "Ins kalte Wasser springen",
+      "accepted": [
+        "ins kalte Wasser",
+        "kaltes Wasser springen",
+        "ins kalte Wasser geworfen"
+      ],
+      "nearMisses": [
+        "schwimmen",
+        "springen",
+        "Wasser"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-re-0024",
+      "term": "Jemandem die Daumen drücken",
+      "accepted": [
+        "Daumen drücken"
+      ],
+      "nearMisses": [
+        "Daumen",
+        "Hand"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-re-0025",
+      "term": "Hals über Kopf",
+      "accepted": [],
+      "nearMisses": [
+        "Kopf",
+        "Hals",
+        "Purzelbaum"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-re-0026",
+      "term": "Die Haare zu Berge stehen",
+      "accepted": [
+        "Haare zu Berge",
+        "die Haare stehen zu Berge"
+      ],
+      "nearMisses": [
+        "Haare",
+        "Berg",
+        "Frisur"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-re-0027",
+      "term": "Auf großem Fuß leben",
+      "accepted": [
+        "großem Fuß leben",
+        "auf großem Fuß"
+      ],
+      "nearMisses": [
+        "Fuß",
+        "Riese",
+        "reich"
+      ],
+      "difficulty": "schwer",
+      "uncertain": "Schwer zu zeichnen; eventuell streichen."
+    },
+    {
+      "id": "draw-re-0028",
+      "term": "Etwas durch die Blume sagen",
+      "accepted": [
+        "durch die Blume",
+        "durch die Blume sagen"
+      ],
+      "nearMisses": [
+        "Blume",
+        "sagen",
+        "Strauß"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-re-0029",
+      "term": "Öl ins Feuer gießen",
+      "accepted": [
+        "Öl ins Feuer"
+      ],
+      "nearMisses": [
+        "Feuer",
+        "Öl",
+        "Brand"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-re-0030",
+      "term": "Mit dem Feuer spielen",
+      "accepted": [
+        "Feuer spielen"
+      ],
+      "nearMisses": [
+        "Feuer",
+        "Streichholz"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-re-0031",
+      "term": "Das Kind mit dem Bade ausschütten",
+      "accepted": [
+        "Kind mit dem Bade",
+        "Kind mit dem Bad ausschütten"
+      ],
+      "nearMisses": [
+        "Baby",
+        "Badewanne",
+        "baden"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-re-0032",
+      "term": "Unter einer Decke stecken",
+      "accepted": [
+        "unter einer Decke"
+      ],
+      "nearMisses": [
+        "Decke",
+        "Bett",
+        "schlafen"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-re-0033",
+      "term": "Auf Wolke sieben schweben",
+      "accepted": [
+        "Wolke sieben",
+        "auf Wolke sieben",
+        "Wolke 7"
+      ],
+      "nearMisses": [
+        "Wolke",
+        "verliebt",
+        "Himmel"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-re-0034",
+      "term": "Die Ohren spitzen",
+      "accepted": [],
+      "nearMisses": [
+        "Ohr",
+        "hören",
+        "Elfe"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-re-0035",
+      "term": "Lange Ohren machen",
+      "accepted": [
+        "lange Ohren"
+      ],
+      "nearMisses": [
+        "Hase",
+        "Ohr",
+        "lauschen"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-re-0036",
+      "term": "Den Kopf in den Sand stecken",
+      "accepted": [
+        "Kopf in den Sand",
+        "Kopf in den Sand stecken"
+      ],
+      "nearMisses": [
+        "Strauß",
+        "Sand",
+        "Strand"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-re-0037",
+      "term": "Kalte Füße bekommen",
+      "accepted": [
+        "kalte Füße"
+      ],
+      "nearMisses": [
+        "Füße",
+        "frieren",
+        "Socken"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-re-0038",
+      "term": "Jemandem auf den Schlips treten",
+      "accepted": [
+        "auf den Schlips treten",
+        "auf den Schlips getreten"
+      ],
+      "nearMisses": [
+        "Krawatte",
+        "Schlips",
+        "beleidigt"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-re-0039",
+      "term": "Grünes Licht geben",
+      "accepted": [
+        "grünes Licht"
+      ],
+      "nearMisses": [
+        "Ampel",
+        "grün",
+        "Licht"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-re-0040",
+      "term": "Blau machen",
+      "accepted": [
+        "blau gemacht"
+      ],
+      "nearMisses": [
+        "blau",
+        "schwänzen",
+        "Farbe"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-re-0041",
+      "term": "Ein Auge zudrücken",
+      "accepted": [],
+      "nearMisses": [
+        "zwinkern",
+        "Auge"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-re-0042",
+      "term": "Sich die Hände in Unschuld waschen",
+      "accepted": [
+        "Hände in Unschuld",
+        "Hände waschen in Unschuld"
+      ],
+      "nearMisses": [
+        "Händewaschen",
+        "Seife"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-re-0043",
+      "term": "Den Wald vor lauter Bäumen nicht sehen",
+      "accepted": [
+        "Wald vor lauter Bäumen",
+        "Wald vor Bäumen nicht sehen"
+      ],
+      "nearMisses": [
+        "Wald",
+        "Baum",
+        "Brille"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-re-0044",
+      "term": "Eulen nach Athen tragen",
+      "accepted": [
+        "Eulen nach Athen"
+      ],
+      "nearMisses": [
+        "Eule",
+        "Athen",
+        "Griechenland"
+      ],
+      "difficulty": "schwer",
+      "uncertain": "Schwer zu zeichnen; eventuell streichen."
+    },
+    {
+      "id": "draw-re-0045",
+      "term": "Ein Herz und eine Seele",
+      "accepted": [
+        "Herz und Seele"
+      ],
+      "nearMisses": [
+        "Herz",
+        "Liebe",
+        "Freunde"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-re-0046",
+      "term": "Jemandem das Herz brechen",
+      "accepted": [
+        "Herz brechen",
+        "gebrochenes Herz"
+      ],
+      "nearMisses": [
+        "Herz",
+        "Liebeskummer"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-re-0047",
+      "term": "Auf dem Teppich bleiben",
+      "accepted": [],
+      "nearMisses": [
+        "Teppich",
+        "fliegender Teppich"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-re-0048",
+      "term": "Etwas auf die lange Bank schieben",
+      "accepted": [
+        "auf die lange Bank",
+        "lange Bank schieben"
+      ],
+      "nearMisses": [
+        "Bank",
+        "aufschieben",
+        "Parkbank"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-re-0049",
+      "term": "Wie auf glühenden Kohlen sitzen",
+      "accepted": [
+        "auf glühenden Kohlen",
+        "glühende Kohlen"
+      ],
+      "nearMisses": [
+        "Kohle",
+        "Grill",
+        "Feuer"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-re-0050",
+      "term": "Seinen Senf dazugeben",
+      "accepted": [
+        "Senf dazugeben"
+      ],
+      "nearMisses": [
+        "Senf",
+        "Ketchup",
+        "Würstchen"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-re-0051",
+      "term": "Den Faden verlieren",
+      "accepted": [
+        "Faden verlieren",
+        "Faden verloren"
+      ],
+      "nearMisses": [
+        "Faden",
+        "Nadel",
+        "Wolle"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-re-0052",
+      "term": "Aus einer Mücke einen Elefanten machen",
+      "accepted": [
+        "aus einer Mücke einen Elefanten",
+        "Mücke zum Elefanten"
+      ],
+      "nearMisses": [
+        "Mücke",
+        "Elefant"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-re-0053",
+      "term": "Das fünfte Rad am Wagen",
+      "accepted": [
+        "fünftes Rad am Wagen"
+      ],
+      "nearMisses": [
+        "Rad",
+        "Wagen",
+        "Auto"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-re-0054",
+      "term": "Die Hosen anhaben",
+      "accepted": [
+        "die Hose anhaben"
+      ],
+      "nearMisses": [
+        "Hose",
+        "Chef"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-re-0055",
+      "term": "Ohrwurm",
+      "accepted": [
+        "Ohrwürmer"
+      ],
+      "nearMisses": [
+        "Ohr",
+        "Wurm",
+        "Musik"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-re-0056",
+      "term": "Löwenzahn",
+      "accepted": [
+        "Pusteblume"
+      ],
+      "nearMisses": [
+        "Löwe",
+        "Zahn",
+        "Blume"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-re-0057",
+      "term": "Fleischwolf",
+      "accepted": [
+        "Fleischwölfe"
+      ],
+      "nearMisses": [
+        "Wolf",
+        "Fleisch",
+        "Metzger"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-re-0058",
+      "term": "Hausschuh",
+      "accepted": [
+        "Hausschuhe",
+        "Pantoffel",
+        "Pantoffeln",
+        "Puschen"
+      ],
+      "nearMisses": [
+        "Schuh",
+        "Haus"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-re-0059",
+      "term": "Handschuhfach",
+      "accepted": [
+        "Handschuhfächer"
+      ],
+      "nearMisses": [
+        "Handschuh",
+        "Auto",
+        "Schublade"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-re-0060",
+      "term": "Glückspilz",
+      "accepted": [
+        "Glückspilze"
+      ],
+      "nearMisses": [
+        "Pilz",
+        "Glück",
+        "Kleeblatt"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-re-0061",
+      "term": "Pechvogel",
+      "accepted": [
+        "Pechvögel"
+      ],
+      "nearMisses": [
+        "Vogel",
+        "Pech",
+        "Rabe"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-re-0062",
+      "term": "Bücherwurm",
+      "accepted": [
+        "Bücherwürmer"
+      ],
+      "nearMisses": [
+        "Wurm",
+        "Buch",
+        "Leseratte"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-re-0063",
+      "term": "Leseratte",
+      "accepted": [
+        "Leseratten"
+      ],
+      "nearMisses": [
+        "Ratte",
+        "Buch"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-re-0064",
+      "term": "Schneckentempo",
+      "accepted": [],
+      "nearMisses": [
+        "Schnecke",
+        "langsam"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-re-0065",
+      "term": "Seifenblase",
+      "accepted": [
+        "Seifenblasen"
+      ],
+      "nearMisses": [
+        "Blase",
+        "Seife",
+        "Luftballon"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-re-0066",
+      "term": "Morgenmuffel",
+      "accepted": [],
+      "nearMisses": [
+        "Muffel",
+        "schlecht gelaunt",
+        "Wecker"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-re-0067",
+      "term": "Wolkenkratzer",
+      "accepted": [
+        "Hochhaus",
+        "Hochhäuser"
+      ],
+      "nearMisses": [
+        "Wolke",
+        "Turm"
+      ],
+      "difficulty": "mittel",
+      "uncertain": "„Hochhaus“ als richtig gewertet."
+    },
+    {
+      "id": "draw-re-0068",
+      "term": "Zebrastreifen",
+      "accepted": [
+        "Fußgängerüberweg"
+      ],
+      "nearMisses": [
+        "Zebra",
+        "Streifen",
+        "Ampel"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-re-0069",
+      "term": "Eselsbrücke",
+      "accepted": [
+        "Eselsbrücken"
+      ],
+      "nearMisses": [
+        "Esel",
+        "Brücke"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-re-0070",
+      "term": "Katzenjammer",
+      "accepted": [],
+      "nearMisses": [
+        "Katze",
+        "jammern"
+      ],
+      "difficulty": "schwer",
+      "uncertain": "Schwer zu zeichnen; eventuell streichen."
+    },
+    {
+      "id": "draw-re-0071",
+      "term": "Hühnerauge",
+      "accepted": [
+        "Hühneraugen"
+      ],
+      "nearMisses": [
+        "Huhn",
+        "Auge",
+        "Fuß"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-re-0072",
+      "term": "Schweinehund",
+      "accepted": [
+        "innerer Schweinehund"
+      ],
+      "nearMisses": [
+        "Schwein",
+        "Hund"
+      ],
+      "difficulty": "schwer",
+      "uncertain": "Schwer zu zeichnen; eventuell streichen."
+    },
+    {
+      "id": "draw-re-0073",
+      "term": "Angsthase",
+      "accepted": [
+        "Angsthasen",
+        "Hasenfuß"
+      ],
+      "nearMisses": [
+        "Hase",
+        "Angst"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-re-0074",
+      "term": "Tausendfüßler",
+      "accepted": [
+        "Tausendfüßer"
+      ],
+      "nearMisses": [
+        "Raupe",
+        "Wurm",
+        "Füße"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-re-0075",
+      "term": "Fußballfeld",
+      "accepted": [
+        "Fußballplatz",
+        "Spielfeld"
+      ],
+      "nearMisses": [
+        "Fußball",
+        "Stadion"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-re-0076",
+      "term": "Sternschnuppe",
+      "accepted": [
+        "Sternschnuppen"
+      ],
+      "nearMisses": [
+        "Stern",
+        "Komet",
+        "Meteor"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-re-0077",
+      "term": "Brillenschlange",
+      "accepted": [
+        "Kobra",
+        "Brillenschlangen"
+      ],
+      "nearMisses": [
+        "Schlange",
+        "Brille"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-re-0078",
+      "term": "Nachtigall",
+      "accepted": [
+        "Nachtigallen"
+      ],
+      "nearMisses": [
+        "Vogel",
+        "Nacht"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-re-0079",
+      "term": "Kuckucksuhr",
+      "accepted": [
+        "Kuckucksuhren"
+      ],
+      "nearMisses": [
+        "Uhr",
+        "Kuckuck",
+        "Vogel"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-re-0080",
+      "term": "Luftschloss",
+      "accepted": [
+        "Luftschlösser"
+      ],
+      "nearMisses": [
+        "Schloss",
+        "Wolke",
+        "Burg"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-re-0081",
+      "term": "Lampenfieber",
+      "accepted": [
+        "Bühnenangst",
+        "Lampenfieber haben"
+      ],
+      "nearMisses": [
+        "Lampe",
+        "Fieber",
+        "krank"
+      ],
+      "difficulty": "schwer",
+      "uncertain": "„Bühnenangst“ als richtig gewertet."
+    },
+    {
+      "id": "draw-re-0082",
+      "term": "Drahtesel",
+      "accepted": [],
+      "nearMisses": [
+        "Esel",
+        "Draht",
+        "Fahrrad"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-re-0083",
+      "term": "Hamsterkauf",
+      "accepted": [
+        "Hamsterkäufe",
+        "hamstern"
+      ],
+      "nearMisses": [
+        "Hamster",
+        "Einkaufen"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-re-0084",
+      "term": "Zungenbrecher",
+      "accepted": [],
+      "nearMisses": [
+        "Zunge",
+        "brechen"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-re-0085",
+      "term": "Brückentag",
+      "accepted": [
+        "Brückentage"
+      ],
+      "nearMisses": [
+        "Brücke",
+        "Urlaub",
+        "Feiertag"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-re-0086",
+      "term": "Geistesblitz",
+      "accepted": [
+        "Geistesblitze",
+        "Idee",
+        "Einfall"
+      ],
+      "nearMisses": [
+        "Blitz",
+        "Geist",
+        "Glühbirne"
+      ],
+      "difficulty": "mittel",
+      "uncertain": "„Idee“ und „Einfall“ als richtig gewertet – vielleicht zu großzügig."
+    },
+    {
+      "id": "draw-re-0087",
+      "term": "Hexenschuss",
+      "accepted": [
+        "Rückenschmerzen"
+      ],
+      "nearMisses": [
+        "Hexe",
+        "Schuss",
+        "Rücken"
+      ],
+      "difficulty": "schwer",
+      "uncertain": "„Rückenschmerzen“ als richtig gewertet?"
+    },
+    {
+      "id": "draw-re-0088",
+      "term": "Kopfkino",
+      "accepted": [],
+      "nearMisses": [
+        "Kino",
+        "Kopf",
+        "Traum"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-re-0089",
+      "term": "Fingerspitzengefühl",
+      "accepted": [],
+      "nearMisses": [
+        "Finger",
+        "Gefühl",
+        "tasten"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-re-0090",
+      "term": "Gänsehaut",
+      "accepted": [],
+      "nearMisses": [
+        "Gans",
+        "Haut",
+        "frieren"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-re-0091",
+      "term": "Rabeneltern",
+      "accepted": [
+        "Rabenmutter",
+        "Rabenvater"
+      ],
+      "nearMisses": [
+        "Rabe",
+        "Eltern"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-re-0092",
+      "term": "Hummeln im Hintern haben",
+      "accepted": [
+        "Hummeln im Hintern",
+        "Hummeln im Po"
+      ],
+      "nearMisses": [
+        "Hummel",
+        "Biene",
+        "unruhig"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-re-0093",
+      "term": "Den Teufel an die Wand malen",
+      "accepted": [
+        "Teufel an die Wand",
+        "Teufel an die Wand malen"
+      ],
+      "nearMisses": [
+        "Teufel",
+        "malen",
+        "Wand"
+      ],
+      "difficulty": "schwer"
+    }
+  ]
+}

@@ -1,0 +1,1375 @@
+{
+  "pack": "essen",
+  "name": "Essen & Trinken",
+  "language": "de",
+  "reviewed": false,
+  "terms": [
+    {
+      "id": "draw-es-0001",
+      "term": "Apfel",
+      "accepted": [
+        "Äpfel"
+      ],
+      "nearMisses": [
+        "Birne",
+        "Tomate",
+        "Kirsche"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-es-0002",
+      "term": "Banane",
+      "accepted": [
+        "Bananen"
+      ],
+      "nearMisses": [
+        "Gurke",
+        "Mond",
+        "Zucchini"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-es-0003",
+      "term": "Birne",
+      "accepted": [
+        "Birnen"
+      ],
+      "nearMisses": [
+        "Apfel",
+        "Glühbirne",
+        "Avocado"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-es-0004",
+      "term": "Kirsche",
+      "accepted": [
+        "Kirschen"
+      ],
+      "nearMisses": [
+        "Tomate",
+        "Apfel",
+        "Beere"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-es-0005",
+      "term": "Erdbeere",
+      "accepted": [
+        "Erdbeeren"
+      ],
+      "nearMisses": [
+        "Himbeere",
+        "Tomate",
+        "Kirsche"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-es-0006",
+      "term": "Weintraube",
+      "accepted": [
+        "Weintrauben",
+        "Trauben",
+        "Traube"
+      ],
+      "nearMisses": [
+        "Beeren",
+        "Kirschen",
+        "Erbsen"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-es-0007",
+      "term": "Zitrone",
+      "accepted": [
+        "Zitronen"
+      ],
+      "nearMisses": [
+        "Limette",
+        "Orange",
+        "Ei"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-es-0008",
+      "term": "Orange",
+      "accepted": [
+        "Orangen",
+        "Apfelsine",
+        "Apfelsinen"
+      ],
+      "nearMisses": [
+        "Mandarine",
+        "Zitrone",
+        "Ball"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-es-0009",
+      "term": "Ananas",
+      "accepted": [],
+      "nearMisses": [
+        "Kokosnuss",
+        "Mango",
+        "Tannenzapfen"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-es-0010",
+      "term": "Wassermelone",
+      "accepted": [
+        "Wassermelonen",
+        "Melone",
+        "Melonen"
+      ],
+      "nearMisses": [
+        "Kürbis",
+        "Ball",
+        "Kiwi"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-es-0011",
+      "term": "Karotte",
+      "accepted": [
+        "Karotten",
+        "Möhre",
+        "Möhren",
+        "Mohrrübe",
+        "Rübe"
+      ],
+      "nearMisses": [
+        "Pastinake",
+        "Radieschen"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-es-0012",
+      "term": "Tomate",
+      "accepted": [
+        "Tomaten"
+      ],
+      "nearMisses": [
+        "Apfel",
+        "Kirsche",
+        "Paprika"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-es-0013",
+      "term": "Gurke",
+      "accepted": [
+        "Gurken",
+        "Salatgurke",
+        "Essiggurke"
+      ],
+      "nearMisses": [
+        "Zucchini",
+        "Banane"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-es-0014",
+      "term": "Kartoffel",
+      "accepted": [
+        "Kartoffeln",
+        "Erdapfel"
+      ],
+      "nearMisses": [
+        "Stein",
+        "Süßkartoffel"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-es-0015",
+      "term": "Pilz",
+      "accepted": [
+        "Pilze",
+        "Champignon",
+        "Fliegenpilz"
+      ],
+      "nearMisses": [
+        "Schirm",
+        "Baum"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-es-0016",
+      "term": "Brot",
+      "accepted": [
+        "Brote",
+        "Brotlaib",
+        "Laib"
+      ],
+      "nearMisses": [
+        "Brötchen",
+        "Toast",
+        "Kuchen"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-es-0017",
+      "term": "Brezel",
+      "accepted": [
+        "Brezeln",
+        "Breze",
+        "Brezn"
+      ],
+      "nearMisses": [
+        "Brot",
+        "Croissant",
+        "Knoten"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-es-0018",
+      "term": "Käse",
+      "accepted": [
+        "Käsestück"
+      ],
+      "nearMisses": [
+        "Butter",
+        "Kuchen",
+        "Brot"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-es-0019",
+      "term": "Ei",
+      "accepted": [
+        "Eier",
+        "Hühnerei"
+      ],
+      "nearMisses": [
+        "Spiegelei",
+        "Kartoffel",
+        "Kugel"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-es-0020",
+      "term": "Pizza",
+      "accepted": [
+        "Pizzen",
+        "Pizzas"
+      ],
+      "nearMisses": [
+        "Kuchen",
+        "Torte",
+        "Fladenbrot"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-es-0021",
+      "term": "Eis",
+      "accepted": [
+        "Eiscreme",
+        "Eistüte",
+        "Speiseeis",
+        "Waffeleis"
+      ],
+      "nearMisses": [
+        "Kuchen",
+        "Fackel",
+        "Softeis"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-es-0022",
+      "term": "Kuchen",
+      "accepted": [],
+      "nearMisses": [
+        "Torte",
+        "Pizza",
+        "Brot"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-es-0023",
+      "term": "Torte",
+      "accepted": [
+        "Torten",
+        "Geburtstagstorte"
+      ],
+      "nearMisses": [
+        "Kuchen",
+        "Muffin"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-es-0024",
+      "term": "Lutscher",
+      "accepted": [
+        "Lolli",
+        "Lollipop"
+      ],
+      "nearMisses": [
+        "Bonbon",
+        "Eis"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-es-0025",
+      "term": "Bonbon",
+      "accepted": [
+        "Bonbons",
+        "Süßigkeit",
+        "Süßigkeiten",
+        "Zuckerl"
+      ],
+      "nearMisses": [
+        "Lutscher",
+        "Kaugummi"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-es-0026",
+      "term": "Schokolade",
+      "accepted": [
+        "Schokoladen",
+        "Schokoladentafel",
+        "Tafel Schokolade"
+      ],
+      "nearMisses": [
+        "Waffel",
+        "Keks"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-es-0027",
+      "term": "Keks",
+      "accepted": [
+        "Kekse",
+        "Plätzchen",
+        "Cookie"
+      ],
+      "nearMisses": [
+        "Kuchen",
+        "Waffel",
+        "Taler"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-es-0028",
+      "term": "Wurst",
+      "accepted": [
+        "Würste",
+        "Bratwurst",
+        "Würstchen",
+        "Wiener"
+      ],
+      "nearMisses": [
+        "Hotdog",
+        "Salami"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-es-0029",
+      "term": "Hotdog",
+      "accepted": [
+        "Hotdogs"
+      ],
+      "nearMisses": [
+        "Wurst",
+        "Burger",
+        "Brötchen"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-es-0030",
+      "term": "Hamburger",
+      "accepted": [
+        "Burger",
+        "Cheeseburger"
+      ],
+      "nearMisses": [
+        "Sandwich",
+        "Brötchen",
+        "Hotdog"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-es-0031",
+      "term": "Pommes",
+      "accepted": [
+        "Pommes frites",
+        "Fritten",
+        "Pommes rot-weiß"
+      ],
+      "nearMisses": [
+        "Kartoffel",
+        "Chips"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-es-0032",
+      "term": "Spaghetti",
+      "accepted": [
+        "Spagetti",
+        "Spaghetti Bolognese"
+      ],
+      "nearMisses": [
+        "Nudeln",
+        "Pasta",
+        "Wurm"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-es-0033",
+      "term": "Suppe",
+      "accepted": [
+        "Suppen",
+        "Eintopf"
+      ],
+      "nearMisses": [
+        "Topf",
+        "Schüssel",
+        "Brühe"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-es-0034",
+      "term": "Salat",
+      "accepted": [
+        "Salate"
+      ],
+      "nearMisses": [
+        "Kohl",
+        "Gemüse",
+        "Kraut"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-es-0035",
+      "term": "Sandwich",
+      "accepted": [
+        "Sandwiches",
+        "Sandwichs",
+        "Stulle",
+        "Butterbrot"
+      ],
+      "nearMisses": [
+        "Toast",
+        "Hamburger",
+        "Brot"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-es-0036",
+      "term": "Croissant",
+      "accepted": [
+        "Croissants",
+        "Hörnchen"
+      ],
+      "nearMisses": [
+        "Brezel",
+        "Brötchen",
+        "Mond"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-es-0037",
+      "term": "Brötchen",
+      "accepted": [
+        "Semmel",
+        "Schrippe",
+        "Weckle",
+        "Weck"
+      ],
+      "nearMisses": [
+        "Brot",
+        "Brezel",
+        "Hamburger"
+      ],
+      "difficulty": "mittel",
+      "uncertain": "Regionale Namen vollständig?"
+    },
+    {
+      "id": "draw-es-0038",
+      "term": "Popcorn",
+      "accepted": [],
+      "nearMisses": [
+        "Kino",
+        "Mais",
+        "Watte"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-es-0039",
+      "term": "Mais",
+      "accepted": [
+        "Maiskolben",
+        "Kukuruz"
+      ],
+      "nearMisses": [
+        "Popcorn",
+        "Banane"
+      ],
+      "difficulty": "mittel",
+      "uncertain": "Varianten prüfen: „Kukuruz“ ist österreichisch."
+    },
+    {
+      "id": "draw-es-0040",
+      "term": "Zwiebel",
+      "accepted": [
+        "Zwiebeln"
+      ],
+      "nearMisses": [
+        "Knoblauch",
+        "Lauch"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-es-0041",
+      "term": "Knoblauch",
+      "accepted": [
+        "Knoblauchzehe",
+        "Knolle Knoblauch"
+      ],
+      "nearMisses": [
+        "Zwiebel",
+        "Vampir"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-es-0042",
+      "term": "Paprika",
+      "accepted": [
+        "Paprikas",
+        "Paprikaschote"
+      ],
+      "nearMisses": [
+        "Tomate",
+        "Peperoni",
+        "Chili"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-es-0043",
+      "term": "Brokkoli",
+      "accepted": [
+        "Broccoli"
+      ],
+      "nearMisses": [
+        "Blumenkohl",
+        "Baum"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-es-0044",
+      "term": "Kürbis",
+      "accepted": [
+        "Kürbisse"
+      ],
+      "nearMisses": [
+        "Melone",
+        "Halloween",
+        "Tomate"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-es-0045",
+      "term": "Erdnuss",
+      "accepted": [
+        "Erdnüsse"
+      ],
+      "nearMisses": [
+        "Nuss",
+        "Walnuss",
+        "Kartoffel"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-es-0046",
+      "term": "Walnuss",
+      "accepted": [
+        "Walnüsse",
+        "Nuss",
+        "Nüsse"
+      ],
+      "nearMisses": [
+        "Erdnuss",
+        "Gehirn"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-es-0047",
+      "term": "Kokosnuss",
+      "accepted": [
+        "Kokosnüsse",
+        "Kokos"
+      ],
+      "nearMisses": [
+        "Nuss",
+        "Ananas",
+        "Ball"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-es-0048",
+      "term": "Avocado",
+      "accepted": [
+        "Avocados"
+      ],
+      "nearMisses": [
+        "Birne",
+        "Ei",
+        "Gurke"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-es-0049",
+      "term": "Kiwi",
+      "accepted": [
+        "Kiwis"
+      ],
+      "nearMisses": [
+        "Kartoffel",
+        "Ei",
+        "Vogel"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-es-0050",
+      "term": "Pfirsich",
+      "accepted": [
+        "Pfirsiche"
+      ],
+      "nearMisses": [
+        "Aprikose",
+        "Apfel",
+        "Nektarine"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-es-0051",
+      "term": "Honig",
+      "accepted": [
+        "Honigglas",
+        "Bienenhonig"
+      ],
+      "nearMisses": [
+        "Marmelade",
+        "Biene"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-es-0052",
+      "term": "Marmelade",
+      "accepted": [
+        "Marmeladen",
+        "Konfitüre"
+      ],
+      "nearMisses": [
+        "Honig",
+        "Nutella"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-es-0053",
+      "term": "Butter",
+      "accepted": [],
+      "nearMisses": [
+        "Käse",
+        "Margarine"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-es-0054",
+      "term": "Milch",
+      "accepted": [
+        "Milchtüte",
+        "Milchflasche"
+      ],
+      "nearMisses": [
+        "Joghurt",
+        "Sahne"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-es-0055",
+      "term": "Kaffee",
+      "accepted": [
+        "Kaffeetasse",
+        "Tasse Kaffee"
+      ],
+      "nearMisses": [
+        "Tee",
+        "Kakao",
+        "Tasse"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-es-0056",
+      "term": "Tee",
+      "accepted": [
+        "Teetasse",
+        "Tasse Tee",
+        "Teebeutel"
+      ],
+      "nearMisses": [
+        "Kaffee",
+        "Kakao"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-es-0057",
+      "term": "Bier",
+      "accepted": [
+        "Biere",
+        "Bierglas",
+        "Maß"
+      ],
+      "nearMisses": [
+        "Wein",
+        "Sekt",
+        "Limo"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-es-0058",
+      "term": "Wein",
+      "accepted": [
+        "Weine",
+        "Rotwein",
+        "Weißwein",
+        "Weinglas"
+      ],
+      "nearMisses": [
+        "Sekt",
+        "Bier",
+        "Traube"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-es-0059",
+      "term": "Saft",
+      "accepted": [
+        "Säfte",
+        "Orangensaft",
+        "Apfelsaft"
+      ],
+      "nearMisses": [
+        "Limonade",
+        "Wasser"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-es-0060",
+      "term": "Limonade",
+      "accepted": [
+        "Limonaden",
+        "Limo"
+      ],
+      "nearMisses": [
+        "Saft",
+        "Cola",
+        "Zitrone"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-es-0061",
+      "term": "Cocktail",
+      "accepted": [
+        "Cocktails"
+      ],
+      "nearMisses": [
+        "Saft",
+        "Wein",
+        "Limonade"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-es-0062",
+      "term": "Sushi",
+      "accepted": [
+        "Sushis"
+      ],
+      "nearMisses": [
+        "Reis",
+        "Fisch",
+        "Maki"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-es-0063",
+      "term": "Reis",
+      "accepted": [
+        "Reiskörner"
+      ],
+      "nearMisses": [
+        "Nudeln",
+        "Sushi"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-es-0064",
+      "term": "Nudeln",
+      "accepted": [
+        "Nudel",
+        "Pasta"
+      ],
+      "nearMisses": [
+        "Spaghetti",
+        "Reis",
+        "Spätzle"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-es-0065",
+      "term": "Döner",
+      "accepted": [
+        "Döner Kebab",
+        "Dönerkebab",
+        "Kebab"
+      ],
+      "nearMisses": [
+        "Hamburger",
+        "Pizza",
+        "Dürüm"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-es-0066",
+      "term": "Taco",
+      "accepted": [
+        "Tacos"
+      ],
+      "nearMisses": [
+        "Burrito",
+        "Sandwich"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-es-0067",
+      "term": "Pfannkuchen",
+      "accepted": [
+        "Eierkuchen",
+        "Crêpe",
+        "Crepe"
+      ],
+      "nearMisses": [
+        "Pizza",
+        "Waffel",
+        "Omelett"
+      ],
+      "difficulty": "mittel",
+      "uncertain": "„Crêpe“ als richtig gewertet; in Berlin heißt der Berliner auch Pfannkuchen."
+    },
+    {
+      "id": "draw-es-0068",
+      "term": "Waffel",
+      "accepted": [
+        "Waffeln"
+      ],
+      "nearMisses": [
+        "Keks",
+        "Gitter",
+        "Pfannkuchen"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-es-0069",
+      "term": "Muffin",
+      "accepted": [
+        "Muffins",
+        "Cupcake",
+        "Cupcakes"
+      ],
+      "nearMisses": [
+        "Kuchen",
+        "Torte"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-es-0070",
+      "term": "Donut",
+      "accepted": [
+        "Donuts",
+        "Doughnut"
+      ],
+      "nearMisses": [
+        "Bagel",
+        "Reifen",
+        "Berliner"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-es-0071",
+      "term": "Berliner",
+      "accepted": [
+        "Krapfen",
+        "Kreppel",
+        "Berliner Pfannkuchen"
+      ],
+      "nearMisses": [
+        "Donut",
+        "Muffin",
+        "Pfannkuchen"
+      ],
+      "difficulty": "schwer",
+      "uncertain": "Regionale Namen (Krapfen, Kreppel, Berliner Pfannkuchen); „Pfannkuchen“ allein ist ein eigener Begriff und nur knapp daneben."
+    },
+    {
+      "id": "draw-es-0072",
+      "term": "Lebkuchen",
+      "accepted": [
+        "Lebkuchenherz",
+        "Lebkuchenmann"
+      ],
+      "nearMisses": [
+        "Keks",
+        "Herz"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-es-0073",
+      "term": "Spiegelei",
+      "accepted": [
+        "Spiegeleier"
+      ],
+      "nearMisses": [
+        "Ei",
+        "Rührei",
+        "Sonne"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-es-0074",
+      "term": "Spieß",
+      "accepted": [
+        "Spieße",
+        "Grillspieß",
+        "Schaschlik"
+      ],
+      "nearMisses": [
+        "Wurst",
+        "Pfeil"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-es-0075",
+      "term": "Fondue",
+      "accepted": [
+        "Fondues",
+        "Käsefondue"
+      ],
+      "nearMisses": [
+        "Topf",
+        "Suppe",
+        "Raclette"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-es-0076",
+      "term": "Schnitzel",
+      "accepted": [
+        "Wiener Schnitzel"
+      ],
+      "nearMisses": [
+        "Steak",
+        "Fleisch"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-es-0077",
+      "term": "Steak",
+      "accepted": [
+        "Steaks"
+      ],
+      "nearMisses": [
+        "Schnitzel",
+        "Fleisch",
+        "Burger"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-es-0078",
+      "term": "Hähnchen",
+      "accepted": [
+        "Brathähnchen",
+        "Hühnchen",
+        "Hendl",
+        "Broiler"
+      ],
+      "nearMisses": [
+        "Huhn",
+        "Truthahn"
+      ],
+      "difficulty": "mittel",
+      "uncertain": "Regionale Namen (Hendl, Broiler) vollständig?"
+    },
+    {
+      "id": "draw-es-0079",
+      "term": "Fischstäbchen",
+      "accepted": [],
+      "nearMisses": [
+        "Fisch",
+        "Pommes"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-es-0080",
+      "term": "Gummibärchen",
+      "accepted": [
+        "Gummibär",
+        "Gummibären"
+      ],
+      "nearMisses": [
+        "Bär",
+        "Teddy",
+        "Bonbon"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-es-0081",
+      "term": "Zuckerwatte",
+      "accepted": [],
+      "nearMisses": [
+        "Wolke",
+        "Eis",
+        "Watte"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-es-0082",
+      "term": "Kaugummi",
+      "accepted": [
+        "Kaugummis"
+      ],
+      "nearMisses": [
+        "Bonbon",
+        "Blase",
+        "Luftballon"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-es-0083",
+      "term": "Nutella",
+      "accepted": [
+        "Nutellaglas",
+        "Nussnougatcreme",
+        "Schokocreme"
+      ],
+      "nearMisses": [
+        "Marmelade",
+        "Honig"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-es-0084",
+      "term": "Müsli",
+      "accepted": [
+        "Müslis",
+        "Müslischale",
+        "Schüssel Müsli"
+      ],
+      "nearMisses": [
+        "Cornflakes",
+        "Haferflocken",
+        "Suppe"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-es-0085",
+      "term": "Joghurt",
+      "accepted": [
+        "Joghurts",
+        "Jogurt"
+      ],
+      "nearMisses": [
+        "Milch",
+        "Quark",
+        "Pudding"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-es-0086",
+      "term": "Pudding",
+      "accepted": [
+        "Puddings"
+      ],
+      "nearMisses": [
+        "Wackelpudding",
+        "Götterspeise",
+        "Kuchen"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-es-0087",
+      "term": "Wackelpudding",
+      "accepted": [
+        "Götterspeise",
+        "Wackelpeter"
+      ],
+      "nearMisses": [
+        "Pudding",
+        "Gelee"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-es-0088",
+      "term": "Ketchup",
+      "accepted": [
+        "Ketschup",
+        "Tomatenketchup"
+      ],
+      "nearMisses": [
+        "Senf",
+        "Mayo",
+        "Soße"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-es-0089",
+      "term": "Senf",
+      "accepted": [
+        "Senftube",
+        "Mostrich"
+      ],
+      "nearMisses": [
+        "Ketchup",
+        "Mayo"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-es-0090",
+      "term": "Salz",
+      "accepted": [
+        "Salzstreuer"
+      ],
+      "nearMisses": [
+        "Pfeffer",
+        "Zucker"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-es-0091",
+      "term": "Pfeffer",
+      "accepted": [
+        "Pfefferstreuer",
+        "Pfeffermühle"
+      ],
+      "nearMisses": [
+        "Salz",
+        "Chili"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-es-0092",
+      "term": "Zucker",
+      "accepted": [
+        "Zuckerwürfel",
+        "Würfelzucker"
+      ],
+      "nearMisses": [
+        "Salz",
+        "Würfel"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-es-0093",
+      "term": "Peperoni",
+      "accepted": [
+        "Peperonis",
+        "Chili",
+        "Chilischote",
+        "Pfefferoni"
+      ],
+      "nearMisses": [
+        "Paprika",
+        "Karotte"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-es-0094",
+      "term": "Spargel",
+      "accepted": [
+        "Spargelstange",
+        "Spargelstangen"
+      ],
+      "nearMisses": [
+        "Lauch",
+        "Bohne"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-es-0095",
+      "term": "Erbse",
+      "accepted": [
+        "Erbsen",
+        "Erbsenschote"
+      ],
+      "nearMisses": [
+        "Bohne",
+        "Bohnen",
+        "Linse"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-es-0096",
+      "term": "Radieschen",
+      "accepted": [],
+      "nearMisses": [
+        "Rübe",
+        "Rote Bete",
+        "Kirsche"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-es-0097",
+      "term": "Aubergine",
+      "accepted": [
+        "Auberginen",
+        "Melanzani"
+      ],
+      "nearMisses": [
+        "Zucchini",
+        "Gurke",
+        "Paprika"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-es-0098",
+      "term": "Artischocke",
+      "accepted": [
+        "Artischocken"
+      ],
+      "nearMisses": [
+        "Kaktus",
+        "Tannenzapfen",
+        "Kohl"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-es-0099",
+      "term": "Sauerkraut",
+      "accepted": [],
+      "nearMisses": [
+        "Kraut",
+        "Kohl",
+        "Spaghetti"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-es-0100",
+      "term": "Raclette",
+      "accepted": [
+        "Raclettes"
+      ],
+      "nearMisses": [
+        "Fondue",
+        "Grill",
+        "Käse"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-es-0101",
+      "term": "Lakritz",
+      "accepted": [
+        "Lakritze",
+        "Lakritzschnecke"
+      ],
+      "nearMisses": [
+        "Bonbon",
+        "Schnecke"
+      ],
+      "difficulty": "schwer"
+    }
+  ]
+}

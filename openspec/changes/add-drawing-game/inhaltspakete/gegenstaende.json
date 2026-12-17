@@ -1,0 +1,1941 @@
+{
+  "pack": "gegenstaende",
+  "name": "Gegenstände & Alltag",
+  "language": "de",
+  "reviewed": false,
+  "terms": [
+    {
+      "id": "draw-ge-0001",
+      "term": "Haus",
+      "accepted": [
+        "Häuser",
+        "Wohnhaus",
+        "Einfamilienhaus"
+      ],
+      "nearMisses": [
+        "Hütte",
+        "Gebäude",
+        "Villa"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ge-0002",
+      "term": "Auto",
+      "accepted": [
+        "Autos",
+        "Wagen",
+        "PKW",
+        "Kfz"
+      ],
+      "nearMisses": [
+        "Bus",
+        "Lastwagen",
+        "Taxi"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ge-0003",
+      "term": "Baum",
+      "accepted": [
+        "Bäume"
+      ],
+      "nearMisses": [
+        "Busch",
+        "Strauch",
+        "Wald"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ge-0004",
+      "term": "Sonne",
+      "accepted": [
+        "Sonnen"
+      ],
+      "nearMisses": [
+        "Stern",
+        "Mond",
+        "Blume"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ge-0005",
+      "term": "Mond",
+      "accepted": [
+        "Monde",
+        "Halbmond",
+        "Vollmond"
+      ],
+      "nearMisses": [
+        "Sonne",
+        "Banane",
+        "Stern"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ge-0006",
+      "term": "Stern",
+      "accepted": [
+        "Sterne"
+      ],
+      "nearMisses": [
+        "Sonne",
+        "Seestern",
+        "Schneeflocke"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ge-0007",
+      "term": "Ball",
+      "accepted": [
+        "Bälle"
+      ],
+      "nearMisses": [
+        "Fußball",
+        "Kugel",
+        "Kreis",
+        "Luftballon"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ge-0008",
+      "term": "Buch",
+      "accepted": [
+        "Bücher"
+      ],
+      "nearMisses": [
+        "Heft",
+        "Zeitung",
+        "Brief"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ge-0009",
+      "term": "Stuhl",
+      "accepted": [
+        "Stühle"
+      ],
+      "nearMisses": [
+        "Sessel",
+        "Hocker",
+        "Tisch"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ge-0010",
+      "term": "Tisch",
+      "accepted": [
+        "Tische"
+      ],
+      "nearMisses": [
+        "Stuhl",
+        "Bank",
+        "Schreibtisch"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ge-0011",
+      "term": "Bett",
+      "accepted": [
+        "Betten"
+      ],
+      "nearMisses": [
+        "Sofa",
+        "Couch",
+        "Liege"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ge-0012",
+      "term": "Tür",
+      "accepted": [
+        "Türen",
+        "Haustür"
+      ],
+      "nearMisses": [
+        "Tor",
+        "Fenster"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ge-0013",
+      "term": "Fenster",
+      "accepted": [],
+      "nearMisses": [
+        "Tür",
+        "Bild",
+        "Spiegel"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ge-0014",
+      "term": "Schlüssel",
+      "accepted": [
+        "Hausschlüssel"
+      ],
+      "nearMisses": [
+        "Schloss",
+        "Schlüsselloch"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ge-0015",
+      "term": "Brille",
+      "accepted": [
+        "Brillen"
+      ],
+      "nearMisses": [
+        "Sonnenbrille",
+        "Lupe",
+        "Augen"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ge-0016",
+      "term": "Schuh",
+      "accepted": [
+        "Schuhe"
+      ],
+      "nearMisses": [
+        "Stiefel",
+        "Socke",
+        "Turnschuh"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ge-0017",
+      "term": "Hut",
+      "accepted": [
+        "Hüte",
+        "Zylinder"
+      ],
+      "nearMisses": [
+        "Mütze",
+        "Kappe",
+        "Krone"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ge-0018",
+      "term": "Uhr",
+      "accepted": [
+        "Uhren",
+        "Armbanduhr",
+        "Wanduhr"
+      ],
+      "nearMisses": [
+        "Wecker",
+        "Kompass"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ge-0019",
+      "term": "Regenschirm",
+      "accepted": [
+        "Regenschirme",
+        "Schirm",
+        "Schirme"
+      ],
+      "nearMisses": [
+        "Sonnenschirm",
+        "Pilz"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ge-0020",
+      "term": "Kerze",
+      "accepted": [
+        "Kerzen"
+      ],
+      "nearMisses": [
+        "Fackel",
+        "Feuer",
+        "Streichholz"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ge-0021",
+      "term": "Lampe",
+      "accepted": [
+        "Lampen",
+        "Leuchte",
+        "Stehlampe",
+        "Tischlampe"
+      ],
+      "nearMisses": [
+        "Kerze",
+        "Laterne"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ge-0022",
+      "term": "Telefon",
+      "accepted": [
+        "Telefone",
+        "Handy",
+        "Smartphone"
+      ],
+      "nearMisses": [
+        "Tablet",
+        "Computer"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ge-0023",
+      "term": "Fernseher",
+      "accepted": [
+        "TV",
+        "Fernsehen",
+        "Fernsehgerät"
+      ],
+      "nearMisses": [
+        "Bildschirm",
+        "Computer",
+        "Monitor"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ge-0024",
+      "term": "Gitarre",
+      "accepted": [
+        "Gitarren",
+        "E-Gitarre"
+      ],
+      "nearMisses": [
+        "Geige",
+        "Bass",
+        "Ukulele"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ge-0025",
+      "term": "Trommel",
+      "accepted": [
+        "Trommeln",
+        "Schlagzeug"
+      ],
+      "nearMisses": [
+        "Pauke",
+        "Eimer"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ge-0026",
+      "term": "Flasche",
+      "accepted": [
+        "Flaschen"
+      ],
+      "nearMisses": [
+        "Glas",
+        "Vase",
+        "Dose"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ge-0027",
+      "term": "Tasse",
+      "accepted": [
+        "Tassen",
+        "Becher",
+        "Kaffeetasse"
+      ],
+      "nearMisses": [
+        "Glas",
+        "Kanne",
+        "Kaffee"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ge-0028",
+      "term": "Glas",
+      "accepted": [
+        "Gläser",
+        "Trinkglas"
+      ],
+      "nearMisses": [
+        "Becher",
+        "Tasse",
+        "Flasche"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ge-0029",
+      "term": "Löffel",
+      "accepted": [],
+      "nearMisses": [
+        "Gabel",
+        "Kelle",
+        "Messer"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ge-0030",
+      "term": "Gabel",
+      "accepted": [
+        "Gabeln"
+      ],
+      "nearMisses": [
+        "Löffel",
+        "Messer",
+        "Mistgabel"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ge-0031",
+      "term": "Messer",
+      "accepted": [],
+      "nearMisses": [
+        "Schwert",
+        "Gabel",
+        "Dolch"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ge-0032",
+      "term": "Teller",
+      "accepted": [],
+      "nearMisses": [
+        "Schüssel",
+        "Pfanne",
+        "Tasse"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ge-0033",
+      "term": "Topf",
+      "accepted": [
+        "Töpfe",
+        "Kochtopf"
+      ],
+      "nearMisses": [
+        "Pfanne",
+        "Eimer",
+        "Schüssel"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ge-0034",
+      "term": "Pfanne",
+      "accepted": [
+        "Pfannen",
+        "Bratpfanne"
+      ],
+      "nearMisses": [
+        "Topf",
+        "Teller",
+        "Tennisschläger"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ge-0035",
+      "term": "Schere",
+      "accepted": [
+        "Scheren"
+      ],
+      "nearMisses": [
+        "Messer",
+        "Zange"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ge-0036",
+      "term": "Stift",
+      "accepted": [
+        "Stifte",
+        "Bleistift",
+        "Kugelschreiber",
+        "Kuli",
+        "Buntstift"
+      ],
+      "nearMisses": [
+        "Pinsel",
+        "Füller",
+        "Kreide"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ge-0037",
+      "term": "Pinsel",
+      "accepted": [],
+      "nearMisses": [
+        "Stift",
+        "Besen",
+        "Bürste"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0038",
+      "term": "Besen",
+      "accepted": [],
+      "nearMisses": [
+        "Bürste",
+        "Schaufel",
+        "Wischmopp"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ge-0039",
+      "term": "Eimer",
+      "accepted": [],
+      "nearMisses": [
+        "Topf",
+        "Kübel",
+        "Gießkanne"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ge-0040",
+      "term": "Leiter",
+      "accepted": [
+        "Leitern"
+      ],
+      "nearMisses": [
+        "Treppe",
+        "Zaun",
+        "Gitter"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ge-0041",
+      "term": "Hammer",
+      "accepted": [
+        "Hämmer"
+      ],
+      "nearMisses": [
+        "Axt",
+        "Zange",
+        "Nagel"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ge-0042",
+      "term": "Nagel",
+      "accepted": [
+        "Nägel"
+      ],
+      "nearMisses": [
+        "Schraube",
+        "Hammer",
+        "Nadel"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0043",
+      "term": "Schraube",
+      "accepted": [
+        "Schrauben"
+      ],
+      "nearMisses": [
+        "Nagel",
+        "Mutter",
+        "Schraubenzieher"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0044",
+      "term": "Säge",
+      "accepted": [
+        "Sägen"
+      ],
+      "nearMisses": [
+        "Messer",
+        "Axt"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0045",
+      "term": "Axt",
+      "accepted": [
+        "Äxte",
+        "Beil"
+      ],
+      "nearMisses": [
+        "Hammer",
+        "Säge"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0046",
+      "term": "Zange",
+      "accepted": [
+        "Zangen"
+      ],
+      "nearMisses": [
+        "Schere",
+        "Pinzette",
+        "Schraubenschlüssel"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0047",
+      "term": "Schaufel",
+      "accepted": [
+        "Schaufeln",
+        "Spaten"
+      ],
+      "nearMisses": [
+        "Besen",
+        "Löffel",
+        "Harke"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0048",
+      "term": "Rucksack",
+      "accepted": [
+        "Rucksäcke"
+      ],
+      "nearMisses": [
+        "Tasche",
+        "Koffer",
+        "Ranzen"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0049",
+      "term": "Koffer",
+      "accepted": [],
+      "nearMisses": [
+        "Tasche",
+        "Rucksack",
+        "Kiste"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0050",
+      "term": "Tasche",
+      "accepted": [
+        "Taschen",
+        "Handtasche"
+      ],
+      "nearMisses": [
+        "Rucksack",
+        "Koffer",
+        "Beutel"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ge-0051",
+      "term": "Geschenk",
+      "accepted": [
+        "Geschenke",
+        "Paket",
+        "Präsent"
+      ],
+      "nearMisses": [
+        "Karton",
+        "Kiste",
+        "Schleife"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ge-0052",
+      "term": "Kiste",
+      "accepted": [
+        "Kisten",
+        "Karton",
+        "Box"
+      ],
+      "nearMisses": [
+        "Paket",
+        "Truhe",
+        "Würfel"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ge-0053",
+      "term": "Würfel",
+      "accepted": [],
+      "nearMisses": [
+        "Kiste",
+        "Quader",
+        "Zucker"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ge-0054",
+      "term": "Luftballon",
+      "accepted": [
+        "Luftballons",
+        "Ballon",
+        "Ballons"
+      ],
+      "nearMisses": [
+        "Ball",
+        "Heißluftballon"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ge-0055",
+      "term": "Drachen",
+      "accepted": [
+        "Flugdrachen"
+      ],
+      "nearMisses": [
+        "Drache",
+        "Luftballon",
+        "Segel"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0056",
+      "term": "Kamera",
+      "accepted": [
+        "Kameras",
+        "Fotoapparat"
+      ],
+      "nearMisses": [
+        "Handy",
+        "Fernglas",
+        "Foto"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0057",
+      "term": "Fernglas",
+      "accepted": [
+        "Ferngläser"
+      ],
+      "nearMisses": [
+        "Brille",
+        "Kamera",
+        "Fernrohr"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0058",
+      "term": "Lupe",
+      "accepted": [
+        "Lupen",
+        "Vergrößerungsglas"
+      ],
+      "nearMisses": [
+        "Brille",
+        "Spiegel",
+        "Pfanne"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0059",
+      "term": "Spiegel",
+      "accepted": [],
+      "nearMisses": [
+        "Fenster",
+        "Bild",
+        "Glas"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0060",
+      "term": "Kamm",
+      "accepted": [
+        "Kämme"
+      ],
+      "nearMisses": [
+        "Bürste",
+        "Gabel"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0061",
+      "term": "Zahnbürste",
+      "accepted": [
+        "Zahnbürsten"
+      ],
+      "nearMisses": [
+        "Bürste",
+        "Zahnpasta",
+        "Kamm"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0062",
+      "term": "Seife",
+      "accepted": [
+        "Seifen"
+      ],
+      "nearMisses": [
+        "Schwamm",
+        "Shampoo"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0063",
+      "term": "Handtuch",
+      "accepted": [
+        "Handtücher"
+      ],
+      "nearMisses": [
+        "Decke",
+        "Tuch",
+        "Teppich"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0064",
+      "term": "Badewanne",
+      "accepted": [
+        "Badewannen",
+        "Wanne"
+      ],
+      "nearMisses": [
+        "Dusche",
+        "Waschbecken",
+        "Boot"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0065",
+      "term": "Dusche",
+      "accepted": [
+        "Duschen"
+      ],
+      "nearMisses": [
+        "Badewanne",
+        "Gießkanne",
+        "Regen"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0066",
+      "term": "Toilette",
+      "accepted": [
+        "Toiletten",
+        "Klo",
+        "WC",
+        "Klobrille"
+      ],
+      "nearMisses": [
+        "Waschbecken",
+        "Badewanne"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ge-0067",
+      "term": "Kühlschrank",
+      "accepted": [
+        "Kühlschränke"
+      ],
+      "nearMisses": [
+        "Schrank",
+        "Gefriertruhe",
+        "Ofen"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0068",
+      "term": "Waschmaschine",
+      "accepted": [
+        "Waschmaschinen"
+      ],
+      "nearMisses": [
+        "Trockner",
+        "Spülmaschine",
+        "Kühlschrank"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0069",
+      "term": "Staubsauger",
+      "accepted": [],
+      "nearMisses": [
+        "Besen",
+        "Föhn"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0070",
+      "term": "Föhn",
+      "accepted": [
+        "Föhne",
+        "Fön",
+        "Haartrockner"
+      ],
+      "nearMisses": [
+        "Pistole",
+        "Staubsauger"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0071",
+      "term": "Bügeleisen",
+      "accepted": [],
+      "nearMisses": [
+        "Schiff",
+        "Toaster"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0072",
+      "term": "Toaster",
+      "accepted": [],
+      "nearMisses": [
+        "Brot",
+        "Mikrowelle"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0073",
+      "term": "Mikrowelle",
+      "accepted": [
+        "Mikrowellen"
+      ],
+      "nearMisses": [
+        "Ofen",
+        "Fernseher",
+        "Toaster"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0074",
+      "term": "Wecker",
+      "accepted": [],
+      "nearMisses": [
+        "Uhr",
+        "Telefon"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0075",
+      "term": "Kissen",
+      "accepted": [
+        "Kopfkissen"
+      ],
+      "nearMisses": [
+        "Decke",
+        "Bett"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0076",
+      "term": "Sofa",
+      "accepted": [
+        "Sofas",
+        "Couch",
+        "Couches"
+      ],
+      "nearMisses": [
+        "Sessel",
+        "Bett",
+        "Bank"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ge-0077",
+      "term": "Teppich",
+      "accepted": [
+        "Teppiche"
+      ],
+      "nearMisses": [
+        "Decke",
+        "Handtuch",
+        "Matte"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0078",
+      "term": "Vorhang",
+      "accepted": [
+        "Vorhänge",
+        "Gardine",
+        "Gardinen"
+      ],
+      "nearMisses": [
+        "Fenster",
+        "Decke"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0079",
+      "term": "Schrank",
+      "accepted": [
+        "Schränke",
+        "Kleiderschrank"
+      ],
+      "nearMisses": [
+        "Kommode",
+        "Regal",
+        "Kühlschrank"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0080",
+      "term": "Regal",
+      "accepted": [
+        "Regale",
+        "Bücherregal"
+      ],
+      "nearMisses": [
+        "Schrank",
+        "Leiter"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0081",
+      "term": "Kerzenständer",
+      "accepted": [
+        "Kerzenhalter",
+        "Leuchter"
+      ],
+      "nearMisses": [
+        "Kerze",
+        "Lampe"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-ge-0082",
+      "term": "Gießkanne",
+      "accepted": [
+        "Gießkannen"
+      ],
+      "nearMisses": [
+        "Eimer",
+        "Kanne",
+        "Dusche"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0083",
+      "term": "Schubkarre",
+      "accepted": [
+        "Schubkarren"
+      ],
+      "nearMisses": [
+        "Wagen",
+        "Eimer"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0084",
+      "term": "Zelt",
+      "accepted": [
+        "Zelte"
+      ],
+      "nearMisses": [
+        "Haus",
+        "Pyramide",
+        "Dreieck"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ge-0085",
+      "term": "Fahne",
+      "accepted": [
+        "Fahnen",
+        "Flagge",
+        "Flaggen"
+      ],
+      "nearMisses": [
+        "Segel",
+        "Wimpel"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ge-0086",
+      "term": "Krone",
+      "accepted": [
+        "Kronen"
+      ],
+      "nearMisses": [
+        "Hut",
+        "König",
+        "Diadem"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ge-0087",
+      "term": "Schwert",
+      "accepted": [
+        "Schwerter"
+      ],
+      "nearMisses": [
+        "Messer",
+        "Säbel",
+        "Dolch"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0088",
+      "term": "Schild",
+      "accepted": [
+        "Schilde"
+      ],
+      "nearMisses": [
+        "Wappen",
+        "Ritter"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0089",
+      "term": "Pfeil",
+      "accepted": [
+        "Pfeile"
+      ],
+      "nearMisses": [
+        "Bogen",
+        "Speer"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0090",
+      "term": "Bogen",
+      "accepted": [
+        "Bögen",
+        "Pfeil und Bogen"
+      ],
+      "nearMisses": [
+        "Pfeil",
+        "Armbrust"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0091",
+      "term": "Rakete",
+      "accepted": [
+        "Raketen"
+      ],
+      "nearMisses": [
+        "Flugzeug",
+        "Ufo",
+        "Feuerwerk"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ge-0092",
+      "term": "Ufo",
+      "accepted": [
+        "Ufos",
+        "fliegende Untertasse"
+      ],
+      "nearMisses": [
+        "Rakete",
+        "Raumschiff",
+        "Alien"
+      ],
+      "difficulty": "mittel",
+      "uncertain": "„fliegende Untertasse“ als richtig gewertet."
+    },
+    {
+      "id": "draw-ge-0093",
+      "term": "Roboter",
+      "accepted": [],
+      "nearMisses": [
+        "Mensch",
+        "Maschine",
+        "Ritter"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0094",
+      "term": "Puppe",
+      "accepted": [
+        "Puppen"
+      ],
+      "nearMisses": [
+        "Teddy",
+        "Mensch",
+        "Baby"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0095",
+      "term": "Teddybär",
+      "accepted": [
+        "Teddybären",
+        "Teddy",
+        "Teddys",
+        "Kuscheltier"
+      ],
+      "nearMisses": [
+        "Bär",
+        "Puppe"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0096",
+      "term": "Kreisel",
+      "accepted": [],
+      "nearMisses": [
+        "Pilz",
+        "Spirale"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-ge-0097",
+      "term": "Jojo",
+      "accepted": [
+        "Jojos",
+        "Yo-Yo"
+      ],
+      "nearMisses": [
+        "Kreisel",
+        "Rad"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-ge-0098",
+      "term": "Brief",
+      "accepted": [
+        "Briefe",
+        "Umschlag",
+        "Briefumschlag"
+      ],
+      "nearMisses": [
+        "Karte",
+        "Post",
+        "Paket"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0099",
+      "term": "Briefmarke",
+      "accepted": [
+        "Briefmarken"
+      ],
+      "nearMisses": [
+        "Brief",
+        "Stempel"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-ge-0100",
+      "term": "Zeitung",
+      "accepted": [
+        "Zeitungen"
+      ],
+      "nearMisses": [
+        "Buch",
+        "Zeitschrift",
+        "Brief"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0101",
+      "term": "Kalender",
+      "accepted": [],
+      "nearMisses": [
+        "Uhr",
+        "Buch",
+        "Tabelle"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0102",
+      "term": "Karte",
+      "accepted": [
+        "Karten",
+        "Landkarte",
+        "Stadtplan"
+      ],
+      "nearMisses": [
+        "Atlas",
+        "Plan",
+        "Brief"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0103",
+      "term": "Kompass",
+      "accepted": [
+        "Kompasse"
+      ],
+      "nearMisses": [
+        "Uhr",
+        "Karte"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-ge-0104",
+      "term": "Anker",
+      "accepted": [],
+      "nearMisses": [
+        "Haken",
+        "Kreuz",
+        "Schiff"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0105",
+      "term": "Glocke",
+      "accepted": [
+        "Glocken"
+      ],
+      "nearMisses": [
+        "Klingel",
+        "Kirche",
+        "Topf"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0106",
+      "term": "Trompete",
+      "accepted": [
+        "Trompeten"
+      ],
+      "nearMisses": [
+        "Posaune",
+        "Horn",
+        "Tröte"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0107",
+      "term": "Klavier",
+      "accepted": [
+        "Klaviere",
+        "Piano",
+        "Flügel"
+      ],
+      "nearMisses": [
+        "Orgel",
+        "Keyboard",
+        "Tisch"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0108",
+      "term": "Geige",
+      "accepted": [
+        "Geigen",
+        "Violine"
+      ],
+      "nearMisses": [
+        "Gitarre",
+        "Bratsche",
+        "Cello"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0109",
+      "term": "Mikrofon",
+      "accepted": [
+        "Mikrofone",
+        "Mikro"
+      ],
+      "nearMisses": [
+        "Lautsprecher",
+        "Eis",
+        "Fackel"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0110",
+      "term": "Kopfhörer",
+      "accepted": [],
+      "nearMisses": [
+        "Ohrenschützer",
+        "Ohrstöpsel",
+        "Mikrofon"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0111",
+      "term": "Computer",
+      "accepted": [
+        "PC",
+        "Laptop",
+        "Rechner"
+      ],
+      "nearMisses": [
+        "Fernseher",
+        "Tastatur",
+        "Bildschirm"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ge-0112",
+      "term": "Tastatur",
+      "accepted": [
+        "Tastaturen"
+      ],
+      "nearMisses": [
+        "Computer",
+        "Klavier"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0113",
+      "term": "Batterie",
+      "accepted": [
+        "Batterien",
+        "Akku"
+      ],
+      "nearMisses": [
+        "Stecker",
+        "Strom"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0114",
+      "term": "Glühbirne",
+      "accepted": [
+        "Glühbirnen",
+        "Glühlampe"
+      ],
+      "nearMisses": [
+        "Birne",
+        "Kerze",
+        "Idee"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0115",
+      "term": "Steckdose",
+      "accepted": [
+        "Steckdosen"
+      ],
+      "nearMisses": [
+        "Stecker",
+        "Schweinenase",
+        "Gesicht"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0116",
+      "term": "Kabel",
+      "accepted": [],
+      "nearMisses": [
+        "Schnur",
+        "Seil",
+        "Schlange"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0117",
+      "term": "Magnet",
+      "accepted": [
+        "Magnete",
+        "Hufeisenmagnet"
+      ],
+      "nearMisses": [
+        "Hufeisen",
+        "Eisen"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0118",
+      "term": "Hufeisen",
+      "accepted": [],
+      "nearMisses": [
+        "Magnet",
+        "Pferd",
+        "Glück"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0119",
+      "term": "Kette",
+      "accepted": [
+        "Ketten",
+        "Halskette"
+      ],
+      "nearMisses": [
+        "Seil",
+        "Armband",
+        "Perlen"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0120",
+      "term": "Ring",
+      "accepted": [
+        "Ringe",
+        "Ehering"
+      ],
+      "nearMisses": [
+        "Kreis",
+        "Kette",
+        "Diamant"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ge-0121",
+      "term": "Diamant",
+      "accepted": [
+        "Diamanten",
+        "Edelstein",
+        "Kristall"
+      ],
+      "nearMisses": [
+        "Ring",
+        "Schmuck"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0122",
+      "term": "Handschuh",
+      "accepted": [
+        "Handschuhe",
+        "Fäustling"
+      ],
+      "nearMisses": [
+        "Hand",
+        "Socke"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0123",
+      "term": "Schal",
+      "accepted": [
+        "Schals"
+      ],
+      "nearMisses": [
+        "Mütze",
+        "Krawatte",
+        "Tuch"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0124",
+      "term": "Mütze",
+      "accepted": [
+        "Mützen",
+        "Wollmütze",
+        "Kappe"
+      ],
+      "nearMisses": [
+        "Hut",
+        "Schal"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ge-0125",
+      "term": "Krawatte",
+      "accepted": [
+        "Krawatten",
+        "Schlips"
+      ],
+      "nearMisses": [
+        "Schal",
+        "Fliege",
+        "Anzug"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0126",
+      "term": "Socke",
+      "accepted": [
+        "Socken",
+        "Strumpf",
+        "Strümpfe"
+      ],
+      "nearMisses": [
+        "Schuh",
+        "Stiefel"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0127",
+      "term": "Hose",
+      "accepted": [
+        "Hosen",
+        "Jeans"
+      ],
+      "nearMisses": [
+        "Rock",
+        "Shorts",
+        "Unterhose"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ge-0128",
+      "term": "Kleid",
+      "accepted": [
+        "Kleider"
+      ],
+      "nearMisses": [
+        "Rock",
+        "Bluse",
+        "Hemd"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0129",
+      "term": "T-Shirt",
+      "accepted": [
+        "T-Shirts",
+        "Shirt"
+      ],
+      "nearMisses": [
+        "Pullover",
+        "Kleid"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ge-0130",
+      "term": "Stiefel",
+      "accepted": [
+        "Gummistiefel"
+      ],
+      "nearMisses": [
+        "Schuh",
+        "Socke"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0131",
+      "term": "Knopf",
+      "accepted": [
+        "Knöpfe"
+      ],
+      "nearMisses": [
+        "Münze",
+        "Kreis"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0132",
+      "term": "Nadel",
+      "accepted": [
+        "Nadeln",
+        "Nähnadel"
+      ],
+      "nearMisses": [
+        "Nagel",
+        "Stecknadel"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-ge-0133",
+      "term": "Sicherheitsnadel",
+      "accepted": [
+        "Sicherheitsnadeln"
+      ],
+      "nearMisses": [
+        "Nadel",
+        "Büroklammer"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-ge-0134",
+      "term": "Büroklammer",
+      "accepted": [
+        "Büroklammern"
+      ],
+      "nearMisses": [
+        "Nadel",
+        "Draht"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-ge-0135",
+      "term": "Fahrrad",
+      "accepted": [
+        "Fahrräder",
+        "Rad",
+        "Velo"
+      ],
+      "nearMisses": [
+        "Drahtesel",
+        "Motorrad",
+        "Roller",
+        "Einrad"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ge-0136",
+      "term": "Kinderwagen",
+      "accepted": [],
+      "nearMisses": [
+        "Einkaufswagen",
+        "Wagen",
+        "Baby"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0137",
+      "term": "Einkaufswagen",
+      "accepted": [],
+      "nearMisses": [
+        "Kinderwagen",
+        "Korb"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0138",
+      "term": "Korb",
+      "accepted": [
+        "Körbe",
+        "Einkaufskorb",
+        "Picknickkorb"
+      ],
+      "nearMisses": [
+        "Tasche",
+        "Eimer"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0139",
+      "term": "Thermometer",
+      "accepted": [
+        "Fieberthermometer"
+      ],
+      "nearMisses": [
+        "Spritze",
+        "Stift"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-ge-0140",
+      "term": "Spritze",
+      "accepted": [
+        "Spritzen"
+      ],
+      "nearMisses": [
+        "Thermometer",
+        "Nadel",
+        "Stift"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0141",
+      "term": "Pflaster",
+      "accepted": [],
+      "nearMisses": [
+        "Verband",
+        "Kreuz"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0142",
+      "term": "Zahnpasta",
+      "accepted": [
+        "Zahnpasten",
+        "Zahncreme"
+      ],
+      "nearMisses": [
+        "Zahnbürste",
+        "Tube",
+        "Creme"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0143",
+      "term": "Wäscheklammer",
+      "accepted": [
+        "Wäscheklammern"
+      ],
+      "nearMisses": [
+        "Klammer",
+        "Büroklammer"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-ge-0144",
+      "term": "Mausefalle",
+      "accepted": [
+        "Mausefallen"
+      ],
+      "nearMisses": [
+        "Maus",
+        "Käse",
+        "Falle"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-ge-0145",
+      "term": "Sanduhr",
+      "accepted": [
+        "Sanduhren",
+        "Stundenglas"
+      ],
+      "nearMisses": [
+        "Uhr",
+        "Wecker"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0146",
+      "term": "Fackel",
+      "accepted": [
+        "Fackeln"
+      ],
+      "nearMisses": [
+        "Kerze",
+        "Eis",
+        "Feuer"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0147",
+      "term": "Leuchtturm",
+      "accepted": [
+        "Leuchttürme"
+      ],
+      "nearMisses": [
+        "Turm",
+        "Rakete",
+        "Lampe"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ge-0148",
+      "term": "Schneemann",
+      "accepted": [
+        "Schneemänner"
+      ],
+      "nearMisses": [
+        "Schneeball",
+        "Mensch"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ge-0149",
+      "term": "Vogelscheuche",
+      "accepted": [
+        "Vogelscheuchen"
+      ],
+      "nearMisses": [
+        "Mensch",
+        "Puppe"
+      ],
+      "difficulty": "mittel"
+    }
+  ]
+}

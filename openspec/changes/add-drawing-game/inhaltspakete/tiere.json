@@ -1,0 +1,1640 @@
+{
+  "pack": "tiere",
+  "name": "Tiere",
+  "language": "de",
+  "reviewed": false,
+  "terms": [
+    {
+      "id": "draw-ti-0001",
+      "term": "Hund",
+      "accepted": [
+        "Hunde",
+        "Wauwau",
+        "Köter"
+      ],
+      "nearMisses": [
+        "Wolf",
+        "Fuchs",
+        "Welpe"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ti-0002",
+      "term": "Katze",
+      "accepted": [
+        "Katzen",
+        "Mieze",
+        "Hauskatze",
+        "Kater"
+      ],
+      "nearMisses": [
+        "Tiger",
+        "Löwe",
+        "Luchs"
+      ],
+      "difficulty": "leicht",
+      "uncertain": "„Kater“ als richtig gewertet."
+    },
+    {
+      "id": "draw-ti-0003",
+      "term": "Maus",
+      "accepted": [
+        "Mäuse"
+      ],
+      "nearMisses": [
+        "Ratte",
+        "Hamster"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ti-0004",
+      "term": "Elefant",
+      "accepted": [
+        "Elefanten"
+      ],
+      "nearMisses": [
+        "Mammut",
+        "Nashorn",
+        "Nilpferd"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ti-0005",
+      "term": "Giraffe",
+      "accepted": [
+        "Giraffen"
+      ],
+      "nearMisses": [
+        "Kamel",
+        "Okapi",
+        "Lama"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ti-0006",
+      "term": "Fisch",
+      "accepted": [
+        "Fische"
+      ],
+      "nearMisses": [
+        "Hai",
+        "Wal",
+        "Goldfisch"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ti-0007",
+      "term": "Vogel",
+      "accepted": [
+        "Vögel"
+      ],
+      "nearMisses": [
+        "Spatz",
+        "Meise",
+        "Taube"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ti-0008",
+      "term": "Schwein",
+      "accepted": [
+        "Schweine",
+        "Sau",
+        "Ferkel"
+      ],
+      "nearMisses": [
+        "Wildschwein",
+        "Kuh"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ti-0009",
+      "term": "Kuh",
+      "accepted": [
+        "Kühe",
+        "Rind",
+        "Rinder"
+      ],
+      "nearMisses": [
+        "Stier",
+        "Ochse",
+        "Ziege"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ti-0010",
+      "term": "Pferd",
+      "accepted": [
+        "Pferde",
+        "Ross",
+        "Gaul"
+      ],
+      "nearMisses": [
+        "Esel",
+        "Pony",
+        "Zebra"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ti-0011",
+      "term": "Schaf",
+      "accepted": [
+        "Schafe"
+      ],
+      "nearMisses": [
+        "Lamm",
+        "Ziege",
+        "Widder"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ti-0012",
+      "term": "Hase",
+      "accepted": [
+        "Hasen",
+        "Kaninchen"
+      ],
+      "nearMisses": [
+        "Meerschweinchen",
+        "Maus"
+      ],
+      "difficulty": "leicht",
+      "uncertain": "„Kaninchen“ als richtig gewertet; zoologisch verschieden, beim Zeichnen nicht unterscheidbar."
+    },
+    {
+      "id": "draw-ti-0013",
+      "term": "Schlange",
+      "accepted": [
+        "Schlangen"
+      ],
+      "nearMisses": [
+        "Wurm",
+        "Aal",
+        "Eidechse"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ti-0014",
+      "term": "Schnecke",
+      "accepted": [
+        "Schnecken",
+        "Weinbergschnecke"
+      ],
+      "nearMisses": [
+        "Nacktschnecke",
+        "Muschel",
+        "Wurm"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ti-0015",
+      "term": "Biene",
+      "accepted": [
+        "Bienen",
+        "Honigbiene"
+      ],
+      "nearMisses": [
+        "Wespe",
+        "Hummel",
+        "Fliege"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ti-0016",
+      "term": "Spinne",
+      "accepted": [
+        "Spinnen"
+      ],
+      "nearMisses": [
+        "Käfer",
+        "Ameise",
+        "Krabbe"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ti-0017",
+      "term": "Ente",
+      "accepted": [
+        "Enten"
+      ],
+      "nearMisses": [
+        "Gans",
+        "Schwan",
+        "Huhn"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ti-0018",
+      "term": "Huhn",
+      "accepted": [
+        "Hühner",
+        "Henne"
+      ],
+      "nearMisses": [
+        "Hahn",
+        "Küken",
+        "Ente"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ti-0019",
+      "term": "Frosch",
+      "accepted": [
+        "Frösche"
+      ],
+      "nearMisses": [
+        "Kröte",
+        "Laubfrosch"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ti-0020",
+      "term": "Schildkröte",
+      "accepted": [
+        "Schildkröten"
+      ],
+      "nearMisses": [
+        "Schnecke",
+        "Igel"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ti-0021",
+      "term": "Löwe",
+      "accepted": [
+        "Löwen"
+      ],
+      "nearMisses": [
+        "Tiger",
+        "Katze",
+        "Löwin"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ti-0022",
+      "term": "Bär",
+      "accepted": [
+        "Bären"
+      ],
+      "nearMisses": [
+        "Teddy",
+        "Eisbär",
+        "Hund"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ti-0023",
+      "term": "Affe",
+      "accepted": [
+        "Affen"
+      ],
+      "nearMisses": [
+        "Gorilla",
+        "Schimpanse",
+        "Orang-Utan"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ti-0024",
+      "term": "Krokodil",
+      "accepted": [
+        "Krokodile",
+        "Alligator"
+      ],
+      "nearMisses": [
+        "Eidechse",
+        "Drache",
+        "Dinosaurier"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ti-0025",
+      "term": "Pinguin",
+      "accepted": [
+        "Pinguine"
+      ],
+      "nearMisses": [
+        "Ente",
+        "Möwe",
+        "Papagei"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ti-0026",
+      "term": "Igel",
+      "accepted": [],
+      "nearMisses": [
+        "Stachelschwein",
+        "Maus",
+        "Maulwurf"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ti-0027",
+      "term": "Eule",
+      "accepted": [
+        "Eulen",
+        "Uhu",
+        "Kauz"
+      ],
+      "nearMisses": [
+        "Vogel",
+        "Rabe"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ti-0028",
+      "term": "Wal",
+      "accepted": [
+        "Wale",
+        "Walfisch"
+      ],
+      "nearMisses": [
+        "Hai",
+        "Delfin",
+        "Fisch"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ti-0029",
+      "term": "Hai",
+      "accepted": [
+        "Haie",
+        "Haifisch"
+      ],
+      "nearMisses": [
+        "Delfin",
+        "Wal",
+        "Fisch"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ti-0030",
+      "term": "Schmetterling",
+      "accepted": [
+        "Schmetterlinge",
+        "Falter"
+      ],
+      "nearMisses": [
+        "Raupe",
+        "Libelle",
+        "Motte"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ti-0031",
+      "term": "Marienkäfer",
+      "accepted": [],
+      "nearMisses": [
+        "Käfer",
+        "Biene"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ti-0032",
+      "term": "Zebra",
+      "accepted": [
+        "Zebras"
+      ],
+      "nearMisses": [
+        "Pferd",
+        "Esel"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ti-0033",
+      "term": "Hahn",
+      "accepted": [
+        "Hähne",
+        "Gockel"
+      ],
+      "nearMisses": [
+        "Huhn",
+        "Henne",
+        "Küken"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ti-0034",
+      "term": "Ziege",
+      "accepted": [
+        "Ziegen",
+        "Geiß"
+      ],
+      "nearMisses": [
+        "Schaf",
+        "Bock",
+        "Steinbock"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ti-0035",
+      "term": "Krake",
+      "accepted": [
+        "Kraken",
+        "Oktopus",
+        "Tintenfisch"
+      ],
+      "nearMisses": [
+        "Qualle",
+        "Krabbe"
+      ],
+      "difficulty": "leicht",
+      "uncertain": "„Tintenfisch“ als richtig gewertet; zoologisch ungenau, umgangssprachlich üblich."
+    },
+    {
+      "id": "draw-ti-0036",
+      "term": "Kamel",
+      "accepted": [
+        "Kamele",
+        "Dromedar"
+      ],
+      "nearMisses": [
+        "Lama",
+        "Pferd",
+        "Giraffe"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ti-0037",
+      "term": "Delfin",
+      "accepted": [
+        "Delfine",
+        "Delphin",
+        "Delphine"
+      ],
+      "nearMisses": [
+        "Wal",
+        "Hai",
+        "Fisch"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ti-0038",
+      "term": "Fuchs",
+      "accepted": [
+        "Füchse"
+      ],
+      "nearMisses": [
+        "Wolf",
+        "Hund",
+        "Katze"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ti-0039",
+      "term": "Eichhörnchen",
+      "accepted": [
+        "Eichkätzchen"
+      ],
+      "nearMisses": [
+        "Maus",
+        "Streifenhörnchen",
+        "Fuchs"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ti-0040",
+      "term": "Papagei",
+      "accepted": [
+        "Papageien",
+        "Ara"
+      ],
+      "nearMisses": [
+        "Wellensittich",
+        "Vogel",
+        "Tukan"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ti-0041",
+      "term": "Känguru",
+      "accepted": [
+        "Kängurus",
+        "Kanguru"
+      ],
+      "nearMisses": [
+        "Hase",
+        "Koala"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ti-0042",
+      "term": "Nashorn",
+      "accepted": [
+        "Nashörner",
+        "Rhinozeros"
+      ],
+      "nearMisses": [
+        "Nilpferd",
+        "Elefant",
+        "Einhorn"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ti-0043",
+      "term": "Nilpferd",
+      "accepted": [
+        "Nilpferde",
+        "Flusspferd",
+        "Hippo"
+      ],
+      "nearMisses": [
+        "Nashorn",
+        "Elefant",
+        "Schwein"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ti-0044",
+      "term": "Tiger",
+      "accepted": [],
+      "nearMisses": [
+        "Löwe",
+        "Leopard",
+        "Gepard"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ti-0045",
+      "term": "Storch",
+      "accepted": [
+        "Störche",
+        "Klapperstorch"
+      ],
+      "nearMisses": [
+        "Kranich",
+        "Reiher",
+        "Flamingo"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ti-0046",
+      "term": "Flamingo",
+      "accepted": [
+        "Flamingos"
+      ],
+      "nearMisses": [
+        "Storch",
+        "Reiher",
+        "Ente"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ti-0047",
+      "term": "Qualle",
+      "accepted": [
+        "Quallen"
+      ],
+      "nearMisses": [
+        "Krake",
+        "Tintenfisch"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ti-0048",
+      "term": "Krabbe",
+      "accepted": [
+        "Krabben",
+        "Krebs",
+        "Taschenkrebs"
+      ],
+      "nearMisses": [
+        "Hummer",
+        "Spinne",
+        "Skorpion"
+      ],
+      "difficulty": "mittel",
+      "uncertain": "„Krebs“ als richtig gewertet."
+    },
+    {
+      "id": "draw-ti-0049",
+      "term": "Hummer",
+      "accepted": [],
+      "nearMisses": [
+        "Krebs",
+        "Krabbe",
+        "Garnele"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ti-0050",
+      "term": "Seepferdchen",
+      "accepted": [],
+      "nearMisses": [
+        "Pferd",
+        "Fisch",
+        "Seestern"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ti-0051",
+      "term": "Seestern",
+      "accepted": [
+        "Seesterne"
+      ],
+      "nearMisses": [
+        "Stern",
+        "Qualle",
+        "Muschel"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ti-0052",
+      "term": "Muschel",
+      "accepted": [
+        "Muscheln"
+      ],
+      "nearMisses": [
+        "Schnecke",
+        "Auster"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ti-0053",
+      "term": "Maulwurf",
+      "accepted": [
+        "Maulwürfe"
+      ],
+      "nearMisses": [
+        "Maus",
+        "Igel",
+        "Wühlmaus"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ti-0054",
+      "term": "Fledermaus",
+      "accepted": [
+        "Fledermäuse"
+      ],
+      "nearMisses": [
+        "Vogel",
+        "Vampir",
+        "Maus"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ti-0055",
+      "term": "Wolf",
+      "accepted": [
+        "Wölfe"
+      ],
+      "nearMisses": [
+        "Hund",
+        "Fuchs",
+        "Husky"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ti-0056",
+      "term": "Hirsch",
+      "accepted": [
+        "Hirsche"
+      ],
+      "nearMisses": [
+        "Reh",
+        "Elch",
+        "Rentier"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ti-0057",
+      "term": "Reh",
+      "accepted": [
+        "Rehe",
+        "Bambi"
+      ],
+      "nearMisses": [
+        "Hirsch",
+        "Ziege"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ti-0058",
+      "term": "Elch",
+      "accepted": [
+        "Elche"
+      ],
+      "nearMisses": [
+        "Hirsch",
+        "Rentier",
+        "Kuh"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ti-0059",
+      "term": "Rentier",
+      "accepted": [
+        "Rentiere"
+      ],
+      "nearMisses": [
+        "Hirsch",
+        "Elch"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ti-0060",
+      "term": "Koala",
+      "accepted": [
+        "Koalas",
+        "Koalabär"
+      ],
+      "nearMisses": [
+        "Bär",
+        "Faultier",
+        "Panda"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ti-0061",
+      "term": "Panda",
+      "accepted": [
+        "Pandas",
+        "Pandabär"
+      ],
+      "nearMisses": [
+        "Bär",
+        "Koala",
+        "Waschbär"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ti-0062",
+      "term": "Faultier",
+      "accepted": [
+        "Faultiere"
+      ],
+      "nearMisses": [
+        "Affe",
+        "Koala"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ti-0063",
+      "term": "Waschbär",
+      "accepted": [
+        "Waschbären"
+      ],
+      "nearMisses": [
+        "Panda",
+        "Dachs",
+        "Fuchs"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ti-0064",
+      "term": "Dachs",
+      "accepted": [
+        "Dachse"
+      ],
+      "nearMisses": [
+        "Waschbär",
+        "Maulwurf",
+        "Igel"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-ti-0065",
+      "term": "Biber",
+      "accepted": [],
+      "nearMisses": [
+        "Otter",
+        "Ratte",
+        "Maulwurf"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ti-0066",
+      "term": "Otter",
+      "accepted": [
+        "Fischotter",
+        "Seeotter"
+      ],
+      "nearMisses": [
+        "Biber",
+        "Robbe"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ti-0067",
+      "term": "Robbe",
+      "accepted": [
+        "Robben",
+        "Seehund",
+        "Seehunde"
+      ],
+      "nearMisses": [
+        "Seelöwe",
+        "Walross",
+        "Pinguin"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ti-0068",
+      "term": "Walross",
+      "accepted": [
+        "Walrosse"
+      ],
+      "nearMisses": [
+        "Robbe",
+        "Seelöwe",
+        "Elefant"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ti-0069",
+      "term": "Eisbär",
+      "accepted": [
+        "Eisbären"
+      ],
+      "nearMisses": [
+        "Bär",
+        "Pinguin"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ti-0070",
+      "term": "Gorilla",
+      "accepted": [
+        "Gorillas"
+      ],
+      "nearMisses": [
+        "Affe",
+        "Schimpanse",
+        "King Kong"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ti-0071",
+      "term": "Leopard",
+      "accepted": [
+        "Leoparden",
+        "Panther"
+      ],
+      "nearMisses": [
+        "Gepard",
+        "Tiger",
+        "Jaguar"
+      ],
+      "difficulty": "schwer",
+      "uncertain": "„Panther“ als richtig gewertet (schwarzer Leopard)."
+    },
+    {
+      "id": "draw-ti-0072",
+      "term": "Gepard",
+      "accepted": [
+        "Geparden"
+      ],
+      "nearMisses": [
+        "Leopard",
+        "Tiger",
+        "Jaguar"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-ti-0073",
+      "term": "Hyäne",
+      "accepted": [
+        "Hyänen"
+      ],
+      "nearMisses": [
+        "Hund",
+        "Wolf",
+        "Schakal"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-ti-0074",
+      "term": "Strauß",
+      "accepted": [
+        "Strauße",
+        "Vogel Strauß"
+      ],
+      "nearMisses": [
+        "Emu",
+        "Flamingo"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ti-0075",
+      "term": "Pfau",
+      "accepted": [
+        "Pfauen"
+      ],
+      "nearMisses": [
+        "Truthahn",
+        "Fasan",
+        "Papagei"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ti-0076",
+      "term": "Truthahn",
+      "accepted": [
+        "Truthähne",
+        "Pute",
+        "Puter"
+      ],
+      "nearMisses": [
+        "Huhn",
+        "Hahn",
+        "Pfau"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ti-0077",
+      "term": "Gans",
+      "accepted": [
+        "Gänse"
+      ],
+      "nearMisses": [
+        "Ente",
+        "Schwan"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ti-0078",
+      "term": "Schwan",
+      "accepted": [
+        "Schwäne"
+      ],
+      "nearMisses": [
+        "Ente",
+        "Gans"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ti-0079",
+      "term": "Specht",
+      "accepted": [
+        "Spechte"
+      ],
+      "nearMisses": [
+        "Vogel",
+        "Kolibri"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ti-0080",
+      "term": "Kolibri",
+      "accepted": [
+        "Kolibris"
+      ],
+      "nearMisses": [
+        "Vogel",
+        "Biene",
+        "Specht"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-ti-0081",
+      "term": "Adler",
+      "accepted": [
+        "Steinadler",
+        "Weißkopfseeadler"
+      ],
+      "nearMisses": [
+        "Falke",
+        "Geier",
+        "Bussard"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ti-0082",
+      "term": "Geier",
+      "accepted": [],
+      "nearMisses": [
+        "Adler",
+        "Rabe"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-ti-0083",
+      "term": "Möwe",
+      "accepted": [
+        "Möwen"
+      ],
+      "nearMisses": [
+        "Taube",
+        "Albatros"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ti-0084",
+      "term": "Rabe",
+      "accepted": [
+        "Raben",
+        "Krähe",
+        "Krähen"
+      ],
+      "nearMisses": [
+        "Amsel",
+        "Vogel"
+      ],
+      "difficulty": "mittel",
+      "uncertain": "„Krähe“ als richtig gewertet."
+    },
+    {
+      "id": "draw-ti-0085",
+      "term": "Taube",
+      "accepted": [
+        "Tauben"
+      ],
+      "nearMisses": [
+        "Möwe",
+        "Vogel"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ti-0086",
+      "term": "Ameise",
+      "accepted": [
+        "Ameisen"
+      ],
+      "nearMisses": [
+        "Käfer",
+        "Termite",
+        "Spinne"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ti-0087",
+      "term": "Wespe",
+      "accepted": [
+        "Wespen"
+      ],
+      "nearMisses": [
+        "Biene",
+        "Hornisse",
+        "Hummel"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ti-0088",
+      "term": "Mücke",
+      "accepted": [
+        "Mücken",
+        "Schnake",
+        "Stechmücke"
+      ],
+      "nearMisses": [
+        "Fliege",
+        "Wespe"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ti-0089",
+      "term": "Fliege",
+      "accepted": [
+        "Fliegen",
+        "Stubenfliege"
+      ],
+      "nearMisses": [
+        "Mücke",
+        "Biene"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ti-0090",
+      "term": "Raupe",
+      "accepted": [
+        "Raupen"
+      ],
+      "nearMisses": [
+        "Wurm",
+        "Schmetterling"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ti-0091",
+      "term": "Regenwurm",
+      "accepted": [
+        "Regenwürmer",
+        "Wurm",
+        "Würmer"
+      ],
+      "nearMisses": [
+        "Schlange",
+        "Raupe"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ti-0092",
+      "term": "Libelle",
+      "accepted": [
+        "Libellen"
+      ],
+      "nearMisses": [
+        "Schmetterling",
+        "Mücke",
+        "Hubschrauber"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-ti-0093",
+      "term": "Heuschrecke",
+      "accepted": [
+        "Heuschrecken",
+        "Grashüpfer"
+      ],
+      "nearMisses": [
+        "Grille",
+        "Käfer"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-ti-0094",
+      "term": "Skorpion",
+      "accepted": [
+        "Skorpione"
+      ],
+      "nearMisses": [
+        "Krebs",
+        "Spinne",
+        "Hummer"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ti-0095",
+      "term": "Eidechse",
+      "accepted": [
+        "Eidechsen"
+      ],
+      "nearMisses": [
+        "Echse",
+        "Krokodil",
+        "Gecko"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ti-0096",
+      "term": "Chamäleon",
+      "accepted": [
+        "Chamäleons"
+      ],
+      "nearMisses": [
+        "Eidechse",
+        "Leguan",
+        "Gecko"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-ti-0097",
+      "term": "Dinosaurier",
+      "accepted": [
+        "Dino",
+        "Dinos",
+        "Saurier"
+      ],
+      "nearMisses": [
+        "Drache",
+        "Krokodil",
+        "T-Rex"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ti-0098",
+      "term": "Einhorn",
+      "accepted": [
+        "Einhörner"
+      ],
+      "nearMisses": [
+        "Pferd",
+        "Pegasus",
+        "Nashorn"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-ti-0099",
+      "term": "Drache",
+      "accepted": [],
+      "nearMisses": [
+        "Drachen",
+        "Dinosaurier",
+        "Krokodil",
+        "Einhorn"
+      ],
+      "difficulty": "mittel",
+      "uncertain": "Plural „Drachen“ nicht als richtig gewertet, weil der Flugdrachen ein eigener Begriff ist."
+    },
+    {
+      "id": "draw-ti-0100",
+      "term": "Hamster",
+      "accepted": [],
+      "nearMisses": [
+        "Maus",
+        "Meerschweinchen"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ti-0101",
+      "term": "Meerschweinchen",
+      "accepted": [],
+      "nearMisses": [
+        "Hamster",
+        "Hase",
+        "Maus"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ti-0102",
+      "term": "Goldfisch",
+      "accepted": [
+        "Goldfische"
+      ],
+      "nearMisses": [
+        "Fisch",
+        "Karpfen"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ti-0103",
+      "term": "Esel",
+      "accepted": [],
+      "nearMisses": [
+        "Pferd",
+        "Pony",
+        "Maultier"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ti-0104",
+      "term": "Lama",
+      "accepted": [
+        "Lamas",
+        "Alpaka"
+      ],
+      "nearMisses": [
+        "Kamel",
+        "Schaf"
+      ],
+      "difficulty": "mittel",
+      "uncertain": "„Alpaka“ als richtig gewertet."
+    },
+    {
+      "id": "draw-ti-0105",
+      "term": "Stachelschwein",
+      "accepted": [
+        "Stachelschweine"
+      ],
+      "nearMisses": [
+        "Igel",
+        "Schwein"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-ti-0106",
+      "term": "Ameisenbär",
+      "accepted": [
+        "Ameisenbären"
+      ],
+      "nearMisses": [
+        "Bär",
+        "Erdferkel",
+        "Ameise"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-ti-0107",
+      "term": "Gürteltier",
+      "accepted": [
+        "Gürteltiere"
+      ],
+      "nearMisses": [
+        "Igel",
+        "Schildkröte",
+        "Ameisenbär"
+      ],
+      "difficulty": "schwer",
+      "uncertain": "Für „mittel“ eventuell zu schwer zu erkennen."
+    },
+    {
+      "id": "draw-ti-0108",
+      "term": "Okapi",
+      "accepted": [
+        "Okapis"
+      ],
+      "nearMisses": [
+        "Giraffe",
+        "Zebra"
+      ],
+      "difficulty": "schwer",
+      "uncertain": "Bekanntheit prüfen."
+    },
+    {
+      "id": "draw-ti-0109",
+      "term": "Erdmännchen",
+      "accepted": [],
+      "nearMisses": [
+        "Murmeltier",
+        "Maus",
+        "Eichhörnchen"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ti-0110",
+      "term": "Murmeltier",
+      "accepted": [
+        "Murmeltiere"
+      ],
+      "nearMisses": [
+        "Erdmännchen",
+        "Biber",
+        "Hamster"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-ti-0111",
+      "term": "Tukan",
+      "accepted": [
+        "Tukane"
+      ],
+      "nearMisses": [
+        "Papagei",
+        "Vogel"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-ti-0112",
+      "term": "Axolotl",
+      "accepted": [
+        "Axolotls"
+      ],
+      "nearMisses": [
+        "Molch",
+        "Salamander",
+        "Fisch"
+      ],
+      "difficulty": "schwer",
+      "uncertain": "Bekanntheit prüfen."
+    },
+    {
+      "id": "draw-ti-0113",
+      "term": "Pottwal",
+      "accepted": [
+        "Pottwale"
+      ],
+      "nearMisses": [
+        "Wal",
+        "Hai",
+        "Blauwal"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-ti-0114",
+      "term": "Schnabeltier",
+      "accepted": [
+        "Schnabeltiere"
+      ],
+      "nearMisses": [
+        "Ente",
+        "Biber",
+        "Otter"
+      ],
+      "difficulty": "schwer",
+      "uncertain": "Bekanntheit prüfen."
+    },
+    {
+      "id": "draw-ti-0115",
+      "term": "Hirschkäfer",
+      "accepted": [],
+      "nearMisses": [
+        "Käfer",
+        "Hirsch",
+        "Ameise"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-ti-0116",
+      "term": "Glühwürmchen",
+      "accepted": [
+        "Leuchtkäfer"
+      ],
+      "nearMisses": [
+        "Käfer",
+        "Fliege",
+        "Biene"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-ti-0117",
+      "term": "Kuckuck",
+      "accepted": [
+        "Kuckucke"
+      ],
+      "nearMisses": [
+        "Vogel",
+        "Uhr",
+        "Kuckucksuhr"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-ti-0118",
+      "term": "Wellensittich",
+      "accepted": [
+        "Wellensittiche"
+      ],
+      "nearMisses": [
+        "Papagei",
+        "Vogel",
+        "Kanarienvogel"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ti-0119",
+      "term": "Küken",
+      "accepted": [],
+      "nearMisses": [
+        "Huhn",
+        "Ente",
+        "Vogel"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-ti-0120",
+      "term": "Kaulquappe",
+      "accepted": [
+        "Kaulquappen"
+      ],
+      "nearMisses": [
+        "Frosch",
+        "Fisch",
+        "Spermium"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-ti-0121",
+      "term": "Rochen",
+      "accepted": [
+        "Mantarochen"
+      ],
+      "nearMisses": [
+        "Hai",
+        "Fisch",
+        "Drachen"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-ti-0122",
+      "term": "Seelöwe",
+      "accepted": [
+        "Seelöwen"
+      ],
+      "nearMisses": [
+        "Robbe",
+        "Walross",
+        "Löwe"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-ti-0123",
+      "term": "Steinbock",
+      "accepted": [
+        "Steinböcke"
+      ],
+      "nearMisses": [
+        "Ziege",
+        "Gämse",
+        "Hirsch"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-ti-0124",
+      "term": "Blauwal",
+      "accepted": [
+        "Blauwale"
+      ],
+      "nearMisses": [
+        "Wal",
+        "Hai"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-ti-0125",
+      "term": "Wildschwein",
+      "accepted": [
+        "Wildschweine",
+        "Keiler",
+        "Bache"
+      ],
+      "nearMisses": [
+        "Schwein",
+        "Hirsch"
+      ],
+      "difficulty": "mittel"
+    }
+  ]
+}

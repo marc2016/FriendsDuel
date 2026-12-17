@@ -2288,7 +2288,7 @@ describe('look of the screens', () => {
     expect(shownLook()).toBe('comic-pop')
   })
 
-  it('shows Primetime when the invitation link points to a room that does not exist', () => {
+  it('shows the default look Pixel when the invitation link points to a room that does not exist', () => {
     window.history.replaceState(null, '', '/r/NOROOM')
     render(<App />)
 
@@ -2298,10 +2298,10 @@ describe('look of the screens', () => {
     )
 
     expect(screen.getByRole('alert')).toHaveTextContent('Diesen Raum gibt es nicht.')
-    expect(shownLook()).toBe('primetime')
+    expect(shownLook()).toBe('pixel')
   })
 
-  it('shows the start page in Primetime once the player left a room in Comic-Pop', async () => {
+  it('shows the start page in Pixel once the player left a room in Comic-Pop', async () => {
     const user = userEvent.setup()
     render(<App />)
     act(() => FakeWebSocket.latest.receive({ type: 'roomFound', code: 'K7PQM', look: 'comic-pop' }))
@@ -2311,7 +2311,7 @@ describe('look of the screens', () => {
     act(() => FakeWebSocket.latest.receive({ type: 'roomLeft' }))
 
     expect(screen.getByRole('button', { name: 'Raum eröffnen' })).toBeInTheDocument()
-    expect(shownLook()).toBe('primetime')
+    expect(shownLook()).toBe('pixel')
   })
 
   it('shows a spectator view of a room in Comic-Pop in Comic-Pop', () => {
@@ -2339,7 +2339,7 @@ describe('look of the screens', () => {
 
     render(<App />)
 
-    expect(shownLook()).toBe('primetime')
+    expect(shownLook()).toBe('pixel')
     expect(Object.keys(window.localStorage)).toEqual([SESSION_KEY_STORAGE_NAME])
   })
 
@@ -2364,19 +2364,19 @@ describe('look of the screens', () => {
     expect(shownLook()).toBe('comic-pop')
   })
 
-  it('shows the start page in Primetime', () => {
+  it('shows the start page in Pixel', () => {
     render(<App />)
 
     expect(screen.getByRole('button', { name: 'Raum eröffnen' })).toBeInTheDocument()
-    expect(shownLook()).toBe('primetime')
+    expect(shownLook()).toBe('pixel')
   })
 
-  it('shows the admin area in Primetime', () => {
+  it('shows the admin area in Pixel', () => {
     window.history.replaceState(null, '', '/admin')
     render(<App />)
 
     expect(screen.getByLabelText('Geheimnis')).toBeInTheDocument()
-    expect(shownLook()).toBe('primetime')
+    expect(shownLook()).toBe('pixel')
   })
 })
 

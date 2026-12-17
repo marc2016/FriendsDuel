@@ -107,9 +107,10 @@ export function settingsMenuOf(page: Page) {
   return page.getByRole('dialog', { name: 'Einstellungen' })
 }
 
-export type LookName = 'Primetime' | 'Comic-Pop'
+export type LookName = 'Pixel' | 'Primetime' | 'Comic-Pop'
 
 export const LOOK_IDS: Record<LookName, string> = {
+  Pixel: 'pixel',
   Primetime: 'primetime',
   'Comic-Pop': 'comic-pop',
 }

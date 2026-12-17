@@ -7,6 +7,7 @@ import type { RoomView, RoundView, RoundTypeView, Team } from '@/generated/messa
 import { spotlitIn } from '@/lib/atTurn'
 import { cn } from '@/lib/utils'
 import { useLook } from '@/looks/lookContext'
+import { showsABroadcast } from '@/looks/looks'
 import { roundTypeOf } from '@/rounds/roundTypes'
 
 const PLACES: Record<Team, string> = { RED: 'lg:col-start-1', BLUE: 'lg:col-start-3' }
@@ -34,7 +35,7 @@ export function SpectatorStage({ room, children }: { room: RoomView; children: R
   return (
     <>
       {match &&
-        (look === 'primetime' ? (
+        (showsABroadcast(look) ? (
           <BroadcastBar room={room} round={match.round} />
         ) : (
           <LogoAndCode room={room} />

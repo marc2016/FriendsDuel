@@ -263,8 +263,86 @@
 }
 
 :root,
+[data-look='pixel'] {
+  color-scheme: dark;
+  font-synthesis-weight: none;
+  --background: #0b0620;
+  --foreground: #f4f0ff;
+  --card: #1b1240;
+  --card-foreground: #f4f0ff;
+  --primary: #ffd23f;
+  --primary-foreground: #0b0716;
+  --secondary: #2b3a9a;
+  --secondary-foreground: #ffffff;
+  --muted: #140c30;
+  --muted-foreground: #b9b0e8;
+  --destructive: #ff8a96;
+  --border: #6b5ad0;
+  --input: var(--border);
+  --ring: #ffffff;
+  --ink: #0b0716;
+  --outline: var(--ink);
+  --gold: #ffd23f;
+  --amber: #ff9a3f;
+  --team-red: #ff3b4f;
+  --team-red-soft: #ff8a96;
+  --team-red-deep: #3a0814;
+  --team-red-on-deep: var(--team-red-soft);
+  --team-red-number: #ffffff;
+  --team-red-edge: var(--team-red);
+  --team-red-edge-top: var(--team-red-soft);
+  --team-blue: #2fa8ff;
+  --team-blue-soft: #9ad8ff;
+  --team-blue-deep: #08204a;
+  --team-blue-on-deep: var(--team-blue-soft);
+  --team-blue-number: #ffffff;
+  --team-blue-edge: var(--team-blue);
+  --team-blue-edge-top: var(--team-blue-soft);
+  --team-glow-share: 0%;
+  --team-panel-drop: 6px 6px 0 rgb(0 0 0 / 0.6);
+  --font-display: 'Pixelify Sans', 'Courier New', monospace;
+  --font-sans: 'Pixelify Sans', ui-monospace, 'Courier New', monospace;
+  --font-arcade: 'Press Start 2P', 'Pixelify Sans', monospace;
+  --frame-width: 4px;
+  --frame-top: #a99cff;
+  --frame-right: #2a1d5e;
+  --frame-bottom: #2a1d5e;
+  --frame-left: #a99cff;
+  --frame-quiet-top: #6f86ff;
+  --frame-quiet-side: #17205e;
+  --frame-quiet-bottom: #17205e;
+  --panel: var(--card);
+  --panel-quiet: #2b3a9a;
+  --panel-shadow: 6px 6px 0 rgb(0 0 0 / 0.6);
+  --drop-shadow: 4px 4px 0 rgb(0 0 0 / 0.6);
+  --glow: rgb(255 210 63 / 0);
+  --glow-soft: rgb(255 210 63 / 0);
+  --gloss-light: rgb(255 255 255 / 0.45);
+  --gloss-light-soft: rgb(255 255 255 / 0);
+  --gloss-faint: rgb(255 255 255 / 0.08);
+  --gloss-shade: rgb(0 0 0 / 0.45);
+  --gloss-gold-rim: #c48a12;
+  --buzzer-rim: #8a0f24;
+  --spotlight: rgb(255 255 255 / 0.2);
+  --winner-light: rgb(255 210 63 / 0.3);
+  --winner-light-soft: rgb(255 210 63 / 0.1);
+  --show-number: #ffd23f;
+  --show-number-glow: none;
+  --show-number-stroke: 0 transparent;
+  --sticker-tilt: 0deg;
+  --figure-outline: #0b0716;
+  --figure-outline-width: 3px;
+  --figure-light: drop-shadow(4px 4px 0 rgb(0 0 0 / 0.45));
+  --figure-shadow: rgb(0 0 0 / 0.6);
+  --button-depth: 0 4px 0 #c48a12;
+  --button-depth-quiet: 0 4px 0 #0b0716;
+  --team-red-plate: #c81e34;
+  --team-blue-plate: #1565b8;
+}
+
 [data-look='primetime'] {
   color-scheme: dark;
+  font-synthesis-weight: auto;
   --background: #0b1240;
   --foreground: #eef1ff;
   --card: #0a1033;
@@ -749,6 +827,30 @@
   }
 }
 
+/* The stage of Pixel: a picture of a few hundred pixels, drawn by pixelStage.ts and scaled up
+   without smoothing, under scanlines one stage pixel apart. Only this backdrop knows these colours. */
+@layer components {
+  .pixel-backdrop {
+    background-color: #0b0620;
+    background-image: var(--pixel-stage-wide);
+    background-position: center bottom;
+    background-size: cover;
+    image-rendering: pixelated;
+  }
+
+  @media (orientation: portrait) {
+    .pixel-backdrop {
+      background-image: var(--pixel-stage-tall);
+    }
+  }
+
+  .pixel-scanlines {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(0deg, rgb(0 0 0 / 0.18) 0 2px, transparent 2px 6px);
+  }
+}
+
 /* The building blocks of Primetime: dark glass with cut corners under a golden edge, chrome tiles
    with golden hexagons on the board and plates in team colour on the television. They stay outside
    the layers, because only unlayered rules outrank the utilities the shared markup carries for every
@@ -1049,86 +1151,92 @@
 }
 
 /* The phone in Primetime: the board and the buzzer carry the round, the rest stays compact. */
-[data-look='primetime'] .match-scores {
+:is([data-look='primetime'], [data-look='pixel']) .match-scores {
   padding: 0;
 }
 
-[data-look='primetime'] .match-scores [aria-label='Punktestand'] {
+:is([data-look='primetime'], [data-look='pixel']) .match-scores [aria-label='Punktestand'] {
   gap: 0;
 }
 
-[data-look='primetime'] .match-scores [data-testid='team-score'] {
+:is([data-look='primetime'], [data-look='pixel']) .match-scores [data-testid='team-score'] {
   border-radius: 0;
 }
 
-[data-look='primetime'] .match-scores [role='group']:first-child [data-testid='team-score'] {
+:is([data-look='primetime'], [data-look='pixel'])
+  .match-scores
+  [role='group']:first-child
+  [data-testid='team-score'] {
   border-radius: 0.75rem 0 0 0.75rem;
 }
 
-[data-look='primetime'] .match-scores [role='group']:last-child [data-testid='team-score'] {
+:is([data-look='primetime'], [data-look='pixel'])
+  .match-scores
+  [role='group']:last-child
+  [data-testid='team-score'] {
   flex-direction: row-reverse;
   border-radius: 0 0.75rem 0.75rem 0;
 }
 
-[data-look='primetime'] main:has(> .match-round) {
+:is([data-look='primetime'], [data-look='pixel']) main:has(> .match-round) {
   gap: 0.625rem;
 }
 
-[data-look='primetime'] .match-round-line {
+:is([data-look='primetime'], [data-look='pixel']) .match-round-line {
   order: 1;
   letter-spacing: 0.2em;
 }
 
-[data-look='primetime'] .match-pause {
+:is([data-look='primetime'], [data-look='pixel']) .match-pause {
   order: 2;
 }
 
-[data-look='primetime'] .match-round {
+:is([data-look='primetime'], [data-look='pixel']) .match-round {
   order: 3;
   flex: none;
   font-size: 0.875rem;
 }
 
-[data-look='primetime'] .match-round h2 {
+:is([data-look='primetime'], [data-look='pixel']) .match-round h2 {
   font-family: var(--font-display);
   font-size: 1.5em;
   font-weight: 700;
   line-height: 1.15;
 }
 
-[data-look='primetime'] .phone-board > li {
+:is([data-look='primetime'], [data-look='pixel']) .phone-board > li {
   padding-block: 0.25em;
 }
 
-[data-look='primetime'] .match-problem {
+:is([data-look='primetime'], [data-look='pixel']) .match-problem {
   order: 4;
 }
 
-[data-look='primetime'] .match-turn {
+:is([data-look='primetime'], [data-look='pixel']) .match-turn {
   order: 5;
   padding-block: 0.375rem;
   font-size: 0.875rem;
 }
 
-[data-look='primetime'] .match-input {
+:is([data-look='primetime'], [data-look='pixel']) .match-input {
   order: 6;
   margin-top: 0;
   padding-block: 0.5rem 1rem;
 }
 
-[data-look='primetime'] .match-team {
+:is([data-look='primetime'], [data-look='pixel']) .match-team {
   order: 7;
   margin-top: auto;
 }
 
-[data-look='primetime'] .match-input .buzzer {
+:is([data-look='primetime'], [data-look='pixel']) .match-input .buzzer {
   width: min(13rem, 60vw);
   height: min(13rem, 60vw);
   font-size: 2.5rem;
   letter-spacing: 0.12em;
 }
 
-[data-look='primetime'] .phone-board {
+:is([data-look='primetime'], [data-look='pixel']) .phone-board {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-template-rows: repeat(var(--board-rows), auto);
   grid-auto-flow: column;
@@ -1140,4 +1248,251 @@
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--gold-light);
+}
+
+/* The building blocks of Pixel: nothing is round. Panels are blocks with a light edge at the top left
+   and a dark one at the bottom right, under a hard shadow; numbers, the room code and the buzzer use
+   the arcade typeface. Text keeps a flat background colour for contrast audits. */
+[data-look='pixel'] *,
+[data-look='pixel'] *::before,
+[data-look='pixel'] *::after {
+  border-radius: 0;
+}
+
+[data-look='pixel'] [data-team='RED'] {
+  --team-plate: var(--team-red-plate);
+}
+
+[data-look='pixel'] [data-team='BLUE'] {
+  --team-plate: var(--team-blue-plate);
+}
+
+[data-look='pixel'] .podium-desk svg {
+  flex: none;
+}
+
+[data-look='pixel'] :is(.panel, .stage .bg-card) {
+  box-shadow:
+    0 0 0 3px var(--ink),
+    var(--panel-shadow);
+}
+
+[data-look='pixel'] .panel-lit {
+  border-color: #ffd23f;
+  box-shadow:
+    0 0 0 3px var(--ink),
+    var(--panel-shadow);
+}
+
+[data-look='pixel'] .panel-quiet {
+  box-shadow:
+    0 0 0 3px var(--ink),
+    var(--drop-shadow);
+}
+
+[data-look='pixel'] .panel-team {
+  box-shadow:
+    0 0 0 3px var(--ink),
+    var(--team-panel-drop);
+}
+
+[data-look='pixel'] :not(.studio-board) > :is(.panel, .panel-quiet):has(> .slot-number) {
+  border-color: #6f86ff #17205e #17205e #6f86ff;
+  background-color: #2b3a9a;
+  box-shadow:
+    0 0 0 3px var(--ink),
+    var(--drop-shadow);
+}
+
+[data-look='pixel'] .panel:has(> .slot-number) {
+  padding-block: 0;
+  padding-right: 0;
+}
+
+[data-look='pixel'] .slot-number {
+  border: 0;
+  background-color: var(--ink);
+  color: #ffd23f;
+  font-family: var(--font-arcade);
+  font-weight: 400;
+  font-size: 0.8em;
+}
+
+[data-look='pixel'] .slot-points {
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+  min-width: 2.8em;
+  padding-inline: 0.5em;
+  background-color: #ffd23f;
+  color: var(--ink);
+  text-shadow: none;
+  font-size: 0.8em;
+}
+
+[data-look='pixel'] .studio-board .slot-points {
+  border: 0;
+}
+
+[data-look='pixel'] .status-bar {
+  align-items: center;
+  padding: 1.2cqmin 2.4cqmin;
+  background-color: #120b2a;
+  box-shadow:
+    0 0 0 3px var(--ink),
+    inset 4px 4px 0 #2a1f55,
+    var(--drop-shadow);
+}
+
+[data-look='pixel'] .status-bar > :first-child {
+  flex-direction: row;
+  align-items: center;
+}
+
+[data-look='pixel'] .status-bar > :last-child {
+  align-self: center;
+}
+
+[data-look='pixel'] [data-size='tv'] .podium-desk {
+  --team-on-deep: #ffffff;
+  --team-number: #ffffff;
+  border: 6px solid;
+  border-color: color-mix(in srgb, var(--team) 55%, white)
+    color-mix(in srgb, var(--team-plate) 55%, black)
+    color-mix(in srgb, var(--team-plate) 55%, black) color-mix(in srgb, var(--team) 55%, white);
+  background-color: var(--team-plate);
+  box-shadow:
+    0 0 0 4px var(--ink),
+    8px 8px 0 4px rgb(0 0 0 / 0.55);
+}
+
+@media (width >= theme(--breakpoint-lg)) {
+  [data-look='pixel'] [data-size='tv'] .podium-desk {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-inline: 1.5rem;
+  }
+
+  [data-look='pixel'] [data-size='tv'] .podium-desk .title-band::before,
+  [data-look='pixel'] [data-size='tv'] .podium-desk .title-band::after {
+    display: none;
+  }
+}
+
+[data-look='pixel'] [data-size='tv'] .podium-riser {
+  display: block;
+  position: absolute;
+  inset-inline: 4%;
+  bottom: 100%;
+  z-index: -1;
+  height: 1.75rem;
+  translate: 0 60%;
+  pointer-events: none;
+  background-color: #3a2a5a;
+  box-shadow:
+    inset 0 6px 0 #5c4688,
+    inset 0 -6px 0 #20153a,
+    0 0 0 4px var(--ink);
+}
+
+[data-look='pixel'] [data-spotlit] {
+  padding-inline: 0.4em;
+  background-color: #ffd23f;
+  color: var(--ink);
+}
+
+[data-look='pixel'] .broadcast-kicker {
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #b9b0e8;
+}
+
+[data-look='pixel'] .broadcast-title {
+  font-family: var(--font-arcade);
+  text-transform: uppercase;
+  color: #ffd23f;
+}
+
+[data-look='pixel'] .broadcast-code {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.375rem 1rem;
+  background-color: #ffd23f;
+  color: var(--ink);
+  text-transform: uppercase;
+  box-shadow:
+    0 0 0 4px var(--ink),
+    inset 4px 4px 0 #fff0a0,
+    inset -4px -4px 0 #c48a12,
+    8px 8px 0 4px rgb(0 0 0 / 0.55);
+}
+
+[data-look='pixel'] .broadcast-code-label {
+  letter-spacing: 0.3em;
+}
+
+[data-look='pixel'] .broadcast-code-value {
+  font-family: var(--font-arcade);
+  letter-spacing: 0.1em;
+}
+
+[data-look='pixel'] .join-steps {
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #c9c2f0;
+}
+
+[data-look='pixel'] .join-step-number {
+  background-color: #ffd23f;
+  color: var(--ink);
+}
+
+[data-look='pixel'] .code-plate {
+  font-family: var(--font-arcade);
+  font-weight: 400;
+  background-color: #f4f0ff;
+  color: var(--ink);
+  box-shadow:
+    0 0 0 4px var(--ink),
+    inset 6px 6px 0 #ffffff,
+    inset -6px -6px 0 #b9b2de,
+    8px 8px 0 4px rgb(0 0 0 / 0.55);
+}
+
+[data-look='pixel'] .buzzer {
+  font-family: var(--font-arcade);
+  font-size: 1.5rem;
+  color: var(--ink);
+  box-shadow:
+    inset 8px 8px 0 color-mix(in srgb, var(--team) 50%, white),
+    inset -8px -12px 0 color-mix(in srgb, var(--team) 55%, black),
+    0 0 0 6px var(--ink),
+    0 14px 0 6px var(--ink);
+}
+
+[data-look='pixel']
+  :is(input:not([type='checkbox'], [type='radio'], [type='range']), textarea):not(:focus-visible) {
+  box-shadow: inset 4px 4px 0 rgb(0 0 0 / 0.5);
+}
+
+[data-look='pixel'] .board-stats {
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #ffd23f;
+}
+
+[data-look='pixel'] .match-input .buzzer {
+  font-size: 1.5rem;
+  letter-spacing: 0;
+}
+
+[data-look='pixel']
+  .match-scores
+  [role='group']:is(:first-child, :last-child)
+  [data-testid='team-score'] {
+  border-radius: 0;
 }

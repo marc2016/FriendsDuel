@@ -13,6 +13,7 @@ import { whoIsAtTurn } from '@/lib/atTurn'
 import { invitationLink } from '@/lib/invitation'
 import { cn } from '@/lib/utils'
 import { useLook } from '@/looks/lookContext'
+import { showsABroadcast } from '@/looks/looks'
 import { nameOfRoundType, ROUND_TYPE_BLOCKS } from '@/rounds/roundTypes'
 import { useSpectatorSound } from '@/sound/useSpectatorSound'
 
@@ -93,7 +94,7 @@ function SpectatorLobby({ room }: { room: RoomView }) {
           aria-label="Einladung"
           className="flex flex-col items-center gap-2 p-5 text-center lg:gap-4 lg:p-8"
         >
-          {look === 'primetime' ? (
+          {showsABroadcast(look) ? (
             <StepsAndCodeOnPlates code={room.code} />
           ) : (
             <>
@@ -184,7 +185,7 @@ function SpectatorRound({ room, serverClockOffset }: SpectatorPageProps) {
         data-testid="round-head"
         className="relative flex min-h-11 items-center justify-center lg:h-20"
       >
-        {look !== 'primetime' && (
+        {!showsABroadcast(look) && (
           <p className="flex flex-wrap items-baseline justify-center gap-x-8 lg:text-4xl">
             <span className="font-display text-3xl tracking-wide text-gold uppercase lg:text-5xl">
               Runde {round.number} von {round.count}

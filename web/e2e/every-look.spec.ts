@@ -33,6 +33,8 @@ import {
   expectTextContrastOfAtLeast4_5,
   overlappingPiecesOn,
   settled,
+  textsCutShort,
+  textsSmallerThan,
 } from './helpers'
 
 test.use({ baseURL: `http://localhost:${POSTER_APP_PORT}` })
@@ -40,6 +42,11 @@ test.afterEach(closeOpenDevices)
 
 const TELEVISION = { viewport: { width: 1920, height: 1080 } }
 const SMALL_PHONE = { viewport: { width: 360, height: 640 } }
+const TABLET_UPRIGHT = { width: 768, height: 1024 }
+const TABLET = { width: 1024, height: 768 }
+const LAPTOP = { width: 1280, height: 800 }
+const NICKNAME_OF_RED = 'Maximilian-Alexander'
+const NICKNAME_OF_BLUE = 'Friederike-Charlotte'
 
 type Look = { name: LookName; frameTop: string }
 const LOOKS: Look[] = [
@@ -56,6 +63,12 @@ type Phase =
   | 'Filmplakate'
   | 'Filmplakate mit falschem Titel'
   | 'Ergebnis'
+const PHASES_OF_A_ROUND: Phase[] = [
+  'Umfragebrett mit falscher Antwort',
+  'Umfragebrett mit Antwort',
+  'Filmplakate',
+  'Filmplakate mit falschem Titel',
+]
 type Devices = { screen: Page; phones: Page[] }
 type Check = (phase: Phase, devices: Devices) => Promise<void>
 
@@ -149,6 +162,49 @@ function allOf({ screen, phones }: Devices) {
   return [screen, ...phones]
 }
 
+function roundAndFooterOf(screen: Page) {
+  return [screen.getByTestId('round-view'), screen.getByTestId('round-footer')]
+}
+
+function atTurnOn(screen: Page) {
+  return screen.getByTestId('round-footer').getByText(/^Am Zug/)
+}
+
+async function overflowOf(screen: Page) {
+  return screen.evaluate(() => ({
+    down: document.documentElement.scrollHeight - document.documentElement.clientHeight,
+    across: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  }))
+}
+
+// The first of each team stands at the front of the survey board; a third player keeps the turn
+// from going to everybody.
+async function surveyBoardOnATablet(browser: Browser, look: Look, red: string[], blue: string) {
+  const [front, ...others] = red
+  const opener = await phone(browser, SMALL_PHONE)
+  await openRoom(opener, front, 'Rot')
+  const players: Record<string, Page> = { [front]: opener }
+  for (const [nickname, team] of [[blue, 'Blau'], ...others.map((other) => [other, 'Rot'])] as [
+    string,
+    'Rot' | 'Blau',
+  ][]) {
+    players[nickname] = await phone(browser, SMALL_PHONE)
+    await followInvitation(players[nickname], opener)
+    await joinRoom(players[nickname], nickname, team)
+  }
+  await expect(playersIn(opener, 'Rot')).toHaveText(red)
+  const screen = await (await device(browser, { viewport: TABLET })).newPage()
+  await watchOn(screen, opener)
+  await addSurveyBoard(opener, { questions: 1, boardSize: 3, stealEnabled: false })
+  if (look.name !== 'Pixel') {
+    await chooseLook(opener, look.name)
+  }
+  await expect(screen.locator('html')).toHaveAttribute('data-look', LOOK_IDS[look.name])
+  await opener.getByRole('button', { name: 'Abend starten' }).click()
+  await expect(roundStartBandOf(screen)).toBeHidden({ timeout: 10_000 })
+  return { screen, players }
+}
+
 for (const look of LOOKS) {
   test.describe(look.name, () => {
     test('lobby, a survey board, the pause, a poster round and the result show the look of the room on the television and the phones', async ({
@@ -221,6 +277,58 @@ for (const look of LOOKS) {
       await playEveningOfSurveyBoardAndPosters(browser, look, async (_, { screen }) => {
         expect(await overlappingPiecesOn(screen)).toEqual([])
       })
+    })
+
+    test('on a tablet upright and across and on a laptop no text of a round or its footer is smaller than 16 pixels or cut short and the landscape screens need no scrolling, while on the television no text of a round gets smaller than 13 pixels', async ({
+      browser,
+    }) => {
+      await playEveningOfSurveyBoardAndPosters(browser, look, async (phase, { screen }) => {
+        if (!PHASES_OF_A_ROUND.includes(phase)) {
+          return
+        }
+        for (const viewport of [TABLET_UPRIGHT, TABLET, LAPTOP]) {
+          await screen.setViewportSize(viewport)
+          const where = `${phase} auf ${viewport.width} × ${viewport.height}`
+          for (const area of roundAndFooterOf(screen)) {
+            expect(await textsSmallerThan(area, 16), where).toEqual([])
+            expect(await textsCutShort(area), where).toEqual([])
+          }
+          if (viewport.width > viewport.height) {
+            expect(await overflowOf(screen), where).toEqual({ down: 0, across: 0 })
+          }
+        }
+        await screen.setViewportSize(TELEVISION.viewport)
+        expect(await textsSmallerThan(screen.getByTestId('round-view'), 13), phase).toEqual([])
+      })
+    })
+
+    test('on a 1024 × 768 tablet the footer shows Anna at turn in full', async ({ browser }) => {
+      const { screen, players } = await surveyBoardOnATablet(
+        browser,
+        look,
+        ['Anna', 'Carla'],
+        'Ben',
+      )
+      await players.Anna.getByRole('button', { name: 'Buzzer' }).click()
+
+      await expect(atTurnOn(screen)).toHaveText('Am Zug: Anna')
+      expect(await textsCutShort(screen.getByTestId('round-footer'))).toEqual([])
+      await expect(atTurnOn(screen)).toBeInViewport({ ratio: 1 })
+    })
+
+    test('on a 1024 × 768 tablet the footer shows two players with nicknames of 20 characters at turn in full, on more lines if need be', async ({
+      browser,
+    }) => {
+      const { screen } = await surveyBoardOnATablet(
+        browser,
+        look,
+        [NICKNAME_OF_RED, 'Carla'],
+        NICKNAME_OF_BLUE,
+      )
+
+      await expect(atTurnOn(screen)).toHaveText(`Am Zug: ${NICKNAME_OF_RED}, ${NICKNAME_OF_BLUE}`)
+      expect(await textsCutShort(screen.getByTestId('round-footer'))).toEqual([])
+      await expect(atTurnOn(screen)).toBeInViewport({ ratio: 1 })
     })
 
     test('with animations turned off nothing moves on the television and the phones in any phase, show moments included', async ({

@@ -442,10 +442,10 @@ describe('posterRound', () => {
     expect(screen.getByText(TMDB_NOTE).closest('footer')).not.toBeNull()
   })
 
-  it('names TMDB on the screen in letters that scale with the round view and stay readable from the sofa', () => {
+  it('names TMDB on the screen in letters that scale with the round view and never get smaller than 16 pixels', () => {
     render(<posterRound.SpectatorView content={REVEALING} />)
 
-    expect(screen.getByText(TMDB_NOTE)).toHaveClass('text-[1.8cqw]')
+    expect(screen.getByText(TMDB_NOTE)).toHaveClass('text-round-source')
   })
 
   it('shows the screen who is answering, who typed which wrong title and who is locked out', () => {

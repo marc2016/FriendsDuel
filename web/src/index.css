@@ -27,6 +27,20 @@
   --radius-lg: 0.75rem;
 }
 
+/* Text sizes of a round view: they grow with the round view, but never below what a tablet or a
+   laptop on the table needs to be read. */
+@theme inline {
+  --text-round-caption: max(2.2cqmin, 1rem);
+  --text-round-label: max(2.4cqmin, 1rem);
+  --text-round-note: max(2.6cqmin, 1rem);
+  --text-round-detail: max(2.8cqmin, 1rem);
+  --text-round-line: max(3cqmin, 1rem);
+  --text-round-badge: max(3.4cqmin, 1.125rem);
+  --text-round-tile: max(3.6cqmin, 1.125rem);
+  --text-round-answer: max(4.4cqmin, 1.125rem);
+  --text-round-source: max(1.8cqw, 1rem);
+}
+
 @custom-variant on-stage (&:where(.stage *));
 
 @theme {
@@ -1332,6 +1346,10 @@
 
 [data-look='pixel'] .studio-board .slot-points {
   border: 0;
+}
+
+[data-look='pixel'] .studio-board :is(.slot-number, .slot-points) {
+  font-size: max(0.8em, 1rem);
 }
 
 [data-look='pixel'] .status-bar {

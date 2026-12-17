@@ -23,7 +23,7 @@ export function PosterStudio({ view }: { view: PosterRoundView }) {
           )}
         >
           <div className="flex items-center justify-between gap-[2cqmin]">
-            <p className="shrink-0 text-[2.4cqmin] font-semibold tracking-[0.2em] whitespace-nowrap text-muted-foreground uppercase">
+            <p className="min-w-0 text-round-label font-semibold tracking-[0.2em] wrap-anywhere text-muted-foreground uppercase">
               {posterName(view)}
             </p>
             <PosterPhaseBadge view={view} />
@@ -37,7 +37,7 @@ export function PosterStudio({ view }: { view: PosterRoundView }) {
             {view.options && <HelpTiles options={view.options} />}
             <WrongTitles view={view} />
           </div>
-          <div className="flex items-baseline justify-end gap-[1cqmin] text-[2.2cqmin] text-muted-foreground">
+          <div className="flex flex-wrap items-baseline justify-end gap-x-[1cqmin] text-right text-round-caption wrap-anywhere text-muted-foreground">
             <span>Punkte dieser Runde:</span>
             <p>{roundScores(view)}</p>
           </div>

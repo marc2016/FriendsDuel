@@ -1,0 +1,174 @@
+package de.friendsduel.round.majoritygame;
+
+import de.friendsduel.majority.MajorityCatalog;
+import de.friendsduel.majority.MajorityQuestion;
+import de.friendsduel.room.Nickname;
+import de.friendsduel.room.RejectionException;
+import de.friendsduel.room.Team;
+import de.friendsduel.round.RoundAction;
+import de.friendsduel.round.RoundEffect;
+import de.friendsduel.round.RoundEffect.ForEveryone;
+import de.friendsduel.round.RoundEvent;
+import de.friendsduel.round.RoundEvent.PlayerActed;
+import de.friendsduel.round.RoundEvent.TimeUp;
+import de.friendsduel.round.RoundInput;
+import de.friendsduel.round.RoundStart;
+import de.friendsduel.round.RoundStep;
+import de.friendsduel.round.RoundType;
+import de.friendsduel.round.TimeLimit;
+import de.friendsduel.round.Viewer;
+import de.friendsduel.round.majoritygame.MajorityGameEffect.MajorityGameAnswered;
+import de.friendsduel.round.majoritygame.MajorityGameEffect.MajorityGameRevealed;
+import de.friendsduel.round.majoritygame.MajorityPhase.Answering;
+import de.friendsduel.round.majoritygame.MajorityPhase.Over;
+import de.friendsduel.round.majoritygame.MajorityPhase.Revealing;
+import java.time.Duration;
+import java.time.Instant;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.Set;
+import java.util.stream.Stream;
+import org.springframework.stereotype.Component;
+
+@Component
+class MajorityGameRoundType implements RoundType<MajorityGameSettings, MajorityGame> {
+
+  private static final Duration REVEAL = Duration.ofSeconds(15);
+  private static final int MAX_ANSWER_LENGTH = 40;
+
+  private final MajorityCatalog catalog;
+
+  MajorityGameRoundType(MajorityCatalog catalog) {
+    this.catalog = catalog;
+  }
+
+  @Override
+  public String id() {
+    return "majorityGame";
+  }
+
+  @Override
+  public String name() {
+    return "Mehrheit gewinnt";
+  }
+
+  @Override
+  public boolean offered() {
+    return !catalog.packs().isEmpty();
+  }
+
+  @Override
+  public MajorityGameSettings defaultSettings() {
+    return new MajorityGameSettings(5, null, 30, 12);
+  }
+
+  @Override
+  public Class<MajorityGameSettings> settingsType() {
+    return MajorityGameSettings.class;
+  }
+
+  @Override
+  public Class<MajorityGame> stateType() {
+    return MajorityGame.class;
+  }
+
+  @Override
+  public MajorityGame start(MajorityGameSettings settings, RoundStart start) {
+    List<MajorityQuestion> questions =
+        catalog.pick(Optional.ofNullable(settings.pack()), settings.questions(), Set.of());
+    questions.forEach(question -> catalog.markAsked(question.id()));
+    MajorityPhase phase = questions.isEmpty() ? new Over() : answeringFrom(start.at(), settings);
+    return new MajorityGame(
+        settings, start.teams(), questions, 0, phase, List.of(), Map.of(Team.RED, 0, Team.BLUE, 0));
+  }
+
+  @Override
+  public RoundStep<MajorityGame> handle(MajorityGame state, RoundEvent event) {
+    return switch (event) {
+      case PlayerActed acted
+          when acted.action() == RoundAction.ANSWER && state.phase() instanceof Answering ->
+          answered(state, acted);
+      case TimeUp timeUp when state.phase() instanceof Answering -> revealed(state, timeUp.at());
+      case TimeUp timeUp when state.phase() instanceof Revealing ->
+          RoundStep.withoutEffects(
+              state.isLastQuestion()
+                  ? state.in(new Over())
+                  : state.next(answeringFrom(timeUp.at(), state.settings())));
+      default -> RoundStep.withoutEffects(state);
+    };
+  }
+
+  private static Answering answeringFrom(Instant at, MajorityGameSettings settings) {
+    return new Answering(new TimeLimit(at, at.plusSeconds(settings.secondsToAnswer())));
+  }
+
+  private static RoundStep<MajorityGame> answered(MajorityGame state, PlayerActed acted) {
+    MajorityGame withAnswer =
+        state.with(
+            new PlayerAnswer(
+                acted.player(), Objects.requireNonNull(acted.input().text()), acted.at()));
+    RoundEffect answeredEffect = new ForEveryone(new MajorityGameAnswered(acted.player().value()));
+    if (!withAnswer.everyoneAnswered()) {
+      return new RoundStep<>(withAnswer, List.of(answeredEffect));
+    }
+    RoundStep<MajorityGame> reveal = revealed(withAnswer, acted.at());
+    return new RoundStep<>(
+        reveal.state(),
+        Stream.concat(Stream.of(answeredEffect), reveal.effects().stream()).toList());
+  }
+
+  private static RoundStep<MajorityGame> revealed(MajorityGame state, Instant at) {
+    List<AnswerGroup> groups =
+        AnswerGrouping.groupsOf(state.answers(), state.question().likelyAnswers());
+    QuestionScore score = MajorityScoring.scored(groups, state.teams(), state.settings().points());
+    List<String> majority =
+        groups.stream()
+            .filter(group -> score.majority().contains(group.number()))
+            .map(AnswerGroup::name)
+            .toList();
+    return new RoundStep<>(
+        state
+            .scoring(score.points())
+            .in(new Revealing(new TimeLimit(at, at.plus(REVEAL)), groups, score)),
+        List.of(new ForEveryone(new MajorityGameRevealed(majority, score.points()))));
+  }
+
+  @Override
+  public boolean allows(MajorityGame state, Nickname player, RoundAction action) {
+    return action == RoundAction.ANSWER
+        && state.phase() instanceof Answering
+        && state.participates(player)
+        && state.answerOf(player).isEmpty();
+  }
+
+  @Override
+  public void checkInput(
+      MajorityGame state, Nickname player, RoundAction action, RoundInput input) {
+    if (action == RoundAction.ANSWER
+        && input.text() != null
+        && input.text().length() > MAX_ANSWER_LENGTH) {
+      throw new RejectionException("Die Antwort ist zu lang.");
+    }
+  }
+
+  @Override
+  public MajorityGameView viewFor(MajorityGame state, Viewer viewer) {
+    return MajorityGameView.of(state, viewer);
+  }
+
+  @Override
+  public Optional<TimeLimit> timeLimit(MajorityGame state) {
+    return switch (state.phase()) {
+      case Answering answering -> Optional.of(answering.timeLimit());
+      case Revealing revealing -> Optional.of(revealing.timeLimit());
+      case Over over -> Optional.empty();
+    };
+  }
+
+  @Override
+  public Optional<Map<Team, Integer>> pointsOnceOver(MajorityGame state) {
+    return state.phase() instanceof Over ? Optional.of(state.roundPoints()) : Optional.empty();
+  }
+}

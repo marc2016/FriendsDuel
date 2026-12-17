@@ -19,8 +19,8 @@
 
 ## 3. Der Raum-Admin legt in der Auflösung zwei Antwortgruppen zusammen, und die Punkte stimmen danach
 
-- [ ] 3.1 In der Auflösung wählt der Raum-Admin eine Gruppe aus, hebt die Auswahl durch erneutes Antippen auf oder lässt eine zweite Gruppe in ihr aufgehen; Mehrheit, Punkte der Frage und Punkte der Runde werden neu berechnet und allen gezeigt, andere Spieler und Zeitpunkte außerhalb der Auflösung sind ausgeschlossen (Spec „Raum-Admin legt Antwortgruppen zusammen“; design.md, Entscheidungen 1, 3 und 4). Prüfbar an den Szenarien als Server-Tests und an Komponententests des `PhoneView` mit und ohne `ACCEPT_ANSWER`.
-- [ ] 3.2 Der Browser-Test aus 2.6 legt als Raum-Admin zwei Gruppen zusammen und sieht auf allen Handys die neuen Punkte. Prüfbar am bestandenen Browser-Test.
+- [x] 3.1 In der Auflösung wählt der Raum-Admin eine Gruppe aus, hebt die Auswahl durch erneutes Antippen auf oder lässt eine zweite Gruppe in ihr aufgehen; Mehrheit, Punkte der Frage und Punkte der Runde werden neu berechnet und allen gezeigt, andere Spieler und Zeitpunkte außerhalb der Auflösung sind ausgeschlossen (Spec „Raum-Admin legt Antwortgruppen zusammen“; design.md, Entscheidungen 1, 3 und 4). Prüfbar an den Szenarien als Server-Tests und an Komponententests des `PhoneView` mit und ohne `ACCEPT_ANSWER`.
+- [x] 3.2 Der Browser-Test aus 2.6 legt als Raum-Admin zwei Gruppen zusammen und sieht auf allen Handys die neuen Punkte. Prüfbar am bestandenen Browser-Test.
 
 ## 4. Am Tisch zeigt der Hauptbildschirm Frage, Fortschritt und die Antwortgruppen der Auflösung
 

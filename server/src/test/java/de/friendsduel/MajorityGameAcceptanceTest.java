@@ -112,6 +112,41 @@ class MajorityGameAcceptanceTest {
     }
   }
 
+  @Test
+  void duringTheRevealOnlyTheRoomAdminIsOfferedMergingAndCarlasMergeIsRejected() throws Exception {
+    try (var anna = BrowserConnection.open(port);
+        var ben = BrowserConnection.open(port);
+        var emil = BrowserConnection.open(port);
+        var carla = BrowserConnection.open(port);
+        var dirk = BrowserConnection.open(port)) {
+      startMajorityWinsOfAnnaBenAndEmilInRedAndCarlaAndDirkInBlue(
+          anna, ben, emil, carla, dirk, settingsWithQuestions(1), 1);
+      anna.actInRound("ANSWER", "Zzzz Eins", null);
+      ben.actInRound("ANSWER", "Zzzz Eins", null);
+      emil.actInRound("ANSWER", "Zzzz Zwei", null);
+      carla.actInRound("ANSWER", "Zzzz Eins", null);
+      dirk.actInRound("ANSWER", "Zzzz Drei", null);
+      JsonNode annaSeesReveal = viewWhere(anna, view -> !contentIn(view).get("reveal").isNull());
+      JsonNode carlaSeesReveal = viewWhere(carla, view -> !contentIn(view).get("reveal").isNull());
+      assertThat(allowedActionsIn(annaSeesReveal)).contains("ACCEPT_ANSWER");
+      assertThat(allowedActionsIn(carlaSeesReveal)).doesNotContain("ACCEPT_ANSWER");
+
+      carla.actInRound("ACCEPT_ANSWER", null, 1);
+
+      assertThat(carla.nextRejection().get("message").asString())
+          .isEqualTo("Das darf nur der Raum-Admin.");
+    }
+  }
+
+  private static List<String> allowedActionsIn(JsonNode view) {
+    return view.get("match")
+        .get("round")
+        .get("allowedActions")
+        .valueStream()
+        .map(JsonNode::asString)
+        .toList();
+  }
+
   private void startMajorityWinsOfAnnaBenAndEmilInRedAndCarlaAndDirkInBlue(
       BrowserConnection anna,
       BrowserConnection ben,

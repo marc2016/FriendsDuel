@@ -1,4 +1,5 @@
 import { render, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import type { MajorityGameView } from '@/generated/messages'
 import { MajorityGamePhoneView } from './MajorityGamePhoneView'
 
@@ -50,7 +51,13 @@ const FRIDGE_REVEALED: MajorityGameView = {
       },
     ],
     points: { RED: 8, BLUE: 6 },
+    selectedGroup: null,
   },
+}
+
+const MILCH_SELECTED: MajorityGameView = {
+  ...FRIDGE_REVEALED,
+  reveal: { ...FRIDGE_REVEALED.reveal!, selectedGroup: 1 },
 }
 
 describe('MajorityGamePhoneView', () => {
@@ -116,6 +123,80 @@ describe('MajorityGamePhoneView', () => {
 
     expect(screen.getByText('Der Katalog hatte keine Frage für diese Runde.')).toBeVisible()
     expect(screen.queryByText(/Frage 0/)).not.toBeInTheDocument()
+  })
+
+  it('lets the room admin tap a group to merge', async () => {
+    const act = vi.fn()
+    render(
+      <MajorityGamePhoneView
+        content={FRIDGE_REVEALED}
+        allowedActions={['ACCEPT_ANSWER']}
+        act={act}
+      />,
+    )
+
+    await userEvent.click(screen.getByRole('button', { name: 'Butter' }))
+
+    expect(act).toHaveBeenCalledWith('ACCEPT_ANSWER', { choice: 2 })
+  })
+
+  it('offers no merging to players without ACCEPT_ANSWER', () => {
+    render(<MajorityGamePhoneView content={FRIDGE_REVEALED} allowedActions={[]} act={vi.fn()} />)
+
+    expect(screen.queryByRole('button')).not.toBeInTheDocument()
+  })
+
+  it('marks the group the room admin has selected', () => {
+    render(
+      <MajorityGamePhoneView
+        content={MILCH_SELECTED}
+        allowedActions={['ACCEPT_ANSWER']}
+        act={vi.fn()}
+      />,
+    )
+
+    expect(screen.getByRole('button', { name: 'Milch' })).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByRole('button', { name: 'Butter' })).toHaveAttribute('aria-pressed', 'false')
+    const groups = groupsIn(screen.getByRole('list', { name: 'Antwortgruppen' }))
+    expect(groups[0]).toHaveTextContent('Ausgewählt')
+    expect(groups[1]).not.toHaveTextContent('Ausgewählt')
+  })
+
+  it('tells the room admin to tap the group that belongs to the selected one', () => {
+    render(
+      <MajorityGamePhoneView
+        content={MILCH_SELECTED}
+        allowedActions={['ACCEPT_ANSWER']}
+        act={vi.fn()}
+      />,
+    )
+
+    expect(screen.getByText('Tippe die Gruppe an, die dazugehört.')).toBeVisible()
+  })
+
+  it('gives no hint while no group is selected', () => {
+    render(
+      <MajorityGamePhoneView
+        content={FRIDGE_REVEALED}
+        allowedActions={['ACCEPT_ANSWER']}
+        act={vi.fn()}
+      />,
+    )
+
+    expect(screen.queryByText('Tippe die Gruppe an, die dazugehört.')).not.toBeInTheDocument()
+  })
+
+  it('shows the room admin why his tap was rejected', () => {
+    render(
+      <MajorityGamePhoneView
+        content={MILCH_SELECTED}
+        allowedActions={['ACCEPT_ANSWER']}
+        act={vi.fn()}
+        problem="Diese Gruppe gibt es nicht."
+      />,
+    )
+
+    expect(screen.getByText('Diese Gruppe gibt es nicht.')).toBeVisible()
   })
 })
 

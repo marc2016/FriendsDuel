@@ -28,7 +28,7 @@ async function answer(page: Page, text: string) {
   await page.getByRole('button', { name: 'Abschicken' }).click()
 }
 
-test('three phones without a main screen answer a question of majority wins and see the groups and points of the reveal', async ({
+test('three phones without a main screen answer a question of majority wins, see the groups and points of the reveal and the new points after the room admin merges two groups', async ({
   browser,
 }) => {
   const anna = await phone(browser)
@@ -66,5 +66,19 @@ test('three phones without a main screen answer a question of majority wins and 
     await expect(groups.first()).toContainText('Mehrheit')
     await expect(groups.nth(1).getByRole('heading')).toHaveText('Zzzz Zwei')
     await expect(page.getByText('Punkte dieser Frage: Rot 12 · Blau 0')).toBeVisible()
+  }
+
+  for (const page of [ben, carla]) {
+    await expect(page.getByRole('button', { name: 'Zzzz Eins' })).toBeHidden()
+  }
+  await anna.getByRole('button', { name: 'Zzzz Eins' }).click()
+  await expect(anna.getByText('Tippe die Gruppe an, die dazugehört.')).toBeVisible()
+  await anna.getByRole('button', { name: 'Zzzz Zwei' }).click()
+
+  for (const page of [anna, ben, carla]) {
+    const groups = page.getByRole('list', { name: 'Antwortgruppen' }).locator('> li')
+    await expect(groups).toHaveCount(1)
+    await expect(groups.first()).toContainText('3 Spieler')
+    await expect(page.getByText('Punkte dieser Frage: Rot 12 · Blau 12')).toBeVisible()
   }
 })

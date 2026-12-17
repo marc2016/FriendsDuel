@@ -19,6 +19,7 @@ import de.friendsduel.round.RoundStep;
 import de.friendsduel.round.TimeLimit;
 import de.friendsduel.round.Viewer;
 import de.friendsduel.round.majoritygame.MajorityGameEffect.MajorityGameAnswered;
+import de.friendsduel.round.majoritygame.MajorityGameEffect.MajorityGameMerged;
 import de.friendsduel.round.majoritygame.MajorityGameEffect.MajorityGameRevealed;
 import de.friendsduel.round.majoritygame.MajorityGameView.MajorityGameGroup;
 import de.friendsduel.round.majoritygame.MajorityGameView.MajorityGameMember;
@@ -166,6 +167,17 @@ class MajorityGameRoundTypeTest {
         .isInstanceOf(RejectionException.class)
         .hasMessage("Die Antwort ist zu lang.");
     assertThat(majorityGame.allows(round, anna, RoundAction.ANSWER)).isTrue();
+  }
+
+  @Test
+  void anAnswerWithoutTextIsRejected() {
+    MajorityGame round = fridgeQuestionWith30SecondsToAnswer();
+
+    assertThatThrownBy(() ->
+            majorityGame.checkInput(
+                round, new Nickname("Anna"), RoundAction.ANSWER, RoundInput.none()))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Bitte gib eine Antwort ein.");
   }
 
   @Test
@@ -412,5 +424,183 @@ class MajorityGameRoundTypeTest {
         .filter(form -> !form.equals("Milch") && !form.equals("Vollmilch"))
         .forEach(form -> assertThat(received).doesNotContain("\"" + form + "\""));
     assertThat(received).contains("\"Milch\"");
+  }
+
+  @Test
+  void onceTheSecondQuestionRunsGroupsOfTheFirstCanNoLongerBeMergedAndItsPointsStay() {
+    MajorityGame round = allFiveAnsweredTheFridgeQuestionAtSecond15();
+
+    round = majorityGame.handle(round, new TimeUp(ROUND_START.plusSeconds(30))).state();
+
+    assertThat(majorityGame.allows(round, new Nickname("Anna"), RoundAction.ACCEPT_ANSWER))
+        .isFalse();
+    assertThat(majorityGame.viewFor(round, ANNA).roundPoints())
+        .isEqualTo(Map.of(Team.RED, 8, Team.BLUE, 6));
+  }
+
+  @ParameterizedTest
+  @MethodSource("everyone")
+  void afterTheRoomAdminTapsHundAndThenWauwauEmilStandsInHundWith4PlayersAndAllSeeTheNewPoints(
+      Viewer viewer) {
+    MajorityGame round = petQuestionRevealedWithWauwauNotRecognizedAsHund();
+
+    round = tapped(round, "Hund");
+    round = tapped(round, "Wauwau");
+
+    MajorityGameReveal reveal = majorityGame.viewFor(round, viewer).reveal();
+    MajorityGameGroup hund = groupNamed(reveal, "Hund");
+    assertThat(hund.members())
+        .extracting(MajorityGameMember::nickname)
+        .containsExactlyInAnyOrder("Anna", "Ben", "Carla", "Emil");
+    assertThat(reveal.groups()).extracting(MajorityGameGroup::name).doesNotContain("Wauwau");
+    assertThat(reveal.points()).isEqualTo(Map.of(Team.RED, 12, Team.BLUE, 6));
+  }
+
+  @ParameterizedTest
+  @MethodSource("everyone")
+  void afterTheRoomAdminTapsHundEveryoneSeesHundSelected(Viewer viewer) {
+    MajorityGame round = petQuestionRevealedWithWauwauNotRecognizedAsHund();
+
+    round = tapped(round, "Hund");
+
+    MajorityGameReveal reveal = majorityGame.viewFor(round, viewer).reveal();
+    assertThat(reveal.selectedGroup()).isEqualTo(groupNamed(reveal, "Hund").number());
+  }
+
+  @Test
+  void whenTheRoomAdminTapsTheSelectedHundAgainNoGroupIsSelectedAndNothingWasMerged() {
+    MajorityGame revealed = petQuestionRevealedWithWauwauNotRecognizedAsHund();
+    MajorityGameReveal beforeSelecting = majorityGame.viewFor(revealed, ANNA).reveal();
+
+    MajorityGame round = tapped(tapped(revealed, "Hund"), "Hund");
+
+    MajorityGameReveal reveal = majorityGame.viewFor(round, ANNA).reveal();
+    assertThat(reveal.selectedGroup()).isNull();
+    assertThat(reveal).isEqualTo(beforeSelecting);
+  }
+
+  @Test
+  void mergingWauwauIntoHundReplacesThePointsOfTheQuestionInThePointsOfTheRound() {
+    MajorityGame round = petQuestionRevealedWithWauwauNotRecognizedAsHund();
+    assertThat(majorityGame.viewFor(round, ANNA).roundPoints())
+        .isEqualTo(Map.of(Team.RED, 8, Team.BLUE, 6));
+
+    round = tapped(tapped(round, "Hund"), "Wauwau");
+
+    assertThat(majorityGame.viewFor(round, ANNA).roundPoints())
+        .isEqualTo(Map.of(Team.RED, 12, Team.BLUE, 6));
+  }
+
+  @Test
+  void mergingWauwauIntoHundShowsEveryoneThatWauwauWentIntoHund() {
+    MajorityGame round = tapped(petQuestionRevealedWithWauwauNotRecognizedAsHund(), "Hund");
+    int wauwau = groupNamed(majorityGame.viewFor(round, ANNA).reveal(), "Wauwau").number();
+
+    RoundStep<MajorityGame> step =
+        majorityGame.handle(
+            round,
+            new PlayerActed(
+                new Nickname("Anna"),
+                RoundAction.ACCEPT_ANSWER,
+                new RoundInput(null, wauwau),
+                ROUND_START.plusSeconds(20)));
+
+    assertThat(step.effects())
+        .containsExactly(new ForEveryone(new MajorityGameMerged("Wauwau", "Hund")));
+  }
+
+  @Test
+  void aGroupGrownByMergingLargerThanHundIsShownBeforeHund() {
+    MajorityGame round = petQuestionRevealedWithHundTwiceAndBelloWauwauAndFiffi();
+
+    round = tapped(tapped(round, "Fiffi"), "Wauwau");
+    round = tapped(tapped(round, "Fiffi"), "Bello");
+
+    assertThat(majorityGame.viewFor(round, ANNA).reveal().groups())
+        .extracting(MajorityGameGroup::name, MajorityGameGroup::majority)
+        .containsExactly(tuple("Fiffi", true), tuple("Hund", false));
+  }
+
+  @Test
+  void theMembersOfAMergedGroupAreShownInTheOrderTheyAnswered() {
+    MajorityGame round = petQuestionRevealedWithHundTwiceAndBelloWauwauAndFiffi();
+
+    round = tapped(tapped(round, "Fiffi"), "Wauwau");
+    round = tapped(tapped(round, "Fiffi"), "Bello");
+
+    assertThat(groupNamed(majorityGame.viewFor(round, ANNA).reveal(), "Fiffi").members())
+        .extracting(MajorityGameMember::nickname)
+        .containsExactly("Carla", "Emil", "Dirk");
+  }
+
+  private MajorityGame petQuestionRevealedWithHundTwiceAndBelloWauwauAndFiffi() {
+    catalog.offers(LaterQuestions.PET);
+    MajorityGame round = majorityGame.start(new MajorityGameSettings(1, null, 30, 12), START);
+    round = answered(round, "Anna", "Hund", 3);
+    round = answered(round, "Ben", "Hund", 6);
+    round = answered(round, "Carla", "Bello", 9);
+    round = answered(round, "Emil", "Wauwau", 12);
+    return answered(round, "Dirk", "Fiffi", 15);
+  }
+
+  @Test
+  void tappingAGroupThatWentIntoAnotherIsRejected() {
+    MajorityGame round = petQuestionRevealedWithWauwauNotRecognizedAsHund();
+    int wauwau = groupNamed(majorityGame.viewFor(round, ANNA).reveal(), "Wauwau").number();
+    MajorityGame merged = tapped(tapped(round, "Hund"), "Wauwau");
+
+    assertThatThrownBy(() ->
+            majorityGame.checkInput(
+                merged,
+                new Nickname("Anna"),
+                RoundAction.ACCEPT_ANSWER,
+                new RoundInput(null, wauwau)))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Diese Gruppe gibt es nicht.");
+  }
+
+  @Test
+  void tappingWithoutAGroupIsRejected() {
+    MajorityGame round = petQuestionRevealedWithWauwauNotRecognizedAsHund();
+
+    assertThatThrownBy(() ->
+            majorityGame.checkInput(
+                round, new Nickname("Anna"), RoundAction.ACCEPT_ANSWER, RoundInput.none()))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Diese Gruppe gibt es nicht.");
+  }
+
+  static Stream<Viewer> everyone() {
+    return Stream.concat(Stream.of(ANNA), othersThanAnna());
+  }
+
+  private MajorityGame petQuestionRevealedWithWauwauNotRecognizedAsHund() {
+    catalog.offers(LaterQuestions.PET, FridgeQuestion.QUESTION);
+    MajorityGame round = majorityGame.start(new MajorityGameSettings(2, null, 30, 12), START);
+    round = answered(round, "Anna", "Hund", 3);
+    round = answered(round, "Ben", "Hund", 6);
+    round = answered(round, "Carla", "Hunde", 9);
+    round = answered(round, "Emil", "Wauwau", 12);
+    return answered(round, "Dirk", "Katze", 15);
+  }
+
+  private MajorityGame tapped(MajorityGame round, String groupName) {
+    int group = groupNamed(majorityGame.viewFor(round, ANNA).reveal(), groupName).number();
+    return majorityGame
+        .handle(
+            round,
+            new PlayerActed(
+                new Nickname("Anna"),
+                RoundAction.ACCEPT_ANSWER,
+                new RoundInput(null, group),
+                ROUND_START.plusSeconds(20)))
+        .state();
+  }
+
+  private static MajorityGameGroup groupNamed(MajorityGameReveal reveal, String name) {
+    return reveal.groups().stream()
+        .filter(group -> group.name().equals(name))
+        .findFirst()
+        .orElseThrow();
   }
 }

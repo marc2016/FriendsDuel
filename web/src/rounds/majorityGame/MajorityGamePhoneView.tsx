@@ -4,7 +4,7 @@ import { AnswerGroups } from '@/rounds/majorityGame/AnswerGroups'
 import { pointsOfBothTeams } from '@/rounds/majorityGame/teamNames'
 import type { PhoneViewProps } from '@/rounds/roundTypes'
 
-export function MajorityGamePhoneView({ content }: PhoneViewProps) {
+export function MajorityGamePhoneView({ content, allowedActions, act, problem }: PhoneViewProps) {
   const view = content as MajorityGameView
   const answeredId = useId()
   if (view.questionCount === 0) {
@@ -29,7 +29,18 @@ export function MajorityGamePhoneView({ content }: PhoneViewProps) {
           </li>
         ))}
       </ul>
-      {view.reveal && <AnswerGroups reveal={view.reveal} ownAnswer={view.ownAnswer} />}
+      {view.reveal && (
+        <AnswerGroups
+          reveal={view.reveal}
+          ownAnswer={view.ownAnswer}
+          onTap={
+            allowedActions.includes('ACCEPT_ANSWER')
+              ? (group) => act('ACCEPT_ANSWER', { choice: group })
+              : undefined
+          }
+          problem={problem}
+        />
+      )}
       <p className="font-semibold">Punkte dieser Runde: {pointsOfBothTeams(view.roundPoints)}</p>
     </div>
   )

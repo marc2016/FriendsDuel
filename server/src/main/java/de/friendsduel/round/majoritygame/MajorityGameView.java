@@ -20,7 +20,8 @@ public record MajorityGameView(
 
   public record MajorityGamePlayer(String nickname, Team team) {}
 
-  public record MajorityGameReveal(List<MajorityGameGroup> groups, Map<Team, Integer> points) {}
+  public record MajorityGameReveal(
+      List<MajorityGameGroup> groups, Map<Team, Integer> points, @Nullable Integer selectedGroup) {}
 
   public record MajorityGameGroup(
       int number, String name, List<MajorityGameMember> members, boolean majority) {}
@@ -64,7 +65,8 @@ public record MajorityGameView(
                     group.members().stream().map(member -> memberOf(round, member)).toList(),
                     revealing.score().majority().contains(group.number())))
             .toList(),
-        revealing.score().points());
+        revealing.score().points(),
+        revealing.selectedGroup());
   }
 
   private static MajorityGameMember memberOf(MajorityGame round, PlayerAnswer member) {

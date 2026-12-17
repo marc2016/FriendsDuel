@@ -54,6 +54,29 @@ final class AnswerGrouping {
         .toList();
   }
 
+  static List<AnswerGroup> merged(List<AnswerGroup> groups, int into, int absorbed) {
+    List<PlayerAnswer> absorbedMembers =
+        groups.stream()
+            .filter(group -> group.number() == absorbed)
+            .flatMap(group -> group.members().stream())
+            .toList();
+    return groups.stream()
+        .filter(group -> group.number() != absorbed)
+        .map(group ->
+            group.number() == into
+                ? new AnswerGroup(
+                    group.number(),
+                    group.name(),
+                    Stream.concat(group.members().stream(), absorbedMembers.stream())
+                        .sorted(Comparator.comparing(PlayerAnswer::at))
+                        .toList())
+                : group)
+        .sorted(
+            Comparator.comparingInt((AnswerGroup group) -> -group.members().size())
+                .thenComparing(group -> group.members().getFirst().at()))
+        .toList();
+  }
+
   private static String mostTypedFormOf(List<PlayerAnswer> members) {
     Map<String, Long> timesTyped =
         members.stream()

@@ -10,7 +10,8 @@ import java.util.Map;
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type")
 @JsonSubTypes({
   @JsonSubTypes.Type(MajorityGameEffect.MajorityGameAnswered.class),
-  @JsonSubTypes.Type(MajorityGameEffect.MajorityGameRevealed.class)
+  @JsonSubTypes.Type(MajorityGameEffect.MajorityGameRevealed.class),
+  @JsonSubTypes.Type(MajorityGameEffect.MajorityGameMerged.class)
 })
 public sealed interface MajorityGameEffect {
 
@@ -20,4 +21,7 @@ public sealed interface MajorityGameEffect {
   @JsonTypeName("revealed")
   record MajorityGameRevealed(List<String> majority, Map<Team, Integer> points)
       implements MajorityGameEffect {}
+
+  @JsonTypeName("merged")
+  record MajorityGameMerged(String absorbed, String into) implements MajorityGameEffect {}
 }

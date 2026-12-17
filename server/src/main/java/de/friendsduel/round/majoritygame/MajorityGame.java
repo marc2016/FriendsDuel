@@ -52,6 +52,12 @@ record MajorityGame(
     return new MajorityGame(settings, teams, questions, current, phase, answers, Map.copyOf(sum));
   }
 
+  MajorityGame rescoring(Map<Team, Integer> before, Map<Team, Integer> after) {
+    Map<Team, Integer> difference = new EnumMap<>(after);
+    before.forEach((team, scored) -> difference.merge(team, -scored, Integer::sum));
+    return scoring(difference);
+  }
+
   Team teamOf(Nickname player) {
     return teams.entrySet().stream()
         .filter(team -> team.getValue().contains(player))

@@ -18,6 +18,7 @@ import de.friendsduel.round.RoundType;
 import de.friendsduel.round.TimeLimit;
 import de.friendsduel.round.Viewer;
 import de.friendsduel.round.majoritygame.MajorityGameEffect.MajorityGameAnswered;
+import de.friendsduel.round.majoritygame.MajorityGameEffect.MajorityGameMerged;
 import de.friendsduel.round.majoritygame.MajorityGameEffect.MajorityGameRevealed;
 import de.friendsduel.round.majoritygame.MajorityPhase.Answering;
 import de.friendsduel.round.majoritygame.MajorityPhase.Over;
@@ -30,6 +31,7 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Stream;
+import org.jspecify.annotations.Nullable;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -90,6 +92,10 @@ class MajorityGameRoundType implements RoundType<MajorityGameSettings, MajorityG
       case PlayerActed acted
           when acted.action() == RoundAction.ANSWER && state.phase() instanceof Answering ->
           answered(state, acted);
+      case PlayerActed acted
+          when acted.action() == RoundAction.ACCEPT_ANSWER
+              && state.phase() instanceof Revealing revealing ->
+          tapped(state, revealing, Objects.requireNonNull(acted.input().choice()));
       case TimeUp timeUp when state.phase() instanceof Answering -> revealed(state, timeUp.at());
       case TimeUp timeUp when state.phase() instanceof Revealing ->
           RoundStep.withoutEffects(
@@ -131,25 +137,71 @@ class MajorityGameRoundType implements RoundType<MajorityGameSettings, MajorityG
     return new RoundStep<>(
         state
             .scoring(score.points())
-            .in(new Revealing(new TimeLimit(at, at.plus(REVEAL)), groups, score)),
+            .in(new Revealing(new TimeLimit(at, at.plus(REVEAL)), groups, score, null)),
         List.of(new ForEveryone(new MajorityGameRevealed(majority, score.points()))));
+  }
+
+  private static RoundStep<MajorityGame> tapped(
+      MajorityGame state, Revealing revealing, int group) {
+    Integer selected = revealing.selectedGroup();
+    if (selected == null) {
+      return RoundStep.withoutEffects(state.in(revealing.selecting(group)));
+    }
+    if (selected == group) {
+      return RoundStep.withoutEffects(state.in(revealing.withoutSelection()));
+    }
+    return merged(state, revealing, selected, group);
+  }
+
+  private static RoundStep<MajorityGame> merged(
+      MajorityGame state, Revealing revealing, int into, int absorbed) {
+    List<AnswerGroup> groups = AnswerGrouping.merged(revealing.groups(), into, absorbed);
+    QuestionScore score = MajorityScoring.scored(groups, state.teams(), state.settings().points());
+    return new RoundStep<>(
+        state
+            .rescoring(revealing.score().points(), score.points())
+            .in(new Revealing(revealing.timeLimit(), groups, score, null)),
+        List.of(
+            new ForEveryone(
+                new MajorityGameMerged(revealing.nameOf(absorbed), revealing.nameOf(into)))));
   }
 
   @Override
   public boolean allows(MajorityGame state, Nickname player, RoundAction action) {
-    return action == RoundAction.ANSWER
-        && state.phase() instanceof Answering
-        && state.participates(player)
-        && state.answerOf(player).isEmpty();
+    return switch (action) {
+      case ANSWER ->
+          state.phase() instanceof Answering
+              && state.participates(player)
+              && state.answerOf(player).isEmpty();
+      case ACCEPT_ANSWER -> state.phase() instanceof Revealing;
+      case BUZZ, SUGGEST -> false;
+    };
   }
 
   @Override
   public void checkInput(
       MajorityGame state, Nickname player, RoundAction action, RoundInput input) {
-    if (action == RoundAction.ANSWER
-        && input.text() != null
-        && input.text().length() > MAX_ANSWER_LENGTH) {
+    switch (action) {
+      case ANSWER -> rejectMissingOrTooLongAnswer(input.text());
+      case ACCEPT_ANSWER -> rejectUnknownGroup(state, input.choice());
+      case BUZZ, SUGGEST -> {}
+    }
+  }
+
+  private static void rejectMissingOrTooLongAnswer(@Nullable String answer) {
+    if (answer == null) {
+      throw new RejectionException("Bitte gib eine Antwort ein.");
+    }
+    if (answer.length() > MAX_ANSWER_LENGTH) {
       throw new RejectionException("Die Antwort ist zu lang.");
+    }
+  }
+
+  private static void rejectUnknownGroup(MajorityGame state, @Nullable Integer group) {
+    if (!(state.phase() instanceof Revealing revealing
+        && group != null
+        && revealing.hasGroup(group))) {
+      throw new RejectionException("Diese Gruppe gibt es nicht.");
     }
   }
 

@@ -228,10 +228,11 @@ describe('PlaylistSection', () => {
       },
     )
 
-    const notOffered = within(screen.getByRole('list', { name: 'Gerade nicht verfügbar' }))
-    expect(notOffered.getAllByRole('listitem').map((item) => item.textContent)).toEqual([
+    expect(screen.getByRole('group', { name: 'Gerade nicht verfügbar' })).toHaveTextContent(
       'Testrunde – Im Admin-Bereich ausgeschaltet.',
-    ])
+    )
+    // Only the rounds of the playlist are list items.
+    expect(screen.getAllByRole('listitem')).toHaveLength(2)
   })
 
   it('still lists the round types that are not offered when none is offered', () => {
@@ -250,7 +251,7 @@ describe('PlaylistSection', () => {
     )
 
     expect(screen.getByText('Zurzeit ist kein Rundentyp verfügbar.')).toBeInTheDocument()
-    expect(screen.getByRole('list', { name: 'Gerade nicht verfügbar' })).toHaveTextContent(
+    expect(screen.getByRole('group', { name: 'Gerade nicht verfügbar' })).toHaveTextContent(
       'Testrunde – Im Admin-Bereich ausgeschaltet.',
     )
   })
@@ -265,7 +266,7 @@ describe('PlaylistSection', () => {
       },
     )
 
-    expect(screen.queryByRole('list', { name: 'Gerade nicht verfügbar' })).toBeNull()
+    expect(screen.queryByRole('group', { name: 'Gerade nicht verfügbar' })).toBeNull()
   })
 
   it('offers only round types this version of the page can set up', () => {

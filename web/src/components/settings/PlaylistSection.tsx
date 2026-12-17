@@ -146,17 +146,20 @@ function NewEntry({ roundTypes, onAdd }: NewEntryProps) {
 }
 
 function NotOffered({ roundTypes }: { roundTypes: RoundTypeView[] }) {
+  // Plain paragraphs, not list items: the list items of this section are the rounds of the playlist.
   return (
-    <div className="flex flex-col gap-1 text-sm text-muted-foreground">
+    <div
+      role="group"
+      aria-label="Gerade nicht verfügbar"
+      className="flex flex-col gap-1 text-sm text-muted-foreground"
+    >
       <p>Gerade nicht verfügbar:</p>
-      <ul aria-label="Gerade nicht verfügbar" className="flex flex-col gap-1">
-        {roundTypes.map((roundType) => (
-          <li key={roundType.id} className="opacity-70">
-            <span className="font-medium">{roundType.name}</span>
-            {roundType.notOfferedReason && ` – ${roundType.notOfferedReason}`}
-          </li>
-        ))}
-      </ul>
+      {roundTypes.map((roundType) => (
+        <p key={roundType.id} className="opacity-70">
+          <span className="font-medium">{roundType.name}</span>
+          {roundType.notOfferedReason && ` – ${roundType.notOfferedReason}`}
+        </p>
+      ))}
     </div>
   )
 }

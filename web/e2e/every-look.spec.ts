@@ -23,7 +23,7 @@ import {
   phone,
   playersIn,
   playOnlyWesternsWithHelpFromTheStart,
-  roundStartBandOf,
+  roundStartBandPlayed,
   SETTINGS_SECTIONS,
   showSettingsSection,
   watchOn,
@@ -88,9 +88,7 @@ async function playEveningOfSurveyBoardAndPosters(
   await checkIn('Lobby')
 
   await anna.getByRole('button', { name: 'Abend starten' }).click()
-  for (const page of [anna, ben, screen]) {
-    await expect(roundStartBandOf(page)).toBeHidden({ timeout: 10_000 })
-  }
+  await roundStartBandPlayed({ number: 1, count: 2 }, { Anna: anna, Ben: ben, Fernseher: screen })
   await anna.getByRole('button', { name: 'Buzzer' }).click()
   await anna.getByLabel('Antwort', { exact: true }).fill('Zzzz Quatsch')
   await anna.getByRole('button', { name: 'Abschicken' }).click()
@@ -109,9 +107,7 @@ async function playEveningOfSurveyBoardAndPosters(
   await checkIn('Pause')
 
   await anna.getByRole('button', { name: 'Nächste Runde starten' }).click()
-  for (const page of [anna, ben, screen]) {
-    await expect(roundStartBandOf(page)).toBeHidden({ timeout: 10_000 })
-  }
+  await roundStartBandPlayed({ number: 2, count: 2 }, { Anna: anna, Ben: ben, Fernseher: screen })
   const help = screen.getByRole('list', { name: 'Hilfe' })
   await expect(help.getByRole('listitem')).toHaveCount(4)
   await checkIn('Filmplakate')

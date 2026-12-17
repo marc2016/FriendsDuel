@@ -160,6 +160,35 @@ export function roundStartBandOf(page: Page) {
   return page.getByTestId('round-start-band')
 }
 
+const ROUND_START_BAND_TIMEOUT = 10_000
+
+// The band follows a show moment of its own, apart from the state of the room, and stands for two
+// seconds only: "no band" also holds before it arrives, so every device is watched at once until
+// its band has come and gone.
+export async function roundStartBandPlayed(
+  round: { number: number; count: number },
+  devices: Record<string, Page>,
+) {
+  const title = `RUNDE ${round.number} von ${round.count}`
+  const pages = Object.entries(devices)
+  await Promise.all(
+    pages.map(([name, page]) =>
+      expect(
+        roundStartBandOf(page).getByText(title, { exact: true }),
+        `Startband „${title}“ ist auf ${name} nicht erschienen`,
+      ).toBeVisible({ timeout: ROUND_START_BAND_TIMEOUT }),
+    ),
+  )
+  await Promise.all(
+    pages.map(([name, page]) =>
+      expect(
+        roundStartBandOf(page),
+        `Startband „${title}“ ist auf ${name} nicht verschwunden`,
+      ).toHaveCount(0, { timeout: ROUND_START_BAND_TIMEOUT }),
+    ),
+  )
+}
+
 type SurveyBoardChanges = { questions: number; boardSize: number; stealEnabled: boolean }
 
 export async function addSurveyBoard(page: Page, changes: SurveyBoardChanges) {

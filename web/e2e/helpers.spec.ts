@@ -1,5 +1,20 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Browser } from '@playwright/test'
 import { expectTextContrastOfAtLeast4_5, overlappingPiecesOn } from './helpers'
+import {
+  addTestRound,
+  closeOpenDevices,
+  device,
+  followInvitation,
+  joinRoom,
+  openRoom,
+  phone,
+  playersIn,
+  roundStartBandOf,
+  roundStartBandPlayed,
+  watchOn,
+} from './lobby'
+
+test.afterEach(closeOpenDevices)
 
 test('the contrast check asks 4.5 to 1 of large digits too', async ({ page }) => {
   await page.setContent(
@@ -24,4 +39,60 @@ test('the overlap check names texts and controls that cover each other, but not 
   `)
 
   expect(await overlappingPiecesOn(page)).toEqual(['„Topf“ / „Weiter“', '„Topf“ / BUTTON Weiter'])
+})
+
+async function startEveningOnPhoneAndTelevision(browser: Browser, rounds: number) {
+  const anna = await phone(browser)
+  const ben = await phone(browser)
+  const television = await (
+    await device(browser, { viewport: { width: 1920, height: 1080 } })
+  ).newPage()
+  await openRoom(anna, 'Anna', 'Rot')
+  await followInvitation(ben, anna)
+  await joinRoom(ben, 'Ben', 'Blau')
+  await expect(playersIn(anna, 'Blau')).toHaveText(['Ben'])
+  await watchOn(television, anna)
+  for (let round = 1; round <= rounds; round++) {
+    await addTestRound(anna, 30)
+  }
+  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  return { anna, ben, television }
+}
+
+test('waiting for the round start band lasts until it has come and gone on the phones and the television', async ({
+  browser,
+}) => {
+  const { anna, ben, television } = await startEveningOnPhoneAndTelevision(browser, 1)
+
+  await roundStartBandPlayed(
+    { number: 1, count: 1 },
+    { Anna: anna, Ben: ben, Fernseher: television },
+  )
+
+  for (const page of [anna, ben, television]) {
+    expect(await roundStartBandOf(page).count()).toBe(0)
+  }
+  await expectTextContrastOfAtLeast4_5(anna)
+})
+
+test('waiting for the round start band of another round fails and names the device', async ({
+  browser,
+}) => {
+  const { anna, television } = await startEveningOnPhoneAndTelevision(browser, 2)
+  await expect(roundStartBandOf(television)).toContainText('RUNDE 1 von 2')
+
+  await expect(
+    roundStartBandPlayed({ number: 2, count: 2 }, { Fernseher: television, Anna: anna }),
+  ).rejects.toThrow(/Startband „RUNDE 2 von 2“ ist auf (Fernseher|Anna) nicht erschienen/)
+})
+
+test('the contrast check reports a round start band that is still shown instead of its contrast', async ({
+  browser,
+}) => {
+  const { anna } = await startEveningOnPhoneAndTelevision(browser, 1)
+  await expect(roundStartBandOf(anna)).toContainText('RUNDE 1 von 1')
+
+  await expect(expectTextContrastOfAtLeast4_5(anna)).rejects.toThrow(
+    'Startband der Runde ist noch sichtbar; vorher auf das Ende des Startbands warten',
+  )
 })

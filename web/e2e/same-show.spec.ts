@@ -13,7 +13,7 @@ import {
   openRoom,
   phone,
   playersIn,
-  roundStartBandOf,
+  roundStartBandPlayed,
   watchOn,
 } from './lobby'
 
@@ -74,7 +74,7 @@ async function playTheSameEvening(browser: Browser, look: LookName) {
   await expect(screen.locator('html')).toHaveAttribute('data-look', LOOK_IDS[look])
 
   await anna.getByRole('button', { name: 'Abend starten' }).click()
-  await expect(roundStartBandOf(screen)).toBeHidden({ timeout: 10_000 })
+  await roundStartBandPlayed({ number: 1, count: 2 }, { Fernseher: screen })
   await anna.getByRole('button', { name: 'Buzzer' }).click()
   await anna.getByLabel('Antwort', { exact: true }).fill('Zzzz Quatsch')
   await anna.getByRole('button', { name: 'Abschicken' }).click()
@@ -88,7 +88,7 @@ async function playTheSameEvening(browser: Browser, look: LookName) {
   await expect(screen.getByText(/vom Raum-Admin anerkannt: Platz 1/)).toBeVisible()
   await anna.getByRole('button', { name: 'Runde überspringen' }).click()
   await anna.getByRole('button', { name: 'Nächste Runde starten' }).click()
-  await expect(roundStartBandOf(screen)).toBeHidden({ timeout: 10_000 })
+  await roundStartBandPlayed({ number: 2, count: 2 }, { Fernseher: screen })
   await ben.getByRole('button', { name: 'Buzzer' }).click()
   await expect(screen.getByRole('heading', { name: 'Blau gewinnt' })).toBeVisible()
   await expect(screen.getByTestId('confetti')).toBeVisible()

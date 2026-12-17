@@ -14,7 +14,7 @@ import {
   phone,
   playersIn,
   roomCode,
-  roundStartBandOf,
+  roundStartBandPlayed,
   scoreboardOf,
   watchOn,
 } from './lobby'
@@ -140,7 +140,7 @@ test('Comic-Pop outlines the crest, the cross of a strike and the buzzer in blac
   await expect(playersIn(page, 'Blau')).toHaveText(['Ben'])
   await addSurveyBoard(page, { questions: 1, boardSize: 3, stealEnabled: false })
   await page.getByRole('button', { name: 'Abend starten' }).click()
-  await expect(roundStartBandOf(screen)).toBeHidden({ timeout: 10_000 })
+  await roundStartBandPlayed({ number: 1, count: 1 }, { Fernseher: screen })
   const buzzer = page.getByRole('button', { name: 'Buzzer' })
   await expect(buzzer).toHaveCSS('box-shadow', /rgb\(17, 17, 17\) 0px 0px 0px 6px/)
 
@@ -190,7 +190,7 @@ test('Comic-Pop keeps the television free of the studio of Primetime: no riser b
   await watchOn(screen, anna)
   await addSurveyBoard(anna, { questions: 1, boardSize: 3, stealEnabled: false })
   await anna.getByRole('button', { name: 'Abend starten' }).click()
-  await expect(roundStartBandOf(screen)).toBeHidden({ timeout: 10_000 })
+  await roundStartBandPlayed({ number: 1, count: 1 }, { Fernseher: screen })
 
   for (const riser of await screen.getByTestId('podium-riser').all()) {
     await expect(riser).toBeHidden()

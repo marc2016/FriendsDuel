@@ -378,6 +378,32 @@ describe('App', () => {
     expect(screen.getByRole('button', { name: 'Raum eröffnen' })).toBeInTheDocument()
   })
 
+  it('asks for a room code without asking the server when the code field is empty', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    act(() => FakeWebSocket.latest.open())
+
+    await user.click(screen.getByRole('button', { name: 'Raum suchen' }))
+
+    expect(FakeWebSocket.latest.sent).toEqual([])
+    const codeEntry = screen.getByRole('form', { name: 'Mit Code beitreten' })
+    expect(within(codeEntry).getByRole('alert')).toHaveTextContent('Bitte gib einen Raum-Code ein.')
+  })
+
+  it('shows the join page of the room whose code is entered after an empty search', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    act(() => FakeWebSocket.latest.open())
+    await user.click(screen.getByRole('button', { name: 'Raum suchen' }))
+
+    await user.type(screen.getByLabelText('Raum-Code'), 'K7PQM')
+    await user.click(screen.getByRole('button', { name: 'Raum suchen' }))
+    expect(FakeWebSocket.latest.sent).toEqual([{ type: 'findRoom', code: 'K7PQM' }])
+    act(() => FakeWebSocket.latest.receive({ type: 'roomFound', code: 'K7PQM', look: 'primetime' }))
+
+    expect(screen.getByRole('heading', { name: 'Raum K7PQM' })).toBeInTheDocument()
+  })
+
   it('no longer shows a rejection once the next attempt succeeds', () => {
     render(<App />)
     act(() =>

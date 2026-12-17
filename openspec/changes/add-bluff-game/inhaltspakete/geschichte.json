@@ -1,0 +1,1725 @@
+{
+  "pack": "geschichte",
+  "name": "Geschichte & Kurioses",
+  "language": "de",
+  "reviewed": false,
+  "questions": [
+    {
+      "id": "bl-ge-0001",
+      "question": "Welches Tier wurde 1386 in Falaise wegen Mordes vor Gericht gestellt und hingerichtet?",
+      "answer": "Schwein",
+      "variants": [
+        "Sau",
+        "Mutterschwein"
+      ],
+      "decoys": [
+        "Hund",
+        "Ziege",
+        "Wolf",
+        "Hahn"
+      ],
+      "source": "Wikipedia: Tierprozess",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0002",
+      "question": "Woraus bestanden George Washingtons Zahnprothesen nicht, obwohl es oft behauptet wird?",
+      "answer": "Holz",
+      "variants": [],
+      "decoys": [
+        "Elfenbein",
+        "Menschenzähnen",
+        "Blei",
+        "Kuhzähnen"
+      ],
+      "source": "Mount Vernon (George Washington's Teeth)",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0003",
+      "question": "Gegen welche Tiere führte die australische Armee 1932 einen „Krieg“?",
+      "answer": "Emus",
+      "variants": [
+        "Emu"
+      ],
+      "decoys": [
+        "Kängurus",
+        "Kaninchen",
+        "Krokodile",
+        "Dingos"
+      ],
+      "source": "Wikipedia: Emu-Krieg",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0004",
+      "question": "Was ließ Kaiser Caligula angeblich zum Konsul ernennen?",
+      "answer": "sein Pferd",
+      "variants": [
+        "Pferd",
+        "Incitatus",
+        "Lieblingspferd"
+      ],
+      "decoys": [
+        "seinen Hund",
+        "seine Schwester",
+        "seinen Koch",
+        "einen Sklaven"
+      ],
+      "source": "Sueton, Caligula 55",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0005",
+      "question": "Was ließ der römische Kaiser Vespasian besteuern?",
+      "answer": "Urin",
+      "variants": [
+        "Urinsteuer",
+        "Pisse",
+        "Latrinen",
+        "öffentliche Toiletten"
+      ],
+      "decoys": [
+        "Bärte",
+        "Fenster",
+        "Hunde",
+        "Spiegel"
+      ],
+      "source": "Wikipedia: Pecunia non olet",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0006",
+      "question": "Welchen Vogel ließ Mao Zedong ab 1958 massenhaft jagen?",
+      "answer": "Spatz",
+      "variants": [
+        "Spatzen",
+        "Sperling",
+        "Sperlinge",
+        "Feldsperling"
+      ],
+      "decoys": [
+        "Krähe",
+        "Taube",
+        "Elster",
+        "Möwe"
+      ],
+      "source": "Wikipedia: Kampagne zur Ausrottung der vier Plagen",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0007",
+      "question": "Was konnten 1518 in Straßburg Hunderte Menschen tagelang nicht mehr aufhören zu tun?",
+      "answer": "tanzen",
+      "variants": [
+        "Tanz"
+      ],
+      "decoys": [
+        "lachen",
+        "singen",
+        "niesen",
+        "beten"
+      ],
+      "source": "Wikipedia: Tanzwut von 1518",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0008",
+      "question": "Was überflutete 1814 eine Londoner Straße und tötete acht Menschen?",
+      "answer": "Bier",
+      "variants": [
+        "Porter",
+        "Bierflut"
+      ],
+      "decoys": [
+        "Gin",
+        "Milch",
+        "Melasse",
+        "Abwasser"
+      ],
+      "source": "Wikipedia: Londoner Bierflut",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0009",
+      "question": "Welche klebrige Flut tötete 1919 in Boston 21 Menschen?",
+      "answer": "Melasse",
+      "variants": [
+        "Zuckerrohrmelasse",
+        "Sirup",
+        "Zuckersirup"
+      ],
+      "decoys": [
+        "Honig",
+        "Teer",
+        "Ahornsirup",
+        "Karamell"
+      ],
+      "source": "Wikipedia: Melasseflut von Boston",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0010",
+      "question": "Welche Tiere flogen 1947 als erste Lebewesen gezielt ins Weltall?",
+      "answer": "Fruchtfliegen",
+      "variants": [
+        "Taufliegen",
+        "Fliegen",
+        "Drosophila"
+      ],
+      "decoys": [
+        "Mäuse",
+        "Affen",
+        "Hunde",
+        "Spinnen"
+      ],
+      "source": "Wikipedia: Tiere in der Raumfahrt",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0011",
+      "question": "Wie hieß das Lieblingspferd Napoleons?",
+      "answer": "Marengo",
+      "variants": [],
+      "decoys": [
+        "Austerlitz",
+        "Bonaparte",
+        "Jena",
+        "Vendôme"
+      ],
+      "source": "Wikipedia: Marengo (Pferd)",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0012",
+      "question": "Wie hieß das Pferd Alexanders des Großen?",
+      "answer": "Bukephalos",
+      "variants": [
+        "Bucephalus",
+        "Bukephalas"
+      ],
+      "decoys": [
+        "Pegasos",
+        "Argos",
+        "Xanthos",
+        "Megalos"
+      ],
+      "source": "Wikipedia: Bukephalos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0013",
+      "question": "Was legen Besucher bis heute auf das Grab Friedrichs des Großen?",
+      "answer": "Kartoffeln",
+      "variants": [
+        "Kartoffel",
+        "Erdäpfel"
+      ],
+      "decoys": [
+        "Rosen",
+        "Münzen",
+        "Flöten",
+        "Steine"
+      ],
+      "source": "Stiftung Preußische Schlösser und Gärten",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-ge-0014",
+      "question": "Was war Katharina von Bora, bevor sie Martin Luther heiratete?",
+      "answer": "Nonne",
+      "variants": [
+        "Ordensschwester",
+        "Klosterschwester"
+      ],
+      "decoys": [
+        "Magd",
+        "Hebamme",
+        "Wirtin",
+        "Lehrerin"
+      ],
+      "source": "Wikipedia: Katharina von Bora",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0015",
+      "question": "Als was arbeitete Albert Einstein, als er 1905 die Relativitätstheorie veröffentlichte?",
+      "answer": "Patentprüfer",
+      "variants": [
+        "Beamter im Patentamt",
+        "Patentamt",
+        "technischer Experte"
+      ],
+      "decoys": [
+        "Hauslehrer",
+        "Uhrmacher",
+        "Bibliothekar",
+        "Versicherungsangestellter"
+      ],
+      "source": "Wikipedia: Albert Einstein",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0016",
+      "question": "In welches Land reiste Karl May erst, nachdem er seine Winnetou-Romane geschrieben hatte?",
+      "answer": "USA",
+      "variants": [
+        "Amerika",
+        "Vereinigte Staaten",
+        "Nordamerika"
+      ],
+      "decoys": [
+        "Mexiko",
+        "Kanada",
+        "Argentinien",
+        "Ägypten"
+      ],
+      "source": "Wikipedia: Karl May",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-ge-0017",
+      "question": "Welches Land verkaufte den USA 1867 Alaska?",
+      "answer": "Russland",
+      "variants": [
+        "Russisches Reich",
+        "Zarenreich"
+      ],
+      "decoys": [
+        "Kanada",
+        "Großbritannien",
+        "Spanien",
+        "Dänemark"
+      ],
+      "source": "Wikipedia: Alaska Purchase",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-ge-0018",
+      "question": "Welches Land verkaufte den USA 1917 die Jungferninseln?",
+      "answer": "Dänemark",
+      "variants": [],
+      "decoys": [
+        "Spanien",
+        "Niederlande",
+        "Großbritannien",
+        "Schweden"
+      ],
+      "source": "Wikipedia: Amerikanische Jungferninseln",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0019",
+      "question": "Wofür wurde Al Capone 1931 verurteilt?",
+      "answer": "Steuerhinterziehung",
+      "variants": [
+        "Steuerbetrug",
+        "Steuern"
+      ],
+      "decoys": [
+        "Mord",
+        "Schmuggel",
+        "Bestechung",
+        "Glücksspiel"
+      ],
+      "source": "Wikipedia: Al Capone",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-ge-0020",
+      "question": "Was besteuerte Zar Peter der Große bei Männern?",
+      "answer": "Bärte",
+      "variants": [
+        "Bart",
+        "Barttracht"
+      ],
+      "decoys": [
+        "Perücken",
+        "Hüte",
+        "Schnurrbärte",
+        "Glatzen"
+      ],
+      "source": "Wikipedia: Bartsteuer",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0021",
+      "question": "Was erschnüffelten die „Kaffeeriecher“ Friedrichs des Großen?",
+      "answer": "Kaffee",
+      "variants": [
+        "illegal gerösteten Kaffee",
+        "Kaffeeröster",
+        "Kaffeeduft"
+      ],
+      "decoys": [
+        "Tabak",
+        "Schnaps",
+        "Schießpulver",
+        "Brandstifter"
+      ],
+      "source": "Wikipedia: Kaffeeriecher",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0022",
+      "question": "Was wurde in England von 1696 bis 1851 besteuert?",
+      "answer": "Fenster",
+      "variants": [
+        "Fensterscheiben",
+        "Fenstersteuer"
+      ],
+      "decoys": [
+        "Türen",
+        "Schornsteine",
+        "Treppen",
+        "Kerzen"
+      ],
+      "source": "Wikipedia: Fenstersteuer",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0023",
+      "question": "Was wurde in Großbritannien von 1712 bis 1836 besteuert?",
+      "answer": "Tapeten",
+      "variants": [
+        "Tapete"
+      ],
+      "decoys": [
+        "Teppiche",
+        "Vorhänge",
+        "Spiegel",
+        "Gemälde"
+      ],
+      "source": "Wikipedia: Tapete",
+      "difficulty": "schwer",
+      "uncertain": true
+    },
+    {
+      "id": "bl-ge-0024",
+      "question": "Welcher Herkunft war Kleopatra VII.?",
+      "answer": "griechisch",
+      "variants": [
+        "makedonisch",
+        "Griechin",
+        "Makedonin",
+        "griechisch-makedonisch",
+        "Ptolemäerin"
+      ],
+      "decoys": [
+        "ägyptisch",
+        "römisch",
+        "persisch",
+        "nubisch"
+      ],
+      "source": "Wikipedia: Kleopatra VII.",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0025",
+      "question": "Woraus bestand die Füllung früher Golfbälle, der „Featheries“?",
+      "answer": "Federn",
+      "variants": [
+        "Gänsefedern",
+        "Hühnerfedern"
+      ],
+      "decoys": [
+        "Stroh",
+        "Sand",
+        "Rosshaar",
+        "Kork"
+      ],
+      "source": "Wikipedia: Golfball",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0026",
+      "question": "Welche Sprache sprach man am Hof Friedrichs des Großen?",
+      "answer": "Französisch",
+      "variants": [],
+      "decoys": [
+        "Latein",
+        "Italienisch",
+        "Niederländisch",
+        "Englisch"
+      ],
+      "source": "Wikipedia: Friedrich II. (Preußen)",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-ge-0027",
+      "question": "Wie wurden die besonders großen Soldaten der Potsdamer Leibgarde genannt?",
+      "answer": "Lange Kerls",
+      "variants": [
+        "Lange Kerle",
+        "Riesengarde",
+        "Potsdamer Riesen"
+      ],
+      "decoys": [
+        "Preußenriesen",
+        "Turmgarde",
+        "Hohe Herren",
+        "Lange Lulatsche"
+      ],
+      "source": "Wikipedia: Lange Kerls",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0028",
+      "question": "Was trugen Adlige am Hof Ludwigs XIV. als Zeichen ihres Standes an den Schuhen?",
+      "answer": "rote Absätze",
+      "variants": [
+        "rote Hacken",
+        "rote Sohlen",
+        "Absätze"
+      ],
+      "decoys": [
+        "goldene Schnallen",
+        "Glöckchen",
+        "Pfauenfedern",
+        "Spitzen"
+      ],
+      "source": "Wikipedia: Talons rouges",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0029",
+      "question": "Was war ein „Schandmantel“?",
+      "answer": "Schandfass",
+      "variants": [
+        "Holzfass",
+        "Fass",
+        "Strafe",
+        "Prangerfass",
+        "Bürgermantel"
+      ],
+      "decoys": [
+        "Henkersmantel",
+        "Leichentuch",
+        "Mönchskutte",
+        "Ritterumhang"
+      ],
+      "source": "Wikipedia: Schandmantel",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "bl-ge-0030",
+      "question": "Was steckte in der Schnabelmaske der Pestärzte?",
+      "answer": "Kräuter",
+      "variants": [
+        "Duftstoffe",
+        "Gewürze",
+        "Essigschwamm",
+        "Duftkräuter"
+      ],
+      "decoys": [
+        "Watte",
+        "Schnaps",
+        "Asche",
+        "Tabak"
+      ],
+      "source": "Wikipedia: Pestarzt",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0031",
+      "question": "Welches Tier rettete der Sage nach 390 v. Chr. das Kapitol in Rom?",
+      "answer": "Gänse",
+      "variants": [
+        "Gans",
+        "Kapitolinische Gänse"
+      ],
+      "decoys": [
+        "Hunde",
+        "Wölfe",
+        "Hühner",
+        "Pferde"
+      ],
+      "source": "Livius, Ab urbe condita V",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-ge-0032",
+      "question": "Wie hieß das Schiff, mit dem Charles Darwin um die Welt fuhr?",
+      "answer": "Beagle",
+      "variants": [
+        "HMS Beagle"
+      ],
+      "decoys": [
+        "Endeavour",
+        "Bounty",
+        "Victoria",
+        "Discovery"
+      ],
+      "source": "Wikipedia: HMS Beagle",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-ge-0033",
+      "question": "Was tranken britische Seeleute gegen Skorbut, was ihnen den Spitznamen „Limeys“ gab?",
+      "answer": "Limettensaft",
+      "variants": [
+        "Limetten",
+        "Zitrussaft",
+        "Zitronensaft"
+      ],
+      "decoys": [
+        "Rum",
+        "Tee",
+        "Essig",
+        "Sauerkrautsaft"
+      ],
+      "source": "Wikipedia: Limey",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0034",
+      "question": "Wie hieß die erste Frau im Weltall?",
+      "answer": "Walentina Tereschkowa",
+      "variants": [
+        "Tereschkowa",
+        "Valentina Tereshkova"
+      ],
+      "decoys": [
+        "Swetlana Sawizkaja",
+        "Sally Ride",
+        "Juri Gagarina",
+        "Anna Pawlowa"
+      ],
+      "source": "Wikipedia: Walentina Tereschkowa",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0035",
+      "question": "Welche drei Tiere flogen 1783 im ersten Heißluftballon mit?",
+      "answer": "Schaf, Ente und Hahn",
+      "variants": [
+        "Schaf",
+        "Hammel",
+        "Ente",
+        "Hahn"
+      ],
+      "decoys": [
+        "Hund, Katze und Maus",
+        "Pferd, Ziege und Huhn",
+        "Taube, Hase und Schwein",
+        "Affe, Hund und Gans"
+      ],
+      "source": "Wikipedia: Brüder Montgolfier",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0036",
+      "question": "Wie nannten die Berliner den Fernsehturm am Alexanderplatz zu DDR-Zeiten spöttisch?",
+      "answer": "Telespargel",
+      "variants": [
+        "Sankt Walter"
+      ],
+      "decoys": [
+        "Funkpilz",
+        "Ulbrichtnadel",
+        "Alex-Lanze",
+        "Ostzwiebel"
+      ],
+      "source": "Wikipedia: Berliner Fernsehturm",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0037",
+      "question": "Welchen Spitznamen hat die Berliner Kongresshalle (Haus der Kulturen der Welt)?",
+      "answer": "Schwangere Auster",
+      "variants": [
+        "Auster"
+      ],
+      "decoys": [
+        "Fliegende Untertasse",
+        "Schildkröte",
+        "Muschel",
+        "Seifenkiste"
+      ],
+      "source": "Wikipedia: Haus der Kulturen der Welt",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0038",
+      "question": "Welchen Spitznamen haben die Neubauten neben der Berliner Gedächtniskirche?",
+      "answer": "Lippenstift und Puderdose",
+      "variants": [
+        "Puderdose",
+        "Lippenstift",
+        "Lippenstift und Puderquaste"
+      ],
+      "decoys": [
+        "Salz und Pfeffer",
+        "Topf und Deckel",
+        "Kerze und Leuchter",
+        "Hut und Schachtel"
+      ],
+      "source": "Wikipedia: Kaiser-Wilhelm-Gedächtniskirche",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0039",
+      "question": "Welchen Spitznamen hat das Berliner Bundeskanzleramt?",
+      "answer": "Waschmaschine",
+      "variants": [
+        "Kanzlerwaschmaschine",
+        "Bundeswaschmaschine"
+      ],
+      "decoys": [
+        "Würfel",
+        "Kühlschrank",
+        "Aquarium",
+        "Schuhkarton"
+      ],
+      "source": "Wikipedia: Bundeskanzleramt (Berlin)",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-ge-0040",
+      "question": "Wie hieß das Abgeordnetenhochhaus in Bonn im Volksmund?",
+      "answer": "Langer Eugen",
+      "variants": [],
+      "decoys": [
+        "Dicker Konrad",
+        "Hoher Heinrich",
+        "Schmaler Ludwig",
+        "Bonner Bleistift"
+      ],
+      "source": "Wikipedia: Langer Eugen",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0041",
+      "question": "Welchen Spitznamen trägt der Frankfurter Messeturm?",
+      "answer": "Bleistift",
+      "variants": [],
+      "decoys": [
+        "Zahnbürste",
+        "Kuli",
+        "Lippenstift",
+        "Spargel"
+      ],
+      "source": "Wikipedia: Messeturm (Frankfurt am Main)",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0042",
+      "question": "Was war der Berliner „Tränenpalast“?",
+      "answer": "Grenzübergang",
+      "variants": [
+        "Ausreisehalle",
+        "Abfertigungshalle",
+        "Grenzabfertigung",
+        "Grenzübergangsstelle"
+      ],
+      "decoys": [
+        "Kino",
+        "Theater",
+        "Standesamt",
+        "Trauerhalle"
+      ],
+      "source": "Wikipedia: Tränenpalast",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0043",
+      "question": "Welches Gebäude nannten die Berliner „Erichs Lampenladen“?",
+      "answer": "Palast der Republik",
+      "variants": [
+        "Volkskammer",
+        "Palast"
+      ],
+      "decoys": [
+        "Fernsehturm",
+        "Staatsratsgebäude",
+        "Kaufhaus des Ostens",
+        "Lampenfabrik"
+      ],
+      "source": "Wikipedia: Palast der Republik",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0044",
+      "question": "Welchen Spitznamen hatte der Trabant?",
+      "answer": "Rennpappe",
+      "variants": [
+        "Trabi",
+        "Pappe",
+        "Plastebomber"
+      ],
+      "decoys": [
+        "Blechbüchse",
+        "Ostflitzer",
+        "Stinkkiste",
+        "Seifenkiste"
+      ],
+      "source": "Wikipedia: Trabant (Pkw)",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-ge-0045",
+      "question": "Was war in der DDR ein „Broiler“?",
+      "answer": "Brathähnchen",
+      "variants": [
+        "Hähnchen",
+        "Grillhähnchen",
+        "Brathuhn",
+        "Grillhuhn"
+      ],
+      "decoys": [
+        "Heizkessel",
+        "Bügeleisen",
+        "Fernseher",
+        "Bratwurst"
+      ],
+      "source": "Wikipedia: Broiler",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-ge-0046",
+      "question": "Was war in der DDR eine „Grilletta“?",
+      "answer": "Hamburger",
+      "variants": [
+        "Burger",
+        "Frikadellenbrötchen"
+      ],
+      "decoys": [
+        "Grillzange",
+        "Bratwurst",
+        "Gartenlaube",
+        "Kühlschrank"
+      ],
+      "source": "Wikipedia: Grilletta",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0047",
+      "question": "Was war in der DDR eine „Ketwurst“?",
+      "answer": "Hotdog",
+      "variants": [
+        "Bockwurst im Brötchen",
+        "Würstchen im Brötchen"
+      ],
+      "decoys": [
+        "Leberwurst",
+        "Kettenkarussell",
+        "Fahrradkette",
+        "Schlüsselanhänger"
+      ],
+      "source": "Wikipedia: Ketwurst",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0048",
+      "question": "Was war in der DDR ein „Nicki“?",
+      "answer": "T-Shirt",
+      "variants": [
+        "Pullover",
+        "Nickipullover",
+        "Hemd",
+        "Shirt"
+      ],
+      "decoys": [
+        "Schnuller",
+        "Spielzeugauto",
+        "Kinderroller",
+        "Taschenrechner"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0049",
+      "question": "Was war in der DDR eine „Datsche“?",
+      "answer": "Wochenendhaus",
+      "variants": [
+        "Gartenhaus",
+        "Laube",
+        "Ferienhaus",
+        "Wochenendgrundstück"
+      ],
+      "decoys": [
+        "Kleinwagen",
+        "Kopftuch",
+        "Kantine",
+        "Schulranzen"
+      ],
+      "source": "Duden online",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-ge-0050",
+      "question": "Was war in der DDR ein „Winkelement“?",
+      "answer": "Fähnchen",
+      "variants": [
+        "Fahne",
+        "Winkfähnchen",
+        "Papierfähnchen"
+      ],
+      "decoys": [
+        "Verkehrszeichen",
+        "Signalkelle",
+        "Werkzeug",
+        "Lineal"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0051",
+      "question": "Was war in der DDR eine „Sättigungsbeilage“?",
+      "answer": "Beilage",
+      "variants": [
+        "Kartoffeln",
+        "Nudeln",
+        "Reis"
+      ],
+      "decoys": [
+        "Kantinenessen",
+        "Nachtisch",
+        "Brühe",
+        "Vorspeise"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0052",
+      "question": "Welches Gebiet nannte man in der DDR das „Tal der Ahnungslosen“?",
+      "answer": "Raum Dresden",
+      "variants": [
+        "Dresden",
+        "Elbtal",
+        "Sachsen",
+        "Ostsachsen"
+      ],
+      "decoys": [
+        "Erzgebirge",
+        "Harz",
+        "Thüringer Wald",
+        "Uckermark"
+      ],
+      "source": "Wikipedia: Tal der Ahnungslosen",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0053",
+      "question": "Wer entwarf das Ost-Ampelmännchen?",
+      "answer": "Karl Peglau",
+      "variants": [
+        "Peglau"
+      ],
+      "decoys": [
+        "Erich Honecker",
+        "Werner Klemke",
+        "Kurt Weidner",
+        "Heinz Ampel"
+      ],
+      "source": "Wikipedia: Ampelmännchen",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "bl-ge-0054",
+      "question": "Was trägt das Ost-Ampelmännchen auf dem Kopf?",
+      "answer": "Hut",
+      "variants": [
+        "Hütchen",
+        "Strohhut"
+      ],
+      "decoys": [
+        "Mütze",
+        "Kappe",
+        "Helm",
+        "Krone"
+      ],
+      "source": "Wikipedia: Ampelmännchen",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-ge-0055",
+      "question": "Wofür bekam Albert Einstein den Nobelpreis?",
+      "answer": "photoelektrischen Effekt",
+      "variants": [
+        "Photoeffekt",
+        "lichtelektrischen Effekt",
+        "Fotoeffekt",
+        "photoelektrischer Effekt"
+      ],
+      "decoys": [
+        "Relativitätstheorie",
+        "Atombombe",
+        "Quantenmechanik",
+        "E=mc²"
+      ],
+      "source": "Nobelpreis-Stiftung",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0056",
+      "question": "Welcher Schriftsteller lehnte 1964 den Literaturnobelpreis ab?",
+      "answer": "Jean-Paul Sartre",
+      "variants": [
+        "Sartre"
+      ],
+      "decoys": [
+        "Albert Camus",
+        "Günter Grass",
+        "Samuel Beckett",
+        "Bertolt Brecht"
+      ],
+      "source": "Nobelpreis-Stiftung",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0057",
+      "question": "Wie viele Ehefrauen hatte Heinrich VIII.?",
+      "answer": "sechs",
+      "variants": [
+        "6"
+      ],
+      "decoys": [
+        "vier",
+        "fünf",
+        "sieben",
+        "acht"
+      ],
+      "source": "Wikipedia: Heinrich VIII. (England)",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-ge-0058",
+      "question": "Mit welchem Arm hatte Kaiser Wilhelm II. seit seiner Geburt Probleme?",
+      "answer": "links",
+      "variants": [
+        "linken Arm",
+        "linker Arm",
+        "der linke"
+      ],
+      "decoys": [
+        "rechts",
+        "mit beiden",
+        "mit keinem",
+        "dem Schwertarm"
+      ],
+      "source": "Wikipedia: Wilhelm II. (Deutsches Reich)",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0059",
+      "question": "Wie lange dauerte der Britisch-Sansibarische Krieg 1896 ungefähr?",
+      "answer": "38 Minuten",
+      "variants": [
+        "40 Minuten",
+        "45 Minuten",
+        "eine Dreiviertelstunde"
+      ],
+      "decoys": [
+        "3 Tage",
+        "6 Stunden",
+        "2 Wochen",
+        "12 Minuten"
+      ],
+      "source": "Wikipedia: Britisch-Sansibarischer Krieg",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0060",
+      "question": "Woher stammt das Wort „Salär“ ursprünglich?",
+      "answer": "Salz",
+      "variants": [
+        "lateinisch sal",
+        "Salzgeld"
+      ],
+      "decoys": [
+        "Silber",
+        "Sold",
+        "Salut",
+        "Saal"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0061",
+      "question": "Wie hieß Kolumbus' Flaggschiff auf seiner ersten Reise?",
+      "answer": "Santa María",
+      "variants": [],
+      "decoys": [
+        "Niña",
+        "Pinta",
+        "Victoria",
+        "San Gabriel"
+      ],
+      "source": "Wikipedia: Santa María (Schiff)",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-ge-0062",
+      "question": "Welcher römische Kaiser soll angeblich gesagt haben „Geld stinkt nicht“?",
+      "answer": "Vespasian",
+      "variants": [],
+      "decoys": [
+        "Nero",
+        "Caligula",
+        "Augustus",
+        "Trajan"
+      ],
+      "source": "Sueton, Vespasian 23",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0063",
+      "question": "Wie nannte man die Brieftauben-Kamera, die Julius Neubronner 1907 erfand?",
+      "answer": "Taubenkamera",
+      "variants": [
+        "Brieftaubenkamera",
+        "Brustkamera"
+      ],
+      "decoys": [
+        "Federbox",
+        "Flugknipse",
+        "Columbomat",
+        "Vogelauge"
+      ],
+      "source": "Wikipedia: Julius Neubronner",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "bl-ge-0064",
+      "question": "Welches Haustier hielt der preußische König Friedrich der Große besonders gern?",
+      "answer": "Windhunde",
+      "variants": [
+        "Windhund",
+        "Windspiele",
+        "Italienische Windspiele"
+      ],
+      "decoys": [
+        "Papageien",
+        "Katzen",
+        "Pferde",
+        "Möpse"
+      ],
+      "source": "Wikipedia: Friedrich II. (Preußen)",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0065",
+      "question": "Welche Stadt war eigentlich Konrad Adenauers Favorit für die Hauptstadt?",
+      "answer": "Bonn",
+      "variants": [],
+      "decoys": [
+        "Frankfurt",
+        "Kassel",
+        "Stuttgart",
+        "Köln"
+      ],
+      "source": "Wikipedia: Hauptstadtfrage der Bundesrepublik Deutschland",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0066",
+      "question": "In welcher Stadt wurde 1810 das erste Oktoberfest gefeiert, um eine Hochzeit zu feiern?",
+      "answer": "München",
+      "variants": [],
+      "decoys": [
+        "Nürnberg",
+        "Augsburg",
+        "Regensburg",
+        "Landshut"
+      ],
+      "source": "Wikipedia: Oktoberfest",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-ge-0067",
+      "question": "Wessen Hochzeit war der Anlass für das erste Oktoberfest 1810?",
+      "answer": "Kronprinz Ludwig",
+      "variants": [
+        "Ludwig",
+        "Ludwig I.",
+        "Ludwig und Therese",
+        "Kronprinz Ludwig und Therese"
+      ],
+      "decoys": [
+        "König Max",
+        "Prinz Otto",
+        "Herzog Albrecht",
+        "Kaiser Franz"
+      ],
+      "source": "Wikipedia: Oktoberfest",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0068",
+      "question": "Nach wem ist die Münchner Theresienwiese benannt?",
+      "answer": "Therese von Sachsen-Hildburghausen",
+      "variants": [
+        "Therese",
+        "Prinzessin Therese",
+        "Königin Therese"
+      ],
+      "decoys": [
+        "Maria Theresia",
+        "Theresa von Avila",
+        "Therese Giehse",
+        "Kaiserin Sisi"
+      ],
+      "source": "Wikipedia: Theresienwiese",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0069",
+      "question": "Welche Farbe hatten die Briefkästen in Preußen?",
+      "answer": "blau",
+      "variants": [
+        "preußischblau"
+      ],
+      "decoys": [
+        "gelb",
+        "rot",
+        "grün",
+        "schwarz"
+      ],
+      "source": "Wikipedia: Briefkasten",
+      "difficulty": "mittel",
+      "uncertain": true
+    },
+    {
+      "id": "bl-ge-0070",
+      "question": "Welches Lied wurde 1965 als erstes im Weltall gespielt, auf einer Mundharmonika?",
+      "answer": "Jingle Bells",
+      "variants": [],
+      "decoys": [
+        "Happy Birthday",
+        "Oh Susanna",
+        "Amazing Grace",
+        "Yankee Doodle"
+      ],
+      "source": "Smithsonian National Air and Space Museum",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0071",
+      "question": "Was hatten die Astronauten von Apollo 11 nach der Rückkehr zu tun, bevor sie nach Hause durften?",
+      "answer": "Quarantäne",
+      "variants": [
+        "in Quarantäne",
+        "Isolation",
+        "Quarantäne halten"
+      ],
+      "decoys": [
+        "Zoll erklären",
+        "Steuern zahlen",
+        "Pressekonferenz",
+        "Medaillen abholen"
+      ],
+      "source": "NASA",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0072",
+      "question": "Was füllten die Apollo-11-Astronauten bei der Rückkehr am Flughafen Honolulu aus?",
+      "answer": "Zollerklärung",
+      "variants": [
+        "Zollformular",
+        "Zoll"
+      ],
+      "decoys": [
+        "Steuererklärung",
+        "Reisekostenantrag",
+        "Urlaubsantrag",
+        "Fragebogen"
+      ],
+      "source": "NASA",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "bl-ge-0073",
+      "question": "Welches Tier war der Bürgermeister des Städtchens Talkeetna in Alaska?",
+      "answer": "Katze",
+      "variants": [
+        "Kater",
+        "Stubbs"
+      ],
+      "decoys": [
+        "Hund",
+        "Elch",
+        "Bär",
+        "Ziege"
+      ],
+      "source": "Wikipedia: Stubbs (Katze)",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0074",
+      "question": "Wie hieß der Kater, der jahrelang Ehrenbürgermeister von Talkeetna in Alaska war?",
+      "answer": "Stubbs",
+      "variants": [],
+      "decoys": [
+        "Mayor Tom",
+        "Whiskers",
+        "Garfield",
+        "Felix"
+      ],
+      "source": "Wikipedia: Stubbs (Katze)",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "bl-ge-0075",
+      "question": "Welchen militärischen Rang erhielt der Bär Wojtek in der polnischen Armee?",
+      "answer": "Gefreiter",
+      "variants": [
+        "Korporal",
+        "Unteroffizier"
+      ],
+      "decoys": [
+        "General",
+        "Leutnant",
+        "Feldwebel",
+        "Major"
+      ],
+      "source": "Wikipedia: Wojtek (Bär)",
+      "difficulty": "schwer",
+      "uncertain": true
+    },
+    {
+      "id": "bl-ge-0076",
+      "question": "Was transportierte der Bär Wojtek im Zweiten Weltkrieg für seine Einheit?",
+      "answer": "Munition",
+      "variants": [
+        "Granaten",
+        "Munitionskisten"
+      ],
+      "decoys": [
+        "Verwundete",
+        "Briefe",
+        "Holz",
+        "Wasser"
+      ],
+      "source": "Wikipedia: Wojtek (Bär)",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0077",
+      "question": "Wie hieß die Brieftaube, die im Ersten Weltkrieg Hunderte US-Soldaten rettete?",
+      "answer": "Cher Ami",
+      "variants": [],
+      "decoys": [
+        "Ma Chérie",
+        "Liberty",
+        "Blanchette",
+        "Petit Pierre"
+      ],
+      "source": "Wikipedia: Cher Ami",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "bl-ge-0078",
+      "question": "Welches Tier wurde 1859 im „Schweinekrieg“ zwischen USA und Großbritannien erschossen?",
+      "answer": "Schwein",
+      "variants": [
+        "Eber"
+      ],
+      "decoys": [
+        "Kuh",
+        "Pferd",
+        "Hund",
+        "Schaf"
+      ],
+      "source": "Wikipedia: Schweinekonflikt",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0079",
+      "question": "Wie viele Todesopfer forderte der „Schweinekonflikt“ von 1859?",
+      "answer": "keines",
+      "variants": [
+        "null",
+        "0",
+        "nur das Schwein",
+        "keine"
+      ],
+      "decoys": [
+        "zwölf",
+        "drei",
+        "über hundert",
+        "zwei"
+      ],
+      "source": "Wikipedia: Schweinekonflikt",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0080",
+      "question": "Was bewachten die Gänse der „Gänsewache“ in einer schottischen Whiskybrennerei?",
+      "answer": "Whisky",
+      "variants": [
+        "Whiskylager",
+        "Lagerhäuser",
+        "Fässer"
+      ],
+      "decoys": [
+        "Schafe",
+        "Hühner",
+        "Gerste",
+        "Kirchen"
+      ],
+      "source": "Wikipedia: Ballantine's",
+      "difficulty": "schwer",
+      "uncertain": true
+    },
+    {
+      "id": "bl-ge-0081",
+      "question": "Wogegen wurde Ketchup im 19. Jahrhundert in den USA als Medizin verkauft?",
+      "answer": "Verdauungsbeschwerden",
+      "variants": [
+        "Durchfall",
+        "Verdauung",
+        "Magenbeschwerden"
+      ],
+      "decoys": [
+        "Kopfschmerzen",
+        "Haarausfall",
+        "Husten",
+        "Liebeskummer"
+      ],
+      "source": "Wikipedia: Ketchup",
+      "difficulty": "schwer",
+      "uncertain": true
+    },
+    {
+      "id": "bl-ge-0082",
+      "question": "Welches Land besitzt die einzige nicht rechteckige Nationalflagge?",
+      "answer": "Nepal",
+      "variants": [],
+      "decoys": [
+        "Bhutan",
+        "Tibet",
+        "Sri Lanka",
+        "Brunei"
+      ],
+      "source": "Wikipedia: Flagge Nepals",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0083",
+      "question": "Welches Tier ist auf der Flagge von Bhutan?",
+      "answer": "Drache",
+      "variants": [
+        "Donnerdrache"
+      ],
+      "decoys": [
+        "Tiger",
+        "Löwe",
+        "Schneeleopard",
+        "Adler"
+      ],
+      "source": "Wikipedia: Flagge Bhutans",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0084",
+      "question": "Welches Gebäude ist auf der Flagge Kambodschas?",
+      "answer": "Angkor Wat",
+      "variants": [
+        "Tempel",
+        "Angkor"
+      ],
+      "decoys": [
+        "Königspalast",
+        "Pagode",
+        "Stupa",
+        "Silberpagode"
+      ],
+      "source": "Wikipedia: Flagge Kambodschas",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0085",
+      "question": "Welche Waffe ist auf der Flagge von Mosambik abgebildet?",
+      "answer": "Kalaschnikow",
+      "variants": [
+        "AK-47",
+        "Gewehr",
+        "Sturmgewehr"
+      ],
+      "decoys": [
+        "Speer",
+        "Säbel",
+        "Pfeil und Bogen",
+        "Machete"
+      ],
+      "source": "Wikipedia: Flagge Mosambiks",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0086",
+      "question": "Welcher Staat hat keine offizielle Hauptstadt?",
+      "answer": "Nauru",
+      "variants": [],
+      "decoys": [
+        "Tuvalu",
+        "Monaco",
+        "Palau",
+        "San Marino"
+      ],
+      "source": "Wikipedia: Nauru",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "bl-ge-0087",
+      "question": "Welches Land hat die meisten Zeitzonen inklusive Überseegebiete?",
+      "answer": "Frankreich",
+      "variants": [],
+      "decoys": [
+        "Russland",
+        "USA",
+        "China",
+        "Großbritannien"
+      ],
+      "source": "Wikipedia: Zeitzone",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0088",
+      "question": "In welchem Land liegt die Stadt mit dem längsten Ortsnamen der Welt?",
+      "answer": "Thailand",
+      "variants": [],
+      "decoys": [
+        "Wales",
+        "Neuseeland",
+        "Island",
+        "Indien"
+      ],
+      "source": "Wikipedia: Bangkok",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "bl-ge-0089",
+      "question": "Welches Land zwischen Österreich und der Schweiz hat seit 1868 keine Armee?",
+      "answer": "Liechtenstein",
+      "variants": [
+        "Fürstentum Liechtenstein"
+      ],
+      "decoys": [
+        "Andorra",
+        "Monaco",
+        "San Marino",
+        "Luxemburg"
+      ],
+      "source": "Wikipedia: Liechtenstein",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-ge-0090",
+      "question": "Welche Insel gehört zum Königreich Dänemark, aber nicht zur EU?",
+      "answer": "Grönland",
+      "variants": [
+        "Färöer",
+        "Färöer-Inseln"
+      ],
+      "decoys": [
+        "Bornholm",
+        "Island",
+        "Seeland",
+        "Spitzbergen"
+      ],
+      "source": "Wikipedia: Grönland",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0091",
+      "question": "Was hat Schweden 1967 am „Dagen H“ geändert?",
+      "answer": "Rechtsverkehr",
+      "variants": [
+        "Linksverkehr zu Rechtsverkehr",
+        "Straßenseite",
+        "Fahrseite"
+      ],
+      "decoys": [
+        "Zeitzone",
+        "Währung",
+        "Hauptstadt",
+        "Nationalhymne"
+      ],
+      "source": "Wikipedia: Dagen H",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0092",
+      "question": "Welches Land verkaufte der USA 1803 Louisiana?",
+      "answer": "Frankreich",
+      "variants": [],
+      "decoys": [
+        "Spanien",
+        "England",
+        "Mexiko",
+        "Niederlande"
+      ],
+      "source": "Wikipedia: Louisiana Purchase",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-ge-0093",
+      "question": "Welches Tier war das Maskottchen der Olympischen Spiele 1972 in München?",
+      "answer": "Dackel",
+      "variants": [
+        "Waldi",
+        "Dackel Waldi"
+      ],
+      "decoys": [
+        "Löwe",
+        "Bär",
+        "Adler",
+        "Maus"
+      ],
+      "source": "Wikipedia: Waldi",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-ge-0094",
+      "question": "Wie hieß das Maskottchen der Fußball-WM 2006 in Deutschland?",
+      "answer": "Goleo",
+      "variants": [
+        "Goleo VI"
+      ],
+      "decoys": [
+        "Kicki",
+        "Leo",
+        "Fußi",
+        "Willi"
+      ],
+      "source": "Wikipedia: Goleo VI",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-ge-0095",
+      "question": "Welches Tier war Goleo, das Maskottchen der WM 2006?",
+      "answer": "Löwe",
+      "variants": [],
+      "decoys": [
+        "Bär",
+        "Adler",
+        "Dackel",
+        "Fuchs"
+      ],
+      "source": "Wikipedia: Goleo VI",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-ge-0096",
+      "question": "Wie hieß der sprechende Ball an Goleos Seite?",
+      "answer": "Pille",
+      "variants": [],
+      "decoys": [
+        "Kugel",
+        "Bällchen",
+        "Leder",
+        "Hansi"
+      ],
+      "source": "Wikipedia: Goleo VI",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0097",
+      "question": "Welche Neuerung an den Schuhen half der deutschen Elf 1954 im Regen von Bern?",
+      "answer": "Schraubstollen",
+      "variants": [
+        "Stollenschuhe",
+        "Adidas",
+        "Schuhe mit Schraubstollen"
+      ],
+      "decoys": [
+        "Spikes",
+        "Turnschuhe",
+        "Gummistiefel",
+        "Lederstollen"
+      ],
+      "source": "Wikipedia: Wunder von Bern",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0098",
+      "question": "Welcher Komponist schrieb eine Kantate über die Kaffeesucht?",
+      "answer": "Johann Sebastian Bach",
+      "variants": [
+        "Bach",
+        "J. S. Bach"
+      ],
+      "decoys": [
+        "Georg Friedrich Händel",
+        "Wolfgang Amadeus Mozart",
+        "Georg Philipp Telemann",
+        "Joseph Haydn"
+      ],
+      "source": "Wikipedia: Kaffeekantate",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0099",
+      "question": "Welchen Beruf hatte Wilhelm Voigt, der „Hauptmann von Köpenick“?",
+      "answer": "Schuster",
+      "variants": [
+        "Schuhmacher"
+      ],
+      "decoys": [
+        "Schneider",
+        "Bäcker",
+        "Schlosser",
+        "Barbier"
+      ],
+      "source": "Wikipedia: Wilhelm Voigt",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0100",
+      "question": "Was erbeutete der „Hauptmann von Köpenick“ 1906 im Rathaus?",
+      "answer": "Stadtkasse",
+      "variants": [
+        "Kasse",
+        "Geld"
+      ],
+      "decoys": [
+        "Pässe",
+        "Stadtsiegel",
+        "Bürgermeisterkette",
+        "Uniformen"
+      ],
+      "source": "Wikipedia: Köpenickiade",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0101",
+      "question": "Welches Tier hielt Lord Byron in Cambridge, weil Hunde dort verboten waren?",
+      "answer": "Bär",
+      "variants": [
+        "Zahmer Bär",
+        "Bären"
+      ],
+      "decoys": [
+        "Fuchs",
+        "Affe",
+        "Wolf",
+        "Adler"
+      ],
+      "source": "Wikipedia: Lord Byron",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-ge-0102",
+      "question": "Welches ungewöhnliche Tier führte Salvador Dalí in Paris an der Leine spazieren?",
+      "answer": "Ameisenbär",
+      "variants": [
+        "Ozelot",
+        "Ameisenbären"
+      ],
+      "decoys": [
+        "Gürteltier",
+        "Leopard",
+        "Krokodil",
+        "Hummer"
+      ],
+      "source": "Wikipedia: Salvador Dalí",
+      "difficulty": "mittel"
+    }
+  ]
+}

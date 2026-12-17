@@ -1,0 +1,1979 @@
+{
+  "pack": "alltag",
+  "name": "Alltag, Marken & Kultur",
+  "language": "de",
+  "reviewed": false,
+  "questions": [
+    {
+      "id": "bl-al-0001",
+      "question": "Nach wem ist die Funktechnik „Bluetooth“ benannt?",
+      "answer": "Harald Blauzahn",
+      "variants": [
+        "König Harald Blauzahn",
+        "Harald Gormsson",
+        "Blauzahn",
+        "dänischer König"
+      ],
+      "decoys": [
+        "blauer Zahnpasta",
+        "Wikingerschiff",
+        "Hund des Erfinders",
+        "blaues Funklicht"
+      ],
+      "source": "Bluetooth SIG",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-al-0002",
+      "question": "Was war 1995 der erste Artikel, der bei eBay verkauft wurde?",
+      "answer": "defekter Laserpointer",
+      "variants": [
+        "Laserpointer",
+        "kaputter Laserpointer"
+      ],
+      "decoys": [
+        "gebrauchter Toaster",
+        "Pez-Spender",
+        "Baseballkarte",
+        "Taschenrechner"
+      ],
+      "source": "Wikipedia: eBay",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0003",
+      "question": "Welches Produkt wurde 1974 als erstes per Barcode an einer Kasse gescannt?",
+      "answer": "Kaugummi",
+      "variants": [
+        "Wrigley's Kaugummi",
+        "Kaugummipackung",
+        "Juicy Fruit"
+      ],
+      "decoys": [
+        "Cornflakes",
+        "Coca-Cola",
+        "Zigaretten",
+        "Ketchup"
+      ],
+      "source": "Wikipedia: European Article Number",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0004",
+      "question": "Als was wurde Coca-Cola ursprünglich verkauft?",
+      "answer": "Arznei",
+      "variants": [
+        "Medizin",
+        "Heilmittel",
+        "Stärkungsmittel",
+        "Tonikum",
+        "Nervenmittel"
+      ],
+      "decoys": [
+        "Limonade",
+        "Zahnpasta",
+        "Haarwasser",
+        "Kaffee-Ersatz"
+      ],
+      "source": "Wikipedia: Coca-Cola",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-al-0005",
+      "question": "Aus welchem Baumsaft wurde Kaugummi ursprünglich gemacht?",
+      "answer": "Chicle",
+      "variants": [
+        "Chiclegummi",
+        "Sapote",
+        "Breiapfelbaum"
+      ],
+      "decoys": [
+        "Kautschuk",
+        "Ahornsirup",
+        "Birkenharz",
+        "Mastix"
+      ],
+      "source": "Wikipedia: Kaugummi",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0006",
+      "question": "Wer erfand den Scheibenwischer?",
+      "answer": "Mary Anderson",
+      "variants": [
+        "Anderson"
+      ],
+      "decoys": [
+        "Henry Ford",
+        "Bertha Benz",
+        "Thomas Edison",
+        "Carl Benz"
+      ],
+      "source": "Wikipedia: Mary Anderson (Erfinderin)",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0007",
+      "question": "Woraus waren früher die Borsten von Zahnbürsten?",
+      "answer": "Schweineborsten",
+      "variants": [
+        "Borsten",
+        "Wildschweinborsten",
+        "Tierhaar"
+      ],
+      "decoys": [
+        "Pferdehaar",
+        "Stroh",
+        "Gänsefedern",
+        "Kokosfasern"
+      ],
+      "source": "Wikipedia: Zahnbürste",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0008",
+      "question": "Als was wurde Luftpolsterfolie ursprünglich entwickelt?",
+      "answer": "Tapete",
+      "variants": [
+        "3D-Tapete",
+        "Wandtapete"
+      ],
+      "decoys": [
+        "Isolierung",
+        "Badematte",
+        "Gewächshausdach",
+        "Duschvorhang"
+      ],
+      "source": "Wikipedia: Luftpolsterfolie",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0009",
+      "question": "Als was wurde die Spielknete Play-Doh ursprünglich verkauft?",
+      "answer": "Tapetenreiniger",
+      "variants": [
+        "Reiniger",
+        "Reinigungsknete",
+        "Tapetenputzmittel"
+      ],
+      "decoys": [
+        "Fensterkitt",
+        "Brotteig",
+        "Dichtmasse",
+        "Modellierton"
+      ],
+      "source": "Wikipedia: Play-Doh",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0010",
+      "question": "In welchem Land wurde die Limonade Fanta erfunden?",
+      "answer": "Deutschland",
+      "variants": [],
+      "decoys": [
+        "USA",
+        "Italien",
+        "Brasilien",
+        "Spanien"
+      ],
+      "source": "Wikipedia: Fanta",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0011",
+      "question": "Wofür steht der Markenname „Haribo“?",
+      "answer": "Hans Riegel Bonn",
+      "variants": [
+        "Hans Riegel aus Bonn"
+      ],
+      "decoys": [
+        "Hans Riegel Bochum",
+        "Harald Ribbeck Bonn",
+        "Haselnuss Ribisel Bonbon",
+        "Harte Riegel Bonn"
+      ],
+      "source": "Wikipedia: Haribo",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-al-0012",
+      "question": "Wofür steht der Name „Hanuta“?",
+      "answer": "Haselnusstafel",
+      "variants": [],
+      "decoys": [
+        "Hansa Nuss Tafel",
+        "Hanf und Nuss",
+        "Haselnuss Tag",
+        "Hanseatische Nuss"
+      ],
+      "source": "Wikipedia: Hanuta",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0013",
+      "question": "Nach wem ist das Klebeband „Tesa“ benannt?",
+      "answer": "Elsa Tesmer",
+      "variants": [
+        "einer Sekretärin",
+        "Tesmer",
+        "Elsa"
+      ],
+      "decoys": [
+        "Theodor Sauer",
+        "Teresa Beiersdorf",
+        "Tessin",
+        "Testamenten-Sachbearbeiterin"
+      ],
+      "source": "Wikipedia: Tesa (Marke)",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0014",
+      "question": "Was bedeutet der Markenname „Nivea“ auf Latein?",
+      "answer": "schneeweiß",
+      "variants": [
+        "die Schneeweiße",
+        "weiß",
+        "Schnee"
+      ],
+      "decoys": [
+        "samtweich",
+        "rein",
+        "Pflege",
+        "zart"
+      ],
+      "source": "Wikipedia: Nivea",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0015",
+      "question": "Aus welchen Stoffen setzt sich der Name „Persil“ zusammen?",
+      "answer": "Perborat und Silikat",
+      "variants": [
+        "Perborat",
+        "Silikat"
+      ],
+      "decoys": [
+        "Persien und Silber",
+        "Perlen und Seide",
+        "Peroxid und Silizium",
+        "Persilie"
+      ],
+      "source": "Wikipedia: Persil",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0016",
+      "question": "Was bedeutet „Lego“, abgeleitet aus dem Dänischen?",
+      "answer": "spiel gut",
+      "variants": [
+        "leg godt",
+        "gut spielen"
+      ],
+      "decoys": [
+        "bau weiter",
+        "Steine legen",
+        "ich verbinde",
+        "kleines Haus"
+      ],
+      "source": "Wikipedia: Lego",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-al-0017",
+      "question": "Was bedeutet der Markenname „Audi“ auf Latein?",
+      "answer": "Horch",
+      "variants": [
+        "horche",
+        "hör zu",
+        "höre"
+      ],
+      "decoys": [
+        "fahre",
+        "ich höre auf",
+        "vorwärts",
+        "siege"
+      ],
+      "source": "Wikipedia: Audi",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0018",
+      "question": "Was bedeutet der Markenname „Volvo“ auf Latein?",
+      "answer": "ich rolle",
+      "variants": [
+        "rolle",
+        "ich drehe mich"
+      ],
+      "decoys": [
+        "ich fliege",
+        "ich fahre",
+        "ich will",
+        "vorwärts"
+      ],
+      "source": "Wikipedia: Volvo",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0019",
+      "question": "Nach welcher Gestalt ist die Marke Nike benannt?",
+      "answer": "Siegesgöttin",
+      "variants": [
+        "Göttin des Sieges",
+        "griechische Göttin",
+        "Nike"
+      ],
+      "decoys": [
+        "Jagdgöttin",
+        "Laufschuhmacher",
+        "Olympiasiegerin",
+        "Sportlehrerin"
+      ],
+      "source": "Wikipedia: Nike (Unternehmen)",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-al-0020",
+      "question": "Wofür stehen das E und das A in „IKEA“?",
+      "answer": "Elmtaryd Agunnaryd",
+      "variants": [
+        "Hof und Dorf",
+        "Bauernhof und Heimatdorf",
+        "Elmtaryd und Agunnaryd"
+      ],
+      "decoys": [
+        "Einrichtung Allgemein",
+        "Elch und Ahorn",
+        "Europa Amerika",
+        "Elegant Anders"
+      ],
+      "source": "Wikipedia: IKEA",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "bl-al-0021",
+      "question": "Nach wem ist das Toilettenpapier „Hakle“ benannt?",
+      "answer": "Hans Klenk",
+      "variants": [
+        "Klenk"
+      ],
+      "decoys": [
+        "Hanna Klee",
+        "Hartmut Kleber",
+        "Heinrich Akle",
+        "Hamburger Klopapier"
+      ],
+      "source": "Wikipedia: Hakle",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0022",
+      "question": "Wofür steht „Edeka“ ursprünglich?",
+      "answer": "Kolonialwarenhändler-Genossenschaft",
+      "variants": [
+        "Kolonialwarenhändler",
+        "E.d.K.",
+        "Einkaufsgenossenschaft"
+      ],
+      "decoys": [
+        "Erste Deutsche Kaufhalle",
+        "Einzelhandel Deutscher Kaufleute",
+        "Ernährung des Kaisers",
+        "Echt Deutscher Kaufmann"
+      ],
+      "source": "Wikipedia: Edeka",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0023",
+      "question": "Wofür steht der Name „Aldi“?",
+      "answer": "Albrecht Diskont",
+      "variants": [
+        "Albrecht-Discount"
+      ],
+      "decoys": [
+        "Alles Discount",
+        "Albert Dietrich",
+        "Allgemeiner Discounter",
+        "Aldinger"
+      ],
+      "source": "Wikipedia: Aldi",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-al-0024",
+      "question": "Wofür steht der Name „Tchibo“?",
+      "answer": "Tchilinghiryan und Bohne",
+      "variants": [
+        "Tchilinghiryan Bohne",
+        "Tchilinghiryan"
+      ],
+      "decoys": [
+        "Tschechische Bohne",
+        "Teehaus Chibo",
+        "Tee Chili Bohne",
+        "Tchaikowsky Bohne"
+      ],
+      "source": "Wikipedia: Tchibo",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "bl-al-0025",
+      "question": "Wonach ist der Klebstoff „Uhu“ benannt?",
+      "answer": "nach dem Vogel",
+      "variants": [
+        "Eule",
+        "Uhu-Vogel",
+        "dem Uhu"
+      ],
+      "decoys": [
+        "Uhland",
+        "nach dem Gründer",
+        "Ulmer Hut",
+        "nach einem Ausruf"
+      ],
+      "source": "Wikipedia: UHU (Klebstoff)",
+      "difficulty": "mittel",
+      "uncertain": true
+    },
+    {
+      "id": "bl-al-0026",
+      "question": "Woraus setzt sich der Name des Mundwassers „Odol“ zusammen?",
+      "answer": "Zahn und Öl",
+      "variants": [
+        "odous und oleum",
+        "Zahn",
+        "Zahnöl"
+      ],
+      "decoys": [
+        "Ode und Dolde",
+        "Odor und Lösung",
+        "Oder und Dollar",
+        "Ohne Dolch"
+      ],
+      "source": "Wikipedia: Odol",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "bl-al-0027",
+      "question": "Nach wem ist der Leibniz-Keks benannt?",
+      "answer": "Gottfried Wilhelm Leibniz",
+      "variants": [
+        "Leibniz",
+        "dem Philosophen Leibniz"
+      ],
+      "decoys": [
+        "dem Bäckermeister Leibniz",
+        "dem Hannoveraner Bürgermeister",
+        "der Stadt Leibnitz",
+        "Hermann Bahlsens Hund"
+      ],
+      "source": "Bahlsen",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-al-0028",
+      "question": "Wie viele Zähne hat ein Butterkeks von Leibniz?",
+      "answer": "52",
+      "variants": [
+        "zweiundfünfzig"
+      ],
+      "decoys": [
+        "48",
+        "36",
+        "60",
+        "44"
+      ],
+      "source": "Bahlsen",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0029",
+      "question": "Woraus setzt sich der Name „Milka“ zusammen?",
+      "answer": "Milch und Kakao",
+      "variants": [
+        "Milch",
+        "Kakao"
+      ],
+      "decoys": [
+        "Milde Kakao",
+        "Milchkaffee",
+        "Milde Kuh",
+        "Milchkanne"
+      ],
+      "source": "Wikipedia: Milka",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-al-0030",
+      "question": "Woraus setzt sich der Name „Toblerone“ zusammen?",
+      "answer": "Tobler und Torrone",
+      "variants": [
+        "Tobler",
+        "Torrone",
+        "Nougat"
+      ],
+      "decoys": [
+        "Tobler und Rhone",
+        "Toblach und Bergkrone",
+        "Toblerkrone",
+        "Tobler und Aaron"
+      ],
+      "source": "Wikipedia: Toblerone",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0031",
+      "question": "Womit machte Melitta Bentz 1908 ihren ersten Kaffeefilter?",
+      "answer": "Löschpapier",
+      "variants": [
+        "Löschblatt",
+        "Löschpapier aus dem Schulheft",
+        "Papier"
+      ],
+      "decoys": [
+        "Zeitungspapier",
+        "Taschentuch",
+        "Strumpf",
+        "Mullbinde"
+      ],
+      "source": "Wikipedia: Melitta Bentz",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0032",
+      "question": "Woraus waren die ersten Teebeutel?",
+      "answer": "Seide",
+      "variants": [
+        "Seidenbeutel",
+        "Seidensäckchen"
+      ],
+      "decoys": [
+        "Leinen",
+        "Papier",
+        "Baumwolle",
+        "Gaze"
+      ],
+      "source": "Wikipedia: Teebeutel",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0033",
+      "question": "Wer erfand 1949 in Berlin die Currywurst?",
+      "answer": "Herta Heuwer",
+      "variants": [
+        "Heuwer"
+      ],
+      "decoys": [
+        "Hertha Wurst",
+        "Erich Curry",
+        "Max Bratfisch",
+        "Grete Wurstel"
+      ],
+      "source": "Wikipedia: Currywurst",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0034",
+      "question": "Woraus bestand die asiatische Soße, aus der Ketchup wurde?",
+      "answer": "Fisch",
+      "variants": [
+        "Fischsoße",
+        "Fischsud",
+        "fermentierter Fisch"
+      ],
+      "decoys": [
+        "Tomaten",
+        "Pilzen",
+        "Sojabohnen",
+        "Pflaumen"
+      ],
+      "source": "Wikipedia: Ketchup",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0035",
+      "question": "Wie heißt der aufgeblähte Rand einer neapolitanischen Pizza?",
+      "answer": "Cornicione",
+      "variants": [
+        "Kornicione"
+      ],
+      "decoys": [
+        "Crostino",
+        "Bordino",
+        "Gonfiato",
+        "Corona"
+      ],
+      "source": "Wikipedia: Pizza Napoletana",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "bl-al-0036",
+      "question": "Wie heißt das kleine Plastiktischchen in der Mitte von Pizzakartons?",
+      "answer": "Pizzatischchen",
+      "variants": [
+        "Pizza-Saver",
+        "Pizzahalter",
+        "Pizzaständer",
+        "Pizzatisch"
+      ],
+      "decoys": [
+        "Käseanker",
+        "Deckelstütze",
+        "Belaghalter",
+        "Kartonbock"
+      ],
+      "source": "Wikipedia: Pizza-Saver",
+      "difficulty": "mittel",
+      "uncertain": true
+    },
+    {
+      "id": "bl-al-0037",
+      "question": "Wofür war die kleine Tasche vorne rechts in Jeans ursprünglich gedacht?",
+      "answer": "Taschenuhr",
+      "variants": [
+        "Uhr",
+        "Uhrentasche",
+        "Uhren"
+      ],
+      "decoys": [
+        "Münzen",
+        "Feuerzeug",
+        "Kondome",
+        "Patronen"
+      ],
+      "source": "Levi Strauss & Co.",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-al-0038",
+      "question": "Warum haben viele Kugelschreiberkappen ein Loch?",
+      "answer": "Erstickungsschutz",
+      "variants": [
+        "gegen Ersticken",
+        "damit man nicht erstickt",
+        "Luftloch"
+      ],
+      "decoys": [
+        "Druckausgleich",
+        "Tinte trocknen",
+        "zum Aufhängen",
+        "Materialersparnis"
+      ],
+      "source": "BIC",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0039",
+      "question": "Wofür ist das kleine Loch in Flugzeugfenstern?",
+      "answer": "Druckausgleich",
+      "variants": [
+        "Druck",
+        "Luftdruckausgleich",
+        "Entlüftung"
+      ],
+      "decoys": [
+        "Notluft",
+        "Antibeschlag-Heizung",
+        "Lautsprecher",
+        "Kamera"
+      ],
+      "source": "Boeing",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0040",
+      "question": "Wofür sind die kleinen Erhebungen auf den Tasten F und J?",
+      "answer": "Orientierung",
+      "variants": [
+        "Zehnfingersystem",
+        "Tasten ertasten",
+        "Blindschreiben",
+        "zum Ertasten"
+      ],
+      "decoys": [
+        "Stabilität",
+        "Wasserablauf",
+        "Fabrikationsfehler",
+        "Beleuchtung"
+      ],
+      "source": "Wikipedia: Tastatur",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-al-0041",
+      "question": "Wie heißt das Werkzeug, mit dem man Kaffeepulver im Siebträger andrückt?",
+      "answer": "Tamper",
+      "variants": [
+        "Kaffeestempel",
+        "Stopfer"
+      ],
+      "decoys": [
+        "Presser",
+        "Druckling",
+        "Barista-Stößel",
+        "Mokkaholz"
+      ],
+      "source": "Wikipedia: Tamper",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0042",
+      "question": "Wie heißt der haselnussbraune Schaum auf einem Espresso?",
+      "answer": "Crema",
+      "variants": [
+        "Krema"
+      ],
+      "decoys": [
+        "Spuma",
+        "Schiuma",
+        "Velluto",
+        "Mousse"
+      ],
+      "source": "Wikipedia: Espresso",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-al-0043",
+      "question": "Nach wem ist der Cappuccino benannt?",
+      "answer": "Kapuzinermönche",
+      "variants": [
+        "Kapuziner",
+        "Kapuzinermönch",
+        "Mönche"
+      ],
+      "decoys": [
+        "dem Barista Cappucci",
+        "Kapuze",
+        "Capri",
+        "dem Komponisten Puccini"
+      ],
+      "source": "Wikipedia: Cappuccino",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0044",
+      "question": "Was bedeutet „Macchiato“ auf Italienisch?",
+      "answer": "gefleckt",
+      "variants": [
+        "befleckt",
+        "markiert",
+        "Fleck"
+      ],
+      "decoys": [
+        "gestreift",
+        "geschäumt",
+        "klein",
+        "kräftig"
+      ],
+      "source": "Wikipedia: Latte macchiato",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0045",
+      "question": "Was bedeutet „Tiramisu“ wörtlich?",
+      "answer": "zieh mich hoch",
+      "variants": [
+        "zieh mich nach oben",
+        "muntere mich auf",
+        "hol mich hoch"
+      ],
+      "decoys": [
+        "ess mich langsam",
+        "süßer Traum",
+        "Himmel auf Erden",
+        "kleine Liebe"
+      ],
+      "source": "Wikipedia: Tiramisu",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0046",
+      "question": "Was bedeutet „Spaghetti“ wörtlich?",
+      "answer": "Schnürchen",
+      "variants": [
+        "kleine Schnüre",
+        "Bindfäden",
+        "Fädchen",
+        "Schnüre"
+      ],
+      "decoys": [
+        "Würmchen",
+        "Stängelchen",
+        "Haare",
+        "Nudelchen"
+      ],
+      "source": "Wikipedia: Spaghetti",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0047",
+      "question": "Was bedeutet „Vermicelli“ wörtlich?",
+      "answer": "Würmchen",
+      "variants": [
+        "kleine Würmer",
+        "Würmer"
+      ],
+      "decoys": [
+        "Fädchen",
+        "Haare",
+        "Engelshaar",
+        "Federchen"
+      ],
+      "source": "Wikipedia: Vermicelli",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0048",
+      "question": "Was bedeutet „Linguine“ wörtlich?",
+      "answer": "Zünglein",
+      "variants": [
+        "kleine Zungen",
+        "Zungen"
+      ],
+      "decoys": [
+        "Bänder",
+        "Streifen",
+        "Federn",
+        "Fäden"
+      ],
+      "source": "Wikipedia: Linguine",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0049",
+      "question": "Was bedeutet „Orecchiette“ wörtlich?",
+      "answer": "Öhrchen",
+      "variants": [
+        "kleine Ohren",
+        "Ohren"
+      ],
+      "decoys": [
+        "Muscheln",
+        "Schälchen",
+        "Hütchen",
+        "Knöpfe"
+      ],
+      "source": "Wikipedia: Orecchiette",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0050",
+      "question": "Was bedeutet „Penne“ wörtlich?",
+      "answer": "Federn",
+      "variants": [
+        "Schreibfedern",
+        "Federkiele",
+        "Feder"
+      ],
+      "decoys": [
+        "Röhren",
+        "Stifte",
+        "Schilf",
+        "Kanonen"
+      ],
+      "source": "Wikipedia: Penne",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0051",
+      "question": "Was bedeutet „Croissant“ auf Französisch wörtlich?",
+      "answer": "wachsend",
+      "variants": [
+        "zunehmend",
+        "Halbmond",
+        "Mondsichel",
+        "zunehmender Mond"
+      ],
+      "decoys": [
+        "gebogen",
+        "Hörnchen",
+        "Butterteig",
+        "Frühstück"
+      ],
+      "source": "Wikipedia: Croissant",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0052",
+      "question": "Was bedeutet „Karaoke“ wörtlich?",
+      "answer": "leeres Orchester",
+      "variants": [
+        "leer und Orchester",
+        "Orchester ohne Sänger"
+      ],
+      "decoys": [
+        "singende Stimme",
+        "Mikrofonspaß",
+        "freies Lied",
+        "lauter Abend"
+      ],
+      "source": "Wikipedia: Karaoke",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0053",
+      "question": "Woraus setzt sich das japanische Wort „Emoji“ zusammen?",
+      "answer": "Bild und Schriftzeichen",
+      "variants": [
+        "Bild Schriftzeichen",
+        "Bildzeichen"
+      ],
+      "decoys": [
+        "Gefühl und Zeichen",
+        "Emotion und Ich",
+        "Gesicht und Bild",
+        "Lächeln und Schrift"
+      ],
+      "source": "Wikipedia: Emoji",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0054",
+      "question": "Was bedeutet „Bonsai“ wörtlich?",
+      "answer": "Baum in der Schale",
+      "variants": [
+        "Pflanze in der Schale",
+        "Schalenpflanze",
+        "Schalenbaum"
+      ],
+      "decoys": [
+        "kleiner Baum",
+        "alter Baum",
+        "geduldiger Gärtner",
+        "Zwergwald"
+      ],
+      "source": "Wikipedia: Bonsai",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0055",
+      "question": "Was bedeutet „Ikebana“ wörtlich?",
+      "answer": "lebende Blumen",
+      "variants": [
+        "Blumen am Leben erhalten",
+        "lebendige Blumen"
+      ],
+      "decoys": [
+        "Blumenweg",
+        "Gesteckkunst",
+        "stille Blüte",
+        "Gartenfrieden"
+      ],
+      "source": "Wikipedia: Ikebana",
+      "difficulty": "schwer",
+      "uncertain": true
+    },
+    {
+      "id": "bl-al-0056",
+      "question": "Was bedeutet „Kamikaze“ wörtlich?",
+      "answer": "göttlicher Wind",
+      "variants": [
+        "Götterwind",
+        "Wind der Götter"
+      ],
+      "decoys": [
+        "heiliges Feuer",
+        "letzter Flug",
+        "fallender Stern",
+        "stiller Tod"
+      ],
+      "source": "Wikipedia: Kamikaze",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0057",
+      "question": "Was bedeutete das persische Wort, aus dem „Kiosk“ wurde?",
+      "answer": "Gartenpavillon",
+      "variants": [
+        "Pavillon",
+        "Gartenhaus",
+        "Palast"
+      ],
+      "decoys": [
+        "Zeitungsstand",
+        "Marktbude",
+        "Ladentheke",
+        "Wachhaus"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0058",
+      "question": "Was bedeutet das Wort „Pyjama“ ursprünglich?",
+      "answer": "Beinkleid",
+      "variants": [
+        "Beinbekleidung",
+        "Hose",
+        "Beingewand"
+      ],
+      "decoys": [
+        "Schlafkleid",
+        "Nachthemd",
+        "Seidenstoff",
+        "Morgenmantel"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0059",
+      "question": "Was bedeutete das Hindi-Wort, aus dem „Shampoo“ wurde?",
+      "answer": "massieren",
+      "variants": [
+        "Massage",
+        "kneten",
+        "drücken"
+      ],
+      "decoys": [
+        "waschen",
+        "schäumen",
+        "duften",
+        "Seife"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0060",
+      "question": "Aus welcher Sprache stammt das Wort „Avocado“ ursprünglich, wo es „Hoden“ bedeutet?",
+      "answer": "Nahuatl",
+      "variants": [
+        "Aztekisch",
+        "aztekischen"
+      ],
+      "decoys": [
+        "Spanisch",
+        "Maya",
+        "Quechua",
+        "Portugiesisch"
+      ],
+      "source": "Wikipedia: Avocado",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "bl-al-0061",
+      "question": "Was bezeichnete das arabische Wort, aus dem „Alkohol“ wurde?",
+      "answer": "Augenschminke",
+      "variants": [
+        "Kajal",
+        "Antimonpuder",
+        "Schminke",
+        "Puder"
+      ],
+      "decoys": [
+        "Dattelwein",
+        "Rausch",
+        "Wasser des Lebens",
+        "Gärung"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0062",
+      "question": "Was bedeutete das arabische Wort, aus dem „Magazin“ wurde?",
+      "answer": "Lagerhaus",
+      "variants": [
+        "Lager",
+        "Speicher",
+        "Warenlager"
+      ],
+      "decoys": [
+        "Buch",
+        "Nachrichten",
+        "Schriftrolle",
+        "Bote"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0063",
+      "question": "Aus welcher Sprache stammt das Wort „Matratze“?",
+      "answer": "Arabisch",
+      "variants": [
+        "arabischen"
+      ],
+      "decoys": [
+        "Türkisch",
+        "Persisch",
+        "Italienisch",
+        "Französisch"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0064",
+      "question": "Welche Augenzahl liegt auf einem Spielwürfel immer gegenüber der Fünf?",
+      "answer": "zwei",
+      "variants": [
+        "2"
+      ],
+      "decoys": [
+        "eins",
+        "drei",
+        "vier",
+        "sechs"
+      ],
+      "source": "Wikipedia: Spielwürfel",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-al-0065",
+      "question": "Welche ist die teuerste Straße im deutschen Monopoly?",
+      "answer": "Schlossallee",
+      "variants": [],
+      "decoys": [
+        "Parkstraße",
+        "Opernplatz",
+        "Goethestraße",
+        "Museumstraße"
+      ],
+      "source": "Hasbro",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-al-0066",
+      "question": "Welche ist die billigste Straße im deutschen Monopoly?",
+      "answer": "Badstraße",
+      "variants": [],
+      "decoys": [
+        "Turmstraße",
+        "Chausseestraße",
+        "Elisenstraße",
+        "Poststraße"
+      ],
+      "source": "Hasbro",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-al-0067",
+      "question": "Welches indische Spiel war das Vorbild für „Mensch ärgere dich nicht“?",
+      "answer": "Pachisi",
+      "variants": [
+        "Patchisi",
+        "Ludo"
+      ],
+      "decoys": [
+        "Chaturanga",
+        "Carrom",
+        "Mancala",
+        "Backgammon"
+      ],
+      "source": "Wikipedia: Mensch ärgere Dich nicht",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0068",
+      "question": "Was bedeutet der Name des Brettspiels „Halma“ auf Griechisch?",
+      "answer": "Sprung",
+      "variants": [
+        "springen"
+      ],
+      "decoys": [
+        "Stern",
+        "Weg",
+        "Ziel",
+        "Feld"
+      ],
+      "source": "Wikipedia: Halma",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0069",
+      "question": "Was bedeutet „Mikado“ auf Japanisch?",
+      "answer": "Kaiser",
+      "variants": [
+        "Erhabene Pforte",
+        "Herrscher"
+      ],
+      "decoys": [
+        "Stäbchen",
+        "Geduld",
+        "Bambus",
+        "Kirschblüte"
+      ],
+      "source": "Wikipedia: Mikado (Spiel)",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0070",
+      "question": "Was bedeutet „Schachmatt“ ursprünglich aus dem Persischen?",
+      "answer": "der König ist tot",
+      "variants": [
+        "König ist hilflos",
+        "der König ist geschlagen",
+        "der Schah ist tot"
+      ],
+      "decoys": [
+        "das Spiel ist aus",
+        "der Turm fällt",
+        "letzter Zug",
+        "der Bauer siegt"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0071",
+      "question": "Wofür steht der Name „Pokémon“?",
+      "answer": "Pocket Monsters",
+      "variants": [
+        "Taschenmonster",
+        "Pocket Monster"
+      ],
+      "decoys": [
+        "Power Kids Monsters",
+        "Poké Mondo",
+        "Pokal Monster",
+        "Power Monsters"
+      ],
+      "source": "Wikipedia: Pokémon",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-al-0072",
+      "question": "Wie hieß Super Mario bei seinem ersten Auftritt 1981?",
+      "answer": "Jumpman",
+      "variants": [
+        "Mr. Video"
+      ],
+      "decoys": [
+        "Plumberman",
+        "Marioman",
+        "Hopper",
+        "Kong-Boy"
+      ],
+      "source": "Wikipedia: Mario (Spielfigur)",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0073",
+      "question": "Welchen Beruf hatte Mario bei seinem ersten Auftritt in Donkey Kong?",
+      "answer": "Zimmermann",
+      "variants": [
+        "Schreiner",
+        "Tischler"
+      ],
+      "decoys": [
+        "Klempner",
+        "Bauarbeiter",
+        "Fensterputzer",
+        "Hausmeister"
+      ],
+      "source": "Wikipedia: Mario (Spielfigur)",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "bl-al-0074",
+      "question": "Wie heißt der rote Geist in Pac-Man?",
+      "answer": "Blinky",
+      "variants": [
+        "Shadow"
+      ],
+      "decoys": [
+        "Inky",
+        "Sue",
+        "Clyde",
+        "Spooky"
+      ],
+      "source": "Wikipedia: Pac-Man",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "bl-al-0075",
+      "question": "Wie heißt der zweischwänzige Fuchs, der Sonic begleitet?",
+      "answer": "Tails",
+      "variants": [
+        "Miles Prower"
+      ],
+      "decoys": [
+        "Knuckles",
+        "Shadow",
+        "Foxy",
+        "Spinner"
+      ],
+      "source": "Wikipedia: Tails (Sega)",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0076",
+      "question": "Wie sollte Micky Maus nach Walt Disneys erster Idee heißen?",
+      "answer": "Mortimer",
+      "variants": [
+        "Mortimer Mouse"
+      ],
+      "decoys": [
+        "Mickey Rat",
+        "Marvin",
+        "Max",
+        "Monty"
+      ],
+      "source": "Wikipedia: Micky Maus",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0077",
+      "question": "Wie heißt der Hund von Tim aus „Tim und Struppi“ im Original?",
+      "answer": "Milou",
+      "variants": [],
+      "decoys": [
+        "Rintintin",
+        "Toby",
+        "Snowy",
+        "Bobby"
+      ],
+      "source": "Wikipedia: Struppi",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0078",
+      "question": "Wie heißt der Barde in Asterix?",
+      "answer": "Troubadix",
+      "variants": [],
+      "decoys": [
+        "Majestix",
+        "Methusalix",
+        "Automatix",
+        "Verleihnix"
+      ],
+      "source": "Wikipedia: Figuren aus Asterix",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-al-0079",
+      "question": "Wie heißt das Pferd von Pippi Langstrumpf?",
+      "answer": "Kleiner Onkel",
+      "variants": [],
+      "decoys": [
+        "Großer Onkel",
+        "Apfelschimmel",
+        "Tupfen",
+        "Pünktchen"
+      ],
+      "source": "Astrid Lindgren",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0080",
+      "question": "Wie heißt der Affe von Pippi Langstrumpf?",
+      "answer": "Herr Nilsson",
+      "variants": [
+        "Herr Nilson"
+      ],
+      "decoys": [
+        "Herr Andersson",
+        "Kapitän Efraim",
+        "Herr Pfeffer",
+        "Kleiner Mann"
+      ],
+      "source": "Astrid Lindgren",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0081",
+      "question": "Wie heißt der Drache in „Jim Knopf und Lukas der Lokomotivführer“?",
+      "answer": "Frau Mahlzahn",
+      "variants": [
+        "Mahlzahn"
+      ],
+      "decoys": [
+        "Frau Feuerzahn",
+        "Nepomuk",
+        "Fuchur",
+        "Frau Rotschuppe"
+      ],
+      "source": "Michael Ende",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0082",
+      "question": "Wie heißt die Lokomotive von Lukas?",
+      "answer": "Emma",
+      "variants": [],
+      "decoys": [
+        "Molly",
+        "Berta",
+        "Lotte",
+        "Paula"
+      ],
+      "source": "Michael Ende",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-al-0083",
+      "question": "Wie heißt der Scheinriese in „Jim Knopf“?",
+      "answer": "Herr Tur Tur",
+      "variants": [
+        "Tur Tur"
+      ],
+      "decoys": [
+        "Herr Fernweh",
+        "Herr Riesig",
+        "Herr Pingpong",
+        "Herr Groß"
+      ],
+      "source": "Michael Ende",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0084",
+      "question": "Wie heißt die Schildkröte in „Momo“?",
+      "answer": "Kassiopeia",
+      "variants": [
+        "Cassiopeia"
+      ],
+      "decoys": [
+        "Meister Hora",
+        "Beppo",
+        "Gigi",
+        "Andromeda"
+      ],
+      "source": "Michael Ende",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0085",
+      "question": "Wie heißt der Glücksdrache in „Die unendliche Geschichte“?",
+      "answer": "Fuchur",
+      "variants": [
+        "Falkor"
+      ],
+      "decoys": [
+        "Smaragd",
+        "Nepomuk",
+        "Atréju",
+        "Morla"
+      ],
+      "source": "Michael Ende",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0086",
+      "question": "Wie heißt das Pferd von Atréju in „Die unendliche Geschichte“?",
+      "answer": "Artax",
+      "variants": [],
+      "decoys": [
+        "Fuchur",
+        "Pegasus",
+        "Morla",
+        "Silberwind"
+      ],
+      "source": "Michael Ende",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "bl-al-0087",
+      "question": "Wie heißt die Schneeeule von Harry Potter?",
+      "answer": "Hedwig",
+      "variants": [],
+      "decoys": [
+        "Errol",
+        "Krätze",
+        "Hermes",
+        "Pigwidgeon"
+      ],
+      "source": "J. K. Rowling",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-al-0088",
+      "question": "Wie heißt das Schiff von Kapitän Nemo?",
+      "answer": "Nautilus",
+      "variants": [],
+      "decoys": [
+        "Poseidon",
+        "Neptun",
+        "Hispaniola",
+        "Pequod"
+      ],
+      "source": "Jules Verne",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0089",
+      "question": "Wie heißt das Pferd von Don Quijote?",
+      "answer": "Rosinante",
+      "variants": [
+        "Rocinante"
+      ],
+      "decoys": [
+        "Dulcinea",
+        "Babieca",
+        "Bucephalus",
+        "Sancho"
+      ],
+      "source": "Miguel de Cervantes",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0090",
+      "question": "Wie heißt Winnetous Pferd?",
+      "answer": "Iltschi",
+      "variants": [],
+      "decoys": [
+        "Hatatitla",
+        "Wind",
+        "Schwarzer Blitz",
+        "Silberbüchse"
+      ],
+      "source": "Karl May",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0091",
+      "question": "Wie heißt Old Shatterhands Pferd?",
+      "answer": "Hatatitla",
+      "variants": [],
+      "decoys": [
+        "Iltschi",
+        "Henrystutzen",
+        "Blitz",
+        "Rih"
+      ],
+      "source": "Karl May",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "bl-al-0092",
+      "question": "Wie heißt der Hund in den Lucky-Luke-Comics?",
+      "answer": "Rantanplan",
+      "variants": [],
+      "decoys": [
+        "Jolly Jumper",
+        "Bello",
+        "Dalton",
+        "Struppi"
+      ],
+      "source": "Morris (Lucky Luke)",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0093",
+      "question": "Wie heißt Wickies Vater?",
+      "answer": "Halvar",
+      "variants": [],
+      "decoys": [
+        "Snorre",
+        "Faxe",
+        "Ylvi",
+        "Tjure"
+      ],
+      "source": "Runer Jonsson (Wickie)",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0094",
+      "question": "Wie heißt der Grashüpfer in „Die Biene Maja“?",
+      "answer": "Flip",
+      "variants": [],
+      "decoys": [
+        "Willi",
+        "Kurt",
+        "Thekla",
+        "Max"
+      ],
+      "source": "Waldemar Bonsels (Die Biene Maja)",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0095",
+      "question": "Wie heißt der Gegenspieler Tabalugas, der Schneemann?",
+      "answer": "Arktos",
+      "variants": [],
+      "decoys": [
+        "Frosti",
+        "Nanuk",
+        "Bibber",
+        "Eiskönig"
+      ],
+      "source": "Wikipedia: Tabaluga",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0096",
+      "question": "Wie heißt der Meister von Pumuckl?",
+      "answer": "Eder",
+      "variants": [
+        "Meister Eder",
+        "Franz Eder"
+      ],
+      "decoys": [
+        "Huber",
+        "Hinterhuber",
+        "Gruber",
+        "Bernbacher"
+      ],
+      "source": "Ellis Kaut",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-al-0097",
+      "question": "Wie heißt der Kater von Pettersson?",
+      "answer": "Findus",
+      "variants": [],
+      "decoys": [
+        "Garfield",
+        "Mikesch",
+        "Tom",
+        "Kasimir"
+      ],
+      "source": "Sven Nordqvist",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-al-0098",
+      "question": "Wer schuf den kleinen Maulwurf aus dem Fernsehen?",
+      "answer": "Zdeněk Miler",
+      "variants": [
+        "Miler"
+      ],
+      "decoys": [
+        "Václav Havel",
+        "Karel Gott",
+        "Jiří Trnka",
+        "Hans Fischer"
+      ],
+      "source": "Wikipedia: Der kleine Maulwurf",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "bl-al-0099",
+      "question": "Wie heißt Sherlock Holmes' Vermieterin?",
+      "answer": "Mrs. Hudson",
+      "variants": [
+        "Hudson",
+        "Frau Hudson"
+      ],
+      "decoys": [
+        "Mrs. Watson",
+        "Mrs. Baker",
+        "Miss Marple",
+        "Mrs. Moriarty"
+      ],
+      "source": "Arthur Conan Doyle",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0100",
+      "question": "Wer soll der Legende nach 1853 die Kartoffelchips erfunden haben?",
+      "answer": "George Crum",
+      "variants": [
+        "Crum"
+      ],
+      "decoys": [
+        "George Lay",
+        "Herman Lay",
+        "Pringle",
+        "Jack Daniels"
+      ],
+      "source": "Wikipedia: Kartoffelchips",
+      "difficulty": "schwer",
+      "uncertain": true
+    },
+    {
+      "id": "bl-al-0101",
+      "question": "Woher hat der Hamburger seinen Namen?",
+      "answer": "von der Stadt Hamburg",
+      "variants": [
+        "Hamburg",
+        "Stadt Hamburg"
+      ],
+      "decoys": [
+        "Ham (Schinken)",
+        "Erfinder Hamburger",
+        "Burgerkette",
+        "amerikanische Stadt Hamburg"
+      ],
+      "source": "Wikipedia: Hamburger",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-al-0102",
+      "question": "Was bedeutet „Nickel“ im Wort „Pumpernickel“ nach verbreiteter Deutung?",
+      "answer": "Kerl",
+      "variants": [
+        "Bursche",
+        "Wicht",
+        "Nikolaus"
+      ],
+      "decoys": [
+        "Münze",
+        "Metall",
+        "Brötchen",
+        "Kirche"
+      ],
+      "source": "Duden online",
+      "difficulty": "schwer",
+      "uncertain": true
+    },
+    {
+      "id": "bl-al-0103",
+      "question": "In welcher Stadt wurde der Döner im Brot nach verbreiteter Darstellung erstmals verkauft?",
+      "answer": "Berlin",
+      "variants": [],
+      "decoys": [
+        "Istanbul",
+        "Stuttgart",
+        "Köln",
+        "Hamburg"
+      ],
+      "source": "Wikipedia: Döner Kebab",
+      "difficulty": "mittel",
+      "uncertain": true
+    },
+    {
+      "id": "bl-al-0104",
+      "question": "Woraus besteht klassischer Gummibärchen-Glanz?",
+      "answer": "Bienenwachs",
+      "variants": [
+        "Wachs",
+        "Carnaubawachs"
+      ],
+      "decoys": [
+        "Zuckersirup",
+        "Speiseöl",
+        "Lack",
+        "Gelatine"
+      ],
+      "source": "Haribo",
+      "difficulty": "mittel",
+      "uncertain": true
+    },
+    {
+      "id": "bl-al-0105",
+      "question": "Welche Farbe hat die Mitte einer Zielscheibe beim Bogenschießen?",
+      "answer": "gelb",
+      "variants": [
+        "Gold",
+        "golden"
+      ],
+      "decoys": [
+        "rot",
+        "schwarz",
+        "weiß",
+        "blau"
+      ],
+      "source": "World Archery",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0106",
+      "question": "Wie heißt die Mitte einer Dartscheibe?",
+      "answer": "Bullseye",
+      "variants": [
+        "Bull"
+      ],
+      "decoys": [
+        "Treffer",
+        "Kernpunkt",
+        "Mittelauge",
+        "Zehner"
+      ],
+      "source": "Wikipedia: Darts",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-al-0107",
+      "question": "Wie heißt beim Golf ein Loch, das mit zwei Schlägen unter Par gespielt wird?",
+      "answer": "Eagle",
+      "variants": [
+        "Adler"
+      ],
+      "decoys": [
+        "Birdie",
+        "Albatros",
+        "Falcon",
+        "Condor"
+      ],
+      "source": "Wikipedia: Golf",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0108",
+      "question": "Wie heißt beim Golf ein Loch, das mit drei Schlägen unter Par gespielt wird?",
+      "answer": "Albatros",
+      "variants": [
+        "Albatross",
+        "Double Eagle"
+      ],
+      "decoys": [
+        "Eagle",
+        "Birdie",
+        "Condor",
+        "Phoenix"
+      ],
+      "source": "Wikipedia: Golf",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "bl-al-0109",
+      "question": "Wie heißt der Federball beim Badminton offiziell?",
+      "answer": "Shuttlecock",
+      "variants": [
+        "Federball",
+        "Shuttle"
+      ],
+      "decoys": [
+        "Birdie",
+        "Federling",
+        "Feder",
+        "Wedel"
+      ],
+      "source": "Badminton World Federation",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0110",
+      "question": "Wie heißt das Spielgerät beim Eishockey?",
+      "answer": "Puck",
+      "variants": [
+        "Scheibe"
+      ],
+      "decoys": [
+        "Pöck",
+        "Disc",
+        "Klotz",
+        "Pfanne"
+      ],
+      "source": "Wikipedia: Eishockey",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-al-0111",
+      "question": "Wie heißt der Stein beim Curling, oft auch auf Deutsch?",
+      "answer": "Curlingstein",
+      "variants": [
+        "Stein",
+        "Stone"
+      ],
+      "decoys": [
+        "Puck",
+        "Granit",
+        "Eisstock",
+        "Kiesel"
+      ],
+      "source": "World Curling",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-al-0112",
+      "question": "Wie heißt die Zielfläche beim Curling?",
+      "answer": "Haus",
+      "variants": [
+        "House"
+      ],
+      "decoys": [
+        "Kreis",
+        "Nest",
+        "Topf",
+        "Ziel"
+      ],
+      "source": "World Curling",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0113",
+      "question": "Wie heißt beim Tennis ein Spielstand von 40:40?",
+      "answer": "Einstand",
+      "variants": [
+        "Deuce"
+      ],
+      "decoys": [
+        "Gleichstand",
+        "Remis",
+        "Patt",
+        "Unentschieden"
+      ],
+      "source": "Wikipedia: Tennis",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-al-0114",
+      "question": "Wie heißt beim Bowling ein Wurf, der mit einem Mal alle Pins umwirft?",
+      "answer": "Strike",
+      "variants": [],
+      "decoys": [
+        "Spare",
+        "Turkey",
+        "Split",
+        "Clear"
+      ],
+      "source": "Wikipedia: Bowling",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-al-0115",
+      "question": "Wie heißen beim Bowling drei Strikes in Folge?",
+      "answer": "Turkey",
+      "variants": [
+        "Truthahn"
+      ],
+      "decoys": [
+        "Hattrick",
+        "Triple",
+        "Eagle",
+        "Hammer"
+      ],
+      "source": "Wikipedia: Bowling",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0116",
+      "question": "Was bekam man bei den ersten Olympischen Spielen der Neuzeit 1896 für den ersten Platz?",
+      "answer": "Silbermedaille",
+      "variants": [
+        "Silber",
+        "Olivenzweig und Silbermedaille"
+      ],
+      "decoys": [
+        "Goldmedaille",
+        "Lorbeerkranz",
+        "Bronzemedaille",
+        "Pokal"
+      ],
+      "source": "Internationales Olympisches Komitee",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0117",
+      "question": "Welche Sportart war von 1900 bis 1920 olympisch und wird heute auf Volksfesten gespielt?",
+      "answer": "Tauziehen",
+      "variants": [
+        "Seilziehen"
+      ],
+      "decoys": [
+        "Sackhüpfen",
+        "Eierlaufen",
+        "Hufeisenwerfen",
+        "Baumstammwerfen"
+      ],
+      "source": "Internationales Olympisches Komitee",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-al-0118",
+      "question": "Wofür wurden von 1912 bis 1948 ebenfalls olympische Medaillen vergeben?",
+      "answer": "Kunst",
+      "variants": [
+        "Kunstwettbewerbe",
+        "Malerei",
+        "Architektur",
+        "Literatur",
+        "Musik",
+        "Bildhauerei"
+      ],
+      "decoys": [
+        "Tanz",
+        "Kochen",
+        "Zauberei",
+        "Schach"
+      ],
+      "source": "Internationales Olympisches Komitee",
+      "difficulty": "mittel"
+    }
+  ]
+}

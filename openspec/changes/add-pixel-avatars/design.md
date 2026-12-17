@@ -61,7 +61,7 @@ Neues Modul `web/src/avatar/pixel/`:
 | `shade.ts` | Schattenton einer Farbe: Hex-Werte mal 0,72 je Kanal (wie im Entwurf); für CSS-Variablen `color-mix(in srgb, <var> 72%, black)`. |
 | `AvatarFigure.tsx` | Rendert die Ebenen als `<g data-testid>` mit `<rect>`; Props bleiben gleich. |
 
-Ebenenfolge von hinten nach vorn: Schatten, Haar hinten (LONG, BUN, CURLY, AFRO), Beine/Füße, Arme (hängend), Körper mit Oberteil, Schal, Kopf, Gesicht, Sommersprossen, Bart, Brille/Sonnenbrille, Haar vorn bzw. Kopfbedeckung, Arme (gehoben). Damit Brille und Gesicht nicht unter Haar oder Mütze verschwinden, enden alle Masken für „Haar vorn“ und Kopfbedeckungen oberhalb der Augenzeile; die Brille liegt dennoch über dem Haar, falls eine Maske sie seitlich berührt (Bügel). Der Bart spart den Mund aus. Langes Haar liegt seitlich am Kopf außerhalb des Gesichtsfelds.
+Ebenenfolge von hinten nach vorn: Schatten, Haar hinten (LONG, BUN, AFRO), Beine/Füße, Arme (hängend), Körper mit Oberteil, Schal, Kopf, Gesicht, Sommersprossen, Bart, Haar vorn bzw. Kopfbedeckung, Brille/Sonnenbrille, Arme (gehoben). Beim Umsetzen liegt die Brille immer über Haar und Kopfbedeckung (statt nur bei seitlicher Berührung), damit sie nie verdeckt wird; die Gläser lassen Augen und Brauen frei. Damit Brille und Gesicht nicht unter Haar oder Mütze verschwinden, enden alle Masken für „Haar vorn“ und Kopfbedeckungen oberhalb der Augenzeile; die Brille liegt dennoch über dem Haar, falls eine Maske sie seitlich berührt (Bügel). Der Bart spart den Mund aus. Langes Haar liegt seitlich am Kopf außerhalb des Gesichtsfelds.
 
 `HairDrawing.tsx`, `TopDrawing.tsx` und `figureLines.ts` werden gelöscht; `--figure-outline-width` entfällt in allen Looks.
 

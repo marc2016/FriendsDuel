@@ -69,6 +69,10 @@ export const ROUND_TYPE_BLOCKS: Partial<Record<string, RoundTypeBlocks>> = {
   posterRound,
 }
 
+export function roundTypeOf(roundTypes: RoundTypeView[], roundType: string) {
+  return roundTypes.find((offered) => offered.id === roundType)
+}
+
 export function nameOfRoundType(roundTypes: RoundTypeView[], roundType: string) {
-  return roundTypes.find((offered) => offered.id === roundType)?.name ?? roundType
+  return roundTypeOf(roundTypes, roundType)?.name ?? roundType
 }

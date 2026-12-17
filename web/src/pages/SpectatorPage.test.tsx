@@ -6,6 +6,8 @@ import { EntrancesContext, NO_ENTRANCES } from '@/connection/entrances'
 import { PreviousScoresContext } from '@/connection/previousScores'
 import { ShowMomentsContext, type NumberedShowMoment } from '@/connection/showMoments'
 import type { RoomView } from '@/generated/messages'
+import { LookOfTheScreen } from '@/looks/LookOfTheScreen'
+import type { LookId } from '@/looks/looks'
 import { installFakeAudioContext, namesOf } from '@/test/FakeAudioContext'
 import { ANY_AVATAR } from '@/test/rooms'
 import { SpectatorPage, SpectatorWaitingPage } from './SpectatorPage'
@@ -144,7 +146,7 @@ describe('SpectatorPage', () => {
     render(<SpectatorPage room={lobbySeenByAScreen} serverClockOffset={0} />)
 
     const invitation = screen.getByRole('region', { name: 'Einladung' })
-    expect(within(invitation).getByText('K7PQM')).toHaveClass('show-number')
+    expect(within(invitation).getByText('K7PQM')).toBeInTheDocument()
     expect(invitation).toHaveTextContent('http://localhost:3000/r/K7PQM')
     expect(playersIn('Rot')).toEqual(['Anna', 'Cleo'])
     expect(playersIn('Blau')).toEqual(['Ben'])
@@ -382,7 +384,7 @@ describe('SpectatorPage', () => {
     expect(screen.getByRole('timer', { name: 'Restzeit' })).toBeInTheDocument()
   })
 
-  it('lets the band announcing the round lie over the head of the round, never over the round view', () => {
+  it('lets the band announcing the round lie in Primetime between the head bar with the round and the round view, never over the round view', () => {
     render(
       <ShowMomentsContext
         value={[{ id: 1, moment: { type: 'roundStarted', number: 2, count: 2 } }]}
@@ -391,9 +393,15 @@ describe('SpectatorPage', () => {
       </ShowMomentsContext>,
     )
 
-    const band = screen.getByTestId('round-start-band')
-    expect(band.closest('[data-testid="round-head"]')).not.toBeNull()
-    expect(within(screen.getByTestId('round-head')).getByText('Runde 2 von 2')).toBeInTheDocument()
+    const head = screen.getByTestId('round-head')
+    expect(within(head).getByTestId('round-start-band')).toBeInTheDocument()
+    expect(within(head).queryByText('Runde 2 von 2')).toBeNull()
+    expect(
+      within(screen.getByTestId('broadcast-bar')).getByText('Runde 2 von 2'),
+    ).toBeInTheDocument()
+    expect(head.compareDocumentPosition(screen.getByTestId('round-view'))).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING,
+    )
   })
 
   it('shows the result of the evening with the winner and the final score, without leftovers of the last round', () => {
@@ -520,6 +528,50 @@ describe('SpectatorPage', () => {
     expect(
       within(within(stage).getByRole('img', { name: 'FriendsDuel' })).getByTestId('crest-banner'),
     ).toBeInTheDocument()
+  })
+})
+
+function renderLobbyOfH9X4KIn(look: LookId) {
+  render(
+    <LookOfTheScreen look={look}>
+      <SpectatorPage room={{ ...lobbySeenByAScreen, code: 'H9X4K' }} serverClockOffset={0} />
+    </LookOfTheScreen>,
+  )
+  return screen.getByRole('region', { name: 'Einladung' })
+}
+
+describe('SpectatorPage lobby in Primetime', () => {
+  it('stands every character of the room code H9X4K on a plate of its own below the steps to join and above the address, and gives screen readers the code as one word', () => {
+    const invitation = renderLobbyOfH9X4KIn('primetime')
+
+    const plates = within(invitation).getAllByTestId('code-plate')
+    expect(plates.map((plate) => plate.textContent)).toEqual(['H', '9', 'X', '4', 'K'])
+    for (const plate of plates) {
+      expect(plate).toHaveAttribute('aria-hidden', 'true')
+    }
+    expect(within(invitation).getByText('H9X4K')).toHaveClass('sr-only')
+    const steps = within(within(invitation).getByRole('list', { name: 'So geht’s' }))
+      .getAllByRole('listitem')
+      .map((step) => step.textContent)
+    expect(steps).toEqual(['1Handy zücken', '2Seite öffnen', '3Code eingeben'])
+    const address = within(invitation).getByText('http://localhost:3000/r/H9X4K')
+    expect(within(invitation).getByRole('list').compareDocumentPosition(plates[0])).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING,
+    )
+    expect(plates[4].compareDocumentPosition(address)).toBe(Node.DOCUMENT_POSITION_FOLLOWING)
+  })
+})
+
+describe('SpectatorPage lobby in Comic-Pop', () => {
+  it('shows the room code in one piece as large show number below its label, as before, without plates or steps', () => {
+    const invitation = renderLobbyOfH9X4KIn('comic-pop')
+
+    expect(within(invitation).getByText('H9X4K')).toHaveClass('show-number')
+    expect(invitation).toHaveTextContent(
+      /^Raum-CodeH9X4KZum Mitspielen öffnenhttp:\/\/localhost:3000\/r\/H9X4K$/,
+    )
+    expect(within(invitation).queryByTestId('code-plate')).toBeNull()
+    expect(within(invitation).queryByRole('list')).toBeNull()
   })
 })
 

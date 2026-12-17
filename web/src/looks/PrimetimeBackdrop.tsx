@@ -10,6 +10,7 @@ export function PrimetimeBackdrop({ sweeping = false }: { sweeping?: boolean }) 
       data-backdrop="primetime"
       className="stage-backdrop primetime-backdrop"
     >
+      <span data-testid="led-wall" className="primetime-wall" />
       {CONES.map((placement) => (
         <span
           key={placement}
@@ -21,8 +22,15 @@ export function PrimetimeBackdrop({ sweeping = false }: { sweeping?: boolean }) 
           )}
         />
       ))}
+      <span data-testid="centre-spotlight" className="primetime-cone primetime-cone-centre" />
       <span data-testid="stage-floor" className="primetime-floor" />
       <span data-testid="stage-horizon" className="primetime-horizon" />
+      <span data-testid="team-wash" data-team="RED" className="primetime-wash primetime-wash-red" />
+      <span
+        data-testid="team-wash"
+        data-team="BLUE"
+        className="primetime-wash primetime-wash-blue"
+      />
     </div>
   )
 }

@@ -1,0 +1,226 @@
+/* Vorschlag "Primetime Deluxe" – nur als Overlay für Screenshots */
+[data-look='primetime'] {
+  --panel-fill: linear-gradient(180deg, #1b2672 0%, #0e1650 38%, #080d33 100%);
+  --gold-metal: linear-gradient(180deg, #fff3c4 0%, #f6d47a 22%, #c8963a 55%, #f2cd6b 78%, #8a5d1a 100%);
+  --blue-metal: linear-gradient(180deg, #8fa4ff 0%, #3a4fb0 40%, #1b2668 100%);
+  --font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ---------- Bühne ---------- */
+[data-look='primetime'] .primetime-backdrop {
+  background:
+    radial-gradient(ellipse 45% 40% at 12% 85%, rgb(255 60 80 / 0.28), transparent 70%),
+    radial-gradient(ellipse 45% 40% at 88% 85%, rgb(40 170 255 / 0.28), transparent 70%),
+    radial-gradient(ellipse 60% 45% at 50% 30%, rgb(120 80 255 / 0.30), transparent 70%),
+    radial-gradient(ellipse 80% 70% at 50% 35%, #1a2780 0%, #0a1140 50%, #03040c 100%);
+}
+/* LED-Wand: Punktraster, das zur Mitte hin leuchtet */
+[data-look='primetime'] .primetime-backdrop::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 25% 0;
+  background:
+    radial-gradient(circle, rgb(140 170 255 / 0.35) 1.2px, transparent 1.8px) 0 0 / 14px 14px;
+  mask-image: radial-gradient(ellipse 55% 60% at 50% 40%, #000 0%, rgb(0 0 0 / 0.35) 55%, transparent 85%);
+}
+/* Glühbirnen-Bogen über der Bühne */
+[data-look='primetime'] .primetime-backdrop::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -55vmin;
+  width: 150vmax;
+  height: 150vmax;
+  translate: -50% 0;
+  border-radius: 50%;
+  border: 2px solid rgb(242 205 107 / 0.18);
+  box-shadow: 0 0 40px rgb(242 205 107 / 0.15), inset 0 0 60px rgb(242 205 107 / 0.06);
+  background: none;
+  mask-image: linear-gradient(180deg, transparent 30%, #000 70%);
+}
+[data-look='primetime'] .primetime-cone {
+  filter: blur(10px);
+  background: linear-gradient(180deg, rgb(255 240 200 / 0.42), rgb(190 210 255 / 0.10) 55%, transparent 85%);
+}
+[data-look='primetime'] .primetime-floor {
+  height: 30%;
+  background:
+    linear-gradient(180deg, rgb(7 10 32 / 0), #02030a 90%),
+    repeating-linear-gradient(90deg, rgb(242 205 107 / 0.10) 0 2px, transparent 2px 120px),
+    repeating-linear-gradient(0deg, rgb(120 150 255 / 0.08) 0 1px, transparent 1px 60px),
+    linear-gradient(90deg, rgb(255 60 80 / 0.18), rgb(20 30 90 / 0.2) 45%, rgb(20 30 90 / 0.2) 55%, rgb(40 170 255 / 0.18));
+}
+[data-look='primetime'] .primetime-horizon {
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #ff6b6b 15%, #f6d47a 50%, #4dc3ff 85%, transparent);
+  box-shadow: 0 0 24px 4px rgb(242 205 107 / 0.35);
+}
+
+/* ---------- Panels: Glas mit Goldrahmen ---------- */
+[data-look='primetime'] .panel,
+[data-look='primetime'] .panel-lit,
+[data-look='primetime'] .stage .bg-card,
+[data-look='primetime'] main .bg-card {
+  border: 2px solid transparent !important;
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.10), rgb(255 255 255 / 0) 30%) padding-box,
+    var(--panel-fill) padding-box,
+    var(--gold-metal) border-box !important;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.25),
+    inset 0 -20px 40px -20px rgb(0 0 0 / 0.6),
+    0 0 0 1px rgb(0 0 0 / 0.6),
+    0 20px 50px rgb(0 0 0 / 0.55),
+    0 0 40px rgb(242 205 107 / 0.18) !important;
+  border-radius: 1.1rem;
+}
+[data-look='primetime'] .panel-lit {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.25),
+    0 0 0 1px rgb(0 0 0 / 0.6),
+    0 0 30px rgb(242 205 107 / 0.45),
+    0 0 90px rgb(242 205 107 / 0.20),
+    0 30px 60px rgb(0 0 0 / 0.6) !important;
+}
+
+/* Verdeckte Felder (Umfragebrett): Metall-Kacheln mit Lichtkante */
+[data-look='primetime'] .panel-quiet {
+  border: 2px solid transparent !important;
+  background:
+    linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.10) 45%, transparent 60%) padding-box,
+    linear-gradient(180deg, #2a3aa8 0%, #18227a 45%, #0d1452 100%) padding-box,
+    var(--blue-metal) border-box !important;
+  box-shadow:
+    inset 0 2px 0 rgb(255 255 255 / 0.25),
+    inset 0 -6px 12px rgb(0 0 0 / 0.45),
+    0 8px 18px rgb(0 0 0 / 0.5) !important;
+}
+
+/* ---------- Team-Pulte ---------- */
+[data-look='primetime'] .panel-team {
+  border-width: 2px;
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.14), transparent 35%),
+    radial-gradient(ellipse 70% 90% at 50% 100%, color-mix(in srgb, var(--team) 45%, transparent), transparent 70%),
+    var(--team-deep);
+  box-shadow:
+    inset 0 2px 0 rgb(255 255 255 / 0.3),
+    inset 0 0 30px color-mix(in srgb, var(--team) 25%, transparent),
+    0 0 30px color-mix(in srgb, var(--team) 55%, transparent),
+    0 0 80px color-mix(in srgb, var(--team) 25%, transparent),
+    0 20px 40px rgb(0 0 0 / 0.6);
+}
+@media (min-width: 1024px) {
+[data-look='primetime'] .podium-desk::after {
+  content: '';
+  position: absolute;
+  inset-inline: 8%;
+  bottom: 6px;
+  height: 4px;
+  border-radius: 4px;
+  background: radial-gradient(circle, var(--team-edge-top) 1.5px, transparent 2.5px) 0 50% / 10px 4px repeat-x;
+  filter: drop-shadow(0 0 4px var(--team));
+  opacity: 0.9;
+}
+}
+[data-look='primetime'] .podium-desk .title-band {
+  text-shadow: 0 0 12px var(--team), 0 2px 0 rgb(0 0 0 / 0.6);
+  color: #fff;
+}
+
+/* ---------- Schrift ---------- */
+[data-look='primetime'] .show-number {
+  background: linear-gradient(180deg, #fff6d6 10%, #f6d47a 45%, #c8963a 70%, #ffe7a0 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 14px rgb(242 205 107 / 0.55)) drop-shadow(0 3px 0 rgb(0 0 0 / 0.6));
+  text-shadow: none;
+}
+[data-look='primetime'] .panel-team .show-number {
+  background: linear-gradient(180deg, #ffffff 20%, var(--team-on-deep) 80%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 0 16px var(--team));
+}
+[data-look='primetime'] form > div > label,
+[data-look='primetime'] form > label,
+[data-look='primetime'] fieldset > legend {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+  color: #f6d47a;
+}
+[data-look='primetime'] .text-muted-foreground { color: #b6c0f5; }
+
+/* ---------- Bedienelemente ---------- */
+[data-look='primetime'] input:not([type='radio']):not([type='checkbox']),
+[data-look='primetime'] select {
+  background: linear-gradient(180deg, #04071f, #0a1240) !important;
+  border: 1px solid #4a5fd0 !important;
+  border-radius: 0.8rem !important;
+  box-shadow: inset 0 3px 8px rgb(0 0 0 / 0.7), 0 1px 0 rgb(255 255 255 / 0.08) !important;
+  font-family: var(--font-display);
+  font-size: 1.35rem !important;
+  letter-spacing: 0.08em;
+  color: #fff;
+}
+[data-look='primetime'] button.bg-primary {
+  border: 0 !important;
+  border-radius: 0.9rem !important;
+  background: linear-gradient(180deg, #fff3c4 0%, #f6d47a 35%, #e0ad4a 70%, #c8963a 100%) !important;
+  box-shadow:
+    inset 0 2px 0 rgb(255 255 255 / 0.8),
+    inset 0 -4px 0 rgb(120 70 10 / 0.6),
+    0 6px 0 #6b450f,
+    0 10px 30px rgb(242 205 107 / 0.45) !important;
+  font-family: var(--font-display);
+  font-size: 1.25rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #2b1a02;
+  height: 3.25rem;
+}
+[data-look='primetime'] button.bg-secondary,
+[data-look='primetime'] button.bg-transparent {
+  border: 1px solid #5e74d6 !important;
+  border-radius: 0.9rem !important;
+  background: linear-gradient(180deg, #2c3ca8 0%, #18237a 55%, #111a5c 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.35),
+    inset 0 -3px 0 rgb(0 0 0 / 0.35),
+    0 4px 0 #070b2e,
+    0 8px 20px rgb(0 0 0 / 0.45) !important;
+  font-weight: 700;
+}
+
+/* Team-Wahl: gefüllte Team-Kacheln mit Glanz */
+[data-look='primetime'] label.border-team-red,
+[data-look='primetime'] label.border-team-blue {
+  border-radius: 0.9rem;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #fff;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.18), transparent 45%), var(--deep);
+  box-shadow: inset 0 0 18px color-mix(in srgb, var(--tc) 35%, transparent), 0 0 18px color-mix(in srgb, var(--tc) 35%, transparent);
+  text-shadow: 0 0 10px var(--tc);
+}
+[data-look='primetime'] label.border-team-red { --tc: #ff4d4d; --deep: linear-gradient(180deg, #5a0d16, #2a070c); }
+[data-look='primetime'] label.border-team-blue { --tc: #4dc3ff; --deep: linear-gradient(180deg, #0b3564, #061a33); }
+
+/* Glühbirnen-Kranz um das beleuchtete Hauptpanel (Raum-Code, Ergebnis) */
+[data-look='primetime'] .panel-lit::before {
+  content: '';
+  position: absolute;
+  inset: -14px;
+  border-radius: 1.6rem;
+  padding: 8px;
+  background: radial-gradient(circle, #fff6d6 0 2.2px, rgb(242 205 107 / 0.7) 3px, transparent 4.5px) 0 0 / 22px 22px;
+  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  filter: drop-shadow(0 0 4px rgb(242 205 107 / 0.9));
+  pointer-events: none;
+}

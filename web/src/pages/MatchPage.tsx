@@ -73,10 +73,10 @@ export function MatchPage({
   return (
     <Stage>
       <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-4 px-4 py-4">
-        <LitPanel className="p-3">
+        <LitPanel className="match-scores p-3">
           <Scoreboard scores={match.scores} />
         </LitPanel>
-        <p className="flex items-center justify-between text-sm text-muted-foreground">
+        <p className="match-round-line flex items-center justify-between text-sm text-muted-foreground">
           <span
             className={cn(
               'font-display text-xl tracking-wide text-gold uppercase',
@@ -88,12 +88,16 @@ export function MatchPage({
           <HowOftenItCounts multiplier={round.multiplier} />
           {accountField}
         </p>
-        {match.pause && <PauseNotice pause={match.pause} teams={room.teams} />}
-        <section aria-label="Runde" className="flex flex-1 flex-col justify-center">
+        {match.pause && (
+          <div className="match-pause">
+            <PauseNotice pause={match.pause} teams={room.teams} />
+          </div>
+        )}
+        <section aria-label="Runde" className="match-round flex flex-1 flex-col justify-center">
           <RoundPhoneView round={round} act={actInRoundView} problem={problemAt('roundView')} />
         </section>
         {(atTurn || timeRuns) && (
-          <div className="flex flex-col gap-2 rounded-lg border bg-card px-4 py-2">
+          <div className="match-turn flex flex-col gap-2 rounded-lg border bg-card px-4 py-2">
             {atTurn && <p className="wrap-anywhere">{atTurn}</p>}
             {round.timeLimitStart !== null && round.deadline !== null && (
               <RemainingTime
@@ -105,12 +109,16 @@ export function MatchPage({
             )}
           </div>
         )}
-        {platformProblem && <Problem>{platformProblem}</Problem>}
-        <div className="relative">
+        {platformProblem && (
+          <div className="match-problem">
+            <Problem>{platformProblem}</Problem>
+          </div>
+        )}
+        <div className="match-team relative">
           <RoundStartBand />
           <TeamPodium team={ownTeam} size="compact" spotlit={spotlitIn(room)} />
         </div>
-        <section aria-label="Eingabe" className="mt-auto flex justify-center pb-2">
+        <section aria-label="Eingabe" className="match-input mt-auto flex justify-center pb-2">
           {round.allowedActions.includes('BUZZ') && <Buzzer team={ownTeam.id} onBuzz={buzz} />}
           {mayAnswer && (
             <AnswerField

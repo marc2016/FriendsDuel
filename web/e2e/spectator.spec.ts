@@ -1,7 +1,16 @@
-import { expect, test, type BrowserContext, type Page, type WebSocketRoute } from '@playwright/test'
+import {
+  expect,
+  test,
+  type Browser,
+  type BrowserContext,
+  type Page,
+  type WebSocketRoute,
+} from '@playwright/test'
 import { installFakeAudioContext, namesOf } from '../src/test/FakeAudioContext'
 import {
+  addSurveyBoard,
   addTestRound,
+  chooseLook,
   closeOpenDevices,
   device,
   figureIn,
@@ -134,10 +143,7 @@ test('on a 1920 × 1080 screen the lobby, a test round and the result fit withou
   await expectTextContrastOfAtLeast4_5(screen)
 })
 
-test('with twelve players, eight of them in team red, a 1920 × 1080 television stands all figures with nicknames on the podium of red on the left and of blue on the right, the test round in the middle between them, without scrolling', async ({
-  browser,
-}) => {
-  test.setTimeout(90_000)
+async function twelvePlayersEightOfThemInRed(browser: Browser) {
   const anna = await phone(browser)
   await openRoom(anna, 'Anna', 'Rot')
   const red = ['Anna']
@@ -151,6 +157,14 @@ test('with twelve players, eight of them in team red, a 1920 × 1080 television 
     ;(team === 'Rot' ? red : blue).push(nickname)
   }
   await expect(playersIn(anna, 'Blau')).toHaveCount(4)
+  return { anna, red, blue }
+}
+
+test('with twelve players, eight of them in team red, a 1920 × 1080 television stands all figures with nicknames on the podium of red on the left and of blue on the right, the test round in the middle between them, without scrolling', async ({
+  browser,
+}) => {
+  test.setTimeout(90_000)
+  const { anna, red, blue } = await twelvePlayersEightOfThemInRed(browser)
   await expectNicknamesOfARowOnOneLine(anna.getByRole('region', { name: 'Team Rot' }))
   await expectNicknamesOfARowOnOneLine(anna.getByRole('region', { name: 'Team Blau' }))
   const screen = await (await device(browser, TELEVISION)).newPage()
@@ -699,3 +713,202 @@ async function expectNoSoundControlOverRound(page: Page, scrolled: string) {
     }
   }
 }
+
+const TEAM_PLATES = { Rot: 'rgb(184, 24, 44)', Blau: 'rgb(15, 95, 166)' }
+
+async function expectTeamPlatesUnderTheFigures(
+  screen: Page,
+  points: Record<'Rot' | 'Blau', number>,
+) {
+  for (const team of ['Rot', 'Blau'] as const) {
+    const podium = screen.getByRole('region', { name: `Team ${team}` })
+    const desk = podium.getByTestId('podium-desk')
+    await expect(desk).toHaveCSS('background-color', TEAM_PLATES[team])
+    await expect(desk).toContainText(team)
+    await expect(desk).toContainText(`${points[team]}`)
+    const deskTop = (await desk.boundingBox())!.y
+    for (const figure of await podium.getByRole('img').all()) {
+      const { y, height } = (await figure.boundingBox())!
+      expect(y + height).toBeLessThanOrEqual(deskTop)
+    }
+  }
+}
+
+test('in Primetime the television stands a plate in the team colour with team name and score under the figures of each team in a round, the pause and the result', async ({
+  browser,
+}) => {
+  const anna = await phone(browser)
+  const ben = await phone(browser)
+  const screen = await (await device(browser, TELEVISION)).newPage()
+  await openRoom(anna, 'Anna', 'Rot')
+  await followInvitation(ben, anna)
+  await joinRoom(ben, 'Ben', 'Blau')
+  await watch(screen, anna)
+  await addTestRound(anna, 30)
+  await addTestRound(anna, 30)
+  await anna.getByRole('button', { name: 'Abend starten' }).click()
+
+  await expect(screen.getByText('Runde 1 von 2', { exact: true })).toBeVisible()
+  await expectTeamPlatesUnderTheFigures(screen, { Rot: 0, Blau: 0 })
+
+  await ben.getByRole('button', { name: 'Buzzer' }).click()
+  await expect(screen.getByRole('region', { name: 'Als Nächstes' })).toBeVisible()
+  await expectTeamPlatesUnderTheFigures(screen, { Rot: 0, Blau: 30 })
+
+  await anna.getByRole('button', { name: 'Nächste Runde starten' }).click()
+  await expect(screen.getByText('Runde 2 von 2', { exact: true })).toBeVisible()
+  await anna.getByRole('button', { name: 'Buzzer' }).click()
+  await expect(screen.getByRole('heading', { name: 'Unentschieden' })).toBeVisible()
+  await expectTeamPlatesUnderTheFigures(screen, { Rot: 30, Blau: 30 })
+})
+
+const TEAM_RED_GLOW = /^rgb\(255, 77, 77\) 0px 0px /
+
+for (const look of ['Primetime', 'Comic-Pop'] as const) {
+  test(`in ${look} the television ${look === 'Primetime' ? 'lets' : 'does not let'} the name of Anna, who stands at the front of the survey board for team red, shine in the colour of her team, and never those of her teammates`, async ({
+    browser,
+  }) => {
+    const anna = await phone(browser)
+    const carla = await phone(browser)
+    const ben = await phone(browser)
+    const screen = await (await device(browser, TELEVISION)).newPage()
+    await openRoom(anna, 'Anna', 'Rot')
+    if (look === 'Comic-Pop') await chooseLook(anna, look)
+    await followInvitation(carla, anna)
+    await joinRoom(carla, 'Carla', 'Rot')
+    await followInvitation(ben, anna)
+    await joinRoom(ben, 'Ben', 'Blau')
+    await expect(playersIn(anna, 'Rot')).toHaveText(['Anna', 'Carla'])
+    await watch(screen, anna)
+    await addSurveyBoard(anna, { questions: 1, boardSize: 3, stealEnabled: false })
+    await anna.getByRole('button', { name: 'Abend starten' }).click()
+    await expect(anna.getByText('Vorne: Anna (Rot) gegen Ben (Blau)')).toBeVisible()
+
+    const nameOf = (nickname: string) =>
+      playersIn(screen, 'Rot').filter({ hasText: new RegExp(`^${nickname}$`) })
+    if (look === 'Primetime') {
+      await expect(nameOf('Anna')).toHaveCSS('background-color', TEAM_PLATES.Rot)
+      await expect(nameOf('Anna')).toHaveCSS('box-shadow', TEAM_RED_GLOW)
+    } else {
+      await expect(nameOf('Anna')).not.toHaveCSS('background-color', TEAM_PLATES.Rot)
+    }
+    await expect(nameOf('Carla')).not.toHaveCSS('background-color', TEAM_PLATES.Rot)
+    await expect(nameOf('Carla')).not.toHaveCSS('box-shadow', TEAM_RED_GLOW)
+  })
+}
+
+const GOLD = 'rgb(243, 210, 122)'
+const NIGHT = 'rgb(6, 9, 32)'
+
+test('in Primetime the head bar of a 1920 × 1080 television shows in its middle the second of five rounds and below it the survey board, and on its right the room code on a gold and black plate', async ({
+  browser,
+}) => {
+  test.setTimeout(90_000)
+  const anna = await phone(browser)
+  const ben = await phone(browser)
+  const screen = await (await device(browser, TELEVISION)).newPage()
+  await openRoom(anna, 'Anna', 'Rot')
+  await followInvitation(ben, anna)
+  await joinRoom(ben, 'Ben', 'Blau')
+  await watch(screen, anna)
+  const code = (await roomCode(anna).textContent())!
+  await addTestRound(anna, 30)
+  await addSurveyBoard(anna, { questions: 1, boardSize: 3, stealEnabled: false })
+  for (let round = 3; round <= 5; round++) {
+    await addTestRound(anna, 30)
+  }
+  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await ben.getByRole('button', { name: 'Buzzer' }).click()
+  await anna.getByRole('button', { name: 'Nächste Runde starten' }).click()
+
+  const bar = screen.getByTestId('broadcast-bar')
+  const round = bar.getByText('Runde 2 von 5', { exact: true })
+  const roundType = bar.getByText('Umfragebrett', { exact: true })
+  await expect(round).toBeVisible()
+  await expect(roundType).toBeVisible()
+  await expect(roundStartBandOf(screen)).toBeHidden({ timeout: 10_000 })
+  const roundBox = (await round.boundingBox())!
+  const roundTypeBox = (await roundType.boundingBox())!
+  expect(roundTypeBox.y).toBeGreaterThanOrEqual(roundBox.y + roundBox.height)
+  for (const centred of [roundBox, roundTypeBox]) {
+    expect(Math.abs(centred.x + centred.width / 2 - 960)).toBeLessThanOrEqual(40)
+  }
+  const plate = bar.getByRole('region', { name: 'Raum-Code' })
+  await expect(plate).toContainText(code)
+  const codeBox = (await plate.boundingBox())!
+  expect(codeBox.x).toBeGreaterThan(roundTypeBox.x + roundTypeBox.width)
+  expect(codeBox.x + codeBox.width).toBeGreaterThan(1920 - 80)
+  await expect(plate.getByText('Raum', { exact: true })).toHaveCSS('background-color', GOLD)
+  await expect(plate.getByText(code)).toHaveCSS('background-color', NIGHT)
+  await expectAllInViewWithoutScrolling(screen, 'Punktestand', 'Runde', 'Raum-Code')
+  await expectTextContrastOfAtLeast4_5(screen)
+})
+
+test('in Primetime the head bar of a 1920 × 1080 television with twelve players, eight of them in team red, covers no figure, no team plate and nothing of the round, and nothing needs scrolling', async ({
+  browser,
+}) => {
+  test.setTimeout(90_000)
+  const { anna } = await twelvePlayersEightOfThemInRed(browser)
+  const screen = await (await device(browser, TELEVISION)).newPage()
+  await watch(screen, anna)
+  await addTestRound(anna, 30)
+
+  await anna.getByRole('button', { name: 'Abend starten' }).click()
+
+  const bar = screen.getByTestId('broadcast-bar')
+  await expect(bar.getByText('Runde 1 von 1', { exact: true })).toBeVisible()
+  await expect(roundStartBandOf(screen)).toBeHidden()
+  const barBox = (await bar.boundingBox())!
+  const covered = [
+    ...(await scoreboardOf(screen).getByRole('img').all()),
+    ...(await screen.getByTestId('podium-desk').all()),
+    screen.getByTestId('round-view'),
+  ]
+  for (const piece of covered) {
+    expect(overlap(barBox, (await piece.boundingBox())!)).toBe(false)
+  }
+  await expectAllInViewWithoutScrolling(screen, 'Team Rot', 'Team Blau', 'Runde', 'Raum-Code')
+})
+
+const CODE_PLATE = 'rgb(29, 42, 140)'
+
+test('in Primetime the lobby on a 1920 × 1080 television stands each character of the room code on a plate of its own below the steps to join, which screen readers read as one word, with every text in 4.5 to 1 contrast', async ({
+  browser,
+}) => {
+  const anna = await phone(browser)
+  const ben = await phone(browser)
+  const screen = await (await device(browser, TELEVISION)).newPage()
+  await openRoom(anna, 'Anna', 'Rot')
+  await followInvitation(ben, anna)
+  await joinRoom(ben, 'Ben', 'Blau')
+  const code = (await roomCode(anna).textContent())!
+
+  await watch(screen, anna)
+
+  const invitation = screen.getByRole('region', { name: 'Einladung' })
+  const plates = invitation.getByTestId('code-plate')
+  await expect(plates).toHaveText([...code])
+  const steps = invitation.getByRole('list', { name: 'So geht’s' })
+  await expect(steps.getByRole('listitem')).toHaveText([
+    /Handy zücken$/,
+    /Seite öffnen$/,
+    /Code eingeben$/,
+  ])
+  const stepsBox = (await steps.boundingBox())!
+  const plateBoxes = []
+  for (const plate of await plates.all()) {
+    await expect(plate).toHaveCSS('background-color', CODE_PLATE)
+    plateBoxes.push((await plate.boundingBox())!)
+  }
+  for (const [place, plateBox] of plateBoxes.entries()) {
+    expect(plateBox.y).toBeGreaterThanOrEqual(stepsBox.y + stepsBox.height)
+    if (place > 0) {
+      const before = plateBoxes[place - 1]
+      expect(plateBox.x).toBeGreaterThan(before.x + before.width)
+    }
+  }
+  expect(await invitation.ariaSnapshot()).toContain(`- paragraph: ${code}\n`)
+  await expect(invitation).toContainText((await invitationLink(anna).textContent())!)
+  await expectAllInViewWithoutScrolling(screen, 'Einladung', 'Team Rot', 'Team Blau')
+  await expectTextContrastOfAtLeast4_5(screen)
+})

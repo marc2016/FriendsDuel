@@ -85,3 +85,32 @@ test('an evening with one round of the survey board from the playlist to the res
     await expect(scoreboardOf(page)).toHaveText(/Rot\s*[1-9]\d*.*Blau\s*0/)
   }
 })
+
+test('in Primetime the phone shows the board in two columns and the buzzer large below it, above the team, within a 390 × 844 phone', async ({
+  browser,
+}) => {
+  const viewport = { width: 390, height: 844 }
+  const anna = await phone(browser, { viewport })
+  const ben = await phone(browser, { viewport })
+  await openRoom(anna, 'Anna', 'Rot')
+  await followInvitation(ben, anna)
+  await joinRoom(ben, 'Ben', 'Blau')
+  await expect(playersIn(anna, 'Blau')).toHaveText(['Ben'])
+  await addSurveyBoard(anna, { questions: 1, boardSize: 6, stealEnabled: false })
+  await anna.getByRole('button', { name: 'Abend starten' }).click()
+
+  const slots = boardOn(anna).getByRole('listitem')
+  await expect(slots).toHaveCount(6)
+  const first = (await slots.nth(0).boundingBox())!
+  const fourth = (await slots.nth(3).boundingBox())!
+  expect(fourth.y).toBeCloseTo(first.y, 0)
+  expect(fourth.x).toBeGreaterThan(first.x + first.width / 2)
+
+  const buzzer = anna.getByRole('button', { name: 'Buzzer' })
+  await expect(buzzer).toBeInViewport({ ratio: 1 })
+  const buzzerBox = (await buzzer.boundingBox())!
+  expect(buzzerBox.width).toBeGreaterThanOrEqual(200)
+  expect(buzzerBox.y).toBeGreaterThan(fourth.y)
+  const team = (await anna.getByText('Anna', { exact: true }).last().boundingBox())!
+  expect(team.y).toBeGreaterThan(buzzerBox.y + buzzerBox.height)
+})

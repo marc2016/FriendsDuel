@@ -3,6 +3,7 @@ import { EntrancesContext, NO_ENTRANCES } from '@/connection/entrances'
 import { PreviousScoresContext } from '@/connection/previousScores'
 import { ShowMomentsContext } from '@/connection/showMoments'
 import type { PlayerView, TeamView } from '@/generated/messages'
+import { TEAM_COLOURS } from '@/lib/teamColours'
 import { ANY_AVATAR } from '@/test/rooms'
 import { TeamPodium } from './TeamPodium'
 
@@ -92,6 +93,36 @@ describe('TeamPodium', () => {
 
     expect(within(seatOf('Cleo')).getByTestId('podium-spotlight')).toBeInTheDocument()
     expect(within(seatOf('Anna')).queryByTestId('podium-spotlight')).toBeNull()
+  })
+
+  it('lets the name of Anna, who stands at the front for team red, shine in the colour of her team, but not those of her teammates', () => {
+    render(<TeamPodium team={red(player('Anna'), player('Carla'))} size="tv" spotlit={['Anna']} />)
+
+    expect(within(seatOf('Anna')).getByTestId('nickname')).toHaveAttribute('data-spotlit')
+    expect(within(seatOf('Carla')).getByTestId('nickname')).not.toHaveAttribute('data-spotlit')
+    expect(screen.getByRole('region', { name: 'Team Rot' })).toHaveClass(TEAM_COLOURS.RED.team)
+  })
+
+  it.each([undefined, { team: 'RED', name: 'Rot', points: 120 } as const])(
+    'stands the figures on a riser between them and the desk that screen readers skip, with score %o',
+    (score) => {
+      render(<TeamPodium team={red(player('Anna'))} size="tv" score={score} />)
+
+      const riser = screen.getByTestId('podium-riser')
+      expect(riser).toHaveAttribute('aria-hidden', 'true')
+      expect(screen.getByRole('list').compareDocumentPosition(riser)).toBe(
+        Node.DOCUMENT_POSITION_FOLLOWING,
+      )
+      expect(riser.compareDocumentPosition(screen.getByTestId('podium-desk'))).toBe(
+        Node.DOCUMENT_POSITION_FOLLOWING,
+      )
+    },
+  )
+
+  it('names its team, so that the look can colour the desk and a shining name', () => {
+    render(<TeamPodium team={red(player('Anna'))} size="tv" />)
+
+    expect(screen.getByRole('region', { name: 'Team Rot' })).toHaveAttribute('data-team', 'RED')
   })
 
   it('shows the faces its figures make as the game goes on', () => {

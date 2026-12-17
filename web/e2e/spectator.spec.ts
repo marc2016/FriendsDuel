@@ -741,6 +741,7 @@ test('in Primetime the television stands a plate in the team colour with team na
   const ben = await phone(browser)
   const screen = await (await device(browser, TELEVISION)).newPage()
   await openRoom(anna, 'Anna', 'Rot')
+  await chooseLook(anna, 'Primetime')
   await followInvitation(ben, anna)
   await joinRoom(ben, 'Ben', 'Blau')
   await watch(screen, anna)
@@ -773,7 +774,7 @@ for (const look of ['Primetime', 'Comic-Pop'] as const) {
     const ben = await phone(browser)
     const screen = await (await device(browser, TELEVISION)).newPage()
     await openRoom(anna, 'Anna', 'Rot')
-    if (look === 'Comic-Pop') await chooseLook(anna, look)
+    await chooseLook(anna, look)
     await followInvitation(carla, anna)
     await joinRoom(carla, 'Carla', 'Rot')
     await followInvitation(ben, anna)
@@ -808,6 +809,7 @@ test('in Primetime the head bar of a 1920 × 1080 television shows in its middle
   const ben = await phone(browser)
   const screen = await (await device(browser, TELEVISION)).newPage()
   await openRoom(anna, 'Anna', 'Rot')
+  await chooseLook(anna, 'Primetime')
   await followInvitation(ben, anna)
   await joinRoom(ben, 'Ben', 'Blau')
   await watch(screen, anna)
@@ -879,6 +881,7 @@ test('in Primetime the lobby on a 1920 × 1080 television stands each character 
   const ben = await phone(browser)
   const screen = await (await device(browser, TELEVISION)).newPage()
   await openRoom(anna, 'Anna', 'Rot')
+  await chooseLook(anna, 'Primetime')
   await followInvitation(ben, anna)
   await joinRoom(ben, 'Ben', 'Blau')
   const code = (await roomCode(anna).textContent())!
@@ -907,7 +910,8 @@ test('in Primetime the lobby on a 1920 × 1080 television stands each character 
       expect(plateBox.x).toBeGreaterThan(before.x + before.width)
     }
   }
-  expect(await invitation.ariaSnapshot()).toContain(`- paragraph: ${code}\n`)
+  // The snapshot quotes a code that YAML would read as something else, a number such as 45837.
+  expect(await invitation.ariaSnapshot()).toMatch(new RegExp(`- paragraph: "?${code}"?\\n`))
   await expect(invitation).toContainText((await invitationLink(anna).textContent())!)
   await expectAllInViewWithoutScrolling(screen, 'Einladung', 'Team Rot', 'Team Blau')
   await expectTextContrastOfAtLeast4_5(screen)

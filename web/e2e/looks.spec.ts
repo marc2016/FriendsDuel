@@ -88,18 +88,35 @@ function lookVariablesOf(page: Page, look?: string | null) {
   )
 }
 
-test('Primetime fills the whole set of look variables, with or without the look named on the page', async ({
+test('Pixel, the default look, fills the whole set of look variables, with or without the look named on the page', async ({
   page,
 }) => {
   await page.goto('/')
 
   const withoutLook = await lookVariablesOf(page, null)
-  const withPrimetime = await lookVariablesOf(page, 'primetime')
+  const withPixel = await lookVariablesOf(page, 'pixel')
 
   for (const name of LOOK_VARIABLES) {
     expect(withoutLook[name], name).not.toBe('')
   }
-  expect(withPrimetime).toEqual(withoutLook)
+  expect(withPixel).toEqual(withoutLook)
+})
+
+test('Primetime and Comic-Pop fill the whole set of look variables with values of their own', async ({
+  page,
+}) => {
+  await page.goto('/')
+
+  const withPixel = await lookVariablesOf(page, 'pixel')
+  for (const look of ['primetime', 'comic-pop']) {
+    const shown = await lookVariablesOf(page, look)
+    for (const name of LOOK_VARIABLES) {
+      expect(shown[name], `${look} ${name}`).not.toBe('')
+    }
+    for (const name of ['--background', '--font-display', '--frame-width']) {
+      expect(shown[name], `${look} ${name}`).not.toBe(withPixel[name])
+    }
+  }
 })
 
 test('Comic-Pop fills the whole set of look variables with values of its own', async ({ page }) => {
@@ -129,21 +146,21 @@ test('outside the variables of a look and the classes of its backdrop, the shado
   expect(lines.filter((line) => FIXED_COLOUR.test(line))).toEqual([])
 })
 
-async function expectToShowPrimetime(page: Page) {
+async function expectToShowPixel(page: Page) {
   const shown = await lookVariablesOf(page)
-  expect(shown).toEqual(await lookVariablesOf(page, 'primetime'))
+  expect(shown).toEqual(await lookVariablesOf(page, 'pixel'))
 }
 
-test('the start page shows Primetime', async ({ page }) => {
+test('the start page shows Pixel', async ({ page }) => {
   await page.goto('/')
   await expect(page.getByRole('button', { name: 'Raum eröffnen' })).toBeVisible()
 
-  await expectToShowPrimetime(page)
+  await expectToShowPixel(page)
 })
 
-test('the site admin area shows Primetime', async ({ page }) => {
+test('the site admin area shows Pixel', async ({ page }) => {
   await page.goto('/admin')
   await expect(page.getByLabel('Geheimnis')).toBeVisible()
 
-  await expectToShowPrimetime(page)
+  await expectToShowPixel(page)
 })

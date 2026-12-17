@@ -64,7 +64,7 @@ test('when the room admin chooses Comic-Pop, the television and two phones show 
   await watch(screen, anna)
   await expect(playersIn(screen, 'Blau')).toHaveText(['Ben'])
   for (const page of [anna, ben, screen]) {
-    await expect(rootOf(page)).toHaveAttribute('data-look', 'primetime')
+    await expect(rootOf(page)).toHaveAttribute('data-look', 'pixel')
     await markAsNotReloaded(page)
   }
 
@@ -94,7 +94,7 @@ test('a phone that joins a room in Comic-Pop later shows Comic-Pop from the join
   await expect(rootOf(ben)).toHaveAttribute('data-look', 'comic-pop')
 })
 
-test('a phone that lost its connection in Primetime shows Comic-Pop chosen meanwhile once it is back', async ({
+test('a phone that lost its connection in Pixel shows Comic-Pop chosen meanwhile once it is back', async ({
   browser,
 }) => {
   const anna = await phone(browser)
@@ -106,7 +106,7 @@ test('a phone that lost its connection in Primetime shows Comic-Pop chosen meanw
   await expect(playersIn(anna, 'Blau')).toHaveText(['Ben'])
   await connectionOfBen.cut()
   await chooseLook(anna, 'Comic-Pop')
-  await expect(rootOf(ben)).toHaveAttribute('data-look', 'primetime')
+  await expect(rootOf(ben)).toHaveAttribute('data-look', 'pixel')
 
   connectionOfBen.restore()
 
@@ -261,6 +261,7 @@ test('when the room admin changes the look, a figure keeps its shape, parts and 
 }) => {
   const anna = await phone(browser)
   await openRoom(anna, 'Anna', 'Rot')
+  await chooseLook(anna, 'Primetime')
   const figure = figureIn(anna, 'Rot', 'Anna')
   await expect(figure).toBeVisible()
   const inPrimetime = await drawingOf(figure)

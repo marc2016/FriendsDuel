@@ -43,6 +43,7 @@ const SMALL_PHONE = { viewport: { width: 360, height: 640 } }
 
 type Look = { name: LookName; frameTop: string }
 const LOOKS: Look[] = [
+  { name: 'Pixel', frameTop: '#a99cff' },
   { name: 'Primetime', frameTop: '#f6dd8e' },
   { name: 'Comic-Pop', frameTop: '#111111' },
 ]
@@ -78,7 +79,7 @@ async function playEveningOfSurveyBoardAndPosters(
   await addSurveyBoard(anna, { questions: 1, boardSize: 3, stealEnabled: false })
   await addPosterRound(anna, { posterCount: 1, secondsUntilSharp: 60 })
   await playOnlyWesternsWithHelpFromTheStart(anna, 1)
-  if (look.name !== 'Primetime') {
+  if (look.name !== 'Pixel') {
     await chooseLook(anna, look.name)
   }
   for (const page of [anna, ben, screen]) {

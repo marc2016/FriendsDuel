@@ -1931,14 +1931,23 @@ class RoomTest {
   }
 
   @Test
-  void aNewRoomHasTheLookPrimetime() {
+  void aNewRoomHasTheLookPixel() {
     Room room = Room.openedBy("ABCDE", ANNA, Team.RED);
 
-    assertThat(room.look()).isEqualTo(RoomLook.PRIMETIME);
+    assertThat(room.look()).isEqualTo(RoomLook.PIXEL);
   }
 
   @Test
-  void theRoomAdminChoosesComicPopForARoomInPrimetime() {
+  void theRoomAdminChoosesPrimetimeForARoomInPixel() {
+    Room room = Room.openedBy("ABCDE", ANNA, Team.RED);
+
+    Room inPrimetime = room.withLookSetBy(ANNA, RoomLook.PRIMETIME);
+
+    assertThat(inPrimetime.look()).isEqualTo(RoomLook.PRIMETIME);
+  }
+
+  @Test
+  void theRoomAdminChoosesComicPopForARoomInPixel() {
     Room room = Room.openedBy("ABCDE", ANNA, Team.RED);
 
     Room inComicPop = room.withLookSetBy(ANNA, RoomLook.COMIC_POP);
@@ -1947,13 +1956,13 @@ class RoomTest {
   }
 
   @Test
-  void aPlayerWithoutTheRoleRoomAdminCannotChangeTheLookAndPrimetimeStays() {
+  void aPlayerWithoutTheRoleRoomAdminCannotChangeTheLookAndPixelStays() {
     Room room = Room.openedBy("ABCDE", ANNA, Team.RED).joinedBy(BEN, Team.BLUE);
 
     assertThatThrownBy(() -> room.withLookSetBy(BEN, RoomLook.COMIC_POP))
         .isInstanceOf(RejectionException.class)
         .hasMessage("Das darf nur der Raum-Admin.");
-    assertThat(room.look()).isEqualTo(RoomLook.PRIMETIME);
+    assertThat(room.look()).isEqualTo(RoomLook.PIXEL);
   }
 
   @Test

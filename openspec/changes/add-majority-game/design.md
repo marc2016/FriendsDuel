@@ -32,7 +32,7 @@ Siehe proposal.md – Why und die Specs `majority-round` und `majority-catalog` 
 |---|---|
 | `MajorityGameRoundType` | `id()` `majorityGame`, `name()` „Mehrheit gewinnt“. `offered()` nur, solange der Katalog mindestens ein Paket nennt. Holt beim `start` die Fragen aus dem Katalog und meldet sie als gestellt. |
 | `MajorityGameSettings` | Record `(questions, pack, secondsToAnswer, points)` mit den Grenzen der Spec im Konstruktor und deutschen Meldungen. `pack` ist `null` für alle Pakete. |
-| `MajorityGameChoices` | Die Pakete für das Formular. `checkSettings` lehnt ein Paket ab, das es in der Tabelle der Pakete nicht gibt; ein Paket ohne auswählbare Frage bleibt gültig. |
+| `MajorityGameChoices` | Alle Pakete aus `allPacks()` für das Formular; eines ohne auswählbare Frage zeigt das Formular als „(keine Fragen)“, damit ein so eingestellter Eintrag einen Wert der Auswahl behält. `checkSettings` lehnt ein Paket ab, das `allPacks()` nicht nennt. |
 | `MajorityGame` | Zustand: die Fragen der Runde vollständig mit wahrscheinlichen Antworten (nur auf dem Server), Nummer der laufenden Frage, Phase, die Antworten der laufenden Frage mit Zeitpunkt, die Teams aus `RoundStart`, die entfernten Spieler und die Punkte je Team bisher. |
 | `MajorityPhase` | Versiegelt: `Answering(timeLimit)`, `Revealing(timeLimit, groups, selectedGroup)` und `Over` (JSON-Namen `answering`, `revealing`, `over`). `Revealing` trägt ein `TimeLimit`, damit der Rahmen „Gleich geht es weiter“ mit Restzeit zeigt. |
 | `MajorityAnswerText` | Normalisierung einer Antwort, siehe Entscheidung 2. |
@@ -64,11 +64,11 @@ Das Zusammenlegen nutzt `ACCEPT_ANSWER`, weil es die vorhandene Aktion nur für 
 
 `AnswerGrouping` arbeitet in drei Schritten:
 
-1. **Katalog:** Jede Antwort wird mit Text und Formen der wahrscheinlichen Antworten verglichen, erst exakt nach Normalisierung, dann mit Tippfehlern: Abstand 1 (Damerau-Levenshtein) ab 5 Zeichen, Abstand 2 ab 10 Zeichen. Passt eine Antwort gleich gut zu zwei wahrscheinlichen Antworten, gilt sie als nicht erkannt. Erkannte Antworten bilden je wahrscheinliche Antwort eine Gruppe mit deren Text als Namen.
+1. **Katalog:** Jede Antwort wird mit Text und Formen der wahrscheinlichen Antworten verglichen, erst exakt nach Normalisierung, dann über die Pluralregel aus Schritt 2 (Antwort gleich Text oder Form plus Endung oder umgekehrt), dann mit Tippfehlern: Abstand 1 (Damerau-Levenshtein) ab 5 Zeichen, Abstand 2 ab 10 Zeichen, gemessen an der Länge der normalisierten Form des Katalogs. Passt eine Antwort gleich gut zu zwei wahrscheinlichen Antworten, gilt sie als nicht erkannt. Erkannte Antworten bilden je wahrscheinliche Antwort eine Gruppe mit deren Text als Namen.
 2. **Übrige Antworten:** Zwei nicht erkannte Antworten gehören zusammen, wenn ihre Normalform gleich ist oder die eine gleich der anderen plus einer Pluralendung (`e`, `n`, `en`, `er`, `s`, `nen`) ist und der kürzere Teil mindestens 3 Zeichen hat. Die Gruppen entstehen als Zusammenhangskomponenten dieser Beziehung. Der Name ist die häufigste getippte Form, bei Gleichstand die zuerst abgeschickte.
 3. **Nummern und Reihenfolge:** Jede Gruppe bekommt bei der Auflösung eine feste Nummer, die beim Zusammenlegen nicht neu vergeben wird. Die Sicht ordnet nach Größe, bei gleicher Größe nach der frühesten Antwort.
 
-Die wahrscheinlichen Antworten verlassen den Server nie; die Sicht nennt nur Gruppennamen, die auch eine getippte Antwort hat.
+Die wahrscheinlichen Antworten stehen in keiner Sicht vor der Auflösung; danach erscheinen nur die Namen der Gruppen, in denen jemand steht.
 
 ### 3. Wertung
 
@@ -113,7 +113,7 @@ Am Tisch und online laufen dieselben Bausteine. Das Handy zeigt immer die ganze 
 |---|---|
 | `MajorityPack`, `MajorityQuestion`, `LikelyAnswer` | Records: Paket mit Kennung, Anzeigenamen und Zahl auswählbarer Fragen; Frage mit Kennung, Paket, Text, Schwierigkeit und wahrscheinlichen Antworten mit Text, Anteil und Formen. |
 | `MajorityQuestionRules` | Prüft eine Frage nach „Gültige Mehrheitsfrage“ und „Keine doppelten Formen in einer Frage“ und nennt die Verstöße; für Letzteres nutzt sie `MajorityAnswerText`. |
-| `MajorityCatalog` | Schnittstelle: `packs()`, `pick(Optional<String> pack, int count, Set<String> excluded)`, `markAsked(String id)`. |
+| `MajorityCatalog` | Schnittstelle: `packs()` nach der Spec „Pakete“, `allPacks()` mit allen Paketen der Tabelle samt Zahl auswählbarer Fragen (auch 0), `pick(Optional<String> pack, int count, Set<String> excluded)`, `markAsked(String id)`. |
 | `PostgresMajorityCatalog` | Umsetzung in `de.friendsduel.storage` nach dem Muster von `PostgresQuestionCatalog`. |
 
 Die Reihenfolge der Auswahl ist dieselbe wie beim Fragenkatalog. `QuestionSelection` wird dafür generisch über Kennung, Gruppe und Nutzung, ohne Verhalten zu ändern. Das Schätzduell (#24) braucht dasselbe; wer zuerst umgesetzt wird, macht `QuestionSelection` generisch, der andere nutzt es.
@@ -133,7 +133,7 @@ Die Reihenfolge der Pakete ist „Alltag & Zuhause“, „Essen, Trinken & Feier
 | Ebene | Gegenstand | Infrastruktur |
 |---|---|---|
 | Unit | `MajorityAnswerText`, `AnswerGrouping` (Katalog, Tippfehler, mehrdeutige Treffer, Plural, Namen, Reihenfolge), `MajorityScoring` mit allen Szenarien der Wertung, `MajorityQuestionRules` | keine |
-| Unit | `MajorityGameRoundType`: Ablauf über `handle` mit festen Zeitpunkten, Zusammenlegen, `allows`, `checkInput`, `viewFor` je Empfänger (nichts Verdecktes vor der Auflösung, nie die wahrscheinlichen Antworten), Effekte, Speichern und Lesen des Zustands mit Jackson | Katalog als Testdouble |
+| Unit | `MajorityGameRoundType`: Ablauf über `handle` mit festen Zeitpunkten, Zusammenlegen, `allows`, `checkInput`, `viewFor` je Empfänger (nichts Verdecktes vor der Auflösung, die wahrscheinlichen Antworten nur als Namen gefüllter Gruppen nach der Auflösung), Effekte, Speichern und Lesen des Zustands mit Jackson | Katalog als Testdouble |
 | Daten | Alle Fragen der geprüften Pakete sind gültig, und jede Form einer Frage wird von `AnswerGrouping` ihrer eigenen wahrscheinlichen Antwort zugeordnet | die Pakete als Testdaten |
 | Datenbank | `PostgresMajorityCatalog`: Startbestand, Pakete, Schalten, ungültige Zeilen, Auswahl, Vermerk über Neustart | `TestDatabase.migratedDataSource()`, `ArtificialTime` |
 | Raum | Eine Runde im Raum mit Anhalten, Entfernen, spätem Beitritt, Zusammenlegen nur durch den Raum-Admin und Neustart | bestehende Raum-Tests der Plattform als Vorbild |

@@ -105,7 +105,7 @@ Das System SHALL zu Beginn jeder Frage allen Spielern, die an der Runde teilnehm
 - **AND** sie darf weiter antworten
 
 ### Requirement: Gleiche Antworten werden zusammengefasst
-Das System SHALL zwei Antworten derselben Antwortgruppe zuordnen, wenn sie ohne Rücksicht auf Groß- und Kleinschreibung, Umlaute und ihre Umschreibung, Akzente, Satzzeichen, Leerzeichen und einen führenden Artikel gleich sind, wenn beide derselben wahrscheinlichen Antwort des Katalogs entsprechen oder wenn sie sich nur durch eine Pluralendung unterscheiden. Kleine Tippfehler in längeren Wörtern SHALL beim Abgleich mit dem Katalog übergangen werden.
+Das System SHALL zwei Antworten derselben Antwortgruppe zuordnen, wenn sie ohne Rücksicht auf Groß- und Kleinschreibung, Umlaute und ihre Umschreibung, Akzente, Satzzeichen, Leerzeichen und einen führenden Artikel gleich sind, wenn beide derselben wahrscheinlichen Antwort des Katalogs entsprechen oder wenn sie sich nur durch eine Pluralendung unterscheiden, auch gegenüber Text und Formen des Katalogs. Kleine Tippfehler in längeren Wörtern SHALL beim Abgleich mit dem Katalog übergangen werden.
 
 #### Scenario: Schreibweise und Artikel
 - **GIVEN** die Kühlschrank-Frage wird aufgelöst
@@ -214,7 +214,7 @@ Das System SHALL dem Raum-Admin während der Auflösung erlauben, eine Antwortgr
 - **THEN** ist das nicht mehr möglich, und die Punkte der ersten Frage bleiben
 
 ### Requirement: Antworten bleiben verdeckt
-Das System MUST die Antwort eines Spielers vor der Auflösung keinem anderen Teilnehmer, auch nicht dem Raum-Admin, seinem eigenen Team oder einer Zuschaueransicht übermitteln. Die wahrscheinlichen Antworten des Katalogs MUST kein Gerät erreichen, der Text einer Frage erst mit ihrem Beginn. Vor der Auflösung SHALL für alle sichtbar sein, wer schon geantwortet hat.
+Das System MUST die Antwort eines Spielers vor der Auflösung keinem anderen Teilnehmer, auch nicht dem Raum-Admin, seinem eigenen Team oder einer Zuschaueransicht übermitteln. Die wahrscheinlichen Antworten des Katalogs MUST vor der Auflösung kein Gerät erreichen und danach nur als Namen von Antwortgruppen, in denen jemand steht; der Text einer Frage erst mit ihrem Beginn. Vor der Auflösung SHALL für alle sichtbar sein, wer schon geantwortet hat.
 
 #### Scenario: Daten der Mitspieler
 - **GIVEN** Anna hat „Milch“ geantwortet, und die Zeit läuft noch

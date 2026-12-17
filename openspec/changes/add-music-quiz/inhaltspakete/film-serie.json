@@ -1,0 +1,1247 @@
+{
+  "pack": "film-serie",
+  "name": "Film- & Serienmusik",
+  "language": "de",
+  "reviewed": false,
+  "description": "Filmsongs, Titelmelodien und Serienthemen; bei Instrumentalstücken zählt der Name des Films oder der Serie als Titel.",
+  "songs": [
+    {
+      "id": "mus-fs-0001",
+      "title": "My Heart Will Go On",
+      "artist": "Céline Dion",
+      "year": 1997,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Céline Dion\" track:\"My Heart Will Go On\""
+      }
+    },
+    {
+      "id": "mus-fs-0002",
+      "title": "I Will Always Love You",
+      "artist": "Whitney Houston",
+      "year": 1992,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [
+        "I Will Always Love You (Dolly Parton)"
+      ],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Whitney Houston\" track:\"I Will Always Love You\""
+      },
+      "uncertain": "Dolly Parton sang das Original 1974; gemeint ist die Fassung aus „Bodyguard“."
+    },
+    {
+      "id": "mus-fs-0003",
+      "title": "(Everything I Do) I Do It for You",
+      "artist": "Bryan Adams",
+      "year": 1991,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "I Do It for You",
+        "Everything I Do"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Bryan Adams\" track:\"(Everything I Do) I Do It for You\""
+      }
+    },
+    {
+      "id": "mus-fs-0004",
+      "title": "Take My Breath Away",
+      "artist": "Berlin",
+      "year": 1986,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Berlin\" track:\"Take My Breath Away\""
+      }
+    },
+    {
+      "id": "mus-fs-0005",
+      "title": "Danger Zone",
+      "artist": "Kenny Loggins",
+      "year": 1986,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Kenny Loggins\" track:\"Danger Zone\""
+      }
+    },
+    {
+      "id": "mus-fs-0006",
+      "title": "(I've Had) The Time of My Life",
+      "artist": "Bill Medley & Jennifer Warnes",
+      "year": 1987,
+      "difficulty": "leicht",
+      "acceptedTitles": [
+        "The Time of My Life",
+        "Time of My Life"
+      ],
+      "acceptedArtists": [
+        "Bill Medley",
+        "Jennifer Warnes"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Bill Medley & Jennifer Warnes\" track:\"(I've Had) The Time of My Life\""
+      }
+    },
+    {
+      "id": "mus-fs-0007",
+      "title": "She's Like the Wind",
+      "artist": "Patrick Swayze",
+      "year": 1987,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Patrick Swayze\" track:\"She's Like the Wind\""
+      }
+    },
+    {
+      "id": "mus-fs-0008",
+      "title": "I Don't Want to Miss a Thing",
+      "artist": "Aerosmith",
+      "year": 1998,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Aerosmith\" track:\"I Don't Want to Miss a Thing\""
+      }
+    },
+    {
+      "id": "mus-fs-0009",
+      "title": "Skyfall",
+      "artist": "Adele",
+      "year": 2012,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Adele\" track:\"Skyfall\""
+      }
+    },
+    {
+      "id": "mus-fs-0010",
+      "title": "Let It Go",
+      "artist": "Idina Menzel",
+      "year": 2013,
+      "difficulty": "leicht",
+      "acceptedTitles": [
+        "Lass jetzt los"
+      ],
+      "acceptedArtists": [],
+      "confusions": [
+        "Let It Be"
+      ],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Idina Menzel\" track:\"Let It Go\""
+      }
+    },
+    {
+      "id": "mus-fs-0011",
+      "title": "Circle of Life",
+      "artist": "Elton John",
+      "year": 1994,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "Der ewige Kreis"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Elton John\" track:\"Circle of Life\""
+      }
+    },
+    {
+      "id": "mus-fs-0012",
+      "title": "Can You Feel the Love Tonight",
+      "artist": "Elton John",
+      "year": 1994,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "Kann es wirklich Liebe sein"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Elton John\" track:\"Can You Feel the Love Tonight\""
+      }
+    },
+    {
+      "id": "mus-fs-0013",
+      "title": "Shallow",
+      "artist": "Lady Gaga & Bradley Cooper",
+      "year": 2018,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Lady Gaga"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Lady Gaga & Bradley Cooper\" track:\"Shallow\""
+      }
+    },
+    {
+      "id": "mus-fs-0014",
+      "title": "Men in Black",
+      "artist": "Will Smith",
+      "year": 1997,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Will Smith\" track:\"Men in Black\""
+      }
+    },
+    {
+      "id": "mus-fs-0015",
+      "title": "Ghostbusters",
+      "artist": "Ray Parker Jr.",
+      "year": 1984,
+      "difficulty": "leicht",
+      "acceptedTitles": [
+        "Who You Gonna Call"
+      ],
+      "acceptedArtists": [
+        "Ray Parker Junior"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Ray Parker Jr.\" track:\"Ghostbusters\""
+      }
+    },
+    {
+      "id": "mus-fs-0016",
+      "title": "Axel F",
+      "artist": "Harold Faltermeyer",
+      "year": 1984,
+      "difficulty": "leicht",
+      "acceptedTitles": [
+        "Beverly Hills Cop"
+      ],
+      "acceptedArtists": [],
+      "confusions": [
+        "Crazy Frog"
+      ],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Harold Faltermeyer\" track:\"Axel F\""
+      },
+      "uncertain": "Die Fassung von Crazy Frog (2005) ist ebenfalls bekannt; gemeint ist das Original."
+    },
+    {
+      "id": "mus-fs-0017",
+      "title": "Footloose",
+      "artist": "Kenny Loggins",
+      "year": 1984,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Kenny Loggins\" track:\"Footloose\""
+      }
+    },
+    {
+      "id": "mus-fs-0018",
+      "title": "Flashdance... What a Feeling",
+      "artist": "Irene Cara",
+      "year": 1983,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "What a Feeling",
+        "Flashdance"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Irene Cara\" track:\"Flashdance... What a Feeling\""
+      }
+    },
+    {
+      "id": "mus-fs-0019",
+      "title": "Stayin' Alive",
+      "artist": "Bee Gees",
+      "year": 1977,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "Staying Alive"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Bee Gees\" track:\"Stayin' Alive\""
+      }
+    },
+    {
+      "id": "mus-fs-0020",
+      "title": "You're the One That I Want",
+      "artist": "John Travolta & Olivia Newton-John",
+      "year": 1978,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "John Travolta",
+        "Olivia Newton-John"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"John Travolta & Olivia Newton-John\" track:\"You're the One That I Want\""
+      }
+    },
+    {
+      "id": "mus-fs-0021",
+      "title": "Summer Nights",
+      "artist": "John Travolta & Olivia Newton-John",
+      "year": 1978,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "John Travolta",
+        "Olivia Newton-John"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"John Travolta & Olivia Newton-John\" track:\"Summer Nights\""
+      }
+    },
+    {
+      "id": "mus-fs-0022",
+      "title": "Mrs. Robinson",
+      "artist": "Simon & Garfunkel",
+      "year": 1968,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Simon & Garfunkel\" track:\"Mrs. Robinson\""
+      }
+    },
+    {
+      "id": "mus-fs-0023",
+      "title": "Unchained Melody",
+      "artist": "The Righteous Brothers",
+      "year": 1965,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Righteous Brothers"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"The Righteous Brothers\" track:\"Unchained Melody\""
+      }
+    },
+    {
+      "id": "mus-fs-0024",
+      "title": "Oh, Pretty Woman",
+      "artist": "Roy Orbison",
+      "year": 1964,
+      "difficulty": "leicht",
+      "acceptedTitles": [
+        "Pretty Woman"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Roy Orbison\" track:\"Oh, Pretty Woman\""
+      }
+    },
+    {
+      "id": "mus-fs-0025",
+      "title": "It Must Have Been Love",
+      "artist": "Roxette",
+      "year": 1990,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Roxette\" track:\"It Must Have Been Love\""
+      },
+      "uncertain": "Erstmals 1987 als Weihnachtslied erschienen; das Jahr gilt der Fassung aus „Pretty Woman“."
+    },
+    {
+      "id": "mus-fs-0026",
+      "title": "Mission: Impossible Theme",
+      "artist": "Lalo Schifrin",
+      "year": 1967,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "Mission Impossible"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Lalo Schifrin\" track:\"Mission: Impossible Theme\""
+      }
+    },
+    {
+      "id": "mus-fs-0027",
+      "title": "The Imperial March (Darth Vader's Theme)",
+      "artist": "John Williams",
+      "year": 1980,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "The Imperial March",
+        "Imperial March",
+        "Imperialer Marsch",
+        "Darth Vader",
+        "Star Wars"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"John Williams\" track:\"The Imperial March (Darth Vader's Theme)\""
+      }
+    },
+    {
+      "id": "mus-fs-0028",
+      "title": "Star Wars (Main Title)",
+      "artist": "John Williams",
+      "year": 1977,
+      "difficulty": "leicht",
+      "acceptedTitles": [
+        "Star Wars",
+        "Krieg der Sterne"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"John Williams\" track:\"Star Wars (Main Title)\""
+      }
+    },
+    {
+      "id": "mus-fs-0029",
+      "title": "Hedwig's Theme",
+      "artist": "John Williams",
+      "year": 2001,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "Harry Potter",
+        "Hedwigs Thema"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"John Williams\" track:\"Hedwig's Theme\""
+      }
+    },
+    {
+      "id": "mus-fs-0030",
+      "title": "He's a Pirate",
+      "artist": "Klaus Badelt",
+      "year": 2003,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "Fluch der Karibik",
+        "Pirates of the Caribbean"
+      ],
+      "acceptedArtists": [
+        "Hans Zimmer"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Klaus Badelt\" track:\"He's a Pirate\""
+      }
+    },
+    {
+      "id": "mus-fs-0031",
+      "title": "Time",
+      "artist": "Hans Zimmer",
+      "year": 2010,
+      "difficulty": "schwer",
+      "acceptedTitles": [
+        "Inception"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Hans Zimmer\" track:\"Time\""
+      }
+    },
+    {
+      "id": "mus-fs-0032",
+      "title": "Jaws (Main Title)",
+      "artist": "John Williams",
+      "year": 1975,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "Jaws",
+        "Der weiße Hai"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"John Williams\" track:\"Jaws (Main Title)\""
+      }
+    },
+    {
+      "id": "mus-fs-0033",
+      "title": "Gonna Fly Now",
+      "artist": "Bill Conti",
+      "year": 1976,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "Rocky"
+      ],
+      "acceptedArtists": [],
+      "confusions": [
+        "Eye of the Tiger"
+      ],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Bill Conti\" track:\"Gonna Fly Now\""
+      },
+      "uncertain": "Soundtrack 1976, Single 1977; Jahr in der Durchsicht prüfen."
+    },
+    {
+      "id": "mus-fs-0034",
+      "title": "The Pink Panther Theme",
+      "artist": "Henry Mancini",
+      "year": 1963,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "Der rosarote Panther",
+        "Pink Panther"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Henry Mancini\" track:\"The Pink Panther Theme\""
+      }
+    },
+    {
+      "id": "mus-fs-0035",
+      "title": "James Bond Theme",
+      "artist": "John Barry Orchestra",
+      "year": 1962,
+      "difficulty": "leicht",
+      "acceptedTitles": [
+        "James Bond",
+        "James Bond 007"
+      ],
+      "acceptedArtists": [
+        "Monty Norman",
+        "John Barry"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"John Barry Orchestra\" track:\"James Bond Theme\""
+      }
+    },
+    {
+      "id": "mus-fs-0036",
+      "title": "Goldfinger",
+      "artist": "Shirley Bassey",
+      "year": 1964,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Shirley Bassey\" track:\"Goldfinger\""
+      }
+    },
+    {
+      "id": "mus-fs-0037",
+      "title": "Live and Let Die",
+      "artist": "Paul McCartney & Wings",
+      "year": 1973,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Wings",
+        "Paul McCartney"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Paul McCartney & Wings\" track:\"Live and Let Die\""
+      }
+    },
+    {
+      "id": "mus-fs-0038",
+      "title": "A View to a Kill",
+      "artist": "Duran Duran",
+      "year": 1985,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Duran Duran\" track:\"A View to a Kill\""
+      }
+    },
+    {
+      "id": "mus-fs-0039",
+      "title": "GoldenEye",
+      "artist": "Tina Turner",
+      "year": 1995,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Tina Turner\" track:\"GoldenEye\""
+      }
+    },
+    {
+      "id": "mus-fs-0040",
+      "title": "Writing's on the Wall",
+      "artist": "Sam Smith",
+      "year": 2015,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Sam Smith\" track:\"Writing's on the Wall\""
+      }
+    },
+    {
+      "id": "mus-fs-0041",
+      "title": "No Time to Die",
+      "artist": "Billie Eilish",
+      "year": 2020,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Billie Eilish\" track:\"No Time to Die\""
+      }
+    },
+    {
+      "id": "mus-fs-0042",
+      "title": "City of Stars",
+      "artist": "Ryan Gosling & Emma Stone",
+      "year": 2016,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Ryan Gosling",
+        "Emma Stone"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Ryan Gosling & Emma Stone\" track:\"City of Stars\""
+      }
+    },
+    {
+      "id": "mus-fs-0043",
+      "title": "This Is Me",
+      "artist": "Keala Settle",
+      "year": 2017,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Keala Settle\" track:\"This Is Me\""
+      }
+    },
+    {
+      "id": "mus-fs-0044",
+      "title": "A Whole New World",
+      "artist": "Peabo Bryson & Regina Belle",
+      "year": 1992,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "In meiner Welt"
+      ],
+      "acceptedArtists": [
+        "Brad Kane",
+        "Lea Salonga",
+        "Peabo Bryson",
+        "Regina Belle"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Peabo Bryson & Regina Belle\" track:\"A Whole New World\""
+      },
+      "uncertain": "Es gibt die Filmfassung (Brad Kane und Lea Salonga) und die Popfassung; in der Durchsicht die gefundene Aufnahme prüfen."
+    },
+    {
+      "id": "mus-fs-0045",
+      "title": "Beauty and the Beast",
+      "artist": "Céline Dion & Peabo Bryson",
+      "year": 1991,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "Die Schöne und das Biest"
+      ],
+      "acceptedArtists": [
+        "Celine Dion",
+        "Peabo Bryson"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Céline Dion & Peabo Bryson\" track:\"Beauty and the Beast\""
+      }
+    },
+    {
+      "id": "mus-fs-0046",
+      "title": "I'll Be There for You",
+      "artist": "The Rembrandts",
+      "year": 1995,
+      "difficulty": "leicht",
+      "acceptedTitles": [
+        "Friends"
+      ],
+      "acceptedArtists": [
+        "Rembrandts"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"The Rembrandts\" track:\"I'll Be There for You\""
+      }
+    },
+    {
+      "id": "mus-fs-0047",
+      "title": "Main Title (Game of Thrones)",
+      "artist": "Ramin Djawadi",
+      "year": 2011,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "Main Title",
+        "Game of Thrones"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Ramin Djawadi\" track:\"Main Title (Game of Thrones)\""
+      }
+    },
+    {
+      "id": "mus-fs-0048",
+      "title": "The Simpsons Main Title Theme",
+      "artist": "Danny Elfman",
+      "year": 1989,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "Die Simpsons",
+        "The Simpsons"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Danny Elfman\" track:\"The Simpsons Main Title Theme\""
+      },
+      "uncertain": "Erscheinungsjahr in der Durchsicht prüfen (Serienstart Dezember 1989)."
+    },
+    {
+      "id": "mus-fs-0049",
+      "title": "Twin Peaks Theme",
+      "artist": "Angelo Badalamenti",
+      "year": 1990,
+      "difficulty": "schwer",
+      "acceptedTitles": [
+        "Twin Peaks",
+        "Falling"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Angelo Badalamenti\" track:\"Twin Peaks Theme\""
+      }
+    },
+    {
+      "id": "mus-fs-0050",
+      "title": "Knight Rider Theme",
+      "artist": "Stu Phillips",
+      "year": 1982,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "Knight Rider"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Stu Phillips\" track:\"Knight Rider Theme\""
+      }
+    },
+    {
+      "id": "mus-fs-0051",
+      "title": "Miami Vice Theme",
+      "artist": "Jan Hammer",
+      "year": 1985,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "Miami Vice"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Jan Hammer\" track:\"Miami Vice Theme\""
+      },
+      "uncertain": "Serienstart 1984, Single 1985; Jahr in der Durchsicht prüfen."
+    },
+    {
+      "id": "mus-fs-0052",
+      "title": "Crockett's Theme",
+      "artist": "Jan Hammer",
+      "year": 1987,
+      "difficulty": "schwer",
+      "acceptedTitles": [
+        "Miami Vice"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Jan Hammer\" track:\"Crockett's Theme\""
+      }
+    },
+    {
+      "id": "mus-fs-0053",
+      "title": "Tatort",
+      "artist": "Klaus Doldinger",
+      "year": 1970,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "Tatort-Titelmelodie"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Klaus Doldinger\" track:\"Tatort\""
+      }
+    },
+    {
+      "id": "mus-fs-0054",
+      "title": "Biene Maja",
+      "artist": "Karel Gott",
+      "year": 1976,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "Die Biene Maja"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Karel Gott\" track:\"Biene Maja\""
+      },
+      "uncertain": "Erscheinungsjahr in der Durchsicht prüfen."
+    },
+    {
+      "id": "mus-fs-0055",
+      "title": "Heidi",
+      "artist": "Gitti & Erika",
+      "year": 1977,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "Heidi, Heidi"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Gitti & Erika\" track:\"Heidi\""
+      },
+      "uncertain": "Erscheinungsjahr in der Durchsicht prüfen."
+    },
+    {
+      "id": "mus-fs-0056",
+      "title": "The X-Files",
+      "artist": "Mark Snow",
+      "year": 1993,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "Akte X",
+        "X-Files"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Mark Snow\" track:\"The X-Files\""
+      }
+    },
+    {
+      "id": "mus-fs-0057",
+      "title": "Stranger Things",
+      "artist": "Kyle Dixon & Michael Stein",
+      "year": 2016,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Kyle Dixon",
+        "Michael Stein"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Kyle Dixon & Michael Stein\" track:\"Stranger Things\""
+      }
+    },
+    {
+      "id": "mus-fs-0058",
+      "title": "Raiders March",
+      "artist": "John Williams",
+      "year": 1981,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "Indiana Jones"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"John Williams\" track:\"Raiders March\""
+      }
+    },
+    {
+      "id": "mus-fs-0059",
+      "title": "Back to the Future",
+      "artist": "Alan Silvestri",
+      "year": 1985,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "Zurück in die Zukunft"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Alan Silvestri\" track:\"Back to the Future\""
+      }
+    },
+    {
+      "id": "mus-fs-0060",
+      "title": "Chariots of Fire",
+      "artist": "Vangelis",
+      "year": 1981,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "Die Stunde des Siegers"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Vangelis\" track:\"Chariots of Fire\""
+      }
+    },
+    {
+      "id": "mus-fs-0061",
+      "title": "Feather Theme",
+      "artist": "Alan Silvestri",
+      "year": 1994,
+      "difficulty": "schwer",
+      "acceptedTitles": [
+        "Forrest Gump"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Alan Silvestri\" track:\"Feather Theme\""
+      }
+    },
+    {
+      "id": "mus-fs-0062",
+      "title": "Concerning the Hobbits",
+      "artist": "Howard Shore",
+      "year": 2001,
+      "difficulty": "schwer",
+      "acceptedTitles": [
+        "Der Herr der Ringe",
+        "Herr der Ringe",
+        "Lord of the Rings"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Howard Shore\" track:\"Concerning the Hobbits\""
+      }
+    },
+    {
+      "id": "mus-fs-0063",
+      "title": "Now We Are Free",
+      "artist": "Hans Zimmer & Lisa Gerrard",
+      "year": 2000,
+      "difficulty": "schwer",
+      "acceptedTitles": [
+        "Gladiator"
+      ],
+      "acceptedArtists": [
+        "Hans Zimmer",
+        "Lisa Gerrard"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Hans Zimmer & Lisa Gerrard\" track:\"Now We Are Free\""
+      }
+    },
+    {
+      "id": "mus-fs-0064",
+      "title": "The Good, the Bad and the Ugly",
+      "artist": "Ennio Morricone",
+      "year": 1966,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "Zwei glorreiche Halunken"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Ennio Morricone\" track:\"The Good, the Bad and the Ugly\""
+      }
+    },
+    {
+      "id": "mus-fs-0065",
+      "title": "Man with a Harmonica",
+      "artist": "Ennio Morricone",
+      "year": 1968,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "Spiel mir das Lied vom Tod",
+        "Once Upon a Time in the West"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Ennio Morricone\" track:\"Man with a Harmonica\""
+      }
+    },
+    {
+      "id": "mus-fs-0066",
+      "title": "Tubular Bells",
+      "artist": "Mike Oldfield",
+      "year": 1973,
+      "difficulty": "schwer",
+      "acceptedTitles": [
+        "Der Exorzist"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Mike Oldfield\" track:\"Tubular Bells\""
+      }
+    },
+    {
+      "id": "mus-fs-0067",
+      "title": "Misirlou",
+      "artist": "Dick Dale",
+      "year": 1962,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "Pulp Fiction"
+      ],
+      "acceptedArtists": [
+        "Dick Dale and His Del-Tones"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Dick Dale\" track:\"Misirlou\""
+      }
+    },
+    {
+      "id": "mus-fs-0068",
+      "title": "You Never Can Tell",
+      "artist": "Chuck Berry",
+      "year": 1964,
+      "difficulty": "schwer",
+      "acceptedTitles": [
+        "C'est la vie"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Chuck Berry\" track:\"You Never Can Tell\""
+      }
+    },
+    {
+      "id": "mus-fs-0069",
+      "title": "Stuck in the Middle with You",
+      "artist": "Stealers Wheel",
+      "year": 1972,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Stealers Wheel\" track:\"Stuck in the Middle with You\""
+      }
+    },
+    {
+      "id": "mus-fs-0070",
+      "title": "Everybody Needs Somebody to Love",
+      "artist": "The Blues Brothers",
+      "year": 1980,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Blues Brothers"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"The Blues Brothers\" track:\"Everybody Needs Somebody to Love\""
+      }
+    },
+    {
+      "id": "mus-fs-0071",
+      "title": "Jurassic Park Theme",
+      "artist": "John Williams",
+      "year": 1993,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "Jurassic Park"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"John Williams\" track:\"Jurassic Park Theme\""
+      }
+    }
+  ]
+}

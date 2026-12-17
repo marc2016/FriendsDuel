@@ -1,0 +1,1620 @@
+{
+  "pack": "klassiker",
+  "name": "Klassiker der 50er bis 70er",
+  "language": "de",
+  "reviewed": false,
+  "description": "Rock 'n' Roll, Beat, Soul, Disco und Rock bis 1979.",
+  "songs": [
+    {
+      "id": "mus-kl-0001",
+      "title": "Bohemian Rhapsody",
+      "artist": "Queen",
+      "year": 1975,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Queen\" track:\"Bohemian Rhapsody\""
+      }
+    },
+    {
+      "id": "mus-kl-0002",
+      "title": "We Will Rock You",
+      "artist": "Queen",
+      "year": 1977,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Queen\" track:\"We Will Rock You\""
+      }
+    },
+    {
+      "id": "mus-kl-0003",
+      "title": "We Are the Champions",
+      "artist": "Queen",
+      "year": 1977,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Queen\" track:\"We Are the Champions\""
+      }
+    },
+    {
+      "id": "mus-kl-0004",
+      "title": "Don't Stop Me Now",
+      "artist": "Queen",
+      "year": 1978,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Queen\" track:\"Don't Stop Me Now\""
+      }
+    },
+    {
+      "id": "mus-kl-0005",
+      "title": "Hotel California",
+      "artist": "Eagles",
+      "year": 1976,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "The Eagles"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Eagles\" track:\"Hotel California\""
+      }
+    },
+    {
+      "id": "mus-kl-0006",
+      "title": "Stairway to Heaven",
+      "artist": "Led Zeppelin",
+      "year": 1971,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Led Zeppelin\" track:\"Stairway to Heaven\""
+      }
+    },
+    {
+      "id": "mus-kl-0007",
+      "title": "Smoke on the Water",
+      "artist": "Deep Purple",
+      "year": 1972,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Deep Purple\" track:\"Smoke on the Water\""
+      }
+    },
+    {
+      "id": "mus-kl-0008",
+      "title": "Highway to Hell",
+      "artist": "AC/DC",
+      "year": 1979,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"AC/DC\" track:\"Highway to Hell\""
+      }
+    },
+    {
+      "id": "mus-kl-0009",
+      "title": "Born to Be Wild",
+      "artist": "Steppenwolf",
+      "year": 1968,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Steppenwolf\" track:\"Born to Be Wild\""
+      }
+    },
+    {
+      "id": "mus-kl-0010",
+      "title": "(I Can't Get No) Satisfaction",
+      "artist": "The Rolling Stones",
+      "year": 1965,
+      "difficulty": "leicht",
+      "acceptedTitles": [
+        "Satisfaction"
+      ],
+      "acceptedArtists": [
+        "Rolling Stones",
+        "Stones"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"The Rolling Stones\" track:\"(I Can't Get No) Satisfaction\""
+      }
+    },
+    {
+      "id": "mus-kl-0011",
+      "title": "Paint It Black",
+      "artist": "The Rolling Stones",
+      "year": 1966,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Rolling Stones",
+        "Stones"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"The Rolling Stones\" track:\"Paint It Black\""
+      }
+    },
+    {
+      "id": "mus-kl-0012",
+      "title": "Angie",
+      "artist": "The Rolling Stones",
+      "year": 1973,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Rolling Stones",
+        "Stones"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"The Rolling Stones\" track:\"Angie\""
+      }
+    },
+    {
+      "id": "mus-kl-0013",
+      "title": "Sympathy for the Devil",
+      "artist": "The Rolling Stones",
+      "year": 1968,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Rolling Stones",
+        "Stones"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"The Rolling Stones\" track:\"Sympathy for the Devil\""
+      }
+    },
+    {
+      "id": "mus-kl-0014",
+      "title": "Yesterday",
+      "artist": "The Beatles",
+      "year": 1965,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Beatles"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"The Beatles\" track:\"Yesterday\""
+      }
+    },
+    {
+      "id": "mus-kl-0015",
+      "title": "Hey Jude",
+      "artist": "The Beatles",
+      "year": 1968,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Beatles"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"The Beatles\" track:\"Hey Jude\""
+      }
+    },
+    {
+      "id": "mus-kl-0016",
+      "title": "Let It Be",
+      "artist": "The Beatles",
+      "year": 1970,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Beatles"
+      ],
+      "confusions": [
+        "Let It Go"
+      ],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"The Beatles\" track:\"Let It Be\""
+      }
+    },
+    {
+      "id": "mus-kl-0017",
+      "title": "Help!",
+      "artist": "The Beatles",
+      "year": 1965,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Beatles"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"The Beatles\" track:\"Help!\""
+      }
+    },
+    {
+      "id": "mus-kl-0018",
+      "title": "Yellow Submarine",
+      "artist": "The Beatles",
+      "year": 1966,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Beatles"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"The Beatles\" track:\"Yellow Submarine\""
+      }
+    },
+    {
+      "id": "mus-kl-0019",
+      "title": "Here Comes the Sun",
+      "artist": "The Beatles",
+      "year": 1969,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Beatles"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"The Beatles\" track:\"Here Comes the Sun\""
+      }
+    },
+    {
+      "id": "mus-kl-0020",
+      "title": "Twist and Shout",
+      "artist": "The Beatles",
+      "year": 1963,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Beatles"
+      ],
+      "confusions": [
+        "Twist and Shout (The Isley Brothers)"
+      ],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"The Beatles\" track:\"Twist and Shout\""
+      }
+    },
+    {
+      "id": "mus-kl-0021",
+      "title": "Imagine",
+      "artist": "John Lennon",
+      "year": 1971,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"John Lennon\" track:\"Imagine\""
+      }
+    },
+    {
+      "id": "mus-kl-0022",
+      "title": "Dancing Queen",
+      "artist": "ABBA",
+      "year": 1976,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"ABBA\" track:\"Dancing Queen\""
+      }
+    },
+    {
+      "id": "mus-kl-0023",
+      "title": "Mamma Mia",
+      "artist": "ABBA",
+      "year": 1975,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"ABBA\" track:\"Mamma Mia\""
+      }
+    },
+    {
+      "id": "mus-kl-0024",
+      "title": "Waterloo",
+      "artist": "ABBA",
+      "year": 1974,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"ABBA\" track:\"Waterloo\""
+      }
+    },
+    {
+      "id": "mus-kl-0025",
+      "title": "Take a Chance on Me",
+      "artist": "ABBA",
+      "year": 1977,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"ABBA\" track:\"Take a Chance on Me\""
+      }
+    },
+    {
+      "id": "mus-kl-0026",
+      "title": "Gimme! Gimme! Gimme! (A Man After Midnight)",
+      "artist": "ABBA",
+      "year": 1979,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "Gimme! Gimme! Gimme!"
+      ],
+      "acceptedArtists": [],
+      "confusions": [
+        "Hung Up"
+      ],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"ABBA\" track:\"Gimme! Gimme! Gimme! (A Man After Midnight)\""
+      }
+    },
+    {
+      "id": "mus-kl-0027",
+      "title": "How Deep Is Your Love",
+      "artist": "Bee Gees",
+      "year": 1977,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Bee Gees\" track:\"How Deep Is Your Love\""
+      }
+    },
+    {
+      "id": "mus-kl-0028",
+      "title": "Le Freak",
+      "artist": "Chic",
+      "year": 1978,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Chic\" track:\"Le Freak\""
+      }
+    },
+    {
+      "id": "mus-kl-0029",
+      "title": "I Will Survive",
+      "artist": "Gloria Gaynor",
+      "year": 1978,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Gloria Gaynor\" track:\"I Will Survive\""
+      }
+    },
+    {
+      "id": "mus-kl-0030",
+      "title": "Y.M.C.A.",
+      "artist": "Village People",
+      "year": 1978,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Village People\" track:\"Y.M.C.A.\""
+      }
+    },
+    {
+      "id": "mus-kl-0031",
+      "title": "In the Navy",
+      "artist": "Village People",
+      "year": 1979,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Village People\" track:\"In the Navy\""
+      }
+    },
+    {
+      "id": "mus-kl-0032",
+      "title": "Daddy Cool",
+      "artist": "Boney M.",
+      "year": 1976,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Boney M.\" track:\"Daddy Cool\""
+      }
+    },
+    {
+      "id": "mus-kl-0033",
+      "title": "Rivers of Babylon",
+      "artist": "Boney M.",
+      "year": 1978,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Boney M.\" track:\"Rivers of Babylon\""
+      }
+    },
+    {
+      "id": "mus-kl-0034",
+      "title": "Rasputin",
+      "artist": "Boney M.",
+      "year": 1978,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Boney M.\" track:\"Rasputin\""
+      }
+    },
+    {
+      "id": "mus-kl-0035",
+      "title": "Sunny",
+      "artist": "Boney M.",
+      "year": 1976,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [
+        "Sunny (Bobby Hebb)"
+      ],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Boney M.\" track:\"Sunny\""
+      },
+      "uncertain": "Bobby Hebb sang das Original 1966; gemeint ist die Fassung von Boney M."
+    },
+    {
+      "id": "mus-kl-0036",
+      "title": "Ma Baker",
+      "artist": "Boney M.",
+      "year": 1977,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Boney M.\" track:\"Ma Baker\""
+      }
+    },
+    {
+      "id": "mus-kl-0037",
+      "title": "Hot Stuff",
+      "artist": "Donna Summer",
+      "year": 1979,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Donna Summer\" track:\"Hot Stuff\""
+      }
+    },
+    {
+      "id": "mus-kl-0038",
+      "title": "I Feel Love",
+      "artist": "Donna Summer",
+      "year": 1977,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Donna Summer\" track:\"I Feel Love\""
+      }
+    },
+    {
+      "id": "mus-kl-0039",
+      "title": "September",
+      "artist": "Earth, Wind & Fire",
+      "year": 1978,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Earth Wind and Fire"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Earth, Wind & Fire\" track:\"September\""
+      }
+    },
+    {
+      "id": "mus-kl-0040",
+      "title": "Boogie Wonderland",
+      "artist": "Earth, Wind & Fire",
+      "year": 1979,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Earth Wind and Fire"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Earth, Wind & Fire\" track:\"Boogie Wonderland\""
+      }
+    },
+    {
+      "id": "mus-kl-0041",
+      "title": "Superstition",
+      "artist": "Stevie Wonder",
+      "year": 1972,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Stevie Wonder\" track:\"Superstition\""
+      }
+    },
+    {
+      "id": "mus-kl-0042",
+      "title": "Sir Duke",
+      "artist": "Stevie Wonder",
+      "year": 1976,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Stevie Wonder\" track:\"Sir Duke\""
+      }
+    },
+    {
+      "id": "mus-kl-0043",
+      "title": "Respect",
+      "artist": "Aretha Franklin",
+      "year": 1967,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [
+        "Respect (Otis Redding)"
+      ],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Aretha Franklin\" track:\"Respect\""
+      }
+    },
+    {
+      "id": "mus-kl-0044",
+      "title": "Think",
+      "artist": "Aretha Franklin",
+      "year": 1968,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Aretha Franklin\" track:\"Think\""
+      }
+    },
+    {
+      "id": "mus-kl-0045",
+      "title": "My Girl",
+      "artist": "The Temptations",
+      "year": 1964,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Temptations"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"The Temptations\" track:\"My Girl\""
+      }
+    },
+    {
+      "id": "mus-kl-0046",
+      "title": "Ain't No Mountain High Enough",
+      "artist": "Marvin Gaye & Tammi Terrell",
+      "year": 1967,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Marvin Gaye",
+        "Tammi Terrell"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Marvin Gaye & Tammi Terrell\" track:\"Ain't No Mountain High Enough\""
+      }
+    },
+    {
+      "id": "mus-kl-0047",
+      "title": "I Heard It Through the Grapevine",
+      "artist": "Marvin Gaye",
+      "year": 1968,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Marvin Gaye\" track:\"I Heard It Through the Grapevine\""
+      }
+    },
+    {
+      "id": "mus-kl-0048",
+      "title": "Stand by Me",
+      "artist": "Ben E. King",
+      "year": 1961,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Ben E. King\" track:\"Stand by Me\""
+      }
+    },
+    {
+      "id": "mus-kl-0049",
+      "title": "What a Wonderful World",
+      "artist": "Louis Armstrong",
+      "year": 1967,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Louis Armstrong\" track:\"What a Wonderful World\""
+      }
+    },
+    {
+      "id": "mus-kl-0050",
+      "title": "Like a Rolling Stone",
+      "artist": "Bob Dylan",
+      "year": 1965,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Bob Dylan\" track:\"Like a Rolling Stone\""
+      }
+    },
+    {
+      "id": "mus-kl-0051",
+      "title": "Blowin' in the Wind",
+      "artist": "Bob Dylan",
+      "year": 1963,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "Blowing in the Wind"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Bob Dylan\" track:\"Blowin' in the Wind\""
+      }
+    },
+    {
+      "id": "mus-kl-0052",
+      "title": "The Sound of Silence",
+      "artist": "Simon & Garfunkel",
+      "year": 1964,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "Sound of Silence"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Simon & Garfunkel\" track:\"The Sound of Silence\""
+      },
+      "uncertain": "Erstmals 1964 akustisch erschienen, die bekannte Fassung 1965; Jahr der gefundenen Aufnahme prüfen."
+    },
+    {
+      "id": "mus-kl-0053",
+      "title": "Bridge over Troubled Water",
+      "artist": "Simon & Garfunkel",
+      "year": 1970,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Simon & Garfunkel\" track:\"Bridge over Troubled Water\""
+      }
+    },
+    {
+      "id": "mus-kl-0054",
+      "title": "California Dreamin'",
+      "artist": "The Mamas & the Papas",
+      "year": 1965,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "California Dreaming"
+      ],
+      "acceptedArtists": [
+        "Mamas and Papas"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"The Mamas & the Papas\" track:\"California Dreamin'\""
+      }
+    },
+    {
+      "id": "mus-kl-0055",
+      "title": "Good Vibrations",
+      "artist": "The Beach Boys",
+      "year": 1966,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Beach Boys"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"The Beach Boys\" track:\"Good Vibrations\""
+      }
+    },
+    {
+      "id": "mus-kl-0056",
+      "title": "Surfin' U.S.A.",
+      "artist": "The Beach Boys",
+      "year": 1963,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "Surfing USA"
+      ],
+      "acceptedArtists": [
+        "Beach Boys"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"The Beach Boys\" track:\"Surfin' U.S.A.\""
+      }
+    },
+    {
+      "id": "mus-kl-0057",
+      "title": "The House of the Rising Sun",
+      "artist": "The Animals",
+      "year": 1964,
+      "difficulty": "leicht",
+      "acceptedTitles": [
+        "House of the Rising Sun"
+      ],
+      "acceptedArtists": [
+        "Animals"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"The Animals\" track:\"The House of the Rising Sun\""
+      }
+    },
+    {
+      "id": "mus-kl-0058",
+      "title": "Light My Fire",
+      "artist": "The Doors",
+      "year": 1967,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Doors"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"The Doors\" track:\"Light My Fire\""
+      }
+    },
+    {
+      "id": "mus-kl-0059",
+      "title": "Purple Haze",
+      "artist": "Jimi Hendrix",
+      "year": 1967,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "The Jimi Hendrix Experience"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Jimi Hendrix\" track:\"Purple Haze\""
+      }
+    },
+    {
+      "id": "mus-kl-0060",
+      "title": "Whole Lotta Love",
+      "artist": "Led Zeppelin",
+      "year": 1969,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Led Zeppelin\" track:\"Whole Lotta Love\""
+      }
+    },
+    {
+      "id": "mus-kl-0061",
+      "title": "Paranoid",
+      "artist": "Black Sabbath",
+      "year": 1970,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Black Sabbath\" track:\"Paranoid\""
+      }
+    },
+    {
+      "id": "mus-kl-0062",
+      "title": "Space Oddity",
+      "artist": "David Bowie",
+      "year": 1969,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "Ground Control to Major Tom"
+      ],
+      "acceptedArtists": [],
+      "confusions": [
+        "Major Tom (völlig losgelöst)"
+      ],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"David Bowie\" track:\"Space Oddity\""
+      }
+    },
+    {
+      "id": "mus-kl-0063",
+      "title": "\"Heroes\"",
+      "artist": "David Bowie",
+      "year": 1977,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"David Bowie\" track:\"Heroes\""
+      }
+    },
+    {
+      "id": "mus-kl-0064",
+      "title": "Wish You Were Here",
+      "artist": "Pink Floyd",
+      "year": 1975,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Pink Floyd\" track:\"Wish You Were Here\""
+      }
+    },
+    {
+      "id": "mus-kl-0065",
+      "title": "Another Brick in the Wall (Part 2)",
+      "artist": "Pink Floyd",
+      "year": 1979,
+      "difficulty": "leicht",
+      "acceptedTitles": [
+        "Another Brick in the Wall"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Pink Floyd\" track:\"Another Brick in the Wall (Part 2)\""
+      }
+    },
+    {
+      "id": "mus-kl-0066",
+      "title": "Money",
+      "artist": "Pink Floyd",
+      "year": 1973,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Pink Floyd\" track:\"Money\""
+      }
+    },
+    {
+      "id": "mus-kl-0067",
+      "title": "Born to Run",
+      "artist": "Bruce Springsteen",
+      "year": 1975,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Bruce Springsteen\" track:\"Born to Run\""
+      }
+    },
+    {
+      "id": "mus-kl-0068",
+      "title": "Sweet Home Alabama",
+      "artist": "Lynyrd Skynyrd",
+      "year": 1974,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Lynyrd Skynyrd\" track:\"Sweet Home Alabama\""
+      }
+    },
+    {
+      "id": "mus-kl-0069",
+      "title": "Free Bird",
+      "artist": "Lynyrd Skynyrd",
+      "year": 1973,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Lynyrd Skynyrd\" track:\"Free Bird\""
+      }
+    },
+    {
+      "id": "mus-kl-0070",
+      "title": "Go Your Own Way",
+      "artist": "Fleetwood Mac",
+      "year": 1976,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Fleetwood Mac\" track:\"Go Your Own Way\""
+      },
+      "uncertain": "Single Ende 1976, Album „Rumours“ 1977; Jahr in der Durchsicht prüfen."
+    },
+    {
+      "id": "mus-kl-0071",
+      "title": "Dreams",
+      "artist": "Fleetwood Mac",
+      "year": 1977,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Fleetwood Mac\" track:\"Dreams\""
+      }
+    },
+    {
+      "id": "mus-kl-0072",
+      "title": "Lola",
+      "artist": "The Kinks",
+      "year": 1970,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Kinks"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"The Kinks\" track:\"Lola\""
+      }
+    },
+    {
+      "id": "mus-kl-0073",
+      "title": "You Really Got Me",
+      "artist": "The Kinks",
+      "year": 1964,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Kinks"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"The Kinks\" track:\"You Really Got Me\""
+      }
+    },
+    {
+      "id": "mus-kl-0074",
+      "title": "My Generation",
+      "artist": "The Who",
+      "year": 1965,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Who"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"The Who\" track:\"My Generation\""
+      }
+    },
+    {
+      "id": "mus-kl-0075",
+      "title": "Baba O'Riley",
+      "artist": "The Who",
+      "year": 1971,
+      "difficulty": "schwer",
+      "acceptedTitles": [
+        "Teenage Wasteland"
+      ],
+      "acceptedArtists": [
+        "Who"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"The Who\" track:\"Baba O'Riley\""
+      }
+    },
+    {
+      "id": "mus-kl-0076",
+      "title": "Video Killed the Radio Star",
+      "artist": "The Buggles",
+      "year": 1979,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Buggles"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"The Buggles\" track:\"Video Killed the Radio Star\""
+      }
+    },
+    {
+      "id": "mus-kl-0077",
+      "title": "Heart of Glass",
+      "artist": "Blondie",
+      "year": 1978,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Blondie\" track:\"Heart of Glass\""
+      }
+    },
+    {
+      "id": "mus-kl-0078",
+      "title": "Roxanne",
+      "artist": "The Police",
+      "year": 1978,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Police",
+        "Sting"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"The Police\" track:\"Roxanne\""
+      }
+    },
+    {
+      "id": "mus-kl-0079",
+      "title": "Message in a Bottle",
+      "artist": "The Police",
+      "year": 1979,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Police",
+        "Sting"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"The Police\" track:\"Message in a Bottle\""
+      }
+    },
+    {
+      "id": "mus-kl-0080",
+      "title": "London Calling",
+      "artist": "The Clash",
+      "year": 1979,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Clash"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"The Clash\" track:\"London Calling\""
+      }
+    },
+    {
+      "id": "mus-kl-0081",
+      "title": "Jailhouse Rock",
+      "artist": "Elvis Presley",
+      "year": 1957,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Elvis"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Elvis Presley\" track:\"Jailhouse Rock\""
+      }
+    },
+    {
+      "id": "mus-kl-0082",
+      "title": "Suspicious Minds",
+      "artist": "Elvis Presley",
+      "year": 1969,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Elvis"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Elvis Presley\" track:\"Suspicious Minds\""
+      }
+    },
+    {
+      "id": "mus-kl-0083",
+      "title": "Can't Help Falling in Love",
+      "artist": "Elvis Presley",
+      "year": 1961,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Elvis"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Elvis Presley\" track:\"Can't Help Falling in Love\""
+      }
+    },
+    {
+      "id": "mus-kl-0084",
+      "title": "Johnny B. Goode",
+      "artist": "Chuck Berry",
+      "year": 1958,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Chuck Berry\" track:\"Johnny B. Goode\""
+      }
+    },
+    {
+      "id": "mus-kl-0085",
+      "title": "Rock Around the Clock",
+      "artist": "Bill Haley & His Comets",
+      "year": 1954,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Bill Haley"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Bill Haley & His Comets\" track:\"Rock Around the Clock\""
+      }
+    },
+    {
+      "id": "mus-kl-0086",
+      "title": "Great Balls of Fire",
+      "artist": "Jerry Lee Lewis",
+      "year": 1957,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Jerry Lee Lewis\" track:\"Great Balls of Fire\""
+      }
+    },
+    {
+      "id": "mus-kl-0087",
+      "title": "Tutti Frutti",
+      "artist": "Little Richard",
+      "year": 1955,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Little Richard\" track:\"Tutti Frutti\""
+      }
+    },
+    {
+      "id": "mus-kl-0088",
+      "title": "Rocket Man",
+      "artist": "Elton John",
+      "year": 1972,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "Rocket Man (I Think It's Going to Be a Long, Long Time)"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Elton John\" track:\"Rocket Man\""
+      }
+    },
+    {
+      "id": "mus-kl-0089",
+      "title": "Your Song",
+      "artist": "Elton John",
+      "year": 1970,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Elton John\" track:\"Your Song\""
+      }
+    },
+    {
+      "id": "mus-kl-0090",
+      "title": "Crocodile Rock",
+      "artist": "Elton John",
+      "year": 1972,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Elton John\" track:\"Crocodile Rock\""
+      }
+    },
+    {
+      "id": "mus-kl-0091",
+      "title": "Let's Stay Together",
+      "artist": "Al Green",
+      "year": 1971,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Al Green\" track:\"Let's Stay Together\""
+      }
+    },
+    {
+      "id": "mus-kl-0092",
+      "title": "Venus",
+      "artist": "Shocking Blue",
+      "year": 1969,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [
+        "Venus (Bananarama)"
+      ],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Shocking Blue\" track:\"Venus\""
+      }
+    },
+    {
+      "id": "mus-kl-0093",
+      "title": "Sugar, Sugar",
+      "artist": "The Archies",
+      "year": 1969,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Archies"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"The Archies\" track:\"Sugar, Sugar\""
+      }
+    },
+    {
+      "id": "mus-kl-0094",
+      "title": "Sailing",
+      "artist": "Rod Stewart",
+      "year": 1975,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Rod Stewart\" track:\"Sailing\""
+      }
+    },
+    {
+      "id": "mus-kl-0095",
+      "title": "Da Ya Think I'm Sexy?",
+      "artist": "Rod Stewart",
+      "year": 1978,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "Do You Think I'm Sexy"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Rod Stewart\" track:\"Da Ya Think I'm Sexy?\""
+      }
+    },
+    {
+      "id": "mus-kl-0096",
+      "title": "American Pie",
+      "artist": "Don McLean",
+      "year": 1971,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Don McLean\" track:\"American Pie\""
+      }
+    },
+    {
+      "id": "mus-kl-0097",
+      "title": "Layla",
+      "artist": "Derek and the Dominos",
+      "year": 1970,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Eric Clapton"
+      ],
+      "confusions": [
+        "Layla (DJ Robin & Schürze)"
+      ],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Derek and the Dominos\" track:\"Layla\""
+      }
+    },
+    {
+      "id": "mus-kl-0098",
+      "title": "Wonderful Tonight",
+      "artist": "Eric Clapton",
+      "year": 1977,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Eric Clapton\" track:\"Wonderful Tonight\""
+      }
+    },
+    {
+      "id": "mus-kl-0099",
+      "title": "Killing Me Softly with His Song",
+      "artist": "Roberta Flack",
+      "year": 1973,
+      "difficulty": "schwer",
+      "acceptedTitles": [
+        "Killing Me Softly"
+      ],
+      "acceptedArtists": [],
+      "confusions": [
+        "Killing Me Softly (Fugees)"
+      ],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Roberta Flack\" track:\"Killing Me Softly with His Song\""
+      }
+    }
+  ]
+}

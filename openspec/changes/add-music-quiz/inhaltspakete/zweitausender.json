@@ -1,0 +1,1765 @@
+{
+  "pack": "zweitausender",
+  "name": "Hits der 2000er & 2010er",
+  "language": "de",
+  "reviewed": false,
+  "description": "Internationale Hits von 2000 bis 2019.",
+  "songs": [
+    {
+      "id": "mus-00-0001",
+      "title": "Oops!... I Did It Again",
+      "artist": "Britney Spears",
+      "year": 2000,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Britney Spears\" track:\"Oops!... I Did It Again\""
+      }
+    },
+    {
+      "id": "mus-00-0002",
+      "title": "Toxic",
+      "artist": "Britney Spears",
+      "year": 2003,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Britney Spears\" track:\"Toxic\""
+      }
+    },
+    {
+      "id": "mus-00-0003",
+      "title": "Crazy in Love",
+      "artist": "Beyoncé feat. Jay-Z",
+      "year": 2003,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Beyoncé"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Beyoncé\" track:\"Crazy in Love\""
+      }
+    },
+    {
+      "id": "mus-00-0004",
+      "title": "Single Ladies (Put a Ring on It)",
+      "artist": "Beyoncé",
+      "year": 2008,
+      "difficulty": "leicht",
+      "acceptedTitles": [
+        "Single Ladies"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Beyoncé\" track:\"Single Ladies (Put a Ring on It)\""
+      }
+    },
+    {
+      "id": "mus-00-0005",
+      "title": "Halo",
+      "artist": "Beyoncé",
+      "year": 2008,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Beyoncé\" track:\"Halo\""
+      }
+    },
+    {
+      "id": "mus-00-0006",
+      "title": "Hey Ya!",
+      "artist": "Outkast",
+      "year": 2003,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Outkast\" track:\"Hey Ya!\""
+      }
+    },
+    {
+      "id": "mus-00-0007",
+      "title": "In da Club",
+      "artist": "50 Cent",
+      "year": 2003,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "In the Club"
+      ],
+      "acceptedArtists": [
+        "Fifty Cent"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"50 Cent\" track:\"In da Club\""
+      }
+    },
+    {
+      "id": "mus-00-0008",
+      "title": "Lose Yourself",
+      "artist": "Eminem",
+      "year": 2002,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Eminem\" track:\"Lose Yourself\""
+      }
+    },
+    {
+      "id": "mus-00-0009",
+      "title": "Without Me",
+      "artist": "Eminem",
+      "year": 2002,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Eminem\" track:\"Without Me\""
+      }
+    },
+    {
+      "id": "mus-00-0010",
+      "title": "The Real Slim Shady",
+      "artist": "Eminem",
+      "year": 2000,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Eminem\" track:\"The Real Slim Shady\""
+      }
+    },
+    {
+      "id": "mus-00-0011",
+      "title": "Hips Don't Lie",
+      "artist": "Shakira feat. Wyclef Jean",
+      "year": 2006,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Shakira"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Shakira\" track:\"Hips Don't Lie\""
+      }
+    },
+    {
+      "id": "mus-00-0012",
+      "title": "Whenever, Wherever",
+      "artist": "Shakira",
+      "year": 2001,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "Wherever Whenever"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Shakira\" track:\"Whenever, Wherever\""
+      }
+    },
+    {
+      "id": "mus-00-0013",
+      "title": "Waka Waka (This Time for Africa)",
+      "artist": "Shakira",
+      "year": 2010,
+      "difficulty": "leicht",
+      "acceptedTitles": [
+        "Waka Waka"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Shakira\" track:\"Waka Waka (This Time for Africa)\""
+      }
+    },
+    {
+      "id": "mus-00-0014",
+      "title": "Umbrella",
+      "artist": "Rihanna feat. Jay-Z",
+      "year": 2007,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Rihanna"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Rihanna\" track:\"Umbrella\""
+      }
+    },
+    {
+      "id": "mus-00-0015",
+      "title": "Diamonds",
+      "artist": "Rihanna",
+      "year": 2012,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Rihanna\" track:\"Diamonds\""
+      }
+    },
+    {
+      "id": "mus-00-0016",
+      "title": "We Found Love",
+      "artist": "Rihanna feat. Calvin Harris",
+      "year": 2011,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Rihanna"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Rihanna\" track:\"We Found Love\""
+      }
+    },
+    {
+      "id": "mus-00-0017",
+      "title": "Poker Face",
+      "artist": "Lady Gaga",
+      "year": 2008,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [
+        "Radio Ga Ga"
+      ],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Lady Gaga\" track:\"Poker Face\""
+      }
+    },
+    {
+      "id": "mus-00-0018",
+      "title": "Bad Romance",
+      "artist": "Lady Gaga",
+      "year": 2009,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Lady Gaga\" track:\"Bad Romance\""
+      }
+    },
+    {
+      "id": "mus-00-0019",
+      "title": "Just Dance",
+      "artist": "Lady Gaga",
+      "year": 2008,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Lady Gaga\" track:\"Just Dance\""
+      }
+    },
+    {
+      "id": "mus-00-0020",
+      "title": "Rolling in the Deep",
+      "artist": "Adele",
+      "year": 2010,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Adele\" track:\"Rolling in the Deep\""
+      }
+    },
+    {
+      "id": "mus-00-0021",
+      "title": "Someone like You",
+      "artist": "Adele",
+      "year": 2011,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Adele\" track:\"Someone like You\""
+      }
+    },
+    {
+      "id": "mus-00-0022",
+      "title": "Hello",
+      "artist": "Adele",
+      "year": 2015,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [
+        "Hello (Lionel Richie)"
+      ],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Adele\" track:\"Hello\""
+      }
+    },
+    {
+      "id": "mus-00-0023",
+      "title": "Viva la Vida",
+      "artist": "Coldplay",
+      "year": 2008,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Coldplay\" track:\"Viva la Vida\""
+      }
+    },
+    {
+      "id": "mus-00-0024",
+      "title": "Clocks",
+      "artist": "Coldplay",
+      "year": 2002,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Coldplay\" track:\"Clocks\""
+      }
+    },
+    {
+      "id": "mus-00-0025",
+      "title": "Yellow",
+      "artist": "Coldplay",
+      "year": 2000,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Coldplay\" track:\"Yellow\""
+      }
+    },
+    {
+      "id": "mus-00-0026",
+      "title": "Fix You",
+      "artist": "Coldplay",
+      "year": 2005,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Coldplay\" track:\"Fix You\""
+      }
+    },
+    {
+      "id": "mus-00-0027",
+      "title": "Mr. Brightside",
+      "artist": "The Killers",
+      "year": 2003,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "Mister Brightside"
+      ],
+      "acceptedArtists": [
+        "Killers"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"The Killers\" track:\"Mr. Brightside\""
+      }
+    },
+    {
+      "id": "mus-00-0028",
+      "title": "Seven Nation Army",
+      "artist": "The White Stripes",
+      "year": 2003,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "White Stripes"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"The White Stripes\" track:\"Seven Nation Army\""
+      }
+    },
+    {
+      "id": "mus-00-0029",
+      "title": "Use Somebody",
+      "artist": "Kings of Leon",
+      "year": 2008,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Kings of Leon\" track:\"Use Somebody\""
+      }
+    },
+    {
+      "id": "mus-00-0030",
+      "title": "Sex on Fire",
+      "artist": "Kings of Leon",
+      "year": 2008,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Kings of Leon\" track:\"Sex on Fire\""
+      }
+    },
+    {
+      "id": "mus-00-0031",
+      "title": "Boulevard of Broken Dreams",
+      "artist": "Green Day",
+      "year": 2004,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Green Day\" track:\"Boulevard of Broken Dreams\""
+      }
+    },
+    {
+      "id": "mus-00-0032",
+      "title": "In the End",
+      "artist": "Linkin Park",
+      "year": 2000,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Linkin Park\" track:\"In the End\""
+      }
+    },
+    {
+      "id": "mus-00-0033",
+      "title": "Numb",
+      "artist": "Linkin Park",
+      "year": 2003,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Linkin Park\" track:\"Numb\""
+      }
+    },
+    {
+      "id": "mus-00-0034",
+      "title": "It's My Life",
+      "artist": "Bon Jovi",
+      "year": 2000,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [
+        "It's My Life (Dr. Alban)"
+      ],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Bon Jovi\" track:\"It's My Life\""
+      }
+    },
+    {
+      "id": "mus-00-0035",
+      "title": "Can't Get You Out of My Head",
+      "artist": "Kylie Minogue",
+      "year": 2001,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "La la la"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Kylie Minogue\" track:\"Can't Get You Out of My Head\""
+      }
+    },
+    {
+      "id": "mus-00-0036",
+      "title": "Hung Up",
+      "artist": "Madonna",
+      "year": 2005,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "ABBA"
+      ],
+      "confusions": [
+        "Gimme! Gimme! Gimme! (A Man After Midnight)"
+      ],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Madonna\" track:\"Hung Up\""
+      }
+    },
+    {
+      "id": "mus-00-0037",
+      "title": "Crazy",
+      "artist": "Gnarls Barkley",
+      "year": 2006,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [
+        "Crazy (Seal)"
+      ],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Gnarls Barkley\" track:\"Crazy\""
+      }
+    },
+    {
+      "id": "mus-00-0038",
+      "title": "Rehab",
+      "artist": "Amy Winehouse",
+      "year": 2006,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Amy Winehouse\" track:\"Rehab\""
+      }
+    },
+    {
+      "id": "mus-00-0039",
+      "title": "Back to Black",
+      "artist": "Amy Winehouse",
+      "year": 2006,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Amy Winehouse\" track:\"Back to Black\""
+      }
+    },
+    {
+      "id": "mus-00-0040",
+      "title": "Valerie",
+      "artist": "Mark Ronson feat. Amy Winehouse",
+      "year": 2007,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Mark Ronson",
+        "Amy Winehouse"
+      ],
+      "confusions": [
+        "Valerie (The Zutons)"
+      ],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Mark Ronson\" track:\"Valerie\""
+      },
+      "uncertain": "Das Original der Zutons erschien 2006; gemeint ist die Fassung mit Amy Winehouse."
+    },
+    {
+      "id": "mus-00-0041",
+      "title": "Hey There Delilah",
+      "artist": "Plain White T's",
+      "year": 2005,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Plain White T's\" track:\"Hey There Delilah\""
+      }
+    },
+    {
+      "id": "mus-00-0042",
+      "title": "I Gotta Feeling",
+      "artist": "The Black Eyed Peas",
+      "year": 2009,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Black Eyed Peas"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"The Black Eyed Peas\" track:\"I Gotta Feeling\""
+      }
+    },
+    {
+      "id": "mus-00-0043",
+      "title": "Where Is the Love?",
+      "artist": "The Black Eyed Peas",
+      "year": 2003,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Black Eyed Peas"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"The Black Eyed Peas\" track:\"Where Is the Love?\""
+      }
+    },
+    {
+      "id": "mus-00-0044",
+      "title": "Party Rock Anthem",
+      "artist": "LMFAO",
+      "year": 2011,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"LMFAO\" track:\"Party Rock Anthem\""
+      }
+    },
+    {
+      "id": "mus-00-0045",
+      "title": "Gangnam Style",
+      "artist": "PSY",
+      "year": 2012,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"PSY\" track:\"Gangnam Style\""
+      }
+    },
+    {
+      "id": "mus-00-0046",
+      "title": "Somebody That I Used to Know",
+      "artist": "Gotye feat. Kimbra",
+      "year": 2011,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Gotye"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Gotye\" track:\"Somebody That I Used to Know\""
+      }
+    },
+    {
+      "id": "mus-00-0047",
+      "title": "Call Me Maybe",
+      "artist": "Carly Rae Jepsen",
+      "year": 2011,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Carly Rae Jepsen\" track:\"Call Me Maybe\""
+      }
+    },
+    {
+      "id": "mus-00-0048",
+      "title": "Happy",
+      "artist": "Pharrell Williams",
+      "year": 2013,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Pharrell"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Pharrell Williams\" track:\"Happy\""
+      }
+    },
+    {
+      "id": "mus-00-0049",
+      "title": "Get Lucky",
+      "artist": "Daft Punk feat. Pharrell Williams",
+      "year": 2013,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Daft Punk",
+        "Pharrell"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Daft Punk\" track:\"Get Lucky\""
+      }
+    },
+    {
+      "id": "mus-00-0050",
+      "title": "Uptown Funk",
+      "artist": "Mark Ronson feat. Bruno Mars",
+      "year": 2014,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Mark Ronson",
+        "Bruno Mars"
+      ],
+      "confusions": [
+        "Uptown Girl"
+      ],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Mark Ronson\" track:\"Uptown Funk\""
+      }
+    },
+    {
+      "id": "mus-00-0051",
+      "title": "Just the Way You Are",
+      "artist": "Bruno Mars",
+      "year": 2010,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [
+        "Just the Way You Are (Billy Joel)"
+      ],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Bruno Mars\" track:\"Just the Way You Are\""
+      }
+    },
+    {
+      "id": "mus-00-0052",
+      "title": "Locked Out of Heaven",
+      "artist": "Bruno Mars",
+      "year": 2012,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Bruno Mars\" track:\"Locked Out of Heaven\""
+      }
+    },
+    {
+      "id": "mus-00-0053",
+      "title": "Shape of You",
+      "artist": "Ed Sheeran",
+      "year": 2017,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Ed Sheeran\" track:\"Shape of You\""
+      }
+    },
+    {
+      "id": "mus-00-0054",
+      "title": "Perfect",
+      "artist": "Ed Sheeran",
+      "year": 2017,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Ed Sheeran\" track:\"Perfect\""
+      }
+    },
+    {
+      "id": "mus-00-0055",
+      "title": "Thinking Out Loud",
+      "artist": "Ed Sheeran",
+      "year": 2014,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Ed Sheeran\" track:\"Thinking Out Loud\""
+      }
+    },
+    {
+      "id": "mus-00-0056",
+      "title": "Shake It Off",
+      "artist": "Taylor Swift",
+      "year": 2014,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Taylor Swift\" track:\"Shake It Off\""
+      }
+    },
+    {
+      "id": "mus-00-0057",
+      "title": "Blank Space",
+      "artist": "Taylor Swift",
+      "year": 2014,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Taylor Swift\" track:\"Blank Space\""
+      }
+    },
+    {
+      "id": "mus-00-0058",
+      "title": "Love Story",
+      "artist": "Taylor Swift",
+      "year": 2008,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Taylor Swift\" track:\"Love Story\""
+      }
+    },
+    {
+      "id": "mus-00-0059",
+      "title": "Royals",
+      "artist": "Lorde",
+      "year": 2013,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Lorde\" track:\"Royals\""
+      }
+    },
+    {
+      "id": "mus-00-0060",
+      "title": "Wake Me Up",
+      "artist": "Avicii",
+      "year": 2013,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [
+        "Wake Me Up Before You Go-Go"
+      ],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Avicii\" track:\"Wake Me Up\""
+      }
+    },
+    {
+      "id": "mus-00-0061",
+      "title": "Levels",
+      "artist": "Avicii",
+      "year": 2011,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Avicii\" track:\"Levels\""
+      }
+    },
+    {
+      "id": "mus-00-0062",
+      "title": "Titanium",
+      "artist": "David Guetta feat. Sia",
+      "year": 2011,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "David Guetta",
+        "Sia"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"David Guetta\" track:\"Titanium\""
+      }
+    },
+    {
+      "id": "mus-00-0063",
+      "title": "Chandelier",
+      "artist": "Sia",
+      "year": 2014,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Sia\" track:\"Chandelier\""
+      }
+    },
+    {
+      "id": "mus-00-0064",
+      "title": "Cheap Thrills",
+      "artist": "Sia",
+      "year": 2016,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Sia\" track:\"Cheap Thrills\""
+      }
+    },
+    {
+      "id": "mus-00-0065",
+      "title": "Despacito",
+      "artist": "Luis Fonsi feat. Daddy Yankee",
+      "year": 2017,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Luis Fonsi"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Luis Fonsi\" track:\"Despacito\""
+      }
+    },
+    {
+      "id": "mus-00-0066",
+      "title": "Counting Stars",
+      "artist": "OneRepublic",
+      "year": 2013,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"OneRepublic\" track:\"Counting Stars\""
+      }
+    },
+    {
+      "id": "mus-00-0067",
+      "title": "Apologize",
+      "artist": "Timbaland feat. OneRepublic",
+      "year": 2007,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Timbaland",
+        "OneRepublic"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Timbaland\" track:\"Apologize\""
+      }
+    },
+    {
+      "id": "mus-00-0068",
+      "title": "Radioactive",
+      "artist": "Imagine Dragons",
+      "year": 2012,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Imagine Dragons\" track:\"Radioactive\""
+      }
+    },
+    {
+      "id": "mus-00-0069",
+      "title": "Believer",
+      "artist": "Imagine Dragons",
+      "year": 2017,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Imagine Dragons\" track:\"Believer\""
+      }
+    },
+    {
+      "id": "mus-00-0070",
+      "title": "Pompeii",
+      "artist": "Bastille",
+      "year": 2013,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Bastille\" track:\"Pompeii\""
+      }
+    },
+    {
+      "id": "mus-00-0071",
+      "title": "7 Years",
+      "artist": "Lukas Graham",
+      "year": 2015,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "Seven Years"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Lukas Graham\" track:\"7 Years\""
+      }
+    },
+    {
+      "id": "mus-00-0072",
+      "title": "Lean On",
+      "artist": "Major Lazer & DJ Snake feat. MØ",
+      "year": 2015,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Major Lazer & DJ Snake",
+        "Major Lazer",
+        "DJ Snake"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Major Lazer & DJ Snake\" track:\"Lean On\""
+      }
+    },
+    {
+      "id": "mus-00-0073",
+      "title": "Stay with Me",
+      "artist": "Sam Smith",
+      "year": 2014,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Sam Smith\" track:\"Stay with Me\""
+      }
+    },
+    {
+      "id": "mus-00-0074",
+      "title": "All of Me",
+      "artist": "John Legend",
+      "year": 2013,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"John Legend\" track:\"All of Me\""
+      }
+    },
+    {
+      "id": "mus-00-0075",
+      "title": "Sorry",
+      "artist": "Justin Bieber",
+      "year": 2015,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Justin Bieber\" track:\"Sorry\""
+      }
+    },
+    {
+      "id": "mus-00-0076",
+      "title": "Baby",
+      "artist": "Justin Bieber feat. Ludacris",
+      "year": 2010,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Justin Bieber"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Justin Bieber\" track:\"Baby\""
+      }
+    },
+    {
+      "id": "mus-00-0077",
+      "title": "Firework",
+      "artist": "Katy Perry",
+      "year": 2010,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Katy Perry\" track:\"Firework\""
+      }
+    },
+    {
+      "id": "mus-00-0078",
+      "title": "I Kissed a Girl",
+      "artist": "Katy Perry",
+      "year": 2008,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Katy Perry\" track:\"I Kissed a Girl\""
+      }
+    },
+    {
+      "id": "mus-00-0079",
+      "title": "Roar",
+      "artist": "Katy Perry",
+      "year": 2013,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Katy Perry\" track:\"Roar\""
+      }
+    },
+    {
+      "id": "mus-00-0080",
+      "title": "Beautiful Day",
+      "artist": "U2",
+      "year": 2000,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"U2\" track:\"Beautiful Day\""
+      }
+    },
+    {
+      "id": "mus-00-0081",
+      "title": "Chasing Cars",
+      "artist": "Snow Patrol",
+      "year": 2006,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Snow Patrol\" track:\"Chasing Cars\""
+      }
+    },
+    {
+      "id": "mus-00-0082",
+      "title": "Bleeding Love",
+      "artist": "Leona Lewis",
+      "year": 2007,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Leona Lewis\" track:\"Bleeding Love\""
+      }
+    },
+    {
+      "id": "mus-00-0083",
+      "title": "SexyBack",
+      "artist": "Justin Timberlake",
+      "year": 2006,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Justin Timberlake\" track:\"SexyBack\""
+      }
+    },
+    {
+      "id": "mus-00-0084",
+      "title": "Cry Me a River",
+      "artist": "Justin Timberlake",
+      "year": 2002,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Justin Timberlake\" track:\"Cry Me a River\""
+      }
+    },
+    {
+      "id": "mus-00-0085",
+      "title": "Can't Stop the Feeling!",
+      "artist": "Justin Timberlake",
+      "year": 2016,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Justin Timberlake\" track:\"Can't Stop the Feeling!\""
+      }
+    },
+    {
+      "id": "mus-00-0086",
+      "title": "Feel",
+      "artist": "Robbie Williams",
+      "year": 2002,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Robbie Williams\" track:\"Feel\""
+      }
+    },
+    {
+      "id": "mus-00-0087",
+      "title": "Sweet About Me",
+      "artist": "Gabriella Cilmi",
+      "year": 2008,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Gabriella Cilmi\" track:\"Sweet About Me\""
+      },
+      "uncertain": "In Australien schon 2007 erschienen; Jahr in der Durchsicht prüfen."
+    },
+    {
+      "id": "mus-00-0088",
+      "title": "Mercy",
+      "artist": "Duffy",
+      "year": 2008,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Duffy\" track:\"Mercy\""
+      }
+    },
+    {
+      "id": "mus-00-0089",
+      "title": "Dragostea din tei",
+      "artist": "O-Zone",
+      "year": 2003,
+      "difficulty": "leicht",
+      "acceptedTitles": [
+        "Numa Numa",
+        "Maiahii"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"O-Zone\" track:\"Dragostea din tei\""
+      }
+    },
+    {
+      "id": "mus-00-0090",
+      "title": "Aserejé",
+      "artist": "Las Ketchup",
+      "year": 2002,
+      "difficulty": "leicht",
+      "acceptedTitles": [
+        "The Ketchup Song",
+        "Ketchup Song"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Las Ketchup\" track:\"Aserejé\""
+      }
+    },
+    {
+      "id": "mus-00-0091",
+      "title": "Stereo Love",
+      "artist": "Edward Maya & Vika Jigulina",
+      "year": 2009,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Edward Maya"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Edward Maya & Vika Jigulina\" track:\"Stereo Love\""
+      }
+    },
+    {
+      "id": "mus-00-0092",
+      "title": "Danza Kuduro",
+      "artist": "Don Omar feat. Lucenzo",
+      "year": 2010,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Don Omar"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Don Omar\" track:\"Danza Kuduro\""
+      }
+    },
+    {
+      "id": "mus-00-0093",
+      "title": "Dynamite",
+      "artist": "Taio Cruz",
+      "year": 2010,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [
+        "Dynamite (BTS)"
+      ],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Taio Cruz\" track:\"Dynamite\""
+      }
+    },
+    {
+      "id": "mus-00-0094",
+      "title": "Moves like Jagger",
+      "artist": "Maroon 5 feat. Christina Aguilera",
+      "year": 2011,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Maroon 5"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Maroon 5\" track:\"Moves like Jagger\""
+      }
+    },
+    {
+      "id": "mus-00-0095",
+      "title": "This Love",
+      "artist": "Maroon 5",
+      "year": 2002,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Maroon 5\" track:\"This Love\""
+      }
+    },
+    {
+      "id": "mus-00-0096",
+      "title": "Take Me Out",
+      "artist": "Franz Ferdinand",
+      "year": 2004,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Franz Ferdinand\" track:\"Take Me Out\""
+      }
+    },
+    {
+      "id": "mus-00-0097",
+      "title": "Kids",
+      "artist": "MGMT",
+      "year": 2007,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"MGMT\" track:\"Kids\""
+      }
+    },
+    {
+      "id": "mus-00-0098",
+      "title": "Pumped Up Kicks",
+      "artist": "Foster the People",
+      "year": 2010,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Foster the People\" track:\"Pumped Up Kicks\""
+      }
+    },
+    {
+      "id": "mus-00-0099",
+      "title": "Rather Be",
+      "artist": "Clean Bandit feat. Jess Glynne",
+      "year": 2014,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Clean Bandit"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Clean Bandit\" track:\"Rather Be\""
+      }
+    },
+    {
+      "id": "mus-00-0100",
+      "title": "Blinding Lights",
+      "artist": "The Weeknd",
+      "year": 2019,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Weeknd"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"The Weeknd\" track:\"Blinding Lights\""
+      }
+    },
+    {
+      "id": "mus-00-0101",
+      "title": "Bad Guy",
+      "artist": "Billie Eilish",
+      "year": 2019,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Billie Eilish\" track:\"Bad Guy\""
+      }
+    },
+    {
+      "id": "mus-00-0102",
+      "title": "Old Town Road",
+      "artist": "Lil Nas X",
+      "year": 2018,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Lil Nas X\" track:\"Old Town Road\""
+      }
+    },
+    {
+      "id": "mus-00-0103",
+      "title": "Dance Monkey",
+      "artist": "Tones and I",
+      "year": 2019,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Tones and I\" track:\"Dance Monkey\""
+      }
+    },
+    {
+      "id": "mus-00-0104",
+      "title": "Faded",
+      "artist": "Alan Walker",
+      "year": 2015,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Alan Walker\" track:\"Faded\""
+      }
+    },
+    {
+      "id": "mus-00-0105",
+      "title": "Rockabye",
+      "artist": "Clean Bandit feat. Sean Paul & Anne-Marie",
+      "year": 2016,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Clean Bandit"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Clean Bandit\" track:\"Rockabye\""
+      }
+    },
+    {
+      "id": "mus-00-0106",
+      "title": "Get Busy",
+      "artist": "Sean Paul",
+      "year": 2002,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Sean Paul\" track:\"Get Busy\""
+      },
+      "uncertain": "Album „Dutty Rock“ Ende 2002, Single 2003; Jahr in der Durchsicht prüfen."
+    },
+    {
+      "id": "mus-00-0107",
+      "title": "Temperature",
+      "artist": "Sean Paul",
+      "year": 2005,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Sean Paul\" track:\"Temperature\""
+      }
+    },
+    {
+      "id": "mus-00-0108",
+      "title": "Stolen Dance",
+      "artist": "Milky Chance",
+      "year": 2013,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Milky Chance\" track:\"Stolen Dance\""
+      }
+    },
+    {
+      "id": "mus-00-0109",
+      "title": "Prayer in C",
+      "artist": "Lilly Wood & The Prick and Robin Schulz",
+      "year": 2014,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Robin Schulz",
+        "Lilly Wood and the Prick"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Lilly Wood & The Prick and Robin Schulz\" track:\"Prayer in C\""
+      },
+      "uncertain": "Das Original erschien 2010; gemeint ist der Remix von Robin Schulz von 2014."
+    },
+    {
+      "id": "mus-00-0110",
+      "title": "Hey, Soul Sister",
+      "artist": "Train",
+      "year": 2009,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Train\" track:\"Hey, Soul Sister\""
+      }
+    }
+  ]
+}

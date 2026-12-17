@@ -2,7 +2,7 @@
   "pack": "deutschland",
   "name": "Deutschland in Zahlen",
   "language": "de",
-  "reviewed": false,
+  "reviewed": true,
   "questions": [
     {
       "id": "est-de-0001",
@@ -529,7 +529,7 @@
     },
     {
       "id": "est-de-0059",
-      "question": "Wie viele Millionen Euro kostete der Bau der Elbphilharmonie die Stadt Hamburg insgesamt?",
+      "question": "Wie viele Millionen Euro kostete der Bau der Elbphilharmonie insgesamt?",
       "answer": 866,
       "unit": "Millionen Euro",
       "source": "Freie und Hansestadt Hamburg (Senatsangaben)",
@@ -551,8 +551,8 @@
       "question": "Wie viele Brücken hat Hamburg (gerundet auf Hundert)?",
       "answer": 2500,
       "unit": "Brücken",
-      "source": "Freie und Hansestadt Hamburg, Behörde für Verkehr und Mobilitätswende",
-      "asOf": "2023",
+      "source": "Landesbetrieb Straßen, Brücken und Gewässer (LSBG) Hamburg, Brückenzählung",
+      "asOf": "2004",
       "difficulty": "mittel",
       "typicalGuess": 400
     },
@@ -963,7 +963,7 @@
     },
     {
       "id": "est-de-0107",
-      "question": "Wie alt war Konrad Adenauer, als er 1949 zum ersten Bundeskanzler gewählt wurde?",
+      "question": "Wie alt war Konrad Adenauer, als er zum ersten Bundeskanzler gewählt wurde?",
       "answer": 73,
       "unit": "Jahre",
       "source": "Konrad-Adenauer-Stiftung",
@@ -1189,7 +1189,7 @@
     },
     {
       "id": "est-de-0132",
-      "question": "Wie viele Thesen veröffentlichte Martin Luther 1517?",
+      "question": "Wie viele Thesen veröffentlichte Martin Luther gegen den Ablasshandel?",
       "answer": 95,
       "unit": "Thesen",
       "source": "Stiftung Luthergedenkstätten in Sachsen-Anhalt",
@@ -1568,7 +1568,7 @@
     },
     {
       "id": "est-de-0174",
-      "question": "Wie oft in Folge wurde der FC Bayern von 2013 bis 2023 Deutscher Meister?",
+      "question": "Wie viele Deutsche Meisterschaften in Folge gewann der FC Bayern ab der Saison 2012/13?",
       "answer": 11,
       "unit": "Titel",
       "source": "DFL Deutsche Fußball Liga",

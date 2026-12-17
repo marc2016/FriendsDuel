@@ -2,7 +2,7 @@
   "pack": "alltag-essen",
   "name": "Alltag, Essen & Konsum",
   "language": "de",
-  "reviewed": false,
+  "reviewed": true,
   "questions": [
     {
       "id": "est-ae-0001",
@@ -1458,7 +1458,7 @@
     },
     {
       "id": "est-ae-0161",
-      "question": "In welchem Jahr lief die erste reguläre Folge der „Simpsons“ im US-Fernsehen?",
+      "question": "In welchem Jahr lief die erste Folge der „Simpsons“ als eigene Serie im US-Fernsehen?",
       "answer": 1989,
       "unit": "Jahr",
       "source": "20th Television / Fox",
@@ -1579,15 +1579,6 @@
       "answer": 250,
       "unit": "Gramm",
       "source": "Milchindustrie-Verband e.V.",
-      "asOf": "zeitlos",
-      "difficulty": "leicht"
-    },
-    {
-      "id": "est-ae-0175",
-      "question": "Wie viele Milliliter fasst eine Standard-Getränkedose in Deutschland?",
-      "answer": 330,
-      "unit": "ml",
-      "source": "Forum Getränkedose",
       "asOf": "zeitlos",
       "difficulty": "leicht"
     },

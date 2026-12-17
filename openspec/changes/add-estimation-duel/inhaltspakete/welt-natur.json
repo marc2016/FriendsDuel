@@ -2,7 +2,7 @@
   "pack": "welt-natur",
   "name": "Welt & Natur",
   "language": "de",
-  "reviewed": false,
+  "reviewed": true,
   "questions": [
     {
       "id": "est-wn-0001",
@@ -219,15 +219,6 @@
       "source": "CIA World Factbook",
       "asOf": "zeitlos",
       "difficulty": "mittel"
-    },
-    {
-      "id": "est-wn-0025",
-      "question": "Wie groß ist die Vatikanstadt in Hektar?",
-      "answer": 44,
-      "unit": "Hektar",
-      "source": "CIA World Factbook",
-      "asOf": "zeitlos",
-      "difficulty": "schwer"
     },
     {
       "id": "est-wn-0026",
@@ -1460,7 +1451,7 @@
     },
     {
       "id": "est-wn-0161",
-      "question": "Wie viele Blitze schlagen weltweit durchschnittlich pro Sekunde ein (gerundet)?",
+      "question": "Wie viele Blitze entstehen weltweit durchschnittlich pro Sekunde (gerundet)?",
       "answer": 44,
       "unit": "Blitze",
       "source": "NASA",

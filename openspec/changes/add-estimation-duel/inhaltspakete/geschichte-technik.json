@@ -2,7 +2,7 @@
   "pack": "geschichte-technik",
   "name": "Geschichte, Technik & Rekorde",
   "language": "de",
-  "reviewed": false,
+  "reviewed": true,
   "questions": [
     {
       "id": "est-gt-0001",
@@ -615,7 +615,7 @@
     },
     {
       "id": "est-gt-0068",
-      "question": "Wie viele Zentimeter hoch ist Michelangelos Marmorstatue „David“ (ohne Sockel)?",
+      "question": "Wie viele Zentimeter hoch ist Michelangelos Marmorstatue „David“ einschließlich ihrer mitgemeißelten Marmorbasis (ohne Museumssockel)?",
       "answer": 517,
       "unit": "cm",
       "source": "Galleria dell'Accademia di Firenze",
@@ -625,10 +625,10 @@
     },
     {
       "id": "est-gt-0069",
-      "question": "Wie hoch ist der höchste Pfeiler des Viadukts von Millau in Metern (gerundet)?",
+      "question": "Wie hoch ist das Viadukt von Millau an seiner höchsten Stelle (Pfeiler plus Pylon) in Metern (gerundet)?",
       "answer": 343,
       "unit": "Meter",
-      "source": "Compagnie Eiffage du Viaduc de Millau",
+      "source": "Guinness World Records (Tallest bridge) / Compagnie Eiffage du Viaduc de Millau",
       "asOf": "zeitlos",
       "difficulty": "schwer"
     },
@@ -989,7 +989,7 @@
     },
     {
       "id": "est-gt-0109",
-      "question": "Wie viele Megabyte Daten fasst eine Standard-CD-ROM mit 74 Minuten?",
+      "question": "Wie viele Megabyte Daten fasst eine CD-ROM in der ursprünglichen Standardlänge (vor den 80-Minuten-Rohlingen)?",
       "answer": 650,
       "unit": "MB",
       "source": "ECMA-130 (Yellow Book)",
@@ -1079,7 +1079,7 @@
     },
     {
       "id": "est-gt-0119",
-      "question": "Auf wie viele Zeichen wurde die Tweet-Länge 2017 verdoppelt?",
+      "question": "Auf wie viele Zeichen wurde die maximale Tweet-Länge 2017 erhöht?",
       "answer": 280,
       "unit": "Zeichen",
       "source": "X Corp. (ehemals Twitter)",
@@ -1161,7 +1161,7 @@
     },
     {
       "id": "est-gt-0128",
-      "question": "Wie viele US-Dollar kostete das erste Handy, Motorola DynaTAC 8000X, 1983?",
+      "question": "Wie viele US-Dollar kostete das erste kommerzielle Handy, das Motorola DynaTAC 8000X, bei seiner Markteinführung?",
       "answer": 3995,
       "unit": "US-Dollar",
       "source": "Motorola Solutions",
@@ -1379,7 +1379,7 @@
     },
     {
       "id": "est-gt-0152",
-      "question": "Wie viele Meter tief reicht die Kola-Bohrung, das tiefste Bohrloch der Welt (gerundet)?",
+      "question": "Wie viele Meter tief reicht die Kola-Bohrung, das senkrecht tiefste Bohrloch der Welt (gerundet)?",
       "answer": 12262,
       "unit": "Meter",
       "source": "Guinness World Records",
@@ -1403,7 +1403,7 @@
       "unit": "cm",
       "source": "Guinness World Records",
       "asOf": "zeitlos",
-      "difficulty": "leicht"
+      "difficulty": "mittel"
     },
     {
       "id": "est-gt-0155",
@@ -1517,7 +1517,7 @@
     },
     {
       "id": "est-gt-0167",
-      "question": "Wie viele Thesen veröffentlichte Martin Luther 1517?",
+      "question": "Wie viele Thesen umfasste Martin Luthers Thesenanschlag gegen den Ablasshandel?",
       "answer": 95,
       "unit": "Thesen",
       "source": "Luther-Gedenkstätten in Sachsen-Anhalt",

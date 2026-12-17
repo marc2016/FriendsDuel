@@ -1,10 +1,8 @@
 # Schätzfragen – Entwurf zur Durchsicht
 
-Erzeugt aus den Paketen in diesem Ordner. Alle Einträge sind ungeprüft (`reviewed: false`). Zuerst prüfen: die Einträge unter „Unsicher“ je Paket. Prüfen heißt: Zahl gegen die Quelle, Dubletten, Fragen, die eine andere verraten, Schwierigkeit.
+Erzeugt aus den Paketen in diesem Ordner. Stand: geprüft am 17.12.2026 (`reviewed: true`). Geprüft wurden alle beim Erzeugen als unsicher markierten Zahlen per Websuche gegen ihre Quelle, alle übrigen auf Zweifel, die dann ebenfalls per Suche geklärt wurden, außerdem Dubletten, Fragen, die eine andere verraten, und mehrdeutige Fragen. Der Prüfvermerk am Ende nennt jede Korrektur und jede Zahl, bei der Quellen leicht abweichen.
 
 ## Deutschland in Zahlen (`deutschland`, 206 Fragen: 60 leicht, 94 mittel, 52 schwer)
-
-**Unsicher:** `est-de-0012`, `est-de-0021`, `est-de-0024`, `est-de-0040`, `est-de-0059`, `est-de-0061`, `est-de-0065`, `est-de-0070`, `est-de-0159`, `est-de-0201`
 
 - `est-de-0001` Wie hoch ist die Zugspitze, Deutschlands höchster Berg, in Metern? → **2.962 Meter** (leicht; Bundesamt für Kartographie und Geodäsie (BKG), zeitlos)
 - `est-de-0002` Wie hoch ist der Feldberg im Schwarzwald in Metern? → **1.493 Meter** (leicht; Landesamt für Geoinformation und Landentwicklung Baden-Württemberg, zeitlos)
@@ -64,9 +62,9 @@ Erzeugt aus den Paketen in diesem Ordner. Alle Einträge sind ungeprüft (`revie
 - `est-de-0056` Wie hoch ist der Turm des Hamburger Michel (St. Michaelis) in Metern (gerundet)? → **132 Meter** (mittel; Hauptkirche St. Michaelis Hamburg, zeitlos)
 - `est-de-0057` In welchem Jahr wurde die Elbphilharmonie in Hamburg eröffnet? → **2.017 Jahr** (leicht; Elbphilharmonie Hamburg (HamburgMusik gGmbH), zeitlos)
 - `est-de-0058` Wie hoch ist die Elbphilharmonie in Hamburg in Metern? → **110 Meter** (leicht; Elbphilharmonie Hamburg (HamburgMusik gGmbH), zeitlos)
-- `est-de-0059` Wie viele Millionen Euro kostete der Bau der Elbphilharmonie die Stadt Hamburg insgesamt? → **866 Millionen Euro** (schwer; Freie und Hansestadt Hamburg (Senatsangaben), 2017) · oft geschätzt: 77
+- `est-de-0059` Wie viele Millionen Euro kostete der Bau der Elbphilharmonie insgesamt? → **866 Millionen Euro** (schwer; Freie und Hansestadt Hamburg (Senatsangaben), 2017) · oft geschätzt: 77
 - `est-de-0060` Wie viele Sitzplätze hat der Große Saal der Elbphilharmonie (gerundet auf Hundert)? → **2.100 Plätze** (schwer; Elbphilharmonie Hamburg (HamburgMusik gGmbH), zeitlos)
-- `est-de-0061` Wie viele Brücken hat Hamburg (gerundet auf Hundert)? → **2.500 Brücken** (mittel; Freie und Hansestadt Hamburg, Behörde für Verkehr und Mobilitätswende, 2023) · oft geschätzt: 400
+- `est-de-0061` Wie viele Brücken hat Hamburg (gerundet auf Hundert)? → **2.500 Brücken** (mittel; Landesbetrieb Straßen, Brücken und Gewässer (LSBG) Hamburg, Brückenzählung, 2004) · oft geschätzt: 400
 - `est-de-0062` Auf welches Jahr geht der Hafengeburtstag des Hamburger Hafens zurück? → **1.189 Jahr** (mittel; Hamburg Port Authority, zeitlos)
 - `est-de-0063` In welchem Jahr wurde der Alte Elbtunnel in Hamburg eröffnet? → **1.911 Jahr** (mittel; Hamburg Port Authority, zeitlos)
 - `est-de-0064` Wie hoch ist der Stuttgarter Fernsehturm, der erste seiner Art weltweit, in Metern (gerundet)? → **217 Meter** (schwer; Südwestrundfunk (SWR), zeitlos)
@@ -112,7 +110,7 @@ Erzeugt aus den Paketen in diesem Ordner. Alle Einträge sind ungeprüft (`revie
 - `est-de-0104` Wie alt muss man laut Grundgesetz mindestens sein, um Bundespräsident zu werden? → **40 Jahre** (mittel; Grundgesetz Art. 54 (gesetze-im-internet.de), zeitlos)
 - `est-de-0105` Wie viele Personen waren bis einschließlich Friedrich Merz Bundeskanzler der Bundesrepublik? → **10 Kanzler** (mittel; Die Bundesregierung (bundesregierung.de), 2025)
 - `est-de-0106` Wie viele Jahre war Helmut Kohl Bundeskanzler? → **16 Jahre** (leicht; Konrad-Adenauer-Stiftung, zeitlos)
-- `est-de-0107` Wie alt war Konrad Adenauer, als er 1949 zum ersten Bundeskanzler gewählt wurde? → **73 Jahre** (schwer; Konrad-Adenauer-Stiftung, zeitlos)
+- `est-de-0107` Wie alt war Konrad Adenauer, als er zum ersten Bundeskanzler gewählt wurde? → **73 Jahre** (schwer; Konrad-Adenauer-Stiftung, zeitlos)
 - `est-de-0108` Wie viele Bundespräsidenten hatte die Bundesrepublik bis einschließlich Frank-Walter Steinmeier? → **12 Bundespräsidenten** (schwer; Bundespräsidialamt, 2025)
 - `est-de-0109` Wie viele bundesweit einheitliche gesetzliche Feiertage gibt es in Deutschland? → **9 Feiertage** (mittel; Bundesministerium des Innern, zeitlos)
 - `est-de-0110` Wie viele Urlaubstage stehen Beschäftigten bei einer Fünftagewoche gesetzlich mindestens zu? → **20 Tage** (leicht; Bundesurlaubsgesetz § 3 (gesetze-im-internet.de), zeitlos)
@@ -137,7 +135,7 @@ Erzeugt aus den Paketen in diesem Ordner. Alle Einträge sind ungeprüft (`revie
 - `est-de-0129` Wie viele Folgen der Lindenstraße wurden insgesamt ausgestrahlt? → **1.758 Folgen** (schwer; Westdeutscher Rundfunk (WDR), zeitlos) · oft geschätzt: 1.000
 - `est-de-0130` Aus wie vielen Streichen besteht Wilhelm Buschs „Max und Moritz“? → **7 Streiche** (leicht; Wilhelm Busch – Deutsches Museum für Karikatur und Zeichenkunst, zeitlos)
 - `est-de-0131` In welchem Jahr erschien „Max und Moritz“ von Wilhelm Busch? → **1.865 Jahr** (mittel; Wilhelm Busch – Deutsches Museum für Karikatur und Zeichenkunst, zeitlos)
-- `est-de-0132` Wie viele Thesen veröffentlichte Martin Luther 1517? → **95 Thesen** (leicht; Stiftung Luthergedenkstätten in Sachsen-Anhalt, zeitlos)
+- `est-de-0132` Wie viele Thesen veröffentlichte Martin Luther gegen den Ablasshandel? → **95 Thesen** (leicht; Stiftung Luthergedenkstätten in Sachsen-Anhalt, zeitlos)
 - `est-de-0133` In welchem Jahr veröffentlichte Martin Luther seine Thesen gegen den Ablasshandel? → **1.517 Jahr** (leicht; Stiftung Luthergedenkstätten in Sachsen-Anhalt, zeitlos)
 - `est-de-0134` In welchem Jahr erschien Luthers Übersetzung des Neuen Testaments (Septembertestament)? → **1.522 Jahr** (schwer; Stiftung Luthergedenkstätten in Sachsen-Anhalt, zeitlos)
 - `est-de-0135` In welchem Jahr erschien der erste Band der Kinder- und Hausmärchen der Brüder Grimm? → **1.812 Jahr** (mittel; Brüder Grimm-Gesellschaft Kassel, zeitlos)
@@ -179,7 +177,7 @@ Erzeugt aus den Paketen in diesem Ordner. Alle Einträge sind ungeprüft (`revie
 - `est-de-0171` Wie viele Mannschaften spielen in der ersten Fußball-Bundesliga? → **18 Mannschaften** (leicht; DFL Deutsche Fußball Liga, zeitlos)
 - `est-de-0172` In welchem Jahr wurde der FC Bayern München gegründet? → **1.900 Jahr** (leicht; FC Bayern München AG, zeitlos)
 - `est-de-0173` Auf welches Gründungsjahr beruft sich der Hamburger SV? → **1.887 Jahr** (schwer; Hamburger Sport-Verein e. V., zeitlos)
-- `est-de-0174` Wie oft in Folge wurde der FC Bayern von 2013 bis 2023 Deutscher Meister? → **11 Titel** (mittel; DFL Deutsche Fußball Liga, zeitlos)
+- `est-de-0174` Wie viele Deutsche Meisterschaften in Folge gewann der FC Bayern ab der Saison 2012/13? → **11 Titel** (mittel; DFL Deutsche Fußball Liga, zeitlos)
 - `est-de-0175` Wie viele Länderspiele bestritt Lothar Matthäus für Deutschland? → **150 Länderspiele** (mittel; Deutscher Fußball-Bund (DFB), zeitlos)
 - `est-de-0176` In welchem Jahr fanden Olympische Sommerspiele in München statt? → **1.972 Jahr** (leicht; Internationales Olympisches Komitee (IOC), zeitlos)
 - `est-de-0177` In welchem Jahr fand die Fußball-WM in Deutschland statt, das sogenannte Sommermärchen? → **2.006 Jahr** (leicht; FIFA, zeitlos)
@@ -213,9 +211,7 @@ Erzeugt aus den Paketen in diesem Ordner. Alle Einträge sind ungeprüft (`revie
 - `est-de-0205` Nach wie vielen Monaten muss ein Neuwagen in Deutschland zum ersten Mal zur Hauptuntersuchung (TÜV)? → **36 Monate** (leicht; Straßenverkehrs-Zulassungs-Ordnung, Anlage VIII (gesetze-im-internet.de), zeitlos)
 - `est-de-0206` Welche Ländervorwahl hat Deutschland beim Telefonieren? → **49 Vorwahl** (leicht; Bundesnetzagentur, zeitlos)
 
-## Welt & Natur (`welt-natur`, 201 Fragen: 58 leicht, 91 mittel, 52 schwer)
-
-**Unsicher:** `est-wn-0012`, `est-wn-0018`, `est-wn-0038`, `est-wn-0150`, `est-wn-0151`, `est-wn-0152`, `est-wn-0154`, `est-wn-0161`, `est-wn-0162`, `est-wn-0174`, `est-wn-0196`
+## Welt & Natur (`welt-natur`, 200 Fragen: 58 leicht, 91 mittel, 51 schwer)
 
 - `est-wn-0001` Wie hoch ist der Mount Everest laut Vermessung von 2020 in Metern (gerundet)? → **8.849 Meter** (leicht; Gemeinsame Vermessung Nepal/China 2020 (Survey Department Nepal), 2020)
 - `est-wn-0002` Wie hoch ist der K2, der zweithöchste Berg der Erde, in Metern? → **8.611 Meter** (leicht; Encyclopaedia Britannica, zeitlos)
@@ -241,7 +237,6 @@ Erzeugt aus den Paketen in diesem Ordner. Alle Einträge sind ungeprüft (`revie
 - `est-wn-0022` Wie groß ist die Sahara in Millionen Quadratkilometern (gerundet)? → **9 Millionen km²** (mittel; Encyclopaedia Britannica, zeitlos)
 - `est-wn-0023` Wie groß ist die Antarktis in Millionen Quadratkilometern (gerundet)? → **14 Millionen km²** (mittel; British Antarctic Survey, zeitlos)
 - `est-wn-0024` Wie groß ist Russland in Millionen Quadratkilometern (gerundet)? → **17 Millionen km²** (mittel; CIA World Factbook, zeitlos)
-- `est-wn-0025` Wie groß ist die Vatikanstadt in Hektar? → **44 Hektar** (schwer; CIA World Factbook, zeitlos)
 - `est-wn-0026` Wie viele Mitgliedstaaten haben die Vereinten Nationen? → **193 Staaten** (leicht; Vereinte Nationen (un.org), 2024)
 - `est-wn-0027` Wie viele Amtssprachen haben die Vereinten Nationen? → **6 Sprachen** (mittel; Vereinte Nationen (un.org), zeitlos)
 - `est-wn-0028` Wie viele international anerkannte Staaten gibt es in Afrika? → **54 Staaten** (mittel; Afrikanische Union / Vereinte Nationen, 2024)
@@ -377,7 +372,7 @@ Erzeugt aus den Paketen in diesem Ordner. Alle Einträge sind ungeprüft (`revie
 - `est-wn-0158` Wie viele Grad unter null betrug die tiefste je gemessene Lufttemperatur auf der Erde (gerundet)? → **89 Grad unter null** (mittel; World Meteorological Organization (WMO), 2024)
 - `est-wn-0159` Wie hoch war die stärkste je gemessene Windböe (ohne Tornados) in km/h (gerundet)? → **408 km/h** (schwer; World Meteorological Organization (WMO), 2024)
 - `est-wn-0160` Wie viele Millimeter Regen fielen beim Weltrekord in 24 Stunden (La Réunion, 1966)? → **1.825 mm** (schwer; World Meteorological Organization (WMO), zeitlos)
-- `est-wn-0161` Wie viele Blitze schlagen weltweit durchschnittlich pro Sekunde ein (gerundet)? → **44 Blitze** (schwer; NASA, zeitlos)
+- `est-wn-0161` Wie viele Blitze entstehen weltweit durchschnittlich pro Sekunde (gerundet)? → **44 Blitze** (schwer; NASA, zeitlos)
 - `est-wn-0162` Wie heiß kann ein Blitzkanal werden in Grad Celsius (gerundet auf Tausend)? → **30.000 Grad Celsius** (mittel; Deutscher Wetterdienst (DWD), zeitlos)
 - `est-wn-0163` Welche Stufe ist die höchste der Beaufort-Skala für Windstärken? → **12 Beaufort** (leicht; Deutscher Wetterdienst (DWD), zeitlos)
 - `est-wn-0164` Ab wie vielen km/h Windgeschwindigkeit spricht man von einem Orkan (Windstärke 12)? → **118 km/h** (schwer; Deutscher Wetterdienst (DWD), zeitlos)
@@ -419,9 +414,7 @@ Erzeugt aus den Paketen in diesem Ordner. Alle Einträge sind ungeprüft (`revie
 - `est-wn-0200` Wie viele Flügel hat eine Honigbiene? → **4 Flügel** (mittel; Länderinstitut für Bienenkunde Hohen Neuendorf, zeitlos) · oft geschätzt: 2
 - `est-wn-0201` Wie viele Stunden dauert ein Tag auf dem Mars (gerundet)? → **25 Stunden** (mittel; NASA, zeitlos) · oft geschätzt: 24
 
-## Alltag, Essen & Konsum (`alltag-essen`, 202 Fragen: 59 leicht, 94 mittel, 49 schwer)
-
-**Unsicher:** `est-ae-0016`, `est-ae-0020`, `est-ae-0021`, `est-ae-0023`, `est-ae-0024`, `est-ae-0025`, `est-ae-0029`, `est-ae-0037`, `est-ae-0047`, `est-ae-0056`, `est-ae-0087`, `est-ae-0124`, `est-ae-0192`
+## Alltag, Essen & Konsum (`alltag-essen`, 201 Fragen: 58 leicht, 94 mittel, 49 schwer)
 
 - `est-ae-0001` In welchem Jahr fand das erste Münchner Oktoberfest statt? → **1.810 Jahr** (mittel; Landeshauptstadt München, oktoberfest.de, zeitlos)
 - `est-ae-0002` In welchem Jahr wurde das bayerische Reinheitsgebot für Bier erlassen? → **1.516 Jahr** (leicht; Deutscher Brauer-Bund, zeitlos)
@@ -583,7 +576,7 @@ Erzeugt aus den Paketen in diesem Ordner. Alle Einträge sind ungeprüft (`revie
 - `est-ae-0158` In welchem Jahr lief der erste „Star Wars“-Film in den US-Kinos an? → **1.977 Jahr** (leicht; Lucasfilm Ltd., zeitlos)
 - `est-ae-0159` In welchem Jahr kam Disneys „Schneewittchen und die sieben Zwerge“ in die Kinos? → **1.937 Jahr** (mittel; The Walt Disney Company, zeitlos)
 - `est-ae-0160` In welchem Jahr hatte Micky Maus in „Steamboat Willie“ seinen ersten öffentlichen Auftritt? → **1.928 Jahr** (mittel; The Walt Disney Company, zeitlos)
-- `est-ae-0161` In welchem Jahr lief die erste reguläre Folge der „Simpsons“ im US-Fernsehen? → **1.989 Jahr** (mittel; 20th Television / Fox, zeitlos)
+- `est-ae-0161` In welchem Jahr lief die erste Folge der „Simpsons“ als eigene Serie im US-Fernsehen? → **1.989 Jahr** (mittel; 20th Television / Fox, zeitlos)
 - `est-ae-0162` Wie viele Finger hat eine Simpsons-Figur an jeder Hand? → **4 Finger** (leicht; 20th Television / Fox, zeitlos)
 - `est-ae-0163` Wie viele Kinofilme umfasst die Harry-Potter-Hauptreihe? → **8 Filme** (leicht; Warner Bros. Pictures, zeitlos)
 - `est-ae-0164` Wie viele Bilder pro Sekunde zeigt ein klassischer Kinofilm? → **24 Bilder** (mittel; SMPTE (Society of Motion Picture and Television Engineers), zeitlos)
@@ -597,7 +590,6 @@ Erzeugt aus den Paketen in diesem Ordner. Alle Einträge sind ungeprüft (`revie
 - `est-ae-0172` Mit wie vielen Spielsteinen startet jeder Spieler beim Mühlespiel? → **9 Steine** (leicht; Encyclopaedia Britannica, Artikel „Nine men's morris“, zeitlos)
 - `est-ae-0173` Wie viele Löcher hat eine reguläre Golfrunde? → **18 Löcher** (leicht; R&A / USGA, Golfregeln, zeitlos)
 - `est-ae-0174` Wie viele Gramm wiegt ein übliches Stück Butter im deutschen Supermarkt? → **250 Gramm** (leicht; Milchindustrie-Verband e.V., zeitlos)
-- `est-ae-0175` Wie viele Milliliter fasst eine Standard-Getränkedose in Deutschland? → **330 ml** (leicht; Forum Getränkedose, zeitlos)
 - `est-ae-0176` Wie viele Milliliter fasst eine Standard-Weinflasche? → **750 ml** (leicht; EU-Richtlinie 2007/45/EG (Nennfüllmengen), zeitlos)
 - `est-ae-0177` Wie viele Kilokalorien beträgt die Tages-Referenzmenge für Erwachsene auf EU-Lebensmittelverpackungen? → **2.000 kcal** (leicht; EU-Lebensmittelinformationsverordnung (EU) Nr. 1169/2011, Anhang XIII, zeitlos)
 - `est-ae-0178` Wie viele Gramm Zucker beträgt die Tages-Referenzmenge auf EU-Lebensmittelverpackungen? → **90 Gramm** (schwer; EU-Lebensmittelinformationsverordnung (EU) Nr. 1169/2011, Anhang XIII, zeitlos) · oft geschätzt: 50
@@ -626,9 +618,7 @@ Erzeugt aus den Paketen in diesem Ordner. Alle Einträge sind ungeprüft (`revie
 - `est-ae-0201` Wie viele Stunden darf ein Arbeitnehmer in Deutschland werktäglich regulär höchstens arbeiten? → **8 Stunden** (leicht; Arbeitszeitgesetz (ArbZG), § 3, 2025)
 - `est-ae-0202` Wie viele Wochen dauert in Deutschland der Mutterschutz nach einer Geburt im Regelfall? → **8 Wochen** (mittel; Mutterschutzgesetz (MuSchG), § 3, 2025)
 
-## Geschichte, Technik & Rekorde (`geschichte-technik`, 199 Fragen: 55 leicht, 92 mittel, 52 schwer)
-
-**Unsicher:** `est-gt-0011`, `est-gt-0046`, `est-gt-0052`, `est-gt-0067`, `est-gt-0072`, `est-gt-0073`, `est-gt-0077`, `est-gt-0095`, `est-gt-0097`, `est-gt-0104`, `est-gt-0123`, `est-gt-0128`, `est-gt-0147`, `est-gt-0149`, `est-gt-0153`, `est-gt-0162`
+## Geschichte, Technik & Rekorde (`geschichte-technik`, 199 Fragen: 54 leicht, 93 mittel, 52 schwer)
 
 - `est-gt-0001` In welchem Jahr erreichte Christoph Kolumbus Amerika? → **1.492 Jahr** (leicht; Encyclopaedia Britannica, Artikel „Christopher Columbus“, zeitlos)
 - `est-gt-0002` In welchem Jahr veröffentlichte Martin Luther seine Thesen gegen den Ablasshandel? → **1.517 Jahr** (leicht; Luther-Gedenkstätten in Sachsen-Anhalt, zeitlos)
@@ -697,8 +687,8 @@ Erzeugt aus den Paketen in diesem Ordner. Alle Einträge sind ungeprüft (`revie
 - `est-gt-0065` Wie viele Kilometer lang ist der Gotthard-Basistunnel (gerundet)? → **57 km** (mittel; Schweizerische Bundesbahnen (SBB), zeitlos)
 - `est-gt-0066` Wie viele Kilometer lang ist der Eurotunnel unter dem Ärmelkanal (gerundet)? → **50 km** (mittel; Getlink (Eurotunnel), zeitlos)
 - `est-gt-0067` Wie viele Zuschauer fasste das Kolosseum in Rom schätzungsweise? → **50.000 Zuschauer** (leicht; Parco archeologico del Colosseo, zeitlos)
-- `est-gt-0068` Wie viele Zentimeter hoch ist Michelangelos Marmorstatue „David“ (ohne Sockel)? → **517 cm** (schwer; Galleria dell'Accademia di Firenze, zeitlos) · oft geschätzt: 250
-- `est-gt-0069` Wie hoch ist der höchste Pfeiler des Viadukts von Millau in Metern (gerundet)? → **343 Meter** (schwer; Compagnie Eiffage du Viaduc de Millau, zeitlos)
+- `est-gt-0068` Wie viele Zentimeter hoch ist Michelangelos Marmorstatue „David“ einschließlich ihrer mitgemeißelten Marmorbasis (ohne Museumssockel)? → **517 cm** (schwer; Galleria dell'Accademia di Firenze, zeitlos) · oft geschätzt: 250
+- `est-gt-0069` Wie hoch ist das Viadukt von Millau an seiner höchsten Stelle (Pfeiler plus Pylon) in Metern (gerundet)? → **343 Meter** (schwer; Guinness World Records (Tallest bridge) / Compagnie Eiffage du Viaduc de Millau, zeitlos)
 - `est-gt-0070` Wie hoch ist die Staumauer des Hoover Dam in Metern (gerundet)? → **221 Meter** (schwer; U.S. Bureau of Reclamation, zeitlos)
 - `est-gt-0071` Wie viele Kilometer lang ist die Transsibirische Eisenbahn von Moskau nach Wladiwostok (gerundet)? → **9.288 km** (mittel; Russische Eisenbahnen (RZD), zeitlos)
 - `est-gt-0072` Wie viele Kilometer lang ist der Lærdalstunnel in Norwegen, der längste Straßentunnel der Welt (gerundet)? → **25 km** (mittel; Statens vegvesen (Norwegische Straßenverwaltung), 2025)
@@ -738,7 +728,7 @@ Erzeugt aus den Paketen in diesem Ordner. Alle Einträge sind ungeprüft (`revie
 - `est-gt-0106` Wie viele Kilobyte passen auf eine 3,5-Zoll-HD-Diskette? → **1.440 KB** (mittel; IBM / ECMA-125, zeitlos)
 - `est-gt-0107` Wie viele Minuten Musik passten ursprünglich auf eine Audio-CD? → **74 Minuten** (mittel; Philips / Sony, Red Book (IEC 60908), zeitlos)
 - `est-gt-0108` Wie viele Millimeter Durchmesser hat eine Standard-CD? → **120 mm** (mittel; IEC 60908 (Red Book), zeitlos)
-- `est-gt-0109` Wie viele Megabyte Daten fasst eine Standard-CD-ROM mit 74 Minuten? → **650 MB** (mittel; ECMA-130 (Yellow Book), zeitlos)
+- `est-gt-0109` Wie viele Megabyte Daten fasst eine CD-ROM in der ursprünglichen Standardlänge (vor den 80-Minuten-Rohlingen)? → **650 MB** (mittel; ECMA-130 (Yellow Book), zeitlos)
 - `est-gt-0110` Mit wie vielen Bit pro Sample ist Musik auf einer Audio-CD gespeichert? → **16 Bit** (mittel; IEC 60908 (Red Book), zeitlos)
 - `est-gt-0111` Mit wie vielen Samples pro Sekunde ist Musik auf einer Audio-CD gespeichert? → **44.100 Hz** (schwer; IEC 60908 (Red Book), zeitlos)
 - `est-gt-0112` Wie viele Gigabyte fasst eine einlagige Blu-ray Disc? → **25 GB** (mittel; Blu-ray Disc Association, zeitlos)
@@ -748,7 +738,7 @@ Erzeugt aus den Paketen in diesem Ordner. Alle Einträge sind ungeprüft (`revie
 - `est-gt-0116` Wie viele Bit lang ist eine IPv6-Adresse? → **128 Bit** (mittel; IETF, RFC 8200, zeitlos)
 - `est-gt-0117` Wie viele Zeichen darf eine klassische SMS höchstens enthalten? → **160 Zeichen** (leicht; ETSI / 3GPP, GSM 03.38, zeitlos)
 - `est-gt-0118` Wie viele Zeichen durfte ein Tweet ursprünglich höchstens haben? → **140 Zeichen** (leicht; X Corp. (ehemals Twitter), zeitlos)
-- `est-gt-0119` Auf wie viele Zeichen wurde die Tweet-Länge 2017 verdoppelt? → **280 Zeichen** (leicht; X Corp. (ehemals Twitter), zeitlos)
+- `est-gt-0119` Auf wie viele Zeichen wurde die maximale Tweet-Länge 2017 erhöht? → **280 Zeichen** (leicht; X Corp. (ehemals Twitter), zeitlos)
 - `est-gt-0120` Wie viele Bitcoins kann es nach dem Protokoll höchstens geben? → **21.000.000 Bitcoins** (mittel; Bitcoin-Whitepaper / Bitcoin-Protokoll, zeitlos)
 - `est-gt-0121` Wie viele Ziffern kann ein QR-Code der größten Version höchstens speichern? → **7.089 Ziffern** (schwer; ISO/IEC 18004 / Denso Wave, zeitlos)
 - `est-gt-0122` Wie viele Pixel hat ein Full-HD-Bild (1920 × 1080)? → **2.073.600 Pixel** (mittel; ITU-R BT.709, zeitlos)
@@ -757,7 +747,7 @@ Erzeugt aus den Paketen in diesem Ordner. Alle Einträge sind ungeprüft (`revie
 - `est-gt-0125` Wie viele Meter lang darf ein Ethernet-Kupferkabel (Twisted Pair) laut Standard höchstens sein? → **100 Meter** (mittel; IEEE 802.3, zeitlos)
 - `est-gt-0126` Wie viele WLAN-Kanäle sind im 2,4-GHz-Band in Europa nutzbar? → **13 Kanäle** (schwer; ETSI / Bundesnetzagentur, zeitlos)
 - `est-gt-0127` Wie viele Zeichen darf ein einzelner Namensteil einer Internetadresse (Label) höchstens haben? → **63 Zeichen** (schwer; IETF, RFC 1035, zeitlos)
-- `est-gt-0128` Wie viele US-Dollar kostete das erste Handy, Motorola DynaTAC 8000X, 1983? → **3.995 US-Dollar** (schwer; Motorola Solutions, zeitlos) · oft geschätzt: 500
+- `est-gt-0128` Wie viele US-Dollar kostete das erste kommerzielle Handy, das Motorola DynaTAC 8000X, bei seiner Markteinführung? → **3.995 US-Dollar** (schwer; Motorola Solutions, zeitlos) · oft geschätzt: 500
 - `est-gt-0129` Wie viele Transistoren hat Apples M1-Chip (gerundet auf Milliarden)? → **16.000.000.000 Transistoren** (schwer; Apple Inc., zeitlos)
 - `est-gt-0130` Wie viele Byte hat ein Kibibyte? → **1.024 Byte** (leicht; IEC 80000-13, zeitlos)
 - `est-gt-0131` Wie viele Zeilen hat ein Bild im analogen PAL-Fernsehen? → **625 Zeilen** (schwer; ITU-R BT.470, zeitlos)
@@ -781,9 +771,9 @@ Erzeugt aus den Paketen in diesem Ordner. Alle Einträge sind ungeprüft (`revie
 - `est-gt-0149` Wie viele Tonnen wiegt der ATLAS-Detektor am CERN ungefähr? → **7.000 Tonnen** (schwer; CERN, zeitlos)
 - `est-gt-0150` Wie viele Nobelpreise erhielt Marie Curie? → **2 Nobelpreise** (leicht; Nobel Foundation (nobelprize.org), zeitlos)
 - `est-gt-0151` In wie vielen Kategorien werden die Nobelpreise (einschließlich Wirtschaft) vergeben? → **6 Kategorien** (mittel; Nobel Foundation (nobelprize.org), zeitlos)
-- `est-gt-0152` Wie viele Meter tief reicht die Kola-Bohrung, das tiefste Bohrloch der Welt (gerundet)? → **12.262 Meter** (schwer; Guinness World Records, zeitlos) · oft geschätzt: 3.000
+- `est-gt-0152` Wie viele Meter tief reicht die Kola-Bohrung, das senkrecht tiefste Bohrloch der Welt (gerundet)? → **12.262 Meter** (schwer; Guinness World Records, zeitlos) · oft geschätzt: 3.000
 - `est-gt-0153` Wie viele Tonnen Gold besitzt die Deutsche Bundesbank (gerundet auf 50)? → **3.350 Tonnen** (schwer; Deutsche Bundesbank, 2024)
-- `est-gt-0154` Wie viele Zentimeter groß war Robert Wadlow, der größte Mensch der dokumentierten Geschichte? → **272 cm** (leicht; Guinness World Records, zeitlos)
+- `est-gt-0154` Wie viele Zentimeter groß war Robert Wadlow, der größte Mensch der dokumentierten Geschichte? → **272 cm** (mittel; Guinness World Records, zeitlos)
 - `est-gt-0155` Wie viele Jahre alt wurde Jeanne Calment, der älteste dokumentierte Mensch? → **122 Jahre** (leicht; Guinness World Records, 2025)
 - `est-gt-0156` Für wie viele US-Dollar wurde „Salvator Mundi“ 2017 versteigert (gerundet auf Millionen)? → **450.000.000 US-Dollar** (schwer; Christie's, zeitlos)
 - `est-gt-0157` Wie viele Karat hatte der Cullinan, der größte je gefundene Schmuckdiamant (gerundet)? → **3.106 Karat** (schwer; Royal Collection Trust, zeitlos)
@@ -796,7 +786,7 @@ Erzeugt aus den Paketen in diesem Ordner. Alle Einträge sind ungeprüft (`revie
 - `est-gt-0164` Wie alt wurde Johann Wolfgang von Goethe? → **82 Jahre** (mittel; Klassik Stiftung Weimar, zeitlos)
 - `est-gt-0165` Wie viele Seeleute kehrten 1522 mit der „Victoria“ von Magellans Weltumsegelung zurück? → **18 Seeleute** (schwer; Encyclopaedia Britannica, Artikel „Ferdinand Magellan“, zeitlos) · oft geschätzt: 100
 - `est-gt-0166` Wie viele Schiffe hatte Kolumbus auf seiner ersten Amerikareise dabei? → **3 Schiffe** (leicht; Encyclopaedia Britannica, Artikel „Christopher Columbus“, zeitlos)
-- `est-gt-0167` Wie viele Thesen veröffentlichte Martin Luther 1517? → **95 Thesen** (leicht; Luther-Gedenkstätten in Sachsen-Anhalt, zeitlos)
+- `est-gt-0167` Wie viele Thesen umfasste Martin Luthers Thesenanschlag gegen den Ablasshandel? → **95 Thesen** (leicht; Luther-Gedenkstätten in Sachsen-Anhalt, zeitlos)
 - `est-gt-0168` Wie viele Kilometer lang war die Berliner Mauer rund um West-Berlin (gerundet)? → **155 km** (mittel; Stiftung Berliner Mauer, zeitlos)
 - `est-gt-0169` Wie viele Personen unterzeichneten die Unabhängigkeitserklärung der USA? → **56 Personen** (schwer; U.S. National Archives, zeitlos)
 - `est-gt-0170` Welche Nummer trägt der letzte Artikel des Grundgesetzes? → **146 Artikel-Nr.** (schwer; Deutscher Bundestag, Grundgesetz, zeitlos)
@@ -829,3 +819,69 @@ Erzeugt aus den Paketen in diesem Ordner. Alle Einträge sind ungeprüft (`revie
 - `est-gt-0197` Wie viele Zentimeter misst ein Fuß als Längenmaß (gerundet)? → **30 cm** (leicht; National Institute of Standards and Technology (NIST), zeitlos)
 - `est-gt-0198` Wie viele Gramm wiegt eine Feinunze Gold (gerundet)? → **31 Gramm** (mittel; London Bullion Market Association (LBMA), zeitlos)
 - `est-gt-0199` Wie viele Hertz beträgt die Netzfrequenz im europäischen Stromnetz? → **50 Hz** (mittel; ENTSO-E (Verband Europäischer Übertragungsnetzbetreiber), zeitlos)
+
+## Prüfvermerk
+
+- `est-de-0012` bestätigt: 876 km Nord-Süd (List/Sylt bis Haldenwanger Eck/Oberstdorf) in mehreren Quellen bestätigt (u. a. deutschland.de-Umfeld, Schülerlexikon); keine Destatis-Seite direkt gefunden, Zahl aber konsistent.
+- `est-de-0021` bestätigt: 470 m bestätigt (berchtesgaden.de, Nationalpark-Umfeld). Titel 'höchster Wasserfall' wird von Triberg (163 m, aber gestufte Kaskaden) ebenfalls beansprucht; Röthbachfall gilt allgemein als höchster freier Fall.
+- `est-de-0024` bestätigt: 132 m über dem Rhein bestätigt (KuLaDig, Goethe-Institut).
+- `est-de-0040` bestätigt: Rund 24 t laut Metropolitankapitel / koelner-dom.de-Material; Dombaubericht 2023 bestätigt Guss 1923 Apolda.
+- `est-de-0059` korrigiert: 866 Mio. € sind die Gesamtkosten (Senat 2016). Der Anteil der Stadt Hamburg lag bei ca. 789 Mio. € – die bisherige Formulierung 'kostete ... die Stadt Hamburg' passt daher nicht zu 866. Frage umformuliert, Antwort bleibt 866; typicalGuess 77 (ursprünglich geplanter öffentlicher Anteil) kann bleiben.
+- `est-de-0061` korrigiert: Zahl 2.496 (gerundet 2.500) stammt aus einer LSBG-Zählung von 2004; keine aktuellere amtliche Zählung gefunden. Antwort 2500 bleibt, asOf/Quelle angepasst. Guinness nennt 2.300–2.500.
+- `est-de-0065` bestätigt: Ca. 26 Mio. Ziegel in allen Quellen (ingenieur.de, Berliner Zeitung, Gemeinde Reichenbach via Travelbook); keine DB-Primärquelle gefunden.
+- `est-de-0070` bestätigt: 0,88 € Jahreskaltmiete (= 1 Rheinischer Gulden) bestätigt (Fuggerei-Angaben via Wikipedia, Snopes, Berliner Kurier).
+- `est-de-0159` bestätigt: 3.454 m ü. M. laut Jungfraubahn-Pressemappe (jungfrau.ch). 3.463/3.466 m ist der Sattel, nicht der Bahnhof.
+- `est-de-0201` bestätigt: 8 Cent für Mehrweg-Bierflaschen laut Verbraucherzentrale NRW (Stand 2026); Bügelflaschen meist 15 Cent – 'üblicherweise' deckt das ab.
+- `est-de-0107` korrigiert: Die Jahreszahl 1949 in der Frage verrät die Antwort von est-de-0090 (Gründung der Bundesrepublik). Antwort 73 bleibt korrekt.
+- `est-de-0132` korrigiert: Die Jahreszahl 1517 in der Frage verrät die Antwort von est-de-0133. Antwort 95 bleibt.
+- `est-de-0174` korrigiert: Formulierung 'von 2013 bis 2023' verrät die Antwort (11 Jahre = 11 Titel). Antwort 11 bleibt korrekt (Serie endete 2024 mit Leverkusen).
+- `est-wn-0012` bestätigt: UNESCO World Heritage Centre (whc.unesco.org/en/list/754): 'contains 20% of the world's total unfrozen freshwater reserve' bestätigt.
+- `est-wn-0018` bestätigt: 275 Einzelfälle in gängigen Quellen (Wikipedia, WorldAtlas); die UNESCO-Seite nennt die Zahl nicht (nur ~2.700 m Breite, ~80 m Höhe) – Quelle besser auf Parkverwaltung/Britannica ändern. Zahl schwankt je nach Wasserstand (ca. 150–300), 'ungefähr' deckt das.
+- `est-wn-0038` bestätigt: SYKE-Umweltbericht 1/2017: 187.888 Seen (> 500 m²) → 188.000. Zählung hängt von der Seendefinition ab (SYKE nennt auch ~57.000 Seen > 1 ha); Frage sagt 'ungefähr', Mindestgröße wäre aber hilfreich.
+- `est-wn-0150` bestätigt: NPS Sequoia & Kings Canyon: 52.500 cu ft = 1.486,6 m³ → 1.487 bestätigt.
+- `est-wn-0151` bestätigt: ~6.000 t gängigste Angabe; andere Schätzungen 5.900–6.615 t (Live Science, BRIT). Keine USDA-FS-Seite mit dem Gewicht gefunden – Quelle ist schwach, Zahl aber Konsens.
+- `est-wn-0152` bestätigt: Guinness World Records 'Fastest growing plant': bis zu 91 cm pro Tag bestätigt.
+- `est-wn-0154` bestätigt: Böhm, Scherzer, Hedrich et al., Current Biology 2016 (Uni Würzburg): erst die zweite Berührung innerhalb kurzer Zeit löst das Zuschnappen aus.
+- `est-wn-0161` korrigiert: NASA (OTD-Satellitendaten, NTRS): 44 ± 5 Blitze pro Sekunde bestätigt. Das sind aber alle Blitze inkl. Wolke-Wolke; nur ein kleiner Teil schlägt am Boden ein – 'schlagen ... ein' ist daher falsch formuliert. Antwort 44 bleibt.
+- `est-wn-0162` bestätigt: DWD-Wetterlexikon (Glossar 'Blitz'): Blitzkanal ca. 30.000 Grad; DWD-'Thema des Tages' 2026: über 30.000, in Ausnahmefällen über 50.000 Grad.
+- `est-wn-0174` bestätigt: Größter Tidenhub ca. 16 m (16,3 m extremer Springtidenhub an Burntcoat Head; mittlerer Springtidenhub 14,5 m laut Guinness). Keine DFO-Primärseite gefunden, Zahl aber Standard.
+- `est-wn-0196` bestätigt: ICS/IUGS (Walker et al. 2009, ratifiziert 2018): Basis des Holozäns 11.700 Jahre b2k (vor 2000), heute gerundet unverändert 11.700.
+- `est-wn-0025` gestrichen: Fläche umstritten: 0,44 km² (44 ha) im CIA World Factbook und vielen Quellen, 0,49 km² (49 ha) in neueren Atlanten/Wikipedia (Korrektur seit 1945/46). Abweichung ~11 %, keine eindeutige amtliche Angabe gefunden.
+- `est-ae-0016` bestätigt: Verified: 10,6 g Zucker/100 ml (REWE product pages, Coca-Cola Europacific Partners DE) -> 34,98 g per 330-ml can = 35. Hint: the source field '(10,6 g/100 ml)' lets players compute the answer if sources are shown before answering; the question text '330-ml-Dose' also gives away est-ae-0175 (dropped below).
+- `est-ae-0020` bestätigt: Verified: Kölsch-Stange is the traditional 0,2-l glass (Wikipedia 'Kölsch (beer)', glassware listings for 0,2-l Kölschstangen).
+- `est-ae-0021` bestätigt: Verified: Pittermännchen = 10-Liter-Fass (Wikipedia 'Kölsch (beer)'; drink menus of Cologne bars list Pittermännchen 10 l).
+- `est-ae-0023` bestätigt: Verified: Mekonnen & Hoekstra 2012 (Ecosystems 15:401-415) give a global average of 15 415 l/kg beef (UNCCD, WEF citations). Other studies give regional values from about 13 000 to 22 000 l/kg; the question correctly names the source.
+- `est-ae-0024` bestätigt: Verified: 'mehr als 3.200 Brotsorten' in the Brotregister (Deutsche Handwerks Zeitung, Tag des Brotes; Rheinpfalz 'über 3200 Brotsorten'). brotinstitut.de could not be reached from this session, so the current exact count was not confirmed directly.
+- `est-ae-0025` bestätigt: Verified: AVPN Disciplinare says the diameter must not exceed 35 cm, rim included (AVPN Disciplinare PDF, pizzanapoletana.org).
+- `est-ae-0029` bestätigt: Verified: a fresh yeast cube weighs 42 g (lecker.de; product data such as Wieninger Hefe 42 g on Open Food Facts).
+- `est-ae-0037` bestätigt: Verified via secondary sources: the INEI espresso is 7 g (older INEI rules: 7 g ± 0,5 g, 25 ml, 25 s). espressoitaliano.org could not be reached from this session. Note: INEI is a trade association, not a state institute ('italienisches Espresso-Institut' is acceptable).
+- `est-ae-0047` bestätigt: Verified: a full-size ISO (German) keyboard has 105 keys and a US ANSI one 104 (Logitech DE 'ANSI vs. ISO', Keychron). Note: the key count is not set by DIN 2137 / ISO 9995; better source: 'übliches ISO-Volltastatur-Layout (Hersteller, z. B. Logitech)'.
+- `est-ae-0056` bestätigt: Verified: EPAL data sheet (09/2023) and GPAL Merkblatt: 11 boards, 9 blocks, 78 nails.
+- `est-ae-0087` bestätigt: Verified: the German Scrabble 'Das Original' has 102 Buchstabensteine including 2 Blanko-/Jokersteine (contents list; Mattel rules PDF).
+- `est-ae-0124` bestätigt: Verified: Paris 2024 Germany 12 gold, 13 silver, 8 bronze = 33, rank 10 (Sport1 Medaillenspiegel, Berliner Zeitung, Statista).
+- `est-ae-0192` bestätigt: Verified: Walt Disney 26 Oscars total, of which 22 competitive (plus 4 honorary), from 59 nominations; listed by Guinness (Wikipedia 'List of Academy Awards for Walt Disney', Slashfilm, ComicBook).
+- `est-ae-0161` korrigiert: 'Erste reguläre Folge' is ambiguous: the series premiere (Christmas special 'Simpsons Roasting on an Open Fire') aired on 17 Dec 1989, but the first regular-season episode ('Bart the Genius') aired on 14 Jan 1990. Reworded so that 1989 is unambiguous.
+- `est-ae-0175` gestrichen: Given away by est-ae-0016 ('330-ml-Dose Coca-Cola'). Also ambiguous: 0,5-l cans are common in Germany (beer, energy drinks), so 'Standard-Getränkedose' is not clear-cut.
+- `est-gt-0011` bestätigt: Verified: the Rat der Volksbeauftragten proclaimed women's suffrage on 12 Nov 1918, and it gained legal force with the Reichswahlgesetz of 30 Nov 1918 (bpb, Bundestag Kalenderblatt, DHM LeMO). Women first voted on 19 Jan 1919, which some players may answer, but 1918 is the standard answer.
+- `est-gt-0046` bestätigt: Verified: 2,5 million rivets (toureiffel.paris official site; Google Arts & Culture).
+- `est-gt-0052` bestätigt: Verified as the standard estimate: about 2,3 million blocks (Wikipedia, Biblical Archaeology Society). The Lehner/DMJM study gives 2-2,8 million, net about 2 million; it is an estimate, so the wording 'ungefähr' is appropriate.
+- `est-gt-0067` bestätigt: 50 000 is the most common figure (World History Encyclopedia: about 45 000 seated + 5 000 standing). Scholarly estimates range from about 45 000 to 60 000, some up to 80 000. The question says 'schätzungsweise', so this is acceptable. colosseo.it could not be reached. Consider difficulty 'mittel' instead of 'leicht'.
+- `est-gt-0072` bestätigt: Verified: Lærdalstunnel 24,51 km, still the world's longest road tunnel (Visit Norway, Wikipedia, National Geographic). 24,51 rounds to 25.
+- `est-gt-0073` bestätigt: Verified: London Underground 402 km (250 miles) (TfL facts as cited by Wikipedia).
+- `est-gt-0077` bestätigt: Verified: series production started on 27 Dec 1945 with the 25-PS engine (Volkswagen Newsroom 'Vor 75 Jahren: Beginn der Serienfertigung').
+- `est-gt-0095` bestätigt: Verified: 20 Concordes in total (2 prototypes, 2 pre-production, 2 development/first production airframes, 14 airline production aircraft) (Wikipedia 'List of Concorde aircraft', Heritage Concorde).
+- `est-gt-0097` bestätigt: Verified: An-225 wingspan 88,4 m (SKYbrary: 88,50 m). Rounds to 88.
+- `est-gt-0104` bestätigt: Verified: 17 468 vacuum tubes (PBS 'A Science Odyssey', radiomuseum.org). Penn itself says 'more than 17 000'; some sources round to about 18 000.
+- `est-gt-0123` bestätigt: Verified: Sasson's 1975 Kodak prototype used a 100 × 100 Fairchild CCD = 0,01 MP = 10 000 pixels (IEEE Spectrum, Wikipedia).
+- `est-gt-0128` korrigiert: Price $3 995 verified (Wikipedia 'DynaTAC', radiomuseum.org, TIME). The phone was unveiled and FCC-approved in 1983, but sales started in 1984, so the year '1983' in the question is disputable. Reworded to 'bei seiner Markteinführung'.
+- `est-gt-0147` bestätigt: Verified: 1 093 US patents (NPS Thomas Edison NHP 'For Kids' page and brochure; H.R. 5377). About 2 332 worldwide.
+- `est-gt-0149` bestätigt: Verified: ATLAS weighs about 7 000 t, 46 m long, 25 m in diameter (home.cern ATLAS page, ATLAS fact sheet).
+- `est-gt-0153` bestätigt: Verified: end of 2024 about 3 352 t (Bundesbank Geschäftsbericht 2024 as reported in the press), which rounds to 3 350 when rounding to 50.
+- `est-gt-0162` bestätigt: Verified: 16 children (11 daughters, 5 sons) (GHDI on the Meytens family portrait; ÖBV teaching material; timetravel-vienna).
+- `est-gt-0068` korrigiert: 517 cm (Wikipedia, Accademia data) includes the statue's own marble base; the figure alone is about 434 cm. The current wording '(ohne Sockel)' is ambiguous and could be read as 'figure only' (about 434). Reworded. Alternatively drop the parenthetical. galleriaaccademiafirenze.it could not be reached.
+- `est-gt-0069` korrigiert: Wrong as worded: the highest pier (P2) is about 245 m (Structurae 244,96 m). 343 m is the total height of pier P2 plus its 87-m pylon (Guinness 'tallest bridge'). Reworded to keep the famous 343 m. Alternative: keep the old wording and set answer 245.
+- `est-gt-0109` korrigiert: The old wording '...CD-ROM mit 74 Minuten' gives away the answer to est-gt-0107 (74 Minuten). The answer stays 650.
+- `est-gt-0119` korrigiert: 'verdoppelt' gives away the answer if the player knows est-gt-0118 (140), and the reverse. The answer stays 280.
+- `est-gt-0152` korrigiert: 12 262 m confirmed, but Kola holds the record only for true vertical depth. Longer boreholes by measured depth exist: Al Shaheen 12 289 m (2008), Sakhalin OP-11 12 345 m (2011), Chayvo Z-44 about 12 376 m. 'senkrecht' added. The answer stays 12262.
+- `est-gt-0154` korrigiert: Wadlow's height of 272 cm is correct, but it is not 'leicht' for an estimation question (most players do not know the exact figure).
+- `est-gt-0167` korrigiert: '...veröffentlichte Martin Luther 1517' gives away the answer to est-gt-0002 (1517). The year is removed; the answer stays 95.

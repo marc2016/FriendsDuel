@@ -1,0 +1,8878 @@
+{
+  "pack": "alltag",
+  "name": "Alltag & Zuhause",
+  "language": "de",
+  "reviewed": false,
+  "questions": [
+    {
+      "id": "maj-al-0001",
+      "question": "Nenne etwas, das man im Kühlschrank fast immer hat.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Milch",
+          "share": 30,
+          "variants": [
+            "Milchtüte",
+            "Vollmilch",
+            "H-Milch"
+          ]
+        },
+        {
+          "text": "Butter",
+          "share": 22,
+          "variants": [
+            "Margarine",
+            "Butterstück"
+          ]
+        },
+        {
+          "text": "Käse",
+          "share": 12,
+          "variants": [
+            "Gouda",
+            "Scheibenkäse",
+            "Käsescheiben"
+          ]
+        },
+        {
+          "text": "Eier",
+          "share": 8,
+          "variants": [
+            "Ei",
+            "Hühnereier"
+          ]
+        },
+        {
+          "text": "Wurst",
+          "share": 7,
+          "variants": [
+            "Aufschnitt",
+            "Salami",
+            "Wurstaufschnitt"
+          ]
+        },
+        {
+          "text": "Joghurt",
+          "share": 5,
+          "variants": [
+            "Jogurt",
+            "Joghurts",
+            "Naturjoghurt"
+          ]
+        },
+        {
+          "text": "Ketchup",
+          "share": 4,
+          "variants": [
+            "Tomatenketchup",
+            "Ketschup"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0002",
+      "question": "Nenne einen Raum in einer Wohnung.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Küche",
+          "share": 38,
+          "variants": [
+            "Küchen",
+            "Wohnküche"
+          ]
+        },
+        {
+          "text": "Wohnzimmer",
+          "share": 20,
+          "variants": [
+            "Stube",
+            "Wohnstube"
+          ]
+        },
+        {
+          "text": "Badezimmer",
+          "share": 15,
+          "variants": [
+            "Bad",
+            "Toilette",
+            "WC"
+          ]
+        },
+        {
+          "text": "Schlafzimmer",
+          "share": 15,
+          "variants": [
+            "Schlafraum"
+          ]
+        },
+        {
+          "text": "Flur",
+          "share": 5,
+          "variants": [
+            "Diele",
+            "Gang",
+            "Korridor"
+          ]
+        },
+        {
+          "text": "Kinderzimmer",
+          "share": 4,
+          "variants": [
+            "Kinderraum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0003",
+      "question": "Was nimmt man immer mit, wenn man das Haus verlässt?",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Schlüssel",
+          "share": 45,
+          "variants": [
+            "Haustürschlüssel",
+            "Schlüsselbund",
+            "Hausschlüssel"
+          ]
+        },
+        {
+          "text": "Handy",
+          "share": 30,
+          "variants": [
+            "Smartphone",
+            "Mobiltelefon",
+            "Telefon"
+          ]
+        },
+        {
+          "text": "Geldbeutel",
+          "share": 12,
+          "variants": [
+            "Portemonnaie",
+            "Geldbörse",
+            "Brieftasche",
+            "Portmonee"
+          ]
+        },
+        {
+          "text": "Tasche",
+          "share": 4,
+          "variants": [
+            "Handtasche",
+            "Rucksack"
+          ]
+        },
+        {
+          "text": "Jacke",
+          "share": 3,
+          "variants": [
+            "Mantel",
+            "Jacken"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0004",
+      "question": "Nenne ein Küchengerät, das man nur selten benutzt.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Waffeleisen",
+          "share": 20,
+          "variants": [
+            "Waffelautomat",
+            "Waffelmaker"
+          ]
+        },
+        {
+          "text": "Fondue",
+          "share": 15,
+          "variants": [
+            "Fonduetopf",
+            "Fondueset"
+          ]
+        },
+        {
+          "text": "Raclette",
+          "share": 12,
+          "variants": [
+            "Raclettegrill",
+            "Raclettegerät"
+          ]
+        },
+        {
+          "text": "Eismaschine",
+          "share": 12,
+          "variants": [
+            "Eiscrememaschine",
+            "Speiseeismaschine"
+          ]
+        },
+        {
+          "text": "Brotbackautomat",
+          "share": 10,
+          "variants": [
+            "Brotbackmaschine",
+            "Backautomat"
+          ]
+        },
+        {
+          "text": "Fritteuse",
+          "share": 8,
+          "variants": [
+            "Friteuse",
+            "Heißluftfritteuse",
+            "Airfryer"
+          ]
+        },
+        {
+          "text": "Entsafter",
+          "share": 8,
+          "variants": [
+            "Saftpresse",
+            "Saftmaschine"
+          ]
+        },
+        {
+          "text": "Nudelmaschine",
+          "share": 6,
+          "variants": [
+            "Pastamaschine"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0005",
+      "question": "Nenne eine Hausarbeit, die kaum jemand gern macht.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Bügeln",
+          "share": 30,
+          "variants": [
+            "Bügelwäsche",
+            "Wäsche bügeln"
+          ]
+        },
+        {
+          "text": "Fenster putzen",
+          "share": 25,
+          "variants": [
+            "Fenster",
+            "Scheiben putzen"
+          ]
+        },
+        {
+          "text": "Bad putzen",
+          "share": 15,
+          "variants": [
+            "Klo putzen",
+            "Toilette putzen"
+          ]
+        },
+        {
+          "text": "Staubsaugen",
+          "share": 10,
+          "variants": [
+            "Saugen"
+          ]
+        },
+        {
+          "text": "Wäsche aufhängen",
+          "share": 7,
+          "variants": [
+            "Aufhängen",
+            "Wäsche"
+          ]
+        },
+        {
+          "text": "Abwaschen",
+          "share": 6,
+          "variants": [
+            "Spülen",
+            "Abwasch",
+            "Geschirr spülen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0006",
+      "question": "Nenne etwas, das man in jedem Badezimmer findet.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Zahnbürste",
+          "share": 22,
+          "variants": [
+            "Zahnbürsten",
+            "Zahnputzbecher"
+          ]
+        },
+        {
+          "text": "Toilette",
+          "share": 18,
+          "variants": [
+            "Klo",
+            "WC",
+            "Kloschüssel"
+          ]
+        },
+        {
+          "text": "Handtuch",
+          "share": 15,
+          "variants": [
+            "Handtücher",
+            "Badetuch"
+          ]
+        },
+        {
+          "text": "Dusche",
+          "share": 12,
+          "variants": [
+            "Duschkabine",
+            "Brause"
+          ]
+        },
+        {
+          "text": "Waschbecken",
+          "share": 10,
+          "variants": [
+            "Waschtisch",
+            "Becken"
+          ]
+        },
+        {
+          "text": "Spiegel",
+          "share": 10,
+          "variants": [
+            "Badspiegel",
+            "Spiegelschrank"
+          ]
+        },
+        {
+          "text": "Seife",
+          "share": 8,
+          "variants": [
+            "Flüssigseife",
+            "Seifenspender"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0007",
+      "question": "Nenne ein typisches Haustier für Kinder.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Kaninchen",
+          "share": 30,
+          "variants": [
+            "Hase",
+            "Hasen",
+            "Häschen",
+            "Zwergkaninchen"
+          ]
+        },
+        {
+          "text": "Meerschweinchen",
+          "share": 25,
+          "variants": [
+            "Meeri",
+            "Meerschwein"
+          ]
+        },
+        {
+          "text": "Hamster",
+          "share": 15,
+          "variants": [
+            "Goldhamster",
+            "Zwerghamster"
+          ]
+        },
+        {
+          "text": "Hund",
+          "share": 12,
+          "variants": [
+            "Hunde",
+            "Welpe",
+            "Hündchen"
+          ]
+        },
+        {
+          "text": "Katze",
+          "share": 10,
+          "variants": [
+            "Kätzchen",
+            "Kater",
+            "Katzen"
+          ]
+        },
+        {
+          "text": "Wellensittich",
+          "share": 4,
+          "variants": [
+            "Sittich",
+            "Vogel",
+            "Wellensittiche"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0008",
+      "question": "Was macht man, wenn morgens der Wecker klingelt?",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Snooze drücken",
+          "share": 50,
+          "variants": [
+            "Snooze",
+            "Schlummertaste",
+            "Weiterschlafen",
+            "Noch fünf Minuten"
+          ]
+        },
+        {
+          "text": "Aufstehen",
+          "share": 25,
+          "variants": [
+            "Raus aus dem Bett"
+          ]
+        },
+        {
+          "text": "Wecker ausmachen",
+          "share": 12,
+          "variants": [
+            "Ausschalten",
+            "Wecker aus"
+          ]
+        },
+        {
+          "text": "Fluchen",
+          "share": 5,
+          "variants": [
+            "Schimpfen",
+            "Stöhnen"
+          ]
+        },
+        {
+          "text": "Aufs Handy schauen",
+          "share": 4,
+          "variants": [
+            "Handy",
+            "Handy checken"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0009",
+      "question": "Nenne ein Schulfach, vor dem viele Angst hatten.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Mathe",
+          "share": 50,
+          "variants": [
+            "Mathematik",
+            "Matheunterricht"
+          ]
+        },
+        {
+          "text": "Physik",
+          "share": 15,
+          "variants": [
+            "Physikunterricht"
+          ]
+        },
+        {
+          "text": "Chemie",
+          "share": 12,
+          "variants": [
+            "Chemieunterricht"
+          ]
+        },
+        {
+          "text": "Latein",
+          "share": 8,
+          "variants": [
+            "Lateinisch",
+            "Lateinunterricht"
+          ]
+        },
+        {
+          "text": "Französisch",
+          "share": 5,
+          "variants": [
+            "Franz",
+            "Französischunterricht"
+          ]
+        },
+        {
+          "text": "Deutsch",
+          "share": 3,
+          "variants": [
+            "Deutschunterricht"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0010",
+      "question": "Nenne ein Schulfach, das viele am liebsten mochten.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Sport",
+          "share": 50,
+          "variants": [
+            "Sportunterricht",
+            "Leibesübungen"
+          ]
+        },
+        {
+          "text": "Kunst",
+          "share": 15,
+          "variants": [
+            "Kunstunterricht",
+            "Malen",
+            "Zeichnen"
+          ]
+        },
+        {
+          "text": "Musik",
+          "share": 10,
+          "variants": [
+            "Musikunterricht"
+          ]
+        },
+        {
+          "text": "Mathe",
+          "share": 8,
+          "variants": [
+            "Mathematik"
+          ]
+        },
+        {
+          "text": "Pause",
+          "share": 7,
+          "variants": [
+            "Große Pause",
+            "Hofpause"
+          ]
+        },
+        {
+          "text": "Biologie",
+          "share": 5,
+          "variants": [
+            "Bio",
+            "Biounterricht"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0011",
+      "question": "Nenne etwas, das man in einer Federmappe findet.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Bleistift",
+          "share": 30,
+          "variants": [
+            "Bleistifte",
+            "Bleier"
+          ]
+        },
+        {
+          "text": "Radiergummi",
+          "share": 20,
+          "variants": [
+            "Radierer",
+            "Ratzefummel",
+            "Radiergummis"
+          ]
+        },
+        {
+          "text": "Kuli",
+          "share": 15,
+          "variants": [
+            "Kugelschreiber",
+            "Kulis"
+          ]
+        },
+        {
+          "text": "Lineal",
+          "share": 10,
+          "variants": [
+            "Geodreieck",
+            "Lineale"
+          ]
+        },
+        {
+          "text": "Spitzer",
+          "share": 8,
+          "variants": [
+            "Anspitzer",
+            "Bleistiftspitzer"
+          ]
+        },
+        {
+          "text": "Buntstifte",
+          "share": 7,
+          "variants": [
+            "Buntstift",
+            "Farbstifte"
+          ]
+        },
+        {
+          "text": "Füller",
+          "share": 5,
+          "variants": [
+            "Füllfederhalter",
+            "Füllfeder",
+            "Patronenfüller"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0012",
+      "question": "Was macht man als Erstes nach dem Aufstehen?",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Aufs Klo",
+          "share": 30,
+          "variants": [
+            "Toilette",
+            "Klo",
+            "Pinkeln"
+          ]
+        },
+        {
+          "text": "Kaffee kochen",
+          "share": 25,
+          "variants": [
+            "Kaffee",
+            "Kaffee trinken",
+            "Kaffeemaschine an"
+          ]
+        },
+        {
+          "text": "Handy checken",
+          "share": 12,
+          "variants": [
+            "Handy",
+            "Aufs Handy schauen",
+            "Nachrichten lesen"
+          ]
+        },
+        {
+          "text": "Zähne putzen",
+          "share": 12,
+          "variants": [
+            "Zahnpflege",
+            "Zähne"
+          ]
+        },
+        {
+          "text": "Duschen",
+          "share": 10,
+          "variants": [
+            "Dusche",
+            "Unter die Dusche"
+          ]
+        },
+        {
+          "text": "Wecker ausmachen",
+          "share": 5,
+          "variants": [
+            "Wecker aus",
+            "Snooze",
+            "Schlummertaste"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0013",
+      "question": "Nenne etwas, das man im Bett macht außer schlafen.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Lesen",
+          "share": 35,
+          "variants": [
+            "Buch lesen",
+            "Bücher lesen"
+          ]
+        },
+        {
+          "text": "Handy",
+          "share": 20,
+          "variants": [
+            "Am Handy",
+            "Scrollen",
+            "Handy spielen"
+          ]
+        },
+        {
+          "text": "Fernsehen",
+          "share": 15,
+          "variants": [
+            "Serien schauen",
+            "Netflix",
+            "Filme schauen"
+          ]
+        },
+        {
+          "text": "Kuscheln",
+          "share": 10,
+          "variants": [
+            "Schmusen",
+            "Knuddeln"
+          ]
+        },
+        {
+          "text": "Frühstücken",
+          "share": 5,
+          "variants": [
+            "Frühstück im Bett",
+            "Frühstück"
+          ]
+        },
+        {
+          "text": "Träumen",
+          "share": 5,
+          "variants": [
+            "Tagträumen",
+            "Träume"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0014",
+      "question": "Nenne etwas, das man ständig verlegt.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Schlüssel",
+          "share": 45,
+          "variants": [
+            "Schlüsselbund",
+            "Hausschlüssel",
+            "Autoschlüssel"
+          ]
+        },
+        {
+          "text": "Brille",
+          "share": 20,
+          "variants": [
+            "Lesebrille",
+            "Sonnenbrille"
+          ]
+        },
+        {
+          "text": "Handy",
+          "share": 12,
+          "variants": [
+            "Smartphone",
+            "Telefon"
+          ]
+        },
+        {
+          "text": "Fernbedienung",
+          "share": 10,
+          "variants": [
+            "Fernbedienungen",
+            "Fernsteuerung"
+          ]
+        },
+        {
+          "text": "Geldbeutel",
+          "share": 5,
+          "variants": [
+            "Portemonnaie",
+            "Geldbörse"
+          ]
+        },
+        {
+          "text": "Kugelschreiber",
+          "share": 4,
+          "variants": [
+            "Kuli",
+            "Stift"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0015",
+      "question": "Nenne einen Gegenstand im Wohnzimmer.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Sofa",
+          "share": 40,
+          "variants": [
+            "Couch",
+            "Sofas",
+            "Kanapee"
+          ]
+        },
+        {
+          "text": "Fernseher",
+          "share": 30,
+          "variants": [
+            "TV",
+            "Fernsehen",
+            "Glotze"
+          ]
+        },
+        {
+          "text": "Tisch",
+          "share": 8,
+          "variants": [
+            "Couchtisch",
+            "Wohnzimmertisch"
+          ]
+        },
+        {
+          "text": "Regal",
+          "share": 5,
+          "variants": [
+            "Bücherregal",
+            "Schrankwand"
+          ]
+        },
+        {
+          "text": "Teppich",
+          "share": 5,
+          "variants": [
+            "Teppiche",
+            "Läufer"
+          ]
+        },
+        {
+          "text": "Lampe",
+          "share": 4,
+          "variants": [
+            "Stehlampe",
+            "Leuchte"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0016",
+      "question": "Nenne etwas, das in fast jeder Handtasche steckt.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Geldbeutel",
+          "share": 22,
+          "variants": [
+            "Portemonnaie",
+            "Geldbörse",
+            "Brieftasche"
+          ]
+        },
+        {
+          "text": "Taschentücher",
+          "share": 18,
+          "variants": [
+            "Taschentuch",
+            "Tempo",
+            "Tempos"
+          ]
+        },
+        {
+          "text": "Schlüssel",
+          "share": 13,
+          "variants": [
+            "Schlüsselbund",
+            "Hausschlüssel"
+          ]
+        },
+        {
+          "text": "Handy",
+          "share": 11,
+          "variants": [
+            "Smartphone",
+            "Telefon"
+          ]
+        },
+        {
+          "text": "Lippenstift",
+          "share": 7,
+          "variants": [
+            "Lipgloss",
+            "Labello",
+            "Lippenpflege"
+          ]
+        },
+        {
+          "text": "Kaugummi",
+          "share": 4,
+          "variants": [
+            "Kaugummis",
+            "Pfefferminz"
+          ]
+        },
+        {
+          "text": "Bürste",
+          "share": 4,
+          "variants": [
+            "Haarbürste",
+            "Kamm"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0017",
+      "question": "Nenne etwas, das in der Krimskrams-Schublade liegt.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Batterien",
+          "share": 22,
+          "variants": [
+            "Batterie",
+            "Akkus"
+          ]
+        },
+        {
+          "text": "Gummibänder",
+          "share": 13,
+          "variants": [
+            "Gummiband",
+            "Gummis",
+            "Haushaltsgummis"
+          ]
+        },
+        {
+          "text": "Kugelschreiber",
+          "share": 11,
+          "variants": [
+            "Kuli",
+            "Stifte",
+            "Kulis"
+          ]
+        },
+        {
+          "text": "Klebeband",
+          "share": 9,
+          "variants": [
+            "Tesa",
+            "Tesafilm",
+            "Klebefilm"
+          ]
+        },
+        {
+          "text": "Schere",
+          "share": 9,
+          "variants": [
+            "Scheren"
+          ]
+        },
+        {
+          "text": "Feuerzeug",
+          "share": 7,
+          "variants": [
+            "Streichhölzer",
+            "Feuerzeuge"
+          ]
+        },
+        {
+          "text": "Kabel",
+          "share": 4,
+          "variants": [
+            "Ladekabel",
+            "Kabelsalat"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0018",
+      "question": "Nenne ein Werkzeug, das in jedem Haushalt liegt.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Hammer",
+          "share": 45,
+          "variants": [
+            "Hämmer",
+            "Hammerchen"
+          ]
+        },
+        {
+          "text": "Schraubenzieher",
+          "share": 30,
+          "variants": [
+            "Schraubendreher",
+            "Kreuzschlitz"
+          ]
+        },
+        {
+          "text": "Zange",
+          "share": 10,
+          "variants": [
+            "Kombizange",
+            "Rohrzange",
+            "Zangen"
+          ]
+        },
+        {
+          "text": "Akkuschrauber",
+          "share": 5,
+          "variants": [
+            "Bohrmaschine",
+            "Bohrer"
+          ]
+        },
+        {
+          "text": "Zollstock",
+          "share": 4,
+          "variants": [
+            "Meterstab",
+            "Maßband"
+          ]
+        },
+        {
+          "text": "Säge",
+          "share": 3,
+          "variants": [
+            "Fuchsschwanz",
+            "Handsäge"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0019",
+      "question": "Nenne einen Beruf, den kleine Kinder werden wollen.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Polizist",
+          "share": 22,
+          "variants": [
+            "Polizistin",
+            "Polizei"
+          ]
+        },
+        {
+          "text": "Feuerwehrmann",
+          "share": 19,
+          "variants": [
+            "Feuerwehr",
+            "Feuerwehrfrau"
+          ]
+        },
+        {
+          "text": "Tierarzt",
+          "share": 13,
+          "variants": [
+            "Tierärztin"
+          ]
+        },
+        {
+          "text": "Arzt",
+          "share": 9,
+          "variants": [
+            "Ärztin",
+            "Doktor"
+          ]
+        },
+        {
+          "text": "Lehrer",
+          "share": 5,
+          "variants": [
+            "Lehrerin"
+          ]
+        },
+        {
+          "text": "Astronaut",
+          "share": 4,
+          "variants": [
+            "Astronautin",
+            "Raumfahrer"
+          ]
+        },
+        {
+          "text": "Fußballer",
+          "share": 4,
+          "variants": [
+            "Fußballspieler",
+            "Fußballprofi",
+            "Fußballerin"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0020",
+      "question": "Nenne etwas, das im Büro auf dem Schreibtisch steht.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Computer",
+          "share": 22,
+          "variants": [
+            "PC",
+            "Laptop",
+            "Rechner",
+            "Notebook"
+          ]
+        },
+        {
+          "text": "Kaffeetasse",
+          "share": 10,
+          "variants": [
+            "Tasse",
+            "Kaffeebecher",
+            "Becher"
+          ]
+        },
+        {
+          "text": "Telefon",
+          "share": 9,
+          "variants": [
+            "Diensttelefon",
+            "Festnetztelefon"
+          ]
+        },
+        {
+          "text": "Stifte",
+          "share": 7,
+          "variants": [
+            "Kugelschreiber",
+            "Kuli",
+            "Stift"
+          ]
+        },
+        {
+          "text": "Tastatur",
+          "share": 6,
+          "variants": [
+            "Keyboard"
+          ]
+        },
+        {
+          "text": "Papier",
+          "share": 4,
+          "variants": [
+            "Zettel",
+            "Akten",
+            "Notizblock"
+          ]
+        },
+        {
+          "text": "Pflanze",
+          "share": 4,
+          "variants": [
+            "Zimmerpflanze",
+            "Blume",
+            "Kaktus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0021",
+      "question": "Nenne etwas, das im Homeoffice ablenkt.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Kinder",
+          "share": 20,
+          "variants": [
+            "Kind",
+            "Nachwuchs"
+          ]
+        },
+        {
+          "text": "Kühlschrank",
+          "share": 18,
+          "variants": [
+            "Essen",
+            "Snacks",
+            "Snacken"
+          ]
+        },
+        {
+          "text": "Haushalt",
+          "share": 15,
+          "variants": [
+            "Wäsche",
+            "Putzen",
+            "Hausarbeit"
+          ]
+        },
+        {
+          "text": "Handy",
+          "share": 15,
+          "variants": [
+            "Smartphone",
+            "Social Media"
+          ]
+        },
+        {
+          "text": "Haustier",
+          "share": 10,
+          "variants": [
+            "Hund",
+            "Katze"
+          ]
+        },
+        {
+          "text": "Sofa",
+          "share": 8,
+          "variants": [
+            "Couch",
+            "Bett"
+          ]
+        },
+        {
+          "text": "Fernseher",
+          "share": 8,
+          "variants": [
+            "Fernsehen",
+            "Netflix",
+            "Serien"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0022",
+      "question": "Nenne den Wochentag, den die meisten am liebsten mögen.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Freitag",
+          "share": 45,
+          "variants": [
+            "Freitags",
+            "Fr"
+          ]
+        },
+        {
+          "text": "Samstag",
+          "share": 35,
+          "variants": [
+            "Sonnabend",
+            "Samstags",
+            "Sa"
+          ]
+        },
+        {
+          "text": "Sonntag",
+          "share": 14,
+          "variants": [
+            "Sonntags",
+            "So"
+          ]
+        },
+        {
+          "text": "Mittwoch",
+          "share": 3,
+          "variants": [
+            "Mittwochs",
+            "Bergfest"
+          ]
+        },
+        {
+          "text": "Donnerstag",
+          "share": 2,
+          "variants": [
+            "Donnerstags",
+            "Do"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0023",
+      "question": "Wofür braucht man im Alltag Münzen?",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Einkaufswagen",
+          "share": 22,
+          "variants": [
+            "Einkaufswagenchip",
+            "Wagen"
+          ]
+        },
+        {
+          "text": "Parkautomat",
+          "share": 20,
+          "variants": [
+            "Parken",
+            "Parkuhr",
+            "Parkschein"
+          ]
+        },
+        {
+          "text": "Öffentliche Toilette",
+          "share": 15,
+          "variants": [
+            "Toilette",
+            "Klo",
+            "WC"
+          ]
+        },
+        {
+          "text": "Automat",
+          "share": 12,
+          "variants": [
+            "Snackautomat",
+            "Getränkeautomat",
+            "Kaugummiautomat"
+          ]
+        },
+        {
+          "text": "Trinkgeld",
+          "share": 10,
+          "variants": [
+            "Tip"
+          ]
+        },
+        {
+          "text": "Waschsalon",
+          "share": 5,
+          "variants": [
+            "Waschautomat"
+          ]
+        },
+        {
+          "text": "Schließfach",
+          "share": 5,
+          "variants": [
+            "Spind"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0024",
+      "question": "Nenne eine Automarke.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "VW",
+          "share": 35,
+          "variants": [
+            "Volkswagen",
+            "Golf"
+          ]
+        },
+        {
+          "text": "BMW",
+          "share": 18,
+          "variants": [
+            "Bayerische Motorenwerke"
+          ]
+        },
+        {
+          "text": "Mercedes",
+          "share": 15,
+          "variants": [
+            "Mercedes-Benz",
+            "Benz",
+            "Daimler"
+          ]
+        },
+        {
+          "text": "Audi",
+          "share": 12,
+          "variants": [
+            "Audis"
+          ]
+        },
+        {
+          "text": "Opel",
+          "share": 7,
+          "variants": [
+            "Opel Corsa"
+          ]
+        },
+        {
+          "text": "Porsche",
+          "share": 4,
+          "variants": [
+            "Porsche 911"
+          ]
+        },
+        {
+          "text": "Ford",
+          "share": 4,
+          "variants": [
+            "Ford Fiesta"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0025",
+      "question": "Nenne etwas, das man an einer Haustür findet.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Klingel",
+          "share": 22,
+          "variants": [
+            "Türklingel",
+            "Klingelschild",
+            "Glocke"
+          ]
+        },
+        {
+          "text": "Briefkasten",
+          "share": 11,
+          "variants": [
+            "Briefschlitz",
+            "Postkasten"
+          ]
+        },
+        {
+          "text": "Namensschild",
+          "share": 9,
+          "variants": [
+            "Türschild",
+            "Name"
+          ]
+        },
+        {
+          "text": "Fußmatte",
+          "share": 9,
+          "variants": [
+            "Fußabtreter",
+            "Abtreter"
+          ]
+        },
+        {
+          "text": "Schloss",
+          "share": 7,
+          "variants": [
+            "Türschloss",
+            "Schlüsselloch"
+          ]
+        },
+        {
+          "text": "Türklinke",
+          "share": 6,
+          "variants": [
+            "Klinke",
+            "Türgriff",
+            "Knauf"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0026",
+      "question": "Nenne etwas, das man auf dem Balkon hat.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Pflanzen",
+          "share": 35,
+          "variants": [
+            "Blumen",
+            "Pflanze",
+            "Blumenkasten",
+            "Topfpflanzen"
+          ]
+        },
+        {
+          "text": "Stuhl",
+          "share": 15,
+          "variants": [
+            "Stühle",
+            "Balkonstuhl",
+            "Gartenstuhl"
+          ]
+        },
+        {
+          "text": "Tisch",
+          "share": 10,
+          "variants": [
+            "Balkontisch",
+            "Tischchen"
+          ]
+        },
+        {
+          "text": "Grill",
+          "share": 10,
+          "variants": [
+            "Elektrogrill",
+            "Balkongrill"
+          ]
+        },
+        {
+          "text": "Wäscheständer",
+          "share": 8,
+          "variants": [
+            "Wäschetrockner",
+            "Wäschespinne"
+          ]
+        },
+        {
+          "text": "Liegestuhl",
+          "share": 5,
+          "variants": [
+            "Liege",
+            "Sonnenliege"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0027",
+      "question": "Nenne etwas, das in der Stadt nervt.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Verkehr",
+          "share": 22,
+          "variants": [
+            "Stau",
+            "Autos",
+            "Straßenverkehr"
+          ]
+        },
+        {
+          "text": "Lärm",
+          "share": 18,
+          "variants": [
+            "Krach",
+            "Laut",
+            "Straßenlärm"
+          ]
+        },
+        {
+          "text": "Parkplatzsuche",
+          "share": 16,
+          "variants": [
+            "Parkplätze",
+            "Keine Parkplätze",
+            "Parken"
+          ]
+        },
+        {
+          "text": "Müll",
+          "share": 9,
+          "variants": [
+            "Dreck",
+            "Abfall"
+          ]
+        },
+        {
+          "text": "Baustellen",
+          "share": 9,
+          "variants": [
+            "Baustelle",
+            "Bauarbeiten"
+          ]
+        },
+        {
+          "text": "Menschenmassen",
+          "share": 5,
+          "variants": [
+            "Menschen",
+            "Gedränge",
+            "Zu viele Leute"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0028",
+      "question": "Nenne ein Geschäft, das man in jeder Innenstadt findet.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Bäckerei",
+          "share": 22,
+          "variants": [
+            "Bäcker",
+            "Backshop"
+          ]
+        },
+        {
+          "text": "Drogerie",
+          "share": 13,
+          "variants": [
+            "dm",
+            "Rossmann",
+            "Drogeriemarkt"
+          ]
+        },
+        {
+          "text": "Supermarkt",
+          "share": 11,
+          "variants": [
+            "Edeka",
+            "Rewe",
+            "Aldi",
+            "Lidl"
+          ]
+        },
+        {
+          "text": "Klamottenladen",
+          "share": 9,
+          "variants": [
+            "Modegeschäft",
+            "H&M",
+            "Bekleidungsgeschäft",
+            "Kleidungsgeschäft"
+          ]
+        },
+        {
+          "text": "Apotheke",
+          "share": 9,
+          "variants": [
+            "Apotheken"
+          ]
+        },
+        {
+          "text": "Handyladen",
+          "share": 7,
+          "variants": [
+            "Handyshop",
+            "Mobilfunkladen"
+          ]
+        },
+        {
+          "text": "Optiker",
+          "share": 4,
+          "variants": [
+            "Brillenladen",
+            "Fielmann"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0029",
+      "question": "Nenne ein öffentliches Verkehrsmittel.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Bus",
+          "share": 37,
+          "variants": [
+            "Busse",
+            "Linienbus",
+            "Stadtbus"
+          ]
+        },
+        {
+          "text": "U-Bahn",
+          "share": 14,
+          "variants": [
+            "Untergrundbahn",
+            "Metro",
+            "Subway"
+          ]
+        },
+        {
+          "text": "Straßenbahn",
+          "share": 14,
+          "variants": [
+            "Tram",
+            "Bim",
+            "Trambahn"
+          ]
+        },
+        {
+          "text": "S-Bahn",
+          "share": 11,
+          "variants": [
+            "Schnellbahn",
+            "Stadtbahn"
+          ]
+        },
+        {
+          "text": "Zug",
+          "share": 9,
+          "variants": [
+            "Regionalzug",
+            "ICE",
+            "Fernzug",
+            "Regionalbahn"
+          ]
+        },
+        {
+          "text": "Taxi",
+          "share": 3,
+          "variants": [
+            "Taxen",
+            "Taxis"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0030",
+      "question": "Nenne etwas, das man in jedem Kinderzimmer findet.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Spielzeug",
+          "share": 22,
+          "variants": [
+            "Spielsachen",
+            "Spielzeuge"
+          ]
+        },
+        {
+          "text": "Kuscheltier",
+          "share": 18,
+          "variants": [
+            "Teddy",
+            "Teddybär",
+            "Plüschtier",
+            "Stofftier"
+          ]
+        },
+        {
+          "text": "Bett",
+          "share": 13,
+          "variants": [
+            "Kinderbett",
+            "Hochbett"
+          ]
+        },
+        {
+          "text": "Lego",
+          "share": 11,
+          "variants": [
+            "Legosteine",
+            "Duplo"
+          ]
+        },
+        {
+          "text": "Bücher",
+          "share": 7,
+          "variants": [
+            "Buch",
+            "Kinderbücher"
+          ]
+        },
+        {
+          "text": "Puppe",
+          "share": 4,
+          "variants": [
+            "Puppen",
+            "Barbie"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0031",
+      "question": "Nenne einen Grund, zu spät zur Arbeit zu kommen.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Stau",
+          "share": 40,
+          "variants": [
+            "Verkehr",
+            "Verkehrsstau"
+          ]
+        },
+        {
+          "text": "Verschlafen",
+          "share": 30,
+          "variants": [
+            "Wecker nicht gehört",
+            "Zu lang geschlafen",
+            "Wecker"
+          ]
+        },
+        {
+          "text": "Bahnverspätung",
+          "share": 12,
+          "variants": [
+            "Zug verspätet",
+            "Bahn",
+            "Deutsche Bahn",
+            "Zugausfall"
+          ]
+        },
+        {
+          "text": "Kinder",
+          "share": 5,
+          "variants": [
+            "Kita",
+            "Kind"
+          ]
+        },
+        {
+          "text": "Auto kaputt",
+          "share": 4,
+          "variants": [
+            "Panne",
+            "Autopanne",
+            "Platten"
+          ]
+        },
+        {
+          "text": "Wetter",
+          "share": 3,
+          "variants": [
+            "Schnee",
+            "Glatteis"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0032",
+      "question": "Nenne eine typische Farbe für eine Wohnzimmerwand.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Weiß",
+          "share": 60,
+          "variants": [
+            "Reinweiß",
+            "Schneeweiß",
+            "Weiße Wand"
+          ]
+        },
+        {
+          "text": "Beige",
+          "share": 10,
+          "variants": [
+            "Creme",
+            "Sand",
+            "Sandfarben"
+          ]
+        },
+        {
+          "text": "Grau",
+          "share": 10,
+          "variants": [
+            "Hellgrau",
+            "Grautöne"
+          ]
+        },
+        {
+          "text": "Gelb",
+          "share": 5,
+          "variants": [
+            "Hellgelb",
+            "Pastellgelb"
+          ]
+        },
+        {
+          "text": "Grün",
+          "share": 5,
+          "variants": [
+            "Salbei",
+            "Mintgrün",
+            "Hellgrün"
+          ]
+        },
+        {
+          "text": "Blau",
+          "share": 3,
+          "variants": [
+            "Hellblau",
+            "Pastellblau"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0033",
+      "question": "Nenne etwas, das man im Keller aufbewahrt.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Getränke",
+          "share": 18,
+          "variants": [
+            "Getränkekisten",
+            "Wasserkisten",
+            "Bierkästen",
+            "Wein"
+          ]
+        },
+        {
+          "text": "Werkzeug",
+          "share": 15,
+          "variants": [
+            "Werkzeugkasten",
+            "Werkzeuge"
+          ]
+        },
+        {
+          "text": "Fahrrad",
+          "share": 12,
+          "variants": [
+            "Räder",
+            "Fahrräder"
+          ]
+        },
+        {
+          "text": "Gerümpel",
+          "share": 12,
+          "variants": [
+            "Krempel",
+            "Kram",
+            "Plunder"
+          ]
+        },
+        {
+          "text": "Vorräte",
+          "share": 10,
+          "variants": [
+            "Konserven",
+            "Vorratsregal",
+            "Eingemachtes"
+          ]
+        },
+        {
+          "text": "Kartons",
+          "share": 10,
+          "variants": [
+            "Umzugskartons",
+            "Karton",
+            "Kisten"
+          ]
+        },
+        {
+          "text": "Weihnachtsdeko",
+          "share": 8,
+          "variants": [
+            "Weihnachtsschmuck",
+            "Deko"
+          ]
+        },
+        {
+          "text": "Waschmaschine",
+          "share": 6,
+          "variants": [
+            "Trockner",
+            "Waschküche"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0034",
+      "question": "Nenne etwas, worüber Paare oft streiten.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Geld",
+          "share": 22,
+          "variants": [
+            "Finanzen",
+            "Ausgaben"
+          ]
+        },
+        {
+          "text": "Haushalt",
+          "share": 19,
+          "variants": [
+            "Putzen",
+            "Abwasch",
+            "Hausarbeit"
+          ]
+        },
+        {
+          "text": "Eifersucht",
+          "share": 11,
+          "variants": [
+            "Eifersüchtig"
+          ]
+        },
+        {
+          "text": "Schwiegereltern",
+          "share": 9,
+          "variants": [
+            "Schwiegermutter",
+            "Eltern",
+            "Schwiegerfamilie"
+          ]
+        },
+        {
+          "text": "Kinder",
+          "share": 7,
+          "variants": [
+            "Erziehung",
+            "Kindererziehung"
+          ]
+        },
+        {
+          "text": "Fernbedienung",
+          "share": 4,
+          "variants": [
+            "Fernsehprogramm",
+            "Fernsehen"
+          ]
+        },
+        {
+          "text": "Urlaub",
+          "share": 4,
+          "variants": [
+            "Urlaubsziel",
+            "Reiseziel"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0035",
+      "question": "Nenne etwas, das man im Wartezimmer beim Arzt macht.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Handy",
+          "share": 45,
+          "variants": [
+            "Am Handy",
+            "Handy spielen",
+            "Smartphone",
+            "Aufs Handy schauen"
+          ]
+        },
+        {
+          "text": "Zeitschriften lesen",
+          "share": 30,
+          "variants": [
+            "Zeitschrift",
+            "Lesen",
+            "Zeitung lesen",
+            "Illustrierte"
+          ]
+        },
+        {
+          "text": "Warten",
+          "share": 10,
+          "variants": [
+            "Rumsitzen",
+            "Sitzen"
+          ]
+        },
+        {
+          "text": "Leute beobachten",
+          "share": 5,
+          "variants": [
+            "Leute angucken",
+            "Beobachten",
+            "Rumgucken"
+          ]
+        },
+        {
+          "text": "Schlafen",
+          "share": 3,
+          "variants": [
+            "Dösen",
+            "Nickerchen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0036",
+      "question": "Nenne etwas, das man zum Wäschewaschen braucht.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Waschmittel",
+          "share": 45,
+          "variants": [
+            "Waschpulver",
+            "Persil",
+            "Flüssigwaschmittel"
+          ]
+        },
+        {
+          "text": "Waschmaschine",
+          "share": 25,
+          "variants": [
+            "Waschmaschinen",
+            "Maschine"
+          ]
+        },
+        {
+          "text": "Weichspüler",
+          "share": 10,
+          "variants": [
+            "Lenor",
+            "Spüler"
+          ]
+        },
+        {
+          "text": "Wäscheklammern",
+          "share": 8,
+          "variants": [
+            "Klammern",
+            "Wäscheklammer"
+          ]
+        },
+        {
+          "text": "Wäschekorb",
+          "share": 5,
+          "variants": [
+            "Wäschekörbe",
+            "Korb"
+          ]
+        },
+        {
+          "text": "Wäscheleine",
+          "share": 3,
+          "variants": [
+            "Wäscheständer",
+            "Leine"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0037",
+      "question": "Nenne ein Spiel, das Familien am Tisch spielen.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Mensch ärgere dich nicht",
+          "share": 30,
+          "variants": [
+            "Mensch ärgere",
+            "Ludo",
+            "MÄDN"
+          ]
+        },
+        {
+          "text": "Uno",
+          "share": 25,
+          "variants": [
+            "Uno spielen",
+            "Uno Karten"
+          ]
+        },
+        {
+          "text": "Monopoly",
+          "share": 15,
+          "variants": [
+            "Monopoly Junior"
+          ]
+        },
+        {
+          "text": "Kniffel",
+          "share": 8,
+          "variants": [
+            "Yahtzee",
+            "Kniffeln"
+          ]
+        },
+        {
+          "text": "Mau-Mau",
+          "share": 5,
+          "variants": [
+            "Mau Mau spielen",
+            "Mau-Mau-Kartenspiel"
+          ]
+        },
+        {
+          "text": "Skat",
+          "share": 5,
+          "variants": [
+            "Skat spielen",
+            "Skatspiel"
+          ]
+        },
+        {
+          "text": "Activity",
+          "share": 4,
+          "variants": [
+            "Activity spielen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0038",
+      "question": "Nenne einen Satz, den Eltern ihren Kindern ständig sagen.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Zimmer aufräumen",
+          "share": 35,
+          "variants": [
+            "Räum auf",
+            "Aufräumen",
+            "Räum dein Zimmer auf"
+          ]
+        },
+        {
+          "text": "Hausaufgaben machen",
+          "share": 15,
+          "variants": [
+            "Hausaufgaben",
+            "Mach deine Hausaufgaben"
+          ]
+        },
+        {
+          "text": "Jacke anziehen",
+          "share": 12,
+          "variants": [
+            "Zieh eine Jacke an",
+            "Jacke an"
+          ]
+        },
+        {
+          "text": "Ab ins Bett",
+          "share": 10,
+          "variants": [
+            "Geh ins Bett",
+            "Schlafen gehen",
+            "Ins Bett"
+          ]
+        },
+        {
+          "text": "Sei leise",
+          "share": 8,
+          "variants": [
+            "Leise sein",
+            "Ruhe",
+            "Psst"
+          ]
+        },
+        {
+          "text": "Danke sagen",
+          "share": 5,
+          "variants": [
+            "Sag danke",
+            "Sag bitte",
+            "Bitte und Danke"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0039",
+      "question": "Nenne etwas, das man in den Koffer packt.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Kleidung",
+          "share": 35,
+          "variants": [
+            "Klamotten",
+            "Kleider",
+            "Anziehsachen"
+          ]
+        },
+        {
+          "text": "Zahnbürste",
+          "share": 20,
+          "variants": [
+            "Zahnputzzeug",
+            "Kulturbeutel"
+          ]
+        },
+        {
+          "text": "Unterwäsche",
+          "share": 12,
+          "variants": [
+            "Unterhosen",
+            "Unterhose",
+            "Slips"
+          ]
+        },
+        {
+          "text": "Badesachen",
+          "share": 10,
+          "variants": [
+            "Badehose",
+            "Bikini",
+            "Badeanzug"
+          ]
+        },
+        {
+          "text": "Ladekabel",
+          "share": 6,
+          "variants": [
+            "Ladegerät",
+            "Handyladekabel"
+          ]
+        },
+        {
+          "text": "Sonnencreme",
+          "share": 6,
+          "variants": [
+            "Sonnenmilch",
+            "Sonnenschutz"
+          ]
+        },
+        {
+          "text": "Schuhe",
+          "share": 5,
+          "variants": [
+            "Schuh",
+            "Sandalen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0040",
+      "question": "Nenne etwas, das man für einen Umzug braucht.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Kartons",
+          "share": 45,
+          "variants": [
+            "Umzugskartons",
+            "Kisten",
+            "Karton"
+          ]
+        },
+        {
+          "text": "Helfer",
+          "share": 15,
+          "variants": [
+            "Freunde",
+            "Umzugshelfer",
+            "Hilfe"
+          ]
+        },
+        {
+          "text": "Transporter",
+          "share": 15,
+          "variants": [
+            "Umzugswagen",
+            "LKW",
+            "Sprinter",
+            "Bulli"
+          ]
+        },
+        {
+          "text": "Klebeband",
+          "share": 10,
+          "variants": [
+            "Paketband",
+            "Tesa",
+            "Packband"
+          ]
+        },
+        {
+          "text": "Bier",
+          "share": 5,
+          "variants": [
+            "Getränke",
+            "Kasten Bier"
+          ]
+        },
+        {
+          "text": "Sackkarre",
+          "share": 4,
+          "variants": [
+            "Sackkarren",
+            "Rollbrett"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0041",
+      "question": "Nenne etwas, das man an einem gemütlichen Sonntag macht.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Ausschlafen",
+          "share": 30,
+          "variants": [
+            "Lange schlafen",
+            "Schlafen"
+          ]
+        },
+        {
+          "text": "Spazieren gehen",
+          "share": 20,
+          "variants": [
+            "Spaziergang",
+            "Spazieren"
+          ]
+        },
+        {
+          "text": "Familie besuchen",
+          "share": 12,
+          "variants": [
+            "Familie",
+            "Eltern besuchen"
+          ]
+        },
+        {
+          "text": "Nichts tun",
+          "share": 10,
+          "variants": [
+            "Faulenzen",
+            "Chillen",
+            "Entspannen"
+          ]
+        },
+        {
+          "text": "Frühstücken",
+          "share": 10,
+          "variants": [
+            "Brunchen",
+            "Sonntagsfrühstück",
+            "Brunch"
+          ]
+        },
+        {
+          "text": "Tatort schauen",
+          "share": 5,
+          "variants": [
+            "Tatort",
+            "Krimi gucken"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0042",
+      "question": "Nenne etwas, das man an der Supermarktkasse sieht.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Süßigkeiten",
+          "share": 30,
+          "variants": [
+            "Schokolade",
+            "Quengelware",
+            "Schokoriegel"
+          ]
+        },
+        {
+          "text": "Kaugummi",
+          "share": 18,
+          "variants": [
+            "Kaugummis",
+            "Kaugummipackung"
+          ]
+        },
+        {
+          "text": "Zigaretten",
+          "share": 15,
+          "variants": [
+            "Tabak",
+            "Kippen"
+          ]
+        },
+        {
+          "text": "Warentrenner",
+          "share": 10,
+          "variants": [
+            "Trennstab",
+            "Kassentrenner",
+            "Trennholz"
+          ]
+        },
+        {
+          "text": "Kassiererin",
+          "share": 8,
+          "variants": [
+            "Kassierer",
+            "Verkäufer",
+            "Verkäuferin"
+          ]
+        },
+        {
+          "text": "Schlange",
+          "share": 8,
+          "variants": [
+            "Warteschlange",
+            "Lange Schlange"
+          ]
+        },
+        {
+          "text": "Batterien",
+          "share": 5,
+          "variants": [
+            "Batterie"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0043",
+      "question": "Nenne etwas, das Großeltern oft sagen.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Früher war's besser",
+          "share": 35,
+          "variants": [
+            "Früher war alles besser",
+            "Früher",
+            "Zu meiner Zeit"
+          ]
+        },
+        {
+          "text": "Iss mehr",
+          "share": 20,
+          "variants": [
+            "Du bist so dünn",
+            "Iss noch was",
+            "Nimm noch"
+          ]
+        },
+        {
+          "text": "Groß geworden",
+          "share": 15,
+          "variants": [
+            "Bist du groß geworden",
+            "Du bist gewachsen"
+          ]
+        },
+        {
+          "text": "Warm anziehen",
+          "share": 8,
+          "variants": [
+            "Zieh dich warm an",
+            "Zieh was Warmes an"
+          ]
+        },
+        {
+          "text": "Pass auf",
+          "share": 7,
+          "variants": [
+            "Pass auf dich auf",
+            "Sei vorsichtig"
+          ]
+        },
+        {
+          "text": "Neue Freundin",
+          "share": 5,
+          "variants": [
+            "Hast du eine Freundin",
+            "Hast du einen Freund",
+            "Partner"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0044",
+      "question": "Nenne etwas, das auf einem Spielplatz steht.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Rutsche",
+          "share": 35,
+          "variants": [
+            "Rutschbahn",
+            "Rutschen"
+          ]
+        },
+        {
+          "text": "Schaukel",
+          "share": 30,
+          "variants": [
+            "Schaukeln",
+            "Nestschaukel"
+          ]
+        },
+        {
+          "text": "Sandkasten",
+          "share": 20,
+          "variants": [
+            "Sandkiste",
+            "Sand",
+            "Buddelkasten"
+          ]
+        },
+        {
+          "text": "Wippe",
+          "share": 5,
+          "variants": [
+            "Wippen",
+            "Federwippe"
+          ]
+        },
+        {
+          "text": "Klettergerüst",
+          "share": 5,
+          "variants": [
+            "Klettergerüste",
+            "Kletterturm",
+            "Klettern"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0045",
+      "question": "Nenne etwas, das an Nachbarn nervt.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Lärm",
+          "share": 22,
+          "variants": [
+            "Krach",
+            "Laut sein",
+            "Geräusche"
+          ]
+        },
+        {
+          "text": "Laute Musik",
+          "share": 11,
+          "variants": [
+            "Musik",
+            "Bass",
+            "Musik laut"
+          ]
+        },
+        {
+          "text": "Bellender Hund",
+          "share": 9,
+          "variants": [
+            "Hund",
+            "Hundegebell",
+            "Bellen"
+          ]
+        },
+        {
+          "text": "Müll",
+          "share": 7,
+          "variants": [
+            "Mülltonnen",
+            "Müll trennen"
+          ]
+        },
+        {
+          "text": "Rasenmähen",
+          "share": 6,
+          "variants": [
+            "Rasenmäher",
+            "Mähen"
+          ]
+        },
+        {
+          "text": "Falschparken",
+          "share": 6,
+          "variants": [
+            "Parken",
+            "Parkplatz",
+            "Auto"
+          ]
+        },
+        {
+          "text": "Neugier",
+          "share": 4,
+          "variants": [
+            "Neugierig",
+            "Tratsch",
+            "Gerede"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0046",
+      "question": "Nenne etwas, das man im Garten macht.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Rasen mähen",
+          "share": 40,
+          "variants": [
+            "Mähen",
+            "Rasen schneiden"
+          ]
+        },
+        {
+          "text": "Grillen",
+          "share": 20,
+          "variants": [
+            "Grillparty",
+            "Grill"
+          ]
+        },
+        {
+          "text": "Unkraut jäten",
+          "share": 15,
+          "variants": [
+            "Unkraut zupfen",
+            "Jäten",
+            "Unkraut"
+          ]
+        },
+        {
+          "text": "Gießen",
+          "share": 10,
+          "variants": [
+            "Blumen gießen",
+            "Bewässern",
+            "Wässern"
+          ]
+        },
+        {
+          "text": "Entspannen",
+          "share": 5,
+          "variants": [
+            "Sonnen",
+            "Chillen",
+            "Liegen"
+          ]
+        },
+        {
+          "text": "Pflanzen",
+          "share": 5,
+          "variants": [
+            "Einpflanzen",
+            "Säen",
+            "Blumen pflanzen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0047",
+      "question": "Nenne ein Kleidungsstück, das man zu Hause trägt.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Jogginghose",
+          "share": 50,
+          "variants": [
+            "Jogger",
+            "Sweatpants",
+            "Trainingshose"
+          ]
+        },
+        {
+          "text": "Schlafanzug",
+          "share": 12,
+          "variants": [
+            "Pyjama",
+            "Nachthemd"
+          ]
+        },
+        {
+          "text": "Hausschuhe",
+          "share": 12,
+          "variants": [
+            "Hauslatschen",
+            "Pantoffeln",
+            "Puschen",
+            "Schlappen"
+          ]
+        },
+        {
+          "text": "Socken",
+          "share": 8,
+          "variants": [
+            "Kuschelsocken",
+            "Wollsocken",
+            "Strümpfe"
+          ]
+        },
+        {
+          "text": "T-Shirt",
+          "share": 6,
+          "variants": [
+            "Shirt",
+            "T-Shirts"
+          ]
+        },
+        {
+          "text": "Bademantel",
+          "share": 5,
+          "variants": [
+            "Morgenmantel",
+            "Bademäntel"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0048",
+      "question": "Nenne etwas, das man im Winter draußen braucht.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Winterjacke",
+          "share": 30,
+          "variants": [
+            "Jacke",
+            "Mantel",
+            "Daunenjacke"
+          ]
+        },
+        {
+          "text": "Mütze",
+          "share": 20,
+          "variants": [
+            "Wollmütze",
+            "Pudelmütze",
+            "Bommelmütze"
+          ]
+        },
+        {
+          "text": "Handschuhe",
+          "share": 15,
+          "variants": [
+            "Handschuh",
+            "Fäustlinge"
+          ]
+        },
+        {
+          "text": "Schal",
+          "share": 15,
+          "variants": [
+            "Schals",
+            "Halstuch"
+          ]
+        },
+        {
+          "text": "Stiefel",
+          "share": 6,
+          "variants": [
+            "Winterstiefel",
+            "Winterschuhe",
+            "Boots"
+          ]
+        },
+        {
+          "text": "Eiskratzer",
+          "share": 5,
+          "variants": [
+            "Scheibenkratzer",
+            "Kratzer"
+          ]
+        },
+        {
+          "text": "Winterreifen",
+          "share": 4,
+          "variants": [
+            "Reifen",
+            "Winterräder"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0049",
+      "question": "Nenne etwas, das man an einem Regentag drinnen macht.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Fernsehen",
+          "share": 22,
+          "variants": [
+            "Serien schauen",
+            "Netflix",
+            "Filme schauen",
+            "TV"
+          ]
+        },
+        {
+          "text": "Lesen",
+          "share": 13,
+          "variants": [
+            "Buch lesen",
+            "Bücher"
+          ]
+        },
+        {
+          "text": "Spiele spielen",
+          "share": 9,
+          "variants": [
+            "Brettspiele",
+            "Gesellschaftsspiele",
+            "Spieleabend"
+          ]
+        },
+        {
+          "text": "Schlafen",
+          "share": 7,
+          "variants": [
+            "Mittagsschlaf",
+            "Pennen",
+            "Nickerchen"
+          ]
+        },
+        {
+          "text": "Backen",
+          "share": 6,
+          "variants": [
+            "Kuchen backen",
+            "Plätzchen backen"
+          ]
+        },
+        {
+          "text": "Zocken",
+          "share": 4,
+          "variants": [
+            "Videospiele",
+            "Konsole",
+            "Playstation",
+            "Gaming"
+          ]
+        },
+        {
+          "text": "Aufräumen",
+          "share": 4,
+          "variants": [
+            "Putzen",
+            "Ausmisten"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0050",
+      "question": "Nenne ein Möbelstück im Schlafzimmer.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Bett",
+          "share": 60,
+          "variants": [
+            "Doppelbett",
+            "Betten",
+            "Boxspringbett"
+          ]
+        },
+        {
+          "text": "Kleiderschrank",
+          "share": 25,
+          "variants": [
+            "Schrank",
+            "Kleiderschränke"
+          ]
+        },
+        {
+          "text": "Nachttisch",
+          "share": 7,
+          "variants": [
+            "Nachtschrank",
+            "Nachtkästchen",
+            "Nachttischchen"
+          ]
+        },
+        {
+          "text": "Kommode",
+          "share": 4,
+          "variants": [
+            "Kommoden",
+            "Sideboard"
+          ]
+        },
+        {
+          "text": "Spiegel",
+          "share": 2,
+          "variants": [
+            "Wandspiegel",
+            "Standspiegel"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0051",
+      "question": "Wo kauft man Möbel?",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "IKEA",
+          "share": 65,
+          "variants": [
+            "Schweden",
+            "Ikea-Markt"
+          ]
+        },
+        {
+          "text": "XXXLutz",
+          "share": 8,
+          "variants": [
+            "Lutz",
+            "XXL Lutz"
+          ]
+        },
+        {
+          "text": "Online",
+          "share": 5,
+          "variants": [
+            "Internet",
+            "Amazon",
+            "Onlineshop"
+          ]
+        },
+        {
+          "text": "Höffner",
+          "share": 5,
+          "variants": [
+            "Möbel Höffner"
+          ]
+        },
+        {
+          "text": "Poco",
+          "share": 5,
+          "variants": [
+            "Poco Domäne"
+          ]
+        },
+        {
+          "text": "Roller",
+          "share": 4,
+          "variants": [
+            "Möbel Roller"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0052",
+      "question": "Nenne einen Gegenstand, mit dem man putzt.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Staubsauger",
+          "share": 35,
+          "variants": [
+            "Sauger",
+            "Staubsaugerroboter",
+            "Saugroboter"
+          ]
+        },
+        {
+          "text": "Lappen",
+          "share": 20,
+          "variants": [
+            "Putzlappen",
+            "Tuch",
+            "Putztuch",
+            "Wischtuch"
+          ]
+        },
+        {
+          "text": "Besen",
+          "share": 15,
+          "variants": [
+            "Kehrbesen",
+            "Handfeger"
+          ]
+        },
+        {
+          "text": "Wischmopp",
+          "share": 12,
+          "variants": [
+            "Mopp",
+            "Feudel",
+            "Schrubber"
+          ]
+        },
+        {
+          "text": "Schwamm",
+          "share": 8,
+          "variants": [
+            "Schwämme",
+            "Spülschwamm"
+          ]
+        },
+        {
+          "text": "Putzmittel",
+          "share": 5,
+          "variants": [
+            "Reiniger",
+            "Allzweckreiniger"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0053",
+      "question": "Warum kommt man morgens schwer aus dem Bett?",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Müdigkeit",
+          "share": 35,
+          "variants": [
+            "Müde",
+            "Zu müde",
+            "Zu wenig Schlaf"
+          ]
+        },
+        {
+          "text": "Spät ins Bett",
+          "share": 15,
+          "variants": [
+            "Zu spät ins Bett",
+            "Lange wach",
+            "Spät geschlafen"
+          ]
+        },
+        {
+          "text": "Kälte",
+          "share": 12,
+          "variants": [
+            "Kalt",
+            "Es ist kalt"
+          ]
+        },
+        {
+          "text": "Bett zu gemütlich",
+          "share": 10,
+          "variants": [
+            "Gemütlich",
+            "Bett warm",
+            "Kuschelig"
+          ]
+        },
+        {
+          "text": "Montag",
+          "share": 10,
+          "variants": [
+            "Montags",
+            "Wochenstart"
+          ]
+        },
+        {
+          "text": "Keine Lust",
+          "share": 8,
+          "variants": [
+            "Unlust",
+            "Lustlos"
+          ]
+        },
+        {
+          "text": "Dunkelheit",
+          "share": 5,
+          "variants": [
+            "Dunkel",
+            "Es ist dunkel"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0054",
+      "question": "Nenne etwas, das man in jedem Klassenzimmer findet.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Tafel",
+          "share": 50,
+          "variants": [
+            "Whiteboard",
+            "Smartboard",
+            "Wandtafel"
+          ]
+        },
+        {
+          "text": "Tische",
+          "share": 15,
+          "variants": [
+            "Tisch",
+            "Schulbank",
+            "Bänke"
+          ]
+        },
+        {
+          "text": "Stühle",
+          "share": 10,
+          "variants": [
+            "Stuhl"
+          ]
+        },
+        {
+          "text": "Lehrerpult",
+          "share": 8,
+          "variants": [
+            "Pult",
+            "Lehrertisch",
+            "Pulte"
+          ]
+        },
+        {
+          "text": "Kreide",
+          "share": 7,
+          "variants": [
+            "Kreiden",
+            "Tafelkreide"
+          ]
+        },
+        {
+          "text": "Uhr",
+          "share": 4,
+          "variants": [
+            "Wanduhr",
+            "Schuluhr"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0055",
+      "question": "Wo versteckt man zu Hause Weihnachtsgeschenke?",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Kleiderschrank",
+          "share": 45,
+          "variants": [
+            "Schrank",
+            "Im Schrank"
+          ]
+        },
+        {
+          "text": "Dachboden",
+          "share": 15,
+          "variants": [
+            "Speicher",
+            "Boden"
+          ]
+        },
+        {
+          "text": "Keller",
+          "share": 15,
+          "variants": [
+            "Kellerraum"
+          ]
+        },
+        {
+          "text": "Unterm Bett",
+          "share": 10,
+          "variants": [
+            "Bett",
+            "Unter dem Bett"
+          ]
+        },
+        {
+          "text": "Auto",
+          "share": 5,
+          "variants": [
+            "Kofferraum"
+          ]
+        },
+        {
+          "text": "Bei den Nachbarn",
+          "share": 4,
+          "variants": [
+            "Nachbarn",
+            "Bei Oma"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0056",
+      "question": "Nenne etwas, das man auf dem Weg zur Arbeit macht.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Musik hören",
+          "share": 22,
+          "variants": [
+            "Musik",
+            "Radio hören",
+            "Radio"
+          ]
+        },
+        {
+          "text": "Podcast hören",
+          "share": 11,
+          "variants": [
+            "Podcast",
+            "Hörbuch",
+            "Podcasts"
+          ]
+        },
+        {
+          "text": "Kaffee trinken",
+          "share": 9,
+          "variants": [
+            "Kaffee",
+            "Coffee to go"
+          ]
+        },
+        {
+          "text": "Aufs Handy schauen",
+          "share": 9,
+          "variants": [
+            "Am Handy",
+            "Handy",
+            "Scrollen",
+            "Social Media"
+          ]
+        },
+        {
+          "text": "Telefonieren",
+          "share": 7,
+          "variants": [
+            "Anrufen",
+            "Telefon"
+          ]
+        },
+        {
+          "text": "Nachrichten lesen",
+          "share": 6,
+          "variants": [
+            "Nachrichten",
+            "Zeitung",
+            "News"
+          ]
+        },
+        {
+          "text": "Dösen",
+          "share": 4,
+          "variants": [
+            "Schlafen",
+            "Pennen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0057",
+      "question": "Was hängt an fast jedem Kühlschrank?",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Magnete",
+          "share": 35,
+          "variants": [
+            "Magnet",
+            "Kühlschrankmagnete"
+          ]
+        },
+        {
+          "text": "Fotos",
+          "share": 20,
+          "variants": [
+            "Foto",
+            "Familienfotos"
+          ]
+        },
+        {
+          "text": "Einkaufszettel",
+          "share": 15,
+          "variants": [
+            "Einkaufsliste",
+            "Zettel",
+            "Notizen"
+          ]
+        },
+        {
+          "text": "Kinderbilder",
+          "share": 12,
+          "variants": [
+            "Kinderzeichnungen",
+            "Zeichnungen",
+            "Gemalte Bilder"
+          ]
+        },
+        {
+          "text": "Kalender",
+          "share": 8,
+          "variants": [
+            "Termine",
+            "Terminplan"
+          ]
+        },
+        {
+          "text": "Postkarten",
+          "share": 5,
+          "variants": [
+            "Postkarte",
+            "Karten"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0058",
+      "question": "Nenne etwas, das man ständig nachkaufen muss.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Klopapier",
+          "share": 40,
+          "variants": [
+            "Toilettenpapier",
+            "Klorolle",
+            "Toilettenpapierrollen"
+          ]
+        },
+        {
+          "text": "Milch",
+          "share": 15,
+          "variants": [
+            "Milchtüte",
+            "H-Milch"
+          ]
+        },
+        {
+          "text": "Waschmittel",
+          "share": 10,
+          "variants": [
+            "Persil",
+            "Waschpulver"
+          ]
+        },
+        {
+          "text": "Spülmittel",
+          "share": 8,
+          "variants": [
+            "Spüli",
+            "Pril",
+            "Geschirrspülmittel"
+          ]
+        },
+        {
+          "text": "Batterien",
+          "share": 7,
+          "variants": [
+            "Batterie",
+            "Akkus"
+          ]
+        },
+        {
+          "text": "Zahnpasta",
+          "share": 6,
+          "variants": [
+            "Zahncreme",
+            "Zahnpaste"
+          ]
+        },
+        {
+          "text": "Küchenrolle",
+          "share": 5,
+          "variants": [
+            "Küchenpapier",
+            "Zewa",
+            "Haushaltsrolle"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0059",
+      "question": "Nenne ein Gerät, das im Haushalt viel Strom frisst.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Trockner",
+          "share": 22,
+          "variants": [
+            "Wäschetrockner",
+            "Trocknen"
+          ]
+        },
+        {
+          "text": "Kühlschrank",
+          "share": 18,
+          "variants": [
+            "Gefrierschrank",
+            "Kühltruhe"
+          ]
+        },
+        {
+          "text": "Waschmaschine",
+          "share": 13,
+          "variants": [
+            "Waschmaschinen"
+          ]
+        },
+        {
+          "text": "Herd",
+          "share": 11,
+          "variants": [
+            "Backofen",
+            "Ofen",
+            "Elektroherd"
+          ]
+        },
+        {
+          "text": "Fernseher",
+          "share": 7,
+          "variants": [
+            "TV",
+            "Fernsehen"
+          ]
+        },
+        {
+          "text": "Computer",
+          "share": 5,
+          "variants": [
+            "PC",
+            "Gaming-PC",
+            "Rechner"
+          ]
+        },
+        {
+          "text": "Durchlauferhitzer",
+          "share": 4,
+          "variants": [
+            "Boiler",
+            "Warmwasser"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0060",
+      "question": "Wofür nutzt man das Handy außer zum Telefonieren?",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Nachrichten schreiben",
+          "share": 35,
+          "variants": [
+            "WhatsApp",
+            "Chatten",
+            "Schreiben",
+            "SMS"
+          ]
+        },
+        {
+          "text": "Fotos machen",
+          "share": 20,
+          "variants": [
+            "Fotografieren",
+            "Fotos",
+            "Bilder machen"
+          ]
+        },
+        {
+          "text": "Surfen",
+          "share": 12,
+          "variants": [
+            "Internet",
+            "Googeln",
+            "Browsen"
+          ]
+        },
+        {
+          "text": "Social Media",
+          "share": 10,
+          "variants": [
+            "Instagram",
+            "TikTok",
+            "Facebook"
+          ]
+        },
+        {
+          "text": "Spielen",
+          "share": 8,
+          "variants": [
+            "Zocken",
+            "Handyspiele",
+            "Games"
+          ]
+        },
+        {
+          "text": "Musik hören",
+          "share": 6,
+          "variants": [
+            "Musik",
+            "Spotify"
+          ]
+        },
+        {
+          "text": "Videos schauen",
+          "share": 5,
+          "variants": [
+            "YouTube",
+            "Videos"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0061",
+      "question": "Nenne eine App, die fast jeder auf dem Handy hat.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "WhatsApp",
+          "share": 55,
+          "variants": [
+            "WA",
+            "WhatsApp Messenger"
+          ]
+        },
+        {
+          "text": "Instagram",
+          "share": 10,
+          "variants": [
+            "Insta",
+            "IG"
+          ]
+        },
+        {
+          "text": "YouTube",
+          "share": 8,
+          "variants": [
+            "YT"
+          ]
+        },
+        {
+          "text": "Google Maps",
+          "share": 6,
+          "variants": [
+            "Maps",
+            "Karten",
+            "Navi"
+          ]
+        },
+        {
+          "text": "Wetter-App",
+          "share": 5,
+          "variants": [
+            "Wetter",
+            "WetterOnline"
+          ]
+        },
+        {
+          "text": "Facebook",
+          "share": 5,
+          "variants": [
+            "FB"
+          ]
+        },
+        {
+          "text": "Spotify",
+          "share": 4,
+          "variants": [
+            "Spotify-App",
+            "Musik-App"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0062",
+      "question": "Nenne etwas, das man in der Mittagspause macht.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Essen",
+          "share": 50,
+          "variants": [
+            "Mittagessen",
+            "Essen gehen",
+            "Kantine"
+          ]
+        },
+        {
+          "text": "Spazieren gehen",
+          "share": 15,
+          "variants": [
+            "Spazieren",
+            "Rausgehen",
+            "Frische Luft"
+          ]
+        },
+        {
+          "text": "Aufs Handy schauen",
+          "share": 10,
+          "variants": [
+            "Am Handy",
+            "Handy",
+            "Scrollen"
+          ]
+        },
+        {
+          "text": "Kaffee trinken",
+          "share": 8,
+          "variants": [
+            "Kaffee",
+            "Kaffeepause"
+          ]
+        },
+        {
+          "text": "Quatschen",
+          "share": 5,
+          "variants": [
+            "Plaudern",
+            "Mit Kollegen reden",
+            "Reden"
+          ]
+        },
+        {
+          "text": "Rauchen",
+          "share": 5,
+          "variants": [
+            "Zigarette"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0063",
+      "question": "Nenne etwas, das Kinder in den Sommerferien machen.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Ausschlafen",
+          "share": 20,
+          "variants": [
+            "Lange schlafen",
+            "Schlafen"
+          ]
+        },
+        {
+          "text": "Schwimmen gehen",
+          "share": 20,
+          "variants": [
+            "Freibad",
+            "Baden",
+            "Schwimmbad",
+            "Schwimmen"
+          ]
+        },
+        {
+          "text": "Urlaub",
+          "share": 18,
+          "variants": [
+            "Verreisen",
+            "In Urlaub fahren",
+            "Reisen"
+          ]
+        },
+        {
+          "text": "Draußen spielen",
+          "share": 15,
+          "variants": [
+            "Spielen",
+            "Draußen sein"
+          ]
+        },
+        {
+          "text": "Zocken",
+          "share": 10,
+          "variants": [
+            "Videospiele",
+            "Konsole",
+            "Computerspiele"
+          ]
+        },
+        {
+          "text": "Freunde treffen",
+          "share": 10,
+          "variants": [
+            "Freunde",
+            "Verabreden"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0064",
+      "question": "Nenne etwas, das man auf einem Marktplatz sieht.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Brunnen",
+          "share": 30,
+          "variants": [
+            "Springbrunnen",
+            "Marktbrunnen"
+          ]
+        },
+        {
+          "text": "Rathaus",
+          "share": 25,
+          "variants": [
+            "Rathäuser",
+            "Stadthaus"
+          ]
+        },
+        {
+          "text": "Kirche",
+          "share": 15,
+          "variants": [
+            "Dom",
+            "Kirchturm"
+          ]
+        },
+        {
+          "text": "Marktstände",
+          "share": 12,
+          "variants": [
+            "Markt",
+            "Stände",
+            "Wochenmarkt"
+          ]
+        },
+        {
+          "text": "Tauben",
+          "share": 8,
+          "variants": [
+            "Taube",
+            "Vögel"
+          ]
+        },
+        {
+          "text": "Café",
+          "share": 5,
+          "variants": [
+            "Cafés",
+            "Eiscafé",
+            "Eisdiele"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0065",
+      "question": "Nenne etwas, das man in einer Postfiliale erledigt.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Paket abholen",
+          "share": 35,
+          "variants": [
+            "Pakete abholen",
+            "Abholen",
+            "Sendung abholen"
+          ]
+        },
+        {
+          "text": "Paket verschicken",
+          "share": 20,
+          "variants": [
+            "Paket aufgeben",
+            "Paket senden",
+            "Verschicken"
+          ]
+        },
+        {
+          "text": "Briefmarken kaufen",
+          "share": 20,
+          "variants": [
+            "Briefmarken",
+            "Marken kaufen"
+          ]
+        },
+        {
+          "text": "Brief abgeben",
+          "share": 10,
+          "variants": [
+            "Brief einwerfen",
+            "Briefe",
+            "Brief verschicken"
+          ]
+        },
+        {
+          "text": "Schlange stehen",
+          "share": 8,
+          "variants": [
+            "Warten",
+            "Anstehen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0066",
+      "question": "Nenne etwas, das man bei einem Termin auf dem Amt braucht.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Personalausweis",
+          "share": 37,
+          "variants": [
+            "Ausweis",
+            "Perso"
+          ]
+        },
+        {
+          "text": "Geduld",
+          "share": 18,
+          "variants": [
+            "Viel Geduld",
+            "Zeit",
+            "Nerven"
+          ]
+        },
+        {
+          "text": "Termin",
+          "share": 14,
+          "variants": [
+            "Terminvereinbarung",
+            "Online-Termin"
+          ]
+        },
+        {
+          "text": "Formular",
+          "share": 9,
+          "variants": [
+            "Formulare",
+            "Antrag",
+            "Anträge"
+          ]
+        },
+        {
+          "text": "Unterlagen",
+          "share": 7,
+          "variants": [
+            "Dokumente",
+            "Papiere",
+            "Nachweise"
+          ]
+        },
+        {
+          "text": "Kugelschreiber",
+          "share": 3,
+          "variants": [
+            "Kuli",
+            "Stift"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0067",
+      "question": "Nenne einen Ort, an dem man oft lange warten muss.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Arzt",
+          "share": 22,
+          "variants": [
+            "Arztpraxis",
+            "Wartezimmer",
+            "Doktor"
+          ]
+        },
+        {
+          "text": "Amt",
+          "share": 15,
+          "variants": [
+            "Behörde",
+            "Bürgeramt",
+            "Ämter",
+            "Rathaus"
+          ]
+        },
+        {
+          "text": "Flughafen",
+          "share": 7,
+          "variants": [
+            "Airport",
+            "Sicherheitskontrolle",
+            "Gate"
+          ]
+        },
+        {
+          "text": "Bahnhof",
+          "share": 6,
+          "variants": [
+            "Bahnsteig",
+            "Gleis"
+          ]
+        },
+        {
+          "text": "Supermarktkasse",
+          "share": 6,
+          "variants": [
+            "Kasse",
+            "Supermarkt"
+          ]
+        },
+        {
+          "text": "Post",
+          "share": 6,
+          "variants": [
+            "Postfiliale",
+            "Postamt"
+          ]
+        },
+        {
+          "text": "Freizeitpark",
+          "share": 4,
+          "variants": [
+            "Achterbahn",
+            "Freizeitparks"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0068",
+      "question": "Nenne etwas, das man im Flur ablegt, wenn man heimkommt.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Schuhe",
+          "share": 40,
+          "variants": [
+            "Schuh",
+            "Straßenschuhe"
+          ]
+        },
+        {
+          "text": "Jacke",
+          "share": 25,
+          "variants": [
+            "Jacken",
+            "Mantel"
+          ]
+        },
+        {
+          "text": "Schlüssel",
+          "share": 15,
+          "variants": [
+            "Schlüsselbund",
+            "Hausschlüssel"
+          ]
+        },
+        {
+          "text": "Tasche",
+          "share": 8,
+          "variants": [
+            "Rucksack",
+            "Handtasche",
+            "Taschen"
+          ]
+        },
+        {
+          "text": "Post",
+          "share": 5,
+          "variants": [
+            "Briefe",
+            "Werbung"
+          ]
+        },
+        {
+          "text": "Regenschirm",
+          "share": 4,
+          "variants": [
+            "Schirm",
+            "Knirps"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0069",
+      "question": "Was fehlt den meisten an einem Montagmorgen?",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Motivation",
+          "share": 50,
+          "variants": [
+            "Lust",
+            "Antrieb",
+            "Bock"
+          ]
+        },
+        {
+          "text": "Kaffee",
+          "share": 15,
+          "variants": [
+            "Koffein",
+            "Espresso"
+          ]
+        },
+        {
+          "text": "Schlaf",
+          "share": 15,
+          "variants": [
+            "Ausschlafen",
+            "Mehr Schlaf"
+          ]
+        },
+        {
+          "text": "Energie",
+          "share": 5,
+          "variants": [
+            "Kraft",
+            "Power"
+          ]
+        },
+        {
+          "text": "Wochenende",
+          "share": 5,
+          "variants": [
+            "Freizeit",
+            "Freier Tag"
+          ]
+        },
+        {
+          "text": "Gute Laune",
+          "share": 4,
+          "variants": [
+            "Laune",
+            "Stimmung"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0070",
+      "question": "Nenne etwas, das an einem Fahrrad dran ist.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Klingel",
+          "share": 30,
+          "variants": [
+            "Fahrradklingel",
+            "Glocke"
+          ]
+        },
+        {
+          "text": "Lenker",
+          "share": 15,
+          "variants": [
+            "Lenkstange"
+          ]
+        },
+        {
+          "text": "Licht",
+          "share": 15,
+          "variants": [
+            "Lampe",
+            "Beleuchtung",
+            "Fahrradlicht"
+          ]
+        },
+        {
+          "text": "Sattel",
+          "share": 15,
+          "variants": [
+            "Sitz",
+            "Fahrradsattel"
+          ]
+        },
+        {
+          "text": "Reifen",
+          "share": 12,
+          "variants": [
+            "Räder",
+            "Rad"
+          ]
+        },
+        {
+          "text": "Pedale",
+          "share": 8,
+          "variants": [
+            "Pedal",
+            "Pedalen"
+          ]
+        },
+        {
+          "text": "Kette",
+          "share": 5,
+          "variants": [
+            "Fahrradkette"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0071",
+      "question": "Was kauft man im Baumarkt?",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Schrauben",
+          "share": 22,
+          "variants": [
+            "Schraube",
+            "Schräubchen"
+          ]
+        },
+        {
+          "text": "Farbe",
+          "share": 18,
+          "variants": [
+            "Wandfarbe",
+            "Lack"
+          ]
+        },
+        {
+          "text": "Werkzeug",
+          "share": 13,
+          "variants": [
+            "Werkzeuge",
+            "Hammer"
+          ]
+        },
+        {
+          "text": "Pflanzen",
+          "share": 9,
+          "variants": [
+            "Blumen",
+            "Gartenpflanzen"
+          ]
+        },
+        {
+          "text": "Holz",
+          "share": 9,
+          "variants": [
+            "Bretter",
+            "Latten",
+            "Holzplatten"
+          ]
+        },
+        {
+          "text": "Dübel",
+          "share": 7,
+          "variants": [
+            "Dübeln",
+            "Spreizdübel"
+          ]
+        },
+        {
+          "text": "Bohrmaschine",
+          "share": 5,
+          "variants": [
+            "Bohrer",
+            "Akkuschrauber"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0072",
+      "question": "Nenne etwas, das man jeden Morgen im Bad macht.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Zähne putzen",
+          "share": 50,
+          "variants": [
+            "Zahnpflege",
+            "Zähne"
+          ]
+        },
+        {
+          "text": "Duschen",
+          "share": 25,
+          "variants": [
+            "Dusche",
+            "Unter die Dusche"
+          ]
+        },
+        {
+          "text": "Gesicht waschen",
+          "share": 8,
+          "variants": [
+            "Waschen",
+            "Katzenwäsche"
+          ]
+        },
+        {
+          "text": "Schminken",
+          "share": 6,
+          "variants": [
+            "Make-up",
+            "Make-up auftragen"
+          ]
+        },
+        {
+          "text": "Haare kämmen",
+          "share": 5,
+          "variants": [
+            "Kämmen",
+            "Haare bürsten",
+            "Frisieren"
+          ]
+        },
+        {
+          "text": "Rasieren",
+          "share": 5,
+          "variants": [
+            "Rasur",
+            "Bart rasieren"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0073",
+      "question": "Nenne ein typisches Missgeschick beim Wäschewaschen.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Rote Socke",
+          "share": 40,
+          "variants": [
+            "Rote Socke dazwischen",
+            "Verfärbt",
+            "Abgefärbt"
+          ]
+        },
+        {
+          "text": "Taschentuch mitgewaschen",
+          "share": 20,
+          "variants": [
+            "Tempo in der Tasche",
+            "Taschentuch",
+            "Taschentücher"
+          ]
+        },
+        {
+          "text": "Eingelaufen",
+          "share": 15,
+          "variants": [
+            "Zu heiß gewaschen",
+            "Falsche Temperatur",
+            "Zu heiß"
+          ]
+        },
+        {
+          "text": "Socke verloren",
+          "share": 10,
+          "variants": [
+            "Socken weg",
+            "Einzelne Socke",
+            "Socken verschwunden"
+          ]
+        },
+        {
+          "text": "Wäsche vergessen",
+          "share": 5,
+          "variants": [
+            "Vergessen",
+            "Liegen lassen",
+            "Nicht aufgehängt"
+          ]
+        },
+        {
+          "text": "Zu viel Waschmittel",
+          "share": 5,
+          "variants": [
+            "Zu viel Pulver",
+            "Überdosiert"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0074",
+      "question": "Wo sucht man zuerst, wenn der Schlüssel weg ist?",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Jackentasche",
+          "share": 35,
+          "variants": [
+            "Jacke",
+            "Manteltasche"
+          ]
+        },
+        {
+          "text": "Handtasche",
+          "share": 20,
+          "variants": [
+            "Tasche",
+            "Rucksack"
+          ]
+        },
+        {
+          "text": "Schlüsselbrett",
+          "share": 15,
+          "variants": [
+            "Schlüsselkasten",
+            "Haken",
+            "Schlüsselhaken"
+          ]
+        },
+        {
+          "text": "Hosentasche",
+          "share": 12,
+          "variants": [
+            "Hose"
+          ]
+        },
+        {
+          "text": "Im Schloss",
+          "share": 8,
+          "variants": [
+            "Tür",
+            "Steckt in der Tür",
+            "Haustür"
+          ]
+        },
+        {
+          "text": "Küche",
+          "share": 5,
+          "variants": [
+            "Küchentisch",
+            "Arbeitsplatte"
+          ]
+        },
+        {
+          "text": "Sofa",
+          "share": 5,
+          "variants": [
+            "Couch",
+            "Sofaritze"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0075",
+      "question": "Nenne etwas, das man in einem Hotelzimmer findet.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Bett",
+          "share": 37,
+          "variants": [
+            "Doppelbett",
+            "Betten"
+          ]
+        },
+        {
+          "text": "Fernseher",
+          "share": 14,
+          "variants": [
+            "TV",
+            "Flachbildschirm"
+          ]
+        },
+        {
+          "text": "Minibar",
+          "share": 14,
+          "variants": [
+            "Minikühlschrank",
+            "Kühlschrank"
+          ]
+        },
+        {
+          "text": "Handtücher",
+          "share": 9,
+          "variants": [
+            "Handtuch",
+            "Badetücher"
+          ]
+        },
+        {
+          "text": "Bibel",
+          "share": 5,
+          "variants": [
+            "Bibeln",
+            "Neues Testament"
+          ]
+        },
+        {
+          "text": "Safe",
+          "share": 5,
+          "variants": [
+            "Tresor",
+            "Zimmersafe"
+          ]
+        },
+        {
+          "text": "Schreibtisch",
+          "share": 4,
+          "variants": [
+            "Tisch",
+            "Sekretär"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0076",
+      "question": "Nenne eine Aufgabe im Haushalt, die Kinder übernehmen.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Zimmer aufräumen",
+          "share": 35,
+          "variants": [
+            "Aufräumen",
+            "Kinderzimmer aufräumen"
+          ]
+        },
+        {
+          "text": "Tisch decken",
+          "share": 20,
+          "variants": [
+            "Eindecken",
+            "Tisch abräumen"
+          ]
+        },
+        {
+          "text": "Müll rausbringen",
+          "share": 15,
+          "variants": [
+            "Müll",
+            "Mülleimer leeren",
+            "Abfall rausbringen"
+          ]
+        },
+        {
+          "text": "Spülmaschine ausräumen",
+          "share": 12,
+          "variants": [
+            "Spülmaschine",
+            "Geschirrspüler ausräumen"
+          ]
+        },
+        {
+          "text": "Staubsaugen",
+          "share": 6,
+          "variants": [
+            "Saugen"
+          ]
+        },
+        {
+          "text": "Haustier füttern",
+          "share": 5,
+          "variants": [
+            "Tiere füttern",
+            "Hund füttern",
+            "Katze füttern"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0077",
+      "question": "Nenne ein Spielzeug, das fast jedes Kind hatte.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Lego",
+          "share": 35,
+          "variants": [
+            "Legosteine",
+            "Duplo"
+          ]
+        },
+        {
+          "text": "Puppe",
+          "share": 15,
+          "variants": [
+            "Barbie",
+            "Puppen",
+            "Babypuppe"
+          ]
+        },
+        {
+          "text": "Kuscheltier",
+          "share": 15,
+          "variants": [
+            "Teddy",
+            "Teddybär",
+            "Stofftier"
+          ]
+        },
+        {
+          "text": "Ball",
+          "share": 10,
+          "variants": [
+            "Fußball",
+            "Bälle"
+          ]
+        },
+        {
+          "text": "Bauklötze",
+          "share": 8,
+          "variants": [
+            "Bauklötzchen",
+            "Holzbausteine"
+          ]
+        },
+        {
+          "text": "Playmobil",
+          "share": 8,
+          "variants": [
+            "Playmobilfiguren",
+            "Playmo"
+          ]
+        },
+        {
+          "text": "Spielzeugauto",
+          "share": 5,
+          "variants": [
+            "Matchbox",
+            "Bobbycar",
+            "Spielzeugautos"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0078",
+      "question": "Nenne etwas, das in einem Erste-Hilfe-Kasten ist.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Pflaster",
+          "share": 50,
+          "variants": [
+            "Pflasterstrips",
+            "Hansaplast"
+          ]
+        },
+        {
+          "text": "Verband",
+          "share": 20,
+          "variants": [
+            "Mullbinde",
+            "Binde",
+            "Verbände",
+            "Bandage"
+          ]
+        },
+        {
+          "text": "Schere",
+          "share": 8,
+          "variants": [
+            "Verbandsschere"
+          ]
+        },
+        {
+          "text": "Handschuhe",
+          "share": 8,
+          "variants": [
+            "Einmalhandschuhe",
+            "Latexhandschuhe"
+          ]
+        },
+        {
+          "text": "Rettungsdecke",
+          "share": 5,
+          "variants": [
+            "Wärmedecke",
+            "Rettungsfolie",
+            "Goldfolie"
+          ]
+        },
+        {
+          "text": "Desinfektionsmittel",
+          "share": 4,
+          "variants": [
+            "Desinfektion",
+            "Desinfektionsspray",
+            "Jod"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0079",
+      "question": "Nenne einen Ort in der Stadt, an dem man Freunde trifft.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Café",
+          "share": 35,
+          "variants": [
+            "Kaffeehaus",
+            "Coffeeshop",
+            "Starbucks"
+          ]
+        },
+        {
+          "text": "Park",
+          "share": 20,
+          "variants": [
+            "Stadtpark",
+            "Grünanlage"
+          ]
+        },
+        {
+          "text": "Kneipe",
+          "share": 15,
+          "variants": [
+            "Bar",
+            "Pub",
+            "Kneipen"
+          ]
+        },
+        {
+          "text": "Kino",
+          "share": 8,
+          "variants": [
+            "Kinos"
+          ]
+        },
+        {
+          "text": "Restaurant",
+          "share": 8,
+          "variants": [
+            "Lokal",
+            "Gaststätte"
+          ]
+        },
+        {
+          "text": "Einkaufszentrum",
+          "share": 5,
+          "variants": [
+            "Shoppingcenter",
+            "Mall",
+            "Shoppingmall"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0080",
+      "question": "Was darf man in einer Bibliothek nicht?",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Laut sein",
+          "share": 50,
+          "variants": [
+            "Reden",
+            "Lärm",
+            "Laut reden",
+            "Quatschen"
+          ]
+        },
+        {
+          "text": "Essen",
+          "share": 20,
+          "variants": [
+            "Essen mitbringen",
+            "Snacks"
+          ]
+        },
+        {
+          "text": "Telefonieren",
+          "share": 15,
+          "variants": [
+            "Handy",
+            "Anrufen"
+          ]
+        },
+        {
+          "text": "Trinken",
+          "share": 5,
+          "variants": [
+            "Getränke"
+          ]
+        },
+        {
+          "text": "Bücher beschädigen",
+          "share": 5,
+          "variants": [
+            "Reinschreiben",
+            "Seiten rausreißen",
+            "Bücher bemalen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0081",
+      "question": "Nenne etwas, das nachts in der Stadt leuchtet.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Straßenlaternen",
+          "share": 40,
+          "variants": [
+            "Laternen",
+            "Straßenlampen",
+            "Straßenbeleuchtung"
+          ]
+        },
+        {
+          "text": "Ampeln",
+          "share": 15,
+          "variants": [
+            "Ampel"
+          ]
+        },
+        {
+          "text": "Leuchtreklame",
+          "share": 15,
+          "variants": [
+            "Reklame",
+            "Werbung",
+            "Neonschilder"
+          ]
+        },
+        {
+          "text": "Fenster",
+          "share": 8,
+          "variants": [
+            "Fensterlichter",
+            "Wohnungen"
+          ]
+        },
+        {
+          "text": "Autos",
+          "share": 8,
+          "variants": [
+            "Scheinwerfer",
+            "Autolichter"
+          ]
+        },
+        {
+          "text": "Mond",
+          "share": 5,
+          "variants": [
+            "Vollmond",
+            "Mondlicht"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0082",
+      "question": "Nenne einen Grund, sich einen Tag Urlaub zu nehmen.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Umzug",
+          "share": 20,
+          "variants": [
+            "Umziehen"
+          ]
+        },
+        {
+          "text": "Arzttermin",
+          "share": 18,
+          "variants": [
+            "Arzt",
+            "Zahnarzt"
+          ]
+        },
+        {
+          "text": "Geburtstag",
+          "share": 15,
+          "variants": [
+            "Eigener Geburtstag"
+          ]
+        },
+        {
+          "text": "Brückentag",
+          "share": 15,
+          "variants": [
+            "Brückentage",
+            "Langes Wochenende"
+          ]
+        },
+        {
+          "text": "Krankes Kind",
+          "share": 10,
+          "variants": [
+            "Kind krank",
+            "Kinderbetreuung"
+          ]
+        },
+        {
+          "text": "Hochzeit",
+          "share": 8,
+          "variants": [
+            "Heiraten"
+          ]
+        },
+        {
+          "text": "Handwerker",
+          "share": 6,
+          "variants": [
+            "Handwerkertermin",
+            "Reparatur"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0083",
+      "question": "Nenne eine Ausrede für vergessene Hausaufgaben.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Hund hat's gefressen",
+          "share": 40,
+          "variants": [
+            "Der Hund hat sie gefressen",
+            "Hund"
+          ]
+        },
+        {
+          "text": "Zu Hause vergessen",
+          "share": 30,
+          "variants": [
+            "Vergessen",
+            "Heft vergessen",
+            "Liegen gelassen"
+          ]
+        },
+        {
+          "text": "Krank",
+          "share": 10,
+          "variants": [
+            "Krank gewesen",
+            "Krankheit",
+            "Bauchweh"
+          ]
+        },
+        {
+          "text": "Nicht verstanden",
+          "share": 8,
+          "variants": [
+            "Nicht kapiert",
+            "Zu schwer"
+          ]
+        },
+        {
+          "text": "Keine Zeit",
+          "share": 6,
+          "variants": [
+            "Zu viel zu tun",
+            "Training"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0084",
+      "question": "Nenne etwas, das man im Sportunterricht macht.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Völkerball",
+          "share": 22,
+          "variants": [
+            "Völkerballspiel"
+          ]
+        },
+        {
+          "text": "Fußball",
+          "share": 13,
+          "variants": [
+            "Kicken",
+            "Fußball spielen"
+          ]
+        },
+        {
+          "text": "Turnen",
+          "share": 13,
+          "variants": [
+            "Geräteturnen",
+            "Bock springen",
+            "Barren"
+          ]
+        },
+        {
+          "text": "Laufen",
+          "share": 11,
+          "variants": [
+            "Rennen",
+            "Joggen",
+            "Ausdauerlauf",
+            "Sprint"
+          ]
+        },
+        {
+          "text": "Basketball",
+          "share": 7,
+          "variants": [
+            "Korbball"
+          ]
+        },
+        {
+          "text": "Volleyball",
+          "share": 5,
+          "variants": [
+            "Beachvolleyball"
+          ]
+        },
+        {
+          "text": "Zirkeltraining",
+          "share": 4,
+          "variants": [
+            "Zirkel",
+            "Stationen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0085",
+      "question": "Was wird auf einem Elternabend besprochen?",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Klassenfahrt",
+          "share": 35,
+          "variants": [
+            "Klassenreise",
+            "Schullandheim",
+            "Klassenausflug"
+          ]
+        },
+        {
+          "text": "Noten",
+          "share": 15,
+          "variants": [
+            "Zeugnisse",
+            "Leistungen",
+            "Zensuren"
+          ]
+        },
+        {
+          "text": "Klassenkasse",
+          "share": 15,
+          "variants": [
+            "Geld",
+            "Kassenwart",
+            "Beiträge"
+          ]
+        },
+        {
+          "text": "Hausaufgaben",
+          "share": 10,
+          "variants": [
+            "Hausis"
+          ]
+        },
+        {
+          "text": "Handyregeln",
+          "share": 8,
+          "variants": [
+            "Handy",
+            "Handyverbot",
+            "Handynutzung"
+          ]
+        },
+        {
+          "text": "Schulfest",
+          "share": 8,
+          "variants": [
+            "Sommerfest",
+            "Fest"
+          ]
+        },
+        {
+          "text": "Elternvertreter",
+          "share": 5,
+          "variants": [
+            "Elternsprecher",
+            "Wahl"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0086",
+      "question": "Nenne etwas, das man ins Schwimmbad mitnimmt.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Handtuch",
+          "share": 45,
+          "variants": [
+            "Handtücher",
+            "Badetuch"
+          ]
+        },
+        {
+          "text": "Badesachen",
+          "share": 20,
+          "variants": [
+            "Badehose",
+            "Bikini",
+            "Badeanzug"
+          ]
+        },
+        {
+          "text": "Sonnencreme",
+          "share": 10,
+          "variants": [
+            "Sonnenmilch",
+            "Sonnenschutz"
+          ]
+        },
+        {
+          "text": "Duschgel",
+          "share": 8,
+          "variants": [
+            "Shampoo",
+            "Duschzeug"
+          ]
+        },
+        {
+          "text": "Schwimmbrille",
+          "share": 7,
+          "variants": [
+            "Taucherbrille",
+            "Brille"
+          ]
+        },
+        {
+          "text": "Pommesgeld",
+          "share": 5,
+          "variants": [
+            "Geld",
+            "Kleingeld"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0087",
+      "question": "Was sucht man bei einem Stromausfall?",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Kerzen",
+          "share": 40,
+          "variants": [
+            "Kerze",
+            "Teelichter"
+          ]
+        },
+        {
+          "text": "Taschenlampe",
+          "share": 35,
+          "variants": [
+            "Lampe",
+            "Handylampe",
+            "Stirnlampe"
+          ]
+        },
+        {
+          "text": "Streichhölzer",
+          "share": 8,
+          "variants": [
+            "Streichholz",
+            "Zündhölzer"
+          ]
+        },
+        {
+          "text": "Feuerzeug",
+          "share": 7,
+          "variants": [
+            "Feuer"
+          ]
+        },
+        {
+          "text": "Sicherungskasten",
+          "share": 6,
+          "variants": [
+            "Sicherung",
+            "Sicherungen",
+            "Stromkasten"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0088",
+      "question": "Nenne ein Kleidungsstück für ein Vorstellungsgespräch.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Anzug",
+          "share": 40,
+          "variants": [
+            "Anzüge",
+            "Zweiteiler"
+          ]
+        },
+        {
+          "text": "Hemd",
+          "share": 20,
+          "variants": [
+            "Hemden",
+            "Oberhemd"
+          ]
+        },
+        {
+          "text": "Bluse",
+          "share": 10,
+          "variants": [
+            "Blusen"
+          ]
+        },
+        {
+          "text": "Blazer",
+          "share": 10,
+          "variants": [
+            "Sakko",
+            "Jackett"
+          ]
+        },
+        {
+          "text": "Krawatte",
+          "share": 8,
+          "variants": [
+            "Schlips"
+          ]
+        },
+        {
+          "text": "Kostüm",
+          "share": 5,
+          "variants": [
+            "Hosenanzug"
+          ]
+        },
+        {
+          "text": "Schicke Schuhe",
+          "share": 4,
+          "variants": [
+            "Lederschuhe",
+            "Anzugschuhe",
+            "Pumps"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0089",
+      "question": "Was steht in der Teeküche im Büro?",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Kaffeemaschine",
+          "share": 55,
+          "variants": [
+            "Kaffeeautomat",
+            "Kaffeevollautomat",
+            "Senseo"
+          ]
+        },
+        {
+          "text": "Wasserkocher",
+          "share": 15,
+          "variants": [
+            "Teekocher",
+            "Wasserkessel"
+          ]
+        },
+        {
+          "text": "Kühlschrank",
+          "share": 12,
+          "variants": [
+            "Kühlschränke"
+          ]
+        },
+        {
+          "text": "Mikrowelle",
+          "share": 8,
+          "variants": [
+            "Mikro",
+            "Microwelle"
+          ]
+        },
+        {
+          "text": "Spülmaschine",
+          "share": 5,
+          "variants": [
+            "Geschirrspüler",
+            "Spüler"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0090",
+      "question": "Nenne etwas, das man im Portemonnaie hat.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "EC-Karte",
+          "share": 30,
+          "variants": [
+            "Girokarte",
+            "Bankkarte",
+            "Debitkarte"
+          ]
+        },
+        {
+          "text": "Ausweis",
+          "share": 20,
+          "variants": [
+            "Personalausweis",
+            "Perso"
+          ]
+        },
+        {
+          "text": "Bargeld",
+          "share": 18,
+          "variants": [
+            "Geld",
+            "Münzen",
+            "Scheine",
+            "Kleingeld"
+          ]
+        },
+        {
+          "text": "Führerschein",
+          "share": 12,
+          "variants": [
+            "Fahrerlaubnis",
+            "Lappen"
+          ]
+        },
+        {
+          "text": "Krankenkassenkarte",
+          "share": 8,
+          "variants": [
+            "Versichertenkarte",
+            "Gesundheitskarte",
+            "Krankenkarte"
+          ]
+        },
+        {
+          "text": "Kassenbons",
+          "share": 5,
+          "variants": [
+            "Bons",
+            "Quittungen",
+            "Kassenzettel"
+          ]
+        },
+        {
+          "text": "Kundenkarten",
+          "share": 5,
+          "variants": [
+            "Payback",
+            "Bonuskarte",
+            "Treuekarte"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0091",
+      "question": "Was fragen oder sagen Kinder auf langen Autofahrten?",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Sind wir da?",
+          "share": 70,
+          "variants": [
+            "Sind wir bald da",
+            "Wann sind wir da",
+            "Wie lange noch",
+            "Noch weit"
+          ]
+        },
+        {
+          "text": "Muss aufs Klo",
+          "share": 12,
+          "variants": [
+            "Toilette",
+            "Muss mal",
+            "Pipi",
+            "Pinkeln"
+          ]
+        },
+        {
+          "text": "Mir ist langweilig",
+          "share": 8,
+          "variants": [
+            "Langweilig",
+            "Langeweile"
+          ]
+        },
+        {
+          "text": "Ich hab Hunger",
+          "share": 5,
+          "variants": [
+            "Hunger",
+            "Hab Hunger"
+          ]
+        },
+        {
+          "text": "Mir ist schlecht",
+          "share": 3,
+          "variants": [
+            "Schlecht",
+            "Übelkeit"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0092",
+      "question": "Was erledigt man zu Hause, bevor man in den Urlaub fährt?",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Blumen gießen",
+          "share": 22,
+          "variants": [
+            "Pflanzen gießen",
+            "Gießen"
+          ]
+        },
+        {
+          "text": "Müll rausbringen",
+          "share": 18,
+          "variants": [
+            "Müll",
+            "Mülleimer leeren"
+          ]
+        },
+        {
+          "text": "Kühlschrank leeren",
+          "share": 13,
+          "variants": [
+            "Kühlschrank ausräumen",
+            "Reste essen"
+          ]
+        },
+        {
+          "text": "Fenster schließen",
+          "share": 11,
+          "variants": [
+            "Fenster zu",
+            "Fenster zumachen"
+          ]
+        },
+        {
+          "text": "Stecker ziehen",
+          "share": 9,
+          "variants": [
+            "Geräte aus",
+            "Ausstecken",
+            "Strom aus"
+          ]
+        },
+        {
+          "text": "Briefkasten regeln",
+          "share": 7,
+          "variants": [
+            "Post",
+            "Briefkasten leeren",
+            "Nachbar fragen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0093",
+      "question": "Was nimmt man am Supermarkteingang?",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Einkaufswagen",
+          "share": 60,
+          "variants": [
+            "Wagen",
+            "Einkaufswägen",
+            "Einkaufskarre",
+            "Wägelchen"
+          ]
+        },
+        {
+          "text": "Korb",
+          "share": 25,
+          "variants": [
+            "Einkaufskorb",
+            "Körbchen"
+          ]
+        },
+        {
+          "text": "Prospekt",
+          "share": 5,
+          "variants": [
+            "Werbung",
+            "Angebote",
+            "Flyer"
+          ]
+        },
+        {
+          "text": "Tüte",
+          "share": 3,
+          "variants": [
+            "Tasche",
+            "Beutel"
+          ]
+        },
+        {
+          "text": "Desinfektionstuch",
+          "share": 3,
+          "variants": [
+            "Desinfektionsmittel",
+            "Desinfektion"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0094",
+      "question": "Nenne einen Beruf, den man im Krankenhaus findet.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Arzt",
+          "share": 40,
+          "variants": [
+            "Ärztin",
+            "Doktor",
+            "Mediziner"
+          ]
+        },
+        {
+          "text": "Krankenschwester",
+          "share": 30,
+          "variants": [
+            "Pflegekraft",
+            "Krankenpfleger",
+            "Pfleger",
+            "Pflegerin"
+          ]
+        },
+        {
+          "text": "Chirurg",
+          "share": 10,
+          "variants": [
+            "Chirurgin",
+            "Operateur"
+          ]
+        },
+        {
+          "text": "Sanitäter",
+          "share": 5,
+          "variants": [
+            "Rettungssanitäter",
+            "Notfallsanitäter"
+          ]
+        },
+        {
+          "text": "Hebamme",
+          "share": 4,
+          "variants": [
+            "Hebammen",
+            "Geburtshelfer"
+          ]
+        },
+        {
+          "text": "Putzkraft",
+          "share": 4,
+          "variants": [
+            "Reinigungskraft",
+            "Putzfrau"
+          ]
+        },
+        {
+          "text": "Hausmeister",
+          "share": 4,
+          "variants": [
+            "Haustechniker"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0095",
+      "question": "Nenne einen Beruf, den man jeden Tag auf der Straße sieht.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Postbote",
+          "share": 35,
+          "variants": [
+            "Briefträger",
+            "Paketbote",
+            "Postbotin",
+            "Zusteller"
+          ]
+        },
+        {
+          "text": "Busfahrer",
+          "share": 20,
+          "variants": [
+            "Busfahrerin"
+          ]
+        },
+        {
+          "text": "Müllmann",
+          "share": 15,
+          "variants": [
+            "Müllabfuhr",
+            "Müllwerker"
+          ]
+        },
+        {
+          "text": "Polizist",
+          "share": 12,
+          "variants": [
+            "Polizistin",
+            "Polizei"
+          ]
+        },
+        {
+          "text": "Taxifahrer",
+          "share": 6,
+          "variants": [
+            "Taxifahrerin"
+          ]
+        },
+        {
+          "text": "Straßenkehrer",
+          "share": 5,
+          "variants": [
+            "Straßenfeger",
+            "Straßenreinigung"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0096",
+      "question": "Nenne eine Pflicht, die man samstags erledigt.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Einkaufen",
+          "share": 30,
+          "variants": [
+            "Wocheneinkauf",
+            "Einkauf",
+            "Großeinkauf"
+          ]
+        },
+        {
+          "text": "Putzen",
+          "share": 25,
+          "variants": [
+            "Hausputz",
+            "Saubermachen"
+          ]
+        },
+        {
+          "text": "Wäsche waschen",
+          "share": 15,
+          "variants": [
+            "Wäsche",
+            "Waschen"
+          ]
+        },
+        {
+          "text": "Rasen mähen",
+          "share": 8,
+          "variants": [
+            "Mähen",
+            "Rasen schneiden"
+          ]
+        },
+        {
+          "text": "Auto waschen",
+          "share": 7,
+          "variants": [
+            "Waschanlage",
+            "Autowäsche"
+          ]
+        },
+        {
+          "text": "Straße kehren",
+          "share": 5,
+          "variants": [
+            "Kehrwoche",
+            "Fegen",
+            "Gehweg kehren"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0097",
+      "question": "Nenne etwas, das man im Herbst macht.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Laub rechen",
+          "share": 35,
+          "variants": [
+            "Laub harken",
+            "Blätter rechen",
+            "Laub fegen",
+            "Laub"
+          ]
+        },
+        {
+          "text": "Drachen steigen lassen",
+          "share": 25,
+          "variants": [
+            "Drachen",
+            "Drachen fliegen"
+          ]
+        },
+        {
+          "text": "Kastanien sammeln",
+          "share": 12,
+          "variants": [
+            "Kastanien",
+            "Kastanienmännchen"
+          ]
+        },
+        {
+          "text": "Kürbis schnitzen",
+          "share": 10,
+          "variants": [
+            "Kürbis",
+            "Halloween"
+          ]
+        },
+        {
+          "text": "Tee trinken",
+          "share": 6,
+          "variants": [
+            "Tee"
+          ]
+        },
+        {
+          "text": "Pilze sammeln",
+          "share": 5,
+          "variants": [
+            "Pilze",
+            "In die Pilze gehen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0098",
+      "question": "Nenne etwas, das man im Frühling macht.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Frühjahrsputz",
+          "share": 35,
+          "variants": [
+            "Putzen",
+            "Fenster putzen",
+            "Großputz"
+          ]
+        },
+        {
+          "text": "Gartenarbeit",
+          "share": 20,
+          "variants": [
+            "Garten",
+            "Säen",
+            "Beete anlegen"
+          ]
+        },
+        {
+          "text": "Spazieren gehen",
+          "share": 12,
+          "variants": [
+            "Spaziergang",
+            "Spazieren"
+          ]
+        },
+        {
+          "text": "Fahrrad fahren",
+          "share": 10,
+          "variants": [
+            "Radfahren",
+            "Radtour"
+          ]
+        },
+        {
+          "text": "Winterkleidung wegräumen",
+          "share": 8,
+          "variants": [
+            "Kleiderschrank umräumen",
+            "Sommersachen raus"
+          ]
+        },
+        {
+          "text": "Eis essen",
+          "share": 5,
+          "variants": [
+            "Eis",
+            "Eisdiele"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0099",
+      "question": "Nenne etwas, das man im Sommer immer dabeihat.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Sonnenbrille",
+          "share": 45,
+          "variants": [
+            "Sonnenbrillen",
+            "Shades"
+          ]
+        },
+        {
+          "text": "Sonnencreme",
+          "share": 20,
+          "variants": [
+            "Sonnenmilch",
+            "Sonnenschutz",
+            "Sonnenspray"
+          ]
+        },
+        {
+          "text": "Wasserflasche",
+          "share": 15,
+          "variants": [
+            "Wasser",
+            "Trinkflasche",
+            "Flasche"
+          ]
+        },
+        {
+          "text": "Kappe",
+          "share": 8,
+          "variants": [
+            "Cap",
+            "Mütze",
+            "Hut",
+            "Sonnenhut"
+          ]
+        },
+        {
+          "text": "Fächer",
+          "share": 5,
+          "variants": [
+            "Handfächer"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0100",
+      "question": "Was macht man, wenn man nicht einschlafen kann?",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Schäfchen zählen",
+          "share": 30,
+          "variants": [
+            "Schafe zählen",
+            "Zählen"
+          ]
+        },
+        {
+          "text": "Lesen",
+          "share": 20,
+          "variants": [
+            "Buch lesen",
+            "Bücher"
+          ]
+        },
+        {
+          "text": "Aufs Handy schauen",
+          "share": 15,
+          "variants": [
+            "Handy",
+            "Am Handy",
+            "Scrollen"
+          ]
+        },
+        {
+          "text": "Warme Milch",
+          "share": 8,
+          "variants": [
+            "Milch",
+            "Milch mit Honig"
+          ]
+        },
+        {
+          "text": "Fernsehen",
+          "share": 8,
+          "variants": [
+            "Serie schauen",
+            "TV"
+          ]
+        },
+        {
+          "text": "Aufstehen",
+          "share": 7,
+          "variants": [
+            "Rumlaufen",
+            "Herumlaufen"
+          ]
+        },
+        {
+          "text": "Musik hören",
+          "share": 5,
+          "variants": [
+            "Musik",
+            "Hörbuch",
+            "Podcast"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0101",
+      "question": "Nenne etwas, das man an einer Bushaltestelle sieht.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Fahrplan",
+          "share": 35,
+          "variants": [
+            "Fahrpläne",
+            "Busfahrplan",
+            "Plan"
+          ]
+        },
+        {
+          "text": "Bank",
+          "share": 20,
+          "variants": [
+            "Sitzbank",
+            "Bänke"
+          ]
+        },
+        {
+          "text": "Schild",
+          "share": 15,
+          "variants": [
+            "Haltestellenschild",
+            "H-Schild",
+            "Haltestelle"
+          ]
+        },
+        {
+          "text": "Wartehäuschen",
+          "share": 12,
+          "variants": [
+            "Unterstand",
+            "Häuschen",
+            "Wartehalle"
+          ]
+        },
+        {
+          "text": "Mülleimer",
+          "share": 10,
+          "variants": [
+            "Abfalleimer",
+            "Mülltonne"
+          ]
+        },
+        {
+          "text": "Werbung",
+          "share": 5,
+          "variants": [
+            "Plakat",
+            "Werbeplakat"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0102",
+      "question": "Was macht man, während man an einer roten Ampel wartet?",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Warten",
+          "share": 50,
+          "variants": [
+            "Stehen",
+            "Anhalten",
+            "Halten"
+          ]
+        },
+        {
+          "text": "Aufs Handy schauen",
+          "share": 15,
+          "variants": [
+            "Handy",
+            "Handy checken"
+          ]
+        },
+        {
+          "text": "Radio umstellen",
+          "share": 8,
+          "variants": [
+            "Radio",
+            "Sender wechseln",
+            "Musik"
+          ]
+        },
+        {
+          "text": "Nase bohren",
+          "share": 8,
+          "variants": [
+            "Popeln",
+            "In der Nase bohren"
+          ]
+        },
+        {
+          "text": "Leute beobachten",
+          "share": 7,
+          "variants": [
+            "Gucken",
+            "Rumschauen"
+          ]
+        },
+        {
+          "text": "Schminken",
+          "share": 4,
+          "variants": [
+            "Make-up",
+            "Lippenstift"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0103",
+      "question": "Was hört man bei der Arbeit gar nicht gern?",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Überstunden",
+          "share": 22,
+          "variants": [
+            "Überstunde",
+            "Länger bleiben",
+            "Mehrarbeit"
+          ]
+        },
+        {
+          "text": "Meeting",
+          "share": 18,
+          "variants": [
+            "Besprechung",
+            "Meetings"
+          ]
+        },
+        {
+          "text": "Kündigung",
+          "share": 13,
+          "variants": [
+            "Gekündigt",
+            "Rausschmiss",
+            "Entlassung"
+          ]
+        },
+        {
+          "text": "Wochenendarbeit",
+          "share": 9,
+          "variants": [
+            "Am Wochenende arbeiten",
+            "Samstagsarbeit"
+          ]
+        },
+        {
+          "text": "Deadline",
+          "share": 9,
+          "variants": [
+            "Frist",
+            "Abgabetermin",
+            "Bis morgen"
+          ]
+        },
+        {
+          "text": "Personalgespräch",
+          "share": 7,
+          "variants": [
+            "Zum Chef",
+            "Chef will dich sprechen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0104",
+      "question": "Nenne einen Gegenstand, den man in einem Garten findet.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Gartenzwerg",
+          "share": 20,
+          "variants": [
+            "Gartenzwerge",
+            "Zwerg"
+          ]
+        },
+        {
+          "text": "Rasenmäher",
+          "share": 20,
+          "variants": [
+            "Mäher",
+            "Rasenmähroboter",
+            "Mähroboter"
+          ]
+        },
+        {
+          "text": "Grill",
+          "share": 15,
+          "variants": [
+            "Gasgrill",
+            "Holzkohlegrill",
+            "Kugelgrill"
+          ]
+        },
+        {
+          "text": "Liegestuhl",
+          "share": 10,
+          "variants": [
+            "Sonnenliege",
+            "Liege",
+            "Gartenstuhl"
+          ]
+        },
+        {
+          "text": "Blumen",
+          "share": 10,
+          "variants": [
+            "Blumenbeet",
+            "Beet",
+            "Pflanzen"
+          ]
+        },
+        {
+          "text": "Schaukel",
+          "share": 8,
+          "variants": [
+            "Kinderschaukel"
+          ]
+        },
+        {
+          "text": "Gießkanne",
+          "share": 8,
+          "variants": [
+            "Gießkannen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0105",
+      "question": "Nenne einen Ort, an dem man das Handy nicht benutzen soll.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Kino",
+          "share": 22,
+          "variants": [
+            "Kinosaal"
+          ]
+        },
+        {
+          "text": "Beim Autofahren",
+          "share": 22,
+          "variants": [
+            "Auto",
+            "Autofahren",
+            "Am Steuer"
+          ]
+        },
+        {
+          "text": "Flugzeug",
+          "share": 11,
+          "variants": [
+            "Flieger",
+            "Flug"
+          ]
+        },
+        {
+          "text": "Krankenhaus",
+          "share": 9,
+          "variants": [
+            "Klinik",
+            "Intensivstation"
+          ]
+        },
+        {
+          "text": "Schule",
+          "share": 9,
+          "variants": [
+            "Unterricht",
+            "Klassenzimmer"
+          ]
+        },
+        {
+          "text": "Kirche",
+          "share": 5,
+          "variants": [
+            "Gottesdienst"
+          ]
+        },
+        {
+          "text": "Theater",
+          "share": 4,
+          "variants": [
+            "Oper",
+            "Konzert"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0106",
+      "question": "Nenne einen typischen Streitpunkt in einer WG.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Abwasch",
+          "share": 35,
+          "variants": [
+            "Spülen",
+            "Geschirr",
+            "Dreckiges Geschirr",
+            "Abspülen"
+          ]
+        },
+        {
+          "text": "Putzplan",
+          "share": 20,
+          "variants": [
+            "Putzen",
+            "Bad putzen",
+            "Sauberkeit"
+          ]
+        },
+        {
+          "text": "Lärm",
+          "share": 12,
+          "variants": [
+            "Laut",
+            "Musik",
+            "Krach"
+          ]
+        },
+        {
+          "text": "Essen klauen",
+          "share": 10,
+          "variants": [
+            "Essen",
+            "Kühlschrank",
+            "Lebensmittel"
+          ]
+        },
+        {
+          "text": "Müll",
+          "share": 10,
+          "variants": [
+            "Müll rausbringen",
+            "Mülleimer"
+          ]
+        },
+        {
+          "text": "Besuch",
+          "share": 5,
+          "variants": [
+            "Gäste",
+            "Übernachtungsgäste"
+          ]
+        },
+        {
+          "text": "Klopapier",
+          "share": 4,
+          "variants": [
+            "Toilettenpapier"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0107",
+      "question": "Nenne etwas, das man im Briefkasten findet.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Werbung",
+          "share": 45,
+          "variants": [
+            "Prospekte",
+            "Reklame",
+            "Flyer",
+            "Wurfsendung"
+          ]
+        },
+        {
+          "text": "Rechnungen",
+          "share": 20,
+          "variants": [
+            "Rechnung",
+            "Mahnung"
+          ]
+        },
+        {
+          "text": "Briefe",
+          "share": 15,
+          "variants": [
+            "Brief",
+            "Post"
+          ]
+        },
+        {
+          "text": "Zeitung",
+          "share": 8,
+          "variants": [
+            "Tageszeitung",
+            "Wochenblatt",
+            "Zeitungen"
+          ]
+        },
+        {
+          "text": "Postkarte",
+          "share": 5,
+          "variants": [
+            "Karte",
+            "Urlaubskarte"
+          ]
+        },
+        {
+          "text": "Paketbenachrichtigung",
+          "share": 4,
+          "variants": [
+            "Abholschein",
+            "Benachrichtigungskarte",
+            "Zettel"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0108",
+      "question": "In welcher Situation flüstert man?",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Bibliothek",
+          "share": 22,
+          "variants": [
+            "Bücherei"
+          ]
+        },
+        {
+          "text": "Geheimnis",
+          "share": 18,
+          "variants": [
+            "Geheimnisse",
+            "Geheimnis erzählen",
+            "Tratschen"
+          ]
+        },
+        {
+          "text": "Kino",
+          "share": 13,
+          "variants": [
+            "Im Kino",
+            "Kinofilm"
+          ]
+        },
+        {
+          "text": "Kirche",
+          "share": 11,
+          "variants": [
+            "Gottesdienst"
+          ]
+        },
+        {
+          "text": "Baby schläft",
+          "share": 11,
+          "variants": [
+            "Schlafendes Baby",
+            "Kind schläft",
+            "Baby"
+          ]
+        },
+        {
+          "text": "Krankenhaus",
+          "share": 4,
+          "variants": [
+            "Klinik"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0109",
+      "question": "Nenne etwas, das man auf einem Flohmarkt findet.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Bücher",
+          "share": 22,
+          "variants": [
+            "Buch",
+            "Alte Bücher"
+          ]
+        },
+        {
+          "text": "Klamotten",
+          "share": 18,
+          "variants": [
+            "Kleidung",
+            "Kleider",
+            "Anziehsachen"
+          ]
+        },
+        {
+          "text": "Geschirr",
+          "share": 13,
+          "variants": [
+            "Tassen",
+            "Teller",
+            "Porzellan"
+          ]
+        },
+        {
+          "text": "Spielzeug",
+          "share": 11,
+          "variants": [
+            "Spielsachen",
+            "Kinderspielzeug"
+          ]
+        },
+        {
+          "text": "Schallplatten",
+          "share": 9,
+          "variants": [
+            "Platten",
+            "Vinyl",
+            "LPs"
+          ]
+        },
+        {
+          "text": "Trödel",
+          "share": 7,
+          "variants": [
+            "Krempel",
+            "Kram",
+            "Ramsch"
+          ]
+        },
+        {
+          "text": "Schmuck",
+          "share": 4,
+          "variants": [
+            "Ketten",
+            "Ringe",
+            "Modeschmuck"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0110",
+      "question": "Nenne einen Satz, den Lehrer oft sagen.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Ruhe bitte",
+          "share": 30,
+          "variants": [
+            "Ruhe",
+            "Seid leise",
+            "Leise"
+          ]
+        },
+        {
+          "text": "Ich beende",
+          "share": 15,
+          "variants": [
+            "Ich beende die Stunde",
+            "Die Klingel beendet nicht",
+            "Klingel"
+          ]
+        },
+        {
+          "text": "Hausaufgaben raus",
+          "share": 15,
+          "variants": [
+            "Hausaufgaben",
+            "Hausaufgaben vorzeigen"
+          ]
+        },
+        {
+          "text": "Setzt euch",
+          "share": 10,
+          "variants": [
+            "Hinsetzen",
+            "Platz nehmen"
+          ]
+        },
+        {
+          "text": "Handys weg",
+          "share": 10,
+          "variants": [
+            "Handy weg",
+            "Handys aus"
+          ]
+        },
+        {
+          "text": "Passt auf",
+          "share": 8,
+          "variants": [
+            "Aufpassen",
+            "Zuhören",
+            "Konzentration"
+          ]
+        },
+        {
+          "text": "Test",
+          "share": 5,
+          "variants": [
+            "Klassenarbeit",
+            "Tests",
+            "Arbeit"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0111",
+      "question": "Nenne eine typische Smalltalk-Frage.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Wie geht's?",
+          "share": 40,
+          "variants": [
+            "Wie geht es dir",
+            "Alles gut",
+            "Wie läuft's"
+          ]
+        },
+        {
+          "text": "Was arbeitest du?",
+          "share": 20,
+          "variants": [
+            "Beruf",
+            "Job",
+            "Was machst du beruflich"
+          ]
+        },
+        {
+          "text": "Wetter",
+          "share": 15,
+          "variants": [
+            "Schönes Wetter",
+            "Wie ist das Wetter"
+          ]
+        },
+        {
+          "text": "Woher kommst du?",
+          "share": 10,
+          "variants": [
+            "Herkunft",
+            "Wo kommst du her"
+          ]
+        },
+        {
+          "text": "Urlaub",
+          "share": 8,
+          "variants": [
+            "Wo warst du im Urlaub",
+            "Urlaubspläne"
+          ]
+        },
+        {
+          "text": "Wo wohnst du?",
+          "share": 4,
+          "variants": [
+            "Wohnort"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0112",
+      "question": "Nenne ein Gesprächsthema bei Familientreffen.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Kinder",
+          "share": 20,
+          "variants": [
+            "Enkel",
+            "Nachwuchs"
+          ]
+        },
+        {
+          "text": "Arbeit",
+          "share": 18,
+          "variants": [
+            "Job",
+            "Beruf"
+          ]
+        },
+        {
+          "text": "Urlaub",
+          "share": 15,
+          "variants": [
+            "Reisen",
+            "Urlaubspläne"
+          ]
+        },
+        {
+          "text": "Gesundheit",
+          "share": 12,
+          "variants": [
+            "Krankheiten",
+            "Wehwehchen"
+          ]
+        },
+        {
+          "text": "Alte Zeiten",
+          "share": 10,
+          "variants": [
+            "Früher",
+            "Erinnerungen",
+            "Kindheit"
+          ]
+        },
+        {
+          "text": "Tratsch",
+          "share": 8,
+          "variants": [
+            "Klatsch",
+            "Verwandte",
+            "Lästern"
+          ]
+        },
+        {
+          "text": "Beziehung",
+          "share": 6,
+          "variants": [
+            "Partner",
+            "Freundin",
+            "Liebesleben"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0113",
+      "question": "Was gibt man in der Arztpraxis an der Anmeldung ab?",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Versichertenkarte",
+          "share": 70,
+          "variants": [
+            "Krankenkassenkarte",
+            "Gesundheitskarte",
+            "Kassenkarte",
+            "Karte"
+          ]
+        },
+        {
+          "text": "Überweisung",
+          "share": 12,
+          "variants": [
+            "Überweisungsschein"
+          ]
+        },
+        {
+          "text": "Ausweis",
+          "share": 6,
+          "variants": [
+            "Personalausweis",
+            "Perso"
+          ]
+        },
+        {
+          "text": "Impfpass",
+          "share": 5,
+          "variants": [
+            "Impfausweis"
+          ]
+        },
+        {
+          "text": "Rezept",
+          "share": 4,
+          "variants": [
+            "Rezepte"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0114",
+      "question": "Warum ruft man morgens beim Chef an?",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Krankmeldung",
+          "share": 60,
+          "variants": [
+            "Krank",
+            "Krankmelden"
+          ]
+        },
+        {
+          "text": "Verspätung",
+          "share": 20,
+          "variants": [
+            "Zu spät",
+            "Komme später",
+            "Stau"
+          ]
+        },
+        {
+          "text": "Urlaub",
+          "share": 8,
+          "variants": [
+            "Urlaubsantrag",
+            "Frei nehmen"
+          ]
+        },
+        {
+          "text": "Frage",
+          "share": 5,
+          "variants": [
+            "Rückfrage",
+            "Problem"
+          ]
+        },
+        {
+          "text": "Kündigung",
+          "share": 4,
+          "variants": [
+            "Kündigen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0115",
+      "question": "Was macht man in einer neuen Wohnung als Erstes?",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Streichen",
+          "share": 22,
+          "variants": [
+            "Wände streichen",
+            "Renovieren",
+            "Malern"
+          ]
+        },
+        {
+          "text": "Möbel aufbauen",
+          "share": 18,
+          "variants": [
+            "Möbel",
+            "Aufbauen",
+            "Bett aufbauen"
+          ]
+        },
+        {
+          "text": "Kisten auspacken",
+          "share": 13,
+          "variants": [
+            "Auspacken",
+            "Kartons auspacken"
+          ]
+        },
+        {
+          "text": "Putzen",
+          "share": 11,
+          "variants": [
+            "Saubermachen",
+            "Reinigen"
+          ]
+        },
+        {
+          "text": "Internet anmelden",
+          "share": 7,
+          "variants": [
+            "WLAN",
+            "Internet",
+            "Router"
+          ]
+        },
+        {
+          "text": "Nachbarn kennenlernen",
+          "share": 5,
+          "variants": [
+            "Nachbarn begrüßen",
+            "Vorstellen"
+          ]
+        },
+        {
+          "text": "Ummelden",
+          "share": 5,
+          "variants": [
+            "Anmelden",
+            "Wohnsitz anmelden",
+            "Einwohnermeldeamt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0116",
+      "question": "Was macht man, wenn man im Stau steht?",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Radio hören",
+          "share": 30,
+          "variants": [
+            "Radio",
+            "Musik hören",
+            "Musik"
+          ]
+        },
+        {
+          "text": "Fluchen",
+          "share": 20,
+          "variants": [
+            "Schimpfen",
+            "Meckern",
+            "Aufregen"
+          ]
+        },
+        {
+          "text": "Aufs Handy schauen",
+          "share": 12,
+          "variants": [
+            "Handy",
+            "Handy checken"
+          ]
+        },
+        {
+          "text": "Warten",
+          "share": 10,
+          "variants": [
+            "Abwarten",
+            "Stehen"
+          ]
+        },
+        {
+          "text": "Singen",
+          "share": 8,
+          "variants": [
+            "Mitsingen"
+          ]
+        },
+        {
+          "text": "Essen",
+          "share": 5,
+          "variants": [
+            "Snacken",
+            "Snacks"
+          ]
+        },
+        {
+          "text": "Telefonieren",
+          "share": 5,
+          "variants": [
+            "Anrufen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0117",
+      "question": "Nenne etwas, das im Handschuhfach liegt.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Fahrzeugpapiere",
+          "share": 20,
+          "variants": [
+            "Fahrzeugschein",
+            "Papiere",
+            "Kfz-Schein"
+          ]
+        },
+        {
+          "text": "Sonnenbrille",
+          "share": 18,
+          "variants": [
+            "Brille"
+          ]
+        },
+        {
+          "text": "Bedienungsanleitung",
+          "share": 12,
+          "variants": [
+            "Handbuch",
+            "Betriebsanleitung",
+            "Anleitung"
+          ]
+        },
+        {
+          "text": "Taschentücher",
+          "share": 12,
+          "variants": [
+            "Taschentuch",
+            "Tempos"
+          ]
+        },
+        {
+          "text": "Parkscheibe",
+          "share": 8,
+          "variants": [
+            "Parkuhr"
+          ]
+        },
+        {
+          "text": "Taschenlampe",
+          "share": 6,
+          "variants": [
+            "Lampe"
+          ]
+        },
+        {
+          "text": "Kaugummi",
+          "share": 6,
+          "variants": [
+            "Kaugummis",
+            "Bonbons"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0118",
+      "question": "Nenne etwas, das ein Schüler in der Schultasche hat.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Hefte",
+          "share": 30,
+          "variants": [
+            "Heft",
+            "Schulhefte",
+            "Collegeblock"
+          ]
+        },
+        {
+          "text": "Federmappe",
+          "share": 25,
+          "variants": [
+            "Federmäppchen",
+            "Mäppchen",
+            "Etui",
+            "Federtasche"
+          ]
+        },
+        {
+          "text": "Bücher",
+          "share": 15,
+          "variants": [
+            "Schulbücher",
+            "Buch"
+          ]
+        },
+        {
+          "text": "Pausenbrot",
+          "share": 15,
+          "variants": [
+            "Brotdose",
+            "Vesper",
+            "Stulle",
+            "Butterbrot"
+          ]
+        },
+        {
+          "text": "Trinkflasche",
+          "share": 8,
+          "variants": [
+            "Flasche",
+            "Wasserflasche",
+            "Getränk"
+          ]
+        },
+        {
+          "text": "Hausaufgabenheft",
+          "share": 5,
+          "variants": [
+            "Hausaufgabenplaner",
+            "Schulplaner"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0119",
+      "question": "Was macht man während einer langen Zugfahrt?",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Lesen",
+          "share": 22,
+          "variants": [
+            "Buch lesen",
+            "Zeitung lesen"
+          ]
+        },
+        {
+          "text": "Schlafen",
+          "share": 18,
+          "variants": [
+            "Dösen",
+            "Pennen"
+          ]
+        },
+        {
+          "text": "Rausschauen",
+          "share": 13,
+          "variants": [
+            "Aus dem Fenster schauen",
+            "Landschaft gucken",
+            "Fenster"
+          ]
+        },
+        {
+          "text": "Musik hören",
+          "share": 13,
+          "variants": [
+            "Musik",
+            "Podcast"
+          ]
+        },
+        {
+          "text": "Arbeiten",
+          "share": 7,
+          "variants": [
+            "Laptop",
+            "Mails"
+          ]
+        },
+        {
+          "text": "Aufs Handy schauen",
+          "share": 7,
+          "variants": [
+            "Handy",
+            "Scrollen"
+          ]
+        },
+        {
+          "text": "Essen",
+          "share": 5,
+          "variants": [
+            "Snacken",
+            "Picknick"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0120",
+      "question": "Nenne einen Grund, warum der Zug Verspätung hat.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Signalstörung",
+          "share": 22,
+          "variants": [
+            "Signal",
+            "Signalausfall",
+            "Stellwerk"
+          ]
+        },
+        {
+          "text": "Bauarbeiten",
+          "share": 18,
+          "variants": [
+            "Baustelle",
+            "Gleisarbeiten"
+          ]
+        },
+        {
+          "text": "Personen im Gleis",
+          "share": 13,
+          "variants": [
+            "Personen auf dem Gleis",
+            "Unbefugte im Gleis"
+          ]
+        },
+        {
+          "text": "Wetter",
+          "share": 11,
+          "variants": [
+            "Unwetter",
+            "Sturm",
+            "Schnee"
+          ]
+        },
+        {
+          "text": "Technische Störung",
+          "share": 9,
+          "variants": [
+            "Technik",
+            "Defekt",
+            "Störung am Zug"
+          ]
+        },
+        {
+          "text": "Streik",
+          "share": 7,
+          "variants": [
+            "Bahnstreik",
+            "Lokführerstreik"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0121",
+      "question": "Was findet man unter dem Sofa?",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Staub",
+          "share": 30,
+          "variants": [
+            "Staubflusen",
+            "Wollmäuse",
+            "Dreck"
+          ]
+        },
+        {
+          "text": "Krümel",
+          "share": 15,
+          "variants": [
+            "Brösel",
+            "Essensreste"
+          ]
+        },
+        {
+          "text": "Spielzeug",
+          "share": 15,
+          "variants": [
+            "Legostein",
+            "Spielsachen"
+          ]
+        },
+        {
+          "text": "Socken",
+          "share": 12,
+          "variants": [
+            "Socke",
+            "Strumpf"
+          ]
+        },
+        {
+          "text": "Fernbedienung",
+          "share": 10,
+          "variants": [
+            "Fernsteuerung"
+          ]
+        },
+        {
+          "text": "Kleingeld",
+          "share": 8,
+          "variants": [
+            "Münzen",
+            "Geld"
+          ]
+        },
+        {
+          "text": "Haare",
+          "share": 4,
+          "variants": [
+            "Tierhaare",
+            "Katzenhaare"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0122",
+      "question": "Was leiht man in der Stadtbücherei aus?",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Bücher",
+          "share": 70,
+          "variants": [
+            "Buch",
+            "Romane",
+            "Roman"
+          ]
+        },
+        {
+          "text": "DVDs",
+          "share": 10,
+          "variants": [
+            "Filme",
+            "DVD",
+            "Blu-ray"
+          ]
+        },
+        {
+          "text": "Hörbücher",
+          "share": 8,
+          "variants": [
+            "Hörbuch",
+            "CDs",
+            "Hörspiel"
+          ]
+        },
+        {
+          "text": "Zeitschriften",
+          "share": 5,
+          "variants": [
+            "Magazine",
+            "Zeitung",
+            "Zeitungen"
+          ]
+        },
+        {
+          "text": "Spiele",
+          "share": 4,
+          "variants": [
+            "Brettspiele",
+            "Gesellschaftsspiele"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0123",
+      "question": "Nenne etwas, das man im Treppenhaus findet.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Briefkästen",
+          "share": 30,
+          "variants": [
+            "Briefkasten",
+            "Postkästen"
+          ]
+        },
+        {
+          "text": "Fahrräder",
+          "share": 15,
+          "variants": [
+            "Fahrrad"
+          ]
+        },
+        {
+          "text": "Kinderwagen",
+          "share": 12,
+          "variants": [
+            "Buggy"
+          ]
+        },
+        {
+          "text": "Schuhe",
+          "share": 12,
+          "variants": [
+            "Schuhregal"
+          ]
+        },
+        {
+          "text": "Lichtschalter",
+          "share": 8,
+          "variants": [
+            "Treppenlicht",
+            "Zeitschalter"
+          ]
+        },
+        {
+          "text": "Pflanzen",
+          "share": 8,
+          "variants": [
+            "Topfpflanze",
+            "Blumen"
+          ]
+        },
+        {
+          "text": "Aushang",
+          "share": 5,
+          "variants": [
+            "Hausordnung",
+            "Infotafel",
+            "Zettel"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0124",
+      "question": "Nenne einen typischen Vorsatz fürs neue Jahr.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Mehr Sport",
+          "share": 37,
+          "variants": [
+            "Sport",
+            "Sport machen",
+            "Fitter werden"
+          ]
+        },
+        {
+          "text": "Abnehmen",
+          "share": 18,
+          "variants": [
+            "Gewicht verlieren",
+            "Diät",
+            "Weniger wiegen"
+          ]
+        },
+        {
+          "text": "Rauchen aufhören",
+          "share": 14,
+          "variants": [
+            "Nichtraucher werden",
+            "Aufhören zu rauchen",
+            "Nicht mehr rauchen"
+          ]
+        },
+        {
+          "text": "Gesünder essen",
+          "share": 9,
+          "variants": [
+            "Gesund ernähren",
+            "Weniger Süßes"
+          ]
+        },
+        {
+          "text": "Weniger Handy",
+          "share": 5,
+          "variants": [
+            "Weniger Bildschirmzeit",
+            "Handy weglegen"
+          ]
+        },
+        {
+          "text": "Weniger Alkohol",
+          "share": 5,
+          "variants": [
+            "Kein Alkohol",
+            "Dry January"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0125",
+      "question": "Was hängt in fast jedem Büro an der Wand?",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Kalender",
+          "share": 30,
+          "variants": [
+            "Wandkalender",
+            "Jahresplaner"
+          ]
+        },
+        {
+          "text": "Bilder",
+          "share": 20,
+          "variants": [
+            "Bild",
+            "Poster",
+            "Kunstdruck"
+          ]
+        },
+        {
+          "text": "Uhr",
+          "share": 15,
+          "variants": [
+            "Wanduhr"
+          ]
+        },
+        {
+          "text": "Whiteboard",
+          "share": 15,
+          "variants": [
+            "Tafel",
+            "Flipchart"
+          ]
+        },
+        {
+          "text": "Pinnwand",
+          "share": 10,
+          "variants": [
+            "Korkwand",
+            "Magnetwand"
+          ]
+        },
+        {
+          "text": "Fluchtplan",
+          "share": 5,
+          "variants": [
+            "Rettungsplan",
+            "Fluchtwegplan"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0126",
+      "question": "Was macht man nach Feierabend?",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Entspannen",
+          "share": 30,
+          "variants": [
+            "Chillen",
+            "Ausruhen",
+            "Couch",
+            "Sofa"
+          ]
+        },
+        {
+          "text": "Sport",
+          "share": 20,
+          "variants": [
+            "Fitnessstudio",
+            "Joggen",
+            "Training"
+          ]
+        },
+        {
+          "text": "Kochen",
+          "share": 15,
+          "variants": [
+            "Abendessen kochen",
+            "Essen machen"
+          ]
+        },
+        {
+          "text": "Fernsehen",
+          "share": 15,
+          "variants": [
+            "Serien",
+            "Netflix",
+            "TV"
+          ]
+        },
+        {
+          "text": "Freunde treffen",
+          "share": 8,
+          "variants": [
+            "Freunde",
+            "Verabreden"
+          ]
+        },
+        {
+          "text": "Einkaufen",
+          "share": 6,
+          "variants": [
+            "Einkauf"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0127",
+      "question": "Was lädt man jeden Tag auf?",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Handy",
+          "share": 75,
+          "variants": [
+            "Smartphone",
+            "Mobiltelefon",
+            "Telefon"
+          ]
+        },
+        {
+          "text": "Laptop",
+          "share": 8,
+          "variants": [
+            "Notebook",
+            "Computer"
+          ]
+        },
+        {
+          "text": "Kopfhörer",
+          "share": 6,
+          "variants": [
+            "Airpods",
+            "Earbuds",
+            "In-Ears"
+          ]
+        },
+        {
+          "text": "Smartwatch",
+          "share": 4,
+          "variants": [
+            "Uhr",
+            "Apple Watch",
+            "Fitnessuhr"
+          ]
+        },
+        {
+          "text": "E-Bike",
+          "share": 3,
+          "variants": [
+            "Fahrrad",
+            "Fahrradakku"
+          ]
+        },
+        {
+          "text": "Elektrische Zahnbürste",
+          "share": 3,
+          "variants": [
+            "Zahnbürste"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0128",
+      "question": "Woran erkennt man Touristen in der Stadt?",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Kamera",
+          "share": 35,
+          "variants": [
+            "Fotoapparat",
+            "Fotos machen",
+            "Kameras"
+          ]
+        },
+        {
+          "text": "Stadtplan",
+          "share": 20,
+          "variants": [
+            "Karte",
+            "Landkarte",
+            "Stadtkarte"
+          ]
+        },
+        {
+          "text": "Rucksack",
+          "share": 15,
+          "variants": [
+            "Rucksäcke"
+          ]
+        },
+        {
+          "text": "Selfie-Stick",
+          "share": 10,
+          "variants": [
+            "Selfiestange",
+            "Selfies"
+          ]
+        },
+        {
+          "text": "Reiseführer",
+          "share": 8,
+          "variants": [
+            "Stadtführer",
+            "Reisebuch"
+          ]
+        },
+        {
+          "text": "Sonnenhut",
+          "share": 5,
+          "variants": [
+            "Hut",
+            "Kappe",
+            "Cap"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0129",
+      "question": "Was kauft man am Kiosk?",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Zeitung",
+          "share": 22,
+          "variants": [
+            "Zeitungen",
+            "Tageszeitung"
+          ]
+        },
+        {
+          "text": "Zigaretten",
+          "share": 18,
+          "variants": [
+            "Kippen",
+            "Tabak",
+            "Zigis"
+          ]
+        },
+        {
+          "text": "Süßigkeiten",
+          "share": 18,
+          "variants": [
+            "Süßes",
+            "Schokolade",
+            "Kaugummi",
+            "Gummibärchen"
+          ]
+        },
+        {
+          "text": "Getränke",
+          "share": 13,
+          "variants": [
+            "Cola",
+            "Wasser",
+            "Bier"
+          ]
+        },
+        {
+          "text": "Zeitschrift",
+          "share": 7,
+          "variants": [
+            "Magazin",
+            "Illustrierte"
+          ]
+        },
+        {
+          "text": "Fahrkarte",
+          "share": 4,
+          "variants": [
+            "Ticket",
+            "Fahrschein"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0130",
+      "question": "Was vergisst man oft, wenn man einkaufen geht?",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Einkaufszettel",
+          "share": 35,
+          "variants": [
+            "Einkaufsliste",
+            "Zettel",
+            "Liste"
+          ]
+        },
+        {
+          "text": "Einkaufstasche",
+          "share": 25,
+          "variants": [
+            "Tasche",
+            "Beutel",
+            "Tüte",
+            "Stoffbeutel"
+          ]
+        },
+        {
+          "text": "Geldbeutel",
+          "share": 10,
+          "variants": [
+            "Portemonnaie",
+            "Geld",
+            "Brieftasche"
+          ]
+        },
+        {
+          "text": "Pfandflaschen",
+          "share": 10,
+          "variants": [
+            "Pfand",
+            "Leergut",
+            "Flaschen"
+          ]
+        },
+        {
+          "text": "Milch",
+          "share": 8,
+          "variants": [
+            "Frischmilch"
+          ]
+        },
+        {
+          "text": "Einkaufswagenchip",
+          "share": 5,
+          "variants": [
+            "Chip",
+            "Münze",
+            "Euro für den Wagen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0131",
+      "question": "Nenne ein Geräusch, das man nachts in der Wohnung hört.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Schnarchen",
+          "share": 22,
+          "variants": [
+            "Schnarcher",
+            "Partner schnarcht"
+          ]
+        },
+        {
+          "text": "Kühlschrank",
+          "share": 18,
+          "variants": [
+            "Kühlschrank brummt",
+            "Brummen"
+          ]
+        },
+        {
+          "text": "Nachbarn",
+          "share": 13,
+          "variants": [
+            "Nachbar",
+            "Schritte oben"
+          ]
+        },
+        {
+          "text": "Heizung",
+          "share": 11,
+          "variants": [
+            "Heizung gluckert",
+            "Gluckern",
+            "Rohre"
+          ]
+        },
+        {
+          "text": "Uhr ticken",
+          "share": 7,
+          "variants": [
+            "Ticken",
+            "Wecker tickt",
+            "Uhr"
+          ]
+        },
+        {
+          "text": "Autos",
+          "share": 7,
+          "variants": [
+            "Verkehr",
+            "Straße",
+            "Straßenlärm"
+          ]
+        },
+        {
+          "text": "Wasserhahn tropft",
+          "share": 4,
+          "variants": [
+            "Tropfen",
+            "Tropfender Wasserhahn"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0132",
+      "question": "Was fragt man bei einer Wohnungsbesichtigung?",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Miete",
+          "share": 37,
+          "variants": [
+            "Wie hoch ist die Miete",
+            "Kaltmiete",
+            "Warmmiete",
+            "Kosten"
+          ]
+        },
+        {
+          "text": "Nebenkosten",
+          "share": 18,
+          "variants": [
+            "Betriebskosten",
+            "Heizkosten"
+          ]
+        },
+        {
+          "text": "Haustiere erlaubt",
+          "share": 9,
+          "variants": [
+            "Haustiere",
+            "Hund erlaubt"
+          ]
+        },
+        {
+          "text": "Einzugstermin",
+          "share": 9,
+          "variants": [
+            "Wann frei",
+            "Einzug",
+            "Ab wann"
+          ]
+        },
+        {
+          "text": "Kaution",
+          "share": 7,
+          "variants": [
+            "Mietkaution"
+          ]
+        },
+        {
+          "text": "Balkon",
+          "share": 5,
+          "variants": [
+            "Gibt es einen Balkon",
+            "Terrasse"
+          ]
+        },
+        {
+          "text": "Parkplatz",
+          "share": 4,
+          "variants": [
+            "Stellplatz",
+            "Garage"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0133",
+      "question": "Welches Geschäft hat sonntags oft geöffnet?",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Bäckerei",
+          "share": 40,
+          "variants": [
+            "Bäcker",
+            "Backshop"
+          ]
+        },
+        {
+          "text": "Tankstelle",
+          "share": 30,
+          "variants": [
+            "Tanke"
+          ]
+        },
+        {
+          "text": "Kiosk",
+          "share": 15,
+          "variants": [
+            "Späti",
+            "Büdchen",
+            "Trinkhalle",
+            "Spätkauf"
+          ]
+        },
+        {
+          "text": "Bahnhofsladen",
+          "share": 5,
+          "variants": [
+            "Bahnhof",
+            "Bahnhofsshop"
+          ]
+        },
+        {
+          "text": "Blumenladen",
+          "share": 4,
+          "variants": [
+            "Florist",
+            "Blumengeschäft"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0134",
+      "question": "Was geht im Haushalt am häufigsten zu Bruch?",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Gläser",
+          "share": 40,
+          "variants": [
+            "Glas",
+            "Trinkgläser",
+            "Weingläser"
+          ]
+        },
+        {
+          "text": "Teller",
+          "share": 20,
+          "variants": [
+            "Porzellanteller",
+            "Suppenteller",
+            "Tellerchen"
+          ]
+        },
+        {
+          "text": "Tasse",
+          "share": 15,
+          "variants": [
+            "Tassen",
+            "Becher",
+            "Kaffeetasse"
+          ]
+        },
+        {
+          "text": "Glühbirne",
+          "share": 8,
+          "variants": [
+            "Lampe",
+            "Birne",
+            "Leuchtmittel"
+          ]
+        },
+        {
+          "text": "Handy",
+          "share": 6,
+          "variants": [
+            "Handydisplay",
+            "Display"
+          ]
+        },
+        {
+          "text": "Vase",
+          "share": 5,
+          "variants": [
+            "Blumenvase"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0135",
+      "question": "Nenne etwas, das man in jedem Kindergarten findet.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Spielzeug",
+          "share": 22,
+          "variants": [
+            "Spielsachen",
+            "Spielzeuge"
+          ]
+        },
+        {
+          "text": "Sandkasten",
+          "share": 19,
+          "variants": [
+            "Sandkiste",
+            "Buddelkasten"
+          ]
+        },
+        {
+          "text": "Erzieherin",
+          "share": 13,
+          "variants": [
+            "Erzieher",
+            "Betreuer",
+            "Kindergärtnerin"
+          ]
+        },
+        {
+          "text": "Bastelsachen",
+          "share": 9,
+          "variants": [
+            "Basteln",
+            "Malsachen",
+            "Buntstifte"
+          ]
+        },
+        {
+          "text": "Kinder",
+          "share": 9,
+          "variants": [
+            "Kids",
+            "Kleinkinder"
+          ]
+        },
+        {
+          "text": "Garderobe",
+          "share": 4,
+          "variants": [
+            "Haken",
+            "Fächer"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0136",
+      "question": "Nenne ein Wort, das mit „Haus“ beginnt.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Hausaufgaben",
+          "share": 30,
+          "variants": [
+            "Hausaufgabe",
+            "Hausi"
+          ]
+        },
+        {
+          "text": "Haustür",
+          "share": 15,
+          "variants": [
+            "Haustüre"
+          ]
+        },
+        {
+          "text": "Hausschuhe",
+          "share": 12,
+          "variants": [
+            "Hausschuh"
+          ]
+        },
+        {
+          "text": "Hausmeister",
+          "share": 10,
+          "variants": [
+            "Hausmeisterin"
+          ]
+        },
+        {
+          "text": "Haustier",
+          "share": 10,
+          "variants": [
+            "Haustiere"
+          ]
+        },
+        {
+          "text": "Hausarzt",
+          "share": 5,
+          "variants": [
+            "Hausärztin"
+          ]
+        },
+        {
+          "text": "Hausfrau",
+          "share": 5,
+          "variants": [
+            "Hausmann"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0137",
+      "question": "Was nimmt man aus einem Hotelzimmer mit?",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Shampoo",
+          "share": 30,
+          "variants": [
+            "Duschgel",
+            "Pflegeprodukte",
+            "Fläschchen"
+          ]
+        },
+        {
+          "text": "Seife",
+          "share": 20,
+          "variants": [
+            "Seifenstück",
+            "Seifen"
+          ]
+        },
+        {
+          "text": "Kugelschreiber",
+          "share": 15,
+          "variants": [
+            "Kuli",
+            "Stift"
+          ]
+        },
+        {
+          "text": "Handtuch",
+          "share": 10,
+          "variants": [
+            "Handtücher"
+          ]
+        },
+        {
+          "text": "Bademantel",
+          "share": 8,
+          "variants": [
+            "Bademäntel"
+          ]
+        },
+        {
+          "text": "Betthupferl",
+          "share": 5,
+          "variants": [
+            "Bonbon",
+            "Schokolade",
+            "Praline"
+          ]
+        },
+        {
+          "text": "Hausschuhe",
+          "share": 5,
+          "variants": [
+            "Slipper",
+            "Badeschlappen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0138",
+      "question": "Was sammelt fast jedes Kind irgendwann?",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Steine",
+          "share": 20,
+          "variants": [
+            "Kieselsteine",
+            "Stein"
+          ]
+        },
+        {
+          "text": "Sammelbilder",
+          "share": 18,
+          "variants": [
+            "Panini",
+            "Fußballbilder",
+            "Sticker"
+          ]
+        },
+        {
+          "text": "Briefmarken",
+          "share": 12,
+          "variants": [
+            "Briefmarke"
+          ]
+        },
+        {
+          "text": "Muscheln",
+          "share": 12,
+          "variants": [
+            "Muschel"
+          ]
+        },
+        {
+          "text": "Kastanien",
+          "share": 10,
+          "variants": [
+            "Kastanie"
+          ]
+        },
+        {
+          "text": "Pokémon-Karten",
+          "share": 10,
+          "variants": [
+            "Pokémon",
+            "Sammelkarten"
+          ]
+        },
+        {
+          "text": "Ü-Ei-Figuren",
+          "share": 6,
+          "variants": [
+            "Überraschungsei",
+            "Ü-Eier"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0139",
+      "question": "Was bewahrt man unter dem Bett auf?",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Koffer",
+          "share": 22,
+          "variants": [
+            "Reisekoffer",
+            "Koffern"
+          ]
+        },
+        {
+          "text": "Bettwäsche",
+          "share": 13,
+          "variants": [
+            "Decken",
+            "Bettzeug"
+          ]
+        },
+        {
+          "text": "Kisten",
+          "share": 13,
+          "variants": [
+            "Boxen",
+            "Aufbewahrungsboxen",
+            "Kartons"
+          ]
+        },
+        {
+          "text": "Schuhe",
+          "share": 11,
+          "variants": [
+            "Schuhkartons"
+          ]
+        },
+        {
+          "text": "Kleidung",
+          "share": 9,
+          "variants": [
+            "Klamotten",
+            "Wintersachen"
+          ]
+        },
+        {
+          "text": "Geschenke",
+          "share": 5,
+          "variants": [
+            "Weihnachtsgeschenke",
+            "Versteckte Geschenke"
+          ]
+        },
+        {
+          "text": "Monster",
+          "share": 4,
+          "variants": [
+            "Monster unterm Bett",
+            "Gespenst"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0140",
+      "question": "Nenne eine Eigenschaft eines guten Nachbarn.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Hilfsbereit",
+          "share": 35,
+          "variants": [
+            "Hilfsbereitschaft",
+            "Hilft",
+            "Hilfe"
+          ]
+        },
+        {
+          "text": "Ruhig",
+          "share": 25,
+          "variants": [
+            "Leise",
+            "Ruhe"
+          ]
+        },
+        {
+          "text": "Freundlich",
+          "share": 20,
+          "variants": [
+            "Nett",
+            "Höflich",
+            "Grüßt"
+          ]
+        },
+        {
+          "text": "Nimmt Pakete an",
+          "share": 10,
+          "variants": [
+            "Pakete annehmen",
+            "Paketannahme"
+          ]
+        },
+        {
+          "text": "Diskret",
+          "share": 5,
+          "variants": [
+            "Nicht neugierig",
+            "Verschwiegen",
+            "Kein Tratsch"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0141",
+      "question": "Was macht man an einem Geldautomaten?",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Geld abheben",
+          "share": 70,
+          "variants": [
+            "Abheben",
+            "Bargeld holen",
+            "Geld holen"
+          ]
+        },
+        {
+          "text": "Kontostand abfragen",
+          "share": 15,
+          "variants": [
+            "Kontostand",
+            "Saldo"
+          ]
+        },
+        {
+          "text": "Kontoauszüge drucken",
+          "share": 6,
+          "variants": [
+            "Kontoauszug",
+            "Auszüge"
+          ]
+        },
+        {
+          "text": "Einzahlen",
+          "share": 5,
+          "variants": [
+            "Geld einzahlen",
+            "Einzahlung"
+          ]
+        },
+        {
+          "text": "Handy aufladen",
+          "share": 3,
+          "variants": [
+            "Guthaben aufladen",
+            "Prepaid aufladen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0142",
+      "question": "Was kauft man in der Apotheke?",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Kopfschmerztabletten",
+          "share": 35,
+          "variants": [
+            "Aspirin",
+            "Ibuprofen",
+            "Schmerztabletten",
+            "Paracetamol"
+          ]
+        },
+        {
+          "text": "Nasenspray",
+          "share": 15,
+          "variants": [
+            "Nasentropfen"
+          ]
+        },
+        {
+          "text": "Hustensaft",
+          "share": 12,
+          "variants": [
+            "Hustenmittel",
+            "Hustenlöser"
+          ]
+        },
+        {
+          "text": "Medikamente",
+          "share": 12,
+          "variants": [
+            "Medizin",
+            "Arznei",
+            "Rezept"
+          ]
+        },
+        {
+          "text": "Pflaster",
+          "share": 10,
+          "variants": [
+            "Hansaplast"
+          ]
+        },
+        {
+          "text": "Halstabletten",
+          "share": 6,
+          "variants": [
+            "Lutschtabletten",
+            "Halsbonbons",
+            "Hustenbonbons"
+          ]
+        },
+        {
+          "text": "Vitamine",
+          "share": 5,
+          "variants": [
+            "Vitamintabletten",
+            "Nahrungsergänzung"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0143",
+      "question": "Nenne ein Hausmittel gegen Erkältung.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Tee",
+          "share": 35,
+          "variants": [
+            "Kräutertee",
+            "Kamillentee",
+            "Ingwertee"
+          ]
+        },
+        {
+          "text": "Hühnersuppe",
+          "share": 25,
+          "variants": [
+            "Hühnerbrühe",
+            "Suppe"
+          ]
+        },
+        {
+          "text": "Inhalieren",
+          "share": 10,
+          "variants": [
+            "Dampfbad",
+            "Kamillendampf"
+          ]
+        },
+        {
+          "text": "Zwiebelsäckchen",
+          "share": 8,
+          "variants": [
+            "Zwiebel",
+            "Zwiebelsaft"
+          ]
+        },
+        {
+          "text": "Heiße Zitrone",
+          "share": 8,
+          "variants": [
+            "Zitrone",
+            "Zitronenwasser"
+          ]
+        },
+        {
+          "text": "Schlafen",
+          "share": 6,
+          "variants": [
+            "Ausruhen",
+            "Bettruhe"
+          ]
+        },
+        {
+          "text": "Honig",
+          "share": 5,
+          "variants": [
+            "Honigmilch",
+            "Milch mit Honig"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0144",
+      "question": "Nenne etwas, das man auf dem Sperrmüll findet.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Sofa",
+          "share": 30,
+          "variants": [
+            "Couch",
+            "Sofas"
+          ]
+        },
+        {
+          "text": "Matratze",
+          "share": 20,
+          "variants": [
+            "Matratzen"
+          ]
+        },
+        {
+          "text": "Schrank",
+          "share": 15,
+          "variants": [
+            "Kleiderschrank",
+            "Schränke"
+          ]
+        },
+        {
+          "text": "Stuhl",
+          "share": 10,
+          "variants": [
+            "Stühle"
+          ]
+        },
+        {
+          "text": "Fernseher",
+          "share": 8,
+          "variants": [
+            "Röhrenfernseher",
+            "TV"
+          ]
+        },
+        {
+          "text": "Tisch",
+          "share": 7,
+          "variants": [
+            "Tische"
+          ]
+        },
+        {
+          "text": "Teppich",
+          "share": 5,
+          "variants": [
+            "Teppiche"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0145",
+      "question": "Was steht im Schrank unter der Spüle?",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Putzmittel",
+          "share": 45,
+          "variants": [
+            "Reiniger",
+            "Putzzeug",
+            "Allzweckreiniger"
+          ]
+        },
+        {
+          "text": "Mülleimer",
+          "share": 25,
+          "variants": [
+            "Müll",
+            "Abfalleimer",
+            "Mülltonne"
+          ]
+        },
+        {
+          "text": "Spülmaschinentabs",
+          "share": 10,
+          "variants": [
+            "Tabs",
+            "Spülmaschinentabletten"
+          ]
+        },
+        {
+          "text": "Müllbeutel",
+          "share": 10,
+          "variants": [
+            "Mülltüten",
+            "Müllsäcke"
+          ]
+        },
+        {
+          "text": "Schwämme",
+          "share": 5,
+          "variants": [
+            "Schwamm",
+            "Spülschwamm"
+          ]
+        },
+        {
+          "text": "Eimer",
+          "share": 4,
+          "variants": [
+            "Putzeimer"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0146",
+      "question": "Was liegt auf dem Couchtisch im Wohnzimmer?",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Fernbedienung",
+          "share": 45,
+          "variants": [
+            "Fernbedienungen",
+            "Fernsteuerung"
+          ]
+        },
+        {
+          "text": "Zeitschriften",
+          "share": 15,
+          "variants": [
+            "Zeitschrift",
+            "Magazine",
+            "Zeitung"
+          ]
+        },
+        {
+          "text": "Kerze",
+          "share": 10,
+          "variants": [
+            "Kerzen",
+            "Teelicht"
+          ]
+        },
+        {
+          "text": "Deko",
+          "share": 8,
+          "variants": [
+            "Dekoschale",
+            "Schale",
+            "Dekoration"
+          ]
+        },
+        {
+          "text": "Getränke",
+          "share": 8,
+          "variants": [
+            "Gläser",
+            "Tassen",
+            "Glas"
+          ]
+        },
+        {
+          "text": "Knabberzeug",
+          "share": 6,
+          "variants": [
+            "Chips",
+            "Snacks",
+            "Süßes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0147",
+      "question": "Wohin gehen Kinder nach der Schule?",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Nach Hause",
+          "share": 50,
+          "variants": [
+            "Heim",
+            "Zuhause",
+            "Heimweg"
+          ]
+        },
+        {
+          "text": "Hort",
+          "share": 15,
+          "variants": [
+            "Nachmittagsbetreuung",
+            "OGS",
+            "Ganztag"
+          ]
+        },
+        {
+          "text": "Sportverein",
+          "share": 10,
+          "variants": [
+            "Training",
+            "Verein",
+            "Fußballtraining"
+          ]
+        },
+        {
+          "text": "Zu Freunden",
+          "share": 10,
+          "variants": [
+            "Freunde",
+            "Kumpel"
+          ]
+        },
+        {
+          "text": "Zu Oma",
+          "share": 5,
+          "variants": [
+            "Großeltern",
+            "Opa",
+            "Oma und Opa"
+          ]
+        },
+        {
+          "text": "Spielplatz",
+          "share": 4,
+          "variants": [
+            "Spielplätze"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0148",
+      "question": "Was kontrolliert man abends, bevor man ins Bett geht?",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Haustür",
+          "share": 45,
+          "variants": [
+            "Tür",
+            "Tür abschließen",
+            "Wohnungstür"
+          ]
+        },
+        {
+          "text": "Fenster",
+          "share": 20,
+          "variants": [
+            "Fenster zu",
+            "Fenster schließen"
+          ]
+        },
+        {
+          "text": "Herd",
+          "share": 15,
+          "variants": [
+            "Herd aus",
+            "Ofen"
+          ]
+        },
+        {
+          "text": "Licht",
+          "share": 8,
+          "variants": [
+            "Lichter",
+            "Licht aus"
+          ]
+        },
+        {
+          "text": "Wecker",
+          "share": 5,
+          "variants": [
+            "Wecker stellen"
+          ]
+        },
+        {
+          "text": "Kaffeemaschine",
+          "share": 4,
+          "variants": [
+            "Kaffeemaschine aus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0149",
+      "question": "Was macht auf Familienfotos immer jemand falsch?",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Augen zu",
+          "share": 45,
+          "variants": [
+            "Augen geschlossen",
+            "Blinzeln",
+            "Zwinkern"
+          ]
+        },
+        {
+          "text": "Nicht lächeln",
+          "share": 15,
+          "variants": [
+            "Kein Lächeln",
+            "Grimmig",
+            "Schlechte Laune"
+          ]
+        },
+        {
+          "text": "Wegschauen",
+          "share": 12,
+          "variants": [
+            "Woanders hinschauen",
+            "Nicht in die Kamera"
+          ]
+        },
+        {
+          "text": "Grimassen",
+          "share": 10,
+          "variants": [
+            "Grimasse",
+            "Faxen",
+            "Zunge raus"
+          ]
+        },
+        {
+          "text": "Verdeckt",
+          "share": 8,
+          "variants": [
+            "Halb verdeckt",
+            "Abgeschnitten",
+            "Hinter jemandem"
+          ]
+        },
+        {
+          "text": "Hasenohren",
+          "share": 5,
+          "variants": [
+            "Eselsohren",
+            "Bunny Ears"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-al-0150",
+      "question": "Nenne einen Ort in einer Schule außer dem Klassenzimmer.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Turnhalle",
+          "share": 30,
+          "variants": [
+            "Sporthalle",
+            "Halle"
+          ]
+        },
+        {
+          "text": "Schulhof",
+          "share": 25,
+          "variants": [
+            "Pausenhof",
+            "Hof"
+          ]
+        },
+        {
+          "text": "Lehrerzimmer",
+          "share": 15,
+          "variants": [
+            "Lehrerraum"
+          ]
+        },
+        {
+          "text": "Mensa",
+          "share": 12,
+          "variants": [
+            "Kantine",
+            "Cafeteria"
+          ]
+        },
+        {
+          "text": "Toiletten",
+          "share": 8,
+          "variants": [
+            "Klo",
+            "WC",
+            "Toilette"
+          ]
+        },
+        {
+          "text": "Sekretariat",
+          "share": 6,
+          "variants": [
+            "Schulbüro",
+            "Büro"
+          ]
+        }
+      ]
+    }
+  ]
+}

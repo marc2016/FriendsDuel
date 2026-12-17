@@ -31,7 +31,7 @@ Siehe proposal.md – Why und die Specs `estimation-round` und `estimation-catal
 |---|---|
 | `EstimationDuelRoundType` | `id()` `estimationDuel`, `name()` „Schätzduell“. `offered()` nur, solange der Katalog mindestens ein Paket nennt. Holt beim `start` die Fragen aus dem Katalog und meldet sie als gestellt. |
 | `EstimationDuelSettings` | Record `(questions, pack, secondsToEstimate, points, bullseyeBonus)` mit den Grenzen der Spec im Konstruktor und deutschen Meldungen. `pack` ist `null` für alle Pakete. |
-| `EstimationDuelChoices` | Die Pakete des Katalogs mit Kennung und Anzeigenamen für das Formular (`settingsChoices()`). `checkSettings` lehnt ein Paket ab, das es in der Tabelle der Pakete nicht gibt. Ein Paket, dessen Fragen alle abgeschaltet sind, bleibt gültig: Die Runde füllt dann nach „Schätzfragen auswählen“ aus den übrigen Paketen auf. |
+| `EstimationDuelChoices` | Alle Pakete aus `allPacks()` mit Kennung und Anzeigenamen für das Formular (`settingsChoices()`); eines ohne auswählbare Frage zeigt das Formular als „(keine Fragen)“, damit ein so eingestellter Eintrag einen Wert der Auswahl behält. `checkSettings` lehnt ein Paket ab, das `allPacks()` nicht nennt. Ein Paket, dessen Fragen alle abgeschaltet sind, bleibt gültig: Die Runde füllt dann nach „Schätzfragen auswählen“ aus den übrigen Paketen auf. |
 | `EstimationDuel` | Zustand: die Fragen der Runde vollständig (nur auf dem Server), Nummer der laufenden Frage, Phase, die Schätzungen der laufenden Frage, die Teams aus `RoundStart`, die entfernten Spieler und die Punkte je Team bisher. |
 | `EstimationPhase` | Versiegelt: `Estimating(timeLimit)`, `Revealing(timeLimit, result)` und `Over` (JSON-Namen `estimating`, `revealing`, `over`). Die ersten beiden tragen ein `TimeLimit`, damit der Rahmen in der Auflösung „Gleich geht es weiter“ mit Restzeit zeigt. |
 | `EstimateText` | Reine Funktion: getippten Text in eine Zahl wandeln oder mit Meldung ablehnen. |
@@ -103,7 +103,7 @@ Am Tisch und online laufen dieselben Bausteine. Das Handy zeigt immer die ganze 
 |---|---|
 | `EstimationPack`, `EstimationQuestion` | Records: Paket mit Kennung, Anzeigenamen und Zahl auswählbarer Fragen; Frage mit Kennung, Paket, Text, richtiger Zahl, Einheit, Quelle, Stand und Schwierigkeit. |
 | `EstimationQuestionRules` | Prüft eine Frage nach „Gültige Schätzfrage“ und nennt die Verstöße. |
-| `EstimationCatalog` | Schnittstelle: `packs()`, `pick(Optional<String> pack, int count, Set<String> excluded)`, `markAsked(String id)`. |
+| `EstimationCatalog` | Schnittstelle: `packs()` nach der Spec „Pakete“, `allPacks()` mit allen Paketen der Tabelle samt Zahl auswählbarer Fragen (auch 0), `pick(Optional<String> pack, int count, Set<String> excluded)`, `markAsked(String id)`. |
 | `PostgresEstimationCatalog` | Umsetzung in `de.friendsduel.storage` nach dem Muster von `PostgresQuestionCatalog`: eine Abfrage für Fragen mit Nutzung, Regeln und Reihenfolge in Java, Upsert für die Nutzung, Zeit aus der `Clock`-Bean. |
 
 Die Reihenfolge „nie gestellt zuerst, zufällig, dann am längsten nicht gestellt, Auffüllen aus den übrigen Gruppen“ ist dieselbe wie beim Fragenkatalog. `QuestionSelection` aus `de.friendsduel.catalog` wird dafür generisch über Kennung, Gruppe und Nutzung, ohne Verhalten zu ändern; seine bestehenden Tests sichern das. So gibt es die Regel nur einmal.

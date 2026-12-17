@@ -155,7 +155,7 @@ function NotOffered({ roundTypes }: { roundTypes: RoundTypeView[] }) {
     >
       <p>Gerade nicht verfügbar:</p>
       {roundTypes.map((roundType) => (
-        <p key={roundType.id} className="opacity-70">
+        <p key={roundType.id}>
           <span className="font-medium">{roundType.name}</span>
           {roundType.notOfferedReason && ` – ${roundType.notOfferedReason}`}
         </p>

@@ -1,0 +1,988 @@
+{
+  "pack": "schlager-party",
+  "name": "Schlager & Party",
+  "language": "de",
+  "reviewed": true,
+  "description": "Schlager, Stimmungs- und Partylieder.",
+  "songs": [
+    {
+      "id": "mus-sp-0001",
+      "title": "Atemlos durch die Nacht",
+      "artist": "Helene Fischer",
+      "year": 2013,
+      "difficulty": "leicht",
+      "acceptedTitles": [
+        "Atemlos"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 72761680,
+        "search": "artist:\"Helene Fischer\" track:\"Atemlos durch die Nacht\""
+      }
+    },
+    {
+      "id": "mus-sp-0002",
+      "title": "Ich war noch niemals in New York",
+      "artist": "Udo Jürgens",
+      "year": 1982,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 602261,
+        "search": "artist:\"Udo Jürgens\" track:\"Ich war noch niemals in New York\""
+      }
+    },
+    {
+      "id": "mus-sp-0003",
+      "title": "Griechischer Wein",
+      "artist": "Udo Jürgens",
+      "year": 1974,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 584325,
+        "search": "artist:\"Udo Jürgens\" track:\"Griechischer Wein\""
+      }
+    },
+    {
+      "id": "mus-sp-0004",
+      "title": "Aber bitte mit Sahne",
+      "artist": "Udo Jürgens",
+      "year": 1976,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 602247,
+        "search": "artist:\"Udo Jürgens\" track:\"Aber bitte mit Sahne\""
+      }
+    },
+    {
+      "id": "mus-sp-0005",
+      "title": "Merci, Chérie",
+      "artist": "Udo Jürgens",
+      "year": 1966,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 3950899091,
+        "search": "artist:\"Udo Jürgens\" track:\"Merci, Chérie\""
+      }
+    },
+    {
+      "id": "mus-sp-0006",
+      "title": "Mit 66 Jahren",
+      "artist": "Udo Jürgens",
+      "year": 1977,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 985979,
+        "search": "artist:\"Udo Jürgens\" track:\"Mit 66 Jahren\""
+      }
+    },
+    {
+      "id": "mus-sp-0007",
+      "title": "Ein bißchen Frieden",
+      "artist": "Nicole",
+      "year": 1982,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 15755556,
+        "search": "artist:\"Nicole\" track:\"Ein bißchen Frieden\""
+      }
+    },
+    {
+      "id": "mus-sp-0008",
+      "title": "Marmor, Stein und Eisen bricht",
+      "artist": "Drafi Deutscher",
+      "year": 1965,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 697623,
+        "search": "artist:\"Drafi Deutscher\" track:\"Marmor, Stein und Eisen bricht\""
+      }
+    },
+    {
+      "id": "mus-sp-0009",
+      "title": "Schöne Maid",
+      "artist": "Tony Marshall",
+      "year": 1971,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 3785428612,
+        "search": "artist:\"Tony Marshall\" track:\"Schöne Maid\""
+      }
+    },
+    {
+      "id": "mus-sp-0010",
+      "title": "Rote Lippen soll man küssen",
+      "artist": "Cliff Richard",
+      "year": 1963,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [
+        "Lucky Lips (englisches Original)"
+      ],
+      "source": {
+        "provider": "deezer",
+        "trackId": 5645702,
+        "search": "artist:\"Cliff Richard\" track:\"Rote Lippen soll man küssen\""
+      }
+    },
+    {
+      "id": "mus-sp-0011",
+      "title": "Er gehört zu mir",
+      "artist": "Marianne Rosenberg",
+      "year": 1975,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 1048291,
+        "search": "artist:\"Marianne Rosenberg\" track:\"Er gehört zu mir\""
+      }
+    },
+    {
+      "id": "mus-sp-0012",
+      "title": "Ich bin wie du",
+      "artist": "Marianne Rosenberg",
+      "year": 1976,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 13237692,
+        "search": "artist:\"Marianne Rosenberg\" track:\"Ich bin wie du\""
+      }
+    },
+    {
+      "id": "mus-sp-0013",
+      "title": "Theo, wir fahr'n nach Lodz",
+      "artist": "Vicky Leandros",
+      "year": 1974,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 103472382,
+        "search": "artist:\"Vicky Leandros\" track:\"Theo, wir fahr'n nach Lodz\""
+      }
+    },
+    {
+      "id": "mus-sp-0014",
+      "title": "Ich hab' die Liebe geseh'n",
+      "artist": "Vicky Leandros",
+      "year": 1972,
+      "difficulty": "schwer",
+      "acceptedTitles": [
+        "Ich hab die Liebe gesehen"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 103472540,
+        "search": "artist:\"Vicky Leandros\" track:\"Ich hab' die Liebe geseh'n\""
+      }
+    },
+    {
+      "id": "mus-sp-0015",
+      "title": "Tränen lügen nicht",
+      "artist": "Michael Holm",
+      "year": 1974,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 16267932,
+        "search": "artist:\"Michael Holm\" track:\"Tränen lügen nicht\""
+      }
+    },
+    {
+      "id": "mus-sp-0016",
+      "title": "Mendocino",
+      "artist": "Michael Holm",
+      "year": 1969,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 971829,
+        "search": "artist:\"Michael Holm\" track:\"Mendocino\""
+      }
+    },
+    {
+      "id": "mus-sp-0017",
+      "title": "Fiesta Mexicana",
+      "artist": "Rex Gildo",
+      "year": 1972,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "Hossa"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 15420806,
+        "search": "artist:\"Rex Gildo\" track:\"Fiesta Mexicana\""
+      }
+    },
+    {
+      "id": "mus-sp-0018",
+      "title": "Anita",
+      "artist": "Costa Cordalis",
+      "year": 1976,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 13241391,
+        "search": "artist:\"Costa Cordalis\" track:\"Anita\""
+      }
+    },
+    {
+      "id": "mus-sp-0019",
+      "title": "Lass die Sonne in dein Herz",
+      "artist": "Wind",
+      "year": 1987,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 2247022,
+        "search": "artist:\"Wind\" track:\"Lass die Sonne in dein Herz\""
+      }
+    },
+    {
+      "id": "mus-sp-0020",
+      "title": "Ein Bett im Kornfeld",
+      "artist": "Jürgen Drews",
+      "year": 1976,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 62238193,
+        "search": "artist:\"Jürgen Drews\" track:\"Ein Bett im Kornfeld\""
+      }
+    },
+    {
+      "id": "mus-sp-0021",
+      "title": "Wahnsinn",
+      "artist": "Wolfgang Petry",
+      "year": 1983,
+      "difficulty": "leicht",
+      "acceptedTitles": [
+        "Hölle, Hölle, Hölle"
+      ],
+      "acceptedArtists": [
+        "Wolle Petry"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 120358320,
+        "search": "artist:\"Wolfgang Petry\" track:\"Wahnsinn\""
+      }
+    },
+    {
+      "id": "mus-sp-0022",
+      "title": "Verdammt, ich lieb' dich",
+      "artist": "Matthias Reim",
+      "year": 1990,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 97947840,
+        "search": "artist:\"Matthias Reim\" track:\"Verdammt, ich lieb' dich\""
+      }
+    },
+    {
+      "id": "mus-sp-0023",
+      "title": "Wenn du denkst, du denkst, dann denkst du nur, du denkst",
+      "artist": "Juliane Werding",
+      "year": 1975,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 15539015,
+        "search": "artist:\"Juliane Werding\" track:\"Wenn du denkst, du denkst, dann denkst du nur, du denkst\""
+      }
+    },
+    {
+      "id": "mus-sp-0024",
+      "title": "Santa Maria",
+      "artist": "Roland Kaiser",
+      "year": 1980,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 576394,
+        "search": "artist:\"Roland Kaiser\" track:\"Santa Maria\""
+      }
+    },
+    {
+      "id": "mus-sp-0025",
+      "title": "Dich zu lieben",
+      "artist": "Roland Kaiser",
+      "year": 1981,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 64949074,
+        "search": "artist:\"Roland Kaiser\" track:\"Dich zu lieben\""
+      }
+    },
+    {
+      "id": "mus-sp-0026",
+      "title": "Du",
+      "artist": "Peter Maffay",
+      "year": 1970,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 1047103,
+        "search": "artist:\"Peter Maffay\" track:\"Du\""
+      }
+    },
+    {
+      "id": "mus-sp-0027",
+      "title": "Cordula Grün",
+      "artist": "Josh.",
+      "year": 2018,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 545246772,
+        "search": "artist:\"Josh.\" track:\"Cordula Grün\""
+      }
+    },
+    {
+      "id": "mus-sp-0028",
+      "title": "Layla",
+      "artist": "DJ Robin & Schürze",
+      "year": 2022,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "DJ Robin",
+        "Schürze"
+      ],
+      "confusions": [
+        "Layla (Derek and the Dominos)"
+      ],
+      "source": {
+        "provider": "deezer",
+        "trackId": 1777525717,
+        "search": "artist:\"DJ Robin & Schürze\" track:\"Layla\""
+      }
+    },
+    {
+      "id": "mus-sp-0029",
+      "title": "Das rote Pferd",
+      "artist": "Markus Becker & Mallorca Cowboys",
+      "year": 2007,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Markus Becker"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 2351868675,
+        "search": "artist:\"Markus Becker & Mallorca Cowboys\" track:\"Das rote Pferd\""
+      }
+    },
+    {
+      "id": "mus-sp-0030",
+      "title": "Ein Stern (… der deinen Namen trägt)",
+      "artist": "DJ Ötzi & Nik P.",
+      "year": 2007,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "Ein Stern"
+      ],
+      "acceptedArtists": [
+        "DJ Ötzi",
+        "Nik P."
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 1174438,
+        "search": "artist:\"DJ Ötzi & Nik P.\" track:\"Ein Stern (… der deinen Namen trägt)\""
+      }
+    },
+    {
+      "id": "mus-sp-0031",
+      "title": "Hey Baby (Uhh, Ahh)",
+      "artist": "DJ Ötzi",
+      "year": 2000,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "Hey Baby"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 15319250,
+        "search": "artist:\"DJ Ötzi\" track:\"Hey Baby (Uhh, Ahh)\""
+      }
+    },
+    {
+      "id": "mus-sp-0032",
+      "title": "Anton aus Tirol",
+      "artist": "DJ Ötzi",
+      "year": 1999,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "Anton"
+      ],
+      "acceptedArtists": [],
+      "confusions": [
+        "Anton aus Tirol (Wolfgang Ambros)"
+      ],
+      "source": {
+        "provider": "deezer",
+        "trackId": 2871693172,
+        "search": "artist:\"DJ Ötzi\" track:\"Anton aus Tirol\""
+      }
+    },
+    {
+      "id": "mus-sp-0033",
+      "title": "Zehn kleine Jägermeister",
+      "artist": "Die Toten Hosen",
+      "year": 1996,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "10 kleine Jägermeister"
+      ],
+      "acceptedArtists": [
+        "Toten Hosen"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 142393497,
+        "search": "artist:\"Die Toten Hosen\" track:\"Zehn kleine Jägermeister\""
+      }
+    },
+    {
+      "id": "mus-sp-0034",
+      "title": "Nein, Mann!",
+      "artist": "Laserkraft 3D",
+      "year": 2009,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 3773983442,
+        "search": "artist:\"Laserkraft 3D\" track:\"Nein, Mann!\""
+      }
+    },
+    {
+      "id": "mus-sp-0035",
+      "title": "Du hast mich tausendmal belogen",
+      "artist": "Andrea Berg",
+      "year": 2001,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 1008665,
+        "search": "artist:\"Andrea Berg\" track:\"Du hast mich tausendmal belogen\""
+      }
+    },
+    {
+      "id": "mus-sp-0036",
+      "title": "Mein Herz",
+      "artist": "Beatrice Egli",
+      "year": 2013,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 67322451,
+        "search": "artist:\"Beatrice Egli\" track:\"Mein Herz\""
+      }
+    },
+    {
+      "id": "mus-sp-0037",
+      "title": "Hello Again",
+      "artist": "Howard Carpendale",
+      "year": 1984,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 780614782,
+        "search": "artist:\"Howard Carpendale\" track:\"Hello Again\""
+      }
+    },
+    {
+      "id": "mus-sp-0038",
+      "title": "Ganz in Weiß",
+      "artist": "Roy Black",
+      "year": 1966,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 2458744,
+        "search": "artist:\"Roy Black\" track:\"Ganz in Weiß\""
+      }
+    },
+    {
+      "id": "mus-sp-0039",
+      "title": "Mama",
+      "artist": "Heintje",
+      "year": 1967,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 78379882,
+        "search": "artist:\"Heintje\" track:\"Mama\""
+      }
+    },
+    {
+      "id": "mus-sp-0040",
+      "title": "Die kleine Kneipe",
+      "artist": "Peter Alexander",
+      "year": 1976,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 957274,
+        "search": "artist:\"Peter Alexander\" track:\"Die kleine Kneipe\""
+      }
+    },
+    {
+      "id": "mus-sp-0041",
+      "title": "Junge, komm bald wieder",
+      "artist": "Freddy Quinn",
+      "year": 1962,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 61906019,
+        "search": "artist:\"Freddy Quinn\" track:\"Junge, komm bald wieder\""
+      }
+    },
+    {
+      "id": "mus-sp-0042",
+      "title": "Heimweh",
+      "artist": "Freddy Quinn",
+      "year": 1956,
+      "difficulty": "schwer",
+      "acceptedTitles": [
+        "Dort wo die Blumen blüh'n"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 2308635,
+        "search": "artist:\"Freddy Quinn\" track:\"Heimweh\""
+      }
+    },
+    {
+      "id": "mus-sp-0043",
+      "title": "Pack die Badehose ein",
+      "artist": "Conny Froboess",
+      "year": 1951,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Cornelia Froboess"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 4135681291,
+        "search": "artist:\"Conny Froboess\" track:\"Pack die Badehose ein\""
+      }
+    },
+    {
+      "id": "mus-sp-0044",
+      "title": "Ich will 'nen Cowboy als Mann",
+      "artist": "Gitte",
+      "year": 1963,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Gitte Hænning"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 1408767732,
+        "search": "artist:\"Gitte\" track:\"Ich will 'nen Cowboy als Mann\""
+      }
+    },
+    {
+      "id": "mus-sp-0045",
+      "title": "Wunder gibt es immer wieder",
+      "artist": "Katja Ebstein",
+      "year": 1970,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 3665375292,
+        "search": "artist:\"Katja Ebstein\" track:\"Wunder gibt es immer wieder\""
+      }
+    },
+    {
+      "id": "mus-sp-0048",
+      "title": "Guildo hat euch lieb!",
+      "artist": "Guildo Horn",
+      "year": 1998,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 2233554397,
+        "search": "artist:\"Guildo Horn\" track:\"Guildo hat euch lieb!\""
+      }
+    },
+    {
+      "id": "mus-sp-0049",
+      "title": "Wadde hadde dudde da?",
+      "artist": "Stefan Raab",
+      "year": 2000,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 4123921811,
+        "search": "artist:\"Stefan Raab\" track:\"Wadde hadde dudde da?\""
+      }
+    },
+    {
+      "id": "mus-sp-0050",
+      "title": "Viva Colonia",
+      "artist": "Höhner",
+      "year": 2003,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "De Höhner"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 3156476,
+        "search": "artist:\"Höhner\" track:\"Viva Colonia\""
+      }
+    },
+    {
+      "id": "mus-sp-0051",
+      "title": "Superjeilezick",
+      "artist": "Brings",
+      "year": 2001,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 1559238002,
+        "search": "artist:\"Brings\" track:\"Superjeilezick\""
+      }
+    },
+    {
+      "id": "mus-sp-0052",
+      "title": "Mer losse d'r Dom en Kölle",
+      "artist": "Bläck Fööss",
+      "year": 1973,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 4228739,
+        "search": "artist:\"Bläck Fööss\" track:\"Mer losse d'r Dom en Kölle\""
+      }
+    },
+    {
+      "id": "mus-sp-0053",
+      "title": "Polonäse Blankenese",
+      "artist": "Gottlieb Wendehals",
+      "year": 1981,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 41263831,
+        "search": "artist:\"Gottlieb Wendehals\" track:\"Polonäse Blankenese\""
+      }
+    },
+    {
+      "id": "mus-sp-0054",
+      "title": "Schifoan",
+      "artist": "Wolfgang Ambros",
+      "year": 1976,
+      "difficulty": "schwer",
+      "acceptedTitles": [
+        "Skifoan"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 2143099,
+        "search": "artist:\"Wolfgang Ambros\" track:\"Schifoan\""
+      }
+    },
+    {
+      "id": "mus-sp-0055",
+      "title": "Fürstenfeld",
+      "artist": "STS",
+      "year": 1984,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 2500674,
+        "search": "artist:\"STS\" track:\"Fürstenfeld\""
+      }
+    },
+    {
+      "id": "mus-sp-0056",
+      "title": "Er hat ein knallrotes Gummiboot",
+      "artist": "Wencke Myhre",
+      "year": 1970,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 7905433,
+        "search": "artist:\"Wencke Myhre\" track:\"Er hat ein knallrotes Gummiboot\""
+      }
+    },
+    {
+      "id": "mus-sp-0058",
+      "title": "Weiße Rosen aus Athen",
+      "artist": "Nana Mouskouri",
+      "year": 1961,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 2319563,
+        "search": "artist:\"Nana Mouskouri\" track:\"Weiße Rosen aus Athen\""
+      }
+    },
+    {
+      "id": "mus-sp-0059",
+      "title": "Liebeskummer lohnt sich nicht",
+      "artist": "Siw Malmkvist",
+      "year": 1964,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 28126601,
+        "search": "artist:\"Siw Malmkvist\" track:\"Liebeskummer lohnt sich nicht\""
+      }
+    },
+    {
+      "id": "mus-sp-0061",
+      "title": "Ich will keine Schokolade",
+      "artist": "Trude Herr",
+      "year": 1960,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 2322567,
+        "search": "artist:\"Trude Herr\" track:\"Ich will keine Schokolade\""
+      }
+    },
+    {
+      "id": "mus-sp-0062",
+      "title": "Joana",
+      "artist": "Roland Kaiser",
+      "year": 1984,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 3552220221,
+        "search": "artist:\"Roland Kaiser\" track:\"Joana\""
+      }
+    },
+    {
+      "id": "mus-sp-0063",
+      "title": "Verlieben, verloren, vergessen, verzeih'n",
+      "artist": "Wolfgang Petry",
+      "year": 1996,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Wolle Petry"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 120358360,
+        "search": "artist:\"Wolfgang Petry\" track:\"Verlieben, verloren, vergessen, verzeih'n\""
+      }
+    },
+    {
+      "id": "mus-sp-0064",
+      "title": "Die Hände zum Himmel",
+      "artist": "Die Kolibris",
+      "year": 1979,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 575431972,
+        "search": "artist:\"Die Kolibris\" track:\"Die Hände zum Himmel\""
+      }
+    },
+    {
+      "id": "mus-sp-0065",
+      "title": "Fliegerlied (So ein schöner Tag)",
+      "artist": "Donikkl",
+      "year": 2008,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "Fliegerlied",
+        "So ein schöner Tag"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 3026935321,
+        "search": "artist:\"Donikkl\" track:\"Fliegerlied (So ein schöner Tag)\""
+      }
+    },
+    {
+      "id": "mus-sp-0066",
+      "title": "Schatzi, schenk mir ein Foto",
+      "artist": "Mickie Krause",
+      "year": 2006,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 3375768031,
+        "search": "artist:\"Mickie Krause\" track:\"Schatzi, schenk mir ein Foto\""
+      }
+    }
+  ]
+}

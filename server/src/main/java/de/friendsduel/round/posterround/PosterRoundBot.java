@@ -59,8 +59,7 @@ final class PosterRoundBot {
 
   private static BotMove answer(
       Playing playing, Answering answering, Nickname bot, BotLevel level) {
-    var dice =
-        BotDice.of(level, bot.value(), playing.current(), answering.timeLimit().start());
+    var dice = BotDice.of(level, bot.value(), playing.current(), answering.timeLimit().start());
     Poster poster = playing.poster();
     boolean knows =
         dice.chance(Math.min(1, level.hitChance() + answering.stage() * CLEARER_PER_STAGE));
@@ -75,9 +74,7 @@ final class PosterRoundBot {
 
   private static String wrongTitle(Playing playing, Poster poster, BotDice dice) {
     List<String> others =
-        Stream.concat(
-                poster.helpTitles().stream(),
-                playing.posters().stream().map(Poster::title))
+        Stream.concat(poster.helpTitles().stream(), playing.posters().stream().map(Poster::title))
             .filter(title -> !TitleMatcher.matches(title, poster.title(), poster.originalTitle()))
             .distinct()
             .toList();

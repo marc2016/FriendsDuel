@@ -444,12 +444,12 @@ final class BrowserConnection implements AutoCloseable {
     send(
         team == null
             ? """
-              {"type":"addBot","level":"%s"}
-              """
+            {"type":"addBot","level":"%s"}
+            """
                 .formatted(level)
             : """
-              {"type":"addBot","level":"%s","team":"%s"}
-              """
+            {"type":"addBot","level":"%s","team":"%s"}
+            """
                 .formatted(level, team));
   }
 

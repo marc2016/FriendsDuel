@@ -60,6 +60,7 @@ import de.friendsduel.protocol.SiteSettingsView;
 import de.friendsduel.protocol.SkipRound;
 import de.friendsduel.protocol.StartMatch;
 import de.friendsduel.protocol.StartNextRound;
+import de.friendsduel.protocol.SwitchMusicQuiz;
 import de.friendsduel.protocol.SwitchTestRound;
 import de.friendsduel.protocol.WatchRoom;
 import de.friendsduel.room.Avatar;
@@ -78,6 +79,7 @@ import de.friendsduel.siteadmin.SiteSettings;
 import de.friendsduel.siteadmin.SiteSettingsChanged;
 import de.friendsduel.stats.Evenings;
 import java.time.Clock;
+import java.time.Duration;
 import java.time.Instant;
 import java.util.Map;
 import java.util.Optional;
@@ -102,6 +104,8 @@ import tools.jackson.databind.json.JsonMapper;
 
 @Component
 class RoomSocketHandler extends TextWebSocketHandler {
+
+  private static final Duration SAVE_OF_LIGHT_CHANGES = Duration.ofSeconds(2);
 
   private final JsonMapper json;
   private final RoomRegistry rooms;
@@ -456,6 +460,11 @@ class RoomSocketHandler extends TextWebSocketHandler {
         siteSettings.switchTestRound(switchTestRound.enabled());
         replyWithSiteSettings(session);
       }
+      case SwitchMusicQuiz switchMusicQuiz -> {
+        siteAdmins.require(session);
+        siteSettings.switchMusicQuiz(switchMusicQuiz.enabled());
+        replyWithSiteSettings(session);
+      }
       case ShowLeaderboard showLeaderboard -> {
         accountSessions.requireSignedIn(session);
         participants.reply(session, StatsProjection.leaderboardViewOf(evenings.leaderboard()));
@@ -506,7 +515,9 @@ class RoomSocketHandler extends TextWebSocketHandler {
     participants.reply(
         session,
         new SiteSettingsView(
-            siteSettings.tmdbApiKey().isPresent(), siteSettings.testRoundEnabled()));
+            siteSettings.tmdbApiKey().isPresent(),
+            siteSettings.testRoundEnabled(),
+            siteSettings.musicQuizEnabled()));
   }
 
   private void replyWithProfileOf(WebSocketSession session, Account account) {
@@ -605,7 +616,11 @@ class RoomSocketHandler extends TextWebSocketHandler {
   private RoomChange changeKeepingTime(String roomCode, Function<Room, RoomChange> change) {
     Room before = rooms.find(roomCode);
     RoomChange changed = change.apply(before);
-    rooms.change(roomCode, room -> changed.room());
+    if (changed.light()) {
+      changeLightly(roomCode, changed.room());
+    } else {
+      rooms.change(roomCode, room -> changed.room());
+    }
     scheduleRoundTimeUpIfNew(before, changed.room());
     scheduleRoundWakeUpIfNew(before, changed.room());
     scheduleRoundChangeIfNew(
@@ -619,11 +634,24 @@ class RoomSocketHandler extends TextWebSocketHandler {
         Stream.concat(
                 changed.effects().stream(),
                 TransitionEffects.between(before, changed.room()).stream())
-            .toList());
+            .toList(),
+        changed.light());
+  }
+
+  // Light changes are saved at most every SAVE_OF_LIGHT_CHANGES, so that a drawing that grows many
+  // times a second does not save the room each time.
+  private void changeLightly(String roomCode, Room changed) {
+    if (rooms.changeLightly(roomCode, room -> changed)) {
+      timer.schedule(
+          clock.instant().plus(SAVE_OF_LIGHT_CHANGES),
+          () -> inTurnOfRoomIfStillThere(roomCode, () -> rooms.saveIfUnsaved(roomCode)));
+    }
   }
 
   private void showAndTell(RoomChange change) {
-    participants.showToEveryoneIn(change.room());
+    if (!change.light()) {
+      participants.showToEveryoneIn(change.room());
+    }
     participants.tellEveryoneIn(change.room(), change.effects());
   }
 
@@ -672,8 +700,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
                   room.code(),
                   () ->
                       changeRoundIfDue(
-                          room.code(),
-                          due -> due.withBotMoveIfDue(turn.bot(), clock.instant())));
+                          room.code(), due -> due.withBotMoveIfDue(turn.bot(), clock.instant())));
             });
       }
     }

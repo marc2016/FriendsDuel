@@ -1,5 +1,15 @@
 # Design
 
+## Umsetzung (18.12.2026)
+
+Die Anforderungen gelten unverändert; in Einzelheiten weicht die Umsetzung ab:
+
+- **Vorspann als Pause:** Der Vorspann vor einer Runde (Glücksrad und Enthüllung) ist eine Pause mit dem Grund `LEAD` an der schon begonnenen Runde, wie der rote Teppich (`INTRO`), statt einer Runde, die noch nicht feststeht. Die Zeitlimits der Runde beginnen erst nach dem Vorspann. Der Raum-Admin kann mit „Überspringen“ (Fortsetzen) sofort beginnen. Ein Neustart des Servers während des Vorspanns führt zur angehaltenen Runde (`RESTART`), die der Raum-Admin fortsetzt.
+- **Editor im Einstellungsmenü:** Der Editor ist der Abschnitt Playlist selbst. Bei geöffnetem Abschnitt wird das Menü bis `max-w-6xl` breit; Abend und Bibliothek stehen am großen Bildschirm nebeneinander, der Abend bleibt beim Blättern stehen. Auf dem Handy stehen sie untereinander, ohne Umschalter. Es gibt keine eigene Vollbild-Ansicht.
+- **Verdeckte Runden:** Eine verdeckte Runde geht mit dem Rundentyp `hidden` und leerem Inhalt an Mitspieler und Zuschaueransicht. `RoundTallyView` und das Ereignis `RoundStarted` sind nicht erweitert.
+- **Komponenten:** `EveningLead` (Rad und Enthüllung als Ebene über jeder Seite), `Wheel`, `wheelMotion`, `NextUp` (Rundenpause), `PlaylistSection` mit `EveningSettings`, `EveningLineUp` und `GameLibrary`.
+- **Tests:** `EveningPlanTest`, `EveningPlanProjectionTest` (Server), `wheel.test.tsx`, `PlaylistSection.test.tsx` (Web), `e2e/evening-plan.spec.ts` (Ziehen am Desktop, Überraschungsabend mit Glücksrad auf zwei Handys und Fernseher, empfangene Nachrichten ohne Rundentyp).
+
 ## Context
 
 Siehe proposal.md – Why und die Spec-Deltas `room-settings` und `match-flow` für das verlangte Verhalten. Ausgangslage im Code:

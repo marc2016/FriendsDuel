@@ -10,6 +10,7 @@ import { FAKE_WESTERN, POSTER_APP_PORT } from './fakeTmdb'
 import {
   addPosterRound,
   addSurveyBoard,
+  addTestRound,
   boardRevealPlayed,
   chooseLook,
   closeOpenDevices,
@@ -24,12 +25,14 @@ import {
   phone,
   playersIn,
   playOnlyWesternsWithHelpFromTheStart,
+  roundStartBandOf,
   roundStartBandPlayed,
   SETTINGS_SECTIONS,
   showSettingsSection,
   watchOn,
 } from './lobby'
 import {
+  cutTextsUnderFigures,
   expectNoHorizontalScrolling,
   expectTextContrastOfAtLeast4_5,
   overlappingPiecesOn,
@@ -41,6 +44,7 @@ import {
 test.use({ baseURL: `http://localhost:${POSTER_APP_PORT}` })
 test.afterEach(closeOpenDevices)
 
+const TEST_ROUND_APP = 'http://localhost:5173'
 const TELEVISION = { viewport: { width: 1920, height: 1080 } }
 const SMALL_PHONE = { viewport: { width: 360, height: 640 } }
 const TABLET_UPRIGHT = { width: 768, height: 1024 }
@@ -143,6 +147,105 @@ async function playEveningOfSurveyBoardAndPosters(
     })
   }
   await checkIn('Ergebnis')
+}
+
+type RoomOfAnnabell = { annabell: Page; ben: Page; screens: Page[] }
+
+// Annabell opens the room and plays for Rot with her teammates, Ben plays for Blau, and two screens
+// watch: a tablet and a television. One teammate may have lost the connection.
+async function seatRoomOfAnnabell(
+  browser: Browser,
+  look: Look,
+  teammates: string[],
+  absent?: string,
+): Promise<RoomOfAnnabell> {
+  const annabell = await phone(browser, SMALL_PHONE)
+  await openRoom(annabell, 'Annabell', 'Rot')
+  const red = new Map<string, Page>()
+  for (const teammate of teammates) {
+    const player = await phone(browser, SMALL_PHONE)
+    await followInvitation(player, annabell)
+    await joinRoom(player, teammate, 'Rot')
+    red.set(teammate, player)
+  }
+  const ben = await phone(browser, SMALL_PHONE)
+  await followInvitation(ben, annabell)
+  await joinRoom(ben, 'Ben', 'Blau')
+  await expect(playersIn(annabell, 'Rot')).toHaveCount(teammates.length + 1)
+  await expect(playersIn(annabell, 'Blau')).toHaveText(['Ben'])
+  if (absent) {
+    await red.get(absent)!.close()
+    await expect(seatOf(annabell, absent)).toContainText('Abwesend')
+  }
+  const screens: Page[] = []
+  for (const size of [{ viewport: TABLET }, TELEVISION]) {
+    const screen = await (await device(browser, size)).newPage()
+    await watchOn(screen, annabell)
+    screens.push(screen)
+  }
+  await addTestRound(annabell, 10)
+  await addTestRound(annabell, 10)
+  if (look.name !== 'Pixel') {
+    await chooseLook(annabell, look.name)
+  }
+  for (const page of [annabell, ben, ...screens]) {
+    await expect(page.locator('html')).toHaveAttribute('data-look', LOOK_IDS[look.name])
+  }
+  return { annabell, ben, screens }
+}
+
+type Badges = { nickname: string; badge: string }[]
+
+// Looks at every podium of the phones of Annabell and Ben and of both screens in the lobby, the
+// round and the pause: no text below a figure is cut short, and the given badges show up whole.
+// Nicknames in a team of more than four may end with "…" on their second line.
+async function playTwoRoundsCheckingTheTextsBelowTheFigures(
+  { annabell, ben, screens }: RoomOfAnnabell,
+  badges: Badges,
+  clampableNicknames: string[] = [],
+) {
+  const devices = [annabell, ben, ...screens]
+  const checkIn = (phase: string) =>
+    test.step(phase, async () => {
+      for (const page of devices) {
+        await expect(page.getByRole('region', { name: /^Team / }).first()).toBeVisible()
+        const cut = await cutTextsUnderFigures(page)
+        expect(
+          cut.filter((text) => !clampableNicknames.some((nickname) => text === `„${nickname}“`)),
+          phase,
+        ).toEqual([])
+      }
+      for (const page of [annabell, ...screens]) {
+        for (const { nickname, badge } of badges) {
+          await expectBadgeShown(seatOf(page, nickname).first(), badge, phase)
+        }
+      }
+    })
+  await checkIn('Lobby')
+
+  await annabell.getByRole('button', { name: 'Abend starten' }).click()
+  // Only the screens must show the band: with a dozen phones open, a busy phone may draw the
+  // two seconds of the band too late to be seen. The texts below the figures do not depend on it.
+  await roundStartBandPlayed({ number: 1, count: 2 }, { Tablet: screens[0], Fernseher: screens[1] })
+  for (const page of [annabell, ben]) {
+    await expect(roundStartBandOf(page)).toBeHidden({ timeout: 10_000 })
+  }
+  await checkIn('Runde')
+
+  await annabell.getByRole('button', { name: 'Runde überspringen' }).click()
+  await expect(annabell.getByRole('region', { name: 'Als Nächstes' })).toBeVisible()
+  await checkIn('Pause')
+}
+
+function seatOf(page: Page, nickname: string) {
+  return page.getByRole('listitem').filter({ has: page.getByRole('img', { name: nickname }) })
+}
+
+// A badge shows its whole text or its symbol; screen readers read its text either way.
+async function expectBadgeShown(seat: Locator, name: string, phase: string) {
+  const badge = seat.getByTestId('badge').filter({ hasText: name })
+  await expect(badge, phase).toBeVisible()
+  expect((await badge.boundingBox())!.width, phase).toBeGreaterThan(16)
 }
 
 async function inEverySectionOfTheRoomMenu(page: Page, check: (menu: Locator) => Promise<void>) {
@@ -327,6 +430,38 @@ for (const look of LOOKS) {
       await expect(atTurnOn(screen)).toHaveText(`Am Zug: ${NICKNAME_OF_RED}, ${NICKNAME_OF_BLUE}`)
       expect(await textsCutShort(screen.getByTestId('round-footer'))).toEqual([])
       await expect(atTurnOn(screen)).toBeInViewport({ ratio: 1 })
+    })
+
+    test.describe('with test rounds', () => {
+      test.use({ baseURL: TEST_ROUND_APP })
+
+      test('no nickname or badge below a figure is cut short on a 360 × 640 phone, a tablet or the television in the lobby, the round and the pause, with the room admin Annabell in a team of two', async ({
+        browser,
+      }) => {
+        test.setTimeout(180_000)
+        const room = await seatRoomOfAnnabell(browser, look, ['Cleo'])
+
+        await playTwoRoundsCheckingTheTextsBelowTheFigures(room, [
+          { nickname: 'Annabell', badge: 'Raum-Admin' },
+        ])
+      })
+
+      test('no nickname or badge below a figure is cut short on a 360 × 640 phone, a tablet or the television in the lobby, the round and the pause, in a team of eleven with an absent player', async ({
+        browser,
+      }) => {
+        test.setTimeout(180_000)
+        const teammates = Array.from({ length: 10 }, (_, place) => `Kai ${place + 2}`)
+        const room = await seatRoomOfAnnabell(browser, look, teammates, 'Kai 11')
+
+        await playTwoRoundsCheckingTheTextsBelowTheFigures(
+          room,
+          [
+            { nickname: 'Annabell', badge: 'Raum-Admin' },
+            { nickname: 'Kai 11', badge: 'Abwesend' },
+          ],
+          ['Annabell', ...teammates],
+        )
+      })
     })
 
     test('with animations turned off nothing moves on the television and the phones in any phase, show moments included', async ({

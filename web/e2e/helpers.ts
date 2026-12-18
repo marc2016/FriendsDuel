@@ -237,3 +237,38 @@ export function textsCutShort(area: Locator) {
       .map((piece) => `„${piece.textContent!.trim()}“`),
   )
 }
+
+// Nicknames and badges below the figures of every podium that a seat cuts short: with "…" at the
+// end of a line or of the last allowed line, or sticking out of the seat.
+export function cutTextsUnderFigures(page: Page) {
+  return page.evaluate(() => {
+    const TOLERANCE = 1
+    const cut: string[] = []
+    for (const seat of document.querySelectorAll('section[aria-label^="Team "] li')) {
+      const bounds = seat.getBoundingClientRect()
+      const texts = document.createTreeWalker(seat, NodeFilter.SHOW_TEXT)
+      while (texts.nextNode()) {
+        const owner = texts.currentNode.parentElement!
+        const box = owner.getBoundingClientRect()
+        const forScreenReadersOnly = box.width <= 1 && box.height <= 1
+        if (
+          !texts.currentNode.textContent!.trim() ||
+          forScreenReadersOnly ||
+          !owner.checkVisibility({ visibilityProperty: true })
+        ) {
+          continue
+        }
+        const style = getComputedStyle(owner)
+        if (
+          (style.textOverflow === 'ellipsis' && owner.scrollWidth > owner.clientWidth) ||
+          (style.webkitLineClamp !== 'none' && owner.scrollHeight > owner.clientHeight) ||
+          box.left < bounds.left - TOLERANCE ||
+          box.right > bounds.right + TOLERANCE
+        ) {
+          cut.push(`„${owner.textContent!.trim()}“`)
+        }
+      }
+    }
+    return cut
+  })
+}

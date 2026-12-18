@@ -349,6 +349,7 @@ final class BrowserConnection implements AutoCloseable {
             .formatted(maxPlayers));
   }
 
+  // No longer understood: the room look cannot be chosen since Pixel is the only one.
   void setRoomLook(String look) throws Exception {
     send(
         """

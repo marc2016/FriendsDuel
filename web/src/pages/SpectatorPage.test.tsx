@@ -18,7 +18,7 @@ const lobbySeenByAScreen: RoomView = {
   phase: 'LOBBY',
   serverTime: 1_000_000,
   maxPlayers: 12,
-  look: 'primetime',
+  look: 'pixel',
   playlist: [],
   roundTypes: [
     {
@@ -403,7 +403,7 @@ describe('SpectatorPage', () => {
     expect(screen.getByRole('timer', { name: 'Restzeit' })).toBeInTheDocument()
   })
 
-  it('lets the band announcing the round lie in Primetime between the head bar with the round and the round view, never over the round view', () => {
+  it('lets the band announcing the round lie between the head bar with the round and the round view, never over the round view', () => {
     render(
       <ShowMomentsContext
         value={[{ id: 1, moment: { type: 'roundStarted', number: 2, count: 2 } }]}
@@ -559,9 +559,9 @@ function renderLobbyOfH9X4KIn(look: LookId) {
   return screen.getByRole('region', { name: 'Einladung' })
 }
 
-describe('SpectatorPage lobby in Primetime', () => {
+describe('SpectatorPage lobby', () => {
   it('stands every character of the room code H9X4K on a plate of its own below the steps to join and above the address, and gives screen readers the code as one word', () => {
-    const invitation = renderLobbyOfH9X4KIn('primetime')
+    const invitation = renderLobbyOfH9X4KIn('pixel')
 
     const plates = within(invitation).getAllByTestId('code-plate')
     expect(plates.map((plate) => plate.textContent)).toEqual(['H', '9', 'X', '4', 'K'])
@@ -578,19 +578,6 @@ describe('SpectatorPage lobby in Primetime', () => {
       Node.DOCUMENT_POSITION_FOLLOWING,
     )
     expect(plates[4].compareDocumentPosition(address)).toBe(Node.DOCUMENT_POSITION_FOLLOWING)
-  })
-})
-
-describe('SpectatorPage lobby in Comic-Pop', () => {
-  it('shows the room code in one piece as large show number below its label, as before, without plates or steps', () => {
-    const invitation = renderLobbyOfH9X4KIn('comic-pop')
-
-    expect(within(invitation).getByText('H9X4K')).toHaveClass('show-number')
-    expect(invitation).toHaveTextContent(
-      /^Raum-CodeH9X4KZum Mitspielen öffnenhttp:\/\/localhost:3000\/r\/H9X4K$/,
-    )
-    expect(within(invitation).queryByTestId('code-plate')).toBeNull()
-    expect(within(invitation).queryByRole('list')).toBeNull()
   })
 })
 

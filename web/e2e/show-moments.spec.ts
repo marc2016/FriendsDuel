@@ -3,13 +3,10 @@ import { installFakeAudioContext, namesOf } from '../src/test/FakeAudioContext'
 import {
   addSurveyBoard,
   addTestRound,
-  chooseLook,
   closeOpenDevices,
   device,
   followInvitation,
   joinRoom,
-  LOOK_IDS,
-  type LookName,
   openRoom,
   phone,
   playersIn,
@@ -56,7 +53,7 @@ function recordTheShow(moments: Record<string, string>) {
   }).observe(document, { childList: true, subtree: true, characterData: true })
 }
 
-async function playTheSameEvening(browser: Browser, look: LookName) {
+async function playTheEvening(browser: Browser) {
   const anna = await phone(browser)
   const ben = await phone(browser)
   const television = await device(browser, { viewport: { width: 1920, height: 1080 } })
@@ -70,8 +67,6 @@ async function playTheSameEvening(browser: Browser, look: LookName) {
   await watchOn(screen, anna)
   await addSurveyBoard(anna, { questions: 1, boardSize: 3, stealEnabled: false })
   await addTestRound(anna, 30)
-  await chooseLook(anna, look)
-  await expect(screen.locator('html')).toHaveAttribute('data-look', LOOK_IDS[look])
 
   await anna.getByRole('button', { name: 'Abend starten' }).click()
   await roundStartBandPlayed({ number: 1, count: 2 }, { Fernseher: screen })
@@ -122,24 +117,15 @@ async function soundsPlayedBy(page: Page) {
   return namesOf(await page.evaluate(() => window.playedSounds))
 }
 
-test('two rooms that play the same evening, one in Primetime and one in Comic-Pop, see the same show moments with the same sounds, the same course, the same times and the same points', async ({
+test('a television playing an evening sees every show moment with its sounds, the course, the time limits and the points', async ({
   browser,
 }) => {
   test.setTimeout(120_000)
 
-  const inPrimetime = await playTheSameEvening(browser, 'Primetime')
-  const inComicPop = await playTheSameEvening(browser, 'Comic-Pop')
+  const evening = await playTheEvening(browser)
 
-  expect(inPrimetime.moments).toEqual(Object.keys(SHOW_MOMENTS))
-  expect(inPrimetime.secondsOfTheFirstRoundStartBand).toBe(2)
-  expect(inPrimetime.timeLimits.length).toBeGreaterThanOrEqual(2)
-  expect(inPrimetime.scores).toEqual(['Rot 0', 'Blau 30'])
-  const { timeLimits: timeLimitsInComicPop, ...restInComicPop } = inComicPop
-  const { timeLimits: timeLimitsInPrimetime, ...restInPrimetime } = inPrimetime
-  expect(restInComicPop).toEqual(restInPrimetime)
-  expect(timeLimitsInComicPop).toHaveLength(timeLimitsInPrimetime.length)
-  timeLimitsInComicPop.forEach((seconds, round) => {
-    // The first second shown depends on how late the television renders the round.
-    expect(Math.abs(seconds - timeLimitsInPrimetime[round])).toBeLessThanOrEqual(1)
-  })
+  expect(evening.moments).toEqual(Object.keys(SHOW_MOMENTS))
+  expect(evening.secondsOfTheFirstRoundStartBand).toBe(2)
+  expect(evening.timeLimits.length).toBeGreaterThanOrEqual(2)
+  expect(evening.scores).toEqual(['Rot 0', 'Blau 30'])
 })

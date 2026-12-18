@@ -12,7 +12,7 @@ const room: RoomView = {
   phase: 'LOBBY',
   serverTime: 0,
   maxPlayers: 12,
-  look: 'primetime',
+  look: 'pixel',
   match: null,
   playlist: [],
   roundTypes: [],

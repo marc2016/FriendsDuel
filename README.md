@@ -11,8 +11,8 @@
 - **Am Tisch oder online:** Ein Fernseher zeigt das Spiel groß, die Handys sind Buzzer und Eingabe. Oder jeder spielt an seinem eigenen Gerät.
 - **Ein Abend nach Wunsch:** Der Raum-Admin stellt eine Playlist aus Runden zusammen, jede mit eigenen Einstellungen und einem Punkte-Multiplikator von ×1 bis ×5.
 - **Eigene Figuren:** Jeder baut sich eine Pixel-Figur, die im Spiel für ihr Team auf der Bühne steht.
-- **Großer Einzug:** Vor der ersten Runde fährt jede Figur in einer Limousine vor und läuft über den roten Teppich in die Show, während Fotografen blitzen (Look Pixel).
-- **Drei Looks:** Pixel, Primetime und Comic-Pop, umschaltbar auch mitten im Spiel.
+- **Großer Einzug:** Vor der ersten Runde fährt jede Figur in einer Limousine vor und läuft über den roten Teppich in die Show, während Fotografen blitzen.
+- **Pixel-Look:** Retro-Arcade mit Synthwave-Sonne, Pixel-Schrift und Pixel-Figuren auf allen Bildschirmen.
 - **Ton auf dem Fernseher:** Buzzer, Rundenstart, Punkte und eine Fanfare zum Sieg.
 - **Nichts geht verloren:** Wer die Verbindung verliert, kehrt auf seinen Platz zurück. Auch nach einem Neustart des Servers geht der Abend dort weiter, wo er stand.
 - **Konten und Bestenliste:** Gäste spielen ohne Konto. Wer will, registriert sich und bekommt gezählte Abende, Siegquote und einen Platz in der Bestenliste.
@@ -163,23 +163,6 @@ Ein Buchstabe wird gezogen, jeder füllt auf dem Handy seine Kategorien aus: Sta
 ### Filmplakate
 
 Ein Filmplakat erscheint erst verpixelt oder in Kacheln und wird nach und nach deutlicher. Wer den Film zuerst erkennt, buzzert und tippt den Titel; je früher, desto mehr Punkte. Filme und Plakate kommen von [TMDB](https://www.themoviedb.org), deshalb braucht dieses Spiel einen kostenlosen TMDB-Schlüssel (siehe [Betrieb](docs/betrieb.md#rundentyp-filmplakate)).
-
-## Looks
-
-Der Raum-Admin wählt den Look seines Raums, auch mitten im Spiel. Alle Geräte wechseln sofort mit.
-
-- **Pixel** (Standard): Retro-Arcade mit Synthwave-Sonne und Pixel-Figuren, wie auf allen Bildern oben.
-- **Primetime:** Samstagabend-Show auf tiefblauer Bühne mit Lichtkegeln und Gold.
-- **Comic-Pop:** gelber Grund mit Strahlenkranz, dicke schwarze Konturen.
-
-![Das Umfragebrett im Look Primetime](docs/screenshots/tv-umfragebrett-primetime.jpg)
-
-![Das Umfragebrett im Look Comic-Pop](docs/screenshots/tv-umfragebrett-comic-pop.jpg)
-
-<p>
-  <img src="docs/screenshots/phone-umfragebrett-primetime.jpg" alt="Handy im Look Primetime" width="250">
-  <img src="docs/screenshots/phone-umfragebrett-comic-pop.png" alt="Handy im Look Comic-Pop" width="250">
-</p>
 
 ## Konten und Bestenliste
 

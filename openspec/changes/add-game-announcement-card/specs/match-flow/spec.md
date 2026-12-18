@@ -23,7 +23,7 @@ Das System SHALL dem Raum-Admin erlauben, den Abend aus der Lobby zu starten, so
 ### Requirement: Rundenpause
 Das System SHALL vor jeder Runde eine Rundenpause ohne Zeitlimit einlegen, die die nächste Runde mit der Ankündigungskarte vorstellt: vor der ersten Runde nach dem Start des Abends (und nach Intro und Begrüßung, falls diese laufen), danach nach jeder Runde außer der letzten. Die nächste Runde beginnt, sobald alle verbundenen Spieler die Karte angenommen haben oder der Raum-Admin sie startet.
 
-#### Scenario: Alle haben angenommen
+#### Scenario: Alle sind bereit
 - **GIVEN** ein Abend ist in der Rundenpause und alle verbundenen Spieler bis auf einen haben angenommen
 - **WHEN** dieser letzte Spieler „Annehmen“ drückt
 - **THEN** beginnt die nächste Runde

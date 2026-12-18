@@ -26,9 +26,11 @@ export function Playlist({ room }: { room: RoomView }) {
       )}
       <ol className="flex flex-col gap-2">
         {room.playlist.map((entry, position) => (
-          <li key={position} className="flex flex-wrap items-center gap-2">
+          <li key={position} className="flex items-center gap-3">
             <EntryLabel room={room} entry={entry} position={position} />
-            <Badge>{`×${entry.multiplier}`}</Badge>
+            <span className="ml-auto shrink-0">
+              <Badge>{`×${entry.multiplier}`}</Badge>
+            </span>
           </li>
         ))}
       </ol>
@@ -46,7 +48,7 @@ export function EntryLabel({ room, entry, position }: EntryLabelProps) {
   if (entry.hidden || entry.roundType === null) {
     return (
       <>
-        <FaceDownCard className="w-16 shrink-0" />
+        <FaceDownCard className="w-12 shrink-0" />
         <span className="font-medium">{position + 1}. Verdecktes Spiel</span>
       </>
     )
@@ -59,13 +61,15 @@ export function EntryLabel({ room, entry, position }: EntryLabelProps) {
         name={name}
         form="card"
         decorative
-        className="w-16 shrink-0"
+        className="w-12 shrink-0"
       />
-      <span className="font-medium">
-        {position + 1}. {name}
-      </span>
-      <span className="text-sm text-muted-foreground">
-        {entry.settings && ROUND_TYPE_BLOCKS[entry.roundType]?.summary(entry.settings)}
+      <span className="flex min-w-0 flex-col">
+        <span className="font-medium">
+          {position + 1}. {name}
+        </span>
+        <span className="text-sm text-muted-foreground">
+          {entry.settings && ROUND_TYPE_BLOCKS[entry.roundType]?.summary(entry.settings)}
+        </span>
       </span>
     </>
   )

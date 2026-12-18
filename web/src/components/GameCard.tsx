@@ -26,7 +26,7 @@ export function GameCard({ roundType, onAdd, children, className }: GameCardProp
         name={roundType.name}
         form="card"
         decorative
-        className="w-24 shrink-0"
+        className="w-20 shrink-0 self-start"
       />
       <div className="flex min-w-0 flex-col gap-1">
         <h3 className="font-display text-lg leading-tight">{roundType.name}</h3>

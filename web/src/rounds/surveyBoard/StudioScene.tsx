@@ -21,7 +21,7 @@ export function StudioScene({ view }: { view: SurveyBoardView }) {
   return (
     <>
       <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-[2cqmin]">
-        <p className="text-round-label font-semibold tracking-[0.2em] wrap-anywhere text-muted-foreground uppercase">
+        <p className="stage-caption text-round-label font-semibold tracking-[0.2em] wrap-anywhere text-muted-foreground uppercase">
           Frage {view.questionNumber} von {view.questionCount}
         </p>
         <Versus view={view} />

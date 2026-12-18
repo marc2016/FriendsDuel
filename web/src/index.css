@@ -294,7 +294,71 @@
   }
 }
 
-:root {
+/* The one typeface of Pixel: VT323, a terminal face whose letters stay apart (B and G, C and O,
+   Z and 2, 5 and S), the same on phones and on the television. It is small and narrow for its
+   nominal size, so it is drawn a quarter larger as text: big letters that still fit the lines of a
+   phone. */
+@font-face {
+  font-family: 'Pixel Text';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('@fontsource/vt323/files/vt323-latin-ext-400-normal.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  size-adjust: 125%;
+}
+
+@font-face {
+  font-family: 'Pixel Text';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('@fontsource/vt323/files/vt323-latin-400-normal.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  size-adjust: 125%;
+}
+
+/* Titles, numbers and the room code were measured for the wide Press Start 2P, whose capitals fill
+   the whole em and which has no descent. Drawn this much larger and with those metrics, VT323
+   reaches the same height, keeps its glyph boxes inside their plates and stays narrower, so
+   everything still fits. */
+@font-face {
+  font-family: 'Pixel Arcade';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('@fontsource/vt323/files/vt323-latin-ext-400-normal.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  size-adjust: 180%;
+  ascent-override: 55.6%;
+  descent-override: 0%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Pixel Arcade';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('@fontsource/vt323/files/vt323-latin-400-normal.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  size-adjust: 180%;
+  ascent-override: 55.6%;
+  descent-override: 0%;
+  line-gap-override: 0%;
+}
+
+:root,
+[data-look='pixel'] {
+  color-scheme: dark;
   /* Game covers look the same everywhere; only the motif of a game brings its own colours. */
   --cover-frame: #6b5ad0;
   --cover-frame-light: #a99cff;
@@ -304,11 +368,6 @@
   --cover-mark: #f4f0ff;
   --cover-mark-plate: #ff3b4f;
   --cover-empty: #1b1240;
-}
-
-:root,
-[data-look='pixel'] {
-  color-scheme: dark;
   font-synthesis-weight: none;
   --background: #0b0620;
   --foreground: #f4f0ff;
@@ -319,8 +378,8 @@
   --secondary: #2b3a9a;
   --secondary-foreground: #ffffff;
   --muted: #140c30;
-  --muted-foreground: #b9b0e8;
-  --destructive: #ff8a96;
+  --muted-foreground: #e4dffa;
+  --destructive: #ffb3bb;
   --border: #6b5ad0;
   --input: var(--border);
   --ring: #ffffff;
@@ -329,7 +388,7 @@
   --gold: #ffd23f;
   --amber: #ff9a3f;
   --team-red: #ff3b4f;
-  --team-red-soft: #ff8a96;
+  --team-red-soft: #ffb3bb;
   --team-red-deep: #3a0814;
   --team-red-on-deep: var(--team-red-soft);
   --team-red-number: #ffffff;
@@ -344,9 +403,9 @@
   --team-blue-edge-top: var(--team-blue-soft);
   --team-glow-share: 0%;
   --team-panel-drop: 6px 6px 0 rgb(0 0 0 / 0.6);
-  --font-display: 'Pixelify Sans', 'Courier New', monospace;
-  --font-sans: 'Pixelify Sans', ui-monospace, 'Courier New', monospace;
-  --font-arcade: 'Press Start 2P', 'Pixelify Sans', monospace;
+  --font-display: 'Pixel Text', 'Courier New', monospace;
+  --font-sans: 'Pixel Text', ui-monospace, 'Courier New', monospace;
+  --font-arcade: 'Pixel Arcade', 'Courier New', monospace;
   --frame-width: 4px;
   --frame-top: #a99cff;
   --frame-right: #2a1d5e;
@@ -801,7 +860,8 @@
 }
 
 [data-look='pixel'] .panel:has(> .slot-number) {
-  padding-block: 0;
+  padding-block: 0.15em;
+  margin-block: -0.15em;
   padding-right: 0;
 }
 
@@ -916,7 +976,7 @@
 [data-look='pixel'] .broadcast-kicker {
   letter-spacing: 0.3em;
   text-transform: uppercase;
-  color: #b9b0e8;
+  color: #e4dffa;
 }
 
 [data-look='pixel'] .broadcast-title {
@@ -953,7 +1013,7 @@
   font-weight: 700;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: #c9c2f0;
+  color: #e4dffa;
 }
 
 [data-look='pixel'] .join-step-number {
@@ -1005,4 +1065,19 @@
   [role='group']:is(:first-child, :last-child)
   [data-testid='team-score'] {
   border-radius: 0;
+}
+
+/* Text that stands straight on the stage, among stars and city lights, sits on a plate of ink, so
+   that its letters keep their edge against the busy backdrop and its contrast stays measurable. */
+[data-look='pixel']
+  :is(.broadcast-kicker, .stage-caption, [data-testid='nickname']:not([data-spotlit])) {
+  width: fit-content;
+  padding-inline: 0.4em;
+  background-color: var(--ink);
+}
+
+[data-look='pixel'] .broadcast-kicker {
+  display: inline-block;
+  padding-block: 0.15em;
+  margin-block: -0.15em;
 }

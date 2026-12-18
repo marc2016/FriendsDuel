@@ -19,9 +19,10 @@ Every issue also has one area label: `area: core` (the game itself), `area: arou
 (accounts, settings, looks, administration) or `area: release` (CI, build, installation,
 process). Bugs additionally get `bug`.
 
-The Status field of the GitHub Projects board follows the labels (Todo, In Progress,
-In Review, Done) through `.github/workflows/issue-status.yml`. Change the label, not the
-card; a card moved by hand goes back on the next change of its issue.
+`.github/workflows/issue-status.yml` keeps the status labels in step with pull requests:
+a new issue without one gets `status: open`, an open pull request that closes an issue
+sets `status: in review`, and a draft or a pull request closed without merge sets
+`status: in progress` again.
 
 ## Rules for agents
 

@@ -202,7 +202,7 @@ class TabooRoundType implements RoundType<TabooSettings, Taboo> {
                   null,
                   acted.at());
       case ANSWER -> guessed(state, explaining, acted);
-      case ACCEPT_ANSWER -> RoundStep.withoutEffects(state);
+      case ACCEPT_ANSWER, DRAW -> RoundStep.withoutEffects(state);
     };
   }
 
@@ -329,7 +329,7 @@ class TabooRoundType implements RoundType<TabooSettings, Taboo> {
           state.phase() instanceof Explaining
               && state.settings().explaining() == TabooExplaining.TYPED
               && state.isGuesser(player);
-      case ACCEPT_ANSWER -> false;
+      case ACCEPT_ANSWER, DRAW -> false;
     };
   }
 

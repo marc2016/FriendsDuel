@@ -1,0 +1,1503 @@
+{
+  "pack": "deutsch",
+  "name": "Deutsche Hits",
+  "language": "de",
+  "reviewed": false,
+  "description": "Deutschsprachiger Pop, Rock und Rap von der Neuen Deutschen Welle bis heute.",
+  "songs": [
+    {
+      "id": "mus-de-0001",
+      "title": "99 Luftballons",
+      "artist": "Nena",
+      "year": 1983,
+      "difficulty": "leicht",
+      "acceptedTitles": [
+        "Neunundneunzig Luftballons",
+        "99 Red Balloons"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Nena\" track:\"99 Luftballons\""
+      }
+    },
+    {
+      "id": "mus-de-0002",
+      "title": "Irgendwie, irgendwo, irgendwann",
+      "artist": "Nena",
+      "year": 1984,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Nena\" track:\"Irgendwie, irgendwo, irgendwann\""
+      }
+    },
+    {
+      "id": "mus-de-0003",
+      "title": "Nur geträumt",
+      "artist": "Nena",
+      "year": 1982,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Nena\" track:\"Nur geträumt\""
+      }
+    },
+    {
+      "id": "mus-de-0004",
+      "title": "Major Tom (völlig losgelöst)",
+      "artist": "Peter Schilling",
+      "year": 1983,
+      "difficulty": "leicht",
+      "acceptedTitles": [
+        "Major Tom",
+        "Völlig losgelöst"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Peter Schilling\" track:\"Major Tom (völlig losgelöst)\""
+      }
+    },
+    {
+      "id": "mus-de-0005",
+      "title": "Da Da Da ich lieb dich nicht du liebst mich nicht aha aha aha",
+      "artist": "Trio",
+      "year": 1982,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "Da Da Da"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Trio\" track:\"Da Da Da ich lieb dich nicht du liebst mich nicht aha aha aha\""
+      }
+    },
+    {
+      "id": "mus-de-0006",
+      "title": "Skandal im Sperrbezirk",
+      "artist": "Spider Murphy Gang",
+      "year": 1981,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "Rosi"
+      ],
+      "acceptedArtists": [],
+      "confusions": [
+        "Skandal um Rosi"
+      ],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Spider Murphy Gang\" track:\"Skandal im Sperrbezirk\""
+      }
+    },
+    {
+      "id": "mus-de-0007",
+      "title": "Ich will Spaß",
+      "artist": "Markus",
+      "year": 1982,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Markus\" track:\"Ich will Spaß\""
+      }
+    },
+    {
+      "id": "mus-de-0008",
+      "title": "Sternenhimmel",
+      "artist": "Hubert Kah",
+      "year": 1982,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Hubert Kah\" track:\"Sternenhimmel\""
+      }
+    },
+    {
+      "id": "mus-de-0009",
+      "title": "Rock Me Amadeus",
+      "artist": "Falco",
+      "year": 1985,
+      "difficulty": "leicht",
+      "acceptedTitles": [
+        "Amadeus"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Falco\" track:\"Rock Me Amadeus\""
+      }
+    },
+    {
+      "id": "mus-de-0010",
+      "title": "Der Kommissar",
+      "artist": "Falco",
+      "year": 1981,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "Kommissar"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Falco\" track:\"Der Kommissar\""
+      },
+      "uncertain": "In Österreich Ende 1981 erschienen, in Deutschland 1982 ein Hit."
+    },
+    {
+      "id": "mus-de-0011",
+      "title": "Jeanny",
+      "artist": "Falco",
+      "year": 1985,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Falco\" track:\"Jeanny\""
+      }
+    },
+    {
+      "id": "mus-de-0012",
+      "title": "Codo",
+      "artist": "DÖF",
+      "year": 1983,
+      "difficulty": "schwer",
+      "acceptedTitles": [
+        "Codo (… düse im Sauseschritt)"
+      ],
+      "acceptedArtists": [
+        "Deutsch-Österreichisches Feingefühl"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"DÖF\" track:\"Codo\""
+      }
+    },
+    {
+      "id": "mus-de-0013",
+      "title": "Bruttosozialprodukt",
+      "artist": "Geier Sturzflug",
+      "year": 1983,
+      "difficulty": "schwer",
+      "acceptedTitles": [
+        "Jetzt wird wieder in die Hände gespuckt"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Geier Sturzflug\" track:\"Bruttosozialprodukt\""
+      },
+      "uncertain": "Erscheinungsjahr in der Durchsicht prüfen (1982 oder 1983); der weitere Titel ist eine Textzeile."
+    },
+    {
+      "id": "mus-de-0014",
+      "title": "Eisbär",
+      "artist": "Grauzone",
+      "year": 1981,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Grauzone\" track:\"Eisbär\""
+      }
+    },
+    {
+      "id": "mus-de-0015",
+      "title": "Hurra, hurra, die Schule brennt",
+      "artist": "Extrabreit",
+      "year": 1980,
+      "difficulty": "schwer",
+      "acceptedTitles": [
+        "Die Schule brennt"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Extrabreit\" track:\"Hurra, hurra, die Schule brennt\""
+      },
+      "uncertain": "Erscheinungsjahr in der Durchsicht prüfen (1980 oder 1981)."
+    },
+    {
+      "id": "mus-de-0016",
+      "title": "Männer",
+      "artist": "Herbert Grönemeyer",
+      "year": 1984,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Grönemeyer"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Herbert Grönemeyer\" track:\"Männer\""
+      }
+    },
+    {
+      "id": "mus-de-0017",
+      "title": "Bochum",
+      "artist": "Herbert Grönemeyer",
+      "year": 1984,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Grönemeyer"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Herbert Grönemeyer\" track:\"Bochum\""
+      }
+    },
+    {
+      "id": "mus-de-0018",
+      "title": "Mensch",
+      "artist": "Herbert Grönemeyer",
+      "year": 2002,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Grönemeyer"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Herbert Grönemeyer\" track:\"Mensch\""
+      }
+    },
+    {
+      "id": "mus-de-0019",
+      "title": "Sonderzug nach Pankow",
+      "artist": "Udo Lindenberg",
+      "year": 1983,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Udo Lindenberg\" track:\"Sonderzug nach Pankow\""
+      }
+    },
+    {
+      "id": "mus-de-0020",
+      "title": "Hinterm Horizont",
+      "artist": "Udo Lindenberg",
+      "year": 1987,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "Hinterm Horizont geht's weiter"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Udo Lindenberg\" track:\"Hinterm Horizont\""
+      }
+    },
+    {
+      "id": "mus-de-0021",
+      "title": "Alt wie ein Baum",
+      "artist": "Puhdys",
+      "year": 1976,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Die Puhdys"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Puhdys\" track:\"Alt wie ein Baum\""
+      }
+    },
+    {
+      "id": "mus-de-0022",
+      "title": "Über sieben Brücken musst du gehn",
+      "artist": "Karat",
+      "year": 1978,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "Über sieben Brücken"
+      ],
+      "acceptedArtists": [],
+      "confusions": [
+        "Über sieben Brücken musst du gehn (Peter Maffay)"
+      ],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Karat\" track:\"Über sieben Brücken musst du gehn\""
+      },
+      "uncertain": "Peter Maffays Fassung erschien 1980; gemeint ist das Original von Karat."
+    },
+    {
+      "id": "mus-de-0023",
+      "title": "Über den Wolken",
+      "artist": "Reinhard Mey",
+      "year": 1974,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Reinhard Mey\" track:\"Über den Wolken\""
+      }
+    },
+    {
+      "id": "mus-de-0024",
+      "title": "Tage wie diese",
+      "artist": "Die Toten Hosen",
+      "year": 2012,
+      "difficulty": "leicht",
+      "acceptedTitles": [
+        "An Tagen wie diesen"
+      ],
+      "acceptedArtists": [
+        "Toten Hosen"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Die Toten Hosen\" track:\"Tage wie diese\""
+      }
+    },
+    {
+      "id": "mus-de-0025",
+      "title": "Hier kommt Alex",
+      "artist": "Die Toten Hosen",
+      "year": 1988,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Toten Hosen"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Die Toten Hosen\" track:\"Hier kommt Alex\""
+      }
+    },
+    {
+      "id": "mus-de-0026",
+      "title": "Schrei nach Liebe",
+      "artist": "Die Ärzte",
+      "year": 1993,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Ärzte"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Die Ärzte\" track:\"Schrei nach Liebe\""
+      }
+    },
+    {
+      "id": "mus-de-0027",
+      "title": "Westerland",
+      "artist": "Die Ärzte",
+      "year": 1988,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Ärzte"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Die Ärzte\" track:\"Westerland\""
+      }
+    },
+    {
+      "id": "mus-de-0028",
+      "title": "Junge",
+      "artist": "Die Ärzte",
+      "year": 2007,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Ärzte"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Die Ärzte\" track:\"Junge\""
+      }
+    },
+    {
+      "id": "mus-de-0029",
+      "title": "Männer sind Schweine",
+      "artist": "Die Ärzte",
+      "year": 1998,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Ärzte"
+      ],
+      "confusions": [
+        "Männer"
+      ],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Die Ärzte\" track:\"Männer sind Schweine\""
+      }
+    },
+    {
+      "id": "mus-de-0030",
+      "title": "Zu spät",
+      "artist": "Die Ärzte",
+      "year": 1984,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Ärzte"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Die Ärzte\" track:\"Zu spät\""
+      }
+    },
+    {
+      "id": "mus-de-0031",
+      "title": "Du hast",
+      "artist": "Rammstein",
+      "year": 1997,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Rammstein\" track:\"Du hast\""
+      }
+    },
+    {
+      "id": "mus-de-0032",
+      "title": "Sonne",
+      "artist": "Rammstein",
+      "year": 2001,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Rammstein\" track:\"Sonne\""
+      }
+    },
+    {
+      "id": "mus-de-0033",
+      "title": "Engel",
+      "artist": "Rammstein",
+      "year": 1997,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Rammstein\" track:\"Engel\""
+      }
+    },
+    {
+      "id": "mus-de-0034",
+      "title": "Du trägst keine Liebe in dir",
+      "artist": "Echt",
+      "year": 1999,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Echt\" track:\"Du trägst keine Liebe in dir\""
+      }
+    },
+    {
+      "id": "mus-de-0035",
+      "title": "Ein Kompliment",
+      "artist": "Sportfreunde Stiller",
+      "year": 2002,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Sportfreunde Stiller\" track:\"Ein Kompliment\""
+      }
+    },
+    {
+      "id": "mus-de-0036",
+      "title": "'54, '74, '90, 2006",
+      "artist": "Sportfreunde Stiller",
+      "year": 2006,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "'54, '74, '90, 2010"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Sportfreunde Stiller\" track:\"'54, '74, '90, 2006\""
+      }
+    },
+    {
+      "id": "mus-de-0037",
+      "title": "Applaus, Applaus",
+      "artist": "Sportfreunde Stiller",
+      "year": 2013,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Sportfreunde Stiller\" track:\"Applaus, Applaus\""
+      }
+    },
+    {
+      "id": "mus-de-0038",
+      "title": "Dieser Weg",
+      "artist": "Xavier Naidoo",
+      "year": 2005,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Xavier Naidoo\" track:\"Dieser Weg\""
+      }
+    },
+    {
+      "id": "mus-de-0039",
+      "title": "Sie sieht mich nicht",
+      "artist": "Xavier Naidoo",
+      "year": 1999,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Xavier Naidoo\" track:\"Sie sieht mich nicht\""
+      },
+      "uncertain": "Erschien zum Asterix-Film 1999; Jahr in der Durchsicht prüfen."
+    },
+    {
+      "id": "mus-de-0040",
+      "title": "Haus am See",
+      "artist": "Peter Fox",
+      "year": 2008,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Peter Fox\" track:\"Haus am See\""
+      }
+    },
+    {
+      "id": "mus-de-0041",
+      "title": "Alles neu",
+      "artist": "Peter Fox",
+      "year": 2008,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Peter Fox\" track:\"Alles neu\""
+      }
+    },
+    {
+      "id": "mus-de-0042",
+      "title": "Schwarz zu Blau",
+      "artist": "Peter Fox",
+      "year": 2008,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Peter Fox\" track:\"Schwarz zu Blau\""
+      }
+    },
+    {
+      "id": "mus-de-0043",
+      "title": "Ohne dich (schlaf' ich heut' Nacht nicht ein)",
+      "artist": "Münchener Freiheit",
+      "year": 1986,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "Ohne dich"
+      ],
+      "acceptedArtists": [],
+      "confusions": [
+        "Ohne dich (Rammstein)"
+      ],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Münchener Freiheit\" track:\"Ohne dich (schlaf' ich heut' Nacht nicht ein)\""
+      }
+    },
+    {
+      "id": "mus-de-0044",
+      "title": "Perfekte Welle",
+      "artist": "Juli",
+      "year": 2004,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "Die perfekte Welle"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Juli\" track:\"Perfekte Welle\""
+      }
+    },
+    {
+      "id": "mus-de-0045",
+      "title": "Geile Zeit",
+      "artist": "Juli",
+      "year": 2004,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Juli\" track:\"Geile Zeit\""
+      }
+    },
+    {
+      "id": "mus-de-0046",
+      "title": "Durch den Monsun",
+      "artist": "Tokio Hotel",
+      "year": 2005,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "Monsun"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Tokio Hotel\" track:\"Durch den Monsun\""
+      }
+    },
+    {
+      "id": "mus-de-0047",
+      "title": "Schrei",
+      "artist": "Tokio Hotel",
+      "year": 2005,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Tokio Hotel\" track:\"Schrei\""
+      }
+    },
+    {
+      "id": "mus-de-0048",
+      "title": "Lieder",
+      "artist": "Adel Tawil",
+      "year": 2013,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Adel Tawil\" track:\"Lieder\""
+      }
+    },
+    {
+      "id": "mus-de-0049",
+      "title": "Chöre",
+      "artist": "Mark Forster",
+      "year": 2016,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Mark Forster\" track:\"Chöre\""
+      }
+    },
+    {
+      "id": "mus-de-0050",
+      "title": "Au revoir",
+      "artist": "Mark Forster feat. Sido",
+      "year": 2014,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Mark Forster",
+        "Sido"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Mark Forster\" track:\"Au revoir\""
+      }
+    },
+    {
+      "id": "mus-de-0051",
+      "title": "Bauch und Kopf",
+      "artist": "Mark Forster",
+      "year": 2014,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Mark Forster\" track:\"Bauch und Kopf\""
+      }
+    },
+    {
+      "id": "mus-de-0052",
+      "title": "Astronaut",
+      "artist": "Sido feat. Andreas Bourani",
+      "year": 2015,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Sido",
+        "Andreas Bourani"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Sido\" track:\"Astronaut\""
+      }
+    },
+    {
+      "id": "mus-de-0053",
+      "title": "Auf uns",
+      "artist": "Andreas Bourani",
+      "year": 2014,
+      "difficulty": "leicht",
+      "acceptedTitles": [
+        "Ein Hoch auf uns"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Andreas Bourani\" track:\"Auf uns\""
+      }
+    },
+    {
+      "id": "mus-de-0054",
+      "title": "Traum",
+      "artist": "Cro",
+      "year": 2014,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Cro\" track:\"Traum\""
+      }
+    },
+    {
+      "id": "mus-de-0055",
+      "title": "Easy",
+      "artist": "Cro",
+      "year": 2011,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Cro\" track:\"Easy\""
+      },
+      "uncertain": "Erscheinungsjahr in der Durchsicht prüfen (2011 oder 2012)."
+    },
+    {
+      "id": "mus-de-0056",
+      "title": "Musik sein",
+      "artist": "Wincent Weiss",
+      "year": 2016,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Wincent Weiss\" track:\"Musik sein\""
+      }
+    },
+    {
+      "id": "mus-de-0057",
+      "title": "Symphonie",
+      "artist": "Silbermond",
+      "year": 2004,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Silbermond\" track:\"Symphonie\""
+      }
+    },
+    {
+      "id": "mus-de-0058",
+      "title": "Das Beste",
+      "artist": "Silbermond",
+      "year": 2006,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Silbermond\" track:\"Das Beste\""
+      }
+    },
+    {
+      "id": "mus-de-0059",
+      "title": "Leichtes Gepäck",
+      "artist": "Silbermond",
+      "year": 2015,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Silbermond\" track:\"Leichtes Gepäck\""
+      }
+    },
+    {
+      "id": "mus-de-0060",
+      "title": "80 Millionen",
+      "artist": "Max Giesinger",
+      "year": 2016,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "Achtzig Millionen"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Max Giesinger\" track:\"80 Millionen\""
+      }
+    },
+    {
+      "id": "mus-de-0061",
+      "title": "Kling Klang",
+      "artist": "Keimzeit",
+      "year": 1993,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Keimzeit\" track:\"Kling Klang\""
+      }
+    },
+    {
+      "id": "mus-de-0062",
+      "title": "Sexy",
+      "artist": "Marius Müller-Westernhagen",
+      "year": 1989,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Westernhagen"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Marius Müller-Westernhagen\" track:\"Sexy\""
+      }
+    },
+    {
+      "id": "mus-de-0063",
+      "title": "Freiheit",
+      "artist": "Marius Müller-Westernhagen",
+      "year": 1989,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Westernhagen"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Marius Müller-Westernhagen\" track:\"Freiheit\""
+      },
+      "uncertain": "Studiofassung auf „Halleluja“ (1989), bekannt wurde die Live-Fassung; Jahr in der Durchsicht prüfen."
+    },
+    {
+      "id": "mus-de-0064",
+      "title": "Mit 18",
+      "artist": "Marius Müller-Westernhagen",
+      "year": 1978,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Westernhagen"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Marius Müller-Westernhagen\" track:\"Mit 18\""
+      }
+    },
+    {
+      "id": "mus-de-0065",
+      "title": "Kein Zurück",
+      "artist": "Wolfsheim",
+      "year": 2003,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Wolfsheim\" track:\"Kein Zurück\""
+      }
+    },
+    {
+      "id": "mus-de-0066",
+      "title": "Junimond",
+      "artist": "Rio Reiser",
+      "year": 1986,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Rio Reiser\" track:\"Junimond\""
+      }
+    },
+    {
+      "id": "mus-de-0067",
+      "title": "König von Deutschland",
+      "artist": "Rio Reiser",
+      "year": 1986,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "Der König von Deutschland"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Rio Reiser\" track:\"König von Deutschland\""
+      }
+    },
+    {
+      "id": "mus-de-0068",
+      "title": "Keine Macht für Niemand",
+      "artist": "Ton Steine Scherben",
+      "year": 1972,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Ton Steine Scherben\" track:\"Keine Macht für Niemand\""
+      }
+    },
+    {
+      "id": "mus-de-0069",
+      "title": "Nur ein Wort",
+      "artist": "Wir sind Helden",
+      "year": 2005,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Wir sind Helden\" track:\"Nur ein Wort\""
+      }
+    },
+    {
+      "id": "mus-de-0070",
+      "title": "Guten Tag",
+      "artist": "Wir sind Helden",
+      "year": 2002,
+      "difficulty": "schwer",
+      "acceptedTitles": [
+        "Ich will mein Leben zurück"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Wir sind Helden\" track:\"Guten Tag\""
+      },
+      "uncertain": "Erscheinungsjahr in der Durchsicht prüfen (Ende 2002 oder 2003)."
+    },
+    {
+      "id": "mus-de-0071",
+      "title": "Augen auf!",
+      "artist": "Oomph!",
+      "year": 2004,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Oomph!\" track:\"Augen auf!\""
+      }
+    },
+    {
+      "id": "mus-de-0072",
+      "title": "Dickes B",
+      "artist": "Seeed",
+      "year": 2001,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Seeed\" track:\"Dickes B\""
+      }
+    },
+    {
+      "id": "mus-de-0073",
+      "title": "Augenbling",
+      "artist": "Seeed",
+      "year": 2012,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Seeed\" track:\"Augenbling\""
+      }
+    },
+    {
+      "id": "mus-de-0074",
+      "title": "Ding",
+      "artist": "Seeed",
+      "year": 2005,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Seeed\" track:\"Ding\""
+      },
+      "uncertain": "Album 2005, Single 2006; Jahr in der Durchsicht prüfen."
+    },
+    {
+      "id": "mus-de-0075",
+      "title": "Die da!?!",
+      "artist": "Die Fantastischen Vier",
+      "year": 1992,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Fanta 4",
+        "Fantastischen Vier",
+        "Fanta Vier"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Die Fantastischen Vier\" track:\"Die da!?!\""
+      }
+    },
+    {
+      "id": "mus-de-0076",
+      "title": "MfG",
+      "artist": "Die Fantastischen Vier",
+      "year": 1999,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "Mit freundlichen Grüßen"
+      ],
+      "acceptedArtists": [
+        "Fanta 4",
+        "Fantastischen Vier",
+        "Fanta Vier"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Die Fantastischen Vier\" track:\"MfG\""
+      }
+    },
+    {
+      "id": "mus-de-0077",
+      "title": "Tag am Meer",
+      "artist": "Die Fantastischen Vier",
+      "year": 1993,
+      "difficulty": "schwer",
+      "acceptedTitles": [
+        "Ein Tag am Meer"
+      ],
+      "acceptedArtists": [
+        "Fanta 4",
+        "Fantastischen Vier",
+        "Fanta Vier"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Die Fantastischen Vier\" track:\"Tag am Meer\""
+      }
+    },
+    {
+      "id": "mus-de-0078",
+      "title": "Sie ist weg",
+      "artist": "Die Fantastischen Vier",
+      "year": 1995,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Fanta 4",
+        "Fantastischen Vier",
+        "Fanta Vier"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Die Fantastischen Vier\" track:\"Sie ist weg\""
+      }
+    },
+    {
+      "id": "mus-de-0079",
+      "title": "Gib mir Sonne",
+      "artist": "Rosenstolz",
+      "year": 2008,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Rosenstolz\" track:\"Gib mir Sonne\""
+      }
+    },
+    {
+      "id": "mus-de-0080",
+      "title": "Liebe ist alles",
+      "artist": "Rosenstolz",
+      "year": 2004,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Rosenstolz\" track:\"Liebe ist alles\""
+      }
+    },
+    {
+      "id": "mus-de-0081",
+      "title": "Mädchen",
+      "artist": "Lucilectric",
+      "year": 1994,
+      "difficulty": "schwer",
+      "acceptedTitles": [
+        "Weil ich ein Mädchen bin"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Lucilectric\" track:\"Mädchen\""
+      }
+    },
+    {
+      "id": "mus-de-0082",
+      "title": "Ich lass für dich das Licht an",
+      "artist": "Revolverheld",
+      "year": 2013,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Revolverheld\" track:\"Ich lass für dich das Licht an\""
+      }
+    },
+    {
+      "id": "mus-de-0083",
+      "title": "Kids (2 Finger an den Kopf)",
+      "artist": "Marteria",
+      "year": 2014,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "Kids",
+        "2 Finger an den Kopf"
+      ],
+      "acceptedArtists": [],
+      "confusions": [
+        "Kids (MGMT)"
+      ],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Marteria\" track:\"Kids (2 Finger an den Kopf)\""
+      }
+    },
+    {
+      "id": "mus-de-0084",
+      "title": "Lila Wolken",
+      "artist": "Marteria, Yasha & Miss Platnum",
+      "year": 2012,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Marteria"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Marteria, Yasha & Miss Platnum\" track:\"Lila Wolken\""
+      }
+    },
+    {
+      "id": "mus-de-0085",
+      "title": "Palmen aus Plastik",
+      "artist": "Bonez MC & RAF Camora",
+      "year": 2016,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Bonez MC",
+        "RAF Camora"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Bonez MC & RAF Camora\" track:\"Palmen aus Plastik\""
+      }
+    },
+    {
+      "id": "mus-de-0086",
+      "title": "Jein",
+      "artist": "Fettes Brot",
+      "year": 1996,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Fettes Brot\" track:\"Jein\""
+      }
+    },
+    {
+      "id": "mus-de-0087",
+      "title": "Emanuela",
+      "artist": "Fettes Brot",
+      "year": 2005,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Fettes Brot\" track:\"Emanuela\""
+      }
+    },
+    {
+      "id": "mus-de-0088",
+      "title": "Nordisch by Nature",
+      "artist": "Fettes Brot",
+      "year": 1995,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Fettes Brot\" track:\"Nordisch by Nature\""
+      }
+    },
+    {
+      "id": "mus-de-0089",
+      "title": "Bilder im Kopf",
+      "artist": "Sido",
+      "year": 2012,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Sido\" track:\"Bilder im Kopf\""
+      }
+    },
+    {
+      "id": "mus-de-0090",
+      "title": "Mein Block",
+      "artist": "Sido",
+      "year": 2004,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Sido\" track:\"Mein Block\""
+      }
+    },
+    {
+      "id": "mus-de-0091",
+      "title": "Satellite",
+      "artist": "Lena",
+      "year": 2010,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Lena Meyer-Landrut"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Lena\" track:\"Satellite\""
+      }
+    }
+  ]
+}

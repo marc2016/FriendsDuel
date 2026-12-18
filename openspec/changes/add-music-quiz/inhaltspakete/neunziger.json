@@ -1,0 +1,1759 @@
+{
+  "pack": "neunziger",
+  "name": "Hits der 90er",
+  "language": "de",
+  "reviewed": false,
+  "description": "Internationale Hits der 90er, von Grunge bis Eurodance.",
+  "songs": [
+    {
+      "id": "mus-90-0001",
+      "title": "Smells Like Teen Spirit",
+      "artist": "Nirvana",
+      "year": 1991,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Nirvana\" track:\"Smells Like Teen Spirit\""
+      }
+    },
+    {
+      "id": "mus-90-0002",
+      "title": "Come as You Are",
+      "artist": "Nirvana",
+      "year": 1991,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Nirvana\" track:\"Come as You Are\""
+      }
+    },
+    {
+      "id": "mus-90-0003",
+      "title": "Wonderwall",
+      "artist": "Oasis",
+      "year": 1995,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Oasis\" track:\"Wonderwall\""
+      }
+    },
+    {
+      "id": "mus-90-0004",
+      "title": "Don't Look Back in Anger",
+      "artist": "Oasis",
+      "year": 1995,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Oasis\" track:\"Don't Look Back in Anger\""
+      }
+    },
+    {
+      "id": "mus-90-0005",
+      "title": "Losing My Religion",
+      "artist": "R.E.M.",
+      "year": 1991,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"R.E.M.\" track:\"Losing My Religion\""
+      }
+    },
+    {
+      "id": "mus-90-0006",
+      "title": "Everybody Hurts",
+      "artist": "R.E.M.",
+      "year": 1992,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"R.E.M.\" track:\"Everybody Hurts\""
+      }
+    },
+    {
+      "id": "mus-90-0007",
+      "title": "Zombie",
+      "artist": "The Cranberries",
+      "year": 1994,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Cranberries"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"The Cranberries\" track:\"Zombie\""
+      }
+    },
+    {
+      "id": "mus-90-0008",
+      "title": "Linger",
+      "artist": "The Cranberries",
+      "year": 1993,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Cranberries"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"The Cranberries\" track:\"Linger\""
+      }
+    },
+    {
+      "id": "mus-90-0009",
+      "title": "Black or White",
+      "artist": "Michael Jackson",
+      "year": 1991,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Michael Jackson\" track:\"Black or White\""
+      }
+    },
+    {
+      "id": "mus-90-0010",
+      "title": "Vogue",
+      "artist": "Madonna",
+      "year": 1990,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Madonna\" track:\"Vogue\""
+      }
+    },
+    {
+      "id": "mus-90-0011",
+      "title": "Frozen",
+      "artist": "Madonna",
+      "year": 1998,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [
+        "Let It Go"
+      ],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Madonna\" track:\"Frozen\""
+      }
+    },
+    {
+      "id": "mus-90-0012",
+      "title": "...Baby One More Time",
+      "artist": "Britney Spears",
+      "year": 1998,
+      "difficulty": "leicht",
+      "acceptedTitles": [
+        "Hit Me Baby One More Time"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Britney Spears\" track:\"...Baby One More Time\""
+      }
+    },
+    {
+      "id": "mus-90-0013",
+      "title": "Wannabe",
+      "artist": "Spice Girls",
+      "year": 1996,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Spice Girls\" track:\"Wannabe\""
+      }
+    },
+    {
+      "id": "mus-90-0014",
+      "title": "Spice Up Your Life",
+      "artist": "Spice Girls",
+      "year": 1997,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Spice Girls\" track:\"Spice Up Your Life\""
+      }
+    },
+    {
+      "id": "mus-90-0015",
+      "title": "Say You'll Be There",
+      "artist": "Spice Girls",
+      "year": 1996,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Spice Girls\" track:\"Say You'll Be There\""
+      }
+    },
+    {
+      "id": "mus-90-0016",
+      "title": "I Want It That Way",
+      "artist": "Backstreet Boys",
+      "year": 1999,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Backstreet Boys\" track:\"I Want It That Way\""
+      }
+    },
+    {
+      "id": "mus-90-0017",
+      "title": "Everybody (Backstreet's Back)",
+      "artist": "Backstreet Boys",
+      "year": 1997,
+      "difficulty": "leicht",
+      "acceptedTitles": [
+        "Everybody",
+        "Backstreet's Back"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Backstreet Boys\" track:\"Everybody (Backstreet's Back)\""
+      }
+    },
+    {
+      "id": "mus-90-0018",
+      "title": "Back for Good",
+      "artist": "Take That",
+      "year": 1995,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Take That\" track:\"Back for Good\""
+      }
+    },
+    {
+      "id": "mus-90-0019",
+      "title": "Pray",
+      "artist": "Take That",
+      "year": 1993,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Take That\" track:\"Pray\""
+      }
+    },
+    {
+      "id": "mus-90-0020",
+      "title": "Angels",
+      "artist": "Robbie Williams",
+      "year": 1997,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Robbie Williams\" track:\"Angels\""
+      }
+    },
+    {
+      "id": "mus-90-0021",
+      "title": "Let Me Entertain You",
+      "artist": "Robbie Williams",
+      "year": 1997,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Robbie Williams\" track:\"Let Me Entertain You\""
+      }
+    },
+    {
+      "id": "mus-90-0022",
+      "title": "Rhythm Is a Dancer",
+      "artist": "Snap!",
+      "year": 1992,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Snap!\" track:\"Rhythm Is a Dancer\""
+      }
+    },
+    {
+      "id": "mus-90-0023",
+      "title": "The Power",
+      "artist": "Snap!",
+      "year": 1990,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "I've Got the Power"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Snap!\" track:\"The Power\""
+      }
+    },
+    {
+      "id": "mus-90-0024",
+      "title": "What Is Love",
+      "artist": "Haddaway",
+      "year": 1993,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Haddaway\" track:\"What Is Love\""
+      }
+    },
+    {
+      "id": "mus-90-0025",
+      "title": "Mr. Vain",
+      "artist": "Culture Beat",
+      "year": 1993,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "Mister Vain"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Culture Beat\" track:\"Mr. Vain\""
+      }
+    },
+    {
+      "id": "mus-90-0026",
+      "title": "No Limit",
+      "artist": "2 Unlimited",
+      "year": 1993,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Two Unlimited"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"2 Unlimited\" track:\"No Limit\""
+      }
+    },
+    {
+      "id": "mus-90-0027",
+      "title": "Get Ready for This",
+      "artist": "2 Unlimited",
+      "year": 1991,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Two Unlimited"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"2 Unlimited\" track:\"Get Ready for This\""
+      }
+    },
+    {
+      "id": "mus-90-0028",
+      "title": "Blue (Da Ba Dee)",
+      "artist": "Eiffel 65",
+      "year": 1998,
+      "difficulty": "leicht",
+      "acceptedTitles": [
+        "Blue",
+        "Da Ba Dee"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Eiffel 65\" track:\"Blue (Da Ba Dee)\""
+      }
+    },
+    {
+      "id": "mus-90-0029",
+      "title": "Barbie Girl",
+      "artist": "Aqua",
+      "year": 1997,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Aqua\" track:\"Barbie Girl\""
+      }
+    },
+    {
+      "id": "mus-90-0030",
+      "title": "Coco Jamboo",
+      "artist": "Mr. President",
+      "year": 1996,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Mister President"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Mr. President\" track:\"Coco Jamboo\""
+      }
+    },
+    {
+      "id": "mus-90-0031",
+      "title": "Macarena",
+      "artist": "Los del Río",
+      "year": 1993,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Bayside Boys"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Los del Río\" track:\"Macarena\""
+      },
+      "uncertain": "Das Original erschien 1993; weltbekannt wurde der Remix der Bayside Boys von 1995. Durchsicht: Jahr der gefundenen Aufnahme prüfen."
+    },
+    {
+      "id": "mus-90-0032",
+      "title": "Mambo No. 5 (A Little Bit of...)",
+      "artist": "Lou Bega",
+      "year": 1999,
+      "difficulty": "leicht",
+      "acceptedTitles": [
+        "Mambo No. 5",
+        "Mambo Number 5",
+        "Mambo Nr. 5"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Lou Bega\" track:\"Mambo No. 5 (A Little Bit of...)\""
+      }
+    },
+    {
+      "id": "mus-90-0033",
+      "title": "Livin' la Vida Loca",
+      "artist": "Ricky Martin",
+      "year": 1999,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "Living la Vida Loca"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Ricky Martin\" track:\"Livin' la Vida Loca\""
+      }
+    },
+    {
+      "id": "mus-90-0034",
+      "title": "Genie in a Bottle",
+      "artist": "Christina Aguilera",
+      "year": 1999,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Christina Aguilera\" track:\"Genie in a Bottle\""
+      }
+    },
+    {
+      "id": "mus-90-0035",
+      "title": "Gangsta's Paradise",
+      "artist": "Coolio",
+      "year": 1995,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Coolio feat. L.V."
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Coolio\" track:\"Gangsta's Paradise\""
+      }
+    },
+    {
+      "id": "mus-90-0036",
+      "title": "Ice Ice Baby",
+      "artist": "Vanilla Ice",
+      "year": 1990,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [
+        "Under Pressure"
+      ],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Vanilla Ice\" track:\"Ice Ice Baby\""
+      }
+    },
+    {
+      "id": "mus-90-0037",
+      "title": "U Can't Touch This",
+      "artist": "MC Hammer",
+      "year": 1990,
+      "difficulty": "leicht",
+      "acceptedTitles": [
+        "You Can't Touch This"
+      ],
+      "acceptedArtists": [
+        "Hammer"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"MC Hammer\" track:\"U Can't Touch This\""
+      }
+    },
+    {
+      "id": "mus-90-0038",
+      "title": "Jump",
+      "artist": "Kris Kross",
+      "year": 1992,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [
+        "Jump (Van Halen)"
+      ],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Kris Kross\" track:\"Jump\""
+      }
+    },
+    {
+      "id": "mus-90-0039",
+      "title": "Waterfalls",
+      "artist": "TLC",
+      "year": 1995,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"TLC\" track:\"Waterfalls\""
+      }
+    },
+    {
+      "id": "mus-90-0040",
+      "title": "No Scrubs",
+      "artist": "TLC",
+      "year": 1999,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"TLC\" track:\"No Scrubs\""
+      }
+    },
+    {
+      "id": "mus-90-0041",
+      "title": "Wind of Change",
+      "artist": "Scorpions",
+      "year": 1990,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Scorpions\" track:\"Wind of Change\""
+      }
+    },
+    {
+      "id": "mus-90-0042",
+      "title": "Nothing Compares 2 U",
+      "artist": "Sinéad O'Connor",
+      "year": 1990,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "Nothing Compares to You"
+      ],
+      "acceptedArtists": [],
+      "confusions": [
+        "Prince (Komponist)"
+      ],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Sinéad O'Connor\" track:\"Nothing Compares 2 U\""
+      }
+    },
+    {
+      "id": "mus-90-0043",
+      "title": "Enjoy the Silence",
+      "artist": "Depeche Mode",
+      "year": 1990,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Depeche Mode\" track:\"Enjoy the Silence\""
+      }
+    },
+    {
+      "id": "mus-90-0044",
+      "title": "Creep",
+      "artist": "Radiohead",
+      "year": 1992,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [
+        "Creep (TLC)"
+      ],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Radiohead\" track:\"Creep\""
+      }
+    },
+    {
+      "id": "mus-90-0045",
+      "title": "Karma Police",
+      "artist": "Radiohead",
+      "year": 1997,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Radiohead\" track:\"Karma Police\""
+      }
+    },
+    {
+      "id": "mus-90-0046",
+      "title": "Bitter Sweet Symphony",
+      "artist": "The Verve",
+      "year": 1997,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Verve"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"The Verve\" track:\"Bitter Sweet Symphony\""
+      }
+    },
+    {
+      "id": "mus-90-0047",
+      "title": "Song 2",
+      "artist": "Blur",
+      "year": 1997,
+      "difficulty": "leicht",
+      "acceptedTitles": [
+        "Woo Hoo"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Blur\" track:\"Song 2\""
+      }
+    },
+    {
+      "id": "mus-90-0048",
+      "title": "Parklife",
+      "artist": "Blur",
+      "year": 1994,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Blur\" track:\"Parklife\""
+      }
+    },
+    {
+      "id": "mus-90-0049",
+      "title": "Common People",
+      "artist": "Pulp",
+      "year": 1995,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Pulp\" track:\"Common People\""
+      }
+    },
+    {
+      "id": "mus-90-0050",
+      "title": "Torn",
+      "artist": "Natalie Imbruglia",
+      "year": 1997,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Natalie Imbruglia\" track:\"Torn\""
+      }
+    },
+    {
+      "id": "mus-90-0051",
+      "title": "Ironic",
+      "artist": "Alanis Morissette",
+      "year": 1995,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Alanis Morissette\" track:\"Ironic\""
+      }
+    },
+    {
+      "id": "mus-90-0052",
+      "title": "You Oughta Know",
+      "artist": "Alanis Morissette",
+      "year": 1995,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Alanis Morissette\" track:\"You Oughta Know\""
+      }
+    },
+    {
+      "id": "mus-90-0053",
+      "title": "Kiss from a Rose",
+      "artist": "Seal",
+      "year": 1994,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Seal\" track:\"Kiss from a Rose\""
+      }
+    },
+    {
+      "id": "mus-90-0054",
+      "title": "Killing Me Softly with His Song",
+      "artist": "Fugees",
+      "year": 1996,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "Killing Me Softly"
+      ],
+      "acceptedArtists": [
+        "The Fugees",
+        "Lauryn Hill"
+      ],
+      "confusions": [
+        "Killing Me Softly (Roberta Flack)"
+      ],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Fugees\" track:\"Killing Me Softly with His Song\""
+      }
+    },
+    {
+      "id": "mus-90-0055",
+      "title": "Ready or Not",
+      "artist": "Fugees",
+      "year": 1996,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "The Fugees",
+        "Lauryn Hill"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Fugees\" track:\"Ready or Not\""
+      }
+    },
+    {
+      "id": "mus-90-0056",
+      "title": "Gettin' Jiggy wit It",
+      "artist": "Will Smith",
+      "year": 1997,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "Getting Jiggy with It"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Will Smith\" track:\"Gettin' Jiggy wit It\""
+      }
+    },
+    {
+      "id": "mus-90-0057",
+      "title": "Believe",
+      "artist": "Cher",
+      "year": 1998,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Cher\" track:\"Believe\""
+      }
+    },
+    {
+      "id": "mus-90-0058",
+      "title": "Truly Madly Deeply",
+      "artist": "Savage Garden",
+      "year": 1997,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Savage Garden\" track:\"Truly Madly Deeply\""
+      }
+    },
+    {
+      "id": "mus-90-0059",
+      "title": "I'll Be Missing You",
+      "artist": "Puff Daddy & Faith Evans feat. 112",
+      "year": 1997,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Puff Daddy & Faith Evans",
+        "Puff Daddy",
+        "P. Diddy",
+        "Diddy",
+        "Faith Evans"
+      ],
+      "confusions": [
+        "Every Breath You Take"
+      ],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Puff Daddy & Faith Evans\" track:\"I'll Be Missing You\""
+      }
+    },
+    {
+      "id": "mus-90-0060",
+      "title": "California Love",
+      "artist": "2Pac feat. Dr. Dre",
+      "year": 1995,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "2Pac",
+        "Tupac",
+        "Dr. Dre"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"2Pac\" track:\"California Love\""
+      }
+    },
+    {
+      "id": "mus-90-0061",
+      "title": "Still D.R.E.",
+      "artist": "Dr. Dre feat. Snoop Dogg",
+      "year": 1999,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Dr. Dre",
+        "Snoop Dogg"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Dr. Dre\" track:\"Still D.R.E.\""
+      }
+    },
+    {
+      "id": "mus-90-0062",
+      "title": "Don't Speak",
+      "artist": "No Doubt",
+      "year": 1995,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Gwen Stefani"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"No Doubt\" track:\"Don't Speak\""
+      }
+    },
+    {
+      "id": "mus-90-0063",
+      "title": "Under the Bridge",
+      "artist": "Red Hot Chili Peppers",
+      "year": 1991,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "RHCP",
+        "Chili Peppers"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Red Hot Chili Peppers\" track:\"Under the Bridge\""
+      }
+    },
+    {
+      "id": "mus-90-0064",
+      "title": "Scar Tissue",
+      "artist": "Red Hot Chili Peppers",
+      "year": 1999,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "RHCP",
+        "Chili Peppers"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Red Hot Chili Peppers\" track:\"Scar Tissue\""
+      }
+    },
+    {
+      "id": "mus-90-0065",
+      "title": "Enter Sandman",
+      "artist": "Metallica",
+      "year": 1991,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Metallica\" track:\"Enter Sandman\""
+      }
+    },
+    {
+      "id": "mus-90-0066",
+      "title": "Nothing Else Matters",
+      "artist": "Metallica",
+      "year": 1991,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Metallica\" track:\"Nothing Else Matters\""
+      }
+    },
+    {
+      "id": "mus-90-0067",
+      "title": "November Rain",
+      "artist": "Guns N' Roses",
+      "year": 1991,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Guns and Roses"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Guns N' Roses\" track:\"November Rain\""
+      }
+    },
+    {
+      "id": "mus-90-0068",
+      "title": "Basket Case",
+      "artist": "Green Day",
+      "year": 1994,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Green Day\" track:\"Basket Case\""
+      }
+    },
+    {
+      "id": "mus-90-0069",
+      "title": "The Sign",
+      "artist": "Ace of Base",
+      "year": 1993,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Ace of Base\" track:\"The Sign\""
+      }
+    },
+    {
+      "id": "mus-90-0070",
+      "title": "All That She Wants",
+      "artist": "Ace of Base",
+      "year": 1992,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Ace of Base\" track:\"All That She Wants\""
+      }
+    },
+    {
+      "id": "mus-90-0071",
+      "title": "Freed from Desire",
+      "artist": "Gala",
+      "year": 1996,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "Na na na"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Gala\" track:\"Freed from Desire\""
+      }
+    },
+    {
+      "id": "mus-90-0072",
+      "title": "Children",
+      "artist": "Robert Miles",
+      "year": 1995,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Robert Miles\" track:\"Children\""
+      }
+    },
+    {
+      "id": "mus-90-0073",
+      "title": "Cotton Eye Joe",
+      "artist": "Rednex",
+      "year": 1994,
+      "difficulty": "leicht",
+      "acceptedTitles": [
+        "Cotton Eyed Joe"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Rednex\" track:\"Cotton Eye Joe\""
+      }
+    },
+    {
+      "id": "mus-90-0074",
+      "title": "Tubthumping",
+      "artist": "Chumbawamba",
+      "year": 1997,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "I Get Knocked Down"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Chumbawamba\" track:\"Tubthumping\""
+      }
+    },
+    {
+      "id": "mus-90-0075",
+      "title": "Bailando",
+      "artist": "Paradisio",
+      "year": 1996,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [
+        "Bailando (Enrique Iglesias)"
+      ],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Paradisio\" track:\"Bailando\""
+      }
+    },
+    {
+      "id": "mus-90-0076",
+      "title": "Rhythm of the Night",
+      "artist": "Corona",
+      "year": 1993,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "The Rhythm of the Night"
+      ],
+      "acceptedArtists": [],
+      "confusions": [
+        "Rhythm Is a Dancer"
+      ],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Corona\" track:\"Rhythm of the Night\""
+      }
+    },
+    {
+      "id": "mus-90-0077",
+      "title": "Be My Lover",
+      "artist": "La Bouche",
+      "year": 1995,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"La Bouche\" track:\"Be My Lover\""
+      }
+    },
+    {
+      "id": "mus-90-0078",
+      "title": "Insomnia",
+      "artist": "Faithless",
+      "year": 1995,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Faithless\" track:\"Insomnia\""
+      }
+    },
+    {
+      "id": "mus-90-0079",
+      "title": "Around the World",
+      "artist": "Daft Punk",
+      "year": 1997,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [
+        "Around the World (ATC)"
+      ],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Daft Punk\" track:\"Around the World\""
+      }
+    },
+    {
+      "id": "mus-90-0080",
+      "title": "Praise You",
+      "artist": "Fatboy Slim",
+      "year": 1998,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Fatboy Slim\" track:\"Praise You\""
+      }
+    },
+    {
+      "id": "mus-90-0081",
+      "title": "Firestarter",
+      "artist": "The Prodigy",
+      "year": 1996,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Prodigy"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"The Prodigy\" track:\"Firestarter\""
+      }
+    },
+    {
+      "id": "mus-90-0082",
+      "title": "Born Slippy .NUXX",
+      "artist": "Underworld",
+      "year": 1996,
+      "difficulty": "schwer",
+      "acceptedTitles": [
+        "Born Slippy"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Underworld\" track:\"Born Slippy .NUXX\""
+      }
+    },
+    {
+      "id": "mus-90-0083",
+      "title": "Sabotage",
+      "artist": "Beastie Boys",
+      "year": 1994,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Beastie Boys\" track:\"Sabotage\""
+      }
+    },
+    {
+      "id": "mus-90-0084",
+      "title": "Jump Around",
+      "artist": "House of Pain",
+      "year": 1992,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"House of Pain\" track:\"Jump Around\""
+      }
+    },
+    {
+      "id": "mus-90-0085",
+      "title": "MMMBop",
+      "artist": "Hanson",
+      "year": 1997,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Hanson\" track:\"MMMBop\""
+      }
+    },
+    {
+      "id": "mus-90-0086",
+      "title": "Kiss Me",
+      "artist": "Sixpence None the Richer",
+      "year": 1997,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Sixpence None the Richer\" track:\"Kiss Me\""
+      }
+    },
+    {
+      "id": "mus-90-0087",
+      "title": "Tears in Heaven",
+      "artist": "Eric Clapton",
+      "year": 1992,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Eric Clapton\" track:\"Tears in Heaven\""
+      }
+    },
+    {
+      "id": "mus-90-0088",
+      "title": "Always",
+      "artist": "Bon Jovi",
+      "year": 1994,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Bon Jovi\" track:\"Always\""
+      }
+    },
+    {
+      "id": "mus-90-0089",
+      "title": "Un-Break My Heart",
+      "artist": "Toni Braxton",
+      "year": 1996,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Toni Braxton\" track:\"Un-Break My Heart\""
+      }
+    },
+    {
+      "id": "mus-90-0090",
+      "title": "Hero",
+      "artist": "Mariah Carey",
+      "year": 1993,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [
+        "Hero (Enrique Iglesias)"
+      ],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Mariah Carey\" track:\"Hero\""
+      }
+    },
+    {
+      "id": "mus-90-0091",
+      "title": "All I Want for Christmas Is You",
+      "artist": "Mariah Carey",
+      "year": 1994,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Mariah Carey\" track:\"All I Want for Christmas Is You\""
+      }
+    },
+    {
+      "id": "mus-90-0092",
+      "title": "No Diggity",
+      "artist": "Blackstreet",
+      "year": 1996,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Blackstreet\" track:\"No Diggity\""
+      }
+    },
+    {
+      "id": "mus-90-0093",
+      "title": "Gonna Make You Sweat (Everybody Dance Now)",
+      "artist": "C+C Music Factory",
+      "year": 1990,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "Gonna Make You Sweat",
+        "Everybody Dance Now"
+      ],
+      "acceptedArtists": [
+        "C and C Music Factory"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"C+C Music Factory\" track:\"Gonna Make You Sweat (Everybody Dance Now)\""
+      }
+    },
+    {
+      "id": "mus-90-0094",
+      "title": "Sing Hallelujah!",
+      "artist": "Dr. Alban",
+      "year": 1992,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Doktor Alban"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Dr. Alban\" track:\"Sing Hallelujah!\""
+      }
+    },
+    {
+      "id": "mus-90-0095",
+      "title": "It's My Life",
+      "artist": "Dr. Alban",
+      "year": 1992,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Doktor Alban"
+      ],
+      "confusions": [
+        "It's My Life (Bon Jovi)"
+      ],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Dr. Alban\" track:\"It's My Life\""
+      }
+    },
+    {
+      "id": "mus-90-0096",
+      "title": "Scatman (Ski-Ba-Bop-Ba-Dop-Bop)",
+      "artist": "Scatman John",
+      "year": 1994,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "Scatman"
+      ],
+      "acceptedArtists": [],
+      "confusions": [
+        "Scatman's World"
+      ],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Scatman John\" track:\"Scatman (Ski-Ba-Bop-Ba-Dop-Bop)\""
+      }
+    },
+    {
+      "id": "mus-90-0097",
+      "title": "Lemon Tree",
+      "artist": "Fool's Garden",
+      "year": 1995,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Fool's Garden\" track:\"Lemon Tree\""
+      }
+    },
+    {
+      "id": "mus-90-0098",
+      "title": "Return to Innocence",
+      "artist": "Enigma",
+      "year": 1993,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Enigma\" track:\"Return to Innocence\""
+      }
+    },
+    {
+      "id": "mus-90-0099",
+      "title": "Sadeness (Part I)",
+      "artist": "Enigma",
+      "year": 1990,
+      "difficulty": "schwer",
+      "acceptedTitles": [
+        "Sadeness"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Enigma\" track:\"Sadeness (Part I)\""
+      }
+    },
+    {
+      "id": "mus-90-0100",
+      "title": "You Get What You Give",
+      "artist": "New Radicals",
+      "year": 1998,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"New Radicals\" track:\"You Get What You Give\""
+      }
+    },
+    {
+      "id": "mus-90-0101",
+      "title": "Semi-Charmed Life",
+      "artist": "Third Eye Blind",
+      "year": 1997,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Third Eye Blind\" track:\"Semi-Charmed Life\""
+      }
+    },
+    {
+      "id": "mus-90-0102",
+      "title": "Big Big World",
+      "artist": "Emilia",
+      "year": 1998,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Emilia\" track:\"Big Big World\""
+      }
+    },
+    {
+      "id": "mus-90-0103",
+      "title": "Boom, Boom, Boom, Boom!!",
+      "artist": "Vengaboys",
+      "year": 1998,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Vengaboys\" track:\"Boom, Boom, Boom, Boom!!\""
+      }
+    },
+    {
+      "id": "mus-90-0104",
+      "title": "We Like to Party! (The Vengabus)",
+      "artist": "Vengaboys",
+      "year": 1998,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "We Like to Party!",
+        "The Vengabus"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Vengaboys\" track:\"We Like to Party! (The Vengabus)\""
+      }
+    },
+    {
+      "id": "mus-90-0105",
+      "title": "Freestyler",
+      "artist": "Bomfunk MC's",
+      "year": 1999,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Bomfunk MC's\" track:\"Freestyler\""
+      }
+    },
+    {
+      "id": "mus-90-0106",
+      "title": "Narcotic",
+      "artist": "Liquido",
+      "year": 1998,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Liquido\" track:\"Narcotic\""
+      }
+    },
+    {
+      "id": "mus-90-0107",
+      "title": "Sandstorm",
+      "artist": "Darude",
+      "year": 1999,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Darude\" track:\"Sandstorm\""
+      }
+    },
+    {
+      "id": "mus-90-0108",
+      "title": "Bitch",
+      "artist": "Meredith Brooks",
+      "year": 1997,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": null,
+        "search": "artist:\"Meredith Brooks\" track:\"Bitch\""
+      }
+    }
+  ]
+}

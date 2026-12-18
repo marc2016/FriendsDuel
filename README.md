@@ -6,8 +6,8 @@
 
 ## Was FriendsDuel kann
 
-- **Sechs Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich? und Stadt, Land, Fluss, dazu Filmplakate, wenn ein TMDB-Schlüssel eingerichtet ist.
-- **Tausende Inhalte dabei:** 400 Umfragen, 586 Mehrheitsfragen, 806 Schätzfragen, 461 Wortpaare, 1.030 Begriffe und 3.369 Antworten für Stadt, Land, Fluss, auf Deutsch und geprüft. Noch nie gestellte Fragen kommen zuerst dran.
+- **Sieben Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich?, Stadt, Land, Fluss und Bluff-Quiz, dazu Filmplakate, wenn ein TMDB-Schlüssel eingerichtet ist.
+- **Tausende Inhalte dabei:** 400 Umfragen, 586 Mehrheitsfragen, 806 Schätzfragen, 461 Wortpaare, 1.030 Begriffe, 3.369 Antworten für Stadt, Land, Fluss und 432 Bluff-Fragen, auf Deutsch und geprüft. Noch nie gestellte Fragen kommen zuerst dran.
 - **Am Tisch oder online:** Ein Fernseher zeigt das Spiel groß, die Handys sind Buzzer und Eingabe. Oder jeder spielt an seinem eigenen Gerät.
 - **Ein Abend nach Wunsch:** Der Raum-Admin stellt eine Playlist aus Runden zusammen, jede mit eigenen Einstellungen und einem Punkte-Multiplikator von ×1 bis ×5.
 - **Eigene Figuren:** Jeder baut sich eine Pixel-Figur, die im Spiel für ihr Team auf der Bühne steht.
@@ -125,6 +125,26 @@ Alle bekommen dasselbe geheime Wort, nur einer nicht: Der Spion hat ein ähnlich
 </p>
 
 ![Auflösung auf dem Fernseher: Carla war der Spion, Wald gegen Dschungel](docs/screenshots/tv-undercover-aufloesung.png)
+
+### Bluff-Quiz
+
+Eine echte Quizfrage, deren Antwort kaum jemand kennt, etwa „Was ist ein ‚Pömpel‘?“. Jeder erfindet geheim eine Antwort, die so echt klingt, dass andere darauf hereinfallen.
+
+- Wer aus Versehen die richtige Antwort schreibt, erfährt es und muss sich etwas anderes ausdenken.
+- Dann stehen alle Antworten gemischt da, die erfundenen und die echte, und jeder tippt auf die, die er für wahr hält.
+- Punkte gibt es für die richtige Wahl und für jeden Spieler des anderen Teams, der auf die eigene Erfindung hereinfällt.
+- Die Auflösung kommt in drei Schritten: wer was gewählt hat, wer was erfunden hat, dann die Wahrheit.
+- Am meisten Spaß ab drei Spielern; mit weniger füllt das Spiel die Auswahl mit Ködern auf.
+
+![Bluff-Quiz auf dem Fernseher: die gemischten Antworten zu einer Frage, wer schon abgestimmt hat](docs/screenshots/tv-bluff.png)
+
+<p>
+  <img src="docs/screenshots/phone-bluff.png" alt="Handy beim Bluffen: die Frage und das Feld für die erfundene Antwort" width="250">
+  <img src="docs/screenshots/phone-bluff-abstimmung.png" alt="Handy bei der Abstimmung: alle Antworten als Knöpfe, die eigene gesperrt" width="250">
+  <img src="docs/screenshots/phone-bluff-aufloesung.png" alt="Handy bei der Auflösung: wer was gewählt und erfunden hat und die Wahrheit" width="250">
+</p>
+
+![Auflösung auf dem Fernseher: wer was gewählt und erfunden hat, die richtige Antwort leuchtet](docs/screenshots/tv-bluff-aufloesung.png)
 
 ### Wer bin ich?
 

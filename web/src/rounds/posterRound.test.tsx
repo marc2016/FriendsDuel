@@ -616,6 +616,7 @@ function roundOf(roundType: string, content: RoundView['content']): RoundView {
     roundType,
     timeLimitStart: null,
     deadline: null,
+    signalAt: null,
     atTurn: [],
     everyoneAtTurn: false,
     allowedActions: [],

@@ -66,6 +66,7 @@ const roomInRound: RoomView = {
       roundType: 'testRound',
       timeLimitStart: 995_000,
       deadline: 1_015_000,
+      signalAt: null,
       atTurn: ['Anna', 'Ben'],
       everyoneAtTurn: true,
       allowedActions: ['BUZZ'],

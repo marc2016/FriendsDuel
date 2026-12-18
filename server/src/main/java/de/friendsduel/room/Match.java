@@ -161,6 +161,10 @@ public record Match(
     return round.wakeUpAt().map(pauses::shifted);
   }
 
+  Optional<Instant> signalAt() {
+    return round.signalAt().map(pauses::shifted);
+  }
+
   boolean isOver() {
     return roundSkipped || round.pointsOnceOver().isPresent();
   }

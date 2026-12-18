@@ -13,6 +13,7 @@ import { forgetSessionKey, rememberedSessionKey, rememberSessionKey } from '@/co
 import { isShowMoment, type NumberedShowMoment } from '@/connection/showMoments'
 import {
   invitedRoomCode,
+  leaveInvitationAddress,
   leaveSpectatorAddress,
   moveToSpectatorAddressOf,
   watchedRoomCode,
@@ -55,6 +56,9 @@ export function useRoomConnection() {
   const [entrances, setEntrances] = useState<Entrances>(NO_ENTRANCES)
   const [previousScores, setPreviousScores] = useState<PreviousScores>({})
   const [foundRoom, setFoundRoom] = useState<RoomFound>()
+  const [invitationPending, setInvitationPending] = useState(
+    () => Boolean(invitedRoomCode()) && !isProfileAddress() && !isLeaderboardAddress(),
+  )
   const [problem, setProblem] = useState<string>()
   const [notice, setNotice] = useState<string>()
   const [account, setAccount] = useState<SignedInPlayer>()
@@ -81,6 +85,7 @@ export function useRoomConnection() {
       // The server answers the return to the seat first, before anything else sent with it.
       let returnUnanswered = false
       let resumeUnanswered = false
+      let invitationUnanswered = false
       connection = new WebSocket(serverUrl())
       socket.current = connection
       const sendNow = (message: ClientMessageUnion) => connection.send(JSON.stringify(message))
@@ -113,6 +118,7 @@ export function useRoomConnection() {
         }
         const code = invitedRoomCode()
         if (code) {
+          invitationUnanswered = true
           sendNow({ type: 'findRoom', code })
         }
       })
@@ -151,8 +157,13 @@ export function useRoomConnection() {
           forgetShownRoom()
         } else if (message.type === 'rejected' && answersTheReturn) {
           forgetShownRoom()
+        } else if (message.type === 'rejected' && invitationUnanswered) {
+          invitationUnanswered = false
+          leaveInvitationAddress()
+          setInvitationPending(false)
         } else if (message.type === 'roomView') {
           watchUnanswered.current = false
+          setInvitationPending(false)
           setNotice(undefined)
           setRoom(message)
           setServerClockOffset(message.serverTime - Date.now())
@@ -182,6 +193,8 @@ export function useRoomConnection() {
         } else if (message.type === 'leaderboardView') {
           setLeaderboard(message)
         } else if (message.type === 'roomFound') {
+          invitationUnanswered = false
+          setInvitationPending(false)
           setFoundRoom(message)
         } else if (message.type === 'roomLeft') {
           forgetRoom()
@@ -244,6 +257,7 @@ export function useRoomConnection() {
     previousScores,
     foundRoomCode: foundRoom?.code,
     foundRoomLook: foundRoom?.look,
+    pendingInvitationCode: invitationPending ? invitedRoomCode() : undefined,
     problem,
     notice,
     watchedCode,

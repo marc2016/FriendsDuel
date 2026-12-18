@@ -92,6 +92,11 @@ class PosterRoundType implements RoundType<PosterRoundSettings, PosterRound> {
   }
 
   @Override
+  public String notOfferedReason() {
+    return "Braucht einen TMDB-Schlüssel im Admin-Bereich.";
+  }
+
+  @Override
   public PosterRoundSettings defaultSettings() {
     return new PosterRoundSettings(
         5, PosterReveal.PIXELS, 30, true, 20, 4, PosterMovies.POPULAR, null, null);

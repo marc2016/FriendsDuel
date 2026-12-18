@@ -69,8 +69,11 @@ public class RoomRegistry implements AutoCloseable {
     }
   }
 
-  public Room find(String code) {
-    Room room = code == null ? null : roomsByCode.get(code.toUpperCase(Locale.ROOT));
+  public Room find(@Nullable String code) {
+    if (code == null || code.isBlank()) {
+      throw new RejectionException("Bitte gib einen Raum-Code ein.");
+    }
+    Room room = roomsByCode.get(code.toUpperCase(Locale.ROOT));
     if (room == null) {
       throw new RejectionException(
           "Diesen Raum gibt es nicht. Prüfe den Code oder eröffne selbst einen Raum.");

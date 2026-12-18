@@ -2,7 +2,7 @@
   "pack": "sprache",
   "name": "Wörter & Sprache",
   "language": "de",
-  "reviewed": false,
+  "reviewed": true,
   "questions": [
     {
       "id": "bl-sp-0001",
@@ -792,8 +792,7 @@
         "Anschnittl"
       ],
       "source": "Duden online (Ranft)",
-      "difficulty": "schwer",
-      "uncertain": true
+      "difficulty": "schwer"
     },
     {
       "id": "bl-sp-0045",
@@ -1043,8 +1042,7 @@
         "Kopfmarke"
       ],
       "source": "Wikipedia: Absatzzeichen",
-      "difficulty": "schwer",
-      "uncertain": true
+      "difficulty": "schwer"
     },
     {
       "id": "bl-sp-0060",
@@ -1139,7 +1137,6 @@
       "question": "Was bedeutet das tschechische „robota“, von dem der „Roboter“ kommt?",
       "answer": "Fronarbeit",
       "variants": [
-        "Zwangsarbeit",
         "Frondienst",
         "Arbeit",
         "Knechtschaft"
@@ -1218,9 +1215,9 @@
       ],
       "decoys": [
         "Turmbau zu Babel",
-        "Sintflut",
+        "Garten Eden",
         "Auszug aus Ägypten",
-        "Mauern von Jericho"
+        "Jakobsleiter"
       ],
       "source": "Duden online; 1. Mose 1,2",
       "difficulty": "mittel"
@@ -1604,23 +1601,6 @@
         "Sprachblindheit"
       ],
       "source": "Wikipedia: Semantische Sättigung",
-      "difficulty": "schwer"
-    },
-    {
-      "id": "bl-sp-0092",
-      "question": "Wie heißt der Effekt, dass man ein gerade gelerntes Wort plötzlich überall bemerkt?",
-      "answer": "Baader-Meinhof-Phänomen",
-      "variants": [
-        "Frequenzillusion",
-        "Baader-Meinhof-Effekt"
-      ],
-      "decoys": [
-        "Echo-Effekt",
-        "Spiegelillusion",
-        "Mandela-Effekt",
-        "Zeigarnik-Effekt"
-      ],
-      "source": "Wikipedia: Frequenzillusion",
       "difficulty": "schwer"
     },
     {
@@ -2060,8 +2040,7 @@
         "Bergwerk"
       ],
       "source": "Wikipedia: Thüringer Klöße",
-      "difficulty": "schwer",
-      "uncertain": true
+      "difficulty": "schwer"
     },
     {
       "id": "bl-sp-0118",
@@ -2217,8 +2196,7 @@
         "Schlachtbank"
       ],
       "source": "Duden online",
-      "difficulty": "schwer",
-      "uncertain": true
+      "difficulty": "schwer"
     }
   ]
 }

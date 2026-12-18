@@ -1,19 +1,54 @@
-# Bluff-Fragen – Entwurf zur Durchsicht
+# Bluff-Fragen – Durchsicht
 
-Erzeugt aus den Paketen in diesem Ordner. Alle Einträge sind ungeprüft (`reviewed: false`). Zuerst prüfen: die Einträge unter „Unsicher“ je Paket. Prüfen heißt: richtige Antwort gegen die Quelle, Varianten meinen wirklich dasselbe wie die richtige Antwort, kein Köder ist zufällig richtig oder fast gleich der richtigen Antwort, Dubletten über alle Pakete, Schwierigkeit, und ob die Frage am Tisch überraschend genug ist.
+Erzeugt aus den Paketen in diesem Ordner. Alle vier Pakete sind durchgesehen (`reviewed: true`, Durchsicht am 18.12.2026) und gehen so in den Startbestand.
 
-Format je Eintrag: Frage → **richtige Antwort** (Varianten der richtigen Antwort) · Köder: … (Schwierigkeit; Quelle)
+Geprüft wurde: richtige Antwort gegen das Wissen des Prüfers und die genannte Quelle, Formen meinen dasselbe wie die Lösung, kein Köder ist zufällig richtig, maschinell keine doppelte Frage, 4 bis 8 Köder, höchstens 8 Formen, alle Texte höchstens 40 Zeichen, kein Köder fast gleich der Lösung, einer Form oder einem anderen Köder. Dazu die Inhaltsregel aus `AGENTS.md`: nichts über Krieg, Schlachten, Diktatoren, Tyrannen, Eroberer, Verbrechen, Unglücke mit vielen Opfern, Seuchen oder Suizid. Im Zweifel ist die Frage gestrichen.
 
-Insgesamt 459 Fragen in 4 Paketen.
+Die früher als unsicher markierten Einträge sind entschieden: Sie bleiben, die Antworten stimmen mit den Quellen überein.
 
-## Wörter & Sprache (`sprache`, 126 Fragen: 34 leicht, 65 mittel, 27 schwer)
+Insgesamt 432 Fragen in 4 Paketen.
 
-**Unsicher:** `bl-sp-0044`, `bl-sp-0059`, `bl-sp-0117`, `bl-sp-0126`
+## Gestrichen
 
-- `bl-sp-0044` Wie heißt das Endstück eines Brotlaibs in Sachsen? → **Ränftl** (Ranft, Ränft, Ränftel) · Köder: Knippchen, Krustl, Bröckl, Anschnittl (schwer; Duden online (Ranft)) ⚠ unsicher
-- `bl-sp-0059` Wie heißt das Zeichen ¶ auf Deutsch? → **Absatzzeichen** (Alineazeichen, Pilcrow, Absatzmarke) · Köder: Fahnenzeichen, Notenhals, Blindzeichen, Kopfmarke (schwer; Wikipedia: Absatzzeichen) ⚠ unsicher
-- `bl-sp-0117` Was ist ein „Hütes“ in Thüringen? → **Kloß** (Kartoffelkloß, Knödel, roher Kloß) · Köder: Filzhut, Hütejunge, Schafstall, Bergwerk (schwer; Wikipedia: Thüringer Klöße) ⚠ unsicher
-- `bl-sp-0126` Was ist ein „Butscher“ auf Plattdeutsch? → **Junge** (kleiner Junge, Bengel, Knirps) · Köder: Metzger, Bootsführer, Butterfass, Schlachtbank (schwer; Duden online) ⚠ unsicher
+- `bl-sp-0092` Wie heißt der Effekt, dass man ein gerade gelerntes Wort plötzlich überall bemerkt? (nach Terroristen benannt)
+- `bl-na-0009` Wie nennt man eine Gruppe von Krähen im Englischen, wörtlich übersetzt? (Mord)
+- `bl-na-0113` Was bedeutet das japanische Wort „Tsunami“ wörtlich? (Naturkatastrophe mit vielen Opfern)
+- `bl-ge-0001` Welches Tier wurde 1386 in Falaise wegen Mordes vor Gericht gestellt und hingerichtet? (Hinrichtung, Verbrechen)
+- `bl-ge-0003` Gegen welche Tiere führte die australische Armee 1932 einen „Krieg“? (Krieg)
+- `bl-ge-0004` Was ließ Kaiser Caligula angeblich zum Konsul ernennen? (Tyrann)
+- `bl-ge-0006` Welchen Vogel ließ Mao Zedong ab 1958 massenhaft jagen? (Diktator)
+- `bl-ge-0008` Was überflutete 1814 eine Londoner Straße und tötete acht Menschen? (Unglück mit Toten)
+- `bl-ge-0009` Welche klebrige Flut tötete 1919 in Boston 21 Menschen? (Unglück mit Toten)
+- `bl-ge-0011` Wie hieß das Lieblingspferd Napoleons? (Eroberer)
+- `bl-ge-0012` Wie hieß das Pferd Alexanders des Großen? (Eroberer)
+- `bl-ge-0019` Wofür wurde Al Capone 1931 verurteilt? (Verbrechen)
+- `bl-ge-0030` Was steckte in der Schnabelmaske der Pestärzte? (Seuche mit vielen Opfern)
+- `bl-ge-0031` Welches Tier rettete der Sage nach 390 v. Chr. das Kapitol in Rom? (Schlacht)
+- `bl-ge-0057` Wie viele Ehefrauen hatte Heinrich VIII.? (Tyrann)
+- `bl-ge-0058` Mit welchem Arm hatte Kaiser Wilhelm II. seit seiner Geburt Probleme? (Kaiser im Krieg)
+- `bl-ge-0059` Wie lange dauerte der Britisch-Sansibarische Krieg 1896 ungefähr? (Krieg)
+- `bl-ge-0075` Welchen militärischen Rang erhielt der Bär Wojtek in der polnischen Armee? (Zweiter Weltkrieg)
+- `bl-ge-0076` Was transportierte der Bär Wojtek im Zweiten Weltkrieg für seine Einheit? (Zweiter Weltkrieg)
+- `bl-ge-0077` Wie hieß die Brieftaube, die im Ersten Weltkrieg Hunderte US-Soldaten rettete? (Erster Weltkrieg)
+- `bl-ge-0078` Welches Tier wurde 1859 im „Schweinekrieg“ zwischen USA und Großbritannien erschossen? (Krieg)
+- `bl-ge-0079` Wie viele Todesopfer forderte der „Schweinekonflikt“ von 1859? (Krieg)
+- `bl-ge-0085` Welche Waffe ist auf der Flagge von Mosambik abgebildet? (Waffe)
+- `bl-ge-0099` Welchen Beruf hatte Wilhelm Voigt, der „Hauptmann von Köpenick“? (Verbrechen)
+- `bl-ge-0100` Was erbeutete der „Hauptmann von Köpenick“ 1906 im Rathaus? (Verbrechen)
+- `bl-al-0010` In welchem Land wurde die Limonade Fanta erfunden? (NS-Zeit)
+- `bl-al-0056` Was bedeutet „Kamikaze“ wörtlich? (Selbstmordflieger)
+
+## Geändert
+
+- `bl-na-0005`: Köder „Geosmin“ durch „Regenhauch“ ersetzt (Geosmin trägt zum Duft bei, könnte als richtig gelten).
+- `bl-na-0089`: Köder „Mittelleib“ durch „Hüfte“ ersetzt (Mittelleib ist ebenfalls richtig).
+- `bl-na-0081`, `bl-na-0085`, `bl-sp-0065`: je eine unpassende Form gestrichen.
+- `bl-sp-0069`, `bl-al-0037`, `bl-al-0050`, `bl-al-0090`, `bl-al-0091`: Köder über Waffen, Flut oder Schlacht durch harmlose ersetzt.
+
+Format je Eintrag: Frage → **richtige Antwort** (Formen) · Köder: … (Schwierigkeit; Quelle)
+
+## Wörter & Sprache (`sprache`, 125 Fragen: 34 leicht, 65 mittel, 26 schwer)
+
 - `bl-sp-0001` Was ist ein „Pömpel“? → **Saugglocke** (Pümpel, Abflussreiniger, Gummisauger, Abflusspömpel) · Köder: Bierkrug, Ofenhaken, Seemannsknoten, Kinderkreisel, Kartoffelstampfer (leicht; Duden online)
 - `bl-sp-0002` Wie nennt man in der Typografie einen Buchstaben, der versehentlich aus einer anderen Schrift stammt? → **Zwiebelfisch** (Zwiebelfische) · Köder: Druckfloh, Setzerlaus, Bleiwurm, Letternkäfer (mittel; Duden online)
 - `bl-sp-0003` Wie nennt man in der Typografie die erste Zeile eines Absatzes, die allein am Ende einer Seite steht? → **Schusterjunge** (Schusterjungen) · Köder: Setzerkind, Fußläufer, Bodensatz, Kellerzeile (mittel; Wikipedia: Hurenkind und Schusterjunge)
@@ -57,6 +92,7 @@ Insgesamt 459 Fragen in 4 Paketen.
 - `bl-sp-0041` Was ist eine „Buddel“? → **Flasche** (Pulle) · Köder: Schaufel, Sandburg, Bratwurst, Fischkiste (leicht; Duden online)
 - `bl-sp-0042` Was sind „Plünnen“? → **Kleider** (Klamotten, Kleidung, Lumpen, Sachen, Kleidungsstücke) · Köder: Pflaumen, Pfannkuchen, Ruderboote, Plätzchen (mittel; Duden online)
 - `bl-sp-0043` Wie heißt das Endstück eines Brotlaibs in Hamburg? → **Knust** (Knuust, Knüstchen) · Köder: Knubbel, Krüstel, Bödchen, Stupp (mittel; Duden online)
+- `bl-sp-0044` Wie heißt das Endstück eines Brotlaibs in Sachsen? → **Ränftl** (Ranft, Ränft, Ränftel) · Köder: Knippchen, Krustl, Bröckl, Anschnittl (schwer; Duden online (Ranft))
 - `bl-sp-0045` Was ist ein „Kaventsmann“? → **Riesenwelle** (Prachtexemplar, Brecher, Monsterwelle, großes Exemplar, Riesending) · Köder: Hafenmeister, Kapitänsmütze, Schiffskoch, Fischerboot (mittel; Duden online)
 - `bl-sp-0046` Wer ist der „Klabautermann“? → **Schiffskobold** (Kobold, Schiffsgeist, Klabauter) · Köder: Leuchtturmwärter, Rettungsring, Seeräuber, Steuermann (leicht; Duden online)
 - `bl-sp-0047` Wie heißt die Küche auf einem Schiff? → **Kombüse** (Kombuse) · Köder: Kajüte, Bilge, Plicht, Luke (leicht; Duden online)
@@ -71,16 +107,17 @@ Insgesamt 459 Fragen in 4 Paketen.
 - `bl-sp-0056` Was bedeutet der hebräische Name für das @-Zeichen wörtlich? → **Strudel** (Apfelstrudel) · Köder: Brezel, Schnecke, Spirale, Kringel (schwer; Wikipedia: At-Zeichen)
 - `bl-sp-0057` Was bedeutet der dänische Name für das @-Zeichen wörtlich? → **Rüssel-A** (Rüssel, Elefantenrüssel, Snabel-a) · Köder: Haken-A, Ohr-A, Ring-A, Schleifen-A (schwer; Wikipedia: At-Zeichen)
 - `bl-sp-0058` Wie heißt das Satzzeichen ‽, eine Mischung aus Frage- und Ausrufezeichen? → **Interrobang** (Interabang) · Köder: Fragerufzeichen, Exklamatorium, Quästionsstrich, Doppelhaken (schwer; Wikipedia: Interrobang)
+- `bl-sp-0059` Wie heißt das Zeichen ¶ auf Deutsch? → **Absatzzeichen** (Alineazeichen, Pilcrow, Absatzmarke) · Köder: Fahnenzeichen, Notenhals, Blindzeichen, Kopfmarke (schwer; Wikipedia: Absatzzeichen)
 - `bl-sp-0060` Was bedeutete das französische „capot“, von dem „kaputt“ kommt, im Kartenspiel? → **ohne Stich** (stichlos, keinen Stich, keinen Stich gemacht) · Köder: Trumpf, Joker, letzte Karte, gemischt (schwer; Kluge, Etymologisches Wörterbuch)
 - `bl-sp-0061` Aus welcher Sprache stammt das Wort „Tollpatsch“? → **Ungarisch** (ungarischen, aus dem Ungarischen) · Köder: Polnisch, Tschechisch, Jiddisch, Niederländisch (mittel; Kluge, Etymologisches Wörterbuch)
 - `bl-sp-0062` Was bedeutete das ungarische „talpas“, aus dem „Tollpatsch“ wurde? → **Fußsoldat** (Infanterist, breitfüßig, Plattfuß, Fußvolk) · Köder: Bauerntölpel, Tanzbär, Holzfäller, Trunkenbold (schwer; Kluge, Etymologisches Wörterbuch)
 - `bl-sp-0063` Nach welchem ungarischen Ort ist die „Kutsche“ benannt? → **Kocs** (Kotsch) · Köder: Pécs, Győr, Tokaj, Eger (schwer; Kluge, Etymologisches Wörterbuch)
 - `bl-sp-0064` Aus welcher Sprache stammt das deutsche Wort „Grenze“? → **Polnisch** (Altpolnisch, slawisch, aus dem Polnischen) · Köder: Lateinisch, Französisch, Ungarisch, Gotisch (mittel; Kluge, Etymologisches Wörterbuch)
-- `bl-sp-0065` Was bedeutet das tschechische „robota“, von dem der „Roboter“ kommt? → **Fronarbeit** (Zwangsarbeit, Frondienst, Arbeit, Knechtschaft) · Köder: Blechmann, Maschine, Uhrwerk, Gehorsam (mittel; Duden online)
+- `bl-sp-0065` Was bedeutet das tschechische „robota“, von dem der „Roboter“ kommt? → **Fronarbeit** (Frondienst, Arbeit, Knechtschaft) · Köder: Blechmann, Maschine, Uhrwerk, Gehorsam (mittel; Duden online)
 - `bl-sp-0066` Aus welcher Sprache stammt die „Hängematte“ ursprünglich? → **Taíno** (karibisch, Arawak, Indianersprache) · Köder: Suaheli, Portugiesisch, Malaiisch, Hawaiianisch (schwer; Kluge, Etymologisches Wörterbuch)
 - `bl-sp-0067` Aus welcher Sprache stammt das Wort „Kaff“? → **Romani** (Romanes, Romanes-Sprache, Sprache der Roma) · Köder: Jiddisch, Plattdeutsch, Ungarisch, Türkisch (schwer; Kluge, Etymologisches Wörterbuch)
 - `bl-sp-0068` Was bedeutet das jiddische Wort, von dem „Ganove“ stammt? → **Dieb** (Räuber, Gauner) · Köder: Lügner, Bettler, Händler, Spieler (mittel; Duden online)
-- `bl-sp-0069` „Tohuwabohu“ kommt aus der Bibel. Was beschreibt es dort? → **wüst und leer** (wüste und leere Erde, Wüste und Leere, Urchaos, Chaos) · Köder: Turmbau zu Babel, Sintflut, Auszug aus Ägypten, Mauern von Jericho (mittel; Duden online; 1. Mose 1,2)
+- `bl-sp-0069` „Tohuwabohu“ kommt aus der Bibel. Was beschreibt es dort? → **wüst und leer** (wüste und leere Erde, Wüste und Leere, Urchaos, Chaos) · Köder: Turmbau zu Babel, Garten Eden, Auszug aus Ägypten, Jakobsleiter (mittel; Duden online; 1. Mose 1,2)
 - `bl-sp-0070` Nach welcher französischen Stadt ist der Stoff „Denim“ benannt? → **Nîmes** · Köder: Lyon, Marseille, Lille, Dijon (mittel; Duden online)
 - `bl-sp-0071` Nach welcher Stadt sind „Jeans“ benannt? → **Genua** (Genova, Gênes) · Köder: Neapel, Jena, Gent, Turin (mittel; Duden online)
 - `bl-sp-0072` Nach dem französischen Finanzminister Étienne de ___ ist der Schattenriss benannt. → **Silhouette** · Köder: Montgolfier, Pompadour, Necker, Colbert (mittel; Duden online)
@@ -103,7 +140,6 @@ Insgesamt 459 Fragen in 4 Paketen.
 - `bl-sp-0089` Wie nennt man eine Redefigur wie „weißer Schimmel“? → **Pleonasmus** (Tautologie, Doppelmoppel) · Köder: Hyperbel, Chiasmus, Zeugma, Litotes (mittel; Duden online)
 - `bl-sp-0090` Wie nennt man eine Verbindung von Gegensätzen wie „bittersüß“? → **Oxymoron** · Köder: Paradoxon, Antithese, Pleonasmus, Euphemismus (mittel; Duden online)
 - `bl-sp-0091` Wie nennt man es, wenn ein oft wiederholtes Wort plötzlich fremd klingt? → **semantische Sättigung** (Wortsättigung, Sättigung, Jamais-vu) · Köder: Wortermüdung, Lautverlust, Echolalie, Sprachblindheit (schwer; Wikipedia: Semantische Sättigung)
-- `bl-sp-0092` Wie heißt der Effekt, dass man ein gerade gelerntes Wort plötzlich überall bemerkt? → **Baader-Meinhof-Phänomen** (Frequenzillusion, Baader-Meinhof-Effekt) · Köder: Echo-Effekt, Spiegelillusion, Mandela-Effekt, Zeigarnik-Effekt (schwer; Wikipedia: Frequenzillusion)
 - `bl-sp-0093` Wie nennt man ein Wort, das in einem Textbestand nur ein einziges Mal belegt ist? → **Hapax legomenon** (Hapax) · Köder: Unikum, Monolexem, Solitär, Einzelwort (schwer; Duden online)
 - `bl-sp-0094` Wie nennt man einen Satz, der alle Buchstaben des Alphabets enthält? → **Pangramm** (Pangram) · Köder: Alphabetikum, Holoskript, Panlexem, Abecedarium (mittel; Duden online)
 - `bl-sp-0095` Wie nennt man einen Text, in dem ein bestimmter Buchstabe bewusst nie vorkommt? → **Lipogramm** (Leipogramm) · Köder: Lückentext, Apogramm, Nullgramm, Defektschrift (schwer; Duden online)
@@ -128,6 +164,7 @@ Insgesamt 459 Fragen in 4 Paketen.
 - `bl-sp-0114` Was ist „Gsälz“ in Schwaben? → **Marmelade** (Konfitüre, Gelee, Fruchtaufstrich) · Köder: Sauerkraut, Schmalz, Salzlake, Maultaschenfüllung (mittel; Duden online)
 - `bl-sp-0115` Was ist ein „Schäufele“ in Franken? → **Schweineschulter** (Schweinebraten, Schäuferla, Schulterbraten) · Köder: Schneeschaufel, Kehrblech, Weinschaufel, Brotschieber (leicht; Duden online)
 - `bl-sp-0116` Was ist eine „Bemme“ in Sachsen? → **Butterbrot** (Stulle, belegtes Brot, Brotscheibe, Bemmchen) · Köder: Taschenlampe, Mütze, Bierkrug, Kinderwagen (leicht; Duden online)
+- `bl-sp-0117` Was ist ein „Hütes“ in Thüringen? → **Kloß** (Kartoffelkloß, Knödel, roher Kloß) · Köder: Filzhut, Hütejunge, Schafstall, Bergwerk (schwer; Wikipedia: Thüringer Klöße)
 - `bl-sp-0118` Was ist eine „Bredouille“? → **Klemme** (Verlegenheit, Bedrängnis, Notlage, Patsche) · Köder: Bratensoße, Bettdecke, Sahnetorte, Zeitungsente (leicht; Duden online)
 - `bl-sp-0119` Was ist ein „Hasenfuß“ im übertragenen Sinn? → **Feigling** (Angsthase, Hasenherz) · Köder: Glücksbringer, Schnellläufer, Langschläfer, Schürzenjäger (leicht; Duden online)
 - `bl-sp-0120` Was ist „Kokolores“? → **Unsinn** (Quatsch, Blödsinn, Firlefanz, Unfug) · Köder: Kokosnuss, Hühnerhof, Kakaopulver, Zuckerguss (leicht; Duden online)
@@ -136,20 +173,18 @@ Insgesamt 459 Fragen in 4 Paketen.
 - `bl-sp-0123` Was ist ein „Kluntje“ in Ostfriesland? → **Kandiszucker** (Kandis, Zuckerstück, weißer Kandis) · Köder: Teetasse, Sahnelöffel, Rosinenbrötchen, Torfstück (mittel; Duden online)
 - `bl-sp-0124` Was ist ein „Pharisäer“ in Nordfriesland? → **Kaffee mit Rum** (Kaffee mit Rum und Sahne, Rumkaffee) · Köder: Kirchgänger, Teekuchen, Schafsrasse, Fischkutter (mittel; Wikipedia: Pharisäer (Getränk))
 - `bl-sp-0125` Wie heißt die Stadt Cottbus auf Niedersorbisch? → **Chóśebuz** · Köder: Kotbuz, Kóśebuz, Kottbuser, Cottobuz (schwer; Wikipedia: Cottbus)
+- `bl-sp-0126` Was ist ein „Butscher“ auf Plattdeutsch? → **Junge** (kleiner Junge, Bengel, Knirps) · Köder: Metzger, Bootsführer, Butterfass, Schlachtbank (schwer; Duden online)
 
-## Tiere, Pflanzen & Körper (`natur`, 113 Fragen: 20 leicht, 79 mittel, 14 schwer)
-
-**Unsicher:** keine
+## Tiere, Pflanzen & Körper (`natur`, 111 Fragen: 20 leicht, 77 mittel, 14 schwer)
 
 - `bl-na-0001` Wie heißt die Rinne zwischen Nase und Oberlippe? → **Philtrum** (Oberlippenrinne, Lippenrinne) · Köder: Nasolabium, Labialgraben, Rhinon, Mentum (mittel; Pschyrembel)
 - `bl-na-0002` Wie heißt die Stelle zwischen den Augenbrauen? → **Glabella** (Stirnglatze) · Köder: Nasion, Frontalis, Supraorbita, Interbrauium (schwer; Pschyrembel)
 - `bl-na-0003` Wie lautet der medizinische Fachbegriff für Schluckauf? → **Singultus** · Köder: Hiccupitis, Diaphragmose, Spasmus glottis, Eruktation (mittel; Pschyrembel)
 - `bl-na-0004` Wie heißt das Knurren des Magens in der Fachsprache? → **Borborygmus** (Borborygmen, Borborygmi) · Köder: Gastrophonie, Murmurus, Ventrilogie, Peristaltikon (schwer; Pschyrembel)
-- `bl-na-0005` Wie heißt der Geruch, der entsteht, wenn Regen auf trockene Erde fällt? → **Petrichor** · Köder: Geosmin, Ozonduft, Pluviol, Terrarom (mittel; Wikipedia: Petrichor)
+- `bl-na-0005` Wie heißt der Geruch, der entsteht, wenn Regen auf trockene Erde fällt? → **Petrichor** · Köder: Regenhauch, Ozonduft, Pluviol, Terrarom (mittel; Wikipedia: Petrichor)
 - `bl-na-0006` Wie heißt der weiße Halbmond am Ansatz des Fingernagels? → **Lunula** (Möndchen, Nagelmond, Nagelmöndchen) · Köder: Eponychium, Onychion, Nagelbogen, Kutikula (mittel; Pschyrembel)
 - `bl-na-0007` Wie heißt das Niesen, wenn man plötzlich in helles Licht schaut? → **photischer Niesreflex** (Lichtniesen, fotischer Niesreflex, Sonnenniesen) · Köder: Lichtallergie, Helioptose, Retinareflex, Blendniesen (mittel; Wikipedia: Photischer Niesreflex)
 - `bl-na-0008` Was sind die kleinen gelben Punkte auf einer Erdbeere botanisch? → **Nüsschen** (Nüsse, Früchte, Samen, Nussfrüchte) · Köder: Kerne, Pollenkörner, Blütenreste, Saftdrüsen (mittel; Wikipedia: Erdbeeren)
-- `bl-na-0009` Wie nennt man eine Gruppe von Krähen im Englischen, wörtlich übersetzt? → **Mord** (Mörder) · Köder: Versammlung, Gericht, Rat, Bande (mittel; Oxford English Dictionary (murder))
 - `bl-na-0010` Wie nennt man eine Gruppe von Eulen im Englischen, wörtlich übersetzt? → **Parlament** · Köder: Akademie, Bibliothek, Senat, Rat (mittel; Oxford English Dictionary (parliament))
 - `bl-na-0011` Wie viele Herzen hat ein Krake? → **drei** (3) · Köder: zwei, vier, fünf, acht (leicht; Wikipedia: Kraken)
 - `bl-na-0012` Welche Farbe hat das Blut eines Kraken? → **blau** (blaues) · Köder: grün, gelb, durchsichtig, violett (leicht; Wikipedia: Hämocyanin)
@@ -221,15 +256,15 @@ Insgesamt 459 Fragen in 4 Paketen.
 - `bl-na-0078` Welcher Baum wird auch „Lebensbaum“ genannt? → **Thuja** (Thuje, Lebensbäume) · Köder: Eibe, Linde, Wacholder, Zypresse (mittel; Wikipedia: Lebensbäume)
 - `bl-na-0079` Was ist eine Mistel? → **Halbschmarotzer** (Schmarotzer, Parasit, Halbparasit, Schmarotzerpflanze) · Köder: Moos, Flechte, Pilz, Kletterpflanze (mittel; Wikipedia: Mistel)
 - `bl-na-0080` Welche Pflanze hat die größte Einzelblüte der Welt? → **Rafflesia** (Riesenrafflesie, Rafflesie, Rafflesia arnoldii) · Köder: Titanenwurz, Victoria-Seerose, Sonnenblume, Lotus (mittel; Wikipedia: Rafflesia arnoldii)
-- `bl-na-0081` Wonach riecht die Blüte der Titanenwurz? → **Aas** (verwesendes Fleisch, Verwesung, Leichen) · Köder: Vanille, Zimt, Honig, Knoblauch (mittel; Wikipedia: Titanenwurz)
+- `bl-na-0081` Wonach riecht die Blüte der Titanenwurz? → **Aas** (verwesendes Fleisch, Verwesung) · Köder: Vanille, Zimt, Honig, Knoblauch (mittel; Wikipedia: Titanenwurz)
 - `bl-na-0082` Welcher Baum gilt als „lebendes Fossil“ und hat fächerförmige Blätter? → **Ginkgo** (Ginko, Fächerblattbaum, Ginkgobaum) · Köder: Mammutbaum, Araukarie, Eibe, Lärche (mittel; Wikipedia: Ginkgo)
 - `bl-na-0083` Aus welchem Pflanzenteil wird Zimt gewonnen? → **Rinde** (Baumrinde) · Köder: Wurzel, Samen, Blüte, Blätter (leicht; Wikipedia: Zimt)
 - `bl-na-0084` An welcher Frucht hängt der Cashewkern? → **Cashewapfel** (Kaschuapfel) · Köder: Cashewbirne, Mango, Papaya, Kakaofrucht (mittel; Wikipedia: Cashew)
-- `bl-na-0085` Wie heißt die Physalis noch? → **Kapstachelbeere** (Andenbeere, Lampionfrucht, Judenkirsche) · Köder: Goldbeere des Nils, Zwergtomate, Papierkirsche, Inkapflaume (mittel; Wikipedia: Kapstachelbeere)
+- `bl-na-0085` Wie heißt die Physalis noch? → **Kapstachelbeere** (Andenbeere, Lampionfrucht) · Köder: Goldbeere des Nils, Zwergtomate, Papierkirsche, Inkapflaume (mittel; Wikipedia: Kapstachelbeere)
 - `bl-na-0086` Welche Farbe hatten Karotten ursprünglich vor allem? → **violett** (lila, purpur, gelb, weiß) · Köder: grün, blau, schwarz, rot (mittel; Wikipedia: Karotte)
 - `bl-na-0087` Was speichert ein Kamel in seinem Höcker? → **Fett** · Köder: Wasser, Blut, Luft, Muskeln (leicht; Wikipedia: Kamele)
 - `bl-na-0088` Wie heißt die Larve des Maikäfers? → **Engerling** (Engerlinge) · Köder: Raupe, Made, Puppe, Nymphe (mittel; Duden online)
-- `bl-na-0089` Wie heißt der mittlere Abschnitt eines Insektenkörpers? → **Brust** (Thorax, Bruststück) · Köder: Taille, Rumpf, Mittelleib, Gaster (mittel; Wikipedia: Insekten)
+- `bl-na-0089` Wie heißt der mittlere Abschnitt eines Insektenkörpers? → **Brust** (Thorax, Bruststück) · Köder: Taille, Rumpf, Hüfte, Gaster (mittel; Wikipedia: Insekten)
 - `bl-na-0090` Wie heißen die Organe, mit denen Spinnen ihre Fäden erzeugen? → **Spinnwarzen** (Spinndrüsen, Spinnwarze) · Köder: Fadenröhren, Fadenhörnchen, Seidenzapfen, Webstachel (mittel; Wikipedia: Spinnseide)
 - `bl-na-0091` Wo haben Grillen ihre Ohren? → **an den Vorderbeinen** (Vorderbeine, an den Beinen, Beinen, Bein) · Köder: am Hinterleib, an den Fühlern, am Kopf, unter den Flügeln (mittel; Wikipedia: Grillen)
 - `bl-na-0092` Womit schmecken Schmetterlinge unter anderem? → **mit den Füßen** (Füße, Beinen, mit den Beinen, Fuß) · Köder: mit den Flügeln, mit den Fühlern, mit dem Rücken, mit den Augen (mittel; Wikipedia: Schmetterlinge)
@@ -253,47 +288,29 @@ Insgesamt 459 Fragen in 4 Paketen.
 - `bl-na-0110` Welche Pflanze liefert den Rohstoff für Tequila? → **Agave** (Blaue Agave, Agaven) · Köder: Kaktus, Aloe, Yucca, Mais (leicht; Wikipedia: Tequila)
 - `bl-na-0111` Aus welchem Baum wird Kork gewonnen? → **Korkeiche** (Eiche) · Köder: Korkbuche, Birke, Pinie, Platane (leicht; Wikipedia: Korkeiche)
 - `bl-na-0112` Was ist ein Romanesco? → **Kohl** (Blumenkohl, Blumenkohlsorte, Kohlsorte) · Köder: Käse, Tomatensorte, Pilz, Salat (leicht; Wikipedia: Romanesco)
-- `bl-na-0113` Was bedeutet das japanische Wort „Tsunami“ wörtlich? → **Hafenwelle** (Welle im Hafen) · Köder: Todeswelle, Wasserwand, Meeresbeben, Riesenwoge (mittel; Duden online)
 
-## Geschichte & Kurioses (`geschichte`, 102 Fragen: 20 leicht, 70 mittel, 12 schwer)
+## Geschichte & Kurioses (`geschichte`, 80 Fragen: 17 leicht, 53 mittel, 10 schwer)
 
-**Unsicher:** `bl-ge-0023`, `bl-ge-0069`, `bl-ge-0075`, `bl-ge-0080`, `bl-ge-0081`
-
-- `bl-ge-0023` Was wurde in Großbritannien von 1712 bis 1836 besteuert? → **Tapeten** (Tapete) · Köder: Teppiche, Vorhänge, Spiegel, Gemälde (schwer; Wikipedia: Tapete) ⚠ unsicher
-- `bl-ge-0069` Welche Farbe hatten die Briefkästen in Preußen? → **blau** (preußischblau) · Köder: gelb, rot, grün, schwarz (mittel; Wikipedia: Briefkasten) ⚠ unsicher
-- `bl-ge-0075` Welchen militärischen Rang erhielt der Bär Wojtek in der polnischen Armee? → **Gefreiter** (Korporal, Unteroffizier) · Köder: General, Leutnant, Feldwebel, Major (schwer; Wikipedia: Wojtek (Bär)) ⚠ unsicher
-- `bl-ge-0080` Was bewachten die Gänse der „Gänsewache“ in einer schottischen Whiskybrennerei? → **Whisky** (Whiskylager, Lagerhäuser, Fässer) · Köder: Schafe, Hühner, Gerste, Kirchen (schwer; Wikipedia: Ballantine's) ⚠ unsicher
-- `bl-ge-0081` Wogegen wurde Ketchup im 19. Jahrhundert in den USA als Medizin verkauft? → **Verdauungsbeschwerden** (Durchfall, Verdauung, Magenbeschwerden) · Köder: Kopfschmerzen, Haarausfall, Husten, Liebeskummer (schwer; Wikipedia: Ketchup) ⚠ unsicher
-- `bl-ge-0001` Welches Tier wurde 1386 in Falaise wegen Mordes vor Gericht gestellt und hingerichtet? → **Schwein** (Sau, Mutterschwein) · Köder: Hund, Ziege, Wolf, Hahn (mittel; Wikipedia: Tierprozess)
 - `bl-ge-0002` Woraus bestanden George Washingtons Zahnprothesen nicht, obwohl es oft behauptet wird? → **Holz** · Köder: Elfenbein, Menschenzähnen, Blei, Kuhzähnen (mittel; Mount Vernon (George Washington's Teeth))
-- `bl-ge-0003` Gegen welche Tiere führte die australische Armee 1932 einen „Krieg“? → **Emus** (Emu) · Köder: Kängurus, Kaninchen, Krokodile, Dingos (mittel; Wikipedia: Emu-Krieg)
-- `bl-ge-0004` Was ließ Kaiser Caligula angeblich zum Konsul ernennen? → **sein Pferd** (Pferd, Incitatus, Lieblingspferd) · Köder: seinen Hund, seine Schwester, seinen Koch, einen Sklaven (mittel; Sueton, Caligula 55)
 - `bl-ge-0005` Was ließ der römische Kaiser Vespasian besteuern? → **Urin** (Urinsteuer, Pisse, Latrinen, öffentliche Toiletten) · Köder: Bärte, Fenster, Hunde, Spiegel (mittel; Wikipedia: Pecunia non olet)
-- `bl-ge-0006` Welchen Vogel ließ Mao Zedong ab 1958 massenhaft jagen? → **Spatz** (Spatzen, Sperling, Sperlinge, Feldsperling) · Köder: Krähe, Taube, Elster, Möwe (mittel; Wikipedia: Kampagne zur Ausrottung der vier Plagen)
 - `bl-ge-0007` Was konnten 1518 in Straßburg Hunderte Menschen tagelang nicht mehr aufhören zu tun? → **tanzen** (Tanz) · Köder: lachen, singen, niesen, beten (mittel; Wikipedia: Tanzwut von 1518)
-- `bl-ge-0008` Was überflutete 1814 eine Londoner Straße und tötete acht Menschen? → **Bier** (Porter, Bierflut) · Köder: Gin, Milch, Melasse, Abwasser (mittel; Wikipedia: Londoner Bierflut)
-- `bl-ge-0009` Welche klebrige Flut tötete 1919 in Boston 21 Menschen? → **Melasse** (Zuckerrohrmelasse, Sirup, Zuckersirup) · Köder: Honig, Teer, Ahornsirup, Karamell (mittel; Wikipedia: Melasseflut von Boston)
 - `bl-ge-0010` Welche Tiere flogen 1947 als erste Lebewesen gezielt ins Weltall? → **Fruchtfliegen** (Taufliegen, Fliegen, Drosophila) · Köder: Mäuse, Affen, Hunde, Spinnen (mittel; Wikipedia: Tiere in der Raumfahrt)
-- `bl-ge-0011` Wie hieß das Lieblingspferd Napoleons? → **Marengo** · Köder: Austerlitz, Bonaparte, Jena, Vendôme (mittel; Wikipedia: Marengo (Pferd))
-- `bl-ge-0012` Wie hieß das Pferd Alexanders des Großen? → **Bukephalos** (Bucephalus, Bukephalas) · Köder: Pegasos, Argos, Xanthos, Megalos (mittel; Wikipedia: Bukephalos)
 - `bl-ge-0013` Was legen Besucher bis heute auf das Grab Friedrichs des Großen? → **Kartoffeln** (Kartoffel, Erdäpfel) · Köder: Rosen, Münzen, Flöten, Steine (leicht; Stiftung Preußische Schlösser und Gärten)
 - `bl-ge-0014` Was war Katharina von Bora, bevor sie Martin Luther heiratete? → **Nonne** (Ordensschwester, Klosterschwester) · Köder: Magd, Hebamme, Wirtin, Lehrerin (mittel; Wikipedia: Katharina von Bora)
 - `bl-ge-0015` Als was arbeitete Albert Einstein, als er 1905 die Relativitätstheorie veröffentlichte? → **Patentprüfer** (Beamter im Patentamt, Patentamt, technischer Experte) · Köder: Hauslehrer, Uhrmacher, Bibliothekar, Versicherungsangestellter (mittel; Wikipedia: Albert Einstein)
 - `bl-ge-0016` In welches Land reiste Karl May erst, nachdem er seine Winnetou-Romane geschrieben hatte? → **USA** (Amerika, Vereinigte Staaten, Nordamerika) · Köder: Mexiko, Kanada, Argentinien, Ägypten (leicht; Wikipedia: Karl May)
 - `bl-ge-0017` Welches Land verkaufte den USA 1867 Alaska? → **Russland** (Russisches Reich, Zarenreich) · Köder: Kanada, Großbritannien, Spanien, Dänemark (leicht; Wikipedia: Alaska Purchase)
 - `bl-ge-0018` Welches Land verkaufte den USA 1917 die Jungferninseln? → **Dänemark** · Köder: Spanien, Niederlande, Großbritannien, Schweden (mittel; Wikipedia: Amerikanische Jungferninseln)
-- `bl-ge-0019` Wofür wurde Al Capone 1931 verurteilt? → **Steuerhinterziehung** (Steuerbetrug, Steuern) · Köder: Mord, Schmuggel, Bestechung, Glücksspiel (leicht; Wikipedia: Al Capone)
 - `bl-ge-0020` Was besteuerte Zar Peter der Große bei Männern? → **Bärte** (Bart, Barttracht) · Köder: Perücken, Hüte, Schnurrbärte, Glatzen (mittel; Wikipedia: Bartsteuer)
 - `bl-ge-0021` Was erschnüffelten die „Kaffeeriecher“ Friedrichs des Großen? → **Kaffee** (illegal gerösteten Kaffee, Kaffeeröster, Kaffeeduft) · Köder: Tabak, Schnaps, Schießpulver, Brandstifter (mittel; Wikipedia: Kaffeeriecher)
 - `bl-ge-0022` Was wurde in England von 1696 bis 1851 besteuert? → **Fenster** (Fensterscheiben, Fenstersteuer) · Köder: Türen, Schornsteine, Treppen, Kerzen (mittel; Wikipedia: Fenstersteuer)
+- `bl-ge-0023` Was wurde in Großbritannien von 1712 bis 1836 besteuert? → **Tapeten** (Tapete) · Köder: Teppiche, Vorhänge, Spiegel, Gemälde (schwer; Wikipedia: Tapete)
 - `bl-ge-0024` Welcher Herkunft war Kleopatra VII.? → **griechisch** (makedonisch, Griechin, Makedonin, griechisch-makedonisch, Ptolemäerin) · Köder: ägyptisch, römisch, persisch, nubisch (mittel; Wikipedia: Kleopatra VII.)
 - `bl-ge-0025` Woraus bestand die Füllung früher Golfbälle, der „Featheries“? → **Federn** (Gänsefedern, Hühnerfedern) · Köder: Stroh, Sand, Rosshaar, Kork (mittel; Wikipedia: Golfball)
 - `bl-ge-0026` Welche Sprache sprach man am Hof Friedrichs des Großen? → **Französisch** · Köder: Latein, Italienisch, Niederländisch, Englisch (leicht; Wikipedia: Friedrich II. (Preußen))
 - `bl-ge-0027` Wie wurden die besonders großen Soldaten der Potsdamer Leibgarde genannt? → **Lange Kerls** (Lange Kerle, Riesengarde, Potsdamer Riesen) · Köder: Preußenriesen, Turmgarde, Hohe Herren, Lange Lulatsche (mittel; Wikipedia: Lange Kerls)
 - `bl-ge-0028` Was trugen Adlige am Hof Ludwigs XIV. als Zeichen ihres Standes an den Schuhen? → **rote Absätze** (rote Hacken, rote Sohlen, Absätze) · Köder: goldene Schnallen, Glöckchen, Pfauenfedern, Spitzen (mittel; Wikipedia: Talons rouges)
 - `bl-ge-0029` Was war ein „Schandmantel“? → **Schandfass** (Holzfass, Fass, Strafe, Prangerfass, Bürgermantel) · Köder: Henkersmantel, Leichentuch, Mönchskutte, Ritterumhang (schwer; Wikipedia: Schandmantel)
-- `bl-ge-0030` Was steckte in der Schnabelmaske der Pestärzte? → **Kräuter** (Duftstoffe, Gewürze, Essigschwamm, Duftkräuter) · Köder: Watte, Schnaps, Asche, Tabak (mittel; Wikipedia: Pestarzt)
-- `bl-ge-0031` Welches Tier rettete der Sage nach 390 v. Chr. das Kapitol in Rom? → **Gänse** (Gans, Kapitolinische Gänse) · Köder: Hunde, Wölfe, Hühner, Pferde (leicht; Livius, Ab urbe condita V)
 - `bl-ge-0032` Wie hieß das Schiff, mit dem Charles Darwin um die Welt fuhr? → **Beagle** (HMS Beagle) · Köder: Endeavour, Bounty, Victoria, Discovery (leicht; Wikipedia: HMS Beagle)
 - `bl-ge-0033` Was tranken britische Seeleute gegen Skorbut, was ihnen den Spitznamen „Limeys“ gab? → **Limettensaft** (Limetten, Zitrussaft, Zitronensaft) · Köder: Rum, Tee, Essig, Sauerkrautsaft (mittel; Wikipedia: Limey)
 - `bl-ge-0034` Wie hieß die erste Frau im Weltall? → **Walentina Tereschkowa** (Tereschkowa, Valentina Tereshkova) · Köder: Swetlana Sawizkaja, Sally Ride, Juri Gagarina, Anna Pawlowa (mittel; Wikipedia: Walentina Tereschkowa)
@@ -319,9 +336,6 @@ Insgesamt 459 Fragen in 4 Paketen.
 - `bl-ge-0054` Was trägt das Ost-Ampelmännchen auf dem Kopf? → **Hut** (Hütchen, Strohhut) · Köder: Mütze, Kappe, Helm, Krone (leicht; Wikipedia: Ampelmännchen)
 - `bl-ge-0055` Wofür bekam Albert Einstein den Nobelpreis? → **photoelektrischen Effekt** (Photoeffekt, lichtelektrischen Effekt, Fotoeffekt, photoelektrischer Effekt) · Köder: Relativitätstheorie, Atombombe, Quantenmechanik, E=mc² (mittel; Nobelpreis-Stiftung)
 - `bl-ge-0056` Welcher Schriftsteller lehnte 1964 den Literaturnobelpreis ab? → **Jean-Paul Sartre** (Sartre) · Köder: Albert Camus, Günter Grass, Samuel Beckett, Bertolt Brecht (mittel; Nobelpreis-Stiftung)
-- `bl-ge-0057` Wie viele Ehefrauen hatte Heinrich VIII.? → **sechs** (6) · Köder: vier, fünf, sieben, acht (leicht; Wikipedia: Heinrich VIII. (England))
-- `bl-ge-0058` Mit welchem Arm hatte Kaiser Wilhelm II. seit seiner Geburt Probleme? → **links** (linken Arm, linker Arm, der linke) · Köder: rechts, mit beiden, mit keinem, dem Schwertarm (mittel; Wikipedia: Wilhelm II. (Deutsches Reich))
-- `bl-ge-0059` Wie lange dauerte der Britisch-Sansibarische Krieg 1896 ungefähr? → **38 Minuten** (40 Minuten, 45 Minuten, eine Dreiviertelstunde) · Köder: 3 Tage, 6 Stunden, 2 Wochen, 12 Minuten (mittel; Wikipedia: Britisch-Sansibarischer Krieg)
 - `bl-ge-0060` Woher stammt das Wort „Salär“ ursprünglich? → **Salz** (lateinisch sal, Salzgeld) · Köder: Silber, Sold, Salut, Saal (mittel; Duden online)
 - `bl-ge-0061` Wie hieß Kolumbus' Flaggschiff auf seiner ersten Reise? → **Santa María** · Köder: Niña, Pinta, Victoria, San Gabriel (leicht; Wikipedia: Santa María (Schiff))
 - `bl-ge-0062` Welcher römische Kaiser soll angeblich gesagt haben „Geld stinkt nicht“? → **Vespasian** · Köder: Nero, Caligula, Augustus, Trajan (mittel; Sueton, Vespasian 23)
@@ -331,19 +345,17 @@ Insgesamt 459 Fragen in 4 Paketen.
 - `bl-ge-0066` In welcher Stadt wurde 1810 das erste Oktoberfest gefeiert, um eine Hochzeit zu feiern? → **München** · Köder: Nürnberg, Augsburg, Regensburg, Landshut (leicht; Wikipedia: Oktoberfest)
 - `bl-ge-0067` Wessen Hochzeit war der Anlass für das erste Oktoberfest 1810? → **Kronprinz Ludwig** (Ludwig, Ludwig I., Ludwig und Therese, Kronprinz Ludwig und Therese) · Köder: König Max, Prinz Otto, Herzog Albrecht, Kaiser Franz (mittel; Wikipedia: Oktoberfest)
 - `bl-ge-0068` Nach wem ist die Münchner Theresienwiese benannt? → **Therese von Sachsen-Hildburghausen** (Therese, Prinzessin Therese, Königin Therese) · Köder: Maria Theresia, Theresa von Avila, Therese Giehse, Kaiserin Sisi (mittel; Wikipedia: Theresienwiese)
+- `bl-ge-0069` Welche Farbe hatten die Briefkästen in Preußen? → **blau** (preußischblau) · Köder: gelb, rot, grün, schwarz (mittel; Wikipedia: Briefkasten)
 - `bl-ge-0070` Welches Lied wurde 1965 als erstes im Weltall gespielt, auf einer Mundharmonika? → **Jingle Bells** · Köder: Happy Birthday, Oh Susanna, Amazing Grace, Yankee Doodle (mittel; Smithsonian National Air and Space Museum)
 - `bl-ge-0071` Was hatten die Astronauten von Apollo 11 nach der Rückkehr zu tun, bevor sie nach Hause durften? → **Quarantäne** (in Quarantäne, Isolation, Quarantäne halten) · Köder: Zoll erklären, Steuern zahlen, Pressekonferenz, Medaillen abholen (mittel; NASA)
 - `bl-ge-0072` Was füllten die Apollo-11-Astronauten bei der Rückkehr am Flughafen Honolulu aus? → **Zollerklärung** (Zollformular, Zoll) · Köder: Steuererklärung, Reisekostenantrag, Urlaubsantrag, Fragebogen (schwer; NASA)
 - `bl-ge-0073` Welches Tier war der Bürgermeister des Städtchens Talkeetna in Alaska? → **Katze** (Kater, Stubbs) · Köder: Hund, Elch, Bär, Ziege (mittel; Wikipedia: Stubbs (Katze))
 - `bl-ge-0074` Wie hieß der Kater, der jahrelang Ehrenbürgermeister von Talkeetna in Alaska war? → **Stubbs** · Köder: Mayor Tom, Whiskers, Garfield, Felix (schwer; Wikipedia: Stubbs (Katze))
-- `bl-ge-0076` Was transportierte der Bär Wojtek im Zweiten Weltkrieg für seine Einheit? → **Munition** (Granaten, Munitionskisten) · Köder: Verwundete, Briefe, Holz, Wasser (mittel; Wikipedia: Wojtek (Bär))
-- `bl-ge-0077` Wie hieß die Brieftaube, die im Ersten Weltkrieg Hunderte US-Soldaten rettete? → **Cher Ami** · Köder: Ma Chérie, Liberty, Blanchette, Petit Pierre (schwer; Wikipedia: Cher Ami)
-- `bl-ge-0078` Welches Tier wurde 1859 im „Schweinekrieg“ zwischen USA und Großbritannien erschossen? → **Schwein** (Eber) · Köder: Kuh, Pferd, Hund, Schaf (mittel; Wikipedia: Schweinekonflikt)
-- `bl-ge-0079` Wie viele Todesopfer forderte der „Schweinekonflikt“ von 1859? → **keines** (null, 0, nur das Schwein, keine) · Köder: zwölf, drei, über hundert, zwei (mittel; Wikipedia: Schweinekonflikt)
+- `bl-ge-0080` Was bewachten die Gänse der „Gänsewache“ in einer schottischen Whiskybrennerei? → **Whisky** (Whiskylager, Lagerhäuser, Fässer) · Köder: Schafe, Hühner, Gerste, Kirchen (schwer; Wikipedia: Ballantine's)
+- `bl-ge-0081` Wogegen wurde Ketchup im 19. Jahrhundert in den USA als Medizin verkauft? → **Verdauungsbeschwerden** (Durchfall, Verdauung, Magenbeschwerden) · Köder: Kopfschmerzen, Haarausfall, Husten, Liebeskummer (schwer; Wikipedia: Ketchup)
 - `bl-ge-0082` Welches Land besitzt die einzige nicht rechteckige Nationalflagge? → **Nepal** · Köder: Bhutan, Tibet, Sri Lanka, Brunei (mittel; Wikipedia: Flagge Nepals)
 - `bl-ge-0083` Welches Tier ist auf der Flagge von Bhutan? → **Drache** (Donnerdrache) · Köder: Tiger, Löwe, Schneeleopard, Adler (mittel; Wikipedia: Flagge Bhutans)
 - `bl-ge-0084` Welches Gebäude ist auf der Flagge Kambodschas? → **Angkor Wat** (Tempel, Angkor) · Köder: Königspalast, Pagode, Stupa, Silberpagode (mittel; Wikipedia: Flagge Kambodschas)
-- `bl-ge-0085` Welche Waffe ist auf der Flagge von Mosambik abgebildet? → **Kalaschnikow** (AK-47, Gewehr, Sturmgewehr) · Köder: Speer, Säbel, Pfeil und Bogen, Machete (mittel; Wikipedia: Flagge Mosambiks)
 - `bl-ge-0086` Welcher Staat hat keine offizielle Hauptstadt? → **Nauru** · Köder: Tuvalu, Monaco, Palau, San Marino (schwer; Wikipedia: Nauru)
 - `bl-ge-0087` Welches Land hat die meisten Zeitzonen inklusive Überseegebiete? → **Frankreich** · Köder: Russland, USA, China, Großbritannien (mittel; Wikipedia: Zeitzone)
 - `bl-ge-0088` In welchem Land liegt die Stadt mit dem längsten Ortsnamen der Welt? → **Thailand** · Köder: Wales, Neuseeland, Island, Indien (schwer; Wikipedia: Bangkok)
@@ -357,22 +369,11 @@ Insgesamt 459 Fragen in 4 Paketen.
 - `bl-ge-0096` Wie hieß der sprechende Ball an Goleos Seite? → **Pille** · Köder: Kugel, Bällchen, Leder, Hansi (mittel; Wikipedia: Goleo VI)
 - `bl-ge-0097` Welche Neuerung an den Schuhen half der deutschen Elf 1954 im Regen von Bern? → **Schraubstollen** (Stollenschuhe, Adidas, Schuhe mit Schraubstollen) · Köder: Spikes, Turnschuhe, Gummistiefel, Lederstollen (mittel; Wikipedia: Wunder von Bern)
 - `bl-ge-0098` Welcher Komponist schrieb eine Kantate über die Kaffeesucht? → **Johann Sebastian Bach** (Bach, J. S. Bach) · Köder: Georg Friedrich Händel, Wolfgang Amadeus Mozart, Georg Philipp Telemann, Joseph Haydn (mittel; Wikipedia: Kaffeekantate)
-- `bl-ge-0099` Welchen Beruf hatte Wilhelm Voigt, der „Hauptmann von Köpenick“? → **Schuster** (Schuhmacher) · Köder: Schneider, Bäcker, Schlosser, Barbier (mittel; Wikipedia: Wilhelm Voigt)
-- `bl-ge-0100` Was erbeutete der „Hauptmann von Köpenick“ 1906 im Rathaus? → **Stadtkasse** (Kasse, Geld) · Köder: Pässe, Stadtsiegel, Bürgermeisterkette, Uniformen (mittel; Wikipedia: Köpenickiade)
 - `bl-ge-0101` Welches Tier hielt Lord Byron in Cambridge, weil Hunde dort verboten waren? → **Bär** (Zahmer Bär, Bären) · Köder: Fuchs, Affe, Wolf, Adler (mittel; Wikipedia: Lord Byron)
 - `bl-ge-0102` Welches ungewöhnliche Tier führte Salvador Dalí in Paris an der Leine spazieren? → **Ameisenbär** (Ozelot, Ameisenbären) · Köder: Gürteltier, Leopard, Krokodil, Hummer (mittel; Wikipedia: Salvador Dalí)
 
-## Alltag, Marken & Kultur (`alltag`, 118 Fragen: 26 leicht, 78 mittel, 14 schwer)
+## Alltag, Marken & Kultur (`alltag`, 116 Fragen: 26 leicht, 76 mittel, 14 schwer)
 
-**Unsicher:** `bl-al-0025`, `bl-al-0036`, `bl-al-0055`, `bl-al-0100`, `bl-al-0102`, `bl-al-0103`, `bl-al-0104`
-
-- `bl-al-0025` Wonach ist der Klebstoff „Uhu“ benannt? → **nach dem Vogel** (Eule, Uhu-Vogel, dem Uhu) · Köder: Uhland, nach dem Gründer, Ulmer Hut, nach einem Ausruf (mittel; Wikipedia: UHU (Klebstoff)) ⚠ unsicher
-- `bl-al-0036` Wie heißt das kleine Plastiktischchen in der Mitte von Pizzakartons? → **Pizzatischchen** (Pizza-Saver, Pizzahalter, Pizzaständer, Pizzatisch) · Köder: Käseanker, Deckelstütze, Belaghalter, Kartonbock (mittel; Wikipedia: Pizza-Saver) ⚠ unsicher
-- `bl-al-0055` Was bedeutet „Ikebana“ wörtlich? → **lebende Blumen** (Blumen am Leben erhalten, lebendige Blumen) · Köder: Blumenweg, Gesteckkunst, stille Blüte, Gartenfrieden (schwer; Wikipedia: Ikebana) ⚠ unsicher
-- `bl-al-0100` Wer soll der Legende nach 1853 die Kartoffelchips erfunden haben? → **George Crum** (Crum) · Köder: George Lay, Herman Lay, Pringle, Jack Daniels (schwer; Wikipedia: Kartoffelchips) ⚠ unsicher
-- `bl-al-0102` Was bedeutet „Nickel“ im Wort „Pumpernickel“ nach verbreiteter Deutung? → **Kerl** (Bursche, Wicht, Nikolaus) · Köder: Münze, Metall, Brötchen, Kirche (schwer; Duden online) ⚠ unsicher
-- `bl-al-0103` In welcher Stadt wurde der Döner im Brot nach verbreiteter Darstellung erstmals verkauft? → **Berlin** · Köder: Istanbul, Stuttgart, Köln, Hamburg (mittel; Wikipedia: Döner Kebab) ⚠ unsicher
-- `bl-al-0104` Woraus besteht klassischer Gummibärchen-Glanz? → **Bienenwachs** (Wachs, Carnaubawachs) · Köder: Zuckersirup, Speiseöl, Lack, Gelatine (mittel; Haribo) ⚠ unsicher
 - `bl-al-0001` Nach wem ist die Funktechnik „Bluetooth“ benannt? → **Harald Blauzahn** (König Harald Blauzahn, Harald Gormsson, Blauzahn, dänischer König) · Köder: blauer Zahnpasta, Wikingerschiff, Hund des Erfinders, blaues Funklicht (leicht; Bluetooth SIG)
 - `bl-al-0002` Was war 1995 der erste Artikel, der bei eBay verkauft wurde? → **defekter Laserpointer** (Laserpointer, kaputter Laserpointer) · Köder: gebrauchter Toaster, Pez-Spender, Baseballkarte, Taschenrechner (mittel; Wikipedia: eBay)
 - `bl-al-0003` Welches Produkt wurde 1974 als erstes per Barcode an einer Kasse gescannt? → **Kaugummi** (Wrigley's Kaugummi, Kaugummipackung, Juicy Fruit) · Köder: Cornflakes, Coca-Cola, Zigaretten, Ketchup (mittel; Wikipedia: European Article Number)
@@ -382,7 +383,6 @@ Insgesamt 459 Fragen in 4 Paketen.
 - `bl-al-0007` Woraus waren früher die Borsten von Zahnbürsten? → **Schweineborsten** (Borsten, Wildschweinborsten, Tierhaar) · Köder: Pferdehaar, Stroh, Gänsefedern, Kokosfasern (mittel; Wikipedia: Zahnbürste)
 - `bl-al-0008` Als was wurde Luftpolsterfolie ursprünglich entwickelt? → **Tapete** (3D-Tapete, Wandtapete) · Köder: Isolierung, Badematte, Gewächshausdach, Duschvorhang (mittel; Wikipedia: Luftpolsterfolie)
 - `bl-al-0009` Als was wurde die Spielknete Play-Doh ursprünglich verkauft? → **Tapetenreiniger** (Reiniger, Reinigungsknete, Tapetenputzmittel) · Köder: Fensterkitt, Brotteig, Dichtmasse, Modellierton (mittel; Wikipedia: Play-Doh)
-- `bl-al-0010` In welchem Land wurde die Limonade Fanta erfunden? → **Deutschland** · Köder: USA, Italien, Brasilien, Spanien (mittel; Wikipedia: Fanta)
 - `bl-al-0011` Wofür steht der Markenname „Haribo“? → **Hans Riegel Bonn** (Hans Riegel aus Bonn) · Köder: Hans Riegel Bochum, Harald Ribbeck Bonn, Haselnuss Ribisel Bonbon, Harte Riegel Bonn (leicht; Wikipedia: Haribo)
 - `bl-al-0012` Wofür steht der Name „Hanuta“? → **Haselnusstafel** · Köder: Hansa Nuss Tafel, Hanf und Nuss, Haselnuss Tag, Hanseatische Nuss (mittel; Wikipedia: Hanuta)
 - `bl-al-0013` Nach wem ist das Klebeband „Tesa“ benannt? → **Elsa Tesmer** (einer Sekretärin, Tesmer, Elsa) · Köder: Theodor Sauer, Teresa Beiersdorf, Tessin, Testamenten-Sachbearbeiterin (mittel; Wikipedia: Tesa (Marke))
@@ -397,6 +397,7 @@ Insgesamt 459 Fragen in 4 Paketen.
 - `bl-al-0022` Wofür steht „Edeka“ ursprünglich? → **Kolonialwarenhändler-Genossenschaft** (Kolonialwarenhändler, E.d.K., Einkaufsgenossenschaft) · Köder: Erste Deutsche Kaufhalle, Einzelhandel Deutscher Kaufleute, Ernährung des Kaisers, Echt Deutscher Kaufmann (mittel; Wikipedia: Edeka)
 - `bl-al-0023` Wofür steht der Name „Aldi“? → **Albrecht Diskont** (Albrecht-Discount) · Köder: Alles Discount, Albert Dietrich, Allgemeiner Discounter, Aldinger (leicht; Wikipedia: Aldi)
 - `bl-al-0024` Wofür steht der Name „Tchibo“? → **Tchilinghiryan und Bohne** (Tchilinghiryan Bohne, Tchilinghiryan) · Köder: Tschechische Bohne, Teehaus Chibo, Tee Chili Bohne, Tchaikowsky Bohne (schwer; Wikipedia: Tchibo)
+- `bl-al-0025` Wonach ist der Klebstoff „Uhu“ benannt? → **nach dem Vogel** (Eule, Uhu-Vogel, dem Uhu) · Köder: Uhland, nach dem Gründer, Ulmer Hut, nach einem Ausruf (mittel; Wikipedia: UHU (Klebstoff))
 - `bl-al-0026` Woraus setzt sich der Name des Mundwassers „Odol“ zusammen? → **Zahn und Öl** (odous und oleum, Zahn, Zahnöl) · Köder: Ode und Dolde, Odor und Lösung, Oder und Dollar, Ohne Dolch (schwer; Wikipedia: Odol)
 - `bl-al-0027` Nach wem ist der Leibniz-Keks benannt? → **Gottfried Wilhelm Leibniz** (Leibniz, dem Philosophen Leibniz) · Köder: dem Bäckermeister Leibniz, dem Hannoveraner Bürgermeister, der Stadt Leibnitz, Hermann Bahlsens Hund (leicht; Bahlsen)
 - `bl-al-0028` Wie viele Zähne hat ein Butterkeks von Leibniz? → **52** (zweiundfünfzig) · Köder: 48, 36, 60, 44 (mittel; Bahlsen)
@@ -407,7 +408,8 @@ Insgesamt 459 Fragen in 4 Paketen.
 - `bl-al-0033` Wer erfand 1949 in Berlin die Currywurst? → **Herta Heuwer** (Heuwer) · Köder: Hertha Wurst, Erich Curry, Max Bratfisch, Grete Wurstel (mittel; Wikipedia: Currywurst)
 - `bl-al-0034` Woraus bestand die asiatische Soße, aus der Ketchup wurde? → **Fisch** (Fischsoße, Fischsud, fermentierter Fisch) · Köder: Tomaten, Pilzen, Sojabohnen, Pflaumen (mittel; Wikipedia: Ketchup)
 - `bl-al-0035` Wie heißt der aufgeblähte Rand einer neapolitanischen Pizza? → **Cornicione** (Kornicione) · Köder: Crostino, Bordino, Gonfiato, Corona (schwer; Wikipedia: Pizza Napoletana)
-- `bl-al-0037` Wofür war die kleine Tasche vorne rechts in Jeans ursprünglich gedacht? → **Taschenuhr** (Uhr, Uhrentasche, Uhren) · Köder: Münzen, Feuerzeug, Kondome, Patronen (leicht; Levi Strauss & Co.)
+- `bl-al-0036` Wie heißt das kleine Plastiktischchen in der Mitte von Pizzakartons? → **Pizzatischchen** (Pizza-Saver, Pizzahalter, Pizzaständer, Pizzatisch) · Köder: Käseanker, Deckelstütze, Belaghalter, Kartonbock (mittel; Wikipedia: Pizza-Saver)
+- `bl-al-0037` Wofür war die kleine Tasche vorne rechts in Jeans ursprünglich gedacht? → **Taschenuhr** (Uhr, Uhrentasche, Uhren) · Köder: Münzen, Feuerzeug, Kondome, Schlüssel (leicht; Levi Strauss & Co.)
 - `bl-al-0038` Warum haben viele Kugelschreiberkappen ein Loch? → **Erstickungsschutz** (gegen Ersticken, damit man nicht erstickt, Luftloch) · Köder: Druckausgleich, Tinte trocknen, zum Aufhängen, Materialersparnis (mittel; BIC)
 - `bl-al-0039` Wofür ist das kleine Loch in Flugzeugfenstern? → **Druckausgleich** (Druck, Luftdruckausgleich, Entlüftung) · Köder: Notluft, Antibeschlag-Heizung, Lautsprecher, Kamera (mittel; Boeing)
 - `bl-al-0040` Wofür sind die kleinen Erhebungen auf den Tasten F und J? → **Orientierung** (Zehnfingersystem, Tasten ertasten, Blindschreiben, zum Ertasten) · Köder: Stabilität, Wasserablauf, Fabrikationsfehler, Beleuchtung (leicht; Wikipedia: Tastatur)
@@ -420,12 +422,12 @@ Insgesamt 459 Fragen in 4 Paketen.
 - `bl-al-0047` Was bedeutet „Vermicelli“ wörtlich? → **Würmchen** (kleine Würmer, Würmer) · Köder: Fädchen, Haare, Engelshaar, Federchen (mittel; Wikipedia: Vermicelli)
 - `bl-al-0048` Was bedeutet „Linguine“ wörtlich? → **Zünglein** (kleine Zungen, Zungen) · Köder: Bänder, Streifen, Federn, Fäden (mittel; Wikipedia: Linguine)
 - `bl-al-0049` Was bedeutet „Orecchiette“ wörtlich? → **Öhrchen** (kleine Ohren, Ohren) · Köder: Muscheln, Schälchen, Hütchen, Knöpfe (mittel; Wikipedia: Orecchiette)
-- `bl-al-0050` Was bedeutet „Penne“ wörtlich? → **Federn** (Schreibfedern, Federkiele, Feder) · Köder: Röhren, Stifte, Schilf, Kanonen (mittel; Wikipedia: Penne)
+- `bl-al-0050` Was bedeutet „Penne“ wörtlich? → **Federn** (Schreibfedern, Federkiele, Feder) · Köder: Röhren, Stifte, Schilf, Stäbchen (mittel; Wikipedia: Penne)
 - `bl-al-0051` Was bedeutet „Croissant“ auf Französisch wörtlich? → **wachsend** (zunehmend, Halbmond, Mondsichel, zunehmender Mond) · Köder: gebogen, Hörnchen, Butterteig, Frühstück (mittel; Wikipedia: Croissant)
 - `bl-al-0052` Was bedeutet „Karaoke“ wörtlich? → **leeres Orchester** (leer und Orchester, Orchester ohne Sänger) · Köder: singende Stimme, Mikrofonspaß, freies Lied, lauter Abend (mittel; Wikipedia: Karaoke)
 - `bl-al-0053` Woraus setzt sich das japanische Wort „Emoji“ zusammen? → **Bild und Schriftzeichen** (Bild Schriftzeichen, Bildzeichen) · Köder: Gefühl und Zeichen, Emotion und Ich, Gesicht und Bild, Lächeln und Schrift (mittel; Wikipedia: Emoji)
 - `bl-al-0054` Was bedeutet „Bonsai“ wörtlich? → **Baum in der Schale** (Pflanze in der Schale, Schalenpflanze, Schalenbaum) · Köder: kleiner Baum, alter Baum, geduldiger Gärtner, Zwergwald (mittel; Wikipedia: Bonsai)
-- `bl-al-0056` Was bedeutet „Kamikaze“ wörtlich? → **göttlicher Wind** (Götterwind, Wind der Götter) · Köder: heiliges Feuer, letzter Flug, fallender Stern, stiller Tod (mittel; Wikipedia: Kamikaze)
+- `bl-al-0055` Was bedeutet „Ikebana“ wörtlich? → **lebende Blumen** (Blumen am Leben erhalten, lebendige Blumen) · Köder: Blumenweg, Gesteckkunst, stille Blüte, Gartenfrieden (schwer; Wikipedia: Ikebana)
 - `bl-al-0057` Was bedeutete das persische Wort, aus dem „Kiosk“ wurde? → **Gartenpavillon** (Pavillon, Gartenhaus, Palast) · Köder: Zeitungsstand, Marktbude, Ladentheke, Wachhaus (mittel; Duden online)
 - `bl-al-0058` Was bedeutet das Wort „Pyjama“ ursprünglich? → **Beinkleid** (Beinbekleidung, Hose, Beingewand) · Köder: Schlafkleid, Nachthemd, Seidenstoff, Morgenmantel (mittel; Duden online)
 - `bl-al-0059` Was bedeutete das Hindi-Wort, aus dem „Shampoo“ wurde? → **massieren** (Massage, kneten, drücken) · Köder: waschen, schäumen, duften, Seife (mittel; Duden online)
@@ -459,8 +461,8 @@ Insgesamt 459 Fragen in 4 Paketen.
 - `bl-al-0087` Wie heißt die Schneeeule von Harry Potter? → **Hedwig** · Köder: Errol, Krätze, Hermes, Pigwidgeon (leicht; J. K. Rowling)
 - `bl-al-0088` Wie heißt das Schiff von Kapitän Nemo? → **Nautilus** · Köder: Poseidon, Neptun, Hispaniola, Pequod (mittel; Jules Verne)
 - `bl-al-0089` Wie heißt das Pferd von Don Quijote? → **Rosinante** (Rocinante) · Köder: Dulcinea, Babieca, Bucephalus, Sancho (mittel; Miguel de Cervantes)
-- `bl-al-0090` Wie heißt Winnetous Pferd? → **Iltschi** · Köder: Hatatitla, Wind, Schwarzer Blitz, Silberbüchse (mittel; Karl May)
-- `bl-al-0091` Wie heißt Old Shatterhands Pferd? → **Hatatitla** · Köder: Iltschi, Henrystutzen, Blitz, Rih (schwer; Karl May)
+- `bl-al-0090` Wie heißt Winnetous Pferd? → **Iltschi** · Köder: Hatatitla, Wind, Schwarzer Blitz, Silberpfeil (mittel; Karl May)
+- `bl-al-0091` Wie heißt Old Shatterhands Pferd? → **Hatatitla** · Köder: Iltschi, Sturmwind, Blitz, Rih (schwer; Karl May)
 - `bl-al-0092` Wie heißt der Hund in den Lucky-Luke-Comics? → **Rantanplan** · Köder: Jolly Jumper, Bello, Dalton, Struppi (mittel; Morris (Lucky Luke))
 - `bl-al-0093` Wie heißt Wickies Vater? → **Halvar** · Köder: Snorre, Faxe, Ylvi, Tjure (mittel; Runer Jonsson (Wickie))
 - `bl-al-0094` Wie heißt der Grashüpfer in „Die Biene Maja“? → **Flip** · Köder: Willi, Kurt, Thekla, Max (mittel; Waldemar Bonsels (Die Biene Maja))
@@ -469,7 +471,11 @@ Insgesamt 459 Fragen in 4 Paketen.
 - `bl-al-0097` Wie heißt der Kater von Pettersson? → **Findus** · Köder: Garfield, Mikesch, Tom, Kasimir (leicht; Sven Nordqvist)
 - `bl-al-0098` Wer schuf den kleinen Maulwurf aus dem Fernsehen? → **Zdeněk Miler** (Miler) · Köder: Václav Havel, Karel Gott, Jiří Trnka, Hans Fischer (schwer; Wikipedia: Der kleine Maulwurf)
 - `bl-al-0099` Wie heißt Sherlock Holmes' Vermieterin? → **Mrs. Hudson** (Hudson, Frau Hudson) · Köder: Mrs. Watson, Mrs. Baker, Miss Marple, Mrs. Moriarty (mittel; Arthur Conan Doyle)
+- `bl-al-0100` Wer soll der Legende nach 1853 die Kartoffelchips erfunden haben? → **George Crum** (Crum) · Köder: George Lay, Herman Lay, Pringle, Jack Daniels (schwer; Wikipedia: Kartoffelchips)
 - `bl-al-0101` Woher hat der Hamburger seinen Namen? → **von der Stadt Hamburg** (Hamburg, Stadt Hamburg) · Köder: Ham (Schinken), Erfinder Hamburger, Burgerkette, amerikanische Stadt Hamburg (leicht; Wikipedia: Hamburger)
+- `bl-al-0102` Was bedeutet „Nickel“ im Wort „Pumpernickel“ nach verbreiteter Deutung? → **Kerl** (Bursche, Wicht, Nikolaus) · Köder: Münze, Metall, Brötchen, Kirche (schwer; Duden online)
+- `bl-al-0103` In welcher Stadt wurde der Döner im Brot nach verbreiteter Darstellung erstmals verkauft? → **Berlin** · Köder: Istanbul, Stuttgart, Köln, Hamburg (mittel; Wikipedia: Döner Kebab)
+- `bl-al-0104` Woraus besteht klassischer Gummibärchen-Glanz? → **Bienenwachs** (Wachs, Carnaubawachs) · Köder: Zuckersirup, Speiseöl, Lack, Gelatine (mittel; Haribo)
 - `bl-al-0105` Welche Farbe hat die Mitte einer Zielscheibe beim Bogenschießen? → **gelb** (Gold, golden) · Köder: rot, schwarz, weiß, blau (mittel; World Archery)
 - `bl-al-0106` Wie heißt die Mitte einer Dartscheibe? → **Bullseye** (Bull) · Köder: Treffer, Kernpunkt, Mittelauge, Zehner (leicht; Wikipedia: Darts)
 - `bl-al-0107` Wie heißt beim Golf ein Loch, das mit zwei Schlägen unter Par gespielt wird? → **Eagle** (Adler) · Köder: Birdie, Albatros, Falcon, Condor (mittel; Wikipedia: Golf)

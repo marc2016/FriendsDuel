@@ -2,25 +2,8 @@
   "pack": "geschichte",
   "name": "Geschichte & Kurioses",
   "language": "de",
-  "reviewed": false,
+  "reviewed": true,
   "questions": [
-    {
-      "id": "bl-ge-0001",
-      "question": "Welches Tier wurde 1386 in Falaise wegen Mordes vor Gericht gestellt und hingerichtet?",
-      "answer": "Schwein",
-      "variants": [
-        "Sau",
-        "Mutterschwein"
-      ],
-      "decoys": [
-        "Hund",
-        "Ziege",
-        "Wolf",
-        "Hahn"
-      ],
-      "source": "Wikipedia: Tierprozess",
-      "difficulty": "mittel"
-    },
     {
       "id": "bl-ge-0002",
       "question": "Woraus bestanden George Washingtons Zahnprothesen nicht, obwohl es oft behauptet wird?",
@@ -33,40 +16,6 @@
         "Kuhzähnen"
       ],
       "source": "Mount Vernon (George Washington's Teeth)",
-      "difficulty": "mittel"
-    },
-    {
-      "id": "bl-ge-0003",
-      "question": "Gegen welche Tiere führte die australische Armee 1932 einen „Krieg“?",
-      "answer": "Emus",
-      "variants": [
-        "Emu"
-      ],
-      "decoys": [
-        "Kängurus",
-        "Kaninchen",
-        "Krokodile",
-        "Dingos"
-      ],
-      "source": "Wikipedia: Emu-Krieg",
-      "difficulty": "mittel"
-    },
-    {
-      "id": "bl-ge-0004",
-      "question": "Was ließ Kaiser Caligula angeblich zum Konsul ernennen?",
-      "answer": "sein Pferd",
-      "variants": [
-        "Pferd",
-        "Incitatus",
-        "Lieblingspferd"
-      ],
-      "decoys": [
-        "seinen Hund",
-        "seine Schwester",
-        "seinen Koch",
-        "einen Sklaven"
-      ],
-      "source": "Sueton, Caligula 55",
       "difficulty": "mittel"
     },
     {
@@ -89,25 +38,6 @@
       "difficulty": "mittel"
     },
     {
-      "id": "bl-ge-0006",
-      "question": "Welchen Vogel ließ Mao Zedong ab 1958 massenhaft jagen?",
-      "answer": "Spatz",
-      "variants": [
-        "Spatzen",
-        "Sperling",
-        "Sperlinge",
-        "Feldsperling"
-      ],
-      "decoys": [
-        "Krähe",
-        "Taube",
-        "Elster",
-        "Möwe"
-      ],
-      "source": "Wikipedia: Kampagne zur Ausrottung der vier Plagen",
-      "difficulty": "mittel"
-    },
-    {
       "id": "bl-ge-0007",
       "question": "Was konnten 1518 in Straßburg Hunderte Menschen tagelang nicht mehr aufhören zu tun?",
       "answer": "tanzen",
@@ -121,41 +51,6 @@
         "beten"
       ],
       "source": "Wikipedia: Tanzwut von 1518",
-      "difficulty": "mittel"
-    },
-    {
-      "id": "bl-ge-0008",
-      "question": "Was überflutete 1814 eine Londoner Straße und tötete acht Menschen?",
-      "answer": "Bier",
-      "variants": [
-        "Porter",
-        "Bierflut"
-      ],
-      "decoys": [
-        "Gin",
-        "Milch",
-        "Melasse",
-        "Abwasser"
-      ],
-      "source": "Wikipedia: Londoner Bierflut",
-      "difficulty": "mittel"
-    },
-    {
-      "id": "bl-ge-0009",
-      "question": "Welche klebrige Flut tötete 1919 in Boston 21 Menschen?",
-      "answer": "Melasse",
-      "variants": [
-        "Zuckerrohrmelasse",
-        "Sirup",
-        "Zuckersirup"
-      ],
-      "decoys": [
-        "Honig",
-        "Teer",
-        "Ahornsirup",
-        "Karamell"
-      ],
-      "source": "Wikipedia: Melasseflut von Boston",
       "difficulty": "mittel"
     },
     {
@@ -174,37 +69,6 @@
         "Spinnen"
       ],
       "source": "Wikipedia: Tiere in der Raumfahrt",
-      "difficulty": "mittel"
-    },
-    {
-      "id": "bl-ge-0011",
-      "question": "Wie hieß das Lieblingspferd Napoleons?",
-      "answer": "Marengo",
-      "variants": [],
-      "decoys": [
-        "Austerlitz",
-        "Bonaparte",
-        "Jena",
-        "Vendôme"
-      ],
-      "source": "Wikipedia: Marengo (Pferd)",
-      "difficulty": "mittel"
-    },
-    {
-      "id": "bl-ge-0012",
-      "question": "Wie hieß das Pferd Alexanders des Großen?",
-      "answer": "Bukephalos",
-      "variants": [
-        "Bucephalus",
-        "Bukephalas"
-      ],
-      "decoys": [
-        "Pegasos",
-        "Argos",
-        "Xanthos",
-        "Megalos"
-      ],
-      "source": "Wikipedia: Bukephalos",
       "difficulty": "mittel"
     },
     {
@@ -309,23 +173,6 @@
       "difficulty": "mittel"
     },
     {
-      "id": "bl-ge-0019",
-      "question": "Wofür wurde Al Capone 1931 verurteilt?",
-      "answer": "Steuerhinterziehung",
-      "variants": [
-        "Steuerbetrug",
-        "Steuern"
-      ],
-      "decoys": [
-        "Mord",
-        "Schmuggel",
-        "Bestechung",
-        "Glücksspiel"
-      ],
-      "source": "Wikipedia: Al Capone",
-      "difficulty": "leicht"
-    },
-    {
       "id": "bl-ge-0020",
       "question": "Was besteuerte Zar Peter der Große bei Männern?",
       "answer": "Bärte",
@@ -391,8 +238,7 @@
         "Gemälde"
       ],
       "source": "Wikipedia: Tapete",
-      "difficulty": "schwer",
-      "uncertain": true
+      "difficulty": "schwer"
     },
     {
       "id": "bl-ge-0024",
@@ -500,42 +346,6 @@
       ],
       "source": "Wikipedia: Schandmantel",
       "difficulty": "schwer"
-    },
-    {
-      "id": "bl-ge-0030",
-      "question": "Was steckte in der Schnabelmaske der Pestärzte?",
-      "answer": "Kräuter",
-      "variants": [
-        "Duftstoffe",
-        "Gewürze",
-        "Essigschwamm",
-        "Duftkräuter"
-      ],
-      "decoys": [
-        "Watte",
-        "Schnaps",
-        "Asche",
-        "Tabak"
-      ],
-      "source": "Wikipedia: Pestarzt",
-      "difficulty": "mittel"
-    },
-    {
-      "id": "bl-ge-0031",
-      "question": "Welches Tier rettete der Sage nach 390 v. Chr. das Kapitol in Rom?",
-      "answer": "Gänse",
-      "variants": [
-        "Gans",
-        "Kapitolinische Gänse"
-      ],
-      "decoys": [
-        "Hunde",
-        "Wölfe",
-        "Hühner",
-        "Pferde"
-      ],
-      "source": "Livius, Ab urbe condita V",
-      "difficulty": "leicht"
     },
     {
       "id": "bl-ge-0032",
@@ -971,58 +781,6 @@
       "difficulty": "mittel"
     },
     {
-      "id": "bl-ge-0057",
-      "question": "Wie viele Ehefrauen hatte Heinrich VIII.?",
-      "answer": "sechs",
-      "variants": [
-        "6"
-      ],
-      "decoys": [
-        "vier",
-        "fünf",
-        "sieben",
-        "acht"
-      ],
-      "source": "Wikipedia: Heinrich VIII. (England)",
-      "difficulty": "leicht"
-    },
-    {
-      "id": "bl-ge-0058",
-      "question": "Mit welchem Arm hatte Kaiser Wilhelm II. seit seiner Geburt Probleme?",
-      "answer": "links",
-      "variants": [
-        "linken Arm",
-        "linker Arm",
-        "der linke"
-      ],
-      "decoys": [
-        "rechts",
-        "mit beiden",
-        "mit keinem",
-        "dem Schwertarm"
-      ],
-      "source": "Wikipedia: Wilhelm II. (Deutsches Reich)",
-      "difficulty": "mittel"
-    },
-    {
-      "id": "bl-ge-0059",
-      "question": "Wie lange dauerte der Britisch-Sansibarische Krieg 1896 ungefähr?",
-      "answer": "38 Minuten",
-      "variants": [
-        "40 Minuten",
-        "45 Minuten",
-        "eine Dreiviertelstunde"
-      ],
-      "decoys": [
-        "3 Tage",
-        "6 Stunden",
-        "2 Wochen",
-        "12 Minuten"
-      ],
-      "source": "Wikipedia: Britisch-Sansibarischer Krieg",
-      "difficulty": "mittel"
-    },
-    {
       "id": "bl-ge-0060",
       "question": "Woher stammt das Wort „Salär“ ursprünglich?",
       "answer": "Salz",
@@ -1181,8 +939,7 @@
         "schwarz"
       ],
       "source": "Wikipedia: Briefkasten",
-      "difficulty": "mittel",
-      "uncertain": true
+      "difficulty": "mittel"
     },
     {
       "id": "bl-ge-0070",
@@ -1265,90 +1022,6 @@
       "difficulty": "schwer"
     },
     {
-      "id": "bl-ge-0075",
-      "question": "Welchen militärischen Rang erhielt der Bär Wojtek in der polnischen Armee?",
-      "answer": "Gefreiter",
-      "variants": [
-        "Korporal",
-        "Unteroffizier"
-      ],
-      "decoys": [
-        "General",
-        "Leutnant",
-        "Feldwebel",
-        "Major"
-      ],
-      "source": "Wikipedia: Wojtek (Bär)",
-      "difficulty": "schwer",
-      "uncertain": true
-    },
-    {
-      "id": "bl-ge-0076",
-      "question": "Was transportierte der Bär Wojtek im Zweiten Weltkrieg für seine Einheit?",
-      "answer": "Munition",
-      "variants": [
-        "Granaten",
-        "Munitionskisten"
-      ],
-      "decoys": [
-        "Verwundete",
-        "Briefe",
-        "Holz",
-        "Wasser"
-      ],
-      "source": "Wikipedia: Wojtek (Bär)",
-      "difficulty": "mittel"
-    },
-    {
-      "id": "bl-ge-0077",
-      "question": "Wie hieß die Brieftaube, die im Ersten Weltkrieg Hunderte US-Soldaten rettete?",
-      "answer": "Cher Ami",
-      "variants": [],
-      "decoys": [
-        "Ma Chérie",
-        "Liberty",
-        "Blanchette",
-        "Petit Pierre"
-      ],
-      "source": "Wikipedia: Cher Ami",
-      "difficulty": "schwer"
-    },
-    {
-      "id": "bl-ge-0078",
-      "question": "Welches Tier wurde 1859 im „Schweinekrieg“ zwischen USA und Großbritannien erschossen?",
-      "answer": "Schwein",
-      "variants": [
-        "Eber"
-      ],
-      "decoys": [
-        "Kuh",
-        "Pferd",
-        "Hund",
-        "Schaf"
-      ],
-      "source": "Wikipedia: Schweinekonflikt",
-      "difficulty": "mittel"
-    },
-    {
-      "id": "bl-ge-0079",
-      "question": "Wie viele Todesopfer forderte der „Schweinekonflikt“ von 1859?",
-      "answer": "keines",
-      "variants": [
-        "null",
-        "0",
-        "nur das Schwein",
-        "keine"
-      ],
-      "decoys": [
-        "zwölf",
-        "drei",
-        "über hundert",
-        "zwei"
-      ],
-      "source": "Wikipedia: Schweinekonflikt",
-      "difficulty": "mittel"
-    },
-    {
       "id": "bl-ge-0080",
       "question": "Was bewachten die Gänse der „Gänsewache“ in einer schottischen Whiskybrennerei?",
       "answer": "Whisky",
@@ -1364,8 +1037,7 @@
         "Kirchen"
       ],
       "source": "Wikipedia: Ballantine's",
-      "difficulty": "schwer",
-      "uncertain": true
+      "difficulty": "schwer"
     },
     {
       "id": "bl-ge-0081",
@@ -1383,8 +1055,7 @@
         "Liebeskummer"
       ],
       "source": "Wikipedia: Ketchup",
-      "difficulty": "schwer",
-      "uncertain": true
+      "difficulty": "schwer"
     },
     {
       "id": "bl-ge-0082",
@@ -1431,24 +1102,6 @@
         "Silberpagode"
       ],
       "source": "Wikipedia: Flagge Kambodschas",
-      "difficulty": "mittel"
-    },
-    {
-      "id": "bl-ge-0085",
-      "question": "Welche Waffe ist auf der Flagge von Mosambik abgebildet?",
-      "answer": "Kalaschnikow",
-      "variants": [
-        "AK-47",
-        "Gewehr",
-        "Sturmgewehr"
-      ],
-      "decoys": [
-        "Speer",
-        "Säbel",
-        "Pfeil und Bogen",
-        "Machete"
-      ],
-      "source": "Wikipedia: Flagge Mosambiks",
       "difficulty": "mittel"
     },
     {
@@ -1652,39 +1305,6 @@
         "Joseph Haydn"
       ],
       "source": "Wikipedia: Kaffeekantate",
-      "difficulty": "mittel"
-    },
-    {
-      "id": "bl-ge-0099",
-      "question": "Welchen Beruf hatte Wilhelm Voigt, der „Hauptmann von Köpenick“?",
-      "answer": "Schuster",
-      "variants": [
-        "Schuhmacher"
-      ],
-      "decoys": [
-        "Schneider",
-        "Bäcker",
-        "Schlosser",
-        "Barbier"
-      ],
-      "source": "Wikipedia: Wilhelm Voigt",
-      "difficulty": "mittel"
-    },
-    {
-      "id": "bl-ge-0100",
-      "question": "Was erbeutete der „Hauptmann von Köpenick“ 1906 im Rathaus?",
-      "answer": "Stadtkasse",
-      "variants": [
-        "Kasse",
-        "Geld"
-      ],
-      "decoys": [
-        "Pässe",
-        "Stadtsiegel",
-        "Bürgermeisterkette",
-        "Uniformen"
-      ],
-      "source": "Wikipedia: Köpenickiade",
       "difficulty": "mittel"
     },
     {

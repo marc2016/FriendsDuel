@@ -2,7 +2,7 @@
   "pack": "alltag",
   "name": "Alltag, Marken & Kultur",
   "language": "de",
-  "reviewed": false,
+  "reviewed": true,
   "questions": [
     {
       "id": "bl-al-0001",
@@ -163,20 +163,6 @@
         "Modellierton"
       ],
       "source": "Wikipedia: Play-Doh",
-      "difficulty": "mittel"
-    },
-    {
-      "id": "bl-al-0010",
-      "question": "In welchem Land wurde die Limonade Fanta erfunden?",
-      "answer": "Deutschland",
-      "variants": [],
-      "decoys": [
-        "USA",
-        "Italien",
-        "Brasilien",
-        "Spanien"
-      ],
-      "source": "Wikipedia: Fanta",
       "difficulty": "mittel"
     },
     {
@@ -433,8 +419,7 @@
         "nach einem Ausruf"
       ],
       "source": "Wikipedia: UHU (Klebstoff)",
-      "difficulty": "mittel",
-      "uncertain": true
+      "difficulty": "mittel"
     },
     {
       "id": "bl-al-0026",
@@ -624,8 +609,7 @@
         "Kartonbock"
       ],
       "source": "Wikipedia: Pizza-Saver",
-      "difficulty": "mittel",
-      "uncertain": true
+      "difficulty": "mittel"
     },
     {
       "id": "bl-al-0037",
@@ -640,7 +624,7 @@
         "Münzen",
         "Feuerzeug",
         "Kondome",
-        "Patronen"
+        "Schlüssel"
       ],
       "source": "Levi Strauss & Co.",
       "difficulty": "leicht"
@@ -870,7 +854,7 @@
         "Röhren",
         "Stifte",
         "Schilf",
-        "Kanonen"
+        "Stäbchen"
       ],
       "source": "Wikipedia: Penne",
       "difficulty": "mittel"
@@ -961,25 +945,7 @@
         "Gartenfrieden"
       ],
       "source": "Wikipedia: Ikebana",
-      "difficulty": "schwer",
-      "uncertain": true
-    },
-    {
-      "id": "bl-al-0056",
-      "question": "Was bedeutet „Kamikaze“ wörtlich?",
-      "answer": "göttlicher Wind",
-      "variants": [
-        "Götterwind",
-        "Wind der Götter"
-      ],
-      "decoys": [
-        "heiliges Feuer",
-        "letzter Flug",
-        "fallender Stern",
-        "stiller Tod"
-      ],
-      "source": "Wikipedia: Kamikaze",
-      "difficulty": "mittel"
+      "difficulty": "schwer"
     },
     {
       "id": "bl-al-0057",
@@ -1518,7 +1484,7 @@
         "Hatatitla",
         "Wind",
         "Schwarzer Blitz",
-        "Silberbüchse"
+        "Silberpfeil"
       ],
       "source": "Karl May",
       "difficulty": "mittel"
@@ -1530,7 +1496,7 @@
       "variants": [],
       "decoys": [
         "Iltschi",
-        "Henrystutzen",
+        "Sturmwind",
         "Blitz",
         "Rih"
       ],
@@ -1671,8 +1637,7 @@
         "Jack Daniels"
       ],
       "source": "Wikipedia: Kartoffelchips",
-      "difficulty": "schwer",
-      "uncertain": true
+      "difficulty": "schwer"
     },
     {
       "id": "bl-al-0101",
@@ -1707,8 +1672,7 @@
         "Kirche"
       ],
       "source": "Duden online",
-      "difficulty": "schwer",
-      "uncertain": true
+      "difficulty": "schwer"
     },
     {
       "id": "bl-al-0103",
@@ -1722,8 +1686,7 @@
         "Hamburg"
       ],
       "source": "Wikipedia: Döner Kebab",
-      "difficulty": "mittel",
-      "uncertain": true
+      "difficulty": "mittel"
     },
     {
       "id": "bl-al-0104",
@@ -1740,8 +1703,7 @@
         "Gelatine"
       ],
       "source": "Haribo",
-      "difficulty": "mittel",
-      "uncertain": true
+      "difficulty": "mittel"
     },
     {
       "id": "bl-al-0105",

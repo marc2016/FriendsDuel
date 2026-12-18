@@ -2,7 +2,7 @@
   "pack": "natur",
   "name": "Tiere, Pflanzen & Körper",
   "language": "de",
-  "reviewed": false,
+  "reviewed": true,
   "questions": [
     {
       "id": "bl-na-0001",
@@ -74,7 +74,7 @@
       "answer": "Petrichor",
       "variants": [],
       "decoys": [
-        "Geosmin",
+        "Regenhauch",
         "Ozonduft",
         "Pluviol",
         "Terrarom"
@@ -135,22 +135,6 @@
         "Saftdrüsen"
       ],
       "source": "Wikipedia: Erdbeeren",
-      "difficulty": "mittel"
-    },
-    {
-      "id": "bl-na-0009",
-      "question": "Wie nennt man eine Gruppe von Krähen im Englischen, wörtlich übersetzt?",
-      "answer": "Mord",
-      "variants": [
-        "Mörder"
-      ],
-      "decoys": [
-        "Versammlung",
-        "Gericht",
-        "Rat",
-        "Bande"
-      ],
-      "source": "Oxford English Dictionary (murder)",
       "difficulty": "mittel"
     },
     {
@@ -1324,8 +1308,7 @@
       "answer": "Aas",
       "variants": [
         "verwesendes Fleisch",
-        "Verwesung",
-        "Leichen"
+        "Verwesung"
       ],
       "decoys": [
         "Vanille",
@@ -1392,8 +1375,7 @@
       "answer": "Kapstachelbeere",
       "variants": [
         "Andenbeere",
-        "Lampionfrucht",
-        "Judenkirsche"
+        "Lampionfrucht"
       ],
       "decoys": [
         "Goldbeere des Nils",
@@ -1464,7 +1446,7 @@
       "decoys": [
         "Taille",
         "Rumpf",
-        "Mittelleib",
+        "Hüfte",
         "Gaster"
       ],
       "source": "Wikipedia: Insekten",
@@ -1866,22 +1848,6 @@
       ],
       "source": "Wikipedia: Romanesco",
       "difficulty": "leicht"
-    },
-    {
-      "id": "bl-na-0113",
-      "question": "Was bedeutet das japanische Wort „Tsunami“ wörtlich?",
-      "answer": "Hafenwelle",
-      "variants": [
-        "Welle im Hafen"
-      ],
-      "decoys": [
-        "Todeswelle",
-        "Wasserwand",
-        "Meeresbeben",
-        "Riesenwoge"
-      ],
-      "source": "Duden online",
-      "difficulty": "mittel"
     }
   ]
 }

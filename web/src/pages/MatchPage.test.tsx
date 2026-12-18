@@ -29,6 +29,13 @@ vi.mock('@/rounds/roundTypes', async (importOriginal) => {
         SpectatorView: () => null,
         answerField: { placeholder: 'Name der Kathedrale', maxLength: 80 },
       },
+      numberRound: {
+        summary: () => '',
+        SettingsFields: () => null,
+        PhoneView: () => null,
+        SpectatorView: () => null,
+        answerField: { placeholder: 'Deine Schätzung', maxLength: 13, kind: 'number' },
+      },
     },
   }
 })
@@ -238,6 +245,39 @@ describe('MatchPage', () => {
     renderMatch({ room: seenBy(withAllowedActions(annaMayAnswer, []), 'Ben') })
 
     expect(screen.queryByRole('textbox', { name: 'Antwort' })).toBeNull()
+  })
+
+  it('offers a number field when the round type asks for one and sends the digits', async () => {
+    const user = userEvent.setup()
+    const onAct = vi.fn()
+    const room = seenBy(
+      withAllowedActions(
+        withRound({
+          roundType: 'numberRound',
+          atTurn: ['Anna'],
+          everyoneAtTurn: false,
+          content: {},
+        }),
+        ['ANSWER'],
+      ),
+      'Anna',
+    )
+    renderMatch({ room, onAct })
+    const field = screen.getByRole('textbox', { name: 'Antwort' })
+    expect(field).toHaveAttribute('inputmode', 'numeric')
+    expect(field).toHaveAttribute('placeholder', 'Deine Schätzung')
+
+    await user.type(field, '2400000')
+    expect(field).toHaveValue('2.400.000')
+    await user.click(screen.getByRole('button', { name: 'Abschicken' }))
+
+    expect(onAct).toHaveBeenCalledExactlyOnceWith('ANSWER', { text: '2400000' })
+  })
+
+  it('keeps a text field for a round type that asks for none', () => {
+    renderMatch({ room: annaMayAnswer() })
+
+    expect(screen.getByRole('textbox', { name: 'Antwort' })).not.toHaveAttribute('inputmode')
   })
 
   it('sends the typed answer as an action in the round', async () => {

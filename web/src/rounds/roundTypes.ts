@@ -46,7 +46,10 @@ export type AvatarCue = {
 
 export type AnswerFieldSettings = {
   placeholder: string
+  /** In a number field: the most digits, without the points between them. */
   maxLength: number
+  /** 'number' asks for a number field: digit keyboard, points between thousands while typing. */
+  kind?: 'text' | 'number'
 }
 
 export const DEFAULT_ANSWER_FIELD: AnswerFieldSettings = {

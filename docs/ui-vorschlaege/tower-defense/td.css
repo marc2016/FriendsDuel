@@ -1,0 +1,77 @@
+/* Entwurf Turmverteidigung (#4) – baut auf ../pixel/pixel.css auf */
+
+/* ===================== TV ===================== */
+.td-row { position: absolute; top: 150px; left: 40px; right: 40px; bottom: 24px; display: flex; justify-content: space-between; align-items: flex-start; }
+.td-lane { width: 384px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.td-plate { width: 372px; display: flex; align-items: center; gap: 14px; padding: 6px 16px; }
+.td-lane.red .td-plate { --bg: var(--red); --hi: var(--red-hi); --lo: var(--red-lo); }
+.td-lane.blue .td-plate { --bg: var(--blue); --hi: var(--blue-hi); --lo: var(--blue-lo); }
+.td-name { font-family: var(--display); font-size: 24px; color: var(--white); text-shadow: 4px 4px 0 var(--ink); }
+.td-field { position: relative; padding: 0; --bg: var(--ink); line-height: 0; }
+.td-lane.red .td-field { --c: var(--red); }
+.td-lane.blue .td-field { --c: var(--blue); }
+.td-foot { width: 372px; display: flex; justify-content: space-between; align-items: center; font-family: var(--display); font-size: 22px; color: var(--yellow); text-shadow: 3px 3px 0 var(--ink); }
+.td-coins { display: flex; align-items: center; gap: 10px; }
+.td-coins i, .td-ph-coins i { display: inline-block; width: 18px; height: 18px; background: var(--yellow); box-shadow: inset 3px 3px 0 #fff0a0, inset -3px -3px 0 var(--yellow-lo), 0 0 0 3px var(--ink); }
+.td-breaks { font-family: var(--hud); color: var(--grey); letter-spacing: 2px; font-size: 26px; text-shadow: none; display: flex; align-items: center; gap: 12px; }
+.td-breaks em { font-style: normal; font-family: var(--display); color: var(--green); font-size: 22px; letter-spacing: 0; text-shadow: 3px 3px 0 var(--ink); }
+.td-vs { font-family: var(--hud); font-size: 26px; color: var(--grey); letter-spacing: 2px; margin-top: -6px; }
+.td-vs b { font-weight: 400; color: var(--white); }
+.td-lane.red .td-vs b { color: var(--blue-hi); } .td-lane.blue .td-vs b { color: var(--red-hi); }
+.td-pop { position: absolute; left: 66%; bottom: 30px; font-family: var(--display); font-size: 30px; color: var(--green); text-shadow: 4px 4px 0 var(--ink); }
+.td-lane.dim .td-field, .td-lane.dim .td-plate { opacity: 0.45; }
+
+.td-mid { width: 300px; display: flex; flex-direction: column; gap: 28px; padding-top: 6px; }
+.td-score { padding: 18px 16px 14px; display: flex; flex-direction: column; align-items: center; gap: 8px; --c: var(--yellow); --bg: #1b1240; }
+.td-score-row { display: flex; align-items: center; gap: 20px; font-family: var(--display); font-size: 64px; text-shadow: 6px 6px 0 var(--ink); }
+.td-score-row b { font-weight: 400; } .td-score-row .r { color: var(--red); } .td-score-row .b { color: var(--blue); }
+.td-score-row span { color: var(--white); font-size: 40px; }
+.td-score-teams { width: 100%; display: flex; justify-content: space-around; font-family: var(--display); font-size: 14px; }
+.td-score-teams .r { color: var(--red-hi); } .td-score-teams .b { color: var(--blue-hi); }
+.td-clock { padding: 14px 16px; display: flex; flex-direction: column; align-items: center; gap: 8px; --bg: #120b2a; --hi: #2a1f55; --lo: #000; }
+.td-clock b { font-family: var(--display); font-weight: 400; font-size: 44px; color: var(--yellow); text-shadow: 4px 4px 0 var(--ink); }
+.td-clock .segs i { width: 10px; }
+.td-legend { padding: 16px; display: flex; flex-direction: column; gap: 16px; --bg: #120b2a; --hi: #2a1f55; --lo: #000; }
+.td-leg { display: flex; align-items: center; gap: 12px; }
+.td-leg .ic { display: flex; flex-wrap: wrap; gap: 2px; width: 48px; flex: none; justify-content: center; }
+.td-leg b { display: block; font-family: var(--display); font-weight: 400; font-size: 14px; color: var(--white); }
+.td-leg small { font-family: var(--hud); font-size: 22px; color: var(--grey); }
+
+.td-end { position: absolute; inset: 0; display: grid; place-items: center; z-index: 5; background: rgb(11 7 22 / 0.45); }
+.td-end-card { padding: 36px 70px 32px; display: flex; flex-direction: column; align-items: center; gap: 18px; --u: 8px; --c: var(--yellow); --bg: #1b1240f2; }
+.td-end-title { font-family: var(--display); font-size: 60px; color: var(--blue); text-shadow: 6px 6px 0 var(--ink), 10px 10px 0 var(--blue-lo); }
+.td-end-score { display: flex; gap: 24px; font-family: var(--display); font-size: 80px; text-shadow: 6px 6px 0 var(--ink); }
+.td-end-score b { font-weight: 400; } .td-end-score .r { color: var(--red); } .td-end-score .b { color: var(--blue); } .td-end-score span { color: var(--white); }
+.td-end-sub { font-size: 34px; } .td-end-sub b { font-family: var(--display); font-weight: 400; font-size: 26px; color: var(--ink); background: var(--yellow); padding: 6px 10px; }
+.td-end-best { display: flex; align-items: center; gap: 14px; font-size: 30px; color: var(--grey); }
+.td-end-best b { color: var(--white); font-family: var(--display); font-weight: 400; font-size: 22px; }
+
+/* ===================== Handy ===================== */
+.td-ph-top { display: flex; gap: 12px; }
+.td-ph-time { display: grid; place-items: center; padding: 0 12px; --bg: var(--ink); }
+.td-ph-time b { font-family: var(--display); font-weight: 400; font-size: 16px; color: var(--yellow); }
+.td-ph-main { display: flex; gap: 14px; align-items: flex-start; margin-top: 4px; }
+.td-ph-field { padding: 0; line-height: 0; --bg: var(--ink); --c: var(--red); }
+.td-ph-side { flex: 1; display: flex; flex-direction: column; gap: 14px; align-items: stretch; }
+.td-ph-coins { padding: 10px 6px 8px; display: flex; flex-direction: column; align-items: center; gap: 6px; --c: var(--yellow); --bg: #1b1240; }
+.td-ph-coins span { font-family: var(--display); font-size: 8px; color: var(--grey); }
+.td-ph-coins b { font-family: var(--display); font-weight: 400; font-size: 20px; color: var(--yellow); display: flex; align-items: center; gap: 8px; text-shadow: 2px 2px 0 var(--ink); }
+.td-ph-coins i { width: 12px; height: 12px; box-shadow: inset 2px 2px 0 #fff0a0, inset -2px -2px 0 var(--yellow-lo), 0 0 0 2px var(--ink); }
+.td-ph-coins small { font-family: var(--hud); font-size: 17px; color: var(--green); }
+.td-ph-foe { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.td-ph-foe span { font-family: var(--display); font-size: 8px; color: var(--blue-hi); }
+.td-ph-mini { padding: 0; line-height: 0; --bg: var(--ink); --c: var(--blue); }
+.td-ph-foe small { font-family: var(--hud); font-size: 17px; color: var(--grey); text-align: center; }
+.td-ph-hint { text-align: center; font-size: 18px; font-weight: 700; color: var(--white); margin-top: 6px; }
+.td-ph-hint b { color: #ff8fc8; }
+.td-ph-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 2px; }
+.td-btn { border: 0; padding: 8px 4px 6px; display: flex; flex-direction: column; align-items: center; gap: 5px; color: var(--white); --bg: var(--tile); --hi: var(--tile-hi); --lo: var(--tile-lo); font: inherit; }
+.td-btn b { font-family: var(--display); font-weight: 400; font-size: 9px; }
+.td-btn em { font-style: normal; font-family: var(--display); font-size: 11px; color: var(--ink); background: var(--yellow); padding: 3px 5px; }
+.td-btn.on { --c: var(--yellow); --bg: #3d2d7a; }
+.td-btn.atk { --bg: #b8186a; --hi: #ff6fb5; --lo: #5c0a33; }
+.td-btn.press { --c: var(--white); }
+.td-ph-confirm { display: grid; grid-template-columns: 1fr 1.4fr; gap: 12px; margin-top: 2px; }
+.td-ph-confirm button { border: 0; padding: 10px 4px; font-family: var(--display); font-size: 10px; color: var(--white); }
+.td-ph-confirm .no { --bg: #2a1f55; --hi: #3d2d7a; --lo: #140c30; }
+.td-ph-confirm .yes { --bg: var(--green); --hi: #a6f5c3; --lo: #157a3a; color: var(--ink); }

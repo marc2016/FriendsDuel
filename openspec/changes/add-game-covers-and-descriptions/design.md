@@ -4,7 +4,7 @@
 
 Seit dieser Spec gilt nur noch der Pixel-Look (#85), und es sind acht Spiele registriert. Die Umsetzung weicht deshalb in Einzelheiten ab, die Anforderungen bleiben:
 
-- **Pixel-Stil:** Rahmen mit eckigen Kanten und heller Oberkante wie die Tafeln des Looks, Schriftzug und Serienzeichen in „Press Start 2P“ statt Saira Condensed. Die Karte bricht lange Namen in zwei Zeilen um, damit sie bei 64 Pixel lesbar bleibt.
+- **Pixel-Stil:** Rahmen mit eckigen Kanten und heller Oberkante wie die Tafeln des Looks, Schriftzug und Serienzeichen in einer eigenen 5 × 7-Pixelschrift (`web/src/components/pixelFont.ts`) als SVG-Pfade statt Saira Condensed; Text über dem Motiv ließ die axe-Kontrastprüfung scheitern, der Name steht als `aria-label` am Cover. Die Karte bricht lange Namen in zwei Zeilen um, damit sie bei 64 Pixel lesbar bleibt.
 - **Motive aus Pixelrastern:** Jedes Motiv ist ein 16 × 16-Raster (die Icon-Entwürfe aus #81, für die Testrunde ein neuer Buzzer mit Schraubenschlüssel) auf einem Hintergrund aus Pixelstrahlen, Sternen und einer gestuften Raute. `scripts/covers/covers.cjs` schreibt daraus `portrait.svg` und `wide.svg`; ein neues Spiel braucht ein Raster und drei Farben.
 - **Alle acht Spiele** (Testrunde, Umfragebrett, Filmplakate, Schätzduell, Wer bin ich?, Undercover, Mehrheit gewinnt, Stadt, Land, Fluss) bekommen Cover und die Texte aus der Spec `game-presentation`.
 - Der Server-Test heißt `EveryGameIsPresentedAcceptanceTest`.

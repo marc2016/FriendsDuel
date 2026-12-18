@@ -60,6 +60,7 @@ import de.friendsduel.protocol.SiteSettingsView;
 import de.friendsduel.protocol.SkipRound;
 import de.friendsduel.protocol.StartMatch;
 import de.friendsduel.protocol.StartNextRound;
+import de.friendsduel.protocol.SwitchMusicQuiz;
 import de.friendsduel.protocol.SwitchTestRound;
 import de.friendsduel.protocol.WatchRoom;
 import de.friendsduel.room.Avatar;
@@ -459,6 +460,11 @@ class RoomSocketHandler extends TextWebSocketHandler {
         siteSettings.switchTestRound(switchTestRound.enabled());
         replyWithSiteSettings(session);
       }
+      case SwitchMusicQuiz switchMusicQuiz -> {
+        siteAdmins.require(session);
+        siteSettings.switchMusicQuiz(switchMusicQuiz.enabled());
+        replyWithSiteSettings(session);
+      }
       case ShowLeaderboard showLeaderboard -> {
         accountSessions.requireSignedIn(session);
         participants.reply(session, StatsProjection.leaderboardViewOf(evenings.leaderboard()));
@@ -509,7 +515,9 @@ class RoomSocketHandler extends TextWebSocketHandler {
     participants.reply(
         session,
         new SiteSettingsView(
-            siteSettings.tmdbApiKey().isPresent(), siteSettings.testRoundEnabled()));
+            siteSettings.tmdbApiKey().isPresent(),
+            siteSettings.testRoundEnabled(),
+            siteSettings.musicQuizEnabled()));
   }
 
   private void replyWithProfileOf(WebSocketSession session, Account account) {
@@ -692,8 +700,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
                   room.code(),
                   () ->
                       changeRoundIfDue(
-                          room.code(),
-                          due -> due.withBotMoveIfDue(turn.bot(), clock.instant())));
+                          room.code(), due -> due.withBotMoveIfDue(turn.bot(), clock.instant())));
             });
       }
     }

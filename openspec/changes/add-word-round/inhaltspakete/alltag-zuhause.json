@@ -2,7 +2,7 @@
   "pack": "alltag-zuhause",
   "name": "Alltag & Zuhause",
   "language": "de",
-  "reviewed": false,
+  "reviewed": true,
   "categories": [
     {
       "id": "slf-az-haushalt",
@@ -24,8 +24,7 @@
             {
               "id": "slf-az-haushalt-0002",
               "text": "Abtropfsieb",
-              "likely": false,
-              "uncertain": true
+              "likely": false
             },
             {
               "id": "slf-az-haushalt-0003",
@@ -49,8 +48,8 @@
               "likely": true
             },
             {
-              "id": "slf-az-haushalt-0006",
-              "text": "Bettdecke",
+              "id": "slf-az-haushalt-0132",
+              "text": "Bett",
               "likely": true
             },
             {
@@ -79,10 +78,19 @@
               "likely": false
             },
             {
+              "id": "slf-az-haushalt-0006",
+              "text": "Bettdecke",
+              "likely": false
+            },
+            {
+              "id": "slf-az-haushalt-0133",
+              "text": "Bild",
+              "likely": false
+            },
+            {
               "id": "slf-az-haushalt-0012",
               "text": "Blumenvase",
-              "likely": false,
-              "uncertain": true
+              "likely": false
             },
             {
               "id": "slf-az-haushalt-0013",
@@ -100,6 +108,11 @@
               "likely": false
             },
             {
+              "id": "slf-az-haushalt-0134",
+              "text": "Bücherregal",
+              "likely": false
+            },
+            {
               "id": "slf-az-haushalt-0016",
               "text": "Bügelbrett",
               "likely": false
@@ -108,12 +121,17 @@
         },
         {
           "letter": "D",
-          "difficulty": "schwer",
+          "difficulty": "mittel",
           "answers": [
             {
               "id": "slf-az-haushalt-0017",
               "text": "Dosenöffner",
               "likely": true
+            },
+            {
+              "id": "slf-az-haushalt-0135",
+              "text": "Decke",
+              "likely": false
             },
             {
               "id": "slf-az-haushalt-0018",
@@ -123,6 +141,11 @@
             {
               "id": "slf-az-haushalt-0019",
               "text": "Dunstabzugshaube",
+              "likely": false
+            },
+            {
+              "id": "slf-az-haushalt-0136",
+              "text": "Dusche",
               "likely": false
             },
             {
@@ -152,10 +175,17 @@
               "likely": false
             },
             {
+              "id": "slf-az-haushalt-0137",
+              "text": "Eieruhr",
+              "likely": false
+            },
+            {
               "id": "slf-az-haushalt-0024",
-              "text": "Eiswürfelbehälter",
-              "likely": false,
-              "uncertain": true
+              "text": "Eiswürfelform",
+              "variants": [
+                "Eiswürfelbehälter"
+              ],
+              "likely": false
             },
             {
               "id": "slf-az-haushalt-0025",
@@ -182,10 +212,9 @@
               "likely": true
             },
             {
-              "id": "slf-az-haushalt-0028",
-              "text": "Fensterputzer",
-              "likely": false,
-              "uncertain": true
+              "id": "slf-az-haushalt-0138",
+              "text": "Fernbedienung",
+              "likely": false
             },
             {
               "id": "slf-az-haushalt-0029",
@@ -234,8 +263,18 @@
               "likely": false
             },
             {
+              "id": "slf-az-haushalt-0139",
+              "text": "Geschirr",
+              "likely": false
+            },
+            {
               "id": "slf-az-haushalt-0037",
               "text": "Geschirrspüler",
+              "likely": false
+            },
+            {
+              "id": "slf-az-haushalt-0140",
+              "text": "Geschirrtuch",
               "likely": false
             },
             {
@@ -267,12 +306,16 @@
             {
               "id": "slf-az-haushalt-0042",
               "text": "Hängematte",
-              "likely": false,
-              "uncertain": true
+              "likely": false
             },
             {
               "id": "slf-az-haushalt-0043",
               "text": "Handfeger",
+              "likely": false
+            },
+            {
+              "id": "slf-az-haushalt-0141",
+              "text": "Handmixer",
               "likely": false
             },
             {
@@ -287,28 +330,35 @@
           "difficulty": "zu wenig",
           "answers": [
             {
-              "id": "slf-az-haushalt-0045",
-              "text": "Isomatte",
-              "likely": true,
-              "uncertain": true
-            },
-            {
               "id": "slf-az-haushalt-0046",
               "text": "Insektenspray",
-              "likely": false,
-              "uncertain": true
+              "likely": false
+            },
+            {
+              "id": "slf-az-haushalt-0126",
+              "text": "Isolierkanne",
+              "likely": false
             }
           ]
         },
         {
           "letter": "J",
-          "difficulty": "zu wenig",
+          "difficulty": "schwer",
           "answers": [
             {
               "id": "slf-az-haushalt-0047",
               "text": "Joghurtbereiter",
-              "likely": true,
-              "uncertain": true
+              "likely": true
+            },
+            {
+              "id": "slf-az-haushalt-0127",
+              "text": "Jalousie",
+              "likely": false
+            },
+            {
+              "id": "slf-az-haushalt-0128",
+              "text": "Jutebeutel",
+              "likely": false
             }
           ]
         },
@@ -354,6 +404,11 @@
             {
               "id": "slf-az-haushalt-0055",
               "text": "Klobürste",
+              "likely": false
+            },
+            {
+              "id": "slf-az-haushalt-0142",
+              "text": "Kochlöffel",
               "likely": false
             },
             {
@@ -439,6 +494,11 @@
               "likely": false
             },
             {
+              "id": "slf-az-haushalt-0143",
+              "text": "Mörser",
+              "likely": false
+            },
+            {
               "id": "slf-az-haushalt-0070",
               "text": "Müllbeutel",
               "likely": false
@@ -468,12 +528,17 @@
               "id": "slf-az-haushalt-0074",
               "text": "Nähmaschine",
               "likely": false
+            },
+            {
+              "id": "slf-az-haushalt-0144",
+              "text": "Nagelschere",
+              "likely": false
             }
           ]
         },
         {
           "letter": "O",
-          "difficulty": "zu wenig",
+          "difficulty": "schwer",
           "answers": [
             {
               "id": "slf-az-haushalt-0075",
@@ -481,8 +546,18 @@
               "likely": true
             },
             {
+              "id": "slf-az-haushalt-0129",
+              "text": "Obstschale",
+              "likely": false
+            },
+            {
               "id": "slf-az-haushalt-0076",
               "text": "Ofenhandschuh",
+              "likely": false
+            },
+            {
+              "id": "slf-az-haushalt-0130",
+              "text": "Ohrensessel",
               "likely": false
             }
           ]
@@ -502,6 +577,11 @@
               "likely": false
             },
             {
+              "id": "slf-az-haushalt-0145",
+              "text": "Pfannenwender",
+              "likely": false
+            },
+            {
               "id": "slf-az-haushalt-0079",
               "text": "Pfeffermühle",
               "likely": false
@@ -509,8 +589,7 @@
             {
               "id": "slf-az-haushalt-0080",
               "text": "Pinsel",
-              "likely": false,
-              "uncertain": true
+              "likely": false
             },
             {
               "id": "slf-az-haushalt-0081",
@@ -531,6 +610,11 @@
             {
               "id": "slf-az-haushalt-0083",
               "text": "Rasierer",
+              "likely": false
+            },
+            {
+              "id": "slf-az-haushalt-0146",
+              "text": "Regal",
               "likely": false
             },
             {
@@ -555,11 +639,6 @@
           "difficulty": "leicht",
           "answers": [
             {
-              "id": "slf-az-haushalt-0087",
-              "text": "Schere",
-              "likely": true
-            },
-            {
               "id": "slf-az-haushalt-0088",
               "text": "Sofa",
               "likely": true
@@ -575,8 +654,18 @@
               "likely": true
             },
             {
+              "id": "slf-az-haushalt-0147",
+              "text": "Stuhl",
+              "likely": true
+            },
+            {
               "id": "slf-az-haushalt-0091",
               "text": "Salzstreuer",
+              "likely": false
+            },
+            {
+              "id": "slf-az-haushalt-0087",
+              "text": "Schere",
               "likely": false
             },
             {
@@ -587,6 +676,11 @@
             {
               "id": "slf-az-haushalt-0093",
               "text": "Schrank",
+              "likely": false
+            },
+            {
+              "id": "slf-az-haushalt-0148",
+              "text": "Schublade",
               "likely": false
             },
             {
@@ -623,7 +717,7 @@
         },
         {
           "letter": "T",
-          "difficulty": "mittel",
+          "difficulty": "leicht",
           "answers": [
             {
               "id": "slf-az-haushalt-0100",
@@ -639,6 +733,11 @@
               "id": "slf-az-haushalt-0102",
               "text": "Toaster",
               "likely": true
+            },
+            {
+              "id": "slf-az-haushalt-0149",
+              "text": "Tablett",
+              "likely": false
             },
             {
               "id": "slf-az-haushalt-0103",
@@ -674,12 +773,17 @@
         },
         {
           "letter": "U",
-          "difficulty": "zu wenig",
+          "difficulty": "schwer",
           "answers": [
             {
               "id": "slf-az-haushalt-0109",
               "text": "Uhr",
               "likely": true
+            },
+            {
+              "id": "slf-az-haushalt-0131",
+              "text": "Übertopf",
+              "likely": false
             },
             {
               "id": "slf-az-haushalt-0110",
@@ -705,6 +809,11 @@
             {
               "id": "slf-az-haushalt-0113",
               "text": "Vorhang",
+              "likely": false
+            },
+            {
+              "id": "slf-az-haushalt-0150",
+              "text": "Vorratsdose",
               "likely": false
             }
           ]
@@ -757,7 +866,7 @@
         },
         {
           "letter": "Z",
-          "difficulty": "schwer",
+          "difficulty": "mittel",
           "answers": [
             {
               "id": "slf-az-haushalt-0122",
@@ -770,10 +879,14 @@
               "likely": false
             },
             {
+              "id": "slf-az-haushalt-0151",
+              "text": "Zahnputzbecher",
+              "likely": false
+            },
+            {
               "id": "slf-az-haushalt-0124",
               "text": "Zange",
-              "likely": false,
-              "uncertain": true
+              "likely": false
             },
             {
               "id": "slf-az-haushalt-0125",
@@ -791,7 +904,7 @@
       "letters": [
         {
           "letter": "A",
-          "difficulty": "schwer",
+          "difficulty": "mittel",
           "answers": [
             {
               "id": "slf-az-kleidung-0001",
@@ -811,6 +924,11 @@
             {
               "id": "slf-az-kleidung-0004",
               "text": "Armbanduhr",
+              "likely": false
+            },
+            {
+              "id": "slf-az-kleidung-0102",
+              "text": "Armreif",
               "likely": false
             }
           ]
@@ -876,44 +994,56 @@
               "likely": true
             },
             {
-              "id": "slf-az-kleidung-0015",
-              "text": "Damenschuh",
-              "likely": false,
-              "uncertain": true
+              "id": "slf-az-kleidung-0096",
+              "text": "Diadem",
+              "likely": false
             },
             {
               "id": "slf-az-kleidung-0016",
               "text": "Dirndl",
+              "likely": false
+            },
+            {
+              "id": "slf-az-kleidung-0095",
+              "text": "Dufflecoat",
               "likely": false
             }
           ]
         },
         {
           "letter": "E",
-          "difficulty": "zu wenig",
+          "difficulty": "schwer",
           "answers": [
             {
               "id": "slf-az-kleidung-0017",
               "text": "Einteiler",
-              "likely": true,
-              "uncertain": true
+              "likely": true
             },
             {
               "id": "slf-az-kleidung-0018",
               "text": "Ehering",
-              "likely": false,
-              "uncertain": true
+              "likely": false
+            },
+            {
+              "id": "slf-az-kleidung-0097",
+              "text": "Espadrilles",
+              "likely": false
             }
           ]
         },
         {
           "letter": "F",
-          "difficulty": "schwer",
+          "difficulty": "mittel",
           "answers": [
             {
               "id": "slf-az-kleidung-0019",
               "text": "Fleecejacke",
               "likely": true
+            },
+            {
+              "id": "slf-az-kleidung-0103",
+              "text": "Fäustlinge",
+              "likely": false
             },
             {
               "id": "slf-az-kleidung-0020",
@@ -923,9 +1053,6 @@
             {
               "id": "slf-az-kleidung-0021",
               "text": "Flip-Flops",
-              "variants": [
-                "Flipflops"
-              ],
               "likely": false
             },
             {
@@ -953,12 +1080,17 @@
               "id": "slf-az-kleidung-0025",
               "text": "Gamaschen",
               "likely": false
+            },
+            {
+              "id": "slf-az-kleidung-0104",
+              "text": "Gürteltasche",
+              "likely": false
             }
           ]
         },
         {
           "letter": "H",
-          "difficulty": "mittel",
+          "difficulty": "leicht",
           "answers": [
             {
               "id": "slf-az-kleidung-0026",
@@ -996,6 +1128,11 @@
               "variants": [
                 "Handschuh"
               ],
+              "likely": false
+            },
+            {
+              "id": "slf-az-kleidung-0105",
+              "text": "Handtasche",
               "likely": false
             },
             {
@@ -1048,6 +1185,9 @@
             {
               "id": "slf-az-kleidung-0039",
               "text": "Kappe",
+              "variants": [
+                "Käppi"
+              ],
               "likely": true
             },
             {
@@ -1059,12 +1199,6 @@
               "id": "slf-az-kleidung-0041",
               "text": "Krawatte",
               "likely": true
-            },
-            {
-              "id": "slf-az-kleidung-0042",
-              "text": "Käppi",
-              "likely": false,
-              "uncertain": true
             },
             {
               "id": "slf-az-kleidung-0043",
@@ -1079,6 +1213,11 @@
             {
               "id": "slf-az-kleidung-0045",
               "text": "Kniestrümpfe",
+              "likely": false
+            },
+            {
+              "id": "slf-az-kleidung-0106",
+              "text": "Kopftuch",
               "likely": false
             },
             {
@@ -1103,6 +1242,11 @@
               "likely": false
             },
             {
+              "id": "slf-az-kleidung-0107",
+              "text": "Lederjacke",
+              "likely": false
+            },
+            {
               "id": "slf-az-kleidung-0049",
               "text": "Leggings",
               "likely": false
@@ -1111,7 +1255,7 @@
         },
         {
           "letter": "M",
-          "difficulty": "schwer",
+          "difficulty": "mittel",
           "answers": [
             {
               "id": "slf-az-kleidung-0050",
@@ -1122,6 +1266,11 @@
               "id": "slf-az-kleidung-0051",
               "text": "Mütze",
               "likely": true
+            },
+            {
+              "id": "slf-az-kleidung-0108",
+              "text": "Manschettenknöpfe",
+              "likely": false
             },
             {
               "id": "slf-az-kleidung-0052",
@@ -1137,7 +1286,7 @@
         },
         {
           "letter": "N",
-          "difficulty": "zu wenig",
+          "difficulty": "schwer",
           "answers": [
             {
               "id": "slf-az-kleidung-0054",
@@ -1145,16 +1294,23 @@
               "likely": true
             },
             {
+              "id": "slf-az-kleidung-0098",
+              "text": "Negligé",
+              "variants": [
+                "Negligee"
+              ],
+              "likely": false
+            },
+            {
               "id": "slf-az-kleidung-0055",
               "text": "Nylonstrumpfhose",
-              "likely": false,
-              "uncertain": true
+              "likely": false
             }
           ]
         },
         {
           "letter": "O",
-          "difficulty": "zu wenig",
+          "difficulty": "schwer",
           "answers": [
             {
               "id": "slf-az-kleidung-0056",
@@ -1163,6 +1319,11 @@
                 "Ohrring"
               ],
               "likely": true
+            },
+            {
+              "id": "slf-az-kleidung-0099",
+              "text": "Oberhemd",
+              "likely": false
             },
             {
               "id": "slf-az-kleidung-0057",
@@ -1194,6 +1355,11 @@
               "likely": false
             },
             {
+              "id": "slf-az-kleidung-0109",
+              "text": "Perlenkette",
+              "likely": false
+            },
+            {
               "id": "slf-az-kleidung-0061",
               "text": "Poloshirt",
               "likely": false
@@ -1212,18 +1378,17 @@
         },
         {
           "letter": "R",
-          "difficulty": "schwer",
+          "difficulty": "mittel",
           "answers": [
+            {
+              "id": "slf-az-kleidung-0067",
+              "text": "Ring",
+              "likely": true
+            },
             {
               "id": "slf-az-kleidung-0064",
               "text": "Rock",
               "likely": true
-            },
-            {
-              "id": "slf-az-kleidung-0065",
-              "text": "Rucksack",
-              "likely": true,
-              "uncertain": true
             },
             {
               "id": "slf-az-kleidung-0066",
@@ -1231,8 +1396,13 @@
               "likely": false
             },
             {
-              "id": "slf-az-kleidung-0067",
-              "text": "Ring",
+              "id": "slf-az-kleidung-0110",
+              "text": "Regenmantel",
+              "likely": false
+            },
+            {
+              "id": "slf-az-kleidung-0065",
+              "text": "Rucksack",
               "likely": false
             }
           ]
@@ -1351,7 +1521,7 @@
         },
         {
           "letter": "U",
-          "difficulty": "zu wenig",
+          "difficulty": "schwer",
           "answers": [
             {
               "id": "slf-az-kleidung-0088",
@@ -1359,8 +1529,18 @@
               "likely": true
             },
             {
+              "id": "slf-az-kleidung-0101",
+              "text": "Uhr",
+              "likely": false
+            },
+            {
               "id": "slf-az-kleidung-0089",
               "text": "Unterhemd",
+              "likely": false
+            },
+            {
+              "id": "slf-az-kleidung-0100",
+              "text": "Unterwäsche",
               "likely": false
             }
           ]
@@ -1514,12 +1694,17 @@
               "id": "slf-az-koerperteil-0017",
               "text": "Dickdarm",
               "likely": false
+            },
+            {
+              "id": "slf-az-koerperteil-0101",
+              "text": "Dünndarm",
+              "likely": false
             }
           ]
         },
         {
           "letter": "E",
-          "difficulty": "zu wenig",
+          "difficulty": "schwer",
           "answers": [
             {
               "id": "slf-az-koerperteil-0018",
@@ -1530,6 +1715,16 @@
               "likely": true
             },
             {
+              "id": "slf-az-koerperteil-0097",
+              "text": "Eckzahn",
+              "likely": false
+            },
+            {
+              "id": "slf-az-koerperteil-0096",
+              "text": "Eierstock",
+              "likely": false
+            },
+            {
               "id": "slf-az-koerperteil-0019",
               "text": "Elle",
               "likely": false
@@ -1538,7 +1733,7 @@
         },
         {
           "letter": "F",
-          "difficulty": "schwer",
+          "difficulty": "mittel",
           "answers": [
             {
               "id": "slf-az-koerperteil-0020",
@@ -1558,6 +1753,11 @@
             {
               "id": "slf-az-koerperteil-0023",
               "text": "Fingernagel",
+              "likely": false
+            },
+            {
+              "id": "slf-az-koerperteil-0102",
+              "text": "Fußgelenk",
               "likely": false
             }
           ]
@@ -1646,15 +1846,25 @@
             {
               "id": "slf-az-koerperteil-0037",
               "text": "Iris",
-              "likely": true,
-              "uncertain": true
+              "likely": true
+            },
+            {
+              "id": "slf-az-koerperteil-0093",
+              "text": "Innenohr",
+              "likely": false
             }
           ]
         },
         {
           "letter": "J",
           "difficulty": "zu wenig",
-          "answers": []
+          "answers": [
+            {
+              "id": "slf-az-koerperteil-0098",
+              "text": "Jochbein",
+              "likely": false
+            }
+          ]
         },
         {
           "letter": "K",
@@ -1730,7 +1940,7 @@
         },
         {
           "letter": "M",
-          "difficulty": "schwer",
+          "difficulty": "mittel",
           "answers": [
             {
               "id": "slf-az-koerperteil-0050",
@@ -1745,6 +1955,11 @@
             {
               "id": "slf-az-koerperteil-0052",
               "text": "Milz",
+              "likely": false
+            },
+            {
+              "id": "slf-az-koerperteil-0103",
+              "text": "Mittelfinger",
               "likely": false
             },
             {
@@ -1829,10 +2044,14 @@
               "likely": true
             },
             {
-              "id": "slf-az-koerperteil-0065",
-              "text": "Puls",
-              "likely": false,
-              "uncertain": true
+              "id": "slf-az-koerperteil-0095",
+              "text": "Pankreas",
+              "likely": false
+            },
+            {
+              "id": "slf-az-koerperteil-0094",
+              "text": "Pobacke",
+              "likely": false
             },
             {
               "id": "slf-az-koerperteil-0066",
@@ -1858,6 +2077,11 @@
             {
               "id": "slf-az-koerperteil-0069",
               "text": "Rippe",
+              "likely": false
+            },
+            {
+              "id": "slf-az-koerperteil-0104",
+              "text": "Rumpf",
               "likely": false
             }
           ]
@@ -1910,12 +2134,22 @@
         },
         {
           "letter": "T",
-          "difficulty": "zu wenig",
+          "difficulty": "schwer",
           "answers": [
             {
               "id": "slf-az-koerperteil-0078",
               "text": "Taille",
               "likely": true
+            },
+            {
+              "id": "slf-az-koerperteil-0099",
+              "text": "Tränendrüse",
+              "likely": false
+            },
+            {
+              "id": "slf-az-koerperteil-0100",
+              "text": "Trizeps",
+              "likely": false
             },
             {
               "id": "slf-az-koerperteil-0079",
@@ -2028,15 +2262,14 @@
           "difficulty": "schwer",
           "answers": [
             {
-              "id": "slf-az-fahrzeug-0001",
-              "text": "Ambulanz",
-              "likely": true,
-              "uncertain": true
-            },
-            {
               "id": "slf-az-fahrzeug-0002",
               "text": "Auto",
               "likely": true
+            },
+            {
+              "id": "slf-az-fahrzeug-0001",
+              "text": "Ambulanz",
+              "likely": false
             },
             {
               "id": "slf-az-fahrzeug-0003",
@@ -2073,12 +2306,6 @@
               "id": "slf-az-fahrzeug-0008",
               "text": "Bahn",
               "likely": false
-            },
-            {
-              "id": "slf-az-fahrzeug-0009",
-              "text": "Bobbycar",
-              "likely": false,
-              "uncertain": true
             },
             {
               "id": "slf-az-fahrzeug-0010",
@@ -2190,6 +2417,11 @@
               "likely": true
             },
             {
+              "id": "slf-az-fahrzeug-0095",
+              "text": "Geländewagen",
+              "likely": false
+            },
+            {
               "id": "slf-az-fahrzeug-0027",
               "text": "Gleitschirm",
               "likely": false
@@ -2218,6 +2450,11 @@
             {
               "id": "slf-az-fahrzeug-0031",
               "text": "Hovercraft",
+              "likely": false
+            },
+            {
+              "id": "slf-az-fahrzeug-0096",
+              "text": "Hundeschlitten",
               "likely": false
             }
           ]
@@ -2264,8 +2501,8 @@
           "difficulty": "mittel",
           "answers": [
             {
-              "id": "slf-az-fahrzeug-0037",
-              "text": "Kran",
+              "id": "slf-az-fahrzeug-0042",
+              "text": "Krankenwagen",
               "likely": true
             },
             {
@@ -2289,12 +2526,6 @@
               "likely": false
             },
             {
-              "id": "slf-az-fahrzeug-0042",
-              "text": "Krankenwagen",
-              "likely": false,
-              "uncertain": true
-            },
-            {
               "id": "slf-az-fahrzeug-0043",
               "text": "Kreuzfahrtschiff",
               "likely": false
@@ -2303,7 +2534,7 @@
         },
         {
           "letter": "L",
-          "difficulty": "schwer",
+          "difficulty": "mittel",
           "answers": [
             {
               "id": "slf-az-fahrzeug-0044",
@@ -2317,6 +2548,11 @@
               "id": "slf-az-fahrzeug-0045",
               "text": "Lokomotive",
               "likely": true
+            },
+            {
+              "id": "slf-az-fahrzeug-0097",
+              "text": "Lieferwagen",
+              "likely": false
             },
             {
               "id": "slf-az-fahrzeug-0046",
@@ -2368,14 +2604,13 @@
             {
               "id": "slf-az-fahrzeug-0053",
               "text": "Nachtzug",
-              "likely": true,
-              "uncertain": true
+              "likely": true
             }
           ]
         },
         {
           "letter": "O",
-          "difficulty": "zu wenig",
+          "difficulty": "schwer",
           "answers": [
             {
               "id": "slf-az-fahrzeug-0054",
@@ -2385,6 +2620,11 @@
             {
               "id": "slf-az-fahrzeug-0055",
               "text": "Omnibus",
+              "likely": false
+            },
+            {
+              "id": "slf-az-fahrzeug-0093",
+              "text": "Ozeandampfer",
               "likely": false
             }
           ]
@@ -2466,15 +2706,14 @@
               "likely": true
             },
             {
-              "id": "slf-az-fahrzeug-0068",
-              "text": "Schlitten",
+              "id": "slf-az-fahrzeug-0098",
+              "text": "Schlauchboot",
               "likely": false
             },
             {
-              "id": "slf-az-fahrzeug-0069",
-              "text": "Schubkarre",
-              "likely": false,
-              "uncertain": true
+              "id": "slf-az-fahrzeug-0068",
+              "text": "Schlitten",
+              "likely": false
             },
             {
               "id": "slf-az-fahrzeug-0070",
@@ -2564,10 +2803,9 @@
               "likely": true
             },
             {
-              "id": "slf-az-fahrzeug-0085",
-              "text": "Ufo",
-              "likely": false,
-              "uncertain": true
+              "id": "slf-az-fahrzeug-0092",
+              "text": "Unimog",
+              "likely": false
             }
           ]
         },
@@ -2578,8 +2816,7 @@
             {
               "id": "slf-az-fahrzeug-0086",
               "text": "Vespa",
-              "likely": true,
-              "uncertain": true
+              "likely": true
             }
           ]
         },
@@ -2606,7 +2843,7 @@
         },
         {
           "letter": "Z",
-          "difficulty": "zu wenig",
+          "difficulty": "schwer",
           "answers": [
             {
               "id": "slf-az-fahrzeug-0090",
@@ -2616,6 +2853,11 @@
             {
               "id": "slf-az-fahrzeug-0091",
               "text": "Zeppelin",
+              "likely": false
+            },
+            {
+              "id": "slf-az-fahrzeug-0094",
+              "text": "Zugmaschine",
               "likely": false
             }
           ]
@@ -2665,8 +2907,7 @@
             {
               "id": "slf-az-werkzeug-0006",
               "text": "Bandschleifer",
-              "likely": false,
-              "uncertain": true
+              "likely": false
             },
             {
               "id": "slf-az-werkzeug-0007",
@@ -2682,31 +2923,38 @@
             {
               "id": "slf-az-werkzeug-0008",
               "text": "Drahtbürste",
-              "likely": true,
-              "uncertain": true
+              "likely": true
+            },
+            {
+              "id": "slf-az-werkzeug-0056",
+              "text": "Drehbank",
+              "likely": false
             },
             {
               "id": "slf-az-werkzeug-0009",
               "text": "Drehmomentschlüssel",
               "likely": false
-            },
-            {
-              "id": "slf-az-werkzeug-0010",
-              "text": "Dübel",
-              "likely": false,
-              "uncertain": true
             }
           ]
         },
         {
           "letter": "E",
-          "difficulty": "zu wenig",
+          "difficulty": "schwer",
           "answers": [
             {
               "id": "slf-az-werkzeug-0011",
               "text": "Eispickel",
-              "likely": true,
-              "uncertain": true
+              "likely": true
+            },
+            {
+              "id": "slf-az-werkzeug-0057",
+              "text": "Eisensäge",
+              "likely": false
+            },
+            {
+              "id": "slf-az-werkzeug-0058",
+              "text": "Erdbohrer",
+              "likely": false
             }
           ]
         },
@@ -2725,6 +2973,11 @@
               "likely": false
             },
             {
+              "id": "slf-az-werkzeug-0067",
+              "text": "Forke",
+              "likely": false
+            },
+            {
               "id": "slf-az-werkzeug-0014",
               "text": "Fuchsschwanz",
               "likely": false
@@ -2733,7 +2986,7 @@
         },
         {
           "letter": "G",
-          "difficulty": "zu wenig",
+          "difficulty": "schwer",
           "answers": [
             {
               "id": "slf-az-werkzeug-0015",
@@ -2743,6 +2996,16 @@
             {
               "id": "slf-az-werkzeug-0016",
               "text": "Gartenschere",
+              "likely": false
+            },
+            {
+              "id": "slf-az-werkzeug-0063",
+              "text": "Glasschneider",
+              "likely": false
+            },
+            {
+              "id": "slf-az-werkzeug-0062",
+              "text": "Gummihammer",
               "likely": false
             }
           ]
@@ -2760,6 +3023,11 @@
               "id": "slf-az-werkzeug-0018",
               "text": "Hobel",
               "likely": true
+            },
+            {
+              "id": "slf-az-werkzeug-0068",
+              "text": "Hacke",
+              "likely": false
             },
             {
               "id": "slf-az-werkzeug-0019",
@@ -2796,7 +3064,7 @@
         },
         {
           "letter": "K",
-          "difficulty": "schwer",
+          "difficulty": "mittel",
           "answers": [
             {
               "id": "slf-az-werkzeug-0023",
@@ -2811,6 +3079,11 @@
             {
               "id": "slf-az-werkzeug-0025",
               "text": "Kettensäge",
+              "likely": false
+            },
+            {
+              "id": "slf-az-werkzeug-0069",
+              "text": "Kombizange",
               "likely": false
             },
             {
@@ -2859,18 +3132,32 @@
               "id": "slf-az-werkzeug-0032",
               "text": "Maulschlüssel",
               "likely": false
+            },
+            {
+              "id": "slf-az-werkzeug-0070",
+              "text": "Metallsäge",
+              "likely": false
             }
           ]
         },
         {
           "letter": "N",
-          "difficulty": "zu wenig",
+          "difficulty": "schwer",
           "answers": [
             {
-              "id": "slf-az-werkzeug-0033",
-              "text": "Nagel",
-              "likely": true,
-              "uncertain": true
+              "id": "slf-az-werkzeug-0059",
+              "text": "Nagelpistole",
+              "likely": true
+            },
+            {
+              "id": "slf-az-werkzeug-0060",
+              "text": "Nageleisen",
+              "likely": false
+            },
+            {
+              "id": "slf-az-werkzeug-0061",
+              "text": "Nietzange",
+              "likely": false
             }
           ]
         },
@@ -2896,8 +3183,7 @@
             {
               "id": "slf-az-werkzeug-0036",
               "text": "Pickel",
-              "likely": false,
-              "uncertain": true
+              "likely": false
             }
           ]
         },
@@ -2909,6 +3195,11 @@
               "id": "slf-az-werkzeug-0037",
               "text": "Rechen",
               "likely": true
+            },
+            {
+              "id": "slf-az-werkzeug-0071",
+              "text": "Rasenmäher",
+              "likely": false
             },
             {
               "id": "slf-az-werkzeug-0038",
@@ -2924,7 +3215,7 @@
         },
         {
           "letter": "S",
-          "difficulty": "mittel",
+          "difficulty": "leicht",
           "answers": [
             {
               "id": "slf-az-werkzeug-0040",
@@ -2955,6 +3246,16 @@
               "likely": false
             },
             {
+              "id": "slf-az-werkzeug-0072",
+              "text": "Schraubstock",
+              "likely": false
+            },
+            {
+              "id": "slf-az-werkzeug-0073",
+              "text": "Schubkarre",
+              "likely": false
+            },
+            {
               "id": "slf-az-werkzeug-0045",
               "text": "Seitenschneider",
               "likely": false
@@ -2978,7 +3279,7 @@
         },
         {
           "letter": "T",
-          "difficulty": "zu wenig",
+          "difficulty": "schwer",
           "answers": [
             {
               "id": "slf-az-werkzeug-0049",
@@ -2988,6 +3289,11 @@
             {
               "id": "slf-az-werkzeug-0050",
               "text": "Teppichmesser",
+              "likely": false
+            },
+            {
+              "id": "slf-az-werkzeug-0064",
+              "text": "Tischkreissäge",
               "likely": false
             }
           ]
@@ -3000,7 +3306,13 @@
         {
           "letter": "V",
           "difficulty": "zu wenig",
-          "answers": []
+          "answers": [
+            {
+              "id": "slf-az-werkzeug-0065",
+              "text": "Vorschlaghammer",
+              "likely": false
+            }
+          ]
         },
         {
           "letter": "W",
@@ -3010,6 +3322,11 @@
               "id": "slf-az-werkzeug-0051",
               "text": "Wasserwaage",
               "likely": true
+            },
+            {
+              "id": "slf-az-werkzeug-0074",
+              "text": "Wagenheber",
+              "likely": false
             },
             {
               "id": "slf-az-werkzeug-0052",
@@ -3025,7 +3342,7 @@
         },
         {
           "letter": "Z",
-          "difficulty": "zu wenig",
+          "difficulty": "schwer",
           "answers": [
             {
               "id": "slf-az-werkzeug-0054",
@@ -3036,6 +3353,11 @@
               "id": "slf-az-werkzeug-0055",
               "text": "Zollstock",
               "likely": true
+            },
+            {
+              "id": "slf-az-werkzeug-0066",
+              "text": "Zirkel",
+              "likely": false
             }
           ]
         }

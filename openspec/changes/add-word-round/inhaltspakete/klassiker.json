@@ -2,7 +2,7 @@
   "pack": "klassiker",
   "name": "Klassiker",
   "language": "de",
-  "reviewed": false,
+  "reviewed": true,
   "categories": [
     {
       "id": "slf-kl-stadt",
@@ -16,6 +16,16 @@
             {
               "id": "slf-kl-stadt-0001",
               "text": "Aachen",
+              "likely": true
+            },
+            {
+              "id": "slf-kl-stadt-0016",
+              "text": "Amsterdam",
+              "likely": true
+            },
+            {
+              "id": "slf-kl-stadt-0029",
+              "text": "Athen",
               "likely": true
             },
             {
@@ -89,11 +99,6 @@
               "likely": false
             },
             {
-              "id": "slf-kl-stadt-0016",
-              "text": "Amsterdam",
-              "likely": false
-            },
-            {
               "id": "slf-kl-stadt-0017",
               "text": "Anchorage",
               "likely": false
@@ -154,11 +159,6 @@
               "likely": false
             },
             {
-              "id": "slf-kl-stadt-0029",
-              "text": "Athen",
-              "likely": false
-            },
-            {
               "id": "slf-kl-stadt-0030",
               "text": "Atlanta",
               "likely": false
@@ -185,13 +185,13 @@
           "difficulty": "leicht",
           "answers": [
             {
-              "id": "slf-kl-stadt-0034",
-              "text": "Berlin",
+              "id": "slf-kl-stadt-0045",
+              "text": "Barcelona",
               "likely": true
             },
             {
-              "id": "slf-kl-stadt-0035",
-              "text": "Bochum",
+              "id": "slf-kl-stadt-0034",
+              "text": "Berlin",
               "likely": true
             },
             {
@@ -240,11 +240,6 @@
             {
               "id": "slf-kl-stadt-0044",
               "text": "Bangkok",
-              "likely": false
-            },
-            {
-              "id": "slf-kl-stadt-0045",
-              "text": "Barcelona",
               "likely": false
             },
             {
@@ -298,6 +293,11 @@
               "likely": false
             },
             {
+              "id": "slf-kl-stadt-0563",
+              "text": "Biel",
+              "likely": false
+            },
+            {
               "id": "slf-kl-stadt-0056",
               "text": "Bielefeld",
               "likely": false
@@ -318,6 +318,11 @@
               "likely": false
             },
             {
+              "id": "slf-kl-stadt-0035",
+              "text": "Bochum",
+              "likely": false
+            },
+            {
               "id": "slf-kl-stadt-0060",
               "text": "Böblingen",
               "likely": false
@@ -325,9 +330,6 @@
             {
               "id": "slf-kl-stadt-0061",
               "text": "Bogotá",
-              "variants": [
-                "Bogota"
-              ],
               "likely": false
             },
             {
@@ -425,6 +427,11 @@
               "id": "slf-kl-stadt-0079",
               "text": "Bukarest",
               "likely": false
+            },
+            {
+              "id": "slf-kl-stadt-0562",
+              "text": "Buxtehude",
+              "likely": false
             }
           ]
         },
@@ -480,11 +487,6 @@
             {
               "id": "slf-kl-stadt-0089",
               "text": "Darmstadt",
-              "likely": false
-            },
-            {
-              "id": "slf-kl-stadt-0090",
-              "text": "Davos",
               "likely": false
             },
             {
@@ -548,6 +550,11 @@
             {
               "id": "slf-kl-stadt-0102",
               "text": "Dinkelsbühl",
+              "likely": false
+            },
+            {
+              "id": "slf-kl-stadt-0569",
+              "text": "Dinslaken",
               "likely": false
             },
             {
@@ -747,9 +754,6 @@
             {
               "id": "slf-kl-stadt-0137",
               "text": "Fès",
-              "variants": [
-                "Fes"
-              ],
               "likely": false
             },
             {
@@ -832,11 +836,6 @@
               "id": "slf-kl-stadt-0152",
               "text": "Göttingen",
               "likely": true
-            },
-            {
-              "id": "slf-kl-stadt-0153",
-              "text": "Garmisch-Partenkirchen",
-              "likely": false
             },
             {
               "id": "slf-kl-stadt-0154",
@@ -993,6 +992,11 @@
               "likely": false
             },
             {
+              "id": "slf-kl-stadt-0567",
+              "text": "Halberstadt",
+              "likely": false
+            },
+            {
               "id": "slf-kl-stadt-0183",
               "text": "Halifax",
               "likely": false
@@ -1003,11 +1007,6 @@
               "variants": [
                 "Halle"
               ],
-              "likely": false
-            },
-            {
-              "id": "slf-kl-stadt-0185",
-              "text": "Hallstatt",
               "likely": false
             },
             {
@@ -1122,6 +1121,16 @@
               "likely": true
             },
             {
+              "id": "slf-kl-stadt-0212",
+              "text": "Innsbruck",
+              "likely": true
+            },
+            {
+              "id": "slf-kl-stadt-0219",
+              "text": "Istanbul",
+              "likely": true
+            },
+            {
               "id": "slf-kl-stadt-0207",
               "text": "Ibbenbüren",
               "likely": false
@@ -1147,11 +1156,6 @@
               "variants": [
                 "Ingelheim"
               ],
-              "likely": false
-            },
-            {
-              "id": "slf-kl-stadt-0212",
-              "text": "Innsbruck",
               "likely": false
             },
             {
@@ -1185,11 +1189,6 @@
               "likely": false
             },
             {
-              "id": "slf-kl-stadt-0219",
-              "text": "Istanbul",
-              "likely": false
-            },
-            {
               "id": "slf-kl-stadt-0220",
               "text": "Itzehoe",
               "likely": false
@@ -1208,6 +1207,11 @@
             {
               "id": "slf-kl-stadt-0222",
               "text": "Jena",
+              "likely": true
+            },
+            {
+              "id": "slf-kl-stadt-0229",
+              "text": "Jerusalem",
               "likely": true
             },
             {
@@ -1238,11 +1242,6 @@
             {
               "id": "slf-kl-stadt-0228",
               "text": "Jerewan",
-              "likely": false
-            },
-            {
-              "id": "slf-kl-stadt-0229",
-              "text": "Jerusalem",
               "likely": false
             },
             {
@@ -1458,6 +1457,11 @@
               "likely": true
             },
             {
+              "id": "slf-kl-stadt-0288",
+              "text": "London",
+              "likely": true
+            },
+            {
               "id": "slf-kl-stadt-0267",
               "text": "Lübeck",
               "likely": true
@@ -1560,20 +1564,12 @@
             },
             {
               "id": "slf-kl-stadt-0286",
-              "text": "Łódź",
-              "variants": [
-                "Lodz"
-              ],
+              "text": "Lodz",
               "likely": false
             },
             {
               "id": "slf-kl-stadt-0287",
               "text": "Lörrach",
-              "likely": false
-            },
-            {
-              "id": "slf-kl-stadt-0288",
-              "text": "London",
               "likely": false
             },
             {
@@ -1673,9 +1669,6 @@
             {
               "id": "slf-kl-stadt-0306",
               "text": "Málaga",
-              "variants": [
-                "Malaga"
-              ],
               "likely": false
             },
             {
@@ -1835,6 +1828,11 @@
           "difficulty": "leicht",
           "answers": [
             {
+              "id": "slf-kl-stadt-0353",
+              "text": "New York",
+              "likely": true
+            },
+            {
               "id": "slf-kl-stadt-0337",
               "text": "Nürnberg",
               "likely": true
@@ -1888,6 +1886,11 @@
               "likely": false
             },
             {
+              "id": "slf-kl-stadt-0573",
+              "text": "Neu-Delhi",
+              "likely": false
+            },
+            {
               "id": "slf-kl-stadt-0347",
               "text": "Neumünster",
               "likely": false
@@ -1918,8 +1921,8 @@
               "likely": false
             },
             {
-              "id": "slf-kl-stadt-0353",
-              "text": "New York",
+              "id": "slf-kl-stadt-0572",
+              "text": "New Orleans",
               "likely": false
             },
             {
@@ -1989,11 +1992,6 @@
             {
               "id": "slf-kl-stadt-0365",
               "text": "Oberhausen",
-              "likely": false
-            },
-            {
-              "id": "slf-kl-stadt-0366",
-              "text": "Oberstdorf",
               "likely": false
             },
             {
@@ -2096,8 +2094,18 @@
               "likely": true
             },
             {
+              "id": "slf-kl-stadt-0390",
+              "text": "Paris",
+              "likely": true
+            },
+            {
               "id": "slf-kl-stadt-0385",
               "text": "Potsdam",
+              "likely": true
+            },
+            {
+              "id": "slf-kl-stadt-0407",
+              "text": "Prag",
               "likely": true
             },
             {
@@ -2121,11 +2129,6 @@
               "likely": false
             },
             {
-              "id": "slf-kl-stadt-0390",
-              "text": "Paris",
-              "likely": false
-            },
-            {
               "id": "slf-kl-stadt-0391",
               "text": "Parma",
               "likely": false
@@ -2133,6 +2136,11 @@
             {
               "id": "slf-kl-stadt-0392",
               "text": "Passau",
+              "likely": false
+            },
+            {
+              "id": "slf-kl-stadt-0568",
+              "text": "Peine",
               "likely": false
             },
             {
@@ -2212,11 +2220,6 @@
               "likely": false
             },
             {
-              "id": "slf-kl-stadt-0407",
-              "text": "Prag",
-              "likely": false
-            },
-            {
               "id": "slf-kl-stadt-0408",
               "text": "Pretoria",
               "likely": false
@@ -2230,6 +2233,11 @@
             {
               "id": "slf-kl-stadt-0409",
               "text": "Regensburg",
+              "likely": true
+            },
+            {
+              "id": "slf-kl-stadt-0429",
+              "text": "Rom",
               "likely": true
             },
             {
@@ -2295,9 +2303,6 @@
             {
               "id": "slf-kl-stadt-0422",
               "text": "Reykjavík",
-              "variants": [
-                "Reykjavik"
-              ],
               "likely": false
             },
             {
@@ -2328,11 +2333,6 @@
             {
               "id": "slf-kl-stadt-0428",
               "text": "Rio de Janeiro",
-              "likely": false
-            },
-            {
-              "id": "slf-kl-stadt-0429",
-              "text": "Rom",
               "likely": false
             },
             {
@@ -2408,6 +2408,14 @@
               "likely": false
             },
             {
+              "id": "slf-kl-stadt-0574",
+              "text": "Sankt Pölten",
+              "variants": [
+                "St. Pölten"
+              ],
+              "likely": false
+            },
+            {
               "id": "slf-kl-stadt-0442",
               "text": "Santiago de Chile",
               "variants": [
@@ -2418,9 +2426,6 @@
             {
               "id": "slf-kl-stadt-0443",
               "text": "São Paulo",
-              "variants": [
-                "Sao Paulo"
-              ],
               "likely": false
             },
             {
@@ -2514,6 +2519,11 @@
               "likely": false
             },
             {
+              "id": "slf-kl-stadt-0570",
+              "text": "Stendal",
+              "likely": false
+            },
+            {
               "id": "slf-kl-stadt-0462",
               "text": "St. Gallen",
               "variants": [
@@ -2555,6 +2565,14 @@
           "letter": "T",
           "difficulty": "leicht",
           "answers": [
+            {
+              "id": "slf-kl-stadt-0481",
+              "text": "Tokio",
+              "variants": [
+                "Tokyo"
+              ],
+              "likely": true
+            },
             {
               "id": "slf-kl-stadt-0468",
               "text": "Trier",
@@ -2606,6 +2624,11 @@
               "likely": false
             },
             {
+              "id": "slf-kl-stadt-0571",
+              "text": "Thun",
+              "likely": false
+            },
+            {
               "id": "slf-kl-stadt-0478",
               "text": "Tiflis",
               "variants": [
@@ -2621,14 +2644,6 @@
             {
               "id": "slf-kl-stadt-0480",
               "text": "Tirana",
-              "likely": false
-            },
-            {
-              "id": "slf-kl-stadt-0481",
-              "text": "Tokio",
-              "variants": [
-                "Tokyo"
-              ],
               "likely": false
             },
             {
@@ -2668,10 +2683,7 @@
             },
             {
               "id": "slf-kl-stadt-0489",
-              "text": "Tromsø",
-              "variants": [
-                "Tromsoe"
-              ],
+              "text": "Tromsö",
               "likely": false
             },
             {
@@ -2770,14 +2782,14 @@
           "difficulty": "leicht",
           "answers": [
             {
-              "id": "slf-kl-stadt-0506",
-              "text": "Velbert",
+              "id": "slf-kl-stadt-0507",
+              "text": "Vaduz",
               "likely": true
             },
             {
-              "id": "slf-kl-stadt-0507",
-              "text": "Vaduz",
-              "likely": false
+              "id": "slf-kl-stadt-0513",
+              "text": "Venedig",
+              "likely": true
             },
             {
               "id": "slf-kl-stadt-0508",
@@ -2805,8 +2817,8 @@
               "likely": false
             },
             {
-              "id": "slf-kl-stadt-0513",
-              "text": "Venedig",
+              "id": "slf-kl-stadt-0506",
+              "text": "Velbert",
               "likely": false
             },
             {
@@ -2830,6 +2842,11 @@
             {
               "id": "slf-kl-stadt-0517",
               "text": "Vigo",
+              "likely": false
+            },
+            {
+              "id": "slf-kl-stadt-0564",
+              "text": "Villach",
               "likely": false
             },
             {
@@ -2859,8 +2876,8 @@
           "difficulty": "leicht",
           "answers": [
             {
-              "id": "slf-kl-stadt-0522",
-              "text": "Weimar",
+              "id": "slf-kl-stadt-0535",
+              "text": "Wien",
               "likely": true
             },
             {
@@ -2910,6 +2927,11 @@
               "likely": false
             },
             {
+              "id": "slf-kl-stadt-0522",
+              "text": "Weimar",
+              "likely": false
+            },
+            {
               "id": "slf-kl-stadt-0531",
               "text": "Wellington",
               "likely": false
@@ -2925,13 +2947,13 @@
               "likely": false
             },
             {
-              "id": "slf-kl-stadt-0534",
-              "text": "Wetzlar",
+              "id": "slf-kl-stadt-0566",
+              "text": "Wesel",
               "likely": false
             },
             {
-              "id": "slf-kl-stadt-0535",
-              "text": "Wien",
+              "id": "slf-kl-stadt-0534",
+              "text": "Wetzlar",
               "likely": false
             },
             {
@@ -2978,6 +3000,11 @@
               "likely": false
             },
             {
+              "id": "slf-kl-stadt-0565",
+              "text": "Wolfenbüttel",
+              "likely": false
+            },
+            {
               "id": "slf-kl-stadt-0544",
               "text": "Wolfsburg",
               "likely": false
@@ -2995,6 +3022,9 @@
             {
               "id": "slf-kl-stadt-0547",
               "text": "Wrocław",
+              "variants": [
+                "Wroclaw"
+              ],
               "likely": false
             }
           ]
@@ -3041,11 +3071,6 @@
             {
               "id": "slf-kl-stadt-0555",
               "text": "Zerbst",
-              "likely": false
-            },
-            {
-              "id": "slf-kl-stadt-0556",
-              "text": "Zermatt",
               "likely": false
             },
             {
@@ -3134,6 +3159,9 @@
             {
               "id": "slf-kl-land-0010",
               "text": "Antigua und Barbuda",
+              "variants": [
+                "Antigua"
+              ],
               "likely": false
             },
             {
@@ -3220,6 +3248,9 @@
             {
               "id": "slf-kl-land-0026",
               "text": "Bosnien und Herzegowina",
+              "variants": [
+                "Bosnien"
+              ],
               "likely": false
             },
             {
@@ -3262,6 +3293,11 @@
               "id": "slf-kl-land-0033",
               "text": "Deutschland",
               "likely": true
+            },
+            {
+              "id": "slf-kl-land-0201",
+              "text": "Demokratische Republik Kongo",
+              "likely": false
             },
             {
               "id": "slf-kl-land-0034",
@@ -3405,12 +3441,12 @@
             {
               "id": "slf-kl-land-0057",
               "text": "Haiti",
-              "likely": false
+              "likely": true
             },
             {
               "id": "slf-kl-land-0058",
               "text": "Holland",
-              "likely": false
+              "likely": true
             },
             {
               "id": "slf-kl-land-0059",
@@ -3543,6 +3579,9 @@
             {
               "id": "slf-kl-land-0081",
               "text": "Kirgisistan",
+              "variants": [
+                "Kirgistan"
+              ],
               "likely": false
             },
             {
@@ -3685,6 +3724,11 @@
             {
               "id": "slf-kl-land-0107",
               "text": "Mauritius",
+              "likely": false
+            },
+            {
+              "id": "slf-kl-land-0200",
+              "text": "Mazedonien",
               "likely": false
             },
             {
@@ -3862,7 +3906,7 @@
         },
         {
           "letter": "R",
-          "difficulty": "schwer",
+          "difficulty": "mittel",
           "answers": [
             {
               "id": "slf-kl-land-0138",
@@ -3873,6 +3917,16 @@
               "id": "slf-kl-land-0139",
               "text": "Russland",
               "likely": true
+            },
+            {
+              "id": "slf-kl-land-0202",
+              "text": "Republik Kongo",
+              "likely": false
+            },
+            {
+              "id": "slf-kl-land-0203",
+              "text": "Republik Moldau",
+              "likely": false
             },
             {
               "id": "slf-kl-land-0140",
@@ -3983,16 +4037,25 @@
             {
               "id": "slf-kl-land-0160",
               "text": "St. Kitts und Nevis",
+              "variants": [
+                "Sankt Kitts und Nevis"
+              ],
               "likely": false
             },
             {
               "id": "slf-kl-land-0161",
               "text": "St. Lucia",
+              "variants": [
+                "Sankt Lucia"
+              ],
               "likely": false
             },
             {
               "id": "slf-kl-land-0162",
               "text": "St. Vincent und die Grenadinen",
+              "variants": [
+                "Sankt Vincent und die Grenadinen"
+              ],
               "likely": false
             },
             {
@@ -4045,7 +4108,8 @@
               "id": "slf-kl-land-0171",
               "text": "Tschechien",
               "variants": [
-                "Tschechische Republik"
+                "Tschechische Republik",
+                "Tschechei"
               ],
               "likely": true
             },
@@ -4062,8 +4126,7 @@
             {
               "id": "slf-kl-land-0174",
               "text": "Taiwan",
-              "likely": false,
-              "uncertain": true
+              "likely": false
             },
             {
               "id": "slf-kl-land-0175",
@@ -4088,6 +4151,9 @@
             {
               "id": "slf-kl-land-0179",
               "text": "Trinidad und Tobago",
+              "variants": [
+                "Trinidad"
+              ],
               "likely": false
             },
             {
@@ -4188,6 +4254,9 @@
             {
               "id": "slf-kl-land-0196",
               "text": "Vereinigte Staaten",
+              "variants": [
+                "Vereinigte Staaten von Amerika"
+              ],
               "likely": false
             }
           ]
@@ -4261,6 +4330,11 @@
               "likely": false
             },
             {
+              "id": "slf-kl-fluss-0197",
+              "text": "Alster",
+              "likely": false
+            },
+            {
               "id": "slf-kl-fluss-0007",
               "text": "Altmühl",
               "likely": false
@@ -4329,6 +4403,16 @@
             {
               "id": "slf-kl-fluss-0019",
               "text": "Brenz",
+              "likely": false
+            },
+            {
+              "id": "slf-kl-fluss-0199",
+              "text": "Brigach",
+              "likely": false
+            },
+            {
+              "id": "slf-kl-fluss-0198",
+              "text": "Bug",
               "likely": false
             }
           ]
@@ -4665,11 +4749,21 @@
               "likely": true
             },
             {
+              "id": "slf-kl-fluss-0200",
+              "text": "Jade",
+              "likely": false
+            },
+            {
               "id": "slf-kl-fluss-0077",
               "text": "Jangtse",
               "variants": [
                 "Jangtsekiang"
               ],
+              "likely": false
+            },
+            {
+              "id": "slf-kl-fluss-0201",
+              "text": "Jeetzel",
               "likely": false
             },
             {
@@ -4680,11 +4774,6 @@
             {
               "id": "slf-kl-fluss-0079",
               "text": "Jordan",
-              "likely": false
-            },
-            {
-              "id": "slf-kl-fluss-0080",
-              "text": "Jukon",
               "likely": false
             }
           ]
@@ -4874,7 +4963,7 @@
         },
         {
           "letter": "N",
-          "difficulty": "mittel",
+          "difficulty": "leicht",
           "answers": [
             {
               "id": "slf-kl-fluss-0114",
@@ -4909,6 +4998,11 @@
             {
               "id": "slf-kl-fluss-0120",
               "text": "Nette",
+              "likely": false
+            },
+            {
+              "id": "slf-kl-fluss-0202",
+              "text": "Newa",
               "likely": false
             },
             {
@@ -4989,9 +5083,6 @@
             {
               "id": "slf-kl-fluss-0133",
               "text": "Paraná",
-              "variants": [
-                "Parana"
-              ],
               "likely": false
             },
             {
@@ -5033,9 +5124,11 @@
             {
               "id": "slf-kl-fluss-0140",
               "text": "Rhône",
-              "variants": [
-                "Rhone"
-              ],
+              "likely": true
+            },
+            {
+              "id": "slf-kl-fluss-0146",
+              "text": "Ruhr",
               "likely": true
             },
             {
@@ -5064,11 +5157,6 @@
               "likely": false
             },
             {
-              "id": "slf-kl-fluss-0146",
-              "text": "Ruhr",
-              "likely": false
-            },
-            {
               "id": "slf-kl-fluss-0147",
               "text": "Rur",
               "likely": false
@@ -5082,6 +5170,11 @@
             {
               "id": "slf-kl-fluss-0148",
               "text": "Saale",
+              "likely": true
+            },
+            {
+              "id": "slf-kl-fluss-0157",
+              "text": "Seine",
               "likely": true
             },
             {
@@ -5128,11 +5221,6 @@
             {
               "id": "slf-kl-fluss-0156",
               "text": "Schwentine",
-              "likely": false
-            },
-            {
-              "id": "slf-kl-fluss-0157",
-              "text": "Seine",
               "likely": false
             },
             {
@@ -5229,7 +5317,7 @@
         },
         {
           "letter": "U",
-          "difficulty": "schwer",
+          "difficulty": "mittel",
           "answers": [
             {
               "id": "slf-kl-fluss-0173",
@@ -5239,11 +5327,24 @@
             {
               "id": "slf-kl-fluss-0174",
               "text": "Uecker",
+              "variants": [
+                "Ucker"
+              ],
+              "likely": false
+            },
+            {
+              "id": "slf-kl-fluss-0203",
+              "text": "Ulster",
               "likely": false
             },
             {
               "id": "slf-kl-fluss-0175",
               "text": "Ural",
+              "likely": false
+            },
+            {
+              "id": "slf-kl-fluss-0204",
+              "text": "Ussuri",
               "likely": false
             }
           ]
@@ -5252,6 +5353,11 @@
           "letter": "V",
           "difficulty": "schwer",
           "answers": [
+            {
+              "id": "slf-kl-fluss-0179",
+              "text": "Volta",
+              "likely": true
+            },
             {
               "id": "slf-kl-fluss-0176",
               "text": "Vardar",
@@ -5265,11 +5371,6 @@
             {
               "id": "slf-kl-fluss-0178",
               "text": "Vils",
-              "likely": false
-            },
-            {
-              "id": "slf-kl-fluss-0179",
-              "text": "Volta",
               "likely": false
             }
           ]
@@ -5357,7 +5458,7 @@
             {
               "id": "slf-kl-fluss-0194",
               "text": "Ziller",
-              "likely": false
+              "likely": true
             },
             {
               "id": "slf-kl-fluss-0195",
@@ -5619,11 +5720,6 @@
               "likely": true
             },
             {
-              "id": "slf-kl-tier-0044",
-              "text": "Eule",
-              "likely": true
-            },
-            {
               "id": "slf-kl-tier-0045",
               "text": "Eber",
               "likely": false
@@ -5667,6 +5763,11 @@
               "id": "slf-kl-tier-0053",
               "text": "Erdmännchen",
               "likely": false
+            },
+            {
+              "id": "slf-kl-tier-0044",
+              "text": "Eule",
+              "likely": false
             }
           ]
         },
@@ -5675,8 +5776,8 @@
           "difficulty": "leicht",
           "answers": [
             {
-              "id": "slf-kl-tier-0054",
-              "text": "Fisch",
+              "id": "slf-kl-tier-0057",
+              "text": "Falke",
               "likely": true
             },
             {
@@ -5688,11 +5789,6 @@
               "id": "slf-kl-tier-0056",
               "text": "Fuchs",
               "likely": true
-            },
-            {
-              "id": "slf-kl-tier-0057",
-              "text": "Falke",
-              "likely": false
             },
             {
               "id": "slf-kl-tier-0058",
@@ -5732,6 +5828,11 @@
             {
               "id": "slf-kl-tier-0065",
               "text": "Floh",
+              "likely": false
+            },
+            {
+              "id": "slf-kl-tier-0259",
+              "text": "Flusspferd",
               "likely": false
             },
             {
@@ -5923,7 +6024,7 @@
         },
         {
           "letter": "I",
-          "difficulty": "mittel",
+          "difficulty": "schwer",
           "answers": [
             {
               "id": "slf-kl-tier-0100",
@@ -5944,18 +6045,12 @@
               "id": "slf-kl-tier-0103",
               "text": "Impala",
               "likely": false
-            },
-            {
-              "id": "slf-kl-tier-0104",
-              "text": "Insekt",
-              "likely": false,
-              "uncertain": true
             }
           ]
         },
         {
           "letter": "J",
-          "difficulty": "zu wenig",
+          "difficulty": "mittel",
           "answers": [
             {
               "id": "slf-kl-tier-0105",
@@ -5963,8 +6058,23 @@
               "likely": true
             },
             {
+              "id": "slf-kl-tier-0261",
+              "text": "Jaguarundi",
+              "likely": false
+            },
+            {
               "id": "slf-kl-tier-0106",
               "text": "Jak",
+              "likely": false
+            },
+            {
+              "id": "slf-kl-tier-0262",
+              "text": "Jakobsmuschel",
+              "likely": false
+            },
+            {
+              "id": "slf-kl-tier-0260",
+              "text": "Junikäfer",
               "likely": false
             }
           ]
@@ -6066,6 +6176,11 @@
             {
               "id": "slf-kl-tier-0125",
               "text": "Krokodil",
+              "likely": false
+            },
+            {
+              "id": "slf-kl-tier-0263",
+              "text": "Kuckuck",
               "likely": false
             },
             {
@@ -6506,6 +6621,11 @@
               "likely": false
             },
             {
+              "id": "slf-kl-tier-0264",
+              "text": "Schwan",
+              "likely": false
+            },
+            {
               "id": "slf-kl-tier-0205",
               "text": "Schwertwal",
               "likely": false
@@ -6513,6 +6633,11 @@
             {
               "id": "slf-kl-tier-0206",
               "text": "Seehund",
+              "likely": false
+            },
+            {
+              "id": "slf-kl-tier-0266",
+              "text": "Seelöwe",
               "likely": false
             },
             {
@@ -6553,6 +6678,11 @@
             {
               "id": "slf-kl-tier-0214",
               "text": "Star",
+              "likely": false
+            },
+            {
+              "id": "slf-kl-tier-0265",
+              "text": "Steinbock",
               "likely": false
             },
             {
@@ -6674,15 +6804,14 @@
               "likely": false
             },
             {
-              "id": "slf-kl-tier-0235",
-              "text": "Viper",
+              "id": "slf-kl-tier-0267",
+              "text": "Vikunja",
               "likely": false
             },
             {
-              "id": "slf-kl-tier-0236",
-              "text": "Vogel",
-              "likely": false,
-              "uncertain": true
+              "id": "slf-kl-tier-0235",
+              "text": "Viper",
+              "likely": false
             }
           ]
         },
@@ -6886,6 +7015,9 @@
             {
               "id": "slf-kl-beruf-0009",
               "text": "Automechaniker",
+              "variants": [
+                "Automechanikerin"
+              ],
               "likely": false
             }
           ]
@@ -6913,6 +7045,9 @@
             {
               "id": "slf-kl-beruf-0012",
               "text": "Bademeister",
+              "variants": [
+                "Bademeisterin"
+              ],
               "likely": false
             },
             {
@@ -6926,6 +7061,9 @@
             {
               "id": "slf-kl-beruf-0014",
               "text": "Bauarbeiter",
+              "variants": [
+                "Bauarbeiterin"
+              ],
               "likely": false
             },
             {
@@ -7127,7 +7265,8 @@
               "text": "Friseur",
               "variants": [
                 "Friseurin",
-                "Frisör"
+                "Frisör",
+                "Frisörin"
               ],
               "likely": true
             },
@@ -7693,7 +7832,7 @@
         },
         {
           "letter": "N",
-          "difficulty": "schwer",
+          "difficulty": "mittel",
           "answers": [
             {
               "id": "slf-kl-beruf-0104",
@@ -7726,12 +7865,20 @@
                 "Neurologin"
               ],
               "likely": false
+            },
+            {
+              "id": "slf-kl-beruf-0176",
+              "text": "Notfallsanitäter",
+              "variants": [
+                "Notfallsanitäterin"
+              ],
+              "likely": false
             }
           ]
         },
         {
           "letter": "O",
-          "difficulty": "schwer",
+          "difficulty": "mittel",
           "answers": [
             {
               "id": "slf-kl-beruf-0108",
@@ -7746,6 +7893,14 @@
               "text": "Ofenbauer",
               "variants": [
                 "Ofenbauerin"
+              ],
+              "likely": false
+            },
+            {
+              "id": "slf-kl-beruf-0177",
+              "text": "Organist",
+              "variants": [
+                "Organistin"
               ],
               "likely": false
             },
@@ -7872,6 +8027,14 @@
                 "Richterin"
               ],
               "likely": true
+            },
+            {
+              "id": "slf-kl-beruf-0180",
+              "text": "Raumpfleger",
+              "variants": [
+                "Raumpflegerin"
+              ],
+              "likely": false
             },
             {
               "id": "slf-kl-beruf-0124",
@@ -8162,6 +8325,14 @@
                 "Unternehmerin"
               ],
               "likely": false
+            },
+            {
+              "id": "slf-kl-beruf-0178",
+              "text": "Urologe",
+              "variants": [
+                "Urologin"
+              ],
+              "likely": false
             }
           ]
         },
@@ -8198,6 +8369,14 @@
               "text": "Versicherungskaufmann",
               "variants": [
                 "Versicherungskauffrau"
+              ],
+              "likely": false
+            },
+            {
+              "id": "slf-kl-beruf-0179",
+              "text": "Vertreter",
+              "variants": [
+                "Vertreterin"
               ],
               "likely": false
             },
@@ -8523,6 +8702,9 @@
             {
               "id": "slf-kl-vorname-0035",
               "text": "Detlef",
+              "variants": [
+                "Detlev"
+              ],
               "likely": false
             },
             {
@@ -8612,6 +8794,11 @@
               "likely": false
             },
             {
+              "id": "slf-kl-vorname-0242",
+              "text": "Emilia",
+              "likely": false
+            },
+            {
               "id": "slf-kl-vorname-0052",
               "text": "Emily",
               "likely": false
@@ -8665,6 +8852,9 @@
             {
               "id": "slf-kl-vorname-0061",
               "text": "Finn",
+              "variants": [
+                "Fynn"
+              ],
               "likely": false
             },
             {
@@ -8783,6 +8973,11 @@
             {
               "id": "slf-kl-vorname-0081",
               "text": "Heike",
+              "likely": false
+            },
+            {
+              "id": "slf-kl-vorname-0244",
+              "text": "Heinrich",
               "likely": false
             },
             {
@@ -8934,6 +9129,11 @@
               "likely": false
             },
             {
+              "id": "slf-kl-vorname-0246",
+              "text": "Jörg",
+              "likely": false
+            },
+            {
               "id": "slf-kl-vorname-0108",
               "text": "Johanna",
               "likely": false
@@ -9007,6 +9207,9 @@
             {
               "id": "slf-kl-vorname-0121",
               "text": "Kathrin",
+              "variants": [
+                "Katrin"
+              ],
               "likely": false
             },
             {
@@ -9048,6 +9251,9 @@
             {
               "id": "slf-kl-vorname-0128",
               "text": "Lukas",
+              "variants": [
+                "Lucas"
+              ],
               "likely": true
             },
             {
@@ -9096,6 +9302,11 @@
               "likely": false
             },
             {
+              "id": "slf-kl-vorname-0241",
+              "text": "Luca",
+              "likely": false
+            },
+            {
               "id": "slf-kl-vorname-0138",
               "text": "Ludwig",
               "likely": false
@@ -9130,6 +9341,11 @@
               "likely": true
             },
             {
+              "id": "slf-kl-vorname-0247",
+              "text": "Manfred",
+              "likely": false
+            },
+            {
               "id": "slf-kl-vorname-0143",
               "text": "Manuel",
               "likely": false
@@ -9142,6 +9358,9 @@
             {
               "id": "slf-kl-vorname-0145",
               "text": "Markus",
+              "variants": [
+                "Marcus"
+              ],
               "likely": false
             },
             {
@@ -9155,13 +9374,24 @@
               "likely": false
             },
             {
+              "id": "slf-kl-vorname-0248",
+              "text": "Martina",
+              "likely": false
+            },
+            {
               "id": "slf-kl-vorname-0148",
               "text": "Mathilda",
+              "variants": [
+                "Matilda"
+              ],
               "likely": false
             },
             {
               "id": "slf-kl-vorname-0149",
               "text": "Matthias",
+              "variants": [
+                "Mathias"
+              ],
               "likely": false
             },
             {
@@ -9211,6 +9441,9 @@
             {
               "id": "slf-kl-vorname-0157",
               "text": "Natalie",
+              "variants": [
+                "Nathalie"
+              ],
               "likely": false
             },
             {
@@ -9272,6 +9505,11 @@
             {
               "id": "slf-kl-vorname-0168",
               "text": "Olga",
+              "likely": false
+            },
+            {
+              "id": "slf-kl-vorname-0249",
+              "text": "Olivia",
               "likely": false
             },
             {
@@ -9359,11 +9597,17 @@
             {
               "id": "slf-kl-vorname-0183",
               "text": "Ralf",
+              "variants": [
+                "Ralph"
+              ],
               "likely": false
             },
             {
               "id": "slf-kl-vorname-0184",
               "text": "Rebecca",
+              "variants": [
+                "Rebekka"
+              ],
               "likely": false
             },
             {
@@ -9379,6 +9623,11 @@
             {
               "id": "slf-kl-vorname-0187",
               "text": "Richard",
+              "likely": false
+            },
+            {
+              "id": "slf-kl-vorname-0250",
+              "text": "Rolf",
               "likely": false
             },
             {
@@ -9449,6 +9698,22 @@
             {
               "id": "slf-kl-vorname-0198",
               "text": "Simon",
+              "likely": false
+            },
+            {
+              "id": "slf-kl-vorname-0243",
+              "text": "Sophia",
+              "variants": [
+                "Sofia"
+              ],
+              "likely": false
+            },
+            {
+              "id": "slf-kl-vorname-0245",
+              "text": "Stefanie",
+              "variants": [
+                "Stephanie"
+              ],
               "likely": false
             },
             {
@@ -9528,6 +9793,9 @@
             {
               "id": "slf-kl-vorname-0212",
               "text": "Torsten",
+              "variants": [
+                "Thorsten"
+              ],
               "likely": false
             }
           ]
@@ -9669,6 +9937,9 @@
             {
               "id": "slf-kl-vorname-0236",
               "text": "Willi",
+              "variants": [
+                "Willy"
+              ],
               "likely": false
             }
           ]
@@ -9680,9 +9951,6 @@
             {
               "id": "slf-kl-vorname-0237",
               "text": "Zoe",
-              "variants": [
-                "Zoé"
-              ],
               "likely": true
             },
             {
@@ -9808,6 +10076,11 @@
               "likely": false
             },
             {
+              "id": "slf-kl-pflanze-0161",
+              "text": "Birnbaum",
+              "likely": false
+            },
+            {
               "id": "slf-kl-pflanze-0018",
               "text": "Bohne",
               "likely": false
@@ -9905,6 +10178,11 @@
               "likely": false
             },
             {
+              "id": "slf-kl-pflanze-0162",
+              "text": "Erdbeere",
+              "likely": false
+            },
+            {
               "id": "slf-kl-pflanze-0035",
               "text": "Erika",
               "likely": false
@@ -9931,6 +10209,11 @@
               "likely": true
             },
             {
+              "id": "slf-kl-pflanze-0042",
+              "text": "Fichte",
+              "likely": true
+            },
+            {
               "id": "slf-kl-pflanze-0039",
               "text": "Flieder",
               "likely": true
@@ -9943,11 +10226,6 @@
             {
               "id": "slf-kl-pflanze-0041",
               "text": "Feuerdorn",
-              "likely": false
-            },
-            {
-              "id": "slf-kl-pflanze-0042",
-              "text": "Fichte",
               "likely": false
             },
             {
@@ -10095,7 +10373,7 @@
         },
         {
           "letter": "J",
-          "difficulty": "zu wenig",
+          "difficulty": "schwer",
           "answers": [
             {
               "id": "slf-kl-pflanze-0067",
@@ -10103,8 +10381,18 @@
               "likely": true
             },
             {
+              "id": "slf-kl-pflanze-0156",
+              "text": "Johannisbeere",
+              "likely": false
+            },
+            {
               "id": "slf-kl-pflanze-0068",
               "text": "Johanniskraut",
+              "likely": false
+            },
+            {
+              "id": "slf-kl-pflanze-0157",
+              "text": "Judasbaum",
               "likely": false
             }
           ]
@@ -10119,8 +10407,8 @@
               "likely": true
             },
             {
-              "id": "slf-kl-pflanze-0070",
-              "text": "Kastanie",
+              "id": "slf-kl-pflanze-0073",
+              "text": "Kiefer",
               "likely": true
             },
             {
@@ -10134,8 +10422,8 @@
               "likely": false
             },
             {
-              "id": "slf-kl-pflanze-0073",
-              "text": "Kiefer",
+              "id": "slf-kl-pflanze-0070",
+              "text": "Kastanie",
               "likely": false
             },
             {
@@ -10180,6 +10468,11 @@
               "likely": true
             },
             {
+              "id": "slf-kl-pflanze-0083",
+              "text": "Linde",
+              "likely": true
+            },
+            {
               "id": "slf-kl-pflanze-0081",
               "text": "Löwenzahn",
               "likely": true
@@ -10187,11 +10480,6 @@
             {
               "id": "slf-kl-pflanze-0082",
               "text": "Lärche",
-              "likely": false
-            },
-            {
-              "id": "slf-kl-pflanze-0083",
-              "text": "Linde",
               "likely": false
             },
             {
@@ -10269,7 +10557,7 @@
         },
         {
           "letter": "N",
-          "difficulty": "schwer",
+          "difficulty": "mittel",
           "answers": [
             {
               "id": "slf-kl-pflanze-0097",
@@ -10284,6 +10572,16 @@
             {
               "id": "slf-kl-pflanze-0099",
               "text": "Nachtkerze",
+              "likely": false
+            },
+            {
+              "id": "slf-kl-pflanze-0159",
+              "text": "Nachtschatten",
+              "likely": false
+            },
+            {
+              "id": "slf-kl-pflanze-0158",
+              "text": "Nessel",
               "likely": false
             }
           ]
@@ -10336,8 +10634,7 @@
             {
               "id": "slf-kl-pflanze-0107",
               "text": "Palmlilie",
-              "likely": false,
-              "uncertain": true
+              "likely": false
             },
             {
               "id": "slf-kl-pflanze-0108",
@@ -10528,6 +10825,11 @@
               "id": "slf-kl-pflanze-0139",
               "text": "Veilchen",
               "likely": true
+            },
+            {
+              "id": "slf-kl-pflanze-0160",
+              "text": "Vanille",
+              "likely": false
             },
             {
               "id": "slf-kl-pflanze-0140",

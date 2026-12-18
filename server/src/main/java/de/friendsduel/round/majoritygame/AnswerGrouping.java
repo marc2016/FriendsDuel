@@ -22,6 +22,10 @@ final class AnswerGrouping {
   private static final List<String> PLURAL_ENDINGS = List.of("e", "n", "en", "er", "s", "nen");
   private static final int MIN_STEM = 3;
 
+  private static final Comparator<List<PlayerAnswer>> LARGEST_THEN_EARLIEST =
+      Comparator.<List<PlayerAnswer>>comparingInt(members -> -members.size())
+          .thenComparing(members -> members.getFirst().at());
+
   private record NamedGroup(String name, List<PlayerAnswer> members) {}
 
   private AnswerGrouping() {}
@@ -44,9 +48,7 @@ final class AnswerGrouping {
                     .map(group -> new NamedGroup(group.getKey().text(), group.getValue())),
                 alikeAmong(unrecognized).stream()
                     .map(members -> new NamedGroup(mostTypedFormOf(members), members)))
-            .sorted(
-                Comparator.comparingInt((NamedGroup group) -> -group.members().size())
-                    .thenComparingInt(group -> answers.indexOf(group.members().getFirst())))
+            .sorted(Comparator.comparing(NamedGroup::members, LARGEST_THEN_EARLIEST))
             .toList();
     return IntStream.range(0, bySize.size())
         .mapToObj(index ->
@@ -71,9 +73,7 @@ final class AnswerGrouping {
                         .sorted(Comparator.comparing(PlayerAnswer::at))
                         .toList())
                 : group)
-        .sorted(
-            Comparator.comparingInt((AnswerGroup group) -> -group.members().size())
-                .thenComparing(group -> group.members().getFirst().at()))
+        .sorted(Comparator.comparing(AnswerGroup::members, LARGEST_THEN_EARLIEST))
         .toList();
   }
 

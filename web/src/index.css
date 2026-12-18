@@ -295,10 +295,36 @@
 }
 
 /* The text face of Pixel: Jersey 15, whose letters stay apart (B and G, C and O, Z and 2, 5 and S
-   look alike in Pixelify Sans). It is narrower than most faces, so it is drawn a quarter larger:
-   the same line holds about as much text as before, in bigger letters. */
+   look alike in Pixelify Sans). It is narrow, so it is drawn two fifths larger than its nominal
+   size: big letters that still fit the lines of a phone. */
 @font-face {
   font-family: 'Pixel Text';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('@fontsource/jersey-15/files/jersey-15-latin-ext-400-normal.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  size-adjust: 140%;
+}
+
+@font-face {
+  font-family: 'Pixel Text';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('@fontsource/jersey-15/files/jersey-15-latin-400-normal.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  size-adjust: 140%;
+}
+
+/* The television keeps the face a little smaller: its layout is measured to fill a 1920 × 1080
+   screen, where the letters are big anyway. */
+@font-face {
+  font-family: 'Pixel Text Screen';
   font-style: normal;
   font-display: swap;
   font-weight: 100 900;
@@ -310,7 +336,7 @@
 }
 
 @font-face {
-  font-family: 'Pixel Text';
+  font-family: 'Pixel Text Screen';
   font-style: normal;
   font-display: swap;
   font-weight: 100 900;
@@ -334,8 +360,8 @@
   --secondary: #2b3a9a;
   --secondary-foreground: #ffffff;
   --muted: #140c30;
-  --muted-foreground: #d4cef5;
-  --destructive: #ff8a96;
+  --muted-foreground: #e4dffa;
+  --destructive: #ffb3bb;
   --border: #6b5ad0;
   --input: var(--border);
   --ring: #ffffff;
@@ -344,7 +370,7 @@
   --gold: #ffd23f;
   --amber: #ff9a3f;
   --team-red: #ff3b4f;
-  --team-red-soft: #ff8a96;
+  --team-red-soft: #ffb3bb;
   --team-red-deep: #3a0814;
   --team-red-on-deep: var(--team-red-soft);
   --team-red-number: #ffffff;
@@ -896,7 +922,7 @@
 [data-look='pixel'] .broadcast-kicker {
   letter-spacing: 0.3em;
   text-transform: uppercase;
-  color: #d4cef5;
+  color: #e4dffa;
 }
 
 [data-look='pixel'] .broadcast-title {
@@ -933,7 +959,7 @@
   font-weight: 700;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: #d4cef5;
+  color: #e4dffa;
 }
 
 [data-look='pixel'] .join-step-number {
@@ -1000,4 +1026,12 @@
   display: inline-block;
   padding-block: 0.15em;
   margin-block: -0.15em;
+}
+
+/* The main screen draws its text in the slightly smaller cut of the text face. */
+[data-look='pixel'] .spectator-view {
+  --font-display: 'Pixel Text Screen', 'Courier New', monospace;
+  --font-sans: 'Pixel Text Screen', ui-monospace, 'Courier New', monospace;
+  --font-arcade: 'Press Start 2P', 'Pixel Text Screen', monospace;
+  font-family: var(--font-sans);
 }

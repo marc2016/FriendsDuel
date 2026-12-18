@@ -18,7 +18,10 @@ Online und am Tisch (`docs/spielmodi.md`): Am Tisch läuft die Begrüßung groß
 
 Nicht Teil dieser Änderung:
 
-- Der Moderator kündigt Spiele an (#128) oder liest Fragen vor (#130).
+- Der Moderator kündigt Spiele an: das gehört zur Ankündigungskarte (#128).
+- Der Moderator liest Fragen vor.
+
+Abhängigkeit: baut auf dem roten Teppich auf (Change `add-red-carpet-intro`, #83), der in `match-flow` noch nicht archiviert ist. Was nach der Begrüßung kommt, legt #128 fest (Ankündigungskarte vor Runde 1).
 - Gesprochene Sprache oder Musik zum Moderator.
 - Begrüßung von Spielern, die nach dem Start dazukommen.
 - Ein vom Raum wählbarer Moderator oder Name.

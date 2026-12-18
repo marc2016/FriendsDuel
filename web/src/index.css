@@ -518,6 +518,32 @@
     display: none;
   }
 
+  /* The score is measured against the room the desk leaves it: the number keeps the height of its
+     largest size, so both desks stay level, and gets smaller with every digit that would not fit.
+     Beside the team name it asks for room for at least three fifths of its largest size. */
+  .podium-score {
+    --trophy-room: 0px;
+    container-type: inline-size;
+    flex: 1 1 0%;
+    min-width: min(
+      100%,
+      var(--score-characters) * 0.36 * var(--score-size) + var(--trophy-room) + 1.5rem
+    );
+  }
+
+  .podium-score-winner {
+    --trophy-room: calc(1.2em + 0.5rem);
+  }
+
+  .podium-score > .show-number {
+    flex: none;
+    font-size: min(
+      var(--score-size),
+      (100cqw - var(--trophy-room)) / (var(--score-characters) * 0.6)
+    );
+    line-height: var(--score-size);
+  }
+
   .podium-desk {
     position: relative;
     padding-inline: 1rem;
@@ -831,10 +857,20 @@
 @media (width >= theme(--breakpoint-lg)) {
   [data-look='pixel'] [data-size='tv'] .podium-desk {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
     padding-inline: 1.5rem;
+  }
+
+  [data-look='pixel'] [data-size='tv'] .podium-desk .podium-score {
+    justify-content: flex-end;
+    padding-right: 0;
+  }
+
+  [data-look='pixel'] [data-size='tv'] .podium-score-winner {
+    --trophy-room: calc(1.2em + 1rem);
   }
 
   [data-look='pixel'] [data-size='tv'] .podium-desk .title-band::before,

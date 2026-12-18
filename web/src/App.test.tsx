@@ -2095,6 +2095,7 @@ describe('App', () => {
         type: 'siteSettingsView',
         tmdbApiKeySet: false,
         testRoundEnabled: false,
+        musicQuizEnabled: false,
       }),
     )
 
@@ -2105,6 +2106,7 @@ describe('App', () => {
         type: 'siteSettingsView',
         tmdbApiKeySet: false,
         testRoundEnabled: true,
+        musicQuizEnabled: false,
       }),
     )
 
@@ -2121,6 +2123,7 @@ describe('App', () => {
         type: 'siteSettingsView',
         tmdbApiKeySet: false,
         testRoundEnabled: false,
+        musicQuizEnabled: false,
       }),
     )
 
@@ -2135,6 +2138,7 @@ describe('App', () => {
         type: 'siteSettingsView',
         tmdbApiKeySet: true,
         testRoundEnabled: false,
+        musicQuizEnabled: false,
       }),
     )
     expect(screen.getByRole('region', { name: 'Einstellungen' })).toHaveTextContent(
@@ -2310,6 +2314,7 @@ describe('App', () => {
         type: 'siteSettingsView',
         tmdbApiKeySet: false,
         testRoundEnabled: false,
+        musicQuizEnabled: false,
       }),
     )
     await user.type(screen.getByLabelText('TMDB-API-Schlüssel'), '0123456789abcdef')

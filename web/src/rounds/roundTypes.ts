@@ -16,9 +16,12 @@ import { wordRound } from '@/rounds/wordRound/wordRound'
 import { estimationDuel } from '@/rounds/estimationDuel/estimationDuel'
 import { whoAmI } from '@/rounds/whoAmI/whoAmI'
 import { undercover } from '@/rounds/undercover/undercover'
+import { musicQuiz } from '@/rounds/musicQuiz/musicQuiz'
+import { pictureZoom } from '@/rounds/pictureZoom/pictureZoom'
 import { reactionRound } from '@/rounds/reactionRound/reactionRound'
 import { towerDefense } from '@/rounds/towerDefense/towerDefense'
 import { taboo } from '@/rounds/taboo/taboo'
+import { bluffGame } from '@/rounds/bluffGame/bluffGame'
 
 export type RoundSettings = PlaylistEntryView['settings']
 
@@ -102,9 +105,12 @@ export const ROUND_TYPE_BLOCKS: Partial<Record<string, RoundTypeBlocks>> = {
   estimationDuel,
   whoAmI,
   undercover,
+  musicQuiz,
+  pictureZoom,
   reactionRound,
   towerDefense,
   taboo,
+  bluffGame,
 }
 
 export function roundTypeOf(roundTypes: RoundTypeView[], roundType: string) {

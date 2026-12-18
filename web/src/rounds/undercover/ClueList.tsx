@@ -26,6 +26,7 @@ export function ClueList({ view }: { view: UndercoverView }) {
             {clues.map((clue, round) =>
               clue === null ? null : (
                 <span key={round} className={cn('wrap-anywhere', clue.text === null && 'italic')}>
+                  {round > 0 && <span aria-hidden>· </span>}
                   {clue.text ?? 'kein Hinweis'}
                 </span>
               ),

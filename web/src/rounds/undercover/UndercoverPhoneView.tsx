@@ -83,7 +83,9 @@ export function UndercoverPhoneView({ content, allowedActions, act, problem }: P
         </>
       )}
       {view.phase !== 'revealing' && view.clues.length > 0 && <ClueList view={view} />}
-      <p className="font-semibold">Punkte dieser Runde: {pointsOfBothTeams(view.roundPoints)}</p>
+      <p className="panel-quiet rounded-lg px-[0.75em] py-[0.25em] font-semibold">
+        Punkte dieser Runde: {pointsOfBothTeams(view.roundPoints)}
+      </p>
     </div>
   )
 }

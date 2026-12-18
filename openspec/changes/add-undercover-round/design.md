@@ -35,9 +35,9 @@ Siehe proposal.md – Why und die Specs `undercover-round` und `undercover-catal
 | Baustein | Aufgabe |
 |---|---|
 | `UndercoverRoundType` | `id()` `undercover`, `name()` „Undercover“. `offered()` nur, solange der Katalog mindestens ein Paket nennt. Prüft beim `start` erst die Zahl der Spieler, holt dann die Paare aus dem Katalog und meldet sie als gespielt. |
-| `UndercoverSettings` | Record `(pairs, pack, clueRounds, secondsPerClue, secondsToVote, points)` mit den Grenzen der Spec im Konstruktor und deutschen Meldungen. `pack` ist `null` für alle Pakete. |
+| `UndercoverSettings` | Record `(pairs, pack, packName, clueRounds, secondsPerClue, secondsToVote, points)` mit den Grenzen der Spec im Konstruktor und deutschen Meldungen. `pack` ist `null` für alle Pakete. `packName` speichert den Anzeigenamen mit, damit die Kurzbeschreibung ihn zeigen kann (wie bei „Mehrheit gewinnt“); `checkSettings` prüft, dass er zum Paket passt. |
 | `UndercoverChoices` | Alle Pakete aus `allPacks()` für das Formular; eines ohne auswählbares Paar zeigt das Formular als „(keine Paare)“, damit ein so eingestellter Eintrag einen Wert der Auswahl behält. `checkSettings` lehnt ein Paket ab, das `allPacks()` nicht nennt. |
-| `Undercover` | Zustand: die Paare der Runde vollständig (nur auf dem Server), die Teams aus `RoundStart`, die entfernten Spieler, die Punkte je Team bisher, die Spione der bisherigen Durchgänge und der laufende Durchgang (`Pass`). |
+| `UndercoverRound` | Zustand (umgesetzt unter diesem Namen, damit er nicht mit dem Katalogpaket `de.friendsduel.undercover` verwechselt wird): die Paare der Runde vollständig (nur auf dem Server), die Teams aus `RoundStart`, die entfernten Spieler, die Punkte je Team bisher, die Spione der bisherigen Durchgänge und der laufende Durchgang (`Pass`). |
 | `Pass` | Ein Durchgang: Nummer, Paar, Spion, Reihenfolge der Hinweisgeber, Hinweise je Hinweisrunde (Spitzname, Text oder leer), Stimmen, Tipp mit Bewertung, Anerkennung, Punkte je Team. |
 | `UndercoverPhase` | Versiegelt: `Reading(timeLimit)`, `Clue(round, turn, timeLimit)`, `Voting(timeLimit)`, `Guessing(timeLimit)`, `Revealing(timeLimit)` und `Over` (JSON-Namen `reading`, `clue`, `voting`, `guessing`, `revealing`, `over`). Jede Phase außer `Over` trägt ein `TimeLimit`, damit der Rahmen Restzeit zeigt. |
 | `SpyDraw` | Reine Funktion: aus `seed`, Nummer des Durchgangs, teilnehmenden Spielern und bisherigen Spionen den Spion ziehen. Wer im Durchgang davor Spion war, ist ausgeschlossen, solange ein anderer übrig ist. |
@@ -128,6 +128,8 @@ Verbliebene Spieler sind die Spieler aus `teams` ohne die bis zur Auflösung ent
 | `passNumber`, `passCount` | „Wortpaar 1 von 2“ | alle |
 | `phase` | `reading`, `clue`, `voting`, `guessing`, `revealing` | alle |
 | `players` | die Spieler der Runde mit Team und Nummer, ohne entfernte, in der Reihenfolge der Hinweisgeber | alle |
+| `ownNumber` | die eigene Nummer, damit das Handy keinen Knopf für sich selbst zeigt | nur `Viewer.Player`, der an der Runde teilnimmt; sonst leer |
+| `clueRounds` | Zahl der Hinweisrunden für „Hinweisrunde x von y“ | alle |
 | `ownWord` | das eigene Wort | nur `Viewer.Player`, der an der Runde teilnimmt; sonst leer |
 | `clueRound`, `atClue` | laufende Hinweisrunde und wer an der Reihe ist | alle |
 | `clues` | je Hinweisrunde die Hinweise mit Spitzname, Text oder „kein Hinweis“ | alle |

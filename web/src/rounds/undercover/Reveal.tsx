@@ -26,7 +26,10 @@ export function outcomeText(reveal: UndercoverReveal) {
 export function Reveal({ reveal }: { reveal: UndercoverReveal }) {
   const guess = guessText(reveal)
   return (
-    <section aria-label="Auflösung" className="flex flex-col gap-[0.5em]">
+    <section
+      aria-label="Auflösung"
+      className="panel flex flex-col gap-[0.5em] rounded-xl p-[0.75em]"
+    >
       <p className="font-display text-[1.5em] wrap-anywhere">{reveal.spy} war der Spion</p>
       <dl className="grid grid-cols-2 gap-[0.5em]">
         <div className="panel-quiet rounded-lg px-[0.75em] py-[0.5em]">

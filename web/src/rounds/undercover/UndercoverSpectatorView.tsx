@@ -139,13 +139,13 @@ function SpectatorReveal({ reveal }: { reveal: UndercoverReveal }) {
   return (
     <section
       aria-label="Auflösung"
-      className="flex min-h-0 flex-1 flex-col items-center justify-center gap-[2.4cqmin] motion-safe:animate-pop"
+      className="panel m-auto flex min-h-0 w-full flex-col items-center justify-center gap-[2.4cqmin] rounded-[2cqmin] p-[3cqmin] motion-safe:animate-pop"
     >
       <p className="font-display text-[6cqmin] leading-none wrap-anywhere">
         <span className={TEAM_COLOURS[reveal.spyTeam].name}>{reveal.spy}</span> war der Spion
       </p>
       <div className="grid w-full grid-cols-2 gap-[2cqmin]">
-        <div className="panel flex flex-col items-center gap-[0.6cqmin] rounded-[1.6cqmin] p-[2cqmin]">
+        <div className="panel-quiet flex flex-col items-center gap-[0.6cqmin] rounded-[1.6cqmin] p-[2cqmin]">
           <p className="text-[2.4cqmin] font-semibold tracking-[0.2em] uppercase">
             Wort der Mehrheit
           </p>

@@ -70,13 +70,14 @@ test('two phones without a main screen estimate a question in the number field, 
   await field.pressSequentially('2400000')
   await expect(field).toHaveValue('2.400.000')
   await anna.getByRole('button', { name: 'Abschicken' }).click()
-  await expect(anna.getByText(/^Deine Schätzung: 2\.400\.000/)).toBeVisible()
+  // The question is drawn at random; a year is shown without thousands points.
+  await expect(anna.getByText(/^Deine Schätzung: 2\.?400\.?000/)).toBeVisible()
   await expect(field).toBeHidden()
   await expect(ben.getByRole('list', { name: 'Spieler' }).getByRole('listitem')).toHaveText([
     'Anna✓ hat geschätzt',
     'Ben',
   ])
-  await expect(ben.getByText('2.400.000')).toHaveCount(0)
+  await expect(ben.getByText(/2\.?400\.?000/)).toHaveCount(0)
 
   await estimate(ben, '1')
 

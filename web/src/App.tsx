@@ -183,6 +183,7 @@ function PlayerAndSpectatorScreens({
         send({ type: 'setMultiplier', position, multiplier }),
       onSetPlaylistEntrySettings: (position, settings) =>
         send({ type: 'setPlaylistEntrySettings', position, settings }),
+      onAddBot: (level, team) => send({ type: 'addBot', level, team }),
       onRemovePlayer: (nickname) => send({ type: 'removePlayer', nickname }),
       onMovePlayer: (nickname, team) => send({ type: 'movePlayer', nickname, team }),
       onHandOverAdmin: (nickname) => send({ type: 'handOverAdmin', nickname }),

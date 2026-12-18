@@ -8,12 +8,23 @@ const TEAMS: TeamView[] = [
   {
     id: 'RED',
     name: 'Rot',
-    players: [{ nickname: 'Anna', admin: true, self: false, connected: true, avatar: ANY_AVATAR }],
+    players: [
+      {
+        bot: null,
+        nickname: 'Anna',
+        admin: true,
+        self: false,
+        connected: true,
+        avatar: ANY_AVATAR,
+      },
+    ],
   },
   {
     id: 'BLUE',
     name: 'Blau',
-    players: [{ nickname: 'Ben', admin: false, self: true, connected: true, avatar: ANY_AVATAR }],
+    players: [
+      { bot: null, nickname: 'Ben', admin: false, self: true, connected: true, avatar: ANY_AVATAR },
+    ],
   },
 ]
 

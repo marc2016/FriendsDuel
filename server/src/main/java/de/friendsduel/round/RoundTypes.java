@@ -90,6 +90,12 @@ public class RoundTypes implements RoundStarter, SettingsValidator {
         "Diese Einstellungen passen nicht zum Rundentyp „%s“.".formatted(roundType.name()));
   }
 
+  @Override
+  public boolean botsCanPlay(String roundTypeId) {
+    return available.stream()
+        .anyMatch(roundType -> roundType.id().equals(roundTypeId) && roundType.botsCanPlay());
+  }
+
   public RoundType<?, ?> roundType(String roundTypeId) {
     return available.stream()
         .filter(roundType -> roundType.id().equals(roundTypeId))

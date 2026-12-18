@@ -119,6 +119,96 @@ describe('HomePage', () => {
     expect(onFindRoom).toHaveBeenCalledExactlyOnceWith('k7pqm')
   })
 
+  describe('searching without a room code', () => {
+    it('asks for the code instead of searching when the field is empty', async () => {
+      const user = userEvent.setup()
+      const onFindRoom = vi.fn()
+      render(<HomePage {...ACCOUNT_ACTIONS} onOpenRoom={vi.fn()} onFindRoom={onFindRoom} />)
+
+      await user.click(screen.getByRole('button', { name: 'Raum suchen' }))
+
+      const codeEntry = screen.getByRole('form', { name: 'Mit Code beitreten' })
+      expect(within(codeEntry).getByRole('alert')).toHaveTextContent(
+        'Bitte gib einen Raum-Code ein.',
+      )
+      expect(screen.queryByText(/Diesen Raum gibt es nicht/)).not.toBeInTheDocument()
+      expect(onFindRoom).not.toHaveBeenCalled()
+    })
+
+    it('asks for the code instead of searching when the field holds only spaces', async () => {
+      const user = userEvent.setup()
+      const onFindRoom = vi.fn()
+      render(<HomePage {...ACCOUNT_ACTIONS} onOpenRoom={vi.fn()} onFindRoom={onFindRoom} />)
+
+      await user.type(screen.getByLabelText('Raum-Code'), '   ')
+      await user.click(screen.getByRole('button', { name: 'Raum suchen' }))
+
+      const codeEntry = screen.getByRole('form', { name: 'Mit Code beitreten' })
+      expect(within(codeEntry).getByRole('alert')).toHaveTextContent(
+        'Bitte gib einen Raum-Code ein.',
+      )
+      expect(onFindRoom).not.toHaveBeenCalled()
+    })
+
+    it('replaces the message about an unknown code', async () => {
+      const user = userEvent.setup()
+      const onFindRoom = vi.fn()
+      render(
+        <HomePage
+          {...ACCOUNT_ACTIONS}
+          onOpenRoom={vi.fn()}
+          onFindRoom={onFindRoom}
+          problem="Diesen Raum gibt es nicht. Prüfe den Code oder eröffne selbst einen Raum."
+        />,
+      )
+
+      await user.click(screen.getByRole('button', { name: 'Raum suchen' }))
+
+      expect(screen.getAllByRole('alert')).toHaveLength(1)
+      expect(screen.getByRole('alert')).toHaveTextContent('Bitte gib einen Raum-Code ein.')
+      expect(screen.queryByText(/Diesen Raum gibt es nicht/)).not.toBeInTheDocument()
+      expect(onFindRoom).not.toHaveBeenCalled()
+    })
+
+    it('searches again and shows the answer of the server once a code is entered', async () => {
+      const user = userEvent.setup()
+      const onFindRoom = vi.fn()
+      const { rerender } = render(
+        <HomePage {...ACCOUNT_ACTIONS} onOpenRoom={vi.fn()} onFindRoom={onFindRoom} />,
+      )
+      await user.click(screen.getByRole('button', { name: 'Raum suchen' }))
+
+      await user.type(screen.getByLabelText('Raum-Code'), 'NOROOM')
+      await user.click(screen.getByRole('button', { name: 'Raum suchen' }))
+      expect(onFindRoom).toHaveBeenCalledExactlyOnceWith('NOROOM')
+      expect(screen.queryByText('Bitte gib einen Raum-Code ein.')).not.toBeInTheDocument()
+      rerender(
+        <HomePage
+          {...ACCOUNT_ACTIONS}
+          onOpenRoom={vi.fn()}
+          onFindRoom={onFindRoom}
+          problem="Diesen Raum gibt es nicht."
+        />,
+      )
+
+      expect(screen.getByRole('alert')).toHaveTextContent('Diesen Raum gibt es nicht.')
+    })
+
+    it('no longer asks for the code once the visitor tries to open a room', async () => {
+      const user = userEvent.setup()
+      const onOpenRoom = vi.fn()
+      render(<HomePage {...ACCOUNT_ACTIONS} onOpenRoom={onOpenRoom} onFindRoom={vi.fn()} />)
+      await user.click(screen.getByRole('button', { name: 'Raum suchen' }))
+
+      await user.type(screen.getByLabelText('Spitzname'), 'Marc')
+      await user.click(screen.getByRole('radio', { name: 'Blau' }))
+      await user.click(screen.getByRole('button', { name: 'Raum eröffnen' }))
+
+      expect(onOpenRoom).toHaveBeenCalledOnce()
+      expect(screen.queryByText('Bitte gib einen Raum-Code ein.')).not.toBeInTheDocument()
+    })
+  })
+
   it('lets a guest register with username and password', async () => {
     const user = userEvent.setup()
     const onRegister = vi.fn()

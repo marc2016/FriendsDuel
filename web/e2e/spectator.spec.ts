@@ -23,6 +23,7 @@ import {
   openSettings,
   roomCode,
   roundStartBandOf,
+  roundStartBandPlayed,
   scoreboardOf,
 } from './lobby'
 import {
@@ -110,11 +111,14 @@ test('on a 1920 × 1080 screen the lobby, a test round and the result fit withou
 
   await addTestRound(anna, 30)
   await anna.getByRole('button', { name: 'Abend starten' }).click()
+  // Watched from the click on, so that measuring the band cannot make the wait miss its two seconds.
+  const bandPlayed = roundStartBandPlayed({ number: 1, count: 1 }, { Fernseher: screen })
   await expect(screen.getByText('Runde 1 von 1', { exact: true })).toBeVisible()
   const band = (await roundStartBandOf(screen).boundingBox())!
   expect(band.y + band.height).toBeLessThanOrEqual(
     (await screen.getByTestId('round-view').boundingBox())!.y,
   )
+  await bandPlayed
   await expect(screen.getByRole('timer', { name: 'Restzeit' })).toBeInViewport({ ratio: 1 })
   await expectAllInViewWithoutScrolling(screen, 'Punktestand', 'Runde', 'Raum-Code')
   const roundView = (await screen.getByTestId('round-view').boundingBox())!
@@ -122,8 +126,6 @@ test('on a 1920 × 1080 screen the lobby, a test round and the result fit withou
   expect(roundView.height).toBeGreaterThanOrEqual(650)
   expect(roundView.width / roundView.height).toBeGreaterThanOrEqual(1.3)
   expect(roundView.width / roundView.height).toBeLessThanOrEqual(1.55)
-  // axe cannot judge text in the middle of the band's animation; the band leaves after two seconds.
-  await expect(roundStartBandOf(screen)).toBeHidden()
   await expectTextContrastOfAtLeast4_5(screen)
 
   await ben.getByRole('button', { name: 'Buzzer' }).click()
@@ -172,11 +174,11 @@ test('with twelve players, eight of them in team red, a 1920 × 1080 television 
   await addTestRound(anna, 30)
 
   await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await roundStartBandPlayed({ number: 1, count: 1 }, { Fernseher: screen })
 
   await expect(screen.getByText('Runde 1 von 1', { exact: true })).toBeVisible()
   await expect(playersIn(screen, 'Rot')).toHaveText(red)
   await expect(playersIn(screen, 'Blau')).toHaveText(blue)
-  await expect(roundStartBandOf(screen)).toBeHidden()
   await expectNicknamesOfARowOnOneLine(screen.getByRole('region', { name: 'Team Rot' }))
   await expectNicknamesOfARowOnOneLine(screen.getByRole('region', { name: 'Team Blau' }))
   await expectAllInViewWithoutScrolling(
@@ -822,13 +824,13 @@ test('in Primetime the head bar of a 1920 × 1080 television shows in its middle
   await anna.getByRole('button', { name: 'Abend starten' }).click()
   await ben.getByRole('button', { name: 'Buzzer' }).click()
   await anna.getByRole('button', { name: 'Nächste Runde starten' }).click()
+  await roundStartBandPlayed({ number: 2, count: 5 }, { Fernseher: screen })
 
   const bar = screen.getByTestId('broadcast-bar')
   const round = bar.getByText('Runde 2 von 5', { exact: true })
   const roundType = bar.getByText('Umfragebrett', { exact: true })
   await expect(round).toBeVisible()
   await expect(roundType).toBeVisible()
-  await expect(roundStartBandOf(screen)).toBeHidden({ timeout: 10_000 })
   const roundBox = (await round.boundingBox())!
   const roundTypeBox = (await roundType.boundingBox())!
   expect(roundTypeBox.y).toBeGreaterThanOrEqual(roundBox.y + roundBox.height)
@@ -856,10 +858,10 @@ test('in Primetime the head bar of a 1920 × 1080 television with twelve players
   await addTestRound(anna, 30)
 
   await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await roundStartBandPlayed({ number: 1, count: 1 }, { Fernseher: screen })
 
   const bar = screen.getByTestId('broadcast-bar')
   await expect(bar.getByText('Runde 1 von 1', { exact: true })).toBeVisible()
-  await expect(roundStartBandOf(screen)).toBeHidden()
   const barBox = (await bar.boundingBox())!
   const covered = [
     ...(await scoreboardOf(screen).getByRole('img').all()),

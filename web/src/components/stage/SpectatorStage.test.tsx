@@ -96,13 +96,21 @@ describe('SpectatorStage', () => {
 })
 
 const ROUND_TYPES: RoomView['roundTypes'] = [
-  { id: 'testRound', name: 'Testrunde', defaultSettings: {}, settingsChoices: null, offered: true },
+  {
+    id: 'testRound',
+    name: 'Testrunde',
+    defaultSettings: {},
+    settingsChoices: null,
+    offered: true,
+    notOfferedReason: null,
+  },
   {
     id: 'surveyBoard',
     name: 'Umfragebrett',
     defaultSettings: {},
     settingsChoices: null,
     offered: true,
+    notOfferedReason: null,
   },
   {
     id: 'posterRound',
@@ -110,6 +118,7 @@ const ROUND_TYPES: RoomView['roundTypes'] = [
     defaultSettings: {},
     settingsChoices: null,
     offered: true,
+    notOfferedReason: null,
   },
 ]
 

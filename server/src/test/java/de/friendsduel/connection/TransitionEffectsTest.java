@@ -47,6 +47,17 @@ class TransitionEffectsTest {
   }
 
   @Test
+  void theFirstRoundStartsForTheShowOnlyWhenTheIntroEnds() {
+    Room lobby = lobbyOfAnnaInRedAndBenInBlueWithRounds(2);
+    Room inIntro = lobby.startedBy(ANNA, Instant.EPOCH, 7, ENDLESS_ROUNDS, true);
+    Room afterIntro = inIntro.withIntroEndedIfDue(inIntro.introEndsAt().orElseThrow()).room();
+
+    assertThat(TransitionEffects.between(lobby, inIntro)).isEmpty();
+    assertThat(TransitionEffects.between(inIntro, afterIntro))
+        .containsExactly(new MatchEffect.RoundStarted(1, 2));
+  }
+
+  @Test
   void resumingThePausedRoundStartsNoRound() {
     Room paused =
         lobbyOfAnnaInRedAndBenInBlueWithRounds(1)

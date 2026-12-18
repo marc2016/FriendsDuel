@@ -1,0 +1,32 @@
+name: Task
+description: Something to build or change
+labels: ['status: open']
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        After creating the issue, also add the area label you choose below
+        (`area: core`, `area: around` or `area: release`). Forms cannot set it for you.
+  - type: textarea
+    id: what
+    attributes:
+      label: What and why
+      description: A sentence or two on what should change and why.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - 'core: the game itself'
+        - 'around: accounts, settings, looks, administration'
+        - 'release: CI, build, installation, process'
+    validations:
+      required: true
+  - type: input
+    id: plan
+    attributes:
+      label: Plan
+      description: Name of the OpenSpec change, if there is one.
+      placeholder: add-pdf-export

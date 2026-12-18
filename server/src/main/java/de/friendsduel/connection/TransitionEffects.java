@@ -22,10 +22,14 @@ final class TransitionEffects {
     return effects;
   }
 
+  // A round that starts behind the intro starts for the show only once the intro ends.
   private static boolean startsARound(Room before, Room after) {
-    return after.phase() == RoomPhase.ROUND
-        && (before.phase() != RoomPhase.ROUND
-            || before.match().roundIndex() != after.match().roundIndex());
+    if (after.phase() != RoomPhase.ROUND || after.isInIntro()) {
+      return false;
+    }
+    return before.phase() != RoomPhase.ROUND
+        || before.match().roundIndex() != after.match().roundIndex()
+        || before.isInIntro();
   }
 
   private static boolean finishesTheEvening(Room before, Room after) {

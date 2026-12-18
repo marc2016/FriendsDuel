@@ -13,10 +13,10 @@ test('names the look on the page before the browser paints the screen', () => {
 
   render(
     <>
-      <LookOfTheScreen look="comic-pop">{null}</LookOfTheScreen>
+      <LookOfTheScreen look="pixel">{null}</LookOfTheScreen>
       <FirstPaint />
     </>,
   )
 
-  expect(looksSeenBeforePainting).toEqual(['comic-pop'])
+  expect(looksSeenBeforePainting).toEqual(['pixel'])
 })

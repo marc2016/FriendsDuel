@@ -36,8 +36,8 @@ final class RoomJson {
         .build();
   }
 
-  // Only a saved room may hold a look that is no longer offered, say after a rollback; it is read
-  // as none, which the room takes as the default look Pixel. A message asking for such a look stays unreadable.
+  // A saved room may hold a look that is no longer offered, such as Primetime or Comic-Pop; it is
+  // read as none, which the room takes as the default look Pixel.
   private static final class LookNoLongerOffered extends DeserializationProblemHandler {
 
     @Override

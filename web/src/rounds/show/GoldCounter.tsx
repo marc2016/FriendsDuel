@@ -30,7 +30,7 @@ export function GoldCounter({
       <span
         className={cn(
           'font-semibold tracking-[0.4em] whitespace-nowrap text-gold uppercase',
-          large ? 'text-[2.8cqmin]' : 'text-[2.2cqmin]',
+          large ? 'text-round-detail' : 'text-round-caption',
         )}
       >
         {label}

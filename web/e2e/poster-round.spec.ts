@@ -11,7 +11,7 @@ import {
   playersIn,
   playOnlyWesternsWithHelpFromTheStart,
   playOnlyWesternsWithoutHelp,
-  roundStartBandOf,
+  roundStartBandPlayed,
   scoreboardOf,
   switchHelpOff,
   watchOn,
@@ -49,6 +49,7 @@ test('a poster appears on the phones and the screen, reveals itself and resolves
   await switchHelpOff(anna, 0)
 
   await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await roundStartBandPlayed({ number: 1, count: 1 }, { Fernseher: screen })
 
   for (const page of [anna, ben, screen]) {
     await expect(page.getByRole('img', POSTER)).toBeVisible()
@@ -57,7 +58,6 @@ test('a poster appears on the phones and the screen, reveals itself and resolves
   }
   const firstStage = await screen.getByRole('img', POSTER).getAttribute('src')
   await expect(screen.getByRole('img', POSTER)).toBeInViewport({ ratio: 1 })
-  await expect(roundStartBandOf(screen)).toBeHidden()
   const slot = (await screen.getByRole('region', { name: 'Runde' }).boundingBox())!
   expect((await screen.getByRole('img', POSTER).boundingBox())!.height).toBeGreaterThan(
     0.8 * slot.height,

@@ -1,0 +1,31 @@
+name: Bug
+description: Something does not work as it should
+labels: ['bug', 'status: open']
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        After creating the issue, also add the area label you choose below
+        (`area: core`, `area: around` or `area: release`). Forms cannot set it for you.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens
+      description: What you did, what you expected and what happened instead.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - 'core: the game itself'
+        - 'around: accounts, settings, looks, administration'
+        - 'release: CI, build, installation, process'
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Version or commit, if you know it.

@@ -118,6 +118,8 @@ docker compose exec -T db psql -U friendsduel -d friendsduel -c "UPDATE whoami_t
 
 Ein Begriff, der gegen die Regeln für Begriffe verstößt oder dessen `content` sich nicht lesen lässt, bleibt in der Datenbank, wird aber nicht verwendet; das Log des Servers nennt ihn mit Kennung und Grund.
 
+Die Wortpaare für „Undercover“ liegen ebenso in der Datenbank, in den Tabellen `undercover_packs` (Pakete mit Anzeigenamen und Reihenfolge), `undercover_pairs` (eine Zeile je Paar: Paket, ob es eingeschaltet ist, und in `content` Wort der Mehrheit, Wort des Spions und Schwierigkeit) und `undercover_usage` (wann jedes Paar zuletzt gespielt wurde und wie oft). Beim ersten Start legt der Server sie mit den 461 geprüften Paaren in 5 Paketen an; spätere Starts und Updates setzen sie nicht zurück. Abschalten geht wie beim Fragenkatalog, etwa mit `UPDATE undercover_pairs SET enabled = false WHERE id = 'uc-et-0001'`, und ungültige Paare nennt ebenso das Log. Die Sicherung per `pg_dump` unten umfasst die Wortpaare samt ihrer Nutzung.
+
 Eine Sicherung legt dieser Befehl im laufenden Betrieb als `friendsduel.sql` im aktuellen Verzeichnis an; der Server und laufende Spiele werden dabei nicht unterbrochen:
 
 ```

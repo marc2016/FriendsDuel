@@ -1,0 +1,38 @@
+# Proposal
+
+Issue: #129
+
+## Why
+
+Der Abend soll sich wie eine Fernsehshow anfühlen. Wenn heute ein Team Punkte bekommt, ändert sich die Zahl und ein kurzer Klang spielt, aber niemand im Studio reagiert. Marc hat am 18.12.2026 gewünscht, dass zwischendurch ein Publikum zu sehen ist, das klatscht, wenn jemand einen Punkt macht.
+
+## What Changes
+
+- **Publikum im Studio:** Auf dem Hauptbildschirm sitzt vorne im Bild eine Reihe Publikum als Pixel-Silhouetten vor der Bühne.
+- **Applaus bei Punkten:** Bekommt ein Team Punkte, reißt das Publikum die Hände hoch und klatscht, über der Bühne leuchtet ein „Applaus“-Schild, und am Fernseher ist Klatschen zu hören.
+- **Stärker bei großen Momenten:** Am Ende einer Runde und beim Sieg jubelt das Publikum länger.
+- **Ruhig dazwischen:** Ohne Punkte sitzt das Publikum still, und die Punktestände bleiben vor dem Publikum lesbar.
+
+Online und am Tisch (`docs/spielmodi.md`): Das Publikum zeigt die Zuschaueransicht auf dem Hauptbildschirm. Online, ohne Hauptbildschirm, sieht jede Person das Applaus-Schild auf dem eigenen Bildschirm; die Ansichten der Spieler bleiben stumm wie heute.
+
+Nicht Teil dieser Änderung:
+
+- Ein „Oooh“ bei falschen Antworten oder andere Reaktionen als Applaus und Jubel.
+- Ein Publikum, das zu einem Team hält.
+- Ton auf den Handys.
+
+## Capabilities
+
+### New Capabilities
+
+Keine.
+
+### Modified Capabilities
+
+- `spectator-display`: Neue Anforderungen „Publikum im Studio“ und „Applaus bei Punkten“.
+
+## Impact
+
+- **Oberfläche:** Publikumsreihe in der Zuschaueransicht, Applaus-Schild, Applaus- und Jubelklang zu den bestehenden Show-Momenten.
+- **Server und Protokoll:** keine Änderung; die Punkte-Ereignisse gibt es schon.
+- **Tests:** Oberflächentests für Applaus bei Punkten und Ruhe ohne Punkte, Prüfung, dass Applaus nach Neuladen nicht erneut spielt.

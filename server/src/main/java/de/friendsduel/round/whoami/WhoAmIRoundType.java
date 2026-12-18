@@ -350,7 +350,7 @@ class WhoAmIRoundType implements RoundType<WhoAmISettings, WhoAmI> {
               && state.participates(player)
               && !voting.player().equals(player)
               && !voting.votes().containsKey(player.value());
-      case BUZZ, ACCEPT_ANSWER -> false;
+      case BUZZ, ACCEPT_ANSWER, DRAW -> false;
     };
   }
 

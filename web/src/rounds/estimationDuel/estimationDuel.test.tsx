@@ -91,4 +91,29 @@ describe('estimationDuel', () => {
     ).toEqual([{ mood: 'sad', team: 'RED' }])
     expect(estimationDuel.avatarCues!({ type: 'estimated', player: 'Anna' })).toEqual([])
   })
+
+  it('reports every changed number and a return to all packs', () => {
+    const onChange = vi.fn()
+    const chosen = { ...defaults, pack: 'deutschland', packName: 'Deutschland in Zahlen' }
+    render(
+      <estimationDuel.SettingsFields
+        settings={chosen}
+        onChange={onChange}
+        idPrefix="entry-0"
+        choices={choices}
+      />,
+    )
+
+    const changes: [string, string, Partial<EstimationDuelSettings>][] = [
+      ['Zahl der Fragen', '8', { questions: 8 }],
+      ['Sekunden zum Schätzen', '90', { secondsToEstimate: 90 }],
+      ['Punkte je Frage', '25', { points: 25 }],
+    ]
+    for (const [label, value, changed] of changes) {
+      fireEvent.change(screen.getByLabelText(label), { target: { value } })
+      expect(onChange).toHaveBeenLastCalledWith({ ...chosen, ...changed })
+    }
+    fireEvent.change(screen.getByLabelText('Paket'), { target: { value: '' } })
+    expect(onChange).toHaveBeenLastCalledWith({ ...chosen, pack: null, packName: null })
+  })
 })

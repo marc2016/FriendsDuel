@@ -4,5 +4,11 @@ public enum AvatarBuild {
   SLIM,
   MEDIUM,
   STURDY,
-  ROUND
+  ROUND,
+  // Only bots have this build; no player can choose it.
+  ROBOT;
+
+  static AvatarBuild[] ofPlayers() {
+    return new AvatarBuild[] {SLIM, MEDIUM, STURDY, ROUND};
+  }
 }

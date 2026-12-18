@@ -1,0 +1,44 @@
+/* Entwürfe Minispiele – baut auf ../pixel/pixel.css auf */
+.mg-main { position: absolute; top: 160px; left: 60px; right: 60px; bottom: 40px; display: flex; gap: 40px; }
+.mg-col { display: flex; flex-direction: column; gap: 24px; }
+.mg-box { padding: 20px 24px; --bg: #120b2a; --hi: #2a1f55; --lo: #000; }
+.mg-gold { --c: var(--yellow); --bg: #1b1240; }
+.mg-big { font-family: var(--display); color: var(--yellow); text-shadow: 6px 6px 0 var(--ink); }
+.mg-note { font-family: var(--hud); font-size: 30px; color: var(--grey); letter-spacing: 2px; }
+.mg-note b { color: var(--white); font-weight: 400; }
+.mg-field { padding: 0; line-height: 0; --bg: var(--ink); }
+.r { color: var(--red-hi); } .b { color: var(--blue-hi); } .y { color: var(--yellow); } .g { color: var(--green); }
+
+/* Liste mit Figuren */
+.mg-list { display: flex; flex-direction: column; gap: 14px; }
+.mg-row { display: flex; align-items: center; gap: 16px; padding: 8px 16px; }
+.mg-row.red { --bg: var(--red); --hi: var(--red-hi); --lo: var(--red-lo); }
+.mg-row.blue { --bg: var(--blue); --hi: var(--blue-hi); --lo: var(--blue-lo); }
+.mg-row.out { opacity: 0.4; }
+.mg-row .nm { font-family: var(--display); font-size: 22px; text-shadow: 3px 3px 0 var(--ink); flex: 1; }
+.mg-row .val { font-family: var(--display); font-size: 26px; text-shadow: 3px 3px 0 var(--ink); }
+.mg-row .tag { font-family: var(--display); font-size: 16px; color: var(--ink); background: var(--yellow); padding: 6px 8px; }
+
+/* Handy */
+.mg-ph { position: absolute; inset: 0; padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 14px; }
+.mg-ph-title { text-align: center; font-family: var(--display); font-size: 14px; color: var(--yellow); text-shadow: 3px 3px 0 var(--ink); }
+.mg-ph-txt { text-align: center; font-size: 22px; font-weight: 700; line-height: 1.2; }
+.mg-ph-txt small { display: block; font-family: var(--hud); font-weight: 400; font-size: 22px; color: var(--grey); }
+.mg-btn { border: 0; display: grid; place-items: center; font-family: var(--display); color: var(--white); text-shadow: 3px 3px 0 var(--ink); }
+.mg-btn.huge { height: 300px; font-size: 40px; --bg: var(--pink); --hi: #ff8fc8; --lo: #8a0f4a; }
+.mg-btn.go { height: 120px; font-size: 22px; --bg: var(--green); --hi: #a6f5c3; --lo: #157a3a; color: var(--ink); text-shadow: none; }
+.mg-stat { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; }
+.mg-stat span { font-family: var(--hud); font-size: 22px; color: var(--grey); }
+.mg-stat b { font-family: var(--display); font-weight: 400; font-size: 14px; color: var(--yellow); }
+.mg-pads { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.mg-pad { height: 170px; border: 0; }
+.mg-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.mg-pick { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 4px; border: 0; color: var(--white); }
+.mg-pick.red { --bg: var(--red); --hi: var(--red-hi); --lo: var(--red-lo); }
+.mg-pick.blue { --bg: var(--blue); --hi: var(--blue-hi); --lo: var(--blue-lo); }
+.mg-pick b { font-family: var(--display); font-weight: 400; font-size: 12px; text-shadow: 2px 2px 0 var(--ink); }
+.mg-bar { height: 22px; padding: 0; --bg: var(--ink); position: relative; }
+.mg-bar i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--yellow); }
+.mg-dpad { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 96px); gap: 10px; }
+.mg-dpad .mg-btn { font-size: 30px; --bg: var(--tile); --hi: var(--tile-hi); --lo: var(--tile-lo); }
+.mg-dpad .mg-btn.on { --c: var(--yellow); --bg: #3d2d7a; }

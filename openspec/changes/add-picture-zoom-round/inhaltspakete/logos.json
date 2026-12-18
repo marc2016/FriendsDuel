@@ -1,0 +1,2502 @@
+{
+  "pack": "logos",
+  "name": "Logos & Zeichen",
+  "language": "de",
+  "reviewed": true,
+  "pictures": [
+    {
+      "id": "pic-lo-0001",
+      "answer": "Adidas",
+      "accepted": [
+        "Adidas",
+        "Adidas AG"
+      ],
+      "tooGeneral": [
+        "Sportmarke",
+        "Marke"
+      ],
+      "confusions": [
+        "Puma",
+        "Nike"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Adidas",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
+      }
+    },
+    {
+      "id": "pic-lo-0002",
+      "answer": "Nike",
+      "accepted": [
+        "Nike",
+        "Nike Swoosh",
+        "Swoosh"
+      ],
+      "tooGeneral": [
+        "Sportmarke",
+        "Marke"
+      ],
+      "confusions": [
+        "Adidas"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Nike (Unternehmen)",
+        "file": "Logo NIKE.svg",
+        "author": "Carolyn Davidson, Nike",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-lo-0003",
+      "answer": "Puma",
+      "accepted": [
+        "Puma",
+        "Puma SE"
+      ],
+      "tooGeneral": [
+        "Sportmarke",
+        "Marke"
+      ],
+      "confusions": [
+        "Adidas"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Puma (Unternehmen)",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Puma_Logo.svg: Datei nicht auf Commons"
+      }
+    },
+    {
+      "id": "pic-lo-0004",
+      "answer": "Coca-Cola",
+      "accepted": [
+        "Coca-Cola",
+        "Coke",
+        "Cola"
+      ],
+      "tooGeneral": [
+        "Getränk",
+        "Marke"
+      ],
+      "confusions": [
+        "Pepsi"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Coca-Cola",
+        "file": "Coca-Cola Glas mit Eis.jpg",
+        "author": "Summi from German Wikipedia",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-lo-0005",
+      "answer": "Pepsi",
+      "accepted": [
+        "Pepsi",
+        "Pepsi-Cola"
+      ],
+      "tooGeneral": [
+        "Getränk",
+        "Marke"
+      ],
+      "confusions": [
+        "Coca-Cola"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Pepsi",
+        "file": "Pepsi 2023.svg",
+        "author": "™/®PepsiCo, Inc.",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-lo-0006",
+      "answer": "McDonald’s",
+      "accepted": [
+        "McDonald’s",
+        "Mäcces"
+      ],
+      "tooGeneral": [
+        "Fast Food",
+        "Restaurant"
+      ],
+      "confusions": [
+        "Burger King"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "McDonald’s",
+        "file": "McDonald's Golden Arches.svg",
+        "author": "McDonald's",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-lo-0007",
+      "answer": "Burger King",
+      "accepted": [
+        "Burger King",
+        "BK"
+      ],
+      "tooGeneral": [
+        "Fast Food",
+        "Restaurant"
+      ],
+      "confusions": [
+        "McDonald’s"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Burger King",
+        "file": "Burger King 2020.svg",
+        "author": "Burger King",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-lo-0008",
+      "answer": "Lego",
+      "accepted": [
+        "Lego"
+      ],
+      "tooGeneral": [
+        "Spielzeug",
+        "Marke"
+      ],
+      "confusions": [
+        "Playmobil"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Lego",
+        "file": "LEGO logo.svg",
+        "author": "The Lego Group",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-lo-0009",
+      "answer": "Playmobil",
+      "accepted": [
+        "Playmobil"
+      ],
+      "tooGeneral": [
+        "Spielzeug",
+        "Marke"
+      ],
+      "confusions": [
+        "Lego"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Playmobil",
+        "file": "MfKF-SPWz-Spielfiguren-IMG 9340.jpg",
+        "author": "Kandschwar",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-lo-0010",
+      "answer": "Haribo",
+      "accepted": [
+        "Haribo"
+      ],
+      "tooGeneral": [
+        "Süßigkeiten",
+        "Marke"
+      ],
+      "confusions": [
+        "Katjes"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Haribo",
+        "file": "Haribo Logistikbereich.jpg",
+        "author": "Nicolas17",
+        "licence": "CC BY-SA 2.5",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-lo-0011",
+      "answer": "Milka",
+      "accepted": [
+        "Milka"
+      ],
+      "tooGeneral": [
+        "Schokolade",
+        "Marke"
+      ],
+      "confusions": [
+        "Ritter Sport"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Milka",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
+      }
+    },
+    {
+      "id": "pic-lo-0012",
+      "answer": "Ritter Sport",
+      "accepted": [
+        "Ritter Sport"
+      ],
+      "tooGeneral": [
+        "Schokolade",
+        "Marke"
+      ],
+      "confusions": [
+        "Milka"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Ritter Sport",
+        "file": "Ritter Sport logo.svg",
+        "author": "Alfred Ritter GmbH & Co. KG",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-lo-0013",
+      "answer": "Nutella",
+      "accepted": [
+        "Nutella"
+      ],
+      "tooGeneral": [
+        "Brotaufstrich",
+        "Marke"
+      ],
+      "confusions": [
+        "Nudossi"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Nutella",
+        "file": "Nutella for breakfast - Flickr - love.jsc.jpg",
+        "author": "Janine from South Korea, United States",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-lo-0014",
+      "answer": "Kinder",
+      "accepted": [
+        "Kinder",
+        "Kinder Schokolade",
+        "Ferrero Kinder"
+      ],
+      "tooGeneral": [
+        "Schokolade",
+        "Marke"
+      ],
+      "confusions": [
+        "Milka"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Kinder (Marke)",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
+      }
+    },
+    {
+      "id": "pic-lo-0015",
+      "answer": "Volkswagen",
+      "accepted": [
+        "Volkswagen",
+        "VW"
+      ],
+      "tooGeneral": [
+        "Auto",
+        "Automarke"
+      ],
+      "confusions": [
+        "Audi"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Volkswagen",
+        "file": "Volkswagen logo 2019.svg",
+        "author": "Volkswagen",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-lo-0016",
+      "answer": "Audi",
+      "accepted": [
+        "Audi",
+        "Audi AG"
+      ],
+      "tooGeneral": [
+        "Auto",
+        "Automarke"
+      ],
+      "confusions": [
+        "Volkswagen",
+        "Olympische Ringe"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Audi",
+        "file": "Audi in Neckarsulm - panoramio.jpg",
+        "author": "qwesy qwesy",
+        "licence": "CC BY 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-lo-0017",
+      "answer": "BMW",
+      "accepted": [
+        "BMW",
+        "Bayerische Motoren Werke"
+      ],
+      "tooGeneral": [
+        "Auto",
+        "Automarke"
+      ],
+      "confusions": [
+        "Mercedes-Benz"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "BMW",
+        "file": "Logo BMW Group 2021.svg",
+        "author": "BMW Group",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-lo-0018",
+      "answer": "Mercedes-Benz",
+      "accepted": [
+        "Mercedes-Benz",
+        "Mercedes",
+        "Daimler",
+        "Mercedes-Stern"
+      ],
+      "tooGeneral": [
+        "Auto",
+        "Automarke"
+      ],
+      "confusions": [
+        "BMW"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Mercedes-Benz",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Mercedes-Benz_Star_2025.svg: Datei nicht auf Commons"
+      }
+    },
+    {
+      "id": "pic-lo-0019",
+      "answer": "Opel",
+      "accepted": [
+        "Opel"
+      ],
+      "tooGeneral": [
+        "Auto",
+        "Automarke"
+      ],
+      "confusions": [
+        "Volkswagen"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Opel",
+        "file": "Opel logo 2023.svg",
+        "author": "Opel",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-lo-0020",
+      "answer": "Porsche",
+      "accepted": [
+        "Porsche",
+        "Porsche AG"
+      ],
+      "tooGeneral": [
+        "Auto",
+        "Automarke"
+      ],
+      "confusions": [
+        "Ferrari"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Porsche",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Porsche_crest_color_m_rgb.png: Datei nicht auf Commons"
+      },
+      "uncertain": true,
+      "note": "Wappen ist bildreich, freie Lizenz auf Commons prüfen"
+    },
+    {
+      "id": "pic-lo-0021",
+      "answer": "Ferrari",
+      "accepted": [
+        "Ferrari"
+      ],
+      "tooGeneral": [
+        "Auto",
+        "Automarke"
+      ],
+      "confusions": [
+        "Porsche",
+        "Lamborghini"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Ferrari",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Ferrari.svg: Datei nicht auf Commons"
+      },
+      "uncertain": true,
+      "note": "Pferd im Logo ist bildreich, freie Lizenz auf Commons prüfen"
+    },
+    {
+      "id": "pic-lo-0022",
+      "answer": "Toyota",
+      "accepted": [
+        "Toyota"
+      ],
+      "tooGeneral": [
+        "Auto",
+        "Automarke"
+      ],
+      "confusions": [
+        "Honda"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Toyota",
+        "file": "Toyota Headquarter Toyota City.jpg",
+        "author": "Chris 73",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-lo-0023",
+      "answer": "Renault",
+      "accepted": [
+        "Renault"
+      ],
+      "tooGeneral": [
+        "Auto",
+        "Automarke"
+      ],
+      "confusions": [
+        "Citroën"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Renault",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Renault_2024_logo.svg: Datei nicht auf Commons"
+      }
+    },
+    {
+      "id": "pic-lo-0024",
+      "answer": "Citroën",
+      "accepted": [
+        "Citroën"
+      ],
+      "tooGeneral": [
+        "Auto",
+        "Automarke"
+      ],
+      "confusions": [
+        "Renault"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Citroën",
+        "file": "Citroen 2022.svg",
+        "author": "Citroën",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-lo-0025",
+      "answer": "Peugeot",
+      "accepted": [
+        "Peugeot"
+      ],
+      "tooGeneral": [
+        "Auto",
+        "Automarke"
+      ],
+      "confusions": [
+        "Renault"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Peugeot",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Peugeot-Logos-Historie.gif: Datei nicht auf Commons"
+      },
+      "uncertain": true,
+      "note": "Löwe im Logo ist bildreich, freie Lizenz auf Commons prüfen"
+    },
+    {
+      "id": "pic-lo-0026",
+      "answer": "Fiat",
+      "accepted": [
+        "Fiat"
+      ],
+      "tooGeneral": [
+        "Auto",
+        "Automarke"
+      ],
+      "confusions": [
+        "Ferrari"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Fiat",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
+      }
+    },
+    {
+      "id": "pic-lo-0027",
+      "answer": "Škoda",
+      "accepted": [
+        "Škoda"
+      ],
+      "tooGeneral": [
+        "Auto",
+        "Automarke"
+      ],
+      "confusions": [
+        "Volkswagen"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Škoda Auto",
+        "file": "Skoda Vorstand Genf 2018.jpg",
+        "author": "Alexander Migl",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-lo-0028",
+      "answer": "Tesla",
+      "accepted": [
+        "Tesla",
+        "Tesla Motors"
+      ],
+      "tooGeneral": [
+        "Auto",
+        "Automarke"
+      ],
+      "confusions": [
+        "SpaceX"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Tesla, Inc.",
+        "file": "Tesla Motors.svg",
+        "author": "Tesla",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-lo-0029",
+      "answer": "Mitsubishi",
+      "accepted": [
+        "Mitsubishi",
+        "Mitsubishi Motors"
+      ],
+      "tooGeneral": [
+        "Auto",
+        "Automarke"
+      ],
+      "confusions": [
+        "Toyota"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Mitsubishi Motors",
+        "file": "Mitsubishi motors new logo.svg",
+        "author": "Mitsubishi Motors Corporation",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-lo-0030",
+      "answer": "Michelin",
+      "accepted": [
+        "Michelin",
+        "Michelin-Männchen",
+        "Bibendum"
+      ],
+      "tooGeneral": [
+        "Reifen",
+        "Marke"
+      ],
+      "confusions": [
+        "Continental"
+      ],
+      "difficulty": "schwer",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Michelin",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
+      },
+      "uncertain": true,
+      "note": "Michelin-Männchen ist bildreich, freie Lizenz auf Commons prüfen"
+    },
+    {
+      "id": "pic-lo-0031",
+      "answer": "Shell",
+      "accepted": [
+        "Shell",
+        "Shell-Muschel"
+      ],
+      "tooGeneral": [
+        "Tankstelle",
+        "Marke"
+      ],
+      "confusions": [
+        "Aral"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Shell plc",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Royal_Dutch_Shell.svg: Datei nicht auf Commons"
+      }
+    },
+    {
+      "id": "pic-lo-0032",
+      "answer": "Aral",
+      "accepted": [
+        "Aral"
+      ],
+      "tooGeneral": [
+        "Tankstelle",
+        "Marke"
+      ],
+      "confusions": [
+        "Shell"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Aral",
+        "file": "Aral Logo.svg",
+        "author": "Unknown authorUnknown author",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-lo-0033",
+      "answer": "Deutsche Bahn",
+      "accepted": [
+        "Deutsche Bahn",
+        "DB",
+        "Bahn"
+      ],
+      "tooGeneral": [
+        "Marke"
+      ],
+      "confusions": [
+        "Deutsche Post"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Deutsche Bahn",
+        "file": "Deutsche Bahn AG-Logo.svg",
+        "author": "™/®Deutsche Bahn AG",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-lo-0034",
+      "answer": "Deutsche Post",
+      "accepted": [
+        "Deutsche Post",
+        "Post",
+        "DHL"
+      ],
+      "tooGeneral": [
+        "Marke"
+      ],
+      "confusions": [
+        "Deutsche Bahn"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Deutsche Post",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
+      }
+    },
+    {
+      "id": "pic-lo-0035",
+      "answer": "Lufthansa",
+      "accepted": [
+        "Lufthansa",
+        "Deutsche Lufthansa",
+        "Kranich"
+      ],
+      "tooGeneral": [
+        "Fluggesellschaft",
+        "Airline"
+      ],
+      "confusions": [
+        "Condor"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Lufthansa",
+        "file": "D-AIXI LH A359 Dortmund (40783613370).jpg",
+        "author": "TJDarmstadt",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-lo-0036",
+      "answer": "Deutsche Telekom",
+      "accepted": [
+        "Deutsche Telekom",
+        "Telekom",
+        "T"
+      ],
+      "tooGeneral": [
+        "Telefon",
+        "Marke"
+      ],
+      "confusions": [
+        "Vodafone"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Deutsche Telekom",
+        "file": "Deutsche Telekom 2022.svg",
+        "author": "Deutsche Telekom",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-lo-0037",
+      "answer": "Vodafone",
+      "accepted": [
+        "Vodafone"
+      ],
+      "tooGeneral": [
+        "Telefon",
+        "Marke"
+      ],
+      "confusions": [
+        "Telekom"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Vodafone",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
+      }
+    },
+    {
+      "id": "pic-lo-0038",
+      "answer": "Sparkasse",
+      "accepted": [
+        "Sparkasse",
+        "Sparkassen"
+      ],
+      "tooGeneral": [
+        "Bank"
+      ],
+      "confusions": [
+        "Volksbank"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Sparkasse",
+        "file": "Karte Geschäftsgebiete deutscher Sparkassen und Sparkassenverbände.png",
+        "author": "Ovinator",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-lo-0039",
+      "answer": "Deutsche Bank",
+      "accepted": [
+        "Deutsche Bank",
+        "Deutsche Bank AG"
+      ],
+      "tooGeneral": [
+        "Bank"
+      ],
+      "confusions": [
+        "Commerzbank"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Deutsche Bank",
+        "file": "Deutsche-Bank-Hochhaus FFM.jpg",
+        "author": "Bücherradfahrer",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-lo-0040",
+      "answer": "Commerzbank",
+      "accepted": [
+        "Commerzbank"
+      ],
+      "tooGeneral": [
+        "Bank"
+      ],
+      "confusions": [
+        "Deutsche Bank"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Commerzbank",
+        "file": "Frankfurt Commerzbank vom Schaumainkai.jpg",
+        "author": "Photo: Andreas Praefcke",
+        "licence": "CC BY 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-lo-0041",
+      "answer": "Volksbank",
+      "accepted": [
+        "Volksbank",
+        "Volks- und Raiffeisenbanken",
+        "Raiffeisenbank"
+      ],
+      "tooGeneral": [
+        "Bank"
+      ],
+      "confusions": [
+        "Sparkasse"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Volksbanken Raiffeisenbanken",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
+      }
+    },
+    {
+      "id": "pic-lo-0042",
+      "answer": "Aldi",
+      "accepted": [
+        "Aldi",
+        "Aldi Süd",
+        "Aldi Nord"
+      ],
+      "tooGeneral": [
+        "Supermarkt",
+        "Discounter"
+      ],
+      "confusions": [
+        "Lidl"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Aldi",
+        "file": "Aldi Nord und Aldi Süd logos.svg",
+        "author": "Aldi Nord Deutschland Stiftung & Co. KG, Aldi Süd Dienstleistungs-SE & Co. oHG",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-lo-0043",
+      "answer": "Lidl",
+      "accepted": [
+        "Lidl"
+      ],
+      "tooGeneral": [
+        "Supermarkt",
+        "Discounter"
+      ],
+      "confusions": [
+        "Aldi",
+        "Netto"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Lidl",
+        "file": "Lidl-Logo.svg",
+        "author": "Lidl Stiftung & Co. KG",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-lo-0044",
+      "answer": "Edeka",
+      "accepted": [
+        "Edeka"
+      ],
+      "tooGeneral": [
+        "Supermarkt"
+      ],
+      "confusions": [
+        "Rewe"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Edeka",
+        "file": "Edeka Logo Aktuell.svg",
+        "author": "EDEKA ZENTRALE Stiftung & Co. KG",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-lo-0045",
+      "answer": "Rewe",
+      "accepted": [
+        "Rewe"
+      ],
+      "tooGeneral": [
+        "Supermarkt"
+      ],
+      "confusions": [
+        "Edeka"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Rewe",
+        "file": "Logo REWE.svg",
+        "author": "Unknown authorUnknown author",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-lo-0046",
+      "answer": "dm",
+      "accepted": [
+        "dm",
+        "dm-drogerie markt"
+      ],
+      "tooGeneral": [
+        "Drogerie"
+      ],
+      "confusions": [
+        "Rossmann"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Dm-drogerie markt",
+        "file": "Dm-drogerie markt logo.svg",
+        "author": "Unknown authorUnknown author",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-lo-0047",
+      "answer": "Rossmann",
+      "accepted": [
+        "Rossmann"
+      ],
+      "tooGeneral": [
+        "Drogerie"
+      ],
+      "confusions": [
+        "dm"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Dirk Rossmann GmbH",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
+      }
+    },
+    {
+      "id": "pic-lo-0048",
+      "answer": "Ikea",
+      "accepted": [
+        "Ikea"
+      ],
+      "tooGeneral": [
+        "Möbelhaus"
+      ],
+      "confusions": [
+        "Poco"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Ikea",
+        "file": "Ikea logo.svg",
+        "author": "IKEA International Group",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-lo-0049",
+      "answer": "MediaMarkt",
+      "accepted": [
+        "MediaMarkt"
+      ],
+      "tooGeneral": [
+        "Elektronikmarkt"
+      ],
+      "confusions": [
+        "Saturn"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "MediaMarkt",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
+      }
+    },
+    {
+      "id": "pic-lo-0050",
+      "answer": "Saturn",
+      "accepted": [
+        "Saturn"
+      ],
+      "tooGeneral": [
+        "Elektronikmarkt"
+      ],
+      "confusions": [
+        "MediaMarkt"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Saturn (Handelskette)",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
+      }
+    },
+    {
+      "id": "pic-lo-0051",
+      "answer": "Zalando",
+      "accepted": [
+        "Zalando"
+      ],
+      "tooGeneral": [
+        "Onlineshop"
+      ],
+      "confusions": [
+        "Otto"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Zalando",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
+      }
+    },
+    {
+      "id": "pic-lo-0052",
+      "answer": "Amazon",
+      "accepted": [
+        "Amazon",
+        "Amazon.com"
+      ],
+      "tooGeneral": [
+        "Onlineshop",
+        "Versandhändler"
+      ],
+      "confusions": [
+        "eBay"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Amazon",
+        "file": "Jeff Bezos 2016.jpg",
+        "author": "U.S. Department of Defense photo by Senior Master Sgt. Adrian Cadiz",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-lo-0053",
+      "answer": "eBay",
+      "accepted": [
+        "eBay"
+      ],
+      "tooGeneral": [
+        "Onlineshop",
+        "Auktion"
+      ],
+      "confusions": [
+        "Amazon"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "eBay",
+        "file": "EBay logo.svg",
+        "author": "Lippincott Studio/Adrian Frutiger (typeface).",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-lo-0054",
+      "answer": "Google",
+      "accepted": [
+        "Google",
+        "Google LLC"
+      ],
+      "tooGeneral": [
+        "Suchmaschine"
+      ],
+      "confusions": [
+        "Bing"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Google",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
+      }
+    },
+    {
+      "id": "pic-lo-0055",
+      "answer": "Apple",
+      "accepted": [
+        "Apple",
+        "Apple Inc."
+      ],
+      "tooGeneral": [
+        "Computer",
+        "Marke"
+      ],
+      "confusions": [
+        "Samsung"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Apple",
+        "file": "Apple logo black.svg",
+        "author": "Original:  Rob Janoff",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      },
+      "uncertain": true,
+      "note": "Apfel-Logo ist bildreich, freie Lizenz auf Commons prüfen"
+    },
+    {
+      "id": "pic-lo-0056",
+      "answer": "Microsoft",
+      "accepted": [
+        "Microsoft",
+        "Windows"
+      ],
+      "tooGeneral": [
+        "Computer",
+        "Software"
+      ],
+      "confusions": [
+        "Apple"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Microsoft",
+        "file": "Building92microsoft.jpg",
+        "author": "Coolcaesar",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-lo-0057",
+      "answer": "Samsung",
+      "accepted": [
+        "Samsung"
+      ],
+      "tooGeneral": [
+        "Elektronik",
+        "Marke"
+      ],
+      "confusions": [
+        "LG"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Samsung",
+        "file": "Samsung headquarters.jpg",
+        "author": "Oskar Alexanderson",
+        "licence": "CC BY-SA 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-lo-0058",
+      "answer": "Sony",
+      "accepted": [
+        "Sony"
+      ],
+      "tooGeneral": [
+        "Elektronik",
+        "Marke"
+      ],
+      "confusions": [
+        "Samsung"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Sony",
+        "file": "Sony headquarters (crop).jpg",
+        "author": "Original version:Shuichi Aizawa, Cropped version:Koh-etsu",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-lo-0059",
+      "answer": "Nintendo",
+      "accepted": [
+        "Nintendo"
+      ],
+      "tooGeneral": [
+        "Spiele",
+        "Konsole"
+      ],
+      "confusions": [
+        "Sega"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Nintendo",
+        "file": "Nintendo.svg",
+        "author": "Nintendo",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-lo-0060",
+      "answer": "PlayStation",
+      "accepted": [
+        "PlayStation",
+        "PS"
+      ],
+      "tooGeneral": [
+        "Konsole",
+        "Spiele"
+      ],
+      "confusions": [
+        "Xbox"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "PlayStation",
+        "file": "Playstation logo colour.svg",
+        "author": "Sony - Manabu Sakamoto",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-lo-0061",
+      "answer": "Facebook",
+      "accepted": [
+        "Facebook",
+        "Meta"
+      ],
+      "tooGeneral": [
+        "Soziales Netzwerk"
+      ],
+      "confusions": [
+        "Instagram"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Facebook",
+        "file": "2023 Facebook icon.svg",
+        "author": "Facebook",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-lo-0062",
+      "answer": "Instagram",
+      "accepted": [
+        "Instagram",
+        "Insta"
+      ],
+      "tooGeneral": [
+        "Soziales Netzwerk"
+      ],
+      "confusions": [
+        "Facebook"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Instagram",
+        "file": "Instagram logo 2022.svg",
+        "author": "Instagram",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-lo-0063",
+      "answer": "WhatsApp",
+      "accepted": [
+        "WhatsApp"
+      ],
+      "tooGeneral": [
+        "Messenger"
+      ],
+      "confusions": [
+        "Telegram"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "WhatsApp",
+        "file": "WhatsApp Logo green.svg",
+        "author": "WhatsApp",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-lo-0064",
+      "answer": "YouTube",
+      "accepted": [
+        "YouTube"
+      ],
+      "tooGeneral": [
+        "Video",
+        "Videoportal"
+      ],
+      "confusions": [
+        "Netflix"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "YouTube",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
+      }
+    },
+    {
+      "id": "pic-lo-0065",
+      "answer": "Netflix",
+      "accepted": [
+        "Netflix"
+      ],
+      "tooGeneral": [
+        "Streaming"
+      ],
+      "confusions": [
+        "YouTube"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Netflix",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
+      }
+    },
+    {
+      "id": "pic-lo-0066",
+      "answer": "Spotify",
+      "accepted": [
+        "Spotify"
+      ],
+      "tooGeneral": [
+        "Streaming",
+        "Musik"
+      ],
+      "confusions": [
+        "Apple Music"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Spotify",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
+      }
+    },
+    {
+      "id": "pic-lo-0067",
+      "answer": "Wikipedia",
+      "accepted": [
+        "Wikipedia",
+        "Wikipedia-Globus"
+      ],
+      "tooGeneral": [
+        "Lexikon"
+      ],
+      "confusions": [
+        "Wikimedia"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Wikipedia",
+        "file": "Wikipedia-logo-v2.svg",
+        "author": "Version 1 by Nohat (concept by Paullusmagnus); Wikimedia.",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "focus": null
+      },
+      "uncertain": true,
+      "note": "Puzzle-Globus ist bildreich, Lizenz CC BY-SA prüfen"
+    },
+    {
+      "id": "pic-lo-0068",
+      "answer": "Firefox",
+      "accepted": [
+        "Firefox",
+        "Mozilla Firefox"
+      ],
+      "tooGeneral": [
+        "Browser"
+      ],
+      "confusions": [
+        "Chrome"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Mozilla Firefox",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Firefox_logo,_2019.svg: Lizenz nicht erlaubt: MPL 2"
+      },
+      "uncertain": true,
+      "note": "Fuchs-Logo ist bildreich, Lizenz auf Commons prüfen"
+    },
+    {
+      "id": "pic-lo-0069",
+      "answer": "Twitter",
+      "accepted": [
+        "Twitter",
+        "X"
+      ],
+      "tooGeneral": [
+        "Soziales Netzwerk"
+      ],
+      "confusions": [
+        "Facebook"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Twitter",
+        "file": "X logo 2023.svg",
+        "author": "Sawyer Merritt on Twitter",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      },
+      "uncertain": true,
+      "note": "Vogel-Logo ist bildreich, Lizenz auf Commons prüfen"
+    },
+    {
+      "id": "pic-lo-0070",
+      "answer": "Olympische Ringe",
+      "accepted": [
+        "Olympische Ringe",
+        "Olympia",
+        "Olympische Spiele"
+      ],
+      "tooGeneral": [
+        "Symbol"
+      ],
+      "confusions": [
+        "Audi"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Olympische Ringe",
+        "file": "Olympic flag.svg",
+        "author": "Original author: Pierre de Coubertin (1863-1937)",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-lo-0071",
+      "answer": "Rotes Kreuz",
+      "accepted": [
+        "Rotes Kreuz",
+        "Deutsches Rotes Kreuz",
+        "DRK"
+      ],
+      "tooGeneral": [
+        "Hilfsorganisation"
+      ],
+      "confusions": [
+        "Johanniter",
+        "Grünes Kreuz"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Rotes Kreuz",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
+      }
+    },
+    {
+      "id": "pic-lo-0072",
+      "answer": "Fairtrade",
+      "accepted": [
+        "Fairtrade",
+        "Fairtrade-Siegel"
+      ],
+      "tooGeneral": [
+        "Siegel"
+      ],
+      "confusions": [
+        "Bio-Siegel"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Fairtrade-Siegel",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
+      },
+      "uncertain": true,
+      "note": "Siegel mit Figur, Lizenz auf Commons prüfen"
+    },
+    {
+      "id": "pic-lo-0073",
+      "answer": "Recycling-Symbol",
+      "accepted": [
+        "Recycling-Symbol",
+        "Recycling"
+      ],
+      "tooGeneral": [
+        "Symbol"
+      ],
+      "confusions": [
+        "Grüner Punkt"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Recycling-Symbol",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
+      }
+    },
+    {
+      "id": "pic-lo-0074",
+      "answer": "Grüner Punkt",
+      "accepted": [
+        "Grüner Punkt",
+        "Der Grüne Punkt"
+      ],
+      "tooGeneral": [
+        "Symbol",
+        "Siegel"
+      ],
+      "confusions": [
+        "Recycling-Symbol"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Der Grüne Punkt",
+        "file": "Green dot logo.svg",
+        "author": "Siddharth Patil (talk)",
+        "licence": "CC0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-lo-0075",
+      "answer": "Euro-Zeichen",
+      "accepted": [
+        "Euro-Zeichen",
+        "Euro"
+      ],
+      "tooGeneral": [
+        "Symbol",
+        "Währung"
+      ],
+      "confusions": [
+        "Dollarzeichen"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Eurozeichen",
+        "file": "Euro symbol.svg",
+        "author": "European Commission",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-lo-0076",
+      "answer": "Barcode",
+      "accepted": [
+        "Barcode",
+        "Strichcode",
+        "EAN"
+      ],
+      "tooGeneral": [
+        "Symbol"
+      ],
+      "confusions": [
+        "QR-Code"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Strichcode",
+        "file": "Wikipedia-Buch-Rueckseite-Barcode-OhneBall.jpg",
+        "author": "Thomas Schmidt (NetAction)",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-lo-0077",
+      "answer": "QR-Code",
+      "accepted": [
+        "QR-Code"
+      ],
+      "tooGeneral": [
+        "Symbol"
+      ],
+      "confusions": [
+        "Barcode"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "QR-Code",
+        "file": "QR deWP.svg",
+        "author": "Quarz",
+        "licence": "CC0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-lo-0078",
+      "answer": "Bluetooth",
+      "accepted": [
+        "Bluetooth"
+      ],
+      "tooGeneral": [
+        "Symbol",
+        "Funk"
+      ],
+      "confusions": [
+        "WLAN"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Bluetooth",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
+      }
+    },
+    {
+      "id": "pic-lo-0079",
+      "answer": "USB",
+      "accepted": [
+        "USB",
+        "USB-Symbol"
+      ],
+      "tooGeneral": [
+        "Symbol"
+      ],
+      "confusions": [
+        "Bluetooth"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Universal Serial Bus",
+        "file": "USB icon.svg",
+        "author": "Mobius at en.wikipedia",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-lo-0080",
+      "answer": "Lacoste",
+      "accepted": [
+        "Lacoste",
+        "Lacoste-Krokodil"
+      ],
+      "tooGeneral": [
+        "Modemarke"
+      ],
+      "confusions": [
+        "Ralph Lauren"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Lacoste (Unternehmen)",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
+      },
+      "uncertain": true,
+      "note": "Krokodil ist bildreich, freie Lizenz auf Commons prüfen"
+    },
+    {
+      "id": "pic-lo-0081",
+      "answer": "Levi’s",
+      "accepted": [
+        "Levi’s",
+        "Levi Strauss"
+      ],
+      "tooGeneral": [
+        "Modemarke",
+        "Jeans"
+      ],
+      "confusions": [
+        "Wrangler"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Levi Strauss & Co.",
+        "file": "Levis-logo-quer.svg",
+        "author": "Ronald Reagan",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-lo-0082",
+      "answer": "Starbucks",
+      "accepted": [
+        "Starbucks",
+        "Starbucks Coffee"
+      ],
+      "tooGeneral": [
+        "Café",
+        "Kaffee"
+      ],
+      "confusions": [
+        "Tchibo"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Starbucks",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Starbucks_Logo_ab_2011.svg: Datei nicht auf Commons"
+      },
+      "uncertain": true,
+      "note": "Sirene ist bildreich und kaum frei lizenziert, vermutlich streichen"
+    },
+    {
+      "id": "pic-lo-0083",
+      "answer": "Tchibo",
+      "accepted": [
+        "Tchibo"
+      ],
+      "tooGeneral": [
+        "Kaffee"
+      ],
+      "confusions": [
+        "Starbucks"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Tchibo",
+        "file": "Tchibo Logo Kachel Ohne Schutzzone 2017.svg",
+        "author": "Tchibo GmbH",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-lo-0084",
+      "answer": "Red Bull",
+      "accepted": [
+        "Red Bull"
+      ],
+      "tooGeneral": [
+        "Getränk",
+        "Energydrink"
+      ],
+      "confusions": [
+        "Monster"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Red Bull",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
+      },
+      "uncertain": true,
+      "note": "Stiere im Logo sind bildreich, freie Lizenz auf Commons prüfen"
+    },
+    {
+      "id": "pic-lo-0085",
+      "answer": "Fanta",
+      "accepted": [
+        "Fanta"
+      ],
+      "tooGeneral": [
+        "Getränk",
+        "Limonade"
+      ],
+      "confusions": [
+        "Sprite"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Fanta",
+        "file": "Fanta 2023.svg",
+        "author": "The Coca Cola Company",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-lo-0086",
+      "answer": "Sprite",
+      "accepted": [
+        "Sprite"
+      ],
+      "tooGeneral": [
+        "Getränk",
+        "Limonade"
+      ],
+      "confusions": [
+        "Fanta"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Sprite",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
+      }
+    },
+    {
+      "id": "pic-lo-0087",
+      "answer": "Bundesliga",
+      "accepted": [
+        "Bundesliga",
+        "DFL"
+      ],
+      "tooGeneral": [
+        "Fußball"
+      ],
+      "confusions": [
+        "DFB"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Fußball-Bundesliga",
+        "file": "Frankfurter Buchmesse 2015 - Meisterschale.JPG",
+        "author": "JCS",
+        "licence": "CC BY 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+        "focus": null
+      },
+      "uncertain": true,
+      "note": "Logo mit Spielerfigur, Lizenz auf Commons prüfen"
+    },
+    {
+      "id": "pic-lo-0088",
+      "answer": "FC Bayern München",
+      "accepted": [
+        "FC Bayern München",
+        "Bayern",
+        "Bayern München",
+        "FCB"
+      ],
+      "tooGeneral": [
+        "Fußball",
+        "Verein"
+      ],
+      "confusions": [
+        "Borussia Dortmund"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "FC Bayern München",
+        "file": "FC Bayern München logo (2024).svg",
+        "author": "FC Bayern Munich",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-lo-0089",
+      "answer": "Borussia Dortmund",
+      "accepted": [
+        "Borussia Dortmund",
+        "BVB",
+        "Dortmund"
+      ],
+      "tooGeneral": [
+        "Fußball",
+        "Verein"
+      ],
+      "confusions": [
+        "Schalke 04"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Borussia Dortmund",
+        "file": "Borussia Dortmund logo.svg",
+        "author": "Lispir (Lispir)",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-lo-0090",
+      "answer": "FC Schalke 04",
+      "accepted": [
+        "FC Schalke 04",
+        "Schalke",
+        "Schalke 04",
+        "S04"
+      ],
+      "tooGeneral": [
+        "Fußball",
+        "Verein"
+      ],
+      "confusions": [
+        "Borussia Dortmund"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "FC Schalke 04",
+        "file": "FC Schalke 04 Logo.svg",
+        "author": "FC Schalke 04",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-lo-0091",
+      "answer": "Hamburger SV",
+      "accepted": [
+        "Hamburger SV",
+        "HSV",
+        "Hamburg"
+      ],
+      "tooGeneral": [
+        "Fußball",
+        "Verein"
+      ],
+      "confusions": [
+        "St. Pauli"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Hamburger SV",
+        "file": "Hamburger SV logo.svg",
+        "author": "Hamburger SV",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-lo-0092",
+      "answer": "UEFA Champions League",
+      "accepted": [
+        "UEFA Champions League",
+        "Champions League"
+      ],
+      "tooGeneral": [
+        "Fußball"
+      ],
+      "confusions": [
+        "Europa League"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "UEFA Champions League",
+        "file": "UEFA Champions League Logo Wordmark.svg",
+        "author": "UEFA",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      },
+      "uncertain": true,
+      "note": "Sternenball ist bildreich, Lizenz auf Commons prüfen"
+    },
+    {
+      "id": "pic-lo-0093",
+      "answer": "FIFA",
+      "accepted": [
+        "FIFA"
+      ],
+      "tooGeneral": [
+        "Fußball",
+        "Verband"
+      ],
+      "confusions": [
+        "UEFA"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "FIFA",
+        "file": "FIFA logo without slogan.svg",
+        "author": "FIFA",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-lo-0094",
+      "answer": "ADAC",
+      "accepted": [
+        "ADAC"
+      ],
+      "tooGeneral": [
+        "Automobilclub"
+      ],
+      "confusions": [
+        "TÜV"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Allgemeiner Deutscher Automobil-Club",
+        "file": "ADAC-Logo.svg",
+        "author": "Unknown authorUnknown author",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-lo-0095",
+      "answer": "TÜV",
+      "accepted": [
+        "TÜV",
+        "TÜV-Plakette",
+        "TÜV Süd",
+        "TÜV Rheinland"
+      ],
+      "tooGeneral": [
+        "Prüfstelle"
+      ],
+      "confusions": [
+        "DEKRA"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Technischer Überwachungsverein",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
+      }
+    },
+    {
+      "id": "pic-lo-0096",
+      "answer": "Bundesadler",
+      "accepted": [
+        "Bundesadler",
+        "Adler",
+        "Bundeswappen"
+      ],
+      "tooGeneral": [
+        "Wappen",
+        "Symbol"
+      ],
+      "confusions": [
+        "Reichsadler"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Bundeswappen Deutschlands",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
+      }
+    },
+    {
+      "id": "pic-lo-0097",
+      "answer": "Tagesschau",
+      "accepted": [
+        "Tagesschau",
+        "Tagesschau-Logo"
+      ],
+      "tooGeneral": [
+        "Fernsehen",
+        "Nachrichten"
+      ],
+      "confusions": [
+        "heute",
+        "ARD"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Tagesschau",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
+      }
+    },
+    {
+      "id": "pic-lo-0098",
+      "answer": "ZDF",
+      "accepted": [
+        "ZDF",
+        "Zweites Deutsches Fernsehen"
+      ],
+      "tooGeneral": [
+        "Fernsehen",
+        "Sender"
+      ],
+      "confusions": [
+        "ARD"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "ZDF",
+        "file": "ZDF logo.svg",
+        "author": "ZDF",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-lo-0099",
+      "answer": "ARD",
+      "accepted": [
+        "ARD",
+        "Das Erste",
+        "Erstes"
+      ],
+      "tooGeneral": [
+        "Fernsehen",
+        "Sender"
+      ],
+      "confusions": [
+        "ZDF"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Das Erste",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
+      }
+    }
+  ]
+}

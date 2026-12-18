@@ -19,6 +19,7 @@
   --color-ring: var(--ring);
   --color-ink: var(--ink);
   --color-gold: var(--gold);
+  --color-bot: var(--bot);
   --color-team-red: var(--team-red);
   --color-team-red-soft: var(--team-red-soft);
   --color-team-blue: var(--team-blue);
@@ -56,6 +57,8 @@
     inset 0 1px 0 var(--gloss-light-soft), inset 0 0.75rem 0.6rem -0.5rem var(--gloss-faint),
     inset 0 -3px 0 var(--gloss-shade), var(--button-depth-quiet), var(--drop-shadow);
   --animate-pop: pop 600ms cubic-bezier(0.2, 1.6, 0.4, 1);
+  --animate-equalizer: equalizer 900ms steps(4, jump-none) var(--equalizer-delay, 0s) infinite
+    alternate;
 
   --animate-logo-float: logo-float 2.6s steps(3, jump-none) infinite alternate;
   --animate-star-twinkle: star-twinkle 3.2s step-end infinite;
@@ -292,6 +295,15 @@
       transform: scale(1);
     }
   }
+
+  @keyframes equalizer {
+    0% {
+      transform: scaleY(0.15);
+    }
+    100% {
+      transform: scaleY(1);
+    }
+  }
 }
 
 /* The one typeface of Pixel: VT323, a terminal face whose letters stay apart (B and G, C and O,
@@ -387,6 +399,7 @@
   --outline: var(--ink);
   --gold: #ffd23f;
   --amber: #ff9a3f;
+  --bot: #3ddc84;
   --team-red: #ff3b4f;
   --team-red-soft: #ffb3bb;
   --team-red-deep: #3a0814;

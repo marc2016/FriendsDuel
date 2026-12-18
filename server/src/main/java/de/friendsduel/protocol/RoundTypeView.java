@@ -13,4 +13,5 @@ public record RoundTypeView(
     Map<String, Object> defaultSettings,
     @Nullable Map<String, Object> settingsChoices,
     boolean offered,
-    @Nullable String notOfferedReason) {}
+    @Nullable String notOfferedReason,
+    boolean botsCanPlay) {}

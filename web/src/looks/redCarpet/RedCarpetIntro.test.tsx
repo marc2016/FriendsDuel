@@ -11,7 +11,14 @@ const teams: TeamView[] = [
     id: 'RED',
     name: 'Rot',
     players: [
-      { nickname: 'Anna', admin: true, self: true, connected: true, avatar: randomAvatar(() => 0) },
+      {
+        bot: null,
+        nickname: 'Anna',
+        admin: true,
+        self: true,
+        connected: true,
+        avatar: randomAvatar(() => 0),
+      },
     ],
   },
   {
@@ -19,6 +26,7 @@ const teams: TeamView[] = [
     name: 'Blau',
     players: [
       {
+        bot: null,
         nickname: 'Ben',
         admin: false,
         self: false,

@@ -574,6 +574,26 @@ class WordRoundTypeTest {
   }
 
   @Test
+  void anInputWithoutTextOrWithoutACategoryOrWhileTheScoreIsShownIsRejected() {
+    WordRound writing = turnWithB();
+    assertThatThrownBy(() -> checked(writing, ANNA, new RoundInput(null, STADT)))
+        .hasMessage("Das ist gerade nicht erlaubt.");
+    assertThatThrownBy(() -> checked(writing, ANNA, new RoundInput("Berlin", null)))
+        .hasMessage("Das ist gerade nicht erlaubt.");
+
+    WordRound showing = checkingWithBever();
+    for (Nickname player : List.of(ANNA, BEN, CARLA, DIRK)) {
+      showing = acted(showing, player, FERTIG, 100).state();
+    }
+    assertThat(wordRound.viewFor(showing, ANNAS_PHONE).phase()).isEqualTo("showing");
+    WordRound shown = showing;
+    for (RoundInput input : List.of(FERTIG, STOPP, new RoundInput("Bonn", STADT))) {
+      assertThatThrownBy(() -> checked(shown, ANNA, input))
+          .hasMessage("Das ist gerade nicht erlaubt.");
+    }
+  }
+
+  @Test
   void whenEveryoneIsDoneButCarlaHasNotVotedOnDirksBeverHerVoteDecidesAndEndsChecking() {
     WordRound round = checkingWithBever();
     int bever = bever(round);

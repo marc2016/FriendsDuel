@@ -66,15 +66,20 @@ class RoomProjectionTest {
                 "Rot",
                 List.of(
                     new PlayerView(
-                        "Anna", true, false, true, Avatar.fallbackFor(new Nickname("Anna"))),
+                        "Anna", true, false, true, Avatar.fallbackFor(new Nickname("Anna")), null),
                     new PlayerView(
-                        "Cleo", false, false, true, Avatar.fallbackFor(new Nickname("Cleo"))))),
+                        "Cleo",
+                        false,
+                        false,
+                        true,
+                        Avatar.fallbackFor(new Nickname("Cleo")),
+                        null))),
             new TeamView(
                 Team.BLUE,
                 "Blau",
                 List.of(
                     new PlayerView(
-                        "Ben", false, true, true, Avatar.fallbackFor(new Nickname("Ben"))))));
+                        "Ben", false, true, true, Avatar.fallbackFor(new Nickname("Ben")), null))));
   }
 
   @Test
@@ -90,10 +95,11 @@ class RoomProjectionTest {
         .extracting(TeamView::players)
         .containsExactly(
             List.of(
-                new PlayerView("Anna", true, true, true, Avatar.fallbackFor(new Nickname("Anna")))),
+                new PlayerView(
+                    "Anna", true, true, true, Avatar.fallbackFor(new Nickname("Anna")), null)),
             List.of(
                 new PlayerView(
-                    "Ben", false, false, false, Avatar.fallbackFor(new Nickname("Ben")))));
+                    "Ben", false, false, false, Avatar.fallbackFor(new Nickname("Ben")), null)));
   }
 
   @Test

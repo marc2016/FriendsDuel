@@ -16,7 +16,7 @@ export function SurveyBoardPhoneView({ content, allowedActions, act, problem }: 
     act(action, input)
   }
   return (
-    <div className="@container flex flex-col gap-3">
+    <div className="@container flex flex-col gap-2">
       <Scene view={view} />
       {allowedActions.includes('ACCEPT_ANSWER') && view.correction && (
         <AcceptAnswer

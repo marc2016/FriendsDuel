@@ -11,6 +11,7 @@ const player = (nickname: string) => ({
   self: false,
   connected: true,
   avatar,
+  bot: null,
 })
 
 describe('the red carpet intro', () => {

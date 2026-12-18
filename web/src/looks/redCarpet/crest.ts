@@ -1,82 +1,32 @@
-// The FriendsDuel crest in pixels (idea A of issue #71: shield in red and blue, octagonal VS
-// medal, banner and big stars), one character per pixel: g gold, h gold light, l gold dark,
-// r red, b blue, i ink, s shadow, '.' empty.
-export const CREST_ROWS = [
-  '...............................ii.................................',
-  '..............................ihhi................................',
-  '..............................ihhis...............................',
-  '.............................ihhhhis..............................',
-  '.............................ihhhhis..............................',
-  '.........................iiiihhhhhhiiii...........................',
-  '.......................iihhhhhhhhhhhhhhii.........................',
-  '......................ihhhhhhhhhhhhhhhhhhi........................',
-  '.............ii........iggggggggggggggggiss......ii...............',
-  '............ihhi........iggggggggggggggissss....ihhi..............',
-  '............ihhis........iggggggggggggissss.....ihhis.............',
-  '........iiiihhhhiiiiiiiiigiggggggggggigiiiiiiiiihhhhiiii..........',
-  '.......ihhhhhhhhhhhhigggggiggggggggggigggggihhhhhhhhhhhhi.........',
-  '.......ihhhhhhhhhhhhigggggiggggggggggigggggihhhhhhhhhhhhis........',
-  '........iggggggggggiggggggilllllllllliggggggiggggggggggisss.......',
-  '.........iggggggggirrrrrrrilllliillllibbbbbbbiggggggggissss.......',
-  '.........iggggggggirrrrrrillliiggiilllibbbbbbiggggggggisss........',
-  '.........iggggggggirrrrrriliirggggbiilibbbbbbiggggggggiss.........',
-  '.........illllllllirrrrrrrirrrggggbbbibbbbbbbilllllllliss.........',
-  '.........illliilllirrrrrrrrrrrggggbbbbbbbbbbbillliillliss.........',
-  '.........iliigriilirrrrrrrrrrrggggbbbbbbbbbbbiliibgiiliss.........',
-  '..........igggrrrirrrrrrrrrrrrggggbbbbbbbbbbbbibbbgggisss.........',
-  '..........igggrrrrrrrrrrrrrriiiiiiiibbbbbbbbbbbbbbgggisss.........',
-  '..........igggrrrrrrrrrrrrriggggggggibbbbbbbbbbbbbgggiss..........',
-  '..........igggrrrrrrrrrrrriggggggggggibbbbbbbbbbbbgggiss..........',
-  '..........igggrrrrrrrrrrriggggggggggggibbbbbbbbbbbgggiss..........',
-  '..........igggrrrrrrrrrriggggiiiiiiggggibbbbbbbbbbgggiss..........',
-  '..........igggrrrrrrrrriggggiiiiiiiiggggibbbbbbbbbgggiss..........',
-  '..........igggrrrrrrrriggggiiiiiiiiiiggggibbbbbbbbgggiss..........',
-  '..........igggrrrrrrriggggiiiiiiiiiiiiggggibbbbbbbgggiss..........',
-  '..........igggrrrrrriggggiiiiiiiiiiiiiiggggibbbbbbgggiss..........',
-  '..........igggrrrrrrigggiiggiiggiigggggigggibbbbbbgggiss..........',
-  '..........igggrrrrrrigggiiggiiggiggiiiiigggibbbbbbgggiss..........',
-  '..........igggrrrrrrigggiiggiiggiggiiiiigggibbbbbbgggiss..........',
-  '..........igggrrrrrrigggiiggiiggiiggggiigggibbbbbbgggiss..........',
-  '..........igggrrrrrrigggiiiggggiiiiiiggigggibbbbbbgggiss..........',
-  '..........igggrrrrrrigggiiiggggiiiiiiggigggibbbbbbgggiss..........',
-  '..........igggrrrrrriggggiiiggiiigggggiggggibbbbbbgggiss..........',
-  '..........igggrrrrrrriggggiiiiiiiiiiiiggggibbbbbbbgggiss..........',
-  '...........igggrrrrrrriggggiiiiiiiiiiggggibbbbbbbgggisss..........',
-  '...........igggrrrrrrrriggggiiiiiiiiggggibbbbbbbbgggisss..........',
-  '...........igggrrrrrrrrriggggiiiiiiggggibbbbbbbbbgggiss...........',
-  '...........iggggrrrrrrrrriggggggggggggibbbbbbbbbggggiss...........',
-  '............igggrrrrrrrrrriggggggggggibbbbbbbbbbgggisss...........',
-  '............igggrrrrrrrrrrriggggggggibbbbbbbbbbbgggisss...........',
-  '.............igggrrrrrrrrrrriiiiiiiibbbbbbbbbbbgggisss............',
-  '.............iggggrrrrrrrrrrrrggggbbbbbbbbbbbbggggisss............',
-  '..............igggrrrrrrrrrrrrggggbbbbbbbbbbbbgggisss.............',
-  '.iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii...',
-  'ihhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhi..',
-  'iggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggis.',
-  '.iggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggisss',
-  '..igggiiiigiiiggiiigiiiigiggigiiigggiiigiiiggiggigiiiigigggggissss',
-  '...iggiggggiggiggiggiggggiigigiggigiggggiggigiggigiggggiggggissss.',
-  '....igiiiggiiigggiggiiiggigiigiggiggiiggiggigiggigiiiggigggissss..',
-  '...iggiggggigigggiggiggggiggigiggiggggigiggigiggigiggggiggggiss...',
-  '..igggiggggiggigiiigiiiigiggigiiiggiiiggiiigggiiggiiiigiiiiggi....',
-  '.iggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggi...',
-  'iggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggi..',
-  'illllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllis.',
-  '.iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiisss',
-  '..ssssssssssssssssssssssssiiggggggggiissssssssssssssssssssssssssss',
-  '...sssssssssssssssssssssssssiggggggisssssssssssssssssssssssssssss.',
-  '............................siiggiisssss..........................',
-  '..............................siisssss............................',
-  '...............................ssssss.............................',
-  '.................................ss...............................',
-]
+import { CREST_GRID_WIDTH, crestRows } from '@/components/crest/pixelCrest'
+
+// The FriendsDuel crest on the front of the building: the same pixel crest as the logo (issue
+// #71), with a hard shadow two cells to the right and below. One character per pixel: g gold,
+// h light gold, l dark gold, r red, R light red, b blue, B light blue, i ink, s shadow, '.' empty.
+const SHADOW_OFFSET = 2
+
+function withShadow(rows: string[]): string[] {
+  const width = CREST_GRID_WIDTH + SHADOW_OFFSET
+  return Array.from({ length: rows.length + SHADOW_OFFSET }, (_, y) =>
+    Array.from({ length: width }, (_, x) => {
+      const own = rows[y]?.[x]
+      if (own && own !== '.') return own
+      const behind = rows[y - SHADOW_OFFSET]?.[x - SHADOW_OFFSET]
+      return behind && behind !== '.' ? 's' : '.'
+    }).join(''),
+  )
+}
+
+export const CREST_ROWS = withShadow(crestRows('full'))
 
 export const CREST_COLOURS: Record<string, string> = {
   g: '#ffd23f',
   h: '#fff3a8',
   l: '#c48a12',
   r: '#ff3b4f',
+  R: '#ff8a96',
   b: '#2fa8ff',
+  B: '#9ad8ff',
   i: '#0b0716',
   s: '#1a0f2b',
 }

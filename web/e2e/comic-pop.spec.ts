@@ -128,11 +128,12 @@ test('Comic-Pop outlines the crest, the cross of a strike and the buzzer in blac
   await expect(screen.locator('html')).toHaveAttribute('data-look', 'comic-pop')
   const strokeOf = (outline: Locator) => outline.evaluate((shape) => getComputedStyle(shape).stroke)
 
+  const fillOf = (cell: Locator) => cell.evaluate((shape) => getComputedStyle(shape).fill)
+  const crest = page.getByRole('img', { name: 'FriendsDuel' })
   expect(
-    await strokeOf(page.getByRole('img', { name: 'FriendsDuel' }).locator(':scope > path').first()),
+    await fillOf(crest.getByTestId('crest-shield').locator('rect[fill="var(--outline)"]').first()),
   ).toBe(INK)
-  const starShadow = page.getByTestId('crest-star').first().locator('polygon').first()
-  expect(await starShadow.evaluate((shape) => getComputedStyle(shape).fill)).toBe(INK)
+  expect(await fillOf(crest.getByTestId('crest-shadow').locator('rect').first())).toBe(INK)
 
   const ben = await phone(browser)
   await followInvitation(ben, page)

@@ -96,7 +96,7 @@ Der erste Bau lädt Maven- und npm-Pakete und dauert einige Minuten. Alle übrig
 | `FRIENDSDUEL_VERSION` | `latest` | Welche Abbilder Compose aus der GitHub-Registry lädt: `latest` ist der neueste Stand von `main`, eine Versionsnummer wie `1.2.0` oder `1.2` hält den Betrieb auf einer Version fest. |
 | `FRIENDSDUEL_TMDB_API_KEY` | leer | Optionaler Startwert für den API-Schlüssel von TMDB, siehe [Rundentyp „Filmplakate“](#rundentyp-filmplakate). Er gilt, solange der Hauptadmin im Admin-Bereich nie einen Schlüssel gespeichert oder entfernt hat; danach gilt der dort gespeicherte Stand. Leer oder nicht gesetzt gilt wie kein Schlüssel. Der Startwert wird nicht bei TMDB geprüft. |
 
-Ablageort der Daten: Räume, Plätze und der Fragenkatalog liegen in der Datenbank `friendsduel` im Container `db`, deren Dateien auf dem Docker-Volume `friendsduel_db`. Es übersteht Neustarts, Neubauten und `docker compose down`. Der Container `server` speichert selbst nichts.
+Ablageort der Daten: Räume, Plätze, der Fragenkatalog und der Katalog von „Wer bin ich?“ liegen in der Datenbank `friendsduel` im Container `db`, deren Dateien auf dem Docker-Volume `friendsduel_db`. Es übersteht Neustarts, Neubauten und `docker compose down`. Der Container `server` speichert selbst nichts.
 
 Der Fragenkatalog besteht aus den Tabellen `categories` (Kategorien mit Anzeigenamen und Reihenfolge), `questions` (eine Zeile je Frage: Kategorie, ob sie eingeschaltet ist, und in `content` Fragetext und Antworten mit Punkten und Synonymen) und `question_usage` (wann jede Frage zuletzt gestellt wurde und wie oft). Beim ersten Start legt der Server ihn mit 400 Startfragen in 8 Kategorien an; spätere Starts und Updates setzen ihn nicht zurück. Bis es eine Pflege-Seite gibt, lassen sich Fragen nur direkt in der Datenbank ändern, zum Beispiel abschalten:
 
@@ -109,6 +109,14 @@ Eine Frage, die gegen die Regeln für Fragen verstößt oder deren `content` sic
 Die Mehrheitsfragen für „Mehrheit gewinnt“ liegen ebenso in der Datenbank, in den Tabellen `majority_packs` (Pakete mit Anzeigenamen und Reihenfolge), `majority_questions` (eine Zeile je Frage: Paket, ob sie eingeschaltet ist, und in `content` Fragetext, Schwierigkeit und wahrscheinliche Antworten mit Anteil und Formen) und `majority_usage` (wann jede Frage zuletzt gestellt wurde und wie oft). Beim ersten Start legt der Server sie mit den 586 geprüften Fragen in 4 Paketen an; spätere Starts und Updates setzen sie nicht zurück. Abschalten geht wie beim Fragenkatalog, etwa mit `UPDATE majority_questions SET enabled = false WHERE id = 'maj-al-0001'`, und ungültige Fragen nennt ebenso das Log. Die Sicherung per `pg_dump` unten umfasst die Mehrheitsfragen samt ihrer Nutzung.
 
 Die Schätzfragen für das „Schätzduell“ liegen in den Tabellen `estimation_packs` (Pakete mit Anzeigenamen und Reihenfolge), `estimation_questions` (eine Zeile je Frage: Paket, ob sie eingeschaltet ist, und in `content` Fragetext, richtige Zahl, Einheit, Quelle, Stand und Schwierigkeit) und `estimation_usage` (wann jede Frage zuletzt gestellt wurde und wie oft). Beim ersten Start legt der Server sie mit den 806 geprüften Fragen in 4 Paketen an; spätere Starts und Updates setzen sie nicht zurück. Abschalten geht wie beim Fragenkatalog, etwa mit `UPDATE estimation_questions SET enabled = false WHERE id = 'est-de-0001'`, und ungültige Fragen nennt das Log. Die Sicherung per `pg_dump` unten umfasst die Schätzfragen samt ihrer Nutzung.
+
+Der Katalog von „Wer bin ich?“ besteht ebenso aus den Tabellen `whoami_packs` (Pakete mit Anzeigenamen und Reihenfolge), `whoami_terms` (eine Zeile je Begriff: Paket, ob er eingeschaltet ist, und in `content` Begriff, Kategorie, Schwierigkeit, gültige Formen und Eigenschaften) und `whoami_usage` (wann jeder Begriff zuletzt gespielt wurde und wie oft). Beim ersten Start legt der Server ihn mit 1.030 geprüften Begriffen in 5 Paketen an; spätere Starts und Updates setzen ihn nicht zurück. Begriffe lassen sich wie Fragen nur direkt in der Datenbank ändern, zum Beispiel abschalten:
+
+```
+docker compose exec -T db psql -U friendsduel -d friendsduel -c "UPDATE whoami_terms SET enabled = false WHERE id = 'wer-pr-0001'"
+```
+
+Ein Begriff, der gegen die Regeln für Begriffe verstößt oder dessen `content` sich nicht lesen lässt, bleibt in der Datenbank, wird aber nicht verwendet; das Log des Servers nennt ihn mit Kennung und Grund.
 
 Eine Sicherung legt dieser Befehl im laufenden Betrieb als `friendsduel.sql` im aktuellen Verzeichnis an; der Server und laufende Spiele werden dabei nicht unterbrochen:
 
@@ -124,12 +132,18 @@ docker compose exec -T db psql -v ON_ERROR_STOP=1 -U friendsduel -d friendsduel 
 docker compose start server
 ```
 
-Die Sicherung umfasst auch den Fragenkatalog samt der Angaben, wann welche Frage gestellt wurde, und die Einstellungen des Admin-Bereichs, darunter einen dort gespeicherten TMDB-Schlüssel im Klartext; eine Sicherung gehört deshalb nicht in fremde Hände. Beim Einspielen löscht die Sicherung zuerst die vorhandenen Tabellen. Danach gilt genau der gesicherte Stand; Räume, die erst nach der Sicherung entstanden sind, gibt es nicht mehr, und Änderungen am Fragenkatalog seit der Sicherung sind verloren. Der Server muss dabei angehalten sein, weil er seine Räume im Speicher hält und beim Herunterfahren noch einmal alle speichert.
+Die Sicherung umfasst auch den Fragenkatalog samt der Angaben, wann welche Frage gestellt wurde, den Katalog von „Wer bin ich?“ samt der Angaben, wann welcher Begriff gespielt wurde, und die Einstellungen des Admin-Bereichs, darunter einen dort gespeicherten TMDB-Schlüssel im Klartext; eine Sicherung gehört deshalb nicht in fremde Hände. Beim Einspielen löscht die Sicherung zuerst die vorhandenen Tabellen. Danach gilt genau der gesicherte Stand; Räume, die erst nach der Sicherung entstanden sind, gibt es nicht mehr, und Änderungen am Fragenkatalog seit der Sicherung sind verloren. Der Server muss dabei angehalten sein, weil er seine Räume im Speicher hält und beim Herunterfahren noch einmal alle speichert.
 
 Eine Sicherung von vor dem Update auf die Version mit Fragenkatalog löscht beim Einspielen nur die Tabellen, die sie selbst enthält. Die Tabellen des Fragenkatalogs bleiben dann zurück, während die Datenbank wieder als Stand ohne Fragenkatalog gilt, und der nächste Start des Servers scheitert beim Anlegen des Katalogs. Deshalb nach dem Einspielen einer solchen Sicherung und vor `docker compose start server` die Tabellen des Katalogs löschen; der Server legt ihn beim Start mit den Startfragen neu an:
 
 ```
 docker compose exec -T db psql -v ON_ERROR_STOP=1 -U friendsduel -d friendsduel -c "DROP TABLE question_usage, questions, categories"
+```
+
+Für eine Sicherung von vor der Version mit „Wer bin ich?“ gilt dasselbe für dessen Katalog:
+
+```
+docker compose exec -T db psql -v ON_ERROR_STOP=1 -U friendsduel -d friendsduel -c "DROP TABLE whoami_usage, whoami_terms, whoami_packs"
 ```
 
 Umstieg von einer Version, die die Daten im Volume `friendsduel_data` des Servers gespeichert hat: `FRIENDSDUEL_DB_PASSWORD` in `.env` eintragen und `docker compose pull` sowie `docker compose up --detach --wait` ausführen. Vorhandene Räume und Plätze werden dabei nicht übernommen, das Spiel beginnt ohne Räume. Das alte Volume wird nicht mehr eingebunden, bleibt aber liegen; wer nicht zur alten Version zurückkehren will, entfernt es mit:

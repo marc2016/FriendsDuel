@@ -58,7 +58,7 @@ export function StudioBoard({ slots }: { slots: SurveyBoardSlot[] }) {
           <li
             key={flipping ? `${slot.position}-${justRevealed?.id}` : slot.position}
             className={cn(
-              'relative flex items-center gap-[1.6cqmin] overflow-hidden rounded-[1.4cqmin] pl-[1.4cqmin] font-display text-[4.4cqmin] tracking-wide uppercase',
+              'relative flex items-center gap-[1.6cqmin] overflow-hidden rounded-[1.4cqmin] pl-[1.4cqmin] font-display text-round-answer tracking-wide uppercase',
               slot.revealed ? 'panel text-foreground' : 'panel-quiet justify-center',
               flipping && 'motion-safe:animate-flip-in',
               slot.revealed && !slot.scored && 'opacity-60',
@@ -68,15 +68,15 @@ export function StudioBoard({ slots }: { slots: SurveyBoardSlot[] }) {
               className={cn(
                 'slot-number grid shrink-0 place-items-center rounded-full font-display leading-none',
                 slot.revealed
-                  ? 'size-[5cqmin] bg-gold text-[3cqmin] text-primary-foreground'
-                  : 'size-[7cqmin] border-[0.3cqmin] border-gold text-[4.4cqmin] text-gold',
+                  ? 'size-[5cqmin] bg-gold text-round-line text-primary-foreground'
+                  : 'size-[7cqmin] border-[0.3cqmin] border-gold text-round-answer text-gold',
               )}
             >
               {slot.position}
             </span>
             {slot.revealed && (
               <>
-                <span className="min-w-0 flex-1 truncate leading-none">{slot.text}</span>
+                <span className="min-w-0 flex-1 leading-none wrap-anywhere">{slot.text}</span>
                 <span
                   className={cn(
                     'slot-points show-number grid h-full min-w-[9cqmin] shrink-0 place-items-center border-l border-l-(--frame-right) bg-ink px-[1.4cqmin]',

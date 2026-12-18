@@ -40,8 +40,7 @@ class PosterRoundBotTest {
 
   @Test
   void aBotLockedOutAfterAWrongTitleDoesNotBuzzAgain() {
-    var revealing =
-        new Revealing(START, 0, false, Guesses.NONE.wrong(BYTE, "Titanic"));
+    var revealing = new Revealing(START, 0, false, Guesses.NONE.wrong(BYTE, "Titanic"));
 
     assertThat(PosterRoundBot.moveOf(playing(revealing), BYTE, BotLevel.HARD)).isEmpty();
   }
@@ -70,8 +69,7 @@ class PosterRoundBotTest {
     for (int poster = 0; poster < 200; poster++) {
       Instant start = START.plusSeconds(poster * 100L);
       BotMove move =
-          PosterRoundBot.moveOf(
-                  playing(new Revealing(start, 0, false, Guesses.NONE)), BYTE, level)
+          PosterRoundBot.moveOf(playing(new Revealing(start, 0, false, Guesses.NONE)), BYTE, level)
               .orElseThrow();
       assertThat(move.action()).isEqualTo(RoundAction.BUZZ);
       total += Duration.between(start, move.at()).toMillis();
@@ -96,13 +94,7 @@ class PosterRoundBotTest {
   private static Playing answering(Instant at) {
     return playing(
         new Answering(
-            BYTE,
-            Team.BLUE,
-            at,
-            2,
-            false,
-            new TimeLimit(at, at.plusSeconds(15)),
-            Guesses.NONE));
+            BYTE, Team.BLUE, at, 2, false, new TimeLimit(at, at.plusSeconds(15)), Guesses.NONE));
   }
 
   private static Playing playing(PosterRound.Phase phase) {

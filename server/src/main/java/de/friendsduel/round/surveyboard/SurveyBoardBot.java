@@ -38,7 +38,8 @@ final class SurveyBoardBot {
           Optional.of(
               BotMove.buzz(
                   dice(state, bot, level, buzzing.timeLimit(), 0)
-                      .after(buzzing.timeLimit().start(), TYPICAL_BUZZ, latest(buzzing.timeLimit()))));
+                      .after(
+                          buzzing.timeLimit().start(), TYPICAL_BUZZ, latest(buzzing.timeLimit()))));
       case FaceoffAnswer answer when answer.actor().equals(bot) ->
           Optional.of(answering(state, bot, level, answer.timeLimit(), answer.revealed()));
       case TeamTurn turn when turn.actor().equals(bot) ->
@@ -61,7 +62,11 @@ final class SurveyBoardBot {
   }
 
   private static BotMove answering(
-      SurveyBoard state, Nickname bot, BotLevel level, TimeLimit timeLimit, List<Integer> revealed) {
+      SurveyBoard state,
+      Nickname bot,
+      BotLevel level,
+      TimeLimit timeLimit,
+      List<Integer> revealed) {
     return BotMove.answer(
         answerText(state, bot, level, timeLimit, revealed),
         dice(state, bot, level, timeLimit, revealed.size())
@@ -88,11 +93,17 @@ final class SurveyBoardBot {
   }
 
   private static String answerText(
-      SurveyBoard state, Nickname bot, BotLevel level, TimeLimit timeLimit, List<Integer> revealed) {
+      SurveyBoard state,
+      Nickname bot,
+      BotLevel level,
+      TimeLimit timeLimit,
+      List<Integer> revealed) {
     BotDice dice = dice(state, bot, level, timeLimit, revealed.size() + 100);
     List<CatalogAnswer> board = state.currentQuestion().answers();
     List<Integer> hidden =
-        IntStream.rangeClosed(1, board.size()).filter(place -> !revealed.contains(place)).boxed()
+        IntStream.rangeClosed(1, board.size())
+            .filter(place -> !revealed.contains(place))
+            .boxed()
             .toList();
     if (!hidden.isEmpty() && dice.hits()) {
       return board.get(hiddenPick(hidden, level, dice) - 1).text();

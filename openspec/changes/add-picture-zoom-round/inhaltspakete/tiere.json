@@ -2,7 +2,7 @@
   "pack": "tiere",
   "name": "Tiere",
   "language": "de",
-  "reviewed": false,
+  "reviewed": true,
   "pictures": [
     {
       "id": "pic-ti-0001",
@@ -24,10 +24,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Braunbrustigel",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Erinaceus europaeus LC0119.jpg",
+        "author": "Jörg Hempel",
+        "licence": "CC BY-SA 2.0 de",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/de/deed.en",
         "focus": null
       }
     },
@@ -51,10 +51,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Eurasisches Eichhörnchen",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Eichhörnchen Düsseldorf Hofgarten edit.jpg",
+        "author": "Ray eye",
+        "licence": "CC BY-SA 2.0 de",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/de/deed.en",
         "focus": null
       }
     },
@@ -77,10 +77,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Rotfuchs",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Vulpes vulpes 1 (Martin Mecnarowski).jpg",
+        "author": "Martin Mecnarowski (http://www.photomecan.eu/)",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       }
     },
@@ -104,10 +104,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Wolf",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Eurasian wolf 2.jpg",
+        "author": "User:Mas3cf",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -129,10 +129,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Braunbär",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Kamchatka Brown Bear near Dvuhyurtochnoe on 2015-07-23.jpg",
+        "author": "Robert F. Tobler",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -154,10 +154,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Eisbär",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Polar Bear - Alaska (cropped).jpg",
+        "author": "Alan Wilson",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -180,10 +180,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Großer Panda",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Grosser Panda.JPG",
+        "author": "J. Patrick Fischer",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -205,10 +205,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Koala",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Koala climbing tree.jpg",
+        "author": "Diliff",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -231,9 +231,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Rotes Riesenkänguru",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Kangur.rudy.drs.jpg",
+        "author": "Drs",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -258,10 +258,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Löwe",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "011 The lion king Tryggve in the Serengeti National Park Photo by Giles Laurent.jpg",
+        "author": "Giles Laurent",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -286,10 +286,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Tiger",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Bengal tiger (Panthera tigris tigris) female 3 crop.jpg",
+        "author": "Charles J. Sharp",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -313,10 +313,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Leopard",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Leopard (Panthera pardus pardus) Kruger.jpg",
+        "author": "Charles J. Sharp",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -339,10 +339,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Gepard",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Mosetlha, Madikwe Game Reserve, South Africa (48012186231).jpg",
+        "author": "flowcomm",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
         "focus": null
       }
     },
@@ -364,10 +364,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Jaguar",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Jaguar (Panthera onca palustris) male Three Brothers River.JPG",
+        "author": "Charles J. Sharp",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -390,10 +390,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Eurasischer Luchs",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Lynx lynx 1 (Martin Mecnarowski).jpg",
+        "author": "Martin Mecnarowski (http://www.photomecan.eu/)",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       }
     },
@@ -416,10 +416,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Hauskatze",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Collage of Six Cats-02.jpg",
+        "author": "Derivative work: howcheng  {chat}",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -442,9 +442,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Dackel",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Kurzhaardackel.jpg",
+        "author": "Toschka at de.wikipedia",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -466,10 +466,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Mops",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Neo The Chosen Pug.jpg",
+        "author": "Renexist",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -490,10 +490,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Dalmatiner",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Prunella Fitzgerald de Puech Barrayre.jpg",
+        "author": "Le dalmatien",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -516,10 +516,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Deutscher Schäferhund",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Adult male German shepherd dog standing at the beach.jpg",
+        "author": "gomagoti",
+        "licence": "CC BY-SA 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
         "focus": null
       }
     },
@@ -542,10 +542,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Pudel",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Standard poodle apricot.jpg",
+        "author": "John Leslie from London, UK",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
         "focus": null
       }
     },
@@ -568,10 +568,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Afrikanischer Elefant",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Elephant near ndutu.jpg",
+        "author": "The author is nickandmel2006 on flickr",
+        "licence": "CC BY-SA 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
         "focus": null
       }
     },
@@ -593,9 +593,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Giraffen",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Giraffen.jpg",
+        "author": "John Walker",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -619,10 +619,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Steppenzebra",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Burchell's Zebra (Etosha).jpg",
+        "author": "Flickr user Rui Ornelas",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
         "focus": null
       }
     },
@@ -646,10 +646,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Breitmaulnashorn",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Ceratotherium simum (21922261908).jpg",
+        "author": "Stephen Temple from Cape Town, South Africa",
+        "licence": "CC BY-SA 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
         "focus": null
       }
     },
@@ -672,10 +672,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Flusspferd",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Hipopótamo (Hippopotamus amphibius), parque nacional de Chobe, Botsuana, 2018-07-28, DD 80.jpg",
+        "author": "Diego Delso",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -698,10 +698,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Trampeltier",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "2011 Trampeltier 1528.JPG",
+        "author": "J. Patrick Fischer",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -727,7 +727,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
       }
     },
     {
@@ -748,10 +749,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Alpaka",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "KnapperAlpakkaCorazonFull.jpg",
+        "author": "Notnoisy",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -774,10 +775,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Westlicher Gorilla",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Lowland Gorilla (8973697544).jpg",
+        "author": "Rennett Stowe from USA",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
         "focus": null
       }
     },
@@ -800,10 +801,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Gemeiner Schimpanse",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "015 Chimpanzee at Kibale forest National Park Photo by Giles Laurent.jpg",
+        "author": "Giles Laurent",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -824,10 +825,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Orang-Utans",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Bornean orangutan (Pongo pygmaeus), Tanjung Putting National Park 08.jpg",
+        "author": "Thomas Fuhrmann",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -850,10 +851,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Faultiere",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "2 toed sloth.jpg",
+        "author": "Jsfouche",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -875,10 +876,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Erdmännchen",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Suricatos (Suricata suricatta), parque nacional Makgadikgadi Pans, Botsuana, 2018-07-30, DD 29.jpg",
+        "author": "Diego Delso",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -900,10 +901,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Waschbär",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Raccoon in Central Park (35264).jpg",
+        "author": "Rhododendrites",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -925,10 +926,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Dachs",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Badger-badger.jpg",
+        "author": "BadgerHero",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -951,10 +952,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Europäischer Biber",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Beaver pho34.jpg",
+        "author": "Per Harald Olsen",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       }
     },
@@ -977,10 +978,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Eurasischer Fischotter",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Fischotter, Lutra Lutra.JPG",
+        "author": "Bernard Landgraf",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       }
     },
@@ -1002,10 +1003,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Europäischer Maulwurf",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Mr Mole.jpg",
+        "author": "Mick E. Talbot",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -1027,10 +1028,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Feldhase",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Lepus EM115247 (27783674376).jpg",
+        "author": "Bengt Nyman from Vaxholm, Sweden",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
         "focus": null
       }
     },
@@ -1053,10 +1054,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Hauskaninchen",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Kaninchen3.jpg",
+        "author": "No machine-readable author provided. Hagen Graebner assumed (based on copyright claims).",
+        "licence": "CC BY-SA 2.5",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5",
         "focus": null
       }
     },
@@ -1078,10 +1079,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Hausmeerschweinchen",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Meerschweinchen 2.jpg",
+        "author": "JaPe2007",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -1108,7 +1109,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Goldhamster_terrarium.jpg: zu klein (480 px)"
       }
     },
     {
@@ -1129,9 +1131,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Fledertiere",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Big-eared-townsend-fledermaus.jpg",
+        "author": "PD-USGov, exact author unknown",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -1155,10 +1157,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Reh",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Chevreuil(brocard)-HAYE sylvain.jpg",
+        "author": "Sylvouille at French Wikipedia",
+        "licence": "CC BY-SA 1.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/1.0",
         "focus": null
       }
     },
@@ -1180,10 +1182,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Rothirsch",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Cervus elaphus Luc Viatour 6.jpg",
+        "author": "Lviatour",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -1206,9 +1208,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Elch",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Alaskan moose pair (6862339335).jpg",
+        "author": "Ryan Hagerty",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -1235,7 +1237,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
       }
     },
     {
@@ -1257,10 +1260,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Wildschwein",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Wildsau im wilderlebnispark daun.jpg",
+        "author": "Superbass",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -1283,10 +1286,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Hausschwein",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Pig farm Vampula 9.jpg",
+        "author": "kallerna",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -1310,10 +1313,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Hausrind",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Melchsee-Frutt Kuh.jpg",
+        "author": "Ikiwaner",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       }
     },
@@ -1336,10 +1339,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Hausschaf",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Schafe Bergweide.jpg",
+        "author": "Georg Mittenecker",
+        "licence": "CC BY-SA 2.5",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5",
         "focus": null
       }
     },
@@ -1362,10 +1365,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Hausziege",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Hausziege 04.jpg",
+        "author": "Kuebi = Armin Kübelbeck",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -1387,10 +1390,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Alpensteinbock",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "003 Wild Alpine Ibex Sunset Creux du Van Mont Racine Photo by Giles Laurent.jpg",
+        "author": "Giles Laurent",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -1413,10 +1416,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Hauspferd",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Horse December 2014-1.jpg",
+        "author": "Alvesgaspar",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -1439,9 +1442,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Hausesel",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Donkey in Clovelly, North Devon, England.jpg",
+        "author": "Adrian Pingstone",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -1465,10 +1468,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Bison",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Wisent.jpg",
+        "author": "Henryk Kotowski at English Wikipedia",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       }
     },
@@ -1491,10 +1494,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Seehund",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Seehund2cele4.jpg",
+        "author": "Marcel Burkhard alias cele4 - http://www.tierlexikon.ch",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       }
     },
@@ -1515,9 +1518,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Walross",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Pacific Walrus - Bull (8247646168).jpg",
+        "author": "Joel Garlich-Miller, U.S. Fish and Wildlife Service",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -1541,9 +1544,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Großer Tümmler",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Tursiops truncatus 01-cropped.jpg",
+        "author": "NASA",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -1567,9 +1570,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Schwertwal",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Killerwhales jumping.jpg",
+        "author": "Robert Pittman",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -1592,10 +1595,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Buckelwal",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Humpback whale (Megaptera novaeangliae) with calf Moorea 2.jpg",
+        "author": "Charles J. Sharp",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -1617,10 +1620,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Weißer Hai",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "White shark.jpg",
+        "author": "Pterantula (Terry Goss) at en.wikipedia",
+        "licence": "CC BY 2.5",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.5",
         "focus": null
       }
     },
@@ -1643,10 +1646,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Hammerhaie",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Hammerhead shark.jpg",
+        "author": "suneko",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
         "focus": null
       }
     },
@@ -1673,7 +1676,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
       }
     },
     {
@@ -1693,10 +1697,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Goldfisch",
-        "file": null,
+        "file": "Carassius auratus grandoculis by OpenCage.jpg",
         "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "licence": "CC BY-SA 2.5",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5",
         "focus": null
       }
     },
@@ -1718,9 +1722,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Kugelfische",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Black-spotted.puffer.arp.jpg",
+        "author": "Arpingstone",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -1743,10 +1747,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Seepferdchen",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Seepferd.jpg",
+        "author": "Timo1974",
+        "licence": "CC BY 2.5",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.5",
         "focus": null
       }
     },
@@ -1769,10 +1773,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Rochen",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Taeniura lymma2a.jpg",
+        "author": "Jens Petersen",
+        "licence": "CC BY 2.5",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.5",
         "focus": null
       }
     },
@@ -1796,10 +1800,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Gewöhnlicher Krake",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Pulpo común (Octopus vulgaris), franja marina Teno-Rasca, Tenerife, España, 2022-01-08, DD 53.jpg",
+        "author": "Diego Delso",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -1821,9 +1825,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Qualle",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Schleiden-meduse-2.jpg",
+        "author": "Matthias Jacob Schleiden (1804-1881)",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -1845,10 +1849,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Seestern",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Astropecten aranciacus in Tenerife.jpg",
+        "author": "Philippe Guillaume",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
         "focus": null
       }
     },
@@ -1871,9 +1875,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Europäischer Hummer",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "KreeftbijDenOsse.jpg",
+        "author": "Bart Braun",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -1897,10 +1901,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Krabben",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Brachyura montage.jpg",
+        "author": "Biopics\nDan Boone\nHonguyenseo\nBernard Picton\nBiopics\nPhilippe Boujon\nSplette\nNosferattus\nRushenb",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -1923,10 +1927,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Schildkröten",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Emys orbicularis 1.jpg",
+        "author": "Krüger (www.emys-home.de)",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -1949,10 +1953,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Nilkrokodil",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Nilecroc100.jpg",
+        "author": "Sarah McCans",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
         "focus": null
       }
     },
@@ -1975,10 +1979,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Chamäleons",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Caméléon Madagascar 02.jpg",
+        "author": "Bernard Gagnon",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -2002,10 +2006,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Grüner Leguan",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Iguana iguana Portoviejo 04.jpg",
+        "author": "Cayambe",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -2027,10 +2031,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Geckos",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Gekko gecko (rock) by Robert Michniewicz.jpg",
+        "author": "Robert Michniewicz",
+        "licence": "CC BY 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
         "focus": null
       }
     },
@@ -2057,7 +2061,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Crotale_diamantin_40.JPG: Lizenz nicht erlaubt: Copyrighted free use"
       }
     },
     {
@@ -2084,7 +2089,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Cobra_hood.jpg: zu klein (320 px)"
       }
     },
     {
@@ -2105,10 +2111,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Grasfrosch",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "European Common Frog Rana temporaria (cropped).jpg",
+        "author": "Richard Bartz, Munich aka Makro Freak Image:MFB.jpg",
+        "licence": "CC BY-SA 2.5",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5",
         "focus": null
       }
     },
@@ -2131,10 +2137,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Europäischer Laubfrosch",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Laubfrosch Macro.jpg",
+        "author": "FelixReimann",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       }
     },
@@ -2157,10 +2163,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Feuersalamander",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Salamandra salamandra Odenwald.jpg",
+        "author": "Michael Linnenbach",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -2181,10 +2187,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Axolotl",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Axolotl Uni Konstanz.JPG",
+        "author": "Faldrian",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -2208,10 +2214,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Weißstorch",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Ciconia ciconia (aka).jpg",
+        "author": "André Karwath aka Aka",
+        "licence": "CC BY-SA 2.5",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5",
         "focus": null
       }
     },
@@ -2235,10 +2241,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Graureiher",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Grey Heron, Ardea cinerea, at Pilanesberg National Park, Northwest Province, South Africa (28569532395).jpg",
+        "author": "Derek Keats from Johannesburg, South Africa",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
         "focus": null
       }
     },
@@ -2260,10 +2266,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Rosaflamingo",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "010 Greater flamingos male and female in the Camargue during mating season Photo by Giles Laurent.jpg",
+        "author": "Giles Laurent",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -2285,10 +2291,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Blauer Pfau",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Blauer Pfau 1.jpg",
+        "author": "Andi9876",
+        "licence": "CC0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
         "focus": null
       }
     },
@@ -2312,10 +2318,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Hellroter Ara",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Guacamayas Rojas (54086838).jpeg",
+        "author": "Pedro Araya",
+        "licence": "CC BY 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
         "focus": null
       }
     },
@@ -2338,10 +2344,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Gelbhaubenkakadu",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Cacatua galerita 2 - Austin's Ferry.jpg",
+        "author": "JJ Harrison (https://www.jjharrison.com.au/)",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -2364,10 +2370,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Wellensittich",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Melopsittacus undulatus Alice Springs Desert Park (crop 2).jpg",
+        "author": "Richard.Fisher",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
         "focus": null
       }
     },
@@ -2390,10 +2396,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Riesentukan",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "006 Toco toucan in Encontro das Águas State Park Photo by Giles Laurent.jpg",
+        "author": "Giles Laurent",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -2416,10 +2422,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Kaiserpinguin",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Aptenodytes forsteri -Snow Hill Island, Antarctica -adults and juvenile-8.jpg",
+        "author": "Ian Duffy from UK",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
         "focus": null
       }
     },
@@ -2442,10 +2448,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Papageitaucher",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Atlantic Puffin.jpg",
+        "author": "Andreas Trepte",
+        "licence": "CC BY-SA 2.5",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5",
         "focus": null
       }
     },
@@ -2468,9 +2474,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Afrikanischer Strauß",
-        "file": null,
+        "file": "Ostriches cape point.jpg",
         "author": null,
-        "licence": null,
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -2493,10 +2499,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Emu",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Emu 1 - Tidbinbilla.jpg",
+        "author": "JJ Harrison (https://www.jjharrison.com.au/)",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -2518,10 +2524,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Kolibris",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Archilochus-alexandri-002-edit.jpg",
+        "author": "User:Mdf",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       }
     },
@@ -2545,10 +2551,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Uhu",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Uhu-muc.jpg",
+        "author": "Photograph:  Softeis",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       }
     },
@@ -2571,10 +2577,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Schleiereule",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Tyto alba tylluan wen detail.jpg",
+        "author": "User:Alun Williams333",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -2598,10 +2604,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Weißkopfseeadler",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "2010-bald-eagle-kodiak.jpg",
+        "author": "Yathin S Krishnappa",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -2625,10 +2631,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Mäusebussard",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Buteo Buteo.jpg",
+        "author": "Morbakka",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
         "focus": null
       }
     },
@@ -2651,10 +2657,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Wanderfalke",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Faucon pelerin 7 mai.jpg",
+        "author": "Georges Lignier (georges.lignier@wanadoo.fr)",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -2676,10 +2682,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Eisvogel",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Ein Eisvogel im Schwebflug.jpg",
+        "author": "Joefrei",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -2701,10 +2707,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Rotkehlchen",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Robin (9509442456).jpg",
+        "author": "Jacob  Spinks from Northamptonshire, England",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
         "focus": null
       }
     },
@@ -2727,10 +2733,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Amsel",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Common Blackbird.jpg",
+        "author": "Andreas Trepte",
+        "licence": "CC BY-SA 2.5",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5",
         "focus": null
       }
     },
@@ -2752,10 +2758,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Blaumeise",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Eurasian blue tit Lancashire.jpg",
+        "author": "Francis Franklin",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -2777,10 +2783,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Buntspecht",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Большая пёстрая дятлиха, Усынинская поляна.jpg",
+        "author": "Dion Art",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -2804,10 +2810,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Haussperling",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "House sparrow male in Prospect Park (53532).jpg",
+        "author": "Rhododendrites",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -2831,10 +2837,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Kolkrabe",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Corvus corax clarionensis, Point Reyes National Seashore.jpg",
+        "author": "Frank Schulenburg",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -2857,10 +2863,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Straßentaube",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Columba livia LC0199.jpg",
+        "author": "Jörg Hempel",
+        "licence": "CC BY-SA 3.0 de",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
         "focus": null
       }
     },
@@ -2882,10 +2888,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Silbermöwe",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Larus argentatus 1.JPG",
+        "author": "Aiwok",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -2907,9 +2913,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Höckerschwan",
-        "file": null,
+        "file": "Mute.swan.cygnets.750pix.jpg",
         "author": null,
-        "licence": null,
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -2932,10 +2938,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Stockente",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Mallard male female.jpg",
+        "author": "Andreas Trepte",
+        "licence": "CC BY-SA 2.5",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5",
         "focus": null
       }
     },
@@ -2959,10 +2965,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Hausgans",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Badendes Gänsepaar.JPG",
+        "author": "3268zauber",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -2987,10 +2993,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Haushuhn",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Braekel.jpg",
+        "author": "Photograph by en:User:Stijn Ghesquiere 2004.",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       }
     },
@@ -3015,9 +3021,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Truthuhn",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Wild turkey eastern us.jpg",
+        "author": "Frederick Johnson \n\nOriginal uploader was Dimus at en.wikipedia",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -3042,10 +3048,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Westliche Honigbiene",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Apis mellifera Western honey bee.jpg",
+        "author": "Andreas Trepte",
+        "licence": "CC BY-SA 2.5",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5",
         "focus": null
       }
     },
@@ -3067,10 +3073,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Dunkle Erdhummel",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Bombus terrestris - Tilia cordata - Keila-crop.jpg",
+        "author": "Ivar Leidus",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -3093,10 +3099,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Gemeine Wespe",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Flying Vespula vulgaris.jpg",
+        "author": "soebe",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       }
     },
@@ -3119,10 +3125,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Siebenpunkt-Marienkäfer",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Coccinella.7-punctata.adult.jpg",
+        "author": "James K. Lindsey",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -3148,7 +3154,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Lucanus_cervus.jpg: zu klein (480 px)"
       }
     },
     {
@@ -3170,10 +3177,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Tagpfauenauge",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Tagpfauenauge Aglais io.jpg",
+        "author": "Morbakka",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -3195,10 +3202,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Libellen",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Sympetrum flaveolum - side (aka).jpg",
+        "author": "André Karwath aka Aka",
+        "licence": "CC BY-SA 2.5",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5",
         "focus": null
       }
     },
@@ -3220,10 +3227,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Ameisen",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Camponotus sideview 2.jpg",
+        "author": "Richard Bartz, Munich Makro Freak",
+        "licence": "CC BY-SA 2.5",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5",
         "focus": null
       }
     },
@@ -3246,10 +3253,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Grünes Heupferd",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Heuschrecke-JR-T20-I11-2024-07-31.jpg",
+        "author": "Johannes Robalotoff",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -3272,10 +3279,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Europäische Gottesanbeterin",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Mantid August 2007-2.jpg",
+        "author": "Alvesgaspar",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -3297,10 +3304,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Stubenfliege",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Common house fly, Musca domestica.jpg",
+        "author": "USDAgov",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
         "focus": null
       }
     },
@@ -3321,10 +3328,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Gartenkreuzspinne",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Kreuzspinne-JR-T3-I89-2024-09-21.jpg",
+        "author": "Johannes Robalotoff",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -3346,9 +3353,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Vogelspinnen",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Tarantula 020.jpg",
+        "author": "Ltshears - Trisha M Shears",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -3370,10 +3377,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Skorpione",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Black scorpion.jpg",
+        "author": "Per-Anders Olsson",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       }
     },
@@ -3394,10 +3401,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Weinbergschnecke",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Helix pomatia 002.JPG",
+        "author": "H. Zell",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -3418,10 +3425,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Gemeiner Regenwurm",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Lumbricus terrestris (26559560801).jpg",
+        "author": "Donald Hobern from Copenhagen, Denmark",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
         "focus": null
       }
     },
@@ -3447,7 +3454,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
       }
     },
     {
@@ -3469,10 +3477,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Okapi",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Saint-Aignan (Loir-et-Cher). Okapi.jpg",
+        "author": "Daniel Jolivet",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
         "focus": null
       }
     },
@@ -3494,9 +3502,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Gürteltiere",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Armadillo2.jpg",
+        "author": "Mwcolgan8",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -3519,10 +3527,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Großer Ameisenbär",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Myrmecophaga tridactyla, Pantanal region, Brazil (cropped).jpg",
+        "author": "Anagoria",
+        "licence": "CC BY 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
         "focus": null
       }
     },
@@ -3544,10 +3552,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Schnabeltier",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Platypus.jpg",
+        "author": "Stefan Kraft",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       }
     },
@@ -3569,10 +3577,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Flachlandtapir",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "036 South American tapir in Encontro das Águas State Park Photo by Giles Laurent.jpg",
+        "author": "Giles Laurent",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -3595,10 +3603,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Tüpfelhyäne",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Spotted hyena in Kenya.jpg",
+        "author": "Joanne Goldby",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
         "focus": null
       }
     },
@@ -3620,10 +3628,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Katta",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Katta 8467.jpg",
+        "author": "J. Patrick Fischer",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -3647,10 +3655,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Kleiner Panda",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Red Panda (24960663871).jpg",
+        "author": "Mathias Appel",
+        "licence": "CC0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
         "focus": null
       }
     },
@@ -3671,10 +3679,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Nacktmull",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Nacktmull.jpg",
+        "author": "Roman Klementschitz, Wien",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       }
     },
@@ -3696,10 +3704,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Kiwis",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Apteryx mantelli -Rotorua, North Island, New Zealand-8a.jpg",
+        "author": "The.Rohit",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
         "focus": null
       }
     },
@@ -3722,10 +3730,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Nacktnasenwombat",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Vombatus ursinus -Tasmania, Australia -side-8.jpg",
+        "author": "GregTheBusker",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
         "focus": null
       }
     },
@@ -3748,10 +3756,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Alpenmurmeltier",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "071 Wild marmot at Grand Muveran Nature Reserve Photo by Giles Laurent.jpg",
+        "author": "Photography captured by Giles Laurent",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -3772,10 +3780,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Elster",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "01-Magpie.jpg",
+        "author": "User:diginatur",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -3797,10 +3805,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Rosapelikan",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Pelecanus onocrotalus -Lake Nakuru, Kenya-8.jpg",
+        "author": "Steve Garvie from Dunfermline, Fife, Scotland",
+        "licence": "CC BY-SA 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
         "focus": null
       }
     },
@@ -3821,10 +3829,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Seeigel",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Tripneustes ventricosus (West Indian Sea Egg-top) and Echinometra viridis (Reef Urchin - bottom).jpg",
+        "author": "Nhobgood (talk) Nick Hobgood",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -3847,10 +3855,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Koi",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Ojiya Nishikigoi no Sato ac (3).jpg",
+        "author": "Asturio Cantabrio",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -3872,10 +3880,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Roter Piranha",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Pygocentrus nattereri - Karlsruhe Zoo 01.jpg",
+        "author": "H. Zell",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -3901,7 +3909,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
       },
       "uncertain": true,
       "note": "Seltenes Tier, ein gutes freies Bild ist evtl. schwer zu finden"

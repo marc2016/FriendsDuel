@@ -2,7 +2,7 @@
   "pack": "gegenstaende",
   "name": "Alltagsgegenstände",
   "language": "de",
-  "reviewed": false,
+  "reviewed": true,
   "pictures": [
     {
       "id": "pic-ge-0001",
@@ -26,7 +26,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Using_scissors.gif: zu klein (320 px)"
       }
     },
     {
@@ -50,7 +51,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "WHammer.jpg: Datei nicht auf Commons"
       }
     },
     {
@@ -70,10 +72,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Schraubendreher",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Screw Driver display.jpg",
+        "author": "Fcb981 at English Wikipedia",
+        "licence": "CC BY 2.5",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.5",
         "focus": null
       }
     },
@@ -94,10 +96,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Zange",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Ferreiro ou metalúrgico tradicional.jpg",
+        "author": "Wagner Gomes",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -120,9 +122,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Akkuschrauber",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "US Navy 061125-N-6889J-033 Builder 3rd Class Mathew Speece of Naval Mobile Construction Battalion Seven Four (NMCB-74) secures the frame of a wall at Camp Ramadi.jpg",
+        "author": "U.S. Navy photo by Mass Communication Specialist Gregory N. Juday",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -146,10 +148,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Bohrmaschine",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Bohrmaschine.png",
+        "author": "Honina at German Wikipedia\n\nResized from File:Bohrmaschine.JPG by User:Antonsusi and uploaded as PNG for better text quality.",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       }
     },
@@ -174,7 +176,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
       }
     },
     {
@@ -196,10 +199,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Gliedermaßstab",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Gliedermaßstäbe.jpg",
+        "author": "Fst76",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -225,7 +228,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
       }
     },
     {
@@ -250,7 +254,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Sägeblatt.png: zu klein (256 px)"
       }
     },
     {
@@ -275,7 +280,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Paintbrush_widths.jpg: zu klein (485 px)"
       }
     },
     {
@@ -301,7 +307,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
       }
     },
     {
@@ -322,10 +329,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Schraube",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Ruuvit.jpg",
+        "author": "Hautala",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       }
     },
@@ -350,7 +357,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Nails.jpg: zu klein (488 px)"
       }
     },
     {
@@ -370,10 +378,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Dübel",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Dübel und Schraube 01 (fcm).jpg",
+        "author": "Photograph:  Frank C. Müller, Frankfurt am Main",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -396,10 +404,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Glühlampe",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Gluehlampe 01 KMJ.png",
+        "author": "KMJ, alpha masking by Edokter",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       }
     },
@@ -422,9 +430,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Steckdose",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Steckdose.jpg",
+        "author": "Bran",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -447,9 +455,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Lichtschalter",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Lichtschalter.jpg",
+        "author": "Kirschblut at German Wikipedia",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -473,10 +481,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Steckdosenleiste",
-        "file": null,
+        "file": "German power strip.JPG",
         "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       }
     },
@@ -502,7 +510,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
       }
     },
     {
@@ -522,10 +531,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Taschenlampe",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Flashlight.jpg",
+        "author": "KMJ at German Wikipedia",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       }
     },
@@ -548,10 +557,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Kerze",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Candle black.jpg",
+        "author": "Candle.jpg: Bangin\nderivative work: Setreset (talk)",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -573,10 +582,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Streichholz",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Streichholz.jpg",
+        "author": "Sebastian Ritter (Rise0011)",
+        "licence": "CC BY-SA 2.5",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5",
         "focus": null
       }
     },
@@ -598,10 +607,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Feuerzeug",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Feuerzeuge-2.jpg",
+        "author": "Rainer Zenz",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       }
     },
@@ -621,10 +630,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Schlüssel",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Schlüsselbegriffe.jpg",
+        "author": "Alfred Löhr",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -646,10 +655,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Vorhängeschloss",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Security, Downpatrick, May 2011.JPG",
+        "author": "Ardfern",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -672,10 +681,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Türklinke",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Dorvrider.jpg",
+        "author": "Cavernia",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -697,10 +706,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Wäscheklammer",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Klammern (38205708).jpeg",
+        "author": "Faldrian",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -725,7 +734,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Wire-and-Wooden-CoatHangers.JPG: zu klein (266 px)"
       }
     },
     {
@@ -745,10 +755,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Bügeleisen",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Electric iron stand.jpg",
+        "author": "Li-sung",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       }
     },
@@ -770,9 +780,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Staubsauger",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "FEMA - 32011 - FEMA Joint Field Office (JFO) preparation in Ohio.jpg",
+        "author": "Mark Wolfe",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -796,10 +806,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Besen",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Verschiedene handgefertigte Bürsten und Besen.JPG",
+        "author": "4028mdk09",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -821,10 +831,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Mopp",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Mopp, (Mop) ca. 1940.jpg",
+        "author": "M_H.DE",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -846,10 +856,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Eimer",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Sand bucket.jpg",
+        "author": "David",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
         "focus": null
       }
     },
@@ -870,10 +880,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Gießkanne",
-        "file": null,
+        "file": "Gießkanne.jpg",
         "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       }
     },
@@ -899,7 +909,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
       }
     },
     {
@@ -919,10 +930,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Zahnbürste",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "IMG Zähneputzen.jpg",
+        "author": "Mitumial",
+        "licence": "CC0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
         "focus": null
       }
     },
@@ -944,10 +955,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Zahnpasta",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Toothpasteonbrush.jpg",
+        "author": "Thegreenj",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       }
     },
@@ -972,7 +983,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Local_artisan_cutting_and_filing_animal_horn_to_make_combs.webm: Format video/webm"
       }
     },
     {
@@ -992,10 +1004,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Haarbürste",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "IMG-Haarbürstengebrauch.jpg",
+        "author": "Mitumial",
+        "licence": "CC0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
         "focus": null
       }
     },
@@ -1017,9 +1029,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Haartrockner",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Hairdryer 20101109.jpg",
+        "author": "Batholith (talk)",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -1043,10 +1055,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Rasierapparat",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "AtTheCuttingEdge.jpg",
+        "author": "Andrew Dyer",
+        "licence": "CC BY-SA 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
         "focus": null
       }
     },
@@ -1069,9 +1081,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Nagelknipser",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Nail-clippers-variety.jpg",
+        "author": "Evan-Amos",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -1093,10 +1105,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Pinzette",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Pinzetten gr.jpg",
+        "author": "de:User:Ilja (Gert Wrigge & Ilja Gerhardt)",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       }
     },
@@ -1122,7 +1134,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Mirror-vase.jpg: zu klein (300 px)"
       }
     },
     {
@@ -1143,10 +1156,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Seife",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Bars of pure Marseille and Aleppo soap, 2024.jpg",
+        "author": "DimiTalen",
+        "licence": "CC0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
         "focus": null
       }
     },
@@ -1173,7 +1186,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Toilet_Paper.jpg: Lizenz nicht erlaubt: Copyrighted free use"
       }
     },
     {
@@ -1193,10 +1207,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Badewanne",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Clawfoot bathtub.jpg",
+        "author": "Yannick Trottier (ytrottier)",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       }
     },
@@ -1219,10 +1233,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Duschkopf",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "IMG Duschender.jpg",
+        "author": "Mitumial",
+        "licence": "CC0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
         "focus": null
       }
     },
@@ -1250,7 +1264,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
       },
       "uncertain": true,
       "note": "Artikelname prüfen"
@@ -1273,10 +1288,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Waschmaschine",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "IFA 2010 Internationale Funkausstellung Berlin 111.JPG",
+        "author": "Bin im Garten",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -1297,10 +1312,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Kühlschrank",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Open refrigerator with food at night.jpg",
+        "author": "W.carter",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -1325,7 +1340,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Toaster1.jpg: zu klein (410 px)"
       }
     },
     {
@@ -1346,10 +1362,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Wasserkocher",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Wasserkocher.jpg",
+        "author": "Fst76",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -1371,10 +1387,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Kaffeemaschine",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Kaffeemaschine (fcm).jpg",
+        "author": "Photograph:  Frank C. Müller, Baden-Baden",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -1397,10 +1413,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Espressokocher",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Moka Pot.jpeg",
+        "author": "No machine-readable author provided. Xenon 77 assumed (based on copyright claims).",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -1426,7 +1442,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Magnetron.jpg: zu klein (400 px)"
       }
     },
     {
@@ -1447,10 +1464,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Standmixer",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "ElectricBlender.jpg",
+        "author": "Chris 73",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -1473,10 +1490,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Stabmixer",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Pürierstab-1.jpg",
+        "author": "Rainer Z ...",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -1499,10 +1516,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Handrührgerät",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Handheld Electric Beater.jpg",
+        "author": "Donovan Govan.",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       }
     },
@@ -1523,10 +1540,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Schneebesen",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Balloon spiral ball whisks.jpg",
+        "author": "Marie-Lan Nguyen",
+        "licence": "CC BY 2.5",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.5",
         "focus": null
       }
     },
@@ -1548,10 +1565,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Kochlöffel",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "3kochlöffel.JPG",
+        "author": "Peng 12:55, 27 August 2007 (UTC)",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       }
     },
@@ -1573,10 +1590,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Pfannenwender",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Pfannenwender-1.jpg",
+        "author": "Rainer Zenz",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       }
     },
@@ -1599,10 +1616,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Schöpfkelle",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Schoepfkelle.jpg",
+        "author": "Timus at de.wikipedia",
+        "licence": "CC BY-SA 2.0 de",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/de/deed.en",
         "focus": null
       }
     },
@@ -1624,10 +1641,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Nudelholz",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Nudelholz Porzellan.jpg",
+        "author": "Backlit",
+        "licence": "CC BY-SA 2.0 de",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/de/deed.en",
         "focus": null
       }
     },
@@ -1654,7 +1671,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
       }
     },
     {
@@ -1680,7 +1698,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Sieber-1568.jpg: zu klein (445 px)"
       }
     },
     {
@@ -1704,7 +1723,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
       }
     },
     {
@@ -1724,10 +1744,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Dosenöffner",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Dosenoeffner.silber1.png",
+        "author": "MAbW",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -1748,10 +1768,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Korkenzieher",
-        "file": null,
+        "file": "Korkenzieher.jpg",
         "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       }
     },
@@ -1778,7 +1798,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Kronkorken.gif: zu klein (432 px)"
       }
     },
     {
@@ -1797,10 +1818,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Knoblauchpresse",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Knoblauchpresse.jpg",
+        "author": "Metoc",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -1821,10 +1842,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Zitronenpresse",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "LemonSqueezer.jpg",
+        "author": "User:JeLuF",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       }
     },
@@ -1844,10 +1865,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Eierbecher",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Eierbecher-3.jpg",
+        "author": "The original uploader was Rainer Zenz at German Wikipedia.",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       }
     },
@@ -1869,10 +1890,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Teekanne",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "供春壶.jpg",
+        "author": "Sinabj",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -1894,10 +1915,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Tasse",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Kaffeetasse halbhoch Golddekor 05, KPM.jpg",
+        "author": "Christoph Kaiser",
+        "licence": "CC BY-SA 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
         "focus": null
       }
     },
@@ -1922,7 +1943,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
       }
     },
     {
@@ -1947,7 +1969,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
       }
     },
     {
@@ -1968,10 +1991,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Messer",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Gebel el-Arak knife mp3h8783-black.jpg",
+        "author": "Rama",
+        "licence": "CC BY-SA 3.0 fr",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/fr/deed.en",
         "focus": null
       }
     },
@@ -1992,10 +2015,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Essstäbchen",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Many-chopsticks.jpg",
+        "author": "FiveRings at English Wikipedia",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       }
     },
@@ -2020,7 +2043,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Pfanne_(Antihaftbeschichtung).jpg: zu klein (300 px)"
       }
     },
     {
@@ -2040,10 +2064,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Kochtopf",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Grapen.jpg",
+        "author": "Photographed by User:Bullenwächter",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -2066,10 +2090,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Schneidebrett",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Schneidebrett mit Zitrone.jpg",
+        "author": "scottfeldstein",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
         "focus": null
       }
     },
@@ -2090,10 +2114,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Teller",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Tellerset Anmut Platinum, V&B (2).jpg",
+        "author": "McArthurGlen Designer Outlets\nderivative work: Hic et nunc",
+        "licence": "CC BY-SA 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
         "focus": null
       }
     },
@@ -2115,9 +2139,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Weinglas",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Claesz2.jpg",
+        "author": "Pieter Claesz",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -2140,9 +2164,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Isolierkanne",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Gustav R. Paalen, Double Welled Vessel 1909.png",
+        "author": "Gustav Robert Paalen",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -2170,7 +2194,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Dawwa.jpg: zu klein (166 px)"
       }
     },
     {
@@ -2191,10 +2216,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Würfelzucker",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Würfelzucker -- 2018 -- 3582.jpg",
+        "author": "Dietmar Rabich",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -2217,9 +2242,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Brezel",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Kampsbrezel.jpg",
+        "author": "--Xocolatl 19:08, 4 August 2007 (UTC)",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -2241,10 +2266,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Croissant",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Croissant-newspaper-and-tea.jpg",
+        "author": "Petr Kratochvil",
+        "licence": "CC0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
         "focus": null
       }
     },
@@ -2265,10 +2290,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Spiegelei",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Fried Egg 2.jpg",
+        "author": "Matthew Murdoch",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
         "focus": null
       }
     },
@@ -2290,10 +2315,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Ananas",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Ananaspflanze.jpg",
+        "author": "MrToto",
+        "licence": "CC BY-SA 2.0 de",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/de/deed.en",
         "focus": null
       }
     },
@@ -2315,9 +2340,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Erdbeeren",
-        "file": null,
+        "file": "Illustration Fragaria vesca0.jpg",
         "author": null,
-        "licence": null,
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -2340,10 +2365,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Kiwifrucht",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Kiwi aka.jpg",
+        "author": "André Karwath aka Aka",
+        "licence": "CC BY-SA 2.5",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5",
         "focus": null
       }
     },
@@ -2365,9 +2390,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Granatapfel",
-        "file": null,
+        "file": "Illustration Punica granatum2.jpg",
         "author": null,
-        "licence": null,
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -2390,10 +2415,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Avocado",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Starr 060928-0513 Persea americana.jpg",
+        "author": "Forest & Kim Starr",
+        "licence": "CC BY 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
         "focus": null
       }
     },
@@ -2414,10 +2439,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Brokkoli",
-        "file": null,
+        "file": "Broccoli2.jpg",
         "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       }
     },
@@ -2439,10 +2464,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Blumenkohl",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Bloemkool.jpg",
+        "author": "Rasbak",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       }
     },
@@ -2465,9 +2490,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Paprika",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Illustration Capsicum annuum0.jpg",
+        "author": "Franz Eugen Köhler",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -2490,9 +2515,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Zwiebel",
-        "file": null,
+        "file": "Illustration Allium schoenoprasum and Allium cepa0.jpg",
         "author": null,
-        "licence": null,
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -2516,10 +2541,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Knoblauch",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Garlic bulbs and cloves.jpg",
+        "author": "Ivar Leidus",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -2541,9 +2566,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Kürbisse",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Icones plantarum medico-oeconomico-technologicarum cum earum fructus ususque descriptione = (Tab. 148) (8096991138).jpg",
+        "author": "Albrecht, Ignatz.; Ederschen, Joseph.; Kendl, Joseph Lorenz.; Schalbaecher, Jos.; Vietz, Ferdinand Bernhard",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -2565,10 +2590,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Artischocke",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Hummel auf Artischocke.jpg",
+        "author": "Frank Liebig",
+        "licence": "CC BY-SA 3.0 de",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
         "focus": null
       }
     },
@@ -2590,9 +2615,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Gemüsespargel",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Illustration Asparagus officinalis0b.jpg",
+        "author": "CSvBibra",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -2618,7 +2643,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
       }
     },
     {
@@ -2642,7 +2668,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Popcorn02.jpg: Lizenz nicht erlaubt: GFDL 1.2"
       }
     },
     {
@@ -2664,10 +2691,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Sushi",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Sushi Platte in einem asiatischen Restaurant.jpg",
+        "author": "DYVER",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
         "focus": null
       }
     },
@@ -2688,10 +2715,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Pizza",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Eq it-na pizza-margherita sep2005 sml.jpg",
+        "author": "Valerio Capello at English Wikipedia",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       }
     },
@@ -2712,10 +2739,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Bleistift",
-        "file": null,
+        "file": "Bleistift1.jpg",
         "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       }
     },
@@ -2737,10 +2764,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Kugelschreiber",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Ballpoint-pen-parts.jpg",
+        "author": "No machine-readable author provided. Pavel Krok~commonswiki assumed (based on copyright claims).",
+        "licence": "CC BY-SA 2.5",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5",
         "focus": null
       }
     },
@@ -2767,7 +2794,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Fuellfederhalter.jpg: zu klein (339 px)"
       }
     },
     {
@@ -2787,10 +2815,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Radiergummi",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Radiergummies.jpg",
+        "author": "Benutzer:MarkusHagenlocher",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       }
     },
@@ -2812,10 +2840,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Bleistiftspitzer",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Sharpener with Pencil.jpg",
+        "author": "Alexander Klink",
+        "licence": "CC BY 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
         "focus": null
       }
     },
@@ -2837,9 +2865,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Büroklammer",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Bueroklammern.jpg",
+        "author": "Thomas Wydra",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -2863,9 +2891,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Heftgerät",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Heftklammern.jpg",
+        "author": "Lewenstein",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -2887,10 +2915,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Locher",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Locher-w050-h050.jpg",
+        "author": "Alexander.stohr",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       }
     },
@@ -2912,9 +2940,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Textmarker",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Caran d'Ache Filzstifte.JPG",
+        "author": "Adrian Michael",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -2936,10 +2964,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Lineal",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Lineale.jpg",
+        "author": "No machine-readable author provided. Peng assumed (based on copyright claims).",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       }
     },
@@ -2960,10 +2988,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Zirkel",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "01 Kollabierender Zirkel-2.svg",
+        "author": "Petrus3743",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -2984,10 +3012,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Taschenrechner",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Texas Instruments TI-89.jpg",
+        "author": "Andreas Lippert",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       }
     },
@@ -3012,7 +3040,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Moscow_SHM_asv2019-06_img17.jpg: Lizenz nicht erlaubt: FAL"
       }
     },
     {
@@ -3036,7 +3065,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
       }
     },
     {
@@ -3058,10 +3088,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Briefumschlag",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Briefumschlag (fcm).jpg",
+        "author": "Photograph:  Frank C. Müller, Baden-Baden",
+        "licence": "CC BY-SA 2.5",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5",
         "focus": null
       }
     },
@@ -3083,10 +3113,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Brille",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Half rim glasses.JPG",
+        "author": "Victorrocha",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -3107,9 +3137,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Lupe",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Magnifying glass2.jpg",
+        "author": "Heptagon",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -3132,9 +3162,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Fernglas",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Emblemata 1624.jpg",
+        "author": "Adriaen van de Venne",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -3157,10 +3187,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Armbanduhr",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Ole Mathiesen OM1.jpg",
+        "author": "Manfred Brückels",
+        "licence": "CC BY 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
         "focus": null
       }
     },
@@ -3185,7 +3215,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Analoger_Wecker.jpg: zu klein (356 px)"
       }
     },
     {
@@ -3205,9 +3236,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Sanduhr",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Ambrogio Lorenzetti 002-detail-Temperance.jpg",
+        "author": "Ambrogio Lorenzetti",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -3233,7 +3264,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Compass_in_a_wooden_frame.png: Lizenz nicht erlaubt: Copyrighted free use"
       }
     },
     {
@@ -3254,10 +3286,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Regenschirm",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Regenschirme.JPG",
+        "author": "Ludwig Urning",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       }
     },
@@ -3278,10 +3310,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Rucksack",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Rucksack1.jpg",
+        "author": "de:Benutzer:sjr",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       }
     },
@@ -3303,9 +3335,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Koffer",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Reisegepäck.JPG",
+        "author": "User:Mattes",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -3330,10 +3362,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Geldbörse",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "WalletMpegMan.jpg",
+        "author": "The original uploader was TheArmadillo at English Wikipedia.. Uploaded to Commons by Körnerbrötchen.",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       }
     },
@@ -3358,7 +3390,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Zipper_animated.gif: zu klein (320 px)"
       }
     },
     {
@@ -3382,7 +3415,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
       },
       "uncertain": true,
       "note": "Artikelname prüfen"
@@ -3404,10 +3438,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Sicherheitsnadel",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Safety pin3.jpg",
+        "author": "Haragayato",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -3432,7 +3466,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Straight_pin.jpg: zu klein (485 px)"
       }
     },
     {
@@ -3456,7 +3491,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
       },
       "uncertain": true,
       "note": "Der Artikel „Fingerhut“ ist die Pflanze; Artikelname des Nähzubehörs prüfen"
@@ -3483,7 +3519,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
       }
     },
     {
@@ -3509,7 +3546,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Turnschuhe.jpg: zu klein (400 px)"
       }
     },
     {
@@ -3529,10 +3567,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Gummistiefel",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Barfuß Gummistiefel.jpg",
+        "author": "Astgabel23 (Diskussion)",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -3553,10 +3591,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Krawatte",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Corbata azul con rayas blancas.jpg",
+        "author": "Jorge Barrios Riquelme",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -3578,9 +3616,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Socke",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Socken farbig.jpeg",
+        "author": "Scott Bauer",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -3603,10 +3641,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Handschuh",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Handschuhe (fcm).jpg",
+        "author": "Photograph:  Frank C. Müller, Baden-Baden",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -3629,10 +3667,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Mütze",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Mützenstand.JPG",
+        "author": "Mehlauge",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -3654,10 +3692,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Fußball",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Football in Bloomington, Indiana, 1995.jpg",
+        "author": "Rick Dikeman",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       }
     },
@@ -3678,10 +3716,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Tennisschläger",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Tennis Racket and Balls.jpg",
+        "author": "Vladsinger at English Wikipedia",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       }
     },
@@ -3704,10 +3742,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Federball",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Shuttlecocks Yonex Aerosensa 20.jpg",
+        "author": "Arne Nordmann (user:norro), Germany",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       }
     },
@@ -3733,7 +3771,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Hantel.jpg: Lizenz nicht erlaubt: Copyrighted free use"
       }
     },
     {
@@ -3755,10 +3794,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Schlittschuh",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Joey Leach's TRUE Hockey skates on the ice at the North Charleston Coliseum on April 9, 2018 (41346016471).jpg",
+        "author": "North Charleston from North Charleston, SC, United States",
+        "licence": "CC BY-SA 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
         "focus": null
       }
     },
@@ -3779,10 +3818,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Skateboard",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Globe Skateboard.jpg",
+        "author": "Cekay",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -3808,7 +3847,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "15-07-12-Ciclistas-en-Mexico-RalfR-N3S_8973.jpg: Lizenz nicht erlaubt: GFDL 1.2"
       }
     },
     {
@@ -3833,7 +3873,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Fahrradglocke_wsc.jpg: Lizenz nicht erlaubt: Copyrighted free use"
       }
     },
     {
@@ -3853,10 +3894,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Spielwürfel",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Würfel -- 2021 -- 4262.jpg",
+        "author": "Dietmar Rabich",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -3882,7 +3923,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Spanish_deck_printed_in_Valencia,_in_1778.jpg: zu klein (348 px)"
       }
     },
     {
@@ -3905,10 +3947,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Schachfigur",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "ChessSet.jpg",
+        "author": "Alan Light",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       }
     },
@@ -3932,10 +3974,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Zauberwürfel",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Rubik's cube resolved, solo.svg",
+        "author": "User:Cbuckley",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -3957,10 +3999,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Puzzle",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Puzzle (Unsplash).jpg",
+        "author": "Hans-Peter Gauster sloppyperfectionist",
+        "licence": "CC0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
         "focus": null
       }
     },
@@ -3983,10 +4025,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Teddybär",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Teddy bear early 1900s - Smithsonian Museum of Natural History.jpg",
+        "author": "Smithsonian Museum of Natural History",
+        "licence": "CC BY-SA 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
         "focus": null
       }
     },
@@ -4007,9 +4049,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Kreisel",
-        "file": null,
+        "file": "Spinning top.jpg",
         "author": null,
-        "licence": null,
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -4035,7 +4077,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Yo-yo2.jpg: zu klein (310 px)"
       }
     },
     {
@@ -4061,7 +4104,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
       }
     },
     {
@@ -4081,9 +4125,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Luftballon",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "InflatableBalloons.jpg",
+        "author": "Complete fanatic",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -4111,7 +4155,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
       },
       "uncertain": true,
       "note": "Artikelname prüfen"
@@ -4137,10 +4182,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Gitarre",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Sonic Vista Stduios (Guitar Wall).jpg",
+        "author": "Jonathan Tessier",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -4164,10 +4209,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Klavier",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Two pianos - grand piano and upright piano.jpg",
+        "author": "The original photos of the grand piano and the upright piano:Steinway & Sons, 10 Rondenbarg, Hamburg D-22525, Germany, eu.steinway.com.Steinway & Sons, 1 Steinway Place, Long Island City, New York 11105, The United States, www.steinway.com.\nDerivative work:Fieldsofthefields (talk).",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -4190,10 +4235,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Violine",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "German, maple Violin.JPG",
+        "author": "Pianoplonkers",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -4219,7 +4264,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Trumpet_in_c_german.jpg: zu klein (233 px)"
       }
     },
     {
@@ -4240,10 +4286,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Blockflöte",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "VariousRecorderFlutes.jpg",
+        "author": "Mussklprozz",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       }
     },
@@ -4265,10 +4311,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Mundharmonika",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Mundharmonika.jpg",
+        "author": "User Bodoklecksel on de.wikipedia",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       }
     },
@@ -4292,10 +4338,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Akkordeon",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "A converter free-bass piano-accordion and a Russian bayan.jpg",
+        "author": "Necz0r",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -4318,10 +4364,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Schlagzeug",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Drum set.svg",
+        "author": "Pbroks13",
+        "licence": "CC BY 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
         "focus": null
       }
     },
@@ -4343,10 +4389,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Kopfhörer",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Headphones with glasses.JPG",
+        "author": "Darekm135",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -4367,10 +4413,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Mikrofon",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Shure mikrofon 55S.jpg",
+        "author": "Holger.Ellgaard",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -4395,7 +4441,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Grundig_Tele_Pilot_Fernsehfernbedienung.webm: Format video/webm"
       }
     },
     {
@@ -4415,10 +4462,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Maus (Computer)",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Two digital and one analog mouse.JPG",
+        "author": "Jonatan Svensson Glad",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -4444,7 +4491,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Typing_example.ogv: Format application/ogg"
       }
     },
     {
@@ -4465,9 +4513,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "USB-Stick",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "USB Stick-Schlaufe-0-Verlust.JPG",
+        "author": "User:StromBer",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -4490,9 +4538,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Diskette",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Floppy disk 2009 G1.jpg",
+        "author": "George Chernilevsky",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       },
@@ -4518,10 +4566,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Kompaktkassette",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Philips C-60 - Tape - Worn - Face (13844721854).jpg",
+        "author": "stuart.childs",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
         "focus": null
       }
     },
@@ -4548,7 +4596,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Vogue_DV_14_006_Petula_Clark.jpg: Datei nicht auf Commons"
       }
     },
     {
@@ -4569,10 +4618,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Lampenfassung",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Gluehlampe 01 KMJ.png",
+        "author": "KMJ, alpha masking by Edokter",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       },
       "uncertain": true,
@@ -4595,10 +4644,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Thermometer",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Bundesarchiv Bild 102-10090, München, Größes Thermometer Deutschlands.jpg",
+        "author": "UnknownUnknown",
+        "licence": "CC BY-SA 3.0 de",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
         "focus": null
       }
     },
@@ -4620,10 +4669,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Heftpflaster",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Sticky tape.jpg",
+        "author": "André Karwath aka Aka",
+        "licence": "CC BY-SA 2.5",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5",
         "focus": null
       }
     },
@@ -4644,10 +4693,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Spritze (Medizin)",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Einweg-Kunststoffspritze mit Einweg-Kanüle.jpg",
+        "author": "Gary Luck at German Wikipedia",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       },
       "uncertain": true,
@@ -4670,9 +4719,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Stethoskop",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Stethoscope-2.png",
+        "author": "this version: Sonarpulse. origenal:Huji",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -4695,10 +4744,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Kinderwagen",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Kinderwagen 1.jpg",
+        "author": "Benutzer:Sky ffm",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       }
     },
@@ -4719,10 +4768,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Einkaufswagen",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Einkaufswagen-2.jpg",
+        "author": "de:benutzer:aeggy",
+        "licence": "CC BY-SA 2.5",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5",
         "focus": null
       }
     },
@@ -4743,10 +4792,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Briefkasten",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "BriefkästenUSAAlexanderHauk.jpg",
+        "author": "Alexander Hauk / alexander-hauk.de",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -4769,10 +4818,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Mülltonne",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Mülltonnen diverse.JPG",
+        "author": "3268zauber",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -4798,7 +4847,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Gartenzwerg.jpg: zu klein (205 px)"
       }
     },
     {
@@ -4818,10 +4868,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Schubkarre",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Moderne Schubkarre.jpg",
+        "author": "User:MarkusHagenlocher",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       }
     },
@@ -4846,7 +4896,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
       }
     },
     {
@@ -4868,10 +4919,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Schaufel",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Three shovels.JPG",
+        "author": "Alupus",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -4894,10 +4945,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Liegestuhl",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Deckchair 600.jpg",
+        "author": "19:44, 20. Apr 2004 by Sannse (Diskussion / Beiträge) . . 600×799 (97.605 Bytes) (Deck chairs. Photo by sannse.",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       }
     },
@@ -4917,10 +4968,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Hängematte",
-        "file": null,
+        "file": "Hammock 040522.jpg",
         "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
         "focus": null
       }
     },
@@ -4941,10 +4992,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Sparschwein",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Piggy bank2.jpg",
+        "author": "Joyous!",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       }
     },
@@ -4965,10 +5016,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Anker",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Admiralty anchor components.jpg",
+        "author": "User:Mark.murphy",
+        "licence": "CC0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
         "focus": null
       }
     },
@@ -4989,10 +5040,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Rettungsring",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Rettungsring 11.jpg",
+        "author": "Uwe H. Friese, Bremerhaven (= User Vulkan)",
+        "licence": "CC BY-SA 3.0 de",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
         "focus": null
       }
     },
@@ -5014,10 +5065,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Schwimmreifen",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Werkpauze (photo by Peter Klashorst).jpg",
+        "author": "Peter Klashorst",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
         "focus": null
       }
     },
@@ -5038,10 +5089,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Wäscheständer",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Clotheshorse.jpg",
+        "author": "Trollderella at English Wikipedia",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       }
     },
@@ -5067,7 +5118,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
       }
     },
     {
@@ -5088,10 +5140,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Schmelzsicherung",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Schaltung mit Sicherung.png",
+        "author": "de:Rainer Bielefeld",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       },
       "uncertain": true,

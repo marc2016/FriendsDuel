@@ -2,7 +2,7 @@
   "pack": "sehenswuerdigkeiten",
   "name": "Sehenswürdigkeiten",
   "language": "de",
-  "reviewed": false,
+  "reviewed": true,
   "pictures": [
     {
       "id": "pic-se-0001",
@@ -21,10 +21,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Brandenburger Tor",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Brandenburger Tor (1988).jpg",
+        "author": "Raugeier",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -48,10 +48,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Kölner Dom",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Kölner Dom nachts 2013.jpg",
+        "author": "Thomas Wolf, www.foto-tw.de",
+        "licence": "CC BY-SA 3.0 de",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
         "focus": null
       }
     },
@@ -75,10 +75,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Schloss Neuschwanstein",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Neuschwanstein Castle 2024-02.jpg",
+        "author": "Wilfredo Rodríguez (Wilfredor)",
+        "licence": "CC0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
         "focus": null
       }
     },
@@ -100,10 +100,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Reichstagsgebäude",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Reichstagsgebäude von Westen.jpg",
+        "author": "Jörg Braukmann",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -131,7 +131,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
       }
     },
     {
@@ -151,10 +152,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Holstentor",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Holstentor in Lübeck Frontseite - Zuschnitt.jpg",
+        "author": "Christian Wolf (www.c-w-design.de)",
+        "licence": "CC BY-SA 3.0 de",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
         "focus": null
       }
     },
@@ -176,10 +177,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Elbphilharmonie",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Elbphilharmonie, Hamburg.jpg",
+        "author": "Hackercatxxy",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -202,10 +203,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Frauenkirche Dresden",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "20120914210DR Dresden Neumarkt Frauenkirche von Süden.jpg",
+        "author": "Jörg Blobelt",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -227,10 +228,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Dresdner Zwinger",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Dresden Germany Zwinger-01.jpg",
+        "author": "CEphoto, Uwe Aranas",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -253,10 +254,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Schloss Sanssouci",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Reflection of Sanssouci Palace.jpg",
+        "author": "Yuropoulos",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -278,9 +279,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Hofbräuhaus am Platzl",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Hofbrauhaus.JPG",
+        "author": "Kiban",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -305,10 +306,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Frauenkirche (München)",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Frauenkirche Munich - View from Peterskirche Tower.jpg",
+        "author": "Diliff",
+        "licence": "CC BY 2.5",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.5",
         "focus": null
       }
     },
@@ -331,10 +332,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Ulmer Münster",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Ulmer Münster-Münsterplatz (cropped).jpg",
+        "author": "Martin Kraft",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -359,7 +360,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Thuringia_Eisenach_asv2020-07_img23_Wartburg_Castle.jpg: Lizenz nicht erlaubt: FAL"
       }
     },
     {
@@ -380,10 +382,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Burg Eltz",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Wierschem, Burg Eltz, 2012-08 CN-01.jpg",
+        "author": "kaʁstn Disk/Cat",
+        "licence": "CC BY-SA 3.0 de",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
         "focus": null
       }
     },
@@ -409,7 +411,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Burg_Hohenzollern_10-2016.jpg: Lizenz nicht erlaubt: FAL"
       }
     },
     {
@@ -430,10 +433,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Heidelberger Schloss",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Heidelberg-2726936.jpg",
+        "author": "Motatcho",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -457,10 +460,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Königsstuhl (Rügen)",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Königsstuhl Rügen 2012.JPG",
+        "author": "Felix König",
+        "licence": "CC BY 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
         "focus": null
       }
     },
@@ -483,10 +486,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Loreley",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Burg Katz und Loreley.jpg",
+        "author": "Jörg Braukmann",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -508,10 +511,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Zugspitze",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Zugspitzmassiv-von-Almkopf-2024.jpg",
+        "author": "Tuxyso",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -532,10 +535,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Watzmann",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "20150824 Watzmann, Berchtesgaden (01982).jpg",
+        "author": "Günter Seggebäing, Coesfeld",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -556,10 +559,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Speicherstadt",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "The Wasserschloss at sunset.jpg",
+        "author": "Vincent Seydel-Winter",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -582,12 +585,13 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Hermannsdenkmal",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Hermannsdenkmal 2015.jpg",
+        "author": "Thomas Wolf, www.foto-tw.de",
+        "licence": "CC BY-SA 3.0 de",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
         "focus": null
-      }
+      },
+      "excluded": "Inhaltsregel in AGENTS.md (Krieg, Diktatoren, Opfer)"
     },
     {
       "id": "pic-se-0024",
@@ -606,12 +610,13 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Völkerschlachtdenkmal",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Leipzig - An der Tabaksmühle - Völkerschlachtdenkmal 07 ies.jpg",
+        "author": "Frank Vincentz",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
-      }
+      },
+      "excluded": "Inhaltsregel in AGENTS.md (Krieg, Diktatoren, Opfer)"
     },
     {
       "id": "pic-se-0025",
@@ -632,10 +637,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Die Bremer Stadtmusikanten (Gerhard Marcks)",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Stadtmusikanten Bremen.png",
+        "author": "Wuzur",
+        "licence": "CC BY 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
         "focus": null
       },
       "uncertain": true,
@@ -658,10 +663,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Porta Nigra",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Porta Nigra morgens (100MP).jpg",
+        "author": "Thomas Wolf, www.foto-tw.de",
+        "licence": "CC BY-SA 3.0 de",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
         "focus": null
       }
     },
@@ -683,10 +688,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Miniatur Wunderland",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Miniatur wunderland.jpg",
+        "author": "Bildersindtoll",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -713,7 +718,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
       }
     },
     {
@@ -734,9 +740,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Eiffelturm",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Tour Eiffel Wikimedia Commons.jpg",
+        "author": "Benh LIEU SONG",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -759,10 +765,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Arc de Triomphe de l’Étoile",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Arc de Triomphe - Août 2026.jpg",
+        "author": "ZeusUpsistos",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -789,7 +795,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Parigi-piramidi_louvre.jpg: Datei nicht auf Commons"
       }
     },
     {
@@ -811,10 +818,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Notre-Dame de Paris",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Cathédrale Notre-Dame de Paris, 20 March 2014.jpg",
+        "author": "DXR",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -841,7 +848,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
       }
     },
     {
@@ -867,7 +875,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
       }
     },
     {
@@ -888,10 +897,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Schloss Versailles",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Vue aérienne du domaine de Versailles par ToucanWings - Creative Commons By Sa 3.0 - 073.jpg",
+        "author": "ToucanWings",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -915,10 +924,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Elizabeth Tower",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Big Ben 2001-06-27.jpg",
+        "author": "DS Pugh",
+        "licence": "CC BY-SA 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
         "focus": null
       }
     },
@@ -940,10 +949,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Tower Bridge",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Tower Bridge dawn.jpg",
+        "author": "UlyssesThirtyOne",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
         "focus": null
       }
     },
@@ -965,10 +974,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "London Eye",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "London-Eye-2009.JPG",
+        "author": "Khamtran",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -989,10 +998,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Stonehenge",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Stonehenge, Salisbury retouched.jpg",
+        "author": "Operarius",
+        "licence": "CC BY 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
         "focus": null
       }
     },
@@ -1015,10 +1024,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Buckingham Palace",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Buckingham Palace from gardens, London, UK - Diliff.jpg",
+        "author": "Diliff",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -1041,9 +1050,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Kolosseum",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Kolosseum 1924.jpg",
+        "author": "Walther Matzdorff",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -1067,10 +1076,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Schiefer Turm von Pisa",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "The Leaning Tower of Pisa 2026.jpg",
+        "author": "Deerpeter",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -1094,10 +1103,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Petersdom",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "St. Peter's Basilica Rome - 20140808 2350.jpg",
+        "author": "Jakub Hałun",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -1119,10 +1128,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Fontana di Trevi",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Trevi Fountain - Roma.jpg",
+        "author": "NikonZ7II",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -1144,10 +1153,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Pantheon (Rom)",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Pantheon Rom 1 cropped.jpg",
+        "author": "Rabax63",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -1170,10 +1179,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Rialtobrücke",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "PontediRialto-msu-2021--5703.jpg",
+        "author": "Matthias Süßen",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -1196,10 +1205,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Markusplatz",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Markusplatz Aug 2020 2.jpg",
+        "author": "Kasa Fue",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -1222,10 +1231,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Mailänder Dom",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Milano Italy Duomo-Milan-01.jpg",
+        "author": "CEphoto, Uwe Aranas",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -1246,10 +1255,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Sagrada Família",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Σαγράδα Φαμίλια 2941.jpg",
+        "author": "C messier",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -1270,10 +1279,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Park Güell",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Am Hauptportal des Parc Güell 2008.jpg",
+        "author": "JøMa",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -1295,9 +1304,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Alhambra",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "116 Tafel 6 Grenada Alhambra - Plano del Palacio Arabe.jpg",
+        "author": "Constantin Uhde",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -1321,10 +1330,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Akropolis (Athen)",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Attica 06-13 Athens 50 View from Philopappos - Acropolis Hill.jpg",
+        "author": "A.Savin",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -1345,10 +1354,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Atomium",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Laeken Atomium 06.jpg",
+        "author": "Zairon",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -1371,10 +1380,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Manneken Pis",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Bruxelles Manneken Pis.jpg",
+        "author": "Myrabella",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -1401,7 +1410,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
       }
     },
     {
@@ -1423,10 +1433,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Matterhorn",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "3818 - Riffelberg - Matterhorn viewed from Gornergratbahn.JPG",
+        "author": "Andrew Bossi",
+        "licence": "CC BY-SA 2.5",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5",
         "focus": null
       }
     },
@@ -1447,10 +1457,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Kapellbrücke",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Kapellenbrücke Luzern.jpg",
+        "author": "Sputniktilt",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -1473,10 +1483,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Wiener Riesenrad",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Wien Riesenrad.jpg",
+        "author": "Thomas Ledl",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -1499,10 +1509,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Stephansdom",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Wien - Stephansdom (1).JPG",
+        "author": "C.Stadler/Bwag",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -1524,10 +1534,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Schloss Schönbrunn",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Wien - Schloss Schönbrunn.JPG",
+        "author": "C.Stadler/Bwag",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -1549,10 +1559,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Prager Burg",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Karlův most Praha, Staré Město 20170810 007.jpg",
+        "author": "Tilman2007",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -1574,10 +1584,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Karlsbrücke",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Puente Carlos, Praga, República Checa, 2022-07-02, DD 234-236 HDR.jpg",
+        "author": "Diego Delso",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -1598,10 +1608,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Basilius-Kathedrale",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Saint Basil's Cathedral in Moscow.jpg",
+        "author": "Tsy1980",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -1623,10 +1633,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Moskauer Kreml",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Moscow Kremlin and Bolshoy Kamenny Bridge late evening 01.JPG",
+        "author": "Andrey Korzun",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -1649,10 +1659,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Hagia Sophia",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Hagia Sophia Mars 2013.jpg",
+        "author": "Arild Vågen",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -1674,10 +1684,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Sultan-Ahmed-Moschee",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Sultan Ahmed Mosque Istanbul Turkey retouched.jpg",
+        "author": "Dersaadet",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -1699,10 +1709,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Freiheitsstatue",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Statue of Liberty, NY.jpg",
+        "author": "William Warby",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
         "focus": null
       }
     },
@@ -1723,10 +1733,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Empire State Building",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "View of Empire State Building from Rockefeller Center New York City dllu (vertical crop).jpg",
+        "author": "Dllu",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -1749,10 +1759,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Golden Gate Bridge",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Golden Gate Bridge as seen from Battery East.jpg",
+        "author": "Frank Schulenburg",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -1774,10 +1784,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Brooklyn Bridge",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Brooklyn Bridge NY.jpg",
+        "author": "Tiago Fioreze",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -1799,10 +1809,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Weißes Haus",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "White House north and south sides.jpg",
+        "author": "(top)Cezary p(bottom)MattWade",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -1825,10 +1835,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Kapitol der Vereinigten Staaten",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "US Capitol east side.JPG",
+        "author": "Martin Falbisoner",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -1850,10 +1860,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Mount Rushmore National Memorial",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Mount Rushmore detail view (100MP).jpg",
+        "author": "Thomas Wolf, www.foto-tw.de",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -1874,10 +1884,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Grand Canyon",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Grand Canyon South Rim Trail P4140464.jpg",
+        "author": "Alexander Migl",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -1898,10 +1908,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Niagarafälle",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Niagara 01.jpg",
+        "author": "ErwinMeier",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -1924,10 +1934,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Hollywood Sign",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Hollywood Sign (Zuschnitt).jpg",
+        "author": "Thomas Wolf, www.foto-tw.de",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -1952,7 +1962,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
       }
     },
     {
@@ -1976,7 +1987,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Toronto_-_ON_-_CN_Tower_(Bremner_Blvd).jpg: Lizenz nicht erlaubt: FAL"
       }
     },
     {
@@ -1996,10 +2008,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Space Needle",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "SpaceNeedleQAClose.jpg",
+        "author": "MyName (Cacophony)",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       }
     },
@@ -2026,7 +2038,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
       }
     },
     {
@@ -2046,10 +2059,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Machu Picchu",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Maccu Picchu Peru (132679159).jpeg",
+        "author": "Keith Gandy",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -2072,10 +2085,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Chichén Itzá",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Mexico location map.svg",
+        "author": "NordNordWest",
+        "licence": "CC BY 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
         "focus": null
       }
     },
@@ -2097,10 +2110,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Moai",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Ahu Tonga Riki sur Rapa Nui.jpg",
+        "author": "Jean-Paul Corlin",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -2123,10 +2136,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Pyramiden von Gizeh",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "All Gizah Pyramids.jpg",
+        "author": "Ricardo Liberato",
+        "licence": "CC BY-SA 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
         "focus": null
       }
     },
@@ -2153,7 +2166,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
       }
     },
     {
@@ -2174,10 +2188,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Abu Simbel",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "معبد ابوسمبل.jpg",
+        "author": "Khalil aswan",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -2200,10 +2214,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Petra (Jordanien)",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Al-Khazneh, Petra, Jordan.jpg",
+        "author": "Vyacheslav Argenberg",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
         "focus": null
       }
     },
@@ -2229,7 +2243,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Burj_Khalifa.jpg: Datei nicht auf Commons"
       }
     },
     {
@@ -2253,7 +2268,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Burjalarab1.jpg: Datei nicht auf Commons"
       }
     },
     {
@@ -2275,10 +2291,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Taj Mahal",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Taj Mahal, Agra, India edit3.jpg",
+        "author": "Taj_Mahal,_Agra,_India_edit2.jpg: Yann; edited by King of Hearts\nderivative work: Jbarta (talk)",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -2303,7 +2319,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "16-04-04-Felsendom-Tempelberg-Jerusalem-RalfR-WAT_6385.jpg: Lizenz nicht erlaubt: GFDL 1.2"
       }
     },
     {
@@ -2324,10 +2341,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Chinesische Mauer",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Great Wall of China at Simatai 02.JPG",
+        "author": "Namiac",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -2349,10 +2366,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Verbotene Stadt",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Meridian Gate (Forbidden City) 2015 December (morning).jpg",
+        "author": "Morio",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -2373,10 +2390,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Terrakotta-Armee",
-        "file": null,
+        "file": "Terracotta army xian.jpg",
         "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       }
     },
@@ -2398,10 +2415,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Angkor Wat",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Angkor Wat.jpg",
+        "author": "Bjørn Christian Tørrissen",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -2422,9 +2439,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Borobudur",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Borobudur-Nothwest-view.jpg",
+        "author": "Gunawan Kartapranata",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -2447,10 +2464,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Petronas Towers",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "The Twins SE Asia 2019 (49171985716) (4to3-1).jpg",
+        "author": "James Kerwin from Tbilisi",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
         "focus": null
       }
     },
@@ -2479,7 +2496,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
       }
     },
     {
@@ -2500,10 +2518,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Kinkaku-ji",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Kinkaku-ji Gold Pavilion close-up.jpg",
+        "author": "Rdsmith4",
+        "licence": "CC BY-SA 2.5",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5",
         "focus": null
       }
     },
@@ -2524,10 +2542,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Marina Bay Sands",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Marina Bay Sands in the evening - 20101120.jpg",
+        "author": "Someformofhuman",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -2550,10 +2568,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Opernhaus Sydney",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Sydney Australia. (21339175489).jpg",
+        "author": "Bernard Spragg. NZ from Christchurch, New Zealand",
+        "licence": "CC0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
         "focus": null
       }
     },
@@ -2575,10 +2593,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Sydney Harbour Bridge",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Sydney Harbour Bridge from Circular Quay.jpg",
+        "author": "JJ Harrison (https://www.jjharrison.com.au/)",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -2600,10 +2618,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Uluru",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Sunset at Uluru on July 30, 2005.jpg",
+        "author": "Thomas Schoch",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -2625,10 +2643,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Tafelberg (Südafrika)",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Stolová hora z Milnerton Rural, Kapské Město, Jihoafrická republika - panoramio.jpg",
+        "author": "Pavel Špindler",
+        "licence": "CC BY 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
         "focus": null
       }
     },
@@ -2654,7 +2672,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
       }
     },
     {
@@ -2675,10 +2694,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Victoriafälle",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Cataratas Victoria, Zambia-Zimbabue, 2018-07-27, DD 06.jpg",
+        "author": "Diego Delso",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -2702,10 +2721,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Kilimandscharo",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Kibo summit of Mt Kilimanjaro 001.JPG",
+        "author": "Yosemite",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       }
     },
@@ -2727,10 +2746,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Iguazú-Wasserfälle",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "20170821 Iguazú-Wasserfälle (Brasilien).jpg",
+        "author": "Matthias Bethke",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -2754,10 +2773,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Kathedrale von Florenz",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "View of Santa Maria del Fiore in Florence.jpg",
+        "author": "Bruce Stokes on Flickr",
+        "licence": "CC BY-SA 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
         "focus": null
       }
     },
@@ -2778,10 +2797,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Ponte Vecchio",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Pontevecchioview.jpg",
+        "author": "Richardfabi",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       }
     },
@@ -2803,10 +2822,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Flughafen Berlin-Tempelhof",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Berlin - Flughafen Tempelhof - 2016.jpg",
+        "author": "Avda",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       },
       "uncertain": true,
@@ -2830,10 +2849,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Berliner Mauer",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Karte berliner mauer de19xx.png",
+        "author": "Webcyss",
+        "licence": "CC BY-SA 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
         "focus": null
       }
     },
@@ -2854,10 +2873,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Checkpoint Charlie",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Checkpoint Charlie1.jpg",
+        "author": "Lyricmac at en.wikipedia",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -2884,7 +2903,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Berlin_-_Siegessäule1.jpg: Lizenz nicht erlaubt: FAL"
       }
     },
     {
@@ -2906,10 +2926,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Kaiser-Wilhelm-Gedächtniskirche",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Gedächtniskirche1.JPG",
+        "author": "nl:User:GerardM",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       }
     },
@@ -2931,10 +2951,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Berliner Dom",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Berliner Dom vor Sonnenuntergang.jpg",
+        "author": "Thomas Wolf, www.foto-tw.de",
+        "licence": "CC BY-SA 3.0 de",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
         "focus": null
       }
     },
@@ -2957,10 +2977,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Neues Rathaus (München)",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Neues Rathaus München 2018 (cropped).jpg",
+        "author": "Steffen Flor",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -2982,10 +3002,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Hamburger Rathaus",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Hamburg Rathausmarkt und Rathaus.jpg",
+        "author": "Arnoldius",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -3011,7 +3031,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Allianz-Arena_logo.svg: Datei nicht auf Commons"
       }
     },
     {
@@ -3031,10 +3052,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Fehmarnsundbrücke",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Fehmarnsundbruecke-msu-2023-0I9A-0566-0566.jpg",
+        "author": "Matthias Süßen",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -3055,10 +3076,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Externsteine",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Externsteine High Resolution v2 2015.jpg",
+        "author": "Tuxyso",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -3081,10 +3102,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Nürnberger Burg",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Nürnberg Burg ArM.jpg",
+        "author": "ArtMechanic",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       }
     },
@@ -3106,10 +3127,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Schweriner Schloss",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Aerial image of Schwerin Castle (view from the east).jpg",
+        "author": "Carsten Steger",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -3131,10 +3152,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Schloss Moritzburg (Sachsen)",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Luftbild Schloss Moritzburg 2014-03-29 1.JPG",
+        "author": "Carsten Pietzsch",
+        "licence": "CC0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
         "focus": null
       }
     },
@@ -3157,10 +3178,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Neues Schloss Herrenchiemsee",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Aerial image of the New Palace Herrenchiemsee.jpg",
+        "author": "Carsten Steger",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -3187,7 +3208,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Frankfurt_Am_Main-Roemerberg_19-27_von_Suedosten-20110307.jpg: Lizenz nicht erlaubt: GFDL 1.2"
       }
     },
     {
@@ -3209,10 +3231,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Aachener Dom",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Aachen Germany Imperial-Cathedral-01.jpg",
+        "author": "CEphoto, Uwe Aranas",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -3234,10 +3256,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Wuppertaler Schwebebahn",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Schwebebahn G15.jpg",
+        "author": "Max Grobecker",
+        "licence": "CC BY-SA 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
         "focus": null
       }
     },
@@ -3259,10 +3281,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Zeche Zollverein",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Aerial image of shaft 12 of the Zollverein Coal Mine Industrial Complex in Essen (view from the east).jpg",
+        "author": "Carsten Steger",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -3284,10 +3306,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Leuchtturm Westerheversand",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Leuchtturm in Westerheversand crop.jpg",
+        "author": "Marco Leiter",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -3309,10 +3331,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Rotes Rathaus",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Rotes Rathaus in Berlin-Mitte.jpg",
+        "author": "Duden-Dödel",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -3334,10 +3356,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Westminster Abbey",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Westminster Abbey St Peter.jpg",
+        "author": "Σπάρτακος (changes by Rabanus Flavus)",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -3360,10 +3382,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "St Paul’s Cathedral",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Cathedral of Saint-Paul - 2014-08-04.jpg",
+        "author": "PierreSelim",
+        "licence": "CC0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
         "focus": null
       }
     },
@@ -3385,10 +3407,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Edinburgh Castle",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Edinburgh Castle A255786 037.jpg",
+        "author": "oskar karlin",
+        "licence": "CC BY-SA 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
         "focus": null
       }
     },
@@ -3411,10 +3433,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Guggenheim-Museum Bilbao",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Guggenheim-bilbao-jan05.jpg",
+        "author": "Photograph taken by User:MykReeve.",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       }
     },
@@ -3435,10 +3457,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Hallstatt",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Hallstatt im Bezirk GM.png",
+        "author": "Joschi Täubler",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       },
       "uncertain": true,
@@ -3462,10 +3484,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Meteora",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Meteora with view over Kastraki.jpg",
+        "author": "User:Alma",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -3490,7 +3512,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Moulin_rouge_angela_ender.JPG: Datei nicht auf Commons"
       }
     },
     {
@@ -3511,10 +3534,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Kinderdijk",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "KinderdijkMolens01.jpg",
+        "author": "Lucas Hirschegger",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       }
     }

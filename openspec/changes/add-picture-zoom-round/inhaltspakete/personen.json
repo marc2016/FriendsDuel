@@ -2,7 +2,7 @@
   "pack": "personen",
   "name": "Berühmte Persönlichkeiten",
   "language": "de",
-  "reviewed": false,
+  "reviewed": true,
   "pictures": [
     {
       "id": "pic-pe-0001",
@@ -21,9 +21,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Albert Einstein",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Albert Einstein 1921 by F Schmutzer.jpg",
+        "author": "Ferdinand Schmutzer",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -46,9 +46,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Johann Wolfgang von Goethe",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Goethe (Stieler 1828).jpg",
+        "author": "Joseph Karl Stieler",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -71,9 +71,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Friedrich Schiller",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Friedrich Schiller by Ludovike Simanowiz.jpg",
+        "author": "Ludovike Simanowiz",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -95,9 +95,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Ludwig van Beethoven",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Beethoven.jpg",
+        "author": "Joseph Karl Stieler",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -120,9 +120,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Wolfgang Amadeus Mozart",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "The Mozart Family - Wolfgang Amadeus Mozart headshot.jpg",
+        "author": "Johann Nepomuk della Croce",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -145,9 +145,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Johann Sebastian Bach",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Johann Sebastian Bach.png",
+        "author": "Elias Gottlob Haussmann",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -169,9 +169,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Richard Wagner",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "RichardWagner.jpg",
+        "author": "Franz Hanfstaengl",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -194,9 +194,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Martin Luther",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Lucas Cranach d.Ä. (Werkst.) - Porträt des Martin Luther (Lutherhaus Wittenberg).jpg",
+        "author": "Workshop of Lucas Cranach the Elder",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -218,9 +218,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Karl Marx",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Karl Marx by John Jabez Edwin Mayall 1875 - Restored.png",
+        "author": "John Jabez Edwin Mayall",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -243,9 +243,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Otto von Bismarck",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Bismarck am Schreibtisch2.jpg",
+        "author": "André Bockmann",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -269,12 +269,13 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Wilhelm II. (Deutsches Reich)",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Kaiser Wilhelm II of Germany - 1902.jpg",
+        "author": "Studio of Thomas Heinrich Voigt",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
-      }
+      },
+      "excluded": "Inhaltsregel in AGENTS.md (Krieg, Diktatoren, Opfer)"
     },
     {
       "id": "pic-pe-0012",
@@ -294,10 +295,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Konrad Adenauer",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Bundesarchiv B 145 Bild-F005630-0005, Konrad Adenauer.jpg",
+        "author": "Unknown authorUnknown author",
+        "licence": "CC BY-SA 3.0 de",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
         "focus": null
       }
     },
@@ -319,10 +320,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Willy Brandt",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Bundesarchiv B 145 Bild-F057884-0009, Willy Brandt.jpg",
+        "author": "Engelbert Reineke",
+        "licence": "CC BY-SA 3.0 de",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
         "focus": null
       }
     },
@@ -344,10 +345,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Helmut Schmidt",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Bundeskanzler Helmut Schmidt.jpg",
+        "author": "Hans Schafgans",
+        "licence": "CC BY-SA 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
         "focus": null
       }
     },
@@ -369,10 +370,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Helmut Kohl",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Helmut Kohl (1996).jpg",
+        "author": "Christian Lambiotte",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
         "focus": null
       }
     },
@@ -394,10 +395,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Angela Merkel",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Angela Merkel 2023.jpg",
+        "author": "Raimond Spekking",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -420,9 +421,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Marie Curie",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Marie Curie (Nobel-Chem).jpg",
+        "author": "Fotograv. - Generalstabens Litografiska Anstalt Stockholm",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -444,9 +445,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Isaac Newton",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Sir Isaac Newton by Sir Godfrey Kneller, Bt.jpg",
+        "author": "Godfrey Kneller",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -469,9 +470,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Galileo Galilei",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Galileo Galilei 2.jpg",
+        "author": "Domenico Tintoretto",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -493,9 +494,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Charles Darwin",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Charles Darwin seated crop.jpg",
+        "author": "Charles_Darwin_seated.jpg: Henry Maull (1829–1914) and John Fox (1832–1907) (Maull & Fox) [3]\nderivative work: Beao",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -518,9 +519,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Sigmund Freud",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Sigmund Freud, by Max Halberstadt (cropped).jpg",
+        "author": "Max Halberstadt",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -544,9 +545,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Leonardo da Vinci",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Leonardo da Vinci - presumed self-portrait - WGA12798.jpg",
+        "author": "Leonardo da Vinci",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -569,9 +570,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Michelangelo",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Miguel Ángel, por Daniele da Volterra (detalle).jpg",
+        "author": "Attributed to Daniele da Volterra",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -594,10 +595,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Vincent van Gogh",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Self-portrait - Vincent van Gogh.jpg",
+        "author": "Vincent van Gogh",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -623,7 +624,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Pablo_picasso_1.jpg: zu klein (199 px)"
       }
     },
     {
@@ -644,9 +646,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Salvador Dalí",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Salvador Dali NYWTS.jpg",
+        "author": "Roger Higgins, World Telegram staff photographer",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -670,9 +672,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Frida Kahlo",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Guillermo Kahlo, Frida Kahlo, 1932.jpg",
+        "author": "Guillermo Kahlo",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -695,9 +697,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Rembrandt",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Rembrandt Self-portrait (Kenwood).jpg",
+        "author": "Rembrandt",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -720,9 +722,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "William Shakespeare",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "First Folio (cropped).jpg",
+        "author": "William Shakespeare",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -747,12 +749,13 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Napoleon Bonaparte",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Imperial Coat of Arms of France (1804-1815).svg",
+        "author": "Sodacan",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
-      }
+      },
+      "excluded": "Inhaltsregel in AGENTS.md (Krieg, Diktatoren, Opfer)"
     },
     {
       "id": "pic-pe-0031",
@@ -771,9 +774,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Abraham Lincoln",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Abraham Lincoln O-77 matte collodion print.jpg",
+        "author": "Alexander Gardner",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -795,9 +798,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "George Washington",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Gilbert Stuart Williamstown Portrait of George Washington.jpg",
+        "author": "Gilbert Stuart",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -821,9 +824,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "John F. Kennedy",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "John F. Kennedy, White House color photo portrait.jpg",
+        "author": "Cecil W. Stoughton",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -847,9 +850,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Martin Luther King",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Martin Luther King Jr NYWTS.jpg",
+        "author": "Dick DeMarsico",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -872,10 +875,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Nelson Mandela",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Nelson Mandela 1994 (2).jpg",
+        "author": "Kingkongphoto & www.celebrity-photos.com from Laurel",
+        "licence": "CC BY-SA 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
         "focus": null
       }
     },
@@ -897,9 +900,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Mahatma Gandhi",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Mahatma-Gandhi, studio, 1931.jpg",
+        "author": "Elliott & Fry",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -922,12 +925,13 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Winston Churchill",
-        "file": null,
+        "file": "Sir Winston Churchill - 19086236948.jpg",
         "author": null,
-        "licence": null,
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
-      }
+      },
+      "excluded": "Inhaltsregel in AGENTS.md (Krieg, Diktatoren, Opfer)"
     },
     {
       "id": "pic-pe-0038",
@@ -950,9 +954,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Elisabeth II.",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Queen Elizabeth II official portrait for 1959 tour (retouched) (cropped) (3-to-4 aspect ratio).jpg",
+        "author": "Donald McKague",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -976,9 +980,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Victoria (Vereinigtes Königreich)",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Queen Victoria by Bassano.jpg",
+        "author": "Alexander Bassano",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -1002,9 +1006,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Kleopatra VII.",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Berlin - Altes Museum 7922.jpg",
+        "author": "Phyrexian",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       },
@@ -1028,10 +1032,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Nofretete",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Nofretete Neues Museum.jpg",
+        "author": "Philip Pikart",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       },
       "uncertain": true,
@@ -1055,10 +1059,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Tutanchamun",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Tutanchamun Maske.jpg",
+        "author": "en:User:MykReeve",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       },
       "uncertain": true,
@@ -1082,12 +1086,13 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Gaius Iulius Caesar",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Retrato de Julio César (26724093101) (cropped).jpg",
+        "author": "Ángel M. Felicísimo from Mérida, España",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
-      }
+      },
+      "excluded": "Inhaltsregel in AGENTS.md (Krieg, Diktatoren, Opfer)"
     },
     {
       "id": "pic-pe-0044",
@@ -1108,12 +1113,13 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Karl der Große",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Charlemagne denier Mayence 812 814.jpg",
+        "author": "Charlemagne. Autorité émettrice de monnaie\n\nindéterminé. Atelier monétaire. Émetteur",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
-      }
+      },
+      "excluded": "Inhaltsregel in AGENTS.md (Krieg, Diktatoren, Opfer)"
     },
     {
       "id": "pic-pe-0045",
@@ -1134,9 +1140,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Ludwig II. (Bayern)",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "König Ludwig II. von Bayern in Generalsuniform mit dem Krönungsmantel.jpg",
+        "author": "Ferdinand von Piloty (1828-1895)",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -1159,9 +1165,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Ludwig XIV.",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Louis XIV of France.jpg",
+        "author": "Hyacinthe Rigaud",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -1182,9 +1188,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Marie Antoinette",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Marie-Antoinette, 1775 - Musée Antoine Lécuyer.jpg",
+        "author": "After Jean-Baptiste André Gautier-Dagoty",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -1208,9 +1214,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Elisabeth von Österreich-Ungarn",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Elisabeth of Austria, by Franz Xaver Winterhalter.jpg",
+        "author": "Franz Xaver Winterhalter",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -1233,12 +1239,13 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Che Guevara",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Che Guevara - Guerrillero Heroico by Alberto Korda.jpg",
+        "author": "Alberto Korda, restored by Adam Cuerden",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
-      }
+      },
+      "excluded": "Inhaltsregel in AGENTS.md (Krieg, Diktatoren, Opfer)"
     },
     {
       "id": "pic-pe-0050",
@@ -1257,12 +1264,13 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Fidel Castro",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Fidel Castro 1950s.jpg",
+        "author": "Unknown (Mondadori Publishers)",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
-      }
+      },
+      "excluded": "Inhaltsregel in AGENTS.md (Krieg, Diktatoren, Opfer)"
     },
     {
       "id": "pic-pe-0051",
@@ -1282,10 +1290,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Mutter Teresa",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "MotherTeresa 094.jpg",
+        "author": "Túrelio",
+        "licence": "CC BY-SA 2.0 de",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/de/deed.en",
         "focus": null
       }
     },
@@ -1307,9 +1315,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Johannes Paul II.",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "George H W Bush and Pope John Paul II (cropped).jpg",
+        "author": "Photo by White House",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -1331,9 +1339,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Charlie Chaplin",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Charlie Chaplin portrait Getty 1739411952.jpg",
+        "author": "Strauss-Peyton Studio",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -1355,10 +1363,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Marilyn Monroe",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Marilyn Monroe 1953 crop.jpg",
+        "author": "Los Angeles Times",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
         "focus": null
       }
     },
@@ -1379,10 +1387,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Audrey Hepburn",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Audrey Hepburn in 1966.jpg",
+        "author": "Anefo",
+        "licence": "CC BY-SA 3.0 nl",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en",
         "focus": null
       }
     },
@@ -1404,10 +1412,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Marlene Dietrich",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Marlene Dietrich in 1963.jpg",
+        "author": "Eric Koch / Anefo",
+        "licence": "CC BY-SA 3.0 nl",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en",
         "focus": null
       }
     },
@@ -1428,9 +1436,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Romy Schneider",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "RomySchneider-StudioHarcourt-1960.png",
+        "author": "Studio Harcourt.",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -1453,9 +1461,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Elvis Presley",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Elvis Presley 1970.jpg",
+        "author": "Ollie Atkins, chief White House photographer at the time. See ARC record.",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -1478,10 +1486,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "John Lennon",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "John Lennon 1969 (cropped).jpg",
+        "author": "Joost Evers / Anefo",
+        "licence": "CC0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
         "focus": null
       }
     },
@@ -1503,10 +1511,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Paul McCartney",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "McCartneyO2101224 p2 (23 of 191) (cropped).jpg",
+        "author": "Raph_PH",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
         "focus": null
       }
     },
@@ -1531,7 +1539,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "FreddieMercuryNov1977.jpg: zu klein (389 px)"
       }
     },
     {
@@ -1555,7 +1564,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "David-Bowie_Chicago_2002-08-08_photoby_Adam-Bielawski-cropped.jpg: zu klein (342 px)"
       }
     },
     {
@@ -1580,7 +1590,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Michael_Jackson_in_1988.jpg: zu klein (393 px)"
       }
     },
     {
@@ -1600,10 +1611,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Madonna (Künstlerin)",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Madonna Rebel Heart Tour 2015 - Stockholm (23051472299) (cropped).jpg",
+        "author": "chrisweger",
+        "licence": "CC BY-SA 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
         "focus": null
       }
     },
@@ -1624,10 +1635,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Bob Marley",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Bob-Marley-in-Concert Zurich 05-30-80.jpg",
+        "author": "Ueli Frey",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
         "focus": null
       }
     },
@@ -1653,7 +1664,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Jimi_Hendrix_1967.png: zu klein (235 px)"
       }
     },
     {
@@ -1674,9 +1686,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Louis Armstrong",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Louis Armstrong in Color (restored).jpg",
+        "author": "Harry Warnecke / Gus Schoenbaechler",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -1698,10 +1710,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Mick Jagger",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "RStonesHydePark030722 (49 of 125) (52193656268) (cropped).jpg",
+        "author": "Raph_PH",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
         "focus": null
       }
     },
@@ -1723,10 +1735,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Udo Lindenberg",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Pressekonferenz Aktion Birlikte - Zusammenstehen-8395.jpg",
+        "author": "Raimond Spekking",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -1747,10 +1759,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Helene Fischer",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Helene Fischer 2016.jpg",
+        "author": "Lemmes16",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -1771,10 +1783,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Herbert Grönemeyer",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "1LIVE Krone 2014 Herbert Grönemeyer 1.jpg",
+        "author": "Superbass",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -1795,10 +1807,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Nena",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "2018 Sternstunden-Gala - Nena - by 2eight - DSC5713.jpg",
+        "author": "Stefan Brending (2eight)",
+        "licence": "CC BY-SA 3.0 de",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
         "focus": null
       }
     },
@@ -1819,10 +1831,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Thomas Gottschalk",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Thomas Gottschalk, 2024 cropped.jpg",
+        "author": "Elena Ternovaja",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -1843,10 +1855,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Günther Jauch",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "2023 NDR-Talk-Show - Guenther Jauch - by 2eight - 9SC4547.jpg",
+        "author": "Stefan Brending (2eight)",
+        "licence": "CC BY-SA 3.0 de",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
         "focus": null
       }
     },
@@ -1868,10 +1880,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Loriot",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Loriot by Philipp von Ostau.jpg",
+        "author": "Philipp von Ostau",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -1897,7 +1909,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
       }
     },
     {
@@ -1922,7 +1935,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Bundesarchiv_Bild_183-N0622-0035,_Fußball-Weltmeisterschaft,_Spiel_DDR-BRD_kaiser.jpg: zu klein (185 px)"
       }
     },
     {
@@ -1947,7 +1961,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Muller_1974.jpg: zu klein (247 px)"
       }
     },
     {
@@ -1971,7 +1986,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Pelé_à_la_Coupe_du_monde_de_football_1970,_'Mexico_70_-_World_Cup_Story',_Panini_figurina_n°38.jpg: zu klein (331 px)"
       }
     },
     {
@@ -1996,7 +2012,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Argentina_celebrando_copa_(cropped).jpg: zu klein (365 px)"
       }
     },
     {
@@ -2016,10 +2033,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Lionel Messi",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Leo Messi Argentina v Egypt 7 July 2026-1.jpg",
+        "author": "Bryan Berlin",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -2042,10 +2059,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Cristiano Ronaldo",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Cristiano Ronaldo Croatia v Portugal 2 July 2026-075 (cropped).jpg",
+        "author": "Bryan Berlin",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -2068,10 +2085,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Michael Schumacher",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Michael Schumacher, September 2005.jpg",
+        "author": "Original:  Aécio Neves – Wellington Pedro/Imprensa MG / Derivative work:  F1fans, FMSky",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
         "focus": null
       }
     },
@@ -2092,10 +2109,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Sebastian Vettel",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Sebastian Vettel 2012 Bahrain GP.jpg",
+        "author": "Ryan Bayona",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
         "focus": null
       }
     },
@@ -2117,10 +2134,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Boris Becker",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "2026-09-09-Boris Becker-Deutscher Fernsehpreis 2026 -R 063425.jpg",
+        "author": "Superbass",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -2141,10 +2158,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Steffi Graf",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Steffi Graf in Hamburg 2010 (cropped).jpg",
+        "author": "Steffi_Graf_in_Hamburg.jpg: Mark Henckel from Hamburg-Altona, Deutschland (http://sommer-in-hamburg.de/)\nderivative work: César",
+        "licence": "CC BY-SA 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
         "focus": null
       }
     },
@@ -2166,10 +2183,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Dirk Nowitzki",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Dirk Nowitzki - 2019202181209 2019-07-21 Champions for Charity - 1829 - B70I1864.jpg",
+        "author": "Sven Mandel",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -2191,9 +2208,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Muhammad Ali",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Muhammad Ali NYWTS.jpg",
+        "author": "Ira Rosenberg",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -2220,7 +2237,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Usain_Bolt_smiling_Berlin_2009.JPG: Lizenz nicht erlaubt: GFDL"
       }
     },
     {
@@ -2241,9 +2259,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Neil Armstrong",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Neil Armstrong pose.jpg",
+        "author": "Unknown authorUnknown author",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -2266,9 +2284,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Juri Gagarin",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Yuri-Gagarin-1961-Helsinki-crop.jpg",
+        "author": "Arto Jousi / /Suomen valokuvataiteen museo / Alma Media / Uuden Suomen kokoelma",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -2290,9 +2308,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Alexander Gerst",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Alexander Gerst, official portrait in 2017.jpg",
+        "author": "NASA/Bill Stafford, Josh Valcarcel and Norah Moran",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -2314,10 +2332,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Steve Jobs",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Steve Jobs Headshot 2010 (cropped 4).jpg",
+        "author": "Matthew Yohe",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -2338,9 +2356,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Bill Gates",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Bill Gates - Nov. 8, 2019.jpg",
+        "author": "Senator Chris Coons",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -2362,10 +2380,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Elon Musk",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Elon Musk (54816836217) (cropped 2) (b).jpg",
+        "author": "Gage Skidmore",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -2386,10 +2404,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Mark Zuckerberg",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Mark Zuckerberg F8 2018 Keynote (cropped).jpg",
+        "author": "Anthony Quintano from Honolulu, HI, United States",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
         "focus": null
       }
     },
@@ -2410,9 +2428,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Barack Obama",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "President Barack Obama.jpg",
+        "author": "Official White House Photo by Pete Souza",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -2434,9 +2452,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Donald Trump",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Official Presidential Portrait of President Donald J. Trump (2025).jpg",
+        "author": "Daniel Torok",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -2458,9 +2476,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Joe Biden",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Joe Biden presidential portrait.jpg",
+        "author": "Adam Schultz",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -2483,12 +2501,13 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Wladimir Putin",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Владимир Путин (18-06-2023) (cropped).jpg",
+        "author": "Пресс-служба Президента РФ",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
         "focus": null
-      }
+      },
+      "excluded": "Inhaltsregel in AGENTS.md (Krieg, Diktatoren, Opfer)"
     },
     {
       "id": "pic-pe-0101",
@@ -2508,10 +2527,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Franziskus (Papst)",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Pope Francis Korea Haemi Castle 19.jpg",
+        "author": "Korea.net / Korean Culture and Information Service (Jeon Han)",
+        "licence": "CC BY-SA 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
         "focus": null
       }
     },
@@ -2533,10 +2552,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Olaf Scholz",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "2025-01-23 Politik, SPD-Kanzlerkandidat Olaf Scholz im Gespräch in Erfurt STP 6070 (3x4 cropped).jpg",
+        "author": "Steffen Prößdorf",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -2558,10 +2577,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Frank-Walter Steinmeier",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "2025-05-28 Event, Politik- Besuch des Präsidenten der Ukraine Wolodymyr Selenskyj beim deutschen Bundespräsidenten Frank-Walter Steinmeier STP 5822 (Frank-Walter Steinmeier).jpg",
+        "author": "Original:  Steffen Prößdorf; Derivative work:  Nagae Iku",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -2583,10 +2602,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Greta Thunberg",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Greta Thunberg in November in Stockholm (cropped)(2).jpg",
+        "author": "Kushal Das",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -2611,7 +2630,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Stephen_Hawking.StarChild.jpg: zu klein (250 px)"
       }
     },
     {
@@ -2631,9 +2651,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Alexander von Humboldt",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Stieler, Joseph Karl - Alexander von Humboldt - 1843.jpg",
+        "author": "Joseph Karl Stieler",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -2655,9 +2675,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Johannes Gutenberg",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Johannes Gutenberg.jpg",
+        "author": "Printmaker, Larmessin, Nicolas de, (1632-1694)",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       },
@@ -2681,9 +2701,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Carl Friedrich Gauß",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Carl Friedrich Gauss.jpg",
+        "author": "Gottlieb Biermann / After Christian Albrecht Jensen",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -2705,9 +2725,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Robert Koch",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Robert Koch.jpg",
+        "author": "Wilhelm Fechner",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -2729,9 +2749,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Wilhelm Conrad Röntgen",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Wilhelm Conrad Röntgen (1888-1900), 88374 p.jpg",
+        "author": "Erwin Hanfstaengl",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -2753,9 +2773,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Max Planck",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Max Planck by Hugo Erfurth 1938cr - restoration1.jpg",
+        "author": "Hugo Erfurth",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -2777,9 +2797,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Immanuel Kant",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Immanuel Kant - Gemaelde 1.jpg",
+        "author": "Johann Gottlieb Becker (1720-1782)",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -2801,9 +2821,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Friedrich Nietzsche",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Nietzsche187a.jpg",
+        "author": "Friedrich Hermann Hartmann",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -2825,12 +2845,13 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Anne Frank",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Anne Frank lacht naar de schoolfotograaf.jpg",
+        "author": "AnonymousUnknown author",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
-      }
+      },
+      "excluded": "Inhaltsregel in AGENTS.md (Krieg, Diktatoren, Opfer)"
     },
     {
       "id": "pic-pe-0115",
@@ -2853,7 +2874,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Gestapo_photo_of_Sophie_Scholl_taken_after_her_capture_on_February_18,_1943-2.jpg: zu klein (210 px)"
       }
     },
     {
@@ -2875,9 +2897,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Brüder Grimm",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Brothers Grimm Blow.jpg",
+        "author": "Hermann Biow",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -2899,9 +2921,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Hans Christian Andersen",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Hans Christian Andersen by Thora Hallager 1869.jpg",
+        "author": "Thora Hallager",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -2928,7 +2950,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Thomas_Mann_1929.jpg: zu klein (464 px)"
       }
     },
     {
@@ -2948,10 +2971,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Bertolt Brecht",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Bundesarchiv Bild 183-W0409-300, Bertolt Brecht.jpg",
+        "author": "Kolbe, Jörg",
+        "licence": "CC BY-SA 3.0 de",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
         "focus": null
       }
     },
@@ -2972,9 +2995,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Ernest Hemingway",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Ernest Hemingway Writing at Campsite in Kenya - NARA - 192655.jpg",
+        "author": "Look Magazine, Photographer (NARA record: 1106476)",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -2997,9 +3020,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Mark Twain",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "MarkTwain.LOC.jpg",
+        "author": "Unknown authorUnknown author",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -3021,9 +3044,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Astrid Lindgren",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Astrid Lindgren SPA.jpg",
+        "author": "Tire Burnäs",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -3046,9 +3069,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Walt Disney",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Walt Disney NYWTS.jpg",
+        "author": "New York World-Telegram and the Sun staff photographer: Fisher, Alan, photographer.",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -3070,10 +3093,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Alfred Hitchcock",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Alfred Hitchcock by Jack Mitchell.jpg",
+        "author": "Jack Mitchell",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -3095,10 +3118,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Arnold Schwarzenegger",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Arnold Schwarzenegger - Austrian World Summit 2026 BHO-2906.jpg",
+        "author": "Bernhard Holub",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -3124,7 +3147,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Coco_Chanel_in_Los_Angeles,_1931_(cropped).jpg: zu klein (467 px)"
       }
     },
     {
@@ -3148,7 +3172,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Karl_Lagerfeld_Cannes.jpg: zu klein (367 px)"
       }
     },
     {
@@ -3168,10 +3193,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Albert Schweitzer",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Bundesarchiv Bild 183-D0116-0041-019, Albert Schweitzer.jpg",
+        "author": "UnknownUnknown",
+        "licence": "CC BY-SA 3.0 de",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
         "focus": null
       }
     },
@@ -3192,9 +3217,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Florence Nightingale",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Florence Nightingale CDV by H Lenthall.jpg",
+        "author": "H. Lenthall, London",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -3219,14 +3244,15 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Christoph Kolumbus",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Portrait of a Man, Said to be Christopher Columbus.jpg",
+        "author": "Sebastiano del Piombo",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       },
       "uncertain": true,
-      "note": "Nur Bildnisse nach seinem Tod, Bild prüfen"
+      "note": "Nur Bildnisse nach seinem Tod, Bild prüfen",
+      "excluded": "Inhaltsregel in AGENTS.md (Krieg, Diktatoren, Opfer)"
     },
     {
       "id": "pic-pe-0131",
@@ -3246,10 +3272,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Tendzin Gyatsho",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Dalai Lama in 2012 02.jpg",
+        "author": "Christopher Michel",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     }

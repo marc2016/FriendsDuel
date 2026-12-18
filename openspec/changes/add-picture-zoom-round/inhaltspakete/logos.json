@@ -2,7 +2,7 @@
   "pack": "logos",
   "name": "Logos & Zeichen",
   "language": "de",
-  "reviewed": false,
+  "reviewed": true,
   "pictures": [
     {
       "id": "pic-lo-0001",
@@ -27,7 +27,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
       }
     },
     {
@@ -49,9 +50,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Nike (Unternehmen)",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Logo NIKE.svg",
+        "author": "Carolyn Davidson, Nike",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -78,7 +79,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Puma_Logo.svg: Datei nicht auf Commons"
       }
     },
     {
@@ -100,9 +102,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Coca-Cola",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Coca-Cola Glas mit Eis.jpg",
+        "author": "Summi from German Wikipedia",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -125,9 +127,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Pepsi",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Pepsi 2023.svg",
+        "author": "™/®PepsiCo, Inc.",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -150,9 +152,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "McDonald’s",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "McDonald's Golden Arches.svg",
+        "author": "McDonald's",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -175,9 +177,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Burger King",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Burger King 2020.svg",
+        "author": "Burger King",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -199,9 +201,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Lego",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "LEGO logo.svg",
+        "author": "The Lego Group",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -223,10 +225,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Playmobil",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "MfKF-SPWz-Spielfiguren-IMG 9340.jpg",
+        "author": "Kandschwar",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -247,10 +249,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Haribo",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Haribo Logistikbereich.jpg",
+        "author": "Nicolas17",
+        "licence": "CC BY-SA 2.5",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5",
         "focus": null
       }
     },
@@ -275,7 +277,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
       }
     },
     {
@@ -295,9 +298,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Ritter Sport",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Ritter Sport logo.svg",
+        "author": "Alfred Ritter GmbH & Co. KG",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -319,10 +322,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Nutella",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Nutella for breakfast - Flickr - love.jsc.jpg",
+        "author": "Janine from South Korea, United States",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
         "focus": null
       }
     },
@@ -349,7 +352,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
       }
     },
     {
@@ -370,9 +374,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Volkswagen",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Volkswagen logo 2019.svg",
+        "author": "Volkswagen",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -396,10 +400,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Audi",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Audi in Neckarsulm - panoramio.jpg",
+        "author": "qwesy qwesy",
+        "licence": "CC BY 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
         "focus": null
       }
     },
@@ -421,9 +425,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "BMW",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Logo BMW Group 2021.svg",
+        "author": "BMW Group",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -452,7 +456,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Mercedes-Benz_Star_2025.svg: Datei nicht auf Commons"
       }
     },
     {
@@ -472,9 +477,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Opel",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Opel logo 2023.svg",
+        "author": "Opel",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -501,7 +506,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Porsche_crest_color_m_rgb.png: Datei nicht auf Commons"
       },
       "uncertain": true,
       "note": "Wappen ist bildreich, freie Lizenz auf Commons prüfen"
@@ -528,7 +534,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Ferrari.svg: Datei nicht auf Commons"
       },
       "uncertain": true,
       "note": "Pferd im Logo ist bildreich, freie Lizenz auf Commons prüfen"
@@ -550,10 +557,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Toyota",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Toyota Headquarter Toyota City.jpg",
+        "author": "Chris 73",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -578,7 +585,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Renault_2024_logo.svg: Datei nicht auf Commons"
       }
     },
     {
@@ -598,9 +606,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Citroën",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Citroen 2022.svg",
+        "author": "Citroën",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -626,7 +634,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Peugeot-Logos-Historie.gif: Datei nicht auf Commons"
       },
       "uncertain": true,
       "note": "Löwe im Logo ist bildreich, freie Lizenz auf Commons prüfen"
@@ -652,7 +661,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
       }
     },
     {
@@ -672,10 +682,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Škoda Auto",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Skoda Vorstand Genf 2018.jpg",
+        "author": "Alexander Migl",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -697,9 +707,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Tesla, Inc.",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Tesla Motors.svg",
+        "author": "Tesla",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -722,9 +732,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Mitsubishi Motors",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Mitsubishi motors new logo.svg",
+        "author": "Mitsubishi Motors Corporation",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -752,7 +762,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
       },
       "uncertain": true,
       "note": "Michelin-Männchen ist bildreich, freie Lizenz auf Commons prüfen"
@@ -779,7 +790,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Royal_Dutch_Shell.svg: Datei nicht auf Commons"
       }
     },
     {
@@ -799,9 +811,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Aral",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Aral Logo.svg",
+        "author": "Unknown authorUnknown author",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -824,9 +836,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Deutsche Bahn",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Deutsche Bahn AG-Logo.svg",
+        "author": "™/®Deutsche Bahn AG",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -853,7 +865,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
       }
     },
     {
@@ -875,10 +888,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Lufthansa",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "D-AIXI LH A359 Dortmund (40783613370).jpg",
+        "author": "TJDarmstadt",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
         "focus": null
       }
     },
@@ -901,9 +914,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Deutsche Telekom",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Deutsche Telekom 2022.svg",
+        "author": "Deutsche Telekom",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -929,7 +942,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
       }
     },
     {
@@ -949,10 +963,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Sparkasse",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Karte Geschäftsgebiete deutscher Sparkassen und Sparkassenverbände.png",
+        "author": "Ovinator",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -973,10 +987,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Deutsche Bank",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Deutsche-Bank-Hochhaus FFM.jpg",
+        "author": "Bücherradfahrer",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -996,10 +1010,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Commerzbank",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Frankfurt Commerzbank vom Schaumainkai.jpg",
+        "author": "Photo: Andreas Praefcke",
+        "licence": "CC BY 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
         "focus": null
       }
     },
@@ -1025,7 +1039,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
       }
     },
     {
@@ -1047,9 +1062,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Aldi",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Aldi Nord und Aldi Süd logos.svg",
+        "author": "Aldi Nord Deutschland Stiftung & Co. KG, Aldi Süd Dienstleistungs-SE & Co. oHG",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -1072,9 +1087,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Lidl",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Lidl-Logo.svg",
+        "author": "Lidl Stiftung & Co. KG",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -1095,9 +1110,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Edeka",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Edeka Logo Aktuell.svg",
+        "author": "EDEKA ZENTRALE Stiftung & Co. KG",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -1118,9 +1133,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Rewe",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Logo REWE.svg",
+        "author": "Unknown authorUnknown author",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -1142,9 +1157,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Dm-drogerie markt",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Dm-drogerie markt logo.svg",
+        "author": "Unknown authorUnknown author",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -1169,7 +1184,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
       }
     },
     {
@@ -1188,9 +1204,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Ikea",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Ikea logo.svg",
+        "author": "IKEA International Group",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -1215,7 +1231,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
       }
     },
     {
@@ -1238,7 +1255,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
       }
     },
     {
@@ -1261,7 +1279,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
       }
     },
     {
@@ -1282,10 +1301,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Amazon",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Jeff Bezos 2016.jpg",
+        "author": "U.S. Department of Defense photo by Senior Master Sgt. Adrian Cadiz",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
         "focus": null
       }
     },
@@ -1306,9 +1325,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "eBay",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "EBay logo.svg",
+        "author": "Lippincott Studio/Adrian Frutiger (typeface).",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -1334,7 +1353,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
       }
     },
     {
@@ -1355,9 +1375,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Apple",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Apple logo black.svg",
+        "author": "Original:  Rob Janoff",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       },
@@ -1382,10 +1402,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Microsoft",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Building92microsoft.jpg",
+        "author": "Coolcaesar",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "focus": null
       }
     },
@@ -1406,10 +1426,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Samsung",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Samsung headquarters.jpg",
+        "author": "Oskar Alexanderson",
+        "licence": "CC BY-SA 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
         "focus": null
       }
     },
@@ -1430,10 +1450,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Sony",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Sony headquarters (crop).jpg",
+        "author": "Original version:Shuichi Aizawa, Cropped version:Koh-etsu",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
         "focus": null
       }
     },
@@ -1454,9 +1474,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Nintendo",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Nintendo.svg",
+        "author": "Nintendo",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -1479,9 +1499,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "PlayStation",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Playstation logo colour.svg",
+        "author": "Sony - Manabu Sakamoto",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -1503,9 +1523,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Facebook",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "2023 Facebook icon.svg",
+        "author": "Facebook",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -1527,9 +1547,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Instagram",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Instagram logo 2022.svg",
+        "author": "Instagram",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -1550,9 +1570,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "WhatsApp",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "WhatsApp Logo green.svg",
+        "author": "WhatsApp",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -1578,7 +1598,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
       }
     },
     {
@@ -1601,7 +1622,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
       }
     },
     {
@@ -1625,7 +1647,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
       }
     },
     {
@@ -1645,10 +1668,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Wikipedia",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Wikipedia-logo-v2.svg",
+        "author": "Version 1 by Nohat (concept by Paullusmagnus); Wikimedia.",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       },
       "uncertain": true,
@@ -1675,7 +1698,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Firefox_logo,_2019.svg: Lizenz nicht erlaubt: MPL 2"
       },
       "uncertain": true,
       "note": "Fuchs-Logo ist bildreich, Lizenz auf Commons prüfen"
@@ -1697,9 +1721,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Twitter",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "X logo 2023.svg",
+        "author": "Sawyer Merritt on Twitter",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       },
@@ -1724,9 +1748,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Olympische Ringe",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Olympic flag.svg",
+        "author": "Original author: Pierre de Coubertin (1863-1937)",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -1754,7 +1778,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
       }
     },
     {
@@ -1778,7 +1803,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
       },
       "uncertain": true,
       "note": "Siegel mit Figur, Lizenz auf Commons prüfen"
@@ -1804,7 +1830,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
       }
     },
     {
@@ -1825,10 +1852,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Der Grüne Punkt",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Green dot logo.svg",
+        "author": "Siddharth Patil (talk)",
+        "licence": "CC0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
         "focus": null
       }
     },
@@ -1850,9 +1877,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Eurozeichen",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Euro symbol.svg",
+        "author": "European Commission",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -1875,10 +1902,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Strichcode",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Wikipedia-Buch-Rueckseite-Barcode-OhneBall.jpg",
+        "author": "Thomas Schmidt (NetAction)",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "focus": null
       }
     },
@@ -1898,10 +1925,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "QR-Code",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "QR deWP.svg",
+        "author": "Quarz",
+        "licence": "CC0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
         "focus": null
       }
     },
@@ -1926,7 +1953,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
       }
     },
     {
@@ -1946,9 +1974,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Universal Serial Bus",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "USB icon.svg",
+        "author": "Mobius at en.wikipedia",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -1974,7 +2002,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
       },
       "uncertain": true,
       "note": "Krokodil ist bildreich, freie Lizenz auf Commons prüfen"
@@ -1997,9 +2026,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Levi Strauss & Co.",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Levis-logo-quer.svg",
+        "author": "Ronald Reagan",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -2026,7 +2055,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Starbucks_Logo_ab_2011.svg: Datei nicht auf Commons"
       },
       "uncertain": true,
       "note": "Sirene ist bildreich und kaum frei lizenziert, vermutlich streichen"
@@ -2047,9 +2077,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Tchibo",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Tchibo Logo Kachel Ohne Schutzzone 2017.svg",
+        "author": "Tchibo GmbH",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -2075,7 +2105,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
       },
       "uncertain": true,
       "note": "Stiere im Logo sind bildreich, freie Lizenz auf Commons prüfen"
@@ -2097,9 +2128,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Fanta",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Fanta 2023.svg",
+        "author": "The Coca Cola Company",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -2125,7 +2156,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
       }
     },
     {
@@ -2145,10 +2177,10 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Fußball-Bundesliga",
-        "file": null,
-        "author": null,
-        "licence": null,
-        "licenceUrl": null,
+        "file": "Frankfurter Buchmesse 2015 - Meisterschale.JPG",
+        "author": "JCS",
+        "licence": "CC BY 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
         "focus": null
       },
       "uncertain": true,
@@ -2174,9 +2206,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "FC Bayern München",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "FC Bayern München logo (2024).svg",
+        "author": "FC Bayern Munich",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -2200,9 +2232,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Borussia Dortmund",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Borussia Dortmund logo.svg",
+        "author": "Lispir (Lispir)",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -2227,9 +2259,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "FC Schalke 04",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "FC Schalke 04 Logo.svg",
+        "author": "FC Schalke 04",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -2253,9 +2285,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Hamburger SV",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "Hamburger SV logo.svg",
+        "author": "Hamburger SV",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -2277,9 +2309,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "UEFA Champions League",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "UEFA Champions League Logo Wordmark.svg",
+        "author": "UEFA",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       },
@@ -2303,9 +2335,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "FIFA",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "FIFA logo without slogan.svg",
+        "author": "FIFA",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -2326,9 +2358,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "Allgemeiner Deutscher Automobil-Club",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "ADAC-Logo.svg",
+        "author": "Unknown authorUnknown author",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -2356,7 +2388,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
       }
     },
     {
@@ -2382,7 +2415,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
       }
     },
     {
@@ -2408,7 +2442,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
       }
     },
     {
@@ -2429,9 +2464,9 @@
       "image": {
         "source": "wikimedia-commons",
         "article": "ZDF",
-        "file": null,
-        "author": null,
-        "licence": null,
+        "file": "ZDF logo.svg",
+        "author": "ZDF",
+        "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
       }
@@ -2459,7 +2494,8 @@
         "author": null,
         "licence": null,
         "licenceUrl": null,
-        "focus": null
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
       }
     }
   ]

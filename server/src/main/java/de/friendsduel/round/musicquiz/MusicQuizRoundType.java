@@ -6,6 +6,7 @@ import de.friendsduel.music.Song;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Team;
+import de.friendsduel.round.Lineup;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEffect;
 import de.friendsduel.round.RoundEffect.ForEveryone;
@@ -17,6 +18,7 @@ import de.friendsduel.round.RoundInput;
 import de.friendsduel.round.RoundStart;
 import de.friendsduel.round.RoundStep;
 import de.friendsduel.round.RoundType;
+import de.friendsduel.round.RoundTypePresentation;
 import de.friendsduel.round.TimeLimit;
 import de.friendsduel.round.Viewer;
 import de.friendsduel.round.musicquiz.MusicQuiz.Answering;
@@ -56,6 +58,12 @@ import org.springframework.stereotype.Component;
 @Component
 class MusicQuizRoundType implements RoundType<MusicQuizSettings, MusicQuiz> {
 
+  private static final RoundTypePresentation PRESENTATION =
+      new RoundTypePresentation(
+          "Ein kurzer Ausschnitt eines Lieds läuft an. Wer es erkennt, buzzert und nennt Titel oder Interpret. Je kürzer der Ausschnitt, desto mehr Punkte.",
+          Lineup.EVERYONE,
+          10);
+
   static final Duration UNAVAILABLE_NOTICE = Duration.ofSeconds(5);
   static final Duration FIRST_LEAD_IN = Duration.ofSeconds(10);
   static final Duration SONG_LEAD_IN = Duration.ofSeconds(5);
@@ -91,6 +99,11 @@ class MusicQuizRoundType implements RoundType<MusicQuizSettings, MusicQuiz> {
   @Override
   public String id() {
     return "musicQuiz";
+  }
+
+  @Override
+  public RoundTypePresentation presentation() {
+    return PRESENTATION;
   }
 
   @Override

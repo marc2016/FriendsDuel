@@ -5,6 +5,7 @@ import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Team;
 import de.friendsduel.round.BotMove;
+import de.friendsduel.round.Lineup;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEffect;
 import de.friendsduel.round.RoundEffect.ForEveryone;
@@ -17,6 +18,7 @@ import de.friendsduel.round.RoundInput;
 import de.friendsduel.round.RoundStart;
 import de.friendsduel.round.RoundStep;
 import de.friendsduel.round.RoundType;
+import de.friendsduel.round.RoundTypePresentation;
 import de.friendsduel.round.TimeLimit;
 import de.friendsduel.round.Viewer;
 import de.friendsduel.round.posterround.PosterRound.Answering;
@@ -58,6 +60,12 @@ import org.springframework.stereotype.Component;
 @Component
 class PosterRoundType implements RoundType<PosterRoundSettings, PosterRound> {
 
+  private static final RoundTypePresentation PRESENTATION =
+      new RoundTypePresentation(
+          "Ein Filmplakat wird Stück für Stück aufgedeckt. Wer zuerst buzzert und den richtigen Titel nennt, holt die Punkte für sein Team.",
+          Lineup.EVERYONE,
+          5);
+
   private static final Duration UNAVAILABLE_NOTICE = Duration.ofSeconds(5);
   private static final Duration OVERTIME = Duration.ofSeconds(10);
   private static final Duration RESOLUTION = Duration.ofSeconds(5);
@@ -86,6 +94,11 @@ class PosterRoundType implements RoundType<PosterRoundSettings, PosterRound> {
   @Override
   public String name() {
     return "Filmplakate";
+  }
+
+  @Override
+  public RoundTypePresentation presentation() {
+    return PRESENTATION;
   }
 
   @Override

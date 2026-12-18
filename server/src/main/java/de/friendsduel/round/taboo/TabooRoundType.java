@@ -3,6 +3,7 @@ package de.friendsduel.round.taboo;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Team;
+import de.friendsduel.round.Lineup;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEffect;
 import de.friendsduel.round.RoundEffect.ForEveryone;
@@ -15,6 +16,7 @@ import de.friendsduel.round.RoundInput;
 import de.friendsduel.round.RoundStart;
 import de.friendsduel.round.RoundStep;
 import de.friendsduel.round.RoundType;
+import de.friendsduel.round.RoundTypePresentation;
 import de.friendsduel.round.TimeLimit;
 import de.friendsduel.round.Viewer;
 import de.friendsduel.round.taboo.TabooChoices.TabooChoicePack;
@@ -45,6 +47,12 @@ import org.springframework.stereotype.Component;
 @Component
 class TabooRoundType implements RoundType<TabooSettings, Taboo> {
 
+  private static final RoundTypePresentation PRESENTATION =
+      new RoundTypePresentation(
+          "Einer erklärt seinem Team einen Begriff, ohne die verbotenen Wörter zu sagen. Die Wächter des anderen Teams buzzern bei jedem Verstoß. Jeder erratene Begriff bringt Punkte.",
+          Lineup.TEAM_VS_TEAM,
+          15);
+
   static final int GO = 0;
   static final int RIGHT = 1;
   static final int SKIP = 2;
@@ -64,6 +72,11 @@ class TabooRoundType implements RoundType<TabooSettings, Taboo> {
   @Override
   public String id() {
     return "taboo";
+  }
+
+  @Override
+  public RoundTypePresentation presentation() {
+    return PRESENTATION;
   }
 
   @Override

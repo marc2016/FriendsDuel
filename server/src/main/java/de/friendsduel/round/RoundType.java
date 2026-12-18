@@ -13,6 +13,13 @@ public interface RoundType<S extends Record, R> {
 
   String name();
 
+  /**
+   * Short description, lineup and duration that every view shows next to the name; required for
+   * every round type, see docs/rundentypen.md. The cover motif lives in the web app under {@code
+   * web/src/rounds/<id>/cover/}.
+   */
+  RoundTypePresentation presentation();
+
   default boolean offered() {
     return true;
   }

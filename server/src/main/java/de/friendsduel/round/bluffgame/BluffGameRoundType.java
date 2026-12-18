@@ -8,6 +8,7 @@ import de.friendsduel.bluff.BluffQuestionRules;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Team;
+import de.friendsduel.round.Lineup;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEffect;
 import de.friendsduel.round.RoundEffect.ForEveryone;
@@ -20,6 +21,7 @@ import de.friendsduel.round.RoundInput;
 import de.friendsduel.round.RoundStart;
 import de.friendsduel.round.RoundStep;
 import de.friendsduel.round.RoundType;
+import de.friendsduel.round.RoundTypePresentation;
 import de.friendsduel.round.TimeLimit;
 import de.friendsduel.round.Viewer;
 import de.friendsduel.round.bluffgame.BallotAnswer.Kind;
@@ -48,6 +50,12 @@ import org.springframework.stereotype.Component;
 @Component
 class BluffGameRoundType implements RoundType<BluffGameSettings, BluffGame> {
 
+  private static final RoundTypePresentation PRESENTATION =
+      new RoundTypePresentation(
+          "Zu einer kniffligen Quizfrage erfindet jeder eine glaubhafte Antwort. Dann tippen alle auf die echte: Punkte gibt es fürs Finden der Wahrheit und für jeden, der auf den eigenen Bluff hereinfällt.",
+          Lineup.EVERYONE,
+          10);
+
   static final Duration REVEAL = Duration.ofSeconds(18);
   static final Duration AUTHORS_AFTER = Duration.ofSeconds(5);
   static final Duration TRUTH_AFTER = Duration.ofSeconds(10);
@@ -62,6 +70,11 @@ class BluffGameRoundType implements RoundType<BluffGameSettings, BluffGame> {
   @Override
   public String id() {
     return "bluffGame";
+  }
+
+  @Override
+  public RoundTypePresentation presentation() {
+    return PRESENTATION;
   }
 
   @Override

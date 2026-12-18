@@ -131,6 +131,12 @@ async function nextRound(admin) {
   })
   await addRound(anna, 'Schätzduell')
   await setRound(anna, 2, async (r) => r.getByLabel('Zahl der Fragen').fill('1'))
+  await addRound(anna, 'Undercover')
+  await setRound(anna, 3, async (r) => {
+    await r.getByLabel('Zahl der Wortpaare').fill('1')
+    await r.getByLabel('Hinweisrunden').fill('1')
+    await r.getByLabel('Punkte je Wortpaar').fill('10')
+  })
   await addRound(anna, 'Wer bin ich?')
   await anna.getByRole('dialog', { name: 'Einstellungen' }).getByRole('tab', { name: 'Playlist', exact: true }).click()
   await shot(anna, 'phone-playlist')
@@ -239,6 +245,55 @@ async function nextRound(admin) {
   await tv.getByRole('figure', { name: 'Zahlenstrahl' }).waitFor({ timeout: 30_000 })
   await shot(tv, 'tv-schaetzduell-aufloesung', { wait: 3500 })
   await shot(carla, 'phone-schaetzduell-aufloesung', { wait: 0 })
+  await anna.getByRole('button', { name: 'Nächste Runde starten' }).waitFor({ timeout: 60_000 })
+  await nextRound(anna)
+
+  // Undercover
+  const all = { Anna: anna, Ben: ben, Carla: carla, Dennis: dennis }
+  await anna.getByRole('button', { name: /^Dein Wort: / }).waitFor({ timeout: 30_000 })
+  const words = {}
+  for (const [name, page] of Object.entries(all)) {
+    words[name] = (await page.getByRole('button', { name: /^Dein Wort: / }).getAttribute('aria-label')).replace('Dein Wort: ', '')
+  }
+  const counts = {}
+  for (const w of Object.values(words)) counts[w] = (counts[w] || 0) + 1
+  const majorityWord = Object.keys(counts).find((w) => counts[w] > 1)
+  const spy = Object.keys(words).find((n) => words[n] !== majorityWord)
+  console.log(words, spy)
+  const clues = ['Kenne ich gut', 'Eher alltäglich', 'Mag fast jeder', 'Gibt es überall']
+  for (let i = 0; i < 4; i++) {
+    let done = false
+    for (let t = 0; t < 40 && !done; t++) {
+      for (const page of Object.values(all)) {
+        if (await page.getByText('Du bist dran: Gib einen Hinweis zu deinem Wort.').isVisible()) {
+          if (i === 2) {
+            await shot(page, 'phone-undercover', { wait: 300 })
+            await shot(tv, 'tv-undercover', { wait: 0 })
+          }
+          await page.getByPlaceholder('Dein Hinweis').fill(clues[i])
+          await page.getByRole('button', { name: 'Abschicken' }).click()
+          await sleep(1500)
+          done = true
+          break
+        }
+      }
+      if (!done) await sleep(500)
+    }
+  }
+  await tv.getByRole('heading', { name: 'Wer ist der Spion? Stimmt ab!' }).waitFor({ timeout: 30_000 })
+  const accusers = Object.entries(all).filter(([n]) => n !== spy)
+  for (const [, page] of accusers.slice(0, 2)) {
+    await page.getByRole('list', { name: 'Abstimmung' }).getByRole('button', { name: spy }).click()
+  }
+  await shot(accusers[2][1], 'phone-undercover-abstimmung', { wait: 500 })
+  await shot(tv, 'tv-undercover-abstimmung', { wait: 0 })
+  await accusers[2][1].getByRole('list', { name: 'Abstimmung' }).getByRole('button', { name: spy }).click()
+  await all[spy].getByRole('list', { name: 'Abstimmung' }).getByRole('button', { name: accusers[0][0] }).click()
+  await all[spy].getByRole('textbox', { name: 'Wort der Mehrheit' }).fill(majorityWord, { timeout: 30_000 })
+  await shot(all[spy], 'phone-undercover-spion', { wait: 300 })
+  await all[spy].getByRole('button', { name: 'Raten' }).click()
+  await tv.getByRole('region', { name: 'Auflösung' }).waitFor({ timeout: 30_000 })
+  await shot(tv, 'tv-undercover-aufloesung', { wait: 3000 })
   await anna.getByRole('button', { name: 'Nächste Runde starten' }).waitFor({ timeout: 60_000 })
   await nextRound(anna)
 

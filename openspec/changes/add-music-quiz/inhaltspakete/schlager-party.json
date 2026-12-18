@@ -2,7 +2,7 @@
   "pack": "schlager-party",
   "name": "Schlager & Party",
   "language": "de",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Schlager, Stimmungs- und Partylieder.",
   "songs": [
     {
@@ -513,8 +513,7 @@
         "provider": "deezer",
         "trackId": null,
         "search": "artist:\"DJ Ötzi\" track:\"Anton aus Tirol\""
-      },
-      "uncertain": "Das Lied stammt von Wolfgang Ambros (1996); bekannt ist die Fassung von DJ Ötzi. Jahr in der Durchsicht prüfen."
+      }
     },
     {
       "id": "mus-sp-0033",
@@ -719,36 +718,6 @@
         "provider": "deezer",
         "trackId": null,
         "search": "artist:\"Katja Ebstein\" track:\"Wunder gibt es immer wieder\""
-      }
-    },
-    {
-      "id": "mus-sp-0046",
-      "title": "Dschinghis Khan",
-      "artist": "Dschinghis Khan",
-      "year": 1979,
-      "difficulty": "mittel",
-      "acceptedTitles": [],
-      "acceptedArtists": [],
-      "confusions": [],
-      "source": {
-        "provider": "deezer",
-        "trackId": null,
-        "search": "artist:\"Dschinghis Khan\" track:\"Dschinghis Khan\""
-      }
-    },
-    {
-      "id": "mus-sp-0047",
-      "title": "Moskau",
-      "artist": "Dschinghis Khan",
-      "year": 1979,
-      "difficulty": "mittel",
-      "acceptedTitles": [],
-      "acceptedArtists": [],
-      "confusions": [],
-      "source": {
-        "provider": "deezer",
-        "trackId": null,
-        "search": "artist:\"Dschinghis Khan\" track:\"Moskau\""
       }
     },
     {
@@ -978,8 +947,7 @@
         "provider": "deezer",
         "trackId": null,
         "search": "artist:\"Roland Kaiser\" track:\"Joana\""
-      },
-      "uncertain": "Erscheinungsjahr in der Durchsicht prüfen."
+      }
     },
     {
       "id": "mus-sp-0063",
@@ -996,8 +964,7 @@
         "provider": "deezer",
         "trackId": null,
         "search": "artist:\"Wolfgang Petry\" track:\"Verlieben, verloren, vergessen, verzeih'n\""
-      },
-      "uncertain": "Erscheinungsjahr in der Durchsicht prüfen."
+      }
     },
     {
       "id": "mus-sp-0064",
@@ -1012,8 +979,7 @@
         "provider": "deezer",
         "trackId": null,
         "search": "artist:\"Die Kolibris\" track:\"Die Hände zum Himmel\""
-      },
-      "uncertain": "Interpret und Jahr in der Durchsicht prüfen."
+      }
     },
     {
       "id": "mus-sp-0065",
@@ -1031,8 +997,7 @@
         "provider": "deezer",
         "trackId": null,
         "search": "artist:\"Donikkl\" track:\"Fliegerlied (So ein schöner Tag)\""
-      },
-      "uncertain": "Erscheinungsjahr in der Durchsicht prüfen."
+      }
     },
     {
       "id": "mus-sp-0066",
@@ -1047,8 +1012,7 @@
         "provider": "deezer",
         "trackId": null,
         "search": "artist:\"Mickie Krause\" track:\"Schatzi, schenk mir ein Foto\""
-      },
-      "uncertain": "Erscheinungsjahr in der Durchsicht prüfen."
+      }
     }
   ]
 }

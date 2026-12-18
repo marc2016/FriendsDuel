@@ -2,7 +2,7 @@
   "pack": "neunziger",
   "name": "Hits der 90er",
   "language": "de",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Internationale Hits der 90er, von Grunge bis Eurodance.",
   "songs": [
     {
@@ -93,23 +93,6 @@
         "provider": "deezer",
         "trackId": null,
         "search": "artist:\"R.E.M.\" track:\"Everybody Hurts\""
-      }
-    },
-    {
-      "id": "mus-90-0007",
-      "title": "Zombie",
-      "artist": "The Cranberries",
-      "year": 1994,
-      "difficulty": "leicht",
-      "acceptedTitles": [],
-      "acceptedArtists": [
-        "Cranberries"
-      ],
-      "confusions": [],
-      "source": {
-        "provider": "deezer",
-        "trackId": null,
-        "search": "artist:\"The Cranberries\" track:\"Zombie\""
       }
     },
     {
@@ -494,8 +477,7 @@
         "provider": "deezer",
         "trackId": null,
         "search": "artist:\"Los del Río\" track:\"Macarena\""
-      },
-      "uncertain": "Das Original erschien 1993; weltbekannt wurde der Remix der Bayside Boys von 1995. Durchsicht: Jahr der gefundenen Aufnahme prüfen."
+      }
     },
     {
       "id": "mus-90-0032",
@@ -938,29 +920,6 @@
         "provider": "deezer",
         "trackId": null,
         "search": "artist:\"Savage Garden\" track:\"Truly Madly Deeply\""
-      }
-    },
-    {
-      "id": "mus-90-0059",
-      "title": "I'll Be Missing You",
-      "artist": "Puff Daddy & Faith Evans feat. 112",
-      "year": 1997,
-      "difficulty": "mittel",
-      "acceptedTitles": [],
-      "acceptedArtists": [
-        "Puff Daddy & Faith Evans",
-        "Puff Daddy",
-        "P. Diddy",
-        "Diddy",
-        "Faith Evans"
-      ],
-      "confusions": [
-        "Every Breath You Take"
-      ],
-      "source": {
-        "provider": "deezer",
-        "trackId": null,
-        "search": "artist:\"Puff Daddy & Faith Evans\" track:\"I'll Be Missing You\""
       }
     },
     {

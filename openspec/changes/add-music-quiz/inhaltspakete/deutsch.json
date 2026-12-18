@@ -2,7 +2,7 @@
   "pack": "deutsch",
   "name": "Deutsche Hits",
   "language": "de",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Deutschsprachiger Pop, Rock und Rap von der Neuen Deutschen Welle bis heute.",
   "songs": [
     {
@@ -169,22 +169,6 @@
         "provider": "deezer",
         "trackId": null,
         "search": "artist:\"Falco\" track:\"Der Kommissar\""
-      },
-      "uncertain": "In Österreich Ende 1981 erschienen, in Deutschland 1982 ein Hit."
-    },
-    {
-      "id": "mus-de-0011",
-      "title": "Jeanny",
-      "artist": "Falco",
-      "year": 1985,
-      "difficulty": "mittel",
-      "acceptedTitles": [],
-      "acceptedArtists": [],
-      "confusions": [],
-      "source": {
-        "provider": "deezer",
-        "trackId": null,
-        "search": "artist:\"Falco\" track:\"Jeanny\""
       }
     },
     {
@@ -221,8 +205,7 @@
         "provider": "deezer",
         "trackId": null,
         "search": "artist:\"Geier Sturzflug\" track:\"Bruttosozialprodukt\""
-      },
-      "uncertain": "Erscheinungsjahr in der Durchsicht prüfen (1982 oder 1983); der weitere Titel ist eine Textzeile."
+      }
     },
     {
       "id": "mus-de-0014",
@@ -254,8 +237,7 @@
         "provider": "deezer",
         "trackId": null,
         "search": "artist:\"Extrabreit\" track:\"Hurra, hurra, die Schule brennt\""
-      },
-      "uncertain": "Erscheinungsjahr in der Durchsicht prüfen (1980 oder 1981)."
+      }
     },
     {
       "id": "mus-de-0016",
@@ -374,8 +356,7 @@
         "provider": "deezer",
         "trackId": null,
         "search": "artist:\"Karat\" track:\"Über sieben Brücken musst du gehn\""
-      },
-      "uncertain": "Peter Maffays Fassung erschien 1980; gemeint ist das Original von Karat."
+      }
     },
     {
       "id": "mus-de-0023",
@@ -650,8 +631,7 @@
         "provider": "deezer",
         "trackId": null,
         "search": "artist:\"Xavier Naidoo\" track:\"Sie sieht mich nicht\""
-      },
-      "uncertain": "Erschien zum Asterix-Film 1999; Jahr in der Durchsicht prüfen."
+      }
     },
     {
       "id": "mus-de-0040",
@@ -907,8 +887,7 @@
         "provider": "deezer",
         "trackId": null,
         "search": "artist:\"Cro\" track:\"Easy\""
-      },
-      "uncertain": "Erscheinungsjahr in der Durchsicht prüfen (2011 oder 2012)."
+      }
     },
     {
       "id": "mus-de-0056",
@@ -1034,8 +1013,7 @@
         "provider": "deezer",
         "trackId": null,
         "search": "artist:\"Marius Müller-Westernhagen\" track:\"Freiheit\""
-      },
-      "uncertain": "Studiofassung auf „Halleluja“ (1989), bekannt wurde die Live-Fassung; Jahr in der Durchsicht prüfen."
+      }
     },
     {
       "id": "mus-de-0064",
@@ -1146,8 +1124,7 @@
         "provider": "deezer",
         "trackId": null,
         "search": "artist:\"Wir sind Helden\" track:\"Guten Tag\""
-      },
-      "uncertain": "Erscheinungsjahr in der Durchsicht prüfen (Ende 2002 oder 2003)."
+      }
     },
     {
       "id": "mus-de-0071",
@@ -1207,8 +1184,7 @@
         "provider": "deezer",
         "trackId": null,
         "search": "artist:\"Seeed\" track:\"Ding\""
-      },
-      "uncertain": "Album 2005, Single 2006; Jahr in der Durchsicht prüfen."
+      }
     },
     {
       "id": "mus-de-0075",

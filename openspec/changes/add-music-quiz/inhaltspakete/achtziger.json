@@ -2,7 +2,7 @@
   "pack": "achtziger",
   "name": "Hits der 80er",
   "language": "de",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Internationale Pop- und Rockhits der Jahre 1980 bis 1989.",
   "songs": [
     {
@@ -20,8 +20,7 @@
         "provider": "deezer",
         "trackId": null,
         "search": "artist:\"a-ha\" track:\"Take On Me\""
-      },
-      "uncertain": "Die erfolgreiche Fassung erschien 1985, eine erste Aufnahme schon 1984."
+      }
     },
     {
       "id": "mus-80-0002",
@@ -660,8 +659,7 @@
         "provider": "deezer",
         "trackId": null,
         "search": "artist:\"Van Halen\" track:\"Jump\""
-      },
-      "uncertain": "Die Single erschien im Dezember 1983, das Album „1984“ im Januar 1984."
+      }
     },
     {
       "id": "mus-80-0041",
@@ -905,21 +903,6 @@
       }
     },
     {
-      "id": "mus-80-0056",
-      "title": "Sunday Bloody Sunday",
-      "artist": "U2",
-      "year": 1983,
-      "difficulty": "mittel",
-      "acceptedTitles": [],
-      "acceptedArtists": [],
-      "confusions": [],
-      "source": {
-        "provider": "deezer",
-        "trackId": null,
-        "search": "artist:\"U2\" track:\"Sunday Bloody Sunday\""
-      }
-    },
-    {
       "id": "mus-80-0057",
       "title": "Pride (In the Name of Love)",
       "artist": "U2",
@@ -1058,21 +1041,6 @@
         "provider": "deezer",
         "trackId": null,
         "search": "artist:\"Dire Straits\" track:\"Money for Nothing\""
-      }
-    },
-    {
-      "id": "mus-80-0066",
-      "title": "Brothers in Arms",
-      "artist": "Dire Straits",
-      "year": 1985,
-      "difficulty": "schwer",
-      "acceptedTitles": [],
-      "acceptedArtists": [],
-      "confusions": [],
-      "source": {
-        "provider": "deezer",
-        "trackId": null,
-        "search": "artist:\"Dire Straits\" track:\"Brothers in Arms\""
       }
     },
     {
@@ -1234,8 +1202,7 @@
         "provider": "deezer",
         "trackId": null,
         "search": "artist:\"Run-DMC & Aerosmith\" track:\"Walk This Way\""
-      },
-      "uncertain": "Aerosmith veröffentlichte das Lied schon 1975; das Jahr gilt der Fassung mit Run-DMC."
+      }
     },
     {
       "id": "mus-80-0077",
@@ -1588,8 +1555,7 @@
         "provider": "deezer",
         "trackId": null,
         "search": "artist:\"Billy Joel\" track:\"Uptown Girl\""
-      },
-      "uncertain": "Die Coverfassung von Westlife (2001) ist ebenfalls bekannt; gemeint ist das Original."
+      }
     },
     {
       "id": "mus-80-0099",
@@ -1778,21 +1744,6 @@
         "provider": "deezer",
         "trackId": null,
         "search": "artist:\"Kim Wilde\" track:\"Kids in America\""
-      }
-    },
-    {
-      "id": "mus-80-0111",
-      "title": "Cambodia",
-      "artist": "Kim Wilde",
-      "year": 1981,
-      "difficulty": "schwer",
-      "acceptedTitles": [],
-      "acceptedArtists": [],
-      "confusions": [],
-      "source": {
-        "provider": "deezer",
-        "trackId": null,
-        "search": "artist:\"Kim Wilde\" track:\"Cambodia\""
       }
     },
     {
@@ -2307,8 +2258,7 @@
         "provider": "deezer",
         "trackId": null,
         "search": "artist:\"Men at Work\" track:\"Down Under\""
-      },
-      "uncertain": "Eine erste Fassung erschien 1980, die bekannte 1981; Jahr der gefundenen Aufnahme prüfen."
+      }
     },
     {
       "id": "mus-80-0145",
@@ -2460,8 +2410,7 @@
         "provider": "deezer",
         "trackId": null,
         "search": "artist:\"Tina Turner\" track:\"The Best\""
-      },
-      "uncertain": "Bonnie Tyler sang das Lied schon 1988; gemeint ist Tina Turners Fassung von 1989."
+      }
     },
     {
       "id": "mus-80-0154",

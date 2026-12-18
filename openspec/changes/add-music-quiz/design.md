@@ -237,3 +237,9 @@ Die Reihenfolge der Pakete ist „Hits der 80er“, „Hits der 90er“, „Hits
 1. Mit der neuen Version legt Flyway beim nächsten Start die drei Tabellen an und spielt die geprüften Pakete ein, ohne Zutun des Gastgebers. Das Musikquiz bleibt aus, bis der Hauptadmin es einschaltet oder `FRIENDSDUEL_MUSIC_QUIZ_ENABLED=true` als Startwert gesetzt ist.
 2. Die Sicherung per `pg_dump` umfasst Lieder und Nutzung, aber keine Hörproben; das README nennt das neben dem Fragenkatalog und erklärt den Schalter und den Hinweis zu Deezer.
 3. Rückweg: die Vorversion starten. Flyway übergeht unbekannte angewandte Migrationen, Tabellen und der Eintrag `music-quiz.enabled` bleiben unbeachtet stehen, und ein Raum mit einem Eintrag „Musikquiz“ in der Playlist lässt sich in der Vorversion nicht wiederherstellen, weil der Rundentyp dort fehlt. Wer zurückgeht, entfernt solche Einträge vorher.
+
+## Nachtrag zur Umsetzung
+
+- **Deezer-Kennung zur Laufzeit.** Die Inhaltspakete haben keine Kennungen, weil Deezer beim Erstellen nicht erreichbar war. Jedes Lied trägt deshalb eine Suche (`artist:"…" track:"…"`). Beim ersten Spielen sucht der Server damit bei Deezer, nimmt den Treffer mit gleichem Interpreten und Titel, der keine Live-, Remix-, Karaoke- oder Coverfassung ist, und speichert dessen Nummer in `music_songs.deezer_track_id`. Ein Lied ohne Treffer gilt wie eines ohne Hörprobe. Ein Lied ist gültig mit Kennung oder Suche.
+- **`TitleMatcher` bleibt** im Paket der Filmplakate und bekommt `matchesAny`; der Abgleich der Lieder nutzt ihn von dort, statt ihn zu verschieben.
+- **Inhaltsregel.** 11 Lieder wurden nach der Regel in AGENTS.md gestrichen (Krieg, Gewalt, Eroberer, Katastrophen), 690 bleiben.

@@ -48,6 +48,7 @@ function AdminArea() {
     saveTmdbApiKey,
     removeTmdbApiKey,
     switchTestRound,
+    switchMusicQuiz,
   } = useSiteAdminConnection()
   return (
     <LookOfTheScreen look={DEFAULT_LOOK}>
@@ -67,6 +68,7 @@ function AdminArea() {
         onSaveTmdbApiKey={saveTmdbApiKey}
         onRemoveTmdbApiKey={removeTmdbApiKey}
         onSwitchTestRound={switchTestRound}
+        onSwitchMusicQuiz={switchMusicQuiz}
       />
     </LookOfTheScreen>
   )

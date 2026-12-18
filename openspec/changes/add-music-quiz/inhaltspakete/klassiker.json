@@ -2,7 +2,7 @@
   "pack": "klassiker",
   "name": "Klassiker der 50er bis 70er",
   "language": "de",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Rock 'n' Roll, Beat, Soul, Disco und Rock bis 1979.",
   "songs": [
     {
@@ -568,22 +568,6 @@
         "provider": "deezer",
         "trackId": null,
         "search": "artist:\"Boney M.\" track:\"Sunny\""
-      },
-      "uncertain": "Bobby Hebb sang das Original 1966; gemeint ist die Fassung von Boney M."
-    },
-    {
-      "id": "mus-kl-0036",
-      "title": "Ma Baker",
-      "artist": "Boney M.",
-      "year": 1977,
-      "difficulty": "schwer",
-      "acceptedTitles": [],
-      "acceptedArtists": [],
-      "confusions": [],
-      "source": {
-        "provider": "deezer",
-        "trackId": null,
-        "search": "artist:\"Boney M.\" track:\"Ma Baker\""
       }
     },
     {
@@ -839,8 +823,7 @@
         "provider": "deezer",
         "trackId": null,
         "search": "artist:\"Simon & Garfunkel\" track:\"The Sound of Silence\""
-      },
-      "uncertain": "Erstmals 1964 akustisch erschienen, die bekannte Fassung 1965; Jahr der gefundenen Aufnahme prüfen."
+      }
     },
     {
       "id": "mus-kl-0053",
@@ -1134,8 +1117,7 @@
         "provider": "deezer",
         "trackId": null,
         "search": "artist:\"Fleetwood Mac\" track:\"Go Your Own Way\""
-      },
-      "uncertain": "Single Ende 1976, Album „Rumours“ 1977; Jahr in der Durchsicht prüfen."
+      }
     },
     {
       "id": "mus-kl-0071",

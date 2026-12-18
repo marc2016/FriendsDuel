@@ -1,5 +1,7 @@
 # Liedlisten – Entwurf zur Durchsicht
 
+> **Durchsicht vom 18.12.2026:** Nach der Inhaltsregel (AGENTS.md) gestrichen: Sunday Bloody Sunday, Brothers in Arms, Cambodia, Zombie, I'll Be Missing You, Pumped Up Kicks, Dschinghis Khan, Moskau, Ma Baker, Jeanny, Pompeii. Jahr von `mus-00-0087` auf 2007 berichtigt. Die unsicheren Einträge unten bleiben mit ihrer Begründung; alle Pakete stehen auf `reviewed: true`, zusammen 690 Lieder. Grenzfälle, die bleiben: 99 Luftballons, Born in the U.S.A., Tears in Heaven, Waterloo, Sonderzug nach Pankow, We Didn't Start the Fire, Gangsta's Paradise, Smooth Criminal, Hurra, hurra, die Schule brennt, My Heart Will Go On, Zehn kleine Jägermeister. Die Deezer-Kennungen sucht der Server beim ersten Spielen (design.md, Nachtrag).
+
 Erzeugt aus den 7 Paketen in diesem Ordner, zusammen 701 Lieder. Alle Einträge sind ungeprüft (`reviewed: false`), und keiner hat schon eine Deezer-Kennung (`source.trackId` ist leer). Zuerst prüfen: die Einträge unter „Unsicher“ je Paket.
 
 Prüfen heißt: Titel, Interpret und Jahr gegen eine verlässliche Quelle (Erstveröffentlichung der gemeinten Aufnahme), Dubletten über alle Pakete, ob die weiteren Titel und Interpreten wirklich dasselbe meinen und keine zu einem anderen Lied passt, ob die Verwechslungen sinnvoll sind, Schwierigkeit. Dazu gehört je Lied die Deezer-Kennung der gemeinten Aufnahme (Original, nicht Live, Remix oder Karaoke) mit einer Hörprobe; ohne Kennung bleibt ein Lied im Katalog, wird aber nie gespielt.

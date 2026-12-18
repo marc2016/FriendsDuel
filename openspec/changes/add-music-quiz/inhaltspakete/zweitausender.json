@@ -2,7 +2,7 @@
   "pack": "zweitausender",
   "name": "Hits der 2000er & 2010er",
   "language": "de",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Internationale Hits von 2000 bis 2019.",
   "songs": [
     {
@@ -646,8 +646,7 @@
         "provider": "deezer",
         "trackId": null,
         "search": "artist:\"Mark Ronson\" track:\"Valerie\""
-      },
-      "uncertain": "Das Original der Zutons erschien 2006; gemeint ist die Fassung mit Amy Winehouse."
+      }
     },
     {
       "id": "mus-00-0041",
@@ -1113,21 +1112,6 @@
       }
     },
     {
-      "id": "mus-00-0070",
-      "title": "Pompeii",
-      "artist": "Bastille",
-      "year": 2013,
-      "difficulty": "mittel",
-      "acceptedTitles": [],
-      "acceptedArtists": [],
-      "confusions": [],
-      "source": {
-        "provider": "deezer",
-        "trackId": null,
-        "search": "artist:\"Bastille\" track:\"Pompeii\""
-      }
-    },
-    {
       "id": "mus-00-0071",
       "title": "7 Years",
       "artist": "Lukas Graham",
@@ -1379,7 +1363,7 @@
       "id": "mus-00-0087",
       "title": "Sweet About Me",
       "artist": "Gabriella Cilmi",
-      "year": 2008,
+      "year": 2007,
       "difficulty": "schwer",
       "acceptedTitles": [],
       "acceptedArtists": [],
@@ -1388,8 +1372,7 @@
         "provider": "deezer",
         "trackId": null,
         "search": "artist:\"Gabriella Cilmi\" track:\"Sweet About Me\""
-      },
-      "uncertain": "In Australien schon 2007 erschienen; Jahr in der Durchsicht prüfen."
+      }
     },
     {
       "id": "mus-00-0088",
@@ -1556,21 +1539,6 @@
       }
     },
     {
-      "id": "mus-00-0098",
-      "title": "Pumped Up Kicks",
-      "artist": "Foster the People",
-      "year": 2010,
-      "difficulty": "mittel",
-      "acceptedTitles": [],
-      "acceptedArtists": [],
-      "confusions": [],
-      "source": {
-        "provider": "deezer",
-        "trackId": null,
-        "search": "artist:\"Foster the People\" track:\"Pumped Up Kicks\""
-      }
-    },
-    {
       "id": "mus-00-0099",
       "title": "Rather Be",
       "artist": "Clean Bandit feat. Jess Glynne",
@@ -1694,8 +1662,7 @@
         "provider": "deezer",
         "trackId": null,
         "search": "artist:\"Sean Paul\" track:\"Get Busy\""
-      },
-      "uncertain": "Album „Dutty Rock“ Ende 2002, Single 2003; Jahr in der Durchsicht prüfen."
+      }
     },
     {
       "id": "mus-00-0107",
@@ -1743,8 +1710,7 @@
         "provider": "deezer",
         "trackId": null,
         "search": "artist:\"Lilly Wood & The Prick and Robin Schulz\" track:\"Prayer in C\""
-      },
-      "uncertain": "Das Original erschien 2010; gemeint ist der Remix von Robin Schulz von 2014."
+      }
     },
     {
       "id": "mus-00-0110",

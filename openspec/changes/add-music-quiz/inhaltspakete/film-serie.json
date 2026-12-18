@@ -2,7 +2,7 @@
   "pack": "film-serie",
   "name": "Film- & Serienmusik",
   "language": "de",
-  "reviewed": false,
+  "reviewed": true,
   "description": "Filmsongs, Titelmelodien und Serienthemen; bei Instrumentalstücken zählt der Name des Films oder der Serie als Titel.",
   "songs": [
     {
@@ -35,8 +35,7 @@
         "provider": "deezer",
         "trackId": null,
         "search": "artist:\"Whitney Houston\" track:\"I Will Always Love You\""
-      },
-      "uncertain": "Dolly Parton sang das Original 1974; gemeint ist die Fassung aus „Bodyguard“."
+      }
     },
     {
       "id": "mus-fs-0003",
@@ -273,8 +272,7 @@
         "provider": "deezer",
         "trackId": null,
         "search": "artist:\"Harold Faltermeyer\" track:\"Axel F\""
-      },
-      "uncertain": "Die Fassung von Crazy Frog (2005) ist ebenfalls bekannt; gemeint ist das Original."
+      }
     },
     {
       "id": "mus-fs-0017",
@@ -424,8 +422,7 @@
         "provider": "deezer",
         "trackId": null,
         "search": "artist:\"Roxette\" track:\"It Must Have Been Love\""
-      },
-      "uncertain": "Erstmals 1987 als Weihnachtslied erschienen; das Jahr gilt der Fassung aus „Pretty Woman“."
+      }
     },
     {
       "id": "mus-fs-0026",
@@ -573,8 +570,7 @@
         "provider": "deezer",
         "trackId": null,
         "search": "artist:\"Bill Conti\" track:\"Gonna Fly Now\""
-      },
-      "uncertain": "Soundtrack 1976, Single 1977; Jahr in der Durchsicht prüfen."
+      }
     },
     {
       "id": "mus-fs-0034",
@@ -761,8 +757,7 @@
         "provider": "deezer",
         "trackId": null,
         "search": "artist:\"Peabo Bryson & Regina Belle\" track:\"A Whole New World\""
-      },
-      "uncertain": "Es gibt die Filmfassung (Brad Kane und Lea Salonga) und die Popfassung; in der Durchsicht die gefundene Aufnahme prüfen."
+      }
     },
     {
       "id": "mus-fs-0045",
@@ -837,8 +832,7 @@
         "provider": "deezer",
         "trackId": null,
         "search": "artist:\"Danny Elfman\" track:\"The Simpsons Main Title Theme\""
-      },
-      "uncertain": "Erscheinungsjahr in der Durchsicht prüfen (Serienstart Dezember 1989)."
+      }
     },
     {
       "id": "mus-fs-0049",
@@ -890,8 +884,7 @@
         "provider": "deezer",
         "trackId": null,
         "search": "artist:\"Jan Hammer\" track:\"Miami Vice Theme\""
-      },
-      "uncertain": "Serienstart 1984, Single 1985; Jahr in der Durchsicht prüfen."
+      }
     },
     {
       "id": "mus-fs-0052",
@@ -942,8 +935,7 @@
         "provider": "deezer",
         "trackId": null,
         "search": "artist:\"Karel Gott\" track:\"Biene Maja\""
-      },
-      "uncertain": "Erscheinungsjahr in der Durchsicht prüfen."
+      }
     },
     {
       "id": "mus-fs-0055",
@@ -960,8 +952,7 @@
         "provider": "deezer",
         "trackId": null,
         "search": "artist:\"Gitti & Erika\" track:\"Heidi\""
-      },
-      "uncertain": "Erscheinungsjahr in der Durchsicht prüfen."
+      }
     },
     {
       "id": "mus-fs-0056",

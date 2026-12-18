@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test'
 import {
   closeOpenDevices,
   closeSettings,
+  entrySettingsOf,
   device,
   followInvitation,
   joinRoom,
@@ -29,7 +30,8 @@ async function addWordRound(page: Page) {
 }
 
 async function playWithCategories(page: Page, categories: number) {
-  const round = (await openSettings(page, 'Spiele')).getByRole('listitem').first()
+  await openSettings(page, 'Playlist')
+  const round = await entrySettingsOf(page, 0)
   await round.getByLabel('Zahl der Kategorien').fill(String(categories))
   await round.getByRole('button', { name: 'Runde 1 übernehmen' }).click()
   await expect(

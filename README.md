@@ -41,7 +41,7 @@ Beides ist dasselbe Spiel im selben Raum, man kann es also auch mischen.
 
 <p>
   <img src="docs/screenshots/phone-playlist.png" alt="Einstellungen, Abschnitt Playlist mit fünf Runden" width="250">
-  <img src="docs/screenshots/phone-spiele.png" alt="Einstellungen, Abschnitt Spiele: Zahl der Fragen, Kategorie, Antworten auf dem Brett und Zeitlimits" width="250">
+  <img src="docs/screenshots/phone-spiele.png" alt="Playlist-Editor, Einstellungen einer Runde: Zahl der Fragen, Kategorie, Antworten auf dem Brett und Zeitlimits" width="250">
 </p>
 
 **3. Runden spielen.** „Abend starten“, und los geht es. Zwischen den Runden zeigt eine Pause, was als Nächstes kommt; weiter geht es, sobald alle „Bereit“ gedrückt haben. Der Raum-Admin kann jederzeit anhalten, fortsetzen, eine Runde überspringen oder Punkte korrigieren.

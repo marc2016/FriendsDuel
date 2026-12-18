@@ -551,7 +551,9 @@ describe('posterRound', () => {
               minutes: 5,
             },
           ],
-          playlist: [{ roundType: 'posterRound', settings: DEFAULTS, multiplier: 1, hidden: false }],
+          playlist: [
+            { roundType: 'posterRound', settings: DEFAULTS, multiplier: 1, hidden: false },
+          ],
           teams: [],
         }}
         controls={ignoredSettingsControls()}

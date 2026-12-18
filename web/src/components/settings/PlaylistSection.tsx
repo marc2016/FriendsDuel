@@ -64,7 +64,11 @@ export function PlaylistSection({ room, controls }: PlaylistSectionProps) {
       )}
       <EveningSettings room={room} controls={controls} editable={editable} />
       <div className="grid gap-4 md:grid-cols-2">
-        <section aria-label="Der Abend" className="flex flex-col gap-2">
+        {/* On a large screen the evening stays in view while the library scrolls past. */}
+        <section
+          aria-label="Der Abend"
+          className="flex flex-col gap-2 bg-background md:sticky md:top-0 md:max-h-[calc(100dvh-3rem)] md:self-start md:overflow-y-auto"
+        >
           <h3 className="font-display text-xl uppercase">Der Abend</h3>
           <EveningLineUp room={room} controls={controls} editable={editable} />
         </section>

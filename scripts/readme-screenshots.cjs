@@ -57,8 +57,10 @@ async function addRound(page, label) {
 }
 async function setRound(page, position, fill) {
   const menu = page.getByRole('dialog', { name: 'Einstellungen' })
-  await menu.getByRole('tab', { name: 'Spiele', exact: true }).click()
-  const round = menu.getByRole('tabpanel', { name: 'Spiele' }).getByRole('listitem').nth(position)
+  await menu.getByRole('tab', { name: 'Playlist', exact: true }).click()
+  const round = menu.getByRole('tabpanel', { name: 'Playlist' }).getByRole('listitem').nth(position)
+  const toggle = round.getByRole('button', { name: `Runde ${position + 1} einstellen` })
+  if ((await toggle.getAttribute('aria-expanded')) !== 'true') await toggle.click()
   await fill(round)
   await round.getByRole('button', { name: `Runde ${position + 1} übernehmen` }).click()
   await sleep(300)
@@ -134,9 +136,8 @@ async function nextRound(admin) {
   await addRound(anna, 'Wer bin ich?')
   await anna.getByRole('dialog', { name: 'Einstellungen' }).getByRole('tab', { name: 'Playlist', exact: true }).click()
   await shot(anna, 'phone-playlist')
-  await anna.getByRole('dialog', { name: 'Einstellungen' }).getByRole('tab', { name: 'Spiele', exact: true }).click()
+  await anna.getByRole('dialog', { name: 'Einstellungen' }).getByRole('button', { name: 'Runde 1 einstellen' }).click()
   await shot(anna, 'phone-spiele', { wait: 500 })
-  await anna.getByRole('dialog', { name: 'Einstellungen' }).getByRole('tab', { name: 'Playlist', exact: true }).click()
   await closeSettings(anna)
   await shot(anna, 'phone-lobby')
   await shot(tv, 'tv-lobby')

@@ -85,13 +85,7 @@ test('during a round the room admin finds all sections in the settings menu, can
 
   const menu = await openSettings(anna, 'Spieler')
 
-  await expect(menu.getByRole('tab')).toHaveText([
-    'Raum',
-    'Playlist',
-    'Spiele',
-    'Spieler',
-    'Punkte',
-  ])
+  await expect(menu.getByRole('tab')).toHaveText(['Raum', 'Playlist', 'Spieler', 'Punkte'])
   for (const page of [ben, screen]) {
     await expect(page.getByRole('button', { name: 'Einstellungen' })).toHaveCount(0)
   }

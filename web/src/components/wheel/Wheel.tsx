@@ -78,8 +78,10 @@ export function Wheel({ fields, roundTypes, rotation, landedPosition, className 
                 transform={`rotate(${middle - 90} ${labelX} ${labelY})`}
                 textAnchor="middle"
                 dominantBaseline="middle"
-                fontFamily="'Press Start 2P', monospace"
-                fontSize={count > 8 ? 16 : 20}
+                style={{
+                  fontFamily: 'var(--font-display)',
+                  fontSize: field.roundType === null ? 64 : count > 8 ? 28 : 36,
+                }}
                 fill="var(--ink)"
               >
                 {labelOf(field, roundTypes)}
@@ -90,8 +92,7 @@ export function Wheel({ fields, roundTypes, rotation, landedPosition, className 
                   y={pointAt(middle, RADIUS * 0.88)[1]}
                   textAnchor="middle"
                   dominantBaseline="middle"
-                  fontFamily="'Press Start 2P', monospace"
-                  fontSize={18}
+                  style={{ fontFamily: 'var(--font-display)', fontSize: 32 }}
                   fill="var(--ink)"
                 >
                   ×{field.multiplier}

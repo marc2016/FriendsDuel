@@ -67,7 +67,7 @@ function LeadPlaying({
       aria-label={spinning ? 'Glücksrad' : 'Nächstes Spiel'}
       data-testid="evening-lead"
       data-part={spinning ? 'spin' : 'reveal'}
-      className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-4 overflow-y-auto bg-background/95 p-4 text-center text-foreground"
+      className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-4 overflow-y-auto bg-background p-4 text-center text-foreground"
     >
       {spinning ? (
         <SpinningWheel room={room} lead={lead} serverNow={serverNow} large={large} />

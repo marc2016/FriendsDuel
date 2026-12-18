@@ -411,7 +411,7 @@ record SurveyBoard(
                 team -> team, team -> playing(team).get(question % playing(team).size())));
   }
 
-  private List<Nickname> playing(Team team) {
+  List<Nickname> playing(Team team) {
     return teams.getOrDefault(team, List.of()).stream().filter(not(removed::contains)).toList();
   }
 

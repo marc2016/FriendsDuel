@@ -59,6 +59,17 @@ them only for questions, reviews and other work that changes nothing.
    gives only a short quick start. Technical details belong in `docs/betrieb.md` (running it:
    Compose, settings, backups, TMDB) and `docs/entwicklung.md` (structure, local start, checks,
    OpenSpec). Where a spec or task says "the README", write it there.
+9. **Show images inline in issues and pull requests.** Screenshots and mockups must appear
+   as pictures, not as links:
+   - Commit the image to the repository and name it in English, for example `phone-lobby.png`,
+     never `handy-…`: some cloud sandboxes rewrite image links whose name contains "handy" on
+     the way to GitHub, so they only show as a link.
+   - Embed it as an HTML image with a raw URL pinned to a commit SHA, not to a branch, which
+     breaks once the branch is deleted:
+     `<img src="https://raw.githubusercontent.com/marc2016/FriendsDuel/<sha>/docs/…/phone-lobby.png" width="320" alt="…">`
+   - After posting, read the issue, comment or pull request back
+     (`gh api repos/marc2016/FriendsDuel/issues/<n> --jq .body`). If an image line shows
+     backticks around the URL, a missing `!` or `&lt;img`, fix it and post again.
 
 ## Game content
 

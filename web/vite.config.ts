@@ -14,6 +14,8 @@ export default defineConfig({
     proxy: {
       '/ws': { target: `ws://localhost:${serverPort}`, ws: true, xfwd: true },
       '/poster-images': { target: `http://localhost:${serverPort}`, xfwd: true },
+      '/music-snippets': { target: `http://localhost:${serverPort}`, xfwd: true },
+      '/music-covers': { target: `http://localhost:${serverPort}`, xfwd: true },
       '/picture-images': { target: `http://localhost:${serverPort}`, xfwd: true },
     },
   },

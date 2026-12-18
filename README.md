@@ -6,8 +6,8 @@
 
 ## Was FriendsDuel kann
 
-- **Acht Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich?, Stadt, Land, Fluss, Tabu und Turmverteidigung, dazu Filmplakate, wenn ein TMDB-Schlüssel eingerichtet ist.
-- **Tausende Inhalte dabei:** 400 Umfragen, 586 Mehrheitsfragen, 806 Schätzfragen, 461 Wortpaare, 1.030 Begriffe, 3.369 Antworten für Stadt, Land, Fluss und 1.293 Tabu-Karten, auf Deutsch und geprüft. Noch nie gestellte Fragen kommen zuerst dran.
+- **Acht Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich?, Stadt, Land, Fluss, Tabu und Turmverteidigung, dazu Filmplakate, wenn ein TMDB-Schlüssel eingerichtet ist, und das Musikquiz, wenn der Hauptadmin es einschaltet.
+- **Tausende Inhalte dabei:** 400 Umfragen, 586 Mehrheitsfragen, 806 Schätzfragen, 461 Wortpaare, 1.030 Begriffe, 3.369 Antworten für Stadt, Land, Fluss, 1.293 Tabu-Karten und 683 Lieder fürs Musikquiz, auf Deutsch und geprüft. Noch nie gestellte Fragen kommen zuerst dran.
 - **Am Tisch oder online:** Ein Fernseher zeigt das Spiel groß, die Handys sind Buzzer und Eingabe. Oder jeder spielt an seinem eigenen Gerät.
 - **Ein Abend nach Wunsch:** Der Raum-Admin stellt eine Playlist aus Runden zusammen, jede mit eigenen Einstellungen und einem Punkte-Multiplikator von ×1 bis ×5.
 - **Bots als Gegner:** Zu zweit, bei ungleichen Teams oder zum Ausprobieren holt der Raum-Admin Bots dazu, leicht, mittel oder schwer. Sie spielen Umfragebrett, Filmplakate, Schätzduell und Mehrheit gewinnt mit und zählen in keiner Bestenliste.
@@ -201,6 +201,24 @@ Kein Quiz, sondern Strategie in Echtzeit: Jedes Team baut sein Spielfeld mit Kan
 ### Filmplakate
 
 Ein Filmplakat erscheint erst verpixelt oder in Kacheln und wird nach und nach deutlicher. Wer den Film zuerst erkennt, buzzert und tippt den Titel; je früher, desto mehr Punkte. Filme und Plakate kommen von [TMDB](https://www.themoviedb.org), deshalb braucht dieses Spiel einen kostenlosen TMDB-Schlüssel (siehe [Betrieb](docs/betrieb.md#rundentyp-filmplakate)).
+
+### Musikquiz
+
+Ein Lied läuft an, erst 2 Sekunden, dann 5, 10 und 20. Wer es erkennt, buzzert und tippt den Titel; je kürzer der Ausschnitt, desto mehr Punkte. Eine falsche Antwort sperrt den Spieler für dieses Lied.
+
+- 683 Lieder in sieben Paketen, von den 80ern bis heute, Deutsches, Schlager und Filmmusik, jeweils leicht, mittel oder schwer.
+- Der Ton spielt auf jedem Handy oder nur am Fernseher; jedes Handy kann ihn auch selbst ausschalten.
+- Die Auflösung zeigt Titel, Interpret, Jahr und Cover und spielt die Hörprobe weiter.
+- Die Hörproben kommen von [Deezer](https://www.deezer.com), deshalb schaltet der Hauptadmin das Spiel erst ein (siehe [Betrieb](docs/betrieb.md#rundentyp-musikquiz)).
+
+![Musikquiz auf dem Fernseher: der Ausschnitt läuft, Stufe 1 bringt 40 Punkte](docs/screenshots/tv-music-quiz-playing.png)
+
+![Auflösung auf dem Fernseher: Titel, Interpret, Jahr und Cover](docs/screenshots/tv-music-quiz-reveal.png)
+
+<p>
+  <img src="docs/screenshots/phone-music-quiz-playing.png" alt="Handy beim Musikquiz: Stufe, Ausschnitt und Buzzer" width="250">
+  <img src="docs/screenshots/phone-music-quiz-reveal.png" alt="Handy bei der Auflösung: der Raum-Admin hat eine Antwort anerkannt" width="250">
+</p>
 
 ## Konten und Bestenliste
 

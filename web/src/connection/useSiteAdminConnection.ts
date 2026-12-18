@@ -131,6 +131,10 @@ export function useSiteAdminConnection() {
     (enabled: boolean) => send({ type: 'switchTestRound', enabled }),
     [send],
   )
+  const switchMusicQuiz = useCallback(
+    (enabled: boolean) => send({ type: 'switchMusicQuiz', enabled }),
+    [send],
+  )
 
   return {
     rooms,
@@ -148,5 +152,6 @@ export function useSiteAdminConnection() {
     saveTmdbApiKey,
     removeTmdbApiKey,
     switchTestRound,
+    switchMusicQuiz,
   }
 }

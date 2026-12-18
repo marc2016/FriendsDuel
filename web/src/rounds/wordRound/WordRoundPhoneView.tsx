@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import type { WordRoundView } from '@/generated/messages'
-import { pointsOfBothTeams } from '@/rounds/majorityGame/teamNames'
+import { pointsOfBothTeams } from '@/rounds/wordRound/teamPoints'
 import type { PhoneViewProps } from '@/rounds/roundTypes'
 import { CheckTable } from '@/rounds/wordRound/CheckTable'
 import { TurnResult } from '@/rounds/wordRound/TurnResult'

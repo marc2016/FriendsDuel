@@ -171,6 +171,13 @@ class WordRoundTypeTest {
   }
 
   @Test
+  void aRoundStartingWithoutSelectableCategoriesShowsNoTurn() {
+    WordRound round = wordRound.start(wordRound.defaultSettings(), START);
+
+    assertThat(wordRound.viewFor(round, ANNAS_PHONE).turnCount()).isZero();
+  }
+
+  @Test
   void aRoundWhoseCategoriesHaveNoLetterInCommonIsOverAtOnceWithoutPoints() {
     catalog.offers(
         category("slf-kl-stadt", "Stadt", letter("B", "Berlin", "Bonn", "Bremen")),

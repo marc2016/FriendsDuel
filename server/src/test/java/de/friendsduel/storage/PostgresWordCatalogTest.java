@@ -144,6 +144,34 @@ class PostgresWordCatalogTest {
   }
 
   @Test
+  void aCategoryMadeInvalidIsCheckedOnlyOnceWhileThePacksAreNamedAgainAndAgain(CapturedOutput log) {
+    jdbc.sql(
+            "UPDATE word_categories"
+                + " SET content = jsonb_set(content, '{letters,0,letter}', '\"Q\"')"
+                + " WHERE id = 'slf-kl-stadt'")
+        .update();
+
+    catalog.packs();
+    catalog.allPacks();
+    catalog.packs();
+
+    assertThat(log.getAll().split("Word category slf-kl-stadt is left out", -1)).hasSize(2);
+  }
+
+  @Test
+  void aCategoryMadeInvalidAfterThePacksWereNamedIsNoLongerCounted() {
+    assertThat(catalog.packs()).contains(new WordPack("klassiker", "Klassiker", 7));
+
+    jdbc.sql(
+            "UPDATE word_categories"
+                + " SET content = jsonb_set(content, '{letters,0,letter}', '\"Q\"')"
+                + " WHERE id = 'slf-kl-stadt'")
+        .update();
+
+    assertThat(catalog.packs()).contains(new WordPack("klassiker", "Klassiker", 6));
+  }
+
+  @Test
   void allReviewedStartCategoriesAreValid(CapturedOutput log) {
     assertThat(catalog.packs().stream().mapToInt(WordPack::selectableCategories).sum())
         .isEqualTo(21);

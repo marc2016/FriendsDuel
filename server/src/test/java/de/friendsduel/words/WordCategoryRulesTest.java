@@ -11,6 +11,18 @@ import org.junit.jupiter.api.Test;
 class WordCategoryRulesTest {
 
   @Test
+  void bWith3EntriesIsPlayableButDWith2EntriesAndTheUnlistedFAreNot() {
+    var category =
+        categoryWith(
+            "Stadt",
+            List.of(letter("B", "Berlin", "Bonn", "Bremen"), letter("D", "Dresden", "Düren")));
+
+    assertThat(WordCategoryRules.isPlayable(category, "B")).isTrue();
+    assertThat(WordCategoryRules.isPlayable(category, "D")).isFalse();
+    assertThat(WordCategoryRules.isPlayable(category, "F")).isFalse();
+  }
+
+  @Test
   void aCategoryWithoutANameIsInvalid() {
     var category = categoryWith("", List.of(letter("B", "Berlin", "Bonn", "Bremen")));
 

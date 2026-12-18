@@ -1,7 +1,7 @@
 import type { WordRoundView } from '@/generated/messages'
 import { TEAM_COLOURS } from '@/lib/teamColours'
 import { cn } from '@/lib/utils'
-import { pointsOfBothTeams } from '@/rounds/majorityGame/teamNames'
+import { pointsOfBothTeams } from '@/rounds/wordRound/teamPoints'
 
 export function TurnResult({ view }: { view: WordRoundView }) {
   return (

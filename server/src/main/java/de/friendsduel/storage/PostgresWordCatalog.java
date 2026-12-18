@@ -17,6 +17,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Random;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.random.RandomGenerator;
 import java.util.stream.Collectors;
 import org.slf4j.Logger;
@@ -39,6 +40,7 @@ class PostgresWordCatalog implements WordCatalog {
   private final JsonMapper json;
   private final Clock clock;
   private final RandomGenerator random;
+  private final Map<StoredCategory, Boolean> selectableByVersion = new ConcurrentHashMap<>();
 
   @Autowired
   PostgresWordCatalog(JdbcClient jdbc, JsonMapper json, Clock clock) {
@@ -61,8 +63,20 @@ class PostgresWordCatalog implements WordCatalog {
   @Override
   public List<WordPack> allPacks() {
     Map<String, Long> selectableByPack =
-        selectableCandidates().stream()
-            .collect(Collectors.groupingBy(Candidate::group, Collectors.counting()));
+        jdbc
+            .sql(
+                """
+                SELECT id, pack, md5(content::text) AS content_hash
+                FROM word_categories
+                WHERE enabled
+                """)
+            .query((row, number) ->
+                new StoredCategory(
+                    row.getString("id"), row.getString("pack"), row.getString("content_hash")))
+            .list()
+            .stream()
+            .filter(this::isSelectable)
+            .collect(Collectors.groupingBy(StoredCategory::pack, Collectors.counting()));
     return jdbc.sql("SELECT id, name FROM word_packs ORDER BY position")
         .query((row, number) ->
             new WordPack(
@@ -126,6 +140,22 @@ class PostgresWordCatalog implements WordCatalog {
         .toList();
   }
 
+  // Every room view asks for the packs, so a category's content is read and checked only once
+  // for each version of it rather than on every view.
+  private boolean isSelectable(StoredCategory stored) {
+    return selectableByVersion.computeIfAbsent(stored, this::readAndCheck);
+  }
+
+  private boolean readAndCheck(StoredCategory stored) {
+    return jdbc.sql("SELECT content::text AS content FROM word_categories WHERE id = ?")
+        .param(stored.id())
+        .query((row, number) -> row.getString("content"))
+        .optional()
+        .flatMap(content -> readable(stored.id(), stored.pack(), content))
+        .filter(PostgresWordCatalog::isValid)
+        .isPresent();
+  }
+
   private Optional<WordCategory> readable(String id, String pack, String content) {
     try {
       Content read = json.readValue(content, Content.class);
@@ -147,6 +177,8 @@ class PostgresWordCatalog implements WordCatalog {
     }
     return violations.isEmpty();
   }
+
+  private record StoredCategory(String id, String pack, String contentHash) {}
 
   private record Content(String name, String description, List<Letter> letters) {}
 }

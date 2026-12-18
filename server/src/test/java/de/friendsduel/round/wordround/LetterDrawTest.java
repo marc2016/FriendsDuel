@@ -51,6 +51,11 @@ class LetterDrawTest {
         .doesNotHaveDuplicates();
   }
 
+  @Test
+  void withoutCategoriesNoLetterIsDrawn() {
+    assertThat(LetterDraw.drawn(List.of(), 3, 1)).isEmpty();
+  }
+
   private static Letter[] everyLetterOfTheAlphabet() {
     return "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
         .chars()

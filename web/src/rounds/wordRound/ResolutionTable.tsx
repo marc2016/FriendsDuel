@@ -1,7 +1,7 @@
 import type { WordRoundView } from '@/generated/messages'
 import { TEAM_COLOURS } from '@/lib/teamColours'
 import { cn } from '@/lib/utils'
-import { pointsOfBothTeams } from '@/rounds/majorityGame/teamNames'
+import { pointsOfBothTeams } from '@/rounds/wordRound/teamPoints'
 import { WordCell } from '@/rounds/wordRound/WordCell'
 import { letterSpacingFor, textSizeFor } from '@/rounds/wordRound/textSize'
 import { useLatestEffect } from '@/rounds/wordRound/wordRoundEffects'

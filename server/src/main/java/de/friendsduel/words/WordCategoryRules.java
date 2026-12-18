@@ -12,14 +12,20 @@ import java.util.stream.Stream;
 
 public final class WordCategoryRules {
 
-  private static final Set<String> LETTERS =
-      Set.of(
+  public static final List<String> ALLOWED_LETTERS =
+      List.of(
           "A", "B", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "R", "S", "T",
           "U", "V", "W", "Z");
   private static final int MIN_ENTRIES = 3;
   private static final Set<String> DIFFICULTIES = Set.of("leicht", "mittel", "schwer", "zu wenig");
 
   private WordCategoryRules() {}
+
+  public static boolean isPlayable(WordCategory category, String letter) {
+    return category.letters().stream()
+        .anyMatch(
+            listed -> listed.letter().equals(letter) && listed.entries().size() >= MIN_ENTRIES);
+  }
 
   public static List<String> violationsOf(WordCategory category) {
     List<String> violations = new ArrayList<>();
@@ -44,7 +50,7 @@ public final class WordCategoryRules {
 
   private static List<String> violationsOf(Letter letter) {
     List<String> violations = new ArrayList<>();
-    if (!LETTERS.contains(letter.letter())) {
+    if (!ALLOWED_LETTERS.contains(letter.letter())) {
       violations.add(
           "Den Buchstaben %s gibt es nicht, erlaubt sind A bis Z ohne C, Q, X und Y."
               .formatted(letter.letter()));

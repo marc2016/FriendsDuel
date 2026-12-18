@@ -32,9 +32,9 @@ them only for questions, reviews and other work that changes nothing.
 1. **Look before you start.** Search the open issues for the task:
    `gh api -X GET search/issues -f q='repo:marc2016/FriendsDuel is:issue is:open <words>'`
    or list them with `gh api 'repos/marc2016/FriendsDuel/issues?state=open&per_page=100'`.
-2. **If someone already works on it** (label `status: in progress` or `status: in review`),
-   stop and tell the user who is assigned and which branch or pull request is linked. Do not
-   work on it in parallel unless the user says so.
+2. **If someone already works on it** (label `status: in progress` or `status: in review`,
+   or anyone assigned, whatever the label says), stop and tell the user who is assigned and
+   which branch or pull request is linked. Do not work on it in parallel unless the user says so.
 3. **If no issue exists, create one** with a short English title, a sentence or two on
    what and why, an area label and `status: open`.
 4. **Mark it as in progress** when you start: replace `status: open` with

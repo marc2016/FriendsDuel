@@ -30,7 +30,7 @@ export function RoomAccountField({
           className="settings-menu fixed inset-0 z-50 mx-auto flex w-full max-w-md flex-col gap-4 overflow-y-auto bg-background px-4 py-6 text-foreground"
         >
           <div className="flex items-center justify-between gap-2">
-            <Dialog.Title className="font-display text-3xl tracking-wide uppercase">
+            <Dialog.Title className="min-w-0 font-display text-2xl tracking-wide uppercase min-[400px]:text-3xl">
               Konto
             </Dialog.Title>
             <Dialog.Close asChild>

@@ -15,7 +15,7 @@ export function MajorityGameSpectatorView({ content }: SpectatorViewProps) {
   }
   return (
     <div className="relative flex h-full w-full flex-col gap-[2cqmin] overflow-hidden p-[2cqmin]">
-      <p className="text-[2.4cqmin] font-semibold tracking-[0.2em] text-muted-foreground uppercase">
+      <p className="stage-caption text-[3cqmin] font-semibold tracking-[0.2em] text-muted-foreground uppercase">
         Frage {view.questionNumber} von {view.questionCount}
       </p>
       <h2 className="panel line-clamp-3 shrink-0 rounded-[2cqmin] px-[3cqmin] py-[1.4cqmin] text-center font-display text-[5.6cqmin] leading-[1.15] wrap-anywhere text-foreground">

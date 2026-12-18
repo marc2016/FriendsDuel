@@ -13,7 +13,7 @@ import { INTRO_CLOSING_MILLIS } from './introTimeline'
 export const SCENE_WIDTH = 400
 export const SCENE_HEIGHT = 225
 
-const FONT = "'Press Start 2P', monospace"
+const FONT = "'Pixel Arcade', monospace"
 const CARPET_FLOOR = 178
 const CARPET_START = 96
 const DOOR_X = 330

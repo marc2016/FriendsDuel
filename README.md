@@ -6,7 +6,7 @@
 
 ## Was FriendsDuel kann
 
-- **Sechs Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich? und Stadt, Land, Fluss, dazu Filmplakate, wenn ein TMDB-Schlüssel eingerichtet ist.
+- **Sieben Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich?, Zeichnen & Raten und Stadt, Land, Fluss, dazu Filmplakate, wenn ein TMDB-Schlüssel eingerichtet ist.
 - **Tausende Inhalte dabei:** 400 Umfragen, 586 Mehrheitsfragen, 806 Schätzfragen, 461 Wortpaare, 1.030 Begriffe und 3.369 Antworten für Stadt, Land, Fluss, auf Deutsch und geprüft. Noch nie gestellte Fragen kommen zuerst dran.
 - **Am Tisch oder online:** Ein Fernseher zeigt das Spiel groß, die Handys sind Buzzer und Eingabe. Oder jeder spielt an seinem eigenen Gerät.
 - **Ein Abend nach Wunsch:** Der Raum-Admin stellt eine Playlist aus Runden zusammen, jede mit eigenen Einstellungen und einem Punkte-Multiplikator von ×1 bis ×5.
@@ -143,6 +143,24 @@ Jeder bekommt einen geheimen Begriff, eine Person, Figur, ein Tier oder ein Ding
 </p>
 
 ![Auflösung auf dem Fernseher: alle Begriffe mit den Punkten jedes Spielers](docs/screenshots/tv-werbinich-aufloesung.png)
+
+### Zeichnen & Raten
+
+Einer zeichnet auf seinem Handy, die anderen raten: Tiere, Dinge, Essen, Berufe, Orte und Redewendungen aus über 600 Begriffen.
+
+- Die Teams zeichnen abwechselnd, im Team reihum. Nur der Zeichner sieht den Begriff und darf ihn einmal tauschen.
+- Jeder Strich erscheint sofort auf allen Handys und dem Fernseher.
+- Zuerst rät nur das eigene Team, nach 30 Sekunden darf das andere Team stehlen. Je schneller richtig geraten wird, desto mehr Punkte.
+- Falsche Tipps sehen alle, bei knappen Tipps steht nur „ist nah dran“.
+
+![Zeichnen & Raten auf dem Fernseher: Annas Zeichnung groß, daneben die Tipps](docs/screenshots/tv-drawing.png)
+
+<p>
+  <img src="docs/screenshots/phone-drawing-pad.png" alt="Handy der Zeichnerin: Begriff, Zeichenfläche, Farben, Radierer" width="250">
+  <img src="docs/screenshots/phone-drawing-guess.png" alt="Handy eines Ratenden: die Zeichnung, die Tipps und das Feld für den Tipp" width="250">
+</p>
+
+![Auflösung auf dem Fernseher: der Begriff, wer ihn erraten hat und die Punkte](docs/screenshots/tv-drawing-reveal.png)
 
 ### Stadt, Land, Fluss
 

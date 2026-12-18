@@ -6,8 +6,8 @@
 
 ## Was FriendsDuel kann
 
-- **Fünf Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover und Wer bin ich?, dazu Filmplakate, wenn ein TMDB-Schlüssel eingerichtet ist.
-- **Tausende Inhalte dabei:** 400 Umfragen, 586 Mehrheitsfragen, 806 Schätzfragen, 461 Wortpaare und 1.030 Begriffe, auf Deutsch und geprüft. Noch nie gestellte Fragen kommen zuerst dran.
+- **Sechs Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich? und Stadt, Land, Fluss, dazu Filmplakate, wenn ein TMDB-Schlüssel eingerichtet ist.
+- **Tausende Inhalte dabei:** 400 Umfragen, 586 Mehrheitsfragen, 806 Schätzfragen, 461 Wortpaare, 1.030 Begriffe und 3.369 Antworten für Stadt, Land, Fluss, auf Deutsch und geprüft. Noch nie gestellte Fragen kommen zuerst dran.
 - **Am Tisch oder online:** Ein Fernseher zeigt das Spiel groß, die Handys sind Buzzer und Eingabe. Oder jeder spielt an seinem eigenen Gerät.
 - **Ein Abend nach Wunsch:** Der Raum-Admin stellt eine Playlist aus Runden zusammen, jede mit eigenen Einstellungen und einem Punkte-Multiplikator von ×1 bis ×5.
 - **Eigene Figuren:** Jeder baut sich eine Pixel-Figur, die im Spiel für ihr Team auf der Bühne steht.
@@ -143,6 +143,22 @@ Jeder bekommt einen geheimen Begriff, eine Person, Figur, ein Tier oder ein Ding
 </p>
 
 ![Auflösung auf dem Fernseher: alle Begriffe mit den Punkten jedes Spielers](docs/screenshots/tv-werbinich-aufloesung.png)
+
+### Stadt, Land, Fluss
+
+Ein Buchstabe wird gezogen, jeder füllt auf dem Handy seine Kategorien aus: Stadt, Land, Fluss, Tier, Beruf und viele mehr aus vier Themenpaketen.
+
+- Wer alle Felder ausgefüllt hat, drückt „Stopp“, dann bleiben allen noch 10 Sekunden.
+- Bekannte Antworten erkennt das Spiel selbst, auch mit kleinen Tippfehlern. Unbekannte Wörter kann jeder anzweifeln, dann stimmen alle mit Daumen hoch oder runter ab.
+- Eine Antwort, die sonst keiner hat, bringt 10 Punkte, eine doppelte 5, die einzige gültige der Kategorie 20.
+- Nach dem Schreiben zeigt der Fernseher alle Antworten nebeneinander, dazu wahrscheinliche Antworten, auf die niemand gekommen ist.
+
+![Stadt, Land, Fluss auf dem Fernseher: alle Antworten zum Buchstaben, ein angezweifeltes Wort wird geprüft](docs/screenshots/tv-stadtlandfluss-pruefen.png)
+
+<p>
+  <img src="docs/screenshots/phone-stadtlandfluss-schreiben.png" alt="Handy beim Schreiben: der Buchstabe, die Kategorien und der Stopp-Knopf" width="250">
+  <img src="docs/screenshots/phone-stadtlandfluss-pruefen.png" alt="Handy beim Prüfen: ein angezweifeltes Wort mit Daumen hoch und runter" width="250">
+</p>
 
 ### Filmplakate
 

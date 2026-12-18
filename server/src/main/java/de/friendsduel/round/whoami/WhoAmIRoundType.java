@@ -28,6 +28,7 @@ import de.friendsduel.round.whoami.WhoAmIPhase.Over;
 import de.friendsduel.round.whoami.WhoAmIPhase.Revealing;
 import de.friendsduel.round.whoami.WhoAmIPhase.Voting;
 import de.friendsduel.whoami.WhoAmICatalog;
+import de.friendsduel.whoami.WhoAmIPack;
 import de.friendsduel.whoami.WhoAmITerm;
 import java.time.Duration;
 import java.time.Instant;
@@ -74,7 +75,7 @@ class WhoAmIRoundType implements RoundType<WhoAmISettings, WhoAmI> {
 
   @Override
   public WhoAmISettings defaultSettings() {
-    return new WhoAmISettings(null, 5, 60, 20, 15, 5, 3);
+    return new WhoAmISettings(null, null, 5, 60, 20, 15, 5, 3);
   }
 
   @Override
@@ -84,9 +85,16 @@ class WhoAmIRoundType implements RoundType<WhoAmISettings, WhoAmI> {
 
   @Override
   public void checkSettings(WhoAmISettings settings) {
-    if (settings.pack() != null
-        && catalog.allPacks().stream().noneMatch(pack -> pack.id().equals(settings.pack()))) {
-      throw new RejectionException("Dieses Paket gibt es im Katalog nicht.");
+    if (settings.pack() == null) {
+      return;
+    }
+    WhoAmIPack pack =
+        catalog.allPacks().stream()
+            .filter(known -> known.id().equals(settings.pack()))
+            .findFirst()
+            .orElseThrow(() -> new RejectionException("Dieses Paket gibt es im Katalog nicht."));
+    if (!pack.name().equals(settings.packName())) {
+      throw new RejectionException("Dieses Paket gibt es nicht.");
     }
   }
 
@@ -179,6 +187,8 @@ class WhoAmIRoundType implements RoundType<WhoAmISettings, WhoAmI> {
       case Asking asking -> revealedIfTooFewRemain(without, left.at());
       case Voting voting when voting.player().equals(player) ->
           nextTurn(discarded(without, voting), player, left.at());
+      case Voting voting when without.remaining() < 2 ->
+          revealed(discarded(without, voting), left.at());
       case Voting voting -> evaluatedOnceComplete(without, voting.without(player), left.at());
       case Revealing revealing -> RoundStep.withoutEffects(without);
       case Over over -> RoundStep.withoutEffects(state);

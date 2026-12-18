@@ -8,7 +8,7 @@ import { Vote } from '@/rounds/whoAmI/Vote'
 
 export function WhoAmIPhoneView({ content, allowedActions, act, problem }: PhoneViewProps) {
   const view = content as WhoAmIView
-  const own = view.players.find((player) => player.term === null)
+  const own = view.players.find((player) => player.nickname === view.you)
   const atTurn = view.players.find((player) => player.nickname === view.turn?.player)
   const othersHistory = atTurn && atTurn !== own ? view.histories[atTurn.nickname] : undefined
   return (

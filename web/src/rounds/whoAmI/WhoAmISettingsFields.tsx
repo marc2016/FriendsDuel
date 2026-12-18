@@ -28,7 +28,10 @@ export function WhoAmISettingsFields({
         <NativeSelect
           id={`${idPrefix}-pack`}
           value={whoAmISettings.pack ?? ''}
-          onChange={(event) => onChange({ ...settings, pack: event.target.value || null })}
+          onChange={(event) => {
+            const chosen = packs.find((offered) => offered.id === event.target.value)
+            onChange({ ...settings, pack: chosen?.id ?? null, packName: chosen?.name ?? null })
+          }}
         >
           <option value="">Alle Pakete</option>
           {packs.map((offered) => (

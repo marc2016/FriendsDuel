@@ -9,7 +9,8 @@ import org.junit.jupiter.api.Test;
 
 class WhoAmIScoringTest {
 
-  private static final WhoAmISettings DEFAULTS = new WhoAmISettings(null, 5, 60, 20, 15, 5, 3);
+  private static final WhoAmISettings DEFAULTS =
+      new WhoAmISettings(null, null, 5, 60, 20, 15, 5, 3);
 
   @Test
   void aRightGuessAfter2QuestionsUsedBrings5Plus3Times3Points() {

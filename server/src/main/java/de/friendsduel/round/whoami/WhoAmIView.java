@@ -13,6 +13,7 @@ import java.util.stream.Collectors;
 import org.jspecify.annotations.Nullable;
 
 public record WhoAmIView(
+    @Nullable String you,
     List<WhoAmIPlayerView> players,
     @Nullable WhoAmITurn turn,
     @Nullable WhoAmIVote ownVote,
@@ -44,6 +45,7 @@ public record WhoAmIView(
 
   static WhoAmIView of(WhoAmI round, Viewer viewer) {
     return new WhoAmIView(
+        youOf(round, viewer),
         round.participants().stream()
             .map(player ->
                 new WhoAmIPlayerView(
@@ -88,6 +90,14 @@ public record WhoAmIView(
             || player.status() == WhoAmIStatus.GUESSED
             || viewer instanceof Viewer.Player other && !other.nickname().equals(player.nickname());
     return visible ? player.term() : null;
+  }
+
+  private static @Nullable String youOf(WhoAmI round, Viewer viewer) {
+    return viewer instanceof Viewer.Player player
+            && round.participants().stream()
+                .anyMatch(participant -> participant.nickname().equals(player.nickname()))
+        ? player.nickname().value()
+        : null;
   }
 
   private static @Nullable WhoAmIVote ownVoteOf(WhoAmI round, Viewer viewer) {

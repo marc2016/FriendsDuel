@@ -4,6 +4,7 @@ import type { WhoAmIView } from '@/generated/messages'
 import { WhoAmIPhoneView } from './WhoAmIPhoneView'
 
 const ANNA_AT_TURN: WhoAmIView = {
+  you: 'Anna',
   players: [
     {
       nickname: 'Anna',
@@ -71,6 +72,7 @@ const ANNA_AT_TURN: WhoAmIView = {
 
 const BEN_VOTING: WhoAmIView = {
   ...ANNA_AT_TURN,
+  you: 'Ben',
   players: [
     {
       nickname: 'Anna',
@@ -362,5 +364,32 @@ describe('WhoAmIPhoneView', () => {
 
     const vote = screen.getByRole('region', { name: 'Abstimmung' })
     expect(within(vote).getByText('Ist es ‚Mutti‘?')).toBeVisible()
+  })
+
+  it('still shows Carla her own question history once she has guessed her term', () => {
+    const carlaGuessed: WhoAmIView = {
+      ...ANNA_AT_TURN,
+      you: 'Carla',
+      players: ANNA_AT_TURN.players.map((player) =>
+        player.nickname === 'Carla' ? { ...player, status: 'GUESSED', points: 20 } : player,
+      ),
+      histories: {
+        ...ANNA_AT_TURN.histories,
+        Carla: [
+          {
+            kind: 'GUESS',
+            text: 'Pumuckl',
+            answer: null,
+            counts: null,
+            correct: true,
+          },
+        ],
+      },
+    }
+    render(<WhoAmIPhoneView content={carlaGuessed} allowedActions={[]} act={vi.fn()} />)
+
+    expect(textsIn(screen.getByRole('list', { name: 'Dein Frageverlauf' }))).toEqual([
+      'Tipp: Pumuckl – richtig',
+    ])
   })
 })

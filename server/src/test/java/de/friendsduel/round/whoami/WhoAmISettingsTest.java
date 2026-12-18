@@ -37,6 +37,7 @@ class WhoAmISettingsTest {
     assertThatThrownBy(() ->
             new WhoAmISettings(
                 null,
+                null,
                 questionsPerPlayer,
                 secondsPerTurn,
                 secondsToVote,
@@ -49,7 +50,7 @@ class WhoAmISettingsTest {
 
   @Test
   void noBasePointsTogetherWithNoPointsPerSpareQuestionAreRejected() {
-    assertThatThrownBy(() -> new WhoAmISettings(null, 5, 60, 20, 15, 0, 0))
+    assertThatThrownBy(() -> new WhoAmISettings(null, null, 5, 60, 20, 15, 0, 0))
         .isInstanceOf(RejectionException.class)
         .hasMessage("Ein richtiger Tipp muss Punkte bringen.");
   }

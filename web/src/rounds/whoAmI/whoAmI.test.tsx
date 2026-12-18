@@ -6,6 +6,7 @@ import { whoAmI } from './whoAmI'
 
 const defaults: WhoAmISettings = {
   pack: null,
+  packName: null,
   questionsPerPlayer: 5,
   secondsPerTurn: 60,
   secondsToVote: 20,
@@ -61,6 +62,7 @@ describe('whoAmI', () => {
     expect(
       whoAmI.summary({
         pack: 'tiere',
+        packName: 'Tierreich',
         questionsPerPlayer: 8,
         secondsPerTurn: 90,
         secondsToVote: 15,
@@ -68,7 +70,7 @@ describe('whoAmI', () => {
         basePoints: 10,
         pointsPerSpareQuestion: 2,
       }),
-    ).toBe('Paket „tiere“ · 8 Fragen · 90 s je Zug · max. 20 min · 10 + 2 je übrige Frage')
+    ).toBe('Tierreich · 8 Fragen · 90 s je Zug · max. 20 min · 10 + 2 je übrige Frage')
   })
 
   it('offers all packs and each of the 5 packs of the catalog by its name, starting with all packs', () => {
@@ -100,13 +102,17 @@ describe('whoAmI', () => {
       screen.getByRole('option', { name: 'Tierreich' }),
     )
 
-    expect(onChange).toHaveBeenCalledExactlyOnceWith({ ...defaults, pack: 'tiere' })
+    expect(onChange).toHaveBeenCalledExactlyOnceWith({
+      ...defaults,
+      pack: 'tiere',
+      packName: 'Tierreich',
+    })
   })
 
   it('passes on the settings without a pack once all packs are chosen again', async () => {
     const user = userEvent.setup()
     const onChange = vi.fn()
-    renderSettingsFields({ ...defaults, pack: 'tiere' }, onChange)
+    renderSettingsFields({ ...defaults, pack: 'tiere', packName: 'Tierreich' }, onChange)
 
     await user.selectOptions(
       screen.getByLabelText('Paket'),
@@ -117,7 +123,7 @@ describe('whoAmI', () => {
   })
 
   it('shows a pack without selectable terms with „(keine Begriffe)“ and keeps it chosen', () => {
-    renderSettingsFields({ ...defaults, pack: 'tiere' }, vi.fn(), {
+    renderSettingsFields({ ...defaults, pack: 'tiere', packName: 'Tierreich' }, vi.fn(), {
       packs: [{ id: 'tiere', name: 'Tierreich', hasTerms: false }],
     })
 

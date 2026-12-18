@@ -5,6 +5,7 @@ import org.jspecify.annotations.Nullable;
 
 public record WhoAmISettings(
     @Nullable String pack,
+    @Nullable String packName,
     int questionsPerPlayer,
     int secondsPerTurn,
     int secondsToVote,
@@ -13,6 +14,9 @@ public record WhoAmISettings(
     int pointsPerSpareQuestion) {
 
   public WhoAmISettings {
+    if (pack == null && packName != null) {
+      throw new RejectionException("Dieses Paket gibt es nicht.");
+    }
     requireBetween(
         questionsPerPlayer, 2, 15, "Die Zahl der Fragen je Spieler muss zwischen 2 und 15 liegen.");
     requireBetween(

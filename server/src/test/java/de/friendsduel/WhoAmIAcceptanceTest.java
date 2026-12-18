@@ -25,7 +25,7 @@ class WhoAmIAcceptanceTest {
   private static final JsonMapper JSON = JsonMapper.builder().build();
   private static final String DEFAULT_SETTINGS =
       """
-      {"pack":null,"questionsPerPlayer":5,"secondsPerTurn":60,"secondsToVote":20,
+      {"pack":null,"packName":null,"questionsPerPlayer":5,"secondsPerTurn":60,"secondsToVote":20,
        "maxMinutes":15,"basePoints":5,"pointsPerSpareQuestion":3}
       """;
 
@@ -87,7 +87,7 @@ class WhoAmIAcceptanceTest {
       anna.setPlaylistEntrySettings(
           0,
           """
-          {"pack":"tiere","questionsPerPlayer":8,"secondsPerTurn":90,"secondsToVote":15,
+          {"pack":"tiere","packName":"Tierreich","questionsPerPlayer":8,"secondsPerTurn":90,"secondsToVote":15,
            "maxMinutes":20,"basePoints":10,"pointsPerSpareQuestion":2}
           """);
       anna.nextView();
@@ -97,7 +97,7 @@ class WhoAmIAcceptanceTest {
           .isEqualTo(
               JSON.readTree(
                   """
-                  {"pack":"tiere","questionsPerPlayer":8,"secondsPerTurn":90,"secondsToVote":15,
+                  {"pack":"tiere","packName":"Tierreich","questionsPerPlayer":8,"secondsPerTurn":90,"secondsToVote":15,
                    "maxMinutes":20,"basePoints":10,"pointsPerSpareQuestion":2}
                   """));
       anna.startEvening();
@@ -155,7 +155,7 @@ class WhoAmIAcceptanceTest {
       anna.setPlaylistEntrySettings(
           0,
           """
-          {"pack":null,"questionsPerPlayer":%d,"secondsPerTurn":%d,"secondsToVote":%d,
+          {"pack":null,"packName":null,"questionsPerPlayer":%d,"secondsPerTurn":%d,"secondsToVote":%d,
            "maxMinutes":%d,"basePoints":%d,"pointsPerSpareQuestion":%d}
           """
               .formatted(
@@ -182,7 +182,7 @@ class WhoAmIAcceptanceTest {
       anna.setPlaylistEntrySettings(
           0,
           """
-          {"pack":"kochen","questionsPerPlayer":5,"secondsPerTurn":60,"secondsToVote":20,
+          {"pack":"kochen","packName":"Kochen","questionsPerPlayer":5,"secondsPerTurn":60,"secondsToVote":20,
            "maxMinutes":15,"basePoints":5,"pointsPerSpareQuestion":3}
           """);
 

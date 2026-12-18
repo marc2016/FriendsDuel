@@ -4,6 +4,7 @@ import type { WhoAmIEffectUnion, WhoAmIView } from '@/generated/messages'
 import { whoAmI } from './whoAmI'
 
 const ANNA_ASKED: WhoAmIView = {
+  you: null,
   players: [
     {
       nickname: 'Anna',

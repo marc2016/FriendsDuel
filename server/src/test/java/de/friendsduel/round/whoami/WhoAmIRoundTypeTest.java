@@ -78,7 +78,17 @@ class WhoAmIRoundTypeTest {
 
   @Test
   void aNewEntryStartsWithAllPacks5Questions60SecondsPerTurn20ToVote15MinutesAnd5Plus3Points() {
-    assertThat(whoAmI.defaultSettings()).isEqualTo(new WhoAmISettings(null, 5, 60, 20, 15, 5, 3));
+    assertThat(whoAmI.defaultSettings())
+        .isEqualTo(new WhoAmISettings(null, null, 5, 60, 20, 15, 5, 3));
+  }
+
+  @Test
+  void eachPlayersViewNamesThatPlayerAndNoOtherViewNamesAnyone() {
+    WhoAmI round = annaAngelaMerkelBenPinguinCarlaPumucklAndDirkToaster();
+
+    assertThat(whoAmI.viewFor(round, BEN_VIEWING).you()).isEqualTo("Ben");
+    assertThat(whoAmI.viewFor(round, SPECTATOR).you()).isNull();
+    assertThat(whoAmI.viewFor(round, FRITZ).you()).isNull();
   }
 
   @Test
@@ -86,9 +96,19 @@ class WhoAmIRoundTypeTest {
     catalog.names(new WhoAmIPack("tiere", "Tierreich", 190));
 
     assertThatThrownBy(
-            () -> whoAmI.checkSettings(new WhoAmISettings("kochen", 5, 60, 20, 15, 5, 3)))
+            () -> whoAmI.checkSettings(new WhoAmISettings("kochen", "Kochen", 5, 60, 20, 15, 5, 3)))
         .isInstanceOf(RejectionException.class)
         .hasMessage("Dieses Paket gibt es im Katalog nicht.");
+  }
+
+  @Test
+  void aPackWhoseNameDoesNotMatchTheCatalogIsRejected() {
+    catalog.names(new WhoAmIPack("tiere", "Tierreich", 190));
+
+    assertThatThrownBy(
+            () -> whoAmI.checkSettings(new WhoAmISettings("tiere", "Zoo", 5, 60, 20, 15, 5, 3)))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Dieses Paket gibt es nicht.");
   }
 
   @Test
@@ -108,7 +128,8 @@ class WhoAmIRoundTypeTest {
   void inARoundOfTierreichAnnaBenCarlaAndDirkEachHaveAnotherTermOfTierreichAllMarkedAsPlayed() {
     catalog.offers(Terms.PINGUIN, Terms.ELEFANT, Terms.GIRAFFE, Terms.EISBAER);
 
-    WhoAmI round = whoAmI.start(new WhoAmISettings("tiere", 5, 60, 20, 15, 5, 3), START);
+    WhoAmI round =
+        whoAmI.start(new WhoAmISettings("tiere", "Tierreich", 5, 60, 20, 15, 5, 3), START);
 
     assertThat(catalog.pickedPack).contains("tiere");
     assertThat(catalog.pickedCount).isEqualTo(4);
@@ -691,9 +712,13 @@ class WhoAmIRoundTypeTest {
     round = whoAmI.handle(round, new PlayerLeft(CARLA, at(11))).state();
     round = whoAmI.handle(round, new PlayerLeft(DIRK, at(12))).state();
 
-    round = whoAmI.handle(round, new PlayerLeft(BEN, at(13))).state();
+    RoundStep<WhoAmI> step = whoAmI.handle(round, new PlayerLeft(BEN, at(13)));
 
-    assertThat(whoAmI.viewFor(round, SPECTATOR).reveal()).isNotNull();
+    WhoAmIView view = whoAmI.viewFor(step.state(), SPECTATOR);
+    assertThat(view.reveal()).isNotNull();
+    assertThat(view.histories().get("Anna").getLast().answer()).isNull();
+    assertThat(step.effects())
+        .doesNotContain(new ForEveryone(new WhoAmIAnswered("Anna", WhoAmIAnswer.UNCLEAR)));
   }
 
   @Test

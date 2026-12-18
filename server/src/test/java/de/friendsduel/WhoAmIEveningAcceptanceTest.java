@@ -24,13 +24,13 @@ class WhoAmIEveningAcceptanceTest {
   private static final Duration REVEAL = Duration.ofSeconds(15);
   private static final String SHORT_TURNS =
       """
-      {"pack":null,"questionsPerPlayer":5,"secondsPerTurn":20,"secondsToVote":20,
+      {"pack":null,"packName":null,"questionsPerPlayer":5,"secondsPerTurn":20,"secondsToVote":20,
        "maxMinutes":30,"basePoints":5,"pointsPerSpareQuestion":3}
       """;
 
   private static final String MANY_QUESTIONS =
       """
-      {"pack":null,"questionsPerPlayer":15,"secondsPerTurn":60,"secondsToVote":20,
+      {"pack":null,"packName":null,"questionsPerPlayer":15,"secondsPerTurn":60,"secondsToVote":20,
        "maxMinutes":15,"basePoints":5,"pointsPerSpareQuestion":3}
       """;
 
@@ -338,6 +338,7 @@ class WhoAmIEveningAcceptanceTest {
           ben, view -> contentIn(view).path("turn").path("phase").asString().equals("VOTING"));
       ben.actInRound("SUGGEST", null, 0);
       carla.actInRound("SUGGEST", null, 1);
+      viewWhere(carla, view -> isAtTurn(view, "Carla"));
       guess(carla, "Carla", carlasTerm);
       viewWhere(screen, view -> isAtTurn(view, "Ben"));
       viewWhere(anna, view -> isAtTurn(view, "Ben"));

@@ -5,7 +5,7 @@ import { WhoAmISettingsFields } from '@/rounds/whoAmI/WhoAmISettingsFields'
 import { WhoAmISpectatorView } from '@/rounds/whoAmI/WhoAmISpectatorView'
 
 function summary({
-  pack,
+  packName,
   questionsPerPlayer,
   secondsPerTurn,
   maxMinutes,
@@ -13,7 +13,7 @@ function summary({
   pointsPerSpareQuestion,
 }: WhoAmISettings) {
   return [
-    pack === null ? 'alle Pakete' : `Paket „${pack}“`,
+    packName ?? 'alle Pakete',
     `${questionsPerPlayer} Fragen`,
     `${secondsPerTurn} s je Zug`,
     `max. ${maxMinutes} min`,

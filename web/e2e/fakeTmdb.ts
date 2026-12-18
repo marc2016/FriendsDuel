@@ -76,12 +76,12 @@ function answerDeezer(response: ServerResponse, url: URL) {
     deezerTracks.set(id, { artist, title })
     answerJson(response, { data: [deezerTrack(id)], total: 1 })
   } else if (/^\/track\/\d+$/.test(path)) {
+    // Songs of the catalog come with a track number of their own: every number has a preview.
     const id = Number(path.slice('/track/'.length))
-    if (deezerTracks.has(id)) {
-      answerJson(response, deezerTrack(id))
-    } else {
-      answerJson(response, { error: { type: 'DataException', message: 'no data', code: 800 } })
+    if (!deezerTracks.has(id)) {
+      deezerTracks.set(id, { artist: 'Deezer', title: `Track ${id}` })
     }
+    answerJson(response, deezerTrack(id))
   } else if (/^\/preview\/\d+\.mp3$/.test(path)) {
     void answerFile(response, new URL('preview.mp3', DEEZER_FILES), 'audio/mpeg')
   } else if (/^\/cover\/\d+\.jpg$/.test(path)) {

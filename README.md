@@ -7,7 +7,7 @@
 ## Was FriendsDuel kann
 
 - **Sechs Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich? und Stadt, Land, Fluss, dazu Filmplakate, wenn ein TMDB-Schlüssel eingerichtet ist, und das Musikquiz, wenn der Hauptadmin es einschaltet.
-- **Tausende Inhalte dabei:** 400 Umfragen, 586 Mehrheitsfragen, 806 Schätzfragen, 461 Wortpaare, 1.030 Begriffe und 3.369 Antworten für Stadt, Land, Fluss und 690 Lieder fürs Musikquiz, auf Deutsch und geprüft. Noch nie gestellte Fragen kommen zuerst dran.
+- **Tausende Inhalte dabei:** 400 Umfragen, 586 Mehrheitsfragen, 806 Schätzfragen, 461 Wortpaare, 1.030 Begriffe und 3.369 Antworten für Stadt, Land, Fluss und 683 Lieder fürs Musikquiz, auf Deutsch und geprüft. Noch nie gestellte Fragen kommen zuerst dran.
 - **Am Tisch oder online:** Ein Fernseher zeigt das Spiel groß, die Handys sind Buzzer und Eingabe. Oder jeder spielt an seinem eigenen Gerät.
 - **Ein Abend nach Wunsch:** Der Raum-Admin stellt eine Playlist aus Runden zusammen, jede mit eigenen Einstellungen und einem Punkte-Multiplikator von ×1 bis ×5.
 - **Eigene Figuren:** Jeder baut sich eine Pixel-Figur, die im Spiel für ihr Team auf der Bühne steht.
@@ -168,7 +168,7 @@ Ein Filmplakat erscheint erst verpixelt oder in Kacheln und wird nach und nach d
 
 Ein Lied läuft an, erst 2 Sekunden, dann 5, 10 und 20. Wer es erkennt, buzzert und tippt den Titel; je kürzer der Ausschnitt, desto mehr Punkte. Eine falsche Antwort sperrt den Spieler für dieses Lied.
 
-- 690 Lieder in sieben Paketen, von den 80ern bis heute, Deutsches, Schlager und Filmmusik, jeweils leicht, mittel oder schwer.
+- 683 Lieder in sieben Paketen, von den 80ern bis heute, Deutsches, Schlager und Filmmusik, jeweils leicht, mittel oder schwer.
 - Der Ton spielt auf jedem Handy oder nur am Fernseher; jedes Handy kann ihn auch selbst ausschalten.
 - Die Auflösung zeigt Titel, Interpret, Jahr und Cover und spielt die Hörprobe weiter.
 - Die Hörproben kommen von [Deezer](https://www.deezer.com), deshalb schaltet der Hauptadmin das Spiel erst ein (siehe [Betrieb](docs/betrieb.md#rundentyp-musikquiz)).

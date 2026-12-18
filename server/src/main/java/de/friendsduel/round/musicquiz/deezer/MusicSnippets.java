@@ -4,6 +4,7 @@ import de.friendsduel.music.Song;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -79,13 +80,15 @@ public class MusicSnippets {
   }
 
   private Optional<DeezerTrack> searched(Song song) {
+    var hits = new ArrayList<DeezerClient.SearchHit>();
     for (String query : TrackSearch.queriesFor(song)) {
-      Optional<DeezerTrack> meant = TrackSearch.meantAmong(deezer.search(query), song);
-      if (meant.isPresent()) {
-        DeezerTrack track = meant.get();
-        tracks.put(track.id(), new KnownTrack(track, clock.instant()));
-        return meant;
-      }
+      hits.addAll(deezer.search(query));
+    }
+    Optional<DeezerTrack> meant = TrackSearch.meantAmong(hits, song);
+    if (meant.isPresent()) {
+      DeezerTrack track = meant.get();
+      tracks.put(track.id(), new KnownTrack(track, clock.instant()));
+      return meant;
     }
     LOG.info("Deezer found no preview for song {}", song.id());
     return Optional.empty();

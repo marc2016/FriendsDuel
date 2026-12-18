@@ -23,7 +23,7 @@ import tools.jackson.databind.json.JsonMapper;
 class PostgresMusicCatalogTest {
 
   private static final JsonMapper JSON = JsonMapper.builder().build();
-  private static final int START_SONGS = 690;
+  private static final int START_SONGS = 683;
 
   private final TestDatabase database = TestDatabase.createFresh();
   private final JdbcClient jdbc = JdbcClient.create(database.migratedDataSource());
@@ -40,12 +40,12 @@ class PostgresMusicCatalogTest {
                 .query((row, number) -> entry(row.getString(1), row.getInt(2)))
                 .list())
         .containsExactlyInAnyOrder(
-            entry("achtziger", 153),
+            entry("achtziger", 152),
             entry("neunziger", 106),
             entry("zweitausender", 108),
-            entry("deutsch", 90),
-            entry("schlager-party", 64),
-            entry("film-serie", 71),
+            entry("deutsch", 88),
+            entry("schlager-party", 62),
+            entry("film-serie", 69),
             entry("klassiker", 98));
     assertThat(
             jdbc.sql(
@@ -71,12 +71,12 @@ class PostgresMusicCatalogTest {
   void allStartSongsAreValidAndThePacksAreNamedInTheirOrder(CapturedOutput log) {
     assertThat(catalog().packs())
         .containsExactly(
-            new MusicPack("achtziger", "Hits der 80er", 153),
+            new MusicPack("achtziger", "Hits der 80er", 152),
             new MusicPack("neunziger", "Hits der 90er", 106),
             new MusicPack("zweitausender", "Hits der 2000er & 2010er", 108),
-            new MusicPack("deutsch", "Deutsche Hits", 90),
-            new MusicPack("schlager-party", "Schlager & Party", 64),
-            new MusicPack("film-serie", "Film- & Serienmusik", 71),
+            new MusicPack("deutsch", "Deutsche Hits", 88),
+            new MusicPack("schlager-party", "Schlager & Party", 62),
+            new MusicPack("film-serie", "Film- & Serienmusik", 69),
             new MusicPack("klassiker", "Klassiker der 50er bis 70er", 98));
     assertThat(log).doesNotContain("breaks the rules");
   }
@@ -113,7 +113,7 @@ class PostgresMusicCatalogTest {
   void aSongWithoutTrackIdAndSearchIsInvalidAndLeftOut(CapturedOutput log) {
     jdbc.sql(
             """
-            UPDATE music_songs SET content = content - 'search'
+            UPDATE music_songs SET content = content - 'search', deezer_track_id = NULL
             WHERE id = 'mus-90-0001'
             """)
         .update();
@@ -141,9 +141,9 @@ class PostgresMusicCatalogTest {
           assertThat(song.pack()).isEqualTo("achtziger");
           assertThat(song.difficulty()).isEqualTo("schwer");
         });
-    assertThat(hard.subList((int) hardOnes, 153))
+    assertThat(hard.subList((int) hardOnes, 152))
         .allSatisfy(song -> assertThat(song.pack()).isEqualTo("achtziger"));
-    assertThat(hard.get(153).difficulty()).isEqualTo("schwer");
+    assertThat(hard.get(152).difficulty()).isEqualTo("schwer");
     assertThat(hard).hasSize(START_SONGS).doesNotHaveDuplicates();
   }
 
@@ -154,7 +154,7 @@ class PostgresMusicCatalogTest {
     time.advanceBy(Duration.ofMinutes(1));
     catalog.markPlayed("mus-sp-0001");
 
-    List<Song> all = catalog().pick(Optional.of("schlager-party"), Optional.empty(), 64, Set.of());
+    List<Song> all = catalog().pick(Optional.of("schlager-party"), Optional.empty(), 62, Set.of());
 
     assertThat(all.getLast().id()).isEqualTo("mus-sp-0001");
     assertThat(
@@ -170,13 +170,13 @@ class PostgresMusicCatalogTest {
     var catalog = catalog();
     catalog.markPreviewMissing("mus-sp-0002");
 
-    assertThat(catalog().pick(Optional.of("schlager-party"), Optional.empty(), 64, Set.of()))
+    assertThat(catalog().pick(Optional.of("schlager-party"), Optional.empty(), 62, Set.of()))
         .extracting(Song::id)
         .doesNotContain("mus-sp-0002");
 
     time.advanceBy(Duration.ofDays(31));
 
-    assertThat(catalog().pick(Optional.of("schlager-party"), Optional.empty(), 64, Set.of()))
+    assertThat(catalog().pick(Optional.of("schlager-party"), Optional.empty(), 62, Set.of()))
         .extracting(Song::id)
         .contains("mus-sp-0002");
     assertThat(
@@ -188,10 +188,11 @@ class PostgresMusicCatalogTest {
 
   @Test
   void aTrackFoundBySearchIsKept() {
+    jdbc.sql("UPDATE music_songs SET deezer_track_id = NULL WHERE id = 'mus-de-0001'").update();
     catalog().rememberDeezerTrack("mus-de-0001", 4242);
 
     Song song =
-        catalog().pick(Optional.of("deutsch"), Optional.empty(), 90, Set.of()).stream()
+        catalog().pick(Optional.of("deutsch"), Optional.empty(), 88, Set.of()).stream()
             .filter(picked -> picked.id().equals("mus-de-0001"))
             .findFirst()
             .orElseThrow();

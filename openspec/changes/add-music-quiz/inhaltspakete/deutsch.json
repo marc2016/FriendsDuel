@@ -19,23 +19,8 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 3786206112,
         "search": "artist:\"Nena\" track:\"99 Luftballons\""
-      }
-    },
-    {
-      "id": "mus-de-0002",
-      "title": "Irgendwie, irgendwo, irgendwann",
-      "artist": "Nena",
-      "year": 1984,
-      "difficulty": "mittel",
-      "acceptedTitles": [],
-      "acceptedArtists": [],
-      "confusions": [],
-      "source": {
-        "provider": "deezer",
-        "trackId": null,
-        "search": "artist:\"Nena\" track:\"Irgendwie, irgendwo, irgendwann\""
       }
     },
     {
@@ -49,7 +34,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 3786035262,
         "search": "artist:\"Nena\" track:\"Nur geträumt\""
       }
     },
@@ -67,7 +52,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 1222024912,
         "search": "artist:\"Peter Schilling\" track:\"Major Tom (völlig losgelöst)\""
       }
     },
@@ -84,27 +69,8 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 2531310,
         "search": "artist:\"Trio\" track:\"Da Da Da ich lieb dich nicht du liebst mich nicht aha aha aha\""
-      }
-    },
-    {
-      "id": "mus-de-0006",
-      "title": "Skandal im Sperrbezirk",
-      "artist": "Spider Murphy Gang",
-      "year": 1981,
-      "difficulty": "mittel",
-      "acceptedTitles": [
-        "Rosi"
-      ],
-      "acceptedArtists": [],
-      "confusions": [
-        "Skandal um Rosi"
-      ],
-      "source": {
-        "provider": "deezer",
-        "trackId": null,
-        "search": "artist:\"Spider Murphy Gang\" track:\"Skandal im Sperrbezirk\""
       }
     },
     {
@@ -118,7 +84,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 5336565,
         "search": "artist:\"Markus\" track:\"Ich will Spaß\""
       }
     },
@@ -133,7 +99,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 65461711,
         "search": "artist:\"Hubert Kah\" track:\"Sternenhimmel\""
       }
     },
@@ -150,7 +116,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 139898623,
         "search": "artist:\"Falco\" track:\"Rock Me Amadeus\""
       }
     },
@@ -167,7 +133,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 122363984,
         "search": "artist:\"Falco\" track:\"Der Kommissar\""
       }
     },
@@ -186,7 +152,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 14841382,
         "search": "artist:\"DÖF\" track:\"Codo\""
       }
     },
@@ -203,7 +169,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 6417948,
         "search": "artist:\"Geier Sturzflug\" track:\"Bruttosozialprodukt\""
       }
     },
@@ -218,7 +184,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 594253182,
         "search": "artist:\"Grauzone\" track:\"Eisbär\""
       }
     },
@@ -235,7 +201,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 1140801,
         "search": "artist:\"Extrabreit\" track:\"Hurra, hurra, die Schule brennt\""
       }
     },
@@ -252,7 +218,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 3159913,
         "search": "artist:\"Herbert Grönemeyer\" track:\"Männer\""
       }
     },
@@ -269,7 +235,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 3159923,
         "search": "artist:\"Herbert Grönemeyer\" track:\"Bochum\""
       }
     },
@@ -286,7 +252,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 3159895,
         "search": "artist:\"Herbert Grönemeyer\" track:\"Mensch\""
       }
     },
@@ -301,7 +267,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 2921903151,
         "search": "artist:\"Udo Lindenberg\" track:\"Sonderzug nach Pankow\""
       }
     },
@@ -318,7 +284,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 620272332,
         "search": "artist:\"Udo Lindenberg\" track:\"Hinterm Horizont\""
       }
     },
@@ -335,7 +301,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 15495176,
         "search": "artist:\"Puhdys\" track:\"Alt wie ein Baum\""
       }
     },
@@ -354,7 +320,7 @@
       ],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 987947,
         "search": "artist:\"Karat\" track:\"Über sieben Brücken musst du gehn\""
       }
     },
@@ -369,7 +335,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 3297738,
         "search": "artist:\"Reinhard Mey\" track:\"Über den Wolken\""
       }
     },
@@ -388,7 +354,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 142393383,
         "search": "artist:\"Die Toten Hosen\" track:\"Tage wie diese\""
       }
     },
@@ -405,7 +371,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 142393465,
         "search": "artist:\"Die Toten Hosen\" track:\"Hier kommt Alex\""
       }
     },
@@ -422,7 +388,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 1006163552,
         "search": "artist:\"Die Ärzte\" track:\"Schrei nach Liebe\""
       }
     },
@@ -439,7 +405,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 1095340122,
         "search": "artist:\"Die Ärzte\" track:\"Westerland\""
       }
     },
@@ -456,7 +422,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 1006111382,
         "search": "artist:\"Die Ärzte\" track:\"Junge\""
       }
     },
@@ -475,7 +441,7 @@
       ],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 1006092782,
         "search": "artist:\"Die Ärzte\" track:\"Männer sind Schweine\""
       }
     },
@@ -492,7 +458,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 1095340722,
         "search": "artist:\"Die Ärzte\" track:\"Zu spät\""
       }
     },
@@ -507,7 +473,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 630595142,
         "search": "artist:\"Rammstein\" track:\"Du hast\""
       }
     },
@@ -522,7 +488,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 14381638,
         "search": "artist:\"Rammstein\" track:\"Sonne\""
       }
     },
@@ -537,7 +503,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 630595112,
         "search": "artist:\"Rammstein\" track:\"Engel\""
       }
     },
@@ -552,7 +518,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 2305250,
         "search": "artist:\"Echt\" track:\"Du trägst keine Liebe in dir\""
       }
     },
@@ -567,7 +533,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 1791078487,
         "search": "artist:\"Sportfreunde Stiller\" track:\"Ein Kompliment\""
       }
     },
@@ -584,7 +550,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 1791079027,
         "search": "artist:\"Sportfreunde Stiller\" track:\"'54, '74, '90, 2006\""
       }
     },
@@ -599,7 +565,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 1791088947,
         "search": "artist:\"Sportfreunde Stiller\" track:\"Applaus, Applaus\""
       }
     },
@@ -614,7 +580,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 2008975647,
         "search": "artist:\"Xavier Naidoo\" track:\"Dieser Weg\""
       }
     },
@@ -629,7 +595,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 2008975587,
         "search": "artist:\"Xavier Naidoo\" track:\"Sie sieht mich nicht\""
       }
     },
@@ -644,7 +610,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 2200206,
         "search": "artist:\"Peter Fox\" track:\"Haus am See\""
       }
     },
@@ -659,7 +625,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 2200204,
         "search": "artist:\"Peter Fox\" track:\"Alles neu\""
       }
     },
@@ -674,7 +640,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 2200205,
         "search": "artist:\"Peter Fox\" track:\"Schwarz zu Blau\""
       }
     },
@@ -693,7 +659,7 @@
       ],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 630374,
         "search": "artist:\"Münchener Freiheit\" track:\"Ohne dich (schlaf' ich heut' Nacht nicht ein)\""
       }
     },
@@ -710,7 +676,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 121926890,
         "search": "artist:\"Juli\" track:\"Perfekte Welle\""
       }
     },
@@ -725,7 +691,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 121926884,
         "search": "artist:\"Juli\" track:\"Geile Zeit\""
       }
     },
@@ -742,7 +708,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 1996274237,
         "search": "artist:\"Tokio Hotel\" track:\"Durch den Monsun\""
       }
     },
@@ -757,7 +723,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 5963860,
         "search": "artist:\"Tokio Hotel\" track:\"Schrei\""
       }
     },
@@ -772,7 +738,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 71688374,
         "search": "artist:\"Adel Tawil\" track:\"Lieder\""
       }
     },
@@ -787,7 +753,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 426347072,
         "search": "artist:\"Mark Forster\" track:\"Chöre\""
       }
     },
@@ -805,7 +771,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 78304784,
         "search": "artist:\"Mark Forster\" track:\"Au revoir\""
       }
     },
@@ -820,7 +786,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 105367892,
         "search": "artist:\"Mark Forster\" track:\"Bauch und Kopf\""
       }
     },
@@ -838,7 +804,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 598235542,
         "search": "artist:\"Sido\" track:\"Astronaut\""
       }
     },
@@ -855,7 +821,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 77045434,
         "search": "artist:\"Andreas Bourani\" track:\"Auf uns\""
       }
     },
@@ -870,7 +836,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 3782844882,
         "search": "artist:\"Cro\" track:\"Traum\""
       }
     },
@@ -885,7 +851,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 3786097162,
         "search": "artist:\"Cro\" track:\"Easy\""
       }
     },
@@ -900,7 +866,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 347321671,
         "search": "artist:\"Wincent Weiss\" track:\"Musik sein\""
       }
     },
@@ -915,7 +881,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 15539388,
         "search": "artist:\"Silbermond\" track:\"Symphonie\""
       }
     },
@@ -930,7 +896,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 15478334,
         "search": "artist:\"Silbermond\" track:\"Das Beste\""
       }
     },
@@ -945,7 +911,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 109703918,
         "search": "artist:\"Silbermond\" track:\"Leichtes Gepäck\""
       }
     },
@@ -962,7 +928,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 3786242132,
         "search": "artist:\"Max Giesinger\" track:\"80 Millionen\""
       }
     },
@@ -977,7 +943,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 15532997,
         "search": "artist:\"Keimzeit\" track:\"Kling Klang\""
       }
     },
@@ -994,7 +960,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 5610338,
         "search": "artist:\"Marius Müller-Westernhagen\" track:\"Sexy\""
       }
     },
@@ -1011,7 +977,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 5478718,
         "search": "artist:\"Marius Müller-Westernhagen\" track:\"Freiheit\""
       }
     },
@@ -1028,7 +994,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 5478683,
         "search": "artist:\"Marius Müller-Westernhagen\" track:\"Mit 18\""
       }
     },
@@ -1043,7 +1009,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 62548806,
         "search": "artist:\"Wolfsheim\" track:\"Kein Zurück\""
       }
     },
@@ -1058,7 +1024,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 872166,
         "search": "artist:\"Rio Reiser\" track:\"Junimond\""
       }
     },
@@ -1075,7 +1041,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 869747,
         "search": "artist:\"Rio Reiser\" track:\"König von Deutschland\""
       }
     },
@@ -1090,7 +1056,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 115878040,
         "search": "artist:\"Ton Steine Scherben\" track:\"Keine Macht für Niemand\""
       }
     },
@@ -1105,7 +1071,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 3137302,
         "search": "artist:\"Wir sind Helden\" track:\"Nur ein Wort\""
       }
     },
@@ -1122,7 +1088,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 3090904,
         "search": "artist:\"Wir sind Helden\" track:\"Guten Tag\""
       }
     },
@@ -1137,7 +1103,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 567164,
         "search": "artist:\"Oomph!\" track:\"Augen auf!\""
       }
     },
@@ -1152,7 +1118,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 3808626182,
         "search": "artist:\"Seeed\" track:\"Dickes B\""
       }
     },
@@ -1167,7 +1133,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 3794342832,
         "search": "artist:\"Seeed\" track:\"Augenbling\""
       }
     },
@@ -1182,7 +1148,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 3786243222,
         "search": "artist:\"Seeed\" track:\"Ding\""
       }
     },
@@ -1201,7 +1167,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 4300806,
         "search": "artist:\"Die Fantastischen Vier\" track:\"Die da!?!\""
       }
     },
@@ -1222,7 +1188,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 4300871,
         "search": "artist:\"Die Fantastischen Vier\" track:\"MfG\""
       }
     },
@@ -1243,7 +1209,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 4300827,
         "search": "artist:\"Die Fantastischen Vier\" track:\"Tag am Meer\""
       }
     },
@@ -1262,7 +1228,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 4300847,
         "search": "artist:\"Die Fantastischen Vier\" track:\"Sie ist weg\""
       }
     },
@@ -1277,7 +1243,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 134946092,
         "search": "artist:\"Rosenstolz\" track:\"Gib mir Sonne\""
       }
     },
@@ -1292,7 +1258,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 134946088,
         "search": "artist:\"Rosenstolz\" track:\"Liebe ist alles\""
       }
     },
@@ -1309,7 +1275,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 1048423,
         "search": "artist:\"Lucilectric\" track:\"Mädchen\""
       }
     },
@@ -1324,7 +1290,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 70079181,
         "search": "artist:\"Revolverheld\" track:\"Ich lass für dich das Licht an\""
       }
     },
@@ -1344,7 +1310,7 @@
       ],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 2344531095,
         "search": "artist:\"Marteria\" track:\"Kids (2 Finger an den Kopf)\""
       }
     },
@@ -1361,7 +1327,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 3782857202,
         "search": "artist:\"Marteria, Yasha & Miss Platnum\" track:\"Lila Wolken\""
       }
     },
@@ -1379,7 +1345,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 138394771,
         "search": "artist:\"Bonez MC & RAF Camora\" track:\"Palmen aus Plastik\""
       }
     },
@@ -1394,7 +1360,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 3558361541,
         "search": "artist:\"Fettes Brot\" track:\"Jein\""
       }
     },
@@ -1409,7 +1375,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 3558285081,
         "search": "artist:\"Fettes Brot\" track:\"Emanuela\""
       }
     },
@@ -1424,7 +1390,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 3558285501,
         "search": "artist:\"Fettes Brot\" track:\"Nordisch by Nature\""
       }
     },
@@ -1439,7 +1405,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 2124682767,
         "search": "artist:\"Sido\" track:\"Bilder im Kopf\""
       }
     },
@@ -1454,7 +1420,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 3786047722,
         "search": "artist:\"Sido\" track:\"Mein Block\""
       }
     },
@@ -1471,7 +1437,7 @@
       "confusions": [],
       "source": {
         "provider": "deezer",
-        "trackId": null,
+        "trackId": 6447685,
         "search": "artist:\"Lena\" track:\"Satellite\""
       }
     }

@@ -2,7 +2,7 @@
   "pack": "freizeit",
   "name": "Freizeit, Orte & Fahrzeuge",
   "language": "de",
-  "reviewed": false,
+  "reviewed": true,
   "terms": [
     {
       "id": "draw-fr-0001",
@@ -1347,8 +1347,7 @@
         "Baukran"
       ],
       "nearMisses": [
-        "Bagger",
-        "Galgen"
+        "Bagger"
       ],
       "difficulty": "mittel"
     },

@@ -6,6 +6,17 @@ Format je Eintrag: Kennung, **Begriff** (Schwierigkeit) · richtig auch: … · 
 
 Insgesamt 669 Begriffe in 6 Paketen.
 
+## Durchsicht (2026-12-18)
+
+Alle sechs Pakete sind durchgesehen und stehen auf `reviewed: true`; 663 Begriffe gehen in den Startbestand. Die Einträge unter „Unsicher“ bleiben, wie sie erzeugt wurden. Nach der Inhaltsregel in `AGENTS.md` (nichts zu Krieg, Gewalt, Verbrechen, Tod) sind gestrichen:
+
+- `draw-be-0045` Dieb, `draw-be-0048` Soldat
+- `draw-re-0003` Ins Gras beißen, `draw-re-0015` Den Löffel abgeben, `draw-re-0020` Mit Kanonen auf Spatzen schießen, `draw-re-0022` Da liegt der Hund begraben
+
+Aus den „knapp daneben“-Tipps gestrichen: Soldat (Polizist, Ritter), Dieb (Spion), Räuber (Pirat), Galgen (Kran), Pistole (Föhn), Schuss (Hexenschuss).
+
+Die Listen unten zeigen den Stand vor der Durchsicht.
+
 ## Tiere (`tiere`, 125 Begriffe: 41 leicht, 58 mittel, 26 schwer)
 
 **Unsicher:**

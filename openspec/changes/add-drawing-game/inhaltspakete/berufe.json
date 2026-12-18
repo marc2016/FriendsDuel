@@ -2,7 +2,7 @@
   "pack": "berufe",
   "name": "Berufe & Figuren",
   "language": "de",
-  "reviewed": false,
+  "reviewed": true,
   "terms": [
     {
       "id": "draw-be-0001",
@@ -33,7 +33,6 @@
       ],
       "nearMisses": [
         "Detektiv",
-        "Soldat",
         "Feuerwehrmann"
       ],
       "difficulty": "leicht"
@@ -178,8 +177,7 @@
       ],
       "nearMisses": [
         "Kapitän",
-        "Matrose",
-        "Räuber"
+        "Matrose"
       ],
       "difficulty": "leicht"
     },
@@ -188,7 +186,6 @@
       "term": "Ritter",
       "accepted": [],
       "nearMisses": [
-        "Soldat",
         "Prinz",
         "König"
       ],
@@ -631,23 +628,7 @@
         "Geheimagent"
       ],
       "nearMisses": [
-        "Detektiv",
-        "Dieb"
-      ],
-      "difficulty": "mittel"
-    },
-    {
-      "id": "draw-be-0045",
-      "term": "Dieb",
-      "accepted": [
-        "Diebin",
-        "Räuber",
-        "Einbrecher",
-        "Gauner"
-      ],
-      "nearMisses": [
-        "Pirat",
-        "Polizist"
+        "Detektiv"
       ],
       "difficulty": "mittel"
     },
@@ -677,20 +658,6 @@
         "Notar"
       ],
       "difficulty": "schwer"
-    },
-    {
-      "id": "draw-be-0048",
-      "term": "Soldat",
-      "accepted": [
-        "Soldatin",
-        "Soldaten",
-        "Krieger"
-      ],
-      "nearMisses": [
-        "Ritter",
-        "Polizist"
-      ],
-      "difficulty": "mittel"
     },
     {
       "id": "draw-be-0049",

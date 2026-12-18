@@ -2,7 +2,7 @@
   "pack": "tiere",
   "name": "Tiere",
   "language": "de",
-  "reviewed": false,
+  "reviewed": true,
   "terms": [
     {
       "id": "draw-ti-0001",

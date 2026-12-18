@@ -2,7 +2,7 @@
   "pack": "redewendungen",
   "name": "Redewendungen & Wortbilder",
   "language": "de",
-  "reviewed": false,
+  "reviewed": true,
   "terms": [
     {
       "id": "draw-re-0001",
@@ -29,20 +29,6 @@
         "Schmetterling",
         "verliebt",
         "Bauchschmerzen"
-      ],
-      "difficulty": "mittel"
-    },
-    {
-      "id": "draw-re-0003",
-      "term": "Ins Gras beißen",
-      "accepted": [
-        "ins Gras gebissen",
-        "Gras beißen"
-      ],
-      "nearMisses": [
-        "sterben",
-        "Gras",
-        "Rasen mähen"
       ],
       "difficulty": "mittel"
     },
@@ -198,19 +184,6 @@
       "difficulty": "schwer"
     },
     {
-      "id": "draw-re-0015",
-      "term": "Den Löffel abgeben",
-      "accepted": [
-        "Löffel abgeben",
-        "Löffel abgegeben"
-      ],
-      "nearMisses": [
-        "Löffel",
-        "sterben"
-      ],
-      "difficulty": "mittel"
-    },
-    {
       "id": "draw-re-0016",
       "term": "Ins Fettnäpfchen treten",
       "accepted": [
@@ -263,20 +236,6 @@
       "difficulty": "mittel"
     },
     {
-      "id": "draw-re-0020",
-      "term": "Mit Kanonen auf Spatzen schießen",
-      "accepted": [
-        "Kanonen auf Spatzen",
-        "mit Kanonen auf Spatzen"
-      ],
-      "nearMisses": [
-        "Kanone",
-        "Spatz",
-        "Jagd"
-      ],
-      "difficulty": "schwer"
-    },
-    {
       "id": "draw-re-0021",
       "term": "Auf den Hund kommen",
       "accepted": [
@@ -285,19 +244,6 @@
       "nearMisses": [
         "Hund",
         "Hundehütte"
-      ],
-      "difficulty": "schwer"
-    },
-    {
-      "id": "draw-re-0022",
-      "term": "Da liegt der Hund begraben",
-      "accepted": [
-        "Hund begraben"
-      ],
-      "nearMisses": [
-        "Hund",
-        "Grab",
-        "Friedhof"
       ],
       "difficulty": "schwer"
     },
@@ -1137,7 +1083,6 @@
       ],
       "nearMisses": [
         "Hexe",
-        "Schuss",
         "Rücken"
       ],
       "difficulty": "schwer",

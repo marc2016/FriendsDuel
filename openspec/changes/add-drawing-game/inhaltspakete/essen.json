@@ -2,7 +2,7 @@
   "pack": "essen",
   "name": "Essen & Trinken",
   "language": "de",
-  "reviewed": false,
+  "reviewed": true,
   "terms": [
     {
       "id": "draw-es-0001",

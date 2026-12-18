@@ -2,7 +2,7 @@
   "pack": "gegenstaende",
   "name": "Gegenstände & Alltag",
   "language": "de",
-  "reviewed": false,
+  "reviewed": true,
   "terms": [
     {
       "id": "draw-ge-0001",
@@ -920,7 +920,6 @@
         "Haartrockner"
       ],
       "nearMisses": [
-        "Pistole",
         "Staubsauger"
       ],
       "difficulty": "mittel"

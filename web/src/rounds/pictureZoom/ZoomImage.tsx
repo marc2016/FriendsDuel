@@ -12,7 +12,10 @@ function prefersReducedMotion() {
 
 type ZoomImageProps = {
   view: PictureZoomView
+  /** The space the picture may fill. */
   className?: string
+  /** The frame right around the picture. */
+  frameClassName?: string
 }
 
 /**
@@ -21,7 +24,7 @@ type ZoomImageProps = {
  * runs smoothly and the next picture is loaded before it is needed. Every new view starts the
  * movement again from the stage of the view. Without animations it just shows each stage.
  */
-export function ZoomImage({ view, className }: ZoomImageProps) {
+export function ZoomImage({ view, className, frameClassName }: ZoomImageProps) {
   const [ratio, setRatio] = useState(DEFAULT_RATIO)
   const [failed, setFailed] = useState<string | null>(null)
   const zooming = view.phase === 'zooming' && !prefersReducedMotion()
@@ -33,7 +36,7 @@ export function ZoomImage({ view, className }: ZoomImageProps) {
       <div
         data-testid="zoom-image"
         data-stage={view.stage}
-        className="relative overflow-hidden bg-ink"
+        className={cn('relative overflow-hidden bg-ink', frameClassName)}
         style={{ width: `min(100cqw, calc(100cqh * ${ratio}))`, aspectRatio: ratio }}
       >
         {failed === view.imageUrl ? (

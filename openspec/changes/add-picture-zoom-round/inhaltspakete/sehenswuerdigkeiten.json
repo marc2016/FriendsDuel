@@ -1309,7 +1309,8 @@
         "licence": "Public domain",
         "licenceUrl": null,
         "focus": null
-      }
+      },
+      "excluded": "Bild ungeeignet (Karte oder Grundriss statt Foto)"
     },
     {
       "id": "pic-se-0052",
@@ -2090,7 +2091,8 @@
         "licence": "CC BY 3.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
         "focus": null
-      }
+      },
+      "excluded": "Bild ungeeignet (Karte oder Grundriss statt Foto)"
     },
     {
       "id": "pic-se-0083",
@@ -2854,7 +2856,8 @@
         "licence": "CC BY-SA 2.0",
         "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
         "focus": null
-      }
+      },
+      "excluded": "Bild ungeeignet (Karte oder Grundriss statt Foto)"
     },
     {
       "id": "pic-se-0113",

@@ -45,6 +45,7 @@ export default defineConfig({
         FRIENDSDUEL_TEST_ROUND_ENABLED: 'true',
         FRIENDSDUEL_INTRO_ENABLED: 'false',
         FRIENDSDUEL_SITE_ADMIN_SECRET: SITE_ADMIN_SECRET,
+        FRIENDSDUEL_COMMONS_UPLOAD_URL: `http://localhost:${FAKE_TMDB_PORT}/commons/`,
       },
       port: 8080,
       timeout: 120_000,

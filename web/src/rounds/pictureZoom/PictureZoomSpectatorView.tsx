@@ -86,9 +86,10 @@ export function PictureZoomSpectatorView({ content }: SpectatorViewProps) {
         <div className="flex min-h-0 flex-1 gap-[3cqmin]">
           <ZoomImage
             view={view}
-            className="panel h-full max-w-[62cqw] shrink-0 basis-[62cqw] rounded-[1.6cqmin] p-[0.8cqmin] shadow-glow"
+            className="h-full max-w-[62cqw] shrink-0 basis-[62cqw]"
+            frameClassName="panel rounded-[1.6cqmin] shadow-glow"
           />
-          <div className="flex min-w-0 flex-1 flex-col gap-[2.4cqmin]">
+          <div className="flex min-w-0 flex-1 flex-col gap-[2.4cqmin] rounded-[2cqmin] bg-ink/80 p-[2cqmin]">
             <div className="flex flex-wrap items-center justify-between gap-[2cqmin]">
               <p className="min-w-0 text-round-label font-semibold tracking-[0.2em] wrap-anywhere text-muted-foreground uppercase">
                 {pictureName(view)}

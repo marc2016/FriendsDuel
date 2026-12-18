@@ -18,7 +18,7 @@ public class PictureImages implements PictureAvailability {
 
   private static final Logger LOG = LoggerFactory.getLogger(PictureImages.class);
 
-  private static final int ORIGINALS = 60;
+  private static final int ORIGINALS = 30;
   private static final int STAGES = 600;
 
   private final CommonsClient commons;

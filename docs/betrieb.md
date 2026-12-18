@@ -4,7 +4,7 @@ Wie man FriendsDuel auf einem eigenen Rechner oder Server dauerhaft betreibt. F�
 
 ## Betrieb per Compose
 
-FriendsDuel läuft in drei Containern: `web` liefert die Oberfläche aus und reicht die Spielverbindungen unter `/ws` und die Plakatbilder unter `/poster-images/` an `server` weiter, und `server` speichert Räume und Plätze in der PostgreSQL-Datenbank im Container `db`. Nur `web` ist von außen erreichbar; `db` hängt allein in einem internen Netz, `server` zusätzlich in einem ausgehenden Netz für TMDB (siehe [Rundentyp „Filmplakate“](#rundentyp-filmplakate)), und die Daten der Datenbank liegen auf einem Volume.
+FriendsDuel läuft in drei Containern: `web` liefert die Oberfläche aus und reicht die Spielverbindungen unter `/ws` die Plakatbilder unter `/poster-images/` und die Bilder des Bildzooms unter `/picture-images/` an `server` weiter, und `server` speichert Räume und Plätze in der PostgreSQL-Datenbank im Container `db`. Nur `web` ist von außen erreichbar; `db` hängt allein in einem internen Netz, `server` zusätzlich in einem ausgehenden Netz für TMDB und Wikimedia Commons (siehe [Rundentyp „Filmplakate“](#rundentyp-filmplakate) und [Rundentyp „Bildzoom“](#rundentyp-bildzoom)), und die Daten der Datenbank liegen auf einem Volume.
 
 Voraussetzung ist Docker mit dem Compose-Plugin (`docker compose version`). Java und Node braucht es dafür nicht: Die Abbilder von `server` und `web` baut GitHub und legt sie in der GitHub-Registry ab (siehe [Abbilder aus GitHub](#abbilder-aus-github)); Compose lädt sie von dort, für `amd64` und `arm64`, also auch für einen Raspberry Pi. Wer stattdessen selbst bauen will, siehe [Abbilder selbst bauen](#abbilder-selbst-bauen).
 
@@ -105,6 +105,8 @@ Die Wortpaare für „Undercover“ liegen ebenso in der Datenbank, in den Tabel
 
 Die Kategorien von „Stadt, Land, Fluss“ liegen ebenso in der Datenbank, in den Tabellen `word_packs` (Pakete mit Anzeigenamen und Reihenfolge), `word_categories` (eine Zeile je Kategorie: Paket, Reihenfolge, ob sie eingeschaltet ist, und in `content` Name, Beschreibung und je Buchstabe die bekannten Antworten mit ihren gültigen Formen) und `word_category_usage` (wann jede Kategorie zuletzt gespielt wurde und wie oft). Beim ersten Start legt der Server sie mit 21 geprüften Kategorien und 3.369 Antworten in 4 Paketen an; spätere Starts und Updates setzen sie nicht zurück. Abschalten geht wie beim Fragenkatalog, etwa mit `UPDATE word_categories SET enabled = false WHERE id = 'slf-kl-stadt'`, und ungültige Kategorien nennt ebenso das Log. Die Sicherung per `pg_dump` unten umfasst die Kategorien samt ihrer Nutzung.
 
+Der Bildkatalog für den „Bildzoom“ liegt ebenso in der Datenbank, in den Tabellen `picture_packs` (Pakete mit Anzeigenamen und Reihenfolge), `pictures` (eine Zeile je Bild: Paket, ob es eingeschaltet ist, und in `content` Lösung, richtige, zu allgemeine und verwechselte Antworten, Schwierigkeit, Commons-Datei, Urheber, Lizenz und Verweis auf den Lizenztext) und `picture_usage` (wann jedes Bild zuletzt gezeigt wurde und wie oft). Beim ersten Start legt der Server ihn mit 558 geprüften Bildern in 5 Paketen an; spätere Starts und Updates setzen ihn nicht zurück. Abschalten geht wie beim Fragenkatalog, etwa mit `UPDATE pictures SET enabled = false WHERE id = 'pic-ti-0001'`, und ungültige Bilder, etwa unter einer nicht erlaubten Lizenz, nennt das Log. Die Bilddateien selbst liegen nicht in der Datenbank. Die Sicherung per `pg_dump` unten umfasst den Bildkatalog samt seiner Nutzung.
+
 Eine Sicherung legt dieser Befehl im laufenden Betrieb als `friendsduel.sql` im aktuellen Verzeichnis an; der Server und laufende Spiele werden dabei nicht unterbrochen:
 
 ```
@@ -159,6 +161,12 @@ Die Daten der API sind für nicht kommerzielle Nutzung frei, wenn TMDB als Quell
 
 Wird der Schlüssel entfernt, spielt eine Runde „Filmplakate“, die schon läuft, ihre schon gewählten Plakate zu Ende und vergibt die Punkte wie sonst; ihre Plakatbilder erscheinen weiter, und muss der Server eines davon neu laden, nimmt er statt eines Plakats ohne Schrift das normale Plakat. Eine Runde „Filmplakate“, die erst danach beginnt, zeigt allen kurz „Gerade können keine Filmplakate geladen werden.“ und endet ohne Punkte, und der Abend geht weiter. Räume mit einer Runde „Filmplakate“ in der Playlist überstehen auch einen Neustart ohne Schlüssel wie jeder andere Raum: Sie sind unter ihrem Code da, ihre Spieler kehren auf ihre Plätze zurück, und die Runde steht weiter in der Playlist.
 
+### Rundentyp „Bildzoom“
+
+Der „Bildzoom“ zeigt Bilder von [Wikimedia Commons](https://commons.wikimedia.org) und braucht keinen Schlüssel. Der Server lädt die Bilder einer Runde beim Start von `upload.wikimedia.org` (als Vorschaubild mit 1.280 Bildpunkten Breite), hält einige im Speicher, schneidet jede Zoomstufe selbst zu und gibt sie nur über versiegelte Adressen unter `/picture-images/` an die Geräte. So kann kein Gerät vorab ein größeres Bild oder den Dateinamen lesen. Dafür hängt `server` am Netz `egress`. Ist Commons nicht erreichbar, wird ein einzelnes Bild übersprungen; geht gar keines, zeigt die Runde allen kurz „Gerade können keine Bilder geladen werden.“ und endet ohne Punkte.
+
+Im Katalog stehen nur Bilder unter einer freien Lizenz, die Zeigen und Bearbeiten erlaubt: gemeinfrei, CC0, CC BY und CC BY-SA. Nach jedem Bild nennt die Auflösung Urheber, Lizenz mit Verweis, „Ausschnitt“ und die Dateiseite auf Commons; während der Runde steht „Bilder: Wikimedia Commons“ im Fuß, und die Einstellungen des Rundentyps nennen die Quelle. Die Angaben im Katalog wurden einmalig mit `scripts/bildzoom-commons.py` aus Commons übernommen, der Startbestand mit `scripts/bildzoom-startbestand.py` erzeugt.
+
 ## Einstellungen des Betreibers
 
 | Einstellung | Umgebungsvariable | Standard | Wirkung |
@@ -170,6 +178,7 @@ Wird der Schlüssel entfernt, spielt eine Runde „Filmplakate“, die schon lä
 | `friendsduel.tmdb.api-key` | `FRIENDSDUEL_TMDB_API_KEY` | leer | Optionaler Startwert für den API-Schlüssel (v3) oder das Lesezugriffs-Token (v4) von TMDB. Er gilt, solange der Hauptadmin im Admin-Bereich nie einen Schlüssel gespeichert oder entfernt hat; danach gilt der dort gespeicherte Stand, auch „kein Schlüssel“. Nur mit Schlüssel bietet der Server den Rundentyp „Filmplakate“ an und verbindet sich mit TMDB; ein leerer Wert gilt wie keiner. Siehe [Rundentyp „Filmplakate“](#rundentyp-filmplakate). |
 | `friendsduel.tmdb.api-url` | `FRIENDSDUEL_TMDB_API_URL` | `https://api.themoviedb.org/3` | Nur für Tests: Basisadresse der TMDB-API, damit Tests auf eine Nachbildung zeigen können. Im Betrieb nicht setzen. |
 | `friendsduel.tmdb.image-url` | `FRIENDSDUEL_TMDB_IMAGE_URL` | `https://image.tmdb.org/t/p` | Nur für Tests: Basisadresse der Plakatbilder von TMDB, damit Tests auf eine Nachbildung zeigen können. Im Betrieb nicht setzen. |
+| `friendsduel.commons.upload-url` | `FRIENDSDUEL_COMMONS_UPLOAD_URL` | `https://upload.wikimedia.org/wikipedia/commons/` | Nur für Tests: Basisadresse der Bilddateien von Wikimedia Commons, damit Tests auf eine Nachbildung zeigen können. Im Betrieb nicht setzen. |
 
 Zum Beispiel lokal mit eingeschalteter Testrunde und eingerichtetem Admin-Bereich, in `server/`:
 

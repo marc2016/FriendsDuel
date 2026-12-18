@@ -1,6 +1,21 @@
 # Bildzoom – Entwurf zur Durchsicht
 
-Erzeugt aus den Paketen in diesem Ordner. Alle Einträge sind ungeprüft (`reviewed: false`), und kein Eintrag hat schon eine Bilddatei: `image.file`, `author`, `licence` und `licenceUrl` sind leer und werden bei der Durchsicht gefüllt (design.md, Entscheidung 7). Zuerst prüfen: die Einträge unter „Unsicher“ je Paket.
+Erzeugt aus den Paketen in diesem Ordner.
+
+## Stand der Durchsicht (18.12.2026)
+
+- Bilder: `scripts/bildzoom-commons.py` hat je Eintrag das Hauptbild des genannten Wikipedia-Artikels mit Urheber, Lizenz und Verweis aus Commons eingetragen, nur unter gemeinfrei, CC0, CC BY oder CC BY-SA, nur JPEG, PNG oder SVG und mindestens 500 Bildpunkte breit. Einträge ohne solches Bild nennt `image.missing`; sie kommen nicht in den Startbestand.
+- Antworten: automatisch geprüft, dass jede Lösung in den richtigen Antworten steht, keine richtige Antwort zugleich zu allgemein oder Verwechslung ist, keine Antwort über 60 Zeichen hat und keine richtige Antwort zu zwei Einträgen eines Pakets passt.
+- Inhaltsregel (AGENTS.md): herausgenommen (`excluded`) sind Wladimir Putin, Anne Frank, Napoleon Bonaparte, Che Guevara, Fidel Castro, Julius Caesar, Wilhelm II., Winston Churchill, Karl der Große, Christoph Kolumbus, Völkerschlachtdenkmal und Hermannsdenkmal.
+- Bilder angesehen: rund 110 Vorschaubilder (vor allem Alltagsgegenstände), dazu alle Dateinamen auf Zeichnungen, Karten und Pläne geprüft. Herausgenommen wurden 21 Einträge mit Pflanzentafeln, Gemälden, beschrifteten Schemazeichnungen, Karten oder unpassendem Motiv. Die übrigen Vorschaubilder ließ Commons wegen Drosselung nicht in vertretbarer Zeit laden; ungeeignete Bilder lassen sich jederzeit per `UPDATE pictures SET enabled = false` abschalten.
+- `image.focus` ist nirgends gesetzt; alle Bilder zoomen aus der Mitte.
+
+- Alltagsgegenstände: 134 von 204 im Startbestand
+- Tiere: 143 von 152 im Startbestand
+- Sehenswürdigkeiten: 113 von 139 im Startbestand
+- Logos & Zeichen: 63 von 99 im Startbestand
+- Berühmte Persönlichkeiten: 105 von 131 im Startbestand
+
 
 Prüfen heißt je Eintrag:
 

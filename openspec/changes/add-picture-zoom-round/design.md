@@ -78,8 +78,8 @@ Der Countdown von 3 Sekunden vor jedem Bild zeigt allen den Ausschnitt der Stufe
 
 | Baustein | Aufgabe |
 |---|---|
-| `PictureImage` | Record: Commons-Dateiname, Bildmitte, Stufe (0 bis 20; 21 steht für das ganze Bild der Auflösung). |
-| `CommonsClient` | Lädt das Original einer Commons-Datei über die Dateiadresse von Wikimedia Commons in einer Breite von höchstens 1600 Bildpunkten, mit eigenem `User-Agent` nach der Richtlinie der Wikimedia Foundation und Zeitlimit. Adresse per Einstellung `friendsduel.commons.file-url`, damit Tests einen eigenen Server nehmen. |
+| `PictureImage` | Record: Commons-Dateiname, Bildmitte, Stufe (0 bis 20; Stufe 20 ist das ganze Bild, auch in der Auflösung). |
+| `CommonsClient` | Lädt eine Commons-Datei direkt von `upload.wikimedia.org` als Vorschaubild mit 1280 Bildpunkten Breite (SVG als PNG-Vorschaubild); ist die Datei schmaler, das Original. Der Pfad folgt aus dem MD5 des Dateinamens wie bei Commons. Eigener `User-Agent` nach der Richtlinie der Wikimedia Foundation, Zeitlimit. Basisadresse per Einstellung `friendsduel.commons.upload-url`, damit Tests einen eigenen Server nehmen. |
 | `PictureImages` | Nach dem Muster von `PosterImages`: Originale und Ausschnitte in `BoundedCache`, Vorladen beim Start der Runde im Hintergrund, `jpegOf(image)` rendert den Ausschnitt. Beantwortet auch `PictureAvailability`. |
 | `ZoomRenderer` | Schneidet den Ausschnitt einer Stufe um die Bildmitte zu, schiebt ihn am Rand ins Bild hinein (kein Leerraum) und skaliert ihn auf höchstens 960 Bildpunkte Breite als JPEG. Ein Ausschnitt enthält nie mehr Bildpunkte, als die Stufe zeigt. |
 | `PictureImageTokens`, `PictureImageController` | Wie bei den Plakaten: Token mit AES-GCM über `PictureImage`, Schlüssel je Serverstart, Adresse `/picture-images/{token}`, `Cache-Control: private`. Unbekannte Token antworten 404, ein nicht ladbares Original 503. |
@@ -196,6 +196,13 @@ Die Reihenfolge der Pakete ist „Alltagsgegenstände“, „Tiere“, „Sehens
 | Raum | Eine Runde im Raum mit Anhalten, Entfernen, spätem Beitritt, nicht ladbarem Bild und Neustart | bestehende Raum-Tests als Vorbild, Commons als lokaler Testserver |
 | Oberfläche | `ZoomImage` (Animation, abgeschaltete Animation, Vorladen), `PhoneView`, `SpectatorView`, `SettingsFields` | Vitest mit Testing Library |
 | Browser | Eine Runde mit zwei Handys und einer Zuschaueransicht: Countdown, Zoom, Buzzern, falsche und richtige Antwort, Auflösung mit Urheber und Lizenz; die empfangenen Daten enthalten vor der Auflösung keine Lösung | Playwright mit einem Commons-Ersatz wie `web/e2e/fake-tmdb/` |
+
+## Umsetzung: Abweichungen vom Entwurf
+
+- Der Zustand kennt die Phasen `countdown`, `showing`, `answering` und `resolving`; `zooming` und `overtime` der Sicht ergeben sich aus der Stufe (ab Stufe 20 Nachspielzeit). Der Countdown endet über `timeLimit`, die Stufen über `wakeUpAt`.
+- Die Sicht nennt zusätzlich `zoomFrom`: wo der Ausschnitt der aktuellen Stufe im Bild der nächsten liegt, damit die Oberfläche fließend von einem zum anderen zoomen kann, ohne mehr vom Bild zu kennen.
+- `image.focus` hat die Form `{"x": 0.4, "y": 0.6}`; im Katalog stehen daraus `focusX` und `focusY`.
+- Startbestand: Flyway `V24__picture_catalog.sql` und `V25__picture_catalog_seed.sql` (beim Merge über die höchste Nummer auf `main` setzen), erzeugt mit `scripts/bildzoom-startbestand.py`; die Commons-Angaben hat `scripts/bildzoom-commons.py` eingetragen.
 
 ## Risks / Trade-offs
 

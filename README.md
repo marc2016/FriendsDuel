@@ -6,7 +6,7 @@
 
 ## Was FriendsDuel kann
 
-- **Sechs Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich? und Stadt, Land, Fluss, dazu Filmplakate, wenn ein TMDB-Schlüssel eingerichtet ist.
+- **Sechs Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich?, Stadt, Land, Fluss und Bildzoom, dazu Filmplakate, wenn ein TMDB-Schlüssel eingerichtet ist.
 - **Tausende Inhalte dabei:** 400 Umfragen, 586 Mehrheitsfragen, 806 Schätzfragen, 461 Wortpaare, 1.030 Begriffe und 3.369 Antworten für Stadt, Land, Fluss, auf Deutsch und geprüft. Noch nie gestellte Fragen kommen zuerst dran.
 - **Am Tisch oder online:** Ein Fernseher zeigt das Spiel groß, die Handys sind Buzzer und Eingabe. Oder jeder spielt an seinem eigenen Gerät.
 - **Ein Abend nach Wunsch:** Der Raum-Admin stellt eine Playlist aus Runden zusammen, jede mit eigenen Einstellungen und einem Punkte-Multiplikator von ×1 bis ×5.
@@ -158,6 +158,20 @@ Ein Buchstabe wird gezogen, jeder füllt auf dem Handy seine Kategorien aus: Sta
 <p>
   <img src="docs/screenshots/phone-stadtlandfluss-schreiben.png" alt="Handy beim Schreiben: der Buchstabe, die Kategorien und der Stopp-Knopf" width="250">
   <img src="docs/screenshots/phone-stadtlandfluss-pruefen.png" alt="Handy beim Prüfen: ein angezweifeltes Wort mit Daumen hoch und runter" width="250">
+</p>
+
+### Bildzoom
+
+Ein Bild beginnt als winziger Ausschnitt und zoomt in 25 Sekunden heraus, bis es ganz zu sehen ist. Wer erkennt, was es zeigt, buzzert und tippt die Antwort: am Anfang gibt es 50 Punkte, mit jeder Stufe 2 weniger. Wer falsch liegt, ist für dieses Bild gesperrt; „Vogel“ statt „Rotkehlchen“ zählt als zu allgemein.
+
+- Über 550 Bilder in fünf Paketen: Alltagsgegenstände, Tiere, Sehenswürdigkeiten, Logos & Zeichen und berühmte Persönlichkeiten.
+- Alle Bilder kommen frei lizenziert von Wikimedia Commons; nach jedem Bild stehen Urheber und Lizenz.
+
+![Bildzoom auf dem Fernseher: das ganze Bild nach der Auflösung mit Lösung, Urheber und Lizenz](docs/screenshots/picture-zoom/tv-resolution.png)
+
+<p>
+  <img src="docs/screenshots/picture-zoom/phone-zooming.png" alt="Handy beim Zoomen: ein Ausschnitt des Bildes, die Punkte und der Buzzer" width="250">
+  <img src="docs/screenshots/picture-zoom/phone-resolution.png" alt="Handy nach der Auflösung: das ganze Bild, die Lösung und die falschen Antworten" width="250">
 </p>
 
 ### Filmplakate

@@ -45,7 +45,7 @@ class SiteSettingsTest {
             throw new IllegalStateException("database unreachable");
           }
         };
-    var settings = new SiteSettings(failingStore, "", false, published::add);
+    var settings = new SiteSettings(failingStore, "", false, false, published::add);
 
     assertThatThrownBy(() -> settings.switchTestRound(true))
         .isInstanceOf(IllegalStateException.class);
@@ -84,10 +84,10 @@ class SiteSettingsTest {
   }
 
   private SiteSettings settingsStartingWith(boolean testRoundEnabled) {
-    return new SiteSettings(store, "", testRoundEnabled, published::add);
+    return new SiteSettings(store, "", testRoundEnabled, false, published::add);
   }
 
   private SiteSettings settingsStartingWithTmdbKey(String tmdbApiKey) {
-    return new SiteSettings(store, tmdbApiKey, false, published::add);
+    return new SiteSettings(store, tmdbApiKey, false, false, published::add);
   }
 }

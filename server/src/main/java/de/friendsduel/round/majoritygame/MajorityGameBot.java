@@ -50,7 +50,9 @@ final class MajorityGameBot {
           case HARD -> 2.5;
         };
     double[] weights =
-        likely.stream().mapToDouble(answer -> Math.pow(Math.max(answer.share(), 1), power)).toArray();
+        likely.stream()
+            .mapToDouble(answer -> Math.pow(Math.max(answer.share(), 1), power))
+            .toArray();
     double total = 0;
     for (double weight : weights) {
       total += weight;

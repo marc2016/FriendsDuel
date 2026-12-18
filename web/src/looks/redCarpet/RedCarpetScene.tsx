@@ -4,6 +4,7 @@ import type { AvatarMood } from '@/avatar/AvatarFigure'
 import { GRID_HEIGHT, GRID_WIDTH } from '@/avatar/pixel/grid'
 import { pixelFigure } from '@/avatar/pixel/pixelFigure'
 import type { Arrival, IntroMoment } from './introTimeline'
+import { CREST_COLOURS, CREST_ROWS } from './crest'
 import { INTRO_CLOSING_MILLIS } from './introTimeline'
 
 // The scene is a picture of 400 × 225 pixels, scaled up without smoothing: the night street in
@@ -204,8 +205,8 @@ function Sky({ elapsed }: { elapsed: number }) {
         />
       ))}
       <Moon />
-      <Searchlight originX={292} elapsed={elapsed} offset={0} />
-      <Searchlight originX={372} elapsed={elapsed} offset={Math.PI} />
+      <Searchlight originX={270} elapsed={elapsed} offset={0} />
+      <Searchlight originX={392} elapsed={elapsed} offset={Math.PI} />
       {CITY.map(([x, top, width]) => (
         <g key={x}>
           <R x={x} y={top} w={width} h={172 - top} fill="#170a30" />
@@ -254,7 +255,7 @@ function Searchlight({
     const size = 3 + Math.floor(step * 0.6)
     return {
       x: px(originX + Math.sin(angle) * distance - size / 2),
-      y: px(40 - Math.cos(angle) * distance - size / 2),
+      y: px(BUILDING_TOP - Math.cos(angle) * distance - size / 2),
       size,
     }
   })
@@ -267,22 +268,55 @@ function Searchlight({
   )
 }
 
+const CREST_RUNS = CREST_ROWS.flatMap((row, y) => {
+  const runs: { x: number; y: number; width: number; fill: string }[] = []
+  ;[...row].forEach((role, x) => {
+    const fill = CREST_COLOURS[role]
+    const last = runs.at(-1)
+    if (!fill) return
+    if (last && last.fill === fill && last.x + last.width === x) {
+      last.width += 1
+    } else {
+      runs.push({ x, y, width: 1, fill })
+    }
+  })
+  return runs
+})
+const CREST_WIDTH = CREST_ROWS[0].length
+const BUILDING_TOP = 20
+
+// The crest of FriendsDuel hangs big on the front of the building, above a small marquee.
+function Crest({ left, top }: { left: number; top: number }) {
+  return (
+    <g data-testid="building-crest" transform={`translate(${left} ${top})`}>
+      {CREST_RUNS.map(({ x, y, width, fill }) => (
+        <rect key={`${x},${y}`} x={x} y={y} width={width} height={1} fill={fill} />
+      ))}
+    </g>
+  )
+}
+
 function Building({ elapsed, doorGlow }: { elapsed: number; doorGlow: number }) {
   const chase = Math.floor(elapsed / 160)
+  const crestLeft = DOOR_X + 16 - Math.floor(CREST_WIDTH / 2)
   const bulbs: { x: number; y: number }[] = []
-  for (let x = 266; x <= 392; x += 6) {
-    bulbs.push({ x, y: 48 }, { x, y: 80 })
+  for (let x = crestLeft; x <= crestLeft + CREST_WIDTH - 2; x += 5) {
+    bulbs.push({ x, y: 93 }, { x, y: 105 })
   }
-  for (let y = 54; y <= 74; y += 6) {
-    bulbs.push({ x: 264, y }, { x: 394, y })
-  }
+  const windows = [266, 282, 298, 386].flatMap((x) =>
+    [30, 46, 62, 78, 94].map((y) => ({ x, y, lit: (x + y * 3) % 7 < 4 })),
+  )
   return (
     <g>
-      <R x={258} y={40} w={142} h={130} fill="#3a2160" />
-      <R x={258} y={40} w={142} h={3} fill="#5a3a8a" />
-      <R x={258} y={40} w={3} h={130} fill="#2a1647" />
-      {/* the marquee with its chasing bulbs */}
-      <R x={264} y={48} w={132} h={34} fill="#20093a" />
+      <R x={258} y={BUILDING_TOP} w={142} h={170 - BUILDING_TOP} fill="#3a2160" />
+      <R x={258} y={BUILDING_TOP} w={142} h={3} fill="#5a3a8a" />
+      <R x={258} y={BUILDING_TOP} w={3} h={170 - BUILDING_TOP} fill="#2a1647" />
+      {windows.map(({ x, y, lit }) => (
+        <R key={`${x},${y}`} x={x} y={y} w={8} h={8} fill={lit ? '#ffcf6b' : '#2a1b47'} />
+      ))}
+      <Crest left={crestLeft} top={BUILDING_TOP + 3} />
+      {/* a small marquee below the crest with its chasing bulbs */}
+      <R x={crestLeft - 2} y={93} w={CREST_WIDTH + 2} h={14} fill="#20093a" />
       {bulbs.map(({ x, y }, index) => (
         <R
           key={`${x},${y}`}
@@ -294,38 +328,15 @@ function Building({ elapsed, doorGlow }: { elapsed: number; doorGlow: number }) 
         />
       ))}
       <text
-        x={330}
-        y={67}
+        x={crestLeft + CREST_WIDTH / 2 - 1}
+        y={103}
         textAnchor="middle"
         fontFamily={FONT}
-        fontSize={10}
-        fill="#ff4fd8"
-        stroke="#4a0a3a"
-        strokeWidth={0.6}
-        paintOrder="stroke"
+        fontSize={6}
+        fill="#3ff0ff"
       >
-        FRIENDSDUEL
-      </text>
-      <text x={330} y={77} textAnchor="middle" fontFamily={FONT} fontSize={5} fill="#3ff0ff">
         LIVE-SHOW
       </text>
-      {/* windows */}
-      {Array.from({ length: 2 }, (_, row) =>
-        Array.from({ length: 8 }, (_, column) => {
-          const x = 268 + column * 16
-          if (x > 316 && x < 368 && row === 1) return null
-          return (
-            <R
-              key={`${row},${column}`}
-              x={x}
-              y={90 + row * 14}
-              w={8}
-              h={8}
-              fill={(row * 5 + column) % 3 === 0 ? '#2a1b47' : '#ffcf6b'}
-            />
-          )
-        }),
-      )}
       {/* the entrance, its light spilling onto the carpet */}
       <R x={DOOR_X - 6} y={116} w={44} h={54} fill="#ffd23f" />
       <R x={DOOR_X - 4} y={118} w={40} h={52} fill="#a8741a" />

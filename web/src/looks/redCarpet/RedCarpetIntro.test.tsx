@@ -67,6 +67,7 @@ describe('the red carpet intro', () => {
 
     expect(screen.getByTestId('red-carpet-intro')).toHaveAttribute('data-part', 'opening')
     expect(screen.getByTestId('intro-title')).toHaveTextContent('DER ABEND BEGINNT')
+    expect(screen.getByTestId('building-crest')).toBeInTheDocument()
   })
 
   it('lets the second player arrive by limousine with a name tag while cameras flash', () => {

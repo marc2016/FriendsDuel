@@ -10,7 +10,9 @@ const TEAMS: TeamView[] = [
   {
     id: 'RED',
     name: 'Rot',
-    players: [{ nickname: 'Anna', admin: true, self: true, connected: true, avatar: ANY_AVATAR }],
+    players: [
+      { bot: null, nickname: 'Anna', admin: true, self: true, connected: true, avatar: ANY_AVATAR },
+    ],
   },
 ]
 

@@ -147,4 +147,31 @@ describe('the estimation duel on the TV', () => {
 
     expect(screen.getByTestId('answer-mark')).toHaveClass('motion-safe:animate-pop')
   })
+
+  it('says so on the TV when the catalog had no question', () => {
+    renderTv({ ...HAMBURG, questionCount: 0, questionNumber: 0, question: null, unit: null })
+
+    expect(screen.getByText('Der Katalog hatte keine Frage für diese Runde.')).toBeVisible()
+    expect(screen.queryByRole('list', { name: 'Spieler' })).not.toBeInTheDocument()
+  })
+
+  it('leaves out the unit when the question has none', () => {
+    renderTv({ ...HAMBURG, unit: null })
+
+    expect(screen.getByText('Frage 2 von 5')).toBeVisible()
+    expect(screen.queryByText(/Einheit/)).not.toBeInTheDocument()
+  })
+
+  it('names both teams when they share the points and says so when nobody estimated', () => {
+    const reveal = HAMBURG_REVEALED.reveal!
+    const { unmount } = renderTv({
+      ...HAMBURG_REVEALED,
+      reveal: { ...reveal, winners: ['RED', 'BLUE'] },
+    })
+    expect(screen.getByText(/Punkte für Team Rot und Team Blau/)).toBeVisible()
+    unmount()
+
+    renderTv({ ...HAMBURG_REVEALED, reveal: { ...reveal, estimates: [], winners: [] } })
+    expect(screen.getByText(/Niemand hat geschätzt\./)).toBeVisible()
+  })
 })

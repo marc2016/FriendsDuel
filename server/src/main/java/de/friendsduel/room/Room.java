@@ -41,7 +41,6 @@ public record Room(
   private static final int MIN_PLAYERS = 2;
   private static final int MAX_PLAYERS = 12;
   private static final int MAX_SCORE = 99_999;
-  private static final int MAX_INPUT_LENGTH = 200;
   private static final Duration ADMIN_ABSENCE_LIMIT = Duration.ofMinutes(2);
   private static final Duration ABANDONMENT_LIMIT = Duration.ofHours(24);
   private static final List<String> BOT_NAMES =
@@ -455,7 +454,7 @@ public record Room(
       throw new RejectionException("Das ist gerade nicht erlaubt.");
     }
     RoundInput trimmed = withTextTrimmed(input);
-    requireAcceptableText(trimmed.text());
+    requireAcceptableText(trimmed.text(), action.maxInputLength());
     match.round().checkInput(player, action, trimmed);
     return withRoundEvent(new PlayerActed(player, action, trimmed, roundTimeAt(now)));
   }
@@ -464,14 +463,14 @@ public record Room(
     return new RoundInput(input.text() == null ? null : input.text().strip(), input.choice());
   }
 
-  private static void requireAcceptableText(String text) {
+  private static void requireAcceptableText(String text, int maxLength) {
     if (text == null) {
       return;
     }
     if (text.isEmpty()) {
       throw new RejectionException("Bitte gib eine Antwort ein.");
     }
-    if (text.length() > MAX_INPUT_LENGTH) {
+    if (text.length() > maxLength) {
       throw new RejectionException("Die Eingabe ist zu lang.");
     }
   }
@@ -699,7 +698,8 @@ public record Room(
   private RoomChange withRoundEvent(RoundEvent event) {
     PlaylistEntry entry = playlist.get(match.roundIndex());
     RoundStep<Match> step = match.after(event, entry.multiplier());
-    return new RoomChange(withMatch(step.state()), effectsOf(entry, step, step.state()));
+    return new RoomChange(
+        withMatch(step.state()), effectsOf(entry, step, step.state()), step.light());
   }
 
   private List<MatchEffect> effectsOf(PlaylistEntry entry, RoundStep<Match> step, Match after) {

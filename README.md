@@ -6,8 +6,8 @@
 
 ## Was FriendsDuel kann
 
-- **Acht Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich?, Stadt, Land, Fluss, Bildzoom und Turmverteidigung, dazu Filmplakate, wenn ein TMDB-Schlüssel eingerichtet ist.
-- **Tausende Inhalte dabei:** 400 Umfragen, 586 Mehrheitsfragen, 806 Schätzfragen, 461 Wortpaare, 1.030 Begriffe, 3.369 Antworten für Stadt, Land, Fluss und 558 Bilder, auf Deutsch und geprüft. Noch nie gestellte Fragen kommen zuerst dran.
+- **Acht Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich?, Stadt, Land, Fluss, Tabu und Turmverteidigung, dazu Filmplakate, wenn ein TMDB-Schlüssel eingerichtet ist.
+- **Tausende Inhalte dabei:** 400 Umfragen, 586 Mehrheitsfragen, 806 Schätzfragen, 461 Wortpaare, 1.030 Begriffe, 3.369 Antworten für Stadt, Land, Fluss und 1.293 Tabu-Karten, auf Deutsch und geprüft. Noch nie gestellte Fragen kommen zuerst dran.
 - **Am Tisch oder online:** Ein Fernseher zeigt das Spiel groß, die Handys sind Buzzer und Eingabe. Oder jeder spielt an seinem eigenen Gerät.
 - **Ein Abend nach Wunsch:** Der Raum-Admin stellt eine Playlist aus Runden zusammen, jede mit eigenen Einstellungen und einem Punkte-Multiplikator von ×1 bis ×5.
 - **Bots als Gegner:** Zu zweit, bei ungleichen Teams oder zum Ausprobieren holt der Raum-Admin Bots dazu, leicht, mittel oder schwer. Sie spielen Umfragebrett, Filmplakate, Schätzduell und Mehrheit gewinnt mit und zählen in keiner Bestenliste.
@@ -161,19 +161,24 @@ Ein Buchstabe wird gezogen, jeder füllt auf dem Handy seine Kategorien aus: Sta
   <img src="docs/screenshots/phone-stadtlandfluss-pruefen.png" alt="Handy beim Prüfen: ein angezweifeltes Wort mit Daumen hoch und runter" width="250">
 </p>
 
-### Bildzoom
+### Tabu
 
-Ein Bild beginnt als winziger Ausschnitt und zoomt in 25 Sekunden heraus, bis es ganz zu sehen ist. Wer erkennt, was es zeigt, buzzert und tippt die Antwort: am Anfang gibt es 50 Punkte, mit jeder Stufe 2 weniger. Wer falsch liegt, ist für dieses Bild gesperrt; „Vogel“ statt „Rotkehlchen“ zählt als zu allgemein.
+Erklären, ohne die verbotenen Wörter zu sagen. Die Teams sind abwechselnd dran, im Team erklärt reihum ein anderer.
 
-- Über 550 Bilder in fünf Paketen: Alltagsgegenstände, Tiere, Sehenswürdigkeiten, Logos & Zeichen und berühmte Persönlichkeiten.
-- Alle Bilder kommen frei lizenziert von Wikimedia Commons; nach jedem Bild stehen Urheber und Lizenz.
+- Der Erklärer sieht auf seinem Handy den Begriff und fünf verbotene Wörter und drückt „Richtig“ oder „Weiter“, sein Team ruft die Lösung.
+- Das andere Team sieht dieselbe Karte und buzzert, sobald ein verbotenes Wort fällt. Ein Verstoß kostet Punkte.
+- Online ohne Anruf geht es auch getippt: Der Server lässt keinen Hinweis mit verbotenem Wort durch und erkennt richtige Tipps selbst.
+- Der Fernseher zeigt, wer erklärt, die Punkte des Zugs und die erledigten Karten, aber nie die laufende Karte.
 
-![Bildzoom auf dem Fernseher: das ganze Bild nach der Auflösung mit Lösung, Urheber und Lizenz](docs/screenshots/picture-zoom/tv-resolution.png)
+![Tabu auf dem Fernseher: Anna erklärt für Team Rot, darunter die erledigten Karten mit erraten, übersprungen und Verstoß](docs/screenshots/tv-tabu.png)
 
 <p>
-  <img src="docs/screenshots/picture-zoom/phone-zooming.png" alt="Handy beim Zoomen: ein Ausschnitt des Bildes, die Punkte und der Buzzer" width="250">
-  <img src="docs/screenshots/picture-zoom/phone-resolution.png" alt="Handy nach der Auflösung: das ganze Bild, die Lösung und die falschen Antworten" width="250">
+  <img src="docs/screenshots/phone-tabu-erklaerer.png" alt="Handy des Erklärers: Begriff, verbotene Wörter und die Knöpfe Richtig und Weiter" width="250">
+  <img src="docs/screenshots/phone-tabu-waechter.png" alt="Handy eines Wächters: dieselbe Karte, dazu der Buzzer" width="250">
+  <img src="docs/screenshots/phone-tabu-getippt.png" alt="Handy beim getippten Tabu: Hinweise des Erklärers, ein Tipp daneben und das Feld für den nächsten Tipp" width="250">
 </p>
+
+![Ein Wächter hat gebuzzert: der Tabu-Stempel auf dem Fernseher](docs/screenshots/tv-tabu-verstoss.png)
 
 ### Turmverteidigung
 

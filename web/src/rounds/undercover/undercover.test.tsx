@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { UndercoverSettings } from '@/generated/messages'
 import { avatarCues, summary, undercover } from './undercover'
@@ -79,5 +79,34 @@ describe('undercover', () => {
       pack: 'essen-trinken',
       packName: 'Essen & Trinken',
     })
+  })
+
+  it('reports every changed number and a return to all packs', () => {
+    const onChange = vi.fn()
+    const { SettingsFields } = undercover
+    const chosen = { ...DEFAULTS, pack: 'essen-trinken', packName: 'Essen & Trinken' }
+    render(
+      <SettingsFields
+        settings={chosen}
+        onChange={onChange}
+        idPrefix="entry-0"
+        choices={{ packs: [{ id: 'essen-trinken', name: 'Essen & Trinken', hasPairs: true }] }}
+      />,
+    )
+
+    expect(screen.getByLabelText('Paket')).toHaveValue('essen-trinken')
+    const changes: [string, string, Partial<UndercoverSettings>][] = [
+      ['Zahl der Wortpaare', '4', { pairs: 4 }],
+      ['Hinweisrunden', '3', { clueRounds: 3 }],
+      ['Sekunden je Hinweis', '60', { secondsPerClue: 60 }],
+      ['Sekunden zum Abstimmen', '90', { secondsToVote: 90 }],
+      ['Punkte je Wortpaar', '50', { points: 50 }],
+    ]
+    for (const [label, value, changed] of changes) {
+      fireEvent.change(screen.getByLabelText(label), { target: { value } })
+      expect(onChange).toHaveBeenLastCalledWith({ ...chosen, ...changed })
+    }
+    fireEvent.change(screen.getByLabelText('Paket'), { target: { value: '' } })
+    expect(onChange).toHaveBeenLastCalledWith({ ...chosen, pack: null, packName: null })
   })
 })

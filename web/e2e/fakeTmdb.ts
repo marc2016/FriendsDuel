@@ -136,6 +136,9 @@ const server = createServer((request, response) => {
     answerJson(response, { posters: [] })
   } else if (/^\/t\/p\/w500\/poster-\d+\.jpg$/.test(url.pathname)) {
     void answerPoster(response, url.pathname.slice('/t/p/w500/'.length))
+  } else if (url.pathname.startsWith('/commons/')) {
+    // A stand-in for upload.wikimedia.org: every picture of the zoom shows the same poster.
+    void answerPoster(response, 'poster-1.jpg')
   } else {
     response.writeHead(404).end()
   }

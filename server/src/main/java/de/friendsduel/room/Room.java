@@ -45,7 +45,17 @@ public record Room(
   private static final Duration ABANDONMENT_LIMIT = Duration.ofHours(24);
   private static final List<String> BOT_NAMES =
       List.of(
-          "Byte", "Pixel", "Chip", "Turbo", "Bit", "Robo", "Gizmo", "Bolt", "Nano", "Volt", "Sprocket",
+          "Byte",
+          "Pixel",
+          "Chip",
+          "Turbo",
+          "Bit",
+          "Robo",
+          "Gizmo",
+          "Bolt",
+          "Nano",
+          "Volt",
+          "Sprocket",
           "Widget");
   // The red carpet intro: an opening, one arrival per player, and a closing.
   public static final Duration INTRO_OPENING = Duration.ofMillis(3_000);
@@ -707,8 +717,7 @@ public record Room(
   }
 
   private boolean everyConnectedPlayerIsReady() {
-    List<Player> connected =
-        players.stream().filter(Room::isConnectedHuman).toList();
+    List<Player> connected = players.stream().filter(Room::isConnectedHuman).toList();
     return !connected.isEmpty()
         && connected.stream().allMatch(player -> match.ready().contains(player.nickname()));
   }
@@ -930,8 +939,7 @@ public record Room(
         .filter(player -> match.takesPartInTheRound(player.nickname()))
         .flatMap(player ->
             match.round().botMove(player.nickname(), player.bot()).stream()
-                .map(move ->
-                    new BotTurn(player.nickname(), match.pauses().shifted(move.at()))))
+                .map(move -> new BotTurn(player.nickname(), match.pauses().shifted(move.at()))))
         .toList();
   }
 

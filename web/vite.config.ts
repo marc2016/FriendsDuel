@@ -16,6 +16,7 @@ export default defineConfig({
       '/poster-images': { target: `http://localhost:${serverPort}`, xfwd: true },
       '/music-snippets': { target: `http://localhost:${serverPort}`, xfwd: true },
       '/music-covers': { target: `http://localhost:${serverPort}`, xfwd: true },
+      '/picture-images': { target: `http://localhost:${serverPort}`, xfwd: true },
     },
   },
   test: {

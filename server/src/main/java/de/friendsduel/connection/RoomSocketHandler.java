@@ -700,8 +700,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
                   room.code(),
                   () ->
                       changeRoundIfDue(
-                          room.code(),
-                          due -> due.withBotMoveIfDue(turn.bot(), clock.instant())));
+                          room.code(), due -> due.withBotMoveIfDue(turn.bot(), clock.instant())));
             });
       }
     }

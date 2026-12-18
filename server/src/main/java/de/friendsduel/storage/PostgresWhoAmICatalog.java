@@ -18,6 +18,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Random;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.random.RandomGenerator;
 import java.util.stream.Collectors;
 import org.slf4j.Logger;
@@ -40,6 +41,7 @@ class PostgresWhoAmICatalog implements WhoAmICatalog {
   private final JsonMapper json;
   private final Clock clock;
   private final RandomGenerator random;
+  private final Map<StoredTerm, Boolean> selectableByVersion = new ConcurrentHashMap<>();
 
   @Autowired
   PostgresWhoAmICatalog(JdbcClient jdbc, JsonMapper json, Clock clock) {
@@ -62,8 +64,20 @@ class PostgresWhoAmICatalog implements WhoAmICatalog {
   @Override
   public List<WhoAmIPack> allPacks() {
     Map<String, Long> selectableByPack =
-        selectableCandidates().stream()
-            .collect(Collectors.groupingBy(Candidate::group, Collectors.counting()));
+        jdbc
+            .sql(
+                """
+                SELECT id, pack, md5(content::text) AS content_hash
+                FROM whoami_terms
+                WHERE enabled
+                """)
+            .query((row, number) ->
+                new StoredTerm(
+                    row.getString("id"), row.getString("pack"), row.getString("content_hash")))
+            .list()
+            .stream()
+            .filter(this::isSelectable)
+            .collect(Collectors.groupingBy(StoredTerm::pack, Collectors.counting()));
     return jdbc.sql("SELECT id, name FROM whoami_packs ORDER BY position")
         .query((row, number) ->
             new WhoAmIPack(
@@ -126,6 +140,22 @@ class PostgresWhoAmICatalog implements WhoAmICatalog {
         .toList();
   }
 
+  // Every room view asks for the packs, so a term's content is read and checked only once
+  // for each version of it rather than on every view.
+  private boolean isSelectable(StoredTerm stored) {
+    return selectableByVersion.computeIfAbsent(stored, this::readAndCheck);
+  }
+
+  private boolean readAndCheck(StoredTerm stored) {
+    return jdbc.sql("SELECT content::text AS content FROM whoami_terms WHERE id = ?")
+        .param(stored.id())
+        .query((row, number) -> row.getString("content"))
+        .optional()
+        .flatMap(content -> readable(stored.id(), stored.pack(), content))
+        .filter(PostgresWhoAmICatalog::isValid)
+        .isPresent();
+  }
+
   private Optional<WhoAmITerm> readable(String id, String pack, String content) {
     try {
       Content read = json.readValue(content, Content.class);
@@ -151,6 +181,8 @@ class PostgresWhoAmICatalog implements WhoAmICatalog {
     }
     return violations.isEmpty();
   }
+
+  private record StoredTerm(String id, String pack, String contentHash) {}
 
   private record Content(
       String term,

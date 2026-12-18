@@ -106,6 +106,8 @@ docker compose exec -T db psql -U friendsduel -d friendsduel -c "UPDATE question
 
 Eine Frage, die gegen die Regeln für Fragen verstößt oder deren `content` sich nicht lesen lässt, bleibt in der Datenbank, wird aber nicht verwendet; das Log des Servers (`docker compose logs server`) nennt sie mit Kennung und Grund.
 
+Die Mehrheitsfragen für „Mehrheit gewinnt“ liegen ebenso in der Datenbank, in den Tabellen `majority_packs` (Pakete mit Anzeigenamen und Reihenfolge), `majority_questions` (eine Zeile je Frage: Paket, ob sie eingeschaltet ist, und in `content` Fragetext, Schwierigkeit und wahrscheinliche Antworten mit Anteil und Formen) und `majority_usage` (wann jede Frage zuletzt gestellt wurde und wie oft). Beim ersten Start legt der Server sie mit den 586 geprüften Fragen in 4 Paketen an; spätere Starts und Updates setzen sie nicht zurück. Abschalten geht wie beim Fragenkatalog, etwa mit `UPDATE majority_questions SET enabled = false WHERE id = 'maj-al-0001'`, und ungültige Fragen nennt ebenso das Log. Die Sicherung per `pg_dump` unten umfasst die Mehrheitsfragen samt ihrer Nutzung.
+
 Der Katalog von „Wer bin ich?“ besteht ebenso aus den Tabellen `whoami_packs` (Pakete mit Anzeigenamen und Reihenfolge), `whoami_terms` (eine Zeile je Begriff: Paket, ob er eingeschaltet ist, und in `content` Begriff, Kategorie, Schwierigkeit, gültige Formen und Eigenschaften) und `whoami_usage` (wann jeder Begriff zuletzt gespielt wurde und wie oft). Beim ersten Start legt der Server ihn mit 1.030 geprüften Begriffen in 5 Paketen an; spätere Starts und Updates setzen ihn nicht zurück. Begriffe lassen sich wie Fragen nur direkt in der Datenbank ändern, zum Beispiel abschalten:
 
 ```

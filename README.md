@@ -2,6 +2,8 @@
 
 Ein Spieleabend für zwei Teams im Browser: Jemand eröffnet einen Raum, die anderen kommen per Link oder Code dazu, jeder spielt am eigenen Handy.
 
+Jedes Spiel soll, wo es geht, online (jeder an seinem Gerät) und am Tisch (ein Fernseher für alle, das Handy als Steuerung) spielbar sein; siehe [Spielmodi](docs/spielmodi.md).
+
 ## Aufbau
 
 ```
@@ -10,6 +12,7 @@ friendsduel/
 +-- web/       React, Vite, Tailwind, shadcn: die Oberfläche
 +-- docs/      Beschreibungen für Entwickler, etwa der Vertrag für Rundentypen
 +-- openspec/  Specs, Design und Aufgaben der Änderungen
++-- scripts/   Prüfungen für das ganze Repository
 +-- compose.yaml  Betrieb in drei Containern
 ```
 
@@ -171,7 +174,7 @@ cd server
 ./mvnw spring-boot:run
 ```
 
-Der Server startet dabei seine PostgreSQL-Datenbank aus `server/compose.yaml` selbst als Docker-Container `friendsduel-dev-db-1` und verbindet sich mit ihr; einzurichten ist nichts. Die Datenbank ist nur von diesem Rechner aus erreichbar, auf einem zufälligen Port. Beim Beenden des Servers hält er den Container an; Räume und Plätze bleiben darin bis zum nächsten Start erhalten. Wer lokal mit leerer Datenbank beginnen will, entfernt den Container samt Daten bei beendetem Server mit `docker compose down --volumes` in `server/`. Ohne laufendes Docker startet der Server nicht.
+Der Server startet dabei seine PostgreSQL-Datenbank aus `server/compose.yaml` selbst als Docker-Container `friendsduel-dev-db-1` und verbindet sich mit ihr; einzurichten ist nichts. Die Datenbank ist nur von diesem Rechner aus erreichbar, auf einem zufälligen Port. Beim Beenden des Servers hält er den Container an; Räume und Plätze bleiben darin bis zum nächsten Start erhalten. Wer lokal mit leerer Datenbank beginnen will, entfernt den Container samt Daten bei beendetem Server mit `docker compose down --volumes` in `server/`. Das gilt auch für Testkonten (`e2e_…`) und Räume, die Browser-Tests vor ihren eigenen Testdatenbanken hier hinterlassen haben. Ohne laufendes Docker startet der Server nicht.
 
 Terminal 2, die Oberfläche auf Port 5173:
 
@@ -267,7 +270,24 @@ Oberfläche, in `web/`:
 | `npm run format:check` | Formatierung (`npm run format` behebt sie) |
 | `npm run typecheck` | Erzeugt die Nachrichtentypen neu und prüft die Typen |
 | `npm run build` | Erzeugt die Nachrichtentypen neu und baut die Oberfläche |
-| `npm run e2e` | Browser-Tests (Playwright); startet Server (mit eingeschalteter Testrunde und dem Geheimnis `sesam-oeffne-dich` für den Admin-Bereich) und Oberfläche selbst, dazu für den Rundentyp „Filmplakate“ eine Nachbildung von TMDB auf Port 8091 und ein zweites Paar aus Server und Oberfläche mit einem Schlüssel für diese Nachbildung und demselben Geheimnis auf den Ports 8082 und 5174. Der Server dieses Paars startet über `web/e2e/compose.poster-db.yaml` eine eigene Datenbank (Compose-Projekt `friendsduel-e2e-poster`), auch wenn von außen eine Datenbank vorgegeben ist, damit Einstellungen, die die Tests dort im Admin-Bereich speichern, weder das erste Paar noch die lokale Entwicklung verändern; die Ports 8080, 5173, 8091, 8082 und 5174 müssen frei sein; braucht Docker, weil der Server dabei wie unter [Lokal starten](#lokal-starten) seine Datenbank startet |
+| `npm run e2e` | Browser-Tests (Playwright); startet Server (mit eingeschalteter Testrunde und dem Geheimnis `sesam-oeffne-dich` für den Admin-Bereich) und Oberfläche selbst, dazu für den Rundentyp „Filmplakate“ eine Nachbildung von TMDB auf Port 8091 und ein zweites Paar aus Server und Oberfläche mit einem Schlüssel für diese Nachbildung und demselben Geheimnis auf den Ports 8082 und 5174. Jedes Paar hat eine eigene Testdatenbank, auch wenn von außen eine Datenbank vorgegeben ist: das erste über `web/e2e/compose.db.yaml` (Compose-Projekt `friendsduel-e2e-db`), das zweite über `web/e2e/compose.poster-db.yaml` (Compose-Projekt `friendsduel-e2e-poster`), damit Einstellungen, die die Tests im Admin-Bereich des einen Paars speichern, das andere nicht sieht. Die Entwicklungsdatenbank `friendsduel-dev-db-1` bleibt unberührt. Die Testdatenbanken halten ihre Daten nur im Speicher, und jeder Lauf entfernt vor dem Start ihre Container: Jeder Lauf beginnt leer, auch nach einem abgebrochenen, und hinterlässt keine Daten, höchstens je einen angehaltenen, leeren Container; die Ports 8080, 5173, 8091, 8082 und 5174 müssen frei sein; braucht Docker, weil der Server dabei wie unter [Lokal starten](#lokal-starten) seine Datenbank startet |
 | `npm run e2e:compose` | Browser-Tests gegen die drei Container: Abend über die eine Adresse, Neustart von `server` und von `web`, Sperre nur für das auslösende Gerät, ein Plakat der Runde „Filmplakate“ samt Plakatbildern über `/poster-images/` von `web`. Dafür startet `web/e2e-compose/compose.fake-tmdb.yaml` eine Nachbildung von TMDB als Dienst `tmdb` und richtet `server` mit Schlüssel und Basisadressen darauf ein; das echte TMDB wird nie gefragt. Baut die Abbilder aus dem Arbeitsstand mit `compose.build.yaml` (`docker compose build`), startet die Container als eigenes Compose-Projekt `friendsduel-e2e` auf Port 8090 und entfernt sie samt Volume danach wieder, auch wenn der Start scheitert. Braucht Docker; als zweites Gerät dient ein Container aus dem Abbild `node:22.23.5-bookworm-slim`. |
 
 Für die Browser-Tests braucht Playwright einmalig einen Chromium: `npx playwright install chromium`.
+
+## Änderungen planen mit OpenSpec
+
+Jede Änderung beginnt mit einem Issue und wird als OpenSpec-Change unter `openspec/changes/<name>/` geplant. Zwei Regeln prüft der Workflow `.github/workflows/openspec.yml` bei jedem Pull Request (auch wenn nur die Beschreibung geändert wird) und bei jedem Push auf `main`:
+
+- Jeder aktive Change, also jeder Ordner unter `openspec/changes/` außer `archive`, hat ein `proposal.md`, das in seinen ersten zehn Zeilen eine Zeile `Issue: #<n>` enthält, bei mehreren Issues `Issues: #<n>, #<m>`. Das Archiv wird nicht geprüft.
+- Archiviert ein Pull Request einen Change, schließt seine Beschreibung jedes Issue dieses Change mit einem Schlüsselwort von GitHub, etwa `Closes #<n>` (auch `Fixes`, `Resolves` und ihre Formen). Ein Schlüsselwort gilt nur für die Nummer direkt dahinter: `Closes #12, #13` schließt nur #12, also `Closes #12, closes #13`. `Refs #<n>` schließt nichts.
+
+Lokal, im Wurzelverzeichnis des Repositories, ohne Installation:
+
+| Befehl | Prüft |
+|---|---|
+| `node scripts/check-openspec-issues.mjs` | nur die aktiven Changes |
+| `node scripts/check-openspec-issues.mjs --base origin/main --pr-body pr.md` | dazu die Changes, die der Stand gegenüber `origin/main` archiviert, gegen die geplante PR-Beschreibung in `pr.md` |
+| `node --test 'scripts/*.test.mjs'` | Tests des Skripts |
+
+Das Skript endet mit Code 0 und „OpenSpec-Issues: alles verknüpft“, mit Code 1 und einer Zeile je Verstoß, oder mit Code 2 bei falschem Aufruf, fehlender Datei oder unbekannter Basis.

@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import axe from 'axe-core'
 import { expect, type Locator, type Page, type WebSocketRoute } from '@playwright/test'
+import { roundStartBandOf } from './lobby'
 
 export async function connectionSwitchOf(page: Page) {
   let online = true
@@ -36,6 +37,10 @@ const AXE_WITH_LARGE_TEXT_AS_STRICT_AS_ANY = `${axe.source};axe.configure(${JSON
 })})`
 
 export async function expectTextContrastOfAtLeast4_5(page: Page, ...excluded: string[]) {
+  expect(
+    await roundStartBandOf(page).count(),
+    'Startband der Runde ist noch sichtbar; vorher auf das Ende des Startbands warten',
+  ).toBe(0)
   const audit = await excluded
     .reduce(
       (builder, selector) => builder.exclude(selector),
@@ -187,4 +192,48 @@ export function overlappingPiecesOn(page: Page) {
     })
     return overlapping
   })
+}
+
+// Texts as they stand on the screen with the size the browser computed for them, in CSS pixels.
+// Texts hidden from view or there for screen readers only are not counted.
+export function textsSmallerThan(area: Locator, pixels: number) {
+  return area.evaluate((element, smallest) => {
+    const small: string[] = []
+    const texts = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
+    while (texts.nextNode()) {
+      const text = texts.currentNode.textContent!.trim()
+      const owner = texts.currentNode.parentElement!
+      if (
+        !text ||
+        owner.closest('.sr-only') ||
+        !owner.checkVisibility({ opacityProperty: true, visibilityProperty: true })
+      ) {
+        continue
+      }
+      const size = parseFloat(getComputedStyle(owner).fontSize)
+      if (size < smallest) {
+        small.push(`„${text}“ ${size.toFixed(1)} px`)
+      }
+    }
+    return small
+  }, pixels)
+}
+
+// Texts the browser cuts short with "…", on one line or after a number of lines. A clamped text
+// counts as cut once at least half a line more is hidden: some fonts, such as Saira Condensed,
+// reach a little beyond their line, which is no line left out.
+export function textsCutShort(area: Locator) {
+  return area.evaluate((element) =>
+    [element, ...element.querySelectorAll('*')]
+      .filter((piece) => {
+        const style = getComputedStyle(piece)
+        const line = parseFloat(style.lineHeight) || parseFloat(style.fontSize) * 1.2
+        const cutOnOneLine =
+          style.textOverflow === 'ellipsis' && piece.scrollWidth > piece.clientWidth
+        const cutAfterLines =
+          style.webkitLineClamp !== 'none' && piece.scrollHeight - piece.clientHeight >= line / 2
+        return piece.checkVisibility() && (cutOnOneLine || cutAfterLines)
+      })
+      .map((piece) => `„${piece.textContent!.trim()}“`),
+  )
 }

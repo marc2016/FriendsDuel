@@ -35,6 +35,7 @@ const annaCounters: SurveyBoardView = {
   strikes: 0,
   controlTeam: null,
   stealingTeam: null,
+  potWinner: null,
   lastResult: {
     player: 'Cem',
     input: 'Kaffee',
@@ -320,8 +321,12 @@ describe('surveyBoard views', () => {
     [{ phase: 'TEAM_TURN', controlTeam: 'RED' }, 'Team Rot spielt', 'RED'],
     [{ phase: 'TEAM_TURN', controlTeam: 'BLUE' }, 'Team Blau spielt', 'BLUE'],
     [{ phase: 'VERDICT', controlTeam: 'RED' }, 'Team Rot spielt', 'RED'],
+    [{ phase: 'VERDICT', controlTeam: 'BLUE', potWinner: null }, 'Team Blau spielt', 'BLUE'],
+    [{ phase: 'VERDICT', controlTeam: 'BLUE', potWinner: 'BLUE' }, 'Topf für Team Blau', 'BLUE'],
+    [{ phase: 'VERDICT', controlTeam: 'RED', potWinner: 'RED' }, 'Topf für Team Rot', 'RED'],
     [{ phase: 'STEALING', controlTeam: 'RED', stealingTeam: 'BLUE' }, 'Team Blau klaut!', 'BLUE'],
     [{ phase: 'REVEAL', controlTeam: 'RED' }, 'Auflösung', undefined],
+    [{ phase: 'REVEAL', controlTeam: 'BLUE', potWinner: 'RED' }, 'Auflösung', undefined],
   ] as const)('shows the TV a badge for the phase %o', (phase, badge, team) => {
     render(<surveyBoard.SpectatorView content={{ ...doraAtTurnForBlue, ...phase }} />)
 
@@ -331,6 +336,22 @@ describe('surveyBoard views', () => {
     } else {
       expect(shown).not.toHaveAttribute('data-team')
     }
+  })
+  it('names on the TV badge the team that stole the pot, not the team that lost it', () => {
+    const redStoleFromBlue: SurveyBoardView = {
+      ...doraAtTurnForBlue,
+      phase: 'VERDICT',
+      strikes: 3,
+      controlTeam: 'BLUE',
+      stealingTeam: null,
+      potWinner: 'RED',
+      lastResult: { ...noSlot, player: 'Anna', input: 'Kaffee', outcome: 'HIT', position: 3 },
+    }
+
+    render(<surveyBoard.SpectatorView content={redStoleFromBlue} />)
+
+    expect(screen.getByText('Topf für Team Rot')).toHaveAttribute('data-team', 'RED')
+    expect(screen.queryByText('Team Blau spielt')).toBeNull()
   })
   it('shows the TV no badge once the question is done', () => {
     render(<surveyBoard.SpectatorView content={{ ...doraAtTurnForBlue, phase: 'DONE' }} />)

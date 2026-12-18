@@ -4,6 +4,7 @@ import { useState } from 'react'
 import type { Avatar, Team } from '@/generated/messages'
 import { ANY_AVATAR } from '@/test/rooms'
 import { FigureField } from './FigureField'
+import { coloursOf } from '@/test/figureColours'
 
 function FieldWithItsFigure({
   team,
@@ -42,10 +43,7 @@ describe('FigureField', () => {
     render(<FieldWithItsFigure team="RED" />)
 
     const figure = screen.getByRole('img', { name: 'Deine Figur' })
-    expect(within(figure).getAllByTestId('avatar-scarf')[0]).toHaveAttribute(
-      'fill',
-      'var(--team-red)',
-    )
+    expect(coloursOf(within(figure).getAllByTestId('avatar-scarf')[0])).toContain('var(--team-red)')
     expect(screen.getByRole('button', { name: 'Figur bearbeiten' })).toBeInTheDocument()
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
     expect(screen.queryByRole('group', { name: 'Stufe' })).not.toBeInTheDocument()
@@ -115,8 +113,7 @@ describe('FigureField', () => {
     const dialog = await openDialog(user)
 
     const preview = within(dialog).getByRole('img', { name: 'Vorschau' })
-    expect(within(preview).getAllByTestId('avatar-scarf')[0]).toHaveAttribute(
-      'fill',
+    expect(coloursOf(within(preview).getAllByTestId('avatar-scarf')[0])).toContain(
       'var(--team-blue)',
     )
   })

@@ -33,15 +33,22 @@ export function HomePage({
 }: HomePageProps) {
   const [code, setCode] = useState('')
   const [lastAttempt, setLastAttempt] = useState<'findRoom' | 'openRoom' | 'account'>('findRoom')
+  const [missingCode, setMissingCode] = useState(false)
 
   function findRoom(event: FormEvent) {
     event.preventDefault()
     setLastAttempt('findRoom')
+    if (code.trim() === '') {
+      setMissingCode(true)
+      return
+    }
+    setMissingCode(false)
     onFindRoom(code)
   }
 
   function openRoom(nickname: string, team: Team, avatar: Avatar) {
     setLastAttempt('openRoom')
+    setMissingCode(false)
     onOpenRoom(nickname, team, avatar)
   }
 
@@ -78,7 +85,11 @@ export function HomePage({
               Raum suchen
             </Button>
           </div>
-          {problem && lastAttempt === 'findRoom' && <Problem>{problem}</Problem>}
+          {missingCode ? (
+            <Problem>Bitte gib einen Raum-Code ein.</Problem>
+          ) : (
+            problem && lastAttempt === 'findRoom' && <Problem>{problem}</Problem>
+          )}
         </form>
         <SeatForm
           submitLabel="Raum eröffnen"
@@ -92,10 +103,12 @@ export function HomePage({
           <AccountForm
             onRegister={(username, password) => {
               setLastAttempt('account')
+              setMissingCode(false)
               onRegister(username, password)
             }}
             onSignIn={(username, password) => {
               setLastAttempt('account')
+              setMissingCode(false)
               onSignIn(username, password)
             }}
             problem={lastAttempt === 'account' ? problem : undefined}

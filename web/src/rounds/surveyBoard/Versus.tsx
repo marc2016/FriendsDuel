@@ -34,12 +34,12 @@ export function Versus({ view }: { view: SurveyBoardView }) {
     <div className="flex min-w-0 flex-col items-center">
       <p
         data-testid="versus"
-        className="truncate font-display text-[3cqmin] leading-tight tracking-wide uppercase"
+        className="font-display text-round-line leading-tight tracking-wide wrap-anywhere uppercase"
       >
-        {name('RED')} <span className="text-[0.75em] text-gold">gegen</span> {name('BLUE')}
+        {name('RED')} <span className="text-round-caption text-gold">gegen</span> {name('BLUE')}
       </p>
       {view.rankToBeat !== null && (
-        <p className="text-[2.2cqmin] text-muted-foreground">
+        <p className="text-round-caption text-muted-foreground">
           Zu schlagen: Platz {view.rankToBeat}
         </p>
       )}

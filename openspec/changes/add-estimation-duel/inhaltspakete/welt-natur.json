@@ -1,0 +1,1825 @@
+{
+  "pack": "welt-natur",
+  "name": "Welt & Natur",
+  "language": "de",
+  "reviewed": true,
+  "questions": [
+    {
+      "id": "est-wn-0001",
+      "question": "Wie hoch ist der Mount Everest laut Vermessung von 2020 in Metern (gerundet)?",
+      "answer": 8849,
+      "unit": "Meter",
+      "source": "Gemeinsame Vermessung Nepal/China 2020 (Survey Department Nepal)",
+      "asOf": "2020",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-wn-0002",
+      "question": "Wie hoch ist der K2, der zweithöchste Berg der Erde, in Metern?",
+      "answer": 8611,
+      "unit": "Meter",
+      "source": "Encyclopaedia Britannica",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-wn-0003",
+      "question": "Wie viele Berge der Erde sind höher als 8000 Meter?",
+      "answer": 14,
+      "unit": "Berge",
+      "source": "Encyclopaedia Britannica",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-wn-0004",
+      "question": "Wie hoch ist der Kilimandscharo in Metern?",
+      "answer": 5895,
+      "unit": "Meter",
+      "source": "Tanzania National Parks (TANAPA)",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-wn-0005",
+      "question": "Wie hoch ist der Aconcagua, der höchste Berg Amerikas, in Metern?",
+      "answer": 6961,
+      "unit": "Meter",
+      "source": "Encyclopaedia Britannica",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0006",
+      "question": "Wie hoch ist der Denali in Alaska in Metern?",
+      "answer": 6190,
+      "unit": "Meter",
+      "source": "U.S. National Park Service",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0007",
+      "question": "Wie hoch ragt der Mauna Kea auf Hawaii über den Meeresspiegel in Metern?",
+      "answer": 4207,
+      "unit": "Meter",
+      "source": "U.S. Geological Survey (USGS)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0008",
+      "question": "Wie hoch ist der Elbrus, der höchste Berg Europas, in Metern?",
+      "answer": 5642,
+      "unit": "Meter",
+      "source": "Encyclopaedia Britannica",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-wn-0009",
+      "question": "Wie lang ist der Nil in Kilometern?",
+      "answer": 6650,
+      "unit": "km",
+      "source": "Encyclopaedia Britannica",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-wn-0010",
+      "question": "Wie lang ist die Wolga, der längste Fluss Europas, in Kilometern?",
+      "answer": 3530,
+      "unit": "km",
+      "source": "Encyclopaedia Britannica",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0011",
+      "question": "Wie tief ist der Baikalsee an seiner tiefsten Stelle in Metern?",
+      "answer": 1642,
+      "unit": "Meter",
+      "source": "UNESCO World Heritage Centre",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0012",
+      "question": "Wie viel Prozent der flüssigen Süßwasserreserven an der Erdoberfläche enthält der Baikalsee (gerundet)?",
+      "answer": 20,
+      "unit": "Prozent",
+      "source": "UNESCO World Heritage Centre",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-wn-0013",
+      "question": "Wie groß ist das Kaspische Meer, der größte See der Erde, in Quadratkilometern (gerundet auf Tausend)?",
+      "answer": 371000,
+      "unit": "km²",
+      "source": "Encyclopaedia Britannica",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-wn-0014",
+      "question": "Auf wie vielen Metern Höhe liegt der Titicacasee?",
+      "answer": 3812,
+      "unit": "Meter",
+      "source": "Encyclopaedia Britannica",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0015",
+      "question": "Wie tief ist der Marianengraben an seiner tiefsten Stelle in Metern (gerundet auf Tausend)?",
+      "answer": 11000,
+      "unit": "Meter",
+      "source": "National Oceanic and Atmospheric Administration (NOAA)",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-wn-0016",
+      "question": "Wie hoch ist der Salto Ángel in Venezuela, der höchste Wasserfall der Erde, in Metern?",
+      "answer": 979,
+      "unit": "Meter",
+      "source": "Encyclopaedia Britannica",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0017",
+      "question": "Wie hoch sind die Victoriafälle an ihrer höchsten Stelle in Metern?",
+      "answer": 108,
+      "unit": "Meter",
+      "source": "UNESCO World Heritage Centre",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0018",
+      "question": "Aus wie vielen einzelnen Fällen bestehen die Iguazú-Wasserfälle ungefähr?",
+      "answer": 275,
+      "unit": "Fälle",
+      "source": "UNESCO World Heritage Centre",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-wn-0019",
+      "question": "Wie lang ist der Grand Canyon in Kilometern (gerundet)?",
+      "answer": 446,
+      "unit": "km",
+      "source": "U.S. National Park Service",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0020",
+      "question": "In welchem Jahr wurde mit Yellowstone der erste Nationalpark der Welt gegründet?",
+      "answer": 1872,
+      "unit": "Jahr",
+      "source": "U.S. National Park Service",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0021",
+      "question": "Wie viele Nationalparks gibt es in den USA?",
+      "answer": 63,
+      "unit": "Nationalparks",
+      "source": "U.S. National Park Service",
+      "asOf": "2024",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-wn-0022",
+      "question": "Wie groß ist die Sahara in Millionen Quadratkilometern (gerundet)?",
+      "answer": 9,
+      "unit": "Millionen km²",
+      "source": "Encyclopaedia Britannica",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0023",
+      "question": "Wie groß ist die Antarktis in Millionen Quadratkilometern (gerundet)?",
+      "answer": 14,
+      "unit": "Millionen km²",
+      "source": "British Antarctic Survey",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0024",
+      "question": "Wie groß ist Russland in Millionen Quadratkilometern (gerundet)?",
+      "answer": 17,
+      "unit": "Millionen km²",
+      "source": "CIA World Factbook",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0026",
+      "question": "Wie viele Mitgliedstaaten haben die Vereinten Nationen?",
+      "answer": 193,
+      "unit": "Staaten",
+      "source": "Vereinte Nationen (un.org)",
+      "asOf": "2024",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-wn-0027",
+      "question": "Wie viele Amtssprachen haben die Vereinten Nationen?",
+      "answer": 6,
+      "unit": "Sprachen",
+      "source": "Vereinte Nationen (un.org)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0028",
+      "question": "Wie viele international anerkannte Staaten gibt es in Afrika?",
+      "answer": 54,
+      "unit": "Staaten",
+      "source": "Afrikanische Union / Vereinte Nationen",
+      "asOf": "2024",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0029",
+      "question": "Wie viele unabhängige Staaten gibt es in Südamerika?",
+      "answer": 12,
+      "unit": "Staaten",
+      "source": "Encyclopaedia Britannica",
+      "asOf": "2024",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0030",
+      "question": "Wie viele Zeitzonen hat Russland?",
+      "answer": 11,
+      "unit": "Zeitzonen",
+      "source": "CIA World Factbook",
+      "asOf": "2024",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0031",
+      "question": "An wie viele Staaten grenzt China auf dem Land?",
+      "answer": 14,
+      "unit": "Staaten",
+      "source": "CIA World Factbook",
+      "asOf": "2024",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-wn-0032",
+      "question": "Wie viele Bundesstaaten hat Indien?",
+      "answer": 28,
+      "unit": "Bundesstaaten",
+      "source": "Government of India (india.gov.in)",
+      "asOf": "2024",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0033",
+      "question": "Wie viele Bundesstaaten hat Australien?",
+      "answer": 6,
+      "unit": "Bundesstaaten",
+      "source": "Australian Government (australia.gov.au)",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-wn-0034",
+      "question": "Wie viele Provinzen hat Kanada?",
+      "answer": 10,
+      "unit": "Provinzen",
+      "source": "Government of Canada (canada.ca)",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-wn-0035",
+      "question": "Wie viele Bundesstaaten hat Brasilien (ohne den Bundesdistrikt)?",
+      "answer": 26,
+      "unit": "Bundesstaaten",
+      "source": "Instituto Brasileiro de Geografia e Estatística (IBGE)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0036",
+      "question": "Aus wie vielen Inseln bestehen die Philippinen offiziell?",
+      "answer": 7641,
+      "unit": "Inseln",
+      "source": "National Mapping and Resource Information Authority (NAMRIA), Philippinen",
+      "asOf": "2016",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-wn-0037",
+      "question": "Aus wie vielen Inseln besteht Japan laut Neuzählung von 2023?",
+      "answer": 14125,
+      "unit": "Inseln",
+      "source": "Geospatial Information Authority of Japan (GSI)",
+      "asOf": "2023",
+      "difficulty": "schwer",
+      "typicalGuess": 7000
+    },
+    {
+      "id": "est-wn-0038",
+      "question": "Wie viele Seen hat Finnland ungefähr (gerundet auf Tausend)?",
+      "answer": 188000,
+      "unit": "Seen",
+      "source": "Statistics Finland / Finnish Environment Institute (SYKE)",
+      "asOf": "zeitlos",
+      "difficulty": "schwer",
+      "typicalGuess": 1000
+    },
+    {
+      "id": "est-wn-0039",
+      "question": "Wie lang ist die Küste Kanadas, die längste der Welt, in Kilometern?",
+      "answer": 243042,
+      "unit": "km",
+      "source": "Government of Canada (Natural Resources Canada)",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-wn-0040",
+      "question": "Durch wie viele Staaten fließt die Donau?",
+      "answer": 10,
+      "unit": "Staaten",
+      "source": "Internationale Kommission zum Schutz der Donau (ICPDR)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0041",
+      "question": "Wie viele Streifen hat die Flagge der USA?",
+      "answer": 13,
+      "unit": "Streifen",
+      "source": "U.S. Government (usa.gov)",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-wn-0042",
+      "question": "Wie viele Sterne zeigt die Flagge der Europäischen Union?",
+      "answer": 12,
+      "unit": "Sterne",
+      "source": "Europäische Union (european-union.europa.eu)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel",
+      "typicalGuess": 27
+    },
+    {
+      "id": "est-wn-0043",
+      "question": "Wie viele Sprachen werden weltweit gesprochen (gerundet auf Tausend)?",
+      "answer": 7000,
+      "unit": "Sprachen",
+      "source": "Ethnologue (SIL International)",
+      "asOf": "2024",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0044",
+      "question": "In welchem Jahr überschritt die Weltbevölkerung laut UN die Marke von 8 Milliarden?",
+      "answer": 2022,
+      "unit": "Jahr",
+      "source": "Vereinte Nationen (UN DESA)",
+      "asOf": "2022",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0045",
+      "question": "Wie lang ist die Chinesische Mauer mit allen Abschnitten laut Vermessung von 2012 in Kilometern?",
+      "answer": 21196,
+      "unit": "km",
+      "source": "Staatliche Denkmalverwaltung Chinas (SACH), 2012",
+      "asOf": "2012",
+      "difficulty": "schwer",
+      "typicalGuess": 6000
+    },
+    {
+      "id": "est-wn-0046",
+      "question": "Wie hoch ist der Eiffelturm einschließlich Antenne in Metern?",
+      "answer": 330,
+      "unit": "Meter",
+      "source": "Société d'Exploitation de la Tour Eiffel (SETE)",
+      "asOf": "2022",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-wn-0047",
+      "question": "In welchem Jahr wurde der Eiffelturm fertiggestellt?",
+      "answer": 1889,
+      "unit": "Jahr",
+      "source": "Société d'Exploitation de la Tour Eiffel (SETE)",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-wn-0048",
+      "question": "Wie hoch ist der Burj Khalifa in Dubai in Metern?",
+      "answer": 828,
+      "unit": "Meter",
+      "source": "Council on Tall Buildings and Urban Habitat (CTBUH)",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-wn-0049",
+      "question": "In welchem Jahr wurde die Freiheitsstatue in New York eingeweiht?",
+      "answer": 1886,
+      "unit": "Jahr",
+      "source": "U.S. National Park Service",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0050",
+      "question": "Wie hoch war die Cheops-Pyramide ursprünglich in Metern (gerundet)?",
+      "answer": 147,
+      "unit": "Meter",
+      "source": "Encyclopaedia Britannica",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0051",
+      "question": "In welchem Jahr wurde der Panamakanal eröffnet?",
+      "answer": 1914,
+      "unit": "Jahr",
+      "source": "Autoridad del Canal de Panamá (ACP)",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-wn-0052",
+      "question": "Wie lang ist der Panamakanal in Kilometern (gerundet)?",
+      "answer": 82,
+      "unit": "km",
+      "source": "Autoridad del Canal de Panamá (ACP)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0053",
+      "question": "In welchem Jahr wurde der Suezkanal eröffnet?",
+      "answer": 1869,
+      "unit": "Jahr",
+      "source": "Suez Canal Authority",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0054",
+      "question": "Wie lang ist der Suezkanal in Kilometern (gerundet)?",
+      "answer": 193,
+      "unit": "km",
+      "source": "Suez Canal Authority",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0055",
+      "question": "Wie lang ist der Eurotunnel unter dem Ärmelkanal in Kilometern (gerundet)?",
+      "answer": 50,
+      "unit": "km",
+      "source": "Getlink (Eurotunnel)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0056",
+      "question": "In welchem Jahr wurde die Golden Gate Bridge eröffnet?",
+      "answer": 1937,
+      "unit": "Jahr",
+      "source": "Golden Gate Bridge, Highway and Transportation District",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-wn-0057",
+      "question": "Wie lang ist die Hauptspannweite der Golden Gate Bridge in Metern (gerundet)?",
+      "answer": 1280,
+      "unit": "Meter",
+      "source": "Golden Gate Bridge, Highway and Transportation District",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0058",
+      "question": "In welchem Jahr nach Christus wurde das Kolosseum in Rom eingeweiht?",
+      "answer": 80,
+      "unit": "Jahr",
+      "source": "Encyclopaedia Britannica",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-wn-0059",
+      "question": "In welchem Jahr machte Hiram Bingham Machu Picchu weltbekannt?",
+      "answer": 1911,
+      "unit": "Jahr",
+      "source": "Encyclopaedia Britannica",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0060",
+      "question": "In welchem Jahr sank die Titanic?",
+      "answer": 1912,
+      "unit": "Jahr",
+      "source": "Encyclopaedia Britannica",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-wn-0061",
+      "question": "Wie lang war die Titanic in Metern (gerundet)?",
+      "answer": 269,
+      "unit": "Meter",
+      "source": "Encyclopaedia Britannica",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0062",
+      "question": "In welchem Jahr erreichte Roald Amundsen als Erster den Südpol?",
+      "answer": 1911,
+      "unit": "Jahr",
+      "source": "Norsk Polarinstitutt",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0063",
+      "question": "In welchem Jahr wurde der Mount Everest zum ersten Mal bestiegen?",
+      "answer": 1953,
+      "unit": "Jahr",
+      "source": "Royal Geographical Society",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-wn-0064",
+      "question": "Wie lang ist die Danyang-Kunshan-Brücke in China, die längste Brücke der Welt, in Kilometern (gerundet)?",
+      "answer": 165,
+      "unit": "km",
+      "source": "Guinness World Records",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-wn-0065",
+      "question": "Wie lang ist die Transsibirische Eisenbahn von Moskau nach Wladiwostok in Kilometern?",
+      "answer": 9289,
+      "unit": "km",
+      "source": "Russische Eisenbahnen (RZD)",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-wn-0066",
+      "question": "Wie tief ist die Kola-Bohrung, das tiefste Bohrloch der Welt, in Metern?",
+      "answer": 12262,
+      "unit": "Meter",
+      "source": "Guinness World Records",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-wn-0067",
+      "question": "Wie lang ist der Erdumfang am Äquator in Kilometern (gerundet)?",
+      "answer": 40075,
+      "unit": "km",
+      "source": "NASA",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-wn-0068",
+      "question": "Wie groß ist der mittlere Erdradius in Kilometern (gerundet)?",
+      "answer": 6371,
+      "unit": "km",
+      "source": "NASA",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0069",
+      "question": "Wie weit ist der Mond im Durchschnitt von der Erde entfernt in Kilometern (gerundet auf Hundert)?",
+      "answer": 384400,
+      "unit": "km",
+      "source": "NASA",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-wn-0070",
+      "question": "Wie weit ist die Sonne im Mittel von der Erde entfernt in Millionen Kilometern (gerundet)?",
+      "answer": 150,
+      "unit": "Millionen km",
+      "source": "NASA",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-wn-0071",
+      "question": "Wie viele Kilometer legt Licht pro Sekunde zurück (gerundet auf Tausend)?",
+      "answer": 300000,
+      "unit": "km",
+      "source": "Bureau International des Poids et Mesures (BIPM)",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-wn-0072",
+      "question": "Wie viele Sekunden braucht das Sonnenlicht im Mittel bis zur Erde (gerundet)?",
+      "answer": 499,
+      "unit": "Sekunden",
+      "source": "NASA",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-wn-0073",
+      "question": "Wie viele Milliarden Kilometer ist ein Lichtjahr lang (gerundet)?",
+      "answer": 9461,
+      "unit": "Milliarden km",
+      "source": "Internationale Astronomische Union (IAU)",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-wn-0074",
+      "question": "Wie groß ist der Durchmesser des Mondes in Kilometern (gerundet)?",
+      "answer": 3474,
+      "unit": "km",
+      "source": "NASA",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0075",
+      "question": "Wie viele Menschen haben bisher den Mond betreten?",
+      "answer": 12,
+      "unit": "Menschen",
+      "source": "NASA",
+      "asOf": "2024",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-wn-0076",
+      "question": "In welchem Jahr fand die bislang letzte bemannte Mondlandung statt?",
+      "answer": 1972,
+      "unit": "Jahr",
+      "source": "NASA",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0077",
+      "question": "In welchem Jahr startete Sputnik 1, der erste künstliche Erdsatellit?",
+      "answer": 1957,
+      "unit": "Jahr",
+      "source": "NASA",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-wn-0078",
+      "question": "In welchem Jahr flog Juri Gagarin als erster Mensch ins All?",
+      "answer": 1961,
+      "unit": "Jahr",
+      "source": "Europäische Weltraumorganisation (ESA)",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-wn-0079",
+      "question": "In welchem Jahr wurde das erste Modul der Internationalen Raumstation ISS gestartet?",
+      "answer": 1998,
+      "unit": "Jahr",
+      "source": "NASA",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0080",
+      "question": "Mit wie vielen km/h umkreist die ISS die Erde ungefähr (gerundet auf Tausend)?",
+      "answer": 28000,
+      "unit": "km/h",
+      "source": "NASA",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0081",
+      "question": "Wie heiß ist die Oberfläche der Sonne in Grad Celsius (gerundet auf Hundert)?",
+      "answer": 5500,
+      "unit": "Grad Celsius",
+      "source": "NASA",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-wn-0082",
+      "question": "Wie viele Erden passen nebeneinander in den Durchmesser des Jupiters (gerundet)?",
+      "answer": 11,
+      "unit": "Erden",
+      "source": "NASA",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0083",
+      "question": "Wie viele Erden passen nebeneinander in den Durchmesser der Sonne (gerundet)?",
+      "answer": 109,
+      "unit": "Erden",
+      "source": "NASA",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-wn-0084",
+      "question": "In welchem Jahr wurde Pluto entdeckt?",
+      "answer": 1930,
+      "unit": "Jahr",
+      "source": "Lowell Observatory",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0085",
+      "question": "Wie viele Zwergplaneten erkennt die Internationale Astronomische Union offiziell an?",
+      "answer": 5,
+      "unit": "Zwergplaneten",
+      "source": "Internationale Astronomische Union (IAU)",
+      "asOf": "2024",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-wn-0086",
+      "question": "In welchem Jahr wurde die Raumsonde Voyager 1 gestartet?",
+      "answer": 1977,
+      "unit": "Jahr",
+      "source": "NASA Jet Propulsion Laboratory",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0087",
+      "question": "In welchem Jahr wurde das Hubble-Weltraumteleskop gestartet?",
+      "answer": 1990,
+      "unit": "Jahr",
+      "source": "NASA",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-wn-0088",
+      "question": "Wie alt ist das Universum in Milliarden Jahren (gerundet auf ganze Milliarden)?",
+      "answer": 14,
+      "unit": "Milliarden Jahre",
+      "source": "ESA (Planck-Mission)",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-wn-0089",
+      "question": "Wie alt ist die Erde in Millionen Jahren (gerundet auf Hundert Millionen)?",
+      "answer": 4500,
+      "unit": "Millionen Jahre",
+      "source": "U.S. Geological Survey (USGS)",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-wn-0090",
+      "question": "Wie viele Erdtage dauert ein Jahr auf dem Mars (gerundet)?",
+      "answer": 687,
+      "unit": "Tage",
+      "source": "NASA",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0091",
+      "question": "Wie viele Erdtage braucht die Venus für eine Drehung um sich selbst (gerundet)?",
+      "answer": 243,
+      "unit": "Tage",
+      "source": "NASA",
+      "asOf": "zeitlos",
+      "difficulty": "schwer",
+      "typicalGuess": 1
+    },
+    {
+      "id": "est-wn-0092",
+      "question": "Wie viele Monde hat der Mars?",
+      "answer": 2,
+      "unit": "Monde",
+      "source": "NASA",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-wn-0093",
+      "question": "Nach wie vielen Jahren kehrt der Halleysche Komet ungefähr zurück?",
+      "answer": 76,
+      "unit": "Jahre",
+      "source": "NASA",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0094",
+      "question": "In welchem Jahr wird der Halleysche Komet das nächste Mal in Erdnähe erwartet?",
+      "answer": 2061,
+      "unit": "Jahr",
+      "source": "NASA",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0095",
+      "question": "Wie viele Sternbilder sind von der Internationalen Astronomischen Union offiziell festgelegt?",
+      "answer": 88,
+      "unit": "Sternbilder",
+      "source": "Internationale Astronomische Union (IAU)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0096",
+      "question": "Wie viele Lichtjahre ist Proxima Centauri, der nächste Stern nach der Sonne, entfernt (gerundet)?",
+      "answer": 4,
+      "unit": "Lichtjahre",
+      "source": "NASA",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-wn-0097",
+      "question": "In welchem Jahr wurde der Planet Neptun entdeckt?",
+      "answer": 1846,
+      "unit": "Jahr",
+      "source": "NASA",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-wn-0098",
+      "question": "In welchem Jahr entdeckte Wilhelm Herschel den Planeten Uranus?",
+      "answer": 1781,
+      "unit": "Jahr",
+      "source": "NASA",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0099",
+      "question": "Wie viele Lichtjahre misst die Milchstraße ungefähr im Durchmesser (gerundet auf Zehntausend)?",
+      "answer": 100000,
+      "unit": "Lichtjahre",
+      "source": "NASA",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0100",
+      "question": "In welcher Höhe in Kilometern beginnt nach gängiger Definition (Kármán-Linie) der Weltraum?",
+      "answer": 100,
+      "unit": "km",
+      "source": "Fédération Aéronautique Internationale (FAI)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0101",
+      "question": "Wie viel Prozent der Erdanziehung herrschen auf dem Mond (gerundet)?",
+      "answer": 17,
+      "unit": "Prozent",
+      "source": "NASA",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0102",
+      "question": "In welchem Jahr explodierte der Meteor von Tscheljabinsk über Russland?",
+      "answer": 2013,
+      "unit": "Jahr",
+      "source": "NASA",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0103",
+      "question": "In welchem Jahr ereignete sich das Tunguska-Ereignis in Sibirien?",
+      "answer": 1908,
+      "unit": "Jahr",
+      "source": "NASA",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0104",
+      "question": "Vor wie vielen Millionen Jahren starben die Dinosaurier (außer den Vögeln) aus?",
+      "answer": 66,
+      "unit": "Millionen Jahre",
+      "source": "Natural History Museum London",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-wn-0105",
+      "question": "Vor wie vielen Jahren lebten die ältesten bekannten Vertreter des Homo sapiens (gerundet auf Hunderttausend)?",
+      "answer": 300000,
+      "unit": "Jahre",
+      "source": "Max-Planck-Institut für evolutionäre Anthropologie",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-wn-0106",
+      "question": "Um wie viel Grad ist die Erdachse geneigt (gerundet)?",
+      "answer": 23,
+      "unit": "Grad",
+      "source": "NASA",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0107",
+      "question": "Mit wie vielen km/h dreht sich die Erdoberfläche am Äquator (gerundet auf Zehn)?",
+      "answer": 1670,
+      "unit": "km/h",
+      "source": "NASA",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-wn-0108",
+      "question": "Mit wie vielen Kilometern pro Sekunde umkreist die Erde die Sonne (gerundet)?",
+      "answer": 30,
+      "unit": "km/s",
+      "source": "NASA",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0109",
+      "question": "Wie viele ganze Tage braucht der Mond für eine Erdumrundung (siderischer Monat, abgerundet)?",
+      "answer": 27,
+      "unit": "Tage",
+      "source": "NASA",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0110",
+      "question": "Aus wie vielen Knochen besteht das Skelett eines erwachsenen Menschen?",
+      "answer": 206,
+      "unit": "Knochen",
+      "source": "Gray's Anatomy (Standardwerk)",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-wn-0111",
+      "question": "Wie viele Zähne hat ein vollständiges Erwachsenengebiss einschließlich Weisheitszähnen?",
+      "answer": 32,
+      "unit": "Zähne",
+      "source": "Bundeszahnärztekammer",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-wn-0112",
+      "question": "Wie viele Milchzähne hat ein Kind?",
+      "answer": 20,
+      "unit": "Zähne",
+      "source": "Bundeszahnärztekammer",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-wn-0113",
+      "question": "Wie viele Chromosomen hat eine menschliche Körperzelle normalerweise?",
+      "answer": 46,
+      "unit": "Chromosomen",
+      "source": "National Human Genome Research Institute (NHGRI)",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-wn-0114",
+      "question": "Wie viele Tage lebt ein rotes Blutkörperchen beim Menschen ungefähr?",
+      "answer": 120,
+      "unit": "Tage",
+      "source": "MSD Manual",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0115",
+      "question": "Wie viele Millimeter misst der Steigbügel, der kleinste Knochen des Menschen, ungefähr?",
+      "answer": 3,
+      "unit": "mm",
+      "source": "Gray's Anatomy (Standardwerk)",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-wn-0116",
+      "question": "Wie viele Gehörknöchelchen hat ein Mensch in jedem Ohr?",
+      "answer": 3,
+      "unit": "Knochen",
+      "source": "Gray's Anatomy (Standardwerk)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0117",
+      "question": "Wie viele Haare wachsen auf dem Kopf eines Menschen durchschnittlich (gerundet auf Zehntausend)?",
+      "answer": 100000,
+      "unit": "Haare",
+      "source": "American Academy of Dermatology",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0118",
+      "question": "Wie viele Milliarden Nervenzellen hat das menschliche Gehirn ungefähr?",
+      "answer": 86,
+      "unit": "Milliarden",
+      "source": "Herculano-Houzel, Frontiers in Human Neuroscience (2009)",
+      "asOf": "zeitlos",
+      "difficulty": "schwer",
+      "typicalGuess": 100
+    },
+    {
+      "id": "est-wn-0119",
+      "question": "Wie viele Rippen hat ein Mensch normalerweise insgesamt?",
+      "answer": 24,
+      "unit": "Rippen",
+      "source": "Gray's Anatomy (Standardwerk)",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-wn-0120",
+      "question": "Aus wie vielen Knochen besteht eine menschliche Hand (inklusive Handwurzel)?",
+      "answer": 27,
+      "unit": "Knochen",
+      "source": "Gray's Anatomy (Standardwerk)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0121",
+      "question": "Aus wie vielen Knochen besteht der menschliche Schädel?",
+      "answer": 22,
+      "unit": "Knochen",
+      "source": "Gray's Anatomy (Standardwerk)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0122",
+      "question": "Wie viele Liter Blut hat ein erwachsener Mensch ungefähr?",
+      "answer": 5,
+      "unit": "Liter",
+      "source": "Deutsches Rotes Kreuz (Blutspendedienst)",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-wn-0123",
+      "question": "Aus wie vielen Billionen menschlichen Zellen besteht der Körper eines Erwachsenen ungefähr?",
+      "answer": 30,
+      "unit": "Billionen",
+      "source": "Sender, Fuchs & Milo, PLOS Biology (2016)",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-wn-0124",
+      "question": "Wie viel Prozent des Körpers eines Erwachsenen bestehen ungefähr aus Wasser?",
+      "answer": 60,
+      "unit": "Prozent",
+      "source": "U.S. Geological Survey (USGS Water Science School)",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-wn-0125",
+      "question": "Wie viele Meter DNA stecken ungefähr in einer einzigen menschlichen Zelle (gerundet)?",
+      "answer": 2,
+      "unit": "Meter",
+      "source": "National Human Genome Research Institute (NHGRI)",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-wn-0126",
+      "question": "Wie viele proteinkodierende Gene hat der Mensch ungefähr (gerundet auf Tausend)?",
+      "answer": 20000,
+      "unit": "Gene",
+      "source": "National Human Genome Research Institute (NHGRI)",
+      "asOf": "zeitlos",
+      "difficulty": "schwer",
+      "typicalGuess": 100000
+    },
+    {
+      "id": "est-wn-0127",
+      "question": "Wie oft schlägt ein menschliches Herz ungefähr an einem Tag (gerundet auf Zehntausend)?",
+      "answer": 100000,
+      "unit": "Schläge",
+      "source": "American Heart Association",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0128",
+      "question": "Wie viele Halswirbel hat eine Giraffe?",
+      "answer": 7,
+      "unit": "Halswirbel",
+      "source": "Smithsonian's National Zoo & Conservation Biology Institute",
+      "asOf": "zeitlos",
+      "difficulty": "schwer",
+      "typicalGuess": 20
+    },
+    {
+      "id": "est-wn-0129",
+      "question": "Wie viele Monate dauert die Tragzeit eines Elefanten ungefähr?",
+      "answer": 22,
+      "unit": "Monate",
+      "source": "San Diego Zoo Wildlife Alliance",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0130",
+      "question": "Wie viele Elefantenarten gibt es heute?",
+      "answer": 3,
+      "unit": "Arten",
+      "source": "IUCN",
+      "asOf": "2024",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0131",
+      "question": "Wie viele Sätze Backenzähne bekommt ein Elefant im Laufe seines Lebens?",
+      "answer": 6,
+      "unit": "Sätze",
+      "source": "San Diego Zoo Wildlife Alliance",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-wn-0132",
+      "question": "Wie viele Herzen hat ein Oktopus?",
+      "answer": 3,
+      "unit": "Herzen",
+      "source": "Smithsonian Ocean",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-wn-0133",
+      "question": "Wie viele Augen hat eine Honigbiene insgesamt?",
+      "answer": 5,
+      "unit": "Augen",
+      "source": "Länderinstitut für Bienenkunde Hohen Neuendorf",
+      "asOf": "zeitlos",
+      "difficulty": "schwer",
+      "typicalGuess": 2
+    },
+    {
+      "id": "est-wn-0134",
+      "question": "Wie viele Eier kann eine Bienenkönigin im Sommer pro Tag legen (gerundet auf Tausend)?",
+      "answer": 2000,
+      "unit": "Eier",
+      "source": "Deutscher Imkerbund",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0135",
+      "question": "Wie viele Augen haben die meisten Spinnen?",
+      "answer": 8,
+      "unit": "Augen",
+      "source": "Naturhistorisches Museum Wien",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-wn-0136",
+      "question": "Wie viele Zähne hat ein ausgewachsener Hund?",
+      "answer": 42,
+      "unit": "Zähne",
+      "source": "American Veterinary Dental College",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0137",
+      "question": "Wie viele Zähne hat eine ausgewachsene Hauskatze?",
+      "answer": 30,
+      "unit": "Zähne",
+      "source": "American Veterinary Dental College",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0138",
+      "question": "Wie viele Zehen hat eine Hauskatze normalerweise insgesamt?",
+      "answer": 18,
+      "unit": "Zehen",
+      "source": "Cornell University College of Veterinary Medicine",
+      "asOf": "zeitlos",
+      "difficulty": "mittel",
+      "typicalGuess": 20
+    },
+    {
+      "id": "est-wn-0139",
+      "question": "Aus wie vielen Kammern besteht der Magen einer Kuh?",
+      "answer": 4,
+      "unit": "Kammern",
+      "source": "Bundesinformationszentrum Landwirtschaft",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-wn-0140",
+      "question": "Wie viele Beine hat der Tausendfüßer-Rekordhalter Eumillipes persephone?",
+      "answer": 1306,
+      "unit": "Beine",
+      "source": "Marek et al., Scientific Reports (2021)",
+      "asOf": "zeitlos",
+      "difficulty": "schwer",
+      "typicalGuess": 1000
+    },
+    {
+      "id": "est-wn-0141",
+      "question": "Wie viele Beine hat eine Krabbe (einschließlich Scheren)?",
+      "answer": 10,
+      "unit": "Beine",
+      "source": "Smithsonian Ocean",
+      "asOf": "zeitlos",
+      "difficulty": "mittel",
+      "typicalGuess": 8
+    },
+    {
+      "id": "est-wn-0142",
+      "question": "Um wie viel Grad kann eine Eule ihren Kopf maximal drehen?",
+      "answer": 270,
+      "unit": "Grad",
+      "source": "Johns Hopkins University School of Medicine (2013)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel",
+      "typicalGuess": 360
+    },
+    {
+      "id": "est-wn-0143",
+      "question": "Wie viele km/h erreicht ein Strauß im Sprint ungefähr?",
+      "answer": 70,
+      "unit": "km/h",
+      "source": "San Diego Zoo Wildlife Alliance",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0144",
+      "question": "Wie viele Tage brütet eine Henne ihre Eier aus?",
+      "answer": 21,
+      "unit": "Tage",
+      "source": "Bundesinformationszentrum Landwirtschaft",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-wn-0145",
+      "question": "Wie viele Arten von Meeresschildkröten gibt es?",
+      "answer": 7,
+      "unit": "Arten",
+      "source": "NOAA Fisheries",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-wn-0146",
+      "question": "Wie viele Bärenarten gibt es?",
+      "answer": 8,
+      "unit": "Arten",
+      "source": "IUCN Bear Specialist Group",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-wn-0147",
+      "question": "Wie viel Prozent der Nahrung eines Großen Pandas besteht aus Bambus?",
+      "answer": 99,
+      "unit": "Prozent",
+      "source": "WWF",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0148",
+      "question": "Wie viel Prozent ihrer DNA teilen Menschen und Schimpansen (gerundet auf ganze Prozent)?",
+      "answer": 99,
+      "unit": "Prozent",
+      "source": "Smithsonian National Museum of Natural History",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0149",
+      "question": "Wie hoch ist Hyperion, der höchste bekannte Baum der Erde, in Metern (gerundet)?",
+      "answer": 116,
+      "unit": "Meter",
+      "source": "U.S. National Park Service (Redwood National and State Parks)",
+      "asOf": "2019",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0150",
+      "question": "Wie viele Kubikmeter Holz hat der Mammutbaum General Sherman (gerundet)?",
+      "answer": 1487,
+      "unit": "Kubikmeter",
+      "source": "U.S. National Park Service (Sequoia & Kings Canyon)",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-wn-0151",
+      "question": "Wie viele Tonnen wiegt der Espenklon Pando in Utah ungefähr (gerundet auf Tausend)?",
+      "answer": 6000,
+      "unit": "Tonnen",
+      "source": "USDA Forest Service",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-wn-0152",
+      "question": "Wie viele Zentimeter kann manche Bambusart an einem einzigen Tag wachsen (Rekord, gerundet)?",
+      "answer": 91,
+      "unit": "cm",
+      "source": "Guinness World Records",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-wn-0153",
+      "question": "Wie hoch war die höchste je gemessene Sonnenblume in Zentimetern?",
+      "answer": 917,
+      "unit": "cm",
+      "source": "Guinness World Records",
+      "asOf": "2014",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-wn-0154",
+      "question": "Wie oft muss ein Beutetier die Fühlhaare einer Venusfliegenfalle berühren, damit sie zuschnappt?",
+      "answer": 2,
+      "unit": "Berührungen",
+      "source": "Universität Würzburg (Hedrich et al., Current Biology 2016)",
+      "asOf": "zeitlos",
+      "difficulty": "schwer",
+      "typicalGuess": 1
+    },
+    {
+      "id": "est-wn-0155",
+      "question": "Wie viel Prozent der Luft bestehen aus Sauerstoff (gerundet)?",
+      "answer": 21,
+      "unit": "Prozent",
+      "source": "NASA",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-wn-0156",
+      "question": "Wie hoch war die CO2-Konzentration auf dem Mauna Loa im Jahresmittel 2024 in ppm (gerundet)?",
+      "answer": 425,
+      "unit": "ppm",
+      "source": "NOAA Global Monitoring Laboratory",
+      "asOf": "2024",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0157",
+      "question": "Wie hoch ist die höchste je offiziell gemessene Lufttemperatur in Grad Celsius (gerundet)?",
+      "answer": 57,
+      "unit": "Grad Celsius",
+      "source": "World Meteorological Organization (WMO)",
+      "asOf": "2024",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-wn-0158",
+      "question": "Wie viele Grad unter null betrug die tiefste je gemessene Lufttemperatur auf der Erde (gerundet)?",
+      "answer": 89,
+      "unit": "Grad unter null",
+      "source": "World Meteorological Organization (WMO)",
+      "asOf": "2024",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0159",
+      "question": "Wie hoch war die stärkste je gemessene Windböe (ohne Tornados) in km/h (gerundet)?",
+      "answer": 408,
+      "unit": "km/h",
+      "source": "World Meteorological Organization (WMO)",
+      "asOf": "2024",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-wn-0160",
+      "question": "Wie viele Millimeter Regen fielen beim Weltrekord in 24 Stunden (La Réunion, 1966)?",
+      "answer": 1825,
+      "unit": "mm",
+      "source": "World Meteorological Organization (WMO)",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-wn-0161",
+      "question": "Wie viele Blitze entstehen weltweit durchschnittlich pro Sekunde (gerundet)?",
+      "answer": 44,
+      "unit": "Blitze",
+      "source": "NASA",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-wn-0162",
+      "question": "Wie heiß kann ein Blitzkanal werden in Grad Celsius (gerundet auf Tausend)?",
+      "answer": 30000,
+      "unit": "Grad Celsius",
+      "source": "Deutscher Wetterdienst (DWD)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0163",
+      "question": "Welche Stufe ist die höchste der Beaufort-Skala für Windstärken?",
+      "answer": 12,
+      "unit": "Beaufort",
+      "source": "Deutscher Wetterdienst (DWD)",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-wn-0164",
+      "question": "Ab wie vielen km/h Windgeschwindigkeit spricht man von einem Orkan (Windstärke 12)?",
+      "answer": 118,
+      "unit": "km/h",
+      "source": "Deutscher Wetterdienst (DWD)",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-wn-0165",
+      "question": "Wie viele Kategorien hat die Saffir-Simpson-Skala für Hurrikans?",
+      "answer": 5,
+      "unit": "Kategorien",
+      "source": "NOAA National Hurricane Center",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-wn-0166",
+      "question": "Wie viele Grundformen (Gattungen) von Wolken unterscheidet die Meteorologie?",
+      "answer": 10,
+      "unit": "Gattungen",
+      "source": "World Meteorological Organization (International Cloud Atlas)",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-wn-0167",
+      "question": "Wie viele Arme hat eine typische Schneeflocke?",
+      "answer": 6,
+      "unit": "Arme",
+      "source": "Deutscher Wetterdienst (DWD)",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-wn-0168",
+      "question": "Wie hoch ist der mittlere Luftdruck auf Meereshöhe in Hektopascal (gerundet)?",
+      "answer": 1013,
+      "unit": "hPa",
+      "source": "Deutscher Wetterdienst (DWD)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0169",
+      "question": "Wie viel Prozent der Erdoberfläche sind von Wasser bedeckt (gerundet)?",
+      "answer": 71,
+      "unit": "Prozent",
+      "source": "U.S. Geological Survey (USGS)",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-wn-0170",
+      "question": "Wie viel Prozent des Wassers auf der Erde befinden sich in den Ozeanen (gerundet)?",
+      "answer": 97,
+      "unit": "Prozent",
+      "source": "U.S. Geological Survey (USGS)",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-wn-0171",
+      "question": "Wie tief sind die Ozeane im Durchschnitt in Metern (gerundet auf Hundert)?",
+      "answer": 3700,
+      "unit": "Meter",
+      "source": "National Oceanic and Atmospheric Administration (NOAA)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0172",
+      "question": "Wie viele Gramm Salz enthält ein Kilogramm Meerwasser im Durchschnitt (gerundet)?",
+      "answer": 35,
+      "unit": "Gramm",
+      "source": "National Oceanic and Atmospheric Administration (NOAA)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0173",
+      "question": "Wie viel Prozent eines Eisbergs liegen ungefähr unter der Wasseroberfläche (gerundet auf Zehn)?",
+      "answer": 90,
+      "unit": "Prozent",
+      "source": "National Oceanic and Atmospheric Administration (NOAA)",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-wn-0174",
+      "question": "Wie viele Meter beträgt der Tidenhub in der Bay of Fundy maximal (gerundet)?",
+      "answer": 16,
+      "unit": "Meter",
+      "source": "Government of Canada (Fisheries and Oceans Canada)",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-wn-0175",
+      "question": "Wie lang ist das Great Barrier Reef in Kilometern (gerundet auf Hundert)?",
+      "answer": 2300,
+      "unit": "km",
+      "source": "Great Barrier Reef Marine Park Authority",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0176",
+      "question": "Wie viele Meter pro Sekunde legt Schall in Luft bei 20 Grad Celsius zurück (gerundet)?",
+      "answer": 343,
+      "unit": "m/s",
+      "source": "Physikalisch-Technische Bundesanstalt (PTB)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0177",
+      "question": "Wie viele Grad unter null liegt der absolute Nullpunkt in Grad Celsius (gerundet)?",
+      "answer": 273,
+      "unit": "Grad unter null",
+      "source": "Bureau International des Poids et Mesures (BIPM)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0178",
+      "question": "Wie viele chemische Elemente umfasst das Periodensystem derzeit?",
+      "answer": 118,
+      "unit": "Elemente",
+      "source": "International Union of Pure and Applied Chemistry (IUPAC)",
+      "asOf": "2024",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0179",
+      "question": "In welchem Jahr nach Christus zerstörte der Vesuv die Stadt Pompeji?",
+      "answer": 79,
+      "unit": "Jahr",
+      "source": "Parco Archeologico di Pompei",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-wn-0180",
+      "question": "In welchem Jahr brach der Krakatau in Indonesien verheerend aus?",
+      "answer": 1883,
+      "unit": "Jahr",
+      "source": "Smithsonian Institution, Global Volcanism Program",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0181",
+      "question": "In welchem Jahr brach der Tambora aus, was zum Jahr ohne Sommer führte?",
+      "answer": 1815,
+      "unit": "Jahr",
+      "source": "Smithsonian Institution, Global Volcanism Program",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-wn-0182",
+      "question": "In welchem Jahr brach der Mount St. Helens in den USA aus?",
+      "answer": 1980,
+      "unit": "Jahr",
+      "source": "U.S. Geological Survey (USGS)",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-wn-0183",
+      "question": "In welchem Jahr legte der Ausbruch des Eyjafjallajökull den Flugverkehr in Europa lahm?",
+      "answer": 2010,
+      "unit": "Jahr",
+      "source": "Icelandic Meteorological Office",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-wn-0184",
+      "question": "Wie viele potenziell aktive Vulkane gibt es an Land weltweit ungefähr (gerundet auf Fünfzig)?",
+      "answer": 1350,
+      "unit": "Vulkane",
+      "source": "U.S. Geological Survey (USGS)",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-wn-0185",
+      "question": "Wie viele Stockwerke hat der Burj Khalifa?",
+      "answer": 163,
+      "unit": "Stockwerke",
+      "source": "Council on Tall Buildings and Urban Habitat (CTBUH)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0186",
+      "question": "In welchem Jahr landeten erstmals Menschen auf dem Mond?",
+      "answer": 1969,
+      "unit": "Jahr",
+      "source": "NASA",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-wn-0187",
+      "question": "Wie viele Mitgliedstaaten hat die Europäische Union?",
+      "answer": 27,
+      "unit": "Staaten",
+      "source": "Europäische Union (european-union.europa.eu)",
+      "asOf": "2024",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-wn-0188",
+      "question": "Wie viele Arme haben die meisten Seesterne?",
+      "answer": 5,
+      "unit": "Arme",
+      "source": "Smithsonian Ocean",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-wn-0189",
+      "question": "Wie viele Kilometer sind es entlang eines Meridians vom Nordpol bis zum Äquator (gerundet auf Tausend)?",
+      "answer": 10000,
+      "unit": "km",
+      "source": "Bureau International des Poids et Mesures (BIPM)",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0190",
+      "question": "Wie viele Stunden dauert ein Tag auf dem Jupiter (gerundet)?",
+      "answer": 10,
+      "unit": "Stunden",
+      "source": "NASA",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-wn-0191",
+      "question": "Wie viele Erdtage dauert ein Jahr auf dem Merkur (gerundet)?",
+      "answer": 88,
+      "unit": "Tage",
+      "source": "NASA",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0192",
+      "question": "Wie viele Hörner hat ein Breitmaulnashorn?",
+      "answer": 2,
+      "unit": "Hörner",
+      "source": "WWF",
+      "asOf": "zeitlos",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "est-wn-0193",
+      "question": "Wie viele Arten gehören zur Gattung der Großkatzen (Panthera)?",
+      "answer": 5,
+      "unit": "Arten",
+      "source": "IUCN Cat Specialist Group",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-wn-0194",
+      "question": "In welchem Jahr wurde der Antarktisvertrag unterzeichnet?",
+      "answer": 1959,
+      "unit": "Jahr",
+      "source": "Sekretariat des Antarktisvertrags (ats.aq)",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-wn-0195",
+      "question": "In welchem Jahr landete der NASA-Rover Curiosity auf dem Mars?",
+      "answer": 2012,
+      "unit": "Jahr",
+      "source": "NASA Jet Propulsion Laboratory",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0196",
+      "question": "Vor wie vielen Jahren begann das Holozän, unsere heutige Warmzeit (gerundet auf Hundert)?",
+      "answer": 11700,
+      "unit": "Jahre",
+      "source": "International Commission on Stratigraphy (ICS)",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-wn-0197",
+      "question": "Wie viele Planeten unseres Sonnensystems besitzen Ringe?",
+      "answer": 4,
+      "unit": "Planeten",
+      "source": "NASA",
+      "asOf": "zeitlos",
+      "difficulty": "mittel",
+      "typicalGuess": 1
+    },
+    {
+      "id": "est-wn-0198",
+      "question": "In wie vielen Kilometern Höhe umkreist die ISS die Erde ungefähr (gerundet auf Hundert)?",
+      "answer": 400,
+      "unit": "km",
+      "source": "NASA",
+      "asOf": "zeitlos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "est-wn-0199",
+      "question": "Wie viele Zehen hat ein Strauß an jedem Fuß?",
+      "answer": 2,
+      "unit": "Zehen",
+      "source": "San Diego Zoo Wildlife Alliance",
+      "asOf": "zeitlos",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "est-wn-0200",
+      "question": "Wie viele Flügel hat eine Honigbiene?",
+      "answer": 4,
+      "unit": "Flügel",
+      "source": "Länderinstitut für Bienenkunde Hohen Neuendorf",
+      "asOf": "zeitlos",
+      "difficulty": "mittel",
+      "typicalGuess": 2
+    },
+    {
+      "id": "est-wn-0201",
+      "question": "Wie viele Stunden dauert ein Tag auf dem Mars (gerundet)?",
+      "answer": 25,
+      "unit": "Stunden",
+      "source": "NASA",
+      "asOf": "zeitlos",
+      "difficulty": "mittel",
+      "typicalGuess": 24
+    }
+  ]
+}

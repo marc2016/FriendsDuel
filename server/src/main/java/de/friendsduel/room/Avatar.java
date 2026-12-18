@@ -1,5 +1,6 @@
 package de.friendsduel.room;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
@@ -36,13 +37,30 @@ public record Avatar(
   public static Avatar fallbackFor(Nickname nickname) {
     var pick = new Random(nickname.value().toLowerCase(Locale.ROOT).hashCode());
     return new Avatar(
-        oneOf(AvatarBuild.values(), pick),
+        oneOf(AvatarBuild.ofPlayers(), pick),
         oneOf(AvatarSkin.values(), pick),
         oneOf(AvatarHair.values(), pick),
         oneOf(AvatarHairColour.values(), pick),
         oneOf(AvatarTop.values(), pick),
         oneOf(AvatarColour.values(), pick),
         List.of(oneOf(AvatarExtra.values(), pick)));
+  }
+
+  /** The figure of every bot: a small robot, drawn by the devices in the colour of its team. */
+  public static Avatar robot() {
+    return new Avatar(
+        AvatarBuild.ROBOT,
+        AvatarSkin.values()[0],
+        AvatarHair.values()[0],
+        AvatarHairColour.values()[0],
+        AvatarTop.values()[0],
+        AvatarColour.values()[0],
+        List.of());
+  }
+
+  @JsonIgnore
+  public boolean isRobot() {
+    return build == AvatarBuild.ROBOT;
   }
 
   private static <T> T oneOf(T[] parts, Random pick) {

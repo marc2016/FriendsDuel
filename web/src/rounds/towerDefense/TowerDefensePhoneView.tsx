@@ -1,0 +1,268 @@
+import { useState } from 'react'
+import { Problem } from '@/components/Problem'
+import { Button } from '@/components/ui/button'
+import type {
+  TowerDefenseBuildingKind,
+  TowerDefenseField,
+  TowerDefenseView,
+} from '@/generated/messages'
+import { TEAM_COLOURS } from '@/lib/teamColours'
+import { cn } from '@/lib/utils'
+import type { PhoneViewProps } from '@/rounds/roundTypes'
+import { Breakthroughs } from '@/rounds/towerDefense/Breakthroughs'
+import { FieldGrid } from '@/rounds/towerDefense/FieldGrid'
+import { BarrierIcon, CannonIcon, MonsterIcon } from '@/rounds/towerDefense/MonsterIcon'
+import { previewOf } from '@/rounds/towerDefense/paths'
+import { coloursOf, resultText } from '@/rounds/towerDefense/teams'
+import { useLatestBreakthrough } from '@/rounds/towerDefense/towerDefenseEffects'
+
+const KIND_NAMES: Record<TowerDefenseBuildingKind, string> = {
+  CANNON: 'Kanone',
+  BARRIER: 'Barriere',
+}
+
+type Plan = { kind: TowerDefenseBuildingKind; place: number | null }
+
+export function TowerDefensePhoneView({ content, allowedActions, act, problem }: PhoneViewProps) {
+  const view = content as TowerDefenseView
+  const [plan, setPlan] = useState<Plan | null>(null)
+  const me = view.players.find((player) => player.nickname === view.me)
+  const own = view.fields.find((field) => field.id === me?.field)
+  const opponent = view.fields.find((field) => field.id === me?.opponentField)
+  const colours = coloursOf(view)
+  const canMove = allowedActions.includes('SUGGEST') && view.phase === 'playing'
+  const ownFlash = useLatestBreakthrough(own?.id)
+  const opponentFlash = useLatestBreakthrough(opponent?.id)
+
+  if (!me || !own) {
+    return <Watching view={view} />
+  }
+
+  const price = (kind: TowerDefenseBuildingKind) =>
+    kind === 'CANNON' ? view.rules.cannon : view.rules.barrier
+  const blocked = new Set(own.buildings.map((building) => building.place))
+  const occupied = new Set(own.monsters.map((monster) => monster.place))
+  const preview =
+    plan && plan.place !== null
+      ? previewOf(
+          own.width,
+          blocked,
+          own.monsters.map((monster) => monster.place),
+          plan.place,
+        )
+      : null
+  const placeFree = plan?.place != null && !blocked.has(plan.place) && !occupied.has(plan.place)
+  const opponentFull =
+    opponent !== undefined &&
+    opponent.monsters.length + opponent.waiting >= (opponent.player === null ? 60 : 30)
+  const canSend =
+    canMove && opponent !== undefined && !opponentFull && own.coins >= view.rules.monster
+  const mine = opponent?.monsters.filter((monster) => monster.sender === me.nickname).length ?? 0
+  const others = view.fields.filter((field) => field.id !== own.id && field.id !== opponent?.id)
+
+  return (
+    <div className="flex flex-col gap-3">
+      <Breakthroughs view={view} className="text-[1.6em]" />
+      <div className="flex items-start gap-2">
+        <div className={cn('min-w-0 flex-[2] rounded-md p-1', TEAM_COLOURS[own.team].glass)}>
+          <FieldGrid
+            field={own}
+            colours={colours}
+            monsterHealth={view.rules.monsterHealth}
+            size="large"
+            flash={ownFlash}
+            preview={
+              plan && plan.place !== null && preview
+                ? { place: plan.place, kind: plan.kind, way: preview.way }
+                : undefined
+            }
+            onPick={canMove && plan ? (place) => setPlan({ kind: plan.kind, place }) : undefined}
+          />
+        </div>
+        <div className="flex min-w-0 flex-1 flex-col gap-2">
+          <div className="panel-lit rounded-md p-2 text-center">
+            <p className="text-[0.8em] tracking-widest text-muted-foreground uppercase">
+              {own.player === null ? 'Teamkasse' : 'Münzen'}
+            </p>
+            <p className="show-number text-[2em] leading-none" data-testid="coins">
+              {own.coins}
+            </p>
+            <p className="text-[0.8em]">+{own.income} je Sek.</p>
+          </div>
+          {opponent ? (
+            <div className="flex flex-col gap-1">
+              <p className="text-center text-[0.8em] tracking-widest uppercase">
+                Bei {opponent.owner}
+              </p>
+              <div className={cn('rounded-md p-0.5', TEAM_COLOURS[opponent.team].glass)}>
+                <FieldGrid
+                  field={opponent}
+                  colours={colours}
+                  monsterHealth={view.rules.monsterHealth}
+                  size="small"
+                  flash={opponentFlash}
+                />
+              </div>
+              <p className="text-center text-[0.8em] text-muted-foreground">
+                {mine === 1 ? '1 deiner Monster' : `${mine} deiner Monster`}
+              </p>
+            </div>
+          ) : (
+            <p className="text-center text-[0.8em] text-muted-foreground">Kein Gegnerfeld</p>
+          )}
+        </div>
+      </div>
+      {view.phase === 'finalWhistle' ? (
+        <p role="status" className="panel-lit rounded-md p-3 text-center font-display text-[1.6em]">
+          {resultText(view)}
+        </p>
+      ) : (
+        <>
+          <PlanLine plan={plan} preview={preview} placeFree={placeFree} price={price} />
+          <div className="grid grid-cols-3 gap-2">
+            {(['CANNON', 'BARRIER'] as const).map((kind) => (
+              <Button
+                key={kind}
+                variant={plan?.kind === kind ? 'default' : 'secondary'}
+                aria-pressed={plan?.kind === kind}
+                disabled={!canMove || own.coins < price(kind)}
+                className="flex h-auto flex-col gap-1 py-2"
+                onClick={() =>
+                  setPlan(plan?.kind === kind ? null : { kind, place: plan?.place ?? null })
+                }
+              >
+                {kind === 'CANNON' ? (
+                  <CannonIcon team={own.team} className="size-8" />
+                ) : (
+                  <BarrierIcon className="size-8" />
+                )}
+                <span>{KIND_NAMES[kind]}</span>
+                <span className="text-[0.85em]">{price(kind)}</span>
+              </Button>
+            ))}
+            <Button
+              variant="secondary"
+              disabled={!canSend}
+              className="flex h-auto flex-col gap-1 py-2"
+              onClick={() => act('SUGGEST', { text: 'monster' })}
+            >
+              <MonsterIcon colour={me.colour} className="size-8" />
+              <span>Monster</span>
+              <span className="text-[0.85em]">{view.rules.monster}</span>
+            </Button>
+          </div>
+          {plan && (
+            <div className="grid grid-cols-[1fr_2fr] gap-2">
+              <Button variant="secondary" onClick={() => setPlan(null)}>
+                Abbrechen
+              </Button>
+              <Button
+                disabled={
+                  !canMove ||
+                  plan.place === null ||
+                  !placeFree ||
+                  preview?.way == null ||
+                  own.coins < price(plan.kind)
+                }
+                onClick={() => {
+                  if (plan.place === null) return
+                  act('SUGGEST', {
+                    text: plan.kind === 'CANNON' ? 'cannon' : 'barrier',
+                    choice: plan.place,
+                  })
+                  setPlan(null)
+                }}
+              >
+                Bauen · {price(plan.kind)}
+              </Button>
+            </div>
+          )}
+          {problem && <Problem>{problem}</Problem>}
+        </>
+      )}
+      {others.length > 0 && (
+        <OtherFields fields={others} colours={colours} monsterHealth={view.rules.monsterHealth} />
+      )}
+    </div>
+  )
+}
+
+function PlanLine({
+  plan,
+  preview,
+  placeFree,
+  price,
+}: {
+  plan: Plan | null
+  preview: ReturnType<typeof previewOf> | null
+  placeFree: boolean
+  price: (kind: TowerDefenseBuildingKind) => number
+}) {
+  let text = 'Bau eine Kanone oder Barriere, oder schick ein Monster.'
+  let blocked = false
+  if (plan && plan.place === null) {
+    text = `${KIND_NAMES[plan.kind]} · ${price(plan.kind)}: Tipp auf einen Platz.`
+  } else if (plan && !placeFree) {
+    text = 'Hier nicht: Der Platz ist belegt'
+    blocked = true
+  } else if (plan && preview && preview.way === null) {
+    text = 'Hier nicht: Weg wäre zu'
+    blocked = true
+  } else if (plan && preview) {
+    const longer = preview.longerBy === 1 ? 'Weg +1 Platz' : `Weg +${preview.longerBy} Plätze`
+    text = `${KIND_NAMES[plan.kind]} hier: ${longer}`
+  }
+  return (
+    <p
+      aria-live="polite"
+      className={cn('text-center font-semibold', blocked && 'text-destructive')}
+    >
+      {text}
+    </p>
+  )
+}
+
+function OtherFields({
+  fields,
+  colours,
+  monsterHealth,
+}: {
+  fields: TowerDefenseField[]
+  colours: Record<string, string>
+  monsterHealth: number
+}) {
+  return (
+    <section aria-label="Andere Felder" className="grid grid-cols-5 gap-1.5">
+      {fields.map((field) => (
+        <div key={field.id} className="flex min-w-0 flex-col gap-0.5">
+          <p className="truncate text-center text-[0.75em]">
+            {field.owner} · {field.coins}
+          </p>
+          <div className={cn('rounded-sm p-0.5', TEAM_COLOURS[field.team].glass)}>
+            <FieldGrid field={field} colours={colours} monsterHealth={monsterHealth} size="small" />
+          </div>
+        </div>
+      ))}
+    </section>
+  )
+}
+
+function Watching({ view }: { view: TowerDefenseView }) {
+  return (
+    <div className="flex flex-col gap-3">
+      <Breakthroughs view={view} className="text-[1.6em]" />
+      {view.phase === 'finalWhistle' ? (
+        <p role="status" className="panel-lit rounded-md p-3 text-center font-display text-[1.4em]">
+          {resultText(view)}
+        </p>
+      ) : (
+        <p>Du schaust in dieser Runde zu und spielst ab der nächsten mit.</p>
+      )}
+      <OtherFields
+        fields={view.fields}
+        colours={coloursOf(view)}
+        monsterHealth={view.rules.monsterHealth}
+      />
+    </div>
+  )
+}

@@ -1,0 +1,1 @@
+Mockups for #98 at 1600 × 900, page of the room admin. Taken with a copy of `scripts/readme-screenshots.cjs` in which Anna and Carla play on a 1600 × 900 window; for each `-vorschlag` picture the CSS in `mockup-css.js` was injected into the running app.

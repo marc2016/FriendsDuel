@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: Die Bühne ist ein Fernsehstudio
-Das System SHALL hinter allen Bildschirmen eines Raums (Beitrittsseite, Lobby, Runden, Rundenpause, Ergebnis, Raum-Menü und Zuschaueransicht) dasselbe Fernsehstudio als Bühnenbild zeigen. Das Studio SHALL erkennbar zeigen: Scheinwerfer mit Lichtkegeln, eine LED-Wand mit dem Sendelogo in der Mitte, mindestens eine Kamera mit leuchtendem roten Aufnahmelicht und ein leuchtendes „On Air“-Schild. Der Boden SHALL links Team Rot, in der Mitte Gold und rechts Team Blau zeigen. Auf einem Bildschirm im Querformat SHALL die breite Fassung, im Hochformat die hohe Fassung erscheinen. Alle Spiele SHALL dasselbe Studio zeigen. Himmel, Sonne und Stadt der bisherigen Bühne SHALL nicht mehr erscheinen.
+Das System SHALL hinter allen Bildschirmen eines Raums (Beitrittsseite, Lobby, Runden, Rundenpause, Ergebnis, Raum-Menü und Zuschaueransicht) dasselbe Fernsehstudio als Bühnenbild zeigen. Das Studio SHALL erkennbar zeigen: Scheinwerfer mit Lichtkegeln, eine LED-Wand in der Mitte mit dem Sendelogo (VS-Medaille in Rot, Gold und Blau), mindestens eine Kamera mit leuchtendem roten Aufnahmelicht und ein leuchtendes „On Air“-Schild. Der Boden SHALL links Team Rot, in der Mitte Gold und rechts Team Blau zeigen. Auf einem Bildschirm im Querformat SHALL die breite Fassung, im Hochformat die hohe Fassung erscheinen. Alle Spiele SHALL dasselbe Studio zeigen. Himmel, Sonne und Stadt der bisherigen Bühne SHALL nicht mehr erscheinen. Das gilt für den Look Pixel, seit #85 der einzige Look.
 
 #### Scenario: Studio auf dem Fernseher
 - **GIVEN** ein Raum, dessen Zuschaueransicht auf einem Bildschirm im Querformat offen ist

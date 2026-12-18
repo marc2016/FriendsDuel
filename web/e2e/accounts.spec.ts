@@ -61,6 +61,22 @@ test('a registered player signs in on another phone with the username in capital
   await expect(account(otherPhone)).toContainText(`Angemeldet als ${username}`)
 })
 
+test('a registered player signs in on another phone with a space after the username', async ({
+  browser,
+}) => {
+  const username = uniqueUsername()
+  await register(await phone(browser), username, 'geheim12')
+  const otherPhone = await phone(browser)
+  await otherPhone.goto('/')
+
+  await otherPhone.getByLabel('Benutzername').fill(`${username} `)
+  await otherPhone.getByLabel('Passwort').fill('geheim12')
+  await otherPhone.getByRole('button', { name: 'Anmelden' }).click()
+
+  await expect(account(otherPhone)).toContainText(`Angemeldet als ${username}`)
+  await expect(otherPhone.getByText('Benutzername oder Passwort stimmt nicht.')).toHaveCount(0)
+})
+
 test('the account parts of the start page fit a 360 × 640 phone with readable text', async ({
   page,
 }) => {

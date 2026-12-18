@@ -166,7 +166,7 @@ Das System SHALL nach dem Start eines Abends bis zur Rückkehr in die Lobby nur 
 - **THEN** kann er Playlist, Einstellungen der Runden und Zahl der Spielerplätze wieder ändern
 
 ### Requirement: Auswahl der Rundentypen folgt den Einstellungen sofort
-Das System SHALL die Auswahl der Rundentypen im Abschnitt Playlist jedes Raums sofort anpassen, wenn der Hauptadmin einen Rundentyp ein- oder ausschaltet. Das gilt auch für ein schon geöffnetes Einstellungsmenü, ohne dass jemand die Seite neu laden muss. Bestehende Einträge der Playlist SHALL davon unberührt bleiben.
+Das System SHALL die Auswahl der Rundentypen im Abschnitt Playlist jedes Raums sofort anpassen, wenn der Hauptadmin einen Rundentyp ein- oder ausschaltet. Rundentypen, die gerade nicht angeboten werden, SHALL der Abschnitt Playlist in der Lobby unter „Gerade nicht verfügbar“ mit dem Grund ihres Rundentyps zeigen, damit der Raum-Admin weiß, warum ein Spiel fehlt. Das gilt auch für ein schon geöffnetes Einstellungsmenü, ohne dass jemand die Seite neu laden muss. Bestehende Einträge der Playlist SHALL davon unberührt bleiben.
 
 #### Scenario: Rundentyp erscheint in offenem Menü
 - **GIVEN** ein Raum ist in der Lobby, der Raum-Admin hat den Abschnitt Playlist geöffnet, und die Testrunde ist ausgeschaltet
@@ -178,6 +178,12 @@ Das System SHALL die Auswahl der Rundentypen im Abschnitt Playlist jedes Raums s
 - **WHEN** der Hauptadmin den TMDB-Schlüssel entfernt
 - **THEN** bietet die Auswahl der Rundentypen „Filmplakate“ nicht mehr an
 - **BUT** die Runde „Filmplakate“ steht weiter in der Playlist, auch in der Lobby aller Teilnehmer
+
+#### Scenario: Nicht angebotener Rundentyp mit Grund
+- **GIVEN** ein Raum ist in der Lobby, und kein TMDB-Schlüssel ist eingerichtet
+- **WHEN** der Raum-Admin den Abschnitt Playlist ansieht
+- **THEN** sieht er unter „Gerade nicht verfügbar“ den Rundentyp „Filmplakate“ mit dem Grund „Braucht einen TMDB-Schlüssel im Admin-Bereich.“
+- **BUT** er kann ihn nicht zur Playlist hinzufügen
 
 #### Scenario: Mehrere Räume
 - **GIVEN** zwei Räume sind in der Lobby

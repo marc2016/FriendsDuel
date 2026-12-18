@@ -242,15 +242,14 @@ const COMIC_POP_FIGURE_SHADOW = 'rgba(0, 0, 0, 0.6)'
 
 async function drawingOf(figure: Locator) {
   return figure.evaluate((svg) => {
-    const lines = [...svg.querySelectorAll('[stroke="var(--figure-outline)"]')]
+    const outline = [...svg.querySelectorAll('[fill="var(--figure-outline)"]')]
     return {
       parts: svg.innerHTML,
-      chosenColours: [...svg.querySelectorAll('[fill]:not([fill^="var("])')].map(
+      chosenColours: [...svg.querySelectorAll('[fill^="#"]')].map(
         (shape) => getComputedStyle(shape).fill,
       ),
-      outlineWidths: lines.map((line) => parseFloat(getComputedStyle(line).strokeWidth)),
-      outlineColours: [...new Set(lines.map((line) => getComputedStyle(line).stroke))],
-      floorShadow: getComputedStyle(svg.querySelector('[data-testid="avatar-shadow"]')!).fill,
+      outlineColours: [...new Set(outline.map((pixel) => getComputedStyle(pixel).fill))],
+      floorShadow: getComputedStyle(svg.querySelector('[data-testid="avatar-shadow"] rect')!).fill,
       light: getComputedStyle(svg).filter,
     }
   })
@@ -272,9 +271,6 @@ test('when the room admin changes the look, a figure keeps its shape, parts and 
   const inComicPop = await drawingOf(figure)
   expect(inComicPop.parts).toBe(inPrimetime.parts)
   expect(inComicPop.chosenColours).toEqual(inPrimetime.chosenColours)
-  inComicPop.outlineWidths.forEach((width, index) =>
-    expect(width).toBeGreaterThan(inPrimetime.outlineWidths[index]),
-  )
   expect(inPrimetime.outlineColours).toEqual([PRIMETIME_FIGURE_OUTLINE])
   expect(inComicPop.outlineColours).toEqual([COMIC_POP_FIGURE_OUTLINE])
   expect(inPrimetime.floorShadow).toBe(PRIMETIME_FIGURE_SHADOW)

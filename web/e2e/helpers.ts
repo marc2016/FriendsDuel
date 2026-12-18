@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import axe from 'axe-core'
 import { expect, type Locator, type Page, type WebSocketRoute } from '@playwright/test'
+import { roundStartBandOf } from './lobby'
 
 export async function connectionSwitchOf(page: Page) {
   let online = true
@@ -36,6 +37,10 @@ const AXE_WITH_LARGE_TEXT_AS_STRICT_AS_ANY = `${axe.source};axe.configure(${JSON
 })})`
 
 export async function expectTextContrastOfAtLeast4_5(page: Page, ...excluded: string[]) {
+  expect(
+    await roundStartBandOf(page).count(),
+    'Startband der Runde ist noch sichtbar; vorher auf das Ende des Startbands warten',
+  ).toBe(0)
   const audit = await excluded
     .reduce(
       (builder, selector) => builder.exclude(selector),

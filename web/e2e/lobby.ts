@@ -160,6 +160,71 @@ export function roundStartBandOf(page: Page) {
   return page.getByTestId('round-start-band')
 }
 
+const ROUND_START_BAND_TIMEOUT = 10_000
+
+// The band follows a show moment of its own, apart from the state of the room, and stands for two
+// seconds only: "no band" also holds before it arrives, so every device is watched at once until
+// its band has come and gone.
+export async function roundStartBandPlayed(
+  round: { number: number; count: number },
+  devices: Record<string, Page>,
+) {
+  const title = `RUNDE ${round.number} von ${round.count}`
+  const pages = Object.entries(devices)
+  await Promise.all(
+    pages.map(([name, page]) =>
+      expect(
+        roundStartBandOf(page).getByText(title, { exact: true }),
+        `Startband „${title}“ ist auf ${name} nicht erschienen`,
+      ).toBeVisible({ timeout: ROUND_START_BAND_TIMEOUT }),
+    ),
+  )
+  await Promise.all(
+    pages.map(([name, page]) =>
+      expect(
+        roundStartBandOf(page),
+        `Startband „${title}“ ist auf ${name} nicht verschwunden`,
+      ).toHaveCount(0, { timeout: ROUND_START_BAND_TIMEOUT }),
+    ),
+  )
+}
+
+const BOARD_REVEAL_TIMEOUT = 10_000
+
+// The view with a found answer reaches the devices before the show moment of its reveal, so the
+// result can stand while the slot on the television has not begun to flip. The flip keeps its end
+// state, so a finished flip tells that the show moment has played. The phones get each show moment
+// before the television; their pop leaves no trace and is waited for by `settled`.
+export async function boardRevealPlayed(position: number, televisions: Record<string, Page>) {
+  await Promise.all(
+    Object.entries(televisions).map(([name, page]) =>
+      expect
+        .poll(
+          () =>
+            page.evaluate((position) => {
+              if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                return true
+              }
+              const slot = [...document.querySelectorAll('.studio-board > li')].find(
+                (item) => item.querySelector('.slot-number')?.textContent === String(position),
+              )
+              const animations = slot?.getAnimations({ subtree: true }) ?? []
+              return (
+                animations.some(
+                  (animation) => (animation as CSSAnimation).animationName === 'flip-in',
+                ) && animations.every((animation) => animation.playState === 'finished')
+              )
+            }, position),
+          {
+            message: `Platz ${position} hat sich auf ${name} nicht umgedreht`,
+            timeout: BOARD_REVEAL_TIMEOUT,
+          },
+        )
+        .toBe(true),
+    ),
+  )
+}
+
 type SurveyBoardChanges = { questions: number; boardSize: number; stealEnabled: boolean }
 
 export async function addSurveyBoard(page: Page, changes: SurveyBoardChanges) {

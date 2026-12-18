@@ -11,6 +11,7 @@ import {
   addPosterRound,
   addSurveyBoard,
   addTestRound,
+  boardRevealPlayed,
   chooseLook,
   closeOpenDevices,
   closeSettings,
@@ -25,6 +26,7 @@ import {
   playersIn,
   playOnlyWesternsWithHelpFromTheStart,
   roundStartBandOf,
+  roundStartBandPlayed,
   SETTINGS_SECTIONS,
   showSettingsSection,
   watchOn,
@@ -92,9 +94,7 @@ async function playEveningOfSurveyBoardAndPosters(
   await checkIn('Lobby')
 
   await anna.getByRole('button', { name: 'Abend starten' }).click()
-  for (const page of [anna, ben, screen]) {
-    await expect(roundStartBandOf(page)).toBeHidden({ timeout: 10_000 })
-  }
+  await roundStartBandPlayed({ number: 1, count: 2 }, { Anna: anna, Ben: ben, Fernseher: screen })
   await anna.getByRole('button', { name: 'Buzzer' }).click()
   await anna.getByLabel('Antwort', { exact: true }).fill('Zzzz Quatsch')
   await anna.getByRole('button', { name: 'Abschicken' }).click()
@@ -106,6 +106,7 @@ async function playEveningOfSurveyBoardAndPosters(
     .getByRole('button', { name: 'Platz 1' })
     .click()
   await expect(screen.getByText(/vom Raum-Admin anerkannt: Platz 1/)).toBeVisible()
+  await boardRevealPlayed(1, { Fernseher: screen })
   await checkIn('Umfragebrett mit Antwort')
 
   await anna.getByRole('button', { name: 'Runde überspringen' }).click()
@@ -113,9 +114,7 @@ async function playEveningOfSurveyBoardAndPosters(
   await checkIn('Pause')
 
   await anna.getByRole('button', { name: 'Nächste Runde starten' }).click()
-  for (const page of [anna, ben, screen]) {
-    await expect(roundStartBandOf(page)).toBeHidden({ timeout: 10_000 })
-  }
+  await roundStartBandPlayed({ number: 2, count: 2 }, { Anna: anna, Ben: ben, Fernseher: screen })
   const help = screen.getByRole('list', { name: 'Hilfe' })
   await expect(help.getByRole('listitem')).toHaveCount(4)
   await checkIn('Filmplakate')
@@ -213,7 +212,10 @@ async function playTwoRoundsCheckingTheTextsBelowTheFigures(
   await checkIn('Lobby')
 
   await annabell.getByRole('button', { name: 'Abend starten' }).click()
-  for (const page of devices) {
+  // Only the screens must show the band: with a dozen phones open, a busy phone may draw the
+  // two seconds of the band too late to be seen. The texts below the figures do not depend on it.
+  await roundStartBandPlayed({ number: 1, count: 2 }, { Tablet: screens[0], Fernseher: screens[1] })
+  for (const page of [annabell, ben]) {
     await expect(roundStartBandOf(page)).toBeHidden({ timeout: 10_000 })
   }
   await checkIn('Runde')

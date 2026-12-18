@@ -45,6 +45,7 @@ const roundBreak: RoomView = {
       defaultSettings: { points: 10 },
       settingsChoices: null,
       offered: true,
+      notOfferedReason: null,
     },
   ],
   playlist: [
@@ -168,6 +169,7 @@ describe('GamesSection', () => {
             defaultSettings: { category: 'Film' },
             settingsChoices: { categories: ['Film', 'Sport'] },
             offered: true,
+            notOfferedReason: null,
           },
         ],
         playlist: [{ roundType: 'categoryRound', settings: { category: 'Film' }, multiplier: 1 }],
@@ -224,6 +226,7 @@ describe('GamesSection', () => {
             defaultSettings: {},
             settingsChoices: null,
             offered: true,
+            notOfferedReason: null,
           },
         ],
         playlist: [{ roundType: 'serverOnlyRound', settings: {}, multiplier: 1 }],

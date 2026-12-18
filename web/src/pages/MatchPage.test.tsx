@@ -53,6 +53,7 @@ const roomInRound: RoomView = {
   ],
   roundTypes: [
     {
+      botsCanPlay: false,
       id: 'testRound',
       name: 'Testrunde',
       defaultSettings: { points: 10 },
@@ -66,13 +67,29 @@ const roomInRound: RoomView = {
       id: 'RED',
       name: 'Rot',
       players: [
-        { nickname: 'Anna', admin: true, self: false, connected: true, avatar: ANY_AVATAR },
+        {
+          bot: null,
+          nickname: 'Anna',
+          admin: true,
+          self: false,
+          connected: true,
+          avatar: ANY_AVATAR,
+        },
       ],
     },
     {
       id: 'BLUE',
       name: 'Blau',
-      players: [{ nickname: 'Ben', admin: false, self: true, connected: true, avatar: ANY_AVATAR }],
+      players: [
+        {
+          bot: null,
+          nickname: 'Ben',
+          admin: false,
+          self: true,
+          connected: true,
+          avatar: ANY_AVATAR,
+        },
+      ],
     },
   ],
   match: {
@@ -621,7 +638,14 @@ describe('MatchPage', () => {
 
 function withTeammateOfBen(): RoomView {
   const [red, blue] = roomInRound.teams
-  const dana = { nickname: 'Dana', admin: false, self: false, connected: true, avatar: ANY_AVATAR }
+  const dana = {
+    nickname: 'Dana',
+    admin: false,
+    self: false,
+    connected: true,
+    avatar: ANY_AVATAR,
+    bot: null,
+  }
   return { ...roomInRound, teams: [red, { ...blue, players: [...blue.players, dana] }] }
 }
 

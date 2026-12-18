@@ -1,8 +1,10 @@
 package de.friendsduel.round.reactionround;
 
+import de.friendsduel.room.BotLevel;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Team;
+import de.friendsduel.round.BotMove;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEffect.ForEveryone;
 import de.friendsduel.round.RoundEvent;
@@ -189,6 +191,16 @@ class ReactionRoundType implements RoundType<ReactionRoundSettings, ReactionRoun
     return state.phase() instanceof Waiting waiting
         ? Optional.of(waiting.signalAt())
         : Optional.empty();
+  }
+
+  @Override
+  public boolean botsCanPlay() {
+    return true;
+  }
+
+  @Override
+  public Optional<BotMove> botMove(ReactionRound state, Nickname bot, BotLevel level) {
+    return ReactionRoundBot.moveOf(state, bot, level);
   }
 
   @Override

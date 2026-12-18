@@ -125,6 +125,7 @@ function renderMatchSeenBy(
           self: false,
           connected: true,
           avatar: ANY_AVATAR,
+          bot: null,
         })),
       },
       {
@@ -136,6 +137,7 @@ function renderMatchSeenBy(
           self: false,
           connected: true,
           avatar: ANY_AVATAR,
+          bot: null,
         })),
       },
     ],

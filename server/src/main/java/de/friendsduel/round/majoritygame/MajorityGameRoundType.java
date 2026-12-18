@@ -3,9 +3,11 @@ package de.friendsduel.round.majoritygame;
 import de.friendsduel.majority.MajorityCatalog;
 import de.friendsduel.majority.MajorityPack;
 import de.friendsduel.majority.MajorityQuestion;
+import de.friendsduel.room.BotLevel;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Team;
+import de.friendsduel.round.BotMove;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEffect;
 import de.friendsduel.round.RoundEffect.ForEveryone;
@@ -266,6 +268,16 @@ class MajorityGameRoundType implements RoundType<MajorityGameSettings, MajorityG
       case Revealing revealing -> Optional.of(revealing.timeLimit());
       case Over over -> Optional.empty();
     };
+  }
+
+  @Override
+  public boolean botsCanPlay() {
+    return true;
+  }
+
+  @Override
+  public Optional<BotMove> botMove(MajorityGame state, Nickname bot, BotLevel level) {
+    return MajorityGameBot.moveOf(state, bot, level);
   }
 
   @Override

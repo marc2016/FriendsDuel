@@ -26,14 +26,28 @@ function roundOf(roundType: string, content: RoundContent): RoomView {
         id: 'RED',
         name: 'Rot',
         players: [
-          { nickname: 'Anna', admin: true, self: false, connected: true, avatar: ANY_AVATAR },
+          {
+            bot: null,
+            nickname: 'Anna',
+            admin: true,
+            self: false,
+            connected: true,
+            avatar: ANY_AVATAR,
+          },
         ],
       },
       {
         id: 'BLUE',
         name: 'Blau',
         players: [
-          { nickname: 'Ben', admin: false, self: false, connected: true, avatar: ANY_AVATAR },
+          {
+            bot: null,
+            nickname: 'Ben',
+            admin: false,
+            self: false,
+            connected: true,
+            avatar: ANY_AVATAR,
+          },
         ],
       },
     ],
@@ -98,6 +112,7 @@ describe('SpectatorStage', () => {
 
 const ROUND_TYPES: RoomView['roundTypes'] = [
   {
+    botsCanPlay: false,
     id: 'testRound',
     name: 'Testrunde',
     defaultSettings: {},
@@ -106,6 +121,7 @@ const ROUND_TYPES: RoomView['roundTypes'] = [
     notOfferedReason: null,
   },
   {
+    botsCanPlay: false,
     id: 'surveyBoard',
     name: 'Umfragebrett',
     defaultSettings: {},
@@ -114,6 +130,7 @@ const ROUND_TYPES: RoomView['roundTypes'] = [
     notOfferedReason: null,
   },
   {
+    botsCanPlay: false,
     id: 'posterRound',
     name: 'Filmplakate',
     defaultSettings: {},

@@ -8,6 +8,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.assertj.core.api.Assertions.tuple;
 
+import de.friendsduel.room.BotLevel;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Team;
@@ -292,5 +293,36 @@ class ReactionRoundTypeTest {
         reaction.handle(read, new WakeUp(reaction.wakeUpAt(read).orElseThrow())).state();
     assertThat(JSON.readValue(JSON.writeValueAsString(shown), reaction.stateType()))
         .isEqualTo(shown);
+  }
+
+  @Test
+  void aBotReactsAfterTheSignalFasterTheHigherItsLevelAndPressesOnce() {
+    ReactionRound round = started(1);
+    long hardMillis = 0;
+    long easyMillis = 0;
+    for (int bot = 0; bot < 40; bot++) {
+      var name = new Nickname("Bot " + bot);
+      var players =
+          Map.of(Team.RED, List.of(name), Team.BLUE, List.of(CARLA));
+      ReactionRound withBot =
+          reaction.start(new ReactionRoundSettings(1, 10), new RoundStart(players, ROUND_START, 99));
+      var hard = reaction.botMove(withBot, name, BotLevel.HARD).orElseThrow();
+      var easy = reaction.botMove(withBot, name, BotLevel.EASY).orElseThrow();
+      assertThat(hard.action()).isEqualTo(RoundAction.BUZZ);
+      assertThat(hard.at())
+          .isEqualTo(signalOf(withBot).plusMillis(hard.input().durationMillis()));
+      assertThat(reaction.botMove(withBot, name, BotLevel.HARD)).contains(hard);
+      hardMillis += Math.max(0, hard.input().durationMillis());
+      easyMillis += Math.max(0, easy.input().durationMillis());
+      ReactionRound pressed =
+          reaction
+              .handle(
+                  withBot, new PlayerActed(name, RoundAction.BUZZ, hard.input(), hard.at()))
+              .state();
+      assertThat(reaction.botMove(pressed, name, BotLevel.HARD)).isEmpty();
+    }
+    assertThat(hardMillis).isLessThan(easyMillis);
+    assertThat(reaction.botsCanPlay()).isTrue();
+    assertThat(reaction.botMove(round, new Nickname("Fritz"), BotLevel.HARD)).isEmpty();
   }
 }

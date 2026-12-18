@@ -1,5 +1,6 @@
 package de.friendsduel.round;
 
+import de.friendsduel.room.BotLevel;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.Team;
 import java.time.Instant;
@@ -35,6 +36,10 @@ public record Round<R>(RoundType<?, R> type, R state) {
 
   public Optional<Instant> signalAt() {
     return type.signalAt(state);
+  }
+
+  public Optional<BotMove> botMove(Nickname bot, BotLevel level) {
+    return type.botsCanPlay() ? type.botMove(state, bot, level) : Optional.empty();
   }
 
   public Optional<Map<Team, Integer>> pointsOnceOver() {

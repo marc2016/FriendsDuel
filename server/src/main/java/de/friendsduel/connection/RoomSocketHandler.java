@@ -4,6 +4,7 @@ import de.friendsduel.account.Account;
 import de.friendsduel.account.AccountSessions;
 import de.friendsduel.account.Accounts;
 import de.friendsduel.protocol.ActInRound;
+import de.friendsduel.protocol.AddBot;
 import de.friendsduel.protocol.AddPlaylistEntry;
 import de.friendsduel.protocol.Buzz;
 import de.friendsduel.protocol.ChangePassword;
@@ -64,6 +65,7 @@ import de.friendsduel.protocol.SwitchTestRound;
 import de.friendsduel.protocol.SyncClock;
 import de.friendsduel.protocol.WatchRoom;
 import de.friendsduel.room.Avatar;
+import de.friendsduel.room.BotTurn;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Room;
@@ -119,6 +121,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
   private final Evenings evenings;
   private final boolean introEnabled;
   private final Map<String, Object> turns = new ConcurrentHashMap<>();
+  private final Set<String> plannedBotTurns = ConcurrentHashMap.newKeySet();
 
   RoomSocketHandler(
       JsonMapper json,
@@ -269,6 +272,10 @@ class RoomSocketHandler extends TextWebSocketHandler {
               () -> removePlayer(session, removePlayer.nickname()));
       case MovePlayer movePlayer ->
           inTurnOf(participants.seatOf(session).roomCode(), () -> movePlayer(session, movePlayer));
+      case AddBot addBot ->
+          changeRoomOf(
+              session,
+              (room, requester) -> room.withBotAddedBy(requester, addBot.team(), addBot.level()));
       case HandOverAdmin handOverAdmin ->
           changeRoomOf(
               session,
@@ -612,6 +619,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
         changed.room().introEndsAt(),
         changed.room().code(),
         room -> room.withIntroEndedIfDue(clock.instant()));
+    scheduleBotTurns(changed.room());
     return new RoomChange(
         changed.room(),
         Stream.concat(
@@ -654,6 +662,27 @@ class RoomSocketHandler extends TextWebSocketHandler {
                 () ->
                     inTurnOfRoomIfStillThere(
                         roomCode, () -> changeRoundIfDue(roomCode, changeIfDue))));
+  }
+
+  // A bot acts by the same rules as a player; its move is asked for anew when it is due, so a move
+  // that the round has overtaken meanwhile comes to nothing.
+  private void scheduleBotTurns(Room room) {
+    for (BotTurn turn : room.botTurns()) {
+      String planned = room.code() + "/" + turn.bot().value() + "/" + turn.at();
+      if (plannedBotTurns.add(planned)) {
+        timer.schedule(
+            turn.at(),
+            () -> {
+              plannedBotTurns.remove(planned);
+              inTurnOfRoomIfStillThere(
+                  room.code(),
+                  () ->
+                      changeRoundIfDue(
+                          room.code(),
+                          due -> due.withBotMoveIfDue(turn.bot(), clock.instant())));
+            });
+      }
+    }
   }
 
   private void changeRoundIfDue(String roomCode, Function<Room, RoomChange> changeIfDue) {

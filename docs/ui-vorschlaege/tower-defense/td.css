@@ -63,7 +63,7 @@
 .td-ph-mini { padding: 0; line-height: 0; --bg: var(--ink); --c: var(--blue); }
 .td-ph-foe small { font-family: var(--hud); font-size: 17px; color: var(--grey); text-align: center; }
 .td-ph-hint { text-align: center; font-size: 18px; font-weight: 700; color: var(--white); margin-top: 6px; }
-.td-ph-hint b { color: #ff8fc8; }
+.td-ph-hint b { color: #ff8fc8; } .td-ph-hint b.ok { color: var(--yellow); } .td-ph-hint b.no { color: var(--red); }
 .td-ph-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 2px; }
 .td-btn { border: 0; padding: 8px 4px 6px; display: flex; flex-direction: column; align-items: center; gap: 5px; color: var(--white); --bg: var(--tile); --hi: var(--tile-hi); --lo: var(--tile-lo); font: inherit; }
 .td-btn b { font-family: var(--display); font-weight: 400; font-size: 9px; }
@@ -75,3 +75,8 @@
 .td-ph-confirm button { border: 0; padding: 10px 4px; font-family: var(--display); font-size: 10px; color: var(--white); }
 .td-ph-confirm .no { --bg: #2a1f55; --hi: #3d2d7a; --lo: #140c30; }
 .td-ph-confirm .yes { --bg: var(--green); --hi: #a6f5c3; --lo: #157a3a; color: var(--ink); }
+.td-ph-confirm .yes.off { --bg: #2a1f55; --hi: #3d2d7a; --lo: #140c30; color: #6d6699; }
+.td-team { width: 728px; } .td-team .td-plate, .td-team .td-foot { width: 716px; }
+.td-who { margin-left: auto; display: flex; gap: 18px; }
+.td-mem { display: flex; align-items: center; gap: 8px; font-family: var(--display); font-size: 14px; color: var(--white); text-shadow: 3px 3px 0 var(--ink); }
+.td-coins small { font-family: var(--hud); font-size: 24px; color: var(--grey); text-shadow: none; margin-left: 6px; }

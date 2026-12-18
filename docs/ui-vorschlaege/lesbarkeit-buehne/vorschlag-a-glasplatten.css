@@ -1,0 +1,23 @@
+/* Vorschlag A: dunkle, halbdurchsichtige Platten hinter allem Text auf der Bühne */
+[data-look='pixel'] .match-round-line,
+[data-look='pixel'] .match-round > div {
+  background: rgb(11 7 22 / 0.8);
+  box-shadow: 0 0 0 3px rgb(11 7 22 / 0.8);
+  padding: 0.6rem 0.75rem;
+}
+[data-look='pixel'] .match-round-line { padding-block: 0.25rem; }
+[data-look='pixel'] [data-testid='round-view'] > div {
+  background: rgb(11 7 22 / 0.78);
+  box-shadow: 0 0 0 4px rgb(11 7 22 / 0.78);
+  height: fit-content; align-self: flex-start;
+}
+[data-look='pixel'] header[data-testid='broadcast-bar'] > div {
+  background: rgb(11 7 22 / 0.78);
+  padding: 0.5rem 1.5rem;
+}
+[data-look='pixel'] .stage-caption, [data-look='pixel'] .broadcast-kicker { background: transparent !important; }
+[data-look='pixel'] .panel-quiet.opacity-70 { opacity: 1; background-color: #1a1440; border-color: #3a3270 #120b2a #120b2a #3a3270; }
+[data-look='pixel'] [data-testid='nickname'] { background: rgb(11 7 22 / 0.85) !important; }
+/* Zahlen ohne künstlich verdickte Schrift, etwas größer */
+[data-look='pixel'] * { font-synthesis: none; }
+[data-look='pixel'] .show-number { letter-spacing: 0.04em; }

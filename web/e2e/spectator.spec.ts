@@ -715,7 +715,7 @@ async function expectNoSoundControlOverRound(page: Page, scrolled: string) {
   }
 }
 
-const TEAM_PLATES = { Rot: 'rgb(184, 24, 44)', Blau: 'rgb(15, 95, 166)' }
+const TEAM_PLATES = { Rot: 'rgb(200, 30, 52)', Blau: 'rgb(21, 101, 184)' }
 
 async function expectTeamPlatesUnderTheFigures(
   screen: Page,
@@ -763,9 +763,9 @@ test('the television stands a plate in the team colour with team name and score 
   await expectTeamPlatesUnderTheFigures(screen, { Rot: 30, Blau: 30 })
 })
 
-const TEAM_RED_GLOW = /^rgb\(255, 77, 77\) 0px 0px /
+const SPOTLIT_GOLD = 'rgb(255, 210, 63)'
 
-test('the television lets the name of Anna, who stands at the front of the survey board for team red, shine in the colour of her team, and never those of her teammates', async ({
+test('the television lets the name of Anna, who stands at the front of the survey board for team red, stand out on gold, and never those of her teammates', async ({
   browser,
 }) => {
   const anna = await phone(browser)
@@ -785,16 +785,13 @@ test('the television lets the name of Anna, who stands at the front of the surve
 
   const nameOf = (nickname: string) =>
     playersIn(screen, 'Rot').filter({ hasText: new RegExp(`^${nickname}$`) })
-  await expect(nameOf('Anna')).toHaveCSS('background-color', TEAM_PLATES.Rot)
-  await expect(nameOf('Anna')).toHaveCSS('box-shadow', TEAM_RED_GLOW)
-  await expect(nameOf('Carla')).not.toHaveCSS('background-color', TEAM_PLATES.Rot)
-  await expect(nameOf('Carla')).not.toHaveCSS('box-shadow', TEAM_RED_GLOW)
+  await expect(nameOf('Anna')).toHaveCSS('background-color', SPOTLIT_GOLD)
+  await expect(nameOf('Carla')).not.toHaveCSS('background-color', SPOTLIT_GOLD)
 })
 
-const GOLD = 'rgb(243, 210, 122)'
-const NIGHT = 'rgb(6, 9, 32)'
+const GOLD = 'rgb(255, 210, 63)'
 
-test('the head bar of a 1920 × 1080 television shows in its middle the second of five rounds and below it the survey board, and on its right the room code on a gold and black plate', async ({
+test('the head bar of a 1920 × 1080 television shows in its middle the second of five rounds and below it the survey board, and on its right the room code on a gold plate', async ({
   browser,
 }) => {
   test.setTimeout(90_000)
@@ -832,8 +829,7 @@ test('the head bar of a 1920 × 1080 television shows in its middle the second o
   const codeBox = (await plate.boundingBox())!
   expect(codeBox.x).toBeGreaterThan(roundTypeBox.x + roundTypeBox.width)
   expect(codeBox.x + codeBox.width).toBeGreaterThan(1920 - 80)
-  await expect(plate.getByText('Raum', { exact: true })).toHaveCSS('background-color', GOLD)
-  await expect(plate.getByText(code)).toHaveCSS('background-color', NIGHT)
+  await expect(plate).toHaveCSS('background-color', GOLD)
   await expectAllInViewWithoutScrolling(screen, 'Punktestand', 'Runde', 'Raum-Code')
   await expectTextContrastOfAtLeast4_5(screen)
 })
@@ -864,7 +860,7 @@ test('the head bar of a 1920 × 1080 television with twelve players, eight of th
   await expectAllInViewWithoutScrolling(screen, 'Team Rot', 'Team Blau', 'Runde', 'Raum-Code')
 })
 
-const CODE_PLATE = 'rgb(29, 42, 140)'
+const CODE_PLATE = 'rgb(244, 240, 255)'
 
 test('the lobby on a 1920 × 1080 television stands each character of the room code on a plate of its own below the steps to join, which screen readers read as one word, with every text in 4.5 to 1 contrast', async ({
   browser,

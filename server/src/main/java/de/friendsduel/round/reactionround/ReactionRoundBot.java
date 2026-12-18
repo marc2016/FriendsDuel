@@ -35,9 +35,7 @@ final class ReactionRoundBot {
                     TYPICAL_REACTION_MILLIS * level.slowness() * (0.75 + 0.5 * dice.fraction()));
     return Optional.of(
         new BotMove(
-            RoundAction.BUZZ,
-            RoundInput.measured(millis),
-            waiting.signalAt().plusMillis(millis)));
+            RoundAction.BUZZ, RoundInput.measured(millis), waiting.signalAt().plusMillis(millis)));
   }
 
   private static double falseStartChance(BotLevel level) {

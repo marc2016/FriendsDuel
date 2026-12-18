@@ -302,22 +302,20 @@ class ReactionRoundTypeTest {
     long easyMillis = 0;
     for (int bot = 0; bot < 40; bot++) {
       var name = new Nickname("Bot " + bot);
-      var players =
-          Map.of(Team.RED, List.of(name), Team.BLUE, List.of(CARLA));
+      var players = Map.of(Team.RED, List.of(name), Team.BLUE, List.of(CARLA));
       ReactionRound withBot =
-          reaction.start(new ReactionRoundSettings(1, 10), new RoundStart(players, ROUND_START, 99));
+          reaction.start(
+              new ReactionRoundSettings(1, 10), new RoundStart(players, ROUND_START, 99));
       var hard = reaction.botMove(withBot, name, BotLevel.HARD).orElseThrow();
       var easy = reaction.botMove(withBot, name, BotLevel.EASY).orElseThrow();
       assertThat(hard.action()).isEqualTo(RoundAction.BUZZ);
-      assertThat(hard.at())
-          .isEqualTo(signalOf(withBot).plusMillis(hard.input().durationMillis()));
+      assertThat(hard.at()).isEqualTo(signalOf(withBot).plusMillis(hard.input().durationMillis()));
       assertThat(reaction.botMove(withBot, name, BotLevel.HARD)).contains(hard);
       hardMillis += Math.max(0, hard.input().durationMillis());
       easyMillis += Math.max(0, easy.input().durationMillis());
       ReactionRound pressed =
           reaction
-              .handle(
-                  withBot, new PlayerActed(name, RoundAction.BUZZ, hard.input(), hard.at()))
+              .handle(withBot, new PlayerActed(name, RoundAction.BUZZ, hard.input(), hard.at()))
               .state();
       assertThat(reaction.botMove(pressed, name, BotLevel.HARD)).isEmpty();
     }

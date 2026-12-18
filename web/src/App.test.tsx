@@ -1632,7 +1632,13 @@ describe('App', () => {
             ...ROUND_BREAK_BEFORE_THE_SECOND_ROUND,
             match: {
               ...ROUND_BREAK_BEFORE_THE_SECOND_ROUND.match!,
-              pause: { since: SERVER_TIME, missingTeams: [], forMissingTeam: false },
+              pause: {
+                since: SERVER_TIME,
+                missingTeams: [],
+                forMissingTeam: false,
+                intro: false,
+                introEndsAt: null,
+              },
             },
           },
           'Anna',

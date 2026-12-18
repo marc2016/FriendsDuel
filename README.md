@@ -11,6 +11,7 @@
 - **Am Tisch oder online:** Ein Fernseher zeigt das Spiel groß, die Handys sind Buzzer und Eingabe. Oder jeder spielt an seinem eigenen Gerät.
 - **Ein Abend nach Wunsch:** Der Raum-Admin stellt eine Playlist aus Runden zusammen, jede mit eigenen Einstellungen und einem Punkte-Multiplikator von ×1 bis ×5.
 - **Eigene Figuren:** Jeder baut sich eine Pixel-Figur, die im Spiel für ihr Team auf der Bühne steht.
+- **Großer Einzug:** Vor der ersten Runde fährt jede Figur in einer Limousine vor und läuft über den roten Teppich in die Show, während Fotografen blitzen (Look Pixel).
 - **Drei Looks:** Pixel, Primetime und Comic-Pop, umschaltbar auch mitten im Spiel.
 - **Ton auf dem Fernseher:** Buzzer, Rundenstart, Punkte und eine Fanfare zum Sieg.
 - **Nichts geht verloren:** Wer die Verbindung verliert, kehrt auf seinen Platz zurück. Auch nach einem Neustart des Servers geht der Abend dort weiter, wo er stand.

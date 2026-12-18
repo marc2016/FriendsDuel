@@ -29,6 +29,14 @@ public record Pauses(
     return cause == PauseCause.MISSING_TEAM;
   }
 
+  public boolean isIntro() {
+    return isPaused() && cause == PauseCause.INTRO;
+  }
+
+  Pauses withCause(PauseCause pauseCause) {
+    return new Pauses(pausedSince, timeShift, resumedWithout, turnEndsOnResume, pauseCause);
+  }
+
   Pauses pausedAt(Instant now, PauseCause pauseCause) {
     return new Pauses(now, timeShift, resumedWithout, turnEndsOnResume, pauseCause);
   }

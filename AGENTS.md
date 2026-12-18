@@ -55,3 +55,7 @@ them only for questions, reviews and other work that changes nothing.
    missing, and set the label back to `status: open` if nobody continues.
 7. **New ideas** that come up along the way become new issues with `status: open`,
    instead of being done on the side.
+8. **Keep the README simple.** It shows players what FriendsDuel can do, with screenshots, and
+   gives only a short quick start. Technical details belong in `docs/betrieb.md` (running it:
+   Compose, settings, backups, TMDB) and `docs/entwicklung.md` (structure, local start, checks,
+   OpenSpec). Where a spec or task says "the README", write it there.

@@ -1,6 +1,6 @@
 // Drives one evening through the running app and takes the README screenshots.
 // Needs the server (port 8080, its dev database in the container friendsduel-dev-db-1) and the
-// web dev server (port 5173) running, as under "Lokal starten" in the README, without test round.
+// web dev server (port 5173) running (scripts/lokal-starten.sh), with the test round switched off.
 // Usage from the repository root: node scripts/readme-screenshots.cjs /tmp/shots
 // Playwright is taken from web/node_modules or a global install.
 const path = require('path')
@@ -79,6 +79,16 @@ async function nextRound(admin) {
   const pages = { anna, ben, carla, dennis, tv }
   try {
 
+  // Accounts for Anna and Carla, so that profile and leaderboard have an evening to show
+  const suffix = String(Date.now() % 1000)
+  for (const [page, name] of [[anna, 'Anna'], [carla, 'Carla']]) {
+    await page.goto('/')
+    await page.getByLabel('Benutzername').fill(name + suffix)
+    await page.getByLabel('Passwort').fill('geheim12')
+    await page.getByRole('button', { name: 'Registrieren' }).click()
+    await page.getByRole('region', { name: 'Konto' }).getByText(/Angemeldet als/).waitFor()
+  }
+
   // Start page and figure builder
   await anna.goto('/')
   await anna.getByLabel('Spitzname').fill('Anna')
@@ -113,6 +123,9 @@ async function nextRound(admin) {
   await addRound(anna, 'Wer bin ich?')
   await anna.getByRole('dialog', { name: 'Einstellungen' }).getByRole('tab', { name: 'Playlist', exact: true }).click()
   await shot(anna, 'phone-playlist')
+  await anna.getByRole('dialog', { name: 'Einstellungen' }).getByRole('tab', { name: 'Spiele', exact: true }).click()
+  await shot(anna, 'phone-spiele', { wait: 500 })
+  await anna.getByRole('dialog', { name: 'Einstellungen' }).getByRole('tab', { name: 'Playlist', exact: true }).click()
   await closeSettings(anna)
   await shot(anna, 'phone-lobby')
   await shot(tv, 'tv-lobby')
@@ -190,6 +203,7 @@ async function nextRound(admin) {
   await dennis.getByRole('button', { name: 'Abschicken' }).click()
   await tv.getByRole('list', { name: 'Antwortgruppen' }).waitFor()
   await shot(tv, 'tv-mehrheit-aufloesung', { wait: 3000 })
+  await shot(carla, 'phone-mehrheit-aufloesung', { wait: 0 })
   await anna.getByRole('button', { name: 'Nächste Runde starten' }).waitFor({ timeout: 60_000 })
   await nextRound(anna)
 
@@ -237,6 +251,18 @@ async function nextRound(admin) {
   await tv.getByRole('heading', { name: /gewinnt|Unentschieden/ }).waitFor({ timeout: 40_000 })
   await shot(tv, 'tv-ergebnis', { wait: 4000 })
   await shot(anna, 'phone-ergebnis')
+
+  // Profile and leaderboard
+  for (const [page, name] of [[carla, 'Carla'], [anna, 'Anna']]) {
+    await page.goto('/profil')
+    await page.getByLabel('Spitzname').fill(name)
+    await page.getByRole('button', { name: 'Speichern' }).first().click()
+    await sleep(1000)
+  }
+  await anna.reload()
+  await shot(anna, 'phone-profil', { wait: 2000 })
+  await anna.goto('/bestenliste')
+  await shot(anna, 'phone-bestenliste', { wait: 2000 })
   await browser.close()
   } catch (e) { console.error(e); for (const [n,p] of Object.entries(pages)) { await p.screenshot({ path: `/tmp/fail-${n}.png` }).catch(()=>{}) } process.exit(1) }
 })()

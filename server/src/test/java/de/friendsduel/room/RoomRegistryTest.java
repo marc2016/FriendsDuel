@@ -128,6 +128,41 @@ class RoomRegistryTest {
     assertThat(store.all().getFirst().room().players()).hasSize(2);
   }
 
+  @Test
+  void keepsALightChangeWithoutSavingItUntilItIsSavedOnPurpose() {
+    var store = new InMemoryRoomStore();
+    var registry = new RoomRegistry(store, Clock.systemUTC());
+    String code = registry.open(new Nickname("Anna"), Team.RED, null).code();
+
+    boolean firstUnsaved =
+        registry.changeLightly(code, room -> room.joinedBy(new Nickname("Ben"), Team.BLUE));
+    boolean secondUnsaved =
+        registry.changeLightly(code, room -> room.joinedBy(new Nickname("Cleo"), Team.BLUE));
+
+    assertThat(firstUnsaved).isTrue();
+    assertThat(secondUnsaved).isFalse();
+    assertThat(registry.find(code).players()).hasSize(3);
+    assertThat(store.all().getFirst().room().players()).hasSize(1);
+    registry.saveIfUnsaved(code);
+    assertThat(store.all().getFirst().room().players()).hasSize(3);
+  }
+
+  @Test
+  void aNormalChangeOrShuttingDownSavesALightChangeBeforeIt() {
+    var store = new InMemoryRoomStore();
+    var registry = new RoomRegistry(store, Clock.systemUTC());
+    String code = registry.open(new Nickname("Anna"), Team.RED, null).code();
+    registry.changeLightly(code, room -> room.joinedBy(new Nickname("Ben"), Team.BLUE));
+
+    registry.change(code, room -> room);
+    assertThat(store.all().getFirst().room().players()).hasSize(2);
+    assertThat(registry.changeLightly(code, room -> room.joinedBy(new Nickname("Cleo"), Team.BLUE)))
+        .isTrue();
+    registry.close();
+
+    assertThat(store.all().getFirst().room().players()).hasSize(3);
+  }
+
   private static final class StoreHoldingAnUnreadableRoom implements RoomStore {
 
     @Override

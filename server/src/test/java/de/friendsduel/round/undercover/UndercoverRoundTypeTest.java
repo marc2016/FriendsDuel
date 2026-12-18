@@ -28,6 +28,7 @@ import de.friendsduel.round.undercover.UndercoverView.UndercoverClue;
 import de.friendsduel.round.undercover.UndercoverView.UndercoverVote;
 import de.friendsduel.undercover.UndercoverPack;
 import java.time.Instant;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.LongStream;
@@ -527,5 +528,101 @@ class UndercoverRoundTypeTest {
   @Test
   void theRoundPlaysTheFirstPairOfTheCatalog() {
     assertThat(started(DEFAULTS).currentPass().pair()).isEqualTo(COFFEE);
+  }
+
+  @Test
+  void aKnownPackUnderAnotherNameIsRejected() {
+    catalog.names(new UndercoverPack("essen-trinken", "Essen & Trinken", 104));
+
+    assertThatThrownBy(() ->
+            undercover.checkSettings(
+                new UndercoverSettings(2, "essen-trinken", "Getränke", 2, 30, 45, 20)))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Dieses Paket gibt es nicht.");
+  }
+
+  @Test
+  void anEmptyClueAnEmptyGuessAndAVoteWithoutAPlayerAreRejected() {
+    assertThatThrownBy(() ->
+            undercover.checkInput(
+                atClues(DEFAULTS), ANNA, RoundAction.ANSWER, new RoundInput(null, null)))
+        .hasMessage("Bitte gib einen Hinweis ein.");
+    assertThatThrownBy(() ->
+            undercover.checkInput(
+                allCluesGiven(), ANNA, RoundAction.SUGGEST, new RoundInput(null, null)))
+        .hasMessage("Diesen Spieler gibt es nicht.");
+    UndercoverRound guessing = carlaUnmasked();
+    for (String text : Arrays.asList(null, "", "   ")) {
+      assertThatThrownBy(() ->
+              undercover.checkInput(
+                  guessing, CARLA, RoundAction.SUGGEST, new RoundInput(text, null)))
+          .hasMessage("Bitte gib ein Wort ein.");
+    }
+  }
+
+  @Test
+  void anInputThatDoesNotFitThePhaseIsNeitherCheckedNorPlayed() {
+    UndercoverRound clues = atClues(DEFAULTS);
+    undercover.checkInput(clues, ANNA, RoundAction.SUGGEST, new RoundInput(null, null));
+    undercover.checkInput(allCluesGiven(), ANNA, RoundAction.ANSWER, new RoundInput(null, null));
+
+    for (RoundAction action : List.of(RoundAction.SUGGEST, RoundAction.ACCEPT_ANSWER)) {
+      RoundStep<UndercoverRound> ignored =
+          step(clues, new PlayerActed(ANNA, action, RoundInput.none(), START.plusSeconds(12)));
+      assertThat(ignored.state()).isEqualTo(clues);
+      assertThat(ignored.effects()).isEmpty();
+      assertThat(undercover.allows(clues, ANNA, action)).isFalse();
+    }
+    assertThat(undercover.allows(clues, ANNA, RoundAction.BUZZ)).isFalse();
+    assertThat(undercover.stateType()).isEqualTo(UndercoverRound.class);
+  }
+
+  @Test
+  void aPlayerWhoIsNotTheSpyLeavingWhileReadingOrGuessingLetsThePassGoOn() {
+    UndercoverRound reading =
+        step(started(DEFAULTS), new PlayerLeft(DIRK, START.plusSeconds(5))).state();
+    assertThat(undercover.viewFor(reading, AS_ANNA).phase()).isEqualTo("reading");
+    assertThat(undercover.viewFor(reading, AS_ANNA).players())
+        .extracting(player -> player.nickname())
+        .doesNotContain("Dirk");
+
+    UndercoverRound guessing =
+        step(carlaUnmasked(), new PlayerLeft(ANNA, START.plusSeconds(25))).state();
+    assertThat(undercover.viewFor(guessing, AS_CARLA).phase()).isEqualTo("guessing");
+    assertThat(undercover.allows(guessing, CARLA, RoundAction.SUGGEST)).isTrue();
+  }
+
+  @Test
+  void aPlayerLeavingDuringTheRevealOrAfterTheRoundChangesNoPoints() {
+    UndercoverRound revealed = step(carlaUnmasked(), new TimeUp(START.plusSeconds(53))).state();
+    RoundStep<UndercoverRound> leftAtReveal =
+        step(revealed, new PlayerLeft(BEN, START.plusSeconds(55)));
+    assertThat(leftAtReveal.effects()).isEmpty();
+    UndercoverView view = undercover.viewFor(leftAtReveal.state(), AS_ANNA);
+    assertThat(view.phase()).isEqualTo("revealing");
+    assertThat(view.reveal().points()).isEqualTo(Map.of(Team.RED, 20, Team.BLUE, 20));
+
+    UndercoverRound over =
+        step(
+                undercover.start(
+                    DEFAULTS,
+                    new RoundStart(
+                        Map.of(Team.RED, List.of(ANNA), Team.BLUE, List.of(CARLA)), START, 1)),
+                new PlayerLeft(ANNA, START.plusSeconds(1)))
+            .state();
+    assertThat(undercover.pointsOnceOver(over)).contains(Map.of(Team.RED, 0, Team.BLUE, 0));
+  }
+
+  @Test
+  void whenTheLastPlayerWhoHasNotVotedLeavesTheVotingEnds() {
+    UndercoverRound round = allCluesGiven();
+    round = vote(round, ANNA, CARLA, 20);
+    round = vote(round, BEN, CARLA, 21);
+    round = vote(round, CARLA, BEN, 22);
+
+    RoundStep<UndercoverRound> left = step(round, new PlayerLeft(DIRK, START.plusSeconds(23)));
+
+    assertThat(left.effects()).contains(new ForEveryone(new UndercoverUnmasked("Carla")));
+    assertThat(undercover.viewFor(left.state(), SPECTATOR).phase()).isEqualTo("guessing");
   }
 }

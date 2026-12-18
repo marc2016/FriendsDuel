@@ -35,7 +35,7 @@ class AnswerGroupingOfAllPacksTest {
                     .flatMap(Optional::stream))
             .toList();
 
-    assertThat(questions).hasSize(586);
+    assertThat(questions).hasSize(584);
     assertThat(misplaced).isEmpty();
   }
 

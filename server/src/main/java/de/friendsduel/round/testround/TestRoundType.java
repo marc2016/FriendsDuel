@@ -52,6 +52,11 @@ class TestRoundType implements RoundType<TestRoundSettings, TestRound> {
   }
 
   @Override
+  public String notOfferedReason() {
+    return "Im Admin-Bereich ausgeschaltet.";
+  }
+
+  @Override
   public TestRoundSettings defaultSettings() {
     return new TestRoundSettings(10);
   }

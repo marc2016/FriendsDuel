@@ -31,6 +31,7 @@ import de.friendsduel.room.Team;
 import de.friendsduel.round.Round;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEffect;
+import de.friendsduel.round.RoundType;
 import de.friendsduel.round.RoundTypes;
 import de.friendsduel.round.Viewer;
 import java.time.Instant;
@@ -65,15 +66,20 @@ final class RoomProjection {
                 new PlaylistEntryView(entry.roundType(), entry.settings(), entry.multiplier()))
             .toList(),
         roundTypes.available().stream()
-            .map(roundType ->
-                new RoundTypeView(
-                    roundType.id(),
-                    roundType.name(),
-                    roundTypes.defaultSettingsOf(roundType),
-                    roundTypes.settingsChoicesOf(roundType),
-                    roundType.offered()))
+            .map(roundType -> roundTypeView(roundType, roundTypes))
             .toList(),
         room.match() == null ? null : matchView(room, viewer));
+  }
+
+  private static RoundTypeView roundTypeView(RoundType<?, ?> roundType, RoundTypes roundTypes) {
+    boolean offered = roundType.offered();
+    return new RoundTypeView(
+        roundType.id(),
+        roundType.name(),
+        roundTypes.defaultSettingsOf(roundType),
+        roundTypes.settingsChoicesOf(roundType),
+        offered,
+        offered ? null : roundType.notOfferedReason());
   }
 
   static RoomOverview overviewOf(Collection<Room> rooms) {

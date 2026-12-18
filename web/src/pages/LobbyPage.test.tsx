@@ -82,6 +82,7 @@ const roomWithPlaylist: RoomView = {
       defaultSettings: { points: 10 },
       settingsChoices: null,
       offered: true,
+      notOfferedReason: null,
     },
   ],
   playlist: [
@@ -307,6 +308,7 @@ describe('LobbyPage', () => {
             defaultSettings: {},
             settingsChoices: null,
             offered: true,
+            notOfferedReason: null,
           },
         ],
         playlist: [{ roundType: 'quizRound', settings: {}, multiplier: 1 }],

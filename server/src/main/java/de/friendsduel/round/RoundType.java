@@ -16,6 +16,11 @@ public interface RoundType<S extends Record, R> {
     return true;
   }
 
+  /** Why the round type is not offered right now; only shown while {@link #offered()} is false. */
+  default String notOfferedReason() {
+    return "Wird gerade nicht angeboten.";
+  }
+
   S defaultSettings();
 
   Class<S> settingsType();

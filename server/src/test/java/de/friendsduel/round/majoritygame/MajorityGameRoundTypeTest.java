@@ -12,6 +12,7 @@ import de.friendsduel.room.Team;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEffect.ForEveryone;
 import de.friendsduel.round.RoundEvent.PlayerActed;
+import de.friendsduel.round.RoundEvent.PlayerLeft;
 import de.friendsduel.round.RoundEvent.TimeUp;
 import de.friendsduel.round.RoundInput;
 import de.friendsduel.round.RoundStart;
@@ -175,6 +176,71 @@ class MajorityGameRoundTypeTest {
         .flatExtracting(MajorityGameGroup::members)
         .extracting(MajorityGameMember::nickname)
         .containsExactlyInAnyOrder("Anna", "Ben", "Carla", "Emil");
+  }
+
+  @Test
+  void removingDirkTheLastPlayerMissingRevealsAtOnceWithBlueCountingOnlyCarla() {
+    MajorityGame round = fridgeQuestionWith30SecondsToAnswer();
+    round = answered(round, "Anna", "Milch", 3);
+    round = answered(round, "Ben", "Vollmilch", 6);
+    round = answered(round, "Emil", "Butter", 9);
+    round = answered(round, "Carla", "MILCH!", 12);
+
+    RoundStep<MajorityGame> step =
+        majorityGame.handle(
+            round, new PlayerLeft(new Nickname("Dirk"), ROUND_START.plusSeconds(20)));
+
+    assertThat(majorityGame.timeLimit(step.state()))
+        .contains(new TimeLimit(ROUND_START.plusSeconds(20), ROUND_START.plusSeconds(35)));
+    assertThat(step.effects())
+        .containsExactly(
+            new ForEveryone(
+                new MajorityGameRevealed(List.of("Milch"), Map.of(Team.RED, 8, Team.BLUE, 12))));
+  }
+
+  @Test
+  void dirksAnswerIsDroppedWhenHeIsRemovedAndNoOneSeesThatHeAnswered() {
+    MajorityGame round = fridgeQuestionWith30SecondsToAnswer();
+    round = answered(round, "Anna", "Milch", 3);
+    round = answered(round, "Dirk", "Milch", 6);
+
+    round =
+        majorityGame
+            .handle(round, new PlayerLeft(new Nickname("Dirk"), ROUND_START.plusSeconds(10)))
+            .state();
+    assertThat(majorityGame.viewFor(round, ANNA).answered()).containsExactly("Anna");
+    round = majorityGame.handle(round, new TimeUp(ROUND_START.plusSeconds(30))).state();
+
+    assertThat(majorityGame.viewFor(round, ANNA).reveal().groups())
+        .flatExtracting(MajorityGameGroup::members)
+        .extracting(MajorityGameMember::nickname)
+        .containsExactly("Anna");
+  }
+
+  @Test
+  void dirkMayNoLongerAnswerOnceHeIsRemoved() {
+    MajorityGame round = fridgeQuestionWith30SecondsToAnswer();
+
+    round =
+        majorityGame
+            .handle(round, new PlayerLeft(new Nickname("Dirk"), ROUND_START.plusSeconds(10)))
+            .state();
+
+    assertThat(majorityGame.allows(round, new Nickname("Dirk"), RoundAction.ANSWER)).isFalse();
+  }
+
+  @Test
+  void onceDirkIsRemovedTheViewNoLongerListsHimAmongThePlayers() {
+    MajorityGame round = fridgeQuestionWith30SecondsToAnswer();
+
+    round =
+        majorityGame
+            .handle(round, new PlayerLeft(new Nickname("Dirk"), ROUND_START.plusSeconds(10)))
+            .state();
+
+    assertThat(majorityGame.viewFor(round, ANNA).players())
+        .extracting(MajorityGamePlayer::nickname)
+        .containsExactly("Anna", "Ben", "Emil", "Carla");
   }
 
   @Test
@@ -497,6 +563,43 @@ class MajorityGameRoundTypeTest {
   }
 
   @Test
+  void mergingAfterDirkWasRemovedBeforeTheRevealCountsOnlyCarlaForBlue() {
+    catalog.offers(LaterQuestions.PET, FridgeQuestion.QUESTION);
+    MajorityGame round = majorityGame.start(new MajorityGameSettings(2, null, null, 30, 12), START);
+    round = answered(round, "Anna", "Hund", 3);
+    round = answered(round, "Ben", "Hund", 6);
+    round = answered(round, "Carla", "Hunde", 9);
+    round = answered(round, "Emil", "Wauwau", 12);
+    round =
+        majorityGame
+            .handle(round, new PlayerLeft(new Nickname("Dirk"), ROUND_START.plusSeconds(15)))
+            .state();
+
+    round = tapped(round, "Hund");
+    round = tapped(round, "Wauwau");
+
+    assertThat(majorityGame.viewFor(round, ANNA).reveal().points())
+        .isEqualTo(Map.of(Team.RED, 12, Team.BLUE, 12));
+  }
+
+  @Test
+  void mergingAfterDirkWasRemovedDuringTheRevealStillCountsHimForBlueAsAtTheReveal() {
+    MajorityGame round = petQuestionRevealedWithWauwauNotRecognizedAsHund();
+    round =
+        majorityGame
+            .handle(round, new PlayerLeft(new Nickname("Dirk"), ROUND_START.plusSeconds(18)))
+            .state();
+    assertThat(majorityGame.viewFor(round, ANNA).reveal().points())
+        .isEqualTo(Map.of(Team.RED, 8, Team.BLUE, 6));
+
+    round = tapped(round, "Hund");
+    round = tapped(round, "Wauwau");
+
+    assertThat(majorityGame.viewFor(round, ANNA).reveal().points())
+        .isEqualTo(Map.of(Team.RED, 12, Team.BLUE, 6));
+  }
+
+  @Test
   void whenTheRoomAdminTapsTheSelectedHundAgainNoGroupIsSelectedAndNothingWasMerged() {
     MajorityGame revealed = petQuestionRevealedWithWauwauNotRecognizedAsHund();
     MajorityGameReveal beforeSelecting = majorityGame.viewFor(revealed, ANNA).reveal();
@@ -597,6 +700,45 @@ class MajorityGameRoundTypeTest {
                 round, new Nickname("Anna"), RoundAction.ACCEPT_ANSWER, RoundInput.none()))
         .isInstanceOf(RejectionException.class)
         .hasMessage("Diese Gruppe gibt es nicht.");
+  }
+
+  @Test
+  void theSecondQuestionWithAnswersOfAnnaAndCarlaAndPointsAfterAMergeIsReadBackAndPlaysOnAlike() {
+    MajorityGame round = petQuestionRevealedWithWauwauNotRecognizedAsHund();
+    round = tapped(round, "Hund");
+    round = tapped(round, "Wauwau");
+    round = majorityGame.handle(round, new TimeUp(ROUND_START.plusSeconds(30))).state();
+    round = answered(round, "Anna", "Milch", 35);
+    round = answered(round, "Carla", "Butter", 40);
+
+    MajorityGame readBack = JSON.readValue(JSON.writeValueAsString(round), MajorityGame.class);
+
+    assertThat(readBack).isEqualTo(round);
+    assertThat(majorityGame.timeLimit(readBack))
+        .contains(new TimeLimit(ROUND_START.plusSeconds(30), ROUND_START.plusSeconds(60)));
+    assertThat(majorityGame.allows(readBack, new Nickname("Ben"), RoundAction.ANSWER)).isTrue();
+    assertThat(majorityGame.allows(readBack, new Nickname("Anna"), RoundAction.ANSWER)).isFalse();
+    assertThat(majorityGame.handle(readBack, new TimeUp(ROUND_START.plusSeconds(60))))
+        .isEqualTo(majorityGame.handle(round, new TimeUp(ROUND_START.plusSeconds(60))));
+  }
+
+  @Test
+  void aRevealWithAMergedGroupASelectionAndDirkRemovedIsReadBackAndPlaysOnAlike() {
+    MajorityGame round = petQuestionRevealedWithWauwauNotRecognizedAsHund();
+    round =
+        majorityGame
+            .handle(round, new PlayerLeft(new Nickname("Dirk"), ROUND_START.plusSeconds(18)))
+            .state();
+    round = tapped(round, "Hund");
+    round = tapped(round, "Wauwau");
+    round = tapped(round, "Hund");
+
+    MajorityGame readBack = JSON.readValue(JSON.writeValueAsString(round), MajorityGame.class);
+
+    assertThat(readBack).isEqualTo(round);
+    assertThat(tapped(readBack, "Katze")).isEqualTo(tapped(round, "Katze"));
+    assertThat(majorityGame.viewFor(tapped(readBack, "Katze"), ANNA).reveal().points())
+        .isEqualTo(Map.of(Team.RED, 12, Team.BLUE, 12));
   }
 
   static Stream<Viewer> everyone() {

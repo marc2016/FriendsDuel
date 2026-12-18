@@ -3,8 +3,11 @@ package de.friendsduel.round.majoritygame;
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import com.fasterxml.jackson.annotation.JsonTypeName;
+import de.friendsduel.room.Nickname;
+import de.friendsduel.room.Team;
 import de.friendsduel.round.TimeLimit;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import org.jspecify.annotations.Nullable;
 
@@ -23,12 +26,13 @@ sealed interface MajorityPhase {
   record Revealing(
       TimeLimit timeLimit,
       List<AnswerGroup> groups,
+      Map<Team, List<Nickname>> participants,
       QuestionScore score,
       @Nullable Integer selectedGroup)
       implements MajorityPhase {
 
     Revealing selecting(int group) {
-      return new Revealing(timeLimit, groups, score, group);
+      return new Revealing(timeLimit, groups, participants, score, group);
     }
 
     boolean hasGroup(int group) {
@@ -43,8 +47,12 @@ sealed interface MajorityPhase {
       return groups.stream().filter(candidate -> candidate.number() == group).findFirst();
     }
 
+    Revealing regrouped(List<AnswerGroup> merged, QuestionScore rescored) {
+      return new Revealing(timeLimit, merged, participants, rescored, null);
+    }
+
     Revealing withoutSelection() {
-      return new Revealing(timeLimit, groups, score, null);
+      return new Revealing(timeLimit, groups, participants, score, null);
     }
   }
 

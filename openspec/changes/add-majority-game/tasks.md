@@ -32,8 +32,8 @@
 
 ## 6. Die Runde verhält sich bei Anhalten, Entfernen, spätem Beitritt und Neustart wie die anderen Rundentypen
 
-- [ ] 6.1 Im angehaltenen Spiel wird keine Antwort und kein Zusammenlegen angenommen und keine Zeit läuft weiter; ein entfernter Spieler zählt ab dann nicht mehr, auch wenn er während einer Auflösung entfernt wurde, und fehlt danach niemand mehr, beginnt die Auflösung; wer später beitritt, spielt ab der nächsten Runde (Spec „Mehrheit gewinnt im Ablauf des Abends“; design.md, Entscheidungen 1 und 3). Prüfbar an den Szenarien als Raum-Tests.
-- [ ] 6.2 Eine laufende Runde übersteht einen Neustart mit Frage, Antworten, zusammengelegten Gruppen, Restzeit und Punkten der Runde (Spec „Laufende Runde übersteht einen Neustart“). Prüfbar an einem Test, der den Zustand mit Jackson speichert, wieder liest und nach dem Fortsetzen mit denselben Werten weiterspielt.
+- [x] 6.1 Im angehaltenen Spiel wird keine Antwort und kein Zusammenlegen angenommen und keine Zeit läuft weiter; ein entfernter Spieler zählt ab dann nicht mehr, auch wenn er während einer Auflösung entfernt wurde, und fehlt danach niemand mehr, beginnt die Auflösung; wer später beitritt, spielt ab der nächsten Runde (Spec „Mehrheit gewinnt im Ablauf des Abends“; design.md, Entscheidungen 1 und 3). Prüfbar an den Szenarien als Raum-Tests.
+- [x] 6.2 Eine laufende Runde übersteht einen Neustart mit Frage, Antworten, zusammengelegten Gruppen, Restzeit und Punkten der Runde (Spec „Laufende Runde übersteht einen Neustart“). Prüfbar an einem Test, der den Zustand mit Jackson speichert, wieder liest und nach dem Fortsetzen mit denselben Werten weiterspielt.
 
 ## Workflow follow-up
 

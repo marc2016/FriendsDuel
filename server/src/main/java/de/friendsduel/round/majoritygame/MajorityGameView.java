@@ -44,7 +44,7 @@ public record MajorityGameView(
   private static List<MajorityGamePlayer> playersOf(MajorityGame round) {
     return Arrays.stream(Team.values())
         .flatMap(team ->
-            round.teams().getOrDefault(team, List.of()).stream()
+            round.participants().getOrDefault(team, List.of()).stream()
                 .map(player -> new MajorityGamePlayer(player.value(), team)))
         .toList();
   }

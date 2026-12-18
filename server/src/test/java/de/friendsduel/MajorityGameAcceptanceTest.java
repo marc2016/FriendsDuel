@@ -6,7 +6,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Set;
 import java.util.function.Predicate;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
@@ -31,7 +30,8 @@ class MajorityGameAcceptanceTest {
       """
       {"questions":5,"pack":null,"packName":null,"secondsToAnswer":30,"points":12}
       """;
-  private static final Set<String> NICKNAMES = Set.of("Anna", "Ben", "Carla", "Emil");
+  private static final List<String> PLANNED_QUESTIONS =
+      List.of("maj-al-0001", "maj-al-0002", "maj-al-0003", "maj-al-0004", "maj-al-0006");
   private static final Duration REVEAL = Duration.ofSeconds(15);
 
   @TestConfiguration
@@ -418,35 +418,42 @@ class MajorityGameAcceptanceTest {
       carla.joinRoom(code, "Carla", "BLUE");
       screen.watchRoom(code);
       emil.addPlaylistEntry("majorityGame");
-      emil.startEvening();
-      String questionText = contentIn(anna.nextViewOfARound()).get("question").asString();
-      List<JsonNode> asked = questionsAskedLast();
-      JsonNode current =
-          asked.stream()
-              .filter(question -> question.get("question").asString().equals(questionText))
-              .findFirst()
-              .orElseThrow();
-      String annasAnswer = current.get("likelyAnswers").get(0).get("text").asString();
+      viewWhere(emil, view -> !view.get("playlist").isEmpty());
+      jdbc.sql("UPDATE majority_questions SET enabled = (id IN (:planned))")
+          .param("planned", PLANNED_QUESTIONS)
+          .update();
+      try {
+        emil.startEvening();
+        String questionText = contentIn(anna.nextViewOfARound()).get("question").asString();
+        List<JsonNode> asked = plannedQuestions();
+        JsonNode current =
+            asked.stream()
+                .filter(question -> question.get("question").asString().equals(questionText))
+                .findFirst()
+                .orElseThrow();
+        String annasAnswer = current.get("likelyAnswers").get(0).get("text").asString();
 
-      anna.actInRound("ANSWER", annasAnswer, null);
+        anna.actInRound("ANSWER", annasAnswer, null);
 
-      for (var other : List.of(ben, carla, emil, screen)) {
-        JsonNode view =
-            viewWhere(
-                other,
-                seen ->
-                    !seen.path("match").path("round").path("content").path("answered").isEmpty());
-        assertThat(contentIn(view).get("answered").valueStream().map(JsonNode::asString))
-            .containsExactly("Anna");
-        String everything = String.join("\n", other.everythingReceived());
-        formsOf(current).stream()
-            .filter(form -> !NICKNAMES.contains(form))
-            .forEach(form -> assertThat(everything).doesNotContain("\"" + form + "\""));
-        for (JsonNode later : asked) {
-          if (later != current) {
-            assertThat(everything).doesNotContain(later.get("question").asString());
+        for (var other : List.of(ben, carla, emil, screen)) {
+          JsonNode view =
+              viewWhere(
+                  other,
+                  seen ->
+                      !seen.path("match").path("round").path("content").path("answered").isEmpty());
+          assertThat(contentIn(view).get("answered").valueStream().map(JsonNode::asString))
+              .containsExactly("Anna");
+          String everything = String.join("\n", other.everythingReceived());
+          formsOf(current)
+              .forEach(form -> assertThat(everything).doesNotContain("\"" + form + "\""));
+          for (JsonNode later : asked) {
+            if (later != current) {
+              assertThat(everything).doesNotContain(later.get("question").asString());
+            }
           }
         }
+      } finally {
+        jdbc.sql("UPDATE majority_questions SET enabled = true").update();
       }
     }
   }
@@ -461,13 +468,10 @@ class MajorityGameAcceptanceTest {
         .toList();
   }
 
-  private List<JsonNode> questionsAskedLast() {
+  private List<JsonNode> plannedQuestions() {
     return jdbc
-        .sql(
-            """
-            SELECT content::text FROM majority_questions JOIN majority_usage ON question_id = id
-            WHERE last_asked_at = (SELECT max(last_asked_at) FROM majority_usage)
-            """)
+        .sql("SELECT content::text FROM majority_questions WHERE id IN (:planned)")
+        .param("planned", PLANNED_QUESTIONS)
         .query(String.class)
         .list()
         .stream()

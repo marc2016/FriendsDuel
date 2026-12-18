@@ -11,6 +11,7 @@ import de.friendsduel.round.RoundEffect;
 import de.friendsduel.round.RoundEffect.ForEveryone;
 import de.friendsduel.round.RoundEvent;
 import de.friendsduel.round.RoundEvent.PlayerActed;
+import de.friendsduel.round.RoundEvent.PlayerLeft;
 import de.friendsduel.round.RoundEvent.TimeUp;
 import de.friendsduel.round.RoundInput;
 import de.friendsduel.round.RoundStart;
@@ -110,7 +111,14 @@ class MajorityGameRoundType implements RoundType<MajorityGameSettings, MajorityG
     questions.forEach(question -> catalog.markAsked(question.id()));
     MajorityPhase phase = questions.isEmpty() ? new Over() : answeringFrom(start.at(), settings);
     return new MajorityGame(
-        settings, start.teams(), questions, 0, phase, List.of(), Map.of(Team.RED, 0, Team.BLUE, 0));
+        settings,
+        start.teams(),
+        questions,
+        0,
+        phase,
+        List.of(),
+        Set.of(),
+        Map.of(Team.RED, 0, Team.BLUE, 0));
   }
 
   @Override
@@ -129,6 +137,9 @@ class MajorityGameRoundType implements RoundType<MajorityGameSettings, MajorityG
               state.isLastQuestion()
                   ? state.in(new Over())
                   : state.next(answeringFrom(timeUp.at(), state.settings())));
+      case PlayerLeft left when state.phase() instanceof Answering ->
+          leftWhileAnswering(state, left);
+      case PlayerLeft left -> RoundStep.withoutEffects(state.without(left.player()));
       default -> RoundStep.withoutEffects(state);
     };
   }
@@ -152,10 +163,18 @@ class MajorityGameRoundType implements RoundType<MajorityGameSettings, MajorityG
         Stream.concat(Stream.of(answeredEffect), reveal.effects().stream()).toList());
   }
 
+  private static RoundStep<MajorityGame> leftWhileAnswering(MajorityGame state, PlayerLeft left) {
+    MajorityGame withoutPlayer = state.without(left.player()).withoutAnswerOf(left.player());
+    return withoutPlayer.everyoneAnswered()
+        ? revealed(withoutPlayer, left.at())
+        : RoundStep.withoutEffects(withoutPlayer);
+  }
+
   private static RoundStep<MajorityGame> revealed(MajorityGame state, Instant at) {
     List<AnswerGroup> groups =
         AnswerGrouping.groupsOf(state.answers(), state.question().likelyAnswers());
-    QuestionScore score = MajorityScoring.scored(groups, state.teams(), state.settings().points());
+    Map<Team, List<Nickname>> participants = state.participants();
+    QuestionScore score = MajorityScoring.scored(groups, participants, state.settings().points());
     List<String> majority =
         groups.stream()
             .filter(group -> score.majority().contains(group.number()))
@@ -164,7 +183,9 @@ class MajorityGameRoundType implements RoundType<MajorityGameSettings, MajorityG
     return new RoundStep<>(
         state
             .scoring(score.points())
-            .in(new Revealing(new TimeLimit(at, at.plus(REVEAL)), groups, score, null)),
+            .in(
+                new Revealing(
+                    new TimeLimit(at, at.plus(REVEAL)), groups, participants, score, null)),
         List.of(new ForEveryone(new MajorityGameRevealed(majority, score.points()))));
   }
 
@@ -183,11 +204,12 @@ class MajorityGameRoundType implements RoundType<MajorityGameSettings, MajorityG
   private static RoundStep<MajorityGame> merged(
       MajorityGame state, Revealing revealing, int into, int absorbed) {
     List<AnswerGroup> groups = AnswerGrouping.merged(revealing.groups(), into, absorbed);
-    QuestionScore score = MajorityScoring.scored(groups, state.teams(), state.settings().points());
+    QuestionScore score =
+        MajorityScoring.scored(groups, revealing.participants(), state.settings().points());
     return new RoundStep<>(
         state
             .rescoring(revealing.score().points(), score.points())
-            .in(new Revealing(revealing.timeLimit(), groups, score, null)),
+            .in(revealing.regrouped(groups, score)),
         List.of(
             new ForEveryone(
                 new MajorityGameMerged(revealing.nameOf(absorbed), revealing.nameOf(into)))));

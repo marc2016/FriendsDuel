@@ -16,6 +16,7 @@ import { wordRound } from '@/rounds/wordRound/wordRound'
 import { estimationDuel } from '@/rounds/estimationDuel/estimationDuel'
 import { whoAmI } from '@/rounds/whoAmI/whoAmI'
 import { undercover } from '@/rounds/undercover/undercover'
+import { musicQuiz } from '@/rounds/musicQuiz/musicQuiz'
 import { towerDefense } from '@/rounds/towerDefense/towerDefense'
 import { taboo } from '@/rounds/taboo/taboo'
 
@@ -82,6 +83,7 @@ export const ROUND_TYPE_BLOCKS: Partial<Record<string, RoundTypeBlocks>> = {
   estimationDuel,
   whoAmI,
   undercover,
+  musicQuiz,
   towerDefense,
   taboo,
 }

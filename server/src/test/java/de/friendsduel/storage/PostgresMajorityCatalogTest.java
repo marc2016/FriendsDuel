@@ -36,7 +36,8 @@ class PostgresMajorityCatalogTest {
       new PostgresMajorityCatalog(jdbc, JSON, time, new Random(1));
 
   @Test
-  void onTheFirstStartTheCatalogHoldsAllReviewedQuestionsOfThe4PacksEnabled() {
+  void
+      onTheFirstStartTheCatalogHoldsAllReviewedQuestionsOfThe4PacksEnabledExceptThoseSwitchedOff() {
     assertThat(
             jdbc.sql("SELECT pack, count(*) FROM majority_questions WHERE enabled GROUP BY pack")
                 .query((row, number) -> entry(row.getString(1), row.getInt(2)))
@@ -45,7 +46,7 @@ class PostgresMajorityCatalogTest {
             entry("alltag", 147),
             entry("essen-feiern", 145),
             entry("freizeit-unterwegs", 147),
-            entry("medien-kindheit", 147));
+            entry("medien-kindheit", 145));
     assertThat(questionsInTheDatabase()).isEqualTo(586);
     assertThat(
             jdbc.sql(
@@ -59,6 +60,20 @@ class PostgresMajorityCatalogTest {
                     (row, number) -> List.of(row.getString(1), row.getString(2), row.getBoolean(3)))
                 .single())
         .containsExactly("Alltag & Zuhause", "Milch", true);
+  }
+
+  @Test
+  void theQuestionsSwitchedOffForTheContentRuleStayInTheCatalogButAreNeverPicked() {
+    assertThat(
+            jdbc.sql(
+                    "SELECT id, enabled FROM majority_questions"
+                        + " WHERE id IN ('maj-mk-0084', 'maj-mk-0144')")
+                .query((row, number) -> entry(row.getString(1), row.getBoolean(2)))
+                .list())
+        .containsExactlyInAnyOrder(entry("maj-mk-0084", false), entry("maj-mk-0144", false));
+    assertThat(catalog.pick(Optional.empty(), 586, Set.of()))
+        .extracting(MajorityQuestion::id)
+        .doesNotContain("maj-mk-0084", "maj-mk-0144");
   }
 
   @Test
@@ -79,9 +94,9 @@ class PostgresMajorityCatalogTest {
   }
 
   @Test
-  void allReviewedStartQuestionsAreValid(CapturedOutput log) {
+  void allEnabledStartQuestionsAreValid(CapturedOutput log) {
     assertThat(catalog.packs().stream().mapToInt(MajorityPack::selectableQuestions).sum())
-        .isEqualTo(586);
+        .isEqualTo(584);
     assertThat(log).doesNotContain("breaks the rules");
   }
 
@@ -92,7 +107,7 @@ class PostgresMajorityCatalogTest {
             new MajorityPack("alltag", "Alltag & Zuhause", 147),
             new MajorityPack("essen-feiern", "Essen, Trinken & Feiern", 145),
             new MajorityPack("freizeit-unterwegs", "Freizeit, Sport & Unterwegs", 147),
-            new MajorityPack("medien-kindheit", "Medien, Kindheit & Popkultur", 147));
+            new MajorityPack("medien-kindheit", "Medien, Kindheit & Popkultur", 145));
   }
 
   @Test
@@ -206,7 +221,7 @@ class PostgresMajorityCatalogTest {
         .update();
 
     assertThat(catalog.pick(Optional.empty(), 586, Set.of()))
-        .hasSize(585)
+        .hasSize(583)
         .extracting(MajorityQuestion::id)
         .doesNotContain("maj-al-0002");
     assertThat(

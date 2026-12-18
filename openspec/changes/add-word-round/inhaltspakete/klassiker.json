@@ -460,11 +460,6 @@
               "likely": true
             },
             {
-              "id": "slf-kl-stadt-0084",
-              "text": "Dachau",
-              "likely": false
-            },
-            {
               "id": "slf-kl-stadt-0085",
               "text": "Dakar",
               "likely": false
@@ -1072,11 +1067,6 @@
             {
               "id": "slf-kl-stadt-0198",
               "text": "Hildesheim",
-              "likely": false
-            },
-            {
-              "id": "slf-kl-stadt-0199",
-              "text": "Hiroshima",
               "likely": false
             },
             {
@@ -1836,11 +1826,6 @@
               "id": "slf-kl-stadt-0337",
               "text": "Nürnberg",
               "likely": true
-            },
-            {
-              "id": "slf-kl-stadt-0338",
-              "text": "Nagasaki",
-              "likely": false
             },
             {
               "id": "slf-kl-stadt-0339",
@@ -8167,14 +8152,6 @@
               "text": "Schuster",
               "variants": [
                 "Schusterin"
-              ],
-              "likely": false
-            },
-            {
-              "id": "slf-kl-beruf-0140",
-              "text": "Soldat",
-              "variants": [
-                "Soldatin"
               ],
               "likely": false
             },

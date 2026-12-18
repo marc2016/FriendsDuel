@@ -36,14 +36,14 @@ class PostgresWhoAmICatalogTest {
       new PostgresWhoAmICatalog(jdbc, JSON, time, new Random(1));
 
   @Test
-  void onTheFirstStartTheCatalogHoldsAllReviewedTermsOfThe5PacksEnabled() {
+  void onTheFirstStartTheCatalogHoldsAllReviewedTermsOfThe5PacksEnabledExceptThoseSwitchedOff() {
     assertThat(
             jdbc.sql("SELECT pack, count(*) FROM whoami_terms WHERE enabled GROUP BY pack")
                 .query((row, number) -> entry(row.getString(1), row.getInt(2)))
                 .list())
         .containsExactlyInAnyOrder(
-            entry("promis", 214),
-            entry("geschichte", 140),
+            entry("promis", 213),
+            entry("geschichte", 129),
             entry("figuren", 199),
             entry("tiere", 190),
             entry("dinge", 287));
@@ -66,6 +66,30 @@ class PostgresWhoAmICatalogTest {
   }
 
   @Test
+  void theTermsSwitchedOffForTheContentRuleStayInTheCatalogButAreNeverPicked() {
+    List<String> switchedOff =
+        List.of(
+            "wer-gk-0089",
+            "wer-gk-0091",
+            "wer-gk-0093",
+            "wer-gk-0095",
+            "wer-gk-0098",
+            "wer-gk-0099",
+            "wer-gk-0107",
+            "wer-gk-0111",
+            "wer-gk-0116",
+            "wer-gk-0127",
+            "wer-gk-0128",
+            "wer-pr-0016");
+
+    assertThat(jdbc.sql("SELECT id FROM whoami_terms WHERE NOT enabled").query(String.class).list())
+        .containsExactlyInAnyOrderElementsOf(switchedOff);
+    assertThat(catalog.pick(Optional.empty(), 1030, Set.of()))
+        .extracting(WhoAmITerm::id)
+        .doesNotContainAnyElementsOf(switchedOff);
+  }
+
+  @Test
   void aTermDisabledAfterTheFirstStartStaysDisabledAfterARestart() {
     jdbc.sql("UPDATE whoami_terms SET enabled = false WHERE id = 'wer-pr-0001'").update();
 
@@ -82,9 +106,9 @@ class PostgresWhoAmICatalogTest {
   }
 
   @Test
-  void allReviewedStartTermsAreValid(CapturedOutput log) {
+  void allEnabledStartTermsAreValid(CapturedOutput log) {
     assertThat(catalog.packs().stream().mapToInt(WhoAmIPack::selectableTerms).sum())
-        .isEqualTo(1030);
+        .isEqualTo(1018);
     assertThat(log).doesNotContain("breaks the rules");
   }
 
@@ -92,8 +116,8 @@ class PostgresWhoAmICatalogTest {
   void thePacksOfTheStartTermsAreNamedInTheirOrderEachWithItsNumberOfTerms() {
     assertThat(catalog.packs())
         .containsExactly(
-            new WhoAmIPack("promis", "Promis & Stars", 214),
-            new WhoAmIPack("geschichte", "Köpfe der Geschichte", 140),
+            new WhoAmIPack("promis", "Promis & Stars", 213),
+            new WhoAmIPack("geschichte", "Köpfe der Geschichte", 129),
             new WhoAmIPack("figuren", "Figuren aus Film, Buch & Märchen", 199),
             new WhoAmIPack("tiere", "Tierreich", 190),
             new WhoAmIPack("dinge", "Dinge des Alltags", 287));
@@ -118,8 +142,8 @@ class PostgresWhoAmICatalogTest {
 
     assertThat(catalog.allPacks())
         .containsExactly(
-            new WhoAmIPack("promis", "Promis & Stars", 214),
-            new WhoAmIPack("geschichte", "Köpfe der Geschichte", 140),
+            new WhoAmIPack("promis", "Promis & Stars", 213),
+            new WhoAmIPack("geschichte", "Köpfe der Geschichte", 129),
             new WhoAmIPack("figuren", "Figuren aus Film, Buch & Märchen", 199),
             new WhoAmIPack("tiere", "Tierreich", 0),
             new WhoAmIPack("dinge", "Dinge des Alltags", 287));
@@ -201,7 +225,7 @@ class PostgresWhoAmICatalogTest {
         .update();
 
     assertThat(catalog.pick(Optional.empty(), 1030, Set.of()))
-        .hasSize(1029)
+        .hasSize(1017)
         .extracting(WhoAmITerm::id)
         .doesNotContain("wer-ti-0002");
     assertThat(

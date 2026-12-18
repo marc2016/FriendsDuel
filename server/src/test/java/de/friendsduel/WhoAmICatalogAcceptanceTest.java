@@ -16,12 +16,12 @@ class WhoAmICatalogAcceptanceTest {
   @Autowired private WhoAmICatalog catalog;
 
   @Test
-  void afterTheStartTheCatalogHoldsTheReviewedTermsIn5Packs() {
+  void afterTheStartTheCatalogHoldsTheReviewedTermsIn5PacksExceptThoseSwitchedOff() {
     assertThat(catalog.packs())
         .extracting(WhoAmIPack::name, WhoAmIPack::selectableTerms)
         .containsExactly(
-            tuple("Promis & Stars", 214),
-            tuple("Köpfe der Geschichte", 140),
+            tuple("Promis & Stars", 213),
+            tuple("Köpfe der Geschichte", 129),
             tuple("Figuren aus Film, Buch & Märchen", 199),
             tuple("Tierreich", 190),
             tuple("Dinge des Alltags", 287));

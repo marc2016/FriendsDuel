@@ -1,12 +1,14 @@
 # Stadt, Land, Fluss – Wortlisten zur Durchsicht
 
-Erzeugt aus den Paketen in diesem Ordner. Alle vier Pakete sind durchgesehen (`reviewed: true`, Entscheidung 10, Schritt 2); was sich dabei geändert hat, steht je Paket unter „Durchgesehen“. Insgesamt 3374 angenommene Antworten in 21 Kategorien und 4 Paketen. Gespielt werden die Buchstaben A, B, D, E, F, G, H, I, J, K, L, M, N, O, P, R, S, T, U, V, W, Z (ohne C, Q, X, Y).
+Erzeugt aus den Paketen in diesem Ordner. Alle vier Pakete sind durchgesehen (`reviewed: true`, Entscheidung 10, Schritt 2); was sich dabei geändert hat, steht je Paket unter „Durchgesehen“. Insgesamt 3369 angenommene Antworten in 21 Kategorien und 4 Paketen. Gespielt werden die Buchstaben A, B, D, E, F, G, H, I, J, K, L, M, N, O, P, R, S, T, U, V, W, Z (ohne C, Q, X, Y).
 
 Geprüft wurde: Gehört das Wort sicher in die Kategorie, stimmt die Schreibweise, sind die gleichwertigen Formen wirklich dasselbe und beginnen sie mit demselben Buchstaben, gibt es Dubletten nach Normalisierung, fehlen naheliegende Antworten, sind die wahrscheinlichen Antworten (fett) die, die am Tisch am häufigsten kommen.
 
+Nach der Regel „Game content“ in AGENTS.md (nichts über Krieg, Verbrechen der NS-Zeit, Katastrophen mit vielen Opfern, Gewalt) zusätzlich gestrichen: Panzer und U-Boot (Fahrzeug), Dachau, Hiroshima und Nagasaki (Stadt), Soldat (Beruf), Galgenraten (Spiel). Dafür ergänzt: Pkw / Personenwagen und Paddelboot (Fahrzeug); Polizeiauto ist jetzt wahrscheinlich. Die Zahlen unter „Durchgesehen“ stammen aus der Durchsicht davor; die Zahlen in den Überschriften enthalten diese Änderungen schon.
+
 Schwierigkeit je Buchstabe und Kategorie aus der Zahl bekannter Antworten: ab 10 leicht, 5–9 mittel, 3–4 schwer, unter 3 „zu wenig“ (dieser Buchstabe wird mit dieser Kategorie nicht gezogen).
 
-## Klassiker (`klassiker`, 7 Kategorien, 1831 Antworten)
+## Klassiker (`klassiker`, 7 Kategorien, 1827 Antworten)
 
 **Durchgesehen:** 1784 → 1831 Antworten. 9 gestrichen, 0 als Form in einen anderen Eintrag übernommen, 56 ergänzt, 37 berichtigt (Schreibweise oder Formen, davon 8 nach Normalisierung doppelte Formen entfernt), bei 30 Einträgen „wahrscheinlich“ angepasst.
 
@@ -16,23 +18,23 @@ Berichtigt: `slf-kl-stadt-0286` Łódź / Lodz → Lodz; `slf-kl-stadt-0547` Wro
 
 Unsicher, entschieden: behalten `slf-kl-land-0174` Taiwan, `slf-kl-pflanze-0107` Palmlilie; gestrichen oder zusammengeführt `slf-kl-tier-0104` Insekt, `slf-kl-tier-0236` Vogel.
 
-### Stadt (`slf-kl-stadt`, 569 Antworten)
+### Stadt (`slf-kl-stadt`, 566 Antworten)
 
 Städte und Orte mit Stadtrecht weltweit. Zu wenig Antworten für: keinen Buchstaben.
 
 - **A** (leicht, 33): **Aachen**, **Amsterdam**, **Athen**, **Augsburg**, Aalen, Aarau, Aarhus, Abu Dhabi, Accra, Addis Abeba, Adelaide, Algier, Alicante, Almaty, Altötting, Amberg, Amman, Anchorage, Ankara, Annaberg-Buchholz, Ansbach, Antalya, Antwerpen, Apolda, Arezzo, Arnsberg, Aschaffenburg, Assuan, Asunción, Atlanta, Auckland, Aurich, Avignon
 - **B** (leicht, 48): **Barcelona**, **Berlin**, **Bonn**, **Bremen**, Baden-Baden, Bad Homburg, Bagdad, Baku, Bamberg, Bangalore / Bengaluru, Bangkok, Bari, Basel, Bautzen, Bayreuth, Beijing, Beirut, Belgrad, Bergen, Bergisch Gladbach, Bern, Biel, Bielefeld, Bilbao, Birmingham, Bocholt, Bochum, Böblingen, Bogotá, Bologna, Bombay, Bordeaux, Boston, Bottrop, Brandenburg an der Havel / Brandenburg, Bratislava, Braunschweig, Bregenz, Bremerhaven, Breslau, Brisbane, Brügge, Brünn / Brno, Brüssel, Budapest, Buenos Aires, Bukarest, Buxtehude
-- **D** (leicht, 32): **Dortmund**, **Dresden**, **Düsseldorf**, **Duisburg**, Dachau, Dakar, Dallas, Damaskus, Danzig, Darmstadt, Debrecen, Deggendorf, Delhi, Delmenhorst, Den Haag, Denver, Dessau-Roßlau / Dessau, Detmold, Detroit, Dhaka, Dijon, Dinkelsbühl, Dinslaken, Doha, Donauwörth, Dschidda, Dubai, Dublin, Dubrovnik, Düren, Dundee, Durban
+- **D** (leicht, 31): **Dortmund**, **Dresden**, **Düsseldorf**, **Duisburg**, Dakar, Dallas, Damaskus, Danzig, Darmstadt, Debrecen, Deggendorf, Delhi, Delmenhorst, Den Haag, Denver, Dessau-Roßlau / Dessau, Detmold, Detroit, Dhaka, Dijon, Dinkelsbühl, Dinslaken, Doha, Donauwörth, Dschidda, Dubai, Dublin, Dubrovnik, Düren, Dundee, Durban
 - **E** (leicht, 20): **Erfurt**, **Erlangen**, **Essen**, Eberswalde, Eckernförde, Edinburgh, Edmonton, Eichstätt, Eindhoven, Eisenach, Emden, Emmerich am Rhein / Emmerich, Enschede, Eriwan, Esbjerg, Eschwege, Espoo, Esslingen am Neckar / Esslingen, Euskirchen, Eutin
 - **F** (leicht, 19): **Frankfurt am Main / Frankfurt**, **Freiburg im Breisgau / Freiburg**, Faro, Feldkirch, Fellbach, Fès, Flensburg, Florenz, Frankenthal, Frankfurt (Oder), Frederikshavn, Freising, Friedrichshafen, Fürstenfeldbruck, Fürth, Füssen, Fukuoka, Fulda, Funchal
 - **G** (leicht, 26): **Gelsenkirchen**, **Göttingen**, Gdańsk, Gdynia / Gdingen, Genf, Gent, Genua, Gera, Gibraltar, Gießen, Gladbeck, Glasgow, Gmunden, Göppingen, Görlitz, Göteborg, Goslar, Gotha, Granada, Graz, Greifswald, Grenoble, Guadalajara, Guangzhou, Gütersloh, Gummersbach
-- **H** (leicht, 28): **Hamburg**, **Hannover**, **Heidelberg**, Hagen, Haifa, Halberstadt, Halifax, Halle (Saale) / Halle, Hameln, Hamm, Hanau, Hanoi, Harare, Havanna, Heilbronn, Helsingborg, Helsinki, Heraklion, Herford, Herne, Hildesheim, Hiroshima, Hobart, Hof, Hongkong, Houston, Husum, Hyderabad
+- **H** (leicht, 27): **Hamburg**, **Hannover**, **Heidelberg**, Hagen, Haifa, Halberstadt, Halifax, Halle (Saale) / Halle, Hameln, Hamm, Hanau, Hanoi, Harare, Havanna, Heilbronn, Helsingborg, Helsinki, Heraklion, Herford, Herne, Hildesheim, Hobart, Hof, Hongkong, Houston, Husum, Hyderabad
 - **I** (leicht, 16): **Ingolstadt**, **Innsbruck**, **Istanbul**, Ibbenbüren, Idar-Oberstein, Ilmenau, Indianapolis, Ingelheim am Rhein / Ingelheim, Inverness, Iquitos, Irkutsk, Iserlohn, Isfahan, Islamabad, Itzehoe, Izmir
 - **J** (leicht, 12): **Jena**, **Jerusalem**, Jacksonville, Jaipur, Jakarta, Jeddah, Jekaterinburg, Jerewan, Jever, Johannesburg, Jülich, Jüterbog
 - **K** (leicht, 32): **Karlsruhe**, **Kassel**, **Kiel**, **Köln**, Kabul, Kairo, Kaiserslautern, Kalkutta / Kolkata, Kamenz, Kanton, Kapstadt, Karatschi / Karachi, Kasan, Kathmandu, Kaunas, Kempten, Kiew / Kyjiw, Kingston, Kinshasa, Kitzbühel, Klagenfurt, Kleve, Koblenz, Konstanz, Kopenhagen, Košice / Kaschau, Krakau / Kraków, Krefeld, Kuala Lumpur, Kufstein, Kulmbach, Kyoto
 - **L** (leicht, 33): **Leipzig**, **London**, **Lübeck**, Lagos, Landshut, La Paz, Las Vegas, Lausanne, Leeds, Leiden, Leverkusen, Lhasa, Lille, Lima, Limburg an der Lahn / Limburg, Lindau, Lingen, Linz, Lissabon, Liverpool, Ljubljana / Laibach, Lodz, Lörrach, Los Angeles, Ludwigsburg, Ludwigshafen am Rhein / Ludwigshafen, Lüneburg, Lünen, Lugano, Lutherstadt Wittenberg, Luxemburg, Luzern, Lyon
 - **M** (leicht, 38): **Magdeburg**, **Mainz**, **Mannheim**, **München**, Maastricht, Madrid, Mailand, Málaga, Malmö, Manchester, Manila, Marburg, Marl, Marrakesch, Marseille, Medina, Meißen, Mekka, Melbourne, Memmingen, Meppen, Merseburg, Messina, Mexiko-Stadt, Miami, Minden, Minsk, Mönchengladbach, Moers, Monaco, Montevideo, Montreal, Mosbach, Moskau, Mühlhausen, Mülheim an der Ruhr, Münster, Mumbai
-- **N** (leicht, 26): **New York**, **Nürnberg**, Nagasaki, Nagoya, Nairobi, Nanjing / Nanking, Nantes, Narvik, Naumburg, Neapel, Neubrandenburg, Neu-Delhi, Neumünster, Neuruppin, Neuss, Neustadt an der Weinstraße, Neu-Ulm, Newcastle, New Orleans, Nikosia, Nizza, Nördlingen, Norderstedt, Nordhausen, Nordhorn, Nottingham
+- **N** (leicht, 25): **New York**, **Nürnberg**, Nagoya, Nairobi, Nanjing / Nanking, Nantes, Narvik, Naumburg, Neapel, Neubrandenburg, Neu-Delhi, Neumünster, Neuruppin, Neuss, Neustadt an der Weinstraße, Neu-Ulm, Newcastle, New Orleans, Nikosia, Nizza, Nördlingen, Norderstedt, Nordhausen, Nordhorn, Nottingham
 - **O** (leicht, 22): **Offenbach am Main / Offenbach**, **Oldenburg**, **Osnabrück**, Oaxaca, Oberhausen, Oberursel, Odense, Odessa, Offenburg, Ohrid, Olmütz / Olomouc, Olpe, Oran, Oranienburg, Orlando, Orléans, Osaka, Oschatz, Oslo, Ottawa, Oviedo, Oxford
 - **P** (leicht, 26): **Paderborn**, **Paris**, **Potsdam**, **Prag**, Padua, Palermo, Pamplona, Panama-Stadt, Parma, Passau, Peine, Peking, Perth, Pforzheim, Philadelphia, Phoenix, Pilsen / Plzeň, Pinneberg, Pirna, Pisa, Pittsburgh, Pjöngjang, Plauen, Porto, Posen / Poznań, Pretoria
 - **R** (leicht, 26): **Regensburg**, **Rom**, **Rostock**, Rabat, Rangun, Rastatt, Ratingen, Ravenna, Ravensburg, Recklinghausen, Reims, Remscheid, Rennes, Reutlingen, Reykjavík, Rheine, Riad, Riesa, Riga, Rimini, Rio de Janeiro, Rosenheim, Rothenburg ob der Tauber, Rotterdam, Rouen, Rüsselsheim am Main / Rüsselsheim
@@ -124,7 +126,7 @@ Tiere aller Art. Zu wenig Antworten für: keinen Buchstaben.
 - **W** (leicht, 14): **Wal**, **Wildschwein**, **Wolf**, Wachtel, Walross, Wanze, Waschbär, Wasserbüffel, Wellensittich, Wels, Wespe, Wiesel, Wombat, Wurm
 - **Z** (mittel, 8): **Zebra**, **Ziege**, Zander, Zaunkönig, Zebu, Zecke, Zitronenfalter, Zwerghamster
 
-### Beruf (`slf-kl-beruf`, 180 Antworten)
+### Beruf (`slf-kl-beruf`, 179 Antworten)
 
 Berufe, männliche und weibliche Form. Zu wenig Antworten für: keinen Buchstaben.
 
@@ -144,7 +146,7 @@ Berufe, männliche und weibliche Form. Zu wenig Antworten für: keinen Buchstabe
 - **O** (mittel, 5): **Optiker / Optikerin**, Ofenbauer / Ofenbauerin, Organist / Organistin, Ornithologe / Ornithologin, Orthopäde / Orthopädin
 - **P** (leicht, 11): **Pilot / Pilotin**, **Polizist / Polizistin**, Pfarrer / Pfarrerin, Pförtner / Pförtnerin, Physiker / Physikerin, Physiotherapeut / Physiotherapeutin, Pianist / Pianistin, Postbote / Postbotin, Professor / Professorin, Programmierer / Programmiererin, Psychologe / Psychologin
 - **R** (mittel, 7): **Richter / Richterin**, Raumpfleger / Raumpflegerin, Rechtsanwalt / Rechtsanwältin, Reiseleiter / Reiseleiterin, Reporter / Reporterin, Restaurator / Restauratorin, Rettungssanitäter / Rettungssanitäterin
-- **S** (leicht, 16): **Schauspieler / Schauspielerin**, **Schreiner / Schreinerin**, **Sekretär / Sekretärin**, Sänger / Sängerin, Sanitäter / Sanitäterin, Schaffner / Schaffnerin, Schlosser / Schlosserin, Schmied / Schmiedin, Schneider / Schneiderin, Schornsteinfeger / Schornsteinfegerin, Schuster / Schusterin, Soldat / Soldatin, Sozialarbeiter / Sozialarbeiterin, Steinmetz / Steinmetzin, Steuerberater / Steuerberaterin, Stewardess / Steward
+- **S** (leicht, 15): **Schauspieler / Schauspielerin**, **Schreiner / Schreinerin**, **Sekretär / Sekretärin**, Sänger / Sängerin, Sanitäter / Sanitäterin, Schaffner / Schaffnerin, Schlosser / Schlosserin, Schmied / Schmiedin, Schneider / Schneiderin, Schornsteinfeger / Schornsteinfegerin, Schuster / Schusterin, Sozialarbeiter / Sozialarbeiterin, Steinmetz / Steinmetzin, Steuerberater / Steuerberaterin, Stewardess / Steward
 - **T** (leicht, 10): **Tierarzt / Tierärztin**, **Tischler / Tischlerin**, Tänzer / Tänzerin, Tätowierer / Tätowiererin, Tankwart / Tankwartin, Taxifahrer / Taxifahrerin, Tierpfleger / Tierpflegerin, Töpfer / Töpferin, Tontechniker / Tontechnikerin, Trainer / Trainerin
 - **U** (schwer, 4): **Uhrmacher / Uhrmacherin**, Übersetzer / Übersetzerin, Unternehmer / Unternehmerin, Urologe / Urologin
 - **V** (mittel, 6): **Verkäufer / Verkäuferin**, Veranstaltungstechniker / Veranstaltungstechnikerin, Vermessungstechniker / Vermessungstechnikerin, Versicherungskaufmann / Versicherungskauffrau, Vertreter / Vertreterin, Verwaltungsfachangestellter / Verwaltungsfachangestellte
@@ -447,7 +449,7 @@ Körperteile und Organe. Zu wenig Antworten für: I, J, V.
 
 ### Fahrzeug (`slf-az-fahrzeug`, 94 Antworten)
 
-Fahrzeuge zu Land, zu Wasser und in der Luft. Zu wenig Antworten für: I, N, V.
+Fahrzeuge zu Land, zu Wasser und in der Luft. Zu wenig Antworten für: I, N, U, V.
 
 - **A** (schwer, 4): **Auto**, Ambulanz, Amphibienfahrzeug, Anhänger
 - **B** (mittel, 5): **Bagger**, **Boot**, **Bus**, Bahn, Bulldozer
@@ -463,11 +465,11 @@ Fahrzeuge zu Land, zu Wasser und in der Luft. Zu wenig Antworten für: I, N, V.
 - **M** (mittel, 5): **Moped**, **Motorrad**, Mähdrescher, Mofa, Motorboot
 - **N** (zu wenig, 1): **Nachtzug**
 - **O** (schwer, 3): **Oldtimer**, Omnibus, Ozeandampfer
-- **P** (schwer, 4): **Panzer**, Pferdekutsche, Pickup, Polizeiauto
+- **P** (mittel, 5): Pferdekutsche, Pickup, **Polizeiauto**, **Pkw / Personenwagen**, Paddelboot
 - **R** (mittel, 6): **Rakete**, **Rennwagen**, Rettungswagen, Rikscha, Roller, Ruderboot
 - **S** (leicht, 10): **S-Bahn**, **Schiff**, Schlauchboot, Schlitten, Segelboot, Segelflugzeug, Seilbahn, Skateboard, Sportwagen, Straßenbahn
 - **T** (mittel, 7): **Taxi**, **Traktor**, Tandem, Tanker, Transporter, Trecker, Tretroller
-- **U** (schwer, 3): **U-Bahn**, **U-Boot**, Unimog
+- **U** (zu wenig, 2): **U-Bahn**, Unimog
 - **V** (zu wenig, 1): **Vespa**
 - **W** (schwer, 3): **Wohnmobil**, Wasserflugzeug, Wohnwagen
 - **Z** (schwer, 3): **Zug**, Zeppelin, Zugmaschine
@@ -499,7 +501,7 @@ Werkzeuge und Geräte für Werkstatt und Garten. Zu wenig Antworten für: I, J, 
 - **W** (schwer, 4): **Wasserwaage**, Wagenheber, Wasserpumpenzange, Winkelschleifer
 - **Z** (schwer, 3): **Zange**, **Zollstock**, Zirkel
 
-## Freizeit & Kultur (`freizeit-kultur`, 4 Kategorien, 492 Antworten)
+## Freizeit & Kultur (`freizeit-kultur`, 4 Kategorien, 491 Antworten)
 
 **Durchgesehen:** 490 → 492 Antworten. 24 gestrichen, 2 als Form in einen anderen Eintrag übernommen, 28 ergänzt, 10 berichtigt (Schreibweise oder Formen, davon 3 nach Normalisierung doppelte Formen entfernt), bei 12 Einträgen „wahrscheinlich“ angepasst.
 
@@ -565,7 +567,7 @@ Musikinstrumente. Zu wenig Antworten für: I, J, N, U.
 - **W** (schwer, 3): **Waldhorn**, Wagnertuba, Waschbrett
 - **Z** (schwer, 3): **Zither**, Zimbel, Zugposaune
 
-### Spiel (`slf-fk-spiel`, 102 Antworten)
+### Spiel (`slf-fk-spiel`, 101 Antworten)
 
 Brett-, Karten-, Würfel- und Kinderspiele. Zu wenig Antworten für: I, N, O, U, Z.
 
@@ -574,7 +576,7 @@ Brett-, Karten-, Würfel- und Kinderspiele. Zu wenig Antworten für: I, N, O, U,
 - **D** (mittel, 5): **Dame**, **Domino**, Dart, Dixit, Doppelkopf
 - **E** (schwer, 3): **Elfer raus**, Eile mit Weile, Exploding Kittens
 - **F** (schwer, 4): **Fangen**, Fang den Hut, Federball, Flaschendrehen
-- **G** (schwer, 4): **Go**, Gänsespiel, Galgenraten / Galgenmännchen, Gummitwist
+- **G** (schwer, 3): **Go**, Gänsespiel, Gummitwist
 - **H** (mittel, 5): **Halma**, Hase und Igel, Heckmeck, Himmel und Hölle, Hütchenspiel
 - **I** (zu wenig, 2): Ich packe meinen Koffer, Ich sehe was, was du nicht siehst
 - **J** (schwer, 3): **Jenga**, Jakkolo, Just One

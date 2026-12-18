@@ -2631,13 +2631,8 @@
         },
         {
           "letter": "P",
-          "difficulty": "schwer",
+          "difficulty": "mittel",
           "answers": [
-            {
-              "id": "slf-az-fahrzeug-0056",
-              "text": "Panzer",
-              "likely": true
-            },
             {
               "id": "slf-az-fahrzeug-0057",
               "text": "Pferdekutsche",
@@ -2651,6 +2646,19 @@
             {
               "id": "slf-az-fahrzeug-0059",
               "text": "Polizeiauto",
+              "likely": true
+            },
+            {
+              "id": "slf-az-fahrzeug-0099",
+              "text": "Pkw",
+              "variants": [
+                "Personenwagen"
+              ],
+              "likely": true
+            },
+            {
+              "id": "slf-az-fahrzeug-0100",
+              "text": "Paddelboot",
               "likely": false
             }
           ]
@@ -2790,16 +2798,11 @@
         },
         {
           "letter": "U",
-          "difficulty": "schwer",
+          "difficulty": "zu wenig",
           "answers": [
             {
               "id": "slf-az-fahrzeug-0083",
               "text": "U-Bahn",
-              "likely": true
-            },
-            {
-              "id": "slf-az-fahrzeug-0084",
-              "text": "U-Boot",
               "likely": true
             },
             {

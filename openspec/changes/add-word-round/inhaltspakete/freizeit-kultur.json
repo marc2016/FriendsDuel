@@ -1830,14 +1830,6 @@
               "likely": false
             },
             {
-              "id": "slf-fk-spiel-0028",
-              "text": "Galgenraten",
-              "variants": [
-                "Galgenmännchen"
-              ],
-              "likely": false
-            },
-            {
               "id": "slf-fk-spiel-0030",
               "text": "Gummitwist",
               "likely": false

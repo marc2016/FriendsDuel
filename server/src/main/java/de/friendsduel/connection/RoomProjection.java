@@ -142,7 +142,9 @@ final class RoomProjection {
             ? new PauseView(
                 match.pauses().pausedSince().toEpochMilli(),
                 room.missingTeams(),
-                match.pauses().isForMissingTeam())
+                match.pauses().isForMissingTeam(),
+                room.isInIntro(),
+                room.introEndsAt().map(Instant::toEpochMilli).orElse(null))
             : null,
         match.roundSkipped(),
         match.tallies().stream().map(tally -> roundTallyView(room, tally)).toList(),

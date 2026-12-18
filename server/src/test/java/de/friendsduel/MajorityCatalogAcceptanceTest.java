@@ -16,13 +16,13 @@ class MajorityCatalogAcceptanceTest {
   @Autowired private MajorityCatalog catalog;
 
   @Test
-  void afterTheStartTheCatalogHoldsTheReviewedMajorityQuestionsIn4Packs() {
+  void afterTheStartTheCatalogHoldsTheReviewedMajorityQuestionsIn4PacksExceptThoseSwitchedOff() {
     assertThat(catalog.packs())
         .extracting(MajorityPack::name, MajorityPack::selectableQuestions)
         .containsExactly(
             tuple("Alltag & Zuhause", 147),
             tuple("Essen, Trinken & Feiern", 145),
             tuple("Freizeit, Sport & Unterwegs", 147),
-            tuple("Medien, Kindheit & Popkultur", 147));
+            tuple("Medien, Kindheit & Popkultur", 145));
   }
 }

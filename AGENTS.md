@@ -55,3 +55,20 @@ them only for questions, reviews and other work that changes nothing.
    missing, and set the label back to `status: open` if nobody continues.
 7. **New ideas** that come up along the way become new issues with `status: open`,
    instead of being done on the side.
+8. **Keep the README simple.** It shows players what FriendsDuel can do, with screenshots, and
+   gives only a short quick start. Technical details belong in `docs/betrieb.md` (running it:
+   Compose, settings, backups, TMDB) and `docs/entwicklung.md` (structure, local start, checks,
+   OpenSpec). Where a spec or task says "the README", write it there.
+
+## Game content
+
+The games are meant for a relaxed, nice evening. Questions, terms, answers, accepted forms,
+hints and jokes, in content packs and in code, therefore contain nothing about:
+
+- the Holocaust and Nazi crimes, including people known mainly for them
+- war, battles, terror and victims of violence
+- dictators, tyrants, conquerors, war criminals and terrorists
+- disasters with many victims, crimes and suicide
+
+When in doubt, leave the entry out. If a delivered entry breaks this rule, switch it off with
+a new migration instead of deleting it.

@@ -219,6 +219,7 @@ function PlayerAndSpectatorScreens({
                         action,
                         text: input?.text ?? null,
                         choice: input?.choice ?? null,
+                        durationMillis: input?.durationMillis ?? null,
                       })
                     }
                     interventions={interventions}

@@ -6,7 +6,7 @@
 
 ## Was FriendsDuel kann
 
-- **Sechs Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich? und Stadt, Land, Fluss, dazu Filmplakate, wenn ein TMDB-Schlüssel eingerichtet ist.
+- **Sieben Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich?, Stadt, Land, Fluss und die Reaktionsrunde, dazu Filmplakate, wenn ein TMDB-Schlüssel eingerichtet ist.
 - **Tausende Inhalte dabei:** 400 Umfragen, 586 Mehrheitsfragen, 806 Schätzfragen, 461 Wortpaare, 1.030 Begriffe und 3.369 Antworten für Stadt, Land, Fluss, auf Deutsch und geprüft. Noch nie gestellte Fragen kommen zuerst dran.
 - **Am Tisch oder online:** Ein Fernseher zeigt das Spiel groß, die Handys sind Buzzer und Eingabe. Oder jeder spielt an seinem eigenen Gerät.
 - **Ein Abend nach Wunsch:** Der Raum-Admin stellt eine Playlist aus Runden zusammen, jede mit eigenen Einstellungen und einem Punkte-Multiplikator von ×1 bis ×5.
@@ -158,6 +158,24 @@ Ein Buchstabe wird gezogen, jeder füllt auf dem Handy seine Kategorien aus: Sta
 <p>
   <img src="docs/screenshots/phone-stadtlandfluss-schreiben.png" alt="Handy beim Schreiben: der Buchstabe, die Kategorien und der Stopp-Knopf" width="250">
   <img src="docs/screenshots/phone-stadtlandfluss-pruefen.png" alt="Handy beim Prüfen: ein angezweifeltes Wort mit Daumen hoch und runter" width="250">
+</p>
+
+### Reaktionsrunde
+
+Alle warten auf das Signal. Wer nach „JETZT!“ als Erster drückt, holt seinem Team die Punkte.
+
+- Das Signal kommt auf allen Handys und dem Fernseher gleichzeitig, nach zufälligen 2 bis 7 Sekunden.
+- Gemessen wird auf dem eigenen Handy, eine langsame Verbindung kostet also keine Zeit.
+- Wer zu früh drückt, ist für diesen Durchgang raus. Danach zeigt die Rangliste alle Zeiten in Millisekunden.
+
+![Reaktionsrunde auf dem Fernseher: JETZT! über die ganze Rundenansicht](docs/screenshots/tv-reaktion-jetzt.png)
+
+![Rangliste auf dem Fernseher: Carla war mit 558 ms am schnellsten](docs/screenshots/tv-reaktion-rangliste.png)
+
+<p>
+  <img src="docs/screenshots/phone-reaktion-warten.png" alt="Handy bei der Reaktionsrunde: der große Knopf zeigt Warten" width="250">
+  <img src="docs/screenshots/phone-reaktion-jetzt.png" alt="Handy beim Signal: der Knopf wird gelb und zeigt JETZT!" width="250">
+  <img src="docs/screenshots/phone-reaktion-rangliste.png" alt="Handy nach dem Durchgang: Rangliste mit allen Zeiten" width="250">
 </p>
 
 ### Filmplakate

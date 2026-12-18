@@ -33,6 +33,10 @@ public record Round<R>(RoundType<?, R> type, R state) {
     return type.wakeUpAt(state);
   }
 
+  public Optional<Instant> signalAt() {
+    return type.signalAt(state);
+  }
+
   public Optional<Map<Team, Integer>> pointsOnceOver() {
     return type.pointsOnceOver(state);
   }

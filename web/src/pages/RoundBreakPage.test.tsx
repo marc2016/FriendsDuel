@@ -53,6 +53,7 @@ const roomInRoundBreak: RoomView = {
       roundType: 'testRound',
       timeLimitStart: null,
       deadline: null,
+      signalAt: null,
       atTurn: [],
       everyoneAtTurn: false,
       allowedActions: [],

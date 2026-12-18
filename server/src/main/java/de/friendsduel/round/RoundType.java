@@ -49,5 +49,14 @@ public interface RoundType<S extends Record, R> {
     return Optional.empty();
   }
 
+  /**
+   * When every device should show a signal by itself, such as the moment to react. The platform
+   * shifts it over pauses like a time limit and gives it to the devices in server time with the
+   * view of the round, without showing it anywhere; while the game is paused it gives nothing.
+   */
+  default Optional<Instant> signalAt(R state) {
+    return Optional.empty();
+  }
+
   Optional<Map<Team, Integer>> pointsOnceOver(R state);
 }

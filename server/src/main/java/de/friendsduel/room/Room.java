@@ -398,7 +398,8 @@ public record Room(
   }
 
   private static RoundInput withTextTrimmed(RoundInput input) {
-    return new RoundInput(input.text() == null ? null : input.text().strip(), input.choice());
+    return new RoundInput(
+        input.text() == null ? null : input.text().strip(), input.choice(), input.durationMillis());
   }
 
   private static void requireAcceptableText(String text) {
@@ -543,6 +544,11 @@ public record Room(
 
   public Optional<Instant> roundWakeUp() {
     return phase() == RoomPhase.ROUND ? match.wakeUpAt() : Optional.empty();
+  }
+
+  /** The signal of the round in server time; nothing while paused, when its time is not known. */
+  public Optional<Instant> roundSignal() {
+    return phase() == RoomPhase.ROUND && !isPaused() ? match.signalAt() : Optional.empty();
   }
 
   public Optional<TimeLimit> roundTimeLimit() {

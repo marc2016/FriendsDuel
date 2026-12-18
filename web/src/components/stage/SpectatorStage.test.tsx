@@ -49,6 +49,7 @@ function roundOf(roundType: string, content: RoundContent): RoomView {
         roundType,
         timeLimitStart: null,
         deadline: null,
+        signalAt: null,
         atTurn: [],
         everyoneAtTurn: false,
         allowedActions: [],

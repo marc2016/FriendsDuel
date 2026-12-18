@@ -56,7 +56,7 @@ Wer mitspielen will, öffnet in einem anderen Browser oder in einem privaten Fen
 
 Der Raum-Admin verwaltet den Raum über den Knopf „Einstellungen“, den er in jeder Phase hat. Das Menü hat fünf Abschnitte:
 
-- **Raum:** Raum-Code und Einladungslink, in der Lobby die Zahl der Spielerplätze, in jeder Phase der Look des Raums und „Raum schließen“ nach einer Rückfrage; alle landen dann mit einer Meldung auf der Startseite. Als Look stehen „Pixel“, „Primetime“ und „Comic-Pop“ zur Wahl, der aktuelle ist markiert. Ein Wechsel ändert nur das Aussehen, nicht Punkte, Zeit oder Spielzug, auch mitten in einer Runde; alle Geräte des Raums folgen sofort ohne Neuladen, auch wer später beitritt. Ein neuer Raum beginnt mit dem Standard-Look Pixel, Startseite und Admin-Bereich zeigen immer Pixel, die Beitrittsseite den Look des Raums.
+- **Raum:** Raum-Code und Einladungslink, in der Lobby die Zahl der Spielerplätze und „Raum schließen“ nach einer Rückfrage; alle landen dann mit einer Meldung auf der Startseite. Es gibt nur noch einen Look, Pixel; er gilt für jeden Raum, die Startseite, den Admin-Bereich und die Beitrittsseite. Räume, die noch mit Primetime oder Comic-Pop gespeichert sind, öffnen in Pixel.
 - **Playlist:** in der Lobby Rundentyp wählen und „Zur Playlist hinzufügen“ drücken; Einträge lassen sich verschieben, entfernen und mit einem Multiplikator von ×1 bis ×5 versehen. Während des Abends steht die Playlist fest.
 - **Spiele:** die Einstellungen jeder Runde der Playlist, in der Lobby änderbar.
 - **Spieler:** Spieler ins andere Team verschieben (nicht während einer Runde), entfernen und zum Raum-Admin machen.

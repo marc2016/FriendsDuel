@@ -64,11 +64,6 @@ async function setRound(page, position, fill) {
   await round.getByRole('button', { name: `Runde ${position + 1} übernehmen` }).click()
   await sleep(300)
 }
-async function chooseLook(page, look) {
-  const menu = await openSettings(page, 'Raum')
-  await menu.getByRole('radio', { name: look }).click()
-  await closeSettings(page)
-}
 async function nextRound(admin) {
   await admin.getByRole('button', { name: 'Nächste Runde starten' }).click({ timeout: 60_000 })
 }
@@ -191,14 +186,6 @@ async function nextRound(admin) {
       await shot(p, 'phone-umfragebrett-zug'); break
     }
   }
-  // Looks
-  await chooseLook(anna, 'Primetime')
-  await shot(tv, 'tv-umfragebrett-primetime', { wait: 2500 })
-  await shot(ben, 'phone-umfragebrett-primetime')
-  await chooseLook(anna, 'Comic-Pop')
-  await shot(tv, 'tv-umfragebrett-comic-pop', { wait: 2500 })
-  await shot(ben, 'phone-umfragebrett-comic-pop')
-  await chooseLook(anna, 'Pixel')
   for (let i = 0; i < 6; i++) { if (await anna.getByRole('button', { name: 'Nächste Runde starten' }).isVisible()) break; await teamAnswer(`Zzzz Falsch ${i}`) }
   await anna.getByRole('button', { name: 'Nächste Runde starten' }).waitFor({ timeout: 60_000 })
   await shot(tv, 'tv-rundenpause', { wait: 1500 })

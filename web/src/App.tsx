@@ -170,7 +170,6 @@ function PlayerAndSpectatorScreens({
     }
     const settingsControls: SettingsControls = {
       onSetMaxPlayers: (maxPlayers) => send({ type: 'setMaxPlayers', maxPlayers }),
-      onSetRoomLook: (look) => send({ type: 'setRoomLook', look }),
       onCloseRoom: () => send({ type: 'closeOwnRoom' }),
       onAddPlaylistEntry: (roundType) =>
         send({ type: 'addPlaylistEntry', roundType, settings: null }),

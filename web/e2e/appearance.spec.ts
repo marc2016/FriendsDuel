@@ -9,7 +9,6 @@ import {
 import {
   addSurveyBoard,
   addTestRound,
-  chooseLook,
   figureIn,
   finishFigure,
   followInvitation,
@@ -60,13 +59,6 @@ const PIXEL_QUIET_FRAME_TOP = 'rgb(111, 134, 255)'
 
 const openDevices: BrowserContext[] = []
 
-// Outside the start page and the site admin area, these checks hold for Primetime, which a room
-// has once its admin chose it; rooms start in Pixel.
-async function openRoomInPrimetime(page: Page, nickname: string, team: 'Rot' | 'Blau') {
-  await openRoom(page, nickname, team)
-  await chooseLook(page, 'Primetime')
-}
-
 test.afterEach(async () => {
   for (const device of openDevices.splice(0)) {
     await device.close()
@@ -77,7 +69,7 @@ async function seatAnnaAndBen(anna: Page, browser: Browser) {
   const deviceOfBen = await browser.newContext()
   openDevices.push(deviceOfBen)
   const ben = await deviceOfBen.newPage()
-  await openRoomInPrimetime(anna, 'Anna', 'Rot')
+  await openRoom(anna, 'Anna', 'Rot')
   await followInvitation(ben, anna)
   await joinRoom(ben, 'Ben', 'Blau')
   await expect(playersIn(anna, 'Blau')).toHaveText(['Ben'])
@@ -210,8 +202,8 @@ test('the logo on start page and lobby floats while animations are on and stands
   await expect(logoOn(page)).toHaveCSS('animation-name', 'logo-float')
   await expect(logoOn(withoutAnimations)).toHaveCSS('animation-name', 'none')
 
-  await openRoomInPrimetime(page, 'Anna', 'Rot')
-  await openRoomInPrimetime(withoutAnimations, 'Ben', 'Blau')
+  await openRoom(page, 'Anna', 'Rot')
+  await openRoom(withoutAnimations, 'Ben', 'Blau')
   await expect(roomCode(page)).toBeVisible()
   await expect(roomCode(withoutAnimations)).toBeVisible()
   await expect(logoOn(page)).toHaveCSS('animation-name', 'logo-float')
@@ -236,7 +228,7 @@ test('a player joining jumps onto the podium of the team and onto the spectator 
   const cleo = await deviceOfCleo.newPage()
   const screen = await screenDevice.newPage()
   const screenWithoutAnimations = await screenDeviceWithoutAnimations.newPage()
-  await openRoomInPrimetime(page, 'Anna', 'Rot')
+  await openRoom(page, 'Anna', 'Rot')
   await followInvitation(withoutAnimations, page)
   await joinRoom(withoutAnimations, 'Ben', 'Blau')
   await expect(playersIn(page, 'Blau')).toHaveText(['Ben'])
@@ -271,7 +263,7 @@ test('on a device without animations a joining figure neither jumps nor bobs, an
   openDevices.push(deviceOfBen, deviceWithoutAnimations)
   const ben = await deviceOfBen.newPage()
   const cleo = await deviceWithoutAnimations.newPage()
-  await openRoomInPrimetime(page, 'Anna', 'Rot')
+  await openRoom(page, 'Anna', 'Rot')
   await followInvitation(ben, page)
   await joinRoom(ben, 'Ben', 'Blau')
   await addTestRound(page, 30)
@@ -303,7 +295,7 @@ test('after reloading the lobby every figure already stands on its podium and bo
   const deviceOfBen = await browser.newContext()
   openDevices.push(deviceOfBen)
   const ben = await deviceOfBen.newPage()
-  await openRoomInPrimetime(page, 'Anna', 'Rot')
+  await openRoom(page, 'Anna', 'Rot')
   await followInvitation(ben, page)
   await joinRoom(ben, 'Ben', 'Blau')
   await expect(playersIn(page, 'Blau')).toHaveText(['Ben'])
@@ -325,7 +317,7 @@ test('after reloading the lobby every figure already stands on its podium and bo
 test('lobby is a deep blue stage with glass podiums in both team colours that fits a 360 × 640 phone with readable text', async ({
   page,
 }) => {
-  await openRoomInPrimetime(page, 'Maximilian-Alexander', 'Blau')
+  await openRoom(page, 'Maximilian-Alexander', 'Blau')
   await expect(roomCode(page)).toBeVisible()
 
   await expect(page.locator('body')).toHaveCSS('background-color', DEEP_BLUE_STAGE)
@@ -346,7 +338,7 @@ test('a team of eleven stands with all figures and nicknames on its podium in th
   browser,
 }) => {
   test.setTimeout(60_000)
-  await openRoomInPrimetime(page, 'Anna', 'Rot')
+  await openRoom(page, 'Anna', 'Rot')
 
   const [, , cleo] = await seatTeamOfEleven(page, browser)
 
@@ -361,7 +353,7 @@ test('a team of eleven stands with all figures and nicknames on its podium in th
 test('the room code in the lobby is drawn in the Saira Condensed show typeface', async ({
   page,
 }) => {
-  await openRoomInPrimetime(page, 'Anna', 'Rot')
+  await openRoom(page, 'Anna', 'Rot')
 
   await expectDrawnInTheShowTypeface(roomCode(page))
 })
@@ -369,7 +361,7 @@ test('the room code in the lobby is drawn in the Saira Condensed show typeface',
 test('the room code in the lobby glows as a gold show number on a panel in a gold metal frame under a golden glow', async ({
   page,
 }) => {
-  await openRoomInPrimetime(page, 'Anna', 'Rot')
+  await openRoom(page, 'Anna', 'Rot')
 
   await expect(roomCode(page)).toHaveCSS('color', SHOW_NUMBER)
   await expectToGlowInItsOwnColour(roomCode(page))
@@ -387,7 +379,7 @@ test('join page is a deep blue stage that fits a 360 × 640 phone with readable 
   const deviceOfAnna = await browser.newContext()
   openDevices.push(deviceOfAnna)
   const anna = await deviceOfAnna.newPage()
-  await openRoomInPrimetime(anna, 'Anna', 'Rot')
+  await openRoom(anna, 'Anna', 'Rot')
   await followInvitation(page, anna)
 
   await expect(page.locator('body')).toHaveCSS('background-color', DEEP_BLUE_STAGE)
@@ -413,7 +405,7 @@ test('the title of the join page is drawn in the Saira Condensed show typeface',
   const deviceOfAnna = await browser.newContext()
   openDevices.push(deviceOfAnna)
   const anna = await deviceOfAnna.newPage()
-  await openRoomInPrimetime(anna, 'Anna', 'Rot')
+  await openRoom(anna, 'Anna', 'Rot')
 
   await followInvitation(page, anna)
 
@@ -427,7 +419,7 @@ test('lobby of the room admin and the settings menu with actions on other player
   const deviceOfBen = await browser.newContext()
   openDevices.push(deviceOfBen)
   const ben = await deviceOfBen.newPage()
-  await openRoomInPrimetime(page, 'Anna', 'Rot')
+  await openRoom(page, 'Anna', 'Rot')
   await followInvitation(ben, page)
   await joinRoom(ben, 'Maximilian-Alexander', 'Blau')
 
@@ -482,7 +474,7 @@ test('with eleven players in one team and one in the other the game page keeps t
   browser,
 }) => {
   test.setTimeout(60_000)
-  await openRoomInPrimetime(page, 'Anna', 'Rot')
+  await openRoom(page, 'Anna', 'Rot')
   const [, , cleo] = await seatTeamOfEleven(page, browser)
   const deviceOfBen = await browser.newContext()
   openDevices.push(deviceOfBen)
@@ -746,7 +738,7 @@ test('the spotlights over the television sweep slowly while animations are on an
   openDevices.push(television, televisionWithoutAnimations)
   const screen = await television.newPage()
   const stillScreen = await televisionWithoutAnimations.newPage()
-  await openRoomInPrimetime(page, 'Anna', 'Rot')
+  await openRoom(page, 'Anna', 'Rot')
 
   for (const onScreen of [screen, stillScreen]) {
     await followInvitation(onScreen, page)
@@ -808,7 +800,7 @@ test('start page, lobby and spectator view show the full crest, the site admin p
 
   await page.goto('/')
   await expect(crestOn(page).getByTestId('crest-banner')).toBeVisible()
-  await openRoomInPrimetime(page, 'Anna', 'Rot')
+  await openRoom(page, 'Anna', 'Rot')
   await expect(roomCode(page)).toBeVisible()
   await expect(crestOn(page).getByTestId('crest-banner')).toBeVisible()
   await followInvitation(screen, page)
@@ -875,7 +867,7 @@ test('buttons on the stage shine with a light top edge and a dark bottom edge an
 test('the sections of the lobby are headed by spaced-out labels between fine gold lines', async ({
   page,
 }) => {
-  await openRoomInPrimetime(page, 'Anna', 'Rot')
+  await openRoom(page, 'Anna', 'Rot')
 
   for (const section of ['Team Rot', 'Team Blau', 'Playlist']) {
     const title = page.getByRole('region', { name: section }).getByRole('heading').first()

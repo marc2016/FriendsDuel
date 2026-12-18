@@ -29,6 +29,8 @@ import java.util.Optional;
 import java.util.UUID;
 import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import tools.jackson.databind.json.JsonMapper;
 import tools.jackson.databind.node.ObjectNode;
@@ -183,17 +185,6 @@ class PostgresRoomStoreTest {
   }
 
   @Test
-  void aRoomInComicPopComesBackInComicPop() {
-    Instant savedAt = Instant.parse("2026-11-28T20:00:08Z");
-    store.save(
-        Room.openedBy("ABCDE", ANNA, Team.RED).withLookSetBy(ANNA, RoomLook.COMIC_POP), savedAt);
-
-    assertThat(store.all())
-        .singleElement()
-        .satisfies(restored -> assertThat(restored.room().look()).isEqualTo(RoomLook.COMIC_POP));
-  }
-
-  @Test
   void aRoomSavedBeforeThereWereLooksComesBackWithTheLookPixel() {
     Instant savedAt = Instant.parse("2026-11-28T20:00:08Z");
     store.save(Room.openedBy("ABCDE", ANNA, Team.RED), savedAt);
@@ -208,12 +199,13 @@ class PostgresRoomStoreTest {
         .satisfies(restored -> assertThat(restored.room().look()).isEqualTo(RoomLook.PIXEL));
   }
 
-  @Test
-  void aRoomSavedWithALookNoLongerOfferedComesBackWithTheLookPixel() {
+  @ParameterizedTest
+  @ValueSource(strings = {"primetime", "comic-pop", "retro"})
+  void aRoomSavedWithALookNoLongerOfferedComesBackWithTheLookPixel(String look) {
     Instant savedAt = Instant.parse("2026-11-28T20:00:08Z");
     store.save(Room.openedBy("ABCDE", ANNA, Team.RED), savedAt);
     ObjectNode saved = (ObjectNode) JSON.readTree(savedJsonOf("ABCDE"));
-    ((ObjectNode) saved.get("room")).put("look", "retro");
+    ((ObjectNode) saved.get("room")).put("look", look);
     jdbc.sql("UPDATE rooms SET saved = CAST(? AS jsonb) WHERE code = ?")
         .params(JSON.writeValueAsString(saved), "ABCDE")
         .update();

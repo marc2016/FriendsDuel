@@ -10,7 +10,6 @@ import { installFakeAudioContext, namesOf } from '../src/test/FakeAudioContext'
 import {
   addSurveyBoard,
   addTestRound,
-  chooseLook,
   closeOpenDevices,
   device,
   figureIn,
@@ -736,14 +735,13 @@ async function expectTeamPlatesUnderTheFigures(
   }
 }
 
-test('in Primetime the television stands a plate in the team colour with team name and score under the figures of each team in a round, the pause and the result', async ({
+test('the television stands a plate in the team colour with team name and score under the figures of each team in a round, the pause and the result', async ({
   browser,
 }) => {
   const anna = await phone(browser)
   const ben = await phone(browser)
   const screen = await (await device(browser, TELEVISION)).newPage()
   await openRoom(anna, 'Anna', 'Rot')
-  await chooseLook(anna, 'Primetime')
   await followInvitation(ben, anna)
   await joinRoom(ben, 'Ben', 'Blau')
   await watch(screen, anna)
@@ -767,43 +765,36 @@ test('in Primetime the television stands a plate in the team colour with team na
 
 const TEAM_RED_GLOW = /^rgb\(255, 77, 77\) 0px 0px /
 
-for (const look of ['Primetime', 'Comic-Pop'] as const) {
-  test(`in ${look} the television ${look === 'Primetime' ? 'lets' : 'does not let'} the name of Anna, who stands at the front of the survey board for team red, shine in the colour of her team, and never those of her teammates`, async ({
-    browser,
-  }) => {
-    const anna = await phone(browser)
-    const carla = await phone(browser)
-    const ben = await phone(browser)
-    const screen = await (await device(browser, TELEVISION)).newPage()
-    await openRoom(anna, 'Anna', 'Rot')
-    await chooseLook(anna, look)
-    await followInvitation(carla, anna)
-    await joinRoom(carla, 'Carla', 'Rot')
-    await followInvitation(ben, anna)
-    await joinRoom(ben, 'Ben', 'Blau')
-    await expect(playersIn(anna, 'Rot')).toHaveText(['Anna', 'Carla'])
-    await watch(screen, anna)
-    await addSurveyBoard(anna, { questions: 1, boardSize: 3, stealEnabled: false })
-    await anna.getByRole('button', { name: 'Abend starten' }).click()
-    await expect(anna.getByText('Vorne: Anna (Rot) gegen Ben (Blau)')).toBeVisible()
+test('the television lets the name of Anna, who stands at the front of the survey board for team red, shine in the colour of her team, and never those of her teammates', async ({
+  browser,
+}) => {
+  const anna = await phone(browser)
+  const carla = await phone(browser)
+  const ben = await phone(browser)
+  const screen = await (await device(browser, TELEVISION)).newPage()
+  await openRoom(anna, 'Anna', 'Rot')
+  await followInvitation(carla, anna)
+  await joinRoom(carla, 'Carla', 'Rot')
+  await followInvitation(ben, anna)
+  await joinRoom(ben, 'Ben', 'Blau')
+  await expect(playersIn(anna, 'Rot')).toHaveText(['Anna', 'Carla'])
+  await watch(screen, anna)
+  await addSurveyBoard(anna, { questions: 1, boardSize: 3, stealEnabled: false })
+  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await expect(anna.getByText('Vorne: Anna (Rot) gegen Ben (Blau)')).toBeVisible()
 
-    const nameOf = (nickname: string) =>
-      playersIn(screen, 'Rot').filter({ hasText: new RegExp(`^${nickname}$`) })
-    if (look === 'Primetime') {
-      await expect(nameOf('Anna')).toHaveCSS('background-color', TEAM_PLATES.Rot)
-      await expect(nameOf('Anna')).toHaveCSS('box-shadow', TEAM_RED_GLOW)
-    } else {
-      await expect(nameOf('Anna')).not.toHaveCSS('background-color', TEAM_PLATES.Rot)
-    }
-    await expect(nameOf('Carla')).not.toHaveCSS('background-color', TEAM_PLATES.Rot)
-    await expect(nameOf('Carla')).not.toHaveCSS('box-shadow', TEAM_RED_GLOW)
-  })
-}
+  const nameOf = (nickname: string) =>
+    playersIn(screen, 'Rot').filter({ hasText: new RegExp(`^${nickname}$`) })
+  await expect(nameOf('Anna')).toHaveCSS('background-color', TEAM_PLATES.Rot)
+  await expect(nameOf('Anna')).toHaveCSS('box-shadow', TEAM_RED_GLOW)
+  await expect(nameOf('Carla')).not.toHaveCSS('background-color', TEAM_PLATES.Rot)
+  await expect(nameOf('Carla')).not.toHaveCSS('box-shadow', TEAM_RED_GLOW)
+})
 
 const GOLD = 'rgb(243, 210, 122)'
 const NIGHT = 'rgb(6, 9, 32)'
 
-test('in Primetime the head bar of a 1920 × 1080 television shows in its middle the second of five rounds and below it the survey board, and on its right the room code on a gold and black plate', async ({
+test('the head bar of a 1920 × 1080 television shows in its middle the second of five rounds and below it the survey board, and on its right the room code on a gold and black plate', async ({
   browser,
 }) => {
   test.setTimeout(90_000)
@@ -811,7 +802,6 @@ test('in Primetime the head bar of a 1920 × 1080 television shows in its middle
   const ben = await phone(browser)
   const screen = await (await device(browser, TELEVISION)).newPage()
   await openRoom(anna, 'Anna', 'Rot')
-  await chooseLook(anna, 'Primetime')
   await followInvitation(ben, anna)
   await joinRoom(ben, 'Ben', 'Blau')
   await watch(screen, anna)
@@ -848,7 +838,7 @@ test('in Primetime the head bar of a 1920 × 1080 television shows in its middle
   await expectTextContrastOfAtLeast4_5(screen)
 })
 
-test('in Primetime the head bar of a 1920 × 1080 television with twelve players, eight of them in team red, covers no figure, no team plate and nothing of the round, and nothing needs scrolling', async ({
+test('the head bar of a 1920 × 1080 television with twelve players, eight of them in team red, covers no figure, no team plate and nothing of the round, and nothing needs scrolling', async ({
   browser,
 }) => {
   test.setTimeout(90_000)
@@ -876,14 +866,13 @@ test('in Primetime the head bar of a 1920 × 1080 television with twelve players
 
 const CODE_PLATE = 'rgb(29, 42, 140)'
 
-test('in Primetime the lobby on a 1920 × 1080 television stands each character of the room code on a plate of its own below the steps to join, which screen readers read as one word, with every text in 4.5 to 1 contrast', async ({
+test('the lobby on a 1920 × 1080 television stands each character of the room code on a plate of its own below the steps to join, which screen readers read as one word, with every text in 4.5 to 1 contrast', async ({
   browser,
 }) => {
   const anna = await phone(browser)
   const ben = await phone(browser)
   const screen = await (await device(browser, TELEVISION)).newPage()
   await openRoom(anna, 'Anna', 'Rot')
-  await chooseLook(anna, 'Primetime')
   await followInvitation(ben, anna)
   await joinRoom(ben, 'Ben', 'Blau')
   const code = (await roomCode(anna).textContent())!

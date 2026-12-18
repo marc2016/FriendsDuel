@@ -107,22 +107,6 @@ export function settingsMenuOf(page: Page) {
   return page.getByRole('dialog', { name: 'Einstellungen' })
 }
 
-export type LookName = 'Pixel' | 'Primetime' | 'Comic-Pop'
-
-export const LOOK_IDS: Record<LookName, string> = {
-  Pixel: 'pixel',
-  Primetime: 'primetime',
-  'Comic-Pop': 'comic-pop',
-}
-
-export async function chooseLook(page: Page, look: LookName) {
-  const menu = await openSettings(page, 'Raum')
-  await menu.getByRole('radio', { name: look }).click()
-  await expect(menu.getByRole('radio', { name: look })).toBeChecked()
-  await closeSettings(page)
-  await expect(page.locator('html')).toHaveAttribute('data-look', LOOK_IDS[look])
-}
-
 export async function closeSettings(page: Page) {
   await settingsMenuOf(page).getByRole('button', { name: 'Schließen', exact: true }).click()
   await expect(settingsMenuOf(page)).toHaveCount(0)

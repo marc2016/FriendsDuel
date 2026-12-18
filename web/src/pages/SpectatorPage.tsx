@@ -12,8 +12,6 @@ import type { RoomView } from '@/generated/messages'
 import { whoIsAtTurn } from '@/lib/atTurn'
 import { invitationLink } from '@/lib/invitation'
 import { cn } from '@/lib/utils'
-import { useLook } from '@/looks/lookContext'
-import { showsABroadcast } from '@/looks/looks'
 import { nameOfRoundType, ROUND_TYPE_BLOCKS } from '@/rounds/roundTypes'
 import { useSpectatorSound } from '@/sound/useSpectatorSound'
 
@@ -85,7 +83,6 @@ function MuteSwitch({ muted, onToggle }: { muted: boolean; onToggle: () => void 
 }
 
 function SpectatorLobby({ room }: { room: RoomView }) {
-  const look = useLook()
   return (
     <div className="flex flex-1 flex-col items-center justify-center gap-6 lg:min-h-0 lg:gap-10">
       <Logo className="text-5xl lg:text-8xl" />
@@ -94,19 +91,7 @@ function SpectatorLobby({ room }: { room: RoomView }) {
           aria-label="Einladung"
           className="flex flex-col items-center gap-2 p-5 text-center lg:gap-4 lg:p-8"
         >
-          {showsABroadcast(look) ? (
-            <StepsAndCodeOnPlates code={room.code} />
-          ) : (
-            <>
-              <p className="text-sm text-muted-foreground lg:text-3xl">Raum-Code</p>
-              <p className="show-number text-6xl leading-none tracking-widest lg:text-[9rem]">
-                {room.code}
-              </p>
-              <p className="mt-2 text-sm text-muted-foreground lg:mt-4 lg:text-3xl">
-                Zum Mitspielen öffnen
-              </p>
-            </>
-          )}
+          <StepsAndCodeOnPlates code={room.code} />
           <p className="font-semibold break-all lg:text-4xl">{invitationLink(room.code)}</p>
         </section>
       </LitPanel>
@@ -177,7 +162,6 @@ function SpectatorRound({ room, serverClockOffset }: SpectatorPageProps) {
   const { round } = match
   const atTurn = match.pause ? null : whoIsAtTurn(room)
   const timeRuns = round.timeLimitStart !== null && round.deadline !== null
-  const look = useLook()
   return (
     <>
       {/* The band announcing the round lies over this head alone, which is tall enough for it. */}
@@ -185,14 +169,6 @@ function SpectatorRound({ room, serverClockOffset }: SpectatorPageProps) {
         data-testid="round-head"
         className="relative flex min-h-11 items-center justify-center lg:h-20"
       >
-        {!showsABroadcast(look) && (
-          <p className="flex flex-wrap items-baseline justify-center gap-x-8 lg:text-4xl">
-            <span className="font-display text-3xl tracking-wide text-gold uppercase lg:text-5xl">
-              Runde {round.number} von {round.count}
-            </span>
-            <HowOftenItCounts multiplier={round.multiplier} />
-          </p>
-        )}
         <RoundStartBand large />
       </div>
       <section aria-label="Runde" data-testid="round-view" className={ROUND_VIEW_AREA}>

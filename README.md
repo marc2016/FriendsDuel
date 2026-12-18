@@ -6,7 +6,7 @@
 
 ## Was FriendsDuel kann
 
-- **Sechs Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich? und Stadt, Land, Fluss, dazu Filmplakate, wenn ein TMDB-Schlüssel eingerichtet ist.
+- **Sieben Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich?, Stadt, Land, Fluss und Turmverteidigung, dazu Filmplakate, wenn ein TMDB-Schlüssel eingerichtet ist.
 - **Tausende Inhalte dabei:** 400 Umfragen, 586 Mehrheitsfragen, 806 Schätzfragen, 461 Wortpaare, 1.030 Begriffe und 3.369 Antworten für Stadt, Land, Fluss, auf Deutsch und geprüft. Noch nie gestellte Fragen kommen zuerst dran.
 - **Am Tisch oder online:** Ein Fernseher zeigt das Spiel groß, die Handys sind Buzzer und Eingabe. Oder jeder spielt an seinem eigenen Gerät.
 - **Ein Abend nach Wunsch:** Der Raum-Admin stellt eine Playlist aus Runden zusammen, jede mit eigenen Einstellungen und einem Punkte-Multiplikator von ×1 bis ×5.
@@ -158,6 +158,24 @@ Ein Buchstabe wird gezogen, jeder füllt auf dem Handy seine Kategorien aus: Sta
 <p>
   <img src="docs/screenshots/phone-stadtlandfluss-schreiben.png" alt="Handy beim Schreiben: der Buchstabe, die Kategorien und der Stopp-Knopf" width="250">
   <img src="docs/screenshots/phone-stadtlandfluss-pruefen.png" alt="Handy beim Prüfen: ein angezweifeltes Wort mit Daumen hoch und runter" width="250">
+</p>
+
+### Turmverteidigung
+
+Kein Quiz, sondern Strategie in Echtzeit: Jedes Team baut sein Spielfeld mit Kanonen und Barrieren zu einem Labyrinth aus und schickt zugleich Monster auf das Feld der anderen.
+
+- Münzen kommen jede Sekunde dazu. Ob man verteidigt oder angreift, entscheidet man selbst: Kanone 30, Barriere 10, Monster 5.
+- Die Monster laufen den kürzesten freien Weg vom Tor zum Ziel. Barrieren machen den Weg länger, ganz zubauen geht nicht. Vor dem Bauen zeigt das Handy den neuen Weg.
+- Jedes Monster trägt die Farbe seines Spielers. Das Team, das mehr Monster durchbringt, gewinnt.
+- Standard ist ein großes Teamfeld mit gemeinsamer Teamkasse, als Einstellung gibt es ein eigenes Feld je Spieler.
+
+![Turmverteidigung auf dem Fernseher: die Teamfelder von Rot und Blau, dazwischen die Durchbrüche](docs/screenshots/tv-turmverteidigung.png)
+
+![Mit einem Feld je Spieler zeigt der Fernseher alle zwölf Felder](docs/screenshots/tv-turmverteidigung-felder.png)
+
+<p>
+  <img src="docs/screenshots/phone-turmverteidigung-bauen.png" alt="Handy beim Bauen: Vorschau einer Kanone mit dem neuen Weg, die Knöpfe Kanone, Barriere und Monster" width="250">
+  <img src="docs/screenshots/phone-turmverteidigung.png" alt="Handy mit dem eigenen Teamfeld, der Teamkasse und dem Feld der Gegner" width="250">
 </p>
 
 ### Filmplakate

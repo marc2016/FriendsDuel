@@ -10,10 +10,11 @@ Der Abend soll sich wie eine Fernsehshow anfühlen. Wenn heute ein Team Punkte b
 
 - **Publikum im Studio:** Auf dem Hauptbildschirm sitzt vorne im Bild eine Reihe Publikum als Pixel-Silhouetten vor der Bühne.
 - **Applaus bei Punkten:** Bekommt ein Team Punkte, reißt das Publikum die Hände hoch und klatscht, über der Bühne leuchtet ein „Applaus“-Schild, und am Fernseher ist Klatschen zu hören.
+- **Klänge ohne Durcheinander:** Der Applaus ersetzt am Fernseher den heutigen Punkte-Klang; der Jubel beim Sieg beginnt nach der Fanfare.
 - **Stärker bei großen Momenten:** Am Ende einer Runde und beim Sieg jubelt das Publikum länger.
 - **Ruhig dazwischen:** Ohne Punkte sitzt das Publikum still, und die Punktestände bleiben vor dem Publikum lesbar.
 
-Online und am Tisch (`docs/spielmodi.md`): Das Publikum zeigt die Zuschaueransicht auf dem Hauptbildschirm. Online, ohne Hauptbildschirm, sieht jede Person das Applaus-Schild auf dem eigenen Bildschirm; die Ansichten der Spieler bleiben stumm wie heute.
+Online und am Tisch (`docs/spielmodi.md`): Das Publikum zeigt die Zuschaueransicht auf dem Hauptbildschirm. Das Applaus-Schild sehen alle Spieler auch auf dem eigenen Handy oder Rechner, am Tisch wie online; die Ansichten der Spieler bleiben stumm wie heute.
 
 Nicht Teil dieser Änderung:
 

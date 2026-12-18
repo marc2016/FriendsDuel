@@ -16,7 +16,7 @@ Das System SHALL in der Zuschaueransicht vorne vor der Bühne eine Reihe Publiku
 - **AND** das Applaus-Schild leuchtet nicht
 
 ### Requirement: Applaus bei Punkten
-Das System SHALL in der Zuschaueransicht, wenn ein Team Punkte bekommt, das Publikum etwa 3 bis 4 Sekunden klatschen lassen, das Applaus-Schild aufleuchten lassen und einen Applaus-Klang abspielen. Am Ende einer Runde und beim Sieg SHALL das Publikum länger jubeln. Applaus SHALL nur bei Ereignissen spielen, die gerade live passieren, und nie erneut nach einem Neuverbinden oder Neuladen. Ist der Ton stumm geschaltet oder nicht freigeschaltet, SHALL der Applaus ohne Klang zu sehen sein. Die Ansichten der Spieler SHALL das Applaus-Schild zeigen und stumm bleiben.
+Das System SHALL in der Zuschaueransicht, wenn ein Team Punkte bekommt, das Publikum etwa 3 bis 4 Sekunden klatschen lassen, das Applaus-Schild aufleuchten lassen und einen Applaus-Klang abspielen. Am Ende einer Runde und beim Sieg SHALL das Publikum länger jubeln. Applaus SHALL nur bei Ereignissen spielen, die gerade live passieren, und nie erneut nach einem Neuverbinden oder Neuladen. Der Applaus-Klang SHALL den bisherigen Klang für Punkte ersetzen; der Jubel beim Sieg SHALL erst nach der Fanfare zu hören sein. Ist der Ton stumm geschaltet oder nicht freigeschaltet, SHALL der Applaus ohne Klang zu sehen sein. Die Ansichten der Spieler SHALL das Applaus-Schild zeigen und stumm bleiben.
 
 #### Scenario: Team bekommt Punkte
 - **GIVEN** eine Zuschaueransicht mit freigeschaltetem, nicht stumm geschaltetem Ton
@@ -34,6 +34,18 @@ Das System SHALL in der Zuschaueransicht, wenn ein Team Punkte bekommt, das Publ
 - **GIVEN** eine Zuschaueransicht im letzten Moment eines Abends
 - **WHEN** ein Team den Abend gewinnt
 - **THEN** jubelt das Publikum länger als bei einzelnen Punkten
+- **AND** der Jubel ist erst nach der Fanfare zu hören
+
+#### Scenario: Jubel am Ende einer Runde
+- **GIVEN** eine Zuschaueransicht während der letzten Frage einer Runde
+- **WHEN** die Runde endet
+- **THEN** jubelt das Publikum länger als bei einzelnen Punkten
+
+#### Scenario: Ein Klang für Punkte
+- **GIVEN** eine Zuschaueransicht mit freigeschaltetem, nicht stumm geschaltetem Ton
+- **WHEN** Team Rot Punkte bekommt
+- **THEN** spielt nur der Applaus-Klang
+- **BUT** nicht zusätzlich der bisherige Klang für Punkte
 
 #### Scenario: Stumm geschaltet
 - **GIVEN** eine Zuschaueransicht mit stumm geschaltetem Ton

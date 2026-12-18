@@ -46,7 +46,7 @@ const roomInRound: RoomView = {
   phase: 'ROUND',
   serverTime: 1_000_000,
   maxPlayers: 12,
-  look: 'primetime',
+  look: 'pixel',
   playlist: [
     { roundType: 'testRound', settings: { points: 10 }, multiplier: 1 },
     { roundType: 'testRound', settings: { points: 30 }, multiplier: 2 },

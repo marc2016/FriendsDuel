@@ -20,6 +20,7 @@ import {
   playersIn,
   roomCode,
   roundStartBandOf,
+  roundStartBandPlayed,
   scoreboardOf,
 } from './lobby'
 import {
@@ -449,9 +450,8 @@ test('the settings menu during a round fits a 360 × 640 phone with readable tex
   browser,
 }) => {
   await startEveningOfAnnaAndBen(page, browser, [30])
+  await roundStartBandPlayed({ number: 1, count: 1 }, { Anna: page })
   await expect(page.getByRole('button', { name: 'Buzzer' })).toBeVisible()
-  // axe cannot judge text in the middle of an animation; the band of the round start leaves soon.
-  await expect(roundStartBandOf(page)).toHaveCount(0)
 
   const menu = await openSettings(page, 'Spieler')
 
@@ -468,13 +468,12 @@ test('game page shows the points in the Saira Condensed show typeface and fits a
   browser,
 }) => {
   await startEveningOfAnnaAndBen(page, browser, [30])
+  await roundStartBandPlayed({ number: 1, count: 1 }, { Anna: page })
 
   await expect(page.getByRole('button', { name: 'Buzzer' })).toBeInViewport({ ratio: 1 })
 
   await expectDrawnInTheShowTypeface(scoreboardOf(page).getByText('0').first())
   await expectNoHorizontalScrolling(page)
-  // axe cannot judge text in the middle of an animation; the band of the round start leaves soon.
-  await expect(roundStartBandOf(page)).toHaveCount(0)
   await expectTextContrastOfAtLeast4_5(page)
 })
 
@@ -494,13 +493,13 @@ test('with eleven players in one team and one in the other the game page keeps t
   await addTestRound(page, 30)
 
   await page.getByRole('button', { name: 'Abend starten' }).click()
+  await roundStartBandPlayed({ number: 1, count: 1 }, { Anna: page, Ben: ben, Cleo: cleo })
 
   await expect(cleo.getByRole('region', { name: 'Team Rot' }).getByRole('img')).toHaveCount(11)
   await expect(cleo.getByRole('button', { name: 'Buzzer' })).toBeInViewport({ ratio: 1 })
   await expect(ben.getByRole('button', { name: 'Buzzer' })).toBeInViewport({ ratio: 1 })
   await expect(page.getByRole('button', { name: 'Buzzer' })).toBeInViewport({ ratio: 1 })
   await expectNoHorizontalScrolling(cleo)
-  await expect(roundStartBandOf(cleo)).toHaveCount(0)
   await expectTextContrastOfAtLeast4_5(cleo)
 })
 

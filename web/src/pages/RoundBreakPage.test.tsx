@@ -24,6 +24,7 @@ const roomInRoundBreak: RoomView = {
       defaultSettings: { points: 10 },
       settingsChoices: null,
       offered: true,
+      notOfferedReason: null,
     },
   ],
   teams: [

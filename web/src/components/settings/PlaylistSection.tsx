@@ -22,9 +22,9 @@ type PlaylistSectionProps = {
 const MULTIPLIERS = [1, 2, 3, 4, 5]
 
 export function PlaylistSection({ room, controls }: PlaylistSectionProps) {
-  const offered = room.roundTypes.filter(
-    (roundType) => roundType.offered && ROUND_TYPE_BLOCKS[roundType.id],
-  )
+  const playable = room.roundTypes.filter((roundType) => ROUND_TYPE_BLOCKS[roundType.id])
+  const offered = playable.filter((roundType) => roundType.offered)
+  const notOffered = playable.filter((roundType) => !roundType.offered)
   const editable = room.phase === 'LOBBY'
 
   return (
@@ -55,6 +55,7 @@ export function PlaylistSection({ room, controls }: PlaylistSectionProps) {
         ) : (
           <p className="text-sm text-muted-foreground">Zurzeit ist kein Rundentyp verfügbar.</p>
         ))}
+      {editable && notOffered.length > 0 && <NotOffered roundTypes={notOffered} />}
     </div>
   )
 }
@@ -140,6 +141,25 @@ function NewEntry({ roundTypes, onAdd }: NewEntryProps) {
         </NativeSelect>
       </div>
       <Button onClick={() => onAdd(chosen.id)}>Zur Playlist hinzufügen</Button>
+    </div>
+  )
+}
+
+function NotOffered({ roundTypes }: { roundTypes: RoundTypeView[] }) {
+  // Plain paragraphs, not list items: the list items of this section are the rounds of the playlist.
+  return (
+    <div
+      role="group"
+      aria-label="Gerade nicht verfügbar"
+      className="flex flex-col gap-1 text-sm text-muted-foreground"
+    >
+      <p>Gerade nicht verfügbar:</p>
+      {roundTypes.map((roundType) => (
+        <p key={roundType.id}>
+          <span className="font-medium">{roundType.name}</span>
+          {roundType.notOfferedReason && ` – ${roundType.notOfferedReason}`}
+        </p>
+      ))}
     </div>
   )
 }

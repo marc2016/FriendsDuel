@@ -10,6 +10,9 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.NullSource;
+import org.junit.jupiter.params.provider.ValueSource;
 
 class RoomRegistryTest {
 
@@ -57,13 +60,24 @@ class RoomRegistryTest {
     assertThat(opened.code()).isEqualTo("BBBBB");
   }
 
-  @Test
-  void treatsAMissingCodeAsARoomThatDoesNotExist() {
+  @ParameterizedTest
+  @NullSource
+  @ValueSource(strings = {"", "   ", "\t"})
+  void asksForTheCodeWhenTheSearchHasNone(String code) {
     var registry = new RoomRegistry(new InMemoryRoomStore(), Clock.systemUTC());
 
-    assertThatThrownBy(() -> registry.find(null))
+    assertThatThrownBy(() -> registry.find(code))
         .isInstanceOf(RejectionException.class)
-        .hasMessageContaining("Diesen Raum gibt es nicht");
+        .hasMessage("Bitte gib einen Raum-Code ein.");
+  }
+
+  @Test
+  void saysThatNoRoomExistsForAnUnknownCode() {
+    var registry = new RoomRegistry(new InMemoryRoomStore(), Clock.systemUTC());
+
+    assertThatThrownBy(() -> registry.find("NOROOM"))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Diesen Raum gibt es nicht. Prüfe den Code oder eröffne selbst einen Raum.");
   }
 
   @Test

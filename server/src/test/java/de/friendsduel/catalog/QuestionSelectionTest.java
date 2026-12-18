@@ -16,7 +16,7 @@ class QuestionSelectionTest {
 
   @Test
   void questionsNeverAskedComeInTheOrderTheRandomGeneratorGivesReproduciblyForAFixedSeed() {
-    List<Candidate> neverAsked = neverAskedIn("it", 10);
+    List<Candidate<CatalogQuestion>> neverAsked = neverAskedIn("it", 10);
 
     List<CatalogQuestion> withSeed1 =
         QuestionSelection.pick(neverAsked, Optional.of("it"), 10, Set.of(), new Random(1));
@@ -31,7 +31,7 @@ class QuestionSelectionTest {
 
   @Test
   void theOrderForAFixedSeedDoesNotDependOnTheOrderTheQuestionsAreGivenIn() {
-    List<Candidate> neverAsked = neverAskedIn("it", 10);
+    List<Candidate<CatalogQuestion>> neverAsked = neverAskedIn("it", 10);
 
     assertThat(
             QuestionSelection.pick(
@@ -43,7 +43,7 @@ class QuestionSelectionTest {
   @Test
   void questionsFillingUpFromOtherCategoriesComeNeverAskedFirstThenAskedLongestAgo() {
     Instant now = Instant.parse("2026-11-28T20:00:00Z");
-    List<Candidate> selectable =
+    List<Candidate<CatalogQuestion>> selectable =
         List.of(
             candidate("alltag-1", "alltag", Optional.of(now.minus(Duration.ofDays(3)))),
             candidate("alltag-2", "alltag", Optional.of(now.minus(Duration.ofDays(30)))),
@@ -57,7 +57,7 @@ class QuestionSelectionTest {
 
   @Test
   void anExcludedQuestionIsNeverPicked() {
-    List<Candidate> neverAsked = neverAskedIn("it", 3);
+    List<Candidate<CatalogQuestion>> neverAsked = neverAskedIn("it", 3);
 
     assertThat(
             QuestionSelection.pick(
@@ -76,7 +76,7 @@ class QuestionSelectionTest {
 
   @Test
   void askedForMoreThanThereAreAllArePickedEachOnce() {
-    List<Candidate> selectable =
+    List<Candidate<CatalogQuestion>> selectable =
         List.of(
             candidate("it-1", "it", Optional.empty()),
             candidate("alltag-1", "alltag", Optional.empty()),
@@ -93,11 +93,13 @@ class QuestionSelectionTest {
         .isEmpty();
   }
 
-  private static Candidate candidate(String id, String category, Optional<Instant> lastAskedAt) {
-    return new Candidate(new CatalogQuestion(id, category, "Nenne etwas.", List.of()), lastAskedAt);
+  private static Candidate<CatalogQuestion> candidate(
+      String id, String category, Optional<Instant> lastAskedAt) {
+    return new Candidate<>(
+        new CatalogQuestion(id, category, "Nenne etwas.", List.of()), id, category, lastAskedAt);
   }
 
-  private static List<Candidate> neverAskedIn(String category, int count) {
+  private static List<Candidate<CatalogQuestion>> neverAskedIn(String category, int count) {
     return IntStream.rangeClosed(1, count)
         .mapToObj(
             number -> candidate("%s-%02d".formatted(category, number), category, Optional.empty()))

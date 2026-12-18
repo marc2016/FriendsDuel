@@ -22,6 +22,7 @@ public record SurveyBoardView(
     int strikes,
     @Nullable Team controlTeam,
     @Nullable Team stealingTeam,
+    @Nullable Team potWinner,
     @Nullable SurveyBoardResult lastResult,
     @Nullable Integer rankToBeat,
     Map<Team, Integer> roundPoints,
@@ -68,6 +69,7 @@ public record SurveyBoardView(
           null,
           null,
           null,
+          null,
           Map.of(),
           List.of(),
           null);
@@ -91,6 +93,7 @@ public record SurveyBoardView(
         shown.strikes(),
         shown.controlTeam(),
         shown.stealingTeam(),
+        shown.potWinner(),
         round.lastResult() == null ? null : result(question, round.lastResult()),
         shown.rankToBeat(),
         Arrays.stream(Team.values())

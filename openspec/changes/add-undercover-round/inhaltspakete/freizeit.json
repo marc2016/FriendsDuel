@@ -1,0 +1,951 @@
+{
+  "pack": "freizeit",
+  "name": "Freizeit, Sport & Kultur",
+  "language": "de",
+  "reviewed": true,
+  "pairs": [
+    {
+      "id": "uc-fz-0001",
+      "civilian": "Fußball",
+      "undercover": "Handball",
+      "difficulty": "leicht",
+      "likelyHints": [
+        "Tor",
+        "Ball",
+        "Mannschaft"
+      ]
+    },
+    {
+      "id": "uc-fz-0002",
+      "civilian": "Basketball",
+      "undercover": "Volleyball",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Ball",
+        "Netz",
+        "Halle"
+      ]
+    },
+    {
+      "id": "uc-fz-0003",
+      "civilian": "Tennis",
+      "undercover": "Badminton",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Schläger",
+        "Netz",
+        "Aufschlag"
+      ]
+    },
+    {
+      "id": "uc-fz-0004",
+      "civilian": "Tischtennis",
+      "undercover": "Billard",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Tisch",
+        "Bälle",
+        "Hobbykeller"
+      ]
+    },
+    {
+      "id": "uc-fz-0005",
+      "civilian": "Golf",
+      "undercover": "Krocket",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Schläger",
+        "Ball",
+        "Rasen"
+      ]
+    },
+    {
+      "id": "uc-fz-0006",
+      "civilian": "Schwimmen",
+      "undercover": "Tauchen",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Wasser",
+        "Brille",
+        "Urlaub"
+      ]
+    },
+    {
+      "id": "uc-fz-0007",
+      "civilian": "Joggen",
+      "undercover": "Walken",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "laufen",
+        "Park",
+        "Sportschuhe"
+      ]
+    },
+    {
+      "id": "uc-fz-0008",
+      "civilian": "Radfahren",
+      "undercover": "Wandern",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "draußen",
+        "Tour",
+        "Wochenende"
+      ]
+    },
+    {
+      "id": "uc-fz-0009",
+      "civilian": "Skifahren",
+      "undercover": "Snowboarden",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Piste",
+        "Schnee",
+        "Lift"
+      ]
+    },
+    {
+      "id": "uc-fz-0010",
+      "civilian": "Schlittschuhlaufen",
+      "undercover": "Rollschuhlaufen",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "gleiten",
+        "Halle",
+        "Pirouette"
+      ]
+    },
+    {
+      "id": "uc-fz-0011",
+      "civilian": "Yoga",
+      "undercover": "Pilates",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Matte",
+        "dehnen",
+        "Kurs"
+      ]
+    },
+    {
+      "id": "uc-fz-0012",
+      "civilian": "Fitnessstudio",
+      "undercover": "Schwimmbad",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Sport",
+        "Umkleide",
+        "Dusche"
+      ]
+    },
+    {
+      "id": "uc-fz-0013",
+      "civilian": "Boxen",
+      "undercover": "Karate",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Kampfsport",
+        "Training",
+        "Gürtel"
+      ]
+    },
+    {
+      "id": "uc-fz-0014",
+      "civilian": "Marathon",
+      "undercover": "Triathlon",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Ausdauer",
+        "Startnummer",
+        "Ziel"
+      ]
+    },
+    {
+      "id": "uc-fz-0015",
+      "civilian": "Olympische Spiele",
+      "undercover": "Weltmeisterschaft",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Medaille",
+        "alle vier Jahre",
+        "Wettkampf"
+      ]
+    },
+    {
+      "id": "uc-fz-0016",
+      "civilian": "Schiedsrichter",
+      "undercover": "Trainer",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Fußball",
+        "Spielfeld",
+        "Anweisungen"
+      ]
+    },
+    {
+      "id": "uc-fz-0017",
+      "civilian": "Torwart",
+      "undercover": "Verteidiger",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Fußball",
+        "hinten",
+        "Abwehr"
+      ]
+    },
+    {
+      "id": "uc-fz-0018",
+      "civilian": "Bundesliga",
+      "undercover": "Champions League",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Fußball",
+        "Fernsehen",
+        "Tabelle"
+      ]
+    },
+    {
+      "id": "uc-fz-0019",
+      "civilian": "Schach",
+      "undercover": "Dame",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Brettspiel",
+        "schwarz-weiß",
+        "Strategie"
+      ]
+    },
+    {
+      "id": "uc-fz-0020",
+      "civilian": "Monopoly",
+      "undercover": "Mensch ärgere dich nicht",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Brettspiel",
+        "Würfel",
+        "Familie"
+      ],
+      "note": "Behalten: Markenname wird wie ein Gattungsname benutzt."
+    },
+    {
+      "id": "uc-fz-0021",
+      "civilian": "Skat",
+      "undercover": "Poker",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Karten",
+        "Geld",
+        "Runde"
+      ]
+    },
+    {
+      "id": "uc-fz-0022",
+      "civilian": "Puzzle",
+      "undercover": "Lego",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Teile",
+        "zusammensetzen",
+        "Kinder"
+      ],
+      "note": "Behalten: Markenname wird wie ein Gattungsname benutzt."
+    },
+    {
+      "id": "uc-fz-0023",
+      "civilian": "Domino",
+      "undercover": "Jenga",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Steine",
+        "umfallen",
+        "Holz"
+      ],
+      "note": "Behalten: Markenname wird wie ein Gattungsname benutzt."
+    },
+    {
+      "id": "uc-fz-0024",
+      "civilian": "Kino",
+      "undercover": "Theater",
+      "difficulty": "leicht",
+      "likelyHints": [
+        "Vorstellung",
+        "Sitz",
+        "Tickets"
+      ]
+    },
+    {
+      "id": "uc-fz-0025",
+      "civilian": "Konzert",
+      "undercover": "Festival",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Musik",
+        "Bühne",
+        "Tickets"
+      ]
+    },
+    {
+      "id": "uc-fz-0026",
+      "civilian": "Oper",
+      "undercover": "Musical",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Bühne",
+        "Gesang",
+        "Orchester"
+      ]
+    },
+    {
+      "id": "uc-fz-0027",
+      "civilian": "Museum",
+      "undercover": "Galerie",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Kunst",
+        "Ausstellung",
+        "ruhig"
+      ]
+    },
+    {
+      "id": "uc-fz-0028",
+      "civilian": "Zirkus",
+      "undercover": "Varieté",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Artisten",
+        "Show",
+        "Zauberer"
+      ]
+    },
+    {
+      "id": "uc-fz-0029",
+      "civilian": "Freizeitpark",
+      "undercover": "Jahrmarkt",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Achterbahn",
+        "Zuckerwatte",
+        "Spaß"
+      ]
+    },
+    {
+      "id": "uc-fz-0030",
+      "civilian": "Achterbahn",
+      "undercover": "Riesenrad",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Fahrgeschäft",
+        "hoch",
+        "Kirmes"
+      ]
+    },
+    {
+      "id": "uc-fz-0031",
+      "civilian": "Kartfahren",
+      "undercover": "Autoscooter",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "fahren",
+        "kleine Autos",
+        "Spaß"
+      ]
+    },
+    {
+      "id": "uc-fz-0032",
+      "civilian": "Bowling",
+      "undercover": "Kegeln",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Kugel",
+        "Bahn",
+        "Verein"
+      ]
+    },
+    {
+      "id": "uc-fz-0033",
+      "civilian": "Darts",
+      "undercover": "Bogenschießen",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Zielscheibe",
+        "treffen",
+        "Pfeil"
+      ]
+    },
+    {
+      "id": "uc-fz-0034",
+      "civilian": "Angeln",
+      "undercover": "Jagen",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "draußen",
+        "Geduld",
+        "Beute"
+      ]
+    },
+    {
+      "id": "uc-fz-0035",
+      "civilian": "Camping",
+      "undercover": "Glamping",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Zelt",
+        "Natur",
+        "Urlaub"
+      ]
+    },
+    {
+      "id": "uc-fz-0036",
+      "civilian": "Zelt",
+      "undercover": "Wohnwagen",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Campingplatz",
+        "schlafen",
+        "Urlaub"
+      ]
+    },
+    {
+      "id": "uc-fz-0037",
+      "civilian": "Strandurlaub",
+      "undercover": "Kreuzfahrt",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Meer",
+        "Sonne",
+        "Urlaub"
+      ]
+    },
+    {
+      "id": "uc-fz-0038",
+      "civilian": "Hotel",
+      "undercover": "Jugendherberge",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "übernachten",
+        "Zimmer",
+        "Frühstück"
+      ]
+    },
+    {
+      "id": "uc-fz-0039",
+      "civilian": "Hubschrauber",
+      "undercover": "Zeppelin",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "fliegen",
+        "Luft",
+        "Rundflug"
+      ]
+    },
+    {
+      "id": "uc-fz-0040",
+      "civilian": "Segelboot",
+      "undercover": "Ruderboot",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Wasser",
+        "See",
+        "Ausflug"
+      ]
+    },
+    {
+      "id": "uc-fz-0041",
+      "civilian": "Fotografieren",
+      "undercover": "Malen",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Bild",
+        "Hobby",
+        "Motiv"
+      ]
+    },
+    {
+      "id": "uc-fz-0042",
+      "civilian": "Gitarre",
+      "undercover": "Geige",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Saiten",
+        "Instrument",
+        "stimmen"
+      ]
+    },
+    {
+      "id": "uc-fz-0043",
+      "civilian": "Klavier",
+      "undercover": "Keyboard",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Tasten",
+        "Instrument",
+        "üben"
+      ]
+    },
+    {
+      "id": "uc-fz-0044",
+      "civilian": "Schlagzeug",
+      "undercover": "Trommel",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "laut",
+        "Rhythmus",
+        "Stöcke"
+      ]
+    },
+    {
+      "id": "uc-fz-0045",
+      "civilian": "Trompete",
+      "undercover": "Saxofon",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Blasinstrument",
+        "Jazz",
+        "laut"
+      ]
+    },
+    {
+      "id": "uc-fz-0046",
+      "civilian": "Flöte",
+      "undercover": "Mundharmonika",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Instrument",
+        "Mund",
+        "klein"
+      ]
+    },
+    {
+      "id": "uc-fz-0047",
+      "civilian": "Rockmusik",
+      "undercover": "Heavy Metal",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "laut",
+        "Gitarre",
+        "Konzert"
+      ]
+    },
+    {
+      "id": "uc-fz-0048",
+      "civilian": "Hip-Hop",
+      "undercover": "Techno",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Musik",
+        "tanzen",
+        "Club"
+      ]
+    },
+    {
+      "id": "uc-fz-0049",
+      "civilian": "Karaoke",
+      "undercover": "Chor",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "singen",
+        "Lieder",
+        "Text"
+      ]
+    },
+    {
+      "id": "uc-fz-0050",
+      "civilian": "Tanzen",
+      "undercover": "Ballett",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Musik",
+        "Bewegung",
+        "Kurs"
+      ]
+    },
+    {
+      "id": "uc-fz-0051",
+      "civilian": "Disco",
+      "undercover": "Kneipe",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Abend",
+        "Getränke",
+        "Freunde"
+      ]
+    },
+    {
+      "id": "uc-fz-0052",
+      "civilian": "Buch",
+      "undercover": "E-Reader",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "lesen",
+        "Seiten",
+        "Roman"
+      ]
+    },
+    {
+      "id": "uc-fz-0053",
+      "civilian": "Zeitung",
+      "undercover": "Zeitschrift",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "lesen",
+        "Kiosk",
+        "Artikel"
+      ]
+    },
+    {
+      "id": "uc-fz-0054",
+      "civilian": "Comic",
+      "undercover": "Manga",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Zeichnungen",
+        "Sprechblasen",
+        "lesen"
+      ]
+    },
+    {
+      "id": "uc-fz-0055",
+      "civilian": "Märchen",
+      "undercover": "Sage",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Geschichte",
+        "früher",
+        "erzählen"
+      ]
+    },
+    {
+      "id": "uc-fz-0056",
+      "civilian": "Harry Potter",
+      "undercover": "Herr der Ringe",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Fantasy",
+        "Buchreihe",
+        "Verfilmung"
+      ]
+    },
+    {
+      "id": "uc-fz-0057",
+      "civilian": "Star Wars",
+      "undercover": "Star Trek",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Weltraum",
+        "Science-Fiction",
+        "Fans"
+      ]
+    },
+    {
+      "id": "uc-fz-0058",
+      "civilian": "Batman",
+      "undercover": "Superman",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Superheld",
+        "Comic",
+        "Umhang"
+      ]
+    },
+    {
+      "id": "uc-fz-0059",
+      "civilian": "Spider-Man",
+      "undercover": "Iron Man",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Superheld",
+        "Marvel",
+        "Anzug"
+      ]
+    },
+    {
+      "id": "uc-fz-0060",
+      "civilian": "Micky Maus",
+      "undercover": "Donald Duck",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Disney",
+        "Comic",
+        "Handschuhe"
+      ]
+    },
+    {
+      "id": "uc-fz-0061",
+      "civilian": "Schneewittchen",
+      "undercover": "Aschenputtel",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Märchen",
+        "Prinzessin",
+        "Stiefmutter"
+      ]
+    },
+    {
+      "id": "uc-fz-0062",
+      "civilian": "Rotkäppchen",
+      "undercover": "Hänsel und Gretel",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Märchen",
+        "Wald",
+        "Grimm"
+      ]
+    },
+    {
+      "id": "uc-fz-0063",
+      "civilian": "Asterix",
+      "undercover": "Obelix",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Gallier",
+        "Comic",
+        "Römer"
+      ]
+    },
+    {
+      "id": "uc-fz-0064",
+      "civilian": "Die Simpsons",
+      "undercover": "Family Guy",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Zeichentrick",
+        "Familie",
+        "Serie"
+      ]
+    },
+    {
+      "id": "uc-fz-0065",
+      "civilian": "Serie",
+      "undercover": "Film",
+      "difficulty": "leicht",
+      "likelyHints": [
+        "schauen",
+        "Fernsehen",
+        "Schauspieler"
+      ]
+    },
+    {
+      "id": "uc-fz-0066",
+      "civilian": "Talkshow",
+      "undercover": "Quizshow",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Fernsehen",
+        "Moderator",
+        "Studio"
+      ]
+    },
+    {
+      "id": "uc-fz-0067",
+      "civilian": "Nachrichten",
+      "undercover": "Wetterbericht",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Fernsehen",
+        "abends",
+        "Sprecher"
+      ]
+    },
+    {
+      "id": "uc-fz-0068",
+      "civilian": "Tatort",
+      "undercover": "Polizeiruf 110",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Krimi",
+        "Sonntag",
+        "ARD"
+      ],
+      "note": "Behalten: bewusst schwer, im Paket „Freizeit“ passend."
+    },
+    {
+      "id": "uc-fz-0069",
+      "civilian": "Weihnachtsmarkt",
+      "undercover": "Flohmarkt",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Stände",
+        "bummeln",
+        "draußen"
+      ]
+    },
+    {
+      "id": "uc-fz-0070",
+      "civilian": "Picknick",
+      "undercover": "Grillen",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "draußen",
+        "Essen",
+        "Sommer"
+      ]
+    },
+    {
+      "id": "uc-fz-0071",
+      "civilian": "Spieleabend",
+      "undercover": "Kneipenquiz",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Freunde",
+        "gewinnen",
+        "Abend"
+      ]
+    },
+    {
+      "id": "uc-fz-0072",
+      "civilian": "Escape Room",
+      "undercover": "Geisterbahn",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Spannung",
+        "dunkel",
+        "Eintritt"
+      ]
+    },
+    {
+      "id": "uc-fz-0073",
+      "civilian": "Verstecken",
+      "undercover": "Fangen",
+      "difficulty": "leicht",
+      "likelyHints": [
+        "Kinderspiel",
+        "draußen",
+        "Pausenhof"
+      ]
+    },
+    {
+      "id": "uc-fz-0074",
+      "civilian": "Schaukel",
+      "undercover": "Rutsche",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Spielplatz",
+        "Kinder",
+        "Spaß"
+      ]
+    },
+    {
+      "id": "uc-fz-0075",
+      "civilian": "Trampolin",
+      "undercover": "Hüpfburg",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "springen",
+        "Kinder",
+        "Party"
+      ]
+    },
+    {
+      "id": "uc-fz-0076",
+      "civilian": "Videospiel",
+      "undercover": "Brettspiel",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "spielen",
+        "Abend",
+        "gewinnen"
+      ]
+    },
+    {
+      "id": "uc-fz-0077",
+      "civilian": "PlayStation",
+      "undercover": "Xbox",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Konsole",
+        "Controller",
+        "zocken"
+      ],
+      "note": "Behalten: allgemein bekannt."
+    },
+    {
+      "id": "uc-fz-0078",
+      "civilian": "Tetris",
+      "undercover": "Pac-Man",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Videospiel",
+        "Klassiker",
+        "Arcade"
+      ]
+    },
+    {
+      "id": "uc-fz-0079",
+      "civilian": "Instagram",
+      "undercover": "TikTok",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "App",
+        "Videos",
+        "Follower"
+      ],
+      "note": "Behalten: allgemein bekannt."
+    },
+    {
+      "id": "uc-fz-0080",
+      "civilian": "WhatsApp",
+      "undercover": "Telegram",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Messenger",
+        "Chat",
+        "Gruppen"
+      ],
+      "note": "Behalten: allgemein bekannt."
+    },
+    {
+      "id": "uc-fz-0081",
+      "civilian": "Selfie",
+      "undercover": "Gruppenfoto",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Foto",
+        "Handy",
+        "lächeln"
+      ]
+    },
+    {
+      "id": "uc-fz-0082",
+      "civilian": "Kanu",
+      "undercover": "Kajak",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Paddel",
+        "Fluss",
+        "Boot"
+      ]
+    },
+    {
+      "id": "uc-fz-0083",
+      "civilian": "Surfen",
+      "undercover": "Segeln",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Wind",
+        "Meer",
+        "Welle"
+      ],
+      "note": "Hinweis „Brett“ durch „Welle“ ersetzt."
+    },
+    {
+      "id": "uc-fz-0084",
+      "civilian": "Sauna",
+      "undercover": "Dampfbad",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "heiß",
+        "schwitzen",
+        "Wellness"
+      ]
+    },
+    {
+      "id": "uc-fz-0085",
+      "civilian": "Kreuzworträtsel",
+      "undercover": "Sudoku",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Rätsel",
+        "Zeitung",
+        "Kästchen"
+      ]
+    }
+  ]
+}

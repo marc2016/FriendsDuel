@@ -28,6 +28,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.IntStream;
 import org.junit.jupiter.api.Test;
+import tools.jackson.databind.json.JsonMapper;
 
 class SurveyBoardTeamPlayTest {
 
@@ -40,6 +41,8 @@ class SurveyBoardTeamPlayTest {
   private static final Nickname DORA = new Nickname("Dora");
   private static final Map<Team, List<Nickname>> TEAMS =
       Map.of(Team.RED, List.of(ANNA, BEN, CARLA), Team.BLUE, List.of(CEM, DORA));
+
+  private static final JsonMapper JSON = JsonMapper.builder().build();
 
   private final PlannedCatalog catalog = new PlannedCatalog();
   private final SurveyBoardRoundType surveyBoard =
@@ -219,6 +222,28 @@ class SurveyBoardTeamPlayTest {
   }
 
   @Test
+  void afterRedFoundEveryAnswerEveryoneSeesRedAsPotWinnerInTheVerdictAndTheResolution() {
+    SurveyBoard benAtTurn =
+        answeredInTurn(
+            redInControlAfterAnnaFoundTheTopAnswer(),
+            "Klo",
+            "Kaffee",
+            "Handy",
+            "Zähneputzen",
+            "Fahrrad fahren",
+            "Zeitung lesen");
+    assertThat(viewOf(benAtTurn).potWinner()).isNull();
+    Instant benAnswers = TEAM_PLAY.plusSeconds(60);
+
+    RoundStep<SurveyBoard> step = surveyBoard.handle(benAtTurn, answer(BEN, "Duschen", benAnswers));
+
+    assertThat(step.effects()).contains(new ForEveryone(new SurveyBoardPotWon(Team.RED, 96)));
+    assertThat(viewOf(step.state()).potWinner()).isEqualTo(Team.RED);
+    SurveyBoard ended = handled(step.state(), new WakeUp(benAnswers.plusSeconds(3)));
+    assertThat(viewOf(ended).potWinner()).isEqualTo(Team.RED);
+  }
+
+  @Test
   void withStealingSwitchedOffTheThirdStrikeLetsTheControlTeamKeepThePotAndEndsTheQuestion() {
     SurveyBoard benAtTurn =
         answeredInTurn(
@@ -246,6 +271,36 @@ class SurveyBoardTeamPlayTest {
       assertThat(surveyBoard.allows(ended, player, RoundAction.ANSWER)).isFalse();
       assertThat(surveyBoard.allows(ended, player, RoundAction.SUGGEST)).isFalse();
     }
+  }
+
+  @Test
+  void withStealingSwitchedOffEveryoneSeesRedAsPotWinnerAfterTheThirdStrike() {
+    SurveyBoard benAtTurn =
+        answeredInTurn(
+            redInControlAfterAnnaFoundTheTopAnswer(settings(1, false)),
+            "Zähneputzen",
+            "Fahrrad fahren",
+            "Zeitung lesen");
+    Instant benAnswers = TEAM_PLAY.plusSeconds(40);
+
+    RoundStep<SurveyBoard> step = surveyBoard.handle(benAtTurn, answer(BEN, "Bügeln", benAnswers));
+
+    assertThat(step.effects()).contains(new ForEveryone(new SurveyBoardPotWon(Team.RED, 39)));
+    assertThat(viewOf(step.state()).potWinner()).isEqualTo(Team.RED);
+    SurveyBoard ended = handled(step.state(), new WakeUp(benAnswers.plusSeconds(3)));
+    assertThat(viewOf(ended).potWinner()).isEqualTo(Team.RED);
+  }
+
+  @Test
+  void aStrikeThatLeavesRedPlayingNamesNoPotWinner() {
+    SurveyBoard carlaAtTurn =
+        answeredInTurn(redInControlAfterAnnaFoundTheTopAnswer(), "Zähneputzen");
+
+    RoundStep<SurveyBoard> step =
+        surveyBoard.handle(carlaAtTurn, answer(CARLA, "Bügeln", TEAM_PLAY.plusSeconds(20)));
+
+    assertThat(viewOf(step.state()).phase()).isEqualTo(SurveyBoardPhase.VERDICT);
+    assertThat(viewOf(step.state()).potWinner()).isNull();
   }
 
   @Test
@@ -307,6 +362,35 @@ class SurveyBoardTeamPlayTest {
     assertThat(viewOf(buzzing).phase()).isEqualTo(SurveyBoardPhase.BUZZING);
     assertThat(surveyBoard.allows(buzzing, BEN, RoundAction.BUZZ)).isTrue();
     assertThat(surveyBoard.allows(buzzing, DORA, RoundAction.BUZZ)).isTrue();
+  }
+
+  @Test
+  void whenTheSecondQuestionBeginsTheRoundViewNamesNoPotWinnerAnymore() {
+    SurveyBoard resolution = firstQuestionResolvedWithAllSlotsFound(settings(3, true));
+    assertThat(viewOf(resolution).potWinner()).isEqualTo(Team.RED);
+
+    SurveyBoard intro =
+        handled(resolution, new WakeUp(surveyBoard.wakeUpAt(resolution).orElseThrow()));
+
+    assertThat(viewOf(intro).phase()).isEqualTo(SurveyBoardPhase.INTRO);
+    assertThat(viewOf(intro).potWinner()).isNull();
+  }
+
+  @Test
+  void resolutionSavedBeforePotWinnersWereKnownIsReadWithoutPotWinnerAndPlaysOnToTheNextQuestion() {
+    SurveyBoard resolution = firstQuestionResolvedWithAllSlotsFound(settings(3, true));
+    String saved = JSON.writeValueAsString(resolution);
+    assertThat(saved).contains("\"potWinner\":\"RED\",");
+
+    SurveyBoard restored =
+        JSON.readValue(saved.replace("\"potWinner\":\"RED\",", ""), SurveyBoard.class);
+
+    assertThat(viewOf(restored).phase()).isEqualTo(SurveyBoardPhase.REVEAL);
+    assertThat(viewOf(restored).potWinner()).isNull();
+    assertThat(viewOf(restored).controlTeam()).isEqualTo(Team.RED);
+    SurveyBoard intro = handled(restored, new WakeUp(surveyBoard.wakeUpAt(restored).orElseThrow()));
+    assertThat(viewOf(intro).phase()).isEqualTo(SurveyBoardPhase.INTRO);
+    assertThat(viewOf(intro).questionNumber()).isEqualTo(2);
   }
 
   @Test

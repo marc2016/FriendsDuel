@@ -28,7 +28,7 @@ export function PosterPhaseBadge({ view }: { view: PosterRoundView }) {
     <ShowBadge
       key={popping ? buzz.id : 'still'}
       badge={badge}
-      className={cn('min-w-0 truncate', popping && 'motion-safe:animate-pop')}
+      className={cn('max-w-full', popping && 'motion-safe:animate-pop')}
     />
   )
 }

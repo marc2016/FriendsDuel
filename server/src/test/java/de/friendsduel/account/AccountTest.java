@@ -27,6 +27,14 @@ class AccountTest {
   }
 
   @Test
+  void aNewAccountLeavesOutTheSpacesAroundItsUsername() {
+    Account account = Account.registered(" tester1 ", "geheim12", ENCODER, NOW);
+
+    assertThat(account.username()).isEqualTo("tester1");
+    assertThat(account.nickname()).isEqualTo(new Nickname("tester1"));
+  }
+
+  @Test
   void aNewAccountKeepsOnlyAHashOfItsPasswordThatTheRightPasswordMatches() {
     Account account = Account.registered("marc_l", "geheim12", ENCODER, NOW);
 
@@ -35,7 +43,7 @@ class AccountTest {
   }
 
   @ParameterizedTest
-  @ValueSource(strings = {"ma", "marc_lorenz_aus_koeln", "marc l", "jörg"})
+  @ValueSource(strings = {"ma", "marc_lorenz_aus_koeln", "marc l", "jörg", " ab "})
   void aUsernameOutsideTheRulesIsRejectedWithTheRules(String username) {
     assertThatThrownBy(() -> Account.registered(username, "geheim12", ENCODER, NOW))
         .isInstanceOf(RejectionException.class)

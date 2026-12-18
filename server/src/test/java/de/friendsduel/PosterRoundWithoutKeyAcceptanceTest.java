@@ -11,6 +11,7 @@ import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
+import tools.jackson.databind.JsonNode;
 
 @SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT)
 class PosterRoundWithoutKeyAcceptanceTest {
@@ -37,6 +38,25 @@ class PosterRoundWithoutKeyAcceptanceTest {
       assertThat(offeredRoundTypesIn(anna.openRoomSeeingView("Anna")))
           .doesNotContain("posterRound");
       assertThat(TMDB.discoverQueries()).isEmpty();
+    }
+  }
+
+  @Test
+  void withoutATmdbKeyMoviePostersStayInTheViewWithTheReasonWhyTheyAreNotOffered()
+      throws Exception {
+    try (var anna = BrowserConnection.open(port)) {
+      JsonNode posterRound =
+          anna.openRoomSeeingView("Anna")
+              .get("roundTypes")
+              .valueStream()
+              .filter(roundType -> roundType.get("id").asString().equals("posterRound"))
+              .findFirst()
+              .orElseThrow();
+
+      assertThat(posterRound.get("name").asString()).isEqualTo("Filmplakate");
+      assertThat(posterRound.get("offered").asBoolean()).isFalse();
+      assertThat(posterRound.get("notOfferedReason").asString())
+          .isEqualTo("Braucht einen TMDB-Schlüssel im Admin-Bereich.");
     }
   }
 }

@@ -27,6 +27,20 @@
   --radius-lg: 0.75rem;
 }
 
+/* Text sizes of a round view: they grow with the round view, but never below what a tablet or a
+   laptop on the table needs to be read. */
+@theme inline {
+  --text-round-caption: max(2.2cqmin, 1rem);
+  --text-round-label: max(2.4cqmin, 1rem);
+  --text-round-note: max(2.6cqmin, 1rem);
+  --text-round-detail: max(2.8cqmin, 1rem);
+  --text-round-line: max(3cqmin, 1rem);
+  --text-round-badge: max(3.4cqmin, 1.125rem);
+  --text-round-tile: max(3.6cqmin, 1.125rem);
+  --text-round-answer: max(4.4cqmin, 1.125rem);
+  --text-round-source: max(1.8cqw, 1rem);
+}
+
 @custom-variant on-stage (&:where(.stage *));
 
 @theme {
@@ -50,8 +64,8 @@
   --animate-countdown-step: countdown-step ease-out both;
   --animate-shockwave: shockwave ease-out both;
   --animate-edge-glow: edge-glow ease-out both;
-  --animate-avatar-bob: avatar-bob 2.4s ease-in-out var(--avatar-bob-delay, 0s) infinite;
-  --animate-avatar-jump: avatar-jump 700ms cubic-bezier(0.3, 1.6, 0.6, 1);
+  --animate-avatar-bob: avatar-bob 2.4s step-end var(--avatar-bob-delay, 0s) infinite;
+  --animate-avatar-jump: avatar-jump 700ms step-end;
   --animate-confetti-fall: confetti-fall cubic-bezier(0.3, 0.1, 0.6, 1) both;
   --animate-flip-in: flip-in 700ms cubic-bezier(0.3, 1.3, 0.5, 1) both;
   --animate-points-in: points-in 450ms ease-out 350ms both;
@@ -70,19 +84,37 @@
     }
   }
 
+  /* Figures move in whole pixels of their grid: inside the SVG one px is one figure pixel, and
+     step-end holds every step until the next, so a figure never stands between two pixels. */
   @keyframes avatar-bob {
+    0% {
+      transform: none;
+    }
     50% {
-      transform: translateY(-3px) scaleY(0.98);
+      transform: translateY(-1px);
     }
   }
 
   @keyframes avatar-jump {
     0% {
-      transform: translateY(40px) scale(0.6);
+      transform: translateY(12px);
       opacity: 0;
     }
+    15% {
+      transform: translateY(6px);
+      opacity: 1;
+    }
+    30% {
+      transform: none;
+    }
+    45% {
+      transform: translateY(-4px);
+    }
     60% {
-      transform: translateY(-14px);
+      transform: translateY(-6px);
+    }
+    75% {
+      transform: translateY(-3px);
     }
     100% {
       transform: none;
@@ -331,7 +363,6 @@
   --show-number-stroke: 0 transparent;
   --sticker-tilt: 0deg;
   --figure-outline: #0b0716;
-  --figure-outline-width: 3px;
   --figure-light: drop-shadow(4px 4px 0 rgb(0 0 0 / 0.45));
   --figure-shadow: rgb(0 0 0 / 0.6);
   --button-depth: 0 4px 0 #c48a12;
@@ -407,7 +438,6 @@
   --show-number-stroke: 0 transparent;
   --sticker-tilt: 0deg;
   --figure-outline: #1a1020;
-  --figure-outline-width: 2.5px;
   --figure-light: drop-shadow(0 0 0.4rem rgb(190 210 255 / 0.3));
   --figure-shadow: rgb(0 0 0 / 0.45);
   --button-depth: 0 0.25rem 0 #8a6220;
@@ -487,7 +517,6 @@
   --show-number-stroke: 0.04em #111111;
   --sticker-tilt: -2deg;
   --figure-outline: #111111;
-  --figure-outline-width: 4px;
   --figure-light: drop-shadow(0.2rem 0.2rem 0 rgb(17 17 17 / 0.35));
   --figure-shadow: rgb(0 0 0 / 0.6);
   --button-depth: 0 0 transparent;
@@ -594,6 +623,15 @@
   .avatar-motion {
     transform-box: fill-box;
     transform-origin: 50% 100%;
+  }
+
+  /* A figure is a whole multiple of its 32 pixel wide grid wherever it has room for that, so all
+     its pixels are the same size; smaller figures scale freely and keep crisp edges. */
+  .pixel-figure {
+    display: block;
+    width: max(round(down, 100%, 32px), min(100%, 32px));
+    margin-inline: auto;
+    image-rendering: pixelated;
   }
 
   .podium-spotlight {
@@ -1332,6 +1370,10 @@
 
 [data-look='pixel'] .studio-board .slot-points {
   border: 0;
+}
+
+[data-look='pixel'] .studio-board :is(.slot-number, .slot-points) {
+  font-size: max(0.8em, 1rem);
 }
 
 [data-look='pixel'] .status-bar {

@@ -143,14 +143,23 @@ export function TeamPodium({
 
 function PodiumScore({ score, winner }: { score: TeamScoreView; winner: boolean }) {
   const { shownPoints, changeId } = useShownPoints(score.team, score.points)
+  // The number shrinks with its digits until it fits the desk, up to five digits and a sign.
+  const characters = Math.max(String(shownPoints).length, String(score.points).length)
   return (
-    <p className="my-1 flex items-center justify-center gap-2 overflow-hidden px-3 font-display lg:my-3 lg:gap-4">
+    <p
+      data-testid="podium-score"
+      style={{ '--score-characters': characters } as CSSProperties}
+      className={cn(
+        'podium-score my-1 flex items-center justify-center gap-2 overflow-hidden px-3 font-display [--score-size:var(--text-4xl)] lg:my-3 lg:gap-4 lg:[--score-size:var(--text-8xl)]',
+        winner && 'podium-score-winner',
+      )}
+    >
       {winner && <Trophy />}
       <span
         key={changeId ?? 'unchanged'}
         aria-hidden="true"
         className={cn(
-          'show-number text-4xl text-(--team-number) lg:text-8xl',
+          'show-number text-(--team-number)',
           changeId !== undefined && 'motion-safe:animate-pop',
         )}
       >

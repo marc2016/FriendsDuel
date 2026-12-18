@@ -1085,3 +1085,75 @@
   padding-block: 0.15em;
   margin-block: -0.15em;
 }
+
+/* The show host greets one guest after the other on the stage of the TV studio. Its text sits on
+   flat plates of ink, and every size follows the smaller side of the screen, so a TV shows it large. */
+.greeting-scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1rem 4.5rem;
+}
+
+.greeting-turn {
+  display: grid;
+  gap: 0.75rem;
+  width: min(100%, 28rem);
+  padding: 1rem;
+  font-size: 1.125rem;
+}
+
+.greeting-turn-title {
+  font-family: var(--font-arcade);
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+.greeting-bubble {
+  @apply frame;
+  max-width: min(100%, 48rem);
+  padding: 0.75em 1em;
+  background-color: var(--ink);
+  color: var(--foreground);
+  font-size: clamp(1.125rem, 3.6vmin, 2.75rem);
+  line-height: 1.3;
+}
+
+.greeting-stage {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  flex: 1;
+  gap: clamp(2rem, 14vmin, 12rem);
+  width: 100%;
+}
+
+.greeting-guest,
+.greeting-host {
+  width: clamp(4rem, 22vmin, 16rem);
+}
+
+.greeting-name-band {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-size: clamp(1rem, 3.2vmin, 2.25rem);
+  box-shadow: var(--drop-shadow);
+}
+
+.greeting-name-band-label {
+  padding: 0.3em 0.8em;
+  background-color: var(--gold);
+  color: var(--ink);
+  font-family: var(--font-arcade);
+  text-transform: uppercase;
+}
+
+.greeting-name-band-guest {
+  padding: 0.3em 0.8em;
+  background-color: var(--team-plate);
+  color: var(--foreground);
+}

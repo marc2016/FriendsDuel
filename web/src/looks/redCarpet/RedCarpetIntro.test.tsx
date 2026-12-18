@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { randomAvatar } from '@/avatar/randomAvatar'
 import type { PauseView, TeamView } from '@/generated/messages'
@@ -123,5 +123,217 @@ describe('the red carpet intro', () => {
     render(<RedCarpetIntro pause={introPause} teams={teams} serverClockOffset={0} />)
 
     expect(screen.queryByRole('button', { name: 'Intro überspringen' })).not.toBeInTheDocument()
+  })
+})
+
+const GREETING_START = START + 20_000
+
+const guest = (nickname: string, self = false) => ({
+  bot: null,
+  nickname,
+  admin: false,
+  self,
+  connected: true,
+  avatar: randomAvatar(() => 0),
+})
+
+const teamsOfAnnaBenAndCarla: TeamView[] = [
+  { id: 'RED', name: 'Rot', players: [guest('Anna'), guest('Ben')] },
+  { id: 'BLUE', name: 'Blau', players: [guest('Carla')] },
+]
+
+const greetingPause: PauseView = {
+  ...introPause,
+  introEndsAt: GREETING_START + 3 * 4_000,
+  greetingStartsAt: GREETING_START,
+  greetings: [
+    { nickname: 'Anna', sentence: 4 },
+    { nickname: 'Ben', sentence: 0 },
+    { nickname: 'Carla', sentence: 9 },
+  ],
+}
+
+describe('the greeting after the red carpet', () => {
+  beforeEach(() => {
+    vi.useFakeTimers()
+  })
+  afterEach(() => {
+    vi.useRealTimers()
+  })
+
+  it('lets the show host greet Anna, Ben and Carla one after the other once the red carpet is over', () => {
+    at(20_000 - 1)
+    render(
+      <RedCarpetIntro pause={greetingPause} teams={teamsOfAnnaBenAndCarla} serverClockOffset={0} />,
+    )
+    expect(screen.getByTestId('red-carpet-scene')).toBeInTheDocument()
+    expect(screen.queryByTestId('greeting-scene')).not.toBeInTheDocument()
+
+    const greeted = [
+      ['Anna', 'Da ist ja Anna! Team Rot freut sich auf dich.', 'Team Rot'],
+      ['Ben', 'Applaus für Ben aus Team Rot! Schön, dass du da bist.', 'Team Rot'],
+      ['Carla', 'Und hier ist Carla, frisch gestylt für Team Blau!', 'Team Blau'],
+    ]
+    greeted.forEach(([nickname, sentence, team], place) => {
+      act(() => vi.advanceTimersByTime(place === 0 ? 40 : 4_000))
+
+      expect(screen.queryByTestId('red-carpet-scene')).not.toBeInTheDocument()
+      expect(screen.getByTestId('speech-bubble')).toHaveTextContent(sentence)
+      expect(screen.getByRole('img', { name: nickname })).toBeInTheDocument()
+      const nameBand = screen.getByTestId('name-band')
+      expect(within(nameBand).getByText(nickname)).toBeInTheDocument()
+      expect(within(nameBand).getByText(team)).toBeInTheDocument()
+    })
+  })
+
+  it('shows a device that loads the page again during the greeting of the second guest the same guest as the TV', () => {
+    at(20_000 + 4_000 + 1_500 - 60_000)
+    render(
+      <RedCarpetIntro
+        pause={greetingPause}
+        teams={teamsOfAnnaBenAndCarla}
+        serverClockOffset={60_000}
+      />,
+    )
+
+    expect(screen.getByTestId('speech-bubble')).toHaveTextContent(
+      'Applaus für Ben aus Team Rot! Schön, dass du da bist.',
+    )
+    expect(within(screen.getByTestId('name-band')).getByText('Ben')).toBeInTheDocument()
+  })
+
+  it('keeps the last guest on the stage without controls until the server ends the pause', () => {
+    at(20_000 + 3 * 4_000 + 200)
+    render(
+      <RedCarpetIntro
+        pause={greetingPause}
+        teams={teamsOfAnnaBenAndCarla}
+        serverClockOffset={0}
+        viewerNickname="Carla"
+        onWave={vi.fn()}
+      />,
+    )
+
+    expect(screen.getByTestId('greeting-scene')).toHaveTextContent('Carla')
+    expect(screen.queryByRole('button', { name: 'Winken' })).not.toBeInTheDocument()
+    expect(screen.queryByTestId('red-carpet-intro')).not.toBeInTheDocument()
+  })
+
+  it('lets the room admin skip the greeting at the second of three guests', () => {
+    at(20_000 + 4_000 + 500)
+    const skip = vi.fn()
+    render(
+      <RedCarpetIntro
+        pause={greetingPause}
+        teams={teamsOfAnnaBenAndCarla}
+        serverClockOffset={0}
+        onSkip={skip}
+      />,
+    )
+
+    fireEvent.click(screen.getByRole('button', { name: 'Fortsetzen' }))
+
+    expect(skip).toHaveBeenCalled()
+  })
+
+  it('lets the greeted player wave from their phone, while the TV shows no controls', () => {
+    at(20_000 + 500)
+    const wave = vi.fn()
+    const { unmount } = render(
+      <RedCarpetIntro
+        pause={greetingPause}
+        teams={teamsOfAnnaBenAndCarla}
+        serverClockOffset={0}
+        viewerNickname="Anna"
+        onWave={wave}
+      />,
+    )
+    fireEvent.click(screen.getByRole('button', { name: 'Winken' }))
+    expect(wave).toHaveBeenCalledOnce()
+    unmount()
+
+    render(
+      <RedCarpetIntro pause={greetingPause} teams={teamsOfAnnaBenAndCarla} serverClockOffset={0} />,
+    )
+
+    expect(screen.queryByText('Du bist dran')).not.toBeInTheDocument()
+    expect(screen.queryByText(/Gerade begrüßt/)).not.toBeInTheDocument()
+    expect(screen.queryByRole('button')).not.toBeInTheDocument()
+  })
+
+  it.each([
+    ['the TV', undefined],
+    ['the phone of another player', 'Ben'],
+  ])('lets the greeted figure wave for a second and a half on %s', (_, viewerNickname) => {
+    at(20_000 + 500)
+    render(
+      <RedCarpetIntro
+        pause={greetingPause}
+        teams={teamsOfAnnaBenAndCarla}
+        serverClockOffset={0}
+        viewerNickname={viewerNickname}
+        wave={{ type: 'waved', nickname: 'Anna', at: GREETING_START + 500 }}
+      />,
+    )
+    act(() => vi.advanceTimersByTime(40))
+    expect(screen.getByRole('img', { name: 'Anna' })).toHaveAttribute('data-mood', 'happy')
+
+    act(() => vi.advanceTimersByTime(1_500))
+
+    expect(screen.getByRole('img', { name: 'Anna' })).toHaveAttribute('data-mood', 'idle')
+  })
+
+  it('takes the button to wave away from Anna once her greeting is over', () => {
+    at(20_000 + 4_000)
+    render(
+      <RedCarpetIntro
+        pause={greetingPause}
+        teams={teamsOfAnnaBenAndCarla}
+        serverClockOffset={0}
+        viewerNickname="Anna"
+        onWave={vi.fn()}
+      />,
+    )
+
+    expect(screen.getByText('Gerade begrüßt: Ben')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Winken' })).not.toBeInTheDocument()
+  })
+
+  it('offers no skipping of the greeting to the others', () => {
+    at(20_000 + 500)
+    render(
+      <RedCarpetIntro
+        pause={greetingPause}
+        teams={teamsOfAnnaBenAndCarla}
+        serverClockOffset={0}
+        viewerNickname="Ben"
+      />,
+    )
+
+    expect(screen.queryByRole('button', { name: 'Fortsetzen' })).not.toBeInTheDocument()
+  })
+
+  it('greets only the guests the server lists and does not wait for a disconnected one', () => {
+    at(20_000 + 4_000)
+    const benDisconnected: TeamView[] = [
+      { id: 'RED', name: 'Rot', players: [guest('Anna'), { ...guest('Ben'), connected: false }] },
+      teamsOfAnnaBenAndCarla[1],
+    ]
+    render(
+      <RedCarpetIntro
+        pause={{
+          ...greetingPause,
+          introEndsAt: GREETING_START + 2 * 4_000,
+          greetings: [
+            { nickname: 'Anna', sentence: 4 },
+            { nickname: 'Carla', sentence: 9 },
+          ],
+        }}
+        teams={benDisconnected}
+        serverClockOffset={0}
+      />,
+    )
+
+    expect(within(screen.getByTestId('name-band')).getByText('Carla')).toBeInTheDocument()
   })
 })

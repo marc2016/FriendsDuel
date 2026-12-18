@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Button } from '@/components/ui/button'
-import type { PauseView, TeamView } from '@/generated/messages'
+import type { PauseView, TeamView, Waved } from '@/generated/messages'
+import { GreetingScene } from '@/looks/host/GreetingScene'
+import { greetingAt, greetingHasBegun, isWaving } from '@/looks/host/greetingTimeline'
 import { arrivalsIn, introDurationMillis, introMomentAt } from './introTimeline'
 import { RedCarpetScene } from './RedCarpetScene'
 
@@ -11,43 +13,74 @@ type RedCarpetIntroProps = {
   teams: TeamView[]
   serverClockOffset: number
   onSkip?: () => void
+  // The player whose device this is; a TV has none.
+  viewerNickname?: string
+  onWave?: () => void
+  wave?: Waved
 }
 
 // Lies above every page of the room while the evening waits for its guests: the server holds the
-// first round in an intro pause, and every screen plays the intro from the pause's start on.
-export function RedCarpetIntro({ pause, teams, serverClockOffset, onSkip }: RedCarpetIntroProps) {
+// first round in an intro pause, and every screen plays the red carpet from the pause's start on
+// and the greeting of the show host after it.
+export function RedCarpetIntro({ pause, ...rest }: RedCarpetIntroProps) {
   if (!pause?.intro) {
     return null
   }
-  return (
-    <IntroPlaying
-      since={pause.since}
-      teams={teams}
-      serverClockOffset={serverClockOffset}
-      onSkip={onSkip}
-    />
-  )
+  return <IntroPlaying pause={pause} {...rest} />
 }
 
 function IntroPlaying({
-  since,
-  teams,
+  pause,
   serverClockOffset,
-  onSkip,
-}: {
-  since: number
-  teams: TeamView[]
-  serverClockOffset: number
-  onSkip?: () => void
-}) {
+  ...rest
+}: RedCarpetIntroProps & { pause: PauseView }) {
   const [serverNow, setServerNow] = useState(() => Date.now() + serverClockOffset)
   useEffect(() => {
     const ticking = setInterval(() => setServerNow(Date.now() + serverClockOffset), FRAME_MILLIS)
     return () => clearInterval(ticking)
   }, [serverClockOffset])
 
+  return greetingHasBegun(pause, serverNow) ? (
+    <GreetingPart pause={pause} serverNow={serverNow} {...rest} />
+  ) : (
+    <RedCarpetPart since={pause.since} serverNow={serverNow} {...rest} />
+  )
+}
+
+type PartProps = Omit<RedCarpetIntroProps, 'pause' | 'serverClockOffset'> & { serverNow: number }
+
+function GreetingPart({
+  pause,
+  serverNow,
+  teams,
+  onSkip,
+  viewerNickname,
+  onWave,
+  wave,
+}: PartProps & { pause: PauseView }) {
+  const current = greetingAt(pause, serverNow)
+  // Until the server ends the pause, the last guest stays on the stage, without controls.
+  const greeting = current ?? pause.greetings.at(-1)
+  if (!greeting) {
+    return null
+  }
+  return (
+    <section aria-label="Begrüßung der Gäste" className="fixed inset-0 z-50 bg-background">
+      <GreetingScene
+        greeting={greeting}
+        teams={teams}
+        waving={isWaving(wave, greeting.nickname, serverNow)}
+        viewerNickname={current && viewerNickname}
+        onWave={onWave}
+      />
+      {onSkip && <SkipButton onSkip={onSkip} label="Fortsetzen" />}
+    </section>
+  )
+}
+
+function RedCarpetPart({ since, serverNow, teams, onSkip }: PartProps & { since: number }) {
   const arrivals = useMemo(() => arrivalsIn(teams), [teams])
-  // Until the server ends the pause, the last frame stays.
+  // Until the greeting begins or the server ends the pause, the last frame stays.
   const elapsed = Math.min(serverNow - since, introDurationMillis(arrivals.length) - 1)
   const moment = introMomentAt(elapsed, arrivals.length)
   const arriving = moment.part === 'arrival' ? arrivals[moment.index] : undefined
@@ -74,12 +107,16 @@ function IntroPlaying({
       <p role="status" className="sr-only">
         {caption}
       </p>
-      {onSkip && (
-        <Button variant="secondary" className="absolute right-4 bottom-4" onClick={onSkip}>
-          Intro überspringen
-        </Button>
-      )}
+      {onSkip && <SkipButton onSkip={onSkip} label="Intro überspringen" />}
     </section>
+  )
+}
+
+function SkipButton({ onSkip, label }: { onSkip: () => void; label: string }) {
+  return (
+    <Button variant="secondary" className="absolute right-4 bottom-4" onClick={onSkip}>
+      {label}
+    </Button>
   )
 }
 

@@ -37,11 +37,12 @@ import type {
   RoomFound,
   RoomView,
   ServerMessageUnion,
+  Waved,
 } from '@/generated/messages'
 
 // A change of the room may come from anyone, so it leaves a rejection of the viewer's action shown.
 function changesTheRoom(message: ServerMessageUnion) {
-  return message.type === 'roomView' || isShowMoment(message)
+  return message.type === 'roomView' || message.type === 'waved' || isShowMoment(message)
 }
 
 // A new profile action makes the notice about the previous one stale.
@@ -65,6 +66,7 @@ export function useRoomConnection() {
   const [showMoments, setShowMoments] = useState<NumberedShowMoment[]>([])
   const [entrances, setEntrances] = useState<Entrances>(NO_ENTRANCES)
   const [previousScores, setPreviousScores] = useState<PreviousScores>({})
+  const [wave, setWave] = useState<Waved>()
   const [foundRoom, setFoundRoom] = useState<RoomFound>()
   const [invitationPending, setInvitationPending] = useState(
     () => Boolean(invitedRoomCode()) && !isProfileAddress() && !isLeaderboardAddress(),
@@ -228,6 +230,8 @@ export function useRoomConnection() {
         } else if (isShowMoment(message)) {
           const numbered = { id: ++showMomentsSoFar, moment: message }
           setShowMoments((earlier) => [...earlier, numbered])
+        } else if (message.type === 'waved') {
+          setWave(message)
         } else if (message.type === 'seatGranted') {
           rememberSessionKey(message.sessionKey)
         } else if (message.type === 'signedIn' || message.type === 'signedOut') {
@@ -307,6 +311,7 @@ export function useRoomConnection() {
     showMoments,
     entrances,
     previousScores,
+    wave,
     foundRoomCode: foundRoom?.code,
     foundRoomLook: foundRoom?.look,
     pendingInvitationCode: invitationPending ? invitedRoomCode() : undefined,

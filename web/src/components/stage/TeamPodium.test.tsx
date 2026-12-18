@@ -8,7 +8,15 @@ import { ANY_AVATAR } from '@/test/rooms'
 import { TeamPodium } from './TeamPodium'
 
 function player(nickname: string, seat: Partial<PlayerView> = {}): PlayerView {
-  return { nickname, admin: false, self: false, connected: true, avatar: ANY_AVATAR, ...seat }
+  return {
+    nickname,
+    admin: false,
+    self: false,
+    connected: true,
+    avatar: ANY_AVATAR,
+    bot: null,
+    ...seat,
+  }
 }
 
 function red(...players: PlayerView[]): TeamView {

@@ -16,7 +16,8 @@ export const BUILDS = {
   MEDIUM: { name: 'mittel' },
   STURDY: { name: 'kräftig' },
   ROUND: { name: 'rund' },
-} satisfies Record<AvatarBuild, Part>
+  // The robot build belongs to bots only, so no player can choose it.
+} satisfies Record<Exclude<AvatarBuild, 'ROBOT'>, Part>
 
 export const HAIRS = {
   BALD: { name: 'Glatze' },
@@ -105,4 +106,8 @@ export const FIXED_COLOURS = {
   sunglasses: '#111111',
   freckles: '#a0522d',
   blush: '#ff7a86',
+  robotMetal: '#c4bfe6',
+  robotJoint: '#8a84b8',
+  robotVisor: '#17162c',
+  robotEyes: '#4dff9a',
 }

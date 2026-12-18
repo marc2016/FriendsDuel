@@ -38,7 +38,12 @@ export function AvatarBuilder({ avatar, team, onChange }: AvatarBuilderProps) {
           Zufall
         </Button>
       </div>
-      <Choices legend="Stufe" parts={BUILDS} chosen={avatar.build} onChoose={choose('build')} />
+      <Choices
+        legend="Stufe"
+        parts={BUILDS}
+        chosen={avatar.build as keyof typeof BUILDS}
+        onChoose={choose('build')}
+      />
       <fieldset className="flex min-w-0 flex-col gap-3">
         <legend className="mb-2 text-sm font-medium">Hautfarbe</legend>
         {(['Natürlich', 'Fantasie'] as const).map((group) => (

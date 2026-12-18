@@ -1,8 +1,141 @@
 # FriendsDuel
 
-Ein Spieleabend für zwei Teams im Browser: Jemand eröffnet einen Raum, die anderen kommen per Link oder Code dazu, jeder spielt am eigenen Handy.
+**Zwei Teams, ein Abend, ein Sieger.** FriendsDuel ist ein Spieleabend im Browser, ein Duell zwischen Team Rot und Team Blau über mehrere Runden und verschiedene Spiele. Jemand eröffnet einen Raum, alle anderen kommen per Link oder Raum-Code dazu, und jeder spielt mit seinem eigenen Handy. Installieren muss niemand etwas.
 
-Jedes Spiel soll, wo es geht, online (jeder an seinem Gerät) und am Tisch (ein Fernseher für alle, das Handy als Steuerung) spielbar sein; siehe [Spielmodi](docs/spielmodi.md).
+![Das Umfragebrett auf dem Fernseher: Frage, Brett mit zwei aufgedeckten Antworten, die Figuren beider Teams, Strikes, Topf und Restzeit](docs/screenshots/tv-umfragebrett.png)
+
+Inhalt:
+
+- [Am Tisch oder online](#am-tisch-oder-online)
+- [So läuft ein Abend](#so-läuft-ein-abend)
+- [Die Spiele](#die-spiele): [Umfragebrett](#umfragebrett), [Mehrheit gewinnt](#mehrheit-gewinnt), [Wer bin ich?](#wer-bin-ich), [Filmplakate](#filmplakate)
+- [Looks](#looks)
+- [Figuren, Konten und Bestenliste](#figuren-konten-und-bestenliste)
+- Für Betreiber und Entwickler: [Aufbau](#aufbau), [Betrieb per Compose](#betrieb-per-compose), [Lokal starten](#lokal-starten), [Einstellungen des Betreibers](#einstellungen-des-betreibers), [Prüfen](#prüfen), [Änderungen planen mit OpenSpec](#änderungen-planen-mit-openspec)
+
+## Am Tisch oder online
+
+Jedes Spiel lässt sich, wo es geht, auf zwei Arten spielen, und beide sind dasselbe Spiel im selben Raum (siehe [Spielmodi](docs/spielmodi.md)):
+
+- **Am Tisch (Couch-Modus):** Alle sitzen zusammen. Ein Fernseher, Beamer oder Tablet zeigt das Spiel groß für alle, das ist die Zuschaueransicht. Die Handys sind die Steuerung: Buzzer, Antwortfeld, Abstimmung. Nur der Fernseher spielt Ton: Buzzer, Rundenstart, Punkte und eine Fanfare zum Sieg.
+- **Online:** Jeder sitzt an seinem eigenen Gerät, etwa im Videocall. Es gibt keinen gemeinsamen Bildschirm; jedes Handy oder jeder Rechner zeigt selbst alles, was man zum Spielen braucht.
+
+Den Fernseher bindet man ein, indem man dort den Einladungslink öffnet und „Zuschauen“ drückt. Er belegt keinen Spielerplatz, zeigt nur, was beide Teams sehen dürfen, und hat keine Bedienelemente.
+
+## So läuft ein Abend
+
+**1. Raum eröffnen.** Auf der Startseite gibt man einen Spitznamen ein, baut seine Figur, wählt ein Team und drückt „Raum eröffnen“. Wer den Raum eröffnet, ist sein Raum-Admin. Die anderen öffnen den Einladungslink oder tippen den fünfstelligen Raum-Code ein.
+
+<p>
+  <img src="docs/screenshots/phone-start.png" alt="Startseite auf dem Handy: Raum-Code suchen, Spitzname, Figur und Team wählen, Raum eröffnen" width="260">
+  <img src="docs/screenshots/phone-figur.png" alt="Baukasten für die Figur: Stufe, Hautfarbe, Frisur oder Kopfbedeckung, Haarfarbe" width="260">
+  <img src="docs/screenshots/phone-lobby.png" alt="Lobby auf dem Handy mit beiden Teams, der Playlist und den Knöpfen des Raum-Admins" width="260">
+</p>
+
+**2. Lobby und Playlist.** In der Lobby sammeln sich beide Teams. Der Fernseher zeigt groß den Raum-Code und die Adresse zum Mitmachen. Der Raum-Admin stellt im Menü „Einstellungen“ die Playlist des Abends zusammen: welche Spiele in welcher Reihenfolge, jedes mit eigenen Einstellungen und einem Multiplikator von ×1 bis ×5 für die Punkte. Dort wählt er auch den Look, verschiebt Spieler zwischen den Teams und kann Punkte korrigieren.
+
+![Lobby auf dem Fernseher: Raum-Code groß in der Mitte, die Figuren von Team Rot links und Team Blau rechts](docs/screenshots/tv-lobby.png)
+
+<p>
+  <img src="docs/screenshots/phone-playlist.png" alt="Einstellungen des Raum-Admins, Abschnitt Playlist mit drei Runden" width="260">
+</p>
+
+**3. Runden spielen.** Mit „Abend starten“ geht es los. Die Runden laufen in der Reihenfolge der Playlist, und zwischen zwei Runden zeigt eine Rundenpause, was als Nächstes kommt. Die nächste Runde beginnt, sobald alle „Bereit“ gedrückt haben oder der Raum-Admin sie startet. Der Raum-Admin kann den Abend jederzeit anhalten, fortsetzen oder eine Runde überspringen. Wer die Verbindung verliert, kehrt mit demselben Browser auf seinen Platz zurück, und selbst nach einem Neustart des Servers geht der Abend dort weiter, wo er stand.
+
+![Rundenpause auf dem Fernseher: Als Nächstes Runde 2 von 3, Mehrheit gewinnt](docs/screenshots/tv-rundenpause.png)
+
+**4. Sieger.** Nach der letzten Runde stehen beide Teams auf dem Podium, mit Endstand. Mit „Zurück in die Lobby“ startet derselbe Raum den nächsten Abend.
+
+![Ergebnis auf dem Fernseher: Blau gewinnt, Endstand Rot 31, Blau 88](docs/screenshots/tv-ergebnis.png)
+
+## Die Spiele
+
+Jedes Spiel ist ein Rundentyp, den der Raum-Admin beliebig oft in die Playlist legen kann. Die Inhalte bringt FriendsDuel selbst mit, in geprüften Katalogen, die bevorzugt noch nie gestellte Fragen wählen, damit sich über viele Abende wenig wiederholt.
+
+### Umfragebrett
+
+Das Duell um die häufigsten Antworten einer Umfrage, etwa „Nenne ein Emoji, das du oft verschickst.“ Die Antworten stehen verdeckt auf dem Brett, die häufigste oben.
+
+- Je Frage treten die beiden Vorderen der Teams gegeneinander an. Wer zuerst buzzert, tippt eine Antwort, das andere Team darf kontern, und die bessere Antwort holt die Kontrolle.
+- Dann tippen die Spieler dieses Teams reihum Antworten. Treffer decken ihren Platz auf und füllen den Topf, falsche Antworten und abgelaufene Zeit sind Strikes.
+- Nach dem dritten Strike darf das andere Team klauen: Es berät sich über Vorschläge, einer reicht ein. Trifft er, gehört der Topf den Klauenden.
+- Die Erkennung verzeiht Groß- und Kleinschreibung, Umlaute, Artikel und kleine Tippfehler. Hat sie eine richtige Antwort verkannt, wertet der Raum-Admin sie mit „Doch richtig“ nach.
+- Einstellbar: Zahl der Fragen, Kategorie, Zahl der Antworten auf dem Brett, vier Zeitlimits und ob geklaut werden darf. Der Katalog bringt 400 Fragen in 8 Kategorien mit.
+
+<p>
+  <img src="docs/screenshots/phone-buzzer.png" alt="Handy im Duell: Frage, verdecktes Brett und großer Buzzer" width="260">
+  <img src="docs/screenshots/phone-umfragebrett-zug.png" alt="Handy im Teamspiel: Brett mit aufgedeckten Antworten, Topf, Strikes und Antwortfeld" width="260">
+</p>
+
+### Mehrheit gewinnt
+
+Hier gibt es kein Richtig oder Falsch, nur die Frage, wie die anderen am Tisch denken. Zu einer offenen Frage wie „Was singt man zum Geburtstag?“ schreibt jeder gleichzeitig und geheim eine kurze Antwort.
+
+- Gleiche Antworten werden zusammengefasst, auch bei „Hund“ und „Hunde“, anderen Schreibweisen und gleichwertigen Formen aus dem Katalog.
+- Bei der Auflösung erscheinen die Antwortgruppen der Größe nach mit Namen. Wer in der größten Gruppe ist, holt Punkte für sein Team, anteilig nach Teamgröße, damit ungleich große Teams fair gewertet werden.
+- Hat das Spiel zwei gleich gemeinte Antworten nicht erkannt, legt der Raum-Admin die Gruppen zusammen, und die Punkte werden neu berechnet.
+- Bis zur Auflösung sieht niemand fremde Antworten, auch der Fernseher nicht; sichtbar ist nur, wer schon geantwortet hat.
+- Einstellbar: Zahl der Fragen, Paket, Zeit zum Antworten und Punkte je Frage. Der Katalog bringt 586 Fragen in 4 Paketen mit.
+
+![Mehrheit gewinnt auf dem Fernseher: die Frage und wer schon geantwortet hat](docs/screenshots/tv-mehrheit-frage.png)
+
+<p>
+  <img src="docs/screenshots/phone-mehrheit.png" alt="Handy bei Mehrheit gewinnt: Frage und Antwortfeld" width="260">
+</p>
+
+![Auflösung auf dem Fernseher: die Gruppe Pizza mit drei Spielern ist die Mehrheit, Pasta hat einen Spieler](docs/screenshots/tv-mehrheit-aufloesung.png)
+
+### Wer bin ich?
+
+Jeder Spieler bekommt einen geheimen Begriff, eine Person, eine Figur, ein Tier oder ein Ding. Alle anderen sehen ihn auf ihrem Handy, nur er selbst nicht.
+
+- Reihum, abwechselnd aus Rot und Blau, ist ein Spieler am Zug. Er stellt eine Ja/Nein-Frage, getippt oder am Tisch einfach laut mit „Frage gestellt“, oder er gibt einen Tipp ab.
+- Alle anderen stimmen auf dem Handy mit „Ja“, „Nein“ oder „Weiß nicht“ ab; die Mehrheit gilt. Wer wie gestimmt hat, bleibt geheim.
+- Ein Tipp wird mit den hinterlegten Formen des Begriffs abgeglichen, auch mit kleinen Tippfehlern. Passt er nicht, entscheiden die anderen per Abstimmung („Ist es ‚Angie‘?“).
+- Je weniger Fragen man braucht, desto mehr Punkte. Jedes Team bekommt den Durchschnitt seiner Spieler.
+- Der Fernseher zeigt nie einen ungeratenen Begriff, sondern wer am Zug ist, die laufende Frage und den Stand.
+- Einstellbar: Paket, Fragen je Spieler, Zeit je Zug und je Abstimmung, Höchstdauer und Punkte. Der Katalog bringt 1.030 Begriffe in 5 Paketen mit, von „Promis & Stars“ bis „Dinge des Alltags“.
+
+![Wer bin ich? auf dem Fernseher: Anna ist am Zug mit der Frage „Kann man mich essen?“, rechts der Stand aller Spieler](docs/screenshots/tv-werbinich.png)
+
+<p>
+  <img src="docs/screenshots/phone-werbinich-abstimmung.png" alt="Handy eines Mitspielers: die Frage, Annas Begriff Albert Einstein und die Knöpfe Ja, Nein, Weiß nicht" width="260">
+</p>
+
+![Auflösung auf dem Fernseher: alle Begriffe mit den Punkten jedes Spielers](docs/screenshots/tv-werbinich-aufloesung.png)
+
+### Filmplakate
+
+Ein Filmplakat erscheint erst unkenntlich und wird nach und nach deutlicher, verpixelt, in Kacheln oder beides. Wer den Film zuerst erkennt, buzzert und tippt den Titel; je früher, desto mehr Punkte. Ein falscher Titel sperrt den Spieler für dieses Plakat. Ab einem einstellbaren Zeitpunkt hilft eine Auswahl von Titeln, die dann nur noch wenige Punkte bringt. Filme und Plakate kommen von [TMDB](https://www.themoviedb.org); das Spiel erscheint deshalb nur, wenn der Betreiber einen TMDB-Schlüssel eingerichtet hat (siehe [Rundentyp „Filmplakate“](#rundentyp-filmplakate)).
+
+## Looks
+
+Der Raum-Admin wählt für seinen Raum einen von drei Looks, auch mitten im Spiel. Alle Geräte wechseln sofort mit; Punkte, Zeit und Spielzug bleiben, wie sie sind.
+
+- **Pixel** (Standard): Retro-Arcade mit Synthwave-Sonne, Sternenhimmel und Pixel-Figuren. Alle Bilder oben zeigen ihn.
+- **Primetime:** eine Samstagabend-Show auf tiefblauer Bühne mit Lichtkegeln, Gold und Podesten mit leuchtenden Ziffern.
+- **Comic-Pop:** gelber Grund mit Rasterpunkten und Strahlenkranz, dicke schwarze Konturen und kräftige Comic-Schrift.
+
+![Das Umfragebrett im Look Primetime](docs/screenshots/tv-umfragebrett-primetime.jpg)
+
+![Das Umfragebrett im Look Comic-Pop](docs/screenshots/tv-umfragebrett-comic-pop.jpg)
+
+<p>
+  <img src="docs/screenshots/phone-umfragebrett-primetime.jpg" alt="Handy im Look Primetime" width="260">
+  <img src="docs/screenshots/phone-umfragebrett-comic-pop.png" alt="Handy im Look Comic-Pop" width="260">
+</p>
+
+## Figuren, Konten und Bestenliste
+
+Jeder Spieler baut sich eine Figur aus Stufe, Hautfarbe, Frisur oder Kopfbedeckung, Haarfarbe, Oberteil und bis zu drei Extras, oder würfelt eine mit „Zufall“. Die Figur trägt einen Schal in der Farbe ihres Teams und steht während des Abends auf der Bühne; wer am Zug ist, steht im Scheinwerferlicht.
+
+Gäste spielen ohne Konto. Wer seine Abende gezählt haben will, registriert sich auf der Startseite mit Benutzername und Passwort, ohne E-Mail-Adresse. Das Profil merkt sich Spitzname und Figur und zeigt gespielte und gewonnene Abende mit Verlauf; die Bestenliste ordnet alle Konten nach Siegen. Details stehen unter [Konten](#konten) und [Datenschutz](#datenschutz).
+
+---
+
+Alles Weitere richtet sich an alle, die FriendsDuel selbst betreiben oder daran entwickeln.
+
+Die Bilder oben liegen in `docs/screenshots/`. `node scripts/readme-screenshots.cjs <ordner>` spielt bei lokal laufendem Server und laufender Oberfläche einen Abend mit vier Handys und einem Fernseher durch und nimmt sie neu auf.
 
 ## Aufbau
 

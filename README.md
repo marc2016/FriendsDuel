@@ -6,8 +6,8 @@
 
 ## Was FriendsDuel kann
 
-- **Drei Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt und Wer bin ich?, dazu Filmplakate, wenn ein TMDB-Schlüssel eingerichtet ist.
-- **Tausende Inhalte dabei:** 400 Umfragen, 586 Mehrheitsfragen und 1.030 Begriffe, auf Deutsch und geprüft. Noch nie gestellte Fragen kommen zuerst dran.
+- **Vier Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell und Wer bin ich?, dazu Filmplakate, wenn ein TMDB-Schlüssel eingerichtet ist.
+- **Tausende Inhalte dabei:** 400 Umfragen, 586 Mehrheitsfragen, 806 Schätzfragen und 1.030 Begriffe, auf Deutsch und geprüft. Noch nie gestellte Fragen kommen zuerst dran.
 - **Am Tisch oder online:** Ein Fernseher zeigt das Spiel groß, die Handys sind Buzzer und Eingabe. Oder jeder spielt an seinem eigenen Gerät.
 - **Ein Abend nach Wunsch:** Der Raum-Admin stellt eine Playlist aus Runden zusammen, jede mit eigenen Einstellungen und einem Punkte-Multiplikator von ×1 bis ×5.
 - **Eigene Figuren:** Jeder baut sich eine Pixel-Figur, die im Spiel für ihr Team auf der Bühne steht.
@@ -39,17 +39,17 @@ Beides ist dasselbe Spiel im selben Raum, man kann es also auch mischen.
 ![Lobby auf dem Fernseher: Raum-Code groß in der Mitte, Team Rot links, Team Blau rechts](docs/screenshots/tv-lobby.png)
 
 <p>
-  <img src="docs/screenshots/phone-playlist.png" alt="Einstellungen, Abschnitt Playlist mit drei Runden" width="250">
+  <img src="docs/screenshots/phone-playlist.png" alt="Einstellungen, Abschnitt Playlist mit vier Runden" width="250">
   <img src="docs/screenshots/phone-spiele.png" alt="Einstellungen, Abschnitt Spiele: Zahl der Fragen, Kategorie, Antworten auf dem Brett und Zeitlimits" width="250">
 </p>
 
 **3. Runden spielen.** „Abend starten“, und los geht es. Zwischen den Runden zeigt eine Pause, was als Nächstes kommt; weiter geht es, sobald alle „Bereit“ gedrückt haben. Der Raum-Admin kann jederzeit anhalten, fortsetzen, eine Runde überspringen oder Punkte korrigieren.
 
-![Rundenpause auf dem Fernseher: Als Nächstes Runde 2 von 3, Mehrheit gewinnt](docs/screenshots/tv-rundenpause.png)
+![Rundenpause auf dem Fernseher: Als Nächstes Runde 2 von 4, Mehrheit gewinnt](docs/screenshots/tv-rundenpause.png)
 
 **4. Sieger feiern.** Nach der letzten Runde stehen beide Teams auf dem Podium. „Zurück in die Lobby“ startet den nächsten Abend im selben Raum.
 
-![Ergebnis auf dem Fernseher: Blau gewinnt, Endstand Rot 31, Blau 93](docs/screenshots/tv-ergebnis.png)
+![Ergebnis auf dem Fernseher: Blau gewinnt, Endstand Rot 28, Blau 97](docs/screenshots/tv-ergebnis.png)
 
 <p>
   <img src="docs/screenshots/phone-ergebnis.png" alt="Ergebnis auf dem Handy" width="250">
@@ -59,7 +59,7 @@ Beides ist dasselbe Spiel im selben Raum, man kann es also auch mischen.
 
 ### Umfragebrett
 
-Wer findet die häufigsten Antworten einer Umfrage, etwa „Nenne einen guten Vorsatz fürs neue Jahr“? Die Antworten liegen verdeckt auf dem Brett, die häufigste oben.
+Wer findet die häufigsten Antworten einer Umfrage, etwa „Nenne ein Getränk, das man in einer Kneipe bestellt“? Die Antworten liegen verdeckt auf dem Brett, die häufigste oben.
 
 - Die beiden Vorderen der Teams buzzern; wer die bessere Antwort hat, holt seinem Team die Kontrolle.
 - Dann rät das Team reihum. Treffer füllen den Topf, Fehler sind Strikes.
@@ -74,7 +74,7 @@ Wer findet die häufigsten Antworten einer Umfrage, etwa „Nenne einen guten Vo
 
 ### Mehrheit gewinnt
 
-Kein Richtig oder Falsch, nur die Frage: Wie denken die anderen? Zu einer offenen Frage wie „Was ist ein typischer Grund für Stau?“ schreibt jeder geheim eine kurze Antwort.
+Kein Richtig oder Falsch, nur die Frage: Wie denken die anderen? Zu einer offenen Frage wie „Was räumt man nach einer Party weg?“ schreibt jeder geheim eine kurze Antwort.
 
 - Gleiche Antworten landen in einer Gruppe, auch bei anderen Schreibweisen oder Mehrzahl.
 - Wer in der größten Gruppe ist, holt Punkte für sein Team, fair verteilt auch bei ungleich großen Teams.
@@ -89,6 +89,22 @@ Kein Richtig oder Falsch, nur die Frage: Wie denken die anderen? Zu einer offene
   <img src="docs/screenshots/phone-mehrheit-aufloesung.png" alt="Handy bei der Auflösung: Antwortgruppen mit Namen und Punkten" width="250">
 </p>
 
+### Schätzduell
+
+Wie groß ist Russland in Millionen Quadratkilometern? Alle tippen gleichzeitig und geheim eine Zahl.
+
+- Die Auflösung zeigt alle Schätzungen auf einem Zahlenstrahl, dazu die richtige Zahl mit Quelle und wie weit jeder danebenlag.
+- Das Team mit der nächsten Schätzung holt die Punkte, ein Volltreffer bringt einen Bonus.
+
+![Schätzduell auf dem Fernseher: die Frage und wer schon geschätzt hat](docs/screenshots/tv-schaetzduell.png)
+
+![Auflösung auf dem Fernseher: alle Schätzungen auf dem Zahlenstrahl und die richtige Zahl](docs/screenshots/tv-schaetzduell-aufloesung.png)
+
+<p>
+  <img src="docs/screenshots/phone-schaetzduell.png" alt="Handy beim Schätzduell: Frage und Zahlenfeld" width="250">
+  <img src="docs/screenshots/phone-schaetzduell-aufloesung.png" alt="Handy bei der Auflösung: richtige Zahl, Zahlenstrahl und alle Schätzungen mit Abstand" width="250">
+</p>
+
 ### Wer bin ich?
 
 Jeder bekommt einen geheimen Begriff, eine Person, Figur, ein Tier oder ein Ding. Alle anderen sehen ihn auf ihrem Handy, nur man selbst nicht.
@@ -98,11 +114,11 @@ Jeder bekommt einen geheimen Begriff, eine Person, Figur, ein Tier oder ein Ding
 - Je weniger Fragen man braucht, desto mehr Punkte.
 - Der Fernseher verrät nie einen ungeratenen Begriff.
 
-![Wer bin ich? auf dem Fernseher: Anna ist am Zug mit der Frage „Kann man mich essen?“, rechts der Stand aller Spieler](docs/screenshots/tv-werbinich.png)
+![Wer bin ich? auf dem Fernseher: wer am Zug ist, die Frage „Kann man mich essen?“, wer schon abgestimmt hat, rechts der Stand aller Spieler](docs/screenshots/tv-werbinich.png)
 
 <p>
-  <img src="docs/screenshots/phone-werbinich-am-zug.png" alt="Handy von Anna am Zug: ihr eigener Begriff ist verdeckt, die der anderen sind zu sehen" width="250">
-  <img src="docs/screenshots/phone-werbinich-abstimmung.png" alt="Handy eines Mitspielers: Annas Begriff und die Knöpfe Ja, Nein, Weiß nicht" width="250">
+  <img src="docs/screenshots/phone-werbinich-am-zug.png" alt="Handy des Spielers am Zug: der eigene Begriff ist verdeckt, die der anderen sind zu sehen" width="250">
+  <img src="docs/screenshots/phone-werbinich-abstimmung.png" alt="Handy eines Mitspielers: der Begriff des Fragenden und die Knöpfe Ja, Nein, Weiß nicht" width="250">
 </p>
 
 ![Auflösung auf dem Fernseher: alle Begriffe mit den Punkten jedes Spielers](docs/screenshots/tv-werbinich-aufloesung.png)

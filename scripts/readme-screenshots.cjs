@@ -26,6 +26,11 @@ const surveys = execFileSync('docker', [
   'select content from questions',
 ]).toString().trim().split('\n').map((l) => JSON.parse(l))
 
+const estimations = execFileSync('docker', [
+  'exec', 'friendsduel-dev-db-1', 'psql', '-U', 'friendsduel', '-d', 'friendsduel', '-Atc',
+  'select content from estimation_questions',
+]).toString().trim().split('\n').map((l) => JSON.parse(l))
+
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 async function shot(page, name, opts = {}) {
   await sleep(opts.wait ?? 1200)
@@ -116,10 +121,16 @@ async function nextRound(admin) {
   await addRound(anna, 'Umfragebrett')
   await setRound(anna, 0, async (r) => {
     await r.getByLabel('Zahl der Fragen').fill('1')
-    await r.getByLabel('Antworten auf dem Brett').selectOption('6')
+    await r.getByLabel('Antworten auf dem Brett').selectOption('5')
+    // Keeps the final scores below 100, which the Pixel TV cuts off (#79).
   })
   await addRound(anna, 'Mehrheit gewinnt')
-  await setRound(anna, 1, async (r) => r.getByLabel('Zahl der Fragen').fill('1'))
+  await setRound(anna, 1, async (r) => {
+    await r.getByLabel('Zahl der Fragen').fill('1')
+    await r.getByLabel('Punkte je Frage').fill('6')
+  })
+  await addRound(anna, 'Schätzduell')
+  await setRound(anna, 2, async (r) => r.getByLabel('Zahl der Fragen').fill('1'))
   await addRound(anna, 'Wer bin ich?')
   await anna.getByRole('dialog', { name: 'Einstellungen' }).getByRole('tab', { name: 'Playlist', exact: true }).click()
   await shot(anna, 'phone-playlist')
@@ -204,6 +215,30 @@ async function nextRound(admin) {
   await tv.getByRole('list', { name: 'Antwortgruppen' }).waitFor()
   await shot(tv, 'tv-mehrheit-aufloesung', { wait: 3000 })
   await shot(carla, 'phone-mehrheit-aufloesung', { wait: 0 })
+  await anna.getByRole('button', { name: 'Nächste Runde starten' }).waitFor({ timeout: 60_000 })
+  await nextRound(anna)
+
+  // Estimation duel
+  await anna.getByPlaceholder('Deine Schätzung').waitFor({ timeout: 30_000 })
+  await sleep(3500)
+  const estBody = await tv.locator('body').innerText()
+  const estimation = estimations.find((e) => estBody.includes(e.question))
+  if (!estimation) throw new Error('estimation question not found')
+  const right = estimation.answer
+  const guesses = [[anna, 0.8], [ben, 1.35], [carla, 0.97], [dennis, 1.6]]
+  for (const [page, factor] of guesses.slice(0, 2)) {
+    await page.getByPlaceholder('Deine Schätzung').pressSequentially(String(Math.max(1, Math.round(right * factor))))
+    await page.getByRole('button', { name: 'Abschicken' }).click()
+  }
+  await carla.getByPlaceholder('Deine Schätzung').pressSequentially(String(Math.round(right * 0.97)))
+  await shot(carla, 'phone-schaetzduell', { wait: 500 })
+  await shot(tv, 'tv-schaetzduell')
+  await carla.getByRole('button', { name: 'Abschicken' }).click()
+  await dennis.getByPlaceholder('Deine Schätzung').pressSequentially(String(Math.round(right * 1.6)))
+  await dennis.getByRole('button', { name: 'Abschicken' }).click()
+  await tv.getByRole('figure', { name: 'Zahlenstrahl' }).waitFor({ timeout: 30_000 })
+  await shot(tv, 'tv-schaetzduell-aufloesung', { wait: 3500 })
+  await shot(carla, 'phone-schaetzduell-aufloesung', { wait: 0 })
   await anna.getByRole('button', { name: 'Nächste Runde starten' }).waitFor({ timeout: 60_000 })
   await nextRound(anna)
 

@@ -102,9 +102,9 @@ function star(g, rows, ox, oy, fill = C.gold) {
 // ---------- Idee A: Pixel-Wappen ----------
 // Das heutige Wappen, Form für Form auf ein 64er-Raster gebracht.
 function ideeA(compact = false) {
-  const U = 200 / 60, W = 64, H = compact ? 67 : 70, OX = -(W * U - 200) / 2
+  const U = 200 / 60, W = 64, DY = 4, H = (compact ? 67 : 70) + DY, OX = -(W * U - 200) / 2
   const g = grid(W, H)
-  const P = (d) => fromPath(d, W, H, U, OX, 0)
+  const P = (d) => fromPath(d, W, H, U, OX, -DY * U)
   const outer = P('M28 48 Q100 34 172 48 L170 124 Q164 178 100 218 Q36 178 30 124 Z')
   const inner = new Set(P('M38 58 Q100 46 162 58 L160 123 Q155 170 100 205 Q45 170 40 123 Z').map(([x, y]) => x + ',' + y))
   const mid = W / 2
@@ -112,7 +112,7 @@ function ideeA(compact = false) {
   paint(g, outer.filter(([x, y]) => inner.has(x + ',' + y)), (x, y) =>
     Math.abs(x + 0.5 - mid) < 2 ? C.gold : x < mid ? (x + y < 34 ? C.redHi : C.red) : (y < 14 && x < 44 ? C.blueHi : C.blue))
   // Medaille: achteckig statt rund
-  const cx = mid, cy = Math.round(118 / U)
+  const cx = mid, cy = Math.round(118 / U) + DY
   const oct = (r) => mask(W, H, (x, y) => { const dx = Math.abs(x + 0.5 - cx), dy = Math.abs(y + 0.5 - cy); return dx <= r && dy <= r && dx + dy <= r * 1.42 })
   shape(g, oct(10.5), C.gold)
   paint(g, oct(7.5), C.ink)
@@ -120,7 +120,7 @@ function ideeA(compact = false) {
   paint(g, at(vs.m, Math.round(cx - vs.width / 2), Math.round(cy - 3.5)), C.gold)
   if (!compact) {
     // Banner mit Schwalbenschwanz in Stufen
-    const by = Math.round(168 / U), bh = 11
+    const by = Math.round(168 / U) + DY, bh = 11
     const banner = mask(W, H, (x, y) => {
       if (y < by || y >= by + bh) return false
       const notch = Math.max(0, 4 - Math.abs(y - (by + bh / 2 - 0.5)) - 0.5)
@@ -130,9 +130,19 @@ function ideeA(compact = false) {
     const t = textMask('FRIENDSDUEL', FONT4, { gap: 1 })
     paint(g, at(t.m, Math.round(mid - t.width / 2), by + 3), C.ink)
   }
-  star(g, STAR7, mid - 4, 6)
-  star(g, STAR5, 13, 13)
-  star(g, STAR5, W - 18, 13)
+  // Große Fünfzack-Sterne wie im heutigen Wappen, aufs Raster gebracht
+  const bigStar = (sx, sy, size) => {
+    const pts = Array.from({ length: 10 }, (_, k) => {
+      const r = k % 2 === 0 ? size : size * 0.5, a = (Math.PI / 5) * k - Math.PI / 2
+      return [sx + r * Math.cos(a), sy + r * Math.sin(a)]
+    })
+    const path = new Path2D('M' + pts.map((q) => q.join(' ')).join('L') + 'Z')
+    const m = mask(W, H, (x, y) => probe.isPointInPath(path, x + 0.5, y + 0.5))
+    shape(g, m, (x, y) => y < sy - size * 0.2 ? C.goldHi : y > sy + size * 0.35 ? C.goldLo : C.gold)
+  }
+  bigStar(13, 15, 7.5)
+  bigStar(W - 13, 15, 7.5)
+  bigStar(mid, 10, 10)
   return withShadow(g, 2, 2)
 }
 

@@ -241,6 +241,17 @@ describe('AvatarFigure', () => {
     expect(new Set(drawings).size).toBe(drawings.length)
   })
 
+  // Clipped parts still count as lying behind the nickname below the figure in contrast audits.
+  it.each(Object.keys(TOPS))('keeps the rectangles of the top %s within the drawing', (top) => {
+    render(<AvatarFigure avatar={{ ...MARC, top: top as AvatarTop }} name="Marc" />)
+
+    const [, viewTop, , viewHeight] = screen.getByRole('img').getAttribute('viewBox')!.split(' ')
+    for (const rect of screen.getByTestId('avatar-top').querySelectorAll('rect')) {
+      const bottom = Number(rect.getAttribute('y')) + Number(rect.getAttribute('height'))
+      expect(bottom).toBeLessThanOrEqual(Number(viewTop) + Number(viewHeight))
+    }
+  })
+
   it.each(Object.entries(HAIR_COLOURS))('colours hair and beard %s', (hairColour, { hex }) => {
     render(
       <AvatarFigure

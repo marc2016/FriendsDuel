@@ -166,4 +166,57 @@ describe('TeamPodium', () => {
 
     expect(screen.getByRole('region', { name: 'Team Rot' })).toHaveTextContent('Noch keine Spieler')
   })
+  it('names its full nickname on the seat, should two lines not hold it', () => {
+    render(<TeamPodium team={red(player('Maximilian-Alexander'))} size="compact" />)
+
+    expect(within(seatOf('Maximilian-Alexander')).getByTestId('nickname')).toHaveAttribute(
+      'title',
+      'Maximilian-Alexander',
+    )
+  })
+  it.each([
+    ['compact', 2, '8', '4'],
+    ['compact', 4, '8', '4'],
+    ['compact', 5, '8', '8'],
+    ['compact', 11, '11', '11'],
+    ['hero', 2, '3', '3'],
+    ['tv', 2, '2', '2'],
+  ] as const)(
+    'gives nickname and badges on a %s podium with %i players the room of one of %s figures or one of %s texts per row',
+    (size, players, figures, texts) => {
+      const nicknames = Array.from({ length: players }, (_, place) => `Spieler ${place + 1}`)
+
+      render(
+        <TeamPodium team={red(...nicknames.map((nickname) => player(nickname)))} size={size} />,
+      )
+
+      expect(screen.getByRole('list')).toHaveStyle({
+        '--figures-per-row': figures,
+        '--text-per-row': texts,
+      })
+    },
+  )
+  it.each(['hero', 'compact', 'tv'] as const)(
+    'marks the room admin and an absent player on a %s podium with their text or a symbol that screen readers skip for the same text, but the own figure always with the text "Du"',
+    (size) => {
+      render(
+        <TeamPodium
+          team={red(
+            player('Anna', { admin: true, self: true }),
+            player('Cleo', { connected: false }),
+          )}
+          size={size}
+        />,
+      )
+
+      const [own, admin] = within(seatOf('Anna')).getAllByTestId('badge')
+      expect(own).toHaveTextContent(/^Du$/)
+      expect(within(own).queryByTestId('badge-symbol')).toBeNull()
+      expect(admin).toHaveTextContent(/^Raum-Admin$/)
+      expect(within(admin).getByTestId('badge-symbol')).toHaveAttribute('aria-hidden', 'true')
+      const absent = within(seatOf('Cleo')).getByTestId('badge')
+      expect(absent).toHaveTextContent(/^Abwesend$/)
+      expect(within(absent).getByTestId('badge-symbol')).toHaveAttribute('aria-hidden', 'true')
+    },
+  )
 })

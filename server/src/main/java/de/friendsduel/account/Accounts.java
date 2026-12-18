@@ -63,6 +63,9 @@ public class Accounts {
   }
 
   public Account saveProfile(Account account, String nickname, @Nullable Avatar avatar) {
+    if (avatar != null && avatar.isRobot()) {
+      throw new RejectionException("Diese Figur gibt es so nicht.");
+    }
     Account saved = account.withProfile(new Nickname(nickname), avatar);
     store.saveProfile(saved);
     return saved;

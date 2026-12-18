@@ -6,6 +6,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import de.friendsduel.picture.PictureCatalog;
 import de.friendsduel.picture.PictureEntry;
 import de.friendsduel.picture.PicturePack;
+import de.friendsduel.room.BotLevel;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Team;
@@ -342,5 +343,20 @@ class PictureZoomRoundTypeTest {
     PictureZoom state = empty.start(empty.defaultSettings(), new RoundStart(TEAMS, START, 1));
     assertThat(empty.pointsOnceOver(state)).contains(Map.of());
     assertThat(empty.offered()).isFalse();
+  }
+
+  @Test
+  void aBotBuzzesWhileThePictureZoomsAndThenAnswers() {
+    PictureZoom state = zooming(1);
+    var buzz = type.botMove(state, BEN, BotLevel.HARD).orElseThrow();
+    assertThat(buzz.action()).isEqualTo(RoundAction.BUZZ);
+    assertThat(buzz.at()).isAfter(zoomAt(0)).isBefore(zoomAt(25));
+
+    PictureZoom answering = act(state, BEN, RoundAction.BUZZ, null, buzz.at()).state();
+    var answer = type.botMove(answering, BEN, BotLevel.HARD).orElseThrow();
+    assertThat(answer.action()).isEqualTo(RoundAction.ANSWER);
+    assertThat(answer.input().text()).isIn("Igel", "Stachelschwein", "Tier");
+    assertThat(type.botMove(answering, ANNA, BotLevel.HARD)).isEmpty();
+    assertThat(type.botsCanPlay()).isTrue();
   }
 }

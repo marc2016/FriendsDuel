@@ -1,5 +1,6 @@
 package de.friendsduel.room;
 
+import de.friendsduel.round.BotMove;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEvent;
 import de.friendsduel.round.RoundEvent.PlayerActed;
@@ -20,6 +21,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.function.Consumer;
+import java.util.function.Predicate;
 import java.util.function.UnaryOperator;
 import java.util.stream.Stream;
 import org.jspecify.annotations.Nullable;
@@ -42,6 +44,20 @@ public record Room(
   private static final int MAX_INPUT_LENGTH = 200;
   private static final Duration ADMIN_ABSENCE_LIMIT = Duration.ofMinutes(2);
   private static final Duration ABANDONMENT_LIMIT = Duration.ofHours(24);
+  private static final List<String> BOT_NAMES =
+      List.of(
+          "Byte",
+          "Pixel",
+          "Chip",
+          "Turbo",
+          "Bit",
+          "Robo",
+          "Gizmo",
+          "Bolt",
+          "Nano",
+          "Volt",
+          "Sprocket",
+          "Widget");
   // The red carpet intro: an opening, one arrival per player, and a closing.
   public static final Duration INTRO_OPENING = Duration.ofMillis(3_000);
   public static final Duration INTRO_ARRIVAL = Duration.ofMillis(4_000);
@@ -133,6 +149,44 @@ public record Room(
     return joined
         .withRunningEveningChanged(evening -> evening.withLateJoiner(nickname, team))
         .withTeamsBackNoted();
+  }
+
+  /**
+   * The room admin brings in a bot in the lobby. Without a team it joins the team with fewer
+   * players, red on a tie. A bot takes a place like every player; beyond that there is no limit.
+   */
+  public Room withBotAddedBy(Nickname requester, @Nullable Team team, BotLevel level) {
+    requireAdmin(requester);
+    if (match != null) {
+      throw new RejectionException("Bots lassen sich nur in der Lobby dazuholen.");
+    }
+    if (level == null) {
+      throw new RejectionException("Bitte wähle eine Stärke.");
+    }
+    if (players.size() >= maxPlayers) {
+      throw new RejectionException("Der Raum ist voll.");
+    }
+    Team chosen = team == null ? smallerTeam() : team;
+    return withPlayers(
+        Stream.concat(players.stream(), Stream.of(Player.bot(freeBotName(), chosen, level)))
+            .toList());
+  }
+
+  private Team smallerTeam() {
+    long red = players.stream().filter(player -> player.team() == Team.RED).count();
+    long blue = players.size() - red;
+    return blue < red ? Team.BLUE : Team.RED;
+  }
+
+  private Nickname freeBotName() {
+    for (int round = 1; ; round++) {
+      for (String name : BOT_NAMES) {
+        var candidate = new Nickname(round == 1 ? name : name + " " + round);
+        if (players.stream().noneMatch(player -> player.nickname().isSameAs(candidate))) {
+          return candidate;
+        }
+      }
+    }
   }
 
   public Optional<Nickname> seatOf(UUID account) {
@@ -235,6 +289,9 @@ public record Room(
     if (!isConnected(successor)) {
       throw new RejectionException("Die Rolle Raum-Admin kann nur an verbundene Spieler gehen.");
     }
+    if (isBot(successor)) {
+      throw new RejectionException("Ein Bot kann nicht Raum-Admin werden.");
+    }
     return withoutAdmin()
         .withAdminHandoverAt(null)
         .withPlayerChanged(successor, player -> player.withAdmin(true));
@@ -292,7 +349,7 @@ public record Room(
         withPauseOfARunningEveningAt(stopped)
             .withAdminHandoverPostponedBy(Duration.between(stopped, now));
     for (Player player : players) {
-      if (player.connected()) {
+      if (player.connected() && player.isHuman()) {
         restarted = restarted.withPlayerAway(player.nickname(), now);
       }
     }
@@ -358,7 +415,13 @@ public record Room(
     }
     requireConnectedPlayerInEveryTeam();
     Match started =
-        Match.start(playlist.getFirst(), teams(), this::isConnected, now, seed, roundStarter);
+        Match.start(
+            playlist.getFirst(),
+            teams(),
+            playsIn(playlist.getFirst(), roundStarter),
+            now,
+            seed,
+            roundStarter);
     return withMatch(withIntro ? started.pausedAt(now, PauseCause.INTRO) : started);
   }
 
@@ -654,14 +717,18 @@ public record Room(
   }
 
   private boolean everyConnectedPlayerIsReady() {
-    List<Player> connected = players.stream().filter(Player::connected).toList();
+    List<Player> connected = players.stream().filter(Room::isConnectedHuman).toList();
     return !connected.isEmpty()
         && connected.stream().allMatch(player -> match.ready().contains(player.nickname()));
   }
 
   private Room withNextRound(Instant now, RoundStarter roundStarter) {
     return withMatch(
-        match.withNextRound(playlist.get(upcomingIndex()), this::isConnected, now, roundStarter));
+        match.withNextRound(
+            playlist.get(upcomingIndex()),
+            playsIn(playlist.get(upcomingIndex()), roundStarter),
+            now,
+            roundStarter));
   }
 
   private Room withPauseIfATeamIsMissing(Instant now) {
@@ -711,6 +778,7 @@ public record Room(
   private Room withAdminRoleForTheConnectedPlayerLongestInTheRoom() {
     return players.stream()
         .filter(Player::connected)
+        .filter(Player::isHuman)
         .findFirst()
         .map(successor -> withPlayerChanged(successor.nickname(), player -> player.withAdmin(true)))
         .orElse(this);
@@ -728,7 +796,7 @@ public record Room(
         code,
         changedPlayers,
         adminHandoverAt,
-        changedPlayers.stream().anyMatch(Player::connected) ? null : nobodyConnectedSince,
+        changedPlayers.stream().anyMatch(Room::isConnectedHuman) ? null : nobodyConnectedSince,
         playlist,
         match,
         openedAt,
@@ -765,7 +833,7 @@ public record Room(
   }
 
   private Room withAbandonmentNoted(Instant now) {
-    return players.stream().anyMatch(Player::connected) || nobodyConnectedSince != null
+    return players.stream().anyMatch(Room::isConnectedHuman) || nobodyConnectedSince != null
         ? this
         : withNobodyConnectedSince(now);
   }
@@ -844,6 +912,59 @@ public record Room(
 
   private boolean isInTheRoom(Nickname nickname) {
     return players.stream().anyMatch(player -> player.nickname().equals(nickname));
+  }
+
+  // Bots sit out the rounds of types they cannot play.
+  private Predicate<Nickname> playsIn(PlaylistEntry entry, RoundStarter roundStarter) {
+    boolean botsCanPlay = roundStarter.botsCanPlay(entry.roundType());
+    return nickname -> isConnected(nickname) && (botsCanPlay || !isBot(nickname));
+  }
+
+  private static boolean isConnectedHuman(Player player) {
+    return player.connected() && player.isHuman();
+  }
+
+  private boolean isBot(Nickname nickname) {
+    return players.stream()
+        .anyMatch(player -> player.nickname().equals(nickname) && player.isBot());
+  }
+
+  /** The bots of the running round with the moment of their next move, in server time. */
+  public List<BotTurn> botTurns() {
+    if (phase() != RoomPhase.ROUND || isPaused()) {
+      return List.of();
+    }
+    return players.stream()
+        .filter(Player::isBot)
+        .filter(player -> match.takesPartInTheRound(player.nickname()))
+        .flatMap(player ->
+            match.round().botMove(player.nickname(), player.bot()).stream()
+                .map(move -> new BotTurn(player.nickname(), match.pauses().shifted(move.at()))))
+        .toList();
+  }
+
+  /** The bot makes its next move, if its moment has come and the round still allows it. */
+  public RoomChange withBotMoveIfDue(Nickname bot, Instant now) {
+    Optional<Player> player =
+        players.stream().filter(each -> each.nickname().equals(bot)).findFirst();
+    if (player.isEmpty()
+        || player.get().isHuman()
+        || phase() != RoomPhase.ROUND
+        || isPaused()
+        || !match.takesPartInTheRound(bot)) {
+      return RoomChange.withoutEffects(this);
+    }
+    Optional<BotMove> move = match.round().botMove(bot, player.get().bot());
+    if (move.isEmpty()
+        || match.pauses().shifted(move.get().at()).isAfter(now)
+        || !allows(bot, move.get().action())) {
+      return RoomChange.withoutEffects(this);
+    }
+    try {
+      return withRoundActionBy(bot, move.get().action(), move.get().input(), now);
+    } catch (RejectionException refused) {
+      return RoomChange.withoutEffects(this);
+    }
   }
 
   private boolean isConnected(Nickname nickname) {

@@ -3,9 +3,11 @@ package de.friendsduel.round.picturezoom;
 import de.friendsduel.picture.PictureCatalog;
 import de.friendsduel.picture.PictureEntry;
 import de.friendsduel.picture.PicturePack;
+import de.friendsduel.room.BotLevel;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Team;
+import de.friendsduel.round.BotMove;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEffect;
 import de.friendsduel.round.RoundEffect.ForEveryone;
@@ -379,6 +381,16 @@ class PictureZoomRoundType implements RoundType<PictureZoomSettings, PictureZoom
       return Optional.of(showing.zoomStartedAt().plus(stage.multipliedBy(showing.stage() + 1L)));
     }
     return Optional.empty();
+  }
+
+  @Override
+  public boolean botsCanPlay() {
+    return true;
+  }
+
+  @Override
+  public Optional<BotMove> botMove(PictureZoom state, Nickname bot, BotLevel level) {
+    return PictureZoomBot.moveOf(state, bot, level);
   }
 
   @Override

@@ -11,7 +11,7 @@ const lobbySeenByItsAdmin: RoomView = {
   phase: 'LOBBY',
   serverTime: 0,
   maxPlayers: 12,
-  look: 'primetime',
+  look: 'pixel',
   match: null,
   playlist: [],
   roundTypes: [
@@ -21,6 +21,7 @@ const lobbySeenByItsAdmin: RoomView = {
       defaultSettings: { points: 10 },
       settingsChoices: null,
       offered: true,
+      notOfferedReason: null,
     },
   ],
   teams: [

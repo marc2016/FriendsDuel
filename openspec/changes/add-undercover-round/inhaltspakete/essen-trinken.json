@@ -1,0 +1,1156 @@
+{
+  "pack": "essen-trinken",
+  "name": "Essen & Trinken",
+  "language": "de",
+  "reviewed": true,
+  "pairs": [
+    {
+      "id": "uc-et-0001",
+      "civilian": "Kaffee",
+      "undercover": "Tee",
+      "difficulty": "leicht",
+      "likelyHints": [
+        "heiß",
+        "Tasse",
+        "Frühstück"
+      ]
+    },
+    {
+      "id": "uc-et-0002",
+      "civilian": "Bier",
+      "undercover": "Wein",
+      "difficulty": "leicht",
+      "likelyHints": [
+        "Alkohol",
+        "Glas",
+        "Feierabend"
+      ]
+    },
+    {
+      "id": "uc-et-0003",
+      "civilian": "Butter",
+      "undercover": "Margarine",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Brot",
+        "Kühlschrank",
+        "streichen"
+      ]
+    },
+    {
+      "id": "uc-et-0004",
+      "civilian": "Pizza",
+      "undercover": "Flammkuchen",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Ofen",
+        "Teig",
+        "knusprig"
+      ]
+    },
+    {
+      "id": "uc-et-0005",
+      "civilian": "Nudeln",
+      "undercover": "Reis",
+      "difficulty": "leicht",
+      "likelyHints": [
+        "Beilage",
+        "kochen",
+        "Soße"
+      ]
+    },
+    {
+      "id": "uc-et-0006",
+      "civilian": "Ketchup",
+      "undercover": "Senf",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Bratwurst",
+        "Tube",
+        "Grillen"
+      ]
+    },
+    {
+      "id": "uc-et-0007",
+      "civilian": "Apfel",
+      "undercover": "Birne",
+      "difficulty": "leicht",
+      "likelyHints": [
+        "Obst",
+        "Baum",
+        "Kerngehäuse"
+      ]
+    },
+    {
+      "id": "uc-et-0008",
+      "civilian": "Orange",
+      "undercover": "Mandarine",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "schälen",
+        "Zitrusfrucht",
+        "Winter"
+      ]
+    },
+    {
+      "id": "uc-et-0009",
+      "civilian": "Zitrone",
+      "undercover": "Limette",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "sauer",
+        "Cocktail",
+        "Saft"
+      ]
+    },
+    {
+      "id": "uc-et-0010",
+      "civilian": "Erdbeere",
+      "undercover": "Himbeere",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "rot",
+        "Marmelade",
+        "Sommer"
+      ]
+    },
+    {
+      "id": "uc-et-0011",
+      "civilian": "Kirsche",
+      "undercover": "Pflaume",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Kern",
+        "Kuchen",
+        "Baum"
+      ]
+    },
+    {
+      "id": "uc-et-0012",
+      "civilian": "Banane",
+      "undercover": "Mango",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "gelb",
+        "tropisch",
+        "Smoothie"
+      ]
+    },
+    {
+      "id": "uc-et-0013",
+      "civilian": "Gurke",
+      "undercover": "Zucchini",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "grün",
+        "länglich",
+        "Gemüse"
+      ]
+    },
+    {
+      "id": "uc-et-0014",
+      "civilian": "Kürbis",
+      "undercover": "Süßkartoffel",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "orange",
+        "Ofen",
+        "Suppe"
+      ]
+    },
+    {
+      "id": "uc-et-0015",
+      "civilian": "Tomate",
+      "undercover": "Paprika",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "rot",
+        "Salat",
+        "Gemüse"
+      ]
+    },
+    {
+      "id": "uc-et-0016",
+      "civilian": "Zwiebel",
+      "undercover": "Knoblauch",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Küche",
+        "Geruch",
+        "schälen"
+      ]
+    },
+    {
+      "id": "uc-et-0017",
+      "civilian": "Karotte",
+      "undercover": "Pastinake",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Wurzel",
+        "Suppe",
+        "Gemüse"
+      ]
+    },
+    {
+      "id": "uc-et-0018",
+      "civilian": "Brokkoli",
+      "undercover": "Blumenkohl",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Röschen",
+        "dünsten",
+        "Kohl"
+      ]
+    },
+    {
+      "id": "uc-et-0019",
+      "civilian": "Salat",
+      "undercover": "Spinat",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "grün",
+        "Blätter",
+        "gesund"
+      ]
+    },
+    {
+      "id": "uc-et-0020",
+      "civilian": "Spaghetti",
+      "undercover": "Lasagne",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "italienisch",
+        "Bolognese",
+        "Nudeln"
+      ]
+    },
+    {
+      "id": "uc-et-0021",
+      "civilian": "Burger",
+      "undercover": "Döner",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Fleisch",
+        "Brot",
+        "Imbiss"
+      ]
+    },
+    {
+      "id": "uc-et-0022",
+      "civilian": "Pommes",
+      "undercover": "Kroketten",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Kartoffel",
+        "frittiert",
+        "Beilage"
+      ]
+    },
+    {
+      "id": "uc-et-0023",
+      "civilian": "Currywurst",
+      "undercover": "Bratwurst",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Imbiss",
+        "Wurst",
+        "Pommes"
+      ]
+    },
+    {
+      "id": "uc-et-0024",
+      "civilian": "Schnitzel",
+      "undercover": "Frikadelle",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Fleisch",
+        "braten",
+        "Pfanne"
+      ]
+    },
+    {
+      "id": "uc-et-0025",
+      "civilian": "Sushi",
+      "undercover": "Ramen",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "japanisch",
+        "Stäbchen",
+        "Restaurant"
+      ]
+    },
+    {
+      "id": "uc-et-0026",
+      "civilian": "Croissant",
+      "undercover": "Brezel",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Bäcker",
+        "gebacken",
+        "Butter"
+      ]
+    },
+    {
+      "id": "uc-et-0027",
+      "civilian": "Brötchen",
+      "undercover": "Toast",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Frühstück",
+        "Marmelade",
+        "Weizen"
+      ]
+    },
+    {
+      "id": "uc-et-0028",
+      "civilian": "Müsli",
+      "undercover": "Cornflakes",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Schüssel",
+        "Milch",
+        "Frühstück"
+      ]
+    },
+    {
+      "id": "uc-et-0029",
+      "civilian": "Joghurt",
+      "undercover": "Quark",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Milchprodukt",
+        "Becher",
+        "Löffel"
+      ]
+    },
+    {
+      "id": "uc-et-0030",
+      "civilian": "Sahne",
+      "undercover": "Schmand",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Becher",
+        "kochen",
+        "Kühlschrank"
+      ]
+    },
+    {
+      "id": "uc-et-0031",
+      "civilian": "Käse",
+      "undercover": "Wurst",
+      "difficulty": "leicht",
+      "likelyHints": [
+        "Aufschnitt",
+        "Brot",
+        "Theke"
+      ]
+    },
+    {
+      "id": "uc-et-0032",
+      "civilian": "Gouda",
+      "undercover": "Emmentaler",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Käse",
+        "Scheiben",
+        "gelb"
+      ]
+    },
+    {
+      "id": "uc-et-0033",
+      "civilian": "Mozzarella",
+      "undercover": "Feta",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Salat",
+        "weiß",
+        "Käse"
+      ]
+    },
+    {
+      "id": "uc-et-0034",
+      "civilian": "Honig",
+      "undercover": "Marmelade",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "süß",
+        "Glas",
+        "Brot"
+      ]
+    },
+    {
+      "id": "uc-et-0035",
+      "civilian": "Schokolade",
+      "undercover": "Gummibärchen",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "süß",
+        "naschen",
+        "Kinder"
+      ]
+    },
+    {
+      "id": "uc-et-0036",
+      "civilian": "Chips",
+      "undercover": "Flips",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Tüte",
+        "salzig",
+        "Fernsehabend"
+      ]
+    },
+    {
+      "id": "uc-et-0037",
+      "civilian": "Popcorn",
+      "undercover": "Nachos",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Kino",
+        "Snack",
+        "salzig"
+      ]
+    },
+    {
+      "id": "uc-et-0038",
+      "civilian": "Eis",
+      "undercover": "Pudding",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Dessert",
+        "Löffel",
+        "süß"
+      ]
+    },
+    {
+      "id": "uc-et-0039",
+      "civilian": "Kuchen",
+      "undercover": "Torte",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Geburtstag",
+        "Kaffee",
+        "backen"
+      ]
+    },
+    {
+      "id": "uc-et-0040",
+      "civilian": "Muffin",
+      "undercover": "Cupcake",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "klein",
+        "Förmchen",
+        "süß"
+      ]
+    },
+    {
+      "id": "uc-et-0041",
+      "civilian": "Waffel",
+      "undercover": "Pfannkuchen",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Teig",
+        "Puderzucker",
+        "süß"
+      ]
+    },
+    {
+      "id": "uc-et-0042",
+      "civilian": "Keks",
+      "undercover": "Plätzchen",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "backen",
+        "Dose",
+        "Weihnachten"
+      ]
+    },
+    {
+      "id": "uc-et-0043",
+      "civilian": "Lebkuchen",
+      "undercover": "Spekulatius",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Weihnachten",
+        "Gewürze",
+        "Gebäck"
+      ]
+    },
+    {
+      "id": "uc-et-0044",
+      "civilian": "Stollen",
+      "undercover": "Panettone",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Weihnachten",
+        "Rosinen",
+        "Hefeteig"
+      ],
+      "note": "Behalten: Panettone ist im Supermarkt zur Weihnachtszeit verbreitet."
+    },
+    {
+      "id": "uc-et-0045",
+      "civilian": "Mineralwasser",
+      "undercover": "Leitungswasser",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "trinken",
+        "Glas",
+        "Durst"
+      ]
+    },
+    {
+      "id": "uc-et-0046",
+      "civilian": "Cola",
+      "undercover": "Limo",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Zucker",
+        "Kohlensäure",
+        "Flasche"
+      ]
+    },
+    {
+      "id": "uc-et-0047",
+      "civilian": "Apfelsaft",
+      "undercover": "Orangensaft",
+      "difficulty": "leicht",
+      "likelyHints": [
+        "Saft",
+        "Glas",
+        "Frühstück"
+      ]
+    },
+    {
+      "id": "uc-et-0048",
+      "civilian": "Sekt",
+      "undercover": "Champagner",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "anstoßen",
+        "prickelnd",
+        "Silvester"
+      ]
+    },
+    {
+      "id": "uc-et-0049",
+      "civilian": "Whisky",
+      "undercover": "Rum",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Spirituose",
+        "Fass",
+        "Bar"
+      ]
+    },
+    {
+      "id": "uc-et-0050",
+      "civilian": "Gin",
+      "undercover": "Wodka",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "klar",
+        "Cocktail",
+        "Spirituose"
+      ]
+    },
+    {
+      "id": "uc-et-0051",
+      "civilian": "Glühwein",
+      "undercover": "Punsch",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Weihnachtsmarkt",
+        "heiß",
+        "Tasse"
+      ]
+    },
+    {
+      "id": "uc-et-0052",
+      "civilian": "Cappuccino",
+      "undercover": "Latte macchiato",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Milchschaum",
+        "Café",
+        "Espresso"
+      ]
+    },
+    {
+      "id": "uc-et-0053",
+      "civilian": "Kakao",
+      "undercover": "Milchkaffee",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "heiß",
+        "Milch",
+        "Tasse"
+      ]
+    },
+    {
+      "id": "uc-et-0054",
+      "civilian": "Smoothie",
+      "undercover": "Milchshake",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Strohhalm",
+        "Mixer",
+        "kalt"
+      ]
+    },
+    {
+      "id": "uc-et-0055",
+      "civilian": "Suppe",
+      "undercover": "Eintopf",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Löffel",
+        "Teller",
+        "wärmend"
+      ]
+    },
+    {
+      "id": "uc-et-0056",
+      "civilian": "Gulasch",
+      "undercover": "Chili con Carne",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Fleisch",
+        "scharf",
+        "Topf"
+      ]
+    },
+    {
+      "id": "uc-et-0057",
+      "civilian": "Kartoffelsalat",
+      "undercover": "Nudelsalat",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Grillparty",
+        "Mayonnaise",
+        "Schüssel"
+      ]
+    },
+    {
+      "id": "uc-et-0058",
+      "civilian": "Rührei",
+      "undercover": "Spiegelei",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Pfanne",
+        "Frühstück",
+        "Eier"
+      ]
+    },
+    {
+      "id": "uc-et-0059",
+      "civilian": "Pfeffer",
+      "undercover": "Salz",
+      "difficulty": "leicht",
+      "likelyHints": [
+        "Gewürz",
+        "Streuer",
+        "Tisch"
+      ]
+    },
+    {
+      "id": "uc-et-0060",
+      "civilian": "Zucker",
+      "undercover": "Mehl",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "weiß",
+        "backen",
+        "Tüte"
+      ]
+    },
+    {
+      "id": "uc-et-0061",
+      "civilian": "Basilikum",
+      "undercover": "Petersilie",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Kräuter",
+        "grün",
+        "Topf"
+      ]
+    },
+    {
+      "id": "uc-et-0062",
+      "civilian": "Zimt",
+      "undercover": "Vanille",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Gewürz",
+        "Duft",
+        "backen"
+      ]
+    },
+    {
+      "id": "uc-et-0063",
+      "civilian": "Öl",
+      "undercover": "Essig",
+      "difficulty": "leicht",
+      "likelyHints": [
+        "Salat",
+        "Flasche",
+        "Dressing"
+      ]
+    },
+    {
+      "id": "uc-et-0064",
+      "civilian": "Lachs",
+      "undercover": "Thunfisch",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Fisch",
+        "Sushi",
+        "Meer"
+      ]
+    },
+    {
+      "id": "uc-et-0065",
+      "civilian": "Garnelen",
+      "undercover": "Muscheln",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Meeresfrüchte",
+        "Urlaub",
+        "Knoblauch"
+      ]
+    },
+    {
+      "id": "uc-et-0066",
+      "civilian": "Hähnchen",
+      "undercover": "Pute",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Geflügel",
+        "Brust",
+        "Ofen"
+      ]
+    },
+    {
+      "id": "uc-et-0067",
+      "civilian": "Steak",
+      "undercover": "Kotelett",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Fleisch",
+        "Grill",
+        "Pfanne"
+      ]
+    },
+    {
+      "id": "uc-et-0068",
+      "civilian": "Salami",
+      "undercover": "Schinken",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Pizza",
+        "Aufschnitt",
+        "Scheiben"
+      ]
+    },
+    {
+      "id": "uc-et-0069",
+      "civilian": "Leberwurst",
+      "undercover": "Teewurst",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Streichwurst",
+        "Brot",
+        "Aufschnitt"
+      ]
+    },
+    {
+      "id": "uc-et-0070",
+      "civilian": "Weißwurst",
+      "undercover": "Wiener Würstchen",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Würstchen",
+        "heißes Wasser",
+        "Senf"
+      ]
+    },
+    {
+      "id": "uc-et-0071",
+      "civilian": "Sauerkraut",
+      "undercover": "Rotkohl",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Kohl",
+        "Beilage",
+        "Braten"
+      ]
+    },
+    {
+      "id": "uc-et-0072",
+      "civilian": "Knödel",
+      "undercover": "Spätzle",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Beilage",
+        "Soße",
+        "Süddeutschland"
+      ]
+    },
+    {
+      "id": "uc-et-0073",
+      "civilian": "Maultaschen",
+      "undercover": "Ravioli",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "gefüllt",
+        "Teigtaschen",
+        "Brühe"
+      ]
+    },
+    {
+      "id": "uc-et-0074",
+      "civilian": "Kartoffelpuffer",
+      "undercover": "Rösti",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Kartoffel",
+        "Pfanne",
+        "knusprig"
+      ]
+    },
+    {
+      "id": "uc-et-0075",
+      "civilian": "Apfelstrudel",
+      "undercover": "Apfelkuchen",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Äpfel",
+        "Zimt",
+        "Dessert"
+      ]
+    },
+    {
+      "id": "uc-et-0076",
+      "civilian": "Tiramisu",
+      "undercover": "Panna cotta",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "italienisch",
+        "Dessert",
+        "cremig"
+      ]
+    },
+    {
+      "id": "uc-et-0077",
+      "civilian": "Donut",
+      "undercover": "Berliner",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "frittiert",
+        "Zucker",
+        "Bäcker"
+      ],
+      "note": "Behalten: Wer „Krapfen“ sagt, kennt das Gebäck trotzdem."
+    },
+    {
+      "id": "uc-et-0078",
+      "civilian": "Taco",
+      "undercover": "Burrito",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "mexikanisch",
+        "Tortilla",
+        "scharf"
+      ]
+    },
+    {
+      "id": "uc-et-0079",
+      "civilian": "Risotto",
+      "undercover": "Paella",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Reis",
+        "Safran",
+        "Urlaub"
+      ]
+    },
+    {
+      "id": "uc-et-0080",
+      "civilian": "Ananas",
+      "undercover": "Kokosnuss",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "tropisch",
+        "Cocktail",
+        "Piña Colada"
+      ]
+    },
+    {
+      "id": "uc-et-0081",
+      "civilian": "Wassermelone",
+      "undercover": "Honigmelone",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Sommer",
+        "saftig",
+        "Scheiben"
+      ]
+    },
+    {
+      "id": "uc-et-0082",
+      "civilian": "Trauben",
+      "undercover": "Rosinen",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "klein",
+        "süß",
+        "Snack"
+      ]
+    },
+    {
+      "id": "uc-et-0083",
+      "civilian": "Walnuss",
+      "undercover": "Haselnuss",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Nuss",
+        "knacken",
+        "Herbst"
+      ]
+    },
+    {
+      "id": "uc-et-0084",
+      "civilian": "Erdnuss",
+      "undercover": "Cashew",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Snack",
+        "salzig",
+        "Nuss"
+      ]
+    },
+    {
+      "id": "uc-et-0085",
+      "civilian": "Avocado",
+      "undercover": "Kiwi",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "grün",
+        "halbieren",
+        "Löffel"
+      ]
+    },
+    {
+      "id": "uc-et-0086",
+      "civilian": "Champignon",
+      "undercover": "Steinpilz",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Pilz",
+        "Wald",
+        "Pfanne"
+      ]
+    },
+    {
+      "id": "uc-et-0087",
+      "civilian": "Bohnen",
+      "undercover": "Erbsen",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "grün",
+        "Hülsenfrucht",
+        "Dose"
+      ]
+    },
+    {
+      "id": "uc-et-0088",
+      "civilian": "Linsen",
+      "undercover": "Kichererbsen",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Hülsenfrucht",
+        "Curry",
+        "getrocknet"
+      ]
+    },
+    {
+      "id": "uc-et-0089",
+      "civilian": "Fondue",
+      "undercover": "Raclette",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Käse",
+        "Silvester",
+        "Schweiz"
+      ]
+    },
+    {
+      "id": "uc-et-0090",
+      "civilian": "Frühstück",
+      "undercover": "Brunch",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Eier",
+        "Sonntag",
+        "Kaffee"
+      ]
+    },
+    {
+      "id": "uc-et-0091",
+      "civilian": "Mittagessen",
+      "undercover": "Abendessen",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Mahlzeit",
+        "Familie",
+        "Tisch"
+      ]
+    },
+    {
+      "id": "uc-et-0092",
+      "civilian": "Kaugummi",
+      "undercover": "Bonbon",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Süßigkeit",
+        "Mund",
+        "Papier"
+      ]
+    },
+    {
+      "id": "uc-et-0093",
+      "civilian": "Lolli",
+      "undercover": "Zuckerwatte",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Jahrmarkt",
+        "Stiel",
+        "süß"
+      ]
+    },
+    {
+      "id": "uc-et-0094",
+      "civilian": "Marzipan",
+      "undercover": "Nougat",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Weihnachten",
+        "Praline",
+        "süß"
+      ]
+    },
+    {
+      "id": "uc-et-0095",
+      "civilian": "Lakritz",
+      "undercover": "Weingummi",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Tüte",
+        "kauen",
+        "Süßigkeit"
+      ]
+    },
+    {
+      "id": "uc-et-0096",
+      "civilian": "Mayonnaise",
+      "undercover": "Remoulade",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Pommes",
+        "Soße",
+        "Fischbrötchen"
+      ]
+    },
+    {
+      "id": "uc-et-0097",
+      "civilian": "Pesto",
+      "undercover": "Tomatensoße",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Nudeln",
+        "Glas",
+        "italienisch"
+      ]
+    },
+    {
+      "id": "uc-et-0098",
+      "civilian": "Tabasco",
+      "undercover": "Sriracha",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "scharf",
+        "Flasche",
+        "rot"
+      ],
+      "note": "Behalten: beide als Soßen allgemein bekannt."
+    },
+    {
+      "id": "uc-et-0099",
+      "civilian": "Pfefferminztee",
+      "undercover": "Kamillentee",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Tee",
+        "Beutel",
+        "Erkältung"
+      ]
+    },
+    {
+      "id": "uc-et-0100",
+      "civilian": "Eistee",
+      "undercover": "Apfelschorle",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "kalt",
+        "Sommer",
+        "Flasche"
+      ]
+    },
+    {
+      "id": "uc-et-0101",
+      "civilian": "Bratkartoffeln",
+      "undercover": "Kartoffelgratin",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Kartoffel",
+        "Beilage",
+        "Zwiebeln"
+      ]
+    },
+    {
+      "id": "uc-et-0102",
+      "civilian": "Gyros",
+      "undercover": "Kebab",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Fleisch",
+        "Spieß",
+        "Zaziki"
+      ]
+    },
+    {
+      "id": "uc-et-0103",
+      "civilian": "Hering",
+      "undercover": "Sardine",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Fisch",
+        "Dose",
+        "salzig"
+      ]
+    },
+    {
+      "id": "uc-et-0104",
+      "civilian": "Pistazie",
+      "undercover": "Mandel",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Nuss",
+        "Eis",
+        "knabbern"
+      ],
+      "note": "Hinweis „grün“ durch „Eis“ ersetzt."
+    }
+  ]
+}

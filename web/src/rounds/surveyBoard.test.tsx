@@ -188,7 +188,7 @@ describe('surveyBoard', () => {
       phase: 'LOBBY',
       serverTime: 0,
       maxPlayers: 12,
-      look: 'primetime',
+      look: 'pixel',
       match: null,
       roundTypes: [
         {
@@ -197,6 +197,7 @@ describe('surveyBoard', () => {
           defaultSettings: defaults,
           settingsChoices: choices,
           offered: true,
+          notOfferedReason: null,
         },
       ],
       playlist: [{ roundType: 'surveyBoard', settings: defaults, multiplier: 1 }],

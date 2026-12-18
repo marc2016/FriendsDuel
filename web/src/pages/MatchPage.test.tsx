@@ -29,6 +29,13 @@ vi.mock('@/rounds/roundTypes', async (importOriginal) => {
         SpectatorView: () => null,
         answerField: { placeholder: 'Name der Kathedrale', maxLength: 80 },
       },
+      numberRound: {
+        summary: () => '',
+        SettingsFields: () => null,
+        PhoneView: () => null,
+        SpectatorView: () => null,
+        answerField: { placeholder: 'Deine Schätzung', maxLength: 13, kind: 'number' },
+      },
     },
   }
 })
@@ -39,7 +46,7 @@ const roomInRound: RoomView = {
   phase: 'ROUND',
   serverTime: 1_000_000,
   maxPlayers: 12,
-  look: 'primetime',
+  look: 'pixel',
   playlist: [
     { roundType: 'testRound', settings: { points: 10 }, multiplier: 1 },
     { roundType: 'testRound', settings: { points: 30 }, multiplier: 2 },
@@ -51,6 +58,7 @@ const roomInRound: RoomView = {
       defaultSettings: { points: 10 },
       settingsChoices: null,
       offered: true,
+      notOfferedReason: null,
     },
   ],
   teams: [
@@ -238,6 +246,39 @@ describe('MatchPage', () => {
     renderMatch({ room: seenBy(withAllowedActions(annaMayAnswer, []), 'Ben') })
 
     expect(screen.queryByRole('textbox', { name: 'Antwort' })).toBeNull()
+  })
+
+  it('offers a number field when the round type asks for one and sends the digits', async () => {
+    const user = userEvent.setup()
+    const onAct = vi.fn()
+    const room = seenBy(
+      withAllowedActions(
+        withRound({
+          roundType: 'numberRound',
+          atTurn: ['Anna'],
+          everyoneAtTurn: false,
+          content: {},
+        }),
+        ['ANSWER'],
+      ),
+      'Anna',
+    )
+    renderMatch({ room, onAct })
+    const field = screen.getByRole('textbox', { name: 'Antwort' })
+    expect(field).toHaveAttribute('inputmode', 'numeric')
+    expect(field).toHaveAttribute('placeholder', 'Deine Schätzung')
+
+    await user.type(field, '2400000')
+    expect(field).toHaveValue('2.400.000')
+    await user.click(screen.getByRole('button', { name: 'Abschicken' }))
+
+    expect(onAct).toHaveBeenCalledExactlyOnceWith('ANSWER', { text: '2400000' })
+  })
+
+  it('keeps a text field for a round type that asks for none', () => {
+    renderMatch({ room: annaMayAnswer() })
+
+    expect(screen.getByRole('textbox', { name: 'Antwort' })).not.toHaveAttribute('inputmode')
   })
 
   it('sends the typed answer as an action in the round', async () => {
@@ -428,7 +469,15 @@ describe('MatchPage', () => {
 
   it('keeps the remaining time where it stood when the game was paused', () => {
     renderMatch({
-      room: withMatch({ pause: { since: 1_003_000, missingTeams: [], forMissingTeam: false } }),
+      room: withMatch({
+        pause: {
+          since: 1_003_000,
+          missingTeams: [],
+          forMissingTeam: false,
+          intro: false,
+          introEndsAt: null,
+        },
+      }),
     })
 
     expect(screen.getByRole('timer', { name: 'Restzeit' })).toHaveTextContent('12 s')
@@ -441,7 +490,13 @@ describe('MatchPage', () => {
         ...paused,
         match: {
           ...paused.match!,
-          pause: { since: 1_003_000, missingTeams: [], forMissingTeam: false },
+          pause: {
+            since: 1_003_000,
+            missingTeams: [],
+            forMissingTeam: false,
+            intro: false,
+            introEndsAt: null,
+          },
         },
       },
     })
@@ -451,7 +506,15 @@ describe('MatchPage', () => {
 
   it('tells every player that the game is paused', () => {
     renderMatch({
-      room: withMatch({ pause: { since: 1_003_000, missingTeams: [], forMissingTeam: false } }),
+      room: withMatch({
+        pause: {
+          since: 1_003_000,
+          missingTeams: [],
+          forMissingTeam: false,
+          intro: false,
+          introEndsAt: null,
+        },
+      }),
     })
 
     expect(screen.getByRole('status')).toHaveTextContent('Das Spiel ist angehalten.')
@@ -460,7 +523,13 @@ describe('MatchPage', () => {
   it('names a team that went missing while the game was paused for another reason', () => {
     renderMatch({
       room: withMatch({
-        pause: { since: 1_003_000, missingTeams: ['BLUE'], forMissingTeam: false },
+        pause: {
+          since: 1_003_000,
+          missingTeams: ['BLUE'],
+          forMissingTeam: false,
+          intro: false,
+          introEndsAt: null,
+        },
       }),
     })
 
@@ -472,7 +541,13 @@ describe('MatchPage', () => {
   it('tells every player that the game is paused because a team is missing', () => {
     renderMatch({
       room: withMatch({
-        pause: { since: 1_003_000, missingTeams: ['BLUE'], forMissingTeam: true },
+        pause: {
+          since: 1_003_000,
+          missingTeams: ['BLUE'],
+          forMissingTeam: true,
+          intro: false,
+          introEndsAt: null,
+        },
       }),
     })
 
@@ -526,7 +601,13 @@ describe('MatchPage', () => {
   it('names both teams in the plural when both are missing', () => {
     renderMatch({
       room: withMatch({
-        pause: { since: 1_003_000, missingTeams: ['RED', 'BLUE'], forMissingTeam: true },
+        pause: {
+          since: 1_003_000,
+          missingTeams: ['RED', 'BLUE'],
+          forMissingTeam: true,
+          intro: false,
+          introEndsAt: null,
+        },
       }),
     })
 

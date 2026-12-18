@@ -119,6 +119,46 @@ describe('TeamPodium', () => {
     },
   )
 
+  it.each([
+    [7, 1],
+    [120, 3],
+    [99999, 5],
+    [-12345, 6],
+  ])(
+    'tells the desk that a score of %i takes %i characters, so the look can fit it',
+    (points, characters) => {
+      render(
+        <TeamPodium
+          team={red(player('Anna'))}
+          size="tv"
+          score={{ team: 'RED', name: 'Rot', points }}
+        />,
+      )
+
+      expect(screen.getByTestId('podium-score')).toHaveStyle({
+        '--score-characters': String(characters),
+      })
+    },
+  )
+
+  it('makes room for the longer of the counted and the final score while the points count', () => {
+    render(
+      <PreviousScoresContext value={{ RED: 1000 }}>
+        <ShowMomentsContext
+          value={[{ id: 1, moment: { type: 'scoreChanged', team: 'RED', points: 5 } }]}
+        >
+          <TeamPodium
+            team={red(player('Anna'))}
+            size="tv"
+            score={{ team: 'RED', name: 'Rot', points: 5 }}
+          />
+        </ShowMomentsContext>
+      </PreviousScoresContext>,
+    )
+
+    expect(screen.getByTestId('podium-score')).toHaveStyle({ '--score-characters': '4' })
+  })
+
   it('names its team, so that the look can colour the desk and a shining name', () => {
     render(<TeamPodium team={red(player('Anna'))} size="tv" />)
 
@@ -166,4 +206,57 @@ describe('TeamPodium', () => {
 
     expect(screen.getByRole('region', { name: 'Team Rot' })).toHaveTextContent('Noch keine Spieler')
   })
+  it('names its full nickname on the seat, should two lines not hold it', () => {
+    render(<TeamPodium team={red(player('Maximilian-Alexander'))} size="compact" />)
+
+    expect(within(seatOf('Maximilian-Alexander')).getByTestId('nickname')).toHaveAttribute(
+      'title',
+      'Maximilian-Alexander',
+    )
+  })
+  it.each([
+    ['compact', 2, '8', '4'],
+    ['compact', 4, '8', '4'],
+    ['compact', 5, '8', '8'],
+    ['compact', 11, '11', '11'],
+    ['hero', 2, '3', '3'],
+    ['tv', 2, '2', '2'],
+  ] as const)(
+    'gives nickname and badges on a %s podium with %i players the room of one of %s figures or one of %s texts per row',
+    (size, players, figures, texts) => {
+      const nicknames = Array.from({ length: players }, (_, place) => `Spieler ${place + 1}`)
+
+      render(
+        <TeamPodium team={red(...nicknames.map((nickname) => player(nickname)))} size={size} />,
+      )
+
+      expect(screen.getByRole('list')).toHaveStyle({
+        '--figures-per-row': figures,
+        '--text-per-row': texts,
+      })
+    },
+  )
+  it.each(['hero', 'compact', 'tv'] as const)(
+    'marks the room admin and an absent player on a %s podium with their text or a symbol that screen readers skip for the same text, but the own figure always with the text "Du"',
+    (size) => {
+      render(
+        <TeamPodium
+          team={red(
+            player('Anna', { admin: true, self: true }),
+            player('Cleo', { connected: false }),
+          )}
+          size={size}
+        />,
+      )
+
+      const [own, admin] = within(seatOf('Anna')).getAllByTestId('badge')
+      expect(own).toHaveTextContent(/^Du$/)
+      expect(within(own).queryByTestId('badge-symbol')).toBeNull()
+      expect(admin).toHaveTextContent(/^Raum-Admin$/)
+      expect(within(admin).getByTestId('badge-symbol')).toHaveAttribute('aria-hidden', 'true')
+      const absent = within(seatOf('Cleo')).getByTestId('badge')
+      expect(absent).toHaveTextContent(/^Abwesend$/)
+      expect(within(absent).getByTestId('badge-symbol')).toHaveAttribute('aria-hidden', 'true')
+    },
+  )
 })

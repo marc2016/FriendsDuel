@@ -124,7 +124,7 @@ Jeder Spieler kann „Fertig“ melden. Haben alle teilnehmenden, nicht entfernt
 | `TimeUp` | `Checking` | Offene Abstimmungen entscheiden, endgültig werten, Punkte addieren, `Showing` für 8 Sekunden ab `at`, Effekt `scored`. |
 | `TimeUp` | `Showing` | Nächster Durchgang mit neuem Buchstaben und `secondsToWrite` ab `at`, nach dem letzten `Over`. |
 | `PlayerLeft` | `Writing` | Spieler als entfernt merken, seinen Zettel verwerfen. |
-| `PlayerLeft` | `Checking` | Spieler als entfernt merken, seine Felder und Stimmen verwerfen, Abstimmungen über seine Felder beenden, neu werten, prüfen, ob `Checking` endet. |
+| `PlayerLeft` | `Checking` | Spieler als entfernt merken, seine Felder und Stimmen verwerfen, Abstimmungen über seine Felder beenden, eine Anzweiflung ohne verbliebene Stimme beenden (das Feld ist wieder unbekannt), neu werten, prüfen, ob `Checking` endet. |
 | `PlayerLeft` | `Showing` | Spieler als entfernt merken. Ergebnis des Durchgangs bleibt. |
 | `WakeUp` | jede | Keine Änderung. |
 | jedes | `Over` | Keine Änderung. |

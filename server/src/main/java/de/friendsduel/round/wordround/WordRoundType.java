@@ -8,6 +8,7 @@ import de.friendsduel.round.RoundEffect;
 import de.friendsduel.round.RoundEffect.ForEveryone;
 import de.friendsduel.round.RoundEvent;
 import de.friendsduel.round.RoundEvent.PlayerActed;
+import de.friendsduel.round.RoundEvent.PlayerLeft;
 import de.friendsduel.round.RoundEvent.TimeUp;
 import de.friendsduel.round.RoundInput;
 import de.friendsduel.round.RoundStart;
@@ -135,6 +136,7 @@ class WordRoundType implements RoundType<WordRoundSettings, WordRound> {
         0,
         phase,
         List.of(),
+        Set.of(),
         Map.of(Team.RED, 0, Team.BLUE, 0));
   }
 
@@ -172,6 +174,9 @@ class WordRoundType implements RoundType<WordRoundSettings, WordRound> {
               state.isLastTurn()
                   ? state.in(new Over())
                   : state.next(writingFrom(timeUp.at(), state.settings())));
+      case PlayerLeft left when state.phase() instanceof Checking checking ->
+          leftWhileChecking(state.without(left.player()), checking.without(left.player()), left);
+      case PlayerLeft left -> RoundStep.withoutEffects(state.without(left.player()));
       default -> RoundStep.withoutEffects(state);
     };
   }
@@ -196,6 +201,12 @@ class WordRoundType implements RoundType<WordRoundSettings, WordRound> {
                 List.of(),
                 Set.of())),
         List.of(new ForEveryone(new WordRoundRevealed(state.letter()))));
+  }
+
+  private static RoundStep<WordRound> leftWhileChecking(
+      WordRound state, Checking checking, PlayerLeft left) {
+    Decided decided = decided(state, checking, false);
+    return endingCheckingIfOver(state, decided.checking(), decided.effects(), left.at());
   }
 
   private static RoundStep<WordRound> voted(WordRound state, Checking checking, PlayerActed acted) {
@@ -229,7 +240,8 @@ class WordRoundType implements RoundType<WordRoundSettings, WordRound> {
   private static RoundStep<WordRound> scored(WordRound state, Checking checking, Instant at) {
     Decided decided = decided(state, checking, true);
     Checking checked = decided.checking();
-    Map<Team, Integer> turnPoints = WordScoring.teamPoints(checked.cells(), state.teams());
+    Map<Team, Integer> turnPoints =
+        WordScoring.teamPoints(checked.cells(), state.participatingTeams());
     return new RoundStep<>(
         state
             .scoring(turnPoints)

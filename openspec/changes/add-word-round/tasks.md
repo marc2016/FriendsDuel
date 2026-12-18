@@ -25,12 +25,12 @@
 
 ## 4. Der Raum-Admin stellt Durchgänge, Kategorien, Paket und Zeiten je Eintrag ein
 
-- [ ] 4.1 Die Einstellungen werden mit Grenzen und deutschen Meldungen geprüft, ein unbekanntes Paket wird abgelehnt, das Formular bietet „Alle Pakete“ und die Pakete des Katalogs, und die Kurzbeschreibung zeigt die Werte (Spec „Einstellungen von Stadt, Land, Fluss“; design.md, Entscheidungen 1 und 7). Prüfbar an den Szenarien als Server-Tests und an einem Komponententest von `SettingsFields` und `summary`.
+- [x] 4.1 Die Einstellungen werden mit Grenzen und deutschen Meldungen geprüft, ein unbekanntes Paket wird abgelehnt, das Formular bietet „Alle Pakete“ und die Pakete des Katalogs, und die Kurzbeschreibung zeigt die Werte (Spec „Einstellungen von Stadt, Land, Fluss“; design.md, Entscheidungen 1 und 7). Prüfbar an den Szenarien als Server-Tests und an einem Komponententest von `SettingsFields` und `summary`.
 
 ## 5. Die Runde verhält sich bei Anhalten, Entfernen, spätem Beitritt und Neustart wie die anderen Rundentypen
 
-- [ ] 5.1 Im angehaltenen Spiel wird keine Eingabe angenommen und keine Zeit läuft weiter; ein entfernter Spieler zählt mit Feldern, Stimmen und „Fertig“ nicht mehr, Abstimmungen über seine Felder enden, die Wertung wird neu berechnet, und die Prüfzeit endet, wenn danach alle fertig sind; wer später beitritt, spielt ab der nächsten Runde (Spec „Stadt, Land, Fluss im Ablauf des Abends“; design.md, Entscheidung 6). Prüfbar an den Szenarien als Raum-Tests.
-- [ ] 5.2 Eine laufende Runde übersteht einen Neustart mit Durchgang, Buchstabe, Feldern, Abstimmungen, Restzeit und Punkten der Runde (Spec „Laufende Runde übersteht einen Neustart“). Prüfbar an einem Test, der den Zustand mit Jackson speichert, wieder liest und nach dem Fortsetzen mit denselben Werten weiterspielt.
+- [x] 5.1 Im angehaltenen Spiel wird keine Eingabe angenommen und keine Zeit läuft weiter; ein entfernter Spieler zählt mit Feldern, Stimmen und „Fertig“ nicht mehr, Abstimmungen über seine Felder enden, die Wertung wird neu berechnet, und die Prüfzeit endet, wenn danach alle fertig sind; wer später beitritt, spielt ab der nächsten Runde (Spec „Stadt, Land, Fluss im Ablauf des Abends“; design.md, Entscheidung 6). Prüfbar an den Szenarien als Raum-Tests.
+- [x] 5.2 Eine laufende Runde übersteht einen Neustart mit Durchgang, Buchstabe, Feldern, Abstimmungen, Restzeit und Punkten der Runde (Spec „Laufende Runde übersteht einen Neustart“). Prüfbar an einem Test, der den Zustand mit Jackson speichert, wieder liest und nach dem Fortsetzen mit denselben Werten weiterspielt.
 
 ## Workflow follow-up
 

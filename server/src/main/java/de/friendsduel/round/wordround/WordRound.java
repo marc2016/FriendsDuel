@@ -24,22 +24,24 @@ record WordRound(
     int turn,
     WordPhase phase,
     List<Written> written,
+    Set<Nickname> removed,
     Map<Team, Integer> roundPoints) {
 
   WordRound in(WordPhase next) {
-    return new WordRound(settings, teams, categories, letters, turn, next, written, roundPoints);
+    return new WordRound(
+        settings, teams, categories, letters, turn, next, written, removed, roundPoints);
   }
 
   WordRound scoring(Map<Team, Integer> turnPoints) {
     Map<Team, Integer> sum = new EnumMap<>(roundPoints);
     turnPoints.forEach((team, points) -> sum.merge(team, points, Integer::sum));
     return new WordRound(
-        settings, teams, categories, letters, turn, phase, written, Map.copyOf(sum));
+        settings, teams, categories, letters, turn, phase, written, removed, Map.copyOf(sum));
   }
 
   WordRound next(WordPhase writing) {
     return new WordRound(
-        settings, teams, categories, letters, turn + 1, writing, List.of(), roundPoints);
+        settings, teams, categories, letters, turn + 1, writing, List.of(), removed, roundPoints);
   }
 
   boolean isLastTurn() {
@@ -60,6 +62,20 @@ record WordRound(
         phase,
         Stream.concat(written.stream().filter(not(field::isSameFieldAs)), Stream.of(field))
             .toList(),
+        removed,
+        roundPoints);
+  }
+
+  WordRound without(Nickname player) {
+    return new WordRound(
+        settings,
+        teams,
+        categories,
+        letters,
+        turn,
+        phase,
+        written.stream().filter(field -> !field.player().equals(player)).toList(),
+        Stream.concat(removed.stream(), Stream.of(player)).collect(Collectors.toUnmodifiableSet()),
         roundPoints);
   }
 
@@ -71,8 +87,15 @@ record WordRound(
 
   List<Nickname> participants() {
     return Arrays.stream(Team.values())
-        .flatMap(team -> teams.getOrDefault(team, List.of()).stream())
+        .flatMap(team -> participatingTeams().getOrDefault(team, List.of()).stream())
         .toList();
+  }
+
+  Map<Team, List<Nickname>> participatingTeams() {
+    Map<Team, List<Nickname>> participating = new EnumMap<>(Team.class);
+    teams.forEach((team, players) ->
+        participating.put(team, players.stream().filter(not(removed::contains)).toList()));
+    return Map.copyOf(participating);
   }
 
   Set<Nickname> votersOn(Cell cell) {
@@ -98,7 +121,7 @@ record WordRound(
   }
 
   boolean participates(Nickname player) {
-    return teams.values().stream().anyMatch(players -> players.contains(player));
+    return participants().contains(player);
   }
 
   int filledBy(Nickname player) {

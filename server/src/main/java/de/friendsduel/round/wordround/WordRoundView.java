@@ -108,7 +108,8 @@ public record WordRoundView(
 
   private static Map<Team, Integer> turnPointsOf(WordRound round) {
     return switch (round.phase()) {
-      case Checking checking -> WordScoring.teamPoints(checking.cells(), round.teams());
+      case Checking checking ->
+          WordScoring.teamPoints(checking.cells(), round.participatingTeams());
       case Showing showing -> showing.turnPoints();
       case Writing writing -> Map.of();
       case Over over -> Map.of();
@@ -170,7 +171,7 @@ public record WordRoundView(
   private static List<WordRoundPlayer> playersOf(WordRound round) {
     return Arrays.stream(Team.values())
         .flatMap(team ->
-            round.teams().getOrDefault(team, List.of()).stream()
+            round.participatingTeams().getOrDefault(team, List.of()).stream()
                 .map(player ->
                     new WordRoundPlayer(
                         player.value(),

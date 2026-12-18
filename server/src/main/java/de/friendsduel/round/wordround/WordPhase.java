@@ -86,6 +86,36 @@ sealed interface WordPhase {
           Stream.concat(done.stream(), Stream.of(player)).collect(Collectors.toUnmodifiableSet()));
     }
 
+    Checking without(Nickname player) {
+      List<Challenge> open =
+          challenges.stream()
+              .map(challenge -> challenge.withoutVoteOf(player))
+              .filter(challenge -> !challenge.votes().isEmpty())
+              .toList();
+      List<Cell> remaining =
+          cells.stream()
+              .filter(cell -> !cell.player().equals(player))
+              .map(cell -> withoutAbandonedChallenge(cell, open))
+              .toList();
+      return new Checking(
+          timeLimit,
+          remaining,
+          open.stream()
+              .filter(challenge ->
+                  remaining.stream().anyMatch(cell -> cell.number() == challenge.cell()))
+              .toList(),
+          done.stream()
+              .filter(other -> !other.equals(player))
+              .collect(Collectors.toUnmodifiableSet()));
+    }
+
+    private static Cell withoutAbandonedChallenge(Cell cell, List<Challenge> open) {
+      boolean abandoned =
+          cell.status() == CheckStatus.CHALLENGED
+              && open.stream().noneMatch(challenge -> challenge.cell() == cell.number());
+      return abandoned ? cell.checked(CheckStatus.UNKNOWN) : cell;
+    }
+
     boolean isOver(List<Nickname> participants) {
       return done.containsAll(participants)
           && cells.stream().noneMatch(cell -> cell.status() == CheckStatus.CHALLENGED);

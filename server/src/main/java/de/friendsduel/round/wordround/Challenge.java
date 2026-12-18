@@ -10,6 +10,11 @@ record Challenge(int cell, List<Vote> votes) {
     return new Challenge(cell, Stream.concat(votes.stream(), Stream.of(vote)).toList());
   }
 
+  Challenge withoutVoteOf(Nickname player) {
+    return new Challenge(
+        cell, votes.stream().filter(vote -> !vote.voter().equals(player)).toList());
+  }
+
   boolean hasVoteOf(Nickname player) {
     return votes.stream().anyMatch(vote -> vote.voter().equals(player));
   }

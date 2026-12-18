@@ -14,6 +14,7 @@ import de.friendsduel.room.Team;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEffect.ForEveryone;
 import de.friendsduel.round.RoundEvent.PlayerActed;
+import de.friendsduel.round.RoundEvent.PlayerLeft;
 import de.friendsduel.round.RoundEvent.TimeUp;
 import de.friendsduel.round.RoundInput;
 import de.friendsduel.round.RoundStart;
@@ -817,6 +818,143 @@ class WordRoundTypeTest {
         .contains(new TimeLimit(ROUND_START.plusSeconds(120), ROUND_START.plusSeconds(180)));
   }
 
+  @Test
+  void whenDirkIsRemovedWhileWritingHisSheetIsDiscardedAndHeMayNoLongerSuggest() {
+    WordRound round = turnWithB();
+
+    round = left(round, DIRK, 50);
+
+    assertThat(wordRound.allows(round, DIRK, RoundAction.SUGGEST)).isFalse();
+    assertThat(wordRound.viewFor(round, ANNAS_PHONE).players())
+        .extracting(WordRoundPlayer::nickname)
+        .containsExactly("Anna", "Ben", "Carla");
+    assertThat(cellsIn(timeUp(round, 90), LAND))
+        .extracting(WordRoundCell::nickname)
+        .containsExactly("Anna", "Ben", "Carla");
+  }
+
+  @Test
+  void whenDirkIsRemovedWhileCheckingHisFieldsAndTheVoteOnHisBeverEndAndCarlasBonnBrings10() {
+    WordRound round = turnWith("B");
+    round = written(round, ANNA, STADT, "Berlin");
+    round = written(round, BEN, STADT, "Berlin");
+    round = written(round, CARLA, STADT, "Bonn");
+    round = written(round, DIRK, STADT, "Bonn");
+    round = written(round, DIRK, FLUSS, "Bever");
+    round = timeUp(round, 90);
+    round = acted(round, BEN, new RoundInput("nein", bever(round)), 95).state();
+    assertThat(cellsIn(round, STADT))
+        .filteredOn(cell -> cell.nickname().equals("Carla"))
+        .extracting(WordRoundCell::points)
+        .containsExactly(5);
+
+    round = left(round, DIRK, 100);
+
+    WordRoundView view = wordRound.viewFor(round, new Viewer.Spectator());
+    assertThat(view.table())
+        .flatExtracting(WordRoundRow::cells)
+        .extracting(WordRoundCell::nickname)
+        .doesNotContain("Dirk");
+    assertThat(view.table().get(FLUSS).cells()).isEmpty();
+    assertThat(cellsIn(round, STADT))
+        .extracting(WordRoundCell::nickname, WordRoundCell::points)
+        .containsExactly(tuple("Anna", 5), tuple("Ben", 5), tuple("Carla", 10));
+    assertThat(view.turnPoints()).isEqualTo(Map.of(Team.RED, 5, Team.BLUE, 10));
+  }
+
+  @Test
+  void whenDirkIsRemovedHisVoteOnCarlasChallengedBeverNoLongerCounts() {
+    WordRound round = timeUp(written(turnWith("B"), CARLA, FLUSS, "Bever"), 90);
+    int bever = cellsIn(round, FLUSS).getFirst().number();
+    round = acted(round, BEN, new RoundInput("nein", bever), 95).state();
+    round = acted(round, DIRK, new RoundInput("ja", bever), 96).state();
+
+    round = left(round, DIRK, 100);
+
+    assertThat(cellsIn(round, FLUSS))
+        .extracting(WordRoundCell::status, WordRoundCell::valid, WordRoundCell::invalid)
+        .containsExactly(tuple(CheckStatus.CHALLENGED, 0, 1));
+  }
+
+  @Test
+  void whenBenWhoAloneChallengedCarlasBeverIsRemovedTheChallengeEndsAndBeverIsUnknownAgain() {
+    WordRound round = timeUp(written(turnWith("B"), CARLA, FLUSS, "Bever"), 90);
+    int bever = cellsIn(round, FLUSS).getFirst().number();
+    round = acted(round, BEN, new RoundInput("nein", bever), 95).state();
+
+    round = left(round, BEN, 100);
+
+    assertThat(cellsIn(round, FLUSS))
+        .extracting(WordRoundCell::status, WordRoundCell::valid, WordRoundCell::invalid)
+        .containsExactly(tuple(CheckStatus.UNKNOWN, 0, 0));
+  }
+
+  @Test
+  void whenDirkWhoHasNotVotedIsRemovedTheVoteOnCarlasBeverIsDecidedByTheOthers() {
+    WordRound round = timeUp(written(turnWith("B"), CARLA, FLUSS, "Bever"), 90);
+    int bever = cellsIn(round, FLUSS).getFirst().number();
+    round = acted(round, BEN, new RoundInput("nein", bever), 95).state();
+    round = acted(round, ANNA, new RoundInput("nein", bever), 96).state();
+
+    RoundStep<WordRound> step =
+        wordRound.handle(round, new PlayerLeft(DIRK, ROUND_START.plusSeconds(100)));
+
+    assertThat(cellsIn(step.state(), FLUSS))
+        .extracting(WordRoundCell::status, WordRoundCell::points)
+        .containsExactly(tuple(CheckStatus.REJECTED, 0));
+    assertThat(step.effects())
+        .containsExactly(new ForEveryone(new WordRoundDecided(bever, "Carla", false)));
+  }
+
+  @Test
+  void whenEveryoneButDirkIsDoneWithoutOpenVoteRemovingDirkEndsCheckingAtOnce() {
+    WordRound round = checkingWithBever();
+    for (Nickname player : List.of(ANNA, BEN, CARLA)) {
+      round = acted(round, player, FERTIG, 95).state();
+    }
+
+    RoundStep<WordRound> step =
+        wordRound.handle(round, new PlayerLeft(DIRK, ROUND_START.plusSeconds(100)));
+
+    assertThat(wordRound.viewFor(step.state(), ANNAS_PHONE).phase()).isEqualTo("showing");
+    assertThat(wordRound.timeLimit(step.state()))
+        .contains(new TimeLimit(ROUND_START.plusSeconds(100), ROUND_START.plusSeconds(108)));
+    assertThat(step.effects())
+        .containsExactly(new ForEveryone(new WordRoundScored(Map.of(Team.RED, 13, Team.BLUE, 35))));
+  }
+
+  @Test
+  void whenDirkIsRemovedWhileTheTurnScoreIsShownTheScoreStaysAndHeNoLongerPlaysTheNextTurn() {
+    WordRound round = timeUp(timeUp(turnWithB(), 90), 130);
+
+    round = left(round, DIRK, 132);
+
+    WordRoundView showing = wordRound.viewFor(round, ANNAS_PHONE);
+    assertThat(showing.turnPoints()).isEqualTo(Map.of(Team.RED, 13, Team.BLUE, 23));
+    assertThat(showing.table().get(LAND).cells())
+        .extracting(WordRoundCell::nickname)
+        .contains("Dirk");
+    round = timeUp(round, 138);
+    assertThat(wordRound.allows(round, DIRK, RoundAction.SUGGEST)).isFalse();
+    assertThat(wordRound.viewFor(round, ANNAS_PHONE).players())
+        .extracting(WordRoundPlayer::nickname)
+        .containsExactly("Anna", "Ben", "Carla");
+  }
+
+  @Test
+  void aRoundWithARemovedPlayerReadsBackFromJsonAndPlaysOnWithTheSameValues() {
+    WordRound unchallenged = checkingWithBever();
+    WordRound round =
+        acted(unchallenged, BEN, new RoundInput("nein", bever(unchallenged)), 95).state();
+    round = left(round, CARLA, 100);
+
+    WordRound readBack = JSON.readValue(JSON.writeValueAsString(round), wordRound.stateType());
+
+    assertThat(readBack).isEqualTo(round);
+    assertThat(timeUp(readBack, 130)).isEqualTo(timeUp(round, 130));
+    assertThat(wordRound.allows(readBack, CARLA, RoundAction.SUGGEST)).isFalse();
+  }
+
   private int berlinOfAnna(WordRound round) {
     return cellsIn(round, STADT).getFirst().number();
   }
@@ -847,6 +985,10 @@ class WordRoundTypeTest {
 
   private WordRound timeUp(WordRound round, int second) {
     return wordRound.handle(round, new TimeUp(ROUND_START.plusSeconds(second))).state();
+  }
+
+  private WordRound left(WordRound round, Nickname player, int second) {
+    return wordRound.handle(round, new PlayerLeft(player, ROUND_START.plusSeconds(second))).state();
   }
 
   private List<WordRoundCell> cellsIn(WordRound round, int category) {

@@ -17,7 +17,7 @@ export function UndercoverSpectatorView({ content }: SpectatorViewProps) {
   }
   return (
     <div className="relative flex h-full w-full flex-col gap-[2cqmin] overflow-hidden p-[2cqmin]">
-      <p className="text-[2.4cqmin] font-semibold tracking-[0.2em] text-muted-foreground uppercase">
+      <p className="stage-caption text-[3cqmin] font-semibold tracking-[0.2em] text-muted-foreground uppercase">
         Wortpaar {view.passNumber} von {view.passCount}
         {view.clueRound !== null && ` · Hinweisrunde ${view.clueRound} von ${view.clueRounds}`}
       </p>

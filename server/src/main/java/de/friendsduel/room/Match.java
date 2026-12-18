@@ -161,6 +161,10 @@ public record Match(
     return round.wakeUpAt().map(pauses::shifted);
   }
 
+  Optional<Instant> signalAt() {
+    return round.signalAt().map(pauses::shifted);
+  }
+
   boolean isOver() {
     return roundSkipped || round.pointsOnceOver().isPresent();
   }
@@ -198,7 +202,8 @@ public record Match(
                 .orElse(tallies),
             corrections,
             evening),
-        step.effects());
+        step.effects(),
+        step.light() && pointsOfRound.isEmpty());
   }
 
   private Match withTurnOrder(TurnOrder changedTurnOrder, List<Nickname> changedReady) {

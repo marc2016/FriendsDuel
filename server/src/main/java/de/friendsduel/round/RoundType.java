@@ -1,5 +1,6 @@
 package de.friendsduel.round;
 
+import de.friendsduel.room.BotLevel;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.Team;
 import java.time.Instant;
@@ -49,5 +50,31 @@ public interface RoundType<S extends Record, R> {
     return Optional.empty();
   }
 
+  /**
+   * When every device should show a signal by itself, such as the moment to react. The platform
+   * shifts it over pauses like a time limit and gives it to the devices in server time with the
+   * view of the round, without showing it anywhere; while the game is paused it gives nothing.
+   */
+  default Optional<Instant> signalAt(R state) {
+    return Optional.empty();
+  }
+
   Optional<Map<Team, Integer>> pointsOnceOver(R state);
+
+  /**
+   * Whether bots take part in rounds of this type. Without, the platform leaves them out of the
+   * round: they are not in {@link RoundStart#teams()} and sit the round out.
+   */
+  default boolean botsCanPlay() {
+    return false;
+  }
+
+  /**
+   * What this bot does next, if anything; only asked when {@link #botsCanPlay()}. The move must
+   * follow from the state alone (draw chance with {@link BotDice}), because the platform asks again
+   * after every change and carries out the move only once its moment has come.
+   */
+  default Optional<BotMove> botMove(R state, Nickname bot, BotLevel level) {
+    return Optional.empty();
+  }
 }

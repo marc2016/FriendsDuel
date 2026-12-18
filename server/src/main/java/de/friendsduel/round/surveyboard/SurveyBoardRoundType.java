@@ -2,9 +2,11 @@ package de.friendsduel.round.surveyboard;
 
 import de.friendsduel.catalog.CatalogCategory;
 import de.friendsduel.catalog.QuestionCatalog;
+import de.friendsduel.room.BotLevel;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Team;
+import de.friendsduel.round.BotMove;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEvent;
 import de.friendsduel.round.RoundInput;
@@ -120,7 +122,7 @@ class SurveyBoardRoundType implements RoundType<SurveyBoardSettings, SurveyBoard
       case ANSWER -> rejectLongerThan(MAX_ANSWER_LENGTH, input, "Die Antwort ist zu lang.");
       case SUGGEST -> rejectLongerThan(MAX_SUGGESTION_LENGTH, input, "Der Vorschlag ist zu lang.");
       case ACCEPT_ANSWER -> rejectSlotNotHiddenAtCorrection(state, input);
-      case BUZZ -> {}
+      case BUZZ, DRAW -> {}
     }
   }
 
@@ -137,6 +139,16 @@ class SurveyBoardRoundType implements RoundType<SurveyBoardSettings, SurveyBoard
     if (input.text() != null && input.text().length() > maxLength) {
       throw new RejectionException(message);
     }
+  }
+
+  @Override
+  public boolean botsCanPlay() {
+    return true;
+  }
+
+  @Override
+  public Optional<BotMove> botMove(SurveyBoard state, Nickname bot, BotLevel level) {
+    return SurveyBoardBot.moveOf(state, bot, level);
   }
 
   @Override

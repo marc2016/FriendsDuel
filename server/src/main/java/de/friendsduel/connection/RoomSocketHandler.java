@@ -4,11 +4,13 @@ import de.friendsduel.account.Account;
 import de.friendsduel.account.AccountSessions;
 import de.friendsduel.account.Accounts;
 import de.friendsduel.protocol.ActInRound;
+import de.friendsduel.protocol.AddBot;
 import de.friendsduel.protocol.AddPlaylistEntry;
 import de.friendsduel.protocol.Buzz;
 import de.friendsduel.protocol.ChangePassword;
 import de.friendsduel.protocol.ChangeTeam;
 import de.friendsduel.protocol.ClientMessage;
+import de.friendsduel.protocol.ClockSynced;
 import de.friendsduel.protocol.CloseOwnRoom;
 import de.friendsduel.protocol.CloseRoom;
 import de.friendsduel.protocol.CorrectScore;
@@ -59,9 +61,12 @@ import de.friendsduel.protocol.SiteSettingsView;
 import de.friendsduel.protocol.SkipRound;
 import de.friendsduel.protocol.StartMatch;
 import de.friendsduel.protocol.StartNextRound;
+import de.friendsduel.protocol.SwitchMusicQuiz;
 import de.friendsduel.protocol.SwitchTestRound;
+import de.friendsduel.protocol.SyncClock;
 import de.friendsduel.protocol.WatchRoom;
 import de.friendsduel.room.Avatar;
+import de.friendsduel.room.BotTurn;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Room;
@@ -76,6 +81,7 @@ import de.friendsduel.siteadmin.SiteSettings;
 import de.friendsduel.siteadmin.SiteSettingsChanged;
 import de.friendsduel.stats.Evenings;
 import java.time.Clock;
+import java.time.Duration;
 import java.time.Instant;
 import java.util.Map;
 import java.util.Optional;
@@ -101,6 +107,8 @@ import tools.jackson.databind.json.JsonMapper;
 @Component
 class RoomSocketHandler extends TextWebSocketHandler {
 
+  private static final Duration SAVE_OF_LIGHT_CHANGES = Duration.ofSeconds(2);
+
   private final JsonMapper json;
   private final RoomRegistry rooms;
   private final Participants participants;
@@ -117,6 +125,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
   private final Evenings evenings;
   private final boolean introEnabled;
   private final Map<String, Object> turns = new ConcurrentHashMap<>();
+  private final Set<String> plannedBotTurns = ConcurrentHashMap.newKeySet();
 
   RoomSocketHandler(
       JsonMapper json,
@@ -267,6 +276,10 @@ class RoomSocketHandler extends TextWebSocketHandler {
               () -> removePlayer(session, removePlayer.nickname()));
       case MovePlayer movePlayer ->
           inTurnOf(participants.seatOf(session).roomCode(), () -> movePlayer(session, movePlayer));
+      case AddBot addBot ->
+          changeRoomOf(
+              session,
+              (room, requester) -> room.withBotAddedBy(requester, addBot.team(), addBot.level()));
       case HandOverAdmin handOverAdmin ->
           changeRoomOf(
               session,
@@ -333,7 +346,8 @@ class RoomSocketHandler extends TextWebSocketHandler {
                   room.withRoundActionBy(
                       requester,
                       actInRound.action(),
-                      new RoundInput(actInRound.text(), actInRound.choice()),
+                      new RoundInput(
+                          actInRound.text(), actInRound.choice(), actInRound.durationMillis()),
                       clock.instant()));
       case DeclareReady declareReady ->
           changeRoomOf(
@@ -444,9 +458,17 @@ class RoomSocketHandler extends TextWebSocketHandler {
         siteSettings.removeTmdbApiKey();
         replyWithSiteSettings(session);
       }
+      case SyncClock syncClock ->
+          participants.reply(
+              session, new ClockSynced(syncClock.deviceTime(), clock.instant().toEpochMilli()));
       case SwitchTestRound switchTestRound -> {
         siteAdmins.require(session);
         siteSettings.switchTestRound(switchTestRound.enabled());
+        replyWithSiteSettings(session);
+      }
+      case SwitchMusicQuiz switchMusicQuiz -> {
+        siteAdmins.require(session);
+        siteSettings.switchMusicQuiz(switchMusicQuiz.enabled());
         replyWithSiteSettings(session);
       }
       case ShowLeaderboard showLeaderboard -> {
@@ -499,7 +521,9 @@ class RoomSocketHandler extends TextWebSocketHandler {
     participants.reply(
         session,
         new SiteSettingsView(
-            siteSettings.tmdbApiKey().isPresent(), siteSettings.testRoundEnabled()));
+            siteSettings.tmdbApiKey().isPresent(),
+            siteSettings.testRoundEnabled(),
+            siteSettings.musicQuizEnabled()));
   }
 
   private void replyWithProfileOf(WebSocketSession session, Account account) {
@@ -598,7 +622,11 @@ class RoomSocketHandler extends TextWebSocketHandler {
   private RoomChange changeKeepingTime(String roomCode, Function<Room, RoomChange> change) {
     Room before = rooms.find(roomCode);
     RoomChange changed = change.apply(before);
-    rooms.change(roomCode, room -> changed.room());
+    if (changed.light()) {
+      changeLightly(roomCode, changed.room());
+    } else {
+      rooms.change(roomCode, room -> changed.room());
+    }
     scheduleRoundTimeUpIfNew(before, changed.room());
     scheduleRoundWakeUpIfNew(before, changed.room());
     scheduleRoundChangeIfNew(
@@ -606,16 +634,30 @@ class RoomSocketHandler extends TextWebSocketHandler {
         changed.room().introEndsAt(),
         changed.room().code(),
         room -> room.withIntroEndedIfDue(clock.instant()));
+    scheduleBotTurns(changed.room());
     return new RoomChange(
         changed.room(),
         Stream.concat(
                 changed.effects().stream(),
                 TransitionEffects.between(before, changed.room()).stream())
-            .toList());
+            .toList(),
+        changed.light());
+  }
+
+  // Light changes are saved at most every SAVE_OF_LIGHT_CHANGES, so that a drawing that grows many
+  // times a second does not save the room each time.
+  private void changeLightly(String roomCode, Room changed) {
+    if (rooms.changeLightly(roomCode, room -> changed)) {
+      timer.schedule(
+          clock.instant().plus(SAVE_OF_LIGHT_CHANGES),
+          () -> inTurnOfRoomIfStillThere(roomCode, () -> rooms.saveIfUnsaved(roomCode)));
+    }
   }
 
   private void showAndTell(RoomChange change) {
-    participants.showToEveryoneIn(change.room());
+    if (!change.light()) {
+      participants.showToEveryoneIn(change.room());
+    }
     participants.tellEveryoneIn(change.room(), change.effects());
   }
 
@@ -648,6 +690,26 @@ class RoomSocketHandler extends TextWebSocketHandler {
                 () ->
                     inTurnOfRoomIfStillThere(
                         roomCode, () -> changeRoundIfDue(roomCode, changeIfDue))));
+  }
+
+  // A bot acts by the same rules as a player; its move is asked for anew when it is due, so a move
+  // that the round has overtaken meanwhile comes to nothing.
+  private void scheduleBotTurns(Room room) {
+    for (BotTurn turn : room.botTurns()) {
+      String planned = room.code() + "/" + turn.bot().value() + "/" + turn.at();
+      if (plannedBotTurns.add(planned)) {
+        timer.schedule(
+            turn.at(),
+            () -> {
+              plannedBotTurns.remove(planned);
+              inTurnOfRoomIfStillThere(
+                  room.code(),
+                  () ->
+                      changeRoundIfDue(
+                          room.code(), due -> due.withBotMoveIfDue(turn.bot(), clock.instant())));
+            });
+      }
+    }
   }
 
   private void changeRoundIfDue(String roomCode, Function<Room, RoomChange> changeIfDue) {

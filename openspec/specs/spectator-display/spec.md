@@ -58,12 +58,51 @@ Das System SHALL in der Zuschaueransicht alles zeigen, was für beide Teams glei
 - **THEN** erscheinen diese Inhalte nicht in der Zuschaueransicht
 
 ### Requirement: Für die Ferne lesbar
-Das System SHALL die Zuschaueransicht für einen großen Bildschirm im Querformat auslegen, sodass Punktestand, Inhalt der Runde und verbleibende Zeit aus mehreren Metern Entfernung lesbar sind, ohne dass jemand scrollen muss.
+Das System SHALL die Zuschaueransicht für einen großen Bildschirm im Querformat auslegen, sodass Punktestand, Inhalt der Runde und verbleibende Zeit aus mehreren Metern Entfernung lesbar sind, ohne dass jemand scrollen muss. Ab 768 Pixeln Breite SHALL kein Text der Runde und ihres Fußes kleiner als 16 Pixel sein, und „Am Zug“ SHALL Spitznamen vollständig zeigen, in jedem Look.
 
 #### Scenario: Fernseher im Wohnzimmer
 - **GIVEN** die Zuschaueransicht läuft auf einem Bildschirm mit 1920 × 1080 Bildpunkten
 - **WHEN** eine Runde läuft
 - **THEN** passt das gesamte Spielgeschehen ohne Scrollen auf den Bildschirm
+
+#### Scenario: Tablet quer auf dem Tisch
+- **GIVEN** die Zuschaueransicht läuft auf einem Bildschirm mit 1024 × 768 Bildpunkten
+- **WHEN** eine Runde Umfragebrett mit „Frage 1 von 3“ läuft
+- **THEN** sind „Topf“, „Strikes“, „Punkte dieser Runde“ und „Frage 1 von 3“ mindestens 16 Pixel groß
+- **AND** das gesamte Spielgeschehen passt ohne Scrollen auf den Bildschirm
+
+#### Scenario: Laptop
+- **GIVEN** die Zuschaueransicht läuft auf einem Bildschirm mit 1280 × 800 Bildpunkten
+- **WHEN** eine Runde Umfragebrett oder Filmplakate läuft
+- **THEN** ist kein Text der Runde und ihres Fußes kleiner als 16 Pixel
+- **AND** das gesamte Spielgeschehen passt ohne Scrollen auf den Bildschirm
+
+#### Scenario: Tablet hochkant
+- **GIVEN** die Zuschaueransicht läuft auf einem Bildschirm mit 768 × 1024 Bildpunkten
+- **WHEN** eine Runde Umfragebrett oder Filmplakate läuft
+- **THEN** ist kein Text der Runde und ihres Fußes kleiner als 16 Pixel
+
+#### Scenario: Am Zug ungekürzt
+- **GIVEN** die Zuschaueransicht läuft auf einem Bildschirm mit 1024 × 768 Bildpunkten
+- **WHEN** Anna am Zug ist
+- **THEN** zeigt der Fuß „Am Zug: Anna“ vollständig
+- **BUT** nicht „Am Zug: An…“
+
+#### Scenario: Lange Spitznamen am Zug
+- **GIVEN** die Zuschaueransicht läuft auf einem Bildschirm mit 1024 × 768 Bildpunkten
+- **WHEN** zwei Spieler mit Spitznamen aus je 20 Zeichen gleichzeitig am Zug sind
+- **THEN** zeigt der Fuß beide Spitznamen vollständig, wenn nötig auf mehreren Zeilen
+
+#### Scenario: Jeder Look
+- **GIVEN** ein Raum hat den Look Pixel, Primetime oder Comic-Pop
+- **WHEN** die Zuschaueransicht auf 768 × 1024, 1024 × 768 oder 1280 × 800 Bildpunkten eine Runde zeigt
+- **THEN** ist kein Text der Runde und ihres Fußes kleiner als 16 Pixel
+- **AND** keine Beschriftung der Runde ist mit „…“ gekürzt
+
+#### Scenario: Fernseher bleibt groß
+- **GIVEN** die Zuschaueransicht läuft auf einem Bildschirm mit 1920 × 1080 Bildpunkten
+- **WHEN** eine Runde Umfragebrett läuft
+- **THEN** sind „Topf“, „Strikes“ und „Punkte dieser Runde“ mindestens so groß wie vor dieser Änderung
 
 ### Requirement: Einladung bleibt sichtbar
 Das System SHALL in der Zuschaueransicht den Raum-Code dauerhaft anzeigen und in der Lobby zusätzlich groß hervorheben, wie man beitritt.
@@ -181,7 +220,7 @@ Die Zuschaueransicht SHALL einen Schalter zum Stumm- und Wiedereinschalten des T
 - **THEN** bleiben Punktestand, Runde und Zeit für alle Teilnehmer unverändert
 
 ### Requirement: Podeste links und rechts, Spiel in der Mitte
-Das System SHALL in der Zuschaueransicht während Runde, Rundenpause und Ergebnis die Podeste beider Teams mit Figuren, Teamname und Punktestand links und rechts zeigen und den Inhalt der Runde, der Rundenpause oder des Ergebnisses dazwischen. Jeder Rundentyp SHALL seinen Inhalt in dieser Mitte zeigen, ohne die Podeste zu verdecken. Auf 1920 × 1080 SHALL alles ohne Scrollen passen, auch mit 12 Spielern.
+Das System SHALL in der Zuschaueransicht während Runde, Rundenpause und Ergebnis die Podeste beider Teams mit Figuren, Teamname und Punktestand links und rechts zeigen und den Inhalt der Runde, der Rundenpause oder des Ergebnisses dazwischen. Jeder Rundentyp SHALL seinen Inhalt in dieser Mitte zeigen, ohne die Podeste zu verdecken. Auf 1920 × 1080 SHALL alles ohne Scrollen passen, auch mit 12 Spielern. Kennzeichen unter einer Figur SHALL nie gekürzt erscheinen.
 
 #### Scenario: Runde am Fernseher
 - **GIVEN** eine Zuschaueransicht auf einem Bildschirm mit 1920 × 1080 Bildpunkten
@@ -208,6 +247,12 @@ Das System SHALL in der Zuschaueransicht während Runde, Rundenpause und Ergebni
 - **THEN** stehen beide Podeste links und rechts
 - **AND** das Podest von Team Blau ist als Sieger hervorgehoben
 - **AND** in der Mitte stehen nur der Sieger und der Endstand des Abends, nichts aus der letzten Runde
+
+#### Scenario: Raum-Admin am Tablet
+- **GIVEN** eine Zuschaueransicht auf einem Bildschirm mit 1024 × 768 Bildpunkten, und Team Rot besteht aus Anna, die Raum-Admin ist, und Ben
+- **WHEN** eine Runde läuft
+- **THEN** steht unter Annas Figur „Raum-Admin“ ganz oder eine Krone mit dem zugänglichen Namen „Raum-Admin“
+- **BUT** nicht „Raum-Adm…“
 
 ### Requirement: Wer dran ist, steht im Scheinwerfer
 Das System SHALL in der Zuschaueransicht die Figuren der Spieler, die gerade an der Reihe sind, mit einem Scheinwerfer hervorheben. Sind alle an der Reihe oder ist das Spiel angehalten, SHALL keine einzelne Figur im Scheinwerfer stehen.

@@ -40,6 +40,7 @@ const roundBreak: RoomView = {
   match: null,
   roundTypes: [
     {
+      botsCanPlay: false,
       id: 'testRound',
       name: 'Testrunde',
       defaultSettings: { points: 10 },
@@ -56,7 +57,16 @@ const roundBreak: RoomView = {
     {
       id: 'RED',
       name: 'Rot',
-      players: [{ nickname: 'Anna', admin: true, self: true, connected: true, avatar: ANY_AVATAR }],
+      players: [
+        {
+          bot: null,
+          nickname: 'Anna',
+          admin: true,
+          self: true,
+          connected: true,
+          avatar: ANY_AVATAR,
+        },
+      ],
     },
     { id: 'BLUE', name: 'Blau', players: [] },
   ],
@@ -164,6 +174,7 @@ describe('GamesSection', () => {
         ...lobby,
         roundTypes: [
           {
+            botsCanPlay: false,
             id: 'categoryRound',
             name: 'Kategorierunde',
             defaultSettings: { category: 'Film' },
@@ -221,6 +232,7 @@ describe('GamesSection', () => {
         ...lobby,
         roundTypes: [
           {
+            botsCanPlay: false,
             id: 'serverOnlyRound',
             name: 'Serverrunde',
             defaultSettings: {},

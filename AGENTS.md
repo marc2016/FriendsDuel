@@ -32,9 +32,9 @@ them only for questions, reviews and other work that changes nothing.
 1. **Look before you start.** Search the open issues for the task:
    `gh api -X GET search/issues -f q='repo:marc2016/FriendsDuel is:issue is:open <words>'`
    or list them with `gh api 'repos/marc2016/FriendsDuel/issues?state=open&per_page=100'`.
-2. **If someone already works on it** (label `status: in progress` or `status: in review`),
-   stop and tell the user who is assigned and which branch or pull request is linked. Do not
-   work on it in parallel unless the user says so.
+2. **If someone already works on it** (label `status: in progress` or `status: in review`,
+   or anyone assigned, whatever the label says), stop and tell the user who is assigned and
+   which branch or pull request is linked. Do not work on it in parallel unless the user says so.
 3. **If no issue exists, create one** with a short English title, a sentence or two on
    what and why, an area label and `status: open`.
 4. **Mark it as in progress** when you start: replace `status: open` with
@@ -59,6 +59,17 @@ them only for questions, reviews and other work that changes nothing.
    gives only a short quick start. Technical details belong in `docs/betrieb.md` (running it:
    Compose, settings, backups, TMDB) and `docs/entwicklung.md` (structure, local start, checks,
    OpenSpec). Where a spec or task says "the README", write it there.
+9. **Show images inline in issues and pull requests.** Screenshots and mockups must appear
+   as pictures, not as links:
+   - Commit the image to the repository and name it in English, for example `phone-lobby.png`,
+     never `handy-…`: some cloud sandboxes rewrite image links whose name contains "handy" on
+     the way to GitHub, so they only show as a link.
+   - Embed it as an HTML image with a raw URL pinned to a commit SHA, not to a branch, which
+     breaks once the branch is deleted:
+     `<img src="https://raw.githubusercontent.com/marc2016/FriendsDuel/<sha>/docs/…/phone-lobby.png" width="320" alt="…">`
+   - After posting, read the issue, comment or pull request back
+     (`gh api repos/marc2016/FriendsDuel/issues/<n> --jq .body`). If an image line shows
+     backticks around the URL, a missing `!` or `&lt;img`, fix it and post again.
 
 ## Game content
 

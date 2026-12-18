@@ -40,25 +40,81 @@ export const FAKE_WESTERN = {
 }
 
 const POSTERS = new URL('./fake-tmdb/', import.meta.url)
+const DEEZER_FILES = new URL('./fake-deezer/', import.meta.url)
+
+// The same server stands in for Deezer under /deezer: every search finds the song it asks for,
+// with a short melody as preview, so that the music quiz plays any song of the catalog.
+export const FAKE_DEEZER_URL = `http://localhost:${FAKE_TMDB_PORT}/deezer`
+
+const deezerTracks = new Map<number, { artist: string; title: string }>()
+
+function deezerTrack(id: number) {
+  const { artist, title } = deezerTracks.get(id)!
+  return {
+    id,
+    readable: true,
+    title,
+    title_short: title,
+    title_version: '',
+    preview: `${FAKE_DEEZER_URL}/preview/${id}.mp3`,
+    artist: { name: artist },
+    album: { cover_medium: `${FAKE_DEEZER_URL}/cover/${id}.jpg` },
+  }
+}
+
+function answerDeezer(response: ServerResponse, url: URL) {
+  const path = url.pathname.slice('/deezer'.length)
+  if (path === '/search') {
+    const query = url.searchParams.get('q') ?? ''
+    const artist = /artist:"([^"]*)"/.exec(query)?.[1]
+    const title = /track:"([^"]*)"/.exec(query)?.[1]
+    if (artist === undefined || title === undefined) {
+      answerJson(response, { data: [], total: 0 })
+      return
+    }
+    const id = 9_000_000 + deezerTracks.size
+    deezerTracks.set(id, { artist, title })
+    answerJson(response, { data: [deezerTrack(id)], total: 1 })
+  } else if (/^\/track\/\d+$/.test(path)) {
+    // Songs of the catalog come with a track number of their own: every number has a preview.
+    const id = Number(path.slice('/track/'.length))
+    if (!deezerTracks.has(id)) {
+      deezerTracks.set(id, { artist: 'Deezer', title: `Track ${id}` })
+    }
+    answerJson(response, deezerTrack(id))
+  } else if (/^\/preview\/\d+\.mp3$/.test(path)) {
+    void answerFile(response, new URL('preview.mp3', DEEZER_FILES), 'audio/mpeg')
+  } else if (/^\/cover\/\d+\.jpg$/.test(path)) {
+    void answerFile(response, new URL('cover.jpg', DEEZER_FILES), 'image/jpeg')
+  } else {
+    response.writeHead(404).end()
+  }
+}
 
 function answerJson(response: ServerResponse, body: unknown, status = 200) {
   response.writeHead(status, { 'Content-Type': 'application/json;charset=utf-8' })
   response.end(JSON.stringify(body))
 }
 
-async function answerPoster(response: ServerResponse, file: string) {
+async function answerFile(response: ServerResponse, file: URL, type: string) {
   try {
-    const poster = await readFile(new URL(file, POSTERS))
-    response.writeHead(200, { 'Content-Type': 'image/jpeg' })
-    response.end(poster)
+    const content = await readFile(file)
+    response.writeHead(200, { 'Content-Type': type })
+    response.end(content)
   } catch {
     response.writeHead(404).end()
   }
 }
 
+function answerPoster(response: ServerResponse, file: string) {
+  return answerFile(response, new URL(file, POSTERS), 'image/jpeg')
+}
+
 const server = createServer((request, response) => {
   const url = new URL(request.url ?? '/', 'http://localhost')
-  if (url.pathname === '/3/authentication') {
+  if (url.pathname.startsWith('/deezer/')) {
+    answerDeezer(response, url)
+  } else if (url.pathname === '/3/authentication') {
     const key =
       request.headers.authorization?.replace(/^Bearer /, '') ?? url.searchParams.get('api_key')
     if (key === ACCEPTED_KEY) {
@@ -80,6 +136,9 @@ const server = createServer((request, response) => {
     answerJson(response, { posters: [] })
   } else if (/^\/t\/p\/w500\/poster-\d+\.jpg$/.test(url.pathname)) {
     void answerPoster(response, url.pathname.slice('/t/p/w500/'.length))
+  } else if (url.pathname.startsWith('/commons/')) {
+    // A stand-in for upload.wikimedia.org: every picture of the zoom shows the same poster.
+    void answerPoster(response, 'poster-1.jpg')
   } else {
     response.writeHead(404).end()
   }

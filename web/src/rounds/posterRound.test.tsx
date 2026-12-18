@@ -537,6 +537,7 @@ describe('posterRound', () => {
           match: null,
           roundTypes: [
             {
+              botsCanPlay: false,
               id: 'posterRound',
               name: 'Filmplakate',
               defaultSettings: DEFAULTS,
@@ -615,6 +616,7 @@ function roundOf(roundType: string, content: RoundView['content']): RoundView {
     roundType,
     timeLimitStart: null,
     deadline: null,
+    signalAt: null,
     atTurn: [],
     everyoneAtTurn: false,
     allowedActions: [],

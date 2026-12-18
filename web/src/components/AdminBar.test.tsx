@@ -15,6 +15,7 @@ const roomInRound: RoomView = {
   playlist: [{ roundType: 'testRound', settings: { points: 10 }, multiplier: 1 }],
   roundTypes: [
     {
+      botsCanPlay: false,
       id: 'testRound',
       name: 'Testrunde',
       defaultSettings: { points: 10 },
@@ -27,13 +28,29 @@ const roomInRound: RoomView = {
     {
       id: 'RED',
       name: 'Rot',
-      players: [{ nickname: 'Anna', admin: true, self: true, connected: true, avatar: ANY_AVATAR }],
+      players: [
+        {
+          bot: null,
+          nickname: 'Anna',
+          admin: true,
+          self: true,
+          connected: true,
+          avatar: ANY_AVATAR,
+        },
+      ],
     },
     {
       id: 'BLUE',
       name: 'Blau',
       players: [
-        { nickname: 'Ben', admin: false, self: false, connected: true, avatar: ANY_AVATAR },
+        {
+          bot: null,
+          nickname: 'Ben',
+          admin: false,
+          self: false,
+          connected: true,
+          avatar: ANY_AVATAR,
+        },
       ],
     },
   ],
@@ -49,6 +66,7 @@ const roomInRound: RoomView = {
       roundType: 'testRound',
       timeLimitStart: 995_000,
       deadline: 1_015_000,
+      signalAt: null,
       atTurn: ['Anna', 'Ben'],
       everyoneAtTurn: true,
       allowedActions: ['BUZZ'],

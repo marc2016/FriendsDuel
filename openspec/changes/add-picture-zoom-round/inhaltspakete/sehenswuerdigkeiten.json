@@ -1,0 +1,3548 @@
+{
+  "pack": "sehenswuerdigkeiten",
+  "name": "Sehenswürdigkeiten",
+  "language": "de",
+  "reviewed": true,
+  "pictures": [
+    {
+      "id": "pic-se-0001",
+      "answer": "Brandenburger Tor",
+      "accepted": [
+        "Brandenburger Tor"
+      ],
+      "tooGeneral": [
+        "Berlin",
+        "Tor"
+      ],
+      "confusions": [
+        "Siegestor"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Brandenburger Tor",
+        "file": "Brandenburger Tor (1988).jpg",
+        "author": "Raugeier",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0002",
+      "answer": "Kölner Dom",
+      "accepted": [
+        "Kölner Dom",
+        "Hohe Domkirche St. Petrus",
+        "Dom zu Köln"
+      ],
+      "tooGeneral": [
+        "Köln",
+        "Kirche",
+        "Dom"
+      ],
+      "confusions": [
+        "Ulmer Münster"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Kölner Dom",
+        "file": "Kölner Dom nachts 2013.jpg",
+        "author": "Thomas Wolf, www.foto-tw.de",
+        "licence": "CC BY-SA 3.0 de",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0003",
+      "answer": "Schloss Neuschwanstein",
+      "accepted": [
+        "Schloss Neuschwanstein",
+        "Neuschwanstein"
+      ],
+      "tooGeneral": [
+        "Schloss",
+        "Füssen",
+        "Bayern"
+      ],
+      "confusions": [
+        "Schloss Hohenschwangau",
+        "Burg Hohenzollern"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Schloss Neuschwanstein",
+        "file": "Neuschwanstein Castle 2024-02.jpg",
+        "author": "Wilfredo Rodríguez (Wilfredor)",
+        "licence": "CC0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0004",
+      "answer": "Reichstagsgebäude",
+      "accepted": [
+        "Reichstagsgebäude",
+        "Reichstag",
+        "Bundestag"
+      ],
+      "tooGeneral": [
+        "Berlin"
+      ],
+      "confusions": [
+        "Rotes Rathaus"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Reichstagsgebäude",
+        "file": "Reichstagsgebäude von Westen.jpg",
+        "author": "Jörg Braukmann",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0005",
+      "answer": "Berliner Fernsehturm",
+      "accepted": [
+        "Berliner Fernsehturm",
+        "Fernsehturm",
+        "Fernsehturm Berlin",
+        "Alex"
+      ],
+      "tooGeneral": [
+        "Berlin",
+        "Turm"
+      ],
+      "confusions": [
+        "Stuttgarter Fernsehturm"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Berliner Fernsehturm",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
+      }
+    },
+    {
+      "id": "pic-se-0006",
+      "answer": "Holstentor",
+      "accepted": [
+        "Holstentor"
+      ],
+      "tooGeneral": [
+        "Lübeck",
+        "Tor"
+      ],
+      "confusions": [
+        "Brandenburger Tor"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Holstentor",
+        "file": "Holstentor in Lübeck Frontseite - Zuschnitt.jpg",
+        "author": "Christian Wolf (www.c-w-design.de)",
+        "licence": "CC BY-SA 3.0 de",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0007",
+      "answer": "Elbphilharmonie",
+      "accepted": [
+        "Elbphilharmonie",
+        "Elphi"
+      ],
+      "tooGeneral": [
+        "Hamburg",
+        "Konzerthaus"
+      ],
+      "confusions": [
+        "Oper Sydney"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Elbphilharmonie",
+        "file": "Elbphilharmonie, Hamburg.jpg",
+        "author": "Hackercatxxy",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0008",
+      "answer": "Frauenkirche Dresden",
+      "accepted": [
+        "Frauenkirche Dresden",
+        "Frauenkirche",
+        "Dresdner Frauenkirche"
+      ],
+      "tooGeneral": [
+        "Dresden",
+        "Kirche"
+      ],
+      "confusions": [
+        "Frauenkirche München"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Frauenkirche Dresden",
+        "file": "20120914210DR Dresden Neumarkt Frauenkirche von Süden.jpg",
+        "author": "Jörg Blobelt",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0009",
+      "answer": "Zwinger",
+      "accepted": [
+        "Zwinger",
+        "Dresdner Zwinger"
+      ],
+      "tooGeneral": [
+        "Dresden",
+        "Schloss"
+      ],
+      "confusions": [
+        "Schloss Sanssouci"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Dresdner Zwinger",
+        "file": "Dresden Germany Zwinger-01.jpg",
+        "author": "CEphoto, Uwe Aranas",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0010",
+      "answer": "Schloss Sanssouci",
+      "accepted": [
+        "Schloss Sanssouci",
+        "Sanssouci"
+      ],
+      "tooGeneral": [
+        "Potsdam",
+        "Schloss"
+      ],
+      "confusions": [
+        "Zwinger",
+        "Schloss Charlottenburg"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Schloss Sanssouci",
+        "file": "Reflection of Sanssouci Palace.jpg",
+        "author": "Yuropoulos",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0011",
+      "answer": "Hofbräuhaus",
+      "accepted": [
+        "Hofbräuhaus",
+        "Hofbräuhaus am Platzl"
+      ],
+      "tooGeneral": [
+        "München",
+        "Gaststätte"
+      ],
+      "confusions": [
+        "Augustiner"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Hofbräuhaus am Platzl",
+        "file": "Hofbrauhaus.JPG",
+        "author": "Kiban",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0012",
+      "answer": "Frauenkirche München",
+      "accepted": [
+        "Frauenkirche München",
+        "Münchner Frauenkirche",
+        "Dom zu Unserer Lieben Frau"
+      ],
+      "tooGeneral": [
+        "München",
+        "Kirche"
+      ],
+      "confusions": [
+        "Frauenkirche Dresden",
+        "Kölner Dom"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Frauenkirche (München)",
+        "file": "Frauenkirche Munich - View from Peterskirche Tower.jpg",
+        "author": "Diliff",
+        "licence": "CC BY 2.5",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.5",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0013",
+      "answer": "Ulmer Münster",
+      "accepted": [
+        "Ulmer Münster",
+        "Münster Ulm"
+      ],
+      "tooGeneral": [
+        "Ulm",
+        "Kirche"
+      ],
+      "confusions": [
+        "Kölner Dom",
+        "Freiburger Münster"
+      ],
+      "difficulty": "schwer",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Ulmer Münster",
+        "file": "Ulmer Münster-Münsterplatz (cropped).jpg",
+        "author": "Martin Kraft",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0014",
+      "answer": "Wartburg",
+      "accepted": [
+        "Wartburg"
+      ],
+      "tooGeneral": [
+        "Eisenach",
+        "Burg"
+      ],
+      "confusions": [
+        "Burg Eltz"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Wartburg",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Thuringia_Eisenach_asv2020-07_img23_Wartburg_Castle.jpg: Lizenz nicht erlaubt: FAL"
+      }
+    },
+    {
+      "id": "pic-se-0015",
+      "answer": "Burg Eltz",
+      "accepted": [
+        "Burg Eltz",
+        "Eltz"
+      ],
+      "tooGeneral": [
+        "Burg"
+      ],
+      "confusions": [
+        "Burg Hohenzollern",
+        "Wartburg"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Burg Eltz",
+        "file": "Wierschem, Burg Eltz, 2012-08 CN-01.jpg",
+        "author": "kaʁstn Disk/Cat",
+        "licence": "CC BY-SA 3.0 de",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0016",
+      "answer": "Burg Hohenzollern",
+      "accepted": [
+        "Burg Hohenzollern",
+        "Hohenzollern"
+      ],
+      "tooGeneral": [
+        "Burg"
+      ],
+      "confusions": [
+        "Schloss Neuschwanstein",
+        "Burg Eltz"
+      ],
+      "difficulty": "schwer",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Burg Hohenzollern",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Burg_Hohenzollern_10-2016.jpg: Lizenz nicht erlaubt: FAL"
+      }
+    },
+    {
+      "id": "pic-se-0017",
+      "answer": "Heidelberger Schloss",
+      "accepted": [
+        "Heidelberger Schloss",
+        "Schloss Heidelberg"
+      ],
+      "tooGeneral": [
+        "Heidelberg",
+        "Schloss"
+      ],
+      "confusions": [
+        "Burg Eltz"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Heidelberger Schloss",
+        "file": "Heidelberg-2726936.jpg",
+        "author": "Motatcho",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0018",
+      "answer": "Kreidefelsen Rügen",
+      "accepted": [
+        "Kreidefelsen Rügen",
+        "Königsstuhl",
+        "Kreideküste",
+        "Kreidefelsen"
+      ],
+      "tooGeneral": [
+        "Rügen",
+        "Felsen"
+      ],
+      "confusions": [
+        "Kreidefelsen von Dover"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Königsstuhl (Rügen)",
+        "file": "Königsstuhl Rügen 2012.JPG",
+        "author": "Felix König",
+        "licence": "CC BY 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0019",
+      "answer": "Loreley",
+      "accepted": [
+        "Loreley",
+        "Lorelei",
+        "Loreleyfelsen"
+      ],
+      "tooGeneral": [
+        "Rhein",
+        "Felsen"
+      ],
+      "confusions": [
+        "Drachenfels"
+      ],
+      "difficulty": "schwer",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Loreley",
+        "file": "Burg Katz und Loreley.jpg",
+        "author": "Jörg Braukmann",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0020",
+      "answer": "Zugspitze",
+      "accepted": [
+        "Zugspitze"
+      ],
+      "tooGeneral": [
+        "Berg",
+        "Alpen"
+      ],
+      "confusions": [
+        "Watzmann",
+        "Matterhorn"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Zugspitze",
+        "file": "Zugspitzmassiv-von-Almkopf-2024.jpg",
+        "author": "Tuxyso",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0021",
+      "answer": "Watzmann",
+      "accepted": [
+        "Watzmann"
+      ],
+      "tooGeneral": [
+        "Berg",
+        "Alpen"
+      ],
+      "confusions": [
+        "Zugspitze"
+      ],
+      "difficulty": "schwer",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Watzmann",
+        "file": "20150824 Watzmann, Berchtesgaden (01982).jpg",
+        "author": "Günter Seggebäing, Coesfeld",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0022",
+      "answer": "Speicherstadt",
+      "accepted": [
+        "Speicherstadt",
+        "Hamburger Speicherstadt"
+      ],
+      "tooGeneral": [
+        "Hamburg"
+      ],
+      "confusions": [
+        "Kontorhausviertel"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Speicherstadt",
+        "file": "The Wasserschloss at sunset.jpg",
+        "author": "Vincent Seydel-Winter",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0023",
+      "answer": "Hermannsdenkmal",
+      "accepted": [
+        "Hermannsdenkmal",
+        "Hermann",
+        "Arminiusdenkmal"
+      ],
+      "tooGeneral": [
+        "Denkmal",
+        "Statue"
+      ],
+      "confusions": [
+        "Niederwalddenkmal"
+      ],
+      "difficulty": "schwer",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Hermannsdenkmal",
+        "file": "Hermannsdenkmal 2015.jpg",
+        "author": "Thomas Wolf, www.foto-tw.de",
+        "licence": "CC BY-SA 3.0 de",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+        "focus": null
+      },
+      "excluded": "Inhaltsregel in AGENTS.md (Krieg, Diktatoren, Opfer)"
+    },
+    {
+      "id": "pic-se-0024",
+      "answer": "Völkerschlachtdenkmal",
+      "accepted": [
+        "Völkerschlachtdenkmal"
+      ],
+      "tooGeneral": [
+        "Leipzig",
+        "Denkmal"
+      ],
+      "confusions": [
+        "Hermannsdenkmal"
+      ],
+      "difficulty": "schwer",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Völkerschlachtdenkmal",
+        "file": "Leipzig - An der Tabaksmühle - Völkerschlachtdenkmal 07 ies.jpg",
+        "author": "Frank Vincentz",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "focus": null
+      },
+      "excluded": "Inhaltsregel in AGENTS.md (Krieg, Diktatoren, Opfer)"
+    },
+    {
+      "id": "pic-se-0025",
+      "answer": "Bremer Stadtmusikanten",
+      "accepted": [
+        "Bremer Stadtmusikanten",
+        "Stadtmusikanten"
+      ],
+      "tooGeneral": [
+        "Bremen",
+        "Statue",
+        "Denkmal"
+      ],
+      "confusions": [
+        "Roland"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Die Bremer Stadtmusikanten (Gerhard Marcks)",
+        "file": "Stadtmusikanten Bremen.png",
+        "author": "Wuzur",
+        "licence": "CC BY 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+        "focus": null
+      },
+      "uncertain": true,
+      "note": "Artikelname und Bild des Denkmals prüfen"
+    },
+    {
+      "id": "pic-se-0026",
+      "answer": "Porta Nigra",
+      "accepted": [
+        "Porta Nigra"
+      ],
+      "tooGeneral": [
+        "Trier",
+        "Tor"
+      ],
+      "confusions": [
+        "Holstentor"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Porta Nigra",
+        "file": "Porta Nigra morgens (100MP).jpg",
+        "author": "Thomas Wolf, www.foto-tw.de",
+        "licence": "CC BY-SA 3.0 de",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0027",
+      "answer": "Miniatur Wunderland",
+      "accepted": [
+        "Miniatur Wunderland",
+        "Wunderland"
+      ],
+      "tooGeneral": [
+        "Hamburg",
+        "Modelleisenbahn"
+      ],
+      "confusions": [
+        "Legoland"
+      ],
+      "difficulty": "schwer",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Miniatur Wunderland",
+        "file": "Miniatur wunderland.jpg",
+        "author": "Bildersindtoll",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0028",
+      "answer": "Bastei",
+      "accepted": [
+        "Bastei",
+        "Basteibrücke"
+      ],
+      "tooGeneral": [
+        "Sächsische Schweiz",
+        "Felsen",
+        "Brücke"
+      ],
+      "confusions": [
+        "Teufelsmauer"
+      ],
+      "difficulty": "schwer",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Bastei (Felsformation)",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
+      }
+    },
+    {
+      "id": "pic-se-0029",
+      "answer": "Eiffelturm",
+      "accepted": [
+        "Eiffelturm",
+        "Tour Eiffel"
+      ],
+      "tooGeneral": [
+        "Paris",
+        "Turm"
+      ],
+      "confusions": [
+        "Fernsehturm"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Eiffelturm",
+        "file": "Tour Eiffel Wikimedia Commons.jpg",
+        "author": "Benh LIEU SONG",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0030",
+      "answer": "Triumphbogen",
+      "accepted": [
+        "Triumphbogen",
+        "Arc de Triomphe"
+      ],
+      "tooGeneral": [
+        "Paris",
+        "Tor"
+      ],
+      "confusions": [
+        "Brandenburger Tor"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Arc de Triomphe de l’Étoile",
+        "file": "Arc de Triomphe - Août 2026.jpg",
+        "author": "ZeusUpsistos",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0031",
+      "answer": "Louvre",
+      "accepted": [
+        "Louvre",
+        "Louvre-Pyramide",
+        "Glaspyramide"
+      ],
+      "tooGeneral": [
+        "Paris",
+        "Museum"
+      ],
+      "confusions": [
+        "Pyramide"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Louvre-Pyramide",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Parigi-piramidi_louvre.jpg: Datei nicht auf Commons"
+      }
+    },
+    {
+      "id": "pic-se-0032",
+      "answer": "Notre-Dame de Paris",
+      "accepted": [
+        "Notre-Dame de Paris",
+        "Notre-Dame"
+      ],
+      "tooGeneral": [
+        "Paris",
+        "Kirche"
+      ],
+      "confusions": [
+        "Kölner Dom",
+        "Sacré-Cœur"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Notre-Dame de Paris",
+        "file": "Cathédrale Notre-Dame de Paris, 20 March 2014.jpg",
+        "author": "DXR",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0033",
+      "answer": "Sacré-Cœur",
+      "accepted": [
+        "Sacré-Cœur",
+        "Sacré-Cœur de Montmartre",
+        "Sacre Coeur"
+      ],
+      "tooGeneral": [
+        "Paris",
+        "Kirche"
+      ],
+      "confusions": [
+        "Notre-Dame"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Sacré-Cœur (Paris)",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
+      }
+    },
+    {
+      "id": "pic-se-0034",
+      "answer": "Mont-Saint-Michel",
+      "accepted": [
+        "Mont-Saint-Michel",
+        "Mont St. Michel"
+      ],
+      "tooGeneral": [
+        "Frankreich",
+        "Insel",
+        "Kloster"
+      ],
+      "confusions": [
+        "Sankt Michaels Mount"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Mont-Saint-Michel",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
+      }
+    },
+    {
+      "id": "pic-se-0035",
+      "answer": "Schloss Versailles",
+      "accepted": [
+        "Schloss Versailles",
+        "Versailles"
+      ],
+      "tooGeneral": [
+        "Schloss",
+        "Frankreich"
+      ],
+      "confusions": [
+        "Schloss Sanssouci"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Schloss Versailles",
+        "file": "Vue aérienne du domaine de Versailles par ToucanWings - Creative Commons By Sa 3.0 - 073.jpg",
+        "author": "ToucanWings",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0036",
+      "answer": "Big Ben",
+      "accepted": [
+        "Big Ben",
+        "Elizabeth Tower",
+        "Palace of Westminster"
+      ],
+      "tooGeneral": [
+        "London",
+        "Turm",
+        "Uhr"
+      ],
+      "confusions": [
+        "Tower Bridge"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Elizabeth Tower",
+        "file": "Big Ben 2001-06-27.jpg",
+        "author": "DS Pugh",
+        "licence": "CC BY-SA 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0037",
+      "answer": "Tower Bridge",
+      "accepted": [
+        "Tower Bridge"
+      ],
+      "tooGeneral": [
+        "London",
+        "Brücke"
+      ],
+      "confusions": [
+        "London Bridge",
+        "Golden Gate Bridge"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Tower Bridge",
+        "file": "Tower Bridge dawn.jpg",
+        "author": "UlyssesThirtyOne",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0038",
+      "answer": "London Eye",
+      "accepted": [
+        "London Eye",
+        "Millennium Wheel"
+      ],
+      "tooGeneral": [
+        "London",
+        "Riesenrad"
+      ],
+      "confusions": [
+        "Wiener Riesenrad"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "London Eye",
+        "file": "London-Eye-2009.JPG",
+        "author": "Khamtran",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0039",
+      "answer": "Stonehenge",
+      "accepted": [
+        "Stonehenge"
+      ],
+      "tooGeneral": [
+        "Steinkreis",
+        "England"
+      ],
+      "confusions": [
+        "Externsteine"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Stonehenge",
+        "file": "Stonehenge, Salisbury retouched.jpg",
+        "author": "Operarius",
+        "licence": "CC BY 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0040",
+      "answer": "Buckingham Palace",
+      "accepted": [
+        "Buckingham Palace",
+        "Buckingham-Palast"
+      ],
+      "tooGeneral": [
+        "London",
+        "Palast",
+        "Schloss"
+      ],
+      "confusions": [
+        "Windsor Castle"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Buckingham Palace",
+        "file": "Buckingham Palace from gardens, London, UK - Diliff.jpg",
+        "author": "Diliff",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0041",
+      "answer": "Kolosseum",
+      "accepted": [
+        "Kolosseum",
+        "Colosseum",
+        "Kolosseum in Rom"
+      ],
+      "tooGeneral": [
+        "Rom",
+        "Arena"
+      ],
+      "confusions": [
+        "Arena von Verona"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Kolosseum",
+        "file": "Kolosseum 1924.jpg",
+        "author": "Walther Matzdorff",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0042",
+      "answer": "Schiefer Turm von Pisa",
+      "accepted": [
+        "Schiefer Turm von Pisa",
+        "Schiefer Turm",
+        "Turm von Pisa"
+      ],
+      "tooGeneral": [
+        "Pisa",
+        "Turm"
+      ],
+      "confusions": [
+        "Campanile"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Schiefer Turm von Pisa",
+        "file": "The Leaning Tower of Pisa 2026.jpg",
+        "author": "Deerpeter",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0043",
+      "answer": "Petersdom",
+      "accepted": [
+        "Petersdom",
+        "Sankt Peter",
+        "Petersbasilika"
+      ],
+      "tooGeneral": [
+        "Rom",
+        "Vatikan",
+        "Kirche"
+      ],
+      "confusions": [
+        "Pantheon"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Petersdom",
+        "file": "St. Peter's Basilica Rome - 20140808 2350.jpg",
+        "author": "Jakub Hałun",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0044",
+      "answer": "Trevi-Brunnen",
+      "accepted": [
+        "Trevi-Brunnen",
+        "Fontana di Trevi"
+      ],
+      "tooGeneral": [
+        "Rom",
+        "Brunnen"
+      ],
+      "confusions": [
+        "Spanische Treppe"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Fontana di Trevi",
+        "file": "Trevi Fountain - Roma.jpg",
+        "author": "NikonZ7II",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0045",
+      "answer": "Pantheon",
+      "accepted": [
+        "Pantheon",
+        "Pantheon in Rom"
+      ],
+      "tooGeneral": [
+        "Rom",
+        "Tempel"
+      ],
+      "confusions": [
+        "Parthenon"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Pantheon (Rom)",
+        "file": "Pantheon Rom 1 cropped.jpg",
+        "author": "Rabax63",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0046",
+      "answer": "Rialtobrücke",
+      "accepted": [
+        "Rialtobrücke",
+        "Ponte di Rialto",
+        "Rialto"
+      ],
+      "tooGeneral": [
+        "Venedig",
+        "Brücke"
+      ],
+      "confusions": [
+        "Seufzerbrücke"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Rialtobrücke",
+        "file": "PontediRialto-msu-2021--5703.jpg",
+        "author": "Matthias Süßen",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0047",
+      "answer": "Markusplatz",
+      "accepted": [
+        "Markusplatz",
+        "Piazza San Marco",
+        "Markusdom"
+      ],
+      "tooGeneral": [
+        "Venedig",
+        "Platz"
+      ],
+      "confusions": [
+        "Petersplatz"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Markusplatz",
+        "file": "Markusplatz Aug 2020 2.jpg",
+        "author": "Kasa Fue",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0048",
+      "answer": "Mailänder Dom",
+      "accepted": [
+        "Mailänder Dom",
+        "Duomo di Milano",
+        "Dom von Mailand"
+      ],
+      "tooGeneral": [
+        "Mailand",
+        "Kirche"
+      ],
+      "confusions": [
+        "Kölner Dom"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Mailänder Dom",
+        "file": "Milano Italy Duomo-Milan-01.jpg",
+        "author": "CEphoto, Uwe Aranas",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0049",
+      "answer": "Sagrada Família",
+      "accepted": [
+        "Sagrada Família"
+      ],
+      "tooGeneral": [
+        "Barcelona",
+        "Kirche"
+      ],
+      "confusions": [
+        "Kölner Dom"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Sagrada Família",
+        "file": "Σαγράδα Φαμίλια 2941.jpg",
+        "author": "C messier",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0050",
+      "answer": "Park Güell",
+      "accepted": [
+        "Park Güell"
+      ],
+      "tooGeneral": [
+        "Barcelona",
+        "Park"
+      ],
+      "confusions": [
+        "Casa Batlló"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Park Güell",
+        "file": "Am Hauptportal des Parc Güell 2008.jpg",
+        "author": "JøMa",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0051",
+      "answer": "Alhambra",
+      "accepted": [
+        "Alhambra"
+      ],
+      "tooGeneral": [
+        "Granada",
+        "Palast",
+        "Burg"
+      ],
+      "confusions": [
+        "Alcázar"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Alhambra",
+        "file": "116 Tafel 6 Grenada Alhambra - Plano del Palacio Arabe.jpg",
+        "author": "Constantin Uhde",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      },
+      "excluded": "Bild ungeeignet (Karte oder Grundriss statt Foto)"
+    },
+    {
+      "id": "pic-se-0052",
+      "answer": "Akropolis",
+      "accepted": [
+        "Akropolis",
+        "Parthenon",
+        "Akropolis von Athen"
+      ],
+      "tooGeneral": [
+        "Athen",
+        "Tempel"
+      ],
+      "confusions": [
+        "Pantheon"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Akropolis (Athen)",
+        "file": "Attica 06-13 Athens 50 View from Philopappos - Acropolis Hill.jpg",
+        "author": "A.Savin",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0053",
+      "answer": "Atomium",
+      "accepted": [
+        "Atomium"
+      ],
+      "tooGeneral": [
+        "Brüssel",
+        "Denkmal"
+      ],
+      "confusions": [
+        "Eiffelturm"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Atomium",
+        "file": "Laeken Atomium 06.jpg",
+        "author": "Zairon",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0054",
+      "answer": "Manneken Pis",
+      "accepted": [
+        "Manneken Pis",
+        "Manneken Piss"
+      ],
+      "tooGeneral": [
+        "Brüssel",
+        "Brunnen",
+        "Statue"
+      ],
+      "confusions": [
+        "Kleine Meerjungfrau"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Manneken Pis",
+        "file": "Bruxelles Manneken Pis.jpg",
+        "author": "Myrabella",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0055",
+      "answer": "Kleine Meerjungfrau",
+      "accepted": [
+        "Kleine Meerjungfrau",
+        "Den lille Havfrue",
+        "Meerjungfrau"
+      ],
+      "tooGeneral": [
+        "Kopenhagen",
+        "Statue"
+      ],
+      "confusions": [
+        "Manneken Pis"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Die kleine Meerjungfrau (Kopenhagen)",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
+      }
+    },
+    {
+      "id": "pic-se-0056",
+      "answer": "Matterhorn",
+      "accepted": [
+        "Matterhorn",
+        "Monte Cervino"
+      ],
+      "tooGeneral": [
+        "Berg",
+        "Alpen",
+        "Schweiz"
+      ],
+      "confusions": [
+        "Zugspitze"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Matterhorn",
+        "file": "3818 - Riffelberg - Matterhorn viewed from Gornergratbahn.JPG",
+        "author": "Andrew Bossi",
+        "licence": "CC BY-SA 2.5",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0057",
+      "answer": "Kapellbrücke",
+      "accepted": [
+        "Kapellbrücke"
+      ],
+      "tooGeneral": [
+        "Luzern",
+        "Brücke"
+      ],
+      "confusions": [
+        "Rialtobrücke"
+      ],
+      "difficulty": "schwer",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Kapellbrücke",
+        "file": "Kapellenbrücke Luzern.jpg",
+        "author": "Sputniktilt",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0058",
+      "answer": "Wiener Riesenrad",
+      "accepted": [
+        "Wiener Riesenrad",
+        "Riesenrad im Prater",
+        "Prater-Riesenrad"
+      ],
+      "tooGeneral": [
+        "Wien",
+        "Riesenrad"
+      ],
+      "confusions": [
+        "London Eye"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Wiener Riesenrad",
+        "file": "Wien Riesenrad.jpg",
+        "author": "Thomas Ledl",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0059",
+      "answer": "Stephansdom",
+      "accepted": [
+        "Stephansdom",
+        "Steffl",
+        "Stephansdom Wien"
+      ],
+      "tooGeneral": [
+        "Wien",
+        "Kirche"
+      ],
+      "confusions": [
+        "Kölner Dom"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Stephansdom",
+        "file": "Wien - Stephansdom (1).JPG",
+        "author": "C.Stadler/Bwag",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0060",
+      "answer": "Schloss Schönbrunn",
+      "accepted": [
+        "Schloss Schönbrunn",
+        "Schönbrunn"
+      ],
+      "tooGeneral": [
+        "Wien",
+        "Schloss"
+      ],
+      "confusions": [
+        "Schloss Versailles"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Schloss Schönbrunn",
+        "file": "Wien - Schloss Schönbrunn.JPG",
+        "author": "C.Stadler/Bwag",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0061",
+      "answer": "Prager Burg",
+      "accepted": [
+        "Prager Burg",
+        "Hradschin"
+      ],
+      "tooGeneral": [
+        "Prag",
+        "Burg"
+      ],
+      "confusions": [
+        "Karlsbrücke"
+      ],
+      "difficulty": "schwer",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Prager Burg",
+        "file": "Karlův most Praha, Staré Město 20170810 007.jpg",
+        "author": "Tilman2007",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0062",
+      "answer": "Karlsbrücke",
+      "accepted": [
+        "Karlsbrücke",
+        "Karlsbrücke Prag"
+      ],
+      "tooGeneral": [
+        "Prag",
+        "Brücke"
+      ],
+      "confusions": [
+        "Kapellbrücke"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Karlsbrücke",
+        "file": "Puente Carlos, Praga, República Checa, 2022-07-02, DD 234-236 HDR.jpg",
+        "author": "Diego Delso",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0063",
+      "answer": "Basilius-Kathedrale",
+      "accepted": [
+        "Basilius-Kathedrale"
+      ],
+      "tooGeneral": [
+        "Moskau",
+        "Kirche"
+      ],
+      "confusions": [
+        "Kreml"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Basilius-Kathedrale",
+        "file": "Saint Basil's Cathedral in Moscow.jpg",
+        "author": "Tsy1980",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0064",
+      "answer": "Kreml",
+      "accepted": [
+        "Kreml",
+        "Moskauer Kreml"
+      ],
+      "tooGeneral": [
+        "Moskau",
+        "Burg"
+      ],
+      "confusions": [
+        "Basilius-Kathedrale"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Moskauer Kreml",
+        "file": "Moscow Kremlin and Bolshoy Kamenny Bridge late evening 01.JPG",
+        "author": "Andrey Korzun",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0065",
+      "answer": "Hagia Sophia",
+      "accepted": [
+        "Hagia Sophia",
+        "Ayasofya"
+      ],
+      "tooGeneral": [
+        "Istanbul",
+        "Moschee",
+        "Kirche"
+      ],
+      "confusions": [
+        "Blaue Moschee"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Hagia Sophia",
+        "file": "Hagia Sophia Mars 2013.jpg",
+        "author": "Arild Vågen",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0066",
+      "answer": "Blaue Moschee",
+      "accepted": [
+        "Blaue Moschee",
+        "Sultan-Ahmed-Moschee"
+      ],
+      "tooGeneral": [
+        "Istanbul",
+        "Moschee"
+      ],
+      "confusions": [
+        "Hagia Sophia"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Sultan-Ahmed-Moschee",
+        "file": "Sultan Ahmed Mosque Istanbul Turkey retouched.jpg",
+        "author": "Dersaadet",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0067",
+      "answer": "Freiheitsstatue",
+      "accepted": [
+        "Freiheitsstatue",
+        "Statue of Liberty"
+      ],
+      "tooGeneral": [
+        "New York",
+        "Statue"
+      ],
+      "confusions": [
+        "Christusstatue"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Freiheitsstatue",
+        "file": "Statue of Liberty, NY.jpg",
+        "author": "William Warby",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0068",
+      "answer": "Empire State Building",
+      "accepted": [
+        "Empire State Building"
+      ],
+      "tooGeneral": [
+        "New York",
+        "Wolkenkratzer"
+      ],
+      "confusions": [
+        "Chrysler Building"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Empire State Building",
+        "file": "View of Empire State Building from Rockefeller Center New York City dllu (vertical crop).jpg",
+        "author": "Dllu",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0069",
+      "answer": "Golden Gate Bridge",
+      "accepted": [
+        "Golden Gate Bridge",
+        "Golden Gate"
+      ],
+      "tooGeneral": [
+        "San Francisco",
+        "Brücke"
+      ],
+      "confusions": [
+        "Tower Bridge",
+        "Brooklyn Bridge"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Golden Gate Bridge",
+        "file": "Golden Gate Bridge as seen from Battery East.jpg",
+        "author": "Frank Schulenburg",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0070",
+      "answer": "Brooklyn Bridge",
+      "accepted": [
+        "Brooklyn Bridge",
+        "Brooklyn-Brücke"
+      ],
+      "tooGeneral": [
+        "New York",
+        "Brücke"
+      ],
+      "confusions": [
+        "Golden Gate Bridge"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Brooklyn Bridge",
+        "file": "Brooklyn Bridge NY.jpg",
+        "author": "Tiago Fioreze",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0071",
+      "answer": "Weißes Haus",
+      "accepted": [
+        "Weißes Haus",
+        "White House"
+      ],
+      "tooGeneral": [
+        "Washington",
+        "Gebäude"
+      ],
+      "confusions": [
+        "Kapitol"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Weißes Haus",
+        "file": "White House north and south sides.jpg",
+        "author": "(top)Cezary p(bottom)MattWade",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0072",
+      "answer": "Kapitol",
+      "accepted": [
+        "Kapitol",
+        "Kapitol der Vereinigten Staaten",
+        "Capitol"
+      ],
+      "tooGeneral": [
+        "Washington",
+        "Gebäude"
+      ],
+      "confusions": [
+        "Weißes Haus"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Kapitol der Vereinigten Staaten",
+        "file": "US Capitol east side.JPG",
+        "author": "Martin Falbisoner",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0073",
+      "answer": "Mount Rushmore",
+      "accepted": [
+        "Mount Rushmore",
+        "Mount Rushmore National Memorial"
+      ],
+      "tooGeneral": [
+        "Denkmal",
+        "USA"
+      ],
+      "confusions": [
+        "Crazy Horse"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Mount Rushmore National Memorial",
+        "file": "Mount Rushmore detail view (100MP).jpg",
+        "author": "Thomas Wolf, www.foto-tw.de",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0074",
+      "answer": "Grand Canyon",
+      "accepted": [
+        "Grand Canyon"
+      ],
+      "tooGeneral": [
+        "Schlucht",
+        "USA"
+      ],
+      "confusions": [
+        "Antelope Canyon"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Grand Canyon",
+        "file": "Grand Canyon South Rim Trail P4140464.jpg",
+        "author": "Alexander Migl",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0075",
+      "answer": "Niagarafälle",
+      "accepted": [
+        "Niagarafälle",
+        "Niagara Falls"
+      ],
+      "tooGeneral": [
+        "Wasserfall"
+      ],
+      "confusions": [
+        "Victoriafälle"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Niagarafälle",
+        "file": "Niagara 01.jpg",
+        "author": "ErwinMeier",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0076",
+      "answer": "Hollywood-Schriftzug",
+      "accepted": [
+        "Hollywood-Schriftzug",
+        "Hollywood Sign",
+        "Hollywood"
+      ],
+      "tooGeneral": [
+        "Los Angeles",
+        "Schriftzug"
+      ],
+      "confusions": [
+        "Walk of Fame"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Hollywood Sign",
+        "file": "Hollywood Sign (Zuschnitt).jpg",
+        "author": "Thomas Wolf, www.foto-tw.de",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0077",
+      "answer": "Chrysler Building",
+      "accepted": [
+        "Chrysler Building"
+      ],
+      "tooGeneral": [
+        "New York",
+        "Wolkenkratzer"
+      ],
+      "confusions": [
+        "Empire State Building"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Chrysler Building",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
+      }
+    },
+    {
+      "id": "pic-se-0078",
+      "answer": "CN Tower",
+      "accepted": [
+        "CN Tower"
+      ],
+      "tooGeneral": [
+        "Toronto",
+        "Turm"
+      ],
+      "confusions": [
+        "Space Needle"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "CN Tower",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Toronto_-_ON_-_CN_Tower_(Bremner_Blvd).jpg: Lizenz nicht erlaubt: FAL"
+      }
+    },
+    {
+      "id": "pic-se-0079",
+      "answer": "Space Needle",
+      "accepted": [
+        "Space Needle"
+      ],
+      "tooGeneral": [
+        "Seattle",
+        "Turm"
+      ],
+      "confusions": [
+        "CN Tower"
+      ],
+      "difficulty": "schwer",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Space Needle",
+        "file": "SpaceNeedleQAClose.jpg",
+        "author": "MyName (Cacophony)",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0080",
+      "answer": "Christusstatue",
+      "accepted": [
+        "Christusstatue",
+        "Cristo Redentor",
+        "Christus der Erlöser"
+      ],
+      "tooGeneral": [
+        "Rio de Janeiro",
+        "Statue"
+      ],
+      "confusions": [
+        "Freiheitsstatue"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Cristo Redentor",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
+      }
+    },
+    {
+      "id": "pic-se-0081",
+      "answer": "Machu Picchu",
+      "accepted": [
+        "Machu Picchu"
+      ],
+      "tooGeneral": [
+        "Peru",
+        "Ruine"
+      ],
+      "confusions": [
+        "Chichén Itzá"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Machu Picchu",
+        "file": "Maccu Picchu Peru (132679159).jpeg",
+        "author": "Keith Gandy",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0082",
+      "answer": "Chichén Itzá",
+      "accepted": [
+        "Chichén Itzá",
+        "El Castillo"
+      ],
+      "tooGeneral": [
+        "Mexiko",
+        "Pyramide",
+        "Ruine"
+      ],
+      "confusions": [
+        "Machu Picchu"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Chichén Itzá",
+        "file": "Mexico location map.svg",
+        "author": "NordNordWest",
+        "licence": "CC BY 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+        "focus": null
+      },
+      "excluded": "Bild ungeeignet (Karte oder Grundriss statt Foto)"
+    },
+    {
+      "id": "pic-se-0083",
+      "answer": "Osterinsel-Statuen",
+      "accepted": [
+        "Osterinsel-Statuen",
+        "Moai",
+        "Osterinsel"
+      ],
+      "tooGeneral": [
+        "Statue"
+      ],
+      "confusions": [
+        "Easter Island"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Moai",
+        "file": "Ahu Tonga Riki sur Rapa Nui.jpg",
+        "author": "Jean-Paul Corlin",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0084",
+      "answer": "Pyramiden von Gizeh",
+      "accepted": [
+        "Pyramiden von Gizeh",
+        "Pyramiden",
+        "Cheops-Pyramide"
+      ],
+      "tooGeneral": [
+        "Ägypten",
+        "Pyramide"
+      ],
+      "confusions": [
+        "Chichén Itzá"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Pyramiden von Gizeh",
+        "file": "All Gizah Pyramids.jpg",
+        "author": "Ricardo Liberato",
+        "licence": "CC BY-SA 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0085",
+      "answer": "Sphinx von Gizeh",
+      "accepted": [
+        "Sphinx von Gizeh",
+        "Sphinx",
+        "Große Sphinx"
+      ],
+      "tooGeneral": [
+        "Ägypten",
+        "Statue"
+      ],
+      "confusions": [
+        "Pyramiden von Gizeh"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Sphinx von Gizeh",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
+      }
+    },
+    {
+      "id": "pic-se-0086",
+      "answer": "Abu Simbel",
+      "accepted": [
+        "Abu Simbel",
+        "Tempel von Abu Simbel"
+      ],
+      "tooGeneral": [
+        "Ägypten",
+        "Tempel"
+      ],
+      "confusions": [
+        "Karnak"
+      ],
+      "difficulty": "schwer",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Abu Simbel",
+        "file": "معبد ابوسمبل.jpg",
+        "author": "Khalil aswan",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0087",
+      "answer": "Petra",
+      "accepted": [
+        "Petra",
+        "Felsenstadt Petra",
+        "Schatzhaus"
+      ],
+      "tooGeneral": [
+        "Jordanien",
+        "Ruine"
+      ],
+      "confusions": [
+        "Abu Simbel"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Petra (Jordanien)",
+        "file": "Al-Khazneh, Petra, Jordan.jpg",
+        "author": "Vyacheslav Argenberg",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0088",
+      "answer": "Burj Khalifa",
+      "accepted": [
+        "Burj Khalifa",
+        "Burj Dubai"
+      ],
+      "tooGeneral": [
+        "Dubai",
+        "Wolkenkratzer"
+      ],
+      "confusions": [
+        "Burj al Arab"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Burj Khalifa",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Burj_Khalifa.jpg: Datei nicht auf Commons"
+      }
+    },
+    {
+      "id": "pic-se-0089",
+      "answer": "Burj al Arab",
+      "accepted": [
+        "Burj al Arab"
+      ],
+      "tooGeneral": [
+        "Dubai",
+        "Hotel"
+      ],
+      "confusions": [
+        "Burj Khalifa"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Burj al Arab",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Burjalarab1.jpg: Datei nicht auf Commons"
+      }
+    },
+    {
+      "id": "pic-se-0090",
+      "answer": "Taj Mahal",
+      "accepted": [
+        "Taj Mahal",
+        "Tadsch Mahal"
+      ],
+      "tooGeneral": [
+        "Agra",
+        "Indien",
+        "Mausoleum"
+      ],
+      "confusions": [
+        "Felsendom"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Taj Mahal",
+        "file": "Taj Mahal, Agra, India edit3.jpg",
+        "author": "Taj_Mahal,_Agra,_India_edit2.jpg: Yann; edited by King of Hearts\nderivative work: Jbarta (talk)",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0091",
+      "answer": "Felsendom",
+      "accepted": [
+        "Felsendom"
+      ],
+      "tooGeneral": [
+        "Jerusalem"
+      ],
+      "confusions": [
+        "Taj Mahal",
+        "Al-Aqsa-Moschee"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Felsendom",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "16-04-04-Felsendom-Tempelberg-Jerusalem-RalfR-WAT_6385.jpg: Lizenz nicht erlaubt: GFDL 1.2"
+      }
+    },
+    {
+      "id": "pic-se-0092",
+      "answer": "Chinesische Mauer",
+      "accepted": [
+        "Chinesische Mauer",
+        "Große Mauer"
+      ],
+      "tooGeneral": [
+        "China",
+        "Mauer"
+      ],
+      "confusions": [
+        "Hadrianswall"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Chinesische Mauer",
+        "file": "Great Wall of China at Simatai 02.JPG",
+        "author": "Namiac",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0093",
+      "answer": "Verbotene Stadt",
+      "accepted": [
+        "Verbotene Stadt",
+        "Kaiserpalast"
+      ],
+      "tooGeneral": [
+        "Peking",
+        "Palast"
+      ],
+      "confusions": [
+        "Himmelstempel"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Verbotene Stadt",
+        "file": "Meridian Gate (Forbidden City) 2015 December (morning).jpg",
+        "author": "Morio",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0094",
+      "answer": "Terrakotta-Armee",
+      "accepted": [
+        "Terrakotta-Armee"
+      ],
+      "tooGeneral": [
+        "China",
+        "Statuen"
+      ],
+      "confusions": [
+        "Buddha-Statue"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Terrakotta-Armee",
+        "file": "Terracotta army xian.jpg",
+        "author": null,
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0095",
+      "answer": "Angkor Wat",
+      "accepted": [
+        "Angkor Wat",
+        "Angkor Vat"
+      ],
+      "tooGeneral": [
+        "Kambodscha",
+        "Tempel"
+      ],
+      "confusions": [
+        "Borobudur"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Angkor Wat",
+        "file": "Angkor Wat.jpg",
+        "author": "Bjørn Christian Tørrissen",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0096",
+      "answer": "Borobudur",
+      "accepted": [
+        "Borobudur"
+      ],
+      "tooGeneral": [
+        "Indonesien",
+        "Tempel"
+      ],
+      "confusions": [
+        "Angkor Wat"
+      ],
+      "difficulty": "schwer",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Borobudur",
+        "file": "Borobudur-Nothwest-view.jpg",
+        "author": "Gunawan Kartapranata",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0097",
+      "answer": "Petronas Towers",
+      "accepted": [
+        "Petronas Towers",
+        "Petronas Twin Towers"
+      ],
+      "tooGeneral": [
+        "Kuala Lumpur",
+        "Wolkenkratzer"
+      ],
+      "confusions": [
+        "World Trade Center"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Petronas Towers",
+        "file": "The Twins SE Asia 2019 (49171985716) (4to3-1).jpg",
+        "author": "James Kerwin from Tbilisi",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0098",
+      "answer": "Fuji",
+      "accepted": [
+        "Fuji",
+        "Fujisan",
+        "Fudschijama",
+        "Mount Fuji"
+      ],
+      "tooGeneral": [
+        "Japan",
+        "Berg",
+        "Vulkan"
+      ],
+      "confusions": [
+        "Kilimandscharo"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Fuji",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
+      }
+    },
+    {
+      "id": "pic-se-0099",
+      "answer": "Goldener Pavillon",
+      "accepted": [
+        "Goldener Pavillon",
+        "Kinkaku-ji"
+      ],
+      "tooGeneral": [
+        "Kyoto",
+        "Tempel"
+      ],
+      "confusions": [
+        "Silberner Pavillon"
+      ],
+      "difficulty": "schwer",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Kinkaku-ji",
+        "file": "Kinkaku-ji Gold Pavilion close-up.jpg",
+        "author": "Rdsmith4",
+        "licence": "CC BY-SA 2.5",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0100",
+      "answer": "Marina Bay Sands",
+      "accepted": [
+        "Marina Bay Sands"
+      ],
+      "tooGeneral": [
+        "Singapur",
+        "Hotel"
+      ],
+      "confusions": [
+        "Burj al Arab"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Marina Bay Sands",
+        "file": "Marina Bay Sands in the evening - 20101120.jpg",
+        "author": "Someformofhuman",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0101",
+      "answer": "Opernhaus Sydney",
+      "accepted": [
+        "Opernhaus Sydney",
+        "Sydney Opera House",
+        "Oper Sydney"
+      ],
+      "tooGeneral": [
+        "Sydney",
+        "Oper"
+      ],
+      "confusions": [
+        "Elbphilharmonie"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Opernhaus Sydney",
+        "file": "Sydney Australia. (21339175489).jpg",
+        "author": "Bernard Spragg. NZ from Christchurch, New Zealand",
+        "licence": "CC0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0102",
+      "answer": "Harbour Bridge",
+      "accepted": [
+        "Harbour Bridge",
+        "Sydney Harbour Bridge"
+      ],
+      "tooGeneral": [
+        "Sydney",
+        "Brücke"
+      ],
+      "confusions": [
+        "Golden Gate Bridge"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Sydney Harbour Bridge",
+        "file": "Sydney Harbour Bridge from Circular Quay.jpg",
+        "author": "JJ Harrison (https://www.jjharrison.com.au/)",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0103",
+      "answer": "Uluru",
+      "accepted": [
+        "Uluru",
+        "Ayers Rock"
+      ],
+      "tooGeneral": [
+        "Australien",
+        "Felsen"
+      ],
+      "confusions": [
+        "Kata Tjuta"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Uluru",
+        "file": "Sunset at Uluru on July 30, 2005.jpg",
+        "author": "Thomas Schoch",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0104",
+      "answer": "Tafelberg",
+      "accepted": [
+        "Tafelberg",
+        "Table Mountain"
+      ],
+      "tooGeneral": [
+        "Kapstadt",
+        "Berg"
+      ],
+      "confusions": [
+        "Zuckerhut"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Tafelberg (Südafrika)",
+        "file": "Stolová hora z Milnerton Rural, Kapské Město, Jihoafrická republika - panoramio.jpg",
+        "author": "Pavel Špindler",
+        "licence": "CC BY 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0105",
+      "answer": "Zuckerhut",
+      "accepted": [
+        "Zuckerhut",
+        "Pão de Açúcar"
+      ],
+      "tooGeneral": [
+        "Rio de Janeiro",
+        "Berg"
+      ],
+      "confusions": [
+        "Tafelberg"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Zuckerhut (Rio de Janeiro)",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
+      }
+    },
+    {
+      "id": "pic-se-0106",
+      "answer": "Victoriafälle",
+      "accepted": [
+        "Victoriafälle",
+        "Victoria Falls",
+        "Mosi-oa-Tunya"
+      ],
+      "tooGeneral": [
+        "Wasserfall"
+      ],
+      "confusions": [
+        "Niagarafälle"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Victoriafälle",
+        "file": "Cataratas Victoria, Zambia-Zimbabue, 2018-07-27, DD 06.jpg",
+        "author": "Diego Delso",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0107",
+      "answer": "Kilimandscharo",
+      "accepted": [
+        "Kilimandscharo",
+        "Kilimanjaro",
+        "Kibo"
+      ],
+      "tooGeneral": [
+        "Berg",
+        "Tansania",
+        "Vulkan"
+      ],
+      "confusions": [
+        "Fuji"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Kilimandscharo",
+        "file": "Kibo summit of Mt Kilimanjaro 001.JPG",
+        "author": "Yosemite",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0108",
+      "answer": "Iguazú-Wasserfälle",
+      "accepted": [
+        "Iguazú-Wasserfälle",
+        "Iguazú",
+        "Iguaçu"
+      ],
+      "tooGeneral": [
+        "Wasserfall"
+      ],
+      "confusions": [
+        "Victoriafälle"
+      ],
+      "difficulty": "schwer",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Iguazú-Wasserfälle",
+        "file": "20170821 Iguazú-Wasserfälle (Brasilien).jpg",
+        "author": "Matthias Bethke",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0109",
+      "answer": "Dom von Florenz",
+      "accepted": [
+        "Dom von Florenz",
+        "Kathedrale von Florenz",
+        "Santa Maria del Fiore",
+        "Florentiner Dom"
+      ],
+      "tooGeneral": [
+        "Florenz",
+        "Kirche"
+      ],
+      "confusions": [
+        "Petersdom"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Kathedrale von Florenz",
+        "file": "View of Santa Maria del Fiore in Florence.jpg",
+        "author": "Bruce Stokes on Flickr",
+        "licence": "CC BY-SA 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0110",
+      "answer": "Ponte Vecchio",
+      "accepted": [
+        "Ponte Vecchio"
+      ],
+      "tooGeneral": [
+        "Florenz",
+        "Brücke"
+      ],
+      "confusions": [
+        "Rialtobrücke"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Ponte Vecchio",
+        "file": "Pontevecchioview.jpg",
+        "author": "Richardfabi",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0111",
+      "answer": "Tempelhof",
+      "accepted": [
+        "Tempelhof",
+        "Flughafen Tempelhof"
+      ],
+      "tooGeneral": [
+        "Berlin",
+        "Flughafen"
+      ],
+      "confusions": [
+        "Reichstagsgebäude"
+      ],
+      "difficulty": "schwer",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Flughafen Berlin-Tempelhof",
+        "file": "Berlin - Flughafen Tempelhof - 2016.jpg",
+        "author": "Avda",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "focus": null
+      },
+      "uncertain": true,
+      "note": "Aus der Luft wenig bekanntes Motiv, Schwierigkeit prüfen"
+    },
+    {
+      "id": "pic-se-0112",
+      "answer": "Berliner Mauer",
+      "accepted": [
+        "Berliner Mauer",
+        "Mauer",
+        "East Side Gallery"
+      ],
+      "tooGeneral": [
+        "Berlin"
+      ],
+      "confusions": [
+        "Chinesische Mauer"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Berliner Mauer",
+        "file": "Karte berliner mauer de19xx.png",
+        "author": "Webcyss",
+        "licence": "CC BY-SA 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "focus": null
+      },
+      "excluded": "Bild ungeeignet (Karte oder Grundriss statt Foto)"
+    },
+    {
+      "id": "pic-se-0113",
+      "answer": "Checkpoint Charlie",
+      "accepted": [
+        "Checkpoint Charlie"
+      ],
+      "tooGeneral": [
+        "Berlin",
+        "Grenzübergang"
+      ],
+      "confusions": [
+        "Brandenburger Tor"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Checkpoint Charlie",
+        "file": "Checkpoint Charlie1.jpg",
+        "author": "Lyricmac at en.wikipedia",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0114",
+      "answer": "Siegessäule",
+      "accepted": [
+        "Siegessäule",
+        "Goldelse",
+        "Berliner Siegessäule"
+      ],
+      "tooGeneral": [
+        "Berlin",
+        "Säule"
+      ],
+      "confusions": [
+        "Fernsehturm"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Siegessäule (Berlin)",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Berlin_-_Siegessäule1.jpg: Lizenz nicht erlaubt: FAL"
+      }
+    },
+    {
+      "id": "pic-se-0115",
+      "answer": "Kaiser-Wilhelm-Gedächtniskirche",
+      "accepted": [
+        "Kaiser-Wilhelm-Gedächtniskirche",
+        "Gedächtniskirche",
+        "Hohler Zahn"
+      ],
+      "tooGeneral": [
+        "Berlin",
+        "Kirche"
+      ],
+      "confusions": [
+        "Berliner Dom"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Kaiser-Wilhelm-Gedächtniskirche",
+        "file": "Gedächtniskirche1.JPG",
+        "author": "nl:User:GerardM",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0116",
+      "answer": "Berliner Dom",
+      "accepted": [
+        "Berliner Dom",
+        "Dom"
+      ],
+      "tooGeneral": [
+        "Berlin",
+        "Kirche"
+      ],
+      "confusions": [
+        "Kaiser-Wilhelm-Gedächtniskirche"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Berliner Dom",
+        "file": "Berliner Dom vor Sonnenuntergang.jpg",
+        "author": "Thomas Wolf, www.foto-tw.de",
+        "licence": "CC BY-SA 3.0 de",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0117",
+      "answer": "Münchner Rathaus",
+      "accepted": [
+        "Münchner Rathaus",
+        "Neues Rathaus",
+        "Rathaus München"
+      ],
+      "tooGeneral": [
+        "München",
+        "Rathaus"
+      ],
+      "confusions": [
+        "Hamburger Rathaus"
+      ],
+      "difficulty": "schwer",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Neues Rathaus (München)",
+        "file": "Neues Rathaus München 2018 (cropped).jpg",
+        "author": "Steffen Flor",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0118",
+      "answer": "Hamburger Rathaus",
+      "accepted": [
+        "Hamburger Rathaus",
+        "Rathaus Hamburg"
+      ],
+      "tooGeneral": [
+        "Hamburg",
+        "Rathaus"
+      ],
+      "confusions": [
+        "Münchner Rathaus"
+      ],
+      "difficulty": "schwer",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Hamburger Rathaus",
+        "file": "Hamburg Rathausmarkt und Rathaus.jpg",
+        "author": "Arnoldius",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0119",
+      "answer": "Allianz Arena",
+      "accepted": [
+        "Allianz Arena",
+        "Arena München"
+      ],
+      "tooGeneral": [
+        "München",
+        "Stadion"
+      ],
+      "confusions": [
+        "Signal Iduna Park"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Allianz Arena",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Allianz-Arena_logo.svg: Datei nicht auf Commons"
+      }
+    },
+    {
+      "id": "pic-se-0120",
+      "answer": "Fehmarnsundbrücke",
+      "accepted": [
+        "Fehmarnsundbrücke"
+      ],
+      "tooGeneral": [
+        "Brücke",
+        "Fehmarn"
+      ],
+      "confusions": [
+        "Köhlbrandbrücke"
+      ],
+      "difficulty": "schwer",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Fehmarnsundbrücke",
+        "file": "Fehmarnsundbruecke-msu-2023-0I9A-0566-0566.jpg",
+        "author": "Matthias Süßen",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0121",
+      "answer": "Externsteine",
+      "accepted": [
+        "Externsteine"
+      ],
+      "tooGeneral": [
+        "Felsen",
+        "Teutoburger Wald"
+      ],
+      "confusions": [
+        "Stonehenge"
+      ],
+      "difficulty": "schwer",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Externsteine",
+        "file": "Externsteine High Resolution v2 2015.jpg",
+        "author": "Tuxyso",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0122",
+      "answer": "Kaiserburg Nürnberg",
+      "accepted": [
+        "Kaiserburg Nürnberg",
+        "Nürnberger Burg",
+        "Kaiserburg"
+      ],
+      "tooGeneral": [
+        "Nürnberg",
+        "Burg"
+      ],
+      "confusions": [
+        "Wartburg"
+      ],
+      "difficulty": "schwer",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Nürnberger Burg",
+        "file": "Nürnberg Burg ArM.jpg",
+        "author": "ArtMechanic",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0123",
+      "answer": "Schweriner Schloss",
+      "accepted": [
+        "Schweriner Schloss",
+        "Schloss Schwerin"
+      ],
+      "tooGeneral": [
+        "Schwerin",
+        "Schloss"
+      ],
+      "confusions": [
+        "Schloss Neuschwanstein"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Schweriner Schloss",
+        "file": "Aerial image of Schwerin Castle (view from the east).jpg",
+        "author": "Carsten Steger",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0124",
+      "answer": "Schloss Moritzburg",
+      "accepted": [
+        "Schloss Moritzburg",
+        "Moritzburg"
+      ],
+      "tooGeneral": [
+        "Schloss",
+        "Sachsen"
+      ],
+      "confusions": [
+        "Schweriner Schloss"
+      ],
+      "difficulty": "schwer",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Schloss Moritzburg (Sachsen)",
+        "file": "Luftbild Schloss Moritzburg 2014-03-29 1.JPG",
+        "author": "Carsten Pietzsch",
+        "licence": "CC0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0125",
+      "answer": "Schloss Herrenchiemsee",
+      "accepted": [
+        "Schloss Herrenchiemsee",
+        "Herrenchiemsee",
+        "Neues Schloss Herrenchiemsee"
+      ],
+      "tooGeneral": [
+        "Schloss",
+        "Chiemsee"
+      ],
+      "confusions": [
+        "Schloss Versailles"
+      ],
+      "difficulty": "schwer",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Neues Schloss Herrenchiemsee",
+        "file": "Aerial image of the New Palace Herrenchiemsee.jpg",
+        "author": "Carsten Steger",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0126",
+      "answer": "Römer",
+      "accepted": [
+        "Römer",
+        "Frankfurter Römer",
+        "Römerberg"
+      ],
+      "tooGeneral": [
+        "Frankfurt",
+        "Rathaus"
+      ],
+      "confusions": [
+        "Hamburger Rathaus"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Römer (Frankfurt am Main)",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Frankfurt_Am_Main-Roemerberg_19-27_von_Suedosten-20110307.jpg: Lizenz nicht erlaubt: GFDL 1.2"
+      }
+    },
+    {
+      "id": "pic-se-0127",
+      "answer": "Aachener Dom",
+      "accepted": [
+        "Aachener Dom",
+        "Kaiserdom Aachen",
+        "Dom zu Aachen"
+      ],
+      "tooGeneral": [
+        "Aachen",
+        "Kirche"
+      ],
+      "confusions": [
+        "Kölner Dom"
+      ],
+      "difficulty": "schwer",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Aachener Dom",
+        "file": "Aachen Germany Imperial-Cathedral-01.jpg",
+        "author": "CEphoto, Uwe Aranas",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0128",
+      "answer": "Wuppertaler Schwebebahn",
+      "accepted": [
+        "Wuppertaler Schwebebahn",
+        "Schwebebahn"
+      ],
+      "tooGeneral": [
+        "Wuppertal",
+        "Bahn"
+      ],
+      "confusions": [
+        "Hängebahn"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Wuppertaler Schwebebahn",
+        "file": "Schwebebahn G15.jpg",
+        "author": "Max Grobecker",
+        "licence": "CC BY-SA 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0129",
+      "answer": "Zeche Zollverein",
+      "accepted": [
+        "Zeche Zollverein",
+        "Zollverein"
+      ],
+      "tooGeneral": [
+        "Essen",
+        "Zeche"
+      ],
+      "confusions": [
+        "Landschaftspark Duisburg-Nord"
+      ],
+      "difficulty": "schwer",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Zeche Zollverein",
+        "file": "Aerial image of shaft 12 of the Zollverein Coal Mine Industrial Complex in Essen (view from the east).jpg",
+        "author": "Carsten Steger",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0130",
+      "answer": "Leuchtturm Westerhever",
+      "accepted": [
+        "Leuchtturm Westerhever",
+        "Westerheversand",
+        "Leuchtturm Westerheversand"
+      ],
+      "tooGeneral": [
+        "Leuchtturm"
+      ],
+      "confusions": [
+        "Leuchtturm Roter Sand"
+      ],
+      "difficulty": "schwer",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Leuchtturm Westerheversand",
+        "file": "Leuchtturm in Westerheversand crop.jpg",
+        "author": "Marco Leiter",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0131",
+      "answer": "Rotes Rathaus",
+      "accepted": [
+        "Rotes Rathaus",
+        "Berliner Rathaus"
+      ],
+      "tooGeneral": [
+        "Berlin",
+        "Rathaus"
+      ],
+      "confusions": [
+        "Reichstagsgebäude"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Rotes Rathaus",
+        "file": "Rotes Rathaus in Berlin-Mitte.jpg",
+        "author": "Duden-Dödel",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0132",
+      "answer": "Westminster Abbey",
+      "accepted": [
+        "Westminster Abbey",
+        "Westminster-Abtei"
+      ],
+      "tooGeneral": [
+        "London",
+        "Kirche"
+      ],
+      "confusions": [
+        "Big Ben"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Westminster Abbey",
+        "file": "Westminster Abbey St Peter.jpg",
+        "author": "Σπάρτακος (changes by Rabanus Flavus)",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0133",
+      "answer": "St Paul’s Cathedral",
+      "accepted": [
+        "St Paul’s Cathedral",
+        "St. Paul’s",
+        "Saint Paul’s Cathedral"
+      ],
+      "tooGeneral": [
+        "London",
+        "Kirche"
+      ],
+      "confusions": [
+        "Petersdom"
+      ],
+      "difficulty": "schwer",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "St Paul’s Cathedral",
+        "file": "Cathedral of Saint-Paul - 2014-08-04.jpg",
+        "author": "PierreSelim",
+        "licence": "CC0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0134",
+      "answer": "Edinburgh Castle",
+      "accepted": [
+        "Edinburgh Castle",
+        "Burg Edinburgh"
+      ],
+      "tooGeneral": [
+        "Edinburgh",
+        "Burg"
+      ],
+      "confusions": [
+        "Prager Burg"
+      ],
+      "difficulty": "schwer",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Edinburgh Castle",
+        "file": "Edinburgh Castle A255786 037.jpg",
+        "author": "oskar karlin",
+        "licence": "CC BY-SA 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0135",
+      "answer": "Guggenheim-Museum Bilbao",
+      "accepted": [
+        "Guggenheim-Museum Bilbao",
+        "Guggenheim Bilbao",
+        "Guggenheim"
+      ],
+      "tooGeneral": [
+        "Bilbao",
+        "Museum"
+      ],
+      "confusions": [
+        "Elbphilharmonie"
+      ],
+      "difficulty": "schwer",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Guggenheim-Museum Bilbao",
+        "file": "Guggenheim-bilbao-jan05.jpg",
+        "author": "Photograph taken by User:MykReeve.",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0136",
+      "answer": "Hallstatt",
+      "accepted": [
+        "Hallstatt"
+      ],
+      "tooGeneral": [
+        "Österreich",
+        "Dorf"
+      ],
+      "confusions": [
+        "Hallstätter See"
+      ],
+      "difficulty": "schwer",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Hallstatt",
+        "file": "Hallstatt im Bezirk GM.png",
+        "author": "Joschi Täubler",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "focus": null
+      },
+      "uncertain": true,
+      "note": "Ortsansicht, Schwierigkeit prüfen"
+    },
+    {
+      "id": "pic-se-0137",
+      "answer": "Meteora",
+      "accepted": [
+        "Meteora",
+        "Meteora-Klöster"
+      ],
+      "tooGeneral": [
+        "Griechenland",
+        "Kloster"
+      ],
+      "confusions": [
+        "Mont-Saint-Michel"
+      ],
+      "difficulty": "schwer",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Meteora",
+        "file": "Meteora with view over Kastraki.jpg",
+        "author": "User:Alma",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-se-0138",
+      "answer": "Moulin Rouge",
+      "accepted": [
+        "Moulin Rouge"
+      ],
+      "tooGeneral": [
+        "Paris",
+        "Varieté"
+      ],
+      "confusions": [
+        "Windmühle"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Moulin Rouge",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Moulin_rouge_angela_ender.JPG: Datei nicht auf Commons"
+      }
+    },
+    {
+      "id": "pic-se-0139",
+      "answer": "Kinderdijk",
+      "accepted": [
+        "Kinderdijk",
+        "Mühlen von Kinderdijk"
+      ],
+      "tooGeneral": [
+        "Windmühlen",
+        "Niederlande"
+      ],
+      "confusions": [
+        "Moulin Rouge"
+      ],
+      "difficulty": "schwer",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Kinderdijk",
+        "file": "KinderdijkMolens01.jpg",
+        "author": "Lucas Hirschegger",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "focus": null
+      }
+    }
+  ]
+}

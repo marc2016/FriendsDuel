@@ -1,8 +1,10 @@
 package de.friendsduel.round.posterround;
 
+import de.friendsduel.room.BotLevel;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Team;
+import de.friendsduel.round.BotMove;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEffect;
 import de.friendsduel.round.RoundEffect.ForEveryone;
@@ -301,7 +303,7 @@ class PosterRoundType implements RoundType<PosterRoundSettings, PosterRound> {
               && !revealing.guesses().lockedOut().contains(player);
       case ANSWER ->
           playing.phase() instanceof Answering answering && answering.answerer().equals(player);
-      case SUGGEST, ACCEPT_ANSWER -> false;
+      case SUGGEST, ACCEPT_ANSWER, DRAW -> false;
     };
   }
 
@@ -357,6 +359,16 @@ class PosterRoundType implements RoundType<PosterRoundSettings, PosterRound> {
     return Stream.of(nextStage, revealing.helpAt(playing.settings()))
         .flatMap(Optional::stream)
         .min(Comparator.naturalOrder());
+  }
+
+  @Override
+  public boolean botsCanPlay() {
+    return true;
+  }
+
+  @Override
+  public Optional<BotMove> botMove(PosterRound state, Nickname bot, BotLevel level) {
+    return PosterRoundBot.moveOf(state, bot, level);
   }
 
   @Override

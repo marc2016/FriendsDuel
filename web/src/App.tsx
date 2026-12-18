@@ -48,6 +48,7 @@ function AdminArea() {
     saveTmdbApiKey,
     removeTmdbApiKey,
     switchTestRound,
+    switchMusicQuiz,
   } = useSiteAdminConnection()
   return (
     <LookOfTheScreen look={DEFAULT_LOOK}>
@@ -67,6 +68,7 @@ function AdminArea() {
         onSaveTmdbApiKey={saveTmdbApiKey}
         onRemoveTmdbApiKey={removeTmdbApiKey}
         onSwitchTestRound={switchTestRound}
+        onSwitchMusicQuiz={switchMusicQuiz}
       />
     </LookOfTheScreen>
   )
@@ -181,6 +183,7 @@ function PlayerAndSpectatorScreens({
         send({ type: 'setMultiplier', position, multiplier }),
       onSetPlaylistEntrySettings: (position, settings) =>
         send({ type: 'setPlaylistEntrySettings', position, settings }),
+      onAddBot: (level, team) => send({ type: 'addBot', level, team }),
       onRemovePlayer: (nickname) => send({ type: 'removePlayer', nickname }),
       onMovePlayer: (nickname, team) => send({ type: 'movePlayer', nickname, team }),
       onHandOverAdmin: (nickname) => send({ type: 'handOverAdmin', nickname }),
@@ -219,6 +222,7 @@ function PlayerAndSpectatorScreens({
                         action,
                         text: input?.text ?? null,
                         choice: input?.choice ?? null,
+                        durationMillis: input?.durationMillis ?? null,
                       })
                     }
                     interventions={interventions}

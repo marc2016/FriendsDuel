@@ -125,6 +125,7 @@ function renderMatchSeenBy(
           self: false,
           connected: true,
           avatar: ANY_AVATAR,
+          bot: null,
         })),
       },
       {
@@ -136,6 +137,7 @@ function renderMatchSeenBy(
           self: false,
           connected: true,
           avatar: ANY_AVATAR,
+          bot: null,
         })),
       },
     ],
@@ -151,6 +153,7 @@ function renderMatchSeenBy(
         roundType: 'surveyBoard',
         timeLimitStart: 995_000,
         deadline: 1_035_000,
+        signalAt: null,
         atTurn: ['Ben'],
         everyoneAtTurn: false,
         allowedActions,

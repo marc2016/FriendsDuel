@@ -1,0 +1,3283 @@
+{
+  "pack": "personen",
+  "name": "Berühmte Persönlichkeiten",
+  "language": "de",
+  "reviewed": true,
+  "pictures": [
+    {
+      "id": "pic-pe-0001",
+      "answer": "Albert Einstein",
+      "accepted": [
+        "Albert Einstein",
+        "Einstein"
+      ],
+      "tooGeneral": [
+        "Physiker"
+      ],
+      "confusions": [
+        "Max Planck"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Albert Einstein",
+        "file": "Albert Einstein 1921 by F Schmutzer.jpg",
+        "author": "Ferdinand Schmutzer",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0002",
+      "answer": "Johann Wolfgang von Goethe",
+      "accepted": [
+        "Johann Wolfgang von Goethe",
+        "Goethe",
+        "Johann Wolfgang Goethe"
+      ],
+      "tooGeneral": [
+        "Dichter"
+      ],
+      "confusions": [
+        "Friedrich Schiller"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Johann Wolfgang von Goethe",
+        "file": "Goethe (Stieler 1828).jpg",
+        "author": "Joseph Karl Stieler",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0003",
+      "answer": "Friedrich Schiller",
+      "accepted": [
+        "Friedrich Schiller",
+        "Schiller",
+        "Friedrich von Schiller"
+      ],
+      "tooGeneral": [
+        "Dichter"
+      ],
+      "confusions": [
+        "Goethe"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Friedrich Schiller",
+        "file": "Friedrich Schiller by Ludovike Simanowiz.jpg",
+        "author": "Ludovike Simanowiz",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0004",
+      "answer": "Ludwig van Beethoven",
+      "accepted": [
+        "Ludwig van Beethoven",
+        "Beethoven"
+      ],
+      "tooGeneral": [
+        "Komponist"
+      ],
+      "confusions": [
+        "Mozart"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Ludwig van Beethoven",
+        "file": "Beethoven.jpg",
+        "author": "Joseph Karl Stieler",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0005",
+      "answer": "Wolfgang Amadeus Mozart",
+      "accepted": [
+        "Wolfgang Amadeus Mozart",
+        "Mozart"
+      ],
+      "tooGeneral": [
+        "Komponist"
+      ],
+      "confusions": [
+        "Beethoven",
+        "Haydn"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Wolfgang Amadeus Mozart",
+        "file": "The Mozart Family - Wolfgang Amadeus Mozart headshot.jpg",
+        "author": "Johann Nepomuk della Croce",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0006",
+      "answer": "Johann Sebastian Bach",
+      "accepted": [
+        "Johann Sebastian Bach",
+        "Bach",
+        "J. S. Bach"
+      ],
+      "tooGeneral": [
+        "Komponist"
+      ],
+      "confusions": [
+        "Händel"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Johann Sebastian Bach",
+        "file": "Johann Sebastian Bach.png",
+        "author": "Elias Gottlob Haussmann",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0007",
+      "answer": "Richard Wagner",
+      "accepted": [
+        "Richard Wagner",
+        "Wagner"
+      ],
+      "tooGeneral": [
+        "Komponist"
+      ],
+      "confusions": [
+        "Brahms"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Richard Wagner",
+        "file": "RichardWagner.jpg",
+        "author": "Franz Hanfstaengl",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0008",
+      "answer": "Martin Luther",
+      "accepted": [
+        "Martin Luther",
+        "Luther"
+      ],
+      "tooGeneral": [
+        "Reformator",
+        "Mönch"
+      ],
+      "confusions": [
+        "Martin Luther King"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Martin Luther",
+        "file": "Lucas Cranach d.Ä. (Werkst.) - Porträt des Martin Luther (Lutherhaus Wittenberg).jpg",
+        "author": "Workshop of Lucas Cranach the Elder",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0009",
+      "answer": "Karl Marx",
+      "accepted": [
+        "Karl Marx",
+        "Marx"
+      ],
+      "tooGeneral": [
+        "Philosoph"
+      ],
+      "confusions": [
+        "Friedrich Engels"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Karl Marx",
+        "file": "Karl Marx by John Jabez Edwin Mayall 1875 - Restored.png",
+        "author": "John Jabez Edwin Mayall",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0010",
+      "answer": "Otto von Bismarck",
+      "accepted": [
+        "Otto von Bismarck",
+        "Bismarck"
+      ],
+      "tooGeneral": [
+        "Kanzler",
+        "Politiker"
+      ],
+      "confusions": [
+        "Wilhelm II."
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Otto von Bismarck",
+        "file": "Bismarck am Schreibtisch2.jpg",
+        "author": "André Bockmann",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0011",
+      "answer": "Wilhelm II.",
+      "accepted": [
+        "Wilhelm II.",
+        "Kaiser Wilhelm",
+        "Wilhelm der Zweite",
+        "Kaiser Wilhelm II."
+      ],
+      "tooGeneral": [
+        "Kaiser"
+      ],
+      "confusions": [
+        "Bismarck"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Wilhelm II. (Deutsches Reich)",
+        "file": "Kaiser Wilhelm II of Germany - 1902.jpg",
+        "author": "Studio of Thomas Heinrich Voigt",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      },
+      "excluded": "Inhaltsregel in AGENTS.md (Krieg, Diktatoren, Opfer)"
+    },
+    {
+      "id": "pic-pe-0012",
+      "answer": "Konrad Adenauer",
+      "accepted": [
+        "Konrad Adenauer",
+        "Adenauer"
+      ],
+      "tooGeneral": [
+        "Kanzler",
+        "Politiker"
+      ],
+      "confusions": [
+        "Ludwig Erhard"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Konrad Adenauer",
+        "file": "Bundesarchiv B 145 Bild-F005630-0005, Konrad Adenauer.jpg",
+        "author": "Unknown authorUnknown author",
+        "licence": "CC BY-SA 3.0 de",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0013",
+      "answer": "Willy Brandt",
+      "accepted": [
+        "Willy Brandt",
+        "Brandt"
+      ],
+      "tooGeneral": [
+        "Kanzler",
+        "Politiker"
+      ],
+      "confusions": [
+        "Helmut Schmidt"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Willy Brandt",
+        "file": "Bundesarchiv B 145 Bild-F057884-0009, Willy Brandt.jpg",
+        "author": "Engelbert Reineke",
+        "licence": "CC BY-SA 3.0 de",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0014",
+      "answer": "Helmut Schmidt",
+      "accepted": [
+        "Helmut Schmidt",
+        "Schmidt"
+      ],
+      "tooGeneral": [
+        "Kanzler",
+        "Politiker"
+      ],
+      "confusions": [
+        "Willy Brandt"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Helmut Schmidt",
+        "file": "Bundeskanzler Helmut Schmidt.jpg",
+        "author": "Hans Schafgans",
+        "licence": "CC BY-SA 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0015",
+      "answer": "Helmut Kohl",
+      "accepted": [
+        "Helmut Kohl",
+        "Kohl"
+      ],
+      "tooGeneral": [
+        "Kanzler",
+        "Politiker"
+      ],
+      "confusions": [
+        "Helmut Schmidt"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Helmut Kohl",
+        "file": "Helmut Kohl (1996).jpg",
+        "author": "Christian Lambiotte",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0016",
+      "answer": "Angela Merkel",
+      "accepted": [
+        "Angela Merkel",
+        "Merkel"
+      ],
+      "tooGeneral": [
+        "Kanzlerin",
+        "Politikerin"
+      ],
+      "confusions": [
+        "Ursula von der Leyen"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Angela Merkel",
+        "file": "Angela Merkel 2023.jpg",
+        "author": "Raimond Spekking",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0017",
+      "answer": "Marie Curie",
+      "accepted": [
+        "Marie Curie",
+        "Curie",
+        "Marie Skłodowska-Curie"
+      ],
+      "tooGeneral": [
+        "Physikerin",
+        "Chemikerin"
+      ],
+      "confusions": [
+        "Lise Meitner"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Marie Curie",
+        "file": "Marie Curie (Nobel-Chem).jpg",
+        "author": "Fotograv. - Generalstabens Litografiska Anstalt Stockholm",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0018",
+      "answer": "Isaac Newton",
+      "accepted": [
+        "Isaac Newton",
+        "Newton"
+      ],
+      "tooGeneral": [
+        "Physiker"
+      ],
+      "confusions": [
+        "Galileo Galilei"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Isaac Newton",
+        "file": "Sir Isaac Newton by Sir Godfrey Kneller, Bt.jpg",
+        "author": "Godfrey Kneller",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0019",
+      "answer": "Galileo Galilei",
+      "accepted": [
+        "Galileo Galilei",
+        "Galilei",
+        "Galileo"
+      ],
+      "tooGeneral": [
+        "Astronom"
+      ],
+      "confusions": [
+        "Kopernikus"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Galileo Galilei",
+        "file": "Galileo Galilei 2.jpg",
+        "author": "Domenico Tintoretto",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0020",
+      "answer": "Charles Darwin",
+      "accepted": [
+        "Charles Darwin",
+        "Darwin"
+      ],
+      "tooGeneral": [
+        "Naturforscher"
+      ],
+      "confusions": [
+        "Alexander von Humboldt"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Charles Darwin",
+        "file": "Charles Darwin seated crop.jpg",
+        "author": "Charles_Darwin_seated.jpg: Henry Maull (1829–1914) and John Fox (1832–1907) (Maull & Fox) [3]\nderivative work: Beao",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0021",
+      "answer": "Sigmund Freud",
+      "accepted": [
+        "Sigmund Freud",
+        "Freud"
+      ],
+      "tooGeneral": [
+        "Psychologe",
+        "Arzt"
+      ],
+      "confusions": [
+        "Carl Gustav Jung"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Sigmund Freud",
+        "file": "Sigmund Freud, by Max Halberstadt (cropped).jpg",
+        "author": "Max Halberstadt",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0022",
+      "answer": "Leonardo da Vinci",
+      "accepted": [
+        "Leonardo da Vinci",
+        "Leonardo",
+        "da Vinci"
+      ],
+      "tooGeneral": [
+        "Maler",
+        "Künstler"
+      ],
+      "confusions": [
+        "Michelangelo"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Leonardo da Vinci",
+        "file": "Leonardo da Vinci - presumed self-portrait - WGA12798.jpg",
+        "author": "Leonardo da Vinci",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0023",
+      "answer": "Michelangelo",
+      "accepted": [
+        "Michelangelo",
+        "Michelangelo Buonarroti"
+      ],
+      "tooGeneral": [
+        "Maler",
+        "Künstler"
+      ],
+      "confusions": [
+        "Leonardo da Vinci"
+      ],
+      "difficulty": "schwer",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Michelangelo",
+        "file": "Miguel Ángel, por Daniele da Volterra (detalle).jpg",
+        "author": "Attributed to Daniele da Volterra",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0024",
+      "answer": "Vincent van Gogh",
+      "accepted": [
+        "Vincent van Gogh",
+        "van Gogh"
+      ],
+      "tooGeneral": [
+        "Maler",
+        "Künstler"
+      ],
+      "confusions": [
+        "Paul Gauguin"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Vincent van Gogh",
+        "file": "Self-portrait - Vincent van Gogh.jpg",
+        "author": "Vincent van Gogh",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0025",
+      "answer": "Pablo Picasso",
+      "accepted": [
+        "Pablo Picasso",
+        "Picasso"
+      ],
+      "tooGeneral": [
+        "Maler",
+        "Künstler"
+      ],
+      "confusions": [
+        "Salvador Dalí"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Pablo Picasso",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Pablo_picasso_1.jpg: zu klein (199 px)"
+      }
+    },
+    {
+      "id": "pic-pe-0026",
+      "answer": "Salvador Dalí",
+      "accepted": [
+        "Salvador Dalí",
+        "Dalí"
+      ],
+      "tooGeneral": [
+        "Maler",
+        "Künstler"
+      ],
+      "confusions": [
+        "Picasso"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Salvador Dalí",
+        "file": "Salvador Dali NYWTS.jpg",
+        "author": "Roger Higgins, World Telegram staff photographer",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0027",
+      "answer": "Frida Kahlo",
+      "accepted": [
+        "Frida Kahlo",
+        "Kahlo",
+        "Frida"
+      ],
+      "tooGeneral": [
+        "Malerin",
+        "Künstlerin"
+      ],
+      "confusions": [
+        "Diego Rivera"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Frida Kahlo",
+        "file": "Guillermo Kahlo, Frida Kahlo, 1932.jpg",
+        "author": "Guillermo Kahlo",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0028",
+      "answer": "Rembrandt",
+      "accepted": [
+        "Rembrandt",
+        "Rembrandt van Rijn"
+      ],
+      "tooGeneral": [
+        "Maler",
+        "Künstler"
+      ],
+      "confusions": [
+        "Vermeer"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Rembrandt",
+        "file": "Rembrandt Self-portrait (Kenwood).jpg",
+        "author": "Rembrandt",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0029",
+      "answer": "William Shakespeare",
+      "accepted": [
+        "William Shakespeare",
+        "Shakespeare"
+      ],
+      "tooGeneral": [
+        "Dichter",
+        "Schriftsteller"
+      ],
+      "confusions": [
+        "Christopher Marlowe"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "William Shakespeare",
+        "file": "First Folio (cropped).jpg",
+        "author": "William Shakespeare",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0030",
+      "answer": "Napoleon Bonaparte",
+      "accepted": [
+        "Napoleon Bonaparte",
+        "Napoleon",
+        "Napoleon I.",
+        "Bonaparte"
+      ],
+      "tooGeneral": [
+        "Kaiser",
+        "Feldherr"
+      ],
+      "confusions": [
+        "Ludwig XIV."
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Napoleon Bonaparte",
+        "file": "Imperial Coat of Arms of France (1804-1815).svg",
+        "author": "Sodacan",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "focus": null
+      },
+      "excluded": "Inhaltsregel in AGENTS.md (Krieg, Diktatoren, Opfer)"
+    },
+    {
+      "id": "pic-pe-0031",
+      "answer": "Abraham Lincoln",
+      "accepted": [
+        "Abraham Lincoln",
+        "Lincoln"
+      ],
+      "tooGeneral": [
+        "Präsident"
+      ],
+      "confusions": [
+        "George Washington"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Abraham Lincoln",
+        "file": "Abraham Lincoln O-77 matte collodion print.jpg",
+        "author": "Alexander Gardner",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0032",
+      "answer": "George Washington",
+      "accepted": [
+        "George Washington",
+        "Washington"
+      ],
+      "tooGeneral": [
+        "Präsident"
+      ],
+      "confusions": [
+        "Abraham Lincoln"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "George Washington",
+        "file": "Gilbert Stuart Williamstown Portrait of George Washington.jpg",
+        "author": "Gilbert Stuart",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0033",
+      "answer": "John F. Kennedy",
+      "accepted": [
+        "John F. Kennedy",
+        "Kennedy",
+        "JFK",
+        "John Kennedy"
+      ],
+      "tooGeneral": [
+        "Präsident"
+      ],
+      "confusions": [
+        "Robert Kennedy"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "John F. Kennedy",
+        "file": "John F. Kennedy, White House color photo portrait.jpg",
+        "author": "Cecil W. Stoughton",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0034",
+      "answer": "Martin Luther King",
+      "accepted": [
+        "Martin Luther King",
+        "Martin Luther King Jr.",
+        "MLK"
+      ],
+      "tooGeneral": [
+        "Bürgerrechtler"
+      ],
+      "confusions": [
+        "Malcolm X",
+        "Martin Luther"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Martin Luther King",
+        "file": "Martin Luther King Jr NYWTS.jpg",
+        "author": "Dick DeMarsico",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0035",
+      "answer": "Nelson Mandela",
+      "accepted": [
+        "Nelson Mandela",
+        "Mandela"
+      ],
+      "tooGeneral": [
+        "Präsident",
+        "Politiker"
+      ],
+      "confusions": [
+        "Desmond Tutu"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Nelson Mandela",
+        "file": "Nelson Mandela 1994 (2).jpg",
+        "author": "Kingkongphoto & www.celebrity-photos.com from Laurel",
+        "licence": "CC BY-SA 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0036",
+      "answer": "Mahatma Gandhi",
+      "accepted": [
+        "Mahatma Gandhi",
+        "Gandhi",
+        "Mohandas Gandhi"
+      ],
+      "tooGeneral": [
+        "Politiker"
+      ],
+      "confusions": [
+        "Nehru"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Mahatma Gandhi",
+        "file": "Mahatma-Gandhi, studio, 1931.jpg",
+        "author": "Elliott & Fry",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0037",
+      "answer": "Winston Churchill",
+      "accepted": [
+        "Winston Churchill",
+        "Churchill"
+      ],
+      "tooGeneral": [
+        "Premierminister",
+        "Politiker"
+      ],
+      "confusions": [
+        "Franklin D. Roosevelt"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Winston Churchill",
+        "file": "Sir Winston Churchill - 19086236948.jpg",
+        "author": null,
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      },
+      "excluded": "Inhaltsregel in AGENTS.md (Krieg, Diktatoren, Opfer)"
+    },
+    {
+      "id": "pic-pe-0038",
+      "answer": "Queen Elizabeth II.",
+      "accepted": [
+        "Queen Elizabeth II.",
+        "Elisabeth II.",
+        "Elizabeth II.",
+        "Queen Elizabeth",
+        "Königin Elisabeth"
+      ],
+      "tooGeneral": [
+        "Königin",
+        "Queen"
+      ],
+      "confusions": [
+        "Queen Victoria"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Elisabeth II.",
+        "file": "Queen Elizabeth II official portrait for 1959 tour (retouched) (cropped) (3-to-4 aspect ratio).jpg",
+        "author": "Donald McKague",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0039",
+      "answer": "Queen Victoria",
+      "accepted": [
+        "Queen Victoria",
+        "Victoria",
+        "Königin Victoria"
+      ],
+      "tooGeneral": [
+        "Königin",
+        "Queen"
+      ],
+      "confusions": [
+        "Elisabeth II."
+      ],
+      "difficulty": "schwer",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Victoria (Vereinigtes Königreich)",
+        "file": "Queen Victoria by Bassano.jpg",
+        "author": "Alexander Bassano",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0040",
+      "answer": "Kleopatra",
+      "accepted": [
+        "Kleopatra",
+        "Kleopatra VII.",
+        "Cleopatra"
+      ],
+      "tooGeneral": [
+        "Königin",
+        "Pharaonin"
+      ],
+      "confusions": [
+        "Nofretete"
+      ],
+      "difficulty": "schwer",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Kleopatra VII.",
+        "file": "Berlin - Altes Museum 7922.jpg",
+        "author": "Phyrexian",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      },
+      "uncertain": true,
+      "note": "Abbildungen sind Büsten oder spätere Gemälde, Bild prüfen"
+    },
+    {
+      "id": "pic-pe-0041",
+      "answer": "Nofretete",
+      "accepted": [
+        "Nofretete",
+        "Nefertiti"
+      ],
+      "tooGeneral": [
+        "Königin"
+      ],
+      "confusions": [
+        "Kleopatra"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Nofretete",
+        "file": "Nofretete Neues Museum.jpg",
+        "author": "Philip Pikart",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "focus": null
+      },
+      "uncertain": true,
+      "note": "Bild der Büste in Berlin, Lizenz prüfen"
+    },
+    {
+      "id": "pic-pe-0042",
+      "answer": "Tutanchamun",
+      "accepted": [
+        "Tutanchamun",
+        "Tutenchamun",
+        "Tut"
+      ],
+      "tooGeneral": [
+        "Pharao"
+      ],
+      "confusions": [
+        "Ramses II."
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Tutanchamun",
+        "file": "Tutanchamun Maske.jpg",
+        "author": "en:User:MykReeve",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "focus": null
+      },
+      "uncertain": true,
+      "note": "Bild der Totenmaske, Lizenz prüfen"
+    },
+    {
+      "id": "pic-pe-0043",
+      "answer": "Julius Caesar",
+      "accepted": [
+        "Julius Caesar",
+        "Caesar"
+      ],
+      "tooGeneral": [
+        "Feldherr",
+        "Kaiser"
+      ],
+      "confusions": [
+        "Augustus"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Gaius Iulius Caesar",
+        "file": "Retrato de Julio César (26724093101) (cropped).jpg",
+        "author": "Ángel M. Felicísimo from Mérida, España",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      },
+      "excluded": "Inhaltsregel in AGENTS.md (Krieg, Diktatoren, Opfer)"
+    },
+    {
+      "id": "pic-pe-0044",
+      "answer": "Karl der Große",
+      "accepted": [
+        "Karl der Große",
+        "Charlemagne",
+        "Karl I."
+      ],
+      "tooGeneral": [
+        "Kaiser",
+        "König"
+      ],
+      "confusions": [
+        "Barbarossa"
+      ],
+      "difficulty": "schwer",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Karl der Große",
+        "file": "Charlemagne denier Mayence 812 814.jpg",
+        "author": "Charlemagne. Autorité émettrice de monnaie\n\nindéterminé. Atelier monétaire. Émetteur",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      },
+      "excluded": "Inhaltsregel in AGENTS.md (Krieg, Diktatoren, Opfer)"
+    },
+    {
+      "id": "pic-pe-0045",
+      "answer": "Ludwig II.",
+      "accepted": [
+        "Ludwig II.",
+        "Märchenkönig",
+        "König Ludwig",
+        "Ludwig der Zweite"
+      ],
+      "tooGeneral": [
+        "König"
+      ],
+      "confusions": [
+        "Ludwig XIV."
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Ludwig II. (Bayern)",
+        "file": "König Ludwig II. von Bayern in Generalsuniform mit dem Krönungsmantel.jpg",
+        "author": "Ferdinand von Piloty (1828-1895)",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0046",
+      "answer": "Ludwig XIV.",
+      "accepted": [
+        "Ludwig XIV.",
+        "Sonnenkönig",
+        "Ludwig der Vierzehnte"
+      ],
+      "tooGeneral": [
+        "König"
+      ],
+      "confusions": [
+        "Napoleon"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Ludwig XIV.",
+        "file": "Louis XIV of France.jpg",
+        "author": "Hyacinthe Rigaud",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0047",
+      "answer": "Marie Antoinette",
+      "accepted": [
+        "Marie Antoinette"
+      ],
+      "tooGeneral": [
+        "Königin"
+      ],
+      "confusions": [
+        "Sisi"
+      ],
+      "difficulty": "schwer",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Marie Antoinette",
+        "file": "Marie-Antoinette, 1775 - Musée Antoine Lécuyer.jpg",
+        "author": "After Jean-Baptiste André Gautier-Dagoty",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0048",
+      "answer": "Kaiserin Elisabeth",
+      "accepted": [
+        "Kaiserin Elisabeth",
+        "Sisi",
+        "Sissi",
+        "Elisabeth von Österreich"
+      ],
+      "tooGeneral": [
+        "Kaiserin"
+      ],
+      "confusions": [
+        "Marie Antoinette"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Elisabeth von Österreich-Ungarn",
+        "file": "Elisabeth of Austria, by Franz Xaver Winterhalter.jpg",
+        "author": "Franz Xaver Winterhalter",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0049",
+      "answer": "Che Guevara",
+      "accepted": [
+        "Che Guevara",
+        "Che",
+        "Ernesto Guevara"
+      ],
+      "tooGeneral": [
+        "Revolutionär"
+      ],
+      "confusions": [
+        "Fidel Castro"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Che Guevara",
+        "file": "Che Guevara - Guerrillero Heroico by Alberto Korda.jpg",
+        "author": "Alberto Korda, restored by Adam Cuerden",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      },
+      "excluded": "Inhaltsregel in AGENTS.md (Krieg, Diktatoren, Opfer)"
+    },
+    {
+      "id": "pic-pe-0050",
+      "answer": "Fidel Castro",
+      "accepted": [
+        "Fidel Castro",
+        "Castro"
+      ],
+      "tooGeneral": [
+        "Politiker"
+      ],
+      "confusions": [
+        "Che Guevara"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Fidel Castro",
+        "file": "Fidel Castro 1950s.jpg",
+        "author": "Unknown (Mondadori Publishers)",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      },
+      "excluded": "Inhaltsregel in AGENTS.md (Krieg, Diktatoren, Opfer)"
+    },
+    {
+      "id": "pic-pe-0051",
+      "answer": "Mutter Teresa",
+      "accepted": [
+        "Mutter Teresa",
+        "Mother Teresa",
+        "Teresa von Kalkutta"
+      ],
+      "tooGeneral": [
+        "Nonne"
+      ],
+      "confusions": [
+        "Papst Johannes Paul II."
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Mutter Teresa",
+        "file": "MotherTeresa 094.jpg",
+        "author": "Túrelio",
+        "licence": "CC BY-SA 2.0 de",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/de/deed.en",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0052",
+      "answer": "Papst Johannes Paul II.",
+      "accepted": [
+        "Papst Johannes Paul II.",
+        "Johannes Paul II.",
+        "Karol Wojtyła"
+      ],
+      "tooGeneral": [
+        "Papst"
+      ],
+      "confusions": [
+        "Benedikt XVI."
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Johannes Paul II.",
+        "file": "George H W Bush and Pope John Paul II (cropped).jpg",
+        "author": "Photo by White House",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0053",
+      "answer": "Charlie Chaplin",
+      "accepted": [
+        "Charlie Chaplin",
+        "Chaplin"
+      ],
+      "tooGeneral": [
+        "Schauspieler"
+      ],
+      "confusions": [
+        "Buster Keaton"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Charlie Chaplin",
+        "file": "Charlie Chaplin portrait Getty 1739411952.jpg",
+        "author": "Strauss-Peyton Studio",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0054",
+      "answer": "Marilyn Monroe",
+      "accepted": [
+        "Marilyn Monroe",
+        "Monroe"
+      ],
+      "tooGeneral": [
+        "Schauspielerin"
+      ],
+      "confusions": [
+        "Audrey Hepburn"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Marilyn Monroe",
+        "file": "Marilyn Monroe 1953 crop.jpg",
+        "author": "Los Angeles Times",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0055",
+      "answer": "Audrey Hepburn",
+      "accepted": [
+        "Audrey Hepburn",
+        "Hepburn"
+      ],
+      "tooGeneral": [
+        "Schauspielerin"
+      ],
+      "confusions": [
+        "Marilyn Monroe"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Audrey Hepburn",
+        "file": "Audrey Hepburn in 1966.jpg",
+        "author": "Anefo",
+        "licence": "CC BY-SA 3.0 nl",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0056",
+      "answer": "Marlene Dietrich",
+      "accepted": [
+        "Marlene Dietrich",
+        "Dietrich"
+      ],
+      "tooGeneral": [
+        "Schauspielerin",
+        "Sängerin"
+      ],
+      "confusions": [
+        "Greta Garbo"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Marlene Dietrich",
+        "file": "Marlene Dietrich in 1963.jpg",
+        "author": "Eric Koch / Anefo",
+        "licence": "CC BY-SA 3.0 nl",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0057",
+      "answer": "Romy Schneider",
+      "accepted": [
+        "Romy Schneider",
+        "Schneider"
+      ],
+      "tooGeneral": [
+        "Schauspielerin"
+      ],
+      "confusions": [
+        "Marlene Dietrich"
+      ],
+      "difficulty": "schwer",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Romy Schneider",
+        "file": "RomySchneider-StudioHarcourt-1960.png",
+        "author": "Studio Harcourt.",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0058",
+      "answer": "Elvis Presley",
+      "accepted": [
+        "Elvis Presley",
+        "Elvis",
+        "Presley"
+      ],
+      "tooGeneral": [
+        "Sänger"
+      ],
+      "confusions": [
+        "Johnny Cash"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Elvis Presley",
+        "file": "Elvis Presley 1970.jpg",
+        "author": "Ollie Atkins, chief White House photographer at the time. See ARC record.",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0059",
+      "answer": "John Lennon",
+      "accepted": [
+        "John Lennon",
+        "Lennon"
+      ],
+      "tooGeneral": [
+        "Sänger",
+        "Beatles"
+      ],
+      "confusions": [
+        "Paul McCartney"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "John Lennon",
+        "file": "John Lennon 1969 (cropped).jpg",
+        "author": "Joost Evers / Anefo",
+        "licence": "CC0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0060",
+      "answer": "Paul McCartney",
+      "accepted": [
+        "Paul McCartney",
+        "McCartney"
+      ],
+      "tooGeneral": [
+        "Sänger",
+        "Beatles"
+      ],
+      "confusions": [
+        "John Lennon"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Paul McCartney",
+        "file": "McCartneyO2101224 p2 (23 of 191) (cropped).jpg",
+        "author": "Raph_PH",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0061",
+      "answer": "Freddie Mercury",
+      "accepted": [
+        "Freddie Mercury",
+        "Mercury"
+      ],
+      "tooGeneral": [
+        "Sänger"
+      ],
+      "confusions": [
+        "Brian May"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Freddie Mercury",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "FreddieMercuryNov1977.jpg: zu klein (389 px)"
+      }
+    },
+    {
+      "id": "pic-pe-0062",
+      "answer": "David Bowie",
+      "accepted": [
+        "David Bowie",
+        "Bowie"
+      ],
+      "tooGeneral": [
+        "Sänger"
+      ],
+      "confusions": [
+        "Mick Jagger"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "David Bowie",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "David-Bowie_Chicago_2002-08-08_photoby_Adam-Bielawski-cropped.jpg: zu klein (342 px)"
+      }
+    },
+    {
+      "id": "pic-pe-0063",
+      "answer": "Michael Jackson",
+      "accepted": [
+        "Michael Jackson",
+        "Jackson",
+        "Jacko"
+      ],
+      "tooGeneral": [
+        "Sänger"
+      ],
+      "confusions": [
+        "Prince"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Michael Jackson",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Michael_Jackson_in_1988.jpg: zu klein (393 px)"
+      }
+    },
+    {
+      "id": "pic-pe-0064",
+      "answer": "Madonna",
+      "accepted": [
+        "Madonna",
+        "Madonna Ciccone"
+      ],
+      "tooGeneral": [
+        "Sängerin"
+      ],
+      "confusions": [
+        "Lady Gaga"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Madonna (Künstlerin)",
+        "file": "Madonna Rebel Heart Tour 2015 - Stockholm (23051472299) (cropped).jpg",
+        "author": "chrisweger",
+        "licence": "CC BY-SA 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0065",
+      "answer": "Bob Marley",
+      "accepted": [
+        "Bob Marley",
+        "Marley"
+      ],
+      "tooGeneral": [
+        "Sänger"
+      ],
+      "confusions": [
+        "Jimi Hendrix"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Bob Marley",
+        "file": "Bob-Marley-in-Concert Zurich 05-30-80.jpg",
+        "author": "Ueli Frey",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0066",
+      "answer": "Jimi Hendrix",
+      "accepted": [
+        "Jimi Hendrix",
+        "Hendrix"
+      ],
+      "tooGeneral": [
+        "Gitarrist",
+        "Musiker"
+      ],
+      "confusions": [
+        "Bob Marley"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Jimi Hendrix",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Jimi_Hendrix_1967.png: zu klein (235 px)"
+      }
+    },
+    {
+      "id": "pic-pe-0067",
+      "answer": "Louis Armstrong",
+      "accepted": [
+        "Louis Armstrong",
+        "Satchmo"
+      ],
+      "tooGeneral": [
+        "Musiker",
+        "Trompeter"
+      ],
+      "confusions": [
+        "Neil Armstrong"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Louis Armstrong",
+        "file": "Louis Armstrong in Color (restored).jpg",
+        "author": "Harry Warnecke / Gus Schoenbaechler",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0068",
+      "answer": "Mick Jagger",
+      "accepted": [
+        "Mick Jagger",
+        "Jagger"
+      ],
+      "tooGeneral": [
+        "Sänger"
+      ],
+      "confusions": [
+        "Keith Richards"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Mick Jagger",
+        "file": "RStonesHydePark030722 (49 of 125) (52193656268) (cropped).jpg",
+        "author": "Raph_PH",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0069",
+      "answer": "Udo Lindenberg",
+      "accepted": [
+        "Udo Lindenberg",
+        "Lindenberg",
+        "Udo"
+      ],
+      "tooGeneral": [
+        "Sänger"
+      ],
+      "confusions": [
+        "Udo Jürgens"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Udo Lindenberg",
+        "file": "Pressekonferenz Aktion Birlikte - Zusammenstehen-8395.jpg",
+        "author": "Raimond Spekking",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0070",
+      "answer": "Helene Fischer",
+      "accepted": [
+        "Helene Fischer",
+        "Fischer"
+      ],
+      "tooGeneral": [
+        "Sängerin"
+      ],
+      "confusions": [
+        "Andrea Berg"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Helene Fischer",
+        "file": "Helene Fischer 2016.jpg",
+        "author": "Lemmes16",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0071",
+      "answer": "Herbert Grönemeyer",
+      "accepted": [
+        "Herbert Grönemeyer",
+        "Grönemeyer"
+      ],
+      "tooGeneral": [
+        "Sänger"
+      ],
+      "confusions": [
+        "Marius Müller-Westernhagen"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Herbert Grönemeyer",
+        "file": "1LIVE Krone 2014 Herbert Grönemeyer 1.jpg",
+        "author": "Superbass",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0072",
+      "answer": "Nena",
+      "accepted": [
+        "Nena",
+        "Gabriele Kerner"
+      ],
+      "tooGeneral": [
+        "Sängerin"
+      ],
+      "confusions": [
+        "Nina Hagen"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Nena",
+        "file": "2018 Sternstunden-Gala - Nena - by 2eight - DSC5713.jpg",
+        "author": "Stefan Brending (2eight)",
+        "licence": "CC BY-SA 3.0 de",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0073",
+      "answer": "Thomas Gottschalk",
+      "accepted": [
+        "Thomas Gottschalk",
+        "Gottschalk"
+      ],
+      "tooGeneral": [
+        "Moderator"
+      ],
+      "confusions": [
+        "Günther Jauch"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Thomas Gottschalk",
+        "file": "Thomas Gottschalk, 2024 cropped.jpg",
+        "author": "Elena Ternovaja",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0074",
+      "answer": "Günther Jauch",
+      "accepted": [
+        "Günther Jauch",
+        "Jauch"
+      ],
+      "tooGeneral": [
+        "Moderator"
+      ],
+      "confusions": [
+        "Thomas Gottschalk"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Günther Jauch",
+        "file": "2023 NDR-Talk-Show - Guenther Jauch - by 2eight - 9SC4547.jpg",
+        "author": "Stefan Brending (2eight)",
+        "licence": "CC BY-SA 3.0 de",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0075",
+      "answer": "Loriot",
+      "accepted": [
+        "Loriot",
+        "Vicco von Bülow",
+        "Bernhard-Victor Christoph-Carl von Bülow"
+      ],
+      "tooGeneral": [
+        "Komiker"
+      ],
+      "confusions": [
+        "Heinz Erhardt"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Loriot",
+        "file": "Loriot by Philipp von Ostau.jpg",
+        "author": "Philipp von Ostau",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0076",
+      "answer": "Heinz Erhardt",
+      "accepted": [
+        "Heinz Erhardt",
+        "Erhardt"
+      ],
+      "tooGeneral": [
+        "Komiker",
+        "Schauspieler"
+      ],
+      "confusions": [
+        "Loriot"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Heinz Erhardt",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Artikel ohne Hauptbild"
+      }
+    },
+    {
+      "id": "pic-pe-0077",
+      "answer": "Franz Beckenbauer",
+      "accepted": [
+        "Franz Beckenbauer",
+        "Beckenbauer",
+        "Kaiser Franz"
+      ],
+      "tooGeneral": [
+        "Fußballer"
+      ],
+      "confusions": [
+        "Gerd Müller"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Franz Beckenbauer",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Bundesarchiv_Bild_183-N0622-0035,_Fußball-Weltmeisterschaft,_Spiel_DDR-BRD_kaiser.jpg: zu klein (185 px)"
+      }
+    },
+    {
+      "id": "pic-pe-0078",
+      "answer": "Gerd Müller",
+      "accepted": [
+        "Gerd Müller",
+        "Bomber der Nation"
+      ],
+      "tooGeneral": [
+        "Fußballer"
+      ],
+      "confusions": [
+        "Franz Beckenbauer",
+        "Thomas Müller"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Gerd Müller",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Muller_1974.jpg: zu klein (247 px)"
+      }
+    },
+    {
+      "id": "pic-pe-0079",
+      "answer": "Pelé",
+      "accepted": [
+        "Pelé",
+        "Edson Arantes do Nascimento"
+      ],
+      "tooGeneral": [
+        "Fußballer"
+      ],
+      "confusions": [
+        "Maradona"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Pelé",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Pelé_à_la_Coupe_du_monde_de_football_1970,_'Mexico_70_-_World_Cup_Story',_Panini_figurina_n°38.jpg: zu klein (331 px)"
+      }
+    },
+    {
+      "id": "pic-pe-0080",
+      "answer": "Diego Maradona",
+      "accepted": [
+        "Diego Maradona",
+        "Maradona"
+      ],
+      "tooGeneral": [
+        "Fußballer"
+      ],
+      "confusions": [
+        "Pelé",
+        "Messi"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Diego Maradona",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Argentina_celebrando_copa_(cropped).jpg: zu klein (365 px)"
+      }
+    },
+    {
+      "id": "pic-pe-0081",
+      "answer": "Lionel Messi",
+      "accepted": [
+        "Lionel Messi",
+        "Messi"
+      ],
+      "tooGeneral": [
+        "Fußballer"
+      ],
+      "confusions": [
+        "Cristiano Ronaldo"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Lionel Messi",
+        "file": "Leo Messi Argentina v Egypt 7 July 2026-1.jpg",
+        "author": "Bryan Berlin",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0082",
+      "answer": "Cristiano Ronaldo",
+      "accepted": [
+        "Cristiano Ronaldo",
+        "Ronaldo",
+        "CR7"
+      ],
+      "tooGeneral": [
+        "Fußballer"
+      ],
+      "confusions": [
+        "Lionel Messi",
+        "Ronaldinho"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Cristiano Ronaldo",
+        "file": "Cristiano Ronaldo Croatia v Portugal 2 July 2026-075 (cropped).jpg",
+        "author": "Bryan Berlin",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0083",
+      "answer": "Michael Schumacher",
+      "accepted": [
+        "Michael Schumacher",
+        "Schumacher",
+        "Schumi"
+      ],
+      "tooGeneral": [
+        "Rennfahrer"
+      ],
+      "confusions": [
+        "Ralf Schumacher",
+        "Sebastian Vettel"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Michael Schumacher",
+        "file": "Michael Schumacher, September 2005.jpg",
+        "author": "Original:  Aécio Neves – Wellington Pedro/Imprensa MG / Derivative work:  F1fans, FMSky",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0084",
+      "answer": "Sebastian Vettel",
+      "accepted": [
+        "Sebastian Vettel",
+        "Vettel"
+      ],
+      "tooGeneral": [
+        "Rennfahrer"
+      ],
+      "confusions": [
+        "Michael Schumacher"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Sebastian Vettel",
+        "file": "Sebastian Vettel 2012 Bahrain GP.jpg",
+        "author": "Ryan Bayona",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0085",
+      "answer": "Boris Becker",
+      "accepted": [
+        "Boris Becker",
+        "Becker",
+        "Bobbele"
+      ],
+      "tooGeneral": [
+        "Tennisspieler"
+      ],
+      "confusions": [
+        "Michael Stich"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Boris Becker",
+        "file": "2026-09-09-Boris Becker-Deutscher Fernsehpreis 2026 -R 063425.jpg",
+        "author": "Superbass",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0086",
+      "answer": "Steffi Graf",
+      "accepted": [
+        "Steffi Graf",
+        "Graf"
+      ],
+      "tooGeneral": [
+        "Tennisspielerin"
+      ],
+      "confusions": [
+        "Martina Navratilova"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Steffi Graf",
+        "file": "Steffi Graf in Hamburg 2010 (cropped).jpg",
+        "author": "Steffi_Graf_in_Hamburg.jpg: Mark Henckel from Hamburg-Altona, Deutschland (http://sommer-in-hamburg.de/)\nderivative work: César",
+        "licence": "CC BY-SA 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0087",
+      "answer": "Dirk Nowitzki",
+      "accepted": [
+        "Dirk Nowitzki",
+        "Nowitzki",
+        "Dirk"
+      ],
+      "tooGeneral": [
+        "Basketballer"
+      ],
+      "confusions": [
+        "Dennis Schröder"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Dirk Nowitzki",
+        "file": "Dirk Nowitzki - 2019202181209 2019-07-21 Champions for Charity - 1829 - B70I1864.jpg",
+        "author": "Sven Mandel",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0088",
+      "answer": "Muhammad Ali",
+      "accepted": [
+        "Muhammad Ali",
+        "Ali",
+        "Cassius Clay"
+      ],
+      "tooGeneral": [
+        "Boxer"
+      ],
+      "confusions": [
+        "Mike Tyson"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Muhammad Ali",
+        "file": "Muhammad Ali NYWTS.jpg",
+        "author": "Ira Rosenberg",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0089",
+      "answer": "Usain Bolt",
+      "accepted": [
+        "Usain Bolt",
+        "Bolt"
+      ],
+      "tooGeneral": [
+        "Sprinter",
+        "Läufer"
+      ],
+      "confusions": [
+        "Carl Lewis"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Usain Bolt",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Usain_Bolt_smiling_Berlin_2009.JPG: Lizenz nicht erlaubt: GFDL"
+      }
+    },
+    {
+      "id": "pic-pe-0090",
+      "answer": "Neil Armstrong",
+      "accepted": [
+        "Neil Armstrong",
+        "Neil Alden Armstrong"
+      ],
+      "tooGeneral": [
+        "Astronaut"
+      ],
+      "confusions": [
+        "Buzz Aldrin",
+        "Louis Armstrong"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Neil Armstrong",
+        "file": "Neil Armstrong pose.jpg",
+        "author": "Unknown authorUnknown author",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0091",
+      "answer": "Juri Gagarin",
+      "accepted": [
+        "Juri Gagarin",
+        "Gagarin",
+        "Yuri Gagarin"
+      ],
+      "tooGeneral": [
+        "Kosmonaut"
+      ],
+      "confusions": [
+        "Neil Armstrong"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Juri Gagarin",
+        "file": "Yuri-Gagarin-1961-Helsinki-crop.jpg",
+        "author": "Arto Jousi / /Suomen valokuvataiteen museo / Alma Media / Uuden Suomen kokoelma",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0092",
+      "answer": "Alexander Gerst",
+      "accepted": [
+        "Alexander Gerst",
+        "Gerst"
+      ],
+      "tooGeneral": [
+        "Astronaut"
+      ],
+      "confusions": [
+        "Sigmund Jähn"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Alexander Gerst",
+        "file": "Alexander Gerst, official portrait in 2017.jpg",
+        "author": "NASA/Bill Stafford, Josh Valcarcel and Norah Moran",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0093",
+      "answer": "Steve Jobs",
+      "accepted": [
+        "Steve Jobs",
+        "Jobs"
+      ],
+      "tooGeneral": [
+        "Unternehmer"
+      ],
+      "confusions": [
+        "Bill Gates"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Steve Jobs",
+        "file": "Steve Jobs Headshot 2010 (cropped 4).jpg",
+        "author": "Matthew Yohe",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0094",
+      "answer": "Bill Gates",
+      "accepted": [
+        "Bill Gates",
+        "Gates"
+      ],
+      "tooGeneral": [
+        "Unternehmer"
+      ],
+      "confusions": [
+        "Steve Jobs"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Bill Gates",
+        "file": "Bill Gates - Nov. 8, 2019.jpg",
+        "author": "Senator Chris Coons",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0095",
+      "answer": "Elon Musk",
+      "accepted": [
+        "Elon Musk",
+        "Musk"
+      ],
+      "tooGeneral": [
+        "Unternehmer"
+      ],
+      "confusions": [
+        "Jeff Bezos"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Elon Musk",
+        "file": "Elon Musk (54816836217) (cropped 2) (b).jpg",
+        "author": "Gage Skidmore",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0096",
+      "answer": "Mark Zuckerberg",
+      "accepted": [
+        "Mark Zuckerberg",
+        "Zuckerberg"
+      ],
+      "tooGeneral": [
+        "Unternehmer"
+      ],
+      "confusions": [
+        "Elon Musk"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Mark Zuckerberg",
+        "file": "Mark Zuckerberg F8 2018 Keynote (cropped).jpg",
+        "author": "Anthony Quintano from Honolulu, HI, United States",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0097",
+      "answer": "Barack Obama",
+      "accepted": [
+        "Barack Obama",
+        "Obama"
+      ],
+      "tooGeneral": [
+        "Präsident"
+      ],
+      "confusions": [
+        "Joe Biden"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Barack Obama",
+        "file": "President Barack Obama.jpg",
+        "author": "Official White House Photo by Pete Souza",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0098",
+      "answer": "Donald Trump",
+      "accepted": [
+        "Donald Trump",
+        "Trump"
+      ],
+      "tooGeneral": [
+        "Präsident"
+      ],
+      "confusions": [
+        "Joe Biden"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Donald Trump",
+        "file": "Official Presidential Portrait of President Donald J. Trump (2025).jpg",
+        "author": "Daniel Torok",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0099",
+      "answer": "Joe Biden",
+      "accepted": [
+        "Joe Biden",
+        "Biden"
+      ],
+      "tooGeneral": [
+        "Präsident"
+      ],
+      "confusions": [
+        "Barack Obama"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Joe Biden",
+        "file": "Joe Biden presidential portrait.jpg",
+        "author": "Adam Schultz",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0100",
+      "answer": "Wladimir Putin",
+      "accepted": [
+        "Wladimir Putin",
+        "Putin",
+        "Vladimir Putin"
+      ],
+      "tooGeneral": [
+        "Präsident"
+      ],
+      "confusions": [
+        "Dmitri Medwedew"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Wladimir Putin",
+        "file": "Владимир Путин (18-06-2023) (cropped).jpg",
+        "author": "Пресс-служба Президента РФ",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+        "focus": null
+      },
+      "excluded": "Inhaltsregel in AGENTS.md (Krieg, Diktatoren, Opfer)"
+    },
+    {
+      "id": "pic-pe-0101",
+      "answer": "Papst Franziskus",
+      "accepted": [
+        "Papst Franziskus",
+        "Franziskus",
+        "Jorge Mario Bergoglio"
+      ],
+      "tooGeneral": [
+        "Papst"
+      ],
+      "confusions": [
+        "Benedikt XVI."
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Franziskus (Papst)",
+        "file": "Pope Francis Korea Haemi Castle 19.jpg",
+        "author": "Korea.net / Korean Culture and Information Service (Jeon Han)",
+        "licence": "CC BY-SA 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0102",
+      "answer": "Olaf Scholz",
+      "accepted": [
+        "Olaf Scholz",
+        "Scholz"
+      ],
+      "tooGeneral": [
+        "Kanzler",
+        "Politiker"
+      ],
+      "confusions": [
+        "Frank-Walter Steinmeier"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Olaf Scholz",
+        "file": "2025-01-23 Politik, SPD-Kanzlerkandidat Olaf Scholz im Gespräch in Erfurt STP 6070 (3x4 cropped).jpg",
+        "author": "Steffen Prößdorf",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0103",
+      "answer": "Frank-Walter Steinmeier",
+      "accepted": [
+        "Frank-Walter Steinmeier",
+        "Steinmeier"
+      ],
+      "tooGeneral": [
+        "Bundespräsident",
+        "Politiker"
+      ],
+      "confusions": [
+        "Olaf Scholz"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Frank-Walter Steinmeier",
+        "file": "2025-05-28 Event, Politik- Besuch des Präsidenten der Ukraine Wolodymyr Selenskyj beim deutschen Bundespräsidenten Frank-Walter Steinmeier STP 5822 (Frank-Walter Steinmeier).jpg",
+        "author": "Original:  Steffen Prößdorf; Derivative work:  Nagae Iku",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0104",
+      "answer": "Greta Thunberg",
+      "accepted": [
+        "Greta Thunberg",
+        "Thunberg",
+        "Greta"
+      ],
+      "tooGeneral": [
+        "Aktivistin"
+      ],
+      "confusions": [
+        "Luisa Neubauer"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Greta Thunberg",
+        "file": "Greta Thunberg in November in Stockholm (cropped)(2).jpg",
+        "author": "Kushal Das",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0105",
+      "answer": "Stephen Hawking",
+      "accepted": [
+        "Stephen Hawking",
+        "Hawking"
+      ],
+      "tooGeneral": [
+        "Physiker"
+      ],
+      "confusions": [
+        "Albert Einstein"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Stephen Hawking",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Stephen_Hawking.StarChild.jpg: zu klein (250 px)"
+      }
+    },
+    {
+      "id": "pic-pe-0106",
+      "answer": "Alexander von Humboldt",
+      "accepted": [
+        "Alexander von Humboldt",
+        "Humboldt"
+      ],
+      "tooGeneral": [
+        "Naturforscher"
+      ],
+      "confusions": [
+        "Wilhelm von Humboldt"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Alexander von Humboldt",
+        "file": "Stieler, Joseph Karl - Alexander von Humboldt - 1843.jpg",
+        "author": "Joseph Karl Stieler",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0107",
+      "answer": "Johannes Gutenberg",
+      "accepted": [
+        "Johannes Gutenberg",
+        "Gutenberg"
+      ],
+      "tooGeneral": [
+        "Erfinder"
+      ],
+      "confusions": [
+        "Martin Luther"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Johannes Gutenberg",
+        "file": "Johannes Gutenberg.jpg",
+        "author": "Printmaker, Larmessin, Nicolas de, (1632-1694)",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      },
+      "uncertain": true,
+      "note": "Nur Bildnisse nach seinem Tod, Bild prüfen"
+    },
+    {
+      "id": "pic-pe-0108",
+      "answer": "Carl Friedrich Gauß",
+      "accepted": [
+        "Carl Friedrich Gauß",
+        "Gauß"
+      ],
+      "tooGeneral": [
+        "Mathematiker"
+      ],
+      "confusions": [
+        "Leonhard Euler"
+      ],
+      "difficulty": "schwer",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Carl Friedrich Gauß",
+        "file": "Carl Friedrich Gauss.jpg",
+        "author": "Gottlieb Biermann / After Christian Albrecht Jensen",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0109",
+      "answer": "Robert Koch",
+      "accepted": [
+        "Robert Koch",
+        "Koch"
+      ],
+      "tooGeneral": [
+        "Arzt"
+      ],
+      "confusions": [
+        "Louis Pasteur"
+      ],
+      "difficulty": "schwer",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Robert Koch",
+        "file": "Robert Koch.jpg",
+        "author": "Wilhelm Fechner",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0110",
+      "answer": "Wilhelm Conrad Röntgen",
+      "accepted": [
+        "Wilhelm Conrad Röntgen",
+        "Röntgen"
+      ],
+      "tooGeneral": [
+        "Physiker"
+      ],
+      "confusions": [
+        "Max Planck"
+      ],
+      "difficulty": "schwer",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Wilhelm Conrad Röntgen",
+        "file": "Wilhelm Conrad Röntgen (1888-1900), 88374 p.jpg",
+        "author": "Erwin Hanfstaengl",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0111",
+      "answer": "Max Planck",
+      "accepted": [
+        "Max Planck",
+        "Planck"
+      ],
+      "tooGeneral": [
+        "Physiker"
+      ],
+      "confusions": [
+        "Albert Einstein"
+      ],
+      "difficulty": "schwer",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Max Planck",
+        "file": "Max Planck by Hugo Erfurth 1938cr - restoration1.jpg",
+        "author": "Hugo Erfurth",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0112",
+      "answer": "Immanuel Kant",
+      "accepted": [
+        "Immanuel Kant",
+        "Kant"
+      ],
+      "tooGeneral": [
+        "Philosoph"
+      ],
+      "confusions": [
+        "Hegel"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Immanuel Kant",
+        "file": "Immanuel Kant - Gemaelde 1.jpg",
+        "author": "Johann Gottlieb Becker (1720-1782)",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0113",
+      "answer": "Friedrich Nietzsche",
+      "accepted": [
+        "Friedrich Nietzsche",
+        "Nietzsche"
+      ],
+      "tooGeneral": [
+        "Philosoph"
+      ],
+      "confusions": [
+        "Karl Marx"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Friedrich Nietzsche",
+        "file": "Nietzsche187a.jpg",
+        "author": "Friedrich Hermann Hartmann",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0114",
+      "answer": "Anne Frank",
+      "accepted": [
+        "Anne Frank",
+        "Frank"
+      ],
+      "tooGeneral": [
+        "Tagebuchautorin"
+      ],
+      "confusions": [
+        "Sophie Scholl"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Anne Frank",
+        "file": "Anne Frank lacht naar de schoolfotograaf.jpg",
+        "author": "AnonymousUnknown author",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      },
+      "excluded": "Inhaltsregel in AGENTS.md (Krieg, Diktatoren, Opfer)"
+    },
+    {
+      "id": "pic-pe-0115",
+      "answer": "Sophie Scholl",
+      "accepted": [
+        "Sophie Scholl",
+        "Scholl"
+      ],
+      "tooGeneral": [
+        "Widerstandskämpferin"
+      ],
+      "confusions": [
+        "Anne Frank"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Sophie Scholl",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Gestapo_photo_of_Sophie_Scholl_taken_after_her_capture_on_February_18,_1943-2.jpg: zu klein (210 px)"
+      }
+    },
+    {
+      "id": "pic-pe-0116",
+      "answer": "Brüder Grimm",
+      "accepted": [
+        "Brüder Grimm",
+        "Grimm",
+        "Jacob Grimm",
+        "Wilhelm Grimm"
+      ],
+      "tooGeneral": [
+        "Märchensammler"
+      ],
+      "confusions": [
+        "Hans Christian Andersen"
+      ],
+      "difficulty": "schwer",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Brüder Grimm",
+        "file": "Brothers Grimm Blow.jpg",
+        "author": "Hermann Biow",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0117",
+      "answer": "Hans Christian Andersen",
+      "accepted": [
+        "Hans Christian Andersen",
+        "Andersen"
+      ],
+      "tooGeneral": [
+        "Dichter"
+      ],
+      "confusions": [
+        "Brüder Grimm"
+      ],
+      "difficulty": "schwer",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Hans Christian Andersen",
+        "file": "Hans Christian Andersen by Thora Hallager 1869.jpg",
+        "author": "Thora Hallager",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0118",
+      "answer": "Thomas Mann",
+      "accepted": [
+        "Thomas Mann",
+        "Mann"
+      ],
+      "tooGeneral": [
+        "Schriftsteller"
+      ],
+      "confusions": [
+        "Heinrich Mann",
+        "Klaus Mann"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Thomas Mann",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Thomas_Mann_1929.jpg: zu klein (464 px)"
+      }
+    },
+    {
+      "id": "pic-pe-0119",
+      "answer": "Bertolt Brecht",
+      "accepted": [
+        "Bertolt Brecht",
+        "Brecht"
+      ],
+      "tooGeneral": [
+        "Schriftsteller"
+      ],
+      "confusions": [
+        "Kurt Weill"
+      ],
+      "difficulty": "schwer",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Bertolt Brecht",
+        "file": "Bundesarchiv Bild 183-W0409-300, Bertolt Brecht.jpg",
+        "author": "Kolbe, Jörg",
+        "licence": "CC BY-SA 3.0 de",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0120",
+      "answer": "Ernest Hemingway",
+      "accepted": [
+        "Ernest Hemingway",
+        "Hemingway"
+      ],
+      "tooGeneral": [
+        "Schriftsteller"
+      ],
+      "confusions": [
+        "Mark Twain"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Ernest Hemingway",
+        "file": "Ernest Hemingway Writing at Campsite in Kenya - NARA - 192655.jpg",
+        "author": "Look Magazine, Photographer (NARA record: 1106476)",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0121",
+      "answer": "Mark Twain",
+      "accepted": [
+        "Mark Twain",
+        "Twain",
+        "Samuel Clemens"
+      ],
+      "tooGeneral": [
+        "Schriftsteller"
+      ],
+      "confusions": [
+        "Ernest Hemingway"
+      ],
+      "difficulty": "schwer",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Mark Twain",
+        "file": "MarkTwain.LOC.jpg",
+        "author": "Unknown authorUnknown author",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0122",
+      "answer": "Astrid Lindgren",
+      "accepted": [
+        "Astrid Lindgren",
+        "Lindgren"
+      ],
+      "tooGeneral": [
+        "Schriftstellerin"
+      ],
+      "confusions": [
+        "Selma Lagerlöf"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Astrid Lindgren",
+        "file": "Astrid Lindgren SPA.jpg",
+        "author": "Tire Burnäs",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0123",
+      "answer": "Walt Disney",
+      "accepted": [
+        "Walt Disney",
+        "Disney"
+      ],
+      "tooGeneral": [
+        "Zeichner",
+        "Unternehmer"
+      ],
+      "confusions": [
+        "Micky Maus"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Walt Disney",
+        "file": "Walt Disney NYWTS.jpg",
+        "author": "New York World-Telegram and the Sun staff photographer: Fisher, Alan, photographer.",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0124",
+      "answer": "Alfred Hitchcock",
+      "accepted": [
+        "Alfred Hitchcock",
+        "Hitchcock"
+      ],
+      "tooGeneral": [
+        "Regisseur"
+      ],
+      "confusions": [
+        "Orson Welles"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Alfred Hitchcock",
+        "file": "Alfred Hitchcock by Jack Mitchell.jpg",
+        "author": "Jack Mitchell",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0125",
+      "answer": "Arnold Schwarzenegger",
+      "accepted": [
+        "Arnold Schwarzenegger",
+        "Schwarzenegger",
+        "Arnie"
+      ],
+      "tooGeneral": [
+        "Schauspieler"
+      ],
+      "confusions": [
+        "Sylvester Stallone"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Arnold Schwarzenegger",
+        "file": "Arnold Schwarzenegger - Austrian World Summit 2026 BHO-2906.jpg",
+        "author": "Bernhard Holub",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0126",
+      "answer": "Coco Chanel",
+      "accepted": [
+        "Coco Chanel",
+        "Chanel",
+        "Gabrielle Chanel"
+      ],
+      "tooGeneral": [
+        "Designerin"
+      ],
+      "confusions": [
+        "Karl Lagerfeld"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Coco Chanel",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Coco_Chanel_in_Los_Angeles,_1931_(cropped).jpg: zu klein (467 px)"
+      }
+    },
+    {
+      "id": "pic-pe-0127",
+      "answer": "Karl Lagerfeld",
+      "accepted": [
+        "Karl Lagerfeld",
+        "Lagerfeld"
+      ],
+      "tooGeneral": [
+        "Designer"
+      ],
+      "confusions": [
+        "Wolfgang Joop"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Karl Lagerfeld",
+        "file": null,
+        "author": null,
+        "licence": null,
+        "licenceUrl": null,
+        "focus": null,
+        "missing": "Karl_Lagerfeld_Cannes.jpg: zu klein (367 px)"
+      }
+    },
+    {
+      "id": "pic-pe-0128",
+      "answer": "Albert Schweitzer",
+      "accepted": [
+        "Albert Schweitzer",
+        "Schweitzer"
+      ],
+      "tooGeneral": [
+        "Arzt"
+      ],
+      "confusions": [
+        "Albert Einstein"
+      ],
+      "difficulty": "schwer",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Albert Schweitzer",
+        "file": "Bundesarchiv Bild 183-D0116-0041-019, Albert Schweitzer.jpg",
+        "author": "UnknownUnknown",
+        "licence": "CC BY-SA 3.0 de",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0129",
+      "answer": "Florence Nightingale",
+      "accepted": [
+        "Florence Nightingale",
+        "Nightingale"
+      ],
+      "tooGeneral": [
+        "Krankenschwester"
+      ],
+      "confusions": [
+        "Mutter Teresa"
+      ],
+      "difficulty": "schwer",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Florence Nightingale",
+        "file": "Florence Nightingale CDV by H Lenthall.jpg",
+        "author": "H. Lenthall, London",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "pic-pe-0130",
+      "answer": "Christoph Kolumbus",
+      "accepted": [
+        "Christoph Kolumbus",
+        "Kolumbus",
+        "Columbus",
+        "Cristoforo Colombo"
+      ],
+      "tooGeneral": [
+        "Seefahrer",
+        "Entdecker"
+      ],
+      "confusions": [
+        "Vasco da Gama"
+      ],
+      "difficulty": "mittel",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Christoph Kolumbus",
+        "file": "Portrait of a Man, Said to be Christopher Columbus.jpg",
+        "author": "Sebastiano del Piombo",
+        "licence": "Public domain",
+        "licenceUrl": null,
+        "focus": null
+      },
+      "uncertain": true,
+      "note": "Nur Bildnisse nach seinem Tod, Bild prüfen",
+      "excluded": "Inhaltsregel in AGENTS.md (Krieg, Diktatoren, Opfer)"
+    },
+    {
+      "id": "pic-pe-0131",
+      "answer": "Dalai Lama",
+      "accepted": [
+        "Dalai Lama",
+        "Tenzin Gyatso",
+        "14. Dalai Lama"
+      ],
+      "tooGeneral": [
+        "Mönch"
+      ],
+      "confusions": [
+        "Buddha"
+      ],
+      "difficulty": "leicht",
+      "image": {
+        "source": "wikimedia-commons",
+        "article": "Tendzin Gyatsho",
+        "file": "Dalai Lama in 2012 02.jpg",
+        "author": "Christopher Michel",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "focus": null
+      }
+    }
+  ]
+}

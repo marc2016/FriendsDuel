@@ -19,6 +19,7 @@
   --color-ring: var(--ring);
   --color-ink: var(--ink);
   --color-gold: var(--gold);
+  --color-bot: var(--bot);
   --color-team-red: var(--team-red);
   --color-team-red-soft: var(--team-red-soft);
   --color-team-blue: var(--team-blue);
@@ -56,9 +57,11 @@
     inset 0 1px 0 var(--gloss-light-soft), inset 0 0.75rem 0.6rem -0.5rem var(--gloss-faint),
     inset 0 -3px 0 var(--gloss-shade), var(--button-depth-quiet), var(--drop-shadow);
   --animate-pop: pop 600ms cubic-bezier(0.2, 1.6, 0.4, 1);
+  --animate-equalizer: equalizer 900ms steps(4, jump-none) var(--equalizer-delay, 0s) infinite
+    alternate;
 
-  --animate-logo-float: logo-float 2.6s ease-in-out infinite alternate;
-  --animate-star-twinkle: star-twinkle 3.2s ease-in-out infinite;
+  --animate-logo-float: logo-float 2.6s steps(3, jump-none) infinite alternate;
+  --animate-star-twinkle: star-twinkle 3.2s step-end infinite;
   --animate-spotlight-sweep: spotlight-sweep 9s ease-in-out infinite alternate;
   --animate-ray-turn: ray-turn 90s linear infinite;
   --animate-countdown-step: countdown-step ease-out both;
@@ -75,12 +78,13 @@
   --animate-poster-flash: poster-flash 900ms ease-out both;
   --animate-sad-in: sad-in 1200ms cubic-bezier(0.3, 0.7, 0.4, 1) both;
 
+  /* The pixel crest floats by whole cells of its grid: one cell is 1/68 of its height. */
   @keyframes logo-float {
     0% {
-      transform: translateY(3px);
+      transform: translateY(1.47%);
     }
     100% {
-      transform: translateY(-5px);
+      transform: translateY(-1.47%);
     }
   }
 
@@ -122,15 +126,14 @@
     }
   }
 
+  /* A pixel star flashes instead of growing, so it stays on the cells of its grid. */
   @keyframes star-twinkle {
     0%,
-    80%,
-    100% {
-      scale: 1;
+    80% {
       filter: brightness(1);
     }
-    88% {
-      scale: 1.18;
+    88%,
+    100% {
       filter: brightness(1.35);
     }
   }
@@ -292,6 +295,77 @@
       transform: scale(1);
     }
   }
+
+  @keyframes equalizer {
+    0% {
+      transform: scaleY(0.15);
+    }
+    100% {
+      transform: scaleY(1);
+    }
+  }
+}
+
+/* The one typeface of Pixel: VT323, a terminal face whose letters stay apart (B and G, C and O,
+   Z and 2, 5 and S), the same on phones and on the television. It is small and narrow for its
+   nominal size, so it is drawn a quarter larger as text: big letters that still fit the lines of a
+   phone. */
+@font-face {
+  font-family: 'Pixel Text';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('@fontsource/vt323/files/vt323-latin-ext-400-normal.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  size-adjust: 125%;
+}
+
+@font-face {
+  font-family: 'Pixel Text';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('@fontsource/vt323/files/vt323-latin-400-normal.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  size-adjust: 125%;
+}
+
+/* Titles, numbers and the room code were measured for the wide Press Start 2P, whose capitals fill
+   the whole em and which has no descent. Drawn this much larger and with those metrics, VT323
+   reaches the same height, keeps its glyph boxes inside their plates and stays narrower, so
+   everything still fits. */
+@font-face {
+  font-family: 'Pixel Arcade';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('@fontsource/vt323/files/vt323-latin-ext-400-normal.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  size-adjust: 180%;
+  ascent-override: 55.6%;
+  descent-override: 0%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Pixel Arcade';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('@fontsource/vt323/files/vt323-latin-400-normal.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  size-adjust: 180%;
+  ascent-override: 55.6%;
+  descent-override: 0%;
+  line-gap-override: 0%;
 }
 
 /* The text face of Pixel: Jersey 15, whose letters stay apart (B and G, C and O, Z and 2, 5 and S
@@ -349,8 +423,8 @@
   --secondary: #2b3a9a;
   --secondary-foreground: #ffffff;
   --muted: #140c30;
-  --muted-foreground: #d4cef5;
-  --destructive: #ff8a96;
+  --muted-foreground: #e4dffa;
+  --destructive: #ffb3bb;
   --border: #6b5ad0;
   --input: var(--border);
   --ring: #ffffff;
@@ -358,8 +432,9 @@
   --outline: var(--ink);
   --gold: #ffd23f;
   --amber: #ff9a3f;
+  --bot: #3ddc84;
   --team-red: #ff3b4f;
-  --team-red-soft: #ff8a96;
+  --team-red-soft: #ffb3bb;
   --team-red-deep: #3a0814;
   --team-red-on-deep: var(--team-red-soft);
   --team-red-number: #ffffff;
@@ -376,9 +451,7 @@
   --team-panel-drop: 6px 6px 0 rgb(0 0 0 / 0.6);
   --font-display: 'Pixel Text', 'Courier New', monospace;
   --font-sans: 'Pixel Text', ui-monospace, 'Courier New', monospace;
-  --font-arcade: 'Press Start 2P', 'Pixel Text', monospace;
-  --font-digits: 'Pixel Digits', 'Pixel Text', monospace;
-  --glass: rgb(11 7 22 / 0.8);
+  --font-arcade: 'Pixel Arcade', 'Courier New', monospace;
   --frame-width: 4px;
   --frame-top: #a99cff;
   --frame-right: #2a1d5e;
@@ -560,6 +633,32 @@
 
   .podium-riser {
     display: none;
+  }
+
+  /* The score is measured against the room the desk leaves it: the number keeps the height of its
+     largest size, so both desks stay level, and gets smaller with every digit that would not fit.
+     Beside the team name it asks for room for at least three fifths of its largest size. */
+  .podium-score {
+    --trophy-room: 0px;
+    container-type: inline-size;
+    flex: 1 1 0%;
+    min-width: min(
+      100%,
+      var(--score-characters) * 0.36 * var(--score-size) + var(--trophy-room) + 1.5rem
+    );
+  }
+
+  .podium-score-winner {
+    --trophy-room: calc(1.2em + 0.5rem);
+  }
+
+  .podium-score > .show-number {
+    flex: none;
+    font-size: min(
+      var(--score-size),
+      (100cqw - var(--trophy-room)) / (var(--score-characters) * 0.6)
+    );
+    line-height: var(--score-size);
   }
 
   .podium-desk {
@@ -890,10 +989,20 @@
 @media (width >= theme(--breakpoint-lg)) {
   [data-look='pixel'] [data-size='tv'] .podium-desk {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
     padding-inline: 1.5rem;
+  }
+
+  [data-look='pixel'] [data-size='tv'] .podium-desk .podium-score {
+    justify-content: flex-end;
+    padding-right: 0;
+  }
+
+  [data-look='pixel'] [data-size='tv'] .podium-score-winner {
+    --trophy-room: calc(1.2em + 1rem);
   }
 
   [data-look='pixel'] [data-size='tv'] .podium-desk .title-band::before,
@@ -927,7 +1036,7 @@
 [data-look='pixel'] .broadcast-kicker {
   letter-spacing: 0.3em;
   text-transform: uppercase;
-  color: #d4cef5;
+  color: #e4dffa;
 }
 
 [data-look='pixel'] .broadcast-title {
@@ -964,7 +1073,7 @@
   font-weight: 700;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: #d4cef5;
+  color: #e4dffa;
 }
 
 [data-look='pixel'] .join-step-number {
@@ -1031,26 +1140,4 @@
   display: inline-block;
   padding-block: 0.15em;
   margin-block: -0.15em;
-}
-
-/* Numbers are drawn in the digits face, which keeps 3, 5 and 8 apart. */
-[data-look='pixel'] :is(.show-number, [role='timer']) {
-  font-family: var(--font-digits);
-  font-weight: 400;
-}
-
-[data-look='pixel'] .show-number {
-  line-height: 1;
-  letter-spacing: 0.04em;
-}
-
-/* Text of a round on the phone stands on dark glass: the stage shows through faintly, but no star,
-   window or stripe of the sun runs through a letter. */
-[data-look='pixel'] :is(.match-round-line, .match-round > *) {
-  background-color: var(--glass);
-  box-shadow: 0 0 0 3px var(--glass);
-}
-
-[data-look='pixel'] .match-round > * {
-  padding: 0.25rem 0.5rem;
 }

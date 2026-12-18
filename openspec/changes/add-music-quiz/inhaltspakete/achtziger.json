@@ -1,0 +1,2448 @@
+{
+  "pack": "achtziger",
+  "name": "Hits der 80er",
+  "language": "de",
+  "reviewed": true,
+  "description": "Internationale Pop- und Rockhits der Jahre 1980 bis 1989.",
+  "songs": [
+    {
+      "id": "mus-80-0001",
+      "title": "Take On Me",
+      "artist": "a-ha",
+      "year": 1985,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [
+        "Take Me Home"
+      ],
+      "source": {
+        "provider": "deezer",
+        "trackId": 664107,
+        "search": "artist:\"a-ha\" track:\"Take On Me\""
+      }
+    },
+    {
+      "id": "mus-80-0002",
+      "title": "Billie Jean",
+      "artist": "Michael Jackson",
+      "year": 1982,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 4603408,
+        "search": "artist:\"Michael Jackson\" track:\"Billie Jean\""
+      }
+    },
+    {
+      "id": "mus-80-0003",
+      "title": "Thriller",
+      "artist": "Michael Jackson",
+      "year": 1982,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 555639,
+        "search": "artist:\"Michael Jackson\" track:\"Thriller\""
+      }
+    },
+    {
+      "id": "mus-80-0004",
+      "title": "Beat It",
+      "artist": "Michael Jackson",
+      "year": 1982,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 4763165,
+        "search": "artist:\"Michael Jackson\" track:\"Beat It\""
+      }
+    },
+    {
+      "id": "mus-80-0005",
+      "title": "Smooth Criminal",
+      "artist": "Michael Jackson",
+      "year": 1987,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 7828281,
+        "search": "artist:\"Michael Jackson\" track:\"Smooth Criminal\""
+      }
+    },
+    {
+      "id": "mus-80-0006",
+      "title": "Bad",
+      "artist": "Michael Jackson",
+      "year": 1987,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 8164631,
+        "search": "artist:\"Michael Jackson\" track:\"Bad\""
+      }
+    },
+    {
+      "id": "mus-80-0007",
+      "title": "Man in the Mirror",
+      "artist": "Michael Jackson",
+      "year": 1987,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 8164633,
+        "search": "artist:\"Michael Jackson\" track:\"Man in the Mirror\""
+      }
+    },
+    {
+      "id": "mus-80-0008",
+      "title": "Like a Virgin",
+      "artist": "Madonna",
+      "year": 1984,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 678336,
+        "search": "artist:\"Madonna\" track:\"Like a Virgin\""
+      }
+    },
+    {
+      "id": "mus-80-0009",
+      "title": "La Isla Bonita",
+      "artist": "Madonna",
+      "year": 1986,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 678372,
+        "search": "artist:\"Madonna\" track:\"La Isla Bonita\""
+      }
+    },
+    {
+      "id": "mus-80-0010",
+      "title": "Like a Prayer",
+      "artist": "Madonna",
+      "year": 1989,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 664507,
+        "search": "artist:\"Madonna\" track:\"Like a Prayer\""
+      }
+    },
+    {
+      "id": "mus-80-0011",
+      "title": "Material Girl",
+      "artist": "Madonna",
+      "year": 1984,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 678329,
+        "search": "artist:\"Madonna\" track:\"Material Girl\""
+      }
+    },
+    {
+      "id": "mus-80-0012",
+      "title": "Into the Groove",
+      "artist": "Madonna",
+      "year": 1985,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 3824997371,
+        "search": "artist:\"Madonna\" track:\"Into the Groove\""
+      }
+    },
+    {
+      "id": "mus-80-0013",
+      "title": "Papa Don't Preach",
+      "artist": "Madonna",
+      "year": 1986,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 678363,
+        "search": "artist:\"Madonna\" track:\"Papa Don't Preach\""
+      }
+    },
+    {
+      "id": "mus-80-0014",
+      "title": "Girls Just Want to Have Fun",
+      "artist": "Cyndi Lauper",
+      "year": 1983,
+      "difficulty": "leicht",
+      "acceptedTitles": [
+        "Girls Just Wanna Have Fun"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 72194071,
+        "search": "artist:\"Cyndi Lauper\" track:\"Girls Just Want to Have Fun\""
+      }
+    },
+    {
+      "id": "mus-80-0015",
+      "title": "Time After Time",
+      "artist": "Cyndi Lauper",
+      "year": 1983,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 72194073,
+        "search": "artist:\"Cyndi Lauper\" track:\"Time After Time\""
+      }
+    },
+    {
+      "id": "mus-80-0016",
+      "title": "Sweet Dreams (Are Made of This)",
+      "artist": "Eurythmics",
+      "year": 1983,
+      "difficulty": "leicht",
+      "acceptedTitles": [
+        "Sweet Dreams"
+      ],
+      "acceptedArtists": [
+        "Annie Lennox"
+      ],
+      "confusions": [
+        "Sweet Dreams (My L.A. Ex)"
+      ],
+      "source": {
+        "provider": "deezer",
+        "trackId": 1022285,
+        "search": "artist:\"Eurythmics\" track:\"Sweet Dreams (Are Made of This)\""
+      }
+    },
+    {
+      "id": "mus-80-0017",
+      "title": "There Must Be an Angel (Playing with My Heart)",
+      "artist": "Eurythmics",
+      "year": 1985,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "There Must Be an Angel"
+      ],
+      "acceptedArtists": [
+        "Annie Lennox"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 561785,
+        "search": "artist:\"Eurythmics\" track:\"There Must Be an Angel (Playing with My Heart)\""
+      }
+    },
+    {
+      "id": "mus-80-0018",
+      "title": "Don't You (Forget About Me)",
+      "artist": "Simple Minds",
+      "year": 1985,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "Don't You",
+        "Forget About Me"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 5079647,
+        "search": "artist:\"Simple Minds\" track:\"Don't You (Forget About Me)\""
+      }
+    },
+    {
+      "id": "mus-80-0019",
+      "title": "Tainted Love",
+      "artist": "Soft Cell",
+      "year": 1981,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 4255662,
+        "search": "artist:\"Soft Cell\" track:\"Tainted Love\""
+      }
+    },
+    {
+      "id": "mus-80-0020",
+      "title": "Don't You Want Me",
+      "artist": "The Human League",
+      "year": 1981,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Human League"
+      ],
+      "confusions": [
+        "Don't You (Forget About Me)"
+      ],
+      "source": {
+        "provider": "deezer",
+        "trackId": 3092940,
+        "search": "artist:\"The Human League\" track:\"Don't You Want Me\""
+      }
+    },
+    {
+      "id": "mus-80-0021",
+      "title": "Africa",
+      "artist": "Toto",
+      "year": 1982,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 1079668,
+        "search": "artist:\"Toto\" track:\"Africa\""
+      }
+    },
+    {
+      "id": "mus-80-0022",
+      "title": "Livin' on a Prayer",
+      "artist": "Bon Jovi",
+      "year": 1986,
+      "difficulty": "leicht",
+      "acceptedTitles": [
+        "Living on a Prayer"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 538660022,
+        "search": "artist:\"Bon Jovi\" track:\"Livin' on a Prayer\""
+      }
+    },
+    {
+      "id": "mus-80-0023",
+      "title": "Eye of the Tiger",
+      "artist": "Survivor",
+      "year": 1982,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 576431,
+        "search": "artist:\"Survivor\" track:\"Eye of the Tiger\""
+      }
+    },
+    {
+      "id": "mus-80-0024",
+      "title": "Every Breath You Take",
+      "artist": "The Police",
+      "year": 1983,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Police",
+        "Sting"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 2525864,
+        "search": "artist:\"The Police\" track:\"Every Breath You Take\""
+      }
+    },
+    {
+      "id": "mus-80-0025",
+      "title": "Wake Me Up Before You Go-Go",
+      "artist": "Wham!",
+      "year": 1984,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "George Michael"
+      ],
+      "confusions": [
+        "Wake Me Up"
+      ],
+      "source": {
+        "provider": "deezer",
+        "trackId": 15194531,
+        "search": "artist:\"Wham!\" track:\"Wake Me Up Before You Go-Go\""
+      }
+    },
+    {
+      "id": "mus-80-0026",
+      "title": "Last Christmas",
+      "artist": "Wham!",
+      "year": 1984,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "George Michael"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 1036586,
+        "search": "artist:\"Wham!\" track:\"Last Christmas\""
+      }
+    },
+    {
+      "id": "mus-80-0027",
+      "title": "Club Tropicana",
+      "artist": "Wham!",
+      "year": 1983,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "George Michael"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 1073437,
+        "search": "artist:\"Wham!\" track:\"Club Tropicana\""
+      }
+    },
+    {
+      "id": "mus-80-0028",
+      "title": "Careless Whisper",
+      "artist": "George Michael",
+      "year": 1984,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Wham!"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 14525086,
+        "search": "artist:\"George Michael\" track:\"Careless Whisper\""
+      }
+    },
+    {
+      "id": "mus-80-0029",
+      "title": "Faith",
+      "artist": "George Michael",
+      "year": 1987,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 8146779,
+        "search": "artist:\"George Michael\" track:\"Faith\""
+      }
+    },
+    {
+      "id": "mus-80-0030",
+      "title": "Purple Rain",
+      "artist": "Prince",
+      "year": 1984,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Prince and the Revolution"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 2806039702,
+        "search": "artist:\"Prince\" track:\"Purple Rain\""
+      }
+    },
+    {
+      "id": "mus-80-0031",
+      "title": "When Doves Cry",
+      "artist": "Prince",
+      "year": 1984,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Prince and the Revolution"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 2806039672,
+        "search": "artist:\"Prince\" track:\"When Doves Cry\""
+      }
+    },
+    {
+      "id": "mus-80-0032",
+      "title": "Kiss",
+      "artist": "Prince",
+      "year": 1986,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Prince and the Revolution"
+      ],
+      "confusions": [
+        "Kiss Kiss"
+      ],
+      "source": {
+        "provider": "deezer",
+        "trackId": 664178,
+        "search": "artist:\"Prince\" track:\"Kiss\""
+      }
+    },
+    {
+      "id": "mus-80-0033",
+      "title": "Under Pressure",
+      "artist": "Queen & David Bowie",
+      "year": 1981,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Queen",
+        "David Bowie"
+      ],
+      "confusions": [
+        "Ice Ice Baby"
+      ],
+      "source": {
+        "provider": "deezer",
+        "trackId": 4091932171,
+        "search": "artist:\"Queen & David Bowie\" track:\"Under Pressure\""
+      }
+    },
+    {
+      "id": "mus-80-0034",
+      "title": "Another One Bites the Dust",
+      "artist": "Queen",
+      "year": 1980,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 4092324041,
+        "search": "artist:\"Queen\" track:\"Another One Bites the Dust\""
+      }
+    },
+    {
+      "id": "mus-80-0035",
+      "title": "Radio Ga Ga",
+      "artist": "Queen",
+      "year": 1984,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [
+        "Poker Face"
+      ],
+      "source": {
+        "provider": "deezer",
+        "trackId": 4092326601,
+        "search": "artist:\"Queen\" track:\"Radio Ga Ga\""
+      }
+    },
+    {
+      "id": "mus-80-0036",
+      "title": "I Want to Break Free",
+      "artist": "Queen",
+      "year": 1984,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 4092335521,
+        "search": "artist:\"Queen\" track:\"I Want to Break Free\""
+      }
+    },
+    {
+      "id": "mus-80-0037",
+      "title": "Let's Dance",
+      "artist": "David Bowie",
+      "year": 1983,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 565656032,
+        "search": "artist:\"David Bowie\" track:\"Let's Dance\""
+      }
+    },
+    {
+      "id": "mus-80-0038",
+      "title": "Relax",
+      "artist": "Frankie Goes to Hollywood",
+      "year": 1983,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 479307582,
+        "search": "artist:\"Frankie Goes to Hollywood\" track:\"Relax\""
+      }
+    },
+    {
+      "id": "mus-80-0039",
+      "title": "Karma Chameleon",
+      "artist": "Culture Club",
+      "year": 1983,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Boy George"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 3152791,
+        "search": "artist:\"Culture Club\" track:\"Karma Chameleon\""
+      }
+    },
+    {
+      "id": "mus-80-0040",
+      "title": "Jump",
+      "artist": "Van Halen",
+      "year": 1983,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [
+        "Jump (Kris Kross)",
+        "Jump (For My Love)"
+      ],
+      "source": {
+        "provider": "deezer",
+        "trackId": 5093780,
+        "search": "artist:\"Van Halen\" track:\"Jump\""
+      }
+    },
+    {
+      "id": "mus-80-0041",
+      "title": "Hungry Like the Wolf",
+      "artist": "Duran Duran",
+      "year": 1982,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 3130433,
+        "search": "artist:\"Duran Duran\" track:\"Hungry Like the Wolf\""
+      }
+    },
+    {
+      "id": "mus-80-0042",
+      "title": "Wild Boys",
+      "artist": "Duran Duran",
+      "year": 1984,
+      "difficulty": "schwer",
+      "acceptedTitles": [
+        "The Wild Boys"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 3130438,
+        "search": "artist:\"Duran Duran\" track:\"Wild Boys\""
+      }
+    },
+    {
+      "id": "mus-80-0043",
+      "title": "True",
+      "artist": "Spandau Ballet",
+      "year": 1983,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 4566248,
+        "search": "artist:\"Spandau Ballet\" track:\"True\""
+      }
+    },
+    {
+      "id": "mus-80-0044",
+      "title": "Gold",
+      "artist": "Spandau Ballet",
+      "year": 1983,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 3130318,
+        "search": "artist:\"Spandau Ballet\" track:\"Gold\""
+      }
+    },
+    {
+      "id": "mus-80-0045",
+      "title": "Never Gonna Give You Up",
+      "artist": "Rick Astley",
+      "year": 1987,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 3786363472,
+        "search": "artist:\"Rick Astley\" track:\"Never Gonna Give You Up\""
+      }
+    },
+    {
+      "id": "mus-80-0046",
+      "title": "Together Forever",
+      "artist": "Rick Astley",
+      "year": 1987,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 3782899982,
+        "search": "artist:\"Rick Astley\" track:\"Together Forever\""
+      }
+    },
+    {
+      "id": "mus-80-0047",
+      "title": "You Spin Me Round (Like a Record)",
+      "artist": "Dead or Alive",
+      "year": 1984,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "You Spin Me Round"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 7411014,
+        "search": "artist:\"Dead or Alive\" track:\"You Spin Me Round (Like a Record)\""
+      }
+    },
+    {
+      "id": "mus-80-0048",
+      "title": "Walk Like an Egyptian",
+      "artist": "The Bangles",
+      "year": 1986,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Bangles"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 610231,
+        "search": "artist:\"The Bangles\" track:\"Walk Like an Egyptian\""
+      }
+    },
+    {
+      "id": "mus-80-0049",
+      "title": "Eternal Flame",
+      "artist": "The Bangles",
+      "year": 1988,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Bangles"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 608748,
+        "search": "artist:\"The Bangles\" track:\"Eternal Flame\""
+      }
+    },
+    {
+      "id": "mus-80-0050",
+      "title": "The Final Countdown",
+      "artist": "Europe",
+      "year": 1986,
+      "difficulty": "leicht",
+      "acceptedTitles": [
+        "Final Countdown"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 858371,
+        "search": "artist:\"Europe\" track:\"The Final Countdown\""
+      }
+    },
+    {
+      "id": "mus-80-0051",
+      "title": "Sweet Child o' Mine",
+      "artist": "Guns N' Roses",
+      "year": 1987,
+      "difficulty": "leicht",
+      "acceptedTitles": [
+        "Sweet Child of Mine"
+      ],
+      "acceptedArtists": [
+        "Guns and Roses"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 518458172,
+        "search": "artist:\"Guns N' Roses\" track:\"Sweet Child o' Mine\""
+      }
+    },
+    {
+      "id": "mus-80-0052",
+      "title": "Welcome to the Jungle",
+      "artist": "Guns N' Roses",
+      "year": 1987,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Guns and Roses"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 518458092,
+        "search": "artist:\"Guns N' Roses\" track:\"Welcome to the Jungle\""
+      }
+    },
+    {
+      "id": "mus-80-0053",
+      "title": "Pour Some Sugar on Me",
+      "artist": "Def Leppard",
+      "year": 1987,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 447552822,
+        "search": "artist:\"Def Leppard\" track:\"Pour Some Sugar on Me\""
+      }
+    },
+    {
+      "id": "mus-80-0054",
+      "title": "With or Without You",
+      "artist": "U2",
+      "year": 1987,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 347363311,
+        "search": "artist:\"U2\" track:\"With or Without You\""
+      }
+    },
+    {
+      "id": "mus-80-0055",
+      "title": "I Still Haven't Found What I'm Looking For",
+      "artist": "U2",
+      "year": 1987,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 366440301,
+        "search": "artist:\"U2\" track:\"I Still Haven't Found What I'm Looking For\""
+      }
+    },
+    {
+      "id": "mus-80-0057",
+      "title": "Pride (In the Name of Love)",
+      "artist": "U2",
+      "year": 1984,
+      "difficulty": "schwer",
+      "acceptedTitles": [
+        "Pride"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 347363741,
+        "search": "artist:\"U2\" track:\"Pride (In the Name of Love)\""
+      }
+    },
+    {
+      "id": "mus-80-0058",
+      "title": "Don't Stop Believin'",
+      "artist": "Journey",
+      "year": 1981,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "Don't Stop Believing"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 625643,
+        "search": "artist:\"Journey\" track:\"Don't Stop Believin'\""
+      }
+    },
+    {
+      "id": "mus-80-0059",
+      "title": "Total Eclipse of the Heart",
+      "artist": "Bonnie Tyler",
+      "year": 1983,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 911445762,
+        "search": "artist:\"Bonnie Tyler\" track:\"Total Eclipse of the Heart\""
+      }
+    },
+    {
+      "id": "mus-80-0060",
+      "title": "Holding Out for a Hero",
+      "artist": "Bonnie Tyler",
+      "year": 1984,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "I Need a Hero"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 2586383122,
+        "search": "artist:\"Bonnie Tyler\" track:\"Holding Out for a Hero\""
+      }
+    },
+    {
+      "id": "mus-80-0061",
+      "title": "Call Me",
+      "artist": "Blondie",
+      "year": 1980,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 3121749,
+        "search": "artist:\"Blondie\" track:\"Call Me\""
+      }
+    },
+    {
+      "id": "mus-80-0062",
+      "title": "Another Day in Paradise",
+      "artist": "Phil Collins",
+      "year": 1989,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 134036248,
+        "search": "artist:\"Phil Collins\" track:\"Another Day in Paradise\""
+      }
+    },
+    {
+      "id": "mus-80-0063",
+      "title": "In the Air Tonight",
+      "artist": "Phil Collins",
+      "year": 1981,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 4106262,
+        "search": "artist:\"Phil Collins\" track:\"In the Air Tonight\""
+      }
+    },
+    {
+      "id": "mus-80-0064",
+      "title": "Invisible Touch",
+      "artist": "Genesis",
+      "year": 1986,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 14638194,
+        "search": "artist:\"Genesis\" track:\"Invisible Touch\""
+      }
+    },
+    {
+      "id": "mus-80-0065",
+      "title": "Money for Nothing",
+      "artist": "Dire Straits",
+      "year": 1985,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 84885581,
+        "search": "artist:\"Dire Straits\" track:\"Money for Nothing\""
+      }
+    },
+    {
+      "id": "mus-80-0067",
+      "title": "Running Up That Hill (A Deal with God)",
+      "artist": "Kate Bush",
+      "year": 1985,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "Running Up That Hill"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 2173954687,
+        "search": "artist:\"Kate Bush\" track:\"Running Up That Hill (A Deal with God)\""
+      }
+    },
+    {
+      "id": "mus-80-0068",
+      "title": "Shout",
+      "artist": "Tears for Fears",
+      "year": 1984,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [
+        "Shout (The Isley Brothers)"
+      ],
+      "source": {
+        "provider": "deezer",
+        "trackId": 88845907,
+        "search": "artist:\"Tears for Fears\" track:\"Shout\""
+      }
+    },
+    {
+      "id": "mus-80-0069",
+      "title": "Everybody Wants to Rule the World",
+      "artist": "Tears for Fears",
+      "year": 1985,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 88845911,
+        "search": "artist:\"Tears for Fears\" track:\"Everybody Wants to Rule the World\""
+      }
+    },
+    {
+      "id": "mus-80-0070",
+      "title": "Mad World",
+      "artist": "Tears for Fears",
+      "year": 1982,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [
+        "Mad World (Gary Jules)"
+      ],
+      "source": {
+        "provider": "deezer",
+        "trackId": 1090633,
+        "search": "artist:\"Tears for Fears\" track:\"Mad World\""
+      }
+    },
+    {
+      "id": "mus-80-0071",
+      "title": "Personal Jesus",
+      "artist": "Depeche Mode",
+      "year": 1989,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 68513563,
+        "search": "artist:\"Depeche Mode\" track:\"Personal Jesus\""
+      }
+    },
+    {
+      "id": "mus-80-0072",
+      "title": "Just Can't Get Enough",
+      "artist": "Depeche Mode",
+      "year": 1981,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 68513610,
+        "search": "artist:\"Depeche Mode\" track:\"Just Can't Get Enough\""
+      }
+    },
+    {
+      "id": "mus-80-0073",
+      "title": "Blue Monday",
+      "artist": "New Order",
+      "year": 1983,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 706051,
+        "search": "artist:\"New Order\" track:\"Blue Monday\""
+      }
+    },
+    {
+      "id": "mus-80-0074",
+      "title": "Love Shack",
+      "artist": "The B-52's",
+      "year": 1989,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "B-52s"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 3929350,
+        "search": "artist:\"The B-52's\" track:\"Love Shack\""
+      }
+    },
+    {
+      "id": "mus-80-0076",
+      "title": "Walk This Way",
+      "artist": "Run-DMC & Aerosmith",
+      "year": 1986,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Run-DMC",
+        "Aerosmith"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 2061078547,
+        "search": "artist:\"Run-DMC & Aerosmith\" track:\"Walk This Way\""
+      }
+    },
+    {
+      "id": "mus-80-0077",
+      "title": "White Wedding",
+      "artist": "Billy Idol",
+      "year": 1982,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 355108531,
+        "search": "artist:\"Billy Idol\" track:\"White Wedding\""
+      }
+    },
+    {
+      "id": "mus-80-0078",
+      "title": "Rebel Yell",
+      "artist": "Billy Idol",
+      "year": 1983,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 353398301,
+        "search": "artist:\"Billy Idol\" track:\"Rebel Yell\""
+      }
+    },
+    {
+      "id": "mus-80-0079",
+      "title": "The Power of Love",
+      "artist": "Huey Lewis and the News",
+      "year": 1985,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Huey Lewis"
+      ],
+      "confusions": [
+        "The Power of Love (Jennifer Rush)",
+        "The Power of Love (Frankie Goes to Hollywood)"
+      ],
+      "source": {
+        "provider": "deezer",
+        "trackId": 3116046,
+        "search": "artist:\"Huey Lewis and the News\" track:\"The Power of Love\""
+      }
+    },
+    {
+      "id": "mus-80-0080",
+      "title": "Heaven Is a Place on Earth",
+      "artist": "Belinda Carlisle",
+      "year": 1987,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 24968371,
+        "search": "artist:\"Belinda Carlisle\" track:\"Heaven Is a Place on Earth\""
+      }
+    },
+    {
+      "id": "mus-80-0081",
+      "title": "I Wanna Dance with Somebody (Who Loves Me)",
+      "artist": "Whitney Houston",
+      "year": 1987,
+      "difficulty": "leicht",
+      "acceptedTitles": [
+        "I Wanna Dance with Somebody"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 75981528,
+        "search": "artist:\"Whitney Houston\" track:\"I Wanna Dance with Somebody (Who Loves Me)\""
+      }
+    },
+    {
+      "id": "mus-80-0082",
+      "title": "Physical",
+      "artist": "Olivia Newton-John",
+      "year": 1981,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "Let's Get Physical"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 3872261161,
+        "search": "artist:\"Olivia Newton-John\" track:\"Physical\""
+      }
+    },
+    {
+      "id": "mus-80-0083",
+      "title": "Gloria",
+      "artist": "Laura Branigan",
+      "year": 1982,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 675801,
+        "search": "artist:\"Laura Branigan\" track:\"Gloria\""
+      }
+    },
+    {
+      "id": "mus-80-0084",
+      "title": "Self Control",
+      "artist": "Laura Branigan",
+      "year": 1984,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [
+        "Self Control (Raf)"
+      ],
+      "source": {
+        "provider": "deezer",
+        "trackId": 4288159,
+        "search": "artist:\"Laura Branigan\" track:\"Self Control\""
+      }
+    },
+    {
+      "id": "mus-80-0085",
+      "title": "Maniac",
+      "artist": "Michael Sembello",
+      "year": 1983,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 540168502,
+        "search": "artist:\"Michael Sembello\" track:\"Maniac\""
+      }
+    },
+    {
+      "id": "mus-80-0086",
+      "title": "Smalltown Boy",
+      "artist": "Bronski Beat",
+      "year": 1984,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 428735732,
+        "search": "artist:\"Bronski Beat\" track:\"Smalltown Boy\""
+      }
+    },
+    {
+      "id": "mus-80-0087",
+      "title": "Forever Young",
+      "artist": "Alphaville",
+      "year": 1984,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [
+        "Forever Young (Bob Dylan)"
+      ],
+      "source": {
+        "provider": "deezer",
+        "trackId": 698274,
+        "search": "artist:\"Alphaville\" track:\"Forever Young\""
+      }
+    },
+    {
+      "id": "mus-80-0088",
+      "title": "Big in Japan",
+      "artist": "Alphaville",
+      "year": 1984,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 698260,
+        "search": "artist:\"Alphaville\" track:\"Big in Japan\""
+      }
+    },
+    {
+      "id": "mus-80-0089",
+      "title": "Moonlight Shadow",
+      "artist": "Mike Oldfield",
+      "year": 1983,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Maggie Reilly"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 3978859,
+        "search": "artist:\"Mike Oldfield\" track:\"Moonlight Shadow\""
+      }
+    },
+    {
+      "id": "mus-80-0090",
+      "title": "Cheri Cheri Lady",
+      "artist": "Modern Talking",
+      "year": 1985,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [
+        "Brother Louie"
+      ],
+      "source": {
+        "provider": "deezer",
+        "trackId": 74249000,
+        "search": "artist:\"Modern Talking\" track:\"Cheri Cheri Lady\""
+      }
+    },
+    {
+      "id": "mus-80-0091",
+      "title": "You're My Heart, You're My Soul",
+      "artist": "Modern Talking",
+      "year": 1984,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Dieter Bohlen",
+        "Thomas Anders"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 548507,
+        "search": "artist:\"Modern Talking\" track:\"You're My Heart, You're My Soul\""
+      }
+    },
+    {
+      "id": "mus-80-0092",
+      "title": "Brother Louie",
+      "artist": "Modern Talking",
+      "year": 1986,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 548510,
+        "search": "artist:\"Modern Talking\" track:\"Brother Louie\""
+      }
+    },
+    {
+      "id": "mus-80-0093",
+      "title": "Don't Worry, Be Happy",
+      "artist": "Bobby McFerrin",
+      "year": 1988,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 3127387,
+        "search": "artist:\"Bobby McFerrin\" track:\"Don't Worry, Be Happy\""
+      }
+    },
+    {
+      "id": "mus-80-0094",
+      "title": "Lambada",
+      "artist": "Kaoma",
+      "year": 1989,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 2364224845,
+        "search": "artist:\"Kaoma\" track:\"Lambada\""
+      }
+    },
+    {
+      "id": "mus-80-0095",
+      "title": "Ride on Time",
+      "artist": "Black Box",
+      "year": 1989,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 70051871,
+        "search": "artist:\"Black Box\" track:\"Ride on Time\""
+      }
+    },
+    {
+      "id": "mus-80-0096",
+      "title": "Pump Up the Jam",
+      "artist": "Technotronic",
+      "year": 1989,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 2961498,
+        "search": "artist:\"Technotronic\" track:\"Pump Up the Jam\""
+      }
+    },
+    {
+      "id": "mus-80-0097",
+      "title": "Don't Dream It's Over",
+      "artist": "Crowded House",
+      "year": 1986,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 133577580,
+        "search": "artist:\"Crowded House\" track:\"Don't Dream It's Over\""
+      }
+    },
+    {
+      "id": "mus-80-0098",
+      "title": "Uptown Girl",
+      "artist": "Billy Joel",
+      "year": 1983,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [
+        "Uptown Funk",
+        "Uptown Girl (Westlife)"
+      ],
+      "source": {
+        "provider": "deezer",
+        "trackId": 1025659,
+        "search": "artist:\"Billy Joel\" track:\"Uptown Girl\""
+      }
+    },
+    {
+      "id": "mus-80-0099",
+      "title": "We Didn't Start the Fire",
+      "artist": "Billy Joel",
+      "year": 1989,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 626123,
+        "search": "artist:\"Billy Joel\" track:\"We Didn't Start the Fire\""
+      }
+    },
+    {
+      "id": "mus-80-0100",
+      "title": "Born in the U.S.A.",
+      "artist": "Bruce Springsteen",
+      "year": 1984,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 15586213,
+        "search": "artist:\"Bruce Springsteen\" track:\"Born in the U.S.A.\""
+      }
+    },
+    {
+      "id": "mus-80-0101",
+      "title": "Dancing in the Dark",
+      "artist": "Bruce Springsteen",
+      "year": 1984,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 15586246,
+        "search": "artist:\"Bruce Springsteen\" track:\"Dancing in the Dark\""
+      }
+    },
+    {
+      "id": "mus-80-0102",
+      "title": "Summer of '69",
+      "artist": "Bryan Adams",
+      "year": 1984,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 88902741,
+        "search": "artist:\"Bryan Adams\" track:\"Summer of '69\""
+      }
+    },
+    {
+      "id": "mus-80-0103",
+      "title": "Hello",
+      "artist": "Lionel Richie",
+      "year": 1983,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [
+        "Hello (Adele)"
+      ],
+      "source": {
+        "provider": "deezer",
+        "trackId": 918048,
+        "search": "artist:\"Lionel Richie\" track:\"Hello\""
+      }
+    },
+    {
+      "id": "mus-80-0104",
+      "title": "All Night Long (All Night)",
+      "artist": "Lionel Richie",
+      "year": 1983,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "All Night Long"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 917931,
+        "search": "artist:\"Lionel Richie\" track:\"All Night Long (All Night)\""
+      }
+    },
+    {
+      "id": "mus-80-0105",
+      "title": "I Just Called to Say I Love You",
+      "artist": "Stevie Wonder",
+      "year": 1984,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 538709362,
+        "search": "artist:\"Stevie Wonder\" track:\"I Just Called to Say I Love You\""
+      }
+    },
+    {
+      "id": "mus-80-0106",
+      "title": "Ebony and Ivory",
+      "artist": "Paul McCartney & Stevie Wonder",
+      "year": 1982,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Paul McCartney",
+        "Stevie Wonder"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 5664754,
+        "search": "artist:\"Paul McCartney & Stevie Wonder\" track:\"Ebony and Ivory\""
+      }
+    },
+    {
+      "id": "mus-80-0107",
+      "title": "Celebration",
+      "artist": "Kool & the Gang",
+      "year": 1980,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Kool and the Gang"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 95873824,
+        "search": "artist:\"Kool & the Gang\" track:\"Celebration\""
+      }
+    },
+    {
+      "id": "mus-80-0108",
+      "title": "Fade to Grey",
+      "artist": "Visage",
+      "year": 1980,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 2285082,
+        "search": "artist:\"Visage\" track:\"Fade to Grey\""
+      }
+    },
+    {
+      "id": "mus-80-0109",
+      "title": "Vienna",
+      "artist": "Ultravox",
+      "year": 1981,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 1848029897,
+        "search": "artist:\"Ultravox\" track:\"Vienna\""
+      }
+    },
+    {
+      "id": "mus-80-0110",
+      "title": "Kids in America",
+      "artist": "Kim Wilde",
+      "year": 1981,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 2891799832,
+        "search": "artist:\"Kim Wilde\" track:\"Kids in America\""
+      }
+    },
+    {
+      "id": "mus-80-0112",
+      "title": "Love Is a Battlefield",
+      "artist": "Pat Benatar",
+      "year": 1983,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 646326522,
+        "search": "artist:\"Pat Benatar\" track:\"Love Is a Battlefield\""
+      }
+    },
+    {
+      "id": "mus-80-0113",
+      "title": "Venus",
+      "artist": "Bananarama",
+      "year": 1986,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [
+        "Venus (Shocking Blue)"
+      ],
+      "source": {
+        "provider": "deezer",
+        "trackId": 420143322,
+        "search": "artist:\"Bananarama\" track:\"Venus\""
+      }
+    },
+    {
+      "id": "mus-80-0114",
+      "title": "Need You Tonight",
+      "artist": "INXS",
+      "year": 1987,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 14636760,
+        "search": "artist:\"INXS\" track:\"Need You Tonight\""
+      }
+    },
+    {
+      "id": "mus-80-0115",
+      "title": "Never Tear Us Apart",
+      "artist": "INXS",
+      "year": 1987,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 14636764,
+        "search": "artist:\"INXS\" track:\"Never Tear Us Apart\""
+      }
+    },
+    {
+      "id": "mus-80-0116",
+      "title": "Sledgehammer",
+      "artist": "Peter Gabriel",
+      "year": 1986,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 538707842,
+        "search": "artist:\"Peter Gabriel\" track:\"Sledgehammer\""
+      }
+    },
+    {
+      "id": "mus-80-0117",
+      "title": "Road to Nowhere",
+      "artist": "Talking Heads",
+      "year": 1985,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 14639721,
+        "search": "artist:\"Talking Heads\" track:\"Road to Nowhere\""
+      }
+    },
+    {
+      "id": "mus-80-0118",
+      "title": "Words",
+      "artist": "F. R. David",
+      "year": 1982,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "Words Don't Come Easy"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 5367498,
+        "search": "artist:\"F. R. David\" track:\"Words\""
+      }
+    },
+    {
+      "id": "mus-80-0119",
+      "title": "Fast Car",
+      "artist": "Tracy Chapman",
+      "year": 1988,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 2271563,
+        "search": "artist:\"Tracy Chapman\" track:\"Fast Car\""
+      }
+    },
+    {
+      "id": "mus-80-0120",
+      "title": "Smooth Operator",
+      "artist": "Sade",
+      "year": 1984,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 1030591232,
+        "search": "artist:\"Sade\" track:\"Smooth Operator\""
+      }
+    },
+    {
+      "id": "mus-80-0121",
+      "title": "Addicted to Love",
+      "artist": "Robert Palmer",
+      "year": 1985,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 2461767,
+        "search": "artist:\"Robert Palmer\" track:\"Addicted to Love\""
+      }
+    },
+    {
+      "id": "mus-80-0122",
+      "title": "Live Is Life",
+      "artist": "Opus",
+      "year": 1984,
+      "difficulty": "leicht",
+      "acceptedTitles": [
+        "Life Is Life"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 15379465,
+        "search": "artist:\"Opus\" track:\"Live Is Life\""
+      }
+    },
+    {
+      "id": "mus-80-0123",
+      "title": "The Look",
+      "artist": "Roxette",
+      "year": 1988,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 3092167,
+        "search": "artist:\"Roxette\" track:\"The Look\""
+      }
+    },
+    {
+      "id": "mus-80-0124",
+      "title": "Listen to Your Heart",
+      "artist": "Roxette",
+      "year": 1988,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [
+        "Listen to Your Heart (DHT)"
+      ],
+      "source": {
+        "provider": "deezer",
+        "trackId": 1663983562,
+        "search": "artist:\"Roxette\" track:\"Listen to Your Heart\""
+      }
+    },
+    {
+      "id": "mus-80-0125",
+      "title": "It's a Sin",
+      "artist": "Pet Shop Boys",
+      "year": 1987,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 1912802487,
+        "search": "artist:\"Pet Shop Boys\" track:\"It's a Sin\""
+      }
+    },
+    {
+      "id": "mus-80-0126",
+      "title": "Only You",
+      "artist": "Yazoo",
+      "year": 1982,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [
+        "Only You (The Flying Pickets)",
+        "Only You (The Platters)"
+      ],
+      "source": {
+        "provider": "deezer",
+        "trackId": 14619296,
+        "search": "artist:\"Yazoo\" track:\"Only You\""
+      }
+    },
+    {
+      "id": "mus-80-0127",
+      "title": "Electric Avenue",
+      "artist": "Eddy Grant",
+      "year": 1982,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 2542092631,
+        "search": "artist:\"Eddy Grant\" track:\"Electric Avenue\""
+      }
+    },
+    {
+      "id": "mus-80-0128",
+      "title": "Gimme Hope Jo'anna",
+      "artist": "Eddy Grant",
+      "year": 1988,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 3878886741,
+        "search": "artist:\"Eddy Grant\" track:\"Gimme Hope Jo'anna\""
+      }
+    },
+    {
+      "id": "mus-80-0129",
+      "title": "Red Red Wine",
+      "artist": "UB40",
+      "year": 1983,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [
+        "Red Red Wine (Neil Diamond)"
+      ],
+      "source": {
+        "provider": "deezer",
+        "trackId": 3167611,
+        "search": "artist:\"UB40\" track:\"Red Red Wine\""
+      }
+    },
+    {
+      "id": "mus-80-0130",
+      "title": "Bette Davis Eyes",
+      "artist": "Kim Carnes",
+      "year": 1981,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 3153065,
+        "search": "artist:\"Kim Carnes\" track:\"Bette Davis Eyes\""
+      }
+    },
+    {
+      "id": "mus-80-0131",
+      "title": "Should I Stay or Should I Go",
+      "artist": "The Clash",
+      "year": 1982,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Clash"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 69962764,
+        "search": "artist:\"The Clash\" track:\"Should I Stay or Should I Go\""
+      }
+    },
+    {
+      "id": "mus-80-0132",
+      "title": "Rock the Casbah",
+      "artist": "The Clash",
+      "year": 1982,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Clash"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 12711113,
+        "search": "artist:\"The Clash\" track:\"Rock the Casbah\""
+      }
+    },
+    {
+      "id": "mus-80-0133",
+      "title": "Come On Eileen",
+      "artist": "Dexys Midnight Runners",
+      "year": 1982,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Dexys"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 840619282,
+        "search": "artist:\"Dexys Midnight Runners\" track:\"Come On Eileen\""
+      }
+    },
+    {
+      "id": "mus-80-0134",
+      "title": "Tarzan Boy",
+      "artist": "Baltimora",
+      "year": 1985,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 3389903,
+        "search": "artist:\"Baltimora\" track:\"Tarzan Boy\""
+      }
+    },
+    {
+      "id": "mus-80-0135",
+      "title": "Somebody's Watching Me",
+      "artist": "Rockwell",
+      "year": 1984,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 1484703292,
+        "search": "artist:\"Rockwell\" track:\"Somebody's Watching Me\""
+      }
+    },
+    {
+      "id": "mus-80-0136",
+      "title": "I'm Still Standing",
+      "artist": "Elton John",
+      "year": 1983,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 1171163,
+        "search": "artist:\"Elton John\" track:\"I'm Still Standing\""
+      }
+    },
+    {
+      "id": "mus-80-0137",
+      "title": "Nikita",
+      "artist": "Elton John",
+      "year": 1985,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 1146286,
+        "search": "artist:\"Elton John\" track:\"Nikita\""
+      }
+    },
+    {
+      "id": "mus-80-0138",
+      "title": "Jessie's Girl",
+      "artist": "Rick Springfield",
+      "year": 1981,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 454843722,
+        "search": "artist:\"Rick Springfield\" track:\"Jessie's Girl\""
+      }
+    },
+    {
+      "id": "mus-80-0139",
+      "title": "We Are the World",
+      "artist": "USA for Africa",
+      "year": 1985,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 11118881,
+        "search": "artist:\"USA for Africa\" track:\"We Are the World\""
+      }
+    },
+    {
+      "id": "mus-80-0140",
+      "title": "Do They Know It's Christmas?",
+      "artist": "Band Aid",
+      "year": 1984,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 831658162,
+        "search": "artist:\"Band Aid\" track:\"Do They Know It's Christmas?\""
+      }
+    },
+    {
+      "id": "mus-80-0141",
+      "title": "The Riddle",
+      "artist": "Nik Kershaw",
+      "year": 1984,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 1174772,
+        "search": "artist:\"Nik Kershaw\" track:\"The Riddle\""
+      }
+    },
+    {
+      "id": "mus-80-0142",
+      "title": "Wouldn't It Be Good",
+      "artist": "Nik Kershaw",
+      "year": 1984,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 1174769,
+        "search": "artist:\"Nik Kershaw\" track:\"Wouldn't It Be Good\""
+      }
+    },
+    {
+      "id": "mus-80-0143",
+      "title": "Golden Brown",
+      "artist": "The Stranglers",
+      "year": 1982,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Stranglers"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 3152622,
+        "search": "artist:\"The Stranglers\" track:\"Golden Brown\""
+      }
+    },
+    {
+      "id": "mus-80-0144",
+      "title": "Down Under",
+      "artist": "Men at Work",
+      "year": 1981,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 1030221,
+        "search": "artist:\"Men at Work\" track:\"Down Under\""
+      }
+    },
+    {
+      "id": "mus-80-0145",
+      "title": "Mickey",
+      "artist": "Toni Basil",
+      "year": 1981,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "Oh Mickey"
+      ],
+      "acceptedArtists": [],
+      "confusions": [
+        "Mickey (Mickie Krause)"
+      ],
+      "source": {
+        "provider": "deezer",
+        "trackId": 2970082451,
+        "search": "artist:\"Toni Basil\" track:\"Mickey\""
+      }
+    },
+    {
+      "id": "mus-80-0146",
+      "title": "I Ran (So Far Away)",
+      "artist": "A Flock of Seagulls",
+      "year": 1982,
+      "difficulty": "schwer",
+      "acceptedTitles": [
+        "I Ran"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 3867266271,
+        "search": "artist:\"A Flock of Seagulls\" track:\"I Ran (So Far Away)\""
+      }
+    },
+    {
+      "id": "mus-80-0147",
+      "title": "Back in Black",
+      "artist": "AC/DC",
+      "year": 1980,
+      "difficulty": "leicht",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 92720046,
+        "search": "artist:\"AC/DC\" track:\"Back in Black\""
+      }
+    },
+    {
+      "id": "mus-80-0148",
+      "title": "You Shook Me All Night Long",
+      "artist": "AC/DC",
+      "year": 1980,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 92720048,
+        "search": "artist:\"AC/DC\" track:\"You Shook Me All Night Long\""
+      }
+    },
+    {
+      "id": "mus-80-0149",
+      "title": "Ace of Spades",
+      "artist": "Motörhead",
+      "year": 1980,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Motorhead"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 3803071362,
+        "search": "artist:\"Motörhead\" track:\"Ace of Spades\""
+      }
+    },
+    {
+      "id": "mus-80-0150",
+      "title": "Here Comes the Rain Again",
+      "artist": "Eurythmics",
+      "year": 1983,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [
+        "Annie Lennox"
+      ],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 1022289,
+        "search": "artist:\"Eurythmics\" track:\"Here Comes the Rain Again\""
+      }
+    },
+    {
+      "id": "mus-80-0151",
+      "title": "St. Elmo's Fire (Man in Motion)",
+      "artist": "John Parr",
+      "year": 1985,
+      "difficulty": "mittel",
+      "acceptedTitles": [
+        "St. Elmo's Fire",
+        "Man in Motion"
+      ],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 6410074,
+        "search": "artist:\"John Parr\" track:\"St. Elmo's Fire (Man in Motion)\""
+      }
+    },
+    {
+      "id": "mus-80-0152",
+      "title": "What's Love Got to Do with It",
+      "artist": "Tina Turner",
+      "year": 1984,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 3120266,
+        "search": "artist:\"Tina Turner\" track:\"What's Love Got to Do with It\""
+      }
+    },
+    {
+      "id": "mus-80-0153",
+      "title": "The Best",
+      "artist": "Tina Turner",
+      "year": 1989,
+      "difficulty": "leicht",
+      "acceptedTitles": [
+        "Simply the Best"
+      ],
+      "acceptedArtists": [],
+      "confusions": [
+        "The Best (Bonnie Tyler)"
+      ],
+      "source": {
+        "provider": "deezer",
+        "trackId": 3142379,
+        "search": "artist:\"Tina Turner\" track:\"The Best\""
+      }
+    },
+    {
+      "id": "mus-80-0154",
+      "title": "Private Dancer",
+      "artist": "Tina Turner",
+      "year": 1984,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 102271954,
+        "search": "artist:\"Tina Turner\" track:\"Private Dancer\""
+      }
+    },
+    {
+      "id": "mus-80-0155",
+      "title": "Toy Soldiers",
+      "artist": "Martika",
+      "year": 1989,
+      "difficulty": "mittel",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 899944,
+        "search": "artist:\"Martika\" track:\"Toy Soldiers\""
+      }
+    },
+    {
+      "id": "mus-80-0156",
+      "title": "Owner of a Lonely Heart",
+      "artist": "Yes",
+      "year": 1983,
+      "difficulty": "schwer",
+      "acceptedTitles": [],
+      "acceptedArtists": [],
+      "confusions": [],
+      "source": {
+        "provider": "deezer",
+        "trackId": 3613215,
+        "search": "artist:\"Yes\" track:\"Owner of a Lonely Heart\""
+      }
+    }
+  ]
+}

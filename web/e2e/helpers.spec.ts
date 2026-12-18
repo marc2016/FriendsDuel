@@ -3,6 +3,8 @@ import {
   cutTextsUnderFigures,
   expectTextContrastOfAtLeast4_5,
   overlappingPiecesOn,
+  textsCutShort,
+  textsSmallerThan,
 } from './helpers'
 import {
   addTestRound,
@@ -44,6 +46,40 @@ test('the overlap check names texts and controls that cover each other, but not 
   `)
 
   expect(await overlappingPiecesOn(page)).toEqual(['„Topf“ / „Weiter“', '„Topf“ / BUTTON Weiter'])
+})
+
+test('the size check names visible texts below the given size, but not texts for screen readers or hidden ones', async ({
+  page,
+}) => {
+  await page.setContent(`
+    <style>.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }</style>
+    <main>
+      <p style="font-size: 12px">Topf</p>
+      <p style="font-size: 16px">Strikes</p>
+      <p style="font-size: 10px" class="sr-only">Punkte</p>
+      <p style="font-size: 10px; visibility: hidden">Frage</p>
+    </main>
+  `)
+
+  expect(await textsSmallerThan(page.locator('main'), 16)).toEqual(['„Topf“ 12.0 px'])
+})
+
+test('the cut check names texts cut short with an ellipsis on one line or after some lines, but not texts that fit, even with letters reaching beyond their line', async ({
+  page,
+}) => {
+  await page.setContent(`
+    <main style="font: 20px/1.2 sans-serif">
+      <p style="width: 60px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis">Am Zug: Anna</p>
+      <p style="width: 60px; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2">Eine lange Frage über drei Zeilen</p>
+      <p style="width: 400px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis">Am Zug: Ben</p>
+      <p style="width: 200px; line-height: 0.8; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2">Nebelhafen</p>
+    </main>
+  `)
+
+  expect(await textsCutShort(page.locator('main'))).toEqual([
+    '„Am Zug: Anna“',
+    '„Eine lange Frage über drei Zeilen“',
+  ])
 })
 
 test('the check for cut texts below figures names texts cut with an ellipsis, clamped to their lines or sticking out of their seat, but not whole ones or texts for screen readers', async ({

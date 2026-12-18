@@ -11,7 +11,7 @@ public record Round<R>(RoundType<?, R> type, R state) {
 
   public RoundStep<Round<R>> after(RoundEvent event) {
     RoundStep<R> step = type.handle(state, event);
-    return new RoundStep<>(new Round<>(type, step.state()), step.effects());
+    return new RoundStep<>(new Round<>(type, step.state()), step.effects(), step.light());
   }
 
   public boolean allows(Nickname player, RoundAction action) {

@@ -6,6 +6,7 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Supplier;
@@ -18,6 +19,7 @@ import org.springframework.stereotype.Component;
 public class RoomRegistry implements AutoCloseable {
 
   private final Map<String, Room> roomsByCode = new ConcurrentHashMap<>();
+  private final Set<String> unsavedCodes = ConcurrentHashMap.newKeySet();
   private final Supplier<String> codeSource;
   private final RoomStore store;
   private final Clock clock;
@@ -100,12 +102,33 @@ public class RoomRegistry implements AutoCloseable {
     return saved(after);
   }
 
+  // A light change is kept but not saved yet. True if it is the first unsaved change of the room:
+  // then the caller plans one save a little later with saveIfUnsaved. A normal change, the planned
+  // save and shutting down save it, whichever comes first.
+  public boolean changeLightly(String code, UnaryOperator<Room> change) {
+    Instant now = clock.instant();
+    Room before = find(code);
+    Room after =
+        roomsByCode.compute(
+            before.code(), (key, room) -> withActivityIfChanged(room, change.apply(room), now));
+    beforeSaving.changing(before, after);
+    return !closed && unsavedCodes.add(after.code());
+  }
+
+  public void saveIfUnsaved(String code) {
+    Room room = roomsByCode.get(code);
+    if (room != null && unsavedCodes.contains(code)) {
+      saved(room);
+    }
+  }
+
   private static Room withActivityIfChanged(Room before, Room after, Instant now) {
     return after.equals(before) ? before : after.withLastActivityAt(now);
   }
 
   public void delete(String code) {
     roomsByCode.remove(code);
+    unsavedCodes.remove(code);
     store.delete(code);
   }
 
@@ -120,6 +143,7 @@ public class RoomRegistry implements AutoCloseable {
   }
 
   private Room saved(Room room) {
+    unsavedCodes.remove(room.code());
     if (!closed) {
       store.save(room, clock.instant());
     }

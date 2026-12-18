@@ -22,7 +22,7 @@ describe('useShowMomentsSinceView', () => {
   it('gives every matching show moment since the view in the order it arrived', () => {
     const moments: NumberedShowMoment[] = [
       piece(1, 'a'),
-      { id: 2, moment: { type: 'scoreChanged', team: 'RED', score: 3 } } as NumberedShowMoment,
+      { id: 2, moment: { type: 'scoreChanged', team: 'RED', points: 3 } } as NumberedShowMoment,
       piece(3, 'b'),
     ]
     const wrapper = ({ children }: { children: ReactNode }) => (

@@ -95,15 +95,17 @@ async function fourPlayers(browser: Parameters<typeof phone>[0]) {
 
 /** The player whose phone offers Los, the other player of that team and a guardian. */
 async function rolesOf(players: Record<string, Page>) {
-  await expect(
-    Object.values(players)[0].getByText(/erklärt gleich für Team|Du erklärst gleich/),
-  ).toBeVisible()
   let explainer = ''
-  for (const [name, page] of Object.entries(players)) {
-    if ((await page.getByRole('button', { name: 'Los' }).count()) > 0) {
-      explainer = name
+  await expect(async () => {
+    const offering = []
+    for (const [name, page] of Object.entries(players)) {
+      if ((await page.getByRole('button', { name: 'Los' }).count()) > 0) {
+        offering.push(name)
+      }
     }
-  }
+    expect(offering).toHaveLength(1)
+    explainer = offering[0]
+  }).toPass()
   const team = TEAM_OF[explainer]
   const guesser = Object.keys(players).find((name) => name !== explainer && TEAM_OF[name] === team)!
   const guardian = Object.keys(players).find((name) => TEAM_OF[name] !== team)!

@@ -24,8 +24,9 @@ class PictureImageTokensTest {
   @Test
   void aChangedOrForeignTokenGivesNothing() {
     String token = tokens.tokenFor(image);
-    char last = token.charAt(token.length() - 1);
-    String changed = token.substring(0, token.length() - 1) + (last == 'A' ? 'B' : 'A');
+    int middle = token.length() / 2;
+    char swapped = token.charAt(middle) == 'A' ? 'B' : 'A';
+    String changed = token.substring(0, middle) + swapped + token.substring(middle + 1);
     assertThat(tokens.imageOf(changed)).isEmpty();
     assertThat(tokens.imageOf("made-up")).isEmpty();
     assertThat(new PictureImageTokens().imageOf(token)).isEmpty();

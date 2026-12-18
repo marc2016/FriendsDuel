@@ -1,0 +1,280 @@
+// Pixel icon proposals for every game: 16 x 16 grids, one letter per pixel.
+const PALETTE = {
+  K: '#0b0716', Y: '#ffd23f', O: '#ff9a3f', R: '#ff3b4f', p: '#ff8a96', B: '#2fa8ff',
+  b: '#9ad8ff', W: '#f4f0ff', L: '#b9b0e8', P: '#6b5ad0', G: '#3fdc7a', N: '#b0642a',
+}
+
+const blank = () => Array.from({ length: 16 }, () => Array(16).fill('.'))
+const fromRows = (rows) => {
+  if (rows.length !== 16) throw new Error(`rows: ${rows.length}`)
+  return rows.map((row, i) => {
+    if (row.length !== 16) throw new Error(`row ${i} has ${row.length}: ${row}`)
+    return row.split('')
+  })
+}
+const set = (g, x, y, c) => { if (x >= 0 && x < 16 && y >= 0 && y < 16) g[y][x] = c }
+
+// A pencil at 45 degrees, tip at (x, y), rising to the upper right.
+function pencil(g, x, y, length) {
+  for (let t = 0; t < length; t++) {
+    const c = t === 0 ? 'K' : t < 3 ? 'L' : t >= length - 2 ? 'p' : 'Y'
+    const edge = t === 0 ? 'K' : t < 3 ? 'L' : t >= length - 2 ? 'p' : 'O'
+    set(g, x + t, y - t, c)
+    if (t > 0) { set(g, x + t, y - t - 1, c); set(g, x + t + 1, y - t, edge) }
+  }
+}
+
+const ICONS = [
+  { id: 'surveyBoard', name: 'Umfragebrett', grid: fromRows([
+    '................',
+    '.PPPPPPPPPPPPPP.',
+    '.PKKKKKKKKKKKKP.',
+    '.PKYYYYYYYKBBKP.',
+    '.PKYYYYYYYKBBKP.',
+    '.PKKKKKKKKKKKKP.',
+    '.PKYYYYYKKKBBKP.',
+    '.PKYYYYYKKKBBKP.',
+    '.PKKKKKKKKKKKKP.',
+    '.PKWWWKKKKKBBKP.',
+    '.PKWWWKKKKKBBKP.',
+    '.PKKKKKKKKKKKKP.',
+    '.PPPPPPPPPPPPPP.',
+    '......PPPP......',
+    '....PPPPPPPP....',
+    '................',
+  ]) },
+  { id: 'posterRound', name: 'Filmplakate', grid: fromRows([
+    '................',
+    '.LLLLLLLLLLLLLL.',
+    '.LWWKKWWKKWWKKL.',
+    '.LKWWKKWWKKWWKL.',
+    '.LLLLLLLLLLLLLL.',
+    '.LL.............',
+    '.LLLLLLLLLLLLLL.',
+    '.LWWKKWWKKWWKKL.',
+    '.LLLLLLLLLLLLLL.',
+    '.LRRRRRRRRRRRRL.',
+    '.LRWWWWWRRWWWRL.',
+    '.LRRRRRRRRRRRRL.',
+    '.LRWWWRRWWWWWRL.',
+    '.LRRRRRRRRRRRRL.',
+    '.LLLLLLLLLLLLLL.',
+    '................',
+  ]) },
+  { id: 'majorityGame', name: 'Mehrheit gewinnt', grid: fromRows([
+    '................',
+    '.....Y.YY.Y.....',
+    '.....YYYYYY.....',
+    '................',
+    '......YYYY......',
+    '......YYYO......',
+    '......YYYO......',
+    '......YYYO......',
+    '......YYYO......',
+    '.BBBb.YYYO......',
+    '.BBBb.YYYO......',
+    '.BBBb.YYYO.RRRp.',
+    '.BBBb.YYYO.RRRp.',
+    '.BBBb.YYYO.RRRp.',
+    '.BBBb.YYYO.RRRp.',
+    'PPPPPPPPPPPPPPPP',
+  ]) },
+  { id: 'estimationDuel', name: 'Schätzduell', grid: (() => {
+    const g = blank()
+    for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
+      const d = Math.hypot(x - 7, y - 8)
+      if (d <= 1.5) g[y][x] = 'Y'
+      else if (d <= 3.2) g[y][x] = 'R'
+      else if (d <= 4.9) g[y][x] = 'W'
+      else if (d <= 6.6) g[y][x] = 'R'
+    }
+    for (let t = 0; t < 7; t++) { set(g, 8 + t, 7 - t, 'B') }
+    set(g, 8, 7, 'K'); set(g, 14, 0, 'b'); set(g, 15, 1, 'b'); set(g, 13, 0, 'b'); set(g, 15, 2, 'b')
+    return g
+  })() },
+  { id: 'whoAmI', name: 'Wer bin ich?', grid: fromRows([
+    '................',
+    '....PPPPPPPP....',
+    '...PPPPPPPPPP...',
+    '...LYYYYYYYYL...',
+    '...LYYYKKYYYL...',
+    '...LYYKYYKYYL...',
+    '...LYYYYKYYYL...',
+    '...LYYYKYYYYL...',
+    '...LYYYYYYYYL...',
+    '...LYYYKYYYYL...',
+    '...LLKLLLLKLL...',
+    '...LLLLLLLLLL...',
+    '....LLLKKLLL....',
+    '.....LLLLLL.....',
+    '..PPPPPPPPPPPP..',
+    '.PPPPPPPPPPPPPP.',
+  ]) },
+  { id: 'undercover', name: 'Undercover', grid: fromRows([
+    '................',
+    '................',
+    '.....NNNNNN.....',
+    '....NNNNNNNN....',
+    '....NNNNNNNN....',
+    '....KKKKKKKK....',
+    '.NNNNNNNNNNNNNN.',
+    '...LLLLLLLLLL...',
+    '..KKKKKKKKKKKK..',
+    '...KWKKLLKWKK...',
+    '...LKKLLLLKKL...',
+    '...LLLLLLLLLL...',
+    '....LLLLKKKL....',
+    '.....LLLLLL.....',
+    '..NNNNNKKNNNNN..',
+    '.NNNNNNKKNNNNNN.',
+  ]) },
+  { id: 'cityCountryRiver', name: 'Stadt-Land-Fluss', grid: (() => {
+    const g = fromRows([
+      '................',
+      '.WWWWWWWWWW.....',
+      '.WWRRWWWWWW.....',
+      '.WRWWRWWWWW.....',
+      '.WRRRRWWWWW.....',
+      '.WRWWRWWWWW.....',
+      '.WWWWWWWWWW.....',
+      '.WLLLLLLLLW.....',
+      '.WWWWWWWWWW.....',
+      '.WLLLLLLLLW.....',
+      '.WWWWWWWWWW.....',
+      '.WLLLLLLLLW.....',
+      '.WWWWWWWWWW.....',
+      '.WWWWWWWWWW.....',
+      '................',
+      '................',
+    ])
+    pencil(g, 8, 14, 7)
+    return g
+  })() },
+  { id: 'towerDefense', name: 'Tower Defense', grid: fromRows([
+    '........RR......',
+    '.......KRRR.....',
+    '...LL..KLL..LL..',
+    '...LL..LLL..LL..',
+    '...LLLLLLLLLLL..',
+    '....LLLLLLLLL...',
+    '....LLLKKLLLL...',
+    '....LLLKKLLLL...',
+    '....LPLLLLPLL...',
+    '....LLLLLLLLL...',
+    '....LLLPLLLPL...',
+    '....LLLLLLLLL...',
+    '....LLKKKKLLL...',
+    '....LLKKKKLLL...',
+    '..GGGGGGGGGGGGG.',
+    '................',
+  ]) },
+  { id: 'drawing', name: 'Zeichnen & Raten', grid: (() => {
+    const g = blank()
+    for (let x = 1; x < 15; x++) {
+      const y = 12 + Math.round(1.6 * Math.sin(x * 0.85))
+      set(g, x, y, 'B'); set(g, x, y + 1, 'B')
+    }
+    pencil(g, 3, 11, 11)
+    return g
+  })() },
+  { id: 'bluff', name: 'Bluff', grid: fromRows([
+    '................',
+    '..YYYYYYYYYYYO..',
+    '..YYYYYYYYYYYO..',
+    'R.YYYYYYYYYYYO.R',
+    'RRYYKKYYYYKKYORR',
+    '..YKKKKYYKKKKO..',
+    '..YYYYYYYYYYYO..',
+    '..YYYYYYYYYYYO..',
+    '..YKYYYYYYYYKO..',
+    '..YYKYYYYYYKYO..',
+    '...YYKKKKKKYO...',
+    '...YYYYYYYYYO...',
+    '....YYYYYYYO....',
+    '.....YYYYYO.....',
+    '......YYYO......',
+    '................',
+  ]) },
+  { id: 'musicQuiz', name: 'Musikquiz', grid: fromRows([
+    '................',
+    '......BBBBBBBBB.',
+    '......BBBBBBBBB.',
+    '......B.......B.',
+    '......B.......B.',
+    '......B.......B.',
+    '......B.......B.',
+    '......B.......B.',
+    '......B.......B.',
+    '......B.......B.',
+    '...BBBB....BBBB.',
+    '..BBbBB...BBbBB.',
+    '..BBBBB...BBBBB.',
+    '...BBB.....BBB..',
+    '................',
+    '................',
+  ]) },
+  { id: 'reaction', name: 'Reaktion', grid: fromRows([
+    '................',
+    '.........YYYY...',
+    '........YYYO....',
+    '.......YYYO.....',
+    '......YYYO......',
+    '.....YYYO.......',
+    '....YYYYYYYYO...',
+    '...YYYYYYYYO....',
+    '........YYO.....',
+    '.......YYO......',
+    '......YYO.......',
+    '.....YYO........',
+    '....YYO.........',
+    '...YO...........',
+    '..Y.............',
+    '................',
+  ]) },
+  { id: 'taboo', name: 'Wortverbot', grid: fromRows([
+    '................',
+    '..WWWWWWWWWWWW..',
+    '.WWWWWWWWWWWWWW.',
+    '.WWRRWWWWWWRRWW.',
+    '.WWWRRWWWWRRWWW.',
+    '.WWWWRRWWRRWWWW.',
+    '.WWWWWRRRRWWWWW.',
+    '.WWWWWRRRRWWWWW.',
+    '.WWWWRRWWRRWWWW.',
+    '.WWWRRWWWWRRWWW.',
+    '.WWRRWWWWWWRRWW.',
+    '.WWWWWWWWWWWWWW.',
+    '..WWWWWWWWWWWW..',
+    '...WWW..........',
+    '...WW...........',
+    '...W............',
+  ]) },
+  { id: 'pictureZoom', name: 'Bildzoom', grid: fromRows([
+    '................',
+    '...LLLLLL.......',
+    '..LbbbbbbL......',
+    '.LbbbbbbbbL.....',
+    '.LbbbbbYbbL.....',
+    '.LbbbbbbbbL.....',
+    '.LbbbGbbbbL.....',
+    '.LbbGGGbbbL.....',
+    '.LbGGGGGbbL.....',
+    '..LGGGGGGL......',
+    '...LLLLLLOO.....',
+    '..........OOO...',
+    '...........OOO..',
+    '............OOO.',
+    '.............OO.',
+    '................',
+  ]) },
+]
+
+function svg(grid, size) {
+  let rects = ''
+  grid.forEach((row, y) => row.forEach((c, x) => {
+    if (c !== '.') rects += `<rect x="${x}" y="${y}" width="1" height="1" fill="${PALETTE[c]}"/>`
+  }))
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="${size}" height="${size}" shape-rendering="crispEdges">${rects}</svg>`
+}
+
+module.exports = { ICONS, svg }

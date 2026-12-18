@@ -1,0 +1,138 @@
+import { expect, test, type Page } from '@playwright/test'
+import {
+  closeOpenDevices,
+  closeSettings,
+  device,
+  followInvitation,
+  joinRoom,
+  openRoom,
+  openSettings,
+  phone,
+  playersIn,
+  playlistOf,
+  watchOn,
+} from './lobby'
+
+test.afterEach(closeOpenDevices)
+
+const TELEVISION = { viewport: { width: 1920, height: 1080 } }
+
+async function addEstimationDuel(page: Page) {
+  const menu = await openSettings(page, 'Playlist')
+  const entries = menu.getByRole('listitem')
+  const entriesBefore = await entries.count()
+  await menu.getByLabel('Rundentyp').selectOption({ label: 'Schätzduell' })
+  await menu.getByRole('button', { name: 'Zur Playlist hinzufügen' }).click()
+  await expect(entries).toHaveCount(entriesBefore + 1)
+  await closeSettings(page)
+}
+
+async function expectRoundViewWithoutScrolling(screen: Page) {
+  const overflow = await screen.evaluate(() => ({
+    down: document.documentElement.scrollHeight - document.documentElement.clientHeight,
+    across: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  }))
+  expect(overflow).toEqual({ down: 0, across: 0 })
+  await expect(screen.getByTestId('round-view')).toBeInViewport({ ratio: 1 })
+}
+
+async function estimate(page: Page, digits: string) {
+  await page.getByPlaceholder('Deine Schätzung').pressSequentially(digits)
+  await page.getByRole('button', { name: 'Abschicken' }).click()
+}
+
+async function twoPlayers(browser: Parameters<typeof phone>[0]) {
+  const anna = await phone(browser)
+  const ben = await phone(browser)
+  await openRoom(anna, 'Anna', 'Rot')
+  await followInvitation(ben, anna)
+  await joinRoom(ben, 'Ben', 'Blau')
+  await expect(playersIn(anna, 'Blau')).toHaveText(['Ben'])
+  return { anna, ben }
+}
+
+test('two phones without a main screen estimate a question in the number field, see the reveal on the number line and the points', async ({
+  browser,
+}) => {
+  const { anna, ben } = await twoPlayers(browser)
+  await addEstimationDuel(anna)
+  await expect(playlistOf(ben).getByRole('listitem')).toHaveText([
+    /Schätzduell.*5 Fragen · alle Pakete · 30 s · 10 Punkte · Bonus 5/,
+  ])
+
+  await anna.getByRole('button', { name: 'Abend starten' }).click()
+
+  for (const page of [anna, ben]) {
+    await expect(page.getByText(/^Frage 1 von 5/)).toBeVisible()
+  }
+  const field = anna.getByPlaceholder('Deine Schätzung')
+  await expect(field).toHaveAttribute('inputmode', 'numeric')
+  await field.pressSequentially('2400000')
+  await expect(field).toHaveValue('2.400.000')
+  await anna.getByRole('button', { name: 'Abschicken' }).click()
+  // The question is drawn at random; a year is shown without thousands points.
+  await expect(anna.getByText(/^Deine Schätzung: 2\.?400\.?000/)).toBeVisible()
+  await expect(field).toBeHidden()
+  await expect(ben.getByRole('list', { name: 'Spieler' }).getByRole('listitem')).toHaveText([
+    'Anna✓ hat geschätzt',
+    'Ben',
+  ])
+  await expect(ben.getByText(/2\.?400\.?000/)).toHaveCount(0)
+
+  await estimate(ben, '1')
+
+  for (const page of [anna, ben]) {
+    await expect(page.getByRole('figure', { name: 'Zahlenstrahl' })).toBeVisible()
+    const estimates = page
+      .getByRole('list', { name: 'Schätzungen', exact: true })
+      .getByRole('listitem')
+    await expect(estimates).toHaveCount(2)
+    await expect(estimates.first()).toContainText('Am nächsten')
+    await expect(page.getByText(/^Richtig:/)).toBeVisible()
+    await expect(page.getByText(/^Quelle:/)).toBeVisible()
+    await expect(page.getByText(/Punkte dieser Runde: Rot 1?0 · Blau 1?0/)).toBeVisible()
+  }
+})
+
+test('a rejected estimate stays in the number field with points', async ({ browser }) => {
+  const { anna } = await twoPlayers(browser)
+  await addEstimationDuel(anna)
+  await anna.getByRole('button', { name: 'Abend starten' }).click()
+
+  await estimate(anna, '1000000000000')
+
+  await expect(anna.getByText('Die Zahl ist zu groß.')).toBeVisible()
+  await expect(anna.getByPlaceholder('Deine Schätzung')).toHaveValue('1.000.000.000.000')
+})
+
+test('a main screen of 1920 × 1080 shows without scrolling first the question and who has estimated, then the number line with every estimate and the right number, without input', async ({
+  browser,
+}) => {
+  const { anna, ben } = await twoPlayers(browser)
+  const screen = await (await device(browser, TELEVISION)).newPage()
+  await watchOn(screen, anna)
+  await addEstimationDuel(anna)
+
+  await anna.getByRole('button', { name: 'Abend starten' }).click()
+
+  const roundView = screen.getByTestId('round-view')
+  await expect(roundView.getByText(/^Frage 1 von 5/)).toBeVisible()
+  await expect(roundView.getByRole('heading', { level: 2 })).not.toBeEmpty()
+  await estimate(anna, '1500')
+  await expect(roundView.getByRole('list', { name: 'Spieler' }).getByRole('listitem')).toHaveText([
+    /^Anna✓ hat geschätzt$/i,
+    /^Ben$/i,
+  ])
+  await expectRoundViewWithoutScrolling(screen)
+
+  await estimate(ben, '3000')
+
+  await expect(roundView.getByRole('figure', { name: 'Zahlenstrahl' })).toBeVisible()
+  await expect(roundView.getByTestId('answer-mark')).toBeVisible()
+  await expect(
+    roundView.getByRole('list', { name: 'Schätzungen', exact: true }).getByRole('listitem'),
+  ).toHaveCount(2)
+  await expect(roundView.getByText(/^Quelle:/)).toBeVisible()
+  await expectRoundViewWithoutScrolling(screen)
+  await expect(screen.getByRole('textbox')).toHaveCount(0)
+})

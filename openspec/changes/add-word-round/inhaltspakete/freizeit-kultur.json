@@ -1,0 +1,3069 @@
+{
+  "pack": "freizeit-kultur",
+  "name": "Freizeit & Kultur",
+  "language": "de",
+  "reviewed": true,
+  "categories": [
+    {
+      "id": "slf-fk-sportart",
+      "name": "Sportart",
+      "description": "Sportarten und Disziplinen",
+      "letters": [
+        {
+          "letter": "A",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-fk-sportart-0001",
+              "text": "Aerobic",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-sportart-0002",
+              "text": "Angeln",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-sportart-0003",
+              "text": "Abfahrtslauf",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0004",
+              "text": "Aikido",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0005",
+              "text": "Akrobatik",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0006",
+              "text": "American Football",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0007",
+              "text": "Aquafitness",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0008",
+              "text": "Aquajogging",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0009",
+              "text": "Armdrücken",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "B",
+          "difficulty": "leicht",
+          "answers": [
+            {
+              "id": "slf-fk-sportart-0010",
+              "text": "Badminton",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-sportart-0011",
+              "text": "Basketball",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-sportart-0012",
+              "text": "Boxen",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-sportart-0013",
+              "text": "Bahnradfahren",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0014",
+              "text": "Baseball",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0015",
+              "text": "Beachvolleyball",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0016",
+              "text": "Bergsteigen",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0017",
+              "text": "Biathlon",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0018",
+              "text": "Billard",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0019",
+              "text": "Bob",
+              "variants": [
+                "Bobfahren"
+              ],
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0020",
+              "text": "Bodenturnen",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0021",
+              "text": "Bodybuilding",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0022",
+              "text": "Bogenschießen",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0023",
+              "text": "Bouldern",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0024",
+              "text": "Boule",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0025",
+              "text": "Bowling",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0026",
+              "text": "Breakdance",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "D",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-fk-sportart-0027",
+              "text": "Darts",
+              "variants": [
+                "Dart"
+              ],
+              "likely": true
+            },
+            {
+              "id": "slf-fk-sportart-0028",
+              "text": "Diskuswurf",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0029",
+              "text": "Downhill",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0030",
+              "text": "Drachenbootrennen",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0031",
+              "text": "Dreisprung",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0032",
+              "text": "Dressurreiten",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "E",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-fk-sportart-0033",
+              "text": "Eishockey",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-sportart-0034",
+              "text": "Eiskunstlauf",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-sportart-0035",
+              "text": "Einradfahren",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0036",
+              "text": "Eisklettern",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0037",
+              "text": "Eisschnelllauf",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0038",
+              "text": "Eisstockschießen",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0039",
+              "text": "Eistanz",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "F",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-fk-sportart-0040",
+              "text": "Fechten",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-sportart-0041",
+              "text": "Fußball",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-sportart-0042",
+              "text": "Fallschirmspringen",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0043",
+              "text": "Faustball",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0044",
+              "text": "Feldhockey",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0045",
+              "text": "Formel 1",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0046",
+              "text": "Freeclimbing",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0047",
+              "text": "Freistilringen",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0048",
+              "text": "Frisbee",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "G",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-fk-sportart-0049",
+              "text": "Gewichtheben",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-sportart-0050",
+              "text": "Golf",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-sportart-0051",
+              "text": "Gerätturnen",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0052",
+              "text": "Gleitschirmfliegen",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0053",
+              "text": "Gymnastik",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "H",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-fk-sportart-0054",
+              "text": "Handball",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-sportart-0055",
+              "text": "Hockey",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-sportart-0056",
+              "text": "Hallenfußball",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0057",
+              "text": "Hammerwurf",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0058",
+              "text": "Hindernislauf",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0059",
+              "text": "Hochsprung",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0060",
+              "text": "Hornussen",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0061",
+              "text": "Hürdenlauf",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "I",
+          "difficulty": "schwer",
+          "answers": [
+            {
+              "id": "slf-fk-sportart-0062",
+              "text": "Inlineskaten",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-sportart-0063",
+              "text": "Iaido",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0064",
+              "text": "Indiaca",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0065",
+              "text": "Inline-Hockey",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "J",
+          "difficulty": "schwer",
+          "answers": [
+            {
+              "id": "slf-fk-sportart-0066",
+              "text": "Joggen",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-sportart-0067",
+              "text": "Judo",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-sportart-0068",
+              "text": "Jiu-Jitsu",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0070",
+              "text": "Jugger",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "K",
+          "difficulty": "leicht",
+          "answers": [
+            {
+              "id": "slf-fk-sportart-0071",
+              "text": "Kanu",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-sportart-0072",
+              "text": "Karate",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-sportart-0073",
+              "text": "Kajak",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0074",
+              "text": "Kanupolo",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0075",
+              "text": "Karting",
+              "variants": [
+                "Kartfahren"
+              ],
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0076",
+              "text": "Kegeln",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0077",
+              "text": "Kickboxen",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0078",
+              "text": "Kitesurfen",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0079",
+              "text": "Klettern",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0080",
+              "text": "Korbball",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0081",
+              "text": "Kugelstoßen",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0082",
+              "text": "Kunstradfahren",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0083",
+              "text": "Kunstturnen",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "L",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-fk-sportart-0084",
+              "text": "Leichtathletik",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-sportart-0085",
+              "text": "Lacrosse",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0086",
+              "text": "Langlauf",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0087",
+              "text": "Langstreckenlauf",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0088",
+              "text": "Laufen",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0089",
+              "text": "Luftgewehrschießen",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "M",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-fk-sportart-0090",
+              "text": "Marathon",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-sportart-0091",
+              "text": "Mehrkampf",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0092",
+              "text": "Minigolf",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0093",
+              "text": "Moderner Fünfkampf",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0094",
+              "text": "Motocross",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0095",
+              "text": "Motorsport",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0096",
+              "text": "Mountainbiking",
+              "variants": [
+                "Mountainbiken"
+              ],
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "N",
+          "difficulty": "schwer",
+          "answers": [
+            {
+              "id": "slf-fk-sportart-0097",
+              "text": "Nordic Walking",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-sportart-0098",
+              "text": "Netball",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0164",
+              "text": "Nordische Kombination",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "O",
+          "difficulty": "zu wenig",
+          "answers": [
+            {
+              "id": "slf-fk-sportart-0099",
+              "text": "Orientierungslauf",
+              "likely": true
+            }
+          ]
+        },
+        {
+          "letter": "P",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-fk-sportart-0100",
+              "text": "Polo",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-sportart-0101",
+              "text": "Paddeln",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0102",
+              "text": "Paragliding",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0103",
+              "text": "Parkour",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0104",
+              "text": "Pétanque",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0105",
+              "text": "Pferderennen",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0106",
+              "text": "Pilates",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "R",
+          "difficulty": "leicht",
+          "answers": [
+            {
+              "id": "slf-fk-sportart-0107",
+              "text": "Radfahren",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-sportart-0108",
+              "text": "Reiten",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-sportart-0109",
+              "text": "Rudern",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-sportart-0110",
+              "text": "Radball",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0111",
+              "text": "Rallye",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0112",
+              "text": "Rennrodeln",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0113",
+              "text": "Rhönradturnen",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0114",
+              "text": "Ringen",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0115",
+              "text": "Rodeln",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0116",
+              "text": "Rollschuhlaufen",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0117",
+              "text": "Rugby",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "S",
+          "difficulty": "leicht",
+          "answers": [
+            {
+              "id": "slf-fk-sportart-0118",
+              "text": "Schwimmen",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-sportart-0119",
+              "text": "Skifahren",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-sportart-0120",
+              "text": "Squash",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-sportart-0121",
+              "text": "Schach",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0122",
+              "text": "Schießen",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0123",
+              "text": "Schlittschuhlaufen",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0124",
+              "text": "Segeln",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0166",
+              "text": "Skateboarden",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0125",
+              "text": "Skeleton",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0126",
+              "text": "Skispringen",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0167",
+              "text": "Snooker",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0127",
+              "text": "Snowboarden",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0128",
+              "text": "Speerwurf",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0129",
+              "text": "Sportklettern",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0130",
+              "text": "Sportschießen",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0131",
+              "text": "Springreiten",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0132",
+              "text": "Sprint",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0133",
+              "text": "Stabhochsprung",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0134",
+              "text": "Sumo",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0135",
+              "text": "Surfen",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0136",
+              "text": "Synchronschwimmen",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "T",
+          "difficulty": "leicht",
+          "answers": [
+            {
+              "id": "slf-fk-sportart-0137",
+              "text": "Tennis",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-sportart-0138",
+              "text": "Tischtennis",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-sportart-0139",
+              "text": "Turnen",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-sportart-0140",
+              "text": "Taekwondo",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0141",
+              "text": "Tanzen",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0142",
+              "text": "Tauchen",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0143",
+              "text": "Tauziehen",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0144",
+              "text": "Tontaubenschießen",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0145",
+              "text": "Trampolinspringen",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0146",
+              "text": "Triathlon",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "U",
+          "difficulty": "schwer",
+          "answers": [
+            {
+              "id": "slf-fk-sportart-0147",
+              "text": "Ultimate Frisbee",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-sportart-0163",
+              "text": "Unterwasserhockey",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0148",
+              "text": "Unterwasserrugby",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "V",
+          "difficulty": "schwer",
+          "answers": [
+            {
+              "id": "slf-fk-sportart-0149",
+              "text": "Volleyball",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-sportart-0165",
+              "text": "Vielseitigkeitsreiten",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0150",
+              "text": "Voltigieren",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "W",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-fk-sportart-0151",
+              "text": "Wandern",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-sportart-0152",
+              "text": "Wasserball",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-sportart-0153",
+              "text": "Wakeboarden",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0154",
+              "text": "Walking",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0155",
+              "text": "Wasserski",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0156",
+              "text": "Weitsprung",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0157",
+              "text": "Wellenreiten",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0158",
+              "text": "Wildwasserfahren",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0159",
+              "text": "Windsurfen",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "Z",
+          "difficulty": "schwer",
+          "answers": [
+            {
+              "id": "slf-fk-sportart-0160",
+              "text": "Zehnkampf",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-sportart-0161",
+              "text": "Zumba",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-sportart-0162",
+              "text": "Zweierbob",
+              "likely": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slf-fk-instrument",
+      "name": "Musikinstrument",
+      "description": "Musikinstrumente",
+      "letters": [
+        {
+          "letter": "A",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-fk-instrument-0001",
+              "text": "Akkordeon",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-instrument-0002",
+              "text": "Akustikgitarre",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-instrument-0003",
+              "text": "Alphorn",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-instrument-0004",
+              "text": "Altflöte",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-instrument-0005",
+              "text": "Altsaxophon",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-instrument-0006",
+              "text": "Angklung",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "B",
+          "difficulty": "leicht",
+          "answers": [
+            {
+              "id": "slf-fk-instrument-0007",
+              "text": "Blockflöte",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-instrument-0008",
+              "text": "Bratsche",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-instrument-0009",
+              "text": "Balalaika",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-instrument-0010",
+              "text": "Bandoneon",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-instrument-0011",
+              "text": "Banjo",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-instrument-0012",
+              "text": "Baritonsaxophon",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-instrument-0013",
+              "text": "Bass",
+              "variants": [
+                "Bassgitarre"
+              ],
+              "likely": false
+            },
+            {
+              "id": "slf-fk-instrument-0014",
+              "text": "Basstrommel",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-instrument-0015",
+              "text": "Becken",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-instrument-0017",
+              "text": "Bongo",
+              "variants": [
+                "Bongos"
+              ],
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "D",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-fk-instrument-0018",
+              "text": "Dudelsack",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-instrument-0019",
+              "text": "Didgeridoo",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-instrument-0020",
+              "text": "Djembé",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-instrument-0021",
+              "text": "Drehleier",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-instrument-0104",
+              "text": "Drumset",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "E",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-fk-instrument-0023",
+              "text": "E-Bass",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-instrument-0024",
+              "text": "E-Gitarre",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-instrument-0025",
+              "text": "Englischhorn",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-instrument-0107",
+              "text": "E-Piano",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-instrument-0026",
+              "text": "Euphonium",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "F",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-fk-instrument-0027",
+              "text": "Fagott",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-instrument-0028",
+              "text": "Flöte",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-instrument-0029",
+              "text": "Fanfare",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-instrument-0030",
+              "text": "Fiedel",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-instrument-0031",
+              "text": "Flügel",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "G",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-fk-instrument-0032",
+              "text": "Geige",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-instrument-0033",
+              "text": "Gitarre",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-instrument-0105",
+              "text": "Gambe",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-instrument-0035",
+              "text": "Glockenspiel",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-instrument-0036",
+              "text": "Gong",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "H",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-fk-instrument-0037",
+              "text": "Harfe",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-instrument-0038",
+              "text": "Horn",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-instrument-0039",
+              "text": "Hackbrett",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-instrument-0040",
+              "text": "Hammondorgel",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-instrument-0041",
+              "text": "Harmonium",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-instrument-0042",
+              "text": "Hi-Hat",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "I",
+          "difficulty": "zu wenig",
+          "answers": []
+        },
+        {
+          "letter": "J",
+          "difficulty": "zu wenig",
+          "answers": []
+        },
+        {
+          "letter": "K",
+          "difficulty": "leicht",
+          "answers": [
+            {
+              "id": "slf-fk-instrument-0044",
+              "text": "Klarinette",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-instrument-0045",
+              "text": "Klavier",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-instrument-0046",
+              "text": "Kontrabass",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-instrument-0047",
+              "text": "Kalimba",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-instrument-0048",
+              "text": "Kastagnetten",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-instrument-0049",
+              "text": "Kesselpauke",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-instrument-0050",
+              "text": "Keyboard",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-instrument-0051",
+              "text": "Kirchenorgel",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-instrument-0052",
+              "text": "Klangschale",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-instrument-0053",
+              "text": "Konzertflöte",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-instrument-0054",
+              "text": "Kuhglocke",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "L",
+          "difficulty": "schwer",
+          "answers": [
+            {
+              "id": "slf-fk-instrument-0055",
+              "text": "Laute",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-instrument-0056",
+              "text": "Leier",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-instrument-0057",
+              "text": "Lyra",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "M",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-fk-instrument-0058",
+              "text": "Mundharmonika",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-instrument-0059",
+              "text": "Mandoline",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-instrument-0060",
+              "text": "Marimba",
+              "variants": [
+                "Marimbafon"
+              ],
+              "likely": false
+            },
+            {
+              "id": "slf-fk-instrument-0061",
+              "text": "Maultrommel",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-instrument-0062",
+              "text": "Melodica",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-instrument-0063",
+              "text": "Metallophon",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "N",
+          "difficulty": "zu wenig",
+          "answers": [
+            {
+              "id": "slf-fk-instrument-0064",
+              "text": "Nasenflöte",
+              "likely": true
+            }
+          ]
+        },
+        {
+          "letter": "O",
+          "difficulty": "schwer",
+          "answers": [
+            {
+              "id": "slf-fk-instrument-0065",
+              "text": "Oboe",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-instrument-0066",
+              "text": "Orgel",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-instrument-0067",
+              "text": "Okarina",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "P",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-fk-instrument-0068",
+              "text": "Pauke",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-instrument-0069",
+              "text": "Posaune",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-instrument-0070",
+              "text": "Panflöte",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-instrument-0108",
+              "text": "Piano",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-instrument-0071",
+              "text": "Piccoloflöte",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "R",
+          "difficulty": "schwer",
+          "answers": [
+            {
+              "id": "slf-fk-instrument-0072",
+              "text": "Rassel",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-instrument-0073",
+              "text": "Rahmentrommel",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-instrument-0074",
+              "text": "Ratsche",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "S",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-fk-instrument-0075",
+              "text": "Saxophon",
+              "variants": [
+                "Saxofon"
+              ],
+              "likely": true
+            },
+            {
+              "id": "slf-fk-instrument-0076",
+              "text": "Schlagzeug",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-instrument-0077",
+              "text": "Schellenkranz",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-instrument-0078",
+              "text": "Sitar",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-instrument-0079",
+              "text": "Snare Drum",
+              "variants": [
+                "Snare"
+              ],
+              "likely": false
+            },
+            {
+              "id": "slf-fk-instrument-0080",
+              "text": "Sopransaxophon",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-instrument-0081",
+              "text": "Spinett",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-instrument-0082",
+              "text": "Steeldrum",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-instrument-0083",
+              "text": "Synthesizer",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "T",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-fk-instrument-0084",
+              "text": "Trommel",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-instrument-0085",
+              "text": "Trompete",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-instrument-0086",
+              "text": "Tuba",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-instrument-0087",
+              "text": "Tamburin",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-instrument-0088",
+              "text": "Tenorhorn",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-instrument-0089",
+              "text": "Tenorsaxophon",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-instrument-0090",
+              "text": "Theremin",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-instrument-0091",
+              "text": "Tom-Tom",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-instrument-0092",
+              "text": "Triangel",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "U",
+          "difficulty": "zu wenig",
+          "answers": [
+            {
+              "id": "slf-fk-instrument-0093",
+              "text": "Ukulele",
+              "likely": true
+            }
+          ]
+        },
+        {
+          "letter": "V",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-fk-instrument-0094",
+              "text": "Vibrafon",
+              "variants": [
+                "Vibraphon"
+              ],
+              "likely": true
+            },
+            {
+              "id": "slf-fk-instrument-0095",
+              "text": "Violine",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-instrument-0096",
+              "text": "Ventilposaune",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-instrument-0109",
+              "text": "Viola",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-instrument-0097",
+              "text": "Violoncello",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "W",
+          "difficulty": "schwer",
+          "answers": [
+            {
+              "id": "slf-fk-instrument-0098",
+              "text": "Waldhorn",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-instrument-0106",
+              "text": "Wagnertuba",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-instrument-0099",
+              "text": "Waschbrett",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "Z",
+          "difficulty": "schwer",
+          "answers": [
+            {
+              "id": "slf-fk-instrument-0101",
+              "text": "Zither",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-instrument-0102",
+              "text": "Zimbel",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-instrument-0103",
+              "text": "Zugposaune",
+              "likely": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slf-fk-spiel",
+      "name": "Spiel",
+      "description": "Brett-, Karten-, Würfel- und Kinderspiele",
+      "letters": [
+        {
+          "letter": "A",
+          "difficulty": "schwer",
+          "answers": [
+            {
+              "id": "slf-fk-spiel-0001",
+              "text": "Activity",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-spiel-0002",
+              "text": "Ärgere dich nicht",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-spiel-0109",
+              "text": "Agricola",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-spiel-0004",
+              "text": "Azul",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "B",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-fk-spiel-0005",
+              "text": "Backgammon",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-spiel-0006",
+              "text": "Bauernskat",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-spiel-0007",
+              "text": "Billard",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-spiel-0008",
+              "text": "Bingo",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-spiel-0009",
+              "text": "Black Jack",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-spiel-0010",
+              "text": "Blinde Kuh",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-spiel-0012",
+              "text": "Boccia",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-spiel-0013",
+              "text": "Bohnanza",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "D",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-fk-spiel-0014",
+              "text": "Dame",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-spiel-0015",
+              "text": "Domino",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-spiel-0017",
+              "text": "Dart",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-spiel-0018",
+              "text": "Dixit",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-spiel-0019",
+              "text": "Doppelkopf",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "E",
+          "difficulty": "schwer",
+          "answers": [
+            {
+              "id": "slf-fk-spiel-0020",
+              "text": "Elfer raus",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-spiel-0021",
+              "text": "Eile mit Weile",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-spiel-0110",
+              "text": "Exploding Kittens",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "F",
+          "difficulty": "schwer",
+          "answers": [
+            {
+              "id": "slf-fk-spiel-0022",
+              "text": "Fangen",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-spiel-0023",
+              "text": "Fang den Hut",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-spiel-0024",
+              "text": "Federball",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-spiel-0025",
+              "text": "Flaschendrehen",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "G",
+          "difficulty": "schwer",
+          "answers": [
+            {
+              "id": "slf-fk-spiel-0027",
+              "text": "Go",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-spiel-0114",
+              "text": "Gänsespiel",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-spiel-0030",
+              "text": "Gummitwist",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "H",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-fk-spiel-0031",
+              "text": "Halma",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-spiel-0032",
+              "text": "Hase und Igel",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-spiel-0033",
+              "text": "Heckmeck",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-spiel-0034",
+              "text": "Himmel und Hölle",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-spiel-0036",
+              "text": "Hütchenspiel",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "I",
+          "difficulty": "zu wenig",
+          "answers": [
+            {
+              "id": "slf-fk-spiel-0037",
+              "text": "Ich packe meinen Koffer",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-spiel-0038",
+              "text": "Ich sehe was, was du nicht siehst",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "J",
+          "difficulty": "schwer",
+          "answers": [
+            {
+              "id": "slf-fk-spiel-0039",
+              "text": "Jenga",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-spiel-0040",
+              "text": "Jakkolo",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-spiel-0111",
+              "text": "Just One",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "K",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-fk-spiel-0041",
+              "text": "Kniffel",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-spiel-0042",
+              "text": "Kakerlakenpoker",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-spiel-0043",
+              "text": "Kalaha",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-spiel-0046",
+              "text": "Kegeln",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-spiel-0047",
+              "text": "Kreuzworträtsel",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-spiel-0048",
+              "text": "Kubb",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-spiel-0049",
+              "text": "Kuhhandel",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "L",
+          "difficulty": "schwer",
+          "answers": [
+            {
+              "id": "slf-fk-spiel-0050",
+              "text": "Labyrinth",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-spiel-0051",
+              "text": "Looping Louie",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-spiel-0052",
+              "text": "Lotto",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-spiel-0053",
+              "text": "Ludo",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "M",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-fk-spiel-0054",
+              "text": "Mau-Mau",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-spiel-0058",
+              "text": "Memory",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-spiel-0059",
+              "text": "Mensch ärgere dich nicht",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-spiel-0055",
+              "text": "Monopoly",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-spiel-0056",
+              "text": "Malefiz",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-spiel-0057",
+              "text": "Mastermind",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-spiel-0060",
+              "text": "Mikado",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-spiel-0061",
+              "text": "Mühle",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-spiel-0062",
+              "text": "Murmeln",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "N",
+          "difficulty": "zu wenig",
+          "answers": [
+            {
+              "id": "slf-fk-spiel-0064",
+              "text": "Nobody is perfect",
+              "likely": true
+            }
+          ]
+        },
+        {
+          "letter": "O",
+          "difficulty": "zu wenig",
+          "answers": [
+            {
+              "id": "slf-fk-spiel-0112",
+              "text": "Othello",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "P",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-fk-spiel-0065",
+              "text": "Poker",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-spiel-0066",
+              "text": "Pachisi",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-spiel-0067",
+              "text": "Pantomime",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-spiel-0068",
+              "text": "Patience",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-spiel-0069",
+              "text": "Pictionary",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-spiel-0070",
+              "text": "Puzzle",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "R",
+          "difficulty": "schwer",
+          "answers": [
+            {
+              "id": "slf-fk-spiel-0071",
+              "text": "Rommé",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-spiel-0072",
+              "text": "Reise nach Jerusalem",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-spiel-0073",
+              "text": "Risiko",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-spiel-0074",
+              "text": "Rummikub",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "S",
+          "difficulty": "leicht",
+          "answers": [
+            {
+              "id": "slf-fk-spiel-0075",
+              "text": "Schach",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-spiel-0076",
+              "text": "Skat",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-spiel-0077",
+              "text": "Sackhüpfen",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-spiel-0078",
+              "text": "Sagaland",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-spiel-0079",
+              "text": "Schafkopf",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-spiel-0080",
+              "text": "Schiffe versenken",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-spiel-0081",
+              "text": "Schnick Schnack Schnuck",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-spiel-0082",
+              "text": "Schwarzer Peter",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-spiel-0083",
+              "text": "Scrabble",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-spiel-0084",
+              "text": "Seilspringen",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-spiel-0085",
+              "text": "Siedler von Catan",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-spiel-0086",
+              "text": "Solitär",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-spiel-0087",
+              "text": "Stadt Land Fluss",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-spiel-0088",
+              "text": "Stille Post",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-spiel-0089",
+              "text": "Stratego",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-spiel-0090",
+              "text": "Sudoku",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "T",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-fk-spiel-0091",
+              "text": "Tabu",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-spiel-0092",
+              "text": "Tangram",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-spiel-0093",
+              "text": "Tic-Tac-Toe",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-spiel-0094",
+              "text": "Topfschlagen",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-spiel-0095",
+              "text": "Twister",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "U",
+          "difficulty": "zu wenig",
+          "answers": [
+            {
+              "id": "slf-fk-spiel-0096",
+              "text": "UNO",
+              "likely": true
+            }
+          ]
+        },
+        {
+          "letter": "V",
+          "difficulty": "schwer",
+          "answers": [
+            {
+              "id": "slf-fk-spiel-0097",
+              "text": "Verstecken",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-spiel-0098",
+              "text": "Verflixxt",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-spiel-0099",
+              "text": "Vier gewinnt",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "W",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-fk-spiel-0100",
+              "text": "Wer bin ich",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-spiel-0102",
+              "text": "Watten",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-spiel-0103",
+              "text": "Werwolf",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-spiel-0104",
+              "text": "Wikingerschach",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-spiel-0105",
+              "text": "Wizard",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "Z",
+          "difficulty": "zu wenig",
+          "answers": [
+            {
+              "id": "slf-fk-spiel-0107",
+              "text": "Zicke Zacke Hühnerkacke",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-spiel-0113",
+              "text": "Zug um Zug",
+              "likely": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slf-fk-hobby",
+      "name": "Hobby",
+      "description": "Freizeitbeschäftigungen",
+      "letters": [
+        {
+          "letter": "A",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-fk-hobby-0004",
+              "text": "Ahnenforschung",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-hobby-0001",
+              "text": "Angeln",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-hobby-0002",
+              "text": "Aquarellmalerei",
+              "variants": [
+                "Aquarell",
+                "Aquarellmalen"
+              ],
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0005",
+              "text": "Aquaristik",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0006",
+              "text": "Astronomie",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0007",
+              "text": "Autos schrauben",
+              "variants": [
+                "Autoschrauben"
+              ],
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "B",
+          "difficulty": "leicht",
+          "answers": [
+            {
+              "id": "slf-fk-hobby-0008",
+              "text": "Backen",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-hobby-0009",
+              "text": "Basteln",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-hobby-0010",
+              "text": "Bergsteigen",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0011",
+              "text": "Bierbrauen",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0012",
+              "text": "Bloggen",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0013",
+              "text": "Bogenschießen",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0014",
+              "text": "Bonsai",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0015",
+              "text": "Bouldern",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0016",
+              "text": "Brettspiele",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0017",
+              "text": "Briefmarken sammeln",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "D",
+          "difficulty": "schwer",
+          "answers": [
+            {
+              "id": "slf-fk-hobby-0120",
+              "text": "Drachensteigen",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-hobby-0121",
+              "text": "Darts",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0018",
+              "text": "Dekorieren",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0019",
+              "text": "DJing",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "E",
+          "difficulty": "schwer",
+          "answers": [
+            {
+              "id": "slf-fk-hobby-0021",
+              "text": "Eislaufen",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-hobby-0020",
+              "text": "Einkochen",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0122",
+              "text": "Einradfahren",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "F",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-fk-hobby-0023",
+              "text": "Fotografieren",
+              "variants": [
+                "Fotografie"
+              ],
+              "likely": true
+            },
+            {
+              "id": "slf-fk-hobby-0024",
+              "text": "Fahrradfahren",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0025",
+              "text": "Fallschirmspringen",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0026",
+              "text": "Filme schauen",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0027",
+              "text": "Fitness",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0028",
+              "text": "Flechten",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0029",
+              "text": "Fliegenfischen",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0030",
+              "text": "Freiwilligenarbeit",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "G",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-fk-hobby-0031",
+              "text": "Gärtnern",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-hobby-0033",
+              "text": "Gaming",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-hobby-0034",
+              "text": "Gartenarbeit",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0035",
+              "text": "Geocaching",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0032",
+              "text": "Gitarre spielen",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0036",
+              "text": "Goldschmieden",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0037",
+              "text": "Golfen",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "H",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-fk-hobby-0038",
+              "text": "Häkeln",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-hobby-0039",
+              "text": "Handarbeit",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0040",
+              "text": "Heimwerken",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0041",
+              "text": "Hörbücher hören",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0042",
+              "text": "Holzarbeiten",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0043",
+              "text": "Hundesport",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "I",
+          "difficulty": "schwer",
+          "answers": [
+            {
+              "id": "slf-fk-hobby-0044",
+              "text": "Imkern",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-hobby-0045",
+              "text": "Inlineskaten",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0123",
+              "text": "Instrument spielen",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "J",
+          "difficulty": "schwer",
+          "answers": [
+            {
+              "id": "slf-fk-hobby-0046",
+              "text": "Joggen",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-hobby-0047",
+              "text": "Jagen",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0048",
+              "text": "Jonglieren",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "K",
+          "difficulty": "leicht",
+          "answers": [
+            {
+              "id": "slf-fk-hobby-0049",
+              "text": "Klettern",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-hobby-0050",
+              "text": "Kochen",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-hobby-0051",
+              "text": "Kalligrafie",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0052",
+              "text": "Kanufahren",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0053",
+              "text": "Kartenspielen",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0054",
+              "text": "Kegeln",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0055",
+              "text": "Kerzen ziehen",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0056",
+              "text": "Kino",
+              "variants": [
+                "Kino gehen"
+              ],
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0057",
+              "text": "Klavier spielen",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0058",
+              "text": "Kreuzworträtsel lösen",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "L",
+          "difficulty": "schwer",
+          "answers": [
+            {
+              "id": "slf-fk-hobby-0059",
+              "text": "Lesen",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-hobby-0124",
+              "text": "Langlaufen",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0060",
+              "text": "Laufen",
+              "variants": [
+                "Laufsport"
+              ],
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0062",
+              "text": "Lego bauen",
+              "variants": [
+                "Lego"
+              ],
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "M",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-fk-hobby-0063",
+              "text": "Malen",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-hobby-0064",
+              "text": "Musizieren",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-hobby-0065",
+              "text": "Meditieren",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0066",
+              "text": "Modellbau",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0067",
+              "text": "Modelleisenbahn",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0068",
+              "text": "Motorradfahren",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0069",
+              "text": "Münzen sammeln",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "N",
+          "difficulty": "zu wenig",
+          "answers": [
+            {
+              "id": "slf-fk-hobby-0070",
+              "text": "Nähen",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-hobby-0072",
+              "text": "Nordic Walking",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "O",
+          "difficulty": "zu wenig",
+          "answers": [
+            {
+              "id": "slf-fk-hobby-0073",
+              "text": "Origami",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "P",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-fk-hobby-0074",
+              "text": "Puzzeln",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-hobby-0127",
+              "text": "Paddeln",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0075",
+              "text": "Pilze sammeln",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0076",
+              "text": "Podcasts hören",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0126",
+              "text": "Programmieren",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0077",
+              "text": "Puppenbau",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "R",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-fk-hobby-0078",
+              "text": "Reisen",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-hobby-0079",
+              "text": "Reiten",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-hobby-0080",
+              "text": "Radfahren",
+              "variants": [
+                "Radtouren"
+              ],
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0082",
+              "text": "Rätseln",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0083",
+              "text": "Rudern",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "S",
+          "difficulty": "leicht",
+          "answers": [
+            {
+              "id": "slf-fk-hobby-0084",
+              "text": "Schwimmen",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-hobby-0085",
+              "text": "Singen",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-hobby-0086",
+              "text": "Stricken",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-hobby-0087",
+              "text": "Sammeln",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0088",
+              "text": "Schach",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0089",
+              "text": "Schnitzen",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0090",
+              "text": "Schreiben",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0091",
+              "text": "Segeln",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0118",
+              "text": "Serien schauen",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0092",
+              "text": "Skaten",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0128",
+              "text": "Skifahren",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0093",
+              "text": "Sport",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0094",
+              "text": "Sprachen lernen",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0095",
+              "text": "Sterne beobachten",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0096",
+              "text": "Sticken",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0097",
+              "text": "Surfen",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "T",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-fk-hobby-0098",
+              "text": "Tanzen",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-hobby-0099",
+              "text": "Tauchen",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-hobby-0100",
+              "text": "Tagebuch schreiben",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0101",
+              "text": "Theater spielen",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0102",
+              "text": "Tischtennis",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0103",
+              "text": "Töpfern",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "U",
+          "difficulty": "zu wenig",
+          "answers": [
+            {
+              "id": "slf-fk-hobby-0104",
+              "text": "Upcycling",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "V",
+          "difficulty": "schwer",
+          "answers": [
+            {
+              "id": "slf-fk-hobby-0107",
+              "text": "Videospiele",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-hobby-0108",
+              "text": "Vögel beobachten",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0125",
+              "text": "Volleyball",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "W",
+          "difficulty": "schwer",
+          "answers": [
+            {
+              "id": "slf-fk-hobby-0109",
+              "text": "Wandern",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-hobby-0110",
+              "text": "Weben",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0112",
+              "text": "Wellness",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0119",
+              "text": "Windsurfen",
+              "likely": false
+            }
+          ]
+        },
+        {
+          "letter": "Z",
+          "difficulty": "mittel",
+          "answers": [
+            {
+              "id": "slf-fk-hobby-0113",
+              "text": "Zeichnen",
+              "likely": true
+            },
+            {
+              "id": "slf-fk-hobby-0114",
+              "text": "Zaubern",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0115",
+              "text": "Zelten",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0116",
+              "text": "Zocken",
+              "likely": false
+            },
+            {
+              "id": "slf-fk-hobby-0117",
+              "text": "Zumba",
+              "likely": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

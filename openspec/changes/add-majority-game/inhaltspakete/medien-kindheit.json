@@ -1,0 +1,7735 @@
+{
+  "pack": "medien-kindheit",
+  "name": "Medien, Kindheit & Popkultur",
+  "language": "de",
+  "reviewed": true,
+  "questions": [
+    {
+      "id": "maj-mk-0001",
+      "question": "Nenne ein Märchen der Brüder Grimm.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Rotkäppchen",
+          "share": 24,
+          "variants": [
+            "Rotkäpchen",
+            "Little Red Riding Hood"
+          ]
+        },
+        {
+          "text": "Schneewittchen",
+          "share": 20,
+          "variants": [
+            "Schneewittchen und die sieben Zwerge",
+            "Sneewittchen"
+          ]
+        },
+        {
+          "text": "Hänsel und Gretel",
+          "share": 16,
+          "variants": [
+            "Hänsel",
+            "Gretel"
+          ]
+        },
+        {
+          "text": "Aschenputtel",
+          "share": 12,
+          "variants": [
+            "Cinderella"
+          ]
+        },
+        {
+          "text": "Rapunzel",
+          "share": 10,
+          "variants": [
+            "Rapunzel lass dein Haar herunter"
+          ]
+        },
+        {
+          "text": "Dornröschen",
+          "share": 9,
+          "variants": [
+            "Sleeping Beauty"
+          ]
+        },
+        {
+          "text": "Rumpelstilzchen",
+          "share": 6,
+          "variants": [
+            "Rumpelstilz"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0002",
+      "question": "Nenne eine böse Figur aus einem Märchen.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Böser Wolf",
+          "share": 32,
+          "variants": [
+            "Wolf",
+            "Der böse Wolf"
+          ]
+        },
+        {
+          "text": "Hexe",
+          "share": 28,
+          "variants": [
+            "Böse Hexe",
+            "Knusperhexe"
+          ]
+        },
+        {
+          "text": "Stiefmutter",
+          "share": 15,
+          "variants": [
+            "Böse Stiefmutter"
+          ]
+        },
+        {
+          "text": "Böse Königin",
+          "share": 10,
+          "variants": [
+            "Königin"
+          ]
+        },
+        {
+          "text": "Rumpelstilzchen",
+          "share": 6,
+          "variants": [
+            "Rumpelstilz"
+          ]
+        },
+        {
+          "text": "Drache",
+          "share": 4,
+          "variants": [
+            "Drachen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0003",
+      "question": "Nenne eine Disney-Prinzessin.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Arielle",
+          "share": 24,
+          "variants": [
+            "Ariel",
+            "Arielle die Meerjungfrau"
+          ]
+        },
+        {
+          "text": "Cinderella",
+          "share": 22,
+          "variants": [
+            "Aschenputtel"
+          ]
+        },
+        {
+          "text": "Schneewittchen",
+          "share": 18,
+          "variants": [
+            "Snow White"
+          ]
+        },
+        {
+          "text": "Elsa",
+          "share": 12,
+          "variants": [
+            "Eiskönigin"
+          ]
+        },
+        {
+          "text": "Belle",
+          "share": 8,
+          "variants": [
+            "Die Schöne"
+          ]
+        },
+        {
+          "text": "Rapunzel",
+          "share": 6,
+          "variants": [
+            "Rapunzel neu verföhnt"
+          ]
+        },
+        {
+          "text": "Jasmin",
+          "share": 5,
+          "variants": [
+            "Jasmine"
+          ]
+        },
+        {
+          "text": "Mulan",
+          "share": 3,
+          "variants": [
+            "Fa Mulan"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0004",
+      "question": "Nenne eine Figur aus Entenhausen.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Donald Duck",
+          "share": 45,
+          "variants": [
+            "Donald"
+          ]
+        },
+        {
+          "text": "Dagobert Duck",
+          "share": 20,
+          "variants": [
+            "Dagobert",
+            "Onkel Dagobert",
+            "Scrooge"
+          ]
+        },
+        {
+          "text": "Micky Maus",
+          "share": 10,
+          "variants": [
+            "Micky",
+            "Mickey Mouse",
+            "Mickey"
+          ]
+        },
+        {
+          "text": "Tick, Trick, Track",
+          "share": 8,
+          "variants": [
+            "Tick",
+            "Trick",
+            "Track",
+            "Tick Trick und Track",
+            "Neffen"
+          ]
+        },
+        {
+          "text": "Daisy Duck",
+          "share": 5,
+          "variants": [
+            "Daisy"
+          ]
+        },
+        {
+          "text": "Goofy",
+          "share": 5,
+          "variants": []
+        },
+        {
+          "text": "Gustav Gans",
+          "share": 3,
+          "variants": [
+            "Gustav"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0005",
+      "question": "Nenne einen Superhelden.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Superman",
+          "share": 24,
+          "variants": [
+            "Supermann",
+            "Clark Kent"
+          ]
+        },
+        {
+          "text": "Batman",
+          "share": 24,
+          "variants": [
+            "Bruce Wayne",
+            "Fledermausmann"
+          ]
+        },
+        {
+          "text": "Spider-Man",
+          "share": 22,
+          "variants": [
+            "Spinnenmann",
+            "Peter Parker"
+          ]
+        },
+        {
+          "text": "Iron Man",
+          "share": 8,
+          "variants": [
+            "Tony Stark"
+          ]
+        },
+        {
+          "text": "Hulk",
+          "share": 7,
+          "variants": [
+            "Der unglaubliche Hulk"
+          ]
+        },
+        {
+          "text": "Wonder Woman",
+          "share": 5,
+          "variants": []
+        },
+        {
+          "text": "Captain America",
+          "share": 4,
+          "variants": [
+            "Cap"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0006",
+      "question": "Nenne einen bekannten Filmbösewicht.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Darth Vader",
+          "share": 24,
+          "variants": [
+            "Vader",
+            "Anakin Skywalker"
+          ]
+        },
+        {
+          "text": "Joker",
+          "share": 20,
+          "variants": []
+        },
+        {
+          "text": "Voldemort",
+          "share": 15,
+          "variants": [
+            "Lord Voldemort",
+            "Du-weißt-schon-wer"
+          ]
+        },
+        {
+          "text": "Thanos",
+          "share": 6,
+          "variants": [
+            "Der verrückte Titan"
+          ]
+        },
+        {
+          "text": "Hannibal Lecter",
+          "share": 5,
+          "variants": [
+            "Hannibal"
+          ]
+        },
+        {
+          "text": "Captain Hook",
+          "share": 5,
+          "variants": [
+            "Käpt'n Hook",
+            "Hook"
+          ]
+        },
+        {
+          "text": "Sauron",
+          "share": 4,
+          "variants": [
+            "Auge von Sauron"
+          ]
+        },
+        {
+          "text": "Dr. Evil",
+          "share": 3,
+          "variants": [
+            "Doctor Evil"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0007",
+      "question": "Nenne eine Figur aus Harry Potter.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Harry Potter",
+          "share": 32,
+          "variants": [
+            "Harry"
+          ]
+        },
+        {
+          "text": "Hermine",
+          "share": 22,
+          "variants": [
+            "Hermine Granger",
+            "Hermione"
+          ]
+        },
+        {
+          "text": "Ron",
+          "share": 14,
+          "variants": [
+            "Ron Weasley"
+          ]
+        },
+        {
+          "text": "Dumbledore",
+          "share": 12,
+          "variants": [
+            "Albus Dumbledore"
+          ]
+        },
+        {
+          "text": "Hagrid",
+          "share": 8,
+          "variants": [
+            "Rubeus Hagrid"
+          ]
+        },
+        {
+          "text": "Voldemort",
+          "share": 6,
+          "variants": [
+            "Lord Voldemort",
+            "Tom Riddle"
+          ]
+        },
+        {
+          "text": "Snape",
+          "share": 5,
+          "variants": [
+            "Severus Snape",
+            "Professor Snape"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0008",
+      "question": "Nenne einen berühmten Zauberer aus Film oder Buch.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Harry Potter",
+          "share": 35,
+          "variants": [
+            "Harry"
+          ]
+        },
+        {
+          "text": "Gandalf",
+          "share": 28,
+          "variants": [
+            "Gandalf der Graue",
+            "Gandalf der Weiße"
+          ]
+        },
+        {
+          "text": "Merlin",
+          "share": 15,
+          "variants": [
+            "Zauberer Merlin"
+          ]
+        },
+        {
+          "text": "Dumbledore",
+          "share": 10,
+          "variants": [
+            "Albus Dumbledore"
+          ]
+        },
+        {
+          "text": "Zwackelmann",
+          "share": 3,
+          "variants": [
+            "Petrosilius Zwackelmann"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0009",
+      "question": "Nenne eine Figur aus der Sesamstraße.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Ernie",
+          "share": 24,
+          "variants": [
+            "Ernie aus der Sesamstraße"
+          ]
+        },
+        {
+          "text": "Krümelmonster",
+          "share": 22,
+          "variants": [
+            "Krümel",
+            "Cookie Monster"
+          ]
+        },
+        {
+          "text": "Bert",
+          "share": 20,
+          "variants": [
+            "Bert aus der Sesamstraße"
+          ]
+        },
+        {
+          "text": "Bibo",
+          "share": 12,
+          "variants": [
+            "Big Bird"
+          ]
+        },
+        {
+          "text": "Elmo",
+          "share": 8,
+          "variants": [
+            "Elmo Monster"
+          ]
+        },
+        {
+          "text": "Grobi",
+          "share": 6,
+          "variants": [
+            "Grover"
+          ]
+        },
+        {
+          "text": "Oscar",
+          "share": 5,
+          "variants": [
+            "Oskar",
+            "Oscar aus der Mülltonne"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0010",
+      "question": "Nenne eine Zeichentrickserie aus deiner Kindheit.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Biene Maja",
+          "share": 18,
+          "variants": [
+            "Maja"
+          ]
+        },
+        {
+          "text": "Die Schlümpfe",
+          "share": 15,
+          "variants": [
+            "Schlumpf"
+          ]
+        },
+        {
+          "text": "Heidi",
+          "share": 12,
+          "variants": [
+            "Heidi Heidi"
+          ]
+        },
+        {
+          "text": "Tom und Jerry",
+          "share": 12,
+          "variants": [
+            "Tom & Jerry"
+          ]
+        },
+        {
+          "text": "Wickie",
+          "share": 10,
+          "variants": [
+            "Wickie und die starken Männer"
+          ]
+        },
+        {
+          "text": "Die Simpsons",
+          "share": 8,
+          "variants": []
+        },
+        {
+          "text": "DuckTales",
+          "share": 5,
+          "variants": [
+            "Neues aus Entenhausen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0011",
+      "question": "Nenne eine Figur aus „Biene Maja“.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Maja",
+          "share": 45,
+          "variants": [
+            "Biene Maja"
+          ]
+        },
+        {
+          "text": "Willi",
+          "share": 35,
+          "variants": [
+            "Willy"
+          ]
+        },
+        {
+          "text": "Flip",
+          "share": 10,
+          "variants": [
+            "Grashüpfer Flip",
+            "Grashüpfer"
+          ]
+        },
+        {
+          "text": "Thekla",
+          "share": 4,
+          "variants": [
+            "Spinne Thekla"
+          ]
+        },
+        {
+          "text": "Puck",
+          "share": 3,
+          "variants": [
+            "Fliege Puck"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0012",
+      "question": "Nenne einen Schlumpf.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Papa Schlumpf",
+          "share": 45,
+          "variants": [
+            "Papa",
+            "Großer Schlumpf"
+          ]
+        },
+        {
+          "text": "Schlumpfine",
+          "share": 25,
+          "variants": [
+            "Smurfette"
+          ]
+        },
+        {
+          "text": "Schlaubi",
+          "share": 8,
+          "variants": [
+            "Schlaubi Schlumpf"
+          ]
+        },
+        {
+          "text": "Gargamel",
+          "share": 6,
+          "variants": [
+            "Gargamel und Azrael"
+          ]
+        },
+        {
+          "text": "Clumsy",
+          "share": 5,
+          "variants": [
+            "Clumsy Schlumpf"
+          ]
+        },
+        {
+          "text": "Jokey",
+          "share": 4,
+          "variants": [
+            "Jokey Schlumpf"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0013",
+      "question": "Nenne eine Figur aus „Peter Pan“.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Peter Pan",
+          "share": 36,
+          "variants": [
+            "Peter"
+          ]
+        },
+        {
+          "text": "Captain Hook",
+          "share": 28,
+          "variants": [
+            "Käpt'n Hook",
+            "Hook",
+            "Kapitän Hook"
+          ]
+        },
+        {
+          "text": "Tinker Bell",
+          "share": 26,
+          "variants": [
+            "Glöckchen",
+            "Naseweis"
+          ]
+        },
+        {
+          "text": "Wendy",
+          "share": 7,
+          "variants": [
+            "Wendy Darling"
+          ]
+        },
+        {
+          "text": "Smee",
+          "share": 2,
+          "variants": [
+            "Mr. Smee"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0014",
+      "question": "Nenne ein Buch oder eine Figur von Astrid Lindgren.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Pippi Langstrumpf",
+          "share": 42,
+          "variants": [
+            "Pippi",
+            "Pippilotta"
+          ]
+        },
+        {
+          "text": "Michel aus Lönneberga",
+          "share": 20,
+          "variants": [
+            "Michel",
+            "Michel von Lönneberga"
+          ]
+        },
+        {
+          "text": "Ronja Räubertochter",
+          "share": 12,
+          "variants": [
+            "Ronja"
+          ]
+        },
+        {
+          "text": "Karlsson vom Dach",
+          "share": 8,
+          "variants": [
+            "Karlsson"
+          ]
+        },
+        {
+          "text": "Bullerbü",
+          "share": 6,
+          "variants": [
+            "Die Kinder aus Bullerbü",
+            "Wir Kinder aus Bullerbü"
+          ]
+        },
+        {
+          "text": "Die Brüder Löwenherz",
+          "share": 4,
+          "variants": [
+            "Löwenherz"
+          ]
+        },
+        {
+          "text": "Madita",
+          "share": 3,
+          "variants": [
+            "Madita und Pims"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0015",
+      "question": "Nenne ein magisches Fabelwesen.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Einhorn",
+          "share": 24,
+          "variants": [
+            "Einhörner"
+          ]
+        },
+        {
+          "text": "Drache",
+          "share": 22,
+          "variants": [
+            "Drachen"
+          ]
+        },
+        {
+          "text": "Fee",
+          "share": 16,
+          "variants": [
+            "Feen",
+            "Elfe",
+            "Elfen"
+          ]
+        },
+        {
+          "text": "Zwerg",
+          "share": 10,
+          "variants": [
+            "Zwerge",
+            "Wichtel"
+          ]
+        },
+        {
+          "text": "Troll",
+          "share": 8,
+          "variants": [
+            "Trolle"
+          ]
+        },
+        {
+          "text": "Kobold",
+          "share": 6,
+          "variants": [
+            "Kobolde"
+          ]
+        },
+        {
+          "text": "Meerjungfrau",
+          "share": 6,
+          "variants": [
+            "Nixe",
+            "Meerjungfrauen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0016",
+      "question": "Nenne ein Spielzeug für draußen.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Roller",
+          "share": 22,
+          "variants": [
+            "Tretroller",
+            "Scooter"
+          ]
+        },
+        {
+          "text": "Fahrrad",
+          "share": 20,
+          "variants": [
+            "Rad",
+            "Laufrad"
+          ]
+        },
+        {
+          "text": "Ball",
+          "share": 15,
+          "variants": [
+            "Fußball",
+            "Bälle"
+          ]
+        },
+        {
+          "text": "Bobbycar",
+          "share": 12,
+          "variants": []
+        },
+        {
+          "text": "Straßenkreide",
+          "share": 8,
+          "variants": [
+            "Kreide",
+            "Malkreide"
+          ]
+        },
+        {
+          "text": "Springseil",
+          "share": 8,
+          "variants": [
+            "Seilspringen",
+            "Hüpfseil"
+          ]
+        },
+        {
+          "text": "Inliner",
+          "share": 5,
+          "variants": [
+            "Inlineskates"
+          ]
+        },
+        {
+          "text": "Drachen",
+          "share": 4,
+          "variants": [
+            "Flugdrachen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0017",
+      "question": "Nenne ein typisches Kuscheltier.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Teddybär",
+          "share": 55,
+          "variants": [
+            "Teddy",
+            "Bär",
+            "Teddybärchen"
+          ]
+        },
+        {
+          "text": "Hase",
+          "share": 12,
+          "variants": [
+            "Häschen",
+            "Kaninchen",
+            "Stoffhase"
+          ]
+        },
+        {
+          "text": "Hund",
+          "share": 8,
+          "variants": [
+            "Stoffhund",
+            "Hündchen"
+          ]
+        },
+        {
+          "text": "Elefant",
+          "share": 5,
+          "variants": [
+            "Elefäntchen"
+          ]
+        },
+        {
+          "text": "Katze",
+          "share": 5,
+          "variants": [
+            "Kätzchen"
+          ]
+        },
+        {
+          "text": "Affe",
+          "share": 4,
+          "variants": [
+            "Äffchen"
+          ]
+        },
+        {
+          "text": "Pinguin",
+          "share": 3,
+          "variants": [
+            "Pinguine"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0018",
+      "question": "Nenne ein Spiel auf dem Pausenhof.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Fangen",
+          "share": 24,
+          "variants": [
+            "Fangis",
+            "Ticken",
+            "Nachlaufen"
+          ]
+        },
+        {
+          "text": "Verstecken",
+          "share": 22,
+          "variants": [
+            "Versteckspiel"
+          ]
+        },
+        {
+          "text": "Gummitwist",
+          "share": 16,
+          "variants": [
+            "Gummihüpfen"
+          ]
+        },
+        {
+          "text": "Himmel und Hölle",
+          "share": 14,
+          "variants": [
+            "Hüpfekästchen",
+            "Hickelkasten"
+          ]
+        },
+        {
+          "text": "Fußball",
+          "share": 9,
+          "variants": [
+            "Kicken"
+          ]
+        },
+        {
+          "text": "Seilspringen",
+          "share": 8,
+          "variants": [
+            "Seilhüpfen"
+          ]
+        },
+        {
+          "text": "Murmeln",
+          "share": 5,
+          "variants": [
+            "Murmelspiel",
+            "Klicker"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0019",
+      "question": "Nenne ein Spiel auf dem Kindergeburtstag.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Topfschlagen",
+          "share": 38,
+          "variants": []
+        },
+        {
+          "text": "Sackhüpfen",
+          "share": 15,
+          "variants": [
+            "Sacklaufen"
+          ]
+        },
+        {
+          "text": "Schokoladenessen",
+          "share": 12,
+          "variants": [
+            "Schokoladenwettessen",
+            "Schokolade essen"
+          ]
+        },
+        {
+          "text": "Stopptanz",
+          "share": 10,
+          "variants": []
+        },
+        {
+          "text": "Schatzsuche",
+          "share": 8,
+          "variants": [
+            "Schnitzeljagd"
+          ]
+        },
+        {
+          "text": "Eierlaufen",
+          "share": 8,
+          "variants": [
+            "Eierlauf"
+          ]
+        },
+        {
+          "text": "Blinde Kuh",
+          "share": 5,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0020",
+      "question": "Was hast du als Kind gesammelt?",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Sticker",
+          "share": 24,
+          "variants": [
+            "Panini-Bilder",
+            "Aufkleber",
+            "Sammelbilder",
+            "Panini"
+          ]
+        },
+        {
+          "text": "Pokémon-Karten",
+          "share": 16,
+          "variants": [
+            "Pokémon"
+          ]
+        },
+        {
+          "text": "Steine",
+          "share": 12,
+          "variants": [
+            "Steinchen",
+            "Kieselsteine"
+          ]
+        },
+        {
+          "text": "Ü-Ei-Figuren",
+          "share": 10,
+          "variants": [
+            "Überraschungseier",
+            "Ü-Eier"
+          ]
+        },
+        {
+          "text": "Briefmarken",
+          "share": 10,
+          "variants": [
+            "Marken"
+          ]
+        },
+        {
+          "text": "Murmeln",
+          "share": 9,
+          "variants": [
+            "Klicker"
+          ]
+        },
+        {
+          "text": "Kastanien",
+          "share": 6,
+          "variants": [
+            "Kastanie"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0021",
+      "question": "Was ist in einer Schultüte?",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Süßigkeiten",
+          "share": 50,
+          "variants": [
+            "Süßes",
+            "Schokolade",
+            "Bonbons"
+          ]
+        },
+        {
+          "text": "Stifte",
+          "share": 15,
+          "variants": [
+            "Buntstifte",
+            "Bleistifte"
+          ]
+        },
+        {
+          "text": "Spielzeug",
+          "share": 10,
+          "variants": [
+            "Spielsachen"
+          ]
+        },
+        {
+          "text": "Radiergummi",
+          "share": 5,
+          "variants": [
+            "Radierer"
+          ]
+        },
+        {
+          "text": "Buch",
+          "share": 5,
+          "variants": [
+            "Bücher"
+          ]
+        },
+        {
+          "text": "Federmäppchen",
+          "share": 5,
+          "variants": [
+            "Mäppchen",
+            "Federmappe"
+          ]
+        },
+        {
+          "text": "Brotdose",
+          "share": 4,
+          "variants": [
+            "Brotbox"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0022",
+      "question": "Nenne einen Zeichentrick-Hund.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Snoopy",
+          "share": 30,
+          "variants": [
+            "Snoopi"
+          ]
+        },
+        {
+          "text": "Scooby-Doo",
+          "share": 25,
+          "variants": [
+            "Scooby"
+          ]
+        },
+        {
+          "text": "Pluto",
+          "share": 20,
+          "variants": [
+            "Pluto der Hund"
+          ]
+        },
+        {
+          "text": "Goofy",
+          "share": 8,
+          "variants": []
+        },
+        {
+          "text": "Struppi",
+          "share": 6,
+          "variants": [
+            "Snowy"
+          ]
+        },
+        {
+          "text": "Idefix",
+          "share": 6,
+          "variants": [
+            "Dogmatix"
+          ]
+        },
+        {
+          "text": "Odie",
+          "share": 3,
+          "variants": [
+            "Odi"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0023",
+      "question": "Nenne eine berühmte Katze aus Film oder Comic.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Garfield",
+          "share": 45,
+          "variants": [
+            "Garfield der Kater"
+          ]
+        },
+        {
+          "text": "Tom",
+          "share": 20,
+          "variants": [
+            "Tom und Jerry"
+          ]
+        },
+        {
+          "text": "Gestiefelter Kater",
+          "share": 10,
+          "variants": [
+            "Der gestiefelte Kater",
+            "Puss in Boots"
+          ]
+        },
+        {
+          "text": "Sylvester",
+          "share": 8,
+          "variants": [
+            "Kater Sylvester"
+          ]
+        },
+        {
+          "text": "Findus",
+          "share": 6,
+          "variants": [
+            "Pettersson und Findus"
+          ]
+        },
+        {
+          "text": "Hello Kitty",
+          "share": 4,
+          "variants": [
+            "Kitty"
+          ]
+        },
+        {
+          "text": "Kater Karlo",
+          "share": 3,
+          "variants": [
+            "Karlo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0024",
+      "question": "Nenne eine berühmte Maus.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Micky Maus",
+          "share": 38,
+          "variants": [
+            "Micky",
+            "Mickey Mouse",
+            "Mickey"
+          ]
+        },
+        {
+          "text": "Jerry",
+          "share": 22,
+          "variants": [
+            "Tom und Jerry"
+          ]
+        },
+        {
+          "text": "Die Maus",
+          "share": 15,
+          "variants": [
+            "Sendung mit der Maus"
+          ]
+        },
+        {
+          "text": "Speedy Gonzales",
+          "share": 8,
+          "variants": [
+            "Speedy"
+          ]
+        },
+        {
+          "text": "Minnie Maus",
+          "share": 6,
+          "variants": [
+            "Minnie",
+            "Minnie Mouse"
+          ]
+        },
+        {
+          "text": "Stuart Little",
+          "share": 4,
+          "variants": [
+            "Stuart"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0025",
+      "question": "Nenne eine Figur aus den Simpsons.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Homer",
+          "share": 45,
+          "variants": [
+            "Homer Simpson"
+          ]
+        },
+        {
+          "text": "Bart",
+          "share": 25,
+          "variants": [
+            "Bart Simpson"
+          ]
+        },
+        {
+          "text": "Marge",
+          "share": 10,
+          "variants": [
+            "Marge Simpson"
+          ]
+        },
+        {
+          "text": "Lisa",
+          "share": 8,
+          "variants": [
+            "Lisa Simpson"
+          ]
+        },
+        {
+          "text": "Maggie",
+          "share": 4,
+          "variants": [
+            "Maggie Simpson"
+          ]
+        },
+        {
+          "text": "Mr. Burns",
+          "share": 4,
+          "variants": [
+            "Burns"
+          ]
+        },
+        {
+          "text": "Ned Flanders",
+          "share": 2,
+          "variants": [
+            "Flanders"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0026",
+      "question": "Nenne eine bekannte Sitcom.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Friends",
+          "share": 24,
+          "variants": [
+            "Freunde"
+          ]
+        },
+        {
+          "text": "Big Bang Theory",
+          "share": 22,
+          "variants": [
+            "The Big Bang Theory",
+            "Big Bang"
+          ]
+        },
+        {
+          "text": "King of Queens",
+          "share": 12,
+          "variants": [
+            "The King of Queens"
+          ]
+        },
+        {
+          "text": "Stromberg",
+          "share": 10,
+          "variants": [
+            "Bernd Stromberg"
+          ]
+        },
+        {
+          "text": "Seinfeld",
+          "share": 6,
+          "variants": [
+            "Seinfeld Show"
+          ]
+        },
+        {
+          "text": "Malcolm mittendrin",
+          "share": 6,
+          "variants": [
+            "Malcolm"
+          ]
+        },
+        {
+          "text": "Modern Family",
+          "share": 5,
+          "variants": [
+            "Modern Family Serie"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0027",
+      "question": "Nenne eine deutsche Krimiserie.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Tatort",
+          "share": 55,
+          "variants": []
+        },
+        {
+          "text": "Derrick",
+          "share": 12,
+          "variants": [
+            "Derek"
+          ]
+        },
+        {
+          "text": "SOKO",
+          "share": 8,
+          "variants": [
+            "SOKO Leipzig",
+            "SOKO München",
+            "SOKO Köln"
+          ]
+        },
+        {
+          "text": "Der Alte",
+          "share": 6,
+          "variants": []
+        },
+        {
+          "text": "Polizeiruf 110",
+          "share": 6,
+          "variants": [
+            "Polizeiruf"
+          ]
+        },
+        {
+          "text": "Großstadtrevier",
+          "share": 5,
+          "variants": [
+            "Grosstadtrevier",
+            "Revier"
+          ]
+        },
+        {
+          "text": "Die Rosenheim-Cops",
+          "share": 4,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0028",
+      "question": "Nenne eine Serie von Netflix.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Stranger Things",
+          "share": 24,
+          "variants": [
+            "Stranger"
+          ]
+        },
+        {
+          "text": "Haus des Geldes",
+          "share": 15,
+          "variants": [
+            "La Casa de Papel",
+            "Money Heist"
+          ]
+        },
+        {
+          "text": "Squid Game",
+          "share": 12,
+          "variants": [
+            "Squid"
+          ]
+        },
+        {
+          "text": "Dark",
+          "share": 10,
+          "variants": [
+            "Dark Serie"
+          ]
+        },
+        {
+          "text": "Bridgerton",
+          "share": 8,
+          "variants": [
+            "Bridgerton Serie"
+          ]
+        },
+        {
+          "text": "The Crown",
+          "share": 8,
+          "variants": [
+            "Crown"
+          ]
+        },
+        {
+          "text": "Wednesday",
+          "share": 8,
+          "variants": [
+            "Wednesday Addams"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0029",
+      "question": "Nenne ein Kinderlied.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Alle meine Entchen",
+          "share": 24,
+          "variants": [
+            "Entchen"
+          ]
+        },
+        {
+          "text": "Hänschen klein",
+          "share": 15,
+          "variants": [
+            "Hänschen klein ging allein"
+          ]
+        },
+        {
+          "text": "Bruder Jakob",
+          "share": 12,
+          "variants": [
+            "Frère Jacques"
+          ]
+        },
+        {
+          "text": "Kuckuck, Kuckuck",
+          "share": 10,
+          "variants": [
+            "Kuckuck ruft's aus dem Wald"
+          ]
+        },
+        {
+          "text": "Backe, backe Kuchen",
+          "share": 8,
+          "variants": [
+            "Backe backe"
+          ]
+        },
+        {
+          "text": "Summ, summ, summ",
+          "share": 6,
+          "variants": [
+            "Bienchen summ herum"
+          ]
+        },
+        {
+          "text": "Hoppe, hoppe Reiter",
+          "share": 6,
+          "variants": [
+            "Hoppe hoppe"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0030",
+      "question": "Nenne ein Weihnachtslied.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Stille Nacht",
+          "share": 32,
+          "variants": [
+            "Stille Nacht, heilige Nacht",
+            "Silent Night"
+          ]
+        },
+        {
+          "text": "O Tannenbaum",
+          "share": 25,
+          "variants": [
+            "Oh Tannenbaum"
+          ]
+        },
+        {
+          "text": "Jingle Bells",
+          "share": 12,
+          "variants": []
+        },
+        {
+          "text": "Last Christmas",
+          "share": 10,
+          "variants": [
+            "Last Christmas Wham"
+          ]
+        },
+        {
+          "text": "O du fröhliche",
+          "share": 8,
+          "variants": [
+            "Oh du fröhliche"
+          ]
+        },
+        {
+          "text": "Leise rieselt der Schnee",
+          "share": 6,
+          "variants": [
+            "Leise rieselt"
+          ]
+        },
+        {
+          "text": "Kling, Glöckchen",
+          "share": 5,
+          "variants": [
+            "Kling Glöckchen klingelingeling"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0031",
+      "question": "Nenne einen Weihnachtsfilm.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Kevin",
+          "share": 45,
+          "variants": [
+            "Kevin – Allein zu Haus",
+            "Home Alone"
+          ]
+        },
+        {
+          "text": "Drei Haselnüsse",
+          "share": 25,
+          "variants": [
+            "Drei Haselnüsse für Aschenbrödel",
+            "Aschenbrödel"
+          ]
+        },
+        {
+          "text": "Der Grinch",
+          "share": 8,
+          "variants": []
+        },
+        {
+          "text": "Tatsächlich… Liebe",
+          "share": 8,
+          "variants": [
+            "Love Actually"
+          ]
+        },
+        {
+          "text": "Schöne Bescherung",
+          "share": 5,
+          "variants": [
+            "Christmas Vacation"
+          ]
+        },
+        {
+          "text": "Der Polarexpress",
+          "share": 3,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0032",
+      "question": "Nenne einen Kultfilm aus den 80ern.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Zurück in die Zukunft",
+          "share": 22,
+          "variants": [
+            "Back to the Future"
+          ]
+        },
+        {
+          "text": "E.T.",
+          "share": 18,
+          "variants": [
+            "E.T. der Außerirdische"
+          ]
+        },
+        {
+          "text": "Dirty Dancing",
+          "share": 15,
+          "variants": [
+            "Dirty Dancing Film"
+          ]
+        },
+        {
+          "text": "Ghostbusters",
+          "share": 10,
+          "variants": [
+            "Geisterjäger"
+          ]
+        },
+        {
+          "text": "Top Gun",
+          "share": 8,
+          "variants": [
+            "Top Gun Film"
+          ]
+        },
+        {
+          "text": "Die unendliche Geschichte",
+          "share": 6,
+          "variants": []
+        },
+        {
+          "text": "Indiana Jones",
+          "share": 6,
+          "variants": [
+            "Indy"
+          ]
+        },
+        {
+          "text": "Die Goonies",
+          "share": 4,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0033",
+      "question": "Nenne eine Figur aus „Der König der Löwen“.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Simba",
+          "share": 45,
+          "variants": [
+            "Simba der Löwe"
+          ]
+        },
+        {
+          "text": "Timon",
+          "share": 15,
+          "variants": [
+            "Erdmännchen"
+          ]
+        },
+        {
+          "text": "Pumbaa",
+          "share": 15,
+          "variants": [
+            "Pumba",
+            "Warzenschwein"
+          ]
+        },
+        {
+          "text": "Mufasa",
+          "share": 10,
+          "variants": [
+            "Mufassa"
+          ]
+        },
+        {
+          "text": "Scar",
+          "share": 8,
+          "variants": [
+            "Onkel Scar"
+          ]
+        },
+        {
+          "text": "Rafiki",
+          "share": 4,
+          "variants": [
+            "Affe"
+          ]
+        },
+        {
+          "text": "Nala",
+          "share": 3,
+          "variants": [
+            "Nala Löwin"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0034",
+      "question": "Nenne einen Pixar-Film.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Toy Story",
+          "share": 35,
+          "variants": [
+            "Toy Story 2",
+            "Toy Story 3"
+          ]
+        },
+        {
+          "text": "Findet Nemo",
+          "share": 25,
+          "variants": [
+            "Nemo",
+            "Finding Nemo"
+          ]
+        },
+        {
+          "text": "Cars",
+          "share": 12,
+          "variants": [
+            "Cars 2"
+          ]
+        },
+        {
+          "text": "Die Monster AG",
+          "share": 8,
+          "variants": [
+            "Monsters Inc"
+          ]
+        },
+        {
+          "text": "Oben",
+          "share": 6,
+          "variants": [
+            "Up"
+          ]
+        },
+        {
+          "text": "Ratatouille",
+          "share": 5,
+          "variants": [
+            "Ratatuj"
+          ]
+        },
+        {
+          "text": "WALL·E",
+          "share": 4,
+          "variants": [
+            "Walli"
+          ]
+        },
+        {
+          "text": "Die Unglaublichen",
+          "share": 3,
+          "variants": [
+            "The Incredibles"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0035",
+      "question": "Nenne einen Fisch aus einem Film oder Buch.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Nemo",
+          "share": 60,
+          "variants": [
+            "Findet Nemo"
+          ]
+        },
+        {
+          "text": "Dorie",
+          "share": 18,
+          "variants": [
+            "Dory",
+            "Findet Dorie"
+          ]
+        },
+        {
+          "text": "Regenbogenfisch",
+          "share": 8,
+          "variants": []
+        },
+        {
+          "text": "Fabius",
+          "share": 7,
+          "variants": [
+            "Flounder"
+          ]
+        },
+        {
+          "text": "Bruce",
+          "share": 2,
+          "variants": [
+            "Hai Bruce"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0036",
+      "question": "Nenne einen berühmten Bären aus Film oder Buch.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Winnie Puuh",
+          "share": 35,
+          "variants": [
+            "Winnie Pooh",
+            "Pu der Bär",
+            "Puuh"
+          ]
+        },
+        {
+          "text": "Balu",
+          "share": 25,
+          "variants": [
+            "Baloo"
+          ]
+        },
+        {
+          "text": "Paddington",
+          "share": 15,
+          "variants": [
+            "Paddington Bär"
+          ]
+        },
+        {
+          "text": "Käpt'n Blaubär",
+          "share": 8,
+          "variants": [
+            "Blaubär"
+          ]
+        },
+        {
+          "text": "Yogi Bär",
+          "share": 6,
+          "variants": [
+            "Yogi"
+          ]
+        },
+        {
+          "text": "Petzi",
+          "share": 5,
+          "variants": [
+            "Petzi Bär"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0037",
+      "question": "Nenne ein Comic-Heft aus deiner Kindheit.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Micky Maus",
+          "share": 35,
+          "variants": [
+            "Micky Maus Magazin",
+            "Micky"
+          ]
+        },
+        {
+          "text": "Asterix",
+          "share": 22,
+          "variants": [
+            "Asterix und Obelix"
+          ]
+        },
+        {
+          "text": "Lustiges Taschenbuch",
+          "share": 14,
+          "variants": [
+            "LTB"
+          ]
+        },
+        {
+          "text": "Fix und Foxi",
+          "share": 8,
+          "variants": [
+            "Fix & Foxi"
+          ]
+        },
+        {
+          "text": "Yps",
+          "share": 7,
+          "variants": [
+            "Yps mit Gimmick"
+          ]
+        },
+        {
+          "text": "Tim und Struppi",
+          "share": 5,
+          "variants": [
+            "Tintin"
+          ]
+        },
+        {
+          "text": "Bussi Bär",
+          "share": 3,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0038",
+      "question": "Nenne eine Band, die jeder kennt.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "The Beatles",
+          "share": 22,
+          "variants": [
+            "Beatles"
+          ]
+        },
+        {
+          "text": "Queen",
+          "share": 20,
+          "variants": [
+            "Queen Band"
+          ]
+        },
+        {
+          "text": "ABBA",
+          "share": 15,
+          "variants": [
+            "Abba Band"
+          ]
+        },
+        {
+          "text": "Die Toten Hosen",
+          "share": 8,
+          "variants": [
+            "Hosen"
+          ]
+        },
+        {
+          "text": "Rammstein",
+          "share": 8,
+          "variants": [
+            "Rammstein Band"
+          ]
+        },
+        {
+          "text": "The Rolling Stones",
+          "share": 8,
+          "variants": [
+            "Rolling Stones",
+            "Stones"
+          ]
+        },
+        {
+          "text": "Die Ärzte",
+          "share": 6,
+          "variants": []
+        },
+        {
+          "text": "Coldplay",
+          "share": 4,
+          "variants": [
+            "Coldplay Band"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0039",
+      "question": "Nenne eine Musikrichtung.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Pop",
+          "share": 35,
+          "variants": [
+            "Popmusik"
+          ]
+        },
+        {
+          "text": "Rock",
+          "share": 25,
+          "variants": [
+            "Rockmusik"
+          ]
+        },
+        {
+          "text": "Hip-Hop",
+          "share": 12,
+          "variants": [
+            "Rap"
+          ]
+        },
+        {
+          "text": "Schlager",
+          "share": 8,
+          "variants": []
+        },
+        {
+          "text": "Klassik",
+          "share": 6,
+          "variants": [
+            "Klassische Musik"
+          ]
+        },
+        {
+          "text": "Techno",
+          "share": 5,
+          "variants": [
+            "Elektro",
+            "EDM"
+          ]
+        },
+        {
+          "text": "Jazz",
+          "share": 5,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0040",
+      "question": "Nenne ein Instrument in einer Rockband.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Gitarre",
+          "share": 50,
+          "variants": [
+            "E-Gitarre",
+            "Leadgitarre"
+          ]
+        },
+        {
+          "text": "Schlagzeug",
+          "share": 30,
+          "variants": [
+            "Drums",
+            "Trommel"
+          ]
+        },
+        {
+          "text": "Bass",
+          "share": 12,
+          "variants": [
+            "E-Bass",
+            "Bassgitarre"
+          ]
+        },
+        {
+          "text": "Keyboard",
+          "share": 5,
+          "variants": [
+            "Synthesizer",
+            "Orgel"
+          ]
+        },
+        {
+          "text": "Mundharmonika",
+          "share": 2,
+          "variants": [
+            "Harp"
+          ]
+        },
+        {
+          "text": "Gesang",
+          "share": 1,
+          "variants": [
+            "Mikrofon"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0041",
+      "question": "Nenne ein Musical.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "König der Löwen",
+          "share": 24,
+          "variants": [
+            "Lion King"
+          ]
+        },
+        {
+          "text": "Cats",
+          "share": 22,
+          "variants": [
+            "Cats Musical"
+          ]
+        },
+        {
+          "text": "Phantom der Oper",
+          "share": 18,
+          "variants": []
+        },
+        {
+          "text": "Mamma Mia",
+          "share": 12,
+          "variants": [
+            "Mama Mia"
+          ]
+        },
+        {
+          "text": "Starlight Express",
+          "share": 8,
+          "variants": [
+            "Starlight"
+          ]
+        },
+        {
+          "text": "Tanz der Vampire",
+          "share": 8,
+          "variants": [
+            "Vampire"
+          ]
+        },
+        {
+          "text": "Grease",
+          "share": 5,
+          "variants": [
+            "Grease Musical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0042",
+      "question": "Nenne eine Castingshow.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "DSDS",
+          "share": 36,
+          "variants": [
+            "Deutschland sucht den Superstar",
+            "Superstar"
+          ]
+        },
+        {
+          "text": "Germany's Next Topmodel",
+          "share": 30,
+          "variants": [
+            "GNTM",
+            "Topmodel"
+          ]
+        },
+        {
+          "text": "The Voice",
+          "share": 14,
+          "variants": [
+            "The Voice of Germany"
+          ]
+        },
+        {
+          "text": "Das Supertalent",
+          "share": 12,
+          "variants": []
+        },
+        {
+          "text": "Popstars",
+          "share": 5,
+          "variants": [
+            "Popstars Show"
+          ]
+        },
+        {
+          "text": "X Factor",
+          "share": 2,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0043",
+      "question": "Nenne eine Spielshow im Fernsehen.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Wer wird Millionär",
+          "share": 35,
+          "variants": [
+            "WWM",
+            "Millionär"
+          ]
+        },
+        {
+          "text": "Wetten, dass..?",
+          "share": 20,
+          "variants": [
+            "Wetten das"
+          ]
+        },
+        {
+          "text": "Glücksrad",
+          "share": 10,
+          "variants": []
+        },
+        {
+          "text": "Schlag den Raab",
+          "share": 10,
+          "variants": []
+        },
+        {
+          "text": "Familien-Duell",
+          "share": 8,
+          "variants": []
+        },
+        {
+          "text": "Der Preis ist heiß",
+          "share": 5,
+          "variants": []
+        },
+        {
+          "text": "Geh aufs Ganze",
+          "share": 4,
+          "variants": [
+            "Zonk"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0044",
+      "question": "Nenne eine Kindersendung im deutschen Fernsehen.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Die Maus",
+          "share": 24,
+          "variants": [
+            "Die Sendung mit der Maus"
+          ]
+        },
+        {
+          "text": "Löwenzahn",
+          "share": 18,
+          "variants": [
+            "Peter Lustig"
+          ]
+        },
+        {
+          "text": "Sesamstraße",
+          "share": 18,
+          "variants": [
+            "Sesame Street"
+          ]
+        },
+        {
+          "text": "Sandmännchen",
+          "share": 10,
+          "variants": [
+            "Unser Sandmännchen",
+            "Sandmann"
+          ]
+        },
+        {
+          "text": "Teletubbies",
+          "share": 8,
+          "variants": [
+            "Tinky Winky"
+          ]
+        },
+        {
+          "text": "Pumuckl",
+          "share": 6,
+          "variants": [
+            "Meister Eder und sein Pumuckl"
+          ]
+        },
+        {
+          "text": "Siebenstein",
+          "share": 5,
+          "variants": [
+            "Koffer Siebenstein"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0045",
+      "question": "Nenne eine Figur aus der Augsburger Puppenkiste.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Jim Knopf",
+          "share": 35,
+          "variants": [
+            "Jim"
+          ]
+        },
+        {
+          "text": "Urmel",
+          "share": 20,
+          "variants": [
+            "Urmel aus dem Eis"
+          ]
+        },
+        {
+          "text": "Lukas der Lokomotivführer",
+          "share": 12,
+          "variants": [
+            "Lukas"
+          ]
+        },
+        {
+          "text": "Kater Mikesch",
+          "share": 10,
+          "variants": [
+            "Mikesch"
+          ]
+        },
+        {
+          "text": "Kalle Wirsch",
+          "share": 6,
+          "variants": [
+            "Kalle"
+          ]
+        },
+        {
+          "text": "Emma",
+          "share": 5,
+          "variants": [
+            "Lokomotive Emma"
+          ]
+        },
+        {
+          "text": "Die kleine Hexe",
+          "share": 5,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0046",
+      "question": "Nenne einen Piraten aus Film oder Buch.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Jack Sparrow",
+          "share": 50,
+          "variants": [
+            "Captain Jack Sparrow",
+            "Käpt'n Jack Sparrow"
+          ]
+        },
+        {
+          "text": "Captain Hook",
+          "share": 25,
+          "variants": [
+            "Käpt'n Hook",
+            "Hook"
+          ]
+        },
+        {
+          "text": "Klaus Störtebeker",
+          "share": 10,
+          "variants": [
+            "Störtebeker"
+          ]
+        },
+        {
+          "text": "Long John Silver",
+          "share": 6,
+          "variants": [
+            "John Silver"
+          ]
+        },
+        {
+          "text": "Ruffy",
+          "share": 4,
+          "variants": [
+            "Monkey D. Ruffy",
+            "Luffy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0047",
+      "question": "Nenne einen berühmten Detektiv aus Krimis für Erwachsene.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Sherlock Holmes",
+          "share": 45,
+          "variants": [
+            "Sherlock",
+            "Holmes"
+          ]
+        },
+        {
+          "text": "Miss Marple",
+          "share": 15,
+          "variants": [
+            "Marple"
+          ]
+        },
+        {
+          "text": "Hercule Poirot",
+          "share": 12,
+          "variants": [
+            "Poirot"
+          ]
+        },
+        {
+          "text": "Columbo",
+          "share": 10,
+          "variants": [
+            "Inspector Columbo"
+          ]
+        },
+        {
+          "text": "Derrick",
+          "share": 8,
+          "variants": [
+            "Stephan Derrick"
+          ]
+        },
+        {
+          "text": "Schimanski",
+          "share": 5,
+          "variants": [
+            "Schimmi"
+          ]
+        },
+        {
+          "text": "Kommissar Rex",
+          "share": 2,
+          "variants": [
+            "Rex"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0048",
+      "question": "Nenne eine Detektivreihe mit jungen Ermittlern.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Die drei ???",
+          "share": 45,
+          "variants": [
+            "Die drei Fragezeichen",
+            "Justus Jonas"
+          ]
+        },
+        {
+          "text": "TKKG",
+          "share": 30,
+          "variants": [
+            "Tim Karl Klößchen Gaby"
+          ]
+        },
+        {
+          "text": "Fünf Freunde",
+          "share": 15,
+          "variants": [
+            "5 Freunde"
+          ]
+        },
+        {
+          "text": "Emil und die Detektive",
+          "share": 5,
+          "variants": [
+            "Emil"
+          ]
+        },
+        {
+          "text": "Die Pfefferkörner",
+          "share": 3,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0049",
+      "question": "Nenne eine Kinderkassette, die du immer wieder gehört hast.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Benjamin Blümchen",
+          "share": 32,
+          "variants": [
+            "Benjamin"
+          ]
+        },
+        {
+          "text": "Bibi Blocksberg",
+          "share": 30,
+          "variants": [
+            "Hexe Bibi"
+          ]
+        },
+        {
+          "text": "Die drei ???",
+          "share": 12,
+          "variants": [
+            "Drei Fragezeichen"
+          ]
+        },
+        {
+          "text": "Pumuckl",
+          "share": 8,
+          "variants": [
+            "Meister Eder"
+          ]
+        },
+        {
+          "text": "TKKG",
+          "share": 8,
+          "variants": [
+            "TKKG Kassette"
+          ]
+        },
+        {
+          "text": "Bibi und Tina",
+          "share": 5,
+          "variants": [
+            "Bibi & Tina"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0050",
+      "question": "Nenne eine Hexe aus Buch oder Film.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Bibi Blocksberg",
+          "share": 35,
+          "variants": [
+            "Bibi"
+          ]
+        },
+        {
+          "text": "Die kleine Hexe",
+          "share": 15,
+          "variants": []
+        },
+        {
+          "text": "Hermine",
+          "share": 8,
+          "variants": [
+            "Hermine Granger"
+          ]
+        },
+        {
+          "text": "Baba Jaga",
+          "share": 8,
+          "variants": [
+            "Baba Yaga"
+          ]
+        },
+        {
+          "text": "Hexe Lilli",
+          "share": 8,
+          "variants": [
+            "Lilli"
+          ]
+        },
+        {
+          "text": "Knusperhexe",
+          "share": 6,
+          "variants": [
+            "Hexe aus Hänsel und Gretel"
+          ]
+        },
+        {
+          "text": "Elphaba",
+          "share": 3,
+          "variants": [
+            "Hexe des Westens"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0051",
+      "question": "Nenne ein berühmtes Pferd aus Film, Serie oder Buch.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Fury",
+          "share": 22,
+          "variants": [
+            "Fury das Pferd"
+          ]
+        },
+        {
+          "text": "Black Beauty",
+          "share": 20,
+          "variants": [
+            "Blacky"
+          ]
+        },
+        {
+          "text": "Kleiner Onkel",
+          "share": 16,
+          "variants": [
+            "Pippis Pferd"
+          ]
+        },
+        {
+          "text": "Jolly Jumper",
+          "share": 12,
+          "variants": [
+            "Jolly"
+          ]
+        },
+        {
+          "text": "Spirit",
+          "share": 12,
+          "variants": [
+            "Spirit der wilde Mustang"
+          ]
+        },
+        {
+          "text": "Amadeus",
+          "share": 8,
+          "variants": [
+            "Bibis Pferd"
+          ]
+        },
+        {
+          "text": "Iltschi",
+          "share": 5,
+          "variants": [
+            "Winnetous Pferd"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0052",
+      "question": "Nenne einen berühmten Roboter aus Film oder Serie.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "R2-D2",
+          "share": 30,
+          "variants": [
+            "Erzwo"
+          ]
+        },
+        {
+          "text": "WALL·E",
+          "share": 20,
+          "variants": [
+            "Walli"
+          ]
+        },
+        {
+          "text": "C-3PO",
+          "share": 15,
+          "variants": [
+            "Dreipeo"
+          ]
+        },
+        {
+          "text": "Terminator",
+          "share": 15,
+          "variants": [
+            "T-800"
+          ]
+        },
+        {
+          "text": "Nummer 5",
+          "share": 6,
+          "variants": [
+            "Nummer 5 lebt",
+            "Johnny 5"
+          ]
+        },
+        {
+          "text": "Baymax",
+          "share": 5,
+          "variants": [
+            "Baymax Riesiges Robowabohu"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0053",
+      "question": "Nenne einen Außerirdischen aus Film oder Serie.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "E.T.",
+          "share": 50,
+          "variants": [
+            "Der Außerirdische"
+          ]
+        },
+        {
+          "text": "Alf",
+          "share": 30,
+          "variants": [
+            "Gordon Shumway"
+          ]
+        },
+        {
+          "text": "Stitch",
+          "share": 6,
+          "variants": [
+            "Lilo und Stitch"
+          ]
+        },
+        {
+          "text": "Yoda",
+          "share": 5,
+          "variants": [
+            "Meister Yoda"
+          ]
+        },
+        {
+          "text": "Mork",
+          "share": 3,
+          "variants": [
+            "Mork vom Ork"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0054",
+      "question": "Nenne ein berühmtes Filmmonster.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "King Kong",
+          "share": 24,
+          "variants": [
+            "Kong"
+          ]
+        },
+        {
+          "text": "Godzilla",
+          "share": 22,
+          "variants": [
+            "Gojira"
+          ]
+        },
+        {
+          "text": "Frankenstein",
+          "share": 18,
+          "variants": [
+            "Frankensteins Monster"
+          ]
+        },
+        {
+          "text": "Dracula",
+          "share": 12,
+          "variants": [
+            "Graf Dracula"
+          ]
+        },
+        {
+          "text": "Der weiße Hai",
+          "share": 9,
+          "variants": [
+            "Weißer Hai",
+            "Jaws"
+          ]
+        },
+        {
+          "text": "Alien",
+          "share": 7,
+          "variants": [
+            "Aliens"
+          ]
+        },
+        {
+          "text": "Shrek",
+          "share": 3,
+          "variants": [
+            "Oger"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0055",
+      "question": "Nenne eine Figur aus „Shrek“.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Shrek",
+          "share": 38,
+          "variants": [
+            "Oger"
+          ]
+        },
+        {
+          "text": "Esel",
+          "share": 36,
+          "variants": [
+            "Donkey"
+          ]
+        },
+        {
+          "text": "Fiona",
+          "share": 12,
+          "variants": [
+            "Prinzessin Fiona"
+          ]
+        },
+        {
+          "text": "Gestiefelter Kater",
+          "share": 10,
+          "variants": [
+            "Der gestiefelte Kater",
+            "Kater"
+          ]
+        },
+        {
+          "text": "Lebkuchenmann",
+          "share": 4,
+          "variants": [
+            "Lebkuchenmännchen",
+            "Lebki"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0056",
+      "question": "Nenne eine Figur aus dem „Dschungelbuch“.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Mogli",
+          "share": 36,
+          "variants": [
+            "Mowgli"
+          ]
+        },
+        {
+          "text": "Balu",
+          "share": 34,
+          "variants": [
+            "Baloo",
+            "Balu der Bär"
+          ]
+        },
+        {
+          "text": "Baghira",
+          "share": 14,
+          "variants": [
+            "Bagheera",
+            "Panther"
+          ]
+        },
+        {
+          "text": "Shir Khan",
+          "share": 10,
+          "variants": [
+            "Shere Khan",
+            "Tiger"
+          ]
+        },
+        {
+          "text": "Kaa",
+          "share": 4,
+          "variants": [
+            "Schlange"
+          ]
+        },
+        {
+          "text": "King Louie",
+          "share": 2,
+          "variants": [
+            "King Louis",
+            "Affenkönig"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0057",
+      "question": "Was hing im Kinderzimmer an der Wand?",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Poster",
+          "share": 50,
+          "variants": [
+            "Plakat",
+            "Bravo-Poster",
+            "Starschnitt"
+          ]
+        },
+        {
+          "text": "Leuchtsterne",
+          "share": 10,
+          "variants": [
+            "Sterne",
+            "Leuchtaufkleber"
+          ]
+        },
+        {
+          "text": "Bilder",
+          "share": 10,
+          "variants": [
+            "Gemälde",
+            "Gemaltes"
+          ]
+        },
+        {
+          "text": "Stundenplan",
+          "share": 8,
+          "variants": [
+            "Schulplan"
+          ]
+        },
+        {
+          "text": "Weltkarte",
+          "share": 5,
+          "variants": [
+            "Landkarte",
+            "Karte"
+          ]
+        },
+        {
+          "text": "Fotos",
+          "share": 5,
+          "variants": [
+            "Foto",
+            "Bilderrahmen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0058",
+      "question": "Nenne eine Süßigkeit aus deiner Kindheit.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Gummibärchen",
+          "share": 20,
+          "variants": [
+            "Gummibären",
+            "Haribo"
+          ]
+        },
+        {
+          "text": "Brausepulver",
+          "share": 18,
+          "variants": [
+            "Brause",
+            "Ahoj-Brause"
+          ]
+        },
+        {
+          "text": "Lolli",
+          "share": 12,
+          "variants": [
+            "Lutscher",
+            "Lollipop"
+          ]
+        },
+        {
+          "text": "Kaugummi",
+          "share": 12,
+          "variants": [
+            "Hubba Bubba",
+            "Bubblegum"
+          ]
+        },
+        {
+          "text": "Esspapier",
+          "share": 8,
+          "variants": [
+            "Oblaten"
+          ]
+        },
+        {
+          "text": "Schokokuss",
+          "share": 6,
+          "variants": [
+            "Schaumkuss",
+            "Dickmann's"
+          ]
+        },
+        {
+          "text": "Mr. Tom",
+          "share": 4,
+          "variants": [
+            "Mister Tom"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0059",
+      "question": "Was war in deiner Brotdose für die Schule?",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Butterbrot",
+          "share": 40,
+          "variants": [
+            "Brot",
+            "Käsebrot",
+            "Wurstbrot",
+            "Pausenbrot"
+          ]
+        },
+        {
+          "text": "Apfel",
+          "share": 25,
+          "variants": [
+            "Äpfel",
+            "Apfelschnitze"
+          ]
+        },
+        {
+          "text": "Müsliriegel",
+          "share": 8,
+          "variants": [
+            "Riegel"
+          ]
+        },
+        {
+          "text": "Milchschnitte",
+          "share": 6,
+          "variants": []
+        },
+        {
+          "text": "Banane",
+          "share": 6,
+          "variants": [
+            "Bananen"
+          ]
+        },
+        {
+          "text": "Karotte",
+          "share": 5,
+          "variants": [
+            "Möhre",
+            "Gemüse"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0060",
+      "question": "Nenne ein Schulfach.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Mathe",
+          "share": 38,
+          "variants": [
+            "Mathematik"
+          ]
+        },
+        {
+          "text": "Deutsch",
+          "share": 22,
+          "variants": [
+            "Deutschunterricht"
+          ]
+        },
+        {
+          "text": "Sport",
+          "share": 15,
+          "variants": [
+            "Turnen"
+          ]
+        },
+        {
+          "text": "Englisch",
+          "share": 10,
+          "variants": [
+            "English"
+          ]
+        },
+        {
+          "text": "Kunst",
+          "share": 5,
+          "variants": [
+            "Zeichnen"
+          ]
+        },
+        {
+          "text": "Biologie",
+          "share": 5,
+          "variants": [
+            "Bio"
+          ]
+        },
+        {
+          "text": "Geschichte",
+          "share": 3,
+          "variants": [
+            "Geschi"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0062",
+      "question": "Nenne etwas, das typisch für die 90er war.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Tamagotchi",
+          "share": 24,
+          "variants": [
+            "Tamagochi"
+          ]
+        },
+        {
+          "text": "Gameboy",
+          "share": 20,
+          "variants": []
+        },
+        {
+          "text": "Walkman",
+          "share": 15,
+          "variants": []
+        },
+        {
+          "text": "Nokia 3310",
+          "share": 8,
+          "variants": [
+            "Nokia",
+            "Knochen"
+          ]
+        },
+        {
+          "text": "Kassette",
+          "share": 8,
+          "variants": [
+            "Kassetten",
+            "Mixtape"
+          ]
+        },
+        {
+          "text": "Furby",
+          "share": 5,
+          "variants": [
+            "Furbies"
+          ]
+        },
+        {
+          "text": "Buffalo-Schuhe",
+          "share": 5,
+          "variants": [
+            "Buffalos",
+            "Plateauschuhe"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0063",
+      "question": "Nenne einen berühmten Hasen aus Buch oder Film, außer Bugs Bunny.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Osterhase",
+          "share": 22,
+          "variants": []
+        },
+        {
+          "text": "Klopfer",
+          "share": 20,
+          "variants": [
+            "Thumper"
+          ]
+        },
+        {
+          "text": "Hase Felix",
+          "share": 15,
+          "variants": [
+            "Felix"
+          ]
+        },
+        {
+          "text": "Peter Hase",
+          "share": 12,
+          "variants": [
+            "Peter Rabbit"
+          ]
+        },
+        {
+          "text": "Hase Cäsar",
+          "share": 10,
+          "variants": [
+            "Cäsar"
+          ]
+        },
+        {
+          "text": "Roger Rabbit",
+          "share": 8,
+          "variants": [
+            "Roger"
+          ]
+        },
+        {
+          "text": "Oswald",
+          "share": 3,
+          "variants": [
+            "Oswald der lustige Hase"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0064",
+      "question": "Nenne einen berühmten Elefanten aus Film, Buch oder Fernsehen.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Benjamin Blümchen",
+          "share": 50,
+          "variants": [
+            "Benjamin"
+          ]
+        },
+        {
+          "text": "Dumbo",
+          "share": 30,
+          "variants": [
+            "Dumbo der fliegende Elefant"
+          ]
+        },
+        {
+          "text": "Babar",
+          "share": 8,
+          "variants": [
+            "König Babar"
+          ]
+        },
+        {
+          "text": "Blauer Elefant",
+          "share": 6,
+          "variants": [
+            "Elefant aus der Maus",
+            "Der kleine blaue Elefant"
+          ]
+        },
+        {
+          "text": "Elmar",
+          "share": 4,
+          "variants": [
+            "Elmer"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0065",
+      "question": "Nenne eine Figur aus der Muppet Show.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Kermit",
+          "share": 45,
+          "variants": [
+            "Kermit der Frosch"
+          ]
+        },
+        {
+          "text": "Miss Piggy",
+          "share": 30,
+          "variants": [
+            "Piggy"
+          ]
+        },
+        {
+          "text": "Fozzie Bär",
+          "share": 8,
+          "variants": [
+            "Fozzie"
+          ]
+        },
+        {
+          "text": "Gonzo",
+          "share": 6,
+          "variants": [
+            "Der große Gonzo"
+          ]
+        },
+        {
+          "text": "Statler und Waldorf",
+          "share": 5,
+          "variants": [
+            "Statler",
+            "Waldorf"
+          ]
+        },
+        {
+          "text": "Tier",
+          "share": 3,
+          "variants": [
+            "Animal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0066",
+      "question": "Nenne eine Figur der Looney Tunes.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Bugs Bunny",
+          "share": 40,
+          "variants": [
+            "Bugs"
+          ]
+        },
+        {
+          "text": "Tweety",
+          "share": 18,
+          "variants": [
+            "Tweetie"
+          ]
+        },
+        {
+          "text": "Daffy Duck",
+          "share": 12,
+          "variants": [
+            "Daffy"
+          ]
+        },
+        {
+          "text": "Road Runner",
+          "share": 10,
+          "variants": [
+            "Miep Miep"
+          ]
+        },
+        {
+          "text": "Wile E. Coyote",
+          "share": 6,
+          "variants": [
+            "Kojote",
+            "Coyote"
+          ]
+        },
+        {
+          "text": "Sylvester",
+          "share": 6,
+          "variants": [
+            "Kater Sylvester"
+          ]
+        },
+        {
+          "text": "Speedy Gonzales",
+          "share": 4,
+          "variants": [
+            "Speedy"
+          ]
+        },
+        {
+          "text": "Taz",
+          "share": 4,
+          "variants": [
+            "Tasmanischer Teufel"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0067",
+      "question": "Nenne eine Figur aus „Alice im Wunderland“.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Grinsekatze",
+          "share": 35,
+          "variants": [
+            "Cheshire Cat",
+            "Edamer Katze"
+          ]
+        },
+        {
+          "text": "Hutmacher",
+          "share": 25,
+          "variants": [
+            "Verrückter Hutmacher",
+            "Mad Hatter"
+          ]
+        },
+        {
+          "text": "Weißes Kaninchen",
+          "share": 20,
+          "variants": [
+            "Kaninchen",
+            "Hase"
+          ]
+        },
+        {
+          "text": "Herzkönigin",
+          "share": 10,
+          "variants": [
+            "Königin",
+            "Rote Königin"
+          ]
+        },
+        {
+          "text": "Alice",
+          "share": 8,
+          "variants": [
+            "Alice im Wunderland"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0068",
+      "question": "Nenne eine Figur aus „Heidi“.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Heidi",
+          "share": 30,
+          "variants": [
+            "Heidi Heidi"
+          ]
+        },
+        {
+          "text": "Peter",
+          "share": 25,
+          "variants": [
+            "Geißenpeter"
+          ]
+        },
+        {
+          "text": "Alm-Öhi",
+          "share": 20,
+          "variants": [
+            "Großvater",
+            "Opa"
+          ]
+        },
+        {
+          "text": "Klara",
+          "share": 12,
+          "variants": [
+            "Clara"
+          ]
+        },
+        {
+          "text": "Fräulein Rottenmeier",
+          "share": 8,
+          "variants": [
+            "Rottenmeier"
+          ]
+        },
+        {
+          "text": "Josef",
+          "share": 2,
+          "variants": [
+            "Bernhardiner"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0069",
+      "question": "Nenne eine Figur aus „Wickie und die starken Männer“.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Wickie",
+          "share": 50,
+          "variants": [
+            "Wicki"
+          ]
+        },
+        {
+          "text": "Halvar",
+          "share": 25,
+          "variants": [
+            "Papa Halvar"
+          ]
+        },
+        {
+          "text": "Faxe",
+          "share": 8,
+          "variants": [
+            "Faxe der Starke"
+          ]
+        },
+        {
+          "text": "Tjure",
+          "share": 6,
+          "variants": [
+            "Tjure der Schwertkämpfer"
+          ]
+        },
+        {
+          "text": "Ylvi",
+          "share": 6,
+          "variants": [
+            "Ylvie"
+          ]
+        },
+        {
+          "text": "Snorre",
+          "share": 4,
+          "variants": [
+            "Snorre der Schreckliche"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0070",
+      "question": "Nenne ein berühmtes Duo aus Zeichentrick oder Comic.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Tom und Jerry",
+          "share": 40,
+          "variants": [
+            "Tom & Jerry"
+          ]
+        },
+        {
+          "text": "Asterix und Obelix",
+          "share": 15,
+          "variants": [
+            "Asterix & Obelix"
+          ]
+        },
+        {
+          "text": "Ernie und Bert",
+          "share": 15,
+          "variants": [
+            "Bert und Ernie"
+          ]
+        },
+        {
+          "text": "Pinky und Brain",
+          "share": 10,
+          "variants": [
+            "Pinky & Brain"
+          ]
+        },
+        {
+          "text": "Timon und Pumbaa",
+          "share": 10,
+          "variants": [
+            "Timon & Pumbaa"
+          ]
+        },
+        {
+          "text": "Bibi und Tina",
+          "share": 4,
+          "variants": [
+            "Bibi & Tina"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0071",
+      "question": "Nenne eine Figur aus „Der Herr der Ringe“.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Frodo",
+          "share": 34,
+          "variants": [
+            "Frodo Beutlin"
+          ]
+        },
+        {
+          "text": "Gandalf",
+          "share": 32,
+          "variants": [
+            "Gandalf der Graue"
+          ]
+        },
+        {
+          "text": "Gollum",
+          "share": 14,
+          "variants": [
+            "Sméagol"
+          ]
+        },
+        {
+          "text": "Aragorn",
+          "share": 8,
+          "variants": [
+            "Streicher"
+          ]
+        },
+        {
+          "text": "Legolas",
+          "share": 6,
+          "variants": [
+            "Legolas der Elb"
+          ]
+        },
+        {
+          "text": "Sam",
+          "share": 4,
+          "variants": [
+            "Samweis Gamdschie"
+          ]
+        },
+        {
+          "text": "Sauron",
+          "share": 2,
+          "variants": [
+            "Auge"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0072",
+      "question": "Nenne einen Disney-Bösewicht.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Scar",
+          "share": 25,
+          "variants": [
+            "Onkel Scar"
+          ]
+        },
+        {
+          "text": "Ursula",
+          "share": 18,
+          "variants": [
+            "Meerhexe"
+          ]
+        },
+        {
+          "text": "Cruella de Vil",
+          "share": 15,
+          "variants": [
+            "Cruella"
+          ]
+        },
+        {
+          "text": "Malefiz",
+          "share": 12,
+          "variants": [
+            "Maleficent"
+          ]
+        },
+        {
+          "text": "Dschafar",
+          "share": 10,
+          "variants": [
+            "Jafar"
+          ]
+        },
+        {
+          "text": "Böse Königin",
+          "share": 8,
+          "variants": [
+            "Stiefmutter",
+            "Königin"
+          ]
+        },
+        {
+          "text": "Captain Hook",
+          "share": 6,
+          "variants": [
+            "Käpt'n Hook",
+            "Hook"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0073",
+      "question": "Nenne einen Cowboy aus Film oder Comic.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Lucky Luke",
+          "share": 50,
+          "variants": [
+            "Luke"
+          ]
+        },
+        {
+          "text": "Woody",
+          "share": 20,
+          "variants": [
+            "Sheriff Woody"
+          ]
+        },
+        {
+          "text": "Old Shatterhand",
+          "share": 10,
+          "variants": [
+            "Shatterhand"
+          ]
+        },
+        {
+          "text": "Django",
+          "share": 6,
+          "variants": [
+            "Django Unchained"
+          ]
+        },
+        {
+          "text": "Lone Ranger",
+          "share": 3,
+          "variants": [
+            "Der einsame Ranger"
+          ]
+        },
+        {
+          "text": "Jessie",
+          "share": 3,
+          "variants": [
+            "Cowgirl Jessie"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0074",
+      "question": "Nenne eine Puppe oder Puppenmarke.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Barbie",
+          "share": 60,
+          "variants": [
+            "Barbiepuppe",
+            "Barbies"
+          ]
+        },
+        {
+          "text": "Ken",
+          "share": 10,
+          "variants": []
+        },
+        {
+          "text": "Baby Born",
+          "share": 10,
+          "variants": []
+        },
+        {
+          "text": "Polly Pocket",
+          "share": 6,
+          "variants": [
+            "Polly"
+          ]
+        },
+        {
+          "text": "Bratz",
+          "share": 4,
+          "variants": [
+            "Bratz-Puppen"
+          ]
+        },
+        {
+          "text": "Diddl",
+          "share": 4,
+          "variants": [
+            "Diddlmaus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0075",
+      "question": "Nenne eine Spielzeugmarke.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Lego",
+          "share": 38,
+          "variants": [
+            "Legosteine",
+            "Duplo"
+          ]
+        },
+        {
+          "text": "Playmobil",
+          "share": 32,
+          "variants": [
+            "Playmo"
+          ]
+        },
+        {
+          "text": "Hot Wheels",
+          "share": 6,
+          "variants": []
+        },
+        {
+          "text": "Märklin",
+          "share": 5,
+          "variants": [
+            "Modelleisenbahn"
+          ]
+        },
+        {
+          "text": "Schleich",
+          "share": 4,
+          "variants": [
+            "Schleichtiere"
+          ]
+        },
+        {
+          "text": "Fisher-Price",
+          "share": 4,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0076",
+      "question": "Nenne ein Spielzeug für Babys.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Rassel",
+          "share": 50,
+          "variants": [
+            "Rasseln",
+            "Klapper"
+          ]
+        },
+        {
+          "text": "Kuscheltier",
+          "share": 15,
+          "variants": [
+            "Teddy",
+            "Stofftier"
+          ]
+        },
+        {
+          "text": "Beißring",
+          "share": 12,
+          "variants": [
+            "Zahnungsring"
+          ]
+        },
+        {
+          "text": "Mobile",
+          "share": 8,
+          "variants": []
+        },
+        {
+          "text": "Bauklötze",
+          "share": 6,
+          "variants": [
+            "Bausteine",
+            "Klötzchen"
+          ]
+        },
+        {
+          "text": "Spieluhr",
+          "share": 5,
+          "variants": [
+            "Spieluhren"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0077",
+      "question": "Nenne ein Lieblingsessen von Kindern.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Spaghetti Bolognese",
+          "share": 30,
+          "variants": [
+            "Spaghetti",
+            "Nudeln mit Soße",
+            "Spaghetti Bolo",
+            "Nudeln"
+          ]
+        },
+        {
+          "text": "Pommes",
+          "share": 25,
+          "variants": [
+            "Pommes frites",
+            "Fritten"
+          ]
+        },
+        {
+          "text": "Pizza",
+          "share": 20,
+          "variants": [
+            "Pizzen"
+          ]
+        },
+        {
+          "text": "Fischstäbchen",
+          "share": 10,
+          "variants": [
+            "Fischstäbchen mit Kartoffelbrei"
+          ]
+        },
+        {
+          "text": "Pfannkuchen",
+          "share": 6,
+          "variants": [
+            "Eierkuchen",
+            "Pancakes"
+          ]
+        },
+        {
+          "text": "Chicken Nuggets",
+          "share": 5,
+          "variants": [
+            "Nuggets"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0078",
+      "question": "Was hat Rotkäppchen in ihrem Korb?",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Kuchen",
+          "share": 45,
+          "variants": [
+            "Kuchenstücke"
+          ]
+        },
+        {
+          "text": "Wein",
+          "share": 35,
+          "variants": [
+            "Flasche Wein",
+            "Rotwein"
+          ]
+        },
+        {
+          "text": "Brot",
+          "share": 8,
+          "variants": [
+            "Brötchen"
+          ]
+        },
+        {
+          "text": "Äpfel",
+          "share": 5,
+          "variants": [
+            "Apfel",
+            "Obst"
+          ]
+        },
+        {
+          "text": "Blumen",
+          "share": 4,
+          "variants": [
+            "Blumenstrauß"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0079",
+      "question": "Nenne ein Märchen von Hans Christian Andersen.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Die kleine Meerjungfrau",
+          "share": 30,
+          "variants": [
+            "Meerjungfrau"
+          ]
+        },
+        {
+          "text": "Kaisers neue Kleider",
+          "share": 22,
+          "variants": [
+            "Des Kaisers neue Kleider"
+          ]
+        },
+        {
+          "text": "Das hässliche Entlein",
+          "share": 20,
+          "variants": [
+            "Entlein"
+          ]
+        },
+        {
+          "text": "Die Prinzessin auf der Erbse",
+          "share": 15,
+          "variants": []
+        },
+        {
+          "text": "Das Mädchen mit den Schwefelhölzern",
+          "share": 8,
+          "variants": [
+            "Schwefelhölzer",
+            "Streichholzmädchen"
+          ]
+        },
+        {
+          "text": "Die Schneekönigin",
+          "share": 5,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0080",
+      "question": "Nenne einen verzauberten Gegenstand aus einem Märchen.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Spiegel",
+          "share": 26,
+          "variants": [
+            "Zauberspiegel",
+            "Spieglein an der Wand"
+          ]
+        },
+        {
+          "text": "Zauberstab",
+          "share": 20,
+          "variants": [
+            "Zauberstäbe"
+          ]
+        },
+        {
+          "text": "Apfel",
+          "share": 12,
+          "variants": [
+            "Vergifteter Apfel",
+            "Giftapfel"
+          ]
+        },
+        {
+          "text": "Wunderlampe",
+          "share": 10,
+          "variants": [
+            "Lampe",
+            "Öllampe"
+          ]
+        },
+        {
+          "text": "Spindel",
+          "share": 10,
+          "variants": [
+            "Spinnrad"
+          ]
+        },
+        {
+          "text": "Siebenmeilenstiefel",
+          "share": 8,
+          "variants": [
+            "Stiefel"
+          ]
+        },
+        {
+          "text": "Tarnkappe",
+          "share": 6,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0081",
+      "question": "Nenne eine Figur aus „Aladdin“.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Dschinni",
+          "share": 35,
+          "variants": [
+            "Genie",
+            "Flaschengeist",
+            "Dschinn"
+          ]
+        },
+        {
+          "text": "Aladdin",
+          "share": 30,
+          "variants": [
+            "Aladin"
+          ]
+        },
+        {
+          "text": "Jasmin",
+          "share": 15,
+          "variants": [
+            "Prinzessin Jasmin",
+            "Jasmine"
+          ]
+        },
+        {
+          "text": "Dschafar",
+          "share": 8,
+          "variants": [
+            "Jafar"
+          ]
+        },
+        {
+          "text": "Abu",
+          "share": 8,
+          "variants": [
+            "Affe"
+          ]
+        },
+        {
+          "text": "Iago",
+          "share": 4,
+          "variants": [
+            "Papagei"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0082",
+      "question": "Nenne eine Figur aus „Die Eiskönigin“.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Elsa",
+          "share": 45,
+          "variants": [
+            "Eiskönigin"
+          ]
+        },
+        {
+          "text": "Olaf",
+          "share": 35,
+          "variants": [
+            "Schneemann"
+          ]
+        },
+        {
+          "text": "Anna",
+          "share": 15,
+          "variants": [
+            "Prinzessin Anna"
+          ]
+        },
+        {
+          "text": "Sven",
+          "share": 3,
+          "variants": [
+            "Rentier"
+          ]
+        },
+        {
+          "text": "Kristoff",
+          "share": 2,
+          "variants": [
+            "Kristof"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0083",
+      "question": "Nenne einen Anime.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Pokémon",
+          "share": 25,
+          "variants": [
+            "Pokemon Serie"
+          ]
+        },
+        {
+          "text": "Dragon Ball",
+          "share": 20,
+          "variants": [
+            "Dragonball Z",
+            "DBZ"
+          ]
+        },
+        {
+          "text": "Sailor Moon",
+          "share": 15,
+          "variants": []
+        },
+        {
+          "text": "One Piece",
+          "share": 10,
+          "variants": []
+        },
+        {
+          "text": "Naruto",
+          "share": 8,
+          "variants": [
+            "Naruto Shippuden"
+          ]
+        },
+        {
+          "text": "Captain Tsubasa",
+          "share": 6,
+          "variants": [
+            "Die tollen Fußballstars"
+          ]
+        },
+        {
+          "text": "Heidi",
+          "share": 5,
+          "variants": [
+            "Heidi Anime"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0084",
+      "question": "Nenne einen Film, bei dem man weint.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Titanic",
+          "share": 30,
+          "variants": [
+            "Titanik"
+          ]
+        },
+        {
+          "text": "König der Löwen",
+          "share": 18,
+          "variants": []
+        },
+        {
+          "text": "Hachiko",
+          "share": 10,
+          "variants": [
+            "Hachiko eine wunderbare Freundschaft"
+          ]
+        },
+        {
+          "text": "Marley & Ich",
+          "share": 10,
+          "variants": [
+            "Marley und ich"
+          ]
+        },
+        {
+          "text": "Ziemlich beste Freunde",
+          "share": 8,
+          "variants": [
+            "Intouchables"
+          ]
+        },
+        {
+          "text": "Forrest Gump",
+          "share": 7,
+          "variants": [
+            "Forest Gump"
+          ]
+        },
+        {
+          "text": "Das Leben ist schön",
+          "share": 5,
+          "variants": [
+            "La vita è bella"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0085",
+      "question": "Nenne einen Liebesfilm, aber nicht Titanic.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Dirty Dancing",
+          "share": 24,
+          "variants": [
+            "Dirty Dancing Film"
+          ]
+        },
+        {
+          "text": "Pretty Woman",
+          "share": 22,
+          "variants": [
+            "Pretty Women"
+          ]
+        },
+        {
+          "text": "Notting Hill",
+          "share": 12,
+          "variants": [
+            "Notting Hill Film"
+          ]
+        },
+        {
+          "text": "Tatsächlich… Liebe",
+          "share": 10,
+          "variants": [
+            "Love Actually"
+          ]
+        },
+        {
+          "text": "Wie ein einziger Tag",
+          "share": 10,
+          "variants": [
+            "The Notebook"
+          ]
+        },
+        {
+          "text": "Grease",
+          "share": 6,
+          "variants": [
+            "Grease Film"
+          ]
+        },
+        {
+          "text": "Ghost",
+          "share": 5,
+          "variants": [
+            "Ghost Nachricht von Sam"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0086",
+      "question": "Nenne eine Filmreihe mit vielen Teilen.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Star Wars",
+          "share": 24,
+          "variants": [
+            "Krieg der Sterne"
+          ]
+        },
+        {
+          "text": "Harry Potter",
+          "share": 22,
+          "variants": [
+            "Harry Potter Filme"
+          ]
+        },
+        {
+          "text": "Fast & Furious",
+          "share": 15,
+          "variants": [
+            "Fast and Furious"
+          ]
+        },
+        {
+          "text": "James Bond",
+          "share": 15,
+          "variants": [
+            "007",
+            "Bond"
+          ]
+        },
+        {
+          "text": "Rocky",
+          "share": 6,
+          "variants": [
+            "Rocky Balboa"
+          ]
+        },
+        {
+          "text": "Herr der Ringe",
+          "share": 6,
+          "variants": []
+        },
+        {
+          "text": "Avengers",
+          "share": 5,
+          "variants": [
+            "Marvel"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0087",
+      "question": "Nenne ein Filmgenre.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Komödie",
+          "share": 30,
+          "variants": [
+            "Comedy",
+            "Lustiger Film"
+          ]
+        },
+        {
+          "text": "Action",
+          "share": 28,
+          "variants": [
+            "Actionfilm"
+          ]
+        },
+        {
+          "text": "Horror",
+          "share": 12,
+          "variants": [
+            "Horrorfilm"
+          ]
+        },
+        {
+          "text": "Thriller",
+          "share": 10,
+          "variants": []
+        },
+        {
+          "text": "Liebesfilm",
+          "share": 8,
+          "variants": [
+            "Romanze",
+            "Romantik"
+          ]
+        },
+        {
+          "text": "Science-Fiction",
+          "share": 6,
+          "variants": [
+            "Sci-Fi"
+          ]
+        },
+        {
+          "text": "Drama",
+          "share": 4,
+          "variants": [
+            "Dramen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0088",
+      "question": "Nenne ein Kinderbuch.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Raupe Nimmersatt",
+          "share": 24,
+          "variants": [
+            "Die kleine Raupe Nimmersatt",
+            "Raupe"
+          ]
+        },
+        {
+          "text": "Der Grüffelo",
+          "share": 12,
+          "variants": []
+        },
+        {
+          "text": "Pippi Langstrumpf",
+          "share": 12,
+          "variants": [
+            "Pippi"
+          ]
+        },
+        {
+          "text": "Jim Knopf",
+          "share": 8,
+          "variants": [
+            "Jim Knopf und Lukas"
+          ]
+        },
+        {
+          "text": "Der Struwwelpeter",
+          "share": 8,
+          "variants": []
+        },
+        {
+          "text": "Das Sams",
+          "share": 6,
+          "variants": [
+            "Eine Woche voller Samstage"
+          ]
+        },
+        {
+          "text": "Die unendliche Geschichte",
+          "share": 6,
+          "variants": []
+        },
+        {
+          "text": "Max und Moritz",
+          "share": 6,
+          "variants": [
+            "Max & Moritz"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0089",
+      "question": "Nenne eine Figur aus dem „Struwwelpeter“.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Struwwelpeter",
+          "share": 35,
+          "variants": []
+        },
+        {
+          "text": "Suppenkaspar",
+          "share": 25,
+          "variants": [
+            "Suppenkasper",
+            "Kaspar"
+          ]
+        },
+        {
+          "text": "Zappel-Philipp",
+          "share": 15,
+          "variants": [
+            "Philipp"
+          ]
+        },
+        {
+          "text": "Paulinchen",
+          "share": 8,
+          "variants": [
+            "Paulinchen mit dem Feuerzeug"
+          ]
+        },
+        {
+          "text": "Hans Guck-in-die-Luft",
+          "share": 8,
+          "variants": []
+        },
+        {
+          "text": "Daumenlutscher",
+          "share": 5,
+          "variants": [
+            "Konrad"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0090",
+      "question": "Nenne einen Kinderbuchautor.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Astrid Lindgren",
+          "share": 38,
+          "variants": [
+            "Lindgren"
+          ]
+        },
+        {
+          "text": "Michael Ende",
+          "share": 16,
+          "variants": [
+            "Ende"
+          ]
+        },
+        {
+          "text": "Erich Kästner",
+          "share": 14,
+          "variants": [
+            "Kästner"
+          ]
+        },
+        {
+          "text": "Otfried Preußler",
+          "share": 10,
+          "variants": [
+            "Preußler"
+          ]
+        },
+        {
+          "text": "Brüder Grimm",
+          "share": 10,
+          "variants": [
+            "Grimm",
+            "Gebrüder Grimm"
+          ]
+        },
+        {
+          "text": "Wilhelm Busch",
+          "share": 6,
+          "variants": [
+            "Busch"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0091",
+      "question": "Nenne eine Figur von Janosch.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Tigerente",
+          "share": 45,
+          "variants": []
+        },
+        {
+          "text": "Kleiner Bär",
+          "share": 20,
+          "variants": [
+            "Bär"
+          ]
+        },
+        {
+          "text": "Kleiner Tiger",
+          "share": 20,
+          "variants": [
+            "Tiger"
+          ]
+        },
+        {
+          "text": "Günter Kastenfrosch",
+          "share": 5,
+          "variants": [
+            "Kastenfrosch"
+          ]
+        },
+        {
+          "text": "Schnuddel",
+          "share": 2,
+          "variants": [
+            "Schnuddel der Wurm"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0092",
+      "question": "Nenne eine Figur aus „Die unendliche Geschichte“.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Fuchur",
+          "share": 40,
+          "variants": [
+            "Glücksdrache",
+            "Falkor"
+          ]
+        },
+        {
+          "text": "Atréju",
+          "share": 25,
+          "variants": []
+        },
+        {
+          "text": "Bastian",
+          "share": 15,
+          "variants": [
+            "Bastian Balthasar Bux"
+          ]
+        },
+        {
+          "text": "Kindliche Kaiserin",
+          "share": 8,
+          "variants": [
+            "Kaiserin"
+          ]
+        },
+        {
+          "text": "Steinbeißer",
+          "share": 5,
+          "variants": [
+            "Felsenbeißer"
+          ]
+        },
+        {
+          "text": "Gmork",
+          "share": 3,
+          "variants": [
+            "Wolf"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0093",
+      "question": "Nenne eine Figur aus dem Kasperletheater.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Kasper",
+          "share": 40,
+          "variants": [
+            "Kasperle",
+            "Kasperl"
+          ]
+        },
+        {
+          "text": "Seppel",
+          "share": 15,
+          "variants": [
+            "Sepp",
+            "Seppl"
+          ]
+        },
+        {
+          "text": "Krokodil",
+          "share": 15,
+          "variants": [
+            "Kroko"
+          ]
+        },
+        {
+          "text": "Räuber",
+          "share": 8,
+          "variants": [
+            "Räuber Hotzenplotz"
+          ]
+        },
+        {
+          "text": "Gretel",
+          "share": 6,
+          "variants": [
+            "Grete"
+          ]
+        },
+        {
+          "text": "Polizist",
+          "share": 6,
+          "variants": [
+            "Wachtmeister",
+            "Schutzmann"
+          ]
+        },
+        {
+          "text": "Hexe",
+          "share": 4,
+          "variants": [
+            "Hexen"
+          ]
+        },
+        {
+          "text": "Großmutter",
+          "share": 3,
+          "variants": [
+            "Oma"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0094",
+      "question": "Nenne einen Vogel aus Film oder Zeichentrick.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Tweety",
+          "share": 35,
+          "variants": [
+            "Tweetie"
+          ]
+        },
+        {
+          "text": "Woody Woodpecker",
+          "share": 20,
+          "variants": [
+            "Woody Specht"
+          ]
+        },
+        {
+          "text": "Bibo",
+          "share": 12,
+          "variants": [
+            "Big Bird"
+          ]
+        },
+        {
+          "text": "Road Runner",
+          "share": 12,
+          "variants": [
+            "Miep Miep"
+          ]
+        },
+        {
+          "text": "Hedwig",
+          "share": 6,
+          "variants": [
+            "Harrys Eule"
+          ]
+        },
+        {
+          "text": "Zazu",
+          "share": 5,
+          "variants": [
+            "Zazu der Nashornvogel"
+          ]
+        },
+        {
+          "text": "Iago",
+          "share": 5,
+          "variants": [
+            "Papagei Iago"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0095",
+      "question": "Nenne eine Figur aus „SpongeBob Schwammkopf“.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "SpongeBob",
+          "share": 40,
+          "variants": [
+            "Schwammkopf",
+            "Spongebob Schwammkopf"
+          ]
+        },
+        {
+          "text": "Patrick",
+          "share": 35,
+          "variants": [
+            "Patrick Star"
+          ]
+        },
+        {
+          "text": "Thaddäus",
+          "share": 10,
+          "variants": [
+            "Thaddäus Tentakel",
+            "Squidward"
+          ]
+        },
+        {
+          "text": "Mr. Krabs",
+          "share": 8,
+          "variants": [
+            "Krabs",
+            "Eugene Krabs"
+          ]
+        },
+        {
+          "text": "Plankton",
+          "share": 4,
+          "variants": [
+            "Sheldon Plankton"
+          ]
+        },
+        {
+          "text": "Sandy",
+          "share": 3,
+          "variants": [
+            "Sandy Cheeks"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0096",
+      "question": "Nenne eine Superheldin.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Wonder Woman",
+          "share": 50,
+          "variants": [
+            "Diana"
+          ]
+        },
+        {
+          "text": "Catwoman",
+          "share": 15,
+          "variants": [
+            "Catwomen"
+          ]
+        },
+        {
+          "text": "Supergirl",
+          "share": 10,
+          "variants": []
+        },
+        {
+          "text": "Black Widow",
+          "share": 8,
+          "variants": [
+            "Natasha Romanoff"
+          ]
+        },
+        {
+          "text": "Batgirl",
+          "share": 5,
+          "variants": []
+        },
+        {
+          "text": "Captain Marvel",
+          "share": 4,
+          "variants": [
+            "Carol Danvers"
+          ]
+        },
+        {
+          "text": "Storm",
+          "share": 3,
+          "variants": [
+            "Sturm"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0097",
+      "question": "Welche Superkraft hättest du gern?",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Fliegen",
+          "share": 38,
+          "variants": [
+            "Fliegen können"
+          ]
+        },
+        {
+          "text": "Unsichtbarkeit",
+          "share": 22,
+          "variants": [
+            "Unsichtbar sein",
+            "Unsichtbar"
+          ]
+        },
+        {
+          "text": "Gedankenlesen",
+          "share": 14,
+          "variants": []
+        },
+        {
+          "text": "Teleportation",
+          "share": 10,
+          "variants": [
+            "Beamen",
+            "Teleportieren"
+          ]
+        },
+        {
+          "text": "Zeitreisen",
+          "share": 8,
+          "variants": [
+            "Zeit zurückdrehen"
+          ]
+        },
+        {
+          "text": "Superstärke",
+          "share": 5,
+          "variants": [
+            "Stärke"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0098",
+      "question": "Nenne einen ausgedachten Ort aus Film, Buch oder Comic.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Entenhausen",
+          "share": 22,
+          "variants": [
+            "Duckburg"
+          ]
+        },
+        {
+          "text": "Hogwarts",
+          "share": 20,
+          "variants": [
+            "Hogwarts Schule"
+          ]
+        },
+        {
+          "text": "Mittelerde",
+          "share": 12,
+          "variants": [
+            "Auenland"
+          ]
+        },
+        {
+          "text": "Narnia",
+          "share": 10,
+          "variants": [
+            "Die Chroniken von Narnia"
+          ]
+        },
+        {
+          "text": "Gotham City",
+          "share": 10,
+          "variants": [
+            "Gotham"
+          ]
+        },
+        {
+          "text": "Taka-Tuka-Land",
+          "share": 8,
+          "variants": []
+        },
+        {
+          "text": "Lummerland",
+          "share": 6,
+          "variants": []
+        },
+        {
+          "text": "Springfield",
+          "share": 5,
+          "variants": [
+            "Springfield Simpsons"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0099",
+      "question": "Nenne eine Figur aus den Super-Mario-Spielen.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Mario",
+          "share": 40,
+          "variants": [
+            "Super Mario"
+          ]
+        },
+        {
+          "text": "Luigi",
+          "share": 25,
+          "variants": [
+            "Luigi Mario"
+          ]
+        },
+        {
+          "text": "Bowser",
+          "share": 12,
+          "variants": [
+            "Bowser Koopa",
+            "König Koopa"
+          ]
+        },
+        {
+          "text": "Prinzessin Peach",
+          "share": 10,
+          "variants": [
+            "Peach"
+          ]
+        },
+        {
+          "text": "Yoshi",
+          "share": 8,
+          "variants": [
+            "Yoshi Dino"
+          ]
+        },
+        {
+          "text": "Toad",
+          "share": 3,
+          "variants": [
+            "Pilzkopf"
+          ]
+        },
+        {
+          "text": "Donkey Kong",
+          "share": 2,
+          "variants": [
+            "DK"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0100",
+      "question": "Nenne einen Song von ABBA.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Dancing Queen",
+          "share": 35,
+          "variants": [
+            "Dancing Queen ABBA"
+          ]
+        },
+        {
+          "text": "Mamma Mia",
+          "share": 30,
+          "variants": [
+            "Mama Mia"
+          ]
+        },
+        {
+          "text": "Waterloo",
+          "share": 15,
+          "variants": [
+            "Waterlo"
+          ]
+        },
+        {
+          "text": "Money, Money, Money",
+          "share": 8,
+          "variants": [
+            "Money Money"
+          ]
+        },
+        {
+          "text": "Super Trouper",
+          "share": 5,
+          "variants": []
+        },
+        {
+          "text": "Thank You for the Music",
+          "share": 3,
+          "variants": [
+            "Thank you for the music ABBA"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0101",
+      "question": "Nenne ein Lied aus einem Disney-Film.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Lass jetzt los",
+          "share": 30,
+          "variants": [
+            "Let It Go"
+          ]
+        },
+        {
+          "text": "Hakuna Matata",
+          "share": 25,
+          "variants": [
+            "Hakuna Matata Lied"
+          ]
+        },
+        {
+          "text": "Probier's mal mit Gemütlichkeit",
+          "share": 15,
+          "variants": [
+            "Gemütlichkeit",
+            "Bare Necessities"
+          ]
+        },
+        {
+          "text": "Kann es wirklich Liebe sein",
+          "share": 10,
+          "variants": [
+            "Can You Feel the Love Tonight"
+          ]
+        },
+        {
+          "text": "Unter dem Meer",
+          "share": 8,
+          "variants": [
+            "Under the Sea"
+          ]
+        },
+        {
+          "text": "Ein Freund wie ich",
+          "share": 4,
+          "variants": [
+            "Friend Like Me"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0102",
+      "question": "Nenne einen deutschen Schlager.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Atemlos",
+          "share": 24,
+          "variants": [
+            "Atemlos durch die Nacht"
+          ]
+        },
+        {
+          "text": "Griechischer Wein",
+          "share": 14,
+          "variants": [
+            "Griechischer Wein Lied"
+          ]
+        },
+        {
+          "text": "Wahnsinn",
+          "share": 12,
+          "variants": [
+            "Hölle Hölle Hölle"
+          ]
+        },
+        {
+          "text": "Bett im Kornfeld",
+          "share": 12,
+          "variants": []
+        },
+        {
+          "text": "Marmor, Stein und Eisen bricht",
+          "share": 10,
+          "variants": [
+            "Marmor Stein und Eisen",
+            "Dam Dam"
+          ]
+        },
+        {
+          "text": "Fiesta Mexicana",
+          "share": 6,
+          "variants": [
+            "Hossa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0103",
+      "question": "Nenne einen Mitmach-Tanz von Partys.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Macarena",
+          "share": 35,
+          "variants": [
+            "Makarena"
+          ]
+        },
+        {
+          "text": "Ententanz",
+          "share": 20,
+          "variants": [
+            "Vogerltanz",
+            "Chicken Dance"
+          ]
+        },
+        {
+          "text": "YMCA",
+          "share": 15,
+          "variants": [
+            "Village People"
+          ]
+        },
+        {
+          "text": "Polonaise",
+          "share": 10,
+          "variants": [
+            "Polonäse"
+          ]
+        },
+        {
+          "text": "Gangnam Style",
+          "share": 8,
+          "variants": [
+            "Gangnam"
+          ]
+        },
+        {
+          "text": "Fliegerlied",
+          "share": 6,
+          "variants": [
+            "Fliegerlied Tanz"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0104",
+      "question": "Nenne eine Fernsehserie mit einem Tier in der Hauptrolle.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Flipper",
+          "share": 30,
+          "variants": [
+            "Flipper der Delfin"
+          ]
+        },
+        {
+          "text": "Lassie",
+          "share": 25,
+          "variants": [
+            "Lassie Serie"
+          ]
+        },
+        {
+          "text": "Kommissar Rex",
+          "share": 15,
+          "variants": [
+            "Rex"
+          ]
+        },
+        {
+          "text": "Unser Charly",
+          "share": 10,
+          "variants": [
+            "Charly"
+          ]
+        },
+        {
+          "text": "Fury",
+          "share": 6,
+          "variants": [
+            "Fury Serie"
+          ]
+        },
+        {
+          "text": "Skippy",
+          "share": 5,
+          "variants": [
+            "Skippy das Buschkänguru"
+          ]
+        },
+        {
+          "text": "Black Beauty",
+          "share": 3,
+          "variants": [
+            "Black Beauty Serie"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0105",
+      "question": "Nenne eine Arztserie.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Grey's Anatomy",
+          "share": 30,
+          "variants": [
+            "Greys"
+          ]
+        },
+        {
+          "text": "Dr. House",
+          "share": 20,
+          "variants": [
+            "House"
+          ]
+        },
+        {
+          "text": "In aller Freundschaft",
+          "share": 15,
+          "variants": [
+            "IaF"
+          ]
+        },
+        {
+          "text": "Emergency Room",
+          "share": 15,
+          "variants": [
+            "ER"
+          ]
+        },
+        {
+          "text": "Scrubs",
+          "share": 8,
+          "variants": [
+            "Scrubs Die Anfänger"
+          ]
+        },
+        {
+          "text": "Die Schwarzwaldklinik",
+          "share": 8,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0106",
+      "question": "Nenne eine deutsche Seifenoper.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "GZSZ",
+          "share": 50,
+          "variants": [
+            "Gute Zeiten, schlechte Zeiten"
+          ]
+        },
+        {
+          "text": "Lindenstraße",
+          "share": 15,
+          "variants": [
+            "Lindenstrasse Serie"
+          ]
+        },
+        {
+          "text": "Verbotene Liebe",
+          "share": 10,
+          "variants": [
+            "VL"
+          ]
+        },
+        {
+          "text": "Unter uns",
+          "share": 8,
+          "variants": [
+            "Unter Uns Serie"
+          ]
+        },
+        {
+          "text": "Sturm der Liebe",
+          "share": 6,
+          "variants": [
+            "Sturm"
+          ]
+        },
+        {
+          "text": "Rote Rosen",
+          "share": 5,
+          "variants": [
+            "Rosen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0107",
+      "question": "Nenne eine Science-Fiction-Serie.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Star Trek",
+          "share": 45,
+          "variants": [
+            "Raumschiff Enterprise",
+            "Enterprise"
+          ]
+        },
+        {
+          "text": "Akte X",
+          "share": 12,
+          "variants": [
+            "X-Files"
+          ]
+        },
+        {
+          "text": "Doctor Who",
+          "share": 10,
+          "variants": [
+            "Dr. Who"
+          ]
+        },
+        {
+          "text": "Stranger Things",
+          "share": 8,
+          "variants": [
+            "Stranger"
+          ]
+        },
+        {
+          "text": "Raumpatrouille Orion",
+          "share": 5,
+          "variants": [
+            "Orion"
+          ]
+        },
+        {
+          "text": "Battlestar Galactica",
+          "share": 4,
+          "variants": [
+            "Galactica"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0108",
+      "question": "Nenne eine Figur aus „Star Trek“.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Spock",
+          "share": 45,
+          "variants": [
+            "Mr. Spock"
+          ]
+        },
+        {
+          "text": "Captain Kirk",
+          "share": 25,
+          "variants": [
+            "Kirk",
+            "James T. Kirk"
+          ]
+        },
+        {
+          "text": "Picard",
+          "share": 12,
+          "variants": [
+            "Jean-Luc Picard"
+          ]
+        },
+        {
+          "text": "Scotty",
+          "share": 6,
+          "variants": [
+            "Scotty beam me up"
+          ]
+        },
+        {
+          "text": "Data",
+          "share": 6,
+          "variants": [
+            "Commander Data"
+          ]
+        },
+        {
+          "text": "Worf",
+          "share": 3,
+          "variants": [
+            "Klingone"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0109",
+      "question": "Nenne ein Raumschiff aus Film oder Serie.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Enterprise",
+          "share": 50,
+          "variants": [
+            "USS Enterprise"
+          ]
+        },
+        {
+          "text": "Millennium Falke",
+          "share": 20,
+          "variants": [
+            "Millennium Falcon",
+            "Rasender Falke"
+          ]
+        },
+        {
+          "text": "Todesstern",
+          "share": 10,
+          "variants": [
+            "Death Star"
+          ]
+        },
+        {
+          "text": "Orion",
+          "share": 5,
+          "variants": [
+            "Raumschiff Orion"
+          ]
+        },
+        {
+          "text": "Galactica",
+          "share": 3,
+          "variants": [
+            "Battlestar"
+          ]
+        },
+        {
+          "text": "Serenity",
+          "share": 2,
+          "variants": [
+            "Firefly"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0110",
+      "question": "Nenne eine Figur aus dem Abendgruß des Sandmännchens.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Pittiplatsch",
+          "share": 30,
+          "variants": [
+            "Pitti"
+          ]
+        },
+        {
+          "text": "Schnatterinchen",
+          "share": 20,
+          "variants": [
+            "Schnatterinchen Ente"
+          ]
+        },
+        {
+          "text": "Herr Fuchs",
+          "share": 15,
+          "variants": [
+            "Fuchs"
+          ]
+        },
+        {
+          "text": "Frau Elster",
+          "share": 12,
+          "variants": [
+            "Elster"
+          ]
+        },
+        {
+          "text": "Moppi",
+          "share": 10,
+          "variants": [
+            "Hund Moppi"
+          ]
+        },
+        {
+          "text": "Sandmann",
+          "share": 8,
+          "variants": [
+            "Sandmännchen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0111",
+      "question": "Nenne eine Figur aus „Toy Story“.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Woody",
+          "share": 50,
+          "variants": [
+            "Sheriff Woody"
+          ]
+        },
+        {
+          "text": "Buzz Lightyear",
+          "share": 35,
+          "variants": [
+            "Buzz"
+          ]
+        },
+        {
+          "text": "Mr. Potato Head",
+          "share": 5,
+          "variants": [
+            "Mister Kartoffelkopf",
+            "Potato Head"
+          ]
+        },
+        {
+          "text": "Rex",
+          "share": 4,
+          "variants": [
+            "Dino Rex"
+          ]
+        },
+        {
+          "text": "Jessie",
+          "share": 3,
+          "variants": [
+            "Cowgirl Jessie"
+          ]
+        },
+        {
+          "text": "Slinky",
+          "share": 2,
+          "variants": [
+            "Slinky Hund"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0112",
+      "question": "Nenne eine Figur aus „Ice Age“.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Sid",
+          "share": 40,
+          "variants": [
+            "Faultier"
+          ]
+        },
+        {
+          "text": "Scrat",
+          "share": 25,
+          "variants": [
+            "Eichhörnchen"
+          ]
+        },
+        {
+          "text": "Manni",
+          "share": 20,
+          "variants": [
+            "Mammut",
+            "Manny"
+          ]
+        },
+        {
+          "text": "Diego",
+          "share": 12,
+          "variants": [
+            "Säbelzahntiger"
+          ]
+        },
+        {
+          "text": "Ellie",
+          "share": 3,
+          "variants": [
+            "Elli"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0113",
+      "question": "Nenne einen Animationsfilm von DreamWorks.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Shrek",
+          "share": 50,
+          "variants": [
+            "Shrek 2"
+          ]
+        },
+        {
+          "text": "Madagascar",
+          "share": 20,
+          "variants": [
+            "Madagaskar"
+          ]
+        },
+        {
+          "text": "Kung Fu Panda",
+          "share": 12,
+          "variants": [
+            "Kung Fu Panda 2"
+          ]
+        },
+        {
+          "text": "Drachenzähmen leicht gemacht",
+          "share": 8,
+          "variants": [
+            "How to Train Your Dragon",
+            "Ohnezahn"
+          ]
+        },
+        {
+          "text": "Prinz von Ägypten",
+          "share": 3,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0114",
+      "question": "Nenne eine Figur aus „Ich – Einfach unverbesserlich“.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Minions",
+          "share": 50,
+          "variants": [
+            "Minion",
+            "Kevin",
+            "Bob",
+            "Stuart"
+          ]
+        },
+        {
+          "text": "Gru",
+          "share": 40,
+          "variants": [
+            "Felonious Gru"
+          ]
+        },
+        {
+          "text": "Agnes",
+          "share": 5,
+          "variants": [
+            "Agnes Gru"
+          ]
+        },
+        {
+          "text": "Dr. Nefario",
+          "share": 3,
+          "variants": [
+            "Nefario"
+          ]
+        },
+        {
+          "text": "Vector",
+          "share": 2,
+          "variants": [
+            "Victor"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0115",
+      "question": "Nenne eine blaue Figur aus Zeichentrick oder Fernsehen.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Schlümpfe",
+          "share": 40,
+          "variants": [
+            "Schlumpf",
+            "Papa Schlumpf"
+          ]
+        },
+        {
+          "text": "Dschinni",
+          "share": 15,
+          "variants": [
+            "Genie"
+          ]
+        },
+        {
+          "text": "Stitch",
+          "share": 15,
+          "variants": [
+            "Lilo und Stitch"
+          ]
+        },
+        {
+          "text": "Krümelmonster",
+          "share": 12,
+          "variants": [
+            "Krümel"
+          ]
+        },
+        {
+          "text": "Sonic",
+          "share": 8,
+          "variants": [
+            "Sonic the Hedgehog"
+          ]
+        },
+        {
+          "text": "Grobi",
+          "share": 4,
+          "variants": [
+            "Grover"
+          ]
+        },
+        {
+          "text": "Dorie",
+          "share": 4,
+          "variants": [
+            "Dory"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0116",
+      "question": "Nenne eine gelbe Figur aus Zeichentrick oder Spiel.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "SpongeBob",
+          "share": 26,
+          "variants": [
+            "Spongebob Schwammkopf"
+          ]
+        },
+        {
+          "text": "Pikachu",
+          "share": 24,
+          "variants": [
+            "Pika"
+          ]
+        },
+        {
+          "text": "Die Simpsons",
+          "share": 20,
+          "variants": [
+            "Homer Simpson",
+            "Bart Simpson"
+          ]
+        },
+        {
+          "text": "Tweety",
+          "share": 12,
+          "variants": [
+            "Tweetie"
+          ]
+        },
+        {
+          "text": "Minions",
+          "share": 10,
+          "variants": [
+            "Minion"
+          ]
+        },
+        {
+          "text": "Pac-Man",
+          "share": 4,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0117",
+      "question": "Nenne eine grüne Figur aus Film oder Fernsehen.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Shrek",
+          "share": 35,
+          "variants": [
+            "Oger"
+          ]
+        },
+        {
+          "text": "Hulk",
+          "share": 25,
+          "variants": [
+            "Der unglaubliche Hulk"
+          ]
+        },
+        {
+          "text": "Kermit",
+          "share": 15,
+          "variants": [
+            "Kermit der Frosch"
+          ]
+        },
+        {
+          "text": "Grinch",
+          "share": 12,
+          "variants": []
+        },
+        {
+          "text": "Yoda",
+          "share": 6,
+          "variants": [
+            "Meister Yoda"
+          ]
+        },
+        {
+          "text": "Oscar",
+          "share": 3,
+          "variants": [
+            "Oscar aus der Mülltonne"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0118",
+      "question": "Nenne eine Figur mit roten Haaren.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Pippi Langstrumpf",
+          "share": 45,
+          "variants": [
+            "Pippi"
+          ]
+        },
+        {
+          "text": "Arielle",
+          "share": 25,
+          "variants": [
+            "Ariel",
+            "Meerjungfrau"
+          ]
+        },
+        {
+          "text": "Pumuckl",
+          "share": 15,
+          "variants": [
+            "Kobold"
+          ]
+        },
+        {
+          "text": "Ron Weasley",
+          "share": 6,
+          "variants": [
+            "Ron",
+            "Weasley"
+          ]
+        },
+        {
+          "text": "Merida",
+          "share": 4,
+          "variants": [
+            "Merida legende der Highlands"
+          ]
+        },
+        {
+          "text": "Anne",
+          "share": 3,
+          "variants": [
+            "Anne auf Green Gables"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0119",
+      "question": "Nenne eine Figur, die einen Umhang trägt.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Superman",
+          "share": 35,
+          "variants": [
+            "Supermann"
+          ]
+        },
+        {
+          "text": "Batman",
+          "share": 30,
+          "variants": [
+            "Bruce Wayne"
+          ]
+        },
+        {
+          "text": "Dracula",
+          "share": 15,
+          "variants": [
+            "Graf Dracula",
+            "Vampir"
+          ]
+        },
+        {
+          "text": "Rotkäppchen",
+          "share": 6,
+          "variants": [
+            "Rotkäppchen Umhang"
+          ]
+        },
+        {
+          "text": "Zorro",
+          "share": 6,
+          "variants": [
+            "Don Diego"
+          ]
+        },
+        {
+          "text": "Harry Potter",
+          "share": 4,
+          "variants": [
+            "Harry"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0120",
+      "question": "Nenne eine Figur, die eine Maske trägt.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Zorro",
+          "share": 35,
+          "variants": [
+            "Don Diego de la Vega"
+          ]
+        },
+        {
+          "text": "Batman",
+          "share": 20,
+          "variants": [
+            "Bruce Wayne"
+          ]
+        },
+        {
+          "text": "Spider-Man",
+          "share": 15,
+          "variants": [
+            "Spinnenmann"
+          ]
+        },
+        {
+          "text": "Darth Vader",
+          "share": 10,
+          "variants": [
+            "Vader"
+          ]
+        },
+        {
+          "text": "Phantom der Oper",
+          "share": 6,
+          "variants": [
+            "Phantom"
+          ]
+        },
+        {
+          "text": "Panzerknacker",
+          "share": 6,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0121",
+      "question": "Nenne einen Ritter aus Sage, Buch oder Film.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "König Artus",
+          "share": 30,
+          "variants": [
+            "Artus",
+            "King Arthur",
+            "Arthur"
+          ]
+        },
+        {
+          "text": "Lancelot",
+          "share": 20,
+          "variants": [
+            "Sir Lancelot"
+          ]
+        },
+        {
+          "text": "Don Quijote",
+          "share": 12,
+          "variants": [
+            "Don Quixote"
+          ]
+        },
+        {
+          "text": "Ritter Rost",
+          "share": 12,
+          "variants": [
+            "Rost"
+          ]
+        },
+        {
+          "text": "Prinz Eisenherz",
+          "share": 10,
+          "variants": [
+            "Eisenherz"
+          ]
+        },
+        {
+          "text": "Ivanhoe",
+          "share": 5,
+          "variants": [
+            "Ivanhoe Film"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0122",
+      "question": "Nenne eine Figur aus den „Peanuts“.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Snoopy",
+          "share": 50,
+          "variants": [
+            "Snoopi"
+          ]
+        },
+        {
+          "text": "Charlie Brown",
+          "share": 30,
+          "variants": [
+            "Charlie"
+          ]
+        },
+        {
+          "text": "Woodstock",
+          "share": 8,
+          "variants": [
+            "Vogel Woodstock"
+          ]
+        },
+        {
+          "text": "Linus",
+          "share": 6,
+          "variants": [
+            "Linus van Pelt"
+          ]
+        },
+        {
+          "text": "Lucy",
+          "share": 4,
+          "variants": [
+            "Lucy van Pelt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0123",
+      "question": "Nenne eine Figur aus „Scooby-Doo“.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Scooby-Doo",
+          "share": 45,
+          "variants": [
+            "Scooby"
+          ]
+        },
+        {
+          "text": "Shaggy",
+          "share": 30,
+          "variants": [
+            "Zottel"
+          ]
+        },
+        {
+          "text": "Velma",
+          "share": 10,
+          "variants": [
+            "Vroni"
+          ]
+        },
+        {
+          "text": "Fred",
+          "share": 6,
+          "variants": [
+            "Fred Jones"
+          ]
+        },
+        {
+          "text": "Daphne",
+          "share": 6,
+          "variants": [
+            "Daphne Blake"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0124",
+      "question": "Nenne ein berühmtes Auto aus Film oder Fernsehen.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "K.I.T.T.",
+          "share": 30,
+          "variants": [
+            "Knight Rider"
+          ]
+        },
+        {
+          "text": "Herbie",
+          "share": 25,
+          "variants": [
+            "Ein toller Käfer"
+          ]
+        },
+        {
+          "text": "DeLorean",
+          "share": 20,
+          "variants": [
+            "Zeitmaschine",
+            "Delorean DMC"
+          ]
+        },
+        {
+          "text": "Batmobil",
+          "share": 12,
+          "variants": [
+            "Batmobile"
+          ]
+        },
+        {
+          "text": "Lightning McQueen",
+          "share": 8,
+          "variants": [
+            "McQueen"
+          ]
+        },
+        {
+          "text": "General Lee",
+          "share": 3,
+          "variants": [
+            "Ein Duke kommt selten allein"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0125",
+      "question": "Nenne eine Zeichentrick-Familie.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Die Simpsons",
+          "share": 60,
+          "variants": [
+            "Familie Simpson"
+          ]
+        },
+        {
+          "text": "Familie Feuerstein",
+          "share": 20,
+          "variants": [
+            "Die Feuersteins",
+            "Flintstones"
+          ]
+        },
+        {
+          "text": "Die Griffins",
+          "share": 10,
+          "variants": [
+            "Family Guy"
+          ]
+        },
+        {
+          "text": "Die Unglaublichen",
+          "share": 5,
+          "variants": [
+            "Incredibles"
+          ]
+        },
+        {
+          "text": "Die Jetsons",
+          "share": 3,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0126",
+      "question": "Nenne einen Gegenstand aus „Harry Potter“.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Zauberstab",
+          "share": 45,
+          "variants": [
+            "Zauberstäbe",
+            "Elderstab"
+          ]
+        },
+        {
+          "text": "Besen",
+          "share": 15,
+          "variants": [
+            "Nimbus 2000",
+            "Feuerblitz"
+          ]
+        },
+        {
+          "text": "Tarnumhang",
+          "share": 12,
+          "variants": [
+            "Umhang"
+          ]
+        },
+        {
+          "text": "Sprechender Hut",
+          "share": 10,
+          "variants": [
+            "Hut"
+          ]
+        },
+        {
+          "text": "Schnatz",
+          "share": 6,
+          "variants": [
+            "Goldener Schnatz"
+          ]
+        },
+        {
+          "text": "Brille",
+          "share": 6,
+          "variants": [
+            "Harrys Brille"
+          ]
+        },
+        {
+          "text": "Karte des Rumtreibers",
+          "share": 4,
+          "variants": [
+            "Rumtreiberkarte",
+            "Karte"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0127",
+      "question": "Nenne eine Figur aus „Asterix“.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Asterix",
+          "share": 35,
+          "variants": [
+            "Asterix der Gallier"
+          ]
+        },
+        {
+          "text": "Obelix",
+          "share": 30,
+          "variants": [
+            "Obelix der Hinkelsteinlieferant"
+          ]
+        },
+        {
+          "text": "Idefix",
+          "share": 12,
+          "variants": [
+            "Hund"
+          ]
+        },
+        {
+          "text": "Miraculix",
+          "share": 10,
+          "variants": [
+            "Druide",
+            "Getafix"
+          ]
+        },
+        {
+          "text": "Majestix",
+          "share": 5,
+          "variants": [
+            "Häuptling"
+          ]
+        },
+        {
+          "text": "Troubadix",
+          "share": 5,
+          "variants": [
+            "Barde"
+          ]
+        },
+        {
+          "text": "Cäsar",
+          "share": 3,
+          "variants": [
+            "Julius Cäsar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0128",
+      "question": "Nenne einen Song der Beatles.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Yesterday",
+          "share": 35,
+          "variants": [
+            "Yesterday Beatles"
+          ]
+        },
+        {
+          "text": "Let It Be",
+          "share": 20,
+          "variants": [
+            "Let it be Beatles"
+          ]
+        },
+        {
+          "text": "Yellow Submarine",
+          "share": 15,
+          "variants": [
+            "Submarine"
+          ]
+        },
+        {
+          "text": "Hey Jude",
+          "share": 12,
+          "variants": [
+            "Jude"
+          ]
+        },
+        {
+          "text": "Help!",
+          "share": 6,
+          "variants": [
+            "Help Beatles"
+          ]
+        },
+        {
+          "text": "All You Need Is Love",
+          "share": 4,
+          "variants": [
+            "All you need"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0129",
+      "question": "Nenne einen Song von Queen.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Bohemian Rhapsody",
+          "share": 40,
+          "variants": [
+            "Bohemian"
+          ]
+        },
+        {
+          "text": "We Will Rock You",
+          "share": 30,
+          "variants": [
+            "Will Rock You"
+          ]
+        },
+        {
+          "text": "We Are the Champions",
+          "share": 18,
+          "variants": [
+            "Champions"
+          ]
+        },
+        {
+          "text": "Don't Stop Me Now",
+          "share": 5,
+          "variants": [
+            "Don't Stop"
+          ]
+        },
+        {
+          "text": "Another One Bites the Dust",
+          "share": 4,
+          "variants": [
+            "Another One"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0130",
+      "question": "Nenne etwas aus der Schulzeit, das es heute kaum noch gibt.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Overheadprojektor",
+          "share": 30,
+          "variants": [
+            "Tageslichtprojektor",
+            "Polylux",
+            "Folien"
+          ]
+        },
+        {
+          "text": "Kreidetafel",
+          "share": 25,
+          "variants": [
+            "Tafel",
+            "Kreide"
+          ]
+        },
+        {
+          "text": "Diaprojektor",
+          "share": 8,
+          "variants": [
+            "Dias"
+          ]
+        },
+        {
+          "text": "Poesiealbum",
+          "share": 8,
+          "variants": [
+            "Freundebuch"
+          ]
+        },
+        {
+          "text": "Kassettenrekorder",
+          "share": 6,
+          "variants": [
+            "Kassettenspieler"
+          ]
+        },
+        {
+          "text": "Matrizen",
+          "share": 4,
+          "variants": [
+            "Matrizendrucker"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0131",
+      "question": "Nenne eine Superhelden-Gruppe.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Avengers",
+          "share": 35,
+          "variants": [
+            "Die Rächer"
+          ]
+        },
+        {
+          "text": "X-Men",
+          "share": 28,
+          "variants": []
+        },
+        {
+          "text": "Justice League",
+          "share": 12,
+          "variants": [
+            "Gerechtigkeitsliga"
+          ]
+        },
+        {
+          "text": "Fantastic Four",
+          "share": 10,
+          "variants": [
+            "Die Fantastischen Vier"
+          ]
+        },
+        {
+          "text": "Ninja Turtles",
+          "share": 8,
+          "variants": [
+            "Teenage Mutant Ninja Turtles",
+            "Turtles"
+          ]
+        },
+        {
+          "text": "Power Rangers",
+          "share": 5,
+          "variants": [
+            "Rangers"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0132",
+      "question": "Womit hat man in den 80ern Musik gehört?",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Walkman",
+          "share": 35,
+          "variants": [
+            "Sony Walkman"
+          ]
+        },
+        {
+          "text": "Kassettenrekorder",
+          "share": 28,
+          "variants": [
+            "Kassette",
+            "Tapedeck"
+          ]
+        },
+        {
+          "text": "Plattenspieler",
+          "share": 22,
+          "variants": [
+            "Schallplatte",
+            "Platten"
+          ]
+        },
+        {
+          "text": "Radio",
+          "share": 8,
+          "variants": [
+            "Radiowecker"
+          ]
+        },
+        {
+          "text": "Ghettoblaster",
+          "share": 5,
+          "variants": [
+            "Boombox"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0133",
+      "question": "Nenne ein Tier, das in Fabeln vorkommt.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Fuchs",
+          "share": 35,
+          "variants": [
+            "Füchse",
+            "Reineke Fuchs"
+          ]
+        },
+        {
+          "text": "Rabe",
+          "share": 20,
+          "variants": [
+            "Krähe"
+          ]
+        },
+        {
+          "text": "Löwe",
+          "share": 12,
+          "variants": [
+            "Löwen"
+          ]
+        },
+        {
+          "text": "Wolf",
+          "share": 10,
+          "variants": [
+            "Wölfe"
+          ]
+        },
+        {
+          "text": "Hase",
+          "share": 8,
+          "variants": [
+            "Hasen"
+          ]
+        },
+        {
+          "text": "Schildkröte",
+          "share": 6,
+          "variants": []
+        },
+        {
+          "text": "Maus",
+          "share": 4,
+          "variants": [
+            "Mäuse"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0134",
+      "question": "Nenne einen Tierfilm von Disney.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "König der Löwen",
+          "share": 30,
+          "variants": [
+            "Lion King"
+          ]
+        },
+        {
+          "text": "Bambi",
+          "share": 25,
+          "variants": [
+            "Bambi Film"
+          ]
+        },
+        {
+          "text": "Das Dschungelbuch",
+          "share": 12,
+          "variants": []
+        },
+        {
+          "text": "Dumbo",
+          "share": 12,
+          "variants": [
+            "Dumbo Film"
+          ]
+        },
+        {
+          "text": "Susi und Strolch",
+          "share": 8,
+          "variants": [
+            "Susi & Strolch"
+          ]
+        },
+        {
+          "text": "101 Dalmatiner",
+          "share": 8,
+          "variants": [
+            "Dalmatiner"
+          ]
+        },
+        {
+          "text": "Robin Hood",
+          "share": 3,
+          "variants": [
+            "Robin Hood Disney"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0135",
+      "question": "Nenne eine Figur aus „Die Schöne und das Biest“.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Belle",
+          "share": 35,
+          "variants": [
+            "Die Schöne",
+            "Bella"
+          ]
+        },
+        {
+          "text": "Biest",
+          "share": 35,
+          "variants": [
+            "Prinz"
+          ]
+        },
+        {
+          "text": "Gaston",
+          "share": 10,
+          "variants": [
+            "Gaston der Jäger"
+          ]
+        },
+        {
+          "text": "Lumière",
+          "share": 8,
+          "variants": [
+            "Kerzenständer",
+            "Herr von Unruh"
+          ]
+        },
+        {
+          "text": "Madame Pottine",
+          "share": 6,
+          "variants": [
+            "Teekanne",
+            "Mrs. Potts"
+          ]
+        },
+        {
+          "text": "Tassilo",
+          "share": 3,
+          "variants": [
+            "Tasse",
+            "Chip"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0136",
+      "question": "Nenne eine Figur, die fliegen kann, ohne Flugzeug.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Superman",
+          "share": 24,
+          "variants": [
+            "Supermann"
+          ]
+        },
+        {
+          "text": "Peter Pan",
+          "share": 20,
+          "variants": [
+            "Peter"
+          ]
+        },
+        {
+          "text": "Mary Poppins",
+          "share": 12,
+          "variants": [
+            "Poppins"
+          ]
+        },
+        {
+          "text": "Harry Potter",
+          "share": 10,
+          "variants": [
+            "Harry"
+          ]
+        },
+        {
+          "text": "Tinker Bell",
+          "share": 8,
+          "variants": [
+            "Glöckchen"
+          ]
+        },
+        {
+          "text": "Biene Maja",
+          "share": 8,
+          "variants": [
+            "Maja"
+          ]
+        },
+        {
+          "text": "Dumbo",
+          "share": 7,
+          "variants": [
+            "Fliegender Elefant"
+          ]
+        },
+        {
+          "text": "Nils Holgersson",
+          "share": 5,
+          "variants": [
+            "Nils"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0137",
+      "question": "Nenne eine Kindersendung mit Spielen oder Quiz.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "1, 2 oder 3",
+          "share": 50,
+          "variants": [
+            "Eins zwei oder drei",
+            "123"
+          ]
+        },
+        {
+          "text": "Tigerenten Club",
+          "share": 18,
+          "variants": [
+            "Tigerente"
+          ]
+        },
+        {
+          "text": "Disney Club",
+          "share": 12,
+          "variants": []
+        },
+        {
+          "text": "Hugo",
+          "share": 6,
+          "variants": [
+            "Hugo der Troll"
+          ]
+        },
+        {
+          "text": "Klack",
+          "share": 4,
+          "variants": [
+            "Klack Sendung"
+          ]
+        },
+        {
+          "text": "Kinderquatsch",
+          "share": 3,
+          "variants": [
+            "Kinderquatsch mit Michael"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0138",
+      "question": "Welche Märchenfigur wird durch einen Kuss erlöst?",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Froschkönig",
+          "share": 40,
+          "variants": [
+            "Frosch"
+          ]
+        },
+        {
+          "text": "Dornröschen",
+          "share": 30,
+          "variants": [
+            "Sleeping Beauty"
+          ]
+        },
+        {
+          "text": "Schneewittchen",
+          "share": 20,
+          "variants": [
+            "Snow White"
+          ]
+        },
+        {
+          "text": "Biest",
+          "share": 5,
+          "variants": []
+        },
+        {
+          "text": "Fiona",
+          "share": 2,
+          "variants": [
+            "Prinzessin Fiona"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0139",
+      "question": "Nenne einen deutschen Kinderfilm.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Die wilden Kerle",
+          "share": 20,
+          "variants": [
+            "Wilde Kerle"
+          ]
+        },
+        {
+          "text": "Bibi & Tina",
+          "share": 15,
+          "variants": [
+            "Bibi und Tina"
+          ]
+        },
+        {
+          "text": "Das Sams",
+          "share": 12,
+          "variants": []
+        },
+        {
+          "text": "Emil und die Detektive",
+          "share": 10,
+          "variants": [
+            "Emil"
+          ]
+        },
+        {
+          "text": "Die Vorstadtkrokodile",
+          "share": 10,
+          "variants": []
+        },
+        {
+          "text": "Das fliegende Klassenzimmer",
+          "share": 10,
+          "variants": [
+            "Fliegendes Klassenzimmer"
+          ]
+        },
+        {
+          "text": "Hände weg von Mississippi",
+          "share": 5,
+          "variants": [
+            "Mississippi"
+          ]
+        },
+        {
+          "text": "Pünktchen und Anton",
+          "share": 5,
+          "variants": [
+            "Pünktchen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0140",
+      "question": "Was braucht ein Zauberer für seine Zaubershow?",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Zylinder",
+          "share": 35,
+          "variants": [
+            "Hut",
+            "Zauberhut"
+          ]
+        },
+        {
+          "text": "Zauberstab",
+          "share": 30,
+          "variants": [
+            "Stab"
+          ]
+        },
+        {
+          "text": "Spielkarten",
+          "share": 15,
+          "variants": [
+            "Karten",
+            "Kartentricks"
+          ]
+        },
+        {
+          "text": "Kaninchen",
+          "share": 10,
+          "variants": [
+            "Hase",
+            "Weißes Kaninchen"
+          ]
+        },
+        {
+          "text": "Umhang",
+          "share": 5,
+          "variants": [
+            "Cape"
+          ]
+        },
+        {
+          "text": "Tuch",
+          "share": 3,
+          "variants": [
+            "Tücher"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0141",
+      "question": "Nenne eine Figur aus „Schneewittchen“, aber nicht Schneewittchen.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Böse Königin",
+          "share": 35,
+          "variants": [
+            "Königin",
+            "Stiefmutter",
+            "Hexe"
+          ]
+        },
+        {
+          "text": "Sieben Zwerge",
+          "share": 30,
+          "variants": [
+            "Zwerge",
+            "Zwerg",
+            "Seppl",
+            "Brummbär"
+          ]
+        },
+        {
+          "text": "Spiegel",
+          "share": 10,
+          "variants": [
+            "Zauberspiegel"
+          ]
+        },
+        {
+          "text": "Prinz",
+          "share": 10,
+          "variants": [
+            "Königssohn"
+          ]
+        },
+        {
+          "text": "Jäger",
+          "share": 8,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0143",
+      "question": "Was stand als Kind ganz oben auf deinem Wunschzettel?",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Lego",
+          "share": 22,
+          "variants": [
+            "Legosteine",
+            "Lego-Set"
+          ]
+        },
+        {
+          "text": "Puppe",
+          "share": 14,
+          "variants": [
+            "Barbie",
+            "Babypuppe"
+          ]
+        },
+        {
+          "text": "Spielkonsole",
+          "share": 12,
+          "variants": [
+            "Gameboy",
+            "Playstation",
+            "Nintendo"
+          ]
+        },
+        {
+          "text": "Fahrrad",
+          "share": 12,
+          "variants": [
+            "Rad",
+            "BMX"
+          ]
+        },
+        {
+          "text": "Playmobil",
+          "share": 10,
+          "variants": [
+            "Playmo"
+          ]
+        },
+        {
+          "text": "Ferngesteuertes Auto",
+          "share": 8,
+          "variants": [
+            "RC-Auto",
+            "Ferngesteuertes"
+          ]
+        },
+        {
+          "text": "Haustier",
+          "share": 6,
+          "variants": [
+            "Hund",
+            "Katze",
+            "Pony"
+          ]
+        },
+        {
+          "text": "Kuscheltier",
+          "share": 5,
+          "variants": [
+            "Teddy",
+            "Stofftier"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0144",
+      "question": "Nenne einen Filmtitel mit einer Zahl.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "101 Dalmatiner",
+          "share": 18,
+          "variants": [
+            "Dalmatiner",
+            "Hundertundeins Dalmatiner"
+          ]
+        },
+        {
+          "text": "Drei Haselnüsse",
+          "share": 12,
+          "variants": [
+            "Drei Haselnüsse für Aschenbrödel"
+          ]
+        },
+        {
+          "text": "Ocean's Eleven",
+          "share": 10,
+          "variants": [
+            "Oceans 11"
+          ]
+        },
+        {
+          "text": "300",
+          "share": 10,
+          "variants": [
+            "Dreihundert"
+          ]
+        },
+        {
+          "text": "Sieben",
+          "share": 8,
+          "variants": [
+            "Se7en"
+          ]
+        },
+        {
+          "text": "Die drei Musketiere",
+          "share": 8,
+          "variants": []
+        },
+        {
+          "text": "Odyssee im Weltraum",
+          "share": 6,
+          "variants": [
+            "2001: Odyssee im Weltraum",
+            "2001"
+          ]
+        },
+        {
+          "text": "Fünf Freunde",
+          "share": 5,
+          "variants": [
+            "5 Freunde"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0146",
+      "question": "Nenne eine Figur aus Mythen und Sagen.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Herkules",
+          "share": 18,
+          "variants": [
+            "Herakles",
+            "Hercules"
+          ]
+        },
+        {
+          "text": "Zeus",
+          "share": 15,
+          "variants": [
+            "Göttervater"
+          ]
+        },
+        {
+          "text": "Odysseus",
+          "share": 10,
+          "variants": [
+            "Odyssee"
+          ]
+        },
+        {
+          "text": "Medusa",
+          "share": 10,
+          "variants": [
+            "Gorgo"
+          ]
+        },
+        {
+          "text": "Thor",
+          "share": 8,
+          "variants": [
+            "Donnergott"
+          ]
+        },
+        {
+          "text": "Siegfried",
+          "share": 8,
+          "variants": [
+            "Drachentöter"
+          ]
+        },
+        {
+          "text": "Achilles",
+          "share": 8,
+          "variants": [
+            "Achill"
+          ]
+        },
+        {
+          "text": "Loreley",
+          "share": 5,
+          "variants": [
+            "Lorelei"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0147",
+      "question": "Nenne einen Hit aus den 80ern.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "99 Luftballons",
+          "share": 16,
+          "variants": [
+            "Neunundneunzig Luftballons"
+          ]
+        },
+        {
+          "text": "The Final Countdown",
+          "share": 12,
+          "variants": [
+            "Final Countdown"
+          ]
+        },
+        {
+          "text": "Thriller",
+          "share": 12,
+          "variants": [
+            "Thriller Michael Jackson"
+          ]
+        },
+        {
+          "text": "Take On Me",
+          "share": 10,
+          "variants": [
+            "Take on me A-ha"
+          ]
+        },
+        {
+          "text": "Billie Jean",
+          "share": 10,
+          "variants": [
+            "Billy Jean"
+          ]
+        },
+        {
+          "text": "Major Tom",
+          "share": 8,
+          "variants": [
+            "Völlig losgelöst"
+          ]
+        },
+        {
+          "text": "Da Da Da",
+          "share": 5,
+          "variants": [
+            "Trio Da Da Da"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0148",
+      "question": "Was würdest du dir von einer guten Fee wünschen?",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Geld",
+          "share": 24,
+          "variants": [
+            "Reichtum",
+            "Millionen",
+            "Lottogewinn"
+          ]
+        },
+        {
+          "text": "Gesundheit",
+          "share": 22,
+          "variants": [
+            "Gesund bleiben"
+          ]
+        },
+        {
+          "text": "Glück",
+          "share": 12,
+          "variants": [
+            "Zufriedenheit"
+          ]
+        },
+        {
+          "text": "Liebe",
+          "share": 10,
+          "variants": [
+            "Die große Liebe"
+          ]
+        },
+        {
+          "text": "Weltfrieden",
+          "share": 8,
+          "variants": [
+            "Frieden"
+          ]
+        },
+        {
+          "text": "Mehr Wünsche",
+          "share": 8,
+          "variants": [
+            "Unendlich viele Wünsche",
+            "Unendlich Wünsche"
+          ]
+        },
+        {
+          "text": "Zeit",
+          "share": 5,
+          "variants": [
+            "Mehr Zeit"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0149",
+      "question": "Nenne eine Figur, die immer einen Hut trägt.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Hutmacher",
+          "share": 18,
+          "variants": [
+            "Verrückter Hutmacher",
+            "Mad Hatter"
+          ]
+        },
+        {
+          "text": "Indiana Jones",
+          "share": 16,
+          "variants": [
+            "Indy"
+          ]
+        },
+        {
+          "text": "Lucky Luke",
+          "share": 12,
+          "variants": [
+            "Luke"
+          ]
+        },
+        {
+          "text": "Sherlock Holmes",
+          "share": 10,
+          "variants": [
+            "Sherlock"
+          ]
+        },
+        {
+          "text": "Paddington",
+          "share": 10,
+          "variants": [
+            "Paddington Bär"
+          ]
+        },
+        {
+          "text": "Charlie Chaplin",
+          "share": 6,
+          "variants": [
+            "Chaplin"
+          ]
+        },
+        {
+          "text": "Hexe",
+          "share": 6,
+          "variants": [
+            "Hexen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-mk-0150",
+      "question": "Nenne eine Figur mit einem langen Bart.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Weihnachtsmann",
+          "share": 22,
+          "variants": [
+            "Nikolaus",
+            "Santa Claus"
+          ]
+        },
+        {
+          "text": "Dumbledore",
+          "share": 18,
+          "variants": [
+            "Albus Dumbledore"
+          ]
+        },
+        {
+          "text": "Gandalf",
+          "share": 15,
+          "variants": [
+            "Gandalf der Graue"
+          ]
+        },
+        {
+          "text": "Rübezahl",
+          "share": 8,
+          "variants": [
+            "Berggeist"
+          ]
+        },
+        {
+          "text": "Hagrid",
+          "share": 8,
+          "variants": [
+            "Rubeus Hagrid"
+          ]
+        },
+        {
+          "text": "Zwerg",
+          "share": 6,
+          "variants": [
+            "Gartenzwerg",
+            "Zwerge"
+          ]
+        },
+        {
+          "text": "Merlin",
+          "share": 4,
+          "variants": [
+            "Zauberer Merlin"
+          ]
+        }
+      ]
+    }
+  ]
+}

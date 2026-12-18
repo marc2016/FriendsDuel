@@ -11,6 +11,11 @@ import type {
 import { testRound } from '@/rounds/testRound'
 import { posterRound } from '@/rounds/posterRound'
 import { surveyBoard } from '@/rounds/surveyBoard'
+import { majorityGame } from '@/rounds/majorityGame/majorityGame'
+import { wordRound } from '@/rounds/wordRound/wordRound'
+import { estimationDuel } from '@/rounds/estimationDuel/estimationDuel'
+import { whoAmI } from '@/rounds/whoAmI/whoAmI'
+import { undercover } from '@/rounds/undercover/undercover'
 
 export type RoundSettings = PlaylistEntryView['settings']
 
@@ -46,7 +51,10 @@ export type AvatarCue = {
 
 export type AnswerFieldSettings = {
   placeholder: string
+  /** In a number field: the most digits, without the points between them. */
   maxLength: number
+  /** 'number' asks for a number field: digit keyboard, points between thousands while typing. */
+  kind?: 'text' | 'number'
 }
 
 export const DEFAULT_ANSWER_FIELD: AnswerFieldSettings = {
@@ -67,6 +75,11 @@ export const ROUND_TYPE_BLOCKS: Partial<Record<string, RoundTypeBlocks>> = {
   testRound,
   surveyBoard,
   posterRound,
+  majorityGame,
+  wordRound,
+  estimationDuel,
+  whoAmI,
+  undercover,
 }
 
 export function roundTypeOf(roundTypes: RoundTypeView[], roundType: string) {

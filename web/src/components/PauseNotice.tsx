@@ -16,11 +16,13 @@ export function PauseNotice({ pause, teams }: PauseNoticeProps) {
       role="status"
       className="rounded-lg border border-gold bg-card px-4 py-3 text-center font-semibold text-gold"
     >
-      {missing.length === 0
-        ? 'Das Spiel ist angehalten.'
-        : pause.forMissingTeam
-          ? `Das Spiel ist angehalten, weil ${whoIsMissing}.`
-          : `Das Spiel ist angehalten. ${whoIsMissing}.`}
+      {pause.intro
+        ? 'Die Gäste ziehen ein. Gleich geht es los.'
+        : missing.length === 0
+          ? 'Das Spiel ist angehalten.'
+          : pause.forMissingTeam
+            ? `Das Spiel ist angehalten, weil ${whoIsMissing}.`
+            : `Das Spiel ist angehalten. ${whoIsMissing}.`}
     </p>
   )
 }

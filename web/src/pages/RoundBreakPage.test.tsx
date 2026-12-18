@@ -11,7 +11,7 @@ const roomInRoundBreak: RoomView = {
   phase: 'ROUND_BREAK',
   serverTime: 0,
   maxPlayers: 12,
-  look: 'primetime',
+  look: 'pixel',
   playlist: [
     { roundType: 'testRound', settings: { points: 10 }, multiplier: 1 },
     { roundType: 'testRound', settings: { points: 40 }, multiplier: 1 },
@@ -24,6 +24,7 @@ const roomInRoundBreak: RoomView = {
       defaultSettings: { points: 10 },
       settingsChoices: null,
       offered: true,
+      notOfferedReason: null,
     },
   ],
   teams: [
@@ -160,7 +161,15 @@ describe('RoundBreakPage', () => {
   it('tells every player that the game is paused and takes no ready declaration meanwhile', () => {
     renderRoundBreak({
       room: seenBy(
-        withMatch({ pause: { since: 0, missingTeams: [], forMissingTeam: false } }),
+        withMatch({
+          pause: {
+            since: 0,
+            missingTeams: [],
+            forMissingTeam: false,
+            intro: false,
+            introEndsAt: null,
+          },
+        }),
         'Anna',
       ),
     })

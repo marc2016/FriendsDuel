@@ -28,12 +28,32 @@ Das System SHALL jedem Besucher erlauben, ohne Konto einen neuen Raum zu eröffn
 - **AND** Teilnehmer, Playlist und Punktestand des einen sind im anderen nicht sichtbar
 
 ### Requirement: Raum-Code und Einladungslink
-Das System SHALL jedem Raum einen eindeutigen, kurzen Code geben, der sich gut abtippen lässt, und einen Einladungslink, der diesen Code enthält. Code und Link SHALL für alle Teilnehmer des Raums sichtbar sein. Der Code SHALL unabhängig von Groß- und Kleinschreibung gelten.
+Das System SHALL jedem Raum einen eindeutigen, kurzen Code geben, der sich gut abtippen lässt, und einen Einladungslink, der diesen Code enthält. Code und Link SHALL für alle Teilnehmer des Raums sichtbar sein. Der Code SHALL unabhängig von Groß- und Kleinschreibung gelten. Solange der Raum eines geöffneten Einladungslinks gesucht wird, SHALL das Gerät einen Wartezustand mit dem Code und ohne Eingabefelder zeigen und MUST NOT die Startseite zeigen.
 
 #### Scenario: Beitritt über den Link
 - **GIVEN** ein Raum besteht
 - **WHEN** jemand den Einladungslink dieses Raums öffnet
 - **THEN** sieht er die Beitrittsseite genau dieses Raums, ohne den Code eintippen zu müssen
+
+#### Scenario: Wartezustand statt Startseite beim Einladungslink
+- **GIVEN** ein Raum mit dem Code „K7PQM“ besteht
+- **AND** die Antwort des Servers auf die Suche nach dem Raum ist noch unterwegs
+- **WHEN** jemand den Einladungslink `/r/K7PQM` öffnet
+- **THEN** sieht er „Verbinde mit Raum K7PQM …“ ohne Eingabefelder
+- **AND** zu keinem Zeitpunkt erscheinen „Mit Code beitreten“, „Raum eröffnen“ oder das Feld „Spitzname“ der Startseite
+- **AND** sobald der Server den Raum bestätigt, erscheint die Beitrittsseite des Raums mit leerem Spitznamen oder dem gespeicherten Spitznamen des angemeldeten Kontos
+
+#### Scenario: Sofort getippter Spitzname geht nicht verloren
+- **GIVEN** jemand hat den Einladungslink eines bestehenden Raums auf einem Handy mit langsamer Verbindung geöffnet
+- **WHEN** er zu tippen beginnt, sobald etwas zu sehen ist, „Marc“ als Spitzname eingibt, ein Team wählt und beitritt
+- **THEN** ist er als „Marc“ Spieler in diesem Raum
+- **BUT** er erhält nicht die Meldung „Der Spitzname muss 2 bis 20 Zeichen lang sein.“
+
+#### Scenario: Getippter Spitzname übersteht eine kurz abgerissene Verbindung
+- **GIVEN** jemand ist über den Einladungslink auf der Beitrittsseite und hat „Marc“ als Spitznamen getippt
+- **WHEN** die Verbindung abreißt und sich von selbst wieder aufbaut
+- **THEN** bleibt die Beitrittsseite mit „Marc“ stehen
+- **BUT** der Wartezustand erscheint nicht erneut
 
 #### Scenario: Beitritt über den Code
 - **GIVEN** ein Raum besteht
@@ -50,6 +70,18 @@ Das System SHALL jedem Raum einen eindeutigen, kurzen Code geben, der sich gut a
 - **WHEN** jemand diesen Code eingibt oder einen Link mit diesem Code öffnet
 - **THEN** erhält er eine verständliche Meldung, dass der Raum nicht existiert
 - **AND** er kann einen anderen Code eingeben oder selbst einen Raum eröffnen
+
+#### Scenario: Startseite nach unbekanntem Einladungslink bleibt stehen
+- **GIVEN** jemand hat einen Einladungslink zu einem Code geöffnet, zu dem es keinen Raum gibt, und sieht die Startseite mit der Meldung, dass es den Raum nicht gibt
+- **WHEN** er auf der Startseite zu tippen beginnt und die Verbindung kurz abreißt und sich wieder aufbaut
+- **THEN** bleibt die Startseite mit seiner Eingabe stehen
+- **AND** die Adresse ist die der Startseite, nicht mehr die des Einladungslinks
+
+#### Scenario: Einladungslink auf einem Gerät mit eigenem Platz
+- **GIVEN** ein Spieler sitzt in einem Raum
+- **WHEN** er auf demselben Gerät den Einladungslink dieses Raums öffnet
+- **THEN** sitzt er ohne erneute Eingabe wieder auf seinem Platz
+- **BUT** weder Startseite noch Beitrittsseite erscheinen dazwischen
 
 ### Requirement: Als Spieler beitreten
 Das System SHALL einem Besucher erlauben, einem bestehenden Raum mit einem Spitznamen als Spieler beizutreten. Der Spitzname MUST ohne Leerzeichen am Anfang und Ende 2 bis 20 Zeichen lang und im Raum eindeutig sein. Beim Vergleich SHALL Groß- und Kleinschreibung unberücksichtigt bleiben.
@@ -300,3 +332,35 @@ Das System SHALL dem Raum-Admin erlauben, die Rolle Raum-Admin in jeder Phase an
 - **WHEN** der frühere Raum-Admin die Verbindung verliert und zurückkehrt
 - **THEN** sitzt er wieder auf seinem Platz als gewöhnlicher Spieler
 - **BUT** die Rolle Raum-Admin bleibt beim neuen Inhaber
+
+### Requirement: Suche ohne Raum-Code
+Das System SHALL bei einer Suche nach einem Raum, deren Raum-Code leer ist oder nur aus Leerzeichen besteht, die Meldung „Bitte gib einen Raum-Code ein.“ zeigen und MUST NOT melden, dass es den Raum nicht gibt. Die Startseite SHALL eine solche Suche nicht an den Server schicken.
+
+#### Scenario: Raum suchen mit leerem Feld
+- **GIVEN** ein Besucher ist auf der Startseite, und das Feld „Raum-Code“ ist leer
+- **WHEN** er „Raum suchen“ drückt
+- **THEN** sieht er am Feld „Bitte gib einen Raum-Code ein.“
+- **AND** an den Server geht keine Suche
+- **BUT** er sieht nicht „Diesen Raum gibt es nicht. Prüfe den Code oder eröffne selbst einen Raum.“
+
+#### Scenario: Raum suchen mit nur Leerzeichen
+- **GIVEN** ein Besucher ist auf der Startseite, und im Feld „Raum-Code“ stehen nur Leerzeichen
+- **WHEN** er „Raum suchen“ drückt
+- **THEN** sieht er am Feld „Bitte gib einen Raum-Code ein.“
+- **AND** an den Server geht keine Suche
+
+#### Scenario: Leere Suche nach einem unbekannten Code
+- **GIVEN** ein Besucher hat einen Code gesucht, zu dem es keinen Raum gibt, und sieht „Diesen Raum gibt es nicht. …“
+- **WHEN** er das Feld leert und „Raum suchen“ drückt
+- **THEN** sieht er nur noch „Bitte gib einen Raum-Code ein.“
+
+#### Scenario: Danach mit Code suchen
+- **GIVEN** ein Besucher sieht „Bitte gib einen Raum-Code ein.“, und ein Raum mit dem Code „K7PQM“ besteht
+- **WHEN** er „K7PQM“ eingibt und „Raum suchen“ drückt
+- **THEN** gelangt er zur Beitrittsseite dieses Raums
+
+#### Scenario: Server erhält eine Suche ohne Code
+- **GIVEN** ein Client schickt dem Server eine Suche nach einem Raum ohne Code oder mit einem Code nur aus Leerzeichen
+- **WHEN** der Server die Suche beantwortet
+- **THEN** lehnt er sie mit „Bitte gib einen Raum-Code ein.“ ab
+- **BUT** nicht mit „Diesen Raum gibt es nicht. Prüfe den Code oder eröffne selbst einen Raum.“

@@ -1,0 +1,888 @@
+{
+  "pack": "knifflig",
+  "name": "Knifflig: feine Unterschiede",
+  "language": "de",
+  "reviewed": true,
+  "pairs": [
+    {
+      "id": "uc-kn-0001",
+      "civilian": "Polizist",
+      "undercover": "Detektiv",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "ermitteln",
+        "Verbrecher",
+        "Fall"
+      ]
+    },
+    {
+      "id": "uc-kn-0002",
+      "civilian": "Feuerwehrmann",
+      "undercover": "Rettungssanitäter",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Notfall",
+        "Blaulicht",
+        "helfen"
+      ]
+    },
+    {
+      "id": "uc-kn-0003",
+      "civilian": "Pilot",
+      "undercover": "Flugbegleiter",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Flugzeug",
+        "Uniform",
+        "Reisen"
+      ]
+    },
+    {
+      "id": "uc-kn-0004",
+      "civilian": "Koch",
+      "undercover": "Bäcker",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Küche",
+        "Schürze",
+        "Ofen"
+      ]
+    },
+    {
+      "id": "uc-kn-0005",
+      "civilian": "Friseur",
+      "undercover": "Kosmetiker",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Salon",
+        "Termin",
+        "Schönheit"
+      ]
+    },
+    {
+      "id": "uc-kn-0006",
+      "civilian": "Erzieher",
+      "undercover": "Grundschullehrer",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Kinder",
+        "basteln",
+        "Geduld"
+      ]
+    },
+    {
+      "id": "uc-kn-0007",
+      "civilian": "Anwalt",
+      "undercover": "Richter",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Gericht",
+        "Robe",
+        "Gesetz"
+      ]
+    },
+    {
+      "id": "uc-kn-0008",
+      "civilian": "Journalist",
+      "undercover": "Blogger",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "schreiben",
+        "Artikel",
+        "Internet"
+      ]
+    },
+    {
+      "id": "uc-kn-0009",
+      "civilian": "Architekt",
+      "undercover": "Bauingenieur",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Pläne",
+        "Gebäude",
+        "Baustelle"
+      ]
+    },
+    {
+      "id": "uc-kn-0010",
+      "civilian": "Tierarzt",
+      "undercover": "Tierpfleger",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Tiere",
+        "Zoo",
+        "kümmern"
+      ]
+    },
+    {
+      "id": "uc-kn-0011",
+      "civilian": "Gärtner",
+      "undercover": "Landwirt",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Pflanzen",
+        "Erde",
+        "draußen"
+      ]
+    },
+    {
+      "id": "uc-kn-0012",
+      "civilian": "Maler",
+      "undercover": "Bildhauer",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Künstler",
+        "Atelier",
+        "Kunstwerk"
+      ]
+    },
+    {
+      "id": "uc-kn-0013",
+      "civilian": "Schauspieler",
+      "undercover": "Sänger",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Bühne",
+        "berühmt",
+        "Auftritt"
+      ]
+    },
+    {
+      "id": "uc-kn-0014",
+      "civilian": "Zauberer",
+      "undercover": "Clown",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Zirkus",
+        "Kindergeburtstag",
+        "Trick"
+      ]
+    },
+    {
+      "id": "uc-kn-0015",
+      "civilian": "König",
+      "undercover": "Kaiser",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Krone",
+        "Thron",
+        "herrschen"
+      ]
+    },
+    {
+      "id": "uc-kn-0016",
+      "civilian": "Prinz",
+      "undercover": "Ritter",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Schloss",
+        "Pferd",
+        "Mittelalter"
+      ]
+    },
+    {
+      "id": "uc-kn-0017",
+      "civilian": "Hexe",
+      "undercover": "Fee",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Märchen",
+        "Zauberstab",
+        "fliegen"
+      ]
+    },
+    {
+      "id": "uc-kn-0018",
+      "civilian": "Vampir",
+      "undercover": "Werwolf",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Nacht",
+        "Gruselfilm",
+        "Zähne"
+      ]
+    },
+    {
+      "id": "uc-kn-0019",
+      "civilian": "Geist",
+      "undercover": "Zombie",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Halloween",
+        "gruselig",
+        "untot"
+      ]
+    },
+    {
+      "id": "uc-kn-0020",
+      "civilian": "Pirat",
+      "undercover": "Wikinger",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Schiff",
+        "plündern",
+        "Bart"
+      ]
+    },
+    {
+      "id": "uc-kn-0021",
+      "civilian": "Cowboy",
+      "undercover": "Sheriff",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Wilder Westen",
+        "Hut",
+        "Pferd"
+      ]
+    },
+    {
+      "id": "uc-kn-0022",
+      "civilian": "Astronaut",
+      "undercover": "Taucher",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Anzug",
+        "Sauerstoff",
+        "schweben"
+      ]
+    },
+    {
+      "id": "uc-kn-0023",
+      "civilian": "Verlobung",
+      "undercover": "Jahrestag",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Paar",
+        "feiern",
+        "Datum"
+      ]
+    },
+    {
+      "id": "uc-kn-0024",
+      "civilian": "Abitur",
+      "undercover": "Führerschein",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Prüfung",
+        "bestanden",
+        "Feier"
+      ]
+    },
+    {
+      "id": "uc-kn-0025",
+      "civilian": "Diät",
+      "undercover": "Fasten",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "weniger essen",
+        "abnehmen",
+        "Verzicht"
+      ]
+    },
+    {
+      "id": "uc-kn-0026",
+      "civilian": "Langeweile",
+      "undercover": "Müdigkeit",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Sofa",
+        "gähnen",
+        "Sonntag"
+      ]
+    },
+    {
+      "id": "uc-kn-0027",
+      "civilian": "Angst",
+      "undercover": "Nervosität",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Herzklopfen",
+        "Prüfung",
+        "zittern"
+      ]
+    },
+    {
+      "id": "uc-kn-0028",
+      "civilian": "Liebe",
+      "undercover": "Freundschaft",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Herz",
+        "Vertrauen",
+        "Gefühl"
+      ]
+    },
+    {
+      "id": "uc-kn-0029",
+      "civilian": "Glück",
+      "undercover": "Zufall",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Lotto",
+        "Schicksal",
+        "unerwartet"
+      ]
+    },
+    {
+      "id": "uc-kn-0030",
+      "civilian": "Albtraum",
+      "undercover": "Horrorfilm",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Angst",
+        "gruselig",
+        "Schreck"
+      ]
+    },
+    {
+      "id": "uc-kn-0031",
+      "civilian": "Lüge",
+      "undercover": "Ausrede",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Wahrheit",
+        "erfinden",
+        "ertappt"
+      ]
+    },
+    {
+      "id": "uc-kn-0032",
+      "civilian": "Geheimnis",
+      "undercover": "Überraschung",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "verraten",
+        "nicht sagen",
+        "spannend"
+      ]
+    },
+    {
+      "id": "uc-kn-0033",
+      "civilian": "Witz",
+      "undercover": "Anekdote",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "erzählen",
+        "lustig",
+        "Pointe"
+      ]
+    },
+    {
+      "id": "uc-kn-0034",
+      "civilian": "Kuss",
+      "undercover": "Umarmung",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Zuneigung",
+        "Begrüßung",
+        "Partner"
+      ]
+    },
+    {
+      "id": "uc-kn-0035",
+      "civilian": "Streit",
+      "undercover": "Diskussion",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Meinung",
+        "laut",
+        "Argumente"
+      ]
+    },
+    {
+      "id": "uc-kn-0036",
+      "civilian": "Party",
+      "undercover": "Grillabend",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Freunde",
+        "Musik",
+        "Getränke"
+      ]
+    },
+    {
+      "id": "uc-kn-0037",
+      "civilian": "Hochhaus",
+      "undercover": "Turm",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "hoch",
+        "Aussicht",
+        "Gebäude"
+      ]
+    },
+    {
+      "id": "uc-kn-0038",
+      "civilian": "Burg",
+      "undercover": "Schloss",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Türme",
+        "König",
+        "Besichtigung"
+      ]
+    },
+    {
+      "id": "uc-kn-0039",
+      "civilian": "Kirche",
+      "undercover": "Kapelle",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Glocke",
+        "Hochzeit",
+        "Gottesdienst"
+      ]
+    },
+    {
+      "id": "uc-kn-0040",
+      "civilian": "Brücke",
+      "undercover": "Tunnel",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Bauwerk",
+        "Straße",
+        "Verbindung"
+      ]
+    },
+    {
+      "id": "uc-kn-0041",
+      "civilian": "Leuchtturm",
+      "undercover": "Windmühle",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Turm",
+        "Küste",
+        "Wahrzeichen"
+      ]
+    },
+    {
+      "id": "uc-kn-0042",
+      "civilian": "Bahnhof",
+      "undercover": "Flughafen",
+      "difficulty": "leicht",
+      "likelyHints": [
+        "Reisen",
+        "Gepäck",
+        "Anzeigetafel"
+      ]
+    },
+    {
+      "id": "uc-kn-0043",
+      "civilian": "Hafen",
+      "undercover": "Kanal",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Schiffe",
+        "Wasser",
+        "Kai"
+      ]
+    },
+    {
+      "id": "uc-kn-0044",
+      "civilian": "Tankstelle",
+      "undercover": "Raststätte",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Autobahn",
+        "Kaffee",
+        "Pause"
+      ]
+    },
+    {
+      "id": "uc-kn-0045",
+      "civilian": "Spielplatz",
+      "undercover": "Schulhof",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Kinder",
+        "Pause",
+        "toben"
+      ]
+    },
+    {
+      "id": "uc-kn-0046",
+      "civilian": "Thermoskanne",
+      "undercover": "Trinkflasche",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "unterwegs",
+        "Getränk",
+        "auslaufsicher"
+      ]
+    },
+    {
+      "id": "uc-kn-0047",
+      "civilian": "Laterne",
+      "undercover": "Fackel",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Licht",
+        "tragen",
+        "Umzug"
+      ]
+    },
+    {
+      "id": "uc-kn-0048",
+      "civilian": "Feuerwerk",
+      "undercover": "Wunderkerze",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Silvester",
+        "Funken",
+        "anzünden"
+      ]
+    },
+    {
+      "id": "uc-kn-0049",
+      "civilian": "Luftballon",
+      "undercover": "Seifenblase",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Kindergeburtstag",
+        "platzen",
+        "schweben"
+      ]
+    },
+    {
+      "id": "uc-kn-0050",
+      "civilian": "Konfetti",
+      "undercover": "Luftschlangen",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Party",
+        "bunt",
+        "Karneval"
+      ]
+    },
+    {
+      "id": "uc-kn-0051",
+      "civilian": "Geschenk",
+      "undercover": "Gutschein",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Geburtstag",
+        "schenken",
+        "Freude"
+      ]
+    },
+    {
+      "id": "uc-kn-0052",
+      "civilian": "Postbote",
+      "undercover": "Paketbote",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Zustellung",
+        "klingeln",
+        "morgens"
+      ]
+    },
+    {
+      "id": "uc-kn-0053",
+      "civilian": "Briefkasten",
+      "undercover": "Packstation",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Post",
+        "abholen",
+        "Sendung"
+      ]
+    },
+    {
+      "id": "uc-kn-0054",
+      "civilian": "Wörterbuch",
+      "undercover": "Lexikon",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "nachschlagen",
+        "dick",
+        "Bibliothek"
+      ]
+    },
+    {
+      "id": "uc-kn-0055",
+      "civilian": "Bibliothek",
+      "undercover": "Buchhandlung",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Bücher",
+        "Regale",
+        "stöbern"
+      ]
+    },
+    {
+      "id": "uc-kn-0056",
+      "civilian": "Sanduhr",
+      "undercover": "Stoppuhr",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Zeit",
+        "messen",
+        "Spiel"
+      ]
+    },
+    {
+      "id": "uc-kn-0057",
+      "civilian": "Kompass",
+      "undercover": "Landkarte",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Orientierung",
+        "wandern",
+        "Norden"
+      ]
+    },
+    {
+      "id": "uc-kn-0058",
+      "civilian": "Fernglas",
+      "undercover": "Lupe",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "vergrößern",
+        "schauen",
+        "Detail"
+      ]
+    },
+    {
+      "id": "uc-kn-0059",
+      "civilian": "Mikroskop",
+      "undercover": "Teleskop",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "vergrößern",
+        "Linse",
+        "Wissenschaft"
+      ]
+    },
+    {
+      "id": "uc-kn-0060",
+      "civilian": "Magnet",
+      "undercover": "Klettverschluss",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "haften",
+        "lösen",
+        "praktisch"
+      ]
+    },
+    {
+      "id": "uc-kn-0061",
+      "civilian": "Batterie",
+      "undercover": "Akku",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Strom",
+        "leer",
+        "Fernbedienung"
+      ]
+    },
+    {
+      "id": "uc-kn-0062",
+      "civilian": "Steckdose",
+      "undercover": "Mehrfachstecker",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Strom",
+        "Stecker",
+        "Schreibtisch"
+      ]
+    },
+    {
+      "id": "uc-kn-0063",
+      "civilian": "Glühbirne",
+      "undercover": "Taschenlampe",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Licht",
+        "hell",
+        "anschalten"
+      ]
+    },
+    {
+      "id": "uc-kn-0064",
+      "civilian": "Hammer",
+      "undercover": "Schraubenzieher",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Werkzeug",
+        "Heimwerker",
+        "Kasten"
+      ]
+    },
+    {
+      "id": "uc-kn-0065",
+      "civilian": "Säge",
+      "undercover": "Axt",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Holz",
+        "scharf",
+        "Werkzeug"
+      ]
+    },
+    {
+      "id": "uc-kn-0066",
+      "civilian": "Bohrmaschine",
+      "undercover": "Akkuschrauber",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Werkzeug",
+        "Bohrer",
+        "laut"
+      ]
+    },
+    {
+      "id": "uc-kn-0067",
+      "civilian": "Nagel",
+      "undercover": "Schraube",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Holz",
+        "Wand",
+        "Metall"
+      ]
+    },
+    {
+      "id": "uc-kn-0068",
+      "civilian": "Leiter",
+      "undercover": "Gerüst",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "hoch",
+        "steigen",
+        "Handwerker"
+      ]
+    },
+    {
+      "id": "uc-kn-0069",
+      "civilian": "Krankenwagen",
+      "undercover": "Feuerwehrauto",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Blaulicht",
+        "Sirene",
+        "Notruf"
+      ]
+    },
+    {
+      "id": "uc-kn-0070",
+      "civilian": "Müllabfuhr",
+      "undercover": "Straßenreinigung",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Stadt",
+        "morgens",
+        "orange"
+      ]
+    },
+    {
+      "id": "uc-kn-0071",
+      "civilian": "Überweisung",
+      "undercover": "Lastschrift",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Bank",
+        "Konto",
+        "IBAN"
+      ]
+    },
+    {
+      "id": "uc-kn-0072",
+      "civilian": "Optimist",
+      "undercover": "Träumer",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "positiv",
+        "Hoffnung",
+        "Zukunft"
+      ]
+    },
+    {
+      "id": "uc-kn-0073",
+      "civilian": "Ehrgeiz",
+      "undercover": "Fleiß",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Arbeit",
+        "Ziel",
+        "Erfolg"
+      ]
+    },
+    {
+      "id": "uc-kn-0074",
+      "civilian": "Pünktlichkeit",
+      "undercover": "Ordnung",
+      "difficulty": "mittel",
+      "likelyHints": [
+        "Tugend",
+        "deutsch",
+        "Kalender"
+      ]
+    },
+    {
+      "id": "uc-kn-0075",
+      "civilian": "Mut",
+      "undercover": "Leichtsinn",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Risiko",
+        "wagen",
+        "Abenteuer"
+      ]
+    },
+    {
+      "id": "uc-kn-0076",
+      "civilian": "Neid",
+      "undercover": "Eifersucht",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Gefühl",
+        "grün",
+        "Partner"
+      ]
+    },
+    {
+      "id": "uc-kn-0077",
+      "civilian": "Heimweh",
+      "undercover": "Fernweh",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "Sehnsucht",
+        "Reisen",
+        "Gefühl"
+      ]
+    },
+    {
+      "id": "uc-kn-0078",
+      "civilian": "Ruhe",
+      "undercover": "Stille",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "leise",
+        "Entspannung",
+        "Bibliothek"
+      ]
+    },
+    {
+      "id": "uc-kn-0079",
+      "civilian": "Erinnerung",
+      "undercover": "Nostalgie",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "früher",
+        "Fotos",
+        "Gefühl"
+      ]
+    },
+    {
+      "id": "uc-kn-0080",
+      "civilian": "Gewohnheit",
+      "undercover": "Ritual",
+      "difficulty": "schwer",
+      "likelyHints": [
+        "jeden Tag",
+        "Morgen",
+        "wiederholen"
+      ]
+    }
+  ]
+}

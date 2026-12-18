@@ -2,6 +2,8 @@ package de.friendsduel;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import jakarta.websocket.ContainerProvider;
+import jakarta.websocket.WebSocketContainer;
 import java.io.IOException;
 import java.net.URI;
 import java.util.ArrayList;
@@ -53,7 +55,7 @@ final class BrowserConnection implements AutoCloseable {
   private static BrowserConnection open(int port, WebSocketHttpHeaders headers) throws Exception {
     var received = new LinkedBlockingQueue<String>();
     var session =
-        new StandardWebSocketClient()
+        new StandardWebSocketClient(containerForLargeViews())
             .execute(
                 new TextWebSocketHandler() {
                   @Override
@@ -65,6 +67,13 @@ final class BrowserConnection implements AutoCloseable {
                 URI.create("ws://localhost:" + port + "/ws"))
             .get(5, TimeUnit.SECONDS);
     return new BrowserConnection(session, received);
+  }
+
+  // A browser takes a view of any size, while the client container stops at 8 KiB by default.
+  private static WebSocketContainer containerForLargeViews() {
+    WebSocketContainer container = ContainerProvider.getWebSocketContainer();
+    container.setDefaultMaxTextMessageBufferSize(1024 * 1024);
+    return container;
   }
 
   void send(String json) throws Exception {
@@ -235,7 +244,7 @@ final class BrowserConnection implements AutoCloseable {
         """
         {"type":"showSiteSettings"}
         """);
-    return nextMessage();
+    return nextMessageBesidesRoomOverviews();
   }
 
   JsonNode saveTmdbApiKey(String apiKey) throws Exception {
@@ -244,7 +253,7 @@ final class BrowserConnection implements AutoCloseable {
         {"type":"saveTmdbApiKey","apiKey":"%s"}
         """
             .formatted(apiKey));
-    return nextMessage();
+    return nextMessageBesidesRoomOverviews();
   }
 
   JsonNode removeTmdbApiKey() throws Exception {
@@ -252,7 +261,7 @@ final class BrowserConnection implements AutoCloseable {
         """
         {"type":"removeTmdbApiKey"}
         """);
-    return nextMessage();
+    return nextMessageBesidesRoomOverviews();
   }
 
   JsonNode switchTestRound(boolean enabled) throws Exception {
@@ -261,7 +270,7 @@ final class BrowserConnection implements AutoCloseable {
         {"type":"switchTestRound","enabled":%s}
         """
             .formatted(enabled));
-    return nextMessage();
+    return nextMessageBesidesRoomOverviews();
   }
 
   JsonNode signOut() throws Exception {
@@ -340,6 +349,7 @@ final class BrowserConnection implements AutoCloseable {
             .formatted(maxPlayers));
   }
 
+  // No longer understood: the room look cannot be chosen since Pixel is the only one.
   void setRoomLook(String look) throws Exception {
     send(
         """
@@ -493,6 +503,16 @@ final class BrowserConnection implements AutoCloseable {
     if (message.get("type").asString().equals("seatGranted")) {
       sessionKey = message.get("sessionKey").asString();
       return nextMessage();
+    }
+    return message;
+  }
+
+  // A site admin is sent the overview of the rooms whenever a room changes, on a thread of its
+  // own. Saving site settings changes every room, so the overview can arrive before the reply.
+  JsonNode nextMessageBesidesRoomOverviews() throws Exception {
+    JsonNode message = nextMessage();
+    while (message.get("type").asString().equals("roomOverview")) {
+      message = nextMessage();
     }
     return message;
   }

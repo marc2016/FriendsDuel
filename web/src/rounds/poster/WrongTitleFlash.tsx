@@ -22,7 +22,7 @@ export function WrongTitleFlash() {
         <Cross outlined />
       </span>
       <p className="flex max-w-full flex-col items-center rounded-[2cqmin] border-[0.4cqmin] border-team-red bg-ink/90 px-[4cqmin] py-[1.2cqmin] text-center shadow-[0_0_3cqmin_var(--team-red)]">
-        <span className="text-[2.6cqmin] font-semibold tracking-[0.2em] text-team-red-soft uppercase">
+        <span className="text-round-note font-semibold tracking-[0.2em] text-team-red-soft uppercase">
           {player}
         </span>
         <span className="font-display text-[6.5cqmin] leading-[1.25] tracking-wide wrap-anywhere text-foreground line-through decoration-team-red decoration-[0.7cqmin]">

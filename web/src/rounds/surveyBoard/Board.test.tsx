@@ -21,7 +21,7 @@ function slotsOn(screenName: keyof typeof BOARDS, look: LookId) {
   return within(screen.getByRole('list', { name: 'Brett' })).getAllByRole('listitem')
 }
 
-describe.each(['primetime', 'comic-pop'] as const)('the board in %s', (look) => {
+describe.each(['pixel'] as const)('the board in %s', (look) => {
   it.each(['phone', 'tv'] as const)(
     'shows a hidden answer on the %s only with its number on a plate of its own',
     (screenName) => {

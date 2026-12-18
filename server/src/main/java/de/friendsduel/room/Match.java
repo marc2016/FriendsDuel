@@ -103,6 +103,10 @@ public record Match(
     return withPauses(pauses.pausedAt(now, cause));
   }
 
+  Match withPauseCause(PauseCause cause) {
+    return withPauses(pauses.withCause(cause));
+  }
+
   Match resumedAt(Instant now, List<Team> missingTeams) {
     return withPauses(pauses.resumedAt(now, missingTeams));
   }

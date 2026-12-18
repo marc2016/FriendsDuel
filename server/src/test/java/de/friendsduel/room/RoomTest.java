@@ -840,6 +840,49 @@ class RoomTest {
   }
 
   @Test
+  void withTheIntroAnEveningStartsInTheIntroUntilEveryPlayerHasArrived() {
+    Room inIntro = introOfAnnaInRedAndBenInBlue();
+
+    assertThat(inIntro.phase()).isEqualTo(RoomPhase.ROUND);
+    assertThat(inIntro.isInIntro()).isTrue();
+    assertThat(inIntro.allows(BEN, RoundAction.BUZZ)).isFalse();
+    assertThat(inIntro.introEndsAt()).contains(Instant.EPOCH.plusMillis(3_000 + 2 * 4_000 + 2_500));
+  }
+
+  @Test
+  void theIntroEndsOnItsOwnOnceItsTimeIsUp() {
+    Room inIntro = introOfAnnaInRedAndBenInBlue();
+    Instant end = inIntro.introEndsAt().orElseThrow();
+
+    Room early = inIntro.withIntroEndedIfDue(end.minusMillis(1)).room();
+    Room ended = inIntro.withIntroEndedIfDue(end).room();
+
+    assertThat(early.isInIntro()).isTrue();
+    assertThat(ended.isInIntro()).isFalse();
+    assertThat(ended.isPaused()).isFalse();
+    assertThat(ended.allows(BEN, RoundAction.BUZZ)).isTrue();
+  }
+
+  @Test
+  void theRoomAdminSkipsTheIntroByResuming() {
+    Room inIntro = introOfAnnaInRedAndBenInBlue();
+
+    Room skipped =
+        inIntro.resumedBy(ANNA, Instant.EPOCH.plusSeconds(2), BuzzForPointsRound::start).room();
+
+    assertThat(skipped.isInIntro()).isFalse();
+    assertThat(skipped.introEndsAt()).isEmpty();
+    assertThat(skipped.allows(BEN, RoundAction.BUZZ)).isTrue();
+  }
+
+  private static Room introOfAnnaInRedAndBenInBlue() {
+    return Room.openedBy("ABCDE", ANNA, Team.RED)
+        .joinedBy(BEN, Team.BLUE)
+        .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
+        .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start, true);
+  }
+
+  @Test
   void whileTheEveningIsPausedNoPlayerIsAllowedAnAction() {
     Room paused =
         inRoundBreakOfAnnaInRedAndBenAndCleoInBlue()
@@ -1935,46 +1978,6 @@ class RoomTest {
     Room room = Room.openedBy("ABCDE", ANNA, Team.RED);
 
     assertThat(room.look()).isEqualTo(RoomLook.PIXEL);
-  }
-
-  @Test
-  void theRoomAdminChoosesPrimetimeForARoomInPixel() {
-    Room room = Room.openedBy("ABCDE", ANNA, Team.RED);
-
-    Room inPrimetime = room.withLookSetBy(ANNA, RoomLook.PRIMETIME);
-
-    assertThat(inPrimetime.look()).isEqualTo(RoomLook.PRIMETIME);
-  }
-
-  @Test
-  void theRoomAdminChoosesComicPopForARoomInPixel() {
-    Room room = Room.openedBy("ABCDE", ANNA, Team.RED);
-
-    Room inComicPop = room.withLookSetBy(ANNA, RoomLook.COMIC_POP);
-
-    assertThat(inComicPop.look()).isEqualTo(RoomLook.COMIC_POP);
-  }
-
-  @Test
-  void aPlayerWithoutTheRoleRoomAdminCannotChangeTheLookAndPixelStays() {
-    Room room = Room.openedBy("ABCDE", ANNA, Team.RED).joinedBy(BEN, Team.BLUE);
-
-    assertThatThrownBy(() -> room.withLookSetBy(BEN, RoomLook.COMIC_POP))
-        .isInstanceOf(RejectionException.class)
-        .hasMessage("Das darf nur der Raum-Admin.");
-    assertThat(room.look()).isEqualTo(RoomLook.PIXEL);
-  }
-
-  @Test
-  void theRoomAdminChangesTheLookDuringARoundWhichRunsOnWithTheSameScoresTimeAndTurn() {
-    Room round = annaAnsweringInRecordingRound();
-
-    Room inComicPop = round.withLookSetBy(ANNA, RoomLook.COMIC_POP);
-
-    assertThat(inComicPop.look()).isEqualTo(RoomLook.COMIC_POP);
-    assertThat(inComicPop.phase()).isEqualTo(RoomPhase.ROUND);
-    assertThat(inComicPop.match()).isEqualTo(round.match());
-    assertThat(inComicPop.roundTimeLimit()).isEqualTo(round.roundTimeLimit());
   }
 
   @Test

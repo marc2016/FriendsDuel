@@ -8,7 +8,7 @@ function roomInRound(round: Partial<RoundView> = {}, match: Partial<MatchView> =
     phase: 'ROUND',
     serverTime: 0,
     maxPlayers: 12,
-    look: 'primetime',
+    look: 'pixel',
     playlist: [],
     roundTypes: [],
     teams: [],
@@ -49,7 +49,13 @@ describe('spotlitIn', () => {
   })
 
   it('puts no one into the spotlight while the game is paused', () => {
-    const paused = { since: 0, missingTeams: [], forMissingTeam: false }
+    const paused = {
+      since: 0,
+      missingTeams: [],
+      forMissingTeam: false,
+      intro: false,
+      introEndsAt: null,
+    }
 
     expect(spotlitIn(roomInRound({}, { pause: paused }))).toEqual([])
   })

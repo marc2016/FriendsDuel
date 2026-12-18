@@ -6,15 +6,12 @@ import { TeamPodium } from '@/components/stage/TeamPodium'
 import type { RoomView, RoundView, RoundTypeView, Team } from '@/generated/messages'
 import { spotlitIn } from '@/lib/atTurn'
 import { cn } from '@/lib/utils'
-import { useLook } from '@/looks/lookContext'
-import { showsABroadcast } from '@/looks/looks'
 import { roundTypeOf } from '@/rounds/roundTypes'
 
 const PLACES: Record<Team, string> = { RED: 'lg:col-start-1', BLUE: 'lg:col-start-3' }
 
 export function SpectatorStage({ room, children }: { room: RoomView; children: ReactNode }) {
   const { match } = room
-  const look = useLook()
   const spotlit = match ? spotlitIn(room) : []
   const podiums = room.teams.map((team) => (
     <div
@@ -34,12 +31,7 @@ export function SpectatorStage({ room, children }: { room: RoomView; children: R
   const podiumRow = 'grid grid-cols-2 gap-4 lg:col-span-full lg:row-start-1 lg:grid-cols-subgrid'
   return (
     <>
-      {match &&
-        (showsABroadcast(look) ? (
-          <BroadcastBar room={room} round={match.round} />
-        ) : (
-          <LogoAndCode room={room} />
-        ))}
+      {match && <BroadcastBar room={room} round={match.round} />}
       {/* The podiums share the columns of the frame, so the middle lies between them without
           lying inside the score. */}
       <div className="grid flex-1 gap-4 lg:min-h-0 lg:grid-cols-[minmax(0,22%)_minmax(0,1fr)_minmax(0,22%)] lg:gap-8">
@@ -90,19 +82,5 @@ function BroadcastRound({ round, roundTypes }: { round: RoundView; roundTypes: R
         </p>
       )}
     </div>
-  )
-}
-
-function LogoAndCode({ room }: { room: RoomView }) {
-  return (
-    <header className="flex items-center justify-between gap-4">
-      <Logo className="text-2xl" />
-      <section aria-label="Raum-Code" className="flex items-baseline gap-3">
-        <p className="text-sm text-muted-foreground lg:text-2xl">Raum-Code</p>
-        <p className="font-display text-3xl leading-none tracking-widest text-gold lg:text-5xl">
-          {room.code}
-        </p>
-      </section>
-    </header>
   )
 }

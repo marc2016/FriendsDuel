@@ -1,0 +1,28 @@
+# Spielmodi: online und am Tisch
+
+Jedes Spiel in FriendsDuel soll, wo es irgendwie geht, auf zwei Arten spielbar sein. Das gilt für jeden neuen Rundentyp und jedes neue Spiel und gehört von Anfang an in Proposal, Design und Spec.
+
+## Die zwei Modi
+
+**Online-Modus.** Jeder sitzt zu Hause an seinem eigenen Rechner oder Handy. Es gibt keinen gemeinsamen Bildschirm: Jeder sieht auf seinem Gerät alles, was er zum Spielen braucht, also den Inhalt der Runde und seine eigenen Bedienelemente.
+
+**Tisch-Modus (Couch-Modus).** Alle sitzen zusammen, etwa am Küchentisch. Ein gemeinsamer Hauptbildschirm (Fernseher, Tablet, Beamer) zeigt das Spiel groß für alle; das ist die Zuschaueransicht (siehe [Rundentypen](rundentypen.md), „Die Fernseher-Ansicht“). Jeder Spieler hat sein Handy als Steuerung: Buzzer, Eingabe von Antworten, eigene Knöpfe. Auch dieser Modus läuft über den Server, alle Geräte sind online.
+
+Beide Modi sind dasselbe Spiel im selben Raum. Ein Hauptbildschirm kommt dazu, wenn jemand die Zuschaueransicht öffnet; er ist kein Mitspieler und keine Voraussetzung.
+
+## Was das für ein Spiel heißt
+
+- **Hauptbildschirm:** zeigt, was alle sehen dürfen, groß und von weitem lesbar, ohne Bedienelemente.
+- **Handy im Tisch-Modus:** zeigt vor allem, was der Spieler tun kann, und was nur er oder sein Team sehen darf. Was groß auf dem Hauptbildschirm steht, darf dort kleiner sein.
+- **Gerät im Online-Modus:** muss beides allein tragen, den Inhalt der Runde und die eigene Steuerung.
+- Geheimes (verdeckte Antworten, Vorschläge eines Teams) gehört nie auf den Hauptbildschirm.
+
+## Beispiele
+
+| Spiel                      | Hauptbildschirm                           | Handy                                                                                  |
+| -------------------------- | ----------------------------------------- | -------------------------------------------------------------------------------------- |
+| Umfragebrett (Fragenduell) | Frage, Brett, Punktestand, wer am Zug ist | Buzzer und Feld zum Eintippen der Antwort                                              |
+| Filmplakate                | das Plakat, Punktestand, Restzeit         | Buzzer und Feld zum Eintippen des Filmtitels                                           |
+| Tower Defense (#4)         | alle Spielfelder nebeneinander            | das eigene Spielfeld, um zu sehen, wo man baut, und die Knöpfe zum Bauen und Angreifen |
+
+Lässt sich ein Modus für ein Spiel nicht sinnvoll umsetzen, steht im Proposal, welcher fehlt und warum.

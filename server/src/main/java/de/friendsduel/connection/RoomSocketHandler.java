@@ -46,7 +46,6 @@ import de.friendsduel.protocol.ServerMessage;
 import de.friendsduel.protocol.SetMaxPlayers;
 import de.friendsduel.protocol.SetMultiplier;
 import de.friendsduel.protocol.SetPlaylistEntrySettings;
-import de.friendsduel.protocol.SetRoomLook;
 import de.friendsduel.protocol.ShowAccounts;
 import de.friendsduel.protocol.ShowLeaderboard;
 import de.friendsduel.protocol.ShowProfile;
@@ -88,6 +87,7 @@ import java.util.function.BiFunction;
 import java.util.function.Function;
 import java.util.stream.Stream;
 import org.jspecify.annotations.Nullable;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;
@@ -115,6 +115,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
   private final Accounts accounts;
   private final AccountSessions accountSessions;
   private final Evenings evenings;
+  private final boolean introEnabled;
   private final Map<String, Object> turns = new ConcurrentHashMap<>();
 
   RoomSocketHandler(
@@ -131,7 +132,8 @@ class RoomSocketHandler extends TextWebSocketHandler {
       DeviceOrigins deviceOrigins,
       Accounts accounts,
       AccountSessions accountSessions,
-      Evenings evenings) {
+      Evenings evenings,
+      @Value("${friendsduel.intro.enabled:true}") boolean introEnabled) {
     this.json = json;
     this.rooms = rooms;
     this.participants = participants;
@@ -146,6 +148,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
     this.accounts = accounts;
     this.accountSessions = accountSessions;
     this.evenings = evenings;
+    this.introEnabled = introEnabled;
   }
 
   @EventListener(ApplicationReadyEvent.class)
@@ -273,9 +276,6 @@ class RoomSocketHandler extends TextWebSocketHandler {
           changeRoomOf(
               session,
               (room, requester) -> room.withMaxPlayersSetBy(requester, setMaxPlayers.maxPlayers()));
-      case SetRoomLook setRoomLook ->
-          changeRoomOf(
-              session, (room, requester) -> room.withLookSetBy(requester, setRoomLook.look()));
       case AddPlaylistEntry addPlaylistEntry -> {
         roundTypes.requireOffered(addPlaylistEntry.roundType());
         changeRoomOf(
@@ -318,7 +318,8 @@ class RoomSocketHandler extends TextWebSocketHandler {
                       requester,
                       clock.instant(),
                       ThreadLocalRandom.current().nextLong(),
-                      roundTypes));
+                      roundTypes,
+                      introEnabled));
       case Buzz buzz ->
           changeRoomAndTell(
               session,
@@ -600,6 +601,11 @@ class RoomSocketHandler extends TextWebSocketHandler {
     rooms.change(roomCode, room -> changed.room());
     scheduleRoundTimeUpIfNew(before, changed.room());
     scheduleRoundWakeUpIfNew(before, changed.room());
+    scheduleRoundChangeIfNew(
+        before.introEndsAt(),
+        changed.room().introEndsAt(),
+        changed.room().code(),
+        room -> room.withIntroEndedIfDue(clock.instant()));
     return new RoomChange(
         changed.room(),
         Stream.concat(

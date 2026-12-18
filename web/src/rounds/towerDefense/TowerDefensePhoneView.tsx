@@ -61,7 +61,9 @@ export function TowerDefensePhoneView({ content, allowedActions, act, problem }:
   const others = view.fields.filter((field) => field.id !== own.id && field.id !== opponent?.id)
 
   return (
-    <div className="flex flex-col gap-3">
+    // On a large screen the field grows with the width; its height keeps it to a page without
+    // scrolling (#98).
+    <div className="flex flex-col gap-3 lg:mx-auto lg:w-full lg:max-w-[75vh]">
       <Breakthroughs view={view} className="text-[1.6em]" />
       <div className="flex items-start gap-2">
         <div className={cn('min-w-0 flex-[2] rounded-md p-1', TEAM_COLOURS[own.team].glass)}>

@@ -1,5 +1,14 @@
 # Tabu-Karten – Entwurf zur Durchsicht
 
+## Durchsicht (2026-12-18)
+
+Alle vier Pakete sind durchgesehen und stehen auf `reviewed: true`; 1293 Karten gehen in den Startbestand. Die Liste unten zeigt noch den Entwurf vor der Durchsicht.
+
+- Gestrichen: `tab-al-0341` Grabbeltisch (Dublette zu Wühltisch), `tab-nw-0310` Biosphärenreservat (kaum erklärbar), `tab-nw-0328` Hebelgesetz (zu nah an Hebel).
+- Gestrichen nach der Inhaltsregel in `AGENTS.md`: `tab-nw-0187` Erdbeben, `tab-nw-0188` Tsunami, `tab-nw-0296` Pandemie, `tab-pr-0236` Kalter Krieg, `tab-pr-0208` Alibi.
+- Verbotene Wörter ersetzt (Inhaltsregel): Atomkraftwerk „Tschernobyl“ → „Reaktor“, Moor „Leiche“ → „Frosch“, Ratte „Pest“ → „Keller“, Mittelalter „Pest“ → „Mönch“, Babyboomer „Nachkriegszeit“ → „Rente“, Wirtschaftswunder „Nachkriegszeit“ → „Käfer“.
+- Unsichere Karten entschieden: Brötchen bekommt „Weck“ und „Wecken“ als Varianten; Brotzeit behält Vesper und Jause; Maultaschen „Herrgottsbescheißerle“ → „Fleisch“; Berliner behält Krapfen und Kreppel (nicht Pfannkuchen); Rabe ohne „Krähe“ als Variante, „Krähe“ ist stattdessen verboten (statt „Galgen“); Hurrikan ohne Orkan und Taifun als Varianten; Kehrwoche, Butterfahrt, Sommerfrische und Gezeitenkraftwerk sind jetzt schwer; Hattrick und Vignette bleiben, wie sie sind.
+
 Insgesamt 1301 Karten in 4 Paketen.
 
 Erzeugt aus den Paketen in diesem Ordner. Alle Karten sind ungeprüft (`reviewed: false`). Zuerst prüfen: die Karten unter „Unsicher“ je Paket. Prüfen heißt: Ist der Begriff bekannt und erklärbar, sind die fünf verbotenen Wörter die naheliegendsten, sind die richtigen Varianten (in Klammern hinter dem Begriff) wirklich gleichbedeutend, fehlen wichtige Wortformen der verbotenen Wörter (in Klammern), Dubletten über alle Pakete, Schwierigkeit.

@@ -2,7 +2,7 @@
   "pack": "natur-wissen",
   "name": "Natur, Tiere & Wissen",
   "language": "de",
-  "reviewed": false,
+  "reviewed": true,
   "cards": [
     {
       "id": "tab-nw-0001",
@@ -556,7 +556,7 @@
           "forms": []
         },
         {
-          "word": "Pest",
+          "word": "Keller",
           "forms": []
         }
       ],
@@ -5157,8 +5157,7 @@
       "id": "tab-nw-0164",
       "term": "Rabe",
       "variants": [
-        "Raben",
-        "Krähe"
+        "Raben"
       ],
       "forbidden": [
         {
@@ -5180,13 +5179,13 @@
           "forms": []
         },
         {
-          "word": "Galgen",
-          "forms": []
+          "word": "Krähe",
+          "forms": [
+            "Krähen"
+          ]
         }
       ],
-      "difficulty": "mittel",
-      "uncertain": true,
-      "note": "Rabe und Krähe sind biologisch verschieden; Krähe als richtige Antwort ok?"
+      "difficulty": "mittel"
     },
     {
       "id": "tab-nw-0165",
@@ -5868,73 +5867,11 @@
       "difficulty": "mittel"
     },
     {
-      "id": "tab-nw-0187",
-      "term": "Erdbeben",
-      "variants": [],
-      "forbidden": [
-        {
-          "word": "Erde",
-          "forms": []
-        },
-        {
-          "word": "beben",
-          "forms": []
-        },
-        {
-          "word": "wackeln",
-          "forms": [
-            "wackel"
-          ]
-        },
-        {
-          "word": "Richterskala",
-          "forms": []
-        },
-        {
-          "word": "Platte",
-          "forms": [
-            "Platten"
-          ]
-        }
-      ],
-      "difficulty": "mittel"
-    },
-    {
-      "id": "tab-nw-0188",
-      "term": "Tsunami",
-      "variants": [
-        "Tsunamis"
-      ],
-      "forbidden": [
-        {
-          "word": "Welle",
-          "forms": []
-        },
-        {
-          "word": "Meer",
-          "forms": []
-        },
-        {
-          "word": "Erdbeben",
-          "forms": []
-        },
-        {
-          "word": "Flut",
-          "forms": []
-        },
-        {
-          "word": "Japan",
-          "forms": []
-        }
-      ],
-      "difficulty": "mittel"
-    },
-    {
       "id": "tab-nw-0189",
       "term": "Hurrikan",
       "variants": [
-        "Orkan",
-        "Taifun"
+        "Hurrikans",
+        "Hurricane"
       ],
       "forbidden": [
         {
@@ -5958,9 +5895,7 @@
           "forms": []
         }
       ],
-      "difficulty": "mittel",
-      "uncertain": true,
-      "note": "Hurrikan, Orkan und Taifun sind fachlich verschieden; als Varianten ok?"
+      "difficulty": "mittel"
     },
     {
       "id": "tab-nw-0190",
@@ -6229,8 +6164,10 @@
           ]
         },
         {
-          "word": "Leiche",
-          "forms": []
+          "word": "Frosch",
+          "forms": [
+            "Frösche"
+          ]
         }
       ],
       "difficulty": "mittel"
@@ -9210,38 +9147,6 @@
       "difficulty": "schwer"
     },
     {
-      "id": "tab-nw-0296",
-      "term": "Pandemie",
-      "variants": [
-        "Epidemie"
-      ],
-      "forbidden": [
-        {
-          "word": "Krankheit",
-          "forms": []
-        },
-        {
-          "word": "Welt",
-          "forms": []
-        },
-        {
-          "word": "Corona",
-          "forms": []
-        },
-        {
-          "word": "Virus",
-          "forms": []
-        },
-        {
-          "word": "ausbreiten",
-          "forms": [
-            "ausbreit"
-          ]
-        }
-      ],
-      "difficulty": "schwer"
-    },
-    {
       "id": "tab-nw-0297",
       "term": "Quarantäne",
       "variants": [],
@@ -9648,36 +9553,6 @@
       "difficulty": "schwer"
     },
     {
-      "id": "tab-nw-0310",
-      "term": "Biosphärenreservat",
-      "variants": [],
-      "forbidden": [
-        {
-          "word": "Natur",
-          "forms": []
-        },
-        {
-          "word": "Schutz",
-          "forms": []
-        },
-        {
-          "word": "Gebiet",
-          "forms": []
-        },
-        {
-          "word": "UNESCO",
-          "forms": []
-        },
-        {
-          "word": "Reservat",
-          "forms": []
-        }
-      ],
-      "difficulty": "schwer",
-      "uncertain": true,
-      "note": "Sehr schwer zu erklären; streichen?"
-    },
-    {
       "id": "tab-nw-0311",
       "term": "Naturschutzgebiet",
       "variants": [],
@@ -9938,8 +9813,10 @@
           "forms": []
         },
         {
-          "word": "Tschernobyl",
-          "forms": []
+          "word": "Reaktor",
+          "forms": [
+            "Reaktoren"
+          ]
         },
         {
           "word": "Kern",
@@ -10002,9 +9879,7 @@
           "forms": []
         }
       ],
-      "difficulty": "schwer",
-      "uncertain": true,
-      "note": "In Deutschland kaum bekannt; Schwierigkeit prüfen"
+      "difficulty": "schwer"
     },
     {
       "id": "tab-nw-0322",
@@ -10187,36 +10062,6 @@
         }
       ],
       "difficulty": "schwer"
-    },
-    {
-      "id": "tab-nw-0328",
-      "term": "Hebelgesetz",
-      "variants": [],
-      "forbidden": [
-        {
-          "word": "Hebel",
-          "forms": []
-        },
-        {
-          "word": "Gesetz",
-          "forms": []
-        },
-        {
-          "word": "Kraft",
-          "forms": []
-        },
-        {
-          "word": "Archimedes",
-          "forms": []
-        },
-        {
-          "word": "Physik",
-          "forms": []
-        }
-      ],
-      "difficulty": "schwer",
-      "uncertain": true,
-      "note": "Nahe an der Karte Hebel; eine der beiden streichen?"
     },
     {
       "id": "tab-nw-0329",

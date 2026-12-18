@@ -2,7 +2,7 @@
   "pack": "freizeit",
   "name": "Freizeit, Sport & Reisen",
   "language": "de",
-  "reviewed": false,
+  "reviewed": true,
   "cards": [
     {
       "id": "tab-fr-0001",
@@ -5142,9 +5142,7 @@
           "forms": []
         }
       ],
-      "difficulty": "mittel",
-      "uncertain": true,
-      "note": "Definition schwankt (drei Tore in Folge oder in einer Halbzeit); als Begriff unkritisch"
+      "difficulty": "mittel"
     },
     {
       "id": "tab-fr-0162",
@@ -7272,9 +7270,7 @@
           "forms": []
         }
       ],
-      "difficulty": "mittel",
-      "uncertain": true,
-      "note": "Variante Pickerl ist österreichisch; als richtige Antwort sinnvoll?"
+      "difficulty": "mittel"
     },
     {
       "id": "tab-fr-0231",
@@ -9955,9 +9951,7 @@
           ]
         }
       ],
-      "difficulty": "schwer",
-      "uncertain": true,
-      "note": "Butterfahrten gibt es kaum noch; für Jüngere evtl. unbekannt"
+      "difficulty": "schwer"
     },
     {
       "id": "tab-fr-0317",
@@ -9985,9 +9979,7 @@
           "forms": []
         }
       ],
-      "difficulty": "schwer",
-      "uncertain": true,
-      "note": "Altmodischer Begriff; Schwierigkeit prüfen"
+      "difficulty": "schwer"
     },
     {
       "id": "tab-fr-0318",

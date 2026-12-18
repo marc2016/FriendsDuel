@@ -2,7 +2,7 @@
   "pack": "profis",
   "name": "Für Profis: Abstraktes & Redewendungen",
   "language": "de",
-  "reviewed": false,
+  "reviewed": true,
   "cards": [
     {
       "id": "tab-pr-0001",
@@ -6418,34 +6418,6 @@
       "difficulty": "schwer"
     },
     {
-      "id": "tab-pr-0208",
-      "term": "Alibi",
-      "variants": [],
-      "forbidden": [
-        {
-          "word": "Beweis",
-          "forms": []
-        },
-        {
-          "word": "Täter",
-          "forms": []
-        },
-        {
-          "word": "Krimi",
-          "forms": []
-        },
-        {
-          "word": "Polizei",
-          "forms": []
-        },
-        {
-          "word": "Ort",
-          "forms": []
-        }
-      ],
-      "difficulty": "schwer"
-    },
-    {
       "id": "tab-pr-0209",
       "term": "Indiz",
       "variants": [
@@ -7130,8 +7102,10 @@
           "forms": []
         },
         {
-          "word": "Nachkriegszeit",
-          "forms": []
+          "word": "Rente",
+          "forms": [
+            "Rentner"
+          ]
         },
         {
           "word": "alt",
@@ -7162,7 +7136,7 @@
           "forms": []
         },
         {
-          "word": "Nachkriegszeit",
+          "word": "Käfer",
           "forms": []
         },
         {
@@ -7253,34 +7227,6 @@
         },
         {
           "word": "DDR",
-          "forms": []
-        }
-      ],
-      "difficulty": "schwer"
-    },
-    {
-      "id": "tab-pr-0236",
-      "term": "Kalter Krieg",
-      "variants": [],
-      "forbidden": [
-        {
-          "word": "kalt",
-          "forms": []
-        },
-        {
-          "word": "Krieg",
-          "forms": []
-        },
-        {
-          "word": "USA",
-          "forms": []
-        },
-        {
-          "word": "Sowjetunion",
-          "forms": []
-        },
-        {
-          "word": "Wettrüsten",
           "forms": []
         }
       ],
@@ -7396,8 +7342,10 @@
           "forms": []
         },
         {
-          "word": "Pest",
-          "forms": []
+          "word": "Mönch",
+          "forms": [
+            "Mönche"
+          ]
         }
       ],
       "difficulty": "schwer"

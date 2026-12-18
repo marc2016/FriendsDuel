@@ -2,7 +2,7 @@
   "pack": "alltag",
   "name": "Alltag & Zuhause",
   "language": "de",
-  "reviewed": false,
+  "reviewed": true,
   "cards": [
     {
       "id": "tab-al-0001",
@@ -3199,7 +3199,9 @@
       "term": "Brötchen",
       "variants": [
         "Semmel",
-        "Schrippe"
+        "Schrippe",
+        "Weck",
+        "Wecken"
       ],
       "forbidden": [
         {
@@ -3223,9 +3225,7 @@
           "forms": []
         }
       ],
-      "difficulty": "leicht",
-      "uncertain": true,
-      "note": "Regionale Varianten Semmel/Schrippe als richtige Antworten; ggf. Weck/Wecken ergänzen"
+      "difficulty": "leicht"
     },
     {
       "id": "tab-al-0095",
@@ -8242,9 +8242,7 @@
           "forms": []
         }
       ],
-      "difficulty": "mittel",
-      "uncertain": true,
-      "note": "Regionale Begriffe Brotzeit/Vesper/Jause; als Varianten richtig?"
+      "difficulty": "mittel"
     },
     {
       "id": "tab-al-0249",
@@ -8682,13 +8680,11 @@
           "forms": []
         },
         {
-          "word": "Herrgottsbescheißerle",
+          "word": "Fleisch",
           "forms": []
         }
       ],
-      "difficulty": "mittel",
-      "uncertain": true,
-      "note": "Herrgottsbescheißerle als verbotenes Wort ist ein Mundartausdruck; prüfen, ob ein gängigeres Wort (z. B. Fleisch) besser passt"
+      "difficulty": "mittel"
     },
     {
       "id": "tab-al-0263",
@@ -8871,9 +8867,7 @@
           "forms": []
         }
       ],
-      "difficulty": "mittel",
-      "uncertain": true,
-      "note": "Regionale Namen: Berliner, Krapfen, Kreppel; in Berlin heißt er Pfannkuchen, das kollidiert mit der Karte Pfannkuchen"
+      "difficulty": "mittel"
     },
     {
       "id": "tab-al-0269",
@@ -10473,9 +10467,7 @@
           ]
         }
       ],
-      "difficulty": "schwer",
-      "uncertain": true,
-      "note": "Regional (Schwaben); Schwierigkeit für Norddeutsche eher schwer"
+      "difficulty": "schwer"
     },
     {
       "id": "tab-al-0320",
@@ -11127,40 +11119,6 @@
         }
       ],
       "difficulty": "schwer"
-    },
-    {
-      "id": "tab-al-0341",
-      "term": "Grabbeltisch",
-      "variants": [],
-      "forbidden": [
-        {
-          "word": "grabbeln",
-          "forms": [
-            "grabbel"
-          ]
-        },
-        {
-          "word": "Tisch",
-          "forms": []
-        },
-        {
-          "word": "billig",
-          "forms": []
-        },
-        {
-          "word": "Kaufhaus",
-          "forms": []
-        },
-        {
-          "word": "wühlen",
-          "forms": [
-            "wühl"
-          ]
-        }
-      ],
-      "difficulty": "schwer",
-      "uncertain": true,
-      "note": "Sehr ähnlich zu Wühltisch; eine der beiden Karten streichen?"
     }
   ]
 }

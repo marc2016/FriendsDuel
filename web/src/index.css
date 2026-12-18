@@ -321,6 +321,21 @@
   size-adjust: 125%;
 }
 
+/* The digits of Pixel: VT323, whose 3, 5 and 8 stay open and apart even at the size of a score,
+   where those of Jersey 15 run together. Its letters are small for their size, so it is drawn
+   larger. */
+@font-face {
+  font-family: 'Pixel Digits';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('@fontsource/vt323/files/vt323-latin-400-normal.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  size-adjust: 140%;
+}
+
 :root,
 [data-look='pixel'] {
   color-scheme: dark;
@@ -362,6 +377,8 @@
   --font-display: 'Pixel Text', 'Courier New', monospace;
   --font-sans: 'Pixel Text', ui-monospace, 'Courier New', monospace;
   --font-arcade: 'Press Start 2P', 'Pixel Text', monospace;
+  --font-digits: 'Pixel Digits', 'Pixel Text', monospace;
+  --glass: rgb(11 7 22 / 0.8);
   --frame-width: 4px;
   --frame-top: #a99cff;
   --frame-right: #2a1d5e;
@@ -639,6 +656,20 @@
     .pixel-backdrop {
       background-image: var(--pixel-stage-tall);
     }
+  }
+
+  /* A dark veil over the stage, deepest at the top where most text stands, so that the sun and the
+     city lights stay a backdrop. */
+  .pixel-backdrop::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgb(11 7 22 / 0.55),
+      rgb(11 7 22 / 0.45) 60%,
+      rgb(11 7 22 / 0.2)
+    );
   }
 
   .pixel-scanlines {
@@ -1000,4 +1031,26 @@
   display: inline-block;
   padding-block: 0.15em;
   margin-block: -0.15em;
+}
+
+/* Numbers are drawn in the digits face, which keeps 3, 5 and 8 apart. */
+[data-look='pixel'] :is(.show-number, [role='timer']) {
+  font-family: var(--font-digits);
+  font-weight: 400;
+}
+
+[data-look='pixel'] .show-number {
+  line-height: 1;
+  letter-spacing: 0.04em;
+}
+
+/* Text of a round on the phone stands on dark glass: the stage shows through faintly, but no star,
+   window or stripe of the sun runs through a letter. */
+[data-look='pixel'] :is(.match-round-line, .match-round > *) {
+  background-color: var(--glass);
+  box-shadow: 0 0 0 3px var(--glass);
+}
+
+[data-look='pixel'] .match-round > * {
+  padding: 0.25rem 0.5rem;
 }

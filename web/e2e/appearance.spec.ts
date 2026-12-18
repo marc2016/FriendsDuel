@@ -80,7 +80,7 @@ async function seatTeamOfEleven(anna: Page, browser: Browser) {
 async function expectDrawnInTheShowTypeface(text: Locator) {
   await expect(text).toBeVisible()
   expect(await renderedFontsOf(text)).toEqual([
-    expect.stringMatching(/^(Jersey 15|Press Start 2P)/),
+    expect.stringMatching(/^(Jersey 15|Press Start 2P|VT323)/),
   ])
 }
 

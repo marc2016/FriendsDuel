@@ -1,0 +1,10491 @@
+{
+  "pack": "freizeit",
+  "name": "Freizeit, Sport & Reisen",
+  "language": "de",
+  "reviewed": false,
+  "cards": [
+    {
+      "id": "tab-fr-0001",
+      "term": "Fußball",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Ball",
+          "forms": []
+        },
+        {
+          "word": "Tor",
+          "forms": [
+            "Tore"
+          ]
+        },
+        {
+          "word": "Spiel",
+          "forms": [
+            "Spieler"
+          ]
+        },
+        {
+          "word": "Elf",
+          "forms": []
+        },
+        {
+          "word": "Bundesliga",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0002",
+      "term": "Elfmeter",
+      "variants": [
+        "Strafstoß"
+      ],
+      "forbidden": [
+        {
+          "word": "Fußball",
+          "forms": []
+        },
+        {
+          "word": "Tor",
+          "forms": []
+        },
+        {
+          "word": "Torwart",
+          "forms": []
+        },
+        {
+          "word": "Punkt",
+          "forms": []
+        },
+        {
+          "word": "schießen",
+          "forms": [
+            "Schuss",
+            "schieß"
+          ]
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0003",
+      "term": "Torwart",
+      "variants": [
+        "Torhüter",
+        "Keeper"
+      ],
+      "forbidden": [
+        {
+          "word": "Tor",
+          "forms": [
+            "Tore"
+          ]
+        },
+        {
+          "word": "halten",
+          "forms": [
+            "halt"
+          ]
+        },
+        {
+          "word": "Handschuhe",
+          "forms": []
+        },
+        {
+          "word": "Fußball",
+          "forms": []
+        },
+        {
+          "word": "Elfmeter",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0004",
+      "term": "Schiedsrichter",
+      "variants": [
+        "Schiri"
+      ],
+      "forbidden": [
+        {
+          "word": "Pfeife",
+          "forms": [
+            "pfeifen"
+          ]
+        },
+        {
+          "word": "Spiel",
+          "forms": []
+        },
+        {
+          "word": "Karte",
+          "forms": [
+            "Karten"
+          ]
+        },
+        {
+          "word": "Regel",
+          "forms": [
+            "Regeln"
+          ]
+        },
+        {
+          "word": "Foul",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0005",
+      "term": "Gelbe Karte",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "gelb",
+          "forms": []
+        },
+        {
+          "word": "Karte",
+          "forms": []
+        },
+        {
+          "word": "Schiedsrichter",
+          "forms": []
+        },
+        {
+          "word": "Foul",
+          "forms": []
+        },
+        {
+          "word": "Verwarnung",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0006",
+      "term": "Abseits",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Fußball",
+          "forms": []
+        },
+        {
+          "word": "Linie",
+          "forms": []
+        },
+        {
+          "word": "Stürmer",
+          "forms": []
+        },
+        {
+          "word": "Fahne",
+          "forms": []
+        },
+        {
+          "word": "Regel",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0007",
+      "term": "Weltmeisterschaft",
+      "variants": [
+        "WM"
+      ],
+      "forbidden": [
+        {
+          "word": "Welt",
+          "forms": []
+        },
+        {
+          "word": "Meister",
+          "forms": []
+        },
+        {
+          "word": "Pokal",
+          "forms": []
+        },
+        {
+          "word": "Fußball",
+          "forms": []
+        },
+        {
+          "word": "vier Jahre",
+          "forms": [
+            "Jahre"
+          ]
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0008",
+      "term": "Tennis",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Schläger",
+          "forms": []
+        },
+        {
+          "word": "Ball",
+          "forms": []
+        },
+        {
+          "word": "Netz",
+          "forms": []
+        },
+        {
+          "word": "Wimbledon",
+          "forms": []
+        },
+        {
+          "word": "Satz",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0009",
+      "term": "Tischtennis",
+      "variants": [
+        "Ping-Pong"
+      ],
+      "forbidden": [
+        {
+          "word": "Tisch",
+          "forms": []
+        },
+        {
+          "word": "Platte",
+          "forms": []
+        },
+        {
+          "word": "Schläger",
+          "forms": []
+        },
+        {
+          "word": "Ball",
+          "forms": []
+        },
+        {
+          "word": "Netz",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0010",
+      "term": "Basketball",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Korb",
+          "forms": [
+            "Körbe"
+          ]
+        },
+        {
+          "word": "Ball",
+          "forms": []
+        },
+        {
+          "word": "werfen",
+          "forms": [
+            "werf"
+          ]
+        },
+        {
+          "word": "NBA",
+          "forms": []
+        },
+        {
+          "word": "dribbeln",
+          "forms": [
+            "dribbel"
+          ]
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0011",
+      "term": "Volleyball",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Netz",
+          "forms": []
+        },
+        {
+          "word": "Ball",
+          "forms": []
+        },
+        {
+          "word": "Strand",
+          "forms": [
+            "Beach"
+          ]
+        },
+        {
+          "word": "baggern",
+          "forms": [
+            "bagger"
+          ]
+        },
+        {
+          "word": "pritschen",
+          "forms": [
+            "pritsch"
+          ]
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0012",
+      "term": "Handball",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Hand",
+          "forms": []
+        },
+        {
+          "word": "Ball",
+          "forms": []
+        },
+        {
+          "word": "Tor",
+          "forms": []
+        },
+        {
+          "word": "werfen",
+          "forms": [
+            "werf"
+          ]
+        },
+        {
+          "word": "Halle",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0013",
+      "term": "Eishockey",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Eis",
+          "forms": []
+        },
+        {
+          "word": "Puck",
+          "forms": []
+        },
+        {
+          "word": "Schläger",
+          "forms": []
+        },
+        {
+          "word": "Kufen",
+          "forms": [
+            "Schlittschuh"
+          ]
+        },
+        {
+          "word": "Tor",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0014",
+      "term": "Golf",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Loch",
+          "forms": [
+            "Löcher"
+          ]
+        },
+        {
+          "word": "Schläger",
+          "forms": []
+        },
+        {
+          "word": "Ball",
+          "forms": []
+        },
+        {
+          "word": "Rasen",
+          "forms": [
+            "Green"
+          ]
+        },
+        {
+          "word": "Handicap",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0015",
+      "term": "Minigolf",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Golf",
+          "forms": []
+        },
+        {
+          "word": "Loch",
+          "forms": []
+        },
+        {
+          "word": "klein",
+          "forms": []
+        },
+        {
+          "word": "Bahn",
+          "forms": [
+            "Bahnen"
+          ]
+        },
+        {
+          "word": "Schläger",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0016",
+      "term": "Schwimmen",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Wasser",
+          "forms": []
+        },
+        {
+          "word": "Becken",
+          "forms": []
+        },
+        {
+          "word": "Bad",
+          "forms": []
+        },
+        {
+          "word": "kraulen",
+          "forms": [
+            "kraul"
+          ]
+        },
+        {
+          "word": "Brust",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0017",
+      "term": "Freibad",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Bad",
+          "forms": []
+        },
+        {
+          "word": "Schwimmbad",
+          "forms": []
+        },
+        {
+          "word": "Sommer",
+          "forms": []
+        },
+        {
+          "word": "draußen",
+          "forms": [
+            "drauß"
+          ]
+        },
+        {
+          "word": "Becken",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0018",
+      "term": "Sprungbrett",
+      "variants": [
+        "Dreimeterbrett"
+      ],
+      "forbidden": [
+        {
+          "word": "springen",
+          "forms": [
+            "spring"
+          ]
+        },
+        {
+          "word": "Brett",
+          "forms": []
+        },
+        {
+          "word": "Schwimmbad",
+          "forms": []
+        },
+        {
+          "word": "Meter",
+          "forms": []
+        },
+        {
+          "word": "Wasser",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0019",
+      "term": "Rutschbahn",
+      "variants": [
+        "Wasserrutsche"
+      ],
+      "forbidden": [
+        {
+          "word": "rutschen",
+          "forms": [
+            "rutsch"
+          ]
+        },
+        {
+          "word": "Wasser",
+          "forms": []
+        },
+        {
+          "word": "Schwimmbad",
+          "forms": []
+        },
+        {
+          "word": "Rutsche",
+          "forms": []
+        },
+        {
+          "word": "nass",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0020",
+      "term": "Seepferdchen",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Pferd",
+          "forms": []
+        },
+        {
+          "word": "See",
+          "forms": []
+        },
+        {
+          "word": "Abzeichen",
+          "forms": []
+        },
+        {
+          "word": "schwimmen",
+          "forms": [
+            "schwimm"
+          ]
+        },
+        {
+          "word": "Kind",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0021",
+      "term": "Joggen",
+      "variants": [
+        "Jogging"
+      ],
+      "forbidden": [
+        {
+          "word": "laufen",
+          "forms": [
+            "rennen",
+            "lauf"
+          ]
+        },
+        {
+          "word": "Sport",
+          "forms": []
+        },
+        {
+          "word": "Schuhe",
+          "forms": []
+        },
+        {
+          "word": "Park",
+          "forms": []
+        },
+        {
+          "word": "Kondition",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0022",
+      "term": "Marathon",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "laufen",
+          "forms": [
+            "lauf"
+          ]
+        },
+        {
+          "word": "Kilometer",
+          "forms": []
+        },
+        {
+          "word": "42",
+          "forms": []
+        },
+        {
+          "word": "Lauf",
+          "forms": []
+        },
+        {
+          "word": "Ziel",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0023",
+      "term": "Fahrrad",
+      "variants": [
+        "Rad"
+      ],
+      "forbidden": [
+        {
+          "word": "fahren",
+          "forms": [
+            "fahr"
+          ]
+        },
+        {
+          "word": "Pedal",
+          "forms": [
+            "Pedale"
+          ]
+        },
+        {
+          "word": "Lenker",
+          "forms": []
+        },
+        {
+          "word": "Reifen",
+          "forms": []
+        },
+        {
+          "word": "Klingel",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0024",
+      "term": "Helm",
+      "variants": [
+        "Fahrradhelm"
+      ],
+      "forbidden": [
+        {
+          "word": "Kopf",
+          "forms": []
+        },
+        {
+          "word": "Schutz",
+          "forms": []
+        },
+        {
+          "word": "Fahrrad",
+          "forms": []
+        },
+        {
+          "word": "tragen",
+          "forms": [
+            "trag"
+          ]
+        },
+        {
+          "word": "Unfall",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0025",
+      "term": "Rollschuh",
+      "variants": [
+        "Rollschuhe",
+        "Inliner"
+      ],
+      "forbidden": [
+        {
+          "word": "Rolle",
+          "forms": [
+            "Rollen"
+          ]
+        },
+        {
+          "word": "Schuh",
+          "forms": [
+            "Schuhe"
+          ]
+        },
+        {
+          "word": "fahren",
+          "forms": [
+            "fahr"
+          ]
+        },
+        {
+          "word": "Rad",
+          "forms": [
+            "Räder"
+          ]
+        },
+        {
+          "word": "Skates",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0026",
+      "term": "Skateboard",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Brett",
+          "forms": []
+        },
+        {
+          "word": "Rolle",
+          "forms": [
+            "Rollen"
+          ]
+        },
+        {
+          "word": "fahren",
+          "forms": [
+            "fahr"
+          ]
+        },
+        {
+          "word": "Trick",
+          "forms": [
+            "Tricks"
+          ]
+        },
+        {
+          "word": "Halfpipe",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0027",
+      "term": "Schlittschuh",
+      "variants": [
+        "Schlittschuhe"
+      ],
+      "forbidden": [
+        {
+          "word": "Eis",
+          "forms": []
+        },
+        {
+          "word": "Kufe",
+          "forms": [
+            "Kufen"
+          ]
+        },
+        {
+          "word": "laufen",
+          "forms": [
+            "lauf"
+          ]
+        },
+        {
+          "word": "Winter",
+          "forms": []
+        },
+        {
+          "word": "Schuh",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0028",
+      "term": "Schlitten",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Schnee",
+          "forms": []
+        },
+        {
+          "word": "rodeln",
+          "forms": [
+            "rodel"
+          ]
+        },
+        {
+          "word": "Berg",
+          "forms": []
+        },
+        {
+          "word": "Winter",
+          "forms": []
+        },
+        {
+          "word": "Kufe",
+          "forms": [
+            "Kufen"
+          ]
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0029",
+      "term": "Ski",
+      "variants": [
+        "Skier",
+        "Skifahren"
+      ],
+      "forbidden": [
+        {
+          "word": "Schnee",
+          "forms": []
+        },
+        {
+          "word": "Berg",
+          "forms": [
+            "Berge"
+          ]
+        },
+        {
+          "word": "Piste",
+          "forms": []
+        },
+        {
+          "word": "Lift",
+          "forms": []
+        },
+        {
+          "word": "Stöcke",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0030",
+      "term": "Snowboard",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Schnee",
+          "forms": []
+        },
+        {
+          "word": "Brett",
+          "forms": []
+        },
+        {
+          "word": "Berg",
+          "forms": []
+        },
+        {
+          "word": "Piste",
+          "forms": []
+        },
+        {
+          "word": "Ski",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0031",
+      "term": "Schneemann",
+      "variants": [
+        "Schneemänner"
+      ],
+      "forbidden": [
+        {
+          "word": "Schnee",
+          "forms": []
+        },
+        {
+          "word": "Karotte",
+          "forms": [
+            "Möhre"
+          ]
+        },
+        {
+          "word": "Winter",
+          "forms": []
+        },
+        {
+          "word": "bauen",
+          "forms": []
+        },
+        {
+          "word": "Kugel",
+          "forms": [
+            "Kugeln"
+          ]
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0032",
+      "term": "Schneeballschlacht",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Schnee",
+          "forms": []
+        },
+        {
+          "word": "Ball",
+          "forms": [
+            "Bälle"
+          ]
+        },
+        {
+          "word": "werfen",
+          "forms": [
+            "werf"
+          ]
+        },
+        {
+          "word": "Winter",
+          "forms": []
+        },
+        {
+          "word": "Schlacht",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0033",
+      "term": "Zelt",
+      "variants": [
+        "Zelte"
+      ],
+      "forbidden": [
+        {
+          "word": "Camping",
+          "forms": []
+        },
+        {
+          "word": "schlafen",
+          "forms": [
+            "schlaf"
+          ]
+        },
+        {
+          "word": "Hering",
+          "forms": [
+            "Heringe"
+          ]
+        },
+        {
+          "word": "aufbauen",
+          "forms": [
+            "aufbau"
+          ]
+        },
+        {
+          "word": "Plane",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0034",
+      "term": "Schlafsack",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "schlafen",
+          "forms": [
+            "schlaf"
+          ]
+        },
+        {
+          "word": "Sack",
+          "forms": []
+        },
+        {
+          "word": "Zelt",
+          "forms": []
+        },
+        {
+          "word": "Camping",
+          "forms": []
+        },
+        {
+          "word": "Reißverschluss",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0035",
+      "term": "Lagerfeuer",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Feuer",
+          "forms": []
+        },
+        {
+          "word": "Holz",
+          "forms": []
+        },
+        {
+          "word": "Stockbrot",
+          "forms": []
+        },
+        {
+          "word": "Camping",
+          "forms": []
+        },
+        {
+          "word": "Abend",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0036",
+      "term": "Picknick",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Decke",
+          "forms": []
+        },
+        {
+          "word": "Korb",
+          "forms": []
+        },
+        {
+          "word": "Wiese",
+          "forms": []
+        },
+        {
+          "word": "essen",
+          "forms": []
+        },
+        {
+          "word": "draußen",
+          "forms": [
+            "drauß"
+          ]
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0037",
+      "term": "Wandern",
+      "variants": [
+        "Wanderung"
+      ],
+      "forbidden": [
+        {
+          "word": "Berg",
+          "forms": [
+            "Berge"
+          ]
+        },
+        {
+          "word": "laufen",
+          "forms": [
+            "gehen",
+            "lauf"
+          ]
+        },
+        {
+          "word": "Stiefel",
+          "forms": []
+        },
+        {
+          "word": "Weg",
+          "forms": []
+        },
+        {
+          "word": "Natur",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0038",
+      "term": "Angeln",
+      "variants": [
+        "Angel"
+      ],
+      "forbidden": [
+        {
+          "word": "Fisch",
+          "forms": [
+            "Fische"
+          ]
+        },
+        {
+          "word": "Haken",
+          "forms": []
+        },
+        {
+          "word": "Wurm",
+          "forms": []
+        },
+        {
+          "word": "See",
+          "forms": []
+        },
+        {
+          "word": "Rute",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0039",
+      "term": "Drachen",
+      "variants": [
+        "Flugdrache"
+      ],
+      "forbidden": [
+        {
+          "word": "steigen",
+          "forms": [
+            "steig"
+          ]
+        },
+        {
+          "word": "Wind",
+          "forms": []
+        },
+        {
+          "word": "Schnur",
+          "forms": []
+        },
+        {
+          "word": "Herbst",
+          "forms": []
+        },
+        {
+          "word": "fliegen",
+          "forms": [
+            "flieg"
+          ]
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0040",
+      "term": "Puzzle",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Teil",
+          "forms": [
+            "Teile"
+          ]
+        },
+        {
+          "word": "legen",
+          "forms": []
+        },
+        {
+          "word": "Bild",
+          "forms": []
+        },
+        {
+          "word": "zusammensetzen",
+          "forms": [
+            "zusammensetz"
+          ]
+        },
+        {
+          "word": "tausend",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0041",
+      "term": "Kreuzworträtsel",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Kreuz",
+          "forms": []
+        },
+        {
+          "word": "Wort",
+          "forms": [
+            "Wörter"
+          ]
+        },
+        {
+          "word": "Rätsel",
+          "forms": []
+        },
+        {
+          "word": "Kästchen",
+          "forms": []
+        },
+        {
+          "word": "Zeitung",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0042",
+      "term": "Sudoku",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Zahl",
+          "forms": [
+            "Zahlen"
+          ]
+        },
+        {
+          "word": "Rätsel",
+          "forms": []
+        },
+        {
+          "word": "neun",
+          "forms": []
+        },
+        {
+          "word": "Kästchen",
+          "forms": []
+        },
+        {
+          "word": "Japan",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0043",
+      "term": "Schach",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "König",
+          "forms": []
+        },
+        {
+          "word": "Dame",
+          "forms": []
+        },
+        {
+          "word": "Brett",
+          "forms": []
+        },
+        {
+          "word": "matt",
+          "forms": []
+        },
+        {
+          "word": "Figur",
+          "forms": [
+            "Figuren"
+          ]
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0044",
+      "term": "Würfel",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "sechs",
+          "forms": []
+        },
+        {
+          "word": "Augen",
+          "forms": []
+        },
+        {
+          "word": "werfen",
+          "forms": [
+            "würfeln",
+            "werf"
+          ]
+        },
+        {
+          "word": "Spiel",
+          "forms": []
+        },
+        {
+          "word": "Zahl",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0045",
+      "term": "Mensch ärgere Dich nicht",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "ärgern",
+          "forms": [
+            "ärger"
+          ]
+        },
+        {
+          "word": "Spiel",
+          "forms": []
+        },
+        {
+          "word": "Würfel",
+          "forms": []
+        },
+        {
+          "word": "Figur",
+          "forms": [
+            "Figuren"
+          ]
+        },
+        {
+          "word": "rausschmeißen",
+          "forms": [
+            "rauswerfen",
+            "rausschmeiß"
+          ]
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0046",
+      "term": "Monopoly",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Spiel",
+          "forms": []
+        },
+        {
+          "word": "Straße",
+          "forms": [
+            "Straßen"
+          ]
+        },
+        {
+          "word": "Geld",
+          "forms": []
+        },
+        {
+          "word": "Hotel",
+          "forms": []
+        },
+        {
+          "word": "Gefängnis",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0047",
+      "term": "Memory",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Karte",
+          "forms": [
+            "Karten"
+          ]
+        },
+        {
+          "word": "Paar",
+          "forms": [
+            "Paare"
+          ]
+        },
+        {
+          "word": "merken",
+          "forms": [
+            "merk"
+          ]
+        },
+        {
+          "word": "Gedächtnis",
+          "forms": []
+        },
+        {
+          "word": "umdrehen",
+          "forms": [
+            "umdreh"
+          ]
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0048",
+      "term": "Kartenspiel",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Karte",
+          "forms": [
+            "Karten"
+          ]
+        },
+        {
+          "word": "mischen",
+          "forms": [
+            "misch"
+          ]
+        },
+        {
+          "word": "geben",
+          "forms": []
+        },
+        {
+          "word": "Spiel",
+          "forms": []
+        },
+        {
+          "word": "Skat",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0049",
+      "term": "Verstecken",
+      "variants": [
+        "Versteckspiel"
+      ],
+      "forbidden": [
+        {
+          "word": "verbergen",
+          "forms": [
+            "verberg"
+          ]
+        },
+        {
+          "word": "suchen",
+          "forms": [
+            "such"
+          ]
+        },
+        {
+          "word": "zählen",
+          "forms": [
+            "zähl"
+          ]
+        },
+        {
+          "word": "Kinder",
+          "forms": []
+        },
+        {
+          "word": "finden",
+          "forms": [
+            "find"
+          ]
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0050",
+      "term": "Fangen",
+      "variants": [
+        "Fangspiel"
+      ],
+      "forbidden": [
+        {
+          "word": "Fänger",
+          "forms": []
+        },
+        {
+          "word": "rennen",
+          "forms": [
+            "renn"
+          ]
+        },
+        {
+          "word": "Kinder",
+          "forms": []
+        },
+        {
+          "word": "abschlagen",
+          "forms": [
+            "abschlag"
+          ]
+        },
+        {
+          "word": "Spiel",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0051",
+      "term": "Seilspringen",
+      "variants": [
+        "Seilhüpfen"
+      ],
+      "forbidden": [
+        {
+          "word": "Seil",
+          "forms": []
+        },
+        {
+          "word": "springen",
+          "forms": [
+            "hüpfen",
+            "spring"
+          ]
+        },
+        {
+          "word": "Kinder",
+          "forms": []
+        },
+        {
+          "word": "Pausenhof",
+          "forms": []
+        },
+        {
+          "word": "drehen",
+          "forms": [
+            "dreh"
+          ]
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0052",
+      "term": "Gummitwist",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Gummi",
+          "forms": []
+        },
+        {
+          "word": "springen",
+          "forms": [
+            "hüpfen",
+            "spring"
+          ]
+        },
+        {
+          "word": "Band",
+          "forms": []
+        },
+        {
+          "word": "Mädchen",
+          "forms": []
+        },
+        {
+          "word": "Beine",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0053",
+      "term": "Kino",
+      "variants": [
+        "Kinos"
+      ],
+      "forbidden": [
+        {
+          "word": "Film",
+          "forms": [
+            "Filme"
+          ]
+        },
+        {
+          "word": "Leinwand",
+          "forms": []
+        },
+        {
+          "word": "Popcorn",
+          "forms": []
+        },
+        {
+          "word": "Ticket",
+          "forms": [
+            "Karte"
+          ]
+        },
+        {
+          "word": "Saal",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0054",
+      "term": "Theater",
+      "variants": [
+        "Theatern"
+      ],
+      "forbidden": [
+        {
+          "word": "Bühne",
+          "forms": []
+        },
+        {
+          "word": "Schauspieler",
+          "forms": []
+        },
+        {
+          "word": "Vorhang",
+          "forms": []
+        },
+        {
+          "word": "Stück",
+          "forms": []
+        },
+        {
+          "word": "Applaus",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0055",
+      "term": "Konzert",
+      "variants": [
+        "Konzerte"
+      ],
+      "forbidden": [
+        {
+          "word": "Musik",
+          "forms": []
+        },
+        {
+          "word": "Band",
+          "forms": []
+        },
+        {
+          "word": "Bühne",
+          "forms": []
+        },
+        {
+          "word": "live",
+          "forms": []
+        },
+        {
+          "word": "Karte",
+          "forms": [
+            "Tickets"
+          ]
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0056",
+      "term": "Zoo",
+      "variants": [
+        "Tierpark"
+      ],
+      "forbidden": [
+        {
+          "word": "Tier",
+          "forms": [
+            "Tiere"
+          ]
+        },
+        {
+          "word": "Gehege",
+          "forms": []
+        },
+        {
+          "word": "Elefant",
+          "forms": []
+        },
+        {
+          "word": "Affe",
+          "forms": [
+            "Affen"
+          ]
+        },
+        {
+          "word": "Wärter",
+          "forms": [
+            "Pfleger"
+          ]
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0057",
+      "term": "Zirkus",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Clown",
+          "forms": [
+            "Clowns"
+          ]
+        },
+        {
+          "word": "Manege",
+          "forms": []
+        },
+        {
+          "word": "Zelt",
+          "forms": []
+        },
+        {
+          "word": "Akrobat",
+          "forms": [
+            "Akrobaten"
+          ]
+        },
+        {
+          "word": "Löwe",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0058",
+      "term": "Freizeitpark",
+      "variants": [
+        "Vergnügungspark"
+      ],
+      "forbidden": [
+        {
+          "word": "Achterbahn",
+          "forms": []
+        },
+        {
+          "word": "Park",
+          "forms": []
+        },
+        {
+          "word": "Fahrgeschäft",
+          "forms": [
+            "Fahrgeschäfte"
+          ]
+        },
+        {
+          "word": "Eintritt",
+          "forms": []
+        },
+        {
+          "word": "Spaß",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0059",
+      "term": "Achterbahn",
+      "variants": [
+        "Achterbahnen"
+      ],
+      "forbidden": [
+        {
+          "word": "Looping",
+          "forms": []
+        },
+        {
+          "word": "schnell",
+          "forms": []
+        },
+        {
+          "word": "Freizeitpark",
+          "forms": []
+        },
+        {
+          "word": "schreien",
+          "forms": [
+            "schrei"
+          ]
+        },
+        {
+          "word": "Wagen",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0060",
+      "term": "Riesenrad",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Rad",
+          "forms": []
+        },
+        {
+          "word": "groß",
+          "forms": [
+            "riesig"
+          ]
+        },
+        {
+          "word": "Kirmes",
+          "forms": []
+        },
+        {
+          "word": "drehen",
+          "forms": [
+            "dreh"
+          ]
+        },
+        {
+          "word": "Gondel",
+          "forms": [
+            "Gondeln"
+          ]
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0061",
+      "term": "Karussell",
+      "variants": [
+        "Karussells"
+      ],
+      "forbidden": [
+        {
+          "word": "drehen",
+          "forms": [
+            "dreh"
+          ]
+        },
+        {
+          "word": "Kirmes",
+          "forms": []
+        },
+        {
+          "word": "Pferd",
+          "forms": [
+            "Pferde"
+          ]
+        },
+        {
+          "word": "Kinder",
+          "forms": []
+        },
+        {
+          "word": "rund",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0062",
+      "term": "Kirmes",
+      "variants": [
+        "Jahrmarkt",
+        "Rummel"
+      ],
+      "forbidden": [
+        {
+          "word": "Fahrgeschäft",
+          "forms": []
+        },
+        {
+          "word": "Riesenrad",
+          "forms": []
+        },
+        {
+          "word": "Zuckerwatte",
+          "forms": []
+        },
+        {
+          "word": "Fest",
+          "forms": []
+        },
+        {
+          "word": "Karussell",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0063",
+      "term": "Zuckerwatte",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Zucker",
+          "forms": []
+        },
+        {
+          "word": "Watte",
+          "forms": []
+        },
+        {
+          "word": "rosa",
+          "forms": []
+        },
+        {
+          "word": "Kirmes",
+          "forms": []
+        },
+        {
+          "word": "Stiel",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0064",
+      "term": "Oktoberfest",
+      "variants": [
+        "Wiesn"
+      ],
+      "forbidden": [
+        {
+          "word": "München",
+          "forms": []
+        },
+        {
+          "word": "Bier",
+          "forms": []
+        },
+        {
+          "word": "Zelt",
+          "forms": []
+        },
+        {
+          "word": "Oktober",
+          "forms": []
+        },
+        {
+          "word": "Dirndl",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0065",
+      "term": "Dirndl",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Kleid",
+          "forms": []
+        },
+        {
+          "word": "Bayern",
+          "forms": []
+        },
+        {
+          "word": "Oktoberfest",
+          "forms": []
+        },
+        {
+          "word": "Schürze",
+          "forms": []
+        },
+        {
+          "word": "Tracht",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0066",
+      "term": "Lederhose",
+      "variants": [
+        "Lederhosen"
+      ],
+      "forbidden": [
+        {
+          "word": "Leder",
+          "forms": []
+        },
+        {
+          "word": "Hose",
+          "forms": []
+        },
+        {
+          "word": "Bayern",
+          "forms": []
+        },
+        {
+          "word": "Tracht",
+          "forms": []
+        },
+        {
+          "word": "Oktoberfest",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0067",
+      "term": "Karneval",
+      "variants": [
+        "Fasching",
+        "Fastnacht"
+      ],
+      "forbidden": [
+        {
+          "word": "Kostüm",
+          "forms": [
+            "verkleiden"
+          ]
+        },
+        {
+          "word": "Köln",
+          "forms": [
+            "Mainz"
+          ]
+        },
+        {
+          "word": "Helau",
+          "forms": [
+            "Alaaf"
+          ]
+        },
+        {
+          "word": "Umzug",
+          "forms": []
+        },
+        {
+          "word": "Februar",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0068",
+      "term": "Kostüm",
+      "variants": [
+        "Verkleidung"
+      ],
+      "forbidden": [
+        {
+          "word": "verkleiden",
+          "forms": [
+            "verkleid"
+          ]
+        },
+        {
+          "word": "Fasching",
+          "forms": [
+            "Karneval"
+          ]
+        },
+        {
+          "word": "Party",
+          "forms": []
+        },
+        {
+          "word": "Maske",
+          "forms": []
+        },
+        {
+          "word": "anziehen",
+          "forms": [
+            "anzieh"
+          ]
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0069",
+      "term": "Party",
+      "variants": [
+        "Feier"
+      ],
+      "forbidden": [
+        {
+          "word": "feiern",
+          "forms": [
+            "feier"
+          ]
+        },
+        {
+          "word": "Musik",
+          "forms": []
+        },
+        {
+          "word": "tanzen",
+          "forms": [
+            "tanz"
+          ]
+        },
+        {
+          "word": "Gäste",
+          "forms": []
+        },
+        {
+          "word": "Getränke",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0070",
+      "term": "Disco",
+      "variants": [
+        "Diskothek",
+        "Club"
+      ],
+      "forbidden": [
+        {
+          "word": "tanzen",
+          "forms": [
+            "tanz"
+          ]
+        },
+        {
+          "word": "Musik",
+          "forms": []
+        },
+        {
+          "word": "DJ",
+          "forms": []
+        },
+        {
+          "word": "Nacht",
+          "forms": []
+        },
+        {
+          "word": "Tanzfläche",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0071",
+      "term": "Karaoke",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "singen",
+          "forms": [
+            "sing"
+          ]
+        },
+        {
+          "word": "Mikrofon",
+          "forms": []
+        },
+        {
+          "word": "Lied",
+          "forms": [
+            "Lieder"
+          ]
+        },
+        {
+          "word": "Text",
+          "forms": []
+        },
+        {
+          "word": "Bildschirm",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0072",
+      "term": "Urlaub",
+      "variants": [
+        "Ferien"
+      ],
+      "forbidden": [
+        {
+          "word": "Reise",
+          "forms": [
+            "reisen"
+          ]
+        },
+        {
+          "word": "frei",
+          "forms": []
+        },
+        {
+          "word": "Strand",
+          "forms": []
+        },
+        {
+          "word": "Hotel",
+          "forms": []
+        },
+        {
+          "word": "Koffer",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0073",
+      "term": "Koffer",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "packen",
+          "forms": [
+            "pack"
+          ]
+        },
+        {
+          "word": "Reise",
+          "forms": []
+        },
+        {
+          "word": "Urlaub",
+          "forms": []
+        },
+        {
+          "word": "Rollen",
+          "forms": []
+        },
+        {
+          "word": "Flughafen",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0074",
+      "term": "Reisepass",
+      "variants": [
+        "Pass"
+      ],
+      "forbidden": [
+        {
+          "word": "Ausweis",
+          "forms": []
+        },
+        {
+          "word": "Grenze",
+          "forms": []
+        },
+        {
+          "word": "Foto",
+          "forms": []
+        },
+        {
+          "word": "Reise",
+          "forms": []
+        },
+        {
+          "word": "Behörde",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0075",
+      "term": "Flughafen",
+      "variants": [
+        "Airport"
+      ],
+      "forbidden": [
+        {
+          "word": "Flugzeug",
+          "forms": [
+            "Flugzeuge"
+          ]
+        },
+        {
+          "word": "Terminal",
+          "forms": []
+        },
+        {
+          "word": "Gate",
+          "forms": []
+        },
+        {
+          "word": "Abflug",
+          "forms": []
+        },
+        {
+          "word": "Koffer",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0076",
+      "term": "Flugzeug",
+      "variants": [
+        "Flieger"
+      ],
+      "forbidden": [
+        {
+          "word": "fliegen",
+          "forms": [
+            "flieg"
+          ]
+        },
+        {
+          "word": "Pilot",
+          "forms": []
+        },
+        {
+          "word": "Flügel",
+          "forms": []
+        },
+        {
+          "word": "Flughafen",
+          "forms": []
+        },
+        {
+          "word": "Himmel",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0077",
+      "term": "Pilot",
+      "variants": [
+        "Pilotin"
+      ],
+      "forbidden": [
+        {
+          "word": "fliegen",
+          "forms": [
+            "flieg"
+          ]
+        },
+        {
+          "word": "Flugzeug",
+          "forms": []
+        },
+        {
+          "word": "Cockpit",
+          "forms": []
+        },
+        {
+          "word": "Kapitän",
+          "forms": []
+        },
+        {
+          "word": "Uniform",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0078",
+      "term": "Zug",
+      "variants": [
+        "Bahn",
+        "Eisenbahn"
+      ],
+      "forbidden": [
+        {
+          "word": "Gleis",
+          "forms": [
+            "Gleise"
+          ]
+        },
+        {
+          "word": "Bahnhof",
+          "forms": []
+        },
+        {
+          "word": "Lok",
+          "forms": [
+            "Lokomotive"
+          ]
+        },
+        {
+          "word": "Schaffner",
+          "forms": []
+        },
+        {
+          "word": "fahren",
+          "forms": [
+            "fahr"
+          ]
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0079",
+      "term": "Bahnhof",
+      "variants": [
+        "Bahnhöfe"
+      ],
+      "forbidden": [
+        {
+          "word": "Zug",
+          "forms": [
+            "Züge"
+          ]
+        },
+        {
+          "word": "Gleis",
+          "forms": []
+        },
+        {
+          "word": "Bahn",
+          "forms": []
+        },
+        {
+          "word": "Fahrkarte",
+          "forms": []
+        },
+        {
+          "word": "Bahnsteig",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0080",
+      "term": "Fahrkarte",
+      "variants": [
+        "Ticket",
+        "Fahrschein"
+      ],
+      "forbidden": [
+        {
+          "word": "Bahn",
+          "forms": []
+        },
+        {
+          "word": "Zug",
+          "forms": []
+        },
+        {
+          "word": "kaufen",
+          "forms": [
+            "kauf"
+          ]
+        },
+        {
+          "word": "Automat",
+          "forms": []
+        },
+        {
+          "word": "Kontrolle",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0081",
+      "term": "Schaffner",
+      "variants": [
+        "Zugbegleiter"
+      ],
+      "forbidden": [
+        {
+          "word": "Zug",
+          "forms": []
+        },
+        {
+          "word": "Fahrkarte",
+          "forms": []
+        },
+        {
+          "word": "kontrollieren",
+          "forms": [
+            "Kontrolle",
+            "kontrollier"
+          ]
+        },
+        {
+          "word": "Bahn",
+          "forms": []
+        },
+        {
+          "word": "Uniform",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0082",
+      "term": "Bus",
+      "variants": [
+        "Busse"
+      ],
+      "forbidden": [
+        {
+          "word": "Haltestelle",
+          "forms": []
+        },
+        {
+          "word": "fahren",
+          "forms": [
+            "fahr"
+          ]
+        },
+        {
+          "word": "Fahrer",
+          "forms": []
+        },
+        {
+          "word": "Linie",
+          "forms": []
+        },
+        {
+          "word": "Ticket",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0083",
+      "term": "Taxi",
+      "variants": [
+        "Taxis"
+      ],
+      "forbidden": [
+        {
+          "word": "fahren",
+          "forms": [
+            "fahr"
+          ]
+        },
+        {
+          "word": "Fahrer",
+          "forms": []
+        },
+        {
+          "word": "Geld",
+          "forms": []
+        },
+        {
+          "word": "gelb",
+          "forms": []
+        },
+        {
+          "word": "Taxameter",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0084",
+      "term": "Auto",
+      "variants": [
+        "Wagen",
+        "PKW"
+      ],
+      "forbidden": [
+        {
+          "word": "fahren",
+          "forms": [
+            "fahr"
+          ]
+        },
+        {
+          "word": "Reifen",
+          "forms": []
+        },
+        {
+          "word": "Motor",
+          "forms": []
+        },
+        {
+          "word": "Lenkrad",
+          "forms": []
+        },
+        {
+          "word": "Straße",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0085",
+      "term": "Tankstelle",
+      "variants": [
+        "Tankstellen"
+      ],
+      "forbidden": [
+        {
+          "word": "tanken",
+          "forms": [
+            "tank"
+          ]
+        },
+        {
+          "word": "Benzin",
+          "forms": []
+        },
+        {
+          "word": "Diesel",
+          "forms": []
+        },
+        {
+          "word": "Auto",
+          "forms": []
+        },
+        {
+          "word": "Säule",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0086",
+      "term": "Stau",
+      "variants": [
+        "Staus"
+      ],
+      "forbidden": [
+        {
+          "word": "Autobahn",
+          "forms": []
+        },
+        {
+          "word": "stehen",
+          "forms": [
+            "steh"
+          ]
+        },
+        {
+          "word": "Auto",
+          "forms": [
+            "Autos"
+          ]
+        },
+        {
+          "word": "Verkehr",
+          "forms": []
+        },
+        {
+          "word": "Ferien",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0087",
+      "term": "Autobahn",
+      "variants": [
+        "Autobahnen"
+      ],
+      "forbidden": [
+        {
+          "word": "Auto",
+          "forms": []
+        },
+        {
+          "word": "schnell",
+          "forms": []
+        },
+        {
+          "word": "Spur",
+          "forms": []
+        },
+        {
+          "word": "Raststätte",
+          "forms": []
+        },
+        {
+          "word": "Straße",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0088",
+      "term": "Ampel",
+      "variants": [
+        "Ampeln"
+      ],
+      "forbidden": [
+        {
+          "word": "rot",
+          "forms": []
+        },
+        {
+          "word": "grün",
+          "forms": []
+        },
+        {
+          "word": "gelb",
+          "forms": []
+        },
+        {
+          "word": "Kreuzung",
+          "forms": []
+        },
+        {
+          "word": "Verkehr",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0089",
+      "term": "Zebrastreifen",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Zebra",
+          "forms": []
+        },
+        {
+          "word": "Streifen",
+          "forms": []
+        },
+        {
+          "word": "Fußgänger",
+          "forms": []
+        },
+        {
+          "word": "Straße",
+          "forms": []
+        },
+        {
+          "word": "überqueren",
+          "forms": [
+            "überquer"
+          ]
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0090",
+      "term": "Führerschein",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "fahren",
+          "forms": [
+            "fahr"
+          ]
+        },
+        {
+          "word": "Prüfung",
+          "forms": []
+        },
+        {
+          "word": "Auto",
+          "forms": []
+        },
+        {
+          "word": "Fahrschule",
+          "forms": []
+        },
+        {
+          "word": "Lappen",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0091",
+      "term": "Navi",
+      "variants": [
+        "Navigationsgerät"
+      ],
+      "forbidden": [
+        {
+          "word": "Weg",
+          "forms": []
+        },
+        {
+          "word": "Karte",
+          "forms": []
+        },
+        {
+          "word": "Route",
+          "forms": []
+        },
+        {
+          "word": "Auto",
+          "forms": []
+        },
+        {
+          "word": "Stimme",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0092",
+      "term": "Wohnmobil",
+      "variants": [
+        "Wohnwagen"
+      ],
+      "forbidden": [
+        {
+          "word": "wohnen",
+          "forms": [
+            "wohn"
+          ]
+        },
+        {
+          "word": "Camping",
+          "forms": []
+        },
+        {
+          "word": "fahren",
+          "forms": [
+            "fahr"
+          ]
+        },
+        {
+          "word": "Auto",
+          "forms": []
+        },
+        {
+          "word": "Urlaub",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0093",
+      "term": "Schiff",
+      "variants": [
+        "Schiffe"
+      ],
+      "forbidden": [
+        {
+          "word": "Meer",
+          "forms": []
+        },
+        {
+          "word": "Kapitän",
+          "forms": []
+        },
+        {
+          "word": "Hafen",
+          "forms": []
+        },
+        {
+          "word": "Wasser",
+          "forms": []
+        },
+        {
+          "word": "Dampfer",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0094",
+      "term": "Fähre",
+      "variants": [
+        "Fähren"
+      ],
+      "forbidden": [
+        {
+          "word": "Schiff",
+          "forms": []
+        },
+        {
+          "word": "übersetzen",
+          "forms": [
+            "übersetz"
+          ]
+        },
+        {
+          "word": "Auto",
+          "forms": [
+            "Autos"
+          ]
+        },
+        {
+          "word": "Insel",
+          "forms": []
+        },
+        {
+          "word": "Hafen",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0095",
+      "term": "Kreuzfahrt",
+      "variants": [
+        "Kreuzfahrtschiff"
+      ],
+      "forbidden": [
+        {
+          "word": "Schiff",
+          "forms": []
+        },
+        {
+          "word": "Meer",
+          "forms": []
+        },
+        {
+          "word": "Urlaub",
+          "forms": []
+        },
+        {
+          "word": "Kabine",
+          "forms": []
+        },
+        {
+          "word": "Hafen",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0096",
+      "term": "Segelboot",
+      "variants": [
+        "Segeln"
+      ],
+      "forbidden": [
+        {
+          "word": "Segel",
+          "forms": []
+        },
+        {
+          "word": "Wind",
+          "forms": []
+        },
+        {
+          "word": "Boot",
+          "forms": []
+        },
+        {
+          "word": "Wasser",
+          "forms": []
+        },
+        {
+          "word": "Mast",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0097",
+      "term": "Hotel",
+      "variants": [
+        "Hotels"
+      ],
+      "forbidden": [
+        {
+          "word": "übernachten",
+          "forms": [
+            "übernacht"
+          ]
+        },
+        {
+          "word": "Zimmer",
+          "forms": []
+        },
+        {
+          "word": "Rezeption",
+          "forms": []
+        },
+        {
+          "word": "Urlaub",
+          "forms": []
+        },
+        {
+          "word": "Sterne",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0098",
+      "term": "Strand",
+      "variants": [
+        "Strände"
+      ],
+      "forbidden": [
+        {
+          "word": "Sand",
+          "forms": []
+        },
+        {
+          "word": "Meer",
+          "forms": []
+        },
+        {
+          "word": "Sonne",
+          "forms": []
+        },
+        {
+          "word": "Urlaub",
+          "forms": []
+        },
+        {
+          "word": "baden",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0099",
+      "term": "Sandburg",
+      "variants": [
+        "Sandburgen"
+      ],
+      "forbidden": [
+        {
+          "word": "Sand",
+          "forms": []
+        },
+        {
+          "word": "Burg",
+          "forms": []
+        },
+        {
+          "word": "Strand",
+          "forms": []
+        },
+        {
+          "word": "bauen",
+          "forms": []
+        },
+        {
+          "word": "Eimer",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0100",
+      "term": "Sonnencreme",
+      "variants": [
+        "Sonnenschutz"
+      ],
+      "forbidden": [
+        {
+          "word": "Sonne",
+          "forms": []
+        },
+        {
+          "word": "Creme",
+          "forms": []
+        },
+        {
+          "word": "eincremen",
+          "forms": [
+            "eincrem"
+          ]
+        },
+        {
+          "word": "Sonnenbrand",
+          "forms": []
+        },
+        {
+          "word": "Lichtschutzfaktor",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0101",
+      "term": "Sonnenbrille",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Sonne",
+          "forms": []
+        },
+        {
+          "word": "Brille",
+          "forms": []
+        },
+        {
+          "word": "Augen",
+          "forms": []
+        },
+        {
+          "word": "dunkel",
+          "forms": []
+        },
+        {
+          "word": "Sommer",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0102",
+      "term": "Badehose",
+      "variants": [
+        "Badeanzug",
+        "Bikini"
+      ],
+      "forbidden": [
+        {
+          "word": "baden",
+          "forms": []
+        },
+        {
+          "word": "Hose",
+          "forms": []
+        },
+        {
+          "word": "schwimmen",
+          "forms": [
+            "schwimm"
+          ]
+        },
+        {
+          "word": "Strand",
+          "forms": []
+        },
+        {
+          "word": "anziehen",
+          "forms": [
+            "anzieh"
+          ]
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0103",
+      "term": "Luftmatratze",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Luft",
+          "forms": []
+        },
+        {
+          "word": "Matratze",
+          "forms": []
+        },
+        {
+          "word": "aufblasen",
+          "forms": [
+            "pumpen",
+            "aufblas"
+          ]
+        },
+        {
+          "word": "Wasser",
+          "forms": []
+        },
+        {
+          "word": "schwimmen",
+          "forms": [
+            "schwimm"
+          ]
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0104",
+      "term": "Strandkorb",
+      "variants": [
+        "Strandkörbe"
+      ],
+      "forbidden": [
+        {
+          "word": "Strand",
+          "forms": []
+        },
+        {
+          "word": "Korb",
+          "forms": []
+        },
+        {
+          "word": "Nordsee",
+          "forms": [
+            "Ostsee"
+          ]
+        },
+        {
+          "word": "sitzen",
+          "forms": [
+            "sitz"
+          ]
+        },
+        {
+          "word": "Wind",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0105",
+      "term": "Postkarte",
+      "variants": [
+        "Ansichtskarte"
+      ],
+      "forbidden": [
+        {
+          "word": "Karte",
+          "forms": []
+        },
+        {
+          "word": "Urlaub",
+          "forms": []
+        },
+        {
+          "word": "schreiben",
+          "forms": [
+            "schreib"
+          ]
+        },
+        {
+          "word": "Post",
+          "forms": []
+        },
+        {
+          "word": "Gruß",
+          "forms": [
+            "Grüße"
+          ]
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0106",
+      "term": "Souvenir",
+      "variants": [
+        "Andenken",
+        "Mitbringsel"
+      ],
+      "forbidden": [
+        {
+          "word": "Urlaub",
+          "forms": []
+        },
+        {
+          "word": "mitbringen",
+          "forms": [
+            "mitbring"
+          ]
+        },
+        {
+          "word": "Erinnerung",
+          "forms": []
+        },
+        {
+          "word": "kaufen",
+          "forms": [
+            "kauf"
+          ]
+        },
+        {
+          "word": "Reise",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0107",
+      "term": "Reiseführer",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Reise",
+          "forms": []
+        },
+        {
+          "word": "Buch",
+          "forms": []
+        },
+        {
+          "word": "Führer",
+          "forms": []
+        },
+        {
+          "word": "Sehenswürdigkeiten",
+          "forms": []
+        },
+        {
+          "word": "Stadt",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0108",
+      "term": "Sehenswürdigkeit",
+      "variants": [
+        "Sehenswürdigkeiten"
+      ],
+      "forbidden": [
+        {
+          "word": "sehen",
+          "forms": []
+        },
+        {
+          "word": "Tourist",
+          "forms": [
+            "Touristen"
+          ]
+        },
+        {
+          "word": "Stadt",
+          "forms": []
+        },
+        {
+          "word": "besichtigen",
+          "forms": [
+            "besichtig"
+          ]
+        },
+        {
+          "word": "Denkmal",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0109",
+      "term": "Eiffelturm",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Paris",
+          "forms": []
+        },
+        {
+          "word": "Turm",
+          "forms": []
+        },
+        {
+          "word": "Frankreich",
+          "forms": []
+        },
+        {
+          "word": "Eisen",
+          "forms": []
+        },
+        {
+          "word": "hoch",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0110",
+      "term": "Brandenburger Tor",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Berlin",
+          "forms": []
+        },
+        {
+          "word": "Tor",
+          "forms": []
+        },
+        {
+          "word": "Quadriga",
+          "forms": []
+        },
+        {
+          "word": "Mauer",
+          "forms": []
+        },
+        {
+          "word": "Wahrzeichen",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0111",
+      "term": "Kölner Dom",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Köln",
+          "forms": []
+        },
+        {
+          "word": "Kirche",
+          "forms": []
+        },
+        {
+          "word": "Turm",
+          "forms": [
+            "Türme"
+          ]
+        },
+        {
+          "word": "Rhein",
+          "forms": []
+        },
+        {
+          "word": "gotisch",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0112",
+      "term": "Schloss Neuschwanstein",
+      "variants": [
+        "Neuschwanstein"
+      ],
+      "forbidden": [
+        {
+          "word": "Schloss",
+          "forms": []
+        },
+        {
+          "word": "König",
+          "forms": []
+        },
+        {
+          "word": "Ludwig",
+          "forms": []
+        },
+        {
+          "word": "Bayern",
+          "forms": []
+        },
+        {
+          "word": "Disney",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0113",
+      "term": "Freiheitsstatue",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Freiheit",
+          "forms": []
+        },
+        {
+          "word": "Statue",
+          "forms": []
+        },
+        {
+          "word": "New York",
+          "forms": []
+        },
+        {
+          "word": "Fackel",
+          "forms": []
+        },
+        {
+          "word": "Amerika",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0114",
+      "term": "Pyramide",
+      "variants": [
+        "Pyramiden"
+      ],
+      "forbidden": [
+        {
+          "word": "Ägypten",
+          "forms": []
+        },
+        {
+          "word": "Pharao",
+          "forms": []
+        },
+        {
+          "word": "Wüste",
+          "forms": []
+        },
+        {
+          "word": "Spitze",
+          "forms": []
+        },
+        {
+          "word": "Grab",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0115",
+      "term": "Kamera",
+      "variants": [
+        "Fotoapparat"
+      ],
+      "forbidden": [
+        {
+          "word": "Foto",
+          "forms": [
+            "Fotos"
+          ]
+        },
+        {
+          "word": "Bild",
+          "forms": [
+            "Bilder"
+          ]
+        },
+        {
+          "word": "Objektiv",
+          "forms": []
+        },
+        {
+          "word": "knipsen",
+          "forms": [
+            "knips"
+          ]
+        },
+        {
+          "word": "Linse",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0116",
+      "term": "Selfie",
+      "variants": [
+        "Selfies"
+      ],
+      "forbidden": [
+        {
+          "word": "Foto",
+          "forms": []
+        },
+        {
+          "word": "selbst",
+          "forms": []
+        },
+        {
+          "word": "Handy",
+          "forms": []
+        },
+        {
+          "word": "Kamera",
+          "forms": []
+        },
+        {
+          "word": "Stick",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0117",
+      "term": "Gitarre",
+      "variants": [
+        "Gitarren"
+      ],
+      "forbidden": [
+        {
+          "word": "Saite",
+          "forms": [
+            "Saiten"
+          ]
+        },
+        {
+          "word": "spielen",
+          "forms": [
+            "spiel"
+          ]
+        },
+        {
+          "word": "Instrument",
+          "forms": []
+        },
+        {
+          "word": "Akkord",
+          "forms": [
+            "Akkorde"
+          ]
+        },
+        {
+          "word": "Lagerfeuer",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0118",
+      "term": "Klavier",
+      "variants": [
+        "Piano",
+        "Flügel"
+      ],
+      "forbidden": [
+        {
+          "word": "Taste",
+          "forms": [
+            "Tasten"
+          ]
+        },
+        {
+          "word": "schwarz",
+          "forms": []
+        },
+        {
+          "word": "weiß",
+          "forms": []
+        },
+        {
+          "word": "Instrument",
+          "forms": []
+        },
+        {
+          "word": "spielen",
+          "forms": [
+            "spiel"
+          ]
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0119",
+      "term": "Schlagzeug",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Trommel",
+          "forms": [
+            "Trommeln"
+          ]
+        },
+        {
+          "word": "Stock",
+          "forms": [
+            "Stöcke"
+          ]
+        },
+        {
+          "word": "Becken",
+          "forms": []
+        },
+        {
+          "word": "Band",
+          "forms": []
+        },
+        {
+          "word": "laut",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0120",
+      "term": "Blockflöte",
+      "variants": [
+        "Flöte"
+      ],
+      "forbidden": [
+        {
+          "word": "blasen",
+          "forms": [
+            "blas"
+          ]
+        },
+        {
+          "word": "Schule",
+          "forms": []
+        },
+        {
+          "word": "Loch",
+          "forms": [
+            "Löcher"
+          ]
+        },
+        {
+          "word": "Instrument",
+          "forms": []
+        },
+        {
+          "word": "Holz",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0121",
+      "term": "Geige",
+      "variants": [
+        "Violine"
+      ],
+      "forbidden": [
+        {
+          "word": "Bogen",
+          "forms": []
+        },
+        {
+          "word": "Saite",
+          "forms": [
+            "Saiten"
+          ]
+        },
+        {
+          "word": "Instrument",
+          "forms": []
+        },
+        {
+          "word": "Orchester",
+          "forms": []
+        },
+        {
+          "word": "Kinn",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0122",
+      "term": "Trompete",
+      "variants": [
+        "Trompeten"
+      ],
+      "forbidden": [
+        {
+          "word": "blasen",
+          "forms": [
+            "blas"
+          ]
+        },
+        {
+          "word": "Blech",
+          "forms": []
+        },
+        {
+          "word": "Instrument",
+          "forms": []
+        },
+        {
+          "word": "laut",
+          "forms": []
+        },
+        {
+          "word": "Jazz",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0123",
+      "term": "Chor",
+      "variants": [
+        "Chöre"
+      ],
+      "forbidden": [
+        {
+          "word": "singen",
+          "forms": [
+            "sing"
+          ]
+        },
+        {
+          "word": "Stimme",
+          "forms": [
+            "Stimmen"
+          ]
+        },
+        {
+          "word": "Gruppe",
+          "forms": []
+        },
+        {
+          "word": "Kirche",
+          "forms": []
+        },
+        {
+          "word": "Dirigent",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0124",
+      "term": "Tanzen",
+      "variants": [
+        "Tanz"
+      ],
+      "forbidden": [
+        {
+          "word": "Musik",
+          "forms": []
+        },
+        {
+          "word": "bewegen",
+          "forms": [
+            "beweg"
+          ]
+        },
+        {
+          "word": "Paar",
+          "forms": []
+        },
+        {
+          "word": "Tanzschule",
+          "forms": []
+        },
+        {
+          "word": "Walzer",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0125",
+      "term": "Yoga",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Matte",
+          "forms": []
+        },
+        {
+          "word": "dehnen",
+          "forms": [
+            "dehn"
+          ]
+        },
+        {
+          "word": "Entspannung",
+          "forms": []
+        },
+        {
+          "word": "Pose",
+          "forms": [
+            "Übung"
+          ]
+        },
+        {
+          "word": "Indien",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0126",
+      "term": "Fitnessstudio",
+      "variants": [
+        "Gym"
+      ],
+      "forbidden": [
+        {
+          "word": "Fitness",
+          "forms": []
+        },
+        {
+          "word": "Studio",
+          "forms": []
+        },
+        {
+          "word": "Geräte",
+          "forms": []
+        },
+        {
+          "word": "Hantel",
+          "forms": [
+            "Hanteln"
+          ]
+        },
+        {
+          "word": "trainieren",
+          "forms": [
+            "trainier"
+          ]
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0127",
+      "term": "Hantel",
+      "variants": [
+        "Hanteln"
+      ],
+      "forbidden": [
+        {
+          "word": "Gewicht",
+          "forms": []
+        },
+        {
+          "word": "heben",
+          "forms": []
+        },
+        {
+          "word": "Fitnessstudio",
+          "forms": []
+        },
+        {
+          "word": "Muskel",
+          "forms": [
+            "Muskeln"
+          ]
+        },
+        {
+          "word": "Stange",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0128",
+      "term": "Liegestütz",
+      "variants": [
+        "Liegestütze"
+      ],
+      "forbidden": [
+        {
+          "word": "Arm",
+          "forms": [
+            "Arme"
+          ]
+        },
+        {
+          "word": "Boden",
+          "forms": []
+        },
+        {
+          "word": "Sport",
+          "forms": []
+        },
+        {
+          "word": "drücken",
+          "forms": [
+            "drück"
+          ]
+        },
+        {
+          "word": "hoch",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0129",
+      "term": "Trampolin",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "springen",
+          "forms": [
+            "hüpfen",
+            "spring"
+          ]
+        },
+        {
+          "word": "Garten",
+          "forms": []
+        },
+        {
+          "word": "Netz",
+          "forms": []
+        },
+        {
+          "word": "hoch",
+          "forms": []
+        },
+        {
+          "word": "Federn",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0130",
+      "term": "Bowling",
+      "variants": [
+        "Kegeln"
+      ],
+      "forbidden": [
+        {
+          "word": "Kugel",
+          "forms": []
+        },
+        {
+          "word": "Bahn",
+          "forms": []
+        },
+        {
+          "word": "Pins",
+          "forms": [
+            "Kegel"
+          ]
+        },
+        {
+          "word": "werfen",
+          "forms": [
+            "werf"
+          ]
+        },
+        {
+          "word": "Strike",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0131",
+      "term": "Dart",
+      "variants": [
+        "Darts"
+      ],
+      "forbidden": [
+        {
+          "word": "Pfeil",
+          "forms": [
+            "Pfeile"
+          ]
+        },
+        {
+          "word": "Scheibe",
+          "forms": []
+        },
+        {
+          "word": "werfen",
+          "forms": [
+            "werf"
+          ]
+        },
+        {
+          "word": "Kneipe",
+          "forms": []
+        },
+        {
+          "word": "Punkte",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0132",
+      "term": "Billard",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Kugel",
+          "forms": [
+            "Kugeln"
+          ]
+        },
+        {
+          "word": "Queue",
+          "forms": []
+        },
+        {
+          "word": "Tisch",
+          "forms": []
+        },
+        {
+          "word": "Loch",
+          "forms": [
+            "Löcher"
+          ]
+        },
+        {
+          "word": "Kneipe",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0133",
+      "term": "Kicker",
+      "variants": [
+        "Tischfußball"
+      ],
+      "forbidden": [
+        {
+          "word": "Fußball",
+          "forms": []
+        },
+        {
+          "word": "Tisch",
+          "forms": []
+        },
+        {
+          "word": "Stange",
+          "forms": [
+            "Stangen"
+          ]
+        },
+        {
+          "word": "drehen",
+          "forms": [
+            "dreh"
+          ]
+        },
+        {
+          "word": "Kneipe",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0134",
+      "term": "Spielkonsole",
+      "variants": [
+        "Konsole"
+      ],
+      "forbidden": [
+        {
+          "word": "spielen",
+          "forms": [
+            "spiel"
+          ]
+        },
+        {
+          "word": "Videospiel",
+          "forms": [
+            "Spiele"
+          ]
+        },
+        {
+          "word": "Controller",
+          "forms": []
+        },
+        {
+          "word": "Fernseher",
+          "forms": []
+        },
+        {
+          "word": "Playstation",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0135",
+      "term": "Videospiel",
+      "variants": [
+        "Computerspiel"
+      ],
+      "forbidden": [
+        {
+          "word": "spielen",
+          "forms": [
+            "spiel"
+          ]
+        },
+        {
+          "word": "Konsole",
+          "forms": []
+        },
+        {
+          "word": "Computer",
+          "forms": []
+        },
+        {
+          "word": "Level",
+          "forms": []
+        },
+        {
+          "word": "Controller",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0136",
+      "term": "Fernsehserie",
+      "variants": [
+        "Serie"
+      ],
+      "forbidden": [
+        {
+          "word": "Folge",
+          "forms": [
+            "Folgen"
+          ]
+        },
+        {
+          "word": "Staffel",
+          "forms": []
+        },
+        {
+          "word": "Fernsehen",
+          "forms": []
+        },
+        {
+          "word": "schauen",
+          "forms": [
+            "schau"
+          ]
+        },
+        {
+          "word": "Streaming",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0137",
+      "term": "Buch",
+      "variants": [
+        "Bücher"
+      ],
+      "forbidden": [
+        {
+          "word": "lesen",
+          "forms": []
+        },
+        {
+          "word": "Seite",
+          "forms": [
+            "Seiten"
+          ]
+        },
+        {
+          "word": "Autor",
+          "forms": []
+        },
+        {
+          "word": "Bibliothek",
+          "forms": []
+        },
+        {
+          "word": "Geschichte",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0138",
+      "term": "Bibliothek",
+      "variants": [
+        "Bücherei"
+      ],
+      "forbidden": [
+        {
+          "word": "Buch",
+          "forms": [
+            "Bücher"
+          ]
+        },
+        {
+          "word": "ausleihen",
+          "forms": [
+            "ausleih"
+          ]
+        },
+        {
+          "word": "leise",
+          "forms": []
+        },
+        {
+          "word": "lesen",
+          "forms": []
+        },
+        {
+          "word": "Regal",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0139",
+      "term": "Zeitung",
+      "variants": [
+        "Zeitungen"
+      ],
+      "forbidden": [
+        {
+          "word": "lesen",
+          "forms": []
+        },
+        {
+          "word": "Nachrichten",
+          "forms": []
+        },
+        {
+          "word": "Papier",
+          "forms": []
+        },
+        {
+          "word": "Artikel",
+          "forms": []
+        },
+        {
+          "word": "morgens",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0140",
+      "term": "Comic",
+      "variants": [
+        "Comics"
+      ],
+      "forbidden": [
+        {
+          "word": "Bild",
+          "forms": [
+            "Bilder"
+          ]
+        },
+        {
+          "word": "Sprechblase",
+          "forms": [
+            "Sprechblasen"
+          ]
+        },
+        {
+          "word": "Heft",
+          "forms": []
+        },
+        {
+          "word": "lesen",
+          "forms": []
+        },
+        {
+          "word": "Superheld",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0141",
+      "term": "Malen",
+      "variants": [
+        "Bild"
+      ],
+      "forbidden": [
+        {
+          "word": "Pinsel",
+          "forms": []
+        },
+        {
+          "word": "Farbe",
+          "forms": [
+            "Farben"
+          ]
+        },
+        {
+          "word": "Leinwand",
+          "forms": []
+        },
+        {
+          "word": "Kunst",
+          "forms": []
+        },
+        {
+          "word": "zeichnen",
+          "forms": [
+            "zeichn"
+          ]
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0142",
+      "term": "Stricken",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Wolle",
+          "forms": []
+        },
+        {
+          "word": "Nadel",
+          "forms": [
+            "Nadeln"
+          ]
+        },
+        {
+          "word": "Masche",
+          "forms": [
+            "Maschen"
+          ]
+        },
+        {
+          "word": "Schal",
+          "forms": []
+        },
+        {
+          "word": "Oma",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0143",
+      "term": "Häkeln",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Wolle",
+          "forms": []
+        },
+        {
+          "word": "Nadel",
+          "forms": []
+        },
+        {
+          "word": "Masche",
+          "forms": [
+            "Maschen"
+          ]
+        },
+        {
+          "word": "Faden",
+          "forms": []
+        },
+        {
+          "word": "Handarbeit",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0144",
+      "term": "Fotoalbum",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Foto",
+          "forms": [
+            "Fotos"
+          ]
+        },
+        {
+          "word": "Album",
+          "forms": []
+        },
+        {
+          "word": "Erinnerung",
+          "forms": []
+        },
+        {
+          "word": "einkleben",
+          "forms": [
+            "einkleb"
+          ]
+        },
+        {
+          "word": "Seiten",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0145",
+      "term": "Spaziergang",
+      "variants": [
+        "Spazierengehen"
+      ],
+      "forbidden": [
+        {
+          "word": "gehen",
+          "forms": []
+        },
+        {
+          "word": "laufen",
+          "forms": [
+            "lauf"
+          ]
+        },
+        {
+          "word": "Park",
+          "forms": []
+        },
+        {
+          "word": "Sonntag",
+          "forms": []
+        },
+        {
+          "word": "Hund",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0146",
+      "term": "Gassi gehen",
+      "variants": [
+        "Gassi"
+      ],
+      "forbidden": [
+        {
+          "word": "Hund",
+          "forms": []
+        },
+        {
+          "word": "gehen",
+          "forms": []
+        },
+        {
+          "word": "Leine",
+          "forms": []
+        },
+        {
+          "word": "spazieren",
+          "forms": [
+            "spazier"
+          ]
+        },
+        {
+          "word": "Straße",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0147",
+      "term": "Grillparty",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "grillen",
+          "forms": [
+            "grill"
+          ]
+        },
+        {
+          "word": "Party",
+          "forms": []
+        },
+        {
+          "word": "Wurst",
+          "forms": []
+        },
+        {
+          "word": "Sommer",
+          "forms": []
+        },
+        {
+          "word": "Garten",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0148",
+      "term": "Biergarten",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Bier",
+          "forms": []
+        },
+        {
+          "word": "Garten",
+          "forms": []
+        },
+        {
+          "word": "Bayern",
+          "forms": []
+        },
+        {
+          "word": "draußen",
+          "forms": [
+            "drauß"
+          ]
+        },
+        {
+          "word": "Kastanie",
+          "forms": [
+            "Kastanien"
+          ]
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0149",
+      "term": "Stammtisch",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Tisch",
+          "forms": []
+        },
+        {
+          "word": "Kneipe",
+          "forms": []
+        },
+        {
+          "word": "Bier",
+          "forms": []
+        },
+        {
+          "word": "regelmäßig",
+          "forms": []
+        },
+        {
+          "word": "Stamm",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0150",
+      "term": "Kneipe",
+      "variants": [
+        "Bar"
+      ],
+      "forbidden": [
+        {
+          "word": "Bier",
+          "forms": []
+        },
+        {
+          "word": "trinken",
+          "forms": [
+            "trink"
+          ]
+        },
+        {
+          "word": "Theke",
+          "forms": []
+        },
+        {
+          "word": "Wirt",
+          "forms": []
+        },
+        {
+          "word": "Abend",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0151",
+      "term": "Restaurant",
+      "variants": [
+        "Gaststätte"
+      ],
+      "forbidden": [
+        {
+          "word": "essen",
+          "forms": []
+        },
+        {
+          "word": "Kellner",
+          "forms": []
+        },
+        {
+          "word": "Speisekarte",
+          "forms": []
+        },
+        {
+          "word": "Tisch",
+          "forms": []
+        },
+        {
+          "word": "bestellen",
+          "forms": [
+            "bestell"
+          ]
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0152",
+      "term": "Trinkgeld",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Kellner",
+          "forms": []
+        },
+        {
+          "word": "Geld",
+          "forms": []
+        },
+        {
+          "word": "Restaurant",
+          "forms": []
+        },
+        {
+          "word": "geben",
+          "forms": []
+        },
+        {
+          "word": "Rechnung",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0153",
+      "term": "Speisekarte",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "essen",
+          "forms": []
+        },
+        {
+          "word": "Restaurant",
+          "forms": []
+        },
+        {
+          "word": "bestellen",
+          "forms": [
+            "bestell"
+          ]
+        },
+        {
+          "word": "Gericht",
+          "forms": [
+            "Gerichte"
+          ]
+        },
+        {
+          "word": "Preise",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0154",
+      "term": "Brunch",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Frühstück",
+          "forms": []
+        },
+        {
+          "word": "Mittagessen",
+          "forms": []
+        },
+        {
+          "word": "Sonntag",
+          "forms": []
+        },
+        {
+          "word": "Buffet",
+          "forms": []
+        },
+        {
+          "word": "spät",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0155",
+      "term": "Buffet",
+      "variants": [
+        "Büfett"
+      ],
+      "forbidden": [
+        {
+          "word": "essen",
+          "forms": []
+        },
+        {
+          "word": "Teller",
+          "forms": []
+        },
+        {
+          "word": "nehmen",
+          "forms": [
+            "nehm"
+          ]
+        },
+        {
+          "word": "Hotel",
+          "forms": []
+        },
+        {
+          "word": "all you can eat",
+          "forms": []
+        }
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "tab-fr-0156",
+      "term": "Bundesliga",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Fußball",
+          "forms": []
+        },
+        {
+          "word": "Liga",
+          "forms": []
+        },
+        {
+          "word": "Deutschland",
+          "forms": []
+        },
+        {
+          "word": "Tabelle",
+          "forms": []
+        },
+        {
+          "word": "Verein",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0157",
+      "term": "Pokalfinale",
+      "variants": [
+        "DFB-Pokal"
+      ],
+      "forbidden": [
+        {
+          "word": "Pokal",
+          "forms": []
+        },
+        {
+          "word": "Finale",
+          "forms": []
+        },
+        {
+          "word": "Berlin",
+          "forms": []
+        },
+        {
+          "word": "Fußball",
+          "forms": []
+        },
+        {
+          "word": "Sieger",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0158",
+      "term": "Eckball",
+      "variants": [
+        "Ecke"
+      ],
+      "forbidden": [
+        {
+          "word": "Fußball",
+          "forms": []
+        },
+        {
+          "word": "Corner",
+          "forms": []
+        },
+        {
+          "word": "Fahne",
+          "forms": []
+        },
+        {
+          "word": "Kopfball",
+          "forms": []
+        },
+        {
+          "word": "Flanke",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0159",
+      "term": "Fallrückzieher",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Fußball",
+          "forms": []
+        },
+        {
+          "word": "Fall",
+          "forms": [
+            "fallen"
+          ]
+        },
+        {
+          "word": "Rücken",
+          "forms": []
+        },
+        {
+          "word": "Schuss",
+          "forms": []
+        },
+        {
+          "word": "Tor",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0160",
+      "term": "Kopfball",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Kopf",
+          "forms": []
+        },
+        {
+          "word": "Ball",
+          "forms": []
+        },
+        {
+          "word": "Fußball",
+          "forms": []
+        },
+        {
+          "word": "Tor",
+          "forms": []
+        },
+        {
+          "word": "Flanke",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0161",
+      "term": "Hattrick",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "drei",
+          "forms": []
+        },
+        {
+          "word": "Tor",
+          "forms": [
+            "Tore"
+          ]
+        },
+        {
+          "word": "Fußball",
+          "forms": []
+        },
+        {
+          "word": "Spieler",
+          "forms": []
+        },
+        {
+          "word": "Spiel",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel",
+      "uncertain": true,
+      "note": "Definition schwankt (drei Tore in Folge oder in einer Halbzeit); als Begriff unkritisch"
+    },
+    {
+      "id": "tab-fr-0162",
+      "term": "Fanmeile",
+      "variants": [
+        "Public Viewing"
+      ],
+      "forbidden": [
+        {
+          "word": "Fan",
+          "forms": [
+            "Fans"
+          ]
+        },
+        {
+          "word": "Leinwand",
+          "forms": []
+        },
+        {
+          "word": "Fußball",
+          "forms": []
+        },
+        {
+          "word": "draußen",
+          "forms": [
+            "drauß"
+          ]
+        },
+        {
+          "word": "gucken",
+          "forms": [
+            "guck"
+          ]
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0163",
+      "term": "Trikot",
+      "variants": [
+        "Trikots"
+      ],
+      "forbidden": [
+        {
+          "word": "Fußball",
+          "forms": []
+        },
+        {
+          "word": "Spieler",
+          "forms": []
+        },
+        {
+          "word": "Nummer",
+          "forms": []
+        },
+        {
+          "word": "Hemd",
+          "forms": []
+        },
+        {
+          "word": "Verein",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0164",
+      "term": "Stadion",
+      "variants": [
+        "Stadien"
+      ],
+      "forbidden": [
+        {
+          "word": "Fußball",
+          "forms": []
+        },
+        {
+          "word": "Zuschauer",
+          "forms": []
+        },
+        {
+          "word": "Arena",
+          "forms": []
+        },
+        {
+          "word": "Rasen",
+          "forms": []
+        },
+        {
+          "word": "Tribüne",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0165",
+      "term": "La Ola",
+      "variants": [
+        "Welle"
+      ],
+      "forbidden": [
+        {
+          "word": "Mexiko",
+          "forms": []
+        },
+        {
+          "word": "Stadion",
+          "forms": []
+        },
+        {
+          "word": "Zuschauer",
+          "forms": []
+        },
+        {
+          "word": "aufstehen",
+          "forms": [
+            "aufsteh"
+          ]
+        },
+        {
+          "word": "Arme",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0166",
+      "term": "Olympische Spiele",
+      "variants": [
+        "Olympia"
+      ],
+      "forbidden": [
+        {
+          "word": "Fackel",
+          "forms": []
+        },
+        {
+          "word": "Ringe",
+          "forms": []
+        },
+        {
+          "word": "Medaille",
+          "forms": [
+            "Medaillen"
+          ]
+        },
+        {
+          "word": "Sport",
+          "forms": []
+        },
+        {
+          "word": "vier Jahre",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0167",
+      "term": "Goldmedaille",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Gold",
+          "forms": []
+        },
+        {
+          "word": "Medaille",
+          "forms": []
+        },
+        {
+          "word": "erster",
+          "forms": []
+        },
+        {
+          "word": "Olympia",
+          "forms": []
+        },
+        {
+          "word": "Sieger",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0168",
+      "term": "Siegertreppchen",
+      "variants": [
+        "Podest"
+      ],
+      "forbidden": [
+        {
+          "word": "Sieger",
+          "forms": []
+        },
+        {
+          "word": "Treppe",
+          "forms": [
+            "Treppchen"
+          ]
+        },
+        {
+          "word": "erster",
+          "forms": [
+            "zweiter",
+            "dritter"
+          ]
+        },
+        {
+          "word": "Medaille",
+          "forms": []
+        },
+        {
+          "word": "stehen",
+          "forms": [
+            "steh"
+          ]
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0169",
+      "term": "Staffellauf",
+      "variants": [
+        "Staffel"
+      ],
+      "forbidden": [
+        {
+          "word": "Stab",
+          "forms": []
+        },
+        {
+          "word": "laufen",
+          "forms": [
+            "lauf"
+          ]
+        },
+        {
+          "word": "Team",
+          "forms": []
+        },
+        {
+          "word": "übergeben",
+          "forms": [
+            "übergeb"
+          ]
+        },
+        {
+          "word": "vier",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0170",
+      "term": "Hürdenlauf",
+      "variants": [
+        "Hürden"
+      ],
+      "forbidden": [
+        {
+          "word": "Hürde",
+          "forms": []
+        },
+        {
+          "word": "laufen",
+          "forms": [
+            "lauf"
+          ]
+        },
+        {
+          "word": "springen",
+          "forms": [
+            "spring"
+          ]
+        },
+        {
+          "word": "Leichtathletik",
+          "forms": []
+        },
+        {
+          "word": "Bahn",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0171",
+      "term": "Hochsprung",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "hoch",
+          "forms": []
+        },
+        {
+          "word": "springen",
+          "forms": [
+            "spring"
+          ]
+        },
+        {
+          "word": "Latte",
+          "forms": []
+        },
+        {
+          "word": "Matte",
+          "forms": []
+        },
+        {
+          "word": "Leichtathletik",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0172",
+      "term": "Weitsprung",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "weit",
+          "forms": []
+        },
+        {
+          "word": "springen",
+          "forms": [
+            "spring"
+          ]
+        },
+        {
+          "word": "Sand",
+          "forms": []
+        },
+        {
+          "word": "Grube",
+          "forms": []
+        },
+        {
+          "word": "Anlauf",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0173",
+      "term": "Kugelstoßen",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Kugel",
+          "forms": []
+        },
+        {
+          "word": "stoßen",
+          "forms": [
+            "werfen",
+            "stoß"
+          ]
+        },
+        {
+          "word": "schwer",
+          "forms": []
+        },
+        {
+          "word": "Leichtathletik",
+          "forms": []
+        },
+        {
+          "word": "Ring",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0174",
+      "term": "Speerwurf",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Speer",
+          "forms": []
+        },
+        {
+          "word": "werfen",
+          "forms": [
+            "werf"
+          ]
+        },
+        {
+          "word": "Leichtathletik",
+          "forms": []
+        },
+        {
+          "word": "weit",
+          "forms": []
+        },
+        {
+          "word": "Spitze",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0175",
+      "term": "Zehnkampf",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "zehn",
+          "forms": []
+        },
+        {
+          "word": "Kampf",
+          "forms": []
+        },
+        {
+          "word": "Disziplin",
+          "forms": [
+            "Disziplinen"
+          ]
+        },
+        {
+          "word": "Leichtathletik",
+          "forms": []
+        },
+        {
+          "word": "Olympia",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0176",
+      "term": "Triathlon",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "drei",
+          "forms": []
+        },
+        {
+          "word": "schwimmen",
+          "forms": [
+            "schwimm"
+          ]
+        },
+        {
+          "word": "Radfahren",
+          "forms": []
+        },
+        {
+          "word": "laufen",
+          "forms": [
+            "lauf"
+          ]
+        },
+        {
+          "word": "Ironman",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0177",
+      "term": "Biathlon",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Ski",
+          "forms": []
+        },
+        {
+          "word": "schießen",
+          "forms": [
+            "schieß"
+          ]
+        },
+        {
+          "word": "Gewehr",
+          "forms": []
+        },
+        {
+          "word": "Langlauf",
+          "forms": []
+        },
+        {
+          "word": "Winter",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0178",
+      "term": "Skispringen",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Ski",
+          "forms": []
+        },
+        {
+          "word": "springen",
+          "forms": [
+            "spring"
+          ]
+        },
+        {
+          "word": "Schanze",
+          "forms": []
+        },
+        {
+          "word": "weit",
+          "forms": []
+        },
+        {
+          "word": "Flug",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0179",
+      "term": "Langlauf",
+      "variants": [
+        "Skilanglauf"
+      ],
+      "forbidden": [
+        {
+          "word": "Ski",
+          "forms": []
+        },
+        {
+          "word": "laufen",
+          "forms": [
+            "lauf"
+          ]
+        },
+        {
+          "word": "Loipe",
+          "forms": []
+        },
+        {
+          "word": "Winter",
+          "forms": []
+        },
+        {
+          "word": "Stöcke",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0180",
+      "term": "Bobfahren",
+      "variants": [
+        "Bob"
+      ],
+      "forbidden": [
+        {
+          "word": "Eiskanal",
+          "forms": []
+        },
+        {
+          "word": "Bahn",
+          "forms": []
+        },
+        {
+          "word": "Schlitten",
+          "forms": []
+        },
+        {
+          "word": "schnell",
+          "forms": []
+        },
+        {
+          "word": "anschieben",
+          "forms": [
+            "anschieb"
+          ]
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0181",
+      "term": "Rodeln",
+      "variants": [
+        "Rodelbahn"
+      ],
+      "forbidden": [
+        {
+          "word": "Schlitten",
+          "forms": []
+        },
+        {
+          "word": "Bahn",
+          "forms": []
+        },
+        {
+          "word": "Schnee",
+          "forms": []
+        },
+        {
+          "word": "Berg",
+          "forms": []
+        },
+        {
+          "word": "Winter",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0182",
+      "term": "Eiskunstlauf",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Eis",
+          "forms": []
+        },
+        {
+          "word": "Kunst",
+          "forms": []
+        },
+        {
+          "word": "Schlittschuh",
+          "forms": []
+        },
+        {
+          "word": "Pirouette",
+          "forms": [
+            "Sprung"
+          ]
+        },
+        {
+          "word": "Kür",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0183",
+      "term": "Sessellift",
+      "variants": [
+        "Skilift"
+      ],
+      "forbidden": [
+        {
+          "word": "Lift",
+          "forms": []
+        },
+        {
+          "word": "Sessel",
+          "forms": []
+        },
+        {
+          "word": "Ski",
+          "forms": []
+        },
+        {
+          "word": "Berg",
+          "forms": []
+        },
+        {
+          "word": "hoch",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0184",
+      "term": "Après-Ski",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Ski",
+          "forms": []
+        },
+        {
+          "word": "Party",
+          "forms": []
+        },
+        {
+          "word": "Hütte",
+          "forms": []
+        },
+        {
+          "word": "nach",
+          "forms": []
+        },
+        {
+          "word": "Alm",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0185",
+      "term": "Hüttenzauber",
+      "variants": [
+        "Berghütte"
+      ],
+      "forbidden": [
+        {
+          "word": "Hütte",
+          "forms": []
+        },
+        {
+          "word": "Berg",
+          "forms": []
+        },
+        {
+          "word": "Alm",
+          "forms": []
+        },
+        {
+          "word": "Wandern",
+          "forms": []
+        },
+        {
+          "word": "übernachten",
+          "forms": [
+            "übernacht"
+          ]
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0186",
+      "term": "Gipfelkreuz",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Gipfel",
+          "forms": []
+        },
+        {
+          "word": "Kreuz",
+          "forms": []
+        },
+        {
+          "word": "Berg",
+          "forms": []
+        },
+        {
+          "word": "oben",
+          "forms": []
+        },
+        {
+          "word": "Wandern",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0187",
+      "term": "Klettersteig",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "klettern",
+          "forms": [
+            "kletter"
+          ]
+        },
+        {
+          "word": "Seil",
+          "forms": []
+        },
+        {
+          "word": "Berg",
+          "forms": []
+        },
+        {
+          "word": "Steig",
+          "forms": []
+        },
+        {
+          "word": "Sicherung",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0188",
+      "term": "Bergsteigen",
+      "variants": [
+        "Bergsteiger"
+      ],
+      "forbidden": [
+        {
+          "word": "Berg",
+          "forms": []
+        },
+        {
+          "word": "steigen",
+          "forms": [
+            "steig"
+          ]
+        },
+        {
+          "word": "klettern",
+          "forms": [
+            "kletter"
+          ]
+        },
+        {
+          "word": "Gipfel",
+          "forms": []
+        },
+        {
+          "word": "Seil",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0189",
+      "term": "Bouldern",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "klettern",
+          "forms": [
+            "kletter"
+          ]
+        },
+        {
+          "word": "Halle",
+          "forms": []
+        },
+        {
+          "word": "Wand",
+          "forms": []
+        },
+        {
+          "word": "Griff",
+          "forms": [
+            "Griffe"
+          ]
+        },
+        {
+          "word": "ohne Seil",
+          "forms": [
+            "Seil"
+          ]
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0190",
+      "term": "Paragliding",
+      "variants": [
+        "Gleitschirm"
+      ],
+      "forbidden": [
+        {
+          "word": "fliegen",
+          "forms": [
+            "flieg"
+          ]
+        },
+        {
+          "word": "Schirm",
+          "forms": []
+        },
+        {
+          "word": "Berg",
+          "forms": []
+        },
+        {
+          "word": "Wind",
+          "forms": []
+        },
+        {
+          "word": "Luft",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0191",
+      "term": "Fallschirmspringen",
+      "variants": [
+        "Fallschirm"
+      ],
+      "forbidden": [
+        {
+          "word": "springen",
+          "forms": [
+            "spring"
+          ]
+        },
+        {
+          "word": "Flugzeug",
+          "forms": []
+        },
+        {
+          "word": "Schirm",
+          "forms": []
+        },
+        {
+          "word": "fallen",
+          "forms": [
+            "fall"
+          ]
+        },
+        {
+          "word": "Luft",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0192",
+      "term": "Bungee-Jumping",
+      "variants": [
+        "Bungee"
+      ],
+      "forbidden": [
+        {
+          "word": "springen",
+          "forms": [
+            "spring"
+          ]
+        },
+        {
+          "word": "Seil",
+          "forms": []
+        },
+        {
+          "word": "Brücke",
+          "forms": []
+        },
+        {
+          "word": "Gummi",
+          "forms": []
+        },
+        {
+          "word": "Mut",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0193",
+      "term": "Tauchen",
+      "variants": [
+        "Taucher"
+      ],
+      "forbidden": [
+        {
+          "word": "Wasser",
+          "forms": []
+        },
+        {
+          "word": "Flasche",
+          "forms": []
+        },
+        {
+          "word": "Meer",
+          "forms": []
+        },
+        {
+          "word": "unter",
+          "forms": []
+        },
+        {
+          "word": "Brille",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0194",
+      "term": "Schnorcheln",
+      "variants": [
+        "Schnorchel"
+      ],
+      "forbidden": [
+        {
+          "word": "Rohr",
+          "forms": []
+        },
+        {
+          "word": "Wasser",
+          "forms": []
+        },
+        {
+          "word": "Maske",
+          "forms": []
+        },
+        {
+          "word": "Taucherbrille",
+          "forms": []
+        },
+        {
+          "word": "atmen",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0195",
+      "term": "Surfen",
+      "variants": [
+        "Surfbrett"
+      ],
+      "forbidden": [
+        {
+          "word": "Welle",
+          "forms": [
+            "Wellen"
+          ]
+        },
+        {
+          "word": "Brett",
+          "forms": []
+        },
+        {
+          "word": "Meer",
+          "forms": []
+        },
+        {
+          "word": "Wasser",
+          "forms": []
+        },
+        {
+          "word": "Strand",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0196",
+      "term": "Kanu",
+      "variants": [
+        "Kajak"
+      ],
+      "forbidden": [
+        {
+          "word": "Paddel",
+          "forms": []
+        },
+        {
+          "word": "Boot",
+          "forms": []
+        },
+        {
+          "word": "Fluss",
+          "forms": []
+        },
+        {
+          "word": "Wasser",
+          "forms": []
+        },
+        {
+          "word": "paddeln",
+          "forms": [
+            "paddel"
+          ]
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0197",
+      "term": "Tretboot",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "treten",
+          "forms": [
+            "tret"
+          ]
+        },
+        {
+          "word": "Boot",
+          "forms": []
+        },
+        {
+          "word": "See",
+          "forms": []
+        },
+        {
+          "word": "Pedal",
+          "forms": [
+            "Pedale"
+          ]
+        },
+        {
+          "word": "Schwan",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0198",
+      "term": "Ruderboot",
+      "variants": [
+        "Rudern"
+      ],
+      "forbidden": [
+        {
+          "word": "Ruder",
+          "forms": []
+        },
+        {
+          "word": "Boot",
+          "forms": []
+        },
+        {
+          "word": "Wasser",
+          "forms": []
+        },
+        {
+          "word": "See",
+          "forms": []
+        },
+        {
+          "word": "Achter",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0199",
+      "term": "Hausboot",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Haus",
+          "forms": []
+        },
+        {
+          "word": "Boot",
+          "forms": []
+        },
+        {
+          "word": "wohnen",
+          "forms": [
+            "wohn"
+          ]
+        },
+        {
+          "word": "Kanal",
+          "forms": []
+        },
+        {
+          "word": "Urlaub",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0200",
+      "term": "Leuchtturm",
+      "variants": [
+        "Leuchttürme"
+      ],
+      "forbidden": [
+        {
+          "word": "Licht",
+          "forms": []
+        },
+        {
+          "word": "Turm",
+          "forms": []
+        },
+        {
+          "word": "Meer",
+          "forms": []
+        },
+        {
+          "word": "Küste",
+          "forms": []
+        },
+        {
+          "word": "Schiff",
+          "forms": [
+            "Schiffe"
+          ]
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0201",
+      "term": "Wattwanderung",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Watt",
+          "forms": []
+        },
+        {
+          "word": "Nordsee",
+          "forms": []
+        },
+        {
+          "word": "Ebbe",
+          "forms": []
+        },
+        {
+          "word": "Schlick",
+          "forms": []
+        },
+        {
+          "word": "Wanderung",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0202",
+      "term": "Ebbe und Flut",
+      "variants": [
+        "Gezeiten"
+      ],
+      "forbidden": [
+        {
+          "word": "Ebbe",
+          "forms": []
+        },
+        {
+          "word": "Flut",
+          "forms": []
+        },
+        {
+          "word": "Meer",
+          "forms": []
+        },
+        {
+          "word": "Wasser",
+          "forms": []
+        },
+        {
+          "word": "Mond",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0203",
+      "term": "Jugendherbergsausweis",
+      "variants": [
+        "Herbergsausweis"
+      ],
+      "forbidden": [
+        {
+          "word": "Jugendherberge",
+          "forms": []
+        },
+        {
+          "word": "Ausweis",
+          "forms": []
+        },
+        {
+          "word": "übernachten",
+          "forms": [
+            "übernacht"
+          ]
+        },
+        {
+          "word": "Karte",
+          "forms": []
+        },
+        {
+          "word": "Mitglied",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0204",
+      "term": "Campingplatz",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Camping",
+          "forms": []
+        },
+        {
+          "word": "Zelt",
+          "forms": []
+        },
+        {
+          "word": "Platz",
+          "forms": []
+        },
+        {
+          "word": "Wohnwagen",
+          "forms": []
+        },
+        {
+          "word": "Urlaub",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0205",
+      "term": "Ferienwohnung",
+      "variants": [
+        "FeWo"
+      ],
+      "forbidden": [
+        {
+          "word": "Ferien",
+          "forms": []
+        },
+        {
+          "word": "Wohnung",
+          "forms": []
+        },
+        {
+          "word": "mieten",
+          "forms": [
+            "miet"
+          ]
+        },
+        {
+          "word": "Urlaub",
+          "forms": []
+        },
+        {
+          "word": "Vermieter",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0206",
+      "term": "All inclusive",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "alles",
+          "forms": []
+        },
+        {
+          "word": "inklusive",
+          "forms": []
+        },
+        {
+          "word": "Hotel",
+          "forms": []
+        },
+        {
+          "word": "Urlaub",
+          "forms": []
+        },
+        {
+          "word": "Essen",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0207",
+      "term": "Pauschalreise",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Reise",
+          "forms": []
+        },
+        {
+          "word": "Pauschal",
+          "forms": []
+        },
+        {
+          "word": "Reisebüro",
+          "forms": []
+        },
+        {
+          "word": "Hotel",
+          "forms": []
+        },
+        {
+          "word": "Flug",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0208",
+      "term": "Reisebüro",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Reise",
+          "forms": []
+        },
+        {
+          "word": "Büro",
+          "forms": []
+        },
+        {
+          "word": "buchen",
+          "forms": [
+            "buch"
+          ]
+        },
+        {
+          "word": "Urlaub",
+          "forms": []
+        },
+        {
+          "word": "Katalog",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0209",
+      "term": "Last Minute",
+      "variants": [
+        "Last-Minute-Reise"
+      ],
+      "forbidden": [
+        {
+          "word": "letzte",
+          "forms": []
+        },
+        {
+          "word": "Minute",
+          "forms": []
+        },
+        {
+          "word": "Reise",
+          "forms": []
+        },
+        {
+          "word": "billig",
+          "forms": []
+        },
+        {
+          "word": "kurzfristig",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0210",
+      "term": "Rucksacktour",
+      "variants": [
+        "Backpacking"
+      ],
+      "forbidden": [
+        {
+          "word": "Rucksack",
+          "forms": []
+        },
+        {
+          "word": "reisen",
+          "forms": [
+            "reis"
+          ]
+        },
+        {
+          "word": "Hostel",
+          "forms": []
+        },
+        {
+          "word": "billig",
+          "forms": []
+        },
+        {
+          "word": "Welt",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0211",
+      "term": "Interrail",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Zug",
+          "forms": []
+        },
+        {
+          "word": "Europa",
+          "forms": []
+        },
+        {
+          "word": "reisen",
+          "forms": [
+            "reis"
+          ]
+        },
+        {
+          "word": "Ticket",
+          "forms": []
+        },
+        {
+          "word": "Bahn",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0212",
+      "term": "Jetlag",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Zeit",
+          "forms": []
+        },
+        {
+          "word": "Zeitzone",
+          "forms": [
+            "Zeitverschiebung"
+          ]
+        },
+        {
+          "word": "müde",
+          "forms": []
+        },
+        {
+          "word": "Flug",
+          "forms": []
+        },
+        {
+          "word": "schlafen",
+          "forms": [
+            "schlaf"
+          ]
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0213",
+      "term": "Handgepäck",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Hand",
+          "forms": []
+        },
+        {
+          "word": "Gepäck",
+          "forms": []
+        },
+        {
+          "word": "Flugzeug",
+          "forms": []
+        },
+        {
+          "word": "Koffer",
+          "forms": []
+        },
+        {
+          "word": "Kilo",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0214",
+      "term": "Sicherheitskontrolle",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Sicherheit",
+          "forms": []
+        },
+        {
+          "word": "Kontrolle",
+          "forms": []
+        },
+        {
+          "word": "Flughafen",
+          "forms": []
+        },
+        {
+          "word": "Scanner",
+          "forms": []
+        },
+        {
+          "word": "Flüssigkeit",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0215",
+      "term": "Gepäckband",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Gepäck",
+          "forms": []
+        },
+        {
+          "word": "Band",
+          "forms": []
+        },
+        {
+          "word": "Koffer",
+          "forms": []
+        },
+        {
+          "word": "Flughafen",
+          "forms": []
+        },
+        {
+          "word": "warten",
+          "forms": [
+            "wart"
+          ]
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0216",
+      "term": "Bordkarte",
+      "variants": [
+        "Boarding Pass"
+      ],
+      "forbidden": [
+        {
+          "word": "Bord",
+          "forms": []
+        },
+        {
+          "word": "Karte",
+          "forms": []
+        },
+        {
+          "word": "Flugzeug",
+          "forms": []
+        },
+        {
+          "word": "Sitzplatz",
+          "forms": []
+        },
+        {
+          "word": "Gate",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0217",
+      "term": "Notausgang",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Not",
+          "forms": []
+        },
+        {
+          "word": "Ausgang",
+          "forms": []
+        },
+        {
+          "word": "grün",
+          "forms": []
+        },
+        {
+          "word": "Flugzeug",
+          "forms": []
+        },
+        {
+          "word": "Schild",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0218",
+      "term": "Schwimmweste",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "schwimmen",
+          "forms": [
+            "schwimm"
+          ]
+        },
+        {
+          "word": "Weste",
+          "forms": []
+        },
+        {
+          "word": "Wasser",
+          "forms": []
+        },
+        {
+          "word": "aufblasen",
+          "forms": [
+            "aufblas"
+          ]
+        },
+        {
+          "word": "Notfall",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0219",
+      "term": "Turbulenzen",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Flugzeug",
+          "forms": []
+        },
+        {
+          "word": "wackeln",
+          "forms": [
+            "wackel"
+          ]
+        },
+        {
+          "word": "Luft",
+          "forms": []
+        },
+        {
+          "word": "Pilot",
+          "forms": []
+        },
+        {
+          "word": "anschnallen",
+          "forms": [
+            "anschnall"
+          ]
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0220",
+      "term": "Duty Free",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "zollfrei",
+          "forms": []
+        },
+        {
+          "word": "Flughafen",
+          "forms": []
+        },
+        {
+          "word": "Laden",
+          "forms": []
+        },
+        {
+          "word": "Parfüm",
+          "forms": []
+        },
+        {
+          "word": "billig",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0221",
+      "term": "Zoll",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Grenze",
+          "forms": []
+        },
+        {
+          "word": "Steuer",
+          "forms": []
+        },
+        {
+          "word": "Flughafen",
+          "forms": []
+        },
+        {
+          "word": "anmelden",
+          "forms": [
+            "anmeld"
+          ]
+        },
+        {
+          "word": "Beamter",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0222",
+      "term": "Visum",
+      "variants": [
+        "Visa"
+      ],
+      "forbidden": [
+        {
+          "word": "Pass",
+          "forms": []
+        },
+        {
+          "word": "Einreise",
+          "forms": []
+        },
+        {
+          "word": "Botschaft",
+          "forms": []
+        },
+        {
+          "word": "Antrag",
+          "forms": []
+        },
+        {
+          "word": "Land",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0223",
+      "term": "Wechselkurs",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Geld",
+          "forms": []
+        },
+        {
+          "word": "Währung",
+          "forms": []
+        },
+        {
+          "word": "wechseln",
+          "forms": [
+            "wechsel"
+          ]
+        },
+        {
+          "word": "Euro",
+          "forms": []
+        },
+        {
+          "word": "Bank",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0224",
+      "term": "Schlafwagen",
+      "variants": [
+        "Liegewagen"
+      ],
+      "forbidden": [
+        {
+          "word": "schlafen",
+          "forms": [
+            "schlaf"
+          ]
+        },
+        {
+          "word": "Wagen",
+          "forms": []
+        },
+        {
+          "word": "Zug",
+          "forms": []
+        },
+        {
+          "word": "Nacht",
+          "forms": []
+        },
+        {
+          "word": "Bett",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0225",
+      "term": "Bahncard",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Bahn",
+          "forms": []
+        },
+        {
+          "word": "Karte",
+          "forms": []
+        },
+        {
+          "word": "Rabatt",
+          "forms": []
+        },
+        {
+          "word": "Prozent",
+          "forms": []
+        },
+        {
+          "word": "Zug",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0226",
+      "term": "Verspätung",
+      "variants": [
+        "Verspätungen"
+      ],
+      "forbidden": [
+        {
+          "word": "spät",
+          "forms": []
+        },
+        {
+          "word": "Zug",
+          "forms": []
+        },
+        {
+          "word": "warten",
+          "forms": [
+            "wart"
+          ]
+        },
+        {
+          "word": "Minuten",
+          "forms": []
+        },
+        {
+          "word": "Bahn",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0227",
+      "term": "Schienenersatzverkehr",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Schiene",
+          "forms": [
+            "Schienen"
+          ]
+        },
+        {
+          "word": "Ersatz",
+          "forms": []
+        },
+        {
+          "word": "Bus",
+          "forms": []
+        },
+        {
+          "word": "Bahn",
+          "forms": []
+        },
+        {
+          "word": "Baustelle",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0228",
+      "term": "Raststätte",
+      "variants": [
+        "Rasthof"
+      ],
+      "forbidden": [
+        {
+          "word": "Autobahn",
+          "forms": []
+        },
+        {
+          "word": "Pause",
+          "forms": []
+        },
+        {
+          "word": "rasten",
+          "forms": [
+            "rast"
+          ]
+        },
+        {
+          "word": "Toilette",
+          "forms": []
+        },
+        {
+          "word": "Tankstelle",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0229",
+      "term": "Mautstelle",
+      "variants": [
+        "Maut"
+      ],
+      "forbidden": [
+        {
+          "word": "Geld",
+          "forms": []
+        },
+        {
+          "word": "Autobahn",
+          "forms": []
+        },
+        {
+          "word": "bezahlen",
+          "forms": [
+            "bezahl"
+          ]
+        },
+        {
+          "word": "Schranke",
+          "forms": []
+        },
+        {
+          "word": "Österreich",
+          "forms": [
+            "Frankreich"
+          ]
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0230",
+      "term": "Vignette",
+      "variants": [
+        "Pickerl"
+      ],
+      "forbidden": [
+        {
+          "word": "Autobahn",
+          "forms": []
+        },
+        {
+          "word": "Aufkleber",
+          "forms": []
+        },
+        {
+          "word": "Österreich",
+          "forms": [
+            "Schweiz"
+          ]
+        },
+        {
+          "word": "Maut",
+          "forms": []
+        },
+        {
+          "word": "Windschutzscheibe",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel",
+      "uncertain": true,
+      "note": "Variante Pickerl ist österreichisch; als richtige Antwort sinnvoll?"
+    },
+    {
+      "id": "tab-fr-0231",
+      "term": "Mietwagen",
+      "variants": [
+        "Leihwagen"
+      ],
+      "forbidden": [
+        {
+          "word": "mieten",
+          "forms": [
+            "miet"
+          ]
+        },
+        {
+          "word": "Auto",
+          "forms": []
+        },
+        {
+          "word": "Urlaub",
+          "forms": []
+        },
+        {
+          "word": "Verleih",
+          "forms": []
+        },
+        {
+          "word": "Flughafen",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0232",
+      "term": "Fahrradverleih",
+      "variants": [
+        "Leihfahrrad"
+      ],
+      "forbidden": [
+        {
+          "word": "Fahrrad",
+          "forms": []
+        },
+        {
+          "word": "leihen",
+          "forms": [
+            "leih"
+          ]
+        },
+        {
+          "word": "mieten",
+          "forms": [
+            "miet"
+          ]
+        },
+        {
+          "word": "Station",
+          "forms": []
+        },
+        {
+          "word": "Stadt",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0233",
+      "term": "E-Scooter",
+      "variants": [
+        "Elektroroller"
+      ],
+      "forbidden": [
+        {
+          "word": "Roller",
+          "forms": []
+        },
+        {
+          "word": "Strom",
+          "forms": []
+        },
+        {
+          "word": "Elektro",
+          "forms": []
+        },
+        {
+          "word": "App",
+          "forms": []
+        },
+        {
+          "word": "Stadt",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0234",
+      "term": "Tandem",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Fahrrad",
+          "forms": []
+        },
+        {
+          "word": "zwei",
+          "forms": []
+        },
+        {
+          "word": "zu zweit",
+          "forms": []
+        },
+        {
+          "word": "treten",
+          "forms": [
+            "tret"
+          ]
+        },
+        {
+          "word": "hintereinander",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0235",
+      "term": "Einrad",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Rad",
+          "forms": []
+        },
+        {
+          "word": "eins",
+          "forms": []
+        },
+        {
+          "word": "Zirkus",
+          "forms": []
+        },
+        {
+          "word": "balancieren",
+          "forms": [
+            "balancier"
+          ]
+        },
+        {
+          "word": "Sattel",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0236",
+      "term": "Tretroller",
+      "variants": [
+        "Roller",
+        "Cityroller"
+      ],
+      "forbidden": [
+        {
+          "word": "Rad",
+          "forms": [
+            "Räder"
+          ]
+        },
+        {
+          "word": "treten",
+          "forms": [
+            "tret"
+          ]
+        },
+        {
+          "word": "Kinder",
+          "forms": []
+        },
+        {
+          "word": "Lenker",
+          "forms": []
+        },
+        {
+          "word": "fahren",
+          "forms": [
+            "fahr"
+          ]
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0237",
+      "term": "Seifenkiste",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Seife",
+          "forms": []
+        },
+        {
+          "word": "Kiste",
+          "forms": []
+        },
+        {
+          "word": "Rennen",
+          "forms": []
+        },
+        {
+          "word": "bauen",
+          "forms": []
+        },
+        {
+          "word": "Berg",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0238",
+      "term": "Autoscooter",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Auto",
+          "forms": []
+        },
+        {
+          "word": "stoßen",
+          "forms": [
+            "stoß"
+          ]
+        },
+        {
+          "word": "Kirmes",
+          "forms": []
+        },
+        {
+          "word": "fahren",
+          "forms": [
+            "fahr"
+          ]
+        },
+        {
+          "word": "Chip",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0239",
+      "term": "Geisterbahn",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Geist",
+          "forms": [
+            "Geister"
+          ]
+        },
+        {
+          "word": "Bahn",
+          "forms": []
+        },
+        {
+          "word": "Kirmes",
+          "forms": []
+        },
+        {
+          "word": "Angst",
+          "forms": []
+        },
+        {
+          "word": "dunkel",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0240",
+      "term": "Spiegelkabinett",
+      "variants": [
+        "Spiegellabyrinth"
+      ],
+      "forbidden": [
+        {
+          "word": "Spiegel",
+          "forms": []
+        },
+        {
+          "word": "Labyrinth",
+          "forms": []
+        },
+        {
+          "word": "Kirmes",
+          "forms": []
+        },
+        {
+          "word": "Bild",
+          "forms": []
+        },
+        {
+          "word": "verzerrt",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0241",
+      "term": "Losbude",
+      "variants": [
+        "Tombola"
+      ],
+      "forbidden": [
+        {
+          "word": "Los",
+          "forms": [
+            "Lose"
+          ]
+        },
+        {
+          "word": "gewinnen",
+          "forms": [
+            "gewinn"
+          ]
+        },
+        {
+          "word": "Preis",
+          "forms": [
+            "Preise"
+          ]
+        },
+        {
+          "word": "Niete",
+          "forms": []
+        },
+        {
+          "word": "ziehen",
+          "forms": [
+            "zieh"
+          ]
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0242",
+      "term": "Schießbude",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "schießen",
+          "forms": [
+            "schieß"
+          ]
+        },
+        {
+          "word": "Gewehr",
+          "forms": []
+        },
+        {
+          "word": "Kirmes",
+          "forms": []
+        },
+        {
+          "word": "Rose",
+          "forms": [
+            "Rosen"
+          ]
+        },
+        {
+          "word": "zielen",
+          "forms": [
+            "ziel"
+          ]
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0243",
+      "term": "Dosenwerfen",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Dose",
+          "forms": [
+            "Dosen"
+          ]
+        },
+        {
+          "word": "werfen",
+          "forms": [
+            "werf"
+          ]
+        },
+        {
+          "word": "Ball",
+          "forms": []
+        },
+        {
+          "word": "umwerfen",
+          "forms": [
+            "umwerf"
+          ]
+        },
+        {
+          "word": "Kirmes",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0244",
+      "term": "Weihnachtsmarkt",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Weihnachten",
+          "forms": []
+        },
+        {
+          "word": "Markt",
+          "forms": []
+        },
+        {
+          "word": "Glühwein",
+          "forms": []
+        },
+        {
+          "word": "Stand",
+          "forms": [
+            "Stände"
+          ]
+        },
+        {
+          "word": "Dezember",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0245",
+      "term": "Glühwein",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Wein",
+          "forms": []
+        },
+        {
+          "word": "warm",
+          "forms": []
+        },
+        {
+          "word": "Weihnachtsmarkt",
+          "forms": []
+        },
+        {
+          "word": "Zimt",
+          "forms": []
+        },
+        {
+          "word": "Tasse",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0246",
+      "term": "Feuerwerk",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Silvester",
+          "forms": []
+        },
+        {
+          "word": "Rakete",
+          "forms": [
+            "Raketen"
+          ]
+        },
+        {
+          "word": "bunt",
+          "forms": []
+        },
+        {
+          "word": "Himmel",
+          "forms": []
+        },
+        {
+          "word": "knallen",
+          "forms": [
+            "knall"
+          ]
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0247",
+      "term": "Laternenumzug",
+      "variants": [
+        "Sankt Martin",
+        "Martinsumzug"
+      ],
+      "forbidden": [
+        {
+          "word": "Laterne",
+          "forms": [
+            "Laternen"
+          ]
+        },
+        {
+          "word": "Martin",
+          "forms": []
+        },
+        {
+          "word": "Umzug",
+          "forms": []
+        },
+        {
+          "word": "Kinder",
+          "forms": []
+        },
+        {
+          "word": "singen",
+          "forms": [
+            "sing"
+          ]
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0248",
+      "term": "Maibaum",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Mai",
+          "forms": []
+        },
+        {
+          "word": "Baum",
+          "forms": []
+        },
+        {
+          "word": "aufstellen",
+          "forms": [
+            "aufstell"
+          ]
+        },
+        {
+          "word": "Bayern",
+          "forms": []
+        },
+        {
+          "word": "Kranz",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0249",
+      "term": "Schützenfest",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Schützen",
+          "forms": []
+        },
+        {
+          "word": "Fest",
+          "forms": []
+        },
+        {
+          "word": "König",
+          "forms": []
+        },
+        {
+          "word": "schießen",
+          "forms": [
+            "schieß"
+          ]
+        },
+        {
+          "word": "Verein",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0250",
+      "term": "Straßenfest",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Straße",
+          "forms": []
+        },
+        {
+          "word": "Fest",
+          "forms": []
+        },
+        {
+          "word": "Nachbarn",
+          "forms": []
+        },
+        {
+          "word": "feiern",
+          "forms": [
+            "feier"
+          ]
+        },
+        {
+          "word": "Stände",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0251",
+      "term": "Flohmarkt",
+      "variants": [
+        "Trödelmarkt"
+      ],
+      "forbidden": [
+        {
+          "word": "Floh",
+          "forms": []
+        },
+        {
+          "word": "Markt",
+          "forms": []
+        },
+        {
+          "word": "gebraucht",
+          "forms": []
+        },
+        {
+          "word": "verkaufen",
+          "forms": [
+            "verkauf"
+          ]
+        },
+        {
+          "word": "Stand",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0252",
+      "term": "Museum",
+      "variants": [
+        "Museen"
+      ],
+      "forbidden": [
+        {
+          "word": "Ausstellung",
+          "forms": []
+        },
+        {
+          "word": "Kunst",
+          "forms": []
+        },
+        {
+          "word": "Bild",
+          "forms": [
+            "Bilder"
+          ]
+        },
+        {
+          "word": "besichtigen",
+          "forms": [
+            "besichtig"
+          ]
+        },
+        {
+          "word": "Eintritt",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0253",
+      "term": "Planetarium",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Sterne",
+          "forms": []
+        },
+        {
+          "word": "Kuppel",
+          "forms": []
+        },
+        {
+          "word": "Himmel",
+          "forms": []
+        },
+        {
+          "word": "Weltall",
+          "forms": []
+        },
+        {
+          "word": "Projektion",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0254",
+      "term": "Aquarium",
+      "variants": [
+        "Aquarien"
+      ],
+      "forbidden": [
+        {
+          "word": "Fisch",
+          "forms": [
+            "Fische"
+          ]
+        },
+        {
+          "word": "Wasser",
+          "forms": []
+        },
+        {
+          "word": "Glas",
+          "forms": []
+        },
+        {
+          "word": "Becken",
+          "forms": []
+        },
+        {
+          "word": "Zoo",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0255",
+      "term": "Escape Room",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Raum",
+          "forms": []
+        },
+        {
+          "word": "Rätsel",
+          "forms": []
+        },
+        {
+          "word": "fliehen",
+          "forms": [
+            "ausbrechen",
+            "flieh"
+          ]
+        },
+        {
+          "word": "Team",
+          "forms": []
+        },
+        {
+          "word": "Zeit",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0256",
+      "term": "Lasertag",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Laser",
+          "forms": []
+        },
+        {
+          "word": "schießen",
+          "forms": [
+            "schieß"
+          ]
+        },
+        {
+          "word": "Team",
+          "forms": []
+        },
+        {
+          "word": "dunkel",
+          "forms": []
+        },
+        {
+          "word": "Weste",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0257",
+      "term": "Paintball",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Farbe",
+          "forms": []
+        },
+        {
+          "word": "schießen",
+          "forms": [
+            "schieß"
+          ]
+        },
+        {
+          "word": "Kugel",
+          "forms": [
+            "Kugeln"
+          ]
+        },
+        {
+          "word": "Team",
+          "forms": []
+        },
+        {
+          "word": "Maske",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0258",
+      "term": "Kartbahn",
+      "variants": [
+        "Gokart",
+        "Go-Kart"
+      ],
+      "forbidden": [
+        {
+          "word": "Kart",
+          "forms": []
+        },
+        {
+          "word": "fahren",
+          "forms": [
+            "fahr"
+          ]
+        },
+        {
+          "word": "Bahn",
+          "forms": []
+        },
+        {
+          "word": "Rennen",
+          "forms": []
+        },
+        {
+          "word": "schnell",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0259",
+      "term": "Kegelbahn",
+      "variants": [
+        "Kegelabend"
+      ],
+      "forbidden": [
+        {
+          "word": "Kegel",
+          "forms": []
+        },
+        {
+          "word": "Kugel",
+          "forms": []
+        },
+        {
+          "word": "Bahn",
+          "forms": []
+        },
+        {
+          "word": "Verein",
+          "forms": []
+        },
+        {
+          "word": "Abend",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0260",
+      "term": "Spieleabend",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Spiel",
+          "forms": [
+            "Spiele"
+          ]
+        },
+        {
+          "word": "Abend",
+          "forms": []
+        },
+        {
+          "word": "Freunde",
+          "forms": []
+        },
+        {
+          "word": "Brettspiel",
+          "forms": []
+        },
+        {
+          "word": "Karten",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0261",
+      "term": "Brettspiel",
+      "variants": [
+        "Gesellschaftsspiel"
+      ],
+      "forbidden": [
+        {
+          "word": "Brett",
+          "forms": []
+        },
+        {
+          "word": "Spiel",
+          "forms": []
+        },
+        {
+          "word": "Würfel",
+          "forms": []
+        },
+        {
+          "word": "Figur",
+          "forms": [
+            "Figuren"
+          ]
+        },
+        {
+          "word": "Abend",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0262",
+      "term": "Siedler von Catan",
+      "variants": [
+        "Catan"
+      ],
+      "forbidden": [
+        {
+          "word": "Siedler",
+          "forms": []
+        },
+        {
+          "word": "Insel",
+          "forms": []
+        },
+        {
+          "word": "Rohstoff",
+          "forms": [
+            "Rohstoffe"
+          ]
+        },
+        {
+          "word": "Schaf",
+          "forms": [
+            "Schafe"
+          ]
+        },
+        {
+          "word": "Brettspiel",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0263",
+      "term": "Uno",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Karte",
+          "forms": [
+            "Karten"
+          ]
+        },
+        {
+          "word": "rufen",
+          "forms": []
+        },
+        {
+          "word": "Farbe",
+          "forms": [
+            "Farben"
+          ]
+        },
+        {
+          "word": "Kartenspiel",
+          "forms": []
+        },
+        {
+          "word": "Aussetzen",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0264",
+      "term": "Skat",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Karte",
+          "forms": [
+            "Karten"
+          ]
+        },
+        {
+          "word": "drei",
+          "forms": []
+        },
+        {
+          "word": "reizen",
+          "forms": [
+            "reiz"
+          ]
+        },
+        {
+          "word": "Bube",
+          "forms": [
+            "Buben"
+          ]
+        },
+        {
+          "word": "Kartenspiel",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0265",
+      "term": "Doppelkopf",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Karte",
+          "forms": [
+            "Karten"
+          ]
+        },
+        {
+          "word": "vier",
+          "forms": []
+        },
+        {
+          "word": "Dame",
+          "forms": [
+            "Damen"
+          ]
+        },
+        {
+          "word": "Kartenspiel",
+          "forms": []
+        },
+        {
+          "word": "Kopf",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0266",
+      "term": "Poker",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Karte",
+          "forms": [
+            "Karten"
+          ]
+        },
+        {
+          "word": "bluffen",
+          "forms": [
+            "bluff"
+          ]
+        },
+        {
+          "word": "Chips",
+          "forms": []
+        },
+        {
+          "word": "Casino",
+          "forms": []
+        },
+        {
+          "word": "setzen",
+          "forms": [
+            "setz"
+          ]
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0267",
+      "term": "Roulette",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Kugel",
+          "forms": []
+        },
+        {
+          "word": "rot",
+          "forms": []
+        },
+        {
+          "word": "schwarz",
+          "forms": []
+        },
+        {
+          "word": "Casino",
+          "forms": []
+        },
+        {
+          "word": "Rad",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0268",
+      "term": "Lotto",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Zahl",
+          "forms": [
+            "Zahlen"
+          ]
+        },
+        {
+          "word": "Sechs",
+          "forms": []
+        },
+        {
+          "word": "Gewinn",
+          "forms": []
+        },
+        {
+          "word": "Ziehung",
+          "forms": []
+        },
+        {
+          "word": "Schein",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0269",
+      "term": "Tamagotchi",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Ei",
+          "forms": []
+        },
+        {
+          "word": "Tier",
+          "forms": []
+        },
+        {
+          "word": "elektronisch",
+          "forms": []
+        },
+        {
+          "word": "füttern",
+          "forms": [
+            "fütter"
+          ]
+        },
+        {
+          "word": "Japan",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0270",
+      "term": "Zauberwürfel",
+      "variants": [
+        "Rubiks Cube"
+      ],
+      "forbidden": [
+        {
+          "word": "Würfel",
+          "forms": []
+        },
+        {
+          "word": "drehen",
+          "forms": [
+            "dreh"
+          ]
+        },
+        {
+          "word": "Farbe",
+          "forms": [
+            "Farben"
+          ]
+        },
+        {
+          "word": "Rubik",
+          "forms": []
+        },
+        {
+          "word": "lösen",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0271",
+      "term": "Jenga",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Turm",
+          "forms": []
+        },
+        {
+          "word": "Klotz",
+          "forms": [
+            "Klötze"
+          ]
+        },
+        {
+          "word": "Holz",
+          "forms": []
+        },
+        {
+          "word": "ziehen",
+          "forms": [
+            "zieh"
+          ]
+        },
+        {
+          "word": "umfallen",
+          "forms": [
+            "umfall"
+          ]
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0272",
+      "term": "Twister",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Matte",
+          "forms": []
+        },
+        {
+          "word": "Kreis",
+          "forms": [
+            "Kreise"
+          ]
+        },
+        {
+          "word": "Farbe",
+          "forms": [
+            "Farben"
+          ]
+        },
+        {
+          "word": "Hand",
+          "forms": [
+            "Hände"
+          ]
+        },
+        {
+          "word": "verknoten",
+          "forms": [
+            "verknot"
+          ]
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0273",
+      "term": "Activity",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "zeichnen",
+          "forms": [
+            "zeichn"
+          ]
+        },
+        {
+          "word": "erklären",
+          "forms": [
+            "erklär"
+          ]
+        },
+        {
+          "word": "pantomime",
+          "forms": []
+        },
+        {
+          "word": "Spiel",
+          "forms": []
+        },
+        {
+          "word": "Begriff",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0274",
+      "term": "Pantomime",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Gesten",
+          "forms": [
+            "Geste"
+          ]
+        },
+        {
+          "word": "ohne Worte",
+          "forms": [
+            "Worte"
+          ]
+        },
+        {
+          "word": "spielen",
+          "forms": [
+            "spiel"
+          ]
+        },
+        {
+          "word": "stumm",
+          "forms": []
+        },
+        {
+          "word": "darstellen",
+          "forms": [
+            "darstell"
+          ]
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0275",
+      "term": "Stille Post",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "still",
+          "forms": []
+        },
+        {
+          "word": "Post",
+          "forms": []
+        },
+        {
+          "word": "flüstern",
+          "forms": [
+            "flüster"
+          ]
+        },
+        {
+          "word": "Ohr",
+          "forms": []
+        },
+        {
+          "word": "weitersagen",
+          "forms": [
+            "weitersag"
+          ]
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0276",
+      "term": "Flaschendrehen",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Flasche",
+          "forms": []
+        },
+        {
+          "word": "drehen",
+          "forms": [
+            "dreh"
+          ]
+        },
+        {
+          "word": "küssen",
+          "forms": [
+            "küss"
+          ]
+        },
+        {
+          "word": "Party",
+          "forms": []
+        },
+        {
+          "word": "Wahrheit",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0277",
+      "term": "Wahrheit oder Pflicht",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Wahrheit",
+          "forms": []
+        },
+        {
+          "word": "Pflicht",
+          "forms": []
+        },
+        {
+          "word": "Spiel",
+          "forms": []
+        },
+        {
+          "word": "Party",
+          "forms": []
+        },
+        {
+          "word": "Frage",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0278",
+      "term": "Wer bin ich",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Zettel",
+          "forms": []
+        },
+        {
+          "word": "Stirn",
+          "forms": []
+        },
+        {
+          "word": "raten",
+          "forms": []
+        },
+        {
+          "word": "Person",
+          "forms": []
+        },
+        {
+          "word": "Ja",
+          "forms": [
+            "Nein"
+          ]
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0279",
+      "term": "Ich sehe was, was du nicht siehst",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "sehen",
+          "forms": []
+        },
+        {
+          "word": "Farbe",
+          "forms": []
+        },
+        {
+          "word": "raten",
+          "forms": []
+        },
+        {
+          "word": "Spiel",
+          "forms": []
+        },
+        {
+          "word": "Kinder",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0280",
+      "term": "Schiffe versenken",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Schiff",
+          "forms": [
+            "Schiffe"
+          ]
+        },
+        {
+          "word": "versenken",
+          "forms": [
+            "versenk"
+          ]
+        },
+        {
+          "word": "Kästchen",
+          "forms": []
+        },
+        {
+          "word": "Treffer",
+          "forms": []
+        },
+        {
+          "word": "Feld",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0281",
+      "term": "Galgenmännchen",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Galgen",
+          "forms": []
+        },
+        {
+          "word": "Männchen",
+          "forms": []
+        },
+        {
+          "word": "Buchstabe",
+          "forms": [
+            "Buchstaben"
+          ]
+        },
+        {
+          "word": "raten",
+          "forms": []
+        },
+        {
+          "word": "Wort",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0282",
+      "term": "Stadt, Land, Fluss",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Stadt",
+          "forms": []
+        },
+        {
+          "word": "Land",
+          "forms": []
+        },
+        {
+          "word": "Fluss",
+          "forms": []
+        },
+        {
+          "word": "Buchstabe",
+          "forms": []
+        },
+        {
+          "word": "Kategorie",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0283",
+      "term": "Topfpflanze",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Topf",
+          "forms": []
+        },
+        {
+          "word": "Pflanze",
+          "forms": []
+        },
+        {
+          "word": "gießen",
+          "forms": [
+            "gieß"
+          ]
+        },
+        {
+          "word": "Zimmer",
+          "forms": []
+        },
+        {
+          "word": "grün",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0284",
+      "term": "Podcast",
+      "variants": [
+        "Podcasts"
+      ],
+      "forbidden": [
+        {
+          "word": "hören",
+          "forms": []
+        },
+        {
+          "word": "Folge",
+          "forms": [
+            "Folgen"
+          ]
+        },
+        {
+          "word": "Audio",
+          "forms": []
+        },
+        {
+          "word": "Episode",
+          "forms": []
+        },
+        {
+          "word": "Mikrofon",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0285",
+      "term": "Hörbuch",
+      "variants": [
+        "Hörbücher"
+      ],
+      "forbidden": [
+        {
+          "word": "hören",
+          "forms": []
+        },
+        {
+          "word": "Buch",
+          "forms": []
+        },
+        {
+          "word": "vorlesen",
+          "forms": [
+            "vorles"
+          ]
+        },
+        {
+          "word": "Sprecher",
+          "forms": []
+        },
+        {
+          "word": "CD",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0286",
+      "term": "Streamingdienst",
+      "variants": [
+        "Streaming"
+      ],
+      "forbidden": [
+        {
+          "word": "Netflix",
+          "forms": []
+        },
+        {
+          "word": "Serie",
+          "forms": [
+            "Serien"
+          ]
+        },
+        {
+          "word": "Film",
+          "forms": [
+            "Filme"
+          ]
+        },
+        {
+          "word": "Abo",
+          "forms": []
+        },
+        {
+          "word": "online",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0287",
+      "term": "Binge-Watching",
+      "variants": [
+        "Bingewatching"
+      ],
+      "forbidden": [
+        {
+          "word": "Serie",
+          "forms": [
+            "Serien"
+          ]
+        },
+        {
+          "word": "Folge",
+          "forms": [
+            "Folgen"
+          ]
+        },
+        {
+          "word": "am Stück",
+          "forms": [
+            "Stück"
+          ]
+        },
+        {
+          "word": "Netflix",
+          "forms": []
+        },
+        {
+          "word": "Nacht",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0288",
+      "term": "Kinokarte",
+      "variants": [
+        "Kinoticket"
+      ],
+      "forbidden": [
+        {
+          "word": "Kino",
+          "forms": []
+        },
+        {
+          "word": "Karte",
+          "forms": []
+        },
+        {
+          "word": "Ticket",
+          "forms": []
+        },
+        {
+          "word": "Film",
+          "forms": []
+        },
+        {
+          "word": "Platz",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0289",
+      "term": "Spoiler",
+      "variants": [
+        "spoilern"
+      ],
+      "forbidden": [
+        {
+          "word": "verraten",
+          "forms": [
+            "verrat"
+          ]
+        },
+        {
+          "word": "Ende",
+          "forms": []
+        },
+        {
+          "word": "Film",
+          "forms": []
+        },
+        {
+          "word": "Serie",
+          "forms": []
+        },
+        {
+          "word": "Überraschung",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0290",
+      "term": "Abspann",
+      "variants": [
+        "Nachspann"
+      ],
+      "forbidden": [
+        {
+          "word": "Film",
+          "forms": []
+        },
+        {
+          "word": "Ende",
+          "forms": []
+        },
+        {
+          "word": "Namen",
+          "forms": []
+        },
+        {
+          "word": "Musik",
+          "forms": []
+        },
+        {
+          "word": "Credits",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-fr-0291",
+      "term": "Abstoß",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Fußball",
+          "forms": []
+        },
+        {
+          "word": "Torwart",
+          "forms": []
+        },
+        {
+          "word": "Strafraum",
+          "forms": []
+        },
+        {
+          "word": "schießen",
+          "forms": [
+            "schieß"
+          ]
+        },
+        {
+          "word": "Linie",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-fr-0292",
+      "term": "Viererkette",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "vier",
+          "forms": []
+        },
+        {
+          "word": "Kette",
+          "forms": []
+        },
+        {
+          "word": "Abwehr",
+          "forms": []
+        },
+        {
+          "word": "Verteidigung",
+          "forms": []
+        },
+        {
+          "word": "Fußball",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-fr-0293",
+      "term": "Doppelpass",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "doppelt",
+          "forms": [
+            "zwei"
+          ]
+        },
+        {
+          "word": "Pass",
+          "forms": []
+        },
+        {
+          "word": "Fußball",
+          "forms": []
+        },
+        {
+          "word": "zuspielen",
+          "forms": [
+            "zuspiel"
+          ]
+        },
+        {
+          "word": "schnell",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-fr-0294",
+      "term": "Nachspielzeit",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "nach",
+          "forms": []
+        },
+        {
+          "word": "spielen",
+          "forms": [
+            "spiel"
+          ]
+        },
+        {
+          "word": "Zeit",
+          "forms": []
+        },
+        {
+          "word": "Schiedsrichter",
+          "forms": []
+        },
+        {
+          "word": "Minuten",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-fr-0295",
+      "term": "Elfmeterschießen",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Elfmeter",
+          "forms": []
+        },
+        {
+          "word": "schießen",
+          "forms": [
+            "schieß"
+          ]
+        },
+        {
+          "word": "Unentschieden",
+          "forms": []
+        },
+        {
+          "word": "Torwart",
+          "forms": []
+        },
+        {
+          "word": "fünf",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-fr-0296",
+      "term": "Golden Goal",
+      "variants": [
+        "Silver Goal"
+      ],
+      "forbidden": [
+        {
+          "word": "Tor",
+          "forms": []
+        },
+        {
+          "word": "Gold",
+          "forms": [
+            "golden"
+          ]
+        },
+        {
+          "word": "Verlängerung",
+          "forms": []
+        },
+        {
+          "word": "Fußball",
+          "forms": []
+        },
+        {
+          "word": "entscheiden",
+          "forms": [
+            "entscheid"
+          ]
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-fr-0297",
+      "term": "Videobeweis",
+      "variants": [
+        "Videoassistent",
+        "VAR"
+      ],
+      "forbidden": [
+        {
+          "word": "Video",
+          "forms": []
+        },
+        {
+          "word": "Beweis",
+          "forms": []
+        },
+        {
+          "word": "Schiedsrichter",
+          "forms": []
+        },
+        {
+          "word": "Bildschirm",
+          "forms": []
+        },
+        {
+          "word": "Tor",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-fr-0298",
+      "term": "Relegation",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Abstieg",
+          "forms": []
+        },
+        {
+          "word": "Aufstieg",
+          "forms": []
+        },
+        {
+          "word": "Liga",
+          "forms": []
+        },
+        {
+          "word": "Spiel",
+          "forms": [
+            "Spiele"
+          ]
+        },
+        {
+          "word": "Saison",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-fr-0299",
+      "term": "Transferfenster",
+      "variants": [
+        "Wechselfrist"
+      ],
+      "forbidden": [
+        {
+          "word": "Transfer",
+          "forms": []
+        },
+        {
+          "word": "Fenster",
+          "forms": []
+        },
+        {
+          "word": "Spieler",
+          "forms": []
+        },
+        {
+          "word": "wechseln",
+          "forms": [
+            "wechsel"
+          ]
+        },
+        {
+          "word": "Verein",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-fr-0300",
+      "term": "Satzball",
+      "variants": [
+        "Matchball"
+      ],
+      "forbidden": [
+        {
+          "word": "Satz",
+          "forms": []
+        },
+        {
+          "word": "Ball",
+          "forms": []
+        },
+        {
+          "word": "Tennis",
+          "forms": []
+        },
+        {
+          "word": "Punkt",
+          "forms": []
+        },
+        {
+          "word": "gewinnen",
+          "forms": [
+            "gewinn"
+          ]
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-fr-0301",
+      "term": "Aufschlag",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Tennis",
+          "forms": []
+        },
+        {
+          "word": "Ball",
+          "forms": []
+        },
+        {
+          "word": "schlagen",
+          "forms": [
+            "schlag"
+          ]
+        },
+        {
+          "word": "Volleyball",
+          "forms": []
+        },
+        {
+          "word": "Beginn",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-fr-0302",
+      "term": "Tie-Break",
+      "variants": [
+        "Tiebreak"
+      ],
+      "forbidden": [
+        {
+          "word": "Tennis",
+          "forms": []
+        },
+        {
+          "word": "Satz",
+          "forms": []
+        },
+        {
+          "word": "Gleichstand",
+          "forms": []
+        },
+        {
+          "word": "Punkt",
+          "forms": []
+        },
+        {
+          "word": "Entscheidung",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-fr-0303",
+      "term": "Birdie",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Golf",
+          "forms": []
+        },
+        {
+          "word": "Vogel",
+          "forms": []
+        },
+        {
+          "word": "Par",
+          "forms": []
+        },
+        {
+          "word": "Schlag",
+          "forms": []
+        },
+        {
+          "word": "Loch",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-fr-0304",
+      "term": "Handicap",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Golf",
+          "forms": []
+        },
+        {
+          "word": "Behinderung",
+          "forms": []
+        },
+        {
+          "word": "Nachteil",
+          "forms": []
+        },
+        {
+          "word": "Vorgabe",
+          "forms": []
+        },
+        {
+          "word": "Zahl",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-fr-0305",
+      "term": "Halfpipe",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Skateboard",
+          "forms": []
+        },
+        {
+          "word": "Rampe",
+          "forms": []
+        },
+        {
+          "word": "Snowboard",
+          "forms": []
+        },
+        {
+          "word": "Trick",
+          "forms": []
+        },
+        {
+          "word": "steil",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-fr-0306",
+      "term": "Purzelbaum",
+      "variants": [
+        "Rolle vorwärts"
+      ],
+      "forbidden": [
+        {
+          "word": "Rolle",
+          "forms": []
+        },
+        {
+          "word": "Turnen",
+          "forms": []
+        },
+        {
+          "word": "Boden",
+          "forms": []
+        },
+        {
+          "word": "Matte",
+          "forms": []
+        },
+        {
+          "word": "Kopf",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-fr-0307",
+      "term": "Bodenturnen",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Boden",
+          "forms": []
+        },
+        {
+          "word": "Turnen",
+          "forms": []
+        },
+        {
+          "word": "Matte",
+          "forms": []
+        },
+        {
+          "word": "Rolle",
+          "forms": []
+        },
+        {
+          "word": "Rad",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-fr-0308",
+      "term": "Stufenbarren",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Barren",
+          "forms": []
+        },
+        {
+          "word": "Turnen",
+          "forms": []
+        },
+        {
+          "word": "Holm",
+          "forms": [
+            "Holme"
+          ]
+        },
+        {
+          "word": "Stufe",
+          "forms": []
+        },
+        {
+          "word": "Frauen",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-fr-0309",
+      "term": "Seitpferd",
+      "variants": [
+        "Pauschenpferd"
+      ],
+      "forbidden": [
+        {
+          "word": "Pferd",
+          "forms": []
+        },
+        {
+          "word": "Turnen",
+          "forms": []
+        },
+        {
+          "word": "Pausche",
+          "forms": [
+            "Pauschen"
+          ]
+        },
+        {
+          "word": "schwingen",
+          "forms": [
+            "schwing"
+          ]
+        },
+        {
+          "word": "Bock",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-fr-0310",
+      "term": "Synchronschwimmen",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "synchron",
+          "forms": []
+        },
+        {
+          "word": "schwimmen",
+          "forms": [
+            "schwimm"
+          ]
+        },
+        {
+          "word": "Wasser",
+          "forms": []
+        },
+        {
+          "word": "Klammer",
+          "forms": []
+        },
+        {
+          "word": "Ballett",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-fr-0311",
+      "term": "Sportabzeichen",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Sport",
+          "forms": []
+        },
+        {
+          "word": "Abzeichen",
+          "forms": []
+        },
+        {
+          "word": "Prüfung",
+          "forms": []
+        },
+        {
+          "word": "Gold",
+          "forms": []
+        },
+        {
+          "word": "Leistung",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-fr-0312",
+      "term": "Bundesjugendspiele",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Bund",
+          "forms": []
+        },
+        {
+          "word": "Jugend",
+          "forms": []
+        },
+        {
+          "word": "Spiele",
+          "forms": []
+        },
+        {
+          "word": "Urkunde",
+          "forms": []
+        },
+        {
+          "word": "Schule",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-fr-0313",
+      "term": "Ehrenurkunde",
+      "variants": [
+        "Siegerurkunde"
+      ],
+      "forbidden": [
+        {
+          "word": "Ehre",
+          "forms": []
+        },
+        {
+          "word": "Urkunde",
+          "forms": []
+        },
+        {
+          "word": "Bundesjugendspiele",
+          "forms": []
+        },
+        {
+          "word": "Punkte",
+          "forms": []
+        },
+        {
+          "word": "Schule",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-fr-0314",
+      "term": "Wandertag",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "wandern",
+          "forms": [
+            "wander"
+          ]
+        },
+        {
+          "word": "Tag",
+          "forms": []
+        },
+        {
+          "word": "Schule",
+          "forms": []
+        },
+        {
+          "word": "Klasse",
+          "forms": []
+        },
+        {
+          "word": "Ausflug",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-fr-0315",
+      "term": "Kaffeefahrt",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Kaffee",
+          "forms": []
+        },
+        {
+          "word": "Fahrt",
+          "forms": []
+        },
+        {
+          "word": "Bus",
+          "forms": []
+        },
+        {
+          "word": "Rentner",
+          "forms": []
+        },
+        {
+          "word": "verkaufen",
+          "forms": [
+            "verkauf"
+          ]
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-fr-0316",
+      "term": "Butterfahrt",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Butter",
+          "forms": []
+        },
+        {
+          "word": "Fahrt",
+          "forms": []
+        },
+        {
+          "word": "Schiff",
+          "forms": []
+        },
+        {
+          "word": "zollfrei",
+          "forms": []
+        },
+        {
+          "word": "einkaufen",
+          "forms": [
+            "einkauf"
+          ]
+        }
+      ],
+      "difficulty": "schwer",
+      "uncertain": true,
+      "note": "Butterfahrten gibt es kaum noch; für Jüngere evtl. unbekannt"
+    },
+    {
+      "id": "tab-fr-0317",
+      "term": "Sommerfrische",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Sommer",
+          "forms": []
+        },
+        {
+          "word": "frisch",
+          "forms": []
+        },
+        {
+          "word": "Urlaub",
+          "forms": []
+        },
+        {
+          "word": "Land",
+          "forms": []
+        },
+        {
+          "word": "früher",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer",
+      "uncertain": true,
+      "note": "Altmodischer Begriff; Schwierigkeit prüfen"
+    },
+    {
+      "id": "tab-fr-0318",
+      "term": "Ballermann",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Mallorca",
+          "forms": []
+        },
+        {
+          "word": "Party",
+          "forms": []
+        },
+        {
+          "word": "Sangria",
+          "forms": []
+        },
+        {
+          "word": "Strand",
+          "forms": []
+        },
+        {
+          "word": "Eimer",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-fr-0319",
+      "term": "Bettenburg",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Hotel",
+          "forms": [
+            "Hotels"
+          ]
+        },
+        {
+          "word": "Bett",
+          "forms": [
+            "Betten"
+          ]
+        },
+        {
+          "word": "groß",
+          "forms": []
+        },
+        {
+          "word": "Hochhaus",
+          "forms": []
+        },
+        {
+          "word": "Strand",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-fr-0320",
+      "term": "Liegestuhl",
+      "variants": [
+        "Sonnenliege"
+      ],
+      "forbidden": [
+        {
+          "word": "liegen",
+          "forms": [
+            "lieg"
+          ]
+        },
+        {
+          "word": "Stuhl",
+          "forms": []
+        },
+        {
+          "word": "Strand",
+          "forms": []
+        },
+        {
+          "word": "Handtuch",
+          "forms": []
+        },
+        {
+          "word": "Pool",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-fr-0321",
+      "term": "Handtuchreservierung",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Handtuch",
+          "forms": []
+        },
+        {
+          "word": "reservieren",
+          "forms": [
+            "reservier"
+          ]
+        },
+        {
+          "word": "Liege",
+          "forms": []
+        },
+        {
+          "word": "morgens",
+          "forms": []
+        },
+        {
+          "word": "Pool",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-fr-0322",
+      "term": "Animateur",
+      "variants": [
+        "Animation"
+      ],
+      "forbidden": [
+        {
+          "word": "Hotel",
+          "forms": []
+        },
+        {
+          "word": "Spiel",
+          "forms": [
+            "Spiele"
+          ]
+        },
+        {
+          "word": "Urlaub",
+          "forms": []
+        },
+        {
+          "word": "unterhalten",
+          "forms": [
+            "unterhalt"
+          ]
+        },
+        {
+          "word": "Programm",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-fr-0323",
+      "term": "Reiserücktrittsversicherung",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Reise",
+          "forms": []
+        },
+        {
+          "word": "Rücktritt",
+          "forms": []
+        },
+        {
+          "word": "Versicherung",
+          "forms": []
+        },
+        {
+          "word": "stornieren",
+          "forms": [
+            "stornier"
+          ]
+        },
+        {
+          "word": "krank",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-fr-0324",
+      "term": "Overtourism",
+      "variants": [
+        "Massentourismus"
+      ],
+      "forbidden": [
+        {
+          "word": "Tourist",
+          "forms": [
+            "Touristen"
+          ]
+        },
+        {
+          "word": "viel",
+          "forms": [
+            "viele"
+          ]
+        },
+        {
+          "word": "Massen",
+          "forms": []
+        },
+        {
+          "word": "Venedig",
+          "forms": []
+        },
+        {
+          "word": "voll",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-fr-0325",
+      "term": "Couchsurfing",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Couch",
+          "forms": []
+        },
+        {
+          "word": "surfen",
+          "forms": [
+            "surf"
+          ]
+        },
+        {
+          "word": "übernachten",
+          "forms": [
+            "übernacht"
+          ]
+        },
+        {
+          "word": "kostenlos",
+          "forms": []
+        },
+        {
+          "word": "Fremde",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-fr-0326",
+      "term": "Glamping",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Camping",
+          "forms": []
+        },
+        {
+          "word": "Luxus",
+          "forms": []
+        },
+        {
+          "word": "Zelt",
+          "forms": []
+        },
+        {
+          "word": "Glamour",
+          "forms": []
+        },
+        {
+          "word": "Natur",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-fr-0327",
+      "term": "Roadtrip",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Straße",
+          "forms": []
+        },
+        {
+          "word": "Reise",
+          "forms": []
+        },
+        {
+          "word": "Auto",
+          "forms": []
+        },
+        {
+          "word": "USA",
+          "forms": []
+        },
+        {
+          "word": "fahren",
+          "forms": [
+            "fahr"
+          ]
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-fr-0328",
+      "term": "Sternwarte",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Stern",
+          "forms": [
+            "Sterne"
+          ]
+        },
+        {
+          "word": "Teleskop",
+          "forms": []
+        },
+        {
+          "word": "Himmel",
+          "forms": []
+        },
+        {
+          "word": "Nacht",
+          "forms": []
+        },
+        {
+          "word": "beobachten",
+          "forms": [
+            "beobacht"
+          ]
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-fr-0329",
+      "term": "Mittelaltermarkt",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Mittelalter",
+          "forms": []
+        },
+        {
+          "word": "Markt",
+          "forms": []
+        },
+        {
+          "word": "Ritter",
+          "forms": []
+        },
+        {
+          "word": "Met",
+          "forms": []
+        },
+        {
+          "word": "Kostüm",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-fr-0330",
+      "term": "Freilichtbühne",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "frei",
+          "forms": []
+        },
+        {
+          "word": "Licht",
+          "forms": []
+        },
+        {
+          "word": "Bühne",
+          "forms": []
+        },
+        {
+          "word": "Theater",
+          "forms": []
+        },
+        {
+          "word": "draußen",
+          "forms": [
+            "drauß"
+          ]
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-fr-0331",
+      "term": "Weinprobe",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Wein",
+          "forms": []
+        },
+        {
+          "word": "probieren",
+          "forms": [
+            "probier"
+          ]
+        },
+        {
+          "word": "Winzer",
+          "forms": []
+        },
+        {
+          "word": "schmecken",
+          "forms": [
+            "schmeck"
+          ]
+        },
+        {
+          "word": "Glas",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-fr-0332",
+      "term": "Autokorso",
+      "variants": [
+        "Korso"
+      ],
+      "forbidden": [
+        {
+          "word": "Auto",
+          "forms": [
+            "Autos"
+          ]
+        },
+        {
+          "word": "hupen",
+          "forms": [
+            "Hupe"
+          ]
+        },
+        {
+          "word": "Fahne",
+          "forms": [
+            "Fahnen"
+          ]
+        },
+        {
+          "word": "Sieg",
+          "forms": []
+        },
+        {
+          "word": "Straße",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-fr-0333",
+      "term": "Geocaching",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "GPS",
+          "forms": []
+        },
+        {
+          "word": "Schatz",
+          "forms": []
+        },
+        {
+          "word": "Dose",
+          "forms": []
+        },
+        {
+          "word": "suchen",
+          "forms": [
+            "such"
+          ]
+        },
+        {
+          "word": "Koordinaten",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    }
+  ]
+}

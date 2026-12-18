@@ -1,0 +1,8578 @@
+{
+  "pack": "profis",
+  "name": "Für Profis: Abstraktes & Redewendungen",
+  "language": "de",
+  "reviewed": false,
+  "cards": [
+    {
+      "id": "tab-pr-0001",
+      "term": "Freundschaft",
+      "variants": [
+        "Freundschaften"
+      ],
+      "forbidden": [
+        {
+          "word": "Freund",
+          "forms": [
+            "Freunde"
+          ]
+        },
+        {
+          "word": "Vertrauen",
+          "forms": []
+        },
+        {
+          "word": "Kumpel",
+          "forms": []
+        },
+        {
+          "word": "beste",
+          "forms": []
+        },
+        {
+          "word": "Beziehung",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0002",
+      "term": "Liebe",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Herz",
+          "forms": []
+        },
+        {
+          "word": "verliebt",
+          "forms": []
+        },
+        {
+          "word": "Partner",
+          "forms": []
+        },
+        {
+          "word": "Gefühl",
+          "forms": []
+        },
+        {
+          "word": "Romantik",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0003",
+      "term": "Eifersucht",
+      "variants": [
+        "eifersüchtig"
+      ],
+      "forbidden": [
+        {
+          "word": "Neid",
+          "forms": []
+        },
+        {
+          "word": "Partner",
+          "forms": []
+        },
+        {
+          "word": "Angst",
+          "forms": []
+        },
+        {
+          "word": "Liebe",
+          "forms": []
+        },
+        {
+          "word": "Misstrauen",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0004",
+      "term": "Neid",
+      "variants": [
+        "neidisch"
+      ],
+      "forbidden": [
+        {
+          "word": "Eifersucht",
+          "forms": []
+        },
+        {
+          "word": "missgönnen",
+          "forms": [
+            "missgönn"
+          ]
+        },
+        {
+          "word": "haben wollen",
+          "forms": [
+            "haben"
+          ]
+        },
+        {
+          "word": "grün",
+          "forms": []
+        },
+        {
+          "word": "Gier",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0005",
+      "term": "Heimweh",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Heim",
+          "forms": [
+            "Heimat"
+          ]
+        },
+        {
+          "word": "Sehnsucht",
+          "forms": []
+        },
+        {
+          "word": "Zuhause",
+          "forms": []
+        },
+        {
+          "word": "vermissen",
+          "forms": [
+            "vermiss"
+          ]
+        },
+        {
+          "word": "Familie",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0006",
+      "term": "Fernweh",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "fern",
+          "forms": [
+            "Ferne"
+          ]
+        },
+        {
+          "word": "Reise",
+          "forms": [
+            "reisen"
+          ]
+        },
+        {
+          "word": "Sehnsucht",
+          "forms": []
+        },
+        {
+          "word": "weg",
+          "forms": []
+        },
+        {
+          "word": "Urlaub",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0007",
+      "term": "Langeweile",
+      "variants": [
+        "langweilig"
+      ],
+      "forbidden": [
+        {
+          "word": "lang",
+          "forms": []
+        },
+        {
+          "word": "Weile",
+          "forms": []
+        },
+        {
+          "word": "nichts",
+          "forms": []
+        },
+        {
+          "word": "öde",
+          "forms": []
+        },
+        {
+          "word": "Zeit",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0008",
+      "term": "Geduld",
+      "variants": [
+        "geduldig"
+      ],
+      "forbidden": [
+        {
+          "word": "warten",
+          "forms": [
+            "wart"
+          ]
+        },
+        {
+          "word": "Ruhe",
+          "forms": []
+        },
+        {
+          "word": "ungeduldig",
+          "forms": []
+        },
+        {
+          "word": "Zeit",
+          "forms": []
+        },
+        {
+          "word": "Faden",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0009",
+      "term": "Mut",
+      "variants": [
+        "mutig"
+      ],
+      "forbidden": [
+        {
+          "word": "Angst",
+          "forms": []
+        },
+        {
+          "word": "tapfer",
+          "forms": []
+        },
+        {
+          "word": "Held",
+          "forms": []
+        },
+        {
+          "word": "wagen",
+          "forms": []
+        },
+        {
+          "word": "feige",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0010",
+      "term": "Angst",
+      "variants": [
+        "Ängste"
+      ],
+      "forbidden": [
+        {
+          "word": "Furcht",
+          "forms": []
+        },
+        {
+          "word": "fürchten",
+          "forms": [
+            "fürcht"
+          ]
+        },
+        {
+          "word": "Panik",
+          "forms": []
+        },
+        {
+          "word": "Gänsehaut",
+          "forms": []
+        },
+        {
+          "word": "erschrecken",
+          "forms": [
+            "erschreck"
+          ]
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0011",
+      "term": "Glück",
+      "variants": [
+        "glücklich"
+      ],
+      "forbidden": [
+        {
+          "word": "Zufall",
+          "forms": []
+        },
+        {
+          "word": "Pech",
+          "forms": []
+        },
+        {
+          "word": "Kleeblatt",
+          "forms": []
+        },
+        {
+          "word": "Freude",
+          "forms": []
+        },
+        {
+          "word": "Lotto",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0012",
+      "term": "Pech",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Unglück",
+          "forms": []
+        },
+        {
+          "word": "Glück",
+          "forms": []
+        },
+        {
+          "word": "schwarze Katze",
+          "forms": [
+            "Katze"
+          ]
+        },
+        {
+          "word": "Freitag der Dreizehnte",
+          "forms": []
+        },
+        {
+          "word": "Unfall",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0013",
+      "term": "Schadenfreude",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Schaden",
+          "forms": []
+        },
+        {
+          "word": "Freude",
+          "forms": []
+        },
+        {
+          "word": "lachen",
+          "forms": [
+            "lach"
+          ]
+        },
+        {
+          "word": "Pech",
+          "forms": []
+        },
+        {
+          "word": "andere",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0014",
+      "term": "Vorfreude",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "vor",
+          "forms": [
+            "vorher"
+          ]
+        },
+        {
+          "word": "Freude",
+          "forms": []
+        },
+        {
+          "word": "warten",
+          "forms": [
+            "wart"
+          ]
+        },
+        {
+          "word": "Weihnachten",
+          "forms": []
+        },
+        {
+          "word": "freuen",
+          "forms": [
+            "freu"
+          ]
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0015",
+      "term": "Gemütlichkeit",
+      "variants": [
+        "gemütlich"
+      ],
+      "forbidden": [
+        {
+          "word": "Sofa",
+          "forms": []
+        },
+        {
+          "word": "Kerze",
+          "forms": []
+        },
+        {
+          "word": "warm",
+          "forms": []
+        },
+        {
+          "word": "bequem",
+          "forms": []
+        },
+        {
+          "word": "Gemüt",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0016",
+      "term": "Feierabend",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Arbeit",
+          "forms": []
+        },
+        {
+          "word": "Feier",
+          "forms": []
+        },
+        {
+          "word": "Abend",
+          "forms": []
+        },
+        {
+          "word": "Schluss",
+          "forms": []
+        },
+        {
+          "word": "nach Hause",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0017",
+      "term": "Wochenende",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Woche",
+          "forms": []
+        },
+        {
+          "word": "Ende",
+          "forms": []
+        },
+        {
+          "word": "Samstag",
+          "forms": []
+        },
+        {
+          "word": "Sonntag",
+          "forms": []
+        },
+        {
+          "word": "frei",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0018",
+      "term": "Montag",
+      "variants": [
+        "Montagmorgen"
+      ],
+      "forbidden": [
+        {
+          "word": "Woche",
+          "forms": []
+        },
+        {
+          "word": "Anfang",
+          "forms": []
+        },
+        {
+          "word": "Arbeit",
+          "forms": []
+        },
+        {
+          "word": "erster",
+          "forms": []
+        },
+        {
+          "word": "Sonntag",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0019",
+      "term": "Mittagspause",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Mittag",
+          "forms": []
+        },
+        {
+          "word": "Pause",
+          "forms": []
+        },
+        {
+          "word": "essen",
+          "forms": []
+        },
+        {
+          "word": "Arbeit",
+          "forms": []
+        },
+        {
+          "word": "Kantine",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0020",
+      "term": "Kantine",
+      "variants": [
+        "Mensa"
+      ],
+      "forbidden": [
+        {
+          "word": "essen",
+          "forms": []
+        },
+        {
+          "word": "Arbeit",
+          "forms": []
+        },
+        {
+          "word": "Mittag",
+          "forms": []
+        },
+        {
+          "word": "Tablett",
+          "forms": []
+        },
+        {
+          "word": "Uni",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0021",
+      "term": "Großraumbüro",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "groß",
+          "forms": []
+        },
+        {
+          "word": "Raum",
+          "forms": []
+        },
+        {
+          "word": "Büro",
+          "forms": []
+        },
+        {
+          "word": "Kollegen",
+          "forms": []
+        },
+        {
+          "word": "laut",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0022",
+      "term": "Homeoffice",
+      "variants": [
+        "Home-Office"
+      ],
+      "forbidden": [
+        {
+          "word": "zu Hause",
+          "forms": [
+            "Hause"
+          ]
+        },
+        {
+          "word": "arbeiten",
+          "forms": [
+            "arbeit"
+          ]
+        },
+        {
+          "word": "Büro",
+          "forms": []
+        },
+        {
+          "word": "Laptop",
+          "forms": []
+        },
+        {
+          "word": "Videokonferenz",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0023",
+      "term": "Videokonferenz",
+      "variants": [
+        "Videocall"
+      ],
+      "forbidden": [
+        {
+          "word": "Video",
+          "forms": []
+        },
+        {
+          "word": "Kamera",
+          "forms": []
+        },
+        {
+          "word": "Meeting",
+          "forms": []
+        },
+        {
+          "word": "Zoom",
+          "forms": []
+        },
+        {
+          "word": "online",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0024",
+      "term": "Überstunden",
+      "variants": [
+        "Überstunde"
+      ],
+      "forbidden": [
+        {
+          "word": "Stunde",
+          "forms": [
+            "Stunden"
+          ]
+        },
+        {
+          "word": "länger",
+          "forms": []
+        },
+        {
+          "word": "Arbeit",
+          "forms": []
+        },
+        {
+          "word": "Chef",
+          "forms": []
+        },
+        {
+          "word": "bezahlt",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0025",
+      "term": "Gehaltserhöhung",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Gehalt",
+          "forms": []
+        },
+        {
+          "word": "Lohn",
+          "forms": []
+        },
+        {
+          "word": "mehr",
+          "forms": []
+        },
+        {
+          "word": "Chef",
+          "forms": []
+        },
+        {
+          "word": "Geld",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0026",
+      "term": "Kündigung",
+      "variants": [
+        "kündigen"
+      ],
+      "forbidden": [
+        {
+          "word": "Job",
+          "forms": []
+        },
+        {
+          "word": "Arbeit",
+          "forms": []
+        },
+        {
+          "word": "Chef",
+          "forms": []
+        },
+        {
+          "word": "Brief",
+          "forms": []
+        },
+        {
+          "word": "entlassen",
+          "forms": [
+            "entlass"
+          ]
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0027",
+      "term": "Vorstellungsgespräch",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Bewerbung",
+          "forms": []
+        },
+        {
+          "word": "Job",
+          "forms": []
+        },
+        {
+          "word": "Gespräch",
+          "forms": []
+        },
+        {
+          "word": "Chef",
+          "forms": []
+        },
+        {
+          "word": "vorstellen",
+          "forms": [
+            "vorstell"
+          ]
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0028",
+      "term": "Lebenslauf",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Leben",
+          "forms": []
+        },
+        {
+          "word": "Lauf",
+          "forms": []
+        },
+        {
+          "word": "Bewerbung",
+          "forms": []
+        },
+        {
+          "word": "Zeugnis",
+          "forms": []
+        },
+        {
+          "word": "Stationen",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0029",
+      "term": "Praktikum",
+      "variants": [
+        "Praktikant"
+      ],
+      "forbidden": [
+        {
+          "word": "Student",
+          "forms": []
+        },
+        {
+          "word": "Firma",
+          "forms": []
+        },
+        {
+          "word": "lernen",
+          "forms": [
+            "lern"
+          ]
+        },
+        {
+          "word": "Monate",
+          "forms": []
+        },
+        {
+          "word": "unbezahlt",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0030",
+      "term": "Ausbildung",
+      "variants": [
+        "Azubi"
+      ],
+      "forbidden": [
+        {
+          "word": "lernen",
+          "forms": [
+            "lern"
+          ]
+        },
+        {
+          "word": "Beruf",
+          "forms": []
+        },
+        {
+          "word": "Lehre",
+          "forms": []
+        },
+        {
+          "word": "Betrieb",
+          "forms": []
+        },
+        {
+          "word": "Berufsschule",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0031",
+      "term": "Ruhestand",
+      "variants": [
+        "Rente"
+      ],
+      "forbidden": [
+        {
+          "word": "Rentner",
+          "forms": []
+        },
+        {
+          "word": "alt",
+          "forms": []
+        },
+        {
+          "word": "arbeiten",
+          "forms": [
+            "arbeit"
+          ]
+        },
+        {
+          "word": "Pension",
+          "forms": []
+        },
+        {
+          "word": "Ruhe",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0032",
+      "term": "Steuererklärung",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Steuer",
+          "forms": [
+            "Steuern"
+          ]
+        },
+        {
+          "word": "Finanzamt",
+          "forms": []
+        },
+        {
+          "word": "Formular",
+          "forms": []
+        },
+        {
+          "word": "Jahr",
+          "forms": []
+        },
+        {
+          "word": "Elster",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0033",
+      "term": "Finanzamt",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Steuer",
+          "forms": [
+            "Steuern"
+          ]
+        },
+        {
+          "word": "Amt",
+          "forms": []
+        },
+        {
+          "word": "Geld",
+          "forms": []
+        },
+        {
+          "word": "Beamte",
+          "forms": []
+        },
+        {
+          "word": "Erklärung",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0034",
+      "term": "Bürokratie",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Amt",
+          "forms": [
+            "Ämter"
+          ]
+        },
+        {
+          "word": "Formular",
+          "forms": [
+            "Formulare"
+          ]
+        },
+        {
+          "word": "Beamte",
+          "forms": []
+        },
+        {
+          "word": "Papierkram",
+          "forms": []
+        },
+        {
+          "word": "Stempel",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0035",
+      "term": "Behördengang",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Amt",
+          "forms": []
+        },
+        {
+          "word": "Behörde",
+          "forms": []
+        },
+        {
+          "word": "warten",
+          "forms": [
+            "wart"
+          ]
+        },
+        {
+          "word": "Nummer",
+          "forms": []
+        },
+        {
+          "word": "Formular",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0036",
+      "term": "Wartezimmer",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "warten",
+          "forms": [
+            "wart"
+          ]
+        },
+        {
+          "word": "Zimmer",
+          "forms": []
+        },
+        {
+          "word": "Arzt",
+          "forms": []
+        },
+        {
+          "word": "Zeitschrift",
+          "forms": []
+        },
+        {
+          "word": "Termin",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0037",
+      "term": "Warteschleife",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "warten",
+          "forms": [
+            "wart"
+          ]
+        },
+        {
+          "word": "Schleife",
+          "forms": []
+        },
+        {
+          "word": "Telefon",
+          "forms": []
+        },
+        {
+          "word": "Musik",
+          "forms": []
+        },
+        {
+          "word": "Hotline",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0038",
+      "term": "Kundenservice",
+      "variants": [
+        "Hotline"
+      ],
+      "forbidden": [
+        {
+          "word": "Kunde",
+          "forms": []
+        },
+        {
+          "word": "Service",
+          "forms": []
+        },
+        {
+          "word": "Telefon",
+          "forms": []
+        },
+        {
+          "word": "Beschwerde",
+          "forms": []
+        },
+        {
+          "word": "anrufen",
+          "forms": [
+            "anruf"
+          ]
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0039",
+      "term": "Beschwerde",
+      "variants": [
+        "beschweren"
+      ],
+      "forbidden": [
+        {
+          "word": "Ärger",
+          "forms": []
+        },
+        {
+          "word": "Kunde",
+          "forms": []
+        },
+        {
+          "word": "meckern",
+          "forms": [
+            "mecker"
+          ]
+        },
+        {
+          "word": "Brief",
+          "forms": []
+        },
+        {
+          "word": "Chef",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0040",
+      "term": "Smalltalk",
+      "variants": [
+        "Small Talk"
+      ],
+      "forbidden": [
+        {
+          "word": "reden",
+          "forms": []
+        },
+        {
+          "word": "Wetter",
+          "forms": []
+        },
+        {
+          "word": "klein",
+          "forms": []
+        },
+        {
+          "word": "Gespräch",
+          "forms": []
+        },
+        {
+          "word": "Party",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0041",
+      "term": "Klatsch und Tratsch",
+      "variants": [
+        "Tratsch",
+        "Klatsch"
+      ],
+      "forbidden": [
+        {
+          "word": "reden",
+          "forms": []
+        },
+        {
+          "word": "Gerücht",
+          "forms": [
+            "Gerüchte"
+          ]
+        },
+        {
+          "word": "Nachbarn",
+          "forms": []
+        },
+        {
+          "word": "lästern",
+          "forms": [
+            "läster"
+          ]
+        },
+        {
+          "word": "erzählen",
+          "forms": [
+            "erzähl"
+          ]
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0042",
+      "term": "Gerücht",
+      "variants": [
+        "Gerüchte"
+      ],
+      "forbidden": [
+        {
+          "word": "erzählen",
+          "forms": [
+            "erzähl"
+          ]
+        },
+        {
+          "word": "wahr",
+          "forms": []
+        },
+        {
+          "word": "hören",
+          "forms": []
+        },
+        {
+          "word": "Klatsch",
+          "forms": []
+        },
+        {
+          "word": "verbreiten",
+          "forms": [
+            "verbreit"
+          ]
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0043",
+      "term": "Geheimnis",
+      "variants": [
+        "Geheimnisse"
+      ],
+      "forbidden": [
+        {
+          "word": "verraten",
+          "forms": [
+            "verrat"
+          ]
+        },
+        {
+          "word": "niemand",
+          "forms": []
+        },
+        {
+          "word": "sagen",
+          "forms": []
+        },
+        {
+          "word": "flüstern",
+          "forms": [
+            "flüster"
+          ]
+        },
+        {
+          "word": "geheim",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0044",
+      "term": "Lüge",
+      "variants": [
+        "Lügen"
+      ],
+      "forbidden": [
+        {
+          "word": "flunkern",
+          "forms": [
+            "flunker"
+          ]
+        },
+        {
+          "word": "Wahrheit",
+          "forms": []
+        },
+        {
+          "word": "Pinocchio",
+          "forms": []
+        },
+        {
+          "word": "Nase",
+          "forms": []
+        },
+        {
+          "word": "falsch",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0045",
+      "term": "Ausrede",
+      "variants": [
+        "Ausreden"
+      ],
+      "forbidden": [
+        {
+          "word": "Entschuldigung",
+          "forms": []
+        },
+        {
+          "word": "lügen",
+          "forms": []
+        },
+        {
+          "word": "Grund",
+          "forms": []
+        },
+        {
+          "word": "Hund",
+          "forms": []
+        },
+        {
+          "word": "Hausaufgaben",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0046",
+      "term": "Entschuldigung",
+      "variants": [
+        "entschuldigen"
+      ],
+      "forbidden": [
+        {
+          "word": "sorry",
+          "forms": []
+        },
+        {
+          "word": "leid",
+          "forms": []
+        },
+        {
+          "word": "Fehler",
+          "forms": []
+        },
+        {
+          "word": "verzeihen",
+          "forms": [
+            "verzeih"
+          ]
+        },
+        {
+          "word": "sagen",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0047",
+      "term": "Kompliment",
+      "variants": [
+        "Komplimente"
+      ],
+      "forbidden": [
+        {
+          "word": "loben",
+          "forms": []
+        },
+        {
+          "word": "schön",
+          "forms": []
+        },
+        {
+          "word": "sagen",
+          "forms": []
+        },
+        {
+          "word": "nett",
+          "forms": []
+        },
+        {
+          "word": "freuen",
+          "forms": [
+            "freu"
+          ]
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0048",
+      "term": "Ironie",
+      "variants": [
+        "ironisch"
+      ],
+      "forbidden": [
+        {
+          "word": "Gegenteil",
+          "forms": []
+        },
+        {
+          "word": "meinen",
+          "forms": [
+            "mein"
+          ]
+        },
+        {
+          "word": "Sarkasmus",
+          "forms": []
+        },
+        {
+          "word": "Witz",
+          "forms": []
+        },
+        {
+          "word": "sagen",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0049",
+      "term": "Witz",
+      "variants": [
+        "Witze"
+      ],
+      "forbidden": [
+        {
+          "word": "lachen",
+          "forms": [
+            "lach"
+          ]
+        },
+        {
+          "word": "lustig",
+          "forms": []
+        },
+        {
+          "word": "Pointe",
+          "forms": []
+        },
+        {
+          "word": "erzählen",
+          "forms": [
+            "erzähl"
+          ]
+        },
+        {
+          "word": "Humor",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0050",
+      "term": "Humor",
+      "variants": [
+        "humorvoll"
+      ],
+      "forbidden": [
+        {
+          "word": "lachen",
+          "forms": [
+            "lach"
+          ]
+        },
+        {
+          "word": "lustig",
+          "forms": []
+        },
+        {
+          "word": "Witz",
+          "forms": []
+        },
+        {
+          "word": "witzig",
+          "forms": []
+        },
+        {
+          "word": "Spaß",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0051",
+      "term": "Nostalgie",
+      "variants": [
+        "nostalgisch"
+      ],
+      "forbidden": [
+        {
+          "word": "früher",
+          "forms": []
+        },
+        {
+          "word": "Erinnerung",
+          "forms": []
+        },
+        {
+          "word": "Vergangenheit",
+          "forms": []
+        },
+        {
+          "word": "Sehnsucht",
+          "forms": []
+        },
+        {
+          "word": "alt",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0052",
+      "term": "Déjà-vu",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "schon",
+          "forms": []
+        },
+        {
+          "word": "gesehen",
+          "forms": [
+            "geseh"
+          ]
+        },
+        {
+          "word": "Gefühl",
+          "forms": []
+        },
+        {
+          "word": "erleben",
+          "forms": [
+            "erleb"
+          ]
+        },
+        {
+          "word": "wieder",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0053",
+      "term": "Bauchgefühl",
+      "variants": [
+        "Intuition"
+      ],
+      "forbidden": [
+        {
+          "word": "Bauch",
+          "forms": []
+        },
+        {
+          "word": "Gefühl",
+          "forms": []
+        },
+        {
+          "word": "Instinkt",
+          "forms": []
+        },
+        {
+          "word": "Entscheidung",
+          "forms": []
+        },
+        {
+          "word": "spüren",
+          "forms": [
+            "spür"
+          ]
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0054",
+      "term": "Lampenfieber",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Lampe",
+          "forms": []
+        },
+        {
+          "word": "Fieber",
+          "forms": []
+        },
+        {
+          "word": "Bühne",
+          "forms": []
+        },
+        {
+          "word": "nervös",
+          "forms": []
+        },
+        {
+          "word": "Auftritt",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0055",
+      "term": "Prüfungsangst",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Prüfung",
+          "forms": []
+        },
+        {
+          "word": "Angst",
+          "forms": []
+        },
+        {
+          "word": "Schule",
+          "forms": []
+        },
+        {
+          "word": "nervös",
+          "forms": []
+        },
+        {
+          "word": "Blackout",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0056",
+      "term": "Ohrwurm",
+      "variants": [
+        "Ohrwürmer"
+      ],
+      "forbidden": [
+        {
+          "word": "Ohr",
+          "forms": [
+            "Ohren"
+          ]
+        },
+        {
+          "word": "Wurm",
+          "forms": []
+        },
+        {
+          "word": "Lied",
+          "forms": []
+        },
+        {
+          "word": "Kopf",
+          "forms": []
+        },
+        {
+          "word": "Melodie",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0057",
+      "term": "Kater",
+      "variants": [
+        "Hangover"
+      ],
+      "forbidden": [
+        {
+          "word": "Alkohol",
+          "forms": []
+        },
+        {
+          "word": "Kopfschmerzen",
+          "forms": []
+        },
+        {
+          "word": "Morgen",
+          "forms": []
+        },
+        {
+          "word": "trinken",
+          "forms": [
+            "trink"
+          ]
+        },
+        {
+          "word": "Katze",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0058",
+      "term": "Frühjahrsputz",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Frühjahr",
+          "forms": [
+            "Frühling"
+          ]
+        },
+        {
+          "word": "putzen",
+          "forms": [
+            "putz"
+          ]
+        },
+        {
+          "word": "sauber",
+          "forms": []
+        },
+        {
+          "word": "Fenster",
+          "forms": []
+        },
+        {
+          "word": "Haus",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0059",
+      "term": "Neujahrsvorsatz",
+      "variants": [
+        "Vorsatz"
+      ],
+      "forbidden": [
+        {
+          "word": "Neujahr",
+          "forms": [
+            "Jahr"
+          ]
+        },
+        {
+          "word": "Januar",
+          "forms": []
+        },
+        {
+          "word": "Silvester",
+          "forms": []
+        },
+        {
+          "word": "vornehmen",
+          "forms": [
+            "vornehm"
+          ]
+        },
+        {
+          "word": "abnehmen",
+          "forms": [
+            "abnehm"
+          ]
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0060",
+      "term": "Diät",
+      "variants": [
+        "Diäten"
+      ],
+      "forbidden": [
+        {
+          "word": "abnehmen",
+          "forms": [
+            "abnehm"
+          ]
+        },
+        {
+          "word": "essen",
+          "forms": []
+        },
+        {
+          "word": "Gewicht",
+          "forms": []
+        },
+        {
+          "word": "Kalorien",
+          "forms": []
+        },
+        {
+          "word": "Waage",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0061",
+      "term": "Waage",
+      "variants": [
+        "Waagen"
+      ],
+      "forbidden": [
+        {
+          "word": "wiegen",
+          "forms": [
+            "wieg"
+          ]
+        },
+        {
+          "word": "Gewicht",
+          "forms": []
+        },
+        {
+          "word": "Kilo",
+          "forms": []
+        },
+        {
+          "word": "Bad",
+          "forms": []
+        },
+        {
+          "word": "Sternzeichen",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0062",
+      "term": "Horoskop",
+      "variants": [
+        "Horoskope"
+      ],
+      "forbidden": [
+        {
+          "word": "Sternzeichen",
+          "forms": []
+        },
+        {
+          "word": "Zukunft",
+          "forms": []
+        },
+        {
+          "word": "Zeitung",
+          "forms": []
+        },
+        {
+          "word": "Stern",
+          "forms": [
+            "Sterne"
+          ]
+        },
+        {
+          "word": "Astrologie",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0063",
+      "term": "Aberglaube",
+      "variants": [
+        "abergläubisch"
+      ],
+      "forbidden": [
+        {
+          "word": "glauben",
+          "forms": [
+            "glaub"
+          ]
+        },
+        {
+          "word": "schwarze Katze",
+          "forms": [
+            "Katze"
+          ]
+        },
+        {
+          "word": "Glück",
+          "forms": []
+        },
+        {
+          "word": "Pech",
+          "forms": []
+        },
+        {
+          "word": "Freitag der Dreizehnte",
+          "forms": [
+            "Dreizehn"
+          ]
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0064",
+      "term": "Höflichkeit",
+      "variants": [
+        "höflich"
+      ],
+      "forbidden": [
+        {
+          "word": "bitte",
+          "forms": []
+        },
+        {
+          "word": "danke",
+          "forms": []
+        },
+        {
+          "word": "Benehmen",
+          "forms": []
+        },
+        {
+          "word": "nett",
+          "forms": []
+        },
+        {
+          "word": "Manieren",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0065",
+      "term": "Pünktlichkeit",
+      "variants": [
+        "pünktlich"
+      ],
+      "forbidden": [
+        {
+          "word": "Zeit",
+          "forms": []
+        },
+        {
+          "word": "Uhr",
+          "forms": []
+        },
+        {
+          "word": "spät",
+          "forms": []
+        },
+        {
+          "word": "Termin",
+          "forms": []
+        },
+        {
+          "word": "deutsch",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0066",
+      "term": "Ordnung",
+      "variants": [
+        "ordentlich"
+      ],
+      "forbidden": [
+        {
+          "word": "aufräumen",
+          "forms": [
+            "aufräum"
+          ]
+        },
+        {
+          "word": "Chaos",
+          "forms": []
+        },
+        {
+          "word": "sauber",
+          "forms": []
+        },
+        {
+          "word": "Platz",
+          "forms": []
+        },
+        {
+          "word": "Regel",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0067",
+      "term": "Chaos",
+      "variants": [
+        "chaotisch"
+      ],
+      "forbidden": [
+        {
+          "word": "Durcheinander",
+          "forms": []
+        },
+        {
+          "word": "Ordnung",
+          "forms": []
+        },
+        {
+          "word": "Unordnung",
+          "forms": []
+        },
+        {
+          "word": "Zimmer",
+          "forms": []
+        },
+        {
+          "word": "Krach",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0068",
+      "term": "Gewissen",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "schlecht",
+          "forms": []
+        },
+        {
+          "word": "Schuld",
+          "forms": []
+        },
+        {
+          "word": "Moral",
+          "forms": []
+        },
+        {
+          "word": "innere Stimme",
+          "forms": [
+            "Stimme"
+          ]
+        },
+        {
+          "word": "rein",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0069",
+      "term": "Schuld",
+      "variants": [
+        "schuldig"
+      ],
+      "forbidden": [
+        {
+          "word": "Fehler",
+          "forms": []
+        },
+        {
+          "word": "Gericht",
+          "forms": []
+        },
+        {
+          "word": "unschuldig",
+          "forms": []
+        },
+        {
+          "word": "Gewissen",
+          "forms": []
+        },
+        {
+          "word": "Geld",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0070",
+      "term": "Gerechtigkeit",
+      "variants": [
+        "gerecht"
+      ],
+      "forbidden": [
+        {
+          "word": "Recht",
+          "forms": []
+        },
+        {
+          "word": "fair",
+          "forms": []
+        },
+        {
+          "word": "Gericht",
+          "forms": []
+        },
+        {
+          "word": "Justiz",
+          "forms": []
+        },
+        {
+          "word": "Waage",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0071",
+      "term": "Freiheit",
+      "variants": [
+        "frei"
+      ],
+      "forbidden": [
+        {
+          "word": "Gefangen",
+          "forms": [
+            "Gefängnis"
+          ]
+        },
+        {
+          "word": "Statue",
+          "forms": []
+        },
+        {
+          "word": "Demokratie",
+          "forms": []
+        },
+        {
+          "word": "Recht",
+          "forms": []
+        },
+        {
+          "word": "unabhängig",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0072",
+      "term": "Demokratie",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Volk",
+          "forms": []
+        },
+        {
+          "word": "Wahl",
+          "forms": [
+            "wählen"
+          ]
+        },
+        {
+          "word": "Herrschaft",
+          "forms": []
+        },
+        {
+          "word": "Parlament",
+          "forms": []
+        },
+        {
+          "word": "Regierung",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0073",
+      "term": "Wahl",
+      "variants": [
+        "Wahlen"
+      ],
+      "forbidden": [
+        {
+          "word": "wählen",
+          "forms": [
+            "wähl"
+          ]
+        },
+        {
+          "word": "Stimme",
+          "forms": []
+        },
+        {
+          "word": "Partei",
+          "forms": []
+        },
+        {
+          "word": "Kreuz",
+          "forms": []
+        },
+        {
+          "word": "Urne",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0074",
+      "term": "Briefwahl",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Brief",
+          "forms": []
+        },
+        {
+          "word": "Wahl",
+          "forms": []
+        },
+        {
+          "word": "wählen",
+          "forms": [
+            "wähl"
+          ]
+        },
+        {
+          "word": "Post",
+          "forms": []
+        },
+        {
+          "word": "Stimmzettel",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0075",
+      "term": "Bundestag",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Parlament",
+          "forms": []
+        },
+        {
+          "word": "Berlin",
+          "forms": []
+        },
+        {
+          "word": "Abgeordnete",
+          "forms": []
+        },
+        {
+          "word": "Reichstag",
+          "forms": []
+        },
+        {
+          "word": "Bund",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0076",
+      "term": "Bundeskanzler",
+      "variants": [
+        "Kanzler",
+        "Kanzlerin"
+      ],
+      "forbidden": [
+        {
+          "word": "Regierung",
+          "forms": []
+        },
+        {
+          "word": "Chef",
+          "forms": []
+        },
+        {
+          "word": "Berlin",
+          "forms": []
+        },
+        {
+          "word": "Bund",
+          "forms": []
+        },
+        {
+          "word": "Merkel",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0077",
+      "term": "Bürgermeister",
+      "variants": [
+        "Bürgermeisterin"
+      ],
+      "forbidden": [
+        {
+          "word": "Stadt",
+          "forms": []
+        },
+        {
+          "word": "Rathaus",
+          "forms": []
+        },
+        {
+          "word": "Chef",
+          "forms": []
+        },
+        {
+          "word": "Bürger",
+          "forms": []
+        },
+        {
+          "word": "Gemeinde",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0078",
+      "term": "Rathaus",
+      "variants": [
+        "Rathäuser"
+      ],
+      "forbidden": [
+        {
+          "word": "Stadt",
+          "forms": []
+        },
+        {
+          "word": "Bürgermeister",
+          "forms": []
+        },
+        {
+          "word": "Amt",
+          "forms": []
+        },
+        {
+          "word": "Haus",
+          "forms": []
+        },
+        {
+          "word": "Marktplatz",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0079",
+      "term": "Partei",
+      "variants": [
+        "Parteien"
+      ],
+      "forbidden": [
+        {
+          "word": "Politik",
+          "forms": []
+        },
+        {
+          "word": "Wahl",
+          "forms": []
+        },
+        {
+          "word": "Mitglied",
+          "forms": [
+            "Mitglieder"
+          ]
+        },
+        {
+          "word": "Programm",
+          "forms": []
+        },
+        {
+          "word": "Bundestag",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0080",
+      "term": "Opposition",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Regierung",
+          "forms": []
+        },
+        {
+          "word": "gegen",
+          "forms": []
+        },
+        {
+          "word": "Partei",
+          "forms": []
+        },
+        {
+          "word": "Bundestag",
+          "forms": []
+        },
+        {
+          "word": "Minderheit",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0081",
+      "term": "Steuer",
+      "variants": [
+        "Steuern"
+      ],
+      "forbidden": [
+        {
+          "word": "Geld",
+          "forms": []
+        },
+        {
+          "word": "Staat",
+          "forms": []
+        },
+        {
+          "word": "Finanzamt",
+          "forms": []
+        },
+        {
+          "word": "zahlen",
+          "forms": [
+            "zahl"
+          ]
+        },
+        {
+          "word": "Prozent",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0082",
+      "term": "Inflation",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Preise",
+          "forms": []
+        },
+        {
+          "word": "steigen",
+          "forms": [
+            "steig"
+          ]
+        },
+        {
+          "word": "Geld",
+          "forms": []
+        },
+        {
+          "word": "Wert",
+          "forms": []
+        },
+        {
+          "word": "teuer",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0083",
+      "term": "Zinsen",
+      "variants": [
+        "Zins"
+      ],
+      "forbidden": [
+        {
+          "word": "Bank",
+          "forms": []
+        },
+        {
+          "word": "Geld",
+          "forms": []
+        },
+        {
+          "word": "Prozent",
+          "forms": []
+        },
+        {
+          "word": "Kredit",
+          "forms": []
+        },
+        {
+          "word": "sparen",
+          "forms": [
+            "spar"
+          ]
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0084",
+      "term": "Kredit",
+      "variants": [
+        "Kredite"
+      ],
+      "forbidden": [
+        {
+          "word": "Bank",
+          "forms": []
+        },
+        {
+          "word": "Geld",
+          "forms": []
+        },
+        {
+          "word": "leihen",
+          "forms": [
+            "leih"
+          ]
+        },
+        {
+          "word": "Schulden",
+          "forms": []
+        },
+        {
+          "word": "Zinsen",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0085",
+      "term": "Schulden",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Geld",
+          "forms": []
+        },
+        {
+          "word": "leihen",
+          "forms": [
+            "leih"
+          ]
+        },
+        {
+          "word": "Kredit",
+          "forms": []
+        },
+        {
+          "word": "zurückzahlen",
+          "forms": [
+            "zurückzahl"
+          ]
+        },
+        {
+          "word": "Bank",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0086",
+      "term": "Sparschwein",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "sparen",
+          "forms": [
+            "spar"
+          ]
+        },
+        {
+          "word": "Schwein",
+          "forms": []
+        },
+        {
+          "word": "Geld",
+          "forms": []
+        },
+        {
+          "word": "Münze",
+          "forms": [
+            "Münzen"
+          ]
+        },
+        {
+          "word": "Kind",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0087",
+      "term": "Taschengeld",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Geld",
+          "forms": []
+        },
+        {
+          "word": "Tasche",
+          "forms": []
+        },
+        {
+          "word": "Kind",
+          "forms": [
+            "Kinder"
+          ]
+        },
+        {
+          "word": "Eltern",
+          "forms": []
+        },
+        {
+          "word": "Woche",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0088",
+      "term": "Erbschaft",
+      "variants": [
+        "Erbe",
+        "erben"
+      ],
+      "forbidden": [
+        {
+          "word": "Testament",
+          "forms": []
+        },
+        {
+          "word": "tot",
+          "forms": [
+            "sterben"
+          ]
+        },
+        {
+          "word": "Geld",
+          "forms": []
+        },
+        {
+          "word": "Verwandte",
+          "forms": []
+        },
+        {
+          "word": "Notar",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0089",
+      "term": "Testament",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Erbe",
+          "forms": []
+        },
+        {
+          "word": "sterben",
+          "forms": [
+            "Tod",
+            "sterb"
+          ]
+        },
+        {
+          "word": "Notar",
+          "forms": []
+        },
+        {
+          "word": "letzter Wille",
+          "forms": [
+            "Wille"
+          ]
+        },
+        {
+          "word": "Bibel",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0090",
+      "term": "Versicherung",
+      "variants": [
+        "Versicherungen"
+      ],
+      "forbidden": [
+        {
+          "word": "Schaden",
+          "forms": []
+        },
+        {
+          "word": "zahlen",
+          "forms": [
+            "zahl"
+          ]
+        },
+        {
+          "word": "Beitrag",
+          "forms": []
+        },
+        {
+          "word": "Police",
+          "forms": []
+        },
+        {
+          "word": "Unfall",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0091",
+      "term": "Kleingedrucktes",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "klein",
+          "forms": []
+        },
+        {
+          "word": "gedruckt",
+          "forms": []
+        },
+        {
+          "word": "Vertrag",
+          "forms": []
+        },
+        {
+          "word": "lesen",
+          "forms": []
+        },
+        {
+          "word": "Schrift",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0092",
+      "term": "Abonnement",
+      "variants": [
+        "Abo"
+      ],
+      "forbidden": [
+        {
+          "word": "Zeitung",
+          "forms": []
+        },
+        {
+          "word": "monatlich",
+          "forms": []
+        },
+        {
+          "word": "kündigen",
+          "forms": [
+            "kündig"
+          ]
+        },
+        {
+          "word": "Vertrag",
+          "forms": []
+        },
+        {
+          "word": "regelmäßig",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0093",
+      "term": "Gutschein",
+      "variants": [
+        "Gutscheine"
+      ],
+      "forbidden": [
+        {
+          "word": "Geschenk",
+          "forms": []
+        },
+        {
+          "word": "einlösen",
+          "forms": [
+            "einlös"
+          ]
+        },
+        {
+          "word": "Wert",
+          "forms": []
+        },
+        {
+          "word": "Laden",
+          "forms": []
+        },
+        {
+          "word": "Karte",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0094",
+      "term": "Schnäppchen",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "billig",
+          "forms": []
+        },
+        {
+          "word": "günstig",
+          "forms": []
+        },
+        {
+          "word": "Angebot",
+          "forms": []
+        },
+        {
+          "word": "Preis",
+          "forms": []
+        },
+        {
+          "word": "kaufen",
+          "forms": [
+            "kauf"
+          ]
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0095",
+      "term": "Wucher",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "teuer",
+          "forms": []
+        },
+        {
+          "word": "Preis",
+          "forms": []
+        },
+        {
+          "word": "überteuert",
+          "forms": []
+        },
+        {
+          "word": "Zins",
+          "forms": [
+            "Zinsen"
+          ]
+        },
+        {
+          "word": "Abzocke",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0096",
+      "term": "Pfennigfuchser",
+      "variants": [
+        "Geizhals"
+      ],
+      "forbidden": [
+        {
+          "word": "Pfennig",
+          "forms": []
+        },
+        {
+          "word": "Fuchs",
+          "forms": []
+        },
+        {
+          "word": "geizig",
+          "forms": []
+        },
+        {
+          "word": "Geld",
+          "forms": []
+        },
+        {
+          "word": "sparen",
+          "forms": [
+            "spar"
+          ]
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0097",
+      "term": "Besserwisser",
+      "variants": [
+        "Klugscheißer"
+      ],
+      "forbidden": [
+        {
+          "word": "besser",
+          "forms": []
+        },
+        {
+          "word": "wissen",
+          "forms": [
+            "wiss"
+          ]
+        },
+        {
+          "word": "klug",
+          "forms": []
+        },
+        {
+          "word": "alles",
+          "forms": []
+        },
+        {
+          "word": "korrigieren",
+          "forms": [
+            "korrigier"
+          ]
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0098",
+      "term": "Morgenmuffel",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Morgen",
+          "forms": []
+        },
+        {
+          "word": "schlecht gelaunt",
+          "forms": [
+            "Laune"
+          ]
+        },
+        {
+          "word": "aufstehen",
+          "forms": [
+            "aufsteh"
+          ]
+        },
+        {
+          "word": "müde",
+          "forms": []
+        },
+        {
+          "word": "Kaffee",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0099",
+      "term": "Nachteule",
+      "variants": [
+        "Nachtmensch"
+      ],
+      "forbidden": [
+        {
+          "word": "Nacht",
+          "forms": []
+        },
+        {
+          "word": "Eule",
+          "forms": []
+        },
+        {
+          "word": "spät",
+          "forms": []
+        },
+        {
+          "word": "wach",
+          "forms": []
+        },
+        {
+          "word": "Morgenmuffel",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0100",
+      "term": "Couchpotato",
+      "variants": [
+        "Couch-Potato",
+        "Stubenhocker"
+      ],
+      "forbidden": [
+        {
+          "word": "Couch",
+          "forms": []
+        },
+        {
+          "word": "Sofa",
+          "forms": []
+        },
+        {
+          "word": "faul",
+          "forms": []
+        },
+        {
+          "word": "Fernsehen",
+          "forms": []
+        },
+        {
+          "word": "Kartoffel",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0101",
+      "term": "Workaholic",
+      "variants": [
+        "Arbeitstier"
+      ],
+      "forbidden": [
+        {
+          "word": "Arbeit",
+          "forms": [
+            "arbeiten"
+          ]
+        },
+        {
+          "word": "süchtig",
+          "forms": []
+        },
+        {
+          "word": "viel",
+          "forms": []
+        },
+        {
+          "word": "Überstunden",
+          "forms": []
+        },
+        {
+          "word": "Karriere",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0102",
+      "term": "Sturkopf",
+      "variants": [
+        "Dickkopf"
+      ],
+      "forbidden": [
+        {
+          "word": "stur",
+          "forms": []
+        },
+        {
+          "word": "Kopf",
+          "forms": []
+        },
+        {
+          "word": "Meinung",
+          "forms": []
+        },
+        {
+          "word": "bockig",
+          "forms": []
+        },
+        {
+          "word": "Esel",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0103",
+      "term": "Angsthase",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Angst",
+          "forms": []
+        },
+        {
+          "word": "Hase",
+          "forms": []
+        },
+        {
+          "word": "feige",
+          "forms": []
+        },
+        {
+          "word": "ängstlich",
+          "forms": []
+        },
+        {
+          "word": "Mut",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0104",
+      "term": "Glückspilz",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Glück",
+          "forms": []
+        },
+        {
+          "word": "Pilz",
+          "forms": []
+        },
+        {
+          "word": "Pech",
+          "forms": []
+        },
+        {
+          "word": "Zufall",
+          "forms": []
+        },
+        {
+          "word": "Lotto",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0105",
+      "term": "Pechvogel",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Pech",
+          "forms": []
+        },
+        {
+          "word": "Vogel",
+          "forms": []
+        },
+        {
+          "word": "Glück",
+          "forms": []
+        },
+        {
+          "word": "Unglück",
+          "forms": []
+        },
+        {
+          "word": "Unfall",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0106",
+      "term": "Spaßvogel",
+      "variants": [
+        "Witzbold"
+      ],
+      "forbidden": [
+        {
+          "word": "Spaß",
+          "forms": []
+        },
+        {
+          "word": "Vogel",
+          "forms": []
+        },
+        {
+          "word": "Witz",
+          "forms": []
+        },
+        {
+          "word": "lustig",
+          "forms": []
+        },
+        {
+          "word": "Clown",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0107",
+      "term": "Leseratte",
+      "variants": [
+        "Bücherwurm"
+      ],
+      "forbidden": [
+        {
+          "word": "lesen",
+          "forms": []
+        },
+        {
+          "word": "Ratte",
+          "forms": []
+        },
+        {
+          "word": "Buch",
+          "forms": [
+            "Bücher"
+          ]
+        },
+        {
+          "word": "Wurm",
+          "forms": []
+        },
+        {
+          "word": "viel",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0108",
+      "term": "Naschkatze",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "naschen",
+          "forms": [
+            "nasch"
+          ]
+        },
+        {
+          "word": "Katze",
+          "forms": []
+        },
+        {
+          "word": "süß",
+          "forms": []
+        },
+        {
+          "word": "Schokolade",
+          "forms": []
+        },
+        {
+          "word": "Süßigkeiten",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0109",
+      "term": "Schnapsidee",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Schnaps",
+          "forms": []
+        },
+        {
+          "word": "Idee",
+          "forms": []
+        },
+        {
+          "word": "verrückt",
+          "forms": []
+        },
+        {
+          "word": "dumm",
+          "forms": []
+        },
+        {
+          "word": "betrunken",
+          "forms": [
+            "betrunk"
+          ]
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0110",
+      "term": "Eselsbrücke",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Esel",
+          "forms": []
+        },
+        {
+          "word": "Brücke",
+          "forms": []
+        },
+        {
+          "word": "merken",
+          "forms": [
+            "merk"
+          ]
+        },
+        {
+          "word": "Spruch",
+          "forms": []
+        },
+        {
+          "word": "Gedächtnis",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0111",
+      "term": "Fettnäpfchen",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Fett",
+          "forms": []
+        },
+        {
+          "word": "Napf",
+          "forms": []
+        },
+        {
+          "word": "treten",
+          "forms": [
+            "tret"
+          ]
+        },
+        {
+          "word": "peinlich",
+          "forms": []
+        },
+        {
+          "word": "Fehler",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0112",
+      "term": "Sündenbock",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Sünde",
+          "forms": []
+        },
+        {
+          "word": "Bock",
+          "forms": []
+        },
+        {
+          "word": "Schuld",
+          "forms": []
+        },
+        {
+          "word": "beschuldigen",
+          "forms": [
+            "beschuldig"
+          ]
+        },
+        {
+          "word": "Opfer",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0113",
+      "term": "Hängepartie",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "hängen",
+          "forms": [
+            "häng"
+          ]
+        },
+        {
+          "word": "Partie",
+          "forms": []
+        },
+        {
+          "word": "Schach",
+          "forms": []
+        },
+        {
+          "word": "offen",
+          "forms": []
+        },
+        {
+          "word": "Entscheidung",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0114",
+      "term": "Katzenjammer",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Katze",
+          "forms": []
+        },
+        {
+          "word": "Jammer",
+          "forms": []
+        },
+        {
+          "word": "Kater",
+          "forms": []
+        },
+        {
+          "word": "Reue",
+          "forms": []
+        },
+        {
+          "word": "traurig",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0115",
+      "term": "Ohrfeige",
+      "variants": [
+        "Backpfeife"
+      ],
+      "forbidden": [
+        {
+          "word": "Ohr",
+          "forms": []
+        },
+        {
+          "word": "schlagen",
+          "forms": [
+            "schlag"
+          ]
+        },
+        {
+          "word": "Wange",
+          "forms": []
+        },
+        {
+          "word": "Hand",
+          "forms": []
+        },
+        {
+          "word": "Gesicht",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0116",
+      "term": "Galgenhumor",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Galgen",
+          "forms": []
+        },
+        {
+          "word": "Humor",
+          "forms": []
+        },
+        {
+          "word": "Witz",
+          "forms": []
+        },
+        {
+          "word": "schlimm",
+          "forms": []
+        },
+        {
+          "word": "lachen",
+          "forms": [
+            "lach"
+          ]
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0117",
+      "term": "Kaffeesatzleserei",
+      "variants": [
+        "Kaffeesatz lesen"
+      ],
+      "forbidden": [
+        {
+          "word": "Kaffee",
+          "forms": []
+        },
+        {
+          "word": "Satz",
+          "forms": []
+        },
+        {
+          "word": "lesen",
+          "forms": []
+        },
+        {
+          "word": "Zukunft",
+          "forms": []
+        },
+        {
+          "word": "raten",
+          "forms": []
+        }
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "tab-pr-0118",
+      "term": "Tomaten auf den Augen haben",
+      "variants": [
+        "Tomaten auf den Augen"
+      ],
+      "forbidden": [
+        {
+          "word": "Tomate",
+          "forms": [
+            "Tomaten"
+          ]
+        },
+        {
+          "word": "Auge",
+          "forms": [
+            "Augen"
+          ]
+        },
+        {
+          "word": "sehen",
+          "forms": []
+        },
+        {
+          "word": "übersehen",
+          "forms": [
+            "überseh"
+          ]
+        },
+        {
+          "word": "blind",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0119",
+      "term": "Den Nagel auf den Kopf treffen",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Nagel",
+          "forms": []
+        },
+        {
+          "word": "Kopf",
+          "forms": []
+        },
+        {
+          "word": "treffen",
+          "forms": [
+            "treff"
+          ]
+        },
+        {
+          "word": "Hammer",
+          "forms": []
+        },
+        {
+          "word": "genau",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0120",
+      "term": "Die Katze im Sack kaufen",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Katze",
+          "forms": []
+        },
+        {
+          "word": "Sack",
+          "forms": []
+        },
+        {
+          "word": "kaufen",
+          "forms": [
+            "kauf"
+          ]
+        },
+        {
+          "word": "unbesehen",
+          "forms": [
+            "unbeseh"
+          ]
+        },
+        {
+          "word": "Ware",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0121",
+      "term": "Jemandem einen Bären aufbinden",
+      "variants": [
+        "Einen Bären aufbinden"
+      ],
+      "forbidden": [
+        {
+          "word": "Bär",
+          "forms": [
+            "Bären"
+          ]
+        },
+        {
+          "word": "binden",
+          "forms": [
+            "bind"
+          ]
+        },
+        {
+          "word": "lügen",
+          "forms": []
+        },
+        {
+          "word": "veräppeln",
+          "forms": [
+            "veräppel"
+          ]
+        },
+        {
+          "word": "glauben",
+          "forms": [
+            "glaub"
+          ]
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0122",
+      "term": "Ins Gras beißen",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Gras",
+          "forms": []
+        },
+        {
+          "word": "beißen",
+          "forms": [
+            "beiß"
+          ]
+        },
+        {
+          "word": "sterben",
+          "forms": [
+            "sterb"
+          ]
+        },
+        {
+          "word": "tot",
+          "forms": []
+        },
+        {
+          "word": "Wiese",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0123",
+      "term": "Hals- und Beinbruch",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Hals",
+          "forms": []
+        },
+        {
+          "word": "Bein",
+          "forms": []
+        },
+        {
+          "word": "Bruch",
+          "forms": [
+            "brechen"
+          ]
+        },
+        {
+          "word": "Glück",
+          "forms": []
+        },
+        {
+          "word": "wünschen",
+          "forms": [
+            "wünsch"
+          ]
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0124",
+      "term": "Daumen drücken",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Daumen",
+          "forms": []
+        },
+        {
+          "word": "drücken",
+          "forms": [
+            "drück"
+          ]
+        },
+        {
+          "word": "Glück",
+          "forms": []
+        },
+        {
+          "word": "Finger",
+          "forms": []
+        },
+        {
+          "word": "Hand",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0125",
+      "term": "Auf den Keks gehen",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Keks",
+          "forms": []
+        },
+        {
+          "word": "nerven",
+          "forms": [
+            "nerv"
+          ]
+        },
+        {
+          "word": "gehen",
+          "forms": []
+        },
+        {
+          "word": "Plätzchen",
+          "forms": []
+        },
+        {
+          "word": "stören",
+          "forms": [
+            "stör"
+          ]
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0126",
+      "term": "Tote Hose",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "tot",
+          "forms": []
+        },
+        {
+          "word": "Hose",
+          "forms": []
+        },
+        {
+          "word": "nichts los",
+          "forms": [
+            "los"
+          ]
+        },
+        {
+          "word": "langweilig",
+          "forms": []
+        },
+        {
+          "word": "leer",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0127",
+      "term": "Schwein haben",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Schwein",
+          "forms": []
+        },
+        {
+          "word": "Glück",
+          "forms": []
+        },
+        {
+          "word": "haben",
+          "forms": []
+        },
+        {
+          "word": "Pech",
+          "forms": []
+        },
+        {
+          "word": "Zufall",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0128",
+      "term": "Kohldampf",
+      "variants": [
+        "Kohldampf haben"
+      ],
+      "forbidden": [
+        {
+          "word": "Kohl",
+          "forms": []
+        },
+        {
+          "word": "Dampf",
+          "forms": []
+        },
+        {
+          "word": "Hunger",
+          "forms": []
+        },
+        {
+          "word": "Magen",
+          "forms": []
+        },
+        {
+          "word": "essen",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0129",
+      "term": "Blau machen",
+      "variants": [
+        "Blaumachen"
+      ],
+      "forbidden": [
+        {
+          "word": "blau",
+          "forms": []
+        },
+        {
+          "word": "Arbeit",
+          "forms": []
+        },
+        {
+          "word": "Schule",
+          "forms": []
+        },
+        {
+          "word": "krank",
+          "forms": []
+        },
+        {
+          "word": "schwänzen",
+          "forms": [
+            "schwänz"
+          ]
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0130",
+      "term": "Die Kirche im Dorf lassen",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Kirche",
+          "forms": []
+        },
+        {
+          "word": "Dorf",
+          "forms": []
+        },
+        {
+          "word": "lassen",
+          "forms": [
+            "lass"
+          ]
+        },
+        {
+          "word": "übertreiben",
+          "forms": [
+            "übertreib"
+          ]
+        },
+        {
+          "word": "Maß",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0131",
+      "term": "Um den heißen Brei reden",
+      "variants": [
+        "Um den heißen Brei herumreden"
+      ],
+      "forbidden": [
+        {
+          "word": "heiß",
+          "forms": []
+        },
+        {
+          "word": "Brei",
+          "forms": []
+        },
+        {
+          "word": "reden",
+          "forms": []
+        },
+        {
+          "word": "drumherum",
+          "forms": []
+        },
+        {
+          "word": "direkt",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0132",
+      "term": "Das Haar in der Suppe",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Haar",
+          "forms": []
+        },
+        {
+          "word": "Suppe",
+          "forms": []
+        },
+        {
+          "word": "finden",
+          "forms": [
+            "find"
+          ]
+        },
+        {
+          "word": "suchen",
+          "forms": [
+            "such"
+          ]
+        },
+        {
+          "word": "Fehler",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0133",
+      "term": "Perlen vor die Säue",
+      "variants": [
+        "Perlen vor die Säue werfen"
+      ],
+      "forbidden": [
+        {
+          "word": "Perle",
+          "forms": [
+            "Perlen"
+          ]
+        },
+        {
+          "word": "Sau",
+          "forms": [
+            "Säue"
+          ]
+        },
+        {
+          "word": "Schwein",
+          "forms": []
+        },
+        {
+          "word": "wert",
+          "forms": []
+        },
+        {
+          "word": "verschwenden",
+          "forms": [
+            "verschwend"
+          ]
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0134",
+      "term": "Wie ein Elefant im Porzellanladen",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Elefant",
+          "forms": []
+        },
+        {
+          "word": "Porzellan",
+          "forms": []
+        },
+        {
+          "word": "Laden",
+          "forms": []
+        },
+        {
+          "word": "tollpatschig",
+          "forms": []
+        },
+        {
+          "word": "kaputt",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0135",
+      "term": "Die Flinte ins Korn werfen",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Flinte",
+          "forms": []
+        },
+        {
+          "word": "Korn",
+          "forms": []
+        },
+        {
+          "word": "werfen",
+          "forms": [
+            "werf"
+          ]
+        },
+        {
+          "word": "aufgeben",
+          "forms": [
+            "aufgeb"
+          ]
+        },
+        {
+          "word": "Gewehr",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0136",
+      "term": "Jemandem auf den Schlips treten",
+      "variants": [
+        "Auf den Schlips treten"
+      ],
+      "forbidden": [
+        {
+          "word": "Schlips",
+          "forms": []
+        },
+        {
+          "word": "Krawatte",
+          "forms": []
+        },
+        {
+          "word": "treten",
+          "forms": [
+            "tret"
+          ]
+        },
+        {
+          "word": "beleidigen",
+          "forms": [
+            "beleidig"
+          ]
+        },
+        {
+          "word": "kränken",
+          "forms": [
+            "kränk"
+          ]
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0137",
+      "term": "Etwas auf die lange Bank schieben",
+      "variants": [
+        "Auf die lange Bank schieben"
+      ],
+      "forbidden": [
+        {
+          "word": "Bank",
+          "forms": []
+        },
+        {
+          "word": "lang",
+          "forms": []
+        },
+        {
+          "word": "schieben",
+          "forms": [
+            "schieb"
+          ]
+        },
+        {
+          "word": "verschieben",
+          "forms": [
+            "verschieb"
+          ]
+        },
+        {
+          "word": "später",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0138",
+      "term": "Nur Bahnhof verstehen",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Bahnhof",
+          "forms": []
+        },
+        {
+          "word": "verstehen",
+          "forms": [
+            "versteh"
+          ]
+        },
+        {
+          "word": "nichts",
+          "forms": []
+        },
+        {
+          "word": "Zug",
+          "forms": []
+        },
+        {
+          "word": "kapieren",
+          "forms": [
+            "kapier"
+          ]
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0139",
+      "term": "Unter vier Augen",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "vier",
+          "forms": []
+        },
+        {
+          "word": "Auge",
+          "forms": [
+            "Augen"
+          ]
+        },
+        {
+          "word": "allein",
+          "forms": []
+        },
+        {
+          "word": "zu zweit",
+          "forms": []
+        },
+        {
+          "word": "Gespräch",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0140",
+      "term": "Mit dem falschen Fuß aufstehen",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Fuß",
+          "forms": []
+        },
+        {
+          "word": "falsch",
+          "forms": []
+        },
+        {
+          "word": "aufstehen",
+          "forms": [
+            "aufsteh"
+          ]
+        },
+        {
+          "word": "Laune",
+          "forms": []
+        },
+        {
+          "word": "Morgen",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0141",
+      "term": "Den Wald vor lauter Bäumen nicht sehen",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Wald",
+          "forms": []
+        },
+        {
+          "word": "Baum",
+          "forms": [
+            "Bäume"
+          ]
+        },
+        {
+          "word": "sehen",
+          "forms": []
+        },
+        {
+          "word": "offensichtlich",
+          "forms": []
+        },
+        {
+          "word": "übersehen",
+          "forms": [
+            "überseh"
+          ]
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0142",
+      "term": "Eulen nach Athen tragen",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Eule",
+          "forms": [
+            "Eulen"
+          ]
+        },
+        {
+          "word": "Athen",
+          "forms": []
+        },
+        {
+          "word": "tragen",
+          "forms": [
+            "trag"
+          ]
+        },
+        {
+          "word": "überflüssig",
+          "forms": []
+        },
+        {
+          "word": "Griechenland",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0143",
+      "term": "Wer anderen eine Grube gräbt",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Grube",
+          "forms": []
+        },
+        {
+          "word": "graben",
+          "forms": [
+            "grab"
+          ]
+        },
+        {
+          "word": "fallen",
+          "forms": [
+            "fall"
+          ]
+        },
+        {
+          "word": "selbst",
+          "forms": []
+        },
+        {
+          "word": "Sprichwort",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0144",
+      "term": "Morgenstund hat Gold im Mund",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Morgen",
+          "forms": []
+        },
+        {
+          "word": "Gold",
+          "forms": []
+        },
+        {
+          "word": "Mund",
+          "forms": []
+        },
+        {
+          "word": "früh",
+          "forms": []
+        },
+        {
+          "word": "aufstehen",
+          "forms": [
+            "aufsteh"
+          ]
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0145",
+      "term": "Lügen haben kurze Beine",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Lüge",
+          "forms": [
+            "lügen"
+          ]
+        },
+        {
+          "word": "kurz",
+          "forms": []
+        },
+        {
+          "word": "Bein",
+          "forms": [
+            "Beine"
+          ]
+        },
+        {
+          "word": "Wahrheit",
+          "forms": []
+        },
+        {
+          "word": "Sprichwort",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0146",
+      "term": "Aller Anfang ist schwer",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Anfang",
+          "forms": []
+        },
+        {
+          "word": "schwer",
+          "forms": []
+        },
+        {
+          "word": "alle",
+          "forms": []
+        },
+        {
+          "word": "beginnen",
+          "forms": [
+            "beginn"
+          ]
+        },
+        {
+          "word": "Sprichwort",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0147",
+      "term": "Übung macht den Meister",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Übung",
+          "forms": [
+            "üben"
+          ]
+        },
+        {
+          "word": "Meister",
+          "forms": []
+        },
+        {
+          "word": "machen",
+          "forms": [
+            "mach"
+          ]
+        },
+        {
+          "word": "lernen",
+          "forms": [
+            "lern"
+          ]
+        },
+        {
+          "word": "Sprichwort",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0148",
+      "term": "Ende gut, alles gut",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Ende",
+          "forms": []
+        },
+        {
+          "word": "gut",
+          "forms": []
+        },
+        {
+          "word": "alles",
+          "forms": []
+        },
+        {
+          "word": "Schluss",
+          "forms": []
+        },
+        {
+          "word": "Sprichwort",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0149",
+      "term": "Viele Köche verderben den Brei",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Koch",
+          "forms": [
+            "Köche"
+          ]
+        },
+        {
+          "word": "Brei",
+          "forms": []
+        },
+        {
+          "word": "verderben",
+          "forms": [
+            "verderb"
+          ]
+        },
+        {
+          "word": "viele",
+          "forms": []
+        },
+        {
+          "word": "Sprichwort",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0150",
+      "term": "Der Apfel fällt nicht weit vom Stamm",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Apfel",
+          "forms": []
+        },
+        {
+          "word": "Stamm",
+          "forms": []
+        },
+        {
+          "word": "fallen",
+          "forms": [
+            "fall"
+          ]
+        },
+        {
+          "word": "weit",
+          "forms": []
+        },
+        {
+          "word": "Eltern",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0151",
+      "term": "Reden ist Silber, Schweigen ist Gold",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "reden",
+          "forms": []
+        },
+        {
+          "word": "Silber",
+          "forms": []
+        },
+        {
+          "word": "schweigen",
+          "forms": [
+            "schweig"
+          ]
+        },
+        {
+          "word": "Gold",
+          "forms": []
+        },
+        {
+          "word": "still",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0152",
+      "term": "Globalisierung",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "global",
+          "forms": [
+            "Globus"
+          ]
+        },
+        {
+          "word": "Welt",
+          "forms": []
+        },
+        {
+          "word": "weltweit",
+          "forms": []
+        },
+        {
+          "word": "Handel",
+          "forms": []
+        },
+        {
+          "word": "international",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0153",
+      "term": "Digitalisierung",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "digital",
+          "forms": []
+        },
+        {
+          "word": "Computer",
+          "forms": []
+        },
+        {
+          "word": "Internet",
+          "forms": []
+        },
+        {
+          "word": "Technik",
+          "forms": []
+        },
+        {
+          "word": "Papier",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0154",
+      "term": "Künstliche Intelligenz",
+      "variants": [
+        "KI"
+      ],
+      "forbidden": [
+        {
+          "word": "künstlich",
+          "forms": []
+        },
+        {
+          "word": "Intelligenz",
+          "forms": []
+        },
+        {
+          "word": "Computer",
+          "forms": []
+        },
+        {
+          "word": "Roboter",
+          "forms": []
+        },
+        {
+          "word": "ChatGPT",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0155",
+      "term": "Datenschutz",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Daten",
+          "forms": []
+        },
+        {
+          "word": "Schutz",
+          "forms": []
+        },
+        {
+          "word": "DSGVO",
+          "forms": []
+        },
+        {
+          "word": "privat",
+          "forms": []
+        },
+        {
+          "word": "persönlich",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0156",
+      "term": "Passwort",
+      "variants": [
+        "Kennwort"
+      ],
+      "forbidden": [
+        {
+          "word": "Wort",
+          "forms": []
+        },
+        {
+          "word": "Login",
+          "forms": []
+        },
+        {
+          "word": "geheim",
+          "forms": []
+        },
+        {
+          "word": "anmelden",
+          "forms": [
+            "anmeld"
+          ]
+        },
+        {
+          "word": "Sicherheit",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0157",
+      "term": "Cookie",
+      "variants": [
+        "Cookies"
+      ],
+      "forbidden": [
+        {
+          "word": "Keks",
+          "forms": [
+            "Kekse"
+          ]
+        },
+        {
+          "word": "Internet",
+          "forms": []
+        },
+        {
+          "word": "Browser",
+          "forms": []
+        },
+        {
+          "word": "akzeptieren",
+          "forms": [
+            "akzeptier"
+          ]
+        },
+        {
+          "word": "Daten",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0158",
+      "term": "Spam",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Mail",
+          "forms": [
+            "E-Mail"
+          ]
+        },
+        {
+          "word": "Werbung",
+          "forms": []
+        },
+        {
+          "word": "Müll",
+          "forms": []
+        },
+        {
+          "word": "Ordner",
+          "forms": []
+        },
+        {
+          "word": "unerwünscht",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0159",
+      "term": "Shitstorm",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Internet",
+          "forms": []
+        },
+        {
+          "word": "Kritik",
+          "forms": []
+        },
+        {
+          "word": "Sturm",
+          "forms": []
+        },
+        {
+          "word": "Empörung",
+          "forms": []
+        },
+        {
+          "word": "Kommentar",
+          "forms": [
+            "Kommentare"
+          ]
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0160",
+      "term": "Influencer",
+      "variants": [
+        "Influencerin"
+      ],
+      "forbidden": [
+        {
+          "word": "Instagram",
+          "forms": []
+        },
+        {
+          "word": "Werbung",
+          "forms": []
+        },
+        {
+          "word": "Follower",
+          "forms": []
+        },
+        {
+          "word": "beeinflussen",
+          "forms": [
+            "beeinfluss"
+          ]
+        },
+        {
+          "word": "Social Media",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0161",
+      "term": "Hashtag",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Raute",
+          "forms": []
+        },
+        {
+          "word": "Twitter",
+          "forms": []
+        },
+        {
+          "word": "Instagram",
+          "forms": []
+        },
+        {
+          "word": "Schlagwort",
+          "forms": []
+        },
+        {
+          "word": "Zeichen",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0162",
+      "term": "Fake News",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "falsch",
+          "forms": []
+        },
+        {
+          "word": "Nachrichten",
+          "forms": []
+        },
+        {
+          "word": "Lüge",
+          "forms": []
+        },
+        {
+          "word": "Internet",
+          "forms": []
+        },
+        {
+          "word": "gefälscht",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0163",
+      "term": "Verschwörungstheorie",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Verschwörung",
+          "forms": []
+        },
+        {
+          "word": "Theorie",
+          "forms": []
+        },
+        {
+          "word": "glauben",
+          "forms": [
+            "glaub"
+          ]
+        },
+        {
+          "word": "geheim",
+          "forms": []
+        },
+        {
+          "word": "Aluhut",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0164",
+      "term": "Bürgerinitiative",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Bürger",
+          "forms": []
+        },
+        {
+          "word": "Initiative",
+          "forms": []
+        },
+        {
+          "word": "protestieren",
+          "forms": [
+            "protestier"
+          ]
+        },
+        {
+          "word": "Verein",
+          "forms": []
+        },
+        {
+          "word": "gemeinsam",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0165",
+      "term": "Ehrenamt",
+      "variants": [
+        "ehrenamtlich"
+      ],
+      "forbidden": [
+        {
+          "word": "Ehre",
+          "forms": []
+        },
+        {
+          "word": "Amt",
+          "forms": []
+        },
+        {
+          "word": "freiwillig",
+          "forms": []
+        },
+        {
+          "word": "unbezahlt",
+          "forms": []
+        },
+        {
+          "word": "Verein",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0166",
+      "term": "Vereinsmeierei",
+      "variants": [
+        "Vereinsmeier"
+      ],
+      "forbidden": [
+        {
+          "word": "Verein",
+          "forms": []
+        },
+        {
+          "word": "Mitglied",
+          "forms": []
+        },
+        {
+          "word": "Satzung",
+          "forms": []
+        },
+        {
+          "word": "Deutschland",
+          "forms": []
+        },
+        {
+          "word": "Vorstand",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0167",
+      "term": "Spießbürger",
+      "variants": [
+        "Spießer"
+      ],
+      "forbidden": [
+        {
+          "word": "spießig",
+          "forms": []
+        },
+        {
+          "word": "bürgerlich",
+          "forms": []
+        },
+        {
+          "word": "Gartenzwerg",
+          "forms": []
+        },
+        {
+          "word": "konservativ",
+          "forms": []
+        },
+        {
+          "word": "langweilig",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0168",
+      "term": "Wutbürger",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Wut",
+          "forms": []
+        },
+        {
+          "word": "Bürger",
+          "forms": []
+        },
+        {
+          "word": "Protest",
+          "forms": []
+        },
+        {
+          "word": "wütend",
+          "forms": []
+        },
+        {
+          "word": "Politik",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0169",
+      "term": "Gutmensch",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "gut",
+          "forms": []
+        },
+        {
+          "word": "Mensch",
+          "forms": []
+        },
+        {
+          "word": "Moral",
+          "forms": []
+        },
+        {
+          "word": "naiv",
+          "forms": []
+        },
+        {
+          "word": "helfen",
+          "forms": [
+            "helf"
+          ]
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0170",
+      "term": "Midlife-Crisis",
+      "variants": [
+        "Midlifecrisis"
+      ],
+      "forbidden": [
+        {
+          "word": "Mitte",
+          "forms": []
+        },
+        {
+          "word": "Leben",
+          "forms": []
+        },
+        {
+          "word": "Krise",
+          "forms": []
+        },
+        {
+          "word": "Sportwagen",
+          "forms": []
+        },
+        {
+          "word": "vierzig",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0171",
+      "term": "Torschlusspanik",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Tor",
+          "forms": []
+        },
+        {
+          "word": "Schluss",
+          "forms": []
+        },
+        {
+          "word": "Panik",
+          "forms": []
+        },
+        {
+          "word": "spät",
+          "forms": []
+        },
+        {
+          "word": "Alter",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0172",
+      "term": "Zeitgeist",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Zeit",
+          "forms": []
+        },
+        {
+          "word": "Geist",
+          "forms": []
+        },
+        {
+          "word": "Mode",
+          "forms": []
+        },
+        {
+          "word": "Epoche",
+          "forms": []
+        },
+        {
+          "word": "Trend",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0173",
+      "term": "Weltschmerz",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Welt",
+          "forms": []
+        },
+        {
+          "word": "Schmerz",
+          "forms": []
+        },
+        {
+          "word": "traurig",
+          "forms": []
+        },
+        {
+          "word": "Melancholie",
+          "forms": []
+        },
+        {
+          "word": "Leid",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0174",
+      "term": "Wanderlust",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "wandern",
+          "forms": [
+            "wander"
+          ]
+        },
+        {
+          "word": "Lust",
+          "forms": []
+        },
+        {
+          "word": "reisen",
+          "forms": [
+            "reis"
+          ]
+        },
+        {
+          "word": "Fernweh",
+          "forms": []
+        },
+        {
+          "word": "Sehnsucht",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0175",
+      "term": "Fremdscham",
+      "variants": [
+        "fremdschämen"
+      ],
+      "forbidden": [
+        {
+          "word": "fremd",
+          "forms": []
+        },
+        {
+          "word": "Scham",
+          "forms": [
+            "schämen"
+          ]
+        },
+        {
+          "word": "peinlich",
+          "forms": []
+        },
+        {
+          "word": "andere",
+          "forms": []
+        },
+        {
+          "word": "Gefühl",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0176",
+      "term": "Kopfkino",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Kopf",
+          "forms": []
+        },
+        {
+          "word": "Kino",
+          "forms": []
+        },
+        {
+          "word": "Fantasie",
+          "forms": []
+        },
+        {
+          "word": "vorstellen",
+          "forms": [
+            "vorstell"
+          ]
+        },
+        {
+          "word": "Bilder",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0177",
+      "term": "Verschlimmbessern",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "schlimm",
+          "forms": [
+            "schlimmer"
+          ]
+        },
+        {
+          "word": "besser",
+          "forms": []
+        },
+        {
+          "word": "verbessern",
+          "forms": [
+            "verbesser"
+          ]
+        },
+        {
+          "word": "Fehler",
+          "forms": []
+        },
+        {
+          "word": "Versuch",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0178",
+      "term": "Ohnmacht",
+      "variants": [
+        "ohnmächtig"
+      ],
+      "forbidden": [
+        {
+          "word": "bewusstlos",
+          "forms": []
+        },
+        {
+          "word": "umfallen",
+          "forms": [
+            "umfall"
+          ]
+        },
+        {
+          "word": "Kreislauf",
+          "forms": []
+        },
+        {
+          "word": "schwach",
+          "forms": []
+        },
+        {
+          "word": "Macht",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0179",
+      "term": "Prokrastination",
+      "variants": [
+        "Aufschieberitis"
+      ],
+      "forbidden": [
+        {
+          "word": "aufschieben",
+          "forms": [
+            "aufschieb"
+          ]
+        },
+        {
+          "word": "später",
+          "forms": []
+        },
+        {
+          "word": "Arbeit",
+          "forms": []
+        },
+        {
+          "word": "faul",
+          "forms": []
+        },
+        {
+          "word": "morgen",
+          "forms": [
+            "morg"
+          ]
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0180",
+      "term": "Perfektionismus",
+      "variants": [
+        "Perfektionist"
+      ],
+      "forbidden": [
+        {
+          "word": "perfekt",
+          "forms": []
+        },
+        {
+          "word": "fehlerfrei",
+          "forms": []
+        },
+        {
+          "word": "Fehler",
+          "forms": []
+        },
+        {
+          "word": "Anspruch",
+          "forms": []
+        },
+        {
+          "word": "genau",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0181",
+      "term": "Selbstbewusstsein",
+      "variants": [
+        "selbstbewusst"
+      ],
+      "forbidden": [
+        {
+          "word": "selbst",
+          "forms": []
+        },
+        {
+          "word": "bewusst",
+          "forms": []
+        },
+        {
+          "word": "Vertrauen",
+          "forms": []
+        },
+        {
+          "word": "stark",
+          "forms": []
+        },
+        {
+          "word": "Ego",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0182",
+      "term": "Verantwortung",
+      "variants": [
+        "verantwortlich"
+      ],
+      "forbidden": [
+        {
+          "word": "antworten",
+          "forms": [
+            "antwort"
+          ]
+        },
+        {
+          "word": "Schuld",
+          "forms": []
+        },
+        {
+          "word": "Pflicht",
+          "forms": []
+        },
+        {
+          "word": "tragen",
+          "forms": [
+            "trag"
+          ]
+        },
+        {
+          "word": "zuständig",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0183",
+      "term": "Toleranz",
+      "variants": [
+        "tolerant"
+      ],
+      "forbidden": [
+        {
+          "word": "akzeptieren",
+          "forms": [
+            "akzeptier"
+          ]
+        },
+        {
+          "word": "Respekt",
+          "forms": []
+        },
+        {
+          "word": "anders",
+          "forms": []
+        },
+        {
+          "word": "Vorurteil",
+          "forms": []
+        },
+        {
+          "word": "dulden",
+          "forms": [
+            "duld"
+          ]
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0184",
+      "term": "Vorurteil",
+      "variants": [
+        "Vorurteile"
+      ],
+      "forbidden": [
+        {
+          "word": "Urteil",
+          "forms": []
+        },
+        {
+          "word": "vorher",
+          "forms": []
+        },
+        {
+          "word": "Meinung",
+          "forms": []
+        },
+        {
+          "word": "Klischee",
+          "forms": []
+        },
+        {
+          "word": "Rassismus",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0185",
+      "term": "Klischee",
+      "variants": [
+        "Klischees"
+      ],
+      "forbidden": [
+        {
+          "word": "Vorurteil",
+          "forms": []
+        },
+        {
+          "word": "typisch",
+          "forms": []
+        },
+        {
+          "word": "Stereotyp",
+          "forms": []
+        },
+        {
+          "word": "Bild",
+          "forms": []
+        },
+        {
+          "word": "Kitsch",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0186",
+      "term": "Kitsch",
+      "variants": [
+        "kitschig"
+      ],
+      "forbidden": [
+        {
+          "word": "Geschmack",
+          "forms": []
+        },
+        {
+          "word": "Gartenzwerg",
+          "forms": []
+        },
+        {
+          "word": "übertrieben",
+          "forms": [
+            "übertrieb"
+          ]
+        },
+        {
+          "word": "Souvenir",
+          "forms": []
+        },
+        {
+          "word": "rosa",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0187",
+      "term": "Ästhetik",
+      "variants": [
+        "ästhetisch"
+      ],
+      "forbidden": [
+        {
+          "word": "schön",
+          "forms": []
+        },
+        {
+          "word": "Schönheit",
+          "forms": []
+        },
+        {
+          "word": "Kunst",
+          "forms": []
+        },
+        {
+          "word": "Geschmack",
+          "forms": []
+        },
+        {
+          "word": "Design",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0188",
+      "term": "Philosophie",
+      "variants": [
+        "Philosoph"
+      ],
+      "forbidden": [
+        {
+          "word": "denken",
+          "forms": [
+            "denk"
+          ]
+        },
+        {
+          "word": "Sokrates",
+          "forms": []
+        },
+        {
+          "word": "Weisheit",
+          "forms": []
+        },
+        {
+          "word": "Sinn",
+          "forms": []
+        },
+        {
+          "word": "Frage",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0189",
+      "term": "Sinn des Lebens",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Sinn",
+          "forms": []
+        },
+        {
+          "word": "Leben",
+          "forms": []
+        },
+        {
+          "word": "42",
+          "forms": []
+        },
+        {
+          "word": "Frage",
+          "forms": []
+        },
+        {
+          "word": "Bedeutung",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0190",
+      "term": "Schicksal",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Zufall",
+          "forms": []
+        },
+        {
+          "word": "Bestimmung",
+          "forms": []
+        },
+        {
+          "word": "Zukunft",
+          "forms": []
+        },
+        {
+          "word": "Fügung",
+          "forms": []
+        },
+        {
+          "word": "Glück",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0191",
+      "term": "Zufall",
+      "variants": [
+        "zufällig"
+      ],
+      "forbidden": [
+        {
+          "word": "Glück",
+          "forms": []
+        },
+        {
+          "word": "Würfel",
+          "forms": []
+        },
+        {
+          "word": "Plan",
+          "forms": []
+        },
+        {
+          "word": "geschehen",
+          "forms": [
+            "gescheh"
+          ]
+        },
+        {
+          "word": "Schicksal",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0192",
+      "term": "Ewigkeit",
+      "variants": [
+        "ewig"
+      ],
+      "forbidden": [
+        {
+          "word": "immer",
+          "forms": []
+        },
+        {
+          "word": "Zeit",
+          "forms": []
+        },
+        {
+          "word": "unendlich",
+          "forms": []
+        },
+        {
+          "word": "Ende",
+          "forms": []
+        },
+        {
+          "word": "lange",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0193",
+      "term": "Gegenwart",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "jetzt",
+          "forms": []
+        },
+        {
+          "word": "Zeit",
+          "forms": []
+        },
+        {
+          "word": "Vergangenheit",
+          "forms": []
+        },
+        {
+          "word": "Zukunft",
+          "forms": []
+        },
+        {
+          "word": "heute",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0194",
+      "term": "Vergangenheit",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "früher",
+          "forms": []
+        },
+        {
+          "word": "Zeit",
+          "forms": []
+        },
+        {
+          "word": "gestern",
+          "forms": [
+            "gester"
+          ]
+        },
+        {
+          "word": "Gegenwart",
+          "forms": []
+        },
+        {
+          "word": "Geschichte",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0195",
+      "term": "Zukunft",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "morgen",
+          "forms": [
+            "morg"
+          ]
+        },
+        {
+          "word": "Zeit",
+          "forms": []
+        },
+        {
+          "word": "später",
+          "forms": []
+        },
+        {
+          "word": "Gegenwart",
+          "forms": []
+        },
+        {
+          "word": "Prognose",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0196",
+      "term": "Erinnerung",
+      "variants": [
+        "Erinnerungen"
+      ],
+      "forbidden": [
+        {
+          "word": "erinnern",
+          "forms": [
+            "erinner"
+          ]
+        },
+        {
+          "word": "Gedächtnis",
+          "forms": []
+        },
+        {
+          "word": "früher",
+          "forms": []
+        },
+        {
+          "word": "vergessen",
+          "forms": [
+            "vergess"
+          ]
+        },
+        {
+          "word": "Foto",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0197",
+      "term": "Fantasie",
+      "variants": [
+        "Phantasie"
+      ],
+      "forbidden": [
+        {
+          "word": "vorstellen",
+          "forms": [
+            "vorstell"
+          ]
+        },
+        {
+          "word": "Kopf",
+          "forms": []
+        },
+        {
+          "word": "träumen",
+          "forms": [
+            "träum"
+          ]
+        },
+        {
+          "word": "Ideen",
+          "forms": []
+        },
+        {
+          "word": "kreativ",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0198",
+      "term": "Kreativität",
+      "variants": [
+        "kreativ"
+      ],
+      "forbidden": [
+        {
+          "word": "Ideen",
+          "forms": []
+        },
+        {
+          "word": "Kunst",
+          "forms": []
+        },
+        {
+          "word": "Fantasie",
+          "forms": []
+        },
+        {
+          "word": "malen",
+          "forms": []
+        },
+        {
+          "word": "erfinden",
+          "forms": [
+            "erfind"
+          ]
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0199",
+      "term": "Inspiration",
+      "variants": [
+        "inspirieren"
+      ],
+      "forbidden": [
+        {
+          "word": "Idee",
+          "forms": []
+        },
+        {
+          "word": "Muse",
+          "forms": []
+        },
+        {
+          "word": "Kunst",
+          "forms": []
+        },
+        {
+          "word": "Einfall",
+          "forms": []
+        },
+        {
+          "word": "kreativ",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0200",
+      "term": "Motivation",
+      "variants": [
+        "motiviert"
+      ],
+      "forbidden": [
+        {
+          "word": "Antrieb",
+          "forms": []
+        },
+        {
+          "word": "Lust",
+          "forms": []
+        },
+        {
+          "word": "Ziel",
+          "forms": []
+        },
+        {
+          "word": "Ansporn",
+          "forms": []
+        },
+        {
+          "word": "Faulheit",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0201",
+      "term": "Disziplin",
+      "variants": [
+        "diszipliniert"
+      ],
+      "forbidden": [
+        {
+          "word": "Ordnung",
+          "forms": []
+        },
+        {
+          "word": "Selbstbeherrschung",
+          "forms": []
+        },
+        {
+          "word": "Regel",
+          "forms": []
+        },
+        {
+          "word": "Training",
+          "forms": []
+        },
+        {
+          "word": "Fleiß",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0202",
+      "term": "Ehrgeiz",
+      "variants": [
+        "ehrgeizig"
+      ],
+      "forbidden": [
+        {
+          "word": "Ziel",
+          "forms": []
+        },
+        {
+          "word": "gewinnen",
+          "forms": [
+            "gewinn"
+          ]
+        },
+        {
+          "word": "streben",
+          "forms": [
+            "streb"
+          ]
+        },
+        {
+          "word": "Karriere",
+          "forms": []
+        },
+        {
+          "word": "erster",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0203",
+      "term": "Konkurrenz",
+      "variants": [
+        "Konkurrent"
+      ],
+      "forbidden": [
+        {
+          "word": "Wettbewerb",
+          "forms": []
+        },
+        {
+          "word": "Gegner",
+          "forms": []
+        },
+        {
+          "word": "Markt",
+          "forms": []
+        },
+        {
+          "word": "Firma",
+          "forms": []
+        },
+        {
+          "word": "besser",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0204",
+      "term": "Kompromiss",
+      "variants": [
+        "Kompromisse"
+      ],
+      "forbidden": [
+        {
+          "word": "einigen",
+          "forms": [
+            "einig"
+          ]
+        },
+        {
+          "word": "Mitte",
+          "forms": []
+        },
+        {
+          "word": "Streit",
+          "forms": []
+        },
+        {
+          "word": "nachgeben",
+          "forms": [
+            "nachgeb"
+          ]
+        },
+        {
+          "word": "beide",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0205",
+      "term": "Diplomatie",
+      "variants": [
+        "diplomatisch"
+      ],
+      "forbidden": [
+        {
+          "word": "Diplomat",
+          "forms": []
+        },
+        {
+          "word": "Botschaft",
+          "forms": []
+        },
+        {
+          "word": "Verhandlung",
+          "forms": []
+        },
+        {
+          "word": "Politik",
+          "forms": []
+        },
+        {
+          "word": "Ausland",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0206",
+      "term": "Bestechung",
+      "variants": [
+        "bestechen"
+      ],
+      "forbidden": [
+        {
+          "word": "Geld",
+          "forms": []
+        },
+        {
+          "word": "Korruption",
+          "forms": []
+        },
+        {
+          "word": "Schmiergeld",
+          "forms": []
+        },
+        {
+          "word": "Beamter",
+          "forms": []
+        },
+        {
+          "word": "kaufen",
+          "forms": [
+            "kauf"
+          ]
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0207",
+      "term": "Erpressung",
+      "variants": [
+        "erpressen"
+      ],
+      "forbidden": [
+        {
+          "word": "drohen",
+          "forms": [
+            "droh"
+          ]
+        },
+        {
+          "word": "Geld",
+          "forms": []
+        },
+        {
+          "word": "Lösegeld",
+          "forms": []
+        },
+        {
+          "word": "Geheimnis",
+          "forms": []
+        },
+        {
+          "word": "zwingen",
+          "forms": [
+            "zwing"
+          ]
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0208",
+      "term": "Alibi",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Beweis",
+          "forms": []
+        },
+        {
+          "word": "Täter",
+          "forms": []
+        },
+        {
+          "word": "Krimi",
+          "forms": []
+        },
+        {
+          "word": "Polizei",
+          "forms": []
+        },
+        {
+          "word": "Ort",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0209",
+      "term": "Indiz",
+      "variants": [
+        "Indizien"
+      ],
+      "forbidden": [
+        {
+          "word": "Beweis",
+          "forms": []
+        },
+        {
+          "word": "Spur",
+          "forms": []
+        },
+        {
+          "word": "Krimi",
+          "forms": []
+        },
+        {
+          "word": "Gericht",
+          "forms": []
+        },
+        {
+          "word": "Verdacht",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0210",
+      "term": "Kronzeuge",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Zeuge",
+          "forms": []
+        },
+        {
+          "word": "Krone",
+          "forms": []
+        },
+        {
+          "word": "Gericht",
+          "forms": []
+        },
+        {
+          "word": "aussagen",
+          "forms": [
+            "aussag"
+          ]
+        },
+        {
+          "word": "Strafe",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0211",
+      "term": "Unschuldsvermutung",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "unschuldig",
+          "forms": []
+        },
+        {
+          "word": "Vermutung",
+          "forms": []
+        },
+        {
+          "word": "Gericht",
+          "forms": []
+        },
+        {
+          "word": "Beweis",
+          "forms": []
+        },
+        {
+          "word": "Angeklagte",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0212",
+      "term": "Notwehr",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Not",
+          "forms": []
+        },
+        {
+          "word": "wehren",
+          "forms": [
+            "wehr"
+          ]
+        },
+        {
+          "word": "Angriff",
+          "forms": []
+        },
+        {
+          "word": "verteidigen",
+          "forms": [
+            "verteidig"
+          ]
+        },
+        {
+          "word": "Recht",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0213",
+      "term": "Hausfriedensbruch",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Haus",
+          "forms": []
+        },
+        {
+          "word": "Frieden",
+          "forms": []
+        },
+        {
+          "word": "brechen",
+          "forms": [
+            "Bruch",
+            "brech"
+          ]
+        },
+        {
+          "word": "betreten",
+          "forms": [
+            "betret"
+          ]
+        },
+        {
+          "word": "verboten",
+          "forms": [
+            "verbot"
+          ]
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0214",
+      "term": "Schwarzfahren",
+      "variants": [
+        "Schwarzfahrer"
+      ],
+      "forbidden": [
+        {
+          "word": "schwarz",
+          "forms": []
+        },
+        {
+          "word": "fahren",
+          "forms": [
+            "fahr"
+          ]
+        },
+        {
+          "word": "Ticket",
+          "forms": [
+            "Fahrschein"
+          ]
+        },
+        {
+          "word": "Bus",
+          "forms": []
+        },
+        {
+          "word": "Kontrolle",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0215",
+      "term": "Steuerhinterziehung",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Steuer",
+          "forms": [
+            "Steuern"
+          ]
+        },
+        {
+          "word": "hinterziehen",
+          "forms": [
+            "hinterzieh"
+          ]
+        },
+        {
+          "word": "Finanzamt",
+          "forms": []
+        },
+        {
+          "word": "Betrug",
+          "forms": []
+        },
+        {
+          "word": "Schweiz",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0216",
+      "term": "Ordnungsamt",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Ordnung",
+          "forms": []
+        },
+        {
+          "word": "Amt",
+          "forms": []
+        },
+        {
+          "word": "Knöllchen",
+          "forms": []
+        },
+        {
+          "word": "Strafzettel",
+          "forms": []
+        },
+        {
+          "word": "Stadt",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0217",
+      "term": "Knöllchen",
+      "variants": [
+        "Strafzettel"
+      ],
+      "forbidden": [
+        {
+          "word": "Parken",
+          "forms": []
+        },
+        {
+          "word": "Strafe",
+          "forms": []
+        },
+        {
+          "word": "Zettel",
+          "forms": []
+        },
+        {
+          "word": "Auto",
+          "forms": []
+        },
+        {
+          "word": "Politesse",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0218",
+      "term": "Blitzer",
+      "variants": [
+        "Radarfalle"
+      ],
+      "forbidden": [
+        {
+          "word": "blitzen",
+          "forms": [
+            "blitz"
+          ]
+        },
+        {
+          "word": "Foto",
+          "forms": []
+        },
+        {
+          "word": "schnell",
+          "forms": []
+        },
+        {
+          "word": "Auto",
+          "forms": []
+        },
+        {
+          "word": "Strafe",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0219",
+      "term": "Punkte in Flensburg",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Flensburg",
+          "forms": []
+        },
+        {
+          "word": "Punkte",
+          "forms": []
+        },
+        {
+          "word": "Führerschein",
+          "forms": []
+        },
+        {
+          "word": "Verkehr",
+          "forms": []
+        },
+        {
+          "word": "Strafe",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0220",
+      "term": "Mittagstief",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Mittag",
+          "forms": []
+        },
+        {
+          "word": "tief",
+          "forms": []
+        },
+        {
+          "word": "müde",
+          "forms": []
+        },
+        {
+          "word": "Essen",
+          "forms": []
+        },
+        {
+          "word": "Pause",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0221",
+      "term": "Sekundenschlaf",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Sekunde",
+          "forms": []
+        },
+        {
+          "word": "Schlaf",
+          "forms": []
+        },
+        {
+          "word": "Auto",
+          "forms": []
+        },
+        {
+          "word": "müde",
+          "forms": []
+        },
+        {
+          "word": "einnicken",
+          "forms": [
+            "einnick"
+          ]
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0222",
+      "term": "Winterdepression",
+      "variants": [
+        "Winterblues"
+      ],
+      "forbidden": [
+        {
+          "word": "Winter",
+          "forms": []
+        },
+        {
+          "word": "Depression",
+          "forms": []
+        },
+        {
+          "word": "dunkel",
+          "forms": []
+        },
+        {
+          "word": "traurig",
+          "forms": []
+        },
+        {
+          "word": "Licht",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0223",
+      "term": "Frühjahrsmüdigkeit",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Frühling",
+          "forms": [
+            "Frühjahr"
+          ]
+        },
+        {
+          "word": "müde",
+          "forms": []
+        },
+        {
+          "word": "Müdigkeit",
+          "forms": []
+        },
+        {
+          "word": "Wetter",
+          "forms": []
+        },
+        {
+          "word": "schlapp",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0224",
+      "term": "Fernbeziehung",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "fern",
+          "forms": [
+            "weit"
+          ]
+        },
+        {
+          "word": "Beziehung",
+          "forms": []
+        },
+        {
+          "word": "Partner",
+          "forms": []
+        },
+        {
+          "word": "Entfernung",
+          "forms": []
+        },
+        {
+          "word": "vermissen",
+          "forms": [
+            "vermiss"
+          ]
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0225",
+      "term": "Patchworkfamilie",
+      "variants": [
+        "Patchwork-Familie"
+      ],
+      "forbidden": [
+        {
+          "word": "Familie",
+          "forms": []
+        },
+        {
+          "word": "Patchwork",
+          "forms": []
+        },
+        {
+          "word": "Stief",
+          "forms": []
+        },
+        {
+          "word": "Kinder",
+          "forms": []
+        },
+        {
+          "word": "neu",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0226",
+      "term": "Helikoptereltern",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Helikopter",
+          "forms": []
+        },
+        {
+          "word": "Eltern",
+          "forms": []
+        },
+        {
+          "word": "Kind",
+          "forms": [
+            "Kinder"
+          ]
+        },
+        {
+          "word": "überbehüten",
+          "forms": [
+            "überbehüt"
+          ]
+        },
+        {
+          "word": "kreisen",
+          "forms": [
+            "kreis"
+          ]
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0227",
+      "term": "Nesthäkchen",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Nest",
+          "forms": []
+        },
+        {
+          "word": "jüngste",
+          "forms": []
+        },
+        {
+          "word": "Kind",
+          "forms": []
+        },
+        {
+          "word": "Familie",
+          "forms": []
+        },
+        {
+          "word": "Baby",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0228",
+      "term": "Schwiegermutter",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Schwieger",
+          "forms": []
+        },
+        {
+          "word": "Mutter",
+          "forms": []
+        },
+        {
+          "word": "Ehe",
+          "forms": []
+        },
+        {
+          "word": "Partner",
+          "forms": []
+        },
+        {
+          "word": "Familie",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0229",
+      "term": "Silberhochzeit",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Silber",
+          "forms": []
+        },
+        {
+          "word": "Hochzeit",
+          "forms": []
+        },
+        {
+          "word": "Jahr",
+          "forms": [
+            "Jahre"
+          ]
+        },
+        {
+          "word": "fünfundzwanzig",
+          "forms": [
+            "25"
+          ]
+        },
+        {
+          "word": "Ehe",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0230",
+      "term": "Generationenkonflikt",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Generation",
+          "forms": []
+        },
+        {
+          "word": "Konflikt",
+          "forms": []
+        },
+        {
+          "word": "Eltern",
+          "forms": []
+        },
+        {
+          "word": "Jugend",
+          "forms": []
+        },
+        {
+          "word": "Streit",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0231",
+      "term": "Babyboomer",
+      "variants": [
+        "Boomer"
+      ],
+      "forbidden": [
+        {
+          "word": "Baby",
+          "forms": []
+        },
+        {
+          "word": "Generation",
+          "forms": []
+        },
+        {
+          "word": "Nachkriegszeit",
+          "forms": []
+        },
+        {
+          "word": "alt",
+          "forms": []
+        },
+        {
+          "word": "Sechziger",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0232",
+      "term": "Wirtschaftswunder",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Wirtschaft",
+          "forms": []
+        },
+        {
+          "word": "Wunder",
+          "forms": []
+        },
+        {
+          "word": "Fünfziger",
+          "forms": []
+        },
+        {
+          "word": "Nachkriegszeit",
+          "forms": []
+        },
+        {
+          "word": "Aufschwung",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0233",
+      "term": "Mauerfall",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Mauer",
+          "forms": []
+        },
+        {
+          "word": "fallen",
+          "forms": [
+            "fall"
+          ]
+        },
+        {
+          "word": "Berlin",
+          "forms": []
+        },
+        {
+          "word": "1989",
+          "forms": []
+        },
+        {
+          "word": "DDR",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0234",
+      "term": "Ostalgie",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Osten",
+          "forms": []
+        },
+        {
+          "word": "Nostalgie",
+          "forms": []
+        },
+        {
+          "word": "DDR",
+          "forms": []
+        },
+        {
+          "word": "früher",
+          "forms": []
+        },
+        {
+          "word": "Sehnsucht",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0235",
+      "term": "Wiedervereinigung",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "wieder",
+          "forms": []
+        },
+        {
+          "word": "vereinigt",
+          "forms": []
+        },
+        {
+          "word": "Deutschland",
+          "forms": []
+        },
+        {
+          "word": "1990",
+          "forms": []
+        },
+        {
+          "word": "DDR",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0236",
+      "term": "Kalter Krieg",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "kalt",
+          "forms": []
+        },
+        {
+          "word": "Krieg",
+          "forms": []
+        },
+        {
+          "word": "USA",
+          "forms": []
+        },
+        {
+          "word": "Sowjetunion",
+          "forms": []
+        },
+        {
+          "word": "Wettrüsten",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0237",
+      "term": "Reformation",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Luther",
+          "forms": []
+        },
+        {
+          "word": "Kirche",
+          "forms": []
+        },
+        {
+          "word": "Thesen",
+          "forms": []
+        },
+        {
+          "word": "evangelisch",
+          "forms": []
+        },
+        {
+          "word": "reformieren",
+          "forms": [
+            "reformier"
+          ]
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0238",
+      "term": "Aufklärung",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Kant",
+          "forms": []
+        },
+        {
+          "word": "Vernunft",
+          "forms": []
+        },
+        {
+          "word": "Epoche",
+          "forms": []
+        },
+        {
+          "word": "Wissen",
+          "forms": []
+        },
+        {
+          "word": "aufklären",
+          "forms": [
+            "aufklär"
+          ]
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0239",
+      "term": "Renaissance",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Wiedergeburt",
+          "forms": []
+        },
+        {
+          "word": "Epoche",
+          "forms": []
+        },
+        {
+          "word": "Kunst",
+          "forms": []
+        },
+        {
+          "word": "Italien",
+          "forms": []
+        },
+        {
+          "word": "Michelangelo",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0240",
+      "term": "Mittelalter",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Ritter",
+          "forms": []
+        },
+        {
+          "word": "Burg",
+          "forms": []
+        },
+        {
+          "word": "Epoche",
+          "forms": []
+        },
+        {
+          "word": "alt",
+          "forms": []
+        },
+        {
+          "word": "Pest",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0241",
+      "term": "Völkerwanderung",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Volk",
+          "forms": [
+            "Völker"
+          ]
+        },
+        {
+          "word": "wandern",
+          "forms": [
+            "wander"
+          ]
+        },
+        {
+          "word": "Germanen",
+          "forms": []
+        },
+        {
+          "word": "Römer",
+          "forms": []
+        },
+        {
+          "word": "Antike",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0242",
+      "term": "Industrialisierung",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Industrie",
+          "forms": []
+        },
+        {
+          "word": "Fabrik",
+          "forms": []
+        },
+        {
+          "word": "Maschine",
+          "forms": []
+        },
+        {
+          "word": "Dampfmaschine",
+          "forms": []
+        },
+        {
+          "word": "Arbeiter",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0243",
+      "term": "Gewaltenteilung",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Gewalt",
+          "forms": []
+        },
+        {
+          "word": "teilen",
+          "forms": [
+            "teil"
+          ]
+        },
+        {
+          "word": "Legislative",
+          "forms": []
+        },
+        {
+          "word": "Justiz",
+          "forms": []
+        },
+        {
+          "word": "Staat",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0244",
+      "term": "Grundgesetz",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Grund",
+          "forms": []
+        },
+        {
+          "word": "Gesetz",
+          "forms": []
+        },
+        {
+          "word": "Verfassung",
+          "forms": []
+        },
+        {
+          "word": "Deutschland",
+          "forms": []
+        },
+        {
+          "word": "Artikel",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0245",
+      "term": "Föderalismus",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Bundesland",
+          "forms": [
+            "Bundesländer"
+          ]
+        },
+        {
+          "word": "Bund",
+          "forms": []
+        },
+        {
+          "word": "Länder",
+          "forms": []
+        },
+        {
+          "word": "Staat",
+          "forms": []
+        },
+        {
+          "word": "Föderation",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0246",
+      "term": "Lobbyismus",
+      "variants": [
+        "Lobby"
+      ],
+      "forbidden": [
+        {
+          "word": "Einfluss",
+          "forms": []
+        },
+        {
+          "word": "Interesse",
+          "forms": []
+        },
+        {
+          "word": "Politik",
+          "forms": []
+        },
+        {
+          "word": "beeinflussen",
+          "forms": [
+            "beeinfluss"
+          ]
+        },
+        {
+          "word": "Verband",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0247",
+      "term": "Populismus",
+      "variants": [
+        "Populist"
+      ],
+      "forbidden": [
+        {
+          "word": "Volk",
+          "forms": []
+        },
+        {
+          "word": "einfach",
+          "forms": []
+        },
+        {
+          "word": "Politik",
+          "forms": []
+        },
+        {
+          "word": "Stimmung",
+          "forms": []
+        },
+        {
+          "word": "Parolen",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0248",
+      "term": "Satire",
+      "variants": [
+        "satirisch"
+      ],
+      "forbidden": [
+        {
+          "word": "Witz",
+          "forms": []
+        },
+        {
+          "word": "Kritik",
+          "forms": []
+        },
+        {
+          "word": "übertreiben",
+          "forms": [
+            "übertreib"
+          ]
+        },
+        {
+          "word": "Humor",
+          "forms": []
+        },
+        {
+          "word": "Postillon",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0249",
+      "term": "Zensur",
+      "variants": [
+        "zensieren"
+      ],
+      "forbidden": [
+        {
+          "word": "verbieten",
+          "forms": [
+            "verbiet"
+          ]
+        },
+        {
+          "word": "Presse",
+          "forms": []
+        },
+        {
+          "word": "Medien",
+          "forms": []
+        },
+        {
+          "word": "Meinung",
+          "forms": []
+        },
+        {
+          "word": "streichen",
+          "forms": [
+            "streich"
+          ]
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0250",
+      "term": "Pressefreiheit",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Presse",
+          "forms": []
+        },
+        {
+          "word": "Freiheit",
+          "forms": []
+        },
+        {
+          "word": "Zeitung",
+          "forms": []
+        },
+        {
+          "word": "Journalist",
+          "forms": []
+        },
+        {
+          "word": "Zensur",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0251",
+      "term": "Meinungsfreiheit",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Meinung",
+          "forms": []
+        },
+        {
+          "word": "Freiheit",
+          "forms": []
+        },
+        {
+          "word": "sagen",
+          "forms": []
+        },
+        {
+          "word": "Grundrecht",
+          "forms": []
+        },
+        {
+          "word": "Zensur",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0252",
+      "term": "Sommerloch",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Sommer",
+          "forms": []
+        },
+        {
+          "word": "Loch",
+          "forms": []
+        },
+        {
+          "word": "Nachrichten",
+          "forms": []
+        },
+        {
+          "word": "Zeitung",
+          "forms": []
+        },
+        {
+          "word": "wenig",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0253",
+      "term": "Bauernregel",
+      "variants": [
+        "Bauernregeln"
+      ],
+      "forbidden": [
+        {
+          "word": "Bauer",
+          "forms": [
+            "Bauern"
+          ]
+        },
+        {
+          "word": "Regel",
+          "forms": []
+        },
+        {
+          "word": "Wetter",
+          "forms": []
+        },
+        {
+          "word": "Spruch",
+          "forms": []
+        },
+        {
+          "word": "kräht",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0254",
+      "term": "Schweinehund",
+      "variants": [
+        "innerer Schweinehund"
+      ],
+      "forbidden": [
+        {
+          "word": "Schwein",
+          "forms": []
+        },
+        {
+          "word": "Hund",
+          "forms": []
+        },
+        {
+          "word": "faul",
+          "forms": []
+        },
+        {
+          "word": "innerer",
+          "forms": []
+        },
+        {
+          "word": "überwinden",
+          "forms": [
+            "überwind"
+          ]
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0255",
+      "term": "Blauer Brief",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "blau",
+          "forms": []
+        },
+        {
+          "word": "Brief",
+          "forms": []
+        },
+        {
+          "word": "Schule",
+          "forms": []
+        },
+        {
+          "word": "Versetzung",
+          "forms": []
+        },
+        {
+          "word": "Warnung",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0256",
+      "term": "Ehrenrunde",
+      "variants": [
+        "sitzenbleiben"
+      ],
+      "forbidden": [
+        {
+          "word": "Ehre",
+          "forms": []
+        },
+        {
+          "word": "Runde",
+          "forms": []
+        },
+        {
+          "word": "Klasse",
+          "forms": []
+        },
+        {
+          "word": "wiederholen",
+          "forms": [
+            "wiederhol"
+          ]
+        },
+        {
+          "word": "Schule",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0257",
+      "term": "Zweiter Bildungsweg",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "zwei",
+          "forms": [
+            "zweite"
+          ]
+        },
+        {
+          "word": "Bildung",
+          "forms": []
+        },
+        {
+          "word": "Weg",
+          "forms": []
+        },
+        {
+          "word": "Abitur",
+          "forms": []
+        },
+        {
+          "word": "Abendschule",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0258",
+      "term": "Elfenbeinturm",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Elfenbein",
+          "forms": []
+        },
+        {
+          "word": "Turm",
+          "forms": []
+        },
+        {
+          "word": "abgehoben",
+          "forms": [
+            "abgehob"
+          ]
+        },
+        {
+          "word": "Wissenschaft",
+          "forms": []
+        },
+        {
+          "word": "Realität",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0259",
+      "term": "Tellerrand",
+      "variants": [
+        "Über den Tellerrand schauen"
+      ],
+      "forbidden": [
+        {
+          "word": "Teller",
+          "forms": []
+        },
+        {
+          "word": "Rand",
+          "forms": []
+        },
+        {
+          "word": "schauen",
+          "forms": [
+            "schau"
+          ]
+        },
+        {
+          "word": "Horizont",
+          "forms": []
+        },
+        {
+          "word": "offen",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0260",
+      "term": "Grauzone",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "grau",
+          "forms": []
+        },
+        {
+          "word": "Zone",
+          "forms": []
+        },
+        {
+          "word": "legal",
+          "forms": []
+        },
+        {
+          "word": "Gesetz",
+          "forms": []
+        },
+        {
+          "word": "unklar",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0261",
+      "term": "Kavaliersdelikt",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Kavalier",
+          "forms": []
+        },
+        {
+          "word": "Delikt",
+          "forms": []
+        },
+        {
+          "word": "harmlos",
+          "forms": []
+        },
+        {
+          "word": "Straftat",
+          "forms": []
+        },
+        {
+          "word": "klein",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0262",
+      "term": "Stammbaum",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Stamm",
+          "forms": []
+        },
+        {
+          "word": "Baum",
+          "forms": []
+        },
+        {
+          "word": "Familie",
+          "forms": []
+        },
+        {
+          "word": "Vorfahren",
+          "forms": []
+        },
+        {
+          "word": "Verwandte",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0263",
+      "term": "Muttersprache",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Mutter",
+          "forms": []
+        },
+        {
+          "word": "Sprache",
+          "forms": []
+        },
+        {
+          "word": "erste",
+          "forms": []
+        },
+        {
+          "word": "Deutsch",
+          "forms": []
+        },
+        {
+          "word": "Kind",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0264",
+      "term": "Dialekt",
+      "variants": [
+        "Mundart"
+      ],
+      "forbidden": [
+        {
+          "word": "Sprache",
+          "forms": []
+        },
+        {
+          "word": "regional",
+          "forms": []
+        },
+        {
+          "word": "Bayerisch",
+          "forms": []
+        },
+        {
+          "word": "Platt",
+          "forms": []
+        },
+        {
+          "word": "sprechen",
+          "forms": [
+            "sprech"
+          ]
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0265",
+      "term": "Fremdwort",
+      "variants": [
+        "Fremdwörter"
+      ],
+      "forbidden": [
+        {
+          "word": "fremd",
+          "forms": []
+        },
+        {
+          "word": "Wort",
+          "forms": []
+        },
+        {
+          "word": "Sprache",
+          "forms": []
+        },
+        {
+          "word": "Latein",
+          "forms": []
+        },
+        {
+          "word": "Englisch",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0266",
+      "term": "Zungenbrecher",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Zunge",
+          "forms": []
+        },
+        {
+          "word": "brechen",
+          "forms": [
+            "brech"
+          ]
+        },
+        {
+          "word": "sprechen",
+          "forms": [
+            "sprech"
+          ]
+        },
+        {
+          "word": "schwierig",
+          "forms": []
+        },
+        {
+          "word": "Fischers Fritz",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0267",
+      "term": "Wortspiel",
+      "variants": [
+        "Wortspiele"
+      ],
+      "forbidden": [
+        {
+          "word": "Wort",
+          "forms": []
+        },
+        {
+          "word": "Spiel",
+          "forms": []
+        },
+        {
+          "word": "Witz",
+          "forms": []
+        },
+        {
+          "word": "Kalauer",
+          "forms": []
+        },
+        {
+          "word": "doppeldeutig",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0268",
+      "term": "Kalauer",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Witz",
+          "forms": []
+        },
+        {
+          "word": "flach",
+          "forms": []
+        },
+        {
+          "word": "Wortspiel",
+          "forms": []
+        },
+        {
+          "word": "schlecht",
+          "forms": []
+        },
+        {
+          "word": "Pointe",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0269",
+      "term": "Pointe",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Witz",
+          "forms": []
+        },
+        {
+          "word": "Ende",
+          "forms": []
+        },
+        {
+          "word": "lachen",
+          "forms": [
+            "lach"
+          ]
+        },
+        {
+          "word": "Höhepunkt",
+          "forms": []
+        },
+        {
+          "word": "erzählen",
+          "forms": [
+            "erzähl"
+          ]
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0270",
+      "term": "Anekdote",
+      "variants": [
+        "Anekdoten"
+      ],
+      "forbidden": [
+        {
+          "word": "Geschichte",
+          "forms": []
+        },
+        {
+          "word": "erzählen",
+          "forms": [
+            "erzähl"
+          ]
+        },
+        {
+          "word": "kurz",
+          "forms": []
+        },
+        {
+          "word": "lustig",
+          "forms": []
+        },
+        {
+          "word": "wahr",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0271",
+      "term": "Floskel",
+      "variants": [
+        "Floskeln"
+      ],
+      "forbidden": [
+        {
+          "word": "Phrase",
+          "forms": []
+        },
+        {
+          "word": "leer",
+          "forms": []
+        },
+        {
+          "word": "sagen",
+          "forms": []
+        },
+        {
+          "word": "Redewendung",
+          "forms": []
+        },
+        {
+          "word": "Standard",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0272",
+      "term": "Abkürzung",
+      "variants": [
+        "Abkürzungen"
+      ],
+      "forbidden": [
+        {
+          "word": "kurz",
+          "forms": []
+        },
+        {
+          "word": "Buchstabe",
+          "forms": [
+            "Buchstaben"
+          ]
+        },
+        {
+          "word": "Wort",
+          "forms": []
+        },
+        {
+          "word": "Weg",
+          "forms": []
+        },
+        {
+          "word": "Punkt",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0273",
+      "term": "Paradox",
+      "variants": [
+        "Paradoxon"
+      ],
+      "forbidden": [
+        {
+          "word": "Widerspruch",
+          "forms": []
+        },
+        {
+          "word": "Logik",
+          "forms": []
+        },
+        {
+          "word": "unmöglich",
+          "forms": []
+        },
+        {
+          "word": "Gegensatz",
+          "forms": []
+        },
+        {
+          "word": "gleichzeitig",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0274",
+      "term": "Dilemma",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Entscheidung",
+          "forms": []
+        },
+        {
+          "word": "zwei",
+          "forms": []
+        },
+        {
+          "word": "Zwickmühle",
+          "forms": []
+        },
+        {
+          "word": "schwierig",
+          "forms": []
+        },
+        {
+          "word": "Wahl",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0275",
+      "term": "Teufelskreis",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Teufel",
+          "forms": []
+        },
+        {
+          "word": "Kreis",
+          "forms": []
+        },
+        {
+          "word": "Problem",
+          "forms": []
+        },
+        {
+          "word": "immer wieder",
+          "forms": []
+        },
+        {
+          "word": "Schleife",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0276",
+      "term": "Domino-Effekt",
+      "variants": [
+        "Dominoeffekt"
+      ],
+      "forbidden": [
+        {
+          "word": "Domino",
+          "forms": []
+        },
+        {
+          "word": "Effekt",
+          "forms": []
+        },
+        {
+          "word": "umfallen",
+          "forms": [
+            "umfall"
+          ]
+        },
+        {
+          "word": "Kette",
+          "forms": []
+        },
+        {
+          "word": "Reihe",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0277",
+      "term": "Schneeballsystem",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Schneeball",
+          "forms": []
+        },
+        {
+          "word": "System",
+          "forms": []
+        },
+        {
+          "word": "Betrug",
+          "forms": []
+        },
+        {
+          "word": "Pyramide",
+          "forms": []
+        },
+        {
+          "word": "Geld",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0278",
+      "term": "Butterfly-Effekt",
+      "variants": [
+        "Schmetterlingseffekt"
+      ],
+      "forbidden": [
+        {
+          "word": "Schmetterling",
+          "forms": []
+        },
+        {
+          "word": "Effekt",
+          "forms": []
+        },
+        {
+          "word": "klein",
+          "forms": []
+        },
+        {
+          "word": "Chaos",
+          "forms": []
+        },
+        {
+          "word": "Ursache",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "tab-pr-0279",
+      "term": "Murphys Gesetz",
+      "variants": [],
+      "forbidden": [
+        {
+          "word": "Murphy",
+          "forms": []
+        },
+        {
+          "word": "Gesetz",
+          "forms": []
+        },
+        {
+          "word": "schiefgehen",
+          "forms": [
+            "schiefgeh"
+          ]
+        },
+        {
+          "word": "Pech",
+          "forms": []
+        },
+        {
+          "word": "alles",
+          "forms": []
+        }
+      ],
+      "difficulty": "schwer"
+    }
+  ]
+}

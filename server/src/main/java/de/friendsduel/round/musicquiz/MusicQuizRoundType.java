@@ -368,7 +368,7 @@ class MusicQuizRoundType implements RoundType<MusicQuizSettings, MusicQuiz> {
               && revealing.accepted() == null
               && revealing.guesses().wrongAnswers().stream()
                   .anyMatch(wrong -> wrong.text() != null);
-      case SUGGEST -> false;
+      case SUGGEST, DRAW -> false;
     };
   }
 

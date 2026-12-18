@@ -151,7 +151,7 @@ Vor `Checking` enthält keine Sicht und kein Effekt fremde Feldinhalte oder Eint
 | `filled` | Spitzname, Zahl gefüllter Felder | alle |
 | `stopped` | Spitzname | alle |
 | `revealed` | Buchstabe | alle |
-| `challenged` | Nummer des Feldes, Spitzname des Anzweifelnden | alle |
+| `challenged` | Nummer des Feldes (ohne Namen, weil Anzweifeln als Stimme „gilt nicht“ zählt und Stimmen geheim bleiben) | alle |
 | `decided` | Nummer des Feldes, gilt oder gilt nicht | alle |
 | `scored` | Punkte je Team im Durchgang | alle |
 

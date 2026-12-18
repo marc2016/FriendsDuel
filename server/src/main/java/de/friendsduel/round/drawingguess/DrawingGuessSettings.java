@@ -7,12 +7,16 @@ import org.jspecify.annotations.Nullable;
 public record DrawingGuessSettings(
     int picturesPerTeam,
     @Nullable String pack,
+    @Nullable String packName,
     @Nullable String difficulty,
     int secondsToDraw,
     int ownTeamSeconds,
     int points) {
 
   public DrawingGuessSettings {
+    if (pack == null && packName != null) {
+      throw new RejectionException("Dieses Paket gibt es nicht.");
+    }
     requireBetween(
         picturesPerTeam, 1, 5, "Die Zahl der Bilder je Team muss zwischen 1 und 5 liegen.");
     if (difficulty != null && !DrawingTermRules.DIFFICULTIES.contains(difficulty)) {

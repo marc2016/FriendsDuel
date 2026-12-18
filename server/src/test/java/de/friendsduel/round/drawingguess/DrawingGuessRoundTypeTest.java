@@ -44,7 +44,7 @@ class DrawingGuessRoundTypeTest {
   private static final Map<Team, List<Nickname>> TEAMS =
       Map.of(Team.RED, List.of(ANNA, BEN, EMIL), Team.BLUE, List.of(CARLA, DIRK));
   private static final DrawingGuessSettings DEFAULTS =
-      new DrawingGuessSettings(2, null, null, 80, 30, 10);
+      new DrawingGuessSettings(2, null, null, null, 80, 30, 10);
 
   private final PlannedDrawingCatalog catalog = new PlannedDrawingCatalog();
   private final DrawingGuessRoundType type = new DrawingGuessRoundType(catalog);
@@ -101,30 +101,31 @@ class DrawingGuessRoundTypeTest {
 
   @Test
   void settingsOutsideTheirLimitsAreRejectedWithTheReason() {
-    assertThatThrownBy(() -> new DrawingGuessSettings(2, null, null, 80, 71, 10))
+    assertThatThrownBy(() -> new DrawingGuessSettings(2, null, null, null, 80, 71, 10))
         .isInstanceOf(RejectionException.class)
         .hasMessage(
             "Die Zeit nur fürs eigene Team muss mindestens 10 Sekunden kürzer sein als die Zeit"
                 + " zum Zeichnen.");
-    assertThatThrownBy(() -> new DrawingGuessSettings(6, null, null, 80, 30, 10))
+    assertThatThrownBy(() -> new DrawingGuessSettings(6, null, null, null, 80, 30, 10))
         .isInstanceOf(RejectionException.class);
-    assertThatThrownBy(() -> new DrawingGuessSettings(2, null, "extrem", 80, 30, 10))
+    assertThatThrownBy(() -> new DrawingGuessSettings(2, null, null, "extrem", 80, 30, 10))
         .isInstanceOf(RejectionException.class);
-    new DrawingGuessSettings(2, null, null, 80, 70, 10);
+    new DrawingGuessSettings(2, null, null, null, 80, 70, 10);
   }
 
   @Test
   void anUnknownPackIsRejected() {
     catalog.names(new DrawingPack("tiere", "Tiere", 3));
 
-    assertThatThrownBy(
-            () -> type.checkSettings(new DrawingGuessSettings(2, "kochen", null, 80, 30, 10)))
+    assertThatThrownBy(() ->
+            type.checkSettings(new DrawingGuessSettings(2, "kochen", "Kochen", null, 80, 30, 10)))
         .hasMessage("Dieses Paket gibt es im Katalog nicht.");
   }
 
   @Test
   void picksTermsAndSparesInOneGoAndMarksThemAllAsDrawn() {
-    DrawingGuess round = started(new DrawingGuessSettings(2, "tiere", "leicht", 80, 30, 10), TEAMS);
+    DrawingGuess round =
+        started(new DrawingGuessSettings(2, "tiere", "Tiere", "leicht", 80, 30, 10), TEAMS);
 
     assertThat(catalog.pickedPack).contains("tiere");
     assertThat(catalog.pickedDifficulty).contains("leicht");
@@ -160,7 +161,8 @@ class DrawingGuessRoundTypeTest {
     catalog.offers(Terms.LEUCHTTURM, Terms.KATZE, Terms.APFEL);
     DrawingGuess round = type.start(DEFAULTS, new RoundStart(TEAMS, T0, 1));
 
-    assertThat(round.pictures()).extracting(Picture::team)
+    assertThat(round.pictures())
+        .extracting(Picture::team)
         .containsExactly(Team.RED, Team.BLUE, Team.RED);
     assertThat(view(round, new Viewer.Player(ANNA, Team.RED)).canSwap()).isFalse();
   }
@@ -176,8 +178,7 @@ class DrawingGuessRoundTypeTest {
   void onlyTheDrawerSeesTheTermWhileTheDrawingRuns() {
     DrawingGuess round = drawingByAnna();
 
-    assertThat(view(round, new Viewer.Player(ANNA, Team.RED)).term())
-        .isEqualTo("Leuchtturm");
+    assertThat(view(round, new Viewer.Player(ANNA, Team.RED)).term()).isEqualTo("Leuchtturm");
     for (Viewer viewer :
         List.of(
             new Viewer.Player(BEN, Team.RED),
@@ -199,24 +200,20 @@ class DrawingGuessRoundTypeTest {
     assertThat(view(round, anna).term()).isEqualTo("Kaktus");
     assertThat(view(round, anna).canSwap()).isFalse();
     DrawingGuess swapped = round;
-    assertThatThrownBy(
-            () ->
-                type.checkInput(
-                    swapped,
-                    ANNA,
-                    RoundAction.DRAW,
-                    new RoundInput(null, DrawingGuessRoundType.SWAP)))
+    assertThatThrownBy(() ->
+            type.checkInput(
+                swapped, ANNA, RoundAction.DRAW, new RoundInput(null, DrawingGuessRoundType.SWAP)))
         .hasMessage("Es gibt keinen anderen Begriff mehr.");
   }
 
   @Test
   void aStrokeIsALightStepWhoseEffectCarriesThePiece() {
-    RoundStep<DrawingGuess> step = act(drawingByAnna(), ANNA, RoundAction.DRAW, "1:2:0a0b", null, 3);
+    RoundStep<DrawingGuess> step =
+        act(drawingByAnna(), ANNA, RoundAction.DRAW, "1:2:0a0b", null, 3);
 
     assertThat(step.light()).isTrue();
     assertThat(contents(step)).containsExactly(new DrawingStroked(1, "1:2:0a0b"));
-    assertThat(view(step.state(), new Viewer.Spectator()).strokes())
-        .containsExactly("1:2:0a0b");
+    assertThat(view(step.state(), new Viewer.Spectator()).strokes()).containsExactly("1:2:0a0b");
   }
 
   @Test
@@ -314,8 +311,7 @@ class DrawingGuessRoundTypeTest {
     RoundStep<DrawingGuess> unsolved = type.handle(drawingByAnna(), new TimeUp(T0.plusSeconds(82)));
 
     assertThat(contents(unsolved)).containsExactly(new DrawingUnsolved(Team.RED, "Leuchtturm"));
-    assertThat(type.timeLimit(unsolved.state()).orElseThrow().end())
-        .isEqualTo(T0.plusSeconds(88));
+    assertThat(type.timeLimit(unsolved.state()).orElseThrow().end()).isEqualTo(T0.plusSeconds(88));
     DrawingGuess next = type.handle(unsolved.state(), new TimeUp(T0.plusSeconds(88))).state();
     assertThat(next.drawer()).isEqualTo(CARLA);
     assertThat(next.sheet().strokes()).isEmpty();
@@ -367,10 +363,8 @@ class DrawingGuessRoundTypeTest {
   void aGuessLongerThan40CharactersIsRejected() {
     DrawingGuess round = drawingByAnna();
 
-    assertThatThrownBy(
-            () ->
-                type.checkInput(
-                    round, BEN, RoundAction.ANSWER, new RoundInput("a".repeat(41), null)))
+    assertThatThrownBy(() ->
+            type.checkInput(round, BEN, RoundAction.ANSWER, new RoundInput("a".repeat(41), null)))
         .hasMessage("Der Tipp ist zu lang.");
   }
 
@@ -382,6 +376,7 @@ class DrawingGuessRoundTypeTest {
     DrawingGuess readBack = JSON.readValue(JSON.writeValueAsString(round), DrawingGuess.class);
 
     assertThat(readBack).isEqualTo(round);
-    assertThat(type.timeLimit(readBack)).isEqualTo(Optional.of(type.timeLimit(round).orElseThrow()));
+    assertThat(type.timeLimit(readBack))
+        .isEqualTo(Optional.of(type.timeLimit(round).orElseThrow()));
   }
 }

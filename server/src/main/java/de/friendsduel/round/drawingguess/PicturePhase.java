@@ -18,8 +18,7 @@ import org.jspecify.annotations.Nullable;
 sealed interface PicturePhase {
 
   @JsonTypeName("preparing")
-  record Preparing(Nickname drawer, TimeLimit timeLimit, boolean swapped)
-      implements PicturePhase {}
+  record Preparing(Nickname drawer, TimeLimit timeLimit, boolean swapped) implements PicturePhase {}
 
   @JsonTypeName("drawing")
   record Drawing(Nickname drawer, TimeLimit timeLimit, boolean stealing) implements PicturePhase {}

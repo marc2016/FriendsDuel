@@ -103,8 +103,7 @@ class PostgresDrawingCatalog implements DrawingCatalog {
     Predicate<DrawingTerm> ofDifficulty =
         term -> difficulty.map(term.difficulty()::equals).orElse(true);
     List<Predicate<DrawingTerm>> steps =
-        List.of(
-            inPack.and(ofDifficulty), inPack, ofDifficulty, term -> true);
+        List.of(inPack.and(ofDifficulty), inPack, ofDifficulty, term -> true);
     List<DrawingTerm> picked = new ArrayList<>();
     Set<String> taken = new HashSet<>(excluded);
     for (Predicate<DrawingTerm> step : steps) {
@@ -205,7 +204,8 @@ class PostgresDrawingCatalog implements DrawingCatalog {
   private static boolean isValid(DrawingTerm term) {
     List<String> violations = DrawingTermRules.violationsOf(term);
     if (!violations.isEmpty()) {
-      LOG.warn("Drawing term {} is left out because it breaks the rules: {}", term.id(), violations);
+      LOG.warn(
+          "Drawing term {} is left out because it breaks the rules: {}", term.id(), violations);
     }
     return violations.isEmpty();
   }

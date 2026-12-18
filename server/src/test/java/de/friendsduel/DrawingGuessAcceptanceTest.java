@@ -22,7 +22,7 @@ class DrawingGuessAcceptanceTest {
   private static final JsonMapper JSON = JsonMapper.builder().build();
   private static final String DEFAULT_SETTINGS =
       """
-      {"picturesPerTeam":2,"pack":null,"difficulty":null,"secondsToDraw":80,"ownTeamSeconds":30,
+      {"picturesPerTeam":2,"pack":null,"packName":null,"difficulty":null,"secondsToDraw":80,"ownTeamSeconds":30,
        "points":10}
       """;
 
@@ -62,7 +62,7 @@ class DrawingGuessAcceptanceTest {
       anna.setPlaylistEntrySettings(
           0,
           """
-          {"picturesPerTeam":2,"pack":null,"difficulty":null,"secondsToDraw":80,
+          {"picturesPerTeam":2,"pack":null,"packName":null,"difficulty":null,"secondsToDraw":80,
            "ownTeamSeconds":75,"points":10}
           """);
 
@@ -112,10 +112,8 @@ class DrawingGuessAcceptanceTest {
 
       time.advanceBy(Duration.ofSeconds(20));
       ben.actInRound("ANSWER", "Zzzzzz", null);
-      JsonNode withGuess =
-          viewWhere(carla, view -> contentIn(view).get("guesses").size() == 1);
-      assertThat(contentIn(withGuess).get("strokes").get(0).asString())
-          .isEqualTo("1:2:0a0b0c0d");
+      JsonNode withGuess = viewWhere(carla, view -> contentIn(view).get("guesses").size() == 1);
+      assertThat(contentIn(withGuess).get("strokes").get(0).asString()).isEqualTo("1:2:0a0b0c0d");
       assertThat(contentIn(withGuess).get("guesses").get(0).get("text").asString())
           .isEqualTo("Zzzzzz");
       ben.actInRound("ANSWER", term, null);
@@ -125,8 +123,7 @@ class DrawingGuessAcceptanceTest {
       assertThat(contentIn(reveal).get("result").get("guesser").asString()).isEqualTo("Ben");
       assertThat(contentIn(reveal).get("result").get("points").asInt()).isEqualTo(8);
       assertThat(contentIn(reveal).get("redPoints").asInt()).isEqualTo(8);
-      assertThat(
-              jdbc.sql("SELECT count(*) FROM drawing_usage").query(Integer.class).single())
+      assertThat(jdbc.sql("SELECT count(*) FROM drawing_usage").query(Integer.class).single())
           .isEqualTo(8);
     }
   }

@@ -22,8 +22,7 @@ final class GuessJudge {
 
   static Verdict judge(String guess, DrawingTerm term) {
     String typed = GuessWords.together(guess);
-    List<String> correct =
-        Stream.concat(Stream.of(term.term()), term.accepted().stream()).toList();
+    List<String> correct = Stream.concat(Stream.of(term.term()), term.accepted().stream()).toList();
     if (term.nearMisses().stream().map(GuessWords::together).anyMatch(typed::equals)) {
       return Verdict.NEAR;
     }

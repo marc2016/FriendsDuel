@@ -67,7 +67,8 @@ class PostgresDrawingCatalogTest {
             .count();
     assertThat(picked.subList(0, (int) hardAnimals))
         .allMatch(term -> term.pack().equals("tiere") && term.difficulty().equals("schwer"));
-    assertThat(picked.subList((int) hardAnimals, 125)).allMatch(term -> term.pack().equals("tiere"));
+    assertThat(picked.subList((int) hardAnimals, 125))
+        .allMatch(term -> term.pack().equals("tiere"));
     assertThat(picked.subList(125, 130))
         .allMatch(term -> !term.pack().equals("tiere") && term.difficulty().equals("schwer"));
     assertThat(picked).extracting(DrawingTerm::id).doesNotHaveDuplicates();

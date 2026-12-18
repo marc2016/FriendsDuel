@@ -86,13 +86,31 @@ record DrawingGuess(
 
   DrawingGuess in(PicturePhase changed) {
     return new DrawingGuess(
-        settings, teams, left, pictures, spares, pictureIndex, nextDrawer, changed, sheet, guesses,
+        settings,
+        teams,
+        left,
+        pictures,
+        spares,
+        pictureIndex,
+        nextDrawer,
+        changed,
+        sheet,
+        guesses,
         points);
   }
 
   DrawingGuess with(Sheet changed) {
     return new DrawingGuess(
-        settings, teams, left, pictures, spares, pictureIndex, nextDrawer, phase, changed, guesses,
+        settings,
+        teams,
+        left,
+        pictures,
+        spares,
+        pictureIndex,
+        nextDrawer,
+        phase,
+        changed,
+        guesses,
         points);
   }
 
@@ -100,7 +118,16 @@ record DrawingGuess(
     List<Guess> more = new ArrayList<>(guesses);
     more.add(guess);
     return new DrawingGuess(
-        settings, teams, left, pictures, spares, pictureIndex, nextDrawer, phase, sheet, more,
+        settings,
+        teams,
+        left,
+        pictures,
+        spares,
+        pictureIndex,
+        nextDrawer,
+        phase,
+        sheet,
+        more,
         points);
   }
 
@@ -109,7 +136,16 @@ record DrawingGuess(
     more.putAll(points);
     more.merge(team, gained, Integer::sum);
     return new DrawingGuess(
-        settings, teams, left, pictures, spares, pictureIndex, nextDrawer, phase, sheet, guesses,
+        settings,
+        teams,
+        left,
+        pictures,
+        spares,
+        pictureIndex,
+        nextDrawer,
+        phase,
+        sheet,
+        guesses,
         more);
   }
 
@@ -117,7 +153,16 @@ record DrawingGuess(
     List<Nickname> more = new ArrayList<>(left);
     more.add(player);
     return new DrawingGuess(
-        settings, teams, more, pictures, spares, pictureIndex, nextDrawer, phase, sheet, guesses,
+        settings,
+        teams,
+        more,
+        pictures,
+        spares,
+        pictureIndex,
+        nextDrawer,
+        phase,
+        sheet,
+        guesses,
         points);
   }
 
@@ -125,8 +170,17 @@ record DrawingGuess(
     List<Picture> changed = new ArrayList<>(pictures);
     changed.set(pictureIndex, picture().withTerm(spares.getFirst()));
     return new DrawingGuess(
-        settings, teams, left, changed, spares.subList(1, spares.size()), pictureIndex,
-        nextDrawer, phase, sheet, guesses, points);
+        settings,
+        teams,
+        left,
+        changed,
+        spares.subList(1, spares.size()),
+        pictureIndex,
+        nextDrawer,
+        phase,
+        sheet,
+        guesses,
+        points);
   }
 
   // Moves on to the picture at the index with a fresh sheet and history; the drawer's team
@@ -137,13 +191,31 @@ record DrawingGuess(
     moved.putAll(nextDrawer);
     moved.put(team, (players.indexOf(drawer) + 1) % players.size());
     return new DrawingGuess(
-        settings, teams, left, pictures, spares, index, moved, changed, Sheet.empty(), List.of(),
+        settings,
+        teams,
+        left,
+        pictures,
+        spares,
+        index,
+        moved,
+        changed,
+        Sheet.empty(),
+        List.of(),
         points);
   }
 
   DrawingGuess over(int index) {
     return new DrawingGuess(
-        settings, teams, left, pictures, spares, index, nextDrawer, new PicturePhase.Over(),
-        sheet, guesses, points);
+        settings,
+        teams,
+        left,
+        pictures,
+        spares,
+        index,
+        nextDrawer,
+        new PicturePhase.Over(),
+        sheet,
+        guesses,
+        points);
   }
 }

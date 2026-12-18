@@ -1,6 +1,7 @@
 package de.friendsduel.round.drawingguess;
 
 import de.friendsduel.drawing.DrawingCatalog;
+import de.friendsduel.drawing.DrawingPack;
 import de.friendsduel.drawing.DrawingTerm;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
@@ -83,7 +84,7 @@ class DrawingGuessRoundType implements RoundType<DrawingGuessSettings, DrawingGu
 
   @Override
   public DrawingGuessSettings defaultSettings() {
-    return new DrawingGuessSettings(2, null, null, 80, 30, 10);
+    return new DrawingGuessSettings(2, null, null, null, 80, 30, 10);
   }
 
   @Override
@@ -93,9 +94,16 @@ class DrawingGuessRoundType implements RoundType<DrawingGuessSettings, DrawingGu
 
   @Override
   public void checkSettings(DrawingGuessSettings settings) {
-    if (settings.pack() != null
-        && catalog.allPacks().stream().noneMatch(pack -> pack.id().equals(settings.pack()))) {
-      throw new RejectionException("Dieses Paket gibt es im Katalog nicht.");
+    if (settings.pack() == null) {
+      return;
+    }
+    DrawingPack pack =
+        catalog.allPacks().stream()
+            .filter(known -> known.id().equals(settings.pack()))
+            .findFirst()
+            .orElseThrow(() -> new RejectionException("Dieses Paket gibt es im Katalog nicht."));
+    if (!pack.name().equals(settings.packName())) {
+      throw new RejectionException("Dieses Paket gibt es nicht.");
     }
   }
 
@@ -390,9 +398,7 @@ class DrawingGuessRoundType implements RoundType<DrawingGuessSettings, DrawingGu
         state.points().getOrDefault(Team.BLUE, 0),
         phase instanceof Revealing revealing
             ? new DrawingGuessResult(
-                revealing.result().guesser() == null
-                    ? null
-                    : revealing.result().guesser().value(),
+                revealing.result().guesser() == null ? null : revealing.result().guesser().value(),
                 revealing.result().team(),
                 revealing.result().points())
             : null);
@@ -420,8 +426,7 @@ class DrawingGuessRoundType implements RoundType<DrawingGuessSettings, DrawingGu
   @Override
   public Optional<Instant> wakeUpAt(DrawingGuess state) {
     return state.phase() instanceof Drawing drawing && !drawing.stealing()
-        ? Optional.of(
-            drawing.timeLimit().start().plusSeconds(state.settings().ownTeamSeconds()))
+        ? Optional.of(drawing.timeLimit().start().plusSeconds(state.settings().ownTeamSeconds()))
         : Optional.empty();
   }
 

@@ -27,7 +27,8 @@ class DrawingTermRulesTest {
     assertThat(DrawingTermRules.violationsOf(term("Hund", List.of(" "), List.of(), "leicht")))
         .containsExactly("Eine Variante ist leer.");
     assertThat(DrawingTermRules.violationsOf(term("Hund", List.of(), List.of("hund"), "leicht")))
-        .containsExactly("Der „knapp daneben“-Tipp „hund“ gleicht dem Begriff oder einer Variante.");
+        .containsExactly(
+            "Der „knapp daneben“-Tipp „hund“ gleicht dem Begriff oder einer Variante.");
     assertThat(DrawingTermRules.violationsOf(term("Hund", List.of(), List.of(), "extrem")))
         .containsExactly(
             "Die Schwierigkeit „extrem“ gibt es nicht, erlaubt sind leicht, mittel und schwer.");

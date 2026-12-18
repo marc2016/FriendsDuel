@@ -47,9 +47,11 @@ const roomInRound: RoomView = {
   serverTime: 1_000_000,
   maxPlayers: 12,
   look: 'pixel',
+  order: 'FIXED' as const,
+  preview: 'SHOWN' as const,
   playlist: [
-    { roundType: 'testRound', settings: { points: 10 }, multiplier: 1 },
-    { roundType: 'testRound', settings: { points: 30 }, multiplier: 2 },
+    { roundType: 'testRound', settings: { points: 10 }, multiplier: 1, hidden: false },
+    { roundType: 'testRound', settings: { points: 30 }, multiplier: 2, hidden: false },
   ],
   roundTypes: [
     {
@@ -102,6 +104,8 @@ const roomInRound: RoomView = {
     roundSkipped: false,
     rounds: [],
     corrections: [],
+    wheel: [],
+    lead: null,
   },
 }
 
@@ -565,7 +569,7 @@ describe('MatchPage', () => {
     expect(screen.getByRole('region', { name: 'Bedienleiste Raum-Admin' })).toBeInTheDocument()
   })
 
-  it('offers the room admin during a round the settings menu with all five sections, whose opening leaves the round running', async () => {
+  it('offers the room admin during a round the settings menu with all four sections, whose opening leaves the round running', async () => {
     const user = userEvent.setup()
     const interventions = ignoredInterventions()
     renderMatch({ room: seenBy(roomInRound, 'Anna'), interventions })
@@ -577,7 +581,7 @@ describe('MatchPage', () => {
       within(menu)
         .getAllByRole('tab')
         .map((tab) => tab.textContent),
-    ).toEqual(['Raum', 'Playlist', 'Spiele', 'Spieler', 'Punkte'])
+    ).toEqual(['Raum', 'Playlist', 'Spieler', 'Punkte'])
     for (const intervention of Object.values(interventions)) {
       expect(intervention).not.toHaveBeenCalled()
     }

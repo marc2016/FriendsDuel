@@ -13,6 +13,8 @@ const room: RoomView = {
   serverTime: 0,
   maxPlayers: 12,
   look: 'pixel',
+  order: 'FIXED' as const,
+  preview: 'SHOWN' as const,
   match: null,
   playlist: [],
   roundTypes: [],
@@ -89,8 +91,8 @@ const roomWithPlaylist: RoomView = {
     },
   ],
   playlist: [
-    { roundType: 'testRound', settings: { points: 30 }, multiplier: 2 },
-    { roundType: 'testRound', settings: { points: 10 }, multiplier: 1 },
+    { roundType: 'testRound', settings: { points: 30 }, multiplier: 2, hidden: false },
+    { roundType: 'testRound', settings: { points: 10 }, multiplier: 1, hidden: false },
   ],
 }
 
@@ -317,7 +319,7 @@ describe('LobbyPage', () => {
             minutes: 5,
           },
         ],
-        playlist: [{ roundType: 'quizRound', settings: {}, multiplier: 1 }],
+        playlist: [{ roundType: 'quizRound', settings: {}, multiplier: 1, hidden: false }],
       },
     })
 

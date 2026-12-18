@@ -17,7 +17,7 @@ import { estimationDuel } from '@/rounds/estimationDuel/estimationDuel'
 import { whoAmI } from '@/rounds/whoAmI/whoAmI'
 import { undercover } from '@/rounds/undercover/undercover'
 
-export type RoundSettings = PlaylistEntryView['settings']
+export type RoundSettings = NonNullable<PlaylistEntryView['settings']>
 
 export type SettingsFieldsProps = {
   settings: RoundSettings

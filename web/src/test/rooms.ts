@@ -39,6 +39,8 @@ export function ignoredSettingsControls(): SettingsControls {
     onMovePlaylistEntry: vi.fn(),
     onSetMultiplier: vi.fn(),
     onSetPlaylistEntrySettings: vi.fn(),
+    onSetEveningOrder: vi.fn(),
+    onSetEveningPreview: vi.fn(),
     onRemovePlayer: vi.fn(),
     onMovePlayer: vi.fn(),
     onHandOverAdmin: vi.fn(),

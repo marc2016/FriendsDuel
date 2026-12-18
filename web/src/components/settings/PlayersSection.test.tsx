@@ -12,6 +12,8 @@ const lobbySeenByItsAdmin: RoomView = {
   serverTime: 0,
   maxPlayers: 12,
   look: 'pixel',
+  order: 'FIXED' as const,
+  preview: 'SHOWN' as const,
   match: null,
   roundTypes: [],
   playlist: [],

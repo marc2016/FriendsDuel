@@ -11,6 +11,8 @@ const lobby: RoomView = {
   serverTime: 0,
   maxPlayers: 12,
   look: 'pixel',
+  order: 'FIXED' as const,
+  preview: 'SHOWN' as const,
   match: null,
   roundTypes: [],
   playlist: [],
@@ -57,6 +59,8 @@ const roundRunning: RoomView = {
     roundSkipped: false,
     rounds: [],
     corrections: [],
+    wheel: [],
+    lead: null,
   },
 }
 
@@ -138,6 +142,8 @@ describe('PointsSection', () => {
           { team: 'BLUE', name: 'Blau', points: 0 },
         ],
         corrections: [{ roundNumber: 1, team: 'RED', amount: 20 }],
+        wheel: [],
+        lead: null,
       },
     }
     render(<PointsSection room={correctedInTheFirstRound} controls={{ onCorrectScore: vi.fn() }} />)

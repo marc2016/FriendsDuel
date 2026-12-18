@@ -35,6 +35,8 @@ const lobbyWithPlaylist: RoomView = {
   serverTime: 0,
   maxPlayers: 12,
   look: 'pixel',
+  order: 'FIXED' as const,
+  preview: 'SHOWN' as const,
   match: null,
   roundTypes: [
     {
@@ -50,8 +52,8 @@ const lobbyWithPlaylist: RoomView = {
     },
   ],
   playlist: [
-    { roundType: 'testRound', settings: { points: 30 }, multiplier: 2 },
-    { roundType: 'testRound', settings: { points: 10 }, multiplier: 1 },
+    { roundType: 'testRound', settings: { points: 30 }, multiplier: 2, hidden: false },
+    { roundType: 'testRound', settings: { points: 10 }, multiplier: 1, hidden: false },
   ],
   teams: [
     {
@@ -323,6 +325,9 @@ function sectionWith(
         onRemovePlaylistEntry: vi.fn(),
         onMovePlaylistEntry: vi.fn(),
         onSetMultiplier: vi.fn(),
+        onSetPlaylistEntrySettings: vi.fn(),
+        onSetEveningOrder: vi.fn(),
+        onSetEveningPreview: vi.fn(),
         ...controls,
       }}
     />

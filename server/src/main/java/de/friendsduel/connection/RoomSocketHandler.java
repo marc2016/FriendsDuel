@@ -43,6 +43,8 @@ import de.friendsduel.protocol.SaveTmdbApiKey;
 import de.friendsduel.protocol.SeatGranted;
 import de.friendsduel.protocol.SeatMovedAway;
 import de.friendsduel.protocol.ServerMessage;
+import de.friendsduel.protocol.SetEveningOrder;
+import de.friendsduel.protocol.SetEveningPreview;
 import de.friendsduel.protocol.SetMaxPlayers;
 import de.friendsduel.protocol.SetMultiplier;
 import de.friendsduel.protocol.SetPlaylistEntrySettings;
@@ -282,8 +284,22 @@ class RoomSocketHandler extends TextWebSocketHandler {
             session,
             (room, requester) ->
                 room.withPlaylistEntryAddedBy(
-                    requester, addPlaylistEntry.roundType(), settingsOf(addPlaylistEntry)));
+                    requester,
+                    addPlaylistEntry.roundType(),
+                    settingsOf(addPlaylistEntry),
+                    addPlaylistEntry.position()));
       }
+      case SetEveningOrder setEveningOrder ->
+          changeRoomOf(
+              session,
+              (room, requester) ->
+                  room.withEveningOrderSetBy(requester, requireValue(setEveningOrder.order())));
+      case SetEveningPreview setEveningPreview ->
+          changeRoomOf(
+              session,
+              (room, requester) ->
+                  room.withEveningPreviewSetBy(
+                      requester, requireValue(setEveningPreview.preview())));
       case RemovePlaylistEntry removePlaylistEntry ->
           changeRoomOf(
               session,
@@ -606,6 +622,12 @@ class RoomSocketHandler extends TextWebSocketHandler {
         changed.room().introEndsAt(),
         changed.room().code(),
         room -> room.withIntroEndedIfDue(clock.instant()));
+    scheduleRoundChangeIfNew(
+        before.leadEndsAt(),
+        changed.room().leadEndsAt(),
+        changed.room().code(),
+        room -> room.withLeadEndedIfDue(clock.instant()));
+    scheduleViewIfNew(before.leadLandsAt(), changed.room().leadLandsAt(), changed.room().code());
     return new RoomChange(
         changed.room(),
         Stream.concat(
@@ -648,6 +670,26 @@ class RoomSocketHandler extends TextWebSocketHandler {
                 () ->
                     inTurnOfRoomIfStillThere(
                         roomCode, () -> changeRoundIfDue(roomCode, changeIfDue))));
+  }
+
+  // When the wheel stops, hidden games are revealed: everyone gets a new view of the room.
+  private void scheduleViewIfNew(
+      Optional<Instant> momentBefore, Optional<Instant> momentAfter, String roomCode) {
+    momentAfter
+        .filter(moment -> !momentBefore.equals(Optional.of(moment)))
+        .ifPresent(moment ->
+            timer.schedule(
+                moment,
+                () ->
+                    inTurnOfRoomIfStillThere(
+                        roomCode, () -> participants.showToEveryoneIn(rooms.find(roomCode)))));
+  }
+
+  private static <T> T requireValue(@Nullable T value) {
+    if (value == null) {
+      throw new RejectionException("Diese Einstellung gibt es nicht.");
+    }
+    return value;
   }
 
   private void changeRoundIfDue(String roomCode, Function<Room, RoomChange> changeIfDue) {

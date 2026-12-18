@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { GamesSection } from '@/components/settings/GamesSection'
+import { PlaylistSection } from '@/components/settings/PlaylistSection'
+import { ignoredSettingsControls } from '@/test/rooms'
 import type {
   RoomView,
   SurveyBoardChoices,
@@ -189,6 +190,8 @@ describe('surveyBoard', () => {
       serverTime: 0,
       maxPlayers: 12,
       look: 'pixel',
+      order: 'FIXED' as const,
+      preview: 'SHOWN' as const,
       match: null,
       roundTypes: [
         {
@@ -203,7 +206,7 @@ describe('surveyBoard', () => {
           minutes: 5,
         },
       ],
-      playlist: [{ roundType: 'surveyBoard', settings: defaults, multiplier: 1 }],
+      playlist: [{ roundType: 'surveyBoard', settings: defaults, multiplier: 1, hidden: false }],
       teams: [
         {
           id: 'RED',
@@ -216,10 +219,11 @@ describe('surveyBoard', () => {
       ],
     }
 
-    render(<GamesSection room={lobby} controls={{ onSetPlaylistEntrySettings: vi.fn() }} />)
+    render(<PlaylistSection room={lobby} controls={ignoredSettingsControls()} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Runde 1 einstellen' }))
 
     const round = screen.getByRole('listitem')
-    expect(round).toHaveTextContent('Runde 1 · Umfragebrett')
+    expect(round).toHaveTextContent('1. Umfragebrett')
     expect(within(round).getByRole('option', { name: 'IT & Nerdkram' })).toBeInTheDocument()
   })
 

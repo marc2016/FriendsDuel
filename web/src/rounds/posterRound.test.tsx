@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { GamesSection } from '@/components/settings/GamesSection'
+import { PlaylistSection } from '@/components/settings/PlaylistSection'
+import { ignoredSettingsControls } from '@/test/rooms'
 import { RoundSpectatorView } from '@/components/RoundSpectatorView'
 import { ShowMomentsContext, type NumberedShowMoment } from '@/connection/showMoments'
 import type {
@@ -526,7 +527,7 @@ describe('posterRound', () => {
 
   it('lets the room admin set up an entry in the games section of the settings menu, next to the TMDB note', () => {
     render(
-      <GamesSection
+      <PlaylistSection
         room={{
           type: 'roomView',
           code: 'K7QM',
@@ -534,6 +535,8 @@ describe('posterRound', () => {
           serverTime: 0,
           maxPlayers: 12,
           look: 'pixel',
+          order: 'FIXED' as const,
+          preview: 'SHOWN' as const,
           match: null,
           roundTypes: [
             {
@@ -548,14 +551,15 @@ describe('posterRound', () => {
               minutes: 5,
             },
           ],
-          playlist: [{ roundType: 'posterRound', settings: DEFAULTS, multiplier: 1 }],
+          playlist: [{ roundType: 'posterRound', settings: DEFAULTS, multiplier: 1, hidden: false }],
           teams: [],
         }}
-        controls={{ onSetPlaylistEntrySettings: vi.fn() }}
+        controls={ignoredSettingsControls()}
       />,
     )
+    fireEvent.click(screen.getByRole('button', { name: 'Runde 1 einstellen' }))
 
-    expect(screen.getByText('Runde 1 · Filmplakate')).toBeVisible()
+    expect(screen.getByRole('listitem')).toHaveTextContent('1. Filmplakate')
     expect(screen.getByLabelText('Plakate pro Runde')).toHaveValue(5)
     expect(screen.getByText(/weder unterstützt noch zertifiziert/)).toBeVisible()
   })

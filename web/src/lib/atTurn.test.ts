@@ -9,6 +9,8 @@ function roomInRound(round: Partial<RoundView> = {}, match: Partial<MatchView> =
     serverTime: 0,
     maxPlayers: 12,
     look: 'pixel',
+    order: 'FIXED' as const,
+    preview: 'SHOWN' as const,
     playlist: [],
     roundTypes: [],
     teams: [],
@@ -34,6 +36,8 @@ function roomInRound(round: Partial<RoundView> = {}, match: Partial<MatchView> =
       roundSkipped: false,
       rounds: [],
       corrections: [],
+      wheel: [],
+      lead: null,
       ...match,
     },
   }

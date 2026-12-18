@@ -1,4 +1,4 @@
-import { HowOftenItCounts } from '@/components/HowOftenItCounts'
+import { NextUp } from '@/components/NextUp'
 import { Logo } from '@/components/Logo'
 import { PauseNotice } from '@/components/PauseNotice'
 import { RemainingTime } from '@/components/RemainingTime'
@@ -12,7 +12,6 @@ import type { RoomView } from '@/generated/messages'
 import { whoIsAtTurn } from '@/lib/atTurn'
 import { invitationLink } from '@/lib/invitation'
 import { cn } from '@/lib/utils'
-import { nameOfRoundType, ROUND_TYPE_BLOCKS } from '@/rounds/roundTypes'
 import { useSpectatorSound } from '@/sound/useSpectatorSound'
 
 // The views of the round types size themselves by this area, see docs/rundentypen.md.
@@ -198,25 +197,13 @@ function SpectatorRound({ room, serverClockOffset }: SpectatorPageProps) {
 
 function SpectatorRoundBreak({ room }: { room: RoomView }) {
   const match = room.match!
-  const upcoming = match.upcoming!
   return (
     <>
       <section
         aria-label="Als Nächstes"
         className="flex min-h-0 flex-1 flex-col items-center justify-center gap-4 text-center"
       >
-        <h2 className="text-muted-foreground lg:text-4xl">
-          Als Nächstes: Runde {upcoming.number} von {upcoming.count}
-        </h2>
-        <p className="font-display text-4xl tracking-wide wrap-anywhere text-gold uppercase lg:text-8xl">
-          {nameOfRoundType(room.roundTypes, upcoming.roundType)}
-        </p>
-        <p className="text-muted-foreground lg:text-4xl">
-          {ROUND_TYPE_BLOCKS[upcoming.roundType]?.summary(upcoming.settings)}
-        </p>
-        <p className="lg:text-4xl">
-          <HowOftenItCounts multiplier={upcoming.multiplier} />
-        </p>
+        <NextUp room={room} large />
       </section>
       {match.ready.length > 0 && (
         <p className="text-center wrap-anywhere lg:truncate lg:text-4xl">

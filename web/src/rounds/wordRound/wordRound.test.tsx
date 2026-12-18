@@ -1,6 +1,10 @@
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import type { WordRoundChoices, WordRoundSettings } from '@/generated/messages'
+import type {
+  WordRoundChoices,
+  WordRoundEffectUnion,
+  WordRoundSettings,
+} from '@/generated/messages'
 import { ROUND_TYPE_BLOCKS, type RoundSettings } from '@/rounds/roundTypes'
 import { WordRoundPhoneView } from './WordRoundPhoneView'
 import { wordRound } from './wordRound'
@@ -167,4 +171,29 @@ describe('wordRound', () => {
       expect(onChange).toHaveBeenCalledExactlyOnceWith({ ...defaults, [key]: 4 })
     },
   )
+
+  describe('avatarCues', () => {
+    const cuesFor = (effect: WordRoundEffectUnion) => wordRound.avatarCues?.(effect)
+
+    it('startles the figures of both teams when someone stops', () => {
+      expect(cuesFor({ type: 'stopped', player: 'Carla' })).toEqual([
+        { mood: 'shocked', team: 'RED' },
+        { mood: 'shocked', team: 'BLUE' },
+      ])
+    })
+
+    it('makes the figure of the writer sad whose field does not count', () => {
+      expect(cuesFor({ type: 'decided', cell: 9, player: 'Dirk', valid: false })).toEqual([
+        { mood: 'sad', player: 'Dirk' },
+      ])
+    })
+
+    it('leaves the faces alone for a field that counts and for filling, revealing, challenging and scoring', () => {
+      expect(cuesFor({ type: 'decided', cell: 9, player: 'Dirk', valid: true })).toEqual([])
+      expect(cuesFor({ type: 'filled', player: 'Anna', filled: 3 })).toEqual([])
+      expect(cuesFor({ type: 'revealed', letter: 'M' })).toEqual([])
+      expect(cuesFor({ type: 'challenged', cell: 9 })).toEqual([])
+      expect(cuesFor({ type: 'scored', points: { RED: 10, BLUE: 0 } })).toEqual([])
+    })
+  })
 })

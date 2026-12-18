@@ -20,8 +20,8 @@
 
 ## 3. Am Tisch zeigt der Hauptbildschirm Buchstabe, Fortschritt und die Auflösungstabelle
 
-- [ ] 3.1 Die Zuschaueransicht zeigt beim Schreiben Buchstaben, Kategorien und den Fortschritt jedes Spielers mit Banner nach Stopp, nach dem Schreiben die Tabelle über die Breite mit Prüfständen, Stimmen, Punkten und wahrscheinlichen Antworten, ohne Eingabe und ohne Scrollen bei 1920 × 1080 auch mit 10 Spielern und 6 Kategorien (Spec „Sichten in beiden Spielmodi“ – Hauptbildschirm, „Auflösungstabelle“; design.md, Entscheidung 7). Prüfbar an Komponententests des `SpectatorView` mit 2 und 10 Spielern und am Browser-Test mit geöffneter Zuschaueransicht.
-- [ ] 3.2 Die Show-Momente `filled`, `stopped`, `revealed`, `challenged`, `decided` und `scored` bewegen die Ansichten, und die Figuren reagieren auf Stopp und abgelehnte Felder (design.md, Entscheidung 6). Prüfbar an Komponententests der Ansichten mit Effekten und an einem Test von `avatarCues`.
+- [x] 3.1 Die Zuschaueransicht zeigt beim Schreiben Buchstaben, Kategorien und den Fortschritt jedes Spielers mit Banner nach Stopp, nach dem Schreiben die Tabelle über die Breite mit Prüfständen, Stimmen, Punkten und wahrscheinlichen Antworten, ohne Eingabe und ohne Scrollen bei 1920 × 1080 auch mit 10 Spielern und 6 Kategorien (Spec „Sichten in beiden Spielmodi“ – Hauptbildschirm, „Auflösungstabelle“; design.md, Entscheidung 7). Prüfbar an Komponententests des `SpectatorView` mit 2 und 10 Spielern und am Browser-Test mit geöffneter Zuschaueransicht.
+- [x] 3.2 Die Show-Momente `filled`, `stopped`, `revealed`, `challenged`, `decided` und `scored` bewegen die Ansichten, und die Figuren reagieren auf Stopp und abgelehnte Felder (design.md, Entscheidung 6). Prüfbar an Komponententests der Ansichten mit Effekten und an einem Test von `avatarCues`.
 
 ## 4. Der Raum-Admin stellt Durchgänge, Kategorien, Paket und Zeiten je Eintrag ein
 

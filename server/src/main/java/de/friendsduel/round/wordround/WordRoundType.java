@@ -261,7 +261,8 @@ class WordRoundType implements RoundType<WordRoundSettings, WordRound> {
       outcome.ifPresent(decision ->
           effects.add(
               new ForEveryone(
-                  new WordRoundDecided(cell.number(), decision == CheckStatus.ACCEPTED))));
+                  new WordRoundDecided(
+                      cell.number(), cell.player().value(), decision == CheckStatus.ACCEPTED))));
       cells.add(outcome.map(cell::checked).orElse(cell));
     }
     return new Decided(checking.withCells(WordScoring.scored(cells)), List.copyOf(effects));

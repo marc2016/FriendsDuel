@@ -446,7 +446,8 @@ class WordRoundTypeTest {
             WordRoundCell::invalid,
             WordRoundCell::points)
         .containsExactly(tuple(CheckStatus.REJECTED, 1, 2, 0));
-    assertThat(step.effects()).containsExactly(new ForEveryone(new WordRoundDecided(bever, false)));
+    assertThat(step.effects())
+        .containsExactly(new ForEveryone(new WordRoundDecided(bever, "Dirk", false)));
   }
 
   @Test
@@ -475,7 +476,8 @@ class WordRoundTypeTest {
         .filteredOn(cell -> cell.nickname().equals("Dirk"))
         .extracting(WordRoundCell::status, WordRoundCell::valid, WordRoundCell::invalid)
         .containsExactly(tuple(CheckStatus.REJECTED, 0, 1));
-    assertThat(step.effects()).contains(new ForEveryone(new WordRoundDecided(bever(round), false)));
+    assertThat(step.effects())
+        .contains(new ForEveryone(new WordRoundDecided(bever(round), "Dirk", false)));
   }
 
   @Test
@@ -577,7 +579,8 @@ class WordRoundTypeTest {
     RoundStep<WordRound> step = acted(round, CARLA, new RoundInput("ja", bever), 100);
 
     assertThat(wordRound.viewFor(step.state(), ANNAS_PHONE).phase()).isEqualTo("showing");
-    assertThat(step.effects()).contains(new ForEveryone(new WordRoundDecided(bever, false)));
+    assertThat(step.effects())
+        .contains(new ForEveryone(new WordRoundDecided(bever, "Dirk", false)));
   }
 
   @Test

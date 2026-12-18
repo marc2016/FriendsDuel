@@ -402,6 +402,24 @@ describe('WordRoundPhoneView', () => {
     expect(fluss[1]).toHaveTextContent(/Dirk.*Bever.*unbekannt/)
   })
 
+  it.each([
+    ['LISTED', '✓ in der Liste'],
+    ['UNKNOWN', '? unbekannt'],
+    ['CHALLENGED', '⚖ angezweifelt'],
+    ['ACCEPTED', '✓ gilt'],
+    ['REJECTED', '✗ abgelehnt'],
+  ] as const)('labels the check status %s on the phone as „%s“', (status, label) => {
+    render(
+      <WordRoundPhoneView
+        content={withBever({ status })}
+        allowedActions={['SUGGEST']}
+        act={vi.fn()}
+      />,
+    )
+
+    expect(within(cellsOf('Fluss')[1]).getByText(label)).toBeVisible()
+  })
+
   it('offers Ben „Anzweifeln“ only at the unknown field Bever of Dirk and challenges it with „nein“', async () => {
     const user = userEvent.setup()
     const act = vi.fn()

@@ -1,17 +1,10 @@
 import { Problem } from '@/components/Problem'
 import { Button } from '@/components/ui/button'
-import type { CheckStatus, WordRoundCell } from '@/generated/messages'
+import type { WordRoundCell } from '@/generated/messages'
 import { TEAM_COLOURS } from '@/lib/teamColours'
 import { cn } from '@/lib/utils'
+import { CHECK_STATUS } from '@/rounds/wordRound/checkStatus'
 import { cellControl, type Send } from '@/rounds/wordRound/sending'
-
-const STATUS_LABELS: Record<CheckStatus, string> = {
-  LISTED: '✓ in der Liste',
-  UNKNOWN: '? unbekannt',
-  CHALLENGED: '⚖ angezweifelt',
-  ACCEPTED: '✓ gilt',
-  REJECTED: '✗ abgelehnt',
-}
 
 type CheckCellProps = {
   cell: WordRoundCell
@@ -40,7 +33,9 @@ export function CheckCell({ cell, same, votable, ownVote, problem, send }: Check
       </p>
       <div className="col-start-1 flex flex-wrap items-center gap-x-[0.5em] gap-y-[0.25em] text-[0.875em]">
         {same && <span className="font-semibold text-gold">gleiche Antwort</span>}
-        <span>{STATUS_LABELS[cell.status]}</span>
+        <span>
+          {CHECK_STATUS[cell.status].sign} {CHECK_STATUS[cell.status].name}
+        </span>
         {cell.valid + cell.invalid > 0 && (
           <span>
             {cell.valid} gilt · {cell.invalid} gilt nicht

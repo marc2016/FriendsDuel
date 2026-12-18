@@ -10,9 +10,14 @@ import {
   phone,
   playersIn,
   playlistOf,
+  showSettingsSection,
+  watchOn,
 } from './lobby'
+import { settled } from './helpers'
 
 test.afterEach(closeOpenDevices)
+
+const TELEVISION = { viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 }
 
 async function addWordRound(page: Page) {
   const menu = await openSettings(page, 'Playlist')
@@ -22,6 +27,56 @@ async function addWordRound(page: Page) {
   await menu.getByRole('button', { name: 'Zur Playlist hinzufügen' }).click()
   await expect(entries).toHaveCount(entriesBefore + 1)
   await closeSettings(page)
+}
+
+async function playWithCategories(page: Page, categories: number) {
+  const round = (await openSettings(page, 'Spiele')).getByRole('listitem').first()
+  await round.getByLabel('Zahl der Kategorien').fill(String(categories))
+  await round.getByRole('button', { name: 'Runde 1 übernehmen' }).click()
+  await expect(
+    (await showSettingsSection(page, 'Playlist')).getByRole('listitem').first(),
+  ).toContainText(`3 × ${categories} Kategorien`)
+  await closeSettings(page)
+}
+
+async function expectRoundViewWithoutScrolling(screen: Page) {
+  const overflow = await screen.evaluate(() => ({
+    down: document.documentElement.scrollHeight - document.documentElement.clientHeight,
+    across: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  }))
+  expect(overflow).toEqual({ down: 0, across: 0 })
+  const roundView = screen.getByTestId('round-view')
+  await expect(roundView).toBeInViewport({ ratio: 1 })
+  const outside = await roundView.evaluate((view) => {
+    const box = view.getBoundingClientRect()
+    return Array.from(
+      view.querySelectorAll('li, p, [role="cell"], [role="rowheader"], [role="columnheader"]'),
+    )
+      .filter((piece) => {
+        const pieceBox = piece.getBoundingClientRect()
+        return (
+          pieceBox.top < box.top ||
+          pieceBox.bottom > box.bottom ||
+          pieceBox.left < box.left ||
+          pieceBox.right > box.right ||
+          piece.scrollHeight > piece.clientHeight + 1 ||
+          piece.scrollWidth > piece.clientWidth + 1
+        )
+      })
+      .map((piece) => piece.textContent)
+  })
+  expect(outside).toEqual([])
+}
+
+async function writeAll(page: Page, words: (category: number) => string) {
+  const fields = page.getByRole('textbox')
+  const categories = await fields.count()
+  for (let category = 0; category < categories; category++) {
+    const label = (await fields
+      .nth(category)
+      .evaluate((field) => (field as HTMLInputElement).labels![0].textContent!))!
+    await write(page, label, words(category))
+  }
 }
 
 async function phoneWithReceivedData(browser: Parameters<typeof phone>[0]) {
@@ -130,4 +185,130 @@ test('three phones without a main screen write a turn of Stadt, Land, Fluss, sto
     ).toHaveText(['Anna 50 P', 'Ben 50 P', 'Carla 10 P'])
     await expect(page.getByText('Punkte im Durchgang: Rot 50 · Blau 10')).toBeVisible()
   }
+})
+
+test('a main screen of 1920 × 1080 shows letter, categories and the progress of every player with a stop banner while the players write, then the table with all fields, without input and without an answer before the reveal', async ({
+  browser,
+}) => {
+  test.setTimeout(90_000)
+  const anna = await phone(browser)
+  const ben = await phone(browser)
+  const carla = await phone(browser)
+  const screen = await (await device(browser, TELEVISION)).newPage()
+  await openRoom(anna, 'Anna', 'Rot')
+  await followInvitation(ben, anna)
+  await joinRoom(ben, 'Ben', 'Rot')
+  await followInvitation(carla, anna)
+  await joinRoom(carla, 'Carla', 'Blau')
+  await expect(playersIn(anna, 'Blau')).toHaveText(['Carla'])
+  await watchOn(screen, anna)
+  await addWordRound(anna)
+
+  await anna.getByRole('button', { name: 'Abend starten' }).click()
+
+  const roundView = screen.getByTestId('round-view')
+  await expect(roundView.getByText('Durchgang 1 von 3')).toBeVisible()
+  const letter = (await anna.getByTestId('word-round-letter').textContent())!
+  await expect(roundView.getByText(letter, { exact: true })).toBeVisible()
+  await expect(
+    roundView.getByRole('list', { name: 'Kategorien' }).getByRole('listitem'),
+  ).toHaveCount(5)
+  const annasWords = Array.from({ length: 5 }, (_, index) => `${letter}qanna${index}`)
+  await writeAll(anna, (category) => annasWords[category])
+  await writeAll(ben, (category) => `${letter}qben${category}`)
+  await writeAll(carla, () => `${letter}qcarla`)
+  await expect(
+    roundView.getByRole('list', { name: 'Fortschritt' }).getByRole('listitem'),
+  ).toHaveText(['Anna 5/5', 'Ben 5/5', 'Carla 5/5'])
+
+  await anna.getByRole('button', { name: 'Stopp' }).click()
+
+  await expect(roundView.getByText('Stopp! Anna')).toBeVisible()
+  for (const word of annasWords) {
+    await expect(roundView).not.toContainText(word)
+  }
+  await expect(roundView.getByRole('table')).toHaveCount(0)
+  await settled(screen)
+  await expectRoundViewWithoutScrolling(screen)
+
+  const table = roundView.getByRole('table', { name: 'Auflösung' })
+  await expect(table).toBeVisible({ timeout: 15_000 })
+  await expect(table.getByRole('columnheader')).toHaveText([
+    letter,
+    'Anna',
+    'Ben',
+    'Carla',
+    'Auch möglich',
+  ])
+  await expect(table.getByRole('rowheader')).toHaveCount(6)
+  for (const word of annasWords) {
+    await expect(table).toContainText(word)
+  }
+  await expect(screen.getByRole('textbox')).toHaveCount(0)
+  await expect(roundView.getByRole('button')).toHaveCount(0)
+  await settled(screen)
+  await expectRoundViewWithoutScrolling(screen)
+
+  for (const page of [anna, ben, carla]) {
+    await page.getByRole('button', { name: 'Fertig' }).click()
+  }
+
+  await expect(screen.getByText('Gleich geht es weiter')).toBeVisible()
+  await expect(roundView.getByText(/^Punkte im Durchgang: Rot \d+ · Blau \d+$/)).toBeVisible()
+  await expect(table.getByRole('rowheader', { name: 'Punkte' })).toBeVisible()
+  await settled(screen)
+  await expectRoundViewWithoutScrolling(screen)
+})
+
+test('a main screen of 1920 × 1080 shows 10 players with 6 categories without scrolling, first writing and then the table with all 60 fields', async ({
+  browser,
+}) => {
+  test.setTimeout(180_000)
+  const anna = await phone(browser)
+  await openRoom(anna, 'Anna', 'Rot')
+  const others: Page[] = []
+  for (let place = 2; place <= 10; place++) {
+    const player = await phone(browser)
+    await followInvitation(player, anna)
+    await joinRoom(
+      player,
+      place === 2 ? 'Maximilian-Alexander' : `Kandidat ${place}`,
+      place % 2 === 0 ? 'Blau' : 'Rot',
+    )
+    others.push(player)
+  }
+  await expect(playersIn(anna, 'Blau')).toHaveCount(5)
+  const screen = await (await device(browser, TELEVISION)).newPage()
+  await watchOn(screen, anna)
+  await addWordRound(anna)
+  await playWithCategories(anna, 6)
+
+  await anna.getByRole('button', { name: 'Abend starten' }).click()
+
+  const roundView = screen.getByTestId('round-view')
+  await expect(
+    roundView.getByRole('list', { name: 'Kategorien' }).getByRole('listitem'),
+  ).toHaveCount(6)
+  const letter = (await anna.getByTestId('word-round-letter').textContent())!
+  const players = [anna, ...others]
+  for (const [place, page] of players.entries()) {
+    await writeAll(
+      page,
+      (category) => `${letter}qwort${place}x${category}${place % 3 === 0 ? 'nnnn' : ''}`,
+    )
+  }
+  await expect(
+    roundView.getByRole('list', { name: 'Fortschritt' }).getByRole('listitem'),
+  ).toHaveCount(10)
+  await anna.getByRole('button', { name: 'Stopp' }).click()
+  await expect(roundView.getByText('Stopp! Anna')).toBeVisible()
+  await settled(screen)
+  await expectRoundViewWithoutScrolling(screen)
+
+  const table = roundView.getByRole('table', { name: 'Auflösung' })
+  await expect(table).toBeVisible({ timeout: 15_000 })
+  await expect(table.getByRole('columnheader')).toHaveCount(12)
+  await expect(table.getByRole('cell').filter({ hasText: `${letter}qwort` })).toHaveCount(60)
+  await settled(screen)
+  await expectRoundViewWithoutScrolling(screen)
 })

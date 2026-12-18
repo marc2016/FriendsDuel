@@ -152,10 +152,10 @@ Vor `Checking` enthält keine Sicht und kein Effekt fremde Feldinhalte oder Eint
 | `stopped` | Spitzname | alle |
 | `revealed` | Buchstabe | alle |
 | `challenged` | Nummer des Feldes (ohne Namen, weil Anzweifeln als Stimme „gilt nicht“ zählt und Stimmen geheim bleiben) | alle |
-| `decided` | Nummer des Feldes, gilt oder gilt nicht | alle |
+| `decided` | Nummer des Feldes, Spitzname des Schreibers, gilt oder gilt nicht | alle |
 | `scored` | Punkte je Team im Durchgang | alle |
 
-`avatarCues` erschreckt bei `stopped` die Figuren aller außer der des Stoppenden und macht bei `decided` mit „gilt nicht“ die Figur des Schreibers traurig. Die Sicht ist ohne Effekte vollständig.
+`avatarCues` erschreckt bei `stopped` die Figuren aller, auch die des Stoppenden, weil ein Cue keine einzelne Figur ausnehmen kann, und macht bei `decided` mit „gilt nicht“ die Figur des Schreibers traurig. Die Sicht ist ohne Effekte vollständig.
 
 ### 7. Oberfläche in `web/src/rounds/wordRound/`
 

@@ -30,7 +30,7 @@ public sealed interface WordRoundEffect {
   record WordRoundChallenged(int cell) implements WordRoundEffect {}
 
   @JsonTypeName("decided")
-  record WordRoundDecided(int cell, boolean valid) implements WordRoundEffect {}
+  record WordRoundDecided(int cell, String player, boolean valid) implements WordRoundEffect {}
 
   @JsonTypeName("scored")
   record WordRoundScored(Map<Team, Integer> points) implements WordRoundEffect {}

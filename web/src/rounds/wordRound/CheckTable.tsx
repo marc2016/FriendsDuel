@@ -1,5 +1,6 @@
 import type { WordRoundRow, WordRoundVote } from '@/generated/messages'
 import { CheckCell } from '@/rounds/wordRound/CheckCell'
+import { sameAnswerIn } from '@/rounds/wordRound/checkStatus'
 import { cellControl, type ProblemAt, type Send } from '@/rounds/wordRound/sending'
 
 type CheckTableProps = {
@@ -21,9 +22,7 @@ export function CheckTable({ table, checking, ownVotes, send, problemAt }: Check
               <CheckCell
                 key={cell.number}
                 cell={cell}
-                same={row.cells.some(
-                  (other) => other.number !== cell.number && other.group === cell.group,
-                )}
+                same={sameAnswerIn(row, cell)}
                 votable={checking && !cell.own}
                 ownVote={ownVotes.find((vote) => vote.cell === cell.number)?.valid}
                 problem={problemAt(cellControl(cell.number))}

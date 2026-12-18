@@ -95,6 +95,24 @@ class SurveyBoardStealTest {
   }
 
   @Test
+  void afterBlueStoleThePotEveryoneSeesBlueAsPotWinnerInTheVerdictAndTheResolution() {
+    Instant cemSubmits = STEALING.plusSeconds(20);
+
+    RoundStep<SurveyBoard> step =
+        surveyBoard.handle(blueStealingWith39InThePot(), answer(CEM, "Kaffee", cemSubmits));
+
+    assertThat(step.effects()).contains(new ForEveryone(new SurveyBoardPotWon(Team.BLUE, 56)));
+    assertThat(viewOf(step.state()).phase()).isEqualTo(SurveyBoardPhase.VERDICT);
+    assertThat(viewOf(step.state()).potWinner()).isEqualTo(Team.BLUE);
+    assertThat(viewOf(step.state(), new Viewer.Player(ANNA, Team.RED)).potWinner())
+        .isEqualTo(Team.BLUE);
+    assertThat(viewOf(step.state()).controlTeam()).isEqualTo(Team.RED);
+    SurveyBoard resolution = handled(step.state(), new WakeUp(cemSubmits.plusSeconds(3)));
+    assertThat(viewOf(resolution).phase()).isEqualTo(SurveyBoardPhase.REVEAL);
+    assertThat(viewOf(resolution).potWinner()).isEqualTo(Team.BLUE);
+  }
+
+  @Test
   void cemSubmittingAnAnswerThatIsNotOnTheBoardWhileStealingLetsRedKeepThePotWith39Points() {
     SurveyBoard stealing = blueStealingWith39InThePot();
     Instant cemSubmits = STEALING.plusSeconds(20);
@@ -113,6 +131,28 @@ class SurveyBoardStealTest {
     SurveyBoard resolution = handled(step.state(), new WakeUp(cemSubmits.plusSeconds(3)));
     assertThat(viewOf(resolution).phase()).isEqualTo(SurveyBoardPhase.REVEAL);
     assertThat(viewOf(resolution).pot()).isEqualTo(39);
+  }
+
+  @Test
+  void afterAFailedStealEveryoneSeesRedAsPotWinnerInTheVerdictAndTheResolution() {
+    Instant cemSubmits = STEALING.plusSeconds(20);
+
+    RoundStep<SurveyBoard> step =
+        surveyBoard.handle(blueStealingWith39InThePot(), answer(CEM, "Fenster putzen", cemSubmits));
+
+    assertThat(step.effects())
+        .containsExactly(new ForEveryone(new SurveyBoardPotWon(Team.RED, 39)));
+    assertThat(viewOf(step.state()).potWinner()).isEqualTo(Team.RED);
+    SurveyBoard resolution = handled(step.state(), new WakeUp(cemSubmits.plusSeconds(3)));
+    assertThat(viewOf(resolution).potWinner()).isEqualTo(Team.RED);
+  }
+
+  @Test
+  void whileBlueStealsAndCemHasNotSubmittedNoOneSeesAPotWinner() {
+    SurveyBoard stealing = blueStealingWith39InThePot();
+
+    assertThat(viewOf(stealing).potWinner()).isNull();
+    assertThat(viewOf(stealing, new Viewer.Player(CEM, Team.BLUE)).potWinner()).isNull();
   }
 
   @Test

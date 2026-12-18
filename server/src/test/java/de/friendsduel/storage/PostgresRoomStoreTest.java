@@ -194,7 +194,7 @@ class PostgresRoomStoreTest {
   }
 
   @Test
-  void aRoomSavedBeforeThereWereLooksComesBackWithTheLookPrimetime() {
+  void aRoomSavedBeforeThereWereLooksComesBackWithTheLookPixel() {
     Instant savedAt = Instant.parse("2026-11-28T20:00:08Z");
     store.save(Room.openedBy("ABCDE", ANNA, Team.RED), savedAt);
     ObjectNode saved = (ObjectNode) JSON.readTree(savedJsonOf("ABCDE"));
@@ -205,11 +205,11 @@ class PostgresRoomStoreTest {
 
     assertThat(store.all())
         .singleElement()
-        .satisfies(restored -> assertThat(restored.room().look()).isEqualTo(RoomLook.PRIMETIME));
+        .satisfies(restored -> assertThat(restored.room().look()).isEqualTo(RoomLook.PIXEL));
   }
 
   @Test
-  void aRoomSavedWithALookNoLongerOfferedComesBackWithTheLookPrimetime() {
+  void aRoomSavedWithALookNoLongerOfferedComesBackWithTheLookPixel() {
     Instant savedAt = Instant.parse("2026-11-28T20:00:08Z");
     store.save(Room.openedBy("ABCDE", ANNA, Team.RED), savedAt);
     ObjectNode saved = (ObjectNode) JSON.readTree(savedJsonOf("ABCDE"));
@@ -220,7 +220,7 @@ class PostgresRoomStoreTest {
 
     assertThat(store.all())
         .singleElement()
-        .satisfies(restored -> assertThat(restored.room().look()).isEqualTo(RoomLook.PRIMETIME));
+        .satisfies(restored -> assertThat(restored.room().look()).isEqualTo(RoomLook.PIXEL));
   }
 
   @Test

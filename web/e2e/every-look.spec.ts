@@ -10,6 +10,7 @@ import { FAKE_WESTERN, POSTER_APP_PORT } from './fakeTmdb'
 import {
   addPosterRound,
   addSurveyBoard,
+  boardRevealPlayed,
   chooseLook,
   closeOpenDevices,
   closeSettings,
@@ -23,7 +24,7 @@ import {
   phone,
   playersIn,
   playOnlyWesternsWithHelpFromTheStart,
-  roundStartBandOf,
+  roundStartBandPlayed,
   SETTINGS_SECTIONS,
   showSettingsSection,
   watchOn,
@@ -43,6 +44,7 @@ const SMALL_PHONE = { viewport: { width: 360, height: 640 } }
 
 type Look = { name: LookName; frameTop: string }
 const LOOKS: Look[] = [
+  { name: 'Pixel', frameTop: '#a99cff' },
   { name: 'Primetime', frameTop: '#f6dd8e' },
   { name: 'Comic-Pop', frameTop: '#111111' },
 ]
@@ -78,7 +80,7 @@ async function playEveningOfSurveyBoardAndPosters(
   await addSurveyBoard(anna, { questions: 1, boardSize: 3, stealEnabled: false })
   await addPosterRound(anna, { posterCount: 1, secondsUntilSharp: 60 })
   await playOnlyWesternsWithHelpFromTheStart(anna, 1)
-  if (look.name !== 'Primetime') {
+  if (look.name !== 'Pixel') {
     await chooseLook(anna, look.name)
   }
   for (const page of [anna, ben, screen]) {
@@ -87,9 +89,7 @@ async function playEveningOfSurveyBoardAndPosters(
   await checkIn('Lobby')
 
   await anna.getByRole('button', { name: 'Abend starten' }).click()
-  for (const page of [anna, ben, screen]) {
-    await expect(roundStartBandOf(page)).toBeHidden({ timeout: 10_000 })
-  }
+  await roundStartBandPlayed({ number: 1, count: 2 }, { Anna: anna, Ben: ben, Fernseher: screen })
   await anna.getByRole('button', { name: 'Buzzer' }).click()
   await anna.getByLabel('Antwort', { exact: true }).fill('Zzzz Quatsch')
   await anna.getByRole('button', { name: 'Abschicken' }).click()
@@ -101,6 +101,7 @@ async function playEveningOfSurveyBoardAndPosters(
     .getByRole('button', { name: 'Platz 1' })
     .click()
   await expect(screen.getByText(/vom Raum-Admin anerkannt: Platz 1/)).toBeVisible()
+  await boardRevealPlayed(1, { Fernseher: screen })
   await checkIn('Umfragebrett mit Antwort')
 
   await anna.getByRole('button', { name: 'Runde überspringen' }).click()
@@ -108,9 +109,7 @@ async function playEveningOfSurveyBoardAndPosters(
   await checkIn('Pause')
 
   await anna.getByRole('button', { name: 'Nächste Runde starten' }).click()
-  for (const page of [anna, ben, screen]) {
-    await expect(roundStartBandOf(page)).toBeHidden({ timeout: 10_000 })
-  }
+  await roundStartBandPlayed({ number: 2, count: 2 }, { Anna: anna, Ben: ben, Fernseher: screen })
   const help = screen.getByRole('list', { name: 'Hilfe' })
   await expect(help.getByRole('listitem')).toHaveCount(4)
   await checkIn('Filmplakate')

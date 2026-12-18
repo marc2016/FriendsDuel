@@ -171,6 +171,7 @@ const TEST_ROUND_OFFERED = [
     defaultSettings: { points: 10 },
     settingsChoices: null,
     offered: true,
+    notOfferedReason: null,
   },
 ]
 
@@ -361,6 +362,96 @@ describe('App', () => {
     expect(screen.queryByLabelText('Raum-Code')).not.toBeInTheDocument()
   })
 
+  it('shows that it is connecting to the room of an invitation link instead of the start page until the server confirms the room', () => {
+    window.history.replaceState(null, '', '/r/K7PQM')
+    render(<App />)
+
+    expect(screen.getByRole('status')).toHaveTextContent('Verbinde mit Raum K7PQM …')
+    expect(screen.queryByLabelText('Spitzname')).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Raum eröffnen' })).not.toBeInTheDocument()
+
+    act(() => FakeWebSocket.latest.open())
+
+    expect(screen.getByRole('status')).toHaveTextContent('Verbinde mit Raum K7PQM …')
+    expect(screen.queryByLabelText('Spitzname')).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Raum eröffnen' })).not.toBeInTheDocument()
+
+    act(() => FakeWebSocket.latest.receive({ type: 'roomFound', code: 'K7PQM', look: 'primetime' }))
+
+    expect(screen.getByRole('heading', { name: 'Raum K7PQM' })).toBeInTheDocument()
+    expect(screen.getByLabelText('Spitzname')).toHaveValue('')
+  })
+
+  it('ends the waiting screen of an unknown invitation link on the start page with the reason and at its address', () => {
+    window.history.replaceState(null, '', '/r/NOROOM')
+    render(<App />)
+    act(() => FakeWebSocket.latest.open())
+
+    act(() =>
+      FakeWebSocket.latest.receive({ type: 'rejected', message: 'Diesen Raum gibt es nicht.' }),
+    )
+
+    const codeEntry = screen.getByRole('form', { name: 'Mit Code beitreten' })
+    expect(within(codeEntry).getByRole('alert')).toHaveTextContent('Diesen Raum gibt es nicht.')
+    expect(screen.getByRole('button', { name: 'Raum eröffnen' })).toBeInTheDocument()
+    expect(screen.queryByRole('status')).not.toBeInTheDocument()
+    expect(window.location.pathname).toBe('/')
+  })
+
+  it('keeps the start page and what was typed there after an unknown invitation link once the connection is back', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true })
+    try {
+      const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
+      window.history.replaceState(null, '', '/r/NOROOM')
+      render(<App />)
+      const lostConnection = FakeWebSocket.latest
+      act(() => lostConnection.open())
+      act(() => lostConnection.receive({ type: 'rejected', message: 'Diesen Raum gibt es nicht.' }))
+      await user.type(screen.getByLabelText('Raum-Code'), 'K7P')
+
+      act(() => lostConnection.fail())
+      act(() => vi.advanceTimersByTime(RECONNECT_DELAY_MILLIS))
+      expect(FakeWebSocket.latest).not.toBe(lostConnection)
+      act(() => FakeWebSocket.latest.open())
+
+      expect(FakeWebSocket.latest.sent).toEqual([])
+      expect(screen.queryByRole('status')).not.toBeInTheDocument()
+      expect(screen.getByLabelText('Raum-Code')).toHaveValue('K7P')
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('keeps the join page of an invitation link with the typed nickname when the connection is back', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true })
+    try {
+      const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
+      window.history.replaceState(null, '', '/r/K7PQM')
+      render(<App />)
+      const lostConnection = FakeWebSocket.latest
+      act(() => lostConnection.open())
+      act(() => lostConnection.receive({ type: 'roomFound', code: 'K7PQM', look: 'primetime' }))
+      await user.type(screen.getByLabelText('Spitzname'), 'Marc')
+
+      act(() => lostConnection.fail())
+      act(() => vi.advanceTimersByTime(RECONNECT_DELAY_MILLIS))
+      act(() => FakeWebSocket.latest.open())
+
+      expect(FakeWebSocket.latest.sent).toEqual([{ type: 'findRoom', code: 'K7PQM' }])
+      expect(screen.queryByRole('status')).not.toBeInTheDocument()
+      expect(screen.getByLabelText('Spitzname')).toHaveValue('Marc')
+
+      act(() =>
+        FakeWebSocket.latest.receive({ type: 'roomFound', code: 'K7PQM', look: 'primetime' }),
+      )
+
+      expect(screen.getByRole('heading', { name: 'Raum K7PQM' })).toBeInTheDocument()
+      expect(screen.getByLabelText('Spitzname')).toHaveValue('Marc')
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
   it('says next to the code that no such room exists and leaves both ways out open', async () => {
     const user = userEvent.setup()
     render(<App />)
@@ -376,6 +467,32 @@ describe('App', () => {
     expect(screen.getAllByRole('alert')).toHaveLength(1)
     expect(screen.getByLabelText('Raum-Code')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Raum eröffnen' })).toBeInTheDocument()
+  })
+
+  it('asks for a room code without asking the server when the code field is empty', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    act(() => FakeWebSocket.latest.open())
+
+    await user.click(screen.getByRole('button', { name: 'Raum suchen' }))
+
+    expect(FakeWebSocket.latest.sent).toEqual([])
+    const codeEntry = screen.getByRole('form', { name: 'Mit Code beitreten' })
+    expect(within(codeEntry).getByRole('alert')).toHaveTextContent('Bitte gib einen Raum-Code ein.')
+  })
+
+  it('shows the join page of the room whose code is entered after an empty search', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    act(() => FakeWebSocket.latest.open())
+    await user.click(screen.getByRole('button', { name: 'Raum suchen' }))
+
+    await user.type(screen.getByLabelText('Raum-Code'), 'K7PQM')
+    await user.click(screen.getByRole('button', { name: 'Raum suchen' }))
+    expect(FakeWebSocket.latest.sent).toEqual([{ type: 'findRoom', code: 'K7PQM' }])
+    act(() => FakeWebSocket.latest.receive({ type: 'roomFound', code: 'K7PQM', look: 'primetime' }))
+
+    expect(screen.getByRole('heading', { name: 'Raum K7PQM' })).toBeInTheDocument()
   })
 
   it('no longer shows a rejection once the next attempt succeeds', () => {
@@ -522,6 +639,23 @@ describe('App', () => {
       { type: 'returnToSeat', sessionKey: 's3cret' },
       { type: 'findRoom', code: 'K7PQM' },
     ])
+  })
+
+  it('returns to its seat from the waiting screen of an invitation link without showing the start page or the join page', () => {
+    window.localStorage.setItem(SESSION_KEY_STORAGE_NAME, 's3cret')
+    window.history.replaceState(null, '', '/r/K7PQM')
+    render(<App />)
+    act(() => FakeWebSocket.latest.open())
+
+    act(() => FakeWebSocket.latest.receive(LOBBY_OF_ANNA_AND_BEN))
+
+    expect(screen.getByRole('region', { name: 'Team Blau' })).toHaveTextContent('Ben')
+    expect(screen.queryByRole('status')).not.toBeInTheDocument()
+
+    act(() => FakeWebSocket.latest.receive({ type: 'roomLeft' }))
+
+    expect(screen.queryByRole('status')).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Raum eröffnen' })).toBeInTheDocument()
   })
 
   it('first resumes the remembered account and then returns to its seat on every connection', () => {
@@ -1109,6 +1243,7 @@ describe('App', () => {
             defaultSettings: { points: 10 },
             settingsChoices: null,
             offered: true,
+            notOfferedReason: null,
           },
         ],
         playlist: [
@@ -2288,7 +2423,7 @@ describe('look of the screens', () => {
     expect(shownLook()).toBe('comic-pop')
   })
 
-  it('shows Primetime when the invitation link points to a room that does not exist', () => {
+  it('shows the default look Pixel when the invitation link points to a room that does not exist', () => {
     window.history.replaceState(null, '', '/r/NOROOM')
     render(<App />)
 
@@ -2298,10 +2433,10 @@ describe('look of the screens', () => {
     )
 
     expect(screen.getByRole('alert')).toHaveTextContent('Diesen Raum gibt es nicht.')
-    expect(shownLook()).toBe('primetime')
+    expect(shownLook()).toBe('pixel')
   })
 
-  it('shows the start page in Primetime once the player left a room in Comic-Pop', async () => {
+  it('shows the start page in Pixel once the player left a room in Comic-Pop', async () => {
     const user = userEvent.setup()
     render(<App />)
     act(() => FakeWebSocket.latest.receive({ type: 'roomFound', code: 'K7PQM', look: 'comic-pop' }))
@@ -2311,7 +2446,7 @@ describe('look of the screens', () => {
     act(() => FakeWebSocket.latest.receive({ type: 'roomLeft' }))
 
     expect(screen.getByRole('button', { name: 'Raum eröffnen' })).toBeInTheDocument()
-    expect(shownLook()).toBe('primetime')
+    expect(shownLook()).toBe('pixel')
   })
 
   it('shows a spectator view of a room in Comic-Pop in Comic-Pop', () => {
@@ -2339,7 +2474,7 @@ describe('look of the screens', () => {
 
     render(<App />)
 
-    expect(shownLook()).toBe('primetime')
+    expect(shownLook()).toBe('pixel')
     expect(Object.keys(window.localStorage)).toEqual([SESSION_KEY_STORAGE_NAME])
   })
 
@@ -2364,19 +2499,19 @@ describe('look of the screens', () => {
     expect(shownLook()).toBe('comic-pop')
   })
 
-  it('shows the start page in Primetime', () => {
+  it('shows the start page in Pixel', () => {
     render(<App />)
 
     expect(screen.getByRole('button', { name: 'Raum eröffnen' })).toBeInTheDocument()
-    expect(shownLook()).toBe('primetime')
+    expect(shownLook()).toBe('pixel')
   })
 
-  it('shows the admin area in Primetime', () => {
+  it('shows the admin area in Pixel', () => {
     window.history.replaceState(null, '', '/admin')
     render(<App />)
 
     expect(screen.getByLabelText('Geheimnis')).toBeInTheDocument()
-    expect(shownLook()).toBe('primetime')
+    expect(shownLook()).toBe('pixel')
   })
 })
 

@@ -14,7 +14,7 @@ import {
   phone,
   playersIn,
   roomCode,
-  roundStartBandOf,
+  roundStartBandPlayed,
   scoreboardOf,
   watchOn,
 } from './lobby'
@@ -140,7 +140,7 @@ test('Comic-Pop outlines the crest, the cross of a strike and the buzzer in blac
   await expect(playersIn(page, 'Blau')).toHaveText(['Ben'])
   await addSurveyBoard(page, { questions: 1, boardSize: 3, stealEnabled: false })
   await page.getByRole('button', { name: 'Abend starten' }).click()
-  await expect(roundStartBandOf(screen)).toBeHidden({ timeout: 10_000 })
+  await roundStartBandPlayed({ number: 1, count: 1 }, { Fernseher: screen })
   const buzzer = page.getByRole('button', { name: 'Buzzer' })
   await expect(buzzer).toHaveCSS('box-shadow', /rgb\(17, 17, 17\) 0px 0px 0px 6px/)
 
@@ -173,4 +173,82 @@ test('Comic-Pop outlines the colour swatches of the figure in black and keeps a 
   await openSettings(page, 'Raum')
   const veil = page.locator('body > [data-state="open"]:not(.settings-menu)')
   await expect(veil).toHaveCSS('background-color', DARK_VEIL)
+})
+
+test('Comic-Pop keeps the television free of the studio of Primetime: no riser below the figures, no hexagons on the board and no cut corners', async ({
+  browser,
+}) => {
+  const anna = await phone(browser)
+  const screen = await (
+    await device(browser, { viewport: { width: 1920, height: 1080 } })
+  ).newPage()
+  await openRoomInComicPop(anna)
+  const ben = await phone(browser)
+  await followInvitation(ben, anna)
+  await joinRoom(ben, 'Ben', 'Blau')
+  await expect(playersIn(anna, 'Blau')).toHaveText(['Ben'])
+  await watchOn(screen, anna)
+  await addSurveyBoard(anna, { questions: 1, boardSize: 3, stealEnabled: false })
+  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await roundStartBandPlayed({ number: 1, count: 1 }, { Fernseher: screen })
+
+  for (const riser of await screen.getByTestId('podium-riser').all()) {
+    await expect(riser).toBeHidden()
+  }
+  const board = screen.getByRole('list', { name: 'Brett' })
+  await expect(board.getByText('1', { exact: true })).toHaveCSS('clip-path', 'none')
+  await expect(screen.getByTestId('round-view').getByRole('heading', { level: 2 })).toHaveCSS(
+    'clip-path',
+    'none',
+  )
+  for (const desk of await screen.getByTestId('podium-desk').all()) {
+    await expect(desk).toHaveCSS('clip-path', 'none')
+  }
+})
+
+test('Comic-Pop shows logo, room code and the round on the television as before, without the head bar of Primetime', async ({
+  browser,
+}) => {
+  const anna = await phone(browser)
+  const screen = await (
+    await device(browser, { viewport: { width: 1920, height: 1080 } })
+  ).newPage()
+  await openRoomInComicPop(anna)
+  const code = (await roomCode(anna).textContent())!
+  const ben = await phone(browser)
+  await followInvitation(ben, anna)
+  await joinRoom(ben, 'Ben', 'Blau')
+  await expect(playersIn(anna, 'Blau')).toHaveText(['Ben'])
+  await watchOn(screen, anna)
+  await addTestRound(anna, 30)
+  await anna.getByRole('button', { name: 'Abend starten' }).click()
+
+  await expect(
+    screen.getByTestId('round-head').getByText('Runde 1 von 1', { exact: true }),
+  ).toBeVisible()
+  await expect(screen.getByRole('region', { name: 'Raum-Code' })).toHaveText(`Raum-Code${code}`)
+  await expect(screen.getByRole('img', { name: 'FriendsDuel' })).toBeVisible()
+  await expect(screen.getByTestId('broadcast-bar')).toHaveCount(0)
+})
+
+test('Comic-Pop keeps the phone of a survey board round as before: the board in one column and the buzzer in its usual size', async ({
+  browser,
+}) => {
+  const anna = await phone(browser, { viewport: { width: 390, height: 844 } })
+  await openRoomInComicPop(anna)
+  const ben = await phone(browser)
+  await followInvitation(ben, anna)
+  await joinRoom(ben, 'Ben', 'Blau')
+  await expect(playersIn(anna, 'Blau')).toHaveText(['Ben'])
+  await addSurveyBoard(anna, { questions: 1, boardSize: 4, stealEnabled: false })
+  await anna.getByRole('button', { name: 'Abend starten' }).click()
+
+  const slots = anna.getByRole('list', { name: 'Brett' }).getByRole('listitem')
+  await expect(slots).toHaveCount(4)
+  const first = (await slots.nth(0).boundingBox())!
+  const second = (await slots.nth(1).boundingBox())!
+  expect(second.y).toBeGreaterThan(first.y + first.height / 2)
+  expect(second.x).toBeCloseTo(first.x, 0)
+  const buzzer = anna.getByRole('button', { name: 'Buzzer' })
+  await expect(buzzer).toHaveCSS('width', '160px')
 })

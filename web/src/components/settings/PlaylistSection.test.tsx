@@ -22,6 +22,7 @@ const guessingRound = {
   defaultSettings: { guesses: 3 },
   settingsChoices: null,
   offered: true,
+  notOfferedReason: null,
 }
 
 const lobbyWithPlaylist: RoomView = {
@@ -39,6 +40,7 @@ const lobbyWithPlaylist: RoomView = {
       defaultSettings: { points: 10 },
       settingsChoices: null,
       offered: true,
+      notOfferedReason: null,
     },
   ],
   playlist: [
@@ -210,6 +212,63 @@ describe('PlaylistSection', () => {
     expect(screen.getAllByRole('listitem')[0]).toHaveTextContent(/1\. Testrunde.*30 Punkte/)
   })
 
+  it('lists the round types that are not offered right now with the reason', () => {
+    renderSection(
+      {},
+      {
+        ...lobbyWithPlaylist,
+        roundTypes: [
+          guessingRound,
+          {
+            ...lobbyWithPlaylist.roundTypes[0],
+            offered: false,
+            notOfferedReason: 'Im Admin-Bereich ausgeschaltet.',
+          },
+        ],
+      },
+    )
+
+    expect(screen.getByRole('group', { name: 'Gerade nicht verfügbar' })).toHaveTextContent(
+      'Testrunde – Im Admin-Bereich ausgeschaltet.',
+    )
+    // Only the rounds of the playlist are list items.
+    expect(screen.getAllByRole('listitem')).toHaveLength(2)
+  })
+
+  it('still lists the round types that are not offered when none is offered', () => {
+    renderSection(
+      {},
+      {
+        ...lobbyWithPlaylist,
+        roundTypes: [
+          {
+            ...lobbyWithPlaylist.roundTypes[0],
+            offered: false,
+            notOfferedReason: 'Im Admin-Bereich ausgeschaltet.',
+          },
+        ],
+      },
+    )
+
+    expect(screen.getByText('Zurzeit ist kein Rundentyp verfügbar.')).toBeInTheDocument()
+    expect(screen.getByRole('group', { name: 'Gerade nicht verfügbar' })).toHaveTextContent(
+      'Testrunde – Im Admin-Bereich ausgeschaltet.',
+    )
+  })
+
+  it('lists nothing as not available while the evening runs', () => {
+    renderSection(
+      {},
+      {
+        ...lobbyWithPlaylist,
+        phase: 'ROUND_BREAK',
+        roundTypes: [{ ...lobbyWithPlaylist.roundTypes[0], offered: false }],
+      },
+    )
+
+    expect(screen.queryByRole('group', { name: 'Gerade nicht verfügbar' })).toBeNull()
+  })
+
   it('offers only round types this version of the page can set up', () => {
     renderSection(
       {},
@@ -222,6 +281,7 @@ describe('PlaylistSection', () => {
             defaultSettings: {},
             settingsChoices: null,
             offered: true,
+            notOfferedReason: null,
           },
           ...lobbyWithPlaylist.roundTypes,
         ],

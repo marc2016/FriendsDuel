@@ -25,3 +25,24 @@ test('lets the cones of light sweep only when asked to and only while animations
     expect(animationsOf(cone)).toEqual(['motion-safe:animate-spotlight-sweep'])
   }
 })
+
+test('stands an arched LED wall behind the stage', () => {
+  render(<PrimetimeBackdrop />)
+
+  expect(screen.getByTestId('led-wall')).toBeInTheDocument()
+})
+
+test('shines a third, wide cone of light straight down the middle, which stays still', () => {
+  render(<PrimetimeBackdrop sweeping />)
+
+  expect(animationsOf(screen.getByTestId('centre-spotlight'))).toEqual([])
+})
+
+test('washes the side of team red in red light and the side of team blue in blue light', () => {
+  render(<PrimetimeBackdrop />)
+
+  expect(screen.getAllByTestId('team-wash').map((wash) => wash.dataset.team)).toEqual([
+    'RED',
+    'BLUE',
+  ])
+})

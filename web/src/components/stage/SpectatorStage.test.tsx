@@ -1,8 +1,11 @@
 import { render, screen, within } from '@testing-library/react'
 import type { RoomView } from '@/generated/messages'
+import { LookOfTheScreen } from '@/looks/LookOfTheScreen'
+import type { LookId } from '@/looks/looks'
 import { SpectatorPage } from '@/pages/SpectatorPage'
 import { ROUND_TYPE_BLOCKS, type RoundContent, type SpectatorViewProps } from '@/rounds/roundTypes'
 import { ANY_AVATAR } from '@/test/rooms'
+import { SpectatorStage } from './SpectatorStage'
 
 function BoardSpectatorView({ content }: SpectatorViewProps) {
   return <p>Brett mit {(content as { answers: number }).answers} Antworten</p>
@@ -90,4 +93,115 @@ describe('SpectatorStage', () => {
       expect(within(roundView).queryByRole('group')).toBeNull()
     },
   )
+})
+
+const ROUND_TYPES: RoomView['roundTypes'] = [
+  {
+    id: 'testRound',
+    name: 'Testrunde',
+    defaultSettings: {},
+    settingsChoices: null,
+    offered: true,
+    notOfferedReason: null,
+  },
+  {
+    id: 'surveyBoard',
+    name: 'Umfragebrett',
+    defaultSettings: {},
+    settingsChoices: null,
+    offered: true,
+    notOfferedReason: null,
+  },
+  {
+    id: 'posterRound',
+    name: 'Filmplakate',
+    defaultSettings: {},
+    settingsChoices: null,
+    offered: true,
+    notOfferedReason: null,
+  },
+]
+
+function secondOfFiveRounds(roundType: string): RoomView {
+  const room = roundOf(roundType, {})
+  const match = room.match!
+  return {
+    ...room,
+    code: 'H9X4K',
+    roundTypes: ROUND_TYPES,
+    match: { ...match, round: { ...match.round, number: 2, count: 5 } },
+  }
+}
+
+function renderStageIn(look: LookId, room: RoomView) {
+  render(
+    <LookOfTheScreen look={look}>
+      <SpectatorStage room={room}>
+        <p>Mitte</p>
+      </SpectatorStage>
+    </LookOfTheScreen>,
+  )
+}
+
+describe('the head bar of the television in Primetime', () => {
+  it.each([
+    ['surveyBoard', 'Umfragebrett'],
+    ['posterRound', 'Filmplakate'],
+    ['testRound', 'Testrunde'],
+  ])(
+    'shows in its middle during the second of five rounds, a round of %s, the round and below it %s, and the room code on its right',
+    (roundType, name) => {
+      renderStageIn('primetime', secondOfFiveRounds(roundType))
+
+      const bar = screen.getByTestId('broadcast-bar')
+      const round = within(bar).getByText('Runde 2 von 5')
+      expect(round.compareDocumentPosition(within(bar).getByText(name))).toBe(
+        Node.DOCUMENT_POSITION_FOLLOWING,
+      )
+      const code = within(bar).getByRole('region', { name: 'Raum-Code' })
+      expect(code).toHaveTextContent('H9X4K')
+      expect(bar.lastElementChild).toBe(code)
+    },
+  )
+
+  it.each(['ROUND_BREAK', 'RESULT'] as const)(
+    'shows in the phase %s the logo and the room code, but no round type',
+    (phase) => {
+      renderStageIn('primetime', { ...secondOfFiveRounds('surveyBoard'), phase })
+
+      const bar = screen.getByTestId('broadcast-bar')
+      expect(within(bar).getByRole('img', { name: 'FriendsDuel' })).toBeInTheDocument()
+      expect(within(bar).getByRole('region', { name: 'Raum-Code' })).toHaveTextContent('H9X4K')
+      expect(bar).not.toHaveTextContent('Umfragebrett')
+    },
+  )
+
+  it('shows only the round when the room does not know the type of the round', () => {
+    renderStageIn('primetime', secondOfFiveRounds('quizNight'))
+
+    const round = within(screen.getByTestId('broadcast-bar')).getByText('Runde 2 von 5')
+    expect(round.closest('div')).toHaveTextContent(/^Runde 2 von 5$/)
+  })
+})
+
+describe('the television in Comic-Pop', () => {
+  it('shows logo, room code and the round with its multiplier above the round view as before, without a head bar', () => {
+    const room = secondOfFiveRounds('testRound')
+    const match = room.match!
+    render(
+      <LookOfTheScreen look="comic-pop">
+        <SpectatorPage
+          room={{ ...room, match: { ...match, round: { ...match.round, multiplier: 2 } } }}
+          serverClockOffset={0}
+        />
+      </LookOfTheScreen>,
+    )
+
+    expect(screen.queryByTestId('broadcast-bar')).toBeNull()
+    expect(screen.getByRole('img', { name: 'FriendsDuel' })).toBeInTheDocument()
+    expect(screen.getByRole('region', { name: 'Raum-Code' })).toHaveTextContent('Raum-CodeH9X4K')
+    const head = screen.getByTestId('round-head')
+    expect(head).toHaveTextContent('Runde 2 von 5Zählt ×2')
+    expect(screen.queryByText('Testrunde')).toBeNull()
+  })
 })

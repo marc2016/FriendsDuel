@@ -25,7 +25,7 @@ class RoomLookAcceptanceTest {
       String code = anna.openRoom("Anna");
       ben.joinRoom(code, "Ben", "BLUE");
       cleo.joinRoom(code, "Cleo", "RED");
-      assertThat(tv.watchRoom(code).get("look").asString()).isEqualTo("primetime");
+      assertThat(tv.watchRoom(code).get("look").asString()).isEqualTo("pixel");
       skipViews(2, anna);
       skipViews(1, ben);
 
@@ -54,12 +54,12 @@ class RoomLookAcceptanceTest {
           .isEqualTo("Das darf nur der Raum-Admin.");
       anna.expectNoFurtherMessage();
       tv.expectNoFurtherMessage();
-      assertThat(cleo.joinRoom(code, "Cleo", "RED").get("look").asString()).isEqualTo("primetime");
+      assertThat(cleo.joinRoom(code, "Cleo", "RED").get("look").asString()).isEqualTo("pixel");
     }
   }
 
   @Test
-  void aLookThatDoesNotExistIsRejectedAndPrimetimeStays() throws Exception {
+  void aLookThatDoesNotExistIsRejectedAndPixelStays() throws Exception {
     try (var anna = BrowserConnection.open(port);
         var ben = BrowserConnection.open(port);
         var cleo = BrowserConnection.open(port)) {
@@ -72,7 +72,7 @@ class RoomLookAcceptanceTest {
       assertThat(anna.nextRejection().get("message").asString())
           .isEqualTo("Diese Nachricht verstehe ich nicht.");
       ben.expectNoFurtherMessage();
-      assertThat(cleo.joinRoom(code, "Cleo", "RED").get("look").asString()).isEqualTo("primetime");
+      assertThat(cleo.joinRoom(code, "Cleo", "RED").get("look").asString()).isEqualTo("pixel");
     }
   }
 
@@ -113,12 +113,12 @@ class RoomLookAcceptanceTest {
   }
 
   @Test
-  void aPhoneThatLostItsConnectionInPrimetimeReturnsToComicPopChosenMeanwhile() throws Exception {
+  void aPhoneThatLostItsConnectionInPixelReturnsToComicPopChosenMeanwhile() throws Exception {
     try (var anna = BrowserConnection.open(port);
         var ben = BrowserConnection.open(port);
         var benAgain = BrowserConnection.open(port)) {
       String code = anna.openRoom("Anna");
-      assertThat(ben.joinRoom(code, "Ben", "BLUE").get("look").asString()).isEqualTo("primetime");
+      assertThat(ben.joinRoom(code, "Ben", "BLUE").get("look").asString()).isEqualTo("pixel");
       anna.nextView();
       ben.loseConnection();
       anna.nextView();
@@ -161,7 +161,7 @@ class RoomLookAcceptanceTest {
   }
 
   @Test
-  void aNewRoomStartsInPrimetimeWhileAnotherRoomIsInComicPop() throws Exception {
+  void aNewRoomStartsInPixelWhileAnotherRoomIsInComicPop() throws Exception {
     try (var anna = BrowserConnection.open(port);
         var dora = BrowserConnection.open(port)) {
       anna.openRoom("Anna");
@@ -170,7 +170,7 @@ class RoomLookAcceptanceTest {
 
       JsonNode view = dora.openRoomSeeingView("Dora");
 
-      assertThat(view.get("look").asString()).isEqualTo("primetime");
+      assertThat(view.get("look").asString()).isEqualTo("pixel");
     }
   }
 

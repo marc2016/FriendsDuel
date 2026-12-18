@@ -64,7 +64,7 @@ test('when the room admin chooses Comic-Pop, the television and two phones show 
   await watch(screen, anna)
   await expect(playersIn(screen, 'Blau')).toHaveText(['Ben'])
   for (const page of [anna, ben, screen]) {
-    await expect(rootOf(page)).toHaveAttribute('data-look', 'primetime')
+    await expect(rootOf(page)).toHaveAttribute('data-look', 'pixel')
     await markAsNotReloaded(page)
   }
 
@@ -94,7 +94,7 @@ test('a phone that joins a room in Comic-Pop later shows Comic-Pop from the join
   await expect(rootOf(ben)).toHaveAttribute('data-look', 'comic-pop')
 })
 
-test('a phone that lost its connection in Primetime shows Comic-Pop chosen meanwhile once it is back', async ({
+test('a phone that lost its connection in Pixel shows Comic-Pop chosen meanwhile once it is back', async ({
   browser,
 }) => {
   const anna = await phone(browser)
@@ -106,7 +106,7 @@ test('a phone that lost its connection in Primetime shows Comic-Pop chosen meanw
   await expect(playersIn(anna, 'Blau')).toHaveText(['Ben'])
   await connectionOfBen.cut()
   await chooseLook(anna, 'Comic-Pop')
-  await expect(rootOf(ben)).toHaveAttribute('data-look', 'primetime')
+  await expect(rootOf(ben)).toHaveAttribute('data-look', 'pixel')
 
   connectionOfBen.restore()
 
@@ -242,15 +242,14 @@ const COMIC_POP_FIGURE_SHADOW = 'rgba(0, 0, 0, 0.6)'
 
 async function drawingOf(figure: Locator) {
   return figure.evaluate((svg) => {
-    const lines = [...svg.querySelectorAll('[stroke="var(--figure-outline)"]')]
+    const outline = [...svg.querySelectorAll('[fill="var(--figure-outline)"]')]
     return {
       parts: svg.innerHTML,
-      chosenColours: [...svg.querySelectorAll('[fill]:not([fill^="var("])')].map(
+      chosenColours: [...svg.querySelectorAll('[fill^="#"]')].map(
         (shape) => getComputedStyle(shape).fill,
       ),
-      outlineWidths: lines.map((line) => parseFloat(getComputedStyle(line).strokeWidth)),
-      outlineColours: [...new Set(lines.map((line) => getComputedStyle(line).stroke))],
-      floorShadow: getComputedStyle(svg.querySelector('[data-testid="avatar-shadow"]')!).fill,
+      outlineColours: [...new Set(outline.map((pixel) => getComputedStyle(pixel).fill))],
+      floorShadow: getComputedStyle(svg.querySelector('[data-testid="avatar-shadow"] rect')!).fill,
       light: getComputedStyle(svg).filter,
     }
   })
@@ -261,6 +260,7 @@ test('when the room admin changes the look, a figure keeps its shape, parts and 
 }) => {
   const anna = await phone(browser)
   await openRoom(anna, 'Anna', 'Rot')
+  await chooseLook(anna, 'Primetime')
   const figure = figureIn(anna, 'Rot', 'Anna')
   await expect(figure).toBeVisible()
   const inPrimetime = await drawingOf(figure)
@@ -271,9 +271,6 @@ test('when the room admin changes the look, a figure keeps its shape, parts and 
   const inComicPop = await drawingOf(figure)
   expect(inComicPop.parts).toBe(inPrimetime.parts)
   expect(inComicPop.chosenColours).toEqual(inPrimetime.chosenColours)
-  inComicPop.outlineWidths.forEach((width, index) =>
-    expect(width).toBeGreaterThan(inPrimetime.outlineWidths[index]),
-  )
   expect(inPrimetime.outlineColours).toEqual([PRIMETIME_FIGURE_OUTLINE])
   expect(inComicPop.outlineColours).toEqual([COMIC_POP_FIGURE_OUTLINE])
   expect(inPrimetime.floorShadow).toBe(PRIMETIME_FIGURE_SHADOW)

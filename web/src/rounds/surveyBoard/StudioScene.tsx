@@ -41,7 +41,10 @@ export function StudioScene({ view }: { view: SurveyBoardView }) {
           className="max-w-full truncate rounded-full border-[0.3cqmin] border-gold/60 bg-ink/85 px-[2.6cqmin] py-[0.5cqmin] text-[2.8cqmin] font-semibold empty:hidden data-[outcome=ACCEPTED]:border-gold data-[outcome=ACCEPTED]:text-gold data-[outcome=HIT]:border-gold data-[outcome=HIT]:text-gold data-[outcome=STRIKE]:border-team-red data-[outcome=STRIKE]:text-team-red-soft data-[outcome=TIME_UP]:border-team-red data-[outcome=TIME_UP]:text-team-red-soft"
         />
       </div>
-      <div className="grid shrink-0 grid-cols-[1fr_auto_1fr] items-end gap-[2cqmin]">
+      <div
+        data-testid="status-bar"
+        className="status-bar grid shrink-0 grid-cols-[1fr_auto_1fr] items-end gap-[2cqmin]"
+      >
         <StrikeSlots strikes={view.strikes} />
         <PotCounter view={view} />
         <p className="self-end text-right text-[2.2cqmin] text-muted-foreground">

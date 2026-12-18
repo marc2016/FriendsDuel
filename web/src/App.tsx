@@ -3,6 +3,8 @@ import { type InterventionControls } from '@/components/AdminBar'
 import { RoomAccountField } from '@/components/RoomAccountField'
 import { type SettingsControls } from '@/components/settings/RoomSettingsMenu'
 import { ShowMomentOverlays } from '@/components/ShowMomentOverlays'
+import { viewerIn } from '@/lib/viewer'
+import { RedCarpetIntro } from '@/looks/redCarpet/RedCarpetIntro'
 import { EntrancesContext } from '@/connection/entrances'
 import { PreviousScoresContext } from '@/connection/previousScores'
 import { ShowMomentsContext } from '@/connection/showMoments'
@@ -248,6 +250,12 @@ function PlayerAndSpectatorScreens({
               </>
             )}
             <ShowMomentOverlays teams={room.teams} large={Boolean(watchedCode)} />
+            <RedCarpetIntro
+              pause={room.match?.pause}
+              teams={room.teams}
+              serverClockOffset={serverClockOffset}
+              onSkip={!watchedCode && viewerIn(room)?.admin ? interventions.onResume : undefined}
+            />
           </PreviousScoresContext>
         </ShowMomentsContext>
       </EntrancesContext>

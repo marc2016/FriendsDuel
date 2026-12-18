@@ -24,4 +24,5 @@ Marc will sich nur noch auf den Pixel-Look konzentrieren. Primetime und Comic-Po
 - Server: `RoomLook` hat nur noch `PIXEL`; `SetRoomLook` und `Room.withLookSetBy` entfallen.
 - Web: `PrimetimeBackdrop`, `ComicPopBackdrop`, `showsABroadcast` und die Look-Wahl in `RoomSection` entfallen.
 - README und `docs/`: Abschnitt „Looks“ und die Bilder in Primetime und Comic-Pop entfallen.
+- Das Intro mit rotem Teppich (`add-red-carpet-intro`) läuft vor jedem Abend, nicht mehr nur im Look Pixel; sein Szenario „Andere Looks ohne Intro“ entfällt beim Archivieren.
 - Die noch nicht archivierten Änderungen `add-broadcast-primetime-look`, `add-pixel-look` und `add-pixel-avatars` beschreiben die Anforderung „Verfügbare Looks“ noch mit mehreren Looks. Beim Archivieren gilt der Stand dieser Änderung.

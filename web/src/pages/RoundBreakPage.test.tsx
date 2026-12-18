@@ -161,7 +161,15 @@ describe('RoundBreakPage', () => {
   it('tells every player that the game is paused and takes no ready declaration meanwhile', () => {
     renderRoundBreak({
       room: seenBy(
-        withMatch({ pause: { since: 0, missingTeams: [], forMissingTeam: false } }),
+        withMatch({
+          pause: {
+            since: 0,
+            missingTeams: [],
+            forMissingTeam: false,
+            intro: false,
+            introEndsAt: null,
+          },
+        }),
         'Anna',
       ),
     })

@@ -42,6 +42,10 @@ public record Room(
   private static final int MAX_INPUT_LENGTH = 200;
   private static final Duration ADMIN_ABSENCE_LIMIT = Duration.ofMinutes(2);
   private static final Duration ABANDONMENT_LIMIT = Duration.ofHours(24);
+  // The red carpet intro: an opening, one arrival per player, and a closing.
+  public static final Duration INTRO_OPENING = Duration.ofMillis(3_000);
+  public static final Duration INTRO_ARRIVAL = Duration.ofMillis(4_000);
+  public static final Duration INTRO_CLOSING = Duration.ofMillis(2_500);
 
   // Rooms saved before they kept their number of places have twelve, and those saved before they
   // had a look, or with a look no longer offered, have the default look Pixel.
@@ -338,6 +342,13 @@ public record Room(
   }
 
   public Room startedBy(Nickname requester, Instant now, long seed, RoundStarter roundStarter) {
+    return startedBy(requester, now, seed, roundStarter, false);
+  }
+
+  // With the intro, an evening in the look Pixel starts paused until every player has arrived
+  // over the red carpet: the first round neither runs its time nor takes actions before.
+  public Room startedBy(
+      Nickname requester, Instant now, long seed, RoundStarter roundStarter, boolean withIntro) {
     requireAdmin(requester);
     if (match != null) {
       throw new RejectionException("Der Abend läuft schon.");
@@ -346,8 +357,29 @@ public record Room(
       throw new RejectionException("Für den Abend ist mindestens eine Runde nötig.");
     }
     requireConnectedPlayerInEveryTeam();
-    return withMatch(
-        Match.start(playlist.getFirst(), teams(), this::isConnected, now, seed, roundStarter));
+    Match started =
+        Match.start(playlist.getFirst(), teams(), this::isConnected, now, seed, roundStarter);
+    return withMatch(withIntro ? started.pausedAt(now, PauseCause.INTRO) : started);
+  }
+
+  public boolean isInIntro() {
+    return eveningIsRunning() && match.pauses().isIntro();
+  }
+
+  public Optional<Instant> introEndsAt() {
+    return isInIntro()
+        ? Optional.of(match.pauses().pausedSince().plus(introDuration()))
+        : Optional.empty();
+  }
+
+  private Duration introDuration() {
+    return INTRO_OPENING.plus(INTRO_ARRIVAL.multipliedBy(players.size())).plus(INTRO_CLOSING);
+  }
+
+  public RoomChange withIntroEndedIfDue(Instant now) {
+    return introEndsAt().filter(end -> !now.isBefore(end)).isPresent()
+        ? RoomChange.withoutEffects(withMatch(match.resumedAt(now, missingTeams())))
+        : RoomChange.withoutEffects(this);
   }
 
   public RoomChange withRoundActionBy(
@@ -720,6 +752,9 @@ public record Room(
   }
 
   private Room withPauseOfARunningEveningAt(Instant moment) {
+    if (isInIntro()) {
+      return withMatch(match.withPauseCause(PauseCause.RESTART));
+    }
     return eveningIsRunning() && !isPaused()
         ? withMatch(match.pausedAt(moment, PauseCause.RESTART))
         : this;

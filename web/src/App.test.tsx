@@ -140,6 +140,7 @@ const ROUND_OF_ANNA_AND_BEN: RoomView = {
       roundType: 'testRound',
       timeLimitStart: SERVER_TIME - 5_000,
       deadline: SERVER_TIME + 15_000,
+      signalAt: null,
       atTurn: ['Anna', 'Ben'],
       everyoneAtTurn: true,
       allowedActions: ['BUZZ'],
@@ -1588,7 +1589,13 @@ describe('App', () => {
     await user.click(screen.getByRole('button', { name: 'Abschicken' }))
 
     expect(FakeWebSocket.latest.sent).toEqual([
-      { type: 'actInRound', action: 'ANSWER', text: 'Kölner Dom', choice: null },
+      {
+        type: 'actInRound',
+        action: 'ANSWER',
+        text: 'Kölner Dom',
+        choice: null,
+        durationMillis: null,
+      },
     ])
   })
 

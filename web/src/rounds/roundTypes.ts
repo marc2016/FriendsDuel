@@ -11,6 +11,7 @@ import type {
 import { testRound } from '@/rounds/testRound'
 import { posterRound } from '@/rounds/posterRound'
 import { surveyBoard } from '@/rounds/surveyBoard'
+import { majorityGame } from '@/rounds/majorityGame/majorityGame'
 import { undercover } from '@/rounds/undercover/undercover'
 
 export type RoundSettings = PlaylistEntryView['settings']
@@ -68,6 +69,7 @@ export const ROUND_TYPE_BLOCKS: Partial<Record<string, RoundTypeBlocks>> = {
   testRound,
   surveyBoard,
   posterRound,
+  majorityGame,
   undercover,
 }
 

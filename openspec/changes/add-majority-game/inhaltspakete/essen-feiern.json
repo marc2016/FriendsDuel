@@ -1,0 +1,8261 @@
+{
+  "pack": "essen-feiern",
+  "name": "Essen, Trinken & Feiern",
+  "language": "de",
+  "reviewed": true,
+  "questions": [
+    {
+      "id": "maj-ef-0001",
+      "question": "Nenne einen Brotaufstrich.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Nutella",
+          "share": 35,
+          "variants": [
+            "Nusscreme",
+            "Schokocreme",
+            "Nougatcreme"
+          ]
+        },
+        {
+          "text": "Marmelade",
+          "share": 25,
+          "variants": [
+            "Konfitüre",
+            "Gelee",
+            "Erdbeermarmelade"
+          ]
+        },
+        {
+          "text": "Butter",
+          "share": 12,
+          "variants": [
+            "Margarine",
+            "Süßrahmbutter"
+          ]
+        },
+        {
+          "text": "Honig",
+          "share": 10,
+          "variants": [
+            "Blütenhonig",
+            "Waldhonig"
+          ]
+        },
+        {
+          "text": "Frischkäse",
+          "share": 6,
+          "variants": [
+            "Philadelphia",
+            "Streichkäse"
+          ]
+        },
+        {
+          "text": "Leberwurst",
+          "share": 5,
+          "variants": [
+            "Teewurst",
+            "Streichwurst"
+          ]
+        },
+        {
+          "text": "Erdnussbutter",
+          "share": 4,
+          "variants": [
+            "Erdnusscreme",
+            "Peanutbutter"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0002",
+      "question": "Welches Gericht sollten Touristen in Deutschland probieren?",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Bratwurst",
+          "share": 22,
+          "variants": [
+            "Rostbratwurst",
+            "Thüringer",
+            "Würstchen"
+          ]
+        },
+        {
+          "text": "Schnitzel",
+          "share": 18,
+          "variants": [
+            "Wiener Schnitzel",
+            "Jägerschnitzel"
+          ]
+        },
+        {
+          "text": "Sauerkraut",
+          "share": 13,
+          "variants": [
+            "Kraut"
+          ]
+        },
+        {
+          "text": "Currywurst",
+          "share": 11,
+          "variants": [
+            "Currywurst mit Pommes"
+          ]
+        },
+        {
+          "text": "Brezel",
+          "share": 9,
+          "variants": [
+            "Breze",
+            "Brezn",
+            "Laugenbrezel"
+          ]
+        },
+        {
+          "text": "Schweinshaxe",
+          "share": 7,
+          "variants": [
+            "Haxe",
+            "Eisbein",
+            "Haxn"
+          ]
+        },
+        {
+          "text": "Spätzle",
+          "share": 4,
+          "variants": [
+            "Käsespätzle"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0003",
+      "question": "Nenne eine Pizzasorte.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Margherita",
+          "share": 40,
+          "variants": [
+            "Margarita",
+            "Pizza Margherita",
+            "Käse-Tomate"
+          ]
+        },
+        {
+          "text": "Salami",
+          "share": 25,
+          "variants": [
+            "Pizza Salami",
+            "Salamipizza"
+          ]
+        },
+        {
+          "text": "Funghi",
+          "share": 10,
+          "variants": [
+            "Pilze",
+            "Champignons",
+            "Pizza Funghi"
+          ]
+        },
+        {
+          "text": "Hawaii",
+          "share": 8,
+          "variants": [
+            "Ananas",
+            "Schinken-Ananas",
+            "Pizza Hawaii"
+          ]
+        },
+        {
+          "text": "Tonno",
+          "share": 5,
+          "variants": [
+            "Thunfisch",
+            "Thunfischpizza"
+          ]
+        },
+        {
+          "text": "Quattro Formaggi",
+          "share": 4,
+          "variants": [
+            "Vier Käse",
+            "Vier-Käse-Pizza"
+          ]
+        },
+        {
+          "text": "Prosciutto",
+          "share": 4,
+          "variants": [
+            "Schinken",
+            "Schinkenpizza"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0004",
+      "question": "Was trinkt man auf einer Party?",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Bier",
+          "share": 45,
+          "variants": [
+            "Pils",
+            "Flaschenbier",
+            "Helles"
+          ]
+        },
+        {
+          "text": "Sekt",
+          "share": 12,
+          "variants": [
+            "Prosecco",
+            "Schampus",
+            "Champagner"
+          ]
+        },
+        {
+          "text": "Wein",
+          "share": 10,
+          "variants": [
+            "Rotwein",
+            "Weißwein",
+            "Rosé"
+          ]
+        },
+        {
+          "text": "Cola",
+          "share": 8,
+          "variants": [
+            "Coke",
+            "Coca-Cola"
+          ]
+        },
+        {
+          "text": "Wodka",
+          "share": 8,
+          "variants": [
+            "Vodka",
+            "Wodka-O"
+          ]
+        },
+        {
+          "text": "Cocktails",
+          "share": 7,
+          "variants": [
+            "Cocktail",
+            "Longdrinks",
+            "Mojito"
+          ]
+        },
+        {
+          "text": "Wasser",
+          "share": 3,
+          "variants": [
+            "Mineralwasser",
+            "Sprudel"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0005",
+      "question": "Nenne eine Zutat für einen Rührkuchen.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Mehl",
+          "share": 35,
+          "variants": [
+            "Weizenmehl",
+            "Dinkelmehl"
+          ]
+        },
+        {
+          "text": "Eier",
+          "share": 25,
+          "variants": [
+            "Ei",
+            "Hühnereier"
+          ]
+        },
+        {
+          "text": "Zucker",
+          "share": 20,
+          "variants": [
+            "Kristallzucker",
+            "Rohrzucker"
+          ]
+        },
+        {
+          "text": "Butter",
+          "share": 10,
+          "variants": [
+            "Margarine"
+          ]
+        },
+        {
+          "text": "Backpulver",
+          "share": 4,
+          "variants": [
+            "Treibmittel"
+          ]
+        },
+        {
+          "text": "Milch",
+          "share": 4,
+          "variants": [
+            "Vollmilch"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0006",
+      "question": "Nenne eine Kuchensorte.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Käsekuchen",
+          "share": 22,
+          "variants": [
+            "Quarkkuchen",
+            "Käsetorte"
+          ]
+        },
+        {
+          "text": "Apfelkuchen",
+          "share": 22,
+          "variants": [
+            "Apfeltorte",
+            "Gedeckter Apfelkuchen"
+          ]
+        },
+        {
+          "text": "Schokokuchen",
+          "share": 11,
+          "variants": [
+            "Schokoladenkuchen"
+          ]
+        },
+        {
+          "text": "Marmorkuchen",
+          "share": 11,
+          "variants": [
+            "Marmor",
+            "Gugelhupf"
+          ]
+        },
+        {
+          "text": "Erdbeerkuchen",
+          "share": 7,
+          "variants": [
+            "Erdbeertorte"
+          ]
+        },
+        {
+          "text": "Schwarzwälder Kirschtorte",
+          "share": 7,
+          "variants": [
+            "Schwarzwälder",
+            "Kirschtorte"
+          ]
+        },
+        {
+          "text": "Bienenstich",
+          "share": 4,
+          "variants": [
+            "Bienenstichkuchen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0007",
+      "question": "Nenne einen Dip.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Tzatziki",
+          "share": 30,
+          "variants": [
+            "Zaziki",
+            "Joghurtdip"
+          ]
+        },
+        {
+          "text": "Guacamole",
+          "share": 15,
+          "variants": [
+            "Avocadodip"
+          ]
+        },
+        {
+          "text": "Salsa",
+          "share": 15,
+          "variants": [
+            "Tomatensalsa",
+            "Salsa-Dip"
+          ]
+        },
+        {
+          "text": "Aioli",
+          "share": 12,
+          "variants": [
+            "Knoblauchdip",
+            "Knoblauchmayo"
+          ]
+        },
+        {
+          "text": "Kräuterquark",
+          "share": 10,
+          "variants": [
+            "Quark",
+            "Kräuterdip"
+          ]
+        },
+        {
+          "text": "Hummus",
+          "share": 8,
+          "variants": [
+            "Humus",
+            "Kichererbsendip"
+          ]
+        },
+        {
+          "text": "Cocktailsoße",
+          "share": 4,
+          "variants": [
+            "Cocktailsauce"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0008",
+      "question": "Nenne eine Beilage zum Grillen.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Kartoffelsalat",
+          "share": 35,
+          "variants": [
+            "Kartoffelsalate"
+          ]
+        },
+        {
+          "text": "Nudelsalat",
+          "share": 25,
+          "variants": [
+            "Nudelsalate"
+          ]
+        },
+        {
+          "text": "Baguette",
+          "share": 15,
+          "variants": [
+            "Brot",
+            "Knoblauchbrot",
+            "Weißbrot"
+          ]
+        },
+        {
+          "text": "Grüner Salat",
+          "share": 10,
+          "variants": [
+            "Salat",
+            "Blattsalat"
+          ]
+        },
+        {
+          "text": "Tzatziki",
+          "share": 5,
+          "variants": [
+            "Zaziki",
+            "Joghurtdip"
+          ]
+        },
+        {
+          "text": "Kräuterbutter",
+          "share": 5,
+          "variants": [
+            "Butter"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0009",
+      "question": "Was gibt es an Heiligabend zu essen?",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Würstchen mit Kartoffelsalat",
+          "share": 35,
+          "variants": [
+            "Kartoffelsalat",
+            "Würstchen",
+            "Wiener"
+          ]
+        },
+        {
+          "text": "Gans",
+          "share": 20,
+          "variants": [
+            "Weihnachtsgans",
+            "Gänsebraten"
+          ]
+        },
+        {
+          "text": "Raclette",
+          "share": 12,
+          "variants": [
+            "Raclette essen"
+          ]
+        },
+        {
+          "text": "Fondue",
+          "share": 10,
+          "variants": [
+            "Fleischfondue",
+            "Käsefondue"
+          ]
+        },
+        {
+          "text": "Ente",
+          "share": 6,
+          "variants": [
+            "Entenbraten"
+          ]
+        },
+        {
+          "text": "Karpfen",
+          "share": 5,
+          "variants": [
+            "Fisch",
+            "Weihnachtskarpfen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0010",
+      "question": "Nenne eine Sorte Weihnachtsplätzchen.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Vanillekipferl",
+          "share": 35,
+          "variants": [
+            "Vanillekipferln",
+            "Kipferl"
+          ]
+        },
+        {
+          "text": "Zimtsterne",
+          "share": 20,
+          "variants": [
+            "Zimtstern"
+          ]
+        },
+        {
+          "text": "Butterplätzchen",
+          "share": 15,
+          "variants": [
+            "Ausstecherle",
+            "Ausstechplätzchen",
+            "Mürbeteigplätzchen"
+          ]
+        },
+        {
+          "text": "Spitzbuben",
+          "share": 8,
+          "variants": [
+            "Linzer Augen",
+            "Hildabrötchen"
+          ]
+        },
+        {
+          "text": "Lebkuchen",
+          "share": 8,
+          "variants": [
+            "Printen",
+            "Pfefferkuchen"
+          ]
+        },
+        {
+          "text": "Makronen",
+          "share": 6,
+          "variants": [
+            "Kokosmakronen"
+          ]
+        },
+        {
+          "text": "Spekulatius",
+          "share": 5,
+          "variants": [
+            "Spekulatiuskekse"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0011",
+      "question": "Was gehört auf eine Bratwurst?",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Senf",
+          "share": 60,
+          "variants": [
+            "Mittelscharfer Senf",
+            "Süßer Senf",
+            "Löwensenf"
+          ]
+        },
+        {
+          "text": "Ketchup",
+          "share": 25,
+          "variants": [
+            "Tomatenketchup"
+          ]
+        },
+        {
+          "text": "Currysoße",
+          "share": 6,
+          "variants": [
+            "Currysauce",
+            "Curry"
+          ]
+        },
+        {
+          "text": "Röstzwiebeln",
+          "share": 4,
+          "variants": [
+            "Zwiebeln"
+          ]
+        },
+        {
+          "text": "Sauerkraut",
+          "share": 3,
+          "variants": [
+            "Kraut"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0012",
+      "question": "Was hängt an einem Weihnachtsbaum?",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Kugeln",
+          "share": 37,
+          "variants": [
+            "Christbaumkugeln",
+            "Weihnachtskugeln",
+            "Kugel"
+          ]
+        },
+        {
+          "text": "Lichterkette",
+          "share": 23,
+          "variants": [
+            "Lichter",
+            "Kerzen",
+            "Beleuchtung"
+          ]
+        },
+        {
+          "text": "Lametta",
+          "share": 9,
+          "variants": [
+            "Engelshaar"
+          ]
+        },
+        {
+          "text": "Stern",
+          "share": 9,
+          "variants": [
+            "Spitze",
+            "Christbaumspitze"
+          ]
+        },
+        {
+          "text": "Engel",
+          "share": 5,
+          "variants": [
+            "Engelchen"
+          ]
+        },
+        {
+          "text": "Strohsterne",
+          "share": 5,
+          "variants": [
+            "Strohstern"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0013",
+      "question": "Was bringt man zu einer Einweihungsfeier mit?",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Brot und Salz",
+          "share": 37,
+          "variants": [
+            "Brot",
+            "Salz",
+            "Salz und Brot"
+          ]
+        },
+        {
+          "text": "Wein",
+          "share": 20,
+          "variants": [
+            "Flasche Wein"
+          ]
+        },
+        {
+          "text": "Pflanze",
+          "share": 15,
+          "variants": [
+            "Blumen",
+            "Zimmerpflanze",
+            "Topfpflanze"
+          ]
+        },
+        {
+          "text": "Gutschein",
+          "share": 8,
+          "variants": [
+            "Gutscheine"
+          ]
+        },
+        {
+          "text": "Klopapier",
+          "share": 8,
+          "variants": [
+            "Toilettenpapier"
+          ]
+        },
+        {
+          "text": "Deko",
+          "share": 5,
+          "variants": [
+            "Dekoration",
+            "Kerze"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0014",
+      "question": "Nenne ein typisches Silvesteressen.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Raclette",
+          "share": 37,
+          "variants": [
+            "Raclette essen",
+            "Raclettegrill"
+          ]
+        },
+        {
+          "text": "Fondue",
+          "share": 28,
+          "variants": [
+            "Fleischfondue",
+            "Käsefondue"
+          ]
+        },
+        {
+          "text": "Berliner",
+          "share": 9,
+          "variants": [
+            "Krapfen",
+            "Pfannkuchen",
+            "Kreppel"
+          ]
+        },
+        {
+          "text": "Fingerfood",
+          "share": 5,
+          "variants": [
+            "Häppchen",
+            "Buffet"
+          ]
+        },
+        {
+          "text": "Heringssalat",
+          "share": 5,
+          "variants": [
+            "Hering"
+          ]
+        },
+        {
+          "text": "Linsensuppe",
+          "share": 3,
+          "variants": [
+            "Linsen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0015",
+      "question": "Womit schmückt man einen Raum für eine Geburtstagsfeier?",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Luftballons",
+          "share": 45,
+          "variants": [
+            "Ballons",
+            "Luftballon",
+            "Ballon"
+          ]
+        },
+        {
+          "text": "Girlanden",
+          "share": 20,
+          "variants": [
+            "Girlande",
+            "Wimpelkette"
+          ]
+        },
+        {
+          "text": "Kerzen",
+          "share": 12,
+          "variants": [
+            "Kerze",
+            "Geburtstagskerzen"
+          ]
+        },
+        {
+          "text": "Konfetti",
+          "share": 8,
+          "variants": [
+            "Tischkonfetti"
+          ]
+        },
+        {
+          "text": "Luftschlangen",
+          "share": 6,
+          "variants": [
+            "Luftschlange"
+          ]
+        },
+        {
+          "text": "Banner",
+          "share": 5,
+          "variants": [
+            "Happy-Birthday-Banner",
+            "Schild"
+          ]
+        },
+        {
+          "text": "Partyhütchen",
+          "share": 4,
+          "variants": [
+            "Partyhüte",
+            "Hütchen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0016",
+      "question": "Was bekommen Kinder als Mitgebsel vom Kindergeburtstag?",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Süßigkeiten",
+          "share": 35,
+          "variants": [
+            "Süßes",
+            "Gummibärchen",
+            "Bonbons"
+          ]
+        },
+        {
+          "text": "Seifenblasen",
+          "share": 15,
+          "variants": [
+            "Seifenblase"
+          ]
+        },
+        {
+          "text": "Kleines Spielzeug",
+          "share": 15,
+          "variants": [
+            "Spielzeug",
+            "Krimskrams",
+            "Spielsachen"
+          ]
+        },
+        {
+          "text": "Luftballon",
+          "share": 8,
+          "variants": [
+            "Ballon",
+            "Luftballons"
+          ]
+        },
+        {
+          "text": "Stifte",
+          "share": 8,
+          "variants": [
+            "Buntstifte"
+          ]
+        },
+        {
+          "text": "Flummi",
+          "share": 6,
+          "variants": [
+            "Flummis",
+            "Springball"
+          ]
+        },
+        {
+          "text": "Sticker",
+          "share": 5,
+          "variants": [
+            "Aufkleber"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0017",
+      "question": "Was singt man zum Geburtstag?",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Happy Birthday",
+          "share": 65,
+          "variants": [
+            "Happy Birthday to you",
+            "Häppi Börsdei"
+          ]
+        },
+        {
+          "text": "Zum Geburtstag",
+          "share": 22,
+          "variants": [
+            "Zum Geburtstag viel Glück",
+            "Geburtstagslied"
+          ]
+        },
+        {
+          "text": "Wie schön",
+          "share": 6,
+          "variants": [
+            "Wie schön dass du geboren bist",
+            "Geboren bist"
+          ]
+        },
+        {
+          "text": "Er lebe hoch",
+          "share": 5,
+          "variants": [
+            "Hoch soll er leben",
+            "Hoch soll sie leben"
+          ]
+        },
+        {
+          "text": "Viel Segen",
+          "share": 2,
+          "variants": [
+            "Viel Glück und viel Segen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0018",
+      "question": "Was bekommt man oft zum Geburtstag geschenkt?",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Gutschein",
+          "share": 22,
+          "variants": [
+            "Gutscheine",
+            "Geschenkgutschein"
+          ]
+        },
+        {
+          "text": "Geld",
+          "share": 18,
+          "variants": [
+            "Bargeld",
+            "Geldgeschenk"
+          ]
+        },
+        {
+          "text": "Blumen",
+          "share": 11,
+          "variants": [
+            "Blumenstrauß",
+            "Strauß"
+          ]
+        },
+        {
+          "text": "Buch",
+          "share": 11,
+          "variants": [
+            "Bücher"
+          ]
+        },
+        {
+          "text": "Parfüm",
+          "share": 7,
+          "variants": [
+            "Parfum",
+            "Duft"
+          ]
+        },
+        {
+          "text": "Socken",
+          "share": 5,
+          "variants": [
+            "Strümpfe"
+          ]
+        },
+        {
+          "text": "Wein",
+          "share": 5,
+          "variants": [
+            "Flasche Wein",
+            "Rotwein"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0019",
+      "question": "Was bringt man mit, wenn man zum Essen eingeladen ist?",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Wein",
+          "share": 50,
+          "variants": [
+            "Flasche Wein",
+            "Rotwein",
+            "Weißwein"
+          ]
+        },
+        {
+          "text": "Blumen",
+          "share": 25,
+          "variants": [
+            "Blumenstrauß",
+            "Strauß",
+            "Blümchen"
+          ]
+        },
+        {
+          "text": "Pralinen",
+          "share": 12,
+          "variants": [
+            "Schokolade",
+            "Merci",
+            "Konfekt"
+          ]
+        },
+        {
+          "text": "Nachtisch",
+          "share": 5,
+          "variants": [
+            "Dessert",
+            "Kuchen"
+          ]
+        },
+        {
+          "text": "Sekt",
+          "share": 4,
+          "variants": [
+            "Prosecco"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0020",
+      "question": "Nenne eine Eissorte.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Vanille",
+          "share": 30,
+          "variants": [
+            "Vanilleeis",
+            "Vanilla"
+          ]
+        },
+        {
+          "text": "Schokolade",
+          "share": 25,
+          "variants": [
+            "Schoko",
+            "Schokoeis"
+          ]
+        },
+        {
+          "text": "Erdbeere",
+          "share": 20,
+          "variants": [
+            "Erdbeer",
+            "Erdbeereis"
+          ]
+        },
+        {
+          "text": "Stracciatella",
+          "share": 12,
+          "variants": [
+            "Straciatella",
+            "Stracciatellaeis"
+          ]
+        },
+        {
+          "text": "Zitrone",
+          "share": 5,
+          "variants": [
+            "Zitroneneis"
+          ]
+        },
+        {
+          "text": "Pistazie",
+          "share": 4,
+          "variants": [
+            "Pistazieneis"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0021",
+      "question": "Was trinkt man zum Frühstück?",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Kaffee",
+          "share": 60,
+          "variants": [
+            "Filterkaffee",
+            "Käffchen",
+            "Tasse Kaffee"
+          ]
+        },
+        {
+          "text": "Tee",
+          "share": 15,
+          "variants": [
+            "Schwarztee",
+            "Früchtetee",
+            "Kräutertee"
+          ]
+        },
+        {
+          "text": "Orangensaft",
+          "share": 12,
+          "variants": [
+            "O-Saft",
+            "Saft"
+          ]
+        },
+        {
+          "text": "Kakao",
+          "share": 6,
+          "variants": [
+            "Heiße Schokolade",
+            "Kakaomilch"
+          ]
+        },
+        {
+          "text": "Milch",
+          "share": 5,
+          "variants": [
+            "Glas Milch"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0022",
+      "question": "Was gehört zu einem Sonntagsfrühstück?",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Brötchen",
+          "share": 45,
+          "variants": [
+            "Semmel",
+            "Schrippe",
+            "Weckle",
+            "Wecken",
+            "Rundstück"
+          ]
+        },
+        {
+          "text": "Ei",
+          "share": 25,
+          "variants": [
+            "Eier",
+            "Frühstücksei",
+            "Gekochtes Ei"
+          ]
+        },
+        {
+          "text": "Kaffee",
+          "share": 10,
+          "variants": [
+            "Käffchen",
+            "Filterkaffee"
+          ]
+        },
+        {
+          "text": "Marmelade",
+          "share": 6,
+          "variants": [
+            "Konfitüre"
+          ]
+        },
+        {
+          "text": "Croissant",
+          "share": 5,
+          "variants": [
+            "Croissants",
+            "Hörnchen"
+          ]
+        },
+        {
+          "text": "Lachs",
+          "share": 3,
+          "variants": [
+            "Räucherlachs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0023",
+      "question": "Nenne eine Brötchensorte.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Weizenbrötchen",
+          "share": 30,
+          "variants": [
+            "Normales Brötchen",
+            "Kaiserbrötchen",
+            "Semmel",
+            "Schrippe"
+          ]
+        },
+        {
+          "text": "Körnerbrötchen",
+          "share": 25,
+          "variants": [
+            "Mehrkornbrötchen",
+            "Vollkornbrötchen"
+          ]
+        },
+        {
+          "text": "Laugenbrötchen",
+          "share": 15,
+          "variants": [
+            "Laugenweckle",
+            "Laugensemmel"
+          ]
+        },
+        {
+          "text": "Mohnbrötchen",
+          "share": 12,
+          "variants": [
+            "Mohnsemmel"
+          ]
+        },
+        {
+          "text": "Sesambrötchen",
+          "share": 8,
+          "variants": [
+            "Sesamsemmel"
+          ]
+        },
+        {
+          "text": "Roggenbrötchen",
+          "share": 4,
+          "variants": [
+            "Roggensemmel"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0024",
+      "question": "Nenne eine Brotsorte.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Vollkornbrot",
+          "share": 22,
+          "variants": [
+            "Vollkorn"
+          ]
+        },
+        {
+          "text": "Graubrot",
+          "share": 18,
+          "variants": [
+            "Mischbrot"
+          ]
+        },
+        {
+          "text": "Roggenbrot",
+          "share": 11,
+          "variants": [
+            "Roggen"
+          ]
+        },
+        {
+          "text": "Weißbrot",
+          "share": 11,
+          "variants": [
+            "Weißbrote"
+          ]
+        },
+        {
+          "text": "Toast",
+          "share": 9,
+          "variants": [
+            "Toastbrot"
+          ]
+        },
+        {
+          "text": "Baguette",
+          "share": 7,
+          "variants": [
+            "Stangenbrot"
+          ]
+        },
+        {
+          "text": "Sauerteigbrot",
+          "share": 4,
+          "variants": [
+            "Sauerteig"
+          ]
+        },
+        {
+          "text": "Pumpernickel",
+          "share": 4,
+          "variants": [
+            "Schwarzbrot"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0025",
+      "question": "Nenne ein Gewürz.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Salz",
+          "share": 37,
+          "variants": [
+            "Speisesalz",
+            "Meersalz"
+          ]
+        },
+        {
+          "text": "Pfeffer",
+          "share": 28,
+          "variants": [
+            "Schwarzer Pfeffer",
+            "Pfefferkörner"
+          ]
+        },
+        {
+          "text": "Paprika",
+          "share": 9,
+          "variants": [
+            "Paprikapulver",
+            "Edelsüß"
+          ]
+        },
+        {
+          "text": "Curry",
+          "share": 6,
+          "variants": [
+            "Currypulver"
+          ]
+        },
+        {
+          "text": "Oregano",
+          "share": 4,
+          "variants": [
+            "Origano"
+          ]
+        },
+        {
+          "text": "Zimt",
+          "share": 4,
+          "variants": [
+            "Zimtstange"
+          ]
+        },
+        {
+          "text": "Muskat",
+          "share": 3,
+          "variants": [
+            "Muskatnuss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0026",
+      "question": "Nenne ein Küchenkraut.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Petersilie",
+          "share": 37,
+          "variants": [
+            "Peterle",
+            "Petersil"
+          ]
+        },
+        {
+          "text": "Schnittlauch",
+          "share": 18,
+          "variants": [
+            "Schnittlauchröllchen"
+          ]
+        },
+        {
+          "text": "Basilikum",
+          "share": 18,
+          "variants": [
+            "Basilikumblätter",
+            "Basilico"
+          ]
+        },
+        {
+          "text": "Dill",
+          "share": 6,
+          "variants": [
+            "Dillspitzen"
+          ]
+        },
+        {
+          "text": "Rosmarin",
+          "share": 5,
+          "variants": [
+            "Rosmarinzweig"
+          ]
+        },
+        {
+          "text": "Thymian",
+          "share": 4,
+          "variants": [
+            "Thymianzweig"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0027",
+      "question": "Was brennt beim Kochen gern an?",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Milch",
+          "share": 22,
+          "variants": [
+            "Übergekochte Milch",
+            "Milch kocht über"
+          ]
+        },
+        {
+          "text": "Toast",
+          "share": 18,
+          "variants": [
+            "Toastbrot"
+          ]
+        },
+        {
+          "text": "Reis",
+          "share": 11,
+          "variants": [
+            "Milchreis"
+          ]
+        },
+        {
+          "text": "Kuchen",
+          "share": 11,
+          "variants": [
+            "Plätzchen",
+            "Kekse"
+          ]
+        },
+        {
+          "text": "Pizza",
+          "share": 9,
+          "variants": [
+            "Tiefkühlpizza",
+            "Fertigpizza"
+          ]
+        },
+        {
+          "text": "Soße",
+          "share": 7,
+          "variants": [
+            "Sauce",
+            "Bratensoße"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0028",
+      "question": "Nenne ein Gericht mit Nudeln.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Spaghetti Bolognese",
+          "share": 50,
+          "variants": [
+            "Bolognese",
+            "Spaghetti Bolo",
+            "Bolo",
+            "Spaghetti mit Hackfleischsoße"
+          ]
+        },
+        {
+          "text": "Carbonara",
+          "share": 15,
+          "variants": [
+            "Spaghetti Carbonara"
+          ]
+        },
+        {
+          "text": "Lasagne",
+          "share": 12,
+          "variants": [
+            "Lasagna"
+          ]
+        },
+        {
+          "text": "Nudelsalat",
+          "share": 8,
+          "variants": [
+            "Nudelsalate"
+          ]
+        },
+        {
+          "text": "Nudelauflauf",
+          "share": 5,
+          "variants": [
+            "Auflauf"
+          ]
+        },
+        {
+          "text": "Aglio e Olio",
+          "share": 4,
+          "variants": [
+            "Knoblauchspaghetti"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0029",
+      "question": "Nenne eine Nudelsorte.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Spaghetti",
+          "share": 45,
+          "variants": [
+            "Spagetti",
+            "Spaghettis"
+          ]
+        },
+        {
+          "text": "Penne",
+          "share": 15,
+          "variants": [
+            "Penne rigate"
+          ]
+        },
+        {
+          "text": "Fusilli",
+          "share": 10,
+          "variants": [
+            "Spirelli",
+            "Spiralnudeln"
+          ]
+        },
+        {
+          "text": "Farfalle",
+          "share": 8,
+          "variants": [
+            "Schmetterlingsnudeln",
+            "Schleifchen"
+          ]
+        },
+        {
+          "text": "Tagliatelle",
+          "share": 8,
+          "variants": [
+            "Bandnudeln"
+          ]
+        },
+        {
+          "text": "Makkaroni",
+          "share": 5,
+          "variants": [
+            "Maccheroni"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0030",
+      "question": "Welche Soße nimmt man zu Pommes?",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Ketchup",
+          "share": 50,
+          "variants": [
+            "Tomatenketchup",
+            "Ketschup"
+          ]
+        },
+        {
+          "text": "Mayo",
+          "share": 35,
+          "variants": [
+            "Mayonnaise",
+            "Majo"
+          ]
+        },
+        {
+          "text": "Rot-Weiß",
+          "share": 5,
+          "variants": [
+            "Pommes Schranke",
+            "Schranke",
+            "Pommes rot-weiß"
+          ]
+        },
+        {
+          "text": "Currysoße",
+          "share": 5,
+          "variants": [
+            "Curryketchup",
+            "Currysauce"
+          ]
+        },
+        {
+          "text": "Aioli",
+          "share": 3,
+          "variants": [
+            "Knoblauchsoße",
+            "Knoblauchsauce"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0031",
+      "question": "Was bestellt man an einer Imbissbude?",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Currywurst",
+          "share": 35,
+          "variants": [
+            "Curry",
+            "Currywurst mit Pommes"
+          ]
+        },
+        {
+          "text": "Pommes",
+          "share": 25,
+          "variants": [
+            "Fritten",
+            "Pommes frites"
+          ]
+        },
+        {
+          "text": "Döner",
+          "share": 15,
+          "variants": [
+            "Döner Kebab",
+            "Kebab",
+            "Dürüm"
+          ]
+        },
+        {
+          "text": "Bratwurst",
+          "share": 10,
+          "variants": [
+            "Rostbratwurst",
+            "Bratwurst im Brötchen"
+          ]
+        },
+        {
+          "text": "Burger",
+          "share": 6,
+          "variants": [
+            "Hamburger",
+            "Cheeseburger"
+          ]
+        },
+        {
+          "text": "Frikadelle",
+          "share": 5,
+          "variants": [
+            "Bulette",
+            "Fleischpflanzerl",
+            "Fleischküchle"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0032",
+      "question": "Nenne eine Fast-Food-Kette.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "McDonald's",
+          "share": 55,
+          "variants": [
+            "Mäckes",
+            "Mecces",
+            "McD",
+            "Mekkes"
+          ]
+        },
+        {
+          "text": "Burger King",
+          "share": 25,
+          "variants": [
+            "BK"
+          ]
+        },
+        {
+          "text": "KFC",
+          "share": 8,
+          "variants": [
+            "Kentucky Fried Chicken"
+          ]
+        },
+        {
+          "text": "Subway",
+          "share": 6,
+          "variants": [
+            "Subway-Sandwich"
+          ]
+        },
+        {
+          "text": "Pizza Hut",
+          "share": 3,
+          "variants": [
+            "Pizzahut-Filiale"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0033",
+      "question": "Nenne eine Obstsorte für einen Obstsalat.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Banane",
+          "share": 22,
+          "variants": [
+            "Bananen"
+          ]
+        },
+        {
+          "text": "Apfel",
+          "share": 22,
+          "variants": [
+            "Äpfel"
+          ]
+        },
+        {
+          "text": "Weintrauben",
+          "share": 11,
+          "variants": [
+            "Trauben",
+            "Weintraube"
+          ]
+        },
+        {
+          "text": "Kiwi",
+          "share": 9,
+          "variants": [
+            "Kiwis"
+          ]
+        },
+        {
+          "text": "Orange",
+          "share": 9,
+          "variants": [
+            "Apfelsine",
+            "Orangen"
+          ]
+        },
+        {
+          "text": "Erdbeeren",
+          "share": 7,
+          "variants": [
+            "Erdbeere"
+          ]
+        },
+        {
+          "text": "Ananas",
+          "share": 4,
+          "variants": [
+            "Ananasstücke"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0034",
+      "question": "Nenne ein Gemüse, das Kinder nicht mögen.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Rosenkohl",
+          "share": 35,
+          "variants": [
+            "Rosenkohlröschen",
+            "Kohlsprossen"
+          ]
+        },
+        {
+          "text": "Brokkoli",
+          "share": 20,
+          "variants": [
+            "Broccoli"
+          ]
+        },
+        {
+          "text": "Spinat",
+          "share": 15,
+          "variants": [
+            "Blattspinat"
+          ]
+        },
+        {
+          "text": "Erbsen",
+          "share": 8,
+          "variants": [
+            "Erbse"
+          ]
+        },
+        {
+          "text": "Blumenkohl",
+          "share": 6,
+          "variants": [
+            "Karfiol"
+          ]
+        },
+        {
+          "text": "Paprika",
+          "share": 6,
+          "variants": [
+            "Paprikaschote"
+          ]
+        },
+        {
+          "text": "Zwiebeln",
+          "share": 5,
+          "variants": [
+            "Zwiebel"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0035",
+      "question": "Was kommt in einen gemischten Salat?",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Tomaten",
+          "share": 30,
+          "variants": [
+            "Tomate",
+            "Cherrytomaten",
+            "Paradeiser"
+          ]
+        },
+        {
+          "text": "Gurke",
+          "share": 25,
+          "variants": [
+            "Gurken",
+            "Salatgurke"
+          ]
+        },
+        {
+          "text": "Paprika",
+          "share": 10,
+          "variants": [
+            "Paprikaschote"
+          ]
+        },
+        {
+          "text": "Zwiebeln",
+          "share": 10,
+          "variants": [
+            "Zwiebel",
+            "Rote Zwiebeln"
+          ]
+        },
+        {
+          "text": "Dressing",
+          "share": 8,
+          "variants": [
+            "Salatsoße",
+            "Vinaigrette",
+            "Essig und Öl"
+          ]
+        },
+        {
+          "text": "Mais",
+          "share": 5,
+          "variants": [
+            "Maiskörner"
+          ]
+        },
+        {
+          "text": "Käse",
+          "share": 5,
+          "variants": [
+            "Feta",
+            "Schafskäse"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0036",
+      "question": "Nenne eine Suppe.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Tomatensuppe",
+          "share": 22,
+          "variants": [
+            "Tomatencremesuppe"
+          ]
+        },
+        {
+          "text": "Hühnersuppe",
+          "share": 22,
+          "variants": [
+            "Hühnerbrühe",
+            "Nudelsuppe",
+            "Hühnernudelsuppe"
+          ]
+        },
+        {
+          "text": "Kartoffelsuppe",
+          "share": 13,
+          "variants": [
+            "Kartoffelcremesuppe"
+          ]
+        },
+        {
+          "text": "Gulaschsuppe",
+          "share": 11,
+          "variants": [
+            "Gulasch"
+          ]
+        },
+        {
+          "text": "Erbsensuppe",
+          "share": 7,
+          "variants": [
+            "Erbseneintopf"
+          ]
+        },
+        {
+          "text": "Kürbissuppe",
+          "share": 5,
+          "variants": [
+            "Kürbiscremesuppe"
+          ]
+        },
+        {
+          "text": "Linsensuppe",
+          "share": 4,
+          "variants": [
+            "Linseneintopf"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0037",
+      "question": "Nenne einen Cocktail.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Mojito",
+          "share": 22,
+          "variants": [
+            "Mochito"
+          ]
+        },
+        {
+          "text": "Caipirinha",
+          "share": 18,
+          "variants": [
+            "Caipi"
+          ]
+        },
+        {
+          "text": "Aperol Spritz",
+          "share": 13,
+          "variants": [
+            "Aperol",
+            "Spritz"
+          ]
+        },
+        {
+          "text": "Piña Colada",
+          "share": 13,
+          "variants": []
+        },
+        {
+          "text": "Tequila Sunrise",
+          "share": 5,
+          "variants": [
+            "Tequila-Sunrise-Cocktail"
+          ]
+        },
+        {
+          "text": "Long Island",
+          "share": 4,
+          "variants": [
+            "Long Island Iced Tea",
+            "Long Island Ice Tea"
+          ]
+        },
+        {
+          "text": "Swimming Pool",
+          "share": 4,
+          "variants": [
+            "Blauer Cocktail"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0038",
+      "question": "Nenne eine Biersorte.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Pils",
+          "share": 45,
+          "variants": [
+            "Pilsener",
+            "Pilsner"
+          ]
+        },
+        {
+          "text": "Weizen",
+          "share": 20,
+          "variants": [
+            "Weißbier",
+            "Hefeweizen",
+            "Weizenbier"
+          ]
+        },
+        {
+          "text": "Helles",
+          "share": 12,
+          "variants": [
+            "Hell"
+          ]
+        },
+        {
+          "text": "Radler",
+          "share": 8,
+          "variants": [
+            "Alster",
+            "Alsterwasser"
+          ]
+        },
+        {
+          "text": "Export",
+          "share": 5,
+          "variants": [
+            "Exportbier"
+          ]
+        },
+        {
+          "text": "Alt",
+          "share": 4,
+          "variants": [
+            "Altbier"
+          ]
+        },
+        {
+          "text": "Kölsch",
+          "share": 4,
+          "variants": [
+            "Kölschbier"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0039",
+      "question": "Nenne ein alkoholfreies Getränk.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Wasser",
+          "share": 35,
+          "variants": [
+            "Mineralwasser",
+            "Sprudel",
+            "Leitungswasser"
+          ]
+        },
+        {
+          "text": "Cola",
+          "share": 20,
+          "variants": [
+            "Coca-Cola",
+            "Coke",
+            "Pepsi"
+          ]
+        },
+        {
+          "text": "Apfelschorle",
+          "share": 15,
+          "variants": [
+            "Schorle",
+            "Apfelsaftschorle"
+          ]
+        },
+        {
+          "text": "Saft",
+          "share": 10,
+          "variants": [
+            "Orangensaft",
+            "O-Saft",
+            "Fruchtsaft",
+            "Apfelsaft"
+          ]
+        },
+        {
+          "text": "Limo",
+          "share": 8,
+          "variants": [
+            "Limonade",
+            "Fanta",
+            "Sprite"
+          ]
+        },
+        {
+          "text": "Tee",
+          "share": 5,
+          "variants": [
+            "Kräutertee"
+          ]
+        },
+        {
+          "text": "Eistee",
+          "share": 4,
+          "variants": [
+            "Ice Tea",
+            "Pfirsicheistee"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0040",
+      "question": "Nenne eine Kaffeespezialität.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Cappuccino",
+          "share": 35,
+          "variants": [
+            "Cappu",
+            "Capuccino"
+          ]
+        },
+        {
+          "text": "Latte Macchiato",
+          "share": 25,
+          "variants": [
+            "Latte",
+            "Latte Macciato"
+          ]
+        },
+        {
+          "text": "Espresso",
+          "share": 20,
+          "variants": [
+            "Espressi"
+          ]
+        },
+        {
+          "text": "Milchkaffee",
+          "share": 8,
+          "variants": [
+            "Café au Lait"
+          ]
+        },
+        {
+          "text": "Americano",
+          "share": 4,
+          "variants": [
+            "Caffè Americano"
+          ]
+        },
+        {
+          "text": "Flat White",
+          "share": 4,
+          "variants": [
+            "Flat-White-Kaffee"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0041",
+      "question": "Was isst man gern zum Nachmittagskaffee?",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Kuchen",
+          "share": 45,
+          "variants": [
+            "Kuchenstück",
+            "Torte",
+            "Stück Kuchen"
+          ]
+        },
+        {
+          "text": "Kekse",
+          "share": 25,
+          "variants": [
+            "Keks",
+            "Plätzchen",
+            "Cookies"
+          ]
+        },
+        {
+          "text": "Croissant",
+          "share": 8,
+          "variants": [
+            "Hörnchen",
+            "Croissants"
+          ]
+        },
+        {
+          "text": "Schokolade",
+          "share": 8,
+          "variants": [
+            "Schoki",
+            "Praline"
+          ]
+        },
+        {
+          "text": "Muffin",
+          "share": 5,
+          "variants": [
+            "Muffins",
+            "Cupcake"
+          ]
+        },
+        {
+          "text": "Brötchen",
+          "share": 3,
+          "variants": [
+            "Semmel"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0042",
+      "question": "Nenne einen Snack für einen Filmabend.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Chips",
+          "share": 37,
+          "variants": [
+            "Kartoffelchips",
+            "Crisps"
+          ]
+        },
+        {
+          "text": "Popcorn",
+          "share": 32,
+          "variants": [
+            "Puffmais",
+            "Popkorn"
+          ]
+        },
+        {
+          "text": "Nachos",
+          "share": 7,
+          "variants": [
+            "Tortilla Chips",
+            "Nacho Chips"
+          ]
+        },
+        {
+          "text": "Gummibärchen",
+          "share": 6,
+          "variants": [
+            "Gummibären",
+            "Haribo",
+            "Fruchtgummi"
+          ]
+        },
+        {
+          "text": "Flips",
+          "share": 5,
+          "variants": [
+            "Erdnussflips"
+          ]
+        },
+        {
+          "text": "Salzstangen",
+          "share": 4,
+          "variants": [
+            "Salzstangerl",
+            "Salzstangen-Mix"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0043",
+      "question": "Nenne eine Schokoladenmarke.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Milka",
+          "share": 37,
+          "variants": [
+            "Lila Kuh",
+            "Milka-Schoki"
+          ]
+        },
+        {
+          "text": "Ritter Sport",
+          "share": 28,
+          "variants": [
+            "Ritter",
+            "Quadratische Schokolade"
+          ]
+        },
+        {
+          "text": "Lindt",
+          "share": 9,
+          "variants": [
+            "Lindor",
+            "Lindt & Sprüngli"
+          ]
+        },
+        {
+          "text": "Kinder",
+          "share": 6,
+          "variants": [
+            "Kinderschokolade",
+            "Ferrero"
+          ]
+        },
+        {
+          "text": "Toblerone",
+          "share": 5,
+          "variants": [
+            "Toblerone-Schokolade"
+          ]
+        },
+        {
+          "text": "Merci",
+          "share": 4,
+          "variants": [
+            "Merci-Schokolade"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0044",
+      "question": "Nenne einen Schokoriegel.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Snickers",
+          "share": 37,
+          "variants": [
+            "Snickers-Riegel"
+          ]
+        },
+        {
+          "text": "Mars",
+          "share": 20,
+          "variants": [
+            "Marsriegel"
+          ]
+        },
+        {
+          "text": "Twix",
+          "share": 15,
+          "variants": [
+            "Twix-Riegel"
+          ]
+        },
+        {
+          "text": "KitKat",
+          "share": 10,
+          "variants": [
+            "KitKat-Riegel"
+          ]
+        },
+        {
+          "text": "Bounty",
+          "share": 6,
+          "variants": [
+            "Kokosriegel"
+          ]
+        },
+        {
+          "text": "Milky Way",
+          "share": 5,
+          "variants": [
+            "Milky-Way-Riegel"
+          ]
+        },
+        {
+          "text": "Duplo",
+          "share": 3,
+          "variants": [
+            "Duplo-Riegel"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0045",
+      "question": "Bei welchem Restaurant geht man am liebsten essen?",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Italiener",
+          "share": 37,
+          "variants": [
+            "Italienisch",
+            "Pizzeria",
+            "Italienische Küche"
+          ]
+        },
+        {
+          "text": "Grieche",
+          "share": 18,
+          "variants": [
+            "Griechisch",
+            "Griechisches Restaurant"
+          ]
+        },
+        {
+          "text": "Asiate",
+          "share": 11,
+          "variants": [
+            "Chinese",
+            "Chinesisch",
+            "Asiatisch",
+            "Vietnamese"
+          ]
+        },
+        {
+          "text": "Inder",
+          "share": 7,
+          "variants": [
+            "Indisch",
+            "Indisches Restaurant"
+          ]
+        },
+        {
+          "text": "Türke",
+          "share": 6,
+          "variants": [
+            "Türkisch",
+            "Türkisches Restaurant"
+          ]
+        },
+        {
+          "text": "Japaner",
+          "share": 5,
+          "variants": [
+            "Sushi",
+            "Japanisch",
+            "Sushibar"
+          ]
+        },
+        {
+          "text": "Mexikaner",
+          "share": 5,
+          "variants": [
+            "Mexikanisch"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0046",
+      "question": "Was bestellt man beim Griechen?",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Gyros",
+          "share": 50,
+          "variants": [
+            "Gyrosteller",
+            "Gyros mit Pommes"
+          ]
+        },
+        {
+          "text": "Souvlaki",
+          "share": 12,
+          "variants": [
+            "Suflaki",
+            "Spieß"
+          ]
+        },
+        {
+          "text": "Bifteki",
+          "share": 8,
+          "variants": [
+            "Bifteki-Teller"
+          ]
+        },
+        {
+          "text": "Moussaka",
+          "share": 8,
+          "variants": [
+            "Musaka"
+          ]
+        },
+        {
+          "text": "Tzatziki",
+          "share": 8,
+          "variants": [
+            "Zaziki"
+          ]
+        },
+        {
+          "text": "Bauernsalat",
+          "share": 6,
+          "variants": [
+            "Griechischer Salat",
+            "Choriatiki"
+          ]
+        },
+        {
+          "text": "Ouzo",
+          "share": 4,
+          "variants": [
+            "Uzo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0047",
+      "question": "Was bestellt man beim Chinesen?",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Knusprige Ente",
+          "share": 30,
+          "variants": [
+            "Ente",
+            "Peking-Ente",
+            "Kross gebratene Ente"
+          ]
+        },
+        {
+          "text": "Gebratene Nudeln",
+          "share": 25,
+          "variants": [
+            "Bratnudeln",
+            "Mie-Nudeln",
+            "Chow Mein"
+          ]
+        },
+        {
+          "text": "Frühlingsrollen",
+          "share": 15,
+          "variants": [
+            "Frühlingsrolle"
+          ]
+        },
+        {
+          "text": "Hühnchen süß-sauer",
+          "share": 10,
+          "variants": [
+            "Huhn süß-sauer",
+            "Chicken süß-sauer",
+            "Süß-sauer"
+          ]
+        },
+        {
+          "text": "Gebratener Reis",
+          "share": 10,
+          "variants": [
+            "Bratreis",
+            "Nasi Goreng"
+          ]
+        },
+        {
+          "text": "Glückskeks",
+          "share": 4,
+          "variants": [
+            "Glückskekse"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0048",
+      "question": "Was gehört in einen Döner?",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Fleisch",
+          "share": 30,
+          "variants": [
+            "Dönerfleisch",
+            "Kalbfleisch",
+            "Hähnchenfleisch"
+          ]
+        },
+        {
+          "text": "Salat",
+          "share": 20,
+          "variants": [
+            "Grünzeug",
+            "Eisbergsalat"
+          ]
+        },
+        {
+          "text": "Soße",
+          "share": 15,
+          "variants": [
+            "Knoblauchsoße",
+            "Joghurtsoße",
+            "Kräutersoße",
+            "Sauce"
+          ]
+        },
+        {
+          "text": "Zwiebeln",
+          "share": 12,
+          "variants": [
+            "Zwiebel",
+            "Rote Zwiebeln"
+          ]
+        },
+        {
+          "text": "Tomaten",
+          "share": 10,
+          "variants": [
+            "Tomate"
+          ]
+        },
+        {
+          "text": "Scharf",
+          "share": 6,
+          "variants": [
+            "Chili",
+            "Chiliflocken"
+          ]
+        },
+        {
+          "text": "Rotkohl",
+          "share": 4,
+          "variants": [
+            "Rotkraut",
+            "Blaukraut"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0049",
+      "question": "Nenne eine Käsesorte.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Gouda",
+          "share": 35,
+          "variants": [
+            "Goudakäse",
+            "Holländer"
+          ]
+        },
+        {
+          "text": "Emmentaler",
+          "share": 15,
+          "variants": [
+            "Schweizer Käse"
+          ]
+        },
+        {
+          "text": "Camembert",
+          "share": 12,
+          "variants": [
+            "Camembert-Käse"
+          ]
+        },
+        {
+          "text": "Mozzarella",
+          "share": 10,
+          "variants": [
+            "Mozarella",
+            "Büffelmozzarella"
+          ]
+        },
+        {
+          "text": "Brie",
+          "share": 8,
+          "variants": [
+            "Briekäse"
+          ]
+        },
+        {
+          "text": "Feta",
+          "share": 8,
+          "variants": [
+            "Schafskäse",
+            "Hirtenkäse"
+          ]
+        },
+        {
+          "text": "Parmesan",
+          "share": 6,
+          "variants": [
+            "Parmigiano",
+            "Grana Padano"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0050",
+      "question": "Nenne eine Wurstsorte.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Salami",
+          "share": 22,
+          "variants": [
+            "Salamiwurst"
+          ]
+        },
+        {
+          "text": "Leberwurst",
+          "share": 11,
+          "variants": [
+            "Leberwurscht"
+          ]
+        },
+        {
+          "text": "Bratwurst",
+          "share": 11,
+          "variants": [
+            "Rostbratwurst"
+          ]
+        },
+        {
+          "text": "Wiener",
+          "share": 9,
+          "variants": [
+            "Wienerle",
+            "Wiener Würstchen",
+            "Frankfurter",
+            "Würstchen"
+          ]
+        },
+        {
+          "text": "Fleischwurst",
+          "share": 6,
+          "variants": [
+            "Lyoner"
+          ]
+        },
+        {
+          "text": "Weißwurst",
+          "share": 4,
+          "variants": [
+            "Weißwürste"
+          ]
+        },
+        {
+          "text": "Bierschinken",
+          "share": 3,
+          "variants": [
+            "Schinkenwurst"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0051",
+      "question": "Nenne ein Gericht mit Kartoffeln.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Pommes",
+          "share": 22,
+          "variants": [
+            "Pommes frites",
+            "Fritten"
+          ]
+        },
+        {
+          "text": "Kartoffelbrei",
+          "share": 15,
+          "variants": [
+            "Püree",
+            "Kartoffelpüree",
+            "Stampf"
+          ]
+        },
+        {
+          "text": "Bratkartoffeln",
+          "share": 11,
+          "variants": [
+            "Röstkartoffeln"
+          ]
+        },
+        {
+          "text": "Kartoffelsalat",
+          "share": 9,
+          "variants": [
+            "Kartoffelsalate"
+          ]
+        },
+        {
+          "text": "Kartoffelpuffer",
+          "share": 7,
+          "variants": [
+            "Reibekuchen",
+            "Reiberdatschi",
+            "Kartoffelpfannkuchen"
+          ]
+        },
+        {
+          "text": "Gratin",
+          "share": 4,
+          "variants": [
+            "Kartoffelgratin"
+          ]
+        },
+        {
+          "text": "Ofenkartoffel",
+          "share": 3,
+          "variants": [
+            "Baked Potato",
+            "Folienkartoffel"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0052",
+      "question": "Nenne ein Gericht, das man aus Resten macht.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Bratkartoffeln",
+          "share": 30,
+          "variants": [
+            "Röstkartoffeln"
+          ]
+        },
+        {
+          "text": "Auflauf",
+          "share": 20,
+          "variants": [
+            "Nudelauflauf",
+            "Resteauflauf"
+          ]
+        },
+        {
+          "text": "Eintopf",
+          "share": 12,
+          "variants": [
+            "Suppe",
+            "Resteeintopf"
+          ]
+        },
+        {
+          "text": "Armer Ritter",
+          "share": 10,
+          "variants": [
+            "Arme Ritter",
+            "French Toast"
+          ]
+        },
+        {
+          "text": "Bratreis",
+          "share": 8,
+          "variants": [
+            "Gebratener Reis"
+          ]
+        },
+        {
+          "text": "Semmelknödel",
+          "share": 6,
+          "variants": [
+            "Knödel",
+            "Brotknödel"
+          ]
+        },
+        {
+          "text": "Omelett",
+          "share": 4,
+          "variants": [
+            "Frittata"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0053",
+      "question": "Was gehört zu Ostern auf den Tisch?",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Ostereier",
+          "share": 37,
+          "variants": [
+            "Eier",
+            "Gefärbte Eier",
+            "Bunte Eier"
+          ]
+        },
+        {
+          "text": "Lamm",
+          "share": 18,
+          "variants": [
+            "Lammbraten",
+            "Lammkeule"
+          ]
+        },
+        {
+          "text": "Schokohase",
+          "share": 14,
+          "variants": [
+            "Osterhase",
+            "Schokoladenhase",
+            "Goldhase"
+          ]
+        },
+        {
+          "text": "Osterzopf",
+          "share": 9,
+          "variants": [
+            "Hefezopf",
+            "Zopf"
+          ]
+        },
+        {
+          "text": "Osterlamm",
+          "share": 5,
+          "variants": [
+            "Lammkuchen",
+            "Gebackenes Lamm"
+          ]
+        },
+        {
+          "text": "Fisch",
+          "share": 4,
+          "variants": [
+            "Karfreitagsfisch"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0054",
+      "question": "Was macht man an Ostern?",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Eier suchen",
+          "share": 45,
+          "variants": [
+            "Ostereier suchen",
+            "Eiersuche",
+            "Ostereiersuche"
+          ]
+        },
+        {
+          "text": "Eier bemalen",
+          "share": 25,
+          "variants": [
+            "Eier färben",
+            "Ostereier anmalen",
+            "Eier anmalen"
+          ]
+        },
+        {
+          "text": "Familie besuchen",
+          "share": 10,
+          "variants": [
+            "Familienbesuch",
+            "Verwandte"
+          ]
+        },
+        {
+          "text": "Osterfeuer",
+          "share": 8,
+          "variants": [
+            "Feuer"
+          ]
+        },
+        {
+          "text": "Kirche",
+          "share": 5,
+          "variants": [
+            "Gottesdienst",
+            "Ostermesse"
+          ]
+        },
+        {
+          "text": "Osterbrunch",
+          "share": 4,
+          "variants": [
+            "Brunch",
+            "Frühstück"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0055",
+      "question": "Nenne eine Weihnachtstradition.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Baum schmücken",
+          "share": 30,
+          "variants": [
+            "Weihnachtsbaum schmücken",
+            "Tannenbaum",
+            "Christbaum schmücken"
+          ]
+        },
+        {
+          "text": "Bescherung",
+          "share": 25,
+          "variants": [
+            "Geschenke auspacken",
+            "Geschenke",
+            "Schenken"
+          ]
+        },
+        {
+          "text": "Kirche",
+          "share": 12,
+          "variants": [
+            "Christmette",
+            "Gottesdienst",
+            "Krippenspiel"
+          ]
+        },
+        {
+          "text": "Plätzchen backen",
+          "share": 12,
+          "variants": [
+            "Backen",
+            "Kekse backen"
+          ]
+        },
+        {
+          "text": "Weihnachtslieder singen",
+          "share": 8,
+          "variants": [
+            "Singen",
+            "Lieder",
+            "Weihnachtslieder"
+          ]
+        },
+        {
+          "text": "Adventskalender",
+          "share": 5,
+          "variants": [
+            "Türchen öffnen"
+          ]
+        },
+        {
+          "text": "Gans essen",
+          "share": 4,
+          "variants": [
+            "Weihnachtsgans",
+            "Gänsebraten"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0056",
+      "question": "Was steckt in einem Adventskalender?",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Schokolade",
+          "share": 60,
+          "variants": [
+            "Schokostückchen",
+            "Schoki",
+            "Pralinen"
+          ]
+        },
+        {
+          "text": "Spielzeug",
+          "share": 12,
+          "variants": [
+            "Playmobil",
+            "Lego",
+            "Figuren"
+          ]
+        },
+        {
+          "text": "Kosmetik",
+          "share": 8,
+          "variants": [
+            "Beauty",
+            "Pflegeprodukte",
+            "Lippenstift"
+          ]
+        },
+        {
+          "text": "Tee",
+          "share": 6,
+          "variants": [
+            "Teebeutel"
+          ]
+        },
+        {
+          "text": "Süßigkeiten",
+          "share": 5,
+          "variants": [
+            "Bonbons",
+            "Gummibärchen"
+          ]
+        },
+        {
+          "text": "Bier",
+          "share": 5,
+          "variants": [
+            "Bierdosen",
+            "Craft Beer"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0057",
+      "question": "Nenne eine Zutat für Glühwein.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Rotwein",
+          "share": 30,
+          "variants": [
+            "Wein",
+            "Trockener Rotwein"
+          ]
+        },
+        {
+          "text": "Zimt",
+          "share": 25,
+          "variants": [
+            "Zimtstange",
+            "Zimtstangen"
+          ]
+        },
+        {
+          "text": "Nelken",
+          "share": 15,
+          "variants": [
+            "Gewürznelken"
+          ]
+        },
+        {
+          "text": "Orangen",
+          "share": 10,
+          "variants": [
+            "Orange",
+            "Orangenscheiben"
+          ]
+        },
+        {
+          "text": "Zucker",
+          "share": 6,
+          "variants": [
+            "Kandiszucker"
+          ]
+        },
+        {
+          "text": "Sternanis",
+          "share": 5,
+          "variants": [
+            "Anis"
+          ]
+        },
+        {
+          "text": "Rum",
+          "share": 3,
+          "variants": [
+            "Schuss Rum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0058",
+      "question": "Was steht auf einem Partybuffet?",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Nudelsalat",
+          "share": 22,
+          "variants": [
+            "Nudelsalate"
+          ]
+        },
+        {
+          "text": "Frikadellen",
+          "share": 13,
+          "variants": [
+            "Buletten",
+            "Fleischpflanzerl",
+            "Fleischküchle"
+          ]
+        },
+        {
+          "text": "Käsespieße",
+          "share": 11,
+          "variants": [
+            "Käsehäppchen",
+            "Spießchen",
+            "Käse-Trauben-Spieße"
+          ]
+        },
+        {
+          "text": "Baguette",
+          "share": 9,
+          "variants": [
+            "Brot",
+            "Weißbrot"
+          ]
+        },
+        {
+          "text": "Kartoffelsalat",
+          "share": 9,
+          "variants": [
+            "Kartoffelsalate"
+          ]
+        },
+        {
+          "text": "Würstchen",
+          "share": 9,
+          "variants": [
+            "Wiener",
+            "Mini-Würstchen"
+          ]
+        },
+        {
+          "text": "Mettigel",
+          "share": 4,
+          "variants": [
+            "Mettbrötchen",
+            "Mett"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0059",
+      "question": "Was kauft man für eine Party ein?",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Getränke",
+          "share": 35,
+          "variants": [
+            "Bier",
+            "Alkohol",
+            "Drinks"
+          ]
+        },
+        {
+          "text": "Chips",
+          "share": 20,
+          "variants": [
+            "Knabberzeug",
+            "Snacks"
+          ]
+        },
+        {
+          "text": "Pappteller",
+          "share": 10,
+          "variants": [
+            "Einweggeschirr",
+            "Plastikbecher",
+            "Becher"
+          ]
+        },
+        {
+          "text": "Luftballons",
+          "share": 10,
+          "variants": [
+            "Ballons"
+          ]
+        },
+        {
+          "text": "Eiswürfel",
+          "share": 8,
+          "variants": [
+            "Crushed Ice",
+            "Eis"
+          ]
+        },
+        {
+          "text": "Grillfleisch",
+          "share": 6,
+          "variants": [
+            "Fleisch",
+            "Würstchen"
+          ]
+        },
+        {
+          "text": "Deko",
+          "share": 5,
+          "variants": [
+            "Dekoration",
+            "Girlanden"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0060",
+      "question": "Nenne einen Anlass für eine Feier.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Geburtstag",
+          "share": 55,
+          "variants": [
+            "Bday",
+            "Geburtstagsfeier",
+            "Wiegenfest"
+          ]
+        },
+        {
+          "text": "Hochzeit",
+          "share": 12,
+          "variants": [
+            "Heiraten"
+          ]
+        },
+        {
+          "text": "Silvester",
+          "share": 8,
+          "variants": [
+            "Neujahr",
+            "Jahreswechsel"
+          ]
+        },
+        {
+          "text": "Einweihung",
+          "share": 8,
+          "variants": [
+            "Einzug",
+            "Housewarming",
+            "Einweihungsparty"
+          ]
+        },
+        {
+          "text": "Abschluss",
+          "share": 8,
+          "variants": [
+            "Prüfung bestanden",
+            "Abitur",
+            "Abi"
+          ]
+        },
+        {
+          "text": "Jubiläum",
+          "share": 4,
+          "variants": [
+            "Firmenjubiläum"
+          ]
+        },
+        {
+          "text": "Beförderung",
+          "share": 3,
+          "variants": [
+            "Neuer Job"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0061",
+      "question": "Was passiert auf fast jeder Hochzeit?",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Brautstrauß werfen",
+          "share": 22,
+          "variants": [
+            "Brautstrauß",
+            "Strauß werfen"
+          ]
+        },
+        {
+          "text": "Ja-Wort",
+          "share": 18,
+          "variants": [
+            "Ja sagen",
+            "Trauung"
+          ]
+        },
+        {
+          "text": "Hochzeitstanz",
+          "share": 13,
+          "variants": [
+            "Eröffnungstanz",
+            "Tanzen",
+            "Erster Tanz"
+          ]
+        },
+        {
+          "text": "Torte anschneiden",
+          "share": 11,
+          "variants": [
+            "Hochzeitstorte",
+            "Torte"
+          ]
+        },
+        {
+          "text": "Reden",
+          "share": 7,
+          "variants": [
+            "Rede",
+            "Ansprache"
+          ]
+        },
+        {
+          "text": "Kuss",
+          "share": 7,
+          "variants": [
+            "Küssen",
+            "Hochzeitskuss"
+          ]
+        },
+        {
+          "text": "Brautentführung",
+          "share": 4,
+          "variants": [
+            "Entführung"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0062",
+      "question": "Was kann auf einer Hochzeit schiefgehen?",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Regen",
+          "share": 22,
+          "variants": [
+            "Schlechtes Wetter",
+            "Unwetter"
+          ]
+        },
+        {
+          "text": "Betrunkene Gäste",
+          "share": 18,
+          "variants": [
+            "Betrunken",
+            "Besoffen",
+            "Onkel betrunken"
+          ]
+        },
+        {
+          "text": "Ringe vergessen",
+          "share": 13,
+          "variants": [
+            "Ringe",
+            "Ring weg",
+            "Ring verloren"
+          ]
+        },
+        {
+          "text": "Fleck aufs Kleid",
+          "share": 9,
+          "variants": [
+            "Kleid",
+            "Rotweinfleck",
+            "Kleid kaputt"
+          ]
+        },
+        {
+          "text": "Braut zu spät",
+          "share": 7,
+          "variants": [
+            "Verspätung",
+            "Zu spät"
+          ]
+        },
+        {
+          "text": "Torte fällt",
+          "share": 7,
+          "variants": [
+            "Torte runtergefallen",
+            "Torte kaputt"
+          ]
+        },
+        {
+          "text": "Peinliche Rede",
+          "share": 4,
+          "variants": [
+            "Blamage",
+            "Rede peinlich"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0064",
+      "question": "Was verbindet man mit dem Oktoberfest?",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Bier",
+          "share": 37,
+          "variants": [
+            "Maß",
+            "Maß Bier",
+            "Wiesnbier"
+          ]
+        },
+        {
+          "text": "Dirndl",
+          "share": 18,
+          "variants": [
+            "Dirndln"
+          ]
+        },
+        {
+          "text": "Lederhose",
+          "share": 11,
+          "variants": [
+            "Lederhosen",
+            "Krachlederne"
+          ]
+        },
+        {
+          "text": "Bierzelt",
+          "share": 9,
+          "variants": [
+            "Zelt",
+            "Festzelt"
+          ]
+        },
+        {
+          "text": "Fahrgeschäfte",
+          "share": 6,
+          "variants": [
+            "Karussell",
+            "Achterbahn",
+            "Riesenrad"
+          ]
+        },
+        {
+          "text": "Brezel",
+          "share": 5,
+          "variants": [
+            "Brezn",
+            "Breze"
+          ]
+        },
+        {
+          "text": "Hendl",
+          "share": 4,
+          "variants": [
+            "Brathendl",
+            "Hähnchen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0065",
+      "question": "Nenne ein Motto für eine Mottoparty.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "80er",
+          "share": 22,
+          "variants": [
+            "80er Jahre",
+            "Achtziger"
+          ]
+        },
+        {
+          "text": "Bad Taste",
+          "share": 15,
+          "variants": [
+            "Bad-Taste-Party",
+            "Geschmacklos"
+          ]
+        },
+        {
+          "text": "Hawaii",
+          "share": 12,
+          "variants": [
+            "Hawaii-Party",
+            "Strandparty",
+            "Beach"
+          ]
+        },
+        {
+          "text": "Halloween",
+          "share": 10,
+          "variants": [
+            "Grusel",
+            "Horror"
+          ]
+        },
+        {
+          "text": "90er",
+          "share": 10,
+          "variants": [
+            "90er Jahre",
+            "Neunziger"
+          ]
+        },
+        {
+          "text": "Western",
+          "share": 8,
+          "variants": [
+            "Cowboys",
+            "Wilder Westen"
+          ]
+        },
+        {
+          "text": "Pyjama",
+          "share": 6,
+          "variants": [
+            "Schlafanzug",
+            "Pyjamaparty"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0066",
+      "question": "Was ruft man an Karneval?",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Helau",
+          "share": 45,
+          "variants": [
+            "Mainz Helau",
+            "Düsseldorf Helau"
+          ]
+        },
+        {
+          "text": "Alaaf",
+          "share": 35,
+          "variants": [
+            "Kölle Alaaf"
+          ]
+        },
+        {
+          "text": "Narri Narro",
+          "share": 8,
+          "variants": [
+            "Narri",
+            "Narro"
+          ]
+        },
+        {
+          "text": "Kamelle",
+          "share": 7,
+          "variants": [
+            "Kamelle Kamelle",
+            "Bonbons"
+          ]
+        },
+        {
+          "text": "Ahoi",
+          "share": 4,
+          "variants": [
+            "Ahoi Ahoi"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0067",
+      "question": "Was gehört in einen Burger?",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Fleisch",
+          "share": 35,
+          "variants": [
+            "Patty",
+            "Hackfleisch",
+            "Rindfleisch"
+          ]
+        },
+        {
+          "text": "Käse",
+          "share": 20,
+          "variants": [
+            "Cheddar",
+            "Käsescheibe"
+          ]
+        },
+        {
+          "text": "Salat",
+          "share": 15,
+          "variants": [
+            "Eisbergsalat"
+          ]
+        },
+        {
+          "text": "Tomate",
+          "share": 10,
+          "variants": [
+            "Tomaten"
+          ]
+        },
+        {
+          "text": "Zwiebeln",
+          "share": 8,
+          "variants": [
+            "Zwiebel",
+            "Röstzwiebeln"
+          ]
+        },
+        {
+          "text": "Gurke",
+          "share": 5,
+          "variants": [
+            "Gurken",
+            "Essiggurke"
+          ]
+        },
+        {
+          "text": "Bacon",
+          "share": 4,
+          "variants": [
+            "Speck"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0068",
+      "question": "Was kommt beim Raclette ins Pfännchen?",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Käse",
+          "share": 37,
+          "variants": [
+            "Raclettekäse",
+            "Käsescheiben"
+          ]
+        },
+        {
+          "text": "Kartoffeln",
+          "share": 18,
+          "variants": [
+            "Pellkartoffeln",
+            "Kartoffel"
+          ]
+        },
+        {
+          "text": "Schinken",
+          "share": 9,
+          "variants": [
+            "Kochschinken",
+            "Speck"
+          ]
+        },
+        {
+          "text": "Pilze",
+          "share": 7,
+          "variants": [
+            "Champignons"
+          ]
+        },
+        {
+          "text": "Paprika",
+          "share": 6,
+          "variants": [
+            "Paprikaschote"
+          ]
+        },
+        {
+          "text": "Mais",
+          "share": 5,
+          "variants": [
+            "Maiskörner"
+          ]
+        },
+        {
+          "text": "Zwiebeln",
+          "share": 5,
+          "variants": [
+            "Zwiebel"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0069",
+      "question": "Was taucht man beim Fondue ein?",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Fleisch",
+          "share": 37,
+          "variants": [
+            "Rindfleisch",
+            "Filet",
+            "Fleischstücke"
+          ]
+        },
+        {
+          "text": "Brot",
+          "share": 28,
+          "variants": [
+            "Weißbrot",
+            "Baguette",
+            "Brotwürfel"
+          ]
+        },
+        {
+          "text": "Gemüse",
+          "share": 7,
+          "variants": [
+            "Brokkoli",
+            "Champignons"
+          ]
+        },
+        {
+          "text": "Obst",
+          "share": 7,
+          "variants": [
+            "Erdbeeren",
+            "Bananen",
+            "Früchte"
+          ]
+        },
+        {
+          "text": "Garnelen",
+          "share": 6,
+          "variants": [
+            "Shrimps",
+            "Scampi"
+          ]
+        },
+        {
+          "text": "Kartoffeln",
+          "share": 4,
+          "variants": [
+            "Kartöffelchen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0070",
+      "question": "Womit stößt man um Mitternacht an?",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Sekt",
+          "share": 50,
+          "variants": [
+            "Prosecco",
+            "Crémant",
+            "Schaumwein"
+          ]
+        },
+        {
+          "text": "Champagner",
+          "share": 20,
+          "variants": [
+            "Moët",
+            "Champus"
+          ]
+        },
+        {
+          "text": "Bier",
+          "share": 10,
+          "variants": [
+            "Pils",
+            "Helles"
+          ]
+        },
+        {
+          "text": "Wein",
+          "share": 8,
+          "variants": [
+            "Rotwein",
+            "Weißwein"
+          ]
+        },
+        {
+          "text": "Schnaps",
+          "share": 6,
+          "variants": [
+            "Kurzer",
+            "Shot"
+          ]
+        },
+        {
+          "text": "Kindersekt",
+          "share": 3,
+          "variants": [
+            "Kinderchampagner"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0071",
+      "question": "Was isst man an einem Kindergeburtstag?",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Kuchen",
+          "share": 30,
+          "variants": [
+            "Geburtstagskuchen",
+            "Torte"
+          ]
+        },
+        {
+          "text": "Pommes",
+          "share": 15,
+          "variants": [
+            "Fritten"
+          ]
+        },
+        {
+          "text": "Würstchen",
+          "share": 12,
+          "variants": [
+            "Wiener",
+            "Würstchen im Schlafrock"
+          ]
+        },
+        {
+          "text": "Pizza",
+          "share": 12,
+          "variants": [
+            "Pizzen"
+          ]
+        },
+        {
+          "text": "Muffins",
+          "share": 10,
+          "variants": [
+            "Muffin",
+            "Cupcakes"
+          ]
+        },
+        {
+          "text": "Süßigkeiten",
+          "share": 8,
+          "variants": [
+            "Süßes",
+            "Gummibärchen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0072",
+      "question": "Was macht man an Halloween?",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Süßes sammeln",
+          "share": 37,
+          "variants": [
+            "Süßes oder Saures",
+            "Trick or Treat",
+            "Von Tür zu Tür",
+            "Klingeln"
+          ]
+        },
+        {
+          "text": "Verkleiden",
+          "share": 28,
+          "variants": [
+            "Kostüm",
+            "Kostümieren",
+            "Verkleidung"
+          ]
+        },
+        {
+          "text": "Kürbis schnitzen",
+          "share": 14,
+          "variants": [
+            "Kürbis aushöhlen",
+            "Kürbis",
+            "Kürbisse schnitzen"
+          ]
+        },
+        {
+          "text": "Gruselfilme schauen",
+          "share": 6,
+          "variants": [
+            "Horrorfilm",
+            "Gruselfilm",
+            "Horrorfilme"
+          ]
+        },
+        {
+          "text": "Party",
+          "share": 5,
+          "variants": [
+            "Halloweenparty",
+            "Feiern"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0073",
+      "question": "Was kocht Oma zum Sonntagsessen?",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Braten",
+          "share": 35,
+          "variants": [
+            "Schweinebraten",
+            "Sonntagsbraten",
+            "Rinderbraten",
+            "Sauerbraten"
+          ]
+        },
+        {
+          "text": "Rouladen",
+          "share": 20,
+          "variants": [
+            "Rinderrouladen",
+            "Roulade"
+          ]
+        },
+        {
+          "text": "Klöße",
+          "share": 10,
+          "variants": [
+            "Knödel",
+            "Kartoffelklöße"
+          ]
+        },
+        {
+          "text": "Schnitzel",
+          "share": 10,
+          "variants": [
+            "Jägerschnitzel"
+          ]
+        },
+        {
+          "text": "Hühnerfrikassee",
+          "share": 6,
+          "variants": [
+            "Frikassee"
+          ]
+        },
+        {
+          "text": "Rotkohl",
+          "share": 5,
+          "variants": [
+            "Blaukraut",
+            "Rotkraut"
+          ]
+        },
+        {
+          "text": "Kuchen",
+          "share": 5,
+          "variants": [
+            "Sonntagskuchen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0074",
+      "question": "Nenne ein heißes Getränk.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Tee",
+          "share": 35,
+          "variants": [
+            "Früchtetee",
+            "Kräutertee",
+            "Schwarztee",
+            "Grüntee"
+          ]
+        },
+        {
+          "text": "Kaffee",
+          "share": 30,
+          "variants": [
+            "Käffchen",
+            "Filterkaffee"
+          ]
+        },
+        {
+          "text": "Kakao",
+          "share": 15,
+          "variants": [
+            "Heiße Schokolade",
+            "Trinkschokolade"
+          ]
+        },
+        {
+          "text": "Glühwein",
+          "share": 12,
+          "variants": [
+            "Punsch"
+          ]
+        },
+        {
+          "text": "Heiße Zitrone",
+          "share": 3,
+          "variants": [
+            "Zitrone"
+          ]
+        },
+        {
+          "text": "Grog",
+          "share": 3,
+          "variants": [
+            "Rumgrog"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0075",
+      "question": "Nenne eine Obstsorte, die man im Sommer isst.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Erdbeeren",
+          "share": 35,
+          "variants": [
+            "Erdbeere"
+          ]
+        },
+        {
+          "text": "Wassermelone",
+          "share": 25,
+          "variants": [
+            "Melone",
+            "Melonen"
+          ]
+        },
+        {
+          "text": "Kirschen",
+          "share": 15,
+          "variants": [
+            "Kirsche"
+          ]
+        },
+        {
+          "text": "Pfirsich",
+          "share": 8,
+          "variants": [
+            "Pfirsiche",
+            "Nektarine"
+          ]
+        },
+        {
+          "text": "Himbeeren",
+          "share": 6,
+          "variants": [
+            "Himbeere"
+          ]
+        },
+        {
+          "text": "Aprikosen",
+          "share": 5,
+          "variants": [
+            "Aprikose",
+            "Marille"
+          ]
+        },
+        {
+          "text": "Heidelbeeren",
+          "share": 4,
+          "variants": [
+            "Blaubeeren",
+            "Heidelbeere"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0076",
+      "question": "Nenne ein Gericht aus Italien.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Pizza",
+          "share": 45,
+          "variants": [
+            "Pizzen",
+            "Pizza Margherita"
+          ]
+        },
+        {
+          "text": "Pasta",
+          "share": 20,
+          "variants": [
+            "Nudeln",
+            "Spaghetti"
+          ]
+        },
+        {
+          "text": "Lasagne",
+          "share": 15,
+          "variants": [
+            "Lasagna"
+          ]
+        },
+        {
+          "text": "Risotto",
+          "share": 8,
+          "variants": [
+            "Pilzrisotto"
+          ]
+        },
+        {
+          "text": "Tiramisu",
+          "share": 5,
+          "variants": []
+        },
+        {
+          "text": "Antipasti",
+          "share": 3,
+          "variants": [
+            "Vorspeisenteller",
+            "Antipasto"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0077",
+      "question": "Nenne ein Dessert.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Tiramisu",
+          "share": 22,
+          "variants": []
+        },
+        {
+          "text": "Mousse au Chocolat",
+          "share": 18,
+          "variants": [
+            "Mousse",
+            "Schokomousse",
+            "Schokoladenmousse"
+          ]
+        },
+        {
+          "text": "Pudding",
+          "share": 13,
+          "variants": [
+            "Vanillepudding",
+            "Schokopudding"
+          ]
+        },
+        {
+          "text": "Eis",
+          "share": 11,
+          "variants": [
+            "Eiscreme",
+            "Eisbecher"
+          ]
+        },
+        {
+          "text": "Panna Cotta",
+          "share": 7,
+          "variants": [
+            "Pannacotta-Dessert"
+          ]
+        },
+        {
+          "text": "Rote Grütze",
+          "share": 5,
+          "variants": [
+            "Grütze"
+          ]
+        },
+        {
+          "text": "Crème brûlée",
+          "share": 4,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0078",
+      "question": "Nenne ein Gericht, das jeder kochen kann.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Spaghetti",
+          "share": 30,
+          "variants": [
+            "Nudeln",
+            "Nudeln mit Soße",
+            "Spaghetti mit Tomatensoße"
+          ]
+        },
+        {
+          "text": "Spiegelei",
+          "share": 20,
+          "variants": [
+            "Spiegeleier",
+            "Setzei",
+            "Ochsenauge"
+          ]
+        },
+        {
+          "text": "Rührei",
+          "share": 12,
+          "variants": [
+            "Rühreier"
+          ]
+        },
+        {
+          "text": "Pfannkuchen",
+          "share": 10,
+          "variants": [
+            "Eierkuchen",
+            "Crêpes"
+          ]
+        },
+        {
+          "text": "Tiefkühlpizza",
+          "share": 10,
+          "variants": [
+            "Pizza",
+            "Fertigpizza"
+          ]
+        },
+        {
+          "text": "Toast",
+          "share": 6,
+          "variants": [
+            "Toast Hawaii",
+            "Sandwich"
+          ]
+        },
+        {
+          "text": "Fertigsuppe",
+          "share": 5,
+          "variants": [
+            "Tütensuppe",
+            "Dosensuppe"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0079",
+      "question": "Nenne ein Küchenutensil.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Kochlöffel",
+          "share": 22,
+          "variants": [
+            "Rührlöffel",
+            "Holzlöffel"
+          ]
+        },
+        {
+          "text": "Schneebesen",
+          "share": 13,
+          "variants": [
+            "Rührbesen",
+            "Quirl"
+          ]
+        },
+        {
+          "text": "Messer",
+          "share": 13,
+          "variants": [
+            "Küchenmesser",
+            "Kochmesser"
+          ]
+        },
+        {
+          "text": "Pfanne",
+          "share": 11,
+          "variants": [
+            "Bratpfanne"
+          ]
+        },
+        {
+          "text": "Topf",
+          "share": 9,
+          "variants": [
+            "Kochtopf",
+            "Töpfe"
+          ]
+        },
+        {
+          "text": "Schneidebrett",
+          "share": 7,
+          "variants": [
+            "Brettchen",
+            "Brett"
+          ]
+        },
+        {
+          "text": "Pfannenwender",
+          "share": 5,
+          "variants": [
+            "Wender",
+            "Bratenwender"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0080",
+      "question": "Was kauft man beim Bäcker?",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Brötchen",
+          "share": 50,
+          "variants": [
+            "Semmel",
+            "Schrippe",
+            "Weckle",
+            "Rundstück",
+            "Wecken"
+          ]
+        },
+        {
+          "text": "Brot",
+          "share": 20,
+          "variants": [
+            "Brotlaib",
+            "Laib"
+          ]
+        },
+        {
+          "text": "Brezel",
+          "share": 10,
+          "variants": [
+            "Breze",
+            "Brezn",
+            "Laugenbrezel"
+          ]
+        },
+        {
+          "text": "Kuchen",
+          "share": 8,
+          "variants": [
+            "Kuchenstück",
+            "Torte"
+          ]
+        },
+        {
+          "text": "Croissant",
+          "share": 5,
+          "variants": [
+            "Croissants",
+            "Hörnchen"
+          ]
+        },
+        {
+          "text": "Berliner",
+          "share": 4,
+          "variants": [
+            "Krapfen",
+            "Kreppel",
+            "Pfannkuchen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0081",
+      "question": "Nenne ein Gericht mit Reis.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Milchreis",
+          "share": 22,
+          "variants": [
+            "Reisbrei",
+            "Milchreis mit Zimt"
+          ]
+        },
+        {
+          "text": "Risotto",
+          "share": 11,
+          "variants": [
+            "Pilzrisotto"
+          ]
+        },
+        {
+          "text": "Sushi",
+          "share": 11,
+          "variants": [
+            "Maki"
+          ]
+        },
+        {
+          "text": "Curry",
+          "share": 9,
+          "variants": [
+            "Hühnercurry",
+            "Reis mit Curry"
+          ]
+        },
+        {
+          "text": "Paella",
+          "share": 7,
+          "variants": [
+            "Paella valenciana"
+          ]
+        },
+        {
+          "text": "Gebratener Reis",
+          "share": 6,
+          "variants": [
+            "Bratreis",
+            "Nasi Goreng"
+          ]
+        },
+        {
+          "text": "Reispfanne",
+          "share": 3,
+          "variants": [
+            "Reis-Gemüse-Pfanne"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0082",
+      "question": "Nenne eine Frucht, die man schälen muss.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Banane",
+          "share": 50,
+          "variants": [
+            "Bananen"
+          ]
+        },
+        {
+          "text": "Orange",
+          "share": 20,
+          "variants": [
+            "Apfelsine",
+            "Orangen"
+          ]
+        },
+        {
+          "text": "Mandarine",
+          "share": 10,
+          "variants": [
+            "Clementine",
+            "Mandarinen"
+          ]
+        },
+        {
+          "text": "Ananas",
+          "share": 8,
+          "variants": [
+            "Ananasse"
+          ]
+        },
+        {
+          "text": "Melone",
+          "share": 5,
+          "variants": [
+            "Wassermelone",
+            "Honigmelone"
+          ]
+        },
+        {
+          "text": "Kiwi",
+          "share": 4,
+          "variants": [
+            "Kiwis"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0083",
+      "question": "Nenne ein Gericht, das man mit Stäbchen isst.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Sushi",
+          "share": 60,
+          "variants": [
+            "Maki",
+            "Nigiri"
+          ]
+        },
+        {
+          "text": "Nudeln",
+          "share": 15,
+          "variants": [
+            "Gebratene Nudeln",
+            "Ramen",
+            "Mie-Nudeln"
+          ]
+        },
+        {
+          "text": "Reis",
+          "share": 12,
+          "variants": [
+            "Gebratener Reis"
+          ]
+        },
+        {
+          "text": "Dim Sum",
+          "share": 5,
+          "variants": [
+            "Dumplings",
+            "Teigtaschen",
+            "Gyoza"
+          ]
+        },
+        {
+          "text": "Gemüse",
+          "share": 3,
+          "variants": [
+            "Wokgemüse"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0084",
+      "question": "Was schenkt man zum Valentinstag?",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Rosen",
+          "share": 45,
+          "variants": [
+            "Rose",
+            "Rote Rosen",
+            "Blumen"
+          ]
+        },
+        {
+          "text": "Pralinen",
+          "share": 25,
+          "variants": [
+            "Schokolade",
+            "Herzpralinen",
+            "Konfekt"
+          ]
+        },
+        {
+          "text": "Schmuck",
+          "share": 8,
+          "variants": [
+            "Kette",
+            "Ring",
+            "Armband"
+          ]
+        },
+        {
+          "text": "Karte",
+          "share": 6,
+          "variants": [
+            "Liebesbrief",
+            "Valentinskarte"
+          ]
+        },
+        {
+          "text": "Essen gehen",
+          "share": 6,
+          "variants": [
+            "Restaurant",
+            "Dinner",
+            "Candle-Light-Dinner"
+          ]
+        },
+        {
+          "text": "Parfüm",
+          "share": 4,
+          "variants": [
+            "Parfum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0085",
+      "question": "Was bestellt man, wenn man keine Lust zu kochen hat?",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Pizza",
+          "share": 55,
+          "variants": [
+            "Pizzen",
+            "Pizzaservice",
+            "Lieferpizza"
+          ]
+        },
+        {
+          "text": "Döner",
+          "share": 12,
+          "variants": [
+            "Dönerbox",
+            "Dürüm"
+          ]
+        },
+        {
+          "text": "Sushi",
+          "share": 10,
+          "variants": [
+            "Maki"
+          ]
+        },
+        {
+          "text": "Chinesisch",
+          "share": 8,
+          "variants": [
+            "Chinese",
+            "Asiatisch",
+            "Asia-Box"
+          ]
+        },
+        {
+          "text": "Burger",
+          "share": 8,
+          "variants": [
+            "Hamburger"
+          ]
+        },
+        {
+          "text": "Indisch",
+          "share": 3,
+          "variants": [
+            "Curry",
+            "Inder"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0086",
+      "question": "Nenne einen Mitternachtssnack.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Chips",
+          "share": 20,
+          "variants": [
+            "Kartoffelchips"
+          ]
+        },
+        {
+          "text": "Reste",
+          "share": 15,
+          "variants": [
+            "Essensreste",
+            "Pizza von gestern"
+          ]
+        },
+        {
+          "text": "Brot",
+          "share": 15,
+          "variants": [
+            "Butterbrot",
+            "Stulle",
+            "Käsebrot"
+          ]
+        },
+        {
+          "text": "Schokolade",
+          "share": 15,
+          "variants": [
+            "Schoki",
+            "Schokoriegel"
+          ]
+        },
+        {
+          "text": "Müsli",
+          "share": 10,
+          "variants": [
+            "Cornflakes",
+            "Cerealien"
+          ]
+        },
+        {
+          "text": "Tiefkühlpizza",
+          "share": 8,
+          "variants": [
+            "Fertigpizza",
+            "Pizza"
+          ]
+        },
+        {
+          "text": "Döner",
+          "share": 8,
+          "variants": [
+            "Kebab"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0087",
+      "question": "Was kommt in einen Smoothie?",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Banane",
+          "share": 40,
+          "variants": [
+            "Bananen"
+          ]
+        },
+        {
+          "text": "Erdbeeren",
+          "share": 15,
+          "variants": [
+            "Erdbeere"
+          ]
+        },
+        {
+          "text": "Spinat",
+          "share": 12,
+          "variants": [
+            "Blattspinat"
+          ]
+        },
+        {
+          "text": "Beeren",
+          "share": 10,
+          "variants": [
+            "Blaubeeren",
+            "Himbeeren",
+            "Waldbeeren"
+          ]
+        },
+        {
+          "text": "Mango",
+          "share": 8,
+          "variants": [
+            "Mangos"
+          ]
+        },
+        {
+          "text": "Apfel",
+          "share": 6,
+          "variants": [
+            "Äpfel"
+          ]
+        },
+        {
+          "text": "Joghurt",
+          "share": 5,
+          "variants": [
+            "Naturjoghurt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0088",
+      "question": "Nenne eine Nusssorte.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Walnuss",
+          "share": 22,
+          "variants": [
+            "Walnüsse",
+            "Baumnuss"
+          ]
+        },
+        {
+          "text": "Haselnuss",
+          "share": 18,
+          "variants": [
+            "Haselnüsse"
+          ]
+        },
+        {
+          "text": "Erdnuss",
+          "share": 15,
+          "variants": [
+            "Erdnüsse"
+          ]
+        },
+        {
+          "text": "Mandel",
+          "share": 6,
+          "variants": [
+            "Mandeln"
+          ]
+        },
+        {
+          "text": "Cashew",
+          "share": 6,
+          "variants": [
+            "Cashewkerne",
+            "Cashewnuss",
+            "Cashews"
+          ]
+        },
+        {
+          "text": "Kokosnuss",
+          "share": 3,
+          "variants": [
+            "Kokos"
+          ]
+        },
+        {
+          "text": "Paranuss",
+          "share": 2,
+          "variants": [
+            "Paranüsse"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0089",
+      "question": "Nenne eine Spirituose.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Wodka",
+          "share": 22,
+          "variants": [
+            "Vodka"
+          ]
+        },
+        {
+          "text": "Korn",
+          "share": 13,
+          "variants": [
+            "Doppelkorn",
+            "Klarer"
+          ]
+        },
+        {
+          "text": "Jägermeister",
+          "share": 13,
+          "variants": [
+            "Jägi",
+            "Jäger"
+          ]
+        },
+        {
+          "text": "Rum",
+          "share": 11,
+          "variants": [
+            "Brauner Rum"
+          ]
+        },
+        {
+          "text": "Ouzo",
+          "share": 7,
+          "variants": [
+            "Uzo"
+          ]
+        },
+        {
+          "text": "Tequila",
+          "share": 7,
+          "variants": [
+            "Tequilla"
+          ]
+        },
+        {
+          "text": "Obstler",
+          "share": 5,
+          "variants": [
+            "Obstbrand",
+            "Williams",
+            "Kirschwasser"
+          ]
+        },
+        {
+          "text": "Whisky",
+          "share": 4,
+          "variants": [
+            "Whiskey"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0091",
+      "question": "Was bekommt man im Restaurant am Ende?",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Rechnung",
+          "share": 50,
+          "variants": [
+            "Quittung",
+            "Beleg"
+          ]
+        },
+        {
+          "text": "Schnaps",
+          "share": 20,
+          "variants": [
+            "Grappa",
+            "Verdauungsschnaps",
+            "Aufs Haus",
+            "Ouzo"
+          ]
+        },
+        {
+          "text": "Espresso",
+          "share": 10,
+          "variants": [
+            "Kaffee"
+          ]
+        },
+        {
+          "text": "Dessert",
+          "share": 5,
+          "variants": [
+            "Nachtisch"
+          ]
+        },
+        {
+          "text": "Bonbon",
+          "share": 5,
+          "variants": [
+            "Pfefferminz",
+            "Minzbonbon"
+          ]
+        },
+        {
+          "text": "Zahnstocher",
+          "share": 5,
+          "variants": [
+            "Zahnstocher aufs Haus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0092",
+      "question": "Was reklamiert man im Restaurant?",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Essen kalt",
+          "share": 37,
+          "variants": [
+            "Kalt",
+            "Lauwarm",
+            "Kalte Suppe"
+          ]
+        },
+        {
+          "text": "Haar im Essen",
+          "share": 18,
+          "variants": [
+            "Haar",
+            "Haare"
+          ]
+        },
+        {
+          "text": "Falsche Bestellung",
+          "share": 14,
+          "variants": [
+            "Falsches Essen",
+            "Verwechslung",
+            "Falsches Gericht"
+          ]
+        },
+        {
+          "text": "Lange Wartezeit",
+          "share": 9,
+          "variants": [
+            "Warten",
+            "Zu lange",
+            "Dauert ewig"
+          ]
+        },
+        {
+          "text": "Versalzen",
+          "share": 7,
+          "variants": [
+            "Zu salzig",
+            "Salzig"
+          ]
+        },
+        {
+          "text": "Zu durch",
+          "share": 4,
+          "variants": [
+            "Steak zu durch",
+            "Durchgebraten"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0093",
+      "question": "Nenne eine Zutat für Spaghetti Bolognese.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Hackfleisch",
+          "share": 45,
+          "variants": [
+            "Hack",
+            "Gehacktes",
+            "Rinderhack",
+            "Faschiertes"
+          ]
+        },
+        {
+          "text": "Tomaten",
+          "share": 25,
+          "variants": [
+            "Passierte Tomaten",
+            "Tomatensoße",
+            "Dosentomaten"
+          ]
+        },
+        {
+          "text": "Zwiebeln",
+          "share": 12,
+          "variants": [
+            "Zwiebel"
+          ]
+        },
+        {
+          "text": "Karotten",
+          "share": 6,
+          "variants": [
+            "Möhren",
+            "Mohrrüben",
+            "Karotte"
+          ]
+        },
+        {
+          "text": "Knoblauch",
+          "share": 5,
+          "variants": [
+            "Knofi",
+            "Knoblauchzehe"
+          ]
+        },
+        {
+          "text": "Rotwein",
+          "share": 3,
+          "variants": [
+            "Wein"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0094",
+      "question": "Was isst man zu Spargel?",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Sauce Hollandaise",
+          "share": 37,
+          "variants": [
+            "Hollandaise",
+            "Holländische Soße"
+          ]
+        },
+        {
+          "text": "Kartoffeln",
+          "share": 23,
+          "variants": [
+            "Salzkartoffeln",
+            "Neue Kartoffeln"
+          ]
+        },
+        {
+          "text": "Schinken",
+          "share": 18,
+          "variants": [
+            "Kochschinken",
+            "Katenschinken",
+            "Schwarzwälder Schinken"
+          ]
+        },
+        {
+          "text": "Butter",
+          "share": 6,
+          "variants": [
+            "Zerlassene Butter",
+            "Braune Butter"
+          ]
+        },
+        {
+          "text": "Schnitzel",
+          "share": 5,
+          "variants": [
+            "Wiener Schnitzel"
+          ]
+        },
+        {
+          "text": "Lachs",
+          "share": 2,
+          "variants": [
+            "Räucherlachs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0095",
+      "question": "Was gehört zu einem Grillabend außer dem Essen?",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Bier",
+          "share": 30,
+          "variants": [
+            "Pils",
+            "Kasten Bier"
+          ]
+        },
+        {
+          "text": "Grillkohle",
+          "share": 20,
+          "variants": [
+            "Kohle",
+            "Holzkohle",
+            "Briketts"
+          ]
+        },
+        {
+          "text": "Freunde",
+          "share": 15,
+          "variants": [
+            "Gäste",
+            "Leute",
+            "Nachbarn"
+          ]
+        },
+        {
+          "text": "Grillzange",
+          "share": 10,
+          "variants": [
+            "Zange"
+          ]
+        },
+        {
+          "text": "Musik",
+          "share": 8,
+          "variants": [
+            "Lautsprecher",
+            "Box"
+          ]
+        },
+        {
+          "text": "Mücken",
+          "share": 8,
+          "variants": [
+            "Mücke",
+            "Stechmücken",
+            "Insekten"
+          ]
+        },
+        {
+          "text": "Gutes Wetter",
+          "share": 5,
+          "variants": [
+            "Sonne",
+            "Sonnenschein"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0096",
+      "question": "Was isst man im Urlaub in Spanien?",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Paella",
+          "share": 55,
+          "variants": [
+            "Paella valenciana"
+          ]
+        },
+        {
+          "text": "Tapas",
+          "share": 25,
+          "variants": [
+            "Tapa"
+          ]
+        },
+        {
+          "text": "Tortilla",
+          "share": 6,
+          "variants": [
+            "Tortilla de patatas",
+            "Spanisches Omelett"
+          ]
+        },
+        {
+          "text": "Churros",
+          "share": 4,
+          "variants": [
+            "Churro"
+          ]
+        },
+        {
+          "text": "Gazpacho",
+          "share": 4,
+          "variants": [
+            "Kalte Gemüsesuppe"
+          ]
+        },
+        {
+          "text": "Sangria",
+          "share": 4,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0097",
+      "question": "Was isst man am Strand?",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Eis",
+          "share": 50,
+          "variants": [
+            "Eiscreme",
+            "Eis am Stiel",
+            "Softeis"
+          ]
+        },
+        {
+          "text": "Pommes",
+          "share": 15,
+          "variants": [
+            "Fritten"
+          ]
+        },
+        {
+          "text": "Wassermelone",
+          "share": 10,
+          "variants": [
+            "Melone"
+          ]
+        },
+        {
+          "text": "Fischbrötchen",
+          "share": 10,
+          "variants": [
+            "Backfisch"
+          ]
+        },
+        {
+          "text": "Sandwich",
+          "share": 5,
+          "variants": [
+            "Brote",
+            "Butterbrot",
+            "Stulle"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0098",
+      "question": "Nenne ein Lebensmittel, das schnell schlecht wird.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Milch",
+          "share": 22,
+          "variants": [
+            "Frischmilch"
+          ]
+        },
+        {
+          "text": "Bananen",
+          "share": 11,
+          "variants": [
+            "Banane"
+          ]
+        },
+        {
+          "text": "Brot",
+          "share": 9,
+          "variants": [
+            "Toastbrot"
+          ]
+        },
+        {
+          "text": "Fisch",
+          "share": 9,
+          "variants": [
+            "Frischer Fisch"
+          ]
+        },
+        {
+          "text": "Hackfleisch",
+          "share": 7,
+          "variants": [
+            "Hack",
+            "Gehacktes"
+          ]
+        },
+        {
+          "text": "Salat",
+          "share": 6,
+          "variants": [
+            "Blattsalat"
+          ]
+        },
+        {
+          "text": "Erdbeeren",
+          "share": 4,
+          "variants": [
+            "Erdbeere",
+            "Beeren"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0099",
+      "question": "Was bietet man Gästen als Erstes an?",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Kaffee",
+          "share": 35,
+          "variants": [
+            "Käffchen",
+            "Tasse Kaffee"
+          ]
+        },
+        {
+          "text": "Getränk",
+          "share": 25,
+          "variants": [
+            "Was zu trinken",
+            "Trinken",
+            "Drink"
+          ]
+        },
+        {
+          "text": "Wasser",
+          "share": 15,
+          "variants": [
+            "Mineralwasser",
+            "Sprudel",
+            "Glas Wasser"
+          ]
+        },
+        {
+          "text": "Kuchen",
+          "share": 8,
+          "variants": [
+            "Stück Kuchen"
+          ]
+        },
+        {
+          "text": "Sitzplatz",
+          "share": 5,
+          "variants": [
+            "Platz",
+            "Stuhl",
+            "Sofa"
+          ]
+        },
+        {
+          "text": "Knabberzeug",
+          "share": 5,
+          "variants": [
+            "Snacks",
+            "Kekse"
+          ]
+        },
+        {
+          "text": "Tee",
+          "share": 4,
+          "variants": [
+            "Tässchen Tee"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0100",
+      "question": "Was bestellt man, wenn man noch Auto fahren muss?",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Cola",
+          "share": 22,
+          "variants": [
+            "Coca-Cola",
+            "Coke"
+          ]
+        },
+        {
+          "text": "Wasser",
+          "share": 20,
+          "variants": [
+            "Mineralwasser",
+            "Sprudel"
+          ]
+        },
+        {
+          "text": "Alkoholfreies Bier",
+          "share": 18,
+          "variants": [
+            "Alkoholfreies",
+            "Bier ohne Alkohol"
+          ]
+        },
+        {
+          "text": "Apfelschorle",
+          "share": 15,
+          "variants": [
+            "Schorle",
+            "Apfelsaftschorle"
+          ]
+        },
+        {
+          "text": "Spezi",
+          "share": 8,
+          "variants": [
+            "Cola-Mix",
+            "Mezzo Mix"
+          ]
+        },
+        {
+          "text": "Saft",
+          "share": 5,
+          "variants": [
+            "Orangensaft",
+            "O-Saft"
+          ]
+        },
+        {
+          "text": "Kaffee",
+          "share": 4,
+          "variants": [
+            "Espresso"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0101",
+      "question": "Was räumt man nach einer Party weg?",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Flaschen",
+          "share": 35,
+          "variants": [
+            "Leergut",
+            "Bierflaschen",
+            "Pfandflaschen"
+          ]
+        },
+        {
+          "text": "Gläser",
+          "share": 15,
+          "variants": [
+            "Glas"
+          ]
+        },
+        {
+          "text": "Müll",
+          "share": 15,
+          "variants": [
+            "Abfall",
+            "Müllsäcke"
+          ]
+        },
+        {
+          "text": "Geschirr",
+          "share": 10,
+          "variants": [
+            "Teller",
+            "Abwasch"
+          ]
+        },
+        {
+          "text": "Konfetti",
+          "share": 8,
+          "variants": [
+            "Luftschlangen"
+          ]
+        },
+        {
+          "text": "Essensreste",
+          "share": 6,
+          "variants": [
+            "Reste",
+            "Krümel"
+          ]
+        },
+        {
+          "text": "Luftballons",
+          "share": 5,
+          "variants": [
+            "Ballons"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0103",
+      "question": "Was steckt der Nikolaus in den Stiefel?",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Schokolade",
+          "share": 37,
+          "variants": [
+            "Schokonikolaus",
+            "Schoko-Weihnachtsmann",
+            "Schoki"
+          ]
+        },
+        {
+          "text": "Mandarinen",
+          "share": 20,
+          "variants": [
+            "Mandarine",
+            "Clementinen"
+          ]
+        },
+        {
+          "text": "Nüsse",
+          "share": 18,
+          "variants": [
+            "Walnüsse",
+            "Erdnüsse"
+          ]
+        },
+        {
+          "text": "Süßigkeiten",
+          "share": 10,
+          "variants": [
+            "Süßes",
+            "Bonbons"
+          ]
+        },
+        {
+          "text": "Lebkuchen",
+          "share": 6,
+          "variants": [
+            "Printen"
+          ]
+        },
+        {
+          "text": "Rute",
+          "share": 4,
+          "variants": [
+            "Zweig"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0104",
+      "question": "Was kann an Weihnachten schiefgehen?",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Braten verbrannt",
+          "share": 22,
+          "variants": [
+            "Gans verbrannt",
+            "Essen angebrannt",
+            "Gans angebrannt"
+          ]
+        },
+        {
+          "text": "Streit",
+          "share": 22,
+          "variants": [
+            "Familienstreit",
+            "Krach",
+            "Zoff"
+          ]
+        },
+        {
+          "text": "Baum fällt um",
+          "share": 13,
+          "variants": [
+            "Baum umgefallen",
+            "Weihnachtsbaum fällt"
+          ]
+        },
+        {
+          "text": "Falsches Geschenk",
+          "share": 11,
+          "variants": [
+            "Doofes Geschenk",
+            "Geschenk gefällt nicht"
+          ]
+        },
+        {
+          "text": "Lichterkette kaputt",
+          "share": 9,
+          "variants": [
+            "Lichter gehen nicht",
+            "Lichterkette"
+          ]
+        },
+        {
+          "text": "Baum brennt",
+          "share": 4,
+          "variants": [
+            "Brand",
+            "Feuer",
+            "Adventskranz brennt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0105",
+      "question": "Nenne ein Weihnachtsgeschenk, das keiner haben will.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Socken",
+          "share": 40,
+          "variants": [
+            "Strümpfe",
+            "Wollsocken",
+            "Kuschelsocken"
+          ]
+        },
+        {
+          "text": "Krawatte",
+          "share": 12,
+          "variants": [
+            "Schlips"
+          ]
+        },
+        {
+          "text": "Duschgel",
+          "share": 12,
+          "variants": [
+            "Duschgelset",
+            "Pflegeset",
+            "Badezusatz"
+          ]
+        },
+        {
+          "text": "Pullover",
+          "share": 10,
+          "variants": [
+            "Weihnachtspulli",
+            "Strickpulli",
+            "Pulli"
+          ]
+        },
+        {
+          "text": "Kitsch",
+          "share": 8,
+          "variants": [
+            "Staubfänger",
+            "Deko",
+            "Nippes"
+          ]
+        },
+        {
+          "text": "Gutschein",
+          "share": 8,
+          "variants": [
+            "Gutscheine"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0106",
+      "question": "Nenne ein Obst, das im Herbst geerntet wird.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Apfel",
+          "share": 50,
+          "variants": [
+            "Äpfel"
+          ]
+        },
+        {
+          "text": "Birne",
+          "share": 20,
+          "variants": [
+            "Birnen"
+          ]
+        },
+        {
+          "text": "Pflaume",
+          "share": 12,
+          "variants": [
+            "Pflaumen",
+            "Zwetschge",
+            "Zwetschgen"
+          ]
+        },
+        {
+          "text": "Trauben",
+          "share": 8,
+          "variants": [
+            "Weintrauben"
+          ]
+        },
+        {
+          "text": "Quitte",
+          "share": 4,
+          "variants": [
+            "Quitten"
+          ]
+        },
+        {
+          "text": "Kürbis",
+          "share": 3,
+          "variants": [
+            "Kürbisse"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0107",
+      "question": "Was geht beim Backen oft schief?",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Verbrannt",
+          "share": 22,
+          "variants": [
+            "Angebrannt",
+            "Zu lange im Ofen",
+            "Zu dunkel"
+          ]
+        },
+        {
+          "text": "Nicht aufgegangen",
+          "share": 18,
+          "variants": [
+            "Zusammengefallen",
+            "Kuchen fällt zusammen",
+            "Flach"
+          ]
+        },
+        {
+          "text": "Backpulver vergessen",
+          "share": 13,
+          "variants": [
+            "Kein Backpulver",
+            "Hefe vergessen"
+          ]
+        },
+        {
+          "text": "Klebt an Form",
+          "share": 9,
+          "variants": [
+            "Form nicht gefettet",
+            "Klebt fest"
+          ]
+        },
+        {
+          "text": "Salz statt Zucker",
+          "share": 9,
+          "variants": [
+            "Zucker verwechselt",
+            "Salz"
+          ]
+        },
+        {
+          "text": "Innen roh",
+          "share": 7,
+          "variants": [
+            "Nicht durch",
+            "Matschig",
+            "Roh"
+          ]
+        },
+        {
+          "text": "Ofentür geöffnet",
+          "share": 5,
+          "variants": [
+            "Ofen aufgemacht",
+            "Zu früh geöffnet"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0108",
+      "question": "Was kommt oben auf einen Eisbecher?",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Sahne",
+          "share": 45,
+          "variants": [
+            "Schlagsahne",
+            "Sprühsahne"
+          ]
+        },
+        {
+          "text": "Schokosoße",
+          "share": 20,
+          "variants": [
+            "Schokoladensoße",
+            "Schokosauce"
+          ]
+        },
+        {
+          "text": "Streusel",
+          "share": 12,
+          "variants": [
+            "Schokostreusel",
+            "Bunte Streusel"
+          ]
+        },
+        {
+          "text": "Früchte",
+          "share": 8,
+          "variants": [
+            "Obst",
+            "Erdbeeren"
+          ]
+        },
+        {
+          "text": "Waffel",
+          "share": 8,
+          "variants": [
+            "Waffeln",
+            "Eiswaffel"
+          ]
+        },
+        {
+          "text": "Nüsse",
+          "share": 4,
+          "variants": [
+            "Krokant",
+            "Mandeln"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0109",
+      "question": "Nenne ein Fertiggericht.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Tiefkühlpizza",
+          "share": 40,
+          "variants": [
+            "Pizza",
+            "Fertigpizza",
+            "TK-Pizza"
+          ]
+        },
+        {
+          "text": "Dosenravioli",
+          "share": 15,
+          "variants": [
+            "Ravioli",
+            "Ravioli aus der Dose"
+          ]
+        },
+        {
+          "text": "Tütensuppe",
+          "share": 12,
+          "variants": [
+            "Instantsuppe",
+            "Fertigsuppe"
+          ]
+        },
+        {
+          "text": "Fischstäbchen",
+          "share": 10,
+          "variants": [
+            "Käpt'n Iglo"
+          ]
+        },
+        {
+          "text": "Instantnudeln",
+          "share": 8,
+          "variants": [
+            "Yum Yum",
+            "Fünf-Minuten-Terrine",
+            "5-Minuten-Terrine"
+          ]
+        },
+        {
+          "text": "Fertiglasagne",
+          "share": 8,
+          "variants": [
+            "Lasagne"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0110",
+      "question": "Nenne eine Teesorte.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Pfefferminztee",
+          "share": 22,
+          "variants": [
+            "Pfefferminze",
+            "Minztee",
+            "Minze"
+          ]
+        },
+        {
+          "text": "Früchtetee",
+          "share": 15,
+          "variants": [
+            "Früchte",
+            "Hagebuttentee"
+          ]
+        },
+        {
+          "text": "Kamillentee",
+          "share": 11,
+          "variants": [
+            "Kamille"
+          ]
+        },
+        {
+          "text": "Grüner Tee",
+          "share": 9,
+          "variants": [
+            "Grüntee",
+            "Green Tea"
+          ]
+        },
+        {
+          "text": "Schwarzer Tee",
+          "share": 7,
+          "variants": [
+            "Schwarztee",
+            "Earl Grey",
+            "Ceylon"
+          ]
+        },
+        {
+          "text": "Kräutertee",
+          "share": 4,
+          "variants": [
+            "Kräuter"
+          ]
+        },
+        {
+          "text": "Ingwertee",
+          "share": 3,
+          "variants": [
+            "Ingwer"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0111",
+      "question": "Nenne ein Gemüse, das man roh isst.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Gurke",
+          "share": 22,
+          "variants": [
+            "Gurken",
+            "Salatgurke"
+          ]
+        },
+        {
+          "text": "Karotte",
+          "share": 22,
+          "variants": [
+            "Möhre",
+            "Mohrrübe",
+            "Karotten",
+            "Rüebli"
+          ]
+        },
+        {
+          "text": "Paprika",
+          "share": 18,
+          "variants": [
+            "Paprikaschote"
+          ]
+        },
+        {
+          "text": "Tomate",
+          "share": 13,
+          "variants": [
+            "Tomaten",
+            "Cocktailtomaten"
+          ]
+        },
+        {
+          "text": "Kohlrabi",
+          "share": 5,
+          "variants": [
+            "Kohlrabis"
+          ]
+        },
+        {
+          "text": "Radieschen",
+          "share": 4,
+          "variants": [
+            "Radies"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0112",
+      "question": "Was kauft man auf dem Wochenmarkt?",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Gemüse",
+          "share": 22,
+          "variants": [
+            "Frisches Gemüse"
+          ]
+        },
+        {
+          "text": "Obst",
+          "share": 18,
+          "variants": [
+            "Früchte"
+          ]
+        },
+        {
+          "text": "Käse",
+          "share": 13,
+          "variants": [
+            "Käsesorten"
+          ]
+        },
+        {
+          "text": "Eier",
+          "share": 9,
+          "variants": [
+            "Ei",
+            "Freilandeier"
+          ]
+        },
+        {
+          "text": "Blumen",
+          "share": 9,
+          "variants": [
+            "Blumenstrauß",
+            "Strauß"
+          ]
+        },
+        {
+          "text": "Brot",
+          "share": 4,
+          "variants": [
+            "Brote"
+          ]
+        },
+        {
+          "text": "Honig",
+          "share": 4,
+          "variants": [
+            "Bienenhonig"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0113",
+      "question": "Nenne ein Gericht mit Hackfleisch.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Frikadellen",
+          "share": 22,
+          "variants": [
+            "Buletten",
+            "Fleischpflanzerl",
+            "Fleischküchle",
+            "Bulette"
+          ]
+        },
+        {
+          "text": "Bolognese",
+          "share": 18,
+          "variants": [
+            "Spaghetti Bolognese",
+            "Bolo"
+          ]
+        },
+        {
+          "text": "Burger",
+          "share": 9,
+          "variants": [
+            "Hamburger"
+          ]
+        },
+        {
+          "text": "Lasagne",
+          "share": 7,
+          "variants": [
+            "Lasagna"
+          ]
+        },
+        {
+          "text": "Chili con Carne",
+          "share": 6,
+          "variants": [
+            "Chili"
+          ]
+        },
+        {
+          "text": "Hackbraten",
+          "share": 6,
+          "variants": [
+            "Falscher Hase"
+          ]
+        },
+        {
+          "text": "Gefüllte Paprika",
+          "share": 4,
+          "variants": [
+            "Paprika gefüllt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0114",
+      "question": "Was gehört in einen Hotdog?",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Würstchen",
+          "share": 45,
+          "variants": [
+            "Wurst",
+            "Wiener",
+            "Würstel"
+          ]
+        },
+        {
+          "text": "Ketchup",
+          "share": 15,
+          "variants": [
+            "Tomatenketchup"
+          ]
+        },
+        {
+          "text": "Senf",
+          "share": 12,
+          "variants": [
+            "Mittelscharfer Senf"
+          ]
+        },
+        {
+          "text": "Röstzwiebeln",
+          "share": 12,
+          "variants": [
+            "Zwiebeln",
+            "Röstzwiebel"
+          ]
+        },
+        {
+          "text": "Gurken",
+          "share": 8,
+          "variants": [
+            "Gewürzgurken",
+            "Gurkenscheiben"
+          ]
+        },
+        {
+          "text": "Brötchen",
+          "share": 5,
+          "variants": [
+            "Hotdog-Brötchen",
+            "Bun"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0115",
+      "question": "Was gibt man ins Müsli?",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Milch",
+          "share": 37,
+          "variants": [
+            "Vollmilch",
+            "Haferdrink"
+          ]
+        },
+        {
+          "text": "Joghurt",
+          "share": 23,
+          "variants": [
+            "Jogurt",
+            "Naturjoghurt"
+          ]
+        },
+        {
+          "text": "Obst",
+          "share": 9,
+          "variants": [
+            "Früchte",
+            "Beeren"
+          ]
+        },
+        {
+          "text": "Banane",
+          "share": 7,
+          "variants": [
+            "Bananen"
+          ]
+        },
+        {
+          "text": "Haferflocken",
+          "share": 6,
+          "variants": [
+            "Flocken"
+          ]
+        },
+        {
+          "text": "Nüsse",
+          "share": 5,
+          "variants": [
+            "Nuss",
+            "Mandeln"
+          ]
+        },
+        {
+          "text": "Honig",
+          "share": 4,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0116",
+      "question": "Was isst man zum Abendbrot?",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Brot",
+          "share": 40,
+          "variants": [
+            "Butterbrot",
+            "Stulle",
+            "Schnitte",
+            "Belegtes Brot"
+          ]
+        },
+        {
+          "text": "Käse",
+          "share": 15,
+          "variants": [
+            "Käsebrot",
+            "Aufschnittkäse"
+          ]
+        },
+        {
+          "text": "Wurst",
+          "share": 15,
+          "variants": [
+            "Aufschnitt",
+            "Wurstbrot"
+          ]
+        },
+        {
+          "text": "Salat",
+          "share": 10,
+          "variants": [
+            "Gemischter Salat"
+          ]
+        },
+        {
+          "text": "Suppe",
+          "share": 6,
+          "variants": [
+            "Eintopf"
+          ]
+        },
+        {
+          "text": "Tomaten",
+          "share": 4,
+          "variants": [
+            "Tomate"
+          ]
+        },
+        {
+          "text": "Gurke",
+          "share": 4,
+          "variants": [
+            "Gurken"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0117",
+      "question": "Nenne ein Wort, das mit „Weihnachts“ beginnt.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Weihnachtsbaum",
+          "share": 22,
+          "variants": [
+            "Weihnachtsbäume"
+          ]
+        },
+        {
+          "text": "Weihnachtsmann",
+          "share": 18,
+          "variants": [
+            "Weihnachtsmänner"
+          ]
+        },
+        {
+          "text": "Weihnachtsmarkt",
+          "share": 11,
+          "variants": [
+            "Weihnachtsmärkte"
+          ]
+        },
+        {
+          "text": "Weihnachtsgeschenk",
+          "share": 7,
+          "variants": [
+            "Weihnachtsgeschenke"
+          ]
+        },
+        {
+          "text": "Weihnachtsfeier",
+          "share": 6,
+          "variants": [
+            "Weihnachtsfeiern"
+          ]
+        },
+        {
+          "text": "Weihnachtslied",
+          "share": 4,
+          "variants": [
+            "Weihnachtslieder"
+          ]
+        },
+        {
+          "text": "Weihnachtsgans",
+          "share": 3,
+          "variants": [
+            "Weihnachtsgänse"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0119",
+      "question": "Was tut man in den Kaffee?",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Milch",
+          "share": 50,
+          "variants": [
+            "Kondensmilch",
+            "Milchschaum"
+          ]
+        },
+        {
+          "text": "Zucker",
+          "share": 30,
+          "variants": [
+            "Würfelzucker",
+            "Zuckerwürfel"
+          ]
+        },
+        {
+          "text": "Sahne",
+          "share": 6,
+          "variants": [
+            "Schlagsahne",
+            "Kaffeesahne"
+          ]
+        },
+        {
+          "text": "Sirup",
+          "share": 4,
+          "variants": [
+            "Karamellsirup",
+            "Vanillesirup"
+          ]
+        },
+        {
+          "text": "Zimt",
+          "share": 4,
+          "variants": [
+            "Zimtpulver"
+          ]
+        },
+        {
+          "text": "Süßstoff",
+          "share": 3,
+          "variants": [
+            "Süßungsmittel"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0120",
+      "question": "Nenne ein Essen, das man mit den Händen isst.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Pizza",
+          "share": 22,
+          "variants": [
+            "Pizzastück"
+          ]
+        },
+        {
+          "text": "Burger",
+          "share": 22,
+          "variants": [
+            "Hamburger"
+          ]
+        },
+        {
+          "text": "Pommes",
+          "share": 13,
+          "variants": [
+            "Fritten"
+          ]
+        },
+        {
+          "text": "Döner",
+          "share": 9,
+          "variants": [
+            "Kebab"
+          ]
+        },
+        {
+          "text": "Chicken Wings",
+          "share": 7,
+          "variants": [
+            "Hähnchenschenkel",
+            "Hähnchenflügel"
+          ]
+        },
+        {
+          "text": "Sandwich",
+          "share": 5,
+          "variants": [
+            "Belegtes Brötchen"
+          ]
+        },
+        {
+          "text": "Tacos",
+          "share": 4,
+          "variants": [
+            "Taco"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0121",
+      "question": "Nenne ein typisches Kantinenessen.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Schnitzel",
+          "share": 22,
+          "variants": [
+            "Schnitzel mit Pommes"
+          ]
+        },
+        {
+          "text": "Currywurst",
+          "share": 18,
+          "variants": [
+            "Curry"
+          ]
+        },
+        {
+          "text": "Spaghetti Bolognese",
+          "share": 13,
+          "variants": [
+            "Bolognese",
+            "Spaghetti"
+          ]
+        },
+        {
+          "text": "Eintopf",
+          "share": 9,
+          "variants": [
+            "Erbseneintopf",
+            "Linseneintopf"
+          ]
+        },
+        {
+          "text": "Fischstäbchen",
+          "share": 7,
+          "variants": [
+            "Backfisch",
+            "Fisch"
+          ]
+        },
+        {
+          "text": "Gulasch",
+          "share": 7,
+          "variants": [
+            "Rindergulasch"
+          ]
+        },
+        {
+          "text": "Salat",
+          "share": 4,
+          "variants": [
+            "Salatbar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0122",
+      "question": "Was isst man an Fasching?",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Berliner",
+          "share": 60,
+          "variants": [
+            "Krapfen",
+            "Kreppel",
+            "Pfannkuchen",
+            "Kräppel"
+          ]
+        },
+        {
+          "text": "Kamelle",
+          "share": 10,
+          "variants": [
+            "Bonbons",
+            "Süßigkeiten"
+          ]
+        },
+        {
+          "text": "Mutzen",
+          "share": 6,
+          "variants": [
+            "Mutzenmandeln"
+          ]
+        },
+        {
+          "text": "Heringssalat",
+          "share": 5,
+          "variants": [
+            "Hering"
+          ]
+        },
+        {
+          "text": "Bratwurst",
+          "share": 5,
+          "variants": [
+            "Wurst"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0123",
+      "question": "Nenne einen Gang eines Menüs.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Vorspeise",
+          "share": 37,
+          "variants": [
+            "Vorspeisen",
+            "Starter"
+          ]
+        },
+        {
+          "text": "Hauptspeise",
+          "share": 28,
+          "variants": [
+            "Hauptgang",
+            "Hauptgericht"
+          ]
+        },
+        {
+          "text": "Nachspeise",
+          "share": 18,
+          "variants": [
+            "Dessert",
+            "Nachtisch"
+          ]
+        },
+        {
+          "text": "Suppe",
+          "share": 5,
+          "variants": [
+            "Suppengang"
+          ]
+        },
+        {
+          "text": "Aperitif",
+          "share": 3,
+          "variants": [
+            "Aperitiv"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0124",
+      "question": "Nenne etwas, das man nur zu einer bestimmten Jahreszeit isst.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Spargel",
+          "share": 35,
+          "variants": [
+            "Weißer Spargel",
+            "Spargelzeit"
+          ]
+        },
+        {
+          "text": "Lebkuchen",
+          "share": 15,
+          "variants": [
+            "Printen"
+          ]
+        },
+        {
+          "text": "Erdbeeren",
+          "share": 12,
+          "variants": [
+            "Erdbeere"
+          ]
+        },
+        {
+          "text": "Plätzchen",
+          "share": 10,
+          "variants": [
+            "Weihnachtsplätzchen",
+            "Kekse"
+          ]
+        },
+        {
+          "text": "Kürbis",
+          "share": 8,
+          "variants": [
+            "Kürbissuppe"
+          ]
+        },
+        {
+          "text": "Gans",
+          "share": 8,
+          "variants": [
+            "Martinsgans",
+            "Gänsebraten"
+          ]
+        },
+        {
+          "text": "Federweißer",
+          "share": 4,
+          "variants": [
+            "Federweißen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0125",
+      "question": "Nenne einen Feiertag.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Weihnachten",
+          "share": 37,
+          "variants": [
+            "Heiligabend",
+            "Weihnachtsfest"
+          ]
+        },
+        {
+          "text": "Ostern",
+          "share": 28,
+          "variants": [
+            "Ostersonntag",
+            "Ostermontag"
+          ]
+        },
+        {
+          "text": "Silvester",
+          "share": 7,
+          "variants": [
+            "Neujahr"
+          ]
+        },
+        {
+          "text": "Pfingsten",
+          "share": 7,
+          "variants": [
+            "Pfingstmontag"
+          ]
+        },
+        {
+          "text": "Tag der Einheit",
+          "share": 6,
+          "variants": [
+            "Tag der Deutschen Einheit",
+            "3. Oktober"
+          ]
+        },
+        {
+          "text": "Himmelfahrt",
+          "share": 4,
+          "variants": [
+            "Christi Himmelfahrt",
+            "Vatertag"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0126",
+      "question": "Was macht man am Vatertag?",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Bollerwagentour",
+          "share": 37,
+          "variants": [
+            "Bollerwagen",
+            "Herrentag",
+            "Männertag"
+          ]
+        },
+        {
+          "text": "Trinken",
+          "share": 18,
+          "variants": [
+            "Bier trinken",
+            "Saufen"
+          ]
+        },
+        {
+          "text": "Grillen",
+          "share": 14,
+          "variants": [
+            "Grillparty"
+          ]
+        },
+        {
+          "text": "Ausflug",
+          "share": 9,
+          "variants": [
+            "Wandern",
+            "Fahrradtour"
+          ]
+        },
+        {
+          "text": "Familienausflug",
+          "share": 5,
+          "variants": [
+            "Mit der Familie"
+          ]
+        },
+        {
+          "text": "Ausschlafen",
+          "share": 4,
+          "variants": [
+            "Nichts tun"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0127",
+      "question": "Was schenkt man zum Muttertag?",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Blumen",
+          "share": 55,
+          "variants": [
+            "Blumenstrauß",
+            "Rosen",
+            "Strauß",
+            "Tulpen"
+          ]
+        },
+        {
+          "text": "Pralinen",
+          "share": 12,
+          "variants": [
+            "Schokolade",
+            "Konfekt"
+          ]
+        },
+        {
+          "text": "Frühstück ans Bett",
+          "share": 10,
+          "variants": [
+            "Frühstück",
+            "Frühstück im Bett"
+          ]
+        },
+        {
+          "text": "Selbstgebasteltes",
+          "share": 10,
+          "variants": [
+            "Gebasteltes",
+            "Gemaltes Bild",
+            "Basteln"
+          ]
+        },
+        {
+          "text": "Karte",
+          "share": 5,
+          "variants": [
+            "Muttertagskarte"
+          ]
+        },
+        {
+          "text": "Gutschein",
+          "share": 4,
+          "variants": [
+            "Gutscheine"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0128",
+      "question": "Was sagt man beim Anstoßen?",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Prost",
+          "share": 60,
+          "variants": [
+            "Prosit",
+            "Zum Wohl",
+            "Prösterchen"
+          ]
+        },
+        {
+          "text": "Cheers",
+          "share": 10,
+          "variants": [
+            "Cheerio"
+          ]
+        },
+        {
+          "text": "Auf uns",
+          "share": 10,
+          "variants": [
+            "Auf dich",
+            "Auf euch"
+          ]
+        },
+        {
+          "text": "Stößchen",
+          "share": 6,
+          "variants": [
+            "Stößken"
+          ]
+        },
+        {
+          "text": "Salute",
+          "share": 4,
+          "variants": [
+            "Salud",
+            "Santé",
+            "Cin cin"
+          ]
+        },
+        {
+          "text": "Ex",
+          "share": 4,
+          "variants": [
+            "Auf ex",
+            "Exen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0129",
+      "question": "Was trinken Kinder auf einer Feier?",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Kindersekt",
+          "share": 30,
+          "variants": [
+            "Kinderchampagner",
+            "Robby Bubble"
+          ]
+        },
+        {
+          "text": "Apfelschorle",
+          "share": 25,
+          "variants": [
+            "Schorle",
+            "Apfelsaftschorle"
+          ]
+        },
+        {
+          "text": "Saft",
+          "share": 15,
+          "variants": [
+            "Apfelsaft",
+            "Orangensaft",
+            "O-Saft"
+          ]
+        },
+        {
+          "text": "Limo",
+          "share": 12,
+          "variants": [
+            "Limonade",
+            "Fanta",
+            "Sprite"
+          ]
+        },
+        {
+          "text": "Cola",
+          "share": 8,
+          "variants": [
+            "Coca-Cola"
+          ]
+        },
+        {
+          "text": "Kakao",
+          "share": 4,
+          "variants": [
+            "Kakaomilch"
+          ]
+        },
+        {
+          "text": "Wasser",
+          "share": 3,
+          "variants": [
+            "Sprudel"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0130",
+      "question": "Was macht man am Martinstag?",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Laternenumzug",
+          "share": 55,
+          "variants": [
+            "Laterne laufen",
+            "Martinsumzug",
+            "Laternenlaufen",
+            "Umzug"
+          ]
+        },
+        {
+          "text": "Martinslieder singen",
+          "share": 15,
+          "variants": [
+            "Singen",
+            "Laterne Laterne",
+            "Lieder"
+          ]
+        },
+        {
+          "text": "Martinsfeuer",
+          "share": 10,
+          "variants": [
+            "Feuer",
+            "Lagerfeuer"
+          ]
+        },
+        {
+          "text": "Weckmann essen",
+          "share": 10,
+          "variants": [
+            "Weckmann",
+            "Stutenkerl",
+            "Grittibänz",
+            "Weckmännchen"
+          ]
+        },
+        {
+          "text": "Gans essen",
+          "share": 5,
+          "variants": [
+            "Martinsgans",
+            "Gans"
+          ]
+        },
+        {
+          "text": "Laterne basteln",
+          "share": 4,
+          "variants": [
+            "Basteln"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0131",
+      "question": "Nenne ein Milchprodukt.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Käse",
+          "share": 37,
+          "variants": [
+            "Käsesorten"
+          ]
+        },
+        {
+          "text": "Joghurt",
+          "share": 23,
+          "variants": [
+            "Jogurt",
+            "Naturjoghurt"
+          ]
+        },
+        {
+          "text": "Butter",
+          "share": 11,
+          "variants": [
+            "Süßrahmbutter"
+          ]
+        },
+        {
+          "text": "Quark",
+          "share": 9,
+          "variants": [
+            "Topfen"
+          ]
+        },
+        {
+          "text": "Sahne",
+          "share": 6,
+          "variants": [
+            "Schlagsahne",
+            "Rahm"
+          ]
+        },
+        {
+          "text": "Kefir",
+          "share": 3,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0132",
+      "question": "Nenne ein Gericht aus dem Ofen.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Auflauf",
+          "share": 22,
+          "variants": [
+            "Nudelauflauf",
+            "Kartoffelauflauf"
+          ]
+        },
+        {
+          "text": "Pizza",
+          "share": 22,
+          "variants": [
+            "Pizzen"
+          ]
+        },
+        {
+          "text": "Lasagne",
+          "share": 13,
+          "variants": [
+            "Lasagna"
+          ]
+        },
+        {
+          "text": "Braten",
+          "share": 11,
+          "variants": [
+            "Schweinebraten",
+            "Sonntagsbraten"
+          ]
+        },
+        {
+          "text": "Kuchen",
+          "share": 9,
+          "variants": [
+            "Blechkuchen"
+          ]
+        },
+        {
+          "text": "Brathähnchen",
+          "share": 4,
+          "variants": [
+            "Hähnchen",
+            "Hendl"
+          ]
+        },
+        {
+          "text": "Brot",
+          "share": 4,
+          "variants": [
+            "Selbstgebackenes Brot"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0133",
+      "question": "Warum kann man nicht mehr weiteressen?",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Satt",
+          "share": 60,
+          "variants": [
+            "Voll",
+            "Pappsatt",
+            "Kein Hunger mehr",
+            "Übersatt"
+          ]
+        },
+        {
+          "text": "Schmeckt nicht",
+          "share": 12,
+          "variants": [
+            "Eklig",
+            "Nicht lecker"
+          ]
+        },
+        {
+          "text": "Bauchweh",
+          "share": 10,
+          "variants": [
+            "Bauchschmerzen",
+            "Magenschmerzen"
+          ]
+        },
+        {
+          "text": "Diät",
+          "share": 8,
+          "variants": [
+            "Abnehmen",
+            "Kalorien"
+          ]
+        },
+        {
+          "text": "Platz für Nachtisch",
+          "share": 5,
+          "variants": [
+            "Nachtisch kommt noch",
+            "Dessert"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0134",
+      "question": "Was sagt man, bevor man mit dem Essen beginnt?",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Guten Appetit",
+          "share": 75,
+          "variants": [
+            "Lasst es euch schmecken",
+            "Guten Hunger",
+            "An Guadn"
+          ]
+        },
+        {
+          "text": "Mahlzeit",
+          "share": 12,
+          "variants": [
+            "Mahlzeit zusammen"
+          ]
+        },
+        {
+          "text": "Piep piep",
+          "share": 6,
+          "variants": [
+            "Piep piep piep",
+            "Piep piep piep guten Appetit"
+          ]
+        },
+        {
+          "text": "Bon Appétit",
+          "share": 4,
+          "variants": []
+        },
+        {
+          "text": "Tischgebet",
+          "share": 2,
+          "variants": [
+            "Gebet",
+            "Amen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0135",
+      "question": "Was liegt auf einem gedeckten Tisch?",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Teller",
+          "share": 30,
+          "variants": []
+        },
+        {
+          "text": "Besteck",
+          "share": 25,
+          "variants": [
+            "Messer und Gabel",
+            "Gabel",
+            "Messer"
+          ]
+        },
+        {
+          "text": "Servietten",
+          "share": 15,
+          "variants": [
+            "Serviette"
+          ]
+        },
+        {
+          "text": "Gläser",
+          "share": 12,
+          "variants": [
+            "Glas",
+            "Weinglas"
+          ]
+        },
+        {
+          "text": "Tischdecke",
+          "share": 8,
+          "variants": [
+            "Tischtuch"
+          ]
+        },
+        {
+          "text": "Kerzen",
+          "share": 5,
+          "variants": [
+            "Kerze"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0136",
+      "question": "Nenne einen Fleischersatz.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Tofu",
+          "share": 45,
+          "variants": [
+            "Räuchertofu"
+          ]
+        },
+        {
+          "text": "Soja",
+          "share": 12,
+          "variants": [
+            "Sojaschnetzel",
+            "Sojawurst"
+          ]
+        },
+        {
+          "text": "Seitan",
+          "share": 10,
+          "variants": [
+            "Weizeneiweiß"
+          ]
+        },
+        {
+          "text": "Veggieburger",
+          "share": 10,
+          "variants": [
+            "Gemüseburger",
+            "Vegane Burger"
+          ]
+        },
+        {
+          "text": "Halloumi",
+          "share": 8,
+          "variants": [
+            "Grillkäse"
+          ]
+        },
+        {
+          "text": "Linsen",
+          "share": 5,
+          "variants": [
+            "Linsenbratling"
+          ]
+        },
+        {
+          "text": "Jackfruit",
+          "share": 4,
+          "variants": [
+            "Jackfrucht"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0137",
+      "question": "Nenne eine Gemüsebeilage zum Sonntagsbraten.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Rotkohl",
+          "share": 40,
+          "variants": [
+            "Rotkraut",
+            "Blaukraut",
+            "Apfelrotkohl"
+          ]
+        },
+        {
+          "text": "Bohnen",
+          "share": 15,
+          "variants": [
+            "Grüne Bohnen",
+            "Speckbohnen"
+          ]
+        },
+        {
+          "text": "Rosenkohl",
+          "share": 12,
+          "variants": [
+            "Kohlsprossen"
+          ]
+        },
+        {
+          "text": "Erbsen und Möhren",
+          "share": 10,
+          "variants": [
+            "Erbsen",
+            "Möhren",
+            "Karotten"
+          ]
+        },
+        {
+          "text": "Sauerkraut",
+          "share": 8,
+          "variants": [
+            "Kraut"
+          ]
+        },
+        {
+          "text": "Blumenkohl",
+          "share": 6,
+          "variants": [
+            "Karfiol"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0138",
+      "question": "Was steht auf einer Geburtstagstorte?",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Kerzen",
+          "share": 60,
+          "variants": [
+            "Kerze",
+            "Geburtstagskerzen"
+          ]
+        },
+        {
+          "text": "Zahl",
+          "share": 12,
+          "variants": [
+            "Zahlenkerze",
+            "Alter",
+            "Zahlen"
+          ]
+        },
+        {
+          "text": "Name",
+          "share": 10,
+          "variants": [
+            "Namen"
+          ]
+        },
+        {
+          "text": "Happy Birthday",
+          "share": 8,
+          "variants": [
+            "Alles Gute",
+            "Herzlichen Glückwunsch"
+          ]
+        },
+        {
+          "text": "Figuren",
+          "share": 5,
+          "variants": [
+            "Fondantfiguren",
+            "Marzipanfiguren"
+          ]
+        },
+        {
+          "text": "Wunderkerze",
+          "share": 3,
+          "variants": [
+            "Wunderkerzen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0139",
+      "question": "Nenne einen Glücksbringer zu Silvester.",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Schornsteinfeger",
+          "share": 22,
+          "variants": [
+            "Kaminfeger",
+            "Schornsteinfegerin"
+          ]
+        },
+        {
+          "text": "Glücksschwein",
+          "share": 22,
+          "variants": [
+            "Schwein",
+            "Marzipanschwein",
+            "Schweinchen"
+          ]
+        },
+        {
+          "text": "Kleeblatt",
+          "share": 18,
+          "variants": [
+            "Glücksklee",
+            "Vierblättriges Kleeblatt",
+            "Klee"
+          ]
+        },
+        {
+          "text": "Hufeisen",
+          "share": 13,
+          "variants": [
+            "Hufeisen aus Schokolade"
+          ]
+        },
+        {
+          "text": "Fliegenpilz",
+          "share": 7,
+          "variants": [
+            "Pilz"
+          ]
+        },
+        {
+          "text": "Marienkäfer",
+          "share": 4,
+          "variants": [
+            "Glückskäfer"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0140",
+      "question": "Nenne ein Gericht mit Fisch.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Fischstäbchen",
+          "share": 35,
+          "variants": [
+            "Fischstäbli"
+          ]
+        },
+        {
+          "text": "Lachs",
+          "share": 15,
+          "variants": [
+            "Lachsfilet"
+          ]
+        },
+        {
+          "text": "Backfisch",
+          "share": 12,
+          "variants": [
+            "Bratfisch",
+            "Fish and Chips"
+          ]
+        },
+        {
+          "text": "Sushi",
+          "share": 10,
+          "variants": [
+            "Maki"
+          ]
+        },
+        {
+          "text": "Matjes",
+          "share": 8,
+          "variants": [
+            "Hering",
+            "Rollmops"
+          ]
+        },
+        {
+          "text": "Forelle",
+          "share": 6,
+          "variants": [
+            "Forelle Müllerin"
+          ]
+        },
+        {
+          "text": "Thunfischsalat",
+          "share": 4,
+          "variants": [
+            "Thunfisch"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0141",
+      "question": "Nenne eine Marmeladensorte.",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Erdbeere",
+          "share": 45,
+          "variants": [
+            "Erdbeermarmelade",
+            "Erdbeerkonfitüre"
+          ]
+        },
+        {
+          "text": "Kirsche",
+          "share": 15,
+          "variants": [
+            "Kirschmarmelade"
+          ]
+        },
+        {
+          "text": "Aprikose",
+          "share": 12,
+          "variants": [
+            "Aprikosenmarmelade",
+            "Marille"
+          ]
+        },
+        {
+          "text": "Himbeere",
+          "share": 10,
+          "variants": [
+            "Himbeermarmelade"
+          ]
+        },
+        {
+          "text": "Pflaume",
+          "share": 5,
+          "variants": [
+            "Pflaumenmus",
+            "Zwetschgenmus",
+            "Powidl"
+          ]
+        },
+        {
+          "text": "Orange",
+          "share": 5,
+          "variants": [
+            "Orangenmarmelade",
+            "Bitterorange"
+          ]
+        },
+        {
+          "text": "Johannisbeere",
+          "share": 4,
+          "variants": [
+            "Johannisbeergelee",
+            "Ribisel"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0142",
+      "question": "Nenne ein Gericht, das nach Knoblauch riecht.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Tzatziki",
+          "share": 35,
+          "variants": [
+            "Zaziki"
+          ]
+        },
+        {
+          "text": "Knoblauchbrot",
+          "share": 20,
+          "variants": [
+            "Knoblauchbaguette",
+            "Kräuterbaguette"
+          ]
+        },
+        {
+          "text": "Aioli",
+          "share": 12,
+          "variants": [
+            "Knoblauchmayo",
+            "Knoblauchsoße",
+            "Knoblauchsauce"
+          ]
+        },
+        {
+          "text": "Döner",
+          "share": 10,
+          "variants": [
+            "Kebab"
+          ]
+        },
+        {
+          "text": "Aglio e Olio",
+          "share": 8,
+          "variants": [
+            "Knoblauchspaghetti",
+            "Spaghetti aglio e olio"
+          ]
+        },
+        {
+          "text": "Gyros",
+          "share": 6,
+          "variants": [
+            "Gyrosteller"
+          ]
+        },
+        {
+          "text": "Knoblauchgarnelen",
+          "share": 4,
+          "variants": [
+            "Scampi",
+            "Garnelen in Knoblauch"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0143",
+      "question": "Was gehört in ein Salatdressing?",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Essig",
+          "share": 35,
+          "variants": [
+            "Balsamico",
+            "Weinessig"
+          ]
+        },
+        {
+          "text": "Öl",
+          "share": 30,
+          "variants": [
+            "Olivenöl",
+            "Sonnenblumenöl"
+          ]
+        },
+        {
+          "text": "Salz",
+          "share": 10,
+          "variants": [
+            "Meersalz"
+          ]
+        },
+        {
+          "text": "Pfeffer",
+          "share": 8,
+          "variants": [
+            "Schwarzer Pfeffer"
+          ]
+        },
+        {
+          "text": "Senf",
+          "share": 6,
+          "variants": [
+            "Dijonsenf"
+          ]
+        },
+        {
+          "text": "Zucker",
+          "share": 4,
+          "variants": [
+            "Prise Zucker"
+          ]
+        },
+        {
+          "text": "Honig",
+          "share": 3,
+          "variants": [
+            "Flüssiger Honig"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0144",
+      "question": "Nenne eine Zutat für Kartoffelsalat außer Kartoffeln.",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Gurken",
+          "share": 30,
+          "variants": [
+            "Gewürzgurken",
+            "Essiggurken",
+            "Saure Gurken"
+          ]
+        },
+        {
+          "text": "Zwiebeln",
+          "share": 25,
+          "variants": [
+            "Zwiebel"
+          ]
+        },
+        {
+          "text": "Mayonnaise",
+          "share": 20,
+          "variants": [
+            "Mayo",
+            "Majo"
+          ]
+        },
+        {
+          "text": "Speck",
+          "share": 8,
+          "variants": [
+            "Speckwürfel"
+          ]
+        },
+        {
+          "text": "Brühe",
+          "share": 6,
+          "variants": [
+            "Gemüsebrühe"
+          ]
+        },
+        {
+          "text": "Eier",
+          "share": 6,
+          "variants": [
+            "Ei"
+          ]
+        },
+        {
+          "text": "Essig",
+          "share": 3,
+          "variants": [
+            "Weinessig"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0145",
+      "question": "Was kommt in einen Cocktail?",
+      "difficulty": "mittel",
+      "likelyAnswers": [
+        {
+          "text": "Eiswürfel",
+          "share": 35,
+          "variants": [
+            "Eis",
+            "Crushed Ice"
+          ]
+        },
+        {
+          "text": "Limette",
+          "share": 20,
+          "variants": [
+            "Limetten",
+            "Limettensaft"
+          ]
+        },
+        {
+          "text": "Rum",
+          "share": 15,
+          "variants": [
+            "Weißer Rum"
+          ]
+        },
+        {
+          "text": "Minze",
+          "share": 10,
+          "variants": [
+            "Minzblätter",
+            "Pfefferminze"
+          ]
+        },
+        {
+          "text": "Saft",
+          "share": 8,
+          "variants": [
+            "Orangensaft",
+            "Ananassaft",
+            "Fruchtsaft"
+          ]
+        },
+        {
+          "text": "Schirmchen",
+          "share": 5,
+          "variants": [
+            "Cocktailschirmchen"
+          ]
+        },
+        {
+          "text": "Strohhalm",
+          "share": 4,
+          "variants": [
+            "Trinkhalm"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0146",
+      "question": "Was darf auf einer Party nie fehlen?",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Musik",
+          "share": 45,
+          "variants": [
+            "Mukke",
+            "Playlist",
+            "DJ"
+          ]
+        },
+        {
+          "text": "Getränke",
+          "share": 25,
+          "variants": [
+            "Alkohol",
+            "Bier",
+            "Drinks"
+          ]
+        },
+        {
+          "text": "Gute Laune",
+          "share": 10,
+          "variants": [
+            "Stimmung",
+            "Spaß"
+          ]
+        },
+        {
+          "text": "Freunde",
+          "share": 8,
+          "variants": [
+            "Leute",
+            "Gäste"
+          ]
+        },
+        {
+          "text": "Snacks",
+          "share": 6,
+          "variants": [
+            "Knabberzeug",
+            "Chips"
+          ]
+        },
+        {
+          "text": "Tanzfläche",
+          "share": 4,
+          "variants": [
+            "Tanzen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0147",
+      "question": "Welches Obst kommt in eine Bowle?",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Erdbeeren",
+          "share": 50,
+          "variants": [
+            "Erdbeere"
+          ]
+        },
+        {
+          "text": "Pfirsich",
+          "share": 15,
+          "variants": [
+            "Pfirsiche"
+          ]
+        },
+        {
+          "text": "Ananas",
+          "share": 12,
+          "variants": [
+            "Ananasstücke"
+          ]
+        },
+        {
+          "text": "Melone",
+          "share": 8,
+          "variants": [
+            "Wassermelone"
+          ]
+        },
+        {
+          "text": "Orangen",
+          "share": 5,
+          "variants": [
+            "Orange"
+          ]
+        },
+        {
+          "text": "Kirschen",
+          "share": 4,
+          "variants": [
+            "Kirsche"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0148",
+      "question": "Wie isst man sein Frühstücksei am liebsten?",
+      "difficulty": "leicht",
+      "likelyAnswers": [
+        {
+          "text": "Weich",
+          "share": 45,
+          "variants": [
+            "Weichgekocht",
+            "Weiches Ei"
+          ]
+        },
+        {
+          "text": "Hart",
+          "share": 25,
+          "variants": [
+            "Hartgekocht",
+            "Hartes Ei"
+          ]
+        },
+        {
+          "text": "Mit Salz",
+          "share": 15,
+          "variants": [
+            "Salz",
+            "Gesalzen"
+          ]
+        },
+        {
+          "text": "Wachsweich",
+          "share": 8,
+          "variants": [
+            "Halbweich",
+            "Mittel"
+          ]
+        },
+        {
+          "text": "Gar nicht",
+          "share": 3,
+          "variants": [
+            "Kein Ei",
+            "Mag keine Eier"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maj-ef-0150",
+      "question": "Was trinkt man an einem heißen Sommertag?",
+      "difficulty": "schwer",
+      "likelyAnswers": [
+        {
+          "text": "Wasser",
+          "share": 22,
+          "variants": [
+            "Mineralwasser",
+            "Sprudel"
+          ]
+        },
+        {
+          "text": "Eistee",
+          "share": 15,
+          "variants": [
+            "Ice Tea"
+          ]
+        },
+        {
+          "text": "Radler",
+          "share": 15,
+          "variants": [
+            "Alster",
+            "Alsterwasser"
+          ]
+        },
+        {
+          "text": "Apfelschorle",
+          "share": 12,
+          "variants": [
+            "Schorle",
+            "Apfelsaftschorle"
+          ]
+        },
+        {
+          "text": "Aperol Spritz",
+          "share": 10,
+          "variants": [
+            "Aperol",
+            "Spritz"
+          ]
+        },
+        {
+          "text": "Limonade",
+          "share": 8,
+          "variants": [
+            "Limo",
+            "Zitronenlimonade"
+          ]
+        },
+        {
+          "text": "Bier",
+          "share": 8,
+          "variants": [
+            "Pils",
+            "Helles"
+          ]
+        }
+      ]
+    }
+  ]
+}

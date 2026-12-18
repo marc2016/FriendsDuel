@@ -27,4 +27,22 @@ class WordPairRulesTest {
         .contains(
             "Die Schwierigkeit „extrem“ gibt es nicht, erlaubt sind leicht, mittel und schwer.");
   }
+
+  @Test
+  void aMissingIdAMissingMajorityWordAndASpyWordOf41CharactersAreInvalid() {
+    assertThat(
+            WordPairRules.violationsOf(
+                new WordPair(" ", "essen-trinken", "Kaffee", "Tee", "leicht")))
+        .containsExactly("Die Kennung fehlt.");
+    assertThat(WordPairRules.violationsOf(pair(" ", "Tee", "mittel")))
+        .containsExactly("Das Wort der Mehrheit fehlt.");
+    assertThat(WordPairRules.violationsOf(pair("Kaffee", "x".repeat(41), "schwer")))
+        .containsExactly("Das Wort des Spions hat mehr als 40 Zeichen.");
+  }
+
+  @Test
+  void twoMissingWordsAreNotAlsoCountedAsEqual() {
+    assertThat(WordPairRules.violationsOf(pair("", "", "leicht")))
+        .containsExactly("Das Wort der Mehrheit fehlt.", "Das Wort des Spions fehlt.");
+  }
 }

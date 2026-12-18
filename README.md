@@ -6,8 +6,8 @@
 
 ## Was FriendsDuel kann
 
-- **Acht Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich?, Stadt, Land, Fluss, Turmverteidigung und Bluff-Quiz, dazu Filmplakate, wenn ein TMDB-Schlüssel eingerichtet ist.
-- **Tausende Inhalte dabei:** 400 Umfragen, 586 Mehrheitsfragen, 806 Schätzfragen, 461 Wortpaare, 1.030 Begriffe, 3.369 Antworten für Stadt, Land, Fluss und 432 Bluff-Fragen, auf Deutsch und geprüft. Noch nie gestellte Fragen kommen zuerst dran.
+- **Acht Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich?, Stadt, Land, Fluss, Tabu und Turmverteidigung, dazu Filmplakate, wenn ein TMDB-Schlüssel eingerichtet ist.
+- **Tausende Inhalte dabei:** 400 Umfragen, 586 Mehrheitsfragen, 806 Schätzfragen, 461 Wortpaare, 1.030 Begriffe, 3.369 Antworten für Stadt, Land, Fluss und 1.293 Tabu-Karten, auf Deutsch und geprüft. Noch nie gestellte Fragen kommen zuerst dran.
 - **Am Tisch oder online:** Ein Fernseher zeigt das Spiel groß, die Handys sind Buzzer und Eingabe. Oder jeder spielt an seinem eigenen Gerät.
 - **Ein Abend nach Wunsch:** Der Raum-Admin stellt eine Playlist aus Runden zusammen, jede mit eigenen Einstellungen und einem Punkte-Multiplikator von ×1 bis ×5.
 - **Bots als Gegner:** Zu zweit, bei ungleichen Teams oder zum Ausprobieren holt der Raum-Admin Bots dazu, leicht, mittel oder schwer. Sie spielen Umfragebrett, Filmplakate, Schätzduell und Mehrheit gewinnt mit und zählen in keiner Bestenliste.
@@ -127,26 +127,6 @@ Alle bekommen dasselbe geheime Wort, nur einer nicht: Der Spion hat ein ähnlich
 
 ![Auflösung auf dem Fernseher: Carla war der Spion, Wald gegen Dschungel](docs/screenshots/tv-undercover-aufloesung.png)
 
-### Bluff-Quiz
-
-Eine echte Quizfrage, deren Antwort kaum jemand kennt, etwa „Was ist ein ‚Pömpel‘?“. Jeder erfindet geheim eine Antwort, die so echt klingt, dass andere darauf hereinfallen.
-
-- Wer aus Versehen die richtige Antwort schreibt, erfährt es und muss sich etwas anderes ausdenken.
-- Dann stehen alle Antworten gemischt da, die erfundenen und die echte, und jeder tippt auf die, die er für wahr hält.
-- Punkte gibt es für die richtige Wahl und für jeden Spieler des anderen Teams, der auf die eigene Erfindung hereinfällt.
-- Die Auflösung kommt in drei Schritten: wer was gewählt hat, wer was erfunden hat, dann die Wahrheit.
-- Am meisten Spaß ab drei Spielern; mit weniger füllt das Spiel die Auswahl mit Ködern auf.
-
-![Bluff-Quiz auf dem Fernseher: die gemischten Antworten zu einer Frage, wer schon abgestimmt hat](docs/screenshots/tv-bluff.png)
-
-<p>
-  <img src="docs/screenshots/phone-bluff.png" alt="Handy beim Bluffen: die Frage und das Feld für die erfundene Antwort" width="250">
-  <img src="docs/screenshots/phone-bluff-abstimmung.png" alt="Handy bei der Abstimmung: alle Antworten als Knöpfe, die eigene gesperrt" width="250">
-  <img src="docs/screenshots/phone-bluff-aufloesung.png" alt="Handy bei der Auflösung: wer was gewählt und erfunden hat und die Wahrheit" width="250">
-</p>
-
-![Auflösung auf dem Fernseher: wer was gewählt und erfunden hat, die richtige Antwort leuchtet](docs/screenshots/tv-bluff-aufloesung.png)
-
 ### Wer bin ich?
 
 Jeder bekommt einen geheimen Begriff, eine Person, Figur, ein Tier oder ein Ding. Alle anderen sehen ihn auf ihrem Handy, nur man selbst nicht.
@@ -180,6 +160,25 @@ Ein Buchstabe wird gezogen, jeder füllt auf dem Handy seine Kategorien aus: Sta
   <img src="docs/screenshots/phone-stadtlandfluss-schreiben.png" alt="Handy beim Schreiben: der Buchstabe, die Kategorien und der Stopp-Knopf" width="250">
   <img src="docs/screenshots/phone-stadtlandfluss-pruefen.png" alt="Handy beim Prüfen: ein angezweifeltes Wort mit Daumen hoch und runter" width="250">
 </p>
+
+### Tabu
+
+Erklären, ohne die verbotenen Wörter zu sagen. Die Teams sind abwechselnd dran, im Team erklärt reihum ein anderer.
+
+- Der Erklärer sieht auf seinem Handy den Begriff und fünf verbotene Wörter und drückt „Richtig“ oder „Weiter“, sein Team ruft die Lösung.
+- Das andere Team sieht dieselbe Karte und buzzert, sobald ein verbotenes Wort fällt. Ein Verstoß kostet Punkte.
+- Online ohne Anruf geht es auch getippt: Der Server lässt keinen Hinweis mit verbotenem Wort durch und erkennt richtige Tipps selbst.
+- Der Fernseher zeigt, wer erklärt, die Punkte des Zugs und die erledigten Karten, aber nie die laufende Karte.
+
+![Tabu auf dem Fernseher: Anna erklärt für Team Rot, darunter die erledigten Karten mit erraten, übersprungen und Verstoß](docs/screenshots/tv-tabu.png)
+
+<p>
+  <img src="docs/screenshots/phone-tabu-erklaerer.png" alt="Handy des Erklärers: Begriff, verbotene Wörter und die Knöpfe Richtig und Weiter" width="250">
+  <img src="docs/screenshots/phone-tabu-waechter.png" alt="Handy eines Wächters: dieselbe Karte, dazu der Buzzer" width="250">
+  <img src="docs/screenshots/phone-tabu-getippt.png" alt="Handy beim getippten Tabu: Hinweise des Erklärers, ein Tipp daneben und das Feld für den nächsten Tipp" width="250">
+</p>
+
+![Ein Wächter hat gebuzzert: der Tabu-Stempel auf dem Fernseher](docs/screenshots/tv-tabu-verstoss.png)
 
 ### Turmverteidigung
 

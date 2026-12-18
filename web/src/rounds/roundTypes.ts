@@ -17,6 +17,7 @@ import { estimationDuel } from '@/rounds/estimationDuel/estimationDuel'
 import { whoAmI } from '@/rounds/whoAmI/whoAmI'
 import { undercover } from '@/rounds/undercover/undercover'
 import { towerDefense } from '@/rounds/towerDefense/towerDefense'
+import { taboo } from '@/rounds/taboo/taboo'
 import { bluffGame } from '@/rounds/bluffGame/bluffGame'
 
 export type RoundSettings = PlaylistEntryView['settings']
@@ -83,6 +84,7 @@ export const ROUND_TYPE_BLOCKS: Partial<Record<string, RoundTypeBlocks>> = {
   whoAmI,
   undercover,
   towerDefense,
+  taboo,
   bluffGame,
 }
 

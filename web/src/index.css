@@ -687,7 +687,7 @@
   }
 }
 
-/* The stage of Pixel: a picture of a few hundred pixels, drawn by pixelStage.ts and scaled up
+/* The stage of Pixel: a TV studio of a few hundred pixels, drawn by tvStudio.ts and scaled up
    without smoothing, under scanlines one stage pixel apart. Only this backdrop knows these colours. */
 @layer components {
   .pixel-backdrop {

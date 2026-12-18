@@ -1,6 +1,12 @@
 import { render, screen } from '@testing-library/react'
 import { PixelBackdrop } from '@/looks/PixelBackdrop'
-import { paintPixelStage } from '@/looks/pixelStage'
+
+vi.mock('@/looks/tvStudio', () => ({
+  pixelStagePictures: () => ({
+    wide: 'data:image/png;studio-wide',
+    tall: 'data:image/png;studio-tall',
+  }),
+}))
 
 test('the stage of Pixel lies behind the page and lays scanlines over its picture', () => {
   render(<PixelBackdrop />)
@@ -11,21 +17,14 @@ test('the stage of Pixel lies behind the page and lays scanlines over its pictur
   expect(backdrop).toContainElement(screen.getByTestId('scanlines'))
 })
 
-test('the stage of Pixel is painted in whole pixels inside its picture, the same on every screen', () => {
-  const paintOnce = () => {
-    const pixels: string[] = []
-    const paint = {
-      fillStyle: '' as string | CanvasGradient | CanvasPattern,
-      fillRect(x: number, y: number, width: number, height: number) {
-        for (const value of [x, y, width, height]) expect(Number.isInteger(value)).toBe(true)
-        pixels.push(`${String(paint.fillStyle)} ${x} ${y} ${width} ${height}`)
-      },
-    }
-    paintPixelStage(paint, 320, 180, 0.66)
-    return pixels
-  }
+test('the stage of Pixel shows the wide TV studio on wide screens and the tall one on tall screens', () => {
+  render(<PixelBackdrop />)
 
-  const first = paintOnce()
-  expect(first.length).toBeGreaterThan(1000)
-  expect(paintOnce()).toEqual(first)
+  const backdrop = screen.getByTestId('look-backdrop')
+  expect(backdrop.style.getPropertyValue('--pixel-stage-wide')).toBe(
+    'url(data:image/png;studio-wide)',
+  )
+  expect(backdrop.style.getPropertyValue('--pixel-stage-tall')).toBe(
+    'url(data:image/png;studio-tall)',
+  )
 })

@@ -102,7 +102,7 @@ function star(g, rows, ox, oy, fill = C.gold) {
 // ---------- Idee A: Pixel-Wappen ----------
 // Das heutige Wappen, Form für Form auf ein 64er-Raster gebracht.
 function ideeA(compact = false) {
-  const U = 200 / 60, W = 64, DY = 4, H = (compact ? 67 : 70) + DY, OX = -(W * U - 200) / 2
+  const U = 200 / 60, W = 64, DY = 0, H = (compact ? 67 : 70) + DY, OX = -(W * U - 200) / 2
   const g = grid(W, H)
   const P = (d) => fromPath(d, W, H, U, OX, -DY * U)
   const outer = P('M28 48 Q100 34 172 48 L170 124 Q164 178 100 218 Q36 178 30 124 Z')
@@ -140,9 +140,9 @@ function ideeA(compact = false) {
     const m = mask(W, H, (x, y) => probe.isPointInPath(path, x + 0.5, y + 0.5))
     shape(g, m, (x, y) => y < sy - size * 0.2 ? C.goldHi : y > sy + size * 0.35 ? C.goldLo : C.gold)
   }
-  bigStar(13, 15, 7.5)
-  bigStar(W - 13, 15, 7.5)
-  bigStar(mid, 10, 10)
+  bigStar(14, 16, 7.5)
+  bigStar(W - 14, 16, 7.5)
+  bigStar(mid, 11, 10)
   return withShadow(g, 2, 2)
 }
 

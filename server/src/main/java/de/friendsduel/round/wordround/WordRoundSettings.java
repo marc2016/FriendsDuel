@@ -4,7 +4,12 @@ import de.friendsduel.room.RejectionException;
 import org.jspecify.annotations.Nullable;
 
 public record WordRoundSettings(
-    int turns, int categories, @Nullable String pack, int secondsToWrite, int secondsToCheck) {
+    int turns,
+    int categories,
+    @Nullable String pack,
+    @Nullable String packName,
+    int secondsToWrite,
+    int secondsToCheck) {
 
   public WordRoundSettings {
     if (turns < 1 || turns > 5) {
@@ -12,6 +17,9 @@ public record WordRoundSettings(
     }
     if (categories < 3 || categories > 6) {
       throw new RejectionException("Die Zahl der Kategorien muss zwischen 3 und 6 liegen.");
+    }
+    if (pack == null && packName != null) {
+      throw new RejectionException("Dieses Paket gibt es nicht.");
     }
     if (secondsToWrite < 30 || secondsToWrite > 300) {
       throw new RejectionException(

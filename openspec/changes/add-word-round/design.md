@@ -33,7 +33,7 @@ Siehe proposal.md – Why und die Specs `word-round` und `word-catalog` für das
 | Baustein | Aufgabe |
 |---|---|
 | `WordRoundType` | `id()` `wordRound`, `name()` „Stadt, Land, Fluss“. `offered()` nur, solange der Katalog mindestens ein Paket nennt. Holt beim `start` die Kategorien aus dem Katalog, meldet sie als gespielt und zieht die Buchstaben. |
-| `WordRoundSettings` | Record `(turns, categories, pack, secondsToWrite, secondsToCheck)` mit den Grenzen der Spec im Konstruktor und deutschen Meldungen. `pack` ist `null` für alle Pakete. |
+| `WordRoundSettings` | Record `(turns, categories, pack, packName, secondsToWrite, secondsToCheck)` mit den Grenzen der Spec im Konstruktor und deutschen Meldungen. `pack` ist `null` für alle Pakete. `packName` ist wie bei „Mehrheit gewinnt“ der Anzeigename des Pakets für die Playlist, `null` ohne Paket; `checkSettings` lehnt einen Namen ab, der nicht der des Pakets ist. |
 | `WordRoundChoices` | Alle Pakete aus `allPacks()` mit Kennung und Anzeigenamen für das Formular; eines ohne auswählbare Kategorie zeigt das Formular als „(keine Kategorien)“, damit ein so eingestellter Eintrag einen Wert der Auswahl behält. `checkSettings` lehnt ein Paket ab, das `allPacks()` nicht nennt. |
 | `WordRound` | Zustand: die Kategorien der Runde vollständig mit Wortlisten (nur auf dem Server), die gezogenen Buchstaben, Nummer des laufenden Durchgangs, Phase, die Zettel des laufenden Durchgangs, die Teams aus `RoundStart`, die entfernten Spieler und die Punkte je Team bisher. |
 | `WordPhase` | Versiegelt: `Writing(timeLimit, stoppedBy)`, `Checking(timeLimit, cells, challenges, done)`, `Showing(timeLimit, result)` und `Over` (JSON-Namen `writing`, `checking`, `showing`, `over`). Jede Phase außer `Over` trägt ein `TimeLimit`, damit Restzeit und Zeitbalken der Plattform laufen. |
@@ -140,7 +140,7 @@ Jeder Spieler kann „Fertig“ melden. Haben alle teilnehmenden, nicht entfernt
 | `players` | Spieler der Runde mit Team und Zahl gefüllter Felder, ohne entfernte | alle |
 | `stoppedBy` | wer Stopp gedrückt hat | alle |
 | `ownSheet` | eigene Feldinhalte in `writing` | nur `Viewer.Player` mit diesem Spitznamen |
-| `table` | erst ab `checking`: je Kategorie die Felder aller Spieler mit Nummer, Spitzname, Team, Text, Prüfstand, Stimmen „gilt“ und „gilt nicht“, Punkten; je Kategorie bis zu 3 wahrscheinliche Antworten der Liste, die niemand geschrieben hat | alle |
+| `table` | erst ab `checking`: je Kategorie die Felder aller Spieler mit Nummer, Spitzname, Team, Text, Prüfstand, Stimmen „gilt“ und „gilt nicht“, Punkten und `own`, das nur in der Sicht des `Viewer.Player` wahr ist, der das Feld geschrieben hat; je Kategorie bis zu 3 wahrscheinliche Antworten der Liste, die niemand geschrieben hat | alle |
 | `ownVotes`, `done` | eigene Stimmen; wer „Fertig“ gemeldet hat | `ownVotes` nur für den Spieler, `done` für alle |
 | `turnPoints`, `roundPoints` | Punkte je Team im Durchgang (vorläufig in `checking`) und in der Runde | alle |
 

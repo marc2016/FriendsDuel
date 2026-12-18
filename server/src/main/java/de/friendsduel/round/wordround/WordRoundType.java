@@ -29,6 +29,7 @@ import de.friendsduel.round.wordround.WordRoundEffect.WordRoundStopped;
 import de.friendsduel.words.WordCatalog;
 import de.friendsduel.words.WordCategory;
 import de.friendsduel.words.WordEntry;
+import de.friendsduel.words.WordPack;
 import de.friendsduel.words.WordText;
 import java.time.Duration;
 import java.time.Instant;
@@ -81,7 +82,7 @@ class WordRoundType implements RoundType<WordRoundSettings, WordRound> {
 
   @Override
   public WordRoundSettings defaultSettings() {
-    return new WordRoundSettings(3, 5, null, 90, 40);
+    return new WordRoundSettings(3, 5, null, null, 90, 40);
   }
 
   @Override
@@ -91,9 +92,16 @@ class WordRoundType implements RoundType<WordRoundSettings, WordRound> {
 
   @Override
   public void checkSettings(WordRoundSettings settings) {
-    if (settings.pack() != null
-        && catalog.allPacks().stream().noneMatch(pack -> pack.id().equals(settings.pack()))) {
-      throw new RejectionException("Dieses Paket gibt es im Katalog nicht.");
+    if (settings.pack() == null) {
+      return;
+    }
+    WordPack pack =
+        catalog.allPacks().stream()
+            .filter(known -> known.id().equals(settings.pack()))
+            .findFirst()
+            .orElseThrow(() -> new RejectionException("Dieses Paket gibt es im Katalog nicht."));
+    if (!pack.name().equals(settings.packName())) {
+      throw new RejectionException("Dieses Paket gibt es nicht.");
     }
   }
 

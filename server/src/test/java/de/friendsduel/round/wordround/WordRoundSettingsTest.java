@@ -3,6 +3,7 @@ package de.friendsduel.round.wordround;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import de.friendsduel.room.RejectionException;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
@@ -23,9 +24,16 @@ class WordRoundSettingsTest {
       })
   void invalidValuesAreRejectedWithAMessageNamingTheReason(
       int turns, int categories, int secondsToWrite, int secondsToCheck, String message) {
-    assertThatThrownBy(
-            () -> new WordRoundSettings(turns, categories, null, secondsToWrite, secondsToCheck))
+    assertThatThrownBy(() ->
+            new WordRoundSettings(turns, categories, null, null, secondsToWrite, secondsToCheck))
         .isInstanceOf(RejectionException.class)
         .hasMessage(message);
+  }
+
+  @Test
+  void packNameWithoutAPackIsRejected() {
+    assertThatThrownBy(() -> new WordRoundSettings(3, 5, null, "Klassiker", 90, 40))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Dieses Paket gibt es nicht.");
   }
 }

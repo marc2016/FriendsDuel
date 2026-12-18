@@ -12,6 +12,7 @@ import { testRound } from '@/rounds/testRound'
 import { posterRound } from '@/rounds/posterRound'
 import { surveyBoard } from '@/rounds/surveyBoard'
 import { majorityGame } from '@/rounds/majorityGame/majorityGame'
+import { wordRound } from '@/rounds/wordRound/wordRound'
 
 export type RoundSettings = PlaylistEntryView['settings']
 
@@ -69,6 +70,7 @@ export const ROUND_TYPE_BLOCKS: Partial<Record<string, RoundTypeBlocks>> = {
   surveyBoard,
   posterRound,
   majorityGame,
+  wordRound,
 }
 
 export function roundTypeOf(roundTypes: RoundTypeView[], roundType: string) {

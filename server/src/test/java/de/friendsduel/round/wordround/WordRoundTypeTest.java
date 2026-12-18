@@ -82,17 +82,31 @@ class WordRoundTypeTest {
   void
       aNewEntryStadtLandFlussStartsWith3Turns5CategoriesFromAllPacks90SecondsToWriteAnd40ToCheck() {
     assertThat(wordRound.name()).isEqualTo("Stadt, Land, Fluss");
-    assertThat(wordRound.defaultSettings()).isEqualTo(new WordRoundSettings(3, 5, null, 90, 40));
+    assertThat(wordRound.defaultSettings())
+        .isEqualTo(new WordRoundSettings(3, 5, null, null, 90, 40));
   }
 
   @Test
   void aPackThatTheCatalogDoesNotNameIsRejected() {
     catalog.names(new WordPack("klassiker", "Klassiker", 7));
 
-    assertThatThrownBy(
-            () -> wordRound.checkSettings(new WordRoundSettings(3, 5, "weltraum", 90, 40)))
+    assertThatThrownBy(() ->
+            wordRound.checkSettings(new WordRoundSettings(3, 5, "weltraum", "Weltraum", 90, 40)))
         .isInstanceOf(RejectionException.class)
         .hasMessage("Dieses Paket gibt es im Katalog nicht.");
+  }
+
+  @Test
+  void aPackWhoseNameIsNotTheNameOfThatPackInTheCatalogIsRejected() {
+    catalog.names(
+        new WordPack("klassiker", "Klassiker", 7),
+        new WordPack("essen-trinken", "Essen & Trinken", 5));
+
+    assertThatThrownBy(() ->
+            wordRound.checkSettings(
+                new WordRoundSettings(3, 5, "klassiker", "Essen & Trinken", 90, 40)))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Dieses Paket gibt es nicht.");
   }
 
   @Test
@@ -124,7 +138,8 @@ class WordRoundTypeTest {
         category("slf-kl-land", "Land", letter("B", "Belgien", "Brasilien", "Bulgarien")),
         category("slf-kl-fluss", "Fluss", letter("B", "Bode", "Bober", "Brahmaputra")));
 
-    WordRound round = wordRound.start(new WordRoundSettings(3, 5, "klassiker", 90, 40), START);
+    WordRound round =
+        wordRound.start(new WordRoundSettings(3, 5, "klassiker", "Klassiker", 90, 40), START);
 
     assertThat(catalog.pickedPack).contains("klassiker");
     assertThat(wordRound.viewFor(round, ANNAS_PHONE).categories())
@@ -348,6 +363,30 @@ class WordRoundTypeTest {
     assertThat(stadt.cells().get(0).group()).isEqualTo(stadt.cells().get(1).group());
     assertThat(stadt.cells().get(2).group()).isNotEqualTo(stadt.cells().get(0).group());
     assertThat(stadt.likely()).containsExactly("Bremen", "Bochum", "Bielefeld");
+  }
+
+  @Test
+  void bensPhoneMarksOnlyHisOwnBerlinAsHisOwnAndNotAnnasBerlinWithTheSameText() {
+    WordRound round = timeUp(turnWithB(), 90);
+
+    assertThat(
+            wordRound.viewFor(round, new Viewer.Player(BEN, Team.RED)).table().get(STADT).cells())
+        .extracting(WordRoundCell::nickname, WordRoundCell::text, WordRoundCell::own)
+        .containsExactly(
+            tuple("Anna", "Berlin", false),
+            tuple("Ben", "Berlin", true),
+            tuple("Carla", "Bonn", false));
+  }
+
+  @Test
+  void theMainScreenMarksNoFieldAsItsOwn() {
+    WordRound round = timeUp(turnWithB(), 90);
+
+    assertThat(wordRound.viewFor(round, new Viewer.Spectator()).table())
+        .flatExtracting(WordRoundRow::cells)
+        .extracting(WordRoundCell::own)
+        .isNotEmpty()
+        .containsOnly(false);
   }
 
   @Test
@@ -578,7 +617,7 @@ class WordRoundTypeTest {
             "Fluss",
             letter("B", "Bode", "Bober", "Brahmaputra"),
             letter("F", "Fulda", "Fils", "Fränkische Saale")));
-    WordRound round = wordRound.start(new WordRoundSettings(5, 3, null, 90, 40), START);
+    WordRound round = wordRound.start(new WordRoundSettings(5, 3, null, null, 90, 40), START);
     assertThat(wordRound.viewFor(round, ANNAS_PHONE).turnCount()).isEqualTo(2);
 
     round = timeUp(timeUp(timeUp(round, 90), 130), 138);
@@ -609,7 +648,7 @@ class WordRoundTypeTest {
   @Test
   void aRoundOf2TurnsGivesTheSumOfItsTurnsOnceItIsOver() {
     catalog.offers(stadtLandFluss());
-    WordRound round = wordRound.start(new WordRoundSettings(2, 3, null, 90, 40), START);
+    WordRound round = wordRound.start(new WordRoundSettings(2, 3, null, null, 90, 40), START);
     round = written(round, ANNA, STADT, "Berlin");
     round = written(round, CARLA, STADT, "Bonn");
     round = timeUp(timeUp(timeUp(round, 90), 130), 138);
@@ -761,7 +800,9 @@ class WordRoundTypeTest {
         category("slf-et-gericht", "Gericht", letter("B", "Bratwurst", "Burger", "Borschtsch")),
         category("slf-et-gewuerz", "Gewürz", letter("B", "Basilikum", "Bärlauch", "Beifuß")));
 
-    WordRound round = wordRound.start(new WordRoundSettings(2, 4, "essen-trinken", 120, 60), START);
+    WordRound round =
+        wordRound.start(
+            new WordRoundSettings(2, 4, "essen-trinken", "Essen & Trinken", 120, 60), START);
     assertThat(wordRound.timeLimit(round))
         .contains(new TimeLimit(ROUND_START, ROUND_START.plusSeconds(120)));
     round = timeUp(round, 120);

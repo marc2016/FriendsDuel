@@ -47,7 +47,8 @@ public record WordRoundView(
       CheckStatus status,
       int valid,
       int invalid,
-      int points) {}
+      int points,
+      boolean own) {}
 
   private static final int LIKELY_SHOWN = 3;
 
@@ -64,7 +65,7 @@ public record WordRoundView(
         round.phase() instanceof Writing writing && writing.stoppedBy() != null
             ? writing.stoppedBy().value()
             : null,
-        tableOf(round),
+        tableOf(round, viewer),
         turnPointsOf(round),
         round.roundPoints(),
         ownVotesOf(round, viewer),
@@ -114,23 +115,24 @@ public record WordRoundView(
     };
   }
 
-  private static List<WordRoundRow> tableOf(WordRound round) {
+  private static List<WordRoundRow> tableOf(WordRound round, Viewer viewer) {
     if (!(round.phase() instanceof Revealed revealed)) {
       return List.of();
     }
     return IntStream.range(0, round.categories().size())
-        .mapToObj(category -> rowOf(round, category, revealed))
+        .mapToObj(category -> rowOf(round, viewer, category, revealed))
         .toList();
   }
 
-  private static WordRoundRow rowOf(WordRound round, int category, Revealed revealed) {
+  private static WordRoundRow rowOf(
+      WordRound round, Viewer viewer, int category, Revealed revealed) {
     List<Cell> inRow =
         revealed.cells().stream().filter(cell -> cell.category() == category).toList();
     List<String> groups = inRow.stream().map(Cell::group).distinct().toList();
     return new WordRoundRow(
         round.categories().get(category).name(),
         inRow.stream()
-            .map(cell -> cellOf(round, revealed, cell, groups.indexOf(cell.group()) + 1))
+            .map(cell -> cellOf(round, viewer, revealed, cell, groups.indexOf(cell.group()) + 1))
             .toList(),
         round.listedFor(category).stream()
             .filter(entry -> entry.likely() && !groups.contains(entry.id()))
@@ -139,7 +141,8 @@ public record WordRoundView(
             .toList());
   }
 
-  private static WordRoundCell cellOf(WordRound round, Revealed revealed, Cell cell, int group) {
+  private static WordRoundCell cellOf(
+      WordRound round, Viewer viewer, Revealed revealed, Cell cell, int group) {
     Optional<Challenge> challenge = revealed.challengeOf(cell.number());
     return new WordRoundCell(
         cell.number(),
@@ -150,7 +153,8 @@ public record WordRoundView(
         cell.status(),
         challenge.map(votes -> votes.countOf(true)).orElse(0),
         challenge.map(votes -> votes.countOf(false)).orElse(0),
-        cell.points());
+        cell.points(),
+        viewer instanceof Viewer.Player player && player.nickname().equals(cell.player()));
   }
 
   private static List<String> ownSheetOf(WordRound round, Viewer viewer) {

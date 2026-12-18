@@ -6,6 +6,7 @@ import de.friendsduel.drawing.DrawingTerm;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Team;
+import de.friendsduel.round.Lineup;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEffect.ForEveryone;
 import de.friendsduel.round.RoundEvent;
@@ -17,6 +18,7 @@ import de.friendsduel.round.RoundInput;
 import de.friendsduel.round.RoundStart;
 import de.friendsduel.round.RoundStep;
 import de.friendsduel.round.RoundType;
+import de.friendsduel.round.RoundTypePresentation;
 import de.friendsduel.round.TimeLimit;
 import de.friendsduel.round.Viewer;
 import de.friendsduel.round.drawingguess.DrawingGuessChoices.DrawingGuessChoicePack;
@@ -48,6 +50,12 @@ import org.springframework.stereotype.Component;
 @Component
 class DrawingGuessRoundType implements RoundType<DrawingGuessSettings, DrawingGuess> {
 
+  private static final RoundTypePresentation PRESENTATION =
+      new RoundTypePresentation(
+          "Einer zeichnet einen Begriff auf dem Handy, alle sehen jeden Strich sofort. Zuerst rät das eigene Team, dann darf das andere Team stehlen. Je schneller, desto mehr Punkte.",
+          Lineup.TEAM_VS_TEAM,
+          7);
+
   static final int GO = 1;
   static final int SWAP = 2;
   static final int CLEAR = 3;
@@ -65,6 +73,11 @@ class DrawingGuessRoundType implements RoundType<DrawingGuessSettings, DrawingGu
   @Override
   public String id() {
     return "drawingGuess";
+  }
+
+  @Override
+  public RoundTypePresentation presentation() {
+    return PRESENTATION;
   }
 
   @Override

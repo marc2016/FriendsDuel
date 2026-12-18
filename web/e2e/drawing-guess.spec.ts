@@ -29,8 +29,7 @@ async function addDrawingGuess(page: Page) {
   const menu = await openSettings(page, 'Playlist')
   const entries = menu.getByRole('listitem')
   const entriesBefore = await entries.count()
-  await menu.getByLabel('Rundentyp').selectOption({ label: 'Zeichnen & Raten' })
-  await menu.getByRole('button', { name: 'Zur Playlist hinzufügen' }).click()
+  await menu.getByRole('button', { name: 'Zeichnen & Raten hinzufügen' }).click()
   await expect(entries).toHaveCount(entriesBefore + 1)
   await closeSettings(page)
 }

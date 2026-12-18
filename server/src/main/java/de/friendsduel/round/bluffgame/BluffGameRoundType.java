@@ -285,7 +285,7 @@ class BluffGameRoundType implements RoundType<BluffGameSettings, BluffGame> {
           state.phase() instanceof Voting
               && state.participates(player)
               && state.voteOf(player).isEmpty();
-      case BUZZ, ACCEPT_ANSWER -> false;
+      case BUZZ, ACCEPT_ANSWER, DRAW -> false;
     };
   }
 

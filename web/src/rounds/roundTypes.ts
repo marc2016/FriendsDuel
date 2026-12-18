@@ -20,6 +20,7 @@ import { musicQuiz } from '@/rounds/musicQuiz/musicQuiz'
 import { pictureZoom } from '@/rounds/pictureZoom/pictureZoom'
 import { towerDefense } from '@/rounds/towerDefense/towerDefense'
 import { taboo } from '@/rounds/taboo/taboo'
+import { bluffGame } from '@/rounds/bluffGame/bluffGame'
 
 export type RoundSettings = PlaylistEntryView['settings']
 
@@ -88,6 +89,7 @@ export const ROUND_TYPE_BLOCKS: Partial<Record<string, RoundTypeBlocks>> = {
   pictureZoom,
   towerDefense,
   taboo,
+  bluffGame,
 }
 
 export function roundTypeOf(roundTypes: RoundTypeView[], roundType: string) {

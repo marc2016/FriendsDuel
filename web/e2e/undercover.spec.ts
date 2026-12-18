@@ -75,7 +75,7 @@ test('four phones and a main screen play a pass of Undercover: clues in turn, a 
 
   await anna.getByRole('button', { name: 'Abend starten' }).click()
 
-  const players = { Anna: anna, Ben: ben, Carla: carla, Dirk: dirk }
+  const players: Record<string, Page> = { Anna: anna, Ben: ben, Carla: carla, Dirk: dirk }
   const words: Record<string, string> = {}
   for (const [name, page] of Object.entries(players)) {
     await expect(page.getByText('Wortpaar 1 von 2')).toBeVisible()

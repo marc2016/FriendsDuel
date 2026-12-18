@@ -2,7 +2,7 @@
   "pack": "freizeit",
   "name": "Freizeit, Sport & Kultur",
   "language": "de",
-  "reviewed": false,
+  "reviewed": true,
   "pairs": [
     {
       "id": "uc-fz-0001",
@@ -51,12 +51,12 @@
     {
       "id": "uc-fz-0005",
       "civilian": "Golf",
-      "undercover": "Minigolf",
-      "difficulty": "schwer",
+      "undercover": "Krocket",
+      "difficulty": "mittel",
       "likelyHints": [
         "Schläger",
-        "Loch",
-        "Ball"
+        "Ball",
+        "Rasen"
       ]
     },
     {
@@ -223,8 +223,7 @@
         "Würfel",
         "Familie"
       ],
-      "uncertain": true,
-      "note": "Markenname bei Monopoly"
+      "note": "Behalten: Markenname wird wie ein Gattungsname benutzt."
     },
     {
       "id": "uc-fz-0021",
@@ -247,8 +246,7 @@
         "zusammensetzen",
         "Kinder"
       ],
-      "uncertain": true,
-      "note": "Markenname Lego"
+      "note": "Behalten: Markenname wird wie ein Gattungsname benutzt."
     },
     {
       "id": "uc-fz-0023",
@@ -260,8 +258,7 @@
         "umfallen",
         "Holz"
       ],
-      "uncertain": true,
-      "note": "Markenname Jenga"
+      "note": "Behalten: Markenname wird wie ein Gattungsname benutzt."
     },
     {
       "id": "uc-fz-0024",
@@ -574,12 +571,12 @@
     {
       "id": "uc-fz-0052",
       "civilian": "Buch",
-      "undercover": "Hörbuch",
+      "undercover": "E-Reader",
       "difficulty": "mittel",
       "likelyHints": [
-        "Geschichte",
-        "Autor",
-        "Kapitel"
+        "lesen",
+        "Seiten",
+        "Roman"
       ]
     },
     {
@@ -757,8 +754,7 @@
         "Sonntag",
         "ARD"
       ],
-      "uncertain": true,
-      "note": "Sehr deutsch und senderbezogen"
+      "note": "Behalten: bewusst schwer, im Paket „Freizeit“ passend."
     },
     {
       "id": "uc-fz-0069",
@@ -858,8 +854,7 @@
         "Controller",
         "zocken"
       ],
-      "uncertain": true,
-      "note": "Markennamen."
+      "note": "Behalten: allgemein bekannt."
     },
     {
       "id": "uc-fz-0078",
@@ -882,8 +877,7 @@
         "Videos",
         "Follower"
       ],
-      "uncertain": true,
-      "note": "Markennamen."
+      "note": "Behalten: allgemein bekannt."
     },
     {
       "id": "uc-fz-0080",
@@ -895,8 +889,7 @@
         "Chat",
         "Gruppen"
       ],
-      "uncertain": true,
-      "note": "Markennamen."
+      "note": "Behalten: allgemein bekannt."
     },
     {
       "id": "uc-fz-0081",
@@ -928,10 +921,9 @@
       "likelyHints": [
         "Wind",
         "Meer",
-        "Brett"
+        "Welle"
       ],
-      "uncertain": true,
-      "note": "„Brett“ passt zum Segeln nur beim Windsurfen"
+      "note": "Hinweis „Brett“ durch „Welle“ ersetzt."
     },
     {
       "id": "uc-fz-0084",

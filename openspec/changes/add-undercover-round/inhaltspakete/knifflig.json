@@ -2,7 +2,7 @@
   "pack": "knifflig",
   "name": "Knifflig: feine Unterschiede",
   "language": "de",
-  "reviewed": false,
+  "reviewed": true,
   "pairs": [
     {
       "id": "uc-kn-0001",
@@ -325,13 +325,13 @@
     },
     {
       "id": "uc-kn-0030",
-      "civilian": "Traum",
-      "undercover": "Albtraum",
+      "civilian": "Albtraum",
+      "undercover": "Horrorfilm",
       "difficulty": "mittel",
       "likelyHints": [
-        "schlafen",
-        "Nacht",
-        "aufwachen"
+        "Angst",
+        "gruselig",
+        "Schreck"
       ]
     },
     {

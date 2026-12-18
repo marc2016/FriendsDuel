@@ -2,7 +2,7 @@
   "pack": "tiere-natur",
   "name": "Tiere, Natur & Orte",
   "language": "de",
-  "reviewed": false,
+  "reviewed": true,
   "pairs": [
     {
       "id": "uc-tn-0001",
@@ -73,12 +73,12 @@
     {
       "id": "uc-tn-0007",
       "civilian": "Schwein",
-      "undercover": "Wildschwein",
+      "undercover": "Nilpferd",
       "difficulty": "mittel",
       "likelyHints": [
-        "Schnauze",
-        "grunzen",
-        "Schlamm"
+        "dick",
+        "Schlamm",
+        "rosa"
       ]
     },
     {
@@ -601,12 +601,12 @@
     {
       "id": "uc-tn-0055",
       "civilian": "Insel",
-      "undercover": "Halbinsel",
+      "undercover": "Atoll",
       "difficulty": "schwer",
       "likelyHints": [
-        "Wasser",
-        "Küste",
-        "Urlaub"
+        "Meer",
+        "Strand",
+        "Palmen"
       ]
     },
     {
@@ -980,10 +980,9 @@
       "likelyHints": [
         "klein",
         "jucken",
-        "Haare"
+        "Plage"
       ],
-      "uncertain": true,
-      "note": "„Haare“ passt bei Flöhen eher zu Tierfell"
+      "note": "Hinweis „Haare“ durch „Plage“ ersetzt."
     }
   ]
 }

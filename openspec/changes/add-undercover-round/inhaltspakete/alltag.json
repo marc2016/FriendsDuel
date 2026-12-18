@@ -2,7 +2,7 @@
   "pack": "alltag",
   "name": "Alltag & Zuhause",
   "language": "de",
-  "reviewed": false,
+  "reviewed": true,
   "pairs": [
     {
       "id": "uc-al-0001",
@@ -644,13 +644,13 @@
     },
     {
       "id": "uc-al-0059",
-      "civilian": "Stiefel",
-      "undercover": "Gummistiefel",
-      "difficulty": "schwer",
+      "civilian": "Gummistiefel",
+      "undercover": "Matschhose",
+      "difficulty": "mittel",
       "likelyHints": [
-        "Schuhe",
-        "hoch",
-        "Herbst"
+        "Regen",
+        "Pfütze",
+        "Kinder"
       ]
     },
     {
@@ -667,12 +667,12 @@
     {
       "id": "uc-al-0061",
       "civilian": "Brille",
-      "undercover": "Sonnenbrille",
+      "undercover": "Kontaktlinsen",
       "difficulty": "mittel",
       "likelyHints": [
         "Augen",
-        "Gläser",
-        "Nase"
+        "Optiker",
+        "sehen"
       ]
     },
     {
@@ -765,7 +765,7 @@
     },
     {
       "id": "uc-al-0070",
-      "civilian": "Arzt",
+      "civilian": "Hausarzt",
       "undercover": "Zahnarzt",
       "difficulty": "mittel",
       "likelyHints": [

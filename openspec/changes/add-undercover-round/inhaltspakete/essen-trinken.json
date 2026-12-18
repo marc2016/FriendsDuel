@@ -2,7 +2,7 @@
   "pack": "essen-trinken",
   "name": "Essen & Trinken",
   "language": "de",
-  "reviewed": false,
+  "reviewed": true,
   "pairs": [
     {
       "id": "uc-et-0001",
@@ -149,13 +149,13 @@
     },
     {
       "id": "uc-et-0014",
-      "civilian": "Kartoffel",
+      "civilian": "Kürbis",
       "undercover": "Süßkartoffel",
       "difficulty": "mittel",
       "likelyHints": [
-        "Pommes",
+        "orange",
         "Ofen",
-        "Knolle"
+        "Suppe"
       ]
     },
     {
@@ -487,8 +487,7 @@
         "Rosinen",
         "Hefeteig"
       ],
-      "uncertain": true,
-      "note": "Panettone ist nicht überall bekannt"
+      "note": "Behalten: Panettone ist im Supermarkt zur Weihnachtszeit verbreitet."
     },
     {
       "id": "uc-et-0045",
@@ -852,8 +851,7 @@
         "Zucker",
         "Bäcker"
       ],
-      "uncertain": true,
-      "note": "Regional heißt der Berliner auch Krapfen oder Kreppel"
+      "note": "Behalten: Wer „Krapfen“ sagt, kennt das Gebäck trotzdem."
     },
     {
       "id": "uc-et-0078",
@@ -1085,8 +1083,7 @@
         "Flasche",
         "rot"
       ],
-      "uncertain": true,
-      "note": "Markennamen"
+      "note": "Behalten: beide als Soßen allgemein bekannt."
     },
     {
       "id": "uc-et-0099",
@@ -1150,11 +1147,10 @@
       "difficulty": "mittel",
       "likelyHints": [
         "Nuss",
-        "grün",
+        "Eis",
         "knabbern"
       ],
-      "uncertain": true,
-      "note": "„grün“ passt nur zur Pistazie"
+      "note": "Hinweis „grün“ durch „Eis“ ersetzt."
     }
   ]
 }

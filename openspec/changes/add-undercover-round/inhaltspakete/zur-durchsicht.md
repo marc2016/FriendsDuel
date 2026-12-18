@@ -1,10 +1,32 @@
 # Undercover-Wortpaare – Entwurf zur Durchsicht
 
-Erzeugt aus den Paketen in diesem Ordner. Alle Paare sind ungeprüft (`reviewed: false`). Jedes Paar nennt das Wort der Mehrheit, das Wort des Spions, die Schwierigkeit und drei wahrscheinliche Hinweise, die auf beide Wörter passen. Zuerst prüfen: die Paare unter „Unsicher“ je Paket. Prüfen heißt: Sind die Wörter ähnlich genug zum Bluffen und doch unterscheidbar? Passen die Hinweise auf beide? Stimmt die Schwierigkeit? Gibt es Dubletten oder anstößige Begriffe?
+Erzeugt aus den Paketen in diesem Ordner. Alle fünf Pakete sind durchgesehen (`reviewed: true`), siehe „Durchsicht“. Jedes Paar nennt das Wort der Mehrheit, das Wort des Spions, die Schwierigkeit und drei wahrscheinliche Hinweise, die auf beide Wörter passen. Zuerst prüfen: die Paare unter „Unsicher“ je Paket. Prüfen heißt: Sind die Wörter ähnlich genug zum Bluffen und doch unterscheidbar? Passen die Hinweise auf beide? Stimmt die Schwierigkeit? Gibt es Dubletten oder anstößige Begriffe?
 
 Schwierigkeit: **leicht** = die Wörter liegen deutlich auseinander, der Spion fällt schnell auf; **mittel** = gleiche Gruppe, klare Unterschiede; **schwer** = sehr nah beieinander, gute Hinweise sind schwer zu finden.
 
 Insgesamt 461 Paare in 5 Paketen.
+
+## Durchsicht (2026-12-18)
+
+Alle 461 Paare gelesen. Geprüft: ähnlich genug zum Bluffen und doch unterscheidbar, Hinweise passen auf beide Wörter, Schwierigkeit, Dubletten, anstößige oder zu unbekannte Begriffe. Kein Paar gestrichen, Kennungen unverändert. Alle fünf Pakete haben jetzt `reviewed: true`.
+
+**Ersetzt**, weil ein Wort im anderen steckt (der Spion könnte sonst ahnungslos das Wort der Mehrheit als Hinweis geben, und die Mehrheit verliert ihren naheliegenden Hinweis):
+
+| Kennung | vorher | jetzt |
+|---|---|---|
+| `uc-et-0014` | Kartoffel / Süßkartoffel | Kürbis / Süßkartoffel |
+| `uc-al-0059` | Stiefel / Gummistiefel | Gummistiefel / Matschhose |
+| `uc-al-0061` | Brille / Sonnenbrille | Brille / Kontaktlinsen |
+| `uc-al-0070` | Arzt / Zahnarzt | Hausarzt / Zahnarzt |
+| `uc-tn-0007` | Schwein / Wildschwein | Schwein / Nilpferd |
+| `uc-tn-0055` | Insel / Halbinsel | Insel / Atoll |
+| `uc-fz-0005` | Golf / Minigolf | Golf / Krocket |
+| `uc-fz-0052` | Buch / Hörbuch | Buch / E-Reader |
+| `uc-kn-0030` | Traum / Albtraum | Albtraum / Horrorfilm |
+
+**Hinweis korrigiert:** `uc-et-0104` „grün“ → „Eis“, `uc-tn-0089` „Haare“ → „Plage“, `uc-fz-0083` „Brett“ → „Welle“.
+
+**Unsichere Paare behalten:** Stollen/Panettone, Donut/Berliner, Tabasco/Sriracha, die Markennamen (Monopoly, Lego, Jenga, PlayStation/Xbox, Instagram/TikTok, WhatsApp/Telegram) und Tatort/Polizeiruf 110. Sie sind bekannt genug; die Begründung steht je Paar in `note`. Ein Paar, das sich im Spiel nicht bewährt, lässt sich in der Datenbank abschalten.
 
 ## Essen & Trinken (`essen-trinken`, 104 Paare: 8 leicht, 60 mittel, 36 schwer)
 
@@ -18,7 +40,7 @@ Insgesamt 461 Paare in 5 Paketen.
 - `uc-et-0044` **Stollen** / Spion: **Panettone** (schwer) · Hinweise: Weihnachten, Rosinen, Hefeteig
 - `uc-et-0077` **Donut** / Spion: **Berliner** (schwer) · Hinweise: frittiert, Zucker, Bäcker
 - `uc-et-0098` **Tabasco** / Spion: **Sriracha** (schwer) · Hinweise: scharf, Flasche, rot
-- `uc-et-0104` **Pistazie** / Spion: **Mandel** (mittel) · Hinweise: Nuss, grün, knabbern
+- `uc-et-0104` **Pistazie** / Spion: **Mandel** (mittel) · Hinweise: Nuss, Eis, knabbern
 - `uc-et-0001` **Kaffee** / Spion: **Tee** (leicht) · Hinweise: heiß, Tasse, Frühstück
 - `uc-et-0002` **Bier** / Spion: **Wein** (leicht) · Hinweise: Alkohol, Glas, Feierabend
 - `uc-et-0003` **Butter** / Spion: **Margarine** (schwer) · Hinweise: Brot, Kühlschrank, streichen
@@ -32,7 +54,7 @@ Insgesamt 461 Paare in 5 Paketen.
 - `uc-et-0011` **Kirsche** / Spion: **Pflaume** (mittel) · Hinweise: Kern, Kuchen, Baum
 - `uc-et-0012` **Banane** / Spion: **Mango** (mittel) · Hinweise: gelb, tropisch, Smoothie
 - `uc-et-0013` **Gurke** / Spion: **Zucchini** (schwer) · Hinweise: grün, länglich, Gemüse
-- `uc-et-0014` **Kartoffel** / Spion: **Süßkartoffel** (mittel) · Hinweise: Pommes, Ofen, Knolle
+- `uc-et-0014` **Kürbis** / Spion: **Süßkartoffel** (mittel) · Hinweise: orange, Ofen, Suppe
 - `uc-et-0015` **Tomate** / Spion: **Paprika** (mittel) · Hinweise: rot, Salat, Gemüse
 - `uc-et-0016` **Zwiebel** / Spion: **Knoblauch** (mittel) · Hinweise: Küche, Geruch, schälen
 - `uc-et-0017` **Karotte** / Spion: **Pastinake** (schwer) · Hinweise: Wurzel, Suppe, Gemüse
@@ -120,7 +142,7 @@ Insgesamt 461 Paare in 5 Paketen.
 - `uc-et-0102` **Gyros** / Spion: **Kebab** (schwer) · Hinweise: Fleisch, Spieß, Zaziki
 - `uc-et-0103` **Hering** / Spion: **Sardine** (schwer) · Hinweise: Fisch, Dose, salzig
 
-## Alltag & Zuhause (`alltag`, 103 Paare: 9 leicht, 66 mittel, 28 schwer)
+## Alltag & Zuhause (`alltag`, 103 Paare: 9 leicht, 67 mittel, 27 schwer)
 
 **Unsicher:** keine
 
@@ -182,9 +204,9 @@ Insgesamt 461 Paare in 5 Paketen.
 - `uc-al-0056` **Anzug** / Spion: **Smoking** (schwer) · Hinweise: elegant, Jackett, Hochzeit
 - `uc-al-0057` **Krawatte** / Spion: **Fliege** (schwer) · Hinweise: Hemd, Kragen, schick
 - `uc-al-0058` **Turnschuhe** / Spion: **Wanderschuhe** (mittel) · Hinweise: Schuhe, Schnürsenkel, laufen
-- `uc-al-0059` **Stiefel** / Spion: **Gummistiefel** (schwer) · Hinweise: Schuhe, hoch, Herbst
+- `uc-al-0059` **Gummistiefel** / Spion: **Matschhose** (mittel) · Hinweise: Regen, Pfütze, Kinder
 - `uc-al-0060` **Hausschuhe** / Spion: **Flip-Flops** (mittel) · Hinweise: bequem, reinschlüpfen, flach
-- `uc-al-0061` **Brille** / Spion: **Sonnenbrille** (mittel) · Hinweise: Augen, Gläser, Nase
+- `uc-al-0061` **Brille** / Spion: **Kontaktlinsen** (mittel) · Hinweise: Augen, Optiker, sehen
 - `uc-al-0062` **Ring** / Spion: **Armband** (mittel) · Hinweise: Schmuck, Gold, Geschenk
 - `uc-al-0063` **Ohrringe** / Spion: **Halskette** (mittel) · Hinweise: Schmuck, Silber, Geschenk
 - `uc-al-0064` **Smartwatch** / Spion: **Fitnessarmband** (schwer) · Hinweise: Handgelenk, Schritte, aufladen
@@ -193,7 +215,7 @@ Insgesamt 461 Paare in 5 Paketen.
 - `uc-al-0067` **Supermarkt** / Spion: **Kiosk** (mittel) · Hinweise: einkaufen, Kasse, Getränke
 - `uc-al-0068` **Bäckerei** / Spion: **Metzgerei** (mittel) · Hinweise: Laden, Theke, Verkäuferin
 - `uc-al-0069` **Apotheke** / Spion: **Drogerie** (schwer) · Hinweise: Laden, Pflaster, Creme
-- `uc-al-0070` **Arzt** / Spion: **Zahnarzt** (mittel) · Hinweise: Praxis, Termin, Wartezimmer
+- `uc-al-0070` **Hausarzt** / Spion: **Zahnarzt** (mittel) · Hinweise: Praxis, Termin, Wartezimmer
 - `uc-al-0071` **Post** / Spion: **Bank** (mittel) · Hinweise: Schalter, Filiale, Schlange
 - `uc-al-0072` **Bus** / Spion: **Straßenbahn** (mittel) · Hinweise: Haltestelle, Fahrkarte, Stadt
 - `uc-al-0073` **Fahrrad** / Spion: **Roller** (mittel) · Hinweise: fahren, Lenker, Klingel
@@ -234,14 +256,14 @@ Insgesamt 461 Paare in 5 Paketen.
 
 - `uc-tn-0089` Laus / Floh: „Haare“ passt bei Flöhen eher zu Tierfell
 
-- `uc-tn-0089` **Laus** / Spion: **Floh** (mittel) · Hinweise: klein, jucken, Haare
+- `uc-tn-0089` **Laus** / Spion: **Floh** (mittel) · Hinweise: klein, jucken, Plage
 - `uc-tn-0001` **Hund** / Spion: **Katze** (leicht) · Hinweise: Haustier, Fell, füttern
 - `uc-tn-0002` **Hamster** / Spion: **Meerschweinchen** (mittel) · Hinweise: Käfig, Nagetier, Kinderzimmer
 - `uc-tn-0003` **Kaninchen** / Spion: **Hase** (schwer) · Hinweise: Ohren, Karotte, hoppeln
 - `uc-tn-0004` **Pferd** / Spion: **Esel** (mittel) · Hinweise: reiten, Stall, Huf
 - `uc-tn-0005` **Kuh** / Spion: **Ziege** (mittel) · Hinweise: Milch, Weide, Bauernhof
 - `uc-tn-0006` **Schaf** / Spion: **Alpaka** (mittel) · Hinweise: Wolle, Weide, flauschig
-- `uc-tn-0007` **Schwein** / Spion: **Wildschwein** (mittel) · Hinweise: Schnauze, grunzen, Schlamm
+- `uc-tn-0007` **Schwein** / Spion: **Nilpferd** (mittel) · Hinweise: dick, Schlamm, rosa
 - `uc-tn-0008` **Huhn** / Spion: **Ente** (mittel) · Hinweise: Federn, Eier, Bauernhof
 - `uc-tn-0009` **Gans** / Spion: **Schwan** (mittel) · Hinweise: weiß, Teich, langer Hals
 - `uc-tn-0010` **Taube** / Spion: **Möwe** (mittel) · Hinweise: Vogel, frech, Futter
@@ -289,7 +311,7 @@ Insgesamt 461 Paare in 5 Paketen.
 - `uc-tn-0052` **See** / Spion: **Teich** (mittel) · Hinweise: Wasser, Enten, Ufer
 - `uc-tn-0053` **Fluss** / Spion: **Bach** (mittel) · Hinweise: fließen, Wasser, Brücke
 - `uc-tn-0054` **Strand** / Spion: **Sandkasten** (mittel) · Hinweise: Sand, Schaufel, Kinder
-- `uc-tn-0055` **Insel** / Spion: **Halbinsel** (schwer) · Hinweise: Wasser, Küste, Urlaub
+- `uc-tn-0055` **Insel** / Spion: **Atoll** (schwer) · Hinweise: Meer, Strand, Palmen
 - `uc-tn-0056` **Wald** / Spion: **Dschungel** (mittel) · Hinweise: Bäume, grün, Tiere
 - `uc-tn-0057` **Wüste** / Spion: **Steppe** (schwer) · Hinweise: trocken, weit, heiß
 - `uc-tn-0058` **Vulkan** / Spion: **Geysir** (mittel) · Hinweise: heiß, Island, ausbrechen
@@ -324,7 +346,7 @@ Insgesamt 461 Paare in 5 Paketen.
 - `uc-tn-0087` **Efeu** / Spion: **Weinrebe** (schwer) · Hinweise: Ranke, Wand, grün
 - `uc-tn-0088` **Pilz** / Spion: **Schimmel** (mittel) · Hinweise: wächst, feucht, Sporen
 
-## Freizeit, Sport & Kultur (`freizeit`, 85 Paare: 4 leicht, 58 mittel, 23 schwer)
+## Freizeit, Sport & Kultur (`freizeit`, 85 Paare: 4 leicht, 59 mittel, 22 schwer)
 
 **Unsicher:**
 
@@ -344,12 +366,12 @@ Insgesamt 461 Paare in 5 Paketen.
 - `uc-fz-0077` **PlayStation** / Spion: **Xbox** (schwer) · Hinweise: Konsole, Controller, zocken
 - `uc-fz-0079` **Instagram** / Spion: **TikTok** (mittel) · Hinweise: App, Videos, Follower
 - `uc-fz-0080` **WhatsApp** / Spion: **Telegram** (schwer) · Hinweise: Messenger, Chat, Gruppen
-- `uc-fz-0083` **Surfen** / Spion: **Segeln** (mittel) · Hinweise: Wind, Meer, Brett
+- `uc-fz-0083` **Surfen** / Spion: **Segeln** (mittel) · Hinweise: Wind, Meer, Welle
 - `uc-fz-0001` **Fußball** / Spion: **Handball** (leicht) · Hinweise: Tor, Ball, Mannschaft
 - `uc-fz-0002` **Basketball** / Spion: **Volleyball** (mittel) · Hinweise: Ball, Netz, Halle
 - `uc-fz-0003` **Tennis** / Spion: **Badminton** (mittel) · Hinweise: Schläger, Netz, Aufschlag
 - `uc-fz-0004` **Tischtennis** / Spion: **Billard** (mittel) · Hinweise: Tisch, Bälle, Hobbykeller
-- `uc-fz-0005` **Golf** / Spion: **Minigolf** (schwer) · Hinweise: Schläger, Loch, Ball
+- `uc-fz-0005` **Golf** / Spion: **Krocket** (mittel) · Hinweise: Schläger, Ball, Rasen
 - `uc-fz-0006` **Schwimmen** / Spion: **Tauchen** (mittel) · Hinweise: Wasser, Brille, Urlaub
 - `uc-fz-0007` **Joggen** / Spion: **Walken** (schwer) · Hinweise: laufen, Park, Sportschuhe
 - `uc-fz-0008` **Radfahren** / Spion: **Wandern** (mittel) · Hinweise: draußen, Tour, Wochenende
@@ -393,7 +415,7 @@ Insgesamt 461 Paare in 5 Paketen.
 - `uc-fz-0049` **Karaoke** / Spion: **Chor** (mittel) · Hinweise: singen, Lieder, Text
 - `uc-fz-0050` **Tanzen** / Spion: **Ballett** (mittel) · Hinweise: Musik, Bewegung, Kurs
 - `uc-fz-0051` **Disco** / Spion: **Kneipe** (mittel) · Hinweise: Abend, Getränke, Freunde
-- `uc-fz-0052` **Buch** / Spion: **Hörbuch** (mittel) · Hinweise: Geschichte, Autor, Kapitel
+- `uc-fz-0052` **Buch** / Spion: **E-Reader** (mittel) · Hinweise: lesen, Seiten, Roman
 - `uc-fz-0053` **Zeitung** / Spion: **Zeitschrift** (schwer) · Hinweise: lesen, Kiosk, Artikel
 - `uc-fz-0054` **Comic** / Spion: **Manga** (schwer) · Hinweise: Zeichnungen, Sprechblasen, lesen
 - `uc-fz-0055` **Märchen** / Spion: **Sage** (schwer) · Hinweise: Geschichte, früher, erzählen
@@ -456,7 +478,7 @@ Insgesamt 461 Paare in 5 Paketen.
 - `uc-kn-0027` **Angst** / Spion: **Nervosität** (mittel) · Hinweise: Herzklopfen, Prüfung, zittern
 - `uc-kn-0028` **Liebe** / Spion: **Freundschaft** (mittel) · Hinweise: Herz, Vertrauen, Gefühl
 - `uc-kn-0029` **Glück** / Spion: **Zufall** (schwer) · Hinweise: Lotto, Schicksal, unerwartet
-- `uc-kn-0030` **Traum** / Spion: **Albtraum** (mittel) · Hinweise: schlafen, Nacht, aufwachen
+- `uc-kn-0030` **Albtraum** / Spion: **Horrorfilm** (mittel) · Hinweise: Angst, gruselig, Schreck
 - `uc-kn-0031` **Lüge** / Spion: **Ausrede** (schwer) · Hinweise: Wahrheit, erfinden, ertappt
 - `uc-kn-0032` **Geheimnis** / Spion: **Überraschung** (mittel) · Hinweise: verraten, nicht sagen, spannend
 - `uc-kn-0033` **Witz** / Spion: **Anekdote** (schwer) · Hinweise: erzählen, lustig, Pointe

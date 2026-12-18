@@ -250,6 +250,8 @@ class SiteSettingsAcceptanceTest {
       assertThat(testRound.get("name").asString()).isEqualTo("Testrunde");
       assertThat(testRound.get("defaultSettings").get("points").asInt()).isEqualTo(10);
       assertThat(testRound.get("offered").asBoolean()).isFalse();
+      assertThat(testRound.get("notOfferedReason").asString())
+          .isEqualTo("Im Admin-Bereich ausgeschaltet.");
     }
   }
 

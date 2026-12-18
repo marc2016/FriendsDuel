@@ -67,7 +67,6 @@ const LOOK_VARIABLES = [
   '--show-number-stroke',
   '--sticker-tilt',
   '--figure-outline',
-  '--figure-outline-width',
   '--figure-light',
   '--figure-shadow',
 ]

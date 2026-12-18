@@ -148,6 +148,7 @@ function PlayerAndSpectatorScreens({
     entrances,
     previousScores,
     foundRoomCode,
+    pendingInvitationCode,
     problem,
     notice,
     watchedCode,
@@ -255,6 +256,9 @@ function PlayerAndSpectatorScreens({
   }
   if (watchedCode) {
     return <SpectatorWaitingPage code={watchedCode} />
+  }
+  if (pendingInvitationCode) {
+    return <SpectatorWaitingPage code={pendingInvitationCode} />
   }
   if (foundRoomCode) {
     return (

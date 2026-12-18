@@ -41,6 +41,25 @@ class AccountsTest {
   }
 
   @Test
+  void aTakenUsernameWithASpaceAtTheEndIsRejectedWithoutANewAccount() {
+    Account tester = accounts.register("tester1", "geheim12");
+
+    assertThatThrownBy(() -> accounts.register("tester1 ", "anderes1"))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Dieser Benutzername ist schon vergeben.");
+    assertThat(store.all()).containsExactly(tester);
+  }
+
+  @Test
+  void aRegisteredUsernameWithSpacesAroundItIsAddedWithoutThem() {
+    Account tester = accounts.register(" tester1 ", "geheim12");
+
+    assertThat(store.withUsername("tester1")).contains(tester);
+    assertThat(tester.username()).isEqualTo("tester1");
+    assertThat(tester.nickname()).isEqualTo(new Nickname("tester1"));
+  }
+
+  @Test
   void theRightPasswordSignsInWithTheUsernameInAnySpelling() {
     Account marc = accounts.register("marc_l", "geheim12");
 
@@ -48,10 +67,53 @@ class AccountsTest {
   }
 
   @Test
+  void aUsernameWithASpaceAtTheEndSignsInToTheAccountWithoutIt() {
+    Account tester = accounts.register("tester1", "geheim12");
+
+    assertThat(accounts.signIn(ORIGIN, "tester1 ", "geheim12")).isEqualTo(tester);
+  }
+
+  @Test
+  void aUsernameWithASpaceAtTheStartSignsInToTheAccountWithoutIt() {
+    Account tester = accounts.register("tester1", "geheim12");
+
+    assertThat(accounts.signIn(ORIGIN, " tester1", "geheim12")).isEqualTo(tester);
+  }
+
+  @Test
+  void aUsernameWithSpacesAroundItDoesNotCountAsAFailedSignIn() {
+    var failedSignIns = new AtomicInteger();
+    AccountSignInGuard countingFailures =
+        new AccountSignInGuard(time) {
+          @Override
+          void failed(String origin) {
+            failedSignIns.incrementAndGet();
+            super.failed(origin);
+          }
+        };
+    var accountsCountingFailures =
+        new Accounts(store, countingFailures, new BCryptPasswordEncoder(4), time);
+    accountsCountingFailures.register("tester1", "geheim12");
+
+    accountsCountingFailures.signIn(ORIGIN, " tester1 ", "geheim12");
+
+    assertThat(failedSignIns).hasValue(0);
+  }
+
+  @Test
   void aWrongPasswordIsRejected() {
     accounts.register("marc_l", "geheim12");
 
     assertThatThrownBy(() -> accounts.signIn(ORIGIN, "marc_l", "falsch12"))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Benutzername oder Passwort stimmt nicht.");
+  }
+
+  @Test
+  void aPasswordWithASpaceAtTheEndIsRejectedBecauseThePasswordIsCheckedAsEntered() {
+    accounts.register("tester1", "geheim12");
+
+    assertThatThrownBy(() -> accounts.signIn(ORIGIN, "tester1", "geheim12 "))
         .isInstanceOf(RejectionException.class)
         .hasMessage("Benutzername oder Passwort stimmt nicht.");
   }

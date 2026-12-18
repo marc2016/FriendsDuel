@@ -31,7 +31,7 @@ Siehe proposal.md – Why und die Specs `majority-round` und `majority-catalog` 
 | Baustein | Aufgabe |
 |---|---|
 | `MajorityGameRoundType` | `id()` `majorityGame`, `name()` „Mehrheit gewinnt“. `offered()` nur, solange der Katalog mindestens ein Paket nennt. Holt beim `start` die Fragen aus dem Katalog und meldet sie als gestellt. |
-| `MajorityGameSettings` | Record `(questions, pack, secondsToAnswer, points)` mit den Grenzen der Spec im Konstruktor und deutschen Meldungen. `pack` ist `null` für alle Pakete. |
+| `MajorityGameSettings` | Record `(questions, pack, packName, secondsToAnswer, points)` mit den Grenzen der Spec im Konstruktor und deutschen Meldungen. `pack` und `packName` sind `null` für alle Pakete; ein `packName` ohne `pack` wird abgelehnt. `packName` ist der Anzeigename des Pakets, damit die Kurzbeschreibung ihn zeigen kann, denn `summary` bekommt nur die Einstellungen (wie `categoryName` beim Umfrage-Duell). `checkSettings` lehnt ein Paket ab, das `allPacks()` nicht nennt, und einen Namen, der nicht zum Paket passt. |
 | `MajorityGameChoices` | Alle Pakete aus `allPacks()` für das Formular; eines ohne auswählbare Frage zeigt das Formular als „(keine Fragen)“, damit ein so eingestellter Eintrag einen Wert der Auswahl behält. `checkSettings` lehnt ein Paket ab, das `allPacks()` nicht nennt. |
 | `MajorityGame` | Zustand: die Fragen der Runde vollständig mit wahrscheinlichen Antworten (nur auf dem Server), Nummer der laufenden Frage, Phase, die Antworten der laufenden Frage mit Zeitpunkt, die Teams aus `RoundStart`, die entfernten Spieler und die Punkte je Team bisher. |
 | `MajorityPhase` | Versiegelt: `Answering(timeLimit)`, `Revealing(timeLimit, groups, selectedGroup)` und `Over` (JSON-Namen `answering`, `revealing`, `over`). `Revealing` trägt ein `TimeLimit`, damit der Rahmen „Gleich geht es weiter“ mit Restzeit zeigt. |
@@ -99,7 +99,7 @@ Die Sicht ist ohne Effekte vollständig. `avatarCues` macht bei `revealed` die F
 
 | Baustein | Inhalt |
 |---|---|
-| `summary` | „5 Fragen · alle Pakete · 30 s · 12 Punkte“ |
+| `summary` | „5 Fragen · alle Pakete · 30 s · 12 Punkte“, mit Paket „3 Fragen · Essen, Trinken & Feiern · 45 s · 20 Punkte“ |
 | `SettingsFields` | Zahlenfelder für Fragen, Sekunden und Punkte; Auswahl des Pakets aus `choices` |
 | `answerField` | Platzhalter „Deine Antwort“, `maxLength` 40 |
 | `PhoneView` | Während der Antwortzeit Frage, „Frage x von y“, wer geantwortet hat, die eigene Antwort nach dem Abschicken. In der Auflösung die Gruppen als Liste der Größe nach, Mehrheit hervorgehoben, eigene Gruppe markiert, Punkte der Frage. Steht `ACCEPT_ANSWER` in `allowedActions`, sind die Gruppen antippbar, die ausgewählte ist markiert, und ein Hinweis sagt „Tippe die Gruppe an, die dazugehört.“. |

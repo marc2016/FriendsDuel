@@ -25,7 +25,11 @@ describe('GameCover', () => {
     render(<GameCover roundType="surveyBoard" name="Umfragebrett" form="portrait" />)
 
     const cover = screen.getByRole('img', { name: 'Umfragebrett' })
-    expect(cover.querySelector('[data-lettering]')).toHaveTextContent('UMFRAGEBRETT')
+    expect(cover.querySelector('[data-lettering]')).toHaveAttribute(
+      'data-lettering',
+      'Umfragebrett',
+    )
+    expect(cover.querySelector('[data-line]')).toHaveAttribute('data-line', 'UMFRAGEBRETT')
   })
 
   it('shows the series mark in portrait and wide, but not on a card', () => {
@@ -37,13 +41,13 @@ describe('GameCover', () => {
       </>,
     )
 
-    const marks = [...container.querySelectorAll('svg')].map(
-      (svg) => svg.querySelector('[data-series-mark]')?.textContent,
+    const marks = [...container.querySelectorAll('svg')].map((svg) =>
+      svg.querySelector('[data-series-mark]')?.getAttribute('data-series-mark'),
     )
     expect(marks).toEqual(['FRIENDSDUEL', 'FRIENDSDUEL', undefined])
   })
 
-  it('squeezes a long name into the width instead of cutting it off', () => {
+  it('scales a long name to the width instead of cutting it off', () => {
     const { container } = render(
       <>
         <GameCover roundType="wordRound" name="Stadt, Land, Fluss" form="portrait" />
@@ -53,12 +57,14 @@ describe('GameCover', () => {
     )
 
     for (const svg of container.querySelectorAll('svg')) {
-      const lines = [...svg.querySelectorAll('[data-lettering] text')]
-      expect(lines.map((line) => line.textContent).join(' ')).toBe('STADT, LAND, FLUSS')
+      const lines = [...svg.querySelectorAll('[data-line]')]
+      expect(lines.map((line) => line.getAttribute('data-line')).join(' ')).toBe(
+        'STADT, LAND, FLUSS',
+      )
       const width = viewBoxOf(svg)[2]
       for (const line of lines) {
-        const length = Number(line.getAttribute('textLength') ?? 0)
-        expect(length).toBeLessThanOrEqual(width - 40)
+        expect(Number(line.getAttribute('data-left'))).toBeGreaterThanOrEqual(20)
+        expect(Number(line.getAttribute('data-right'))).toBeLessThanOrEqual(width - 20)
       }
     }
   })
@@ -84,7 +90,7 @@ describe('GameCover', () => {
 
     const cover = screen.getByRole('img', { name: 'Neues Spiel' })
     expect(cover.querySelector('[data-motif]')).toBeNull()
-    expect(cover.querySelector('[data-lettering]')).toHaveTextContent('NEUES')
+    expect(cover.querySelector('[data-line]')).toHaveAttribute('data-line', 'NEUES')
   })
 
   it('hides a decorative cover from screen readers', () => {

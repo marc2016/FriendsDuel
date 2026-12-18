@@ -124,7 +124,7 @@ function NewEntry({ roundTypes, onAdd }: NewEntryProps) {
   return (
     <div role="group" aria-label="Spiele" className="flex flex-col gap-2 border-t pt-3">
       <p className="font-medium">Spiel hinzufügen</p>
-      <div className="grid gap-2 sm:grid-cols-2">
+      <div className="grid gap-2">
         {roundTypes.map((roundType) => (
           <GameCard key={roundType.id} roundType={roundType} onAdd={() => onAdd(roundType.id)} />
         ))}

@@ -94,7 +94,8 @@ class RoomSocketHandlerTest {
           new DeviceOrigins("localhost"),
           mock(Accounts.class),
           accountSessions,
-          mock(Evenings.class));
+          mock(Evenings.class),
+          false);
 
   @Test
   void aBrokenConnectionDoesNotKeepTheOtherParticipantsFromSeeingChanges() throws Exception {
@@ -546,7 +547,8 @@ class RoomSocketHandlerTest {
         new DeviceOrigins("localhost"),
         mock(Accounts.class),
         mock(AccountSessions.class),
-        mock(Evenings.class));
+        mock(Evenings.class),
+        false);
   }
 
   private void receiveUnchecked(WebSocketSession from, String json) {

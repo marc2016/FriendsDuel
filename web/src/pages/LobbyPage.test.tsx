@@ -4,6 +4,7 @@ import type { ComponentProps } from 'react'
 import type { RoomView } from '@/generated/messages'
 import { ANY_AVATAR, ignoredSettingsControls } from '@/test/rooms'
 import { LobbyPage } from './LobbyPage'
+import { coloursOf } from '@/test/figureColours'
 
 const room: RoomView = {
   type: 'roomView',
@@ -11,7 +12,7 @@ const room: RoomView = {
   phase: 'LOBBY',
   serverTime: 0,
   maxPlayers: 12,
-  look: 'primetime',
+  look: 'pixel',
   match: null,
   playlist: [],
   roundTypes: [],
@@ -81,6 +82,10 @@ const roomWithPlaylist: RoomView = {
       defaultSettings: { points: 10 },
       settingsChoices: null,
       offered: true,
+      notOfferedReason: null,
+      description: 'Eine Runde für die Tests, in der zuerst buzzern Punkte bringt.',
+      lineup: 'EVERYONE' as const,
+      minutes: 5,
     },
   ],
   playlist: [
@@ -175,7 +180,7 @@ describe('LobbyPage', () => {
     expect(within(red).getByRole('img', { name: 'Cleo' })).toBeInTheDocument()
     const ben = within(blue).getByRole('img', { name: 'Ben' })
     for (const scarf of within(ben).getAllByTestId('avatar-scarf')) {
-      expect(scarf).toHaveAttribute('fill', 'var(--team-blue)')
+      expect(coloursOf(scarf)).toContain('var(--team-blue)')
     }
   })
 
@@ -198,7 +203,7 @@ describe('LobbyPage', () => {
       name: 'Anna',
     })
     for (const scarf of within(anna).getAllByTestId('avatar-scarf')) {
-      expect(scarf).toHaveAttribute('fill', 'var(--team-blue)')
+      expect(coloursOf(scarf)).toContain('var(--team-blue)')
     }
     expect(within(anna).getByTestId('avatar-body').outerHTML).toBe(beforeChange)
   })
@@ -306,6 +311,10 @@ describe('LobbyPage', () => {
             defaultSettings: {},
             settingsChoices: null,
             offered: true,
+            notOfferedReason: null,
+            description: 'Eine Runde für die Tests, in der zuerst buzzern Punkte bringt.',
+            lineup: 'EVERYONE' as const,
+            minutes: 5,
           },
         ],
         playlist: [{ roundType: 'quizRound', settings: {}, multiplier: 1 }],

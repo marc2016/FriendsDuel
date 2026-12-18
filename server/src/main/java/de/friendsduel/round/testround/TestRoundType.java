@@ -2,6 +2,7 @@ package de.friendsduel.round.testround;
 
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.Team;
+import de.friendsduel.round.Lineup;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEffect.ForEveryone;
 import de.friendsduel.round.RoundEvent;
@@ -12,6 +13,7 @@ import de.friendsduel.round.RoundEvent.WakeUp;
 import de.friendsduel.round.RoundStart;
 import de.friendsduel.round.RoundStep;
 import de.friendsduel.round.RoundType;
+import de.friendsduel.round.RoundTypePresentation;
 import de.friendsduel.round.TimeLimit;
 import de.friendsduel.round.Viewer;
 import de.friendsduel.round.testround.TestRound.Open;
@@ -27,6 +29,12 @@ import org.springframework.stereotype.Component;
 
 @Component
 class TestRoundType implements RoundType<TestRoundSettings, TestRound> {
+
+  private static final RoundTypePresentation PRESENTATION =
+      new RoundTypePresentation(
+          "Eine kurze Runde zum Ausprobieren: Wer zuerst buzzert, holt die Punkte für sein Team.",
+          Lineup.EVERYONE,
+          1);
 
   private static final Duration TIME_LIMIT = Duration.ofSeconds(20);
 
@@ -47,8 +55,18 @@ class TestRoundType implements RoundType<TestRoundSettings, TestRound> {
   }
 
   @Override
+  public RoundTypePresentation presentation() {
+    return PRESENTATION;
+  }
+
+  @Override
   public boolean offered() {
     return siteSettings.testRoundEnabled();
+  }
+
+  @Override
+  public String notOfferedReason() {
+    return "Im Admin-Bereich ausgeschaltet.";
   }
 
   @Override

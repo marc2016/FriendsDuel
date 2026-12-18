@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { ComponentProps } from 'react'
 import type { RoomView } from '@/generated/messages'
@@ -11,7 +11,7 @@ const lobbySeenByItsAdmin: RoomView = {
   phase: 'LOBBY',
   serverTime: 0,
   maxPlayers: 12,
-  look: 'primetime',
+  look: 'pixel',
   match: null,
   roundTypes: [],
   playlist: [],
@@ -54,27 +54,11 @@ describe('RoomSection', () => {
     expect(screen.getByText('Spielerplätze').nextElementSibling).toHaveTextContent('8')
   })
 
-  it('offers the room admin Pixel, Primetime and Comic-Pop with the look of the room marked as chosen', () => {
-    renderSection({}, { ...lobbySeenByItsAdmin, look: 'comic-pop' })
+  it('offers no choice of look, since Pixel is the only one', () => {
+    renderSection()
 
-    const looks = screen.getByRole('group', { name: 'Look' })
-    const pixel = within(looks).getByRole('radio', { name: 'Pixel' })
-    const primetime = within(looks).getByRole('radio', { name: 'Primetime' })
-    const comicPop = within(looks).getByRole('radio', { name: 'Comic-Pop' })
-    expect(within(looks).getAllByRole('radio')).toEqual([pixel, primetime, comicPop])
-    expect(comicPop).toBeChecked()
-    expect(pixel).not.toBeChecked()
-    expect(primetime).not.toBeChecked()
-  })
-
-  it('asks for Comic-Pop once the room admin chooses it', async () => {
-    const user = userEvent.setup()
-    const onSetRoomLook = vi.fn()
-    renderSection({ onSetRoomLook })
-
-    await user.click(screen.getByRole('radio', { name: 'Comic-Pop' }))
-
-    expect(onSetRoomLook).toHaveBeenCalledExactlyOnceWith('comic-pop')
+    expect(screen.queryByRole('group', { name: 'Look' })).toBeNull()
+    expect(screen.queryByRole('radio')).toBeNull()
   })
 
   it('closes the room only once the room admin confirms it', async () => {
@@ -113,7 +97,6 @@ function renderSection(
       room={room}
       controls={{
         onSetMaxPlayers: vi.fn(),
-        onSetRoomLook: vi.fn(),
         onCloseRoom: vi.fn(),
         ...controls,
       }}

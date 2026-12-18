@@ -1,7 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import {
   addSurveyBoard,
-  chooseLook,
   closeOpenDevices,
   device,
   followInvitation,
@@ -87,14 +86,13 @@ test('an evening with one round of the survey board from the playlist to the res
   }
 })
 
-test('in Primetime the phone shows the board in two columns and the buzzer large below it, above the team, within a 390 × 844 phone', async ({
+test('the phone shows the board in two columns and the buzzer large below it, above the team, within a 390 × 844 phone', async ({
   browser,
 }) => {
   const viewport = { width: 390, height: 844 }
   const anna = await phone(browser, { viewport })
   const ben = await phone(browser, { viewport })
   await openRoom(anna, 'Anna', 'Rot')
-  await chooseLook(anna, 'Primetime')
   await followInvitation(ben, anna)
   await joinRoom(ben, 'Ben', 'Blau')
   await expect(playersIn(anna, 'Blau')).toHaveText(['Ben'])

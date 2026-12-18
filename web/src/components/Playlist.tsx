@@ -1,4 +1,5 @@
 import { Badge } from '@/components/Badge'
+import { GameCover } from '@/components/GameCover'
 import type { PlaylistEntryView, RoomView } from '@/generated/messages'
 import { nameOfRoundType, ROUND_TYPE_BLOCKS } from '@/rounds/roundTypes'
 
@@ -31,10 +32,18 @@ type EntryLabelProps = {
 }
 
 export function EntryLabel({ room, entry, position }: EntryLabelProps) {
+  const name = nameOfRoundType(room.roundTypes, entry.roundType)
   return (
     <>
+      <GameCover
+        roundType={entry.roundType}
+        name={name}
+        form="card"
+        decorative
+        className="w-16 shrink-0"
+      />
       <span className="font-medium">
-        {position + 1}. {nameOfRoundType(room.roundTypes, entry.roundType)}
+        {position + 1}. {name}
       </span>
       <span className="text-sm text-muted-foreground">
         {ROUND_TYPE_BLOCKS[entry.roundType]?.summary(entry.settings)}

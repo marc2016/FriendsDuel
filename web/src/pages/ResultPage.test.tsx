@@ -38,7 +38,7 @@ const roomWithResult: RoomView = {
   phase: 'RESULT',
   serverTime: 0,
   maxPlayers: 12,
-  look: 'primetime',
+  look: 'pixel',
   playlist: [{ roundType: 'testRound', settings: { points: 30 }, multiplier: 1 }],
   roundTypes: [
     {
@@ -47,6 +47,10 @@ const roomWithResult: RoomView = {
       defaultSettings: { points: 10 },
       settingsChoices: null,
       offered: true,
+      notOfferedReason: null,
+      description: 'Eine Runde für die Tests, in der zuerst buzzern Punkte bringt.',
+      lineup: 'EVERYONE' as const,
+      minutes: 5,
     },
   ],
   teams: [

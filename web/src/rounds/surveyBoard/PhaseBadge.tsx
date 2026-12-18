@@ -6,7 +6,11 @@ function teamPlays(team: Team | null): Badge | null {
   return team && { text: `Team ${TEAM_NAMES[team]} spielt`, team }
 }
 
-function badgeOf({ phase, controlTeam, stealingTeam }: SurveyBoardView): Badge | null {
+function potFor(team: Team | null): Badge | null {
+  return team && { text: `Topf für Team ${TEAM_NAMES[team]}`, team }
+}
+
+function badgeOf({ phase, controlTeam, stealingTeam, potWinner }: SurveyBoardView): Badge | null {
   switch (phase) {
     case 'INTRO':
       return { text: 'Gleich geht’s los' }
@@ -15,7 +19,7 @@ function badgeOf({ phase, controlTeam, stealingTeam }: SurveyBoardView): Badge |
     case 'FACEOFF_ANSWER':
       return { text: 'Duell' }
     case 'VERDICT':
-      return teamPlays(controlTeam) ?? { text: 'Duell' }
+      return potFor(potWinner) ?? teamPlays(controlTeam) ?? { text: 'Duell' }
     case 'TEAM_TURN':
       return teamPlays(controlTeam)
     case 'STEALING':

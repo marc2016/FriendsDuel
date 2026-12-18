@@ -11,7 +11,7 @@ const lobbySeenByItsAdmin: RoomView = {
   phase: 'LOBBY',
   serverTime: 0,
   maxPlayers: 12,
-  look: 'primetime',
+  look: 'pixel',
   match: null,
   playlist: [],
   roundTypes: [
@@ -21,6 +21,10 @@ const lobbySeenByItsAdmin: RoomView = {
       defaultSettings: { points: 10 },
       settingsChoices: null,
       offered: true,
+      notOfferedReason: null,
+      description: 'Eine Runde für die Tests, in der zuerst buzzern Punkte bringt.',
+      lineup: 'EVERYONE' as const,
+      minutes: 5,
     },
   ],
   teams: [
@@ -94,7 +98,7 @@ describe('RoomSettingsMenu', () => {
     await user.click(screen.getByRole('button', { name: 'Einstellungen' }))
 
     await user.click(screen.getByRole('tab', { name: 'Playlist' }))
-    await user.click(screen.getByRole('button', { name: 'Zur Playlist hinzufügen' }))
+    await user.click(screen.getByRole('button', { name: 'Testrunde hinzufügen' }))
 
     expect(controls.onAddPlaylistEntry).toHaveBeenCalledExactlyOnceWith('testRound')
   })

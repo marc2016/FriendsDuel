@@ -81,7 +81,7 @@ export function PosterTitle({ view }: { view: PosterRoundView }) {
           {title}
         </h2>
         {originalTitle !== title && (
-          <p className="truncate text-[3cqmin] font-semibold opacity-80">{originalTitle}</p>
+          <p className="text-round-line font-semibold wrap-anywhere opacity-80">{originalTitle}</p>
         )}
       </div>
     </div>

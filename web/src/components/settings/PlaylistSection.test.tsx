@@ -22,6 +22,10 @@ const guessingRound = {
   defaultSettings: { guesses: 3 },
   settingsChoices: null,
   offered: true,
+  notOfferedReason: null,
+  description: 'Eine Runde für die Tests, in der zuerst buzzern Punkte bringt.',
+  lineup: 'EVERYONE' as const,
+  minutes: 5,
 }
 
 const lobbyWithPlaylist: RoomView = {
@@ -30,7 +34,7 @@ const lobbyWithPlaylist: RoomView = {
   phase: 'LOBBY',
   serverTime: 0,
   maxPlayers: 12,
-  look: 'primetime',
+  look: 'pixel',
   match: null,
   roundTypes: [
     {
@@ -39,6 +43,10 @@ const lobbyWithPlaylist: RoomView = {
       defaultSettings: { points: 10 },
       settingsChoices: null,
       offered: true,
+      notOfferedReason: null,
+      description: 'Eine Runde für die Tests, in der zuerst buzzern Punkte bringt.',
+      lineup: 'EVERYONE' as const,
+      minutes: 5,
     },
   ],
   playlist: [
@@ -56,13 +64,23 @@ const lobbyWithPlaylist: RoomView = {
 }
 
 describe('PlaylistSection', () => {
+  it('shows every offered game as a card with cover, name, short description and facts line', () => {
+    renderSection()
+
+    const card = within(screen.getByRole('group', { name: 'Spiele' })).getByRole('article', {
+      name: 'Testrunde',
+    })
+    expect(card).toHaveTextContent('Eine Runde für die Tests, in der zuerst buzzern Punkte bringt.')
+    expect(card).toHaveTextContent('Alle gleichzeitig · ca. 5 Min.')
+    expect(card.querySelector('[data-cover="card"][data-round-type="testRound"]')).not.toBeNull()
+  })
+
   it('adds a round type to the playlist by asking only for the round type', async () => {
     const user = userEvent.setup()
     const onAddPlaylistEntry = vi.fn()
     renderSection({ onAddPlaylistEntry })
 
-    await user.selectOptions(screen.getByLabelText('Rundentyp'), 'Testrunde')
-    await user.click(screen.getByRole('button', { name: 'Zur Playlist hinzufügen' }))
+    await user.click(screen.getByRole('button', { name: 'Testrunde hinzufügen' }))
 
     expect(onAddPlaylistEntry).toHaveBeenCalledExactlyOnceWith('testRound')
     expect(screen.queryByLabelText('Punkte')).toBeNull()
@@ -130,54 +148,26 @@ describe('PlaylistSection', () => {
     renderSection({}, { ...lobbyWithPlaylist, roundTypes: [] })
 
     expect(screen.getByText('Zurzeit ist kein Rundentyp verfügbar.')).toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: 'Zur Playlist hinzufügen' })).toBeNull()
+    expect(screen.queryByRole('group', { name: 'Spiele' })).toBeNull()
   })
 
-  it('keeps the choice of round type valid when the offered round types change', async () => {
-    const user = userEvent.setup()
-    const onAddPlaylistEntry = vi.fn()
-    const { rerender } = render(
-      sectionWith(
-        { onAddPlaylistEntry },
-        { ...lobbyWithPlaylist, roundTypes: [guessingRound, ...lobbyWithPlaylist.roundTypes] },
-      ),
-    )
-    await user.selectOptions(screen.getByLabelText('Rundentyp'), 'Testrunde')
-
-    rerender(
-      sectionWith({ onAddPlaylistEntry }, { ...lobbyWithPlaylist, roundTypes: [guessingRound] }),
-    )
-    await user.click(screen.getByRole('button', { name: 'Zur Playlist hinzufügen' }))
-
-    expect(screen.getByLabelText('Rundentyp')).toHaveValue('guessingRound')
-    expect(onAddPlaylistEntry).toHaveBeenCalledExactlyOnceWith('guessingRound')
-  })
-
-  it('jumps to the first offered round type when the chosen one is no longer offered', async () => {
-    const user = userEvent.setup()
-    const onAddPlaylistEntry = vi.fn()
+  it('takes the card of a game away as soon as the server no longer offers it', () => {
     const offeredTestRound = lobbyWithPlaylist.roundTypes[0]
     const { rerender } = render(
-      sectionWith(
-        { onAddPlaylistEntry },
-        { ...lobbyWithPlaylist, roundTypes: [guessingRound, offeredTestRound] },
-      ),
+      sectionWith({}, { ...lobbyWithPlaylist, roundTypes: [guessingRound, offeredTestRound] }),
     )
-    await user.selectOptions(screen.getByLabelText('Rundentyp'), 'Testrunde')
 
     rerender(
       sectionWith(
-        { onAddPlaylistEntry },
+        {},
         {
           ...lobbyWithPlaylist,
           roundTypes: [guessingRound, { ...offeredTestRound, offered: false }],
         },
       ),
     )
-    await user.click(screen.getByRole('button', { name: 'Zur Playlist hinzufügen' }))
 
-    expect(screen.getByLabelText('Rundentyp')).toHaveValue('guessingRound')
-    expect(onAddPlaylistEntry).toHaveBeenCalledExactlyOnceWith('guessingRound')
+    expect(offeredGames()).toEqual(['Schätzrunde'])
   })
 
   it('offers a round type in the open selection as soon as the server offers it', () => {
@@ -192,8 +182,7 @@ describe('PlaylistSection', () => {
       ),
     )
 
-    const choices = within(screen.getByLabelText('Rundentyp')).getAllByRole('option')
-    expect(choices.map((choice) => choice.textContent)).toEqual(['Schätzrunde', 'Testrunde'])
+    expect(offeredGames()).toEqual(['Schätzrunde', 'Testrunde'])
   })
 
   it('offers only the round types the server offers right now, but keeps the name of an entry of another', () => {
@@ -205,9 +194,71 @@ describe('PlaylistSection', () => {
       },
     )
 
-    const choices = within(screen.getByLabelText('Rundentyp')).getAllByRole('option')
-    expect(choices.map((choice) => choice.textContent)).toEqual(['Schätzrunde'])
+    expect(offeredGames()).toEqual(['Schätzrunde'])
     expect(screen.getAllByRole('listitem')[0]).toHaveTextContent(/1\. Testrunde.*30 Punkte/)
+  })
+
+  it('lists the round types that are not offered right now with the reason', () => {
+    renderSection(
+      {},
+      {
+        ...lobbyWithPlaylist,
+        roundTypes: [
+          guessingRound,
+          {
+            ...lobbyWithPlaylist.roundTypes[0],
+            offered: false,
+            notOfferedReason: 'Im Admin-Bereich ausgeschaltet.',
+            description: 'Eine Runde für die Tests, in der zuerst buzzern Punkte bringt.',
+            lineup: 'EVERYONE' as const,
+            minutes: 5,
+          },
+        ],
+      },
+    )
+
+    expect(screen.getByRole('group', { name: 'Gerade nicht verfügbar' })).toHaveTextContent(
+      'Testrunde – Im Admin-Bereich ausgeschaltet.',
+    )
+    // Only the rounds of the playlist are list items.
+    expect(screen.getAllByRole('listitem')).toHaveLength(2)
+  })
+
+  it('still lists the round types that are not offered when none is offered', () => {
+    renderSection(
+      {},
+      {
+        ...lobbyWithPlaylist,
+        roundTypes: [
+          {
+            ...lobbyWithPlaylist.roundTypes[0],
+            offered: false,
+            notOfferedReason: 'Im Admin-Bereich ausgeschaltet.',
+            description: 'Eine Runde für die Tests, in der zuerst buzzern Punkte bringt.',
+            lineup: 'EVERYONE' as const,
+            minutes: 5,
+          },
+        ],
+      },
+    )
+
+    expect(screen.getByText('Zurzeit ist kein Rundentyp verfügbar.')).toBeInTheDocument()
+    expect(screen.getByRole('group', { name: 'Gerade nicht verfügbar' })).toHaveTextContent(
+      'Testrunde – Im Admin-Bereich ausgeschaltet.',
+    )
+  })
+
+  it('lists nothing as not available while the evening runs', () => {
+    renderSection(
+      {},
+      {
+        ...lobbyWithPlaylist,
+        phase: 'ROUND_BREAK',
+        roundTypes: [{ ...lobbyWithPlaylist.roundTypes[0], offered: false }],
+      },
+    )
+
+    expect(screen.queryByRole('group', { name: 'Gerade nicht verfügbar' })).toBeNull()
   })
 
   it('offers only round types this version of the page can set up', () => {
@@ -222,14 +273,17 @@ describe('PlaylistSection', () => {
             defaultSettings: {},
             settingsChoices: null,
             offered: true,
+            notOfferedReason: null,
+            description: 'Eine Runde für die Tests, in der zuerst buzzern Punkte bringt.',
+            lineup: 'EVERYONE' as const,
+            minutes: 5,
           },
           ...lobbyWithPlaylist.roundTypes,
         ],
       },
     )
 
-    const choices = within(screen.getByLabelText('Rundentyp')).getAllByRole('option')
-    expect(choices.map((choice) => choice.textContent)).toEqual(['Testrunde'])
+    expect(offeredGames()).toEqual(['Testrunde'])
   })
 
   it('only shows the playlist once the evening has started and says that it is fixed', () => {
@@ -243,6 +297,12 @@ describe('PlaylistSection', () => {
     expect(screen.queryByRole('combobox')).toBeNull()
   })
 })
+
+function offeredGames() {
+  return within(screen.getByRole('group', { name: 'Spiele' }))
+    .getAllByRole('article')
+    .map((card) => card.getAttribute('aria-label'))
+}
 
 function renderSection(
   controls: Partial<ComponentProps<typeof PlaylistSection>['controls']> = {},

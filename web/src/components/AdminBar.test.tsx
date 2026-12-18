@@ -11,7 +11,7 @@ const roomInRound: RoomView = {
   phase: 'ROUND',
   serverTime: 1_000_000,
   maxPlayers: 12,
-  look: 'primetime',
+  look: 'pixel',
   playlist: [{ roundType: 'testRound', settings: { points: 10 }, multiplier: 1 }],
   roundTypes: [
     {
@@ -20,6 +20,10 @@ const roomInRound: RoomView = {
       defaultSettings: { points: 10 },
       settingsChoices: null,
       offered: true,
+      notOfferedReason: null,
+      description: 'Eine Runde für die Tests, in der zuerst buzzern Punkte bringt.',
+      lineup: 'EVERYONE' as const,
+      minutes: 5,
     },
   ],
   teams: [
@@ -79,7 +83,15 @@ describe('AdminBar', () => {
     const onResume = vi.fn()
     renderAdminBar(
       { onResume },
-      withMatch({ pause: { since: 1_000_000, missingTeams: [], forMissingTeam: false } }),
+      withMatch({
+        pause: {
+          since: 1_000_000,
+          missingTeams: [],
+          forMissingTeam: false,
+          intro: false,
+          introEndsAt: null,
+        },
+      }),
     )
 
     await user.click(screen.getByRole('button', { name: 'Fortsetzen' }))

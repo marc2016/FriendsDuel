@@ -18,7 +18,7 @@ function roundOf(roundType: string, content: RoundContent): RoomView {
     phase: 'ROUND',
     serverTime: 1_000_000,
     maxPlayers: 12,
-    look: 'primetime',
+    look: 'pixel',
     playlist: [],
     roundTypes: [],
     teams: [
@@ -96,13 +96,27 @@ describe('SpectatorStage', () => {
 })
 
 const ROUND_TYPES: RoomView['roundTypes'] = [
-  { id: 'testRound', name: 'Testrunde', defaultSettings: {}, settingsChoices: null, offered: true },
+  {
+    id: 'testRound',
+    name: 'Testrunde',
+    defaultSettings: {},
+    settingsChoices: null,
+    offered: true,
+    notOfferedReason: null,
+    description: 'Eine Runde für die Tests, in der zuerst buzzern Punkte bringt.',
+    lineup: 'EVERYONE' as const,
+    minutes: 5,
+  },
   {
     id: 'surveyBoard',
     name: 'Umfragebrett',
     defaultSettings: {},
     settingsChoices: null,
     offered: true,
+    notOfferedReason: null,
+    description: 'Eine Runde für die Tests, in der zuerst buzzern Punkte bringt.',
+    lineup: 'EVERYONE' as const,
+    minutes: 5,
   },
   {
     id: 'posterRound',
@@ -110,6 +124,10 @@ const ROUND_TYPES: RoomView['roundTypes'] = [
     defaultSettings: {},
     settingsChoices: null,
     offered: true,
+    notOfferedReason: null,
+    description: 'Eine Runde für die Tests, in der zuerst buzzern Punkte bringt.',
+    lineup: 'EVERYONE' as const,
+    minutes: 5,
   },
 ]
 
@@ -134,7 +152,7 @@ function renderStageIn(look: LookId, room: RoomView) {
   )
 }
 
-describe('the head bar of the television in Primetime', () => {
+describe('the head bar of the television', () => {
   it.each([
     ['surveyBoard', 'Umfragebrett'],
     ['posterRound', 'Filmplakate'],
@@ -142,7 +160,7 @@ describe('the head bar of the television in Primetime', () => {
   ])(
     'shows in its middle during the second of five rounds, a round of %s, the round and below it %s, and the room code on its right',
     (roundType, name) => {
-      renderStageIn('primetime', secondOfFiveRounds(roundType))
+      renderStageIn('pixel', secondOfFiveRounds(roundType))
 
       const bar = screen.getByTestId('broadcast-bar')
       const round = within(bar).getByText('Runde 2 von 5')
@@ -158,7 +176,7 @@ describe('the head bar of the television in Primetime', () => {
   it.each(['ROUND_BREAK', 'RESULT'] as const)(
     'shows in the phase %s the logo and the room code, but no round type',
     (phase) => {
-      renderStageIn('primetime', { ...secondOfFiveRounds('surveyBoard'), phase })
+      renderStageIn('pixel', { ...secondOfFiveRounds('surveyBoard'), phase })
 
       const bar = screen.getByTestId('broadcast-bar')
       expect(within(bar).getByRole('img', { name: 'FriendsDuel' })).toBeInTheDocument()
@@ -168,31 +186,9 @@ describe('the head bar of the television in Primetime', () => {
   )
 
   it('shows only the round when the room does not know the type of the round', () => {
-    renderStageIn('primetime', secondOfFiveRounds('quizNight'))
+    renderStageIn('pixel', secondOfFiveRounds('quizNight'))
 
     const round = within(screen.getByTestId('broadcast-bar')).getByText('Runde 2 von 5')
     expect(round.closest('div')).toHaveTextContent(/^Runde 2 von 5$/)
-  })
-})
-
-describe('the television in Comic-Pop', () => {
-  it('shows logo, room code and the round with its multiplier above the round view as before, without a head bar', () => {
-    const room = secondOfFiveRounds('testRound')
-    const match = room.match!
-    render(
-      <LookOfTheScreen look="comic-pop">
-        <SpectatorPage
-          room={{ ...room, match: { ...match, round: { ...match.round, multiplier: 2 } } }}
-          serverClockOffset={0}
-        />
-      </LookOfTheScreen>,
-    )
-
-    expect(screen.queryByTestId('broadcast-bar')).toBeNull()
-    expect(screen.getByRole('img', { name: 'FriendsDuel' })).toBeInTheDocument()
-    expect(screen.getByRole('region', { name: 'Raum-Code' })).toHaveTextContent('Raum-CodeH9X4K')
-    const head = screen.getByTestId('round-head')
-    expect(head).toHaveTextContent('Runde 2 von 5Zählt ×2')
-    expect(screen.queryByText('Testrunde')).toBeNull()
   })
 })

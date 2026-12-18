@@ -188,7 +188,7 @@ describe('surveyBoard', () => {
       phase: 'LOBBY',
       serverTime: 0,
       maxPlayers: 12,
-      look: 'primetime',
+      look: 'pixel',
       match: null,
       roundTypes: [
         {
@@ -197,6 +197,10 @@ describe('surveyBoard', () => {
           defaultSettings: defaults,
           settingsChoices: choices,
           offered: true,
+          notOfferedReason: null,
+          description: 'Eine Runde für die Tests, in der zuerst buzzern Punkte bringt.',
+          lineup: 'EVERYONE' as const,
+          minutes: 5,
         },
       ],
       playlist: [{ roundType: 'surveyBoard', settings: defaults, multiplier: 1 }],

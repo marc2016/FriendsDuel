@@ -1,8 +1,8 @@
-import { useState } from 'react'
 import { Badge } from '@/components/Badge'
+import { GameCard } from '@/components/GameCard'
+import { GameCover } from '@/components/GameCover'
 import { EntryLabel } from '@/components/Playlist'
 import { Button } from '@/components/ui/button'
-import { Label } from '@/components/ui/label'
 import { NativeSelect } from '@/components/ui/native-select'
 import type { RoomView, RoundTypeView } from '@/generated/messages'
 import { ROUND_TYPE_BLOCKS } from '@/rounds/roundTypes'
@@ -22,9 +22,9 @@ type PlaylistSectionProps = {
 const MULTIPLIERS = [1, 2, 3, 4, 5]
 
 export function PlaylistSection({ room, controls }: PlaylistSectionProps) {
-  const offered = room.roundTypes.filter(
-    (roundType) => roundType.offered && ROUND_TYPE_BLOCKS[roundType.id],
-  )
+  const playable = room.roundTypes.filter((roundType) => ROUND_TYPE_BLOCKS[roundType.id])
+  const offered = playable.filter((roundType) => roundType.offered)
+  const notOffered = playable.filter((roundType) => !roundType.offered)
   const editable = room.phase === 'LOBBY'
 
   return (
@@ -55,6 +55,7 @@ export function PlaylistSection({ room, controls }: PlaylistSectionProps) {
         ) : (
           <p className="text-sm text-muted-foreground">Zurzeit ist kein Rundentyp verfügbar.</p>
         ))}
+      {editable && notOffered.length > 0 && <NotOffered roundTypes={notOffered} />}
     </div>
   )
 }
@@ -120,26 +121,40 @@ type NewEntryProps = {
 }
 
 function NewEntry({ roundTypes, onAdd }: NewEntryProps) {
-  const [chosenId, choose] = useState(roundTypes[0].id)
-  const chosen = roundTypes.find((offered) => offered.id === chosenId) ?? roundTypes[0]
-
   return (
-    <div className="flex flex-col gap-3 border-t pt-3">
-      <div className="flex flex-col gap-2">
-        <Label htmlFor="round-type">Rundentyp</Label>
-        <NativeSelect
-          id="round-type"
-          value={chosen.id}
-          onChange={(event) => choose(event.target.value)}
-        >
-          {roundTypes.map((roundType) => (
-            <option key={roundType.id} value={roundType.id}>
-              {roundType.name}
-            </option>
-          ))}
-        </NativeSelect>
+    <div role="group" aria-label="Spiele" className="flex flex-col gap-2 border-t pt-3">
+      <p className="font-medium">Spiel hinzufügen</p>
+      <div className="grid gap-2 sm:grid-cols-2">
+        {roundTypes.map((roundType) => (
+          <GameCard key={roundType.id} roundType={roundType} onAdd={() => onAdd(roundType.id)} />
+        ))}
       </div>
-      <Button onClick={() => onAdd(chosen.id)}>Zur Playlist hinzufügen</Button>
+    </div>
+  )
+}
+
+function NotOffered({ roundTypes }: { roundTypes: RoundTypeView[] }) {
+  // Plain paragraphs, not list items: the list items of this section are the rounds of the playlist.
+  return (
+    <div
+      role="group"
+      aria-label="Gerade nicht verfügbar"
+      className="flex flex-col gap-1 text-sm text-muted-foreground"
+    >
+      <p>Gerade nicht verfügbar:</p>
+      {roundTypes.map((roundType) => (
+        <p key={roundType.id} className="flex items-center gap-2">
+          <GameCover
+            roundType={roundType.id}
+            name={roundType.name}
+            form="card"
+            decorative
+            className="w-10 shrink-0 opacity-60"
+          />
+          <span className="font-medium">{roundType.name}</span>
+          {roundType.notOfferedReason && ` – ${roundType.notOfferedReason}`}
+        </p>
+      ))}
     </div>
   )
 }

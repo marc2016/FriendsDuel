@@ -25,10 +25,16 @@ public record Account(
 
   public static Account registered(
       String username, String password, PasswordEncoder encoder, Instant now) {
-    requireValidUsername(username);
+    String strippedUsername = withoutSpacesAround(username);
+    requireValidUsername(strippedUsername);
     requireValidPassword(password);
     return new Account(
-        UUID.randomUUID(), username, new Nickname(username), null, encoder.encode(password), now);
+        UUID.randomUUID(),
+        strippedUsername,
+        new Nickname(strippedUsername),
+        null,
+        encoder.encode(password),
+        now);
   }
 
   public Account withProfile(Nickname newNickname, @Nullable Avatar newAvatar) {
@@ -38,6 +44,10 @@ public record Account(
   public Account withPassword(String newPassword, PasswordEncoder encoder) {
     requireValidPassword(newPassword);
     return new Account(id, username, nickname, avatar, encoder.encode(newPassword), registeredAt);
+  }
+
+  static @Nullable String withoutSpacesAround(@Nullable String username) {
+    return username == null ? null : username.strip();
   }
 
   private static void requireValidUsername(String username) {

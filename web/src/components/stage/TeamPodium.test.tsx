@@ -119,6 +119,46 @@ describe('TeamPodium', () => {
     },
   )
 
+  it.each([
+    [7, 1],
+    [120, 3],
+    [99999, 5],
+    [-12345, 6],
+  ])(
+    'tells the desk that a score of %i takes %i characters, so the look can fit it',
+    (points, characters) => {
+      render(
+        <TeamPodium
+          team={red(player('Anna'))}
+          size="tv"
+          score={{ team: 'RED', name: 'Rot', points }}
+        />,
+      )
+
+      expect(screen.getByTestId('podium-score')).toHaveStyle({
+        '--score-characters': String(characters),
+      })
+    },
+  )
+
+  it('makes room for the longer of the counted and the final score while the points count', () => {
+    render(
+      <PreviousScoresContext value={{ RED: 1000 }}>
+        <ShowMomentsContext
+          value={[{ id: 1, moment: { type: 'scoreChanged', team: 'RED', points: 5 } }]}
+        >
+          <TeamPodium
+            team={red(player('Anna'))}
+            size="tv"
+            score={{ team: 'RED', name: 'Rot', points: 5 }}
+          />
+        </ShowMomentsContext>
+      </PreviousScoresContext>,
+    )
+
+    expect(screen.getByTestId('podium-score')).toHaveStyle({ '--score-characters': '4' })
+  })
+
   it('names its team, so that the look can colour the desk and a shining name', () => {
     render(<TeamPodium team={red(player('Anna'))} size="tv" />)
 

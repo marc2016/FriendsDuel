@@ -261,6 +261,12 @@ describe('Stadt, Land, Fluss on the main screen', () => {
     expect(screen.getByRole('table', { name: 'Auflösung' })).toHaveClass('text-round-caption')
   })
 
+  it('shows only the first likely answer per category with more than 4 players, so long answers still fit', () => {
+    renderTv(withPlayers(10, ['Stadt']))
+
+    expect(cellOf('Stadt', 'Auch möglich')).toHaveTextContent(/^Bremen$/)
+  })
+
   it('spaces the letters of the row headers out with up to 4 players and not with more', () => {
     const { rerender } = renderTv(CHECKING_B)
     screen

@@ -3,7 +3,7 @@ import { TEAM_COLOURS } from '@/lib/teamColours'
 import { cn } from '@/lib/utils'
 import { pointsOfBothTeams } from '@/rounds/wordRound/teamPoints'
 import { WordCell } from '@/rounds/wordRound/WordCell'
-import { letterSpacingFor, textSizeFor } from '@/rounds/wordRound/textSize'
+import { letterSpacingFor, likelyAnswersShownFor, textSizeFor } from '@/rounds/wordRound/textSize'
 import { useLatestEffect } from '@/rounds/wordRound/wordRoundEffects'
 
 const HEADER = 'flex items-end font-display leading-tight wrap-anywhere hyphens-auto'
@@ -69,9 +69,10 @@ export function ResolutionTable({ view }: { view: WordRoundView }) {
             ))}
             <span
               role="cell"
-              className="flex items-center overflow-hidden text-round-caption leading-tight wrap-anywhere text-muted-foreground"
+              lang="de"
+              className="flex items-center overflow-hidden text-round-caption leading-tight wrap-anywhere hyphens-auto text-muted-foreground"
             >
-              {row.likely.join(', ')}
+              {likelyAnswersShownFor(view.players.length, row.likely).join(', ')}
             </span>
           </div>
         ))}

@@ -657,25 +657,74 @@ test('on the phone the survey board shows found and hidden answers on chrome til
   await expect(slots.nth(1)).toHaveCSS('border-top-color', CHROME_EDGE)
 })
 
-test('a look that draws a wider outline widens every line of a figure in the same share', async ({
+test('figures are drawn from crisp square pixels, 64 px wide next to the nickname on the start page', async ({
   page,
 }) => {
-  await openRoomInPrimetime(page, 'Anna', 'Rot')
-  const figure = figureIn(page, 'Rot', 'Anna')
-  await expect(figure).toBeVisible()
+  await page.goto('/')
 
-  const widthsOfLines = (outline: string) =>
-    figure.evaluate((svg, width) => {
-      document.documentElement.style.setProperty('--figure-outline-width', width)
-      return [...svg.querySelectorAll('[stroke="var(--figure-outline)"]')].map((line) =>
-        parseFloat(getComputedStyle(line).strokeWidth),
-      )
-    }, outline)
-  const narrow = await widthsOfLines('2.5px')
-  const wide = await widthsOfLines('5px')
+  const figure = page.getByRole('img', { name: 'Deine Figur' })
+  await expect(figure).toHaveAttribute('viewBox', '0 0 32 44')
+  await expect(figure).toHaveCSS('image-rendering', 'pixelated')
+  await expect(figure).toHaveAttribute('shape-rendering', 'crispEdges')
+  expect(await figure.boundingBox()).toMatchObject({ width: 64, height: 88 })
+  expect(await figure.locator('circle, ellipse, path, line, polygon, polyline').count()).toBe(0)
+})
 
-  expect(narrow.length).toBeGreaterThan(3)
-  expect(wide.map((width, index) => width / narrow[index])).toEqual(narrow.map(() => 2))
+test('on a television the figures on the podiums are a whole multiple of their 32 pixel grid', async ({
+  page,
+  browser,
+}) => {
+  const television = await browser.newContext({ viewport: { width: 1920, height: 1080 } })
+  openDevices.push(television)
+  const screen = await television.newPage()
+  await seatAnnaAndBen(page, browser)
+  await followInvitation(screen, page)
+  await screen.getByRole('button', { name: 'Zuschauen' }).click()
+
+  for (const [team, nickname] of [
+    ['Rot', 'Anna'],
+    ['Blau', 'Ben'],
+  ] as const) {
+    const figure = figureIn(screen, team, nickname)
+    await expect(figure).toBeVisible()
+    const { width, height } = (await figure.boundingBox())!
+    expect(width).toBeGreaterThanOrEqual(64)
+    expect(width % 32, `${nickname} is ${width} px wide`).toBe(0)
+    expect(height).toBe((width / 32) * 44)
+  }
+})
+
+test('figures bob and jump in whole pixels of their grid, step by step and without scaling', async ({
+  page,
+}) => {
+  await openRoom(page, 'Anna', 'Rot')
+  const motion = figureIn(page, 'Rot', 'Anna').getByTestId('avatar-motion')
+  await expect(motion).toHaveCSS('animation-name', 'avatar-bob')
+  await expect(motion).toHaveCSS('animation-timing-function', /^steps\(1(, end)?\)$/)
+
+  const transforms = await page.evaluate(() => {
+    const found: Record<string, string[]> = {}
+    const visit = (rules: CSSRuleList) => {
+      for (const rule of rules) {
+        if (rule instanceof CSSKeyframesRule && rule.name.startsWith('avatar-')) {
+          found[rule.name] = [...rule.cssRules].map(
+            (frame) => (frame as CSSKeyframeRule).style.transform,
+          )
+        } else if ('cssRules' in rule) {
+          visit((rule as CSSGroupingRule).cssRules)
+        }
+      }
+    }
+    for (const sheet of document.styleSheets) {
+      visit(sheet.cssRules)
+    }
+    return found
+  })
+
+  expect(Object.keys(transforms).sort()).toEqual(['avatar-bob', 'avatar-jump'])
+  for (const transform of Object.values(transforms).flat()) {
+    expect(transform).toMatch(/^(none|translateY\(-?\d+px\))$/)
+  }
 })
 
 test('the site admin page keeps its plain look without the studio stage', async ({ page }) => {

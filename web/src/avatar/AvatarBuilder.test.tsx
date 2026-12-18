@@ -6,6 +6,7 @@ import { AvatarBuilder } from './AvatarBuilder'
 import { AvatarFigure } from './AvatarFigure'
 import { SKINS, TOP_COLOURS } from './parts'
 import { randomAvatar } from './randomAvatar'
+import { coloursOf } from '@/test/figureColours'
 
 const SLIM_AND_BALD: Avatar = {
   build: 'SLIM',
@@ -96,7 +97,7 @@ describe('AvatarBuilder', () => {
 
     await user.click(within(fantasy).getByRole('radio', { name: 'Minzgrün' }))
 
-    expect(within(preview()).getByTestId('avatar-head')).toHaveAttribute('fill', SKINS.MINT.hex)
+    expect(coloursOf(within(preview()).getByTestId('avatar-head'))).toContain(SKINS.MINT.hex)
     expect(within(natural).getByRole('radio', { name: 'Hell' })).not.toBeChecked()
   })
 
@@ -111,12 +112,9 @@ describe('AvatarBuilder', () => {
     )
 
     for (const scarf of within(preview()).getAllByTestId('avatar-scarf')) {
-      expect(scarf).toHaveAttribute('fill', 'var(--team-red)')
+      expect(coloursOf(scarf)).toContain('var(--team-red)')
     }
-    expect(within(preview()).getByTestId('avatar-body')).toHaveAttribute(
-      'fill',
-      TOP_COLOURS.BLUE.hex,
-    )
+    expect(coloursOf(within(preview()).getByTestId('avatar-body'))).toContain(TOP_COLOURS.BLUE.hex)
   })
 
   it('takes off the glasses when the sunglasses are added to glasses and beard', async () => {

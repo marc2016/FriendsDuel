@@ -2,9 +2,9 @@
 
 ## 1. Server
 
-- [ ] 1.1 Test und Umsetzung: Intro-Pause um die Begrüßung verlängern (4 s je verbundener Person), Reihenfolge und Satznummern ohne Wiederholung
-- [ ] 1.2 Test und Umsetzung: Nachricht `wave` nur für die gerade begrüßte Person, Ereignis `waved` an alle
-- [ ] 1.3 Raumzustand mit `greetingStartsAt` und Begrüßungsliste
+- [x] 1.1 Test und Umsetzung: Intro-Pause um die Begrüßung verlängern (4 s je verbundener Person), Reihenfolge und Satznummern ohne Wiederholung
+- [x] 1.2 Test und Umsetzung: Nachricht `wave` nur für die gerade begrüßte Person, Ereignis `waved` an alle
+- [x] 1.3 Raumzustand mit `greetingStartsAt` und Begrüßungsliste
 
 ## 2. Oberfläche
 

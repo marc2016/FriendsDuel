@@ -104,6 +104,8 @@ describe('AdminBar', () => {
           forMissingTeam: false,
           intro: false,
           introEndsAt: null,
+          greetingStartsAt: null,
+          greetings: [],
         },
       }),
     )

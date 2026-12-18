@@ -3,7 +3,9 @@ package de.friendsduel.connection;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import de.friendsduel.protocol.EveningFinished;
+import de.friendsduel.protocol.GreetingView;
 import de.friendsduel.protocol.MatchView;
+import de.friendsduel.protocol.PauseView;
 import de.friendsduel.protocol.PlayerView;
 import de.friendsduel.protocol.RoomView;
 import de.friendsduel.protocol.RoundStarted;
@@ -14,6 +16,7 @@ import de.friendsduel.protocol.ScoreCorrected;
 import de.friendsduel.protocol.ScoreCorrectionView;
 import de.friendsduel.protocol.TeamScoreView;
 import de.friendsduel.protocol.TeamView;
+import de.friendsduel.protocol.Waved;
 import de.friendsduel.room.Avatar;
 import de.friendsduel.room.AvatarBuild;
 import de.friendsduel.room.AvatarColour;
@@ -45,6 +48,7 @@ class RoomProjectionTest {
 
   private static final Nickname ANNA = new Nickname("Anna");
   private static final Nickname BEN = new Nickname("Ben");
+  private static final Nickname CARLA = new Nickname("Carla");
   private static final RoundTypes NO_ROUND_TYPES =
       new RoundTypes(List.of(), JsonMapper.builder().build());
 
@@ -231,6 +235,17 @@ class RoomProjectionTest {
   }
 
   @Test
+  void aWaveReachesPlayersAndScreensWithWhoWavedAndWhen() {
+    var anna = new Player(new Nickname("Anna"), Team.RED, true, true, null);
+    var room = new Room("ABCDE", List.of(anna), null, null, List.of(), null, null, null, 12, null);
+    var waved = new MatchEffect.Waved(ANNA, Instant.ofEpochMilli(1_234));
+
+    assertThat(RoomProjection.effectFor(waved, room, anna.nickname()))
+        .contains(new Waved("Anna", 1_234));
+    assertThat(RoomProjection.spectatorEffectFor(waved)).contains(new Waved("Anna", 1_234));
+  }
+
+  @Test
   void everyRoundThatEndedShowsItsNumberMultiplierAndThePointsOfEachTeamWithTheMultiplier() {
     Room inSecondRoundBreak =
         Room.openedBy("ABCDE", ANNA, Team.RED)
@@ -298,6 +313,31 @@ class RoomProjectionTest {
     MatchView view = RoomProjection.viewFor(corrected, BEN, NO_ROUND_TYPES, Instant.EPOCH).match();
 
     assertThat(view.corrections()).containsExactly(new ScoreCorrectionView(1, Team.RED, 20));
+  }
+
+  @Test
+  void aPhoneThatReloadsDuringTheGreetingSeesItWhereTheTvDoes() {
+    Room inIntro =
+        Room.openedBy("ABCDE", ANNA, Team.RED)
+            .joinedBy(BEN, Team.RED)
+            .joinedBy(CARLA, Team.BLUE)
+            .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
+            .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start, true);
+    Instant duringBensGreeting = inIntro.greetingStartsAt().orElseThrow().plusMillis(5_000);
+
+    PauseView onBensPhone =
+        RoomProjection.viewFor(inIntro, BEN, NO_ROUND_TYPES, duringBensGreeting).match().pause();
+    PauseView onTheTv =
+        RoomProjection.spectatorViewFor(inIntro, NO_ROUND_TYPES, duringBensGreeting)
+            .match()
+            .pause();
+
+    assertThat(onBensPhone.greetingStartsAt())
+        .isEqualTo(inIntro.greetingStartsAt().orElseThrow().toEpochMilli());
+    assertThat(onBensPhone.greetings())
+        .extracting(GreetingView::nickname)
+        .containsExactly("Anna", "Ben", "Carla");
+    assertThat(onBensPhone).isEqualTo(onTheTv);
   }
 
   private static Room withRecordingRoundStartedBy(Nickname admin, Nickname answerer, Room room) {

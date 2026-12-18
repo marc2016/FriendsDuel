@@ -63,6 +63,7 @@ import de.friendsduel.protocol.StartNextRound;
 import de.friendsduel.protocol.SwitchMusicQuiz;
 import de.friendsduel.protocol.SwitchTestRound;
 import de.friendsduel.protocol.WatchRoom;
+import de.friendsduel.protocol.Wave;
 import de.friendsduel.room.Avatar;
 import de.friendsduel.room.BotTurn;
 import de.friendsduel.room.Nickname;
@@ -346,6 +347,9 @@ class RoomSocketHandler extends TextWebSocketHandler {
                       actInRound.action(),
                       new RoundInput(actInRound.text(), actInRound.choice()),
                       clock.instant()));
+      case Wave wave ->
+          changeRoomAndTell(
+              session, (room, requester) -> room.withWaveBy(requester, clock.instant()));
       case DeclareReady declareReady ->
           changeRoomOf(
               session,

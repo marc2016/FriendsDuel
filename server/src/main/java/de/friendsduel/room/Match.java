@@ -103,6 +103,10 @@ public record Match(
     return withPauses(pauses.pausedAt(now, cause));
   }
 
+  Match inIntroAt(Instant now, List<Greeting> greetings) {
+    return withPauses(pauses.inIntroAt(now, greetings));
+  }
+
   Match withPauseCause(PauseCause cause) {
     return withPauses(pauses.withCause(cause));
   }

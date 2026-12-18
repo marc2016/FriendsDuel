@@ -1,6 +1,7 @@
 package de.friendsduel.connection;
 
 import de.friendsduel.protocol.EveningFinished;
+import de.friendsduel.protocol.GreetingView;
 import de.friendsduel.protocol.MatchView;
 import de.friendsduel.protocol.PauseView;
 import de.friendsduel.protocol.PlayerView;
@@ -20,6 +21,7 @@ import de.friendsduel.protocol.ServerMessage;
 import de.friendsduel.protocol.TeamScoreView;
 import de.friendsduel.protocol.TeamView;
 import de.friendsduel.protocol.UpcomingRoundView;
+import de.friendsduel.protocol.Waved;
 import de.friendsduel.room.Match;
 import de.friendsduel.room.MatchEffect;
 import de.friendsduel.room.Nickname;
@@ -119,6 +121,8 @@ final class RoomProjection {
           Optional.of(new RoundStarted(number, count));
       case MatchEffect.EveningFinished(Optional<Team> winner) ->
           Optional.of(new EveningFinished(winner.orElse(null)));
+      case MatchEffect.Waved(Nickname player, Instant at) ->
+          Optional.of(new Waved(player.value(), at.toEpochMilli()));
     };
   }
 
@@ -145,7 +149,12 @@ final class RoomProjection {
                 room.missingTeams(),
                 match.pauses().isForMissingTeam(),
                 room.isInIntro(),
-                room.introEndsAt().map(Instant::toEpochMilli).orElse(null))
+                room.introEndsAt().map(Instant::toEpochMilli).orElse(null),
+                room.greetingStartsAt().map(Instant::toEpochMilli).orElse(null),
+                room.greetings().stream()
+                    .map(greeting ->
+                        new GreetingView(greeting.nickname().value(), greeting.sentence()))
+                    .toList())
             : null,
         match.roundSkipped(),
         match.tallies().stream().map(tally -> roundTallyView(room, tally)).toList(),

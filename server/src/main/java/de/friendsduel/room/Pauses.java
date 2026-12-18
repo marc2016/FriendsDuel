@@ -10,10 +10,18 @@ public record Pauses(
     Duration timeShift,
     List<Team> resumedWithout,
     boolean turnEndsOnResume,
-    PauseCause cause) {
+    PauseCause cause,
+    List<Greeting> greetings) {
+
+  // Pauses saved before they kept their greetings have none.
+  public Pauses {
+    if (greetings == null) {
+      greetings = List.of();
+    }
+  }
 
   static Pauses none() {
-    return new Pauses(null, Duration.ZERO, List.of(), false, null);
+    return new Pauses(null, Duration.ZERO, List.of(), false, null, List.of());
   }
 
   public boolean isPaused() {
@@ -34,11 +42,17 @@ public record Pauses(
   }
 
   Pauses withCause(PauseCause pauseCause) {
-    return new Pauses(pausedSince, timeShift, resumedWithout, turnEndsOnResume, pauseCause);
+    return new Pauses(
+        pausedSince, timeShift, resumedWithout, turnEndsOnResume, pauseCause, greetings);
   }
 
   Pauses pausedAt(Instant now, PauseCause pauseCause) {
-    return new Pauses(now, timeShift, resumedWithout, turnEndsOnResume, pauseCause);
+    return new Pauses(now, timeShift, resumedWithout, turnEndsOnResume, pauseCause, List.of());
+  }
+
+  Pauses inIntroAt(Instant now, List<Greeting> introGreetings) {
+    return new Pauses(
+        now, timeShift, resumedWithout, turnEndsOnResume, PauseCause.INTRO, introGreetings);
   }
 
   Pauses resumedAt(Instant now, List<Team> missingTeams) {
@@ -47,15 +61,16 @@ public record Pauses(
         timeShift.plus(Duration.between(pausedSince, now)),
         List.copyOf(missingTeams),
         false,
-        null);
+        null,
+        List.of());
   }
 
   Pauses withTurnEndingOnResume() {
-    return new Pauses(pausedSince, timeShift, resumedWithout, true, cause);
+    return new Pauses(pausedSince, timeShift, resumedWithout, true, cause, greetings);
   }
 
   Pauses withoutTurnEndingOnResume() {
-    return new Pauses(pausedSince, timeShift, resumedWithout, false, cause);
+    return new Pauses(pausedSince, timeShift, resumedWithout, false, cause, greetings);
   }
 
   Pauses withTeamsBack(List<Team> missingTeams) {
@@ -64,11 +79,12 @@ public record Pauses(
         timeShift,
         resumedWithout.stream().filter(missingTeams::contains).toList(),
         turnEndsOnResume,
-        cause);
+        cause,
+        greetings);
   }
 
   Pauses forNextRound() {
-    return new Pauses(pausedSince, Duration.ZERO, resumedWithout, false, cause);
+    return new Pauses(pausedSince, Duration.ZERO, resumedWithout, false, cause, greetings);
   }
 
   // The round runs on its own time: server time without the time it was paused so far, which

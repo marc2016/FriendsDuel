@@ -43,6 +43,8 @@ const introPause: PauseView = {
   forMissingTeam: false,
   intro: true,
   introEndsAt: START + 13_500,
+  greetingStartsAt: null,
+  greetings: [],
 }
 
 function at(millis: number) {

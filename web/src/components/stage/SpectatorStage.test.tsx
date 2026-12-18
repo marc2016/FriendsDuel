@@ -103,6 +103,9 @@ const ROUND_TYPES: RoomView['roundTypes'] = [
     settingsChoices: null,
     offered: true,
     notOfferedReason: null,
+    description: 'Eine Runde für die Tests, in der zuerst buzzern Punkte bringt.',
+    lineup: 'EVERYONE' as const,
+    minutes: 5,
   },
   {
     id: 'surveyBoard',
@@ -111,6 +114,9 @@ const ROUND_TYPES: RoomView['roundTypes'] = [
     settingsChoices: null,
     offered: true,
     notOfferedReason: null,
+    description: 'Eine Runde für die Tests, in der zuerst buzzern Punkte bringt.',
+    lineup: 'EVERYONE' as const,
+    minutes: 5,
   },
   {
     id: 'posterRound',
@@ -119,6 +125,9 @@ const ROUND_TYPES: RoomView['roundTypes'] = [
     settingsChoices: null,
     offered: true,
     notOfferedReason: null,
+    description: 'Eine Runde für die Tests, in der zuerst buzzern Punkte bringt.',
+    lineup: 'EVERYONE' as const,
+    minutes: 5,
   },
 ]
 

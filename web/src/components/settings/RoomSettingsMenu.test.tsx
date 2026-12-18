@@ -22,6 +22,9 @@ const lobbySeenByItsAdmin: RoomView = {
       settingsChoices: null,
       offered: true,
       notOfferedReason: null,
+      description: 'Eine Runde für die Tests, in der zuerst buzzern Punkte bringt.',
+      lineup: 'EVERYONE' as const,
+      minutes: 5,
     },
   ],
   teams: [
@@ -95,7 +98,7 @@ describe('RoomSettingsMenu', () => {
     await user.click(screen.getByRole('button', { name: 'Einstellungen' }))
 
     await user.click(screen.getByRole('tab', { name: 'Playlist' }))
-    await user.click(screen.getByRole('button', { name: 'Zur Playlist hinzufügen' }))
+    await user.click(screen.getByRole('button', { name: 'Testrunde hinzufügen' }))
 
     expect(controls.onAddPlaylistEntry).toHaveBeenCalledExactlyOnceWith('testRound')
   })

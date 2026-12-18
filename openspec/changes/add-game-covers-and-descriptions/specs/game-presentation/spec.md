@@ -118,9 +118,9 @@ Das System SHALL alle Cover im selben Stil zeigen, damit die Spiele wie eine Ser
 - **THEN** haben beide denselben Rahmen, dieselbe Schrift an derselben Stelle und dieselbe Größe
 - **BUT** die Motive unterscheiden sich
 
-#### Scenario: Wechsel des Looks
-- **GIVEN** eine Ansicht zeigt das Cover von „Umfragebrett“, und der Raum hat den Look „Pixel“
-- **WHEN** der Raum-Admin den Look „Primetime“ wählt
+#### Scenario: Farben unabhängig vom Look
+- **GIVEN** eine Ansicht zeigt das Cover von „Umfragebrett“
+- **WHEN** der Look des Raums andere Farben für Schrift und Flächen setzt
 - **THEN** sieht das Cover genauso aus wie vorher
 
 ### Requirement: Cover und Texte der bestehenden Spiele

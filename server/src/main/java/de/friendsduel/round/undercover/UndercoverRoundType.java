@@ -3,6 +3,7 @@ package de.friendsduel.round.undercover;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Team;
+import de.friendsduel.round.Lineup;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEffect;
 import de.friendsduel.round.RoundEffect.ForEveryone;
@@ -14,6 +15,7 @@ import de.friendsduel.round.RoundInput;
 import de.friendsduel.round.RoundStart;
 import de.friendsduel.round.RoundStep;
 import de.friendsduel.round.RoundType;
+import de.friendsduel.round.RoundTypePresentation;
 import de.friendsduel.round.TimeLimit;
 import de.friendsduel.round.Viewer;
 import de.friendsduel.round.undercover.UndercoverChoices.UndercoverPackChoice;
@@ -45,6 +47,12 @@ import org.springframework.stereotype.Component;
 @Component
 class UndercoverRoundType implements RoundType<UndercoverSettings, UndercoverRound> {
 
+  private static final RoundTypePresentation PRESENTATION =
+      new RoundTypePresentation(
+          "Alle bekommen dasselbe geheime Wort, nur der Spion ein ähnliches. Reihum gibt jeder einen Hinweis, dann wird abgestimmt: Fliegt der Spion auf, punkten die anderen.",
+          Lineup.IN_TURN,
+          10);
+
   static final Duration TIME_TO_READ = Duration.ofSeconds(10);
   static final Duration TIME_TO_GUESS = Duration.ofSeconds(30);
   static final Duration TIME_TO_REVEAL = Duration.ofSeconds(15);
@@ -67,6 +75,11 @@ class UndercoverRoundType implements RoundType<UndercoverSettings, UndercoverRou
   @Override
   public String name() {
     return "Undercover";
+  }
+
+  @Override
+  public RoundTypePresentation presentation() {
+    return PRESENTATION;
   }
 
   @Override

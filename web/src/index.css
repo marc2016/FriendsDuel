@@ -294,6 +294,18 @@
   }
 }
 
+:root {
+  /* Game covers look the same everywhere; only the motif of a game brings its own colours. */
+  --cover-frame: #6b5ad0;
+  --cover-frame-light: #a99cff;
+  --cover-band: #0b0716;
+  --cover-lettering: #ffd23f;
+  --cover-outline: #0b0716;
+  --cover-mark: #f4f0ff;
+  --cover-mark-plate: #ff3b4f;
+  --cover-empty: #1b1240;
+}
+
 :root,
 [data-look='pixel'] {
   color-scheme: dark;

@@ -172,6 +172,9 @@ const TEST_ROUND_OFFERED = [
     settingsChoices: null,
     offered: true,
     notOfferedReason: null,
+    description: 'Eine Runde für die Tests, in der zuerst buzzern Punkte bringt.',
+    lineup: 'EVERYONE' as const,
+    minutes: 5,
   },
 ]
 
@@ -1242,6 +1245,9 @@ describe('App', () => {
             settingsChoices: null,
             offered: true,
             notOfferedReason: null,
+            description: 'Eine Runde für die Tests, in der zuerst buzzern Punkte bringt.',
+            lineup: 'EVERYONE' as const,
+            minutes: 5,
           },
         ],
         playlist: [
@@ -1253,7 +1259,7 @@ describe('App', () => {
     await user.click(screen.getByRole('button', { name: 'Einstellungen' }))
     await user.click(screen.getByRole('tab', { name: 'Playlist' }))
 
-    await user.click(screen.getByRole('button', { name: 'Zur Playlist hinzufügen' }))
+    await user.click(screen.getByRole('button', { name: 'Testrunde hinzufügen' }))
     await user.click(screen.getByRole('button', { name: 'Runde 1 nach unten' }))
     await user.selectOptions(screen.getByLabelText('Multiplikator Runde 2'), '4')
     await user.click(screen.getByRole('button', { name: 'Runde 2 entfernen' }))
@@ -1308,7 +1314,7 @@ describe('App', () => {
 
     await user.click(screen.getByRole('button', { name: 'Einstellungen' }))
     await user.click(screen.getByRole('tab', { name: 'Playlist' }))
-    await user.click(screen.getByRole('button', { name: 'Zur Playlist hinzufügen' }))
+    await user.click(screen.getByRole('button', { name: 'Testrunde hinzufügen' }))
     await user.click(screen.getByRole('button', { name: 'Runde 1 entfernen' }))
 
     expect(screen.queryByText('Die Playlist steht während des Abends fest.')).toBeNull()

@@ -6,6 +6,7 @@ import de.friendsduel.estimation.EstimationQuestion;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Team;
+import de.friendsduel.round.Lineup;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEffect;
 import de.friendsduel.round.RoundEffect.ForEveryone;
@@ -17,6 +18,7 @@ import de.friendsduel.round.RoundInput;
 import de.friendsduel.round.RoundStart;
 import de.friendsduel.round.RoundStep;
 import de.friendsduel.round.RoundType;
+import de.friendsduel.round.RoundTypePresentation;
 import de.friendsduel.round.TimeLimit;
 import de.friendsduel.round.Viewer;
 import de.friendsduel.round.estimationduel.EstimationDuelChoices.EstimationDuelPack;
@@ -39,6 +41,12 @@ import org.springframework.stereotype.Component;
 @Component
 class EstimationDuelRoundType implements RoundType<EstimationDuelSettings, EstimationDuel> {
 
+  private static final RoundTypePresentation PRESENTATION =
+      new RoundTypePresentation(
+          "Gesucht ist eine Zahl, und alle schätzen gleichzeitig und geheim. Wer am nächsten dran ist, holt die Punkte für sein Team.",
+          Lineup.EVERYONE,
+          5);
+
   static final Duration REVEAL = Duration.ofSeconds(12);
 
   private final EstimationCatalog catalog;
@@ -55,6 +63,11 @@ class EstimationDuelRoundType implements RoundType<EstimationDuelSettings, Estim
   @Override
   public String name() {
     return "Schätzduell";
+  }
+
+  @Override
+  public RoundTypePresentation presentation() {
+    return PRESENTATION;
   }
 
   @Override

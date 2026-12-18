@@ -3,6 +3,7 @@ package de.friendsduel.round.whoami;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Team;
+import de.friendsduel.round.Lineup;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEffect.ForEveryone;
 import de.friendsduel.round.RoundEvent;
@@ -14,6 +15,7 @@ import de.friendsduel.round.RoundInput;
 import de.friendsduel.round.RoundStart;
 import de.friendsduel.round.RoundStep;
 import de.friendsduel.round.RoundType;
+import de.friendsduel.round.RoundTypePresentation;
 import de.friendsduel.round.TimeLimit;
 import de.friendsduel.round.Viewer;
 import de.friendsduel.round.whoami.WhoAmIChoices.WhoAmIChoicePack;
@@ -45,6 +47,12 @@ import org.springframework.stereotype.Component;
 @Component
 class WhoAmIRoundType implements RoundType<WhoAmISettings, WhoAmI> {
 
+  private static final RoundTypePresentation PRESENTATION =
+      new RoundTypePresentation(
+          "Jeder hat einen geheimen Begriff, den alle außer ihm kennen, und errät ihn mit Ja-Nein-Fragen. Je weniger Fragen du brauchst, desto mehr Punkte.",
+          Lineup.IN_TURN,
+          15);
+
   private static final Duration REVEAL = Duration.ofSeconds(15);
   private static final int SPOKEN_QUESTION = 1;
   private static final int GUESS = 2;
@@ -66,6 +74,11 @@ class WhoAmIRoundType implements RoundType<WhoAmISettings, WhoAmI> {
   @Override
   public String name() {
     return "Wer bin ich?";
+  }
+
+  @Override
+  public RoundTypePresentation presentation() {
+    return PRESENTATION;
   }
 
   @Override

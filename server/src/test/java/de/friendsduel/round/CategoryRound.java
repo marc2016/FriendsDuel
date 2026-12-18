@@ -29,6 +29,12 @@ public class CategoryRound implements RoundType<CategoryRound.Settings, Category
   }
 
   @Override
+  public RoundTypePresentation presentation() {
+    return new RoundTypePresentation(
+        "Eine Runde nur für Tests, in der die Plattform ihre Regeln zeigt.", Lineup.EVERYONE, 1);
+  }
+
+  @Override
   public Settings defaultSettings() {
     return new Settings(CATEGORIES.getFirst());
   }

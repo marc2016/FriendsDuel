@@ -303,7 +303,7 @@ class PosterRoundType implements RoundType<PosterRoundSettings, PosterRound> {
               && !revealing.guesses().lockedOut().contains(player);
       case ANSWER ->
           playing.phase() instanceof Answering answering && answering.answerer().equals(player);
-      case SUGGEST, ACCEPT_ANSWER -> false;
+      case SUGGEST, ACCEPT_ANSWER, DRAW -> false;
     };
   }
 

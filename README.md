@@ -6,8 +6,8 @@
 
 ## Was FriendsDuel kann
 
-- **Acht Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich?, Stadt, Land, Fluss, Turmverteidigung und die Reaktionsrunde, dazu Filmplakate, wenn ein TMDB-Schlüssel eingerichtet ist.
-- **Tausende Inhalte dabei:** 400 Umfragen, 586 Mehrheitsfragen, 806 Schätzfragen, 461 Wortpaare, 1.030 Begriffe und 3.369 Antworten für Stadt, Land, Fluss, auf Deutsch und geprüft. Noch nie gestellte Fragen kommen zuerst dran.
+- **Acht Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich?, Stadt, Land, Fluss, Tabu und Turmverteidigung, dazu Filmplakate, wenn ein TMDB-Schlüssel eingerichtet ist.
+- **Tausende Inhalte dabei:** 400 Umfragen, 586 Mehrheitsfragen, 806 Schätzfragen, 461 Wortpaare, 1.030 Begriffe, 3.369 Antworten für Stadt, Land, Fluss und 1.293 Tabu-Karten, auf Deutsch und geprüft. Noch nie gestellte Fragen kommen zuerst dran.
 - **Am Tisch oder online:** Ein Fernseher zeigt das Spiel groß, die Handys sind Buzzer und Eingabe. Oder jeder spielt an seinem eigenen Gerät.
 - **Ein Abend nach Wunsch:** Der Raum-Admin stellt eine Playlist aus Runden zusammen, jede mit eigenen Einstellungen und einem Punkte-Multiplikator von ×1 bis ×5.
 - **Bots als Gegner:** Zu zweit, bei ungleichen Teams oder zum Ausprobieren holt der Raum-Admin Bots dazu, leicht, mittel oder schwer. Sie spielen Umfragebrett, Filmplakate, Schätzduell und Mehrheit gewinnt mit und zählen in keiner Bestenliste.
@@ -161,6 +161,25 @@ Ein Buchstabe wird gezogen, jeder füllt auf dem Handy seine Kategorien aus: Sta
   <img src="docs/screenshots/phone-stadtlandfluss-pruefen.png" alt="Handy beim Prüfen: ein angezweifeltes Wort mit Daumen hoch und runter" width="250">
 </p>
 
+### Tabu
+
+Erklären, ohne die verbotenen Wörter zu sagen. Die Teams sind abwechselnd dran, im Team erklärt reihum ein anderer.
+
+- Der Erklärer sieht auf seinem Handy den Begriff und fünf verbotene Wörter und drückt „Richtig“ oder „Weiter“, sein Team ruft die Lösung.
+- Das andere Team sieht dieselbe Karte und buzzert, sobald ein verbotenes Wort fällt. Ein Verstoß kostet Punkte.
+- Online ohne Anruf geht es auch getippt: Der Server lässt keinen Hinweis mit verbotenem Wort durch und erkennt richtige Tipps selbst.
+- Der Fernseher zeigt, wer erklärt, die Punkte des Zugs und die erledigten Karten, aber nie die laufende Karte.
+
+![Tabu auf dem Fernseher: Anna erklärt für Team Rot, darunter die erledigten Karten mit erraten, übersprungen und Verstoß](docs/screenshots/tv-tabu.png)
+
+<p>
+  <img src="docs/screenshots/phone-tabu-erklaerer.png" alt="Handy des Erklärers: Begriff, verbotene Wörter und die Knöpfe Richtig und Weiter" width="250">
+  <img src="docs/screenshots/phone-tabu-waechter.png" alt="Handy eines Wächters: dieselbe Karte, dazu der Buzzer" width="250">
+  <img src="docs/screenshots/phone-tabu-getippt.png" alt="Handy beim getippten Tabu: Hinweise des Erklärers, ein Tipp daneben und das Feld für den nächsten Tipp" width="250">
+</p>
+
+![Ein Wächter hat gebuzzert: der Tabu-Stempel auf dem Fernseher](docs/screenshots/tv-tabu-verstoss.png)
+
 ### Turmverteidigung
 
 Kein Quiz, sondern Strategie in Echtzeit: Jedes Team baut sein Spielfeld mit Kanonen und Barrieren zu einem Labyrinth aus und schickt zugleich Monster auf das Feld der anderen.
@@ -177,24 +196,6 @@ Kein Quiz, sondern Strategie in Echtzeit: Jedes Team baut sein Spielfeld mit Kan
 <p>
   <img src="docs/screenshots/phone-turmverteidigung-bauen.png" alt="Handy beim Bauen: Vorschau einer Kanone mit dem neuen Weg, die Knöpfe Kanone, Barriere und Monster" width="250">
   <img src="docs/screenshots/phone-turmverteidigung.png" alt="Handy mit dem eigenen Teamfeld, der Teamkasse und dem Feld der Gegner" width="250">
-</p>
-
-### Reaktionsrunde
-
-Alle warten auf das Signal. Wer nach „JETZT!“ als Erster drückt, holt seinem Team die Punkte.
-
-- Das Signal kommt auf allen Handys und dem Fernseher gleichzeitig, nach zufälligen 2 bis 7 Sekunden.
-- Gemessen wird auf dem eigenen Handy, eine langsame Verbindung kostet also keine Zeit.
-- Wer zu früh drückt, ist für diesen Durchgang raus. Danach zeigt die Rangliste alle Zeiten in Millisekunden.
-
-![Reaktionsrunde auf dem Fernseher: JETZT! über die ganze Rundenansicht](docs/screenshots/tv-reaktion-jetzt.png)
-
-![Rangliste auf dem Fernseher: Carla war mit 558 ms am schnellsten](docs/screenshots/tv-reaktion-rangliste.png)
-
-<p>
-  <img src="docs/screenshots/phone-reaktion-warten.png" alt="Handy bei der Reaktionsrunde: der große Knopf zeigt Warten" width="250">
-  <img src="docs/screenshots/phone-reaktion-jetzt.png" alt="Handy beim Signal: der Knopf wird gelb und zeigt JETZT!" width="250">
-  <img src="docs/screenshots/phone-reaktion-rangliste.png" alt="Handy nach dem Durchgang: Rangliste mit allen Zeiten" width="250">
 </p>
 
 ### Filmplakate

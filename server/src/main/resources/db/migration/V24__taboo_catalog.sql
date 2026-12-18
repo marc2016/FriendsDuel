@@ -1,0 +1,18 @@
+CREATE TABLE taboo_packs (
+  id VARCHAR(32) PRIMARY KEY,
+  name VARCHAR(64) NOT NULL,
+  position INTEGER NOT NULL UNIQUE
+);
+
+CREATE TABLE taboo_cards (
+  id VARCHAR(16) PRIMARY KEY,
+  pack VARCHAR(32) NOT NULL REFERENCES taboo_packs (id),
+  enabled BOOLEAN NOT NULL DEFAULT TRUE,
+  content JSONB NOT NULL
+);
+
+CREATE TABLE taboo_usage (
+  card_id VARCHAR(16) PRIMARY KEY REFERENCES taboo_cards (id) ON DELETE CASCADE,
+  last_drawn_at TIMESTAMPTZ NOT NULL,
+  times_drawn INTEGER NOT NULL
+);

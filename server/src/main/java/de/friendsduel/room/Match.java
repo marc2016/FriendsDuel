@@ -202,7 +202,8 @@ public record Match(
                 .orElse(tallies),
             corrections,
             evening),
-        step.effects());
+        step.effects(),
+        step.light() && pointsOfRound.isEmpty());
   }
 
   private Match withTurnOrder(TurnOrder changedTurnOrder, List<Nickname> changedReady) {

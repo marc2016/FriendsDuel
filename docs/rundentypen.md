@@ -115,6 +115,7 @@ Die Aktionen sind die Werte von `RoundAction`:
 | `ANSWER`        | eine Antwort, getippt oder durch Antippen einer angebotenen Auswahl                             | das Antwortfeld der Plattform oder der `PhoneView` |
 | `SUGGEST`       | ein Vorschlag, den der Rundentyp etwa nur dem eigenen Team zeigt                                | der `PhoneView`                                    |
 | `ACCEPT_ANSWER` | der Raum-Admin erkennt eine Eingabe nachträglich an; nur für den Raum-Admin (`roomAdminOnly()`) | der `PhoneView` des Raum-Admins                    |
+| `DRAW`          | Bedienung einer Zeichenfläche des Rundentyps: ein Strichstück als `text` oder ein Befehl als `choice`; die Plattform zeigt dafür kein eigenes Bedienelement | der `PhoneView`                                    |
 
 Das Handy schickt jede Aktion mit der Nachricht `actInRound` (`action`, dazu optional `text`, `choice` und `durationMillis`). Die Nachricht `buzz` ist eine gleichwertige Kurzform für `actInRound` mit `BUZZ`.
 
@@ -127,7 +128,7 @@ Die Plattform prüft jede Aktion in dieser Reihenfolge und lehnt bei der ersten 
 1. Das Spiel ist nicht angehalten („Das Spiel ist angehalten.“).
 2. Bei einer Aktion nur für den Raum-Admin hat der Spieler diese Rolle („Das darf nur der Raum-Admin.“), sonst nimmt er an der Runde teil.
 3. `allows` des Rundentyps erlaubt die Aktion („Das ist gerade nicht erlaubt.“).
-4. Text wird an den Rändern gekürzt. Ist er danach leer: „Bitte gib eine Antwort ein.“; hat er mehr als 200 Zeichen: „Die Eingabe ist zu lang.“ Das ist nur die Schutzgrenze der Plattform.
+4. Text wird an den Rändern gekürzt. Ist er danach leer: „Bitte gib eine Antwort ein.“; hat er mehr als 200 Zeichen, bei `DRAW` mehr als 2.000 (`RoundAction.maxInputLength()`): „Die Eingabe ist zu lang.“ Das ist nur die Schutzgrenze der Plattform.
 5. `checkInput(state, player, action, input)` des Rundentyps mit dem gekürzten Text. Engere Grenzen und jede spielrelevante Regel gehören hierher; der Rundentyp lehnt mit `RejectionException` und eigener Meldung ab, etwa „Die Antwort ist zu lang.“. Eine Nummer prüft er hier ebenfalls, etwa ob der Platz frei ist.
 
 Auch ein Rundentyp, der das Antwortfeld als Zahlenfeld anfordert (`kind: 'number'`, siehe [Der Vertrag in der Oberfläche](#der-vertrag-in-der-oberfläche)), prüft den Text in `checkInput` selbst, denn `actInRound` kann von jedem Gerät kommen, auch ohne Zahlenfeld. Das Zahlenfeld ist Bequemlichkeit, kein Schutz.
@@ -201,6 +202,14 @@ Jeder Effekt ist ein `RoundEffect` und nennt, wer ihn erfährt:
 - `ForTeam(team, content)`: nur die Spieler dieses Teams, keine Zuschaueransicht.
 
 Für den Inhalt eines Effekts gelten dieselben Regeln wie für Sichten: Was verdeckt ist, gehört in keinen Effekt, bevor der Rundentyp es aufdeckt, und was nur ein Team sehen darf, gehört in einen `ForTeam`-Effekt. Die Effekte eines Rundentyps sind geschlossen wie sein Zustand: eine versiegelte Schnittstelle mit Records, jeder Record mit einem Namen in `@JsonTypeName`, über den die Oberfläche ihn erkennt. Die Testrunde hat einen Effekt, `TestRoundEffect.Buzzed` (Name `buzzed`) mit dem Spitznamen des ersten Buzzers, für alle.
+
+### Leichte Schritte
+
+Ändert ein Ereignis nur, was seine Effekte schon vollständig mitteilen, etwa ein neues Stück eines Strichs, antwortet `handle` mit `RoundStep.light(state, effects)`. Die Plattform übernimmt dann den Zustand und schickt nur die Effekte, aber keine neuen Sichten. Sie speichert den Raum nicht sofort, sondern 2 Sekunden nach dem ersten ungespeicherten leichten Schritt, spätestens mit dem nächsten gewöhnlichen Schritt und beim Herunterfahren; bei einem Absturz gehen also höchstens die leichten Schritte der letzten 2 Sekunden verloren. Die nächste gewöhnliche Sicht enthält alles, was leichte Schritte geändert haben. Endet die Runde mit dem Schritt, behandelt die Plattform ihn wie einen gewöhnlichen.
+
+Die Oberfläche holt alle Effekte seit der letzten Sicht über `useShowMomentsSinceView` aus `web/src/connection/showMoments.ts`, in der Reihenfolge ihres Eintreffens und auch auf Geräten, die Animationen abgeschaltet haben; ein Rundentyp mit leichten Schritten zeigt Sicht plus diese Effekte.
+
+### Zustellung der Effekte
 
 Die Plattform schickt jeden Effekt als eigene Nachricht `roundEffect` mit der `id` des Rundentyps, und zwar im selben Zug wie die Sicht, zu der er gehört, und nach ihr. Eigene Effekte erzeugt die Plattform dort, wo ihr der Moment gehört: Ändert sich der Punktestand eines Teams, folgt nach den Effekten der Runde die Nachricht `scoreChanged` mit Team und neuem Stand.
 

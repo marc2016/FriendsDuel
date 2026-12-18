@@ -232,10 +232,11 @@ record SurveyBoard(
   Reveal resolution(
       Map<Team, Nickname> front,
       Team controlTeam,
+      Team potWinner,
       int strikes,
       List<Integer> revealed,
       Instant from) {
-    return revealing(front, controlTeam, strikes, revealed, List.of(), from);
+    return revealing(front, controlTeam, potWinner, strikes, revealed, List.of(), from);
   }
 
   private RoundStep<SurveyBoard> revealStep(Reveal reveal, Instant at) {
@@ -252,6 +253,7 @@ record SurveyBoard(
             revealing(
                 reveal.front(),
                 reveal.controlTeam(),
+                reveal.potWinner(),
                 reveal.strikes(),
                 reveal.revealed(),
                 appended(reveal.uncovered(), bottomMostHidden),
@@ -262,12 +264,14 @@ record SurveyBoard(
   private Reveal revealing(
       Map<Team, Nickname> front,
       Team controlTeam,
+      @Nullable Team potWinner,
       int strikes,
       List<Integer> revealed,
       List<Integer> uncovered,
       Instant from) {
     Duration shownFor = hiddenIn(revealed, uncovered).isEmpty() ? REVEAL_END : REVEAL_STEP;
-    return new Reveal(front, controlTeam, strikes, revealed, uncovered, from.plus(shownFor));
+    return new Reveal(
+        front, controlTeam, potWinner, strikes, revealed, uncovered, from.plus(shownFor));
   }
 
   List<Integer> hiddenAtCorrection() {

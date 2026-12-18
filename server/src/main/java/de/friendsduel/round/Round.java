@@ -34,6 +34,10 @@ public record Round<R>(RoundType<?, R> type, R state) {
     return type.wakeUpAt(state);
   }
 
+  public Optional<Instant> signalAt() {
+    return type.signalAt(state);
+  }
+
   public Optional<BotMove> botMove(Nickname bot, BotLevel level) {
     return type.botsCanPlay() ? type.botMove(state, bot, level) : Optional.empty();
   }

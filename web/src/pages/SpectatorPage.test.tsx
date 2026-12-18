@@ -91,6 +91,7 @@ const roundSeenByAScreen: RoomView = {
       roundType: 'testRound',
       timeLimitStart: 995_000,
       deadline: 1_015_000,
+      signalAt: null,
       atTurn: ['Anna', 'Cleo', 'Ben'],
       everyoneAtTurn: true,
       allowedActions: [],

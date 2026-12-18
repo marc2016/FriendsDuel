@@ -606,7 +606,10 @@ test('a television muted with the speaker switch stays muted after a reload with
   await expect(soundUnlockBandOf(screen)).toBeHidden()
   await screen.getByRole('button', { name: 'Ton einschalten' }).click()
   await expect(screen.getByRole('button', { name: 'Ton stumm schalten' })).toBeVisible()
-  expect(sentByScreen).toEqual([{ type: 'watchRoom', code }])
+  // Clock syncs go out by themselves and change nothing in the game.
+  expect(
+    sentByScreen.filter((message) => (message as { type: string }).type !== 'syncClock'),
+  ).toEqual([{ type: 'watchRoom', code }])
   for (const page of [anna, ben, screen]) {
     await expect(page.getByText('Runde 1 von 1', { exact: true })).toBeVisible()
     await expect(scoreboardOf(page)).toHaveText(/Rot\s*0.*Blau\s*0/)

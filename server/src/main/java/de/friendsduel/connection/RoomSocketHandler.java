@@ -10,6 +10,7 @@ import de.friendsduel.protocol.Buzz;
 import de.friendsduel.protocol.ChangePassword;
 import de.friendsduel.protocol.ChangeTeam;
 import de.friendsduel.protocol.ClientMessage;
+import de.friendsduel.protocol.ClockSynced;
 import de.friendsduel.protocol.CloseOwnRoom;
 import de.friendsduel.protocol.CloseRoom;
 import de.friendsduel.protocol.CorrectScore;
@@ -62,6 +63,7 @@ import de.friendsduel.protocol.StartMatch;
 import de.friendsduel.protocol.StartNextRound;
 import de.friendsduel.protocol.SwitchMusicQuiz;
 import de.friendsduel.protocol.SwitchTestRound;
+import de.friendsduel.protocol.SyncClock;
 import de.friendsduel.protocol.WatchRoom;
 import de.friendsduel.protocol.Wave;
 import de.friendsduel.room.Avatar;
@@ -345,7 +347,8 @@ class RoomSocketHandler extends TextWebSocketHandler {
                   room.withRoundActionBy(
                       requester,
                       actInRound.action(),
-                      new RoundInput(actInRound.text(), actInRound.choice()),
+                      new RoundInput(
+                          actInRound.text(), actInRound.choice(), actInRound.durationMillis()),
                       clock.instant()));
       case Wave wave ->
           changeRoomAndTell(
@@ -459,6 +462,9 @@ class RoomSocketHandler extends TextWebSocketHandler {
         siteSettings.removeTmdbApiKey();
         replyWithSiteSettings(session);
       }
+      case SyncClock syncClock ->
+          participants.reply(
+              session, new ClockSynced(syncClock.deviceTime(), clock.instant().toEpochMilli()));
       case SwitchTestRound switchTestRound -> {
         siteAdmins.require(session);
         siteSettings.switchTestRound(switchTestRound.enabled());

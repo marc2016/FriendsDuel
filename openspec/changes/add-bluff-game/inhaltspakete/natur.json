@@ -1,0 +1,1853 @@
+{
+  "pack": "natur",
+  "name": "Tiere, Pflanzen & Körper",
+  "language": "de",
+  "reviewed": true,
+  "questions": [
+    {
+      "id": "bl-na-0001",
+      "question": "Wie heißt die Rinne zwischen Nase und Oberlippe?",
+      "answer": "Philtrum",
+      "variants": [
+        "Oberlippenrinne",
+        "Lippenrinne"
+      ],
+      "decoys": [
+        "Nasolabium",
+        "Labialgraben",
+        "Rhinon",
+        "Mentum"
+      ],
+      "source": "Pschyrembel",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0002",
+      "question": "Wie heißt die Stelle zwischen den Augenbrauen?",
+      "answer": "Glabella",
+      "variants": [
+        "Stirnglatze"
+      ],
+      "decoys": [
+        "Nasion",
+        "Frontalis",
+        "Supraorbita",
+        "Interbrauium"
+      ],
+      "source": "Pschyrembel",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "bl-na-0003",
+      "question": "Wie lautet der medizinische Fachbegriff für Schluckauf?",
+      "answer": "Singultus",
+      "variants": [],
+      "decoys": [
+        "Hiccupitis",
+        "Diaphragmose",
+        "Spasmus glottis",
+        "Eruktation"
+      ],
+      "source": "Pschyrembel",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0004",
+      "question": "Wie heißt das Knurren des Magens in der Fachsprache?",
+      "answer": "Borborygmus",
+      "variants": [
+        "Borborygmen",
+        "Borborygmi"
+      ],
+      "decoys": [
+        "Gastrophonie",
+        "Murmurus",
+        "Ventrilogie",
+        "Peristaltikon"
+      ],
+      "source": "Pschyrembel",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "bl-na-0005",
+      "question": "Wie heißt der Geruch, der entsteht, wenn Regen auf trockene Erde fällt?",
+      "answer": "Petrichor",
+      "variants": [],
+      "decoys": [
+        "Regenhauch",
+        "Ozonduft",
+        "Pluviol",
+        "Terrarom"
+      ],
+      "source": "Wikipedia: Petrichor",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0006",
+      "question": "Wie heißt der weiße Halbmond am Ansatz des Fingernagels?",
+      "answer": "Lunula",
+      "variants": [
+        "Möndchen",
+        "Nagelmond",
+        "Nagelmöndchen"
+      ],
+      "decoys": [
+        "Eponychium",
+        "Onychion",
+        "Nagelbogen",
+        "Kutikula"
+      ],
+      "source": "Pschyrembel",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0007",
+      "question": "Wie heißt das Niesen, wenn man plötzlich in helles Licht schaut?",
+      "answer": "photischer Niesreflex",
+      "variants": [
+        "Lichtniesen",
+        "fotischer Niesreflex",
+        "Sonnenniesen"
+      ],
+      "decoys": [
+        "Lichtallergie",
+        "Helioptose",
+        "Retinareflex",
+        "Blendniesen"
+      ],
+      "source": "Wikipedia: Photischer Niesreflex",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0008",
+      "question": "Was sind die kleinen gelben Punkte auf einer Erdbeere botanisch?",
+      "answer": "Nüsschen",
+      "variants": [
+        "Nüsse",
+        "Früchte",
+        "Samen",
+        "Nussfrüchte"
+      ],
+      "decoys": [
+        "Kerne",
+        "Pollenkörner",
+        "Blütenreste",
+        "Saftdrüsen"
+      ],
+      "source": "Wikipedia: Erdbeeren",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0010",
+      "question": "Wie nennt man eine Gruppe von Eulen im Englischen, wörtlich übersetzt?",
+      "answer": "Parlament",
+      "variants": [],
+      "decoys": [
+        "Akademie",
+        "Bibliothek",
+        "Senat",
+        "Rat"
+      ],
+      "source": "Oxford English Dictionary (parliament)",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0011",
+      "question": "Wie viele Herzen hat ein Krake?",
+      "answer": "drei",
+      "variants": [
+        "3"
+      ],
+      "decoys": [
+        "zwei",
+        "vier",
+        "fünf",
+        "acht"
+      ],
+      "source": "Wikipedia: Kraken",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-na-0012",
+      "question": "Welche Farbe hat das Blut eines Kraken?",
+      "answer": "blau",
+      "variants": [
+        "blaues"
+      ],
+      "decoys": [
+        "grün",
+        "gelb",
+        "durchsichtig",
+        "violett"
+      ],
+      "source": "Wikipedia: Hämocyanin",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-na-0013",
+      "question": "Welche Farbe hat die Zunge einer Giraffe?",
+      "answer": "blauschwarz",
+      "variants": [
+        "dunkelblau",
+        "schwarz",
+        "lila",
+        "violett",
+        "blau"
+      ],
+      "decoys": [
+        "rosa",
+        "grün",
+        "gelb",
+        "weiß"
+      ],
+      "source": "Wikipedia: Giraffen",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0014",
+      "question": "Welche Farbe hat die Haut eines Eisbären unter dem Fell?",
+      "answer": "schwarz",
+      "variants": [
+        "dunkel",
+        "dunkelgrau"
+      ],
+      "decoys": [
+        "weiß",
+        "rosa",
+        "gelb",
+        "hellblau"
+      ],
+      "source": "Wikipedia: Eisbär",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0015",
+      "question": "Wie nennt man ein Känguru-Junges?",
+      "answer": "Joey",
+      "variants": [
+        "Joeys"
+      ],
+      "decoys": [
+        "Kängi",
+        "Beutling",
+        "Hüpfer",
+        "Bubby"
+      ],
+      "source": "Wikipedia: Kängurus",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0016",
+      "question": "Wie heißt ein junger, noch durchsichtiger Aal?",
+      "answer": "Glasaal",
+      "variants": [
+        "Glasaale"
+      ],
+      "decoys": [
+        "Silberaal",
+        "Nadelaal",
+        "Wasseraal",
+        "Babyaal"
+      ],
+      "source": "Wikipedia: Europäischer Aal",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0017",
+      "question": "Wie heißt eine männliche Ente?",
+      "answer": "Erpel",
+      "variants": [
+        "Enterich"
+      ],
+      "decoys": [
+        "Drake",
+        "Ganter",
+        "Kapaun",
+        "Hahn"
+      ],
+      "source": "Duden online",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-na-0018",
+      "question": "Wie heißt ein männliches Kaninchen?",
+      "answer": "Rammler",
+      "variants": [
+        "Bock"
+      ],
+      "decoys": [
+        "Hase",
+        "Kater",
+        "Erpel",
+        "Keiler"
+      ],
+      "source": "Duden online",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-na-0019",
+      "question": "Wie heißt eine männliche Gans?",
+      "answer": "Ganter",
+      "variants": [
+        "Gänserich",
+        "Ganser"
+      ],
+      "decoys": [
+        "Erpel",
+        "Kapaun",
+        "Puter",
+        "Hahn"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0020",
+      "question": "Wie heißt ein kastrierter Hahn?",
+      "answer": "Kapaun",
+      "variants": [
+        "Kapphahn"
+      ],
+      "decoys": [
+        "Poularde",
+        "Erpel",
+        "Gockel",
+        "Masthahn"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0021",
+      "question": "Wie heißt ein kastrierter Hengst?",
+      "answer": "Wallach",
+      "variants": [],
+      "decoys": [
+        "Fohlen",
+        "Klepper",
+        "Gaul",
+        "Rappe"
+      ],
+      "source": "Duden online",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-na-0022",
+      "question": "Wie heißt ein kastrierter Eber?",
+      "answer": "Borg",
+      "variants": [
+        "Barch"
+      ],
+      "decoys": [
+        "Keiler",
+        "Frischling",
+        "Läufer",
+        "Saukerl"
+      ],
+      "source": "Duden online",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "bl-na-0023",
+      "question": "Wie heißt ein weiblicher Fuchs?",
+      "answer": "Fähe",
+      "variants": [
+        "Füchsin"
+      ],
+      "decoys": [
+        "Ricke",
+        "Bache",
+        "Häsin",
+        "Zibbe"
+      ],
+      "source": "Duden online",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "bl-na-0024",
+      "question": "Wie heißt ein weibliches Reh?",
+      "answer": "Ricke",
+      "variants": [
+        "Geiß",
+        "Rehgeiß"
+      ],
+      "decoys": [
+        "Bache",
+        "Fähe",
+        "Hindin",
+        "Zibbe"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0025",
+      "question": "Wie heißt ein junges Wildschwein?",
+      "answer": "Frischling",
+      "variants": [
+        "Frischlinge"
+      ],
+      "decoys": [
+        "Ferkel",
+        "Läufer",
+        "Keilerchen",
+        "Spießer"
+      ],
+      "source": "Duden online",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-na-0026",
+      "question": "Wie heißt ein weibliches Wildschwein?",
+      "answer": "Bache",
+      "variants": [],
+      "decoys": [
+        "Ricke",
+        "Fähe",
+        "Sau",
+        "Zibbe"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0027",
+      "question": "Wie heißt ein männliches Wildschwein?",
+      "answer": "Keiler",
+      "variants": [],
+      "decoys": [
+        "Eber",
+        "Rammler",
+        "Borg",
+        "Hauer"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0028",
+      "question": "Wie heißen in der Jägersprache die Ohren eines Hasen?",
+      "answer": "Löffel",
+      "variants": [],
+      "decoys": [
+        "Lauscher",
+        "Lappen",
+        "Horcher",
+        "Tüten"
+      ],
+      "source": "Duden online",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-na-0029",
+      "question": "Wie heißt in der Jägersprache der Schwanz eines Hasen?",
+      "answer": "Blume",
+      "variants": [],
+      "decoys": [
+        "Puschel",
+        "Wedel",
+        "Lunte",
+        "Bommel"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0030",
+      "question": "Wie heißen in der Jägersprache die Augen des Wildes?",
+      "answer": "Lichter",
+      "variants": [],
+      "decoys": [
+        "Seher",
+        "Gucker",
+        "Spiegel",
+        "Funken"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0031",
+      "question": "Wie heißt in der Jägersprache das Blut des Wildes?",
+      "answer": "Schweiß",
+      "variants": [],
+      "decoys": [
+        "Saft",
+        "Rotes",
+        "Lebenswasser",
+        "Tropf"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0032",
+      "question": "Wie heißt in der Jägersprache der Schwanz eines Fuchses?",
+      "answer": "Lunte",
+      "variants": [
+        "Rute"
+      ],
+      "decoys": [
+        "Blume",
+        "Wedel",
+        "Fahne",
+        "Pinsel"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0033",
+      "question": "Wie heißt in der Jägersprache der Schwanz eines Wildschweins?",
+      "answer": "Pürzel",
+      "variants": [
+        "Bürzel",
+        "Federle"
+      ],
+      "decoys": [
+        "Kringel",
+        "Wedel",
+        "Lunte",
+        "Zapfen"
+      ],
+      "source": "Duden online",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "bl-na-0034",
+      "question": "Wie heißt in der Jägersprache die Nase eines Wildschweins?",
+      "answer": "Gebrech",
+      "variants": [
+        "Wurf"
+      ],
+      "decoys": [
+        "Rüssel",
+        "Riecher",
+        "Schnüffel",
+        "Brecher"
+      ],
+      "source": "Duden online",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "bl-na-0035",
+      "question": "Wie heißen die verkümmerten Eckzähne des Rothirschs, die als Schmuck verarbeitet werden?",
+      "answer": "Grandeln",
+      "variants": [
+        "Grandl",
+        "Haken",
+        "Hirschgrandeln"
+      ],
+      "decoys": [
+        "Hornperlen",
+        "Geweihknöpfe",
+        "Hirschtränen",
+        "Brunftzähne"
+      ],
+      "source": "Duden online",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "bl-na-0036",
+      "question": "Wie heißt die Haut, die ein wachsendes Hirschgeweih umhüllt?",
+      "answer": "Bast",
+      "variants": [],
+      "decoys": [
+        "Samt",
+        "Flaum",
+        "Horn",
+        "Rinde"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0037",
+      "question": "Woraus besteht ein Hirschgeweih?",
+      "answer": "Knochen",
+      "variants": [
+        "Knochengewebe"
+      ],
+      "decoys": [
+        "Horn",
+        "Keratin",
+        "Haaren",
+        "Zahnschmelz"
+      ],
+      "source": "Wikipedia: Geweih",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0038",
+      "question": "Woraus besteht das Horn eines Nashorns?",
+      "answer": "Keratin",
+      "variants": [
+        "Hornsubstanz",
+        "Haaren",
+        "verklebte Haare"
+      ],
+      "decoys": [
+        "Knochen",
+        "Elfenbein",
+        "Kalk",
+        "Zahnschmelz"
+      ],
+      "source": "Wikipedia: Nashörner",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0039",
+      "question": "Welcher Fisch wurde 2013 zum „hässlichsten Tier der Welt“ gewählt?",
+      "answer": "Blobfisch",
+      "variants": [
+        "Psychrolutes marcidus"
+      ],
+      "decoys": [
+        "Anglerfisch",
+        "Seeteufel",
+        "Kugelfisch",
+        "Gespensterfisch"
+      ],
+      "source": "Ugly Animal Preservation Society",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0040",
+      "question": "Welches Tier kann seinen Magen zum Fressen aus dem Körper stülpen?",
+      "answer": "Seestern",
+      "variants": [
+        "Seesterne"
+      ],
+      "decoys": [
+        "Seeigel",
+        "Krake",
+        "Qualle",
+        "Seegurke"
+      ],
+      "source": "Wikipedia: Seesterne",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0041",
+      "question": "Welches Tier hinterlässt würfelförmigen Kot?",
+      "answer": "Wombat",
+      "variants": [
+        "Wombats"
+      ],
+      "decoys": [
+        "Koala",
+        "Faultier",
+        "Gürteltier",
+        "Biber"
+      ],
+      "source": "Wikipedia: Wombats",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0042",
+      "question": "Welche winzigen Tiere überlebten 2007 ungeschützt im Weltall?",
+      "answer": "Bärtierchen",
+      "variants": [
+        "Tardigraden",
+        "Wasserbären"
+      ],
+      "decoys": [
+        "Rädertierchen",
+        "Fadenwürmer",
+        "Milben",
+        "Pantoffeltierchen"
+      ],
+      "source": "Wikipedia: Bärtierchen",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0043",
+      "question": "Was ist eine Erdbeere botanisch gesehen, wenn nicht eine Beere?",
+      "answer": "Sammelnussfrucht",
+      "variants": [
+        "Sammelfrucht",
+        "Scheinfrucht",
+        "Nussfrucht"
+      ],
+      "decoys": [
+        "Spaltfrucht",
+        "Kapselfrucht",
+        "Schote",
+        "Kernobst"
+      ],
+      "source": "Wikipedia: Erdbeeren",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "bl-na-0044",
+      "question": "Was ist eine Erdnuss botanisch gesehen?",
+      "answer": "Hülsenfrucht",
+      "variants": [
+        "Hülsenfrüchtler",
+        "Leguminose"
+      ],
+      "decoys": [
+        "Nuss",
+        "Steinfrucht",
+        "Wurzelknolle",
+        "Samenkapsel"
+      ],
+      "source": "Wikipedia: Erdnuss",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0045",
+      "question": "Was ist eine Kokosnuss botanisch gesehen?",
+      "answer": "Steinfrucht",
+      "variants": [],
+      "decoys": [
+        "Nuss",
+        "Beere",
+        "Kapsel",
+        "Hülsenfrucht"
+      ],
+      "source": "Wikipedia: Kokosnuss",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0046",
+      "question": "Aus welchen Blüten wird Safran gewonnen?",
+      "answer": "Krokus",
+      "variants": [
+        "Safrankrokus",
+        "Krokusse"
+      ],
+      "decoys": [
+        "Lilie",
+        "Ringelblume",
+        "Tulpe",
+        "Mohn"
+      ],
+      "source": "Wikipedia: Safran",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-na-0047",
+      "question": "Welcher Pflanzenteil ist eine Gewürznelke?",
+      "answer": "Blütenknospe",
+      "variants": [
+        "Knospe",
+        "Blüte"
+      ],
+      "decoys": [
+        "Samen",
+        "Wurzel",
+        "Rinde",
+        "Blattstiel"
+      ],
+      "source": "Wikipedia: Gewürznelke",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0048",
+      "question": "Zu welcher Pflanzenfamilie gehört die Vanille?",
+      "answer": "Orchideen",
+      "variants": [
+        "Orchidee",
+        "Orchideengewächse"
+      ],
+      "decoys": [
+        "Lilien",
+        "Hülsenfrüchtler",
+        "Lorbeergewächse",
+        "Palmen"
+      ],
+      "source": "Wikipedia: Vanille",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0049",
+      "question": "Die Hagebutte ist die Frucht welcher Pflanze?",
+      "answer": "Rose",
+      "variants": [
+        "Rosen",
+        "Heckenrose",
+        "Hundsrose"
+      ],
+      "decoys": [
+        "Weißdorn",
+        "Schlehe",
+        "Holunder",
+        "Berberitze"
+      ],
+      "source": "Wikipedia: Hagebutte",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-na-0050",
+      "question": "Wie heißt der kleinste Knochen des Menschen?",
+      "answer": "Steigbügel",
+      "variants": [
+        "Stapes"
+      ],
+      "decoys": [
+        "Amboss",
+        "Hammer",
+        "Zungenbein",
+        "Erbsenbein"
+      ],
+      "source": "Pschyrembel",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-na-0051",
+      "question": "Welcher Nerv ist beim „Musikantenknochen“ betroffen?",
+      "answer": "Ellennerv",
+      "variants": [
+        "Nervus ulnaris",
+        "Ulnarisnerv",
+        "Ellenbogennerv"
+      ],
+      "decoys": [
+        "Ischiasnerv",
+        "Speichennerv",
+        "Vagusnerv",
+        "Daumennerv"
+      ],
+      "source": "Pschyrembel",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0052",
+      "question": "Wie heißt das Zäpfchen im Rachen fachsprachlich?",
+      "answer": "Uvula",
+      "variants": [
+        "Gaumenzäpfchen"
+      ],
+      "decoys": [
+        "Tonsille",
+        "Epiglottis",
+        "Velum",
+        "Glottis"
+      ],
+      "source": "Pschyrembel",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0053",
+      "question": "Wie heißen die weißen Stränge im Hühnerei, die den Dotter halten?",
+      "answer": "Hagelschnüre",
+      "variants": [
+        "Hagelschnur",
+        "Chalazen"
+      ],
+      "decoys": [
+        "Eiweißfäden",
+        "Dotterbänder",
+        "Keimschnüre",
+        "Eihalter"
+      ],
+      "source": "Wikipedia: Vogelei",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0054",
+      "question": "Wie heißt der Futtersaft, mit dem Bienen ihre Königin füttern?",
+      "answer": "Gelée royale",
+      "variants": [
+        "Weiselfuttersaft",
+        "Königinnenfuttersaft"
+      ],
+      "decoys": [
+        "Propolis",
+        "Bienenmilch",
+        "Honigtau",
+        "Wachsnektar"
+      ],
+      "source": "Wikipedia: Gelée royale",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-na-0055",
+      "question": "Wie heißt der Tanz, mit dem Bienen anderen eine Futterquelle zeigen?",
+      "answer": "Schwänzeltanz",
+      "variants": [
+        "Schwänzeltänze"
+      ],
+      "decoys": [
+        "Rundflug",
+        "Zitterwalzer",
+        "Kreiseltanz",
+        "Honigtanz"
+      ],
+      "source": "Wikipedia: Bienensprache",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0056",
+      "question": "Wie viele Augen hat eine Honigbiene?",
+      "answer": "fünf",
+      "variants": [
+        "5"
+      ],
+      "decoys": [
+        "zwei",
+        "vier",
+        "sechs",
+        "acht"
+      ],
+      "source": "Wikipedia: Westliche Honigbiene",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0057",
+      "question": "Wie heißt das Nest eines Eichhörnchens?",
+      "answer": "Kobel",
+      "variants": [
+        "Kobel-Nest"
+      ],
+      "decoys": [
+        "Laube",
+        "Kessel",
+        "Bau",
+        "Kogge"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0058",
+      "question": "Wie heißt das Nest eines Greifvogels wie des Adlers?",
+      "answer": "Horst",
+      "variants": [
+        "Adlerhorst"
+      ],
+      "decoys": [
+        "Kobel",
+        "Kessel",
+        "Bau",
+        "Kanzel"
+      ],
+      "source": "Duden online",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-na-0059",
+      "question": "Was ist ein Axolotl?",
+      "answer": "Schwanzlurch",
+      "variants": [
+        "Lurch",
+        "Amphibie",
+        "Querzahnmolch",
+        "Salamander",
+        "Molch"
+      ],
+      "decoys": [
+        "Fisch",
+        "Echse",
+        "Nagetier",
+        "Krebs"
+      ],
+      "source": "Wikipedia: Axolotl",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0060",
+      "question": "Was ist ein Okapi?",
+      "answer": "Waldgiraffe",
+      "variants": [
+        "Giraffe",
+        "Giraffenart"
+      ],
+      "decoys": [
+        "Zebraart",
+        "Antilope",
+        "Wildpferd",
+        "Esel"
+      ],
+      "source": "Wikipedia: Okapi",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0061",
+      "question": "Was ist ein Pangolin?",
+      "answer": "Schuppentier",
+      "variants": [
+        "Schuppentiere"
+      ],
+      "decoys": [
+        "Gürteltier",
+        "Ameisenbär",
+        "Echse",
+        "Igel"
+      ],
+      "source": "Wikipedia: Schuppentiere",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0062",
+      "question": "Was ist ein Aye-Aye?",
+      "answer": "Lemur",
+      "variants": [
+        "Fingertier",
+        "Primat",
+        "Halbaffe",
+        "Affe"
+      ],
+      "decoys": [
+        "Faultier",
+        "Fledermaus",
+        "Beuteltier",
+        "Eule"
+      ],
+      "source": "Wikipedia: Fingertier",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "bl-na-0063",
+      "question": "Was ist ein Quokka?",
+      "answer": "Kurzschwanzkänguru",
+      "variants": [
+        "Känguru",
+        "kleines Känguru",
+        "Beuteltier"
+      ],
+      "decoys": [
+        "Nagetier",
+        "Erdmännchen",
+        "Lemur",
+        "Marder"
+      ],
+      "source": "Wikipedia: Quokka",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0064",
+      "question": "Was ist ein Nacktmull?",
+      "answer": "Nagetier",
+      "variants": [
+        "Nager",
+        "Maus",
+        "Mull",
+        "Erdnager"
+      ],
+      "decoys": [
+        "Maulwurf",
+        "Wurm",
+        "Lurch",
+        "Insektenfresser"
+      ],
+      "source": "Wikipedia: Nacktmull",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0065",
+      "question": "Was ist ein Hoatzin?",
+      "answer": "Vogel",
+      "variants": [
+        "Schopfhuhn",
+        "Stinkvogel"
+      ],
+      "decoys": [
+        "Affe",
+        "Fisch",
+        "Echse",
+        "Frosch"
+      ],
+      "source": "Wikipedia: Hoatzin",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "bl-na-0066",
+      "question": "Was ist ein Dugong?",
+      "answer": "Seekuh",
+      "variants": [
+        "Gabelschwanzseekuh",
+        "Seekühe"
+      ],
+      "decoys": [
+        "Delfin",
+        "Robbe",
+        "Walross",
+        "Rochen"
+      ],
+      "source": "Wikipedia: Dugong",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0067",
+      "question": "Was ist der „Stoßzahn“ eines Narwals eigentlich?",
+      "answer": "Eckzahn",
+      "variants": [
+        "Zahn",
+        "Schneidezahn",
+        "verlängerter Zahn"
+      ],
+      "decoys": [
+        "Horn",
+        "Nasenbein",
+        "Knochen",
+        "Hautauswuchs"
+      ],
+      "source": "Wikipedia: Narwal",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0068",
+      "question": "Welches Tier hat Fingerabdrücke, die menschlichen sehr ähneln?",
+      "answer": "Koala",
+      "variants": [
+        "Koalas"
+      ],
+      "decoys": [
+        "Schimpanse",
+        "Waschbär",
+        "Faultier",
+        "Gorilla"
+      ],
+      "source": "Wikipedia: Koala",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0069",
+      "question": "Welches Säugetier kann nicht springen?",
+      "answer": "Elefant",
+      "variants": [
+        "Elefanten"
+      ],
+      "decoys": [
+        "Nilpferd",
+        "Nashorn",
+        "Faultier",
+        "Giraffe"
+      ],
+      "source": "Wikipedia: Elefanten",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0070",
+      "question": "Welcher Vogel kann rückwärts fliegen?",
+      "answer": "Kolibri",
+      "variants": [
+        "Kolibris"
+      ],
+      "decoys": [
+        "Specht",
+        "Schwalbe",
+        "Libellenfalke",
+        "Mauersegler"
+      ],
+      "source": "Wikipedia: Kolibris",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-na-0071",
+      "question": "Wodurch werden Flamingos rosa?",
+      "answer": "Nahrung",
+      "variants": [
+        "Futter",
+        "Krebstiere",
+        "Algen",
+        "Karotinoide"
+      ],
+      "decoys": [
+        "Sonnenlicht",
+        "Gene",
+        "Schlamm",
+        "Wasserqualität"
+      ],
+      "source": "Wikipedia: Flamingos",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0072",
+      "question": "Wie heißt die Kreuzung aus Löwenvater und Tigermutter?",
+      "answer": "Liger",
+      "variants": [],
+      "decoys": [
+        "Tigon",
+        "Löger",
+        "Leotig",
+        "Lowiger"
+      ],
+      "source": "Wikipedia: Liger",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0073",
+      "question": "Wie heißt die Kreuzung aus Eselhengst und Pferdestute?",
+      "answer": "Maultier",
+      "variants": [
+        "Muli"
+      ],
+      "decoys": [
+        "Maulesel",
+        "Pony",
+        "Halbesel",
+        "Eselpferd"
+      ],
+      "source": "Wikipedia: Maultier",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0074",
+      "question": "Wie heißt die Kreuzung aus Pferdehengst und Eselstute?",
+      "answer": "Maulesel",
+      "variants": [],
+      "decoys": [
+        "Maultier",
+        "Muli",
+        "Mulino",
+        "Hinny-Pony"
+      ],
+      "source": "Wikipedia: Maulesel",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "bl-na-0075",
+      "question": "Wie heißt die Hautfalte, die am Hals eines Rindes herabhängt?",
+      "answer": "Wamme",
+      "variants": [
+        "Triel"
+      ],
+      "decoys": [
+        "Kehllappen",
+        "Lefze",
+        "Kropf",
+        "Halsfell"
+      ],
+      "source": "Duden online",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "bl-na-0076",
+      "question": "Wie heißen die roten Hautlappen unter dem Schnabel eines Huhns?",
+      "answer": "Kehllappen",
+      "variants": [
+        "Kinnlappen",
+        "Bartlappen"
+      ],
+      "decoys": [
+        "Kamm",
+        "Kropf",
+        "Wamme",
+        "Bürzel"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0077",
+      "question": "Welches Tier hat das größte Auge der Welt?",
+      "answer": "Riesenkalmar",
+      "variants": [
+        "Koloss-Kalmar",
+        "Kalmar"
+      ],
+      "decoys": [
+        "Blauwal",
+        "Strauß",
+        "Pottwal",
+        "Riesenhai"
+      ],
+      "source": "Wikipedia: Riesenkalmar",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0078",
+      "question": "Welcher Baum wird auch „Lebensbaum“ genannt?",
+      "answer": "Thuja",
+      "variants": [
+        "Thuje",
+        "Lebensbäume"
+      ],
+      "decoys": [
+        "Eibe",
+        "Linde",
+        "Wacholder",
+        "Zypresse"
+      ],
+      "source": "Wikipedia: Lebensbäume",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0079",
+      "question": "Was ist eine Mistel?",
+      "answer": "Halbschmarotzer",
+      "variants": [
+        "Schmarotzer",
+        "Parasit",
+        "Halbparasit",
+        "Schmarotzerpflanze"
+      ],
+      "decoys": [
+        "Moos",
+        "Flechte",
+        "Pilz",
+        "Kletterpflanze"
+      ],
+      "source": "Wikipedia: Mistel",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0080",
+      "question": "Welche Pflanze hat die größte Einzelblüte der Welt?",
+      "answer": "Rafflesia",
+      "variants": [
+        "Riesenrafflesie",
+        "Rafflesie",
+        "Rafflesia arnoldii"
+      ],
+      "decoys": [
+        "Titanenwurz",
+        "Victoria-Seerose",
+        "Sonnenblume",
+        "Lotus"
+      ],
+      "source": "Wikipedia: Rafflesia arnoldii",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0081",
+      "question": "Wonach riecht die Blüte der Titanenwurz?",
+      "answer": "Aas",
+      "variants": [
+        "verwesendes Fleisch",
+        "Verwesung"
+      ],
+      "decoys": [
+        "Vanille",
+        "Zimt",
+        "Honig",
+        "Knoblauch"
+      ],
+      "source": "Wikipedia: Titanenwurz",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0082",
+      "question": "Welcher Baum gilt als „lebendes Fossil“ und hat fächerförmige Blätter?",
+      "answer": "Ginkgo",
+      "variants": [
+        "Ginko",
+        "Fächerblattbaum",
+        "Ginkgobaum"
+      ],
+      "decoys": [
+        "Mammutbaum",
+        "Araukarie",
+        "Eibe",
+        "Lärche"
+      ],
+      "source": "Wikipedia: Ginkgo",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0083",
+      "question": "Aus welchem Pflanzenteil wird Zimt gewonnen?",
+      "answer": "Rinde",
+      "variants": [
+        "Baumrinde"
+      ],
+      "decoys": [
+        "Wurzel",
+        "Samen",
+        "Blüte",
+        "Blätter"
+      ],
+      "source": "Wikipedia: Zimt",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-na-0084",
+      "question": "An welcher Frucht hängt der Cashewkern?",
+      "answer": "Cashewapfel",
+      "variants": [
+        "Kaschuapfel"
+      ],
+      "decoys": [
+        "Cashewbirne",
+        "Mango",
+        "Papaya",
+        "Kakaofrucht"
+      ],
+      "source": "Wikipedia: Cashew",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0085",
+      "question": "Wie heißt die Physalis noch?",
+      "answer": "Kapstachelbeere",
+      "variants": [
+        "Andenbeere",
+        "Lampionfrucht"
+      ],
+      "decoys": [
+        "Goldbeere des Nils",
+        "Zwergtomate",
+        "Papierkirsche",
+        "Inkapflaume"
+      ],
+      "source": "Wikipedia: Kapstachelbeere",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0086",
+      "question": "Welche Farbe hatten Karotten ursprünglich vor allem?",
+      "answer": "violett",
+      "variants": [
+        "lila",
+        "purpur",
+        "gelb",
+        "weiß"
+      ],
+      "decoys": [
+        "grün",
+        "blau",
+        "schwarz",
+        "rot"
+      ],
+      "source": "Wikipedia: Karotte",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0087",
+      "question": "Was speichert ein Kamel in seinem Höcker?",
+      "answer": "Fett",
+      "variants": [],
+      "decoys": [
+        "Wasser",
+        "Blut",
+        "Luft",
+        "Muskeln"
+      ],
+      "source": "Wikipedia: Kamele",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-na-0088",
+      "question": "Wie heißt die Larve des Maikäfers?",
+      "answer": "Engerling",
+      "variants": [
+        "Engerlinge"
+      ],
+      "decoys": [
+        "Raupe",
+        "Made",
+        "Puppe",
+        "Nymphe"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0089",
+      "question": "Wie heißt der mittlere Abschnitt eines Insektenkörpers?",
+      "answer": "Brust",
+      "variants": [
+        "Thorax",
+        "Bruststück"
+      ],
+      "decoys": [
+        "Taille",
+        "Rumpf",
+        "Hüfte",
+        "Gaster"
+      ],
+      "source": "Wikipedia: Insekten",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0090",
+      "question": "Wie heißen die Organe, mit denen Spinnen ihre Fäden erzeugen?",
+      "answer": "Spinnwarzen",
+      "variants": [
+        "Spinndrüsen",
+        "Spinnwarze"
+      ],
+      "decoys": [
+        "Fadenröhren",
+        "Fadenhörnchen",
+        "Seidenzapfen",
+        "Webstachel"
+      ],
+      "source": "Wikipedia: Spinnseide",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0091",
+      "question": "Wo haben Grillen ihre Ohren?",
+      "answer": "an den Vorderbeinen",
+      "variants": [
+        "Vorderbeine",
+        "an den Beinen",
+        "Beinen",
+        "Bein"
+      ],
+      "decoys": [
+        "am Hinterleib",
+        "an den Fühlern",
+        "am Kopf",
+        "unter den Flügeln"
+      ],
+      "source": "Wikipedia: Grillen",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0092",
+      "question": "Womit schmecken Schmetterlinge unter anderem?",
+      "answer": "mit den Füßen",
+      "variants": [
+        "Füße",
+        "Beinen",
+        "mit den Beinen",
+        "Fuß"
+      ],
+      "decoys": [
+        "mit den Flügeln",
+        "mit den Fühlern",
+        "mit dem Rücken",
+        "mit den Augen"
+      ],
+      "source": "Wikipedia: Schmetterlinge",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0093",
+      "question": "Womit atmet ein Regenwurm?",
+      "answer": "mit der Haut",
+      "variants": [
+        "Haut",
+        "Hautatmung",
+        "über die Haut"
+      ],
+      "decoys": [
+        "mit Kiemen",
+        "mit Lungen",
+        "mit dem Maul",
+        "mit Tracheen"
+      ],
+      "source": "Wikipedia: Regenwürmer",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-na-0094",
+      "question": "Welches Landsäugetier ist am längsten trächtig?",
+      "answer": "Elefant",
+      "variants": [
+        "Afrikanischer Elefant",
+        "Elefanten"
+      ],
+      "decoys": [
+        "Giraffe",
+        "Nashorn",
+        "Nilpferd",
+        "Kamel"
+      ],
+      "source": "Wikipedia: Elefanten",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-na-0095",
+      "question": "Von welchem Tier stammt Kaschmirwolle?",
+      "answer": "Ziege",
+      "variants": [
+        "Kaschmirziege",
+        "Ziegen"
+      ],
+      "decoys": [
+        "Schaf",
+        "Lama",
+        "Kaninchen",
+        "Yak"
+      ],
+      "source": "Wikipedia: Kaschmirwolle",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0096",
+      "question": "Von welchem Tier stammt Angorawolle?",
+      "answer": "Kaninchen",
+      "variants": [
+        "Angorakaninchen"
+      ],
+      "decoys": [
+        "Ziege",
+        "Schaf",
+        "Lama",
+        "Katze"
+      ],
+      "source": "Wikipedia: Angorawolle",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0097",
+      "question": "Von welchem Tier stammt Mohair?",
+      "answer": "Angoraziege",
+      "variants": [
+        "Ziege"
+      ],
+      "decoys": [
+        "Kaninchen",
+        "Schaf",
+        "Kamel",
+        "Alpaka"
+      ],
+      "source": "Wikipedia: Mohair",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0098",
+      "question": "Was ist Ambra?",
+      "answer": "Ausscheidung des Pottwals",
+      "variants": [
+        "Pottwal",
+        "Darmausscheidung des Pottwals",
+        "Walkotze",
+        "Walsekret"
+      ],
+      "decoys": [
+        "Baumharz",
+        "Muschelkalk",
+        "Bernsteinart",
+        "Vulkanasche"
+      ],
+      "source": "Wikipedia: Ambra",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0099",
+      "question": "Aus welchen Tieren wird der rote Farbstoff Karmin gewonnen?",
+      "answer": "Schildläuse",
+      "variants": [
+        "Cochenilleschildläuse",
+        "Läuse",
+        "Läusen",
+        "Cochenille"
+      ],
+      "decoys": [
+        "Marienkäfer",
+        "Krebse",
+        "Purpurschnecken",
+        "Rote Ameisen"
+      ],
+      "source": "Wikipedia: Karmin",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0100",
+      "question": "Woraus besteht Perlmutt hauptsächlich?",
+      "answer": "Kalk",
+      "variants": [
+        "Aragonit",
+        "Calciumcarbonat",
+        "Kalziumkarbonat"
+      ],
+      "decoys": [
+        "Glas",
+        "Keratin",
+        "Silber",
+        "Quarz"
+      ],
+      "source": "Wikipedia: Perlmutt",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "bl-na-0101",
+      "question": "Wie heißt das Fell eines Schafs am Stück nach der Schur?",
+      "answer": "Vlies",
+      "variants": [
+        "Vließ"
+      ],
+      "decoys": [
+        "Wolltuch",
+        "Flausch",
+        "Pelz",
+        "Schur"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0102",
+      "question": "Welches Tier ist das Nationaltier Schottlands?",
+      "answer": "Einhorn",
+      "variants": [
+        "Einhörner"
+      ],
+      "decoys": [
+        "Hirsch",
+        "Löwe",
+        "Adler",
+        "Highlandrind"
+      ],
+      "source": "Wikipedia: Einhorn",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0103",
+      "question": "Was ist ein Schuhschnabel?",
+      "answer": "Vogel",
+      "variants": [
+        "Schuhschnabelvogel",
+        "Storchenvogel"
+      ],
+      "decoys": [
+        "Fisch",
+        "Schildkröte",
+        "Pantoffeltierchen",
+        "Käfer"
+      ],
+      "source": "Wikipedia: Schuhschnabel",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0104",
+      "question": "Was ist eine Seegurke?",
+      "answer": "Stachelhäuter",
+      "variants": [
+        "Tier",
+        "Seewalze",
+        "Meerestier"
+      ],
+      "decoys": [
+        "Alge",
+        "Pflanze",
+        "Schwamm",
+        "Koralle"
+      ],
+      "source": "Wikipedia: Seegurken",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0105",
+      "question": "Was ist eine Portugiesische Galeere?",
+      "answer": "Staatsqualle",
+      "variants": [
+        "Qualle",
+        "Seeblase",
+        "Quallenart"
+      ],
+      "decoys": [
+        "Seeschnecke",
+        "Krebs",
+        "Fischerboot",
+        "Krake"
+      ],
+      "source": "Wikipedia: Portugiesische Galeere",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0106",
+      "question": "Woraus waren die ersten Fußbälle meist?",
+      "answer": "Schweineblase",
+      "variants": [
+        "Tierblase",
+        "Blase",
+        "Schweinsblase"
+      ],
+      "decoys": [
+        "Leder",
+        "Stroh",
+        "Kautschuk",
+        "Wolle"
+      ],
+      "source": "Wikipedia: Fußball (Sportgerät)",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0107",
+      "question": "Wie heißt der Schnabelvogel Neuseelands, dessen Nasenlöcher an der Schnabelspitze sitzen?",
+      "answer": "Kiwi",
+      "variants": [
+        "Kiwis"
+      ],
+      "decoys": [
+        "Kakapo",
+        "Moa",
+        "Tui",
+        "Kea"
+      ],
+      "source": "Wikipedia: Kiwis",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0108",
+      "question": "Welcher Papagei kann nicht fliegen und lebt in Neuseeland?",
+      "answer": "Kakapo",
+      "variants": [
+        "Eulenpapagei"
+      ],
+      "decoys": [
+        "Kea",
+        "Kiwi",
+        "Kaka",
+        "Moa"
+      ],
+      "source": "Wikipedia: Kakapo",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "bl-na-0109",
+      "question": "Wie heißt das dritte Augenlid vieler Tiere?",
+      "answer": "Nickhaut",
+      "variants": [
+        "Nickhäute"
+      ],
+      "decoys": [
+        "Lidflügel",
+        "Augenvorhang",
+        "Wimpernhaut",
+        "Blinzelhaut"
+      ],
+      "source": "Wikipedia: Nickhaut",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-na-0110",
+      "question": "Welche Pflanze liefert den Rohstoff für Tequila?",
+      "answer": "Agave",
+      "variants": [
+        "Blaue Agave",
+        "Agaven"
+      ],
+      "decoys": [
+        "Kaktus",
+        "Aloe",
+        "Yucca",
+        "Mais"
+      ],
+      "source": "Wikipedia: Tequila",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-na-0111",
+      "question": "Aus welchem Baum wird Kork gewonnen?",
+      "answer": "Korkeiche",
+      "variants": [
+        "Eiche"
+      ],
+      "decoys": [
+        "Korkbuche",
+        "Birke",
+        "Pinie",
+        "Platane"
+      ],
+      "source": "Wikipedia: Korkeiche",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-na-0112",
+      "question": "Was ist ein Romanesco?",
+      "answer": "Kohl",
+      "variants": [
+        "Blumenkohl",
+        "Blumenkohlsorte",
+        "Kohlsorte"
+      ],
+      "decoys": [
+        "Käse",
+        "Tomatensorte",
+        "Pilz",
+        "Salat"
+      ],
+      "source": "Wikipedia: Romanesco",
+      "difficulty": "leicht"
+    }
+  ]
+}

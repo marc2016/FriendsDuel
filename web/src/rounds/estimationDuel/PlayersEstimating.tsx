@@ -22,7 +22,7 @@ export function PlayersEstimating({
             data-team={team}
             className={cn(
               'rounded-[0.4em] px-[0.75em] py-[0.15em]',
-              done ? 'panel-lit' : 'panel-quiet opacity-70',
+              done ? 'panel-lit' : 'panel-quiet',
               TEAM_COLOURS[team].name,
               popping && 'motion-safe:animate-pop',
             )}

@@ -10,6 +10,8 @@ Bei einer Proberunde ging alles sehr schnell hintereinander, und vor einem neuen
 
 - **Ankündigungskarte vor jedem Spiel:** Vor jeder Runde, auch vor der ersten, erscheint eine Karte mit Rundennummer, Name des Spiels, Beispielclip, Kurzbeschreibung, drei Schritten „So geht's“ und den Einstellungen der Runde.
 - **Beispielclip:** ein kurzer, sich wiederholender Ausschnitt des Spiels mit Beispieldaten, sichtbar als Beispiel gekennzeichnet.
+- **Moderator sagt an:** Der Moderator (Figur aus #127) steht neben der Karte und sagt das Spiel mit einem Satz an.
+- **Reihenfolge beim Start:** roter Teppich, Begrüßung, Ankündigungskarte, erste Runde. „Fortsetzen“ des Admins überspringt Intro und Begrüßung, nie die Karte.
 - **Alle nehmen an:** Jede verbundene Person drückt „Annehmen“; die Karte zeigt, wer schon angenommen hat. Sobald alle angenommen haben, beginnt die Runde. Der Raum-Admin kann wie heute ohne Warten starten.
 - **Jedes Spiel bringt seine Ankündigung mit:** Neben Name, Kurzbeschreibung und Cover (#10) braucht jedes Spiel „So geht's“ und einen Beispielclip.
 
@@ -17,7 +19,7 @@ Online und am Tisch (`docs/spielmodi.md`): Am Tisch zeigt der Hauptbildschirm di
 
 Nicht Teil dieser Änderung:
 
-- Moderator-Sätze zur Ankündigung (der Moderator kommt mit #127; ein Ansagesatz kann später dazukommen).
+- Gesprochene Sprache des Moderators.
 - Echte Videos oder Ton im Beispielclip.
 - Ein Zeitlimit, nach dem die Karte von selbst weitergeht.
 - Cover und Kurzbeschreibung selbst (#10).

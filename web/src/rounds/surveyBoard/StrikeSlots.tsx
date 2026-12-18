@@ -8,7 +8,7 @@ export function StrikeSlots({ strikes }: { strikes: number }) {
   const struck = useLatestEffect('struck')
   return (
     <div className="flex flex-col items-start gap-[0.8cqmin]">
-      <p className="text-[2.2cqmin] font-semibold tracking-[0.2em] text-team-red-soft uppercase">
+      <p className="text-round-caption font-semibold tracking-[0.2em] text-team-red-soft uppercase">
         <span className="sr-only">Strikes: {strikes}</span>
         <span aria-hidden>Strikes</span>
       </p>

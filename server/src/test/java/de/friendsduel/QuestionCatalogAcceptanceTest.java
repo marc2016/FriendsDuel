@@ -20,13 +20,13 @@ class QuestionCatalogAcceptanceTest {
   @Autowired private QuestionCatalog catalog;
 
   @Test
-  void afterTheStartTheServerNamesThe8CategoriesOfTheStartQuestionsEachWith50() {
+  void afterTheStartTheServerNamesThe8CategoriesOfTheStartQuestionsEachWithItsEnabledQuestions() {
     assertThat(catalog.categories())
         .extracting(CatalogCategory::name, CatalogCategory::selectableQuestions)
         .containsExactly(
             tuple("Essen & Trinken", 50),
             tuple("Feste & Feiern", 50),
-            tuple("Unterwegs & Urlaub", 50),
+            tuple("Unterwegs & Urlaub", 49),
             tuple("Zuhause & Familie", 50),
             tuple("Freizeit & Sport", 50),
             tuple("Arbeit & Schule", 50),

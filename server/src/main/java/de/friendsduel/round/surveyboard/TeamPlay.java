@@ -64,7 +64,12 @@ final class TeamPlay {
               input,
               position,
               round.resolution(
-                  turn.front(), turn.controlTeam(), turn.strikes(), revealed, verdictEnds),
+                  turn.front(),
+                  turn.controlTeam(),
+                  turn.controlTeam(),
+                  turn.strikes(),
+                  revealed,
+                  verdictEnds),
               verdictEnds));
     }
     return round.shownAsHit(
@@ -124,7 +129,7 @@ final class TeamPlay {
             player,
             input,
             position,
-            resolutionAfter(stealing, revealed, verdictEnds),
+            resolutionAfter(stealing, stealing.stealingTeam(), revealed, verdictEnds),
             verdictEnds));
   }
 
@@ -178,14 +183,15 @@ final class TeamPlay {
         stealing.revealed(),
         round.shownWithoutHit(
             result,
-            resolutionAfter(stealing, stealing.revealed(), verdictEnds),
+            resolutionAfter(stealing, stealing.controlTeam(), stealing.revealed(), verdictEnds),
             verdictEnds,
             correction));
   }
 
-  private Reveal resolutionAfter(Stealing stealing, List<Integer> revealed, Instant from) {
+  private Reveal resolutionAfter(
+      Stealing stealing, Team potWinner, List<Integer> revealed, Instant from) {
     return round.resolution(
-        stealing.front(), stealing.controlTeam(), stealing.strikes(), revealed, from);
+        stealing.front(), stealing.controlTeam(), potWinner, stealing.strikes(), revealed, from);
   }
 
   private TeamTurn nextTurn(
@@ -230,7 +236,12 @@ final class TeamPlay {
             strikes,
             result,
             round.resolution(
-                turn.front(), turn.controlTeam(), strikes, turn.revealed(), verdictEnds),
+                turn.front(),
+                turn.controlTeam(),
+                turn.controlTeam(),
+                strikes,
+                turn.revealed(),
+                verdictEnds),
             verdictEnds,
             correction));
   }

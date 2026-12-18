@@ -20,13 +20,13 @@ export function HelpTiles({ options }: { options: string[] }) {
           key={shown ? `${title}-${shown.id}` : title}
           style={shown ? { animationDelay: `${index * DELAY_PER_TILE_MILLIS}ms` } : undefined}
           className={cn(
-            'panel-quiet flex min-h-[7cqmin] items-center gap-[1.4cqmin] overflow-hidden rounded-[1.4cqmin] py-[0.6cqmin] pr-[1.6cqmin] pl-[1cqmin] font-display text-[3.6cqmin] leading-tight tracking-wide text-foreground uppercase',
+            'panel-quiet flex min-h-[7cqmin] items-center gap-[1.4cqmin] overflow-hidden rounded-[1.4cqmin] py-[0.6cqmin] pr-[1.6cqmin] pl-[1cqmin] font-display text-round-tile leading-tight tracking-wide text-foreground uppercase',
             shown && 'motion-safe:animate-flip-in',
           )}
         >
           <span
             aria-hidden
-            className="grid size-[5cqmin] shrink-0 place-items-center rounded-full bg-gold text-[3cqmin] leading-none text-primary-foreground"
+            className="grid size-[5cqmin] shrink-0 place-items-center rounded-full bg-gold text-round-line leading-none text-primary-foreground"
           >
             {LETTERS[index]}
           </span>

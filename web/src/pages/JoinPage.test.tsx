@@ -5,6 +5,7 @@ import type { Avatar } from '@/generated/messages'
 import { buildFigure, openFigureDialog } from '@/test/figureDialog'
 import { ANY_AVATAR } from '@/test/rooms'
 import { JoinPage } from './JoinPage'
+import { coloursOf } from '@/test/figureColours'
 
 const WITH_CROWN: Avatar = { ...ANY_AVATAR, hair: 'CROWN' }
 
@@ -43,9 +44,9 @@ describe('JoinPage', () => {
 
     const preview = screen.getByRole('img', { name: 'Deine Figur' })
     for (const scarf of within(preview).getAllByTestId('avatar-scarf')) {
-      expect(scarf).toHaveAttribute('fill', 'var(--team-red)')
+      expect(coloursOf(scarf)).toContain('var(--team-red)')
     }
-    expect(within(preview).getByTestId('avatar-body')).toHaveAttribute('fill', TOP_COLOURS.BLUE.hex)
+    expect(coloursOf(within(preview).getByTestId('avatar-body'))).toContain(TOP_COLOURS.BLUE.hex)
   })
 
   it('shows the figure this device joined with on an earlier evening again', async () => {

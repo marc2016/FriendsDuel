@@ -1,0 +1,83 @@
+import { Problem } from '@/components/Problem'
+import { Button } from '@/components/ui/button'
+import type { WordRoundCell } from '@/generated/messages'
+import { TEAM_COLOURS } from '@/lib/teamColours'
+import { cn } from '@/lib/utils'
+import { CHECK_STATUS } from '@/rounds/wordRound/checkStatus'
+import { cellControl, type Send } from '@/rounds/wordRound/sending'
+
+type CheckCellProps = {
+  cell: WordRoundCell
+  same: boolean
+  votable: boolean
+  ownVote?: boolean
+  problem?: string
+  send: Send
+}
+
+export function CheckCell({ cell, same, votable, ownVote, problem, send }: CheckCellProps) {
+  const canChallenge = cell.status === 'UNKNOWN' && votable
+  const canVote = cell.status === 'CHALLENGED' && votable && ownVote === undefined
+  const vote = (text: 'ja' | 'nein') =>
+    send(cellControl(cell.number), { choice: cell.number, text })
+  return (
+    <li className="panel-quiet grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-[0.75em] gap-y-[0.25em] rounded-lg py-[0.375em] pl-[0.75em]">
+      <p className="flex flex-wrap items-baseline gap-x-[0.5em]">
+        <span
+          data-team={cell.team}
+          className={cn('text-[0.875em] font-semibold', TEAM_COLOURS[cell.team].name)}
+        >
+          {cell.nickname}
+        </span>{' '}
+        <span className="font-display text-[1.125em] wrap-anywhere">{cell.text}</span>
+      </p>
+      <div className="col-start-1 flex flex-wrap items-center gap-x-[0.5em] gap-y-[0.25em] text-[0.875em]">
+        {same && <span className="font-semibold text-gold">gleiche Antwort</span>}
+        <span>
+          {CHECK_STATUS[cell.status].sign} {CHECK_STATUS[cell.status].name}
+        </span>
+        {cell.valid + cell.invalid > 0 && (
+          <span>
+            {cell.valid} gilt · {cell.invalid} gilt nicht
+          </span>
+        )}
+        {ownVote !== undefined && (
+          <span className="font-semibold">Deine Stimme: {ownVote ? 'gilt' : 'gilt nicht'}</span>
+        )}
+      </div>
+      <span className="slot-points show-number col-start-2 row-span-2 row-start-1 grid h-full place-items-center px-[0.75em]">
+        {cell.points} P
+      </span>
+      {(canChallenge || canVote) && (
+        <div className="col-span-2 flex flex-wrap gap-[0.5em] pr-[0.75em]">
+          {canChallenge && (
+            <Button type="button" size="sm" variant="secondary" onClick={() => vote('nein')}>
+              Anzweifeln
+            </Button>
+          )}
+          {canVote && (
+            <>
+              <Button type="button" size="sm" aria-label="Gilt" onClick={() => vote('ja')}>
+                <span aria-hidden>👍</span> Gilt
+              </Button>
+              <Button
+                type="button"
+                size="sm"
+                variant="secondary"
+                aria-label="Gilt nicht"
+                onClick={() => vote('nein')}
+              >
+                <span aria-hidden>👎</span> Gilt nicht
+              </Button>
+            </>
+          )}
+        </div>
+      )}
+      {problem && (
+        <div className="col-span-2 pr-[0.75em]">
+          <Problem>{problem}</Problem>
+        </div>
+      )}
+    </li>
+  )
+}

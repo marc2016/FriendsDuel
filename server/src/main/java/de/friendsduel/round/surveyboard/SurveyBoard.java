@@ -380,6 +380,7 @@ record SurveyBoard(
       case SUGGEST ->
           play instanceof Stealing stealing && playing(stealing.stealingTeam()).contains(player);
       case ACCEPT_ANSWER -> correction != null;
+      case DRAW -> false;
     };
   }
 

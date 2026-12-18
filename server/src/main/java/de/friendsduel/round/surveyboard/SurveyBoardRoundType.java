@@ -120,7 +120,7 @@ class SurveyBoardRoundType implements RoundType<SurveyBoardSettings, SurveyBoard
       case ANSWER -> rejectLongerThan(MAX_ANSWER_LENGTH, input, "Die Antwort ist zu lang.");
       case SUGGEST -> rejectLongerThan(MAX_SUGGESTION_LENGTH, input, "Der Vorschlag ist zu lang.");
       case ACCEPT_ANSWER -> rejectSlotNotHiddenAtCorrection(state, input);
-      case BUZZ -> {}
+      case BUZZ, DRAW -> {}
     }
   }
 

@@ -2,7 +2,7 @@
   "pack": "figuren",
   "name": "Figuren aus Film, Buch & Märchen",
   "language": "de",
-  "reviewed": false,
+  "reviewed": true,
   "terms": [
     {
       "id": "wer-fi-0001",
@@ -10,8 +10,7 @@
       "category": "Figur",
       "difficulty": "leicht",
       "accepted": [
-        "Harry Potter",
-        "Harry"
+        "Harry Potter"
       ],
       "traits": {
         "echt": false,
@@ -475,8 +474,7 @@
         "gezeichnet": false,
         "fuerKinder": false,
         "besondereKraefte": false
-      },
-      "uncertain": "„Frankenstein“ ist eigentlich der Erschaffer"
+      }
     },
     {
       "id": "wer-fi-0023",
@@ -713,7 +711,7 @@
       "id": "wer-fi-0034",
       "term": "Daenerys Targaryen",
       "category": "Figur",
-      "difficulty": "schwer",
+      "difficulty": "mittel",
       "accepted": [
         "Daenerys Targaryen",
         "Daenerys",
@@ -740,8 +738,7 @@
       "accepted": [
         "Elfi (Stranger Things)",
         "Elfi",
-        "Eleven",
-        "Elf"
+        "Eleven"
       ],
       "traits": {
         "echt": false,
@@ -1218,8 +1215,7 @@
       "accepted": [
         "Dschinni",
         "Flaschengeist",
-        "Dschinn",
-        "Genie"
+        "Dschinn"
       ],
       "traits": {
         "echt": false,
@@ -2036,8 +2032,7 @@
         "gezeichnet": false,
         "fuerKinder": false,
         "besondereKraefte": false
-      },
-      "uncertain": "beruht auf einer echten Person"
+      }
     },
     {
       "id": "wer-fi-0098",
@@ -2232,7 +2227,7 @@
       "id": "wer-fi-0107",
       "term": "Catwoman",
       "category": "Figur",
-      "difficulty": "schwer",
+      "difficulty": "mittel",
       "accepted": [
         "Catwoman"
       ],
@@ -2481,8 +2476,7 @@
       "category": "Figur",
       "difficulty": "leicht",
       "accepted": [
-        "Donald Duck",
-        "Donald"
+        "Donald Duck"
       ],
       "traits": {
         "echt": false,
@@ -2628,7 +2622,7 @@
       "difficulty": "mittel",
       "accepted": [
         "Tom (Tom und Jerry)",
-        "Tom"
+        "Kater Tom"
       ],
       "traits": {
         "echt": false,
@@ -2943,8 +2937,7 @@
       "category": "Figur",
       "difficulty": "mittel",
       "accepted": [
-        "Bob der Baumeister",
-        "Bob"
+        "Bob der Baumeister"
       ],
       "traits": {
         "echt": false,
@@ -2986,8 +2979,7 @@
       "difficulty": "mittel",
       "accepted": [
         "Thomas die kleine Lokomotive",
-        "Thomas die Lokomotive",
-        "Thomas"
+        "Thomas die Lokomotive"
       ],
       "traits": {
         "echt": false,
@@ -3048,8 +3040,7 @@
       "category": "Figur",
       "difficulty": "leicht",
       "accepted": [
-        "Super Mario",
-        "Mario"
+        "Super Mario"
       ],
       "traits": {
         "echt": false,

@@ -2,7 +2,7 @@
   "pack": "promis",
   "name": "Promis & Stars",
   "language": "de",
-  "reviewed": false,
+  "reviewed": true,
   "terms": [
     {
       "id": "wer-pr-0001",
@@ -47,7 +47,7 @@
       "id": "wer-pr-0003",
       "term": "Friedrich Merz",
       "category": "Person",
-      "difficulty": "mittel",
+      "difficulty": "leicht",
       "accepted": [
         "Friedrich Merz",
         "Merz"
@@ -176,8 +176,7 @@
         "dach": true,
         "lebt": true,
         "bereich": "Politik"
-      },
-      "uncertain": "lebt: hohes Alter, prüfen"
+      }
     },
     {
       "id": "wer-pr-0010",
@@ -234,8 +233,7 @@
         "dach": false,
         "lebt": true,
         "bereich": "Politik"
-      },
-      "uncertain": "lebt: hohes Alter, prüfen"
+      }
     },
     {
       "id": "wer-pr-0013",
@@ -251,26 +249,6 @@
         "mensch": true,
         "weiblich": true,
         "land": "USA",
-        "dach": false,
-        "lebt": true,
-        "bereich": "Politik"
-      }
-    },
-    {
-      "id": "wer-pr-0014",
-      "term": "Wladimir Putin",
-      "category": "Person",
-      "difficulty": "leicht",
-      "accepted": [
-        "Wladimir Putin",
-        "Putin",
-        "Vladimir Putin"
-      ],
-      "traits": {
-        "echt": true,
-        "mensch": true,
-        "weiblich": false,
-        "land": "Russland",
         "dach": false,
         "lebt": true,
         "bereich": "Politik"
@@ -326,10 +304,8 @@
       "accepted": [
         "Queen Elizabeth II.",
         "Elizabeth II",
-        "Queen Elizabeth",
         "Elisabeth II",
-        "die Queen",
-        "Königin Elisabeth"
+        "die Queen"
       ],
       "traits": {
         "echt": true,
@@ -370,7 +346,6 @@
       "difficulty": "leicht",
       "accepted": [
         "Prinz Harry",
-        "Harry",
         "Prince Harry"
       ],
       "traits": {
@@ -390,7 +365,6 @@
       "difficulty": "mittel",
       "accepted": [
         "Prinz William",
-        "William",
         "Prince William"
       ],
       "traits": {
@@ -478,12 +452,11 @@
         "echt": true,
         "mensch": true,
         "weiblich": false,
-        "land": "China",
+        "land": "Tibet",
         "dach": false,
         "lebt": true,
         "bereich": "Religion"
-      },
-      "uncertain": "lebt: hohes Alter, prüfen; Land (Tibet/China) prüfen"
+      }
     },
     {
       "id": "wer-pr-0025",
@@ -636,8 +609,7 @@
         "dach": true,
         "lebt": true,
         "bereich": "Mode"
-      },
-      "uncertain": "lebt: hohes Alter, prüfen"
+      }
     },
     {
       "id": "wer-pr-0033",
@@ -816,8 +788,7 @@
       "category": "Person",
       "difficulty": "mittel",
       "accepted": [
-        "Roland Kaiser",
-        "Kaiser"
+        "Roland Kaiser"
       ],
       "traits": {
         "echt": true,
@@ -865,8 +836,7 @@
         "dach": true,
         "lebt": true,
         "bereich": "Musik"
-      },
-      "uncertain": "lebt: hohes Alter, prüfen"
+      }
     },
     {
       "id": "wer-pr-0045",
@@ -968,8 +938,7 @@
       "category": "Person",
       "difficulty": "schwer",
       "accepted": [
-        "Bill Kaulitz",
-        "Kaulitz"
+        "Bill Kaulitz"
       ],
       "traits": {
         "echt": true,
@@ -1319,8 +1288,7 @@
         "dach": false,
         "lebt": true,
         "bereich": "Musik"
-      },
-      "uncertain": "lebt: hohes Alter, prüfen"
+      }
     },
     {
       "id": "wer-pr-0069",
@@ -1339,8 +1307,7 @@
         "dach": false,
         "lebt": true,
         "bereich": "Musik"
-      },
-      "uncertain": "lebt: hohes Alter, prüfen"
+      }
     },
     {
       "id": "wer-pr-0070",
@@ -1359,8 +1326,7 @@
         "dach": false,
         "lebt": true,
         "bereich": "Musik"
-      },
-      "uncertain": "lebt: hohes Alter, prüfen"
+      }
     },
     {
       "id": "wer-pr-0071",
@@ -1399,8 +1365,7 @@
         "dach": false,
         "lebt": true,
         "bereich": "Musik"
-      },
-      "uncertain": "lebt: hohes Alter, prüfen"
+      }
     },
     {
       "id": "wer-pr-0073",
@@ -1581,8 +1546,7 @@
       "accepted": [
         "Elvis Presley",
         "Elvis",
-        "Presley",
-        "der King"
+        "Presley"
       ],
       "traits": {
         "echt": true,
@@ -2142,7 +2106,6 @@
       "difficulty": "leicht",
       "accepted": [
         "Otto Waalkes",
-        "Otto",
         "Waalkes"
       ],
       "traits": {
@@ -2192,8 +2155,7 @@
         "dach": true,
         "lebt": true,
         "bereich": "Film & Fernsehen"
-      },
-      "uncertain": "lebt: hohes Alter, prüfen"
+      }
     },
     {
       "id": "wer-pr-0114",
@@ -2631,8 +2593,7 @@
         "dach": false,
         "lebt": true,
         "bereich": "Film & Fernsehen"
-      },
-      "uncertain": "lebt: hohes Alter, prüfen"
+      }
     },
     {
       "id": "wer-pr-0137",
@@ -2690,8 +2651,7 @@
         "dach": false,
         "lebt": true,
         "bereich": "Film & Fernsehen"
-      },
-      "uncertain": "lebt: hohes Alter, prüfen"
+      }
     },
     {
       "id": "wer-pr-0140",
@@ -2710,8 +2670,7 @@
         "dach": false,
         "lebt": true,
         "bereich": "Film & Fernsehen"
-      },
-      "uncertain": "lebt: hohes Alter, prüfen"
+      }
     },
     {
       "id": "wer-pr-0141",
@@ -2935,7 +2894,7 @@
         "echt": true,
         "mensch": true,
         "weiblich": false,
-        "land": "China",
+        "land": "Hongkong",
         "dach": false,
         "lebt": true,
         "bereich": "Film & Fernsehen"
@@ -2953,12 +2912,11 @@
         "echt": true,
         "mensch": true,
         "weiblich": false,
-        "land": "China",
+        "land": "Hongkong",
         "dach": false,
         "lebt": false,
         "bereich": "Film & Fernsehen"
-      },
-      "uncertain": "Land (USA/Hongkong) prüfen"
+      }
     },
     {
       "id": "wer-pr-0154",
@@ -2988,8 +2946,7 @@
       "accepted": [
         "Franz Beckenbauer",
         "Beckenbauer",
-        "Kaiser Franz",
-        "der Kaiser"
+        "Kaiser Franz"
       ],
       "traits": {
         "echt": true,
@@ -3008,8 +2965,7 @@
       "difficulty": "leicht",
       "accepted": [
         "Michael Schumacher",
-        "Schumi",
-        "Schumacher"
+        "Schumi"
       ],
       "traits": {
         "echt": true,

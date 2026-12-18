@@ -2,7 +2,7 @@
   "pack": "tiere",
   "name": "Tierreich",
   "language": "de",
-  "reviewed": false,
+  "reviewed": true,
   "terms": [
     {
       "id": "wer-ti-0001",
@@ -380,14 +380,13 @@
         "mensch": false,
         "klasse": "Säugetier",
         "saeugetier": true,
-        "heimisch": true,
+        "heimisch": false,
         "haustier": true,
         "fliegt": false,
         "lebtImWasser": false,
         "groesse": "klein",
         "ausgestorben": false
-      },
-      "uncertain": "heimisch gilt nur für den Feldhamster"
+      }
     },
     {
       "id": "wer-ti-0018",
@@ -726,11 +725,10 @@
         "heimisch": true,
         "haustier": false,
         "fliegt": false,
-        "lebtImWasser": false,
+        "lebtImWasser": true,
         "groesse": "mittel",
         "ausgestorben": false
-      },
-      "uncertain": "wasser: lebt an Land und im Wasser"
+      }
     },
     {
       "id": "wer-ti-0034",
@@ -1075,8 +1073,7 @@
         "lebtImWasser": false,
         "groesse": "gross",
         "ausgestorben": false
-      },
-      "uncertain": "heimisch: frei lebende Herde in Deutschland unsicher"
+      }
     },
     {
       "id": "wer-ti-0050",
@@ -1492,8 +1489,7 @@
       "category": "Tier",
       "difficulty": "mittel",
       "accepted": [
-        "Bison",
-        "Büffel"
+        "Bison"
       ],
       "traits": {
         "echt": true,
@@ -1862,11 +1858,10 @@
         "heimisch": false,
         "haustier": false,
         "fliegt": false,
-        "lebtImWasser": false,
+        "lebtImWasser": true,
         "groesse": "klein",
         "ausgestorben": false
-      },
-      "uncertain": "wasser: lebt an Land und im Wasser"
+      }
     },
     {
       "id": "wer-ti-0087",
@@ -1914,7 +1909,7 @@
       "id": "wer-ti-0089",
       "term": "Pottwal",
       "category": "Tier",
-      "difficulty": "schwer",
+      "difficulty": "mittel",
       "accepted": [
         "Pottwal"
       ],
@@ -3037,13 +3032,12 @@
         "klasse": "Fisch",
         "saeugetier": false,
         "heimisch": true,
-        "haustier": true,
+        "haustier": false,
         "fliegt": false,
         "lebtImWasser": true,
         "groesse": "mittel",
         "ausgestorben": false
-      },
-      "uncertain": "heimisch: kehrt in einzelne Flüsse zurück"
+      }
     },
     {
       "id": "wer-ti-0142",
@@ -3478,8 +3472,7 @@
       "category": "Tier",
       "difficulty": "mittel",
       "accepted": [
-        "Flusskrebs",
-        "Krebs"
+        "Flusskrebs"
       ],
       "traits": {
         "echt": true,
@@ -3728,8 +3721,7 @@
         "lebtImWasser": false,
         "groesse": "klein",
         "ausgestorben": false
-      },
-      "uncertain": "eigentlich Larve des Schmetterlings"
+      }
     },
     {
       "id": "wer-ti-0174",
@@ -3973,7 +3965,7 @@
       "id": "wer-ti-0185",
       "term": "Blutegel",
       "category": "Tier",
-      "difficulty": "schwer",
+      "difficulty": "mittel",
       "accepted": [
         "Blutegel"
       ],
@@ -4011,8 +4003,7 @@
         "lebtImWasser": false,
         "groesse": "gross",
         "ausgestorben": true
-      },
-      "uncertain": "Dinosaurier vereinfacht als Reptil eingeordnet"
+      }
     },
     {
       "id": "wer-ti-0187",
@@ -4033,8 +4024,7 @@
         "lebtImWasser": false,
         "groesse": "gross",
         "ausgestorben": true
-      },
-      "uncertain": "Dinosaurier vereinfacht als Reptil eingeordnet"
+      }
     },
     {
       "id": "wer-ti-0188",

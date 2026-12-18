@@ -2,7 +2,7 @@
   "pack": "geschichte",
   "name": "Köpfe der Geschichte",
   "language": "de",
-  "reviewed": false,
+  "reviewed": true,
   "terms": [
     {
       "id": "wer-gk-0001",
@@ -104,8 +104,7 @@
         "lebt": false,
         "bereich": "Wissenschaft",
         "geboren": 1867
-      },
-      "uncertain": "Land: geboren in Polen, forschte in Frankreich"
+      }
     },
     {
       "id": "wer-gk-0006",
@@ -246,8 +245,7 @@
         "lebt": false,
         "bereich": "Wissenschaft",
         "geboren": 1822
-      },
-      "uncertain": "Land: geboren in Österreichisch-Schlesien (heute Tschechien)"
+      }
     },
     {
       "id": "wer-gk-0013",
@@ -306,8 +304,7 @@
         "lebt": false,
         "bereich": "Wissenschaft",
         "geboren": -287
-      },
-      "uncertain": "Geburtsjahr nur ungefähr bekannt"
+      }
     },
     {
       "id": "wer-gk-0016",
@@ -322,13 +319,12 @@
         "echt": true,
         "mensch": true,
         "weiblich": false,
-        "land": null,
-        "dach": null,
+        "land": "Kroatien",
+        "dach": false,
         "lebt": false,
         "bereich": "Erfindung & Technik",
         "geboren": 1856
-      },
-      "uncertain": "Land offen gelassen: geboren im heutigen Kroatien, wirkte in den USA"
+      }
     },
     {
       "id": "wer-gk-0017",
@@ -363,13 +359,12 @@
         "echt": true,
         "mensch": true,
         "weiblich": false,
-        "land": null,
-        "dach": null,
+        "land": "Schottland",
+        "dach": false,
         "lebt": false,
         "bereich": "Erfindung & Technik",
         "geboren": 1847
-      },
-      "uncertain": "Land offen gelassen: Schottland/USA"
+      }
     },
     {
       "id": "wer-gk-0019",
@@ -389,8 +384,7 @@
         "lebt": false,
         "bereich": "Erfindung & Technik",
         "geboren": 1400
-      },
-      "uncertain": "Geburtsjahr nur ungefähr bekannt"
+      }
     },
     {
       "id": "wer-gk-0020",
@@ -471,8 +465,7 @@
         "lebt": false,
         "bereich": "Erfindung & Technik",
         "geboren": 1875
-      },
-      "uncertain": "Land: geboren in Böhmen (Österreich-Ungarn)"
+      }
     },
     {
       "id": "wer-gk-0024",
@@ -632,8 +625,7 @@
         "lebt": false,
         "bereich": "Wirtschaft",
         "geboren": 1829
-      },
-      "uncertain": "Land: geboren in Franken, wirkte in den USA"
+      }
     },
     {
       "id": "wer-gk-0032",
@@ -702,8 +694,7 @@
       "difficulty": "leicht",
       "accepted": [
         "Leonardo da Vinci",
-        "da Vinci",
-        "Leonardo"
+        "da Vinci"
       ],
       "traits": {
         "echt": true,
@@ -1296,8 +1287,7 @@
         "lebt": false,
         "bereich": "Literatur",
         "geboren": 1883
-      },
-      "uncertain": "Land: Prag, damals Österreich-Ungarn"
+      }
     },
     {
       "id": "wer-gk-0065",
@@ -1580,26 +1570,6 @@
       }
     },
     {
-      "id": "wer-gk-0079",
-      "term": "Anne Frank",
-      "category": "Person",
-      "difficulty": "leicht",
-      "accepted": [
-        "Anne Frank"
-      ],
-      "traits": {
-        "echt": true,
-        "mensch": true,
-        "weiblich": true,
-        "land": "Deutschland",
-        "dach": true,
-        "lebt": false,
-        "bereich": "Literatur",
-        "geboren": 1929
-      },
-      "uncertain": "Land: geboren in Frankfurt, lebte in Amsterdam"
-    },
-    {
       "id": "wer-gk-0080",
       "term": "Sokrates",
       "category": "Person",
@@ -1616,8 +1586,7 @@
         "lebt": false,
         "bereich": "Philosophie",
         "geboren": -469
-      },
-      "uncertain": "Geburtsjahr nur ungefähr bekannt"
+      }
     },
     {
       "id": "wer-gk-0081",
@@ -1637,8 +1606,7 @@
         "lebt": false,
         "bereich": "Philosophie",
         "geboren": -428
-      },
-      "uncertain": "Geburtsjahr nur ungefähr bekannt"
+      }
     },
     {
       "id": "wer-gk-0082",
@@ -1676,8 +1644,7 @@
         "lebt": false,
         "bereich": "Philosophie",
         "geboren": -551
-      },
-      "uncertain": "Geburtsjahr nur ungefähr bekannt"
+      }
     },
     {
       "id": "wer-gk-0084",
@@ -1778,8 +1745,7 @@
         "lebt": false,
         "bereich": "Religion",
         "geboren": 1910
-      },
-      "uncertain": "Land: geboren in Skopje, wirkte in Indien"
+      }
     },
     {
       "id": "wer-gk-0089",
@@ -1827,20 +1793,18 @@
       "category": "Person",
       "difficulty": "mittel",
       "accepted": [
-        "Alexander der Große",
-        "Alexander"
+        "Alexander der Große"
       ],
       "traits": {
         "echt": true,
         "mensch": true,
         "weiblich": false,
-        "land": "Griechenland",
+        "land": "Makedonien",
         "dach": false,
         "lebt": false,
         "bereich": "Herrschaft & Politik",
         "geboren": -356
-      },
-      "uncertain": "Land: Makedonien"
+      }
     },
     {
       "id": "wer-gk-0092",
@@ -1902,8 +1866,7 @@
         "lebt": false,
         "bereich": "Herrschaft & Politik",
         "geboren": -1341
-      },
-      "uncertain": "Geburtsjahr nur ungefähr bekannt"
+      }
     },
     {
       "id": "wer-gk-0095",
@@ -1922,8 +1885,7 @@
         "lebt": false,
         "bereich": "Herrschaft & Politik",
         "geboren": -247
-      },
-      "uncertain": "Geburtsjahr nur ungefähr bekannt"
+      }
     },
     {
       "id": "wer-gk-0096",
@@ -1943,8 +1905,7 @@
         "lebt": false,
         "bereich": "Herrschaft & Politik",
         "geboren": 747
-      },
-      "uncertain": "Geburtsjahr umstritten (747 oder 748)"
+      }
     },
     {
       "id": "wer-gk-0097",
@@ -1965,8 +1926,7 @@
         "lebt": false,
         "bereich": "Herrschaft & Politik",
         "geboren": 1122
-      },
-      "uncertain": "Geburtsjahr nur ungefähr bekannt"
+      }
     },
     {
       "id": "wer-gk-0098",
@@ -1987,8 +1947,7 @@
         "lebt": false,
         "bereich": "Herrschaft & Politik",
         "geboren": 1162
-      },
-      "uncertain": "Geburtsjahr nur ungefähr bekannt"
+      }
     },
     {
       "id": "wer-gk-0099",
@@ -2008,8 +1967,7 @@
         "lebt": false,
         "bereich": "Herrschaft & Politik",
         "geboren": 1412
-      },
-      "uncertain": "Geburtsjahr nur ungefähr bekannt"
+      }
     },
     {
       "id": "wer-gk-0100",
@@ -2094,8 +2052,7 @@
         "lebt": false,
         "bereich": "Herrschaft & Politik",
         "geboren": 1712
-      },
-      "uncertain": "Land: Preußen"
+      }
     },
     {
       "id": "wer-gk-0104",
@@ -2153,8 +2110,7 @@
         "lebt": false,
         "bereich": "Herrschaft & Politik",
         "geboren": 1755
-      },
-      "uncertain": "Land: geboren in Wien"
+      }
     },
     {
       "id": "wer-gk-0107",
@@ -2184,8 +2140,7 @@
       "difficulty": "mittel",
       "accepted": [
         "Queen Victoria",
-        "Königin Victoria",
-        "Victoria"
+        "Königin Victoria"
       ],
       "traits": {
         "echt": true,
@@ -2665,8 +2620,7 @@
         "lebt": false,
         "bereich": "Gesellschaft",
         "geboren": 1360
-      },
-      "uncertain": "Lebensdaten großteils sagenhaft, Geburtsjahr unbekannt"
+      }
     },
     {
       "id": "wer-gk-0132",
@@ -2706,8 +2660,7 @@
         "lebt": false,
         "bereich": "Entdeckung",
         "geboren": 1451
-      },
-      "uncertain": "Geburtsjahr nur ungefähr bekannt"
+      }
     },
     {
       "id": "wer-gk-0134",
@@ -2727,8 +2680,7 @@
         "lebt": false,
         "bereich": "Entdeckung",
         "geboren": 1480
-      },
-      "uncertain": "Geburtsjahr nur ungefähr bekannt"
+      }
     },
     {
       "id": "wer-gk-0135",

@@ -2,7 +2,7 @@
   "pack": "dinge",
   "name": "Dinge des Alltags",
   "language": "de",
-  "reviewed": false,
+  "reviewed": true,
   "terms": [
     {
       "id": "wer-di-0001",
@@ -142,8 +142,7 @@
       "category": "Gegenstand",
       "difficulty": "mittel",
       "accepted": [
-        "Standmixer",
-        "Mixer"
+        "Standmixer"
       ],
       "traits": {
         "echt": true,
@@ -694,8 +693,7 @@
       "category": "Gegenstand",
       "difficulty": "leicht",
       "accepted": [
-        "Haarbürste",
-        "Bürste"
+        "Haarbürste"
       ],
       "traits": {
         "echt": true,
@@ -1042,7 +1040,6 @@
       "accepted": [
         "Glühbirne",
         "Glühlampe",
-        "Lampe",
         "Leuchtmittel"
       ],
       "traits": {
@@ -1207,8 +1204,7 @@
       "category": "Gegenstand",
       "difficulty": "mittel",
       "accepted": [
-        "Nähnadel",
-        "Nadel"
+        "Nähnadel"
       ],
       "traits": {
         "echt": true,
@@ -2460,7 +2456,6 @@
       "difficulty": "mittel",
       "accepted": [
         "Landkarte",
-        "Karte",
         "Straßenkarte"
       ],
       "traits": {
@@ -3126,8 +3121,7 @@
       "category": "Gegenstand",
       "difficulty": "leicht",
       "accepted": [
-        "Armbanduhr",
-        "Uhr"
+        "Armbanduhr"
       ],
       "traits": {
         "echt": true,
@@ -3489,8 +3483,7 @@
       "category": "Gegenstand",
       "difficulty": "mittel",
       "accepted": [
-        "Heißluftballon",
-        "Ballon"
+        "Heißluftballon"
       ],
       "traits": {
         "echt": true,
@@ -3523,8 +3516,7 @@
       "difficulty": "leicht",
       "accepted": [
         "Tretroller",
-        "Roller",
-        "Scooter"
+        "Roller"
       ],
       "traits": {
         "echt": true,

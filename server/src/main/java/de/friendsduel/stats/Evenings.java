@@ -1,6 +1,7 @@
 package de.friendsduel.stats;
 
 import de.friendsduel.room.BeforeSaving;
+import de.friendsduel.room.Player;
 import de.friendsduel.room.Room;
 import de.friendsduel.room.RoomPhase;
 import java.time.Clock;
@@ -63,7 +64,9 @@ public class Evenings implements BeforeSaving {
         clock.instant(),
         room.match().scores(),
         room.winner().orElse(null),
+        // Bots get points in the room but count for no player's leaderboard or history.
         room.players().stream()
+            .filter(Player::isHuman)
             .map(player -> new EveningPlayer(player.nickname(), player.team(), player.account()))
             .toList());
   }

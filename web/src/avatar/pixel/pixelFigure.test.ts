@@ -145,6 +145,37 @@ describe('pixelFigure', () => {
     expect(problems.slice(0, 20)).toEqual([])
   }, 120_000)
 
+  it('draws a bot as a robot in every mood, complete and inside its grid', () => {
+    const robot: Avatar = { ...BASE, build: 'ROBOT' }
+    for (const mood of MOODS) {
+      const layers = figureLayers(robot, mood)
+      const pixels = layers.flatMap((layer) => layer.pixels)
+      expect(
+        pixels.filter(({ x, y }) => x < 0 || y < 0 || x >= GRID_WIDTH || y >= GRID_HEIGHT),
+      ).toEqual([])
+      expect(layers.map(({ testId }) => testId)).toEqual(
+        expect.arrayContaining(['avatar-head', 'avatar-face', 'avatar-body', 'avatar-arm']),
+      )
+      // The eyes are drawn last, so nothing covers them.
+      expect(layers.at(-1)?.pixels.some(({ role }) => role === '4')).toBe(true)
+    }
+    const faces = MOODS.map((mood) =>
+      JSON.stringify(figureLayers(robot, mood).find(({ testId }) => testId === 'avatar-face')),
+    )
+    expect(new Set(faces).size).toBe(4)
+  })
+
+  it('gives a robot the colour of its team on antenna and chest', () => {
+    const robot: Avatar = { ...BASE, build: 'ROBOT' }
+    const fills = (team: 'RED' | 'BLUE') =>
+      pixelFigure(robot, 'idle', team)
+        .filter(({ testId }) => testId === 'avatar-chest' || testId === 'avatar-antenna')
+        .flatMap(({ runs }) => runs.map(({ fill }) => fill))
+
+    expect(fills('RED')).toContain('var(--team-red)')
+    expect(fills('BLUE')).toContain('var(--team-blue)')
+  })
+
   it('raises both arms above the shoulders only when happy', () => {
     const topOfArms = (mood: AvatarMood) =>
       figureLayers(BASE, mood)

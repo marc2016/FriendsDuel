@@ -23,6 +23,7 @@ const guessingRound = {
   settingsChoices: null,
   offered: true,
   notOfferedReason: null,
+  botsCanPlay: false,
 }
 
 const lobbyWithPlaylist: RoomView = {
@@ -35,6 +36,7 @@ const lobbyWithPlaylist: RoomView = {
   match: null,
   roundTypes: [
     {
+      botsCanPlay: false,
       id: 'testRound',
       name: 'Testrunde',
       defaultSettings: { points: 10 },
@@ -51,7 +53,16 @@ const lobbyWithPlaylist: RoomView = {
     {
       id: 'RED',
       name: 'Rot',
-      players: [{ nickname: 'Anna', admin: true, self: true, connected: true, avatar: ANY_AVATAR }],
+      players: [
+        {
+          bot: null,
+          nickname: 'Anna',
+          admin: true,
+          self: true,
+          connected: true,
+          avatar: ANY_AVATAR,
+        },
+      ],
     },
     { id: 'BLUE', name: 'Blau', players: [] },
   ],
@@ -276,6 +287,7 @@ describe('PlaylistSection', () => {
         ...lobbyWithPlaylist,
         roundTypes: [
           {
+            botsCanPlay: false,
             id: 'quizRound',
             name: 'Quizrunde',
             defaultSettings: {},

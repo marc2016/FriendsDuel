@@ -18,6 +18,7 @@ import de.friendsduel.round.RoundStart;
 import de.friendsduel.round.RoundStep;
 import de.friendsduel.round.TimeLimit;
 import de.friendsduel.round.Viewer;
+import de.friendsduel.round.majoritygame.MajorityGameChoices.MajorityGamePack;
 import de.friendsduel.round.majoritygame.MajorityGameEffect.MajorityGameAnswered;
 import de.friendsduel.round.majoritygame.MajorityGameEffect.MajorityGameMerged;
 import de.friendsduel.round.majoritygame.MajorityGameEffect.MajorityGameRevealed;
@@ -71,14 +72,42 @@ class MajorityGameRoundTypeTest {
 
   @Test
   void aNewEntryStartsWith5QuestionsFromAllPacks30SecondsToAnswerAnd12Points() {
-    assertThat(majorityGame.defaultSettings()).isEqualTo(new MajorityGameSettings(5, null, 30, 12));
+    assertThat(majorityGame.defaultSettings())
+        .isEqualTo(new MajorityGameSettings(5, null, null, 30, 12));
+  }
+
+  @Test
+  void aPackWhoseNameDoesNotMatchTheNameInTheCatalogIsRejected() {
+    catalog.names(new MajorityPack("alltag", "Alltag & Zuhause", 147));
+
+    assertThatThrownBy(() ->
+            majorityGame.checkSettings(
+                new MajorityGameSettings(3, "alltag", "Essen, Trinken & Feiern", 30, 12)))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Dieses Paket gibt es nicht.");
+  }
+
+  @Test
+  void theChoicesNameEveryPackOfTheCatalogAndMarkThoseWithoutSelectableQuestions() {
+    catalog.names(
+        new MajorityPack("alltag", "Alltag & Zuhause", 0),
+        new MajorityPack("essen-feiern", "Essen, Trinken & Feiern", 150));
+
+    assertThat(majorityGame.settingsChoices())
+        .contains(
+            new MajorityGameChoices(
+                List.of(
+                    new MajorityGamePack("alltag", "Alltag & Zuhause", false),
+                    new MajorityGamePack("essen-feiern", "Essen, Trinken & Feiern", true))));
   }
 
   @Test
   void anEntryOf3QuestionsFromAlltagZuhausePlays3QuestionsOfThatPackAllMarkedAsAsked() {
     catalog.offers(FridgeQuestion.QUESTION, LaterQuestions.PET, LaterQuestions.BREAKFAST);
 
-    MajorityGame round = majorityGame.start(new MajorityGameSettings(3, "alltag", 30, 12), START);
+    MajorityGame round =
+        majorityGame.start(
+            new MajorityGameSettings(3, "alltag", "Alltag & Zuhause", 30, 12), START);
 
     assertThat(catalog.pickedPack).contains("alltag");
     assertThat(catalog.pickedCount).isEqualTo(3);
@@ -244,7 +273,7 @@ class MajorityGameRoundTypeTest {
   @Test
   void fifteenSecondsAfterTheRevealOfTheLastQuestionTheRoundIsOver() {
     catalog.offers(FridgeQuestion.QUESTION);
-    MajorityGame round = majorityGame.start(new MajorityGameSettings(1, null, 30, 12), START);
+    MajorityGame round = majorityGame.start(new MajorityGameSettings(1, null, null, 30, 12), START);
     round = answered(round, "Anna", "Milch", 3);
     round = majorityGame.handle(round, new TimeUp(ROUND_START.plusSeconds(30))).state();
     assertThat(majorityGame.pointsOnceOver(round)).isEmpty();
@@ -284,7 +313,7 @@ class MajorityGameRoundTypeTest {
     catalog.offers(FridgeQuestion.QUESTION, LaterQuestions.PET);
     MajorityGame round =
         fiveAnswersToTheFridgeQuestion(
-            majorityGame.start(new MajorityGameSettings(2, null, 30, 12), START));
+            majorityGame.start(new MajorityGameSettings(2, null, null, 30, 12), START));
     round = majorityGame.handle(round, new TimeUp(ROUND_START.plusSeconds(30))).state();
     round = answered(round, "Anna", "Hund", 33);
     round = answered(round, "Ben", "Katze", 34);
@@ -535,7 +564,7 @@ class MajorityGameRoundTypeTest {
 
   private MajorityGame petQuestionRevealedWithHundTwiceAndBelloWauwauAndFiffi() {
     catalog.offers(LaterQuestions.PET);
-    MajorityGame round = majorityGame.start(new MajorityGameSettings(1, null, 30, 12), START);
+    MajorityGame round = majorityGame.start(new MajorityGameSettings(1, null, null, 30, 12), START);
     round = answered(round, "Anna", "Hund", 3);
     round = answered(round, "Ben", "Hund", 6);
     round = answered(round, "Carla", "Bello", 9);
@@ -576,7 +605,7 @@ class MajorityGameRoundTypeTest {
 
   private MajorityGame petQuestionRevealedWithWauwauNotRecognizedAsHund() {
     catalog.offers(LaterQuestions.PET, FridgeQuestion.QUESTION);
-    MajorityGame round = majorityGame.start(new MajorityGameSettings(2, null, 30, 12), START);
+    MajorityGame round = majorityGame.start(new MajorityGameSettings(2, null, null, 30, 12), START);
     round = answered(round, "Anna", "Hund", 3);
     round = answered(round, "Ben", "Hund", 6);
     round = answered(round, "Carla", "Hunde", 9);

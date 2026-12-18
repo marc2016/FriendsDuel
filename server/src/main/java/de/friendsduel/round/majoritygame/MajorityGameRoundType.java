@@ -1,6 +1,7 @@
 package de.friendsduel.round.majoritygame;
 
 import de.friendsduel.majority.MajorityCatalog;
+import de.friendsduel.majority.MajorityPack;
 import de.friendsduel.majority.MajorityQuestion;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
@@ -17,6 +18,7 @@ import de.friendsduel.round.RoundStep;
 import de.friendsduel.round.RoundType;
 import de.friendsduel.round.TimeLimit;
 import de.friendsduel.round.Viewer;
+import de.friendsduel.round.majoritygame.MajorityGameChoices.MajorityGamePack;
 import de.friendsduel.round.majoritygame.MajorityGameEffect.MajorityGameAnswered;
 import de.friendsduel.round.majoritygame.MajorityGameEffect.MajorityGameMerged;
 import de.friendsduel.round.majoritygame.MajorityGameEffect.MajorityGameRevealed;
@@ -63,12 +65,37 @@ class MajorityGameRoundType implements RoundType<MajorityGameSettings, MajorityG
 
   @Override
   public MajorityGameSettings defaultSettings() {
-    return new MajorityGameSettings(5, null, 30, 12);
+    return new MajorityGameSettings(5, null, null, 30, 12);
   }
 
   @Override
   public Class<MajorityGameSettings> settingsType() {
     return MajorityGameSettings.class;
+  }
+
+  @Override
+  public void checkSettings(MajorityGameSettings settings) {
+    if (settings.pack() == null) {
+      return;
+    }
+    MajorityPack pack =
+        catalog.allPacks().stream()
+            .filter(known -> known.id().equals(settings.pack()))
+            .findFirst()
+            .orElseThrow(() -> new RejectionException("Dieses Paket gibt es im Katalog nicht."));
+    if (!pack.name().equals(settings.packName())) {
+      throw new RejectionException("Dieses Paket gibt es nicht.");
+    }
+  }
+
+  @Override
+  public Optional<Record> settingsChoices() {
+    return Optional.of(
+        new MajorityGameChoices(
+            catalog.allPacks().stream()
+                .map(pack ->
+                    new MajorityGamePack(pack.id(), pack.name(), pack.selectableQuestions() > 0))
+                .toList()));
   }
 
   @Override

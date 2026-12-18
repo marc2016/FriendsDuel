@@ -28,7 +28,7 @@
 
 ## 5. Der Raum-Admin stellt Zahl der Fragen, Paket, Zeit und Punkte je Eintrag ein
 
-- [ ] 5.1 Die Einstellungen werden mit Grenzen und deutschen Meldungen geprüft, ein unbekanntes Paket wird abgelehnt, ein Paket ohne auswählbare Frage bleibt gültig, das Formular bietet „Alle Pakete“ und die Pakete des Katalogs, und die Kurzbeschreibung zeigt alle Werte (Spec „Einstellungen von Mehrheit gewinnt“; design.md, Entscheidungen 1 und 5). Prüfbar an den Szenarien als Server-Tests und an einem Komponententest von `SettingsFields` und `summary`.
+- [x] 5.1 Die Einstellungen werden mit Grenzen und deutschen Meldungen geprüft, ein unbekanntes Paket wird abgelehnt, ein Paket ohne auswählbare Frage bleibt gültig, das Formular bietet „Alle Pakete“ und die Pakete des Katalogs, und die Kurzbeschreibung zeigt alle Werte (Spec „Einstellungen von Mehrheit gewinnt“; design.md, Entscheidungen 1 und 5). Prüfbar an den Szenarien als Server-Tests und an einem Komponententest von `SettingsFields` und `summary`.
 
 ## 6. Die Runde verhält sich bei Anhalten, Entfernen, spätem Beitritt und Neustart wie die anderen Rundentypen
 

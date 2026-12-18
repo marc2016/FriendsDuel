@@ -4,11 +4,14 @@ import static de.friendsduel.RoomViews.offeredRoundTypesIn;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import java.time.Duration;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 import java.util.function.Predicate;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
@@ -26,7 +29,7 @@ class MajorityGameAcceptanceTest {
   private static final JsonMapper JSON = JsonMapper.builder().build();
   private static final String DEFAULT_SETTINGS =
       """
-      {"questions":5,"pack":null,"secondsToAnswer":30,"points":12}
+      {"questions":5,"pack":null,"packName":null,"secondsToAnswer":30,"points":12}
       """;
   private static final Set<String> NICKNAMES = Set.of("Anna", "Ben", "Carla", "Emil");
   private static final Duration REVEAL = Duration.ofSeconds(15);
@@ -78,6 +81,192 @@ class MajorityGameAcceptanceTest {
         jdbc.sql("UPDATE majority_questions SET enabled = true").update();
       }
     }
+  }
+
+  @Test
+  void anEntryOf3QuestionsFromEssenTrinkenFeiern45SecondsAnd20PointsIsShownToEveryoneAndPlayedSo()
+      throws Exception {
+    try (var anna = BrowserConnection.open(port);
+        var ben = BrowserConnection.open(port)) {
+      String code = anna.openRoom("Anna");
+      anna.addPlaylistEntry("majorityGame");
+      anna.nextView();
+
+      anna.setPlaylistEntrySettings(
+          0,
+          """
+          {"questions":3,"pack":"essen-feiern","packName":"Essen, Trinken & Feiern",
+           "secondsToAnswer":45,"points":20}
+          """);
+      anna.nextView();
+
+      JsonNode settings = ben.joinRoom(code, "Ben", "BLUE").get("playlist").get(0).get("settings");
+      assertThat(settings.get("questions").asInt()).isEqualTo(3);
+      assertThat(settings.get("pack").asString()).isEqualTo("essen-feiern");
+      assertThat(settings.get("packName").asString()).isEqualTo("Essen, Trinken & Feiern");
+      assertThat(settings.get("secondsToAnswer").asInt()).isEqualTo(45);
+      assertThat(settings.get("points").asInt()).isEqualTo(20);
+      anna.startEvening();
+      JsonNode firstQuestion = anna.nextViewOfARound();
+      assertThat(remainingTimeIn(firstQuestion)).isEqualTo(Duration.ofSeconds(45));
+      List<JsonNode> reveals = revealsOfQuestionsAnsweredAlike(firstQuestion, anna, ben);
+      assertThat(reveals).hasSize(3);
+      for (int number = 1; number <= 3; number++) {
+        JsonNode reveal = contentIn(reveals.get(number - 1));
+        assertThat(packOf(reveal.get("question").asString())).isEqualTo("essen-feiern");
+        assertThat(reveal.get("roundPoints").get("RED").asInt()).isEqualTo(20 * number);
+        assertThat(reveal.get("roundPoints").get("BLUE").asInt()).isEqualTo(20 * number);
+      }
+    }
+  }
+
+  @ParameterizedTest
+  @CsvSource(
+      delimiter = '|',
+      value = {
+        "0|30|12|Die Zahl der Fragen muss zwischen 1 und 10 liegen.",
+        "11|30|12|Die Zahl der Fragen muss zwischen 1 und 10 liegen.",
+        "5|9|12|Die Zeit zum Antworten muss zwischen 10 und 120 Sekunden liegen.",
+        "5|121|12|Die Zeit zum Antworten muss zwischen 10 und 120 Sekunden liegen.",
+        "5|30|0|Die Punkte je Frage müssen zwischen 1 und 100 liegen.",
+        "5|30|101|Die Punkte je Frage müssen zwischen 1 und 100 liegen."
+      })
+  void invalidSettingsAreRejectedWithTheReasonAndTheEntryKeepsItsSettings(
+      int questions, int secondsToAnswer, int points, String reason) throws Exception {
+    try (var anna = BrowserConnection.open(port);
+        var ben = BrowserConnection.open(port)) {
+      String code = anna.openRoom("Anna");
+      anna.addPlaylistEntry("majorityGame");
+      anna.nextView();
+
+      anna.setPlaylistEntrySettings(
+          0,
+          """
+          {"questions":%d,"pack":null,"packName":null,"secondsToAnswer":%d,"points":%d}
+          """
+              .formatted(questions, secondsToAnswer, points));
+
+      assertThat(anna.nextRejection().get("message").asString()).isEqualTo(reason);
+      JsonNode entry = ben.joinRoom(code, "Ben", "BLUE").get("playlist").get(0);
+      assertThat(entry.get("settings")).isEqualTo(JSON.readTree(DEFAULT_SETTINGS));
+    }
+  }
+
+  @Test
+  void aPackTheCatalogDoesNotKnowIsRejected() throws Exception {
+    try (var anna = BrowserConnection.open(port)) {
+      anna.openRoom("Anna");
+      anna.addPlaylistEntry("majorityGame");
+      anna.nextView();
+
+      anna.setPlaylistEntrySettings(
+          0,
+          """
+          {"questions":5,"pack":"kochen","packName":"Kochen","secondsToAnswer":30,"points":12}
+          """);
+
+      assertThat(anna.nextRejection().get("message").asString())
+          .isEqualTo("Dieses Paket gibt es im Katalog nicht.");
+    }
+  }
+
+  @Test
+  void
+      anEntryWithAPackWhoseQuestionsAreAllSwitchedOffTakesAChangedTimeAndPlays3QuestionsOfOtherPacks()
+          throws Exception {
+    try (var anna = BrowserConnection.open(port);
+        var ben = BrowserConnection.open(port)) {
+      String code = anna.openRoom("Anna");
+      ben.joinRoom(code, "Ben", "BLUE");
+      anna.addPlaylistEntry(
+          "majorityGame",
+          """
+          {"questions":3,"pack":"alltag","packName":"Alltag & Zuhause","secondsToAnswer":30,"points":12}
+          """);
+      viewWhere(anna, view -> !view.get("playlist").isEmpty());
+      jdbc.sql("UPDATE majority_questions SET enabled = false WHERE pack = 'alltag'").update();
+      try {
+        anna.setPlaylistEntrySettings(
+            0,
+            """
+            {"questions":3,"pack":"alltag","packName":"Alltag & Zuhause","secondsToAnswer":60,"points":12}
+            """);
+
+        JsonNode changed =
+            viewWhere(
+                anna,
+                view ->
+                    view.get("playlist").get(0).get("settings").get("secondsToAnswer").asInt()
+                        == 60);
+        assertThat(changed.get("playlist").get(0).get("settings").get("pack").asString())
+            .isEqualTo("alltag");
+        anna.startEvening();
+        List<JsonNode> reveals =
+            revealsOfQuestionsAnsweredAlike(anna.nextViewOfARound(), anna, ben);
+        assertThat(reveals)
+            .map(reveal -> packOf(contentIn(reveal).get("question").asString()))
+            .hasSize(3)
+            .doesNotContain("alltag");
+      } finally {
+        jdbc.sql("UPDATE majority_questions SET enabled = true").update();
+      }
+    }
+  }
+
+  @Test
+  void theRoomAdminCanChooseAllPacksOrOneOfThe4PacksWithSelectableQuestionsByName()
+      throws Exception {
+    try (var anna = BrowserConnection.open(port)) {
+      JsonNode majorityGame = roundTypeIn(anna.openRoomSeeingView("Anna"), "majorityGame");
+
+      JsonNode packs = majorityGame.get("settingsChoices").get("packs");
+      assertThat(packs.findValuesAsString("name"))
+          .containsExactly(
+              "Alltag & Zuhause",
+              "Essen, Trinken & Feiern",
+              "Freizeit, Sport & Unterwegs",
+              "Medien, Kindheit & Popkultur");
+      assertThat(packs.findValuesAsString("id"))
+          .containsExactly("alltag", "essen-feiern", "freizeit-unterwegs", "medien-kindheit");
+    }
+  }
+
+  private static JsonNode roundTypeIn(JsonNode view, String id) {
+    return view.get("roundTypes")
+        .valueStream()
+        .filter(roundType -> roundType.get("id").asString().equals(id))
+        .findFirst()
+        .orElseThrow();
+  }
+
+  private List<JsonNode> revealsOfQuestionsAnsweredAlike(
+      JsonNode firstQuestion, BrowserConnection admin, BrowserConnection other) throws Exception {
+    List<JsonNode> reveals = new ArrayList<>();
+    JsonNode question = firstQuestion;
+    while (true) {
+      admin.actInRound("ANSWER", "Zzzz Eins", null);
+      other.actInRound("ANSWER", "Zzzz Eins", null);
+      reveals.add(viewWhere(admin, view -> !contentIn(view).get("reveal").isNull()));
+      int number = contentIn(question).get("questionNumber").asInt();
+      if (number == contentIn(question).get("questionCount").asInt()) {
+        return reveals;
+      }
+      time.advanceBy(REVEAL);
+      question =
+          viewWhere(admin, view -> contentIn(view).get("questionNumber").asInt() == number + 1);
+    }
+  }
+
+  private static Duration remainingTimeIn(JsonNode view) {
+    return Duration.ofMillis(
+        view.get("match").get("round").get("deadline").asLong() - view.get("serverTime").asLong());
+  }
+
+  private String packOf(String question) {
+    return jdbc.sql("SELECT pack FROM majority_questions WHERE content->>'question' = ?")
+        .param(question)
+        .query(String.class)
+        .single();
   }
 
   @Test
@@ -170,7 +359,7 @@ class MajorityGameAcceptanceTest {
   }
 
   private static String settingsWithQuestions(int questions) {
-    return "{\"questions\":%d,\"pack\":null,\"secondsToAnswer\":30,\"points\":12}"
+    return "{\"questions\":%d,\"pack\":null,\"packName\":null,\"secondsToAnswer\":30,\"points\":12}"
         .formatted(questions);
   }
 

@@ -14,6 +14,7 @@ const testRound = {
   settingsChoices: null,
   offered: true,
   notOfferedReason: null,
+  botsCanPlay: false,
   description: 'Eine kurze Runde zum Ausprobieren: Wer zuerst buzzert, holt die Punkte.',
   lineup: 'EVERYONE' as const,
   minutes: 1,
@@ -47,6 +48,7 @@ const match: MatchView = {
     roundType: 'testRound',
     timeLimitStart: null,
     deadline: null,
+    signalAt: null,
     atTurn: [],
     everyoneAtTurn: false,
     allowedActions: [],
@@ -78,7 +80,16 @@ const room: RoomView = {
     {
       id: 'RED',
       name: 'Rot',
-      players: [{ nickname: 'Anna', admin: true, self: true, connected: true, avatar: ANY_AVATAR }],
+      players: [
+        {
+          bot: null,
+          nickname: 'Anna',
+          admin: true,
+          self: true,
+          connected: true,
+          avatar: ANY_AVATAR,
+        },
+      ],
     },
     { id: 'BLUE', name: 'Blau', players: [] },
   ],

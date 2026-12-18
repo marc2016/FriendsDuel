@@ -6,10 +6,11 @@
 
 ## Was FriendsDuel kann
 
-- **Sechs Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich? und Stadt, Land, Fluss, dazu Filmplakate, wenn ein TMDB-Schlüssel eingerichtet ist.
-- **Tausende Inhalte dabei:** 400 Umfragen, 586 Mehrheitsfragen, 806 Schätzfragen, 461 Wortpaare, 1.030 Begriffe und 3.369 Antworten für Stadt, Land, Fluss, auf Deutsch und geprüft. Noch nie gestellte Fragen kommen zuerst dran.
+- **Elf Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich?, Stadt, Land, Fluss, Tabu, Bluff-Quiz, Bildzoom, Reaktionsrunde und Turmverteidigung, dazu Filmplakate, wenn ein TMDB-Schlüssel eingerichtet ist, und das Musikquiz, wenn der Hauptadmin es einschaltet.
+- **Tausende Inhalte dabei:** 400 Umfragen, 586 Mehrheitsfragen, 806 Schätzfragen, 461 Wortpaare, 1.030 Begriffe, 3.369 Antworten für Stadt, Land, Fluss, 1.293 Tabu-Karten, 432 Bluff-Fragen, 558 Bilder und 683 Lieder fürs Musikquiz, auf Deutsch und geprüft. Noch nie gestellte Fragen kommen zuerst dran.
 - **Am Tisch oder online:** Ein Fernseher zeigt das Spiel groß, die Handys sind Buzzer und Eingabe. Oder jeder spielt an seinem eigenen Gerät.
 - **Ein Abend nach Wunsch:** Der Raum-Admin stellt eine Playlist aus Runden zusammen, jede mit eigenen Einstellungen und einem Punkte-Multiplikator von ×1 bis ×5.
+- **Bots als Gegner:** Zu zweit, bei ungleichen Teams oder zum Ausprobieren holt der Raum-Admin Bots dazu, leicht, mittel oder schwer. Sie spielen Umfragebrett, Filmplakate, Schätzduell und Mehrheit gewinnt mit und zählen in keiner Bestenliste.
 - **Eigene Figuren:** Jeder baut sich eine Pixel-Figur, die im Spiel für ihr Team auf der Bühne steht.
 - **Großer Einzug:** Vor der ersten Runde fährt jede Figur in einer Limousine vor und läuft über den roten Teppich in die Show, während Fotografen blitzen.
 - **Pixel-Look:** Retro-Arcade mit Synthwave-Sonne, Pixel-Schrift und Pixel-Figuren auf allen Bildschirmen.
@@ -126,6 +127,26 @@ Alle bekommen dasselbe geheime Wort, nur einer nicht: Der Spion hat ein ähnlich
 
 ![Auflösung auf dem Fernseher: Carla war der Spion, Wald gegen Dschungel](docs/screenshots/tv-undercover-aufloesung.png)
 
+### Bluff-Quiz
+
+Eine echte Quizfrage, deren Antwort kaum jemand kennt, etwa „Was ist ein ‚Pömpel‘?“. Jeder erfindet geheim eine Antwort, die so echt klingt, dass andere darauf hereinfallen.
+
+- Wer aus Versehen die richtige Antwort schreibt, erfährt es und muss sich etwas anderes ausdenken.
+- Dann stehen alle Antworten gemischt da, die erfundenen und die echte, und jeder tippt auf die, die er für wahr hält.
+- Punkte gibt es für die richtige Wahl und für jeden Spieler des anderen Teams, der auf die eigene Erfindung hereinfällt.
+- Die Auflösung kommt in drei Schritten: wer was gewählt hat, wer was erfunden hat, dann die Wahrheit.
+- Am meisten Spaß ab drei Spielern; mit weniger füllt das Spiel die Auswahl mit Ködern auf.
+
+![Bluff-Quiz auf dem Fernseher: die gemischten Antworten zu einer Frage, wer schon abgestimmt hat](docs/screenshots/tv-bluff.png)
+
+<p>
+  <img src="docs/screenshots/phone-bluff.png" alt="Handy beim Bluffen: die Frage und das Feld für die erfundene Antwort" width="250">
+  <img src="docs/screenshots/phone-bluff-abstimmung.png" alt="Handy bei der Abstimmung: alle Antworten als Knöpfe, die eigene gesperrt" width="250">
+  <img src="docs/screenshots/phone-bluff-aufloesung.png" alt="Handy bei der Auflösung: wer was gewählt und erfunden hat und die Wahrheit" width="250">
+</p>
+
+![Auflösung auf dem Fernseher: wer was gewählt und erfunden hat, die richtige Antwort leuchtet](docs/screenshots/tv-bluff-aufloesung.png)
+
 ### Wer bin ich?
 
 Jeder bekommt einen geheimen Begriff, eine Person, Figur, ein Tier oder ein Ding. Alle anderen sehen ihn auf ihrem Handy, nur man selbst nicht.
@@ -160,9 +181,96 @@ Ein Buchstabe wird gezogen, jeder füllt auf dem Handy seine Kategorien aus: Sta
   <img src="docs/screenshots/phone-stadtlandfluss-pruefen.png" alt="Handy beim Prüfen: ein angezweifeltes Wort mit Daumen hoch und runter" width="250">
 </p>
 
+### Tabu
+
+Erklären, ohne die verbotenen Wörter zu sagen. Die Teams sind abwechselnd dran, im Team erklärt reihum ein anderer.
+
+- Der Erklärer sieht auf seinem Handy den Begriff und fünf verbotene Wörter und drückt „Richtig“ oder „Weiter“, sein Team ruft die Lösung.
+- Das andere Team sieht dieselbe Karte und buzzert, sobald ein verbotenes Wort fällt. Ein Verstoß kostet Punkte.
+- Online ohne Anruf geht es auch getippt: Der Server lässt keinen Hinweis mit verbotenem Wort durch und erkennt richtige Tipps selbst.
+- Der Fernseher zeigt, wer erklärt, die Punkte des Zugs und die erledigten Karten, aber nie die laufende Karte.
+
+![Tabu auf dem Fernseher: Anna erklärt für Team Rot, darunter die erledigten Karten mit erraten, übersprungen und Verstoß](docs/screenshots/tv-tabu.png)
+
+<p>
+  <img src="docs/screenshots/phone-tabu-erklaerer.png" alt="Handy des Erklärers: Begriff, verbotene Wörter und die Knöpfe Richtig und Weiter" width="250">
+  <img src="docs/screenshots/phone-tabu-waechter.png" alt="Handy eines Wächters: dieselbe Karte, dazu der Buzzer" width="250">
+  <img src="docs/screenshots/phone-tabu-getippt.png" alt="Handy beim getippten Tabu: Hinweise des Erklärers, ein Tipp daneben und das Feld für den nächsten Tipp" width="250">
+</p>
+
+![Ein Wächter hat gebuzzert: der Tabu-Stempel auf dem Fernseher](docs/screenshots/tv-tabu-verstoss.png)
+
+### Bildzoom
+
+Ein Bild beginnt als winziger Ausschnitt und zoomt in 25 Sekunden heraus, bis es ganz zu sehen ist. Wer erkennt, was es zeigt, buzzert und tippt die Antwort: am Anfang gibt es 50 Punkte, mit jeder Stufe 2 weniger. Wer falsch liegt, ist für dieses Bild gesperrt; „Vogel“ statt „Rotkehlchen“ zählt als zu allgemein.
+
+- Über 550 Bilder in fünf Paketen: Alltagsgegenstände, Tiere, Sehenswürdigkeiten, Logos & Zeichen und berühmte Persönlichkeiten.
+- Alle Bilder kommen frei lizenziert von Wikimedia Commons; nach jedem Bild stehen Urheber und Lizenz.
+
+![Bildzoom auf dem Fernseher: das ganze Bild nach der Auflösung mit Lösung, Urheber und Lizenz](docs/screenshots/picture-zoom/tv-resolution.png)
+
+<p>
+  <img src="docs/screenshots/picture-zoom/phone-zooming.png" alt="Handy beim Zoomen: ein Ausschnitt des Bildes, die Punkte und der Buzzer" width="250">
+  <img src="docs/screenshots/picture-zoom/phone-resolution.png" alt="Handy nach der Auflösung: das ganze Bild, die Lösung und die falschen Antworten" width="250">
+</p>
+
+### Turmverteidigung
+
+Kein Quiz, sondern Strategie in Echtzeit: Jedes Team baut sein Spielfeld mit Kanonen und Barrieren zu einem Labyrinth aus und schickt zugleich Monster auf das Feld der anderen.
+
+- Münzen kommen jede Sekunde dazu. Ob man verteidigt oder angreift, entscheidet man selbst: Kanone 30, Barriere 10, Monster 5.
+- Die Monster laufen den kürzesten freien Weg vom Tor zum Ziel. Barrieren machen den Weg länger, ganz zubauen geht nicht. Vor dem Bauen zeigt das Handy den neuen Weg.
+- Jedes Monster trägt die Farbe seines Spielers. Das Team, das mehr Monster durchbringt, gewinnt.
+- Standard ist ein großes Teamfeld mit gemeinsamer Teamkasse, als Einstellung gibt es ein eigenes Feld je Spieler.
+
+![Turmverteidigung auf dem Fernseher: die Teamfelder von Rot und Blau, dazwischen die Durchbrüche](docs/screenshots/tv-turmverteidigung.png)
+
+![Mit einem Feld je Spieler zeigt der Fernseher alle zwölf Felder](docs/screenshots/tv-turmverteidigung-felder.png)
+
+<p>
+  <img src="docs/screenshots/phone-turmverteidigung-bauen.png" alt="Handy beim Bauen: Vorschau einer Kanone mit dem neuen Weg, die Knöpfe Kanone, Barriere und Monster" width="250">
+  <img src="docs/screenshots/phone-turmverteidigung.png" alt="Handy mit dem eigenen Teamfeld, der Teamkasse und dem Feld der Gegner" width="250">
+</p>
+
+### Reaktionsrunde
+
+Alle warten auf das Signal. Wer nach „JETZT!“ als Erster drückt, holt seinem Team die Punkte.
+
+- Das Signal kommt auf allen Handys und dem Fernseher gleichzeitig, nach zufälligen 2 bis 7 Sekunden.
+- Gemessen wird auf dem eigenen Handy, eine langsame Verbindung kostet also keine Zeit.
+- Wer zu früh drückt, ist für diesen Durchgang raus. Danach zeigt die Rangliste alle Zeiten in Millisekunden.
+
+![Reaktionsrunde auf dem Fernseher: JETZT! über die ganze Rundenansicht](docs/screenshots/tv-reaktion-jetzt.png)
+
+![Rangliste auf dem Fernseher: Carla war mit 558 ms am schnellsten](docs/screenshots/tv-reaktion-rangliste.png)
+
+<p>
+  <img src="docs/screenshots/phone-reaktion-warten.png" alt="Handy bei der Reaktionsrunde: der große Knopf zeigt Warten" width="250">
+  <img src="docs/screenshots/phone-reaktion-jetzt.png" alt="Handy beim Signal: der Knopf wird gelb und zeigt JETZT!" width="250">
+  <img src="docs/screenshots/phone-reaktion-rangliste.png" alt="Handy nach dem Durchgang: Rangliste mit allen Zeiten" width="250">
+</p>
+
 ### Filmplakate
 
 Ein Filmplakat erscheint erst verpixelt oder in Kacheln und wird nach und nach deutlicher. Wer den Film zuerst erkennt, buzzert und tippt den Titel; je früher, desto mehr Punkte. Filme und Plakate kommen von [TMDB](https://www.themoviedb.org), deshalb braucht dieses Spiel einen kostenlosen TMDB-Schlüssel (siehe [Betrieb](docs/betrieb.md#rundentyp-filmplakate)).
+
+### Musikquiz
+
+Ein Lied läuft an, erst 2 Sekunden, dann 5, 10 und 20. Wer es erkennt, buzzert und tippt den Titel; je kürzer der Ausschnitt, desto mehr Punkte. Eine falsche Antwort sperrt den Spieler für dieses Lied.
+
+- 683 Lieder in sieben Paketen, von den 80ern bis heute, Deutsches, Schlager und Filmmusik, jeweils leicht, mittel oder schwer.
+- Der Ton spielt auf jedem Handy oder nur am Fernseher; jedes Handy kann ihn auch selbst ausschalten.
+- Die Auflösung zeigt Titel, Interpret, Jahr und Cover und spielt die Hörprobe weiter.
+- Die Hörproben kommen von [Deezer](https://www.deezer.com), deshalb schaltet der Hauptadmin das Spiel erst ein (siehe [Betrieb](docs/betrieb.md#rundentyp-musikquiz)).
+
+![Musikquiz auf dem Fernseher: der Ausschnitt läuft, Stufe 1 bringt 40 Punkte](docs/screenshots/tv-music-quiz-playing.png)
+
+![Auflösung auf dem Fernseher: Titel, Interpret, Jahr und Cover](docs/screenshots/tv-music-quiz-reveal.png)
+
+<p>
+  <img src="docs/screenshots/phone-music-quiz-playing.png" alt="Handy beim Musikquiz: Stufe, Ausschnitt und Buzzer" width="250">
+  <img src="docs/screenshots/phone-music-quiz-reveal.png" alt="Handy bei der Auflösung: der Raum-Admin hat eine Antwort anerkannt" width="250">
+</p>
 
 ## Konten und Bestenliste
 

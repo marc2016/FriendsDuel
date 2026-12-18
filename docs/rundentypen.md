@@ -31,6 +31,8 @@ Ein Rundentyp implementiert `RoundType<S, R>` aus `de.friendsduel.round`. `S` is
 | `timeLimit(state)`                         | Läuft gerade ein Zeitlimit, wann hat es begonnen und wann endet es?                                   | Die 20 Sekunden ab dem Start, solange die Runde `Open` ist                                                                     |
 | `wakeUpAt(state)`                          | Wann will der Rundentyp als Nächstes von selbst weiterschalten? (optional)                            | nie                                                                                                                            |
 | `pointsOnceOver(state)`                    | Ist die Runde zu Ende, und wie viele Punkte bekommt jedes Team?                                       | Bei `Won` die Punkte für das Team des ersten Buzzers, bei `TimedOut` keine Punkte; solange `Open`, ist die Runde nicht zu Ende |
+| `botsCanPlay()`                            | Spielen Bots in diesem Rundentyp mit? (optional)                                                      | nein                                                                                                                           |
+| `botMove(state, bot, level)`               | Was tut dieser Bot als Nächstes, und wann? (optional, siehe [Bots](#bots))                            | nichts                                                                                                                         |
 
 Die mit „optional“ markierten Methoden haben in `RoundType` eine Vorgabe, die nichts tut; ein Rundentyp überschreibt nur, was er braucht. Die Vorgabe von `offered()` ist „ja“, die von `notOfferedReason()` „Wird gerade nicht angeboten.“.
 
@@ -88,6 +90,12 @@ Will ein Rundentyp ohne Aktion eines Spielers weiterschalten, etwa nach 3 Sekund
 
 Die Plattform behandelt den Weckzeitpunkt wie das Ende eines Zeitlimits: Sie verschiebt ihn um die Dauer des Anhaltens, schickt im angehaltenen Spiel nichts und plant nach dem Fortsetzen und nach einem Neustart neu. Anders als ein Zeitlimit steht er in keiner Sicht: Restzeit und Zeitbalken zeigen weiter nur `timeLimit`. Sind Weckzeitpunkt und Ende des Zeitlimits zugleich fällig, kommt `WakeUp` zuerst und dann `TimeUp`. Ist die Runde zu Ende, verfällt der Weckzeitpunkt. Die Testrunde braucht keinen und lässt die Vorgabe stehen; `WakeUp` lässt ihren Zustand unverändert.
 
+### Signalzeitpunkt und Zeitabgleich
+
+Soll auf allen Geräten im selben Moment etwas erscheinen, ohne dass der Server in diesem Moment eine Nachricht schickt, etwa das Signal der Reaktionsrunde, nennt ein Rundentyp den Zeitpunkt in `signalAt(state)`, in der Zeit der Runde; die Vorgabe ist „nie“. Die Plattform verschiebt ihn bei Pausen und nach einem Neustart wie ein Zeitlimit, rechnet ihn in Serverzeit um und gibt ihn als `signalAt` im `RoundView` an alle Geräte, Handys wie Zuschaueransichten; im angehaltenen Spiel steht dort `null`. Anders als ein Zeitlimit zeigt der Rahmen ihn nirgends an. Wer ihn aus den Nachrichten liest, weiß, wann das Signal kommt; ein Rundentyp, für den das ein Geheimnis wäre, das Betrug verhindern soll, kann ihn nicht nutzen.
+
+Damit das Signal überall gleichzeitig erscheint, stellt jedes Gerät seine Uhr nach dem Server wie bei NTP: Gleich nach dem Verbinden und dann alle 30 Sekunden schickt es einige Nachrichten `syncClock` mit seiner Zeit, der Server antwortet sofort mit `clockSynced` und seiner Zeit. Aus der Antwort mit der kürzesten Umlaufzeit rechnet das Gerät den Versatz seiner Uhr; sein Fehler ist höchstens die halbe Umlaufzeit, bei gleich schnellen Hin- und Rückwegen nur wenige Millisekunden. Bis die erste Antwort da ist, gilt wie früher `serverTime` der letzten Sicht. Der Versatz gilt auch für Restzeiten.
+
 ### Speichern
 
 Die Plattform speichert den Raum nach jeder Änderung, damit ein laufender Abend einen Neustart des Servers übersteht. Den Rundenzustand legt sie dabei als JSON unter der `id` des Rundentyps ab und liest ihn nach dem Neustart als `stateType()` wieder ein. Damit das gelingt, muss der Zustand mit Jackson hin und zurück dieselben Werte ergeben:
@@ -118,19 +126,20 @@ Die Aktionen sind die Werte von `RoundAction`:
 | `ANSWER`        | eine Antwort, getippt oder durch Antippen einer angebotenen Auswahl                             | das Antwortfeld der Plattform oder der `PhoneView` |
 | `SUGGEST`       | ein Vorschlag, den der Rundentyp etwa nur dem eigenen Team zeigt                                | der `PhoneView`                                    |
 | `ACCEPT_ANSWER` | der Raum-Admin erkennt eine Eingabe nachträglich an; nur für den Raum-Admin (`roomAdminOnly()`) | der `PhoneView` des Raum-Admins                    |
+| `DRAW`          | Bedienung einer Zeichenfläche des Rundentyps: ein Strichstück als `text` oder ein Befehl als `choice`; die Plattform zeigt dafür kein eigenes Bedienelement | der `PhoneView`                                    |
 
-Das Handy schickt jede Aktion mit der Nachricht `actInRound` (`action`, dazu optional `text` und `choice`). Die Nachricht `buzz` ist eine gleichwertige Kurzform für `actInRound` mit `BUZZ`.
+Das Handy schickt jede Aktion mit der Nachricht `actInRound` (`action`, dazu optional `text`, `choice` und `durationMillis`). Die Nachricht `buzz` ist eine gleichwertige Kurzform für `actInRound` mit `BUZZ`.
 
 ### Eingaben
 
-Eine Eingabe ist ein `RoundInput(text, choice)`: getippter Text oder die Nummer einer Auswahl, die der Rundentyp in seiner Sicht angeboten hat, etwa ein Platz auf dem Brett. Beides kann fehlen; für Aktionen ohne Eingabe wie `BUZZ` steht dort `RoundInput.none()`, nie `null`.
+Eine Eingabe ist ein `RoundInput(text, choice, durationMillis)`: getippter Text, die Nummer einer Auswahl, die der Rundentyp in seiner Sicht angeboten hat, etwa ein Platz auf dem Brett, oder eine Dauer in ganzen Millisekunden, die das Gerät selbst gemessen hat, etwa eine Reaktionszeit. Jedes davon kann fehlen; für Aktionen ohne Eingabe wie `BUZZ` steht dort `RoundInput.none()`, nie `null`. Eine gemessene Dauer prüft die Plattform nicht; ob sie stimmen kann, prüft der Rundentyp in `checkInput`.
 
 Die Plattform prüft jede Aktion in dieser Reihenfolge und lehnt bei der ersten Verletzung mit deutscher Meldung ab, ohne den Raum zu ändern:
 
 1. Das Spiel ist nicht angehalten („Das Spiel ist angehalten.“).
 2. Bei einer Aktion nur für den Raum-Admin hat der Spieler diese Rolle („Das darf nur der Raum-Admin.“), sonst nimmt er an der Runde teil.
 3. `allows` des Rundentyps erlaubt die Aktion („Das ist gerade nicht erlaubt.“).
-4. Text wird an den Rändern gekürzt. Ist er danach leer: „Bitte gib eine Antwort ein.“; hat er mehr als 200 Zeichen: „Die Eingabe ist zu lang.“ Das ist nur die Schutzgrenze der Plattform.
+4. Text wird an den Rändern gekürzt. Ist er danach leer: „Bitte gib eine Antwort ein.“; hat er mehr als 200 Zeichen, bei `DRAW` mehr als 2.000 (`RoundAction.maxInputLength()`): „Die Eingabe ist zu lang.“ Das ist nur die Schutzgrenze der Plattform.
 5. `checkInput(state, player, action, input)` des Rundentyps mit dem gekürzten Text. Engere Grenzen und jede spielrelevante Regel gehören hierher; der Rundentyp lehnt mit `RejectionException` und eigener Meldung ab, etwa „Die Antwort ist zu lang.“. Eine Nummer prüft er hier ebenfalls, etwa ob der Platz frei ist.
 
 Auch ein Rundentyp, der das Antwortfeld als Zahlenfeld anfordert (`kind: 'number'`, siehe [Der Vertrag in der Oberfläche](#der-vertrag-in-der-oberfläche)), prüft den Text in `checkInput` selbst, denn `actInRound` kann von jedem Gerät kommen, auch ohne Zahlenfeld. Das Zahlenfeld ist Bequemlichkeit, kein Schutz.
@@ -205,6 +214,14 @@ Jeder Effekt ist ein `RoundEffect` und nennt, wer ihn erfährt:
 
 Für den Inhalt eines Effekts gelten dieselben Regeln wie für Sichten: Was verdeckt ist, gehört in keinen Effekt, bevor der Rundentyp es aufdeckt, und was nur ein Team sehen darf, gehört in einen `ForTeam`-Effekt. Die Effekte eines Rundentyps sind geschlossen wie sein Zustand: eine versiegelte Schnittstelle mit Records, jeder Record mit einem Namen in `@JsonTypeName`, über den die Oberfläche ihn erkennt. Die Testrunde hat einen Effekt, `TestRoundEffect.Buzzed` (Name `buzzed`) mit dem Spitznamen des ersten Buzzers, für alle.
 
+### Leichte Schritte
+
+Ändert ein Ereignis nur, was seine Effekte schon vollständig mitteilen, etwa ein neues Stück eines Strichs, antwortet `handle` mit `RoundStep.light(state, effects)`. Die Plattform übernimmt dann den Zustand und schickt nur die Effekte, aber keine neuen Sichten. Sie speichert den Raum nicht sofort, sondern 2 Sekunden nach dem ersten ungespeicherten leichten Schritt, spätestens mit dem nächsten gewöhnlichen Schritt und beim Herunterfahren; bei einem Absturz gehen also höchstens die leichten Schritte der letzten 2 Sekunden verloren. Die nächste gewöhnliche Sicht enthält alles, was leichte Schritte geändert haben. Endet die Runde mit dem Schritt, behandelt die Plattform ihn wie einen gewöhnlichen.
+
+Die Oberfläche holt alle Effekte seit der letzten Sicht über `useShowMomentsSinceView` aus `web/src/connection/showMoments.ts`, in der Reihenfolge ihres Eintreffens und auch auf Geräten, die Animationen abgeschaltet haben; ein Rundentyp mit leichten Schritten zeigt Sicht plus diese Effekte.
+
+### Zustellung der Effekte
+
 Die Plattform schickt jeden Effekt als eigene Nachricht `roundEffect` mit der `id` des Rundentyps, und zwar im selben Zug wie die Sicht, zu der er gehört, und nach ihr. Eigene Effekte erzeugt die Plattform dort, wo ihr der Moment gehört: Ändert sich der Punktestand eines Teams, folgt nach den Effekten der Runde die Nachricht `scoreChanged` mit Team und neuem Stand.
 
 Die Sicht muss ohne jeden Effekt richtig sein. Ein Gerät, das sich neu verbindet oder neu lädt, bekommt nur die Sicht und keine vergangenen Effekte; es zeigt denselben Stand, nur ohne Animation. Deshalb steht auch in `TestRoundView`, wer zuerst gebuzzert hat.
@@ -221,6 +238,14 @@ Die Testrunde hat nichts zu verbergen: Wer zuerst gebuzzert hat, sehen alle in `
 ### Ende der Runde und Punkte
 
 Sobald `pointsOnceOver` Punkte liefert, ist die Runde zu Ende. Die Punkte gelten je Team und vor dem Multiplikator; ein Team, das fehlt, bekommt 0. Die Plattform nimmt sie mal den Multiplikator des Playlist-Eintrags in den Punktestand auf und legt die Rundenpause vor der nächsten Runde der Playlist ein oder zeigt nach der letzten das Ergebnis. Ereignisse, die eine beendete Runde noch erreichen, ändern den Punktestand nicht mehr. Die Testrunde liefert bei `Won` nur das Team des ersten Buzzers und bei `TimedOut` eine leere Zuordnung.
+
+### Bots
+
+Bots sind Spieler, die der Server spielt (siehe `docs/entwicklung.md`). Ein Rundentyp, der sie mitspielen lässt, antwortet mit `botsCanPlay()` „ja“ und nennt in `botMove(state, bot, level)` den nächsten Zug eines Bots als `BotMove(action, input, at)`: dieselbe Aktion und Eingabe, die ein Handy schicken würde, und den Zeitpunkt `at` in der [Zeit der Runde](#zeit-der-runde). Die Plattform fragt nach jeder Änderung des Raums für jeden Bot der Runde neu, stellt einen Zeitgeber auf `at` und fragt beim Ablauf noch einmal. Ist der Zug dann noch derselbe, fällig und erlaubt, führt sie ihn aus wie die Aktion eines Spielers, mit denselben Prüfungen; sonst verfällt er, und der nächste Zug gilt. Im angehaltenen Spiel handelt kein Bot.
+
+Der Zug muss deshalb allein aus dem Zustand folgen: Zufall zieht ein Rundentyp mit `BotDice.of(level, …)` aus dem, was den Moment kennzeichnet, etwa Bot, Frage und Beginn des Zeitlimits, nie aus `Random` ohne festen Startwert. `BotDice` kennt die Stärke: `hits()` trifft mit der Trefferquote der Stufe, `after(from, typical, latest)` wählt einen Zeitpunkt etwa `typical` nach `from`, bei einem schweren Bot früher, bei einem leichten später, und nie nach `latest`. Die Stufen selbst stehen in `BotLevel`. Ein Bot liest den ganzen Zustand, also auch die Lösung; wie oft er sie nutzt, bestimmt seine Stufe.
+
+Spielt ein Rundentyp keine Bots, lässt die Plattform sie in seinen Runden aus `RoundStart.teams` weg: Sie setzen die Runde aus, und der Rundentyp bemerkt sie nicht. Ein Team, das nur aus Bots besteht, ist in einer solchen Runde leer.
 
 ### Einhängen
 
@@ -240,14 +265,15 @@ Je Rundentyp gibt es in `web/src/rounds/roundTypes.ts` einen Eintrag in `ROUND_T
 | `SpectatorView`  | Inhalt der Runde groß auf der Zuschaueransicht, aus dem `content` der Sicht für `Viewer.Spectator`                                              | dieselben Sätze in Anzeigeschrift               |
 | `answerField`    | optional: `{ placeholder, maxLength, kind? }` für das Antwortfeld der Plattform; ohne Angabe „Antwort eingeben“ und 200 (siehe unten zu `kind`) | keine Angabe                                    |
 | `avatarCues`     | optional: welche Effekte Figuren erschrecken oder traurig machen (siehe [Gesichter der Figuren](#gesichter-der-figuren))                        | keine Angabe                                    |
+| `ownBuzzer`      | optional: Der `PhoneView` stellt für `BUZZ` einen eigenen Knopf, die Plattform zeigt dann ihren Buzzer nicht                                    | keine Angabe                                    |
 
 Die Bausteine bekommen diese Props:
 
 | Baustein         | Props                                                                                                                                                                                                                                                                                                                                                 |
 | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `SettingsFields` | `settings` (aktueller Entwurf), `onChange(settings)` (meldet einen geänderten Entwurf, sendet nichts), `idPrefix` (eindeutiges Präfix je Eintrag, etwa `entry-2`; jede Element-Id und jedes `htmlFor` im Formular beginnt damit, weil mehrere Formulare zugleich im Abschnitt stehen), `choices` (die `settingsChoices` des Rundentyps, sonst `null`) |
-| `PhoneView`      | `content`, `allowedActions` (die Aktionen, die der Betrachter gerade ausführen darf), `act(action, input?)` (schickt `actInRound`; `input` ist `{ text?, choice? }`), `problem` (eine Ablehnung, die auf ein `act` dieses `PhoneView` antwortet, solange dessen Aktion noch erlaubt ist)                                                              |
-| `SpectatorView`  | `content`                                                                                                                                                                                                                                                                                                                                             |
+| `PhoneView`      | `content`, `allowedActions` (die Aktionen, die der Betrachter gerade ausführen darf), `act(action, input?)` (schickt `actInRound`; `input` ist `{ text?, choice?, durationMillis? }`), `problem` (eine Ablehnung, die auf ein `act` dieses `PhoneView` antwortet, solange dessen Aktion noch erlaubt ist), `signalAt` (der Signalzeitpunkt der Runde in der Zeit dieses Geräts wie `Date.now()`, schon mit dem Versatz aus dem Zeitabgleich; `null` ohne Signal und im angehaltenen Spiel) |
+| `SpectatorView`  | `content`, `signalAt` wie beim `PhoneView`; Töne zu einem selbst bestimmten Moment, etwa im Bild des Signals, spielt sie über `usePlaySound()` aus `web/src/sound/playSound.ts`, nur auf der Zuschaueransicht                                                                                                                                                          |
 
 Mit `act` schickt der `PhoneView` alles, was nicht Buzzer oder Antwortfeld ist: Vorschläge, das Anerkennen durch den Raum-Admin und Antworten per Antippen, etwa `act('ANSWER', { choice: 3 })`. Er zeigt solche Bedienelemente nur, wenn `allowedActions` die Aktion enthält. Eine Ablehnung antwortet immer auf das, was dieses Gerät zuletzt geschickt hat, und die Plattform zeigt sie dort, woher das kam: Ablehnungen für Buzzer, Antwortfeld der Plattform, Bedienleiste und Einstellungsmenü zeigt sie an deren eigener Stelle, auch wenn der Rundentyp gerade eigene Eingaben anbietet. `problem` bekommt der `PhoneView` nur, wenn sein eigenes letztes `act` abgelehnt wurde und dessen Aktion noch in `allowedActions` steht; ist sie inzwischen weggefallen, weil die Runde schneller war, zeigt die Plattform die Meldung an ihrer eigenen Stelle. Der `PhoneView` zeigt `problem` an dem Bedienelement, über das er zuletzt `act` aufgerufen hat, etwa unter seinem eigenen `AnswerField`, und merkt sich dafür selbst, welches das war. Scheitert schon das Senden („Keine Verbindung zum Server.“), zeigt die Plattform die Meldung selbst. Für eigene Texteingaben wie Vorschläge darf er den Baustein `AnswerField` aus `web/src/components/AnswerField.tsx` wiederverwenden. Dessen Props sind `placeholder`, `maxLength`, `view` (die aktuelle Sicht der Runde; ändert sie sich nach dem Absenden, leert sich das Feld, und kommt gleich danach doch eine Ablehnung, steht der Text wieder darin), `onSubmit(text)`, `problem` (die Meldung einer Ablehnung, erscheint unter dem Feld), `label` (Name des Eingabefelds für Screenreader, ohne Angabe „Antwort“), `submitLabel` (Beschriftung des Knopfs, ohne Angabe „Abschicken“), etwa `label="Vorschlag"` und `submitLabel="Vorschlagen"`, und `kind` (siehe unten).
 

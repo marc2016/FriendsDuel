@@ -20,13 +20,29 @@ const lobby: RoomView = {
     {
       id: 'RED',
       name: 'Rot',
-      players: [{ nickname: 'Anna', admin: true, self: true, connected: true, avatar: ANY_AVATAR }],
+      players: [
+        {
+          bot: null,
+          nickname: 'Anna',
+          admin: true,
+          self: true,
+          connected: true,
+          avatar: ANY_AVATAR,
+        },
+      ],
     },
     {
       id: 'BLUE',
       name: 'Blau',
       players: [
-        { nickname: 'Ben', admin: false, self: false, connected: true, avatar: ANY_AVATAR },
+        {
+          bot: null,
+          nickname: 'Ben',
+          admin: false,
+          self: false,
+          connected: true,
+          avatar: ANY_AVATAR,
+        },
       ],
     },
   ],
@@ -47,6 +63,7 @@ const roundRunning: RoomView = {
       roundType: 'testRound',
       timeLimitStart: null,
       deadline: null,
+      signalAt: null,
       atTurn: [],
       everyoneAtTurn: false,
       allowedActions: [],

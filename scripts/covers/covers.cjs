@@ -21,6 +21,11 @@ const GAMES = {
   undercover: { base: '#141414', ray: '#24202e', star: '#9ad8ff' },
   wordRound: { base: '#0f2e22', ray: '#16422f', star: '#ffd23f' },
   towerDefense: { base: '#0d2412', ray: '#16361c', star: '#ff3b4f' },
+  taboo: { base: '#3a1010', ray: '#521818', star: '#ffd23f' },
+  musicQuiz: { base: '#1a0f3a', ray: '#2a1a5a', star: '#ff8a96' },
+  pictureZoom: { base: '#0b2a33', ray: '#113d4a', star: '#ffd23f' },
+  bluffGame: { base: '#2e1a08', ray: '#45280e', star: '#9ad8ff' },
+  reactionRound: { base: '#33240a', ray: '#4a3510', star: '#ff3b4f' },
 }
 
 const FORMS = {

@@ -16,6 +16,12 @@ import { wordRound } from '@/rounds/wordRound/wordRound'
 import { estimationDuel } from '@/rounds/estimationDuel/estimationDuel'
 import { whoAmI } from '@/rounds/whoAmI/whoAmI'
 import { undercover } from '@/rounds/undercover/undercover'
+import { musicQuiz } from '@/rounds/musicQuiz/musicQuiz'
+import { pictureZoom } from '@/rounds/pictureZoom/pictureZoom'
+import { reactionRound } from '@/rounds/reactionRound/reactionRound'
+import { towerDefense } from '@/rounds/towerDefense/towerDefense'
+import { taboo } from '@/rounds/taboo/taboo'
+import { bluffGame } from '@/rounds/bluffGame/bluffGame'
 
 export type RoundSettings = NonNullable<PlaylistEntryView['settings']>
 
@@ -28,17 +34,29 @@ export type SettingsFieldsProps = {
 
 export type RoundContent = RoundView['content']
 
-export type Act = (action: RoundAction, input?: { text?: string; choice?: number }) => void
+/** `durationMillis` is a duration the device measured itself, such as a reaction time. */
+export type Act = (
+  action: RoundAction,
+  input?: { text?: string; choice?: number; durationMillis?: number },
+) => void
+
+/**
+ * When the round's signal is due, in this device's time (as `Date.now()`), from the round type's
+ * `signalAt`; `null` without a signal and while the game is paused.
+ */
+export type SignalAt = number | null
 
 export type PhoneViewProps = {
   content: RoundContent
   allowedActions: RoundAction[]
   act: Act
   problem?: string
+  signalAt?: SignalAt
 }
 
 export type SpectatorViewProps = {
   content: RoundContent
+  signalAt?: SignalAt
 }
 
 export type RoundEffect = RoundEffectOccurred['effect']
@@ -69,6 +87,13 @@ export type RoundTypeBlocks = {
   SpectatorView: ComponentType<SpectatorViewProps>
   answerField?: AnswerFieldSettings
   avatarCues?: (effect: RoundEffect) => AvatarCue[]
+  /** The phone view brings its own button for `BUZZ`, so the platform shows no buzzer. */
+  ownBuzzer?: boolean
+}
+
+/** The signal of a round in this device's time, from the server time of the view. */
+export function signalOnDevice(round: RoundView, serverClockOffset: number): SignalAt {
+  return round.signalAt === null ? null : round.signalAt - serverClockOffset
 }
 
 export const ROUND_TYPE_BLOCKS: Partial<Record<string, RoundTypeBlocks>> = {
@@ -80,6 +105,12 @@ export const ROUND_TYPE_BLOCKS: Partial<Record<string, RoundTypeBlocks>> = {
   estimationDuel,
   whoAmI,
   undercover,
+  musicQuiz,
+  pictureZoom,
+  reactionRound,
+  towerDefense,
+  taboo,
+  bluffGame,
 }
 
 export function roundTypeOf(roundTypes: RoundTypeView[], roundType: string) {

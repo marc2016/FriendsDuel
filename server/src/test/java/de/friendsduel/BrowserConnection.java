@@ -440,6 +440,19 @@ final class BrowserConnection implements AutoCloseable {
             .formatted(nickname, team));
   }
 
+  void addBot(String level, String team) throws Exception {
+    send(
+        team == null
+            ? """
+            {"type":"addBot","level":"%s"}
+            """
+                .formatted(level)
+            : """
+            {"type":"addBot","level":"%s","team":"%s"}
+            """
+                .formatted(level, team));
+  }
+
   void handOverAdmin(String nickname) throws Exception {
     send(
         """
@@ -521,6 +534,20 @@ final class BrowserConnection implements AutoCloseable {
     assertThat(received.poll(300, TimeUnit.MILLISECONDS))
         .as("further message from server")
         .isNull();
+  }
+
+  /** Takes what has arrived so far, without waiting, and tells whether a view had this phase. */
+  boolean sawViewInPhaseSoFar(String phase) throws InterruptedException {
+    boolean seen = false;
+    String payload;
+    while ((payload = received.poll(50, TimeUnit.MILLISECONDS)) != null) {
+      everythingReceived.add(payload);
+      JsonNode message = JSON.readTree(payload);
+      seen |=
+          message.get("type").asString().equals("roomView")
+              && message.get("phase").asString().equals(phase);
+    }
+    return seen;
   }
 
   void skipEverythingSoFar() throws InterruptedException {

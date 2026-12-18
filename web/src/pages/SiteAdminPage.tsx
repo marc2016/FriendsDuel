@@ -43,6 +43,7 @@ type SiteAdminPageProps = {
   onSaveTmdbApiKey: (apiKey: string) => void
   onRemoveTmdbApiKey: () => void
   onSwitchTestRound: (enabled: boolean) => void
+  onSwitchMusicQuiz: (enabled: boolean) => void
 }
 
 export function SiteAdminPage({
@@ -61,6 +62,7 @@ export function SiteAdminPage({
   onSaveTmdbApiKey,
   onRemoveTmdbApiKey,
   onSwitchTestRound,
+  onSwitchMusicQuiz,
 }: SiteAdminPageProps) {
   const [askedAbout, setAskedAbout] = useState<AskedAbout>()
   const [answeredAccounts, setAnsweredAccounts] = useState(accounts)
@@ -132,6 +134,7 @@ export function SiteAdminPage({
               onRemoveTmdbApiKey()
             }}
             onSwitchTestRound={onSwitchTestRound}
+            onSwitchMusicQuiz={onSwitchMusicQuiz}
           />
         </>
       ) : (
@@ -393,6 +396,7 @@ function Settings({
   onSaveTmdbApiKey,
   onRemoveTmdbApiKey,
   onSwitchTestRound,
+  onSwitchMusicQuiz,
 }: Pick<
   SiteAdminPageProps,
   | 'siteSettings'
@@ -401,8 +405,10 @@ function Settings({
   | 'onSaveTmdbApiKey'
   | 'onRemoveTmdbApiKey'
   | 'onSwitchTestRound'
+  | 'onSwitchMusicQuiz'
 > & { overviewCurrent: boolean; checkingTmdbApiKey: boolean }) {
   const testRoundId = useId()
+  const musicQuizId = useId()
   useEffect(() => {
     if (overviewCurrent) onShowSiteSettings()
   }, [overviewCurrent, onShowSiteSettings])
@@ -440,6 +446,46 @@ function Settings({
             onClick={() => onSwitchTestRound(!siteSettings.testRoundEnabled)}
           >
             {siteSettings.testRoundEnabled ? 'An' : 'Aus'}
+          </Button>
+        </div>
+      )}
+      {siteSettings && (
+        <div className="flex items-center justify-between gap-4 rounded-lg border bg-card p-4 text-card-foreground">
+          <div className="flex min-w-0 flex-col gap-1">
+            <p id={musicQuizId} className="font-semibold">
+              Musikquiz
+            </p>
+            <p className="text-sm text-muted-foreground">
+              Spielt 30-Sekunden-Hörproben von Deezer ab, gedacht für den privaten Spieleabend. Lies
+              vor dem Einschalten die{' '}
+              <a
+                className="underline"
+                href="https://developers.deezer.com/guidelines"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Bedingungen von Deezer
+              </a>{' '}
+              und die{' '}
+              <a
+                className="underline"
+                href="https://support.deezer.com/hc/en-gb/articles/360011538897-Deezer-FAQs-For-Developers"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Entwickler-FAQ
+              </a>
+              . Eingeschaltet steht es in jedem Raum zur Auswahl.
+            </p>
+          </div>
+          <Button
+            role="switch"
+            aria-checked={siteSettings.musicQuizEnabled}
+            aria-labelledby={musicQuizId}
+            variant="outline"
+            onClick={() => onSwitchMusicQuiz(!siteSettings.musicQuizEnabled)}
+          >
+            {siteSettings.musicQuizEnabled ? 'An' : 'Aus'}
           </Button>
         </div>
       )}

@@ -21,6 +21,7 @@ const roomInRoundBreak: RoomView = {
   ],
   roundTypes: [
     {
+      botsCanPlay: false,
       id: 'testRound',
       name: 'Testrunde',
       defaultSettings: { points: 10 },
@@ -37,13 +38,29 @@ const roomInRoundBreak: RoomView = {
       id: 'RED',
       name: 'Rot',
       players: [
-        { nickname: 'Anna', admin: true, self: false, connected: true, avatar: ANY_AVATAR },
+        {
+          bot: null,
+          nickname: 'Anna',
+          admin: true,
+          self: false,
+          connected: true,
+          avatar: ANY_AVATAR,
+        },
       ],
     },
     {
       id: 'BLUE',
       name: 'Blau',
-      players: [{ nickname: 'Ben', admin: false, self: true, connected: true, avatar: ANY_AVATAR }],
+      players: [
+        {
+          bot: null,
+          nickname: 'Ben',
+          admin: false,
+          self: true,
+          connected: true,
+          avatar: ANY_AVATAR,
+        },
+      ],
     },
   ],
   match: {
@@ -58,6 +75,7 @@ const roomInRoundBreak: RoomView = {
       roundType: 'testRound',
       timeLimitStart: null,
       deadline: null,
+      signalAt: null,
       atTurn: [],
       everyoneAtTurn: false,
       allowedActions: [],

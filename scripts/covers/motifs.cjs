@@ -195,7 +195,7 @@ const MOTIFS = [
     pencil(g, 3, 11, 11)
     return g
   })() },
-  { id: 'bluff', name: 'Bluff', grid: fromRows([
+  { id: 'bluffGame', name: 'Bluff', grid: fromRows([
     '................',
     '..YYYYYYYYYYYO..',
     '..YYYYYYYYYYYO..',
@@ -231,7 +231,7 @@ const MOTIFS = [
     '................',
     '................',
   ]) },
-  { id: 'reaction', name: 'Reaktion', grid: fromRows([
+  { id: 'reactionRound', name: 'Reaktion', grid: fromRows([
     '................',
     '.........YYYY...',
     '........YYYO....',

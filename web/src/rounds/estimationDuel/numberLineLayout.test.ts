@@ -48,4 +48,13 @@ describe('placeOnAxis', () => {
 
     expect(Math.max(...placed.map(({ lane }) => lane))).toBe(3)
   })
+
+  it('places nothing when there are no numbers', () => {
+    expect(placeOnAxis([], (value: number) => value)).toEqual([])
+  })
+
+  it('does not count only zeros or negative numbers as logarithmic', () => {
+    expect(isLogarithmic([0, 0])).toBe(false)
+    expect(isLogarithmic([-5, 0])).toBe(false)
+  })
 })

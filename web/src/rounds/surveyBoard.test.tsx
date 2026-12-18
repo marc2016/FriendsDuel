@@ -195,6 +195,7 @@ describe('surveyBoard', () => {
       match: null,
       roundTypes: [
         {
+          botsCanPlay: false,
           id: 'surveyBoard',
           name: 'Umfragebrett',
           defaultSettings: defaults,
@@ -212,7 +213,14 @@ describe('surveyBoard', () => {
           id: 'RED',
           name: 'Rot',
           players: [
-            { nickname: 'Anna', admin: true, self: true, connected: true, avatar: ANY_AVATAR },
+            {
+              bot: null,
+              nickname: 'Anna',
+              admin: true,
+              self: true,
+              connected: true,
+              avatar: ANY_AVATAR,
+            },
           ],
         },
         { id: 'BLUE', name: 'Blau', players: [] },

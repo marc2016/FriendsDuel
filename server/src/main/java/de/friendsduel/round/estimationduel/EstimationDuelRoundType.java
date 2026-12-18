@@ -3,9 +3,11 @@ package de.friendsduel.round.estimationduel;
 import de.friendsduel.estimation.EstimationCatalog;
 import de.friendsduel.estimation.EstimationPack;
 import de.friendsduel.estimation.EstimationQuestion;
+import de.friendsduel.room.BotLevel;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Team;
+import de.friendsduel.round.BotMove;
 import de.friendsduel.round.Lineup;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEffect;
@@ -212,7 +214,7 @@ class EstimationDuelRoundType implements RoundType<EstimationDuelSettings, Estim
           state.phase() instanceof Estimating
               && state.participates(player)
               && state.estimateOf(player).isEmpty();
-      case BUZZ, SUGGEST, ACCEPT_ANSWER -> false;
+      case BUZZ, SUGGEST, ACCEPT_ANSWER, DRAW -> false;
     };
   }
 
@@ -239,6 +241,16 @@ class EstimationDuelRoundType implements RoundType<EstimationDuelSettings, Estim
       case Revealing revealing -> Optional.of(revealing.timeLimit());
       case Over over -> Optional.empty();
     };
+  }
+
+  @Override
+  public boolean botsCanPlay() {
+    return true;
+  }
+
+  @Override
+  public Optional<BotMove> botMove(EstimationDuel state, Nickname bot, BotLevel level) {
+    return EstimationDuelBot.moveOf(state, bot, level);
   }
 
   @Override

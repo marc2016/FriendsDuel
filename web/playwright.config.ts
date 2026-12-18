@@ -1,6 +1,11 @@
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from '@playwright/test'
-import { FAKE_TMDB_PORT, POSTER_APP_PORT, POSTER_SERVER_PORT } from './e2e/fakeTmdb'
+import {
+  FAKE_DEEZER_URL,
+  FAKE_TMDB_PORT,
+  POSTER_APP_PORT,
+  POSTER_SERVER_PORT,
+} from './e2e/fakeTmdb'
 import { SITE_ADMIN_SECRET } from './e2e/siteAdminSecret'
 
 // Both Spring servers run from the same server/target. Playwright starts the web servers one after
@@ -45,6 +50,7 @@ export default defineConfig({
         FRIENDSDUEL_TEST_ROUND_ENABLED: 'true',
         FRIENDSDUEL_INTRO_ENABLED: 'false',
         FRIENDSDUEL_SITE_ADMIN_SECRET: SITE_ADMIN_SECRET,
+        FRIENDSDUEL_COMMONS_UPLOAD_URL: `http://localhost:${FAKE_TMDB_PORT}/commons/`,
       },
       port: 8080,
       timeout: 120_000,
@@ -67,6 +73,8 @@ export default defineConfig({
         FRIENDSDUEL_INTRO_ENABLED: 'false',
         FRIENDSDUEL_TMDB_API_URL: `http://localhost:${FAKE_TMDB_PORT}/3`,
         FRIENDSDUEL_TMDB_IMAGE_URL: `http://localhost:${FAKE_TMDB_PORT}/t/p`,
+        FRIENDSDUEL_MUSIC_QUIZ_ENABLED: 'true',
+        FRIENDSDUEL_DEEZER_BASE_URL: FAKE_DEEZER_URL,
       },
       port: POSTER_SERVER_PORT,
       timeout: 120_000,

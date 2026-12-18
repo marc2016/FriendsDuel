@@ -5,6 +5,7 @@ import { BODY_WIDTHS, bodyMask, hangingArms, raisedArms, shadowMask, topPattern 
 import { FACES } from './faces'
 import { OUTLINE, pixelsOf, solid, type Mask, type Pixel } from './grid'
 import { BEARD, FRECKLES, GLASS_FRAMES, HAIR_MASKS, HEAD, LEGS, SCARF, SUNGLASSES } from './masks'
+import { robotLayers } from './robot'
 import { shadeOf } from './shade'
 
 export type PixelLayer = { testId: string; pixels: Pixel[] }
@@ -27,6 +28,9 @@ const has = (avatar: Avatar, extra: AvatarExtra) => avatar.extras.includes(extra
 
 // The pixels of a figure, layer by layer from back to front, each pixel with its colour role.
 export function figureLayers(avatar: Avatar, mood: AvatarMood): PixelLayer[] {
+  if (avatar.build === 'ROBOT') {
+    return robotLayers(mood)
+  }
   const width = known(BODY_WIDTHS, avatar.build) ?? BODY_WIDTHS.MEDIUM
   const hair = known(HAIR_MASKS, avatar.hair) ?? {}
   const face = pixelsOf(FACES[mood])
@@ -112,6 +116,10 @@ export function paletteOf(avatar: Avatar, team?: Team) {
     R: FIXED_COLOURS.blush,
     I: FIXED_COLOURS.blush,
     F: FIXED_COLOURS.freckles,
+    1: FIXED_COLOURS.robotMetal,
+    2: FIXED_COLOURS.robotJoint,
+    3: FIXED_COLOURS.robotVisor,
+    4: FIXED_COLOURS.robotEyes,
   }
   return (role: string) =>
     role === role.toUpperCase() ? known(colours, role) : shadeOf(known(colours, role.toUpperCase()))

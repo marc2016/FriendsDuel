@@ -4,4 +4,11 @@ import '@testing-library/jest-dom/vitest'
 window.scrollTo = () => {}
 
 // jsdom does not implement media queries; pages see a device with animations on unless a test says otherwise.
-window.matchMedia = (query: string) => ({ matches: false, media: query }) as MediaQueryList
+// The screen is narrow, like a phone, and never changes its size.
+window.matchMedia = (query: string) =>
+  ({
+    matches: false,
+    media: query,
+    addEventListener: () => {},
+    removeEventListener: () => {},
+  }) as unknown as MediaQueryList

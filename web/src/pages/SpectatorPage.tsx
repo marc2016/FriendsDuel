@@ -13,6 +13,7 @@ import { whoIsAtTurn } from '@/lib/atTurn'
 import { invitationLink } from '@/lib/invitation'
 import { cn } from '@/lib/utils'
 import { useSpectatorSound } from '@/sound/useSpectatorSound'
+import { PlaySoundContext } from '@/sound/playSound'
 
 // The views of the round types size themselves by this area, see docs/rundentypen.md.
 const ROUND_VIEW_AREA =
@@ -35,7 +36,9 @@ export function SpectatorPage({ room, serverClockOffset }: SpectatorPageProps) {
           {room.phase === 'LOBBY' ? (
             <SpectatorLobby room={room} />
           ) : (
-            <SpectatorMatch room={room} serverClockOffset={serverClockOffset} />
+            <PlaySoundContext value={sound.play}>
+              <SpectatorMatch room={room} serverClockOffset={serverClockOffset} />
+            </PlaySoundContext>
           )}
         </SpectatorStage>
       </main>
@@ -171,7 +174,7 @@ function SpectatorRound({ room, serverClockOffset }: SpectatorPageProps) {
         <RoundStartBand large />
       </div>
       <section aria-label="Runde" data-testid="round-view" className={ROUND_VIEW_AREA}>
-        <RoundSpectatorView round={round} />
+        <RoundSpectatorView round={round} serverClockOffset={serverClockOffset} />
       </section>
       {/* The footer keeps its place while it has nothing to say, so the round view does not jump. */}
       <div

@@ -32,13 +32,29 @@ const LOBBY_OF_ANNA_AND_BEN: RoomView = {
       id: 'RED',
       name: 'Rot',
       players: [
-        { nickname: 'Anna', admin: true, self: false, connected: true, avatar: ANY_AVATAR },
+        {
+          bot: null,
+          nickname: 'Anna',
+          admin: true,
+          self: false,
+          connected: true,
+          avatar: ANY_AVATAR,
+        },
       ],
     },
     {
       id: 'BLUE',
       name: 'Blau',
-      players: [{ nickname: 'Ben', admin: false, self: true, connected: true, avatar: ANY_AVATAR }],
+      players: [
+        {
+          bot: null,
+          nickname: 'Ben',
+          admin: false,
+          self: true,
+          connected: true,
+          avatar: ANY_AVATAR,
+        },
+      ],
     },
   ],
 }
@@ -49,13 +65,29 @@ const LOBBY_OF_ANNA_AND_BEN_SEEN_BY_ANNA: RoomView = {
     {
       id: 'RED',
       name: 'Rot',
-      players: [{ nickname: 'Anna', admin: true, self: true, connected: true, avatar: ANY_AVATAR }],
+      players: [
+        {
+          bot: null,
+          nickname: 'Anna',
+          admin: true,
+          self: true,
+          connected: true,
+          avatar: ANY_AVATAR,
+        },
+      ],
     },
     {
       id: 'BLUE',
       name: 'Blau',
       players: [
-        { nickname: 'Ben', admin: false, self: false, connected: true, avatar: ANY_AVATAR },
+        {
+          bot: null,
+          nickname: 'Ben',
+          admin: false,
+          self: false,
+          connected: true,
+          avatar: ANY_AVATAR,
+        },
       ],
     },
   ],
@@ -68,7 +100,14 @@ const LOBBY_AFTER_CLEO_JOINED: RoomView = {
       ...LOBBY_OF_ANNA_AND_BEN.teams[0],
       players: [
         ...LOBBY_OF_ANNA_AND_BEN.teams[0].players,
-        { nickname: 'Cleo', admin: false, self: false, connected: true, avatar: ANY_AVATAR },
+        {
+          bot: null,
+          nickname: 'Cleo',
+          admin: false,
+          self: false,
+          connected: true,
+          avatar: ANY_AVATAR,
+        },
       ],
     },
     LOBBY_OF_ANNA_AND_BEN.teams[1],
@@ -103,6 +142,7 @@ const ROUND_OF_ANNA_AND_BEN: RoomView = {
       roundType: 'testRound',
       timeLimitStart: SERVER_TIME - 5_000,
       deadline: SERVER_TIME + 15_000,
+      signalAt: null,
       atTurn: ['Anna', 'Ben'],
       everyoneAtTurn: true,
       allowedActions: ['BUZZ'],
@@ -180,6 +220,7 @@ const TEST_ROUND_OFFERED = [
     description: 'Eine Runde für die Tests, in der zuerst buzzern Punkte bringt.',
     lineup: 'EVERYONE' as const,
     minutes: 5,
+    botsCanPlay: false,
   },
 ]
 
@@ -275,7 +316,14 @@ describe('App', () => {
             id: 'BLUE',
             name: 'Blau',
             players: [
-              { nickname: 'Marc', admin: true, self: true, connected: true, avatar: ANY_AVATAR },
+              {
+                bot: null,
+                nickname: 'Marc',
+                admin: true,
+                self: true,
+                connected: true,
+                avatar: ANY_AVATAR,
+              },
             ],
           },
         ],
@@ -583,8 +631,22 @@ describe('App', () => {
             id: 'RED',
             name: 'Rot',
             players: [
-              { nickname: 'Anna', admin: true, self: false, connected: true, avatar: ANY_AVATAR },
-              { nickname: 'Ben', admin: false, self: true, connected: true, avatar: ANY_AVATAR },
+              {
+                bot: null,
+                nickname: 'Anna',
+                admin: true,
+                self: false,
+                connected: true,
+                avatar: ANY_AVATAR,
+              },
+              {
+                bot: null,
+                nickname: 'Ben',
+                admin: false,
+                self: true,
+                connected: true,
+                avatar: ANY_AVATAR,
+              },
             ],
           },
           { id: 'BLUE', name: 'Blau', players: [] },
@@ -1246,6 +1308,7 @@ describe('App', () => {
         ...LOBBY_OF_ANNA_AND_BEN_SEEN_BY_ANNA,
         roundTypes: [
           {
+            botsCanPlay: false,
             id: 'testRound',
             name: 'Testrunde',
             defaultSettings: { points: 10 },
@@ -1542,7 +1605,13 @@ describe('App', () => {
     await user.click(screen.getByRole('button', { name: 'Abschicken' }))
 
     expect(FakeWebSocket.latest.sent).toEqual([
-      { type: 'actInRound', action: 'ANSWER', text: 'Kölner Dom', choice: null },
+      {
+        type: 'actInRound',
+        action: 'ANSWER',
+        text: 'Kölner Dom',
+        choice: null,
+        durationMillis: null,
+      },
     ])
   })
 
@@ -2042,6 +2111,7 @@ describe('App', () => {
         type: 'siteSettingsView',
         tmdbApiKeySet: false,
         testRoundEnabled: false,
+        musicQuizEnabled: false,
       }),
     )
 
@@ -2052,6 +2122,7 @@ describe('App', () => {
         type: 'siteSettingsView',
         tmdbApiKeySet: false,
         testRoundEnabled: true,
+        musicQuizEnabled: false,
       }),
     )
 
@@ -2068,6 +2139,7 @@ describe('App', () => {
         type: 'siteSettingsView',
         tmdbApiKeySet: false,
         testRoundEnabled: false,
+        musicQuizEnabled: false,
       }),
     )
 
@@ -2082,6 +2154,7 @@ describe('App', () => {
         type: 'siteSettingsView',
         tmdbApiKeySet: true,
         testRoundEnabled: false,
+        musicQuizEnabled: false,
       }),
     )
     expect(screen.getByRole('region', { name: 'Einstellungen' })).toHaveTextContent(
@@ -2257,6 +2330,7 @@ describe('App', () => {
         type: 'siteSettingsView',
         tmdbApiKeySet: false,
         testRoundEnabled: false,
+        musicQuizEnabled: false,
       }),
     )
     await user.type(screen.getByLabelText('TMDB-API-Schlüssel'), '0123456789abcdef')

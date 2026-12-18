@@ -1,0 +1,5 @@
+/* Vorschlag B zusätzlich: Bühne dunkler, Sonne gedämpft */
+.pixel-backdrop::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgb(11 7 22 / 0.55) 0%, rgb(11 7 22 / 0.45) 60%, rgb(11 7 22 / 0.2) 100%);
+}

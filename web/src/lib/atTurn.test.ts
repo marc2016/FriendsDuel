@@ -23,6 +23,7 @@ function roomInRound(round: Partial<RoundView> = {}, match: Partial<MatchView> =
         roundType: 'testRound',
         timeLimitStart: null,
         deadline: null,
+        signalAt: null,
         atTurn: ['Anna'],
         everyoneAtTurn: false,
         allowedActions: [],

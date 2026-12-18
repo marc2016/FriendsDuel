@@ -382,7 +382,7 @@ class UndercoverRoundType implements RoundType<UndercoverSettings, UndercoverRou
             default -> false;
           };
       case ACCEPT_ANSWER -> canBeAccepted(state);
-      case BUZZ -> false;
+      case BUZZ, DRAW -> false;
     };
   }
 

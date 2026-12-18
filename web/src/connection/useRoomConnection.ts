@@ -1,5 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { rememberAccountFrom, resumeAccountMessage, type SignedInPlayer } from '@/account/account'
+import {
+  bestOffset,
+  RESYNC_MILLIS,
+  sampleOf,
+  SAMPLE_SPACING_MILLIS,
+  SAMPLES_ON_CONNECT,
+  SAMPLES_ON_RESYNC,
+  withSample,
+  type ClockSample,
+} from '@/connection/clockSync'
 import { entrancesBetween, NO_ENTRANCES, type Entrances } from '@/connection/entrances'
 import {
   closeWithoutAbortingHandshake,
@@ -73,6 +83,28 @@ export function useRoomConnection() {
     let showMomentsSoFar = 0
     let nextAttempt: ReturnType<typeof setTimeout> | undefined
     let connection: WebSocket
+    let clockSamples: ClockSample[] = []
+    let clockSyncs: ReturnType<typeof setTimeout>[] = []
+    let resync: ReturnType<typeof setInterval> | undefined
+
+    function stopSyncingClock() {
+      clockSyncs.forEach(clearTimeout)
+      clockSyncs = []
+      clearInterval(resync)
+    }
+
+    // A few samples spread out, so that one delayed by chance does not decide the offset.
+    function syncClock(over: WebSocket, samples: number) {
+      for (let sample = 0; sample < samples; sample++) {
+        clockSyncs.push(
+          setTimeout(() => {
+            if (over.readyState === WebSocket.OPEN) {
+              over.send(JSON.stringify({ type: 'syncClock', deviceTime: Date.now() }))
+            }
+          }, sample * SAMPLE_SPACING_MILLIS),
+        )
+      }
+    }
 
     function stopSpectating() {
       watchUnanswered.current = false
@@ -95,6 +127,9 @@ export function useRoomConnection() {
         }
         setProblem((shown) => (shown === NO_CONNECTION ? undefined : shown))
         stageOfOwnAction.current = undefined
+        stopSyncingClock()
+        syncClock(connection, SAMPLES_ON_CONNECT)
+        resync = setInterval(() => syncClock(connection, SAMPLES_ON_RESYNC), RESYNC_MILLIS)
         const resumeAccount = resumeAccountMessage()
         if (resumeAccount) {
           resumeUnanswered = true
@@ -135,6 +170,18 @@ export function useRoomConnection() {
         stageOfOwnAction.current !== undefined && stageOfOwnAction.current !== shownStage.current
       connection.addEventListener('message', (event: MessageEvent<string>) => {
         const message = JSON.parse(event.data) as ServerMessageUnion
+        // The answer to a clock sync answers no action and changes no room.
+        if (message.type === 'clockSynced') {
+          clockSamples = withSample(
+            clockSamples,
+            sampleOf(message.deviceTime, message.serverTime, Date.now()),
+          )
+          const offset = bestOffset(clockSamples)
+          if (offset !== undefined) {
+            setServerClockOffset(offset)
+          }
+          return
+        }
         if (resumeUnanswered && (message.type === 'signedIn' || message.type === 'signedOut')) {
           resumeUnanswered = false
           setAccount(rememberAccountFrom(message))
@@ -166,7 +213,10 @@ export function useRoomConnection() {
           setInvitationPending(false)
           setNotice(undefined)
           setRoom(message)
-          setServerClockOffset(message.serverTime - Date.now())
+          // Until the clock is synced, the time the view was sent is the best guess.
+          if (clockSamples.length === 0) {
+            setServerClockOffset(message.serverTime - Date.now())
+          }
           setShowMoments([])
           setEntrances(entrancesBetween(previousView, message))
           setPreviousScores(scoresIn(previousView))
@@ -215,6 +265,7 @@ export function useRoomConnection() {
         }
       })
       connection.addEventListener('close', () => {
+        stopSyncingClock()
         if (!givenUp) {
           nextAttempt = setTimeout(connect, RECONNECT_DELAY_MILLIS)
         }
@@ -225,6 +276,7 @@ export function useRoomConnection() {
     return () => {
       givenUp = true
       clearTimeout(nextAttempt)
+      stopSyncingClock()
       closeWithoutAbortingHandshake(connection)
     }
   }, [])

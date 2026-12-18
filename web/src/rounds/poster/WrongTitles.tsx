@@ -17,7 +17,7 @@ export function WrongTitles({ view }: { view: PosterRoundView }) {
             <li
               key={index === newest ? `newest-${wrong?.id}` : index}
               className={cn(
-                'max-w-full truncate rounded-full border-[0.3cqmin] border-team-red bg-ink/85 px-[2cqmin] py-[0.4cqmin] text-[2.6cqmin] font-semibold text-team-red-soft',
+                'max-w-full rounded-full border-[0.3cqmin] border-team-red bg-ink/85 px-[2cqmin] py-[0.4cqmin] text-round-note font-semibold wrap-anywhere text-team-red-soft',
                 index === newest && wrong && 'motion-safe:animate-pop',
               )}
             >
@@ -27,7 +27,7 @@ export function WrongTitles({ view }: { view: PosterRoundView }) {
         </ul>
       )}
       {view.lockedOut.length > 0 && (
-        <p className="text-[2.4cqmin] text-muted-foreground">
+        <p className="text-round-label wrap-anywhere text-muted-foreground">
           Gesperrt: {view.lockedOut.join(', ')}
         </p>
       )}

@@ -30,7 +30,7 @@ const SIZES: Record<PodiumSize, PodiumLook> = {
     least: 3,
     most: 6,
     nickname: 'text-base',
-    badges: 'flex-col',
+    badges: 'flex-col text-xs',
     desk: 'pt-3 pb-2',
     title: 'text-2xl',
   },
@@ -38,7 +38,7 @@ const SIZES: Record<PodiumSize, PodiumLook> = {
     least: 8,
     most: 12,
     nickname: 'text-xs',
-    badges: 'flex-wrap justify-center *:py-0 *:text-[0.625rem]',
+    badges: 'flex-wrap justify-center text-[0.625rem] *:py-0',
     desk: 'pt-1 pb-0.5',
     title: 'text-base',
   },
@@ -46,7 +46,7 @@ const SIZES: Record<PodiumSize, PodiumLook> = {
     least: 2,
     most: 4,
     nickname: 'text-sm lg:text-lg',
-    badges: 'flex-wrap justify-center lg:*:text-base',
+    badges: 'flex-wrap justify-center text-xs lg:text-base',
     desk: 'pt-2 pb-1 lg:pt-4 lg:pb-3',
     title: 'text-xl lg:text-4xl',
   },
@@ -56,6 +56,15 @@ const SIZES: Record<PodiumSize, PodiumLook> = {
 function figuresPerRow(players: number, size: PodiumSize) {
   const { least, most } = SIZES[size]
   return Math.min(Math.max(players, least), most)
+}
+
+const MOST_TEXTS_PER_ROW = 4
+
+// Nickname and badges of a small team may reach beyond its small figures, up to a quarter of the
+// podium; from five players on they keep to the width of their figure.
+function textPerRow(players: number, size: PodiumSize) {
+  const figures = figuresPerRow(players, size)
+  return players <= MOST_TEXTS_PER_ROW ? Math.min(figures, MOST_TEXTS_PER_ROW) : figures
 }
 
 type TeamPodiumProps = {
@@ -100,7 +109,12 @@ export function TeamPodium({
           row stand on one line, and badges below a name never lift it above its neighbours. */}
       <ul
         className="flex flex-wrap items-stretch justify-center gap-y-1"
-        style={{ '--figures-per-row': figuresPerRow(team.players.length, size) } as CSSProperties}
+        style={
+          {
+            '--figures-per-row': figuresPerRow(team.players.length, size),
+            '--text-per-row': textPerRow(team.players.length, size),
+          } as CSSProperties
+        }
       >
         {team.players.map((player, place) => (
           <PodiumSeat
@@ -129,14 +143,23 @@ export function TeamPodium({
 
 function PodiumScore({ score, winner }: { score: TeamScoreView; winner: boolean }) {
   const { shownPoints, changeId } = useShownPoints(score.team, score.points)
+  // The number shrinks with its digits until it fits the desk, up to five digits and a sign.
+  const characters = Math.max(String(shownPoints).length, String(score.points).length)
   return (
-    <p className="my-1 flex items-center justify-center gap-2 overflow-hidden px-3 font-display lg:my-3 lg:gap-4">
+    <p
+      data-testid="podium-score"
+      style={{ '--score-characters': characters } as CSSProperties}
+      className={cn(
+        'podium-score my-1 flex items-center justify-center gap-2 overflow-hidden px-3 font-display [--score-size:var(--text-4xl)] lg:my-3 lg:gap-4 lg:[--score-size:var(--text-8xl)]',
+        winner && 'podium-score-winner',
+      )}
+    >
       {winner && <Trophy />}
       <span
         key={changeId ?? 'unchanged'}
         aria-hidden="true"
         className={cn(
-          'show-number text-4xl text-(--team-number) lg:text-8xl',
+          'show-number text-(--team-number)',
           changeId !== undefined && 'motion-safe:animate-pop',
         )}
       >
@@ -161,11 +184,16 @@ function PodiumSeat({ player, team, place, spotlit, look, outcome }: PodiumSeatP
   return (
     <li
       style={{ '--avatar-bob-delay': `${-place * BOB_STEP_SECONDS}s` } as CSSProperties}
-      className="flex w-[calc(100cqw/var(--figures-per-row))] min-w-0 flex-col items-center gap-0.5 px-0.5"
+      className="flex w-[calc(100cqw/var(--text-per-row))] min-w-0 flex-col items-center gap-0.5 px-0.5"
     >
       {/* The moving figure paints above static text, and contrast audits count its clipped clothes
           as covering the name below, so name and badges are lifted onto the same layer. */}
-      <div className={cn('relative isolate w-full', !player.connected && 'opacity-50')}>
+      <div
+        className={cn(
+          'relative isolate w-[calc(100cqw/var(--figures-per-row)-0.25rem)] max-w-full',
+          !player.connected && 'opacity-50',
+        )}
+      >
         {spotlit && <PodiumSpotlight />}
         <AvatarFigure
           avatar={player.avatar}
@@ -178,20 +206,40 @@ function PodiumSeat({ player, team, place, spotlit, look, outcome }: PodiumSeatP
       <span
         data-testid="nickname"
         data-spotlit={spotlit || undefined}
-        className={cn('relative max-w-full truncate font-medium', look.nickname)}
+        title={player.nickname}
+        className={cn(
+          'relative line-clamp-2 max-w-full text-center font-medium wrap-anywhere',
+          look.nickname,
+        )}
       >
         {player.nickname}
       </span>
       <span
         className={cn(
-          'relative flex max-w-full items-center gap-0.5 *:max-w-full *:truncate',
+          'relative @container/seat flex w-full items-center gap-0.5 *:overflow-hidden *:text-[1em]',
           look.badges,
         )}
       >
         {player.self && <Badge>Du</Badge>}
-        {player.admin && <Badge>Raum-Admin</Badge>}
-        {!player.connected && <Badge>Abwesend</Badge>}
+        {player.admin && <Badge symbol={<Crown />}>Raum-Admin</Badge>}
+        {!player.connected && <Badge symbol={<Unplugged />}>Abwesend</Badge>}
       </span>
     </li>
+  )
+}
+
+function Crown() {
+  return (
+    <svg viewBox="0 0 24 24" className="size-[1.2em] fill-current">
+      <path d="M2 6l5 5 5-7 5 7 5-5-2 13H4zm2 15h16v2H4z" />
+    </svg>
+  )
+}
+
+function Unplugged() {
+  return (
+    <svg viewBox="0 0 24 24" className="size-[1.2em] fill-none stroke-current stroke-2">
+      <path d="M9 2v5m6-5v5M6 7h12v4a6 6 0 0 1-12 0zm6 10v5M3 3l18 18" />
+    </svg>
   )
 }

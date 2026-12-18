@@ -5,6 +5,7 @@ import {
   device,
   finishFigure,
   followInvitation,
+  invitationLink,
   joinRoom,
   openFigureDialog,
   openRoom,
@@ -57,6 +58,33 @@ test('invitation link and typed code in lower case lead to the same room, and bo
     await expect(playersIn(page, 'Rot')).toHaveText(['Anna', 'Cleo'])
     await expect(playersIn(page, 'Blau')).toHaveText(['Ben'])
   }
+})
+
+test('a nickname typed as soon as the invitation link shows a field is kept, because the start page never shows up in between', async ({
+  browser,
+}) => {
+  const { anna, code } = await openRoomAsAnna(browser)
+  const marc = await phone(browser)
+  await marc.addInitScript(() => {
+    const seen = window as Window & { startPageShown?: boolean }
+    seen.startPageShown = false
+    new MutationObserver(() => {
+      const buttons = Array.from(document.querySelectorAll('button'))
+      if (buttons.some((button) => button.textContent?.trim() === 'Raum eröffnen')) {
+        seen.startPageShown = true
+      }
+    }).observe(document, { childList: true, subtree: true, characterData: true })
+  })
+
+  await marc.goto((await invitationLink(anna).textContent())!, { waitUntil: 'commit' })
+  await joinRoom(marc, 'Marc', 'Blau')
+
+  await expect(playersIn(anna, 'Blau')).toHaveText(['Marc'])
+  await expect(roomCode(marc)).toHaveText(code)
+  await expect(marc.getByText(ALLOWED_LENGTH)).toHaveCount(0)
+  expect(
+    await marc.evaluate(() => (window as Window & { startPageShown?: boolean }).startPageShown),
+  ).toBe(false)
 })
 
 test('a figure built when joining appears on the phone of another player and on the television, and is chosen again the next time', async ({

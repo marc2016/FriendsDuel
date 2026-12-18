@@ -103,7 +103,7 @@ class PostgresQuestionCatalog implements QuestionCatalog {
         && FOREIGN_KEY_VIOLATION.equals(cause.getSQLState());
   }
 
-  private List<Candidate> selectableCandidates() {
+  private List<Candidate<CatalogQuestion>> selectableCandidates() {
     return jdbc
         .sql(
             """
@@ -116,7 +116,8 @@ class PostgresQuestionCatalog implements QuestionCatalog {
               Optional.ofNullable(row.getObject("last_asked_at", OffsetDateTime.class))
                   .map(OffsetDateTime::toInstant);
           return readable(row.getString("id"), row.getString("category"), row.getString("content"))
-              .map(question -> new Candidate(question, lastAskedAt));
+              .map(question ->
+                  new Candidate<>(question, question.id(), question.category(), lastAskedAt));
         })
         .list()
         .stream()

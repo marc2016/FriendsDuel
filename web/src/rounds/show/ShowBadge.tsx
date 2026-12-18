@@ -14,7 +14,7 @@ export function ShowBadge({ badge, className }: { badge: Badge; className?: stri
     <p
       data-team={badge.team}
       className={cn(
-        'sticker rounded-full border-[0.3cqmin] px-[2.4cqmin] py-[0.5cqmin] font-display text-[3.4cqmin] leading-tight tracking-[0.12em] whitespace-nowrap uppercase',
+        'sticker rounded-full border-[0.3cqmin] px-[2.4cqmin] py-[0.5cqmin] font-display text-round-badge leading-tight tracking-[0.12em] whitespace-nowrap uppercase',
         badge.team ? TEAM_COLOURS[badge.team].glass : badge.muted ? MUTED_LOOK : GOLD_LOOK,
         className,
       )}

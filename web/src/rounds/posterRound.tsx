@@ -400,7 +400,7 @@ function PosterRoundSpectatorView({ content }: SpectatorViewProps) {
       )}
       {showsPoster(poster) && <PosterStudio view={poster} />}
       <footer className="flex shrink-0 justify-center">
-        <TmdbAttribution className="text-[1.8cqw]" />
+        <TmdbAttribution className="text-round-source" />
       </footer>
     </div>
   )

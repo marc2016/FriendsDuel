@@ -56,6 +56,12 @@ Jede Stelle, die heute direkt nach „Abend starten“ oder „Nächste Runde st
 | Browser | Die Kontrastprüfung scheitert mit der Meldung zum Startband, wenn sie während des Bands läuft | Playwright, `helpers.spec.ts` |
 | Browser | Wiederholte Läufe von `every-look.spec.ts` ohne Fehler | `--repeat-each` lokal, Ergebnis im PR |
 
+### 5. Helfer `boardRevealPlayed` für das Umdrehen eines Platzes
+
+Nachtrag nach dem Fehler in PR #64: Der Kontrasttest für Comic-Pop meldete in der Phase „Umfragebrett mit Antwort“ für die Platznummer „1“ auf dem Fernseher ein Kontrastverhältnis von 0 (axe `incomplete`, `shortTextContent`, weil axe keinen Hintergrund fand). Ursache ist derselbe Wettlauf wie beim Startband: Der Server schickt erst den Zustand mit dem Ergebnis „vom Raum-Admin anerkannt: Platz 1“ und danach die Show-Nachricht `revealed` (`Participants.tellEveryoneIn`, „Effects follow the view“). Erst diese setzt in `StudioBoard` einen neuen `key` und startet `animate-flip-in` (700 ms, `rotateX(-90deg)`) und `animate-points-in` (350 ms Verzögerung, 450 ms). Der Test wartete nur auf den Text, und `settled` fand noch keine laufende Animation; axe prüfte dann den Platz mitten im Umdrehen.
+
+Der Helfer wartet auf jedem übergebenen Fernseher gleichzeitig, bis am Platz mit der Nummer eine Animation `flip-in` hängt und alle Animationen des Platzes `finished` sind. Das geht, weil beide Animationen mit `both` ihren Endzustand halten und daher nach dem Ende in `getAnimations()` bleiben. Bei `prefers-reduced-motion: reduce` gibt es kein Umdrehen; der Helfer wartet dann nicht. Die Handys bekommen jede Show-Nachricht vor dem Fernseher; ihr `animate-pop` hinterlässt keine Spur und läuft, wenn der Fernseher fertig ist, höchstens noch, sodass `settled` es abwartet. Die Oberfläche, die axe-Regeln und die Grenze 4,5 zu 1 bleiben unverändert.
+
 ## Risks / Trade-offs
 
 - [Ein sehr langsamer Rechner verpasst das 2-Sekunden-Band] → Die Geräte warten gleichzeitig, und Playwright prüft in kurzen Abständen; ein verpasstes Band führt zu einem klaren Fehler „Band nicht erschienen“, nicht zu einem falschen Grün.

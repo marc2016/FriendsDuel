@@ -189,6 +189,42 @@ export async function roundStartBandPlayed(
   )
 }
 
+const BOARD_REVEAL_TIMEOUT = 10_000
+
+// The view with a found answer reaches the devices before the show moment of its reveal, so the
+// result can stand while the slot on the television has not begun to flip. The flip keeps its end
+// state, so a finished flip tells that the show moment has played. The phones get each show moment
+// before the television; their pop leaves no trace and is waited for by `settled`.
+export async function boardRevealPlayed(position: number, televisions: Record<string, Page>) {
+  await Promise.all(
+    Object.entries(televisions).map(([name, page]) =>
+      expect
+        .poll(
+          () =>
+            page.evaluate((position) => {
+              if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                return true
+              }
+              const slot = [...document.querySelectorAll('.studio-board > li')].find(
+                (item) => item.querySelector('.slot-number')?.textContent === String(position),
+              )
+              const animations = slot?.getAnimations({ subtree: true }) ?? []
+              return (
+                animations.some(
+                  (animation) => (animation as CSSAnimation).animationName === 'flip-in',
+                ) && animations.every((animation) => animation.playState === 'finished')
+              )
+            }, position),
+          {
+            message: `Platz ${position} hat sich auf ${name} nicht umgedreht`,
+            timeout: BOARD_REVEAL_TIMEOUT,
+          },
+        )
+        .toBe(true),
+    ),
+  )
+}
+
 type SurveyBoardChanges = { questions: number; boardSize: number; stealEnabled: boolean }
 
 export async function addSurveyBoard(page: Page, changes: SurveyBoardChanges) {

@@ -10,6 +10,7 @@ import { FAKE_WESTERN, POSTER_APP_PORT } from './fakeTmdb'
 import {
   addPosterRound,
   addSurveyBoard,
+  boardRevealPlayed,
   chooseLook,
   closeOpenDevices,
   closeSettings,
@@ -100,6 +101,7 @@ async function playEveningOfSurveyBoardAndPosters(
     .getByRole('button', { name: 'Platz 1' })
     .click()
   await expect(screen.getByText(/vom Raum-Admin anerkannt: Platz 1/)).toBeVisible()
+  await boardRevealPlayed(1, { Fernseher: screen })
   await checkIn('Umfragebrett mit Antwort')
 
   await anna.getByRole('button', { name: 'Runde überspringen' }).click()

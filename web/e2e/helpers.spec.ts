@@ -1,7 +1,8 @@
-import { expect, test, type Browser } from '@playwright/test'
+import { expect, test, type Browser, type Page } from '@playwright/test'
 import { expectTextContrastOfAtLeast4_5, overlappingPiecesOn } from './helpers'
 import {
   addTestRound,
+  boardRevealPlayed,
   closeOpenDevices,
   device,
   followInvitation,
@@ -95,4 +96,69 @@ test('the contrast check reports a round start band that is still shown instead 
   await expect(expectTextContrastOfAtLeast4_5(anna)).rejects.toThrow(
     'Startband der Runde ist noch sichtbar; vorher auf das Ende des Startbands warten',
   )
+})
+
+// A studio board as the television draws it, with slot 1 found; the flip of the show moment comes
+// only after the found answer is shown, as on the real board.
+const STUDIO_BOARD_WITH_A_LATE_FLIP = `
+  <style>
+    @keyframes flip-in { from { transform: rotateX(-90deg) } to { transform: none } }
+    @keyframes points-in { from { opacity: 0 } to { opacity: 1 } }
+    .flipping { animation: flip-in 400ms both }
+    .flipping .slot-points { animation: points-in 300ms 200ms both }
+  </style>
+  <ol class="studio-board">
+    <li><span class="slot-number">1</span><span>Hund</span><span class="slot-points">30</span></li>
+    <li><span class="slot-number">2</span></li>
+  </ol>
+`
+
+function flipSlotLater(page: Page, position: number, delayMillis: number) {
+  return page.evaluate(
+    ([position, delayMillis]) =>
+      setTimeout(() => {
+        document.querySelectorAll('.studio-board > li')[position - 1].classList.add('flipping')
+      }, delayMillis),
+    [position, delayMillis],
+  )
+}
+
+test('waiting for the flip of a found answer lasts until the flip that follows the result has ended on the television', async ({
+  page,
+}) => {
+  await page.setContent(STUDIO_BOARD_WITH_A_LATE_FLIP)
+  await flipSlotLater(page, 1, 300)
+
+  await boardRevealPlayed(1, { Fernseher: page })
+
+  const animations = await page.evaluate(() =>
+    document
+      .querySelector('.studio-board > li')!
+      .getAnimations({ subtree: true })
+      .map((animation) => [(animation as CSSAnimation).animationName, animation.playState]),
+  )
+  expect(animations).toEqual([
+    ['flip-in', 'finished'],
+    ['points-in', 'finished'],
+  ])
+})
+
+test('waiting for the flip of a found answer fails and names the device when the slot never flips', async ({
+  page,
+}) => {
+  await page.setContent(STUDIO_BOARD_WITH_A_LATE_FLIP)
+  await flipSlotLater(page, 2, 0)
+
+  await expect(boardRevealPlayed(1, { Fernseher: page })).rejects.toThrow(
+    'Platz 1 hat sich auf Fernseher nicht umgedreht',
+  )
+})
+
+test('waiting for the flip of a found answer does not wait on a television without animations', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.setContent(STUDIO_BOARD_WITH_A_LATE_FLIP)
+
+  await boardRevealPlayed(1, { Fernseher: page })
 })

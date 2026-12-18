@@ -46,3 +46,30 @@ Steht während einer Kontrastprüfung ein Startband auf der Seite, SHALL die Pr�
 - **GIVEN** das Startband ist erschienen und wieder verschwunden
 - **WHEN** der Test den Kontrast prüft
 - **THEN** prüft axe die Seite wie bisher
+
+### Requirement: Prüfungen nach einer gefundenen Antwort warten das Umdrehen des Platzes ab
+Ein Browser-Test, der nach einer gefundenen oder vom Raum-Admin anerkannten Antwort auf dem Umfragebrett Kontrast, Überlappung oder Bewegung auf dem Fernseher prüft, SHALL vorher warten, bis sich der Platz dieser Antwort auf dem Fernseher umgedreht hat und das Umdrehen beendet ist. Dass das Ergebnis schon angezeigt wird oder gerade keine Animation läuft, SHALL dafür nicht genügen, denn die Show-Nachricht zum Aufdecken kommt nach dem Zustand mit dem Ergebnis. Auf einem Fernseher ohne Animationen SHALL der Test nicht auf das Umdrehen warten.
+
+#### Scenario: Umdrehen beginnt nach dem Ergebnis
+- **GIVEN** ein Umfragebrett in Comic-Pop auf dem Fernseher und zwei Handys
+- **AND** der Raum-Admin erkennt eine Antwort als Platz 1 an
+- **AND** der Fernseher zeigt „vom Raum-Admin anerkannt: Platz 1“, bevor Platz 1 sich umzudrehen beginnt
+- **WHEN** der Test danach den Kontrast prüft
+- **THEN** prüft er erst, nachdem sich Platz 1 auf dem Fernseher umgedreht hat und auch die Punkte eingeblendet sind
+- **AND** axe misst die Platznummer „1“ mit mindestens 4,5 zu 1
+
+#### Scenario: Platz dreht sich nicht um
+- **GIVEN** auf dem Fernseher steht ein Umfragebrett
+- **WHEN** sich Platz 1 innerhalb von 10 Sekunden nicht umdreht
+- **THEN** schlägt der Test mit der Angabe fehl, dass sich Platz 1 auf dem Fernseher nicht umgedreht hat
+- **BUT** er prüft dort keinen Kontrast
+
+#### Scenario: Fernseher ohne Animationen
+- **GIVEN** der Fernseher hat Animationen abgeschaltet
+- **WHEN** der Test nach einer anerkannten Antwort auf das Umdrehen von Platz 1 wartet
+- **THEN** wartet er nicht, weil sich dort nichts umdreht
+
+#### Scenario: Wiederholte Läufe nach einer anerkannten Antwort
+- **GIVEN** der Test „Kontrast in jeder Phase“ für Comic-Pop
+- **WHEN** er 10-mal hintereinander läuft
+- **THEN** schlägt er kein einziges Mal wegen eines Platzes fehl, der sich gerade umdreht

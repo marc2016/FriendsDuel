@@ -13,6 +13,10 @@
 
 - [x] 3.1 Die Stellen in `comic-pop.spec.ts`, `same-show.spec.ts`, `spectator.spec.ts`, `poster-round.spec.ts`, `appearance.spec.ts` und `match.spec.ts`, die direkt nach dem Start einer Runde nur auf ein verschwundenes Band warten, nutzen den Helfer; wo ein Gerät das Band nicht sieht, bleibt das alte Warten mit einem Kommentar (design.md, Entscheidung 2). Prüfbar daran, dass `npm run e2e` lokal und im Schritt „Browser tests“ des PR grün ist und keine Stelle mehr ohne Kommentar nur auf ein verschwundenes Band wartet.
 
+## 4. Prüfungen nach einer anerkannten Antwort warten das Umdrehen des Platzes ab
+
+- [x] 4.1 Ein Helfer `boardRevealPlayed` in `web/e2e/lobby.ts` wartet auf den übergebenen Fernsehern, bis sich ein Platz des Bretts umgedreht hat und alle Animationen des Platzes (`flip-in`, `points-in`) beendet sind, meldet einen Platz, der sich nicht umdreht, mit dem Gerät und wartet bei abgeschalteten Animationen nicht; `every-look.spec.ts` ruft ihn nach „vom Raum-Admin anerkannt: Platz 1“ auf (Spec „Prüfungen nach einer gefundenen Antwort warten das Umdrehen des Platzes ab“; design.md, Entscheidung 5). Prüfbar an Tests in `helpers.spec.ts` mit einem Brett, dessen Platz sich verspätet umdreht, einem Platz, der sich nie umdreht, und abgeschalteten Animationen, und daran, dass `every-look.spec.ts` für Comic-Pop mit 10 Wiederholungen lokal ohne Fehler läuft; das Ergebnis steht im PR.
+
 ## Workflow follow-up
 
 - Die Änderung nach bestandener Prüfung archivieren.

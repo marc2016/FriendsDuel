@@ -199,7 +199,7 @@ class EstimationDuelRoundType implements RoundType<EstimationDuelSettings, Estim
           state.phase() instanceof Estimating
               && state.participates(player)
               && state.estimateOf(player).isEmpty();
-      case BUZZ, SUGGEST, ACCEPT_ANSWER -> false;
+      case BUZZ, SUGGEST, ACCEPT_ANSWER, DRAW -> false;
     };
   }
 

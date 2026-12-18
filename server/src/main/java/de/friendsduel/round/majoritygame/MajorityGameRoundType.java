@@ -223,7 +223,7 @@ class MajorityGameRoundType implements RoundType<MajorityGameSettings, MajorityG
               && state.participates(player)
               && state.answerOf(player).isEmpty();
       case ACCEPT_ANSWER -> state.phase() instanceof Revealing;
-      case BUZZ, SUGGEST -> false;
+      case BUZZ, SUGGEST, DRAW -> false;
     };
   }
 
@@ -233,7 +233,7 @@ class MajorityGameRoundType implements RoundType<MajorityGameSettings, MajorityG
     switch (action) {
       case ANSWER -> rejectMissingOrTooLongAnswer(input.text());
       case ACCEPT_ANSWER -> rejectUnknownGroup(state, input.choice());
-      case BUZZ, SUGGEST -> {}
+      case BUZZ, SUGGEST, DRAW -> {}
     }
   }
 

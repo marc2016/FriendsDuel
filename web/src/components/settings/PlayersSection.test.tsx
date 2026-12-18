@@ -157,6 +157,9 @@ describe('PlayersSection with bots', () => {
         offered: true,
         notOfferedReason: null,
         botsCanPlay: true,
+        description: 'Eine Runde für die Tests, in der zuerst buzzern Punkte bringt.',
+        lineup: 'EVERYONE' as const,
+        minutes: 5,
       },
       {
         id: 'whoAmI',
@@ -166,6 +169,9 @@ describe('PlayersSection with bots', () => {
         offered: true,
         notOfferedReason: null,
         botsCanPlay: false,
+        description: 'Eine Runde für die Tests, in der zuerst buzzern Punkte bringt.',
+        lineup: 'EVERYONE' as const,
+        minutes: 5,
       },
     ],
     teams: lobbySeenByItsAdmin.teams.map((team) =>

@@ -2,6 +2,7 @@ package de.friendsduel.round.towerdefense;
 
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.Team;
+import de.friendsduel.round.Lineup;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEffect;
 import de.friendsduel.round.RoundEffect.ForEveryone;
@@ -14,6 +15,7 @@ import de.friendsduel.round.RoundInput;
 import de.friendsduel.round.RoundStart;
 import de.friendsduel.round.RoundStep;
 import de.friendsduel.round.RoundType;
+import de.friendsduel.round.RoundTypePresentation;
 import de.friendsduel.round.TimeLimit;
 import de.friendsduel.round.Viewer;
 import de.friendsduel.round.towerdefense.TowerDefenseEffect.TowerDefenseBreakthrough;
@@ -41,9 +43,20 @@ import org.springframework.stereotype.Component;
 @Component
 class TowerDefenseRoundType implements RoundType<TowerDefenseSettings, TowerDefense> {
 
+  private static final RoundTypePresentation PRESENTATION =
+      new RoundTypePresentation(
+          "Jedes Team verteidigt sein Feld: Türme bauen, Angreifer zum Gegner schicken. Wer am Schlusspfiff die wenigsten Durchbrüche kassiert hat, gewinnt die Runde.",
+          Lineup.EVERYONE,
+          10);
+
   @Override
   public String id() {
     return "towerDefense";
+  }
+
+  @Override
+  public RoundTypePresentation presentation() {
+    return PRESENTATION;
   }
 
   @Override

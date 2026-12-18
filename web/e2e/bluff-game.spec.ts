@@ -41,8 +41,7 @@ async function addBluffQuiz(page: Page) {
   const menu = await openSettings(page, 'Playlist')
   const entries = menu.getByRole('listitem')
   const entriesBefore = await entries.count()
-  await menu.getByLabel('Rundentyp').selectOption({ label: 'Bluff-Quiz' })
-  await menu.getByRole('button', { name: 'Zur Playlist hinzufügen' }).click()
+  await menu.getByRole('button', { name: 'Bluff-Quiz hinzufügen' }).click()
   await expect(entries).toHaveCount(entriesBefore + 1)
   await closeSettings(page)
 }

@@ -3,6 +3,7 @@ package de.friendsduel.round.wordround;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Team;
+import de.friendsduel.round.Lineup;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEffect;
 import de.friendsduel.round.RoundEffect.ForEveryone;
@@ -14,6 +15,7 @@ import de.friendsduel.round.RoundInput;
 import de.friendsduel.round.RoundStart;
 import de.friendsduel.round.RoundStep;
 import de.friendsduel.round.RoundType;
+import de.friendsduel.round.RoundTypePresentation;
 import de.friendsduel.round.TimeLimit;
 import de.friendsduel.round.Viewer;
 import de.friendsduel.round.wordround.WordPhase.Checking;
@@ -50,6 +52,12 @@ import org.springframework.stereotype.Component;
 @Component
 class WordRoundType implements RoundType<WordRoundSettings, WordRound> {
 
+  private static final RoundTypePresentation PRESENTATION =
+      new RoundTypePresentation(
+          "Ein Buchstabe wird gezogen, und zu jeder Kategorie muss ein passendes Wort her, gegen die Uhr. Wer als Einziger etwas findet, holt die meisten Punkte.",
+          Lineup.EVERYONE,
+          5);
+
   private static final int MAX_WORD_LENGTH = 40;
   private static final Duration SHOWING = Duration.ofSeconds(8);
   private static final String STOPP = "stopp";
@@ -74,6 +82,11 @@ class WordRoundType implements RoundType<WordRoundSettings, WordRound> {
   @Override
   public String name() {
     return "Stadt, Land, Fluss";
+  }
+
+  @Override
+  public RoundTypePresentation presentation() {
+    return PRESENTATION;
   }
 
   @Override

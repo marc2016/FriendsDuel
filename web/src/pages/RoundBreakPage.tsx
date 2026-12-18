@@ -11,6 +11,7 @@ import { LitPanel } from '@/components/LitPanel'
 import { TeamPodium } from '@/components/stage/TeamPodium'
 import { Button } from '@/components/ui/button'
 import type { RoomView } from '@/generated/messages'
+import { useWideScreen } from '@/lib/useWideScreen'
 import { ownTeamIn, viewerIn } from '@/lib/viewer'
 import { nameOfRoundType, ROUND_TYPE_BLOCKS } from '@/rounds/roundTypes'
 
@@ -36,19 +37,30 @@ export function RoundBreakPage({
   const match = room.match!
   const upcoming = match.upcoming!
   const self = viewerIn(room)
+  const wide = useWideScreen()
 
   return (
     <Stage>
-      <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-4 px-4 py-4">
-        {accountField && <div className="self-end">{accountField}</div>}
-        <LitPanel className="p-3">
+      {/* From lg on the break takes two columns: scores and own team on the left, the next round
+          and what to do on the right. */}
+      <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-4 px-4 py-4 lg:grid lg:min-h-0 lg:max-w-6xl lg:grid-flow-dense lg:grid-cols-2 lg:content-center lg:gap-x-10 lg:gap-y-5 lg:px-8 lg:pt-10 lg:text-lg">
+        {accountField && (
+          <div className="self-end lg:col-span-2 lg:justify-self-end">{accountField}</div>
+        )}
+        <LitPanel className="p-3 lg:col-start-1">
           <Scoreboard scores={match.scores} />
         </LitPanel>
-        <TeamPodium team={ownTeamIn(room)} size="compact" />
-        {match.roundSkipped && <RoundSkippedNotice />}
+        <div className="contents lg:col-start-1 lg:row-span-4 lg:block lg:self-end">
+          <TeamPodium team={ownTeamIn(room)} size={wide ? 'hero' : 'compact'} />
+        </div>
+        {match.roundSkipped && (
+          <div className="contents lg:col-start-2 lg:block">
+            <RoundSkippedNotice />
+          </div>
+        )}
         <section
           aria-label="Als Nächstes"
-          className="flex flex-col gap-1 rounded-lg border bg-card p-4 text-card-foreground"
+          className="flex flex-col gap-1 rounded-lg border bg-card p-4 text-card-foreground lg:col-start-2"
         >
           <h2 className="text-sm text-muted-foreground">
             Als Nächstes: Runde {upcoming.number} von {upcoming.count}
@@ -62,11 +74,22 @@ export function RoundBreakPage({
           <HowOftenItCounts multiplier={upcoming.multiplier} />
         </section>
         {match.ready.length > 0 && (
-          <p className="wrap-anywhere">Bereit: {match.ready.join(', ')}</p>
+          <p className="wrap-anywhere lg:col-start-2">Bereit: {match.ready.join(', ')}</p>
         )}
-        {match.pause && <PauseNotice pause={match.pause} teams={room.teams} />}
-        {problem && !self.admin && <Problem>{problem}</Problem>}
-        <section aria-label="Eingabe" className="mt-auto flex flex-col gap-2 pb-2">
+        {match.pause && (
+          <div className="contents lg:col-start-2 lg:block">
+            <PauseNotice pause={match.pause} teams={room.teams} />
+          </div>
+        )}
+        {problem && !self.admin && (
+          <div className="contents lg:col-start-2 lg:block">
+            <Problem>{problem}</Problem>
+          </div>
+        )}
+        <section
+          aria-label="Eingabe"
+          className="mt-auto flex flex-col gap-2 pb-2 lg:col-start-2 lg:mt-0"
+        >
           {!match.pause && !match.ready.includes(self.nickname) && (
             <Button onClick={onDeclareReady}>Bereit</Button>
           )}
@@ -78,7 +101,7 @@ export function RoundBreakPage({
         </section>
       </main>
       {self.admin && (
-        <div className="mx-auto flex w-full max-w-md flex-col gap-3 px-4 pb-6">
+        <div className="mx-auto flex w-full max-w-md flex-col gap-3 px-4 pb-6 lg:grid lg:max-w-6xl lg:grid-cols-2 lg:items-start lg:gap-x-10 lg:px-8">
           <AdminBar room={room} controls={interventions} problem={problem} />
           <RoomSettingsMenu room={room} controls={settingsControls} problem={problem} />
         </div>

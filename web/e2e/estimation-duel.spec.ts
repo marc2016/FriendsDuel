@@ -21,8 +21,7 @@ async function addEstimationDuel(page: Page) {
   const menu = await openSettings(page, 'Playlist')
   const entries = menu.getByRole('listitem')
   const entriesBefore = await entries.count()
-  await menu.getByLabel('Rundentyp').selectOption({ label: 'Schätzduell' })
-  await menu.getByRole('button', { name: 'Zur Playlist hinzufügen' }).click()
+  await menu.getByRole('button', { name: 'Schätzduell hinzufügen' }).click()
   await expect(entries).toHaveCount(entriesBefore + 1)
   await closeSettings(page)
 }

@@ -264,7 +264,13 @@ describe('SpectatorPage', () => {
 
   it('puts no figure under the spotlight while the game is paused, until it goes on', () => {
     const marcAtTurn = withAtTurn(roundOfMarcAndLea, ['Marc'])
-    const pause = { since: 1_000_000, missingTeams: [], forMissingTeam: false }
+    const pause = {
+      since: 1_000_000,
+      missingTeams: [],
+      forMissingTeam: false,
+      intro: false,
+      introEndsAt: null,
+    }
     const { rerender } = render(<SpectatorPage room={marcAtTurn} serverClockOffset={0} />)
 
     rerender(
@@ -325,7 +331,13 @@ describe('SpectatorPage', () => {
   })
 
   it('says when the evening is paused, in a round as in the round break', () => {
-    const pause = { since: 1_000_000, missingTeams: [], forMissingTeam: false }
+    const pause = {
+      since: 1_000_000,
+      missingTeams: [],
+      forMissingTeam: false,
+      intro: false,
+      introEndsAt: null,
+    }
     for (const room of [roundSeenByAScreen, roundBreakSeenByAScreen]) {
       const { unmount } = render(
         <SpectatorPage
@@ -348,7 +360,13 @@ describe('SpectatorPage', () => {
           match: {
             ...match,
             round: { ...match.round, atTurn: [], everyoneAtTurn: false },
-            pause: { since: 1_000_000, missingTeams: [], forMissingTeam: false },
+            pause: {
+              since: 1_000_000,
+              missingTeams: [],
+              forMissingTeam: false,
+              intro: false,
+              introEndsAt: null,
+            },
           },
         }}
         serverClockOffset={0}

@@ -80,7 +80,15 @@ describe('AdminBar', () => {
     const onResume = vi.fn()
     renderAdminBar(
       { onResume },
-      withMatch({ pause: { since: 1_000_000, missingTeams: [], forMissingTeam: false } }),
+      withMatch({
+        pause: {
+          since: 1_000_000,
+          missingTeams: [],
+          forMissingTeam: false,
+          intro: false,
+          introEndsAt: null,
+        },
+      }),
     )
 
     await user.click(screen.getByRole('button', { name: 'Fortsetzen' }))

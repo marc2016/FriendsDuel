@@ -3,5 +3,7 @@ package de.friendsduel.room;
 public enum PauseCause {
   ROOM_ADMIN,
   MISSING_TEAM,
-  RESTART
+  RESTART,
+  // The red carpet intro before the first round of an evening.
+  INTRO
 }

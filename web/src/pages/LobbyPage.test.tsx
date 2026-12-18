@@ -21,14 +21,37 @@ const room: RoomView = {
       id: 'RED',
       name: 'Rot',
       players: [
-        { nickname: 'Anna', admin: true, self: false, connected: true, avatar: ANY_AVATAR },
-        { nickname: 'Cleo', admin: false, self: false, connected: false, avatar: ANY_AVATAR },
+        {
+          bot: null,
+          nickname: 'Anna',
+          admin: true,
+          self: false,
+          connected: true,
+          avatar: ANY_AVATAR,
+        },
+        {
+          bot: null,
+          nickname: 'Cleo',
+          admin: false,
+          self: false,
+          connected: false,
+          avatar: ANY_AVATAR,
+        },
       ],
     },
     {
       id: 'BLUE',
       name: 'Blau',
-      players: [{ nickname: 'Ben', admin: false, self: true, connected: true, avatar: ANY_AVATAR }],
+      players: [
+        {
+          bot: null,
+          nickname: 'Ben',
+          admin: false,
+          self: true,
+          connected: true,
+          avatar: ANY_AVATAR,
+        },
+      ],
     },
   ],
 }
@@ -40,15 +63,36 @@ const roomSeenByItsAdmin: RoomView = {
       id: 'RED',
       name: 'Rot',
       players: [
-        { nickname: 'Anna', admin: true, self: true, connected: true, avatar: ANY_AVATAR },
-        { nickname: 'Cleo', admin: false, self: false, connected: false, avatar: ANY_AVATAR },
+        {
+          bot: null,
+          nickname: 'Anna',
+          admin: true,
+          self: true,
+          connected: true,
+          avatar: ANY_AVATAR,
+        },
+        {
+          bot: null,
+          nickname: 'Cleo',
+          admin: false,
+          self: false,
+          connected: false,
+          avatar: ANY_AVATAR,
+        },
       ],
     },
     {
       id: 'BLUE',
       name: 'Blau',
       players: [
-        { nickname: 'Ben', admin: false, self: false, connected: true, avatar: ANY_AVATAR },
+        {
+          bot: null,
+          nickname: 'Ben',
+          admin: false,
+          self: false,
+          connected: true,
+          avatar: ANY_AVATAR,
+        },
       ],
     },
   ],
@@ -61,14 +105,37 @@ const roleMovedOnFromTheViewerToBen: RoomView = {
       id: 'RED',
       name: 'Rot',
       players: [
-        { nickname: 'Anna', admin: false, self: true, connected: true, avatar: ANY_AVATAR },
-        { nickname: 'Cleo', admin: false, self: false, connected: false, avatar: ANY_AVATAR },
+        {
+          bot: null,
+          nickname: 'Anna',
+          admin: false,
+          self: true,
+          connected: true,
+          avatar: ANY_AVATAR,
+        },
+        {
+          bot: null,
+          nickname: 'Cleo',
+          admin: false,
+          self: false,
+          connected: false,
+          avatar: ANY_AVATAR,
+        },
       ],
     },
     {
       id: 'BLUE',
       name: 'Blau',
-      players: [{ nickname: 'Ben', admin: true, self: false, connected: true, avatar: ANY_AVATAR }],
+      players: [
+        {
+          bot: null,
+          nickname: 'Ben',
+          admin: true,
+          self: false,
+          connected: true,
+          avatar: ANY_AVATAR,
+        },
+      ],
     },
   ],
 }
@@ -77,6 +144,7 @@ const roomWithPlaylist: RoomView = {
   ...room,
   roundTypes: [
     {
+      botsCanPlay: false,
       id: 'testRound',
       name: 'Testrunde',
       defaultSettings: { points: 10 },
@@ -303,6 +371,7 @@ describe('LobbyPage', () => {
         ...roomWithPlaylist,
         roundTypes: [
           {
+            botsCanPlay: false,
             id: 'quizRound',
             name: 'Quizrunde',
             defaultSettings: {},

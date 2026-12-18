@@ -30,6 +30,8 @@ Ein Rundentyp implementiert `RoundType<S, R>` aus `de.friendsduel.round`. `S` is
 | `timeLimit(state)`                         | Läuft gerade ein Zeitlimit, wann hat es begonnen und wann endet es?                                   | Die 20 Sekunden ab dem Start, solange die Runde `Open` ist                                                                     |
 | `wakeUpAt(state)`                          | Wann will der Rundentyp als Nächstes von selbst weiterschalten? (optional)                            | nie                                                                                                                            |
 | `pointsOnceOver(state)`                    | Ist die Runde zu Ende, und wie viele Punkte bekommt jedes Team?                                       | Bei `Won` die Punkte für das Team des ersten Buzzers, bei `TimedOut` keine Punkte; solange `Open`, ist die Runde nicht zu Ende |
+| `botsCanPlay()`                            | Spielen Bots in diesem Rundentyp mit? (optional)                                                      | nein                                                                                                                           |
+| `botMove(state, bot, level)`               | Was tut dieser Bot als Nächstes, und wann? (optional, siehe [Bots](#bots))                            | nichts                                                                                                                         |
 
 Die mit „optional“ markierten Methoden haben in `RoundType` eine Vorgabe, die nichts tut; ein Rundentyp überschreibt nur, was er braucht. Die Vorgabe von `offered()` ist „ja“, die von `notOfferedReason()` „Wird gerade nicht angeboten.“.
 
@@ -210,6 +212,14 @@ Die Testrunde hat nichts zu verbergen: Wer zuerst gebuzzert hat, sehen alle in `
 ### Ende der Runde und Punkte
 
 Sobald `pointsOnceOver` Punkte liefert, ist die Runde zu Ende. Die Punkte gelten je Team und vor dem Multiplikator; ein Team, das fehlt, bekommt 0. Die Plattform nimmt sie mal den Multiplikator des Playlist-Eintrags in den Punktestand auf und legt die Rundenpause vor der nächsten Runde der Playlist ein oder zeigt nach der letzten das Ergebnis. Ereignisse, die eine beendete Runde noch erreichen, ändern den Punktestand nicht mehr. Die Testrunde liefert bei `Won` nur das Team des ersten Buzzers und bei `TimedOut` eine leere Zuordnung.
+
+### Bots
+
+Bots sind Spieler, die der Server spielt (siehe `docs/entwicklung.md`). Ein Rundentyp, der sie mitspielen lässt, antwortet mit `botsCanPlay()` „ja“ und nennt in `botMove(state, bot, level)` den nächsten Zug eines Bots als `BotMove(action, input, at)`: dieselbe Aktion und Eingabe, die ein Handy schicken würde, und den Zeitpunkt `at` in der [Zeit der Runde](#zeit-der-runde). Die Plattform fragt nach jeder Änderung des Raums für jeden Bot der Runde neu, stellt einen Zeitgeber auf `at` und fragt beim Ablauf noch einmal. Ist der Zug dann noch derselbe, fällig und erlaubt, führt sie ihn aus wie die Aktion eines Spielers, mit denselben Prüfungen; sonst verfällt er, und der nächste Zug gilt. Im angehaltenen Spiel handelt kein Bot.
+
+Der Zug muss deshalb allein aus dem Zustand folgen: Zufall zieht ein Rundentyp mit `BotDice.of(level, …)` aus dem, was den Moment kennzeichnet, etwa Bot, Frage und Beginn des Zeitlimits, nie aus `Random` ohne festen Startwert. `BotDice` kennt die Stärke: `hits()` trifft mit der Trefferquote der Stufe, `after(from, typical, latest)` wählt einen Zeitpunkt etwa `typical` nach `from`, bei einem schweren Bot früher, bei einem leichten später, und nie nach `latest`. Die Stufen selbst stehen in `BotLevel`. Ein Bot liest den ganzen Zustand, also auch die Lösung; wie oft er sie nutzt, bestimmt seine Stufe.
+
+Spielt ein Rundentyp keine Bots, lässt die Plattform sie in seinen Runden aus `RoundStart.teams` weg: Sie setzen die Runde aus, und der Rundentyp bemerkt sie nicht. Ein Team, das nur aus Bots besteht, ist in einer solchen Runde leer.
 
 ### Einhängen
 

@@ -45,7 +45,17 @@ public record Room(
   private static final Duration ABANDONMENT_LIMIT = Duration.ofHours(24);
   private static final List<String> BOT_NAMES =
       List.of(
-          "Byte", "Pixel", "Chip", "Turbo", "Bit", "Robo", "Gizmo", "Bolt", "Nano", "Volt", "Sprocket",
+          "Byte",
+          "Pixel",
+          "Chip",
+          "Turbo",
+          "Bit",
+          "Robo",
+          "Gizmo",
+          "Bolt",
+          "Nano",
+          "Volt",
+          "Sprocket",
           "Widget");
   // The red carpet intro: an opening, one arrival per player, and a closing.
   public static final Duration INTRO_OPENING = Duration.ofMillis(3_000);
@@ -450,7 +460,8 @@ public record Room(
   }
 
   private static RoundInput withTextTrimmed(RoundInput input) {
-    return new RoundInput(input.text() == null ? null : input.text().strip(), input.choice());
+    return new RoundInput(
+        input.text() == null ? null : input.text().strip(), input.choice(), input.durationMillis());
   }
 
   private static void requireAcceptableText(String text, int maxLength) {
@@ -597,6 +608,11 @@ public record Room(
     return phase() == RoomPhase.ROUND ? match.wakeUpAt() : Optional.empty();
   }
 
+  /** The signal of the round in server time; nothing while paused, when its time is not known. */
+  public Optional<Instant> roundSignal() {
+    return phase() == RoomPhase.ROUND && !isPaused() ? match.signalAt() : Optional.empty();
+  }
+
   public Optional<TimeLimit> roundTimeLimit() {
     return phase() == RoomPhase.ROUND ? match.timeLimit() : Optional.empty();
   }
@@ -707,8 +723,7 @@ public record Room(
   }
 
   private boolean everyConnectedPlayerIsReady() {
-    List<Player> connected =
-        players.stream().filter(Room::isConnectedHuman).toList();
+    List<Player> connected = players.stream().filter(Room::isConnectedHuman).toList();
     return !connected.isEmpty()
         && connected.stream().allMatch(player -> match.ready().contains(player.nickname()));
   }
@@ -930,8 +945,7 @@ public record Room(
         .filter(player -> match.takesPartInTheRound(player.nickname()))
         .flatMap(player ->
             match.round().botMove(player.nickname(), player.bot()).stream()
-                .map(move ->
-                    new BotTurn(player.nickname(), match.pauses().shifted(move.at()))))
+                .map(move -> new BotTurn(player.nickname(), match.pauses().shifted(move.at()))))
         .toList();
   }
 

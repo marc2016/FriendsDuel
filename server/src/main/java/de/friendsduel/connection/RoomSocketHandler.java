@@ -10,6 +10,7 @@ import de.friendsduel.protocol.Buzz;
 import de.friendsduel.protocol.ChangePassword;
 import de.friendsduel.protocol.ChangeTeam;
 import de.friendsduel.protocol.ClientMessage;
+import de.friendsduel.protocol.ClockSynced;
 import de.friendsduel.protocol.CloseOwnRoom;
 import de.friendsduel.protocol.CloseRoom;
 import de.friendsduel.protocol.CorrectScore;
@@ -60,7 +61,9 @@ import de.friendsduel.protocol.SiteSettingsView;
 import de.friendsduel.protocol.SkipRound;
 import de.friendsduel.protocol.StartMatch;
 import de.friendsduel.protocol.StartNextRound;
+import de.friendsduel.protocol.SwitchMusicQuiz;
 import de.friendsduel.protocol.SwitchTestRound;
+import de.friendsduel.protocol.SyncClock;
 import de.friendsduel.protocol.WatchRoom;
 import de.friendsduel.room.Avatar;
 import de.friendsduel.room.BotTurn;
@@ -343,7 +346,8 @@ class RoomSocketHandler extends TextWebSocketHandler {
                   room.withRoundActionBy(
                       requester,
                       actInRound.action(),
-                      new RoundInput(actInRound.text(), actInRound.choice()),
+                      new RoundInput(
+                          actInRound.text(), actInRound.choice(), actInRound.durationMillis()),
                       clock.instant()));
       case DeclareReady declareReady ->
           changeRoomOf(
@@ -454,9 +458,17 @@ class RoomSocketHandler extends TextWebSocketHandler {
         siteSettings.removeTmdbApiKey();
         replyWithSiteSettings(session);
       }
+      case SyncClock syncClock ->
+          participants.reply(
+              session, new ClockSynced(syncClock.deviceTime(), clock.instant().toEpochMilli()));
       case SwitchTestRound switchTestRound -> {
         siteAdmins.require(session);
         siteSettings.switchTestRound(switchTestRound.enabled());
+        replyWithSiteSettings(session);
+      }
+      case SwitchMusicQuiz switchMusicQuiz -> {
+        siteAdmins.require(session);
+        siteSettings.switchMusicQuiz(switchMusicQuiz.enabled());
         replyWithSiteSettings(session);
       }
       case ShowLeaderboard showLeaderboard -> {
@@ -509,7 +521,9 @@ class RoomSocketHandler extends TextWebSocketHandler {
     participants.reply(
         session,
         new SiteSettingsView(
-            siteSettings.tmdbApiKey().isPresent(), siteSettings.testRoundEnabled()));
+            siteSettings.tmdbApiKey().isPresent(),
+            siteSettings.testRoundEnabled(),
+            siteSettings.musicQuizEnabled()));
   }
 
   private void replyWithProfileOf(WebSocketSession session, Account account) {
@@ -692,8 +706,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
                   room.code(),
                   () ->
                       changeRoundIfDue(
-                          room.code(),
-                          due -> due.withBotMoveIfDue(turn.bot(), clock.instant())));
+                          room.code(), due -> due.withBotMoveIfDue(turn.bot(), clock.instant())));
             });
       }
     }

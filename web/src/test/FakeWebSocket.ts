@@ -8,6 +8,8 @@ export class FakeWebSocket extends EventTarget {
 
   readyState: number = FakeWebSocket.OPEN
   readonly sent: unknown[] = []
+  /** The clock syncs sent, apart from {@link sent}: they go out by themselves at any time. */
+  readonly clockSyncs: unknown[] = []
 
   constructor(readonly url: string) {
     super()
@@ -15,7 +17,12 @@ export class FakeWebSocket extends EventTarget {
   }
 
   send(data: string) {
-    this.sent.push(JSON.parse(data))
+    const message = JSON.parse(data) as { type: string }
+    if (message.type === 'syncClock') {
+      this.clockSyncs.push(message)
+    } else {
+      this.sent.push(message)
+    }
   }
 
   close() {

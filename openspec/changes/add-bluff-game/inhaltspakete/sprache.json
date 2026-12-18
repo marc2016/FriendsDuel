@@ -1,0 +1,2202 @@
+{
+  "pack": "sprache",
+  "name": "Wörter & Sprache",
+  "language": "de",
+  "reviewed": true,
+  "questions": [
+    {
+      "id": "bl-sp-0001",
+      "question": "Was ist ein „Pömpel“?",
+      "answer": "Saugglocke",
+      "variants": [
+        "Pümpel",
+        "Abflussreiniger",
+        "Gummisauger",
+        "Abflusspömpel"
+      ],
+      "decoys": [
+        "Bierkrug",
+        "Ofenhaken",
+        "Seemannsknoten",
+        "Kinderkreisel",
+        "Kartoffelstampfer"
+      ],
+      "source": "Duden online",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-sp-0002",
+      "question": "Wie nennt man in der Typografie einen Buchstaben, der versehentlich aus einer anderen Schrift stammt?",
+      "answer": "Zwiebelfisch",
+      "variants": [
+        "Zwiebelfische"
+      ],
+      "decoys": [
+        "Druckfloh",
+        "Setzerlaus",
+        "Bleiwurm",
+        "Letternkäfer"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-sp-0003",
+      "question": "Wie nennt man in der Typografie die erste Zeile eines Absatzes, die allein am Ende einer Seite steht?",
+      "answer": "Schusterjunge",
+      "variants": [
+        "Schusterjungen"
+      ],
+      "decoys": [
+        "Setzerkind",
+        "Fußläufer",
+        "Bodensatz",
+        "Kellerzeile"
+      ],
+      "source": "Wikipedia: Hurenkind und Schusterjunge",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-sp-0004",
+      "question": "Was ist ein „Hagestolz“?",
+      "answer": "alter Junggeselle",
+      "variants": [
+        "Junggeselle",
+        "eingefleischter Junggeselle",
+        "Hagestolze"
+      ],
+      "decoys": [
+        "hochnäsiger Ritter",
+        "Ziegenbock",
+        "stolzer Hahn",
+        "Grenzstein"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-sp-0005",
+      "question": "Was war eine „Kemenate“ auf einer Burg?",
+      "answer": "beheizbarer Raum",
+      "variants": [
+        "heizbarer Raum",
+        "Frauengemach",
+        "Kaminzimmer",
+        "Damengemach",
+        "beheizbares Zimmer"
+      ],
+      "decoys": [
+        "Waffenkammer",
+        "Burgverlies",
+        "Pferdestall",
+        "Wachturm"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-sp-0006",
+      "question": "Was ist „Labskaus“?",
+      "answer": "Seemannsgericht",
+      "variants": [
+        "Eintopf",
+        "Seemannsessen",
+        "Matrosenessen",
+        "Pökelfleischgericht"
+      ],
+      "decoys": [
+        "Schiffstau",
+        "Hafenkneipe",
+        "Kartenspiel",
+        "Fischernetz"
+      ],
+      "source": "Duden online",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-sp-0007",
+      "question": "Was ist „Muckefuck“?",
+      "answer": "Kaffee-Ersatz",
+      "variants": [
+        "Malzkaffee",
+        "Ersatzkaffee",
+        "Getreidekaffee",
+        "Zichorienkaffee"
+      ],
+      "decoys": [
+        "Mückenspray",
+        "Kartenspiel",
+        "Kinderreim",
+        "Schnupftabak"
+      ],
+      "source": "Duden online",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-sp-0008",
+      "question": "Was bedeutet „Kladderadatsch“?",
+      "answer": "Durcheinander",
+      "variants": [
+        "Zusammenbruch",
+        "Chaos",
+        "Wirrwarr",
+        "Krach"
+      ],
+      "decoys": [
+        "Schmuddelwetter",
+        "Klatschbase",
+        "Kartoffelbrei",
+        "Plappermaul"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-sp-0009",
+      "question": "Was ist ein „Plumeau“?",
+      "answer": "Federbett",
+      "variants": [
+        "Bettdecke",
+        "Daunendecke",
+        "Oberbett",
+        "Federdecke",
+        "Plümo"
+      ],
+      "decoys": [
+        "Federhut",
+        "Bleistift",
+        "Pflaumenkuchen",
+        "Staubwedel"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-sp-0010",
+      "question": "Was ist ein „Paraplü“?",
+      "answer": "Regenschirm",
+      "variants": [
+        "Schirm",
+        "Parapluie"
+      ],
+      "decoys": [
+        "Sonnensegel",
+        "Federhut",
+        "Spazierstock",
+        "Sonnenhut"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-sp-0011",
+      "question": "Was ist ein „Vertiko“?",
+      "answer": "Zierschrank",
+      "variants": [
+        "Schrank",
+        "Aufsatzschrank",
+        "kleiner Schrank"
+      ],
+      "decoys": [
+        "Schwindelanfall",
+        "Treppenhaus",
+        "Spazierstock",
+        "Weinglas"
+      ],
+      "source": "Duden online",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "bl-sp-0012",
+      "question": "Was ist eine „Lorgnette“?",
+      "answer": "Stielbrille",
+      "variants": [
+        "Brille",
+        "Lorgnon",
+        "Brille mit Stiel"
+      ],
+      "decoys": [
+        "Haarspange",
+        "Puderdose",
+        "Fächer",
+        "Taschenuhr"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-sp-0013",
+      "question": "Was ist eine „Pantine“?",
+      "answer": "Holzpantoffel",
+      "variants": [
+        "Holzschuh",
+        "Pantoffel",
+        "Klotzpantine"
+      ],
+      "decoys": [
+        "Pfannkuchen",
+        "Weste",
+        "Dienstmagd",
+        "Mehlspeise"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-sp-0014",
+      "question": "Wie heißt der Raum über der Theaterbühne, in den Kulissen hochgezogen werden?",
+      "answer": "Schnürboden",
+      "variants": [],
+      "decoys": [
+        "Himmelsloft",
+        "Zugboden",
+        "Kulissenhimmel",
+        "Seilkammer"
+      ],
+      "source": "Duden online",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "bl-sp-0015",
+      "question": "Was ist ein „Fiaker“ in Wien?",
+      "answer": "Pferdekutsche",
+      "variants": [
+        "Kutsche",
+        "Pferdedroschke",
+        "Droschke",
+        "Kutscher"
+      ],
+      "decoys": [
+        "Kaffeehauskellner",
+        "Mehlspeise",
+        "Straßenbahn",
+        "Weinlokal"
+      ],
+      "source": "Duden online",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-sp-0016",
+      "question": "Was ist eine „Schmonzette“?",
+      "answer": "kitschiges Werk",
+      "variants": [
+        "Kitsch",
+        "Schnulze",
+        "Kitschroman",
+        "seichtes Werk",
+        "Kitschfilm"
+      ],
+      "decoys": [
+        "Gebäck",
+        "Schmeichelei",
+        "Dorfklatsch",
+        "Haarnetz"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-sp-0017",
+      "question": "Was ist eine „Kaschemme“?",
+      "answer": "verrufene Kneipe",
+      "variants": [
+        "Kneipe",
+        "Spelunke",
+        "Lokal",
+        "Gaststätte"
+      ],
+      "decoys": [
+        "Handtasche",
+        "Kaschmirschal",
+        "Schmuckkästchen",
+        "Kammerzofe"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-sp-0018",
+      "question": "Was ist ein „Gschaftlhuber“?",
+      "answer": "Wichtigtuer",
+      "variants": [
+        "Angeber",
+        "Wichtigmacher"
+      ],
+      "decoys": [
+        "Ladenbesitzer",
+        "Bergbauer",
+        "Gemeindediener",
+        "Viehhändler"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-sp-0019",
+      "question": "Was ist ein „Hallodri“?",
+      "answer": "leichtsinniger Mensch",
+      "variants": [
+        "Leichtfuß",
+        "Schlawiner",
+        "Filou",
+        "Luftikus",
+        "Windhund",
+        "Leichtsinniger"
+      ],
+      "decoys": [
+        "Almhütte",
+        "Jodler",
+        "Kuhglocke",
+        "Rufhorn"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-sp-0020",
+      "question": "Wie nennt Werner in den Comics von Brösel sein Bier?",
+      "answer": "Bölkstoff",
+      "variants": [],
+      "decoys": [
+        "Hopfenblut",
+        "Gerstensaft",
+        "Kalter Hund",
+        "Flüssigbrot"
+      ],
+      "source": "Werner-Comics von Brösel",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-sp-0021",
+      "question": "Was ist ein „Fleischpflanzerl“ in Bayern?",
+      "answer": "Frikadelle",
+      "variants": [
+        "Bulette",
+        "Fleischküchle",
+        "Fleischklops",
+        "Hackfleischbällchen",
+        "Fleischlaberl",
+        "Fleischküchlein"
+      ],
+      "decoys": [
+        "Weißwurst",
+        "Topfpflanze",
+        "Leberkäse",
+        "Schweinshaxe"
+      ],
+      "source": "Duden online",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-sp-0022",
+      "question": "Was ist ein „Paradeiser“ in Österreich?",
+      "answer": "Tomate",
+      "variants": [
+        "Tomaten"
+      ],
+      "decoys": [
+        "Apfel",
+        "Paprika",
+        "Kirsche",
+        "Granatapfel"
+      ],
+      "source": "Österreichisches Wörterbuch",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-sp-0023",
+      "question": "Was ist „Karfiol“ in Österreich?",
+      "answer": "Blumenkohl",
+      "variants": [],
+      "decoys": [
+        "Rotkohl",
+        "Rosenkohl",
+        "Wirsing",
+        "Spargel"
+      ],
+      "source": "Österreichisches Wörterbuch",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-sp-0024",
+      "question": "Was sind „Ribiseln“ in Österreich?",
+      "answer": "Johannisbeeren",
+      "variants": [
+        "Johannisbeere"
+      ],
+      "decoys": [
+        "Stachelbeeren",
+        "Rosinen",
+        "Preiselbeeren",
+        "Holunderbeeren"
+      ],
+      "source": "Österreichisches Wörterbuch",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-sp-0025",
+      "question": "Was ist „Kren“?",
+      "answer": "Meerrettich",
+      "variants": [],
+      "decoys": [
+        "Schnittlauch",
+        "Senf",
+        "Knoblauch",
+        "Kümmel"
+      ],
+      "source": "Duden online",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-sp-0026",
+      "question": "Was sind „Fisolen“ in Österreich?",
+      "answer": "grüne Bohnen",
+      "variants": [
+        "Bohnen",
+        "Brechbohnen",
+        "Gartenbohnen",
+        "Fisole"
+      ],
+      "decoys": [
+        "Erbsen",
+        "Linsen",
+        "Sardinen",
+        "Pilze"
+      ],
+      "source": "Österreichisches Wörterbuch",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-sp-0027",
+      "question": "Was ist „Kukuruz“?",
+      "answer": "Mais",
+      "variants": [
+        "Maiskolben"
+      ],
+      "decoys": [
+        "Kürbis",
+        "Hirse",
+        "Buchweizen",
+        "Kohlrabi"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-sp-0028",
+      "question": "Was ist „Powidl“?",
+      "answer": "Pflaumenmus",
+      "variants": [
+        "Zwetschgenmus",
+        "Zwetschkenmus",
+        "Pflaumenmarmelade"
+      ],
+      "decoys": [
+        "Mohnfüllung",
+        "Schweineschmalz",
+        "Kartoffelteig",
+        "Quark"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-sp-0029",
+      "question": "Was ist „Schnürlregen“ in Salzburg?",
+      "answer": "Dauerregen",
+      "variants": [
+        "Landregen",
+        "gleichmäßiger Regen"
+      ],
+      "decoys": [
+        "Gewitter",
+        "Hagel",
+        "Graupel",
+        "Sturzflut"
+      ],
+      "source": "Österreichisches Wörterbuch",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-sp-0030",
+      "question": "Was ist ein „Gspusi“?",
+      "answer": "Liebschaft",
+      "variants": [
+        "Affäre",
+        "Liebelei",
+        "Techtelmechtel",
+        "Liebhaber",
+        "Geliebte"
+      ],
+      "decoys": [
+        "Schmutzfleck",
+        "Hefezopf",
+        "Dorffest",
+        "Taschentuch"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-sp-0031",
+      "question": "Was ist ein „Beisl“ in Wien?",
+      "answer": "Kneipe",
+      "variants": [
+        "Wirtshaus",
+        "Gaststätte",
+        "Lokal",
+        "Beisel",
+        "Gasthaus"
+      ],
+      "decoys": [
+        "Werkzeug",
+        "Brotmesser",
+        "Zugpferd",
+        "Bienenstock"
+      ],
+      "source": "Österreichisches Wörterbuch",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-sp-0032",
+      "question": "Was ist in der Schweiz das „Znüni“?",
+      "answer": "Vormittagsimbiss",
+      "variants": [
+        "Zwischenmahlzeit",
+        "Pausenbrot",
+        "Imbiss",
+        "zweites Frühstück",
+        "Vormittagspause"
+      ],
+      "decoys": [
+        "Kirchenglocke",
+        "Mittagsschlaf",
+        "Neujahrsfest",
+        "Kegelspiel"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-sp-0033",
+      "question": "Was ist ein „Trottinett“ in der Schweiz?",
+      "answer": "Tretroller",
+      "variants": [
+        "Roller",
+        "Kickboard",
+        "Scooter"
+      ],
+      "decoys": [
+        "Spazierstock",
+        "Pferdetrab",
+        "Kinderwagen",
+        "Puppenhaus"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-sp-0034",
+      "question": "Was ist ein „Natel“ in der Schweiz?",
+      "answer": "Handy",
+      "variants": [
+        "Mobiltelefon",
+        "Smartphone",
+        "Handys"
+      ],
+      "decoys": [
+        "Briefkasten",
+        "Nachttisch",
+        "Nadelkissen",
+        "Bahnticket"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-sp-0035",
+      "question": "Was ist ein „Pöstler“ in der Schweiz?",
+      "answer": "Briefträger",
+      "variants": [
+        "Postbote",
+        "Zusteller",
+        "Postler"
+      ],
+      "decoys": [
+        "Plakatkleber",
+        "Wachmann",
+        "Pfosten",
+        "Zaunbauer"
+      ],
+      "source": "Duden online",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-sp-0036",
+      "question": "Was sind „Finken“ in der Schweiz, wenn man sie anzieht?",
+      "answer": "Hausschuhe",
+      "variants": [
+        "Pantoffeln",
+        "Finkli",
+        "Hausschuh"
+      ],
+      "decoys": [
+        "Fausthandschuhe",
+        "Fingerhüte",
+        "Wollmützen",
+        "Socken"
+      ],
+      "source": "Duden online",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "bl-sp-0037",
+      "question": "Was ist ein „Nastuch“ in der Schweiz?",
+      "answer": "Taschentuch",
+      "variants": [
+        "Schnupftuch",
+        "Nasentuch"
+      ],
+      "decoys": [
+        "Halstuch",
+        "Tischtuch",
+        "Nasenspray",
+        "Nachthemd"
+      ],
+      "source": "Duden online",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-sp-0038",
+      "question": "Was ist der „Estrich“ in der Schweiz?",
+      "answer": "Dachboden",
+      "variants": [
+        "Speicher",
+        "Dachstock",
+        "Estrichboden"
+      ],
+      "decoys": [
+        "Kellerraum",
+        "Terrasse",
+        "Gartenschuppen",
+        "Treppenhaus"
+      ],
+      "source": "Duden online",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "bl-sp-0039",
+      "question": "Was ist ein „Feudel“ in Norddeutschland?",
+      "answer": "Putzlappen",
+      "variants": [
+        "Wischlappen",
+        "Aufnehmer",
+        "Lappen",
+        "Bodentuch",
+        "Scheuertuch"
+      ],
+      "decoys": [
+        "Federbett",
+        "Fischernetz",
+        "Kaffeekanne",
+        "Holzschuh"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-sp-0040",
+      "question": "Was ist „Klönschnack“?",
+      "answer": "Plauderei",
+      "variants": [
+        "Plausch",
+        "Schwatz",
+        "Gespräch",
+        "Unterhaltung"
+      ],
+      "decoys": [
+        "Fischsuppe",
+        "Kartenspiel",
+        "Schnaps",
+        "Muschelsorte"
+      ],
+      "source": "Duden online",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-sp-0041",
+      "question": "Was ist eine „Buddel“?",
+      "answer": "Flasche",
+      "variants": [
+        "Pulle"
+      ],
+      "decoys": [
+        "Schaufel",
+        "Sandburg",
+        "Bratwurst",
+        "Fischkiste"
+      ],
+      "source": "Duden online",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-sp-0042",
+      "question": "Was sind „Plünnen“?",
+      "answer": "Kleider",
+      "variants": [
+        "Klamotten",
+        "Kleidung",
+        "Lumpen",
+        "Sachen",
+        "Kleidungsstücke"
+      ],
+      "decoys": [
+        "Pflaumen",
+        "Pfannkuchen",
+        "Ruderboote",
+        "Plätzchen"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-sp-0043",
+      "question": "Wie heißt das Endstück eines Brotlaibs in Hamburg?",
+      "answer": "Knust",
+      "variants": [
+        "Knuust",
+        "Knüstchen"
+      ],
+      "decoys": [
+        "Knubbel",
+        "Krüstel",
+        "Bödchen",
+        "Stupp"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-sp-0044",
+      "question": "Wie heißt das Endstück eines Brotlaibs in Sachsen?",
+      "answer": "Ränftl",
+      "variants": [
+        "Ranft",
+        "Ränft",
+        "Ränftel"
+      ],
+      "decoys": [
+        "Knippchen",
+        "Krustl",
+        "Bröckl",
+        "Anschnittl"
+      ],
+      "source": "Duden online (Ranft)",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "bl-sp-0045",
+      "question": "Was ist ein „Kaventsmann“?",
+      "answer": "Riesenwelle",
+      "variants": [
+        "Prachtexemplar",
+        "Brecher",
+        "Monsterwelle",
+        "großes Exemplar",
+        "Riesending"
+      ],
+      "decoys": [
+        "Hafenmeister",
+        "Kapitänsmütze",
+        "Schiffskoch",
+        "Fischerboot"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-sp-0046",
+      "question": "Wer ist der „Klabautermann“?",
+      "answer": "Schiffskobold",
+      "variants": [
+        "Kobold",
+        "Schiffsgeist",
+        "Klabauter"
+      ],
+      "decoys": [
+        "Leuchtturmwärter",
+        "Rettungsring",
+        "Seeräuber",
+        "Steuermann"
+      ],
+      "source": "Duden online",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-sp-0047",
+      "question": "Wie heißt die Küche auf einem Schiff?",
+      "answer": "Kombüse",
+      "variants": [
+        "Kombuse"
+      ],
+      "decoys": [
+        "Kajüte",
+        "Bilge",
+        "Plicht",
+        "Luke"
+      ],
+      "source": "Duden online",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-sp-0048",
+      "question": "Wie heißt der Eimer in der Seemannssprache?",
+      "answer": "Pütz",
+      "variants": [
+        "Pütze"
+      ],
+      "decoys": [
+        "Kumme",
+        "Pott",
+        "Bake",
+        "Tonne"
+      ],
+      "source": "Duden online",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "bl-sp-0049",
+      "question": "Wie nennt man auf See die sichtbare Horizontlinie?",
+      "answer": "Kimm",
+      "variants": [
+        "Kimme"
+      ],
+      "decoys": [
+        "Kante",
+        "Strich",
+        "Saum",
+        "Lot"
+      ],
+      "source": "Duden online",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "bl-sp-0050",
+      "question": "Wie nennt man an Bord die halbstündlichen Schläge der Schiffsglocke?",
+      "answer": "Glasen",
+      "variants": [
+        "Glasenschlagen"
+      ],
+      "decoys": [
+        "Klinken",
+        "Wachen",
+        "Bimmeln",
+        "Gongen"
+      ],
+      "source": "Duden online",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "bl-sp-0051",
+      "question": "Mit welchem Wort beginnen in vielen Bundesländern die Funkrufnamen der Feuerwehr?",
+      "answer": "Florian",
+      "variants": [],
+      "decoys": [
+        "Agnes",
+        "Löwe",
+        "Phönix",
+        "Drache"
+      ],
+      "source": "Wikipedia: Funkrufname",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-sp-0052",
+      "question": "Was bedeutet das @-Zeichen auf Tschechisch wörtlich?",
+      "answer": "Rollmops",
+      "variants": [
+        "Rollmöpse"
+      ],
+      "decoys": [
+        "Schnecke",
+        "Affenschwanz",
+        "Kringel",
+        "Ohr"
+      ],
+      "source": "Wikipedia: At-Zeichen",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-sp-0053",
+      "question": "Was bedeutet der russische Spitzname für das @-Zeichen wörtlich?",
+      "answer": "Hündchen",
+      "variants": [
+        "Hund",
+        "Hundchen"
+      ],
+      "decoys": [
+        "Ohr",
+        "Kringel",
+        "Mäuschen",
+        "Igel"
+      ],
+      "source": "Wikipedia: At-Zeichen",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-sp-0054",
+      "question": "Was bedeutet der italienische Name für das @-Zeichen wörtlich?",
+      "answer": "Schnecke",
+      "variants": [
+        "Schneckchen"
+      ],
+      "decoys": [
+        "Brezel",
+        "Locke",
+        "Spirale",
+        "Wirbel"
+      ],
+      "source": "Wikipedia: At-Zeichen",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-sp-0055",
+      "question": "Was bedeutet der niederländische Name für das @-Zeichen wörtlich?",
+      "answer": "Affenschwänzchen",
+      "variants": [
+        "Affenschwanz",
+        "Affenschwänzlein"
+      ],
+      "decoys": [
+        "Rattenschwanz",
+        "Schweinchen",
+        "Schnörkel",
+        "Ohrwurm"
+      ],
+      "source": "Wikipedia: At-Zeichen",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "bl-sp-0056",
+      "question": "Was bedeutet der hebräische Name für das @-Zeichen wörtlich?",
+      "answer": "Strudel",
+      "variants": [
+        "Apfelstrudel"
+      ],
+      "decoys": [
+        "Brezel",
+        "Schnecke",
+        "Spirale",
+        "Kringel"
+      ],
+      "source": "Wikipedia: At-Zeichen",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "bl-sp-0057",
+      "question": "Was bedeutet der dänische Name für das @-Zeichen wörtlich?",
+      "answer": "Rüssel-A",
+      "variants": [
+        "Rüssel",
+        "Elefantenrüssel",
+        "Snabel-a"
+      ],
+      "decoys": [
+        "Haken-A",
+        "Ohr-A",
+        "Ring-A",
+        "Schleifen-A"
+      ],
+      "source": "Wikipedia: At-Zeichen",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "bl-sp-0058",
+      "question": "Wie heißt das Satzzeichen ‽, eine Mischung aus Frage- und Ausrufezeichen?",
+      "answer": "Interrobang",
+      "variants": [
+        "Interabang"
+      ],
+      "decoys": [
+        "Fragerufzeichen",
+        "Exklamatorium",
+        "Quästionsstrich",
+        "Doppelhaken"
+      ],
+      "source": "Wikipedia: Interrobang",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "bl-sp-0059",
+      "question": "Wie heißt das Zeichen ¶ auf Deutsch?",
+      "answer": "Absatzzeichen",
+      "variants": [
+        "Alineazeichen",
+        "Pilcrow",
+        "Absatzmarke"
+      ],
+      "decoys": [
+        "Fahnenzeichen",
+        "Notenhals",
+        "Blindzeichen",
+        "Kopfmarke"
+      ],
+      "source": "Wikipedia: Absatzzeichen",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "bl-sp-0060",
+      "question": "Was bedeutete das französische „capot“, von dem „kaputt“ kommt, im Kartenspiel?",
+      "answer": "ohne Stich",
+      "variants": [
+        "stichlos",
+        "keinen Stich",
+        "keinen Stich gemacht"
+      ],
+      "decoys": [
+        "Trumpf",
+        "Joker",
+        "letzte Karte",
+        "gemischt"
+      ],
+      "source": "Kluge, Etymologisches Wörterbuch",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "bl-sp-0061",
+      "question": "Aus welcher Sprache stammt das Wort „Tollpatsch“?",
+      "answer": "Ungarisch",
+      "variants": [
+        "ungarischen",
+        "aus dem Ungarischen"
+      ],
+      "decoys": [
+        "Polnisch",
+        "Tschechisch",
+        "Jiddisch",
+        "Niederländisch"
+      ],
+      "source": "Kluge, Etymologisches Wörterbuch",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-sp-0062",
+      "question": "Was bedeutete das ungarische „talpas“, aus dem „Tollpatsch“ wurde?",
+      "answer": "Fußsoldat",
+      "variants": [
+        "Infanterist",
+        "breitfüßig",
+        "Plattfuß",
+        "Fußvolk"
+      ],
+      "decoys": [
+        "Bauerntölpel",
+        "Tanzbär",
+        "Holzfäller",
+        "Trunkenbold"
+      ],
+      "source": "Kluge, Etymologisches Wörterbuch",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "bl-sp-0063",
+      "question": "Nach welchem ungarischen Ort ist die „Kutsche“ benannt?",
+      "answer": "Kocs",
+      "variants": [
+        "Kotsch"
+      ],
+      "decoys": [
+        "Pécs",
+        "Győr",
+        "Tokaj",
+        "Eger"
+      ],
+      "source": "Kluge, Etymologisches Wörterbuch",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "bl-sp-0064",
+      "question": "Aus welcher Sprache stammt das deutsche Wort „Grenze“?",
+      "answer": "Polnisch",
+      "variants": [
+        "Altpolnisch",
+        "slawisch",
+        "aus dem Polnischen"
+      ],
+      "decoys": [
+        "Lateinisch",
+        "Französisch",
+        "Ungarisch",
+        "Gotisch"
+      ],
+      "source": "Kluge, Etymologisches Wörterbuch",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-sp-0065",
+      "question": "Was bedeutet das tschechische „robota“, von dem der „Roboter“ kommt?",
+      "answer": "Fronarbeit",
+      "variants": [
+        "Frondienst",
+        "Arbeit",
+        "Knechtschaft"
+      ],
+      "decoys": [
+        "Blechmann",
+        "Maschine",
+        "Uhrwerk",
+        "Gehorsam"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-sp-0066",
+      "question": "Aus welcher Sprache stammt die „Hängematte“ ursprünglich?",
+      "answer": "Taíno",
+      "variants": [
+        "karibisch",
+        "Arawak",
+        "Indianersprache"
+      ],
+      "decoys": [
+        "Suaheli",
+        "Portugiesisch",
+        "Malaiisch",
+        "Hawaiianisch"
+      ],
+      "source": "Kluge, Etymologisches Wörterbuch",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "bl-sp-0067",
+      "question": "Aus welcher Sprache stammt das Wort „Kaff“?",
+      "answer": "Romani",
+      "variants": [
+        "Romanes",
+        "Romanes-Sprache",
+        "Sprache der Roma"
+      ],
+      "decoys": [
+        "Jiddisch",
+        "Plattdeutsch",
+        "Ungarisch",
+        "Türkisch"
+      ],
+      "source": "Kluge, Etymologisches Wörterbuch",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "bl-sp-0068",
+      "question": "Was bedeutet das jiddische Wort, von dem „Ganove“ stammt?",
+      "answer": "Dieb",
+      "variants": [
+        "Räuber",
+        "Gauner"
+      ],
+      "decoys": [
+        "Lügner",
+        "Bettler",
+        "Händler",
+        "Spieler"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-sp-0069",
+      "question": "„Tohuwabohu“ kommt aus der Bibel. Was beschreibt es dort?",
+      "answer": "wüst und leer",
+      "variants": [
+        "wüste und leere Erde",
+        "Wüste und Leere",
+        "Urchaos",
+        "Chaos"
+      ],
+      "decoys": [
+        "Turmbau zu Babel",
+        "Garten Eden",
+        "Auszug aus Ägypten",
+        "Jakobsleiter"
+      ],
+      "source": "Duden online; 1. Mose 1,2",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-sp-0070",
+      "question": "Nach welcher französischen Stadt ist der Stoff „Denim“ benannt?",
+      "answer": "Nîmes",
+      "variants": [],
+      "decoys": [
+        "Lyon",
+        "Marseille",
+        "Lille",
+        "Dijon"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-sp-0071",
+      "question": "Nach welcher Stadt sind „Jeans“ benannt?",
+      "answer": "Genua",
+      "variants": [
+        "Genova",
+        "Gênes"
+      ],
+      "decoys": [
+        "Neapel",
+        "Jena",
+        "Gent",
+        "Turin"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-sp-0072",
+      "question": "Nach dem französischen Finanzminister Étienne de ___ ist der Schattenriss benannt.",
+      "answer": "Silhouette",
+      "variants": [],
+      "decoys": [
+        "Montgolfier",
+        "Pompadour",
+        "Necker",
+        "Colbert"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-sp-0073",
+      "question": "Welchen Beruf hatte Charles Boycott, nach dem der Boykott benannt ist?",
+      "answer": "Gutsverwalter",
+      "variants": [
+        "Verwalter",
+        "Landverwalter",
+        "Güterverwalter"
+      ],
+      "decoys": [
+        "Hafenarbeiter",
+        "Bischof",
+        "Zollbeamter",
+        "Bankier"
+      ],
+      "source": "Wikipedia: Charles Boycott",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "bl-sp-0074",
+      "question": "Nach wem ist das Saxophon benannt?",
+      "answer": "Adolphe Sax",
+      "variants": [
+        "Sax",
+        "Adolf Sax",
+        "seinem Erfinder"
+      ],
+      "decoys": [
+        "Sachsen",
+        "Saxo Grammaticus",
+        "einem Felsen",
+        "Sankt Saxo"
+      ],
+      "source": "Duden online",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-sp-0075",
+      "question": "Nach welchem Architekten ist die „Mansarde“ benannt?",
+      "answer": "François Mansart",
+      "variants": [
+        "Mansart",
+        "Mansard"
+      ],
+      "decoys": [
+        "Charles Garnier",
+        "Pierre Lescot",
+        "Louis Le Vau",
+        "Jacques Mansel"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-sp-0076",
+      "question": "Wie heißt ein Ehepartner des Schwagers oder der Schwägerin?",
+      "answer": "Schwippschwager",
+      "variants": [
+        "Schwippschwägerin"
+      ],
+      "decoys": [
+        "Trauschwager",
+        "Beischwager",
+        "Halbschwager",
+        "Querschwager"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-sp-0077",
+      "question": "Was ist „Bohei“?",
+      "answer": "Aufhebens",
+      "variants": [
+        "Getue",
+        "Theater",
+        "Wirbel",
+        "Tamtam",
+        "Trara"
+      ],
+      "decoys": [
+        "Schnaps",
+        "Hustensaft",
+        "Tanz",
+        "Fischbrötchen"
+      ],
+      "source": "Duden online",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-sp-0078",
+      "question": "Was ist „Mumpitz“?",
+      "answer": "Unsinn",
+      "variants": [
+        "Quatsch",
+        "Blödsinn",
+        "Unfug"
+      ],
+      "decoys": [
+        "Kinderkrankheit",
+        "Puppentheater",
+        "Mehlspeise",
+        "Zahnpasta"
+      ],
+      "source": "Duden online",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-sp-0079",
+      "question": "Was ist ein „Tingeltangel“?",
+      "answer": "billiges Tanzlokal",
+      "variants": [
+        "Varieté",
+        "Vergnügungslokal",
+        "Tanzlokal",
+        "Amüsierlokal"
+      ],
+      "decoys": [
+        "Glockenspiel",
+        "Kinderkarussell",
+        "Straßenbahn",
+        "Lebkuchen"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-sp-0080",
+      "question": "Was sind „Fisimatenten“?",
+      "answer": "Ausflüchte",
+      "variants": [
+        "Ausflucht",
+        "Unsinn",
+        "Faxen",
+        "Flausen",
+        "Umstände"
+      ],
+      "decoys": [
+        "Pfefferminzbonbons",
+        "Uhrketten",
+        "Federhüte",
+        "Kartenspiele"
+      ],
+      "source": "Duden online",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-sp-0081",
+      "question": "Was ist „Kohldampf“?",
+      "answer": "Hunger",
+      "variants": [
+        "großer Hunger",
+        "Heißhunger"
+      ],
+      "decoys": [
+        "Blähungen",
+        "Kochdunst",
+        "Kohlsuppe",
+        "Schnaps"
+      ],
+      "source": "Duden online",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-sp-0082",
+      "question": "Was ist ein „Ohrenbläser“?",
+      "answer": "Zuträger",
+      "variants": [
+        "Einflüsterer",
+        "Verleumder",
+        "Hetzer",
+        "Intrigant"
+      ],
+      "decoys": [
+        "Kaminwind",
+        "Trompeter",
+        "Haartrockner",
+        "Lockvogel"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-sp-0083",
+      "question": "Was ist ein „Kotau“?",
+      "answer": "Verbeugung",
+      "variants": [
+        "tiefe Verbeugung",
+        "Unterwerfung",
+        "Kniefall",
+        "Demutsgeste"
+      ],
+      "decoys": [
+        "Seemannsknoten",
+        "Kampfschrei",
+        "Teezeremonie",
+        "Fischerboot"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-sp-0084",
+      "question": "Was ist „Larifari“?",
+      "answer": "Geschwätz",
+      "variants": [
+        "Unsinn",
+        "Gerede",
+        "Quatsch",
+        "Blabla"
+      ],
+      "decoys": [
+        "Kinderlied",
+        "Kartenspiel",
+        "Seiltanz",
+        "Weinsorte"
+      ],
+      "source": "Duden online",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-sp-0085",
+      "question": "Was ist eine „Gardinenpredigt“?",
+      "answer": "Strafpredigt",
+      "variants": [
+        "Standpauke",
+        "Moralpredigt",
+        "Schimpftirade",
+        "Rüffel"
+      ],
+      "decoys": [
+        "Hochzeitsrede",
+        "Fensterputzaktion",
+        "Abendandacht",
+        "Theaterprolog"
+      ],
+      "source": "Duden online",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-sp-0086",
+      "question": "Was ist ein „Gernegroß“?",
+      "answer": "Angeber",
+      "variants": [
+        "Wichtigtuer",
+        "Prahlhans",
+        "Aufschneider"
+      ],
+      "decoys": [
+        "Riese",
+        "Kinderspiel",
+        "Wachstumsschub",
+        "Turmbau"
+      ],
+      "source": "Duden online",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-sp-0087",
+      "question": "Wie nennt man die krankhafte Angst vor der Zahl 13?",
+      "answer": "Triskaidekaphobie",
+      "variants": [],
+      "decoys": [
+        "Dekatriaphobie",
+        "Tredezimphobie",
+        "Numerophobie",
+        "Akrodekaphobie"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-sp-0088",
+      "question": "Wie nennt man die Angst vor Clowns?",
+      "answer": "Coulrophobie",
+      "variants": [
+        "Koulrophobie"
+      ],
+      "decoys": [
+        "Pagliaphobie",
+        "Harlekinophobie",
+        "Mimophobie",
+        "Klaunophobie"
+      ],
+      "source": "Wikipedia: Coulrophobie",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-sp-0089",
+      "question": "Wie nennt man eine Redefigur wie „weißer Schimmel“?",
+      "answer": "Pleonasmus",
+      "variants": [
+        "Tautologie",
+        "Doppelmoppel"
+      ],
+      "decoys": [
+        "Hyperbel",
+        "Chiasmus",
+        "Zeugma",
+        "Litotes"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-sp-0090",
+      "question": "Wie nennt man eine Verbindung von Gegensätzen wie „bittersüß“?",
+      "answer": "Oxymoron",
+      "variants": [],
+      "decoys": [
+        "Paradoxon",
+        "Antithese",
+        "Pleonasmus",
+        "Euphemismus"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-sp-0091",
+      "question": "Wie nennt man es, wenn ein oft wiederholtes Wort plötzlich fremd klingt?",
+      "answer": "semantische Sättigung",
+      "variants": [
+        "Wortsättigung",
+        "Sättigung",
+        "Jamais-vu"
+      ],
+      "decoys": [
+        "Wortermüdung",
+        "Lautverlust",
+        "Echolalie",
+        "Sprachblindheit"
+      ],
+      "source": "Wikipedia: Semantische Sättigung",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "bl-sp-0093",
+      "question": "Wie nennt man ein Wort, das in einem Textbestand nur ein einziges Mal belegt ist?",
+      "answer": "Hapax legomenon",
+      "variants": [
+        "Hapax"
+      ],
+      "decoys": [
+        "Unikum",
+        "Monolexem",
+        "Solitär",
+        "Einzelwort"
+      ],
+      "source": "Duden online",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "bl-sp-0094",
+      "question": "Wie nennt man einen Satz, der alle Buchstaben des Alphabets enthält?",
+      "answer": "Pangramm",
+      "variants": [
+        "Pangram"
+      ],
+      "decoys": [
+        "Alphabetikum",
+        "Holoskript",
+        "Panlexem",
+        "Abecedarium"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-sp-0095",
+      "question": "Wie nennt man einen Text, in dem ein bestimmter Buchstabe bewusst nie vorkommt?",
+      "answer": "Lipogramm",
+      "variants": [
+        "Leipogramm"
+      ],
+      "decoys": [
+        "Lückentext",
+        "Apogramm",
+        "Nullgramm",
+        "Defektschrift"
+      ],
+      "source": "Duden online",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "bl-sp-0096",
+      "question": "Wie nennt man den Papierstreifen, der zur Werbung um ein Buch gelegt wird?",
+      "answer": "Bauchbinde",
+      "variants": [
+        "Banderole"
+      ],
+      "decoys": [
+        "Buchgürtel",
+        "Schutzband",
+        "Lockstreifen",
+        "Werbegurt"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-sp-0097",
+      "question": "Wie heißt das kleine Stoffband oben und unten am Buchrücken?",
+      "answer": "Kapitalband",
+      "variants": [
+        "Kaptalband",
+        "Kapital"
+      ],
+      "decoys": [
+        "Rückenkrone",
+        "Saumband",
+        "Fischband",
+        "Fadenkranz"
+      ],
+      "source": "Duden online",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "bl-sp-0098",
+      "question": "Wie heißen die französischen Anführungszeichen »so« oder «so»?",
+      "answer": "Guillemets",
+      "variants": [
+        "Gänsefüßchen",
+        "Möwchen"
+      ],
+      "decoys": [
+        "Chevrons",
+        "Spitzen",
+        "Pfeilchen",
+        "Bisous"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-sp-0099",
+      "question": "Wofür steht „u. A. w. g.“ auf einer Einladung?",
+      "answer": "um Antwort wird gebeten",
+      "variants": [
+        "Antwort erbeten"
+      ],
+      "decoys": [
+        "und Anzug wird getragen",
+        "unter Ausschluss weiterer Gäste",
+        "und Abendessen wird gereicht",
+        "unbedingt Abendgarderobe wählen"
+      ],
+      "source": "Duden online",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-sp-0100",
+      "question": "Was ist ein „Bembel“ in Hessen?",
+      "answer": "Apfelweinkrug",
+      "variants": [
+        "Krug",
+        "Steinkrug",
+        "Ebbelwoikrug",
+        "Apfelweinkanne"
+      ],
+      "decoys": [
+        "Glockenschwengel",
+        "Kartoffelpuffer",
+        "Faschingsnarr",
+        "Gartenzwerg"
+      ],
+      "source": "Duden online",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-sp-0101",
+      "question": "Was ist ein „Geripptes“ in Frankfurt?",
+      "answer": "Apfelweinglas",
+      "variants": [
+        "Ebbelwoiglas",
+        "Glas",
+        "Apfelweinglas mit Rauten"
+      ],
+      "decoys": [
+        "Rippchen",
+        "Kassler",
+        "Rippenbraten",
+        "Waschbrett"
+      ],
+      "source": "Wikipedia: Geripptes",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-sp-0102",
+      "question": "Was ist die „Musik“ beim hessischen „Handkäs mit Musik“?",
+      "answer": "Zwiebeln",
+      "variants": [
+        "Zwiebelmarinade",
+        "Zwiebel",
+        "Essig und Zwiebeln"
+      ],
+      "decoys": [
+        "Kümmel",
+        "Blasmusik",
+        "Senf",
+        "Apfelwein"
+      ],
+      "source": "Wikipedia: Handkäse",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-sp-0103",
+      "question": "Was ist ein „Dubbeglas“ in der Pfalz?",
+      "answer": "Weinglas",
+      "variants": [
+        "Schoppenglas",
+        "Weinschoppen",
+        "Glas mit Dellen"
+      ],
+      "decoys": [
+        "Würfelbecher",
+        "Fensterscheibe",
+        "Einmachglas",
+        "Bierkrug"
+      ],
+      "source": "Wikipedia: Dubbeglas",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-sp-0104",
+      "question": "Was ist ein „Obatzda“ in Bayern?",
+      "answer": "Käsecreme",
+      "variants": [
+        "Käseaufstrich",
+        "Camembertcreme",
+        "Käse",
+        "Obazda"
+      ],
+      "decoys": [
+        "Bergsteiger",
+        "Kirchturm",
+        "Weißwurst",
+        "Biergartenkellner"
+      ],
+      "source": "Duden online",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-sp-0105",
+      "question": "Was ist eine „Russ“ in einem bayerischen Biergarten?",
+      "answer": "Weißbier mit Limo",
+      "variants": [
+        "Weißbier mit Limonade",
+        "Russenmaß",
+        "Weißbierradler",
+        "Russn"
+      ],
+      "decoys": [
+        "Bratwurst",
+        "Rettich",
+        "Brotzeitbrett",
+        "Schnaps"
+      ],
+      "source": "Wikipedia: Biermischgetränk",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-sp-0106",
+      "question": "Was ist eine „Molle“ in Berlin?",
+      "answer": "Glas Bier",
+      "variants": [
+        "Bier",
+        "Bierglas"
+      ],
+      "decoys": [
+        "Mülltonne",
+        "Maulwurf",
+        "Butterbrot",
+        "Kneipenwirtin"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-sp-0107",
+      "question": "Was bekommt man in Berlin, wenn man einen „Pfannkuchen“ bestellt?",
+      "answer": "Berliner",
+      "variants": [
+        "Krapfen",
+        "Berliner Ballen",
+        "Kreppel",
+        "Berliner Pfannkuchen"
+      ],
+      "decoys": [
+        "Eierkuchen",
+        "Kartoffelpuffer",
+        "Crêpe",
+        "Bratkartoffeln"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-sp-0108",
+      "question": "Was ist ein „Hackepeter“?",
+      "answer": "Mett",
+      "variants": [
+        "Schweinemett",
+        "Hackfleisch",
+        "Gehacktes"
+      ],
+      "decoys": [
+        "Specht",
+        "Holzfäller",
+        "Fleischerbeil",
+        "Frikadelle"
+      ],
+      "source": "Duden online",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-sp-0109",
+      "question": "Was ist im Ruhrgebiet eine „Bude“?",
+      "answer": "Kiosk",
+      "variants": [
+        "Trinkhalle",
+        "Büdchen",
+        "Wasserhäuschen"
+      ],
+      "decoys": [
+        "Zeche",
+        "Kneipe",
+        "Laube",
+        "Garage"
+      ],
+      "source": "Duden online",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-sp-0110",
+      "question": "Wie heißt der Kellner in einem Kölner Brauhaus?",
+      "answer": "Köbes",
+      "variants": [],
+      "decoys": [
+        "Zappes",
+        "Jupp",
+        "Kranzmann",
+        "Fassmeister"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-sp-0111",
+      "question": "Was ist ein „Halve Hahn“ in Köln?",
+      "answer": "Roggenbrötchen mit Käse",
+      "variants": [
+        "Käsebrötchen",
+        "Brötchen mit Käse",
+        "Roggenbrötchen"
+      ],
+      "decoys": [
+        "halbes Hähnchen",
+        "Kölschglas",
+        "Karnevalsorden",
+        "Bratwurst"
+      ],
+      "source": "Wikipedia: Halve Hahn",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-sp-0112",
+      "question": "Was ist „Himmel un Ääd“ im Rheinland?",
+      "answer": "Kartoffeln mit Apfelmus",
+      "variants": [
+        "Kartoffelpüree mit Apfelmus",
+        "Kartoffeln und Äpfel",
+        "Kartoffelbrei mit Äpfeln"
+      ],
+      "decoys": [
+        "Sauerbraten",
+        "Leberwurstbrot",
+        "Kirchturmuhr",
+        "Reibekuchen"
+      ],
+      "source": "Wikipedia: Himmel und Erde (Gericht)",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-sp-0113",
+      "question": "Was ist ein „Kranz“ beim Kölsch?",
+      "answer": "Tablett für Kölschgläser",
+      "variants": [
+        "Gläserkranz",
+        "Träger",
+        "Tragekranz",
+        "Tablett"
+      ],
+      "decoys": [
+        "Bierschaumkrone",
+        "Brezelring",
+        "Fassreifen",
+        "Hopfenkranz"
+      ],
+      "source": "Wikipedia: Kölsch (Bier)",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-sp-0114",
+      "question": "Was ist „Gsälz“ in Schwaben?",
+      "answer": "Marmelade",
+      "variants": [
+        "Konfitüre",
+        "Gelee",
+        "Fruchtaufstrich"
+      ],
+      "decoys": [
+        "Sauerkraut",
+        "Schmalz",
+        "Salzlake",
+        "Maultaschenfüllung"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-sp-0115",
+      "question": "Was ist ein „Schäufele“ in Franken?",
+      "answer": "Schweineschulter",
+      "variants": [
+        "Schweinebraten",
+        "Schäuferla",
+        "Schulterbraten"
+      ],
+      "decoys": [
+        "Schneeschaufel",
+        "Kehrblech",
+        "Weinschaufel",
+        "Brotschieber"
+      ],
+      "source": "Duden online",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-sp-0116",
+      "question": "Was ist eine „Bemme“ in Sachsen?",
+      "answer": "Butterbrot",
+      "variants": [
+        "Stulle",
+        "belegtes Brot",
+        "Brotscheibe",
+        "Bemmchen"
+      ],
+      "decoys": [
+        "Taschenlampe",
+        "Mütze",
+        "Bierkrug",
+        "Kinderwagen"
+      ],
+      "source": "Duden online",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-sp-0117",
+      "question": "Was ist ein „Hütes“ in Thüringen?",
+      "answer": "Kloß",
+      "variants": [
+        "Kartoffelkloß",
+        "Knödel",
+        "roher Kloß"
+      ],
+      "decoys": [
+        "Filzhut",
+        "Hütejunge",
+        "Schafstall",
+        "Bergwerk"
+      ],
+      "source": "Wikipedia: Thüringer Klöße",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "bl-sp-0118",
+      "question": "Was ist eine „Bredouille“?",
+      "answer": "Klemme",
+      "variants": [
+        "Verlegenheit",
+        "Bedrängnis",
+        "Notlage",
+        "Patsche"
+      ],
+      "decoys": [
+        "Bratensoße",
+        "Bettdecke",
+        "Sahnetorte",
+        "Zeitungsente"
+      ],
+      "source": "Duden online",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-sp-0119",
+      "question": "Was ist ein „Hasenfuß“ im übertragenen Sinn?",
+      "answer": "Feigling",
+      "variants": [
+        "Angsthase",
+        "Hasenherz"
+      ],
+      "decoys": [
+        "Glücksbringer",
+        "Schnellläufer",
+        "Langschläfer",
+        "Schürzenjäger"
+      ],
+      "source": "Duden online",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-sp-0120",
+      "question": "Was ist „Kokolores“?",
+      "answer": "Unsinn",
+      "variants": [
+        "Quatsch",
+        "Blödsinn",
+        "Firlefanz",
+        "Unfug"
+      ],
+      "decoys": [
+        "Kokosnuss",
+        "Hühnerhof",
+        "Kakaopulver",
+        "Zuckerguss"
+      ],
+      "source": "Duden online",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-sp-0121",
+      "question": "Wie nennt man die Nachahmung von Geräuschen durch Wörter wie „Kikeriki“?",
+      "answer": "Onomatopoesie",
+      "variants": [
+        "Lautmalerei",
+        "Onomatopöie",
+        "Onomatopoie"
+      ],
+      "decoys": [
+        "Echolalie",
+        "Phonomimik",
+        "Klangsymbolik",
+        "Mimesis"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-sp-0122",
+      "question": "Wie nennt man ein Wort, das vorwärts und rückwärts gelesen gleich ist?",
+      "answer": "Palindrom",
+      "variants": [
+        "Palindrome"
+      ],
+      "decoys": [
+        "Ambigramm",
+        "Anagramm",
+        "Spiegelwort",
+        "Chiasmus"
+      ],
+      "source": "Duden online",
+      "difficulty": "leicht"
+    },
+    {
+      "id": "bl-sp-0123",
+      "question": "Was ist ein „Kluntje“ in Ostfriesland?",
+      "answer": "Kandiszucker",
+      "variants": [
+        "Kandis",
+        "Zuckerstück",
+        "weißer Kandis"
+      ],
+      "decoys": [
+        "Teetasse",
+        "Sahnelöffel",
+        "Rosinenbrötchen",
+        "Torfstück"
+      ],
+      "source": "Duden online",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-sp-0124",
+      "question": "Was ist ein „Pharisäer“ in Nordfriesland?",
+      "answer": "Kaffee mit Rum",
+      "variants": [
+        "Kaffee mit Rum und Sahne",
+        "Rumkaffee"
+      ],
+      "decoys": [
+        "Kirchgänger",
+        "Teekuchen",
+        "Schafsrasse",
+        "Fischkutter"
+      ],
+      "source": "Wikipedia: Pharisäer (Getränk)",
+      "difficulty": "mittel"
+    },
+    {
+      "id": "bl-sp-0125",
+      "question": "Wie heißt die Stadt Cottbus auf Niedersorbisch?",
+      "answer": "Chóśebuz",
+      "variants": [],
+      "decoys": [
+        "Kotbuz",
+        "Kóśebuz",
+        "Kottbuser",
+        "Cottobuz"
+      ],
+      "source": "Wikipedia: Cottbus",
+      "difficulty": "schwer"
+    },
+    {
+      "id": "bl-sp-0126",
+      "question": "Was ist ein „Butscher“ auf Plattdeutsch?",
+      "answer": "Junge",
+      "variants": [
+        "kleiner Junge",
+        "Bengel",
+        "Knirps"
+      ],
+      "decoys": [
+        "Metzger",
+        "Bootsführer",
+        "Butterfass",
+        "Schlachtbank"
+      ],
+      "source": "Duden online",
+      "difficulty": "schwer"
+    }
+  ]
+}

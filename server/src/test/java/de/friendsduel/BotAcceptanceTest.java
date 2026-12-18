@@ -123,8 +123,9 @@ class BotAcceptanceTest {
       JsonNode revealed =
           viewWhere(
               anna,
-              view -> !RoomViews.contentOfRoundIn(view).path("reveal").isMissingNode()
-                  && !RoomViews.contentOfRoundIn(view).path("reveal").isNull());
+              view ->
+                  !RoomViews.contentOfRoundIn(view).path("reveal").isMissingNode()
+                      && !RoomViews.contentOfRoundIn(view).path("reveal").isNull());
       assertThat(RoomViews.contentOfRoundIn(revealed).get("reveal").toString())
           .contains("Byte")
           .contains("Anna");

@@ -192,6 +192,7 @@ final class RoomProjection {
         entry.roundType(),
         room.roundTimeLimit().map(timeLimit -> timeLimit.start().toEpochMilli()).orElse(null),
         room.roundDeadline().map(Instant::toEpochMilli).orElse(null),
+        room.roundSignal().map(Instant::toEpochMilli).orElse(null),
         room.players().stream()
             .map(Player::nickname)
             .filter(player -> isAtTurn(room, player))

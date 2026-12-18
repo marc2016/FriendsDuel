@@ -50,7 +50,9 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
   @JsonSubTypes.Type(value = ShowSiteSettings.class, name = "showSiteSettings"),
   @JsonSubTypes.Type(value = SaveTmdbApiKey.class, name = "saveTmdbApiKey"),
   @JsonSubTypes.Type(value = RemoveTmdbApiKey.class, name = "removeTmdbApiKey"),
-  @JsonSubTypes.Type(value = SwitchTestRound.class, name = "switchTestRound")
+  @JsonSubTypes.Type(value = SwitchTestRound.class, name = "switchTestRound"),
+  @JsonSubTypes.Type(value = SwitchMusicQuiz.class, name = "switchMusicQuiz"),
+  @JsonSubTypes.Type(value = SyncClock.class, name = "syncClock")
 })
 public sealed interface ClientMessage
     permits OpenRoom,
@@ -98,4 +100,6 @@ public sealed interface ClientMessage
         ShowSiteSettings,
         SaveTmdbApiKey,
         RemoveTmdbApiKey,
-        SwitchTestRound {}
+        SwitchTestRound,
+        SwitchMusicQuiz,
+        SyncClock {}

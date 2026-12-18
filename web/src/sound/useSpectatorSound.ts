@@ -1,4 +1,4 @@
-import { useContext, useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { useCallback, useContext, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { ShowMomentsContext, type ShowMoment } from '@/connection/showMoments'
 import { SoundBoard, type Sound } from './SoundBoard'
 import { rememberedSpectatorMuted, rememberSpectatorMuted } from './spectatorMuted'
@@ -43,8 +43,18 @@ export function useSpectatorSound() {
     return () => document.removeEventListener('click', unlock)
   }, [board, unlocked])
 
+  const play = useCallback(
+    (sound: Sound) => {
+      if (board?.unlocked && !muted) {
+        board.play(sound)
+      }
+    },
+    [board, muted],
+  )
+
   return {
     available: board !== undefined,
+    play,
     asksToUnlock,
     muted,
     // The click that switches the sound on reaches the whole view, the mute switch included.

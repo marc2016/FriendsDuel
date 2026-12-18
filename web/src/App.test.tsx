@@ -140,6 +140,7 @@ const ROUND_OF_ANNA_AND_BEN: RoomView = {
       roundType: 'testRound',
       timeLimitStart: SERVER_TIME - 5_000,
       deadline: SERVER_TIME + 15_000,
+      signalAt: null,
       atTurn: ['Anna', 'Ben'],
       everyoneAtTurn: true,
       allowedActions: ['BUZZ'],
@@ -1588,7 +1589,13 @@ describe('App', () => {
     await user.click(screen.getByRole('button', { name: 'Abschicken' }))
 
     expect(FakeWebSocket.latest.sent).toEqual([
-      { type: 'actInRound', action: 'ANSWER', text: 'Kölner Dom', choice: null },
+      {
+        type: 'actInRound',
+        action: 'ANSWER',
+        text: 'Kölner Dom',
+        choice: null,
+        durationMillis: null,
+      },
     ])
   })
 
@@ -2088,6 +2095,7 @@ describe('App', () => {
         type: 'siteSettingsView',
         tmdbApiKeySet: false,
         testRoundEnabled: false,
+        musicQuizEnabled: false,
       }),
     )
 
@@ -2098,6 +2106,7 @@ describe('App', () => {
         type: 'siteSettingsView',
         tmdbApiKeySet: false,
         testRoundEnabled: true,
+        musicQuizEnabled: false,
       }),
     )
 
@@ -2114,6 +2123,7 @@ describe('App', () => {
         type: 'siteSettingsView',
         tmdbApiKeySet: false,
         testRoundEnabled: false,
+        musicQuizEnabled: false,
       }),
     )
 
@@ -2128,6 +2138,7 @@ describe('App', () => {
         type: 'siteSettingsView',
         tmdbApiKeySet: true,
         testRoundEnabled: false,
+        musicQuizEnabled: false,
       }),
     )
     expect(screen.getByRole('region', { name: 'Einstellungen' })).toHaveTextContent(
@@ -2303,6 +2314,7 @@ describe('App', () => {
         type: 'siteSettingsView',
         tmdbApiKeySet: false,
         testRoundEnabled: false,
+        musicQuizEnabled: false,
       }),
     )
     await user.type(screen.getByLabelText('TMDB-API-Schlüssel'), '0123456789abcdef')

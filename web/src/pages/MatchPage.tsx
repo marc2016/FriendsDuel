@@ -67,6 +67,7 @@ export function MatchPage({
   const controlsSending = <T extends Controls>(controls: T) =>
     reportingSends(controls, () => setSender('controls'))
   const answerField = ROUND_TYPE_BLOCKS[round.roundType]?.answerField ?? DEFAULT_ANSWER_FIELD
+  const ownBuzzer = ROUND_TYPE_BLOCKS[round.roundType]?.ownBuzzer ?? false
   const atTurn = match.pause ? null : whoIsAtTurn(room)
   const timeRuns = round.timeLimitStart !== null && round.deadline !== null
 
@@ -94,7 +95,12 @@ export function MatchPage({
           </div>
         )}
         <section aria-label="Runde" className="match-round flex flex-1 flex-col justify-center">
-          <RoundPhoneView round={round} act={actInRoundView} problem={problemAt('roundView')} />
+          <RoundPhoneView
+            round={round}
+            act={actInRoundView}
+            problem={problemAt('roundView')}
+            serverClockOffset={serverClockOffset}
+          />
         </section>
         {(atTurn || timeRuns) && (
           <div className="match-turn flex flex-col gap-2 rounded-lg border bg-card px-4 py-2">
@@ -119,7 +125,9 @@ export function MatchPage({
           <TeamPodium team={ownTeam} size="compact" spotlit={spotlitIn(room)} />
         </div>
         <section aria-label="Eingabe" className="match-input mt-auto flex justify-center pb-2">
-          {round.allowedActions.includes('BUZZ') && <Buzzer team={ownTeam.id} onBuzz={buzz} />}
+          {round.allowedActions.includes('BUZZ') && !ownBuzzer && (
+            <Buzzer team={ownTeam.id} onBuzz={buzz} />
+          )}
           {mayAnswer && (
             <AnswerField
               {...answerField}

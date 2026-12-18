@@ -46,12 +46,14 @@ const SETTINGS_CONTROLS = {
   onSaveTmdbApiKey: vi.fn(),
   onRemoveTmdbApiKey: vi.fn(),
   onSwitchTestRound: vi.fn(),
+  onSwitchMusicQuiz: vi.fn(),
 }
 
 const NO_KEY_AND_TEST_ROUND_OFF: SiteSettingsView = {
   type: 'siteSettingsView',
   tmdbApiKeySet: false,
   testRoundEnabled: false,
+  musicQuizEnabled: false,
 }
 
 function detailsOf(code: string) {
@@ -560,7 +562,12 @@ describe('SiteAdminPage', () => {
     const { rerender } = render(
       <SiteAdminPage
         rooms={[]}
-        siteSettings={{ type: 'siteSettingsView', tmdbApiKeySet: false, testRoundEnabled: false }}
+        siteSettings={{
+          type: 'siteSettingsView',
+          tmdbApiKeySet: false,
+          testRoundEnabled: false,
+          musicQuizEnabled: false,
+        }}
         onSignIn={() => {}}
         onCloseRoom={() => {}}
         {...ACCOUNT_CONTROLS}
@@ -572,7 +579,12 @@ describe('SiteAdminPage', () => {
     rerender(
       <SiteAdminPage
         rooms={[]}
-        siteSettings={{ type: 'siteSettingsView', tmdbApiKeySet: false, testRoundEnabled: true }}
+        siteSettings={{
+          type: 'siteSettingsView',
+          tmdbApiKeySet: false,
+          testRoundEnabled: true,
+          musicQuizEnabled: false,
+        }}
         onSignIn={() => {}}
         onCloseRoom={() => {}}
         {...ACCOUNT_CONTROLS}
@@ -589,7 +601,12 @@ describe('SiteAdminPage', () => {
     const { rerender } = render(
       <SiteAdminPage
         rooms={[]}
-        siteSettings={{ type: 'siteSettingsView', tmdbApiKeySet: false, testRoundEnabled: false }}
+        siteSettings={{
+          type: 'siteSettingsView',
+          tmdbApiKeySet: false,
+          testRoundEnabled: false,
+          musicQuizEnabled: false,
+        }}
         onSignIn={() => {}}
         onCloseRoom={() => {}}
         {...ACCOUNT_CONTROLS}
@@ -603,7 +620,12 @@ describe('SiteAdminPage', () => {
     rerender(
       <SiteAdminPage
         rooms={[]}
-        siteSettings={{ type: 'siteSettingsView', tmdbApiKeySet: false, testRoundEnabled: true }}
+        siteSettings={{
+          type: 'siteSettingsView',
+          tmdbApiKeySet: false,
+          testRoundEnabled: true,
+          musicQuizEnabled: false,
+        }}
         onSignIn={() => {}}
         onCloseRoom={() => {}}
         {...ACCOUNT_CONTROLS}
@@ -616,11 +638,52 @@ describe('SiteAdminPage', () => {
     expect(onSwitchTestRound).toHaveBeenLastCalledWith(false)
   })
 
+  it('switches the music quiz and points to the terms of Deezer', async () => {
+    const user = userEvent.setup()
+    const onSwitchMusicQuiz = vi.fn()
+    const page = (musicQuizEnabled: boolean) => (
+      <SiteAdminPage
+        rooms={[]}
+        siteSettings={{
+          type: 'siteSettingsView',
+          tmdbApiKeySet: false,
+          testRoundEnabled: false,
+          musicQuizEnabled,
+        }}
+        onSignIn={() => {}}
+        onCloseRoom={() => {}}
+        {...ACCOUNT_CONTROLS}
+        {...SETTINGS_CONTROLS}
+        onSwitchMusicQuiz={onSwitchMusicQuiz}
+      />
+    )
+    const { rerender } = render(page(false))
+    const musicQuiz = screen.getByRole('switch', { name: 'Musikquiz' })
+    expect(musicQuiz).not.toBeChecked()
+    expect(screen.getByRole('link', { name: 'Bedingungen von Deezer' })).toHaveAttribute(
+      'href',
+      'https://developers.deezer.com/guidelines',
+    )
+
+    await user.click(musicQuiz)
+    expect(onSwitchMusicQuiz).toHaveBeenLastCalledWith(true)
+    rerender(page(true))
+    expect(screen.getByRole('switch', { name: 'Musikquiz' })).toBeChecked()
+    await user.click(screen.getByRole('switch', { name: 'Musikquiz' }))
+
+    expect(onSwitchMusicQuiz).toHaveBeenLastCalledWith(false)
+  })
+
   it('says whether a TMDB key is set as the server sends it', () => {
     const page = (tmdbApiKeySet: boolean) => (
       <SiteAdminPage
         rooms={[]}
-        siteSettings={{ type: 'siteSettingsView', tmdbApiKeySet, testRoundEnabled: false }}
+        siteSettings={{
+          type: 'siteSettingsView',
+          tmdbApiKeySet,
+          testRoundEnabled: false,
+          musicQuizEnabled: false,
+        }}
         onSignIn={() => {}}
         onCloseRoom={() => {}}
         {...ACCOUNT_CONTROLS}
@@ -643,7 +706,12 @@ describe('SiteAdminPage', () => {
     render(
       <SiteAdminPage
         rooms={[]}
-        siteSettings={{ type: 'siteSettingsView', tmdbApiKeySet: true, testRoundEnabled: false }}
+        siteSettings={{
+          type: 'siteSettingsView',
+          tmdbApiKeySet: true,
+          testRoundEnabled: false,
+          musicQuizEnabled: false,
+        }}
         onSignIn={() => {}}
         onCloseRoom={() => {}}
         {...ACCOUNT_CONTROLS}
@@ -668,7 +736,12 @@ describe('SiteAdminPage', () => {
     const page = (tmdbApiKeySet: boolean) => (
       <SiteAdminPage
         rooms={[]}
-        siteSettings={{ type: 'siteSettingsView', tmdbApiKeySet, testRoundEnabled: false }}
+        siteSettings={{
+          type: 'siteSettingsView',
+          tmdbApiKeySet,
+          testRoundEnabled: false,
+          musicQuizEnabled: false,
+        }}
         onSignIn={() => {}}
         onCloseRoom={() => {}}
         {...ACCOUNT_CONTROLS}
@@ -744,7 +817,12 @@ describe('SiteAdminPage', () => {
       <SiteAdminPage
         rooms={[]}
         overviewCurrent={false}
-        siteSettings={{ type: 'siteSettingsView', tmdbApiKeySet: true, testRoundEnabled: false }}
+        siteSettings={{
+          type: 'siteSettingsView',
+          tmdbApiKeySet: true,
+          testRoundEnabled: false,
+          musicQuizEnabled: false,
+        }}
         onSignIn={() => {}}
         onCloseRoom={() => {}}
         {...ACCOUNT_CONTROLS}
@@ -789,7 +867,12 @@ describe('SiteAdminPage', () => {
     const page = (tmdbApiKeySet: boolean) => (
       <SiteAdminPage
         rooms={[]}
-        siteSettings={{ type: 'siteSettingsView', tmdbApiKeySet, testRoundEnabled: false }}
+        siteSettings={{
+          type: 'siteSettingsView',
+          tmdbApiKeySet,
+          testRoundEnabled: false,
+          musicQuizEnabled: false,
+        }}
         onSignIn={() => {}}
         onCloseRoom={() => {}}
         {...ACCOUNT_CONTROLS}

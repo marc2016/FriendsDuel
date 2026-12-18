@@ -1,19 +1,14 @@
+import { DRAWING_PALETTE } from '@/looks/drawingPalette'
+
 /** The sheet every device draws on, whatever the size of its screen. */
 export const SHEET_WIDTH = 1000
 export const SHEET_HEIGHT = 750
 
-/** The pen colours of the drawing pad, the same in every look so a picture looks alike everywhere. */
-export const PEN_COLOURS = [
-  { tool: '0', name: 'Schwarz', colour: '#1b1b1f' },
-  { tool: '1', name: 'Rot', colour: '#e3342f' },
-  { tool: '2', name: 'Blau', colour: '#1f5fd6' },
-  { tool: '3', name: 'Grün', colour: '#2f9e44' },
-  { tool: '4', name: 'Gelb', colour: '#f2c200' },
-  { tool: '5', name: 'Braun', colour: '#8a5a2b' },
-] as const
+/** The pen colours of the drawing pad, the same on every device so a picture looks alike everywhere. */
+export const PEN_COLOURS = DRAWING_PALETTE.pens
 
 export const ERASER = 'e'
-export const PAPER = '#ffffff'
+export const PAPER = DRAWING_PALETTE.paper
 export const PEN_WIDTH = 7
 export const ERASER_WIDTH = PEN_WIDTH * 3
 /** The most points the server takes in one piece of a stroke. */

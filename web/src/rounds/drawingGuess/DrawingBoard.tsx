@@ -90,7 +90,8 @@ export function DrawingBoard({ strokes, className, label, ...pointer }: DrawingB
       data-testid="drawing-board"
       data-strokes={strokes.length}
       data-points={strokes.reduce((sum, stroke) => sum + stroke.points.length, 0)}
-      className={cn('frame block aspect-[4/3] w-full touch-none bg-white select-none', className)}
+      className={cn('frame block aspect-[4/3] w-full touch-none select-none', className)}
+      style={{ backgroundColor: PAPER }}
       {...pointer}
     />
   )

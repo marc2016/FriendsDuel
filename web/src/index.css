@@ -19,6 +19,7 @@
   --color-ring: var(--ring);
   --color-ink: var(--ink);
   --color-gold: var(--gold);
+  --color-bot: var(--bot);
   --color-team-red: var(--team-red);
   --color-team-red-soft: var(--team-red-soft);
   --color-team-blue: var(--team-blue);
@@ -378,6 +379,7 @@
   --outline: var(--ink);
   --gold: #ffd23f;
   --amber: #ff9a3f;
+  --bot: #3ddc84;
   --team-red: #ff3b4f;
   --team-red-soft: #ffb3bb;
   --team-red-deep: #3a0814;

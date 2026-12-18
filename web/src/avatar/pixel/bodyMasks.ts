@@ -1,7 +1,7 @@
 import type { AvatarBuild, AvatarTop } from '@/generated/messages'
 import { GRID_WIDTH, mirrored, rectangle, type Mask } from './grid'
 
-export const BODY_WIDTHS: Record<AvatarBuild, number> = {
+export const BODY_WIDTHS: Record<Exclude<AvatarBuild, 'ROBOT'>, number> = {
   SLIM: 12,
   MEDIUM: 14,
   STURDY: 16,

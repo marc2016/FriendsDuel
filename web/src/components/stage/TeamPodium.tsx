@@ -220,6 +220,11 @@ function PodiumSeat({ player, team, place, spotlit, look, outcome }: PodiumSeatP
           look.badges,
         )}
       >
+        {player.bot && (
+          <span data-testid="badge" className="rounded bg-bot px-1.5 py-0.5 text-xs text-ink">
+            Bot
+          </span>
+        )}
         {player.self && <Badge>Du</Badge>}
         {player.admin && <Badge symbol={<Crown />}>Raum-Admin</Badge>}
         {!player.connected && <Badge symbol={<Unplugged />}>Abwesend</Badge>}

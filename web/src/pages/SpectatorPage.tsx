@@ -30,7 +30,7 @@ export function SpectatorPage({ room, serverClockOffset }: SpectatorPageProps) {
     <Stage sweeping>
       <main
         aria-label="Zuschaueransicht"
-        className="flex min-h-dvh flex-col gap-4 p-4 pb-24 lg:h-dvh lg:gap-6 lg:px-10 lg:pt-6 lg:pb-32"
+        className="spectator-view flex min-h-dvh flex-col gap-4 p-4 pb-24 lg:h-dvh lg:gap-6 lg:px-10 lg:pt-6 lg:pb-32"
       >
         <SpectatorStage room={room}>
           {room.phase === 'LOBBY' ? (

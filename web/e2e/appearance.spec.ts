@@ -79,9 +79,7 @@ async function seatTeamOfEleven(anna: Page, browser: Browser) {
 
 async function expectDrawnInTheShowTypeface(text: Locator) {
   await expect(text).toBeVisible()
-  expect(await renderedFontsOf(text)).toEqual([
-    expect.stringMatching(/^(Pixelify Sans|Press Start 2P)/),
-  ])
+  expect(await renderedFontsOf(text)).toEqual([expect.stringMatching(/^VT323/)])
 }
 
 test('start page is a night sky stage in Pixel that fits a 360 × 640 phone with readable text', async ({
@@ -105,14 +103,12 @@ test('start page is a night sky stage in Pixel that fits a 360 × 640 phone with
   await expectTextContrastOfAtLeast4_5(page)
 })
 
-test('the text of the start page is drawn in the Pixelify Sans pixel typeface', async ({
-  page,
-}) => {
+test('the text of the start page is drawn in the VT323 terminal typeface', async ({ page }) => {
   await page.goto('/')
 
   const tagline = page.getByText('Zwei Teams, ein Abend, ein Sieger.')
   await expect(tagline).toBeVisible()
-  expect(await renderedFontsOf(tagline)).toEqual([expect.stringMatching(/^Pixelify Sans/)])
+  expect(await renderedFontsOf(tagline)).toEqual([expect.stringMatching(/^VT323/)])
 })
 
 test('the main action on the start page is a gold block', async ({ page }) => {

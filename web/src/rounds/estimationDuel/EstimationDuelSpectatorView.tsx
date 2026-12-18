@@ -19,7 +19,7 @@ export function EstimationDuelSpectatorView({ content }: SpectatorViewProps) {
   const { reveal, unit } = view
   return (
     <div className="relative flex h-full w-full flex-col gap-[2cqmin] overflow-hidden p-[2cqmin]">
-      <p className="text-[2.4cqmin] font-semibold tracking-[0.2em] text-muted-foreground uppercase">
+      <p className="stage-caption text-[3cqmin] font-semibold tracking-[0.2em] text-muted-foreground uppercase">
         Frage {view.questionNumber} von {view.questionCount}
         {unit && <> · Einheit: {unit}</>}
       </p>

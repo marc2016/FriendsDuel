@@ -17,6 +17,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Random;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.random.RandomGenerator;
 import java.util.stream.Collectors;
 import org.slf4j.Logger;
@@ -39,6 +40,7 @@ class PostgresMajorityCatalog implements MajorityCatalog {
   private final JsonMapper json;
   private final Clock clock;
   private final RandomGenerator random;
+  private final Map<StoredQuestion, Boolean> selectableByVersion = new ConcurrentHashMap<>();
 
   @Autowired
   PostgresMajorityCatalog(JdbcClient jdbc, JsonMapper json, Clock clock) {
@@ -61,8 +63,20 @@ class PostgresMajorityCatalog implements MajorityCatalog {
   @Override
   public List<MajorityPack> allPacks() {
     Map<String, Long> selectableByPack =
-        selectableCandidates().stream()
-            .collect(Collectors.groupingBy(Candidate::group, Collectors.counting()));
+        jdbc
+            .sql(
+                """
+                SELECT id, pack, md5(content::text) AS content_hash
+                FROM majority_questions
+                WHERE enabled
+                """)
+            .query((row, number) ->
+                new StoredQuestion(
+                    row.getString("id"), row.getString("pack"), row.getString("content_hash")))
+            .list()
+            .stream()
+            .filter(this::isSelectable)
+            .collect(Collectors.groupingBy(StoredQuestion::pack, Collectors.counting()));
     return jdbc.sql("SELECT id, name FROM majority_packs ORDER BY position")
         .query((row, number) ->
             new MajorityPack(
@@ -126,6 +140,22 @@ class PostgresMajorityCatalog implements MajorityCatalog {
         .toList();
   }
 
+  // Every room view asks for the packs, so a question's content is read and checked only once
+  // for each version of it rather than on every view.
+  private boolean isSelectable(StoredQuestion stored) {
+    return selectableByVersion.computeIfAbsent(stored, this::readAndCheck);
+  }
+
+  private boolean readAndCheck(StoredQuestion stored) {
+    return jdbc.sql("SELECT content::text AS content FROM majority_questions WHERE id = ?")
+        .param(stored.id())
+        .query((row, number) -> row.getString("content"))
+        .optional()
+        .flatMap(content -> readable(stored.id(), stored.pack(), content))
+        .filter(PostgresMajorityCatalog::isValid)
+        .isPresent();
+  }
+
   private Optional<MajorityQuestion> readable(String id, String pack, String content) {
     try {
       Content read = json.readValue(content, Content.class);
@@ -147,6 +177,8 @@ class PostgresMajorityCatalog implements MajorityCatalog {
     }
     return violations.isEmpty();
   }
+
+  private record StoredQuestion(String id, String pack, String contentHash) {}
 
   private record Content(String question, String difficulty, List<LikelyAnswer> likelyAnswers) {}
 }

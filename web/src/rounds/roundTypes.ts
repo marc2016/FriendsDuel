@@ -1,3 +1,4 @@
+import type { Tone } from '@/sound/SoundBoard'
 import type { ComponentType } from 'react'
 import type { AvatarMood } from '@/avatar/AvatarFigure'
 import type {
@@ -18,6 +19,7 @@ import { whoAmI } from '@/rounds/whoAmI/whoAmI'
 import { undercover } from '@/rounds/undercover/undercover'
 import { musicQuiz } from '@/rounds/musicQuiz/musicQuiz'
 import { pictureZoom } from '@/rounds/pictureZoom/pictureZoom'
+import { colourSequence } from '@/rounds/colourSequence/colourSequence'
 import { reactionRound } from '@/rounds/reactionRound/reactionRound'
 import { towerDefense } from '@/rounds/towerDefense/towerDefense'
 import { taboo } from '@/rounds/taboo/taboo'
@@ -90,6 +92,8 @@ export type RoundTypeBlocks = {
   avatarCues?: (effect: RoundEffect) => AvatarCue[]
   /** The phone view brings its own button for `BUZZ`, so the platform shows no buzzer. */
   ownBuzzer?: boolean
+  /** Tones the main screen plays for an effect of the round; phones stay silent. */
+  sounds?: (effect: RoundEffect) => Tone[] | undefined
 }
 
 /** The signal of a round in this device's time, from the server time of the view. */
@@ -109,6 +113,7 @@ export const ROUND_TYPE_BLOCKS: Partial<Record<string, RoundTypeBlocks>> = {
   musicQuiz,
   pictureZoom,
   reactionRound,
+  colourSequence,
   towerDefense,
   taboo,
   bluffGame,

@@ -24,5 +24,6 @@ Beide Modi sind dasselbe Spiel im selben Raum. Ein Hauptbildschirm kommt dazu, w
 | Umfragebrett (Fragenduell) | Frage, Brett, Punktestand, wer am Zug ist | Buzzer und Feld zum Eintippen der Antwort                                              |
 | Filmplakate                | das Plakat, Punktestand, Restzeit         | Buzzer und Feld zum Eintippen des Filmtitels                                           |
 | Tower Defense (#4)         | alle Spielfelder nebeneinander            | das eigene Spielfeld, um zu sehen, wo man baut, und die Knöpfe zum Bauen und Angreifen |
+| Farbfolge (#108)           | die vier Felder groß mit Leuchten und Ton | die vier Felder als Knöpfe zum Nachtippen, auf Wunsch mit Mitleuchten                  |
 
 Lässt sich ein Modus für ein Spiel nicht sinnvoll umsetzen, steht im Proposal, welcher fehlt und warum.

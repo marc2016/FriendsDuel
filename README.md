@@ -6,7 +6,7 @@
 
 ## Was FriendsDuel kann
 
-- **Vierzehn Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich?, Zeichnen & Raten, Stadt, Land, Fluss, Tabu, Bluff-Quiz, Bildzoom, Reaktionsrunde, Tipp-Rennen, Heiße Kartoffel und Turmverteidigung, dazu Filmplakate, wenn ein TMDB-Schlüssel eingerichtet ist, und das Musikquiz, wenn der Hauptadmin es einschaltet.
+- **Fünfzehn Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich?, Zeichnen & Raten, Stadt, Land, Fluss, Tabu, Bluff-Quiz, Bildzoom, Reaktionsrunde, Tipp-Rennen, Heiße Kartoffel, Stapelturm und Turmverteidigung, dazu Filmplakate, wenn ein TMDB-Schlüssel eingerichtet ist, und das Musikquiz, wenn der Hauptadmin es einschaltet.
 - **Tausende Inhalte dabei:** 400 Umfragen, 586 Mehrheitsfragen, 806 Schätzfragen, 461 Wortpaare, 1.030 Begriffe, 663 Zeichenbegriffe, 3.369 Antworten für Stadt, Land, Fluss, 1.293 Tabu-Karten, 432 Bluff-Fragen, 558 Bilder und 683 Lieder fürs Musikquiz, auf Deutsch und geprüft. Noch nie gestellte Fragen kommen zuerst dran.
 - **Am Tisch oder online:** Ein Fernseher zeigt das Spiel groß, die Handys sind Buzzer und Eingabe. Oder jeder spielt an seinem eigenen Gerät.
 - **Ein Abend nach Wunsch:** Der Raum-Admin stellt eine Playlist aus Runden zusammen, jede mit eigenen Einstellungen und einem Punkte-Multiplikator von ×1 bis ×5.
@@ -263,6 +263,18 @@ Ein kurzes Minispiel: Alle tippen so schnell sie können auf ihr Handy, und jede
 <p>
   <img src="docs/screenshots/tap-race/phone-tap-race.png" alt="Handy beim Tipp-Rennen: kleine Bahnen, Tippzahl, Platz und der große Knopf TIPP!" width="250">
   <img src="docs/screenshots/tap-race/phone-tap-race-relay.png" alt="Handy in der Team-Staffel nach dem Wechsel" width="250">
+### Stapelturm
+
+Ein kurzes Minispiel: Beide Teams bauen gleichzeitig einen Turm. Über dem Turm pendelt ein Stein, ein Tipp lässt ihn fallen, und was übersteht, wird abgeschnitten. Der höhere Turm gewinnt.
+
+- Im Team wird reihum gesetzt; mit jedem Stein pendelt der nächste schneller.
+- Ein perfekt gesetzter Stein bringt Bonuspunkte.
+- Gewertet wird die Stelle, die das Handy beim Tippen zeigte, eine langsame Verbindung kostet also nichts.
+
+![Stapelturm auf dem Fernseher: die Türme von Rot und Blau mit pendelnden Steinen](docs/screenshots/stacking-tower/tv-stacking-tower.png)
+
+<p>
+  <img src="docs/screenshots/stacking-tower/phone-stacking-tower.png" alt="Handy am Zug: eigener Turm groß, der andere klein, darunter der Knopf Fallen lassen" width="250">
 </p>
 
 ### Heiße Kartoffel

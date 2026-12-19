@@ -326,6 +326,28 @@ const MOTIFS = [
     ]),
   },
   {
+    id: "stackingTower",
+    name: "Stapelturm",
+    grid: fromRows([
+      "................",
+      ".......K........",
+      ".......K........",
+      ".YYYYYYYY.......",
+      ".OOOOOOOO.......",
+      "................",
+      "......WRRRR.....",
+      "......RRRRR.....",
+      "....WBBBBBB.....",
+      "....BBBBBBB.....",
+      ".....WRRRRRRR...",
+      ".....RRRRRRRR...",
+      "...WBBBBBBBBB...",
+      "...BBBBBBBBBB...",
+      "..LLLLLLLLLLLL..",
+      "..PPPPPPPPPPPP..",
+    ]),
+  },
+  {
     id: "hotPotato",
     name: "Heiße Kartoffel",
     grid: fromRows([

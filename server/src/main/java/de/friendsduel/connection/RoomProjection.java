@@ -57,15 +57,34 @@ final class RoomProjection {
   private RoomProjection() {}
 
   static RoomView viewFor(Room room, Nickname viewer, RoundTypes roundTypes, Instant now) {
-    return view(room, Optional.of(viewer), roundTypes, now);
+    return viewFor(room, viewer, roundTypeViews(roundTypes), now);
   }
 
   static RoomView spectatorViewFor(Room room, RoundTypes roundTypes, Instant now) {
-    return view(room, Optional.empty(), roundTypes, now);
+    return spectatorViewFor(room, roundTypeViews(roundTypes), now);
+  }
+
+  static RoomView viewFor(
+      Room room, Nickname viewer, List<RoundTypeView> roundTypeViews, Instant now) {
+    return view(room, Optional.of(viewer), roundTypeViews, now);
+  }
+
+  static RoomView spectatorViewFor(Room room, List<RoundTypeView> roundTypeViews, Instant now) {
+    return view(room, Optional.empty(), roundTypeViews, now);
+  }
+
+  /**
+   * The games on offer, the same for every viewer. Their choices come from the database, so a room
+   * shown to all its devices asks for them once, not once per device.
+   */
+  static List<RoundTypeView> roundTypeViews(RoundTypes roundTypes) {
+    return roundTypes.available().stream()
+        .map(roundType -> roundTypeView(roundType, roundTypes))
+        .toList();
   }
 
   private static RoomView view(
-      Room room, Optional<Nickname> viewer, RoundTypes roundTypes, Instant now) {
+      Room room, Optional<Nickname> viewer, List<RoundTypeView> roundTypeViews, Instant now) {
     return new RoomView(
         room.code(),
         room.phase(),
@@ -76,9 +95,7 @@ final class RoomProjection {
         room.order(),
         room.preview(),
         playlistView(room, viewer, now),
-        roundTypes.available().stream()
-            .map(roundType -> roundTypeView(roundType, roundTypes))
-            .toList(),
+        roundTypeViews,
         room.match() == null ? null : matchView(room, viewer, now));
   }
 

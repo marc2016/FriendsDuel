@@ -28,6 +28,7 @@ import { taboo } from '@/rounds/taboo/taboo'
 import { bluffGame } from '@/rounds/bluffGame/bluffGame'
 import { drawingGuess } from '@/rounds/drawingGuess/drawingGuess'
 import { tapRace } from '@/rounds/tapRace/tapRace'
+import { pixelSnakes } from '@/rounds/pixelSnakes/pixelSnakes'
 import { hotPotato } from '@/rounds/hotPotato/hotPotato'
 
 export type RoundSettings = NonNullable<PlaylistEntryView['settings']>
@@ -125,6 +126,7 @@ export const ROUND_TYPE_BLOCKS: Partial<Record<string, RoundTypeBlocks>> = {
   bluffGame,
   drawingGuess,
   tapRace,
+  pixelSnakes,
   hotPotato,
 }
 

@@ -621,8 +621,11 @@ class SurveyBoardAcceptanceTest {
     screen.watchRoom(code);
     anna.addPlaylistEntry("surveyBoard", settings);
     skipViews(1, anna, ben, screen);
-    anna.setMultiplier(0, multiplier);
-    skipViews(1, anna, ben, screen);
+    if (multiplier != 1) {
+      // Setting the multiplier it already has changes nothing and brings no view.
+      anna.setMultiplier(0, multiplier);
+      skipViews(1, anna, ben, screen);
+    }
     anna.startEvening();
     for (var device : new BrowserConnection[] {anna, ben, screen}) {
       device.nextMessageOfType("roundStarted");

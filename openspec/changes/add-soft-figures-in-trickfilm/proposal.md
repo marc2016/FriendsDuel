@@ -1,6 +1,8 @@
 # Proposal
 
-Issue: #176 (builds on `add-animated-film-look`, #174)
+Issue: #176
+
+Baut auf `add-animated-film-look` (#174) auf.
 
 ## Why
 

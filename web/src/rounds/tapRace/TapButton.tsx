@@ -89,7 +89,7 @@ export function TapButton({ enabled, act, onPending, confirmed, legEnd }: TapBut
       }}
       onContextMenu={(event) => event.preventDefault()}
       className={cn(
-        'frame aspect-square w-full max-w-72 self-center bg-team-red font-display text-5xl text-foreground shadow-gloss select-none [touch-action:none] [-webkit-touch-callout:none] active:translate-y-1 disabled:opacity-50',
+        'frame-danger aspect-square w-full max-w-72 self-center bg-danger font-display text-5xl text-danger-foreground shadow-gloss-danger select-none [touch-action:none] [-webkit-touch-callout:none] active:translate-y-1 disabled:opacity-50',
       )}
     >
       TIPP!

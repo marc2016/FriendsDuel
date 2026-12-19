@@ -102,7 +102,7 @@ function AddBot({ room, onAddBot }: { room: RoomView; onAddBot: PlayerControls['
           <Button
             key={each}
             size="sm"
-            variant={level === each ? 'default' : 'outline'}
+            variant={level === each ? 'default' : 'secondary'}
             aria-pressed={level === each}
             onClick={() => setLevel(each)}
           >
@@ -115,7 +115,7 @@ function AddBot({ room, onAddBot }: { room: RoomView; onAddBot: PlayerControls['
           <Button
             key={each.name}
             size="sm"
-            variant={team === each.team ? 'default' : 'outline'}
+            variant={team === each.team ? 'default' : 'secondary'}
             aria-pressed={team === each.team}
             onClick={() => setTeam(each.team)}
           >
@@ -141,11 +141,7 @@ function AddBot({ room, onAddBot }: { room: RoomView; onAddBot: PlayerControls['
           ))}
         </ul>
       </div>
-      <Button
-        disabled={full}
-        className="bg-bot text-ink hover:bg-bot/90"
-        onClick={() => onAddBot(level, team)}
-      >
+      <Button disabled={full} onClick={() => onAddBot(level, team)}>
         Bot hinzufügen
       </Button>
       {full && <p className="text-sm text-muted-foreground">Der Raum ist voll.</p>}
@@ -164,7 +160,7 @@ function PlayerActions({ player, otherTeam, controls, movable }: PlayerActionsPr
   return (
     <>
       <Button
-        variant="outline"
+        variant="secondary"
         size="sm"
         disabled={!movable}
         aria-label={`${player.nickname} nach ${otherTeam.name} verschieben`}
@@ -173,7 +169,7 @@ function PlayerActions({ player, otherTeam, controls, movable }: PlayerActionsPr
         Nach {otherTeam.name}
       </Button>
       <Button
-        variant="outline"
+        variant="danger"
         size="sm"
         aria-label={`${player.nickname} entfernen`}
         onClick={() => controls.onRemovePlayer(player.nickname)}
@@ -182,7 +178,7 @@ function PlayerActions({ player, otherTeam, controls, movable }: PlayerActionsPr
       </Button>
       {!player.bot && (
         <Button
-          variant="outline"
+          variant="secondary"
           size="sm"
           disabled={!player.connected}
           aria-label={`${player.nickname} zum Raum-Admin machen`}

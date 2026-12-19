@@ -3,17 +3,17 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import type { ComponentProps } from 'react'
 import { cn } from '@/lib/utils'
 
+// One button style everywhere, on the stage and off it: a pixel frame, square corners, a
+// solid colour and depth below. Primary is the one main action of a view, secondary everything
+// else, danger removes or deletes. No variant has a see-through background.
 const buttonVariants = cva(
-  'inline-flex shrink-0 items-center justify-center gap-2 rounded-md text-sm font-semibold whitespace-nowrap motion-safe:transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background on-stage:active:translate-y-1 disabled:pointer-events-none disabled:opacity-50',
+  'inline-flex shrink-0 items-center justify-center gap-2 rounded-none text-sm font-semibold whitespace-nowrap motion-safe:transition-[filter,translate] outline-none hover:brightness-110 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:translate-y-1 disabled:pointer-events-none disabled:opacity-50',
   {
     variants: {
       variant: {
-        default:
-          'bg-primary text-primary-foreground shadow-glow hover:bg-primary/90 on-stage:frame on-stage:shadow-gloss-gold',
-        secondary:
-          'bg-secondary text-secondary-foreground hover:bg-secondary/80 on-stage:frame-quiet on-stage:shadow-gloss',
-        outline:
-          'border border-input bg-transparent text-foreground hover:bg-secondary on-stage:frame-quiet on-stage:shadow-gloss',
+        default: 'frame bg-primary text-primary-foreground shadow-gloss-gold',
+        secondary: 'frame-quiet bg-secondary text-secondary-foreground shadow-gloss',
+        danger: 'frame-danger bg-danger text-danger-foreground shadow-gloss-danger',
       },
       size: {
         default: 'h-10 px-4',

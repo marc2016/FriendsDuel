@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { ComponentProps } from 'react'
 import type { RoomView } from '@/generated/messages'
@@ -50,7 +50,7 @@ const lobbySeenByItsAdmin: RoomView = {
 }
 
 describe('RoomSection', () => {
-  it('applies a changed number of places in the lobby', async () => {
+  it('saves a changed number of places in the lobby by itself', async () => {
     const user = userEvent.setup()
     const onSetMaxPlayers = vi.fn()
     renderSection({ onSetMaxPlayers })
@@ -59,16 +59,16 @@ describe('RoomSection', () => {
     expect(places).toHaveValue(12)
     await user.clear(places)
     await user.type(places, '6')
-    await user.click(screen.getByRole('button', { name: 'Spielerplätze übernehmen' }))
 
-    expect(onSetMaxPlayers).toHaveBeenCalledExactlyOnceWith(6)
+    await waitFor(() => expect(onSetMaxPlayers).toHaveBeenCalledExactlyOnceWith(6))
+    expect(screen.queryByRole('button', { name: /übernehmen/ })).toBeNull()
   })
 
   it('only shows the number of places once the evening runs', () => {
     renderSection({}, { ...lobbySeenByItsAdmin, phase: 'ROUND', maxPlayers: 8 })
 
     expect(screen.queryByLabelText('Spielerplätze')).toBeNull()
-    expect(screen.queryByRole('button', { name: 'Spielerplätze übernehmen' })).toBeNull()
+    expect(screen.queryByRole('button', { name: /übernehmen/ })).toBeNull()
     expect(screen.getByText('Spielerplätze').nextElementSibling).toHaveTextContent('8')
   })
 

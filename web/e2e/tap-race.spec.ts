@@ -32,7 +32,6 @@ async function addTapRace(page: Page, mode: 'Jeder für sich' | 'Team-Staffel', 
   const round = await entrySettingsOf(page, position)
   await round.getByLabel('Ablauf').selectOption({ label: mode })
   await round.getByLabel('Läufe').fill(String(heats))
-  await round.getByRole('button', { name: `Runde ${position + 1} übernehmen` }).click()
   await expect(
     (await showSettingsSection(page, 'Playlist')).getByRole('listitem').nth(position),
   ).toContainText(`${heats === 1 ? '1 Lauf' : `${heats} Läufe`} · ${mode} · 20 Punkte`)

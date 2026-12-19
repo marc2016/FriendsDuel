@@ -15,7 +15,7 @@ export function AcceptAnswer({ correction, onAccept, problem }: AcceptAnswerProp
     <div className="flex flex-col gap-2">
       <Button
         type="button"
-        variant="outline"
+        variant="secondary"
         aria-expanded={choosing}
         onClick={() => setChoosing(!choosing)}
       >

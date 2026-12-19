@@ -76,7 +76,7 @@ function ScoreCorrector({ scores, onCorrectScore }: ScoreCorrectorProps) {
           onChange={(event) => setAmount(event.target.value)}
         />
       </div>
-      <Button type="submit" variant="outline" disabled={Number(amount) === 0}>
+      <Button type="submit" variant="secondary" disabled={Number(amount) === 0}>
         Korrigieren
       </Button>
     </form>

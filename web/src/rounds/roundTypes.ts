@@ -21,11 +21,13 @@ import { musicQuiz } from '@/rounds/musicQuiz/musicQuiz'
 import { pictureZoom } from '@/rounds/pictureZoom/pictureZoom'
 import { colourSequence } from '@/rounds/colourSequence/colourSequence'
 import { reactionRound } from '@/rounds/reactionRound/reactionRound'
+import { stackingTower } from '@/rounds/stackingTower/stackingTower'
 import { towerDefense } from '@/rounds/towerDefense/towerDefense'
 import { taboo } from '@/rounds/taboo/taboo'
 import { bluffGame } from '@/rounds/bluffGame/bluffGame'
 import { drawingGuess } from '@/rounds/drawingGuess/drawingGuess'
 import { tapRace } from '@/rounds/tapRace/tapRace'
+import { hotPotato } from '@/rounds/hotPotato/hotPotato'
 
 export type RoundSettings = NonNullable<PlaylistEntryView['settings']>
 
@@ -115,11 +117,13 @@ export const ROUND_TYPE_BLOCKS: Partial<Record<string, RoundTypeBlocks>> = {
   pictureZoom,
   reactionRound,
   colourSequence,
+  stackingTower,
   towerDefense,
   taboo,
   bluffGame,
   drawingGuess,
   tapRace,
+  hotPotato,
 }
 
 export function roundTypeOf(roundTypes: RoundTypeView[], roundType: string) {

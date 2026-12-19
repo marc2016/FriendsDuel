@@ -189,6 +189,8 @@ class ReactionRoundAcceptanceTest {
       viewWhere(anna, view -> view.get("match").get("pause").isNull());
 
       press(carla, 240);
+      // The press must have reached the round before the heat runs out.
+      viewWhere(carla, view -> contentIn(view).path("ownPress").asInt() == 240);
       time.advanceBy(Duration.ofMillis(4_600));
 
       JsonNode result = contentIn(viewWhere(anna, view -> hasResult(view))).get("result");

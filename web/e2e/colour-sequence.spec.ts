@@ -106,8 +106,9 @@ test('two phones repeat the growing sequence the TV shows, and the team of the l
   await expect(roundView.getByText('Jetzt nachtippen')).toBeVisible()
   await expect(anna.getByText('0 von 2 richtig')).toBeVisible()
   await tapAll(anna, first)
-  await tapAll(ben, first)
+  // Only until Ben is through too: then the pass ends and the headline moves on.
   await expect(anna.getByText('Geschafft – warte auf die anderen')).toBeVisible()
+  await tapAll(ben, first)
 
   await expect(roundView.getByText('Folge · 3 Farben')).toBeVisible({ timeout: 10_000 })
   const second = await sequenceOf(screen, 3)

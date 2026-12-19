@@ -108,6 +108,8 @@ test('the room admin closes the room in the middle of a round, which ends the ev
   await addTestRound(anna, 10)
   await anna.getByRole('button', { name: 'Abend starten' }).click()
   await expect(ben.getByRole('button', { name: 'Buzzer' })).toBeVisible()
+  // The lobby has a settings menu too: open it only once the round shows on Anna's phone as well.
+  await expect(anna.getByRole('region', { name: 'Runde' })).toBeVisible()
   const menu = await openSettings(anna, 'Raum')
 
   await menu.getByRole('button', { name: 'Raum schließen' }).click()

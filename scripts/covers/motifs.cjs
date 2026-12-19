@@ -304,6 +304,28 @@ const MOTIFS = [
     ]),
   },
   {
+    id: "tapRace",
+    name: "Tipp-Rennen",
+    grid: fromRows([
+      "...Y............",
+      "...L............",
+      "...LWWKKWWKK....",
+      "...LWWKKWWKK....",
+      "...LKKWWKKWW....",
+      "...LKKWWKKWW....",
+      "...LWWKKWWKK....",
+      "...LWWKKWWKK....",
+      "...L............",
+      "...L............",
+      "...L...YYYYYYYY.",
+      "...L............",
+      "...L.....OOOOOO.",
+      "...L............",
+      "...L.ppRRRRRRRR.",
+      "................",
+    ]),
+  },
+  {
     id: "colourSequence",
     name: "Farbfolge",
     grid: fromRows([

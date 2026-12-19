@@ -15,6 +15,7 @@ const testRound = {
   offered: true,
   notOfferedReason: null,
   botsCanPlay: false,
+  thinkingBotsCanPlay: false,
   description: 'Eine kurze Runde zum Ausprobieren: Wer zuerst buzzert, holt die Punkte.',
   lineup: 'EVERYONE' as const,
   minutes: 1,

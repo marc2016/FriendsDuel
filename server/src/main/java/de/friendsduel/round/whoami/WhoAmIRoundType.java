@@ -1,8 +1,11 @@
 package de.friendsduel.round.whoami;
 
+import de.friendsduel.room.BotLevel;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Team;
+import de.friendsduel.round.BotMind;
+import de.friendsduel.round.BotMove;
 import de.friendsduel.round.Lineup;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEffect.ForEveryone;
@@ -55,15 +58,17 @@ class WhoAmIRoundType implements RoundType<WhoAmISettings, WhoAmI> {
 
   private static final Duration REVEAL = Duration.ofSeconds(15);
   private static final int SPOKEN_QUESTION = 1;
-  private static final int GUESS = 2;
+  static final int GUESS = 2;
   private static final int MAX_QUESTION_LENGTH = 120;
   private static final int MAX_GUESS_LENGTH = 60;
   private static final String NOT_ALLOWED = "Das ist gerade nicht erlaubt.";
 
   private final WhoAmICatalog catalog;
+  private final BotMind mind;
 
-  WhoAmIRoundType(WhoAmICatalog catalog) {
+  WhoAmIRoundType(WhoAmICatalog catalog, BotMind mind) {
     this.catalog = catalog;
+    this.mind = mind;
   }
 
   @Override
@@ -398,6 +403,16 @@ class WhoAmIRoundType implements RoundType<WhoAmISettings, WhoAmI> {
     if (Objects.equals(input.choice(), SPOKEN_QUESTION) && state.questionsLeft(player) == 0) {
       throw new RejectionException("Du hast keine Frage mehr, gib einen Tipp ab.");
     }
+  }
+
+  @Override
+  public boolean thinkingBotsCanPlay() {
+    return true;
+  }
+
+  @Override
+  public Optional<BotMove> botMove(WhoAmI state, Nickname bot, BotLevel level) {
+    return WhoAmIBot.move(state, bot, level, mind);
   }
 
   @Override

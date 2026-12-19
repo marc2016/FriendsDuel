@@ -19,11 +19,12 @@ Beide Modi sind dasselbe Spiel im selben Raum. Ein Hauptbildschirm kommt dazu, w
 
 ## Beispiele
 
-| Spiel                      | Hauptbildschirm                           | Handy                                                                                  |
-| -------------------------- | ----------------------------------------- | -------------------------------------------------------------------------------------- |
-| Umfragebrett (Fragenduell) | Frage, Brett, Punktestand, wer am Zug ist | Buzzer und Feld zum Eintippen der Antwort                                              |
-| Filmplakate                | das Plakat, Punktestand, Restzeit         | Buzzer und Feld zum Eintippen des Filmtitels                                           |
-| Tower Defense (#4)         | alle Spielfelder nebeneinander            | das eigene Spielfeld, um zu sehen, wo man baut, und die Knöpfe zum Bauen und Angreifen |
-| Tipp-Rennen (#105)         | alle Bahnen mit den Figuren der Spieler   | der große Knopf „TIPP!“, die eigene Tippzahl, der Platz und alle Bahnen klein          |
+| Spiel                      | Hauptbildschirm                                                 | Handy                                                                                  |
+| -------------------------- | --------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Umfragebrett (Fragenduell) | Frage, Brett, Punktestand, wer am Zug ist                       | Buzzer und Feld zum Eintippen der Antwort                                              |
+| Filmplakate                | das Plakat, Punktestand, Restzeit                               | Buzzer und Feld zum Eintippen des Filmtitels                                           |
+| Tower Defense (#4)         | alle Spielfelder nebeneinander                                  | das eigene Spielfeld, um zu sehen, wo man baut, und die Knöpfe zum Bauen und Angreifen |
+| Tipp-Rennen (#105)         | alle Bahnen mit den Figuren der Spieler                         | der große Knopf „TIPP!“, die eigene Tippzahl, der Platz und alle Bahnen klein          |
+| Heiße Kartoffel (#106)     | alle Figuren in einer Reihe, die Kartoffel im Flug und der Puff | der Tippknopf zum Abkühlen und je Gegner ein Wurfknopf, die Reihe klein                |
 
 Lässt sich ein Modus für ein Spiel nicht sinnvoll umsetzen, steht im Proposal, welcher fehlt und warum.

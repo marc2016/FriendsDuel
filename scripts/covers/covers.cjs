@@ -25,10 +25,14 @@ const GAMES = {
   musicQuiz: { base: "#1a0f3a", ray: "#2a1a5a", star: "#ff8a96" },
   pictureZoom: { base: "#0b2a33", ray: "#113d4a", star: "#ffd23f" },
   bluffGame: { base: "#2e1a08", ray: "#45280e", star: "#9ad8ff" },
+  blindStopwatch: { base: "#0e1a2a", ray: "#18304a", star: "#ff3b4f" },
   reactionRound: { base: "#33240a", ray: "#4a3510", star: "#ff3b4f" },
   drawingGuess: { base: "#0a2a2a", ray: "#123e3e", star: "#ffd23f" },
   tapRace: { base: "#2a0a2e", ray: "#3e1244", star: "#3fdc7a" },
   pixelSnakes: { base: "#0a2a14", ray: "#123e20", star: "#ffd23f" },
+  colourSequence: { base: "#1a1030", ray: "#2a1a4a", star: "#3fdc7a" },
+  stackingTower: { base: "#0a1e3a", ray: "#122c52", star: "#ffd23f" },
+  hotPotato: { base: "#3a1a06", ray: "#52260c", star: "#ffd23f" },
 };
 
 const FORMS = {

@@ -96,6 +96,8 @@ Soll auf allen Geräten im selben Moment etwas erscheinen, ohne dass der Server 
 
 Damit das Signal überall gleichzeitig erscheint, stellt jedes Gerät seine Uhr nach dem Server wie bei NTP: Gleich nach dem Verbinden und dann alle 30 Sekunden schickt es einige Nachrichten `syncClock` mit seiner Zeit, der Server antwortet sofort mit `clockSynced` und seiner Zeit. Aus der Antwort mit der kürzesten Umlaufzeit rechnet das Gerät den Versatz seiner Uhr; sein Fehler ist höchstens die halbe Umlaufzeit, bei gleich schnellen Hin- und Rückwegen nur wenige Millisekunden. Bis die erste Antwort da ist, gilt wie früher `serverTime` der letzten Sicht. Der Versatz gilt auch für Restzeiten.
 
+Die Blind-Stoppuhr nutzt `signalAt` als Start ihrer Uhr: Jedes Gerät lässt die Uhr in dem Bild bei 0,00 loslaufen, in dem der Zeitpunkt erreicht ist, und misst die gestoppte Zeit selbst, vom Startbild bis zur Berührung, als gemessene Dauer in `RoundInput`. Weil Anfang und Ende auf derselben Uhr desselben Geräts liegen, verschiebt ein ungenauer Versatz nur, wann die Uhr auf diesem Gerät losläuft, nicht die gemessene Zeit. Nach einer Pause oder einem Neuladen misst das Gerät ab dem verschobenen `signalAt`.
+
 ### Speichern
 
 Die Plattform speichert den Raum nach jeder Änderung, damit ein laufender Abend einen Neustart des Servers übersteht. Den Rundenzustand legt sie dabei als JSON unter der `id` des Rundentyps ab und liest ihn nach dem Neustart als `stateType()` wieder ein. Damit das gelingt, muss der Zustand mit Jackson hin und zurück dieselben Werte ergeben:
@@ -268,6 +270,7 @@ Je Rundentyp gibt es in `web/src/rounds/roundTypes.ts` einen Eintrag in `ROUND_T
 | `answerField`    | optional: `{ placeholder, maxLength, kind? }` für das Antwortfeld der Plattform; ohne Angabe „Antwort eingeben“ und 200 (siehe unten zu `kind`) | keine Angabe                                    |
 | `avatarCues`     | optional: welche Effekte Figuren erschrecken oder traurig machen (siehe [Gesichter der Figuren](#gesichter-der-figuren))                        | keine Angabe                                    |
 | `ownBuzzer`      | optional: Der `PhoneView` stellt für `BUZZ` einen eigenen Knopf, die Plattform zeigt dann ihren Buzzer nicht                                    | keine Angabe                                    |
+| `sounds`         | optional: welche Töne der Fernseher zu einem Effekt der Runde spielt (siehe [Töne der Rundentypen](#töne-der-rundentypen))                       | keine Angabe                                    |
 
 Die Bausteine bekommen diese Props:
 
@@ -338,6 +341,10 @@ avatarCues: (effect) => {
 Die mitgelieferten Rundentypen geben diese Cues: Beim Umfragebrett erschreckt `struck` die Figuren des Teams, das den Strike bekommt; der Effekt nennt es in `team`, es ist das Team mit der Kontrolle, auch bei abgelaufener Zeit und beim dritten Strike vor dem Klauen. Ein gescheitertes Klauen ist kein Strike: Der Topf geht an das Team mit der Kontrolle, und dessen Punkte machen das klauende Team ohnehin traurig. Bei den Filmplakaten erschreckt `wrongTitle` die Figur des Spielers, der den falschen Titel geraten hat, und bei `unsolved` schauen die Figuren beider Teams traurig.
 
 Ohne `avatarCues` bleiben die Gesichter bei Effekten der Runde normal; Punkte bewegen sie trotzdem, weil die von der Plattform kommen. Die Testrunde braucht deshalb keine Angabe: Ihr Buzzern bringt Punkte und damit `scoreChanged`. `avatarCues` liest nur den Effekt, schickt nichts und ändert nichts. Die Funktion läuft auf jedem Gerät, das den Effekt bekommt, also für einen `ForTeam`-Effekt nur bei diesem Team.
+
+## Töne der Rundentypen
+
+Ein Rundentyp kann zu seinen Effekten Töne am Fernseher angeben: `sounds(effect)` gibt für einen `roundEffect` seiner `id` eine Liste von `Tone = { type, frequency, delay, duration }` zurück oder `undefined`. Die Zuschaueransicht spielt sie wie ihre eigenen Klänge, also erst nach dem Freischalten, nicht bei stummgeschaltetem Ton und nur für Show-Momente, die live ankommen. Handys spielen keine Töne. Die Farbfolge gibt so jedem Feld beim Aufleuchten seinen eigenen Ton.
 
 ## Was die Spiele nicht ändern
 

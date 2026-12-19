@@ -6,7 +6,7 @@
 
 ## Was FriendsDuel kann
 
-- **Vierzehn Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich?, Zeichnen & Raten, Stadt, Land, Fluss, Tabu, Bluff-Quiz, Bildzoom, Reaktionsrunde, Tipp-Rennen, Pixel-Schlangen und Turmverteidigung, dazu Filmplakate, wenn ein TMDB-Schlüssel eingerichtet ist, und das Musikquiz, wenn der Hauptadmin es einschaltet.
+- **Achtzehn Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich?, Zeichnen & Raten, Stadt, Land, Fluss, Tabu, Bluff-Quiz, Bildzoom, Reaktionsrunde, Tipp-Rennen, Heiße Kartoffel, Stapelturm, Farbfolge, Blind-Stoppuhr, Pixel-Schlangen und Turmverteidigung, dazu Filmplakate, wenn ein TMDB-Schlüssel eingerichtet ist, und das Musikquiz, wenn der Hauptadmin es einschaltet.
 - **Tausende Inhalte dabei:** 400 Umfragen, 586 Mehrheitsfragen, 806 Schätzfragen, 461 Wortpaare, 1.030 Begriffe, 663 Zeichenbegriffe, 3.369 Antworten für Stadt, Land, Fluss, 1.293 Tabu-Karten, 432 Bluff-Fragen, 558 Bilder und 683 Lieder fürs Musikquiz, auf Deutsch und geprüft. Noch nie gestellte Fragen kommen zuerst dran.
 - **Am Tisch oder online:** Ein Fernseher zeigt das Spiel groß, die Handys sind Buzzer und Eingabe. Oder jeder spielt an seinem eigenen Gerät.
 - **Ein Abend nach Wunsch:** Der Raum-Admin stellt eine Playlist aus Runden zusammen, jede mit eigenen Einstellungen und einem Punkte-Multiplikator von ×1 bis ×5.
@@ -263,6 +263,32 @@ Ein kurzes Minispiel: Alle tippen so schnell sie können auf ihr Handy, und jede
 <p>
   <img src="docs/screenshots/tap-race/phone-tap-race.png" alt="Handy beim Tipp-Rennen: kleine Bahnen, Tippzahl, Platz und der große Knopf TIPP!" width="250">
   <img src="docs/screenshots/tap-race/phone-tap-race-relay.png" alt="Handy in der Team-Staffel nach dem Wechsel" width="250">
+### Stapelturm
+
+Ein kurzes Minispiel: Beide Teams bauen gleichzeitig einen Turm. Über dem Turm pendelt ein Stein, ein Tipp lässt ihn fallen, und was übersteht, wird abgeschnitten. Der höhere Turm gewinnt.
+
+- Im Team wird reihum gesetzt; mit jedem Stein pendelt der nächste schneller.
+- Ein perfekt gesetzter Stein bringt Bonuspunkte.
+- Gewertet wird die Stelle, die das Handy beim Tippen zeigte, eine langsame Verbindung kostet also nichts.
+
+![Stapelturm auf dem Fernseher: die Türme von Rot und Blau mit pendelnden Steinen](docs/screenshots/stacking-tower/tv-stacking-tower.png)
+
+<p>
+  <img src="docs/screenshots/stacking-tower/phone-stacking-tower.png" alt="Handy am Zug: eigener Turm groß, der andere klein, darunter der Knopf Fallen lassen" width="250">
+</p>
+
+### Heiße Kartoffel
+
+Ein kurzes Minispiel: Eine heiße Kartoffel wandert zwischen den Teams hin und her und platzt nach einer geheimen Zeit. Wer sie dann hält, schenkt dem anderen Team Punkte.
+
+- Wer die Kartoffel hat, tippt sie 8-mal kühl und wirft sie dann einem Gegner seiner Wahl zu.
+- Die Zündschnur ist geheim, zwischen 20 und 45 Sekunden; wer zu lange zögert, verliert die Kartoffel nach 10 Sekunden von selbst.
+- Der Fernseher zeigt alle Figuren in einer Reihe mit der Kartoffel im Flug und einem Puff aus Kartoffelbrei, das Handy den Tippknopf und die Wurfknöpfe.
+
+![Heiße Kartoffel auf dem Fernseher: Anna und Carla in einer Reihe, die Kartoffel schwebt über Carla](docs/screenshots/hot-potato/tv-hot-potato.png)
+
+<p>
+  <img src="docs/screenshots/hot-potato/phone-hot-potato.png" alt="Handy mit der Kartoffel: Tippknopf und Wurfknopf" width="250">
 </p>
 
 ### Pixel-Schlangen
@@ -296,6 +322,36 @@ Alle warten auf das Signal. Wer nach „JETZT!“ als Erster drückt, holt seine
   <img src="docs/screenshots/phone-reaktion-warten.png" alt="Handy bei der Reaktionsrunde: der große Knopf zeigt Warten" width="250">
   <img src="docs/screenshots/phone-reaktion-jetzt.png" alt="Handy beim Signal: der Knopf wird gelb und zeigt JETZT!" width="250">
   <img src="docs/screenshots/phone-reaktion-rangliste.png" alt="Handy nach dem Durchgang: Rangliste mit allen Zeiten" width="250">
+</p>
+
+### Blind-Stoppuhr
+
+Eine Uhr läuft los, und alle drücken STOPP, wenn sie glauben, dass genau 10 Sekunden um sind. Der Haken: Nach 3 Sekunden wird die Uhr blind.
+
+- Wer am nächsten am Ziel ist, holt seinem Team die Punkte. Zu früh zählt wie zu spät.
+- Gemessen wird auf dem eigenen Handy, eine langsame Verbindung kostet also nichts.
+- Wer mag, stellt ein wechselndes Ziel von 7, 10 oder 15 Sekunden ein.
+
+![Blind-Stoppuhr auf dem Fernseher: Ziel 10,00 s, die Uhr steht bei 0,28](docs/screenshots/blind-stopwatch/tv-blind-stopwatch.png)
+
+![Auflösung auf dem Fernseher: Anna war mit 8,29 s am nächsten dran](docs/screenshots/blind-stopwatch/tv-blind-stopwatch-result.png)
+
+<p>
+  <img src="docs/screenshots/blind-stopwatch/phone-blind-stopwatch.png" alt="Handy im blinden Teil: ??,?? und der große rote STOPP-Knopf" width="250">
+</p>
+
+### Farbfolge
+
+Der Fernseher spielt eine Folge aus vier Farbfeldern vor, mit Ton. Alle tippen sie gleichzeitig auf dem Handy nach, und jeder Durchgang hat eine Farbe mehr.
+
+- Wer sich vertippt oder zu langsam ist, ist raus. Das Team des letzten Spielers gewinnt.
+- Jedes Feld hat ein Zeichen (Dreieck, Quadrat, Plus, Raute), so geht es auch ohne Farben.
+- Wer mag, stellt ein, dass die Folge nur am Fernseher leuchtet.
+
+![Farbfolge auf dem Fernseher: das grüne Feld leuchtet](docs/screenshots/colour-sequence/tv-colour-sequence.png)
+
+<p>
+  <img src="docs/screenshots/colour-sequence/phone-colour-sequence.png" alt="Handy beim Nachtippen: zwei von drei Farben richtig" width="250">
 </p>
 
 ### Filmplakate

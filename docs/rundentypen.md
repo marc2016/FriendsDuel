@@ -222,6 +222,8 @@ Die Oberfläche holt alle Effekte seit der letzten Sicht über `useShowMomentsSi
 
 ### Zustellung der Effekte
 
+Eine Sicht, die sich für ein Gerät bis auf die Serverzeit nicht von der zuletzt an dieses Gerät geschickten unterscheidet, schickt die Plattform nicht noch einmal; Effekte schickt sie immer. Eine Eingabe, die nur die Sicht des eigenen Spielers ändert, etwa ein vorgemerkter Richtungswechsel der Pixel-Schlangen, geht so nur an ihn, eine Eingabe ohne Wirkung an niemanden. Das hält Echtzeit-Runden mit vielen Eingaben leicht.
+
 Die Plattform schickt jeden Effekt als eigene Nachricht `roundEffect` mit der `id` des Rundentyps, und zwar im selben Zug wie die Sicht, zu der er gehört, und nach ihr. Eigene Effekte erzeugt die Plattform dort, wo ihr der Moment gehört: Ändert sich der Punktestand eines Teams, folgt nach den Effekten der Runde die Nachricht `scoreChanged` mit Team und neuem Stand.
 
 Die Sicht muss ohne jeden Effekt richtig sein. Ein Gerät, das sich neu verbindet oder neu lädt, bekommt nur die Sicht und keine vergangenen Effekte; es zeigt denselben Stand, nur ohne Animation. Deshalb steht auch in `TestRoundView`, wer zuerst gebuzzert hat.

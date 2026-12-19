@@ -6,7 +6,7 @@
 
 ## Was FriendsDuel kann
 
-- **Dreizehn Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich?, Zeichnen & Raten, Stadt, Land, Fluss, Tabu, Bluff-Quiz, Bildzoom, Reaktionsrunde, Tipp-Rennen und Turmverteidigung, dazu Filmplakate, wenn ein TMDB-Schlüssel eingerichtet ist, und das Musikquiz, wenn der Hauptadmin es einschaltet.
+- **Vierzehn Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich?, Zeichnen & Raten, Stadt, Land, Fluss, Tabu, Bluff-Quiz, Bildzoom, Reaktionsrunde, Tipp-Rennen, Pixel-Schlangen und Turmverteidigung, dazu Filmplakate, wenn ein TMDB-Schlüssel eingerichtet ist, und das Musikquiz, wenn der Hauptadmin es einschaltet.
 - **Tausende Inhalte dabei:** 400 Umfragen, 586 Mehrheitsfragen, 806 Schätzfragen, 461 Wortpaare, 1.030 Begriffe, 663 Zeichenbegriffe, 3.369 Antworten für Stadt, Land, Fluss, 1.293 Tabu-Karten, 432 Bluff-Fragen, 558 Bilder und 683 Lieder fürs Musikquiz, auf Deutsch und geprüft. Noch nie gestellte Fragen kommen zuerst dran.
 - **Am Tisch oder online:** Ein Fernseher zeigt das Spiel groß, die Handys sind Buzzer und Eingabe. Oder jeder spielt an seinem eigenen Gerät.
 - **Ein Abend nach Wunsch:** Der Raum-Admin stellt eine Playlist aus Runden zusammen, jede mit eigenen Einstellungen und einem Punkte-Multiplikator von ×1 bis ×5.
@@ -263,6 +263,21 @@ Ein kurzes Minispiel: Alle tippen so schnell sie können auf ihr Handy, und jede
 <p>
   <img src="docs/screenshots/tap-race/phone-tap-race.png" alt="Handy beim Tipp-Rennen: kleine Bahnen, Tippzahl, Platz und der große Knopf TIPP!" width="250">
   <img src="docs/screenshots/tap-race/phone-tap-race-relay.png" alt="Handy in der Team-Staffel nach dem Wechsel" width="250">
+</p>
+
+### Pixel-Schlangen
+
+Ein kurzes Minispiel: Alle steuern gleichzeitig eine Pixel-Schlange auf einem gemeinsamen Feld. Münzen machen länger, ein Zusammenstoß mit Wand oder Schlange setzt auf Länge 3 zurück.
+
+- Gelenkt wird mit dem Steuerkreuz auf dem Handy, am Rechner auch mit Pfeiltasten oder W, A, S, D.
+- Nach zwei Minuten gewinnt das Team mit den im Schnitt längeren Schlangen; die längste Schlange bringt einen Bonus.
+- Der Fernseher zeigt das Feld groß und alle Spieler nach Länge, das Handy die eigene Farbe, die Länge und das Feld klein.
+
+![Pixel-Schlangen auf dem Fernseher: das Feld mit zwei Schlangen und Münzen, rechts die Spieler nach Länge](docs/screenshots/pixel-snakes/tv-pixel-snakes.png)
+
+<p>
+  <img src="docs/screenshots/pixel-snakes/phone-pixel-snakes.png" alt="Handy bei den Pixel-Schlangen: eigene Farbe, Länge, das Feld klein und das Steuerkreuz" width="250">
+  <img src="docs/screenshots/pixel-snakes/phone-pixel-snakes-restart.png" alt="Handy nach einem Zusammenstoß: Neustart in 2 Sekunden" width="250">
 </p>
 
 ### Reaktionsrunde

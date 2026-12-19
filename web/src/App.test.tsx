@@ -209,6 +209,29 @@ const ROUND_BREAK_BEFORE_THE_SECOND_ROUND: RoomView = {
   },
 }
 
+// Anna is greeted from a second before the server sent this view, Ben right after her.
+const GREETING_OF_ANNA_SEEN_BY_ANNA: RoomView = seenBy(
+  {
+    ...ROUND_OF_ANNA_AND_BEN,
+    match: {
+      ...ROUND_OF_ANNA_AND_BEN.match!,
+      pause: {
+        since: SERVER_TIME - 20_000,
+        missingTeams: [],
+        forMissingTeam: false,
+        intro: true,
+        introEndsAt: SERVER_TIME + 7_000,
+        greetingStartsAt: SERVER_TIME - 1_000,
+        greetings: [
+          { nickname: 'Anna', sentence: 4 },
+          { nickname: 'Ben', sentence: 0 },
+        ],
+      },
+    },
+  },
+  'Anna',
+)
+
 const TEST_ROUND_OFFERED = [
   {
     id: 'testRound',
@@ -1421,6 +1444,18 @@ describe('App', () => {
     expect(screen.getByRole('alert')).toHaveTextContent('Das darf nur der Raum-Admin.')
   })
 
+  it('keeps showing why the server rejected an action when another player waves', () => {
+    render(<App />)
+    act(() => FakeWebSocket.latest.receive(LOBBY_OF_ANNA_AND_BEN))
+    act(() =>
+      FakeWebSocket.latest.receive({ type: 'rejected', message: 'Das darf nur der Raum-Admin.' }),
+    )
+
+    act(() => FakeWebSocket.latest.receive({ type: 'waved', nickname: 'Anna', at: SERVER_TIME }))
+
+    expect(screen.getByRole('alert')).toHaveTextContent('Das darf nur der Raum-Admin.')
+  })
+
   it('no longer shows a rejection once the player takes the next action', async () => {
     const user = userEvent.setup()
     render(<App />)
@@ -1588,6 +1623,32 @@ describe('App', () => {
     expect(FakeWebSocket.latest.sent).toEqual([{ type: 'buzz' }])
   })
 
+  it('tells the server when the greeted player waves', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    act(() => FakeWebSocket.latest.receive(GREETING_OF_ANNA_SEEN_BY_ANNA))
+
+    await user.click(screen.getByRole('button', { name: 'Winken' }))
+
+    expect(FakeWebSocket.latest.sent).toEqual([{ type: 'wave' }])
+  })
+
+  it('lets the greeted figure wave once the server reports the wave', () => {
+    vi.useFakeTimers({ now: SERVER_TIME })
+    try {
+      render(<App />)
+      act(() => FakeWebSocket.latest.receive(seenBy(GREETING_OF_ANNA_SEEN_BY_ANNA, 'Ben')))
+
+      act(() => FakeWebSocket.latest.receive({ type: 'waved', nickname: 'Anna', at: SERVER_TIME }))
+      act(() => vi.advanceTimersByTime(40))
+
+      const scene = screen.getByTestId('greeting-scene')
+      expect(within(scene).getByRole('img', { name: 'Anna' })).toHaveAttribute('data-mood', 'happy')
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
   it('tells the server the answer that the player typed as an action in the round', async () => {
     const user = userEvent.setup()
     render(<App />)
@@ -1721,6 +1782,8 @@ describe('App', () => {
                 forMissingTeam: false,
                 intro: false,
                 introEndsAt: null,
+                greetingStartsAt: null,
+                greetings: [],
               },
             },
           },

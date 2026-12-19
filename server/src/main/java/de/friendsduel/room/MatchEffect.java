@@ -1,6 +1,7 @@
 package de.friendsduel.room;
 
 import de.friendsduel.round.RoundEffect;
+import java.time.Instant;
 import java.util.Optional;
 
 public sealed interface MatchEffect {
@@ -14,4 +15,6 @@ public sealed interface MatchEffect {
   record RoundStarted(int number, int count) implements MatchEffect {}
 
   record EveningFinished(Optional<Team> winner) implements MatchEffect {}
+
+  record Waved(Nickname player, Instant at) implements MatchEffect {}
 }

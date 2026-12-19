@@ -13,4 +13,8 @@ public record RoomChange(Room room, List<MatchEffect> effects, boolean light) {
   public static RoomChange withoutEffects(Room room) {
     return new RoomChange(room, List.of());
   }
+
+  public static RoomChange light(Room room, List<MatchEffect> effects) {
+    return new RoomChange(room, effects, true);
+  }
 }

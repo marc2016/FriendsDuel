@@ -329,6 +329,8 @@ describe('SpectatorPage', () => {
       forMissingTeam: false,
       intro: false,
       introEndsAt: null,
+      greetingStartsAt: null,
+      greetings: [],
     }
     const { rerender } = render(<SpectatorPage room={marcAtTurn} serverClockOffset={0} />)
 
@@ -396,6 +398,8 @@ describe('SpectatorPage', () => {
       forMissingTeam: false,
       intro: false,
       introEndsAt: null,
+      greetingStartsAt: null,
+      greetings: [],
     }
     for (const room of [roundSeenByAScreen, roundBreakSeenByAScreen]) {
       const { unmount } = render(
@@ -425,6 +429,8 @@ describe('SpectatorPage', () => {
               forMissingTeam: false,
               intro: false,
               introEndsAt: null,
+              greetingStartsAt: null,
+              greetings: [],
             },
           },
         }}

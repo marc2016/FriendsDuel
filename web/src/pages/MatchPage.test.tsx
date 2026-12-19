@@ -502,6 +502,8 @@ describe('MatchPage', () => {
           forMissingTeam: false,
           intro: false,
           introEndsAt: null,
+          greetingStartsAt: null,
+          greetings: [],
         },
       }),
     })
@@ -522,6 +524,8 @@ describe('MatchPage', () => {
             forMissingTeam: false,
             intro: false,
             introEndsAt: null,
+            greetingStartsAt: null,
+            greetings: [],
           },
         },
       },
@@ -539,6 +543,8 @@ describe('MatchPage', () => {
           forMissingTeam: false,
           intro: false,
           introEndsAt: null,
+          greetingStartsAt: null,
+          greetings: [],
         },
       }),
     })
@@ -555,6 +561,8 @@ describe('MatchPage', () => {
           forMissingTeam: false,
           intro: false,
           introEndsAt: null,
+          greetingStartsAt: null,
+          greetings: [],
         },
       }),
     })
@@ -573,6 +581,8 @@ describe('MatchPage', () => {
           forMissingTeam: true,
           intro: false,
           introEndsAt: null,
+          greetingStartsAt: null,
+          greetings: [],
         },
       }),
     })
@@ -633,6 +643,8 @@ describe('MatchPage', () => {
           forMissingTeam: true,
           intro: false,
           introEndsAt: null,
+          greetingStartsAt: null,
+          greetings: [],
         },
       }),
     })

@@ -152,6 +152,7 @@ function PlayerAndSpectatorScreens({
     showMoments,
     entrances,
     previousScores,
+    wave,
     foundRoomCode,
     pendingInvitationCode,
     problem,
@@ -192,6 +193,7 @@ function PlayerAndSpectatorScreens({
       onHandOverAdmin: (nickname) => send({ type: 'handOverAdmin', nickname }),
       onCorrectScore: (team, amount) => send({ type: 'correctScore', team, amount }),
     }
+    const viewer = watchedCode ? undefined : viewerIn(room)
     const accountField = (
       <RoomAccountField account={account} problem={problem} {...accountActionsOver(send)} />
     )
@@ -267,7 +269,10 @@ function PlayerAndSpectatorScreens({
               pause={room.match?.pause}
               teams={room.teams}
               serverClockOffset={serverClockOffset}
-              onSkip={!watchedCode && viewerIn(room)?.admin ? interventions.onResume : undefined}
+              onSkip={viewer?.admin ? interventions.onResume : undefined}
+              viewerNickname={viewer?.nickname}
+              onWave={() => send({ type: 'wave' })}
+              wave={wave}
             />
           </PreviousScoresContext>
         </ShowMomentsContext>

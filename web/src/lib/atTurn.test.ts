@@ -60,6 +60,8 @@ describe('spotlitIn', () => {
       forMissingTeam: false,
       intro: false,
       introEndsAt: null,
+      greetingStartsAt: null,
+      greetings: [],
     }
 
     expect(spotlitIn(roomInRound({}, { pause: paused }))).toEqual([])

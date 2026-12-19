@@ -30,6 +30,7 @@ class RoomTest {
   private static final Nickname BEN = new Nickname("Ben");
   private static final Nickname CLEO = new Nickname("Cleo");
   private static final Nickname DORA = new Nickname("Dora");
+  private static final Nickname CARLA = new Nickname("Carla");
   private static final Avatar ROUND_AFRO_WITH_BEARD =
       new Avatar(
           AvatarBuild.ROUND,
@@ -846,7 +847,8 @@ class RoomTest {
     assertThat(inIntro.phase()).isEqualTo(RoomPhase.ROUND);
     assertThat(inIntro.isInIntro()).isTrue();
     assertThat(inIntro.allows(BEN, RoundAction.BUZZ)).isFalse();
-    assertThat(inIntro.introEndsAt()).contains(Instant.EPOCH.plusMillis(3_000 + 2 * 4_000 + 2_500));
+    assertThat(inIntro.introEndsAt())
+        .contains(Instant.EPOCH.plusMillis(3_000 + 2 * 4_000 + 2_500 + 2 * 4_000));
   }
 
   @Test
@@ -873,6 +875,165 @@ class RoomTest {
     assertThat(skipped.isInIntro()).isFalse();
     assertThat(skipped.introEndsAt()).isEmpty();
     assertThat(skipped.allows(BEN, RoundAction.BUZZ)).isTrue();
+  }
+
+  @Test
+  void afterTheRedCarpetTheHostGreetsEveryPlayerInTurnWhileTheFirstRoundStandsStill() {
+    Room inIntro = introOfAnnaAndBenInRedAndCarlaInBlue();
+    Instant greetingStart = Instant.EPOCH.plusMillis(3_000 + 3 * 4_000 + 2_500);
+
+    assertThat(inIntro.greetingStartsAt()).contains(greetingStart);
+    assertThat(inIntro.greetings())
+        .extracting(Greeting::nickname)
+        .containsExactly(ANNA, BEN, CARLA);
+    assertThat(inIntro.introEndsAt()).contains(greetingStart.plusMillis(3 * 4_000));
+    assertThat(inIntro.isPaused()).isTrue();
+    assertThat(inIntro.allows(CARLA, RoundAction.BUZZ)).isFalse();
+  }
+
+  @Test
+  void onceTheLastPlayerIsGreetedTheEveningGoesOnAndOnlyThenTheTimeOfTheFirstRoundRuns() {
+    Room inIntro =
+        Room.openedBy("ABCDE", ANNA, Team.RED)
+            .joinedBy(BEN, Team.RED)
+            .joinedBy(CARLA, Team.BLUE)
+            .withPlaylistEntryAddedBy(ANNA, "timeUpForPoints", Map.of("points", 10))
+            .startedBy(ANNA, Instant.EPOCH, 7, TimeUpForPointsRound::start, true);
+    Instant lastGreetingOver = inIntro.greetingStartsAt().orElseThrow().plusMillis(3 * 4_000);
+
+    Room duringLastGreeting = inIntro.withIntroEndedIfDue(lastGreetingOver.minusMillis(1)).room();
+    Room afterGreeting = inIntro.withIntroEndedIfDue(lastGreetingOver).room();
+
+    assertThat(duringLastGreeting.isInIntro()).isTrue();
+    assertThat(afterGreeting.isPaused()).isFalse();
+    assertThat(afterGreeting.roundDeadline())
+        .contains(lastGreetingOver.plus(TimeUpForPointsRound.TIME_LIMIT));
+  }
+
+  @Test
+  void aPlayerAwayAtTheStartOfTheGreetingIsNotGreetedAndNotWaitedFor() {
+    Room inIntro =
+        Room.openedBy("ABCDE", ANNA, Team.RED)
+            .joinedBy(BEN, Team.RED)
+            .joinedBy(CARLA, Team.BLUE)
+            .withPlayerAway(BEN, Instant.EPOCH)
+            .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
+            .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start, true);
+
+    assertThat(inIntro.greetings()).extracting(Greeting::nickname).containsExactly(ANNA, CARLA);
+    assertThat(inIntro.introEndsAt())
+        .contains(inIntro.greetingStartsAt().orElseThrow().plusMillis(2 * 4_000));
+  }
+
+  @Test
+  void aBotInTheRoomIsGreetedLikeEveryConnectedPlayer() {
+    Room inIntro =
+        Room.openedBy("ABCDE", ANNA, Team.RED)
+            .withBotAddedBy(ANNA, Team.BLUE, BotLevel.EASY)
+            .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
+            .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start, true);
+
+    assertThat(inIntro.greetings())
+        .extracting(Greeting::nickname)
+        .containsExactly(ANNA, new Nickname("Byte"));
+  }
+
+  @Test
+  void inARoomOfFourPlayersEveryPlayerHearsAnotherGreeting() {
+    Room inIntro =
+        Room.openedBy("ABCDE", ANNA, Team.RED)
+            .joinedBy(BEN, Team.RED)
+            .joinedBy(CARLA, Team.BLUE)
+            .joinedBy(DORA, Team.BLUE)
+            .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
+            .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start, true);
+
+    assertThat(inIntro.greetings())
+        .extracting(Greeting::sentence)
+        .doesNotHaveDuplicates()
+        .allSatisfy(sentence -> assertThat(sentence).isBetween(0, Room.GREETING_SENTENCES - 1));
+  }
+
+  @Test
+  void theRoomAdminSkipsRedCarpetAndGreetingByResumingDuringTheSecondOfThreeGreetings() {
+    Room inIntro = introOfAnnaAndBenInRedAndCarlaInBlue();
+    Instant duringBensGreeting = inIntro.greetingStartsAt().orElseThrow().plusMillis(5_000);
+
+    Room skipped = inIntro.resumedBy(ANNA, duringBensGreeting, BuzzForPointsRound::start).room();
+
+    assertThat(skipped.isInIntro()).isFalse();
+    assertThat(skipped.greetingStartsAt()).isEmpty();
+    assertThat(skipped.greetings()).isEmpty();
+    assertThat(skipped.allows(CARLA, RoundAction.BUZZ)).isTrue();
+  }
+
+  @Test
+  void aPlayerWithoutTheRoleRoomAdminCannotSkipTheGreeting() {
+    Room inIntro = introOfAnnaAndBenInRedAndCarlaInBlue();
+    Instant duringTheGreeting = inIntro.greetingStartsAt().orElseThrow();
+
+    assertThatThrownBy(() -> inIntro.resumedBy(BEN, duringTheGreeting, BuzzForPointsRound::start))
+        .isInstanceOf(RejectionException.class);
+    assertThat(inIntro.isInIntro()).isTrue();
+  }
+
+  @Test
+  void thePlayerBeingGreetedWavesToEveryone() {
+    Room inIntro = introOfAnnaAndBenInRedAndCarlaInBlue();
+    Instant duringAnnasGreeting = inIntro.greetingStartsAt().orElseThrow().plusMillis(1_000);
+
+    RoomChange waved = inIntro.withWaveBy(ANNA, duringAnnasGreeting);
+
+    assertThat(waved.effects()).containsExactly(new MatchEffect.Waved(ANNA, duringAnnasGreeting));
+    assertThat(waved.room()).isEqualTo(inIntro);
+    assertThat(waved.light()).isTrue();
+  }
+
+  @Test
+  void anotherPlayerCannotWaveWhileAnnaIsGreeted() {
+    Room inIntro = introOfAnnaAndBenInRedAndCarlaInBlue();
+    Instant duringAnnasGreeting = inIntro.greetingStartsAt().orElseThrow().plusMillis(1_000);
+
+    assertThatThrownBy(() -> inIntro.withWaveBy(BEN, duringAnnasGreeting))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Du wirst gerade nicht begrüßt.");
+  }
+
+  @Test
+  void annaCannotWaveOnceHerGreetingIsOver() {
+    Room inIntro = introOfAnnaAndBenInRedAndCarlaInBlue();
+    Instant afterTheGreeting = inIntro.introEndsAt().orElseThrow();
+
+    assertThatThrownBy(() -> inIntro.withWaveBy(ANNA, afterTheGreeting))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Du wirst gerade nicht begrüßt.");
+  }
+
+  @Test
+  void nobodyCanWaveOnTheRedCarpetBeforeTheGreeting() {
+    Room inIntro = introOfAnnaAndBenInRedAndCarlaInBlue();
+    Instant onTheRedCarpet = inIntro.greetingStartsAt().orElseThrow().minusMillis(1);
+
+    assertThatThrownBy(() -> inIntro.withWaveBy(ANNA, onTheRedCarpet))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Du wirst gerade nicht begrüßt.");
+  }
+
+  @Test
+  void nobodyCanWaveWithoutAGreeting() {
+    Room lobby = Room.openedBy("ABCDE", ANNA, Team.RED);
+
+    assertThatThrownBy(() -> lobby.withWaveBy(ANNA, Instant.EPOCH))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Du wirst gerade nicht begrüßt.");
+  }
+
+  private static Room introOfAnnaAndBenInRedAndCarlaInBlue() {
+    return Room.openedBy("ABCDE", ANNA, Team.RED)
+        .joinedBy(BEN, Team.RED)
+        .joinedBy(CARLA, Team.BLUE)
+        .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
+        .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start, true);
   }
 
   private static Room introOfAnnaInRedAndBenInBlue() {

@@ -559,6 +559,21 @@ class RoomSocketHandlerTest {
     }
   }
 
+  @Test
+  void aWaveOfAPlayerWhoIsNotBeingGreetedIsRejected() throws Exception {
+    WebSocketSession anna = mock(WebSocketSession.class);
+    receive(anna, OPEN_ROOM_AS_ANNA);
+
+    receive(
+        anna,
+        """
+        {"type":"wave"}
+        """);
+
+    assertThat(lastMessageTo(anna).toString())
+        .contains("rejected", "Du wirst gerade nicht begrüßt.");
+  }
+
   private void receive(WebSocketSession from, String json) throws Exception {
     handler.handleMessage(from, new TextMessage(json));
   }

@@ -23,6 +23,7 @@ import java.util.UUID;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
 import java.util.function.UnaryOperator;
+import java.util.stream.IntStream;
 import java.util.stream.Stream;
 import org.jspecify.annotations.Nullable;
 
@@ -63,6 +64,10 @@ public record Room(
   public static final Duration INTRO_OPENING = Duration.ofMillis(3_000);
   public static final Duration INTRO_ARRIVAL = Duration.ofMillis(4_000);
   public static final Duration INTRO_CLOSING = Duration.ofMillis(2_500);
+  // After the red carpet, the host greets every player in turn.
+  public static final Duration GREETING = Duration.ofMillis(4_000);
+  // The sentences themselves are in the web app, which has exactly this many.
+  public static final int GREETING_SENTENCES = 12;
   // Before a round of an evening with the wheel or with surprises: the wheel spins, then the next
   // game is revealed.
   public static final Duration WHEEL_SPIN = Duration.ofMillis(5_000);
@@ -505,7 +510,9 @@ public record Room(
             seed,
             roundStarter);
     return withMatch(
-        withIntro ? started.pausedAt(now, PauseCause.INTRO) : withLeadIfNeeded(started, now));
+        withIntro
+            ? started.inIntroAt(now, greetingsOfTheConnectedPlayers(seed))
+            : withLeadIfNeeded(started, now));
   }
 
   // ---- The lead before a round: the wheel spins, then the next game is revealed.
@@ -600,13 +607,44 @@ public record Room(
   }
 
   public Optional<Instant> introEndsAt() {
+    return greetingStartsAt().map(start -> start.plus(GREETING.multipliedBy(greetings().size())));
+  }
+
+  public Optional<Instant> greetingStartsAt() {
     return isInIntro()
-        ? Optional.of(match.pauses().pausedSince().plus(introDuration()))
+        ? Optional.of(match.pauses().pausedSince().plus(redCarpetDuration()))
         : Optional.empty();
   }
 
-  private Duration introDuration() {
+  public List<Greeting> greetings() {
+    return isInIntro() ? match.pauses().greetings() : List.of();
+  }
+
+  public RoomChange withWaveBy(Nickname player, Instant now) {
+    if (!greetedAt(now).equals(Optional.of(player))) {
+      throw new RejectionException("Du wirst gerade nicht begrüßt.");
+    }
+    return RoomChange.light(this, List.of(new MatchEffect.Waved(player, now)));
+  }
+
+  private Duration redCarpetDuration() {
     return INTRO_OPENING.plus(INTRO_ARRIVAL.multipliedBy(players.size())).plus(INTRO_CLOSING);
+  }
+
+  private Optional<Nickname> greetedAt(Instant now) {
+    return greetingStartsAt()
+        .filter(start -> !now.isBefore(start))
+        .map(start -> Duration.between(start, now).dividedBy(GREETING))
+        .filter(index -> index < greetings().size())
+        .map(index -> greetings().get(index.intValue()).nickname());
+  }
+
+  private List<Greeting> greetingsOfTheConnectedPlayers(long seed) {
+    List<Player> connected = players.stream().filter(Player::connected).toList();
+    List<Integer> sentences = Greeting.sentenceNumbers(connected.size(), GREETING_SENTENCES, seed);
+    return IntStream.range(0, connected.size())
+        .mapToObj(index -> new Greeting(connected.get(index).nickname(), sentences.get(index)))
+        .toList();
   }
 
   public RoomChange withIntroEndedIfDue(Instant now) {

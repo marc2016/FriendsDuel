@@ -29,6 +29,7 @@ const GAMES = {
   drawingGuess: { base: "#0a2a2a", ray: "#123e3e", star: "#ffd23f" },
   tapRace: { base: "#2a0a2e", ray: "#3e1244", star: "#3fdc7a" },
   stackingTower: { base: "#0a1e3a", ray: "#122c52", star: "#ffd23f" },
+  hotPotato: { base: "#3a1a06", ray: "#52260c", star: "#ffd23f" },
 };
 
 const FORMS = {

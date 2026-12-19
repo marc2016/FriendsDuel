@@ -348,6 +348,28 @@ const MOTIFS = [
     ]),
   },
   {
+    id: "hotPotato",
+    name: "Heiße Kartoffel",
+    grid: fromRows([
+      "....W...W.......",
+      "...W...W...W....",
+      "....W...W...W...",
+      "...W...W...W....",
+      "................",
+      "....KKKKKKK.....",
+      "...KNNONNNNK....",
+      "..KNNOONNNNNK...",
+      "..KNNNNNNKNNK...",
+      ".KNNKNNNNNNNNK..",
+      ".KNNNNNNNNKNNK..",
+      ".KNNNNNNNNNNNK..",
+      "..KNNNKNNNNNK...",
+      "...KNNNNNNNK....",
+      "....KKKKKKK.....",
+      "................",
+    ]),
+  },
+  {
     id: "reactionRound",
     name: "Reaktion",
     grid: fromRows([

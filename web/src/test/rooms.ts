@@ -33,6 +33,7 @@ export function ignoredInterventions(): InterventionControls {
 export function ignoredSettingsControls(): SettingsControls {
   return {
     onSetMaxPlayers: vi.fn(),
+    onSetRoomLook: vi.fn(),
     onCloseRoom: vi.fn(),
     onAddPlaylistEntry: vi.fn(),
     onRemovePlaylistEntry: vi.fn(),

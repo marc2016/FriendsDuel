@@ -18,6 +18,8 @@
     "e2e:compose": "playwright test --config playwright.compose.config.ts"
   },
   "dependencies": {
+    "@fontsource-variable/fredoka": "^5.3.1",
+    "@fontsource-variable/nunito": "^5.3.1",
     "@fontsource/vt323": "^5.3.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",

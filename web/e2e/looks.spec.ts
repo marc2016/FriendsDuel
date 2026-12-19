@@ -101,6 +101,14 @@ test('Pixel, the default look, fills the whole set of look variables, with or wi
   expect(withPixel).toEqual(withoutLook)
 })
 
+test('Trickfilm sets every look variable itself, so nothing of Pixel shows through', () => {
+  const css = readFileSync(new URL('../src/index.css', import.meta.url), 'utf8')
+  const block = css.match(/\n\[data-look='animated'\] \{([^}]*)\}/)![1]
+  const declared = [...block.matchAll(/^\s*(--[\w-]+):/gm)].map(([, name]) => name)
+
+  expect(LOOK_VARIABLES.filter((name) => !declared.includes(name))).toEqual([])
+})
+
 test('outside the variables of a look and the classes of its backdrop, the shadow tokens and every other rule take their colours from the look variables', () => {
   const css = readFileSync(new URL('../src/index.css', import.meta.url), 'utf8')
   const looks = [...css.matchAll(/\[data-look='([\w-]+)'\]/g)].map(([, look]) => look)

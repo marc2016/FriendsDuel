@@ -12,6 +12,7 @@ import {
   addSurveyBoard,
   addTestRound,
   boardRevealPlayed,
+  chooseLook,
   closeOpenDevices,
   closeSettings,
   device,
@@ -50,8 +51,11 @@ const LAPTOP = { width: 1280, height: 800 }
 const NICKNAME_OF_RED = 'Maximilian-Alexander'
 const NICKNAME_OF_BLUE = 'Friederike-Charlotte'
 
-type Look = { name: string; id: string; frameTop: string }
-const LOOKS: Look[] = [{ name: 'Pixel', id: 'pixel', frameTop: '#a99cff' }]
+type Look = { name: 'Pixel' | 'Trickfilm'; id: string; frameTop: string }
+const LOOKS: Look[] = [
+  { name: 'Pixel', id: 'pixel', frameTop: '#a99cff' },
+  { name: 'Trickfilm', id: 'animated', frameTop: '#a9b6ff' },
+]
 
 type Phase =
   | 'Lobby'
@@ -90,6 +94,9 @@ async function playEveningOfSurveyBoardAndPosters(
   await addSurveyBoard(anna, { questions: 1, boardSize: 3, stealEnabled: false })
   await addPosterRound(anna, { posterCount: 1, secondsUntilSharp: 60 })
   await playOnlyWesternsWithHelpFromTheStart(anna, 1)
+  if (look.name !== 'Pixel') {
+    await chooseLook(anna, look.name)
+  }
   for (const page of [anna, ben, screen]) {
     await expect(page.locator('html')).toHaveAttribute('data-look', look.id)
   }
@@ -175,6 +182,9 @@ async function seatRoomOfAnnabell(
   }
   await addTestRound(annabell, 10)
   await addTestRound(annabell, 10)
+  if (look.name !== 'Pixel') {
+    await chooseLook(annabell, look.name)
+  }
   for (const page of [annabell, ben, ...screens]) {
     await expect(page.locator('html')).toHaveAttribute('data-look', look.id)
   }
@@ -284,6 +294,9 @@ async function surveyBoardOnATablet(browser: Browser, look: Look, red: string[],
   const screen = await (await device(browser, { viewport: TABLET })).newPage()
   await watchOn(screen, opener)
   await addSurveyBoard(opener, { questions: 1, boardSize: 3, stealEnabled: false })
+  if (look.name !== 'Pixel') {
+    await chooseLook(opener, look.name)
+  }
   await expect(screen.locator('html')).toHaveAttribute('data-look', look.id)
   await opener.getByRole('button', { name: 'Abend starten' }).click()
   await roundStartBandPlayed({ number: 1, count: 1 }, { Fernseher: screen })

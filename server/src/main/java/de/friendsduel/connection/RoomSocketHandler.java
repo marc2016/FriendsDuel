@@ -50,6 +50,7 @@ import de.friendsduel.protocol.SetEveningPreview;
 import de.friendsduel.protocol.SetMaxPlayers;
 import de.friendsduel.protocol.SetMultiplier;
 import de.friendsduel.protocol.SetPlaylistEntrySettings;
+import de.friendsduel.protocol.SetRoomLook;
 import de.friendsduel.protocol.ShowAccounts;
 import de.friendsduel.protocol.ShowLeaderboard;
 import de.friendsduel.protocol.ShowProfile;
@@ -292,6 +293,9 @@ class RoomSocketHandler extends TextWebSocketHandler {
           changeRoomOf(
               session,
               (room, requester) -> room.withMaxPlayersSetBy(requester, setMaxPlayers.maxPlayers()));
+      case SetRoomLook setRoomLook ->
+          changeRoomOf(
+              session, (room, requester) -> room.withLookSetBy(requester, setRoomLook.look()));
       case AddPlaylistEntry addPlaylistEntry -> {
         roundTypes.requireOffered(addPlaylistEntry.roundType());
         changeRoomOf(

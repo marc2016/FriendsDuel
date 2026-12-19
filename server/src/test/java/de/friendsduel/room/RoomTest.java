@@ -2207,6 +2207,37 @@ class RoomTest {
         .hasMessage("Das darf nur der Raum-Admin.");
   }
 
+  @Test
+  void theRoomAdminChoosesTheAnimatedLookForARoomInPixel() {
+    Room room = Room.openedBy("ABCDE", ANNA, Team.RED);
+
+    Room animated = room.withLookSetBy(ANNA, RoomLook.ANIMATED);
+
+    assertThat(animated.look()).isEqualTo(RoomLook.ANIMATED);
+    assertThat(animated.withLookSetBy(ANNA, RoomLook.PIXEL).look()).isEqualTo(RoomLook.PIXEL);
+  }
+
+  @Test
+  void aPlayerWithoutTheRoleRoomAdminCannotChangeTheLookAndPixelStays() {
+    Room room = Room.openedBy("ABCDE", ANNA, Team.RED).joinedBy(BEN, Team.BLUE);
+
+    assertThatThrownBy(() -> room.withLookSetBy(BEN, RoomLook.ANIMATED))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Das darf nur der Raum-Admin.");
+    assertThat(room.look()).isEqualTo(RoomLook.PIXEL);
+  }
+
+  @Test
+  void theRoomAdminChangesTheLookDuringARoundWhichRunsOnWithTheSameScoresTimeAndTurn() {
+    Room round = annaAnsweringInRecordingRound();
+
+    Room animated = round.withLookSetBy(ANNA, RoomLook.ANIMATED);
+
+    assertThat(animated.look()).isEqualTo(RoomLook.ANIMATED);
+    assertThat(animated.phase()).isEqualTo(RoomPhase.ROUND);
+    assertThat(animated.match()).isEqualTo(round.match());
+  }
+
   private static Room lobbyOfAnnaWith(int otherPlayers) {
     Room room = Room.openedBy("ABCDE", ANNA, Team.RED);
     for (int number = 1; number <= otherPlayers; number++) {

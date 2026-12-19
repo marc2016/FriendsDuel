@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { ComponentProps } from 'react'
 import type { RoomView } from '@/generated/messages'
@@ -72,11 +72,25 @@ describe('RoomSection', () => {
     expect(screen.getByText('Spielerplätze').nextElementSibling).toHaveTextContent('8')
   })
 
-  it('offers no choice of look, since Pixel is the only one', () => {
-    renderSection()
+  it('offers the room admin Pixel and Trickfilm with the look of the room marked as chosen', () => {
+    renderSection({}, { ...lobbySeenByItsAdmin, look: 'animated' })
 
-    expect(screen.queryByRole('group', { name: 'Look' })).toBeNull()
-    expect(screen.queryByRole('radio')).toBeNull()
+    const looks = screen.getByRole('group', { name: 'Look' })
+    const pixel = within(looks).getByRole('radio', { name: 'Pixel' })
+    const animated = within(looks).getByRole('radio', { name: 'Trickfilm' })
+    expect(within(looks).getAllByRole('radio')).toEqual([pixel, animated])
+    expect(animated).toBeChecked()
+    expect(pixel).not.toBeChecked()
+  })
+
+  it('asks for Trickfilm once the room admin chooses it', async () => {
+    const user = userEvent.setup()
+    const onSetRoomLook = vi.fn()
+    renderSection({ onSetRoomLook })
+
+    await user.click(screen.getByRole('radio', { name: 'Trickfilm' }))
+
+    expect(onSetRoomLook).toHaveBeenCalledExactlyOnceWith('animated')
   })
 
   it('closes the room only once the room admin confirms it', async () => {
@@ -115,6 +129,7 @@ function renderSection(
       room={room}
       controls={{
         onSetMaxPlayers: vi.fn(),
+        onSetRoomLook: vi.fn(),
         onCloseRoom: vi.fn(),
         ...controls,
       }}

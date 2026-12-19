@@ -53,6 +53,14 @@ async function soundsPlayedBy(page: Page) {
   return namesOf(await page.evaluate(() => window.playedSounds))
 }
 
+function upcomingOn(page: Page) {
+  return page.getByRole('region', { name: 'Als Nächstes' })
+}
+
+function acceptancesOn(page: Page) {
+  return upcomingOn(page).getByRole('list', { name: 'Zusagen' }).getByRole('listitem')
+}
+
 function soundUnlockBandOf(page: Page) {
   return page.getByText('Ton an – einmal klicken oder tippen')
 }
@@ -355,7 +363,7 @@ test('two screens follow an evening of two phones, and a screen that lost its co
     await expect(scoreboardOf(page)).toHaveText(/Rot\s*0.*Blau\s*30/)
   }
   await anna.getByRole('button', { name: 'Annehmen' }).click()
-  await expect(screen.getByText('Angenommen: Anna')).toBeVisible()
+  await expect(acceptancesOn(screen)).toHaveText(['Anna bereit', 'Ben ausstehend'])
   await ben.getByRole('button', { name: 'Annehmen' }).click()
   for (const page of [screen, secondScreen]) {
     await expect(page.getByText('Runde 2 von 2', { exact: true })).toBeVisible()
@@ -906,4 +914,52 @@ test('the lobby on a 1920 × 1080 television stands each character of the room c
   await expect(invitation).toContainText((await invitationLink(anna).textContent())!)
   await expectAllInViewWithoutScrolling(screen, 'Einladung', 'Team Rot', 'Team Blau')
   await expectTextContrastOfAtLeast4_5(screen)
+})
+
+test('before round 1 the players accept the card of the first game, the television shows it beside the host without a button, and only then the round begins with its band and sound', async ({
+  browser,
+}) => {
+  const anna = await phone(browser)
+  const ben = await phone(browser)
+  const screen = await (
+    await withFakeAudio(await device(browser, { viewport: { width: 1600, height: 900 } }), {
+      startsRunning: true,
+    })
+  ).newPage()
+  await openRoom(anna, 'Anna', 'Rot')
+  await followInvitation(ben, anna)
+  await joinRoom(ben, 'Ben', 'Blau')
+  await watch(screen, anna)
+  await addTestRound(anna, 30)
+
+  await anna.getByRole('button', { name: 'Abend starten' }).click()
+
+  for (const page of [anna, ben, screen]) {
+    await expect(upcomingOn(page)).toContainText('Runde 1 von 1')
+    await expect(upcomingOn(page).getByRole('heading', { name: 'Testrunde' })).toBeVisible()
+    await expect(upcomingOn(page).getByRole('figure', { name: 'Beispiel' })).toBeVisible()
+  }
+  for (const page of [anna, ben]) {
+    await expect(page.getByRole('button', { name: 'Annehmen' })).toBeVisible()
+  }
+  await expect(screen.getByRole('img', { name: 'Moderator' })).toBeVisible()
+  await expect(screen.getByTestId('host-announcement')).toContainText('Testrunde')
+  await expect(screen.getByRole('button', { name: 'Annehmen' })).toHaveCount(0)
+  await expectAllInViewWithoutScrolling(screen, 'Punktestand', 'Als Nächstes', 'Raum-Code')
+  await expectTextContrastOfAtLeast4_5(screen)
+  expect(await soundsPlayedBy(screen)).toEqual([])
+
+  await anna.getByRole('button', { name: 'Annehmen' }).click()
+  await expect(anna.getByRole('status')).toHaveText('Angenommen. Wir warten auf die anderen.')
+  await expect(anna.getByRole('button', { name: 'Annehmen' })).toHaveCount(0)
+  await expect(acceptancesOn(screen)).toHaveText(['Anna bereit', 'Ben ausstehend'])
+  const bandPlayed = roundStartBandPlayed(
+    { number: 1, count: 1 },
+    { Anna: anna, Ben: ben, Fernseher: screen },
+  )
+  await ben.getByRole('button', { name: 'Annehmen' }).click()
+
+  await bandPlayed
+  await expect.poll(() => soundsPlayedBy(screen)).toEqual(['roundStart'])
+  await expect(ben.getByRole('button', { name: 'Buzzer' })).toBeVisible()
 })

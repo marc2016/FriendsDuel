@@ -387,7 +387,7 @@ describe('SpectatorPage', () => {
     expect(upcoming).toHaveTextContent('Testrunde')
     expect(upcoming).toHaveTextContent('30 Punkte')
     expect(upcoming).toHaveTextContent('Zählt ×2')
-    expect(screen.getByText('Angenommen: Anna')).toBeInTheDocument()
+    expect(acceptancesIn(upcoming)).toEqual(['Anna bereit', 'Cleo ausstehend', 'Ben ausstehend'])
     expect(screen.getByRole('region', { name: 'Raum-Code' })).toHaveTextContent('K7PQM')
     expect(screen.queryByRole('button')).not.toBeInTheDocument()
   })
@@ -859,3 +859,125 @@ describe('SpectatorPage sound', () => {
     expect(window.openAudioContexts).toBe(0)
   })
 })
+
+const ESTIMATION_DUEL = {
+  botsCanPlay: true,
+  id: 'estimationDuel',
+  name: 'Schätzduell',
+  defaultSettings: {},
+  settingsChoices: null,
+  offered: true,
+  notOfferedReason: null,
+  description: 'Gesucht ist eine Zahl, und alle schätzen gleichzeitig und geheim.',
+  steps: [
+    'Eine Frage mit einer Zahl als Antwort erscheint.',
+    'Alle tippen gleichzeitig und geheim ihre Schätzung.',
+    'Die nächste Schätzung holt die Punkte für ihr Team.',
+  ],
+  lineup: 'EVERYONE' as const,
+  minutes: 5,
+}
+
+const FIVE_QUESTIONS_30_SECONDS = {
+  questions: 5,
+  pack: null,
+  packName: null,
+  secondsToEstimate: 30,
+  points: 10,
+  bullseyeBonus: 5,
+}
+
+const breakBeforeTheEstimationDuelAsRound2Of5: RoomView = {
+  ...roundBreakSeenByAScreen,
+  roundTypes: [...roundBreakSeenByAScreen.roundTypes, ESTIMATION_DUEL],
+  playlist: [
+    { roundType: 'testRound', settings: { points: 10 }, multiplier: 1, hidden: false },
+    {
+      roundType: 'estimationDuel',
+      settings: FIVE_QUESTIONS_30_SECONDS,
+      multiplier: 1,
+      hidden: false,
+    },
+    { roundType: 'testRound', settings: { points: 10 }, multiplier: 1, hidden: false },
+    { roundType: 'testRound', settings: { points: 10 }, multiplier: 1, hidden: false },
+    { roundType: 'testRound', settings: { points: 10 }, multiplier: 1, hidden: false },
+  ],
+  match: {
+    ...roundBreakSeenByAScreen.match!,
+    round: { ...roundBreakSeenByAScreen.match!.round!, number: 1, count: 5 },
+    upcoming: {
+      number: 2,
+      count: 5,
+      roundType: 'estimationDuel',
+      settings: FIVE_QUESTIONS_30_SECONDS,
+      multiplier: 1,
+      hidden: false,
+    },
+    accepted: [],
+  },
+}
+
+describe('SpectatorPage announcement card', () => {
+  it('shows the card of the estimation duel as round 2 of 5 with its example, how it goes and its settings, the host announcing it, and no button to accept', () => {
+    render(<SpectatorPage room={breakBeforeTheEstimationDuelAsRound2Of5} serverClockOffset={0} />)
+
+    const card = screen.getByRole('region', { name: 'Als Nächstes' })
+    expect(card).toHaveTextContent('Runde 2 von 5')
+    expect(within(card).getByRole('heading', { name: 'Schätzduell' })).toBeInTheDocument()
+    expect(within(card).getByRole('figure', { name: 'Beispiel' })).toBeInTheDocument()
+    expect(card).toHaveTextContent(ESTIMATION_DUEL.description)
+    expect(
+      within(within(card).getByRole('list', { name: 'So geht’s' })).getAllByRole('listitem'),
+    ).toHaveLength(3)
+    expect(card).toHaveTextContent(ESTIMATION_DUEL.steps[1])
+    expect(card).toHaveTextContent('5 Fragen · alle Pakete · 30 s · 10 Punkte · Bonus 5')
+    expect(screen.getByRole('img', { name: 'Moderator' })).toBeInTheDocument()
+    expect(screen.getByTestId('host-announcement')).toHaveTextContent('Schätzduell')
+    expect(screen.queryByRole('button', { name: 'Annehmen' })).not.toBeInTheDocument()
+  })
+
+  it('shows Anna, Ben and Carla as ready and Dennis as pending once the first three accepted', () => {
+    render(
+      <SpectatorPage
+        room={{
+          ...breakBeforeTheEstimationDuelAsRound2Of5,
+          teams: teamsOf(['Anna', 'Ben'], ['Carla', 'Dennis']),
+          match: {
+            ...breakBeforeTheEstimationDuelAsRound2Of5.match!,
+            accepted: ['Anna', 'Ben', 'Carla'],
+          },
+        }}
+        serverClockOffset={0}
+      />,
+    )
+
+    expect(acceptancesIn(screen.getByRole('region', { name: 'Als Nächstes' }))).toEqual([
+      'Anna bereit',
+      'Ben bereit',
+      'Carla bereit',
+      'Dennis ausstehend',
+    ])
+  })
+})
+
+function teamsOf(red: string[], blue: string[]): RoomView['teams'] {
+  const players = (nicknames: string[]) =>
+    nicknames.map((nickname) => ({
+      bot: null,
+      nickname,
+      admin: false,
+      self: false,
+      connected: true,
+      avatar: ANY_AVATAR,
+    }))
+  return [
+    { id: 'RED', name: 'Rot', players: players(red) },
+    { id: 'BLUE', name: 'Blau', players: players(blue) },
+  ]
+}
+
+function acceptancesIn(card: HTMLElement) {
+  return within(within(card).getByRole('list', { name: 'Zusagen' }))
+    .getAllByRole('listitem')
+    .map((item) => item.textContent)
+}

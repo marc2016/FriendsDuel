@@ -22,6 +22,10 @@ function upcomingOn(page: Page) {
   return page.getByRole('region', { name: 'Als Nächstes' })
 }
 
+function acceptancesOn(page: Page) {
+  return upcomingOn(page).getByRole('list', { name: 'Zusagen' }).getByRole('listitem')
+}
+
 test('two evenings in a row in the same room, the first with two rounds', async ({ browser }) => {
   const anna = await phone(browser)
   const ben = await phone(browser)
@@ -47,7 +51,7 @@ test('two evenings in a row in the same room, the first with two rounds', async 
     await expect(scoreboardOf(page)).toHaveText(/Rot\s*0.*Blau\s*30/)
   }
   await anna.getByRole('button', { name: 'Annehmen' }).click()
-  await expect(ben.getByText('Angenommen: Anna')).toBeVisible()
+  await expect(acceptancesOn(ben)).toHaveText(['Anna bereit', 'Ben ausstehend'])
   await ben.getByRole('button', { name: 'Annehmen' }).click()
 
   for (const page of [anna, ben]) {

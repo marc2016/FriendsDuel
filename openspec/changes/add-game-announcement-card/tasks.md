@@ -9,10 +9,10 @@
 
 ## 2. Oberfläche
 
-- [ ] 2.1 Ankündigungskarte für Fernseher (groß, Stand der Zusagen) und Handy (kompakt, Knopf „Annehmen“)
+- [x] 2.1 Ankündigungskarte für Fernseher (groß, Stand der Zusagen) und Handy (kompakt, Knopf „Annehmen“)
 - [x] 2.2 Beispielclip je Rundentyp mit festen Beispieldaten, Schild „Beispiel“, Standbild bei reduzierter Bewegung
 - [x] 2.3 Test: jeder Rundentyp hat einen Beispielclip
-- [ ] 2.4 Moderator (aus #127) neben der Karte mit einem Ansagesatz je Spiel
+- [x] 2.4 Moderator (aus #127) neben der Karte mit einem Ansagesatz je Spiel
 
 ## 3. Abschluss
 

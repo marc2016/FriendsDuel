@@ -3,6 +3,7 @@ import type { AvatarCue, RoundEffect, RoundTypeBlocks } from '@/rounds/roundType
 import { MajorityGamePhoneView } from '@/rounds/majorityGame/MajorityGamePhoneView'
 import { MajorityGameSettingsFields } from '@/rounds/majorityGame/MajorityGameSettingsFields'
 import { MajorityGameSpectatorView } from '@/rounds/majorityGame/MajorityGameSpectatorView'
+import { ExampleClip } from '@/rounds/majorityGame/ExampleClip'
 
 function summary({ questions, pack, packName, secondsToAnswer, points }: MajorityGameSettings) {
   const count = questions === 1 ? '1 Frage' : `${questions} Fragen`
@@ -27,5 +28,6 @@ export const majorityGame: RoundTypeBlocks = {
   PhoneView: MajorityGamePhoneView,
   answerField: { placeholder: 'Deine Antwort', maxLength: 40 },
   SpectatorView: MajorityGameSpectatorView,
+  ExampleClip,
   avatarCues,
 }

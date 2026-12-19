@@ -1194,3 +1194,30 @@
 [data-look='pixel'] .match-round > * {
   padding-inline: 0.5rem;
 }
+
+/* The example of a game on its announcement: the real view in 16 : 9, untouchable, with the label
+   "Beispiel" on a flat plate in its corner, so nobody takes it for the running game. */
+.example-clip {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  container-type: size;
+}
+
+.example-clip > :not(figcaption) {
+  pointer-events: none;
+}
+
+.example-clip-label {
+  position: absolute;
+  top: 2cqmin;
+  left: 2cqmin;
+  z-index: 20;
+  padding: 0.3em 0.6em;
+  background-color: var(--ink);
+  color: var(--gold);
+  font-family: var(--font-arcade);
+  font-size: 3.6cqmin;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}

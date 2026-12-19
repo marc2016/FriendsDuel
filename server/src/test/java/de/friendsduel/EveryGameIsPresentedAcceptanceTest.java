@@ -14,7 +14,8 @@ import org.springframework.boot.test.context.SpringBootTest;
 
 /**
  * Every registered round type, switched off or not offered included, brings a valid short
- * description, facts line and both cover motifs in the web app (see docs/rundentypen.md).
+ * description, facts line, three steps "So geht's" and both cover motifs in the web app (see
+ * docs/rundentypen.md).
  */
 @SpringBootTest
 class EveryGameIsPresentedAcceptanceTest {
@@ -24,7 +25,7 @@ class EveryGameIsPresentedAcceptanceTest {
   @Autowired private RoundTypes roundTypes;
 
   @Test
-  void everyRegisteredRoundTypeHasDescriptionFactsAndCover() {
+  void everyRegisteredRoundTypeHasDescriptionFactsStepsAndCover() {
     List<String> problems = new ArrayList<>();
     for (RoundType<?, ?> roundType : roundTypes.available()) {
       try {

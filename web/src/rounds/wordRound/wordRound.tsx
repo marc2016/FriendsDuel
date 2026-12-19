@@ -3,6 +3,7 @@ import type { AvatarCue, RoundEffect, RoundTypeBlocks } from '@/rounds/roundType
 import { WordRoundPhoneView } from '@/rounds/wordRound/WordRoundPhoneView'
 import { WordRoundSettingsFields } from '@/rounds/wordRound/WordRoundSettingsFields'
 import { WordRoundSpectatorView } from '@/rounds/wordRound/WordRoundSpectatorView'
+import { ExampleClip } from '@/rounds/wordRound/ExampleClip'
 
 function summary({
   turns,
@@ -35,5 +36,6 @@ export const wordRound: RoundTypeBlocks = {
   SettingsFields: WordRoundSettingsFields,
   PhoneView: WordRoundPhoneView,
   SpectatorView: WordRoundSpectatorView,
+  ExampleClip,
   avatarCues,
 }

@@ -46,6 +46,10 @@ class ReactionRoundType implements RoundType<ReactionRoundSettings, ReactionRoun
   private static final RoundTypePresentation PRESENTATION =
       new RoundTypePresentation(
           "Alle warten auf das Signal. Wer danach als Erster drückt, gewinnt den Punkt. Wer zu früh drückt, setzt diesen Durchgang aus.",
+          List.of(
+              "Alle warten auf das Signal „JETZT!“.",
+              "Wer danach als Erster drückt, holt die Punkte für sein Team.",
+              "Wer zu früh drückt, setzt diesen Durchgang aus."),
           Lineup.EVERYONE,
           5);
 

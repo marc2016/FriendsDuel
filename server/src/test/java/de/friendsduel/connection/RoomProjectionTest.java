@@ -182,6 +182,21 @@ class RoomProjectionTest {
   }
 
   @Test
+  void everyRoundTypeComesWithItsStepsSoGehts() {
+    var anna = new Nickname("Anna");
+    var recording = new RecordingRound();
+    var roundTypes = new RoundTypes(List.of(recording), JsonMapper.builder().build());
+
+    RoomView view =
+        RoomProjection.viewFor(
+            Room.openedBy("ABCDE", anna, Team.RED), anna, roundTypes, Instant.EPOCH);
+
+    assertThat(view.roundTypes())
+        .extracting(RoundTypeView::steps)
+        .containsExactly(recording.presentation().steps());
+  }
+
+  @Test
   void anActionOnlyForTheRoomAdminIsOfferedOnlyToTheRoomAdminWithoutMakingThemAtTurn() {
     var anna = new Nickname("Anna");
     var ben = new Nickname("Ben");

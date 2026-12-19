@@ -126,7 +126,13 @@ public final class RecordingRound
   @Override
   public RoundTypePresentation presentation() {
     return new RoundTypePresentation(
-        "Eine Runde nur für Tests, in der die Plattform ihre Regeln zeigt.", Lineup.EVERYONE, 1);
+        "Eine Runde nur für Tests, in der die Plattform ihre Regeln zeigt.",
+        List.of(
+            "Eine Runde nur für Tests beginnt.",
+            "Jeder spielt nach ihren Regeln.",
+            "Am Ende gibt es Punkte."),
+        Lineup.EVERYONE,
+        1);
   }
 
   @Override

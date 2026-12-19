@@ -86,6 +86,8 @@ export type RoundTypeBlocks = {
   SettingsFields: ComponentType<SettingsFieldsProps>
   PhoneView: ComponentType<PhoneViewProps>
   SpectatorView: ComponentType<SpectatorViewProps>
+  /** The game played with fixed example data in a short loop, for its announcement. */
+  ExampleClip: ComponentType
   answerField?: AnswerFieldSettings
   avatarCues?: (effect: RoundEffect) => AvatarCue[]
   /** The phone view brings its own button for `BUZZ`, so the platform shows no buzzer. */

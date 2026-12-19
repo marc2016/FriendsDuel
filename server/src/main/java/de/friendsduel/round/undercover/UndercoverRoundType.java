@@ -50,6 +50,10 @@ class UndercoverRoundType implements RoundType<UndercoverSettings, UndercoverRou
   private static final RoundTypePresentation PRESENTATION =
       new RoundTypePresentation(
           "Alle bekommen dasselbe geheime Wort, nur der Spion ein ähnliches. Reihum gibt jeder einen Hinweis, dann wird abgestimmt: Fliegt der Spion auf, punkten die anderen.",
+          List.of(
+              "Alle bekommen dasselbe geheime Wort, nur der Spion ein ähnliches.",
+              "Reihum gibt jeder einen kurzen Hinweis zu seinem Wort.",
+              "Dann wird abgestimmt: Fliegt der Spion auf, punkten die anderen."),
           Lineup.IN_TURN,
           10);
 

@@ -3,6 +3,7 @@ import { DrawingGuessPhoneView } from '@/rounds/drawingGuess/DrawingGuessPhoneVi
 import { DrawingGuessSettingsFields } from '@/rounds/drawingGuess/DrawingGuessSettingsFields'
 import { DrawingGuessSpectatorView } from '@/rounds/drawingGuess/DrawingGuessSpectatorView'
 import type { AvatarCue, RoundEffect, RoundTypeBlocks } from '@/rounds/roundTypes'
+import { ExampleClip } from '@/rounds/drawingGuess/ExampleClip'
 
 const DIFFICULTY_NAMES: Record<string, string> = {
   leicht: 'leicht',
@@ -43,6 +44,7 @@ export const drawingGuess: RoundTypeBlocks = {
   SettingsFields: DrawingGuessSettingsFields,
   PhoneView: DrawingGuessPhoneView,
   SpectatorView: DrawingGuessSpectatorView,
+  ExampleClip,
   answerField: { placeholder: 'Dein Tipp', maxLength: 40 },
   avatarCues,
 }

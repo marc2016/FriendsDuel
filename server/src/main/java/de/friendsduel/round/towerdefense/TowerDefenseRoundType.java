@@ -46,6 +46,10 @@ class TowerDefenseRoundType implements RoundType<TowerDefenseSettings, TowerDefe
   private static final RoundTypePresentation PRESENTATION =
       new RoundTypePresentation(
           "Jedes Team verteidigt sein Feld: Türme bauen, Angreifer zum Gegner schicken. Wer am Schlusspfiff die wenigsten Durchbrüche kassiert hat, gewinnt die Runde.",
+          List.of(
+              "Jedes Team baut aus seiner Teamkasse Türme und Barrieren in sein Feld.",
+              "Mit derselben Kasse schickt ihr Monster ins Feld des anderen Teams.",
+              "Wer am Schluss die wenigsten Durchbrüche hat, gewinnt die Runde."),
           Lineup.EVERYONE,
           10);
 

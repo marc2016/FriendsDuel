@@ -3,6 +3,7 @@ import type { AvatarCue, RoundEffect, RoundTypeBlocks } from '@/rounds/roundType
 import { UndercoverPhoneView } from '@/rounds/undercover/UndercoverPhoneView'
 import { UndercoverSettingsFields } from '@/rounds/undercover/UndercoverSettingsFields'
 import { UndercoverSpectatorView } from '@/rounds/undercover/UndercoverSpectatorView'
+import { ExampleClip } from '@/rounds/undercover/ExampleClip'
 
 export function summary({
   pairs,
@@ -39,5 +40,6 @@ export const undercover: RoundTypeBlocks = {
   PhoneView: UndercoverPhoneView,
   answerField: { placeholder: 'Dein Hinweis', maxLength: 30 },
   SpectatorView: UndercoverSpectatorView,
+  ExampleClip,
   avatarCues,
 }

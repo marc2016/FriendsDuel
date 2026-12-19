@@ -3,6 +3,7 @@ import type { AvatarCue, RoundEffect, RoundTypeBlocks } from '@/rounds/roundType
 import { WhoAmIPhoneView } from '@/rounds/whoAmI/WhoAmIPhoneView'
 import { WhoAmISettingsFields } from '@/rounds/whoAmI/WhoAmISettingsFields'
 import { WhoAmISpectatorView } from '@/rounds/whoAmI/WhoAmISpectatorView'
+import { ExampleClip } from '@/rounds/whoAmI/ExampleClip'
 
 function summary({
   packName,
@@ -32,5 +33,6 @@ export const whoAmI: RoundTypeBlocks = {
   PhoneView: WhoAmIPhoneView,
   answerField: { placeholder: 'Deine Frage, z. B. Bin ich ein Mensch?', maxLength: 120 },
   SpectatorView: WhoAmISpectatorView,
+  ExampleClip,
   avatarCues,
 }

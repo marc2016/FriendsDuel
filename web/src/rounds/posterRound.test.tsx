@@ -548,6 +548,7 @@ describe('posterRound', () => {
               offered: true,
               notOfferedReason: null,
               description: 'Eine Runde für die Tests, in der zuerst buzzern Punkte bringt.',
+              steps: ['Erst dies.', 'Dann das.', 'Am Ende Punkte.'],
               lineup: 'EVERYONE' as const,
               minutes: 5,
             },

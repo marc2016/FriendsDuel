@@ -3,6 +3,7 @@ import type { AvatarCue, RoundEffect, RoundTypeBlocks } from '@/rounds/roundType
 import { BluffGamePhoneView } from '@/rounds/bluffGame/BluffGamePhoneView'
 import { BluffGameSettingsFields } from '@/rounds/bluffGame/BluffGameSettingsFields'
 import { BluffGameSpectatorView } from '@/rounds/bluffGame/BluffGameSpectatorView'
+import { ExampleClip } from '@/rounds/bluffGame/ExampleClip'
 
 export function summary({
   questions,
@@ -38,5 +39,6 @@ export const bluffGame: RoundTypeBlocks = {
   PhoneView: BluffGamePhoneView,
   answerField: { placeholder: 'Deine erfundene Antwort', maxLength: 40 },
   SpectatorView: BluffGameSpectatorView,
+  ExampleClip,
   avatarCues,
 }

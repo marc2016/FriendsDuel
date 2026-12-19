@@ -12,6 +12,7 @@ import type {
   RoundTypeBlocks,
   SettingsFieldsProps,
 } from '@/rounds/roundTypes'
+import { ExampleClip } from '@/rounds/surveyBoard/ExampleClip'
 import { SurveyBoardPhoneView } from '@/rounds/surveyBoard/SurveyBoardPhoneView'
 import { SurveyBoardSpectatorView } from '@/rounds/surveyBoard/SurveyBoardSpectatorView'
 
@@ -150,5 +151,6 @@ export const surveyBoard: RoundTypeBlocks = {
   PhoneView: SurveyBoardPhoneView,
   answerField: { placeholder: 'Antwort eingeben', maxLength: 80 },
   SpectatorView: SurveyBoardSpectatorView,
+  ExampleClip,
   avatarCues,
 }

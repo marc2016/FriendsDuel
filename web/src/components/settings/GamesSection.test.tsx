@@ -4,6 +4,7 @@ import { GamesSection, SAVE_DELAY_MS } from './GamesSection'
 
 const TEST_ROUND = {
   botsCanPlay: false,
+  thinkingBotsCanPlay: false,
   id: 'testRound',
   name: 'Testrunde',
   defaultSettings: { points: 10 },

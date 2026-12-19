@@ -77,9 +77,18 @@ public interface RoundType<S extends Record, R> {
   }
 
   /**
-   * What this bot does next, if anything; only asked when {@link #botsCanPlay()}. The move must
-   * follow from the state alone (draw chance with {@link BotDice}), because the platform asks again
-   * after every change and carries out the move only once its moment has come.
+   * Whether thinking bots, whose moves a language model writes ({@link BotMind}), take part in
+   * rounds of this type. Every type that rule-based bots can play, thinking bots can play too.
+   */
+  default boolean thinkingBotsCanPlay() {
+    return botsCanPlay();
+  }
+
+  /**
+   * What this bot does next, if anything; only asked when {@link #botsCanPlay()}, or for a thinking
+   * bot when {@link #thinkingBotsCanPlay()}. The move must follow from the state alone (draw chance
+   * with {@link BotDice}), because the platform asks again after every change and carries out the
+   * move only once its moment has come.
    */
   default Optional<BotMove> botMove(R state, Nickname bot, BotLevel level) {
     return Optional.empty();

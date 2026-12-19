@@ -11,6 +11,7 @@ import static org.assertj.core.api.Assertions.tuple;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Team;
+import de.friendsduel.round.BotMind;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEffect.ForEveryone;
 import de.friendsduel.round.RoundEvent.PlayerActed;
@@ -63,7 +64,7 @@ class WordRoundTypeTest {
   private static final int FLUSS = 2;
 
   private final PlannedWordCatalog catalog = new PlannedWordCatalog();
-  private final WordRoundType wordRound = new WordRoundType(catalog);
+  private final WordRoundType wordRound = new WordRoundType(catalog, BotMind.NONE);
 
   @Test
   void stadtLandFlussIsOfferedWhileTheCatalogHasSelectableCategories() {

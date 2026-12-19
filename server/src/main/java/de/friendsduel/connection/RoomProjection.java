@@ -95,7 +95,8 @@ final class RoomProjection {
         roundTypes.settingsChoicesOf(roundType),
         offered,
         offered ? null : roundType.notOfferedReason(),
-        roundType.botsCanPlay());
+        roundType.botsCanPlay(),
+        roundTypes.thinkingBotsAvailable() && roundType.thinkingBotsCanPlay());
   }
 
   static RoomOverview overviewOf(Collection<Room> rooms) {

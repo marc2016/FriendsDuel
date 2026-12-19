@@ -43,48 +43,48 @@ export function RoundBreakPage({
 
   return (
     <Stage>
-      {/* From lg on the break takes two columns: scores and own team on the left, the next round
+      {/* From md on the break takes two columns: scores and own team on the left, the next round
           and what to do on the right. */}
-      <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-4 px-4 py-4 lg:grid lg:min-h-0 lg:max-w-6xl lg:grid-flow-dense lg:grid-cols-2 lg:content-center lg:gap-x-10 lg:gap-y-5 lg:px-8 lg:pt-10 lg:text-lg">
+      <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-4 px-4 py-4 md:grid md:min-h-0 md:max-w-6xl md:grid-flow-dense md:grid-cols-2 md:content-center md:gap-x-10 md:gap-y-5 md:px-8 md:pt-10 md:text-lg">
         {accountField && (
-          <div className="self-end lg:col-span-2 lg:justify-self-end">{accountField}</div>
+          <div className="self-end md:col-span-2 md:justify-self-end">{accountField}</div>
         )}
-        <LitPanel className="p-3 lg:col-start-1 lg:self-start">
+        <LitPanel className="p-3 md:col-start-1 md:self-start">
           <Scoreboard scores={match.scores} />
         </LitPanel>
-        <div className="contents lg:col-start-1 lg:row-span-4 lg:block lg:self-end">
+        <div className="contents md:col-start-1 md:row-span-4 md:block md:self-end">
           <TeamPodium team={ownTeamIn(room)} size={wide ? 'hero' : 'compact'} />
         </div>
         {match.roundSkipped && (
-          <div className="contents lg:col-start-2 lg:block">
+          <div className="contents md:col-start-2 md:block">
             <RoundSkippedNotice />
           </div>
         )}
         {announced ? (
-          <div className="contents lg:col-start-2 lg:row-span-3 lg:block">
+          <div className="contents md:col-start-2 md:row-span-3 md:block">
             <AnnouncementCard room={room} announced={announced} />
           </div>
         ) : (
           <section
             aria-label="Als Nächstes"
-            className="flex flex-col gap-1 rounded-lg border bg-card p-4 text-card-foreground lg:col-start-2"
+            className="flex flex-col gap-1 rounded-lg border bg-card p-4 text-card-foreground md:col-start-2"
           >
             <NextUp room={room} />
           </section>
         )}
         {match.pause && (
-          <div className="contents lg:col-start-2 lg:block">
+          <div className="contents md:col-start-2 md:block">
             <PauseNotice pause={match.pause} teams={room.teams} />
           </div>
         )}
         {problem && !self.admin && (
-          <div className="contents lg:col-start-2 lg:block">
+          <div className="contents md:col-start-2 md:block">
             <Problem>{problem}</Problem>
           </div>
         )}
         <section
           aria-label="Eingabe"
-          className="mt-auto flex flex-col gap-2 pb-2 lg:col-start-2 lg:mt-0"
+          className="mt-auto flex flex-col gap-2 pb-2 md:col-start-2 md:mt-0"
         >
           {!match.pause &&
             (accepted ? (
@@ -102,7 +102,7 @@ export function RoundBreakPage({
         </section>
       </main>
       {self.admin && (
-        <div className="mx-auto flex w-full max-w-md flex-col gap-3 px-4 pb-6 lg:grid lg:max-w-6xl lg:grid-cols-2 lg:items-start lg:gap-x-10 lg:px-8">
+        <div className="mx-auto flex w-full max-w-md flex-col gap-3 px-4 pb-6 md:grid md:max-w-6xl md:grid-cols-2 md:items-start md:gap-x-10 md:px-8">
           <AdminBar room={room} controls={interventions} problem={problem} />
           <RoomSettingsMenu room={room} controls={settingsControls} problem={problem} />
         </div>

@@ -1,3 +1,4 @@
+import { GameIcon } from '@/components/GameIcon'
 import { HowOftenItCounts } from '@/components/HowOftenItCounts'
 import type { MatchView, RoomView, UpcomingRoundView } from '@/generated/messages'
 import { nameOfRoundType, ROUND_TYPE_BLOCKS, roundTypeOf } from '@/rounds/roundTypes'
@@ -33,7 +34,8 @@ export function AnnouncementCard({ room, announced, large }: AnnouncementCardPro
         {large && 'Als Nächstes · '}Runde {announced.number} von {announced.count}
       </p>
       <h2 className="announcement-card-name">
-        {nameOfRoundType(room.roundTypes, announced.roundType)}
+        <GameIcon roundType={announced.roundType} size={large ? 64 : 32} />
+        <span>{nameOfRoundType(room.roundTypes, announced.roundType)}</span>
       </h2>
       <div className="announcement-card-body">
         <div className="announcement-card-example">

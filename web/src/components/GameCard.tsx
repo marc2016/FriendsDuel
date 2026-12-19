@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { GameCover } from '@/components/GameCover'
+import { GameIcon } from '@/components/GameIcon'
 import { Button } from '@/components/ui/button'
 import type { RoundTypeView } from '@/generated/messages'
 import { cn } from '@/lib/utils'
@@ -29,7 +30,10 @@ export function GameCard({ roundType, onAdd, children, className }: GameCardProp
         className="w-20 shrink-0 self-start"
       />
       <div className="flex min-w-0 flex-col gap-1">
-        <h3 className="font-display text-lg leading-tight">{roundType.name}</h3>
+        <h3 className="flex items-center gap-2 font-display text-lg leading-tight">
+          <GameIcon roundType={roundType.id} size={16} />
+          <span>{roundType.name}</span>
+        </h3>
         <p className="text-sm">{roundType.description}</p>
         <p className="text-sm text-muted-foreground">{factsLine(roundType)}</p>
         {children}

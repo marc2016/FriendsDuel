@@ -1253,6 +1253,9 @@
   text-transform: uppercase;
   overflow-wrap: anywhere;
   color: var(--gold);
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
 }
 
 .announcement-card-body,

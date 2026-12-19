@@ -20,9 +20,9 @@ export function AdminBar({ room, controls, problem }: AdminBarProps) {
   return (
     <section
       aria-label="Bedienleiste Raum-Admin"
-      className="flex flex-col gap-3 rounded-lg border bg-card p-4 text-card-foreground lg:flex-1 lg:flex-row lg:flex-wrap lg:items-center lg:py-3"
+      className="flex flex-col gap-3 rounded-lg border bg-card p-4 text-card-foreground md:flex-1 md:flex-row md:flex-wrap md:items-center md:py-3"
     >
-      <h2 className="font-display text-xl tracking-wide uppercase lg:mr-auto">Raum-Admin</h2>
+      <h2 className="font-display text-xl tracking-wide uppercase md:mr-auto">Raum-Admin</h2>
       {match.pause ? (
         <Button onClick={controls.onResume}>Fortsetzen</Button>
       ) : (

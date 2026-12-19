@@ -55,6 +55,18 @@ for (const game of GAMES) {
   })
 }
 
+test('a browser window of 900 px, not maximised, also shows the game beside the input', async ({
+  browser,
+}) => {
+  const anna = await phone(browser, { viewport: { width: 900, height: 800 } })
+  const ben = await phone(browser)
+  await startEveningOf('Umfragebrett', anna, ben)
+
+  const round = (await boxOf(anna, 'Runde'))!
+  const input = (await boxOf(anna, 'Eingabe'))!
+  expect(input.x).toBeGreaterThanOrEqual(round.x + round.width)
+})
+
 test('a phone keeps the game page in one column', async ({ browser }) => {
   const anna = await phone(browser, { viewport: { width: 390, height: 844 } })
   const ben = await phone(browser)

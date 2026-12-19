@@ -41,7 +41,7 @@ export function NextUp({ room, large }: { room: RoomView; large?: boolean }) {
       <h2 className={heading}>
         Als Nächstes: Runde {upcoming.number} von {upcoming.count}
       </h2>
-      <div className="flex items-center gap-4">
+      <div className={cn('flex items-center gap-4', large && 'justify-center')}>
         <FaceDownCard className={large ? 'w-40' : 'w-16'} />
         <p className={title}>Überraschung</p>
       </div>

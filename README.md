@@ -6,7 +6,7 @@
 
 ## Was FriendsDuel kann
 
-- **Dreizehn Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich?, Zeichnen & Raten, Stadt, Land, Fluss, Tabu, Bluff-Quiz, Bildzoom, Reaktionsrunde, Tipp-Rennen und Turmverteidigung, dazu Filmplakate, wenn ein TMDB-Schlüssel eingerichtet ist, und das Musikquiz, wenn der Hauptadmin es einschaltet.
+- **Vierzehn Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich?, Zeichnen & Raten, Stadt, Land, Fluss, Tabu, Bluff-Quiz, Bildzoom, Reaktionsrunde, Tipp-Rennen, Heiße Kartoffel und Turmverteidigung, dazu Filmplakate, wenn ein TMDB-Schlüssel eingerichtet ist, und das Musikquiz, wenn der Hauptadmin es einschaltet.
 - **Tausende Inhalte dabei:** 400 Umfragen, 586 Mehrheitsfragen, 806 Schätzfragen, 461 Wortpaare, 1.030 Begriffe, 663 Zeichenbegriffe, 3.369 Antworten für Stadt, Land, Fluss, 1.293 Tabu-Karten, 432 Bluff-Fragen, 558 Bilder und 683 Lieder fürs Musikquiz, auf Deutsch und geprüft. Noch nie gestellte Fragen kommen zuerst dran.
 - **Am Tisch oder online:** Ein Fernseher zeigt das Spiel groß, die Handys sind Buzzer und Eingabe. Oder jeder spielt an seinem eigenen Gerät.
 - **Ein Abend nach Wunsch:** Der Raum-Admin stellt eine Playlist aus Runden zusammen, jede mit eigenen Einstellungen und einem Punkte-Multiplikator von ×1 bis ×5.
@@ -263,6 +263,20 @@ Ein kurzes Minispiel: Alle tippen so schnell sie können auf ihr Handy, und jede
 <p>
   <img src="docs/screenshots/tap-race/phone-tap-race.png" alt="Handy beim Tipp-Rennen: kleine Bahnen, Tippzahl, Platz und der große Knopf TIPP!" width="250">
   <img src="docs/screenshots/tap-race/phone-tap-race-relay.png" alt="Handy in der Team-Staffel nach dem Wechsel" width="250">
+</p>
+
+### Heiße Kartoffel
+
+Ein kurzes Minispiel: Eine heiße Kartoffel wandert zwischen den Teams hin und her und platzt nach einer geheimen Zeit. Wer sie dann hält, schenkt dem anderen Team Punkte.
+
+- Wer die Kartoffel hat, tippt sie 8-mal kühl und wirft sie dann einem Gegner seiner Wahl zu.
+- Die Zündschnur ist geheim, zwischen 20 und 45 Sekunden; wer zu lange zögert, verliert die Kartoffel nach 10 Sekunden von selbst.
+- Der Fernseher zeigt alle Figuren in einer Reihe mit der Kartoffel im Flug und einem Puff aus Kartoffelbrei, das Handy den Tippknopf und die Wurfknöpfe.
+
+![Heiße Kartoffel auf dem Fernseher: Anna und Carla in einer Reihe, die Kartoffel schwebt über Carla](docs/screenshots/hot-potato/tv-hot-potato.png)
+
+<p>
+  <img src="docs/screenshots/hot-potato/phone-hot-potato.png" alt="Handy mit der Kartoffel: Tippknopf und Wurfknopf" width="250">
 </p>
 
 ### Reaktionsrunde

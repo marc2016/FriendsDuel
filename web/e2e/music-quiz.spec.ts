@@ -13,6 +13,7 @@ import {
   scoreboardOf,
   showSettingsSection,
   watchOn,
+  entrySettingsOf,
 } from './lobby'
 
 // Only the pair with a TMDB key also has the music quiz switched on, with a stand-in for Deezer.
@@ -28,7 +29,7 @@ async function addMusicQuiz(page: Page) {
   const position = await entries.count()
   await menu.getByRole('button', { name: 'Musikquiz hinzufügen' }).click()
   await expect(entries).toHaveCount(position + 1)
-  const round = (await showSettingsSection(page, 'Spiele')).getByRole('listitem').nth(position)
+  const round = await entrySettingsOf(page, position)
   await round.getByLabel('Zahl der Lieder').fill('1')
   await round.getByRole('button', { name: `Runde ${position + 1} übernehmen` }).click()
   await expect(

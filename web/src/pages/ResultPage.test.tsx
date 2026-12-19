@@ -31,6 +31,8 @@ const finalMatch: MatchView = {
   roundSkipped: false,
   rounds: [],
   corrections: [],
+  wheel: [],
+  lead: null,
 }
 
 const roomWithResult: RoomView = {
@@ -40,7 +42,9 @@ const roomWithResult: RoomView = {
   serverTime: 0,
   maxPlayers: 12,
   look: 'pixel',
-  playlist: [{ roundType: 'testRound', settings: { points: 30 }, multiplier: 1 }],
+  order: 'FIXED' as const,
+  preview: 'SHOWN' as const,
+  playlist: [{ roundType: 'testRound', settings: { points: 30 }, multiplier: 1, hidden: false }],
   roundTypes: [
     {
       botsCanPlay: false,

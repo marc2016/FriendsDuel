@@ -19,6 +19,8 @@ function roundOf(roundType: string, content: RoundContent): RoomView {
     serverTime: 1_000_000,
     maxPlayers: 12,
     look: 'pixel',
+    order: 'FIXED' as const,
+    preview: 'SHOWN' as const,
     playlist: [],
     roundTypes: [],
     teams: [
@@ -76,6 +78,8 @@ function roundOf(roundType: string, content: RoundContent): RoomView {
       roundSkipped: false,
       rounds: [],
       corrections: [],
+      wheel: [],
+      lead: null,
     },
   }
 }

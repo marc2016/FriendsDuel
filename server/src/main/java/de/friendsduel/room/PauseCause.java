@@ -5,5 +5,7 @@ public enum PauseCause {
   MISSING_TEAM,
   RESTART,
   // The red carpet intro before the first round of an evening.
-  INTRO
+  INTRO,
+  // The wheel and the reveal of the next game before a round.
+  LEAD
 }

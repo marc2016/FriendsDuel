@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react'
+import { createEvent, fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { ComponentProps } from 'react'
 import type { RoomView } from '@/generated/messages'
@@ -36,6 +36,8 @@ const lobbyWithPlaylist: RoomView = {
   serverTime: 0,
   maxPlayers: 12,
   look: 'pixel',
+  order: 'FIXED' as const,
+  preview: 'SHOWN' as const,
   match: null,
   roundTypes: [
     {
@@ -52,8 +54,8 @@ const lobbyWithPlaylist: RoomView = {
     },
   ],
   playlist: [
-    { roundType: 'testRound', settings: { points: 30 }, multiplier: 2 },
-    { roundType: 'testRound', settings: { points: 10 }, multiplier: 1 },
+    { roundType: 'testRound', settings: { points: 30 }, multiplier: 2, hidden: false },
+    { roundType: 'testRound', settings: { points: 10 }, multiplier: 1, hidden: false },
   ],
   teams: [
     {
@@ -298,6 +300,109 @@ describe('PlaylistSection', () => {
     expect(offeredGames()).toEqual(['Testrunde'])
   })
 
+  it('offers the order and the preview of the evening with a short explanation', async () => {
+    const user = userEvent.setup()
+    const onSetEveningOrder = vi.fn()
+    const onSetEveningPreview = vi.fn()
+    renderSection({ onSetEveningOrder, onSetEveningPreview })
+
+    const order = screen.getByRole('group', { name: 'Reihenfolge' })
+    expect(within(order).getByRole('radio', { name: /Feste Reihenfolge/ })).toBeChecked()
+    expect(order).toHaveTextContent('Glücksrad')
+    await user.click(within(order).getByRole('radio', { name: /Glücksrad/ }))
+    expect(onSetEveningOrder).toHaveBeenCalledExactlyOnceWith('WHEEL')
+
+    const preview = screen.getByRole('group', { name: 'Vorschau' })
+    expect(within(preview).getByRole('radio', { name: /Zeigen/ })).toBeChecked()
+    await user.click(within(preview).getByRole('radio', { name: /Überraschung/ }))
+    expect(onSetEveningPreview).toHaveBeenCalledExactlyOnceWith('SURPRISE')
+  })
+
+  it('shows the chosen order and preview, and keeps them fixed while the evening runs', () => {
+    renderSection({}, { ...lobbyWithPlaylist, order: 'WHEEL', preview: 'SURPRISE' })
+    expect(screen.getByRole('radio', { name: /Glücksrad/ })).toBeChecked()
+    expect(screen.getByRole('radio', { name: /Überraschung/ })).toBeChecked()
+  })
+
+  it('opens the settings of one entry in the editor and applies them to that entry only', async () => {
+    const user = userEvent.setup()
+    const onSetPlaylistEntrySettings = vi.fn()
+    renderSection({ onSetPlaylistEntrySettings })
+
+    expect(screen.queryByRole('button', { name: 'Runde 2 übernehmen' })).toBeNull()
+    await user.click(screen.getByRole('button', { name: 'Runde 2 einstellen' }))
+    const second = screen.getAllByRole('listitem')[1]
+    expect(within(second).getByLabelText('Punkte')).toHaveValue(10)
+    await user.clear(within(second).getByLabelText('Punkte'))
+    await user.type(within(second).getByLabelText('Punkte'), '50')
+    await user.click(within(second).getByRole('button', { name: 'Runde 2 übernehmen' }))
+
+    expect(onSetPlaylistEntrySettings).toHaveBeenCalledExactlyOnceWith(1, { points: 50 })
+    expect(screen.getByRole('button', { name: 'Runde 2 einstellen' })).toHaveAttribute(
+      'aria-expanded',
+      'true',
+    )
+  })
+
+  it('puts a game dragged from the library at the place where it is dropped', () => {
+    const onAddPlaylistEntry = vi.fn()
+    renderSection({ onAddPlaylistEntry })
+
+    const first = screen.getAllByRole('listitem')[0]
+    const dataTransfer = dragging('application/x-friendsduel-game', 'testRound')
+    dropOn(first, dataTransfer, 'upper half')
+
+    expect(onAddPlaylistEntry).toHaveBeenCalledExactlyOnceWith('testRound', 0)
+  })
+
+  it('appends a game dropped on the empty evening', () => {
+    const onAddPlaylistEntry = vi.fn()
+    renderSection({ onAddPlaylistEntry }, { ...lobbyWithPlaylist, playlist: [] })
+
+    const lineUp = screen.getByTestId('evening-line-up')
+    const dataTransfer = dragging('application/x-friendsduel-game', 'testRound')
+    fireEvent.dragOver(lineUp, { dataTransfer })
+    fireEvent.drop(lineUp, { dataTransfer })
+
+    expect(onAddPlaylistEntry).toHaveBeenCalledExactlyOnceWith('testRound', 0)
+  })
+
+  it('moves an entry dragged within the evening, and nothing when it lands where it was', () => {
+    const onMovePlaylistEntry = vi.fn()
+    renderSection({ onMovePlaylistEntry })
+
+    const [first, second] = screen.getAllByRole('listitem')
+    dropOn(second, dragging('application/x-friendsduel-entry', '0'), 'lower half')
+    expect(onMovePlaylistEntry).toHaveBeenCalledExactlyOnceWith(0, 1)
+
+    onMovePlaylistEntry.mockClear()
+    dropOn(first, dragging('application/x-friendsduel-entry', '0'), 'upper half')
+    expect(onMovePlaylistEntry).not.toHaveBeenCalled()
+  })
+
+  it('shows the room admin every game of a surprise evening openly', () => {
+    renderSection({}, { ...lobbyWithPlaylist, preview: 'SURPRISE' })
+
+    expect(screen.getAllByRole('listitem')[0]).toHaveTextContent('1. Testrunde')
+  })
+
+  it('shows a face-down card for a game kept hidden', () => {
+    renderSection(
+      {},
+      {
+        ...lobbyWithPlaylist,
+        phase: 'ROUND_BREAK',
+        preview: 'SURPRISE',
+        playlist: [{ roundType: null, settings: null, multiplier: 3, hidden: true }],
+      },
+    )
+
+    const entry = screen.getByRole('listitem')
+    expect(entry).toHaveTextContent('1. Verdecktes Spiel')
+    expect(entry).toHaveTextContent('×3')
+    expect(entry).not.toHaveTextContent('Testrunde')
+  })
+
   it('only shows the playlist once the evening has started and says that it is fixed', () => {
     renderSection({}, { ...lobbyWithPlaylist, phase: 'ROUND_BREAK' })
 
@@ -309,6 +414,21 @@ describe('PlaylistSection', () => {
     expect(screen.queryByRole('combobox')).toBeNull()
   })
 })
+
+// Entries in jsdom have an empty box at the top, so the upper half lies above it.
+function dropOn(
+  entry: HTMLElement,
+  dataTransfer: ReturnType<typeof dragging>,
+  half: 'upper half' | 'lower half',
+) {
+  const drop = createEvent.drop(entry, { dataTransfer })
+  Object.defineProperty(drop, 'clientY', { value: half === 'upper half' ? -1 : 1 })
+  fireEvent(entry, drop)
+}
+
+function dragging(type: string, data: string) {
+  return { types: [type], getData: (asked: string) => (asked === type ? data : '') }
+}
 
 function offeredGames() {
   return within(screen.getByRole('group', { name: 'Spiele' }))
@@ -335,6 +455,9 @@ function sectionWith(
         onRemovePlaylistEntry: vi.fn(),
         onMovePlaylistEntry: vi.fn(),
         onSetMultiplier: vi.fn(),
+        onSetPlaylistEntrySettings: vi.fn(),
+        onSetEveningOrder: vi.fn(),
+        onSetEveningPreview: vi.fn(),
         ...controls,
       }}
     />

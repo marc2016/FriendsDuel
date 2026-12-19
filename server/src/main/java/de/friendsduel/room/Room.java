@@ -36,7 +36,9 @@ public record Room(
     Instant openedAt,
     Instant lastActivityAt,
     Integer maxPlayers,
-    RoomLook look) {
+    RoomLook look,
+    EveningOrder order,
+    EveningPreview preview) {
 
   private static final int MIN_PLAYERS = 2;
   private static final int MAX_PLAYERS = 12;
@@ -61,6 +63,10 @@ public record Room(
   public static final Duration INTRO_OPENING = Duration.ofMillis(3_000);
   public static final Duration INTRO_ARRIVAL = Duration.ofMillis(4_000);
   public static final Duration INTRO_CLOSING = Duration.ofMillis(2_500);
+  // Before a round of an evening with the wheel or with surprises: the wheel spins, then the next
+  // game is revealed.
+  public static final Duration WHEEL_SPIN = Duration.ofMillis(5_000);
+  public static final Duration REVEAL = Duration.ofMillis(3_000);
 
   // Rooms saved before they kept their number of places have twelve, and those saved before they
   // had a look, or with a look no longer offered, have the default look Pixel.
@@ -70,6 +76,16 @@ public record Room(
     }
     if (look == null) {
       look = RoomLook.PIXEL;
+    }
+    // Rooms saved before an evening had an order and a preview play as arranged and show it.
+    if (order == null) {
+      order = EveningOrder.FIXED;
+    }
+    if (preview == null) {
+      preview = EveningPreview.SHOWN;
+    }
+    if (match != null) {
+      match = match.withOrderIfMissing(playlist.size());
     }
   }
 
@@ -93,7 +109,9 @@ public record Room(
         null,
         null,
         MAX_PLAYERS,
-        RoomLook.PIXEL);
+        RoomLook.PIXEL,
+        EveningOrder.FIXED,
+        EveningPreview.SHOWN);
   }
 
   Room withOpenedAndLastActiveAt(Instant moment) {
@@ -107,7 +125,9 @@ public record Room(
         moment,
         moment,
         maxPlayers,
-        look);
+        look,
+        order,
+        preview);
   }
 
   Room withLastActivityAt(Instant moment) {
@@ -121,7 +141,9 @@ public record Room(
         openedAt,
         moment,
         maxPlayers,
-        look);
+        look,
+        order,
+        preview);
   }
 
   public Room joinedBy(Nickname nickname, Team team) {
@@ -217,7 +239,9 @@ public record Room(
         openedAt,
         lastActivityAt,
         changedMaxPlayers,
-        look);
+        look,
+        order,
+        preview);
   }
 
   public Room withOwnTeamChangedBy(Nickname nickname, Team team) {
@@ -358,8 +382,65 @@ public record Room(
 
   public Room withPlaylistEntryAddedBy(
       Nickname requester, String roundType, Map<String, Object> settings) {
+    return withPlaylistEntryAddedBy(requester, roundType, settings, null);
+  }
+
+  /** Inserts a new entry at the position, or appends it without one. */
+  public Room withPlaylistEntryAddedBy(
+      Nickname requester,
+      String roundType,
+      Map<String, Object> settings,
+      @Nullable Integer position) {
     requireAdmin(requester);
-    return withPlaylistEdited(entries -> entries.add(new PlaylistEntry(roundType, settings, 1)));
+    if (position != null && (position < 0 || position > playlist.size())) {
+      throw new RejectionException("Diese Stelle gibt es in der Playlist nicht.");
+    }
+    return withPlaylistEdited(entries ->
+        entries.add(
+            position == null ? entries.size() : position,
+            new PlaylistEntry(roundType, settings, 1)));
+  }
+
+  public Room withEveningOrderSetBy(Nickname requester, EveningOrder changed) {
+    requireAdmin(requester);
+    requireLobbyForTheEveningSettings();
+    return new Room(
+        code,
+        players,
+        adminHandoverAt,
+        nobodyConnectedSince,
+        playlist,
+        match,
+        openedAt,
+        lastActivityAt,
+        maxPlayers,
+        look,
+        changed,
+        preview);
+  }
+
+  public Room withEveningPreviewSetBy(Nickname requester, EveningPreview changed) {
+    requireAdmin(requester);
+    requireLobbyForTheEveningSettings();
+    return new Room(
+        code,
+        players,
+        adminHandoverAt,
+        nobodyConnectedSince,
+        playlist,
+        match,
+        openedAt,
+        lastActivityAt,
+        maxPlayers,
+        look,
+        order,
+        changed);
+  }
+
+  private void requireLobbyForTheEveningSettings() {
+    if (match != null) {
+      throw new RejectionException("Während des Abends lässt sich der Ablauf nicht ändern.");
+    }
   }
 
   public Room withPlaylistEntryRemovedBy(Nickname requester, int position) {
@@ -413,15 +494,105 @@ public record Room(
       throw new RejectionException("Für den Abend ist mindestens eine Runde nötig.");
     }
     requireConnectedPlayerInEveryTeam();
+    List<Integer> positions = Match.orderOf(playlist.size(), order, seed);
     Match started =
         Match.start(
-            playlist.getFirst(),
+            playlist,
+            positions,
             teams(),
-            playsIn(playlist.getFirst(), roundStarter),
+            playsIn(playlist.get(positions.getFirst()), roundStarter),
             now,
             seed,
             roundStarter);
-    return withMatch(withIntro ? started.pausedAt(now, PauseCause.INTRO) : started);
+    return withMatch(
+        withIntro ? started.pausedAt(now, PauseCause.INTRO) : withLeadIfNeeded(started, now));
+  }
+
+  // ---- The lead before a round: the wheel spins, then the next game is revealed.
+
+  private boolean hasLeads() {
+    return order == EveningOrder.WHEEL || preview == EveningPreview.SURPRISE;
+  }
+
+  private Match withLeadIfNeeded(Match started, Instant now) {
+    return hasLeads() ? started.pausedAt(now, PauseCause.LEAD) : started;
+  }
+
+  public boolean isInLead() {
+    return eveningIsRunning() && match.pauses().isLead();
+  }
+
+  /** Whether the wheel spins in the running lead; with one entry left it is only revealed. */
+  public boolean leadSpins() {
+    return isInLead() && spinsBefore(match.roundIndex());
+  }
+
+  private boolean spinsBefore(int roundIndex) {
+    return order == EveningOrder.WHEEL && playlist.size() - roundIndex > 1;
+  }
+
+  public Optional<Instant> leadStartedAt() {
+    return isInLead() ? Optional.of(match.pauses().pausedSince()) : Optional.empty();
+  }
+
+  /** When the wheel stops and the next game is revealed to everyone. */
+  public Optional<Instant> leadLandsAt() {
+    return leadStartedAt().map(start -> leadSpins() ? start.plus(WHEEL_SPIN) : start);
+  }
+
+  /** When the round after the lead begins. */
+  public Optional<Instant> leadEndsAt() {
+    return leadLandsAt().map(lands -> lands.plus(REVEAL));
+  }
+
+  public RoomChange withLeadEndedIfDue(Instant now) {
+    return leadEndsAt().filter(end -> !now.isBefore(end)).isPresent()
+        ? RoomChange.withoutEffects(withMatch(match.resumedAt(now, missingTeams())))
+        : RoomChange.withoutEffects(this);
+  }
+
+  /** The entry the round with this index plays. */
+  public PlaylistEntry entryOfRound(int roundIndex) {
+    return playlist.get(match.positionOf(roundIndex));
+  }
+
+  /**
+   * Whether a participant may not see the game at this position yet: with surprises, everyone but
+   * the room admin sees only the entries that have started, and the next one once the wheel stops.
+   */
+  public boolean isHiddenFrom(int position, Optional<Nickname> viewer, Instant now) {
+    if (preview != EveningPreview.SURPRISE || viewer.filter(this::isAdmin).isPresent()) {
+      return false;
+    }
+    return !revealedPositions(now).contains(position);
+  }
+
+  private List<Integer> revealedPositions(Instant now) {
+    if (match == null) {
+      return List.of();
+    }
+    boolean currentRevealed =
+        !isInIntro() && leadLandsAt().filter(lands -> now.isBefore(lands)).isEmpty();
+    return match.order().subList(0, match.roundIndex() + (currentRevealed ? 1 : 0));
+  }
+
+  /**
+   * The fields of the wheel in playlist order: the positions not started yet, in the round break
+   * before the spin and in a lead in which the wheel spins. Empty without the wheel.
+   */
+  public List<Integer> wheelFields() {
+    if (order != EveningOrder.WHEEL || match == null) {
+      return List.of();
+    }
+    int from;
+    if (phase() == RoomPhase.ROUND_BREAK) {
+      from = match.roundIndex() + 1;
+    } else if (leadSpins() || isInIntro()) {
+      from = match.roundIndex();
+    } else {
+      return List.of();
+    }
+    return match.order().subList(from, playlist.size()).stream().sorted().toList();
   }
 
   public boolean isInIntro() {
@@ -440,7 +611,8 @@ public record Room(
 
   public RoomChange withIntroEndedIfDue(Instant now) {
     return introEndsAt().filter(end -> !now.isBefore(end)).isPresent()
-        ? RoomChange.withoutEffects(withMatch(match.resumedAt(now, missingTeams())))
+        ? RoomChange.withoutEffects(
+            withMatch(withLeadIfNeeded(match.resumedAt(now, missingTeams()), now)))
         : RoomChange.withoutEffects(this);
   }
 
@@ -640,7 +812,7 @@ public record Room(
 
   public Optional<PlaylistEntry> upcomingEntry() {
     return phase() == RoomPhase.ROUND_BREAK
-        ? Optional.of(playlist.get(upcomingIndex()))
+        ? Optional.of(entryOfRound(upcomingIndex()))
         : Optional.empty();
   }
 
@@ -702,7 +874,7 @@ public record Room(
   }
 
   private RoomChange withRoundEvent(RoundEvent event) {
-    PlaylistEntry entry = playlist.get(match.roundIndex());
+    PlaylistEntry entry = entryOfRound(match.roundIndex());
     RoundStep<Match> step = match.after(event, entry.multiplier());
     return new RoomChange(
         withMatch(step.state()), effectsOf(entry, step, step.state()), step.light());
@@ -730,11 +902,13 @@ public record Room(
 
   private Room withNextRound(Instant now, RoundStarter roundStarter) {
     return withMatch(
-        match.withNextRound(
-            playlist.get(upcomingIndex()),
-            playsIn(playlist.get(upcomingIndex()), roundStarter),
-            now,
-            roundStarter));
+        withLeadIfNeeded(
+            match.withNextRound(
+                entryOfRound(upcomingIndex()),
+                playsIn(entryOfRound(upcomingIndex()), roundStarter),
+                now,
+                roundStarter),
+            now));
   }
 
   private Room withPauseIfATeamIsMissing(Instant now) {
@@ -766,7 +940,9 @@ public record Room(
         openedAt,
         lastActivityAt,
         maxPlayers,
-        look);
+        look,
+        order,
+        preview);
   }
 
   private Room without(Nickname nickname) {
@@ -808,7 +984,9 @@ public record Room(
         openedAt,
         lastActivityAt,
         maxPlayers,
-        look);
+        look,
+        order,
+        preview);
   }
 
   private Room withAdminHandoverAt(Instant moment) {
@@ -822,11 +1000,13 @@ public record Room(
         openedAt,
         lastActivityAt,
         maxPlayers,
-        look);
+        look,
+        order,
+        preview);
   }
 
   private Room withPauseOfARunningEveningAt(Instant moment) {
-    if (isInIntro()) {
+    if (isInIntro() || isInLead()) {
       return withMatch(match.withPauseCause(PauseCause.RESTART));
     }
     return eveningIsRunning() && !isPaused()
@@ -855,7 +1035,9 @@ public record Room(
         openedAt,
         lastActivityAt,
         maxPlayers,
-        look);
+        look,
+        order,
+        preview);
   }
 
   private Room withPlaylistEdited(Consumer<List<PlaylistEntry>> edit) {
@@ -874,7 +1056,9 @@ public record Room(
         openedAt,
         lastActivityAt,
         maxPlayers,
-        look);
+        look,
+        order,
+        preview);
   }
 
   private void requireAdmin(Nickname requester) {

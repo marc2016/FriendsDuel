@@ -1,3 +1,4 @@
+import { EveningLead } from '@/components/wheel/EveningLead'
 import { useCallback, useEffect } from 'react'
 import { type InterventionControls } from '@/components/AdminBar'
 import { RoomAccountField } from '@/components/RoomAccountField'
@@ -175,8 +176,10 @@ function PlayerAndSpectatorScreens({
     const settingsControls: SettingsControls = {
       onSetMaxPlayers: (maxPlayers) => send({ type: 'setMaxPlayers', maxPlayers }),
       onCloseRoom: () => send({ type: 'closeOwnRoom' }),
-      onAddPlaylistEntry: (roundType) =>
-        send({ type: 'addPlaylistEntry', roundType, settings: null }),
+      onAddPlaylistEntry: (roundType, position) =>
+        send({ type: 'addPlaylistEntry', roundType, settings: null, position: position ?? null }),
+      onSetEveningOrder: (order) => send({ type: 'setEveningOrder', order }),
+      onSetEveningPreview: (preview) => send({ type: 'setEveningPreview', preview }),
       onRemovePlaylistEntry: (position) => send({ type: 'removePlaylistEntry', position }),
       onMovePlaylistEntry: (from, to) => send({ type: 'movePlaylistEntry', from, to }),
       onSetMultiplier: (position, multiplier) =>
@@ -254,6 +257,12 @@ function PlayerAndSpectatorScreens({
               </>
             )}
             <ShowMomentOverlays teams={room.teams} large={Boolean(watchedCode)} />
+            <EveningLead
+              room={room}
+              serverClockOffset={serverClockOffset}
+              large={Boolean(watchedCode)}
+              onSkip={!watchedCode && viewerIn(room)?.admin ? interventions.onResume : undefined}
+            />
             <RedCarpetIntro
               pause={room.match?.pause}
               teams={room.teams}

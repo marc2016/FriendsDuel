@@ -49,7 +49,8 @@ class MatchTest {
 
   private static Match startedMatch(long seed) {
     return Match.start(
-        BuzzForPointsRound.entryOf(10),
+        List.of(BuzzForPointsRound.entryOf(10)),
+        List.of(0),
         TEAMS,
         player -> true,
         Instant.EPOCH,

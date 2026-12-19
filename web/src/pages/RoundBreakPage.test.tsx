@@ -12,10 +12,12 @@ const roomInRoundBreak: RoomView = {
   serverTime: 0,
   maxPlayers: 12,
   look: 'pixel',
+  order: 'FIXED' as const,
+  preview: 'SHOWN' as const,
   playlist: [
-    { roundType: 'testRound', settings: { points: 10 }, multiplier: 1 },
-    { roundType: 'testRound', settings: { points: 40 }, multiplier: 1 },
-    { roundType: 'testRound', settings: { points: 10 }, multiplier: 1 },
+    { roundType: 'testRound', settings: { points: 10 }, multiplier: 1, hidden: false },
+    { roundType: 'testRound', settings: { points: 40 }, multiplier: 1, hidden: false },
+    { roundType: 'testRound', settings: { points: 10 }, multiplier: 1, hidden: false },
   ],
   roundTypes: [
     {
@@ -86,12 +88,15 @@ const roomInRoundBreak: RoomView = {
       roundType: 'testRound',
       settings: { points: 40 },
       multiplier: 1,
+      hidden: false,
     },
     ready: [],
     pause: null,
     roundSkipped: false,
     rounds: [],
     corrections: [],
+    wheel: [],
+    lead: null,
   },
 }
 

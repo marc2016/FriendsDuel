@@ -24,7 +24,7 @@ import { taboo } from '@/rounds/taboo/taboo'
 import { bluffGame } from '@/rounds/bluffGame/bluffGame'
 import { drawingGuess } from '@/rounds/drawingGuess/drawingGuess'
 
-export type RoundSettings = PlaylistEntryView['settings']
+export type RoundSettings = NonNullable<PlaylistEntryView['settings']>
 
 export type SettingsFieldsProps = {
   settings: RoundSettings

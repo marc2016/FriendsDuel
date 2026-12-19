@@ -12,6 +12,8 @@ const lobbySeenByItsAdmin: RoomView = {
   serverTime: 0,
   maxPlayers: 12,
   look: 'pixel',
+  order: 'FIXED' as const,
+  preview: 'SHOWN' as const,
   match: null,
   playlist: [],
   roundTypes: [
@@ -61,7 +63,7 @@ const lobbySeenByItsAdmin: RoomView = {
 }
 
 describe('RoomSettingsMenu', () => {
-  it('opens with the sections Raum, Playlist, Spiele, Spieler and Punkte', async () => {
+  it('opens with the sections Raum, Playlist, Spieler and Punkte', async () => {
     const user = userEvent.setup()
     renderMenu()
 
@@ -72,7 +74,7 @@ describe('RoomSettingsMenu', () => {
       within(menu)
         .getAllByRole('tab')
         .map((tab) => tab.textContent),
-    ).toEqual(['Raum', 'Playlist', 'Spiele', 'Spieler', 'Punkte'])
+    ).toEqual(['Raum', 'Playlist', 'Spieler', 'Punkte'])
   })
 
   it('shows the code of the room and its invitation link in the section Raum', async () => {
@@ -144,17 +146,20 @@ describe('RoomSettingsMenu', () => {
     )
   })
 
-  it('keeps the rejected settings of a round in the section Spiele and shows what does not fit', async () => {
+  it('keeps the rejected settings of a round in the section Playlist and shows what does not fit', async () => {
     const user = userEvent.setup()
     const controls = ignoredSettingsControls()
     const room = {
       ...lobbySeenByItsAdmin,
-      playlist: [{ roundType: 'testRound', settings: { points: 10 }, multiplier: 1 }],
+      playlist: [
+        { roundType: 'testRound', settings: { points: 10 }, multiplier: 1, hidden: false },
+      ],
     }
     const { rerender } = render(<RoomSettingsMenu room={room} controls={controls} />)
     await user.click(screen.getByRole('button', { name: 'Einstellungen' }))
-    await user.click(screen.getByRole('tab', { name: 'Spiele' }))
-    const section = screen.getByRole('tabpanel', { name: 'Spiele' })
+    await user.click(screen.getByRole('tab', { name: 'Playlist' }))
+    const section = screen.getByRole('tabpanel', { name: 'Playlist' })
+    await user.click(within(section).getByRole('button', { name: 'Runde 1 einstellen' }))
     await user.clear(within(section).getByLabelText('Punkte'))
     await user.type(within(section).getByLabelText('Punkte'), '0')
     await user.click(within(section).getByRole('button', { name: 'Runde 1 übernehmen' }))

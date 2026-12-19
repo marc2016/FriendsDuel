@@ -92,7 +92,8 @@ class EveningsTest {
         room ->
             room.joinedBy(BEN, Team.BLUE, null, ACCOUNT_OF_BEN)
                 .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
-                .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start));
+                .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start)
+                .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start));
 
     Room result = rooms.change(code, room -> buzzedBy(BEN, room));
 
@@ -105,7 +106,8 @@ class EveningsTest {
     return Room.openedBy("ABCDE", ANNA, Team.RED)
         .joinedBy(BEN, Team.BLUE, null, ACCOUNT_OF_BEN)
         .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
-        .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start);
+        .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start)
+        .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start);
   }
 
   private static Room buzzedBy(Nickname player, Room room) {

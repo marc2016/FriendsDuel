@@ -16,7 +16,7 @@ import { ownTeamIn, viewerIn } from '@/lib/viewer'
 
 type RoundBreakPageProps = {
   room: RoomView
-  onDeclareReady: () => void
+  onAccept: () => void
   onStartNextRound: () => void
   interventions: InterventionControls
   settingsControls: SettingsControls
@@ -26,7 +26,7 @@ type RoundBreakPageProps = {
 
 export function RoundBreakPage({
   room,
-  onDeclareReady,
+  onAccept,
   onStartNextRound,
   interventions,
   settingsControls,
@@ -63,8 +63,8 @@ export function RoundBreakPage({
         >
           <NextUp room={room} />
         </section>
-        {match.ready.length > 0 && (
-          <p className="wrap-anywhere lg:col-start-2">Bereit: {match.ready.join(', ')}</p>
+        {match.accepted.length > 0 && (
+          <p className="wrap-anywhere lg:col-start-2">Angenommen: {match.accepted.join(', ')}</p>
         )}
         {match.pause && (
           <div className="contents lg:col-start-2 lg:block">
@@ -80,8 +80,8 @@ export function RoundBreakPage({
           aria-label="Eingabe"
           className="mt-auto flex flex-col gap-2 pb-2 lg:col-start-2 lg:mt-0"
         >
-          {!match.pause && !match.ready.includes(self.nickname) && (
-            <Button onClick={onDeclareReady}>Bereit</Button>
+          {!match.pause && !match.accepted.includes(self.nickname) && (
+            <Button onClick={onAccept}>Annehmen</Button>
           )}
           {!match.pause && self.admin && (
             <Button variant="secondary" onClick={onStartNextRound}>

@@ -10,6 +10,7 @@ import {
   playersIn,
   playlistOf,
   scoreboardOf,
+  startEvening,
 } from './lobby'
 
 test.afterEach(closeOpenDevices)
@@ -45,7 +46,7 @@ test('an evening with one round of the survey board from the playlist to the res
     /Umfragebrett.*1 Frage · Ganzer Katalog/,
   ])
 
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
 
   for (const page of [anna, ben, screen]) {
     await expect(boardOn(page).getByRole('listitem')).toHaveCount(3)
@@ -97,7 +98,7 @@ test('the phone shows the board in two columns and the buzzer large below it, ab
   await joinRoom(ben, 'Ben', 'Blau')
   await expect(playersIn(anna, 'Blau')).toHaveText(['Ben'])
   await addSurveyBoard(anna, { questions: 1, boardSize: 6, stealEnabled: false })
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
 
   // The board holds at most six answers; a few questions of the catalog have only five.
   const slots = boardOn(anna).getByRole('listitem')

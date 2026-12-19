@@ -211,7 +211,7 @@ class TmdbApiKeyAcceptanceTest {
       siteAdmin.removeTmdbApiKey();
 
       assertThat(offeredRoundTypesIn(anna.nextView())).doesNotContain("posterRound");
-      anna.startEvening();
+      anna.startEveningPastTheCard();
       assertThat(contentOfRoundIn(anna.nextViewOfARound()).get("phase").asString())
           .isEqualTo("unavailable");
       assertThat(TMDB.discoverQueries()).hasSize(firstLoad + FULL_LOAD);
@@ -236,7 +236,7 @@ class TmdbApiKeyAcceptanceTest {
       assertThat(offeredRoundTypesIn(anna.nextView())).contains("posterRound");
       anna.addPlaylistEntry("posterRound");
       anna.nextView();
-      anna.startEvening();
+      anna.startEveningPastTheCard();
       JsonNode round = contentOfRoundIn(anna.nextViewOfARound());
       assertThat(round.get("phase").asString()).isEqualTo("revealing");
       assertThat(round.get("imageUrl").asString()).startsWith("/poster-images/");

@@ -3,6 +3,7 @@ package de.friendsduel.connection;
 import de.friendsduel.account.Account;
 import de.friendsduel.account.AccountSessions;
 import de.friendsduel.account.Accounts;
+import de.friendsduel.protocol.AcceptAnnouncement;
 import de.friendsduel.protocol.ActInRound;
 import de.friendsduel.protocol.AddBot;
 import de.friendsduel.protocol.AddPlaylistEntry;
@@ -14,7 +15,6 @@ import de.friendsduel.protocol.ClockSynced;
 import de.friendsduel.protocol.CloseOwnRoom;
 import de.friendsduel.protocol.CloseRoom;
 import de.friendsduel.protocol.CorrectScore;
-import de.friendsduel.protocol.DeclareReady;
 import de.friendsduel.protocol.DeleteAccount;
 import de.friendsduel.protocol.DeleteOwnAccount;
 import de.friendsduel.protocol.FindRoom;
@@ -369,7 +369,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
       case Wave wave ->
           changeRoomAndTell(
               session, (room, requester) -> room.withWaveBy(requester, clock.instant()));
-      case DeclareReady declareReady ->
+      case AcceptAnnouncement acceptAnnouncement ->
           changeRoomOf(
               session,
               (room, requester) ->
@@ -387,7 +387,8 @@ class RoomSocketHandler extends TextWebSocketHandler {
           changeRoomAndTell(
               session, (room, requester) -> room.resumedBy(requester, clock.instant(), roundTypes));
       case SkipRound skipRound ->
-          changeRoomOf(session, (room, requester) -> room.withRoundSkippedBy(requester));
+          changeRoomOf(
+              session, (room, requester) -> room.withRoundSkippedBy(requester, clock.instant()));
       case CorrectScore correctScore ->
           changeRoomAndTell(
               session,

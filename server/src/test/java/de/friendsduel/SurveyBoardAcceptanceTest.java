@@ -218,7 +218,7 @@ class SurveyBoardAcceptanceTest {
       dora.joinRoom(code, "Dora", "BLUE");
       screen.watchRoom(code);
       anna.addPlaylistEntry("surveyBoard", TWO_QUESTIONS);
-      anna.startEvening();
+      anna.startEveningPastTheCard();
       for (var device : new BrowserConnection[] {anna, ben, dora, screen}) {
         device.nextMessageOfType("roundStarted");
       }
@@ -371,7 +371,7 @@ class SurveyBoardAcceptanceTest {
       carla.joinRoom(code, "Carla", "RED");
       cem.joinRoom(code, "Cem", "BLUE");
       anna.addPlaylistEntry("surveyBoard", TWO_QUESTIONS);
-      anna.startEvening();
+      anna.startEveningPastTheCard();
       for (var device : new BrowserConnection[] {anna, ben, carla, cem}) {
         device.nextMessageOfType("roundStarted");
       }
@@ -424,7 +424,7 @@ class SurveyBoardAcceptanceTest {
       ben.joinRoom(code, "Ben", "BLUE");
       anna.addPlaylistEntry("surveyBoard", ONE_QUESTION);
       anna.addPlaylistEntry("surveyBoard", ONE_QUESTION);
-      anna.startEvening();
+      anna.startEveningPastTheCard();
       for (var device : new BrowserConnection[] {anna, ben}) {
         device.nextMessageOfType("roundStarted");
       }
@@ -623,7 +623,7 @@ class SurveyBoardAcceptanceTest {
     skipViews(1, anna, ben, screen);
     anna.setMultiplier(0, multiplier);
     skipViews(1, anna, ben, screen);
-    anna.startEvening();
+    anna.startEveningPastTheCard();
     for (var device : new BrowserConnection[] {anna, ben, screen}) {
       device.nextMessageOfType("roundStarted");
     }

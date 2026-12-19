@@ -36,6 +36,7 @@ import de.friendsduel.round.CategoryRound;
 import de.friendsduel.round.Round;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundInput;
+import de.friendsduel.round.RoundStarter;
 import de.friendsduel.round.RoundTypes;
 import java.time.Instant;
 import java.util.List;
@@ -301,6 +302,7 @@ class RoomProjectionTest {
             .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
             .withMultiplierSetBy(ANNA, 1, 2)
             .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start)
+            .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start)
             .withRoundActionBy(ANNA, RoundAction.BUZZ, RoundInput.none(), Instant.EPOCH)
             .room()
             .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start)
@@ -336,7 +338,8 @@ class RoomProjectionTest {
             .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
             .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
             .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start)
-            .withRoundSkippedBy(ANNA)
+            .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start)
+            .withRoundSkippedBy(ANNA, Instant.EPOCH)
             .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start);
 
     MatchView view =
@@ -353,6 +356,7 @@ class RoomProjectionTest {
             .joinedBy(BEN, Team.BLUE)
             .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
             .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start)
+            .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start)
             .withScoreCorrectedBy(ANNA, Team.RED, 20)
             .room();
 
@@ -388,14 +392,13 @@ class RoomProjectionTest {
 
   private static Room withRecordingRoundStartedBy(Nickname admin, Nickname answerer, Room room) {
     var recordingRound = new RecordingRound();
+    RoundStarter startsRecordingRound =
+        (entry, start) ->
+            new Round<>(
+                recordingRound, recordingRound.start(recordingRound.defaultSettings(), start));
     return room.withPlaylistEntryAddedBy(admin, "recordingRound", Map.of())
-        .startedBy(
-            admin,
-            Instant.EPOCH,
-            7,
-            (entry, start) ->
-                new Round<>(
-                    recordingRound, recordingRound.start(recordingRound.defaultSettings(), start)))
+        .startedBy(admin, Instant.EPOCH, 7, startsRecordingRound)
+        .withNextRoundStartedBy(admin, Instant.EPOCH, startsRecordingRound)
         .withRoundActionBy(answerer, RoundAction.BUZZ, RoundInput.none(), Instant.EPOCH)
         .room();
   }

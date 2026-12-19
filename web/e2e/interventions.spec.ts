@@ -9,6 +9,7 @@ import {
   phone,
   playersIn,
   scoreboardOf,
+  startEvening,
 } from './lobby'
 
 test.afterEach(closeOpenDevices)
@@ -25,7 +26,7 @@ test('only the room admin has the control bar and pauses the evening for everyon
   await joinRoom(ben, 'Ben', 'Blau')
   await expect(playersIn(anna, 'Blau')).toHaveText(['Ben'])
   await addTestRound(anna, 10)
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
   await expect(ben.getByRole('button', { name: 'Buzzer' })).toBeVisible()
 
   await expect(ben.getByRole('region', CONTROL_BAR)).toHaveCount(0)
@@ -55,7 +56,7 @@ test('once the role has moved on, the control bar appears for the new room admin
   await expect(ben.getByRole('listitem').filter({ hasText: 'Raum-Admin' })).toHaveText(/Ben/)
 
   await addTestRound(ben, 10)
-  await ben.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(ben)
 
   await expect(ben.getByRole('region', CONTROL_BAR)).toBeVisible()
   await expect(cleo.getByRole('button', { name: 'Buzzer' })).toBeVisible()
@@ -78,7 +79,7 @@ test('during a round the room admin finds all sections in the settings menu, can
   await screen.getByRole('button', { name: 'Zuschauen' }).click()
   await expect(playersIn(anna, 'Blau')).toHaveText(['Ben', 'Cleo'])
   await addTestRound(anna, 10)
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
   await expect(ben.getByRole('button', { name: 'Buzzer' })).toBeVisible()
 
   await expect(screen.getByText('Wer buzzert zuerst?')).toBeVisible()
@@ -113,7 +114,7 @@ test('when the room admin corrects a score in the settings menu, players and tel
   await television.getByRole('button', { name: 'Zuschauen' }).click()
   await expect(playersIn(anna, 'Blau')).toHaveText(['Ben'])
   await addTestRound(anna, 10)
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
   await expect(ben.getByRole('button', { name: 'Buzzer' })).toBeVisible()
 
   const menu = await openSettings(anna, 'Punkte')

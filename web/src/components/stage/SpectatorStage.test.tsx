@@ -73,7 +73,7 @@ function roundOf(roundType: string, content: RoundContent): RoomView {
       },
       winner: null,
       upcoming: null,
-      ready: [],
+      accepted: [],
       pause: null,
       roundSkipped: false,
       rounds: [],
@@ -163,7 +163,7 @@ function secondOfFiveRounds(roundType: string): RoomView {
     ...room,
     code: 'H9X4K',
     roundTypes: ROUND_TYPES,
-    match: { ...match, round: { ...match.round, number: 2, count: 5 } },
+    match: { ...match, round: { ...match.round!, number: 2, count: 5 } },
   }
 }
 

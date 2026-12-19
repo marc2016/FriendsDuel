@@ -103,7 +103,7 @@ class PosterRoundRevealAcceptanceTest {
         var screen = BrowserConnection.open(port)) {
       String code = roomOfAnnaAndBen(anna, ben);
       screen.watchRoom(code);
-      anna.startEvening();
+      anna.startEveningPastTheCard();
       for (var device : new BrowserConnection[] {anna, ben, screen}) {
         assertThat(contentOfRoundIn(device.nextViewOfARound()).get("stage").asInt()).isZero();
       }
@@ -156,7 +156,7 @@ class PosterRoundRevealAcceptanceTest {
       ben.joinRoom(code, "Ben", "BLUE");
       screen.watchRoom(code);
       anna.addPlaylistEntry("posterRound", ONE_POSTER);
-      anna.startEvening();
+      anna.startEveningPastTheCard();
       anna.nextViewOfARound();
 
       revealStages(10);
@@ -210,7 +210,7 @@ class PosterRoundRevealAcceptanceTest {
   private JsonNode roundOfAnnaAndBen(BrowserConnection anna, BrowserConnection ben)
       throws Exception {
     roomOfAnnaAndBen(anna, ben);
-    anna.startEvening();
+    anna.startEveningPastTheCard();
     return anna.nextViewOfARound();
   }
 

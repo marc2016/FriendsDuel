@@ -309,7 +309,7 @@ class RoundTypeContractAcceptanceTest {
     anna.addPlaylistEntry("secretRound", "{}");
     anna.nextMessage();
     ben.nextMessage();
-    anna.startEvening();
+    anna.startEveningPastTheCard();
     anna.nextMessageOfType("roundStarted");
     ben.nextMessageOfType("roundStarted");
     return code;

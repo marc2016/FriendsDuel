@@ -22,7 +22,7 @@ import org.jspecify.annotations.Nullable;
 public record Match(
     Map<Team, Integer> scores,
     int roundIndex,
-    Round<?> round,
+    @Nullable Round<?> round,
     long seed,
     TurnOrder turnOrder,
     List<Nickname> ready,
@@ -78,22 +78,16 @@ public record Match(
     return order.get(roundIndex);
   }
 
+  // Before the first round the evening stands in the round break that announces it: no round runs
+  // yet, and the next one has the index 0.
   static Match start(
-      List<PlaylistEntry> playlist,
-      List<Integer> positions,
-      Map<Team, List<Nickname>> order,
-      Predicate<Nickname> connected,
-      Instant now,
-      long seed,
-      RoundStarter roundStarter) {
-    TurnOrder firstTurnOrder = TurnOrder.fixedAt(order).forNextRound(connected);
+      Map<Team, List<Nickname>> order, Instant now, long seed, List<Integer> positions) {
     return new Match(
         Team.perTeam(team -> 0),
-        0,
-        roundStarter.start(
-            playlist.get(positions.getFirst()), roundStart(0, firstTurnOrder, now, seed)),
+        -1,
+        null,
         seed,
-        firstTurnOrder,
+        TurnOrder.fixedAt(order),
         List.of(),
         Pauses.none(),
         false,
@@ -101,6 +95,10 @@ public record Match(
         List.of(),
         eveningIdOf(now, seed),
         positions);
+  }
+
+  boolean hasARound() {
+    return round != null;
   }
 
   Match withNextRound(

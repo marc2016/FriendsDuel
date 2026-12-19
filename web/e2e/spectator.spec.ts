@@ -24,6 +24,7 @@ import {
   roundStartBandOf,
   roundStartBandPlayed,
   scoreboardOf,
+  startEvening,
 } from './lobby'
 import {
   connectionSwitchOf,
@@ -109,7 +110,7 @@ test('on a 1920 × 1080 screen the lobby, a test round and the result fit withou
   await expectTextContrastOfAtLeast4_5(screen)
 
   await addTestRound(anna, 30)
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
   // Watched from the click on, so that measuring the band cannot make the wait miss its two seconds.
   const bandPlayed = roundStartBandPlayed({ number: 1, count: 1 }, { Fernseher: screen })
   await expect(screen.getByText('Runde 1 von 1', { exact: true })).toBeVisible()
@@ -172,7 +173,7 @@ test('with twelve players, eight of them in team red, a 1920 × 1080 television 
   await watch(screen, anna)
   await addTestRound(anna, 30)
 
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
   await roundStartBandPlayed({ number: 1, count: 1 }, { Fernseher: screen })
 
   await expect(screen.getByText('Runde 1 von 1', { exact: true })).toBeVisible()
@@ -264,7 +265,7 @@ test('the spotlight on the television moves with the turn from figure to figure 
   await watch(screen, anna)
   await watch(stillScreen, anna)
   await addTestRound(anna, 30)
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
   await expect(screen.getByText('Runde 1 von 1', { exact: true })).toBeVisible()
   await expect(spotlitFiguresOn(screen)).toHaveCount(0)
 
@@ -297,7 +298,7 @@ test('the hint of a score correction on a 1920 × 1080 television sits at the to
   await joinRoom(ben, 'Ben', 'Blau')
   await watch(screen, anna)
   await addTestRound(anna, 30)
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
   await expect(screen.getByText('Runde 1 von 1', { exact: true })).toBeVisible()
 
   const menu = await openSettings(anna, 'Punkte')
@@ -338,7 +339,7 @@ test('two screens follow an evening of two phones, and a screen that lost its co
   await addTestRound(anna, 30)
   await addTestRound(anna, 40)
 
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
   for (const page of [anna, ben, screen, secondScreen]) {
     await expect(page.getByText('Runde 1 von 2', { exact: true })).toBeVisible()
   }
@@ -353,9 +354,9 @@ test('two screens follow an evening of two phones, and a screen that lost its co
     await expect(page.getByRole('region', { name: 'Als Nächstes' })).toContainText('Runde 2 von 2')
     await expect(scoreboardOf(page)).toHaveText(/Rot\s*0.*Blau\s*30/)
   }
-  await anna.getByRole('button', { name: 'Bereit' }).click()
-  await expect(screen.getByText('Bereit: Anna')).toBeVisible()
-  await ben.getByRole('button', { name: 'Bereit' }).click()
+  await anna.getByRole('button', { name: 'Annehmen' }).click()
+  await expect(screen.getByText('Angenommen: Anna')).toBeVisible()
+  await ben.getByRole('button', { name: 'Annehmen' }).click()
   for (const page of [screen, secondScreen]) {
     await expect(page.getByText('Runde 2 von 2', { exact: true })).toBeVisible()
   }
@@ -380,7 +381,7 @@ test('a spectator view opened on a 360 × 640 phone does not scroll sideways', a
   await expectNoHorizontalScrolling(screen)
 
   await addTestRound(anna, 30)
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
   await expect(screen.getByText('Runde 1 von 1', { exact: true })).toBeVisible()
   await expectNoHorizontalScrolling(screen)
 
@@ -404,7 +405,7 @@ test('the win lets confetti rain over the whole television and puts the winner u
   await watch(screen, anna)
   await watch(stillScreen, anna)
   await addTestRound(anna, 30)
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
   await expect(screen.getByText('Runde 1 von 1', { exact: true })).toBeVisible()
 
   await ben.getByRole('button', { name: 'Buzzer' }).click()
@@ -446,7 +447,7 @@ test('after a buzzer of the test round the figures of the scoring team rejoice o
   await watch(screen, anna)
   await addTestRound(anna, 30)
   await addTestRound(anna, 30)
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
   await expect(screen.getByText('Runde 1 von 2', { exact: true })).toBeVisible()
   await expect(figureIn(screen, 'Blau', 'Ben')).toHaveAttribute('data-mood', 'idle')
 
@@ -494,7 +495,7 @@ test('a television asks after opening to switch the sound on, sounds the show mo
   await screen.getByRole('main', { name: 'Zuschaueransicht' }).click()
   await expect(soundUnlockBandOf(screen)).toBeHidden()
 
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
   await expect.poll(() => soundsPlayedBy(screen)).toEqual(['roundStart'])
   await ben.getByRole('button', { name: 'Buzzer' }).click()
   await expect(screen.getByRole('heading', { name: 'Blau gewinnt' })).toBeVisible()
@@ -526,7 +527,7 @@ test('two televisions each sound a buzzer, and a television that missed a buzzer
   await watch(secondScreen, anna)
   await addTestRound(anna, 30)
   await addTestRound(anna, 40)
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
   for (const page of [screen, secondScreen]) {
     await expect.poll(() => soundsPlayedBy(page)).toEqual(['roundStart'])
   }
@@ -539,8 +540,8 @@ test('two televisions each sound a buzzer, and a television that missed a buzzer
   await expect(scoreboardOf(screen)).toHaveText(/Rot\s*0.*Blau\s*30/)
   expect(await soundsPlayedBy(screen)).toEqual(['roundStart'])
 
-  await anna.getByRole('button', { name: 'Bereit' }).click()
-  await ben.getByRole('button', { name: 'Bereit' }).click()
+  await anna.getByRole('button', { name: 'Annehmen' }).click()
+  await ben.getByRole('button', { name: 'Annehmen' }).click()
   await expect(screen.getByText('Runde 2 von 2', { exact: true })).toBeVisible()
   await anna.getByRole('button', { name: 'Buzzer' }).click()
   await expect
@@ -564,7 +565,7 @@ test('a television that played the fanfare shows the result again after a reload
   await joinRoom(ben, 'Ben', 'Blau')
   await watch(screen, anna)
   await addTestRound(anna, 30)
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
   await ben.getByRole('button', { name: 'Buzzer' }).click()
   await expect.poll(async () => (await soundsPlayedBy(screen)).at(-1)).toEqual('fanfare')
 
@@ -587,7 +588,7 @@ test('a television muted with the speaker switch stays muted after a reload with
   await watch(screen, anna)
   const code = await roomCode(anna).textContent()
   await addTestRound(anna, 30)
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
   await expect(screen.getByText('Runde 1 von 1', { exact: true })).toBeVisible()
   const sentByScreen: unknown[] = []
   screen.on('websocket', (socket) => {
@@ -629,7 +630,7 @@ test('a click on the speaker switch while the television asks for sound switches
   await joinRoom(ben, 'Ben', 'Blau')
   await watch(screen, anna)
   await addTestRound(anna, 30)
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
   await expect(screen.getByText('Runde 1 von 1', { exact: true })).toBeVisible()
   await expect(soundUnlockBandOf(screen)).toBeVisible()
 
@@ -658,7 +659,7 @@ test('a television whose browser allows sound without a touch does not ask for o
 
   await expect(playersIn(screen, 'Blau')).toHaveText(['Ben'])
   await expect(soundUnlockBandOf(screen)).toBeHidden()
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
   await expect(screen.getByText('Runde 1 von 1', { exact: true })).toBeVisible()
   await ben.getByRole('button', { name: 'Buzzer' }).click()
   await expect.poll(() => soundsPlayedBy(screen)).toContain('buzzer')
@@ -677,7 +678,7 @@ test('the request to switch the sound on and the speaker switch cover nothing of
   await watch(screen, anna)
   await watch(phoneScreen, anna)
   await addTestRound(anna, 30)
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
 
   for (const page of [screen, phoneScreen]) {
     await expect(page.getByText('Runde 1 von 1', { exact: true })).toBeVisible()
@@ -750,7 +751,7 @@ test('the television stands a plate in the team colour with team name and score 
   await watch(screen, anna)
   await addTestRound(anna, 30)
   await addTestRound(anna, 30)
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
 
   await expect(screen.getByText('Runde 1 von 2', { exact: true })).toBeVisible()
   await expectTeamPlatesUnderTheFigures(screen, { Rot: 0, Blau: 0 })
@@ -783,7 +784,7 @@ test('the television lets the name of Anna, who stands at the front of the surve
   await expect(playersIn(anna, 'Rot')).toHaveText(['Anna', 'Carla'])
   await watch(screen, anna)
   await addSurveyBoard(anna, { questions: 1, boardSize: 3, stealEnabled: false })
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
   await expect(anna.getByText('Vorne: Anna (Rot) gegen Ben (Blau)')).toBeVisible()
 
   const nameOf = (nickname: string) =>
@@ -811,7 +812,7 @@ test('the head bar of a 1920 × 1080 television shows in its middle the second o
   for (let round = 3; round <= 5; round++) {
     await addTestRound(anna, 30)
   }
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
   await ben.getByRole('button', { name: 'Buzzer' }).click()
   await anna.getByRole('button', { name: 'Nächste Runde starten' }).click()
   await roundStartBandPlayed({ number: 2, count: 5 }, { Fernseher: screen })
@@ -846,7 +847,7 @@ test('the head bar of a 1920 × 1080 television with twelve players, eight of th
   await watch(screen, anna)
   await addTestRound(anna, 30)
 
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
   await roundStartBandPlayed({ number: 1, count: 1 }, { Fernseher: screen })
 
   const bar = screen.getByTestId('broadcast-bar')

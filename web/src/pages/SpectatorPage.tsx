@@ -161,7 +161,7 @@ function SpectatorMatch({ room, serverClockOffset }: SpectatorPageProps) {
 
 function SpectatorRound({ room, serverClockOffset }: SpectatorPageProps) {
   const match = room.match!
-  const { round } = match
+  const round = match.round!
   const atTurn = match.pause ? null : whoIsAtTurn(room)
   const timeRuns = round.timeLimitStart !== null && round.deadline !== null
   return (
@@ -208,9 +208,9 @@ function SpectatorRoundBreak({ room }: { room: RoomView }) {
       >
         <NextUp room={room} large />
       </section>
-      {match.ready.length > 0 && (
+      {match.accepted.length > 0 && (
         <p className="text-center wrap-anywhere lg:truncate lg:text-4xl">
-          Bereit: {match.ready.join(', ')}
+          Angenommen: {match.accepted.join(', ')}
         </p>
       )}
     </>

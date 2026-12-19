@@ -50,8 +50,8 @@ class RestartAcceptanceTest {
       anna.addTestRound(10);
       anna.addTestRound(10);
       skipViews(2, anna, ben);
-      anna.startEvening();
-      skipViews(1, anna, ben);
+      anna.startEveningPastTheCard();
+      skipViews(2, anna, ben);
       anna.buzz();
       skipViews(1, anna, ben);
       anna.startNextRound();
@@ -123,8 +123,8 @@ class RestartAcceptanceTest {
       anna.nextMessage();
       anna.addTestRound(10);
       skipViews(1, anna, ben);
-      anna.startEvening();
-      skipViews(1, anna, ben);
+      anna.startEveningPastTheCard();
+      skipViews(2, anna, ben);
       sessionKeyOfAnna = anna.sessionKey();
 
       server.close();
@@ -215,8 +215,8 @@ class RestartAcceptanceTest {
       anna.nextMessage();
       anna.addTestRound(10);
       skipViews(1, anna, ben);
-      anna.startEvening();
-      skipViews(1, anna, ben);
+      anna.startEveningPastTheCard();
+      skipViews(2, anna, ben);
       siteAdmin.signInAsSiteAdmin(SITE_ADMIN_SECRET);
       siteAdmin.switchTestRound(false);
       sessionKeyOfAnna = anna.sessionKey();
@@ -261,7 +261,7 @@ class RestartAcceptanceTest {
         siteAdmin.signInAsSiteAdmin(SITE_ADMIN_SECRET);
         siteAdmin.skipEverythingSoFar();
         siteAdmin.removeTmdbApiKey();
-        anna.startEvening();
+        anna.startEveningPastTheCard();
         anna.nextViewOfARound();
         sessionKeyOfAnna = anna.sessionKey();
 

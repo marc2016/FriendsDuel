@@ -63,7 +63,7 @@ class EveningPlanProjectionTest {
             new WheelFieldView(2, 1, null));
     assertThat(ofBen.match().lead())
         .isEqualTo(new LeadView(0, 5_000, 8_000, true, landed, 1, null));
-    assertThat(ofBen.match().round().content()).isEqualTo(Map.of());
+    assertThat(ofBen.match().round()).isNull();
 
     RoomView landedForBen =
         RoomProjection.viewFor(spinning, BEN, NO_ROUND_TYPES, START.plusSeconds(5));
@@ -73,27 +73,22 @@ class EveningPlanProjectionTest {
   }
 
   @Test
-  void theWheelNamesNoNextRoundBeforeItSpinsNotEvenToTheRoomAdmin() {
+  void theWheelNamesTheNextRoundToNobodyWhileItSpinsAndToEveryoneOnItsCard() {
     Room spinning =
         surpriseLobby(EveningOrder.WHEEL)
             .withEveningPreviewSetBy(ANNA, EveningPreview.SHOWN)
             .startedBy(ANNA, START, 7, BuzzForPointsRound::start);
-    Room inBreak =
-        spinning
-            .withLeadEndedIfDue(START.plusSeconds(8))
-            .room()
-            .withRoundActionBy(
-                ANNA,
-                de.friendsduel.round.RoundAction.BUZZ,
-                de.friendsduel.round.RoundInput.none(),
-                START.plusSeconds(9))
-            .room();
+    Room card = spinning.withLeadEndedIfDue(START.plusSeconds(8)).room();
 
-    RoomView ofAnna = RoomProjection.viewFor(inBreak, ANNA, NO_ROUND_TYPES, START.plusSeconds(9));
+    RoomView spinForAnna =
+        RoomProjection.viewFor(spinning, ANNA, NO_ROUND_TYPES, START.plusSeconds(1));
+    RoomView cardForBen = RoomProjection.viewFor(card, BEN, NO_ROUND_TYPES, START.plusSeconds(9));
 
-    assertThat(ofAnna.match().upcoming()).isNull();
-    assertThat(ofAnna.match().lead()).isNull();
-    assertThat(ofAnna.match().wheel()).hasSize(2).allMatch(field -> field.roundType() != null);
+    assertThat(spinForAnna.match().upcoming()).isNull();
+    assertThat(cardForBen.match().upcoming().roundType()).isEqualTo("buzzForPoints");
+    assertThat(cardForBen.match().upcoming().number()).isEqualTo(1);
+    assertThat(cardForBen.match().lead()).isNull();
+    assertThat(cardForBen.match().wheel()).isEmpty();
   }
 
   private static Room surpriseLobby(EveningOrder order) {

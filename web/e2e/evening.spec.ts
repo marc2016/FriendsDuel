@@ -13,6 +13,7 @@ import {
   playersIn,
   roomCode,
   scoreboardOf,
+  startEvening,
 } from './lobby'
 
 test.afterEach(closeOpenDevices)
@@ -34,7 +35,7 @@ test('two evenings in a row in the same room, the first with two rounds', async 
   await (await openSettings(anna, 'Playlist')).getByLabel('Multiplikator Runde 2').selectOption('3')
   await closeSettings(anna)
 
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
   for (const page of [anna, ben]) {
     await expect(page.getByText('Runde 1 von 2', { exact: true })).toBeVisible()
   }
@@ -45,9 +46,9 @@ test('two evenings in a row in the same room, the first with two rounds', async 
     await expect(upcomingOn(page)).toContainText('Zählt ×3')
     await expect(scoreboardOf(page)).toHaveText(/Rot\s*0.*Blau\s*30/)
   }
-  await anna.getByRole('button', { name: 'Bereit' }).click()
-  await expect(ben.getByText('Bereit: Anna')).toBeVisible()
-  await ben.getByRole('button', { name: 'Bereit' }).click()
+  await anna.getByRole('button', { name: 'Annehmen' }).click()
+  await expect(ben.getByText('Angenommen: Anna')).toBeVisible()
+  await ben.getByRole('button', { name: 'Annehmen' }).click()
 
   for (const page of [anna, ben]) {
     await expect(page.getByText('Runde 2 von 2', { exact: true })).toBeVisible()
@@ -70,7 +71,7 @@ test('two evenings in a row in the same room, the first with two rounds', async 
       2,
     )
   }
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
 
   for (const page of [anna, ben]) {
     await expect(page.getByText('Runde 1 von 2', { exact: true })).toBeVisible()
@@ -102,7 +103,7 @@ test('a latecomer watches the running round without a buzzer, and a closed and r
   await expect(playersIn(anna, 'Blau')).toHaveText(['Ben'])
   const invitation = await invitationLink(anna).textContent()
   await addTestRound(anna, 30)
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
   await expect(ben.getByText('Runde 1 von 1', { exact: true })).toBeVisible()
 
   await cleo.goto(invitation!)

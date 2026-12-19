@@ -3,6 +3,7 @@ package de.friendsduel.connection;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.mock;
 
+import de.friendsduel.room.EveningOrder;
 import de.friendsduel.room.MatchEffect;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.Room;
@@ -24,22 +25,28 @@ class TransitionEffectsTest {
       (entry, start) -> new Round<>(endlessRound(), "running");
 
   @Test
-  void theStartOfTheEveningStartsItsFirstRound() {
+  void theFirstRoundStartsOnlyOnceItsCardIsAcceptedNotWithTheStartOfTheEvening() {
     Room lobby = lobbyOfAnnaInRedAndBenInBlueWithRounds(2);
+    Room card = lobby.startedBy(ANNA, Instant.EPOCH, 7, ENDLESS_ROUNDS);
 
-    Room started = lobby.startedBy(ANNA, Instant.EPOCH, 7, ENDLESS_ROUNDS);
+    Room firstRound =
+        card.withReadyDeclaredBy(ANNA, Instant.EPOCH, ENDLESS_ROUNDS)
+            .withReadyDeclaredBy(BEN, Instant.EPOCH, ENDLESS_ROUNDS);
 
-    assertThat(TransitionEffects.between(lobby, started))
+    assertThat(TransitionEffects.between(lobby, card)).isEmpty();
+    assertThat(TransitionEffects.between(card, firstRound))
         .containsExactly(new MatchEffect.RoundStarted(1, 2));
   }
 
   @Test
   void aRoomInAnotherRoundThanBeforeStartedThatRound() {
     Room firstRound =
-        lobbyOfAnnaInRedAndBenInBlueWithRounds(3).startedBy(ANNA, Instant.EPOCH, 7, ENDLESS_ROUNDS);
+        lobbyOfAnnaInRedAndBenInBlueWithRounds(3)
+            .startedBy(ANNA, Instant.EPOCH, 7, ENDLESS_ROUNDS)
+            .withNextRoundStartedBy(ANNA, Instant.EPOCH, ENDLESS_ROUNDS);
     Room secondRound =
         firstRound
-            .withRoundSkippedBy(ANNA)
+            .withRoundSkippedBy(ANNA, Instant.EPOCH)
             .withNextRoundStartedBy(ANNA, Instant.EPOCH, ENDLESS_ROUNDS);
 
     assertThat(TransitionEffects.between(firstRound, secondRound))
@@ -47,14 +54,24 @@ class TransitionEffectsTest {
   }
 
   @Test
-  void theFirstRoundStartsForTheShowOnlyWhenTheIntroEnds() {
+  void theEndOfTheIntroStartsNoRound() {
     Room lobby = lobbyOfAnnaInRedAndBenInBlueWithRounds(2);
     Room inIntro = lobby.startedBy(ANNA, Instant.EPOCH, 7, ENDLESS_ROUNDS, true);
     Room afterIntro = inIntro.withIntroEndedIfDue(inIntro.introEndsAt().orElseThrow()).room();
 
     assertThat(TransitionEffects.between(lobby, inIntro)).isEmpty();
-    assertThat(TransitionEffects.between(inIntro, afterIntro))
-        .containsExactly(new MatchEffect.RoundStarted(1, 2));
+    assertThat(TransitionEffects.between(inIntro, afterIntro)).isEmpty();
+  }
+
+  @Test
+  void theEndOfTheLeadOpensTheCardAndStartsNoRound() {
+    Room inLead =
+        lobbyOfAnnaInRedAndBenInBlueWithRounds(2)
+            .withEveningOrderSetBy(ANNA, EveningOrder.WHEEL)
+            .startedBy(ANNA, Instant.EPOCH, 7, ENDLESS_ROUNDS);
+    Room card = inLead.withLeadEndedIfDue(inLead.leadEndsAt().orElseThrow()).room();
+
+    assertThat(TransitionEffects.between(inLead, card)).isEmpty();
   }
 
   @Test
@@ -62,6 +79,7 @@ class TransitionEffectsTest {
     Room paused =
         lobbyOfAnnaInRedAndBenInBlueWithRounds(1)
             .startedBy(ANNA, Instant.EPOCH, 7, ENDLESS_ROUNDS)
+            .withNextRoundStartedBy(ANNA, Instant.EPOCH, ENDLESS_ROUNDS)
             .pausedBy(ANNA, Instant.EPOCH);
 
     Room resumed = paused.resumedBy(ANNA, Instant.EPOCH, ENDLESS_ROUNDS).room();
@@ -74,10 +92,11 @@ class TransitionEffectsTest {
     Room lastRound =
         lobbyOfAnnaInRedAndBenInBlueWithRounds(1)
             .startedBy(ANNA, Instant.EPOCH, 7, ENDLESS_ROUNDS)
+            .withNextRoundStartedBy(ANNA, Instant.EPOCH, ENDLESS_ROUNDS)
             .withScoreCorrectedBy(ANNA, Team.RED, 10)
             .room();
 
-    Room result = lastRound.withRoundSkippedBy(ANNA);
+    Room result = lastRound.withRoundSkippedBy(ANNA, Instant.EPOCH);
 
     assertThat(TransitionEffects.between(lastRound, result))
         .containsExactly(new MatchEffect.EveningFinished(Optional.of(Team.RED)));
@@ -86,9 +105,11 @@ class TransitionEffectsTest {
   @Test
   void theEndOfTheLastRoundWithBothTeamsEqualFinishesTheEveningWithoutWinner() {
     Room lastRound =
-        lobbyOfAnnaInRedAndBenInBlueWithRounds(1).startedBy(ANNA, Instant.EPOCH, 7, ENDLESS_ROUNDS);
+        lobbyOfAnnaInRedAndBenInBlueWithRounds(1)
+            .startedBy(ANNA, Instant.EPOCH, 7, ENDLESS_ROUNDS)
+            .withNextRoundStartedBy(ANNA, Instant.EPOCH, ENDLESS_ROUNDS);
 
-    Room result = lastRound.withRoundSkippedBy(ANNA);
+    Room result = lastRound.withRoundSkippedBy(ANNA, Instant.EPOCH);
 
     assertThat(TransitionEffects.between(lastRound, result))
         .containsExactly(new MatchEffect.EveningFinished(Optional.empty()));

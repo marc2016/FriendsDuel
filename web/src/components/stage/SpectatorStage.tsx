@@ -50,14 +50,16 @@ export function SpectatorStage({ room, children }: { room: RoomView; children: R
   )
 }
 
-function BroadcastBar({ room, round }: { room: RoomView; round: RoundView }) {
+function BroadcastBar({ room, round }: { room: RoomView; round: RoundView | null }) {
   return (
     <header
       data-testid="broadcast-bar"
       className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 lg:grid lg:grid-cols-[1fr_auto_1fr]"
     >
       <Logo className="text-xl lg:text-2xl" />
-      {room.phase === 'ROUND' && <BroadcastRound round={round} roundTypes={room.roundTypes} />}
+      {room.phase === 'ROUND' && round && (
+        <BroadcastRound round={round} roundTypes={room.roundTypes} />
+      )}
       <section aria-label="Raum-Code" className="broadcast-code lg:col-start-3 lg:justify-self-end">
         <p className="broadcast-code-label text-xs lg:text-lg">Raum</p>
         <p className="broadcast-code-value text-2xl leading-none lg:text-4xl">{room.code}</p>

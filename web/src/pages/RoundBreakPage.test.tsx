@@ -91,7 +91,7 @@ const roomInRoundBreak: RoomView = {
       multiplier: 1,
       hidden: false,
     },
-    ready: [],
+    accepted: [],
     pause: null,
     roundSkipped: false,
     rounds: [],
@@ -112,6 +112,17 @@ describe('RoundBreakPage', () => {
     expect(upcoming).toHaveTextContent('Runde 2 von 3')
     expect(upcoming).toHaveTextContent('Testrunde')
     expect(upcoming).toHaveTextContent('40 Punkte')
+  })
+
+  it('announces the first round before any round has been played', () => {
+    renderRoundBreak({
+      room: withMatch({
+        round: null,
+        upcoming: { ...roomInRoundBreak.match!.upcoming!, number: 1 },
+      }),
+    })
+
+    expect(screen.getByRole('region', { name: 'Als Nächstes' })).toHaveTextContent('Runde 1 von 3')
   })
 
   it('shows the viewer the compact podium of the own team under the score', () => {
@@ -152,21 +163,21 @@ describe('RoundBreakPage', () => {
     expect(screen.getByRole('region', { name: 'Als Nächstes' })).toHaveTextContent('Zählt ×3')
   })
 
-  it('lets the viewer declare to be ready for the next round', async () => {
+  it('lets the viewer accept the card of the next round', async () => {
     const user = userEvent.setup()
-    const onDeclareReady = vi.fn()
-    renderRoundBreak({ onDeclareReady })
+    const onAccept = vi.fn()
+    renderRoundBreak({ onAccept })
 
-    await user.click(screen.getByRole('button', { name: 'Bereit' }))
+    await user.click(screen.getByRole('button', { name: 'Annehmen' }))
 
-    expect(onDeclareReady).toHaveBeenCalledOnce()
+    expect(onAccept).toHaveBeenCalledOnce()
   })
 
-  it('shows who is ready and offers a ready viewer no second declaration', () => {
-    renderRoundBreak({ room: withMatch({ ready: ['Anna', 'Ben'] }) })
+  it('shows who has accepted and offers a viewer who has accepted no second acceptance', () => {
+    renderRoundBreak({ room: withMatch({ accepted: ['Anna', 'Ben'] }) })
 
-    expect(screen.getByText('Bereit: Anna, Ben')).toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: 'Bereit' })).toBeNull()
+    expect(screen.getByText('Angenommen: Anna, Ben')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Annehmen' })).toBeNull()
   })
 
   it('lets the room admin start the next round without waiting for everyone', async () => {
@@ -204,7 +215,7 @@ describe('RoundBreakPage', () => {
     })
 
     expect(screen.getByRole('status')).toHaveTextContent('Das Spiel ist angehalten.')
-    expect(screen.queryByRole('button', { name: 'Bereit' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Annehmen' })).toBeNull()
     expect(screen.queryByRole('button', { name: 'Nächste Runde starten' })).toBeNull()
   })
 
@@ -256,7 +267,7 @@ function renderRoundBreak(props: Partial<ComponentProps<typeof RoundBreakPage>> 
   render(
     <RoundBreakPage
       room={roomInRoundBreak}
-      onDeclareReady={vi.fn()}
+      onAccept={vi.fn()}
       onStartNextRound={vi.fn()}
       interventions={ignoredInterventions()}
       settingsControls={ignoredSettingsControls()}

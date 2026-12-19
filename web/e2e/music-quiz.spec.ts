@@ -14,6 +14,7 @@ import {
   showSettingsSection,
   watchOn,
   entrySettingsOf,
+  startEvening,
 } from './lobby'
 
 // Only the pair with a TMDB key also has the music quiz switched on, with a stand-in for Deezer.
@@ -62,7 +63,7 @@ test('a snippet plays on every device, a wrong answer locks out and the admin ma
     { timeout: 30_000 },
   )
 
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
 
   expect((await (await snippetLoaded).body()).length).toBeGreaterThan(1000)
   for (const page of [anna, ben]) {

@@ -22,15 +22,12 @@ final class TransitionEffects {
     return effects;
   }
 
-  // A round that starts behind the intro or a lead starts for the show only once they end.
+  // Intro and lead run in the round break, so a round starts for the show only as the card of the
+  // round break gives way to it.
   private static boolean startsARound(Room before, Room after) {
-    if (after.phase() != RoomPhase.ROUND || after.isInIntro() || after.isInLead()) {
-      return false;
-    }
-    return before.phase() != RoomPhase.ROUND
-        || before.match().roundIndex() != after.match().roundIndex()
-        || before.isInIntro()
-        || before.isInLead();
+    return after.phase() == RoomPhase.ROUND
+        && (before.phase() != RoomPhase.ROUND
+            || before.match().roundIndex() != after.match().roundIndex());
   }
 
   private static boolean finishesTheEvening(Room before, Room after) {

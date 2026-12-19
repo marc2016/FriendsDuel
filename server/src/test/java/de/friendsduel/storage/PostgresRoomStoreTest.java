@@ -16,6 +16,7 @@ import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEvent;
 import de.friendsduel.round.RoundInput;
 import de.friendsduel.round.RoundStart;
+import de.friendsduel.round.RoundStarter;
 import de.friendsduel.round.RoundStep;
 import de.friendsduel.round.RoundType;
 import de.friendsduel.round.RoundTypePresentation;
@@ -63,6 +64,23 @@ class PostgresRoomStoreTest {
   }
 
   @Test
+  void aRoomOnTheCardBeforeItsFirstRoundComesBackWithoutARoundAndWithWhoHasAccepted() {
+    Instant start = Instant.parse("2026-11-28T20:00:00Z");
+    Room room =
+        Room.openedBy("ABCDE", ANNA, Team.RED)
+            .joinedBy(BEN, Team.BLUE)
+            .withPlaylistEntryAddedBy(
+                ANNA, "surveyBoard", ROUND_TYPES.defaultSettingsOf(SURVEY_BOARD))
+            .startedBy(ANNA, start, 7, ROUND_TYPES)
+            .withReadyDeclaredBy(BEN, start.plusSeconds(4), ROUND_TYPES);
+    Instant savedAt = start.plusSeconds(5);
+
+    store.save(room, savedAt);
+
+    assertThat(store.all()).containsExactly(new SavedRoom(room, savedAt));
+  }
+
+  @Test
   void aRoomInTeamPlayOfASurveyBoardComesBackWithTheSameBoardPotStrikesAndCorrectionPoint() {
     Instant start = Instant.parse("2026-11-28T20:00:00Z");
     Room room =
@@ -74,6 +92,7 @@ class PostgresRoomStoreTest {
                         .withPlaylistEntryAddedBy(
                             ANNA, "surveyBoard", ROUND_TYPES.defaultSettingsOf(SURVEY_BOARD))
                         .startedBy(ANNA, start, 7, ROUND_TYPES)
+                        .withNextRoundStartedBy(ANNA, start, ROUND_TYPES)
                         .withRoundWakeUpIfDue(start.plusSeconds(3))
                         .room(),
                     RoundAction.BUZZ,
@@ -323,15 +342,16 @@ class PostgresRoomStoreTest {
   }
 
   private static Room roomInARunningRound(Instant savedAt) {
+    Instant start = Instant.parse("2026-11-28T20:00:00Z");
+    RoundStarter startsTimedRound =
+        (entry, roundStart) ->
+            new Round<>(TIMED_ROUND, TIMED_ROUND.start(new Settings(), roundStart));
     return Room.openedBy("ABCDE", ANNA, Team.RED)
         .joinedBy(BEN, Team.BLUE)
         .withPlaylistEntryAddedBy(ANNA, "timedRound", Map.of())
         .withMultiplierSetBy(ANNA, 0, 3)
-        .startedBy(
-            ANNA,
-            Instant.parse("2026-11-28T20:00:00Z"),
-            7,
-            (entry, start) -> new Round<>(TIMED_ROUND, TIMED_ROUND.start(new Settings(), start)))
+        .startedBy(ANNA, start, 7, startsTimedRound)
+        .withNextRoundStartedBy(ANNA, start, startsTimedRound)
         .withPlayerAway(BEN, savedAt);
   }
 

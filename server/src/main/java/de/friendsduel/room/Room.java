@@ -348,12 +348,12 @@ public record Room(
   private RoomChange withTurnOfRemovedPlayerEnded(Instant now) {
     return isPaused()
         ? RoomChange.withoutEffects(withRunningEveningChanged(Match::withTurnEndingOnResume))
-        : withRoundEvent(new TimeUp(roundTimeAt(now)));
+        : withRoundEvent(new TimeUp(roundTimeAt(now)), now);
   }
 
   private RoomChange withRoundToldThatPlayerLeft(Nickname player, Instant now) {
     return phase() == RoomPhase.ROUND && match.takesPartInTheRound(player)
-        ? withRoundEvent(new PlayerLeft(player, roundTimeAt(now)))
+        ? withRoundEvent(new PlayerLeft(player, roundTimeAt(now)), now)
         : RoomChange.withoutEffects(this);
   }
 
@@ -487,8 +487,9 @@ public record Room(
     return startedBy(requester, now, seed, roundStarter, false);
   }
 
-  // With the intro, an evening in the look Pixel starts paused until every player has arrived
-  // over the red carpet: the first round neither runs its time nor takes actions before.
+  // The evening starts in the round break before its first round, with the intro paused until every
+  // player has arrived over the red carpet and was greeted; lead and card of the first round
+  // follow.
   public Room startedBy(
       Nickname requester, Instant now, long seed, RoundStarter roundStarter, boolean withIntro) {
     requireAdmin(requester);
@@ -499,16 +500,7 @@ public record Room(
       throw new RejectionException("Für den Abend ist mindestens eine Runde nötig.");
     }
     requireConnectedPlayerInEveryTeam();
-    List<Integer> positions = Match.orderOf(playlist.size(), order, seed);
-    Match started =
-        Match.start(
-            playlist,
-            positions,
-            teams(),
-            playsIn(playlist.get(positions.getFirst()), roundStarter),
-            now,
-            seed,
-            roundStarter);
+    Match started = Match.start(teams(), now, seed, Match.orderOf(playlist.size(), order, seed));
     return withMatch(
         withIntro
             ? started.inIntroAt(now, greetingsOfTheConnectedPlayers(seed))
@@ -531,7 +523,7 @@ public record Room(
 
   /** Whether the wheel spins in the running lead; with one entry left it is only revealed. */
   public boolean leadSpins() {
-    return isInLead() && spinsBefore(match.roundIndex());
+    return isInLead() && spinsBefore(upcomingIndex());
   }
 
   private boolean spinsBefore(int roundIndex) {
@@ -547,7 +539,7 @@ public record Room(
     return leadStartedAt().map(start -> leadSpins() ? start.plus(WHEEL_SPIN) : start);
   }
 
-  /** When the round after the lead begins. */
+  /** When the lead ends and the card of the next round opens. */
   public Optional<Instant> leadEndsAt() {
     return leadLandsAt().map(lands -> lands.plus(REVEAL));
   }
@@ -578,28 +570,27 @@ public record Room(
     if (match == null) {
       return List.of();
     }
-    boolean currentRevealed =
-        !isInIntro() && leadLandsAt().filter(lands -> now.isBefore(lands)).isEmpty();
-    return match.order().subList(0, match.roundIndex() + (currentRevealed ? 1 : 0));
+    return match.order().subList(0, upcomingIndex() + (upcomingIsRevealed(now) ? 1 : 0));
   }
 
   /**
-   * The fields of the wheel in playlist order: the positions not started yet, in the round break
-   * before the spin and in a lead in which the wheel spins. Empty without the wheel.
+   * Whether the next game is revealed: in the round break after the intro, once the wheel stops.
+   */
+  public boolean upcomingIsRevealed(Instant now) {
+    return phase() == RoomPhase.ROUND_BREAK
+        && !isInIntro()
+        && leadLandsAt().filter(lands -> now.isBefore(lands)).isEmpty();
+  }
+
+  /**
+   * The fields of the wheel in playlist order: the positions not started yet, in the intro and in a
+   * lead in which the wheel spins. Empty without the wheel.
    */
   public List<Integer> wheelFields() {
-    if (order != EveningOrder.WHEEL || match == null) {
+    if (order != EveningOrder.WHEEL || !(leadSpins() || isInIntro())) {
       return List.of();
     }
-    int from;
-    if (phase() == RoomPhase.ROUND_BREAK) {
-      from = match.roundIndex() + 1;
-    } else if (leadSpins() || isInIntro()) {
-      from = match.roundIndex();
-    } else {
-      return List.of();
-    }
-    return match.order().subList(from, playlist.size()).stream().sorted().toList();
+    return match.order().subList(upcomingIndex(), playlist.size()).stream().sorted().toList();
   }
 
   public boolean isInIntro() {
@@ -649,9 +640,12 @@ public record Room(
 
   public RoomChange withIntroEndedIfDue(Instant now) {
     return introEndsAt().filter(end -> !now.isBefore(end)).isPresent()
-        ? RoomChange.withoutEffects(
-            withMatch(withLeadIfNeeded(match.resumedAt(now, missingTeams()), now)))
+        ? RoomChange.withoutEffects(withIntroOverAt(now))
         : RoomChange.withoutEffects(this);
+  }
+
+  private Room withIntroOverAt(Instant now) {
+    return withMatch(withLeadIfNeeded(match.resumedAt(now, missingTeams()), now));
   }
 
   public RoomChange withRoundActionBy(
@@ -666,7 +660,7 @@ public record Room(
     RoundInput trimmed = withTextTrimmed(input);
     requireAcceptableText(trimmed.text(), action.maxInputLength());
     match.round().checkInput(player, action, trimmed);
-    return withRoundEvent(new PlayerActed(player, action, trimmed, roundTimeAt(now)));
+    return withRoundEvent(new PlayerActed(player, action, trimmed, roundTimeAt(now)), now);
   }
 
   private static RoundInput withTextTrimmed(RoundInput input) {
@@ -721,19 +715,19 @@ public record Room(
       throw new RejectionException("Das Spiel ist nicht angehalten.");
     }
     Room resumed =
-        withMatch(match.resumedAt(now, missingTeams()))
+        (isInIntro() ? withIntroOverAt(now) : withMatch(match.resumedAt(now, missingTeams())))
             .withNextRoundIfEveryConnectedPlayerIsReady(now, roundStarter);
     return match.pauses().turnEndsOnResume()
-        ? resumed.withRoundEvent(new TimeUp(resumed.roundTimeAt(now)))
+        ? resumed.withRoundEvent(new TimeUp(resumed.roundTimeAt(now)), now)
         : RoomChange.withoutEffects(resumed);
   }
 
-  public Room withRoundSkippedBy(Nickname requester) {
+  public Room withRoundSkippedBy(Nickname requester, Instant now) {
     requireAdmin(requester);
     if (phase() != RoomPhase.ROUND) {
       throw new RejectionException("Gerade läuft keine Runde.");
     }
-    return withMatch(match.withRoundSkipped());
+    return withMatch(match.withRoundSkipped()).withLeadOnceTheRoundIsOver(now);
   }
 
   public RoomChange withScoreCorrectedBy(Nickname requester, Team team, int amount) {
@@ -783,13 +777,13 @@ public record Room(
 
   private RoomChange withRoundTimeUpOnlyIfDue(Instant now) {
     return dueAt(roundDeadline(), now).isPresent()
-        ? withRoundEvent(new TimeUp(match.round().timeLimit().orElseThrow().end()))
+        ? withRoundEvent(new TimeUp(match.round().timeLimit().orElseThrow().end()), now)
         : RoomChange.withoutEffects(this);
   }
 
   public RoomChange withRoundWakeUpIfDue(Instant now) {
     return dueAt(roundWakeUp(), now).isPresent()
-        ? withRoundEvent(new WakeUp(match.round().wakeUpAt().orElseThrow()))
+        ? withRoundEvent(new WakeUp(match.round().wakeUpAt().orElseThrow()), now)
         : RoomChange.withoutEffects(this);
   }
 
@@ -842,7 +836,7 @@ public record Room(
     if (match == null) {
       return RoomPhase.LOBBY;
     }
-    if (!match.isOver()) {
+    if (match.hasARound() && !match.isOver()) {
       return RoomPhase.ROUND;
     }
     return upcomingIndex() < playlist.size() ? RoomPhase.ROUND_BREAK : RoomPhase.RESULT;
@@ -911,11 +905,19 @@ public record Room(
     return match.pauses().roundTimeAt(now);
   }
 
-  private RoomChange withRoundEvent(RoundEvent event) {
+  private RoomChange withRoundEvent(RoundEvent event, Instant now) {
     PlaylistEntry entry = entryOfRound(match.roundIndex());
     RoundStep<Match> step = match.after(event, entry.multiplier());
     return new RoomChange(
-        withMatch(step.state()), effectsOf(entry, step, step.state()), step.light());
+        withMatch(step.state()).withLeadOnceTheRoundIsOver(now),
+        effectsOf(entry, step, step.state()),
+        step.light());
+  }
+
+  private Room withLeadOnceTheRoundIsOver(Instant now) {
+    return phase() == RoomPhase.ROUND_BREAK && !isPaused()
+        ? withMatch(withLeadIfNeeded(match, now))
+        : this;
   }
 
   private List<MatchEffect> effectsOf(PlaylistEntry entry, RoundStep<Match> step, Match after) {
@@ -940,13 +942,11 @@ public record Room(
 
   private Room withNextRound(Instant now, RoundStarter roundStarter) {
     return withMatch(
-        withLeadIfNeeded(
-            match.withNextRound(
-                entryOfRound(upcomingIndex()),
-                playsIn(entryOfRound(upcomingIndex()), roundStarter),
-                now,
-                roundStarter),
-            now));
+        match.withNextRound(
+            entryOfRound(upcomingIndex()),
+            playsIn(entryOfRound(upcomingIndex()), roundStarter),
+            now,
+            roundStarter));
   }
 
   private Room withPauseIfATeamIsMissing(Instant now) {

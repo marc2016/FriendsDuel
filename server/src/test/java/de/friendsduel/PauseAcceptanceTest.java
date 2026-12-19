@@ -242,11 +242,11 @@ class PauseAcceptanceTest {
       anna.addTestRound(10);
       anna.addTestRound(10);
       skipViews(2, anna, ben);
-      anna.startEvening();
-      skipViews(1, anna, ben);
+      anna.startEveningPastTheCard();
+      skipViews(2, anna, ben);
       anna.buzz();
       skipViews(1, anna, ben);
-      anna.declareReady();
+      anna.acceptAnnouncement();
       skipViews(1, anna, ben);
       ben.loseConnection();
       anna.nextView();
@@ -273,8 +273,8 @@ class PauseAcceptanceTest {
     skipViews(1, ben);
     anna.addTestRound(10);
     skipViews(1, anna, ben, cleo);
-    anna.startEvening();
-    skipViews(1, anna, ben, cleo);
+    anna.startEveningPastTheCard();
+    skipViews(2, anna, ben, cleo);
   }
 
   private static String roundOfAnnaInRedAndBenInBlue(BrowserConnection anna, BrowserConnection ben)
@@ -284,8 +284,8 @@ class PauseAcceptanceTest {
     anna.nextMessage();
     anna.addTestRound(10);
     skipViews(1, anna, ben);
-    anna.startEvening();
-    skipViews(1, anna, ben);
+    anna.startEveningPastTheCard();
+    skipViews(2, anna, ben);
     return code;
   }
 }

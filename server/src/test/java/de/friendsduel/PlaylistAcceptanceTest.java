@@ -136,8 +136,8 @@ class PlaylistAcceptanceTest {
       anna.nextMessage();
       anna.addTestRound(30);
       skipViews(1, anna, ben);
-      anna.startEvening();
-      skipViews(1, anna, ben);
+      anna.startEveningPastTheCard();
+      skipViews(2, anna, ben);
       ben.buzz();
       skipViews(1, anna, ben);
       anna.returnToLobby();

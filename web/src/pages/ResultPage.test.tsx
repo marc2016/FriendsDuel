@@ -26,7 +26,7 @@ const finalMatch: MatchView = {
   },
   winner: 'RED',
   upcoming: null,
-  ready: [],
+  accepted: [],
   pause: null,
   roundSkipped: false,
   rounds: [],

@@ -20,6 +20,7 @@ import {
   roundStartBandOf,
   roundStartBandPlayed,
   scoreboardOf,
+  startEvening,
 } from './lobby'
 import {
   expectNoHorizontalScrolling,
@@ -60,7 +61,7 @@ async function startEveningOfAnnaAndBen(anna: Page, browser: Browser, roundPoint
   for (const points of roundPoints) {
     await addTestRound(anna, points)
   }
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
 }
 
 async function seatTeamOfEleven(anna: Page, browser: Browser) {
@@ -243,7 +244,7 @@ test('on a device without animations a joining figure neither jumps nor bobs, an
       'none',
     )
   }
-  await page.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(page)
   await cleo.getByRole('button', { name: 'Buzzer' }).click()
   for (const nickname of ['Anna', 'Cleo']) {
     await expect(figureIn(cleo, 'Rot', nickname)).toHaveAttribute('data-mood', 'happy')
@@ -424,7 +425,7 @@ test('with eleven players in one team and one in the other the game page keeps t
   await expect(playersIn(page, 'Blau')).toHaveText(['Ben'])
   await addTestRound(page, 30)
 
-  await page.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(page)
   await roundStartBandPlayed({ number: 1, count: 1 }, { Anna: page, Ben: ben, Cleo: cleo })
 
   await expect(cleo.getByRole('region', { name: 'Team Rot' }).getByRole('img')).toHaveCount(11)
@@ -525,7 +526,7 @@ test('start, join, lobby, game, round break, result and spectator view stand on 
   await addTestRound(page, 30)
   await addTestRound(page, 10)
 
-  await page.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(page)
   await expect(page.getByRole('button', { name: 'Buzzer' })).toBeVisible()
   await expectOnThePixelStage(page)
   await page.getByRole('button', { name: 'Buzzer' }).click()

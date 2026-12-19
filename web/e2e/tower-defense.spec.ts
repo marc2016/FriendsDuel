@@ -12,6 +12,7 @@ import {
   playlistOf,
   watchOn,
   entrySettingsOf,
+  startEvening,
 } from './lobby'
 
 test.afterEach(closeOpenDevices)
@@ -64,7 +65,7 @@ test('two phones and a main screen play a minute of tower defense with team fiel
   const screen = await (await device(browser, TELEVISION)).newPage()
   await watchOn(screen, anna)
 
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
 
   const coins = anna.getByTestId('coins')
   await expect(coins).toHaveText(/^\d+$/)
@@ -137,7 +138,7 @@ test('the main screen shows twelve own fields side by side without scrolling', a
   const screen = await (await device(browser, TELEVISION)).newPage()
   await watchOn(screen, anna)
 
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
 
   await build(ben, 'Barriere', 'Spalte 3, Reihe 5')
   await ben.getByRole('button', { name: /^Monster/ }).click()

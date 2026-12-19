@@ -163,7 +163,7 @@ function renderMatchSeenBy(
       },
       winner: null,
       upcoming: null,
-      ready: [],
+      accepted: [],
       pause: null,
       roundSkipped: false,
       rounds: [],

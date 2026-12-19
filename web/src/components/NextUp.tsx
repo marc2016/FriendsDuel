@@ -13,8 +13,8 @@ import { nameOfRoundType, ROUND_TYPE_BLOCKS } from '@/rounds/roundTypes'
 export function NextUp({ room, large }: { room: RoomView; large?: boolean }) {
   const match = room.match!
   const upcoming = match.upcoming
-  const played = match.round.number
-  const count = match.round.count
+  const played = match.round?.number ?? 0
+  const count = room.playlist.length
   const heading = cn(large ? 'text-muted-foreground lg:text-4xl' : 'text-sm text-muted-foreground')
   const title = cn(
     'font-display tracking-wide wrap-anywhere text-gold uppercase',

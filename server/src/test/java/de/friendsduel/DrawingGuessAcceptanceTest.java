@@ -84,7 +84,7 @@ class DrawingGuessAcceptanceTest {
       carla.joinRoom(code, "Carla", "BLUE");
       screen.watchRoom(code);
       anna.addPlaylistEntry("drawingGuess");
-      anna.startEvening();
+      anna.startEveningPastTheCard();
 
       JsonNode forAnna = viewWhere(anna, phaseIs("PREPARING"));
       String term = contentIn(forAnna).get("term").asString();

@@ -9,6 +9,7 @@ import {
   phone,
   playersIn,
   playlistOf,
+  startEvening,
 } from './lobby'
 
 test.afterEach(closeOpenDevices)
@@ -69,7 +70,7 @@ test('once the evening has started, the settings menu only shows the playlist an
   await expect(playlistOf(ben).getByRole('listitem')).toHaveText([/×2/])
   await closeSettings(anna)
 
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
   await expect(ben.getByRole('button', { name: 'Buzzer' })).toBeVisible()
   await openSettings(anna, 'Playlist')
 

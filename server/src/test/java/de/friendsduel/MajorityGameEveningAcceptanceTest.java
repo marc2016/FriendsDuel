@@ -247,7 +247,7 @@ class MajorityGameEveningAcceptanceTest {
 
   private static void startEvening(BrowserConnection admin, BrowserConnection... others)
       throws Exception {
-    admin.startEvening();
+    admin.startEveningPastTheCard();
     admin.nextMessageOfType("roundStarted");
     for (var device : others) {
       device.nextMessageOfType("roundStarted");

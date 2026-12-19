@@ -144,6 +144,7 @@ async function nextRound(admin) {
 
   // Survey board
   await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await anna.getByRole('button', { name: 'Nächste Runde starten' }).click()
   const board = (p) => p.getByRole('list', { name: 'Brett' })
   await board(tv).getByRole('listitem').first().waitFor()
   await sleep(4000)

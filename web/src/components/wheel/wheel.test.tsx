@@ -57,7 +57,7 @@ const match: MatchView = {
   },
   winner: null,
   upcoming: null,
-  ready: [],
+  accepted: [],
   pause: null,
   roundSkipped: false,
   rounds: [],

@@ -61,6 +61,26 @@ Das System SHALL vor jeder Runde eine Rundenpause ohne Zeitlimit einlegen, die d
 - **THEN** zeigen alle Bildschirme das Start-Band der Runde
 - **AND** die Zuschaueransicht spielt erst jetzt den Klang für den Rundenstart
 
+### Requirement: Anhalten und Fortsetzen
+Das System SHALL dem Raum-Admin erlauben, einen laufenden Abend anzuhalten und fortzusetzen, in einer Runde ebenso wie in der Rundenpause. Solange das Spiel angehalten ist, stehen alle Zeitlimits still, und kein Spieler kann eine Spielaktion ausführen oder die Ankündigungskarte annehmen.
+
+#### Scenario: Anhalten hält die Zeit an
+- **GIVEN** in einer Runde läuft ein Zeitlimit mit 12 verbleibenden Sekunden
+- **WHEN** der Raum-Admin das Spiel anhält und später fortsetzt
+- **THEN** läuft das Zeitlimit mit 12 Sekunden weiter
+
+#### Scenario: Aktion bei angehaltenem Spiel
+- **GIVEN** der Raum-Admin hat den Abend angehalten
+- **WHEN** ein Spieler buzzert oder eine Antwort abschickt
+- **THEN** wird die Aktion nicht gewertet
+- **AND** er sieht, dass das Spiel angehalten ist
+
+#### Scenario: Fortsetzen durch Nicht-Admin
+- **GIVEN** der Abend ist angehalten
+- **WHEN** ein Spieler ohne die Rolle Raum-Admin fortsetzen will
+- **THEN** wird das abgelehnt
+- **AND** das Spiel bleibt angehalten
+
 ## ADDED Requirements
 
 ### Requirement: Ankündigungskarte vor jedem Spiel

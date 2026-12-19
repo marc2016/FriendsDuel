@@ -254,7 +254,7 @@ class PosterRoundAnswerAcceptanceTest {
     screen.watchRoom(code);
     anna.addPlaylistEntry("posterRound", THREE_POSTERS_WITHOUT_HELP);
     anna.setMultiplier(0, 2);
-    anna.startEvening();
+    anna.startEveningPastTheCard();
     for (var device : List.of(anna, ben, screen)) {
       assertThat(contentOfRoundIn(device.nextViewOfARound()).get("stage").asInt()).isZero();
     }

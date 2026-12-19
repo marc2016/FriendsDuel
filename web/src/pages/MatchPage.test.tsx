@@ -118,7 +118,7 @@ const roomInRound: RoomView = {
     },
     winner: null,
     upcoming: null,
-    ready: [],
+    accepted: [],
     pause: null,
     roundSkipped: false,
     rounds: [],
@@ -684,13 +684,13 @@ function annaMayAnswer(): RoomView {
 }
 
 function withAllowedActions(room: RoomView, allowedActions: RoundAction[]): RoomView {
-  return { ...room, match: { ...room.match!, round: { ...room.match!.round, allowedActions } } }
+  return { ...room, match: { ...room.match!, round: { ...room.match!.round!, allowedActions } } }
 }
 
 function withRound(changes: Partial<RoundView>): RoomView {
   return {
     ...roomInRound,
-    match: { ...roomInRound.match!, round: { ...roomInRound.match!.round, ...changes } },
+    match: { ...roomInRound.match!, round: { ...roomInRound.match!.round!, ...changes } },
   }
 }
 

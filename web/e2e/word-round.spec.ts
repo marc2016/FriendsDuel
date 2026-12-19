@@ -13,6 +13,7 @@ import {
   playlistOf,
   showSettingsSection,
   watchOn,
+  startEvening,
 } from './lobby'
 import { settled } from './helpers'
 
@@ -118,7 +119,7 @@ test('three phones without a main screen write a turn of Stadt, Land, Fluss, sto
     /Stadt, Land, Fluss.*3 × 5 Kategorien · alle Pakete · 90 s · Prüfen 40 s/,
   ])
 
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
 
   for (const page of [anna, ben.page, carla.page]) {
     await expect(page.getByText('Durchgang 1 von 3')).toBeVisible()
@@ -205,7 +206,7 @@ test('a main screen of 1920 × 1080 shows letter, categories and the progress of
   await watchOn(screen, anna)
   await addWordRound(anna)
 
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
 
   const roundView = screen.getByTestId('round-view')
   await expect(roundView.getByText('Durchgang 1 von 3')).toBeVisible()
@@ -284,7 +285,7 @@ test('a main screen of 1920 × 1080 shows 10 players with 6 categories without s
   await addWordRound(anna)
   await playWithCategories(anna, 6)
 
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
 
   const roundView = screen.getByTestId('round-view')
   await expect(

@@ -269,7 +269,7 @@ class LiveDrawingContractAcceptanceTest {
     anna.nextView();
     anna.addPlaylistEntry("sketchRound");
     skipViews(1, anna, ben);
-    anna.startEvening();
+    anna.startEveningPastTheCard();
     anna.nextMessageOfType("roundStarted");
     ben.nextMessageOfType("roundStarted");
     anna.skipEverythingSoFar();

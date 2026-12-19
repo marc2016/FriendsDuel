@@ -11,6 +11,7 @@ import {
   playersIn,
   playlistOf,
   watchOn,
+  startEvening,
 } from './lobby'
 
 test.afterEach(closeOpenDevices)
@@ -66,7 +67,7 @@ test('three phones without a main screen answer a question of majority wins, see
     /Mehrheit gewinnt.*5 Fragen · alle Pakete · 30 s · 12 Punkte/,
   ])
 
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
 
   for (const page of [anna, ben, carla]) {
     await expect(page.getByText('Frage 1 von 5')).toBeVisible()
@@ -120,7 +121,7 @@ test('a main screen of 1920 × 1080 shows without scrolling first the question a
   await watchOn(screen, anna)
   await addMajorityWins(anna)
 
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
 
   const roundView = screen.getByTestId('round-view')
   await expect(roundView.getByText('Frage 1 von 5')).toBeVisible()

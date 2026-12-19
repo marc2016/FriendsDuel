@@ -105,7 +105,7 @@ const roundSeenByAScreen: RoomView = {
     },
     winner: null,
     upcoming: null,
-    ready: [],
+    accepted: [],
     pause: null,
     roundSkipped: false,
     rounds: [],
@@ -120,7 +120,7 @@ const roundBreakSeenByAScreen: RoomView = {
   phase: 'ROUND_BREAK',
   match: {
     ...roundSeenByAScreen.match!,
-    round: { ...roundSeenByAScreen.match!.round, number: 1, content: { firstBuzzer: 'Anna' } },
+    round: { ...roundSeenByAScreen.match!.round!, number: 1, content: { firstBuzzer: 'Anna' } },
     upcoming: {
       number: 2,
       count: 2,
@@ -129,7 +129,7 @@ const roundBreakSeenByAScreen: RoomView = {
       multiplier: 2,
       hidden: false,
     },
-    ready: ['Anna'],
+    accepted: ['Anna'],
   },
 }
 
@@ -191,7 +191,7 @@ const roundOfMarcAndLea: RoomView = {
 
 function withAtTurn(room: RoomView, atTurn: string[], everyoneAtTurn = false): RoomView {
   const match = room.match!
-  return { ...room, match: { ...match, round: { ...match.round, atTurn, everyoneAtTurn } } }
+  return { ...room, match: { ...match, round: { ...match.round!, atTurn, everyoneAtTurn } } }
 }
 
 function spotlitFigures() {
@@ -387,7 +387,7 @@ describe('SpectatorPage', () => {
     expect(upcoming).toHaveTextContent('Testrunde')
     expect(upcoming).toHaveTextContent('30 Punkte')
     expect(upcoming).toHaveTextContent('Zählt ×2')
-    expect(screen.getByText('Bereit: Anna')).toBeInTheDocument()
+    expect(screen.getByText('Angenommen: Anna')).toBeInTheDocument()
     expect(screen.getByRole('region', { name: 'Raum-Code' })).toHaveTextContent('K7PQM')
     expect(screen.queryByRole('button')).not.toBeInTheDocument()
   })
@@ -423,7 +423,7 @@ describe('SpectatorPage', () => {
           ...roundSeenByAScreen,
           match: {
             ...match,
-            round: { ...match.round, atTurn: [], everyoneAtTurn: false },
+            round: { ...match.round!, atTurn: [], everyoneAtTurn: false },
             pause: {
               since: 1_000_000,
               missingTeams: [],
@@ -450,7 +450,7 @@ describe('SpectatorPage', () => {
           ...withAtTurn(roundSeenByAScreen, []),
           match: {
             ...match,
-            round: { ...match.round, atTurn: [], everyoneAtTurn: false, deadline: null },
+            round: { ...match.round!, atTurn: [], everyoneAtTurn: false, deadline: null },
           },
         }}
         serverClockOffset={0}
@@ -497,7 +497,7 @@ describe('SpectatorPage', () => {
           phase: 'RESULT',
           match: {
             ...roundSeenByAScreen.match!,
-            round: { ...roundSeenByAScreen.match!.round, content: { firstBuzzer: 'Anna' } },
+            round: { ...roundSeenByAScreen.match!.round!, content: { firstBuzzer: 'Anna' } },
             winner: 'RED',
           },
         }}

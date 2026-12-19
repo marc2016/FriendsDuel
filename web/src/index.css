@@ -1194,3 +1194,8 @@
 [data-look='pixel'] .match-round > * {
   padding-inline: 0.5rem;
 }
+
+/* The chequered finish banner of the tap race. */
+@utility finish-banner {
+  background: repeating-conic-gradient(var(--foreground) 0 25%, var(--outline) 0 50%) 0 0 / 8px 8px;
+}

@@ -1,6 +1,4 @@
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
-import { NativeSelect } from '@/components/ui/native-select'
+import { NumberSetting, SelectSetting, SettingsGroups } from '@/components/settings/fields'
 import type { WhoAmIChoices, WhoAmISettings } from '@/generated/messages'
 import type { SettingsFieldsProps } from '@/rounds/roundTypes'
 
@@ -22,38 +20,34 @@ export function WhoAmISettingsFields({
   const whoAmISettings = settings as WhoAmISettings
   const { packs } = choices as WhoAmIChoices
   return (
-    <div className="flex flex-col gap-3">
-      <div className="flex flex-col gap-2">
-        <Label htmlFor={`${idPrefix}-pack`}>Paket</Label>
-        <NativeSelect
-          id={`${idPrefix}-pack`}
-          value={whoAmISettings.pack ?? ''}
-          onChange={(event) => {
-            const chosen = packs.find((offered) => offered.id === event.target.value)
-            onChange({ ...settings, pack: chosen?.id ?? null, packName: chosen?.name ?? null })
-          }}
-        >
-          <option value="">Alle Pakete</option>
-          {packs.map((offered) => (
-            <option key={offered.id} value={offered.id}>
-              {offered.hasTerms ? offered.name : `${offered.name} (keine Begriffe)`}
-            </option>
-          ))}
-        </NativeSelect>
-      </div>
+    <SettingsGroups>
+      <SelectSetting
+        id={`${idPrefix}-pack`}
+        label="Paket"
+        value={whoAmISettings.pack ?? ''}
+        onChange={(value) => {
+          const chosen = packs.find((offered) => offered.id === value)
+          onChange({ ...settings, pack: chosen?.id ?? null, packName: chosen?.name ?? null })
+        }}
+      >
+        <option value="">Alle Pakete</option>
+        {packs.map((offered) => (
+          <option key={offered.id} value={offered.id}>
+            {offered.hasTerms ? offered.name : `${offered.name} (keine Begriffe)`}
+          </option>
+        ))}
+      </SelectSetting>
       {NUMBERS.map(({ key, label, min, max }) => (
-        <div key={key} className="flex flex-col gap-2">
-          <Label htmlFor={`${idPrefix}-${key}`}>{label}</Label>
-          <Input
-            id={`${idPrefix}-${key}`}
-            type="number"
-            min={min}
-            max={max}
-            value={whoAmISettings[key]}
-            onChange={(event) => onChange({ ...settings, [key]: Number(event.target.value) })}
-          />
-        </div>
+        <NumberSetting
+          key={key}
+          id={`${idPrefix}-${key}`}
+          label={label}
+          min={min}
+          max={max}
+          value={whoAmISettings[key]}
+          onChange={(value) => onChange({ ...settings, [key]: value })}
+        />
       ))}
-    </div>
+    </SettingsGroups>
   )
 }

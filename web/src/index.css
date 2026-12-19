@@ -1210,3 +1210,47 @@
 [data-look='pixel'] .match-round > * {
   padding-inline: 0.5rem;
 }
+
+/* A yes or no in the settings: a checkbox drawn as a pixel switch, the knob left when off and
+   right on green when on. */
+.pixel-switch {
+  appearance: none;
+  position: relative;
+  flex-shrink: 0;
+  width: 3.5rem;
+  height: 2rem;
+  cursor: pointer;
+  border: var(--frame-width) solid var(--frame-quiet-side);
+  background-color: var(--ink);
+  box-shadow: var(--drop-shadow);
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0.25rem;
+    left: 0.25rem;
+    width: 1rem;
+    height: 1rem;
+    background-color: var(--muted-foreground);
+  }
+
+  &:checked {
+    border-color: var(--bot);
+  }
+
+  &:checked::after {
+    left: auto;
+    right: 0.25rem;
+    background-color: var(--bot);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+}

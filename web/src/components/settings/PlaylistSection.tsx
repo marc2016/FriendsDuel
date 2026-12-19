@@ -5,13 +5,7 @@ import { GameCover } from '@/components/GameCover'
 import { EntryLabel } from '@/components/Playlist'
 import { Button } from '@/components/ui/button'
 import { NativeSelect } from '@/components/ui/native-select'
-import type {
-  EveningOrder,
-  EveningPreview,
-  PlaylistEntryView,
-  RoomView,
-  RoundTypeView,
-} from '@/generated/messages'
+import type { EveningOrder, EveningPreview, RoomView, RoundTypeView } from '@/generated/messages'
 import { cn } from '@/lib/utils'
 import {
   ORDER_EXPLANATIONS,
@@ -19,12 +13,7 @@ import {
   PREVIEW_EXPLANATIONS,
   PREVIEW_LABELS,
 } from '@/rounds/evening'
-import {
-  ROUND_TYPE_BLOCKS,
-  type RoundSettings,
-  type RoundTypeBlocks,
-  type SettingsFieldsProps,
-} from '@/rounds/roundTypes'
+import { ROUND_TYPE_BLOCKS, type RoundSettings } from '@/rounds/roundTypes'
 
 export type PlaylistControls = {
   /** Without a position, the entry is appended. */
@@ -40,6 +29,8 @@ export type PlaylistControls = {
 type PlaylistSectionProps = {
   room: RoomView
   controls: PlaylistControls
+  /** Shows the settings of the round at this position. */
+  onEditEntry: (position: number) => void
 }
 
 const MULTIPLIERS = [1, 2, 3, 4, 5]
@@ -51,7 +42,7 @@ const ENTRY = 'application/x-friendsduel-entry'
  * games. On a large screen games are dragged from the library into the evening and entries are
  * dragged into place; buttons do the same everywhere, for phones and keyboards.
  */
-export function PlaylistSection({ room, controls }: PlaylistSectionProps) {
+export function PlaylistSection({ room, controls, onEditEntry }: PlaylistSectionProps) {
   const playable = room.roundTypes.filter((roundType) => ROUND_TYPE_BLOCKS[roundType.id])
   const offered = playable.filter((roundType) => roundType.offered)
   const notOffered = playable.filter((roundType) => !roundType.offered)
@@ -70,7 +61,12 @@ export function PlaylistSection({ room, controls }: PlaylistSectionProps) {
           className="flex flex-col gap-2 bg-background md:sticky md:top-0 md:max-h-[calc(100dvh-3rem)] md:self-start md:overflow-y-auto"
         >
           <h3 className="font-display text-xl uppercase">Der Abend</h3>
-          <EveningLineUp room={room} controls={controls} editable={editable} />
+          <EveningLineUp
+            room={room}
+            controls={controls}
+            editable={editable}
+            onEditEntry={onEditEntry}
+          />
         </section>
         {editable && (
           <section aria-label="Spielebibliothek" className="flex flex-col gap-2">
@@ -167,6 +163,7 @@ type EveningLineUpProps = {
   room: RoomView
   controls: PlaylistControls
   editable: boolean
+  onEditEntry: (position: number) => void
 }
 
 // Where a dragged game or entry would land: before the entry at this index, or at the end.
@@ -175,9 +172,8 @@ function insertionIndexOf(event: DragEvent<HTMLElement>, index: number): number 
   return event.clientY < box.top + box.height / 2 ? index : index + 1
 }
 
-function EveningLineUp({ room, controls, editable }: EveningLineUpProps) {
+function EveningLineUp({ room, controls, editable, onEditEntry }: EveningLineUpProps) {
   const [insertAt, setInsertAt] = useState<number | null>(null)
-  const [openEntry, setOpenEntry] = useState<number | null>(null)
   const entries = room.playlist
 
   function dropAt(event: DragEvent<HTMLElement>, index: number) {
@@ -258,22 +254,13 @@ function EveningLineUp({ room, controls, editable }: EveningLineUpProps) {
                   position={position}
                   multiplier={entry.multiplier}
                   isLast={position === entries.length - 1}
-                  open={openEntry === position}
-                  onToggle={() => setOpenEntry(openEntry === position ? null : position)}
+                  onEdit={() => onEditEntry(position)}
                   controls={controls}
                 />
               ) : (
                 <Badge>{`×${entry.multiplier}`}</Badge>
               )}
             </div>
-            {editable && openEntry === position && (
-              <EntryEditor
-                room={room}
-                entry={entry}
-                position={position}
-                onApply={(settings) => controls.onSetPlaylistEntrySettings(position, settings)}
-              />
-            )}
           </li>
         ))}
       </ol>
@@ -285,19 +272,11 @@ type EntryActionsProps = {
   position: number
   multiplier: number
   isLast: boolean
-  open: boolean
-  onToggle: () => void
+  onEdit: () => void
   controls: PlaylistControls
 }
 
-function EntryActions({
-  position,
-  multiplier,
-  isLast,
-  open,
-  onToggle,
-  controls,
-}: EntryActionsProps) {
+function EntryActions({ position, multiplier, isLast, onEdit, controls }: EntryActionsProps) {
   const label = `Runde ${position + 1}`
   return (
     <div className="flex flex-wrap items-center gap-2">
@@ -313,13 +292,7 @@ function EntryActions({
           </option>
         ))}
       </NativeSelect>
-      <Button
-        variant="secondary"
-        size="sm"
-        aria-label={`${label} einstellen`}
-        aria-expanded={open}
-        onClick={onToggle}
-      >
+      <Button variant="secondary" size="sm" aria-label={`${label} einstellen`} onClick={onEdit}>
         Einstellen
       </Button>
       {position > 0 && (
@@ -351,72 +324,6 @@ function EntryActions({
         Entfernen
       </Button>
     </div>
-  )
-}
-
-type EntryEditorProps = {
-  room: RoomView
-  entry: PlaylistEntryView
-  position: number
-  onApply: (settings: RoundSettings) => void
-}
-
-function EntryEditor({ room, entry, position, onApply }: EntryEditorProps) {
-  const blocks = entry.roundType === null ? undefined : ROUND_TYPE_BLOCKS[entry.roundType]
-  const roundTypeView = room.roundTypes.find((offered) => offered.id === entry.roundType)
-  if (!blocks || !roundTypeView || !entry.settings) {
-    return <p className="text-sm text-muted-foreground">Dieser Rundentyp ist nicht verfügbar.</p>
-  }
-  return (
-    <EntrySettingsForm
-      key={`${entry.roundType}:${JSON.stringify(entry.settings)}`}
-      blocks={blocks}
-      settings={entry.settings}
-      choices={roundTypeView.settingsChoices}
-      idPrefix={`entry-${position}`}
-      applyLabel={`Runde ${position + 1} übernehmen`}
-      onApply={onApply}
-    />
-  )
-}
-
-type EntrySettingsFormProps = {
-  blocks: RoundTypeBlocks
-  settings: RoundSettings
-  choices: SettingsFieldsProps['choices']
-  idPrefix: string
-  applyLabel: string
-  onApply: (settings: RoundSettings) => void
-}
-
-function EntrySettingsForm({
-  blocks,
-  settings,
-  choices,
-  idPrefix,
-  applyLabel,
-  onApply,
-}: EntrySettingsFormProps) {
-  const [draft, changeDraft] = useState(settings)
-  return (
-    <form
-      noValidate
-      className="flex flex-col gap-2 border-t pt-2"
-      onSubmit={(event) => {
-        event.preventDefault()
-        onApply(draft)
-      }}
-    >
-      <blocks.SettingsFields
-        settings={draft}
-        onChange={changeDraft}
-        idPrefix={idPrefix}
-        choices={choices}
-      />
-      <Button type="submit" variant="secondary" aria-label={applyLabel}>
-        Übernehmen
-      </Button>
-    </form>
   )
 }
 

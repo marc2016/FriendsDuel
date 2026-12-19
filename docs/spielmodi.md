@@ -19,10 +19,11 @@ Beide Modi sind dasselbe Spiel im selben Raum. Ein Hauptbildschirm kommt dazu, w
 
 ## Beispiele
 
-| Spiel                      | Hauptbildschirm                           | Handy                                                                                  |
-| -------------------------- | ----------------------------------------- | -------------------------------------------------------------------------------------- |
-| Umfragebrett (Fragenduell) | Frage, Brett, Punktestand, wer am Zug ist | Buzzer und Feld zum Eintippen der Antwort                                              |
-| Filmplakate                | das Plakat, Punktestand, Restzeit         | Buzzer und Feld zum Eintippen des Filmtitels                                           |
-| Tower Defense (#4)         | alle Spielfelder nebeneinander            | das eigene Spielfeld, um zu sehen, wo man baut, und die Knöpfe zum Bauen und Angreifen |
+| Spiel                      | Hauptbildschirm                                         | Handy                                                                                  |
+| -------------------------- | ------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Umfragebrett (Fragenduell) | Frage, Brett, Punktestand, wer am Zug ist               | Buzzer und Feld zum Eintippen der Antwort                                              |
+| Filmplakate                | das Plakat, Punktestand, Restzeit                       | Buzzer und Feld zum Eintippen des Filmtitels                                           |
+| Tower Defense (#4)         | alle Spielfelder nebeneinander                          | das eigene Spielfeld, um zu sehen, wo man baut, und die Knöpfe zum Bauen und Angreifen |
+| Stapelturm (#107)          | beide Türme groß mit pendelnden Steinen, wer am Zug ist | der eigene Turm groß, der andere klein und der Knopf „Fallen lassen“                   |
 
 Lässt sich ein Modus für ein Spiel nicht sinnvoll umsetzen, steht im Proposal, welcher fehlt und warum.

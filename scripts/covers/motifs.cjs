@@ -304,6 +304,28 @@ const MOTIFS = [
     ]),
   },
   {
+    id: "stackingTower",
+    name: "Stapelturm",
+    grid: fromRows([
+      "................",
+      ".......K........",
+      ".......K........",
+      ".YYYYYYYY.......",
+      ".OOOOOOOO.......",
+      "................",
+      "......WRRRR.....",
+      "......RRRRR.....",
+      "....WBBBBBB.....",
+      "....BBBBBBB.....",
+      ".....WRRRRRRR...",
+      ".....RRRRRRRR...",
+      "...WBBBBBBBBB...",
+      "...BBBBBBBBBB...",
+      "..LLLLLLLLLLLL..",
+      "..PPPPPPPPPPPP..",
+    ]),
+  },
+  {
     id: "reactionRound",
     name: "Reaktion",
     grid: fromRows([

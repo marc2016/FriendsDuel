@@ -67,7 +67,7 @@ export function LobbyPage({
             <div key={team.id} className="flex flex-col gap-3">
               <TeamPodium team={team} size={wide ? 'hero' : 'compact'} />
               <Button
-                variant="outline"
+                variant="secondary"
                 className="h-auto min-h-10 px-2 py-2 whitespace-normal"
                 onClick={() => onChangeTeam(team.id)}
               >

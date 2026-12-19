@@ -599,19 +599,19 @@ describe('MatchPage', () => {
     expect(screen.getByRole('region', { name: 'Bedienleiste Raum-Admin' })).toBeInTheDocument()
   })
 
-  it('offers the room admin during a round the settings menu with all four sections, whose opening leaves the round running', async () => {
+  it('offers the room admin during a round the settings menu with all five sections, whose opening leaves the round running', async () => {
     const user = userEvent.setup()
     const interventions = ignoredInterventions()
     renderMatch({ room: seenBy(roomInRound, 'Anna'), interventions })
 
     await user.click(screen.getByRole('button', { name: 'Einstellungen' }))
 
-    const menu = screen.getByRole('dialog', { name: 'Einstellungen' })
+    const menu = screen.getByRole('dialog', { name: 'Spielleitung' })
     expect(
       within(menu)
         .getAllByRole('tab')
-        .map((tab) => tab.textContent),
-    ).toEqual(['Raum', 'Playlist', 'Spieler', 'Punkte'])
+        .map((tab) => tab.querySelector('span')?.textContent),
+    ).toEqual(['Raum', 'Playlist', 'Spiele', 'Spieler', 'Punkte'])
     for (const intervention of Object.values(interventions)) {
       expect(intervention).not.toHaveBeenCalled()
     }

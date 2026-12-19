@@ -152,13 +152,13 @@ export function DrawingPad({
         ))}
         <Button
           type="button"
-          variant={tool === ERASER ? 'default' : 'outline'}
+          variant={tool === ERASER ? 'default' : 'secondary'}
           aria-pressed={tool === ERASER}
           onClick={() => setTool(ERASER)}
         >
           Radierer
         </Button>
-        <Button type="button" variant="outline" onClick={clear}>
+        <Button type="button" variant="danger" onClick={clear}>
           Alles löschen
         </Button>
       </div>

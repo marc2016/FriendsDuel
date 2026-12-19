@@ -119,7 +119,7 @@ test('the main action on the start page is a gold block', async ({ page }) => {
   await expect(openRoomButton).toHaveCSS('border-top-left-radius', '0px')
 })
 
-test('buttons on the stage are pixel blocks with a light edge at the top and a dark one at the bottom, buttons of the site admin page are not', async ({
+test('buttons are pixel blocks with a light edge at the top and a dark one at the bottom, on the stage and on the site admin page', async ({
   page,
   browser,
 }) => {
@@ -136,10 +136,21 @@ test('buttons on the stage are pixel blocks with a light edge at the top and a d
   const otherAction = page.getByRole('button', { name: 'Raum suchen' })
   await expect(otherAction).toHaveCSS('border-top-width', '4px')
   await expect(otherAction).toHaveCSS('border-top-color', PIXEL_QUIET_FRAME_TOP)
-  await expect(siteAdmin.getByRole('button', { name: 'Anmelden' })).toHaveCSS(
-    'border-top-width',
-    '0px',
-  )
+  const adminAction = siteAdmin.getByRole('button', { name: 'Anmelden' })
+  await expect(adminAction).toHaveCSS('border-top-width', '4px')
+  await expect(adminAction).toHaveCSS('border-top-color', PIXEL_FRAME_TOP)
+  await expect(adminAction).toHaveCSS('border-top-left-radius', '0px')
+})
+
+test('no button has a see-through background', async ({ page }) => {
+  await page.goto('/')
+
+  for (const name of ['Raum eröffnen', 'Raum suchen']) {
+    const background = await page
+      .getByRole('button', { name })
+      .evaluate((button) => getComputedStyle(button).backgroundColor)
+    expect(background).toMatch(/^rgb\(/)
+  }
 })
 
 test('the crest heading the start page shows its VS medal and its FRIENDSDUEL banner', async ({
@@ -695,7 +706,7 @@ test('cards on the stage are pixel blocks with a light edge at the top, a dark o
   await expect(plainCard).toHaveCSS('box-shadow', 'none')
 })
 
-test('buttons on the stage shine with a light top edge and a dark bottom edge and sink in when pressed, buttons of the site admin page do not', async ({
+test('buttons shine with a light top edge and a dark bottom edge and sink in when pressed, on the stage and on the site admin page', async ({
   page,
   browser,
 }) => {
@@ -719,8 +730,8 @@ test('buttons on the stage shine with a light top edge and a dark bottom edge an
   await expect(otherAction).toHaveCSS('translate', '0px 4px')
   await page.mouse.up()
 
-  await expect(siteAdmin.getByRole('button', { name: 'Anmelden' })).not.toHaveCSS(
+  await expect(siteAdmin.getByRole('button', { name: 'Anmelden' })).toHaveCSS(
     'box-shadow',
-    /inset/,
+    /0px 1px 0px 0px inset.*0px -3px 0px 0px inset/,
   )
 })

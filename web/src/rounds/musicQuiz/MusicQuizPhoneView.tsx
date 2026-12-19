@@ -125,7 +125,7 @@ function PhoneReveal({
               <div key={index} className="flex flex-col gap-1">
                 <Button
                   type="button"
-                  variant="outline"
+                  variant="secondary"
                   onClick={() => {
                     setAccepting(index)
                     act('ACCEPT_ANSWER', { choice: index })

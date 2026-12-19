@@ -37,7 +37,7 @@ export function DrawingGuessPhoneView({ content, allowedActions, act, problem }:
           <div className="flex flex-wrap gap-2">
             <Button onClick={() => act('DRAW', { choice: GO })}>Los</Button>
             {view.canSwap && (
-              <Button variant="outline" onClick={() => act('DRAW', { choice: SWAP })}>
+              <Button variant="secondary" onClick={() => act('DRAW', { choice: SWAP })}>
                 Anderer Begriff
               </Button>
             )}

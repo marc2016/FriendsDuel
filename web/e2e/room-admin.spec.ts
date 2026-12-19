@@ -30,7 +30,13 @@ test('only the room admin is offered the settings menu, neither the other player
 
   const menu = await openSettings(anna, 'Raum')
 
-  await expect(menu.getByRole('tab')).toHaveText(['Raum', 'Playlist', 'Spieler', 'Punkte'])
+  await expect(menu.getByRole('tab')).toHaveText([
+    'Raum',
+    'Playlist',
+    'Spiele',
+    'Spieler',
+    'Punkte',
+  ])
   await expect(menu.getByRole('tabpanel', { name: 'Raum' })).toContainText(
     (await roomCode(ben).textContent())!,
   )

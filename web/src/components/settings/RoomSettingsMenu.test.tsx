@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { ComponentProps } from 'react'
 import type { RoomView } from '@/generated/messages'
@@ -64,18 +64,18 @@ const lobbySeenByItsAdmin: RoomView = {
 }
 
 describe('RoomSettingsMenu', () => {
-  it('opens with the sections Raum, Playlist, Spieler and Punkte', async () => {
+  it('opens with the sections Raum, Playlist, Spiele, Spieler and Punkte', async () => {
     const user = userEvent.setup()
     renderMenu()
 
     await user.click(screen.getByRole('button', { name: 'Einstellungen' }))
 
-    const menu = screen.getByRole('dialog', { name: 'Einstellungen' })
+    const menu = screen.getByRole('dialog', { name: 'Spielleitung' })
     expect(
       within(menu)
         .getAllByRole('tab')
-        .map((tab) => tab.textContent),
-    ).toEqual(['Raum', 'Playlist', 'Spieler', 'Punkte'])
+        .map((tab) => tab.querySelector('span')?.textContent),
+    ).toEqual(['Raum', 'Playlist', 'Spiele', 'Spieler', 'Punkte'])
   })
 
   it('shows the code of the room and its invitation link in the section Raum', async () => {
@@ -147,7 +147,7 @@ describe('RoomSettingsMenu', () => {
     )
   })
 
-  it('keeps the rejected settings of a round in the section Playlist and shows what does not fit', async () => {
+  it('saves a changed setting of a round in the section Spiele by itself and shows why the server rejected it', async () => {
     const user = userEvent.setup()
     const controls = ignoredSettingsControls()
     const room = {
@@ -159,11 +159,18 @@ describe('RoomSettingsMenu', () => {
     const { rerender } = render(<RoomSettingsMenu room={room} controls={controls} />)
     await user.click(screen.getByRole('button', { name: 'Einstellungen' }))
     await user.click(screen.getByRole('tab', { name: 'Playlist' }))
-    const section = screen.getByRole('tabpanel', { name: 'Playlist' })
-    await user.click(within(section).getByRole('button', { name: 'Runde 1 einstellen' }))
+    await user.click(screen.getByRole('button', { name: 'Runde 1 einstellen' }))
+    const section = screen.getByRole('tabpanel', { name: 'Spiele' })
+    expect(section).toHaveTextContent('Runde 1 von 1')
+    expect(section).toHaveTextContent('Testrunde')
     await user.clear(within(section).getByLabelText('Punkte'))
     await user.type(within(section).getByLabelText('Punkte'), '0')
-    await user.click(within(section).getByRole('button', { name: 'Runde 1 übernehmen' }))
+    await waitFor(() =>
+      expect(controls.onSetPlaylistEntrySettings).toHaveBeenCalledExactlyOnceWith(0, {
+        points: 0,
+      }),
+    )
+    expect(screen.queryByRole('button', { name: /übernehmen/ })).toBeNull()
 
     rerender(
       <RoomSettingsMenu
@@ -173,7 +180,6 @@ describe('RoomSettingsMenu', () => {
       />,
     )
 
-    expect(controls.onSetPlaylistEntrySettings).toHaveBeenCalledExactlyOnceWith(0, { points: 0 })
     expect(within(section).getByRole('alert')).toHaveTextContent(
       'Die Testrunde braucht mindestens 1 Punkt.',
     )

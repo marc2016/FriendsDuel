@@ -12,7 +12,9 @@ const roomInRound: RoomView = {
   serverTime: 1_000_000,
   maxPlayers: 12,
   look: 'pixel',
-  playlist: [{ roundType: 'testRound', settings: { points: 10 }, multiplier: 1 }],
+  order: 'FIXED' as const,
+  preview: 'SHOWN' as const,
+  playlist: [{ roundType: 'testRound', settings: { points: 10 }, multiplier: 1, hidden: false }],
   roundTypes: [
     {
       botsCanPlay: false,
@@ -82,6 +84,8 @@ const roomInRound: RoomView = {
     roundSkipped: false,
     rounds: [],
     corrections: [],
+    wheel: [],
+    lead: null,
   },
 }
 

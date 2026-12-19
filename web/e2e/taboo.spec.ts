@@ -12,6 +12,7 @@ import {
   playlistOf,
   showSettingsSection,
   watchOn,
+  entrySettingsOf,
 } from './lobby'
 
 test.afterEach(closeOpenDevices)
@@ -63,7 +64,7 @@ async function addTaboo(
   const position = await entries.count()
   await menu.getByRole('button', { name: 'Tabu hinzufügen' }).click()
   await expect(entries).toHaveCount(position + 1)
-  const round = (await showSettingsSection(page, 'Spiele')).getByRole('listitem').nth(position)
+  const round = await entrySettingsOf(page, position)
   await round.getByLabel('Züge je Team').fill(String(turnsPerTeam))
   await round.getByLabel('Sekunden je Zug').fill(String(seconds))
   if (typed) {

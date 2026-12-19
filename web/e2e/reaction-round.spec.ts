@@ -11,6 +11,7 @@ import {
   playlistOf,
   showSettingsSection,
   watchOn,
+  entrySettingsOf,
 } from './lobby'
 
 test.afterEach(closeOpenDevices)
@@ -55,7 +56,7 @@ async function addReactionRound(page: Page, heats: number) {
   const position = await entries.count()
   await menu.getByRole('button', { name: 'Reaktionsrunde hinzufügen' }).click()
   await expect(entries).toHaveCount(position + 1)
-  const round = (await showSettingsSection(page, 'Spiele')).getByRole('listitem').nth(position)
+  const round = await entrySettingsOf(page, position)
   await round.getByLabel('Durchgänge').fill(String(heats))
   await round.getByRole('button', { name: `Runde ${position + 1} übernehmen` }).click()
   await expect(

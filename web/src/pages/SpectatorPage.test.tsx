@@ -19,6 +19,8 @@ const lobbySeenByAScreen: RoomView = {
   serverTime: 1_000_000,
   maxPlayers: 12,
   look: 'pixel',
+  order: 'FIXED' as const,
+  preview: 'SHOWN' as const,
   playlist: [],
   roundTypes: [
     {
@@ -79,8 +81,8 @@ const roundSeenByAScreen: RoomView = {
   ...lobbySeenByAScreen,
   phase: 'ROUND',
   playlist: [
-    { roundType: 'testRound', settings: { points: 10 }, multiplier: 1 },
-    { roundType: 'testRound', settings: { points: 30 }, multiplier: 2 },
+    { roundType: 'testRound', settings: { points: 10 }, multiplier: 1, hidden: false },
+    { roundType: 'testRound', settings: { points: 30 }, multiplier: 2, hidden: false },
   ],
   match: {
     scores: [
@@ -107,6 +109,8 @@ const roundSeenByAScreen: RoomView = {
     roundSkipped: false,
     rounds: [],
     corrections: [],
+    wheel: [],
+    lead: null,
   },
 }
 
@@ -122,6 +126,7 @@ const roundBreakSeenByAScreen: RoomView = {
       roundType: 'testRound',
       settings: { points: 30 },
       multiplier: 2,
+      hidden: false,
     },
     ready: ['Anna'],
   },

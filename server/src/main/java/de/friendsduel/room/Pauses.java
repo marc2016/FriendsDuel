@@ -41,6 +41,10 @@ public record Pauses(
     return isPaused() && cause == PauseCause.INTRO;
   }
 
+  public boolean isLead() {
+    return isPaused() && cause == PauseCause.LEAD;
+  }
+
   Pauses withCause(PauseCause pauseCause) {
     return new Pauses(
         pausedSince, timeShift, resumedWithout, turnEndsOnResume, pauseCause, greetings);

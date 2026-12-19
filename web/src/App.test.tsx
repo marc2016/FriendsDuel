@@ -22,6 +22,8 @@ const LOBBY_OF_ANNA_AND_BEN: RoomView = {
   serverTime: 0,
   maxPlayers: 12,
   look: 'pixel',
+  order: 'FIXED' as const,
+  preview: 'SHOWN' as const,
   match: null,
   playlist: [],
   roundTypes: [],
@@ -127,7 +129,7 @@ const ROUND_OF_ANNA_AND_BEN: RoomView = {
   ...LOBBY_OF_ANNA_AND_BEN,
   phase: 'ROUND',
   serverTime: SERVER_TIME,
-  playlist: [{ roundType: 'testRound', settings: { points: 10 }, multiplier: 1 }],
+  playlist: [{ roundType: 'testRound', settings: { points: 10 }, multiplier: 1, hidden: false }],
   match: {
     scores: [
       { team: 'RED', name: 'Rot', points: 0 },
@@ -153,6 +155,8 @@ const ROUND_OF_ANNA_AND_BEN: RoomView = {
     roundSkipped: false,
     rounds: [],
     corrections: [],
+    wheel: [],
+    lead: null,
   },
 }
 
@@ -187,8 +191,8 @@ const ROUND_BREAK_BEFORE_THE_SECOND_ROUND: RoomView = {
   ...RESULT_WITH_RED_AT_30,
   phase: 'ROUND_BREAK',
   playlist: [
-    { roundType: 'testRound', settings: { points: 30 }, multiplier: 1 },
-    { roundType: 'testRound', settings: { points: 10 }, multiplier: 1 },
+    { roundType: 'testRound', settings: { points: 30 }, multiplier: 1, hidden: false },
+    { roundType: 'testRound', settings: { points: 10 }, multiplier: 1, hidden: false },
   ],
   match: {
     ...RESULT_WITH_RED_AT_30.match!,
@@ -200,6 +204,7 @@ const ROUND_BREAK_BEFORE_THE_SECOND_ROUND: RoomView = {
       roundType: 'testRound',
       settings: { points: 10 },
       multiplier: 1,
+      hidden: false,
     },
   },
 }
@@ -323,6 +328,8 @@ describe('App', () => {
         serverTime: 0,
         maxPlayers: 12,
         look: 'pixel',
+        order: 'FIXED' as const,
+        preview: 'SHOWN' as const,
         match: null,
         playlist: [],
         roundTypes: [],
@@ -1337,8 +1344,8 @@ describe('App', () => {
           },
         ],
         playlist: [
-          { roundType: 'testRound', settings: { points: 10 }, multiplier: 1 },
-          { roundType: 'testRound', settings: { points: 20 }, multiplier: 1 },
+          { roundType: 'testRound', settings: { points: 10 }, multiplier: 1, hidden: false },
+          { roundType: 'testRound', settings: { points: 20 }, multiplier: 1, hidden: false },
         ],
       }),
     )
@@ -1351,7 +1358,7 @@ describe('App', () => {
     await user.click(screen.getByRole('button', { name: 'Runde 2 entfernen' }))
 
     expect(FakeWebSocket.latest.sent).toEqual([
-      { type: 'addPlaylistEntry', roundType: 'testRound', settings: null },
+      { type: 'addPlaylistEntry', roundType: 'testRound', settings: null, position: null },
       { type: 'movePlaylistEntry', from: 0, to: 1 },
       { type: 'setMultiplier', position: 1, multiplier: 4 },
       { type: 'removePlaylistEntry', position: 1 },
@@ -1365,12 +1372,15 @@ describe('App', () => {
       FakeWebSocket.latest.receive({
         ...LOBBY_OF_ANNA_AND_BEN_SEEN_BY_ANNA,
         roundTypes: TEST_ROUND_OFFERED,
-        playlist: [{ roundType: 'testRound', settings: { points: 10 }, multiplier: 1 }],
+        playlist: [
+          { roundType: 'testRound', settings: { points: 10 }, multiplier: 1, hidden: false },
+        ],
       }),
     )
     await user.click(screen.getByRole('button', { name: 'Einstellungen' }))
-    await user.click(screen.getByRole('tab', { name: 'Spiele' }))
-    const section = screen.getByRole('tabpanel', { name: 'Spiele' })
+    await user.click(screen.getByRole('tab', { name: 'Playlist' }))
+    const section = screen.getByRole('tabpanel', { name: 'Playlist' })
+    await user.click(within(section).getByRole('button', { name: 'Runde 1 einstellen' }))
 
     await user.clear(within(section).getByLabelText('Punkte'))
     await user.type(within(section).getByLabelText('Punkte'), '30')
@@ -1406,7 +1416,7 @@ describe('App', () => {
     expect(screen.queryByText('Die Playlist steht während des Abends fest.')).toBeNull()
     expect(FakeWebSocket.latest.sent).toEqual([
       { type: 'returnToLobby' },
-      { type: 'addPlaylistEntry', roundType: 'testRound', settings: null },
+      { type: 'addPlaylistEntry', roundType: 'testRound', settings: null, position: null },
       { type: 'removePlaylistEntry', position: 0 },
     ])
   })
@@ -2605,6 +2615,8 @@ describe('look of the screens', () => {
       FakeWebSocket.latest.receive({
         ...seenBy(LOBBY_OF_ANNA_AND_BEN, 'nobody'),
         look: 'pixel',
+        order: 'FIXED' as const,
+        preview: 'SHOWN' as const,
       }),
     )
 

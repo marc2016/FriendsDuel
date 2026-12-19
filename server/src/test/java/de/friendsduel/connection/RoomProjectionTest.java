@@ -59,7 +59,18 @@ class RoomProjectionTest {
     var cleo = new Player(new Nickname("Cleo"), Team.RED, false, true, null);
     var room =
         new Room(
-            "ABCDE", List.of(anna, ben, cleo), null, null, List.of(), null, null, null, 12, null);
+            "ABCDE",
+            List.of(anna, ben, cleo),
+            null,
+            null,
+            List.of(),
+            null,
+            null,
+            null,
+            12,
+            null,
+            null,
+            null);
 
     RoomView view = RoomProjection.viewFor(room, ben.nickname(), NO_ROUND_TYPES, Instant.EPOCH);
 
@@ -91,7 +102,19 @@ class RoomProjectionTest {
     var anna = new Player(new Nickname("Anna"), Team.RED, true, true, null);
     var ben = new Player(new Nickname("Ben"), Team.BLUE, false, false, null);
     var room =
-        new Room("ABCDE", List.of(anna, ben), null, null, List.of(), null, null, null, 12, null);
+        new Room(
+            "ABCDE",
+            List.of(anna, ben),
+            null,
+            null,
+            List.of(),
+            null,
+            null,
+            null,
+            12,
+            null,
+            null,
+            null);
 
     RoomView view = RoomProjection.viewFor(room, anna.nickname(), NO_ROUND_TYPES, Instant.EPOCH);
 
@@ -202,7 +225,9 @@ class RoomProjectionTest {
   @Test
   void theStartOfARoundReachesPlayersAndScreensWithItsNumberAndTheNumberOfRounds() {
     var anna = new Player(new Nickname("Anna"), Team.RED, true, true, null);
-    var room = new Room("ABCDE", List.of(anna), null, null, List.of(), null, null, null, 12, null);
+    var room =
+        new Room(
+            "ABCDE", List.of(anna), null, null, List.of(), null, null, null, 12, null, null, null);
     var roundStarted = new MatchEffect.RoundStarted(2, 3);
 
     assertThat(RoomProjection.effectFor(roundStarted, room, anna.nickname()))
@@ -213,7 +238,9 @@ class RoomProjectionTest {
   @Test
   void theEndOfTheEveningReachesPlayersAndScreensWithTheWinnerOrNoneForADraw() {
     var anna = new Player(new Nickname("Anna"), Team.RED, true, true, null);
-    var room = new Room("ABCDE", List.of(anna), null, null, List.of(), null, null, null, 12, null);
+    var room =
+        new Room(
+            "ABCDE", List.of(anna), null, null, List.of(), null, null, null, 12, null, null, null);
     var wonByBlue = new MatchEffect.EveningFinished(Optional.of(Team.BLUE));
     var draw = new MatchEffect.EveningFinished(Optional.empty());
 
@@ -225,7 +252,9 @@ class RoomProjectionTest {
   @Test
   void aCorrectionReachesPlayersAndScreensWithTeamAndAmount() {
     var anna = new Player(new Nickname("Anna"), Team.RED, true, true, null);
-    var room = new Room("ABCDE", List.of(anna), null, null, List.of(), null, null, null, 12, null);
+    var room =
+        new Room(
+            "ABCDE", List.of(anna), null, null, List.of(), null, null, null, 12, null, null, null);
     var corrected = new MatchEffect.ScoreCorrected(Team.BLUE, -20);
 
     assertThat(RoomProjection.effectFor(corrected, room, anna.nickname()))
@@ -237,7 +266,9 @@ class RoomProjectionTest {
   @Test
   void aWaveReachesPlayersAndScreensWithWhoWavedAndWhen() {
     var anna = new Player(new Nickname("Anna"), Team.RED, true, true, null);
-    var room = new Room("ABCDE", List.of(anna), null, null, List.of(), null, null, null, 12, null);
+    var room =
+        new Room(
+            "ABCDE", List.of(anna), null, null, List.of(), null, null, null, 12, null, null, null);
     var waved = new MatchEffect.Waved(ANNA, Instant.ofEpochMilli(1_234));
 
     assertThat(RoomProjection.effectFor(waved, room, anna.nickname()))

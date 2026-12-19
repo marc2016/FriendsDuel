@@ -3,6 +3,7 @@ import {
   addTestRound,
   closeOpenDevices,
   closeSettings,
+  entrySettingsOf,
   followInvitation,
   joinRoom,
   openRoom,
@@ -29,9 +30,8 @@ test('the room admin changes the points of a test round in the section Spiele an
   await menu.getByRole('button', { name: 'Testrunde hinzufügen' }).click()
   await expect(playlistOf(ben).getByRole('listitem')).toHaveText([/Testrunde.*10 Punkte/])
 
-  await menu.getByRole('tab', { name: 'Spiele', exact: true }).click()
-  const round = menu.getByRole('tabpanel', { name: 'Spiele', exact: true }).getByRole('listitem')
-  await expect(round).toContainText('Runde 1 · Testrunde')
+  const round = await entrySettingsOf(anna, 0)
+  await expect(round).toContainText('1. Testrunde')
   await round.getByLabel('Punkte').fill('30')
   await round.getByRole('button', { name: 'Runde 1 übernehmen' }).click()
 

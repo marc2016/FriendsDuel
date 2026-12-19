@@ -10,8 +10,8 @@ import {
   phone,
   playersIn,
   playlistOf,
-  showSettingsSection,
   watchOn,
+  entrySettingsOf,
 } from './lobby'
 
 test.afterEach(closeOpenDevices)
@@ -32,7 +32,7 @@ async function addTowerDefense(page: Page, seconds: number, perPlayer = false) {
   await menu.getByRole('button', { name: 'Turmverteidigung hinzufügen' }).click()
   await expect(entries).toHaveCount(position + 1)
   await expect(entries.nth(position)).toContainText('3:00 Min · Teamfeld · 20 Punkte')
-  const round = (await showSettingsSection(page, 'Spiele')).getByRole('listitem').nth(position)
+  const round = await entrySettingsOf(page, position)
   await round.getByLabel('Spieldauer (Sekunden)').fill(String(seconds))
   if (perPlayer) {
     await round.getByLabel('Spielfeld').selectOption({ label: 'Feld je Spieler' })

@@ -1,19 +1,14 @@
 import { Dialog, Tabs } from 'radix-ui'
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Problem } from '@/components/Problem'
 import { Button } from '@/components/ui/button'
 import type { RoomView } from '@/generated/messages'
-import { GamesSection, type GamesControls } from './GamesSection'
 import { PlayersSection, type PlayerControls } from './PlayersSection'
 import { PointsSection, type ScoreControls } from './PointsSection'
 import { PlaylistSection, type PlaylistControls } from './PlaylistSection'
 import { RoomSection, type RoomControls } from './RoomSection'
 
-export type SettingsControls = RoomControls &
-  PlaylistControls &
-  GamesControls &
-  PlayerControls &
-  ScoreControls
+export type SettingsControls = RoomControls & PlaylistControls & PlayerControls & ScoreControls
 
 type RoomSettingsMenuProps = {
   room: RoomView
@@ -25,10 +20,12 @@ export function RoomSettingsMenu({ room, controls, problem }: RoomSettingsMenuPr
   const sections: [string, ReactNode][] = [
     ['Raum', <RoomSection room={room} controls={controls} />],
     ['Playlist', <PlaylistSection room={room} controls={controls} />],
-    ['Spiele', <GamesSection room={room} controls={controls} />],
     ['Spieler', <PlayersSection room={room} controls={controls} />],
     ['Punkte', <PointsSection room={room} controls={controls} />],
   ]
+  const [section, showSection] = useState(sections[0][0])
+  // The playlist is the editor of the whole evening and takes the whole screen.
+  const wide = section === 'Playlist'
   return (
     <Dialog.Root>
       <Dialog.Trigger asChild>
@@ -38,7 +35,7 @@ export function RoomSettingsMenu({ room, controls, problem }: RoomSettingsMenuPr
         <Dialog.Overlay className="fixed inset-0 z-40 bg-(--outline)/80" />
         <Dialog.Content
           aria-describedby={undefined}
-          className="settings-menu fixed inset-0 z-50 mx-auto flex w-full max-w-md flex-col gap-4 overflow-y-auto bg-background px-4 py-6 text-foreground"
+          className={`settings-menu fixed inset-0 z-50 mx-auto flex w-full ${wide ? 'max-w-6xl' : 'max-w-md'} flex-col gap-4 overflow-y-auto bg-background px-4 py-6 text-foreground`}
         >
           <div className="flex items-center justify-between gap-2">
             <Dialog.Title className="min-w-0 font-display text-2xl tracking-wide uppercase min-[400px]:text-3xl">
@@ -48,7 +45,7 @@ export function RoomSettingsMenu({ room, controls, problem }: RoomSettingsMenuPr
               <Button variant="secondary">Schließen</Button>
             </Dialog.Close>
           </div>
-          <Tabs.Root defaultValue={sections[0][0]} className="flex flex-col gap-4">
+          <Tabs.Root value={section} onValueChange={showSection} className="flex flex-col gap-4">
             <Tabs.List aria-label="Abschnitte" className="flex flex-wrap gap-2">
               {sections.map(([name]) => (
                 <Tabs.Trigger

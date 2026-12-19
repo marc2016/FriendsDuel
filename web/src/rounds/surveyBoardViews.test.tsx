@@ -113,7 +113,9 @@ function renderMatchSeenBy(
     serverTime: 1_000_000,
     maxPlayers: 12,
     look: 'pixel',
-    playlist: [{ roundType: 'surveyBoard', settings: {}, multiplier: 1 }],
+    order: 'FIXED' as const,
+    preview: 'SHOWN' as const,
+    playlist: [{ roundType: 'surveyBoard', settings: {}, multiplier: 1, hidden: false }],
     roundTypes: [],
     teams: [
       {
@@ -166,6 +168,8 @@ function renderMatchSeenBy(
       roundSkipped: false,
       rounds: [],
       corrections: [],
+      wheel: [],
+      lead: null,
     },
   }
   return render(

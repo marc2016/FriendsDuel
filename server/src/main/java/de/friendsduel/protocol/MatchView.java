@@ -13,4 +13,6 @@ public record MatchView(
     @Nullable PauseView pause,
     boolean roundSkipped,
     List<RoundTallyView> rounds,
-    List<ScoreCorrectionView> corrections) {}
+    List<ScoreCorrectionView> corrections,
+    List<WheelFieldView> wheel,
+    @Nullable LeadView lead) {}

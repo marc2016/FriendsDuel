@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { AdminBar, type InterventionControls } from '@/components/AdminBar'
-import { HowOftenItCounts } from '@/components/HowOftenItCounts'
+import { NextUp } from '@/components/NextUp'
 import { PauseNotice } from '@/components/PauseNotice'
 import { Problem } from '@/components/Problem'
 import { RoundSkippedNotice } from '@/components/RoundSkippedNotice'
@@ -13,7 +13,6 @@ import { Button } from '@/components/ui/button'
 import type { RoomView } from '@/generated/messages'
 import { useWideScreen } from '@/lib/useWideScreen'
 import { ownTeamIn, viewerIn } from '@/lib/viewer'
-import { nameOfRoundType, ROUND_TYPE_BLOCKS } from '@/rounds/roundTypes'
 
 type RoundBreakPageProps = {
   room: RoomView
@@ -35,7 +34,7 @@ export function RoundBreakPage({
   problem,
 }: RoundBreakPageProps) {
   const match = room.match!
-  const upcoming = match.upcoming!
+  const wheel = match.upcoming === null
   const self = viewerIn(room)
   const wide = useWideScreen()
 
@@ -62,16 +61,7 @@ export function RoundBreakPage({
           aria-label="Als Nächstes"
           className="flex flex-col gap-1 rounded-lg border bg-card p-4 text-card-foreground lg:col-start-2"
         >
-          <h2 className="text-sm text-muted-foreground">
-            Als Nächstes: Runde {upcoming.number} von {upcoming.count}
-          </h2>
-          <p className="font-display text-3xl tracking-wide text-gold uppercase">
-            {nameOfRoundType(room.roundTypes, upcoming.roundType)}
-          </p>
-          <p className="text-sm text-muted-foreground">
-            {ROUND_TYPE_BLOCKS[upcoming.roundType]?.summary(upcoming.settings)}
-          </p>
-          <HowOftenItCounts multiplier={upcoming.multiplier} />
+          <NextUp room={room} />
         </section>
         {match.ready.length > 0 && (
           <p className="wrap-anywhere lg:col-start-2">Bereit: {match.ready.join(', ')}</p>
@@ -95,7 +85,7 @@ export function RoundBreakPage({
           )}
           {!match.pause && self.admin && (
             <Button variant="secondary" onClick={onStartNextRound}>
-              Nächste Runde starten
+              {wheel ? 'Rad drehen' : 'Nächste Runde starten'}
             </Button>
           )}
         </section>

@@ -132,10 +132,13 @@ class EveningsTest {
             match.roundSkipped(),
             match.tallies(),
             match.corrections(),
-            null),
+            null,
+            match.order()),
         room.openedAt(),
         room.lastActivityAt(),
         room.maxPlayers(),
-        room.look());
+        room.look(),
+        room.order(),
+        room.preview());
   }
 }

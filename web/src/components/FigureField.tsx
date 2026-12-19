@@ -21,7 +21,7 @@ export function FigureField({ avatar, team, onChange }: FigureFieldProps) {
           <AvatarFigure avatar={avatar} team={team} name="Deine Figur" />
         </div>
         <Dialog.Trigger asChild>
-          <Button type="button" variant="outline">
+          <Button type="button" variant="secondary">
             Figur bearbeiten
           </Button>
         </Dialog.Trigger>
@@ -38,7 +38,7 @@ export function FigureField({ avatar, team, onChange }: FigureFieldProps) {
             </Dialog.Title>
             <div className="flex gap-2">
               <Dialog.Close asChild>
-                <Button type="button" variant="outline">
+                <Button type="button" variant="secondary">
                   Abbrechen
                 </Button>
               </Dialog.Close>

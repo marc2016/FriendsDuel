@@ -317,7 +317,7 @@ function Help({ options, className, onTap }: HelpProps) {
         <li key={title}>
           {onTap ? (
             <Button
-              variant="outline"
+              variant="secondary"
               className="h-auto min-h-10 py-2 whitespace-normal"
               onClick={() => onTap(title)}
             >

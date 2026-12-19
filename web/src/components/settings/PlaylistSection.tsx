@@ -314,7 +314,7 @@ function EntryActions({
         ))}
       </NativeSelect>
       <Button
-        variant="outline"
+        variant="secondary"
         size="sm"
         aria-label={`${label} einstellen`}
         aria-expanded={open}
@@ -324,7 +324,7 @@ function EntryActions({
       </Button>
       {position > 0 && (
         <Button
-          variant="outline"
+          variant="secondary"
           size="sm"
           aria-label={`${label} nach oben`}
           onClick={() => controls.onMovePlaylistEntry(position, position - 1)}
@@ -334,7 +334,7 @@ function EntryActions({
       )}
       {!isLast && (
         <Button
-          variant="outline"
+          variant="secondary"
           size="sm"
           aria-label={`${label} nach unten`}
           onClick={() => controls.onMovePlaylistEntry(position, position + 1)}
@@ -343,7 +343,7 @@ function EntryActions({
         </Button>
       )}
       <Button
-        variant="outline"
+        variant="danger"
         size="sm"
         aria-label={`${label} entfernen`}
         onClick={() => controls.onRemovePlaylistEntry(position)}
@@ -413,7 +413,7 @@ function EntrySettingsForm({
         idPrefix={idPrefix}
         choices={choices}
       />
-      <Button type="submit" variant="outline" aria-label={applyLabel}>
+      <Button type="submit" variant="secondary" aria-label={applyLabel}>
         Übernehmen
       </Button>
     </form>

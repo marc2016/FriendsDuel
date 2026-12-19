@@ -31,7 +31,7 @@ export function AdminBar({ room, controls, problem }: AdminBarProps) {
         </Button>
       )}
       {room.phase === 'ROUND' && (
-        <Button variant="outline" onClick={controls.onSkipRound}>
+        <Button variant="secondary" onClick={controls.onSkipRound}>
           Runde überspringen
         </Button>
       )}

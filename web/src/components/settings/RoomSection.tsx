@@ -68,7 +68,7 @@ function MaxPlayersForm({ maxPlayers, onApply }: MaxPlayersFormProps) {
         value={draft}
         onChange={(event) => changeDraft(event.target.value)}
       />
-      <Button type="submit" variant="outline" aria-label="Spielerplätze übernehmen">
+      <Button type="submit" variant="secondary" aria-label="Spielerplätze übernehmen">
         Übernehmen
       </Button>
     </form>
@@ -90,14 +90,16 @@ function CloseRoom({ code, onClose }: CloseRoomProps) {
         Startseite.
       </p>
       <div className="flex flex-wrap gap-3">
-        <Button onClick={onClose}>Ja, schließen</Button>
-        <Button variant="outline" onClick={() => setConfirming(false)}>
+        <Button variant="danger" onClick={onClose}>
+          Ja, schließen
+        </Button>
+        <Button variant="secondary" onClick={() => setConfirming(false)}>
           Abbrechen
         </Button>
       </div>
     </div>
   ) : (
-    <Button variant="outline" onClick={() => setConfirming(true)}>
+    <Button variant="danger" onClick={() => setConfirming(true)}>
       Raum schließen
     </Button>
   )

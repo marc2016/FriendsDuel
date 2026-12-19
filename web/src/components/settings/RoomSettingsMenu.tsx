@@ -29,7 +29,7 @@ export function RoomSettingsMenu({ room, controls, problem }: RoomSettingsMenuPr
   return (
     <Dialog.Root>
       <Dialog.Trigger asChild>
-        <Button variant="outline">Einstellungen</Button>
+        <Button variant="secondary">Einstellungen</Button>
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-40 bg-(--outline)/80" />
@@ -51,7 +51,7 @@ export function RoomSettingsMenu({ room, controls, problem }: RoomSettingsMenuPr
                 <Tabs.Trigger
                   key={name}
                   value={name}
-                  className="h-10 rounded-md border border-input px-3 text-sm font-semibold outline-none focus-visible:ring-2 focus-visible:ring-ring data-[state=active]:border-primary data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
+                  className="frame-quiet h-10 bg-secondary px-3 text-sm font-semibold text-secondary-foreground shadow-gloss outline-none hover:brightness-110 focus-visible:ring-2 focus-visible:ring-ring data-[state=active]:frame data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-gloss-gold"
                 >
                   {name}
                 </Tabs.Trigger>

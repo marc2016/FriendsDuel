@@ -225,14 +225,16 @@ function RoomCard({ room, onClose }: { room: RoomSummaryView; onClose: () => voi
             Startseite.
           </p>
           <div className="flex flex-wrap gap-3">
-            <Button onClick={onClose}>Ja, schließen</Button>
-            <Button variant="outline" onClick={() => setConfirming(false)}>
+            <Button variant="danger" onClick={onClose}>
+              Ja, schließen
+            </Button>
+            <Button variant="secondary" onClick={() => setConfirming(false)}>
               Abbrechen
             </Button>
           </div>
         </div>
       ) : (
-        <Button variant="outline" onClick={() => setConfirming(true)}>
+        <Button variant="danger" onClick={() => setConfirming(true)}>
           Schließen
         </Button>
       )}
@@ -331,8 +333,10 @@ function AccountCard({
             Verlauf sind dann weg, und alle Geräte des Kontos werden abgemeldet.
           </p>
           <div className="flex flex-wrap gap-3">
-            <Button onClick={onDelete}>Ja, löschen</Button>
-            <Button variant="outline" onClick={() => setAsking('nothing')}>
+            <Button variant="danger" onClick={onDelete}>
+              Ja, löschen
+            </Button>
+            <Button variant="secondary" onClick={() => setAsking('nothing')}>
               Abbrechen
             </Button>
           </div>
@@ -340,10 +344,10 @@ function AccountCard({
       )}
       {asking === 'nothing' && (
         <div className="flex flex-wrap gap-3">
-          <Button variant="outline" onClick={() => setAsking('newPassword')}>
+          <Button variant="secondary" onClick={() => setAsking('newPassword')}>
             Passwort zurücksetzen
           </Button>
-          <Button variant="outline" onClick={() => setAsking('deletion')}>
+          <Button variant="danger" onClick={() => setAsking('deletion')}>
             Löschen
           </Button>
         </div>
@@ -379,7 +383,7 @@ function PasswordReset({
       />
       <div className="flex flex-wrap gap-3">
         <Button type="submit">Festlegen</Button>
-        <Button type="button" variant="outline" onClick={onCancel}>
+        <Button type="button" variant="secondary" onClick={onCancel}>
           Abbrechen
         </Button>
       </div>
@@ -442,7 +446,7 @@ function Settings({
             role="switch"
             aria-checked={siteSettings.testRoundEnabled}
             aria-labelledby={testRoundId}
-            variant="outline"
+            variant="secondary"
             onClick={() => onSwitchTestRound(!siteSettings.testRoundEnabled)}
           >
             {siteSettings.testRoundEnabled ? 'An' : 'Aus'}
@@ -482,7 +486,7 @@ function Settings({
             role="switch"
             aria-checked={siteSettings.musicQuizEnabled}
             aria-labelledby={musicQuizId}
-            variant="outline"
+            variant="secondary"
             onClick={() => onSwitchMusicQuiz(!siteSettings.musicQuizEnabled)}
           >
             {siteSettings.musicQuizEnabled ? 'An' : 'Aus'}
@@ -543,7 +547,7 @@ function TmdbApiKey({
           Speichern
         </Button>
         {siteSettings.tmdbApiKeySet && (
-          <Button type="button" variant="outline" disabled={!connected} onClick={onRemove}>
+          <Button type="button" variant="danger" disabled={!connected} onClick={onRemove}>
             Entfernen
           </Button>
         )}

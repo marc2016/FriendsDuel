@@ -1,0 +1,1144 @@
+{
+  "pack": "berufe",
+  "name": "Berufe & Figuren",
+  "language": "de",
+  "reviewed": true,
+  "terms": [
+    {
+      "id": "draw-be-0001",
+      "term": "Arzt",
+      "accepted": [
+        "Ärzte",
+        "Ärztin",
+        "Doktor",
+        "Doktorin",
+        "Hausarzt"
+      ],
+      "nearMisses": [
+        "Krankenschwester",
+        "Zahnarzt",
+        "Sanitäter"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-be-0002",
+      "term": "Polizist",
+      "accepted": [
+        "Polizisten",
+        "Polizistin",
+        "Polizei",
+        "Polizeibeamter",
+        "Schutzmann"
+      ],
+      "nearMisses": [
+        "Detektiv",
+        "Feuerwehrmann"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-be-0003",
+      "term": "Feuerwehrmann",
+      "accepted": [
+        "Feuerwehrleute",
+        "Feuerwehrfrau",
+        "Feuerwehr",
+        "Feuerwehrmänner"
+      ],
+      "nearMisses": [
+        "Polizist",
+        "Rettungssanitäter"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-be-0004",
+      "term": "Koch",
+      "accepted": [
+        "Köchin",
+        "Köche",
+        "Chefkoch"
+      ],
+      "nearMisses": [
+        "Bäcker",
+        "Kellner",
+        "Konditor"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-be-0005",
+      "term": "Bäcker",
+      "accepted": [
+        "Bäckerin",
+        "Bäckerei"
+      ],
+      "nearMisses": [
+        "Koch",
+        "Konditor",
+        "Metzger"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-be-0006",
+      "term": "Lehrer",
+      "accepted": [
+        "Lehrerin",
+        "Lehrkraft"
+      ],
+      "nearMisses": [
+        "Professor",
+        "Schüler",
+        "Erzieher"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-be-0007",
+      "term": "Pilot",
+      "accepted": [
+        "Pilotin",
+        "Piloten",
+        "Flugkapitän"
+      ],
+      "nearMisses": [
+        "Stewardess",
+        "Astronaut",
+        "Kapitän"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-be-0008",
+      "term": "Astronaut",
+      "accepted": [
+        "Astronautin",
+        "Astronauten",
+        "Raumfahrer",
+        "Kosmonaut"
+      ],
+      "nearMisses": [
+        "Pilot",
+        "Alien"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-be-0009",
+      "term": "Clown",
+      "accepted": [
+        "Clowns",
+        "Clownin"
+      ],
+      "nearMisses": [
+        "Zauberer",
+        "Pantomime",
+        "Narr"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-be-0010",
+      "term": "Zauberer",
+      "accepted": [
+        "Zauberin",
+        "Magier",
+        "Zauberkünstler",
+        "Hexer"
+      ],
+      "nearMisses": [
+        "Hexe",
+        "Clown",
+        "Wizard"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-be-0011",
+      "term": "Hexe",
+      "accepted": [
+        "Hexen"
+      ],
+      "nearMisses": [
+        "Zauberer",
+        "Fee",
+        "Oma"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-be-0012",
+      "term": "Pirat",
+      "accepted": [
+        "Piraten",
+        "Seeräuber"
+      ],
+      "nearMisses": [
+        "Kapitän",
+        "Matrose"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-be-0013",
+      "term": "Ritter",
+      "accepted": [],
+      "nearMisses": [
+        "Prinz",
+        "König"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-be-0014",
+      "term": "König",
+      "accepted": [
+        "Könige",
+        "Königin",
+        "Kaiser"
+      ],
+      "nearMisses": [
+        "Prinz",
+        "Prinzessin",
+        "Krone"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-be-0015",
+      "term": "Prinzessin",
+      "accepted": [
+        "Prinzessinnen",
+        "Prinz"
+      ],
+      "nearMisses": [
+        "Königin",
+        "Fee",
+        "Braut"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-be-0016",
+      "term": "Bauer",
+      "accepted": [
+        "Bäuerin",
+        "Landwirt",
+        "Landwirtin",
+        "Bauern"
+      ],
+      "nearMisses": [
+        "Gärtner",
+        "Cowboy"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-be-0017",
+      "term": "Gärtner",
+      "accepted": [
+        "Gärtnerin"
+      ],
+      "nearMisses": [
+        "Bauer",
+        "Förster",
+        "Landwirt"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-be-0018",
+      "term": "Maler",
+      "accepted": [
+        "Malerin",
+        "Künstler",
+        "Künstlerin",
+        "Kunstmaler"
+      ],
+      "nearMisses": [
+        "Anstreicher",
+        "Zeichner"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-be-0019",
+      "term": "Anstreicher",
+      "accepted": [
+        "Anstreicherin",
+        "Malermeister"
+      ],
+      "nearMisses": [
+        "Maler",
+        "Handwerker"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-be-0020",
+      "term": "Fotograf",
+      "accepted": [
+        "Fotografin",
+        "Fotografen"
+      ],
+      "nearMisses": [
+        "Kameramann",
+        "Reporter",
+        "Tourist"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-be-0021",
+      "term": "Friseur",
+      "accepted": [
+        "Friseurin",
+        "Frisör",
+        "Frisörin",
+        "Coiffeur",
+        "Friseuse"
+      ],
+      "nearMisses": [
+        "Barbier",
+        "Kosmetikerin"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-be-0022",
+      "term": "Zahnarzt",
+      "accepted": [
+        "Zahnärztin",
+        "Zahnärzte"
+      ],
+      "nearMisses": [
+        "Arzt",
+        "Dentist"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-be-0023",
+      "term": "Tierarzt",
+      "accepted": [
+        "Tierärztin",
+        "Tierärzte",
+        "Veterinär"
+      ],
+      "nearMisses": [
+        "Arzt",
+        "Bauer",
+        "Zoowärter"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-be-0024",
+      "term": "Krankenschwester",
+      "accepted": [
+        "Krankenpfleger",
+        "Pflegerin",
+        "Pfleger",
+        "Pflegekraft"
+      ],
+      "nearMisses": [
+        "Arzt",
+        "Ärztin"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-be-0025",
+      "term": "Sanitäter",
+      "accepted": [
+        "Rettungssanitäter",
+        "Notfallsanitäter",
+        "Rettungsdienst"
+      ],
+      "nearMisses": [
+        "Arzt",
+        "Feuerwehrmann"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-be-0026",
+      "term": "Briefträger",
+      "accepted": [
+        "Briefträgerin",
+        "Postbote",
+        "Postbotin",
+        "Postler",
+        "Zusteller"
+      ],
+      "nearMisses": [
+        "Bote",
+        "Kurier",
+        "Paketbote"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-be-0027",
+      "term": "Müllmann",
+      "accepted": [
+        "Müllmänner",
+        "Müllabfuhr",
+        "Müllwerker"
+      ],
+      "nearMisses": [
+        "Straßenkehrer",
+        "Hausmeister"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-be-0028",
+      "term": "Bauarbeiter",
+      "accepted": [
+        "Bauarbeiterin"
+      ],
+      "nearMisses": [
+        "Maurer",
+        "Handwerker",
+        "Architekt"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-be-0029",
+      "term": "Maurer",
+      "accepted": [
+        "Maurerin"
+      ],
+      "nearMisses": [
+        "Bauarbeiter",
+        "Handwerker"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-be-0030",
+      "term": "Schornsteinfeger",
+      "accepted": [
+        "Schornsteinfegerin",
+        "Kaminkehrer",
+        "Rauchfangkehrer"
+      ],
+      "nearMisses": [
+        "Dachdecker",
+        "Bauarbeiter"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-be-0031",
+      "term": "Elektriker",
+      "accepted": [
+        "Elektrikerin",
+        "Elektroinstallateur"
+      ],
+      "nearMisses": [
+        "Klempner",
+        "Handwerker"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-be-0032",
+      "term": "Klempner",
+      "accepted": [
+        "Klempnerin",
+        "Installateur",
+        "Sanitärinstallateur"
+      ],
+      "nearMisses": [
+        "Elektriker",
+        "Handwerker"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-be-0033",
+      "term": "Tischler",
+      "accepted": [
+        "Tischlerin",
+        "Schreiner",
+        "Schreinerin"
+      ],
+      "nearMisses": [
+        "Zimmermann",
+        "Handwerker"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-be-0034",
+      "term": "Mechaniker",
+      "accepted": [
+        "Mechanikerin",
+        "Automechaniker",
+        "KFZ-Mechaniker",
+        "Kfz-Mechatroniker"
+      ],
+      "nearMisses": [
+        "Elektriker",
+        "Ingenieur"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-be-0035",
+      "term": "Taxifahrer",
+      "accepted": [
+        "Taxifahrerin",
+        "Taxi",
+        "Chauffeur"
+      ],
+      "nearMisses": [
+        "Busfahrer",
+        "Fahrer"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-be-0036",
+      "term": "Busfahrer",
+      "accepted": [
+        "Busfahrerin"
+      ],
+      "nearMisses": [
+        "Taxifahrer",
+        "Lokführer"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-be-0037",
+      "term": "Lokführer",
+      "accepted": [
+        "Lokführerin",
+        "Lokomotivführer",
+        "Zugführer"
+      ],
+      "nearMisses": [
+        "Busfahrer",
+        "Schaffner"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-be-0038",
+      "term": "Kapitän",
+      "accepted": [
+        "Kapitänin",
+        "Kapitäne"
+      ],
+      "nearMisses": [
+        "Matrose",
+        "Pirat",
+        "Pilot"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-be-0039",
+      "term": "Matrose",
+      "accepted": [
+        "Matrosen",
+        "Seemann",
+        "Seeleute"
+      ],
+      "nearMisses": [
+        "Kapitän",
+        "Pirat"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-be-0040",
+      "term": "Kellner",
+      "accepted": [
+        "Kellnerin",
+        "Bedienung",
+        "Ober",
+        "Servicekraft"
+      ],
+      "nearMisses": [
+        "Koch",
+        "Barkeeper"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-be-0041",
+      "term": "Barkeeper",
+      "accepted": [
+        "Barkeeperin",
+        "Barmann",
+        "Barfrau",
+        "Bartender"
+      ],
+      "nearMisses": [
+        "Kellner",
+        "Wirt"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-be-0042",
+      "term": "Metzger",
+      "accepted": [
+        "Metzgerin",
+        "Fleischer",
+        "Fleischerin",
+        "Schlachter"
+      ],
+      "nearMisses": [
+        "Koch",
+        "Bäcker"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-be-0043",
+      "term": "Detektiv",
+      "accepted": [
+        "Detektivin",
+        "Detektive",
+        "Privatdetektiv",
+        "Sherlock Holmes"
+      ],
+      "nearMisses": [
+        "Polizist",
+        "Spion"
+      ],
+      "difficulty": "mittel",
+      "uncertain": "„Sherlock Holmes“ als richtig gewertet."
+    },
+    {
+      "id": "draw-be-0044",
+      "term": "Spion",
+      "accepted": [
+        "Spionin",
+        "Agent",
+        "Agentin",
+        "Geheimagent"
+      ],
+      "nearMisses": [
+        "Detektiv"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-be-0046",
+      "term": "Richter",
+      "accepted": [
+        "Richterin"
+      ],
+      "nearMisses": [
+        "Anwalt",
+        "Polizist"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-be-0047",
+      "term": "Anwalt",
+      "accepted": [
+        "Anwältin",
+        "Rechtsanwalt",
+        "Rechtsanwältin",
+        "Jurist"
+      ],
+      "nearMisses": [
+        "Richter",
+        "Notar"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-be-0049",
+      "term": "Cowboy",
+      "accepted": [
+        "Cowboys",
+        "Cowgirl"
+      ],
+      "nearMisses": [
+        "Sheriff",
+        "Bauer",
+        "Indianer"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-be-0050",
+      "term": "Sheriff",
+      "accepted": [
+        "Sheriffs"
+      ],
+      "nearMisses": [
+        "Cowboy",
+        "Polizist"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-be-0051",
+      "term": "Fußballer",
+      "accepted": [
+        "Fußballspieler",
+        "Fußballspielerin",
+        "Kicker"
+      ],
+      "nearMisses": [
+        "Torwart",
+        "Schiedsrichter"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-be-0052",
+      "term": "Torwart",
+      "accepted": [
+        "Torhüter",
+        "Torhüterin",
+        "Tormann",
+        "Keeper"
+      ],
+      "nearMisses": [
+        "Fußballer",
+        "Schiedsrichter"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-be-0053",
+      "term": "Schiedsrichter",
+      "accepted": [
+        "Schiedsrichterin",
+        "Schiri",
+        "Referee"
+      ],
+      "nearMisses": [
+        "Trainer",
+        "Fußballer"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-be-0054",
+      "term": "Trainer",
+      "accepted": [
+        "Trainerin",
+        "Coach"
+      ],
+      "nearMisses": [
+        "Schiedsrichter",
+        "Lehrer"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-be-0055",
+      "term": "Sänger",
+      "accepted": [
+        "Sängerin",
+        "Popstar",
+        "Rockstar"
+      ],
+      "nearMisses": [
+        "Musiker",
+        "Moderator"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-be-0056",
+      "term": "Musiker",
+      "accepted": [
+        "Musikerin",
+        "Musikant"
+      ],
+      "nearMisses": [
+        "Sänger",
+        "Dirigent"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-be-0057",
+      "term": "Dirigent",
+      "accepted": [
+        "Dirigentin"
+      ],
+      "nearMisses": [
+        "Musiker",
+        "Zauberer"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-be-0058",
+      "term": "Tänzer",
+      "accepted": [
+        "Tänzerin",
+        "Ballerina",
+        "Balletttänzer"
+      ],
+      "nearMisses": [
+        "Sänger",
+        "Turner"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-be-0059",
+      "term": "Schauspieler",
+      "accepted": [
+        "Schauspielerin",
+        "Darsteller"
+      ],
+      "nearMisses": [
+        "Regisseur",
+        "Sänger"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-be-0060",
+      "term": "Regisseur",
+      "accepted": [
+        "Regisseurin"
+      ],
+      "nearMisses": [
+        "Kameramann",
+        "Schauspieler"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-be-0061",
+      "term": "Reporter",
+      "accepted": [
+        "Reporterin",
+        "Journalist",
+        "Journalistin"
+      ],
+      "nearMisses": [
+        "Fotograf",
+        "Moderator"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-be-0062",
+      "term": "Wissenschaftler",
+      "accepted": [
+        "Wissenschaftlerin",
+        "Forscher",
+        "Forscherin",
+        "Chemiker"
+      ],
+      "nearMisses": [
+        "Professor",
+        "Erfinder",
+        "Arzt"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-be-0063",
+      "term": "Erfinder",
+      "accepted": [
+        "Erfinderin"
+      ],
+      "nearMisses": [
+        "Wissenschaftler",
+        "Ingenieur"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-be-0064",
+      "term": "Archäologe",
+      "accepted": [
+        "Archäologin"
+      ],
+      "nearMisses": [
+        "Forscher",
+        "Bauarbeiter"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-be-0065",
+      "term": "Taucher",
+      "accepted": [
+        "Taucherin",
+        "Tiefseetaucher"
+      ],
+      "nearMisses": [
+        "Schwimmer",
+        "Astronaut"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-be-0066",
+      "term": "Förster",
+      "accepted": [
+        "Försterin",
+        "Jäger"
+      ],
+      "nearMisses": [
+        "Gärtner",
+        "Holzfäller"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-be-0067",
+      "term": "Holzfäller",
+      "accepted": [
+        "Holzfällerin"
+      ],
+      "nearMisses": [
+        "Förster",
+        "Tischler"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-be-0068",
+      "term": "Imker",
+      "accepted": [
+        "Imkerin",
+        "Bienenzüchter"
+      ],
+      "nearMisses": [
+        "Bauer",
+        "Astronaut"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-be-0069",
+      "term": "Bergsteiger",
+      "accepted": [
+        "Bergsteigerin",
+        "Kletterer"
+      ],
+      "nearMisses": [
+        "Wanderer",
+        "Skifahrer"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-be-0070",
+      "term": "Bibliothekar",
+      "accepted": [
+        "Bibliothekarin"
+      ],
+      "nearMisses": [
+        "Lehrer",
+        "Verkäufer"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-be-0071",
+      "term": "Kassierer",
+      "accepted": [
+        "Kassiererin",
+        "Verkäufer",
+        "Verkäuferin"
+      ],
+      "nearMisses": [
+        "Kellner",
+        "Bankkaufmann"
+      ],
+      "difficulty": "mittel",
+      "uncertain": "„Verkäufer“ als richtig gewertet."
+    },
+    {
+      "id": "draw-be-0072",
+      "term": "Hausmeister",
+      "accepted": [
+        "Hausmeisterin",
+        "Hauswart"
+      ],
+      "nearMisses": [
+        "Handwerker",
+        "Müllmann"
+      ],
+      "difficulty": "schwer"
+    },
+    {
+      "id": "draw-be-0073",
+      "term": "Babysitter",
+      "accepted": [
+        "Babysitterin",
+        "Kindermädchen",
+        "Nanny"
+      ],
+      "nearMisses": [
+        "Erzieher",
+        "Mutter"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-be-0074",
+      "term": "Erzieher",
+      "accepted": [
+        "Erzieherin",
+        "Kindergärtner",
+        "Kindergärtnerin"
+      ],
+      "nearMisses": [
+        "Lehrer",
+        "Babysitter"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-be-0075",
+      "term": "Zoowärter",
+      "accepted": [
+        "Zoowärterin",
+        "Tierpfleger",
+        "Tierpflegerin"
+      ],
+      "nearMisses": [
+        "Tierarzt",
+        "Förster"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-be-0076",
+      "term": "Schäfer",
+      "accepted": [
+        "Schäferin",
+        "Hirte",
+        "Hirtin"
+      ],
+      "nearMisses": [
+        "Bauer",
+        "Cowboy"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-be-0077",
+      "term": "Weihnachtsmann",
+      "accepted": [
+        "Nikolaus",
+        "Santa Claus"
+      ],
+      "nearMisses": [
+        "Zwerg",
+        "Opa"
+      ],
+      "difficulty": "leicht",
+      "uncertain": "„Nikolaus“ als richtig gewertet."
+    },
+    {
+      "id": "draw-be-0078",
+      "term": "Osterhase",
+      "accepted": [
+        "Osterhasen"
+      ],
+      "nearMisses": [
+        "Hase",
+        "Kaninchen"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-be-0079",
+      "term": "Vampir",
+      "accepted": [
+        "Vampire",
+        "Dracula"
+      ],
+      "nearMisses": [
+        "Fledermaus",
+        "Zombie"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-be-0080",
+      "term": "Gespenst",
+      "accepted": [
+        "Gespenster",
+        "Geist",
+        "Geister"
+      ],
+      "nearMisses": [
+        "Mumie",
+        "Engel"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-be-0081",
+      "term": "Engel",
+      "accepted": [
+        "Schutzengel"
+      ],
+      "nearMisses": [
+        "Fee",
+        "Gespenst"
+      ],
+      "difficulty": "leicht"
+    },
+    {
+      "id": "draw-be-0082",
+      "term": "Superheld",
+      "accepted": [
+        "Superhelden",
+        "Superman",
+        "Superheldin"
+      ],
+      "nearMisses": [
+        "Batman",
+        "Held"
+      ],
+      "difficulty": "mittel",
+      "uncertain": "„Superman“ als richtig gewertet, „Batman“ nur knapp daneben – einheitlich?"
+    },
+    {
+      "id": "draw-be-0083",
+      "term": "Meerjungfrau",
+      "accepted": [
+        "Meerjungfrauen",
+        "Nixe",
+        "Arielle"
+      ],
+      "nearMisses": [
+        "Fisch",
+        "Prinzessin"
+      ],
+      "difficulty": "mittel"
+    },
+    {
+      "id": "draw-be-0084",
+      "term": "Mumie",
+      "accepted": [
+        "Mumien"
+      ],
+      "nearMisses": [
+        "Gespenst",
+        "Zombie",
+        "Pharao"
+      ],
+      "difficulty": "mittel"
+    }
+  ]
+}

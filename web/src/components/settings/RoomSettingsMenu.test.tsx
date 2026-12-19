@@ -19,6 +19,7 @@ const lobbySeenByItsAdmin: RoomView = {
   roundTypes: [
     {
       botsCanPlay: false,
+      thinkingBotsCanPlay: false,
       id: 'testRound',
       name: 'Testrunde',
       defaultSettings: { points: 10 },

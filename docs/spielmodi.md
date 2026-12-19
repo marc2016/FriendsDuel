@@ -27,5 +27,6 @@ Beide Modi sind dasselbe Spiel im selben Raum. Ein Hauptbildschirm kommt dazu, w
 | Tipp-Rennen (#105)         | alle Bahnen mit den Figuren der Spieler                         | der große Knopf „TIPP!“, die eigene Tippzahl, der Platz und alle Bahnen klein          |
 | Heiße Kartoffel (#106)     | alle Figuren in einer Reihe, die Kartoffel im Flug und der Puff | der Tippknopf zum Abkühlen und je Gegner ein Wurfknopf, die Reihe klein                |
 | Stapelturm (#107)          | beide Türme groß mit pendelnden Steinen, wer am Zug ist         | der eigene Turm groß, der andere klein und der Knopf „Fallen lassen“                   |
+| Farbfolge (#108)           | die vier Felder groß mit Leuchten und Ton                       | die vier Felder als Knöpfe zum Nachtippen, auf Wunsch mit Mitleuchten                  |
 
 Lässt sich ein Modus für ein Spiel nicht sinnvoll umsetzen, steht im Proposal, welcher fehlt und warum.

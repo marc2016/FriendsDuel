@@ -326,6 +326,28 @@ const MOTIFS = [
     ]),
   },
   {
+    id: "colourSequence",
+    name: "Farbfolge",
+    grid: fromRows([
+      "................",
+      ".RRRRRR..BBBBBB.",
+      ".RRRWRR..BWWWWB.",
+      ".RRWWWR..BWBBWB.",
+      ".RWWWWW..BWBBWB.",
+      ".RRRRRR..BWWWWB.",
+      ".RRRRRR..BBBBBB.",
+      "................",
+      "................",
+      ".GGGGGG..YYYYYY.",
+      ".GGWGGG..YYYWYY.",
+      ".GWWWGG..YYWWWY.",
+      ".GGWGGG..YWWWWW.",
+      ".GGGGGG..YYWWWY.",
+      ".GGGGGG..YYYWYY.",
+      "................",
+    ]),
+  },
+  {
     id: "stackingTower",
     name: "Stapelturm",
     grid: fromRows([

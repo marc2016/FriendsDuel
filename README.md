@@ -6,7 +6,7 @@
 
 ## Was FriendsDuel kann
 
-- **Fünfzehn Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich?, Zeichnen & Raten, Stadt, Land, Fluss, Tabu, Bluff-Quiz, Bildzoom, Reaktionsrunde, Tipp-Rennen, Heiße Kartoffel, Stapelturm und Turmverteidigung, dazu Filmplakate, wenn ein TMDB-Schlüssel eingerichtet ist, und das Musikquiz, wenn der Hauptadmin es einschaltet.
+- **Sechzehn Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich?, Zeichnen & Raten, Stadt, Land, Fluss, Tabu, Bluff-Quiz, Bildzoom, Reaktionsrunde, Tipp-Rennen, Heiße Kartoffel, Stapelturm, Farbfolge und Turmverteidigung, dazu Filmplakate, wenn ein TMDB-Schlüssel eingerichtet ist, und das Musikquiz, wenn der Hauptadmin es einschaltet.
 - **Tausende Inhalte dabei:** 400 Umfragen, 586 Mehrheitsfragen, 806 Schätzfragen, 461 Wortpaare, 1.030 Begriffe, 663 Zeichenbegriffe, 3.369 Antworten für Stadt, Land, Fluss, 1.293 Tabu-Karten, 432 Bluff-Fragen, 558 Bilder und 683 Lieder fürs Musikquiz, auf Deutsch und geprüft. Noch nie gestellte Fragen kommen zuerst dran.
 - **Am Tisch oder online:** Ein Fernseher zeigt das Spiel groß, die Handys sind Buzzer und Eingabe. Oder jeder spielt an seinem eigenen Gerät.
 - **Ein Abend nach Wunsch:** Der Raum-Admin stellt eine Playlist aus Runden zusammen, jede mit eigenen Einstellungen und einem Punkte-Multiplikator von ×1 bis ×5.
@@ -307,6 +307,20 @@ Alle warten auf das Signal. Wer nach „JETZT!“ als Erster drückt, holt seine
   <img src="docs/screenshots/phone-reaktion-warten.png" alt="Handy bei der Reaktionsrunde: der große Knopf zeigt Warten" width="250">
   <img src="docs/screenshots/phone-reaktion-jetzt.png" alt="Handy beim Signal: der Knopf wird gelb und zeigt JETZT!" width="250">
   <img src="docs/screenshots/phone-reaktion-rangliste.png" alt="Handy nach dem Durchgang: Rangliste mit allen Zeiten" width="250">
+</p>
+
+### Farbfolge
+
+Der Fernseher spielt eine Folge aus vier Farbfeldern vor, mit Ton. Alle tippen sie gleichzeitig auf dem Handy nach, und jeder Durchgang hat eine Farbe mehr.
+
+- Wer sich vertippt oder zu langsam ist, ist raus. Das Team des letzten Spielers gewinnt.
+- Jedes Feld hat ein Zeichen (Dreieck, Quadrat, Plus, Raute), so geht es auch ohne Farben.
+- Wer mag, stellt ein, dass die Folge nur am Fernseher leuchtet.
+
+![Farbfolge auf dem Fernseher: das grüne Feld leuchtet](docs/screenshots/colour-sequence/tv-colour-sequence.png)
+
+<p>
+  <img src="docs/screenshots/colour-sequence/phone-colour-sequence.png" alt="Handy beim Nachtippen: zwei von drei Farben richtig" width="250">
 </p>
 
 ### Filmplakate

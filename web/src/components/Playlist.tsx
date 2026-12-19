@@ -1,5 +1,6 @@
 import { Badge } from '@/components/Badge'
 import { GameCover } from '@/components/GameCover'
+import { GameIcon } from '@/components/GameIcon'
 import type { PlaylistEntryView, RoomView } from '@/generated/messages'
 import { viewerIn } from '@/lib/viewer'
 import { eveningLine } from '@/rounds/evening'
@@ -72,8 +73,11 @@ export function EntryLabel({ room, entry, position }: EntryLabelProps) {
         className="w-12 shrink-0"
       />
       <span className="flex min-w-0 flex-col">
-        <span className="font-medium">
-          {position + 1}. {name}
+        <span className="flex items-center gap-2 font-medium">
+          <GameIcon roundType={entry.roundType} size={16} />
+          <span>
+            {position + 1}. {name}
+          </span>
         </span>
         <span className="text-sm text-muted-foreground">
           {entry.settings && ROUND_TYPE_BLOCKS[entry.roundType]?.summary(entry.settings)}

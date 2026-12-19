@@ -34,6 +34,7 @@ import de.friendsduel.round.Round;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEffect;
 import de.friendsduel.round.RoundType;
+import de.friendsduel.round.RoundTypePresentation;
 import de.friendsduel.round.RoundTypes;
 import de.friendsduel.round.Viewer;
 import java.time.Instant;
@@ -75,9 +76,13 @@ final class RoomProjection {
 
   private static RoundTypeView roundTypeView(RoundType<?, ?> roundType, RoundTypes roundTypes) {
     boolean offered = roundType.offered();
+    RoundTypePresentation presentation = roundType.presentation();
     return new RoundTypeView(
         roundType.id(),
         roundType.name(),
+        presentation.description(),
+        presentation.lineup(),
+        presentation.minutes(),
         roundTypes.defaultSettingsOf(roundType),
         roundTypes.settingsChoicesOf(roundType),
         offered,

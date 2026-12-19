@@ -4,11 +4,13 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.Team;
+import de.friendsduel.round.Lineup;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEvent;
 import de.friendsduel.round.RoundStart;
 import de.friendsduel.round.RoundStep;
 import de.friendsduel.round.RoundType;
+import de.friendsduel.round.RoundTypePresentation;
 import de.friendsduel.round.TimeLimit;
 import de.friendsduel.round.Viewer;
 import java.util.Map;
@@ -40,6 +42,14 @@ class AnotherRoundTypeAcceptanceTest {
         @Override
         public String name() {
           return "Schätzrunde";
+        }
+
+        @Override
+        public RoundTypePresentation presentation() {
+          return new RoundTypePresentation(
+              "Eine Runde nur für Tests, in der die Plattform ihre Regeln zeigt.",
+              Lineup.EVERYONE,
+              1);
         }
 
         @Override

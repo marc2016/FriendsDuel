@@ -28,8 +28,7 @@ test('a player alone brings in a hard bot, which estimates against her in the es
   await expect(players.getByRole('button', { name: 'Byte zum Raum-Admin machen' })).toHaveCount(0)
 
   const playlist = await showSettingsSection(anna, 'Playlist')
-  await playlist.getByLabel('Rundentyp').selectOption({ label: 'Schätzduell' })
-  await playlist.getByRole('button', { name: 'Zur Playlist hinzufügen' }).click()
+  await playlist.getByRole('button', { name: 'Schätzduell hinzufügen' }).click()
   await expect(playlist.getByRole('listitem')).toHaveCount(1)
   await closeSettings(anna)
 

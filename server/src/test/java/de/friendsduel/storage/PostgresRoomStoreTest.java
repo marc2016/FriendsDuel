@@ -10,6 +10,7 @@ import de.friendsduel.room.Room;
 import de.friendsduel.room.RoomLook;
 import de.friendsduel.room.SavedRoom;
 import de.friendsduel.room.Team;
+import de.friendsduel.round.Lineup;
 import de.friendsduel.round.Round;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEvent;
@@ -17,6 +18,7 @@ import de.friendsduel.round.RoundInput;
 import de.friendsduel.round.RoundStart;
 import de.friendsduel.round.RoundStep;
 import de.friendsduel.round.RoundType;
+import de.friendsduel.round.RoundTypePresentation;
 import de.friendsduel.round.RoundTypes;
 import de.friendsduel.round.TimeLimit;
 import de.friendsduel.round.Viewer;
@@ -347,6 +349,12 @@ class PostgresRoomStoreTest {
     @Override
     public String name() {
       return "Runde mit Zeitlimit";
+    }
+
+    @Override
+    public RoundTypePresentation presentation() {
+      return new RoundTypePresentation(
+          "Eine Runde nur für Tests, in der die Plattform ihre Regeln zeigt.", Lineup.EVERYONE, 1);
     }
 
     @Override

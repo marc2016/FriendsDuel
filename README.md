@@ -6,7 +6,7 @@
 
 ## Was FriendsDuel kann
 
-- **Dreizehn Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich?, Zeichnen & Raten, Stadt, Land, Fluss, Tabu, Bluff-Quiz, Bildzoom, Reaktionsrunde, Stapelturm und Turmverteidigung, dazu Filmplakate, wenn ein TMDB-Schlüssel eingerichtet ist, und das Musikquiz, wenn der Hauptadmin es einschaltet.
+- **Vierzehn Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich?, Zeichnen & Raten, Stadt, Land, Fluss, Tabu, Bluff-Quiz, Bildzoom, Reaktionsrunde, Tipp-Rennen, Stapelturm und Turmverteidigung, dazu Filmplakate, wenn ein TMDB-Schlüssel eingerichtet ist, und das Musikquiz, wenn der Hauptadmin es einschaltet.
 - **Tausende Inhalte dabei:** 400 Umfragen, 586 Mehrheitsfragen, 806 Schätzfragen, 461 Wortpaare, 1.030 Begriffe, 663 Zeichenbegriffe, 3.369 Antworten für Stadt, Land, Fluss, 1.293 Tabu-Karten, 432 Bluff-Fragen, 558 Bilder und 683 Lieder fürs Musikquiz, auf Deutsch und geprüft. Noch nie gestellte Fragen kommen zuerst dran.
 - **Am Tisch oder online:** Ein Fernseher zeigt das Spiel groß, die Handys sind Buzzer und Eingabe. Oder jeder spielt an seinem eigenen Gerät.
 - **Ein Abend nach Wunsch:** Der Raum-Admin stellt eine Playlist aus Runden zusammen, jede mit eigenen Einstellungen und einem Punkte-Multiplikator von ×1 bis ×5.
@@ -250,6 +250,19 @@ Kein Quiz, sondern Strategie in Echtzeit: Jedes Team baut sein Spielfeld mit Kan
   <img src="docs/screenshots/phone-turmverteidigung.png" alt="Handy mit dem eigenen Teamfeld, der Teamkasse und dem Feld der Gegner" width="250">
 </p>
 
+### Tipp-Rennen
+
+Ein kurzes Minispiel: Alle tippen so schnell sie können auf ihr Handy, und jeder Tipp bringt die eigene Figur ein Stück näher ans Ziel bei 120 Tipps.
+
+- Jeder für sich auf der eigenen Bahn oder als Team-Staffel mit Wechseln.
+- Mehrere kurze Läufe mit Countdown; der Server zählt höchstens 15 Tipps je Sekunde, ein Skript bringt also nichts.
+- Der Fernseher zeigt alle Bahnen mit den Figuren, das Handy den großen Knopf, die eigene Tippzahl und den Platz.
+
+![Tipp-Rennen auf dem Fernseher: zwei Bahnen mit den Figuren von Anna und Ben](docs/screenshots/tap-race/tv-tap-race.png)
+
+<p>
+  <img src="docs/screenshots/tap-race/phone-tap-race.png" alt="Handy beim Tipp-Rennen: kleine Bahnen, Tippzahl, Platz und der große Knopf TIPP!" width="250">
+  <img src="docs/screenshots/tap-race/phone-tap-race-relay.png" alt="Handy in der Team-Staffel nach dem Wechsel" width="250">
 ### Stapelturm
 
 Ein kurzes Minispiel: Beide Teams bauen gleichzeitig einen Turm. Über dem Turm pendelt ein Stein, ein Tipp lässt ihn fallen, und was übersteht, wird abgeschnitten. Der höhere Turm gewinnt.

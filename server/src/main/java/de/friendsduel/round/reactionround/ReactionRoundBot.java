@@ -41,8 +41,8 @@ final class ReactionRoundBot {
   private static double falseStartChance(BotLevel level) {
     return switch (level) {
       case EASY -> 0.08;
-      case MEDIUM -> 0.04;
-      case HARD -> 0.02;
+      case MEDIUM, JOKER, BLUFFER -> 0.04;
+      case HARD, QUIZ_ACE -> 0.02;
     };
   }
 }

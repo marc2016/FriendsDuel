@@ -116,8 +116,8 @@ final class SurveyBoardBot {
     double leaning =
         switch (level) {
           case EASY -> 1.0;
-          case MEDIUM -> 0.6;
-          case HARD -> 0.3;
+          case MEDIUM, JOKER, BLUFFER -> 0.6;
+          case HARD, QUIZ_ACE -> 0.3;
         };
     int index = (int) Math.floor(Math.pow(dice.fraction(), 1 / leaning) * hidden.size());
     return hidden.get(Math.min(index, hidden.size() - 1));

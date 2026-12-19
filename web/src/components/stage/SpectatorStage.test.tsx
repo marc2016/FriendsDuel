@@ -117,6 +117,7 @@ describe('SpectatorStage', () => {
 const ROUND_TYPES: RoomView['roundTypes'] = [
   {
     botsCanPlay: false,
+    thinkingBotsCanPlay: false,
     id: 'testRound',
     name: 'Testrunde',
     defaultSettings: {},
@@ -129,6 +130,7 @@ const ROUND_TYPES: RoomView['roundTypes'] = [
   },
   {
     botsCanPlay: false,
+    thinkingBotsCanPlay: false,
     id: 'surveyBoard',
     name: 'Umfragebrett',
     defaultSettings: {},
@@ -141,6 +143,7 @@ const ROUND_TYPES: RoomView['roundTypes'] = [
   },
   {
     botsCanPlay: false,
+    thinkingBotsCanPlay: false,
     id: 'posterRound',
     name: 'Filmplakate',
     defaultSettings: {},

@@ -46,7 +46,7 @@ Nach einer Änderung an `.env` übernimmt `docker compose up --detach --wait` di
 
 ### Abbilder aus GitHub
 
-Der Workflow `.github/workflows/build.yml` prüft jeden Pull Request und jeden Push auf `main` mit allen Tests: Server-Tests, Prüfungen und Browser-Tests der Oberfläche und die Compose-Tests gegen die drei Container. Danach baut er die Abbilder für `linux/amd64` und `linux/arm64` und legt sie in der GitHub-Registry ab:
+Der Workflow `.github/workflows/build.yml` prüft jeden Pull Request und jeden Push auf `main` mit allen Tests: Server-Tests, Prüfungen der Oberfläche und Browser-Tests laufen als drei Jobs nebeneinander, danach die Compose-Tests gegen die drei Container. Danach baut er die Abbilder für `linux/amd64` und `linux/arm64` und legt sie in der GitHub-Registry ab:
 
 | Abbild | Tags |
 |---|---|

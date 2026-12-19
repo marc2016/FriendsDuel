@@ -16,4 +16,4 @@
 
 ## 3. Abschluss
 
-- [ ] 3.1 Browser-Tests nehmen die Karte vor Runde 1 an; Screenshots in den Pull Request
+- [x] 3.1 Browser-Tests nehmen die Karte vor Runde 1 an; Screenshots in den Pull Request

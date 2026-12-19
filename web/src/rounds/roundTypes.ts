@@ -23,6 +23,7 @@ import { towerDefense } from '@/rounds/towerDefense/towerDefense'
 import { taboo } from '@/rounds/taboo/taboo'
 import { bluffGame } from '@/rounds/bluffGame/bluffGame'
 import { drawingGuess } from '@/rounds/drawingGuess/drawingGuess'
+import { tapRace } from '@/rounds/tapRace/tapRace'
 
 export type RoundSettings = NonNullable<PlaylistEntryView['settings']>
 
@@ -113,6 +114,7 @@ export const ROUND_TYPE_BLOCKS: Partial<Record<string, RoundTypeBlocks>> = {
   taboo,
   bluffGame,
   drawingGuess,
+  tapRace,
 }
 
 export function roundTypeOf(roundTypes: RoundTypeView[], roundType: string) {

@@ -1,4 +1,5 @@
 import { GameCover } from '@/components/GameCover'
+import { GameIcon } from '@/components/GameIcon'
 import { HowOftenItCounts } from '@/components/HowOftenItCounts'
 import { FaceDownCard } from '@/components/Playlist'
 import { Wheel } from '@/components/wheel/Wheel'
@@ -67,7 +68,10 @@ export function NextUp({ room, large }: { room: RoomView; large?: boolean }) {
           decorative
           className={large ? 'w-32 shrink-0' : 'w-16 shrink-0'}
         />
-        <p className={title}>{name}</p>
+        <p className={cn(title, 'flex items-center gap-3')}>
+          <GameIcon roundType={upcoming.roundType} size={large ? 64 : 32} />
+          <span>{name}</span>
+        </p>
       </div>
       <p className={large ? 'text-muted-foreground lg:text-4xl' : 'text-sm text-muted-foreground'}>
         {upcoming.settings && ROUND_TYPE_BLOCKS[upcoming.roundType]?.summary(upcoming.settings)}

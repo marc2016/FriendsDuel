@@ -34,12 +34,12 @@ export function ResultPage({
 
   return (
     <Stage>
-      {/* From lg on the winner and the scores stand beside the own team, the actions below them. */}
-      <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-4 px-4 py-6 lg:grid lg:max-w-6xl lg:grid-cols-2 lg:content-center lg:gap-x-10 lg:gap-y-6 lg:px-8 lg:text-lg">
+      {/* From md on the winner and the scores stand beside the own team, the actions below them. */}
+      <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-4 px-4 py-6 md:grid md:max-w-6xl md:grid-cols-2 md:content-center md:gap-x-10 md:gap-y-6 md:px-8 md:text-lg">
         {accountField && (
-          <div className="self-end lg:col-span-2 lg:justify-self-end">{accountField}</div>
+          <div className="self-end md:col-span-2 md:justify-self-end">{accountField}</div>
         )}
-        <LitPanel className="flex flex-col gap-4 p-4 lg:self-end">
+        <LitPanel className="flex flex-col gap-4 p-4 md:self-end">
           <h1 className="text-center font-display text-5xl tracking-wide text-gold uppercase">
             {winner ? `${winner.name} gewinnt` : 'Unentschieden'}
           </h1>
@@ -52,12 +52,12 @@ export function ResultPage({
           outcome={outcomeFor(match.winner, ownTeam.id)}
         />
         {problem && (
-          <div className="contents lg:col-span-2 lg:block">
+          <div className="contents md:col-span-2 md:block">
             <Problem>{problem}</Problem>
           </div>
         )}
         {viewerIsAdmin && (
-          <div className="mt-auto flex flex-col gap-3 lg:col-start-2 lg:mt-0">
+          <div className="mt-auto flex flex-col gap-3 md:col-start-2 md:mt-0">
             <RoomSettingsMenu room={room} controls={settingsControls} problem={problem} />
             <Button onClick={onReturnToLobby}>Zurück in die Lobby</Button>
           </div>

@@ -96,6 +96,8 @@ Soll auf allen Geräten im selben Moment etwas erscheinen, ohne dass der Server 
 
 Damit das Signal überall gleichzeitig erscheint, stellt jedes Gerät seine Uhr nach dem Server wie bei NTP: Gleich nach dem Verbinden und dann alle 30 Sekunden schickt es einige Nachrichten `syncClock` mit seiner Zeit, der Server antwortet sofort mit `clockSynced` und seiner Zeit. Aus der Antwort mit der kürzesten Umlaufzeit rechnet das Gerät den Versatz seiner Uhr; sein Fehler ist höchstens die halbe Umlaufzeit, bei gleich schnellen Hin- und Rückwegen nur wenige Millisekunden. Bis die erste Antwort da ist, gilt wie früher `serverTime` der letzten Sicht. Der Versatz gilt auch für Restzeiten.
 
+Die Blind-Stoppuhr nutzt `signalAt` als Start ihrer Uhr: Jedes Gerät lässt die Uhr in dem Bild bei 0,00 loslaufen, in dem der Zeitpunkt erreicht ist, und misst die gestoppte Zeit selbst, vom Startbild bis zur Berührung, als gemessene Dauer in `RoundInput`. Weil Anfang und Ende auf derselben Uhr desselben Geräts liegen, verschiebt ein ungenauer Versatz nur, wann die Uhr auf diesem Gerät losläuft, nicht die gemessene Zeit. Nach einer Pause oder einem Neuladen misst das Gerät ab dem verschobenen `signalAt`.
+
 ### Speichern
 
 Die Plattform speichert den Raum nach jeder Änderung, damit ein laufender Abend einen Neustart des Servers übersteht. Den Rundenzustand legt sie dabei als JSON unter der `id` des Rundentyps ab und liest ihn nach dem Neustart als `stateType()` wieder ein. Damit das gelingt, muss der Zustand mit Jackson hin und zurück dieselben Werte ergeben:

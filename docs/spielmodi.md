@@ -25,5 +25,6 @@ Beide Modi sind dasselbe Spiel im selben Raum. Ein Hauptbildschirm kommt dazu, w
 | Filmplakate                | das Plakat, Punktestand, Restzeit         | Buzzer und Feld zum Eintippen des Filmtitels                                           |
 | Tower Defense (#4)         | alle Spielfelder nebeneinander            | das eigene Spielfeld, um zu sehen, wo man baut, und die Knöpfe zum Bauen und Angreifen |
 | Tipp-Rennen (#105)         | alle Bahnen mit den Figuren der Spieler   | der große Knopf „TIPP!“, die eigene Tippzahl, der Platz und alle Bahnen klein          |
+| Blind-Stoppuhr (#109)      | Ziel, Countdown und Uhr groß, danach die Rangliste | Ziel, Uhr und der große STOPP-Knopf, danach die Rangliste |
 
 Lässt sich ein Modus für ein Spiel nicht sinnvoll umsetzen, steht im Proposal, welcher fehlt und warum.

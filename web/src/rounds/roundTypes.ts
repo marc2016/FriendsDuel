@@ -18,6 +18,7 @@ import { whoAmI } from '@/rounds/whoAmI/whoAmI'
 import { undercover } from '@/rounds/undercover/undercover'
 import { musicQuiz } from '@/rounds/musicQuiz/musicQuiz'
 import { pictureZoom } from '@/rounds/pictureZoom/pictureZoom'
+import { blindStopwatch } from '@/rounds/blindStopwatch/blindStopwatch'
 import { reactionRound } from '@/rounds/reactionRound/reactionRound'
 import { towerDefense } from '@/rounds/towerDefense/towerDefense'
 import { taboo } from '@/rounds/taboo/taboo'
@@ -110,6 +111,7 @@ export const ROUND_TYPE_BLOCKS: Partial<Record<string, RoundTypeBlocks>> = {
   musicQuiz,
   pictureZoom,
   reactionRound,
+  blindStopwatch,
   towerDefense,
   taboo,
   bluffGame,

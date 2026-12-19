@@ -326,6 +326,28 @@ const MOTIFS = [
     ]),
   },
   {
+    id: "blindStopwatch",
+    name: "Blind-Stoppuhr",
+    grid: fromRows([
+      "......RRRR......",
+      ".......LL.......",
+      "....LLLLLLLL....",
+      "...LWWWWWWWWL...",
+      "..LWWWWKWWWWWL..",
+      "..LWWWWKWWWWWL..",
+      ".LWWWWWKWWWWWWL.",
+      ".LWWWWWKWWWWWWL.",
+      ".LWWWWWKKKKWWWL.",
+      ".LWWWWWWWWWWWWL.",
+      ".LWWWWWWWWWWWWL.",
+      "..LWWWWWWWWWWL..",
+      "..LWWWWWWWWWWL..",
+      "...LWWWWWWWWL...",
+      "....LLLLLLLL....",
+      "................",
+    ]),
+  },
+  {
     id: "reactionRound",
     name: "Reaktion",
     grid: fromRows([

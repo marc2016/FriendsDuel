@@ -58,7 +58,6 @@ async function addReactionRound(page: Page, heats: number) {
   await expect(entries).toHaveCount(position + 1)
   const round = await entrySettingsOf(page, position)
   await round.getByLabel('Durchgänge').fill(String(heats))
-  await round.getByRole('button', { name: `Runde ${position + 1} übernehmen` }).click()
   await expect(
     (await showSettingsSection(page, 'Playlist')).getByRole('listitem').nth(position),
   ).toContainText(heats === 1 ? '1 Durchgang · 10 Punkte' : `${heats} Durchgänge · 10 Punkte`)

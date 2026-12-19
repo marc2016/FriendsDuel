@@ -252,14 +252,16 @@ function OwnAccountDeletion({
           />
           {problem && <Problem>{problem}</Problem>}
           <div className="flex flex-wrap gap-3">
-            <Button type="submit">Endgültig löschen</Button>
-            <Button type="button" variant="outline" onClick={() => setConfirming(false)}>
+            <Button type="submit" variant="danger">
+              Endgültig löschen
+            </Button>
+            <Button type="button" variant="secondary" onClick={() => setConfirming(false)}>
               Abbrechen
             </Button>
           </div>
         </form>
       ) : (
-        <Button variant="outline" onClick={() => setConfirming(true)}>
+        <Button variant="danger" onClick={() => setConfirming(true)}>
           Konto löschen
         </Button>
       )}

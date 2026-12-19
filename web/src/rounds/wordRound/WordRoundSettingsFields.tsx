@@ -1,33 +1,6 @@
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
-import { NativeSelect } from '@/components/ui/native-select'
+import { NumberSetting, SelectSetting, SettingsGroups } from '@/components/settings/fields'
 import type { WordRoundChoices, WordRoundSettings } from '@/generated/messages'
 import type { SettingsFieldsProps } from '@/rounds/roundTypes'
-
-type NumberFieldProps = {
-  id: string
-  label: string
-  min: number
-  max: number
-  value: number
-  onChange: (value: number) => void
-}
-
-function NumberField({ id, label, min, max, value, onChange }: NumberFieldProps) {
-  return (
-    <div className="flex flex-col gap-2">
-      <Label htmlFor={id}>{label}</Label>
-      <Input
-        id={id}
-        type="number"
-        min={min}
-        max={max}
-        value={value}
-        onChange={(event) => onChange(Number(event.target.value))}
-      />
-    </div>
-  )
-}
 
 export function WordRoundSettingsFields({
   settings,
@@ -38,8 +11,8 @@ export function WordRoundSettingsFields({
   const { turns, categories, pack, secondsToWrite, secondsToCheck } = settings as WordRoundSettings
   const { packs } = choices as WordRoundChoices
   return (
-    <div className="flex flex-col gap-3">
-      <NumberField
+    <SettingsGroups>
+      <NumberSetting
         id={`${idPrefix}-turns`}
         label="Zahl der Durchgänge"
         min={1}
@@ -47,7 +20,7 @@ export function WordRoundSettingsFields({
         value={turns}
         onChange={(value) => onChange({ ...settings, turns: value })}
       />
-      <NumberField
+      <NumberSetting
         id={`${idPrefix}-categories`}
         label="Zahl der Kategorien"
         min={3}
@@ -55,25 +28,23 @@ export function WordRoundSettingsFields({
         value={categories}
         onChange={(value) => onChange({ ...settings, categories: value })}
       />
-      <div className="flex flex-col gap-2">
-        <Label htmlFor={`${idPrefix}-pack`}>Paket</Label>
-        <NativeSelect
-          id={`${idPrefix}-pack`}
-          value={pack ?? ''}
-          onChange={(event) => {
-            const chosen = packs.find((offered) => offered.id === event.target.value)
-            onChange({ ...settings, pack: chosen?.id ?? null, packName: chosen?.name ?? null })
-          }}
-        >
-          <option value="">Alle Pakete</option>
-          {packs.map((offered) => (
-            <option key={offered.id} value={offered.id}>
-              {offered.hasCategories ? offered.name : `${offered.name} (keine Kategorien)`}
-            </option>
-          ))}
-        </NativeSelect>
-      </div>
-      <NumberField
+      <SelectSetting
+        id={`${idPrefix}-pack`}
+        label="Paket"
+        value={pack ?? ''}
+        onChange={(value) => {
+          const chosen = packs.find((offered) => offered.id === value)
+          onChange({ ...settings, pack: chosen?.id ?? null, packName: chosen?.name ?? null })
+        }}
+      >
+        <option value="">Alle Pakete</option>
+        {packs.map((offered) => (
+          <option key={offered.id} value={offered.id}>
+            {offered.hasCategories ? offered.name : `${offered.name} (keine Kategorien)`}
+          </option>
+        ))}
+      </SelectSetting>
+      <NumberSetting
         id={`${idPrefix}-seconds-to-write`}
         label="Sekunden zum Schreiben"
         min={30}
@@ -81,7 +52,7 @@ export function WordRoundSettingsFields({
         value={secondsToWrite}
         onChange={(value) => onChange({ ...settings, secondsToWrite: value })}
       />
-      <NumberField
+      <NumberSetting
         id={`${idPrefix}-seconds-to-check`}
         label="Sekunden zum Prüfen"
         min={15}
@@ -89,6 +60,6 @@ export function WordRoundSettingsFields({
         value={secondsToCheck}
         onChange={(value) => onChange({ ...settings, secondsToCheck: value })}
       />
-    </div>
+    </SettingsGroups>
   )
 }

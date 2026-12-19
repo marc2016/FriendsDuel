@@ -22,7 +22,7 @@ export function RoomAccountField({
   return (
     <Dialog.Root>
       <Dialog.Trigger asChild>
-        <Button variant="outline">Konto</Button>
+        <Button variant="secondary">Konto</Button>
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-40 bg-(--outline)/80" />

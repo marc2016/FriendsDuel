@@ -324,24 +324,15 @@ describe('PlaylistSection', () => {
     expect(screen.getByRole('radio', { name: /Überraschung/ })).toBeChecked()
   })
 
-  it('opens the settings of one entry in the editor and applies them to that entry only', async () => {
+  it('sends the room admin to the settings of one entry', async () => {
     const user = userEvent.setup()
-    const onSetPlaylistEntrySettings = vi.fn()
-    renderSection({ onSetPlaylistEntrySettings })
+    const onEditEntry = vi.fn()
+    renderSection({}, undefined, onEditEntry)
 
-    expect(screen.queryByRole('button', { name: 'Runde 2 übernehmen' })).toBeNull()
     await user.click(screen.getByRole('button', { name: 'Runde 2 einstellen' }))
-    const second = screen.getAllByRole('listitem')[1]
-    expect(within(second).getByLabelText('Punkte')).toHaveValue(10)
-    await user.clear(within(second).getByLabelText('Punkte'))
-    await user.type(within(second).getByLabelText('Punkte'), '50')
-    await user.click(within(second).getByRole('button', { name: 'Runde 2 übernehmen' }))
 
-    expect(onSetPlaylistEntrySettings).toHaveBeenCalledExactlyOnceWith(1, { points: 50 })
-    expect(screen.getByRole('button', { name: 'Runde 2 einstellen' })).toHaveAttribute(
-      'aria-expanded',
-      'true',
-    )
+    expect(onEditEntry).toHaveBeenCalledExactlyOnceWith(1)
+    expect(screen.queryByLabelText('Punkte')).toBeNull()
   })
 
   it('puts a game dragged from the library at the place where it is dropped', () => {
@@ -439,17 +430,20 @@ function offeredGames() {
 function renderSection(
   controls: Partial<ComponentProps<typeof PlaylistSection>['controls']> = {},
   room: RoomView = lobbyWithPlaylist,
+  onEditEntry: (position: number) => void = vi.fn(),
 ) {
-  render(sectionWith(controls, room))
+  render(sectionWith(controls, room, onEditEntry))
 }
 
 function sectionWith(
   controls: Partial<ComponentProps<typeof PlaylistSection>['controls']>,
   room: RoomView,
+  onEditEntry: (position: number) => void = vi.fn(),
 ) {
   return (
     <PlaylistSection
       room={room}
+      onEditEntry={onEditEntry}
       controls={{
         onAddPlaylistEntry: vi.fn(),
         onRemovePlaylistEntry: vi.fn(),

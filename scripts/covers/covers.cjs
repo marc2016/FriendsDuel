@@ -26,6 +26,7 @@ const GAMES = {
   pictureZoom: { base: "#0b2a33", ray: "#113d4a", star: "#ffd23f" },
   bluffGame: { base: "#2e1a08", ray: "#45280e", star: "#9ad8ff" },
   reactionRound: { base: "#33240a", ray: "#4a3510", star: "#ff3b4f" },
+  drawingGuess: { base: "#0a2a2a", ray: "#123e3e", star: "#ffd23f" },
 };
 
 const FORMS = {

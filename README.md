@@ -6,8 +6,8 @@
 
 ## Was FriendsDuel kann
 
-- **Elf Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich?, Stadt, Land, Fluss, Tabu, Bluff-Quiz, Bildzoom, Reaktionsrunde und Turmverteidigung, dazu Filmplakate, wenn ein TMDB-Schlüssel eingerichtet ist, und das Musikquiz, wenn der Hauptadmin es einschaltet.
-- **Tausende Inhalte dabei:** 400 Umfragen, 586 Mehrheitsfragen, 806 Schätzfragen, 461 Wortpaare, 1.030 Begriffe, 3.369 Antworten für Stadt, Land, Fluss, 1.293 Tabu-Karten, 432 Bluff-Fragen, 558 Bilder und 683 Lieder fürs Musikquiz, auf Deutsch und geprüft. Noch nie gestellte Fragen kommen zuerst dran.
+- **Zwölf Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich?, Zeichnen & Raten, Stadt, Land, Fluss, Tabu, Bluff-Quiz, Bildzoom, Reaktionsrunde und Turmverteidigung, dazu Filmplakate, wenn ein TMDB-Schlüssel eingerichtet ist, und das Musikquiz, wenn der Hauptadmin es einschaltet.
+- **Tausende Inhalte dabei:** 400 Umfragen, 586 Mehrheitsfragen, 806 Schätzfragen, 461 Wortpaare, 1.030 Begriffe, 663 Zeichenbegriffe, 3.369 Antworten für Stadt, Land, Fluss, 1.293 Tabu-Karten, 432 Bluff-Fragen, 558 Bilder und 683 Lieder fürs Musikquiz, auf Deutsch und geprüft. Noch nie gestellte Fragen kommen zuerst dran.
 - **Am Tisch oder online:** Ein Fernseher zeigt das Spiel groß, die Handys sind Buzzer und Eingabe. Oder jeder spielt an seinem eigenen Gerät.
 - **Ein Abend nach Wunsch:** Der Raum-Admin stellt eine Playlist aus Runden zusammen, jede mit eigenen Einstellungen und einem Punkte-Multiplikator von ×1 bis ×5.
 - **Bots als Gegner:** Zu zweit, bei ungleichen Teams oder zum Ausprobieren holt der Raum-Admin Bots dazu, leicht, mittel oder schwer. Sie spielen Umfragebrett, Filmplakate, Schätzduell und Mehrheit gewinnt mit und zählen in keiner Bestenliste.
@@ -164,6 +164,24 @@ Jeder bekommt einen geheimen Begriff, eine Person, Figur, ein Tier oder ein Ding
 </p>
 
 ![Auflösung auf dem Fernseher: alle Begriffe mit den Punkten jedes Spielers](docs/screenshots/tv-werbinich-aufloesung.png)
+
+### Zeichnen & Raten
+
+Einer zeichnet auf seinem Handy, die anderen raten: Tiere, Dinge, Essen, Berufe, Orte und Redewendungen aus über 600 Begriffen.
+
+- Die Teams zeichnen abwechselnd, im Team reihum. Nur der Zeichner sieht den Begriff und darf ihn einmal tauschen.
+- Jeder Strich erscheint sofort auf allen Handys und dem Fernseher.
+- Zuerst rät nur das eigene Team, nach 30 Sekunden darf das andere Team stehlen. Je schneller richtig geraten wird, desto mehr Punkte.
+- Falsche Tipps sehen alle, bei knappen Tipps steht nur „ist nah dran“.
+
+![Zeichnen & Raten auf dem Fernseher: Annas Zeichnung groß, daneben die Tipps](docs/screenshots/tv-drawing.png)
+
+<p>
+  <img src="docs/screenshots/phone-drawing-pad.png" alt="Handy der Zeichnerin: Begriff, Zeichenfläche, Farben, Radierer" width="250">
+  <img src="docs/screenshots/phone-drawing-guess.png" alt="Handy eines Ratenden: die Zeichnung, die Tipps und das Feld für den Tipp" width="250">
+</p>
+
+![Auflösung auf dem Fernseher: der Begriff, wer ihn erraten hat und die Punkte](docs/screenshots/tv-drawing-reveal.png)
 
 ### Stadt, Land, Fluss
 

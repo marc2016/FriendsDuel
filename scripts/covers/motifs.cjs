@@ -246,7 +246,7 @@ const MOTIFS = [
     ]),
   },
   {
-    id: "drawing",
+    id: "drawingGuess",
     name: "Zeichnen & Raten",
     grid: (() => {
       const g = blank();

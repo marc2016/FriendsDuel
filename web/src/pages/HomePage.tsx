@@ -54,22 +54,27 @@ export function HomePage({
 
   return (
     <Stage>
-      <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center gap-8 px-4 py-8">
-        <header className="flex flex-col items-center gap-3 text-center">
+      {/* Every screen but a phone: logo, code and account on the left, a new room on the right, all
+          of it without scrolling (issue 178). */}
+      <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center gap-8 px-4 py-8 md:grid md:max-w-5xl md:grid-cols-2 md:content-center md:gap-x-10 md:gap-y-4 md:py-4">
+        <header className="flex flex-col items-center gap-3 text-center md:col-start-1">
           <h1 className="flex justify-center">
-            <Logo className="text-7xl sm:text-8xl" />
+            <Logo className="text-7xl sm:text-8xl md:text-7xl" />
           </h1>
           <p className="text-muted-foreground">Zwei Teams, ein Abend, ein Sieger.</p>
         </header>
         {notice && (
-          <p role="status" className="rounded-lg border bg-card p-4 text-card-foreground">
+          <p
+            role="status"
+            className="rounded-lg border bg-card p-4 text-card-foreground md:col-span-2"
+          >
             {notice}
           </p>
         )}
         <form
           aria-label="Mit Code beitreten"
           onSubmit={findRoom}
-          className="flex flex-col gap-3 rounded-lg border bg-card p-5 text-card-foreground"
+          className="flex flex-col gap-3 rounded-lg border bg-card p-5 text-card-foreground md:col-start-1"
         >
           <Label htmlFor="code">Raum-Code</Label>
           <div className="flex gap-3">
@@ -91,30 +96,34 @@ export function HomePage({
             problem && lastAttempt === 'findRoom' && <Problem>{problem}</Problem>
           )}
         </form>
-        <SeatForm
-          submitLabel="Raum eröffnen"
-          onSubmit={openRoom}
-          account={account}
-          problem={lastAttempt === 'openRoom' ? problem : undefined}
-        />
-        {account ? (
-          <SignedInAccount account={account} onSignOut={onSignOut} />
-        ) : (
-          <AccountForm
-            onRegister={(username, password) => {
-              setLastAttempt('account')
-              setMissingCode(false)
-              onRegister(username, password)
-            }}
-            onSignIn={(username, password) => {
-              setLastAttempt('account')
-              setMissingCode(false)
-              onSignIn(username, password)
-            }}
-            problem={lastAttempt === 'account' ? problem : undefined}
+        <div className="md:col-start-2 md:row-span-3 md:row-start-1 md:self-center">
+          <SeatForm
+            submitLabel="Raum eröffnen"
+            onSubmit={openRoom}
+            account={account}
+            problem={lastAttempt === 'openRoom' ? problem : undefined}
           />
-        )}
-        <footer className="text-center">
+        </div>
+        <div className="md:col-start-1">
+          {account ? (
+            <SignedInAccount account={account} onSignOut={onSignOut} />
+          ) : (
+            <AccountForm
+              onRegister={(username, password) => {
+                setLastAttempt('account')
+                setMissingCode(false)
+                onRegister(username, password)
+              }}
+              onSignIn={(username, password) => {
+                setLastAttempt('account')
+                setMissingCode(false)
+                onSignIn(username, password)
+              }}
+              problem={lastAttempt === 'account' ? problem : undefined}
+            />
+          )}
+        </div>
+        <footer className="text-center md:col-span-2">
           <a
             href="/admin"
             className="text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"

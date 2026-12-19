@@ -73,13 +73,13 @@ export function MatchPage({
 
   return (
     <Stage>
-      {/* From lg on, a large screen: the game on the left, score, turn, input and own team on the
+      {/* From md on, every screen but a phone: the game on the left, score, turn, input and own team on the
           right, so that a whole round fits without scrolling (#98). */}
-      <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-4 px-4 py-4 lg:grid lg:min-h-0 lg:max-w-7xl lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:content-start lg:gap-x-12 lg:gap-y-3 lg:px-8 lg:py-4">
-        <LitPanel className="match-scores p-3 lg:col-start-2 lg:row-start-1">
+      <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-4 px-4 py-4 md:grid md:min-h-0 md:max-w-7xl md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:content-start md:gap-x-12 md:gap-y-3 md:px-8 md:py-4">
+        <LitPanel className="match-scores p-3 md:col-start-2 md:row-start-1">
           <Scoreboard scores={match.scores} />
         </LitPanel>
-        <p className="match-round-line flex items-center justify-between text-sm text-muted-foreground lg:col-start-1 lg:row-start-1">
+        <p className="match-round-line flex items-center justify-between text-sm text-muted-foreground md:col-start-1 md:row-start-1">
           <span
             className={cn(
               'font-display text-xl tracking-wide text-gold uppercase',
@@ -92,15 +92,15 @@ export function MatchPage({
           {accountField}
         </p>
         {match.pause && (
-          <div className="match-pause lg:col-start-1 lg:row-start-2">
+          <div className="match-pause md:col-start-1 md:row-start-2">
             <PauseNotice pause={match.pause} teams={room.teams} />
           </div>
         )}
         <section
           aria-label="Runde"
           className={cn(
-            'match-round flex flex-1 flex-col justify-center lg:col-start-1 lg:row-span-5 lg:justify-start',
-            match.pause ? 'lg:row-start-3' : 'lg:row-start-2',
+            'match-round flex flex-1 flex-col justify-center md:col-start-1 md:row-span-5 md:justify-start',
+            match.pause ? 'md:row-start-3' : 'md:row-start-2',
           )}
         >
           <RoundPhoneView
@@ -111,7 +111,7 @@ export function MatchPage({
           />
         </section>
         {(atTurn || timeRuns) && (
-          <div className="match-turn flex flex-col gap-2 rounded-lg border bg-card px-4 py-2 lg:col-start-2 lg:row-start-2">
+          <div className="match-turn flex flex-col gap-2 rounded-lg border bg-card px-4 py-2 md:col-start-2 md:row-start-2">
             {atTurn && <p className="wrap-anywhere">{atTurn}</p>}
             {round.timeLimitStart !== null && round.deadline !== null && (
               <RemainingTime
@@ -124,17 +124,17 @@ export function MatchPage({
           </div>
         )}
         {platformProblem && (
-          <div className="match-problem lg:col-start-2 lg:row-start-4">
+          <div className="match-problem md:col-start-2 md:row-start-4">
             <Problem>{platformProblem}</Problem>
           </div>
         )}
-        <div className="match-team relative lg:col-start-2 lg:row-start-5">
+        <div className="match-team relative md:col-start-2 md:row-start-5">
           <RoundStartBand />
           <TeamPodium team={ownTeam} size="compact" spotlit={spotlitIn(room)} />
         </div>
         <section
           aria-label="Eingabe"
-          className="match-input mt-auto flex justify-center pb-2 lg:col-start-2 lg:row-start-3 lg:mt-0"
+          className="match-input mt-auto flex justify-center pb-2 md:col-start-2 md:row-start-3 md:mt-0"
         >
           {round.allowedActions.includes('BUZZ') && !ownBuzzer && (
             <Buzzer team={ownTeam.id} onBuzz={buzz} />
@@ -150,7 +150,7 @@ export function MatchPage({
         </section>
       </main>
       {viewerIsAdmin && (
-        <div className="mx-auto flex w-full max-w-md flex-col gap-3 px-4 pb-6 lg:max-w-7xl lg:flex-row lg:items-center lg:px-8 lg:pb-4">
+        <div className="mx-auto flex w-full max-w-md flex-col gap-3 px-4 pb-6 md:max-w-7xl md:flex-row md:items-center md:px-8 md:pb-4">
           <AdminBar
             room={room}
             controls={controlsSending(interventions)}

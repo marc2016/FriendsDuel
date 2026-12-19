@@ -334,7 +334,7 @@ type GameLibraryProps = {
 
 function GameLibrary({ roundTypes, onAdd }: GameLibraryProps) {
   return (
-    <div role="group" aria-label="Spiele" className="grid gap-2 lg:grid-cols-2">
+    <div role="group" aria-label="Spiele" className="grid gap-2 md:grid-cols-2">
       {roundTypes.map((roundType) => (
         <div
           key={roundType.id}

@@ -32,7 +32,7 @@ export function LeaderboardPage({
 
   return (
     <Stage>
-      <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-8 px-4 py-8">
+      <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-8 px-4 py-8 md:max-w-3xl">
         <h1 className="text-center font-display text-5xl tracking-wide uppercase">Bestenliste</h1>
         {account ? (
           leaderboard && <Ranking entries={leaderboard.entries} />

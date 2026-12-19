@@ -47,41 +47,53 @@ export function ProfilePage({
 
   return (
     <Stage>
-      <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-8 px-4 py-8">
-        <h1 className="text-center font-display text-5xl tracking-wide uppercase">Profil</h1>
+      {/* Signed in, every screen but a phone shows the profile in two columns (issue 178). */}
+      <main
+        className={`mx-auto flex min-h-dvh w-full max-w-md flex-col gap-8 px-4 py-8 ${account ? 'md:grid md:max-w-5xl md:grid-cols-2 md:content-start md:gap-x-10 md:gap-y-6 md:py-6' : ''}`}
+      >
+        <h1 className="text-center font-display text-5xl tracking-wide uppercase md:col-span-2">
+          Profil
+        </h1>
         {notice && (
-          <p role="status" className="rounded-lg border bg-card p-4 text-card-foreground">
+          <p
+            role="status"
+            className="rounded-lg border bg-card p-4 text-card-foreground md:col-span-2"
+          >
             {notice}
           </p>
         )}
         {account ? (
           profile && (
             <>
-              <ProfileForm
-                key={JSON.stringify([profile.nickname, profile.avatar])}
-                profile={profile}
-                onSave={(nickname, avatar) => {
-                  setLastAsked('profile')
-                  onSaveProfile(nickname, avatar)
-                }}
-                problem={lastAsked === 'profile' ? problem : undefined}
-              />
-              <Evenings profile={profile} />
-              {profile.history.length > 0 && <History evenings={profile.history} />}
-              <PasswordForm
-                onChange={(currentPassword, newPassword) => {
-                  setLastAsked('password')
-                  onChangePassword(currentPassword, newPassword)
-                }}
-                problem={lastAsked === 'password' ? problem : undefined}
-              />
-              <OwnAccountDeletion
-                onDelete={(password) => {
-                  setLastAsked('deletion')
-                  onDeleteOwnAccount(password)
-                }}
-                problem={lastAsked === 'deletion' ? problem : undefined}
-              />
+              <div className="flex flex-col gap-8 md:gap-6">
+                <ProfileForm
+                  key={JSON.stringify([profile.nickname, profile.avatar])}
+                  profile={profile}
+                  onSave={(nickname, avatar) => {
+                    setLastAsked('profile')
+                    onSaveProfile(nickname, avatar)
+                  }}
+                  problem={lastAsked === 'profile' ? problem : undefined}
+                />
+                <PasswordForm
+                  onChange={(currentPassword, newPassword) => {
+                    setLastAsked('password')
+                    onChangePassword(currentPassword, newPassword)
+                  }}
+                  problem={lastAsked === 'password' ? problem : undefined}
+                />
+              </div>
+              <div className="flex flex-col gap-8 md:gap-6">
+                <Evenings profile={profile} />
+                {profile.history.length > 0 && <History evenings={profile.history} />}
+                <OwnAccountDeletion
+                  onDelete={(password) => {
+                    setLastAsked('deletion')
+                    onDeleteOwnAccount(password)
+                  }}
+                  problem={lastAsked === 'deletion' ? problem : undefined}
+                />
+              </div>
             </>
           )
         ) : (
@@ -92,7 +104,7 @@ export function ProfilePage({
             <AccountForm onRegister={onRegister} onSignIn={onSignIn} problem={problem} />
           </>
         )}
-        <footer className="flex flex-wrap justify-center gap-x-6 gap-y-2">
+        <footer className="flex flex-wrap justify-center gap-x-6 gap-y-2 md:col-span-2">
           {account && (
             <a href="/bestenliste" className={FOOTER_LINK}>
               Zur Bestenliste

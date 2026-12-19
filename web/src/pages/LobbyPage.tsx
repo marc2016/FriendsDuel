@@ -39,30 +39,30 @@ export function LobbyPage({
 
   return (
     <Stage>
-      {/* On a phone everything stands in one column. From lg on the lobby takes three columns:
+      {/* On a phone everything stands in one column. From md on, every screen but a phone, the lobby takes three columns:
           room code, own team and the other teams side by side, below them the playlist over two
           columns and the actions in the third, so that a big screen shows it all without scrolling. */}
-      <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-4 px-4 py-6 lg:grid lg:max-w-7xl lg:grid-cols-3 lg:content-center lg:gap-x-8 lg:gap-y-6 lg:px-8 lg:text-lg">
+      <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-4 px-4 py-6 md:grid md:max-w-7xl md:grid-cols-3 md:content-center md:gap-x-8 md:gap-y-3 md:px-8 md:py-3 md:text-lg">
         {accountField && (
-          <div className="self-end lg:col-start-3 lg:row-start-1 lg:self-center lg:justify-self-end">
+          <div className="self-end md:col-start-3 md:row-start-1 md:self-center md:justify-self-end">
             {accountField}
           </div>
         )}
-        <Logo className="self-center text-5xl lg:col-span-2 lg:col-start-1 lg:row-start-1 lg:justify-self-start" />
-        <LitPanel className="p-3 lg:col-start-1 lg:row-start-2 lg:self-end">
+        <Logo className="self-center text-5xl md:col-span-2 md:col-start-1 md:row-start-1 md:justify-self-start" />
+        <LitPanel className="p-3 md:col-start-1 md:row-start-2 md:self-end">
           <dl className="flex flex-col gap-1 px-2 py-3 text-center">
-            <dt className="text-sm text-muted-foreground lg:text-base">Raum-Code</dt>
+            <dt className="text-sm text-muted-foreground md:text-base">Raum-Code</dt>
             <dd className="show-number text-6xl tracking-widest">{room.code}</dd>
-            <dt className="mt-3 text-sm text-muted-foreground lg:text-base">Einladungslink</dt>
-            <dd className="text-sm break-all select-all lg:text-base">
+            <dt className="mt-3 text-sm text-muted-foreground md:text-base">Einladungslink</dt>
+            <dd className="text-sm break-all select-all md:text-base">
               {invitationLink(room.code)}
             </dd>
           </dl>
         </LitPanel>
-        <div className="contents lg:col-start-2 lg:row-start-2 lg:block lg:self-end">
+        <div className="contents md:col-start-2 md:row-start-2 md:block md:self-end">
           <TeamPodium team={ownTeam} size="hero" />
         </div>
-        <div className="contents lg:col-start-3 lg:row-start-2 lg:flex lg:flex-col lg:gap-4 lg:self-end">
+        <div className="contents md:col-start-3 md:row-start-2 md:flex md:flex-col md:gap-4 md:self-end">
           {otherTeams.map((team) => (
             <div key={team.id} className="flex flex-col gap-3">
               <TeamPodium team={team} size={wide ? 'hero' : 'compact'} />
@@ -76,16 +76,16 @@ export function LobbyPage({
             </div>
           ))}
         </div>
-        <div className="contents lg:col-span-2 lg:col-start-1 lg:row-start-3 lg:block">
+        <div className="contents md:col-span-2 md:col-start-1 md:row-start-3 md:block">
           <Playlist room={room} />
         </div>
-        <div className="contents lg:col-start-3 lg:row-start-3 lg:flex lg:flex-col lg:gap-4">
+        <div className="contents md:col-start-3 md:row-start-3 md:flex md:flex-col md:gap-4">
           {viewerIsAdmin && (
             <RoomSettingsMenu room={room} controls={settingsControls} problem={problem} />
           )}
           {viewerIsAdmin && <Button onClick={onStartMatch}>Abend starten</Button>}
           {problem && <Problem>{problem}</Problem>}
-          <Button variant="secondary" className="mt-auto lg:mt-0" onClick={onLeave}>
+          <Button variant="secondary" className="mt-auto md:mt-0" onClick={onLeave}>
             Raum verlassen
           </Button>
         </div>

@@ -143,6 +143,8 @@ test('the main screen shows twelve own fields side by side without scrolling', a
   await ben.getByRole('button', { name: /^Monster/ }).click()
   await anna.getByRole('button', { name: /^Monster/ }).click()
   await expect(screen.getByRole('img', { name: /^Feld von / })).toHaveCount(12)
+  // A monster crosses a field in a few seconds, so look for it before the slower checks below.
+  await expect(screen.getByTestId('field-player:Anna').getByTestId('monster')).toHaveCount(1)
   for (const name of names) {
     await expect(screen.getByTestId(`field-player:${name}`)).toBeInViewport({ ratio: 1 })
   }
@@ -154,7 +156,6 @@ test('the main screen shows twelve own fields side by side without scrolling', a
     across: document.documentElement.scrollWidth - document.documentElement.clientWidth,
   }))
   expect(overflow).toEqual({ down: 0, across: 0 })
-  await expect(screen.getByTestId('field-player:Anna').getByTestId('monster')).toHaveCount(1)
   await shot(screen, 'tv-twelve-fields')
   await shot(ben, 'phone-own-field')
 })

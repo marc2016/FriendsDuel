@@ -28,5 +28,6 @@ Beide Modi sind dasselbe Spiel im selben Raum. Ein Hauptbildschirm kommt dazu, w
 | Heiße Kartoffel (#106)     | alle Figuren in einer Reihe, die Kartoffel im Flug und der Puff | der Tippknopf zum Abkühlen und je Gegner ein Wurfknopf, die Reihe klein                |
 | Stapelturm (#107)          | beide Türme groß mit pendelnden Steinen, wer am Zug ist         | der eigene Turm groß, der andere klein und der Knopf „Fallen lassen“                   |
 | Farbfolge (#108)           | die vier Felder groß mit Leuchten und Ton                       | die vier Felder als Knöpfe zum Nachtippen, auf Wunsch mit Mitleuchten                  |
+| Blind-Stoppuhr (#109)      | Ziel, Countdown und Uhr groß, danach die Rangliste              | Ziel, Uhr und der große STOPP-Knopf, danach die Rangliste                              |
 
 Lässt sich ein Modus für ein Spiel nicht sinnvoll umsetzen, steht im Proposal, welcher fehlt und warum.

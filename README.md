@@ -6,7 +6,7 @@
 
 ## Was FriendsDuel kann
 
-- **Sechzehn Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich?, Zeichnen & Raten, Stadt, Land, Fluss, Tabu, Bluff-Quiz, Bildzoom, Reaktionsrunde, Tipp-Rennen, Heiße Kartoffel, Stapelturm, Farbfolge und Turmverteidigung, dazu Filmplakate, wenn ein TMDB-Schlüssel eingerichtet ist, und das Musikquiz, wenn der Hauptadmin es einschaltet.
+- **Siebzehn Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich?, Zeichnen & Raten, Stadt, Land, Fluss, Tabu, Bluff-Quiz, Bildzoom, Reaktionsrunde, Tipp-Rennen, Heiße Kartoffel, Stapelturm, Farbfolge, Blind-Stoppuhr und Turmverteidigung, dazu Filmplakate, wenn ein TMDB-Schlüssel eingerichtet ist, und das Musikquiz, wenn der Hauptadmin es einschaltet.
 - **Tausende Inhalte dabei:** 400 Umfragen, 586 Mehrheitsfragen, 806 Schätzfragen, 461 Wortpaare, 1.030 Begriffe, 663 Zeichenbegriffe, 3.369 Antworten für Stadt, Land, Fluss, 1.293 Tabu-Karten, 432 Bluff-Fragen, 558 Bilder und 683 Lieder fürs Musikquiz, auf Deutsch und geprüft. Noch nie gestellte Fragen kommen zuerst dran.
 - **Am Tisch oder online:** Ein Fernseher zeigt das Spiel groß, die Handys sind Buzzer und Eingabe. Oder jeder spielt an seinem eigenen Gerät.
 - **Ein Abend nach Wunsch:** Der Raum-Admin stellt eine Playlist aus Runden zusammen, jede mit eigenen Einstellungen und einem Punkte-Multiplikator von ×1 bis ×5.
@@ -307,6 +307,22 @@ Alle warten auf das Signal. Wer nach „JETZT!“ als Erster drückt, holt seine
   <img src="docs/screenshots/phone-reaktion-warten.png" alt="Handy bei der Reaktionsrunde: der große Knopf zeigt Warten" width="250">
   <img src="docs/screenshots/phone-reaktion-jetzt.png" alt="Handy beim Signal: der Knopf wird gelb und zeigt JETZT!" width="250">
   <img src="docs/screenshots/phone-reaktion-rangliste.png" alt="Handy nach dem Durchgang: Rangliste mit allen Zeiten" width="250">
+</p>
+
+### Blind-Stoppuhr
+
+Eine Uhr läuft los, und alle drücken STOPP, wenn sie glauben, dass genau 10 Sekunden um sind. Der Haken: Nach 3 Sekunden wird die Uhr blind.
+
+- Wer am nächsten am Ziel ist, holt seinem Team die Punkte. Zu früh zählt wie zu spät.
+- Gemessen wird auf dem eigenen Handy, eine langsame Verbindung kostet also nichts.
+- Wer mag, stellt ein wechselndes Ziel von 7, 10 oder 15 Sekunden ein.
+
+![Blind-Stoppuhr auf dem Fernseher: Ziel 10,00 s, die Uhr steht bei 0,28](docs/screenshots/blind-stopwatch/tv-blind-stopwatch.png)
+
+![Auflösung auf dem Fernseher: Anna war mit 8,29 s am nächsten dran](docs/screenshots/blind-stopwatch/tv-blind-stopwatch-result.png)
+
+<p>
+  <img src="docs/screenshots/blind-stopwatch/phone-blind-stopwatch.png" alt="Handy im blinden Teil: ??,?? und der große rote STOPP-Knopf" width="250">
 </p>
 
 ### Farbfolge

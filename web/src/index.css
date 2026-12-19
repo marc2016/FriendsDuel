@@ -1117,6 +1117,8 @@
   box-shadow: 0 0 0 3px var(--glass);
 }
 
+/* Only sideways: the glass shadow already frames the text above and below, and more height would
+   make the game pages on a laptop scroll. */
 [data-look='pixel'] .match-round > * {
-  padding: 0.25rem 0.5rem;
+  padding-inline: 0.5rem;
 }

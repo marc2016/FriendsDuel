@@ -61,6 +61,7 @@
     alternate;
 
   --animate-logo-float: logo-float 2.6s steps(3, jump-none) infinite alternate;
+  --animate-soft-float: soft-float 3s ease-in-out infinite alternate;
   --animate-star-twinkle: star-twinkle 3.2s step-end infinite;
   --animate-spotlight-sweep: spotlight-sweep 9s ease-in-out infinite alternate;
   --animate-ray-turn: ray-turn 90s linear infinite;
@@ -85,6 +86,16 @@
     }
     100% {
       transform: translateY(-1.47%);
+    }
+  }
+
+  /* The crest of Trickfilm floats smoothly, as if on a breath of air. */
+  @keyframes soft-float {
+    0% {
+      transform: translateY(1.5%);
+    }
+    100% {
+      transform: translateY(-1.5%);
     }
   }
 

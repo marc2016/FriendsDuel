@@ -1,11 +1,14 @@
+import { useId } from 'react'
 import { Button } from '@/components/ui/button'
 import { AvatarFigure } from '@/avatar/AvatarFigure'
 import { GRID_HEIGHT, GRID_WIDTH } from '@/avatar/pixel/grid'
 import type { GreetingView, TeamView } from '@/generated/messages'
-import { PixelBackdrop } from '@/looks/PixelBackdrop'
+import { LOOKS } from '@/looks/looks'
 import { arrivalsIn } from '@/looks/redCarpet/introTimeline'
 import { greetingSentence } from './greetings'
 import { hostFigure } from './hostFigure'
+import { SoftFigureFilters, SoftLayers } from '@/avatar/SoftFigure'
+import { useLook } from '@/looks/lookContext'
 
 type GreetingSceneProps = {
   greeting: GreetingView
@@ -23,13 +26,14 @@ export function GreetingScene({
   viewerNickname,
   onWave,
 }: GreetingSceneProps) {
+  const { Backdrop } = LOOKS[useLook()]
   const guest = arrivalsIn(teams).find(({ nickname }) => nickname === greeting.nickname)
   if (!guest) {
     return null
   }
   return (
     <div data-testid="greeting-scene" className="greeting-scene">
-      <PixelBackdrop />
+      <Backdrop />
       {viewerNickname !== undefined && (
         <PlayerPanel greeted={guest.nickname} viewerNickname={viewerNickname} onWave={onWave} />
       )}
@@ -86,6 +90,8 @@ function PlayerPanel({
 }
 
 function HostFigure() {
+  const soft = useLook() === 'animated'
+  const id = useId().replaceAll(':', '')
   return (
     <svg
       role="img"
@@ -93,16 +99,23 @@ function HostFigure() {
       className="pixel-figure"
       viewBox={`0 0 ${GRID_WIDTH} ${GRID_HEIGHT}`}
       preserveAspectRatio="xMidYMax meet"
-      shapeRendering="crispEdges"
+      shapeRendering={soft ? 'geometricPrecision' : 'crispEdges'}
       style={{ filter: 'var(--figure-light)' }}
     >
-      {hostFigure().map(({ testId, runs }) => (
-        <g key={testId} data-testid={testId}>
-          {runs.map(({ x, y, width, height, fill }) => (
-            <rect key={`${x},${y}`} x={x} y={y} width={width} height={height} fill={fill} />
-          ))}
-        </g>
-      ))}
+      {soft ? (
+        <>
+          <SoftFigureFilters id={id} />
+          <SoftLayers layers={hostFigure()} id={id} />
+        </>
+      ) : (
+        hostFigure().map(({ testId, runs }) => (
+          <g key={testId} data-testid={testId}>
+            {runs.map(({ x, y, width, height, fill }) => (
+              <rect key={`${x},${y}`} x={x} y={y} width={width} height={height} fill={fill} />
+            ))}
+          </g>
+        ))
+      )}
     </svg>
   )
 }

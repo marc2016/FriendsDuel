@@ -547,7 +547,7 @@ function Settings({
             role="switch"
             aria-checked={siteSettings.thinkingBotsEnabled}
             aria-labelledby={thinkingBotsId}
-            variant="outline"
+            variant="secondary"
             disabled={!siteSettings.languageModelUrl && !siteSettings.thinkingBotsEnabled}
             onClick={() => onSwitchThinkingBots(!siteSettings.thinkingBotsEnabled)}
           >
@@ -697,7 +697,7 @@ function LanguageModelForm({
         {siteSettings.languageModelUrl && (
           <Button
             type="button"
-            variant="outline"
+            variant="danger"
             aria-label="Sprachmodell entfernen"
             disabled={!connected}
             onClick={onRemove}

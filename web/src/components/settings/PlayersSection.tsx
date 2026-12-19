@@ -138,7 +138,7 @@ function AddBot({ room, onAddBot }: { room: RoomView; onAddBot: PlayerControls['
               <Button
                 key={each.level}
                 size="sm"
-                variant={level === each.level ? 'default' : 'outline'}
+                variant={level === each.level ? 'default' : 'secondary'}
                 aria-pressed={level === each.level}
                 aria-label={`KI ${each.name}`}
                 title={each.hint}

@@ -121,6 +121,9 @@ test('when the room admin corrects a score in the settings menu, players and tel
   await addTestRound(anna, 10)
   await anna.getByRole('button', { name: 'Abend starten' }).click()
   await expect(ben.getByRole('button', { name: 'Buzzer' })).toBeVisible()
+  // Paused, so that the short test round does not end and close the menu while it opens.
+  await anna.getByRole('button', { name: 'Anhalten' }).click()
+  await expect(anna.getByRole('button', { name: 'Fortsetzen' })).toBeVisible()
 
   const menu = await openSettings(anna, 'Punkte')
   await menu.getByLabel('Team').selectOption({ label: 'Rot' })

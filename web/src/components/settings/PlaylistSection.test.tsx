@@ -27,6 +27,7 @@ const guessingRound = {
   lineup: 'EVERYONE' as const,
   minutes: 5,
   botsCanPlay: false,
+  thinkingBotsCanPlay: false,
 }
 
 const lobbyWithPlaylist: RoomView = {
@@ -42,6 +43,7 @@ const lobbyWithPlaylist: RoomView = {
   roundTypes: [
     {
       botsCanPlay: false,
+      thinkingBotsCanPlay: false,
       id: 'testRound',
       name: 'Testrunde',
       defaultSettings: { points: 10 },
@@ -282,6 +284,7 @@ describe('PlaylistSection', () => {
         roundTypes: [
           {
             botsCanPlay: false,
+            thinkingBotsCanPlay: false,
             id: 'quizRound',
             name: 'Quizrunde',
             defaultSettings: {},

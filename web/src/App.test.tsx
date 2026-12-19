@@ -244,6 +244,7 @@ const TEST_ROUND_OFFERED = [
     lineup: 'EVERYONE' as const,
     minutes: 5,
     botsCanPlay: false,
+    thinkingBotsCanPlay: false,
   },
 ]
 
@@ -1332,6 +1333,7 @@ describe('App', () => {
         roundTypes: [
           {
             botsCanPlay: false,
+            thinkingBotsCanPlay: false,
             id: 'testRound',
             name: 'Testrunde',
             defaultSettings: { points: 10 },
@@ -2175,6 +2177,10 @@ describe('App', () => {
         tmdbApiKeySet: false,
         testRoundEnabled: false,
         musicQuizEnabled: false,
+        languageModelUrl: null,
+        languageModelName: null,
+        languageModelKeySet: false,
+        thinkingBotsEnabled: false,
       }),
     )
 
@@ -2186,6 +2192,10 @@ describe('App', () => {
         tmdbApiKeySet: false,
         testRoundEnabled: true,
         musicQuizEnabled: false,
+        languageModelUrl: null,
+        languageModelName: null,
+        languageModelKeySet: false,
+        thinkingBotsEnabled: false,
       }),
     )
 
@@ -2203,6 +2213,10 @@ describe('App', () => {
         tmdbApiKeySet: false,
         testRoundEnabled: false,
         musicQuizEnabled: false,
+        languageModelUrl: null,
+        languageModelName: null,
+        languageModelKeySet: false,
+        thinkingBotsEnabled: false,
       }),
     )
 
@@ -2218,6 +2232,10 @@ describe('App', () => {
         tmdbApiKeySet: true,
         testRoundEnabled: false,
         musicQuizEnabled: false,
+        languageModelUrl: null,
+        languageModelName: null,
+        languageModelKeySet: false,
+        thinkingBotsEnabled: false,
       }),
     )
     expect(screen.getByRole('region', { name: 'Einstellungen' })).toHaveTextContent(
@@ -2394,6 +2412,10 @@ describe('App', () => {
         tmdbApiKeySet: false,
         testRoundEnabled: false,
         musicQuizEnabled: false,
+        languageModelUrl: null,
+        languageModelName: null,
+        languageModelKeySet: false,
+        thinkingBotsEnabled: false,
       }),
     )
     await user.type(screen.getByLabelText('TMDB-API-Schlüssel'), '0123456789abcdef')

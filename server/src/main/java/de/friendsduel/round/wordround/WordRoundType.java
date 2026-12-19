@@ -1,8 +1,11 @@
 package de.friendsduel.round.wordround;
 
+import de.friendsduel.room.BotLevel;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Team;
+import de.friendsduel.round.BotMind;
+import de.friendsduel.round.BotMove;
 import de.friendsduel.round.Lineup;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEffect;
@@ -63,15 +66,27 @@ class WordRoundType implements RoundType<WordRoundSettings, WordRound> {
   private static final String STOPP = "stopp";
   private static final String YES = "ja";
   private static final String NO = "nein";
-  private static final String DONE = "fertig";
+  static final String DONE = "fertig";
   private static final String NOT_ALLOWED = "Das ist gerade nicht erlaubt.";
   private static final String KLASSIKER = "klassiker";
   private static final Set<String> CLASSICS = Set.of("slf-kl-stadt", "slf-kl-land", "slf-kl-fluss");
 
   private final WordCatalog catalog;
+  private final BotMind mind;
 
-  WordRoundType(WordCatalog catalog) {
+  WordRoundType(WordCatalog catalog, BotMind mind) {
     this.catalog = catalog;
+    this.mind = mind;
+  }
+
+  @Override
+  public boolean thinkingBotsCanPlay() {
+    return true;
+  }
+
+  @Override
+  public Optional<BotMove> botMove(WordRound state, Nickname bot, BotLevel level) {
+    return WordRoundBot.move(state, bot, level, mind);
   }
 
   @Override

@@ -49,8 +49,8 @@ final class PosterRoundBot {
     double from =
         switch (level) {
           case EASY -> 0.55;
-          case MEDIUM -> 0.3;
-          case HARD -> 0.12;
+          case MEDIUM, JOKER, BLUFFER -> 0.3;
+          case HARD, QUIZ_ACE -> 0.12;
         };
     double shareOfReveal = from + dice.fraction() * 0.35;
     long millis = Math.round(playing.settings().secondsUntilSharp() * 1000 * shareOfReveal);

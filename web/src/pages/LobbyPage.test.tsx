@@ -147,6 +147,7 @@ const roomWithPlaylist: RoomView = {
   roundTypes: [
     {
       botsCanPlay: false,
+      thinkingBotsCanPlay: false,
       id: 'testRound',
       name: 'Testrunde',
       defaultSettings: { points: 10 },
@@ -377,6 +378,7 @@ describe('LobbyPage', () => {
         roundTypes: [
           {
             botsCanPlay: false,
+            thinkingBotsCanPlay: false,
             id: 'quizRound',
             name: 'Quizrunde',
             defaultSettings: {},

@@ -541,6 +541,7 @@ describe('posterRound', () => {
           roundTypes: [
             {
               botsCanPlay: false,
+              thinkingBotsCanPlay: false,
               id: 'posterRound',
               name: 'Filmplakate',
               defaultSettings: DEFAULTS,

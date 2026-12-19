@@ -11,4 +11,9 @@ public interface RoundStarter {
   default boolean botsCanPlay(String roundTypeId) {
     return false;
   }
+
+  /** Whether thinking bots take part in rounds of this type, see {@link BotMind}. */
+  default boolean thinkingBotsCanPlay(String roundTypeId) {
+    return botsCanPlay(roundTypeId);
+  }
 }

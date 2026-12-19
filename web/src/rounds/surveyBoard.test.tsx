@@ -196,6 +196,7 @@ describe('surveyBoard', () => {
       roundTypes: [
         {
           botsCanPlay: false,
+          thinkingBotsCanPlay: false,
           id: 'surveyBoard',
           name: 'Umfragebrett',
           defaultSettings: defaults,

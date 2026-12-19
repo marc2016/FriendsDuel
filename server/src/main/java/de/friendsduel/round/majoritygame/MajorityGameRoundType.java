@@ -8,6 +8,7 @@ import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Team;
 import de.friendsduel.round.BotMove;
+import de.friendsduel.round.Lineup;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEffect;
 import de.friendsduel.round.RoundEffect.ForEveryone;
@@ -19,6 +20,7 @@ import de.friendsduel.round.RoundInput;
 import de.friendsduel.round.RoundStart;
 import de.friendsduel.round.RoundStep;
 import de.friendsduel.round.RoundType;
+import de.friendsduel.round.RoundTypePresentation;
 import de.friendsduel.round.TimeLimit;
 import de.friendsduel.round.Viewer;
 import de.friendsduel.round.majoritygame.MajorityGameChoices.MajorityGamePack;
@@ -42,6 +44,12 @@ import org.springframework.stereotype.Component;
 @Component
 class MajorityGameRoundType implements RoundType<MajorityGameSettings, MajorityGame> {
 
+  private static final RoundTypePresentation PRESENTATION =
+      new RoundTypePresentation(
+          "Zu einer offenen Frage schreibt jeder geheim eine kurze Antwort. Punkte gibt es nicht fürs Richtige, sondern dafür, so zu antworten wie die meisten.",
+          Lineup.EVERYONE,
+          5);
+
   private static final Duration REVEAL = Duration.ofSeconds(15);
   private static final int MAX_ANSWER_LENGTH = 40;
 
@@ -59,6 +67,11 @@ class MajorityGameRoundType implements RoundType<MajorityGameSettings, MajorityG
   @Override
   public String name() {
     return "Mehrheit gewinnt";
+  }
+
+  @Override
+  public RoundTypePresentation presentation() {
+    return PRESENTATION;
   }
 
   @Override

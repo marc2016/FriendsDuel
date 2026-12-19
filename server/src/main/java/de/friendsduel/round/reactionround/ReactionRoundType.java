@@ -5,6 +5,7 @@ import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Team;
 import de.friendsduel.round.BotMove;
+import de.friendsduel.round.Lineup;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEffect.ForEveryone;
 import de.friendsduel.round.RoundEvent;
@@ -16,6 +17,7 @@ import de.friendsduel.round.RoundInput;
 import de.friendsduel.round.RoundStart;
 import de.friendsduel.round.RoundStep;
 import de.friendsduel.round.RoundType;
+import de.friendsduel.round.RoundTypePresentation;
 import de.friendsduel.round.TimeLimit;
 import de.friendsduel.round.Viewer;
 import de.friendsduel.round.reactionround.HeatResult.Ranked;
@@ -41,6 +43,12 @@ import org.springframework.stereotype.Component;
 @Component
 class ReactionRoundType implements RoundType<ReactionRoundSettings, ReactionRound> {
 
+  private static final RoundTypePresentation PRESENTATION =
+      new RoundTypePresentation(
+          "Alle warten auf das Signal. Wer danach als Erster drückt, gewinnt den Punkt. Wer zu früh drückt, setzt diesen Durchgang aus.",
+          Lineup.EVERYONE,
+          5);
+
   /** The 3 seconds to react plus 2 seconds for a press over a slow connection. */
   static final Duration TIME_TO_REPORT = Duration.ofSeconds(5);
 
@@ -52,6 +60,11 @@ class ReactionRoundType implements RoundType<ReactionRoundSettings, ReactionRoun
   @Override
   public String id() {
     return "reactionRound";
+  }
+
+  @Override
+  public RoundTypePresentation presentation() {
+    return PRESENTATION;
   }
 
   @Override

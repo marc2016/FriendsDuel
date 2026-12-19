@@ -7,12 +7,14 @@ import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Team;
 import de.friendsduel.round.BotMove;
+import de.friendsduel.round.Lineup;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEvent;
 import de.friendsduel.round.RoundInput;
 import de.friendsduel.round.RoundStart;
 import de.friendsduel.round.RoundStep;
 import de.friendsduel.round.RoundType;
+import de.friendsduel.round.RoundTypePresentation;
 import de.friendsduel.round.TimeLimit;
 import de.friendsduel.round.Viewer;
 import de.friendsduel.round.surveyboard.SurveyBoardChoices.SurveyBoardCategory;
@@ -28,6 +30,12 @@ import org.springframework.stereotype.Component;
 
 @Component
 class SurveyBoardRoundType implements RoundType<SurveyBoardSettings, SurveyBoard> {
+
+  private static final RoundTypePresentation PRESENTATION =
+      new RoundTypePresentation(
+          "Gesucht sind die häufigsten Antworten einer Umfrage. Wer das Duell am Buzzer gewinnt, deckt mit seinem Team das Brett auf, nach drei Fehlern darf das andere Team klauen.",
+          Lineup.TEAM_VS_TEAM,
+          10);
 
   private static final Duration CATEGORIES_STAY_FRESH = Duration.ofMinutes(1);
   private static final int MAX_ANSWER_LENGTH = 80;
@@ -52,6 +60,11 @@ class SurveyBoardRoundType implements RoundType<SurveyBoardSettings, SurveyBoard
   @Override
   public String name() {
     return "Umfragebrett";
+  }
+
+  @Override
+  public RoundTypePresentation presentation() {
+    return PRESENTATION;
   }
 
   @Override

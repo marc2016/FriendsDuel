@@ -8,6 +8,7 @@ import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Team;
 import de.friendsduel.round.BotMove;
+import de.friendsduel.round.Lineup;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEffect;
 import de.friendsduel.round.RoundEffect.ForEveryone;
@@ -20,6 +21,7 @@ import de.friendsduel.round.RoundInput;
 import de.friendsduel.round.RoundStart;
 import de.friendsduel.round.RoundStep;
 import de.friendsduel.round.RoundType;
+import de.friendsduel.round.RoundTypePresentation;
 import de.friendsduel.round.TimeLimit;
 import de.friendsduel.round.Viewer;
 import de.friendsduel.round.picturezoom.PictureAnswerMatcher.Match;
@@ -59,6 +61,12 @@ import org.springframework.stereotype.Component;
 @Component
 class PictureZoomRoundType implements RoundType<PictureZoomSettings, PictureZoom> {
 
+  private static final RoundTypePresentation PRESENTATION =
+      new RoundTypePresentation(
+          "Ein Bild zeigt erst nur einen winzigen Ausschnitt und zoomt dann langsam heraus. Wer es erkennt, buzzert und nennt es. Je früher, desto mehr Punkte.",
+          Lineup.EVERYONE,
+          8);
+
   static final Duration COUNTDOWN = Duration.ofSeconds(3);
   static final Duration OVERTIME = Duration.ofSeconds(10);
   static final Duration TIME_TO_ANSWER = Duration.ofSeconds(20);
@@ -97,6 +105,11 @@ class PictureZoomRoundType implements RoundType<PictureZoomSettings, PictureZoom
   @Override
   public String id() {
     return "pictureZoom";
+  }
+
+  @Override
+  public RoundTypePresentation presentation() {
+    return PRESENTATION;
   }
 
   @Override

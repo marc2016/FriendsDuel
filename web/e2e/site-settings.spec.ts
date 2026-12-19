@@ -34,9 +34,9 @@ test('the test round switched on in the admin area appears in an open lobby with
   const siteAdmin = await phone(browser)
   const testRound = await testRoundSwitchOf(siteAdmin)
   await openRoom(anna, 'Anna', 'Rot')
-  const offeredTestRound = (await openSettings(anna, 'Playlist'))
-    .getByLabel('Rundentyp')
-    .locator('option', { hasText: 'Testrunde' })
+  const offeredTestRound = (await openSettings(anna, 'Playlist')).getByRole('button', {
+    name: 'Testrunde hinzufügen',
+  })
   await expect(offeredTestRound).toHaveCount(0)
 
   await testRound.click()

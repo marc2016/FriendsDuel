@@ -1,5 +1,5 @@
 import { useState, type CSSProperties } from 'react'
-import { pixelStagePictures } from '@/looks/pixelStage'
+import { pixelStagePictures } from '@/looks/tvStudio'
 
 let pictures: ReturnType<typeof pixelStagePictures> | undefined
 

@@ -51,8 +51,7 @@ async function closeSettings(page) {
 }
 async function addRound(page, label) {
   const menu = await openSettings(page, 'Playlist')
-  await menu.getByLabel('Rundentyp').selectOption({ label })
-  await menu.getByRole('button', { name: 'Zur Playlist hinzufügen' }).click()
+  await menu.getByRole('button', { name: `${label} hinzufügen` }).click()
   await sleep(300)
   return menu
 }

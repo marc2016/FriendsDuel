@@ -5,9 +5,6 @@ import de.friendsduel.round.BotQuestion;
 import de.friendsduel.round.BotThoughtArrived;
 import de.friendsduel.siteadmin.LanguageModel;
 import de.friendsduel.siteadmin.SiteSettings;
-import java.net.http.HttpClient;
-import java.net.http.HttpRequest;
-import java.net.http.HttpResponse;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.LocalDate;
@@ -17,19 +14,28 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.ai.chat.messages.SystemMessage;
+import org.springframework.ai.chat.messages.UserMessage;
+import org.springframework.ai.chat.model.ChatModel;
+import org.springframework.ai.chat.model.ChatResponse;
+import org.springframework.ai.chat.model.Generation;
+import org.springframework.ai.chat.prompt.Prompt;
+import org.springframework.ai.openai.OpenAiChatModel;
+import org.springframework.ai.openai.OpenAiChatOptions;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Component;
-import tools.jackson.databind.JsonNode;
-import tools.jackson.databind.json.JsonMapper;
 
 /**
- * Asks an OpenAI-compatible endpoint, set up by the site admin, for the thoughts of thinking bots.
- * Every question goes out once; its reply is kept, so that a round type gets the same reply each
- * time it asks. The bot sees only what its question says: the round type puts into it what the bot
- * may know and no data of the players except their display names.
+ * Asks an OpenAI-compatible endpoint, set up by the site admin, through Spring AI for the thoughts
+ * of thinking bots. Every question goes out once; its reply is kept, so that a round type gets the
+ * same reply each time it asks. The bot sees only what its question says: the round type puts into
+ * it what the bot may know and no data of the players except their display names.
  */
 @Component
 class LanguageModelBotMind implements BotMind {
@@ -37,6 +43,9 @@ class LanguageModelBotMind implements BotMind {
   private static final Logger LOG = LoggerFactory.getLogger(LanguageModelBotMind.class);
   private static final int KEPT_REPLIES = 2000;
   private static final Duration TIMEOUT = Duration.ofSeconds(15);
+
+  /** Endpoints such as a local Ollama need no key, but the client wants one. */
+  static final String NO_KEY = "no-key";
 
   static final String HOUSE_RULES =
       """
@@ -50,10 +59,11 @@ class LanguageModelBotMind implements BotMind {
 
   private final SiteSettings settings;
   private final ApplicationEventPublisher events;
-  private final JsonMapper json;
   private final Clock clock;
   private final int dailyRequests;
-  private final HttpClient http;
+  private final ExecutorService asking = Executors.newVirtualThreadPerTaskExecutor();
+  private @Nullable ChatModel chatModel;
+  private @Nullable LanguageModel chatModelFor;
   private final Map<String, CompletableFuture<Optional<String>>> replies =
       new LinkedHashMap<>(16, 0.75f, true) {
         @Override
@@ -68,15 +78,12 @@ class LanguageModelBotMind implements BotMind {
   LanguageModelBotMind(
       SiteSettings settings,
       ApplicationEventPublisher events,
-      JsonMapper json,
       Clock clock,
       @Value("${friendsduel.thinking-bots.daily-requests:1000}") int dailyRequests) {
     this.settings = settings;
     this.events = events;
-    this.json = json;
     this.clock = clock;
     this.dailyRequests = dailyRequests;
-    this.http = HttpClient.newBuilder().connectTimeout(TIMEOUT).build();
     this.day = today();
   }
 
@@ -121,16 +128,14 @@ class LanguageModelBotMind implements BotMind {
   }
 
   private CompletableFuture<Optional<String>> ask(LanguageModel model, BotQuestion question) {
-    HttpRequest.Builder request =
-        HttpRequest.newBuilder(model.completions())
-            .timeout(TIMEOUT)
-            .header("Content-Type", "application/json")
-            .POST(HttpRequest.BodyPublishers.ofString(body(model, question)));
-    if (!model.apiKey().isEmpty()) {
-      request.header("Authorization", "Bearer " + model.apiKey());
-    }
-    return http.sendAsync(request.build(), HttpResponse.BodyHandlers.ofString())
-        .thenApply(this::replyIn)
+    ChatModel chat = chatModelFor(model);
+    Prompt prompt =
+        new Prompt(
+            List.of(
+                new SystemMessage(HOUSE_RULES + "\n" + question.level().personality()),
+                new UserMessage(
+                    String.join("\n\n", question.game(), question.situation(), question.task()))));
+    return CompletableFuture.supplyAsync(() -> replyIn(chat.call(prompt)), asking)
         .exceptionally(failure -> {
           LOG.warn("The language model for thinking bots did not answer: {}", failure.toString());
           return Optional.empty();
@@ -141,29 +146,33 @@ class LanguageModelBotMind implements BotMind {
         });
   }
 
-  private String body(LanguageModel model, BotQuestion question) {
-    String system = HOUSE_RULES + "\n" + question.level().personality();
-    String user = String.join("\n\n", question.game(), question.situation(), question.task());
-    return json.writeValueAsString(
-        Map.of(
-            "model",
-            model.model(),
-            "temperature",
-            0.8,
-            "max_tokens",
-            300,
-            "messages",
-            List.of(
-                Map.of("role", "system", "content", system),
-                Map.of("role", "user", "content", user))));
+  /**
+   * The chat model is built from the site settings when they change, not from properties at start,
+   * so that the site admin can switch address, model and key while the server runs.
+   */
+  private synchronized ChatModel chatModelFor(LanguageModel model) {
+    if (chatModel == null || !model.equals(chatModelFor)) {
+      chatModel =
+          OpenAiChatModel.builder()
+              .options(
+                  OpenAiChatOptions.builder()
+                      .baseUrl(model.url())
+                      .apiKey(model.apiKey().isEmpty() ? NO_KEY : model.apiKey())
+                      .model(model.model())
+                      .temperature(0.8)
+                      .maxTokens(300)
+                      .timeout(TIMEOUT)
+                      .maxRetries(0)
+                      .build())
+              .build();
+      chatModelFor = model;
+    }
+    return chatModel;
   }
 
-  private Optional<String> replyIn(HttpResponse<String> response) {
-    if (response.statusCode() / 100 != 2) {
-      LOG.warn("The language model for thinking bots answered with HTTP {}", response.statusCode());
-      return Optional.empty();
-    }
-    JsonNode content = json.readTree(response.body()).path("choices").path(0).path("message");
-    return ThoughtCheck.checked(content.path("content").asString(""));
+  private static Optional<String> replyIn(ChatResponse response) {
+    Generation result = response.getResult();
+    String text = result == null ? null : result.getOutput().getText();
+    return ThoughtCheck.checked(text == null ? "" : text);
   }
 }

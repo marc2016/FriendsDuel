@@ -21,7 +21,6 @@ import java.util.concurrent.atomic.AtomicReference;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
 
 class LanguageModelBotMindTest {
 
@@ -48,16 +47,14 @@ class LanguageModelBotMindTest {
               new String(exchange.getRequestBody().readAllBytes(), StandardCharsets.UTF_8));
           lastAuthorization.set(exchange.getRequestHeaders().getFirst("Authorization"));
           byte[] reply =
-              JsonMapper.builder()
-                  .build()
-                  .writeValueAsBytes(
-                      java.util.Map.of(
-                          "choices",
-                          List.of(
-                              java.util.Map.of(
-                                  "message",
-                                  java.util.Map.of(
-                                      "role", "assistant", "content", answer.get())))));
+              ("""
+              {"id":"chatcmpl-1","object":"chat.completion","created":1,"model":"kleines-modell",
+               "choices":[{"index":0,"finish_reason":"stop","logprobs":null,
+                 "message":{"role":"assistant","content":"%s","refusal":null}}]}
+              """
+                      .formatted(answer.get()))
+                  .getBytes(StandardCharsets.UTF_8);
+          exchange.getResponseHeaders().add("Content-Type", "application/json");
           exchange.sendResponseHeaders(status.get(), reply.length);
           exchange.getResponseBody().write(reply);
           exchange.close();
@@ -95,7 +92,6 @@ class LanguageModelBotMindTest {
     return new LanguageModelBotMind(
         settings,
         published::add,
-        JsonMapper.builder().build(),
         Clock.fixed(Instant.parse("2026-12-19T12:00:00Z"), ZoneOffset.UTC),
         dailyRequests);
   }
@@ -132,20 +128,20 @@ class LanguageModelBotMindTest {
     assertThat(requests).hasValue(1);
     assertThat(lastAuthorization.get()).isEqualTo("Bearer geheim");
     assertThat(lastBody.get())
-        .contains("\"model\":\"kleines-modell\"")
+        .containsPattern("\"model\"\\s*:\\s*\"kleines-modell\"")
         .contains("Stelle eine Frage.")
         .contains("Holocaust");
   }
 
   @Test
-  void withoutAKeyNoAuthorizationIsSent() {
+  void withoutAKeyAPlaceholderGoesOutForEndpointsThatNeedNone() {
     setUpModel("");
     LanguageModelBotMind mind = mind(10);
 
     mind.thought(QUESTION);
     waitUntil(() -> requests.get() == 1 && lastBody.get() != null);
 
-    assertThat(lastAuthorization.get()).isNull();
+    assertThat(lastAuthorization.get()).isEqualTo("Bearer " + LanguageModelBotMind.NO_KEY);
   }
 
   @Test

@@ -11,6 +11,7 @@ import {
   playersIn,
   playlistOf,
   watchOn,
+  startEvening,
 } from './lobby'
 
 test.afterEach(closeOpenDevices)
@@ -59,7 +60,7 @@ test('two phones without a main screen estimate a question in the number field, 
     /Schätzduell.*5 Fragen · alle Pakete · 30 s · 10 Punkte · Bonus 5/,
   ])
 
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
 
   for (const page of [anna, ben]) {
     await expect(page.getByText(/^Frage 1 von 5/)).toBeVisible()
@@ -96,7 +97,7 @@ test('two phones without a main screen estimate a question in the number field, 
 test('a rejected estimate stays in the number field with points', async ({ browser }) => {
   const { anna } = await twoPlayers(browser)
   await addEstimationDuel(anna)
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
 
   await estimate(anna, '1000000000000')
 
@@ -112,7 +113,7 @@ test('a main screen of 1920 × 1080 shows without scrolling first the question a
   await watchOn(screen, anna)
   await addEstimationDuel(anna)
 
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
 
   const roundView = screen.getByTestId('round-view')
   await expect(roundView.getByText(/^Frage 1 von 5/)).toBeVisible()

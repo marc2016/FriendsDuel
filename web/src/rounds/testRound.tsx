@@ -9,6 +9,7 @@ import type {
   SettingsFieldsProps,
   SpectatorViewProps,
 } from '@/rounds/roundTypes'
+import { ExampleClip } from '@/rounds/testRound/ExampleClip'
 
 function TestRoundSettingsFields({ settings, onChange, idPrefix }: SettingsFieldsProps) {
   const { points } = settings as TestRoundSettings
@@ -43,7 +44,7 @@ function TestRoundPhoneView({ content }: PhoneViewProps) {
   return <FirstBuzzer content={content} className="text-2xl font-extrabold" />
 }
 
-function TestRoundSpectatorView({ content }: SpectatorViewProps) {
+export function TestRoundSpectatorView({ content }: SpectatorViewProps) {
   return (
     <div className="flex h-full w-full items-center justify-center">
       <FirstBuzzer
@@ -59,4 +60,5 @@ export const testRound: RoundTypeBlocks = {
   SettingsFields: TestRoundSettingsFields,
   PhoneView: TestRoundPhoneView,
   SpectatorView: TestRoundSpectatorView,
+  ExampleClip,
 }

@@ -64,6 +64,10 @@ class PictureZoomRoundType implements RoundType<PictureZoomSettings, PictureZoom
   private static final RoundTypePresentation PRESENTATION =
       new RoundTypePresentation(
           "Ein Bild zeigt erst nur einen winzigen Ausschnitt und zoomt dann langsam heraus. Wer es erkennt, buzzert und nennt es. Je früher, desto mehr Punkte.",
+          List.of(
+              "Ein Bild zeigt erst nur einen winzigen Ausschnitt.",
+              "Langsam zoomt es heraus, und man erkennt immer mehr.",
+              "Wer es erkennt, buzzert und nennt es: Je früher, desto mehr Punkte."),
           Lineup.EVERYONE,
           8);
 

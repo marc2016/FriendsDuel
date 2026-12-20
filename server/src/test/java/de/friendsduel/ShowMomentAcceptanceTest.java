@@ -36,14 +36,21 @@ class ShowMomentAcceptanceTest {
   }
 
   @Test
-  void whenTheRoomAdminStartsTheEveningEveryPlayerAndScreenIsToldOnceThatTheFirstRoundStarts()
+  void onlyOnceEveryPlayerHasAcceptedTheCardOfTheFirstRoundIsEveryoneToldThatItStarts()
       throws Exception {
     try (var anna = BrowserConnection.open(port);
         var ben = BrowserConnection.open(port);
         var screen = BrowserConnection.open(port)) {
       lobbyOfAnnaInRedAndBenInBlueWatchedByAScreenWithTestRounds(2, anna, ben, screen);
-
       anna.startEvening();
+      for (var device : List.of(anna, ben, screen)) {
+        assertThat(device.nextMessage().get("type").asString()).isEqualTo("roomView");
+        device.expectNoFurtherMessage();
+      }
+      anna.acceptAnnouncement();
+      skipViews(1, anna, ben, screen);
+
+      ben.acceptAnnouncement();
 
       for (var device : List.of(anna, ben, screen)) {
         expectViewAndOnceTheStartOfRound(device, 1, 2);
@@ -62,13 +69,13 @@ class ShowMomentAcceptanceTest {
           lobbyOfAnnaInRedAndBenInBlueWatchedByAScreenWithTestRounds(2, anna, ben, screen);
       cleo.joinRoom(code, "Cleo", "BLUE");
       skipViews(1, anna, ben, screen);
-      anna.startEvening();
-      skipViews(1, ben);
+      anna.startEveningPastTheCard();
+      skipViews(2, ben);
       ben.buzz();
       skipViews(2, anna);
-      anna.declareReady();
+      anna.acceptAnnouncement();
       skipViews(2, ben);
-      ben.declareReady();
+      ben.acceptAnnouncement();
       skipEverythingSoFar(anna, ben, screen);
 
       cleo.loseConnection();
@@ -86,11 +93,11 @@ class ShowMomentAcceptanceTest {
         var ben = BrowserConnection.open(port);
         var screen = BrowserConnection.open(port)) {
       roundBreakOfAnnaInRedAndBenInBlueWatchedByAScreen(anna, ben, screen);
-      anna.declareReady();
+      anna.acceptAnnouncement();
       skipViews(1, ben);
       skipEverythingSoFar(anna, screen);
 
-      ben.declareReady();
+      ben.acceptAnnouncement();
 
       for (var device : List.of(anna, ben, screen)) {
         expectViewAndOnceTheStartOfRound(device, 2, 2);
@@ -122,8 +129,8 @@ class ShowMomentAcceptanceTest {
         var ben = BrowserConnection.open(port);
         var screen = BrowserConnection.open(port)) {
       lobbyOfAnnaInRedAndBenInBlueWatchedByAScreenWithTestRounds(1, anna, ben, screen);
-      anna.startEvening();
-      skipViews(1, ben);
+      anna.startEveningPastTheCard();
+      skipViews(2, ben);
       skipEverythingSoFar(anna, ben, screen);
 
       ben.buzz();
@@ -147,8 +154,8 @@ class ShowMomentAcceptanceTest {
         var ben = BrowserConnection.open(port);
         var screen = BrowserConnection.open(port)) {
       lobbyOfAnnaInRedAndBenInBlueWatchedByAScreenWithTestRounds(1, anna, ben, screen);
-      anna.startEvening();
-      skipViews(1, anna, ben, screen);
+      anna.startEveningPastTheCard();
+      skipViews(2, anna, ben, screen);
       skipEverythingSoFar(anna, ben, screen);
 
       time.advanceBy(TEST_ROUND_TIME_LIMIT);
@@ -169,8 +176,8 @@ class ShowMomentAcceptanceTest {
         var ben = BrowserConnection.open(port);
         var screen = BrowserConnection.open(port)) {
       lobbyOfAnnaInRedAndBenInBlueWatchedByAScreenWithTestRounds(1, anna, ben, screen);
-      anna.startEvening();
-      skipViews(1, anna, ben, screen);
+      anna.startEveningPastTheCard();
+      skipViews(2, anna, ben, screen);
       skipEverythingSoFar(anna, ben, screen);
 
       anna.pauseEvening();
@@ -190,8 +197,8 @@ class ShowMomentAcceptanceTest {
         var ben = BrowserConnection.open(port);
         var screen = BrowserConnection.open(port)) {
       lobbyOfAnnaInRedAndBenInBlueWatchedByAScreenWithTestRounds(1, anna, ben, screen);
-      anna.startEvening();
-      skipViews(1, anna, ben);
+      anna.startEveningPastTheCard();
+      skipViews(2, anna, ben);
       ben.loseConnection();
       skipEverythingSoFar(anna);
 
@@ -230,8 +237,8 @@ class ShowMomentAcceptanceTest {
   private static void roundBreakOfAnnaInRedAndBenInBlueWatchedByAScreen(
       BrowserConnection anna, BrowserConnection ben, BrowserConnection screen) throws Exception {
     lobbyOfAnnaInRedAndBenInBlueWatchedByAScreenWithTestRounds(2, anna, ben, screen);
-    anna.startEvening();
-    skipViews(1, ben);
+    anna.startEveningPastTheCard();
+    skipViews(2, ben);
     ben.buzz();
     skipViews(2, anna);
     skipEverythingSoFar(anna, ben, screen);

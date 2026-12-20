@@ -53,6 +53,10 @@ class TapRaceRoundType implements RoundType<TapRaceSettings, TapRace> {
   private static final RoundTypePresentation PRESENTATION =
       new RoundTypePresentation(
           "Tippe so schnell du kannst auf dein Handy: Jeder Tipp bringt deine Figur ein Stück näher ans Ziel. Wer zuerst bei 120 Tipps ist, gewinnt den Lauf.",
+          List.of(
+              "Alle stehen an der Startlinie, dann geht der Lauf los.",
+              "Tippe so schnell du kannst auf dein Handy.",
+              "Wer zuerst im Ziel ist, holt Punkte für sein Team."),
           Lineup.EVERYONE,
           2);
 

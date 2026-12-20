@@ -21,6 +21,7 @@ import { usePosterShowMoment } from '@/rounds/poster/posterEffects'
 import { PosterImage } from '@/rounds/poster/PosterImage'
 import { PosterStudio } from '@/rounds/poster/PosterStudio'
 import { TmdbAttribution } from '@/rounds/poster/TmdbAttribution'
+import { ExampleClip } from '@/rounds/posterRound/ExampleClip'
 import type {
   AvatarCue,
   PhoneViewProps,
@@ -395,6 +396,7 @@ export const posterRound: RoundTypeBlocks = {
   SettingsFields: PosterRoundSettingsFields,
   PhoneView: PosterRoundPhoneView,
   SpectatorView: PosterRoundSpectatorView,
+  ExampleClip,
   answerField: { placeholder: 'Titel eingeben', maxLength: 100 },
   avatarCues,
 }

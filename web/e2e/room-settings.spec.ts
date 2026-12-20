@@ -13,6 +13,7 @@ import {
   playlistOf,
   roomCode,
   settingsMenuOf,
+  startEvening,
 } from './lobby'
 
 test.afterEach(closeOpenDevices)
@@ -105,7 +106,7 @@ test('the room admin closes the room in the middle of a round, which ends the ev
   await joinRoom(ben, 'Ben', 'Blau')
   await expect(playersIn(anna, 'Blau')).toHaveText(['Ben'])
   await addTestRound(anna, 10)
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
   await expect(ben.getByRole('button', { name: 'Buzzer' })).toBeVisible()
   const menu = await openSettings(anna, 'Raum')
 

@@ -1,4 +1,5 @@
 import type { HotPotatoEffectUnion, HotPotatoSettings } from '@/generated/messages'
+import { ExampleClip } from '@/rounds/hotPotato/ExampleClip'
 import type { AvatarCue, RoundEffect, RoundTypeBlocks } from '@/rounds/roundTypes'
 import { HotPotatoPhoneView } from '@/rounds/hotPotato/HotPotatoPhoneView'
 import { HotPotatoSettingsFields } from '@/rounds/hotPotato/HotPotatoSettingsFields'
@@ -16,5 +17,6 @@ export const hotPotato: RoundTypeBlocks = {
   SettingsFields: HotPotatoSettingsFields,
   PhoneView: HotPotatoPhoneView,
   SpectatorView: HotPotatoSpectatorView,
+  ExampleClip,
   avatarCues,
 }

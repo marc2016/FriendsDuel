@@ -1252,6 +1252,173 @@
   padding-inline: 0.5rem;
 }
 
+/* The example of a game on its announcement: the real view in 16 : 9, untouchable, with the label
+   "Beispiel" on a flat plate in its corner, so nobody takes it for the running game. */
+.example-clip {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  container-type: size;
+}
+
+.example-clip > :not(figcaption) {
+  pointer-events: none;
+}
+
+.example-clip-label {
+  position: absolute;
+  top: 2cqmin;
+  left: 2cqmin;
+  z-index: 20;
+  padding: 0.3em 0.6em;
+  background-color: var(--ink);
+  color: var(--gold);
+  font-family: var(--font-arcade);
+  font-size: 3.6cqmin;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* The card of the next game in the round break, compact on a phone and large on the main screen,
+   where the show host stands beside it. All of its text sits on the flat plate of the card. */
+.announcement-card {
+  @apply frame;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 1rem;
+  border-color: var(--gold);
+  background-color: var(--panel);
+  box-shadow: var(--panel-shadow);
+  color: var(--card-foreground);
+}
+
+.announcement-card-kicker {
+  font-family: var(--font-arcade);
+  font-size: 0.75em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.announcement-card-name {
+  font-family: var(--font-display);
+  font-size: 2em;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+}
+
+.announcement-card-body,
+.announcement-card-example {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.announcement-card-clip {
+  margin-top: 1.4em;
+  border: 3px solid var(--border);
+  background-color: var(--ink);
+}
+
+/* On the card the label "Beispiel" stands above the example like a tab, so it covers nothing of
+   the game; the clip path still cuts off whatever of the game would leave its frame. */
+.announcement-card-clip .example-clip {
+  overflow: visible;
+  clip-path: inset(calc(-1.5em - 3px) 0 0 0);
+}
+
+.announcement-card-clip .example-clip-label {
+  top: auto;
+  bottom: calc(100% + 3px);
+  left: -3px;
+  font-size: 0.75em;
+  line-height: 1.2;
+}
+
+.announcement-card-steps {
+  list-style: decimal inside;
+}
+
+.announcement-card-settings {
+  color: var(--muted-foreground);
+}
+
+.announcement-card-acceptances {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.announcement-card-acceptance {
+  padding: 0.1em 0.6em;
+  border: 3px solid var(--border);
+  background-color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.announcement-card-acceptance::before {
+  content: '… ' / '';
+}
+
+.announcement-card-acceptance[data-accepted='true'] {
+  border-color: var(--bot);
+  color: var(--bot);
+}
+
+.announcement-card-acceptance[data-accepted='true']::before {
+  content: '✓ ' / '';
+}
+
+@media (width >= theme(--breakpoint-lg)) {
+  .announcement-card[data-size='large'] {
+    gap: 1rem;
+    padding: 1.5rem 2rem;
+    font-size: clamp(1rem, 1.25vw, 2rem);
+  }
+
+  .announcement-card[data-size='large'] .announcement-card-name {
+    font-size: 3em;
+  }
+
+  .announcement-card[data-size='large'] .announcement-card-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+/* The show host announces the game in one sentence on a plate above the figure. */
+.host-announcement {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  width: clamp(8rem, 12vw, 16rem);
+  margin-inline: auto;
+}
+
+.host-announcement-bubble {
+  @apply frame;
+  padding: 0.5em 0.75em;
+  background-color: var(--ink);
+  color: var(--foreground);
+  font-size: clamp(1rem, 1.4vw, 2.25rem);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.host-announcement-figure {
+  width: 70%;
+}
+
 /* A yes or no in the settings: a checkbox drawn as a pixel switch, the knob left when off and
    right on green when on. */
 .pixel-switch {

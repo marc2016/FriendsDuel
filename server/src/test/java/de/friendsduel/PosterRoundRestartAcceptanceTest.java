@@ -53,7 +53,7 @@ class PosterRoundRestartAcceptanceTest {
       code = anna.openRoom("Anna");
       ben.joinRoom(code, "Ben", "BLUE");
       anna.addPlaylistEntry("posterRound", TWO_POSTERS_WITHOUT_HELP);
-      anna.startEvening();
+      anna.startEveningPastTheCard();
       anna.nextViewOfARound();
       anna.buzz();
       anna.nextViewOfARound();

@@ -51,6 +51,10 @@ class StackingTowerRoundType implements RoundType<StackingTowerSettings, Stackin
   private static final RoundTypePresentation PRESENTATION =
       new RoundTypePresentation(
           "Ein Stein pendelt über dem Turm, ein Tipp lässt ihn fallen. Was übersteht, wird abgeschnitten. Der höhere Turm gewinnt.",
+          List.of(
+              "Ein Stein pendelt über deinem Turm.",
+              "Tippe, um ihn fallen zu lassen. Was übersteht, fällt weg.",
+              "Das Team mit dem höheren Turm gewinnt."),
           Lineup.EVERYONE,
           2);
 

@@ -3,6 +3,7 @@ import type { AvatarCue, RoundEffect, RoundTypeBlocks } from '@/rounds/roundType
 import { TabooPhoneView } from '@/rounds/taboo/TabooPhoneView'
 import { TabooSettingsFields } from '@/rounds/taboo/TabooSettingsFields'
 import { TabooSpectatorView } from '@/rounds/taboo/TabooSpectatorView'
+import { ExampleClip } from '@/rounds/taboo/ExampleClip'
 
 export function summary({
   turnsPerTeam,
@@ -38,5 +39,6 @@ export const taboo: RoundTypeBlocks = {
   PhoneView: TabooPhoneView,
   answerField: { placeholder: 'Dein Tipp', maxLength: 60 },
   SpectatorView: TabooSpectatorView,
+  ExampleClip,
   avatarCues,
 }

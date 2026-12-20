@@ -11,6 +11,7 @@ import {
   playersIn,
   scoreboardOf,
   showSettingsSection,
+  startEvening,
   watchOn,
 } from './lobby'
 
@@ -60,7 +61,7 @@ test('the holder cools the potato down and throws it, and the other team gets th
   await expect(playersIn(anna, 'Blau')).toHaveText(['Carla'])
   await watchOn(screen, anna)
   await addHotPotato(anna, 1)
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
 
   const row = screen.getByRole('list', { name: 'Spieler' })
   await expect(row.getByRole('listitem')).toHaveCount(2, { timeout: 15_000 })

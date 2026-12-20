@@ -9,6 +9,7 @@ import {
   phone,
   playersIn,
   roundStartBandOf,
+  startEvening,
 } from './lobby'
 
 test.afterEach(closeOpenDevices)
@@ -28,7 +29,7 @@ async function startEveningOf(game: string, anna: Page, ben: Page) {
   await menu.getByRole('button', { name: `${game} hinzufügen` }).click()
   await expect(menu.getByRole('listitem')).toHaveCount(1)
   await closeSettings(anna)
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
   await expect(anna.getByText('Runde 1 von 1', { exact: true })).toBeVisible()
   await expect(roundStartBandOf(anna)).toHaveCount(0, { timeout: 10_000 })
 }

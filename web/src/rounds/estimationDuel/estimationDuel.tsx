@@ -1,5 +1,6 @@
 import type { EstimationDuelEffectUnion, EstimationDuelSettings, Team } from '@/generated/messages'
 import type { AvatarCue, RoundEffect, RoundTypeBlocks } from '@/rounds/roundTypes'
+import { ExampleClip } from '@/rounds/estimationDuel/ExampleClip'
 import { EstimationDuelPhoneView } from '@/rounds/estimationDuel/EstimationDuelPhoneView'
 import { EstimationDuelSettingsFields } from '@/rounds/estimationDuel/EstimationDuelSettingsFields'
 import { EstimationDuelSpectatorView } from '@/rounds/estimationDuel/EstimationDuelSpectatorView'
@@ -38,5 +39,6 @@ export const estimationDuel: RoundTypeBlocks = {
   PhoneView: EstimationDuelPhoneView,
   answerField: { placeholder: 'Deine Schätzung', maxLength: 13, kind: 'number' },
   SpectatorView: EstimationDuelSpectatorView,
+  ExampleClip,
   avatarCues,
 }

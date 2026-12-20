@@ -50,6 +50,10 @@ class PixelSnakesRoundType implements RoundType<PixelSnakesSettings, PixelSnakes
           "Alle steuern gleichzeitig eine Pixel-Schlange auf einem Feld. Münzen machen länger, ein"
               + " Zusammenstoß lässt schrumpfen. Nach zwei Minuten gewinnt das Team mit den"
               + " längeren Schlangen.",
+          List.of(
+              "Steuere deine Schlange mit den Pfeilen auf dem Handy.",
+              "Sammle Münzen, dann wirst du länger.",
+              "Stößt du an, schrumpfst du. Die längeren Schlangen gewinnen."),
           Lineup.EVERYONE,
           3);
 

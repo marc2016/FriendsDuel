@@ -10,6 +10,7 @@ import {
   openSettings,
   playersIn,
   showSettingsSection,
+  startEvening,
   watchOn,
 } from './lobby'
 
@@ -49,7 +50,7 @@ test('both teams build at once, a dropped brick lands on the tower, and the high
   await expect(playersIn(anna, 'Blau')).toHaveText(['Carla'])
   await watchOn(screen, anna)
   await addStackingTower(anna, 30)
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
 
   const drop = anna.getByRole('button', { name: 'Fallen lassen' })
   await expect(drop).toBeEnabled({ timeout: 20_000 })

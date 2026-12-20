@@ -94,6 +94,10 @@ class RoundTypeContractAcceptanceTest {
         public RoundTypePresentation presentation() {
           return new RoundTypePresentation(
               "Eine Runde nur für Tests, in der die Plattform ihre Regeln zeigt.",
+              List.of(
+                  "Eine Runde nur für Tests beginnt.",
+                  "Jeder spielt nach ihren Regeln.",
+                  "Am Ende gibt es Punkte."),
               Lineup.EVERYONE,
               1);
         }
@@ -305,7 +309,7 @@ class RoundTypeContractAcceptanceTest {
     anna.addPlaylistEntry("secretRound", "{}");
     anna.nextMessage();
     ben.nextMessage();
-    anna.startEvening();
+    anna.startEveningPastTheCard();
     anna.nextMessageOfType("roundStarted");
     ben.nextMessageOfType("roundStarted");
     return code;

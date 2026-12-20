@@ -247,7 +247,7 @@ function PlayerAndSpectatorScreens({
                   {room.phase === 'ROUND_BREAK' && (
                     <RoundBreakPage
                       room={room}
-                      onDeclareReady={() => send({ type: 'declareReady' })}
+                      onAccept={() => send({ type: 'acceptAnnouncement' })}
                       onStartNextRound={() => send({ type: 'startNextRound' })}
                       interventions={interventions}
                       settingsControls={settingsControls}

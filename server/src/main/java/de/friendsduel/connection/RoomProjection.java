@@ -106,6 +106,7 @@ final class RoomProjection {
         roundType.id(),
         roundType.name(),
         presentation.description(),
+        presentation.steps(),
         presentation.lineup(),
         presentation.minutes(),
         roundTypes.defaultSettingsOf(roundType),
@@ -194,7 +195,7 @@ final class RoomProjection {
     if (!room.isInLead()) {
       return null;
     }
-    int position = room.match().positionOf(room.match().roundIndex());
+    int position = room.match().positionOf(room.match().roundIndex() + 1);
     PlaylistEntry entry = room.playlist().get(position);
     return new LeadView(
         room.leadStartedAt().orElseThrow().toEpochMilli(),
@@ -214,7 +215,7 @@ final class RoomProjection {
             .toList(),
         roundView(room, viewer, now),
         room.winner().orElse(null),
-        room.order() == EveningOrder.WHEEL
+        room.order() == EveningOrder.WHEEL && !room.upcomingIsRevealed(now)
             ? null
             : room.upcomingEntry()
                 .map(entry -> upcomingRoundView(room, entry, viewer, now))
@@ -273,10 +274,14 @@ final class RoomProjection {
         hidden);
   }
 
-  // While the next game of a surprise is still hidden, the round shows nothing of it.
-  private static RoundView roundView(Room room, Optional<Nickname> viewer, Instant now) {
+  // While the next game of a surprise is still hidden, the round shows nothing of it. Before the
+  // first round there is none to show.
+  private static @Nullable RoundView roundView(Room room, Optional<Nickname> viewer, Instant now) {
     Match match = room.match();
     Round<?> round = match.round();
+    if (round == null) {
+      return null;
+    }
     int position = match.positionOf(match.roundIndex());
     PlaylistEntry entry = room.playlist().get(position);
     boolean hidden = room.isHiddenFrom(position, viewer, now);

@@ -120,7 +120,7 @@ test('a surprise evening with the wheel keeps the games hidden from the others, 
   await anna.getByRole('button', { name: 'Abend starten' }).click()
   for (const page of [anna, ben, television]) {
     await expect(page.getByTestId('evening-lead')).toHaveAttribute('data-part', 'spin')
-    await expect(page.getByTestId('wheel')).toBeVisible()
+    await expect(page.getByTestId('evening-lead').getByTestId('wheel')).toBeVisible()
   }
   await screenshotWhenAsked(television, 'tv-wheel-spinning')
   await screenshotWhenAsked(ben, 'phone-wheel-spinning')
@@ -134,7 +134,8 @@ test('a surprise evening with the wheel keeps the games hidden from the others, 
   }
   await screenshotWhenAsked(television, 'tv-next-game')
   await screenshotWhenAsked(ben, 'phone-next-game')
-  await expect(ben.getByRole('button', { name: 'Buzzer' })).toBeVisible({ timeout: 8_000 })
+  await anna.getByRole('button', { name: 'Nächste Runde starten' }).click({ timeout: 8_000 })
+  await expect(ben.getByRole('button', { name: 'Buzzer' })).toBeVisible()
   await expect(ben.getByTestId('evening-lead')).toHaveCount(0)
 })
 

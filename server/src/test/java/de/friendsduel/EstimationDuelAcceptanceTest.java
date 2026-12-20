@@ -333,7 +333,7 @@ class EstimationDuelAcceptanceTest {
       viewWhere(anna, view -> !view.get("playlist").isEmpty());
       jdbc.sql("UPDATE estimation_questions SET enabled = false").update();
 
-      anna.startEvening();
+      anna.startEveningPastTheCard();
 
       JsonNode result = anna.nextViewIn("RESULT");
       assertThat(RoomViews.pointsOf(result, "RED")).isZero();
@@ -379,7 +379,7 @@ class EstimationDuelAcceptanceTest {
 
   private static void startEvening(BrowserConnection admin, BrowserConnection... others)
       throws Exception {
-    admin.startEvening();
+    admin.startEveningPastTheCard();
     admin.nextMessageOfType("roundStarted");
     for (var device : others) {
       device.nextMessageOfType("roundStarted");

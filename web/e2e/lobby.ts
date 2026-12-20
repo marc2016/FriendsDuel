@@ -315,3 +315,11 @@ export async function expectSignedInAs(page: Page, username: string) {
     `Angemeldet als ${username}`,
   )
 }
+
+/** Starts the evening and, as room admin, the first round at once without waiting on its card. */
+export async function startEvening(admin: Page) {
+  await admin.getByRole('button', { name: 'Abend starten' }).click()
+  const startFirstRound = admin.getByRole('button', { name: 'Nächste Runde starten' })
+  await startFirstRound.click()
+  await expect(startFirstRound).toHaveCount(0)
+}

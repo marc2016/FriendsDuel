@@ -27,6 +27,7 @@ import {
   SETTINGS_SECTIONS,
   showSettingsSection,
   watchOn,
+  startEvening,
 } from './lobby'
 import {
   cutTextsUnderFigures,
@@ -95,7 +96,7 @@ async function playEveningOfSurveyBoardAndPosters(
   }
   await checkIn('Lobby')
 
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
   await roundStartBandPlayed({ number: 1, count: 2 }, { Anna: anna, Ben: ben, Fernseher: screen })
   await anna.getByRole('button', { name: 'Buzzer' }).click()
   await anna.getByLabel('Antwort', { exact: true }).fill('Zzzz Quatsch')
@@ -210,7 +211,7 @@ async function playTwoRoundsCheckingTheTextsBelowTheFigures(
     })
   await checkIn('Lobby')
 
-  await annabell.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(annabell)
   // Only the screens must show the band: with a dozen phones open, a busy phone may draw the
   // two seconds of the band too late to be seen. The texts below the figures do not depend on it.
   await roundStartBandPlayed({ number: 1, count: 2 }, { Tablet: screens[0], Fernseher: screens[1] })
@@ -285,7 +286,7 @@ async function surveyBoardOnATablet(browser: Browser, look: Look, red: string[],
   await watchOn(screen, opener)
   await addSurveyBoard(opener, { questions: 1, boardSize: 3, stealEnabled: false })
   await expect(screen.locator('html')).toHaveAttribute('data-look', look.id)
-  await opener.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(opener)
   await roundStartBandPlayed({ number: 1, count: 1 }, { Fernseher: screen })
   return { screen, players }
 }

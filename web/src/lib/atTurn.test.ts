@@ -32,7 +32,7 @@ function roomInRound(round: Partial<RoundView> = {}, match: Partial<MatchView> =
       },
       winner: null,
       upcoming: null,
-      ready: [],
+      accepted: [],
       pause: null,
       roundSkipped: false,
       rounds: [],

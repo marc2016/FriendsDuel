@@ -245,7 +245,7 @@ class ReactionRoundAcceptanceTest {
       throws Exception {
     roomOfFour(anna, ben, carla, dirk);
     anna.addPlaylistEntry("reactionRound", settings);
-    anna.startEvening();
+    anna.startEveningPastTheCard();
     JsonNode waiting = viewWhere(anna, view -> "ROUND".equals(view.get("phase").asString()));
     for (var device : List.of(anna, ben, carla, dirk)) {
       device.nextMessageOfType("roundStarted");
@@ -276,7 +276,7 @@ class ReactionRoundAcceptanceTest {
 
   private static void startEvening(BrowserConnection admin, BrowserConnection... others)
       throws Exception {
-    admin.startEvening();
+    admin.startEveningPastTheCard();
     admin.nextMessageOfType("roundStarted");
     for (var device : others) {
       device.nextMessageOfType("roundStarted");

@@ -53,6 +53,10 @@ class BluffGameRoundType implements RoundType<BluffGameSettings, BluffGame> {
   private static final RoundTypePresentation PRESENTATION =
       new RoundTypePresentation(
           "Zu einer kniffligen Quizfrage erfindet jeder eine glaubhafte Antwort. Dann tippen alle auf die echte: Punkte gibt es fürs Finden der Wahrheit und für jeden, der auf den eigenen Bluff hereinfällt.",
+          List.of(
+              "Zu einer kniffligen Quizfrage erfindet jeder eine glaubhafte Antwort.",
+              "Dann tippen alle auf die Antwort, die sie für echt halten.",
+              "Punkte gibt es für die Wahrheit und für jeden, der deinem Bluff glaubt."),
           Lineup.EVERYONE,
           10);
 

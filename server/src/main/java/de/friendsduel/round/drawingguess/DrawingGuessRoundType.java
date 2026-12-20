@@ -53,6 +53,10 @@ class DrawingGuessRoundType implements RoundType<DrawingGuessSettings, DrawingGu
   private static final RoundTypePresentation PRESENTATION =
       new RoundTypePresentation(
           "Einer zeichnet einen Begriff auf dem Handy, alle sehen jeden Strich sofort. Zuerst rät das eigene Team, dann darf das andere Team stehlen. Je schneller, desto mehr Punkte.",
+          List.of(
+              "Einer zeichnet einen geheimen Begriff auf dem Handy.",
+              "Sein Team sieht jeden Strich sofort und rät.",
+              "Weiß es keiner, darf das andere Team stehlen."),
           Lineup.TEAM_VS_TEAM,
           7);
 

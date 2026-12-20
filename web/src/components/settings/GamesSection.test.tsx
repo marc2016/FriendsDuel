@@ -12,6 +12,7 @@ const TEST_ROUND = {
   offered: true,
   notOfferedReason: null,
   description: 'Eine Runde für die Tests.',
+  steps: ['Erster Schritt.', 'Zweiter Schritt.', 'Dritter Schritt.'],
   lineup: 'EVERYONE' as const,
   minutes: 5,
 }

@@ -47,6 +47,10 @@ class MajorityGameRoundType implements RoundType<MajorityGameSettings, MajorityG
   private static final RoundTypePresentation PRESENTATION =
       new RoundTypePresentation(
           "Zu einer offenen Frage schreibt jeder geheim eine kurze Antwort. Punkte gibt es nicht fürs Richtige, sondern dafür, so zu antworten wie die meisten.",
+          List.of(
+              "Eine offene Frage erscheint auf dem Bildschirm.",
+              "Jeder tippt geheim eine kurze Antwort.",
+              "Wer so antwortet wie die meisten, holt Punkte."),
           Lineup.EVERYONE,
           5);
 

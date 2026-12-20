@@ -3,6 +3,7 @@ import { BlindStopwatchPhoneView } from '@/rounds/blindStopwatch/BlindStopwatchP
 import { BlindStopwatchSettingsFields } from '@/rounds/blindStopwatch/BlindStopwatchSettingsFields'
 import { BlindStopwatchSpectatorView } from '@/rounds/blindStopwatch/BlindStopwatchSpectatorView'
 import { summary } from '@/rounds/blindStopwatch/blindStopwatchText'
+import { ExampleClip } from '@/rounds/blindStopwatch/ExampleClip'
 import type { AvatarCue, RoundEffect, RoundTypeBlocks } from '@/rounds/roundTypes'
 
 const TEAMS: Team[] = ['RED', 'BLUE']
@@ -24,6 +25,7 @@ export const blindStopwatch: RoundTypeBlocks = {
   SettingsFields: BlindStopwatchSettingsFields,
   PhoneView: BlindStopwatchPhoneView,
   SpectatorView: BlindStopwatchSpectatorView,
+  ExampleClip,
   avatarCues,
   ownBuzzer: true,
 }

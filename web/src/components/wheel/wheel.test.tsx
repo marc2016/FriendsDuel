@@ -17,6 +17,7 @@ const testRound = {
   botsCanPlay: false,
   thinkingBotsCanPlay: false,
   description: 'Eine kurze Runde zum Ausprobieren: Wer zuerst buzzert, holt die Punkte.',
+  steps: ['Erst dies.', 'Dann das.', 'Am Ende Punkte.'],
   lineup: 'EVERYONE' as const,
   minutes: 1,
 }
@@ -57,7 +58,7 @@ const match: MatchView = {
   },
   winner: null,
   upcoming: null,
-  ready: [],
+  accepted: [],
   pause: null,
   roundSkipped: false,
   rounds: [],

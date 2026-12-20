@@ -46,6 +46,10 @@ class BlindStopwatchRoundType implements RoundType<BlindStopwatchSettings, Blind
   private static final RoundTypePresentation PRESENTATION =
       new RoundTypePresentation(
           "Die Uhr wird nach 3 Sekunden blind. Stoppe so nah wie möglich am Ziel.",
+          List.of(
+              "Eine Uhr läuft los und zeigt dir die Zielzeit.",
+              "Nach 3 Sekunden wird sie blind, du zählst im Kopf weiter.",
+              "Stoppe so nah wie möglich am Ziel."),
           Lineup.EVERYONE,
           2);
 

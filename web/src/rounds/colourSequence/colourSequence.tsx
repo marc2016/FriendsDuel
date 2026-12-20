@@ -4,6 +4,7 @@ import type {
   Pad,
   Team,
 } from '@/generated/messages'
+import { ExampleClip } from '@/rounds/colourSequence/ExampleClip'
 import type { AvatarCue, RoundEffect, RoundTypeBlocks } from '@/rounds/roundTypes'
 import type { Tone } from '@/sound/SoundBoard'
 import { ColourSequencePhoneView } from '@/rounds/colourSequence/ColourSequencePhoneView'
@@ -43,6 +44,7 @@ export const colourSequence: RoundTypeBlocks = {
   SettingsFields: ColourSequenceSettingsFields,
   PhoneView: ColourSequencePhoneView,
   SpectatorView: ColourSequenceSpectatorView,
+  ExampleClip,
   avatarCues,
   sounds,
 }

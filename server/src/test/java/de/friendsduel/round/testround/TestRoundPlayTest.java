@@ -78,6 +78,7 @@ class TestRoundPlayTest {
     return Room.openedBy("ABCDE", ANNA, Team.RED)
         .joinedBy(BEN, Team.BLUE)
         .withPlaylistEntryAddedBy(ANNA, "testRound", Map.of("points", 10))
-        .startedBy(ANNA, start, seed, roundTypes);
+        .startedBy(ANNA, start, seed, roundTypes)
+        .withNextRoundStartedBy(ANNA, start, roundTypes);
   }
 }

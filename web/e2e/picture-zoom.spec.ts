@@ -10,6 +10,7 @@ import {
   playersIn,
   playlistOf,
   watchOn,
+  startEvening,
 } from './lobby'
 
 test.afterEach(closeOpenDevices)
@@ -45,7 +46,7 @@ test('two phones and the main screen play a picture: countdown, zoom, buzz, wron
   await expect(playlistOf(ben).getByRole('listitem')).toHaveText([
     /Bildzoom.*5 Bilder · alle Pakete · 25 s/,
   ])
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
 
   for (const page of [anna, ben]) {
     await expect(page.getByText('Bild 1 von 5')).toBeVisible()

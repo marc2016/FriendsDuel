@@ -58,6 +58,10 @@ class WordRoundType implements RoundType<WordRoundSettings, WordRound> {
   private static final RoundTypePresentation PRESENTATION =
       new RoundTypePresentation(
           "Ein Buchstabe wird gezogen, und zu jeder Kategorie muss ein passendes Wort her, gegen die Uhr. Wer als Einziger etwas findet, holt die meisten Punkte.",
+          List.of(
+              "Ein Buchstabe wird gezogen.",
+              "Zu jeder Kategorie schreibst du ein Wort mit diesem Buchstaben.",
+              "Wer als Einziger ein Wort findet, holt die meisten Punkte."),
           Lineup.EVERYONE,
           5);
 

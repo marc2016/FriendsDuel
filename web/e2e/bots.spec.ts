@@ -8,6 +8,7 @@ import {
   playersIn,
   playlistOf,
   showSettingsSection,
+  startEvening,
 } from './lobby'
 
 test.afterEach(closeOpenDevices)
@@ -38,7 +39,7 @@ test('a player alone brings in a hard bot, which estimates against her in the es
   ).toBeVisible()
   await expect(playlistOf(anna).getByText('Bots setzen aus')).toHaveCount(0)
 
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
   await expect(anna.getByText(/^Frage 1 von 5/)).toBeVisible()
   await anna.getByPlaceholder('Deine Schätzung').pressSequentially('1000')
   await anna.getByRole('button', { name: 'Abschicken' }).click()

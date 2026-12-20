@@ -48,6 +48,10 @@ class HotPotatoRoundType implements RoundType<HotPotatoSettings, HotPotato> {
   private static final RoundTypePresentation PRESENTATION =
       new RoundTypePresentation(
           "Eine heiße Kartoffel wandert zwischen den Teams hin und her. Tippe 8-mal, um sie abzukühlen, und wirf sie einem Gegner zu. Wer sie hält, wenn sie platzt, schenkt dem anderen Team Punkte.",
+          List.of(
+              "Wer die Kartoffel hat, tippt 8-mal, um sie abzukühlen.",
+              "Dann wirfst du sie einem Gegner zu.",
+              "Wer sie hält, wenn sie platzt, schenkt dem anderen Team Punkte."),
           Lineup.EVERYONE,
           2);
 

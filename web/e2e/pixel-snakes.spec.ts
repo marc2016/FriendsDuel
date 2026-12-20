@@ -11,6 +11,7 @@ import {
   playersIn,
   scoreboardOf,
   showSettingsSection,
+  startEvening,
   watchOn,
 } from './lobby'
 
@@ -50,7 +51,7 @@ test('two players steer with the keyboard, crash into the wall, come back and se
   await expect(playersIn(anna, 'Blau')).toHaveText(['Ben'])
   await watchOn(screen, anna)
   await addPixelSnakes(anna, 60)
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
 
   const annaPad = anna.getByRole('group', { name: 'Steuerkreuz' })
   await expect(annaPad.getByRole('button', { name: 'Hoch' })).toBeVisible({ timeout: 15_000 })

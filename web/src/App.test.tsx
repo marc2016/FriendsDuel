@@ -150,7 +150,7 @@ const ROUND_OF_ANNA_AND_BEN: RoomView = {
     },
     winner: null,
     upcoming: null,
-    ready: [],
+    accepted: [],
     pause: null,
     roundSkipped: false,
     rounds: [],
@@ -169,7 +169,7 @@ const ROUND_WON_BY_ANNA: RoomView = {
       { team: 'RED', name: 'Rot', points: 30 },
       { team: 'BLUE', name: 'Blau', points: 0 },
     ],
-    round: { ...ROUND_OF_ANNA_AND_BEN.match!.round, content: { firstBuzzer: 'Anna' } },
+    round: { ...ROUND_OF_ANNA_AND_BEN.match!.round!, content: { firstBuzzer: 'Anna' } },
   },
 }
 
@@ -182,7 +182,7 @@ const RESULT_WITH_RED_AT_30: RoomView = {
       { team: 'RED', name: 'Rot', points: 30 },
       { team: 'BLUE', name: 'Blau', points: 0 },
     ],
-    round: { ...ROUND_OF_ANNA_AND_BEN.match!.round, content: { firstBuzzer: 'Anna' } },
+    round: { ...ROUND_OF_ANNA_AND_BEN.match!.round!, content: { firstBuzzer: 'Anna' } },
     winner: 'RED',
   },
 }
@@ -196,7 +196,7 @@ const ROUND_BREAK_BEFORE_THE_SECOND_ROUND: RoomView = {
   ],
   match: {
     ...RESULT_WITH_RED_AT_30.match!,
-    round: { ...RESULT_WITH_RED_AT_30.match!.round, count: 2 },
+    round: { ...RESULT_WITH_RED_AT_30.match!.round!, count: 2 },
     winner: null,
     upcoming: {
       number: 2,
@@ -241,6 +241,7 @@ const TEST_ROUND_OFFERED = [
     offered: true,
     notOfferedReason: null,
     description: 'Eine Runde für die Tests, in der zuerst buzzern Punkte bringt.',
+    steps: ['Erst dies.', 'Dann das.', 'Am Ende Punkte.'],
     lineup: 'EVERYONE' as const,
     minutes: 5,
     botsCanPlay: false,
@@ -1231,7 +1232,7 @@ describe('App', () => {
       const lostConnection = FakeWebSocket.latest
       act(() => lostConnection.receive({ type: 'seatGranted', sessionKey: 's3cret' }))
       act(() => lostConnection.receive(ROUND_BREAK_BEFORE_THE_SECOND_ROUND))
-      fireEvent.click(screen.getByRole('button', { name: 'Bereit' }))
+      fireEvent.click(screen.getByRole('button', { name: 'Annehmen' }))
       act(() => lostConnection.receive(ROUND_OF_ANNA_AND_BEN))
 
       act(() => lostConnection.fail())
@@ -1295,7 +1296,7 @@ describe('App', () => {
     const user = userEvent.setup()
     render(<App />)
     act(() => FakeWebSocket.latest.receive(ROUND_BREAK_BEFORE_THE_SECOND_ROUND))
-    await user.click(screen.getByRole('button', { name: 'Bereit' }))
+    await user.click(screen.getByRole('button', { name: 'Annehmen' }))
     act(() =>
       FakeWebSocket.latest.receive({ type: 'rejected', message: 'Das Spiel ist angehalten.' }),
     )
@@ -1341,6 +1342,7 @@ describe('App', () => {
             offered: true,
             notOfferedReason: null,
             description: 'Eine Runde für die Tests, in der zuerst buzzern Punkte bringt.',
+            steps: ['Erst dies.', 'Dann das.', 'Am Ende Punkte.'],
             lineup: 'EVERYONE' as const,
             minutes: 5,
           },
@@ -1659,7 +1661,7 @@ describe('App', () => {
         ...ROUND_OF_ANNA_AND_BEN,
         match: {
           ...ROUND_OF_ANNA_AND_BEN.match!,
-          round: { ...ROUND_OF_ANNA_AND_BEN.match!.round, allowedActions: ['ANSWER'] },
+          round: { ...ROUND_OF_ANNA_AND_BEN.match!.round!, allowedActions: ['ANSWER'] },
         },
       }),
     )
@@ -1697,7 +1699,7 @@ describe('App', () => {
     const user = userEvent.setup()
     render(<App />)
     act(() => FakeWebSocket.latest.receive(ROUND_BREAK_BEFORE_THE_SECOND_ROUND))
-    await user.click(screen.getByRole('button', { name: 'Bereit' }))
+    await user.click(screen.getByRole('button', { name: 'Annehmen' }))
     act(() =>
       FakeWebSocket.latest.receive({ type: 'rejected', message: 'Das Spiel ist angehalten.' }),
     )
@@ -1713,10 +1715,10 @@ describe('App', () => {
     render(<App />)
     act(() => FakeWebSocket.latest.receive(ROUND_BREAK_BEFORE_THE_SECOND_ROUND))
 
-    await user.click(screen.getByRole('button', { name: 'Bereit' }))
+    await user.click(screen.getByRole('button', { name: 'Annehmen' }))
 
     expect(screen.getByRole('region', { name: 'Als Nächstes' })).toHaveTextContent('Runde 2 von 2')
-    expect(FakeWebSocket.latest.sent).toEqual([{ type: 'declareReady' }])
+    expect(FakeWebSocket.latest.sent).toEqual([{ type: 'acceptAnnouncement' }])
   })
 
   it('asks the server to lead everyone back into the lobby when the room admin says so', async () => {

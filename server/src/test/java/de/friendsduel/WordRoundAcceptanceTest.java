@@ -140,7 +140,7 @@ class WordRoundAcceptanceTest {
       assertThat(settings.get("packName").asString()).isEqualTo("Essen & Trinken");
       assertThat(settings.get("secondsToWrite").asInt()).isEqualTo(120);
       assertThat(settings.get("secondsToCheck").asInt()).isEqualTo(60);
-      anna.startEvening();
+      anna.startEveningPastTheCard();
       for (int turn = 1; turn <= 2; turn++) {
         int number = turn;
         JsonNode writing =

@@ -53,6 +53,10 @@ class WhoAmIRoundType implements RoundType<WhoAmISettings, WhoAmI> {
   private static final RoundTypePresentation PRESENTATION =
       new RoundTypePresentation(
           "Jeder hat einen geheimen Begriff, den alle außer ihm kennen, und errät ihn mit Ja-Nein-Fragen. Je weniger Fragen du brauchst, desto mehr Punkte.",
+          List.of(
+              "Jeder bekommt einen geheimen Begriff, den nur die anderen sehen.",
+              "Reihum stellst du Ja-Nein-Fragen, und die anderen antworten.",
+              "Je weniger Fragen du bis zum Treffer brauchst, desto mehr Punkte."),
           Lineup.IN_TURN,
           15);
 

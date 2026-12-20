@@ -1,4 +1,5 @@
 import type { StackingTowerEffectUnion, StackingTowerSettings, Team } from '@/generated/messages'
+import { ExampleClip } from '@/rounds/stackingTower/ExampleClip'
 import type { AvatarCue, RoundEffect, RoundTypeBlocks } from '@/rounds/roundTypes'
 import { StackingTowerPhoneView } from '@/rounds/stackingTower/StackingTowerPhoneView'
 import { StackingTowerSettingsFields } from '@/rounds/stackingTower/StackingTowerSettingsFields'
@@ -27,6 +28,7 @@ export const stackingTower: RoundTypeBlocks = {
   SettingsFields: StackingTowerSettingsFields,
   PhoneView: StackingTowerPhoneView,
   SpectatorView: StackingTowerSpectatorView,
+  ExampleClip,
   avatarCues,
   ownBuzzer: true,
 }

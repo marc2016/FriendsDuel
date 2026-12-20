@@ -11,6 +11,7 @@ import {
   playersIn,
   scoreboardOf,
   showSettingsSection,
+  startEvening,
   watchOn,
 } from './lobby'
 
@@ -64,7 +65,7 @@ test('alone: Anna taps into the finish first, the main screen shows the lanes, a
   await expect(playersIn(anna, 'Blau')).toHaveText(['Ben'])
   await watchOn(screen, anna)
   await addTapRace(anna, 'Jeder für sich', 1)
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
   await expect(anna.getByRole('button', { name: 'TIPP!' })).toBeEnabled({ timeout: 15_000 })
   const lanes = screen.getByRole('list', { name: 'Bahnen' }).getByRole('listitem')
   await expect(lanes).toHaveCount(2)
@@ -103,7 +104,7 @@ test('in the relay only the runner taps, and the next takes over at the change',
   await expect(playersIn(anna, 'Rot')).toHaveText(['Anna', 'Ben'])
   await addTapRace(anna, 'Team-Staffel', 1)
 
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
   await expect(anna.getByRole('button', { name: 'TIPP!' })).toBeEnabled({ timeout: 15_000 })
   await expect(ben.getByText('Anna läuft – du bist als Nächster dran')).toBeVisible()
   await expect(ben.getByRole('button', { name: 'TIPP!' })).toBeDisabled()

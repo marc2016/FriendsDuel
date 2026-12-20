@@ -13,6 +13,7 @@ import {
   showSettingsSection,
   watchOn,
   entrySettingsOf,
+  startEvening,
 } from './lobby'
 
 test.afterEach(closeOpenDevices)
@@ -130,7 +131,7 @@ test('four phones and a main screen play a spoken Tabu turn: Los, Richtig, Weite
     /Tabu.*1 Zug je Team · 30 s · 5 Punkte · gesprochen · alle Pakete/,
   ])
 
-  await players.Anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(players.Anna)
 
   const { explainer, guesser, guardian, team } = await rolesOf(players)
   const onGuesser = receivedBy(players[guesser])
@@ -193,7 +194,7 @@ test('online without a call four phones play a typed Tabu turn: a hint with a fo
   test.setTimeout(120_000)
   const players = await fourPlayers(browser)
   await addTaboo(players.Anna, { turnsPerTeam: 1, seconds: 60, typed: true })
-  await players.Anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(players.Anna)
   const { explainer, guesser, guardian } = await rolesOf(players)
   await players[explainer].getByRole('button', { name: 'Los' }).click()
 

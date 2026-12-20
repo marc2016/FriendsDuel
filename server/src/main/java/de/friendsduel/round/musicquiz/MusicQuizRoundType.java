@@ -61,6 +61,10 @@ class MusicQuizRoundType implements RoundType<MusicQuizSettings, MusicQuiz> {
   private static final RoundTypePresentation PRESENTATION =
       new RoundTypePresentation(
           "Ein kurzer Ausschnitt eines Lieds läuft an. Wer es erkennt, buzzert und nennt Titel oder Interpret. Je kürzer der Ausschnitt, desto mehr Punkte.",
+          List.of(
+              "Ein kurzer Ausschnitt eines Lieds läuft an.",
+              "Wer es erkennt, buzzert und nennt Titel oder Interpret.",
+              "Je kürzer der Ausschnitt war, desto mehr Punkte."),
           Lineup.EVERYONE,
           10);
 

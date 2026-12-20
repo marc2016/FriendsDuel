@@ -35,7 +35,7 @@ class WhoAmIRestartAcceptanceTest {
       carla.joinRoom(code, "Carla", "BLUE");
       dirk.joinRoom(code, "Dirk", "BLUE");
       anna.addPlaylistEntry("whoAmI");
-      anna.startEvening();
+      anna.startEveningPastTheCard();
       ben.nextViewOfARound();
       anna.actInRound("ANSWER", "Bin ich ein Mensch?", null);
       viewWhere(

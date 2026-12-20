@@ -73,7 +73,7 @@ function roundOf(roundType: string, content: RoundContent): RoomView {
       },
       winner: null,
       upcoming: null,
-      ready: [],
+      accepted: [],
       pause: null,
       roundSkipped: false,
       rounds: [],
@@ -125,6 +125,7 @@ const ROUND_TYPES: RoomView['roundTypes'] = [
     offered: true,
     notOfferedReason: null,
     description: 'Eine Runde für die Tests, in der zuerst buzzern Punkte bringt.',
+    steps: ['Erst dies.', 'Dann das.', 'Am Ende Punkte.'],
     lineup: 'EVERYONE' as const,
     minutes: 5,
   },
@@ -138,6 +139,7 @@ const ROUND_TYPES: RoomView['roundTypes'] = [
     offered: true,
     notOfferedReason: null,
     description: 'Eine Runde für die Tests, in der zuerst buzzern Punkte bringt.',
+    steps: ['Erst dies.', 'Dann das.', 'Am Ende Punkte.'],
     lineup: 'EVERYONE' as const,
     minutes: 5,
   },
@@ -151,6 +153,7 @@ const ROUND_TYPES: RoomView['roundTypes'] = [
     offered: true,
     notOfferedReason: null,
     description: 'Eine Runde für die Tests, in der zuerst buzzern Punkte bringt.',
+    steps: ['Erst dies.', 'Dann das.', 'Am Ende Punkte.'],
     lineup: 'EVERYONE' as const,
     minutes: 5,
   },
@@ -163,7 +166,7 @@ function secondOfFiveRounds(roundType: string): RoomView {
     ...room,
     code: 'H9X4K',
     roundTypes: ROUND_TYPES,
-    match: { ...match, round: { ...match.round, number: 2, count: 5 } },
+    match: { ...match, round: { ...match.round!, number: 2, count: 5 } },
   }
 }
 

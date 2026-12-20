@@ -43,7 +43,7 @@ export function MatchPage({
   problem,
 }: MatchPageProps) {
   const match = room.match!
-  const { round } = match
+  const round = match.round!
   const roundStarted = useRoundStarted()
   const ownTeam = ownTeamIn(room)
   const viewerIsAdmin = viewerIn(room).admin

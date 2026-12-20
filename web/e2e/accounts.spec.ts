@@ -14,6 +14,7 @@ import {
   playersIn,
   register,
   uniqueUsername,
+  startEvening,
 } from './lobby'
 import { expectNoHorizontalScrolling, expectTextContrastOfAtLeast4_5 } from './helpers'
 
@@ -290,7 +291,7 @@ test('an evening of two accounts and a guest counts in the profile and on the le
   await joinRoom(ben, 'Ben', 'Blau')
   await expect(playersIn(marc, 'Blau')).toHaveText(['Ben'])
   await addTestRound(marc, 30)
-  await marc.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(marc)
   await marc.getByRole('button', { name: 'Buzzer' }).click()
   await expect(marc.getByRole('heading', { name: 'Rot gewinnt' })).toBeVisible()
 

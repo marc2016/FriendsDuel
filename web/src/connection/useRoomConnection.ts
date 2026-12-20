@@ -54,7 +54,7 @@ const PROFILE_ACTIONS: ReadonlySet<ClientMessageUnion['type']> = new Set([
 
 // The phase and the round of a room; a rejection belongs to the stage in which its action was taken.
 function stageOf(view: RoomView | undefined) {
-  return view && `${view.phase}:${view.match?.round.number ?? ''}`
+  return view && `${view.phase}:${view.match?.round?.number ?? ''}`
 }
 
 export function useRoomConnection() {

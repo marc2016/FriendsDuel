@@ -11,6 +11,7 @@ import {
   playersIn,
   playlistOf,
   watchOn,
+  startEvening,
 } from './lobby'
 
 test.afterEach(closeOpenDevices)
@@ -88,7 +89,7 @@ test('Anna draws live for two phones and a main screen, Ben guesses wrong, near 
     /Zeichnen & Raten.*2 Bilder je Team · alle Pakete · gemischt · 80 s \(30 s eigenes Team\) · 10 Punkte/,
   ])
 
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
 
   await expect(anna.getByText('Du zeichnest')).toBeVisible()
   const term = (await anna.getByTestId('drawing-term').textContent())!.trim()

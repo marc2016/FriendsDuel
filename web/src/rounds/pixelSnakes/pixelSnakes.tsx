@@ -3,6 +3,7 @@ import { PixelSnakesPhoneView } from '@/rounds/pixelSnakes/PixelSnakesPhoneView'
 import { PixelSnakesSettingsFields } from '@/rounds/pixelSnakes/PixelSnakesSettingsFields'
 import { PixelSnakesSpectatorView } from '@/rounds/pixelSnakes/PixelSnakesSpectatorView'
 import { summary } from '@/rounds/pixelSnakes/pixelSnakesText'
+import { ExampleClip } from '@/rounds/pixelSnakes/ExampleClip'
 import type { AvatarCue, RoundEffect, RoundTypeBlocks } from '@/rounds/roundTypes'
 
 const TEAMS: Team[] = ['RED', 'BLUE']
@@ -27,5 +28,6 @@ export const pixelSnakes: RoundTypeBlocks = {
   SettingsFields: PixelSnakesSettingsFields,
   PhoneView: PixelSnakesPhoneView,
   SpectatorView: PixelSnakesSpectatorView,
+  ExampleClip,
   avatarCues,
 }

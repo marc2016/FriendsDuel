@@ -1,4 +1,5 @@
 import type { ReactionRoundEffectUnion, ReactionRoundSettings, Team } from '@/generated/messages'
+import { ExampleClip } from '@/rounds/reactionRound/ExampleClip'
 import { ReactionRoundPhoneView } from '@/rounds/reactionRound/ReactionRoundPhoneView'
 import { ReactionRoundSettingsFields } from '@/rounds/reactionRound/ReactionRoundSettingsFields'
 import { ReactionRoundSpectatorView } from '@/rounds/reactionRound/ReactionRoundSpectatorView'
@@ -30,6 +31,7 @@ export const reactionRound: RoundTypeBlocks = {
   SettingsFields: ReactionRoundSettingsFields,
   PhoneView: ReactionRoundPhoneView,
   SpectatorView: ReactionRoundSpectatorView,
+  ExampleClip,
   avatarCues,
   ownBuzzer: true,
 }

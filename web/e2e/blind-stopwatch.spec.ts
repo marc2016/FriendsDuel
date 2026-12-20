@@ -11,6 +11,7 @@ import {
   playersIn,
   scoreboardOf,
   showSettingsSection,
+  startEvening,
   watchOn,
 } from './lobby'
 
@@ -66,7 +67,7 @@ test('two phones stop the blind clock, the slow connection keeps its measured ti
   // Some clock syncs over the slow way have come back by now.
   await ben.waitForTimeout(2_000)
 
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
 
   const roundView = screen.getByTestId('round-view')
   await expect(roundView.getByText('Ziel 10,00 s')).toBeVisible({ timeout: 15_000 })

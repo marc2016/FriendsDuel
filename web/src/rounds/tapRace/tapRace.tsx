@@ -1,4 +1,5 @@
 import type { TapRaceEffectUnion, TapRaceSettings, Team } from '@/generated/messages'
+import { ExampleClip } from '@/rounds/tapRace/ExampleClip'
 import type { AvatarCue, RoundEffect, RoundTypeBlocks } from '@/rounds/roundTypes'
 import { TapRacePhoneView } from '@/rounds/tapRace/TapRacePhoneView'
 import { TapRaceSettingsFields } from '@/rounds/tapRace/TapRaceSettingsFields'
@@ -21,5 +22,6 @@ export const tapRace: RoundTypeBlocks = {
   SettingsFields: TapRaceSettingsFields,
   PhoneView: TapRacePhoneView,
   SpectatorView: TapRaceSpectatorView,
+  ExampleClip,
   avatarCues,
 }

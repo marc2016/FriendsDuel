@@ -188,8 +188,8 @@ class SiteSettingsAcceptanceTest {
       anna.addTestRound(10);
       anna.addTestRound(20);
       skipViews(2, anna, ben);
-      anna.startEvening();
-      skipViews(1, anna, ben);
+      anna.startEveningPastTheCard();
+      skipViews(2, anna, ben);
       ben.buzz();
       skipViews(1, anna, ben);
 
@@ -276,8 +276,8 @@ class SiteSettingsAcceptanceTest {
     }
     siteAdmin.switchTestRound(false);
     skipViews(1, anna, ben);
-    anna.startEvening();
-    skipViews(1, anna, ben);
+    anna.startEveningPastTheCard();
+    skipViews(2, anna, ben);
   }
 
   private static JsonNode roundType(JsonNode view, String id) {

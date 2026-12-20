@@ -64,6 +64,7 @@ const roomInRound: RoomView = {
       offered: true,
       notOfferedReason: null,
       description: 'Eine Runde für die Tests, in der zuerst buzzern Punkte bringt.',
+      steps: ['Erst dies.', 'Dann das.', 'Am Ende Punkte.'],
       lineup: 'EVERYONE' as const,
       minutes: 5,
     },
@@ -118,7 +119,7 @@ const roomInRound: RoomView = {
     },
     winner: null,
     upcoming: null,
-    ready: [],
+    accepted: [],
     pause: null,
     roundSkipped: false,
     rounds: [],
@@ -684,13 +685,13 @@ function annaMayAnswer(): RoomView {
 }
 
 function withAllowedActions(room: RoomView, allowedActions: RoundAction[]): RoomView {
-  return { ...room, match: { ...room.match!, round: { ...room.match!.round, allowedActions } } }
+  return { ...room, match: { ...room.match!, round: { ...room.match!.round!, allowedActions } } }
 }
 
 function withRound(changes: Partial<RoundView>): RoomView {
   return {
     ...roomInRound,
-    match: { ...roomInRound.match!, round: { ...roomInRound.match!.round, ...changes } },
+    match: { ...roomInRound.match!, round: { ...roomInRound.match!.round!, ...changes } },
   }
 }
 

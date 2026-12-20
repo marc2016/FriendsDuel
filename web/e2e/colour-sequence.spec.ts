@@ -11,6 +11,7 @@ import {
   playersIn,
   scoreboardOf,
   showSettingsSection,
+  startEvening,
   watchOn,
 } from './lobby'
 
@@ -95,7 +96,7 @@ test('two phones repeat the growing sequence the TV shows, and the team of the l
   await closeSettings(anna)
   await noteLitFields(screen)
 
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
 
   const roundView = screen.getByTestId('round-view')
   await expect(roundView.getByText('Folge · 2 Farben')).toBeVisible({ timeout: 15_000 })

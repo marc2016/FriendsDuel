@@ -49,6 +49,10 @@ class ColourSequenceRoundType implements RoundType<ColourSequenceSettings, Colou
   private static final RoundTypePresentation PRESENTATION =
       new RoundTypePresentation(
           "Vier Felder leuchten nacheinander auf, und alle tippen die Folge auf dem Handy nach. Mit jedem Durchgang kommt eine Farbe dazu. Wer sich vertippt, ist raus.",
+          List.of(
+              "Schau zu, welche Felder nacheinander aufleuchten.",
+              "Tippe die Folge auf dem Handy nach.",
+              "Jeder Durchgang wird länger. Wer sich vertippt, ist raus."),
           Lineup.EVERYONE,
           3);
 

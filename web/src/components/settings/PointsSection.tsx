@@ -114,7 +114,7 @@ function Overview({ match, roundRunning }: { match: MatchView; roundRunning: boo
             )}
           </tr>
         ))}
-        {roundRunning && (
+        {roundRunning && match.round && (
           <tr>
             <RoundHeader number={match.round.number} multiplier={match.round.multiplier} />
             <td colSpan={teams} className="text-right text-muted-foreground">

@@ -1,0 +1,34 @@
+import type { StackingTowerEffectUnion, StackingTowerSettings, Team } from '@/generated/messages'
+import { ExampleClip } from '@/rounds/stackingTower/ExampleClip'
+import type { AvatarCue, RoundEffect, RoundTypeBlocks } from '@/rounds/roundTypes'
+import { StackingTowerPhoneView } from '@/rounds/stackingTower/StackingTowerPhoneView'
+import { StackingTowerSettingsFields } from '@/rounds/stackingTower/StackingTowerSettingsFields'
+import { StackingTowerSpectatorView } from '@/rounds/stackingTower/StackingTowerSpectatorView'
+import { summary } from '@/rounds/stackingTower/stackingTowerText'
+
+const TEAMS: Team[] = ['RED', 'BLUE']
+
+/** A missed brick shocks its player; at the end the figures of a team without the win are sad. */
+export function avatarCues(effect: RoundEffect): AvatarCue[] {
+  const shown = effect as StackingTowerEffectUnion
+  if (shown.type === 'dropped' && shown.outcome === 'miss') {
+    return [{ mood: 'shocked', player: shown.player }]
+  }
+  if (shown.type === 'finished') {
+    return TEAMS.filter((team) => !shown.winners.includes(team)).map((team) => ({
+      mood: 'sad',
+      team,
+    }))
+  }
+  return []
+}
+
+export const stackingTower: RoundTypeBlocks = {
+  summary: (settings) => summary(settings as StackingTowerSettings),
+  SettingsFields: StackingTowerSettingsFields,
+  PhoneView: StackingTowerPhoneView,
+  SpectatorView: StackingTowerSpectatorView,
+  ExampleClip,
+  avatarCues,
+  ownBuzzer: true,
+}

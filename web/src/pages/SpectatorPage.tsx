@@ -77,10 +77,10 @@ function SoundUnlockBand() {
 function MuteSwitch({ muted, onToggle }: { muted: boolean; onToggle: () => void }) {
   return (
     <Button
-      variant="outline"
+      variant="secondary"
       aria-label={muted ? 'Ton einschalten' : 'Ton stumm schalten'}
       onClick={onToggle}
-      className="fixed right-4 bottom-4 z-40 size-12 rounded-full bg-ink text-xl lg:right-8 lg:bottom-8 lg:size-20 lg:text-4xl"
+      className="fixed right-4 bottom-4 z-40 size-12 text-xl lg:right-8 lg:bottom-8 lg:size-20 lg:text-4xl"
     >
       <span aria-hidden="true">{muted ? '🔇' : '🔊'}</span>
     </Button>

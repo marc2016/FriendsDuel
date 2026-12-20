@@ -54,6 +54,9 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
   @JsonSubTypes.Type(value = SaveTmdbApiKey.class, name = "saveTmdbApiKey"),
   @JsonSubTypes.Type(value = RemoveTmdbApiKey.class, name = "removeTmdbApiKey"),
   @JsonSubTypes.Type(value = SwitchTestRound.class, name = "switchTestRound"),
+  @JsonSubTypes.Type(value = SaveLanguageModel.class, name = "saveLanguageModel"),
+  @JsonSubTypes.Type(value = RemoveLanguageModel.class, name = "removeLanguageModel"),
+  @JsonSubTypes.Type(value = SwitchThinkingBots.class, name = "switchThinkingBots"),
   @JsonSubTypes.Type(value = SwitchMusicQuiz.class, name = "switchMusicQuiz"),
   @JsonSubTypes.Type(value = SyncClock.class, name = "syncClock")
 })
@@ -108,4 +111,7 @@ public sealed interface ClientMessage
         RemoveTmdbApiKey,
         SwitchTestRound,
         SwitchMusicQuiz,
+        SaveLanguageModel,
+        RemoveLanguageModel,
+        SwitchThinkingBots,
         SyncClock {}

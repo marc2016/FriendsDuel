@@ -96,6 +96,8 @@ Soll auf allen Geräten im selben Moment etwas erscheinen, ohne dass der Server 
 
 Damit das Signal überall gleichzeitig erscheint, stellt jedes Gerät seine Uhr nach dem Server wie bei NTP: Gleich nach dem Verbinden und dann alle 30 Sekunden schickt es einige Nachrichten `syncClock` mit seiner Zeit, der Server antwortet sofort mit `clockSynced` und seiner Zeit. Aus der Antwort mit der kürzesten Umlaufzeit rechnet das Gerät den Versatz seiner Uhr; sein Fehler ist höchstens die halbe Umlaufzeit, bei gleich schnellen Hin- und Rückwegen nur wenige Millisekunden. Bis die erste Antwort da ist, gilt wie früher `serverTime` der letzten Sicht. Der Versatz gilt auch für Restzeiten.
 
+Die Blind-Stoppuhr nutzt `signalAt` als Start ihrer Uhr: Jedes Gerät lässt die Uhr in dem Bild bei 0,00 loslaufen, in dem der Zeitpunkt erreicht ist, und misst die gestoppte Zeit selbst, vom Startbild bis zur Berührung, als gemessene Dauer in `RoundInput`. Weil Anfang und Ende auf derselben Uhr desselben Geräts liegen, verschiebt ein ungenauer Versatz nur, wann die Uhr auf diesem Gerät losläuft, nicht die gemessene Zeit. Nach einer Pause oder einem Neuladen misst das Gerät ab dem verschobenen `signalAt`.
+
 ### Speichern
 
 Die Plattform speichert den Raum nach jeder Änderung, damit ein laufender Abend einen Neustart des Servers übersteht. Den Rundenzustand legt sie dabei als JSON unter der `id` des Rundentyps ab und liest ihn nach dem Neustart als `stateType()` wieder ein. Damit das gelingt, muss der Zustand mit Jackson hin und zurück dieselben Werte ergeben:
@@ -222,6 +224,8 @@ Die Oberfläche holt alle Effekte seit der letzten Sicht über `useShowMomentsSi
 
 ### Zustellung der Effekte
 
+Eine Sicht, die sich für ein Gerät bis auf die Serverzeit nicht von der zuletzt an dieses Gerät geschickten unterscheidet, schickt die Plattform nicht noch einmal; Effekte schickt sie immer. Eine Eingabe, die nur die Sicht des eigenen Spielers ändert, etwa ein vorgemerkter Richtungswechsel der Pixel-Schlangen, geht so nur an ihn, eine Eingabe ohne Wirkung an niemanden. Das hält Echtzeit-Runden mit vielen Eingaben leicht.
+
 Die Plattform schickt jeden Effekt als eigene Nachricht `roundEffect` mit der `id` des Rundentyps, und zwar im selben Zug wie die Sicht, zu der er gehört, und nach ihr. Eigene Effekte erzeugt die Plattform dort, wo ihr der Moment gehört: Ändert sich der Punktestand eines Teams, folgt nach den Effekten der Runde die Nachricht `scoreChanged` mit Team und neuem Stand.
 
 Die Sicht muss ohne jeden Effekt richtig sein. Ein Gerät, das sich neu verbindet oder neu lädt, bekommt nur die Sicht und keine vergangenen Effekte; es zeigt denselben Stand, nur ohne Animation. Deshalb steht auch in `TestRoundView`, wer zuerst gebuzzert hat.
@@ -266,6 +270,7 @@ Je Rundentyp gibt es in `web/src/rounds/roundTypes.ts` einen Eintrag in `ROUND_T
 | `answerField`    | optional: `{ placeholder, maxLength, kind? }` für das Antwortfeld der Plattform; ohne Angabe „Antwort eingeben“ und 200 (siehe unten zu `kind`) | keine Angabe                                    |
 | `avatarCues`     | optional: welche Effekte Figuren erschrecken oder traurig machen (siehe [Gesichter der Figuren](#gesichter-der-figuren))                        | keine Angabe                                    |
 | `ownBuzzer`      | optional: Der `PhoneView` stellt für `BUZZ` einen eigenen Knopf, die Plattform zeigt dann ihren Buzzer nicht                                    | keine Angabe                                    |
+| `sounds`         | optional: welche Töne der Fernseher zu einem Effekt der Runde spielt (siehe [Töne der Rundentypen](#töne-der-rundentypen))                       | keine Angabe                                    |
 
 Die Bausteine bekommen diese Props:
 
@@ -308,13 +313,17 @@ Die Zuschaueransicht steht in allen Phasen im selben Rahmen: links das Podest vo
 | Größe                       | bei 1920 × 1080 etwa 1000 × 700 CSS-Pixel, das Seitenverhältnis liegt ungefähr zwischen 4 : 3 und 3 : 2; unter der Breite `lg` so breit wie der Bildschirm und mindestens 30 % so hoch, ab der Breite `md` (768 px) mindestens halb so hoch                                                                                                                                                                                                                                                                                                                                                               |
 | Einheiten                   | Die Ansicht füllt den Bereich (`h-full w-full`) und skaliert mit Container-Einheiten (`cqw`, `cqh`, `cqmin`) oder Tailwind-Varianten auf `@container/round-view`, nicht mit `vw`, `vh` oder `dvh`. Text hat mindestens 16 Pixel: Größen unter `5cqmin` setzt die Ansicht mit den benannten Textgrößen aus `web/src/index.css` (`text-round-caption` bis `text-round-answer`, jeweils `max(<n>cqmin, 1rem)` oder `max(<n>cqmin, 1.125rem)`), nicht mit freien `text-[<n>cqmin]`. Zeilen mit mehreren Angaben brechen um (`wrap-anywhere`, Spalten mit `minmax(0, …)`), statt mit „…“ zu kürzen.            |
 | Pflichten                   | kein `position: fixed`; nichts ragt aus dem Bereich, ein Überlauf bleibt innen                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| Was die Ansicht nicht zeigt | keine Punktestände der Teams, keine Spielerlisten oder Figuren, keinen Raum-Code, keine Restzeit, kein „Am Zug“; das zeigt der Rahmen                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| Was die Ansicht nicht zeigt | keine Punktestände der Teams, keine Spielerlisten, keine Podeste mit Figuren, keinen Raum-Code, keine Restzeit, kein „Am Zug“; das zeigt der Rahmen                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | Was sie zeigen darf         | alles, was zur Runde gehört: Brett, Plakat, Topf, Strikes, Hilfe-Titel, Quellenangaben am unteren Rand, auch eigene Show-Momente über `useLatestShowMoment`, solange sie im Bereich bleiben                                                                                                                                                                                                                                                                                                                                                                                                               |
 | Look                        | nur Look-Variablen und Bausteine aus `web/src/index.css`, keine festen Farbwerte: Farben wie `--gold`, `--ink` (die Farbe, die sich von Gold abhebt, nicht wörtlich schwarz), `--outline` (Konturen, in jedem Look dunkel), `--foreground` und die Teamfarben, Rahmen mit `frame` und `frame-quiet`, Flächen mit `panel`, `panel-lit` (ein Panel im Bühnenlicht), `panel-quiet` und `panel-team`, leuchtende Ziffern mit `show-number` und die Neigung mit `sticker`; den Bühnenhintergrund holt die Plattform aus der Look-Liste in `web/src/looks/`, die Ansicht bleibt durchsichtig oder ist ein Panel |
 
 Die Plattform sorgt dafür, dass Podeste und Fuß nie über der Rundenansicht liegen, auch wenn ein Team 11 Spieler hat. Die Testrunde zeigt ihren Satz mittig in Anzeigeschrift mit der Größe `12cqmin`. Auf dem Handy ändert sich nichts: Dort steht der `PhoneView` im Bereich `Runde` der Spielseite, das Podest darunter.
 
 Bewegung gibt es nur in den Show-Momenten, und nur, wenn das Gerät Animationen nicht abgeschaltet hat. Ausgelöst werden sie allein von Effekten, nie vom Erscheinen einer Sicht; die Oberfläche merkt sich die Effekte, die seit der letzten Sicht eingetroffen sind, und vergisst sie mit der nächsten Sicht. Ein Baustein findet den jüngsten passenden Effekt über `useLatestShowMoment`. Die Testrunde lässt „Anna war zuerst“ aufspringen, sobald ihr Effekt `buzzed` eintrifft; den Wechsel des Punktestands lässt die Plattform beim Effekt `scoreChanged` aufspringen.
+
+### Figuren als Spielfiguren
+
+Braucht eine Rundenansicht die Figuren der Spieler als Spielfiguren, etwa die Läufer des Tipp-Rennens, holt sie sie mit `useRoomPlayer(spitzname)` aus `web/src/connection/roomPlayers.ts`: Team und `Avatar` des Spielers aus dem Raum, nur lesend. Fehlt der Spieler, etwa nach dem Entfernen, ist das Ergebnis leer, und die Ansicht zeigt eine schlichte Figur in Teamfarbe. Die Podeste des Rahmens wiederholt sie nicht.
 
 ### Gesichter der Figuren
 
@@ -332,6 +341,10 @@ avatarCues: (effect) => {
 Die mitgelieferten Rundentypen geben diese Cues: Beim Umfragebrett erschreckt `struck` die Figuren des Teams, das den Strike bekommt; der Effekt nennt es in `team`, es ist das Team mit der Kontrolle, auch bei abgelaufener Zeit und beim dritten Strike vor dem Klauen. Ein gescheitertes Klauen ist kein Strike: Der Topf geht an das Team mit der Kontrolle, und dessen Punkte machen das klauende Team ohnehin traurig. Bei den Filmplakaten erschreckt `wrongTitle` die Figur des Spielers, der den falschen Titel geraten hat, und bei `unsolved` schauen die Figuren beider Teams traurig.
 
 Ohne `avatarCues` bleiben die Gesichter bei Effekten der Runde normal; Punkte bewegen sie trotzdem, weil die von der Plattform kommen. Die Testrunde braucht deshalb keine Angabe: Ihr Buzzern bringt Punkte und damit `scoreChanged`. `avatarCues` liest nur den Effekt, schickt nichts und ändert nichts. Die Funktion läuft auf jedem Gerät, das den Effekt bekommt, also für einen `ForTeam`-Effekt nur bei diesem Team.
+
+## Töne der Rundentypen
+
+Ein Rundentyp kann zu seinen Effekten Töne am Fernseher angeben: `sounds(effect)` gibt für einen `roundEffect` seiner `id` eine Liste von `Tone = { type, frequency, delay, duration }` zurück oder `undefined`. Die Zuschaueransicht spielt sie wie ihre eigenen Klänge, also erst nach dem Freischalten, nicht bei stummgeschaltetem Ton und nur für Show-Momente, die live ankommen. Handys spielen keine Töne. Die Farbfolge gibt so jedem Feld beim Aufleuchten seinen eigenen Ton.
 
 ## Was die Spiele nicht ändern
 

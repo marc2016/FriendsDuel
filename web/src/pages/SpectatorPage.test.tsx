@@ -25,6 +25,7 @@ const lobbySeenByAScreen: RoomView = {
   roundTypes: [
     {
       botsCanPlay: false,
+      thinkingBotsCanPlay: false,
       id: 'testRound',
       name: 'Testrunde',
       defaultSettings: { points: 10 },
@@ -739,6 +740,24 @@ describe('SpectatorPage sound', () => {
     expect(soundsPlayed()).toEqual(['fanfare'])
   })
 
+  it('plays the tone a round type gives to its effect once, such as a lit field', () => {
+    installFakeAudioContext({ startsRunning: true })
+    const television = renderWatching(roundSeenByAScreen, [])
+
+    const greenLit: NumberedShowMoment = {
+      id: 1,
+      moment: {
+        type: 'roundEffect',
+        roundType: 'colourSequence',
+        effect: { type: 'padLit', pad: 'GREEN', step: 1 },
+      },
+    }
+    television.receive(roundSeenByAScreen, [greenLit])
+    television.receive(roundSeenByAScreen, [greenLit])
+
+    expect(soundsPlayed()).toEqual(['square'])
+  })
+
   it('shows the current game on first opening and asks visibly for a touch or click to switch the sound on', () => {
     installFakeAudioContext({ startsRunning: false })
 
@@ -862,6 +881,7 @@ describe('SpectatorPage sound', () => {
 
 const ESTIMATION_DUEL = {
   botsCanPlay: true,
+  thinkingBotsCanPlay: false,
   id: 'estimationDuel',
   name: 'Schätzduell',
   defaultSettings: {},

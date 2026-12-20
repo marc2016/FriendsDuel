@@ -1,6 +1,6 @@
 export type Sound = 'buzzer' | 'roundStart' | 'points' | 'fanfare' | 'signal'
 
-type Tone = {
+export type Tone = {
   type: OscillatorType
   frequency: number
   endFrequency?: number
@@ -71,13 +71,18 @@ export class SoundBoard {
   }
 
   play(sound: Sound) {
+    this.playTones(TONES[sound])
+  }
+
+  /** Free tones, such as the sound of a round type's field. */
+  playTones(tones: Tone[]) {
     if (!this.context) {
       return
     }
     const voice = this.context.createGain()
     voice.gain.value = VOLUME
     voice.connect(this.context.destination)
-    for (const tone of TONES[sound]) {
+    for (const tone of tones) {
       playTone(this.context, voice, tone)
     }
   }

@@ -523,6 +523,19 @@ final class BrowserConnection implements AutoCloseable {
     return message;
   }
 
+  /**
+   * Reads messages until none comes for a second and returns the last one, or null if none came.
+   */
+  JsonNode lastMessageOnceQuiet() throws Exception {
+    JsonNode last = null;
+    String payload;
+    while ((payload = received.poll(1, TimeUnit.SECONDS)) != null) {
+      everythingReceived.add(payload);
+      last = JSON.readTree(payload);
+    }
+    return last;
+  }
+
   JsonNode nextMessage() throws Exception {
     String payload = received.poll(5, TimeUnit.SECONDS);
     assertThat(payload).as("message from server").isNotNull();

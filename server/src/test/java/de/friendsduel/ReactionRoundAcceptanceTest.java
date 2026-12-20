@@ -93,14 +93,15 @@ class ReactionRoundAcceptanceTest {
       assertThat(signalAt - waiting.get("serverTime").asLong()).isBetween(2_000L, 7_000L);
       time.advanceBy(Duration.ofMillis(signalAt - time.instant().toEpochMilli() + 300));
 
+      for (var other : List.of(ben, carla, dirk, screen)) {
+        other.lastMessageOnceQuiet();
+      }
       press(anna, 263);
       JsonNode annasOwn = anna.nextView();
       assertThat(contentIn(annasOwn).get("ownPress").asInt()).isEqualTo(263);
+      // Anna's press changes nothing the others see, so they get no new view at all.
       for (var other : List.of(ben, carla, dirk, screen)) {
-        JsonNode content = contentIn(other.nextView());
-        assertThat(content.get("ownPress").isNull()).isTrue();
-        assertThat(content.get("result").isNull()).isTrue();
-        assertThat(content.toString()).doesNotContain("263").doesNotContain("Anna\",\"millis");
+        other.expectNoFurtherMessage();
       }
       press(ben, -400);
       press(dirk, 3200);
@@ -132,7 +133,8 @@ class ReactionRoundAcceptanceTest {
       press(ben, 210);
       press(carla, 220);
 
-      BrowserConnection.skipViews(3, anna);
+      // Only her own press changes what Anna sees.
+      BrowserConnection.skipViews(1, anna);
       time.advanceBy(Duration.ofMillis(4_799));
       anna.expectNoFurtherMessage();
       time.advanceBy(Duration.ofMillis(1));

@@ -159,6 +159,7 @@ describe('PlayersSection with bots', () => {
         offered: true,
         notOfferedReason: null,
         botsCanPlay: true,
+        thinkingBotsCanPlay: false,
         description: 'Eine Runde für die Tests, in der zuerst buzzern Punkte bringt.',
         steps: ['Erst dies.', 'Dann das.', 'Am Ende Punkte.'],
         lineup: 'EVERYONE' as const,
@@ -172,6 +173,7 @@ describe('PlayersSection with bots', () => {
         offered: true,
         notOfferedReason: null,
         botsCanPlay: false,
+        thinkingBotsCanPlay: false,
         description: 'Eine Runde für die Tests, in der zuerst buzzern Punkte bringt.',
         steps: ['Erst dies.', 'Dann das.', 'Am Ende Punkte.'],
         lineup: 'EVERYONE' as const,
@@ -228,6 +230,52 @@ describe('PlayersSection with bots', () => {
     const games = screen.getByRole('list', { name: 'Spiele für Bots' })
     expect(games).toHaveTextContent('Schätzduell')
     expect(games).toHaveTextContent('Wer bin ich? (Bots setzen aus)')
+  })
+
+  it('offers no thinking bots while the server has no language model', () => {
+    renderSection({}, withBot)
+
+    expect(screen.queryByRole('group', { name: 'KI-Bots' })).toBeNull()
+  })
+
+  it('brings in a thinking bot and shows the games it plays along in', async () => {
+    const user = userEvent.setup()
+    const onAddBot = vi.fn()
+    const thinking: RoomView = {
+      ...withBot,
+      roundTypes: withBot.roundTypes.map((type) => ({ ...type, thinkingBotsCanPlay: true })),
+    }
+    renderSection({ onAddBot }, thinking)
+
+    const games = screen.getByRole('list', { name: 'Spiele für Bots' })
+    expect(games).toHaveTextContent('Wer bin ich? (Bots setzen aus)')
+
+    await user.click(screen.getByRole('button', { name: 'KI Bluffer' }))
+    expect(screen.getByRole('button', { name: 'KI Bluffer' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
+    expect(games).not.toHaveTextContent('Bots setzen aus')
+    await user.click(screen.getByRole('button', { name: 'Bot hinzufügen' }))
+
+    expect(onAddBot).toHaveBeenCalledWith('BLUFFER', null)
+  })
+
+  it('names a thinking bot by its personality', () => {
+    renderSection(
+      {},
+      {
+        ...withBot,
+        teams: withBot.teams.map((team) => ({
+          ...team,
+          players: team.players.map((player) =>
+            player.bot ? { ...player, bot: 'QUIZ_ACE' as const } : player,
+          ),
+        })),
+      },
+    )
+
+    expect(screen.getByText('Bot · KI · Quiz-Ass')).toBeInTheDocument()
   })
 
   it('brings in no bots once the evening runs', () => {

@@ -38,7 +38,6 @@ async function addTowerDefense(page: Page, seconds: number, perPlayer = false) {
   if (perPlayer) {
     await round.getByLabel('Spielfeld').selectOption({ label: 'Feld je Spieler' })
   }
-  await round.getByRole('button', { name: `Runde ${position + 1} übernehmen` }).click()
   await closeSettings(page)
 }
 

@@ -39,7 +39,8 @@ public record Round<R>(RoundType<?, R> type, R state) {
   }
 
   public Optional<BotMove> botMove(Nickname bot, BotLevel level) {
-    return type.botsCanPlay() ? type.botMove(state, bot, level) : Optional.empty();
+    boolean plays = level.thinks() ? type.thinkingBotsCanPlay() : type.botsCanPlay();
+    return plays ? type.botMove(state, bot, level) : Optional.empty();
   }
 
   public Optional<Map<Team, Integer>> pointsOnceOver() {

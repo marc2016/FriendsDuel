@@ -1,5 +1,4 @@
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
+import { NumberSetting, SettingsGroups } from '@/components/settings/fields'
 import { useLatestShowMoment } from '@/connection/showMoments'
 import type { TestRoundSettings, TestRoundView } from '@/generated/messages'
 import { cn } from '@/lib/utils'
@@ -15,16 +14,14 @@ import { ExampleClip } from '@/rounds/testRound/ExampleClip'
 function TestRoundSettingsFields({ settings, onChange, idPrefix }: SettingsFieldsProps) {
   const { points } = settings as TestRoundSettings
   return (
-    <div className="flex flex-col gap-2">
-      <Label htmlFor={`${idPrefix}-points`}>Punkte</Label>
-      <Input
+    <SettingsGroups>
+      <NumberSetting
         id={`${idPrefix}-points`}
-        type="number"
-        min={1}
+        label="Punkte"
         value={points}
-        onChange={(event) => onChange({ ...settings, points: Number(event.target.value) })}
+        onChange={(value) => onChange({ ...settings, points: value })}
       />
-    </div>
+    </SettingsGroups>
   )
 }
 

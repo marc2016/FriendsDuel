@@ -1,7 +1,10 @@
+import {
+  NumberSetting,
+  SelectSetting,
+  SettingsGroups,
+  SwitchSetting,
+} from '@/components/settings/fields'
 import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
-import { NativeSelect } from '@/components/ui/native-select'
 import type {
   PosterGenre,
   PosterMovies,
@@ -96,31 +99,6 @@ function summary(settings: PosterRoundSettings) {
     .join(' · ')
 }
 
-type NumberFieldProps = {
-  id: string
-  label: string
-  value: number
-  min: number
-  max: number
-  onChange: (value: number) => void
-}
-
-function NumberField({ id, label, value, min, max, onChange }: NumberFieldProps) {
-  return (
-    <div className="flex flex-col gap-2">
-      <Label htmlFor={id}>{label}</Label>
-      <Input
-        id={id}
-        type="number"
-        min={min}
-        max={max}
-        value={value}
-        onChange={(event) => onChange(Number(event.target.value))}
-      />
-    </div>
-  )
-}
-
 type SelectFieldProps<T extends string> = {
   id: string
   label: string
@@ -137,25 +115,23 @@ function SelectField<T extends string>({
   onChange,
 }: SelectFieldProps<T>) {
   return (
-    <div className="flex flex-col gap-2">
-      <Label htmlFor={id}>{label}</Label>
-      <NativeSelect
-        id={id}
-        value={value ?? ''}
-        onChange={(event) => onChange(event.target.value as T)}
-      >
-        {value === null && (
-          <option value="" disabled>
-            Bitte wählen
-          </option>
-        )}
-        {(Object.entries(choices) as [T, string][]).map(([choice, name]) => (
-          <option key={choice} value={choice}>
-            {name}
-          </option>
-        ))}
-      </NativeSelect>
-    </div>
+    <SelectSetting
+      id={id}
+      label={label}
+      value={value ?? ''}
+      onChange={(chosen) => onChange(chosen as T)}
+    >
+      {value === null && (
+        <option value="" disabled>
+          Bitte wählen
+        </option>
+      )}
+      {(Object.entries(choices) as [T, string][]).map(([choice, name]) => (
+        <option key={choice} value={choice}>
+          {name}
+        </option>
+      ))}
+    </SelectSetting>
   )
 }
 
@@ -163,8 +139,8 @@ function PosterRoundSettingsFields({ settings, onChange, idPrefix }: SettingsFie
   const poster = settings as PosterRoundSettings
   const change = (changed: Partial<PosterRoundSettings>) => onChange({ ...poster, ...changed })
   return (
-    <div className="flex flex-col gap-3">
-      <NumberField
+    <SettingsGroups>
+      <NumberSetting
         id={`${idPrefix}-poster-count`}
         label="Plakate pro Runde"
         value={poster.posterCount}
@@ -179,7 +155,7 @@ function PosterRoundSettingsFields({ settings, onChange, idPrefix }: SettingsFie
         choices={REVEAL_CHOICES}
         onChange={(reveal) => change({ reveal })}
       />
-      <NumberField
+      <NumberSetting
         id={`${idPrefix}-seconds-until-sharp`}
         label="Sekunden bis scharf"
         value={poster.secondsUntilSharp}
@@ -187,17 +163,13 @@ function PosterRoundSettingsFields({ settings, onChange, idPrefix }: SettingsFie
         max={90}
         onChange={(secondsUntilSharp) => change({ secondsUntilSharp })}
       />
-      <div className="flex items-center gap-2">
-        <input
-          id={`${idPrefix}-help`}
-          type="checkbox"
-          className="size-4 accent-primary"
-          checked={poster.help}
-          onChange={(event) => change({ help: event.target.checked })}
-        />
-        <Label htmlFor={`${idPrefix}-help`}>Hilfe mit Titeln</Label>
-      </div>
-      <NumberField
+      <SwitchSetting
+        id={`${idPrefix}-help`}
+        label="Hilfe mit Titeln"
+        checked={poster.help}
+        onChange={(help) => change({ help })}
+      />
+      <NumberSetting
         id={`${idPrefix}-help-after-seconds`}
         label="Hilfe ab Sekunde"
         value={poster.helpAfterSeconds}
@@ -205,7 +177,7 @@ function PosterRoundSettingsFields({ settings, onChange, idPrefix }: SettingsFie
         max={poster.secondsUntilSharp}
         onChange={(helpAfterSeconds) => change({ helpAfterSeconds })}
       />
-      <NumberField
+      <NumberSetting
         id={`${idPrefix}-help-options`}
         label="Titel in der Hilfe"
         value={poster.helpOptions}
@@ -239,7 +211,7 @@ function PosterRoundSettingsFields({ settings, onChange, idPrefix }: SettingsFie
         />
       )}
       <TmdbAttribution />
-    </div>
+    </SettingsGroups>
   )
 }
 
@@ -318,7 +290,7 @@ function Help({ options, className, onTap }: HelpProps) {
         <li key={title}>
           {onTap ? (
             <Button
-              variant="outline"
+              variant="secondary"
               className="h-auto min-h-10 py-2 whitespace-normal"
               onClick={() => onTap(title)}
             >

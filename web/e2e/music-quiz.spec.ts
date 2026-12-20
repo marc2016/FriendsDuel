@@ -32,7 +32,6 @@ async function addMusicQuiz(page: Page) {
   await expect(entries).toHaveCount(position + 1)
   const round = await entrySettingsOf(page, position)
   await round.getByLabel('Zahl der Lieder').fill('1')
-  await round.getByRole('button', { name: `Runde ${position + 1} übernehmen` }).click()
   await expect(
     (await showSettingsSection(page, 'Playlist')).getByRole('listitem').nth(position),
   ).toContainText('1 Lied · alle Pakete')

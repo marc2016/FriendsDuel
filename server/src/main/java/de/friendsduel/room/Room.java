@@ -1145,11 +1145,23 @@ public record Room(
   // Bots sit out the rounds of types they cannot play.
   private Predicate<Nickname> playsIn(PlaylistEntry entry, RoundStarter roundStarter) {
     boolean botsCanPlay = roundStarter.botsCanPlay(entry.roundType());
-    return nickname -> isConnected(nickname) && (botsCanPlay || !isBot(nickname));
+    boolean thinkingBotsCanPlay = roundStarter.thinkingBotsCanPlay(entry.roundType());
+    return nickname ->
+        isConnected(nickname)
+            && levelOf(nickname)
+                .map(level -> level.thinks() ? thinkingBotsCanPlay : botsCanPlay)
+                .orElse(true);
   }
 
   private static boolean isConnectedHuman(Player player) {
     return player.connected() && player.isHuman();
+  }
+
+  private Optional<BotLevel> levelOf(Nickname nickname) {
+    return players.stream()
+        .filter(player -> player.nickname().equals(nickname))
+        .findFirst()
+        .flatMap(player -> Optional.ofNullable(player.bot()));
   }
 
   private boolean isBot(Nickname nickname) {

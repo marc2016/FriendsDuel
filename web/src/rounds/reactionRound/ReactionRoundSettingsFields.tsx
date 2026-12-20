@@ -1,34 +1,27 @@
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
+import { NumberSetting, SettingsGroups } from '@/components/settings/fields'
 import type { ReactionRoundSettings } from '@/generated/messages'
 import type { SettingsFieldsProps } from '@/rounds/roundTypes'
 
 export function ReactionRoundSettingsFields({ settings, onChange, idPrefix }: SettingsFieldsProps) {
   const { heats, points } = settings as ReactionRoundSettings
   return (
-    <div className="flex flex-col gap-3">
-      <div className="flex flex-col gap-2">
-        <Label htmlFor={`${idPrefix}-heats`}>Durchgänge</Label>
-        <Input
-          id={`${idPrefix}-heats`}
-          type="number"
-          min={1}
-          max={10}
-          value={heats}
-          onChange={(event) => onChange({ ...settings, heats: Number(event.target.value) })}
-        />
-      </div>
-      <div className="flex flex-col gap-2">
-        <Label htmlFor={`${idPrefix}-points`}>Punkte je Durchgang</Label>
-        <Input
-          id={`${idPrefix}-points`}
-          type="number"
-          min={1}
-          max={100}
-          value={points}
-          onChange={(event) => onChange({ ...settings, points: Number(event.target.value) })}
-        />
-      </div>
-    </div>
+    <SettingsGroups>
+      <NumberSetting
+        id={`${idPrefix}-heats`}
+        label="Durchgänge"
+        min={1}
+        max={10}
+        value={heats}
+        onChange={(value) => onChange({ ...settings, heats: value })}
+      />
+      <NumberSetting
+        id={`${idPrefix}-points`}
+        label="Punkte je Durchgang"
+        min={1}
+        max={100}
+        value={points}
+        onChange={(value) => onChange({ ...settings, points: value })}
+      />
+    </SettingsGroups>
   )
 }

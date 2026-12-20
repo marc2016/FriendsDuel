@@ -1,6 +1,4 @@
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
-import { NativeSelect } from '@/components/ui/native-select'
+import { NumberSetting, SelectSetting, SettingsGroups } from '@/components/settings/fields'
 import type { DrawingGuessChoices, DrawingGuessSettings } from '@/generated/messages'
 import type { SettingsFieldsProps } from '@/rounds/roundTypes'
 
@@ -28,52 +26,46 @@ export function DrawingGuessSettingsFields({
   const { packs } = (choices as DrawingGuessChoices | null) ?? { packs: [] }
   const change = (changed: Partial<DrawingGuessSettings>) => onChange({ ...current, ...changed })
   return (
-    <div className="flex flex-col gap-3">
-      <div className="flex flex-col gap-2">
-        <Label htmlFor={`${idPrefix}-pack`}>Paket</Label>
-        <NativeSelect
-          id={`${idPrefix}-pack`}
-          value={current.pack ?? ''}
-          onChange={(event) => {
-            const chosen = packs.find((offered) => offered.id === event.target.value)
-            change({ pack: chosen?.id ?? null, packName: chosen?.name ?? null })
-          }}
-        >
-          <option value="">Alle Pakete</option>
-          {packs.map((offered) => (
-            <option key={offered.id} value={offered.id}>
-              {offered.hasTerms ? offered.name : `${offered.name} (keine Begriffe)`}
-            </option>
-          ))}
-        </NativeSelect>
-      </div>
-      <div className="flex flex-col gap-2">
-        <Label htmlFor={`${idPrefix}-difficulty`}>Schwierigkeit</Label>
-        <NativeSelect
-          id={`${idPrefix}-difficulty`}
-          value={current.difficulty ?? ''}
-          onChange={(event) => change({ difficulty: event.target.value || null })}
-        >
-          {DIFFICULTIES.map(({ value, label }) => (
-            <option key={value} value={value}>
-              {label}
-            </option>
-          ))}
-        </NativeSelect>
-      </div>
+    <SettingsGroups>
+      <SelectSetting
+        id={`${idPrefix}-pack`}
+        label="Paket"
+        value={current.pack ?? ''}
+        onChange={(value) => {
+          const chosen = packs.find((offered) => offered.id === value)
+          change({ pack: chosen?.id ?? null, packName: chosen?.name ?? null })
+        }}
+      >
+        <option value="">Alle Pakete</option>
+        {packs.map((offered) => (
+          <option key={offered.id} value={offered.id}>
+            {offered.hasTerms ? offered.name : `${offered.name} (keine Begriffe)`}
+          </option>
+        ))}
+      </SelectSetting>
+      <SelectSetting
+        id={`${idPrefix}-difficulty`}
+        label="Schwierigkeit"
+        value={current.difficulty ?? ''}
+        onChange={(value) => change({ difficulty: value || null })}
+      >
+        {DIFFICULTIES.map(({ value, label }) => (
+          <option key={value} value={value}>
+            {label}
+          </option>
+        ))}
+      </SelectSetting>
       {NUMBERS.map(({ key, label, min, max }) => (
-        <div key={key} className="flex flex-col gap-2">
-          <Label htmlFor={`${idPrefix}-${key}`}>{label}</Label>
-          <Input
-            id={`${idPrefix}-${key}`}
-            type="number"
-            min={min}
-            max={max}
-            value={current[key]}
-            onChange={(event) => change({ [key]: Number(event.target.value) })}
-          />
-        </div>
+        <NumberSetting
+          key={key}
+          id={`${idPrefix}-${key}`}
+          label={label}
+          min={min}
+          max={max}
+          value={current[key]}
+          onChange={(value) => change({ [key]: value })}
+        />
       ))}
-    </div>
+    </SettingsGroups>
   )
 }

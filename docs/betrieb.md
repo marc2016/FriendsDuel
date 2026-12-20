@@ -46,7 +46,7 @@ Nach einer Änderung an `.env` übernimmt `docker compose up --detach --wait` di
 
 ### Abbilder aus GitHub
 
-Der Workflow `.github/workflows/build.yml` prüft jeden Pull Request und jeden Push auf `main` mit allen Tests: Server-Tests, Prüfungen und Browser-Tests der Oberfläche und die Compose-Tests gegen die drei Container. Danach baut er die Abbilder für `linux/amd64` und `linux/arm64` und legt sie in der GitHub-Registry ab:
+Der Workflow `.github/workflows/build.yml` prüft jeden Pull Request und jeden Push auf `main` mit allen Tests: Server-Tests, Prüfungen der Oberfläche und Browser-Tests laufen als drei Jobs nebeneinander, danach die Compose-Tests gegen die drei Container. Danach baut er die Abbilder für `linux/amd64` und `linux/arm64` und legt sie in der GitHub-Registry ab:
 
 | Abbild | Tags |
 |---|---|
@@ -75,6 +75,7 @@ Der erste Bau lädt Maven- und npm-Pakete und dauert einige Minuten. Alle übrig
 | `FRIENDSDUEL_SITE_ADMIN_SECRET` | leer | Geheimnis für den Admin-Bereich unter `/admin`, siehe [Einstellungen des Betreibers](#einstellungen-des-betreibers). Ohne Geheimnis kann sich niemand anmelden. Umlaute und andere Zeichen außerhalb von ASCII sind erlaubt; `.env` muss dafür als UTF-8 gespeichert sein. Enthält das Geheimnis `$`, `#`, Leerzeichen oder Anführungszeichen, gehört es in einfache Anführungszeichen, etwa `FRIENDSDUEL_SITE_ADMIN_SECRET='Sesam öffne dich'`. |
 | `FRIENDSDUEL_TEST_ROUND_ENABLED` | `false` | Optionaler Startwert: `true` bietet die Testrunde in der Auswahl der Rundentypen an, solange der Hauptadmin sie im Admin-Bereich nie umgeschaltet hat. Danach gilt die dort gespeicherte Einstellung, siehe [Lokal starten](entwicklung.md#lokal-starten). |
 | `FRIENDSDUEL_INTRO_ENABLED` | `true` | `false` schaltet den Einzug über den roten Teppich vor der ersten Runde ab; der Abend beginnt dann sofort mit Runde 1. |
+| `FRIENDSDUEL_THINKINGBOTS_DAILYREQUESTS` | `1000` | Höchstzahl der Anfragen der KI-Bots an das Sprachmodell pro Tag, siehe [KI-Bots](#ki-bots). |
 | `FRIENDSDUEL_PORT` | `8000` | Port des Rechners, unter dem `web` erreichbar ist |
 | `FRIENDSDUEL_VERSION` | `latest` | Welche Abbilder Compose aus der GitHub-Registry lädt: `latest` ist der neueste Stand von `main`, eine Versionsnummer wie `1.2.0` oder `1.2` hält den Betrieb auf einer Version fest. |
 | `FRIENDSDUEL_TMDB_API_KEY` | leer | Optionaler Startwert für den API-Schlüssel von TMDB, siehe [Rundentyp „Filmplakate“](#rundentyp-filmplakate). Er gilt, solange der Hauptadmin im Admin-Bereich nie einen Schlüssel gespeichert oder entfernt hat; danach gilt der dort gespeicherte Stand. Leer oder nicht gesetzt gilt wie kein Schlüssel. Der Startwert wird nicht bei TMDB geprüft. |
@@ -181,6 +182,18 @@ Der „Bildzoom“ zeigt Bilder von [Wikimedia Commons](https://commons.wikimedi
 
 Im Katalog stehen nur Bilder unter einer freien Lizenz, die Zeigen und Bearbeiten erlaubt: gemeinfrei, CC0, CC BY und CC BY-SA. Nach jedem Bild nennt die Auflösung Urheber, Lizenz mit Verweis, „Ausschnitt“ und die Dateiseite auf Commons; während der Runde steht „Bilder: Wikimedia Commons“ im Fuß, und die Einstellungen des Rundentyps nennen die Quelle. Die Angaben im Katalog wurden einmalig mit `scripts/bildzoom-commons.py` aus Commons übernommen, der Startbestand mit `scripts/bildzoom-startbestand.py` erzeugt.
 
+### KI-Bots
+
+Neben den Bots mit fester Stärke (Leicht, Mittel, Schwer) kann ein Raum-Admin KI-Bots dazuholen: „Quiz-Ass“, „Spaßvogel“ und „Bluffer“. Hinter ihnen steht ein Sprachmodell, das bei „Wer bin ich?“ Fragen stellt, raten und Fragen anderer beantwortet, bei „Undercover“ Hinweise gibt, abstimmt und als Spion rät, und bei „Stadt, Land, Fluss“ Wörter schreibt. In den übrigen Spielen spielen sie wie ein mittlerer (Spaßvogel, Bluffer) oder schwerer Bot (Quiz-Ass).
+
+So schaltet man sie ein:
+
+1. Ein Sprachmodell mit OpenAI-kompatibler Schnittstelle (`POST <Adresse>/chat/completions`) wählen, etwa einen gehosteten Dienst oder ein eigenes [Ollama](https://ollama.com) (`http://<rechner>:11434/v1`).
+2. Als Hauptadmin unter `/admin` im Abschnitt „Einstellungen“ bei „Sprachmodell für KI-Bots“ Adresse, Modell und, wenn der Dienst einen verlangt, den API-Schlüssel eintragen und speichern. Ein leeres Schlüsselfeld behält den gespeicherten Schlüssel; „Entfernen“ löscht Adresse, Modell und Schlüssel.
+3. Den Schalter „KI-Bots“ einschalten. Erst dann bieten die Lobbys die KI-Bots an.
+
+Der Server spricht das Modell über [Spring AI](https://docs.spring.io/spring-ai/reference/) an und baut den Zugang aus den Einstellungen des Admin-Bereichs, sobald sie sich ändern; ein Neustart ist nicht nötig. Er schickt dem Modell nur die Spielregeln, was der Bot gerade sehen darf, und die Anzeigenamen der Mitspieler, nie andere Daten. Jede Frage geht einmal hinaus; die Antwort bleibt im Speicher. Antwortet das Modell nicht innerhalb von 15 Sekunden, ist die Antwort leer oder berührt sie die Themen, die FriendsDuel ausspart, nimmt der Bot einen einfachen Zug ohne Modell, damit keine Runde hängt. Pro Tag (UTC) stellt der Server höchstens `friendsduel.thinking-bots.daily-requests` Anfragen, danach spielen KI-Bots bis Mitternacht ohne Modell weiter. Der Schlüssel steht wie der TMDB-Schlüssel im Klartext in der Datenbank und damit in jeder Sicherung. Die Kosten eines gehosteten Dienstes trägt, wer ihn einträgt.
+
 ## Einstellungen des Betreibers
 
 | Einstellung | Umgebungsvariable | Standard | Wirkung |
@@ -190,6 +203,7 @@ Im Katalog stehen nur Bilder unter einer freien Lizenz, die Zeigen und Bearbeite
 | `friendsduel.test-round.enabled` | `FRIENDSDUEL_TEST_ROUND_ENABLED` | `false` | Optionaler Startwert für die Testrunde („wer zuerst buzzert, bekommt die Punkte“), die nur der Prüfung der Plattform dient. `true` bietet sie in der Auswahl der Rundentypen an, solange der Hauptadmin sie im Admin-Bereich nie umgeschaltet hat; danach gilt die dort gespeicherte Einstellung, siehe [Lokal starten](entwicklung.md#lokal-starten). |
 | `friendsduel.intro.enabled` | `FRIENDSDUEL_INTRO_ENABLED` | `true` | Spielt vor der ersten Runde eines Abends den Einzug der Gäste über den roten Teppich. Die Tests schalten ihn ab. |
 | `friendsduel.tmdb.api-key` | `FRIENDSDUEL_TMDB_API_KEY` | leer | Optionaler Startwert für den API-Schlüssel (v3) oder das Lesezugriffs-Token (v4) von TMDB. Er gilt, solange der Hauptadmin im Admin-Bereich nie einen Schlüssel gespeichert oder entfernt hat; danach gilt der dort gespeicherte Stand, auch „kein Schlüssel“. Nur mit Schlüssel bietet der Server den Rundentyp „Filmplakate“ an und verbindet sich mit TMDB; ein leerer Wert gilt wie keiner. Siehe [Rundentyp „Filmplakate“](#rundentyp-filmplakate). |
+| `friendsduel.thinking-bots.daily-requests` | `FRIENDSDUEL_THINKINGBOTS_DAILYREQUESTS` | `1000` | Höchstzahl der Anfragen der KI-Bots an das Sprachmodell pro Tag (UTC). Siehe [KI-Bots](#ki-bots). |
 | `friendsduel.music-quiz.enabled` | `FRIENDSDUEL_MUSIC_QUIZ_ENABLED` | `false` | Optionaler Startwert für den Schalter „Musikquiz“. Er gilt, solange der Hauptadmin den Schalter im Admin-Bereich nie umgelegt hat. Siehe [Rundentyp „Musikquiz“](#rundentyp-musikquiz). |
 | `friendsduel.deezer.base-url` | `FRIENDSDUEL_DEEZER_BASE_URL` | `https://api.deezer.com` | Nur für Tests: Basisadresse der Deezer-API, damit Tests auf eine Nachbildung zeigen können. Im Betrieb nicht setzen. |
 | `friendsduel.tmdb.api-url` | `FRIENDSDUEL_TMDB_API_URL` | `https://api.themoviedb.org/3` | Nur für Tests: Basisadresse der TMDB-API, damit Tests auf eine Nachbildung zeigen können. Im Betrieb nicht setzen. |

@@ -22,6 +22,7 @@ const roomInRoundBreak: RoomView = {
   roundTypes: [
     {
       botsCanPlay: false,
+      thinkingBotsCanPlay: false,
       id: 'testRound',
       name: 'Testrunde',
       defaultSettings: { points: 10 },
@@ -245,7 +246,7 @@ describe('RoundBreakPage', () => {
 
     await user.click(screen.getByRole('button', { name: 'Einstellungen' }))
 
-    expect(screen.getByRole('dialog', { name: 'Einstellungen' })).toBeInTheDocument()
+    expect(screen.getByRole('dialog', { name: 'Spielleitung' })).toBeInTheDocument()
   })
 
   it('offers a player without the role room admin no settings menu', () => {
@@ -331,6 +332,7 @@ function player(nickname: string) {
 
 const ESTIMATION_DUEL = {
   botsCanPlay: true,
+  thinkingBotsCanPlay: false,
   id: 'estimationDuel',
   name: 'Schätzduell',
   defaultSettings: {},

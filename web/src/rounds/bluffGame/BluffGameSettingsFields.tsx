@@ -1,33 +1,6 @@
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
-import { NativeSelect } from '@/components/ui/native-select'
+import { NumberSetting, SelectSetting, SettingsGroups } from '@/components/settings/fields'
 import type { BluffGameChoices, BluffGameSettings } from '@/generated/messages'
 import type { SettingsFieldsProps } from '@/rounds/roundTypes'
-
-type NumberFieldProps = {
-  id: string
-  label: string
-  min: number
-  max: number
-  value: number
-  onChange: (value: number) => void
-}
-
-function NumberField({ id, label, min, max, value, onChange }: NumberFieldProps) {
-  return (
-    <div className="flex flex-col gap-2">
-      <Label htmlFor={id}>{label}</Label>
-      <Input
-        id={id}
-        type="number"
-        min={min}
-        max={max}
-        value={value}
-        onChange={(event) => onChange(Number(event.target.value))}
-      />
-    </div>
-  )
-}
 
 export function BluffGameSettingsFields({
   settings,
@@ -39,9 +12,9 @@ export function BluffGameSettingsFields({
     settings as BluffGameSettings
   const { packs } = choices as BluffGameChoices
   return (
-    <div className="flex flex-col gap-3">
+    <SettingsGroups>
       <p className="text-sm text-muted-foreground">Am meisten Spaß ab 3 Spielern.</p>
-      <NumberField
+      <NumberSetting
         id={`${idPrefix}-questions`}
         label="Zahl der Fragen"
         min={1}
@@ -49,25 +22,23 @@ export function BluffGameSettingsFields({
         value={questions}
         onChange={(value) => onChange({ ...settings, questions: value })}
       />
-      <div className="flex flex-col gap-2">
-        <Label htmlFor={`${idPrefix}-pack`}>Paket</Label>
-        <NativeSelect
-          id={`${idPrefix}-pack`}
-          value={pack ?? ''}
-          onChange={(event) => {
-            const chosen = packs.find((offered) => offered.id === event.target.value)
-            onChange({ ...settings, pack: chosen?.id ?? null, packName: chosen?.name ?? null })
-          }}
-        >
-          <option value="">Alle Pakete</option>
-          {packs.map((offered) => (
-            <option key={offered.id} value={offered.id}>
-              {offered.hasQuestions ? offered.name : `${offered.name} (keine Fragen)`}
-            </option>
-          ))}
-        </NativeSelect>
-      </div>
-      <NumberField
+      <SelectSetting
+        id={`${idPrefix}-pack`}
+        label="Paket"
+        value={pack ?? ''}
+        onChange={(value) => {
+          const chosen = packs.find((offered) => offered.id === value)
+          onChange({ ...settings, pack: chosen?.id ?? null, packName: chosen?.name ?? null })
+        }}
+      >
+        <option value="">Alle Pakete</option>
+        {packs.map((offered) => (
+          <option key={offered.id} value={offered.id}>
+            {offered.hasQuestions ? offered.name : `${offered.name} (keine Fragen)`}
+          </option>
+        ))}
+      </SelectSetting>
+      <NumberSetting
         id={`${idPrefix}-seconds-to-bluff`}
         label="Sekunden zum Bluffen"
         min={20}
@@ -75,7 +46,7 @@ export function BluffGameSettingsFields({
         value={secondsToBluff}
         onChange={(value) => onChange({ ...settings, secondsToBluff: value })}
       />
-      <NumberField
+      <NumberSetting
         id={`${idPrefix}-seconds-to-vote`}
         label="Sekunden zum Abstimmen"
         min={10}
@@ -83,7 +54,7 @@ export function BluffGameSettingsFields({
         value={secondsToVote}
         onChange={(value) => onChange({ ...settings, secondsToVote: value })}
       />
-      <NumberField
+      <NumberSetting
         id={`${idPrefix}-points-for-truth`}
         label="Punkte für die Wahrheit"
         min={1}
@@ -91,7 +62,7 @@ export function BluffGameSettingsFields({
         value={pointsForTruth}
         onChange={(value) => onChange({ ...settings, pointsForTruth: value })}
       />
-      <NumberField
+      <NumberSetting
         id={`${idPrefix}-points-per-fooled`}
         label="Punkte je hereingelegtem Spieler"
         min={1}
@@ -99,6 +70,6 @@ export function BluffGameSettingsFields({
         value={pointsPerFooled}
         onChange={(value) => onChange({ ...settings, pointsPerFooled: value })}
       />
-    </div>
+    </SettingsGroups>
   )
 }

@@ -86,7 +86,13 @@ test('during a round the room admin finds all sections in the settings menu, can
 
   const menu = await openSettings(anna, 'Spieler')
 
-  await expect(menu.getByRole('tab')).toHaveText(['Raum', 'Playlist', 'Spieler', 'Punkte'])
+  await expect(menu.getByRole('tab')).toHaveText([
+    'Raum',
+    'Playlist',
+    'Spiele',
+    'Spieler',
+    'Punkte',
+  ])
   for (const page of [ben, screen]) {
     await expect(page.getByRole('button', { name: 'Einstellungen' })).toHaveCount(0)
   }
@@ -116,6 +122,9 @@ test('when the room admin corrects a score in the settings menu, players and tel
   await addTestRound(anna, 10)
   await startEvening(anna)
   await expect(ben.getByRole('button', { name: 'Buzzer' })).toBeVisible()
+  // Paused, so that the short test round does not end and close the menu while it opens.
+  await anna.getByRole('button', { name: 'Anhalten' }).click()
+  await expect(anna.getByRole('button', { name: 'Fortsetzen' })).toBeVisible()
 
   const menu = await openSettings(anna, 'Punkte')
   await menu.getByLabel('Team').selectOption({ label: 'Rot' })

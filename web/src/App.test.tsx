@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, within } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type {
   AccountSummaryView,
@@ -245,6 +245,7 @@ const TEST_ROUND_OFFERED = [
     lineup: 'EVERYONE' as const,
     minutes: 5,
     botsCanPlay: false,
+    thinkingBotsCanPlay: false,
   },
 ]
 
@@ -1333,6 +1334,7 @@ describe('App', () => {
         roundTypes: [
           {
             botsCanPlay: false,
+            thinkingBotsCanPlay: false,
             id: 'testRound',
             name: 'Testrunde',
             defaultSettings: { points: 10 },
@@ -1367,7 +1369,7 @@ describe('App', () => {
     ])
   })
 
-  it('asks the server to change the settings of a round when the room admin applies them in the settings menu', async () => {
+  it('asks the server to change the settings of a round when the room admin changes them in the settings menu', async () => {
     const user = userEvent.setup()
     render(<App />)
     act(() =>
@@ -1380,17 +1382,17 @@ describe('App', () => {
       }),
     )
     await user.click(screen.getByRole('button', { name: 'Einstellungen' }))
-    await user.click(screen.getByRole('tab', { name: 'Playlist' }))
-    const section = screen.getByRole('tabpanel', { name: 'Playlist' })
-    await user.click(within(section).getByRole('button', { name: 'Runde 1 einstellen' }))
+    await user.click(screen.getByRole('tab', { name: 'Spiele' }))
+    const section = screen.getByRole('tabpanel', { name: 'Spiele' })
 
     await user.clear(within(section).getByLabelText('Punkte'))
     await user.type(within(section).getByLabelText('Punkte'), '30')
-    await user.click(within(section).getByRole('button', { name: 'Runde 1 übernehmen' }))
 
-    expect(FakeWebSocket.latest.sent).toEqual([
-      { type: 'setPlaylistEntrySettings', position: 0, settings: { points: 30 } },
-    ])
+    await waitFor(() =>
+      expect(FakeWebSocket.latest.sent).toEqual([
+        { type: 'setPlaylistEntrySettings', position: 0, settings: { points: 30 } },
+      ]),
+    )
   })
 
   it('offers the room admin to change the playlist in the settings menu again once a new evening is prepared after the result', async () => {
@@ -2177,6 +2179,10 @@ describe('App', () => {
         tmdbApiKeySet: false,
         testRoundEnabled: false,
         musicQuizEnabled: false,
+        languageModelUrl: null,
+        languageModelName: null,
+        languageModelKeySet: false,
+        thinkingBotsEnabled: false,
       }),
     )
 
@@ -2188,6 +2194,10 @@ describe('App', () => {
         tmdbApiKeySet: false,
         testRoundEnabled: true,
         musicQuizEnabled: false,
+        languageModelUrl: null,
+        languageModelName: null,
+        languageModelKeySet: false,
+        thinkingBotsEnabled: false,
       }),
     )
 
@@ -2205,6 +2215,10 @@ describe('App', () => {
         tmdbApiKeySet: false,
         testRoundEnabled: false,
         musicQuizEnabled: false,
+        languageModelUrl: null,
+        languageModelName: null,
+        languageModelKeySet: false,
+        thinkingBotsEnabled: false,
       }),
     )
 
@@ -2220,6 +2234,10 @@ describe('App', () => {
         tmdbApiKeySet: true,
         testRoundEnabled: false,
         musicQuizEnabled: false,
+        languageModelUrl: null,
+        languageModelName: null,
+        languageModelKeySet: false,
+        thinkingBotsEnabled: false,
       }),
     )
     expect(screen.getByRole('region', { name: 'Einstellungen' })).toHaveTextContent(
@@ -2396,6 +2414,10 @@ describe('App', () => {
         tmdbApiKeySet: false,
         testRoundEnabled: false,
         musicQuizEnabled: false,
+        languageModelUrl: null,
+        languageModelName: null,
+        languageModelKeySet: false,
+        thinkingBotsEnabled: false,
       }),
     )
     await user.type(screen.getByLabelText('TMDB-API-Schlüssel'), '0123456789abcdef')

@@ -1,6 +1,7 @@
 import { useCallback, useContext, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { ShowMomentsContext, type ShowMoment } from '@/connection/showMoments'
-import { SoundBoard, type Sound } from './SoundBoard'
+import { ROUND_TYPE_BLOCKS } from '@/rounds/roundTypes'
+import { SoundBoard, type Sound, type Tone } from './SoundBoard'
 import { rememberedSpectatorMuted, rememberSpectatorMuted } from './spectatorMuted'
 
 const NOTHING_TO_SUBSCRIBE = () => () => {}
@@ -30,6 +31,10 @@ export function useSpectatorSound() {
       const sound = soundOf(moment)
       if (board?.unlocked && !muted && sound) {
         board.play(sound)
+      }
+      const tones = tonesOf(moment)
+      if (board?.unlocked && !muted && tones) {
+        board.playTones(tones)
       }
     }
   }, [board, muted, showMoments])
@@ -66,6 +71,13 @@ export function useSpectatorSound() {
       setMuted(!muted)
     },
   }
+}
+
+/** The tones a round type gives to one of its effects, such as the sound of a lit field. */
+function tonesOf(moment: ShowMoment): Tone[] | undefined {
+  return moment.type === 'roundEffect'
+    ? ROUND_TYPE_BLOCKS[moment.roundType]?.sounds?.(moment.effect)
+    : undefined
 }
 
 function soundOf(moment: ShowMoment): Sound | undefined {

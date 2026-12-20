@@ -71,7 +71,6 @@ async function addTaboo(
   if (typed) {
     await round.getByLabel('Erklären').selectOption({ label: 'Getippt (online ohne Anruf)' })
   }
-  await round.getByRole('button', { name: `Runde ${position + 1} übernehmen` }).click()
   await expect(
     (await showSettingsSection(page, 'Playlist')).getByRole('listitem').nth(position),
   ).toContainText(`${seconds} s`)

@@ -1,8 +1,11 @@
 package de.friendsduel.round.undercover;
 
+import de.friendsduel.room.BotLevel;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Team;
+import de.friendsduel.round.BotMind;
+import de.friendsduel.round.BotMove;
 import de.friendsduel.round.Lineup;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEffect;
@@ -66,9 +69,21 @@ class UndercoverRoundType implements RoundType<UndercoverSettings, UndercoverRou
   private static final int MAX_GUESS_LENGTH = 40;
 
   private final WordPairCatalog catalog;
+  private final BotMind mind;
 
-  UndercoverRoundType(WordPairCatalog catalog) {
+  UndercoverRoundType(WordPairCatalog catalog, BotMind mind) {
     this.catalog = catalog;
+    this.mind = mind;
+  }
+
+  @Override
+  public boolean thinkingBotsCanPlay() {
+    return true;
+  }
+
+  @Override
+  public Optional<BotMove> botMove(UndercoverRound state, Nickname bot, BotLevel level) {
+    return UndercoverBot.move(state, bot, level, mind);
   }
 
   @Override

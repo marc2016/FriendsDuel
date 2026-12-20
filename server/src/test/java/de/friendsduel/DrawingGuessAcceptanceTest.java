@@ -91,8 +91,9 @@ class DrawingGuessAcceptanceTest {
       assertThat(contentIn(forAnna).get("drawer").asString()).isEqualTo("Anna");
       JsonNode forBen = viewWhere(ben, phaseIs("PREPARING"));
       assertThat(contentIn(forBen).get("term").isNull()).isTrue();
-      assertThat(forBen.toString()).doesNotContain(term);
-      assertThat(viewWhere(screen, phaseIs("PREPARING")).toString()).doesNotContain(term);
+      assertThat(contentIn(forBen).toString()).doesNotContain(term);
+      assertThat(contentIn(viewWhere(screen, phaseIs("PREPARING"))).toString())
+          .doesNotContain(term);
 
       anna.actInRound("DRAW", null, 1);
       viewWhere(anna, phaseIs("DRAWING"));

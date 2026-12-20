@@ -34,7 +34,6 @@ async function playWithCategories(page: Page, categories: number) {
   await openSettings(page, 'Playlist')
   const round = await entrySettingsOf(page, 0)
   await round.getByLabel('Zahl der Kategorien').fill(String(categories))
-  await round.getByRole('button', { name: 'Runde 1 übernehmen' }).click()
   await expect(
     (await showSettingsSection(page, 'Playlist')).getByRole('listitem').first(),
   ).toContainText(`3 × ${categories} Kategorien`)

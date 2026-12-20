@@ -13,6 +13,7 @@ import type { RoomView } from '@/generated/messages'
 import { whoIsAtTurn } from '@/lib/atTurn'
 import { invitationLink } from '@/lib/invitation'
 import { HostAnnouncement } from '@/looks/host/HostAnnouncement'
+import { StudioBackdrop } from '@/looks/studioRoom/StudioBackdrop'
 import { cn } from '@/lib/utils'
 import { nameOfRoundType } from '@/rounds/roundTypes'
 import { useSpectatorSound } from '@/sound/useSpectatorSound'
@@ -28,9 +29,9 @@ type SpectatorPageProps = {
 }
 
 export function SpectatorPage({ room, serverClockOffset }: SpectatorPageProps) {
-  const sound = useSpectatorSound()
+  const sound = useSpectatorSound(room.phase)
   return (
-    <Stage sweeping>
+    <Stage backdrop={<StudioBackdrop room={room} />}>
       <main
         aria-label="Zuschaueransicht"
         className="spectator-view flex min-h-dvh flex-col gap-4 p-4 pb-24 lg:h-dvh lg:gap-6 lg:px-10 lg:pt-6 lg:pb-32"
@@ -207,7 +208,7 @@ function SpectatorRoundBreak({ room }: { room: RoomView }) {
   if (announced) {
     return (
       <div className="flex min-h-0 flex-1 flex-col justify-center gap-4 lg:grid lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-6">
-        <AnnouncementCard room={room} announced={announced} large />
+        <AnnouncementCard room={room} announced={announced} large inStudio />
         <HostAnnouncement
           roundNumber={announced.number}
           game={nameOfRoundType(room.roundTypes, announced.roundType)}

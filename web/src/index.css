@@ -803,6 +803,44 @@
   }
 }
 
+/* The TV as a studio room: a canvas of a few hundred pixels, drawn by studioRoom.ts and scaled up
+   without smoothing to cover the screen, under the same veil and scanlines as the stage. */
+@layer components {
+  .pixel-studio-backdrop {
+    background-color: #0b0620;
+  }
+
+  .pixel-studio-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    image-rendering: pixelated;
+  }
+
+  .pixel-score-plate {
+    background: rgb(11 7 22 / 0.85);
+    border: 3px solid var(--team-red);
+  }
+
+  .pixel-score-plate[data-team='BLUE'] {
+    border-color: var(--team-blue);
+  }
+
+  .pixel-studio-backdrop::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgb(11 7 22 / 0.5),
+      rgb(11 7 22 / 0.3) 55%,
+      rgb(11 7 22 / 0.15)
+    );
+  }
+}
+
 /* The phone: the board and the buzzer carry the round, the rest stays compact. */
 [data-look='pixel'] .match-scores {
   padding: 0;
@@ -1392,6 +1430,60 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 1.5rem;
+  }
+}
+
+/* In the TV studio the card is a low, wide band at the bottom: the example on the left, the game
+   and how it goes beside it, so the guests on the sofas above stay in view. */
+@media (width >= theme(--breakpoint-lg)) {
+  .announcement-card[data-size='studio'] {
+    display: grid;
+    grid-template-columns: minmax(0, 28vw) minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      'clip kicker kicker'
+      'clip name name'
+      'clip about steps'
+      'clip settings steps'
+      'clip accepted accepted';
+    align-content: start;
+    gap: 0.35rem 1.5rem;
+    padding: 1rem 1.5rem;
+    font-size: clamp(0.9rem, 1vw, 1.6rem);
+  }
+
+  .announcement-card[data-size='studio'] .announcement-card-body,
+  .announcement-card[data-size='studio'] .announcement-card-example {
+    display: contents;
+  }
+
+  .announcement-card[data-size='studio'] .announcement-card-kicker {
+    grid-area: kicker;
+  }
+
+  .announcement-card[data-size='studio'] .announcement-card-name {
+    grid-area: name;
+    font-size: 2.2em;
+  }
+
+  .announcement-card[data-size='studio'] .announcement-card-clip {
+    grid-area: clip;
+    align-self: center;
+  }
+
+  .announcement-card[data-size='studio'] .announcement-card-example > p {
+    grid-area: about;
+  }
+
+  .announcement-card[data-size='studio'] .announcement-card-body > div:last-child {
+    grid-area: steps;
+  }
+
+  .announcement-card[data-size='studio'] .announcement-card-settings {
+    grid-area: settings;
+  }
+
+  .announcement-card[data-size='studio'] .announcement-card-acceptances {
+    grid-area: accepted;
   }
 }
 

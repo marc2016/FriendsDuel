@@ -506,8 +506,13 @@ async function expectOnThePixelStage(onPage: Page) {
       getComputedStyle(document.documentElement).getPropertyValue('--frame-top'),
     ),
   ).toBe('#a99cff')
-  await expect(backdrop).toHaveCSS('background-image', /^url\("data:image\/png/)
-  await expect(backdrop).toHaveCSS('image-rendering', 'pixelated')
+  // The television shows the studio as a room drawn on a canvas, every other page a picture.
+  if ((await backdrop.getAttribute('data-scene')) === 'studio') {
+    await expect(onPage.getByTestId('studio-canvas')).toHaveCSS('image-rendering', 'pixelated')
+  } else {
+    await expect(backdrop).toHaveCSS('background-image', /^url\("data:image\/png/)
+    await expect(backdrop).toHaveCSS('image-rendering', 'pixelated')
+  }
   await expect(onPage.getByTestId('scanlines')).toBeVisible()
 }
 

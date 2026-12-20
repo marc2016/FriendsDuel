@@ -26,10 +26,10 @@ const Studio = (() => {
     8: '111101111101111', 9: '111101111001110', ':': '000010000010000',
   }
 
-  function make(ctx, camX, camY = 0) {
+  function make(ctx, camX, camY = 0, k = 1) {
     const rect = (x, y, w, h, c) => {
       ctx.fillStyle = c
-      ctx.fillRect(Math.round(x - camX), Math.round(y - camY), Math.round(w), Math.round(h))
+      ctx.fillRect(Math.round((x - camX) * k), Math.round((y - camY) * k), Math.round(w * k), Math.round(h * k))
     }
     const text = (s, x, y, c, size = 1) => {
       let cx = x
@@ -43,10 +43,22 @@ const Studio = (() => {
     const poly = (points, c) => {
       ctx.fillStyle = c
       ctx.beginPath()
-      points.forEach(([x, y], i) => (i ? ctx.lineTo(x - camX, y - camY) : ctx.moveTo(x - camX, y - camY)))
+      points.forEach(([x, y], i) => (i ? ctx.lineTo((x - camX) * k, (y - camY) * k) : ctx.moveTo((x - camX) * k, (y - camY) * k)))
       ctx.fill()
     }
-    return { rect, text, width, poly }
+    // A real player figure of the app, 32 × 44 on its own grid, drawn at twice the studio's
+    // resolution, centred on x with its feet on y. flip mirrors it.
+    const avatar = (name, x, y, mood = 'normal', flip = false) => {
+      const runs = (typeof FIGURES !== 'undefined' ? FIGURES : require('./figures.js'))[name][mood]
+      const a = k / 2
+      const sx = Math.round((x - camX) * k - 16 * a)
+      const sy = Math.round((y - camY) * k - 44 * a)
+      for (const [rx, ry, rw, rh, fill] of runs) {
+        ctx.fillStyle = fill
+        ctx.fillRect(sx + (flip ? 32 - rx - rw : rx) * a, sy + ry * a, rw * a, rh * a)
+      }
+    }
+    return { rect, text, width, poly, avatar }
   }
 
   // A person, 8 × 20 pixels at size 1, feet at (x, y). pose: walk | stand | sit | clap | back.
@@ -98,14 +110,19 @@ const Studio = (() => {
     r(step === 1 ? 5 : 4, 19 - (step === 1 ? 1 : 0), 3, 1, C.ink)
   }
 
-  function armchair(p, x, y, colour = C.velvet, dark = C.velvetDark) {
-    p.rect(x, y - 22, 16, 12, colour)
-    p.rect(x + 1, y - 21, 14, 2, dark)
-    p.rect(x - 2, y - 14, 4, 10, colour)
-    p.rect(x + 14, y - 14, 4, 10, colour)
-    p.rect(x, y - 10, 16, 6, dark)
-    p.rect(x + 1, y - 4, 2, 4, C.woodDark)
-    p.rect(x + 13, y - 4, 2, 4, C.woodDark)
+  // An armchair 22 wide: its back is drawn behind the figure, seat and arms in front of its legs.
+  function armchairBack(p, x, y, colour = C.velvet, dark = C.velvetDark) {
+    p.rect(x, y - 26, 22, 18, colour)
+    p.rect(x + 2, y - 24, 18, 2, dark)
+  }
+  function armchairFront(p, x, y, colour = C.velvet, dark = C.velvetDark) {
+    p.rect(x - 3, y - 14, 5, 10, colour)
+    p.rect(x + 20, y - 14, 5, 10, colour)
+    p.rect(x - 3, y - 15, 5, 1, dark)
+    p.rect(x + 20, y - 15, 5, 1, dark)
+    p.rect(x + 2, y - 8, 18, 4, dark)
+    p.rect(x, y - 4, 3, 4, C.woodDark)
+    p.rect(x + 19, y - 4, 3, 4, C.woodDark)
   }
 
   function spotlight(p, x, t, i, lit) {
@@ -271,7 +288,7 @@ const Studio = (() => {
   function paint(ctx, o) {
     const camX = o.camX || 0
     const t = o.t || 0
-    const p = make(ctx, camX, o.camY || 0)
+    const p = make(ctx, camX, o.camY || 0, o.k || 2)
     ctx.imageSmoothingEnabled = false
     backWall(p, t)
     gameBoard(p, t)
@@ -284,22 +301,23 @@ const Studio = (() => {
     for (const x of [60, 140, 220, 300, 380, 460, 540, 600]) spotlight(p, x, t, x / 80, true)
     talkRiser(p)
     // armchairs with the players, host chair on the left
-    const seats = [96, 172, 200, 228]
-    armchair(p, 60, 106, '#4a3a8a', '#2a1a5a')
-    seats.forEach((x, i) => armchair(p, x, 106))
+    const seats = [90, 166, 196, 226]
+    armchairBack(p, 54, 106, '#4a3a8a', '#2a1a5a')
+    armchairFront(p, 54, 106, '#4a3a8a', '#2a1a5a')
     PLAYERS.forEach((pl, i) => {
-      if (o.empty && i > 1) return
-      person(p, seats[i] + 4, 104, { ...pl, pose: o.cheer && i < 2 ? 'clap' : 'sit', facing: 'left', smile: true, phase: i }, t)
+      armchairBack(p, seats[i], 106)
+      if (!(o.empty && i > 1)) p.avatar(pl.name, seats[i] + 11, 103, o.cheer && i < 2 ? 'happy' : 'normal')
+      armchairFront(p, seats[i], 106)
     })
     // players stand behind the podiums, which hide their legs
     PLAYERS.forEach((pl, i) => {
-      const x = i < 2 ? 352 + i * 20 : 536 + (i - 2) * 20
-      person(p, x, 108, { ...pl, pose: 'stand', facing: i < 2 ? 'right' : 'left', smile: true }, t)
+      const x = i < 2 ? 356 + i * 22 : 540 + (i - 2) * 22
+      p.avatar(pl.name, x, 104, 'normal')
     })
     gameFurniture(p)
     // the host walks between the two areas or stands where o.hostX says
     const hostX = o.hostX !== undefined ? o.hostX : 40 + ((t * 18) % 60)
-    person(p, hostX, o.hostY || 124, { ...HOST, pose: o.hostX !== undefined ? 'stand' : 'walk', card: true, facing: o.hostFacing || 'right', size: 1 }, t)
+    p.avatar('Host', hostX, (o.hostY || 124) - (o.hostX === undefined && Math.floor(t * 6) % 2 ? 1 : 0), 'normal', o.hostFacing === 'left')
     // the host lectern stands in front of the host
     p.rect(450, 108, 20, 18, '#2a1a50')
     p.rect(448, 106, 24, 3, C.gold)

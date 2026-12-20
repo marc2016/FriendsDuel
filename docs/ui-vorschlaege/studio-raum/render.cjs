@@ -11,7 +11,7 @@ fs.mkdirSync(out, { recursive: true })
 const fonts = path.join(here, '../../../web/node_modules/@fontsource')
 const font = (name, file) =>
   `@font-face{font-family:'${name}';src:url('file://${fonts}/${file}') format('woff2')}`
-const scene = fs.readFileSync(path.join(here, 'scene.js'), 'utf8')
+const scene = fs.readFileSync(path.join(here, 'figures.js'), 'utf8') + fs.readFileSync(path.join(here, 'scene.js'), 'utf8')
 
 const CSS = `
 ${font('Pixel Text', 'vt323/files/vt323-latin-400-normal.woff2')}
@@ -66,32 +66,40 @@ async function gif(browser, name, w, h, cw, ch, frames, kind) {
   const want = (n) => !only || n.includes(only)
 
   if (want('overview')) {
-    await shot(browser, 'studio-overview.png', 1860, 540, 620, 180, { t: 1.2, hostX: 300, hostY: 126, empty: false }, `
+    await shot(browser, 'studio-overview.png', 1860, 540, 1240, 360, { t: 1.2, hostX: 300, hostY: 126, empty: false }, `
       <div class="label" style="left:240px;top:24px">1 TALKSHOW-ECKE</div>
       <div class="label" style="left:1240px;top:24px">2 SPIELBEREICH</div>
       <div class="label" style="left:40px;top:470px">3 PUBLIKUM VORNE</div>
       <div class="label" style="left:900px;top:300px">4 KAMERA</div>`)
   }
   if (want('talk')) {
-    await shot(browser, 'tv-talk-show.png', 1920, 1080, 240, 135, { camX: 36, camY: 22, t: 2.1, hostX: 76, hostY: 120, hostFacing: 'right' }, `
+    await shot(browser, 'tv-talk-show.png', 1920, 1080, 480, 270, { camX: 36, camY: 22, t: 2.1, hostX: 76, hostY: 120, hostFacing: 'right' }, `
       <div class="bubble" style="left:60px;top:800px;width:1000px">Willkommen bei FriendsDuel! Heute: Rot gegen Blau. Anna, wie fühlst du dich?</div>`)
   }
   if (want('between')) {
-    await shot(browser, 'tv-between-games.png', 1920, 1080, 240, 135, { camX: 36, camY: 22, t: 0.4, hostX: 90, hostY: 124, applause: true, cheer: true }, `
+    await shot(browser, 'tv-between-games.png', 1920, 1080, 480, 270, { camX: 36, camY: 22, t: 0.4, hostX: 90, hostY: 124, applause: true, cheer: true }, `
       <div class="bubble" style="left:60px;top:800px;width:820px">Zurück in der Talkshow-Ecke! Rot führt mit 40 zu 30.</div>
       <div class="plate" style="right:60px;top:770px;width:560px"><div class="arcade gold" style="font-size:20px">ZWISCHENSTAND</div>
       <div style="font-size:44px;margin-top:10px"><span class="red">ROT 40</span> · <span class="blue">BLAU 30</span></div>
       <div style="font-size:30px;margin-top:6px">Als Nächstes: Schätzduell</div></div>`)
   }
+  if (want('interview')) {
+    await shot(browser, 'tv-interview-close-up.png', 1920, 1080, 960, 540, { camX: 40, camY: 52, k: 6, t: 0.7, hostX: 132, hostY: 124, hostFacing: 'left', dollyX: 640 }, `
+      <div class="bubble" style="left:1060px;top:70px;width:800px">Anna, ihr liegt vorne. Wer ist bei euch heute der Joker?</div>
+      <div style="position:absolute;left:0;bottom:90px;display:flex;align-items:stretch;box-shadow:6px 6px 0 #05030c">
+        <div style="background:#ff3b4f;width:24px"></div>
+        <div style="background:#05030c;padding:12px 28px;border:4px solid #ffd23f;border-left:0">
+          <div style="font-size:56px;line-height:1">ANNA</div><div class="red" style="font-size:32px">Team Rot · 40 Punkte</div></div></div>`)
+  }
   if (want('game')) {
-    await shot(browser, 'tv-game-area.png', 1920, 1080, 240, 135, { camX: 340, camY: 12, t: 1.0, hostX: 456, hostY: 116, dollyX: 640, hostFacing: 'left' })
+    await shot(browser, 'tv-game-area.png', 1920, 1080, 480, 270, { camX: 340, camY: 12, t: 1.0, hostX: 460, hostY: 110, dollyX: 640, hostFacing: 'left' })
   }
   if (want('audience')) {
     await shot(browser, 'tv-audience.png', 1920, 1080, 320, 180, { t: 0, applause: true }, '', 'paintAudience')
   }
   if (want('walk')) {
     const frames = Array.from({ length: 40 }, (_, i) => ({ camX: 0, t: i / 10 }))
-    await gif(browser, 'studio-depth.gif', 960, 540, 320, 180, frames)
+    await gif(browser, 'studio-depth.gif', 960, 540, 640, 360, frames)
   }
   if (want('pan')) {
     const frames = Array.from({ length: 50 }, (_, i) => {
@@ -99,7 +107,7 @@ async function gif(browser, name, w, h, cw, ch, frames, kind) {
       const ease = k * k * (3 - 2 * k)
       return { camX: Math.round(ease * 300), t: i / 10, hostX: 120 + ease * 330, hostFacing: 'right' }
     })
-    await gif(browser, 'studio-pan-to-game.gif', 960, 540, 320, 180, frames)
+    await gif(browser, 'studio-pan-to-game.gif', 960, 540, 640, 360, frames)
   }
   if (want('clap')) {
     const frames = Array.from({ length: 16 }, (_, i) => ({ t: i / 8, applause: true }))

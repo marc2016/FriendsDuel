@@ -18,16 +18,18 @@ type AnnouncementCardProps = {
   announced: AnnouncedRound
   /** On the main screen the card is large, on a phone compact. */
   large?: boolean
+  /** On the TV studio the card lies low and wide, so the guests on the sofas stay in view. */
+  inStudio?: boolean
 }
 
 /** The card of the next game: what it is, an example, how it goes and how it is set. */
-export function AnnouncementCard({ room, announced, large }: AnnouncementCardProps) {
+export function AnnouncementCard({ room, announced, large, inStudio }: AnnouncementCardProps) {
   const presentation = roundTypeOf(room.roundTypes, announced.roundType)
   const blocks = ROUND_TYPE_BLOCKS[announced.roundType]
   return (
     <section
       aria-label="Als Nächstes"
-      data-size={large ? 'large' : 'compact'}
+      data-size={inStudio ? 'studio' : large ? 'large' : 'compact'}
       className="announcement-card"
     >
       <p className="announcement-card-kicker">

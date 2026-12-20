@@ -747,7 +747,7 @@ async function expectTeamPlatesUnderTheFigures(
   }
 }
 
-test('the television stands a plate in the team colour with team name and score under the figures of each team in a round, the pause and the result', async ({
+test('the television stands a plate in the team colour with team name and score under the figures of each team in a round and the result, and in the pause the scores on plates in front of the talk show corner', async ({
   browser,
 }) => {
   const anna = await phone(browser)
@@ -766,7 +766,18 @@ test('the television stands a plate in the team colour with team name and score 
 
   await ben.getByRole('button', { name: 'Buzzer' }).click()
   await expect(screen.getByRole('region', { name: 'Als Nächstes' })).toBeVisible()
-  await expectTeamPlatesUnderTheFigures(screen, { Rot: 0, Blau: 30 })
+  // In the pause the figures sit in the talk show corner of the studio; the scores stand on plates.
+  for (const [team, points] of [
+    ['Rot', 0],
+    ['Blau', 30],
+  ] as const) {
+    const plate = screen
+      .getByTestId('score-plate')
+      .and(screen.getByRole('region', { name: `Team ${team}` }))
+    await expect(plate).toContainText(team)
+    await expect(plate.getByTestId('team-points')).toHaveText(`${points}`)
+  }
+  await expect(screen.getByTestId('look-backdrop')).toHaveAttribute('data-shot', 'talk')
 
   await anna.getByRole('button', { name: 'Nächste Runde starten' }).click()
   await expect(screen.getByText('Runde 2 von 2', { exact: true })).toBeVisible()

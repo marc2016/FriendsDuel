@@ -1,12 +1,13 @@
 import { useCallback, useContext, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { ShowMomentsContext, type ShowMoment } from '@/connection/showMoments'
+import type { RoomView } from '@/generated/messages'
 import { ROUND_TYPE_BLOCKS } from '@/rounds/roundTypes'
 import { SoundBoard, type Sound, type Tone } from './SoundBoard'
 import { rememberedSpectatorMuted, rememberSpectatorMuted } from './spectatorMuted'
 
 const NOTHING_TO_SUBSCRIBE = () => () => {}
 
-export function useSpectatorSound() {
+export function useSpectatorSound(phase?: RoomView['phase']) {
   const [board] = useState(() => ('AudioContext' in window ? new SoundBoard() : undefined))
   const unlocked = useSyncExternalStore(
     board?.onUnlockChange ?? NOTHING_TO_SUBSCRIBE,
@@ -22,6 +23,37 @@ export function useSpectatorSound() {
     return () => board?.close()
   }, [board])
 
+  // The recordings are only worth their download and decoding once the television may sound.
+  const audible = unlocked === true && !muted
+  useEffect(() => {
+    if (board && audible) {
+      void board.load()
+    }
+  }, [board, audible])
+
+  // Quiet talk show music while the guests sit in the talk show corner between two rounds.
+  const musicRuns = phase === 'ROUND_BREAK' && audible
+  useEffect(() => {
+    if (!board || !musicRuns) {
+      return
+    }
+    board.startMusic()
+    return () => board.stopMusic()
+  }, [board, musicRuns])
+
+  // The camera moves between the talk show corner and the game area when a round starts or ends.
+  const shot = phase === 'ROUND' ? 'game' : 'talk'
+  const lastShot = useRef(shot)
+  useEffect(() => {
+    if (lastShot.current === shot) {
+      return
+    }
+    lastShot.current = shot
+    if (board?.unlocked && !muted) {
+      board.playRecording('cameraMove')
+    }
+  }, [board, muted, shot])
+
   useEffect(() => {
     for (const { id, moment } of showMoments) {
       if (id <= lastHandled.current) {
@@ -29,7 +61,9 @@ export function useSpectatorSound() {
       }
       lastHandled.current = id
       const sound = soundOf(moment)
-      if (board?.unlocked && !muted && sound) {
+      const applauded =
+        sound === 'points' && board?.unlocked && !muted && board.playRecording('applause')
+      if (board?.unlocked && !muted && sound && !applauded) {
         board.play(sound)
       }
       const tones = tonesOf(moment)

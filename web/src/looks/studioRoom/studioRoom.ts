@@ -9,7 +9,7 @@ export const WORLD = { width: 620, height: 180 }
 /** What the camera shows, in studio pixels, and how many canvas pixels one studio pixel takes. */
 export const VIEW = { width: 240, height: 135, scale: 2 }
 /** Where the camera stands for each set: the top left corner of what it shows. */
-export const SHOTS = { talk: { x: 30, y: 22 }, game: { x: 340, y: 12 } } as const
+export const SHOTS = { talk: { x: 30, y: 42 }, game: { x: 340, y: 12 } } as const
 export type Shot = keyof typeof SHOTS
 export const CAMERA_MOVE_SECONDS = 2.5
 

@@ -74,12 +74,12 @@ async function gif(browser, name, w, h, cw, ch, frames, kind) {
   }
   if (want('talk')) {
     await shot(browser, 'tv-talk-show.png', 1920, 1080, 240, 135, { camX: 36, camY: 22, t: 2.1, hostX: 76, hostY: 120, hostFacing: 'right' }, `
-      <div class="bubble" style="left:40px;top:150px;width:620px">Willkommen bei FriendsDuel! Heute: Rot gegen Blau. Anna, wie fühlst du dich?</div>`)
+      <div class="bubble" style="left:60px;top:800px;width:1000px">Willkommen bei FriendsDuel! Heute: Rot gegen Blau. Anna, wie fühlst du dich?</div>`)
   }
   if (want('between')) {
     await shot(browser, 'tv-between-games.png', 1920, 1080, 240, 135, { camX: 36, camY: 22, t: 0.4, hostX: 90, hostY: 124, applause: true, cheer: true }, `
-      <div class="bubble" style="left:40px;top:150px;width:560px">Zurück in der Talkshow-Ecke! Rot führt mit 40 zu 30.</div>
-      <div class="plate" style="right:60px;top:250px;width:560px"><div class="arcade gold" style="font-size:20px">ZWISCHENSTAND</div>
+      <div class="bubble" style="left:60px;top:800px;width:820px">Zurück in der Talkshow-Ecke! Rot führt mit 40 zu 30.</div>
+      <div class="plate" style="right:60px;top:770px;width:560px"><div class="arcade gold" style="font-size:20px">ZWISCHENSTAND</div>
       <div style="font-size:44px;margin-top:10px"><span class="red">ROT 40</span> · <span class="blue">BLAU 30</span></div>
       <div style="font-size:30px;margin-top:6px">Als Nächstes: Schätzduell</div></div>`)
   }

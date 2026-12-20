@@ -118,6 +118,58 @@ const Studio = (() => {
     p.poly([[x - 2, 23], [x + 2, 23], [x + swing + 9, HORIZON + 14], [x + swing - 9, HORIZON + 14]], 'rgba(255, 236, 170, 0.06)')
   }
 
+  // A big window onto a city at night: sky in bands, stars, moon, three layers of towers with lit
+  // windows that blink now and then, a TV tower and a spire with red warning lights.
+  function skyline(p, t, x, y, w, h) {
+    const sky = ['#080622', '#0e0a30', '#18103e', '#2a1450', '#4a1c62', '#7a2a6e']
+    sky.forEach((c, i) => p.rect(x, y + (i * h) / sky.length, w, h / sky.length + 1, c))
+    for (let i = 0; i < 22; i++) {
+      const sx = x + 3 + ((i * 53) % (w - 6))
+      const sy = y + 2 + ((i * 29) % 22)
+      if ((i + Math.floor(t * 3)) % 7 !== 0) p.rect(sx, sy, 1, 1, i % 3 ? '#8a84c0' : '#f4f0ff')
+    }
+    p.rect(x + w - 24, y + 6, 8, 8, '#f4f0c0')
+    p.rect(x + w - 25, y + 7, 10, 6, '#f4f0c0')
+    p.rect(x + w - 21, y + 8, 2, 2, '#d8d4a8')
+    p.rect(x + w - 19, y + 11, 1, 1, '#d8d4a8')
+    const base = y + h
+    const layers = [
+      { colour: '#3a2a6e', lit: '#8a7ac8', n: 14, min: 16, max: 38, wide: 9 },
+      { colour: '#1c1446', lit: '#e8b860', n: 11, min: 20, max: 48, wide: 11 },
+      { colour: '#0a0820', lit: '#ffd23f', n: 9, min: 8, max: 26, wide: 14 },
+    ]
+    layers.forEach((l, li) => {
+      for (let i = 0; i < l.n; i++) {
+        const bw = l.wide - (i % 3) * 2
+        const bx = x - 4 + Math.round((i * (w + 4)) / l.n) + ((i * 7 + li * 5) % 5)
+        const bh = l.min + ((i * 17 + li * 11) % (l.max - l.min))
+        const top = base - bh
+        p.rect(bx, top, bw, bh, l.colour)
+        if (i % 4 === 1) p.rect(bx + 2, top - 3, bw - 4, 3, l.colour)
+        for (let wy = top + 3; wy < base - 2; wy += 3)
+          for (let wx = bx + 2; wx < bx + bw - 1; wx += 3)
+            if ((wx * 3 + wy * 7 + i + Math.floor(t * 1.5) * (li + 1)) % 5 === 0) p.rect(wx, wy, 1, 1, l.lit)
+      }
+      if (li === 1) {
+        const tx = x + Math.round(w * 0.34)
+        p.rect(tx, base - 56, 2, 56, l.colour)
+        p.rect(tx - 3, base - 44, 8, 5, l.colour)
+        p.rect(tx - 1, base - 42, 4, 1, C.bulb)
+        p.rect(tx, base - 62, 2, 6, '#3a3060')
+        if (Math.floor(t * 2) % 2 === 0) p.rect(tx, base - 63, 2, 1, C.red)
+        const sx = x + Math.round(w * 0.7)
+        p.rect(sx, base - 52, 8, 52, l.colour)
+        p.rect(sx + 2, base - 58, 4, 6, l.colour)
+        p.rect(sx + 3, base - 64, 2, 6, l.colour)
+        if (Math.floor(t * 2 + 1) % 2 === 0) p.rect(sx + 3, base - 65, 2, 1, C.red)
+      }
+    })
+    p.rect(x - 2, y - 2, w + 4, 2, C.gold); p.rect(x - 2, base, w + 4, 2, C.gold)
+    p.rect(x - 2, y - 2, 2, h + 4, C.gold); p.rect(x + w, y - 2, 2, h + 4, C.gold)
+    p.rect(x + w / 2 - 1, y, 2, h, '#2a2440')
+    p.rect(x, y + Math.round(h * 0.45), w, 1, '#2a2440')
+  }
+
   function backWall(p, t) {
     WALL.forEach((c, i) => p.rect(0, i * 19, W, 19, c))
     p.rect(0, 0, W, 6, C.ink)
@@ -128,18 +180,7 @@ const Studio = (() => {
     // talk show wall: wooden slats, round window to a night city, logo
     p.rect(30, 30, 240, 82, '#1c1238')
     for (let x = 34; x < 266; x += 8) p.rect(x, 30, 4, 82, '#24183f')
-    p.rect(110, 36, 80, 44, '#141040')
-    p.rect(171, 41, 5, 7, '#f4f0c0')
-    p.rect(170, 42, 7, 5, '#f4f0c0')
-    p.rect(173, 42, 2, 2, '#d8d4a8')
-    for (let i = 0; i < 26; i++) {
-      const bx = 112 + ((i * 37) % 76)
-      const bh = 6 + ((i * 13) % 24)
-      p.rect(bx, 80 - bh, 5, bh, i % 2 ? '#2a2460' : '#221c50')
-      for (let wy = 80 - bh + 2; wy < 78; wy += 3) if ((i * 7 + wy + Math.floor(t * 2)) % 4 === 0) p.rect(bx + 1 + (wy % 2) * 2, wy, 1, 1, C.bulb)
-    }
-    p.rect(108, 34, 84, 2, C.gold); p.rect(108, 80, 84, 2, C.gold)
-    p.rect(108, 34, 2, 48, C.gold); p.rect(190, 34, 2, 48, C.gold)
+    skyline(p, t, 90, 30, 120, 62)
     const logo = 'FRIENDSDUEL'
     // on air
     const on = Math.floor(t * 1.5) % 2 === 0

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { AdminBar, type InterventionControls } from '@/components/AdminBar'
+import { AdminBar, AdminDock, type InterventionControls } from '@/components/AdminBar'
 import { AnnouncementCard, announcedIn } from '@/components/AnnouncementCard'
 import { NextUp } from '@/components/NextUp'
 import { PauseNotice } from '@/components/PauseNotice'
@@ -102,10 +102,11 @@ export function RoundBreakPage({
         </section>
       </main>
       {self.admin && (
-        <div className="mx-auto flex w-full max-w-md flex-col gap-3 px-4 pb-6 md:grid md:max-w-6xl md:grid-cols-2 md:items-start md:gap-x-10 md:px-8">
-          <AdminBar room={room} controls={interventions} problem={problem} />
-          <RoomSettingsMenu room={room} controls={settingsControls} problem={problem} />
-        </div>
+        <AdminDock>
+          <AdminBar room={room} controls={interventions} problem={problem}>
+            <RoomSettingsMenu room={room} controls={settingsControls} problem={problem} />
+          </AdminBar>
+        </AdminDock>
       )}
     </Stage>
   )

@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react'
-import { AdminBar, type InterventionControls } from '@/components/AdminBar'
+import { AdminBar, AdminDock, type InterventionControls } from '@/components/AdminBar'
 import { AnswerField } from '@/components/AnswerField'
 import { Buzzer } from '@/components/Buzzer'
 import { HowOftenItCounts } from '@/components/HowOftenItCounts'
@@ -19,7 +19,13 @@ import type { RoomView, RoundAction } from '@/generated/messages'
 import { spotlitIn, whoIsAtTurn } from '@/lib/atTurn'
 import { cn } from '@/lib/utils'
 import { ownTeamIn, viewerIn } from '@/lib/viewer'
-import { DEFAULT_ANSWER_FIELD, ROUND_TYPE_BLOCKS, type Act } from '@/rounds/roundTypes'
+import {
+  DEFAULT_ANSWER_FIELD,
+  nameOfRoundType,
+  ROUND_TYPE_BLOCKS,
+  type Act,
+} from '@/rounds/roundTypes'
+import { useWideScreen } from '@/lib/useWideScreen'
 
 type MatchPageProps = {
   room: RoomView
@@ -45,6 +51,7 @@ export function MatchPage({
   const match = room.match!
   const round = match.round!
   const roundStarted = useRoundStarted()
+  const wide = useWideScreen()
   const ownTeam = ownTeamIn(room)
   const viewerIsAdmin = viewerIn(room).admin
   const mayAnswer = round.allowedActions.includes('ANSWER')
@@ -81,12 +88,14 @@ export function MatchPage({
         </LitPanel>
         <p className="match-round-line flex items-center justify-between text-sm text-muted-foreground md:col-start-1 md:row-start-1">
           <span
-            className={cn(
-              'font-display text-xl tracking-wide text-gold uppercase',
-              roundStarted && 'motion-safe:animate-pop',
-            )}
+            className={cn('flex flex-col leading-tight', roundStarted && 'motion-safe:animate-pop')}
           >
-            Runde {round.number} von {round.count}
+            <span className="font-display text-2xl tracking-wide text-gold uppercase md:text-3xl">
+              {nameOfRoundType(room.roundTypes, round.roundType)}
+            </span>
+            <span className="font-display text-sm tracking-wide uppercase">
+              Runde {round.number} von {round.count}
+            </span>
           </span>
           <HowOftenItCounts multiplier={round.multiplier} />
           {accountField}
@@ -130,7 +139,7 @@ export function MatchPage({
         )}
         <div className="match-team relative md:col-start-2 md:row-start-5">
           <RoundStartBand />
-          <TeamPodium team={ownTeam} size="compact" spotlit={spotlitIn(room)} />
+          <TeamPodium team={ownTeam} size={wide ? 'match' : 'compact'} spotlit={spotlitIn(room)} />
         </div>
         <section
           aria-label="Eingabe"
@@ -150,18 +159,19 @@ export function MatchPage({
         </section>
       </main>
       {viewerIsAdmin && (
-        <div className="mx-auto flex w-full max-w-md flex-col gap-3 px-4 pb-6 md:max-w-7xl md:flex-row md:items-center md:px-8 md:pb-4">
+        <AdminDock>
           <AdminBar
             room={room}
             controls={controlsSending(interventions)}
             problem={problemAt('controls')}
-          />
-          <RoomSettingsMenu
-            room={room}
-            controls={controlsSending(settingsControls)}
-            problem={problemAt('controls')}
-          />
-        </div>
+          >
+            <RoomSettingsMenu
+              room={room}
+              controls={controlsSending(settingsControls)}
+              problem={problemAt('controls')}
+            />
+          </AdminBar>
+        </AdminDock>
       )}
     </Stage>
   )

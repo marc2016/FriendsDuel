@@ -40,6 +40,7 @@ const lobbyWithPlaylist: RoomView = {
   look: 'pixel',
   order: 'FIXED' as const,
   preview: 'SHOWN' as const,
+  advance: 'AUTOMATIC' as const,
   match: null,
   roundTypes: [
     {
@@ -392,6 +393,7 @@ describe('PlaylistSection', () => {
         ...lobbyWithPlaylist,
         phase: 'ROUND_BREAK',
         preview: 'SURPRISE',
+        advance: 'AUTOMATIC',
         playlist: [{ roundType: null, settings: null, multiplier: 3, hidden: true }],
       },
     )

@@ -115,6 +115,7 @@ function renderMatchSeenBy(
     look: 'pixel',
     order: 'FIXED' as const,
     preview: 'SHOWN' as const,
+    advance: 'AUTOMATIC' as const,
     playlist: [{ roundType: 'surveyBoard', settings: {}, multiplier: 1, hidden: false }],
     roundTypes: [],
     teams: [

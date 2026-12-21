@@ -66,6 +66,14 @@ public interface RoundType<S extends Record, R> {
     return Optional.empty();
   }
 
+  /**
+   * When the result of the current question stops being shown, in round time; empty while no result
+   * is shown. With a room whose admin moves the show on, the platform holds there.
+   */
+  default Optional<Instant> resultEndsAt(R state) {
+    return Optional.empty();
+  }
+
   Optional<Map<Team, Integer>> pointsOnceOver(R state);
 
   /**

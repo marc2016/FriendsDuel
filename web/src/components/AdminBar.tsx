@@ -23,7 +23,8 @@ export function AdminBar({ room, controls, problem }: AdminBarProps) {
       className="flex flex-col gap-3 rounded-lg border bg-card p-4 text-card-foreground md:flex-1 md:flex-row md:flex-wrap md:items-center md:py-3"
     >
       <h2 className="font-display text-xl tracking-wide uppercase md:mr-auto">Raum-Admin</h2>
-      {match.pause ? (
+      {/* After a question, "Weiter" stands next to the result instead. */}
+      {match.pause?.standings ? null : match.pause ? (
         <Button onClick={controls.onResume}>Fortsetzen</Button>
       ) : (
         <Button variant="secondary" onClick={controls.onPause}>

@@ -442,6 +442,13 @@ class WhoAmIRoundType implements RoundType<WhoAmISettings, WhoAmI> {
   }
 
   @Override
+  public Optional<Instant> resultEndsAt(WhoAmI state) {
+    return state.phase() instanceof Revealing revealing
+        ? Optional.of(revealing.timeLimit().end())
+        : Optional.empty();
+  }
+
+  @Override
   public Optional<Map<Team, Integer>> pointsOnceOver(WhoAmI state) {
     return state.phase() instanceof Over ? Optional.of(state.teamPoints()) : Optional.empty();
   }

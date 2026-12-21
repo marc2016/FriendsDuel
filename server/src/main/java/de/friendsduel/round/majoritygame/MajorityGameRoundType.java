@@ -298,6 +298,13 @@ class MajorityGameRoundType implements RoundType<MajorityGameSettings, MajorityG
   }
 
   @Override
+  public Optional<Instant> resultEndsAt(MajorityGame state) {
+    return state.phase() instanceof Revealing revealing
+        ? Optional.of(revealing.timeLimit().end())
+        : Optional.empty();
+  }
+
+  @Override
   public Optional<Map<Team, Integer>> pointsOnceOver(MajorityGame state) {
     return state.phase() instanceof Over ? Optional.of(state.roundPoints()) : Optional.empty();
   }

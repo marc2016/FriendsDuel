@@ -42,6 +42,7 @@ const introPause: PauseView = {
   missingTeams: [],
   forMissingTeam: false,
   intro: true,
+  standings: false,
   introEndsAt: START + 13_500,
   greetingStartsAt: null,
   greetings: [],
@@ -217,6 +218,44 @@ describe('the greeting after the red carpet', () => {
     expect(screen.getByTestId('greeting-scene')).toHaveTextContent('Carla')
     expect(screen.queryByRole('button', { name: 'Winken' })).not.toBeInTheDocument()
     expect(screen.queryByTestId('red-carpet-intro')).not.toBeInTheDocument()
+  })
+
+  it('lets the last guest wait for the room admin to press "Weiter" when the room admin moves the show on', () => {
+    at(20_000 + 3 * 4_000 + 200)
+    const moveOn = vi.fn()
+    render(
+      <RedCarpetIntro
+        pause={greetingPause}
+        teams={teamsOfAnnaBenAndCarla.map((team, index) =>
+          index === 0
+            ? { ...team, players: [{ ...team.players[0], admin: true }, team.players[1]] }
+            : team,
+        )}
+        serverClockOffset={0}
+        advance="MANUAL"
+        onSkip={moveOn}
+      />,
+    )
+
+    expect(screen.getByRole('status')).toHaveTextContent(
+      "Gleich geht's weiter: Anna (Raum-Admin) drückt „Weiter“.",
+    )
+    fireEvent.click(screen.getByRole('button', { name: 'Weiter' }))
+    expect(moveOn).toHaveBeenCalled()
+  })
+
+  it('shows no waiting while a guest is still greeted', () => {
+    at(20_000 + 4_000 + 500)
+    render(
+      <RedCarpetIntro
+        pause={greetingPause}
+        teams={teamsOfAnnaBenAndCarla}
+        serverClockOffset={0}
+        advance="MANUAL"
+      />,
+    )
+
+    expect(screen.queryByText(/Gleich geht's weiter/)).not.toBeInTheDocument()
   })
 
   it('lets the room admin skip the greeting at the second of three guests', () => {

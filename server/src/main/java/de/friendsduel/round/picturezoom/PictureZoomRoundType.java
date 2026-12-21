@@ -411,6 +411,13 @@ class PictureZoomRoundType implements RoundType<PictureZoomSettings, PictureZoom
   }
 
   @Override
+  public Optional<Instant> resultEndsAt(PictureZoom state) {
+    return state instanceof Playing playing && playing.phase() instanceof Resolving resolving
+        ? Optional.of(resolving.timeLimit().end())
+        : Optional.empty();
+  }
+
+  @Override
   public Optional<Map<Team, Integer>> pointsOnceOver(PictureZoom state) {
     return state instanceof Over over ? Optional.of(over.points()) : Optional.empty();
   }

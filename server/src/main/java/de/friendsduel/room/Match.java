@@ -207,6 +207,10 @@ public record Match(
     return round.wakeUpAt().map(pauses::shifted);
   }
 
+  Optional<Instant> resultEndsAt() {
+    return round.resultEndsAt().map(pauses::shifted);
+  }
+
   Optional<Instant> signalAt() {
     return round.signalAt().map(pauses::shifted);
   }

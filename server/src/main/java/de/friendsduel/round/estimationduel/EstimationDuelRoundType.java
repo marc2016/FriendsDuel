@@ -258,6 +258,13 @@ class EstimationDuelRoundType implements RoundType<EstimationDuelSettings, Estim
   }
 
   @Override
+  public Optional<Instant> resultEndsAt(EstimationDuel state) {
+    return state.phase() instanceof Revealing revealing
+        ? Optional.of(revealing.timeLimit().end())
+        : Optional.empty();
+  }
+
+  @Override
   public Optional<Map<Team, Integer>> pointsOnceOver(EstimationDuel state) {
     return state.phase() instanceof Over ? Optional.of(state.roundPoints()) : Optional.empty();
   }

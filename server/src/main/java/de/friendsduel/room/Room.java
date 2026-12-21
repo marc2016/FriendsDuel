@@ -39,7 +39,8 @@ public record Room(
     Integer maxPlayers,
     RoomLook look,
     EveningOrder order,
-    EveningPreview preview) {
+    EveningPreview preview,
+    ShowAdvance advance) {
 
   private static final int MIN_PLAYERS = 2;
   private static final int MAX_PLAYERS = 12;
@@ -89,6 +90,10 @@ public record Room(
     if (preview == null) {
       preview = EveningPreview.SHOWN;
     }
+    // Rooms saved before the show could wait for the room admin go on by themselves, as they did.
+    if (advance == null) {
+      advance = ShowAdvance.AUTOMATIC;
+    }
     if (match != null) {
       match = match.withOrderIfMissing(playlist.size());
     }
@@ -116,7 +121,8 @@ public record Room(
         MAX_PLAYERS,
         RoomLook.PIXEL,
         EveningOrder.FIXED,
-        EveningPreview.SHOWN);
+        EveningPreview.SHOWN,
+        ShowAdvance.AUTOMATIC);
   }
 
   Room withOpenedAndLastActiveAt(Instant moment) {
@@ -132,7 +138,8 @@ public record Room(
         maxPlayers,
         look,
         order,
-        preview);
+        preview,
+        advance);
   }
 
   Room withLastActivityAt(Instant moment) {
@@ -148,7 +155,8 @@ public record Room(
         maxPlayers,
         look,
         order,
-        preview);
+        preview,
+        advance);
   }
 
   public Room joinedBy(Nickname nickname, Team team) {
@@ -246,7 +254,8 @@ public record Room(
         changedMaxPlayers,
         look,
         order,
-        preview);
+        preview,
+        advance);
   }
 
   public Room withOwnTeamChangedBy(Nickname nickname, Team team) {
@@ -421,7 +430,8 @@ public record Room(
         maxPlayers,
         look,
         changed,
-        preview);
+        preview,
+        advance);
   }
 
   public Room withEveningPreviewSetBy(Nickname requester, EveningPreview changed) {
@@ -439,7 +449,39 @@ public record Room(
         maxPlayers,
         look,
         order,
+        changed,
+        advance);
+  }
+
+  /** The room as opened, with how the show goes on as the server sets it for new rooms. */
+  public Room withShowAdvance(ShowAdvance changed) {
+    return new Room(
+        code,
+        players,
+        adminHandoverAt,
+        nobodyConnectedSince,
+        playlist,
+        match,
+        openedAt,
+        lastActivityAt,
+        maxPlayers,
+        look,
+        order,
+        preview,
         changed);
+  }
+
+  /**
+   * The room admin may change it at any time; switched to go on by itself, a show waiting for the
+   * room admin goes on at once.
+   */
+  public RoomChange withShowAdvanceSetBy(
+      Nickname requester, ShowAdvance changed, Instant now, RoundStarter roundStarter) {
+    requireAdmin(requester);
+    Room set = withShowAdvance(changed);
+    return changed == ShowAdvance.AUTOMATIC && waitsForTheRoomAdmin(now)
+        ? set.movedOnAt(now, roundStarter)
+        : RoomChange.withoutEffects(set);
   }
 
   private void requireLobbyForTheEveningSettings() {
@@ -639,9 +681,34 @@ public record Room(
   }
 
   public RoomChange withIntroEndedIfDue(Instant now) {
-    return introEndsAt().filter(end -> !now.isBefore(end)).isPresent()
+    return advance == ShowAdvance.AUTOMATIC && introIsOverAt(now)
         ? RoomChange.withoutEffects(withIntroOverAt(now))
         : RoomChange.withoutEffects(this);
+  }
+
+  private boolean introIsOverAt(Instant now) {
+    return introEndsAt().filter(end -> !now.isBefore(end)).isPresent();
+  }
+
+  /** Whether the show stands still until the room admin moves it on with "Weiter". */
+  public boolean waitsForTheRoomAdmin(Instant now) {
+    return isInStandings() || (advance == ShowAdvance.MANUAL && introIsOverAt(now));
+  }
+
+  public boolean isInStandings() {
+    return eveningIsRunning() && match.pauses().isStandings();
+  }
+
+  private RoomChange movedOnAt(Instant now, RoundStarter roundStarter) {
+    if (isInIntro()) {
+      return RoomChange.withoutEffects(
+          withIntroOverAt(now).withNextRoundIfEveryConnectedPlayerIsReady(now, roundStarter));
+    }
+    return withStandingsOverAt(now).withRoundEventsDueAt(now);
+  }
+
+  private Room withStandingsOverAt(Instant now) {
+    return withMatch(match.resumedAt(now, match.pauses().resumedWithout()));
   }
 
   private Room withIntroOverAt(Instant now) {
@@ -714,6 +781,9 @@ public record Room(
     if (!isPaused()) {
       throw new RejectionException("Das Spiel ist nicht angehalten.");
     }
+    if (isInStandings()) {
+      return movedOnAt(now, roundStarter);
+    }
     Room resumed =
         (isInIntro() ? withIntroOverAt(now) : withMatch(match.resumedAt(now, missingTeams())))
             .withNextRoundIfEveryConnectedPlayerIsReady(now, roundStarter);
@@ -727,7 +797,8 @@ public record Room(
     if (phase() != RoomPhase.ROUND) {
       throw new RejectionException("Gerade läuft keine Runde.");
     }
-    return withMatch(match.withRoundSkipped()).withLeadOnceTheRoundIsOver(now);
+    Room playing = isInStandings() ? withStandingsOverAt(now) : this;
+    return playing.withMatch(playing.match.withRoundSkipped()).withLeadOnceTheRoundIsOver(now);
   }
 
   public RoomChange withScoreCorrectedBy(Nickname requester, Team team, int amount) {
@@ -767,24 +838,54 @@ public record Room(
 
   // A wake-up due at the same moment as the end of the time limit comes first.
   public RoomChange withRoundTimeUpIfDue(Instant now) {
+    return withRoundTimeUpIfDue(now, true);
+  }
+
+  private RoomChange withRoundTimeUpIfDue(Instant now, boolean holding) {
     Optional<Instant> deadline = dueAt(roundDeadline(), now);
     if (deadline.isEmpty()) {
       return RoomChange.withoutEffects(this);
     }
-    RoomChange woken = withRoundWakeUpIfDue(deadline.get());
-    return inSequence(woken, woken.room().withRoundTimeUpOnlyIfDue(now));
+    RoomChange woken = withRoundWakeUpIfDue(deadline.get(), holding);
+    return inSequence(woken, woken.room().withRoundTimeUpOnlyIfDue(now, holding));
   }
 
-  private RoomChange withRoundTimeUpOnlyIfDue(Instant now) {
-    return dueAt(roundDeadline(), now).isPresent()
-        ? withRoundEvent(new TimeUp(match.round().timeLimit().orElseThrow().end()), now)
-        : RoomChange.withoutEffects(this);
+  private RoomChange withRoundTimeUpOnlyIfDue(Instant now, boolean holding) {
+    if (dueAt(roundDeadline(), now).isEmpty()) {
+      return RoomChange.withoutEffects(this);
+    }
+    return holding && holdsForStandingsAt(now)
+        ? RoomChange.withoutEffects(heldForStandings())
+        : withRoundEvent(new TimeUp(match.round().timeLimit().orElseThrow().end()), now);
   }
 
   public RoomChange withRoundWakeUpIfDue(Instant now) {
-    return dueAt(roundWakeUp(), now).isPresent()
-        ? withRoundEvent(new WakeUp(match.round().wakeUpAt().orElseThrow()), now)
-        : RoomChange.withoutEffects(this);
+    return withRoundWakeUpIfDue(now, true);
+  }
+
+  private RoomChange withRoundWakeUpIfDue(Instant now, boolean holding) {
+    if (dueAt(roundWakeUp(), now).isEmpty()) {
+      return RoomChange.withoutEffects(this);
+    }
+    return holding && holdsForStandingsAt(now)
+        ? RoomChange.withoutEffects(heldForStandings())
+        : withRoundEvent(new WakeUp(match.round().wakeUpAt().orElseThrow()), now);
+  }
+
+  // Once the room admin moved the show on, what fell due while it stood still happens at once.
+  private RoomChange withRoundEventsDueAt(Instant now) {
+    RoomChange timedUp = withRoundTimeUpIfDue(now, false);
+    return inSequence(timedUp, timedUp.room().withRoundWakeUpIfDue(now, false));
+  }
+
+  private boolean holdsForStandingsAt(Instant now) {
+    return advance == ShowAdvance.MANUAL
+        && match.resultEndsAt().filter(end -> !now.isBefore(end)).isPresent();
+  }
+
+  // Held exactly where the result ends, so that the next question gets its full time.
+  private Room heldForStandings() {
+    return withMatch(match.pausedAt(match.resultEndsAt().orElseThrow(), PauseCause.STANDINGS));
   }
 
   private Optional<Instant> dueAt(Optional<Instant> moment, Instant now) {
@@ -980,7 +1081,8 @@ public record Room(
         maxPlayers,
         look,
         order,
-        preview);
+        preview,
+        advance);
   }
 
   private Room without(Nickname nickname) {
@@ -1024,7 +1126,8 @@ public record Room(
         maxPlayers,
         look,
         order,
-        preview);
+        preview,
+        advance);
   }
 
   private Room withAdminHandoverAt(Instant moment) {
@@ -1040,7 +1143,8 @@ public record Room(
         maxPlayers,
         look,
         order,
-        preview);
+        preview,
+        advance);
   }
 
   private Room withPauseOfARunningEveningAt(Instant moment) {
@@ -1075,7 +1179,8 @@ public record Room(
         maxPlayers,
         look,
         order,
-        preview);
+        preview,
+        advance);
   }
 
   private Room withPlaylistEdited(Consumer<List<PlaylistEntry>> edit) {
@@ -1096,7 +1201,8 @@ public record Room(
         maxPlayers,
         look,
         order,
-        preview);
+        preview,
+        advance);
   }
 
   private void requireAdmin(Nickname requester) {

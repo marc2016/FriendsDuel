@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Button } from '@/components/ui/button'
-import type { PauseView, TeamView, Waved } from '@/generated/messages'
+import { waitingForTheRoomAdmin } from '@/components/PauseNotice'
+import type { PauseView, ShowAdvance, TeamView, Waved } from '@/generated/messages'
 import { GreetingScene } from '@/looks/host/GreetingScene'
 import { greetingAt, greetingHasBegun, isWaving } from '@/looks/host/greetingTimeline'
 import { arrivalsIn, introDurationMillis, introMomentAt } from './introTimeline'
@@ -12,6 +13,8 @@ type RedCarpetIntroProps = {
   pause: PauseView | null | undefined
   teams: TeamView[]
   serverClockOffset: number
+  // With the room admin moving the show on, the last guest waits on the stage for "Weiter".
+  advance?: ShowAdvance
   onSkip?: () => void
   // The player whose device this is; a TV has none.
   viewerNickname?: string
@@ -53,12 +56,14 @@ function GreetingPart({
   pause,
   serverNow,
   teams,
+  advance,
   onSkip,
   viewerNickname,
   onWave,
   wave,
 }: PartProps & { pause: PauseView }) {
   const current = greetingAt(pause, serverNow)
+  const waitsForTheRoomAdmin = !current && advance === 'MANUAL'
   // Until the server ends the pause, the last guest stays on the stage, without controls.
   const greeting = current ?? pause.greetings.at(-1)
   if (!greeting) {
@@ -73,7 +78,15 @@ function GreetingPart({
         viewerNickname={current && viewerNickname}
         onWave={onWave}
       />
-      {onSkip && <SkipButton onSkip={onSkip} label="Fortsetzen" />}
+      {waitsForTheRoomAdmin && (
+        <p
+          role="status"
+          className="absolute inset-x-4 top-4 mx-auto w-fit rounded-lg border border-gold bg-card px-4 py-3 text-center font-semibold text-gold"
+        >
+          {waitingForTheRoomAdmin(teams)}
+        </p>
+      )}
+      {onSkip && <SkipButton onSkip={onSkip} label={current ? 'Fortsetzen' : 'Weiter'} />}
     </section>
   )
 }

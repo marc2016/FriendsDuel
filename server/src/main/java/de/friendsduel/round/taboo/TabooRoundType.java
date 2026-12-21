@@ -419,6 +419,13 @@ class TabooRoundType implements RoundType<TabooSettings, Taboo> {
   }
 
   @Override
+  public Optional<Instant> resultEndsAt(Taboo state) {
+    return state.phase() instanceof Closing closing
+        ? Optional.of(closing.timeLimit().end())
+        : Optional.empty();
+  }
+
+  @Override
   public Optional<Map<Team, Integer>> pointsOnceOver(Taboo state) {
     if (!(state.phase() instanceof Over)) {
       return Optional.empty();

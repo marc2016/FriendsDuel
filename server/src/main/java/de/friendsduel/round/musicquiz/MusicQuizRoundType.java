@@ -586,6 +586,13 @@ class MusicQuizRoundType implements RoundType<MusicQuizSettings, MusicQuiz> {
   }
 
   @Override
+  public Optional<Instant> resultEndsAt(MusicQuiz state) {
+    return state instanceof Running running && running.phase() instanceof Revealing revealing
+        ? Optional.of(revealing.timeLimit().end())
+        : Optional.empty();
+  }
+
+  @Override
   public Optional<Map<Team, Integer>> pointsOnceOver(MusicQuiz state) {
     return state instanceof Over over ? Optional.of(over.points()) : Optional.empty();
   }

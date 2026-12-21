@@ -445,6 +445,13 @@ class WordRoundType implements RoundType<WordRoundSettings, WordRound> {
   }
 
   @Override
+  public Optional<Instant> resultEndsAt(WordRound state) {
+    return state.phase() instanceof Showing showing
+        ? Optional.of(showing.timeLimit().end())
+        : Optional.empty();
+  }
+
+  @Override
   public Optional<Map<Team, Integer>> pointsOnceOver(WordRound state) {
     return state.phase() instanceof Over ? Optional.of(state.roundPoints()) : Optional.empty();
   }

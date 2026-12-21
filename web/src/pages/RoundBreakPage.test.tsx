@@ -14,6 +14,7 @@ const roomInRoundBreak: RoomView = {
   look: 'pixel',
   order: 'FIXED' as const,
   preview: 'SHOWN' as const,
+  advance: 'AUTOMATIC' as const,
   playlist: [
     { roundType: 'testRound', settings: { points: 10 }, multiplier: 1, hidden: false },
     { roundType: 'testRound', settings: { points: 40 }, multiplier: 1, hidden: false },
@@ -208,6 +209,7 @@ describe('RoundBreakPage', () => {
             missingTeams: [],
             forMissingTeam: false,
             intro: false,
+            standings: false,
             introEndsAt: null,
             greetingStartsAt: null,
             greetings: [],

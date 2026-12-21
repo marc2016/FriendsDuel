@@ -184,6 +184,11 @@ class SurveyBoardRoundType implements RoundType<SurveyBoardSettings, SurveyBoard
   }
 
   @Override
+  public Optional<Instant> resultEndsAt(SurveyBoard state) {
+    return state.resultEndsAt();
+  }
+
+  @Override
   public Optional<Map<Team, Integer>> pointsOnceOver(SurveyBoard state) {
     return state.pointsOnceOver();
   }

@@ -392,6 +392,14 @@ record SurveyBoard(
     return play.wakeUpAt();
   }
 
+  // The last answer of a question stays uncovered until the next question or the end of the round.
+  Optional<Instant> resultEndsAt() {
+    return play instanceof Reveal reveal
+            && hiddenIn(reveal.revealed(), reveal.uncovered()).isEmpty()
+        ? Optional.of(reveal.until())
+        : Optional.empty();
+  }
+
   Optional<Map<Team, Integer>> pointsOnceOver() {
     return play instanceof Done ? Optional.of(roundPoints) : Optional.empty();
   }

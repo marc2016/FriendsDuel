@@ -5,12 +5,15 @@ import java.util.List;
 import org.jspecify.annotations.Nullable;
 
 // An intro pause is the red carpet intro before the first round, followed from greetingStartsAt by
-// the greetings in their order, one after another; it ends at introEndsAt.
+// the greetings in their order, one after another; it ends at introEndsAt, or once the room admin
+// moves on if the room admin moves the show on. A pause for the standings holds after the result of
+// a question until the room admin moves the show on.
 public record PauseView(
     long since,
     List<Team> missingTeams,
     boolean forMissingTeam,
     boolean intro,
+    boolean standings,
     @Nullable Long introEndsAt,
     @Nullable Long greetingStartsAt,
     List<GreetingView> greetings) {}

@@ -537,6 +537,7 @@ describe('posterRound', () => {
           look: 'pixel',
           order: 'FIXED' as const,
           preview: 'SHOWN' as const,
+          advance: 'AUTOMATIC' as const,
           match: null,
           roundTypes: [
             {

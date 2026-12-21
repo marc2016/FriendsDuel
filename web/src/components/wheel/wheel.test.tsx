@@ -76,6 +76,7 @@ const room: RoomView = {
   look: 'pixel',
   order: 'WHEEL',
   preview: 'SHOWN',
+  advance: 'AUTOMATIC',
   playlist: [],
   roundTypes: [testRound],
   teams: [

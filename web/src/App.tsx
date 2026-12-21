@@ -183,6 +183,7 @@ function PlayerAndSpectatorScreens({
     }
     const settingsControls: SettingsControls = {
       onSetMaxPlayers: (maxPlayers) => send({ type: 'setMaxPlayers', maxPlayers }),
+      onSetShowAdvance: (advance) => send({ type: 'setShowAdvance', advance }),
       onCloseRoom: () => send({ type: 'closeOwnRoom' }),
       onAddPlaylistEntry: (roundType, position) =>
         send({ type: 'addPlaylistEntry', roundType, settings: null, position: position ?? null }),
@@ -277,6 +278,7 @@ function PlayerAndSpectatorScreens({
                 pause={room.match?.pause}
                 teams={room.teams}
                 serverClockOffset={serverClockOffset}
+                advance={room.advance}
                 onSkip={viewer?.admin ? interventions.onResume : undefined}
                 viewerNickname={viewer?.nickname}
                 onWave={() => send({ type: 'wave' })}

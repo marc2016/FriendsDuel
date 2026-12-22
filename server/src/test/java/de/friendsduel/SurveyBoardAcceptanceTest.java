@@ -579,7 +579,9 @@ class SurveyBoardAcceptanceTest {
 
   private static void assertNothingHiddenIn(
       List<String> received, JsonNode current, JsonNode later) {
-    String everything = String.join("\n", received);
+    // The questions are drawn at random, and an answer can be the name of a team, such as "Blau".
+    String everything =
+        String.join("\n", received).replaceAll("\"(name|nickname|player)\":\"[^\"]*\"", "");
     assertThat(everything).doesNotContain(later.get("question").asString());
     List<JsonNode> answers = sortedAnswers(current);
     for (int position = 1; position <= answers.size(); position++) {

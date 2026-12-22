@@ -32,11 +32,11 @@ function motionOf(nickname: string) {
 }
 
 describe('TeamPodium', () => {
-  it('shows above each figure on the floor whether the player is done, and no badges', () => {
+  it('tells by a lamp beside each figure at a desk whether the player is done', () => {
     render(
       <TeamPodium
         team={red(player('Anna', { self: true, admin: true }), player('Ben'), player('Cleo'))}
-        size="floor"
+        size="desk"
         finished={{ Anna: true, Ben: false }}
       />,
     )
@@ -44,10 +44,40 @@ describe('TeamPodium', () => {
     expect(seatOf('Anna')).toHaveTextContent('ist fertig')
     expect(seatOf('Ben')).toHaveTextContent('ist noch dran')
     // Cleo joined during the round and takes no part in it.
-    expect(within(seatOf('Cleo')).queryByTestId('bubble')).toBeNull()
-    expect(screen.queryByTestId('badge')).toBeNull()
-    expect(within(seatOf('Anna')).getByTestId('nickname')).toHaveAttribute('data-spotlit')
-    expect(within(seatOf('Ben')).getByTestId('nickname')).not.toHaveAttribute('data-spotlit')
+    expect(within(seatOf('Cleo')).queryByTestId('done-lamp')).toBeNull()
+  })
+
+  it('shows no lamps outside the studio', () => {
+    render(<TeamPodium team={red(player('Anna'))} size="hero" finished={{ Anna: true }} />)
+
+    expect(screen.queryByTestId('done-lamp')).toBeNull()
+  })
+
+  it('stands all players of a desk in one row', () => {
+    const nicknames = Array.from({ length: 8 }, (_, place) => `Spieler ${place + 1}`)
+    render(<TeamPodium team={red(...nicknames.map((nickname) => player(nickname)))} size="desk" />)
+
+    expect(screen.getByRole('list')).toHaveStyle({
+      '--figures-per-row': '8',
+      '--text-per-row': '8',
+    })
+  })
+
+  it('lets the figures of a team in the studio cheer when it scores, but not on a phone podium', () => {
+    const scored = { type: 'scoreChanged', team: 'RED', points: 10 } as const
+    const podiumOf = (size: 'desk' | 'compact') => (
+      <PreviousScoresContext value={{ RED: 0 }}>
+        <ShowMomentsContext value={[{ id: 1, moment: scored }]}>
+          <TeamPodium team={red(player('Anna'))} size={size} />
+        </ShowMomentsContext>
+      </PreviousScoresContext>
+    )
+    const { unmount } = render(podiumOf('desk'))
+    expect(motionOf('Anna')).toHaveClass('motion-safe:animate-avatar-cheer')
+    unmount()
+
+    render(podiumOf('compact'))
+    expect(motionOf('Anna')).toHaveClass('motion-safe:animate-avatar-bob')
   })
 
   it.each(['hero', 'compact'] as const)(

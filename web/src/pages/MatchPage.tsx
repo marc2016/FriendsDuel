@@ -12,6 +12,7 @@ import { RoundStartBand } from '@/components/RoundStartBand'
 import { Scoreboard } from '@/components/Scoreboard'
 import { RoomSettingsMenu, type SettingsControls } from '@/components/settings/RoomSettingsMenu'
 import { Stage } from '@/components/Stage'
+import { StudioBackdrop } from '@/looks/studioRoom/StudioBackdrop'
 import { TaskPanelMain } from '@/components/TaskPanelMain'
 import { LitPanel } from '@/components/LitPanel'
 import { TeamPodium } from '@/components/stage/TeamPodium'
@@ -85,6 +86,7 @@ export function MatchPage({
       deadline={round.deadline}
       serverClockOffset={serverClockOffset}
       pausedAt={match.pause?.since}
+      strip={taskPanel !== undefined}
     />
   )
 
@@ -95,22 +97,40 @@ export function MatchPage({
       onMoveOn={viewerIsAdmin ? interventions.onResume : undefined}
     />
   )
+  const taskInput = taskPanel && mayAnswer && (
+    <section
+      aria-label="Eingabe"
+      className={wide ? 'studio-bar-input' : undefined}
+      data-beside-buttons={viewerIsAdmin || undefined}
+    >
+      <AnswerField
+        {...answerField}
+        view={round}
+        onSubmit={answer}
+        problem={problemAt('answerField')}
+        unit={taskPanel.unit?.(round.content)}
+        large
+      />
+    </section>
+  )
+  const adminBar = viewerIsAdmin && (
+    <AdminBar room={room} controls={controlsSending(interventions)} problem={problemAt('controls')}>
+      <RoomSettingsMenu
+        room={room}
+        controls={controlsSending(settingsControls)}
+        problem={problemAt('controls')}
+      />
+    </AdminBar>
+  )
   const footer = (
     <FooterBar
       start={
-        viewerIsAdmin && (
-          <AdminBar
-            room={room}
-            controls={controlsSending(interventions)}
-            problem={problemAt('controls')}
-          >
-            <RoomSettingsMenu
-              room={room}
-              controls={controlsSending(settingsControls)}
-              problem={problemAt('controls')}
-            />
-          </AdminBar>
-        )
+        (wide && taskInput) || adminBar ? (
+          <>
+            {wide && taskInput}
+            {adminBar}
+          </>
+        ) : undefined
       }
       end={<FooterInvitation code={room.code} />}
     />
@@ -118,12 +138,14 @@ export function MatchPage({
 
   if (taskPanel) {
     return (
-      <Stage>
+      <Stage backdrop={<StudioBackdrop room={room} />}>
         <TaskPanelMain
           room={room}
           taskPanel={taskPanel}
           pauseNotice={pauseNotice}
           problem={platformProblem}
+          timer={timer}
+          input={!wide && taskInput}
         >
           <RoundPhoneView
             round={round}
@@ -132,20 +154,6 @@ export function MatchPage({
             serverClockOffset={serverClockOffset}
             teams={room.teams}
             timer={timer}
-            input={
-              mayAnswer && (
-                <section aria-label="Eingabe">
-                  <AnswerField
-                    {...answerField}
-                    view={round}
-                    onSubmit={answer}
-                    problem={problemAt('answerField')}
-                    unit={taskPanel.unit?.(round.content)}
-                    large
-                  />
-                </section>
-              )
-            }
           />
         </TaskPanelMain>
         {footer}

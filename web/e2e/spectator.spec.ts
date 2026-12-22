@@ -745,7 +745,8 @@ async function expectTeamPlatesUnderTheFigures(
     const desk = podium.getByTestId('podium-desk')
     await expect(desk).toHaveCSS('background-color', TEAM_PLATES[team])
     await expect(desk).toContainText(team)
-    await expect(desk).toContainText(`${points[team]}`)
+    // During a round seen from close by the score hangs on a sign above the team.
+    await expect(screen.getByRole('group', { name: `${team} ${points[team]}` })).toBeVisible()
     const deskTop = (await desk.boundingBox())!.y
     for (const figure of await podium.getByRole('img').all()) {
       const { y, height } = (await figure.boundingBox())!
@@ -821,7 +822,7 @@ test('the television lets the name of Anna, who stands at the front of the surve
 
 const GOLD = 'rgb(255, 210, 63)'
 
-test('the head bar of a 1920 × 1080 television shows in its middle the second of five rounds and below it the survey board, and on its right the room code on a gold plate', async ({
+test('the wall of a 1920 × 1080 television shows the second of five rounds and in its middle the survey board, and beside the wall the room code on a gold plate', async ({
   browser,
 }) => {
   test.setTimeout(90_000)
@@ -844,16 +845,15 @@ test('the head bar of a 1920 × 1080 television shows in its middle the second o
   await roundStartBandPlayed({ number: 2, count: 5 }, { Fernseher: screen })
 
   const bar = screen.getByTestId('broadcast-bar')
-  const round = bar.getByText('Runde 2 von 5', { exact: true })
-  const roundType = bar.getByText('Umfragebrett', { exact: true })
+  const head = screen.getByTestId('round-head')
+  const round = head.getByText('Runde 2 von 5', { exact: true })
+  const roundType = head.getByText('Umfragebrett', { exact: true })
   await expect(round).toBeVisible()
   await expect(roundType).toBeVisible()
   const roundBox = (await round.boundingBox())!
   const roundTypeBox = (await roundType.boundingBox())!
-  expect(roundTypeBox.y).toBeGreaterThanOrEqual(roundBox.y + roundBox.height)
-  for (const centred of [roundBox, roundTypeBox]) {
-    expect(Math.abs(centred.x + centred.width / 2 - 960)).toBeLessThanOrEqual(40)
-  }
+  expect(roundBox.x + roundBox.width).toBeLessThanOrEqual(roundTypeBox.x)
+  expect(Math.abs(roundTypeBox.x + roundTypeBox.width / 2 - 960)).toBeLessThanOrEqual(40)
   const plate = bar.getByRole('region', { name: 'Raum-Code' })
   await expect(plate).toContainText(code)
   const codeBox = (await plate.boundingBox())!
@@ -877,15 +877,24 @@ test('the head bar of a 1920 × 1080 television with twelve players, eight of th
   await roundStartBandPlayed({ number: 1, count: 1 }, { Fernseher: screen })
 
   const bar = screen.getByTestId('broadcast-bar')
-  await expect(bar.getByText('Runde 1 von 1', { exact: true })).toBeVisible()
-  const barBox = (await bar.boundingBox())!
+  await expect(
+    screen.getByTestId('round-head').getByText('Runde 1 von 1', { exact: true }),
+  ).toBeVisible()
+  // The logo and the room code hang beside the wall; the space between them is free.
+  const pieces = [
+    bar.getByRole('img', { name: 'FriendsDuel' }),
+    bar.getByRole('region', { name: 'Raum-Code' }),
+  ]
   const covered = [
     ...(await scoreboardOf(screen).getByRole('img').all()),
     ...(await screen.getByTestId('podium-desk').all()),
     screen.getByTestId('round-view'),
   ]
-  for (const piece of covered) {
-    expect(overlap(barBox, (await piece.boundingBox())!)).toBe(false)
+  for (const piece of pieces) {
+    const box = (await piece.boundingBox())!
+    for (const other of covered) {
+      expect(overlap(box, (await other.boundingBox())!)).toBe(false)
+    }
   }
   await expectAllInViewWithoutScrolling(screen, 'Team Rot', 'Team Blau', 'Runde', 'Raum-Code')
 })

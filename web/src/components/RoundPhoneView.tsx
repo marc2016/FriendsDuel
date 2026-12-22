@@ -12,7 +12,6 @@ export function RoundPhoneView({
   serverClockOffset = 0,
   teams,
   timer,
-  input,
 }: {
   round: RoundView
   act?: Act
@@ -20,7 +19,6 @@ export function RoundPhoneView({
   serverClockOffset?: number
   teams?: TeamView[]
   timer?: ReactNode
-  input?: ReactNode
 }) {
   const PhoneView = ROUND_TYPE_BLOCKS[round.roundType]?.PhoneView
   return PhoneView ? (
@@ -32,7 +30,6 @@ export function RoundPhoneView({
       signalAt={signalOnDevice(round, serverClockOffset)}
       teams={teams}
       timer={timer}
-      input={input}
     />
   ) : null
 }

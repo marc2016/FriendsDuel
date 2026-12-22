@@ -4,8 +4,8 @@ import { Logo } from '@/components/Logo'
 import { PauseNotice } from '@/components/PauseNotice'
 import { RemainingTime } from '@/components/RemainingTime'
 import { RoundSpectatorView } from '@/components/RoundSpectatorView'
-import { RoundStartBand } from '@/components/RoundStartBand'
 import { SpectatorStage } from '@/components/stage/SpectatorStage'
+import { StudioWall } from '@/components/stage/StudioWall'
 import { Stage } from '@/components/Stage'
 import { LitPanel } from '@/components/LitPanel'
 import { Button } from '@/components/ui/button'
@@ -170,21 +170,16 @@ function SpectatorRound({ room, serverClockOffset }: SpectatorPageProps) {
   const timeRuns = round.timeLimitStart !== null && round.deadline !== null
   return (
     <>
-      {/* The band announcing the round lies over this head alone, which is tall enough for it. */}
-      <div
-        data-testid="round-head"
-        className="relative flex min-h-11 items-center justify-center lg:h-20"
-      >
-        <RoundStartBand large />
-      </div>
-      <section aria-label="Runde" data-testid="round-view" className={ROUND_VIEW_AREA}>
-        <RoundSpectatorView round={round} serverClockOffset={serverClockOffset} />
-      </section>
+      <StudioWall round={round} roundTypes={room.roundTypes}>
+        <section aria-label="Runde" data-testid="round-view" className={ROUND_VIEW_AREA}>
+          <RoundSpectatorView round={round} serverClockOffset={serverClockOffset} />
+        </section>
+      </StudioWall>
       {/* The footer keeps its place while it has nothing to say, so the round view does not jump. */}
       <div
         data-testid="round-footer"
         className={cn(
-          'panel-quiet grid items-center gap-2 rounded-full px-6 py-2 lg:min-h-[4.5rem] lg:grid-cols-[minmax(0,auto)_minmax(10rem,1fr)] lg:gap-10 lg:px-8 lg:py-4 lg:text-[clamp(1.25rem,1.5625vw,1.875rem)] lg:leading-tight',
+          'light-strip-row panel-quiet grid items-center gap-2 rounded-full px-6 py-2 lg:min-h-[4.5rem] lg:grid-cols-[minmax(0,auto)_minmax(10rem,1fr)] lg:gap-10 lg:px-8 lg:py-4 lg:text-[clamp(1.25rem,1.5625vw,1.875rem)] lg:leading-tight',
           !atTurn && !timeRuns && 'invisible',
         )}
       >
@@ -195,6 +190,7 @@ function SpectatorRound({ room, serverClockOffset }: SpectatorPageProps) {
             deadline={round.deadline}
             serverClockOffset={serverClockOffset}
             pausedAt={match.pause?.since}
+            strip
           />
         )}
       </div>

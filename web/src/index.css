@@ -1,5 +1,8 @@
 @import 'tailwindcss';
 
+/* A round view on the broad wall of the wide studio camera (see .studio-round). */
+@custom-variant wide-wall (@container round-view (min-aspect-ratio: 2/1));
+
 @theme inline {
   --font-sans: var(--font-sans);
   --font-display: var(--font-display);
@@ -84,6 +87,7 @@
   --animate-edge-glow: edge-glow ease-out both;
   --animate-avatar-bob: avatar-bob 2.4s step-end var(--avatar-bob-delay, 0s) infinite;
   --animate-avatar-jump: avatar-jump 700ms step-end;
+  --animate-avatar-cheer: avatar-cheer 600ms step-end var(--avatar-bob-delay, 0s) infinite;
   --animate-confetti-fall: confetti-fall cubic-bezier(0.3, 0.1, 0.6, 1) both;
   --animate-flip-in: flip-in 700ms cubic-bezier(0.3, 1.3, 0.5, 1) both;
   --animate-points-in: points-in 450ms ease-out 350ms both;
@@ -138,6 +142,21 @@
     100% {
       transform: none;
       opacity: 1;
+    }
+  }
+
+  @keyframes avatar-cheer {
+    0% {
+      transform: none;
+    }
+    25% {
+      transform: translateY(-2px);
+    }
+    50% {
+      transform: translateY(-3px);
+    }
+    75% {
+      transform: translateY(-1px);
     }
   }
 
@@ -440,6 +459,18 @@
   --gold: #ffd23f;
   --amber: #ff9a3f;
   --bot: #3ddc84;
+  --lamp: #4a4068;
+  --lamp-lit: #3fffb0;
+  --wall: #0d0726;
+  --wall-row: rgb(0 0 0 / 0.25);
+  --wall-frame: #5a5070;
+  --wall-frame-lit: #8a80a8;
+  --wall-glow: rgb(122 90 255 / 0.28);
+  --wall-caption: #c9bff0;
+  --wall-wire: #3a3050;
+  --wall-strip: #120830;
+  --display: #05030c;
+  --desk-shadow: rgb(0 0 0 / 0.5);
   --pad-red: #9e1a2c;
   --pad-red-lit: #ff6b7d;
   --pad-blue: #1f4fc0;
@@ -625,35 +656,6 @@
   }
 
   /* Stands above a figure and says whether the player is done. */
-  .speech-bubble {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 1.625rem;
-    min-width: 2.25rem;
-    margin-bottom: 0.375rem;
-    background-color: var(--panel-quiet);
-    color: var(--foreground);
-    font-size: 1.125rem;
-    line-height: 1;
-  }
-
-  .speech-bubble::after {
-    content: '';
-    position: absolute;
-    top: 100%;
-    left: calc(50% - 0.1875rem);
-    width: 0.375rem;
-    height: 0.375rem;
-    background-color: inherit;
-  }
-
-  .speech-bubble[data-done='true'] {
-    background-color: var(--gold);
-    color: var(--ink);
-  }
-
   /* On the number line a figure fills its place, so that close estimates stay apart. */
   .figure-line .pixel-figure {
     width: 100%;
@@ -1623,4 +1625,538 @@
     visibility: hidden;
     transform: translateY(100%);
   }
+}
+
+/* The round on the TV as part of the studio (issue 212). Lengths follow one studio pixel, a 480th of
+   the width of the screen in whole pixels, and the texts of the wall are set so that one pixel of
+   the letters is a whole number of screen pixels: VT323 has 16 to the em and is drawn at 125 %. */
+:is(.spectator-view, .own-studio) {
+  --studio-pixel: max(2px, round(down, 100vw / 480, 1px));
+}
+
+.studio-round {
+  display: grid;
+  flex: 1;
+  gap: 1rem;
+}
+
+.studio-teams {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.studio-team {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+
+.studio-middle {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.studio-host {
+  display: none;
+}
+
+@media (width >= theme(--breakpoint-lg)) {
+  .studio-round {
+    min-height: 0;
+    grid-template-columns: minmax(0, 22%) minmax(0, 1fr) minmax(0, 22%);
+  }
+
+  /* Spans the whole round, so that the teams stand in the rows and columns of the wall. */
+  .studio-teams {
+    min-height: 0;
+    grid-area: 1 / 1 / -1 / -1;
+    grid-template: subgrid / subgrid;
+  }
+
+  .studio-team,
+  .studio-middle {
+    min-height: 0;
+    grid-row: 1;
+  }
+
+  .studio-team[data-side='BLUE'] {
+    grid-column: 3;
+  }
+
+  .studio-middle {
+    grid-column: 2;
+  }
+
+  .studio-round[data-camera='close'] .studio-team {
+    justify-content: space-between;
+  }
+
+  .studio-round[data-camera='wide'] {
+    grid-template-columns: minmax(0, 34%) minmax(0, 1fr) minmax(0, 34%);
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  .studio-round[data-camera='wide'] .studio-middle {
+    grid-column: 1 / -1;
+  }
+
+  .studio-round[data-camera='wide'] .studio-team {
+    grid-row: 2;
+  }
+
+  .studio-round[data-camera='wide'] .studio-host {
+    display: flex;
+    grid-row: 2;
+    grid-column: 2;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .studio-host > * {
+    width: calc(var(--studio-pixel) * 32);
+  }
+}
+
+/* On a large screen the logo and the room code hang beside the wall, which so reaches the top. */
+@media (width >= 100rem) {
+  .broadcast-bar-beside {
+    position: absolute;
+    inset: 1.5rem 2.5rem auto;
+    z-index: 1;
+    height: 0;
+    align-items: flex-start;
+  }
+
+  .studio-round[data-camera='close'] .studio-team {
+    padding-top: 5.5rem;
+  }
+
+  .studio-round[data-camera='wide'] .studio-middle {
+    width: 66%;
+    gap: 0.5rem;
+    margin-inline: auto;
+  }
+
+  .studio-round[data-camera='wide'] [data-size='desk'] {
+    --desk-name: calc(var(--studio-pixel) * 6.4);
+  }
+
+  .studio-round[data-camera='wide'] .light-strip-row {
+    min-height: 0;
+    padding-block: 0.25rem;
+  }
+}
+
+.studio-wall {
+  position: relative;
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  padding: calc(var(--studio-pixel) * 4);
+  border: var(--studio-pixel) solid var(--wall-frame);
+  border-top-color: var(--wall-frame-lit);
+  isolation: isolate;
+  background-color: var(--wall);
+  box-shadow:
+    0 0 0 var(--studio-pixel) var(--ink),
+    0 0 calc(var(--studio-pixel) * 16) calc(var(--studio-pixel) * 3) var(--wall-glow);
+}
+
+/* The bulbs around the wall, in the gap its padding leaves. */
+.studio-wall::before {
+  --bulb: var(--studio-pixel);
+  content: '';
+  position: absolute;
+  inset: var(--bulb);
+  pointer-events: none;
+  border: var(--bulb) solid;
+  border-image: repeating-linear-gradient(
+      -45deg,
+      var(--gold) 0 calc(var(--bulb) * 1.5),
+      transparent calc(var(--bulb) * 1.5) calc(var(--bulb) * 5)
+    )
+    1;
+}
+
+/* The rows of its lights. As an image of the border, not of the background: the contrast audits
+   can measure no text on a gradient. */
+.studio-wall::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  border: 0 solid;
+  border-image: repeating-linear-gradient(0deg, var(--wall-row) 0 2px, transparent 2px 8px) 0 fill;
+}
+
+.studio-wall-head {
+  position: relative;
+  display: grid;
+  min-height: 2.75rem;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  padding-inline: 0.5rem;
+  line-height: 1;
+}
+
+.studio-wall-round {
+  color: var(--wall-caption);
+  text-transform: uppercase;
+}
+
+.studio-wall-title {
+  grid-column: 2;
+  color: var(--gold);
+  font-size: 1.25rem;
+  letter-spacing: 0.1em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.studio-wall-counts {
+  grid-column: 3;
+  text-align: right;
+}
+
+@media (width >= theme(--breakpoint-lg)) {
+  .studio-wall-head {
+    min-height: calc(var(--studio-pixel) * 17);
+  }
+
+  .studio-wall-round,
+  .studio-wall-counts {
+    font-size: max(1rem, var(--studio-pixel) * 6.4);
+  }
+
+  .studio-wall-title {
+    font-size: max(1.25rem, var(--studio-pixel) * 9.6);
+  }
+}
+
+/* Below the wall: who is at turn and how much time is left. */
+.light-strip-row {
+  border: var(--studio-pixel) solid var(--wall-wire);
+  background-color: var(--wall-strip);
+}
+
+/* Names and badges of both teams take the same room, so that figures and desks of both sides stand
+   on one line (issue 208), whether or not a figure wears a badge. */
+@media (width >= theme(--breakpoint-lg)) {
+  .studio-round [data-size='tv'] .podium-seat-front {
+    min-height: 3.375rem;
+  }
+
+  .studio-round [data-size='tv'] > ul {
+    padding-bottom: 0.75rem;
+  }
+}
+
+/* The time as a strip of lights: whole lights only, the last seconds blink. */
+.light-strip {
+  --light: calc(var(--studio-pixel) * 5);
+  flex: 1;
+  height: calc(var(--studio-pixel) * 5);
+  padding: var(--studio-pixel);
+  background: var(--display);
+}
+
+.light-strip-lit {
+  width: round(down, var(--lit), var(--light));
+  height: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--gold) 0 calc(var(--light) - var(--studio-pixel)),
+    transparent calc(var(--light) - var(--studio-pixel)) var(--light)
+  );
+}
+
+.light-strip[data-last-seconds] > .light-strip-lit {
+  filter: hue-rotate(-40deg) saturate(1.4);
+}
+
+.score-sign {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  container-type: inline-size;
+  padding: 0.25rem 1rem;
+  border: 4px solid var(--sign);
+  background: var(--display);
+  box-shadow: 0 0 1.5rem color-mix(in srgb, var(--sign) 45%, transparent);
+  line-height: 1;
+  --sign: var(--team-red);
+  --sign-soft: var(--team-red-soft);
+}
+
+.score-sign[data-team='BLUE'] {
+  --sign: var(--team-blue);
+  --sign-soft: var(--team-blue-soft);
+}
+
+.score-sign-name {
+  color: var(--sign-soft);
+  font-size: 1.25rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.score-sign-points {
+  color: var(--ring);
+  font-size: 2.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (width >= theme(--breakpoint-lg)) {
+  .score-sign {
+    flex-direction: column;
+    justify-content: center;
+    gap: 0;
+    padding-block: calc(var(--studio-pixel) * 3);
+  }
+
+  /* The wires the sign hangs on. */
+  .score-sign::before {
+    content: '';
+    position: absolute;
+    inset: auto 20% calc(100% + 4px);
+    height: 5rem;
+    border-inline: var(--studio-pixel) solid var(--wall-wire);
+    z-index: -1;
+  }
+
+  .score-sign-name {
+    font-size: max(1.25rem, var(--studio-pixel) * 9.6);
+  }
+
+  .score-sign-points {
+    font-size: min(var(--studio-pixel) * 32, 100cqw / (var(--score-characters) * 0.55));
+    line-height: calc(var(--studio-pixel) * 32);
+  }
+}
+
+.scored-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow:
+    inset 0 0 0 4px var(--gold),
+    0 0 2rem 0.5rem color-mix(in srgb, var(--gold) 60%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scored-glow {
+    animation: scored-glow 1800ms steps(6, end);
+  }
+
+  .light-strip[data-last-seconds] > .light-strip-lit {
+    animation: strip-blink 500ms step-end infinite;
+  }
+}
+
+@keyframes scored-glow {
+  0%,
+  30%,
+  60% {
+    opacity: 1;
+  }
+  15%,
+  45%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes strip-blink {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* The lamp beside a figure: lit as soon as the player is done. */
+.done-lamp {
+  position: absolute;
+  z-index: 1;
+  top: -0.75rem;
+  right: 8%;
+  width: 0.875rem;
+  height: 0.875rem;
+  border: 3px solid var(--ink);
+  background: var(--lamp);
+}
+
+.done-lamp[data-done='true'] {
+  background: var(--lamp-lit);
+  box-shadow: 0 0 0.75rem 0.25rem color-mix(in srgb, var(--lamp-lit) 55%, transparent);
+}
+
+/* The own screen of a player in the studio: both desks below the wall on a large screen. */
+.own-studio-teams {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 2fr);
+  align-items: end;
+}
+
+.own-studio-teams > [data-team='RED'] {
+  grid-area: 1 / 1;
+}
+
+.own-studio-teams > [data-team='BLUE'] {
+  grid-area: 1 / 3;
+}
+
+.own-studio-host {
+  grid-area: 1 / 2;
+  width: 4rem;
+  margin-inline: auto;
+}
+
+.own-studio .studio-wall-title {
+  font-size: 1.5rem;
+}
+
+.own-studio [data-testid='team-score'] {
+  padding-block: 0;
+}
+
+/* On a phone the head of the wall has room for the game and the question number alone. */
+@media (width < theme(--breakpoint-md)) {
+  .own-studio .studio-wall-head {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+
+  .own-studio .studio-wall-title {
+    grid-area: 1 / 1;
+    letter-spacing: 0.05em;
+    text-align: left;
+  }
+
+  .own-studio .studio-wall-round {
+    grid-area: 1 / 2;
+    text-transform: none;
+  }
+
+  .own-studio .studio-wall-number:not(:last-child) {
+    @apply sr-only;
+  }
+
+  .own-studio .studio-wall {
+    flex: 1 0 auto;
+  }
+}
+
+.studio-bar-input {
+  width: 34rem;
+  max-width: 100%;
+}
+
+/* The admin has the buttons for the match in the same row. */
+@media (width < 100rem) {
+  .studio-bar-input[data-beside-buttons] {
+    width: 25rem;
+  }
+
+  /* The room code alone is enough beside them, so that all of it stays in one row. */
+  :has(.studio-bar-input[data-beside-buttons]) > * .invitation-link {
+    display: none;
+  }
+}
+
+.studio-bar-input input {
+  padding-inline: 0.75rem;
+  font-size: 1.25rem;
+}
+
+.studio-bar-input input:placeholder-shown {
+  font-size: 1.125rem;
+}
+
+.studio-bar-input input ~ span {
+  right: 0.75rem;
+  font-size: 0.9375rem;
+}
+
+.studio-bar-input :is(input, button) {
+  height: 3rem;
+}
+
+.studio-bar-input button {
+  padding-inline: 1rem;
+  font-size: 1.25rem;
+}
+
+/* The desk of the wide camera: the figures stand behind it, their names on its front. */
+[data-size='desk'] > ul > li {
+  --figure-width: max(
+    round(down, 100cqw / var(--figures-per-row) - 0.25rem, 32px),
+    min(100cqw / var(--figures-per-row) - 0.25rem, 32px)
+  );
+  padding-inline: 0;
+  gap: 0;
+}
+
+[data-size='desk'] .podium-figure {
+  margin-bottom: calc(var(--figure-width) * -0.4);
+}
+
+/* The names shrink with the number of players at the desk. */
+[data-size='desk'] [data-testid='nickname'] {
+  flex: none;
+  font-size: clamp(0.75rem, 100cqw / var(--text-per-row) * 0.22, var(--desk-name, 1.125rem));
+}
+
+[data-size='desk'] .podium-seat-front > :last-child {
+  flex-wrap: nowrap;
+}
+
+[data-size='desk'] .podium-seat-front {
+  z-index: 1;
+  height: 4.5rem;
+  flex: none;
+  padding: 0.25rem 2px 0;
+  border-top: 6px solid var(--team);
+  background-color: var(--team-plate);
+}
+
+[data-look='pixel'] [data-size='desk'] .podium-seat-front > [data-testid='nickname'] {
+  background-color: transparent;
+}
+
+[data-look='pixel'] [data-size='desk'] .podium-seat-front > [data-spotlit] {
+  background-color: var(--gold);
+}
+
+[data-look='pixel'] [data-size='desk'] .podium-desk {
+  --team-on-deep: var(--ring);
+  --team-number: var(--ring);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border: calc(var(--studio-pixel) * 3) solid var(--team-plate);
+  background-color: var(--display);
+  box-shadow: 0 8px 0 var(--desk-shadow);
+}
+
+[data-size='desk'] .podium-desk .podium-score {
+  --score-size: calc(var(--studio-pixel) * 18);
+  justify-content: flex-end;
+  margin-block: 0;
+  padding-right: 0;
+}
+
+[data-size='desk'] .podium-desk .title-band::before,
+[data-size='desk'] .podium-desk .title-band::after {
+  display: none;
 }

@@ -46,7 +46,6 @@ function renderPhone(content: EstimationDuelView, self = 'Anna') {
       act={vi.fn()}
       teams={teamsSeenBy(self)}
       timer={<p>Noch 20 s</p>}
-      input={<p>Eingabefeld</p>}
     />,
   )
 }
@@ -60,12 +59,11 @@ function renderTv(content: EstimationDuelView, moments: NumberedShowMoment[] = [
 }
 
 describe('the estimation duel on the phone', () => {
-  it('shows the question with the time and the input, without a second list of the players', () => {
+  it('shows the question and leaves the time and the input to the page, without a second list of the players', () => {
     renderPhone(HAMBURG)
 
     expect(screen.getByRole('heading', { name: 'Wie viele Brücken hat Hamburg?' })).toBeVisible()
-    expect(screen.getByText('Noch 20 s')).toBeVisible()
-    expect(screen.getByText('Eingabefeld')).toBeVisible()
+    expect(screen.queryByText('Noch 20 s')).toBeNull()
     expect(screen.queryByRole('list', { name: 'Spieler' })).not.toBeInTheDocument()
     expect(screen.queryByText(/Warten auf/)).not.toBeInTheDocument()
   })

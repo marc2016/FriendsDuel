@@ -27,15 +27,12 @@ const C = {
   casing: '#2a2440',
   bulb: '#ffd23f',
   bright: '#fff4c0',
-  led: '#120830',
-  ledLit: '#2a1a6a',
   gold: '#ffd23f',
   red: '#ff3f5a',
   redDark: '#7a1830',
   redSofa: '#8a2440',
   redSofaDark: '#5a1428',
   blue: '#3f8aff',
-  blueDark: '#123f7a',
   blueSofa: '#24448a',
   blueSofaDark: '#142a5a',
   wood: '#6b4a2a',
@@ -290,14 +287,6 @@ function backWall(pen: Pen, time: number) {
   const on = Math.floor(time * 1.5) % 2 === 0
   pen.rect(228, 38, 30, 11, on ? C.red : C.redDark)
   pen.text('ON AIR', 230, 41, on ? C.white : C.redDark)
-  // The LED wall of the game area glows behind the round, which the page shows in front of it.
-  pen.rect(372, 22, 176, 80, C.darkSteel)
-  pen.rect(374, 24, 172, 76, C.led)
-  for (let x = 374; x < 546; x += 4) pen.rect(x, 24, 1, 76, C.ink)
-  for (let i = 0; i < 6; i++) {
-    const lit = (i + Math.floor(time * 2)) % 6 === 0
-    pen.rect(384 + i * 26, 92, 20, 3, lit ? C.gold : C.ledLit)
-  }
 }
 
 function floor(pen: Pen) {
@@ -358,17 +347,24 @@ function sofaFront(pen: Pen, left: number, width: number, colour: string, dark: 
   pen.rect(left + width - 3, SEAT_LINE - 4, 3, 4, C.woodDark)
 }
 
-function teamDesks(pen: Pen) {
-  for (const [x, colour, dark] of [
-    [344, C.red, C.redDark],
-    [528, C.blue, C.blueDark],
+// Towers of light at both ends of the game area, which rise and fall with the mood of the audience.
+// The wall with the game and the desks of the teams stand between them; the page shows both.
+function lightTowers(pen: Pen, time: number, applause: boolean) {
+  const segments = 18
+  for (const [x, colour, soft, dark] of [
+    [344, C.red, '#ff8a96', '#3a0a18'],
+    [354, C.red, '#ff8a96', '#3a0a18'],
+    [556, C.blue, '#8accff', '#08264a'],
+    [566, C.blue, '#8accff', '#08264a'],
   ] as const) {
-    pen.rect(x, 100, 48, 24, dark)
-    pen.rect(x, 100, 48, 3, colour)
-    pen.rect(x + 2, 106, 44, 12, C.ink)
+    const swing = Math.sin(time * (applause ? 9 : 2) + x) * (applause ? 0.25 : 0.12)
+    const lit = segments * (applause ? 0.75 + swing : 0.55 + swing)
+    pen.rect(x, 38, 8, segments * 4 + 2, C.ink)
+    for (let i = 0; i < segments; i++) {
+      const at = i < lit ? (i % 3 === 2 ? soft : colour) : dark
+      pen.rect(x + 1, 38 + segments * 4 - 3 - i * 4, 6, 3, at)
+    }
   }
-  pen.rect(450, 108, 20, 18, C.riserTop)
-  pen.rect(448, 106, 24, 3, C.gold)
 }
 
 function audience(pen: Pen, time: number, clapping: boolean) {
@@ -412,6 +408,7 @@ export function paintStudio(canvas: Canvas, scene: StudioScene) {
     true,
   )
   ;[60, 140, 220, 300, 380, 460, 540, 600].forEach((x, place) => spotlight(pen, x, time, place))
+  lightTowers(pen, time, scene.applause)
   riser(pen)
   const sofas = [
     { side: SOFA.red, figures: scene.seated.red, colour: C.redSofa, dark: C.redSofaDark },
@@ -424,6 +421,5 @@ export function paintStudio(canvas: Canvas, scene: StudioScene) {
     )
     sofaFront(pen, side.left, side.width, colour, dark)
   }
-  teamDesks(pen)
   audience(pen, time, scene.applause)
 }

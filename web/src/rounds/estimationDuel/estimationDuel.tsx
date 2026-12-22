@@ -58,6 +58,7 @@ export const estimationDuel: RoundTypeBlocks = {
   PhoneView: EstimationDuelPhoneView,
   answerField: { placeholder: 'Deine Schätzung', maxLength: 13, kind: 'number' },
   taskPanel,
+  camera: 'wide',
   SpectatorView: EstimationDuelSpectatorView,
   ExampleClip,
   avatarCues,

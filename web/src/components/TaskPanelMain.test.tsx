@@ -81,13 +81,13 @@ function renderMatch(
 }
 
 describe('the game page of a round with a task panel', () => {
-  it('puts question, time and a field with its unit into one panel', () => {
+  it('puts the question on the wall, the time below it and a field with its unit on the page', () => {
     renderMatch(HAMBURG)
 
     const panel = within(screen.getByRole('region', { name: 'Runde' }))
     expect(panel.getByRole('heading', { name: 'Wie viele Brücken hat Hamburg?' })).toBeVisible()
-    expect(panel.getByRole('timer', { name: 'Restzeit' })).toBeVisible()
-    const input = within(panel.getByRole('region', { name: 'Eingabe' }))
+    expect(screen.getByRole('timer', { name: 'Restzeit' })).toBeVisible()
+    const input = within(screen.getByRole('region', { name: 'Eingabe' }))
     expect(input.getByPlaceholderText('Deine Schätzung')).toBeVisible()
     expect(input.getByText('Brücken')).toBeVisible()
   })
@@ -106,15 +106,16 @@ describe('the game page of a round with a task panel', () => {
     renderMatch(HAMBURG)
 
     const own = within(screen.getByRole('region', { name: 'Team Rot' }))
-    expect(own.getAllByTestId('bubble').map((bubble) => bubble.dataset.done)).toEqual([
+    expect(own.getAllByTestId('done-lamp').map((lamp) => lamp.dataset.done)).toEqual([
       'true',
       'false',
     ])
+    expect(screen.getByRole('group', { name: 'Rot 10' })).toBeVisible()
     expect(screen.queryByRole('region', { name: 'Team Blau' })).toBeNull()
     expect(screen.getByText('1 von 2 fertig')).toBeVisible()
   })
 
-  it('shows both teams on a large screen', () => {
+  it('shows both teams on a large screen, and the field in the bar at the bottom', () => {
     vi.stubGlobal('matchMedia', () => ({
       matches: true,
       addEventListener: vi.fn(),
@@ -125,6 +126,8 @@ describe('the game page of a round with a task panel', () => {
 
     expect(screen.getByRole('region', { name: 'Team Rot' })).toBeVisible()
     expect(screen.getByRole('region', { name: 'Team Blau' })).toBeVisible()
+    const bar = within(screen.getByTestId('footer-bar'))
+    expect(bar.getByRole('region', { name: 'Eingabe' })).toBeVisible()
     expect(screen.queryByText('1 von 2 fertig')).toBeNull()
   })
 

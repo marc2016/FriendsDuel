@@ -113,6 +113,10 @@ export function MatchPage({
       />
     </section>
   )
+  const Choices = wide ? taskPanel?.Choices : undefined
+  const choices = Choices && (
+    <Choices content={round.content} allowedActions={round.allowedActions} act={actInRoundView} />
+  )
   const adminBar = viewerIsAdmin && (
     <AdminBar room={room} controls={controlsSending(interventions)} problem={problemAt('controls')}>
       <RoomSettingsMenu
@@ -125,9 +129,10 @@ export function MatchPage({
   const footer = (
     <FooterBar
       start={
-        (wide && taskInput) || adminBar ? (
+        (wide && taskInput) || choices || adminBar ? (
           <>
             {wide && taskInput}
+            {choices}
             {adminBar}
           </>
         ) : undefined

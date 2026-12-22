@@ -107,7 +107,11 @@ export type TaskPanel = {
    * phone view shows the figures itself, so that the teams below step aside.
    */
   finished: (content: RoundContent) => Record<string, boolean> | null
+  /** What the player chooses from, for the bar at the bottom of a large screen. */
+  Choices?: ComponentType<ChoicesProps>
 }
+
+export type ChoicesProps = { content: RoundContent; allowedActions: RoundAction[]; act: Act }
 
 export type StudioCamera = 'wide' | 'close'
 
@@ -128,7 +132,7 @@ export type RoundTypeBlocks = {
    * teams at their desks, for games of question and answer; 'close' (the default) a tall wall with
    * the teams at its sides, for games with a playing field or a picture.
    */
-  camera?: StudioCamera
+  camera?: StudioCamera | ((content: RoundContent) => StudioCamera)
   /** Tones the main screen plays for an effect of the round; phones stay silent. */
   sounds?: (effect: RoundEffect) => Tone[] | undefined
 }

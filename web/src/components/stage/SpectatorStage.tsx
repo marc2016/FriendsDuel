@@ -92,7 +92,9 @@ function StudioRound({
 }) {
   const blocks = ROUND_TYPE_BLOCKS[round.roundType]
   const roomForTheWideCamera = useMediaQuery('(min-width: 100rem)')
-  const camera = roomForTheWideCamera ? (blocks?.camera ?? 'close') : 'close'
+  const chosen =
+    typeof blocks?.camera === 'function' ? blocks.camera(round.content) : blocks?.camera
+  const camera = roomForTheWideCamera ? (chosen ?? 'close') : 'close'
   const finished = blocks?.taskPanel?.finished(round.content) ?? undefined
   const spotlit = spotlitIn(room)
   return (

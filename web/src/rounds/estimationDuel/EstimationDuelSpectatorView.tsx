@@ -1,3 +1,4 @@
+import { WallCaption, WallDone, WallQuestion } from '@/components/stage/WallTexts'
 import type { EstimationDuelView } from '@/generated/messages'
 import { EstimateList } from '@/rounds/estimationDuel/EstimateList'
 import { NumberLine } from '@/rounds/estimationDuel/NumberLine'
@@ -7,9 +8,6 @@ import { useLatestEffect } from '@/rounds/estimationDuel/estimationEffects'
 import { pointsOfBothTeams, TEAM_NAMES, withUnit } from '@/rounds/estimationDuel/numbers'
 import type { SpectatorViewProps } from '@/rounds/roundTypes'
 import { cn } from '@/lib/utils'
-
-// A longer question gets smaller letters on the broad wall, so that it keeps to four lines.
-const LONG_QUESTION = 70
 
 export function EstimationDuelSpectatorView({ content }: SpectatorViewProps) {
   const view = content as EstimationDuelView
@@ -26,26 +24,16 @@ export function EstimationDuelSpectatorView({ content }: SpectatorViewProps) {
     reveal && fitsOnTheWall([reveal.answer, ...reveal.estimates.map(({ value }) => value)])
   return (
     <div className="relative flex h-full w-full flex-col gap-[2cqmin] overflow-hidden p-[2cqmin] wide-wall:gap-[1cqmin] wide-wall:p-[1cqmin]">
-      <p className="stage-caption text-[3cqmin] font-semibold tracking-[0.2em] text-muted-foreground uppercase wide-wall:mx-auto wide-wall:text-[max(1rem,var(--studio-pixel)*6.4)] wide-wall:leading-none wide-wall:tracking-normal wide-wall:normal-case">
+      <WallCaption>
         Frage {view.questionNumber} von {view.questionCount}
         {unit && <> · Einheit: {unit}</>}
-      </p>
-      <h2
-        className={cn(
-          'panel line-clamp-3 shrink-0 rounded-[2cqmin] px-[3cqmin] py-[1.4cqmin] text-center font-display text-[5cqmin] leading-[1.15] wrap-anywhere text-foreground wide-wall:border-0 wide-wall:bg-transparent wide-wall:p-0 wide-wall:shadow-none',
-          reveal
-            ? onALine
-              ? 'wide-wall:text-[max(1rem,var(--studio-pixel)*9.6)]'
-              : 'wide-wall:text-[max(1rem,var(--studio-pixel)*6.4)]'
-            : 'wide-wall:my-auto wide-wall:line-clamp-4',
-          !reveal &&
-            ((view.question ?? '').length > LONG_QUESTION
-              ? 'wide-wall:text-[max(1.25rem,var(--studio-pixel)*12.8)]'
-              : 'wide-wall:text-[max(1.25rem,var(--studio-pixel)*19.2)]'),
-        )}
+      </WallCaption>
+      <WallQuestion
+        size={reveal ? (onALine ? 'heading' : 'line') : 'asked'}
+        className="text-[5cqmin]"
       >
         {view.question}
-      </h2>
+      </WallQuestion>
       {reveal ? (
         <>
           <NumberLine
@@ -93,13 +81,7 @@ export function EstimationDuelSpectatorView({ content }: SpectatorViewProps) {
             view={view}
             className="flex-1 content-center justify-center font-display text-[4cqmin] tracking-wide uppercase wide-wall:sr-only"
           />
-          {/* On the broad wall the lamps at the desks tell who is done. */}
-          <p
-            aria-hidden="true"
-            className="hidden text-center text-[max(1rem,var(--studio-pixel)*9.6)] leading-none text-(--lamp-lit) wide-wall:block"
-          >
-            {view.estimated.length} von {view.players.length} sind fertig
-          </p>
+          <WallDone done={view.estimated.length} players={view.players.length} />
         </>
       )}
     </div>

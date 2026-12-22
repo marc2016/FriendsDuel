@@ -1,5 +1,8 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import type { BluffGameView } from '@/generated/messages'
+import { BluffChoices } from './BluffChoices'
+import { bluffGame } from './bluffGame'
 import { BluffGamePhoneView } from './BluffGamePhoneView'
 import { BluffGameSpectatorView } from './BluffGameSpectatorView'
 import { ON_BLUFFING, ON_TRUTH, ON_VOTERS, ON_VOTING } from './fixtures'
@@ -8,16 +11,15 @@ const answers = () =>
   within(screen.getByRole('list', { name: 'Antworten' })).getAllByRole('listitem')
 
 describe('BluffGamePhoneView', () => {
-  it('shows the question and who has bluffed while bluffing', () => {
+  it('shows the question; the platform tells its number and, with the lamps, who has bluffed or voted', () => {
     render(<BluffGamePhoneView content={ON_BLUFFING} allowedActions={['ANSWER']} act={vi.fn()} />)
 
-    expect(screen.getByText('Frage 1 von 5')).toBeVisible()
     expect(screen.getByRole('heading', { name: 'Was ist ein „Pömpel“?' })).toBeVisible()
-    expect(
-      within(screen.getByRole('list', { name: 'Spieler' }))
-        .getAllByRole('listitem')
-        .map((player) => player.textContent),
-    ).toEqual(['Anna✓ hat geblufft', 'Ben', 'Carla', 'Dirk'])
+    const { progress, finished } = bluffGame.taskPanel!
+    expect(progress!(ON_BLUFFING)).toBe('Frage 1 von 5')
+    expect(finished(ON_BLUFFING)).toEqual({ Anna: true, Ben: false, Carla: false, Dirk: false })
+    expect(finished(ON_VOTING)).toEqual({ Anna: false, Ben: false, Carla: true, Dirk: false })
+    expect(finished(ON_TRUTH)).toBeNull()
   })
 
   it('shows the hint after a bluff hit the truth and the own bluff once taken', () => {
@@ -121,5 +123,41 @@ describe('BluffGameSpectatorView', () => {
       'Rot +15Blau +10',
     )
     expect(screen.getByText('Quelle: Duden online')).toBeVisible()
+  })
+})
+
+describe('BluffChoices', () => {
+  it('votes for an answer by its number, but not for the own one', async () => {
+    const act = vi.fn()
+    render(<BluffChoices content={ON_VOTING} allowedActions={['SUGGEST']} act={act} />)
+
+    expect(screen.getAllByRole('button').map((button) => button.textContent)).toEqual([
+      '1',
+      '2',
+      '3',
+      '4',
+      '5',
+    ])
+    expect(screen.getByRole('button', { name: 'Für Antwort 2 stimmen: Klobürste' })).toBeDisabled()
+    await userEvent.click(screen.getByRole('button', { name: 'Für Antwort 3 stimmen: Saugglocke' }))
+
+    expect(act).toHaveBeenCalledExactlyOnceWith('SUGGEST', { choice: 3 })
+  })
+
+  it('leaves the bar once the vote is cast', () => {
+    const { container } = render(
+      <BluffChoices content={ON_VOTING} allowedActions={[]} act={vi.fn()} />,
+    )
+    expect(container).toBeEmptyDOMElement()
+  })
+})
+
+describe('the camera of the bluff quiz', () => {
+  it('shows few players from afar and comes closer for the answers of many', () => {
+    const camera = bluffGame.camera as (content: BluffGameView) => string
+    expect(camera(ON_VOTING)).toBe('wide')
+    expect(
+      camera({ ...ON_VOTING, players: [...ON_VOTING.players, { nickname: 'Eva', team: 'RED' }] }),
+    ).toBe('close')
   })
 })

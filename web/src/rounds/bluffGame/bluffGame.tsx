@@ -1,8 +1,14 @@
-import type { BluffGameEffectUnion, BluffGameSettings, Team } from '@/generated/messages'
-import type { AvatarCue, RoundEffect, RoundTypeBlocks } from '@/rounds/roundTypes'
+import type {
+  BluffGameEffectUnion,
+  BluffGameSettings,
+  BluffGameView,
+  Team,
+} from '@/generated/messages'
+import type { AvatarCue, RoundEffect, RoundTypeBlocks, TaskPanel } from '@/rounds/roundTypes'
 import { BluffGamePhoneView } from '@/rounds/bluffGame/BluffGamePhoneView'
 import { BluffGameSettingsFields } from '@/rounds/bluffGame/BluffGameSettingsFields'
 import { BluffGameSpectatorView } from '@/rounds/bluffGame/BluffGameSpectatorView'
+import { BluffChoices } from '@/rounds/bluffGame/BluffChoices'
 import { ExampleClip } from '@/rounds/bluffGame/ExampleClip'
 
 export function summary({
@@ -33,11 +39,33 @@ export function avatarCues(effect: RoundEffect): AvatarCue[] {
   return []
 }
 
+// Every player adds an answer, and at the reveal each takes three lines; more than these stay
+// readable from the sofa on the tall wall only.
+const MOST_PLAYERS_ON_THE_BROAD_WALL = 4
+
+const taskPanel: TaskPanel = {
+  progress: (content) => {
+    const { questionNumber, questionCount } = content as BluffGameView
+    return questionCount === 0 ? undefined : `Frage ${questionNumber} von ${questionCount}`
+  },
+  finished: (content) => {
+    const { phase, players, bluffed, voted } = content as BluffGameView
+    const done = phase === 'voting' ? voted : bluffed
+    return phase === 'bluffing' || phase === 'voting'
+      ? Object.fromEntries(players.map(({ nickname }) => [nickname, done.includes(nickname)]))
+      : null
+  },
+  Choices: BluffChoices,
+}
+
 export const bluffGame: RoundTypeBlocks = {
   summary: (settings) => summary(settings as BluffGameSettings),
   SettingsFields: BluffGameSettingsFields,
   PhoneView: BluffGamePhoneView,
   answerField: { placeholder: 'Deine erfundene Antwort', maxLength: 40 },
+  taskPanel,
+  camera: (content) =>
+    (content as BluffGameView).players.length > MOST_PLAYERS_ON_THE_BROAD_WALL ? 'close' : 'wide',
   SpectatorView: BluffGameSpectatorView,
   ExampleClip,
   avatarCues,

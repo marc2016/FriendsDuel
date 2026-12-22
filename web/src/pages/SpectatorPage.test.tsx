@@ -215,11 +215,10 @@ describe('SpectatorPage', () => {
     expect(playersIn('Blau')).toEqual(['Ben'])
   })
 
-  it('stands in the lobby the joined players on the podiums of their teams around a framed panel with the room code and the address to join', () => {
+  it('stands in the lobby the joined players on the podiums of their teams and a sign with the room code and the address to join', () => {
     render(<SpectatorPage room={lobbySeenByAScreen} serverClockOffset={0} />)
 
     const invitation = screen.getByRole('region', { name: 'Einladung' })
-    expect(invitation.closest('[data-testid="lit-panel"]')).toHaveClass('panel-lit')
     expect(invitation).toHaveTextContent('K7PQM')
     expect(invitation).toHaveTextContent('http://localhost:3000/r/K7PQM')
     for (const team of ['Rot', 'Blau']) {
@@ -227,6 +226,42 @@ describe('SpectatorPage', () => {
       expect(within(podium).getByTestId('podium-desk')).toHaveTextContent(team)
     }
     expect(screen.queryByRole('region', { name: 'Punktestand' })).toBeNull()
+  })
+
+  it('shows in the lobby the games of the evening on the wall, without their settings', () => {
+    render(
+      <SpectatorPage
+        room={{
+          ...lobbySeenByAScreen,
+          playlist: [
+            { roundType: 'tabooRound', settings: null, multiplier: 1, hidden: false },
+            { roundType: null, settings: null, multiplier: 3, hidden: true },
+          ],
+        }}
+        serverClockOffset={0}
+      />,
+    )
+
+    const games = within(
+      within(screen.getByTestId('studio-wall')).getByRole('region', { name: 'Playlist' }),
+    ).getAllByRole('listitem')
+    expect(games).toHaveLength(2)
+    expect(games[0]).not.toHaveTextContent('×1')
+    expect(games[1]).toHaveTextContent('2. Verdecktes Spiel×3')
+  })
+
+  it('tells in the lobby how many games follow when they do not all fit the wall', () => {
+    const game = { roundType: 'tabooRound', settings: null, multiplier: 1, hidden: false }
+    render(
+      <SpectatorPage
+        room={{ ...lobbySeenByAScreen, playlist: Array.from({ length: 15 }, () => game) }}
+        serverClockOffset={0}
+      />,
+    )
+
+    const games = within(screen.getByRole('region', { name: 'Playlist' })).getAllByRole('listitem')
+    expect(games).toHaveLength(12)
+    expect(games[11]).toHaveTextContent('… und 4 weitere')
   })
 
   it('shows in the lobby the figure of every player named after the player', () => {

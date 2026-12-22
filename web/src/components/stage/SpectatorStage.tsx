@@ -12,8 +12,9 @@ import { ROUND_TYPE_BLOCKS } from '@/rounds/roundTypes'
 
 const PLACES: Record<Team, string> = { RED: 'lg:col-start-1', BLUE: 'lg:col-start-3' }
 
+/** The television from the first round on; the lobby is a stage of its own, StudioLobby. */
 export function SpectatorStage({ room, children }: { room: RoomView; children: ReactNode }) {
-  const { match } = room
+  const match = room.match!
   const podiums = room.teams.map((team) => (
     <div
       key={team.id}
@@ -22,16 +23,15 @@ export function SpectatorStage({ room, children }: { room: RoomView; children: R
       <TeamPodium
         team={team}
         size="tv"
-        score={match?.scores.find((score) => score.team === team.id)}
-        winner={match?.winner === team.id}
-        outcome={room.phase === 'RESULT' ? outcomeFor(match!.winner, team.id) : undefined}
+        score={match.scores.find((score) => score.team === team.id)}
+        winner={match.winner === team.id}
+        outcome={room.phase === 'RESULT' ? outcomeFor(match.winner, team.id) : undefined}
       />
     </div>
   ))
-  const podiumRow = 'grid grid-cols-2 gap-4 lg:col-span-full lg:row-start-1 lg:grid-cols-subgrid'
   // Between two rounds the guests sit in the talk show corner of the studio behind, so only their
   // scores stand in front, on plates at the top, and the card and the host have the bottom.
-  if (match && room.phase === 'ROUND_BREAK') {
+  if (room.phase === 'ROUND_BREAK') {
     return (
       <>
         <BroadcastBar code={room.code} />
@@ -52,7 +52,7 @@ export function SpectatorStage({ room, children }: { room: RoomView; children: R
       </>
     )
   }
-  if (match?.round && room.phase === 'ROUND') {
+  if (match.round && room.phase === 'ROUND') {
     return (
       <StudioRound room={room} round={match.round}>
         {children}
@@ -61,17 +61,16 @@ export function SpectatorStage({ room, children }: { room: RoomView; children: R
   }
   return (
     <>
-      {match && <BroadcastBar code={room.code} />}
+      <BroadcastBar code={room.code} />
       {/* The podiums share the columns of the frame, so the middle lies between them without
           lying inside the score. */}
       <div className="grid flex-1 gap-4 lg:min-h-0 lg:grid-cols-[minmax(0,22%)_minmax(0,1fr)_minmax(0,22%)] lg:gap-8">
-        {match ? (
-          <section aria-label="Punktestand" className={podiumRow}>
-            {podiums}
-          </section>
-        ) : (
-          <div className={podiumRow}>{podiums}</div>
-        )}
+        <section
+          aria-label="Punktestand"
+          className="grid grid-cols-2 gap-4 lg:col-span-full lg:row-start-1 lg:grid-cols-subgrid"
+        >
+          {podiums}
+        </section>
         <div className="relative flex min-w-0 flex-col gap-4 lg:col-start-2 lg:row-start-1 lg:min-h-0 lg:gap-4">
           {children}
         </div>

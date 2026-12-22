@@ -16,9 +16,11 @@ import {
 export const APPLAUSE_SECONDS = 3.5
 // Twelve pictures a second suit pixel art and spare the weak browsers of televisions.
 const FRAME_SECONDS = 1 / 12
+// Behind the page of a player it moves slower, which spares the battery of a phone.
+const CALM_FRAME_SECONDS = 1 / 3
 
 export function shotOf(phase: RoomView['phase']): Shot {
-  return phase === 'ROUND' ? 'game' : 'talk'
+  return phase === 'ROUND' || phase === 'LOBBY' ? 'game' : 'talk'
 }
 
 function prefersStillness() {
@@ -71,8 +73,11 @@ function colourReader() {
   }
 }
 
-/** The TV studio as a room, drawn on a canvas, with a camera that follows the phase of the room. */
-export function StudioBackdrop({ room }: { room: RoomView }) {
+/**
+ * The TV studio as a room, drawn on a canvas, with a camera that follows the phase of the room.
+ * `calm` draws it less often while nobody claps.
+ */
+export function StudioBackdrop({ room, calm = false }: { room: RoomView; calm?: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const shot = shotOf(room.phase)
   const [moods, setMoods] = useState<Moods>({})
@@ -122,14 +127,16 @@ export function StudioBackdrop({ room }: { room: RoomView }) {
     let painted = -1
     const paint = (millis: number) => {
       const now = millis / 1000
-      if (now - painted >= FRAME_SECONDS && !document.hidden) {
+      const applause = !still && now < scene.current.applauseUntil
+      const pause = calm && !applause ? CALM_FRAME_SECONDS : FRAME_SECONDS
+      if (now - painted >= pause && !document.hidden) {
         painted = now
         const move = camera.current
         paintStudio(context, {
           camera: still ? move.to : cameraAt(move.from, move.to, move.startedAt, now),
           time: still ? 0 : now - opened,
           seated: scene.current.seated,
-          applause: !still && now < scene.current.applauseUntil,
+          applause,
           colourOf,
         })
       }
@@ -137,7 +144,7 @@ export function StudioBackdrop({ room }: { room: RoomView }) {
     }
     frame = requestAnimationFrame(paint)
     return () => cancelAnimationFrame(frame)
-  }, [])
+  }, [calm])
 
   return (
     <div

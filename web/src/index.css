@@ -1858,6 +1858,11 @@
   .studio-round [data-size='tv'] > ul {
     padding-bottom: 0.75rem;
   }
+
+  .studio-lobby[data-camera='close'] .studio-team {
+    padding-top: 0;
+    justify-content: flex-end;
+  }
 }
 
 /* The time as a strip of lights: whole lights only, the last seconds blink. */
@@ -2111,7 +2116,7 @@
 }
 
 /* The names shrink with the number of players at the desk. */
-[data-size='desk'] [data-testid='nickname'] {
+[data-size='desk'] :is([data-testid='nickname'], .free-seat-label) {
   flex: none;
   font-size: clamp(0.75rem, 100cqw / var(--text-per-row) * 0.22, var(--desk-name, 1.125rem));
 }
@@ -2159,4 +2164,354 @@
 [data-size='desk'] .podium-desk .title-band::before,
 [data-size='desk'] .podium-desk .title-band::after {
   display: none;
+}
+
+/* The lobby in the studio (issue 213): the crest and the games of the evening on the wall. */
+.programme-wall {
+  flex-flow: row wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+}
+
+.programme-wall > .programme {
+  flex-basis: 100%;
+}
+
+.programme-crest {
+  font-size: 2.25rem;
+}
+
+.programme-corner {
+  margin-left: auto;
+}
+
+.programme {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+}
+
+.programme-title {
+  color: var(--gold);
+  font-size: 1.75rem;
+  letter-spacing: 0.1em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.programme-games {
+  display: grid;
+  min-height: 0;
+  align-content: start;
+  gap: 0.5rem 2rem;
+}
+
+.programme-game {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.programme-icon {
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+}
+
+.programme-name {
+  font-size: 1.375rem;
+  line-height: 1.1;
+}
+
+.programme-summary {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.15;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .programme-game {
+    animation: programme-line 200ms step-end calc(var(--line) * 140ms) backwards;
+  }
+
+  .free-seat .podium-figure {
+    animation: free-seat 2400ms steps(4, end) infinite alternate;
+  }
+
+  .podium-walk-in {
+    animation: podium-walk-in 900ms steps(9, end) backwards;
+    --from: -120%;
+  }
+
+  [data-team='BLUE'] .podium-walk-in {
+    --from: 120%;
+  }
+}
+
+@keyframes programme-line {
+  0% {
+    opacity: 0;
+  }
+}
+
+@keyframes free-seat {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes podium-walk-in {
+  0% {
+    translate: var(--from) 0;
+  }
+}
+
+/* Whoever walks in from the side does not widen the page. */
+[data-size='desk'] {
+  overflow-x: clip;
+}
+
+.free-seat rect {
+  fill: var(--team-plate);
+}
+
+[data-size='desk'] .podium-desk > :only-child {
+  margin-inline: auto;
+}
+
+.lobby-host {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.lobby-host-bubble {
+  position: relative;
+  border: 3px solid var(--gold);
+  background: var(--display);
+  padding: 0.25rem 0.75rem;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.own-studio-teams > .lobby-host {
+  grid-area: 1 / 2;
+  padding-inline: 0.75rem;
+}
+
+.own-studio-teams .lobby-host-figure {
+  width: 4rem;
+}
+
+.room-invitation {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 4px solid var(--gold);
+  background: var(--display);
+  padding: 0.5rem 1rem;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.room-invitation dt {
+  color: var(--wall-caption);
+  font-size: 0.875rem;
+}
+
+.room-invitation-code {
+  color: var(--gold);
+  font-size: 3rem;
+  letter-spacing: 0.1em;
+}
+
+.footer-bar .room-invitation {
+  flex-direction: row-reverse;
+  gap: 1rem;
+  border: 0;
+  background: none;
+  padding: 0;
+  text-align: right;
+}
+
+.footer-bar .room-invitation dt {
+  font-size: 0.8125rem;
+}
+
+.footer-bar .room-invitation dd {
+  font-size: 0.875rem;
+}
+
+.footer-bar .room-invitation .room-invitation-code {
+  font-size: 2rem;
+  line-height: 0.9;
+}
+
+@media (width >= theme(--breakpoint-md)) {
+  .own-lobby {
+    height: calc(100dvh - var(--footer-height, 0px));
+  }
+
+  .own-lobby .programme-wall {
+    min-height: 14rem;
+  }
+}
+
+/* From here on the crest stands beside the games, and more than five games in two columns. */
+@media (width >= theme(--breakpoint-md)) {
+  .programme-wall {
+    display: grid;
+    grid-template: minmax(0, 1fr) / auto minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .programme-crest {
+    margin-inline: 2rem;
+    font-size: clamp(3rem, 7vw, 6rem);
+  }
+
+  .programme-corner {
+    position: absolute;
+    top: calc(var(--studio-pixel) * 5);
+    right: calc(var(--studio-pixel) * 5);
+  }
+
+  .programme {
+    height: 100%;
+    grid-column: 2;
+    justify-content: center;
+  }
+
+  .programme-games {
+    overflow-y: auto;
+  }
+
+  .programme-games[data-columns='2'] {
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    grid-template-rows: repeat(var(--lines), auto);
+  }
+}
+
+/* The sign with the invitation on the TV: how to join, the room code and the address. */
+.invitation-sign {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  container-type: inline-size;
+  border: var(--studio-pixel) solid var(--gold);
+  background: var(--display);
+  padding: 0.75rem;
+  text-align: center;
+}
+
+.invitation-sign .join-steps {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1.5rem;
+  font-size: max(0.875rem, var(--studio-pixel) * 4.8);
+}
+
+.code-plates {
+  display: flex;
+  gap: 0.15em;
+  font-size: min(100cqw / 7.4, 5rem);
+}
+
+.invitation-address {
+  max-width: 100%;
+  font-size: min(100cqw / 15, 1.75rem);
+  overflow-wrap: anywhere;
+}
+
+.studio-lobby .programme-wall {
+  overflow: hidden;
+}
+
+.studio-lobby .programme-crest {
+  font-size: calc(var(--studio-pixel) * 26);
+}
+
+.studio-lobby :is(.programme-title, .programme-name, .programme-empty) {
+  font-size: max(1.125rem, var(--studio-pixel) * 9.6);
+}
+
+/* Two columns leave the names less room. */
+.studio-lobby .programme-wall:has([data-columns='2']) .programme-crest {
+  margin-inline: 0.5rem;
+  font-size: calc(var(--studio-pixel) * 16);
+}
+
+.studio-lobby .programme:has([data-columns='2']) :is(.programme-title, .programme-name) {
+  font-size: max(1.125rem, var(--studio-pixel) * 8);
+}
+
+.studio-lobby .programme-icon {
+  width: calc(var(--studio-pixel) * 12);
+  height: calc(var(--studio-pixel) * 12);
+}
+
+.studio-lobby [data-columns='2'] {
+  column-gap: 0.75rem;
+}
+
+.studio-lobby [data-columns='2'] .programme-icon {
+  width: calc(var(--studio-pixel) * 8);
+  height: calc(var(--studio-pixel) * 8);
+}
+
+@media (width >= theme(--breakpoint-lg)) and (width < 100rem) {
+  .studio-lobby .programme-crest {
+    display: none;
+  }
+
+  .studio-lobby .programme {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (width >= 100rem) {
+  .studio-lobby {
+    position: relative;
+  }
+
+  .studio-lobby[data-camera='wide'] .studio-middle {
+    position: static;
+    width: 56%;
+  }
+
+  .studio-lobby .invitation-sign {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 20%;
+  }
+
+  .studio-lobby .join-steps {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .studio-lobby .lobby-host-figure {
+    width: calc(var(--studio-pixel) * 32);
+  }
+
+  .studio-lobby .lobby-host-bubble {
+    font-size: calc(var(--studio-pixel) * 6.4);
+  }
+
+  .studio-host > .lobby-host {
+    width: auto;
+  }
 }

@@ -9,8 +9,6 @@ import {
   openSettings,
   phone,
   playersIn,
-  playlistOf,
-  roomCode,
   roundStartBandOf,
   scoreboardOf,
   settingsMenuOf,
@@ -71,9 +69,11 @@ for (const [screen, options] of Object.entries(SCREENS)) {
     await addTestRound(anna, 10)
 
     await expectInLine('bottom', deskOf(anna, 'Rot'), deskOf(anna, 'Blau'))
-    await expectInLine('bottom', litPanelAround(roomCode(anna), anna), deskOf(anna, 'Rot'))
-    await expectInLine('top', playlistOf(anna), button(anna, 'Zu Blau wechseln'))
-    await expectInLine('bottom', playlistOf(anna), button(anna, 'Raum verlassen'))
+    const wall = anna.getByTestId('studio-wall')
+    await expectInLine('left', wall, deskOf(anna, 'Rot'))
+    await expectInLine('right', wall, deskOf(anna, 'Blau'))
+    await expectInLine('left', wall, button(anna, 'Abend starten'))
+    await expectInLine('right', wall, anna.locator('.footer-bar .room-invitation'))
 
     await button(anna, 'Abend starten').click()
     const breakScores = litPanelAround(scoreboardOf(anna), anna)

@@ -138,7 +138,7 @@ export function MatchPage({
 
   if (taskPanel) {
     return (
-      <Stage backdrop={<StudioBackdrop room={room} />}>
+      <Stage backdrop={<StudioBackdrop room={room} calm />}>
         <TaskPanelMain
           room={room}
           taskPanel={taskPanel}

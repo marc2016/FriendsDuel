@@ -12,7 +12,6 @@ import { SpeakingHost } from '@/components/stage/SpeakingHost'
 import { Stage } from '@/components/Stage'
 import { Button } from '@/components/ui/button'
 import type { RoomView } from '@/generated/messages'
-import { useWideScreen } from '@/lib/useWideScreen'
 import { viewerIn } from '@/lib/viewer'
 import { announcementSentence } from '@/looks/host/announcements'
 import { StudioBackdrop } from '@/looks/studioRoom/StudioBackdrop'
@@ -42,20 +41,19 @@ export function RoundBreakPage({
   const announced = announcedIn(match)
   const self = viewerIn(room)
   const accepted = match.accepted.includes(self.nickname)
-  const wide = useWideScreen()
 
   const input = (
     <section
       aria-label="Eingabe"
-      className="flex flex-col gap-2 max-md:sticky max-md:bottom-(--footer-height) max-md:z-1 md:flex-row md:items-center md:gap-3"
+      className="flex flex-wrap items-center gap-2 max-md:w-full md:gap-3"
     >
       {!match.pause &&
         (accepted ? (
-          <p role="status" className="border bg-card px-4 py-2 text-center">
+          <p role="status" className="px-2 py-1">
             Angenommen. Wir warten auf die anderen.
           </p>
         ) : (
-          <Button size="lg" onClick={onAccept}>
+          <Button size="lg" className="max-md:flex-1" onClick={onAccept}>
             Annehmen
           </Button>
         ))}
@@ -88,7 +86,6 @@ export function RoundBreakPage({
             {accountField && <div className="programme-corner">{accountField}</div>}
           </section>
         )}
-        {!wide && input}
         <OwnTeams
           room={room}
           finished={readinessIn(room)}
@@ -109,16 +106,14 @@ export function RoundBreakPage({
       </main>
       <FooterBar
         start={
-          (wide || self.admin) && (
-            <>
-              {wide && input}
-              {self.admin && (
-                <AdminBar room={room} controls={interventions} problem={problem}>
-                  <RoomSettingsMenu room={room} controls={settingsControls} problem={problem} />
-                </AdminBar>
-              )}
-            </>
-          )
+          <>
+            {input}
+            {self.admin && (
+              <AdminBar room={room} controls={interventions} problem={problem}>
+                <RoomSettingsMenu room={room} controls={settingsControls} problem={problem} />
+              </AdminBar>
+            )}
+          </>
         }
         end={<FooterInvitation code={room.code} />}
       />

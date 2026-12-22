@@ -57,8 +57,8 @@ function upcomingOn(page: Page) {
   return page.getByRole('region', { name: 'Als Nächstes' })
 }
 
-function acceptancesOn(page: Page) {
-  return upcomingOn(page).getByRole('list', { name: 'Zusagen' }).getByRole('listitem')
+function readyLampsOn(page: Page) {
+  return page.getByRole('img', { name: 'ist fertig' })
 }
 
 function soundUnlockBandOf(page: Page) {
@@ -370,7 +370,7 @@ test('two screens follow an evening of two phones, and a screen that lost its co
     await expect(scoreboardOf(page)).toHaveText(/Rot\s*0.*Blau\s*30/)
   }
   await anna.getByRole('button', { name: 'Annehmen' }).click()
-  await expect(acceptancesOn(screen)).toHaveText(['Anna bereit', 'Ben ausstehend'])
+  await expect(readyLampsOn(screen)).toHaveCount(1)
   await ben.getByRole('button', { name: 'Annehmen' }).click()
   for (const page of [screen, secondScreen]) {
     await expect(page.getByText('Runde 2 von 2', { exact: true })).toBeVisible()
@@ -755,7 +755,7 @@ async function expectTeamPlatesUnderTheFigures(
   }
 }
 
-test('the television stands a plate in the team colour with team name and score under the figures of each team in a round and the result, and in the pause the scores on plates in front of the talk show corner', async ({
+test('the television stands a plate in the team colour with team name and score under the figures of each team in a round and the result, and in the pause at the desks below the next game', async ({
   browser,
 }) => {
   const anna = await phone(browser)
@@ -774,18 +774,16 @@ test('the television stands a plate in the team colour with team name and score 
 
   await ben.getByRole('button', { name: 'Buzzer' }).click()
   await expect(screen.getByRole('region', { name: 'Als Nächstes' })).toBeVisible()
-  // In the pause the figures sit in the talk show corner of the studio; the scores stand on plates.
+  // Below the card of the next game the teams stand at their desks, their scores on the front.
   for (const [team, points] of [
     ['Rot', 0],
     ['Blau', 30],
   ] as const) {
-    const plate = screen
-      .getByTestId('score-plate')
-      .and(screen.getByRole('region', { name: `Team ${team}` }))
-    await expect(plate).toContainText(team)
-    await expect(plate.getByTestId('team-points')).toHaveText(`${points}`)
+    const desk = screen.getByRole('region', { name: `Team ${team}`, exact: true })
+    await expect(desk.getByTestId('podium-score')).toContainText(`${points}`)
+    await expect(desk.getByTestId('done-lamp')).toHaveAttribute('data-done', 'false')
   }
-  await expect(screen.getByTestId('look-backdrop')).toHaveAttribute('data-shot', 'talk')
+  await expect(screen.getByTestId('look-backdrop')).toHaveAttribute('data-shot', 'game')
 
   await anna.getByRole('button', { name: 'Nächste Runde starten' }).click()
   await expect(screen.getByText('Runde 2 von 2', { exact: true })).toBeVisible()
@@ -979,7 +977,7 @@ test('before round 1 the players accept the card of the first game, the televisi
   await anna.getByRole('button', { name: 'Annehmen' }).click()
   await expect(anna.getByRole('status')).toHaveText('Angenommen. Wir warten auf die anderen.')
   await expect(anna.getByRole('button', { name: 'Annehmen' })).toHaveCount(0)
-  await expect(acceptancesOn(screen)).toHaveText(['Anna bereit', 'Ben ausstehend'])
+  await expect(readyLampsOn(screen)).toHaveCount(1)
   const bandPlayed = roundStartBandPlayed(
     { number: 1, count: 1 },
     { Anna: anna, Ben: ben, Fernseher: screen },

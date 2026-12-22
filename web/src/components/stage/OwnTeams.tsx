@@ -8,6 +8,9 @@ import { useWideScreen } from '@/lib/useWideScreen'
 import { cn } from '@/lib/utils'
 import { ownTeamIn } from '@/lib/viewer'
 
+// On a phone a larger team stands in two rows, or nobody could read the names.
+const MOST_IN_ONE_ROW = 6
+
 type OwnTeamsProps = {
   room: RoomView
   /** Whether each player is done; a lamp beside the figure says so. */
@@ -30,7 +33,7 @@ export function OwnTeams({ room, finished, spotlit, host }: OwnTeamsProps) {
     <TeamPodium
       key={team.id}
       team={team}
-      size="desk"
+      size={wide || team.players.length <= MOST_IN_ONE_ROW ? 'desk' : 'hero'}
       score={wide ? scores.find((score) => score.team === team.id) : undefined}
       finished={finished}
       spotlit={spotlit}

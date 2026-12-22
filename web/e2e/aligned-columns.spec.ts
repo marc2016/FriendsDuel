@@ -76,10 +76,11 @@ for (const [screen, options] of Object.entries(SCREENS)) {
     await expectInLine('right', wall, anna.locator('.footer-bar .room-invitation'))
 
     await button(anna, 'Abend starten').click()
-    const breakScores = litPanelAround(scoreboardOf(anna), anna)
-    await expectInLine('top', breakScores, region(anna, 'Als Nächstes'))
-    await expectInLine('left', breakScores, deskOf(anna, 'Rot'))
-    await expectInLine('left', breakScores, button(anna, 'Anhalten'))
+    const card = region(anna, 'Als Nächstes')
+    await expectInLine('bottom', deskOf(anna, 'Rot'), deskOf(anna, 'Blau'))
+    await expectInLine('left', card, deskOf(anna, 'Rot'))
+    await expectInLine('right', card, deskOf(anna, 'Blau'))
+    await expectInLine('left', card, button(anna, 'Annehmen'))
 
     await button(anna, 'Nächste Runde starten').click()
     await expect(anna.getByText('Runde 1 von 1', { exact: true })).toBeVisible()

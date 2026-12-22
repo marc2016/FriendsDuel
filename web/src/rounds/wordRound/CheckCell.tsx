@@ -20,6 +20,7 @@ export function CheckCell({ cell, same, votable, ownVote, problem, send }: Check
   const wide = useWideScreen()
   const canChallenge = cell.status === 'UNKNOWN' && votable
   const canVote = cell.status === 'CHALLENGED' && votable && ownVote === undefined
+  const voted = cell.valid + cell.invalid > 0
   const vote = (text: 'ja' | 'nein') =>
     send(cellControl(cell.number), { choice: cell.number, text })
   return (
@@ -36,8 +37,8 @@ export function CheckCell({ cell, same, votable, ownVote, problem, send }: Check
       <div className="col-start-1 flex flex-wrap items-center gap-x-[0.5em] gap-y-[0.25em] text-[0.875em]">
         {same && <span className="font-semibold text-gold">gleiche Antwort</span>}
         <span>
-          {/* On a large screen the room is short, and the button beside it says as much. */}
-          {wide && canChallenge ? (
+          {/* On a large screen the room is short, and the button or the votes beside it say as much. */}
+          {wide && (canChallenge || voted || canVote) ? (
             <>
               {CHECK_STATUS[cell.status].sign}
               <span className="sr-only"> {CHECK_STATUS[cell.status].name}</span>
@@ -46,13 +47,22 @@ export function CheckCell({ cell, same, votable, ownVote, problem, send }: Check
             `${CHECK_STATUS[cell.status].sign} ${CHECK_STATUS[cell.status].name}`
           )}
         </span>
-        {cell.valid + cell.invalid > 0 && (
+        {/* There the buttons count the votes, and the own vote is the bright one. */}
+        {voted && !(wide && canVote) && (
           <span>
-            {cell.valid} gilt · {cell.invalid} gilt nicht
+            <span className={cn(wide && ownVote === true && 'font-semibold text-gold')}>
+              {cell.valid} gilt
+            </span>
+            {' · '}
+            <span className={cn(wide && ownVote === false && 'font-semibold text-gold')}>
+              {cell.invalid} {wide ? 'nicht' : 'gilt nicht'}
+            </span>
           </span>
         )}
         {ownVote !== undefined && (
-          <span className="font-semibold">Deine Stimme: {ownVote ? 'gilt' : 'gilt nicht'}</span>
+          <span className={wide ? 'sr-only' : 'font-semibold'}>
+            Deine Stimme: {ownVote ? 'gilt' : 'gilt nicht'}
+          </span>
         )}
         {(canChallenge || canVote) && (
           <div className="flex flex-wrap gap-[0.5em]">
@@ -63,17 +73,24 @@ export function CheckCell({ cell, same, votable, ownVote, problem, send }: Check
             )}
             {canVote && (
               <>
-                <Button type="button" size="sm" aria-label="Gilt" onClick={() => vote('ja')}>
-                  <span aria-hidden>👍</span> Gilt
+                <Button
+                  type="button"
+                  size="sm"
+                  aria-label="Gilt"
+                  title="Gilt"
+                  onClick={() => vote('ja')}
+                >
+                  <span aria-hidden>👍</span> {wide ? cell.valid : 'Gilt'}
                 </Button>
                 <Button
                   type="button"
                   size="sm"
                   variant="secondary"
                   aria-label="Gilt nicht"
+                  title="Gilt nicht"
                   onClick={() => vote('nein')}
                 >
-                  <span aria-hidden>👎</span> Gilt nicht
+                  <span aria-hidden>👎</span> {wide ? cell.invalid : 'Gilt nicht'}
                 </Button>
               </>
             )}

@@ -2,6 +2,8 @@
 
 /* A round view on the broad wall of the wide studio camera (see .studio-round). */
 @custom-variant wide-wall (@container round-view (min-aspect-ratio: 2/1));
+/* The wall of a television with 4:3, for example a tablet. */
+@custom-variant narrow-wall (@container round-view (max-aspect-ratio: 32/25));
 
 @theme inline {
   --font-sans: var(--font-sans);
@@ -1418,14 +1420,17 @@
    clip path still cuts off whatever of the game would leave its frame. */
 .announcement-clip .example-clip {
   overflow: visible;
-  clip-path: inset(calc(-1.5em - 3px) 0 0 0);
+  clip-path: inset(calc(-2.5em - 5px) 0 0 0);
+  /* The smallest sizes of the games are made for a whole screen; drawn at 60 % the example shows
+     as much as a television does. */
+  zoom: 0.6;
 }
 
 .announcement-clip .example-clip-label {
   top: auto;
-  bottom: calc(100% + 3px);
-  left: -3px;
-  font-size: 0.75em;
+  bottom: calc(100% + 5px);
+  left: -5px;
+  font-size: 1.25em;
   line-height: 1.2;
 }
 
@@ -1481,7 +1486,7 @@
 /* From md on both teams stand at their desks below, where a lamp beside each figure says so. */
 @media (width >= theme(--breakpoint-md)) {
   .announcement-acceptances {
-    @apply sr-only;
+    display: none;
   }
 
   .announcement-lamps {
@@ -1538,7 +1543,7 @@
 /* On the wall of the TV the steps say what the description does, so they have its room. */
 @media (width >= theme(--breakpoint-lg)) {
   .spectator-view .announcement-example > p {
-    @apply sr-only;
+    display: none;
   }
 
   .spectator-view .announcement-clip {
@@ -1955,13 +1960,37 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0;
+  visibility: hidden;
   box-shadow:
     inset 0 0 0 4px var(--gold),
     0 0 2rem 0.5rem color-mix(in srgb, var(--gold) 60%, transparent);
 }
 
+/* Square pieces in the colours of the studio fall past the figures onto the desk. */
+.scored-confetti {
+  position: absolute;
+  z-index: 3;
+  bottom: 40%;
+  width: calc(var(--studio-pixel) * 2);
+  height: calc(var(--studio-pixel) * 2);
+  pointer-events: none;
+  visibility: hidden;
+  background: var(--gold);
+}
+
+.scored-confetti:nth-child(3n) {
+  background: var(--lamp-lit);
+}
+
+.scored-confetti:nth-child(3n + 1) {
+  background: var(--ring);
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  .scored-confetti {
+    animation: scored-confetti 1200ms steps(12, end) calc(mod(var(--piece) * 5, 7) * 130ms);
+  }
+
   .scored-glow {
     animation: scored-glow 1800ms steps(6, end);
   }
@@ -1973,6 +2002,10 @@
 
 @keyframes scored-glow {
   0%,
+  99% {
+    visibility: visible;
+  }
+  0%,
   30%,
   60% {
     opacity: 1;
@@ -1981,6 +2014,16 @@
   45%,
   100% {
     opacity: 0;
+  }
+}
+
+@keyframes scored-confetti {
+  0% {
+    visibility: visible;
+    translate: 0 -9rem;
+  }
+  99% {
+    visibility: visible;
   }
 }
 

@@ -321,6 +321,16 @@ Die Plattform sorgt dafür, dass Podeste und Fuß nie über der Rundenansicht li
 
 Bewegung gibt es nur in den Show-Momenten, und nur, wenn das Gerät Animationen nicht abgeschaltet hat. Ausgelöst werden sie allein von Effekten, nie vom Erscheinen einer Sicht; die Oberfläche merkt sich die Effekte, die seit der letzten Sicht eingetroffen sind, und vergisst sie mit der nächsten Sicht. Ein Baustein findet den jüngsten passenden Effekt über `useLatestShowMoment`. Die Testrunde lässt „Anna war zuerst“ aufspringen, sobald ihr Effekt `buzzed` eintrifft; den Wechsel des Punktestands lässt die Plattform beim Effekt `scoreChanged` aufspringen.
 
+### Der eigene Bildschirm im Studio
+
+Mit `taskPanel` zeigt ein Rundentyp auch den Spielern die Bühne: die Wand mit der `PhoneView`, darunter das Lichtband und die Teams an ihren Pulten.
+
+- `progress` steht im Kopf der Wand neben der Rundennummer, etwa „Frage 2 von 5“.
+- `finished` sagt, wer fertig ist, und schaltet die Lampen an den Pulten. `null` lässt die Teams beiseitetreten, wenn die Wand ihren Platz braucht. `undefined` heißt keine Lampen: Das Lichtband nennt dann, wer am Zug ist.
+- `Choices` sind die Knöpfe und Felder, die am PC in der Leiste am unteren Rand stehen. Auf dem Handy zeigt die `PhoneView` dieselbe Komponente selbst, solange `useWideScreen()` falsch ist.
+
+`camera` darf auch eine Funktion des Inhalts sein, etwa um bei vielen Spielern auf die hohe Wand zu wechseln. Auf der breiten Wand wachsen die Schriftgrößen `text-round-*` von selbst mit.
+
 ### Figuren als Spielfiguren
 
 Braucht eine Rundenansicht die Figuren der Spieler als Spielfiguren, etwa die Läufer des Tipp-Rennens, holt sie sie mit `useRoomPlayer(spitzname)` aus `web/src/connection/roomPlayers.ts`: Team und `Avatar` des Spielers aus dem Raum, nur lesend. Fehlt der Spieler, etwa nach dem Entfernen, ist das Ergebnis leer, und die Ansicht zeigt eine schlichte Figur in Teamfarbe. Die Podeste des Rahmens wiederholt sie nicht.

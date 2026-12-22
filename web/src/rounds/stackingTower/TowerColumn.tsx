@@ -49,7 +49,7 @@ export function TowerColumn({ tower, rules, swingX, size, moment }: TowerColumnP
       data-testid={`tower-${tower.team}`}
       className={cn(
         'relative w-full overflow-hidden border-b-4 border-muted-foreground/60',
-        size === 'large' ? 'h-full' : 'h-40',
+        size === 'large' ? 'h-full' : 'h-56 md:h-[calc(var(--field-room,20rem)-6rem)]',
       )}
     >
       {withBase && (

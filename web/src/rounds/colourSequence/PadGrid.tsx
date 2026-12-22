@@ -34,7 +34,9 @@ export function PadGrid({ lit, size, enabled = false, pressed = null, onTap }: P
     <div
       className={cn(
         'grid aspect-square w-full grid-cols-2',
-        size === 'large' ? 'gap-[2cqmin]' : 'max-w-80 gap-3 self-center',
+        size === 'large'
+          ? 'gap-[2cqmin]'
+          : 'max-w-80 gap-3 self-center md:max-w-[calc(var(--field-room,30rem)-10.5rem)]',
       )}
     >
       {PADS.map((pad) => {

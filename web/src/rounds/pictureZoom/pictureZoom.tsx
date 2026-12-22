@@ -31,6 +31,7 @@ export const pictureZoom: RoundTypeBlocks = {
   PhoneView: PictureZoomPhoneView,
   SpectatorView: PictureZoomSpectatorView,
   ExampleClip,
+  taskPanel: { camera: 'close' },
   answerField: { placeholder: 'Was ist das?', maxLength: 60 },
   avatarCues,
 }

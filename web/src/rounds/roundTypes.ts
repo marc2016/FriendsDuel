@@ -106,6 +106,11 @@ export type TaskPanel = {
    * players take turns have no lamps: the light strip names who is at turn instead.
    */
   finished?: (content: RoundContent) => Record<string, boolean> | null | undefined
+  /**
+   * 'close' puts the teams left and right of the wall, for a game with a playing field or a picture;
+   * by default they stand at their desks below it. Its phone view hands its controls to `InBar`.
+   */
+  camera?: StudioCamera
   /** The controls the phone view leaves to the bar at the bottom of a large screen. */
   Choices?: ComponentType<ChoicesProps>
 }

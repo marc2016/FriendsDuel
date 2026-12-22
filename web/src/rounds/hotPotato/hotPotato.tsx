@@ -18,5 +18,6 @@ export const hotPotato: RoundTypeBlocks = {
   PhoneView: HotPotatoPhoneView,
   SpectatorView: HotPotatoSpectatorView,
   ExampleClip,
+  taskPanel: { camera: 'close' },
   avatarCues,
 }

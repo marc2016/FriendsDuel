@@ -45,6 +45,7 @@ export const drawingGuess: RoundTypeBlocks = {
   PhoneView: DrawingGuessPhoneView,
   SpectatorView: DrawingGuessSpectatorView,
   ExampleClip,
+  taskPanel: { camera: 'close' },
   answerField: { placeholder: 'Dein Tipp', maxLength: 40 },
   avatarCues,
 }

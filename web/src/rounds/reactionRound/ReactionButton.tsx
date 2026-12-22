@@ -135,7 +135,7 @@ export function ReactionButton({ heat, signalAt, ownPress, mayPress, act }: Reac
       }}
       onContextMenu={(event) => event.preventDefault()}
       className={cn(
-        'flex min-h-[55dvh] w-full touch-none items-center justify-center rounded-2xl border-4 border-(--outline) p-6 text-center font-display text-[2.75rem] leading-tight select-none',
+        'flex min-h-[50dvh] w-full md:min-h-[calc(var(--field-room,60dvh)-3rem)] touch-none items-center justify-center rounded-2xl border-4 border-(--outline) p-6 text-center font-display text-[2.75rem] leading-tight select-none',
         '[-webkit-touch-callout:none] [-webkit-user-select:none]',
         pressed === null && 'uppercase',
         signalShown && pressed === null && !local.missed ? 'bg-gold text-ink' : 'panel-quiet',

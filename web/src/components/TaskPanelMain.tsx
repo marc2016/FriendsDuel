@@ -1,10 +1,12 @@
 import type { ReactNode } from 'react'
 import { Problem } from '@/components/Problem'
 import { Scoreboard } from '@/components/Scoreboard'
+import { CloseTeams } from '@/components/stage/CloseTeams'
 import { OwnTeams } from '@/components/stage/OwnTeams'
 import { StudioWall } from '@/components/stage/StudioWall'
 import type { RoomView } from '@/generated/messages'
 import { HostFigure } from '@/looks/host/HostFigure'
+import { cn } from '@/lib/utils'
 import type { TaskPanel } from '@/rounds/roundTypes'
 
 type TaskPanelMainProps = {
@@ -26,7 +28,8 @@ type TaskPanelMainProps = {
  * The game page of a round with a task panel (issues 206 and 212): the player stands in the TV
  * studio. The task is on the big wall, the teams stand at their desks with their points, and a lamp
  * beside each figure tells who is done. A large screen shows both teams, a phone the own one, in one
- * line how far the other one is, and the answer field below them.
+ * line how far the other one is, and the answer field below them. Around a playing field the camera is
+ * closer (issue 215): the teams stand left and right of the wall, on a phone only their points.
  */
 export function TaskPanelMain({
   room,
@@ -43,6 +46,27 @@ export function TaskPanelMain({
   const round = match.round!
   const finished = taskPanel.finished?.(round.content)
   const teamsShown = finished !== null
+  const close = taskPanel.camera === 'close'
+  const lights = (timer || (!finished && atTurn)) && (
+    <div className="light-strip-row flex flex-wrap items-center gap-x-4 px-3 py-1">
+      {!finished && atTurn && <p className="wrap-anywhere">{atTurn}</p>}
+      {timer && <div className="min-w-32 flex-1">{timer}</div>}
+    </div>
+  )
+  const wall = (
+    <StudioWall
+      round={round}
+      roundTypes={room.roundTypes}
+      progress={taskPanel.progress?.(round.content)}
+    >
+      <section
+        aria-label="Runde"
+        className={cn('flex flex-1 flex-col justify-center p-2', !close && 'md:px-8')}
+      >
+        {children}
+      </section>
+    </StudioWall>
+  )
 
   return (
     <main
@@ -51,34 +75,33 @@ export function TaskPanelMain({
     >
       {pauseNotice}
       {problem && <Problem>{problem}</Problem>}
-      <StudioWall
-        round={round}
-        roundTypes={room.roundTypes}
-        progress={taskPanel.progress?.(round.content)}
-      >
-        <section aria-label="Runde" className="flex flex-1 flex-col justify-center p-2 md:px-8">
-          {children}
-        </section>
-      </StudioWall>
-      {(timer || (!finished && atTurn)) && (
-        <div className="light-strip-row flex flex-wrap items-center gap-x-4 px-3 py-1">
-          {!finished && atTurn && <p className="wrap-anywhere">{atTurn}</p>}
-          {timer && <div className="min-w-32 flex-1">{timer}</div>}
+      {close ? (
+        <div className="own-studio-close">
+          <div className="own-studio-centre">
+            {wall}
+            {lights}
+          </div>
+          <CloseTeams room={room} finished={finished ?? undefined} spotlit={spotlit} />
         </div>
+      ) : (
+        <>
+          {wall}
+          {lights}
+          {teamsShown && (
+            <OwnTeams
+              room={room}
+              finished={finished}
+              spotlit={spotlit}
+              host={
+                <div aria-hidden="true" className="own-studio-host">
+                  <HostFigure />
+                </div>
+              }
+            />
+          )}
+          {!teamsShown && <Scoreboard scores={match.scores} />}
+        </>
       )}
-      {teamsShown && (
-        <OwnTeams
-          room={room}
-          finished={finished}
-          spotlit={spotlit}
-          host={
-            <div aria-hidden="true" className="own-studio-host">
-              <HostFigure />
-            </div>
-          }
-        />
-      )}
-      {!teamsShown && <Scoreboard scores={match.scores} />}
       {input}
     </main>
   )

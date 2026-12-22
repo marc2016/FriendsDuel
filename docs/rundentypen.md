@@ -329,6 +329,12 @@ Mit `taskPanel` zeigt ein Rundentyp auch den Spielern die Bühne: die Wand mit d
 - `finished` sagt, wer fertig ist, und schaltet die Lampen an den Pulten. `null` lässt die Teams beiseitetreten, wenn die Wand ihren Platz braucht. `undefined` heißt keine Lampen: Das Lichtband nennt dann, wer am Zug ist.
 - `Choices` sind die Knöpfe und Felder, die am PC in der Leiste am unteren Rand stehen. Auf dem Handy zeigt die `PhoneView` dieselbe Komponente selbst, solange `useWideScreen()` falsch ist.
 
+Mit `taskPanel.camera: 'close'` stehen die Teams am PC links und rechts der Wand, für Spiele mit Spielfeld oder Bild. Das Handy zeigt dann nur ihre Punkte. Die `PhoneView` bekommt dafür diese Helfer:
+
+- `<InBar>` um Knöpfe, die am Zustand der Ansicht hängen: Sie erscheinen am PC in der Leiste und auf dem Handy unter den Punkten.
+- `fieldSize(verhältnis, rest)` mit der Klasse `studio-field` macht ein Feld so groß, wie die Wand erlaubt.
+- `<OnTheWall>` zeigt am PC das große Bild des Fernsehers und auf dem Handy das kleine.
+
 `camera` darf auch eine Funktion des Inhalts sein, etwa um bei vielen Spielern auf die hohe Wand zu wechseln. Auf der breiten Wand wachsen die Schriftgrößen `text-round-*` von selbst mit.
 
 ### Figuren als Spielfiguren

@@ -9,7 +9,7 @@ import { LitPanel } from '@/components/LitPanel'
 import { useShownPoints } from '@/components/useShownPoints'
 import { WinnerSpotlight } from '@/components/WinnerSpotlight'
 import { usePlayerEntered } from '@/connection/entrances'
-import type { PlayerView, Team, TeamScoreView, TeamView } from '@/generated/messages'
+import type { Avatar, PlayerView, Team, TeamScoreView, TeamView } from '@/generated/messages'
 import { TEAM_COLOURS } from '@/lib/teamColours'
 import { cn } from '@/lib/utils'
 
@@ -102,6 +102,8 @@ type TeamPodiumProps = {
   outcome?: EveningOutcome
   /** Whether each player is done; a lamp beside the figure says so. */
   finished?: Record<string, boolean>
+  /** Places at the desk that wait for a player, shown as silhouettes. */
+  freeSeats?: number
 }
 
 export function TeamPodium({
@@ -112,7 +114,9 @@ export function TeamPodium({
   score,
   outcome,
   finished,
+  freeSeats = 0,
 }: TeamPodiumProps) {
+  const seats = team.players.length + freeSeats
   const desk = (
     <div
       data-testid="podium-desk"
@@ -131,7 +135,7 @@ export function TeamPodium({
       data-team={team.id}
       className={cn('@container flex min-w-0 flex-col', TEAM_COLOURS[team.id].team)}
     >
-      {team.players.length === 0 && (
+      {seats === 0 && (
         <p className="pb-2 text-center text-sm text-muted-foreground">Noch keine Spieler</p>
       )}
       {/* The seats of a row stretch to the tallest one and start with the figure, so the names of a
@@ -140,8 +144,8 @@ export function TeamPodium({
         className="flex flex-wrap items-stretch justify-center gap-y-1"
         style={
           {
-            '--figures-per-row': figuresPerRow(team.players.length, size),
-            '--text-per-row': textPerRow(team.players.length, size),
+            '--figures-per-row': figuresPerRow(seats, size),
+            '--text-per-row': textPerRow(seats, size),
           } as CSSProperties
         }
       >
@@ -156,7 +160,11 @@ export function TeamPodium({
             outcome={outcome}
             withLamp={WITH_LAMPS.includes(size)}
             done={finished?.[player.nickname]}
+            walksIn={size === 'desk'}
           />
+        ))}
+        {Array.from({ length: freeSeats }, (_, place) => (
+          <FreeSeat key={place} nickname={SIZES[size].nickname} />
         ))}
       </ul>
       <div
@@ -210,6 +218,8 @@ type PodiumSeatProps = {
   /** The figure stands in the studio: a lamp tells that it is done, and it jumps for joy. */
   withLamp: boolean
   done?: boolean
+  /** A player who just entered walks to the place from the side of the team. */
+  walksIn: boolean
 }
 
 function PodiumSeat({
@@ -221,6 +231,7 @@ function PodiumSeat({
   outcome,
   withLamp,
   done,
+  walksIn,
 }: PodiumSeatProps) {
   const entered = usePlayerEntered(player.nickname)
   const mood = useAvatarMood(player.nickname, team, outcome)
@@ -236,6 +247,7 @@ function PodiumSeat({
         className={cn(
           'podium-figure relative isolate w-[calc(100cqw/var(--figures-per-row)-0.25rem)] max-w-full',
           !player.connected && 'opacity-50',
+          entered && walksIn && 'podium-walk-in',
         )}
       >
         {spotlit && <PodiumSpotlight />}
@@ -276,6 +288,33 @@ function PodiumSeat({
           {player.admin && <Badge symbol={<Crown />}>Raum-Admin</Badge>}
           {!player.connected && <Badge symbol={<Unplugged />}>Abwesend</Badge>}
         </span>
+      </div>
+    </li>
+  )
+}
+
+const ANYBODY: Avatar = {
+  build: 'MEDIUM',
+  skin: 'TAN',
+  hair: 'SHORT',
+  hairColour: 'BROWN',
+  top: 'TEE',
+  topColour: 'TEAL',
+  extras: [],
+}
+
+function FreeSeat({ nickname }: { nickname: string }) {
+  return (
+    <li
+      aria-hidden="true"
+      data-testid="free-seat"
+      className="free-seat flex w-[calc(100cqw/var(--text-per-row))] min-w-0 flex-col items-center gap-0.5 px-0.5"
+    >
+      <div className="podium-figure w-[calc(100cqw/var(--figures-per-row)-0.25rem)] max-w-full">
+        <AvatarFigure avatar={ANYBODY} name="" />
+      </div>
+      <div className="podium-seat-front flex w-full flex-1 flex-col items-center">
+        <span className={cn('free-seat-label', nickname)}>frei</span>
       </div>
     </li>
   )

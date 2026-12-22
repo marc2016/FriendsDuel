@@ -167,10 +167,16 @@ export function overlappingPiecesOn(page: Page) {
     )) {
       if (shown(element)) {
         const name = element.getAttribute('aria-label') ?? element.textContent!.trim()
+        const { left, top, width, height } = element.getBoundingClientRect()
+        // A figure at a desk of the studio stands behind it: its legs are hidden, not in the way.
+        const desk = element
+          .closest('[data-size="desk"] li')
+          ?.querySelector('.podium-seat-front')
+          ?.getBoundingClientRect()
         pieces.push({
           owner: element,
           name: `${element.tagName} ${name}`,
-          box: element.getBoundingClientRect(),
+          box: new DOMRect(left, top, width, desk ? Math.min(height, desk.top - top) : height),
         })
       }
     }

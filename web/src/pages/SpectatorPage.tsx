@@ -5,9 +5,9 @@ import { PauseNotice } from '@/components/PauseNotice'
 import { RemainingTime } from '@/components/RemainingTime'
 import { RoundSpectatorView } from '@/components/RoundSpectatorView'
 import { SpectatorStage } from '@/components/stage/SpectatorStage'
+import { StudioLobby } from '@/components/stage/StudioLobby'
 import { StudioWall } from '@/components/stage/StudioWall'
 import { Stage } from '@/components/Stage'
-import { LitPanel } from '@/components/LitPanel'
 import { Button } from '@/components/ui/button'
 import type { RoomView } from '@/generated/messages'
 import { whoIsAtTurn } from '@/lib/atTurn'
@@ -36,15 +36,15 @@ export function SpectatorPage({ room, serverClockOffset }: SpectatorPageProps) {
         aria-label="Zuschaueransicht"
         className="spectator-view flex min-h-dvh flex-col gap-4 p-4 pb-24 lg:h-dvh lg:gap-6 lg:px-10 lg:pt-6 lg:pb-32"
       >
-        <SpectatorStage room={room}>
-          {room.phase === 'LOBBY' ? (
-            <SpectatorLobby room={room} />
-          ) : (
+        {room.phase === 'LOBBY' ? (
+          <SpectatorLobby room={room} />
+        ) : (
+          <SpectatorStage room={room}>
             <PlaySoundContext value={sound.play}>
               <SpectatorMatch room={room} serverClockOffset={serverClockOffset} />
             </PlaySoundContext>
-          )}
-        </SpectatorStage>
+          </SpectatorStage>
+        )}
       </main>
       {sound.asksToUnlock && <SoundUnlockBand />}
       {sound.available && <MuteSwitch muted={sound.muted} onToggle={sound.toggleMuted} />}
@@ -90,18 +90,15 @@ function MuteSwitch({ muted, onToggle }: { muted: boolean; onToggle: () => void 
 
 function SpectatorLobby({ room }: { room: RoomView }) {
   return (
-    <div className="flex flex-1 flex-col items-center justify-center gap-6 lg:min-h-0 lg:gap-10">
-      <Logo className="text-5xl lg:text-8xl" />
-      <LitPanel className="w-full">
-        <section
-          aria-label="Einladung"
-          className="flex flex-col items-center gap-2 p-5 text-center lg:gap-4 lg:p-8"
-        >
+    <StudioLobby
+      room={room}
+      invitation={
+        <section aria-label="Einladung" className="invitation-sign">
           <StepsAndCodeOnPlates code={room.code} />
-          <p className="font-semibold break-all lg:text-4xl">{invitationLink(room.code)}</p>
+          <p className="invitation-address">{invitationLink(room.code)}</p>
         </section>
-      </LitPanel>
-    </div>
+      }
+    />
   )
 }
 
@@ -112,10 +109,7 @@ const JOIN_STEPS = ['Handy zücken', 'Seite öffnen', 'Code eingeben']
 function StepsAndCodeOnPlates({ code }: { code: string }) {
   return (
     <>
-      <ol
-        aria-label="So geht’s"
-        className="join-steps flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm lg:gap-x-10 lg:text-2xl"
-      >
+      <ol aria-label="So geht’s" className="join-steps">
         {JOIN_STEPS.map((step, place) => (
           <li key={step} className="flex items-center gap-2">
             <span
@@ -128,14 +122,14 @@ function StepsAndCodeOnPlates({ code }: { code: string }) {
           </li>
         ))}
       </ol>
-      <p className="flex gap-2 lg:gap-3.5">
+      <p className="code-plates">
         <span className="sr-only">{code}</span>
         {[...code].map((character, place) => (
           <span
             key={place}
             data-testid="code-plate"
             aria-hidden="true"
-            className="code-plate grid h-[1.6em] w-[1.25em] place-items-center text-4xl leading-none lg:text-8xl"
+            className="code-plate grid h-[1.6em] w-[1.25em] place-items-center leading-none"
           >
             {character}
           </span>

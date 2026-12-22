@@ -6,7 +6,7 @@ import { RankedEstimates } from '@/rounds/estimationDuel/RankedEstimates'
 import type { PhoneViewProps } from '@/rounds/roundTypes'
 
 /** The panel of the own screen; the figures below it belong to the platform until the reveal. */
-export function EstimationDuelPhoneView({ content, teams = [], timer }: PhoneViewProps) {
+export function EstimationDuelPhoneView({ content, teams = [] }: PhoneViewProps) {
   const view = content as EstimationDuelView
   if (view.questionCount === 0) {
     return <p>Der Katalog hatte keine Frage für diese Runde.</p>
@@ -26,11 +26,8 @@ export function EstimationDuelPhoneView({ content, teams = [], timer }: PhoneVie
         <Winners reveal={view.reveal} self={selfIn(teams)} />
         <RankedEstimates estimates={view.reveal.estimates} unit={view.unit} self={selfIn(teams)} />
         <div className="flex flex-wrap items-center justify-between gap-x-6 text-sm text-muted-foreground">
-          {timer && (
-            <div className="w-full text-foreground md:order-1 md:w-auto md:flex-1">{timer}</div>
-          )}
           <p>Punkte dieser Runde: {pointsOfBothTeams(view.roundPoints)}</p>
-          <p className="md:order-2">
+          <p>
             Quelle: {view.reveal.source} ({view.reveal.asOf})
           </p>
         </div>

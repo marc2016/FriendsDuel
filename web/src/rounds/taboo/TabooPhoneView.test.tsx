@@ -47,7 +47,7 @@ describe('TabooPhoneView', () => {
   it('shows the guessing team who explains, the points and the done cards but no card', () => {
     render(<TabooPhoneView content={GUESSING} allowedActions={[]} act={vi.fn()} />)
 
-    expect(screen.getByText('Anna erklärt')).toBeVisible()
+    expect(screen.getByText('Anna erklärt für Team Rot')).toBeVisible()
     expect(screen.getByText('Ruft die Lösung laut!')).toBeVisible()
     expect(screen.getByText('Punkte dieses Zugs: 5')).toBeVisible()
     const done = screen.getByRole('list', { name: 'Erledigte Karten' })

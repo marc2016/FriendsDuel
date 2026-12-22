@@ -44,14 +44,14 @@
 /* Text sizes of a round view: they grow with the round view, but never below what a tablet or a
    laptop on the table needs to be read. */
 @theme inline {
-  --text-round-caption: max(2.2cqmin, 1rem);
-  --text-round-label: max(2.4cqmin, 1rem);
-  --text-round-note: max(2.6cqmin, 1rem);
-  --text-round-detail: max(2.8cqmin, 1rem);
-  --text-round-line: max(3cqmin, 1rem);
-  --text-round-badge: max(3.4cqmin, 1.125rem);
-  --text-round-tile: max(3.6cqmin, 1.125rem);
-  --text-round-answer: max(4.4cqmin, 1.125rem);
+  --text-round-caption: max(calc(2.2cqmin * var(--round-scale, 1)), 1rem);
+  --text-round-label: max(calc(2.4cqmin * var(--round-scale, 1)), 1rem);
+  --text-round-note: max(calc(2.6cqmin * var(--round-scale, 1)), 1rem);
+  --text-round-detail: max(calc(2.8cqmin * var(--round-scale, 1)), 1rem);
+  --text-round-line: max(calc(3cqmin * var(--round-scale, 1)), 1rem);
+  --text-round-badge: max(calc(3.4cqmin * var(--round-scale, 1)), 1.125rem);
+  --text-round-tile: max(calc(3.6cqmin * var(--round-scale, 1)), 1.125rem);
+  --text-round-answer: max(calc(4.4cqmin * var(--round-scale, 1)), 1.125rem);
   --text-round-source: max(1.8cqw, 1rem);
 }
 
@@ -2513,5 +2513,56 @@
 
   .studio-host > .lobby-host {
     width: auto;
+  }
+}
+
+/* The other question games on the wall (issue 214). The broad wall is less high than the tall one,
+   so that the sizes of a round, which follow its shorter side, grow there. */
+@container round-view (min-aspect-ratio: 2/1) {
+  [data-testid='round-view'] > * {
+    --round-scale: 1.75;
+  }
+}
+
+/* The buzzer as the top of the own desk: broad and low, in the bar of a large screen as a button. */
+/* However long the question is, the buzzer stays in reach of the thumb. */
+.studio-buzzer {
+  position: sticky;
+  z-index: 2;
+  bottom: var(--footer-height, 0px);
+}
+
+[data-look='pixel'] .studio-buzzer .buzzer {
+  width: calc(100% - 12px);
+  height: 6.5rem;
+  margin: 6px 6px 20px;
+  font-size: 2.5rem;
+  letter-spacing: 0.12em;
+}
+
+[data-look='pixel'] .studio-bar-buzzer .buzzer {
+  width: 14rem;
+  height: 3rem;
+  font-size: 1.75rem;
+  box-shadow:
+    inset 4px 4px 0 color-mix(in srgb, var(--team) 50%, white),
+    inset -4px -6px 0 color-mix(in srgb, var(--team) 55%, black),
+    0 0 0 3px var(--ink);
+}
+
+@media (width >= theme(--breakpoint-md)) {
+  .studio-bar-suggestion {
+    width: 25rem;
+  }
+}
+
+.taboo-button {
+  height: 3.5rem;
+  font-size: 1.25rem;
+}
+
+@media (width >= theme(--breakpoint-md)) {
+  .taboo-button {
+    height: 3rem;
   }
 }

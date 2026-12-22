@@ -87,7 +87,7 @@ test('an evening with one round of the survey board from the playlist to the res
   }
 })
 
-test('the phone shows the board in two columns and the buzzer large below it, above the team, within a 390 × 844 phone', async ({
+test('the phone shows the board in two columns and the buzzer large at the bottom, below the team, within a 390 × 844 phone', async ({
   browser,
 }) => {
   const viewport = { width: 390, height: 844 }
@@ -117,5 +117,5 @@ test('the phone shows the board in two columns and the buzzer large below it, ab
   expect(buzzerBox.width).toBeGreaterThanOrEqual(200)
   expect(buzzerBox.y).toBeGreaterThan(topOfSecondColumn.y)
   const team = (await anna.getByText('Anna', { exact: true }).last().boundingBox())!
-  expect(team.y).toBeGreaterThan(buzzerBox.y + buzzerBox.height)
+  expect(team.y + team.height).toBeLessThan(buzzerBox.y)
 })

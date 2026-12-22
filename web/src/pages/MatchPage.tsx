@@ -66,6 +66,11 @@ export function MatchPage({
     setSender({ roundView: action })
     onAct(action, input)
   }
+  const actInBar: Act = (action, input) => {
+    setSender({ roundView: action, inBar: true })
+    onAct(action, input)
+  }
+  const sentFromBar = typeof sender === 'object' && sender.inBar === true
   const buzz = () => {
     setSender('buzzer')
     onBuzz()
@@ -97,7 +102,13 @@ export function MatchPage({
       onMoveOn={viewerIsAdmin ? interventions.onResume : undefined}
     />
   )
-  const taskInput = taskPanel && mayAnswer && (
+  const mayBuzz = round.allowedActions.includes('BUZZ') && !ownBuzzer
+  const taskBuzzer = taskPanel && mayBuzz && (
+    <section aria-label="Eingabe" className={wide ? 'studio-bar-buzzer' : 'studio-buzzer'}>
+      <Buzzer team={ownTeam.id} onBuzz={buzz} />
+    </section>
+  )
+  const taskField = taskPanel && mayAnswer && (
     <section
       aria-label="Eingabe"
       className={wide ? 'studio-bar-input' : undefined}
@@ -113,9 +124,15 @@ export function MatchPage({
       />
     </section>
   )
+  const taskInput = taskBuzzer || taskField
   const Choices = wide ? taskPanel?.Choices : undefined
   const choices = Choices && (
-    <Choices content={round.content} allowedActions={round.allowedActions} act={actInRoundView} />
+    <Choices
+      content={round.content}
+      allowedActions={round.allowedActions}
+      act={actInBar}
+      problem={sentFromBar ? problemAt('roundView') : undefined}
+    />
   )
   const adminBar = viewerIsAdmin && (
     <AdminBar room={room} controls={controlsSending(interventions)} problem={problemAt('controls')}>
@@ -150,15 +167,16 @@ export function MatchPage({
           pauseNotice={pauseNotice}
           problem={platformProblem}
           timer={timer}
+          atTurn={atTurn}
+          spotlit={taskPanel.finished ? undefined : spotlitIn(room)}
           input={!wide && taskInput}
         >
           <RoundPhoneView
             round={round}
             act={actInRoundView}
-            problem={problemAt('roundView')}
+            problem={sentFromBar ? undefined : problemAt('roundView')}
             serverClockOffset={serverClockOffset}
             teams={room.teams}
-            timer={timer}
           />
         </TaskPanelMain>
         {footer}
@@ -225,9 +243,7 @@ export function MatchPage({
           aria-label="Eingabe"
           className="match-input mt-auto flex justify-center pb-2 md:col-start-2 md:row-start-3 md:mt-0"
         >
-          {round.allowedActions.includes('BUZZ') && !ownBuzzer && (
-            <Buzzer team={ownTeam.id} onBuzz={buzz} />
-          )}
+          {mayBuzz && <Buzzer team={ownTeam.id} onBuzz={buzz} />}
           {mayAnswer && (
             <AnswerField
               {...answerField}
@@ -243,7 +259,7 @@ export function MatchPage({
   )
 }
 
-type Sender = { roundView: RoundAction } | 'buzzer' | 'answerField' | 'controls'
+type Sender = { roundView: RoundAction; inBar?: boolean } | 'buzzer' | 'answerField' | 'controls'
 type Place = 'roundView' | 'answerField' | 'controls' | 'platform'
 type Controls = Record<string, (...args: never[]) => void>
 

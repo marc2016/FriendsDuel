@@ -8,14 +8,17 @@ import type {
   SurveyBoardChoices,
   SurveyBoardEffectUnion,
   SurveyBoardSettings,
+  SurveyBoardView,
 } from '@/generated/messages'
 import type {
   AvatarCue,
   RoundEffect,
   RoundTypeBlocks,
+  TaskPanel,
   SettingsFieldsProps,
 } from '@/rounds/roundTypes'
 import { ExampleClip } from '@/rounds/surveyBoard/ExampleClip'
+import { SurveyBoardControls } from '@/rounds/surveyBoard/SurveyBoardControls'
 import { SurveyBoardPhoneView } from '@/rounds/surveyBoard/SurveyBoardPhoneView'
 import { SurveyBoardSpectatorView } from '@/rounds/surveyBoard/SurveyBoardSpectatorView'
 
@@ -115,11 +118,21 @@ function avatarCues(effect: RoundEffect): AvatarCue[] {
   return boardEffect.type === 'struck' ? [{ mood: 'shocked', team: boardEffect.team }] : []
 }
 
+const taskPanel: TaskPanel = {
+  progress: (content) => {
+    const { questionNumber, questionCount } = content as SurveyBoardView
+    return questionCount === 0 ? undefined : `Frage ${questionNumber} von ${questionCount}`
+  },
+  Choices: SurveyBoardControls,
+}
+
 export const surveyBoard: RoundTypeBlocks = {
   summary: (settings) => summary(settings as SurveyBoardSettings),
   SettingsFields: SurveyBoardSettingsFields,
   PhoneView: SurveyBoardPhoneView,
   answerField: { placeholder: 'Antwort eingeben', maxLength: 80 },
+  taskPanel,
+  camera: 'wide',
   SpectatorView: SurveyBoardSpectatorView,
   ExampleClip,
   avatarCues,

@@ -95,7 +95,7 @@ function StudioRound({
   const chosen =
     typeof blocks?.camera === 'function' ? blocks.camera(round.content) : blocks?.camera
   const camera = roomForTheWideCamera ? (chosen ?? 'close') : 'close'
-  const finished = blocks?.taskPanel?.finished(round.content) ?? undefined
+  const finished = blocks?.taskPanel?.finished?.(round.content) ?? undefined
   const spotlit = spotlitIn(room)
   return (
     <>

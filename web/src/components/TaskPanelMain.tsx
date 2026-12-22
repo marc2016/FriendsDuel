@@ -20,6 +20,9 @@ type TaskPanelMainProps = {
   problem?: string
   /** The running time limit as a strip of lights below the wall. */
   timer?: ReactNode
+  /** Who is at turn, beside the time in games without lamps. */
+  atTurn?: string | null
+  spotlit?: string[]
   /** The answer field; a large screen has it in the bar at the bottom instead (issue 212). */
   input?: ReactNode
   children: ReactNode
@@ -37,6 +40,8 @@ export function TaskPanelMain({
   pauseNotice,
   problem,
   timer,
+  atTurn,
+  spotlit,
   input,
   children,
 }: TaskPanelMainProps) {
@@ -45,7 +50,8 @@ export function TaskPanelMain({
   const wide = useWideScreen()
   const typing = useTypingInAField()
   const ownTeam = ownTeamIn(room)
-  const finished = taskPanel.finished(round.content)
+  const finished = taskPanel.finished?.(round.content)
+  const teamsShown = finished !== null
   const otherTeams = room.teams.filter((team) => team.id !== ownTeam.id)
   const scoreOf = (team: TeamView) => match.scores.find((score) => score.team === team.id)
   const podium = (team: TeamView) => (
@@ -55,6 +61,7 @@ export function TaskPanelMain({
       size="desk"
       score={wide ? scoreOf(team) : undefined}
       finished={finished ?? undefined}
+      spotlit={spotlit}
     />
   )
 
@@ -74,9 +81,14 @@ export function TaskPanelMain({
           {children}
         </section>
       </StudioWall>
-      {finished && timer && <div className="light-strip-row px-3 py-1">{timer}</div>}
+      {(timer || (!finished && atTurn)) && (
+        <div className="light-strip-row flex flex-wrap items-center gap-x-4 px-3 py-1">
+          {!finished && atTurn && <p className="wrap-anywhere">{atTurn}</p>}
+          {timer && <div className="min-w-32 flex-1">{timer}</div>}
+        </div>
+      )}
       {/* The keyboard of a phone leaves room for the question and the field, not for the teams. */}
-      {finished && wide && (
+      {teamsShown && wide && (
         <section aria-label="Punktestand" className="own-studio-teams">
           {room.teams.map(podium)}
           <div aria-hidden="true" className="own-studio-host">
@@ -84,7 +96,7 @@ export function TaskPanelMain({
           </div>
         </section>
       )}
-      {finished && !wide && (
+      {teamsShown && !wide && (
         <div className={cn('flex flex-col gap-3', typing && 'hidden')}>
           <section aria-label="Punktestand" className="grid grid-cols-2 gap-3">
             {match.scores.map((score) => (
@@ -93,13 +105,14 @@ export function TaskPanelMain({
           </section>
           <div>
             {podium(ownTeam)}
-            {otherTeams.map((team) => (
-              <TeamProgress key={team.id} team={team} finished={finished} />
-            ))}
+            {finished &&
+              otherTeams.map((team) => (
+                <TeamProgress key={team.id} team={team} finished={finished} />
+              ))}
           </div>
         </div>
       )}
-      {!finished && <Scoreboard scores={match.scores} />}
+      {!teamsShown && <Scoreboard scores={match.scores} />}
       {input}
     </main>
   )

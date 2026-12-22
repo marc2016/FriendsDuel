@@ -71,7 +71,7 @@ describe('MajorityGamePhoneView', () => {
       screen.getByRole('heading', { name: 'Nenne etwas, das man im Kühlschrank fast immer hat.' }),
     ).toBeVisible()
     expect(majorityGame.taskPanel!.progress!(SECOND_QUESTION)).toBe('Frage 2 von 5')
-    expect(majorityGame.taskPanel!.finished(SECOND_QUESTION)).toEqual({
+    expect(majorityGame.taskPanel!.finished!(SECOND_QUESTION)).toEqual({
       Anna: false,
       Ben: true,
       Emil: false,
@@ -81,7 +81,7 @@ describe('MajorityGamePhoneView', () => {
   })
 
   it('takes the room of the desks for the groups of the reveal', () => {
-    expect(majorityGame.taskPanel!.finished(FRIDGE_REVEALED)).toBeNull()
+    expect(majorityGame.taskPanel!.finished!(FRIDGE_REVEALED)).toBeNull()
   })
 
   it('shows Anna her answer once she has sent it', () => {

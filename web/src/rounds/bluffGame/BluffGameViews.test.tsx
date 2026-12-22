@@ -17,9 +17,9 @@ describe('BluffGamePhoneView', () => {
     expect(screen.getByRole('heading', { name: 'Was ist ein „Pömpel“?' })).toBeVisible()
     const { progress, finished } = bluffGame.taskPanel!
     expect(progress!(ON_BLUFFING)).toBe('Frage 1 von 5')
-    expect(finished(ON_BLUFFING)).toEqual({ Anna: true, Ben: false, Carla: false, Dirk: false })
-    expect(finished(ON_VOTING)).toEqual({ Anna: false, Ben: false, Carla: true, Dirk: false })
-    expect(finished(ON_TRUTH)).toBeNull()
+    expect(finished!(ON_BLUFFING)).toEqual({ Anna: true, Ben: false, Carla: false, Dirk: false })
+    expect(finished!(ON_VOTING)).toEqual({ Anna: false, Ben: false, Carla: true, Dirk: false })
+    expect(finished!(ON_TRUTH)).toBeNull()
   })
 
   it('shows the hint after a bluff hit the truth and the own bluff once taken', () => {

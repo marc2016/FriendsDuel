@@ -1,4 +1,3 @@
-import type { ReactNode } from 'react'
 import type { RoundView, TeamView } from '@/generated/messages'
 import { ROUND_TYPE_BLOCKS, signalOnDevice, type Act } from '@/rounds/roundTypes'
 
@@ -11,14 +10,12 @@ export function RoundPhoneView({
   problem,
   serverClockOffset = 0,
   teams,
-  timer,
 }: {
   round: RoundView
   act?: Act
   problem?: string
   serverClockOffset?: number
   teams?: TeamView[]
-  timer?: ReactNode
 }) {
   const PhoneView = ROUND_TYPE_BLOCKS[round.roundType]?.PhoneView
   return PhoneView ? (
@@ -29,7 +26,6 @@ export function RoundPhoneView({
       problem={problem}
       signalAt={signalOnDevice(round, serverClockOffset)}
       teams={teams}
-      timer={timer}
     />
   ) : null
 }

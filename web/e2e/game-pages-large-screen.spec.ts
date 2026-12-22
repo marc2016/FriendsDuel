@@ -20,6 +20,9 @@ const LAPTOP = { viewport: { width: 1366, height: 768 } }
 // The games with the tallest pages for the room admin.
 const GAMES = ['Turmverteidigung', 'Stadt, Land, Fluss', 'Umfragebrett']
 
+// These stand on the studio wall, with the input in the bar at the bottom (issue 214).
+const ON_THE_WALL = ['Umfragebrett']
+
 async function startEveningOf(game: string, anna: Page, ben: Page) {
   await openRoom(anna, 'Anna', 'Rot')
   await followInvitation(ben, anna)
@@ -30,7 +33,7 @@ async function startEveningOf(game: string, anna: Page, ben: Page) {
   await expect(menu.getByRole('listitem')).toHaveCount(1)
   await closeSettings(anna)
   await startEvening(anna)
-  await expect(anna.getByText('Runde 1 von 1', { exact: true })).toBeVisible()
+  await expect(anna.getByText(/^Runde 1 von 1/)).toBeVisible()
   await expect(roundStartBandOf(anna)).toHaveCount(0, { timeout: 10_000 })
 }
 
@@ -48,10 +51,14 @@ for (const game of GAMES) {
       .poll(() => anna.evaluate(() => document.documentElement.scrollHeight - window.innerHeight))
       .toBeLessThanOrEqual(0)
     await expect(anna.getByRole('button', { name: 'Runde überspringen' })).toBeInViewport()
-    // The game on the left, the input on the right.
+    // The game on the left, the input on the right, or the game on the wall above the input.
     const round = (await boxOf(anna, 'Runde'))!
     const input = (await boxOf(anna, 'Eingabe'))!
-    expect(input.x).toBeGreaterThanOrEqual(round.x + round.width)
+    if (ON_THE_WALL.includes(game)) {
+      expect(input.y).toBeGreaterThanOrEqual(round.y + round.height)
+    } else {
+      expect(input.x).toBeGreaterThanOrEqual(round.x + round.width)
+    }
   })
 }
 
@@ -60,7 +67,7 @@ test('a browser window of 900 px, not maximised, also shows the game beside the 
 }) => {
   const anna = await phone(browser, { viewport: { width: 900, height: 800 } })
   const ben = await phone(browser)
-  await startEveningOf('Umfragebrett', anna, ben)
+  await startEveningOf('Turmverteidigung', anna, ben)
 
   const round = (await boxOf(anna, 'Runde'))!
   const input = (await boxOf(anna, 'Eingabe'))!

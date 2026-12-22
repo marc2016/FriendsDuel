@@ -1,20 +1,22 @@
 import type { ReactNode } from 'react'
 import { AdminBar, type InterventionControls } from '@/components/AdminBar'
 import { FooterBar, FooterInvitation } from '@/components/FooterBar'
-import { AnnouncementCard, announcedIn } from '@/components/AnnouncementCard'
+import { AnnouncementCard, announcedIn, readinessIn } from '@/components/AnnouncementCard'
 import { NextUp } from '@/components/NextUp'
 import { PauseNotice } from '@/components/PauseNotice'
 import { Problem } from '@/components/Problem'
 import { RoundSkippedNotice } from '@/components/RoundSkippedNotice'
-import { Scoreboard } from '@/components/Scoreboard'
 import { RoomSettingsMenu, type SettingsControls } from '@/components/settings/RoomSettingsMenu'
+import { OwnTeams } from '@/components/stage/OwnTeams'
+import { SpeakingHost } from '@/components/stage/SpeakingHost'
 import { Stage } from '@/components/Stage'
-import { LitPanel } from '@/components/LitPanel'
-import { TeamPodium } from '@/components/stage/TeamPodium'
 import { Button } from '@/components/ui/button'
 import type { RoomView } from '@/generated/messages'
 import { useWideScreen } from '@/lib/useWideScreen'
-import { ownTeamIn, viewerIn } from '@/lib/viewer'
+import { viewerIn } from '@/lib/viewer'
+import { announcementSentence } from '@/looks/host/announcements'
+import { StudioBackdrop } from '@/looks/studioRoom/StudioBackdrop'
+import { nameOfRoundType } from '@/rounds/roundTypes'
 
 type RoundBreakPageProps = {
   room: RoomView
@@ -42,60 +44,80 @@ export function RoundBreakPage({
   const accepted = match.accepted.includes(self.nickname)
   const wide = useWideScreen()
 
+  const input = (
+    <section
+      aria-label="Eingabe"
+      className="flex flex-col gap-2 max-md:sticky max-md:bottom-(--footer-height) max-md:z-1 md:flex-row md:items-center md:gap-3"
+    >
+      {!match.pause &&
+        (accepted ? (
+          <p role="status" className="border bg-card px-4 py-2 text-center">
+            Angenommen. Wir warten auf die anderen.
+          </p>
+        ) : (
+          <Button size="lg" onClick={onAccept}>
+            Annehmen
+          </Button>
+        ))}
+      {!match.pause && self.admin && (
+        <Button variant="secondary" onClick={onStartNextRound}>
+          {wheel ? 'Rad drehen' : 'Nächste Runde starten'}
+        </Button>
+      )}
+    </section>
+  )
+
   return (
-    <Stage>
-      {/* From md on the break takes two columns: scores and own team on the left, the next round
-          and what to do on the right. Both start and end on the same line (issue 208). */}
-      <main className="mx-auto flex min-h-[calc(100dvh-var(--footer-height,0px))] w-full max-w-md flex-col gap-4 px-4 py-4 md:grid md:min-h-0 md:max-w-7xl md:grid-cols-2 md:content-center md:gap-x-10 md:gap-y-5 md:px-8 md:pt-10 md:text-lg">
-        {accountField && (
-          <div className="self-end md:col-span-2 md:justify-self-end">{accountField}</div>
-        )}
-        <div className="contents md:flex md:flex-col md:justify-between md:gap-5">
-          <LitPanel className="p-3">
-            <Scoreboard scores={match.scores} />
-          </LitPanel>
-          {/* It stays in view above the footer while a long card scrolls past. */}
-          <div className="contents md:sticky md:bottom-[calc(var(--footer-height,0px)+1rem)] md:block">
-            <TeamPodium team={ownTeamIn(room)} size={wide ? 'hero' : 'compact'} />
-          </div>
-        </div>
-        <div className="contents md:flex md:flex-col md:gap-5">
-          {match.roundSkipped && <RoundSkippedNotice />}
-          {announced ? (
-            <AnnouncementCard room={room} announced={announced} />
-          ) : (
-            <section
-              aria-label="Als Nächstes"
-              className="flex flex-col gap-1 rounded-lg border bg-card p-4 text-card-foreground"
-            >
-              <NextUp room={room} />
-            </section>
-          )}
-          {match.pause && <PauseNotice pause={match.pause} teams={room.teams} />}
-          {problem && !self.admin && <Problem>{problem}</Problem>}
-          <section aria-label="Eingabe" className="mt-auto flex flex-col gap-2 pb-2 md:pb-0">
-            {!match.pause &&
-              (accepted ? (
-                <p role="status" className="rounded-lg border bg-card px-4 py-2 text-center">
-                  Angenommen. Wir warten auf die anderen.
-                </p>
-              ) : (
-                <Button onClick={onAccept}>Annehmen</Button>
-              ))}
-            {!match.pause && self.admin && (
-              <Button variant="secondary" onClick={onStartNextRound}>
-                {wheel ? 'Rad drehen' : 'Nächste Runde starten'}
-              </Button>
-            )}
+    <Stage backdrop={<StudioBackdrop room={room} calm shot="game" />}>
+      <main
+        data-testid="own-studio"
+        className="own-studio mx-auto flex min-h-[calc(100dvh-var(--footer-height,0px))] w-full max-w-md flex-col gap-3 px-4 py-3 md:max-w-7xl md:px-8 md:py-4"
+      >
+        {match.roundSkipped && <RoundSkippedNotice />}
+        {match.pause && <PauseNotice pause={match.pause} teams={room.teams} />}
+        {problem && !self.admin && <Problem>{problem}</Problem>}
+        {announced ? (
+          <AnnouncementCard room={room} announced={announced} corner={accountField} />
+        ) : (
+          <section
+            aria-label="Als Nächstes"
+            data-testid="studio-wall"
+            className="studio-wall items-center justify-center gap-2 text-center"
+          >
+            <NextUp room={room} />
+            {accountField && <div className="programme-corner">{accountField}</div>}
           </section>
-        </div>
+        )}
+        {!wide && input}
+        <OwnTeams
+          room={room}
+          finished={readinessIn(room)}
+          host={
+            <SpeakingHost
+              testId="host-announcement"
+              says={
+                announced
+                  ? announcementSentence(
+                      announced.number,
+                      nameOfRoundType(room.roundTypes, announced.roundType),
+                    )
+                  : 'Was kommt wohl als Nächstes?'
+              }
+            />
+          }
+        />
       </main>
       <FooterBar
         start={
-          self.admin && (
-            <AdminBar room={room} controls={interventions} problem={problem}>
-              <RoomSettingsMenu room={room} controls={settingsControls} problem={problem} />
-            </AdminBar>
+          (wide || self.admin) && (
+            <>
+              {wide && input}
+              {self.admin && (
+                <AdminBar room={room} controls={interventions} problem={problem}>
+                  <RoomSettingsMenu room={room} controls={settingsControls} problem={problem} />
+                </AdminBar>
+              )}
+            </>
           )
         }
         end={<FooterInvitation code={room.code} />}

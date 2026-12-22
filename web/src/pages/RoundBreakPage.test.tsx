@@ -104,6 +104,8 @@ const roomInRoundBreak: RoomView = {
 }
 
 describe('RoundBreakPage', () => {
+  afterEach(() => vi.unstubAllGlobals())
+
   it('shows the score and which round of how many comes next with its round type', () => {
     renderRoundBreak()
 
@@ -127,11 +129,11 @@ describe('RoundBreakPage', () => {
     expect(screen.getByRole('region', { name: 'Als Nächstes' })).toHaveTextContent('Runde 1 von 3')
   })
 
-  it('shows the viewer the compact podium of the own team under the score', () => {
+  it('shows the viewer the own team at its desk under the score', () => {
     renderRoundBreak()
 
     const podium = screen.getByRole('region', { name: 'Team Blau' })
-    expect(podium).toHaveAttribute('data-size', 'compact')
+    expect(podium).toHaveAttribute('data-size', 'desk')
     expect(within(podium).getByRole('img', { name: 'Ben' })).toBeInTheDocument()
     expect(screen.queryByRole('region', { name: 'Team Rot' })).toBeNull()
     expect(
@@ -149,12 +151,23 @@ describe('RoundBreakPage', () => {
     ).toBeInTheDocument()
   })
 
-  it('frames the score with stage lights', () => {
-    renderRoundBreak()
+  it('shows on a phone how many of the other team are ready, and on a large screen both teams', () => {
+    const room = withMatch({ accepted: ['Anna'] })
+    const { unmount } = renderRoundBreak({ room })
 
+    expect(screen.getByText('1 von 1 fertig')).toBeInTheDocument()
+    unmount()
+
+    showOnALargeScreen()
+    renderRoundBreak({ room })
+    const lampOf = (team: string) =>
+      within(screen.getByRole('region', { name: team })).getByTestId('done-lamp')
+    expect(lampOf('Team Rot')).toHaveAttribute('data-done', 'true')
+    expect(lampOf('Team Blau')).toHaveAttribute('data-done', 'false')
     expect(
-      within(screen.getByTestId('lit-panel')).getByRole('region', { name: 'Punktestand' }),
+      within(screen.getByTestId('footer-bar')).getByRole('button', { name: 'Annehmen' }),
     ).toBeInTheDocument()
+    expect(screen.getByTestId('host-announcement')).toHaveTextContent('Testrunde')
   })
 
   it('announces how often the next round counts when it counts more than once', () => {
@@ -265,11 +278,10 @@ describe('RoundBreakPage', () => {
 })
 
 describe('RoundBreakPage announcement card', () => {
-  it('shows Anna, who has not accepted yet, the same card compact and a button to accept', () => {
+  it('shows Anna, who has not accepted yet, the same card and a button to accept', () => {
     renderRoundBreak({ room: seenBy(breakBeforeTheEstimationDuelAsRound2Of5, 'Anna') })
 
     const card = screen.getByRole('region', { name: 'Als Nächstes' })
-    expect(card).toHaveAttribute('data-size', 'compact')
     expect(card).toHaveTextContent('Runde 2 von 5')
     expect(within(card).getByRole('heading', { name: 'Schätzduell' })).toBeInTheDocument()
     expect(within(card).getByRole('figure', { name: 'Beispiel' })).toBeInTheDocument()
@@ -380,8 +392,16 @@ function withMatch(changes: Partial<MatchView>): RoomView {
   return { ...roomInRoundBreak, match: { ...roomInRoundBreak.match!, ...changes } }
 }
 
+function showOnALargeScreen() {
+  vi.stubGlobal('matchMedia', () => ({
+    matches: true,
+    addEventListener: () => {},
+    removeEventListener: () => {},
+  }))
+}
+
 function renderRoundBreak(props: Partial<ComponentProps<typeof RoundBreakPage>> = {}) {
-  render(
+  return render(
     <RoundBreakPage
       room={roomInRoundBreak}
       onAccept={vi.fn()}

@@ -2,6 +2,7 @@ import { Problem } from '@/components/Problem'
 import { Button } from '@/components/ui/button'
 import type { WordRoundCell } from '@/generated/messages'
 import { TEAM_COLOURS } from '@/lib/teamColours'
+import { useWideScreen } from '@/lib/useWideScreen'
 import { cn } from '@/lib/utils'
 import { CHECK_STATUS } from '@/rounds/wordRound/checkStatus'
 import { cellControl, type Send } from '@/rounds/wordRound/sending'
@@ -16,6 +17,7 @@ type CheckCellProps = {
 }
 
 export function CheckCell({ cell, same, votable, ownVote, problem, send }: CheckCellProps) {
+  const wide = useWideScreen()
   const canChallenge = cell.status === 'UNKNOWN' && votable
   const canVote = cell.status === 'CHALLENGED' && votable && ownVote === undefined
   const vote = (text: 'ja' | 'nein') =>
@@ -34,11 +36,15 @@ export function CheckCell({ cell, same, votable, ownVote, problem, send }: Check
       <div className="col-start-1 flex flex-wrap items-center gap-x-[0.5em] gap-y-[0.25em] text-[0.875em]">
         {same && <span className="font-semibold text-gold">gleiche Antwort</span>}
         <span>
-          {CHECK_STATUS[cell.status].sign}{' '}
           {/* On a large screen the room is short, and the button beside it says as much. */}
-          <span className={canChallenge ? 'md:sr-only' : undefined}>
-            {CHECK_STATUS[cell.status].name}
-          </span>
+          {wide && canChallenge ? (
+            <>
+              {CHECK_STATUS[cell.status].sign}
+              <span className="sr-only"> {CHECK_STATUS[cell.status].name}</span>
+            </>
+          ) : (
+            `${CHECK_STATUS[cell.status].sign} ${CHECK_STATUS[cell.status].name}`
+          )}
         </span>
         {cell.valid + cell.invalid > 0 && (
           <span>

@@ -974,7 +974,15 @@ const breakBeforeTheEstimationDuelAsRound2Of5: RoomView = {
 }
 
 describe('SpectatorPage announcement card', () => {
+  afterEach(() => vi.unstubAllGlobals())
+
   it('shows the card of the estimation duel as round 2 of 5 with its example, how it goes and its settings, the host announcing it, and no button to accept', () => {
+    // The host has his place between the desks of a television; a small screen has none.
+    vi.stubGlobal('matchMedia', () => ({
+      matches: true,
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    }))
     render(<SpectatorPage room={breakBeforeTheEstimationDuelAsRound2Of5} serverClockOffset={0} />)
 
     const card = screen.getByRole('region', { name: 'Als Nächstes' })

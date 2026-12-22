@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { AvatarMood } from '@/avatar/AvatarFigure'
 import { useAvatarMood } from '@/avatar/moods'
 import { pixelFigure, type DrawnLayer } from '@/avatar/pixel/pixelFigure'
+import { announcedIn } from '@/components/AnnouncementCard'
 import { useLatestShowMoment } from '@/connection/showMoments'
 import type { RoomView, Team } from '@/generated/messages'
 import {
@@ -19,8 +20,10 @@ const FRAME_SECONDS = 1 / 12
 // Behind the page of a player it moves slower, which spares the battery of a phone.
 const CALM_FRAME_SECONDS = 1 / 3
 
-export function shotOf(phase: RoomView['phase']): Shot {
-  return phase === 'ROUND' || phase === 'LOBBY' ? 'game' : 'talk'
+/** The talk show corner shows only while nothing is on the wall of the game area. */
+export function shotOf({ phase, match }: RoomView): Shot {
+  if (phase === 'ROUND_BREAK') return announcedIn(match!) && !match!.pause?.intro ? 'game' : 'talk'
+  return phase === 'RESULT' ? 'talk' : 'game'
 }
 
 function prefersStillness() {
@@ -31,13 +34,13 @@ function prefersStillness() {
 
 type Moods = Record<string, AvatarMood>
 
-function playersOf(room: RoomView, team: Team) {
-  if (room.phase !== 'ROUND_BREAK') return []
+function playersOf(room: RoomView, team: Team, shot: Shot) {
+  if (room.phase !== 'ROUND_BREAK' || shot !== 'talk') return []
   return room.teams.find((each) => each.id === team)?.players ?? []
 }
 
-function seatedOf(room: RoomView, team: Team, moods: Moods): DrawnLayer[][] {
-  return playersOf(room, team).map((player) =>
+function seatedOf(room: RoomView, team: Team, shot: Shot, moods: Moods): DrawnLayer[][] {
+  return playersOf(room, team, shot).map((player) =>
     pixelFigure(player.avatar, moods[player.nickname] ?? 'idle', team),
   )
 }
@@ -75,11 +78,18 @@ function colourReader() {
 
 /**
  * The TV studio as a room, drawn on a canvas, with a camera that follows the phase of the room.
- * `calm` draws it less often while nobody claps.
+ * `calm` draws it less often while nobody claps, and `shot` keeps the camera in one place.
  */
-export function StudioBackdrop({ room, calm = false }: { room: RoomView; calm?: boolean }) {
+export function StudioBackdrop({
+  room,
+  calm = false,
+  shot = shotOf(room),
+}: {
+  room: RoomView
+  calm?: boolean
+  shot?: Shot
+}) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
-  const shot = shotOf(room.phase)
   const [moods, setMoods] = useState<Moods>({})
   const tellMood = useCallback(
     (nickname: string, mood: AvatarMood) =>
@@ -87,8 +97,8 @@ export function StudioBackdrop({ room, calm = false }: { room: RoomView; calm?: 
     [],
   )
   const seated = useMemo(
-    () => ({ red: seatedOf(room, 'RED', moods), blue: seatedOf(room, 'BLUE', moods) }),
-    [room, moods],
+    () => ({ red: seatedOf(room, 'RED', shot, moods), blue: seatedOf(room, 'BLUE', shot, moods) }),
+    [room, shot, moods],
   )
   const applauded = useLatestShowMoment((moment) => moment.type === 'scoreChanged')
   const scene = useRef({ seated, applauseUntil: 0 })
@@ -164,7 +174,7 @@ export function StudioBackdrop({ room, calm = false }: { room: RoomView; calm?: 
       />
       <span data-testid="scanlines" className="pixel-scanlines" />
       {(['RED', 'BLUE'] as const).flatMap((team) =>
-        playersOf(room, team).map((player) => (
+        playersOf(room, team, shot).map((player) => (
           <GuestMood
             key={player.nickname}
             nickname={player.nickname}

@@ -1368,63 +1368,60 @@
   text-transform: uppercase;
 }
 
-/* The card of the next game in the round break, compact on a phone and large on the main screen,
-   where the show host stands beside it. All of its text sits on the flat plate of the card. */
-.announcement-card {
-  @apply frame;
+/* The next game on the wall of the studio (issue 214): an example of it, how it goes and how it is
+   set. Lengths follow the width of the wall, so that all of it fits on every screen. */
+.announcement-wall {
+  container-type: inline-size;
+}
+
+.announcement-body {
   display: flex;
+  min-height: 0;
+  flex: 1;
   flex-direction: column;
   gap: 0.75rem;
+  padding: 0.5rem;
+}
+
+.announcement-example,
+.announcement-text {
+  display: flex;
   min-width: 0;
-  padding: 1rem;
-  border-color: var(--gold);
-  background-color: var(--panel);
-  box-shadow: var(--panel-shadow);
-  color: var(--card-foreground);
+  flex-direction: column;
+  gap: 0.75rem;
 }
 
-.announcement-card-kicker {
-  font-family: var(--font-arcade);
-  font-size: 0.75em;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted-foreground);
-}
-
-.announcement-card-name {
-  font-family: var(--font-display);
-  font-size: 2em;
-  line-height: 1;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  overflow-wrap: anywhere;
-  color: var(--gold);
+.announcement-name {
   display: flex;
   align-items: center;
   gap: 0.4em;
+  color: var(--gold);
+  font-size: 2rem;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
 }
 
-.announcement-card-body,
-.announcement-card-example {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
+.announcement-name > img {
+  width: round(1.25em, 16px);
+  height: round(1.25em, 16px);
 }
 
-.announcement-card-clip {
+.announcement-clip {
   margin-top: 1.4em;
   border: 3px solid var(--border);
   background-color: var(--ink);
 }
 
-/* On the card the label "Beispiel" stands above the example like a tab, so it covers nothing of
-   the game; the clip path still cuts off whatever of the game would leave its frame. */
-.announcement-card-clip .example-clip {
+/* The label "Beispiel" stands above the example like a tab, so it covers nothing of the game; the
+   clip path still cuts off whatever of the game would leave its frame. */
+.announcement-clip .example-clip {
   overflow: visible;
   clip-path: inset(calc(-1.5em - 3px) 0 0 0);
 }
 
-.announcement-card-clip .example-clip-label {
+.announcement-clip .example-clip-label {
   top: auto;
   bottom: calc(100% + 3px);
   left: -3px;
@@ -1432,134 +1429,138 @@
   line-height: 1.2;
 }
 
-.announcement-card-steps {
+.announcement-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35em;
+  line-height: 1.15;
   list-style: decimal inside;
 }
 
-.announcement-card-settings {
-  color: var(--muted-foreground);
+.announcement-steps > li::marker {
+  color: var(--gold);
 }
 
-.announcement-card-acceptances {
+.announcement-settings {
+  color: var(--muted-foreground);
+  font-size: 0.875em;
+  line-height: 1.15;
+}
+
+.announcement-lamps {
+  display: none;
+  color: var(--lamp-lit);
+}
+
+.announcement-acceptances {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
 }
 
-.announcement-card-acceptance {
+.announcement-acceptance {
   padding: 0.1em 0.6em;
   border: 3px solid var(--border);
   background-color: var(--muted);
   overflow-wrap: anywhere;
 }
 
-.announcement-card-acceptance::before {
+.announcement-acceptance::before {
   content: '… ' / '';
 }
 
-.announcement-card-acceptance[data-accepted='true'] {
+.announcement-acceptance[data-accepted='true'] {
   border-color: var(--bot);
   color: var(--bot);
 }
 
-.announcement-card-acceptance[data-accepted='true']::before {
+.announcement-acceptance[data-accepted='true']::before {
   content: '✓ ' / '';
 }
 
-@media (width >= theme(--breakpoint-lg)) {
-  .announcement-card[data-size='large'] {
-    gap: 1rem;
-    padding: 1.5rem 2rem;
-    font-size: clamp(1rem, 1.25vw, 2rem);
+/* From md on both teams stand at their desks below, where a lamp beside each figure says so. */
+@media (width >= theme(--breakpoint-md)) {
+  .announcement-acceptances {
+    @apply sr-only;
   }
 
-  .announcement-card[data-size='large'] .announcement-card-name {
-    font-size: 3em;
+  .announcement-lamps {
+    display: block;
   }
 
-  .announcement-card[data-size='large'] .announcement-card-body {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 1.5rem;
+  .announcement-body {
+    justify-content: center;
+    font-size: 1.125rem;
+  }
+
+  .announcement-wall .studio-wall-head {
+    grid-template-columns: minmax(0, 1fr) auto;
   }
 }
 
-/* In the TV studio the card is a low, wide band at the bottom: the example on the left, the game
-   and how it goes beside it, so the guests on the sofas above stay in view. */
-@media (width >= theme(--breakpoint-lg)) {
-  .announcement-card[data-size='studio'] {
-    display: grid;
-    grid-template-columns: minmax(0, 28vw) minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-areas:
-      'clip kicker kicker'
-      'clip name name'
-      'clip about steps'
-      'clip settings steps'
-      'clip accepted accepted';
-    align-content: start;
-    gap: 0.35rem 1.5rem;
-    padding: 1rem 1.5rem;
-    font-size: clamp(0.9rem, 1vw, 1.6rem);
-  }
-
-  .announcement-card[data-size='studio'] .announcement-card-body,
-  .announcement-card[data-size='studio'] .announcement-card-example {
+/* Side by side as soon as the wall is wide enough; before, the name stands above the example. */
+@container (width < 44rem) {
+  .announcement-text {
     display: contents;
   }
 
-  .announcement-card[data-size='studio'] .announcement-card-kicker {
-    grid-area: kicker;
-  }
-
-  .announcement-card[data-size='studio'] .announcement-card-name {
-    grid-area: name;
-    font-size: 2.2em;
-  }
-
-  .announcement-card[data-size='studio'] .announcement-card-clip {
-    grid-area: clip;
-    align-self: center;
-  }
-
-  .announcement-card[data-size='studio'] .announcement-card-example > p {
-    grid-area: about;
-  }
-
-  .announcement-card[data-size='studio'] .announcement-card-body > div:last-child {
-    grid-area: steps;
-  }
-
-  .announcement-card[data-size='studio'] .announcement-card-settings {
-    grid-area: settings;
-  }
-
-  .announcement-card[data-size='studio'] .announcement-card-acceptances {
-    grid-area: accepted;
+  .announcement-name {
+    order: -1;
   }
 }
 
-/* The show host announces the game in one sentence on a plate above the figure. */
-.host-announcement {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.75rem;
-  width: clamp(8rem, 12vw, 16rem);
-  margin-inline: auto;
+@container (width >= 44rem) {
+  .announcement-body {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    align-content: center;
+    align-items: center;
+    gap: 2cqw;
+    padding: 0 1.5cqw;
+    font-size: max(1rem, 1.7cqw);
+  }
+
+  .announcement-example,
+  .announcement-text {
+    gap: 0.6em;
+  }
+
+  .announcement-name {
+    font-size: 2.4em;
+  }
+
+  .announcement-example > p {
+    font-size: 0.8125em;
+    line-height: 1.15;
+  }
 }
 
-.host-announcement-bubble {
-  @apply frame;
-  padding: 0.5em 0.75em;
-  background-color: var(--ink);
-  color: var(--foreground);
-  font-size: clamp(1rem, 1.4vw, 2.25rem);
-  line-height: 1.2;
-  overflow-wrap: anywhere;
+/* On the wall of the TV the steps say what the description does, so they have its room. */
+@media (width >= theme(--breakpoint-lg)) {
+  .spectator-view .announcement-example > p {
+    @apply sr-only;
+  }
+
+  .spectator-view .announcement-clip {
+    width: min(100%, 18rem);
+    margin-inline: auto;
+  }
 }
 
-.host-announcement-figure {
-  width: 70%;
+@media (width >= 100rem) {
+  .spectator-view .announcement-body {
+    font-size: 2.2cqw;
+  }
+
+  .spectator-view .announcement-clip {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .announcement-steps > li {
+    animation: programme-line 200ms step-end calc(var(--line) * 400ms + 300ms) backwards;
+  }
 }
 
 /* A yes or no in the settings: a checkbox drawn as a pixel switch, the knob left when off and
@@ -2287,14 +2288,14 @@
   margin-inline: auto;
 }
 
-.lobby-host {
+.speaking-host {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 0.75rem;
 }
 
-.lobby-host-bubble {
+.speaking-host-bubble {
   position: relative;
   border: 3px solid var(--gold);
   background: var(--display);
@@ -2303,12 +2304,12 @@
   text-wrap: balance;
 }
 
-.own-studio-teams > .lobby-host {
+.own-studio-teams > .speaking-host {
   grid-area: 1 / 2;
   padding-inline: 0.75rem;
 }
 
-.own-studio-teams .lobby-host-figure {
+.own-studio-teams .speaking-host-figure {
   width: 4rem;
 }
 
@@ -2503,15 +2504,15 @@
     align-items: flex-start;
   }
 
-  .studio-lobby .lobby-host-figure {
+  .studio-host .speaking-host-figure {
     width: calc(var(--studio-pixel) * 32);
   }
 
-  .studio-lobby .lobby-host-bubble {
+  .studio-host .speaking-host-bubble {
     font-size: calc(var(--studio-pixel) * 6.4);
   }
 
-  .studio-host > .lobby-host {
+  .studio-host > .speaking-host {
     width: auto;
   }
 }

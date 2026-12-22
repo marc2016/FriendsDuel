@@ -12,6 +12,7 @@ import { RoundStartBand } from '@/components/RoundStartBand'
 import { Scoreboard } from '@/components/Scoreboard'
 import { RoomSettingsMenu, type SettingsControls } from '@/components/settings/RoomSettingsMenu'
 import { Stage } from '@/components/Stage'
+import { TaskPanelMain } from '@/components/TaskPanelMain'
 import { LitPanel } from '@/components/LitPanel'
 import { TeamPodium } from '@/components/stage/TeamPodium'
 import { useRoundStarted } from '@/connection/entrances'
@@ -75,9 +76,82 @@ export function MatchPage({
   const controlsSending = <T extends Controls>(controls: T) =>
     reportingSends(controls, () => setSender('controls'))
   const answerField = ROUND_TYPE_BLOCKS[round.roundType]?.answerField ?? DEFAULT_ANSWER_FIELD
+  const taskPanel = ROUND_TYPE_BLOCKS[round.roundType]?.taskPanel
   const ownBuzzer = ROUND_TYPE_BLOCKS[round.roundType]?.ownBuzzer ?? false
   const atTurn = match.pause ? null : whoIsAtTurn(room)
-  const timeRuns = round.timeLimitStart !== null && round.deadline !== null
+  const timer = round.timeLimitStart !== null && round.deadline !== null && (
+    <RemainingTime
+      timeLimitStart={round.timeLimitStart}
+      deadline={round.deadline}
+      serverClockOffset={serverClockOffset}
+      pausedAt={match.pause?.since}
+    />
+  )
+
+  const pauseNotice = match.pause && (
+    <PauseNotice
+      pause={match.pause}
+      teams={room.teams}
+      onMoveOn={viewerIsAdmin ? interventions.onResume : undefined}
+    />
+  )
+  const footer = (
+    <FooterBar
+      start={
+        viewerIsAdmin && (
+          <AdminBar
+            room={room}
+            controls={controlsSending(interventions)}
+            problem={problemAt('controls')}
+          >
+            <RoomSettingsMenu
+              room={room}
+              controls={controlsSending(settingsControls)}
+              problem={problemAt('controls')}
+            />
+          </AdminBar>
+        )
+      }
+      end={<FooterInvitation code={room.code} />}
+    />
+  )
+
+  if (taskPanel) {
+    return (
+      <Stage>
+        <TaskPanelMain
+          room={room}
+          taskPanel={taskPanel}
+          pauseNotice={pauseNotice}
+          problem={platformProblem}
+        >
+          <RoundPhoneView
+            round={round}
+            act={actInRoundView}
+            problem={problemAt('roundView')}
+            serverClockOffset={serverClockOffset}
+            teams={room.teams}
+            timer={timer}
+            input={
+              mayAnswer && (
+                <section aria-label="Eingabe">
+                  <AnswerField
+                    {...answerField}
+                    view={round}
+                    onSubmit={answer}
+                    problem={problemAt('answerField')}
+                    unit={taskPanel.unit?.(round.content)}
+                    large
+                  />
+                </section>
+              )
+            }
+          />
+        </TaskPanelMain>
+        {footer}
+      </Stage>
+    )
+  }
 
   return (
     <Stage>
@@ -103,13 +177,7 @@ export function MatchPage({
           {accountField}
         </p>
         {match.pause && (
-          <div className="match-pause md:col-start-1 md:row-start-2">
-            <PauseNotice
-              pause={match.pause}
-              teams={room.teams}
-              onMoveOn={viewerIsAdmin ? interventions.onResume : undefined}
-            />
-          </div>
+          <div className="match-pause md:col-start-1 md:row-start-2">{pauseNotice}</div>
         )}
         <section
           aria-label="Runde"
@@ -125,17 +193,10 @@ export function MatchPage({
             serverClockOffset={serverClockOffset}
           />
         </section>
-        {(atTurn || timeRuns) && (
+        {(atTurn || timer) && (
           <div className="match-turn flex flex-col gap-2 rounded-lg border bg-card px-4 py-2 md:col-start-2 md:row-start-2">
             {atTurn && <p className="wrap-anywhere">{atTurn}</p>}
-            {round.timeLimitStart !== null && round.deadline !== null && (
-              <RemainingTime
-                timeLimitStart={round.timeLimitStart}
-                deadline={round.deadline}
-                serverClockOffset={serverClockOffset}
-                pausedAt={match.pause?.since}
-              />
-            )}
+            {timer}
           </div>
         )}
         {platformProblem && (
@@ -164,24 +225,7 @@ export function MatchPage({
           )}
         </section>
       </main>
-      <FooterBar
-        start={
-          viewerIsAdmin && (
-            <AdminBar
-              room={room}
-              controls={controlsSending(interventions)}
-              problem={problemAt('controls')}
-            >
-              <RoomSettingsMenu
-                room={room}
-                controls={controlsSending(settingsControls)}
-                problem={problemAt('controls')}
-              />
-            </AdminBar>
-          )
-        }
-        end={<FooterInvitation code={room.code} />}
-      />
+      {footer}
     </Stage>
   )
 }

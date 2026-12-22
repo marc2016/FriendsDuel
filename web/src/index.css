@@ -624,6 +624,41 @@
     image-rendering: pixelated;
   }
 
+  /* Stands above a figure and says whether the player is done. */
+  .speech-bubble {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 1.625rem;
+    min-width: 2.25rem;
+    margin-bottom: 0.375rem;
+    background-color: var(--panel-quiet);
+    color: var(--foreground);
+    font-size: 1.125rem;
+    line-height: 1;
+  }
+
+  .speech-bubble::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: calc(50% - 0.1875rem);
+    width: 0.375rem;
+    height: 0.375rem;
+    background-color: inherit;
+  }
+
+  .speech-bubble[data-done='true'] {
+    background-color: var(--gold);
+    color: var(--ink);
+  }
+
+  /* On the number line a figure fills its place, so that close estimates stay apart. */
+  .figure-line .pixel-figure {
+    width: 100%;
+  }
+
   .podium-spotlight {
     position: absolute;
     inset: -1.5rem -25% 0;

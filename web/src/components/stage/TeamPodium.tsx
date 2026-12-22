@@ -14,15 +14,18 @@ import { cn } from '@/lib/utils'
 
 const BOB_STEP_SECONDS = 0.7
 
-type PodiumSize = 'hero' | 'match' | 'compact' | 'tv'
+type PodiumSize = 'hero' | 'match' | 'compact' | 'tv' | 'floor' | 'floorCompact'
 
 type PodiumLook = {
   least: number
   most: number
   nickname: string
-  badges: string
+  /** `null` leaves the badges out, so that the figures of both teams stand on one line. */
+  badges: string | null
   desk: string
   title: string
+  /** Keeps the figures from growing beyond the height of the window. */
+  figure?: string
 }
 
 const SIZES: Record<PodiumSize, PodiumLook> = {
@@ -51,6 +54,26 @@ const SIZES: Record<PodiumSize, PodiumLook> = {
     badges: 'flex-wrap justify-center text-[0.625rem] *:py-0',
     desk: 'pt-1 pb-0.5',
     title: 'text-base',
+  },
+  // The teams on the floor below the panel of a round (issue 206): as large as the width allows, but
+  // on a flat laptop window only as large as leaves room for the panel above.
+  floor: {
+    least: 4,
+    most: 6,
+    nickname: 'text-base',
+    badges: null,
+    desk: 'pt-2 pb-1',
+    title: 'text-xl',
+    figure: 'max-w-[min(100%,14.5dvh)]',
+  },
+  floorCompact: {
+    least: 3,
+    most: 6,
+    nickname: 'text-sm',
+    badges: null,
+    desk: 'pt-1 pb-0.5',
+    title: 'text-base',
+    figure: 'max-w-[min(100%,13dvh)]',
   },
   tv: {
     least: 2,
@@ -85,6 +108,8 @@ type TeamPodiumProps = {
   score?: TeamScoreView
   // Set while the result of the evening is shown.
   outcome?: EveningOutcome
+  /** Whether each player is done; a bubble above the figure says so. */
+  finished?: Record<string, boolean>
 }
 
 export function TeamPodium({
@@ -94,6 +119,7 @@ export function TeamPodium({
   winner = false,
   score,
   outcome,
+  finished,
 }: TeamPodiumProps) {
   const desk = (
     <div
@@ -135,6 +161,8 @@ export function TeamPodium({
             spotlit={spotlit.includes(player.nickname)}
             look={SIZES[size]}
             outcome={outcome}
+            withBubble={finished !== undefined}
+            done={finished?.[player.nickname]}
           />
         ))}
       </ul>
@@ -186,9 +214,20 @@ type PodiumSeatProps = {
   spotlit: boolean
   look: PodiumLook
   outcome?: EveningOutcome
+  withBubble: boolean
+  done?: boolean
 }
 
-function PodiumSeat({ player, team, place, spotlit, look, outcome }: PodiumSeatProps) {
+function PodiumSeat({
+  player,
+  team,
+  place,
+  spotlit,
+  look,
+  outcome,
+  withBubble,
+  done,
+}: PodiumSeatProps) {
   const entered = usePlayerEntered(player.nickname)
   const mood = useAvatarMood(player.nickname, team, outcome)
   return (
@@ -196,11 +235,13 @@ function PodiumSeat({ player, team, place, spotlit, look, outcome }: PodiumSeatP
       style={{ '--avatar-bob-delay': `${-place * BOB_STEP_SECONDS}s` } as CSSProperties}
       className="flex w-[calc(100cqw/var(--text-per-row))] min-w-0 flex-col items-center gap-0.5 px-0.5"
     >
+      {withBubble && <Bubble done={done} />}
       {/* The moving figure paints above static text, and contrast audits count its clipped clothes
           as covering the name below, so name and badges are lifted onto the same layer. */}
       <div
         className={cn(
           'relative isolate w-[calc(100cqw/var(--figures-per-row)-0.25rem)] max-w-full',
+          look.figure,
           !player.connected && 'opacity-50',
         )}
       >
@@ -215,7 +256,7 @@ function PodiumSeat({ player, team, place, spotlit, look, outcome }: PodiumSeatP
       </div>
       <span
         data-testid="nickname"
-        data-spotlit={spotlit || undefined}
+        data-spotlit={spotlit || (look.badges === null && player.self) || undefined}
         title={player.nickname}
         className={cn(
           'relative line-clamp-2 max-w-full text-center font-medium wrap-anywhere',
@@ -224,22 +265,44 @@ function PodiumSeat({ player, team, place, spotlit, look, outcome }: PodiumSeatP
       >
         {player.nickname}
       </span>
-      <span
-        className={cn(
-          'relative @container/seat flex w-full items-center gap-0.5 *:overflow-hidden *:text-[1em]',
-          look.badges,
-        )}
-      >
-        {player.bot && (
-          <span data-testid="badge" className="rounded bg-bot px-1.5 py-0.5 text-xs text-ink">
-            Bot
-          </span>
-        )}
-        {player.self && <Badge>Du</Badge>}
-        {player.admin && <Badge symbol={<Crown />}>Raum-Admin</Badge>}
-        {!player.connected && <Badge symbol={<Unplugged />}>Abwesend</Badge>}
-      </span>
+      {look.badges === null && !player.connected && <span className="sr-only">Abwesend</span>}
+      {look.badges !== null && (
+        <span
+          className={cn(
+            'relative @container/seat flex w-full items-center gap-0.5 *:overflow-hidden *:text-[1em]',
+            look.badges,
+          )}
+        >
+          {player.bot && (
+            <span data-testid="badge" className="rounded bg-bot px-1.5 py-0.5 text-xs text-ink">
+              Bot
+            </span>
+          )}
+          {player.self && <Badge>Du</Badge>}
+          {player.admin && <Badge symbol={<Crown />}>Raum-Admin</Badge>}
+          {!player.connected && <Badge symbol={<Unplugged />}>Abwesend</Badge>}
+        </span>
+      )}
     </li>
+  )
+}
+
+// Without a part in the round a player has no bubble, but its place stays, so that all the figures of
+// a row stand on one line.
+function Bubble({ done }: { done?: boolean }) {
+  if (done === undefined) {
+    return <span aria-hidden="true" className="h-8" />
+  }
+  return (
+    <span
+      key={String(done)}
+      data-testid="bubble"
+      data-done={done}
+      className={cn('speech-bubble', done && 'motion-safe:animate-pop')}
+    >
+      <span aria-hidden="true">{done ? '✓' : '…'}</span>
+      <span className="sr-only">{done ? 'ist fertig' : 'ist noch dran'}</span>
+    </span>
   )
 }
 

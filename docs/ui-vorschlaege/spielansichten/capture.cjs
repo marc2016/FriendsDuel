@@ -13,8 +13,8 @@ await Promise.all(P.slice(1).map(async([n,t,p])=>{await p.goto(link);await p.get
 await m.getByRole('button',{name:'Einstellungen'}).click()
 const d=m.getByRole('dialog',{name:'Spielleitung'});await d.getByRole('tab',{name:'Playlist',exact:true}).click();await d.getByRole('button',{name:g+' hinzufügen'}).click();await sl(400)
 await d.getByRole('button',{name:'Schließen',exact:true}).click();await m.getByRole('button',{name:'Abend starten'}).click()
-let ok=0;for(let i=0;i<50&&!ok;i++){if(await m.locator('section[aria-label="Runde"]').isVisible()&&await m.getByRole('button',{name:'Anhalten'}).isVisible()){ok=1;break}
-for(const n of ['Fortsetzen','Nächste Runde starten','Weiter']){const x=m.getByRole('button',{name:n});if(await x.isVisible().catch(()=>0))await x.click({timeout:1500}).catch(()=>{})};await sl(500)}
+let ok=0;for(let i=0;i<70&&!ok;i++){if(await m.locator('section[aria-label="Runde"]').isVisible()&&await m.getByRole('button',{name:'Anhalten'}).isVisible()){ok=1;break}
+for(const n of ['Fortsetzen','Nächste Runde starten','Weiter']){const x=m.getByRole('button',{name:n}).first();if(await x.isVisible().catch(()=>0))await x.click({timeout:1500}).catch(()=>{})};await sl(500)}
 if(!ok)await m.screenshot({path:O+g+'-stuck.png'})
 const t0=Date.now();for(const t of [1.5,6,13,24]){await sl(Math.max(0,t0+t*1000-Date.now()));for(const [n,p] of [['pc',m],['ph',a]]){await p.screenshot({path:O+`${g}-${n}-${t}.png`});fs.writeFileSync(O+`${g}-${n}-${t}.html`,await p.content())}
 for(const [,,p] of P){const l=p.getByRole('button',{name:'Los',exact:true});if(await l.isVisible().catch(()=>0))await l.click({timeout:900}).catch(()=>{})}}

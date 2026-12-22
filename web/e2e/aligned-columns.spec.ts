@@ -117,7 +117,7 @@ test('the settings of the evening fit a tablet and start in line with the menu',
   await closeSettings(anna)
 })
 
-test('the games on the TV end where the bar below them ends', async ({ browser }) => {
+test('the wall with the games on the TV ends where the bar below it ends', async ({ browser }) => {
   const anna = await phone(browser)
   const ben = await phone(browser)
   const tv = await phone(browser, { viewport: { width: 1600, height: 900 } })
@@ -132,8 +132,8 @@ test('the games on the TV end where the bar below them ends', async ({ browser }
   await startEvening(anna)
 
   const bar = tv.getByTestId('round-footer')
-  await expectInLine('left', region(tv, 'Turm Rot'), bar)
-  await expectInLine('right', region(tv, 'Turm Blau'), bar)
+  await expectInLine('left', tv.getByTestId('studio-wall'), bar)
+  await expectInLine('right', tv.getByTestId('studio-wall'), bar)
   await expectInLine('top', region(tv, 'Turm Rot'), region(tv, 'Turm Blau'))
 })
 

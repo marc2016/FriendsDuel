@@ -66,7 +66,8 @@ export function FooterBar({ start, end }: FooterBarProps) {
 // would catch the end of that tap. So it comes back only a moment after the field lost the focus.
 const BACK_AFTER_TYPING_MS = 500
 
-function useTypingInAField() {
+/** Whether the keyboard is open for a field, and for a moment longer. */
+export function useTypingInAField() {
   const [typing, setTyping] = useState(false)
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout> | undefined
@@ -99,7 +100,7 @@ export function FooterInvitation({ code }: { code: string }) {
     <section aria-label="Mitspieler einladen" className="flex items-center gap-4">
       <p className="flex flex-col items-end text-sm leading-tight">
         <span>Mitspieler einladen</span>
-        <span className="select-all">{invitationLink(code)}</span>
+        <span className="invitation-link select-all">{invitationLink(code)}</span>
       </p>
       <p className="show-number font-display text-3xl tracking-widest text-gold">{code}</p>
     </section>

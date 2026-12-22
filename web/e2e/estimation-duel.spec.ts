@@ -80,9 +80,9 @@ test('two phones without a main screen estimate a question in the number field, 
   )
   await expect(field).toBeHidden()
   await expect(anna.getByText('Warten auf Ben')).toBeVisible()
-  await expect(ben.getByRole('region', { name: 'Team Blau' }).getByTestId('bubble')).toContainText(
-    'ist noch dran',
-  )
+  await expect(
+    ben.getByRole('region', { name: 'Team Blau' }).getByTestId('done-lamp'),
+  ).toContainText('ist noch dran')
   await expect(ben.getByText('1 von 1 fertig')).toBeVisible()
   await expect(ben.getByText(/2\.?400\.?000/)).toHaveCount(0)
 
@@ -159,8 +159,8 @@ test('the own screen of a laptop shows question, field and both teams, then the 
   await addEstimationDuel(anna)
   await startEvening(anna)
 
-  const panel = anna.getByRole('region', { name: 'Runde', exact: true })
-  await expect(panel.getByPlaceholder('Deine Schätzung')).toBeVisible()
+  const panel = anna.getByTestId('studio-wall')
+  await expect(anna.getByTestId('footer-bar').getByPlaceholder('Deine Schätzung')).toBeVisible()
   const desk = (team: string) =>
     anna.getByRole('region', { name: `Team ${team}`, exact: true }).getByTestId('podium-desk')
   const [red, blue, around] = await Promise.all(

@@ -4,11 +4,12 @@ import { GRID_HEIGHT, GRID_WIDTH } from './pixel/grid'
 import { pixelFigure } from './pixel/pixelFigure'
 
 export type AvatarMood = 'idle' | 'happy' | 'shocked' | 'sad'
-export type AvatarMotion = 'idle' | 'jump' | 'none'
+export type AvatarMotion = 'idle' | 'jump' | 'cheer' | 'none'
 
 const MOTIONS: Record<AvatarMotion, string> = {
   idle: 'motion-safe:animate-avatar-bob',
   jump: 'motion-safe:animate-avatar-jump',
+  cheer: 'motion-safe:animate-avatar-cheer',
   none: '',
 }
 

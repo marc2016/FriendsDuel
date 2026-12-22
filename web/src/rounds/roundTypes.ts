@@ -63,9 +63,8 @@ export type PhoneViewProps = {
   signalAt?: SignalAt
   /** The players with their figures; `self` marks the player of this device. */
   teams?: TeamView[]
-  /** Only for a round with a `taskPanel`: the running time and the answer field, to be placed. */
+  /** Only for a round with a `taskPanel`: the running time, to be placed while no teams are shown. */
   timer?: ReactNode
-  input?: ReactNode
 }
 
 export type SpectatorViewProps = {
@@ -95,8 +94,8 @@ export const DEFAULT_ANSWER_FIELD: AnswerFieldSettings = {
 }
 
 /**
- * The own screen of a round with one panel for everything the player has to do: the phone view
- * places the time and the answer field itself, and the teams stand large below it (issue 206).
+ * The own screen of a round in the studio: the phone view fills the wall with the task, and the
+ * platform sets the time below it, the teams at their desks and the answer field (issues 206, 212).
  */
 export type TaskPanel = {
   /** Stands beside the number of the round, such as "Frage 2 von 5". */
@@ -104,11 +103,13 @@ export type TaskPanel = {
   /** The unit shown inside the answer field. */
   unit?: (content: RoundContent) => string | undefined
   /**
-   * Whether each player who takes part is done, shown above the figure. `null` while the phone view
-   * shows the figures itself, so that the teams below step aside.
+   * Whether each player who takes part is done, shown by the lamp beside the figure. `null` while the
+   * phone view shows the figures itself, so that the teams below step aside.
    */
   finished: (content: RoundContent) => Record<string, boolean> | null
 }
+
+export type StudioCamera = 'wide' | 'close'
 
 export type RoundTypeBlocks = {
   summary: (settings: RoundSettings) => string
@@ -122,6 +123,12 @@ export type RoundTypeBlocks = {
   avatarCues?: (effect: RoundEffect) => AvatarCue[]
   /** The phone view brings its own button for `BUZZ`, so the platform shows no buzzer. */
   ownBuzzer?: boolean
+  /**
+   * Where the studio camera stands on the TV during the round: 'wide' shows a broad wall above both
+   * teams at their desks, for games of question and answer; 'close' (the default) a tall wall with
+   * the teams at its sides, for games with a playing field or a picture.
+   */
+  camera?: StudioCamera
   /** Tones the main screen plays for an effect of the round; phones stay silent. */
   sounds?: (effect: RoundEffect) => Tone[] | undefined
 }

@@ -279,10 +279,10 @@ describe('SpectatorPage', () => {
       'Anna',
       'Cleo',
     ])
-    expect(red.getByRole('group', { name: 'Rot 10' })).toHaveTextContent('10')
+    expect(screen.getByRole('group', { name: 'Rot 10' })).toHaveTextContent('10')
     const blue = within(screen.getByRole('region', { name: 'Team Blau' }))
     expect(blue.getByRole('img', { name: 'Ben' })).toBeInTheDocument()
-    expect(blue.getByRole('group', { name: 'Blau 0' })).toHaveTextContent('0')
+    expect(screen.getByRole('group', { name: 'Blau 0' })).toHaveTextContent('0')
     const roundView = screen.getByTestId('round-view')
     expect(roundView).toBe(screen.getByRole('region', { name: 'Runde' }))
     expect(roundView).toHaveTextContent('Wer buzzert zuerst?')
@@ -474,7 +474,7 @@ describe('SpectatorPage', () => {
     expect(screen.getByRole('timer', { name: 'Restzeit' })).toBeInTheDocument()
   })
 
-  it('lets the band announcing the round lie between the head bar with the round and the round view, never over the round view', () => {
+  it('lets the band announcing the round lie over the head of the wall, never over the round view', () => {
     render(
       <ShowMomentsContext
         value={[{ id: 1, moment: { type: 'roundStarted', number: 2, count: 2 } }]}
@@ -485,10 +485,7 @@ describe('SpectatorPage', () => {
 
     const head = screen.getByTestId('round-head')
     expect(within(head).getByTestId('round-start-band')).toBeInTheDocument()
-    expect(within(head).queryByText('Runde 2 von 2')).toBeNull()
-    expect(
-      within(screen.getByTestId('broadcast-bar')).getByText('Runde 2 von 2'),
-    ).toBeInTheDocument()
+    expect(within(head).getByText('Runde 2 von 2')).toBeInTheDocument()
     expect(head.compareDocumentPosition(screen.getByTestId('round-view'))).toBe(
       Node.DOCUMENT_POSITION_FOLLOWING,
     )

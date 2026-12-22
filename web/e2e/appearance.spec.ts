@@ -619,7 +619,7 @@ test('figures bob and jump in whole pixels of their grid, step by step and witho
     return found
   })
 
-  expect(Object.keys(transforms).sort()).toEqual(['avatar-bob', 'avatar-jump'])
+  expect(Object.keys(transforms).sort()).toEqual(['avatar-bob', 'avatar-cheer', 'avatar-jump'])
   for (const transform of Object.values(transforms).flat()) {
     expect(transform).toMatch(/^(none|translateY\(-?\d+px\))$/)
   }

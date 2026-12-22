@@ -6,7 +6,7 @@ import { RankedEstimates } from '@/rounds/estimationDuel/RankedEstimates'
 import type { PhoneViewProps } from '@/rounds/roundTypes'
 
 /** The panel of the own screen; the figures below it belong to the platform until the reveal. */
-export function EstimationDuelPhoneView({ content, teams = [], timer, input }: PhoneViewProps) {
+export function EstimationDuelPhoneView({ content, teams = [], timer }: PhoneViewProps) {
   const view = content as EstimationDuelView
   if (view.questionCount === 0) {
     return <p>Der Katalog hatte keine Frage für diese Runde.</p>
@@ -45,8 +45,6 @@ export function EstimationDuelPhoneView({ content, teams = [], timer, input }: P
       <h2 className="text-center text-2xl leading-tight font-bold wrap-anywhere md:text-4xl">
         {view.question}
       </h2>
-      {timer}
-      {input}
       {view.ownEstimate !== null && (
         <>
           <p className="border-3 border-gold px-3 py-2 text-center md:flex md:h-18 md:items-center md:justify-center md:gap-4 md:py-0">

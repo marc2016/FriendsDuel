@@ -1,10 +1,16 @@
+import type { CSSProperties } from 'react'
 import { useServerNow } from '@/connection/useServerNow'
+
+// The strip blinks while the last seconds run.
+const LAST_SECONDS = 5
 
 type RemainingTimeProps = {
   timeLimitStart: number
   deadline: number
   serverClockOffset: number
   pausedAt?: number
+  /** Draws the bar as the strip of lights below the studio wall. */
+  strip?: boolean
 }
 
 export function RemainingTime({
@@ -12,6 +18,7 @@ export function RemainingTime({
   deadline,
   serverClockOffset,
   pausedAt,
+  strip = false,
 }: RemainingTimeProps) {
   const serverNow = useServerNow(serverClockOffset)
   const remainingMillis = Math.max(0, deadline - (pausedAt ?? serverNow))
@@ -26,9 +33,13 @@ export function RemainingTime({
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={percent}
-        className="h-2 flex-1 overflow-hidden rounded-full bg-secondary"
+        data-last-seconds={(strip && seconds > 0 && seconds <= LAST_SECONDS) || undefined}
+        className={strip ? 'light-strip' : 'h-2 flex-1 overflow-hidden rounded-full bg-secondary'}
       >
-        <div className="h-full bg-foreground" style={{ width: `${percent}%` }} />
+        <div
+          className={strip ? 'light-strip-lit' : 'h-full bg-foreground'}
+          style={strip ? ({ '--lit': `${percent}%` } as CSSProperties) : { width: `${percent}%` }}
+        />
       </div>
       <span role="timer" aria-label="Restzeit" className="font-bold tabular-nums">
         {seconds} s

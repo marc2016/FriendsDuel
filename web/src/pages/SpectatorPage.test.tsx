@@ -21,6 +21,7 @@ const lobbySeenByAScreen: RoomView = {
   look: 'pixel',
   order: 'FIXED' as const,
   preview: 'SHOWN' as const,
+  advance: 'AUTOMATIC' as const,
   playlist: [],
   roundTypes: [
     {
@@ -330,6 +331,7 @@ describe('SpectatorPage', () => {
       missingTeams: [],
       forMissingTeam: false,
       intro: false,
+      standings: false,
       introEndsAt: null,
       greetingStartsAt: null,
       greetings: [],
@@ -399,6 +401,7 @@ describe('SpectatorPage', () => {
       missingTeams: [],
       forMissingTeam: false,
       intro: false,
+      standings: false,
       introEndsAt: null,
       greetingStartsAt: null,
       greetings: [],
@@ -430,6 +433,7 @@ describe('SpectatorPage', () => {
               missingTeams: [],
               forMissingTeam: false,
               intro: false,
+              standings: false,
               introEndsAt: null,
               greetingStartsAt: null,
               greetings: [],

@@ -94,6 +94,7 @@ final class RoomProjection {
         room.look(),
         room.order(),
         room.preview(),
+        room.advance(),
         playlistView(room, viewer, now),
         roundTypeViews,
         room.match() == null ? null : matchView(room, viewer, now));
@@ -227,6 +228,7 @@ final class RoomProjection {
                 room.missingTeams(),
                 match.pauses().isForMissingTeam(),
                 room.isInIntro(),
+                room.isInStandings(),
                 room.introEndsAt().map(Instant::toEpochMilli).orElse(null),
                 room.greetingStartsAt().map(Instant::toEpochMilli).orElse(null),
                 room.greetings().stream()

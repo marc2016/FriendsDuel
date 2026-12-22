@@ -14,6 +14,7 @@ const roomInRound: RoomView = {
   look: 'pixel',
   order: 'FIXED' as const,
   preview: 'SHOWN' as const,
+  advance: 'AUTOMATIC' as const,
   playlist: [{ roundType: 'testRound', settings: { points: 10 }, multiplier: 1, hidden: false }],
   roundTypes: [
     {
@@ -113,6 +114,7 @@ describe('AdminBar', () => {
           missingTeams: [],
           forMissingTeam: false,
           intro: false,
+          standings: false,
           introEndsAt: null,
           greetingStartsAt: null,
           greetings: [],
@@ -124,6 +126,28 @@ describe('AdminBar', () => {
 
     expect(onResume).toHaveBeenCalledOnce()
     expect(screen.queryByRole('button', { name: 'Anhalten' })).toBeNull()
+  })
+
+  it('leaves moving the show on after a question to the "Weiter" next to the result', () => {
+    renderAdminBar(
+      {},
+      withMatch({
+        pause: {
+          since: 1_000_000,
+          missingTeams: [],
+          forMissingTeam: false,
+          intro: false,
+          standings: true,
+          introEndsAt: null,
+          greetingStartsAt: null,
+          greetings: [],
+        },
+      }),
+    )
+
+    expect(screen.queryByRole('button', { name: 'Fortsetzen' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Anhalten' })).toBeNull()
+    expect(screen.getByRole('button', { name: 'Runde überspringen' })).toBeInTheDocument()
   })
 
   it('lets the room admin skip the running round', async () => {

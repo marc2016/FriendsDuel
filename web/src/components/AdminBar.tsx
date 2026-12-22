@@ -26,7 +26,8 @@ export function AdminBar({ room, controls, problem, children }: AdminBarProps) {
       className="flex flex-wrap items-center gap-2 md:gap-3"
     >
       <h2 className="sr-only">Raum-Admin</h2>
-      {match.pause ? (
+      {/* After a question, "Weiter" stands next to the result instead. */}
+      {match.pause?.standings ? null : match.pause ? (
         <Button onClick={controls.onResume}>Fortsetzen</Button>
       ) : (
         <Button variant="secondary" onClick={controls.onPause}>

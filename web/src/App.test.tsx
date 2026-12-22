@@ -24,6 +24,7 @@ const LOBBY_OF_ANNA_AND_BEN: RoomView = {
   look: 'pixel',
   order: 'FIXED' as const,
   preview: 'SHOWN' as const,
+  advance: 'AUTOMATIC' as const,
   match: null,
   playlist: [],
   roundTypes: [],
@@ -220,6 +221,7 @@ const GREETING_OF_ANNA_SEEN_BY_ANNA: RoomView = seenBy(
         missingTeams: [],
         forMissingTeam: false,
         intro: true,
+        standings: false,
         introEndsAt: SERVER_TIME + 7_000,
         greetingStartsAt: SERVER_TIME - 1_000,
         greetings: [
@@ -332,6 +334,7 @@ describe('App', () => {
         look: 'pixel',
         order: 'FIXED' as const,
         preview: 'SHOWN' as const,
+        advance: 'AUTOMATIC' as const,
         match: null,
         playlist: [],
         roundTypes: [],
@@ -1785,6 +1788,7 @@ describe('App', () => {
                 missingTeams: [],
                 forMissingTeam: false,
                 intro: false,
+                standings: false,
                 introEndsAt: null,
                 greetingStartsAt: null,
                 greetings: [],
@@ -2641,6 +2645,7 @@ describe('look of the screens', () => {
         look: 'pixel',
         order: 'FIXED' as const,
         preview: 'SHOWN' as const,
+        advance: 'AUTOMATIC' as const,
       }),
     )
 

@@ -448,6 +448,13 @@ class DrawingGuessRoundType implements RoundType<DrawingGuessSettings, DrawingGu
   }
 
   @Override
+  public Optional<Instant> resultEndsAt(DrawingGuess state) {
+    return state.phase() instanceof Revealing revealing
+        ? Optional.of(revealing.timeLimit().end())
+        : Optional.empty();
+  }
+
+  @Override
   public Optional<Map<Team, Integer>> pointsOnceOver(DrawingGuess state) {
     return state.phase() instanceof Over ? Optional.of(state.points()) : Optional.empty();
   }

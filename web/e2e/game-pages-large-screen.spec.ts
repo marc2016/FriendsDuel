@@ -20,8 +20,8 @@ const LAPTOP = { viewport: { width: 1366, height: 768 } }
 // The games with the tallest pages for the room admin.
 const GAMES = ['Turmverteidigung', 'Stadt, Land, Fluss', 'Umfragebrett']
 
-// These stand on the studio wall, with the input in the bar at the bottom (issue 214).
-const ON_THE_WALL = ['Umfragebrett']
+// These stand on the studio wall, with the controls in the bar at the bottom (issue 214).
+const ON_THE_WALL = ['Stadt, Land, Fluss', 'Umfragebrett']
 
 async function startEveningOf(game: string, anna: Page, ben: Page) {
   await openRoom(anna, 'Anna', 'Rot')
@@ -51,12 +51,13 @@ for (const game of GAMES) {
       .poll(() => anna.evaluate(() => document.documentElement.scrollHeight - window.innerHeight))
       .toBeLessThanOrEqual(0)
     await expect(anna.getByRole('button', { name: 'Runde überspringen' })).toBeInViewport()
-    // The game on the left, the input on the right, or the game on the wall above the input.
+    // The game on the left, the input on the right, or the game on the wall above the bar.
     const round = (await boxOf(anna, 'Runde'))!
-    const input = (await boxOf(anna, 'Eingabe'))!
     if (ON_THE_WALL.includes(game)) {
-      expect(input.y).toBeGreaterThanOrEqual(round.y + round.height)
+      const bar = (await anna.getByTestId('footer-bar').boundingBox())!
+      expect(bar.y).toBeGreaterThanOrEqual(round.y + round.height)
     } else {
+      const input = (await boxOf(anna, 'Eingabe'))!
       expect(input.x).toBeGreaterThanOrEqual(round.x + round.width)
     }
   })

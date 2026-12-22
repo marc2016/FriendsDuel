@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react'
-import { AdminBar, AdminDock, type InterventionControls } from '@/components/AdminBar'
+import { AdminBar, type InterventionControls } from '@/components/AdminBar'
+import { FooterBar, FooterInvitation } from '@/components/FooterBar'
 import { AnswerField } from '@/components/AnswerField'
 import { Buzzer } from '@/components/Buzzer'
 import { HowOftenItCounts } from '@/components/HowOftenItCounts'
@@ -82,7 +83,7 @@ export function MatchPage({
     <Stage>
       {/* From md on, every screen but a phone: the game on the left, score, turn, input and own team on the
           right, so that a whole round fits without scrolling (#98). */}
-      <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-4 px-4 py-4 md:grid md:min-h-0 md:max-w-7xl md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:content-start md:gap-x-12 md:gap-y-3 md:px-8 md:py-4">
+      <main className="mx-auto flex min-h-[calc(100dvh-var(--footer-height,0px))] w-full max-w-md flex-col gap-4 px-4 py-4 md:grid md:min-h-0 md:max-w-7xl md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:content-start md:gap-x-12 md:gap-y-3 md:px-8 md:py-4">
         <LitPanel className="match-scores p-3 md:col-start-2 md:row-start-1">
           <Scoreboard scores={match.scores} />
         </LitPanel>
@@ -158,21 +159,24 @@ export function MatchPage({
           )}
         </section>
       </main>
-      {viewerIsAdmin && (
-        <AdminDock>
-          <AdminBar
-            room={room}
-            controls={controlsSending(interventions)}
-            problem={problemAt('controls')}
-          >
-            <RoomSettingsMenu
+      <FooterBar
+        start={
+          viewerIsAdmin && (
+            <AdminBar
               room={room}
-              controls={controlsSending(settingsControls)}
+              controls={controlsSending(interventions)}
               problem={problemAt('controls')}
-            />
-          </AdminBar>
-        </AdminDock>
-      )}
+            >
+              <RoomSettingsMenu
+                room={room}
+                controls={controlsSending(settingsControls)}
+                problem={problemAt('controls')}
+              />
+            </AdminBar>
+          )
+        }
+        end={<FooterInvitation code={room.code} />}
+      />
     </Stage>
   )
 }

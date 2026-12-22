@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
-import { AdminBar, AdminDock, type InterventionControls } from '@/components/AdminBar'
+import { AdminBar, type InterventionControls } from '@/components/AdminBar'
+import { FooterBar, FooterInvitation } from '@/components/FooterBar'
 import { AnnouncementCard, announcedIn } from '@/components/AnnouncementCard'
 import { NextUp } from '@/components/NextUp'
 import { PauseNotice } from '@/components/PauseNotice'
@@ -45,7 +46,7 @@ export function RoundBreakPage({
     <Stage>
       {/* From md on the break takes two columns: scores and own team on the left, the next round
           and what to do on the right. */}
-      <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-4 px-4 py-4 md:grid md:min-h-0 md:max-w-6xl md:grid-flow-dense md:grid-cols-2 md:content-center md:gap-x-10 md:gap-y-5 md:px-8 md:pt-10 md:text-lg">
+      <main className="mx-auto flex min-h-[calc(100dvh-var(--footer-height,0px))] w-full max-w-md flex-col gap-4 px-4 py-4 md:grid md:min-h-0 md:max-w-6xl md:grid-flow-dense md:grid-cols-2 md:content-center md:gap-x-10 md:gap-y-5 md:px-8 md:pt-10 md:text-lg">
         {accountField && (
           <div className="self-end md:col-span-2 md:justify-self-end">{accountField}</div>
         )}
@@ -101,13 +102,16 @@ export function RoundBreakPage({
           )}
         </section>
       </main>
-      {self.admin && (
-        <AdminDock>
-          <AdminBar room={room} controls={interventions} problem={problem}>
-            <RoomSettingsMenu room={room} controls={settingsControls} problem={problem} />
-          </AdminBar>
-        </AdminDock>
-      )}
+      <FooterBar
+        start={
+          self.admin && (
+            <AdminBar room={room} controls={interventions} problem={problem}>
+              <RoomSettingsMenu room={room} controls={settingsControls} problem={problem} />
+            </AdminBar>
+          )
+        }
+        end={<FooterInvitation code={room.code} />}
+      />
     </Stage>
   )
 }

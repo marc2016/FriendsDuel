@@ -1559,3 +1559,13 @@
 @utility finish-banner {
   background: repeating-conic-gradient(var(--foreground) 0 25%, var(--outline) 0 50%) 0 0 / 8px 8px;
 }
+
+/* On a phone the bar at the bottom steps aside while the keyboard is open for a field (issue 202,
+   FooterBar sets the class). It only moves out of view and keeps its size, so that nothing on the
+   page moves. A bar that holds a problem stays, since the problem answers what was just sent. */
+@media (width < theme(--breakpoint-md)) {
+  .footer-bar-typing:not(:has([role='alert'])) {
+    visibility: hidden;
+    transform: translateY(100%);
+  }
+}

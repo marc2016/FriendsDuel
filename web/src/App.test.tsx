@@ -2031,7 +2031,7 @@ describe('App', () => {
 
     act(() => FakeWebSocket.latest.receive(ROUND_OF_ANNA_AND_BEN))
 
-    expect(screen.getByText('Runde 1 von 1')).toHaveClass('motion-safe:animate-pop')
+    expect(screen.getByText('Runde 1 von 1').parentElement).toHaveClass('motion-safe:animate-pop')
   })
 
   it('lets the announcement of the round not pop when the page is loaded again during the round', () => {

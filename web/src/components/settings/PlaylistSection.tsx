@@ -92,7 +92,7 @@ type EveningSettingsProps = {
 
 function EveningSettings({ room, controls, editable }: EveningSettingsProps) {
   return (
-    <div className="grid gap-3 sm:grid-cols-2">
+    <div className="grid gap-4 md:grid-cols-2">
       <Choice
         legend="Reihenfolge"
         name="evening-order"
@@ -334,7 +334,7 @@ type GameLibraryProps = {
 
 function GameLibrary({ roundTypes, onAdd }: GameLibraryProps) {
   return (
-    <div role="group" aria-label="Spiele" className="grid gap-2 md:grid-cols-2">
+    <div role="group" aria-label="Spiele" className="grid grid-cols-1 gap-2">
       {roundTypes.map((roundType) => (
         <div
           key={roundType.id}

@@ -113,8 +113,15 @@ test('the game frame fits a 360 × 640 phone and shows the same state without mo
 
   await startEvening(anna)
 
-  await expect(anna.getByText('Runde 1 von 1', { exact: true })).toHaveCSS('animation-name', 'pop')
-  await expect(ben.getByText('Runde 1 von 1', { exact: true })).toHaveCSS('animation-name', 'none')
+  // The name of the game and the number of the round pop in together.
+  await expect(anna.getByText('Runde 1 von 1', { exact: true }).locator('..')).toHaveCSS(
+    'animation-name',
+    'pop',
+  )
+  await expect(ben.getByText('Runde 1 von 1', { exact: true }).locator('..')).toHaveCSS(
+    'animation-name',
+    'none',
+  )
   for (const page of [anna, ben]) {
     await expect(scoreboardOf(page)).toBeInViewport()
     await expect(page.getByText('Runde 1 von 1', { exact: true })).toBeInViewport()

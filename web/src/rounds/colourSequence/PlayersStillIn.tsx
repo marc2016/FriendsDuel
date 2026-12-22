@@ -13,7 +13,10 @@ export function PlayersStillIn({
   const stillIn = shown.filter((player) => player.outAt === null)
   const out = shown.filter((player) => player.outAt !== null)
   return (
-    <section aria-label="Noch dabei" className={cn('panel p-3', large && 'p-[1.5cqmin]')}>
+    <section
+      aria-label="Noch dabei"
+      className={cn('panel p-3', large && 'min-h-0 flex-1 p-[1.5cqmin]')}
+    >
       <p className={cn('font-display', large ? 'text-round-label' : 'text-sm')}>Noch dabei</p>
       <ul className={cn('flex flex-col gap-1', large && 'text-round-detail')}>
         {[...stillIn, ...out].map((player) => (

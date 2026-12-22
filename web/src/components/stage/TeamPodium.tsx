@@ -14,7 +14,7 @@ import { cn } from '@/lib/utils'
 
 const BOB_STEP_SECONDS = 0.7
 
-type PodiumSize = 'hero' | 'compact' | 'tv'
+type PodiumSize = 'hero' | 'match' | 'compact' | 'tv'
 
 type PodiumLook = {
   least: number
@@ -33,6 +33,16 @@ const SIZES: Record<PodiumSize, PodiumLook> = {
     badges: 'flex-col text-xs',
     desk: 'pt-3 pb-2',
     title: 'text-2xl',
+  },
+  // The own team beside a running game on a large screen: bigger figures than on a phone, yet small
+  // enough that the page still fits a laptop without scrolling (issue 202).
+  match: {
+    least: 6,
+    most: 10,
+    nickname: 'text-sm',
+    badges: 'flex-wrap justify-center text-xs *:py-0',
+    desk: 'pt-2 pb-1',
+    title: 'text-xl',
   },
   compact: {
     least: 8,

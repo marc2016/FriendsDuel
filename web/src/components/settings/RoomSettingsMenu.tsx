@@ -105,7 +105,7 @@ export function RoomSettingsMenu({ room, controls, problem }: RoomSettingsMenuPr
           >
             <Tabs.List
               aria-label="Abschnitte"
-              className="flex w-20 shrink-0 flex-col gap-1 overflow-y-auto border-r-4 border-(--frame-right) bg-card py-2 md:w-52 md:px-2"
+              className="flex w-20 shrink-0 flex-col gap-1 overflow-y-auto border-r-4 border-(--frame-right) bg-card py-4 md:w-52 md:px-2"
             >
               {sections.map(({ name, icon, count }) => (
                 <Tabs.Trigger

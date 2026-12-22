@@ -21,7 +21,7 @@ import { PlaySoundContext } from '@/sound/playSound'
 
 // The views of the round types size themselves by this area, see docs/rundentypen.md.
 const ROUND_VIEW_AREA =
-  'relative flex min-h-[30svh] flex-1 items-center justify-center [container:round-view/size] md:min-h-[50svh] lg:min-h-0'
+  'round-view-area relative flex min-h-[30svh] flex-1 items-center justify-center [container:round-view/size] md:min-h-[50svh] lg:min-h-0'
 
 type SpectatorPageProps = {
   room: RoomView

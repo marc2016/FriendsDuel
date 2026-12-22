@@ -7,7 +7,7 @@ export function WordRoundSpectatorView({ content }: SpectatorViewProps) {
   const view = content as WordRoundView
   if (view.phase !== 'writing') {
     return (
-      <div className="flex h-full w-full flex-col gap-[1cqmin] overflow-hidden p-[1.2cqmin]">
+      <div className="flex h-full w-full flex-col gap-[1cqmin] overflow-hidden px-[2cqmin] py-[1.2cqmin]">
         <ResolutionTable view={view} />
       </div>
     )

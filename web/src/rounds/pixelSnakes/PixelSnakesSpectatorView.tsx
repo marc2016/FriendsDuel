@@ -33,7 +33,7 @@ export function PixelSnakesSpectatorView({ content }: SpectatorViewProps) {
 
   return (
     <div className="relative flex h-full w-full gap-[2cqmin] overflow-hidden p-[2cqmin]">
-      <div className="relative flex min-w-0 flex-[3] items-center justify-center">
+      <div className="relative flex min-w-0 flex-[3] items-start justify-center">
         <SnakeField view={view} crashed={crashed} className="max-h-full" />
         {view.phase === 'countdown' && (
           <p
@@ -68,7 +68,7 @@ export function PixelSnakesSpectatorView({ content }: SpectatorViewProps) {
             <SnakeRow key={snake.nickname} snake={snake} crashed={snake.nickname === crashed} />
           ))}
         </ol>
-        <p className="mt-auto text-round-detail text-muted-foreground">{RULE}</p>
+        <p className="text-round-detail text-muted-foreground">{RULE}</p>
       </aside>
     </div>
   )

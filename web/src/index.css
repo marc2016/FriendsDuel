@@ -1286,8 +1286,22 @@
 
 /* Only sideways: the glass shadow already frames the text above and below, and more height would
    make the game pages on a laptop scroll. */
-[data-look='pixel'] .match-round > * {
+[data-look='pixel'] :is(.match-round-line, .match-round > *) {
   padding-inline: 0.5rem;
+}
+
+/* The glass reaches beyond the column by its padding, so that what stands on it keeps the edges of
+   the page (issue 208). */
+[data-look='pixel'] :is(.match-round-line, .match-round) {
+  margin-inline: -0.5rem;
+}
+
+/* A round view on the TV keeps a margin of its own, which its example on the card needs too. Here
+   it reaches beyond the area by that margin, so that its panels end where the bar below ends. */
+.round-view-area > * {
+  flex-shrink: 0;
+  width: calc(100% + 4cqmin);
+  margin-inline: -2cqmin;
 }
 
 /* The example of a game on its announcement: the real view in 16 : 9, untouchable, with the label
@@ -1558,4 +1572,20 @@
 /* The chequered finish banner of the tap race. */
 @utility finish-banner {
   background: repeating-conic-gradient(var(--foreground) 0 25%, var(--outline) 0 50%) 0 0 / 8px 8px;
+}
+
+/* The footer spans the window, so its frame needs no sides; they would push its content out of line
+   with the page above. */
+[data-look='pixel'] .stage .footer-bar {
+  border-inline-width: 0;
+}
+
+/* On a phone the bar at the bottom steps aside while the keyboard is open for a field (issue 202,
+   FooterBar sets the class). It only moves out of view and keeps its size, so that nothing on the
+   page moves. A bar that holds a problem stays, since the problem answers what was just sent. */
+@media (width < theme(--breakpoint-md)) {
+  .footer-bar-typing:not(:has([role='alert'])) {
+    visibility: hidden;
+    transform: translateY(100%);
+  }
 }

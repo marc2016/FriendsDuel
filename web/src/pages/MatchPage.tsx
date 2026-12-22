@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import { AdminBar, type InterventionControls } from '@/components/AdminBar'
+import { FooterBar, FooterInvitation } from '@/components/FooterBar'
 import { AnswerField } from '@/components/AnswerField'
 import { Buzzer } from '@/components/Buzzer'
 import { HowOftenItCounts } from '@/components/HowOftenItCounts'
@@ -19,7 +20,13 @@ import type { RoomView, RoundAction } from '@/generated/messages'
 import { spotlitIn, whoIsAtTurn } from '@/lib/atTurn'
 import { cn } from '@/lib/utils'
 import { ownTeamIn, viewerIn } from '@/lib/viewer'
-import { DEFAULT_ANSWER_FIELD, ROUND_TYPE_BLOCKS, type Act } from '@/rounds/roundTypes'
+import {
+  DEFAULT_ANSWER_FIELD,
+  nameOfRoundType,
+  ROUND_TYPE_BLOCKS,
+  type Act,
+} from '@/rounds/roundTypes'
+import { useWideScreen } from '@/lib/useWideScreen'
 
 type MatchPageProps = {
   room: RoomView
@@ -45,6 +52,7 @@ export function MatchPage({
   const match = room.match!
   const round = match.round!
   const roundStarted = useRoundStarted()
+  const wide = useWideScreen()
   const ownTeam = ownTeamIn(room)
   const viewerIsAdmin = viewerIn(room).admin
   const mayAnswer = round.allowedActions.includes('ANSWER')
@@ -74,19 +82,22 @@ export function MatchPage({
   return (
     <Stage>
       {/* From md on, every screen but a phone: the game on the left, score, turn, input and own team on the
-          right, so that a whole round fits without scrolling (#98). */}
-      <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-4 px-4 py-4 md:grid md:min-h-0 md:max-w-7xl md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:content-start md:gap-x-12 md:gap-y-3 md:px-8 md:py-4">
+          right, so that a whole round fits without scrolling (#98). The own team stands at the
+          bottom of the window in every game, whatever is above it (issue 208). */}
+      <main className="mx-auto flex min-h-[calc(100dvh-var(--footer-height,0px))] w-full max-w-md flex-col gap-4 px-4 py-4 md:grid md:max-w-7xl md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:grid-rows-[auto_auto_auto_auto_1fr] md:gap-x-12 md:gap-y-3 md:px-8 md:py-4">
         <LitPanel className="match-scores p-3 md:col-start-2 md:row-start-1">
           <Scoreboard scores={match.scores} />
         </LitPanel>
         <p className="match-round-line flex items-center justify-between text-sm text-muted-foreground md:col-start-1 md:row-start-1">
           <span
-            className={cn(
-              'font-display text-xl tracking-wide text-gold uppercase',
-              roundStarted && 'motion-safe:animate-pop',
-            )}
+            className={cn('flex flex-col leading-tight', roundStarted && 'motion-safe:animate-pop')}
           >
-            Runde {round.number} von {round.count}
+            <span className="font-display text-2xl tracking-wide text-gold uppercase md:text-3xl">
+              {nameOfRoundType(room.roundTypes, round.roundType)}
+            </span>
+            <span className="font-display text-sm tracking-wide uppercase">
+              Runde {round.number} von {round.count}
+            </span>
           </span>
           <HowOftenItCounts multiplier={round.multiplier} />
           {accountField}
@@ -103,7 +114,7 @@ export function MatchPage({
         <section
           aria-label="Runde"
           className={cn(
-            'match-round flex flex-1 flex-col justify-center md:col-start-1 md:row-span-5 md:justify-start',
+            'match-round flex flex-1 flex-col justify-center md:col-start-1 md:row-end-6 md:justify-start',
             match.pause ? 'md:row-start-3' : 'md:row-start-2',
           )}
         >
@@ -132,9 +143,9 @@ export function MatchPage({
             <Problem>{platformProblem}</Problem>
           </div>
         )}
-        <div className="match-team relative md:col-start-2 md:row-start-5">
+        <div className="match-team relative md:sticky md:bottom-[calc(var(--footer-height,0px)+1rem)] md:col-start-2 md:row-start-5 md:self-end">
           <RoundStartBand />
-          <TeamPodium team={ownTeam} size="compact" spotlit={spotlitIn(room)} />
+          <TeamPodium team={ownTeam} size={wide ? 'match' : 'compact'} spotlit={spotlitIn(room)} />
         </div>
         <section
           aria-label="Eingabe"
@@ -153,20 +164,24 @@ export function MatchPage({
           )}
         </section>
       </main>
-      {viewerIsAdmin && (
-        <div className="mx-auto flex w-full max-w-md flex-col gap-3 px-4 pb-6 md:max-w-7xl md:flex-row md:items-center md:px-8 md:pb-4">
-          <AdminBar
-            room={room}
-            controls={controlsSending(interventions)}
-            problem={problemAt('controls')}
-          />
-          <RoomSettingsMenu
-            room={room}
-            controls={controlsSending(settingsControls)}
-            problem={problemAt('controls')}
-          />
-        </div>
-      )}
+      <FooterBar
+        start={
+          viewerIsAdmin && (
+            <AdminBar
+              room={room}
+              controls={controlsSending(interventions)}
+              problem={problemAt('controls')}
+            >
+              <RoomSettingsMenu
+                room={room}
+                controls={controlsSending(settingsControls)}
+                problem={problemAt('controls')}
+              />
+            </AdminBar>
+          )
+        }
+        end={<FooterInvitation code={room.code} />}
+      />
     </Stage>
   )
 }

@@ -216,7 +216,14 @@ test('with twelve players, eight of them in team red, a 1920 × 1080 television 
     const box = (await shownByTheFrame.boundingBox())!
     expect(overlap(box, podiumOfRed) || overlap(box, podiumOfBlue)).toBe(false)
   }
-  expect(await screen.getByTestId('round-view').locator('> *').boundingBox()).toEqual(roundView)
+  // The view fills the area and reaches beyond it by its own margin of 2cqmin on the left and right,
+  // so that its panels end in line with the bar below (issue 208).
+  const view = (await screen.getByTestId('round-view').locator('> *').boundingBox())!
+  const margin = 0.02 * Math.min(roundView.width, roundView.height)
+  expect(view.y).toBeCloseTo(roundView.y, 0)
+  expect(view.height).toBeCloseTo(roundView.height, 0)
+  expect(view.x).toBeCloseTo(roundView.x - margin, 0)
+  expect(view.width).toBeCloseTo(roundView.width + 2 * margin, 0)
 })
 
 type SeenRoomView = { type: string; phase: string; match: { round: object } }

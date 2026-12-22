@@ -141,6 +141,23 @@ describe('MatchPage', () => {
     expect(screen.getByText('Zählt ×2')).toBeInTheDocument()
   })
 
+  it('names the game that runs above the number of the round', () => {
+    renderMatch()
+
+    const roundLine = screen.getByText('Runde 2 von 2').parentElement!
+    expect(roundLine).toHaveTextContent(/^Testrunde\s*Runde 2 von 2$/)
+  })
+
+  it('puts the settings menu of the room admin into the control bar', () => {
+    renderMatch({ room: seenBy(roomInRound, 'Anna') })
+
+    expect(
+      within(screen.getByRole('region', { name: 'Bedienleiste Raum-Admin' })).getByRole('button', {
+        name: 'Einstellungen',
+      }),
+    ).toBeInTheDocument()
+  })
+
   it('stands on the studio stage together with the control bar of the room admin', () => {
     renderMatch({ room: seenBy(roomInRound, 'Anna') })
 

@@ -30,12 +30,13 @@ export function Playlist({ room }: { room: RoomView }) {
         {room.playlist.map((entry, position) => (
           <li key={position} className="flex flex-wrap items-center gap-3">
             <EntryLabel room={room} entry={entry} position={position} />
-            <span className="ml-auto shrink-0">
+            {/* The multiplier ends every row, so that all of them stand below each other. */}
+            <span className="ml-auto flex shrink-0 items-center gap-3">
+              {withBots && entry.roundType !== null && !botsCanPlay(room, entry.roundType) && (
+                <span className="text-sm text-muted-foreground">Bots setzen aus</span>
+              )}
               <Badge>{`×${entry.multiplier}`}</Badge>
             </span>
-            {withBots && entry.roundType !== null && !botsCanPlay(room, entry.roundType) && (
-              <span className="text-sm text-muted-foreground">Bots setzen aus</span>
-            )}
           </li>
         ))}
       </ol>
@@ -72,7 +73,8 @@ export function EntryLabel({ room, entry, position }: EntryLabelProps) {
         decorative
         className="w-12 shrink-0"
       />
-      <span className="flex min-w-0 flex-col">
+      {/* Beside the cover also when the text is long; it wraps instead of moving below. */}
+      <span className="flex min-w-0 flex-1 basis-40 flex-col">
         <span className="flex items-center gap-2 font-medium">
           <GameIcon roundType={entry.roundType} size={16} />
           <span>

@@ -40,11 +40,13 @@ export function StackingTowerSpectatorView({ content, signalAt = null }: Spectat
           </p>
         </section>
       ))}
-      <div className="col-start-2 row-start-1 flex flex-col justify-center gap-[2cqmin] text-center">
+      <div className="col-start-2 row-start-1 flex min-h-0 flex-col gap-[2cqmin] text-center">
         <p className="stage-caption text-round-line font-semibold tracking-[0.2em] text-muted-foreground uppercase">
           Minispiel · Stapelturm
         </p>
-        <p className="panel p-[1.5cqmin] text-round-detail">{EXPLANATION}</p>
+        <p className="panel flex flex-1 items-center p-[1.5cqmin] text-round-detail">
+          {EXPLANATION}
+        </p>
         <p className="panel p-[1.5cqmin] text-round-detail text-gold">{LOOK_AT_PHONE}</p>
       </div>
       {result && (

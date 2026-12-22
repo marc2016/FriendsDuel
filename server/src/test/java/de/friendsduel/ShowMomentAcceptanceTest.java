@@ -72,7 +72,8 @@ class ShowMomentAcceptanceTest {
       anna.startEveningPastTheCard();
       skipViews(2, ben);
       ben.buzz();
-      skipViews(2, anna);
+      // The evening, the round and the break: only then is there a card to accept.
+      skipViews(3, anna);
       anna.acceptAnnouncement();
       skipViews(2, ben);
       ben.acceptAnnouncement();

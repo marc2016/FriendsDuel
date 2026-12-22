@@ -84,7 +84,8 @@ export function AnnouncementCard({ room, announced, corner }: AnnouncementCardPr
   )
 }
 
-function Acceptances({ room }: { room: RoomView }) {
+/** Who has accepted the next game; on a large screen the lamps at the desks tell it instead. */
+export function Acceptances({ room }: { room: RoomView }) {
   const readiness = Object.entries(readinessIn(room))
   return (
     <ul aria-label="Zusagen" className="announcement-acceptances">

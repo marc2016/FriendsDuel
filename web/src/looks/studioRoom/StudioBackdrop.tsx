@@ -15,15 +15,17 @@ import {
 } from '@/looks/studioRoom/studioRoom'
 
 export const APPLAUSE_SECONDS = 3.5
+// The audience claps longer for the winners of the evening.
+export const FINAL_APPLAUSE_SECONDS = 12
 // Twelve pictures a second suit pixel art and spare the weak browsers of televisions.
 const FRAME_SECONDS = 1 / 12
 // Behind the page of a player it moves slower, which spares the battery of a phone.
 const CALM_FRAME_SECONDS = 1 / 3
 
-/** The talk show corner shows only while nothing is on the wall of the game area. */
+/** The talk show corner shows only while a round break has nothing for the wall of the game area. */
 export function shotOf({ phase, match }: RoomView): Shot {
   if (phase === 'ROUND_BREAK') return announcedIn(match!) && !match!.pause?.intro ? 'game' : 'talk'
-  return phase === 'RESULT' ? 'talk' : 'game'
+  return 'game'
 }
 
 function prefersStillness() {
@@ -100,7 +102,9 @@ export function StudioBackdrop({
     () => ({ red: seatedOf(room, 'RED', shot, moods), blue: seatedOf(room, 'BLUE', shot, moods) }),
     [room, shot, moods],
   )
-  const applauded = useLatestShowMoment((moment) => moment.type === 'scoreChanged')
+  const applauded = useLatestShowMoment(
+    (moment) => moment.type === 'scoreChanged' || moment.type === 'eveningFinished',
+  )
   const scene = useRef({ seated, applauseUntil: 0 })
   useEffect(() => {
     scene.current.seated = seated
@@ -112,7 +116,10 @@ export function StudioBackdrop({
   })
 
   useEffect(() => {
-    if (applauded) scene.current.applauseUntil = performance.now() / 1000 + APPLAUSE_SECONDS
+    if (!applauded) return
+    const seconds =
+      applauded.moment.type === 'eveningFinished' ? FINAL_APPLAUSE_SECONDS : APPLAUSE_SECONDS
+    scene.current.applauseUntil = performance.now() / 1000 + seconds
   }, [applauded])
 
   useEffect(() => {

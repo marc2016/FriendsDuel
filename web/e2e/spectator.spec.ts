@@ -139,15 +139,16 @@ test('on a 1920 × 1080 screen the lobby, a test round and the result fit withou
   await ben.getByRole('button', { name: 'Buzzer' }).click()
   await expect(screen.getByRole('heading', { name: 'Blau gewinnt' })).toBeVisible()
   await expect(scoreboardOf(screen)).toHaveText(/Rot\s*0.*Blau\s*30/)
-  await expectAllInViewWithoutScrolling(screen, 'Punktestand', 'Ergebnis', 'Raum-Code')
+  await expectAllInViewWithoutScrolling(screen, 'Team Rot', 'Team Blau', 'Ergebnis', 'Raum-Code')
   await expect(screen.getByRole('region', { name: 'Ergebnis' })).not.toContainText('zuerst')
   await expect(figureIn(screen, 'Blau', 'Ben')).toHaveAttribute('data-mood', 'happy')
   await expect(figureIn(screen, 'Rot', 'Anna')).toHaveAttribute('data-mood', 'sad')
   const podiumOfRed = (await screen.getByRole('region', { name: 'Team Rot' }).boundingBox())!
   const podiumOfBlue = (await screen.getByRole('region', { name: 'Team Blau' }).boundingBox())!
   const result = (await screen.getByRole('region', { name: 'Ergebnis' }).boundingBox())!
-  expect(podiumOfRed.x + podiumOfRed.width).toBeLessThanOrEqual(result.x)
-  expect(result.x + result.width).toBeLessThanOrEqual(podiumOfBlue.x)
+  // The winners stand in the middle below the wall, the other team on its own side.
+  expect(podiumOfRed.x + podiumOfRed.width).toBeLessThanOrEqual(podiumOfBlue.x)
+  expect(result.y + result.height).toBeLessThanOrEqual(podiumOfBlue.y)
   // Confetti falls over the text for four seconds after the result.
   await expect(screen.getByTestId('confetti')).toBeHidden({ timeout: 6_000 })
   await expectTextContrastOfAtLeast4_5(screen)

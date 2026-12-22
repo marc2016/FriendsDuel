@@ -96,7 +96,11 @@ for (const [screen, options] of Object.entries(SCREENS)) {
 
     await button(anna, 'Runde überspringen').click()
     await expect(button(anna, 'Zurück in die Lobby')).toBeVisible()
-    await expectInLine('bottom', button(anna, 'Zurück in die Lobby'), deskOf(anna, 'Rot'))
+    const result = region(anna, 'Ergebnis')
+    await expectInLine('bottom', deskOf(anna, 'Rot'), deskOf(anna, 'Blau'))
+    await expectInLine('left', result, deskOf(anna, 'Rot'))
+    await expectInLine('right', result, deskOf(anna, 'Blau'))
+    await expectInLine('left', result, button(anna, 'Zurück in die Lobby'))
   })
 }
 

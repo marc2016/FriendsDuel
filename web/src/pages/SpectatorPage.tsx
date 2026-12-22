@@ -26,10 +26,17 @@ type SpectatorPageProps = {
   serverClockOffset: number
 }
 
-export function SpectatorPage({ room, serverClockOffset }: SpectatorPageProps) {
+export function SpectatorPage({
+  room,
+  serverClockOffset,
+  standings = false,
+}: SpectatorPageProps & {
+  /** Shows the points of both teams instead of the announcement, right after a game. */
+  standings?: boolean
+}) {
   const sound = useSpectatorSound(room.phase)
   return (
-    <Stage backdrop={<StudioBackdrop room={room} />}>
+    <Stage backdrop={<StudioBackdrop room={room} shot={standings ? 'game' : undefined} />}>
       <main
         aria-label="Zuschaueransicht"
         className="spectator-view flex min-h-dvh flex-col gap-4 p-4 pb-24 lg:h-dvh lg:gap-6 lg:px-10 lg:pt-6 lg:pb-32"
@@ -37,9 +44,13 @@ export function SpectatorPage({ room, serverClockOffset }: SpectatorPageProps) {
         {room.phase === 'LOBBY' ? (
           <SpectatorLobby room={room} />
         ) : (
-          <SpectatorStage room={room}>
+          <SpectatorStage room={room} standings={standings}>
             <PlaySoundContext value={sound.play}>
-              <SpectatorMatch room={room} serverClockOffset={serverClockOffset} />
+              <SpectatorMatch
+                room={room}
+                serverClockOffset={serverClockOffset}
+                standings={standings}
+              />
             </PlaySoundContext>
           </SpectatorStage>
         )}
@@ -137,7 +148,11 @@ function StepsAndCodeOnPlates({ code }: { code: string }) {
   )
 }
 
-function SpectatorMatch({ room, serverClockOffset }: SpectatorPageProps) {
+function SpectatorMatch({
+  room,
+  serverClockOffset,
+  standings,
+}: SpectatorPageProps & { standings: boolean }) {
   const match = room.match!
   return (
     <>
@@ -149,8 +164,7 @@ function SpectatorMatch({ room, serverClockOffset }: SpectatorPageProps) {
       {room.phase === 'ROUND' && (
         <SpectatorRound room={room} serverClockOffset={serverClockOffset} />
       )}
-      {room.phase === 'ROUND_BREAK' && <SpectatorRoundBreak room={room} />}
-      {room.phase === 'RESULT' && <SpectatorResult room={room} />}
+      {room.phase === 'ROUND_BREAK' && !standings && <SpectatorRoundBreak room={room} />}
     </>
   )
 }
@@ -208,24 +222,5 @@ function SpectatorRoundBreak({ room }: { room: RoomView }) {
         </p>
       )}
     </>
-  )
-}
-
-// The result shows the evening, not what the last round left behind.
-function SpectatorResult({ room }: { room: RoomView }) {
-  const match = room.match!
-  const winner = match.scores.find((score) => score.team === match.winner)
-  return (
-    <section
-      aria-label="Ergebnis"
-      className="flex flex-1 flex-col items-center justify-center gap-6 text-center lg:min-h-0 lg:gap-10"
-    >
-      <h1 className="font-display text-5xl tracking-wide text-gold uppercase lg:text-9xl">
-        {winner ? `${winner.name} gewinnt` : 'Unentschieden'}
-      </h1>
-      <p className="text-xl lg:text-5xl">
-        Endstand: {match.scores.map((score) => `${score.name} ${score.points}`).join(' · ')}
-      </p>
-    </section>
   )
 }

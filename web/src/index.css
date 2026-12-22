@@ -1857,11 +1857,13 @@
 /* Names and badges of both teams take the same room, so that figures and desks of both sides stand
    on one line (issue 208), whether or not a figure wears a badge. */
 @media (width >= theme(--breakpoint-lg)) {
-  :is(.studio-round, .own-studio-side) [data-size='tv'] .podium-seat-front {
+  :is(.studio-round, .own-studio-side, .platform, .ceremony-place)
+    [data-size='tv']
+    .podium-seat-front {
     min-height: 3.375rem;
   }
 
-  :is(.studio-round, .own-studio-side) [data-size='tv'] > ul {
+  :is(.studio-round, .own-studio-side, .platform, .ceremony-place) [data-size='tv'] > ul {
     padding-bottom: 0.75rem;
   }
 
@@ -1873,12 +1875,19 @@
 
 /* Four figures of a large team share the narrow place beside the wall: their names get smaller
    before they break. */
-.own-studio-side [data-size='tv'] > ul:has(> :nth-child(5)) [data-testid='nickname'] {
+:is(.own-studio-side, .own-studio .platform)
+  [data-size='tv']
+  > ul:has(> :nth-child(5))
+  [data-testid='nickname'] {
   padding-inline: 0.125rem;
   font-size: 0.75rem;
 }
 
-.own-studio-side [data-size='tv'] > ul:has(> :nth-child(5)) [data-testid='nickname'] + span {
+:is(.own-studio-side, .own-studio .platform)
+  [data-size='tv']
+  > ul:has(> :nth-child(5))
+  [data-testid='nickname']
+  + span {
   flex-wrap: nowrap;
   font-size: 0.75rem;
 }
@@ -2486,6 +2495,286 @@
 
 .own-studio-teams .speaking-host-figure {
   width: 4rem;
+}
+
+/* Between two games (issue 216): each team on a platform that rises as high as its points. */
+.standings {
+  display: grid;
+  min-height: 0;
+  flex: 1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: auto minmax(14rem, 1fr);
+  gap: 0.75rem;
+}
+
+.standings-middle {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  grid-column: 1 / -1;
+  grid-row: 1;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.standings-wall,
+.ceremony-wall {
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  text-align: center;
+}
+
+:is(.standings-wall, .ceremony-wall) > .programme-corner {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--studio-pixel) * 4);
+  right: calc(var(--studio-pixel) * 4);
+}
+
+@media (width < theme(--breakpoint-md)) {
+  .standings-wall:has(> .programme-corner) {
+    padding-top: 3.5rem;
+  }
+}
+
+/* With or without a badge, the figures of both teams stand on one line (issue 208). */
+@media (width < theme(--breakpoint-lg)) {
+  :is(.platform, .ceremony-place) [data-size='tv'] .podium-seat-front {
+    min-height: 2.75rem;
+  }
+}
+
+.standings-game,
+.ceremony-winner {
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: 2rem;
+  line-height: 1.1;
+  letter-spacing: 0.05em;
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
+}
+
+.platform {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.platform > section {
+  flex: none;
+}
+
+/* Boards in the colour of the team between two rows of bulbs. */
+.platform-base {
+  flex: 0 1 calc(var(--rise) * 38%);
+  margin-inline: 3%;
+  border-inline: calc(var(--studio-pixel) * 2) dotted var(--gold);
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 calc(var(--studio-pixel) * 9),
+      var(--ink) calc(var(--studio-pixel) * 9) calc(var(--studio-pixel) * 10)
+    ),
+    var(--team-plate);
+}
+
+/* The end of the evening: the winners in the middle on a golden stage. */
+.ceremony {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.ceremony-crest {
+  display: none;
+}
+
+.ceremony-result {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.ceremony-place {
+  min-width: 0;
+}
+
+.ceremony-place[data-won='true'] {
+  order: -1;
+}
+
+.ceremony-wall {
+  order: -2;
+}
+
+.ceremony-stage {
+  height: 1.5rem;
+  border-top: calc(var(--studio-pixel) * 2) solid var(--gold);
+  background: color-mix(in srgb, var(--gold) 62%, black);
+}
+
+:is(.standings, .ceremony) .speaking-host {
+  display: none;
+}
+
+/* After a tie both teams share the width of a phone. */
+.ceremony:not([data-winner]) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: 1fr auto;
+}
+
+.ceremony:not([data-winner]) .ceremony-wall {
+  grid-column: 1 / -1;
+}
+
+.ceremony:not([data-winner]) .ceremony-place {
+  align-self: end;
+}
+
+@media (width >= theme(--breakpoint-md)) {
+  .standings {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .standings-middle {
+    grid-area: 1 / 2;
+  }
+
+  .platform {
+    grid-area: 1 / 1;
+  }
+
+  .platform[data-team='BLUE'] {
+    grid-area: 1 / 3;
+  }
+
+  .ceremony,
+  .ceremony:not([data-winner]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    column-gap: 2rem;
+  }
+
+  .ceremony .ceremony-place .podium-desk {
+    flex-wrap: nowrap;
+  }
+
+  .ceremony-wall {
+    flex-direction: row;
+    justify-content: space-evenly;
+    grid-area: 1 / 1 / auto / -1;
+  }
+
+  .ceremony-crest {
+    display: block;
+    height: min(11rem, 22vh);
+  }
+
+  .ceremony-place,
+  .ceremony .speaking-host {
+    align-self: end;
+    grid-row: 2;
+  }
+
+  .ceremony-place[data-team='RED'] {
+    grid-column: 1;
+  }
+
+  .ceremony-place[data-team='BLUE'] {
+    grid-column: 3;
+  }
+
+  .ceremony-place[data-won='true'],
+  .ceremony .speaking-host {
+    grid-column: 2;
+  }
+
+  .ceremony[data-winner='RED'] .speaking-host {
+    grid-column: 1;
+  }
+
+  .ceremony[data-winner='BLUE'] .speaking-host {
+    grid-column: 3;
+  }
+
+  .ceremony-stage {
+    height: max(2.5rem, 7vh);
+  }
+
+  /* The points of the winners stand larger than those of the other team. */
+  .ceremony .ceremony-place .podium-desk .podium-score {
+    --score-size: max(2.5rem, var(--studio-pixel) * 14);
+  }
+
+  .ceremony .ceremony-place[data-won='true'] .podium-desk .podium-score {
+    --score-size: max(3.5rem, var(--studio-pixel) * 24);
+  }
+
+  :is(.standings, .ceremony) .speaking-host {
+    display: flex;
+  }
+
+  :is(.standings, .ceremony) .speaking-host-figure {
+    width: max(4rem, var(--studio-pixel) * 32);
+  }
+
+  .standings-game,
+  .ceremony-winner {
+    font-size: clamp(2rem, 4vw, 5rem);
+  }
+}
+
+@media (width >= theme(--breakpoint-lg)) {
+  .spectator-view .ceremony-score {
+    font-size: clamp(1.5rem, 2.5vw, 3rem);
+  }
+
+  .spectator-view .ceremony-winner {
+    font-size: clamp(3rem, 6vw, 7rem);
+  }
+
+  .spectator-view :is(.standings, .ceremony) :is(.speaking-host-bubble, .studio-wall-round) {
+    font-size: max(1.25rem, var(--studio-pixel) * 8);
+  }
+
+  .spectator-view .ceremony {
+    --desk-name: calc(var(--studio-pixel) * 6.4);
+  }
+}
+
+/* The logo and the room code hang beside the wall and above the platforms. */
+@media (width >= 100rem) {
+  .spectator-view .platform {
+    padding-top: 5.5rem;
+  }
+
+  .spectator-view .ceremony-wall {
+    width: 66%;
+    margin-inline: auto;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .platform-base {
+    animation: platform-rise 1600ms steps(16, end) 300ms backwards;
+  }
+}
+
+@keyframes platform-rise {
+  from {
+    flex-basis: 0;
+  }
 }
 
 .room-invitation {

@@ -1,8 +1,10 @@
 import type { ReactNode } from 'react'
-import { outcomeFor, useAvatarMood } from '@/avatar/moods'
+import { useAvatarMood } from '@/avatar/moods'
 import { announcedIn } from '@/components/AnnouncementCard'
 import { Logo } from '@/components/Logo'
+import { Ceremony } from '@/components/stage/Ceremony'
 import { ScoreSign } from '@/components/stage/ScoreSign'
+import { Standings } from '@/components/stage/Standings'
 import { StudioAnnouncement } from '@/components/stage/StudioAnnouncement'
 import { TeamPodium } from '@/components/stage/TeamPodium'
 import type { RoomView, RoundView, Team, TeamView } from '@/generated/messages'
@@ -12,25 +14,26 @@ import { cn } from '@/lib/utils'
 import { HostFigure } from '@/looks/host/HostFigure'
 import { ROUND_TYPE_BLOCKS } from '@/rounds/roundTypes'
 
-const PLACES: Record<Team, string> = { RED: 'lg:col-start-1', BLUE: 'lg:col-start-3' }
-
 /** The television from the first round on; the lobby is a stage of its own, StudioLobby. */
-export function SpectatorStage({ room, children }: { room: RoomView; children: ReactNode }) {
+export function SpectatorStage({
+  room,
+  standings = false,
+  children,
+}: {
+  room: RoomView
+  standings?: boolean
+  children: ReactNode
+}) {
   const match = room.match!
-  const podiums = room.teams.map((team) => (
-    <div
-      key={team.id}
-      className={cn('flex min-w-0 flex-col justify-end lg:row-start-1 lg:min-h-0', PLACES[team.id])}
-    >
-      <TeamPodium
-        team={team}
-        size="tv"
-        score={match.scores.find((score) => score.team === team.id)}
-        winner={match.winner === team.id}
-        outcome={room.phase === 'RESULT' ? outcomeFor(match.winner, team.id) : undefined}
-      />
-    </div>
-  ))
+  if (room.phase === 'ROUND_BREAK' && standings) {
+    return (
+      <>
+        <BroadcastBar code={room.code} besideTheWall />
+        {children}
+        <Standings room={room} />
+      </>
+    )
+  }
   // Before a known game the teams stand at their desks below its card. While they are greeted, or
   // while the wheel or a surprise keeps the game open, the guests sit in the talk show corner of the studio behind, so only their
   // scores stand in front, on plates at the top, and the card and the host have the bottom.
@@ -72,22 +75,12 @@ export function SpectatorStage({ room, children }: { room: RoomView; children: R
       </StudioRound>
     )
   }
+  // The result shows the evening, not what the last round left behind.
   return (
     <>
-      <BroadcastBar code={room.code} />
-      {/* The podiums share the columns of the frame, so the middle lies between them without
-          lying inside the score. */}
-      <div className="grid flex-1 gap-4 lg:min-h-0 lg:grid-cols-[minmax(0,22%)_minmax(0,1fr)_minmax(0,22%)] lg:gap-8">
-        <section
-          aria-label="Punktestand"
-          className="grid grid-cols-2 gap-4 lg:col-span-full lg:row-start-1 lg:grid-cols-subgrid"
-        >
-          {podiums}
-        </section>
-        <div className="relative flex min-w-0 flex-col gap-4 lg:col-start-2 lg:row-start-1 lg:min-h-0 lg:gap-4">
-          {children}
-        </div>
-      </div>
+      <BroadcastBar code={room.code} besideTheWall />
+      {children}
+      <Ceremony room={room} />
     </>
   )
 }

@@ -526,6 +526,35 @@ describe('SpectatorPage', () => {
     )
   })
 
+  it('stands the teams on platforms as high as their points right after a game, then announces the next one', () => {
+    const { rerender } = render(
+      <SpectatorPage room={roundBreakSeenByAScreen} serverClockOffset={0} standings />,
+    )
+
+    const platforms = screen.getAllByTestId('platform')
+    expect(platforms.map((platform) => platform.style.getPropertyValue('--rise'))).toEqual([
+      '1',
+      '0',
+    ])
+    expect(screen.getByRole('region', { name: 'Als Nächstes' })).toHaveTextContent('Testrunde')
+    expect(screen.queryByRole('list', { name: 'So geht’s' })).toBeNull()
+
+    rerender(<SpectatorPage room={roundBreakSeenByAScreen} serverClockOffset={0} />)
+    expect(screen.queryByTestId('platform')).toBeNull()
+    expect(screen.getByRole('list', { name: 'So geht’s' })).toBeInTheDocument()
+  })
+
+  it('shows on the standings that the wheel picks the next game', () => {
+    const open = {
+      ...roundBreakSeenByAScreen,
+      match: { ...roundBreakSeenByAScreen.match!, upcoming: null },
+    }
+    render(<SpectatorPage room={open} serverClockOffset={0} standings />)
+
+    expect(screen.getAllByRole('region', { name: 'Als Nächstes' })).toHaveLength(1)
+    expect(screen.getByText('Das Glücksrad entscheidet')).toBeInTheDocument()
+  })
+
   it('shows the result of the evening with the winner and the final score, without leftovers of the last round', () => {
     render(
       <SpectatorPage

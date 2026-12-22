@@ -7,7 +7,7 @@ import { Stage } from '@/components/Stage'
 import { LitPanel } from '@/components/LitPanel'
 import { TeamPodium } from '@/components/stage/TeamPodium'
 import { Button } from '@/components/ui/button'
-import type { RoomView, Team } from '@/generated/messages'
+import type { RoomView, Team, TeamView } from '@/generated/messages'
 import { invitationLink } from '@/lib/invitation'
 import { useWideScreen } from '@/lib/useWideScreen'
 import { ownTeamIn, viewerIn } from '@/lib/viewer'
@@ -36,6 +36,19 @@ export function LobbyPage({
   const otherTeams = room.teams.filter((team) => team !== ownTeam)
   // Beside the own team on a big screen the other teams have the same room, so they stand as big.
   const wide = useWideScreen()
+
+  // On a big screen the desks of both teams stand on one line with the room code, so changing the
+  // team moves to the other buttons (issue 208).
+  const changeTo = (team: TeamView) => (
+    <Button
+      key={team.id}
+      variant="secondary"
+      className="h-auto min-h-10 px-2 py-2 whitespace-normal"
+      onClick={() => onChangeTeam(team.id)}
+    >
+      Zu {team.name} wechseln
+    </Button>
+  )
 
   return (
     <Stage>
@@ -66,26 +79,21 @@ export function LobbyPage({
           {otherTeams.map((team) => (
             <div key={team.id} className="flex flex-col gap-3">
               <TeamPodium team={team} size={wide ? 'hero' : 'compact'} />
-              <Button
-                variant="secondary"
-                className="h-auto min-h-10 px-2 py-2 whitespace-normal"
-                onClick={() => onChangeTeam(team.id)}
-              >
-                Zu {team.name} wechseln
-              </Button>
+              {!wide && changeTo(team)}
             </div>
           ))}
         </div>
-        <div className="contents md:col-span-2 md:col-start-1 md:row-start-3 md:block">
+        <div className="contents md:col-span-2 md:col-start-1 md:row-start-3 md:grid">
           <Playlist room={room} />
         </div>
-        <div className="contents md:col-start-3 md:row-start-3 md:flex md:flex-col md:gap-4">
+        <div className="contents md:col-start-3 md:row-start-3 md:flex md:flex-col md:gap-3">
+          {wide && otherTeams.map(changeTo)}
           {viewerIsAdmin && (
             <RoomSettingsMenu room={room} controls={settingsControls} problem={problem} />
           )}
           {viewerIsAdmin && <Button onClick={onStartMatch}>Abend starten</Button>}
           {problem && <Problem>{problem}</Problem>}
-          <Button variant="secondary" className="mt-auto md:mt-0" onClick={onLeave}>
+          <Button variant="secondary" className="mt-auto" onClick={onLeave}>
             Raum verlassen
           </Button>
         </div>

@@ -52,7 +52,8 @@ export function FooterBar({ start, end }: FooterBarProps) {
           !start && 'max-md:hidden',
         )}
       >
-        <div className="flex w-full flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-2 md:px-8 md:py-3">
+        {/* The bar spans the window, its content the same width as the page above it (issue 208). */}
+        <div className="mx-auto flex w-full max-w-md flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-2 md:max-w-7xl md:px-8 md:py-3">
           {start && <div className="flex flex-wrap items-center gap-2 md:gap-3">{start}</div>}
           {end && <div className="ml-auto hidden items-center gap-4 md:flex">{end}</div>}
         </div>

@@ -24,7 +24,7 @@ export function MusicQuizSpectatorView({ content }: SpectatorViewProps) {
   }
   const reveal = view.reveal
   return (
-    <div className="relative flex h-full w-full flex-col gap-[2cqmin] overflow-hidden p-[2.5cqmin]">
+    <div className="relative flex h-full w-full flex-col gap-[2cqmin] overflow-hidden p-[2cqmin]">
       <div className="flex shrink-0 flex-wrap items-baseline justify-between gap-x-[3cqmin]">
         <p className="text-round-detail font-semibold tracking-[0.2em] text-muted-foreground uppercase">
           Lied {view.songNumber} von {view.songCount}
@@ -38,10 +38,10 @@ export function MusicQuizSpectatorView({ content }: SpectatorViewProps) {
       {reveal ? (
         <section
           aria-label="Auflösung"
-          className="grid min-h-0 flex-1 grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-center gap-[4cqmin]"
+          className="grid min-h-0 flex-1 grid-cols-[minmax(0,2fr)_minmax(0,3fr)] content-center gap-[4cqmin]"
         >
-          <Cover reveal={reveal} className="max-h-full w-full self-center" />
-          <div className="panel flex min-w-0 flex-col gap-[1.5cqmin] rounded-[2cqmin] p-[3cqmin]">
+          <Cover reveal={reveal} className="max-h-full w-full self-start" />
+          <div className="panel flex min-w-0 flex-col justify-center gap-[1.5cqmin] rounded-[2cqmin] p-[3cqmin]">
             <h2 className="font-display text-[8cqmin] leading-[1.05] wrap-anywhere text-gold">
               {reveal.title}
             </h2>
@@ -59,7 +59,7 @@ export function MusicQuizSpectatorView({ content }: SpectatorViewProps) {
           </div>
         </section>
       ) : (
-        <div className="panel m-auto flex min-h-0 w-[80cqw] flex-col items-center justify-center gap-[2.5cqmin] rounded-[2cqmin] p-[3cqmin]">
+        <div className="panel my-auto flex min-h-0 w-full flex-col items-center justify-center gap-[2.5cqmin] rounded-[2cqmin] p-[3cqmin]">
           <Equalizer active={view.phase === 'playing'} className="h-[28cqh] w-[70cqw]" />
           <p
             className={cn(

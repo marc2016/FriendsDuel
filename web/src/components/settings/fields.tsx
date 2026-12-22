@@ -40,7 +40,7 @@ export function SettingsGroups({ children }: { children: ReactNode }) {
     (group) => [group, settings.filter((setting) => groupOf(setting) === group)] as const,
   ).filter(([, members]) => members.length > 0)
   return (
-    <div className="grid gap-4 lg:grid-cols-2">
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
       {groups.map(([group, members]) => (
         <section
           key={group}
@@ -70,7 +70,8 @@ function SettingRow({ id, label, hint, children }: RowProps) {
         <Label htmlFor={id}>{label}</Label>
         {hint && <span className="text-xs text-muted-foreground">{hint}</span>}
       </div>
-      {children}
+      {/* Every control ends at the right edge, also where it wraps below its label. */}
+      <div className="ml-auto max-w-full">{children}</div>
     </div>
   )
 }
@@ -159,7 +160,7 @@ export function SelectSetting({ id, label, hint, value, onChange, children }: Se
         id={id}
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="w-auto max-w-full min-w-40 rounded-none border-4 bg-(--ink)"
+        className="w-80 max-w-full rounded-none border-4 bg-(--ink)"
       >
         {children}
       </NativeSelect>

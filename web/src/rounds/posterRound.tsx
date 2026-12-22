@@ -357,7 +357,7 @@ function PosterRoundPhoneView({ content, allowedActions, act }: PhoneViewProps) 
 function PosterRoundSpectatorView({ content }: SpectatorViewProps) {
   const poster = content as PosterRoundView
   return (
-    <div className="relative flex h-full w-full flex-col gap-[1.6cqmin] overflow-hidden [container-type:size]">
+    <div className="relative flex h-full w-full flex-col gap-[1.6cqmin] overflow-hidden px-[2cqmin] [container-type:size]">
       {poster.phase === 'unavailable' && (
         <p className="m-auto text-center font-display text-[4cqw] tracking-wide uppercase">
           {UNAVAILABLE_NOTICE}

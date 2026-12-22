@@ -82,8 +82,9 @@ export function MatchPage({
   return (
     <Stage>
       {/* From md on, every screen but a phone: the game on the left, score, turn, input and own team on the
-          right, so that a whole round fits without scrolling (#98). */}
-      <main className="mx-auto flex min-h-[calc(100dvh-var(--footer-height,0px))] w-full max-w-md flex-col gap-4 px-4 py-4 md:grid md:min-h-0 md:max-w-7xl md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:content-start md:gap-x-12 md:gap-y-3 md:px-8 md:py-4">
+          right, so that a whole round fits without scrolling (#98). The own team stands at the
+          bottom of the window in every game, whatever is above it (issue 208). */}
+      <main className="mx-auto flex min-h-[calc(100dvh-var(--footer-height,0px))] w-full max-w-md flex-col gap-4 px-4 py-4 md:grid md:max-w-7xl md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:grid-rows-[auto_auto_auto_auto_1fr] md:gap-x-12 md:gap-y-3 md:px-8 md:py-4">
         <LitPanel className="match-scores p-3 md:col-start-2 md:row-start-1">
           <Scoreboard scores={match.scores} />
         </LitPanel>
@@ -113,7 +114,7 @@ export function MatchPage({
         <section
           aria-label="Runde"
           className={cn(
-            'match-round flex flex-1 flex-col justify-center md:col-start-1 md:row-span-5 md:justify-start',
+            'match-round flex flex-1 flex-col justify-center md:col-start-1 md:row-end-6 md:justify-start',
             match.pause ? 'md:row-start-3' : 'md:row-start-2',
           )}
         >
@@ -142,7 +143,7 @@ export function MatchPage({
             <Problem>{platformProblem}</Problem>
           </div>
         )}
-        <div className="match-team relative md:col-start-2 md:row-start-5">
+        <div className="match-team relative md:sticky md:bottom-[calc(var(--footer-height,0px)+1rem)] md:col-start-2 md:row-start-5 md:self-end">
           <RoundStartBand />
           <TeamPodium team={ownTeam} size={wide ? 'match' : 'compact'} spotlit={spotlitIn(room)} />
         </div>

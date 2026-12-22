@@ -351,10 +351,15 @@ for (const look of LOOKS) {
           await expectTextContrastOfAtLeast4_5(page)
         }
         if (phase === 'Lobby' || phase === 'Umfragebrett mit Antwort') {
+          // High enough for a whole section: axe cannot judge a text that the end of the scrolling
+          // pane cuts in half.
+          const size = anna.viewportSize()!
+          await anna.setViewportSize({ width: size.width, height: 3000 })
           await inEverySectionOfTheRoomMenu(anna, async () => {
             await settled(anna)
             await expectTextContrastOfAtLeast4_5(anna)
           })
+          await anna.setViewportSize(size)
         }
       })
     })

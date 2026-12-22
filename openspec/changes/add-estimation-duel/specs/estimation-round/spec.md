@@ -163,19 +163,18 @@ Das System SHALL bei der Auflösung die Schätzung mit dem geringsten Abstand zu
 - **AND** die Auflösung zeigt Carlas Schätzung als Volltreffer
 
 ### Requirement: Auflösung einer Frage
-Das System SHALL bei der Auflösung allen Teilnehmern gleichzeitig alle Schätzungen mit Namen und Team, die richtige Zahl mit Einheit, Quelle und Stand, den Abstand jeder Schätzung in Prozent der richtigen Zahl und die Gewinner der Frage zeigen. Nach 12 Sekunden SHALL die nächste Frage beginnen, nach der letzten Frage SHALL die Runde enden.
+Das System SHALL bei der Auflösung allen Teilnehmern gleichzeitig alle Schätzungen mit Namen und Team, die richtige Zahl mit Einheit, Quelle und Stand, den Abstand jeder Schätzung und die Gewinner der Frage zeigen. Die Zuschaueransicht nennt den Abstand in Prozent der richtigen Zahl, die eigene Ansicht eines Spielers als Zahl. Nach 12 Sekunden SHALL die nächste Frage beginnen, nach der letzten Frage SHALL die Runde enden.
 
 #### Scenario: Was die Auflösung zeigt
 - **GIVEN** bei der Hamburg-Frage haben Anna 800, Ben 3.000, Carla 1.500 und Dirk 2.200 geschätzt
 - **WHEN** die Frage aufgelöst wird
 - **THEN** sehen alle Teilnehmer die vier Schätzungen mit Namen auf einem Zahlenstrahl und die richtige Zahl „2.500 Brücken“ mit ihrer Quelle
-- **AND** Dirks Schätzung ist als nächste markiert, mit „12 % daneben“
-- **AND** Annas Schätzung steht mit „68 % daneben“
+- **AND** Dirks Schätzung ist als nächste markiert, auf der Zuschaueransicht mit „12 % daneben“, auf den Geräten der Spieler mit „300 daneben“
 
 #### Scenario: Prozent bei der richtigen Zahl 0
 - **GIVEN** eine Frage hat die richtige Zahl 0, und Ben hat 3 geschätzt
 - **WHEN** die Frage aufgelöst wird
-- **THEN** zeigt die Auflösung Bens Abstand als „3 daneben“ statt in Prozent
+- **THEN** zeigt auch die Zuschaueransicht Bens Abstand als „3 daneben“ statt in Prozent
 
 #### Scenario: Weiter zur nächsten Frage
 - **GIVEN** die erste von 3 Fragen wird aufgelöst
@@ -202,7 +201,7 @@ Das System MUST die Schätzung eines Spielers vor der Auflösung keinem anderen 
 - **THEN** sieht sie ihre Schätzung 800
 
 ### Requirement: Sichten in beiden Spielmodi
-Das System SHALL die Runde ohne gemeinsamen Bildschirm spielbar machen: Jedes Handy SHALL Frage, Einheit, Nummer der Frage, wer schon geschätzt hat, die eigene Eingabe und die vollständige Auflösung zeigen. Eine Zuschaueransicht SHALL dasselbe Spielgeschehen groß und ohne Eingabe zeigen, mit dem Zahlenstrahl der Auflösung als Mittelpunkt.
+Das System SHALL die Runde ohne gemeinsamen Bildschirm spielbar machen: Jedes Handy SHALL Frage, Einheit, Nummer der Frage, wer schon geschätzt hat, die eigene Eingabe und die vollständige Auflösung zeigen. Frage, Zeit und Eingabe SHALL dort zusammen in einem Kasten stehen, darunter die Figuren groß mit einer Blase, die zeigt, wer schon geschätzt hat: auf großen Bildschirmen beide Teams, auf dem Handy das eigene Team und für das andere, wie viele fertig sind. In der Auflösung SHALL jede Figur auf dem Zahlenstrahl bei ihrer Schätzung stehen, ohne eine andere zu verdecken, darunter eine Rangliste aller Schätzungen. Eine Zuschaueransicht SHALL dasselbe Spielgeschehen groß und ohne Eingabe zeigen, mit dem Zahlenstrahl der Auflösung als Mittelpunkt.
 
 #### Scenario: Handy während der Schätzzeit
 - **GIVEN** die zweite von 5 Fragen läuft, und Anna hat noch nicht geschätzt
@@ -223,10 +222,10 @@ Das System SHALL die Runde ohne gemeinsamen Bildschirm spielbar machen: Jedes Ha
 #### Scenario: Neu geladen
 - **GIVEN** bei der Hamburg-Frage haben Anna und Carla geschätzt, und die Zeit läuft noch
 - **WHEN** Anna ihr Handy neu lädt
-- **THEN** sieht sie dieselbe Frage, ihre Schätzung und dass Anna und Carla geschätzt haben
+- **THEN** sieht sie dieselbe Frage, ihre Schätzung und dass sie selbst und ein Spieler von Team Blau geschätzt haben
 
 ### Requirement: Punkte der Runde
-Das System SHALL je Team die Punkte und Boni aller Fragen der Runde zusammenzählen und am Ende der Runde als Punkte der Runde an den Abend geben, wo sie mit dem Multiplikator des Eintrags gutgeschrieben werden. Während der Runde SHALL die Sicht der Runde die bisherigen Punkte beider Teams in dieser Runde zeigen.
+Das System SHALL je Team die Punkte und Boni aller Fragen der Runde zusammenzählen und am Ende der Runde als Punkte der Runde an den Abend geben, wo sie mit dem Multiplikator des Eintrags gutgeschrieben werden. In jeder Auflösung SHALL die Sicht des Spielers die bisherigen Punkte beider Teams in dieser Runde zeigen.
 
 #### Scenario: Summe der Fragen
 - **GIVEN** eine Runde mit Standardeinstellungen, 3 Fragen und Multiplikator 2, beide Teams stehen bei 0 Punkten
@@ -237,7 +236,7 @@ Das System SHALL je Team die Punkte und Boni aller Fragen der Runde zusammenzäh
 - **GIVEN** eine Runde mit 3 Fragen läuft, und Team Rot hat die erste Frage gewonnen
 - **WHEN** die zweite Frage beginnt
 - **THEN** zeigt der Punktestand des Abends noch den Stand vor der Runde
-- **AND** die Sicht der Runde zeigt Team Rot mit 10 Punkten in dieser Runde
+- **AND** die Auflösung der zweiten Frage nennt für Team Rot die 10 Punkte aus der ersten mit
 
 ### Requirement: Schätzduell im Ablauf des Abends
 Das System SHALL das Schätzduell den Regeln des Abends unterwerfen: Im angehaltenen Spiel SHALL niemand schätzen, und weder Schätzzeit noch Auflösung laufen weiter. Wer während der Runde dazukommt, SHALL ab der nächsten Runde mitspielen. Wird ein Spieler entfernt, SHALL seine Schätzung der laufenden Frage nicht mehr zählen, und die Runde SHALL nicht mehr auf ihn warten.

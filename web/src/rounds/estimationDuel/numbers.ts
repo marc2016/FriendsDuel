@@ -13,6 +13,12 @@ export function shownNumber(value: number, unit?: string | null) {
   return unit === 'Jahr' ? String(value) : groupDigits(String(value))
 }
 
+/** The number with its unit behind it; a year needs none. */
+export function withUnit(value: number, unit: string | null) {
+  const number = shownNumber(value, unit)
+  return unit && unit !== 'Jahr' ? `${number} ${unit}` : number
+}
+
 /** How far an estimate was off: in percent, or as a number when the right number is 0. */
 export function offBy(distance: number, percent: number | null, unit?: string | null) {
   if (distance === 0) {

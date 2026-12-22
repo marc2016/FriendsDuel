@@ -1,6 +1,12 @@
 import { render, screen, within } from '@testing-library/react'
 import { ShowMomentsContext, type NumberedShowMoment } from '@/connection/showMoments'
-import type { EstimationDuelEffectUnion, EstimationDuelView } from '@/generated/messages'
+import type {
+  EstimationDuelEffectUnion,
+  EstimationDuelView,
+  PlayerView,
+  TeamView,
+} from '@/generated/messages'
+import { ANY_AVATAR } from '@/test/rooms'
 import { estimationDuel } from './estimationDuel'
 import { HAMBURG, HAMBURG_REVEALED } from './fixtures'
 
@@ -8,9 +14,40 @@ function effect(content: EstimationDuelEffectUnion, id = 1): NumberedShowMoment 
   return { id, moment: { type: 'roundEffect', roundType: 'estimationDuel', effect: content } }
 }
 
-function renderPhone(content: EstimationDuelView) {
+const player = (nickname: string, self = false): PlayerView => ({
+  nickname,
+  self,
+  admin: false,
+  bot: null,
+  connected: true,
+  avatar: ANY_AVATAR,
+})
+
+function teamsSeenBy(self?: string): TeamView[] {
+  return [
+    {
+      id: 'RED',
+      name: 'Rot',
+      players: ['Anna', 'Ben'].map((nickname) => player(nickname, nickname === self)),
+    },
+    {
+      id: 'BLUE',
+      name: 'Blau',
+      players: ['Carla', 'Dirk'].map((nickname) => player(nickname, nickname === self)),
+    },
+  ]
+}
+
+function renderPhone(content: EstimationDuelView, self = 'Anna') {
   return render(
-    <estimationDuel.PhoneView content={content} allowedActions={['ANSWER']} act={vi.fn()} />,
+    <estimationDuel.PhoneView
+      content={content}
+      allowedActions={['ANSWER']}
+      act={vi.fn()}
+      teams={teamsSeenBy(self)}
+      timer={<p>Noch 20 s</p>}
+      input={<p>Eingabefeld</p>}
+    />,
   )
 }
 
@@ -23,63 +60,81 @@ function renderTv(content: EstimationDuelView, moments: NumberedShowMoment[] = [
 }
 
 describe('the estimation duel on the phone', () => {
-  it('shows the question, its number, the unit and who has estimated', () => {
+  it('shows the question with the time and the input, without a second list of the players', () => {
     renderPhone(HAMBURG)
 
     expect(screen.getByRole('heading', { name: 'Wie viele Brücken hat Hamburg?' })).toBeVisible()
-    expect(screen.getByText('Frage 2 von 5 · Einheit: Brücken')).toBeVisible()
-    const players = within(screen.getByRole('list', { name: 'Spieler' })).getAllByRole('listitem')
-    expect(players.map((player) => player.textContent)).toEqual([
-      'Anna✓ hat geschätzt',
-      'Ben',
-      'Carla✓ hat geschätzt',
-      'Dirk',
-    ])
-    expect(screen.getByText('Punkte dieser Runde: Rot 10 · Blau 0')).toBeVisible()
+    expect(screen.getByText('Noch 20 s')).toBeVisible()
+    expect(screen.getByText('Eingabefeld')).toBeVisible()
+    expect(screen.queryByRole('list', { name: 'Spieler' })).not.toBeInTheDocument()
+    expect(screen.queryByText(/Warten auf/)).not.toBeInTheDocument()
   })
 
-  it('shows the own estimate after sending it', () => {
+  it('shows the own estimate and who is still missing after sending it', () => {
     renderPhone({ ...HAMBURG, ownEstimate: 2400000 })
 
-    expect(screen.getByText('Deine Schätzung: 2.400.000 Brücken')).toBeVisible()
+    expect(screen.getByText(/^Deine Schätzung:/).parentElement).toHaveTextContent(
+      'Deine Schätzung: 2.400.000 Brücken',
+    )
+    expect(screen.getByText('Warten auf Ben und Dirk')).toBeVisible()
   })
 
-  it('shows the whole reveal: number line, list with percent, right number, winners and source', () => {
+  it('counts the missing players once there are many', () => {
+    const many = ['Eva', 'Fritz', 'Gina', 'Hans', 'Ida']
+    renderPhone({
+      ...HAMBURG,
+      players: many.map((nickname) => ({ nickname, team: 'RED' })),
+      estimated: [],
+      ownEstimate: 1,
+    })
+
+    expect(screen.getByText('Warten auf 5 Spieler')).toBeVisible()
+  })
+
+  it('shows the whole reveal: figures on the number line, ranked list, right number, winners and source', () => {
     renderPhone(HAMBURG_REVEALED)
 
-    expect(screen.getByRole('figure', { name: 'Zahlenstrahl' })).toBeInTheDocument()
+    const line = within(screen.getByRole('figure', { name: 'Zahlenstrahl' }))
+    expect(line.getByText('Richtig:').parentElement).toHaveTextContent('Richtig: 2.500 Brücken')
+    const figures = line.getAllByRole('img').map((figure) => figure.getAttribute('aria-label'))
+    expect(figures).toEqual(['Dirk', 'Ben', 'Carla', 'Anna'])
     const list = within(screen.getByRole('list', { name: 'Schätzungen' })).getAllByRole('listitem')
-    expect(list[0]).toHaveTextContent('Dirk')
-    expect(list[0]).toHaveTextContent('12 % daneben')
-    expect(list[0]).toHaveTextContent('Am nächsten')
-    expect(list[3]).toHaveTextContent('Anna')
-    expect(list[3]).toHaveTextContent('68 % daneben')
-    expect(screen.getByText(/^Richtig:/)).toHaveTextContent('Richtig: 2.500 Brücken')
-    expect(screen.getByText(/Am nächsten: Team Blau/)).toBeVisible()
+    expect(list[0]).toHaveTextContent('1.DirkAm nächsten2.200300 daneben')
+    expect(list[3]).toHaveTextContent('4.Anna (du)8001.700 daneben')
+    expect(screen.getByText('Dirk war am nächsten dran.')).toBeVisible()
+    expect(screen.getByText('10 Punkte für Blau')).toBeVisible()
+    expect(screen.getByText('Punkte dieser Runde: Rot 10 · Blau 10')).toBeVisible()
     expect(screen.getByText('Quelle: Freie und Hansestadt Hamburg (2024)')).toBeVisible()
   })
 
-  it('shows the distance as a number when the right number is 0', () => {
+  it('tells the player who was closest', () => {
+    renderPhone(HAMBURG_REVEALED, 'Dirk')
+
+    expect(screen.getByText('Du bist am nächsten dran!')).toBeVisible()
+  })
+
+  it('gives players who were equally far off the same rank', () => {
+    const estimates = HAMBURG_REVEALED.reveal!.estimates.map((estimate) =>
+      estimate.nickname === 'Ben' ? { ...estimate, distance: 300, closest: true } : estimate,
+    )
     renderPhone({
       ...HAMBURG_REVEALED,
-      reveal: {
-        ...HAMBURG_REVEALED.reveal!,
-        answer: 0,
-        estimates: [
-          {
-            nickname: 'Ben',
-            team: 'RED',
-            value: 3,
-            distance: 3,
-            percent: null,
-            closest: true,
-            bullseye: false,
-          },
-        ],
-      },
+      reveal: { ...HAMBURG_REVEALED.reveal!, estimates, winners: ['RED', 'BLUE'] },
     })
 
-    expect(screen.getByText('3 daneben')).toBeVisible()
+    const list = within(screen.getByRole('list', { name: 'Schätzungen' })).getAllByRole('listitem')
+    expect(list.map((entry) => entry.textContent!.slice(0, 2))).toEqual(['1.', '1.', '3.', '4.'])
+    expect(screen.getByText('Dirk und Ben waren am nächsten dran.')).toBeVisible()
+  })
+
+  it('still shows the right number when nobody estimated', () => {
+    renderPhone({
+      ...HAMBURG_REVEALED,
+      reveal: { ...HAMBURG_REVEALED.reveal!, estimates: [], winners: [], points: {} },
+    })
+
+    expect(screen.getByText('Niemand hat geschätzt.')).toBeVisible()
+    expect(screen.getByText('Richtig:')).toBeInTheDocument()
   })
 
   it('names a bullseye', () => {

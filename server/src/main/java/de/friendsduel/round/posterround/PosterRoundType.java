@@ -389,6 +389,13 @@ class PosterRoundType implements RoundType<PosterRoundSettings, PosterRound> {
   }
 
   @Override
+  public Optional<Instant> resultEndsAt(PosterRound state) {
+    return state instanceof Playing playing && playing.phase() instanceof Resolved resolved
+        ? Optional.of(resolved.timeLimit().end())
+        : Optional.empty();
+  }
+
+  @Override
   public Optional<Map<Team, Integer>> pointsOnceOver(PosterRound state) {
     return switch (state) {
       case Unavailable unavailable -> Optional.empty();

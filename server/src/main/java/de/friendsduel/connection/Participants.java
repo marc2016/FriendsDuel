@@ -213,6 +213,7 @@ class Participants {
         view.look(),
         view.order(),
         view.preview(),
+        view.advance(),
         view.playlist(),
         view.roundTypes(),
         view.match());

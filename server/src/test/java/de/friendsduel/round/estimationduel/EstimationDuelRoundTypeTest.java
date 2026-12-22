@@ -229,6 +229,19 @@ class EstimationDuelRoundTypeTest {
   }
 
   @Test
+  void theResultOfAQuestionEndsWithTheReveal() {
+    EstimationDuel round = hamburg();
+    round = estimated(round, "Anna", "800", 3);
+    round = estimated(round, "Ben", "3.000", 6);
+    round = estimated(round, "Carla", "1 500", 9);
+    assertThat(estimationDuel.resultEndsAt(round)).isEmpty();
+
+    RoundStep<EstimationDuel> step = estimationDuel.handle(round, acted("Dirk", "2200", 12));
+
+    assertThat(estimationDuel.resultEndsAt(step.state())).contains(ROUND_START.plusSeconds(24));
+  }
+
+  @Test
   void whenAllFourEstimateWithin12SecondsTheRevealBeginsRightAfterTheFourth() {
     EstimationDuel round = hamburg();
     round = estimated(round, "Anna", "800", 3);

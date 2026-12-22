@@ -103,7 +103,11 @@ export function MatchPage({
         </p>
         {match.pause && (
           <div className="match-pause md:col-start-1 md:row-start-2">
-            <PauseNotice pause={match.pause} teams={room.teams} />
+            <PauseNotice
+              pause={match.pause}
+              teams={room.teams}
+              onMoveOn={viewerIsAdmin ? interventions.onResume : undefined}
+            />
           </div>
         )}
         <section

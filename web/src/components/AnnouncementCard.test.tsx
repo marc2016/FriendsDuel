@@ -31,6 +31,7 @@ const room: RoomView = {
   look: 'pixel',
   order: 'FIXED',
   preview: 'SHOWN',
+  advance: 'AUTOMATIC',
   playlist: [{ roundType: 'testRound', settings: { points: 10 }, multiplier: 1, hidden: false }],
   roundTypes: [],
   teams: [

@@ -1,8 +1,8 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
-import type { RoomView } from '@/generated/messages'
+import type { RoomView, ShowAdvance } from '@/generated/messages'
 import { invitationLink } from '@/lib/invitation'
-import { NumberSetting } from './fields'
+import { NumberSetting, SwitchSetting } from './fields'
 import { SAVE_DELAY_MS } from './GamesSection'
 
 const MIN_PLAYERS = 2
@@ -10,6 +10,7 @@ const MAX_PLAYERS = 12
 
 export type RoomControls = {
   onSetMaxPlayers: (maxPlayers: number) => void
+  onSetShowAdvance: (advance: ShowAdvance) => void
   onCloseRoom: () => void
 }
 
@@ -46,6 +47,19 @@ export function RoomSection({ room, controls }: RoomSectionProps) {
           />
         </section>
       )}
+      <section aria-label="Ablauf der Show" className="panel flex flex-col gap-3 p-4">
+        <SwitchSetting
+          id="show-advance"
+          label="Automatisch weiter"
+          hint={
+            room.advance === 'AUTOMATIC'
+              ? 'Nach jeder Frage und nach der Begrüßung geht es von selbst weiter.'
+              : 'Nach jeder Frage und nach der Begrüßung wartet die Show, bis du „Weiter“ drückst.'
+          }
+          checked={room.advance === 'AUTOMATIC'}
+          onChange={(automatic) => controls.onSetShowAdvance(automatic ? 'AUTOMATIC' : 'MANUAL')}
+        />
+      </section>
       <CloseRoom code={room.code} onClose={controls.onCloseRoom} />
     </div>
   )

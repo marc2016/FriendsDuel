@@ -26,6 +26,7 @@ const lobby: RoomView = {
   look: 'pixel',
   order: 'FIXED',
   preview: 'SHOWN',
+  advance: 'AUTOMATIC',
   match: null,
   roundTypes: [TEST_ROUND],
   playlist: [

@@ -12,6 +12,7 @@ import de.friendsduel.round.RoundTypePresentation;
 import de.friendsduel.round.TimeLimit;
 import de.friendsduel.round.Viewer;
 import java.time.Duration;
+import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -95,6 +96,12 @@ final class TimeUpForPointsRound
   @Override
   public Optional<TimeLimit> timeLimit(State state) {
     return state.timeIsUp() ? Optional.empty() : Optional.of(state.timeLimit());
+  }
+
+  // The whole time limit counts as showing the result, so that a room can hold once it is up.
+  @Override
+  public Optional<Instant> resultEndsAt(State state) {
+    return timeLimit(state).map(TimeLimit::end);
   }
 
   @Override

@@ -4,6 +4,7 @@ import de.friendsduel.room.EveningOrder;
 import de.friendsduel.room.EveningPreview;
 import de.friendsduel.room.RoomLook;
 import de.friendsduel.room.RoomPhase;
+import de.friendsduel.room.ShowAdvance;
 import java.util.List;
 import org.jspecify.annotations.Nullable;
 
@@ -16,6 +17,7 @@ public record RoomView(
     RoomLook look,
     EveningOrder order,
     EveningPreview preview,
+    ShowAdvance advance,
     List<PlaylistEntryView> playlist,
     List<RoundTypeView> roundTypes,
     @Nullable MatchView match)

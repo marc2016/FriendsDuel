@@ -476,6 +476,13 @@ class UndercoverRoundType implements RoundType<UndercoverSettings, UndercoverRou
   }
 
   @Override
+  public Optional<Instant> resultEndsAt(UndercoverRound state) {
+    return state.phase() instanceof UndercoverPhase.Revealing revealing
+        ? Optional.of(revealing.timeLimit().end())
+        : Optional.empty();
+  }
+
+  @Override
   public Optional<Map<Team, Integer>> pointsOnceOver(UndercoverRound state) {
     return state.phase() instanceof Over ? Optional.of(state.roundPoints()) : Optional.empty();
   }

@@ -141,6 +141,7 @@ class EveningsTest {
         room.maxPlayers(),
         room.look(),
         room.order(),
-        room.preview());
+        room.preview(),
+        null);
   }
 }

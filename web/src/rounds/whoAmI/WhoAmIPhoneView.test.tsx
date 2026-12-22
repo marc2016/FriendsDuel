@@ -1,6 +1,7 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { WhoAmIView } from '@/generated/messages'
+import { whoAmI } from './whoAmI'
 import { WhoAmIPhoneView } from './WhoAmIPhoneView'
 
 const ANNA_AT_TURN: WhoAmIView = {
@@ -206,7 +207,7 @@ describe('WhoAmIPhoneView', () => {
     const vote = screen.getByRole('region', { name: 'Abstimmung' })
     expect(within(vote).getByText('Bin ich ein Mensch?')).toBeVisible()
     expect(within(vote).getByText('Begriff von Anna: Angela Merkel')).toBeVisible()
-    expect(textsIn(within(vote).getByRole('list', { name: 'Frageverlauf von Anna' }))).toEqual([
+    expect(textsIn(screen.getByRole('list', { name: 'Frageverlauf von Anna' }))).toEqual([
       'Bin ich eine echte Person? – Ja (3)',
       'gesprochene Frage – Nein (2)',
     ])
@@ -252,7 +253,7 @@ describe('WhoAmIPhoneView', () => {
 
     const vote = screen.getByRole('region', { name: 'Abstimmung' })
     expect(within(vote).getByText('Bin ich ein Mensch?')).toBeVisible()
-    expect(textsIn(within(vote).getByRole('list', { name: 'Abgestimmt' }))).toEqual(['Ben'])
+    expect(whoAmI.taskPanel!.finished!(benVoted)).toEqual({ Ben: true, Carla: false, Dirk: false })
     expect(within(vote).getByText('Deine Stimme: Ja')).toBeVisible()
     expect(within(vote).queryByRole('button')).not.toBeInTheDocument()
   })

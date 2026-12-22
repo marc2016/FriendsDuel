@@ -34,7 +34,11 @@ export function CheckCell({ cell, same, votable, ownVote, problem, send }: Check
       <div className="col-start-1 flex flex-wrap items-center gap-x-[0.5em] gap-y-[0.25em] text-[0.875em]">
         {same && <span className="font-semibold text-gold">gleiche Antwort</span>}
         <span>
-          {CHECK_STATUS[cell.status].sign} {CHECK_STATUS[cell.status].name}
+          {CHECK_STATUS[cell.status].sign}{' '}
+          {/* On a large screen the room is short, and the button beside it says as much. */}
+          <span className={canChallenge ? 'md:sr-only' : undefined}>
+            {CHECK_STATUS[cell.status].name}
+          </span>
         </span>
         {cell.valid + cell.invalid > 0 && (
           <span>
@@ -44,35 +48,35 @@ export function CheckCell({ cell, same, votable, ownVote, problem, send }: Check
         {ownVote !== undefined && (
           <span className="font-semibold">Deine Stimme: {ownVote ? 'gilt' : 'gilt nicht'}</span>
         )}
+        {(canChallenge || canVote) && (
+          <div className="flex flex-wrap gap-[0.5em]">
+            {canChallenge && (
+              <Button type="button" size="sm" variant="secondary" onClick={() => vote('nein')}>
+                Anzweifeln
+              </Button>
+            )}
+            {canVote && (
+              <>
+                <Button type="button" size="sm" aria-label="Gilt" onClick={() => vote('ja')}>
+                  <span aria-hidden>👍</span> Gilt
+                </Button>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="secondary"
+                  aria-label="Gilt nicht"
+                  onClick={() => vote('nein')}
+                >
+                  <span aria-hidden>👎</span> Gilt nicht
+                </Button>
+              </>
+            )}
+          </div>
+        )}
       </div>
       <span className="slot-points show-number col-start-2 row-span-2 row-start-1 grid h-full place-items-center px-[0.75em]">
         {cell.points} P
       </span>
-      {(canChallenge || canVote) && (
-        <div className="col-span-2 flex flex-wrap gap-[0.5em] pr-[0.75em]">
-          {canChallenge && (
-            <Button type="button" size="sm" variant="secondary" onClick={() => vote('nein')}>
-              Anzweifeln
-            </Button>
-          )}
-          {canVote && (
-            <>
-              <Button type="button" size="sm" aria-label="Gilt" onClick={() => vote('ja')}>
-                <span aria-hidden>👍</span> Gilt
-              </Button>
-              <Button
-                type="button"
-                size="sm"
-                variant="secondary"
-                aria-label="Gilt nicht"
-                onClick={() => vote('nein')}
-              >
-                <span aria-hidden>👎</span> Gilt nicht
-              </Button>
-            </>
-          )}
-        </div>
-      )}
       {problem && (
         <div className="col-span-2 pr-[0.75em]">
           <Problem>{problem}</Problem>

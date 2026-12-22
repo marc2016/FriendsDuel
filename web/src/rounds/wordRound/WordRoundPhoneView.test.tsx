@@ -1,6 +1,7 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { CheckStatus, Team, WordRoundCell, WordRoundView } from '@/generated/messages'
+import { wordRound } from './wordRound'
 import { WordRoundPhoneView } from './WordRoundPhoneView'
 
 const WRITING_M: WordRoundView = {
@@ -151,7 +152,7 @@ describe('WordRoundPhoneView', () => {
     render(<WordRoundPhoneView content={WRITING_M} allowedActions={['SUGGEST']} act={vi.fn()} />)
 
     expect(screen.getByText('M')).toBeVisible()
-    expect(screen.getByText('Durchgang 2 von 3')).toBeVisible()
+    expect(wordRound.taskPanel!.progress!(WRITING_M)).toBe('Durchgang 2 von 3')
     expect(screen.getByRole('textbox', { name: 'Stadt' })).toHaveValue('München')
     expect(screen.getByRole('textbox', { name: 'Land' })).toHaveValue('Marokko')
     expect(screen.getByRole('textbox', { name: 'Fluss' })).toHaveValue('')

@@ -138,9 +138,6 @@ test('three phones without a main screen ask, vote and guess in a round of Who a
   await expect(voteOn(anna).getByRole('button')).toHaveCount(0)
   await expect(voteOn(ben).getByText(`Begriff von Anna: ${terms.anna}`)).toBeVisible()
   await vote(ben, 'Ja')
-  await expect(
-    voteOn(carla).getByRole('list', { name: 'Abgestimmt' }).getByRole('listitem'),
-  ).toHaveText(['Ben'])
   await expect(voteOn(ben).getByText('Deine Stimme: Ja')).toBeVisible()
   await vote(carla, 'Nein')
   await expect(itemsOf(anna, 'Dein Frageverlauf')).toHaveText([

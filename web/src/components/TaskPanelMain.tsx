@@ -68,7 +68,7 @@ export function TaskPanelMain({
   return (
     <main
       data-testid="own-studio"
-      className="own-studio mx-auto flex min-h-[calc(100dvh-var(--footer-height,0px))] w-full max-w-md flex-col gap-3 px-4 py-3 md:max-w-7xl md:px-8 md:py-4"
+      className="own-studio mx-auto flex min-h-[calc(100dvh-var(--footer-height,0px))] w-full max-w-md flex-col gap-2 px-4 py-2 md:max-w-7xl md:gap-3 md:px-8 md:py-4"
     >
       {pauseNotice}
       {problem && <Problem>{problem}</Problem>}

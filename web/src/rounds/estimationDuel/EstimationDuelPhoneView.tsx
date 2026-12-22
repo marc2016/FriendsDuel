@@ -1,60 +1,99 @@
-import type { EstimationDuelView } from '@/generated/messages'
-import { EstimateList } from '@/rounds/estimationDuel/EstimateList'
-import { NumberLine } from '@/rounds/estimationDuel/NumberLine'
-import { PlayersEstimating } from '@/rounds/estimationDuel/PlayersEstimating'
-import { pointsOfBothTeams, shownNumber, TEAM_NAMES } from '@/rounds/estimationDuel/numbers'
+import type { EstimationDuelReveal, EstimationDuelView, Team, TeamView } from '@/generated/messages'
+import { TEAM_COLOURS } from '@/lib/teamColours'
+import { FigureLine } from '@/rounds/estimationDuel/FigureLine'
+import { pointsOfBothTeams, TEAM_NAMES, withUnit } from '@/rounds/estimationDuel/numbers'
+import { RankedEstimates } from '@/rounds/estimationDuel/RankedEstimates'
 import type { PhoneViewProps } from '@/rounds/roundTypes'
 
-export function EstimationDuelPhoneView({ content }: PhoneViewProps) {
+/** The panel of the own screen; the figures below it belong to the platform until the reveal. */
+export function EstimationDuelPhoneView({ content, teams = [], timer, input }: PhoneViewProps) {
   const view = content as EstimationDuelView
   if (view.questionCount === 0) {
     return <p>Der Katalog hatte keine Frage für diese Runde.</p>
   }
-  const { reveal, unit } = view
+  if (view.reveal) {
+    return (
+      <div className="flex flex-col gap-3">
+        <h2 className="text-center text-muted-foreground wrap-anywhere md:text-xl">
+          {view.question}
+        </h2>
+        <FigureLine
+          answer={view.reveal.answer}
+          unit={view.unit}
+          estimates={view.reveal.estimates}
+          teams={teams}
+        />
+        <Winners reveal={view.reveal} self={selfIn(teams)} />
+        <RankedEstimates estimates={view.reveal.estimates} unit={view.unit} self={selfIn(teams)} />
+        <div className="flex flex-wrap items-center justify-between gap-x-6 text-sm text-muted-foreground">
+          {timer && (
+            <div className="w-full text-foreground md:order-1 md:w-auto md:flex-1">{timer}</div>
+          )}
+          <p>Punkte dieser Runde: {pointsOfBothTeams(view.roundPoints)}</p>
+          <p className="md:order-2">
+            Quelle: {view.reveal.source} ({view.reveal.asOf})
+          </p>
+        </div>
+      </div>
+    )
+  }
+  const waitingFor = view.players
+    .map(({ nickname }) => nickname)
+    .filter((nickname) => !view.estimated.includes(nickname))
   return (
-    <div className="flex flex-col gap-3">
-      <p className="text-[0.875em] text-muted-foreground">
-        Frage {view.questionNumber} von {view.questionCount}
-        {unit && <> · Einheit: {unit}</>}
-      </p>
-      <h2 className="text-[1.25em] font-extrabold wrap-anywhere">{view.question}</h2>
+    <div className="mx-auto flex max-w-4xl flex-col gap-4 md:gap-4">
+      <h2 className="text-center text-2xl leading-tight font-bold wrap-anywhere md:text-4xl">
+        {view.question}
+      </h2>
+      {timer}
+      {input}
       {view.ownEstimate !== null && (
-        <p className="font-semibold">
-          Deine Schätzung: {shownNumber(view.ownEstimate, unit)}
-          {unit && unit !== 'Jahr' ? ` ${unit}` : ''}
-        </p>
-      )}
-      {reveal ? (
         <>
-          <p className="panel-lit rounded-lg px-[0.75em] py-[0.25em] text-center">
-            Richtig:{' '}
-            <strong className="font-display text-gold">{shownNumber(reveal.answer, unit)}</strong>
-            {unit && unit !== 'Jahr' ? ` ${unit}` : ''}
+          <p className="border-3 border-gold px-3 py-2 text-center md:flex md:h-18 md:items-center md:justify-center md:gap-4 md:py-0">
+            <span className="block text-muted-foreground">Deine Schätzung: </span>
+            <strong className="block font-display text-4xl leading-tight text-gold">
+              {withUnit(view.ownEstimate, view.unit)}
+            </strong>
           </p>
-          <NumberLine
-            answer={reveal.answer}
-            unit={unit}
-            estimates={reveal.estimates}
-            className="text-[0.75em]"
-          />
-          <EstimateList reveal={reveal} unit={unit} />
-          <p className="text-[0.875em]">
-            {reveal.winners.length === 0
-              ? 'Niemand hat geschätzt.'
-              : `Am nächsten: ${reveal.winners.map((team) => `Team ${TEAM_NAMES[team]}`).join(' und ')}`}{' '}
-            · Punkte dieser Frage: {pointsOfBothTeams(reveal.points)}
-          </p>
-          <p className="text-[0.75em] text-muted-foreground">
-            Quelle: {reveal.source} ({reveal.asOf})
-          </p>
-        </>
-      ) : (
-        <>
-          <p className="font-semibold">Geschätzt</p>
-          <PlayersEstimating view={view} />
+          {waitingFor.length > 0 && <p className="text-center">Warten auf {listed(waitingFor)}</p>}
         </>
       )}
-      <p className="font-semibold">Punkte dieser Runde: {pointsOfBothTeams(view.roundPoints)}</p>
     </div>
   )
 }
+
+const selfIn = (teams: TeamView[]) =>
+  teams.flatMap((team) => team.players).find((player) => player.self)?.nickname
+
+const MOST_NAMES = 4
+
+function listed(names: string[]) {
+  return names.length > MOST_NAMES
+    ? `${names.length} Spieler`
+    : new Intl.ListFormat('de').format(names)
+}
+
+function Winners({ reveal, self }: { reveal: EstimationDuelReveal; self?: string }) {
+  const closest = reveal.estimates.filter((estimate) => estimate.closest)
+  if (closest.length === 0) {
+    return <p className="text-center text-lg md:text-2xl">Niemand hat geschätzt.</p>
+  }
+  const selfIsClosest = closest.some(({ nickname }) => nickname === self)
+  const names = listed(closest.map(({ nickname }) => nickname))
+  const who = selfIsClosest
+    ? 'Du bist am nächsten dran!'
+    : `${names} ${closest.length > 1 ? 'waren' : 'war'} am nächsten dran.`
+  return (
+    <p className="flex flex-wrap justify-center gap-x-3 text-center text-lg leading-snug md:text-2xl">
+      <span>{who}</span>
+      {reveal.winners.map((team) => (
+        <strong key={team} className={TEAM_COLOURS[team].name}>
+          {pointsFor(team, reveal.points[team] ?? 0)}
+        </strong>
+      ))}
+    </p>
+  )
+}
+
+const pointsFor = (team: Team, points: number) =>
+  `${points} ${points === 1 ? 'Punkt' : 'Punkte'} für ${TEAM_NAMES[team]}`

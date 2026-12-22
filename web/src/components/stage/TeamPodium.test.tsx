@@ -32,6 +32,24 @@ function motionOf(nickname: string) {
 }
 
 describe('TeamPodium', () => {
+  it('shows above each figure on the floor whether the player is done, and no badges', () => {
+    render(
+      <TeamPodium
+        team={red(player('Anna', { self: true, admin: true }), player('Ben'), player('Cleo'))}
+        size="floor"
+        finished={{ Anna: true, Ben: false }}
+      />,
+    )
+
+    expect(seatOf('Anna')).toHaveTextContent('ist fertig')
+    expect(seatOf('Ben')).toHaveTextContent('ist noch dran')
+    // Cleo joined during the round and takes no part in it.
+    expect(within(seatOf('Cleo')).queryByTestId('bubble')).toBeNull()
+    expect(screen.queryByTestId('badge')).toBeNull()
+    expect(within(seatOf('Anna')).getByTestId('nickname')).toHaveAttribute('data-spotlit')
+    expect(within(seatOf('Ben')).getByTestId('nickname')).not.toHaveAttribute('data-spotlit')
+  })
+
   it.each(['hero', 'compact'] as const)(
     'shows the figure of a player who lost the connection dimmed and marked absent on a %s podium',
     (size) => {

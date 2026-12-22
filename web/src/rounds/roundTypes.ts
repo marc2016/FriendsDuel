@@ -1,5 +1,5 @@
 import type { Tone } from '@/sound/SoundBoard'
-import type { ComponentType } from 'react'
+import type { ComponentType, ReactNode } from 'react'
 import type { AvatarMood } from '@/avatar/AvatarFigure'
 import type {
   PlaylistEntryView,
@@ -8,6 +8,7 @@ import type {
   RoundTypeView,
   RoundView,
   Team,
+  TeamView,
 } from '@/generated/messages'
 import { testRound } from '@/rounds/testRound'
 import { posterRound } from '@/rounds/posterRound'
@@ -60,6 +61,11 @@ export type PhoneViewProps = {
   act: Act
   problem?: string
   signalAt?: SignalAt
+  /** The players with their figures; `self` marks the player of this device. */
+  teams?: TeamView[]
+  /** Only for a round with a `taskPanel`: the running time and the answer field, to be placed. */
+  timer?: ReactNode
+  input?: ReactNode
 }
 
 export type SpectatorViewProps = {
@@ -88,6 +94,22 @@ export const DEFAULT_ANSWER_FIELD: AnswerFieldSettings = {
   maxLength: 200,
 }
 
+/**
+ * The own screen of a round with one panel for everything the player has to do: the phone view
+ * places the time and the answer field itself, and the teams stand large below it (issue 206).
+ */
+export type TaskPanel = {
+  /** Stands beside the number of the round, such as "Frage 2 von 5". */
+  progress?: (content: RoundContent) => string | undefined
+  /** The unit shown inside the answer field. */
+  unit?: (content: RoundContent) => string | undefined
+  /**
+   * Whether each player who takes part is done, shown above the figure. `null` while the phone view
+   * shows the figures itself, so that the teams below step aside.
+   */
+  finished: (content: RoundContent) => Record<string, boolean> | null
+}
+
 export type RoundTypeBlocks = {
   summary: (settings: RoundSettings) => string
   SettingsFields: ComponentType<SettingsFieldsProps>
@@ -96,6 +118,7 @@ export type RoundTypeBlocks = {
   /** The game played with fixed example data in a short loop, for its announcement. */
   ExampleClip: ComponentType
   answerField?: AnswerFieldSettings
+  taskPanel?: TaskPanel
   avatarCues?: (effect: RoundEffect) => AvatarCue[]
   /** The phone view brings its own button for `BUZZ`, so the platform shows no buzzer. */
   ownBuzzer?: boolean

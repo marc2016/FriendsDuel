@@ -1,8 +1,11 @@
 package de.friendsduel.round.undercover;
 
+import de.friendsduel.room.BotLevel;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Team;
+import de.friendsduel.round.BotMind;
+import de.friendsduel.round.BotMove;
 import de.friendsduel.round.Lineup;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEffect;
@@ -50,6 +53,10 @@ class UndercoverRoundType implements RoundType<UndercoverSettings, UndercoverRou
   private static final RoundTypePresentation PRESENTATION =
       new RoundTypePresentation(
           "Alle bekommen dasselbe geheime Wort, nur der Spion ein ähnliches. Reihum gibt jeder einen Hinweis, dann wird abgestimmt: Fliegt der Spion auf, punkten die anderen.",
+          List.of(
+              "Alle bekommen dasselbe geheime Wort, nur der Spion ein ähnliches.",
+              "Reihum gibt jeder einen kurzen Hinweis zu seinem Wort.",
+              "Dann wird abgestimmt: Fliegt der Spion auf, punkten die anderen."),
           Lineup.IN_TURN,
           10);
 
@@ -62,9 +69,21 @@ class UndercoverRoundType implements RoundType<UndercoverSettings, UndercoverRou
   private static final int MAX_GUESS_LENGTH = 40;
 
   private final WordPairCatalog catalog;
+  private final BotMind mind;
 
-  UndercoverRoundType(WordPairCatalog catalog) {
+  UndercoverRoundType(WordPairCatalog catalog, BotMind mind) {
     this.catalog = catalog;
+    this.mind = mind;
+  }
+
+  @Override
+  public boolean thinkingBotsCanPlay() {
+    return true;
+  }
+
+  @Override
+  public Optional<BotMove> botMove(UndercoverRound state, Nickname bot, BotLevel level) {
+    return UndercoverBot.move(state, bot, level, mind);
   }
 
   @Override
@@ -454,6 +473,13 @@ class UndercoverRoundType implements RoundType<UndercoverSettings, UndercoverRou
   @Override
   public Optional<TimeLimit> timeLimit(UndercoverRound state) {
     return state.phase().limit();
+  }
+
+  @Override
+  public Optional<Instant> resultEndsAt(UndercoverRound state) {
+    return state.phase() instanceof UndercoverPhase.Revealing revealing
+        ? Optional.of(revealing.timeLimit().end())
+        : Optional.empty();
   }
 
   @Override

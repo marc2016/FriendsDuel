@@ -26,25 +26,22 @@ export function MusicQuizPhoneView({ content, allowedActions, act, problem }: Ph
     )
   }
   return (
-    <div className="flex flex-col gap-3">
+    <div className="mx-auto flex w-full max-w-3xl flex-col gap-3 md:gap-2">
       <SoundUnlock sound={sound} soundOn={soundOn} />
-      <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-        <p className="text-[0.875em] text-muted-foreground">
-          Lied {view.songNumber} von {view.songCount}
+      {view.stage > 0 && (
+        <p className="text-center font-display text-gold">
+          Stufe {view.stage} · {view.points} Punkte
         </p>
-        {view.stage > 0 && (
-          <p className="font-display text-gold">
-            Stufe {view.stage} · {view.points} Punkte
-          </p>
-        )}
-      </div>
+      )}
       {view.reveal ? (
         <PhoneReveal view={view} allowedActions={allowedActions} act={act} problem={problem} />
       ) : (
         <>
           <PhoneStage view={view} snippetFailed={sound.snippet === 'failed'} />
           <StageMeter stage={view.stage} className="text-[0.875em]" />
-          <p className="text-[0.875em] text-muted-foreground">{whatCounts(view.answers)}</p>
+          <p className="text-center text-[0.875em] text-muted-foreground">
+            {whatCounts(view.answers)}
+          </p>
         </>
       )}
       <WrongAnswers
@@ -57,8 +54,10 @@ export function MusicQuizPhoneView({ content, allowedActions, act, problem }: Ph
           Gesperrt für dieses Lied: {view.lockedOut.join(', ')}
         </p>
       )}
-      <p className="font-semibold">Punkte dieser Runde: {pointsText(view.roundPoints)}</p>
-      <div>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="text-sm text-muted-foreground">
+          Punkte dieser Runde: {pointsText(view.roundPoints)}
+        </p>
         <SoundSwitch soundOn={soundOn} onChange={setSoundOn} />
       </div>
     </div>
@@ -67,8 +66,8 @@ export function MusicQuizPhoneView({ content, allowedActions, act, problem }: Ph
 
 function PhoneStage({ view, snippetFailed }: { view: MusicQuizView; snippetFailed: boolean }) {
   return (
-    <div className="panel flex flex-col items-center gap-2 px-3 py-3 text-center">
-      <Equalizer active={view.phase === 'playing'} className="h-16 w-full" />
+    <div className="flex flex-col items-center gap-2 py-1 text-center">
+      <Equalizer active={view.phase === 'playing'} className="h-16 w-full md:h-10" />
       <p className="font-display text-[1.25em] uppercase">{stageText(view)}</p>
       {snippetFailed && view.phase !== 'answering' && (
         <p role="status" className="text-[0.875em] text-team-red-soft">
@@ -125,7 +124,7 @@ function PhoneReveal({
               <div key={index} className="flex flex-col gap-1">
                 <Button
                   type="button"
-                  variant="outline"
+                  variant="secondary"
                   onClick={() => {
                     setAccepting(index)
                     act('ACCEPT_ANSWER', { choice: index })

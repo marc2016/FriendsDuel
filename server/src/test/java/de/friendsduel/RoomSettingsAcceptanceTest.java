@@ -61,8 +61,8 @@ class RoomSettingsAcceptanceTest {
       for (JsonNode view : new JsonNode[] {anna.nextView(), ben.nextView()}) {
         assertThat(pointsOfEntriesIn(view)).containsExactly(30);
       }
-      anna.startEvening();
-      skipViews(1, anna, ben);
+      anna.startEveningPastTheCard();
+      skipViews(2, anna, ben);
       ben.buzz();
       assertThat(pointsOf(ben.nextView(), "BLUE")).isEqualTo(30);
     }
@@ -112,8 +112,8 @@ class RoomSettingsAcceptanceTest {
       anna.nextView();
       anna.addTestRound(10);
       anna.addTestRound(20);
-      anna.startEvening();
-      skipViews(3, anna, ben);
+      anna.startEveningPastTheCard();
+      skipViews(4, anna, ben);
 
       anna.setPlaylistEntrySettings(1, "{\"points\":50}");
 
@@ -155,8 +155,8 @@ class RoomSettingsAcceptanceTest {
       anna.nextView();
       anna.addPlaylistEntry("testRound");
       anna.setPlaylistEntrySettings(0, "{\"points\":30}");
-      anna.startEvening();
-      skipViews(3, anna, ben);
+      anna.startEveningPastTheCard();
+      skipViews(4, anna, ben);
       ben.buzz();
       JsonNode result = ben.nextView();
       assertThat(result.get("phase").asString()).isEqualTo("RESULT");
@@ -215,8 +215,8 @@ class RoomSettingsAcceptanceTest {
       ben.joinRoom(code, "Ben", "BLUE");
       anna.nextView();
       anna.addPlaylistEntry("testRound");
-      anna.startEvening();
-      skipViews(2, anna, ben);
+      anna.startEveningPastTheCard();
+      skipViews(3, anna, ben);
 
       ben.buzz();
 
@@ -285,9 +285,9 @@ class RoomSettingsAcceptanceTest {
       ben.joinRoom(code, "Ben", "BLUE");
       anna.nextView();
       anna.addTestRound(10);
-      anna.startEvening();
-      skipViews(2, anna);
-      skipViews(1, ben);
+      anna.startEveningPastTheCard();
+      skipViews(3, anna);
+      skipViews(2, ben);
       JsonNode roundBefore = ben.nextView().get("match").get("round");
 
       anna.handOverAdmin("Ben");
@@ -391,7 +391,7 @@ class RoomSettingsAcceptanceTest {
       String code = anna.openRoom("Anna");
       ben.joinRoom(code, "Ben", "BLUE");
       anna.addTestRound(10);
-      anna.startEvening();
+      anna.startEveningPastTheCard();
       await().until(() -> rooms.find(code).roundDeadline().isPresent());
       ben.skipEverythingSoFar();
 
@@ -494,7 +494,7 @@ class RoomSettingsAcceptanceTest {
       String code = anna.openRoom("Anna");
       ben.joinRoom(code, "Ben", "BLUE");
       anna.addTestRound(10);
-      anna.startEvening();
+      anna.startEveningPastTheCard();
       await().until(() -> rooms.find(code).roundDeadline().isPresent());
 
       anna.setMaxPlayers(6);
@@ -534,7 +534,7 @@ class RoomSettingsAcceptanceTest {
       anna.addTestRound(40);
       anna.addTestRound(10);
       anna.setMultiplier(1, 2);
-      anna.startEvening();
+      anna.startEveningPastTheCard();
       anna.buzz();
       anna.nextMessageOfType("roundStarted");
       anna.startNextRound();
@@ -571,7 +571,7 @@ class RoomSettingsAcceptanceTest {
       ben.joinRoom(code, "Ben", "BLUE");
       anna.addTestRound(10);
       anna.addTestRound(10);
-      anna.startEvening();
+      anna.startEveningPastTheCard();
       anna.nextMessageOfType("roundStarted");
       anna.skipRound();
       anna.nextView();
@@ -596,7 +596,7 @@ class RoomSettingsAcceptanceTest {
       String code = anna.openRoom("Anna");
       ben.joinRoom(code, "Ben", "BLUE");
       anna.addTestRound(10);
-      anna.startEvening();
+      anna.startEveningPastTheCard();
       anna.nextMessageOfType("roundStarted");
 
       anna.correctScore("RED", 20);
@@ -633,7 +633,7 @@ class RoomSettingsAcceptanceTest {
       ben.joinRoom(code, "Ben", "BLUE");
       anna.addTestRound(10);
       anna.addTestRound(20);
-      anna.startEvening();
+      anna.startEveningPastTheCard();
       anna.nextMessageOfType("roundStarted");
       anna.skipRound();
       anna.startNextRound();

@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { PlaylistSection } from '@/components/settings/PlaylistSection'
+import { GamesSection } from '@/components/settings/GamesSection'
 import { ignoredSettingsControls } from '@/test/rooms'
 import { RoundSpectatorView } from '@/components/RoundSpectatorView'
 import { ShowMomentsContext, type NumberedShowMoment } from '@/connection/showMoments'
@@ -527,7 +527,7 @@ describe('posterRound', () => {
 
   it('lets the room admin set up an entry in the games section of the settings menu, next to the TMDB note', () => {
     render(
-      <PlaylistSection
+      <GamesSection
         room={{
           type: 'roomView',
           code: 'K7QM',
@@ -537,10 +537,12 @@ describe('posterRound', () => {
           look: 'pixel',
           order: 'FIXED' as const,
           preview: 'SHOWN' as const,
+          advance: 'AUTOMATIC' as const,
           match: null,
           roundTypes: [
             {
               botsCanPlay: false,
+              thinkingBotsCanPlay: false,
               id: 'posterRound',
               name: 'Filmplakate',
               defaultSettings: DEFAULTS,
@@ -548,6 +550,7 @@ describe('posterRound', () => {
               offered: true,
               notOfferedReason: null,
               description: 'Eine Runde für die Tests, in der zuerst buzzern Punkte bringt.',
+              steps: ['Erst dies.', 'Dann das.', 'Am Ende Punkte.'],
               lineup: 'EVERYONE' as const,
               minutes: 5,
             },
@@ -558,11 +561,12 @@ describe('posterRound', () => {
           teams: [],
         }}
         controls={ignoredSettingsControls()}
+        round={0}
+        onShowRound={() => {}}
       />,
     )
-    fireEvent.click(screen.getByRole('button', { name: 'Runde 1 einstellen' }))
 
-    expect(screen.getByRole('listitem')).toHaveTextContent('1. Filmplakate')
+    expect(screen.getByRole('region', { name: 'Runde 1' })).toHaveTextContent('Filmplakate')
     expect(screen.getByLabelText('Plakate pro Runde')).toHaveValue(5)
     expect(screen.getByText(/weder unterstützt noch zertifiziert/)).toBeVisible()
   })

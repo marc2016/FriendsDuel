@@ -49,6 +49,7 @@ const roomInRound: RoomView = {
   look: 'pixel',
   order: 'FIXED' as const,
   preview: 'SHOWN' as const,
+  advance: 'AUTOMATIC' as const,
   playlist: [
     { roundType: 'testRound', settings: { points: 10 }, multiplier: 1, hidden: false },
     { roundType: 'testRound', settings: { points: 30 }, multiplier: 2, hidden: false },
@@ -56,6 +57,7 @@ const roomInRound: RoomView = {
   roundTypes: [
     {
       botsCanPlay: false,
+      thinkingBotsCanPlay: false,
       id: 'testRound',
       name: 'Testrunde',
       defaultSettings: { points: 10 },
@@ -63,6 +65,7 @@ const roomInRound: RoomView = {
       offered: true,
       notOfferedReason: null,
       description: 'Eine Runde für die Tests, in der zuerst buzzern Punkte bringt.',
+      steps: ['Erst dies.', 'Dann das.', 'Am Ende Punkte.'],
       lineup: 'EVERYONE' as const,
       minutes: 5,
     },
@@ -117,7 +120,7 @@ const roomInRound: RoomView = {
     },
     winner: null,
     upcoming: null,
-    ready: [],
+    accepted: [],
     pause: null,
     roundSkipped: false,
     rounds: [],
@@ -136,6 +139,23 @@ describe('MatchPage', () => {
     )
     expect(screen.getByText('Runde 2 von 2')).toBeInTheDocument()
     expect(screen.getByText('Zählt ×2')).toBeInTheDocument()
+  })
+
+  it('names the game that runs above the number of the round', () => {
+    renderMatch()
+
+    const roundLine = screen.getByText('Runde 2 von 2').parentElement!
+    expect(roundLine).toHaveTextContent(/^Testrunde\s*Runde 2 von 2$/)
+  })
+
+  it('puts the settings menu of the room admin into the control bar', () => {
+    renderMatch({ room: seenBy(roomInRound, 'Anna') })
+
+    expect(
+      within(screen.getByRole('region', { name: 'Bedienleiste Raum-Admin' })).getByRole('button', {
+        name: 'Einstellungen',
+      }),
+    ).toBeInTheDocument()
   })
 
   it('stands on the studio stage together with the control bar of the room admin', () => {
@@ -501,6 +521,7 @@ describe('MatchPage', () => {
           missingTeams: [],
           forMissingTeam: false,
           intro: false,
+          standings: false,
           introEndsAt: null,
           greetingStartsAt: null,
           greetings: [],
@@ -523,6 +544,7 @@ describe('MatchPage', () => {
             missingTeams: [],
             forMissingTeam: false,
             intro: false,
+            standings: false,
             introEndsAt: null,
             greetingStartsAt: null,
             greetings: [],
@@ -542,6 +564,7 @@ describe('MatchPage', () => {
           missingTeams: [],
           forMissingTeam: false,
           intro: false,
+          standings: false,
           introEndsAt: null,
           greetingStartsAt: null,
           greetings: [],
@@ -560,6 +583,7 @@ describe('MatchPage', () => {
           missingTeams: ['BLUE'],
           forMissingTeam: false,
           intro: false,
+          standings: false,
           introEndsAt: null,
           greetingStartsAt: null,
           greetings: [],
@@ -580,6 +604,7 @@ describe('MatchPage', () => {
           missingTeams: ['BLUE'],
           forMissingTeam: true,
           intro: false,
+          standings: false,
           introEndsAt: null,
           greetingStartsAt: null,
           greetings: [],
@@ -598,19 +623,19 @@ describe('MatchPage', () => {
     expect(screen.getByRole('region', { name: 'Bedienleiste Raum-Admin' })).toBeInTheDocument()
   })
 
-  it('offers the room admin during a round the settings menu with all four sections, whose opening leaves the round running', async () => {
+  it('offers the room admin during a round the settings menu with all five sections, whose opening leaves the round running', async () => {
     const user = userEvent.setup()
     const interventions = ignoredInterventions()
     renderMatch({ room: seenBy(roomInRound, 'Anna'), interventions })
 
     await user.click(screen.getByRole('button', { name: 'Einstellungen' }))
 
-    const menu = screen.getByRole('dialog', { name: 'Einstellungen' })
+    const menu = screen.getByRole('dialog', { name: 'Spielleitung' })
     expect(
       within(menu)
         .getAllByRole('tab')
-        .map((tab) => tab.textContent),
-    ).toEqual(['Raum', 'Playlist', 'Spieler', 'Punkte'])
+        .map((tab) => tab.querySelector('span')?.textContent),
+    ).toEqual(['Raum', 'Playlist', 'Spiele', 'Spieler', 'Punkte'])
     for (const intervention of Object.values(interventions)) {
       expect(intervention).not.toHaveBeenCalled()
     }
@@ -642,6 +667,7 @@ describe('MatchPage', () => {
           missingTeams: ['RED', 'BLUE'],
           forMissingTeam: true,
           intro: false,
+          standings: false,
           introEndsAt: null,
           greetingStartsAt: null,
           greetings: [],
@@ -683,13 +709,13 @@ function annaMayAnswer(): RoomView {
 }
 
 function withAllowedActions(room: RoomView, allowedActions: RoundAction[]): RoomView {
-  return { ...room, match: { ...room.match!, round: { ...room.match!.round, allowedActions } } }
+  return { ...room, match: { ...room.match!, round: { ...room.match!.round!, allowedActions } } }
 }
 
 function withRound(changes: Partial<RoundView>): RoomView {
   return {
     ...roomInRound,
-    match: { ...roomInRound.match!, round: { ...roomInRound.match!.round, ...changes } },
+    match: { ...roomInRound.match!, round: { ...roomInRound.match!.round!, ...changes } },
   }
 }
 

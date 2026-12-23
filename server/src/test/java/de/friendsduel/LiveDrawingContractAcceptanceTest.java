@@ -84,6 +84,10 @@ class LiveDrawingContractAcceptanceTest {
         public RoundTypePresentation presentation() {
           return new RoundTypePresentation(
               "Eine Runde nur für Tests, in der die Plattform das Zeichnen zeigt.",
+              List.of(
+                  "Eine Runde nur für Tests beginnt.",
+                  "Jeder spielt nach ihren Regeln.",
+                  "Am Ende gibt es Punkte."),
               Lineup.EVERYONE,
               5);
         }
@@ -265,7 +269,7 @@ class LiveDrawingContractAcceptanceTest {
     anna.nextView();
     anna.addPlaylistEntry("sketchRound");
     skipViews(1, anna, ben);
-    anna.startEvening();
+    anna.startEveningPastTheCard();
     anna.nextMessageOfType("roundStarted");
     ben.nextMessageOfType("roundStarted");
     anna.skipEverythingSoFar();

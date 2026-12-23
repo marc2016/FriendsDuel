@@ -114,7 +114,7 @@ class BotAcceptanceTest {
           .update();
       anna.addPlaylistEntry("estimationDuel", ONE_QUESTION);
       anna.nextView();
-      anna.startEvening();
+      anna.startEveningPastTheCard();
       anna.nextMessageOfType("roundStarted");
 
       anna.actInRound("ANSWER", "2900", null);
@@ -155,7 +155,7 @@ class BotAcceptanceTest {
       JsonNode lobby = anna.nextView();
       assertThat(botsCanPlay(lobby, "testRound")).isFalse();
       assertThat(botsCanPlay(lobby, "estimationDuel")).isTrue();
-      anna.startEvening();
+      anna.startEveningPastTheCard();
       anna.nextMessageOfType("roundStarted");
 
       time.advanceBy(Duration.ofSeconds(5));
@@ -174,7 +174,7 @@ class BotAcceptanceTest {
       anna.nextView();
       anna.addPlaylistEntry("surveyBoard");
       anna.nextView();
-      anna.startEvening();
+      anna.startEveningPastTheCard();
       anna.nextMessageOfType("roundStarted");
 
       playUntilTheResult(anna);
@@ -192,7 +192,7 @@ class BotAcceptanceTest {
       anna.nextView();
       anna.addPlaylistEntry("majorityGame");
       anna.nextView();
-      anna.startEvening();
+      anna.startEveningPastTheCard();
       anna.nextMessageOfType("roundStarted");
 
       playUntilTheResult(anna);

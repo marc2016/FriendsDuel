@@ -36,6 +36,7 @@ import de.friendsduel.round.CategoryRound;
 import de.friendsduel.round.Round;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundInput;
+import de.friendsduel.round.RoundStarter;
 import de.friendsduel.round.RoundTypes;
 import java.time.Instant;
 import java.util.List;
@@ -68,6 +69,7 @@ class RoomProjectionTest {
             null,
             null,
             12,
+            null,
             null,
             null,
             null);
@@ -112,6 +114,7 @@ class RoomProjectionTest {
             null,
             null,
             12,
+            null,
             null,
             null,
             null);
@@ -182,6 +185,21 @@ class RoomProjectionTest {
   }
 
   @Test
+  void everyRoundTypeComesWithItsStepsSoGehts() {
+    var anna = new Nickname("Anna");
+    var recording = new RecordingRound();
+    var roundTypes = new RoundTypes(List.of(recording), JsonMapper.builder().build());
+
+    RoomView view =
+        RoomProjection.viewFor(
+            Room.openedBy("ABCDE", anna, Team.RED), anna, roundTypes, Instant.EPOCH);
+
+    assertThat(view.roundTypes())
+        .extracting(RoundTypeView::steps)
+        .containsExactly(recording.presentation().steps());
+  }
+
+  @Test
   void anActionOnlyForTheRoomAdminIsOfferedOnlyToTheRoomAdminWithoutMakingThemAtTurn() {
     var anna = new Nickname("Anna");
     var ben = new Nickname("Ben");
@@ -227,7 +245,19 @@ class RoomProjectionTest {
     var anna = new Player(new Nickname("Anna"), Team.RED, true, true, null);
     var room =
         new Room(
-            "ABCDE", List.of(anna), null, null, List.of(), null, null, null, 12, null, null, null);
+            "ABCDE",
+            List.of(anna),
+            null,
+            null,
+            List.of(),
+            null,
+            null,
+            null,
+            12,
+            null,
+            null,
+            null,
+            null);
     var roundStarted = new MatchEffect.RoundStarted(2, 3);
 
     assertThat(RoomProjection.effectFor(roundStarted, room, anna.nickname()))
@@ -240,7 +270,19 @@ class RoomProjectionTest {
     var anna = new Player(new Nickname("Anna"), Team.RED, true, true, null);
     var room =
         new Room(
-            "ABCDE", List.of(anna), null, null, List.of(), null, null, null, 12, null, null, null);
+            "ABCDE",
+            List.of(anna),
+            null,
+            null,
+            List.of(),
+            null,
+            null,
+            null,
+            12,
+            null,
+            null,
+            null,
+            null);
     var wonByBlue = new MatchEffect.EveningFinished(Optional.of(Team.BLUE));
     var draw = new MatchEffect.EveningFinished(Optional.empty());
 
@@ -254,7 +296,19 @@ class RoomProjectionTest {
     var anna = new Player(new Nickname("Anna"), Team.RED, true, true, null);
     var room =
         new Room(
-            "ABCDE", List.of(anna), null, null, List.of(), null, null, null, 12, null, null, null);
+            "ABCDE",
+            List.of(anna),
+            null,
+            null,
+            List.of(),
+            null,
+            null,
+            null,
+            12,
+            null,
+            null,
+            null,
+            null);
     var corrected = new MatchEffect.ScoreCorrected(Team.BLUE, -20);
 
     assertThat(RoomProjection.effectFor(corrected, room, anna.nickname()))
@@ -268,7 +322,19 @@ class RoomProjectionTest {
     var anna = new Player(new Nickname("Anna"), Team.RED, true, true, null);
     var room =
         new Room(
-            "ABCDE", List.of(anna), null, null, List.of(), null, null, null, 12, null, null, null);
+            "ABCDE",
+            List.of(anna),
+            null,
+            null,
+            List.of(),
+            null,
+            null,
+            null,
+            12,
+            null,
+            null,
+            null,
+            null);
     var waved = new MatchEffect.Waved(ANNA, Instant.ofEpochMilli(1_234));
 
     assertThat(RoomProjection.effectFor(waved, room, anna.nickname()))
@@ -286,6 +352,7 @@ class RoomProjectionTest {
             .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
             .withMultiplierSetBy(ANNA, 1, 2)
             .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start)
+            .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start)
             .withRoundActionBy(ANNA, RoundAction.BUZZ, RoundInput.none(), Instant.EPOCH)
             .room()
             .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start)
@@ -321,7 +388,8 @@ class RoomProjectionTest {
             .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
             .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
             .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start)
-            .withRoundSkippedBy(ANNA)
+            .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start)
+            .withRoundSkippedBy(ANNA, Instant.EPOCH)
             .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start);
 
     MatchView view =
@@ -338,6 +406,7 @@ class RoomProjectionTest {
             .joinedBy(BEN, Team.BLUE)
             .withPlaylistEntryAddedBy(ANNA, "buzzForPoints", Map.of("points", 10))
             .startedBy(ANNA, Instant.EPOCH, 7, BuzzForPointsRound::start)
+            .withNextRoundStartedBy(ANNA, Instant.EPOCH, BuzzForPointsRound::start)
             .withScoreCorrectedBy(ANNA, Team.RED, 20)
             .room();
 
@@ -373,14 +442,13 @@ class RoomProjectionTest {
 
   private static Room withRecordingRoundStartedBy(Nickname admin, Nickname answerer, Room room) {
     var recordingRound = new RecordingRound();
+    RoundStarter startsRecordingRound =
+        (entry, start) ->
+            new Round<>(
+                recordingRound, recordingRound.start(recordingRound.defaultSettings(), start));
     return room.withPlaylistEntryAddedBy(admin, "recordingRound", Map.of())
-        .startedBy(
-            admin,
-            Instant.EPOCH,
-            7,
-            (entry, start) ->
-                new Round<>(
-                    recordingRound, recordingRound.start(recordingRound.defaultSettings(), start)))
+        .startedBy(admin, Instant.EPOCH, 7, startsRecordingRound)
+        .withNextRoundStartedBy(admin, Instant.EPOCH, startsRecordingRound)
         .withRoundActionBy(answerer, RoundAction.BUZZ, RoundInput.none(), Instant.EPOCH)
         .room();
   }

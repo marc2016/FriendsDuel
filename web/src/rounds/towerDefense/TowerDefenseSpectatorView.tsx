@@ -15,9 +15,9 @@ export function TowerDefenseSpectatorView({ content }: SpectatorViewProps) {
   const view = content as TowerDefenseView
   const whistle = useLatestFinalWhistle()
   return (
-    <div className="relative grid h-full w-full grid-cols-[minmax(0,1fr)_minmax(0,0.5fr)_minmax(0,1fr)] gap-[1.6cqmin] p-[1.6cqmin]">
+    <div className="relative grid h-full w-full grid-cols-[minmax(0,1fr)_minmax(0,0.5fr)_minmax(0,1fr)] gap-[1.6cqmin] p-[2cqmin]">
       <TeamSide view={view} team="RED" />
-      <div className="flex min-h-0 flex-col items-stretch justify-center gap-[1.6cqmin]">
+      <div className="flex min-h-0 flex-col items-stretch gap-[1.6cqmin]">
         <div className="panel-lit frame rounded-[1.4cqmin] p-[1.4cqmin] text-center">
           <p className="text-round-label tracking-[0.2em] uppercase">Durchbrüche</p>
           <Breakthroughs view={view} className="text-[9cqmin] leading-none" />
@@ -87,7 +87,7 @@ function TeamSide({ view, team }: { view: TowerDefenseView; team: Team }) {
     return (
       <section
         aria-label={`Team ${TEAM_NAMES[team]}`}
-        className="flex min-h-0 flex-col justify-center gap-[0.8cqmin]"
+        className="flex min-h-0 flex-col gap-[0.8cqmin]"
       >
         <header
           className={cn(

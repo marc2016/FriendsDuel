@@ -12,6 +12,7 @@ import {
   showSettingsSection,
   watchOn,
   entrySettingsOf,
+  startEvening,
 } from './lobby'
 
 test.afterEach(closeOpenDevices)
@@ -58,7 +59,6 @@ async function addReactionRound(page: Page, heats: number) {
   await expect(entries).toHaveCount(position + 1)
   const round = await entrySettingsOf(page, position)
   await round.getByLabel('Durchgänge').fill(String(heats))
-  await round.getByRole('button', { name: `Runde ${position + 1} übernehmen` }).click()
   await expect(
     (await showSettingsSection(page, 'Playlist')).getByRole('listitem').nth(position),
   ).toContainText(heats === 1 ? '1 Durchgang · 10 Punkte' : `${heats} Durchgänge · 10 Punkte`)
@@ -91,7 +91,7 @@ test('two phones without a main screen show the signal together, and the slower 
   // Some clock syncs over the slow way have come back by now.
   await ben.waitForTimeout(2_000)
 
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
 
   for (const page of [anna, ben]) {
     await expect(page.getByText('Durchgang 1 von 1')).toBeVisible()
@@ -128,7 +128,7 @@ test('a press before the signal shows "Zu früh!" at once and counts as a false 
 }) => {
   const { anna, ben } = await annaAndSlowBen(browser)
   await addReactionRound(anna, 1)
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
   await expect(button(anna)).toHaveAccessibleName('Reaktionsknopf: Warten …')
 
   await anna.keyboard.press('Space')
@@ -149,7 +149,7 @@ test('a main screen of 1920 × 1080 shows waiting, the signal and the ranking wi
   await watchOn(screen, anna)
   await addReactionRound(anna, 1)
 
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
 
   const roundView = screen.getByTestId('round-view')
   await expect(roundView.getByText('Warten …')).toBeVisible()

@@ -22,6 +22,7 @@ import de.friendsduel.account.Accounts;
 import de.friendsduel.room.InMemoryRoomStore;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RoomRegistry;
+import de.friendsduel.room.ShowAdvance;
 import de.friendsduel.round.RoundTypes;
 import de.friendsduel.round.posterround.tmdb.TmdbClient;
 import de.friendsduel.siteadmin.SiteAdminSignIn;
@@ -95,7 +96,8 @@ class RoomSocketHandlerTest {
           mock(Accounts.class),
           accountSessions,
           mock(Evenings.class),
-          false);
+          false,
+          ShowAdvance.AUTOMATIC);
 
   @Test
   void aBrokenConnectionDoesNotKeepTheOtherParticipantsFromSeeingChanges() throws Exception {
@@ -548,7 +550,8 @@ class RoomSocketHandlerTest {
         mock(Accounts.class),
         mock(AccountSessions.class),
         mock(Evenings.class),
-        false);
+        false,
+        ShowAdvance.AUTOMATIC);
   }
 
   private void receiveUnchecked(WebSocketSession from, String json) {

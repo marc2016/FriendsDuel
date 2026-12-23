@@ -115,6 +115,7 @@ function renderMatchSeenBy(
     look: 'pixel',
     order: 'FIXED' as const,
     preview: 'SHOWN' as const,
+    advance: 'AUTOMATIC' as const,
     playlist: [{ roundType: 'surveyBoard', settings: {}, multiplier: 1, hidden: false }],
     roundTypes: [],
     teams: [
@@ -163,7 +164,7 @@ function renderMatchSeenBy(
       },
       winner: null,
       upcoming: null,
-      ready: [],
+      accepted: [],
       pause: null,
       roundSkipped: false,
       rounds: [],
@@ -195,10 +196,10 @@ function renderPhoneView(
 }
 
 describe('surveyBoard views', () => {
-  it('shows which question of how many and its text on the phone', () => {
+  it('shows the question on the phone, and the platform which question of how many it is', () => {
     renderPhoneView()
 
-    expect(screen.getByText('Frage 1 von 2')).toBeInTheDocument()
+    expect(surveyBoard.taskPanel!.progress!(annaCounters)).toBe('Frage 1 von 2')
     expect(
       screen.getByRole('heading', { name: 'Nenne etwas, das man morgens als Erstes macht.' }),
     ).toBeInTheDocument()

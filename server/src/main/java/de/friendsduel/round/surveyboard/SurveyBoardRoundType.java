@@ -34,6 +34,10 @@ class SurveyBoardRoundType implements RoundType<SurveyBoardSettings, SurveyBoard
   private static final RoundTypePresentation PRESENTATION =
       new RoundTypePresentation(
           "Gesucht sind die häufigsten Antworten einer Umfrage. Wer das Duell am Buzzer gewinnt, deckt mit seinem Team das Brett auf, nach drei Fehlern darf das andere Team klauen.",
+          List.of(
+              "Je ein Spieler beider Teams buzzert und nennt eine Antwort.",
+              "Das Team mit der besseren Antwort deckt reihum weitere Antworten auf.",
+              "Nach drei Fehlern darf das andere Team den Topf klauen."),
           Lineup.TEAM_VS_TEAM,
           10);
 
@@ -177,6 +181,11 @@ class SurveyBoardRoundType implements RoundType<SurveyBoardSettings, SurveyBoard
   @Override
   public Optional<Instant> wakeUpAt(SurveyBoard state) {
     return state.wakeUpAt();
+  }
+
+  @Override
+  public Optional<Instant> resultEndsAt(SurveyBoard state) {
+    return state.resultEndsAt();
   }
 
   @Override

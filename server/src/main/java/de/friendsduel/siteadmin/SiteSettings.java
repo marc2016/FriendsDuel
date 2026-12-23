@@ -1,6 +1,7 @@
 package de.friendsduel.siteadmin;
 
 import de.friendsduel.storage.SiteSettingsStore;
+import java.util.List;
 import java.util.Optional;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -15,12 +16,18 @@ public class SiteSettings {
   private static final String TMDB_API_KEY = "tmdb.api-key";
   private static final String TEST_ROUND_ENABLED = "test-round.enabled";
   private static final String MUSIC_QUIZ_ENABLED = "music-quiz.enabled";
+  private static final String LANGUAGE_MODEL_URL = "language-model.url";
+  private static final String LANGUAGE_MODEL_NAME = "language-model.model";
+  private static final String LANGUAGE_MODEL_KEY = "language-model.api-key";
+  private static final String THINKING_BOTS_ENABLED = "thinking-bots.enabled";
 
   private final SiteSettingsStore store;
   private final ApplicationEventPublisher events;
   private volatile Optional<String> tmdbApiKey;
   private volatile boolean testRoundEnabled;
   private volatile boolean musicQuizEnabled;
+  private volatile Optional<LanguageModel> languageModel;
+  private volatile boolean thinkingBotsEnabled;
 
   public SiteSettings(
       SiteSettingsStore store,
@@ -35,6 +42,53 @@ public class SiteSettings {
         store.valueOf(TEST_ROUND_ENABLED).map(Boolean::parseBoolean).orElse(testRoundStartValue);
     this.musicQuizEnabled =
         store.valueOf(MUSIC_QUIZ_ENABLED).map(Boolean::parseBoolean).orElse(musicQuizStartValue);
+    this.languageModel =
+        LanguageModel.of(
+            store.valueOf(LANGUAGE_MODEL_URL).orElse(""),
+            store.valueOf(LANGUAGE_MODEL_NAME).orElse(""),
+            store.valueOf(LANGUAGE_MODEL_KEY).orElse(""));
+    this.thinkingBotsEnabled =
+        store.valueOf(THINKING_BOTS_ENABLED).map(Boolean::parseBoolean).orElse(false);
+  }
+
+  /** Sets up the language model behind thinking bots; an empty key keeps the one saved before. */
+  public synchronized void saveLanguageModel(String url, String model, String key) {
+    String keptKey =
+        key.isBlank() ? languageModel.map(LanguageModel::apiKey).orElse("") : key.strip();
+    LanguageModel changed =
+        LanguageModel.of(url, model, keptKey)
+            .orElseThrow(() -> new IllegalArgumentException("Adresse und Modell fehlen."));
+    store.save(LANGUAGE_MODEL_URL, changed.url());
+    store.save(LANGUAGE_MODEL_NAME, changed.model());
+    store.save(LANGUAGE_MODEL_KEY, changed.apiKey());
+    languageModel = Optional.of(changed);
+    LOG.info("Language model for thinking bots saved in the site admin area");
+    events.publishEvent(new SiteSettingsChanged());
+  }
+
+  public synchronized void removeLanguageModel() {
+    for (String key : List.of(LANGUAGE_MODEL_URL, LANGUAGE_MODEL_NAME, LANGUAGE_MODEL_KEY)) {
+      store.save(key, "");
+    }
+    languageModel = Optional.empty();
+    LOG.info("Language model for thinking bots removed in the site admin area");
+    events.publishEvent(new SiteSettingsChanged());
+  }
+
+  public synchronized void switchThinkingBots(boolean enabled) {
+    store.save(THINKING_BOTS_ENABLED, Boolean.toString(enabled));
+    thinkingBotsEnabled = enabled;
+    LOG.info("Thinking bots switched {} in the site admin area", enabled ? "on" : "off");
+    events.publishEvent(new SiteSettingsChanged());
+  }
+
+  /** The language model behind thinking bots, if one is set up; switched on or not. */
+  public Optional<LanguageModel> languageModel() {
+    return languageModel;
+  }
+
+  public boolean thinkingBotsEnabled() {
+    return thinkingBotsEnabled;
   }
 
   public synchronized void saveTmdbApiKey(String key) {

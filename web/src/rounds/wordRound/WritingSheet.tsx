@@ -1,9 +1,7 @@
-import { useId } from 'react'
-import { Button } from '@/components/ui/button'
+import type { ReactNode } from 'react'
 import type { WordRoundView } from '@/generated/messages'
 import { TEAM_COLOURS } from '@/lib/teamColours'
 import { cn } from '@/lib/utils'
-import { ProblemNote } from '@/rounds/wordRound/ProblemNote'
 import { SheetField } from '@/rounds/wordRound/SheetField'
 import { fieldControl, type ProblemAt, type Send } from '@/rounds/wordRound/sending'
 
@@ -12,36 +10,27 @@ type WritingSheetProps = {
   writing: boolean
   send: Send
   problemAt: ProblemAt
+  /** „Stopp“ on a phone; a large screen has it in the bar. */
+  children?: ReactNode
 }
 
-export function WritingSheet({ view, writing, send, problemAt }: WritingSheetProps) {
-  const stoppProblemId = useId()
-  const stoppOffered =
-    writing && view.stoppedBy === null && view.ownSheet.every((word) => word !== '')
+export function WritingSheet({ view, writing, send, problemAt, children }: WritingSheetProps) {
   return (
     <>
-      {view.categories.map((category, index) => (
-        <SheetField
-          key={`${view.turnNumber}-${category}`}
-          category={category}
-          saved={view.ownSheet[index]}
-          disabled={!writing}
-          problem={problemAt(fieldControl(index))}
-          onSend={(text) => send(fieldControl(index), { choice: index, text })}
-        />
-      ))}
-      <Button
-        type="button"
-        size="lg"
-        className="font-display text-[1.25em] tracking-[0.2em] uppercase"
-        disabled={!stoppOffered}
-        aria-describedby={problemAt('stopp') && stoppProblemId}
-        onClick={() => send('stopp', { text: 'stopp' })}
-      >
-        Stopp
-      </Button>
-      <ProblemNote id={stoppProblemId} problem={problemAt('stopp')} />
-      <ul aria-label="Fortschritt" className="flex flex-wrap gap-2">
+      <div className="grid gap-3 md:grid-cols-2 md:gap-x-6 md:gap-y-2 lg:grid-cols-3">
+        {view.categories.map((category, index) => (
+          <SheetField
+            key={`${view.turnNumber}-${category}`}
+            category={category}
+            saved={view.ownSheet[index]}
+            disabled={!writing}
+            problem={problemAt(fieldControl(index))}
+            onSend={(text) => send(fieldControl(index), { choice: index, text })}
+          />
+        ))}
+      </div>
+      {children}
+      <ul aria-label="Fortschritt" className="flex flex-wrap gap-2 md:justify-center">
         {view.players.map((player) => (
           <li
             key={player.nickname}

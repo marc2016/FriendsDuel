@@ -23,7 +23,7 @@ class CountedEveningRestartAcceptanceTest {
       ben.register("ben", "geheim12");
       ben.joinRoom(code, "Ben", "BLUE");
       marc.addTestRound(10);
-      marc.startEvening();
+      marc.startEveningPastTheCard();
       marc.nextViewIn("ROUND");
       marc.buzz();
       marc.nextViewIn("RESULT");

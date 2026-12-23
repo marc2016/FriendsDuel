@@ -1,7 +1,7 @@
+import { OwnAnswer, OwnQuestion } from '@/components/OwnWallTexts'
 import { Problem } from '@/components/Problem'
 import type { BluffGameView } from '@/generated/messages'
 import { Ballot } from '@/rounds/bluffGame/Ballot'
-import { PlayersDone } from '@/rounds/bluffGame/PlayersDone'
 import { pointsOfBothTeams } from '@/rounds/bluffGame/teams'
 import type { PhoneViewProps } from '@/rounds/roundTypes'
 
@@ -18,11 +18,8 @@ export function BluffGamePhoneView({ content, allowedActions, act, problem }: Ph
   const canVote = allowedActions.includes('SUGGEST')
   const { reveal } = view
   return (
-    <div className="flex flex-col gap-3">
-      <p className="text-[0.875em] text-muted-foreground">
-        Frage {view.questionNumber} von {view.questionCount}
-      </p>
-      <h2 className="text-[1.25em] font-extrabold wrap-anywhere">{view.question}</h2>
+    <div className="mx-auto flex w-full max-w-5xl flex-col gap-3">
+      <OwnQuestion revealed={view.phase !== 'bluffing'}>{view.question}</OwnQuestion>
       {view.phase === 'bluffing' && (
         <>
           {view.ownHint && (
@@ -31,54 +28,49 @@ export function BluffGamePhoneView({ content, allowedActions, act, problem }: Ph
             </p>
           )}
           {view.ownBluff !== null ? (
-            <p className="font-semibold">
-              Dein Bluff: <span className="text-gold">{view.ownBluff}</span>
-            </p>
+            <OwnAnswer label="Dein Bluff">{view.ownBluff}</OwnAnswer>
           ) : (
             !view.ownHint && (
-              <p className="text-[0.875em]">
+              <p className="text-center md:text-lg">
                 Erfinde eine Antwort, die so echt klingt, dass andere darauf hereinfallen.
               </p>
             )
           )}
-          <p className="font-semibold">Geblufft</p>
-          <PlayersDone view={view} />
         </>
       )}
       {view.phase === 'voting' && (
         <>
-          <p className="font-semibold">
+          <p className="text-center md:text-lg">
             {canVote ? 'Welche Antwort ist wahr?' : 'Deine Stimme ist abgegeben.'}
           </p>
           <Ballot
             view={view}
+            ownScreen
             onChoose={canVote ? (number) => act('SUGGEST', { choice: number }) : undefined}
           />
           {problem && <Problem>{problem}</Problem>}
-          <p className="font-semibold">Abgestimmt</p>
-          <PlayersDone view={view} />
         </>
       )}
       {reveal && (
         <>
-          <p className="font-semibold">{stepText(reveal.step)}</p>
-          <Ballot view={view} popKey={reveal.step} />
+          <p className="text-center md:text-lg">{stepText(reveal.step)}</p>
+          <Ballot view={view} ownScreen popKey={reveal.step} />
           {reveal.truth !== null && (
             <>
               {reveal.hitTruth && reveal.hitTruth.length > 0 && (
-                <p className="text-[0.875em]">
+                <p className="text-center">
                   Beim Bluffen die Lösung getroffen: {reveal.hitTruth.join(', ')}
                 </p>
               )}
-              <p className="text-[0.875em]">
+              <p className="text-center">
                 Punkte dieser Frage: {pointsOfBothTeams(reveal.points ?? {})}
               </p>
-              <p className="text-[0.75em] text-muted-foreground">Quelle: {reveal.source}</p>
+              <p className="text-center text-sm text-muted-foreground">Quelle: {reveal.source}</p>
             </>
           )}
         </>
       )}
-      <p className="panel-quiet rounded-lg px-[0.75em] py-[0.25em] font-semibold">
+      <p className="text-center text-sm text-muted-foreground">
         Punkte dieser Runde: {pointsOfBothTeams(view.roundPoints)}
       </p>
     </div>

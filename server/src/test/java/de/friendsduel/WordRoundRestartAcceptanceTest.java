@@ -34,7 +34,7 @@ class WordRoundRestartAcceptanceTest {
       ben.joinRoom(code, "Ben", "RED");
       carla.joinRoom(code, "Carla", "BLUE");
       anna.addPlaylistEntry("wordRound");
-      anna.startEvening();
+      anna.startEveningPastTheCard();
       String firstLetter = contentIn(ben.nextViewOfARound()).get("letter").asString();
       anna.actInRound("SUGGEST", firstLetter + "qqq", 0);
       viewWhere(ben, view -> filledFieldsIn(view) == 1);

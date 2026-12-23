@@ -46,3 +46,11 @@ export function placeOnAxis<T>(items: T[], valueOf: (item: T) => number): Placed
 function lanesByFill(lastInLane: number[]) {
   return lastInLane.indexOf(Math.min(...lastInLane))
 }
+
+/** The most lanes below the axis for which the broad wall of the studio has the height. */
+const LANES_ON_THE_WALL = 2
+
+/** Whether the marks stand apart on the broad wall; if not, it lists them instead. */
+export function fitsOnTheWall(values: number[]) {
+  return placeOnAxis(values, (value) => value).every(({ lane }) => lane < LANES_ON_THE_WALL)
+}

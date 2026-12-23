@@ -5,6 +5,7 @@ import static de.friendsduel.RoomViews.playerIn;
 import static de.friendsduel.RoomViews.teamOf;
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.util.List;
 import java.util.concurrent.Executors;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -183,11 +184,23 @@ class LobbyAcceptanceTest {
 
       changeTeamBackAndForthAtTheSameMoment(anna, ben);
 
-      for (int view = 0; view < 2 * CHANGES_PER_PLAYER; view++) {
-        assertThat(anna.nextMessage().get("type").asString()).isEqualTo("roomView");
-        assertThat(ben.nextMessage().get("type").asString()).isEqualTo("roomView");
+      // A change to the team a player is already in changes nothing and brings no view; every
+      // other one does, and both end up seeing the last state: both in Rot.
+      for (BrowserConnection participant : List.of(anna, ben)) {
+        JsonNode last = participant.lastMessageOnceQuiet();
+        assertThat(last.get("type").asString()).isEqualTo("roomView");
+        assertThat(bothIn(last, "RED")).isTrue();
       }
     }
+  }
+
+  private static boolean bothIn(JsonNode view, String team) {
+    for (JsonNode each : view.path("teams")) {
+      if (each.get("id").asString().equals(team)) {
+        return each.get("players").size() == 2;
+      }
+    }
+    return false;
   }
 
   private static void expectViewThatShowsAsAbsent(BrowserConnection participant, String nickname)

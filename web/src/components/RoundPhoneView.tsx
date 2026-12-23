@@ -1,4 +1,4 @@
-import type { RoundView } from '@/generated/messages'
+import type { RoundView, TeamView } from '@/generated/messages'
 import { ROUND_TYPE_BLOCKS, signalOnDevice, type Act } from '@/rounds/roundTypes'
 
 // A finished round allows nobody an action any more.
@@ -9,11 +9,13 @@ export function RoundPhoneView({
   act = actAfterTheRound,
   problem,
   serverClockOffset = 0,
+  teams,
 }: {
   round: RoundView
   act?: Act
   problem?: string
   serverClockOffset?: number
+  teams?: TeamView[]
 }) {
   const PhoneView = ROUND_TYPE_BLOCKS[round.roundType]?.PhoneView
   return PhoneView ? (
@@ -23,6 +25,7 @@ export function RoundPhoneView({
       act={act}
       problem={problem}
       signalAt={signalOnDevice(round, serverClockOffset)}
+      teams={teams}
     />
   ) : null
 }

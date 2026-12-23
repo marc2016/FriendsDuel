@@ -33,6 +33,10 @@ class TestRoundType implements RoundType<TestRoundSettings, TestRound> {
   private static final RoundTypePresentation PRESENTATION =
       new RoundTypePresentation(
           "Eine kurze Runde zum Ausprobieren: Wer zuerst buzzert, holt die Punkte für sein Team.",
+          List.of(
+              "Alle warten mit dem Finger auf dem Buzzer.",
+              "Wer zuerst buzzert, ist dran.",
+              "Sein Team bekommt die Punkte."),
           Lineup.EVERYONE,
           1);
 

@@ -41,6 +41,10 @@ export async function expectTextContrastOfAtLeast4_5(page: Page, ...excluded: st
     await roundStartBandOf(page).count(),
     'Startband der Runde ist noch sichtbar; vorher auf das Ende des Startbands warten',
   ).toBe(0)
+  // While points are celebrated, light and confetti lie over them for about two seconds.
+  await expect(
+    page.locator('.scored-glow, .scored-confetti').filter({ visible: true }),
+  ).toHaveCount(0)
   const audit = await excluded
     .reduce(
       (builder, selector) => builder.exclude(selector),
@@ -154,7 +158,8 @@ export function overlappingPiecesOn(page: Page) {
       }
       const range = document.createRange()
       range.selectNodeContents(text)
-      const lineHeight = parseFloat(getComputedStyle(owner).lineHeight)
+      // The computed line height is the one before a CSS zoom, the boxes are measured after it.
+      const lineHeight = parseFloat(getComputedStyle(owner).lineHeight) * owner.currentCSSZoom
       for (const glyphs of range.getClientRects()) {
         const height = Number.isNaN(lineHeight) ? glyphs.height : lineHeight
         const top = glyphs.top + (glyphs.height - height) / 2
@@ -167,10 +172,16 @@ export function overlappingPiecesOn(page: Page) {
     )) {
       if (shown(element)) {
         const name = element.getAttribute('aria-label') ?? element.textContent!.trim()
+        const { left, top, width, height } = element.getBoundingClientRect()
+        // A figure at a desk of the studio stands behind it: its legs are hidden, not in the way.
+        const desk = element
+          .closest('[data-size="desk"] li')
+          ?.querySelector('.podium-seat-front')
+          ?.getBoundingClientRect()
         pieces.push({
           owner: element,
           name: `${element.tagName} ${name}`,
-          box: element.getBoundingClientRect(),
+          box: new DOMRect(left, top, width, desk ? Math.min(height, desk.top - top) : height),
         })
       }
     }

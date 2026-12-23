@@ -7,6 +7,7 @@ import { ShowMomentOverlays } from '@/components/ShowMomentOverlays'
 import { viewerIn } from '@/lib/viewer'
 import { RedCarpetIntro } from '@/looks/redCarpet/RedCarpetIntro'
 import { EntrancesContext } from '@/connection/entrances'
+import { RoomPlayersContext, roomPlayersOf } from '@/connection/roomPlayers'
 import { PreviousScoresContext } from '@/connection/previousScores'
 import { ShowMomentsContext } from '@/connection/showMoments'
 import { useRoomConnection } from '@/connection/useRoomConnection'
@@ -23,6 +24,7 @@ import { LeaderboardPage } from '@/pages/LeaderboardPage'
 import { LobbyPage } from '@/pages/LobbyPage'
 import { MatchPage } from '@/pages/MatchPage'
 import { ProfilePage } from '@/pages/ProfilePage'
+import { useStandings } from '@/connection/useStandings'
 import { ResultPage } from '@/pages/ResultPage'
 import { RoundBreakPage } from '@/pages/RoundBreakPage'
 import { SiteAdminPage } from '@/pages/SiteAdminPage'
@@ -50,6 +52,9 @@ function AdminArea() {
     removeTmdbApiKey,
     switchTestRound,
     switchMusicQuiz,
+    saveLanguageModel,
+    removeLanguageModel,
+    switchThinkingBots,
   } = useSiteAdminConnection()
   return (
     <LookOfTheScreen look={DEFAULT_LOOK}>
@@ -70,6 +75,9 @@ function AdminArea() {
         onRemoveTmdbApiKey={removeTmdbApiKey}
         onSwitchTestRound={switchTestRound}
         onSwitchMusicQuiz={switchMusicQuiz}
+        onSaveLanguageModel={saveLanguageModel}
+        onRemoveLanguageModel={removeLanguageModel}
+        onSwitchThinkingBots={switchThinkingBots}
       />
     </LookOfTheScreen>
   )
@@ -163,6 +171,7 @@ function PlayerAndSpectatorScreens({
     watch,
   } = connection
   const phase = room?.phase
+  const standings = useStandings(room ?? undefined)
 
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -176,6 +185,7 @@ function PlayerAndSpectatorScreens({
     }
     const settingsControls: SettingsControls = {
       onSetMaxPlayers: (maxPlayers) => send({ type: 'setMaxPlayers', maxPlayers }),
+      onSetShowAdvance: (advance) => send({ type: 'setShowAdvance', advance }),
       onSetRoomLook: (look) => send({ type: 'setRoomLook', look }),
       onCloseRoom: () => send({ type: 'closeOwnRoom' }),
       onAddPlaylistEntry: (roundType, position) =>
@@ -200,83 +210,91 @@ function PlayerAndSpectatorScreens({
     )
     return (
       <EntrancesContext value={entrances}>
-        <ShowMomentsContext value={showMoments}>
-          <PreviousScoresContext value={previousScores}>
-            {watchedCode ? (
-              <SpectatorPage room={room} serverClockOffset={serverClockOffset} />
-            ) : (
-              <>
-                {room.phase === 'LOBBY' && (
-                  <LobbyPage
-                    room={room}
-                    problem={problem}
-                    onChangeTeam={(team) => send({ type: 'changeTeam', team })}
-                    onLeave={() => send({ type: 'leaveRoom' })}
-                    onStartMatch={() => send({ type: 'startMatch' })}
-                    settingsControls={settingsControls}
-                    accountField={accountField}
-                  />
-                )}
-                {room.phase === 'ROUND' && (
-                  <MatchPage
-                    room={room}
-                    serverClockOffset={serverClockOffset}
-                    onBuzz={() => send({ type: 'buzz' })}
-                    onAct={(action, input) =>
-                      send({
-                        type: 'actInRound',
-                        action,
-                        text: input?.text ?? null,
-                        choice: input?.choice ?? null,
-                        durationMillis: input?.durationMillis ?? null,
-                      })
-                    }
-                    interventions={interventions}
-                    settingsControls={settingsControls}
-                    accountField={accountField}
-                    problem={problem}
-                  />
-                )}
-                {room.phase === 'ROUND_BREAK' && (
-                  <RoundBreakPage
-                    room={room}
-                    onDeclareReady={() => send({ type: 'declareReady' })}
-                    onStartNextRound={() => send({ type: 'startNextRound' })}
-                    interventions={interventions}
-                    settingsControls={settingsControls}
-                    accountField={accountField}
-                    problem={problem}
-                  />
-                )}
-                {room.phase === 'RESULT' && (
-                  <ResultPage
-                    room={room}
-                    onReturnToLobby={() => send({ type: 'returnToLobby' })}
-                    settingsControls={settingsControls}
-                    accountField={accountField}
-                    problem={problem}
-                  />
-                )}
-              </>
-            )}
-            <ShowMomentOverlays teams={room.teams} large={Boolean(watchedCode)} />
-            <EveningLead
-              room={room}
-              serverClockOffset={serverClockOffset}
-              large={Boolean(watchedCode)}
-              onSkip={!watchedCode && viewerIn(room)?.admin ? interventions.onResume : undefined}
-            />
-            <RedCarpetIntro
-              pause={room.match?.pause}
-              teams={room.teams}
-              serverClockOffset={serverClockOffset}
-              onSkip={viewer?.admin ? interventions.onResume : undefined}
-              viewerNickname={viewer?.nickname}
-              onWave={() => send({ type: 'wave' })}
-              wave={wave}
-            />
-          </PreviousScoresContext>
-        </ShowMomentsContext>
+        <RoomPlayersContext value={roomPlayersOf(room)}>
+          <ShowMomentsContext value={showMoments}>
+            <PreviousScoresContext value={previousScores}>
+              {watchedCode ? (
+                <SpectatorPage
+                  room={room}
+                  serverClockOffset={serverClockOffset}
+                  standings={standings}
+                />
+              ) : (
+                <>
+                  {room.phase === 'LOBBY' && (
+                    <LobbyPage
+                      room={room}
+                      problem={problem}
+                      onChangeTeam={(team) => send({ type: 'changeTeam', team })}
+                      onLeave={() => send({ type: 'leaveRoom' })}
+                      onStartMatch={() => send({ type: 'startMatch' })}
+                      settingsControls={settingsControls}
+                      accountField={accountField}
+                    />
+                  )}
+                  {room.phase === 'ROUND' && (
+                    <MatchPage
+                      room={room}
+                      serverClockOffset={serverClockOffset}
+                      onBuzz={() => send({ type: 'buzz' })}
+                      onAct={(action, input) =>
+                        send({
+                          type: 'actInRound',
+                          action,
+                          text: input?.text ?? null,
+                          choice: input?.choice ?? null,
+                          durationMillis: input?.durationMillis ?? null,
+                        })
+                      }
+                      interventions={interventions}
+                      settingsControls={settingsControls}
+                      accountField={accountField}
+                      problem={problem}
+                    />
+                  )}
+                  {room.phase === 'ROUND_BREAK' && (
+                    <RoundBreakPage
+                      room={room}
+                      standings={standings}
+                      onAccept={() => send({ type: 'acceptAnnouncement' })}
+                      onStartNextRound={() => send({ type: 'startNextRound' })}
+                      interventions={interventions}
+                      settingsControls={settingsControls}
+                      accountField={accountField}
+                      problem={problem}
+                    />
+                  )}
+                  {room.phase === 'RESULT' && (
+                    <ResultPage
+                      room={room}
+                      onReturnToLobby={() => send({ type: 'returnToLobby' })}
+                      settingsControls={settingsControls}
+                      accountField={accountField}
+                      problem={problem}
+                    />
+                  )}
+                </>
+              )}
+              <ShowMomentOverlays teams={room.teams} large={Boolean(watchedCode)} />
+              <EveningLead
+                room={room}
+                serverClockOffset={serverClockOffset}
+                large={Boolean(watchedCode)}
+                onSkip={!watchedCode && viewerIn(room)?.admin ? interventions.onResume : undefined}
+              />
+              <RedCarpetIntro
+                pause={room.match?.pause}
+                teams={room.teams}
+                serverClockOffset={serverClockOffset}
+                advance={room.advance}
+                onSkip={viewer?.admin ? interventions.onResume : undefined}
+                viewerNickname={viewer?.nickname}
+                onWave={() => send({ type: 'wave' })}
+                wave={wave}
+              />
+            </PreviousScoresContext>
+          </ShowMomentsContext>
+        </RoomPlayersContext>
       </EntrancesContext>
     )
   }

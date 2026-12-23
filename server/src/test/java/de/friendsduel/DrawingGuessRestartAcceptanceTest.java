@@ -29,7 +29,7 @@ class DrawingGuessRestartAcceptanceTest {
       ben.joinRoom(code, "Ben", "RED");
       carla.joinRoom(code, "Carla", "BLUE");
       anna.addPlaylistEntry("drawingGuess");
-      anna.startEvening();
+      anna.startEveningPastTheCard();
       viewWhere(anna, view -> contentIn(view).path("phase").asString("").equals("PREPARING"));
       anna.actInRound("DRAW", null, 1);
       viewWhere(ben, view -> contentIn(view).path("phase").asString("").equals("DRAWING"));

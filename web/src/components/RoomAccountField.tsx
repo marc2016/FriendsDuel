@@ -2,6 +2,7 @@ import { Dialog } from 'radix-ui'
 import type { SignedInPlayer } from '@/account/account'
 import { AccountForm } from '@/components/AccountForm'
 import { Button } from '@/components/ui/button'
+import { DIALOG_PANEL_ON_WIDE_SCREENS } from '@/lib/dialogPanel'
 
 type RoomAccountFieldProps = {
   onRegister: (username: string, password: string) => void
@@ -21,13 +22,13 @@ export function RoomAccountField({
   return (
     <Dialog.Root>
       <Dialog.Trigger asChild>
-        <Button variant="outline">Konto</Button>
+        <Button variant="secondary">Konto</Button>
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-40 bg-(--outline)/80" />
         <Dialog.Content
           aria-describedby={undefined}
-          className="settings-menu fixed inset-0 z-50 mx-auto flex w-full max-w-md flex-col gap-4 overflow-y-auto bg-background px-4 py-6 text-foreground"
+          className={`settings-menu fixed inset-0 z-50 mx-auto flex w-full max-w-md md:max-w-xl flex-col gap-4 overflow-y-auto bg-background px-4 py-6 text-foreground ${DIALOG_PANEL_ON_WIDE_SCREENS}`}
         >
           <div className="flex items-center justify-between gap-2">
             <Dialog.Title className="min-w-0 font-display text-2xl tracking-wide uppercase min-[400px]:text-3xl">

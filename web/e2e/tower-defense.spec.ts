@@ -12,6 +12,7 @@ import {
   playlistOf,
   watchOn,
   entrySettingsOf,
+  startEvening,
 } from './lobby'
 
 test.afterEach(closeOpenDevices)
@@ -37,7 +38,6 @@ async function addTowerDefense(page: Page, seconds: number, perPlayer = false) {
   if (perPlayer) {
     await round.getByLabel('Spielfeld').selectOption({ label: 'Feld je Spieler' })
   }
-  await round.getByRole('button', { name: `Runde ${position + 1} übernehmen` }).click()
   await closeSettings(page)
 }
 
@@ -64,7 +64,7 @@ test('two phones and a main screen play a minute of tower defense with team fiel
   const screen = await (await device(browser, TELEVISION)).newPage()
   await watchOn(screen, anna)
 
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
 
   const coins = anna.getByTestId('coins')
   await expect(coins).toHaveText(/^\d+$/)
@@ -137,12 +137,14 @@ test('the main screen shows twelve own fields side by side without scrolling', a
   const screen = await (await device(browser, TELEVISION)).newPage()
   await watchOn(screen, anna)
 
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
 
   await build(ben, 'Barriere', 'Spalte 3, Reihe 5')
   await ben.getByRole('button', { name: /^Monster/ }).click()
   await anna.getByRole('button', { name: /^Monster/ }).click()
   await expect(screen.getByRole('img', { name: /^Feld von / })).toHaveCount(12)
+  // The monster walks on and may be gone after the slower checks below, so it is looked for first.
+  await expect(screen.getByTestId('field-player:Anna').getByTestId('monster')).toHaveCount(1)
   for (const name of names) {
     await expect(screen.getByTestId(`field-player:${name}`)).toBeInViewport({ ratio: 1 })
   }
@@ -154,7 +156,6 @@ test('the main screen shows twelve own fields side by side without scrolling', a
     across: document.documentElement.scrollWidth - document.documentElement.clientWidth,
   }))
   expect(overflow).toEqual({ down: 0, across: 0 })
-  await expect(screen.getByTestId('field-player:Anna').getByTestId('monster')).toHaveCount(1)
   await shot(screen, 'tv-twelve-fields')
   await shot(ben, 'phone-own-field')
 })

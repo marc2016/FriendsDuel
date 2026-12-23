@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { ComponentProps } from 'react'
 import type { RoomView } from '@/generated/messages'
@@ -14,6 +14,7 @@ const lobbySeenByItsAdmin: RoomView = {
   look: 'pixel',
   order: 'FIXED' as const,
   preview: 'SHOWN' as const,
+  advance: 'AUTOMATIC' as const,
   match: null,
   roundTypes: [],
   playlist: [],
@@ -50,7 +51,7 @@ const lobbySeenByItsAdmin: RoomView = {
 }
 
 describe('RoomSection', () => {
-  it('applies a changed number of places in the lobby', async () => {
+  it('saves a changed number of places in the lobby by itself', async () => {
     const user = userEvent.setup()
     const onSetMaxPlayers = vi.fn()
     renderSection({ onSetMaxPlayers })
@@ -59,16 +60,16 @@ describe('RoomSection', () => {
     expect(places).toHaveValue(12)
     await user.clear(places)
     await user.type(places, '6')
-    await user.click(screen.getByRole('button', { name: 'Spielerplätze übernehmen' }))
 
-    expect(onSetMaxPlayers).toHaveBeenCalledExactlyOnceWith(6)
+    await waitFor(() => expect(onSetMaxPlayers).toHaveBeenCalledExactlyOnceWith(6))
+    expect(screen.queryByRole('button', { name: /übernehmen/ })).toBeNull()
   })
 
   it('only shows the number of places once the evening runs', () => {
     renderSection({}, { ...lobbySeenByItsAdmin, phase: 'ROUND', maxPlayers: 8 })
 
     expect(screen.queryByLabelText('Spielerplätze')).toBeNull()
-    expect(screen.queryByRole('button', { name: 'Spielerplätze übernehmen' })).toBeNull()
+    expect(screen.queryByRole('button', { name: /übernehmen/ })).toBeNull()
     expect(screen.getByText('Spielerplätze').nextElementSibling).toHaveTextContent('8')
   })
 
@@ -120,6 +121,35 @@ describe('RoomSection', () => {
   })
 })
 
+describe('RoomSection: Automatisch weiter', () => {
+  it('shows whether the show goes on by itself', () => {
+    renderSection({}, { ...lobbySeenByItsAdmin, advance: 'MANUAL' })
+
+    expect(screen.getByRole('checkbox', { name: 'Automatisch weiter' })).not.toBeChecked()
+    expect(screen.getByText(/wartet die Show, bis du „Weiter“ drückst/)).toBeInTheDocument()
+  })
+
+  it('switches the show to go on by itself', async () => {
+    const user = userEvent.setup()
+    const onSetShowAdvance = vi.fn()
+    renderSection({ onSetShowAdvance }, { ...lobbySeenByItsAdmin, advance: 'MANUAL' })
+
+    await user.click(screen.getByRole('checkbox', { name: 'Automatisch weiter' }))
+
+    expect(onSetShowAdvance).toHaveBeenCalledExactlyOnceWith('AUTOMATIC')
+  })
+
+  it('switches the show back to wait for the room admin, also during the evening', async () => {
+    const user = userEvent.setup()
+    const onSetShowAdvance = vi.fn()
+    renderSection({ onSetShowAdvance }, { ...lobbySeenByItsAdmin, phase: 'ROUND_BREAK' })
+
+    await user.click(screen.getByRole('checkbox', { name: 'Automatisch weiter' }))
+
+    expect(onSetShowAdvance).toHaveBeenCalledExactlyOnceWith('MANUAL')
+  })
+})
+
 function renderSection(
   controls: Partial<ComponentProps<typeof RoomSection>['controls']> = {},
   room: RoomView = lobbySeenByItsAdmin,
@@ -129,6 +159,7 @@ function renderSection(
       room={room}
       controls={{
         onSetMaxPlayers: vi.fn(),
+        onSetShowAdvance: vi.fn(),
         onSetRoomLook: vi.fn(),
         onCloseRoom: vi.fn(),
         ...controls,

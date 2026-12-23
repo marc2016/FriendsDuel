@@ -57,15 +57,34 @@ final class RoomProjection {
   private RoomProjection() {}
 
   static RoomView viewFor(Room room, Nickname viewer, RoundTypes roundTypes, Instant now) {
-    return view(room, Optional.of(viewer), roundTypes, now);
+    return viewFor(room, viewer, roundTypeViews(roundTypes), now);
   }
 
   static RoomView spectatorViewFor(Room room, RoundTypes roundTypes, Instant now) {
-    return view(room, Optional.empty(), roundTypes, now);
+    return spectatorViewFor(room, roundTypeViews(roundTypes), now);
+  }
+
+  static RoomView viewFor(
+      Room room, Nickname viewer, List<RoundTypeView> roundTypeViews, Instant now) {
+    return view(room, Optional.of(viewer), roundTypeViews, now);
+  }
+
+  static RoomView spectatorViewFor(Room room, List<RoundTypeView> roundTypeViews, Instant now) {
+    return view(room, Optional.empty(), roundTypeViews, now);
+  }
+
+  /**
+   * The games on offer, the same for every viewer. Their choices come from the database, so a room
+   * shown to all its devices asks for them once, not once per device.
+   */
+  static List<RoundTypeView> roundTypeViews(RoundTypes roundTypes) {
+    return roundTypes.available().stream()
+        .map(roundType -> roundTypeView(roundType, roundTypes))
+        .toList();
   }
 
   private static RoomView view(
-      Room room, Optional<Nickname> viewer, RoundTypes roundTypes, Instant now) {
+      Room room, Optional<Nickname> viewer, List<RoundTypeView> roundTypeViews, Instant now) {
     return new RoomView(
         room.code(),
         room.phase(),
@@ -75,10 +94,9 @@ final class RoomProjection {
         room.look(),
         room.order(),
         room.preview(),
+        room.advance(),
         playlistView(room, viewer, now),
-        roundTypes.available().stream()
-            .map(roundType -> roundTypeView(roundType, roundTypes))
-            .toList(),
+        roundTypeViews,
         room.match() == null ? null : matchView(room, viewer, now));
   }
 
@@ -89,13 +107,15 @@ final class RoomProjection {
         roundType.id(),
         roundType.name(),
         presentation.description(),
+        presentation.steps(),
         presentation.lineup(),
         presentation.minutes(),
         roundTypes.defaultSettingsOf(roundType),
         roundTypes.settingsChoicesOf(roundType),
         offered,
         offered ? null : roundType.notOfferedReason(),
-        roundType.botsCanPlay());
+        roundType.botsCanPlay(),
+        roundTypes.thinkingBotsAvailable() && roundType.thinkingBotsCanPlay());
   }
 
   static RoomOverview overviewOf(Collection<Room> rooms) {
@@ -176,7 +196,7 @@ final class RoomProjection {
     if (!room.isInLead()) {
       return null;
     }
-    int position = room.match().positionOf(room.match().roundIndex());
+    int position = room.match().positionOf(room.match().roundIndex() + 1);
     PlaylistEntry entry = room.playlist().get(position);
     return new LeadView(
         room.leadStartedAt().orElseThrow().toEpochMilli(),
@@ -196,7 +216,7 @@ final class RoomProjection {
             .toList(),
         roundView(room, viewer, now),
         room.winner().orElse(null),
-        room.order() == EveningOrder.WHEEL
+        room.order() == EveningOrder.WHEEL && !room.upcomingIsRevealed(now)
             ? null
             : room.upcomingEntry()
                 .map(entry -> upcomingRoundView(room, entry, viewer, now))
@@ -208,6 +228,7 @@ final class RoomProjection {
                 room.missingTeams(),
                 match.pauses().isForMissingTeam(),
                 room.isInIntro(),
+                room.isInStandings(),
                 room.introEndsAt().map(Instant::toEpochMilli).orElse(null),
                 room.greetingStartsAt().map(Instant::toEpochMilli).orElse(null),
                 room.greetings().stream()
@@ -255,10 +276,14 @@ final class RoomProjection {
         hidden);
   }
 
-  // While the next game of a surprise is still hidden, the round shows nothing of it.
-  private static RoundView roundView(Room room, Optional<Nickname> viewer, Instant now) {
+  // While the next game of a surprise is still hidden, the round shows nothing of it. Before the
+  // first round there is none to show.
+  private static @Nullable RoundView roundView(Room room, Optional<Nickname> viewer, Instant now) {
     Match match = room.match();
     Round<?> round = match.round();
+    if (round == null) {
+      return null;
+    }
     int position = match.positionOf(match.roundIndex());
     PlaylistEntry entry = room.playlist().get(position);
     boolean hidden = room.isHiddenFrom(position, viewer, now);

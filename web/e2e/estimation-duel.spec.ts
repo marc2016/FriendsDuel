@@ -11,6 +11,7 @@ import {
   playersIn,
   playlistOf,
   watchOn,
+  startEvening,
 } from './lobby'
 
 test.afterEach(closeOpenDevices)
@@ -26,12 +27,16 @@ async function addEstimationDuel(page: Page) {
   await closeSettings(page)
 }
 
-async function expectRoundViewWithoutScrolling(screen: Page) {
-  const overflow = await screen.evaluate(() => ({
+async function expectNoScrolling(page: Page) {
+  const overflow = await page.evaluate(() => ({
     down: document.documentElement.scrollHeight - document.documentElement.clientHeight,
     across: document.documentElement.scrollWidth - document.documentElement.clientWidth,
   }))
   expect(overflow).toEqual({ down: 0, across: 0 })
+}
+
+async function expectRoundViewWithoutScrolling(screen: Page) {
+  await expectNoScrolling(screen)
   await expect(screen.getByTestId('round-view')).toBeInViewport({ ratio: 1 })
 }
 
@@ -59,7 +64,7 @@ test('two phones without a main screen estimate a question in the number field, 
     /Schätzduell.*5 Fragen · alle Pakete · 30 s · 10 Punkte · Bonus 5/,
   ])
 
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
 
   for (const page of [anna, ben]) {
     await expect(page.getByText(/^Frage 1 von 5/)).toBeVisible()
@@ -70,12 +75,15 @@ test('two phones without a main screen estimate a question in the number field, 
   await expect(field).toHaveValue('2.400.000')
   await anna.getByRole('button', { name: 'Abschicken' }).click()
   // The question is drawn at random; a year is shown without thousands points.
-  await expect(anna.getByText(/^Deine Schätzung: 2\.?400\.?000/)).toBeVisible()
+  await expect(anna.getByRole('region', { name: 'Runde', exact: true })).toContainText(
+    /Deine Schätzung: 2\.?400\.?000/,
+  )
   await expect(field).toBeHidden()
-  await expect(ben.getByRole('list', { name: 'Spieler' }).getByRole('listitem')).toHaveText([
-    'Anna✓ hat geschätzt',
-    'Ben',
-  ])
+  await expect(anna.getByText('Warten auf Ben')).toBeVisible()
+  await expect(
+    ben.getByRole('region', { name: 'Team Blau' }).getByTestId('done-lamp'),
+  ).toHaveAccessibleName('ist noch dran')
+  await expect(ben.getByText('1 von 1 fertig')).toBeVisible()
   await expect(ben.getByText(/2\.?400\.?000/)).toHaveCount(0)
 
   await estimate(ben, '1')
@@ -87,7 +95,9 @@ test('two phones without a main screen estimate a question in the number field, 
       .getByRole('listitem')
     await expect(estimates).toHaveCount(2)
     await expect(estimates.first()).toContainText('Am nächsten')
-    await expect(page.getByText(/^Richtig:/)).toBeVisible()
+    await expect(
+      page.getByRole('figure', { name: 'Zahlenstrahl' }).getByRole('img', { name: 'Anna' }),
+    ).toBeVisible()
     await expect(page.getByText(/^Quelle:/)).toBeVisible()
     await expect(page.getByText(/Punkte dieser Runde: Rot 1?0 · Blau 1?0/)).toBeVisible()
   }
@@ -96,7 +106,7 @@ test('two phones without a main screen estimate a question in the number field, 
 test('a rejected estimate stays in the number field with points', async ({ browser }) => {
   const { anna } = await twoPlayers(browser)
   await addEstimationDuel(anna)
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
 
   await estimate(anna, '1000000000000')
 
@@ -112,7 +122,7 @@ test('a main screen of 1920 × 1080 shows without scrolling first the question a
   await watchOn(screen, anna)
   await addEstimationDuel(anna)
 
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
 
   const roundView = screen.getByTestId('round-view')
   await expect(roundView.getByText(/^Frage 1 von 5/)).toBeVisible()
@@ -134,4 +144,38 @@ test('a main screen of 1920 × 1080 shows without scrolling first the question a
   await expect(roundView.getByText(/^Quelle:/)).toBeVisible()
   await expectRoundViewWithoutScrolling(screen)
   await expect(screen.getByRole('textbox')).toHaveCount(0)
+})
+
+test('the own screen of a laptop shows question, field and both teams, then the reveal, without scrolling', async ({
+  browser,
+}) => {
+  const laptop = { viewport: { width: 1366, height: 768 } }
+  const anna = await phone(browser, laptop)
+  const ben = await phone(browser, laptop)
+  await openRoom(anna, 'Anna', 'Rot')
+  await followInvitation(ben, anna)
+  await joinRoom(ben, 'Ben', 'Blau')
+  await expect(playersIn(anna, 'Blau')).toHaveText(['Ben'])
+  await addEstimationDuel(anna)
+  await startEvening(anna)
+
+  const panel = anna.getByTestId('studio-wall')
+  await expect(anna.getByTestId('footer-bar').getByPlaceholder('Deine Schätzung')).toBeVisible()
+  const desk = (team: string) =>
+    anna.getByRole('region', { name: `Team ${team}`, exact: true }).getByTestId('podium-desk')
+  const [red, blue, around] = await Promise.all(
+    [desk('Rot'), desk('Blau'), panel].map(async (part) => (await part.boundingBox())!),
+  )
+  expect(Math.abs(red.y - blue.y)).toBeLessThanOrEqual(1)
+  expect(Math.abs(red.x - around.x)).toBeLessThanOrEqual(1)
+  expect(Math.abs(blue.x + blue.width - around.x - around.width)).toBeLessThanOrEqual(1)
+  await expectNoScrolling(anna)
+
+  await estimate(anna, '1500')
+  await expect(anna.getByText('Warten auf Ben')).toBeVisible()
+  await expectNoScrolling(anna)
+
+  await estimate(ben, '3000')
+  await expect(anna.getByRole('figure', { name: 'Zahlenstrahl' })).toBeVisible()
+  await expectNoScrolling(anna)
 })

@@ -25,7 +25,7 @@ function byOpening(one: RoomSummaryView, other: RoomSummaryView) {
   return one.openedAt - other.openedAt || one.code.localeCompare(other.code)
 }
 
-type AskedAbout = { account: string } | 'tmdbApiKeySave' | 'tmdbApiKeyRemoval'
+type AskedAbout = { account: string } | 'tmdbApiKeySave' | 'tmdbApiKeyRemoval' | 'languageModel'
 
 type SiteAdminPageProps = {
   rooms?: RoomSummaryView[]
@@ -44,6 +44,9 @@ type SiteAdminPageProps = {
   onRemoveTmdbApiKey: () => void
   onSwitchTestRound: (enabled: boolean) => void
   onSwitchMusicQuiz: (enabled: boolean) => void
+  onSaveLanguageModel: (url: string, model: string, apiKey: string) => void
+  onRemoveLanguageModel: () => void
+  onSwitchThinkingBots: (enabled: boolean) => void
 }
 
 export function SiteAdminPage({
@@ -63,12 +66,16 @@ export function SiteAdminPage({
   onRemoveTmdbApiKey,
   onSwitchTestRound,
   onSwitchMusicQuiz,
+  onSaveLanguageModel,
+  onRemoveLanguageModel,
+  onSwitchThinkingBots,
 }: SiteAdminPageProps) {
   const [askedAbout, setAskedAbout] = useState<AskedAbout>()
   const [answeredAccounts, setAnsweredAccounts] = useState(accounts)
   const [answeredSettings, setAnsweredSettings] = useState(siteSettings)
   const [overviewCurrentBefore, setOverviewCurrentBefore] = useState(overviewCurrent)
   const askedAboutTmdbApiKey = askedAbout === 'tmdbApiKeySave' || askedAbout === 'tmdbApiKeyRemoval'
+  const askedAboutSettings = askedAboutTmdbApiKey || askedAbout === 'languageModel'
   // Accounts sent anew answer the question, so a later problem belongs to the rooms again.
   if (accounts !== answeredAccounts) {
     setAnsweredAccounts(accounts)
@@ -77,12 +84,12 @@ export function SiteAdminPage({
   // Settings sent anew answer the question about the key.
   if (siteSettings !== answeredSettings) {
     setAnsweredSettings(siteSettings)
-    if (askedAboutTmdbApiKey) setAskedAbout(undefined)
+    if (askedAboutSettings) setAskedAbout(undefined)
   }
   // A lost connection never answers the question about the key.
   if (overviewCurrent !== overviewCurrentBefore) {
     setOverviewCurrentBefore(overviewCurrent)
-    if (!overviewCurrent && askedAboutTmdbApiKey && problem === undefined) setAskedAbout(undefined)
+    if (!overviewCurrent && askedAboutSettings && problem === undefined) setAskedAbout(undefined)
   }
   const askedAboutAccount = typeof askedAbout === 'object' ? askedAbout.account : undefined
 
@@ -135,6 +142,16 @@ export function SiteAdminPage({
             }}
             onSwitchTestRound={onSwitchTestRound}
             onSwitchMusicQuiz={onSwitchMusicQuiz}
+            languageModelProblem={askedAbout === 'languageModel' ? problem : undefined}
+            onSaveLanguageModel={(url, model, apiKey) => {
+              setAskedAbout('languageModel')
+              onSaveLanguageModel(url, model, apiKey)
+            }}
+            onRemoveLanguageModel={() => {
+              setAskedAbout('languageModel')
+              onRemoveLanguageModel()
+            }}
+            onSwitchThinkingBots={onSwitchThinkingBots}
           />
         </>
       ) : (
@@ -225,14 +242,16 @@ function RoomCard({ room, onClose }: { room: RoomSummaryView; onClose: () => voi
             Startseite.
           </p>
           <div className="flex flex-wrap gap-3">
-            <Button onClick={onClose}>Ja, schließen</Button>
-            <Button variant="outline" onClick={() => setConfirming(false)}>
+            <Button variant="danger" onClick={onClose}>
+              Ja, schließen
+            </Button>
+            <Button variant="secondary" onClick={() => setConfirming(false)}>
               Abbrechen
             </Button>
           </div>
         </div>
       ) : (
-        <Button variant="outline" onClick={() => setConfirming(true)}>
+        <Button variant="danger" onClick={() => setConfirming(true)}>
           Schließen
         </Button>
       )}
@@ -331,8 +350,10 @@ function AccountCard({
             Verlauf sind dann weg, und alle Geräte des Kontos werden abgemeldet.
           </p>
           <div className="flex flex-wrap gap-3">
-            <Button onClick={onDelete}>Ja, löschen</Button>
-            <Button variant="outline" onClick={() => setAsking('nothing')}>
+            <Button variant="danger" onClick={onDelete}>
+              Ja, löschen
+            </Button>
+            <Button variant="secondary" onClick={() => setAsking('nothing')}>
               Abbrechen
             </Button>
           </div>
@@ -340,10 +361,10 @@ function AccountCard({
       )}
       {asking === 'nothing' && (
         <div className="flex flex-wrap gap-3">
-          <Button variant="outline" onClick={() => setAsking('newPassword')}>
+          <Button variant="secondary" onClick={() => setAsking('newPassword')}>
             Passwort zurücksetzen
           </Button>
-          <Button variant="outline" onClick={() => setAsking('deletion')}>
+          <Button variant="danger" onClick={() => setAsking('deletion')}>
             Löschen
           </Button>
         </div>
@@ -379,7 +400,7 @@ function PasswordReset({
       />
       <div className="flex flex-wrap gap-3">
         <Button type="submit">Festlegen</Button>
-        <Button type="button" variant="outline" onClick={onCancel}>
+        <Button type="button" variant="secondary" onClick={onCancel}>
           Abbrechen
         </Button>
       </div>
@@ -397,6 +418,10 @@ function Settings({
   onRemoveTmdbApiKey,
   onSwitchTestRound,
   onSwitchMusicQuiz,
+  languageModelProblem,
+  onSaveLanguageModel,
+  onRemoveLanguageModel,
+  onSwitchThinkingBots,
 }: Pick<
   SiteAdminPageProps,
   | 'siteSettings'
@@ -406,9 +431,17 @@ function Settings({
   | 'onRemoveTmdbApiKey'
   | 'onSwitchTestRound'
   | 'onSwitchMusicQuiz'
-> & { overviewCurrent: boolean; checkingTmdbApiKey: boolean }) {
+  | 'onSaveLanguageModel'
+  | 'onRemoveLanguageModel'
+  | 'onSwitchThinkingBots'
+> & {
+  overviewCurrent: boolean
+  checkingTmdbApiKey: boolean
+  languageModelProblem?: string
+}) {
   const testRoundId = useId()
   const musicQuizId = useId()
+  const thinkingBotsId = useId()
   useEffect(() => {
     if (overviewCurrent) onShowSiteSettings()
   }, [overviewCurrent, onShowSiteSettings])
@@ -442,7 +475,7 @@ function Settings({
             role="switch"
             aria-checked={siteSettings.testRoundEnabled}
             aria-labelledby={testRoundId}
-            variant="outline"
+            variant="secondary"
             onClick={() => onSwitchTestRound(!siteSettings.testRoundEnabled)}
           >
             {siteSettings.testRoundEnabled ? 'An' : 'Aus'}
@@ -482,10 +515,43 @@ function Settings({
             role="switch"
             aria-checked={siteSettings.musicQuizEnabled}
             aria-labelledby={musicQuizId}
-            variant="outline"
+            variant="secondary"
             onClick={() => onSwitchMusicQuiz(!siteSettings.musicQuizEnabled)}
           >
             {siteSettings.musicQuizEnabled ? 'An' : 'Aus'}
+          </Button>
+        </div>
+      )}
+      {siteSettings && (
+        <LanguageModelForm
+          siteSettings={siteSettings}
+          connected={overviewCurrent}
+          problem={languageModelProblem}
+          onSave={onSaveLanguageModel}
+          onRemove={onRemoveLanguageModel}
+        />
+      )}
+      {siteSettings && (
+        <div className="flex items-center justify-between gap-4 rounded-lg border bg-card p-4 text-card-foreground">
+          <div className="flex min-w-0 flex-col gap-1">
+            <p id={thinkingBotsId} className="font-semibold">
+              KI-Bots
+            </p>
+            <p className="text-sm text-muted-foreground">
+              {siteSettings.languageModelUrl
+                ? 'Eingeschaltet können Raum-Admins Bots mit Sprachmodell dazuholen: Quiz-Ass, Spaßvogel und Bluffer.'
+                : 'Richte zuerst ein Sprachmodell ein.'}
+            </p>
+          </div>
+          <Button
+            role="switch"
+            aria-checked={siteSettings.thinkingBotsEnabled}
+            aria-labelledby={thinkingBotsId}
+            variant="secondary"
+            disabled={!siteSettings.languageModelUrl && !siteSettings.thinkingBotsEnabled}
+            onClick={() => onSwitchThinkingBots(!siteSettings.thinkingBotsEnabled)}
+          >
+            {siteSettings.thinkingBotsEnabled ? 'An' : 'Aus'}
           </Button>
         </div>
       )}
@@ -543,7 +609,7 @@ function TmdbApiKey({
           Speichern
         </Button>
         {siteSettings.tmdbApiKeySet && (
-          <Button type="button" variant="outline" disabled={!connected} onClick={onRemove}>
+          <Button type="button" variant="danger" disabled={!connected} onClick={onRemove}>
             Entfernen
           </Button>
         )}
@@ -553,6 +619,93 @@ function TmdbApiKey({
           TMDB prüft den Schlüssel …
         </p>
       )}
+      {problem && <Problem>{problem}</Problem>}
+    </form>
+  )
+}
+
+// Any endpoint that speaks the OpenAI chat completions API: a hosted service or one on the
+// server's own network. The key is never sent back; an empty field keeps the saved one.
+function LanguageModelForm({
+  siteSettings,
+  connected,
+  problem,
+  onSave,
+  onRemove,
+}: {
+  siteSettings: SiteSettingsView
+  connected: boolean
+  problem?: string
+  onSave: (url: string, model: string, apiKey: string) => void
+  onRemove: () => void
+}) {
+  const [url, setUrl] = useState(siteSettings.languageModelUrl ?? '')
+  const [model, setModel] = useState(siteSettings.languageModelName ?? '')
+  const [apiKey, setApiKey] = useState('')
+  const urlId = useId()
+  const modelId = useId()
+  const keyId = useId()
+
+  function save(event: FormEvent) {
+    event.preventDefault()
+    onSave(url.trim(), model.trim(), apiKey)
+    setApiKey('')
+  }
+
+  return (
+    <form
+      aria-label="Sprachmodell"
+      onSubmit={save}
+      className="flex flex-col gap-3 rounded-lg border bg-card p-4 text-card-foreground"
+    >
+      <p className="font-semibold">Sprachmodell für KI-Bots</p>
+      <p className="text-sm text-muted-foreground">
+        {siteSettings.languageModelUrl
+          ? `Eingerichtet: ${siteSettings.languageModelName} bei ${siteSettings.languageModelUrl}`
+          : 'Kein Sprachmodell eingerichtet. Jeder Dienst mit OpenAI-kompatibler Schnittstelle passt, auch ein eigener wie Ollama.'}
+      </p>
+      <Label htmlFor={urlId}>Adresse</Label>
+      <Input
+        id={urlId}
+        type="url"
+        placeholder="https://api.openai.com/v1"
+        value={url}
+        onChange={(event) => setUrl(event.target.value)}
+        autoComplete="off"
+      />
+      <Label htmlFor={modelId}>Modell</Label>
+      <Input
+        id={modelId}
+        placeholder="gpt-4o-mini"
+        value={model}
+        onChange={(event) => setModel(event.target.value)}
+        autoComplete="off"
+      />
+      <Label htmlFor={keyId}>API-Schlüssel</Label>
+      <Input
+        id={keyId}
+        type="password"
+        placeholder={siteSettings.languageModelKeySet ? 'bleibt, wenn leer' : 'optional'}
+        value={apiKey}
+        onChange={(event) => setApiKey(event.target.value)}
+        autoComplete="off"
+      />
+      <div className="flex flex-wrap gap-3">
+        <Button type="submit" aria-label="Sprachmodell speichern" disabled={!connected}>
+          Speichern
+        </Button>
+        {siteSettings.languageModelUrl && (
+          <Button
+            type="button"
+            variant="danger"
+            aria-label="Sprachmodell entfernen"
+            disabled={!connected}
+            onClick={onRemove}
+          >
+            Entfernen
+          </Button>
+        )}
+      </div>
       {problem && <Problem>{problem}</Problem>}
     </form>
   )

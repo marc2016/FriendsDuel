@@ -11,6 +11,7 @@ import {
   playersIn,
   roomCode,
   scoreboardOf,
+  startEvening,
   switchHelpOff,
 } from '../e2e/lobby'
 import { SITE_ADMIN_SECRET } from '../e2e/siteAdminSecret'
@@ -32,7 +33,7 @@ async function startEveningOfAnnaAndBen(browser: Browser) {
   const { anna, ben } = await seatAnnaAndBen(browser)
   const code = await roomCode(anna).textContent()
   await addTestRound(anna, 30)
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
   for (const page of [anna, ben]) {
     await expect(page.getByText('Runde 1 von 1', { exact: true })).toBeVisible()
   }
@@ -135,7 +136,7 @@ test('two browsers play a poster over the one address until it resolves unsolved
   await addPosterRound(anna, { posterCount: 1, secondsUntilSharp: 10 })
   await switchHelpOff(anna, 0)
 
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
 
   const poster = anna.getByRole('img', { name: 'Plakat 1 von 1' })
   await expect(poster).toBeVisible()

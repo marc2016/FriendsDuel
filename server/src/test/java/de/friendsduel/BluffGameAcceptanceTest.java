@@ -81,7 +81,7 @@ class BluffGameAcceptanceTest {
       screen.watchRoom(code);
       jdbc.sql("UPDATE bluff_questions SET enabled = (id = :id)").param("id", POEMPEL).update();
       anna.addPlaylistEntry("bluffGame", ONE_QUESTION);
-      anna.startEvening();
+      anna.startEveningPastTheCard();
       for (var device : new BrowserConnection[] {anna, ben, carla, dirk}) {
         device.nextMessageOfType("roundStarted");
       }

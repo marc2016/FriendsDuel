@@ -1,6 +1,9 @@
+import type { ReactNode } from 'react'
+import { InBar } from '@/components/InBar'
 import { Button } from '@/components/ui/button'
 import { Problem } from '@/components/Problem'
 import type { DrawingGuessView } from '@/generated/messages'
+import { fieldSize } from '@/rounds/fieldSize'
 import type { PhoneViewProps } from '@/rounds/roundTypes'
 import { DrawingBoard } from '@/rounds/drawingGuess/DrawingBoard'
 import { useStrokePiecesSinceView } from '@/rounds/drawingGuess/drawingEffects'
@@ -8,6 +11,8 @@ import { DrawingPad } from '@/rounds/drawingGuess/DrawingPad'
 import { GuessHistory } from '@/rounds/drawingGuess/GuessHistory'
 import { strokesOf } from '@/rounds/drawingGuess/strokes'
 import { pointsText, resultText, roundPointsText } from '@/rounds/drawingGuess/texts'
+
+const SHEET = fieldSize(4 / 3, 9)
 
 const GO = 1
 const SWAP = 2
@@ -34,14 +39,16 @@ export function DrawingGuessPhoneView({ content, allowedActions, act, problem }:
         <div className="flex flex-col gap-3">
           <TermCard label="Du zeichnest" term={view.term} />
           <p className="text-[0.875em]">Keine Buchstaben oder Zahlen zeichnen!</p>
-          <div className="flex flex-wrap gap-2">
-            <Button onClick={() => act('DRAW', { choice: GO })}>Los</Button>
-            {view.canSwap && (
-              <Button variant="outline" onClick={() => act('DRAW', { choice: SWAP })}>
-                Anderer Begriff
-              </Button>
-            )}
-          </div>
+          <InBar>
+            <div className="flex flex-wrap gap-2">
+              <Button onClick={() => act('DRAW', { choice: GO })}>Los</Button>
+              {view.canSwap && (
+                <Button variant="secondary" onClick={() => act('DRAW', { choice: SWAP })}>
+                  Anderer Begriff
+                </Button>
+              )}
+            </div>
+          </InBar>
           {problem && <Problem>{problem}</Problem>}
         </div>
       )}
@@ -53,26 +60,28 @@ export function DrawingGuessPhoneView({ content, allowedActions, act, problem }:
       {view.phase === 'DRAWING' && canDraw && (
         <>
           <TermCard label="Du zeichnest" term={view.term} />
-          <DrawingPad
-            pictureNumber={view.pictureNumber}
-            fromServer={fromServer}
-            onPiece={(text) => act('DRAW', { text })}
-            onClear={() => act('DRAW', { choice: CLEAR })}
-            problem={problem}
-          />
-          <GuessHistory view={view} latest={4} />
+          <SheetWithGuesses guesses={<GuessHistory view={view} latest={4} />}>
+            <DrawingPad
+              pictureNumber={view.pictureNumber}
+              fromServer={fromServer}
+              onPiece={(text) => act('DRAW', { text })}
+              onClear={() => act('DRAW', { choice: CLEAR })}
+              problem={problem}
+            />
+          </SheetWithGuesses>
         </>
       )}
       {view.phase === 'DRAWING' && !canDraw && (
         <>
           <p className="font-semibold">{view.drawer} zeichnet</p>
-          <DrawingBoard strokes={fromServer} />
+          <SheetWithGuesses guesses={<GuessHistory view={view} latest={5} />}>
+            <DrawingBoard strokes={fromServer} />
+          </SheetWithGuesses>
           {view.ownNearGuesses.length > 0 && (
             <p className="font-semibold text-[var(--gold)]">
               Knapp daneben! „{view.ownNearGuesses.at(-1)}“
             </p>
           )}
-          <GuessHistory view={view} latest={5} />
           {!allowedActions.includes('ANSWER') && !view.stealing && (
             <p className="panel-quiet px-3 py-2 font-semibold">
               Stehlen ab {view.stealAtRemainingSeconds} s Restzeit
@@ -84,9 +93,23 @@ export function DrawingGuessPhoneView({ content, allowedActions, act, problem }:
         <>
           <TermCard label={resultText(view)} term={view.term} />
           {pointsText(view) && <p className="font-semibold">{pointsText(view)}</p>}
-          <DrawingBoard strokes={fromServer} />
+          <div className="studio-field" style={SHEET}>
+            <DrawingBoard strokes={fromServer} />
+          </div>
         </>
       )}
+    </div>
+  )
+}
+
+/** The sheet with the latest guesses: beside it on a large screen, below it on a phone. */
+function SheetWithGuesses({ guesses, children }: { guesses: ReactNode; children: ReactNode }) {
+  return (
+    <div className="flex flex-col gap-3 md:grid md:grid-cols-[minmax(0,1fr)_minmax(8rem,12rem)]">
+      <div className="studio-field" style={SHEET}>
+        {children}
+      </div>
+      {guesses}
     </div>
   )
 }

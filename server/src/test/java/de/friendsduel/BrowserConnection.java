@@ -12,6 +12,7 @@ import java.util.List;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.TimeUnit;
+import java.util.function.Predicate;
 import org.springframework.web.socket.TextMessage;
 import org.springframework.web.socket.WebSocketHttpHeaders;
 import org.springframework.web.socket.WebSocketSession;
@@ -364,6 +365,12 @@ final class BrowserConnection implements AutoCloseable {
         """);
   }
 
+  /** Starts the evening and, as room admin, the first round at once without waiting on its card. */
+  void startEveningPastTheCard() throws Exception {
+    startEvening();
+    startNextRound();
+  }
+
   void buzz() throws Exception {
     send(
         """
@@ -380,10 +387,10 @@ final class BrowserConnection implements AutoCloseable {
     send(JSON.writeValueAsString(message));
   }
 
-  void declareReady() throws Exception {
+  void acceptAnnouncement() throws Exception {
     send(
         """
-        {"type":"declareReady"}
+        {"type":"acceptAnnouncement"}
         """);
   }
 
@@ -491,6 +498,14 @@ final class BrowserConnection implements AutoCloseable {
     return view;
   }
 
+  JsonNode nextViewWhere(Predicate<JsonNode> wanted) throws Exception {
+    JsonNode view = nextView();
+    while (!wanted.test(view)) {
+      view = nextView();
+    }
+    return view;
+  }
+
   JsonNode nextViewIn(String phase) throws Exception {
     JsonNode view = nextView();
     while (!view.get("phase").asString().equals(phase)) {
@@ -505,6 +520,19 @@ final class BrowserConnection implements AutoCloseable {
       message = nextMessage();
     }
     return message;
+  }
+
+  /**
+   * Reads messages until none comes for a second and returns the last one, or null if none came.
+   */
+  JsonNode lastMessageOnceQuiet() throws Exception {
+    JsonNode last = null;
+    String payload;
+    while ((payload = received.poll(1, TimeUnit.SECONDS)) != null) {
+      everythingReceived.add(payload);
+      last = JSON.readTree(payload);
+    }
+    return last;
   }
 
   JsonNode nextMessage() throws Exception {

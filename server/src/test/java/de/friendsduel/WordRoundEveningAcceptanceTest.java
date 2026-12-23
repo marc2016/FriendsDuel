@@ -159,7 +159,7 @@ class WordRoundEveningAcceptanceTest {
       dirk.joinRoom(code, "Dirk", "BLUE");
       anna.addPlaylistEntry("wordRound", ONE_TURN);
       anna.addPlaylistEntry("wordRound", ONE_TURN);
-      anna.startEvening();
+      anna.startEveningPastTheCard();
       String letter = contentIn(anna.nextViewOfARound()).get("letter").asString();
 
       fritz.joinRoom(code, "Fritz", "RED");
@@ -204,7 +204,7 @@ class WordRoundEveningAcceptanceTest {
     carla.joinRoom(code, "Carla", "BLUE");
     dirk.joinRoom(code, "Dirk", "BLUE");
     anna.addPlaylistEntry("wordRound", ONE_TURN);
-    anna.startEvening();
+    anna.startEveningPastTheCard();
     for (var device : new BrowserConnection[] {ben, carla, dirk}) {
       device.nextMessageOfType("roundStarted");
     }

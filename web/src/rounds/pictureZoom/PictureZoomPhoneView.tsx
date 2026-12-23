@@ -36,7 +36,11 @@ export function PictureZoomPhoneView({ content }: PhoneViewProps) {
         <PhaseBadge view={view} className="text-sm" />
       </div>
       {showsPicture(view) && (
-        <ZoomImage view={view} className="h-[42vh]" frameClassName="panel rounded-lg" />
+        <ZoomImage
+          view={view}
+          className="h-[clamp(6rem,calc(100dvh-var(--footer-height,0px)-29rem),50vh)] md:h-[calc(var(--field-room,60vh)-11rem)]"
+          frameClassName="panel rounded-lg"
+        />
       )}
       {solution ? (
         <div className="flex flex-col items-center gap-1 text-center">

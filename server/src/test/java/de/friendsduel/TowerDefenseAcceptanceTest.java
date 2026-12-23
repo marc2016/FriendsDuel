@@ -72,7 +72,7 @@ class TowerDefenseAcceptanceTest {
       carla.joinRoom(code, "Carla", "BLUE");
       dirk.joinRoom(code, "Dirk", "BLUE");
       anna.addPlaylistEntry("towerDefense", ONE_MINUTE);
-      anna.startEvening();
+      anna.startEveningPastTheCard();
       for (var device : new BrowserConnection[] {anna, ben, carla, dirk}) {
         device.nextMessageOfType("roundStarted");
       }

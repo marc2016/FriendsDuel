@@ -11,6 +11,7 @@ import {
   playersIn,
   playlistOf,
   watchOn,
+  startEvening,
 } from './lobby'
 
 test.afterEach(closeOpenDevices)
@@ -72,7 +73,7 @@ test('four phones and a main screen play a pass of Undercover: clues in turn, a 
     /Undercover.*2 Wortpaare · alle Pakete · 2 Hinweisrunden · 30 s je Hinweis · 45 s Abstimmung · 20 Punkte/,
   ])
 
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
 
   const players: Record<string, Page> = { Anna: anna, Ben: ben, Carla: carla, Dirk: dirk }
   const words: Record<string, string> = {}

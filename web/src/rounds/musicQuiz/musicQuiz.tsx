@@ -1,5 +1,11 @@
-import type { MusicQuizEffectUnion, MusicQuizSettings, Team } from '@/generated/messages'
-import type { AvatarCue, RoundEffect, RoundTypeBlocks } from '@/rounds/roundTypes'
+import type {
+  MusicQuizEffectUnion,
+  MusicQuizSettings,
+  MusicQuizView,
+  Team,
+} from '@/generated/messages'
+import type { AvatarCue, RoundEffect, RoundTypeBlocks, TaskPanel } from '@/rounds/roundTypes'
+import { ExampleClip } from '@/rounds/musicQuiz/ExampleClip'
 import { MusicQuizPhoneView } from '@/rounds/musicQuiz/MusicQuizPhoneView'
 import { MusicQuizSettingsFields } from '@/rounds/musicQuiz/MusicQuizSettingsFields'
 import { MusicQuizSpectatorView } from '@/rounds/musicQuiz/MusicQuizSpectatorView'
@@ -19,11 +25,24 @@ export function avatarCues(effect: RoundEffect): AvatarCue[] {
   }
 }
 
+const taskPanel: TaskPanel = {
+  progress: (content) => {
+    const { phase, songNumber, songCount } = content as MusicQuizView
+    return phase === 'unavailable' || songCount === 0
+      ? undefined
+      : `Lied ${songNumber} von ${songCount}`
+  },
+  finished: (content) => ((content as MusicQuizView).reveal ? null : undefined),
+}
+
 export const musicQuiz: RoundTypeBlocks = {
   summary: (settings) => summary(settings as MusicQuizSettings),
   SettingsFields: MusicQuizSettingsFields,
   PhoneView: MusicQuizPhoneView,
+  taskPanel,
+  camera: 'wide',
   SpectatorView: MusicQuizSpectatorView,
+  ExampleClip,
   answerField: { placeholder: 'Titel des Liedes', maxLength: 100 },
   avatarCues,
 }

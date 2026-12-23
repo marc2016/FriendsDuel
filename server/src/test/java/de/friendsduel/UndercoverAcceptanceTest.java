@@ -104,7 +104,7 @@ class UndercoverAcceptanceTest {
       ben.joinRoom(code, "Ben", "RED");
       carla.joinRoom(code, "Carla", "BLUE");
       anna.addPlaylistEntry("undercover");
-      anna.startEvening();
+      anna.startEveningPastTheCard();
 
       JsonNode result = anna.nextViewIn("RESULT");
       assertThat(RoomViews.pointsOf(result, "RED")).isZero();
@@ -127,7 +127,7 @@ class UndercoverAcceptanceTest {
       anna.addPlaylistEntry("undercover", ONE_PAIR_ONE_CLUE_ROUND);
       jdbc.sql("UPDATE undercover_pairs SET enabled = (id = 'uc-et-0001')").update();
       try {
-        anna.startEvening();
+        anna.startEveningPastTheCard();
         Map<String, BrowserConnection> players = new LinkedHashMap<>();
         players.put("Anna", anna);
         players.put("Ben", ben);

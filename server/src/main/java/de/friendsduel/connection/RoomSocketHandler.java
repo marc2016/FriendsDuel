@@ -3,6 +3,7 @@ package de.friendsduel.connection;
 import de.friendsduel.account.Account;
 import de.friendsduel.account.AccountSessions;
 import de.friendsduel.account.Accounts;
+import de.friendsduel.protocol.AcceptAnnouncement;
 import de.friendsduel.protocol.ActInRound;
 import de.friendsduel.protocol.AddBot;
 import de.friendsduel.protocol.AddPlaylistEntry;
@@ -14,7 +15,6 @@ import de.friendsduel.protocol.ClockSynced;
 import de.friendsduel.protocol.CloseOwnRoom;
 import de.friendsduel.protocol.CloseRoom;
 import de.friendsduel.protocol.CorrectScore;
-import de.friendsduel.protocol.DeclareReady;
 import de.friendsduel.protocol.DeleteAccount;
 import de.friendsduel.protocol.DeleteOwnAccount;
 import de.friendsduel.protocol.FindRoom;
@@ -27,6 +27,7 @@ import de.friendsduel.protocol.OpenRoom;
 import de.friendsduel.protocol.PauseMatch;
 import de.friendsduel.protocol.Register;
 import de.friendsduel.protocol.Rejected;
+import de.friendsduel.protocol.RemoveLanguageModel;
 import de.friendsduel.protocol.RemovePlayer;
 import de.friendsduel.protocol.RemovePlaylistEntry;
 import de.friendsduel.protocol.RemoveTmdbApiKey;
@@ -40,6 +41,7 @@ import de.friendsduel.protocol.RoomClosed;
 import de.friendsduel.protocol.RoomDeleted;
 import de.friendsduel.protocol.RoomFound;
 import de.friendsduel.protocol.RoomLeft;
+import de.friendsduel.protocol.SaveLanguageModel;
 import de.friendsduel.protocol.SaveProfile;
 import de.friendsduel.protocol.SaveTmdbApiKey;
 import de.friendsduel.protocol.SeatGranted;
@@ -51,6 +53,7 @@ import de.friendsduel.protocol.SetMaxPlayers;
 import de.friendsduel.protocol.SetMultiplier;
 import de.friendsduel.protocol.SetPlaylistEntrySettings;
 import de.friendsduel.protocol.SetRoomLook;
+import de.friendsduel.protocol.SetShowAdvance;
 import de.friendsduel.protocol.ShowAccounts;
 import de.friendsduel.protocol.ShowLeaderboard;
 import de.friendsduel.protocol.ShowProfile;
@@ -66,6 +69,7 @@ import de.friendsduel.protocol.StartMatch;
 import de.friendsduel.protocol.StartNextRound;
 import de.friendsduel.protocol.SwitchMusicQuiz;
 import de.friendsduel.protocol.SwitchTestRound;
+import de.friendsduel.protocol.SwitchThinkingBots;
 import de.friendsduel.protocol.SyncClock;
 import de.friendsduel.protocol.WatchRoom;
 import de.friendsduel.protocol.Wave;
@@ -76,10 +80,13 @@ import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Room;
 import de.friendsduel.room.RoomChange;
 import de.friendsduel.room.RoomRegistry;
+import de.friendsduel.room.ShowAdvance;
+import de.friendsduel.round.BotThoughtArrived;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundInput;
 import de.friendsduel.round.RoundTypes;
 import de.friendsduel.round.posterround.tmdb.TmdbClient;
+import de.friendsduel.siteadmin.LanguageModel;
 import de.friendsduel.siteadmin.SiteAdminSignIn;
 import de.friendsduel.siteadmin.SiteSettings;
 import de.friendsduel.siteadmin.SiteSettingsChanged;
@@ -128,6 +135,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
   private final AccountSessions accountSessions;
   private final Evenings evenings;
   private final boolean introEnabled;
+  private final ShowAdvance showAdvance;
   private final Map<String, Object> turns = new ConcurrentHashMap<>();
   private final Set<String> plannedBotTurns = ConcurrentHashMap.newKeySet();
 
@@ -146,7 +154,8 @@ class RoomSocketHandler extends TextWebSocketHandler {
       Accounts accounts,
       AccountSessions accountSessions,
       Evenings evenings,
-      @Value("${friendsduel.intro.enabled:true}") boolean introEnabled) {
+      @Value("${friendsduel.intro.enabled:true}") boolean introEnabled,
+      @Value("${friendsduel.show.advance:MANUAL}") ShowAdvance showAdvance) {
     this.json = json;
     this.rooms = rooms;
     this.participants = participants;
@@ -162,6 +171,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
     this.accountSessions = accountSessions;
     this.evenings = evenings;
     this.introEnabled = introEnabled;
+    this.showAdvance = showAdvance;
   }
 
   @EventListener(ApplicationReadyEvent.class)
@@ -174,6 +184,16 @@ class RoomSocketHandler extends TextWebSocketHandler {
         scheduleDeletionIfAbandoned(room);
       }
     }
+  }
+
+  // A reply of the language model changes no room, but the move of a thinking bot that waited for
+  // it: every bot of a running round is asked for its move again.
+  @EventListener(BotThoughtArrived.class)
+  void askBotsAgainAfterAThought() {
+    rooms
+        .all()
+        .forEach(room ->
+            inTurnOfRoomIfStillThere(room.code(), () -> scheduleBotTurns(rooms.find(room.code()))));
   }
 
   @EventListener(SiteSettingsChanged.class)
@@ -232,7 +252,8 @@ class RoomSocketHandler extends TextWebSocketHandler {
         participants.requireInNoRoom(session);
         var nickname = new Nickname(openRoom.nickname());
         Optional<Account> account = accountSessions.signedInAccount(session);
-        Room room = rooms.open(nickname, openRoom.team(), openRoom.avatar(), idOf(account));
+        Room room =
+            rooms.open(nickname, openRoom.team(), openRoom.avatar(), idOf(account), showAdvance);
         inTurnOf(
             room.code(),
             () -> {
@@ -280,10 +301,14 @@ class RoomSocketHandler extends TextWebSocketHandler {
               () -> removePlayer(session, removePlayer.nickname()));
       case MovePlayer movePlayer ->
           inTurnOf(participants.seatOf(session).roomCode(), () -> movePlayer(session, movePlayer));
-      case AddBot addBot ->
-          changeRoomOf(
-              session,
-              (room, requester) -> room.withBotAddedBy(requester, addBot.team(), addBot.level()));
+      case AddBot addBot -> {
+        if (addBot.level().thinks() && !roundTypes.thinkingBotsAvailable()) {
+          throw new RejectionException("KI-Bots sind auf diesem Server nicht eingerichtet.");
+        }
+        changeRoomOf(
+            session,
+            (room, requester) -> room.withBotAddedBy(requester, addBot.team(), addBot.level()));
+      }
       case HandOverAdmin handOverAdmin ->
           changeRoomOf(
               session,
@@ -318,6 +343,15 @@ class RoomSocketHandler extends TextWebSocketHandler {
               (room, requester) ->
                   room.withEveningPreviewSetBy(
                       requester, requireValue(setEveningPreview.preview())));
+      case SetShowAdvance setShowAdvance ->
+          changeRoomAndTell(
+              session,
+              (room, requester) ->
+                  room.withShowAdvanceSetBy(
+                      requester,
+                      requireValue(setShowAdvance.advance()),
+                      clock.instant(),
+                      roundTypes));
       case RemovePlaylistEntry removePlaylistEntry ->
           changeRoomOf(
               session,
@@ -373,7 +407,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
       case Wave wave ->
           changeRoomAndTell(
               session, (room, requester) -> room.withWaveBy(requester, clock.instant()));
-      case DeclareReady declareReady ->
+      case AcceptAnnouncement acceptAnnouncement ->
           changeRoomOf(
               session,
               (room, requester) ->
@@ -391,7 +425,8 @@ class RoomSocketHandler extends TextWebSocketHandler {
           changeRoomAndTell(
               session, (room, requester) -> room.resumedBy(requester, clock.instant(), roundTypes));
       case SkipRound skipRound ->
-          changeRoomOf(session, (room, requester) -> room.withRoundSkippedBy(requester));
+          changeRoomOf(
+              session, (room, requester) -> room.withRoundSkippedBy(requester, clock.instant()));
       case CorrectScore correctScore ->
           changeRoomAndTell(
               session,
@@ -490,6 +525,27 @@ class RoomSocketHandler extends TextWebSocketHandler {
         siteSettings.switchTestRound(switchTestRound.enabled());
         replyWithSiteSettings(session);
       }
+      case SaveLanguageModel saveLanguageModel -> {
+        siteAdmins.require(session);
+        try {
+          siteSettings.saveLanguageModel(
+              saveLanguageModel.url(), saveLanguageModel.model(), saveLanguageModel.apiKey());
+        } catch (IllegalArgumentException incomplete) {
+          throw new RejectionException(
+              "Bitte gib eine Adresse mit http:// oder https:// und ein Modell an.");
+        }
+        replyWithSiteSettings(session);
+      }
+      case RemoveLanguageModel removeLanguageModel -> {
+        siteAdmins.require(session);
+        siteSettings.removeLanguageModel();
+        replyWithSiteSettings(session);
+      }
+      case SwitchThinkingBots switchThinkingBots -> {
+        siteAdmins.require(session);
+        siteSettings.switchThinkingBots(switchThinkingBots.enabled());
+        replyWithSiteSettings(session);
+      }
       case SwitchMusicQuiz switchMusicQuiz -> {
         siteAdmins.require(session);
         siteSettings.switchMusicQuiz(switchMusicQuiz.enabled());
@@ -547,7 +603,11 @@ class RoomSocketHandler extends TextWebSocketHandler {
         new SiteSettingsView(
             siteSettings.tmdbApiKey().isPresent(),
             siteSettings.testRoundEnabled(),
-            siteSettings.musicQuizEnabled()));
+            siteSettings.musicQuizEnabled(),
+            siteSettings.languageModel().map(LanguageModel::url).orElse(null),
+            siteSettings.languageModel().map(LanguageModel::model).orElse(null),
+            siteSettings.languageModel().filter(model -> !model.apiKey().isEmpty()).isPresent(),
+            siteSettings.thinkingBotsEnabled()));
   }
 
   private void replyWithProfileOf(WebSocketSession session, Account account) {

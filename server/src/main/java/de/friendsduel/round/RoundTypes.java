@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import org.jspecify.annotations.Nullable;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.DatabindException;
@@ -18,10 +19,22 @@ public class RoundTypes implements RoundStarter, SettingsValidator {
 
   private final List<RoundType<?, ?>> available;
   private final JsonMapper json;
+  private final BotMind mind;
 
   public RoundTypes(List<RoundType<?, ?>> available, JsonMapper json) {
+    this(available, json, BotMind.NONE);
+  }
+
+  @Autowired
+  public RoundTypes(List<RoundType<?, ?>> available, JsonMapper json, BotMind mind) {
     this.available = List.copyOf(available);
     this.json = json;
+    this.mind = mind;
+  }
+
+  /** Whether thinking bots can be added: a language model is set up and switched on. */
+  public boolean thinkingBotsAvailable() {
+    return mind.available();
   }
 
   public List<RoundType<?, ?>> available() {
@@ -94,6 +107,13 @@ public class RoundTypes implements RoundStarter, SettingsValidator {
   public boolean botsCanPlay(String roundTypeId) {
     return available.stream()
         .anyMatch(roundType -> roundType.id().equals(roundTypeId) && roundType.botsCanPlay());
+  }
+
+  @Override
+  public boolean thinkingBotsCanPlay(String roundTypeId) {
+    return available.stream()
+        .anyMatch(
+            roundType -> roundType.id().equals(roundTypeId) && roundType.thinkingBotsCanPlay());
   }
 
   public RoundType<?, ?> roundType(String roundTypeId) {

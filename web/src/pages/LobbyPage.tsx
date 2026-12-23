@@ -1,16 +1,19 @@
 import type { ReactNode } from 'react'
-import { Logo } from '@/components/Logo'
-import { Playlist } from '@/components/Playlist'
+import { FooterBar } from '@/components/FooterBar'
 import { Problem } from '@/components/Problem'
 import { RoomSettingsMenu, type SettingsControls } from '@/components/settings/RoomSettingsMenu'
 import { Stage } from '@/components/Stage'
-import { LitPanel } from '@/components/LitPanel'
+import { LobbyHost } from '@/components/stage/LobbyHost'
+import { freeSeatsIn, lobbyLine } from '@/components/stage/lobbyLine'
+import { ProgrammeWall } from '@/components/stage/ProgrammeWall'
 import { TeamPodium } from '@/components/stage/TeamPodium'
 import { Button } from '@/components/ui/button'
 import type { RoomView, Team } from '@/generated/messages'
 import { invitationLink } from '@/lib/invitation'
 import { useWideScreen } from '@/lib/useWideScreen'
+import { cn } from '@/lib/utils'
 import { ownTeamIn, viewerIn } from '@/lib/viewer'
+import { StudioBackdrop } from '@/looks/studioRoom/StudioBackdrop'
 
 type LobbyPageProps = {
   room: RoomView
@@ -22,6 +25,16 @@ type LobbyPageProps = {
   problem?: string
 }
 
+// On a phone both desks stand side by side while every figure is still easy to see; larger teams
+// get the whole width, and from this many on two rows of figures.
+const MOST_SIDE_BY_SIDE = 3
+const MOST_IN_ONE_ROW = 6
+
+/**
+ * The lobby in the studio (issues 205 and 213): the games of the evening on the wall, red on the
+ * left and blue on the right at their desks. A large screen has the buttons and the invitation in
+ * the bar at the bottom, a phone below the desks.
+ */
 export function LobbyPage({
   room,
   onChangeTeam,
@@ -33,63 +46,80 @@ export function LobbyPage({
 }: LobbyPageProps) {
   const viewerIsAdmin = viewerIn(room).admin
   const ownTeam = ownTeamIn(room)
-  const otherTeams = room.teams.filter((team) => team !== ownTeam)
-  // Beside the own team on a big screen the other teams have the same room, so they stand as big.
   const wide = useWideScreen()
+  const largestTeam = Math.max(...room.teams.map((team) => team.players.length))
+
+  const actions = (
+    <>
+      {viewerIsAdmin && <Button onClick={onStartMatch}>Abend starten</Button>}
+      {viewerIsAdmin && (
+        <RoomSettingsMenu room={room} controls={settingsControls} problem={problem} />
+      )}
+      {room.teams
+        .filter((team) => team !== ownTeam)
+        .map((team) => (
+          <Button key={team.id} variant="secondary" onClick={() => onChangeTeam(team.id)}>
+            Zu {team.name} wechseln
+          </Button>
+        ))}
+      <Button variant="secondary" onClick={onLeave}>
+        Raum verlassen
+      </Button>
+    </>
+  )
+  const size = wide || largestTeam <= MOST_IN_ONE_ROW ? 'desk' : 'hero'
+  const podiums = room.teams.map((team) => (
+    <TeamPodium
+      key={team.id}
+      team={team}
+      size={size}
+      freeSeats={size === 'desk' ? freeSeatsIn(room, team.id) : 0}
+    />
+  ))
 
   return (
-    <Stage>
-      {/* On a phone everything stands in one column. From lg on the lobby takes three columns:
-          room code, own team and the other teams side by side, below them the playlist over two
-          columns and the actions in the third, so that a big screen shows it all without scrolling. */}
-      <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-4 px-4 py-6 lg:grid lg:max-w-7xl lg:grid-cols-3 lg:content-center lg:gap-x-8 lg:gap-y-6 lg:px-8 lg:text-lg">
-        {accountField && (
-          <div className="self-end lg:col-start-3 lg:row-start-1 lg:self-center lg:justify-self-end">
-            {accountField}
+    <Stage backdrop={<StudioBackdrop room={room} calm />}>
+      <main
+        data-testid="own-studio"
+        className="own-studio own-lobby mx-auto flex min-h-[calc(100dvh-var(--footer-height,0px))] w-full max-w-md flex-col gap-3 px-4 py-3 md:max-w-7xl md:px-8 md:py-4"
+      >
+        <ProgrammeWall room={room} corner={accountField} />
+        {problem && <Problem>{problem}</Problem>}
+        {wide ? (
+          <div className="own-studio-teams">
+            {podiums}
+            <LobbyHost room={room} />
           </div>
-        )}
-        <Logo className="self-center text-5xl lg:col-span-2 lg:col-start-1 lg:row-start-1 lg:justify-self-start" />
-        <LitPanel className="p-3 lg:col-start-1 lg:row-start-2 lg:self-end">
-          <dl className="flex flex-col gap-1 px-2 py-3 text-center">
-            <dt className="text-sm text-muted-foreground lg:text-base">Raum-Code</dt>
-            <dd className="show-number text-6xl tracking-widest">{room.code}</dd>
-            <dt className="mt-3 text-sm text-muted-foreground lg:text-base">Einladungslink</dt>
-            <dd className="text-sm break-all select-all lg:text-base">
-              {invitationLink(room.code)}
-            </dd>
-          </dl>
-        </LitPanel>
-        <div className="contents lg:col-start-2 lg:row-start-2 lg:block lg:self-end">
-          <TeamPodium team={ownTeam} size="hero" />
-        </div>
-        <div className="contents lg:col-start-3 lg:row-start-2 lg:flex lg:flex-col lg:gap-4 lg:self-end">
-          {otherTeams.map((team) => (
-            <div key={team.id} className="flex flex-col gap-3">
-              <TeamPodium team={team} size={wide ? 'hero' : 'compact'} />
-              <Button
-                variant="outline"
-                className="h-auto min-h-10 px-2 py-2 whitespace-normal"
-                onClick={() => onChangeTeam(team.id)}
-              >
-                Zu {team.name} wechseln
-              </Button>
+        ) : (
+          <>
+            <Invitation code={room.code} />
+            <div className={cn('grid gap-3', largestTeam <= MOST_SIDE_BY_SIDE && 'grid-cols-2')}>
+              {podiums}
             </div>
-          ))}
-        </div>
-        <div className="contents lg:col-span-2 lg:col-start-1 lg:row-start-3 lg:block">
-          <Playlist room={room} />
-        </div>
-        <div className="contents lg:col-start-3 lg:row-start-3 lg:flex lg:flex-col lg:gap-4">
-          {viewerIsAdmin && (
-            <RoomSettingsMenu room={room} controls={settingsControls} problem={problem} />
-          )}
-          {viewerIsAdmin && <Button onClick={onStartMatch}>Abend starten</Button>}
-          {problem && <Problem>{problem}</Problem>}
-          <Button variant="secondary" className="mt-auto lg:mt-0" onClick={onLeave}>
-            Raum verlassen
-          </Button>
-        </div>
+            <p className="text-center">
+              <span className="bg-ink px-2 py-0.5">{lobbyLine(room)}</span>
+            </p>
+            <div className="mt-auto flex flex-col gap-3">{actions}</div>
+          </>
+        )}
       </main>
+      {wide && <FooterBar start={actions} end={<Invitation code={room.code} />} />}
     </Stage>
+  )
+}
+
+// On a phone a neon sign in the studio, on a large screen the end of the bar at the bottom.
+function Invitation({ code }: { code: string }) {
+  return (
+    <dl className="room-invitation">
+      <div>
+        <dt>Raum-Code</dt>
+        <dd className="show-number room-invitation-code">{code}</dd>
+      </div>
+      <div>
+        <dt>Einladungslink</dt>
+        <dd className="break-all select-all">{invitationLink(code)}</dd>
+      </div>
+    </dl>
   )
 }

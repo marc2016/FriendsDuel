@@ -6,7 +6,22 @@ export const BOT_LEVELS: Record<BotLevel, string> = {
   EASY: 'Leicht',
   MEDIUM: 'Mittel',
   HARD: 'Schwer',
+  QUIZ_ACE: 'KI · Quiz-Ass',
+  JOKER: 'KI · Spaßvogel',
+  BLUFFER: 'KI · Bluffer',
 }
+
+const RULE_LEVELS: BotLevel[] = ['EASY', 'MEDIUM', 'HARD']
+
+// Thinking bots: a language model, set up by the site admin, writes their questions, hints and
+// clues. They show only when the server has one.
+const THINKING_LEVELS: { level: BotLevel; name: string; hint: string }[] = [
+  { level: 'QUIZ_ACE', name: 'Quiz-Ass', hint: 'weiß viel, rät klug' },
+  { level: 'JOKER', name: 'Spaßvogel', hint: 'albern, manchmal daneben' },
+  { level: 'BLUFFER', name: 'Bluffer', hint: 'lügt gern und gut' },
+]
+
+const thinks = (level: BotLevel) => THINKING_LEVELS.some((each) => each.level === level)
 
 export type PlayerControls = {
   onAddBot: (level: BotLevel, team: Team | null) => void
@@ -89,6 +104,9 @@ function AddBot({ room, onAddBot }: { room: RoomView; onAddBot: PlayerControls['
   const [level, setLevel] = useState<BotLevel>('MEDIUM')
   const [team, setTeam] = useState<Team | null>(null)
   const games = room.roundTypes.filter((roundType) => roundType.offered)
+  const thinkingOffered = room.roundTypes.some((roundType) => roundType.thinkingBotsCanPlay)
+  const plays = (game: (typeof games)[number]) =>
+    thinks(level) ? game.thinkingBotsCanPlay : game.botsCanPlay
   const full = room.teams.flatMap((each) => each.players).length >= room.maxPlayers
 
   return (
@@ -98,11 +116,11 @@ function AddBot({ room, onAddBot }: { room: RoomView; onAddBot: PlayerControls['
     >
       <h3 className="font-display text-xl tracking-wide text-bot uppercase">+ Bot dazuholen</h3>
       <div role="group" aria-label="Stärke" className="grid grid-cols-3 gap-2">
-        {(Object.keys(BOT_LEVELS) as BotLevel[]).map((each) => (
+        {RULE_LEVELS.map((each) => (
           <Button
             key={each}
             size="sm"
-            variant={level === each ? 'default' : 'outline'}
+            variant={level === each ? 'default' : 'secondary'}
             aria-pressed={level === each}
             onClick={() => setLevel(each)}
           >
@@ -110,12 +128,34 @@ function AddBot({ room, onAddBot }: { room: RoomView; onAddBot: PlayerControls['
           </Button>
         ))}
       </div>
+      {thinkingOffered && (
+        <div role="group" aria-label="KI-Bots" className="flex flex-col gap-2">
+          <p className="text-sm text-muted-foreground">
+            KI-Bots denken mit: sie stellen Fragen, geben Tipps und bluffen.
+          </p>
+          <div className="grid grid-cols-3 gap-2">
+            {THINKING_LEVELS.map((each) => (
+              <Button
+                key={each.level}
+                size="sm"
+                variant={level === each.level ? 'default' : 'secondary'}
+                aria-pressed={level === each.level}
+                aria-label={`KI ${each.name}`}
+                title={each.hint}
+                onClick={() => setLevel(each.level)}
+              >
+                {each.name}
+              </Button>
+            ))}
+          </div>
+        </div>
+      )}
       <div role="group" aria-label="Team des Bots" className="grid grid-cols-3 gap-2">
         {BOT_TEAMS.map((each) => (
           <Button
             key={each.name}
             size="sm"
-            variant={team === each.team ? 'default' : 'outline'}
+            variant={team === each.team ? 'default' : 'secondary'}
             aria-pressed={team === each.team}
             onClick={() => setTeam(each.team)}
           >
@@ -130,22 +170,18 @@ function AddBot({ room, onAddBot }: { room: RoomView; onAddBot: PlayerControls['
             <li
               key={game.id}
               className={
-                game.botsCanPlay
+                plays(game)
                   ? 'bg-bot/20 px-2 py-0.5 text-sm text-bot'
                   : 'px-2 py-0.5 text-sm text-muted-foreground line-through'
               }
             >
               {game.name}
-              {!game.botsCanPlay && <span className="sr-only"> (Bots setzen aus)</span>}
+              {!plays(game) && <span className="sr-only"> (Bots setzen aus)</span>}
             </li>
           ))}
         </ul>
       </div>
-      <Button
-        disabled={full}
-        className="bg-bot text-ink hover:bg-bot/90"
-        onClick={() => onAddBot(level, team)}
-      >
+      <Button disabled={full} onClick={() => onAddBot(level, team)}>
         Bot hinzufügen
       </Button>
       {full && <p className="text-sm text-muted-foreground">Der Raum ist voll.</p>}
@@ -164,7 +200,7 @@ function PlayerActions({ player, otherTeam, controls, movable }: PlayerActionsPr
   return (
     <>
       <Button
-        variant="outline"
+        variant="secondary"
         size="sm"
         disabled={!movable}
         aria-label={`${player.nickname} nach ${otherTeam.name} verschieben`}
@@ -173,7 +209,7 @@ function PlayerActions({ player, otherTeam, controls, movable }: PlayerActionsPr
         Nach {otherTeam.name}
       </Button>
       <Button
-        variant="outline"
+        variant="danger"
         size="sm"
         aria-label={`${player.nickname} entfernen`}
         onClick={() => controls.onRemovePlayer(player.nickname)}
@@ -182,7 +218,7 @@ function PlayerActions({ player, otherTeam, controls, movable }: PlayerActionsPr
       </Button>
       {!player.bot && (
         <Button
-          variant="outline"
+          variant="secondary"
           size="sm"
           disabled={!player.connected}
           aria-label={`${player.nickname} zum Raum-Admin machen`}

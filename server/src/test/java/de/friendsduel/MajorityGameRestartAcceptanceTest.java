@@ -37,7 +37,7 @@ class MajorityGameRestartAcceptanceTest {
       ben.joinRoom(code, "Ben", "RED");
       carla.joinRoom(code, "Carla", "BLUE");
       anna.addPlaylistEntry("majorityGame", TWO_QUESTIONS);
-      anna.startEvening();
+      anna.startEveningPastTheCard();
       ben.nextMessageOfType("roundStarted");
       anna.actInRound("ANSWER", "Zzzz Eins", null);
       ben.actInRound("ANSWER", "Zzzz Eins", null);

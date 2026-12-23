@@ -33,8 +33,8 @@ class EveningAcceptanceTest {
       anna.addTestRound(40);
       anna.setMultiplier(1, 3);
       skipViews(3, anna, ben);
-      anna.startEvening();
-      skipViews(1, anna, ben);
+      anna.startEveningPastTheCard();
+      skipViews(2, anna, ben);
 
       ben.buzz();
 
@@ -56,14 +56,14 @@ class EveningAcceptanceTest {
     try (var anna = BrowserConnection.open(port);
         var ben = BrowserConnection.open(port)) {
       roundBreakOfAnnaInRedAndBenInBlueBeforeTheSecondOf(2, anna, ben);
-      anna.declareReady();
+      anna.acceptAnnouncement();
       for (JsonNode view : new JsonNode[] {anna.nextView(), ben.nextView()}) {
         assertThat(view.get("phase").asString()).isEqualTo("ROUND_BREAK");
-        assertThat(view.get("match").get("ready").valueStream().map(JsonNode::asString))
+        assertThat(view.get("match").get("accepted").valueStream().map(JsonNode::asString))
             .containsExactly("Anna");
       }
 
-      ben.declareReady();
+      ben.acceptAnnouncement();
 
       for (JsonNode view : new JsonNode[] {anna.nextView(), ben.nextView()}) {
         assertThat(view.get("phase").asString()).isEqualTo("ROUND");
@@ -119,8 +119,8 @@ class EveningAcceptanceTest {
       anna.nextMessage();
       anna.addTestRound(10);
       skipViews(1, anna, ben);
-      anna.startEvening();
-      skipViews(1, anna, ben);
+      anna.startEveningPastTheCard();
+      skipViews(2, anna, ben);
 
       JsonNode viewOfCleo = cleo.joinRoom(code, "Cleo", "BLUE");
 
@@ -162,7 +162,7 @@ class EveningAcceptanceTest {
 
       assertThat(ben.nextRejection().get("message").asString())
           .isEqualTo("Während des Abends lässt sich der Raum nicht verlassen.");
-      ben.declareReady();
+      ben.acceptAnnouncement();
       assertThat(nicknamesIn(teamOf(anna.nextView(), "BLUE"))).containsExactly("Ben");
     }
   }
@@ -197,8 +197,8 @@ class EveningAcceptanceTest {
       anna.nextMessage();
       anna.addTestRound(30);
       skipViews(1, anna, ben);
-      anna.startEvening();
-      skipViews(1, anna, ben);
+      anna.startEveningPastTheCard();
+      skipViews(2, anna, ben);
       ben.buzz();
       skipViews(1, anna, ben);
 
@@ -211,7 +211,7 @@ class EveningAcceptanceTest {
         assertThat(nicknamesIn(teamOf(view, "BLUE"))).containsExactly("Ben");
         assertThat(view.get("playlist").get(0).get("settings").get("points").asInt()).isEqualTo(30);
       }
-      anna.startEvening();
+      anna.startEveningPastTheCard();
       for (JsonNode view : new JsonNode[] {anna.nextView(), ben.nextView()}) {
         assertThat(pointsOf(view, "RED")).isZero();
         assertThat(pointsOf(view, "BLUE")).isZero();
@@ -233,12 +233,12 @@ class EveningAcceptanceTest {
       anna.addTestRound(10);
       anna.addTestRound(10);
       skipViews(2, anna, ben, cleo);
-      anna.startEvening();
-      skipViews(1, anna, ben, cleo);
+      anna.startEveningPastTheCard();
+      skipViews(2, anna, ben, cleo);
       ben.buzz();
       skipViews(1, anna, ben, cleo);
-      anna.declareReady();
-      ben.declareReady();
+      anna.acceptAnnouncement();
+      ben.acceptAnnouncement();
       skipViews(2, anna, ben);
 
       cleo.loseConnection();
@@ -259,8 +259,8 @@ class EveningAcceptanceTest {
       anna.addTestRound(10);
     }
     skipViews(rounds, anna, ben);
-    anna.startEvening();
-    skipViews(1, anna, ben);
+    anna.startEveningPastTheCard();
+    skipViews(2, anna, ben);
     ben.buzz();
     skipViews(1, anna, ben);
   }

@@ -46,8 +46,8 @@ final class MajorityGameBot {
     double power =
         switch (level) {
           case EASY -> 0.2;
-          case MEDIUM -> 1.0;
-          case HARD -> 2.5;
+          case MEDIUM, JOKER, BLUFFER -> 1.0;
+          case HARD, QUIZ_ACE -> 2.5;
         };
     double[] weights =
         likely.stream()

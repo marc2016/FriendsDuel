@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { PLAYING, REVEALING } from './fixtures'
+import { musicQuiz } from './musicQuiz'
 import { MusicQuizPhoneView } from './MusicQuizPhoneView'
 
 describe('MusicQuizPhoneView', () => {
@@ -9,7 +10,7 @@ describe('MusicQuizPhoneView', () => {
   it('shows the song, the stage, the wrong answers and who is locked out', () => {
     render(<MusicQuizPhoneView content={PLAYING} allowedActions={['BUZZ']} act={vi.fn()} />)
 
-    expect(screen.getByText('Lied 2 von 5')).toBeVisible()
+    expect(musicQuiz.taskPanel!.progress!(PLAYING)).toBe('Lied 2 von 5')
     expect(screen.getByText('Stufe 2 · 30 Punkte')).toBeVisible()
     expect(screen.getByText('Erkannt? Buzzern!')).toBeVisible()
     expect(screen.getByText('Es zählt der Titel.')).toBeVisible()

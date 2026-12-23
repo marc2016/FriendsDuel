@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 import type { PlayerView, TeamView } from '@/generated/messages'
+import { LookContext } from '@/looks/lookContext'
 import { ANY_AVATAR } from '@/test/rooms'
 import { GreetingScene } from './GreetingScene'
 
@@ -72,5 +73,26 @@ describe('the greeting scene', () => {
 
     expect(screen.getByText('Gerade begrüßt: Anna')).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Winken' })).not.toBeInTheDocument()
+  })
+
+  it('greets everyone on the sofas of the talk show corner, with the name of the guest lit up', () => {
+    render(<GreetingScene greeting={{ nickname: 'Ben', sentence: 4 }} teams={teams} />)
+
+    expect(screen.getByTestId('greeting-scene')).toHaveAttribute('data-place', 'sofas')
+    const seats = within(screen.getByRole('list', { name: 'Auf den Sofas' }))
+    expect(seats.getByText('Ben')).toHaveAttribute('data-highlighted')
+    expect(seats.getByText('Anna')).not.toHaveAttribute('data-highlighted')
+  })
+
+  it('keeps its own stage in Trickfilm, which has no studio yet', () => {
+    render(
+      <LookContext value="animated">
+        <GreetingScene greeting={{ nickname: 'Ben', sentence: 4 }} teams={teams} />
+      </LookContext>,
+    )
+
+    expect(screen.getByTestId('greeting-scene')).not.toHaveAttribute('data-place')
+    expect(screen.queryByRole('list', { name: 'Auf den Sofas' })).not.toBeInTheDocument()
+    expect(screen.getByRole('img', { name: 'Ben' })).toBeInTheDocument()
   })
 })

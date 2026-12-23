@@ -5,10 +5,10 @@ import { ScoreSign } from '@/components/stage/ScoreSign'
 import { useServerNow } from '@/connection/useServerNow'
 import type { PauseView, RoomView, TeamView } from '@/generated/messages'
 import { useWideScreen } from '@/lib/useWideScreen'
-import { BOTH_SOFAS, BreakPicture, ownSofa, type BreakView } from '@/looks/studioBreak/BreakPicture'
+import { BOTH_SOFAS, BreakPicture, ownSofa } from '@/looks/studioBreak/BreakPicture'
+import { SeatNames } from '@/looks/studioBreak/SeatNames'
 import { breakSentence } from '@/looks/studioBreak/breakSentences'
 import { wayToTheSofas } from '@/looks/studioBreak/breakTimeline'
-import { SOFA, seatsOf } from '@/looks/studioRoom/studioRoom'
 import { nameOfRoundType } from '@/rounds/roundTypes'
 
 /**
@@ -63,7 +63,7 @@ export function BreakScene({
             serverClockOffset={serverClockOffset}
           />
           {seated && (
-            <SeatNames teams={room.teams} view={view} ownTeam={wide ? undefined : ownId} />
+            <SeatNames teams={room.teams} view={view} onlyTeam={wide ? undefined : ownId} />
           )}
           <p aria-hidden="true" className="break-sign">
             Pause
@@ -86,42 +86,6 @@ export function BreakScene({
         {bar}
       </div>
     </section>
-  )
-}
-
-/** The names below the sofas, each in the middle of its seat. */
-function SeatNames({
-  teams,
-  view,
-  ownTeam,
-}: {
-  teams: TeamView[]
-  view: BreakView
-  ownTeam?: string
-}) {
-  return (
-    <ul aria-label="Auf den Sofas" className="break-seats">
-      {teams
-        .filter((team) => !ownTeam || team.id === ownTeam)
-        .flatMap((team) => {
-          const sofa = team.id === 'RED' ? SOFA.red : SOFA.blue
-          const seats = seatsOf(team.players.length, sofa.left, sofa.width)
-          return team.players.map((player, place) => (
-            <li
-              key={player.nickname}
-              data-self={player.self || undefined}
-              className="break-seat-name"
-              style={{
-                left: `${((seats[place] - view.shots.talk.x) / view.width) * 100}%`,
-                width: `${((seats.length > 1 ? seats[1] - seats[0] : sofa.width) / view.width) * 100}%`,
-                top: `${((104 - view.shots.talk.y) / view.height) * 100}%`,
-              }}
-            >
-              {player.nickname}
-            </li>
-          ))
-        })}
-    </ul>
   )
 }
 

@@ -29,25 +29,26 @@ export function PauseNotice({ pause, teams, onMoveOn }: PauseNoticeProps) {
       </p>
     )
   }
-  const missing = teams
-    .filter((team) => pause.missingTeams.includes(team.id))
-    .map((team) => `Team ${team.name}`)
-  const whoIsMissing = `${missing.join(' und ')} ${missing.length > 1 ? 'fehlen' : 'fehlt'}`
-
   return (
     <p
       role="status"
       className="rounded-lg border border-gold bg-card px-4 py-3 text-center font-semibold text-gold"
     >
-      {pause.intro
-        ? 'Die Gäste ziehen ein. Gleich geht es los.'
-        : missing.length === 0
-          ? 'Das Spiel ist angehalten.'
-          : pause.forMissingTeam
-            ? `Das Spiel ist angehalten, weil ${whoIsMissing}.`
-            : `Das Spiel ist angehalten. ${whoIsMissing}.`}
+      {pause.intro ? 'Die Gäste ziehen ein. Gleich geht es los.' : pauseSentence(pause, teams)}
     </p>
   )
+}
+
+/** That the evening is paused, and which team it waits for. */
+export function pauseSentence(pause: PauseView, teams: TeamView[]) {
+  const missing = teams
+    .filter((team) => pause.missingTeams.includes(team.id))
+    .map((team) => `Team ${team.name}`)
+  if (missing.length === 0) return 'Das Spiel ist angehalten.'
+  const whoIsMissing = `${missing.join(' und ')} ${missing.length > 1 ? 'fehlen' : 'fehlt'}`
+  return pause.forMissingTeam
+    ? `Das Spiel ist angehalten, weil ${whoIsMissing}.`
+    : `Das Spiel ist angehalten. ${whoIsMissing}.`
 }
 
 /** What every screen says while the show waits for the room admin to press "Weiter". */

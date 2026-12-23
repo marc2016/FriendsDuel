@@ -533,6 +533,7 @@ describe('MatchPage', () => {
           introEndsAt: null,
           greetingStartsAt: null,
           greetings: [],
+          endsAt: null,
         },
       }),
     })
@@ -556,6 +557,7 @@ describe('MatchPage', () => {
             introEndsAt: null,
             greetingStartsAt: null,
             greetings: [],
+            endsAt: null,
           },
         },
       },
@@ -576,6 +578,7 @@ describe('MatchPage', () => {
           introEndsAt: null,
           greetingStartsAt: null,
           greetings: [],
+          endsAt: null,
         },
       }),
     })
@@ -595,6 +598,7 @@ describe('MatchPage', () => {
           introEndsAt: null,
           greetingStartsAt: null,
           greetings: [],
+          endsAt: null,
         },
       }),
     })
@@ -616,6 +620,7 @@ describe('MatchPage', () => {
           introEndsAt: null,
           greetingStartsAt: null,
           greetings: [],
+          endsAt: null,
         },
       }),
     })
@@ -679,6 +684,7 @@ describe('MatchPage', () => {
           introEndsAt: null,
           greetingStartsAt: null,
           greetings: [],
+          endsAt: null,
         },
       }),
     })

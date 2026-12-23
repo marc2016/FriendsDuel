@@ -47,6 +47,7 @@ const introPause: PauseView = {
   introEndsAt: START + 13_500,
   greetingStartsAt: null,
   greetings: [],
+  endsAt: null,
 }
 
 function at(millis: number) {

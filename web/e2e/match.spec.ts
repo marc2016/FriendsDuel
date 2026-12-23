@@ -190,6 +190,8 @@ test('a new round is announced by a band with a countdown while the buzzer stays
 
   await anna.reload()
 
+  // Red has nobody but Anna, so that the evening pauses as soon as her page is gone.
+  await anna.getByRole('button', { name: 'Fortsetzen' }).click()
   await expect(anna.getByText('Runde 2 von 2', { exact: true })).toBeVisible()
   // Not a wait for the band: a reloaded page joins the round after its start and must not show it.
   await expect(roundStartBandOf(anna)).toHaveCount(0)

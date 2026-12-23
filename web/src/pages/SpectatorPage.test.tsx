@@ -372,6 +372,7 @@ describe('SpectatorPage', () => {
       introEndsAt: null,
       greetingStartsAt: null,
       greetings: [],
+      endsAt: null,
     }
     const { rerender } = render(<SpectatorPage room={marcAtTurn} serverClockOffset={0} />)
 
@@ -442,6 +443,7 @@ describe('SpectatorPage', () => {
       introEndsAt: null,
       greetingStartsAt: null,
       greetings: [],
+      endsAt: null,
     }
     for (const room of [roundSeenByAScreen, roundBreakSeenByAScreen]) {
       const { unmount } = render(
@@ -474,6 +476,7 @@ describe('SpectatorPage', () => {
               introEndsAt: null,
               greetingStartsAt: null,
               greetings: [],
+              endsAt: null,
             },
           },
         }}

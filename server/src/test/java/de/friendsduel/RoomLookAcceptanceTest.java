@@ -100,7 +100,7 @@ class RoomLookAcceptanceTest {
       String code = anna.openRoom("Anna");
       ben.joinRoom(code, "Ben", "BLUE");
       anna.addTestRound(10);
-      anna.startEvening();
+      anna.startEveningPastTheCard();
       JsonNode before = ben.nextViewOfARound();
       anna.skipEverythingSoFar();
 

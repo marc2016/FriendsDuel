@@ -1,13 +1,14 @@
 import { useLook } from '@/looks/lookContext'
-import { Button } from '@/components/ui/button'
 import { AvatarFigure } from '@/avatar/AvatarFigure'
 import type { GreetingView, TeamView } from '@/generated/messages'
 import { LOOKS } from '@/looks/looks'
 import { arrivalsIn } from '@/looks/redCarpet/introTimeline'
 import { greetingSentence } from './greetings'
+import { NameBand, PlayerPanel } from './greetingParts'
 import { HostFigure } from './HostFigure'
+import { SofaGreeting } from './SofaGreeting'
 
-type GreetingSceneProps = {
+export type GreetingSceneProps = {
   greeting: GreetingView
   teams: TeamView[]
   waving?: boolean
@@ -15,8 +16,15 @@ type GreetingSceneProps = {
   onWave?: () => void
 }
 
-// The show host greets one guest on the stage of the TV studio.
-export function GreetingScene({
+/**
+ * The show host greets one guest: on the sofa of the talk show corner in the look Pixel, and on a
+ * stage of its own in the look Trickfilm, which has no studio yet (issue 234).
+ */
+export function GreetingScene(props: GreetingSceneProps) {
+  return useLook() === 'pixel' ? <SofaGreeting {...props} /> : <StageGreeting {...props} />
+}
+
+function StageGreeting({
   greeting,
   teams,
   waving = false,
@@ -50,38 +58,7 @@ export function GreetingScene({
           <HostFigure />
         </div>
       </div>
-      <p data-testid="name-band" data-team={guest.team} className="greeting-name-band">
-        <span className="greeting-name-band-label">Neu im Studio</span>
-        <span className="greeting-name-band-guest">
-          <span>{guest.nickname}</span>
-          <span aria-hidden> · </span>
-          <span>{`Team ${guest.teamName}`}</span>
-        </span>
-      </p>
-    </div>
-  )
-}
-
-// Only the greeted player may wave; everyone else learns who is on the stage right now.
-function PlayerPanel({
-  greeted,
-  viewerNickname,
-  onWave,
-}: {
-  greeted: string
-  viewerNickname: string
-  onWave?: () => void
-}) {
-  if (viewerNickname !== greeted) {
-    return <p className="greeting-turn panel">{`Gerade begrüßt: ${greeted}`}</p>
-  }
-  return (
-    <div className="greeting-turn panel">
-      <p className="greeting-turn-title">Du bist dran</p>
-      <p>Der Moderator begrüßt dich gerade auf der Bühne.</p>
-      <Button size="lg" onClick={onWave}>
-        Winken
-      </Button>
+      <NameBand guest={guest} />
     </div>
   )
 }

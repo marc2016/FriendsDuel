@@ -1,12 +1,11 @@
-import { useEffect, useMemo, useRef } from 'react'
+import { useCallback, useMemo } from 'react'
 import { pixelFigure } from '@/avatar/pixel/pixelFigure'
 import type { PauseView, RoomView, Team } from '@/generated/messages'
 import { hostFigure } from '@/looks/host/hostFigure'
-import { colourReader, prefersStillness } from '@/looks/studioRoom/StudioBackdrop'
 import { SHOTS, VIEW, paintStudio, type Point } from '@/looks/studioRoom/studioRoom'
+import { useStudioCanvas, type PaintStudio } from '@/looks/studioRoom/useStudioCanvas'
 import { breakCamera, hostAt, walkersOf, wayToTheSofas } from './breakTimeline'
 
-const FRAME_SECONDS = 1 / 12
 const HOST = hostFigure()
 
 export type BreakView = {
@@ -48,7 +47,6 @@ export function BreakPicture({
   view: BreakView
   serverClockOffset: number
 }) {
-  const canvasRef = useRef<HTMLCanvasElement>(null)
   const figures = useMemo(() => {
     const of = (team: Team) =>
       (room.teams.find((each) => each.id === team)?.players ?? []).map((player) =>
@@ -58,20 +56,8 @@ export function BreakPicture({
   }, [room.teams])
   const { since, endsAt } = pause
 
-  useEffect(() => {
-    const canvas = canvasRef.current
-    // jsdom has no canvas and says so loudly; the tests check the drawing on their own canvas.
-    const context = /jsdom/.test(navigator.userAgent) ? null : canvas?.getContext('2d')
-    if (!canvas || !context) return
-    const colourOf = colourReader()
-    const still = prefersStillness()
-    let frame = 0
-    let painted = -1
-    const paint = (millis: number) => {
-      frame = requestAnimationFrame(paint)
-      const now = millis / 1000
-      if (now - painted < FRAME_SECONDS || document.hidden) return
-      painted = now
+  const paint = useCallback<PaintStudio>(
+    (context, { still, colourOf }) => {
       const serverNow = Date.now() + serverClockOffset
       const way = still ? 1 : wayToTheSofas({ since, endsAt }, serverNow)
       const seated = way === 1
@@ -93,10 +79,10 @@ export function BreakPicture({
         applause: false,
         colourOf,
       })
-    }
-    frame = requestAnimationFrame(paint)
-    return () => cancelAnimationFrame(frame)
-  }, [figures, since, endsAt, view, serverClockOffset])
+    },
+    [figures, since, endsAt, view, serverClockOffset],
+  )
+  const canvasRef = useStudioCanvas(paint)
 
   return (
     <canvas

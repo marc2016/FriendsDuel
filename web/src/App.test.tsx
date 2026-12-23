@@ -1,3 +1,4 @@
+import { ADMIN_CHOOSES } from '@/test/rooms'
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type {
@@ -25,6 +26,8 @@ const LOBBY_OF_ANNA_AND_BEN: RoomView = {
   order: 'FIXED' as const,
   preview: 'SHOWN' as const,
   advance: 'AUTOMATIC' as const,
+  choice: ADMIN_CHOOSES,
+  vote: null,
   match: null,
   playlist: [],
   roundTypes: [],
@@ -335,6 +338,8 @@ describe('App', () => {
         order: 'FIXED' as const,
         preview: 'SHOWN' as const,
         advance: 'AUTOMATIC' as const,
+        choice: ADMIN_CHOOSES,
+        vote: null,
         match: null,
         playlist: [],
         roundTypes: [],
@@ -2646,6 +2651,8 @@ describe('look of the screens', () => {
         order: 'FIXED' as const,
         preview: 'SHOWN' as const,
         advance: 'AUTOMATIC' as const,
+        choice: ADMIN_CHOOSES,
+        vote: null,
       }),
     )
 

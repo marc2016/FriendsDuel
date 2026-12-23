@@ -1,3 +1,4 @@
+import { ADMIN_CHOOSES } from '@/test/rooms'
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import type { RoomView } from '@/generated/messages'
 import { GamesSection, SAVE_DELAY_MS } from './GamesSection'
@@ -27,6 +28,8 @@ const lobby: RoomView = {
   order: 'FIXED',
   preview: 'SHOWN',
   advance: 'AUTOMATIC',
+  choice: ADMIN_CHOOSES,
+  vote: null,
   match: null,
   roundTypes: [TEST_ROUND],
   playlist: [

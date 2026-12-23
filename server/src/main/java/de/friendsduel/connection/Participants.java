@@ -214,8 +214,10 @@ class Participants {
         view.order(),
         view.preview(),
         view.advance(),
+        view.choice(),
         view.playlist(),
         view.roundTypes(),
+        view.vote(),
         view.match());
   }
 

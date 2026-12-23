@@ -2,6 +2,7 @@ package de.friendsduel.protocol;
 
 import de.friendsduel.room.EveningOrder;
 import de.friendsduel.room.EveningPreview;
+import de.friendsduel.room.GameChoice;
 import de.friendsduel.room.RoomLook;
 import de.friendsduel.room.RoomPhase;
 import de.friendsduel.room.ShowAdvance;
@@ -18,7 +19,9 @@ public record RoomView(
     EveningOrder order,
     EveningPreview preview,
     ShowAdvance advance,
+    GameChoice choice,
     List<PlaylistEntryView> playlist,
     List<RoundTypeView> roundTypes,
+    @Nullable VoteView vote,
     @Nullable MatchView match)
     implements ServerMessage {}

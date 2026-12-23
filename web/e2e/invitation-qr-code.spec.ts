@@ -1,5 +1,6 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
 import jsQR from 'jsqr'
+import { expectTextContrastOfAtLeast4_5 } from './helpers'
 import {
   chooseLook,
   closeOpenDevices,
@@ -9,6 +10,7 @@ import {
   openSettings,
   phone,
   playersIn,
+  roomCode,
   watchOn,
 } from './lobby'
 
@@ -65,6 +67,32 @@ for (const look of ['Pixel', 'Trickfilm'] as const) {
 
     const settings = await openSettings(anna, 'Raum')
     expect(await scanned(qrCodeIn(settings))).toBe(link)
+  })
+}
+
+for (const look of ['Pixel', 'Trickfilm'] as const) {
+  test(`in the look ${look} the widest room code stays between the QR code and the frame of the sign on narrow phones`, async ({
+    browser,
+  }) => {
+    const anna = await phone(browser)
+    await openRoom(anna, 'Anna', 'Rot')
+    await chooseLook(anna, look)
+
+    for (const width of [320, 360, 390]) {
+      await anna.setViewportSize({ width, height: 640 })
+      const { left, right, free } = await roomCode(anna).evaluate((code) => {
+        // Codes are drawn at random; this is the widest one possible.
+        code.textContent = 'WWWWW'
+        const letters = document.createRange()
+        letters.selectNodeContents(code)
+        const { left, right } = letters.getBoundingClientRect()
+        const place = code.closest('dl')!.getBoundingClientRect()
+        return { left, right, free: { left: place.left, right: place.right } }
+      })
+      expect(left).toBeGreaterThanOrEqual(free.left)
+      expect(right).toBeLessThanOrEqual(free.right)
+      await expectTextContrastOfAtLeast4_5(anna)
+    }
   })
 }
 

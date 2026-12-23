@@ -40,7 +40,9 @@ public record Room(
     RoomLook look,
     EveningOrder order,
     EveningPreview preview,
-    ShowAdvance advance) {
+    ShowAdvance advance,
+    GameChoice choice,
+    @Nullable GameVote vote) {
 
   private static final int MIN_PLAYERS = 2;
   private static final int MAX_PLAYERS = 12;
@@ -73,6 +75,8 @@ public record Room(
   // game is revealed.
   public static final Duration WHEEL_SPIN = Duration.ofMillis(5_000);
   public static final Duration REVEAL = Duration.ofMillis(3_000);
+  // How long the games that won the vote are shown before the evening starts by itself.
+  public static final Duration VOTE_RESULT = Duration.ofMillis(7_000);
 
   // Rooms saved before they kept their number of places have twelve, and those saved before they
   // had a look, or with a look no longer offered, have the default look Pixel.
@@ -93,6 +97,10 @@ public record Room(
     // Rooms saved before the show could wait for the room admin go on by themselves, as they did.
     if (advance == null) {
       advance = ShowAdvance.AUTOMATIC;
+    }
+    // Rooms saved before the players could vote for the games leave the choice to the room admin.
+    if (choice == null) {
+      choice = GameChoice.DEFAULT;
     }
     if (match != null) {
       match = match.withOrderIfMissing(playlist.size());
@@ -122,7 +130,9 @@ public record Room(
         RoomLook.PIXEL,
         EveningOrder.FIXED,
         EveningPreview.SHOWN,
-        ShowAdvance.AUTOMATIC);
+        ShowAdvance.AUTOMATIC,
+        GameChoice.DEFAULT,
+        null);
   }
 
   Room withOpenedAndLastActiveAt(Instant moment) {
@@ -139,7 +149,9 @@ public record Room(
         look,
         order,
         preview,
-        advance);
+        advance,
+        choice,
+        vote);
   }
 
   Room withLastActivityAt(Instant moment) {
@@ -156,7 +168,9 @@ public record Room(
         look,
         order,
         preview,
-        advance);
+        advance,
+        choice,
+        vote);
   }
 
   public Room joinedBy(Nickname nickname, Team team) {
@@ -191,7 +205,7 @@ public record Room(
    */
   public Room withBotAddedBy(Nickname requester, @Nullable Team team, BotLevel level) {
     requireAdmin(requester);
-    if (match != null) {
+    if (phase() != RoomPhase.LOBBY) {
       throw new RejectionException("Bots lassen sich nur in der Lobby dazuholen.");
     }
     if (level == null) {
@@ -255,7 +269,9 @@ public record Room(
         look,
         order,
         preview,
-        advance);
+        advance,
+        choice,
+        vote);
   }
 
   public Room withOwnTeamChangedBy(Nickname nickname, Team team) {
@@ -284,7 +300,8 @@ public record Room(
     Room withPlayerAway =
         withPlayerChanged(nickname, player -> player.withConnected(false))
             .withPauseIfATeamIsMissing(now)
-            .withAbandonmentNoted(now);
+            .withAbandonmentNoted(now)
+            .withVoteClosedIfEveryoneIsDone(now);
     return isAdmin(nickname)
         ? withPlayerAway.withAdminHandoverAt(now.plus(ADMIN_ABSENCE_LIMIT))
         : withPlayerAway;
@@ -346,6 +363,7 @@ public record Room(
             .without(removed)
             .withRunningEveningChanged(evening -> evening.withoutPlayer(removed))
             .withPauseIfATeamIsMissing(now)
+            .withVoteClosedIfEveryoneIsDone(now)
             .withNextRoundIfEveryConnectedPlayerIsReady(now, roundStarter);
     RoomChange afterwards =
         isAtTurn(removed) && told.room().mayActInTheRound(removed)
@@ -374,7 +392,7 @@ public record Room(
     if (match != null) {
       throw new RejectionException("Während des Abends lässt sich der Raum nicht verlassen.");
     }
-    return without(nickname).withAbandonmentNoted(now);
+    return without(nickname).withAbandonmentNoted(now).withVoteClosedIfEveryoneIsDone(now);
   }
 
   // Time limits and the absence of an admin who was away already keep the time left at the stop.
@@ -383,7 +401,8 @@ public record Room(
   // the stop, though, which is what makes the room abandoned.
   Room restartedAt(Instant stopped, Instant now) {
     Room restarted =
-        withPauseOfARunningEveningAt(stopped)
+        withoutRunningVote()
+            .withPauseOfARunningEveningAt(stopped)
             .withAdminHandoverPostponedBy(Duration.between(stopped, now));
     for (Player player : players) {
       if (player.connected() && player.isHuman()) {
@@ -431,7 +450,9 @@ public record Room(
         look,
         changed,
         preview,
-        advance);
+        advance,
+        choice,
+        vote);
   }
 
   public Room withEveningPreviewSetBy(Nickname requester, EveningPreview changed) {
@@ -450,7 +471,9 @@ public record Room(
         look,
         order,
         changed,
-        advance);
+        advance,
+        choice,
+        vote);
   }
 
   /** The room as opened, with how the show goes on as the server sets it for new rooms. */
@@ -468,7 +491,9 @@ public record Room(
         look,
         order,
         preview,
-        changed);
+        changed,
+        choice,
+        vote);
   }
 
   /**
@@ -485,6 +510,7 @@ public record Room(
   }
 
   private void requireLobbyForTheEveningSettings() {
+    requireNoVote();
     if (match != null) {
       throw new RejectionException("Während des Abends lässt sich der Ablauf nicht ändern.");
     }
@@ -538,15 +564,171 @@ public record Room(
     if (match != null) {
       throw new RejectionException("Der Abend läuft schon.");
     }
-    if (playlist.isEmpty()) {
+    if (vote != null && !vote.isClosed()) {
+      throw new RejectionException("Die Abstimmung läuft noch.");
+    }
+    if (vote == null && playlist.isEmpty()) {
       throw new RejectionException("Für den Abend ist mindestens eine Runde nötig.");
     }
     requireConnectedPlayerInEveryTeam();
+    return vote == null
+        ? withEveningStarted(now, seed, withIntro)
+        : withPlaylist(
+                Stream.concat(playlist.stream(), vote.entriesOfTheWinners().stream()).toList())
+            .withEveningStarted(now, seed, withIntro);
+  }
+
+  private Room withEveningStarted(Instant now, long seed, boolean withIntro) {
     Match started = Match.start(teams(), now, seed, Match.orderOf(playlist.size(), order, seed));
     return withMatch(
         withIntro
             ? started.inIntroAt(now, greetingsOfTheConnectedPlayers(seed))
             : withLeadIfNeeded(started, now));
+  }
+
+  // ---- The vote of the players for the games, before the evening.
+
+  public Room withGameChoiceSetBy(Nickname requester, GameChoice changed) {
+    requireAdmin(requester);
+    requireLobbyForTheEveningSettings();
+    changed.check();
+    return new Room(
+        code,
+        players,
+        adminHandoverAt,
+        nobodyConnectedSince,
+        playlist,
+        match,
+        openedAt,
+        lastActivityAt,
+        maxPlayers,
+        look,
+        order,
+        preview,
+        advance,
+        changed,
+        vote);
+  }
+
+  /** Whether the room admin starting the evening first opens the vote for its games. */
+  public boolean startsWithAVote() {
+    return phase() == RoomPhase.LOBBY && choice.isByVote();
+  }
+
+  public Room withVoteOpenedBy(
+      Nickname requester, List<PlaylistEntry> candidates, Instant now, long seed) {
+    requireAdmin(requester);
+    if (!startsWithAVote()) {
+      throw new RejectionException("Gerade lässt sich keine Abstimmung starten.");
+    }
+    if (candidates.isEmpty()) {
+      throw new RejectionException("Zurzeit steht kein Spiel zur Wahl.");
+    }
+    requireConnectedPlayerInEveryTeam();
+    return withVote(GameVote.opened(choice, candidates, now, seed));
+  }
+
+  public Room withVotesBy(Nickname player, List<String> games, boolean done, Instant now) {
+    requireVote();
+    return withVote(vote.withBallot(player, games, done)).withVoteClosedIfEveryoneIsDone(now);
+  }
+
+  public Room withVoteClosedBy(Nickname requester, Instant now) {
+    requireAdmin(requester);
+    requireVote();
+    if (vote.isClosed()) {
+      throw new RejectionException("Die Abstimmung ist schon vorbei.");
+    }
+    return withVote(vote.closedAt(now));
+  }
+
+  public Room withVoteCancelledBy(Nickname requester) {
+    requireAdmin(requester);
+    requireVote();
+    return withVote(null);
+  }
+
+  /** When the time for the vote is up. */
+  public Optional<Instant> voteEndsAt() {
+    return phase() == RoomPhase.VOTE && !vote.isClosed()
+        ? Optional.of(vote.endsAt())
+        : Optional.empty();
+  }
+
+  public RoomChange withVoteClosedIfDue(Instant now) {
+    return RoomChange.withoutEffects(
+        voteEndsAt().filter(end -> !now.isBefore(end)).isPresent()
+            ? withVote(vote.closedAt(now))
+            : this);
+  }
+
+  /**
+   * When the evening starts by itself after the games that won were shown; empty while the room
+   * admin moves the show on.
+   */
+  public Optional<Instant> votedEveningStartsAt() {
+    return phase() == RoomPhase.VOTE && vote.isClosed() && advance == ShowAdvance.AUTOMATIC
+        ? Optional.of(vote.closedAt().plus(VOTE_RESULT))
+        : Optional.empty();
+  }
+
+  // With a team missing the evening waits for the room admin to start it.
+  public RoomChange withVotedEveningStartedIfDue(
+      Instant now, long seed, RoundStarter roundStarter, boolean withIntro) {
+    Optional<Nickname> admin =
+        players.stream().filter(Player::admin).map(Player::nickname).findFirst();
+    boolean due = votedEveningStartsAt().filter(start -> !now.isBefore(start)).isPresent();
+    return RoomChange.withoutEffects(
+        due && admin.isPresent() && missingTeams().isEmpty()
+            ? startedBy(admin.get(), now, seed, roundStarter, withIntro)
+            : this);
+  }
+
+  // Bots and players who are away hold nobody up.
+  private Room withVoteClosedIfEveryoneIsDone(Instant now) {
+    if (phase() != RoomPhase.VOTE || vote.isClosed()) {
+      return this;
+    }
+    List<Player> voters = players.stream().filter(Room::isConnectedHuman).toList();
+    return !voters.isEmpty() && voters.stream().allMatch(voter -> vote.isDone(voter.nickname()))
+        ? withVote(vote.closedAt(now))
+        : this;
+  }
+
+  // Its time ran on while the server was down, so the room is back in the lobby.
+  private Room withoutRunningVote() {
+    return phase() == RoomPhase.VOTE ? withVote(null) : this;
+  }
+
+  private void requireVote() {
+    if (phase() != RoomPhase.VOTE) {
+      throw new RejectionException("Gerade läuft keine Abstimmung.");
+    }
+  }
+
+  private void requireNoVote() {
+    if (phase() == RoomPhase.VOTE) {
+      throw new RejectionException("Während der Abstimmung lässt sich das nicht ändern.");
+    }
+  }
+
+  private Room withVote(@Nullable GameVote changed) {
+    return new Room(
+        code,
+        players,
+        adminHandoverAt,
+        nobodyConnectedSince,
+        playlist,
+        match,
+        openedAt,
+        lastActivityAt,
+        maxPlayers,
+        look,
+        order,
+        preview,
+        advance,
+        choice,
+        changed);
   }
 
   // ---- The lead before a round: the wheel spins, then the next game is revealed.
@@ -833,7 +1015,10 @@ public record Room(
       throw new RejectionException(
           "Ein neuer Abend lässt sich erst nach dem Ergebnis vorbereiten.");
     }
-    return withMatch(null);
+    Room lobby = withMatch(null).withVote(null);
+    return vote == null
+        ? lobby
+        : lobby.withPlaylist(playlist.subList(0, playlist.size() - vote.winners().size()));
   }
 
   // A wake-up due at the same moment as the end of the time limit comes first.
@@ -935,7 +1120,7 @@ public record Room(
 
   public RoomPhase phase() {
     if (match == null) {
-      return RoomPhase.LOBBY;
+      return vote == null ? RoomPhase.LOBBY : RoomPhase.VOTE;
     }
     if (match.hasARound() && !match.isOver()) {
       return RoomPhase.ROUND;
@@ -1082,7 +1267,9 @@ public record Room(
         look,
         order,
         preview,
-        advance);
+        advance,
+        choice,
+        vote);
   }
 
   private Room without(Nickname nickname) {
@@ -1090,6 +1277,9 @@ public record Room(
     Room remaining =
         withPlayers(
             players.stream().filter(player -> !player.nickname().equals(nickname)).toList());
+    if (phase() == RoomPhase.VOTE) {
+      remaining = remaining.withVote(vote.withoutBallotOf(nickname));
+    }
     return adminLeft ? remaining.withAdminRoleForTheConnectedPlayerLongestInTheRoom() : remaining;
   }
 
@@ -1127,7 +1317,9 @@ public record Room(
         look,
         order,
         preview,
-        advance);
+        advance,
+        choice,
+        vote);
   }
 
   private Room withAdminHandoverAt(Instant moment) {
@@ -1144,7 +1336,9 @@ public record Room(
         look,
         order,
         preview,
-        advance);
+        advance,
+        choice,
+        vote);
   }
 
   private Room withPauseOfARunningEveningAt(Instant moment) {
@@ -1180,15 +1374,22 @@ public record Room(
         look,
         order,
         preview,
-        advance);
+        advance,
+        choice,
+        vote);
   }
 
   private Room withPlaylistEdited(Consumer<List<PlaylistEntry>> edit) {
+    requireNoVote();
     if (match != null) {
       throw new RejectionException("Während des Abends lässt sich die Playlist nicht ändern.");
     }
     var changedPlaylist = new ArrayList<>(playlist);
     edit.accept(changedPlaylist);
+    return withPlaylist(changedPlaylist);
+  }
+
+  private Room withPlaylist(List<PlaylistEntry> changedPlaylist) {
     return new Room(
         code,
         players,
@@ -1202,7 +1403,9 @@ public record Room(
         look,
         order,
         preview,
-        advance);
+        advance,
+        choice,
+        vote);
   }
 
   private void requireAdmin(Nickname requester) {

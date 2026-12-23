@@ -1,7 +1,7 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { RoomView } from '@/generated/messages'
-import { ANY_AVATAR } from '@/test/rooms'
+import { ADMIN_CHOOSES, ANY_AVATAR } from '@/test/rooms'
 import { PointsSection } from './PointsSection'
 
 const lobby: RoomView = {
@@ -14,6 +14,8 @@ const lobby: RoomView = {
   order: 'FIXED' as const,
   preview: 'SHOWN' as const,
   advance: 'AUTOMATIC' as const,
+  choice: ADMIN_CHOOSES,
+  vote: null,
   match: null,
   roundTypes: [],
   playlist: [],

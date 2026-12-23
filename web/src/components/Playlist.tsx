@@ -5,6 +5,7 @@ import { GameIcon } from '@/components/GameIcon'
 import type { PlaylistEntryView, RoomView } from '@/generated/messages'
 import { viewerIn } from '@/lib/viewer'
 import { eveningLine } from '@/rounds/evening'
+import { voteLine } from '@/rounds/gameChoice'
 import { nameOfRoundType, ROUND_TYPE_BLOCKS } from '@/rounds/roundTypes'
 
 // More games than this do not fit the wall of the TV; the last line tells how many follow.
@@ -23,6 +24,7 @@ export function Playlist({ room, brief = false }: PlaylistProps) {
   const withBots = room.teams.some((team) => team.players.some((player) => player.bot))
   const tooMany = brief && room.playlist.length > MOST_ON_THE_TV
   const shown = tooMany ? room.playlist.slice(0, MOST_ON_THE_TV - 1) : room.playlist
+  const withVote = room.phase === 'LOBBY' && room.choice.chooser === 'PLAYERS'
   const lines = shown.length + (tooMany ? 1 : 0)
   return (
     <section aria-label="Playlist" className="programme" data-brief={brief || undefined}>
@@ -37,7 +39,9 @@ export function Playlist({ room, brief = false }: PlaylistProps) {
           Die anderen sehen nur verdeckte Karten, bis ein Spiel beginnt.
         </p>
       )}
-      {room.playlist.length === 0 && <p className="programme-empty">Noch keine Runden</p>}
+      {room.playlist.length === 0 && !withVote && (
+        <p className="programme-empty">Noch keine Runden</p>
+      )}
       <ol
         className="programme-games"
         data-columns={lines > ONE_COLUMN ? 2 : 1}
@@ -68,6 +72,14 @@ export function Playlist({ room, brief = false }: PlaylistProps) {
           </li>
         )}
       </ol>
+      {withVote && (
+        <div className="programme-vote">
+          <p className="programme-name">
+            {room.playlist.length === 0 ? 'Ihr stimmt über die Spiele ab' : 'Dazu eure Wahl'}
+          </p>
+          <p className="programme-summary">{voteLine(room.choice)}</p>
+        </div>
+      )}
     </section>
   )
 }

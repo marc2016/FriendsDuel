@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { GamesSection } from '@/components/settings/GamesSection'
-import { ignoredSettingsControls } from '@/test/rooms'
+import { ADMIN_CHOOSES, ignoredSettingsControls } from '@/test/rooms'
 import type {
   RoomView,
   SurveyBoardChoices,
@@ -193,6 +193,8 @@ describe('surveyBoard', () => {
       order: 'FIXED' as const,
       preview: 'SHOWN' as const,
       advance: 'AUTOMATIC' as const,
+      choice: ADMIN_CHOOSES,
+      vote: null,
       match: null,
       roundTypes: [
         {

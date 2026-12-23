@@ -51,7 +51,11 @@ export function LobbyPage({
 
   const actions = (
     <>
-      {viewerIsAdmin && <Button onClick={onStartMatch}>Abend starten</Button>}
+      {viewerIsAdmin && (
+        <Button onClick={onStartMatch}>
+          {room.choice.chooser === 'PLAYERS' ? 'Abstimmung starten' : 'Abend starten'}
+        </Button>
+      )}
       {viewerIsAdmin && (
         <RoomSettingsMenu room={room} controls={settingsControls} problem={problem} />
       )}

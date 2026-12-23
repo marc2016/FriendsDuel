@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>FriendsDuel</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Der Spieleabend im Browser: Team Rot gegen Team Blau in {{games}} Spielen. Der Fernseher wird zur Showbühne, jedes Handy zum Buzzer.">
+<meta name="theme-color" content="#12082a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="FriendsDuel: Zwei Teams, ein Abend, ein Sieger">
+<meta property="og:description" content="Der Spieleabend im Browser. Der Fernseher wird zur Showbühne, jedes Handy zum Buzzer.">
+<meta property="og:url" content="{{base}}/">
+<meta property="og:image" content="{{base}}/assets/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preload" href="vt323.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+
+<header class="hero">
+  <nav aria-label="Hauptmenü">
+    <a class="brand" href="#top"><img src="logo.svg" width="64" height="66" alt="">FriendsDuel</a>
+    <a href="#ablauf">Ablauf</a>
+    <a href="#spiele">Spiele</a>
+    <a href="#fragen">Fragen</a>
+    <a href="#betreiben">Selbst betreiben</a>
+  </nav>
+  <div class="pitch">
+    <h1>Zwei Teams,<br>ein Abend,<br>ein Sieger</h1>
+    <p>FriendsDuel macht aus eurem Wohnzimmer eine Spielshow. Der Fernseher ist die Bühne, jedes Handy ein Buzzer, und installieren muss niemand etwas.</p>
+    <p class="actions"><!-- play --><a class="button gold" href="#video">Video ansehen</a><a class="button" href="#betreiben">Selbst betreiben</a></p>
+  </div>
+  <img class="scene" src="hero.svg" width="1600" height="900" alt="Pixelbild: Vier Gäste stehen auf dem roten Teppich vor dem Showgebäude von FriendsDuel, Fotografen blitzen, eine Limousine hält am Straßenrand.">
+</header>
+
+<main id="inhalt">
+  <section id="video" class="video">
+    <h2>Ein ganzer Abend in zwei Minuten</h2>
+    <video controls playsinline preload="none" width="1280" height="720" poster="assets/winners.webp">
+      <source src="assets/friendsduel.mp4" type="video/mp4">
+      <track kind="captions" src="assets/friendsduel.de.vtt" srclang="de" label="Deutsch">
+      <a href="assets/friendsduel.mp4">Video herunterladen</a>
+    </video>
+  </section>
+
+  <section id="ablauf" class="steps">
+    <h2>So läuft euer Abend</h2>
+    <article>
+      <img src="assets/lobby.webp" width="1600" height="900" loading="lazy" alt="Die Lobby auf Fernseher, PC, Tablet und zwei Handys zugleich, überall mit demselben Raum-Code.">
+      <div>
+        <h3>Raum auf, Freunde rein</h3>
+        <p>Einer eröffnet den Raum, die anderen tippen den Code ein oder öffnen den Link. Jeder baut sich eine Pixel-Figur und wählt Rot oder Blau.</p>
+      </div>
+    </article>
+    <article>
+      <img src="assets/playlist.webp" width="1600" height="900" loading="lazy" alt="Links stellt das Handy die Spiele zusammen, rechts zeigt der Fernseher die Playlist des Abends.">
+      <div>
+        <h3>Ihr stellt das Programm zusammen</h3>
+        <p>Sucht euch Spiele aus und legt fest, wie lang und wie viel wert jede Runde ist. Oder lasst das Glücksrad entscheiden.</p>
+      </div>
+    </article>
+    <article>
+      <img src="assets/buzzer.webp" width="1600" height="900" loading="lazy" alt="Das Umfragebrett auf dem Fernseher, daneben ein Handy mit großem rotem Buzzer.">
+      <div>
+        <h3>Showtime</h3>
+        <p>Die Gäste fahren in der Limousine vor, der Moderator begrüßt jeden einzeln, das Publikum klatscht mit. Dann wird gebuzzert, gezeichnet, geblufft und getippt.</p>
+      </div>
+    </article>
+    <article>
+      <img src="assets/finale.webp" width="1600" height="900" loading="lazy" alt="Die Siegerehrung auf allen Geräten: Rot gewinnt mit 111 zu 49 Punkten.">
+      <div>
+        <h3>Ein Team steht oben</h3>
+        <p>Am Ende gibt es Podest und Konfetti. Wer ein Konto hat, sammelt Siege für die Bestenliste, und im selben Raum startet gleich die Revanche.</p>
+      </div>
+    </article>
+  </section>
+
+  <section id="spiele" class="games">
+    <h2>{{games}} Spiele, {{extra}} weitere zum Freischalten</h2>
+    <p class="lead">Quiz, Wortspiele, Zeichnen, Minispiele und Strategie. Fragen, die ihr noch nie hattet, kommen zuerst dran.</p>
+    <ul>
+<!-- games -->
+    </ul>
+    <dl>
+      <div><dt>Schätzfragen</dt><dd>806</dd></div>
+      <div><dt>Mehrheitsfragen</dt><dd>586</dd></div>
+      <div><dt>Umfragen</dt><dd>400</dd></div>
+      <div><dt>Tabu-Karten</dt><dd>1.293</dd></div>
+      <div><dt>Begriffe für „Wer bin ich?“</dt><dd>1.030</dd></div>
+      <div><dt>Bilder zum Erkennen</dt><dd>558</dd></div>
+    </dl>
+  </section>
+
+  <section class="modes">
+    <img src="assets/devices.webp" width="1600" height="900" loading="lazy" alt="Zeichnen &amp; Raten auf Fernseher, PC, Tablet und zwei Handys: Überall ist dieselbe gezeichnete Schildkröte zu sehen.">
+    <div class="table">
+      <h2>Auf dem Sofa</h2>
+      <p>Fernseher, Beamer oder Tablet zeigen das Spiel groß für alle, aber nie etwas Geheimes. Buzzer, Antworten und Abstimmungen laufen über die Handys.</p>
+    </div>
+    <div class="online">
+      <h2>Oder jeder bei sich</h2>
+      <p>Im Videocall spielt jeder am eigenen Gerät und sieht dort alles, was er braucht. Beides geht auch gemischt, im selben Raum.</p>
+    </div>
+  </section>
+
+  <section id="fragen" class="faq">
+    <h2>Gut zu wissen</h2>
+    <div>
+      <details open><summary>Brauchen wir eine App?</summary><p>Nein. Es reicht ein aktueller Browser auf jedem Gerät.</p></details>
+      <details open><summary>Wie viele können mitspielen?</summary><p>Bis zu zwölf Spieler in einem Raum. Seid ihr wenige oder eine ungerade Zahl, springen in einigen Spielen Bots ein.</p></details>
+      <details open><summary>Muss man sich anmelden?</summary><p>Nein, Gäste spielen einfach mit. Ein Konto braucht nur, wer in die Bestenliste will, und das geht ohne E-Mail-Adresse.</p></details>
+      <details open><summary>Was, wenn die Verbindung abreißt?</summary><p>Ihr kehrt auf euren Platz zurück, und der Abend geht dort weiter, wo er stand.</p></details>
+    </div>
+  </section>
+
+  <section id="betreiben" class="host">
+    <div>
+      <h2>Läuft auf eurem eigenen Rechner</h2>
+      <p>FriendsDuel startet mit Docker auf jedem PC oder Server und sogar auf einem Raspberry Pi. Eure Räume und Konten bleiben bei euch.</p>
+      <p>Danach öffnen alle Geräte die Adresse des Rechners mit Port 8000. Updates, Sicherung und alle Einstellungen stehen in der <a href="https://github.com/marc2016/FriendsDuel/blob/main/docs/betrieb.md">Anleitung zum Betrieb</a>.</p>
+      <p class="actions"><!-- play --><a class="button gold" href="https://github.com/marc2016/FriendsDuel">Zum Projekt auf GitHub</a></p>
+    </div>
+    <div class="code">
+      <pre id="befehle" tabindex="0"><code>git clone https://github.com/marc2016/FriendsDuel.git
+cd FriendsDuel
+cp .env.example .env
+<span># in .env zwei eigene Geheimnisse eintragen, dann:</span>
+docker compose pull
+docker compose up --detach --wait</code></pre>
+      <button type="button" class="button" id="kopieren">Befehle kopieren</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <img src="logo.svg" width="64" height="66" alt="">
+  <p><a href="https://github.com/marc2016/FriendsDuel">Quellcode</a> <a href="https://github.com/marc2016/FriendsDuel/issues">Ideen und Fehler</a> <a href="https://github.com/marc2016/FriendsDuel/blob/main/docs/betrieb.md">Betrieb</a></p>
+  <p>Diese Seite setzt keine Cookies und lädt nichts von anderen Anbietern. Bilder im Bildzoom stammen von Wikimedia Commons, Filmplakate von TMDB, Hörproben von Deezer; FriendsDuel wird von keinem der drei unterstützt oder zertifiziert.</p>
+</footer>
+
+<script>
+{
+  const button = document.getElementById('kopieren')
+  button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(document.getElementById('befehle').textContent)
+      button.textContent = 'Kopiert'
+    } catch {
+      button.textContent = 'Bitte von Hand markieren'
+    }
+    setTimeout(() => (button.textContent = 'Befehle kopieren'), 2500)
+  })
+}
+</script>
+</body>
+</html>

@@ -4,6 +4,8 @@
 
 ![Das Umfragebrett auf dem Fernseher: Frage, Brett mit aufgedeckten Antworten, die Figuren beider Teams, Strikes, Topf und Restzeit](docs/screenshots/tv-umfragebrett.png)
 
+Alles auf einen Blick, mit Video: [marc2016.github.io/FriendsDuel](https://marc2016.github.io/FriendsDuel/)
+
 ## Was FriendsDuel kann
 
 - **Achtzehn Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich?, Zeichnen & Raten, Stadt, Land, Fluss, Tabu, Bluff-Quiz, Bildzoom, Reaktionsrunde, Tipp-Rennen, Heiße Kartoffel, Stapelturm, Farbfolge, Blind-Stoppuhr, Pixel-Schlangen und Turmverteidigung, dazu Filmplakate, wenn ein TMDB-Schlüssel eingerichtet ist, und das Musikquiz, wenn der Hauptadmin es einschaltet.

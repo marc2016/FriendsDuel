@@ -1,0 +1,524 @@
+@font-face {
+  font-family: 'Pixel Text';
+  src: url('vt323.woff2') format('woff2');
+  font-display: swap;
+  size-adjust: 125%;
+}
+
+:root {
+  color-scheme: dark;
+  --night: #12082a;
+  --dusk: #2b1257;
+  --ink: #0b0716;
+  --text: #f4f0ff;
+  --gold: #ffd23f;
+  --red: #c81e34;
+  --blue: #1257a8;
+  --frame: #6b5ad0;
+  --side: max(5vw, 16px);
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--text);
+  font: 18px/1.45 'Pixel Text', ui-monospace, 'Courier New', monospace;
+  overflow-x: clip;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 400;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(34px, 4vw, 52px);
+}
+
+h3 {
+  font-size: 28px;
+}
+
+p {
+  margin: 0;
+  max-width: 62ch;
+}
+
+a {
+  color: var(--gold);
+}
+
+:focus-visible {
+  outline: 4px solid #fff;
+  outline-offset: 3px;
+}
+
+section,
+footer {
+  padding: clamp(56px, 7vw, 104px) max(var(--side), calc((100vw - 1240px) / 2));
+}
+
+.skip {
+  position: absolute;
+  left: -999px;
+  z-index: 2;
+  padding: 12px;
+  background: var(--ink);
+}
+
+.skip:focus {
+  left: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 8px 20px;
+  border: 0;
+  background: #2b3a9a;
+  color: #fff;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow:
+    inset 4px 4px 0 #6f86ff,
+    inset -4px -4px 0 #17205e,
+    4px 4px 0 rgb(0 0 0 / 0.6);
+}
+
+.button.gold {
+  background: var(--gold);
+  color: var(--ink);
+  box-shadow:
+    inset 4px 4px 0 #fff3a8,
+    inset -4px -4px 0 #b38a00,
+    4px 4px 0 rgb(0 0 0 / 0.6);
+}
+
+.button:hover {
+  filter: brightness(1.1);
+}
+
+.button:active {
+  transform: translate(4px, 4px);
+}
+
+/* The night street fills the whole first screen; the words stand in its sky. */
+.hero {
+  position: relative;
+  aspect-ratio: 16 / 9;
+}
+
+.scene {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right bottom;
+}
+
+nav,
+.pitch {
+  position: absolute;
+  z-index: 1;
+  left: var(--side);
+}
+
+nav {
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px 28px;
+  min-height: 72px;
+}
+
+nav a {
+  padding: 10px 0;
+  color: var(--text);
+  text-decoration: none;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--gold);
+}
+
+.brand img {
+  width: 32px;
+}
+
+.pitch {
+  top: 13%;
+  width: 53vw;
+  display: grid;
+  gap: clamp(14px, 1.8vw, 32px);
+}
+
+h1 {
+  font-size: clamp(40px, 5vw, 100px);
+  line-height: 0.95;
+  color: var(--gold);
+  text-shadow: 4px 4px 0 var(--ink);
+}
+
+.pitch p {
+  font-size: clamp(18px, 1.55vw, 28px);
+}
+
+.video {
+  background: #24202f;
+  display: grid;
+  gap: 32px;
+  justify-items: center;
+}
+
+.video video {
+  width: 100%;
+  background: var(--ink);
+  border: 8px solid var(--ink);
+  box-shadow:
+    0 0 0 4px var(--frame),
+    12px 12px 0 rgb(0 0 0 / 0.4);
+}
+
+.steps {
+  display: grid;
+  gap: clamp(40px, 6vw, 88px);
+}
+
+.steps article {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  gap: clamp(20px, 4vw, 56px);
+  align-items: center;
+}
+
+.steps article:nth-of-type(even) {
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+}
+
+.steps article:nth-of-type(even) img {
+  order: 1;
+}
+
+.steps img {
+  border: 4px solid var(--frame);
+}
+
+.steps h3 {
+  margin-bottom: 14px;
+  font-size: clamp(28px, 2.8vw, 38px);
+  color: var(--gold);
+}
+
+.games {
+  background: var(--dusk);
+}
+
+.lead {
+  margin-top: 14px;
+}
+
+.games ul {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 40px 24px;
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.games li img {
+  width: 100%;
+  box-shadow: 6px 6px 0 rgb(0 0 0 / 0.5);
+}
+
+.games h3 {
+  margin-bottom: 18px;
+}
+
+.games li p {
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.games .note {
+  margin-top: 6px;
+  color: var(--gold);
+}
+
+dl {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 24px;
+  margin: 64px 0 0;
+}
+
+dl div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+
+dt {
+  font-size: 17px;
+  line-height: 1.2;
+}
+
+dd {
+  margin: 0;
+  font-size: clamp(40px, 4.4vw, 60px);
+  line-height: 1;
+  color: var(--gold);
+}
+
+/* The two teams share this band: red for the sofa, blue for online. */
+.modes {
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: linear-gradient(90deg, var(--red) 50%, var(--blue) 50%);
+}
+
+.modes img {
+  grid-column: 1 / -1;
+  width: min(1000px, 100% - 2 * var(--side));
+  margin: clamp(40px, 5vw, 72px) auto 0;
+  border: 8px solid var(--ink);
+}
+
+.modes div {
+  padding: clamp(28px, 3vw, 48px) var(--side) clamp(48px, 6vw, 88px);
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+
+.table {
+  justify-self: end;
+  width: min(100%, 620px + var(--side));
+}
+
+.online {
+  width: min(100%, 620px + var(--side));
+}
+
+.faq > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 56px;
+  align-items: start;
+  margin-top: 32px;
+}
+
+details {
+  border-top: 4px solid var(--frame);
+  padding-top: 6px;
+}
+
+summary {
+  padding: 8px 0;
+  font-size: 24px;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.host {
+  background: var(--gold);
+  color: var(--ink);
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 32px clamp(24px, 5vw, 72px);
+  align-items: center;
+}
+
+.host a:not(.button) {
+  color: inherit;
+}
+
+.host > div {
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+}
+
+.host .button.gold {
+  background: var(--red);
+  color: #fff;
+  box-shadow:
+    inset 4px 4px 0 #ff6b7d,
+    inset -4px -4px 0 #5a0a16,
+    4px 4px 0 rgb(0 0 0 / 0.6);
+}
+
+.host :focus-visible {
+  outline-color: var(--ink);
+}
+
+pre {
+  width: 100%;
+  margin: 0;
+  padding: 24px;
+  overflow-x: auto;
+  background: var(--ink);
+  color: var(--text);
+  font: inherit;
+  font-size: 17px;
+}
+
+pre code {
+  font: inherit;
+}
+
+pre span {
+  color: #9ad8ff;
+}
+
+footer {
+  background: var(--ink);
+  padding-block: 40px;
+  display: grid;
+  grid-template-columns: 64px auto minmax(0, 1fr);
+  gap: 20px 32px;
+  align-items: center;
+  font-size: 16px;
+}
+
+footer p:first-of-type {
+  display: grid;
+}
+
+@media (max-width: 1100px) {
+  .games ul {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  dl {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Too narrow for words in the sky: they stand above the street, and the picture shows the show
+   building with the guests. */
+@media (max-width: 900px) {
+  .hero {
+    aspect-ratio: auto;
+  }
+
+  nav,
+  .pitch {
+    position: static;
+    width: auto;
+    padding: 0 var(--side);
+  }
+
+  nav {
+    flex-wrap: wrap;
+    column-gap: 16px;
+    font-size: 16px;
+    padding-block: 12px;
+  }
+
+  .brand {
+    flex-basis: 100%;
+  }
+
+  .pitch {
+    padding-block: 20px 8px;
+  }
+
+  h1 {
+    font-size: clamp(44px, 11vw, 80px);
+  }
+
+  .scene {
+    aspect-ratio: 8 / 7;
+    height: auto;
+  }
+
+  .steps article,
+  .steps article:nth-of-type(even),
+  .host {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .steps article:nth-of-type(even) img {
+    order: 0;
+  }
+
+  .games ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .games ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 16px;
+  }
+
+  .modes {
+    grid-template-columns: minmax(0, 1fr);
+    background: var(--blue);
+  }
+
+  .modes img {
+    margin-bottom: 32px;
+  }
+
+  .table {
+    background: var(--red);
+  }
+
+  .faq > div,
+  footer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  pre {
+    padding: 16px;
+    font-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

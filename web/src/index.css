@@ -3045,7 +3045,7 @@
   flex-direction: column;
   overflow: hidden auto;
   /* The floor of the studio goes on below the picture. */
-  background: #1a1030;
+  background: color-mix(in srgb, var(--card) 80%, var(--display));
 }
 
 .break-set {

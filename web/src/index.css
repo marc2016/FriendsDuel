@@ -3537,6 +3537,8 @@ button:is(.vote-choice, .vote-back):focus-visible {
     border-top: 2px solid var(--border);
     background: var(--card);
     padding: 0.75rem 2rem;
+  }
+}
 
 /* Trickfilm: the look of a 3D animated feature film. Everything is soft, round and lit: panels are
    plump, glossy shapes with a bright rim on top and a deep, soft shadow below, colours are warm and

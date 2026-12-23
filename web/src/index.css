@@ -3173,6 +3173,31 @@
   --show-number-stroke: 0 transparent;
   --sticker-tilt: 0deg;
   --figure-outline: #15174a;
+  --danger: #d8344a;
+  --danger-foreground: #ffffff;
+  --button-depth-danger: 0 6px 0 #6a1426;
+  --frame-danger-top: #ff8a8e;
+  --frame-danger-side: #6a1426;
+  --display: #11134a;
+  --desk-shadow: rgb(10 8 50 / 0.5);
+  --lamp: #4a4f9e;
+  --lamp-lit: #8ff0bb;
+  --wall: #1d2163;
+  --wall-row: rgb(10 8 50 / 0.25);
+  --wall-frame: #4d5bd6;
+  --wall-frame-lit: #a9b6ff;
+  --wall-glow: rgb(255 201 74 / 0.25);
+  --wall-caption: #e6e4ff;
+  --wall-wire: #3a46b8;
+  --wall-strip: #15174a;
+  --pad-red: #c42a40;
+  --pad-red-lit: #ff8a8e;
+  --pad-blue: #1f6fc8;
+  --pad-blue-lit: #9fd4ff;
+  --pad-green: #1f9a5a;
+  --pad-green-lit: #a6ffc8;
+  --pad-yellow: #c99400;
+  --pad-yellow-lit: #fff3a6;
   --figure-light: drop-shadow(0 6px 6px rgb(10 8 50 / 0.45));
   --figure-shadow: rgb(10 8 50 / 0.35);
   --button-depth: 0 5px 0 #d98a1a;
@@ -3476,4 +3501,12 @@
 /* Figures keep their pixels, but they stand in the soft light of the valley. */
 [data-look='animated'] .pixel-figure {
   image-rendering: auto;
+}
+
+/* The round typefaces of Trickfilm reach further above and below their line than the arcade one, so
+   the big points of a score sign get a taller line and stay inside their sign. */
+@media (width >= theme(--breakpoint-lg)) {
+  [data-look='animated'] .score-sign-points {
+    line-height: 1.4;
+  }
 }

@@ -2824,6 +2824,8 @@
 .room-invitation dl {
   display: flex;
   min-width: 0;
+  flex: 1;
+  container-type: inline-size;
   flex-direction: column;
   align-items: center;
   gap: 0.25rem;
@@ -2834,10 +2836,16 @@
   font-size: 0.875rem;
 }
 
+/* The code shrinks to the space beside the QR code. Its widest letters, five times W, take 3em in
+   the font of Pixel, where every letter is as wide, and 5.24em in the one of Trickfilm. */
 .room-invitation-code {
   color: var(--gold);
-  font-size: 3rem;
+  font-size: min(3rem, 100cqw / 3);
   letter-spacing: 0.1em;
+}
+
+[data-look='animated'] .room-invitation-code {
+  font-size: min(3rem, 100cqw / 5.3);
 }
 
 .footer-bar .room-invitation {
@@ -2852,6 +2860,8 @@
 }
 
 .footer-bar .room-invitation dl {
+  flex: none;
+  container-type: normal;
   align-items: flex-start;
 }
 

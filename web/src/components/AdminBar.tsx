@@ -28,7 +28,10 @@ export function AdminBar({ room, controls, problem, children }: AdminBarProps) {
       <h2 className="sr-only">Raum-Admin</h2>
       {/* After a question, "Weiter" stands next to the result instead. */}
       {match.pause?.standings ? null : match.pause ? (
-        <Button onClick={controls.onResume}>Fortsetzen</Button>
+        // Once pressed, everyone is on the way back and the game goes on by itself.
+        <Button onClick={controls.onResume} disabled={match.pause.endsAt !== null}>
+          Fortsetzen
+        </Button>
       ) : (
         <Button variant="secondary" onClick={controls.onPause}>
           Anhalten

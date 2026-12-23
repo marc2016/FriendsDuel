@@ -135,7 +135,13 @@ function StudioRound({
   )
 }
 
-function BroadcastBar({ code, besideTheWall = false }: { code: string; besideTheWall?: boolean }) {
+export function BroadcastBar({
+  code,
+  besideTheWall = false,
+}: {
+  code: string
+  besideTheWall?: boolean
+}) {
   return (
     <header
       data-testid="broadcast-bar"

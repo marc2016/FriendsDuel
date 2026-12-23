@@ -1,4 +1,5 @@
 import { useId, useState } from 'react'
+import { InvitationQrCode } from '@/components/InvitationQrCode'
 import { Button } from '@/components/ui/button'
 import type { RoomView, ShowAdvance } from '@/generated/messages'
 import { invitationLink } from '@/lib/invitation'
@@ -38,6 +39,7 @@ export function RoomSection({ room, controls }: RoomSectionProps) {
             </>
           )}
         </dl>
+        <InvitationQrCode code={room.code} />
         <CopyLink code={room.code} />
       </section>
       {editable && (

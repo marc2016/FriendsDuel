@@ -35,6 +35,8 @@ class ShowAdvanceTest {
             null,
             null,
             null,
+            null,
+            null,
             null);
 
     assertThat(saved.advance()).isEqualTo(ShowAdvance.AUTOMATIC);

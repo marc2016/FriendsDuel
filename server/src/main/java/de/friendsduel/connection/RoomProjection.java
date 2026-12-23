@@ -22,15 +22,21 @@ import de.friendsduel.protocol.ServerMessage;
 import de.friendsduel.protocol.TeamScoreView;
 import de.friendsduel.protocol.TeamView;
 import de.friendsduel.protocol.UpcomingRoundView;
+import de.friendsduel.protocol.VoteCandidateView;
+import de.friendsduel.protocol.VoteView;
 import de.friendsduel.protocol.Waved;
 import de.friendsduel.protocol.WheelFieldView;
+import de.friendsduel.room.Ballot;
 import de.friendsduel.room.EveningOrder;
+import de.friendsduel.room.EveningPreview;
+import de.friendsduel.room.GameVote;
 import de.friendsduel.room.Match;
 import de.friendsduel.room.MatchEffect;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.Player;
 import de.friendsduel.room.PlaylistEntry;
 import de.friendsduel.room.Room;
+import de.friendsduel.room.RoomPhase;
 import de.friendsduel.room.RoundTally;
 import de.friendsduel.room.Team;
 import de.friendsduel.round.Round;
@@ -95,9 +101,42 @@ final class RoomProjection {
         room.order(),
         room.preview(),
         room.advance(),
+        room.choice(),
         playlistView(room, viewer, now),
         roundTypeViews,
+        voteView(room, viewer),
         room.match() == null ? null : matchView(room, viewer, now));
+  }
+
+  private static @Nullable VoteView voteView(Room room, Optional<Nickname> viewer) {
+    if (room.phase() != RoomPhase.VOTE) {
+      return null;
+    }
+    GameVote vote = room.vote();
+    boolean secret = room.preview() == EveningPreview.SURPRISE;
+    boolean seesTheWinners = !secret || viewer.filter(player -> isAdmin(room, player)).isPresent();
+    return new VoteView(
+        vote.startedAt().toEpochMilli(),
+        vote.endsAt().toEpochMilli(),
+        vote.rules().votesPerPlayer(),
+        vote.candidates().stream()
+            .map(PlaylistEntry::roundType)
+            .map(game -> new VoteCandidateView(game, secret ? null : vote.votesFor(game)))
+            .toList(),
+        secret,
+        viewer.flatMap(vote::ballotOf).map(Ballot::games).orElse(List.of()),
+        vote.ballots().stream()
+            .filter(Ballot::done)
+            .map(ballot -> ballot.player().value())
+            .toList(),
+        vote.isClosed(),
+        vote.isClosed() && seesTheWinners ? vote.winners() : null,
+        room.votedEveningStartsAt().map(Instant::toEpochMilli).orElse(null));
+  }
+
+  private static boolean isAdmin(Room room, Nickname nickname) {
+    return room.players().stream()
+        .anyMatch(player -> player.admin() && player.nickname().equals(nickname));
   }
 
   private static RoundTypeView roundTypeView(RoundType<?, ?> roundType, RoundTypes roundTypes) {

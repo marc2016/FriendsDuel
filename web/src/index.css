@@ -2874,6 +2874,268 @@
   }
 }
 
+/* The vote for the games of the evening (issue 231): a tile for every game on the wall, with a bar
+   that grows with its votes. */
+.vote-wall {
+  gap: 0.75rem;
+}
+
+.vote-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  padding-inline: 0.5rem;
+}
+
+.vote-rule {
+  color: var(--wall-caption);
+}
+
+.vote-corner {
+  margin-left: auto;
+}
+
+.programme-vote {
+  border-left: 0.25rem solid var(--gold);
+  padding-left: 0.75rem;
+}
+
+.vote-games {
+  display: grid;
+  min-height: 0;
+  flex: 1;
+  align-content: start;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  gap: 0.5rem;
+  padding: 0.25rem;
+}
+
+.vote-game {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  border: 3px solid var(--wall-frame);
+  background: var(--display);
+}
+
+.vote-game[data-leads] {
+  border-color: var(--wall-caption);
+}
+
+.vote-game[data-own] {
+  border-color: var(--gold);
+}
+
+.vote-choice {
+  display: flex;
+  min-width: 0;
+  min-height: 3.5rem;
+  flex: 1;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.375rem 0.625rem 0.625rem;
+  outline: none;
+}
+
+button.vote-choice:enabled {
+  cursor: pointer;
+}
+
+button.vote-choice:hover:enabled {
+  background: var(--wall-strip);
+}
+
+button:is(.vote-choice, .vote-back):focus-visible {
+  box-shadow: 0 0 0 3px var(--ring);
+}
+
+.vote-icon {
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+}
+
+.vote-name {
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.vote-facts {
+  color: var(--wall-caption);
+  font-size: 0.8125rem;
+  line-height: 1.2;
+}
+
+.vote-count {
+  color: var(--gold);
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.vote-back {
+  display: flex;
+  min-width: 3.25rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  background: var(--gold);
+  color: var(--ink);
+  font-size: 1.375rem;
+  line-height: 1;
+}
+
+.vote-bar {
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  pointer-events: none;
+  scale: var(--share) 1;
+  background: var(--gold);
+  transform-origin: left;
+}
+
+.vote-winners,
+.vote-secret {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-wrap: wrap;
+  align-content: center;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.vote-secret {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  text-align: center;
+}
+
+.vote-winner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.vote-winner-cover {
+  width: 6.5rem;
+}
+
+.vote-winners[data-count='many'] .vote-winner-cover {
+  width: 5.5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vote-bar {
+    transition: scale 300ms steps(6, end);
+  }
+
+  .vote-winner {
+    animation: flip-in 500ms ease-out calc(var(--line) * 350ms) backwards;
+  }
+}
+
+@media (width >= theme(--breakpoint-md)) {
+  .own-vote {
+    height: calc(100dvh - var(--footer-height, 0px));
+  }
+
+  .own-vote .vote-wall {
+    min-height: 16rem;
+  }
+
+  .own-vote .vote-games {
+    overflow-y: auto;
+  }
+
+  .own-vote .vote-winners {
+    overflow-y: auto;
+  }
+
+  .vote-winner-cover {
+    width: 8.5rem;
+  }
+}
+
+/* On a phone the time stays in view while the games scroll past. */
+@media (width < theme(--breakpoint-md)) {
+  .own-vote-time {
+    position: sticky;
+    z-index: 10;
+    bottom: var(--footer-height, 0px);
+  }
+
+  .own-vote .programme-title {
+    font-size: 1.5rem;
+  }
+
+  .own-vote .vote-rule {
+    order: 1;
+    flex-basis: 100%;
+  }
+}
+
+@media (width >= theme(--breakpoint-lg)) {
+  .studio-vote .programme-title {
+    font-size: calc(var(--studio-pixel) * 12.8);
+  }
+
+  .studio-vote .vote-rule {
+    font-size: max(1rem, var(--studio-pixel) * 6.4);
+  }
+
+  .studio-vote .vote-games {
+    align-content: stretch;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow: hidden;
+  }
+
+  .studio-vote .vote-choice {
+    min-height: 0;
+  }
+
+  .studio-vote[data-camera='close'] .vote-choice {
+    gap: 0.375rem;
+    padding-inline: 0.375rem;
+  }
+
+  .studio-lobby .programme-vote .programme-summary {
+    font-size: max(1rem, var(--studio-pixel) * 6.4);
+  }
+
+  .studio-vote .vote-name {
+    font-size: max(1rem, var(--studio-pixel) * 6.4);
+  }
+
+  .studio-vote .vote-count {
+    font-size: calc(var(--studio-pixel) * 12.8);
+  }
+
+  .studio-vote .vote-icon {
+    width: calc(var(--studio-pixel) * 8);
+    height: calc(var(--studio-pixel) * 8);
+  }
+
+  .studio-vote .vote-winner {
+    font-size: max(1rem, var(--studio-pixel) * 6.4);
+  }
+
+  .studio-vote .vote-winner-cover {
+    width: calc(var(--studio-pixel) * 44);
+  }
+
+  .studio-vote .vote-winners[data-count='few'] .vote-winner-cover {
+    width: calc(var(--studio-pixel) * 60);
+  }
+
+  .studio-vote .vote-winners[data-count='many'] .vote-winner-cover {
+    width: calc(var(--studio-pixel) * 34);
+  }
+}
+
 /* The sign with the invitation on the TV: how to join, the room code and the address. */
 .invitation-sign {
   display: flex;

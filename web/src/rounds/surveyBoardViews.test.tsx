@@ -9,7 +9,13 @@ import type {
 } from '@/generated/messages'
 import { ShowMomentsContext, type NumberedShowMoment } from '@/connection/showMoments'
 import { MatchPage } from '@/pages/MatchPage'
-import { ANY_AVATAR, ignoredInterventions, ignoredSettingsControls, seenBy } from '@/test/rooms'
+import {
+  ADMIN_CHOOSES,
+  ANY_AVATAR,
+  ignoredInterventions,
+  ignoredSettingsControls,
+  seenBy,
+} from '@/test/rooms'
 import { surveyBoard } from './surveyBoard'
 
 function hidden(position: number): SurveyBoardSlot {
@@ -116,6 +122,8 @@ function renderMatchSeenBy(
     order: 'FIXED' as const,
     preview: 'SHOWN' as const,
     advance: 'AUTOMATIC' as const,
+    choice: ADMIN_CHOOSES,
+    vote: null,
     playlist: [{ roundType: 'surveyBoard', settings: {}, multiplier: 1, hidden: false }],
     roundTypes: [],
     teams: [

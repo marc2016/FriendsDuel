@@ -1,10 +1,10 @@
-import { useEffect, useId, useRef, useState } from 'react'
+import { useId, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import type { RoomView, ShowAdvance } from '@/generated/messages'
 import { invitationLink } from '@/lib/invitation'
 import { LOOKS, type LookId } from '@/looks/looks'
-import { NumberSetting, SwitchSetting } from './fields'
-import { SAVE_DELAY_MS } from './GamesSection'
+import { DelayedNumberSetting } from './DelayedNumberSetting'
+import { SwitchSetting } from './fields'
 
 const MIN_PLAYERS = 2
 const MAX_PLAYERS = 12
@@ -42,9 +42,13 @@ export function RoomSection({ room, controls }: RoomSectionProps) {
       </section>
       {editable && (
         <section aria-label="Plätze" className="panel flex flex-col gap-3 p-4">
-          <MaxPlayersField
+          <DelayedNumberSetting
             key={room.maxPlayers}
-            maxPlayers={room.maxPlayers}
+            id="max-players"
+            label="Spielerplätze"
+            min={MIN_PLAYERS}
+            max={MAX_PLAYERS}
+            value={room.maxPlayers}
             onSave={controls.onSetMaxPlayers}
           />
         </section>
@@ -118,34 +122,6 @@ function LookChoice({ look, onChoose }: LookChoiceProps) {
         </div>
       </fieldset>
     </section>
-  )
-}
-
-type MaxPlayersFieldProps = {
-  maxPlayers: number
-  onSave: (maxPlayers: number) => void
-}
-
-// Saved by itself a moment after the last change, like the settings of the rounds.
-function MaxPlayersField({ maxPlayers, onSave }: MaxPlayersFieldProps) {
-  const [draft, changeDraft] = useState(maxPlayers)
-  const timer = useRef<number | undefined>(undefined)
-  useEffect(() => () => window.clearTimeout(timer.current), [])
-  return (
-    <NumberSetting
-      id="max-players"
-      label="Spielerplätze"
-      min={MIN_PLAYERS}
-      max={MAX_PLAYERS}
-      value={draft}
-      onChange={(next) => {
-        changeDraft(next)
-        window.clearTimeout(timer.current)
-        if (Number.isInteger(next) && next >= MIN_PLAYERS && next <= MAX_PLAYERS) {
-          timer.current = window.setTimeout(() => onSave(next), SAVE_DELAY_MS)
-        }
-      }}
-    />
   )
 }
 

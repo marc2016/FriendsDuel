@@ -13,6 +13,7 @@ import type {
 
 const STAGES: Record<RoomPhase, string> = {
   LOBBY: 'Lobby',
+  VOTE: 'Abstimmung',
   ROUND: 'Runde läuft',
   ROUND_BREAK: 'Rundenpause',
   RESULT: 'Ergebnis',

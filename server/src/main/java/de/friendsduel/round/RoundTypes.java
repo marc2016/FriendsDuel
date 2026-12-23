@@ -41,6 +41,14 @@ public class RoundTypes implements RoundStarter, SettingsValidator {
     return available;
   }
 
+  /** An entry for every round type on offer, as the players can vote for them. */
+  public List<PlaylistEntry> offeredWithDefaultSettings() {
+    return available.stream()
+        .filter(RoundType::offered)
+        .map(roundType -> new PlaylistEntry(roundType.id(), defaultSettingsOf(roundType), 1))
+        .toList();
+  }
+
   public void requireOffered(String roundTypeId) {
     if (!roundType(roundTypeId).offered()) {
       throw new RejectionException("Dieser Rundentyp wird gerade nicht angeboten.");

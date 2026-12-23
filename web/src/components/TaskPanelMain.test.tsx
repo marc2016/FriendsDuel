@@ -4,7 +4,12 @@ import type { EstimationDuelView, PlayerView, RoomView } from '@/generated/messa
 import { MatchPage } from '@/pages/MatchPage'
 import { HAMBURG, HAMBURG_REVEALED } from '@/rounds/estimationDuel/fixtures'
 import { snakesView } from '@/rounds/pixelSnakes/fixtures'
-import { ANY_AVATAR, ignoredInterventions, ignoredSettingsControls } from '@/test/rooms'
+import {
+  ADMIN_CHOOSES,
+  ANY_AVATAR,
+  ignoredInterventions,
+  ignoredSettingsControls,
+} from '@/test/rooms'
 
 const player = (nickname: string): PlayerView => ({
   nickname,
@@ -26,6 +31,8 @@ function roomWith(content: EstimationDuelView): RoomView {
     order: 'FIXED',
     preview: 'SHOWN',
     advance: 'AUTOMATIC',
+    choice: ADMIN_CHOOSES,
+    vote: null,
     playlist: [],
     roundTypes: [],
     teams: [

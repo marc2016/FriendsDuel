@@ -2,7 +2,7 @@ import { render, screen, within } from '@testing-library/react'
 import type { RoomView } from '@/generated/messages'
 import { SpectatorPage } from '@/pages/SpectatorPage'
 import { ROUND_TYPE_BLOCKS, type RoundContent, type SpectatorViewProps } from '@/rounds/roundTypes'
-import { ANY_AVATAR } from '@/test/rooms'
+import { ADMIN_CHOOSES, ANY_AVATAR } from '@/test/rooms'
 import { SpectatorStage } from './SpectatorStage'
 
 function BoardSpectatorView({ content }: SpectatorViewProps) {
@@ -20,6 +20,8 @@ function roundOf(roundType: string, content: RoundContent): RoomView {
     order: 'FIXED' as const,
     preview: 'SHOWN' as const,
     advance: 'AUTOMATIC' as const,
+    choice: ADMIN_CHOOSES,
+    vote: null,
     playlist: [],
     roundTypes: [],
     teams: [

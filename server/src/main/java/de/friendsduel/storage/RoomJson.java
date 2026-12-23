@@ -37,7 +37,8 @@ final class RoomJson {
   }
 
   // A saved room may hold a look that is no longer offered, such as Primetime or Comic-Pop; it is
-  // read as none, which the room takes as the default look Pixel.
+  // read as none, which the room takes as the default look Pixel. A message asking for such a look
+  // stays unreadable.
   private static final class LookNoLongerOffered extends DeserializationProblemHandler {
 
     @Override

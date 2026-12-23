@@ -274,6 +274,26 @@ public record Room(
         vote);
   }
 
+  public Room withLookSetBy(Nickname requester, RoomLook changedLook) {
+    requireAdmin(requester);
+    return new Room(
+        code,
+        players,
+        adminHandoverAt,
+        nobodyConnectedSince,
+        playlist,
+        match,
+        openedAt,
+        lastActivityAt,
+        maxPlayers,
+        changedLook,
+        order,
+        preview,
+        advance,
+        choice,
+        vote);
+  }
+
   public Room withOwnTeamChangedBy(Nickname nickname, Team team) {
     if (match != null) {
       throw new RejectionException("Während des Abends kannst du das Team nicht selbst wechseln.");

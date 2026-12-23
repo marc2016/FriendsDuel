@@ -1,11 +1,11 @@
 import { expect, test, type Page } from '@playwright/test'
 import {
+  chooseLook,
   closeOpenDevices,
   device,
   followInvitation,
   joinRoom,
   openRoom,
-  openSettings,
   phone,
   playersIn,
 } from './lobby'
@@ -47,15 +47,58 @@ test('the join page, two phones and a television of a room show Pixel, the telev
   await expect(rootOf(screen)).toHaveAttribute('data-look', 'pixel')
 })
 
-test('the room admin finds no choice of look in the section Raum, since Pixel is the only one', async ({
+test('when the room admin chooses Trickfilm, the television and two phones show its sunny valley without being reloaded', async ({
   browser,
 }) => {
   const anna = await phone(browser)
+  const ben = await phone(browser)
+  const screen = await (await device(browser, TELEVISION)).newPage()
   await openRoom(anna, 'Anna', 'Rot')
+  await followInvitation(ben, anna)
+  await joinRoom(ben, 'Ben', 'Blau')
+  await watch(screen, anna)
+  await expect(playersIn(screen, 'Blau')).toHaveText(['Ben'])
+  for (const page of [anna, ben, screen]) {
+    await page.evaluate(() => Object.assign(window, { notReloaded: true }))
+  }
 
-  const menu = await openSettings(anna, 'Raum')
+  await chooseLook(anna, 'Trickfilm')
 
-  await expect(menu.getByRole('button', { name: 'Raum schließen' })).toBeVisible()
-  await expect(menu.getByRole('group', { name: 'Look' })).toHaveCount(0)
-  await expect(menu.getByRole('radio')).toHaveCount(0)
+  for (const page of [anna, ben, screen]) {
+    await expect(rootOf(page)).toHaveAttribute('data-look', 'animated')
+    await expect(page.getByTestId('look-backdrop')).toHaveAttribute('data-backdrop', 'animated')
+    expect(await page.evaluate(() => 'notReloaded' in window)).toBe(true)
+  }
+})
+
+test('a phone that joins a room in Trickfilm later shows Trickfilm from the join page on, and Pixel returns once the room admin chooses it again', async ({
+  browser,
+}) => {
+  const anna = await phone(browser)
+  const ben = await phone(browser)
+  await openRoom(anna, 'Anna', 'Rot')
+  await chooseLook(anna, 'Trickfilm')
+
+  await followInvitation(ben, anna)
+
+  await expect(rootOf(ben)).toHaveAttribute('data-look', 'animated')
+  await joinRoom(ben, 'Ben', 'Blau')
+  await expect(playersIn(ben, 'Blau')).toHaveText(['Ben'])
+  await expect(rootOf(ben)).toHaveAttribute('data-look', 'animated')
+
+  await chooseLook(anna, 'Pixel')
+
+  await expect(rootOf(ben)).toHaveAttribute('data-look', 'pixel')
+})
+
+test('a player without the role room admin finds no choice of look', async ({ browser }) => {
+  const anna = await phone(browser)
+  const ben = await phone(browser)
+  await openRoom(anna, 'Anna', 'Rot')
+  await followInvitation(ben, anna)
+  await joinRoom(ben, 'Ben', 'Blau')
+  await expect(playersIn(ben, 'Blau')).toHaveText(['Ben'])
+
+  await expect(ben.getByRole('button', { name: 'Einstellungen' })).toHaveCount(0)
+  await expect(ben.getByRole('radio', { name: 'Trickfilm' })).toHaveCount(0)
 })

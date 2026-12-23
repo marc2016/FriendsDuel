@@ -28,7 +28,7 @@ export function shotOf({ phase, match }: RoomView): Shot {
   return 'game'
 }
 
-function prefersStillness() {
+export function prefersStillness() {
   return typeof window.matchMedia === 'function'
     ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
     : false
@@ -63,7 +63,7 @@ function GuestMood({
 }
 
 // Figures fill with CSS variables, which a canvas does not know; the page tells their colours.
-function colourReader() {
+export function colourReader() {
   const known = new Map<string, string>()
   const style = getComputedStyle(document.documentElement)
   return (fill: string) => {

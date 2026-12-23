@@ -14,10 +14,11 @@ export type Shot = keyof typeof SHOTS
 export const CAMERA_MOVE_SECONDS = 2.5
 
 const HORIZON = 112
-const SOFA = { red: { left: 40, width: 96 }, blue: { left: 164, width: 96 } } as const
+export const SOFA = { red: { left: 40, width: 96 }, blue: { left: 164, width: 96 } } as const
 const SEAT_LINE = 106
 const MOST_SEAT_DISTANCE = 26
 const FIGURE_WIDTH = 16
+const LEG_LAYERS = ['avatar-foot', 'host-legs', 'host-shoes']
 
 const WALL = ['#0b0620', '#100828', '#150a30', '#1a0c38', '#1f0e40', '#241048']
 const SKY = ['#080622', '#0e0a30', '#18103e', '#2a1450', '#4a1c62', '#7a2a6e']
@@ -93,6 +94,8 @@ export type StudioScene = {
   time: number
   /** The figures sitting on the sofa of each team, left to right. */
   seated: { red: DrawnLayer[][]; blue: DrawnLayer[][] }
+  /** Figures on their feet in front of the furniture, from back to front. */
+  standing?: { figure: DrawnLayer[]; at: Point; walking: boolean }[]
   applause: boolean
   /** Turns a fill of a figure, such as a CSS variable, into a colour the canvas understands. */
   colourOf: (fill: string) => string
@@ -160,13 +163,17 @@ function penFor(canvas: Canvas, camera: Point) {
     x: number,
     footY: number,
     colourOf: (fill: string) => string,
+    // The foot in the air: 0 is the left one, 1 the right one.
+    lifted?: number,
   ) => {
     const left = Math.round((x - camera.x) * k - 16)
     const top = Math.round((footY - camera.y) * k - 44)
     for (const layer of layers) {
+      const isLeg = LEG_LAYERS.includes(layer.testId)
       for (const run of layer.runs) {
+        const inTheAir = isLeg && lifted === (run.x < 16 ? 0 : 1)
         canvas.fillStyle = colourOf(run.fill)
-        canvas.fillRect(left + run.x, top + run.y, run.width, run.height)
+        canvas.fillRect(left + run.x, top + run.y - (inTheAir ? 3 : 0), run.width, run.height)
       }
     }
   }
@@ -421,5 +428,9 @@ export function paintStudio(canvas: Canvas, scene: StudioScene) {
     )
     sofaFront(pen, side.left, side.width, colour, dark)
   }
+  scene.standing?.forEach(({ figure, at, walking }, place) => {
+    const lifted = walking ? (Math.floor(time * 6) + place) % 2 : undefined
+    pen.figure(figure, at.x, at.y, scene.colourOf, lifted)
+  })
   audience(pen, time, scene.applause)
 }

@@ -231,6 +231,7 @@ const GREETING_OF_ANNA_SEEN_BY_ANNA: RoomView = seenBy(
           { nickname: 'Anna', sentence: 4 },
           { nickname: 'Ben', sentence: 0 },
         ],
+        endsAt: null,
       },
     },
   },
@@ -1797,6 +1798,7 @@ describe('App', () => {
                 introEndsAt: null,
                 greetingStartsAt: null,
                 greetings: [],
+                endsAt: null,
               },
             },
           },
@@ -1805,8 +1807,9 @@ describe('App', () => {
       ),
     )
 
-    await user.click(screen.getByRole('button', { name: 'Fortsetzen' }))
-    await user.click(screen.getByRole('button', { name: 'Einstellungen' }))
+    const pause = within(screen.getByRole('region', { name: 'Pause' }))
+    await user.click(pause.getByRole('button', { name: 'Fortsetzen' }))
+    await user.click(pause.getByRole('button', { name: 'Einstellungen' }))
     await user.click(screen.getByRole('tab', { name: 'Spieler' }))
     await user.click(screen.getByRole('button', { name: 'Ben nach Rot verschieben' }))
 

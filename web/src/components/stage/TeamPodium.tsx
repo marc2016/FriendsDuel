@@ -74,7 +74,7 @@ const SIZES: Record<PodiumSize, PodiumLook> = {
 }
 
 // These stand in the studio, where a lamp beside each figure tells who is done.
-const WITH_LAMPS: PodiumSize[] = ['tv', 'desk']
+const WITH_LAMPS: PodiumSize[] = ['tv', 'desk', 'hero']
 
 // The figures shrink with their number until a row is full and the rest stand in a second row.
 function figuresPerRow(players: number, size: PodiumSize) {
@@ -322,9 +322,13 @@ function FreeSeat({ nickname }: { nickname: string }) {
 
 function DoneLamp({ lit }: { lit: boolean }) {
   return (
-    <span data-testid="done-lamp" data-done={lit} className="done-lamp">
-      <span className="sr-only">{lit ? 'ist fertig' : 'ist noch dran'}</span>
-    </span>
+    <span
+      role="img"
+      aria-label={lit ? 'ist fertig' : 'ist noch dran'}
+      data-testid="done-lamp"
+      data-done={lit}
+      className="done-lamp"
+    />
   )
 }
 

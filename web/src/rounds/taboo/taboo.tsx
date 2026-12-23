@@ -1,5 +1,6 @@
-import type { TabooEffectUnion, TabooSettings } from '@/generated/messages'
-import type { AvatarCue, RoundEffect, RoundTypeBlocks } from '@/rounds/roundTypes'
+import type { TabooEffectUnion, TabooSettings, TabooView } from '@/generated/messages'
+import type { AvatarCue, RoundEffect, RoundTypeBlocks, TaskPanel } from '@/rounds/roundTypes'
+import { TabooControls } from '@/rounds/taboo/TabooControls'
 import { TabooPhoneView } from '@/rounds/taboo/TabooPhoneView'
 import { TabooSettingsFields } from '@/rounds/taboo/TabooSettingsFields'
 import { TabooSpectatorView } from '@/rounds/taboo/TabooSpectatorView'
@@ -33,11 +34,21 @@ export function avatarCues(effect: RoundEffect): AvatarCue[] {
   return []
 }
 
+const taskPanel: TaskPanel = {
+  progress: (content) => {
+    const { turnNumber, turnCount } = content as TabooView
+    return turnCount === 0 ? undefined : `Zug ${turnNumber} von ${turnCount}`
+  },
+  Choices: TabooControls,
+}
+
 export const taboo: RoundTypeBlocks = {
   summary: (settings) => summary(settings as TabooSettings),
   SettingsFields: TabooSettingsFields,
   PhoneView: TabooPhoneView,
   answerField: { placeholder: 'Dein Tipp', maxLength: 60 },
+  taskPanel,
+  camera: 'wide',
   SpectatorView: TabooSpectatorView,
   ExampleClip,
   avatarCues,

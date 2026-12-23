@@ -45,7 +45,6 @@ function renderPhone(content: EstimationDuelView, self = 'Anna') {
       allowedActions={['ANSWER']}
       act={vi.fn()}
       teams={teamsSeenBy(self)}
-      timer={<p>Noch 20 s</p>}
     />,
   )
 }

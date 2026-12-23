@@ -35,9 +35,16 @@ export function SheetField({ category, saved, problem, disabled, onSend }: Sheet
   }
   return (
     <div className="flex flex-col gap-1">
-      <Label htmlFor={fieldId} className="font-display tracking-wide text-gold uppercase">
-        {category}
-      </Label>
+      <div className="flex items-baseline justify-between gap-2">
+        <Label htmlFor={fieldId} className="font-display tracking-wide text-gold uppercase">
+          {category}
+        </Label>
+        {showsSaved && (
+          <span id={savedId} className="text-[0.875em] text-gold">
+            ✓ Gespeichert
+          </span>
+        )}
+      </div>
       <Input
         id={fieldId}
         value={value}
@@ -51,11 +58,6 @@ export function SheetField({ category, saved, problem, disabled, onSend }: Sheet
           }
         }}
       />
-      {showsSaved && (
-        <span id={savedId} className="text-[0.875em] text-gold">
-          ✓ Gespeichert
-        </span>
-      )}
       <ProblemNote id={problemId} problem={problem} />
     </div>
   )

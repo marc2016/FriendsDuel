@@ -14,7 +14,7 @@ export function WordRoundSpectatorView({ content }: SpectatorViewProps) {
   }
   return (
     <div className="flex h-full w-full flex-col items-center justify-center gap-[2cqmin] overflow-hidden p-[2cqmin]">
-      <p className="panel-lit grid size-[24cqmin] shrink-0 place-items-center font-display text-[18cqmin] leading-none text-gold">
+      <p className="panel-lit grid size-[24cqmin] shrink-0 place-items-center font-display text-[18cqmin] leading-none wide-wall:text-[15cqmin] text-gold">
         {view.letter}
       </p>
       <p className="panel-quiet shrink-0 px-[1.6cqmin] py-[0.4cqmin] text-round-label font-semibold tracking-[0.2em] uppercase">

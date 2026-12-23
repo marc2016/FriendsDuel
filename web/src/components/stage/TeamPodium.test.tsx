@@ -41,14 +41,14 @@ describe('TeamPodium', () => {
       />,
     )
 
-    expect(seatOf('Anna')).toHaveTextContent('ist fertig')
-    expect(seatOf('Ben')).toHaveTextContent('ist noch dran')
+    expect(within(seatOf('Anna')).getByRole('img', { name: 'ist fertig' })).toBeInTheDocument()
+    expect(within(seatOf('Ben')).getByRole('img', { name: 'ist noch dran' })).toBeInTheDocument()
     // Cleo joined during the round and takes no part in it.
     expect(within(seatOf('Cleo')).queryByTestId('done-lamp')).toBeNull()
   })
 
   it('shows no lamps outside the studio', () => {
-    render(<TeamPodium team={red(player('Anna'))} size="hero" finished={{ Anna: true }} />)
+    render(<TeamPodium team={red(player('Anna'))} size="compact" finished={{ Anna: true }} />)
 
     expect(screen.queryByTestId('done-lamp')).toBeNull()
   })

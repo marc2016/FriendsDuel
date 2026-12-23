@@ -185,8 +185,7 @@ async function seatRoomOfAnnabell(
 type Badges = { nickname: string; badge: string }[]
 
 // Looks at every podium of the phones of Annabell and Ben and of both screens in the lobby, the
-// round and the pause: no text below a figure is cut short, and the given badges show up whole,
-// on the screens in the lobby and the round.
+// round and the pause: no text below a figure is cut short, and the given badges show up whole.
 // Nicknames in a team of more than four may end with "…" on their second line.
 async function playTwoRoundsCheckingTheTextsBelowTheFigures(
   { annabell, ben, screens }: RoomOfAnnabell,
@@ -204,8 +203,7 @@ async function playTwoRoundsCheckingTheTextsBelowTheFigures(
           phase,
         ).toEqual([])
       }
-      // In the pause the screens seat the figures on the sofas of the studio, without badges.
-      for (const page of phase === 'Pause' ? [annabell] : [annabell, ...screens]) {
+      for (const page of [annabell, ...screens]) {
         for (const { nickname, badge } of badges) {
           await expectBadgeShown(seatOf(page, nickname).first(), badge, phase)
         }

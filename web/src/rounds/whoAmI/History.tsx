@@ -22,6 +22,9 @@ export function History({ label, entries, className, entryClassName }: HistoryPr
 
 // On the phone the history gets a visible caption, as the lists there stand one below the other.
 export function CaptionedHistory({ label, entries }: { label: string; entries: WhoAmIEntry[] }) {
+  if (entries.length === 0) {
+    return null
+  }
   return (
     <div className="flex flex-col gap-1">
       <h3 aria-hidden className="text-[0.875em] font-semibold text-muted-foreground">

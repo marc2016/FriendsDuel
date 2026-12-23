@@ -1,5 +1,6 @@
-import type { WordRoundEffectUnion, WordRoundSettings } from '@/generated/messages'
-import type { AvatarCue, RoundEffect, RoundTypeBlocks } from '@/rounds/roundTypes'
+import type { WordRoundEffectUnion, WordRoundSettings, WordRoundView } from '@/generated/messages'
+import type { AvatarCue, RoundEffect, RoundTypeBlocks, TaskPanel } from '@/rounds/roundTypes'
+import { WordRoundControls } from '@/rounds/wordRound/WordRoundControls'
 import { WordRoundPhoneView } from '@/rounds/wordRound/WordRoundPhoneView'
 import { WordRoundSettingsFields } from '@/rounds/wordRound/WordRoundSettingsFields'
 import { WordRoundSpectatorView } from '@/rounds/wordRound/WordRoundSpectatorView'
@@ -31,10 +32,33 @@ function avatarCues(effect: RoundEffect): AvatarCue[] {
   return []
 }
 
+// The table has a column for every player; more columns need the height of the tall wall.
+const MOST_PLAYERS_ON_THE_BROAD_WALL = 4
+
+const taskPanel: TaskPanel = {
+  progress: (content) => {
+    const { turnNumber, turnCount } = content as WordRoundView
+    return turnCount === 0 ? undefined : `Durchgang ${turnNumber} von ${turnCount}`
+  },
+  // While the words are checked, the table has the room of the teams.
+  finished: (content) => {
+    const { phase, players, categories } = content as WordRoundView
+    return phase === 'writing'
+      ? Object.fromEntries(
+          players.map(({ nickname, filled }) => [nickname, filled === categories.length]),
+        )
+      : null
+  },
+  Choices: WordRoundControls,
+}
+
 export const wordRound: RoundTypeBlocks = {
   summary: (settings) => summary(settings as WordRoundSettings),
   SettingsFields: WordRoundSettingsFields,
   PhoneView: WordRoundPhoneView,
+  taskPanel,
+  camera: (content) =>
+    (content as WordRoundView).players.length > MOST_PLAYERS_ON_THE_BROAD_WALL ? 'close' : 'wide',
   SpectatorView: WordRoundSpectatorView,
   ExampleClip,
   avatarCues,

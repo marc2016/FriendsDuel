@@ -82,7 +82,7 @@ test('two phones without a main screen estimate a question in the number field, 
   await expect(anna.getByText('Warten auf Ben')).toBeVisible()
   await expect(
     ben.getByRole('region', { name: 'Team Blau' }).getByTestId('done-lamp'),
-  ).toContainText('ist noch dran')
+  ).toHaveAccessibleName('ist noch dran')
   await expect(ben.getByText('1 von 1 fertig')).toBeVisible()
   await expect(ben.getByText(/2\.?400\.?000/)).toHaveCount(0)
 

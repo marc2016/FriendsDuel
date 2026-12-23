@@ -1,6 +1,7 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { ON_CLUES, ON_REVEAL, ON_VOTING } from './fixtures'
+import { undercover } from './undercover'
 import { UndercoverPhoneView } from './UndercoverPhoneView'
 
 describe('UndercoverPhoneView', () => {
@@ -8,7 +9,8 @@ describe('UndercoverPhoneView', () => {
     render(<UndercoverPhoneView content={ON_CLUES} allowedActions={['ANSWER']} act={vi.fn()} />)
 
     expect(screen.getByRole('button', { name: 'Dein Wort: Kaffee' })).toBeVisible()
-    expect(screen.getByText('Wortpaar 1 von 2 · Hinweisrunde 1 von 2')).toBeVisible()
+    expect(undercover.taskPanel!.progress!(ON_CLUES)).toBe('Wortpaar 1 von 2')
+    expect(screen.getByText('Hinweisrunde 1 von 2')).toBeVisible()
     expect(screen.getByText('Du bist dran: Gib einen Hinweis zu deinem Wort.')).toBeVisible()
     const clues = screen.getByRole('list', { name: 'Hinweise' })
     expect(within(clues).getByText('heiß')).toBeVisible()
@@ -36,7 +38,10 @@ describe('UndercoverPhoneView', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Carla' }))
 
     expect(act).toHaveBeenCalledWith('SUGGEST', { choice: 2 })
-    expect(screen.getByText('Abgestimmt: Anna')).toBeVisible()
+    const { finished } = undercover.taskPanel!
+    expect(finished!(ON_VOTING)).toMatchObject({ Anna: true, Carla: false })
+    expect(finished!(ON_CLUES)).toBeUndefined()
+    expect(finished!(ON_REVEAL)).toBeNull()
   })
 
   it('shows Ben his vote once given', () => {

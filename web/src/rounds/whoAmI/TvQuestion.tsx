@@ -9,7 +9,7 @@ export function TvQuestion({ turn }: { turn: WhoAmITurn }) {
     <p
       key={asked?.id ?? 'not asked'}
       className={cn(
-        'panel-lit rounded-[2cqmin] px-[3cqmin] py-[1.4cqmin] text-center font-display text-round-answer wrap-anywhere',
+        'wide-wall:text-[11cqmin] wide-wall:leading-tight panel-lit rounded-[2cqmin] px-[3cqmin] py-[1.4cqmin] text-center font-display text-round-answer wrap-anywhere',
         asked && 'motion-safe:animate-pop',
       )}
     >

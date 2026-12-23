@@ -1,5 +1,11 @@
-import type { Team, UndercoverEffectUnion, UndercoverSettings } from '@/generated/messages'
-import type { AvatarCue, RoundEffect, RoundTypeBlocks } from '@/rounds/roundTypes'
+import type {
+  Team,
+  UndercoverEffectUnion,
+  UndercoverSettings,
+  UndercoverView,
+} from '@/generated/messages'
+import type { AvatarCue, RoundEffect, RoundTypeBlocks, TaskPanel } from '@/rounds/roundTypes'
+import { UndercoverControls } from '@/rounds/undercover/UndercoverControls'
 import { UndercoverPhoneView } from '@/rounds/undercover/UndercoverPhoneView'
 import { UndercoverSettingsFields } from '@/rounds/undercover/UndercoverSettingsFields'
 import { UndercoverSpectatorView } from '@/rounds/undercover/UndercoverSpectatorView'
@@ -34,11 +40,32 @@ export function avatarCues(effect: RoundEffect): AvatarCue[] {
   return []
 }
 
+// Every player has a card with their clues; more cards stay readable on the tall wall only.
+const MOST_PLAYERS_ON_THE_BROAD_WALL = 8
+
+const taskPanel: TaskPanel = {
+  progress: (content) => {
+    const { passNumber, passCount } = content as UndercoverView
+    return passCount === 0 ? undefined : `Wortpaar ${passNumber} von ${passCount}`
+  },
+  finished: (content) => {
+    const { phase, players, voted } = content as UndercoverView
+    if (phase === 'revealing') return null
+    return phase === 'voting'
+      ? Object.fromEntries(players.map(({ nickname }) => [nickname, voted.includes(nickname)]))
+      : undefined
+  },
+  Choices: UndercoverControls,
+}
+
 export const undercover: RoundTypeBlocks = {
   summary: (settings) => summary(settings as UndercoverSettings),
   SettingsFields: UndercoverSettingsFields,
   PhoneView: UndercoverPhoneView,
   answerField: { placeholder: 'Dein Hinweis', maxLength: 30 },
+  taskPanel,
+  camera: (content) =>
+    (content as UndercoverView).players.length > MOST_PLAYERS_ON_THE_BROAD_WALL ? 'close' : 'wide',
   SpectatorView: UndercoverSpectatorView,
   ExampleClip,
   avatarCues,

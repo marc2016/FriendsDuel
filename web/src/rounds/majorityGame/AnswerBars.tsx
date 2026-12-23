@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import type { MajorityGameGroup, MajorityGameReveal } from '@/generated/messages'
 import { TEAM_COLOURS } from '@/lib/teamColours'
 import { cn } from '@/lib/utils'
@@ -5,21 +6,32 @@ import { useLatestEffect } from '@/rounds/majorityGame/majorityEffects'
 import { pointsOfBothTeams } from '@/rounds/majorityGame/teamNames'
 
 const GROUPS_IN_ONE_COLUMN = 5
+// On the broad wall the letters are larger and the lines fewer.
+const GROUPS_IN_ONE_COLUMN_OF_THE_BROAD_WALL = 3
+
+const gridOf = (groups: number, inOneColumn: number) => {
+  const columns = groups > inOneColumn ? 2 : 1
+  return { columns, rows: Math.ceil(groups / columns) }
+}
 
 export function AnswerBars({ reveal }: { reveal: MajorityGameReveal }) {
   const revealed = useLatestEffect('revealed')
   const largest = Math.max(...reveal.groups.map((group) => group.members.length))
-  const columns = reveal.groups.length > GROUPS_IN_ONE_COLUMN ? 2 : 1
-  const rows = Math.ceil(reveal.groups.length / columns)
+  const tall = gridOf(reveal.groups.length, GROUPS_IN_ONE_COLUMN)
+  const broad = gridOf(reveal.groups.length, GROUPS_IN_ONE_COLUMN_OF_THE_BROAD_WALL)
   return (
     <>
       <ol
         aria-label="Antwortgruppen"
-        className="grid min-h-0 flex-1 grid-flow-col content-start gap-[1.4cqmin]"
-        style={{
-          gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
-          gridTemplateRows: `repeat(${rows}, minmax(0, 11cqmin))`,
-        }}
+        className="grid min-h-0 flex-1 grid-flow-col grid-cols-[repeat(var(--columns),minmax(0,1fr))] grid-rows-[repeat(var(--rows),minmax(0,11cqmin))] content-start gap-[1.4cqmin] wide-wall:grid-cols-[repeat(var(--broad-columns),minmax(0,1fr))] wide-wall:grid-rows-[repeat(var(--broad-rows),minmax(0,17cqmin))] wide-wall:content-center"
+        style={
+          {
+            '--columns': tall.columns,
+            '--rows': tall.rows,
+            '--broad-columns': broad.columns,
+            '--broad-rows': broad.rows,
+          } as CSSProperties
+        }
       >
         {reveal.groups.map((group) => {
           const popping = revealed !== undefined && group.majority
@@ -33,7 +45,7 @@ export function AnswerBars({ reveal }: { reveal: MajorityGameReveal }) {
           )
         })}
       </ol>
-      <p className="shrink-0 text-center text-[2.8cqmin] font-semibold">
+      <p className="shrink-0 text-center text-[2.8cqmin] font-semibold wide-wall:text-[max(1rem,var(--studio-pixel)*9.6)] wide-wall:leading-none wide-wall:text-gold">
         Punkte dieser Frage: {pointsOfBothTeams(reveal.points)}
       </p>
     </>
@@ -52,16 +64,18 @@ function AnswerBar({ group, share, popping }: AnswerBarProps) {
       )}
     >
       <div className="flex min-w-0 items-baseline gap-[2cqmin]">
-        <h3 className="truncate font-display text-[4cqmin] tracking-wide uppercase">
+        <h3 className="truncate font-display text-[4cqmin] tracking-wide uppercase wide-wall:text-[max(1rem,var(--studio-pixel)*8)]">
           {group.name}
         </h3>
-        <span className="shrink-0 text-[2.6cqmin] font-semibold">
+        <span className="shrink-0 text-[2.6cqmin] font-semibold wide-wall:text-[max(1rem,var(--studio-pixel)*6.4)]">
           {group.members.length} Spieler
         </span>
         {group.majority && (
-          <span className="shrink-0 text-[2.6cqmin] font-extrabold text-gold">Mehrheit</span>
+          <span className="shrink-0 text-[2.6cqmin] font-extrabold text-gold wide-wall:text-[max(1rem,var(--studio-pixel)*6.4)]">
+            Mehrheit
+          </span>
         )}
-        <ul className="flex min-w-0 flex-wrap gap-x-[1.4cqmin] text-[2.6cqmin] font-semibold">
+        <ul className="flex min-w-0 flex-wrap gap-x-[1.4cqmin] text-[2.6cqmin] font-semibold wide-wall:text-[max(1rem,var(--studio-pixel)*6.4)]">
           {group.members.map(({ nickname, team }) => (
             <li key={nickname} data-team={team} className={TEAM_COLOURS[team].name}>
               {nickname}

@@ -9,13 +9,23 @@ type BallotProps = {
   onChoose?: (number: number) => void
   className?: string
   columns?: 1 | 2 | 3
+  /** On the own screen a phone has one column, a large screen as many as the answers need. */
+  ownScreen?: boolean
   /** The key of the latest reveal step, to let what it uncovers pop. */
   popKey?: string | number
   style?: CSSProperties
 }
 
 /** The answers of the vote: as buttons on a phone that may vote, else as numbered cards. */
-export function Ballot({ view, onChoose, className, columns = 1, popKey, style }: BallotProps) {
+export function Ballot({
+  view,
+  onChoose,
+  className,
+  columns = 1,
+  ownScreen = false,
+  popKey,
+  style,
+}: BallotProps) {
   const reveal = view.reveal
   return (
     <ol
@@ -24,6 +34,7 @@ export function Ballot({ view, onChoose, className, columns = 1, popKey, style }
         'grid gap-[0.5em]',
         columns === 2 && 'grid-cols-2',
         columns === 3 && 'grid-cols-3',
+        ownScreen && (view.ballot.length > 6 ? 'md:grid-cols-3' : 'md:grid-cols-2'),
         className,
       )}
       style={style}

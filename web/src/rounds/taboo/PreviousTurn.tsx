@@ -8,7 +8,11 @@ export function PreviousTurn({ turn }: { turn: TabooPreviousTurn }) {
       <h3 className="font-bold wrap-anywhere">
         {turn.explainer} für Team {TEAM_NAMES[turn.team]}: {pointsText(turn.points)}
       </h3>
-      <DoneCards label="Karten des vorigen Zugs" cards={turn.cards} />
+      <DoneCards
+        label="Karten des vorigen Zugs"
+        cards={turn.cards}
+        className="md:flex-row md:flex-wrap md:justify-center"
+      />
     </section>
   )
 }

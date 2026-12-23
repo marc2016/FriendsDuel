@@ -1,4 +1,4 @@
-import { AnnouncementCard, announcedIn } from '@/components/AnnouncementCard'
+import { announcedIn } from '@/components/AnnouncementCard'
 import { NextUp } from '@/components/NextUp'
 import { Logo } from '@/components/Logo'
 import { PauseNotice } from '@/components/PauseNotice'
@@ -12,10 +12,8 @@ import { Button } from '@/components/ui/button'
 import type { RoomView } from '@/generated/messages'
 import { whoIsAtTurn } from '@/lib/atTurn'
 import { invitationLink } from '@/lib/invitation'
-import { HostAnnouncement } from '@/looks/host/HostAnnouncement'
 import { StudioBackdrop } from '@/looks/studioRoom/StudioBackdrop'
 import { cn } from '@/lib/utils'
-import { nameOfRoundType } from '@/rounds/roundTypes'
 import { useSpectatorSound } from '@/sound/useSpectatorSound'
 import { PlaySoundContext } from '@/sound/playSound'
 
@@ -194,18 +192,8 @@ function SpectatorRound({ room, serverClockOffset }: SpectatorPageProps) {
 
 function SpectatorRoundBreak({ room }: { room: RoomView }) {
   const match = room.match!
-  const announced = announcedIn(match)
-  if (announced) {
-    return (
-      <div className="flex min-h-0 flex-1 flex-col justify-center gap-4 lg:grid lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-6">
-        <AnnouncementCard room={room} announced={announced} large inStudio />
-        <HostAnnouncement
-          roundNumber={announced.number}
-          game={nameOfRoundType(room.roundTypes, announced.roundType)}
-        />
-      </div>
-    )
-  }
+  // The stage shows the card of a known game, except while the players are greeted.
+  if (announcedIn(match)) return null
   return (
     <>
       <section

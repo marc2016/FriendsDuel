@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import type { WordRoundView } from '@/generated/messages'
 import { TEAM_COLOURS } from '@/lib/teamColours'
 import { cn } from '@/lib/utils'
@@ -7,6 +8,12 @@ import { letterSpacingFor, likelyAnswersShownFor, textSizeFor } from '@/rounds/w
 import { useLatestEffect } from '@/rounds/wordRound/wordRoundEffects'
 
 const HEADER = 'flex items-end font-display leading-tight wrap-anywhere hyphens-auto'
+
+/** A narrow wall leaves out the likely answers, so that the words keep room for their points. */
+function columnsFor(players: number) {
+  const words = `minmax(0, 1.8fr) repeat(${players}, minmax(0, 1fr))`
+  return { '--columns': `${words} minmax(0, 1.6fr)`, '--narrow-columns': words } as CSSProperties
+}
 
 export function ResolutionTable({ view }: { view: WordRoundView }) {
   const revealed = useLatestEffect('revealed')
@@ -22,12 +29,12 @@ export function ResolutionTable({ view }: { view: WordRoundView }) {
         role="table"
         aria-label="Auflösung"
         className={cn(
-          'panel grid min-h-0 w-full flex-1 gap-[0.6cqmin] p-[1cqmin] leading-[1.1]',
+          'panel grid grid-cols-(--columns) narrow-wall:grid-cols-(--narrow-columns) min-h-0 w-full flex-1 gap-[0.6cqmin] p-[1cqmin] leading-[1.1]',
           textSizeFor(view.players.length),
           revealed && 'motion-safe:animate-flip-in',
         )}
         style={{
-          gridTemplateColumns: `minmax(0, 1.8fr) repeat(${view.players.length}, minmax(0, 1fr)) minmax(0, 1.6fr)`,
+          ...columnsFor(view.players.length),
           gridTemplateRows: `auto repeat(${view.table.length}, minmax(0, 1fr)) auto`,
         }}
       >
@@ -35,7 +42,7 @@ export function ResolutionTable({ view }: { view: WordRoundView }) {
           <span role="columnheader" lang="de" aria-label="Kategorie" className={HEADER}>
             <span
               aria-hidden
-              className="grid size-[6cqmin] place-items-center bg-ink font-display text-round-answer leading-none text-gold"
+              className="grid size-[6cqmin] place-items-center wide-wall:size-[9cqmin] bg-ink font-display text-round-answer leading-none text-gold"
             >
               {view.letter}
             </span>
@@ -54,7 +61,7 @@ export function ResolutionTable({ view }: { view: WordRoundView }) {
           <span
             role="columnheader"
             lang="de"
-            className={cn(HEADER, 'text-round-caption text-muted-foreground')}
+            className={cn(HEADER, 'text-round-caption text-muted-foreground narrow-wall:hidden')}
           >
             Auch möglich
           </span>
@@ -70,7 +77,7 @@ export function ResolutionTable({ view }: { view: WordRoundView }) {
             <span
               role="cell"
               lang="de"
-              className="flex items-center overflow-hidden text-round-caption leading-tight wrap-anywhere hyphens-auto text-muted-foreground"
+              className="flex items-center overflow-hidden text-round-caption leading-tight wrap-anywhere hyphens-auto text-muted-foreground narrow-wall:hidden"
             >
               {likelyAnswersShownFor(view.players.length, row.likely).join(', ')}
             </span>
@@ -89,7 +96,7 @@ export function ResolutionTable({ view }: { view: WordRoundView }) {
               {points} P
             </span>
           ))}
-          <span role="cell" />
+          <span role="cell" className="narrow-wall:hidden" />
         </div>
       </div>
       <p

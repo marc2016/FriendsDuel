@@ -1,5 +1,5 @@
 import type { Tone } from '@/sound/SoundBoard'
-import type { ComponentType, ReactNode } from 'react'
+import type { ComponentType } from 'react'
 import type { AvatarMood } from '@/avatar/AvatarFigure'
 import type {
   PlaylistEntryView,
@@ -63,8 +63,6 @@ export type PhoneViewProps = {
   signalAt?: SignalAt
   /** The players with their figures; `self` marks the player of this device. */
   teams?: TeamView[]
-  /** Only for a round with a `taskPanel`: the running time, to be placed while no teams are shown. */
-  timer?: ReactNode
 }
 
 export type SpectatorViewProps = {
@@ -104,9 +102,19 @@ export type TaskPanel = {
   unit?: (content: RoundContent) => string | undefined
   /**
    * Whether each player who takes part is done, shown by the lamp beside the figure. `null` while the
-   * phone view shows the figures itself, so that the teams below step aside.
+   * phone view needs the room of the teams, so that they step aside. Games where the
+   * players take turns have no lamps: the light strip names who is at turn instead.
    */
-  finished: (content: RoundContent) => Record<string, boolean> | null
+  finished?: (content: RoundContent) => Record<string, boolean> | null | undefined
+  /** The controls the phone view leaves to the bar at the bottom of a large screen. */
+  Choices?: ComponentType<ChoicesProps>
+}
+
+export type ChoicesProps = {
+  content: RoundContent
+  allowedActions: RoundAction[]
+  act: Act
+  problem?: string
 }
 
 export type StudioCamera = 'wide' | 'close'
@@ -128,7 +136,7 @@ export type RoundTypeBlocks = {
    * teams at their desks, for games of question and answer; 'close' (the default) a tall wall with
    * the teams at its sides, for games with a playing field or a picture.
    */
-  camera?: StudioCamera
+  camera?: StudioCamera | ((content: RoundContent) => StudioCamera)
   /** Tones the main screen plays for an effect of the round; phones stay silent. */
   sounds?: (effect: RoundEffect) => Tone[] | undefined
 }

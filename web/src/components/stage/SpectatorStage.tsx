@@ -1,7 +1,9 @@
 import type { ReactNode } from 'react'
 import { outcomeFor, useAvatarMood } from '@/avatar/moods'
+import { announcedIn } from '@/components/AnnouncementCard'
 import { Logo } from '@/components/Logo'
 import { ScoreSign } from '@/components/stage/ScoreSign'
+import { StudioAnnouncement } from '@/components/stage/StudioAnnouncement'
 import { TeamPodium } from '@/components/stage/TeamPodium'
 import type { RoomView, RoundView, Team, TeamView } from '@/generated/messages'
 import { spotlitIn } from '@/lib/atTurn'
@@ -29,9 +31,20 @@ export function SpectatorStage({ room, children }: { room: RoomView; children: R
       />
     </div>
   ))
-  // Between two rounds the guests sit in the talk show corner of the studio behind, so only their
+  // Before a known game the teams stand at their desks below its card. While they are greeted, or
+  // while the wheel or a surprise keeps the game open, the guests sit in the talk show corner of the studio behind, so only their
   // scores stand in front, on plates at the top, and the card and the host have the bottom.
   if (room.phase === 'ROUND_BREAK') {
+    const announced = announcedIn(match)
+    if (announced && !match.pause?.intro) {
+      return (
+        <>
+          <BroadcastBar code={room.code} besideTheWall />
+          {children}
+          <StudioAnnouncement room={room} announced={announced} />
+        </>
+      )
+    }
     return (
       <>
         <BroadcastBar code={room.code} />
@@ -92,8 +105,10 @@ function StudioRound({
 }) {
   const blocks = ROUND_TYPE_BLOCKS[round.roundType]
   const roomForTheWideCamera = useMediaQuery('(min-width: 100rem)')
-  const camera = roomForTheWideCamera ? (blocks?.camera ?? 'close') : 'close'
-  const finished = blocks?.taskPanel?.finished(round.content) ?? undefined
+  const chosen =
+    typeof blocks?.camera === 'function' ? blocks.camera(round.content) : blocks?.camera
+  const camera = roomForTheWideCamera ? (chosen ?? 'close') : 'close'
+  const finished = blocks?.taskPanel?.finished?.(round.content) ?? undefined
   const spotlit = spotlitIn(room)
   return (
     <>

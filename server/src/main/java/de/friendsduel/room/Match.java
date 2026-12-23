@@ -147,6 +147,10 @@ public record Match(
     return withPauses(pauses.inIntroAt(now, greetings));
   }
 
+  Match withPauseEndingAt(Instant end, List<Team> missingTeams) {
+    return withPauses(pauses.endingAt(end, missingTeams));
+  }
+
   Match withPauseCause(PauseCause cause) {
     return withPauses(pauses.withCause(cause));
   }

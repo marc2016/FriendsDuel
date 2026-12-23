@@ -777,6 +777,15 @@ public record Room(
   }
 
   public RoomChange resumedBy(Nickname requester, Instant now, RoundStarter roundStarter) {
+    return resumedBy(requester, now, roundStarter, Duration.ZERO);
+  }
+
+  /**
+   * Ends the pause. A break, for which everyone sits in the talk show corner, ends only once
+   * everyone is back at the game: {@code wayBack} later, and all time stands still until then.
+   */
+  public RoomChange resumedBy(
+      Nickname requester, Instant now, RoundStarter roundStarter, Duration wayBack) {
     requireAdmin(requester);
     if (!isPaused()) {
       throw new RejectionException("Das Spiel ist nicht angehalten.");
@@ -784,8 +793,37 @@ public record Room(
     if (isInStandings()) {
       return movedOnAt(now, roundStarter);
     }
+    if (isInBreak() && wayBack.isPositive()) {
+      return RoomChange.withoutEffects(
+          match.pauses().isEnding()
+              ? this
+              : withMatch(match.withPauseEndingAt(now.plus(wayBack), missingTeams())));
+    }
+    return resumedWithout(missingTeams(), now, roundStarter);
+  }
+
+  /** Whether the evening pauses for a break, not for a scene of the show itself. */
+  public boolean isInBreak() {
+    return isPaused() && !isInIntro() && !isInLead() && !isInStandings();
+  }
+
+  /** When everyone is back from the break, once the room admin has ended it. */
+  public Optional<Instant> breakEndsAt() {
+    return isInBreak() ? Optional.ofNullable(match.pauses().endsAt()) : Optional.empty();
+  }
+
+  public RoomChange withBreakEndedIfDue(Instant now, RoundStarter roundStarter) {
+    if (breakEndsAt().filter(end -> !now.isBefore(end)).isEmpty()) {
+      return RoomChange.withoutEffects(this);
+    }
+    RoomChange resumed = resumedWithout(match.pauses().resumedWithout(), now, roundStarter);
+    // A team that was lost only on the way back pauses the evening again.
+    return new RoomChange(resumed.room().withPauseIfATeamIsMissing(now), resumed.effects());
+  }
+
+  private RoomChange resumedWithout(List<Team> missing, Instant now, RoundStarter roundStarter) {
     Room resumed =
-        (isInIntro() ? withIntroOverAt(now) : withMatch(match.resumedAt(now, missingTeams())))
+        (isInIntro() ? withIntroOverAt(now) : withMatch(match.resumedAt(now, missing)))
             .withNextRoundIfEveryConnectedPlayerIsReady(now, roundStarter);
     return match.pauses().turnEndsOnResume()
         ? resumed.withRoundEvent(new TimeUp(resumed.roundTimeAt(now)), now)
@@ -1148,7 +1186,7 @@ public record Room(
   }
 
   private Room withPauseOfARunningEveningAt(Instant moment) {
-    if (isInIntro() || isInLead()) {
+    if (isInIntro() || isInLead() || breakEndsAt().isPresent()) {
       return withMatch(match.withPauseCause(PauseCause.RESTART));
     }
     return eveningIsRunning() && !isPaused()

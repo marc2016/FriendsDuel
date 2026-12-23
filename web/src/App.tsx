@@ -3,8 +3,10 @@ import { useCallback, useEffect } from 'react'
 import { type InterventionControls } from '@/components/AdminBar'
 import { RoomAccountField } from '@/components/RoomAccountField'
 import { type SettingsControls } from '@/components/settings/RoomSettingsMenu'
+import { OwnBreak } from '@/components/stage/OwnBreak'
 import { ShowMomentOverlays } from '@/components/ShowMomentOverlays'
 import { viewerIn } from '@/lib/viewer'
+import { breakIn } from '@/looks/studioBreak/breakTimeline'
 import { RedCarpetIntro } from '@/looks/redCarpet/RedCarpetIntro'
 import { EntrancesContext } from '@/connection/entrances'
 import { RoomPlayersContext, roomPlayersOf } from '@/connection/roomPlayers'
@@ -24,6 +26,7 @@ import { LeaderboardPage } from '@/pages/LeaderboardPage'
 import { LobbyPage } from '@/pages/LobbyPage'
 import { MatchPage } from '@/pages/MatchPage'
 import { ProfilePage } from '@/pages/ProfilePage'
+import { useRoomBeforeBreak } from '@/connection/useRoomBeforeBreak'
 import { useStandings } from '@/connection/useStandings'
 import { ResultPage } from '@/pages/ResultPage'
 import { RoundBreakPage } from '@/pages/RoundBreakPage'
@@ -172,12 +175,13 @@ function PlayerAndSpectatorScreens({
   } = connection
   const phase = room?.phase
   const standings = useStandings(room ?? undefined)
+  const pageRoom = useRoomBeforeBreak(room ?? undefined)
 
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [phase])
 
-  if (room) {
+  if (room && pageRoom) {
     const interventions: InterventionControls = {
       onPause: () => send({ type: 'pauseMatch' }),
       onResume: () => send({ type: 'resumeMatch' }),
@@ -204,6 +208,7 @@ function PlayerAndSpectatorScreens({
       onCorrectScore: (team, amount) => send({ type: 'correctScore', team, amount }),
     }
     const viewer = watchedCode ? undefined : viewerIn(room)
+    const pause = breakIn(room.match)
     const accountField = (
       <RoomAccountField account={account} problem={problem} {...accountActionsOver(send)} />
     )
@@ -220,55 +225,68 @@ function PlayerAndSpectatorScreens({
                 />
               ) : (
                 <>
-                  {room.phase === 'LOBBY' && (
-                    <LobbyPage
+                  {/* The page of the game stays below the break, so that no input is lost. */}
+                  <div inert={pause !== undefined} className={pause && 'invisible'}>
+                    {pageRoom.phase === 'LOBBY' && (
+                      <LobbyPage
+                        room={pageRoom}
+                        problem={problem}
+                        onChangeTeam={(team) => send({ type: 'changeTeam', team })}
+                        onLeave={() => send({ type: 'leaveRoom' })}
+                        onStartMatch={() => send({ type: 'startMatch' })}
+                        settingsControls={settingsControls}
+                        accountField={accountField}
+                      />
+                    )}
+                    {pageRoom.phase === 'ROUND' && (
+                      <MatchPage
+                        room={pageRoom}
+                        serverClockOffset={serverClockOffset}
+                        onBuzz={() => send({ type: 'buzz' })}
+                        onAct={(action, input) =>
+                          send({
+                            type: 'actInRound',
+                            action,
+                            text: input?.text ?? null,
+                            choice: input?.choice ?? null,
+                            durationMillis: input?.durationMillis ?? null,
+                          })
+                        }
+                        interventions={interventions}
+                        settingsControls={settingsControls}
+                        accountField={accountField}
+                        problem={problem}
+                      />
+                    )}
+                    {pageRoom.phase === 'ROUND_BREAK' && (
+                      <RoundBreakPage
+                        room={pageRoom}
+                        standings={standings}
+                        onAccept={() => send({ type: 'acceptAnnouncement' })}
+                        onStartNextRound={() => send({ type: 'startNextRound' })}
+                        interventions={interventions}
+                        settingsControls={settingsControls}
+                        accountField={accountField}
+                        problem={problem}
+                      />
+                    )}
+                    {pageRoom.phase === 'RESULT' && (
+                      <ResultPage
+                        room={pageRoom}
+                        onReturnToLobby={() => send({ type: 'returnToLobby' })}
+                        settingsControls={settingsControls}
+                        accountField={accountField}
+                        problem={problem}
+                      />
+                    )}
+                  </div>
+                  {pause && (
+                    <OwnBreak
                       room={room}
-                      problem={problem}
-                      onChangeTeam={(team) => send({ type: 'changeTeam', team })}
-                      onLeave={() => send({ type: 'leaveRoom' })}
-                      onStartMatch={() => send({ type: 'startMatch' })}
-                      settingsControls={settingsControls}
-                      accountField={accountField}
-                    />
-                  )}
-                  {room.phase === 'ROUND' && (
-                    <MatchPage
-                      room={room}
+                      pause={pause}
                       serverClockOffset={serverClockOffset}
-                      onBuzz={() => send({ type: 'buzz' })}
-                      onAct={(action, input) =>
-                        send({
-                          type: 'actInRound',
-                          action,
-                          text: input?.text ?? null,
-                          choice: input?.choice ?? null,
-                          durationMillis: input?.durationMillis ?? null,
-                        })
-                      }
                       interventions={interventions}
                       settingsControls={settingsControls}
-                      accountField={accountField}
-                      problem={problem}
-                    />
-                  )}
-                  {room.phase === 'ROUND_BREAK' && (
-                    <RoundBreakPage
-                      room={room}
-                      standings={standings}
-                      onAccept={() => send({ type: 'acceptAnnouncement' })}
-                      onStartNextRound={() => send({ type: 'startNextRound' })}
-                      interventions={interventions}
-                      settingsControls={settingsControls}
-                      accountField={accountField}
-                      problem={problem}
-                    />
-                  )}
-                  {room.phase === 'RESULT' && (
-                    <ResultPage
-                      room={room}
-                      onReturnToLobby={() => send({ type: 'returnToLobby' })}
-                      settingsControls={settingsControls}
-                      accountField={accountField}
                       problem={problem}
                     />
                   )}

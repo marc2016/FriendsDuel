@@ -134,6 +134,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
   private final AccountSessions accountSessions;
   private final Evenings evenings;
   private final boolean introEnabled;
+  private final Duration wayBackFromBreak;
   private final ShowAdvance showAdvance;
   private final Map<String, Object> turns = new ConcurrentHashMap<>();
   private final Set<String> plannedBotTurns = ConcurrentHashMap.newKeySet();
@@ -154,6 +155,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
       AccountSessions accountSessions,
       Evenings evenings,
       @Value("${friendsduel.intro.enabled:true}") boolean introEnabled,
+      @Value("${friendsduel.break.way-back:3s}") Duration wayBackFromBreak,
       @Value("${friendsduel.show.advance:MANUAL}") ShowAdvance showAdvance) {
     this.json = json;
     this.rooms = rooms;
@@ -170,6 +172,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
     this.accountSessions = accountSessions;
     this.evenings = evenings;
     this.introEnabled = introEnabled;
+    this.wayBackFromBreak = wayBackFromBreak;
     this.showAdvance = showAdvance;
   }
 
@@ -419,7 +422,9 @@ class RoomSocketHandler extends TextWebSocketHandler {
           changeRoomOf(session, (room, requester) -> room.pausedBy(requester, clock.instant()));
       case ResumeMatch resumeMatch ->
           changeRoomAndTell(
-              session, (room, requester) -> room.resumedBy(requester, clock.instant(), roundTypes));
+              session,
+              (room, requester) ->
+                  room.resumedBy(requester, clock.instant(), roundTypes, wayBackFromBreak));
       case SkipRound skipRound ->
           changeRoomOf(
               session, (room, requester) -> room.withRoundSkippedBy(requester, clock.instant()));
@@ -714,6 +719,11 @@ class RoomSocketHandler extends TextWebSocketHandler {
         changed.room().introEndsAt(),
         changed.room().code(),
         room -> room.withIntroEndedIfDue(clock.instant()));
+    scheduleRoundChangeIfNew(
+        before.breakEndsAt(),
+        changed.room().breakEndsAt(),
+        changed.room().code(),
+        room -> room.withBreakEndedIfDue(clock.instant(), roundTypes));
     scheduleRoundChangeIfNew(
         before.leadEndsAt(),
         changed.room().leadEndsAt(),

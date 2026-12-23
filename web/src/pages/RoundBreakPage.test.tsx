@@ -242,6 +242,7 @@ describe('RoundBreakPage', () => {
             introEndsAt: null,
             greetingStartsAt: null,
             greetings: [],
+            endsAt: null,
           },
         }),
         'Anna',

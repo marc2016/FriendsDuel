@@ -31,6 +31,7 @@ const standings: PauseView = {
   introEndsAt: null,
   greetingStartsAt: null,
   greetings: [],
+  endsAt: null,
 }
 
 describe('PauseNotice', () => {

@@ -118,6 +118,7 @@ describe('AdminBar', () => {
           introEndsAt: null,
           greetingStartsAt: null,
           greetings: [],
+          endsAt: null,
         },
       }),
     )
@@ -141,6 +142,7 @@ describe('AdminBar', () => {
           introEndsAt: null,
           greetingStartsAt: null,
           greetings: [],
+          endsAt: null,
         },
       }),
     )

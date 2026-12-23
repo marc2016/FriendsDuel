@@ -1,7 +1,8 @@
+import { useLook } from '@/looks/lookContext'
 import { Button } from '@/components/ui/button'
 import { AvatarFigure } from '@/avatar/AvatarFigure'
 import type { GreetingView, TeamView } from '@/generated/messages'
-import { PixelBackdrop } from '@/looks/PixelBackdrop'
+import { LOOKS } from '@/looks/looks'
 import { arrivalsIn } from '@/looks/redCarpet/introTimeline'
 import { greetingSentence } from './greetings'
 import { HostFigure } from './HostFigure'
@@ -22,13 +23,14 @@ export function GreetingScene({
   viewerNickname,
   onWave,
 }: GreetingSceneProps) {
+  const { Backdrop } = LOOKS[useLook()]
   const guest = arrivalsIn(teams).find(({ nickname }) => nickname === greeting.nickname)
   if (!guest) {
     return null
   }
   return (
     <div data-testid="greeting-scene" className="greeting-scene">
-      <PixelBackdrop />
+      <Backdrop />
       {viewerNickname !== undefined && (
         <PlayerPanel greeted={guest.nickname} viewerNickname={viewerNickname} onWave={onWave} />
       )}

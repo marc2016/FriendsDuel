@@ -16,6 +16,7 @@ import {
 } from '@/components/numberText'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { cn } from '@/lib/utils'
 
 type AnswerFieldProps = {
   placeholder: string
@@ -26,6 +27,10 @@ type AnswerFieldProps = {
   label?: string
   submitLabel?: string
   kind?: 'text' | 'number'
+  /** Stands inside the field at its end. */
+  unit?: string
+  /** Fills its place with a large field; on a phone the button stands below it. */
+  large?: boolean
 }
 
 export function AnswerField({
@@ -37,6 +42,8 @@ export function AnswerField({
   label = 'Antwort',
   submitLabel = 'Abschicken',
   kind = 'text',
+  unit,
+  large = false,
 }: AnswerFieldProps) {
   const [text, setText] = useState('')
   const input = useRef<HTMLInputElement>(null)
@@ -108,32 +115,50 @@ export function AnswerField({
     onSubmit(text)
   }
 
+  const fieldClass = large
+    ? cn('h-16 px-4 md:h-18', text === '' ? 'text-xl' : 'text-4xl font-bold', unit && 'pr-[42%]')
+    : undefined
+  const field = isNumber ? (
+    <Input
+      ref={input}
+      aria-label={label}
+      placeholder={placeholder}
+      type="text"
+      inputMode="numeric"
+      value={groupDigits(text)}
+      onChange={changeNumber}
+      onKeyDown={skipPoint}
+      autoComplete="off"
+      className={fieldClass}
+    />
+  ) : (
+    <Input
+      aria-label={label}
+      placeholder={placeholder}
+      maxLength={maxLength}
+      value={text}
+      onChange={(event) => setText(event.target.value)}
+      autoComplete="off"
+      className={fieldClass}
+    />
+  )
+
   return (
     <form onSubmit={submit} className="flex w-full flex-col gap-2">
-      <div className="flex gap-2">
-        {isNumber ? (
-          <Input
-            ref={input}
-            aria-label={label}
-            placeholder={placeholder}
-            type="text"
-            inputMode="numeric"
-            value={groupDigits(text)}
-            onChange={changeNumber}
-            onKeyDown={skipPoint}
-            autoComplete="off"
-          />
-        ) : (
-          <Input
-            aria-label={label}
-            placeholder={placeholder}
-            maxLength={maxLength}
-            value={text}
-            onChange={(event) => setText(event.target.value)}
-            autoComplete="off"
-          />
-        )}
-        <Button type="submit" size="lg">
+      <div className={cn('flex gap-2', large && 'flex-col gap-3 md:flex-row')}>
+        <div className="relative min-w-0 flex-1">
+          {field}
+          {unit && (
+            <span className="pointer-events-none absolute inset-y-0 right-4 flex max-w-[38%] items-center text-right text-lg leading-tight text-muted-foreground">
+              <span className="line-clamp-2 wrap-anywhere">{unit}</span>
+            </span>
+          )}
+        </div>
+        <Button
+          type="submit"
+          size="lg"
+          className={large ? 'h-14 text-2xl md:h-18 md:px-10' : undefined}
+        >
           {submitLabel}
         </Button>
       </div>

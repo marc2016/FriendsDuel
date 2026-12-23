@@ -63,6 +63,10 @@ class PosterRoundType implements RoundType<PosterRoundSettings, PosterRound> {
   private static final RoundTypePresentation PRESENTATION =
       new RoundTypePresentation(
           "Ein Filmplakat wird Stück für Stück aufgedeckt. Wer zuerst buzzert und den richtigen Titel nennt, holt die Punkte für sein Team.",
+          List.of(
+              "Ein Filmplakat deckt sich Stück für Stück auf.",
+              "Wer den Film erkennt, buzzert und tippt den Titel.",
+              "Je früher der richtige Titel kommt, desto mehr Punkte."),
           Lineup.EVERYONE,
           5);
 
@@ -382,6 +386,13 @@ class PosterRoundType implements RoundType<PosterRoundSettings, PosterRound> {
   @Override
   public Optional<BotMove> botMove(PosterRound state, Nickname bot, BotLevel level) {
     return PosterRoundBot.moveOf(state, bot, level);
+  }
+
+  @Override
+  public Optional<Instant> resultEndsAt(PosterRound state) {
+    return state instanceof Playing playing && playing.phase() instanceof Resolved resolved
+        ? Optional.of(resolved.timeLimit().end())
+        : Optional.empty();
   }
 
   @Override

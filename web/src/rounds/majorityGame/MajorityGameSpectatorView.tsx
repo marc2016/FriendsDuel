@@ -1,3 +1,4 @@
+import { WallCaption, WallDone, WallQuestion } from '@/components/stage/WallTexts'
 import type { MajorityGameView } from '@/generated/messages'
 import { AnswerBars } from '@/rounds/majorityGame/AnswerBars'
 import { MergedFlash } from '@/rounds/majorityGame/MergedFlash'
@@ -14,14 +15,21 @@ export function MajorityGameSpectatorView({ content }: SpectatorViewProps) {
     )
   }
   return (
-    <div className="relative flex h-full w-full flex-col gap-[2cqmin] overflow-hidden p-[2cqmin]">
-      <p className="stage-caption text-[3cqmin] font-semibold tracking-[0.2em] text-muted-foreground uppercase">
+    <div className="relative flex h-full w-full flex-col gap-[2cqmin] overflow-hidden p-[2cqmin] wide-wall:gap-[1.5cqmin] wide-wall:px-[3cqmin] wide-wall:py-[1cqmin]">
+      <WallCaption>
         Frage {view.questionNumber} von {view.questionCount}
-      </p>
-      <h2 className="panel line-clamp-3 shrink-0 rounded-[2cqmin] px-[3cqmin] py-[1.4cqmin] text-center font-display text-[5.6cqmin] leading-[1.15] wrap-anywhere text-foreground">
+      </WallCaption>
+      <WallQuestion size={view.reveal ? 'heading' : 'asked'} className="text-[5.6cqmin]">
         {view.question}
-      </h2>
-      {view.reveal ? <AnswerBars reveal={view.reveal} /> : <PlayersAnswering view={view} />}
+      </WallQuestion>
+      {view.reveal ? (
+        <AnswerBars reveal={view.reveal} />
+      ) : (
+        <>
+          <PlayersAnswering view={view} />
+          <WallDone done={view.answered.length} players={view.players.length} />
+        </>
+      )}
       <MergedFlash />
     </div>
   )

@@ -1,0 +1,197 @@
+import { render, screen, within } from '@testing-library/react'
+import type { ComponentProps } from 'react'
+import type { EstimationDuelView, PlayerView, RoomView } from '@/generated/messages'
+import { MatchPage } from '@/pages/MatchPage'
+import { HAMBURG, HAMBURG_REVEALED } from '@/rounds/estimationDuel/fixtures'
+import { snakesView } from '@/rounds/pixelSnakes/fixtures'
+import { ANY_AVATAR, ignoredInterventions, ignoredSettingsControls } from '@/test/rooms'
+
+const player = (nickname: string): PlayerView => ({
+  nickname,
+  admin: nickname === 'Dirk',
+  self: nickname === 'Anna',
+  bot: null,
+  connected: true,
+  avatar: ANY_AVATAR,
+})
+
+function roomWith(content: EstimationDuelView): RoomView {
+  return {
+    type: 'roomView',
+    code: 'K7PQM',
+    phase: 'ROUND',
+    serverTime: 1_000_000,
+    maxPlayers: 12,
+    look: 'pixel',
+    order: 'FIXED',
+    preview: 'SHOWN',
+    advance: 'AUTOMATIC',
+    playlist: [],
+    roundTypes: [],
+    teams: [
+      { id: 'RED', name: 'Rot', players: ['Anna', 'Ben'].map(player) },
+      { id: 'BLUE', name: 'Blau', players: ['Carla', 'Dirk'].map(player) },
+    ],
+    match: {
+      scores: [
+        { team: 'RED', name: 'Rot', points: 10 },
+        { team: 'BLUE', name: 'Blau', points: 0 },
+      ],
+      round: {
+        number: 1,
+        count: 3,
+        multiplier: 2,
+        roundType: 'estimationDuel',
+        timeLimitStart: 995_000,
+        deadline: 1_015_000,
+        signalAt: null,
+        atTurn: ['Anna', 'Ben', 'Dirk'],
+        everyoneAtTurn: false,
+        allowedActions: content.reveal ? [] : ['ANSWER'],
+        content,
+      },
+      winner: null,
+      upcoming: null,
+      accepted: [],
+      pause: null,
+      roundSkipped: false,
+      rounds: [],
+      corrections: [],
+      wheel: [],
+      lead: null,
+    },
+  }
+}
+
+function renderMatch(
+  content: EstimationDuelView,
+  props: Partial<ComponentProps<typeof MatchPage>> = {},
+) {
+  return render(
+    <MatchPage
+      room={roomWith(content)}
+      serverClockOffset={0}
+      onBuzz={vi.fn()}
+      onAct={vi.fn()}
+      interventions={ignoredInterventions()}
+      settingsControls={ignoredSettingsControls()}
+      accountField={<button type="button">Konto</button>}
+      {...props}
+    />,
+  )
+}
+
+describe('the game page of a round with a task panel', () => {
+  it('puts the question on the wall, the time below it and a field with its unit on the page', () => {
+    renderMatch(HAMBURG)
+
+    const panel = within(screen.getByRole('region', { name: 'Runde' }))
+    expect(panel.getByRole('heading', { name: 'Wie viele Brücken hat Hamburg?' })).toBeVisible()
+    expect(screen.getByRole('timer', { name: 'Restzeit' })).toBeVisible()
+    const input = within(screen.getByRole('region', { name: 'Eingabe' }))
+    expect(input.getByPlaceholderText('Deine Schätzung')).toBeVisible()
+    expect(input.getByText('Brücken')).toBeVisible()
+  })
+
+  it('names round and question on top and leaves out turn and account', () => {
+    renderMatch(HAMBURG)
+
+    expect(screen.getByText(/^Runde 1 von 3/)).toBeInTheDocument()
+    expect(screen.getByText('Frage 2 von 5')).toBeVisible()
+    expect(screen.getByText('Zählt ×2')).toBeVisible()
+    expect(screen.queryByText(/^Am Zug/)).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Konto' })).toBeNull()
+  })
+
+  it('shows on a phone the own team and how far the other one is', () => {
+    renderMatch(HAMBURG)
+
+    const own = within(screen.getByRole('region', { name: 'Team Rot' }))
+    expect(own.getAllByTestId('done-lamp').map((lamp) => lamp.dataset.done)).toEqual([
+      'true',
+      'false',
+    ])
+    expect(screen.getByRole('group', { name: 'Rot 10' })).toBeVisible()
+    expect(screen.queryByRole('region', { name: 'Team Blau' })).toBeNull()
+    expect(screen.getByText('1 von 2 fertig')).toBeVisible()
+  })
+
+  it('shows both teams on a large screen, and the field in the bar at the bottom', () => {
+    vi.stubGlobal('matchMedia', () => ({
+      matches: true,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    }))
+    renderMatch(HAMBURG)
+    vi.unstubAllGlobals()
+
+    expect(screen.getByRole('region', { name: 'Team Rot' })).toBeVisible()
+    expect(screen.getByRole('region', { name: 'Team Blau' })).toBeVisible()
+    const bar = within(screen.getByTestId('footer-bar'))
+    expect(bar.getByRole('region', { name: 'Eingabe' })).toBeVisible()
+    expect(screen.queryByText('1 von 2 fertig')).toBeNull()
+  })
+
+  it('leaves the figures to the number line in the reveal', () => {
+    renderMatch(HAMBURG_REVEALED)
+
+    expect(screen.queryByRole('region', { name: 'Team Rot' })).toBeNull()
+    const line = within(screen.getByRole('figure', { name: 'Zahlenstrahl' }))
+    expect(line.getAllByRole('img')).toHaveLength(4)
+  })
+
+  it('shows a rejected estimate at the field', () => {
+    renderMatch(HAMBURG, { problem: 'Die Zahl ist zu groß.' })
+
+    const input = within(screen.getByRole('region', { name: 'Eingabe' }))
+    expect(input.getByText('Die Zahl ist zu groß.')).toBeVisible()
+  })
+
+  describe('around a playing field', () => {
+    function snakesRoom() {
+      const room = roomWith(HAMBURG)
+      const round = room.match!.round!
+      return {
+        ...room,
+        match: {
+          ...room.match!,
+          round: {
+            ...round,
+            roundType: 'pixelSnakes',
+            everyoneAtTurn: true,
+            allowedActions: ['SUGGEST' as const],
+            content: snakesView({ me: 'Anna' }),
+          },
+        },
+      }
+    }
+
+    it('shows both teams with their points on a large screen and the controls in the bar', () => {
+      vi.stubGlobal('matchMedia', () => ({
+        matches: true,
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+      }))
+      renderMatch(HAMBURG, { room: snakesRoom() })
+      vi.unstubAllGlobals()
+
+      expect(screen.getByRole('region', { name: 'Team Rot' })).toBeVisible()
+      expect(screen.getByRole('region', { name: 'Team Blau' })).toBeVisible()
+      expect(screen.getByRole('group', { name: 'Rot 10' })).toBeVisible()
+      const wall = within(screen.getByRole('region', { name: 'Runde' }))
+      expect(wall.getByTestId('snake-field')).toBeVisible()
+      expect(wall.queryByRole('group', { name: 'Steuerkreuz' })).toBeNull()
+      const bar = within(screen.getByTestId('footer-bar'))
+      expect(bar.getByRole('group', { name: 'Steuerkreuz' })).toBeVisible()
+    })
+
+    it('shows on a phone the points and the controls below the wall, without figures', () => {
+      renderMatch(HAMBURG, { room: snakesRoom() })
+
+      expect(screen.getByRole('group', { name: 'Blau 0' })).toBeVisible()
+      expect(screen.queryByRole('region', { name: 'Team Rot' })).toBeNull()
+      const controls = within(screen.getByRole('region', { name: 'Steuerung' }))
+      expect(controls.getByRole('button', { name: 'Hoch' })).toBeVisible()
+    })
+  })
+})

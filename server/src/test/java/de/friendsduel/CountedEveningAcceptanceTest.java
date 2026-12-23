@@ -30,7 +30,7 @@ class CountedEveningAcceptanceTest {
       String code = marc.openRoom("Marc");
       guest.joinRoom(code, "Ben", "BLUE");
       marc.addTestRound(10);
-      marc.startEvening();
+      marc.startEveningPastTheCard();
       marc.nextViewIn("ROUND");
 
       marc.buzz();
@@ -54,7 +54,7 @@ class CountedEveningAcceptanceTest {
         marc.register("marc_l", "geheim12");
         marc.joinRoom(code, "Marc", "RED");
         anna.addTestRound(10);
-        anna.startEvening();
+        anna.startEveningPastTheCard();
         marc.nextViewIn("ROUND");
       }
       JsonNode viewOfAnna = anna.nextView();
@@ -81,7 +81,7 @@ class CountedEveningAcceptanceTest {
       for (int round = 0; round < 4; round++) {
         clara.addTestRound(10);
       }
-      clara.startEvening();
+      clara.startEveningPastTheCard();
       clara.nextViewIn("ROUND");
       for (int round = 1; round < 3; round++) {
         clara.buzz();
@@ -117,7 +117,7 @@ class CountedEveningAcceptanceTest {
       ben.joinRoom(code, "Ben", "BLUE");
       anna.addTestRound(10);
       anna.addTestRound(10);
-      anna.startEvening();
+      anna.startEveningPastTheCard();
       anna.nextViewIn("ROUND");
       anna.buzz();
       anna.nextViewIn("ROUND_BREAK");
@@ -142,7 +142,7 @@ class CountedEveningAcceptanceTest {
       ben.register("ben", "geheim12");
       ben.joinRoom(code, "Ben", "BLUE");
       marc.addTestRound(10);
-      marc.startEvening();
+      marc.startEveningPastTheCard();
       marc.nextViewIn("ROUND");
 
       marc.closeOwnRoom();
@@ -162,14 +162,14 @@ class CountedEveningAcceptanceTest {
       String code = marc.openRoom("Marc");
       ben.joinRoom(code, "Ben", "BLUE");
       marc.addTestRound(10);
-      marc.startEvening();
+      marc.startEveningPastTheCard();
       marc.nextViewIn("ROUND");
       marc.buzz();
       marc.nextViewIn("RESULT");
 
       marc.returnToLobby();
       marc.nextViewIn("LOBBY");
-      marc.startEvening();
+      marc.startEveningPastTheCard();
       marc.nextViewIn("ROUND");
       ben.buzz();
       marc.nextViewIn("RESULT");

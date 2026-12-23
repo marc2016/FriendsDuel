@@ -14,6 +14,7 @@ import {
   showSettingsSection,
   watchOn,
   entrySettingsOf,
+  startEvening,
 } from './lobby'
 
 // Only the pair with a TMDB key also has the music quiz switched on, with a stand-in for Deezer.
@@ -31,7 +32,6 @@ async function addMusicQuiz(page: Page) {
   await expect(entries).toHaveCount(position + 1)
   const round = await entrySettingsOf(page, position)
   await round.getByLabel('Zahl der Lieder').fill('1')
-  await round.getByRole('button', { name: `Runde ${position + 1} übernehmen` }).click()
   await expect(
     (await showSettingsSection(page, 'Playlist')).getByRole('listitem').nth(position),
   ).toContainText('1 Lied · alle Pakete')
@@ -62,7 +62,7 @@ test('a snippet plays on every device, a wrong answer locks out and the admin ma
     { timeout: 30_000 },
   )
 
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
 
   expect((await (await snippetLoaded).body()).length).toBeGreaterThan(1000)
   for (const page of [anna, ben]) {

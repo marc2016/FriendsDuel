@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, within } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type {
   AccountSummaryView,
@@ -24,6 +24,7 @@ const LOBBY_OF_ANNA_AND_BEN: RoomView = {
   look: 'pixel',
   order: 'FIXED' as const,
   preview: 'SHOWN' as const,
+  advance: 'AUTOMATIC' as const,
   match: null,
   playlist: [],
   roundTypes: [],
@@ -150,7 +151,7 @@ const ROUND_OF_ANNA_AND_BEN: RoomView = {
     },
     winner: null,
     upcoming: null,
-    ready: [],
+    accepted: [],
     pause: null,
     roundSkipped: false,
     rounds: [],
@@ -169,7 +170,7 @@ const ROUND_WON_BY_ANNA: RoomView = {
       { team: 'RED', name: 'Rot', points: 30 },
       { team: 'BLUE', name: 'Blau', points: 0 },
     ],
-    round: { ...ROUND_OF_ANNA_AND_BEN.match!.round, content: { firstBuzzer: 'Anna' } },
+    round: { ...ROUND_OF_ANNA_AND_BEN.match!.round!, content: { firstBuzzer: 'Anna' } },
   },
 }
 
@@ -182,7 +183,7 @@ const RESULT_WITH_RED_AT_30: RoomView = {
       { team: 'RED', name: 'Rot', points: 30 },
       { team: 'BLUE', name: 'Blau', points: 0 },
     ],
-    round: { ...ROUND_OF_ANNA_AND_BEN.match!.round, content: { firstBuzzer: 'Anna' } },
+    round: { ...ROUND_OF_ANNA_AND_BEN.match!.round!, content: { firstBuzzer: 'Anna' } },
     winner: 'RED',
   },
 }
@@ -196,7 +197,7 @@ const ROUND_BREAK_BEFORE_THE_SECOND_ROUND: RoomView = {
   ],
   match: {
     ...RESULT_WITH_RED_AT_30.match!,
-    round: { ...RESULT_WITH_RED_AT_30.match!.round, count: 2 },
+    round: { ...RESULT_WITH_RED_AT_30.match!.round!, count: 2 },
     winner: null,
     upcoming: {
       number: 2,
@@ -220,6 +221,7 @@ const GREETING_OF_ANNA_SEEN_BY_ANNA: RoomView = seenBy(
         missingTeams: [],
         forMissingTeam: false,
         intro: true,
+        standings: false,
         introEndsAt: SERVER_TIME + 7_000,
         greetingStartsAt: SERVER_TIME - 1_000,
         greetings: [
@@ -241,9 +243,11 @@ const TEST_ROUND_OFFERED = [
     offered: true,
     notOfferedReason: null,
     description: 'Eine Runde für die Tests, in der zuerst buzzern Punkte bringt.',
+    steps: ['Erst dies.', 'Dann das.', 'Am Ende Punkte.'],
     lineup: 'EVERYONE' as const,
     minutes: 5,
     botsCanPlay: false,
+    thinkingBotsCanPlay: false,
   },
 ]
 
@@ -330,6 +334,7 @@ describe('App', () => {
         look: 'pixel',
         order: 'FIXED' as const,
         preview: 'SHOWN' as const,
+        advance: 'AUTOMATIC' as const,
         match: null,
         playlist: [],
         roundTypes: [],
@@ -1230,7 +1235,7 @@ describe('App', () => {
       const lostConnection = FakeWebSocket.latest
       act(() => lostConnection.receive({ type: 'seatGranted', sessionKey: 's3cret' }))
       act(() => lostConnection.receive(ROUND_BREAK_BEFORE_THE_SECOND_ROUND))
-      fireEvent.click(screen.getByRole('button', { name: 'Bereit' }))
+      fireEvent.click(screen.getByRole('button', { name: 'Annehmen' }))
       act(() => lostConnection.receive(ROUND_OF_ANNA_AND_BEN))
 
       act(() => lostConnection.fail())
@@ -1294,7 +1299,7 @@ describe('App', () => {
     const user = userEvent.setup()
     render(<App />)
     act(() => FakeWebSocket.latest.receive(ROUND_BREAK_BEFORE_THE_SECOND_ROUND))
-    await user.click(screen.getByRole('button', { name: 'Bereit' }))
+    await user.click(screen.getByRole('button', { name: 'Annehmen' }))
     act(() =>
       FakeWebSocket.latest.receive({ type: 'rejected', message: 'Das Spiel ist angehalten.' }),
     )
@@ -1332,6 +1337,7 @@ describe('App', () => {
         roundTypes: [
           {
             botsCanPlay: false,
+            thinkingBotsCanPlay: false,
             id: 'testRound',
             name: 'Testrunde',
             defaultSettings: { points: 10 },
@@ -1339,6 +1345,7 @@ describe('App', () => {
             offered: true,
             notOfferedReason: null,
             description: 'Eine Runde für die Tests, in der zuerst buzzern Punkte bringt.',
+            steps: ['Erst dies.', 'Dann das.', 'Am Ende Punkte.'],
             lineup: 'EVERYONE' as const,
             minutes: 5,
           },
@@ -1365,7 +1372,7 @@ describe('App', () => {
     ])
   })
 
-  it('asks the server to change the settings of a round when the room admin applies them in the settings menu', async () => {
+  it('asks the server to change the settings of a round when the room admin changes them in the settings menu', async () => {
     const user = userEvent.setup()
     render(<App />)
     act(() =>
@@ -1378,17 +1385,17 @@ describe('App', () => {
       }),
     )
     await user.click(screen.getByRole('button', { name: 'Einstellungen' }))
-    await user.click(screen.getByRole('tab', { name: 'Playlist' }))
-    const section = screen.getByRole('tabpanel', { name: 'Playlist' })
-    await user.click(within(section).getByRole('button', { name: 'Runde 1 einstellen' }))
+    await user.click(screen.getByRole('tab', { name: 'Spiele' }))
+    const section = screen.getByRole('tabpanel', { name: 'Spiele' })
 
     await user.clear(within(section).getByLabelText('Punkte'))
     await user.type(within(section).getByLabelText('Punkte'), '30')
-    await user.click(within(section).getByRole('button', { name: 'Runde 1 übernehmen' }))
 
-    expect(FakeWebSocket.latest.sent).toEqual([
-      { type: 'setPlaylistEntrySettings', position: 0, settings: { points: 30 } },
-    ])
+    await waitFor(() =>
+      expect(FakeWebSocket.latest.sent).toEqual([
+        { type: 'setPlaylistEntrySettings', position: 0, settings: { points: 30 } },
+      ]),
+    )
   })
 
   it('offers the room admin to change the playlist in the settings menu again once a new evening is prepared after the result', async () => {
@@ -1657,7 +1664,7 @@ describe('App', () => {
         ...ROUND_OF_ANNA_AND_BEN,
         match: {
           ...ROUND_OF_ANNA_AND_BEN.match!,
-          round: { ...ROUND_OF_ANNA_AND_BEN.match!.round, allowedActions: ['ANSWER'] },
+          round: { ...ROUND_OF_ANNA_AND_BEN.match!.round!, allowedActions: ['ANSWER'] },
         },
       }),
     )
@@ -1695,7 +1702,7 @@ describe('App', () => {
     const user = userEvent.setup()
     render(<App />)
     act(() => FakeWebSocket.latest.receive(ROUND_BREAK_BEFORE_THE_SECOND_ROUND))
-    await user.click(screen.getByRole('button', { name: 'Bereit' }))
+    await user.click(screen.getByRole('button', { name: 'Annehmen' }))
     act(() =>
       FakeWebSocket.latest.receive({ type: 'rejected', message: 'Das Spiel ist angehalten.' }),
     )
@@ -1711,10 +1718,10 @@ describe('App', () => {
     render(<App />)
     act(() => FakeWebSocket.latest.receive(ROUND_BREAK_BEFORE_THE_SECOND_ROUND))
 
-    await user.click(screen.getByRole('button', { name: 'Bereit' }))
+    await user.click(screen.getByRole('button', { name: 'Annehmen' }))
 
     expect(screen.getByRole('region', { name: 'Als Nächstes' })).toHaveTextContent('Runde 2 von 2')
-    expect(FakeWebSocket.latest.sent).toEqual([{ type: 'declareReady' }])
+    expect(FakeWebSocket.latest.sent).toEqual([{ type: 'acceptAnnouncement' }])
   })
 
   it('asks the server to lead everyone back into the lobby when the room admin says so', async () => {
@@ -1781,6 +1788,7 @@ describe('App', () => {
                 missingTeams: [],
                 forMissingTeam: false,
                 intro: false,
+                standings: false,
                 introEndsAt: null,
                 greetingStartsAt: null,
                 greetings: [],
@@ -2023,7 +2031,7 @@ describe('App', () => {
 
     act(() => FakeWebSocket.latest.receive(ROUND_OF_ANNA_AND_BEN))
 
-    expect(screen.getByText('Runde 1 von 1')).toHaveClass('motion-safe:animate-pop')
+    expect(screen.getByText('Runde 1 von 1').parentElement).toHaveClass('motion-safe:animate-pop')
   })
 
   it('lets the announcement of the round not pop when the page is loaded again during the round', () => {
@@ -2175,6 +2183,10 @@ describe('App', () => {
         tmdbApiKeySet: false,
         testRoundEnabled: false,
         musicQuizEnabled: false,
+        languageModelUrl: null,
+        languageModelName: null,
+        languageModelKeySet: false,
+        thinkingBotsEnabled: false,
       }),
     )
 
@@ -2186,6 +2198,10 @@ describe('App', () => {
         tmdbApiKeySet: false,
         testRoundEnabled: true,
         musicQuizEnabled: false,
+        languageModelUrl: null,
+        languageModelName: null,
+        languageModelKeySet: false,
+        thinkingBotsEnabled: false,
       }),
     )
 
@@ -2203,6 +2219,10 @@ describe('App', () => {
         tmdbApiKeySet: false,
         testRoundEnabled: false,
         musicQuizEnabled: false,
+        languageModelUrl: null,
+        languageModelName: null,
+        languageModelKeySet: false,
+        thinkingBotsEnabled: false,
       }),
     )
 
@@ -2218,6 +2238,10 @@ describe('App', () => {
         tmdbApiKeySet: true,
         testRoundEnabled: false,
         musicQuizEnabled: false,
+        languageModelUrl: null,
+        languageModelName: null,
+        languageModelKeySet: false,
+        thinkingBotsEnabled: false,
       }),
     )
     expect(screen.getByRole('region', { name: 'Einstellungen' })).toHaveTextContent(
@@ -2394,6 +2418,10 @@ describe('App', () => {
         tmdbApiKeySet: false,
         testRoundEnabled: false,
         musicQuizEnabled: false,
+        languageModelUrl: null,
+        languageModelName: null,
+        languageModelKeySet: false,
+        thinkingBotsEnabled: false,
       }),
     )
     await user.type(screen.getByLabelText('TMDB-API-Schlüssel'), '0123456789abcdef')
@@ -2617,6 +2645,7 @@ describe('look of the screens', () => {
         look: 'pixel',
         order: 'FIXED' as const,
         preview: 'SHOWN' as const,
+        advance: 'AUTOMATIC' as const,
       }),
     )
 

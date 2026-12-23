@@ -21,7 +21,7 @@ function fakeScreen(wide: boolean) {
 describe('useWideScreen', () => {
   afterEach(() => vi.unstubAllGlobals())
 
-  it('is false on a narrow screen and true once the screen reaches the lg breakpoint', () => {
+  it('is false on a narrow screen and true once the screen reaches the md breakpoint', () => {
     const screen = fakeScreen(false)
     const { result } = renderHook(() => useWideScreen())
     expect(result.current).toBe(false)

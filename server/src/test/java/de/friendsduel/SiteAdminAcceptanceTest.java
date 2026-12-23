@@ -222,7 +222,7 @@ class SiteAdminAcceptanceTest {
       String code = anna.openRoom("Anna");
       ben.joinRoom(code, "Ben", "BLUE");
       anna.addTestRound(10);
-      anna.startEvening();
+      anna.startEveningPastTheCard();
       await().until(() -> rooms.find(code).roundDeadline().isPresent());
 
       JsonNode room = roomIn(siteAdmin.signInAsSiteAdmin(SECRET), code).orElseThrow();
@@ -263,7 +263,7 @@ class SiteAdminAcceptanceTest {
       String code = anna.openRoom("Anna");
       ben.joinRoom(code, "Ben", "BLUE");
       anna.addTestRound(10);
-      anna.startEvening();
+      anna.startEveningPastTheCard();
       await().until(() -> rooms.find(code).roundDeadline().isPresent());
       siteAdmin.signInAsSiteAdmin(SECRET);
       siteAdmin.closeRoom(code);

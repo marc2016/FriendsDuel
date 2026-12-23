@@ -9,6 +9,7 @@ const pause: PauseView = {
   missingTeams: [],
   forMissingTeam: false,
   intro: true,
+  standings: false,
   introEndsAt: GREETING_START + 3 * 4_000,
   greetingStartsAt: GREETING_START,
   greetings: [

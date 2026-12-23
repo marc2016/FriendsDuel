@@ -10,7 +10,7 @@ export function SoundUnlock({ sound, soundOn }: { sound: SnippetSound; soundOn: 
   return (
     <Button
       type="button"
-      variant="outline"
+      variant="secondary"
       className="w-full"
       onClick={(event: MouseEvent) => {
         event.stopPropagation()
@@ -34,7 +34,7 @@ export function SoundSwitch({
       type="button"
       role="switch"
       aria-checked={soundOn}
-      variant="outline"
+      variant="secondary"
       size="sm"
       onClick={() => onChange(!soundOn)}
     >

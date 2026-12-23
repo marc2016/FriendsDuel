@@ -47,6 +47,10 @@ class MajorityGameRoundType implements RoundType<MajorityGameSettings, MajorityG
   private static final RoundTypePresentation PRESENTATION =
       new RoundTypePresentation(
           "Zu einer offenen Frage schreibt jeder geheim eine kurze Antwort. Punkte gibt es nicht fürs Richtige, sondern dafür, so zu antworten wie die meisten.",
+          List.of(
+              "Eine offene Frage erscheint auf dem Bildschirm.",
+              "Jeder tippt geheim eine kurze Antwort.",
+              "Wer so antwortet wie die meisten, holt Punkte."),
           Lineup.EVERYONE,
           5);
 
@@ -291,6 +295,13 @@ class MajorityGameRoundType implements RoundType<MajorityGameSettings, MajorityG
   @Override
   public Optional<BotMove> botMove(MajorityGame state, Nickname bot, BotLevel level) {
     return MajorityGameBot.moveOf(state, bot, level);
+  }
+
+  @Override
+  public Optional<Instant> resultEndsAt(MajorityGame state) {
+    return state.phase() instanceof Revealing revealing
+        ? Optional.of(revealing.timeLimit().end())
+        : Optional.empty();
   }
 
   @Override

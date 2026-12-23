@@ -1,3 +1,4 @@
+import { InBar } from '@/components/InBar'
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { Problem } from '@/components/Problem'
 import { Button } from '@/components/ui/button'
@@ -135,33 +136,35 @@ export function DrawingPad({
         onPointerUp={end}
       />
       {problem && <Problem>{problem}</Problem>}
-      <div role="toolbar" aria-label="Werkzeuge" className="flex flex-wrap items-center gap-2">
-        {PEN_COLOURS.map((pen) => (
-          <button
-            key={pen.tool}
+      <InBar>
+        <div role="toolbar" aria-label="Werkzeuge" className="flex flex-wrap items-center gap-2">
+          {PEN_COLOURS.map((pen) => (
+            <button
+              key={pen.tool}
+              type="button"
+              aria-label={pen.name}
+              aria-pressed={tool === pen.tool}
+              onClick={() => setTool(pen.tool)}
+              className={cn(
+                'size-10 border-2 md:size-8 border-[var(--outline)]',
+                tool === pen.tool && 'outline-4 outline-offset-2 outline-[var(--gold)]',
+              )}
+              style={{ backgroundColor: pen.colour }}
+            />
+          ))}
+          <Button
             type="button"
-            aria-label={pen.name}
-            aria-pressed={tool === pen.tool}
-            onClick={() => setTool(pen.tool)}
-            className={cn(
-              'size-10 border-2 border-[var(--outline)]',
-              tool === pen.tool && 'outline-4 outline-offset-2 outline-[var(--gold)]',
-            )}
-            style={{ backgroundColor: pen.colour }}
-          />
-        ))}
-        <Button
-          type="button"
-          variant={tool === ERASER ? 'default' : 'outline'}
-          aria-pressed={tool === ERASER}
-          onClick={() => setTool(ERASER)}
-        >
-          Radierer
-        </Button>
-        <Button type="button" variant="outline" onClick={clear}>
-          Alles löschen
-        </Button>
-      </div>
+            variant={tool === ERASER ? 'default' : 'secondary'}
+            aria-pressed={tool === ERASER}
+            onClick={() => setTool(ERASER)}
+          >
+            Radierer
+          </Button>
+          <Button type="button" variant="danger" onClick={clear}>
+            Alles löschen
+          </Button>
+        </div>
+      </InBar>
     </div>
   )
 }

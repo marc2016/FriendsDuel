@@ -1,3 +1,4 @@
+import { WallQuestion } from '@/components/stage/WallTexts'
 import type { SurveyBoardView } from '@/generated/messages'
 import { StudioBoard } from '@/rounds/surveyBoard/Board'
 import { LastResult } from '@/rounds/surveyBoard/LastResult'
@@ -29,9 +30,9 @@ export function StudioScene({ view }: { view: SurveyBoardView }) {
           <PhaseBadge view={view} />
         </div>
       </div>
-      <h2 className="panel line-clamp-3 shrink-0 rounded-[2cqmin] px-[3cqmin] py-[1.4cqmin] text-center font-display text-[5.6cqmin] leading-[1.15] wrap-anywhere text-foreground">
+      <WallQuestion size="heading" className="text-[5.6cqmin]">
         {view.question}
-      </h2>
+      </WallQuestion>
       <div className="min-h-0 flex-1">
         <StudioBoard slots={view.slots} />
       </div>

@@ -75,12 +75,12 @@ Startplätze für Breite B und Höhe H (Kopf zuerst genannt, Länge 3, Körper h
 | 6 | unten Mitte | (B/2 + 1, H − 3) | hoch |
 | 7 | links Mitte | (4, H/2) | rechts |
 | 8 | rechts Mitte | (B − 3, H/2 + 1) | links |
-| 9 | oben Viertel | (B/4 + 1, 4) | runter |
-| 10 | unten Dreiviertel | (3B/4, H − 3) | hoch |
-| 11 | oben Dreiviertel | (3B/4, 4) | runter |
-| 12 | unten Viertel | (B/4 + 1, H − 3) | hoch |
+| 9 | oben Viertel | (B/4 + 3, 4) | runter |
+| 10 | unten Dreiviertel | (3B/4 − 2, H − 3) | hoch |
+| 11 | oben Dreiviertel | (3B/4 − 2, 4) | runter |
+| 12 | unten Viertel | (B/4 + 3, H − 3) | hoch |
 
-Ein Test prüft für alle drei Feldgrößen, dass sich keine Startplätze überschneiden und vor jedem Kopf 3 Plätze frei sind.
+Ein Test prüft für alle drei Feldgrößen, dass sich keine Startplätze überschneiden und vor jedem Kopf 3 Plätze frei sind. Die Plätze 9 bis 12 liegen bei der Umsetzung je 2 Spalten weiter innen als zuerst geplant, weil sie sonst die Körper der Ecken berührten.
 
 Ablauf in `handle`:
 

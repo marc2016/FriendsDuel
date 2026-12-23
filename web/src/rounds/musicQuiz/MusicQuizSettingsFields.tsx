@@ -1,6 +1,4 @@
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
-import { NativeSelect } from '@/components/ui/native-select'
+import { NumberSetting, SelectSetting, SettingsGroups } from '@/components/settings/fields'
 import type {
   MusicQuizAnswers,
   MusicQuizChoices,
@@ -18,76 +16,63 @@ export function MusicQuizSettingsFields({
   const entry = settings as MusicQuizSettings
   const { packs } = choices as MusicQuizChoices
   return (
-    <div className="flex flex-col gap-3">
-      <div className="flex flex-col gap-2">
-        <Label htmlFor={`${idPrefix}-songs`}>Zahl der Lieder</Label>
-        <Input
-          id={`${idPrefix}-songs`}
-          type="number"
-          min={1}
-          max={10}
-          value={entry.songs}
-          onChange={(event) => onChange({ ...entry, songs: Number(event.target.value) })}
-        />
-      </div>
-      <div className="flex flex-col gap-2">
-        <Label htmlFor={`${idPrefix}-pack`}>Paket</Label>
-        <NativeSelect
-          id={`${idPrefix}-pack`}
-          value={entry.pack ?? ''}
-          onChange={(event) => {
-            const chosen = packs.find((offered) => offered.id === event.target.value)
-            onChange({ ...entry, pack: chosen?.id ?? null, packName: chosen?.name ?? null })
-          }}
-        >
-          <option value="">Alle Pakete</option>
-          {packs.map((offered) => (
-            <option key={offered.id} value={offered.id}>
-              {offered.hasSongs ? offered.name : `${offered.name} (keine Lieder)`}
-            </option>
-          ))}
-        </NativeSelect>
-      </div>
-      <div className="flex flex-col gap-2">
-        <Label htmlFor={`${idPrefix}-difficulty`}>Schwierigkeit</Label>
-        <NativeSelect
-          id={`${idPrefix}-difficulty`}
-          value={entry.difficulty ?? ''}
-          onChange={(event) => onChange({ ...entry, difficulty: event.target.value || null })}
-        >
-          <option value="">Gemischt</option>
-          <option value="leicht">Leicht</option>
-          <option value="mittel">Mittel</option>
-          <option value="schwer">Schwer</option>
-        </NativeSelect>
-      </div>
-      <div className="flex flex-col gap-2">
-        <Label htmlFor={`${idPrefix}-answers`}>Was zählt</Label>
-        <NativeSelect
-          id={`${idPrefix}-answers`}
-          value={entry.answers}
-          onChange={(event) =>
-            onChange({ ...entry, answers: event.target.value as MusicQuizAnswers })
-          }
-        >
-          <option value="TITLE">Nur der Titel</option>
-          <option value="TITLE_OR_ARTIST">Titel oder Interpret</option>
-        </NativeSelect>
-      </div>
-      <div className="flex flex-col gap-2">
-        <Label htmlFor={`${idPrefix}-sound`}>Wo der Ton spielt</Label>
-        <NativeSelect
-          id={`${idPrefix}-sound`}
-          value={entry.sound}
-          onChange={(event) => onChange({ ...entry, sound: event.target.value as MusicQuizSound })}
-        >
-          <option value="EVERY_DEVICE">Auf jedem Gerät</option>
-          <option value="MAIN_SCREEN">Nur auf dem Hauptbildschirm</option>
-        </NativeSelect>
-      </div>
+    <SettingsGroups>
+      <NumberSetting
+        id={`${idPrefix}-songs`}
+        label="Zahl der Lieder"
+        min={1}
+        max={10}
+        value={entry.songs}
+        onChange={(value) => onChange({ ...entry, songs: value })}
+      />
+      <SelectSetting
+        id={`${idPrefix}-pack`}
+        label="Paket"
+        value={entry.pack ?? ''}
+        onChange={(value) => {
+          const chosen = packs.find((offered) => offered.id === value)
+          onChange({ ...entry, pack: chosen?.id ?? null, packName: chosen?.name ?? null })
+        }}
+      >
+        <option value="">Alle Pakete</option>
+        {packs.map((offered) => (
+          <option key={offered.id} value={offered.id}>
+            {offered.hasSongs ? offered.name : `${offered.name} (keine Lieder)`}
+          </option>
+        ))}
+      </SelectSetting>
+      <SelectSetting
+        id={`${idPrefix}-difficulty`}
+        label="Schwierigkeit"
+        value={entry.difficulty ?? ''}
+        onChange={(value) => onChange({ ...entry, difficulty: value || null })}
+      >
+        <option value="">Gemischt</option>
+        <option value="leicht">Leicht</option>
+        <option value="mittel">Mittel</option>
+        <option value="schwer">Schwer</option>
+      </SelectSetting>
+      <SelectSetting
+        id={`${idPrefix}-answers`}
+        label="Was zählt"
+        value={entry.answers}
+        onChange={(value) => onChange({ ...entry, answers: value as MusicQuizAnswers })}
+      >
+        <option value="TITLE">Nur der Titel</option>
+        <option value="TITLE_OR_ARTIST">Titel oder Interpret</option>
+      </SelectSetting>
+      <SelectSetting
+        id={`${idPrefix}-sound`}
+        label="Wo der Ton spielt"
+        value={entry.sound}
+        onChange={(value) => onChange({ ...entry, sound: value as MusicQuizSound })}
+      >
+        <option value="EVERY_DEVICE">Auf jedem Gerät</option>
+        <option value="MAIN_SCREEN">Nur auf dem Hauptbildschirm</option>
+      </SelectSetting>
       <p className="text-sm text-muted-foreground">
         Die Hörproben kommen von Deezer. Jedes Handy kann den Ton auch selbst ein- und ausschalten.
       </p>
-    </div>
+    </SettingsGroups>
   )
 }

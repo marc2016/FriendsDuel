@@ -36,7 +36,7 @@ class MatchAcceptanceTest {
   }
 
   @Test
-  void roomAdminStartsTheEveningAndTheFirstRoundBeginsForEveryoneWithBothTeamsAtZero()
+  void roomAdminStartsTheEveningWithoutIntroAndEveryoneSeesTheCardOfTheFirstRoundAtZero()
       throws Exception {
     try (var anna = BrowserConnection.open(port);
         var ben = BrowserConnection.open(port)) {
@@ -50,12 +50,41 @@ class MatchAcceptanceTest {
       anna.startEvening();
 
       for (JsonNode view : new JsonNode[] {anna.nextMessage(), ben.nextMessage()}) {
-        assertThat(view.get("phase").asString()).isEqualTo("ROUND");
-        assertThat(view.get("match").get("round").get("number").asInt()).isEqualTo(1);
-        assertThat(view.get("match").get("round").get("roundType").asString())
+        assertThat(view.get("phase").asString()).isEqualTo("ROUND_BREAK");
+        assertThat(view.get("match").get("round").isNull()).isTrue();
+        assertThat(view.get("match").get("upcoming").get("number").asInt()).isEqualTo(1);
+        assertThat(view.get("match").get("upcoming").get("roundType").asString())
             .isEqualTo("testRound");
         assertThat(pointsOf(view, "RED")).isZero();
         assertThat(pointsOf(view, "BLUE")).isZero();
+      }
+    }
+  }
+
+  @Test
+  void onTheCardOfTheFirstRoundEveryoneSeesWhoHasAcceptedAndWhoNot() throws Exception {
+    try (var anna = BrowserConnection.open(port);
+        var ben = BrowserConnection.open(port);
+        var carla = BrowserConnection.open(port);
+        var dennis = BrowserConnection.open(port)) {
+      String code = anna.openRoom("Anna");
+      ben.joinRoom(code, "Ben", "BLUE");
+      carla.joinRoom(code, "Carla", "RED");
+      dennis.joinRoom(code, "Dennis", "BLUE");
+      anna.addTestRound(10);
+      anna.startEvening();
+      anna.nextViewIn("ROUND_BREAK");
+
+      anna.acceptAnnouncement();
+      ben.acceptAnnouncement();
+      carla.acceptAnnouncement();
+
+      for (var device : new BrowserConnection[] {anna, ben, carla, dennis}) {
+        JsonNode view =
+            device.nextViewWhere(each -> each.path("match").path("accepted").size() == 3);
+        assertThat(view.get("phase").asString()).isEqualTo("ROUND_BREAK");
+        assertThat(view.get("match").get("accepted").valueStream().map(JsonNode::asString))
+            .containsExactlyInAnyOrder("Anna", "Ben", "Carla");
       }
     }
   }
@@ -114,7 +143,7 @@ class MatchAcceptanceTest {
       anna.addTestRound(10);
       anna.nextMessage();
 
-      anna.startEvening();
+      anna.startEveningPastTheCard();
 
       JsonNode reply = anna.nextMessage();
       assertThat(reply.get("type").asString()).isEqualTo("rejected");
@@ -133,7 +162,7 @@ class MatchAcceptanceTest {
       anna.nextMessage();
       anna.addTestRound(10);
       anna.nextMessage();
-      anna.startEvening();
+      anna.startEveningPastTheCard();
       anna.nextMessageOfType("roundStarted");
 
       anna.addTestRound(30);
@@ -200,9 +229,9 @@ class MatchAcceptanceTest {
       ben.nextMessage();
       Instant start = time.instant();
 
-      anna.startEvening();
+      anna.startEveningPastTheCard();
 
-      for (JsonNode view : new JsonNode[] {anna.nextMessage(), ben.nextMessage()}) {
+      for (JsonNode view : new JsonNode[] {anna.nextViewOfARound(), ben.nextViewOfARound()}) {
         assertThat(view.get("serverTime").asLong()).isEqualTo(start.toEpochMilli());
         assertThat(view.get("match").get("round").get("deadline").asLong())
             .isEqualTo(start.plus(TEST_ROUND_TIME_LIMIT).toEpochMilli());
@@ -227,9 +256,9 @@ class MatchAcceptanceTest {
       ben.nextMessage();
       ben.nextMessage();
 
-      anna.startEvening();
+      anna.startEveningPastTheCard();
 
-      for (JsonNode view : new JsonNode[] {anna.nextMessage(), ben.nextMessage()}) {
+      for (JsonNode view : new JsonNode[] {anna.nextViewOfARound(), ben.nextViewOfARound()}) {
         JsonNode round = view.get("match").get("round");
         assertThat(round.get("count").asInt()).isEqualTo(1);
         assertThat(round.get("multiplier").asInt()).isEqualTo(2);
@@ -331,6 +360,19 @@ class MatchAcceptanceTest {
     }
   }
 
+  @Test
+  void acceptingWhileARoundRunsIsRejected() throws Exception {
+    try (var anna = BrowserConnection.open(port);
+        var ben = BrowserConnection.open(port)) {
+      startEveningOfAnnaInRedAndBenInBlueWithATestRoundOf(30, anna, ben);
+
+      ben.acceptAnnouncement();
+
+      assertThat(ben.nextRejection().get("message").asString())
+          .isEqualTo("Gerade ist keine Rundenpause.");
+    }
+  }
+
   private static String startEveningOfAnnaInRedAndBenInBlueWithATestRoundOf(
       int points, BrowserConnection anna, BrowserConnection ben) throws Exception {
     String code = anna.openRoom("Anna");
@@ -339,7 +381,7 @@ class MatchAcceptanceTest {
     anna.addTestRound(points);
     anna.nextMessage();
     ben.nextMessage();
-    anna.startEvening();
+    anna.startEveningPastTheCard();
     anna.nextMessageOfType("roundStarted");
     ben.nextMessageOfType("roundStarted");
     return code;

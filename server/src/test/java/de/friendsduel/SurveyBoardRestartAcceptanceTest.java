@@ -41,7 +41,7 @@ class SurveyBoardRestartAcceptanceTest {
       String code = anna.openRoom("Anna");
       ben.joinRoom(code, "Ben", "BLUE");
       anna.addPlaylistEntry("surveyBoard", TWO_QUESTIONS);
-      anna.startEvening();
+      anna.startEveningPastTheCard();
       ben.nextMessageOfType("roundStarted");
       timeBeforeTheRestart.advanceBy(INTRO);
       JsonNode buzzing = viewWhere(ben, view -> phaseIn(view).equals("BUZZING"));

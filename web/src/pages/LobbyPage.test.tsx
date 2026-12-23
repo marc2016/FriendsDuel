@@ -15,6 +15,7 @@ const room: RoomView = {
   look: 'pixel',
   order: 'FIXED' as const,
   preview: 'SHOWN' as const,
+  advance: 'AUTOMATIC' as const,
   match: null,
   playlist: [],
   roundTypes: [],
@@ -147,6 +148,7 @@ const roomWithPlaylist: RoomView = {
   roundTypes: [
     {
       botsCanPlay: false,
+      thinkingBotsCanPlay: false,
       id: 'testRound',
       name: 'Testrunde',
       defaultSettings: { points: 10 },
@@ -154,6 +156,7 @@ const roomWithPlaylist: RoomView = {
       offered: true,
       notOfferedReason: null,
       description: 'Eine Runde für die Tests, in der zuerst buzzern Punkte bringt.',
+      steps: ['Erst dies.', 'Dann das.', 'Am Ende Punkte.'],
       lineup: 'EVERYONE' as const,
       minutes: 5,
     },
@@ -204,12 +207,6 @@ describe('LobbyPage', () => {
     expect(screen.getByRole('img', { name: 'FriendsDuel' })).toBeInTheDocument()
   })
 
-  it('frames the room code with stage lights', () => {
-    renderLobby()
-
-    expect(within(screen.getByTestId('lit-panel')).getByText('K7PQM')).toBeInTheDocument()
-  })
-
   it('shows both teams as podiums with name and colour, the figures of their players standing on them with their nicknames', () => {
     renderLobby()
 
@@ -230,15 +227,51 @@ describe('LobbyPage', () => {
     }
   })
 
-  it('puts the podium of the own team with the own figure large in front of the podium of the other team', () => {
+  it('always stands red on the left and blue on the right, with a free place for a missing player', () => {
     renderLobby()
 
     const [first, second] = screen.getAllByRole('region', { name: /^Team / })
-    expect(first).toHaveAccessibleName('Team Blau')
-    expect(within(first).getByRole('img', { name: 'Ben' })).toBeInTheDocument()
-    expect(first).toHaveAttribute('data-size', 'hero')
-    expect(second).toHaveAccessibleName('Team Rot')
-    expect(second).toHaveAttribute('data-size', 'compact')
+    expect(first).toHaveAccessibleName('Team Rot')
+    expect(within(first).queryByTestId('free-seat')).toBeNull()
+    expect(second).toHaveAccessibleName('Team Blau')
+    expect(within(second).getAllByTestId('free-seat')).toHaveLength(1)
+    expect(screen.getByText('Bei Blau ist noch ein Platz frei!')).toBeInTheDocument()
+  })
+
+  it('stands large teams on a phone in two rows, without free places', () => {
+    const players = Array.from({ length: 7 }, (_, place) => ({
+      ...room.teams[0].players[1],
+      nickname: `Spieler ${place + 1}`,
+    }))
+    renderLobby({ room: { ...room, teams: [{ ...room.teams[0], players }, room.teams[1]] } })
+
+    expect(screen.getByRole('region', { name: 'Team Rot' })).toHaveAttribute('data-size', 'hero')
+    expect(screen.queryByTestId('free-seat')).toBeNull()
+  })
+
+  it('has on a large screen the buttons and the invitation in the bar at the bottom, and the host between the teams', () => {
+    vi.stubGlobal('matchMedia', () => ({
+      matches: true,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    }))
+    try {
+      renderLobby({ room: roomSeenByItsAdmin })
+
+      const bar = within(screen.getByTestId('footer-bar'))
+      expect(bar.getAllByRole('button').map((button) => button.textContent)).toEqual([
+        'Abend starten',
+        'Einstellungen',
+        'Zu Blau wechseln',
+        'Raum verlassen',
+      ])
+      expect(bar.getByText('K7PQM')).toBeInTheDocument()
+      expect(screen.getByTestId('lobby-host')).toHaveTextContent(
+        'Bei Blau ist noch ein Platz frei!',
+      )
+    } finally {
+      vi.unstubAllGlobals()
+    }
   })
 
   it('shows the figure of every player named after the player, with the scarf of the team', () => {
@@ -377,6 +410,7 @@ describe('LobbyPage', () => {
         roundTypes: [
           {
             botsCanPlay: false,
+            thinkingBotsCanPlay: false,
             id: 'quizRound',
             name: 'Quizrunde',
             defaultSettings: {},
@@ -384,6 +418,7 @@ describe('LobbyPage', () => {
             offered: true,
             notOfferedReason: null,
             description: 'Eine Runde für die Tests, in der zuerst buzzern Punkte bringt.',
+            steps: ['Erst dies.', 'Dann das.', 'Am Ende Punkte.'],
             lineup: 'EVERYONE' as const,
             minutes: 5,
           },

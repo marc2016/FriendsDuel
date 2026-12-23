@@ -61,7 +61,7 @@ class PosterRoundUnreachableTmdbAcceptanceTest {
       ben.joinRoom(code, "Ben", "BLUE");
       screen.watchRoom(code);
       anna.addPlaylistEntry("posterRound");
-      anna.startEvening();
+      anna.startEveningPastTheCard();
 
       for (var device : new BrowserConnection[] {anna, ben, screen}) {
         assertThat(contentOfRoundIn(device.nextViewOfARound()).get("phase").asString())

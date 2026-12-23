@@ -12,6 +12,7 @@ import {
   playersIn,
   playlistOf,
   watchOn,
+  startEvening,
 } from './lobby'
 
 test.afterEach(closeOpenDevices)
@@ -88,7 +89,7 @@ test('three phones and a main screen bluff, vote and see the reveal in three ste
     /Bluff-Quiz.*5 Fragen · alle Pakete · 60 s \/ 30 s · 10 \+ 5 Punkte/,
   ])
 
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
 
   const question = anna.getByRole('heading', { level: 2 }).first()
   await expect(anna.getByText(/^Frage 1 von 5/)).toBeVisible()

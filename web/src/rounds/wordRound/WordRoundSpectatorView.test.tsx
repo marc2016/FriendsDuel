@@ -294,8 +294,21 @@ describe('Stadt, Land, Fluss on the main screen', () => {
   it('gives the category column more room than the likely answers', () => {
     renderTv(CHECKING_B)
 
-    expect(screen.getByRole('table', { name: 'Auflösung' }).style.gridTemplateColumns).toBe(
-      'minmax(0px, 1.8fr) repeat(4, minmax(0px, 1fr)) minmax(0px, 1.6fr)',
+    const { style } = screen.getByRole('table', { name: 'Auflösung' })
+    expect(style.getPropertyValue('--columns')).toBe(
+      'minmax(0, 1.8fr) repeat(4, minmax(0, 1fr)) minmax(0, 1.6fr)',
+    )
+  })
+
+  it('leaves out the likely answers on a narrow wall', () => {
+    renderTv(CHECKING_B)
+
+    const { style } = screen.getByRole('table', { name: 'Auflösung' })
+    expect(style.getPropertyValue('--narrow-columns')).toBe(
+      'minmax(0, 1.8fr) repeat(4, minmax(0, 1fr))',
+    )
+    expect(screen.getByRole('columnheader', { name: 'Auch möglich' })).toHaveClass(
+      'narrow-wall:hidden',
     )
   })
 

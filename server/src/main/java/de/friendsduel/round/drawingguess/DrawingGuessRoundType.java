@@ -53,6 +53,10 @@ class DrawingGuessRoundType implements RoundType<DrawingGuessSettings, DrawingGu
   private static final RoundTypePresentation PRESENTATION =
       new RoundTypePresentation(
           "Einer zeichnet einen Begriff auf dem Handy, alle sehen jeden Strich sofort. Zuerst rät das eigene Team, dann darf das andere Team stehlen. Je schneller, desto mehr Punkte.",
+          List.of(
+              "Einer zeichnet einen geheimen Begriff auf dem Handy.",
+              "Sein Team sieht jeden Strich sofort und rät.",
+              "Weiß es keiner, darf das andere Team stehlen."),
           Lineup.TEAM_VS_TEAM,
           7);
 
@@ -440,6 +444,13 @@ class DrawingGuessRoundType implements RoundType<DrawingGuessSettings, DrawingGu
   public Optional<Instant> wakeUpAt(DrawingGuess state) {
     return state.phase() instanceof Drawing drawing && !drawing.stealing()
         ? Optional.of(drawing.timeLimit().start().plusSeconds(state.settings().ownTeamSeconds()))
+        : Optional.empty();
+  }
+
+  @Override
+  public Optional<Instant> resultEndsAt(DrawingGuess state) {
+    return state.phase() instanceof Revealing revealing
+        ? Optional.of(revealing.timeLimit().end())
         : Optional.empty();
   }
 

@@ -20,6 +20,7 @@ import {
   roundStartBandOf,
   roundStartBandPlayed,
   scoreboardOf,
+  startEvening,
 } from './lobby'
 import {
   expectNoHorizontalScrolling,
@@ -60,7 +61,7 @@ async function startEveningOfAnnaAndBen(anna: Page, browser: Browser, roundPoint
   for (const points of roundPoints) {
     await addTestRound(anna, points)
   }
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
 }
 
 async function seatTeamOfEleven(anna: Page, browser: Browser) {
@@ -119,7 +120,7 @@ test('the main action on the start page is a gold block', async ({ page }) => {
   await expect(openRoomButton).toHaveCSS('border-top-left-radius', '0px')
 })
 
-test('buttons on the stage are pixel blocks with a light edge at the top and a dark one at the bottom, buttons of the site admin page are not', async ({
+test('buttons are pixel blocks with a light edge at the top and a dark one at the bottom, on the stage and on the site admin page', async ({
   page,
   browser,
 }) => {
@@ -136,10 +137,21 @@ test('buttons on the stage are pixel blocks with a light edge at the top and a d
   const otherAction = page.getByRole('button', { name: 'Raum suchen' })
   await expect(otherAction).toHaveCSS('border-top-width', '4px')
   await expect(otherAction).toHaveCSS('border-top-color', PIXEL_QUIET_FRAME_TOP)
-  await expect(siteAdmin.getByRole('button', { name: 'Anmelden' })).toHaveCSS(
-    'border-top-width',
-    '0px',
-  )
+  const adminAction = siteAdmin.getByRole('button', { name: 'Anmelden' })
+  await expect(adminAction).toHaveCSS('border-top-width', '4px')
+  await expect(adminAction).toHaveCSS('border-top-color', PIXEL_FRAME_TOP)
+  await expect(adminAction).toHaveCSS('border-top-left-radius', '0px')
+})
+
+test('no button has a see-through background', async ({ page }) => {
+  await page.goto('/')
+
+  for (const name of ['Raum eröffnen', 'Raum suchen']) {
+    const background = await page
+      .getByRole('button', { name })
+      .evaluate((button) => getComputedStyle(button).backgroundColor)
+    expect(background).toMatch(/^rgb\(/)
+  }
 })
 
 test('the crest heading the start page shows its VS medal and its FRIENDSDUEL banner', async ({
@@ -243,7 +255,7 @@ test('on a device without animations a joining figure neither jumps nor bobs, an
       'none',
     )
   }
-  await page.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(page)
   await cleo.getByRole('button', { name: 'Buzzer' }).click()
   for (const nickname of ['Anna', 'Cleo']) {
     await expect(figureIn(cleo, 'Rot', nickname)).toHaveAttribute('data-mood', 'happy')
@@ -424,7 +436,7 @@ test('with eleven players in one team and one in the other the game page keeps t
   await expect(playersIn(page, 'Blau')).toHaveText(['Ben'])
   await addTestRound(page, 30)
 
-  await page.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(page)
   await roundStartBandPlayed({ number: 1, count: 1 }, { Anna: page, Ben: ben, Cleo: cleo })
 
   await expect(cleo.getByRole('region', { name: 'Team Rot' }).getByRole('img')).toHaveCount(11)
@@ -494,8 +506,13 @@ async function expectOnThePixelStage(onPage: Page) {
       getComputedStyle(document.documentElement).getPropertyValue('--frame-top'),
     ),
   ).toBe('#a99cff')
-  await expect(backdrop).toHaveCSS('background-image', /^url\("data:image\/png/)
-  await expect(backdrop).toHaveCSS('image-rendering', 'pixelated')
+  // The television shows the studio as a room drawn on a canvas, every other page a picture.
+  if ((await backdrop.getAttribute('data-scene')) === 'studio') {
+    await expect(onPage.getByTestId('studio-canvas')).toHaveCSS('image-rendering', 'pixelated')
+  } else {
+    await expect(backdrop).toHaveCSS('background-image', /^url\("data:image\/png/)
+    await expect(backdrop).toHaveCSS('image-rendering', 'pixelated')
+  }
   await expect(onPage.getByTestId('scanlines')).toBeVisible()
 }
 
@@ -525,7 +542,7 @@ test('start, join, lobby, game, round break, result and spectator view stand on 
   await addTestRound(page, 30)
   await addTestRound(page, 10)
 
-  await page.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(page)
   await expect(page.getByRole('button', { name: 'Buzzer' })).toBeVisible()
   await expectOnThePixelStage(page)
   await page.getByRole('button', { name: 'Buzzer' }).click()
@@ -602,7 +619,7 @@ test('figures bob and jump in whole pixels of their grid, step by step and witho
     return found
   })
 
-  expect(Object.keys(transforms).sort()).toEqual(['avatar-bob', 'avatar-jump'])
+  expect(Object.keys(transforms).sort()).toEqual(['avatar-bob', 'avatar-cheer', 'avatar-jump'])
   for (const transform of Object.values(transforms).flat()) {
     expect(transform).toMatch(/^(none|translateY\(-?\d+px\))$/)
   }
@@ -695,7 +712,7 @@ test('cards on the stage are pixel blocks with a light edge at the top, a dark o
   await expect(plainCard).toHaveCSS('box-shadow', 'none')
 })
 
-test('buttons on the stage shine with a light top edge and a dark bottom edge and sink in when pressed, buttons of the site admin page do not', async ({
+test('buttons shine with a light top edge and a dark bottom edge and sink in when pressed, on the stage and on the site admin page', async ({
   page,
   browser,
 }) => {
@@ -719,8 +736,8 @@ test('buttons on the stage shine with a light top edge and a dark bottom edge an
   await expect(otherAction).toHaveCSS('translate', '0px 4px')
   await page.mouse.up()
 
-  await expect(siteAdmin.getByRole('button', { name: 'Anmelden' })).not.toHaveCSS(
+  await expect(siteAdmin.getByRole('button', { name: 'Anmelden' })).toHaveCSS(
     'box-shadow',
-    /inset/,
+    /0px 1px 0px 0px inset.*0px -3px 0px 0px inset/,
   )
 })

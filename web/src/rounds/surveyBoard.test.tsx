@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { PlaylistSection } from '@/components/settings/PlaylistSection'
+import { GamesSection } from '@/components/settings/GamesSection'
 import { ignoredSettingsControls } from '@/test/rooms'
 import type {
   RoomView,
@@ -192,10 +192,12 @@ describe('surveyBoard', () => {
       look: 'pixel',
       order: 'FIXED' as const,
       preview: 'SHOWN' as const,
+      advance: 'AUTOMATIC' as const,
       match: null,
       roundTypes: [
         {
           botsCanPlay: false,
+          thinkingBotsCanPlay: false,
           id: 'surveyBoard',
           name: 'Umfragebrett',
           defaultSettings: defaults,
@@ -203,6 +205,7 @@ describe('surveyBoard', () => {
           offered: true,
           notOfferedReason: null,
           description: 'Eine Runde für die Tests, in der zuerst buzzern Punkte bringt.',
+          steps: ['Erst dies.', 'Dann das.', 'Am Ende Punkte.'],
           lineup: 'EVERYONE' as const,
           minutes: 5,
         },
@@ -227,11 +230,17 @@ describe('surveyBoard', () => {
       ],
     }
 
-    render(<PlaylistSection room={lobby} controls={ignoredSettingsControls()} />)
-    fireEvent.click(screen.getByRole('button', { name: 'Runde 1 einstellen' }))
+    render(
+      <GamesSection
+        room={lobby}
+        controls={ignoredSettingsControls()}
+        round={0}
+        onShowRound={() => {}}
+      />,
+    )
 
-    const round = screen.getByRole('listitem')
-    expect(round).toHaveTextContent('1. Umfragebrett')
+    const round = screen.getByRole('region', { name: 'Runde 1' })
+    expect(round).toHaveTextContent('Umfragebrett')
     expect(within(round).getByRole('option', { name: 'IT & Nerdkram' })).toBeInTheDocument()
   })
 

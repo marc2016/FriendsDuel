@@ -1,52 +1,33 @@
-import { useState } from 'react'
-import { AnswerField } from '@/components/AnswerField'
-import { Problem } from '@/components/Problem'
-import { Button } from '@/components/ui/button'
 import type { TabooView } from '@/generated/messages'
+import { useWideScreen } from '@/lib/useWideScreen'
 import type { PhoneViewProps } from '@/rounds/roundTypes'
 import { CardFace } from '@/rounds/taboo/CardFace'
 import { DoneCards } from '@/rounds/taboo/DoneCards'
 import { Lines } from '@/rounds/taboo/Lines'
 import { PreviousTurn } from '@/rounds/taboo/PreviousTurn'
+import { TabooControls } from '@/rounds/taboo/TabooControls'
 import { TEAM_NAMES, roundPointsText } from '@/rounds/taboo/texts'
-
-type Control = 'buttons' | 'hint'
-
-const GO = 0
-const RIGHT = 1
-const SKIP = 2
 
 export function TabooPhoneView({ content, allowedActions, act, problem }: PhoneViewProps) {
   const view = content as TabooView
-  const [lastUsed, setLastUsed] = useState<Control | null>(null)
-  const problemAt = (control: Control) => (lastUsed === control ? problem : undefined)
-  const canSuggest = allowedActions.includes('SUGGEST')
-  const press = (choice: number) => {
-    setLastUsed('buttons')
-    act('SUGGEST', { choice })
-  }
+  const wide = useWideScreen()
   if (view.turnCount === 0) {
     return <p>Tabu braucht zwei Teams mit je mindestens 2 Spielern und Karten im Katalog.</p>
   }
   const team = view.team === null ? null : TEAM_NAMES[view.team]
+  const controls = !wide && (
+    <TabooControls content={content} allowedActions={allowedActions} act={act} problem={problem} />
+  )
   return (
-    <div className="flex flex-col gap-3">
-      <p className="text-[0.875em] text-muted-foreground">
-        Zug {view.turnNumber} von {view.turnCount}
-        {team !== null && ` · Team ${team}`}
-      </p>
+    <div className="mx-auto flex w-full max-w-5xl flex-col gap-3 text-center md:gap-2">
       {view.phase === 'READY' && (
         <>
-          <p className="text-[1.25em] font-extrabold wrap-anywhere">
+          <p className="text-xl leading-tight font-bold wrap-anywhere md:text-3xl">
             {view.role === 'EXPLAINER'
               ? `Du erklärst gleich für Team ${team}.`
               : `${view.explainer} erklärt gleich für Team ${team}.`}
           </p>
-          {view.role === 'EXPLAINER' && canSuggest && (
-            <Button size="lg" className="h-14 text-[1.25em]" onClick={() => press(GO)}>
-              Los
-            </Button>
-          )}
+          {controls}
           {view.role === 'GUARDIAN' && (
             <p>Ihr wacht: Ihr seht die Karten und buzzert bei einem Verstoß.</p>
           )}
@@ -56,62 +37,42 @@ export function TabooPhoneView({ content, allowedActions, act, problem }: PhoneV
       {view.phase === 'EXPLAINING' && (
         <>
           {view.role !== 'EXPLAINER' && (
-            <p className="text-[1.25em] font-extrabold wrap-anywhere">{view.explainer} erklärt</p>
+            <p className="text-xl leading-tight font-bold wrap-anywhere">
+              {view.explainer} erklärt für Team {team}
+            </p>
           )}
           {view.card && <CardFace card={view.card} />}
-          {view.role === 'EXPLAINER' && canSuggest && (
-            <div className="grid grid-cols-2 gap-2">
-              <Button size="lg" className="h-14 text-[1.25em]" onClick={() => press(RIGHT)}>
-                Richtig
-              </Button>
-              <Button
-                size="lg"
-                variant="secondary"
-                className="h-14 text-[1.25em]"
-                onClick={() => press(SKIP)}
-              >
-                Weiter
-              </Button>
-            </div>
-          )}
-          {view.role === 'GUARDIAN' && (
-            <p className="font-semibold">Fällt ein verbotenes Wort? Dann buzzern!</p>
-          )}
+          {controls}
+          {view.role === 'GUARDIAN' && <p>Fällt ein verbotenes Wort? Dann buzzern!</p>}
           {view.role === 'GUESSER' && (
-            <p className="font-semibold">
+            <p>
               {view.explaining === 'TYPED'
                 ? 'Tippt eure Tipps unten ein.'
                 : 'Ruft die Lösung laut!'}
             </p>
           )}
-          {view.role === 'EXPLAINER' && view.explaining === 'TYPED' && canSuggest && (
-            <AnswerField
-              label="Hinweis"
-              placeholder="Dein Hinweis"
-              maxLength={100}
-              submitLabel="Senden"
-              view={view}
-              onSubmit={(text) => {
-                setLastUsed('hint')
-                act('SUGGEST', { text })
-              }}
-              problem={problemAt('hint')}
-            />
+          {view.explaining === 'TYPED' && (
+            <Lines lines={view.lines} className={IN_A_ROW_ON_LARGE_SCREENS} />
           )}
-          {problemAt('buttons') && <Problem>{problemAt('buttons')!}</Problem>}
-          {view.explaining === 'TYPED' && <Lines lines={view.lines} />}
-          <p className="panel-quiet rounded-lg px-[0.75em] py-[0.25em] font-semibold">
-            Punkte dieses Zugs: {view.turnPoints}
-          </p>
-          <DoneCards label="Erledigte Karten" cards={view.doneCards} />
+          <DoneCards
+            label="Erledigte Karten"
+            cards={view.doneCards}
+            className={IN_A_ROW_ON_LARGE_SCREENS}
+          />
         </>
       )}
-      {view.phase === 'READY' && problemAt('buttons') && <Problem>{problemAt('buttons')!}</Problem>}
       {view.previousTurn && <PreviousTurn turn={view.previousTurn} />}
-      <p className="text-[0.875em] text-muted-foreground">
-        Diese Runde: {roundPointsText(view.roundPoints)}
-        {view.phase === 'EXPLAINING' && ` · noch ${view.cardsLeft} Karten`}
-      </p>
+      <div className="flex flex-col gap-1 md:flex-row md:items-baseline md:justify-center md:gap-6">
+        {view.phase === 'EXPLAINING' && (
+          <p className="text-gold">Punkte dieses Zugs: {view.turnPoints}</p>
+        )}
+        <p className="text-sm text-muted-foreground">
+          Diese Runde: {roundPointsText(view.roundPoints)}
+          {view.phase === 'EXPLAINING' && ` · noch ${view.cardsLeft} Karten`}
+        </p>
+      </div>
     </div>
   )
 }
+
+const IN_A_ROW_ON_LARGE_SCREENS = 'md:flex-row md:flex-wrap md:justify-center'

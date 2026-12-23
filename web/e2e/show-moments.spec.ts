@@ -12,6 +12,7 @@ import {
   playersIn,
   roundStartBandPlayed,
   watchOn,
+  startEvening,
 } from './lobby'
 
 test.afterEach(closeOpenDevices)
@@ -68,7 +69,7 @@ async function playTheEvening(browser: Browser) {
   await addSurveyBoard(anna, { questions: 1, boardSize: 3, stealEnabled: false })
   await addTestRound(anna, 30)
 
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
   await roundStartBandPlayed({ number: 1, count: 2 }, { Fernseher: screen })
   await anna.getByRole('button', { name: 'Buzzer' }).click()
   await anna.getByLabel('Antwort', { exact: true }).fill('Zzzz Quatsch')

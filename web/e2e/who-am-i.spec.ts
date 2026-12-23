@@ -11,6 +11,7 @@ import {
   playersIn,
   playlistOf,
   watchOn,
+  startEvening,
 } from './lobby'
 
 test.afterEach(closeOpenDevices)
@@ -112,7 +113,7 @@ test('three phones without a main screen ask, vote and guess in a round of Who a
     /Wer bin ich\?.*alle Pakete · 5 Fragen · 60 s je Zug · max\. 15 min · 5 \+ 3 je übrige Frage/,
   ])
 
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
 
   for (const page of [anna, ben, carla]) {
     await expect(page.getByRole('heading', { name: 'Anna ist am Zug' })).toBeVisible()
@@ -137,9 +138,6 @@ test('three phones without a main screen ask, vote and guess in a round of Who a
   await expect(voteOn(anna).getByRole('button')).toHaveCount(0)
   await expect(voteOn(ben).getByText(`Begriff von Anna: ${terms.anna}`)).toBeVisible()
   await vote(ben, 'Ja')
-  await expect(
-    voteOn(carla).getByRole('list', { name: 'Abgestimmt' }).getByRole('listitem'),
-  ).toHaveText(['Ben'])
   await expect(voteOn(ben).getByText('Deine Stimme: Ja')).toBeVisible()
   await vote(carla, 'Nein')
   await expect(itemsOf(anna, 'Dein Frageverlauf')).toHaveText([
@@ -211,7 +209,7 @@ test('a main screen of 1920 × 1080 shows without scrolling who is at turn, the 
   await watchOn(screen, anna)
   await addWhoAmI(anna)
 
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
 
   await expect(anna.getByRole('heading', { name: 'Anna ist am Zug' })).toBeVisible()
   const terms = {

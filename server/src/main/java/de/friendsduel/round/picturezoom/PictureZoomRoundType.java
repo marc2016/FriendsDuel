@@ -64,6 +64,10 @@ class PictureZoomRoundType implements RoundType<PictureZoomSettings, PictureZoom
   private static final RoundTypePresentation PRESENTATION =
       new RoundTypePresentation(
           "Ein Bild zeigt erst nur einen winzigen Ausschnitt und zoomt dann langsam heraus. Wer es erkennt, buzzert und nennt es. Je früher, desto mehr Punkte.",
+          List.of(
+              "Ein Bild zeigt erst nur einen winzigen Ausschnitt.",
+              "Langsam zoomt es heraus, und man erkennt immer mehr.",
+              "Wer es erkennt, buzzert und nennt es: Je früher, desto mehr Punkte."),
           Lineup.EVERYONE,
           8);
 
@@ -404,6 +408,13 @@ class PictureZoomRoundType implements RoundType<PictureZoomSettings, PictureZoom
   @Override
   public Optional<BotMove> botMove(PictureZoom state, Nickname bot, BotLevel level) {
     return PictureZoomBot.moveOf(state, bot, level);
+  }
+
+  @Override
+  public Optional<Instant> resultEndsAt(PictureZoom state) {
+    return state instanceof Playing playing && playing.phase() instanceof Resolving resolving
+        ? Optional.of(resolving.timeLimit().end())
+        : Optional.empty();
   }
 
   @Override

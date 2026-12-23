@@ -13,6 +13,7 @@ const lobby: RoomView = {
   look: 'pixel',
   order: 'FIXED' as const,
   preview: 'SHOWN' as const,
+  advance: 'AUTOMATIC' as const,
   match: null,
   roundTypes: [],
   playlist: [],
@@ -71,7 +72,7 @@ const roundRunning: RoomView = {
     },
     winner: null,
     upcoming: null,
-    ready: [],
+    accepted: [],
     pause: null,
     roundSkipped: false,
     rounds: [],
@@ -90,7 +91,7 @@ const roundBreakAfterTwoRounds: RoomView = {
       { team: 'RED', name: 'Rot', points: 30 },
       { team: 'BLUE', name: 'Blau', points: 80 },
     ],
-    round: { ...roundRunning.match!.round, number: 2, count: 3, multiplier: 2 },
+    round: { ...roundRunning.match!.round!, number: 2, count: 3, multiplier: 2 },
     rounds: [
       {
         number: 1,
@@ -135,7 +136,7 @@ describe('PointsSection', () => {
       ...roundRunning,
       match: {
         ...roundRunning.match!,
-        round: { ...roundRunning.match!.round, number: 2, count: 2 },
+        round: { ...roundRunning.match!.round!, number: 2, count: 2 },
         rounds: [{ number: 1, multiplier: 1, skipped: true, points: [] }],
       },
     }

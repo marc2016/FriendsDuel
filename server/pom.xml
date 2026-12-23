@@ -20,9 +20,17 @@
     <java.version>21</java.version>
     <spotless.version>3.12.0</spotless.version>
     <typescript-generator.version>4.2.1</typescript-generator.version>
+    <spring-ai.version>2.1.1</spring-ai.version>
   </properties>
 
   <dependencies>
+    <!-- Thinking bots: the chat model is built at run time from the site settings, so only the
+         model library, no starter with its configuration from properties. -->
+    <dependency>
+      <groupId>org.springframework.ai</groupId>
+      <artifactId>spring-ai-openai</artifactId>
+      <version>${spring-ai.version}</version>
+    </dependency>
     <dependency>
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-websocket</artifactId>

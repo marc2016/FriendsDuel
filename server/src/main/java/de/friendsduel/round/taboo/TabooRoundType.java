@@ -50,6 +50,10 @@ class TabooRoundType implements RoundType<TabooSettings, Taboo> {
   private static final RoundTypePresentation PRESENTATION =
       new RoundTypePresentation(
           "Einer erklärt seinem Team einen Begriff, ohne die verbotenen Wörter zu sagen. Die Wächter des anderen Teams buzzern bei jedem Verstoß. Jeder erratene Begriff bringt Punkte.",
+          List.of(
+              "Einer erklärt seinem Team einen Begriff.",
+              "Die verbotenen Wörter auf der Karte darf er dabei nicht sagen.",
+              "Das andere Team passt auf und buzzert bei jedem Verstoß."),
           Lineup.TEAM_VS_TEAM,
           15);
 
@@ -411,6 +415,13 @@ class TabooRoundType implements RoundType<TabooSettings, Taboo> {
   public Optional<Instant> wakeUpAt(Taboo state) {
     return state.phase() instanceof Explaining
         ? Optional.ofNullable(state.buzzerLockedUntil())
+        : Optional.empty();
+  }
+
+  @Override
+  public Optional<Instant> resultEndsAt(Taboo state) {
+    return state.phase() instanceof Closing closing
+        ? Optional.of(closing.timeLimit().end())
         : Optional.empty();
   }
 

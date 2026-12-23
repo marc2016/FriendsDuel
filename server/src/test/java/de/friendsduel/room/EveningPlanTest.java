@@ -60,7 +60,9 @@ class EveningPlanTest {
   @Test
   void aRoomSavedBeforeEveningsHadAnOrderReadsWithTheDefaults() {
     Room saved =
-        new Room("ABCDE", List.of(), null, null, List.of(), null, null, null, 12, null, null, null);
+        new Room(
+            "ABCDE", List.of(), null, null, List.of(), null, null, null, 12, null, null, null,
+            null);
 
     assertThat(saved.order()).isEqualTo(EveningOrder.FIXED);
     assertThat(saved.preview()).isEqualTo(EveningPreview.SHOWN);
@@ -121,14 +123,11 @@ class EveningPlanTest {
     List<Integer> playedPoints = new ArrayList<>();
     Instant now = START;
     for (int round = 0; round < 4; round++) {
-      room = leadEnded(room);
       now = room.leadEndsAt().orElse(now);
+      room = leadEnded(room).withNextRoundStartedBy(ANNA, now, BuzzForPointsRound::start);
       int before = room.match().scores().get(Team.RED);
       room = room.withRoundActionBy(ANNA, RoundAction.BUZZ, RoundInput.none(), now).room();
       playedPoints.add(room.match().scores().get(Team.RED) - before);
-      if (round < 3) {
-        room = room.withNextRoundStartedBy(ANNA, now, BuzzForPointsRound::start);
-      }
     }
 
     assertThat(playedPoints)
@@ -140,40 +139,56 @@ class EveningPlanTest {
   }
 
   @Test
-  void beforeEveryRoundWithTheWheelItSpinsFiveSecondsThenTheGameIsRevealedForThree() {
+  void withTheWheelItSpinsFiveSecondsThenTheGameIsRevealedForThreeAndThenItsCardIsAccepted() {
     Room room = wheelEveningOf(3).startedBy(ANNA, START, 7, BuzzForPointsRound::start);
+    int landed = Match.orderOf(3, EveningOrder.WHEEL, 7).getFirst();
 
-    assertThat(room.phase()).isEqualTo(RoomPhase.ROUND);
+    assertThat(room.phase()).isEqualTo(RoomPhase.ROUND_BREAK);
     assertThat(room.isInLead()).isTrue();
     assertThat(room.leadSpins()).isTrue();
     assertThat(room.leadLandsAt()).contains(START.plus(Duration.ofSeconds(5)));
     assertThat(room.leadEndsAt()).contains(START.plus(Duration.ofSeconds(8)));
-    assertThat(room.allows(BEN, RoundAction.BUZZ)).isFalse();
     assertThat(room.wheelFields()).containsExactly(0, 1, 2);
 
     Room early = room.withLeadEndedIfDue(START.plusMillis(7_999)).room();
-    Room started = room.withLeadEndedIfDue(START.plusSeconds(8)).room();
+    Room card = room.withLeadEndedIfDue(START.plusSeconds(8)).room();
     assertThat(early.isInLead()).isTrue();
-    assertThat(started.isInLead()).isFalse();
-    assertThat(started.allows(BEN, RoundAction.BUZZ)).isTrue();
-    assertThat(started.wheelFields()).isEmpty();
+    assertThat(card.isInLead()).isFalse();
+    assertThat(card.isPaused()).isFalse();
+    assertThat(card.phase()).isEqualTo(RoomPhase.ROUND_BREAK);
+    assertThat(card.upcomingEntry()).contains(card.playlist().get(landed));
+    assertThat(card.wheelFields()).isEmpty();
+    assertThat(card.allows(BEN, RoundAction.BUZZ)).isFalse();
+
+    Room firstRound =
+        card.withReadyDeclaredBy(ANNA, START.plusSeconds(9), BuzzForPointsRound::start)
+            .withReadyDeclaredBy(BEN, START.plusSeconds(9), BuzzForPointsRound::start);
+    assertThat(firstRound.phase()).isEqualTo(RoomPhase.ROUND);
+    assertThat(firstRound.match().positionOf(0)).isEqualTo(landed);
+    assertThat(firstRound.allows(BEN, RoundAction.BUZZ)).isTrue();
   }
 
   @Test
-  void aPlayedEntryLeavesTheWheelAndWithOneLeftItIsOnlyRevealed() {
-    Room room = wheelEveningOf(2).startedBy(ANNA, START, 7, BuzzForPointsRound::start);
-    room = leadEnded(room);
-    Instant now = room.leadEndsAt().orElse(START.plusSeconds(8));
-    room = room.withRoundActionBy(ANNA, RoundAction.BUZZ, RoundInput.none(), now).room();
+  void whenARoundEndsTheWheelSpinsWithoutThePlayedEntryAndWithOneLeftItIsOnlyRevealed() {
+    Room room =
+        cardAccepted(
+            leadEnded(wheelEveningOf(3).startedBy(ANNA, START, 7, BuzzForPointsRound::start)));
+    Instant firstEnd = START.plusSeconds(20);
+    room = room.withRoundActionBy(ANNA, RoundAction.BUZZ, RoundInput.none(), firstEnd).room();
 
-    assertThat(room.phase()).isEqualTo(RoomPhase.ROUND_BREAK);
     int played = room.match().positionOf(0);
-    assertThat(room.wheelFields()).containsExactly(1 - played);
+    assertThat(room.phase()).isEqualTo(RoomPhase.ROUND_BREAK);
+    assertThat(room.isInLead()).isTrue();
+    assertThat(room.leadSpins()).isTrue();
+    assertThat(room.leadStartedAt()).contains(firstEnd);
+    assertThat(room.wheelFields()).hasSize(2).doesNotContain(played);
 
-    Room last = room.withNextRoundStartedBy(ANNA, now, BuzzForPointsRound::start);
+    room = cardAccepted(leadEnded(room));
+    Instant secondEnd = START.plusSeconds(60);
+    Room last = room.withRoundActionBy(ANNA, RoundAction.BUZZ, RoundInput.none(), secondEnd).room();
     assertThat(last.isInLead()).isTrue();
     assertThat(last.leadSpins()).isFalse();
-    assertThat(last.leadEndsAt()).contains(now.plusSeconds(3));
+    assertThat(last.leadEndsAt()).contains(secondEnd.plusSeconds(3));
   }
 
   @Test
@@ -195,7 +210,8 @@ class EveningPlanTest {
     Room room = lobbyWith(2).startedBy(ANNA, START, 7, BuzzForPointsRound::start);
 
     assertThat(room.isInLead()).isFalse();
-    assertThat(room.allows(BEN, RoundAction.BUZZ)).isTrue();
+    assertThat(room.isPaused()).isFalse();
+    assertThat(room.phase()).isEqualTo(RoomPhase.ROUND_BREAK);
   }
 
   @Test
@@ -223,6 +239,64 @@ class EveningPlanTest {
   }
 
   @Test
+  void withSurprisesTheNextGameIsRevealedOnlyAsTheWheelStopsAfterARoundAndStaysShownOnItsCard() {
+    Room room =
+        lobbyWith(3)
+            .withEveningOrderSetBy(ANNA, EveningOrder.WHEEL)
+            .withEveningPreviewSetBy(ANNA, EveningPreview.SURPRISE)
+            .startedBy(ANNA, START, 7, BuzzForPointsRound::start);
+    room = cardAccepted(leadEnded(room));
+    Instant end = START.plusSeconds(20);
+
+    Room spinning = room.withRoundActionBy(ANNA, RoundAction.BUZZ, RoundInput.none(), end).room();
+    int next = spinning.match().positionOf(1);
+    int last = spinning.match().positionOf(2);
+    Room card = leadEnded(spinning);
+
+    assertThat(spinning.isHiddenFrom(next, Optional.of(BEN), end.plusSeconds(4))).isTrue();
+    assertThat(spinning.isHiddenFrom(next, Optional.of(BEN), end.plusSeconds(5))).isFalse();
+    assertThat(card.phase()).isEqualTo(RoomPhase.ROUND_BREAK);
+    assertThat(card.upcomingEntry()).contains(card.playlist().get(next));
+    assertThat(card.isHiddenFrom(next, Optional.of(BEN), end.plusSeconds(8))).isFalse();
+    assertThat(card.isHiddenFrom(next, Optional.empty(), end.plusSeconds(8))).isFalse();
+    assertThat(card.isHiddenFrom(last, Optional.of(BEN), end.plusSeconds(8))).isTrue();
+  }
+
+  @Test
+  void aRoundSkippedByTheRoomAdminIsFollowedByTheLeadOfTheNextGame() {
+    Room round =
+        cardAccepted(
+            lobbyWith(2)
+                .withEveningPreviewSetBy(ANNA, EveningPreview.SURPRISE)
+                .startedBy(ANNA, START, 7, BuzzForPointsRound::start)
+                .withLeadEndedIfDue(START.plusSeconds(3))
+                .room());
+    Instant skippedAt = START.plusSeconds(20);
+
+    Room skipped = round.withRoundSkippedBy(ANNA, skippedAt);
+
+    assertThat(skipped.phase()).isEqualTo(RoomPhase.ROUND_BREAK);
+    assertThat(skipped.isInLead()).isTrue();
+    assertThat(skipped.leadEndsAt()).contains(skippedAt.plusSeconds(3));
+  }
+
+  @Test
+  void afterTheIntroEndsOrIsSkippedTheWheelSpinsBeforeTheCardOfTheFirstRound() {
+    Room inIntro = wheelEveningOf(3).startedBy(ANNA, START, 7, BuzzForPointsRound::start, true);
+    Instant end = inIntro.introEndsAt().orElseThrow();
+    Instant skippedAt = START.plusSeconds(2);
+
+    Room ended = inIntro.withIntroEndedIfDue(end).room();
+    Room skipped = inIntro.resumedBy(ANNA, skippedAt, BuzzForPointsRound::start).room();
+
+    assertThat(ended.leadSpins()).isTrue();
+    assertThat(ended.leadStartedAt()).contains(end);
+    assertThat(skipped.leadSpins()).isTrue();
+    assertThat(skipped.leadStartedAt()).contains(skippedAt);
+    assertThat(skipped.phase()).isEqualTo(RoomPhase.ROUND_BREAK);
+  }
+
+  @Test
   void aRestartDuringTheLeadWaitsForTheRoomAdminAndThenPlaysTheLandedRound() {
     Room spinning = wheelEveningOf(3).startedBy(ANNA, START, 7, BuzzForPointsRound::start);
     int landed = spinning.match().positionOf(0);
@@ -239,6 +313,12 @@ class EveningPlanTest {
             .room();
     assertThat(resumed.isPaused()).isFalse();
     assertThat(resumed.match().positionOf(0)).isEqualTo(landed);
+  }
+
+  private static Room cardAccepted(Room room) {
+    Instant now = room.leadEndsAt().orElse(START);
+    return room.withReadyDeclaredBy(ANNA, now, BuzzForPointsRound::start)
+        .withReadyDeclaredBy(BEN, now, BuzzForPointsRound::start);
   }
 
   private static Room leadEnded(Room room) {

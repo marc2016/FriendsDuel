@@ -48,13 +48,11 @@ class MatchTest {
   }
 
   private static Match startedMatch(long seed) {
-    return Match.start(
-        List.of(BuzzForPointsRound.entryOf(10)),
-        List.of(0),
-        TEAMS,
-        player -> true,
-        Instant.EPOCH,
-        seed,
-        BuzzForPointsRound::start);
+    return Match.start(TEAMS, Instant.EPOCH, seed, List.of(0))
+        .withNextRound(
+            BuzzForPointsRound.entryOf(10),
+            player -> true,
+            Instant.EPOCH,
+            BuzzForPointsRound::start);
   }
 }

@@ -46,6 +46,10 @@ class EstimationDuelRoundType implements RoundType<EstimationDuelSettings, Estim
   private static final RoundTypePresentation PRESENTATION =
       new RoundTypePresentation(
           "Gesucht ist eine Zahl, und alle schätzen gleichzeitig und geheim. Wer am nächsten dran ist, holt die Punkte für sein Team.",
+          List.of(
+              "Eine Frage mit einer Zahl als Antwort erscheint.",
+              "Alle tippen gleichzeitig und geheim ihre Schätzung.",
+              "Die nächste Schätzung holt die Punkte für ihr Team."),
           Lineup.EVERYONE,
           5);
 
@@ -251,6 +255,13 @@ class EstimationDuelRoundType implements RoundType<EstimationDuelSettings, Estim
   @Override
   public Optional<BotMove> botMove(EstimationDuel state, Nickname bot, BotLevel level) {
     return EstimationDuelBot.moveOf(state, bot, level);
+  }
+
+  @Override
+  public Optional<Instant> resultEndsAt(EstimationDuel state) {
+    return state.phase() instanceof Revealing revealing
+        ? Optional.of(revealing.timeLimit().end())
+        : Optional.empty();
   }
 
   @Override

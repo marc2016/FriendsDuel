@@ -3,6 +3,7 @@ import { PictureZoomPhoneView } from '@/rounds/pictureZoom/PictureZoomPhoneView'
 import { PictureZoomSettingsFields } from '@/rounds/pictureZoom/PictureZoomSettingsFields'
 import { PictureZoomSpectatorView } from '@/rounds/pictureZoom/PictureZoomSpectatorView'
 import type { AvatarCue, RoundEffect, RoundTypeBlocks } from '@/rounds/roundTypes'
+import { ExampleClip } from '@/rounds/pictureZoom/ExampleClip'
 
 const TEAMS: Team[] = ['RED', 'BLUE']
 
@@ -29,6 +30,8 @@ export const pictureZoom: RoundTypeBlocks = {
   SettingsFields: PictureZoomSettingsFields,
   PhoneView: PictureZoomPhoneView,
   SpectatorView: PictureZoomSpectatorView,
+  ExampleClip,
+  taskPanel: { camera: 'close' },
   answerField: { placeholder: 'Was ist das?', maxLength: 60 },
   avatarCues,
 }

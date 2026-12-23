@@ -8,7 +8,7 @@ export function Voters({ players, turn }: { players: WhoAmIPlayerView[]; turn: W
   return (
     <ul
       aria-label="Abstimmende"
-      className="flex flex-wrap justify-center gap-[1.6cqmin] font-display text-round-tile tracking-wide uppercase"
+      className="flex flex-wrap justify-center gap-[1.6cqmin] font-display text-round-tile tracking-wide uppercase wide-wall:sr-only"
     >
       {players
         .filter(({ nickname }) => nickname !== turn.player)

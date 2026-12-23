@@ -10,6 +10,7 @@ import {
   playersIn,
   playlistOf,
   scoreboardOf,
+  startEvening,
 } from './lobby'
 
 test.afterEach(closeOpenDevices)
@@ -45,7 +46,7 @@ test('an evening with one round of the survey board from the playlist to the res
     /Umfragebrett.*1 Frage · Ganzer Katalog/,
   ])
 
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
 
   for (const page of [anna, ben, screen]) {
     await expect(boardOn(page).getByRole('listitem')).toHaveCount(3)
@@ -86,7 +87,7 @@ test('an evening with one round of the survey board from the playlist to the res
   }
 })
 
-test('the phone shows the board in two columns and the buzzer large below it, above the team, within a 390 × 844 phone', async ({
+test('the phone shows the board in two columns and the buzzer large at the bottom, below the team, within a 390 × 844 phone', async ({
   browser,
 }) => {
   const viewport = { width: 390, height: 844 }
@@ -97,7 +98,7 @@ test('the phone shows the board in two columns and the buzzer large below it, ab
   await joinRoom(ben, 'Ben', 'Blau')
   await expect(playersIn(anna, 'Blau')).toHaveText(['Ben'])
   await addSurveyBoard(anna, { questions: 1, boardSize: 6, stealEnabled: false })
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
 
   // The board holds at most six answers; a few questions of the catalog have only five.
   const slots = boardOn(anna).getByRole('listitem')
@@ -116,5 +117,5 @@ test('the phone shows the board in two columns and the buzzer large below it, ab
   expect(buzzerBox.width).toBeGreaterThanOrEqual(200)
   expect(buzzerBox.y).toBeGreaterThan(topOfSecondColumn.y)
   const team = (await anna.getByText('Anna', { exact: true }).last().boundingBox())!
-  expect(team.y).toBeGreaterThan(buzzerBox.y + buzzerBox.height)
+  expect(team.y + team.height).toBeLessThan(buzzerBox.y)
 })

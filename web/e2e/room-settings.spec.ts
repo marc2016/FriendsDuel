@@ -13,6 +13,7 @@ import {
   playlistOf,
   roomCode,
   settingsMenuOf,
+  startEvening,
 } from './lobby'
 
 test.afterEach(closeOpenDevices)
@@ -31,9 +32,8 @@ test('the room admin changes the points of a test round in the section Spiele an
   await expect(playlistOf(ben).getByRole('listitem')).toHaveText([/Testrunde.*10 Punkte/])
 
   const round = await entrySettingsOf(anna, 0)
-  await expect(round).toContainText('1. Testrunde')
+  await expect(round).toContainText('Runde 1 von 1')
   await round.getByLabel('Punkte').fill('30')
-  await round.getByRole('button', { name: 'Runde 1 übernehmen' }).click()
 
   await expect(playlistOf(ben).getByRole('listitem')).toHaveText([/Testrunde.*30 Punkte/])
   await closeSettings(anna)
@@ -106,7 +106,7 @@ test('the room admin closes the room in the middle of a round, which ends the ev
   await joinRoom(ben, 'Ben', 'Blau')
   await expect(playersIn(anna, 'Blau')).toHaveText(['Ben'])
   await addTestRound(anna, 10)
-  await anna.getByRole('button', { name: 'Abend starten' }).click()
+  await startEvening(anna)
   await expect(ben.getByRole('button', { name: 'Buzzer' })).toBeVisible()
   // The lobby has a settings menu too: open it only once the round shows on Anna's phone as well.
   await expect(anna.getByRole('region', { name: 'Runde' })).toBeVisible()

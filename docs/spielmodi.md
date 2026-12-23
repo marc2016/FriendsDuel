@@ -19,10 +19,16 @@ Beide Modi sind dasselbe Spiel im selben Raum. Ein Hauptbildschirm kommt dazu, w
 
 ## Beispiele
 
-| Spiel                      | Hauptbildschirm                           | Handy                                                                                  |
-| -------------------------- | ----------------------------------------- | -------------------------------------------------------------------------------------- |
-| Umfragebrett (Fragenduell) | Frage, Brett, Punktestand, wer am Zug ist | Buzzer und Feld zum Eintippen der Antwort                                              |
-| Filmplakate                | das Plakat, Punktestand, Restzeit         | Buzzer und Feld zum Eintippen des Filmtitels                                           |
-| Tower Defense (#4)         | alle Spielfelder nebeneinander            | das eigene Spielfeld, um zu sehen, wo man baut, und die Knöpfe zum Bauen und Angreifen |
+| Spiel                      | Hauptbildschirm                                                 | Handy                                                                                  |
+| -------------------------- | --------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Umfragebrett (Fragenduell) | Frage, Brett, Punktestand, wer am Zug ist                       | Buzzer und Feld zum Eintippen der Antwort                                              |
+| Filmplakate                | das Plakat, Punktestand, Restzeit                               | Buzzer und Feld zum Eintippen des Filmtitels                                           |
+| Tower Defense (#4)         | alle Spielfelder nebeneinander                                  | das eigene Spielfeld, um zu sehen, wo man baut, und die Knöpfe zum Bauen und Angreifen |
+| Tipp-Rennen (#105)         | alle Bahnen mit den Figuren der Spieler                         | der große Knopf „TIPP!“, die eigene Tippzahl, der Platz und alle Bahnen klein          |
+| Heiße Kartoffel (#106)     | alle Figuren in einer Reihe, die Kartoffel im Flug und der Puff | der Tippknopf zum Abkühlen und je Gegner ein Wurfknopf, die Reihe klein                |
+| Stapelturm (#107)          | beide Türme groß mit pendelnden Steinen, wer am Zug ist         | der eigene Turm groß, der andere klein und der Knopf „Fallen lassen“                   |
+| Farbfolge (#108)           | die vier Felder groß mit Leuchten und Ton                       | die vier Felder als Knöpfe zum Nachtippen, auf Wunsch mit Mitleuchten                  |
+| Blind-Stoppuhr (#109)      | Ziel, Countdown und Uhr groß, danach die Rangliste              | Ziel, Uhr und der große STOPP-Knopf, danach die Rangliste                              |
+| Pixel-Schlangen (#110)     | das Feld groß, die Spieler nach Länge                           | das Steuerkreuz, die eigene Farbe und Länge und das ganze Feld klein                   |
 
 Lässt sich ein Modus für ein Spiel nicht sinnvoll umsetzen, steht im Proposal, welcher fehlt und warum.

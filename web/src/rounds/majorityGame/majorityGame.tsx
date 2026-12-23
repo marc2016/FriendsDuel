@@ -1,8 +1,14 @@
-import type { MajorityGameEffectUnion, MajorityGameSettings, Team } from '@/generated/messages'
-import type { AvatarCue, RoundEffect, RoundTypeBlocks } from '@/rounds/roundTypes'
+import type {
+  MajorityGameEffectUnion,
+  MajorityGameSettings,
+  MajorityGameView,
+  Team,
+} from '@/generated/messages'
+import type { AvatarCue, RoundEffect, RoundTypeBlocks, TaskPanel } from '@/rounds/roundTypes'
 import { MajorityGamePhoneView } from '@/rounds/majorityGame/MajorityGamePhoneView'
 import { MajorityGameSettingsFields } from '@/rounds/majorityGame/MajorityGameSettingsFields'
 import { MajorityGameSpectatorView } from '@/rounds/majorityGame/MajorityGameSpectatorView'
+import { ExampleClip } from '@/rounds/majorityGame/ExampleClip'
 
 function summary({ questions, pack, packName, secondsToAnswer, points }: MajorityGameSettings) {
   const count = questions === 1 ? '1 Frage' : `${questions} Fragen`
@@ -21,11 +27,27 @@ function avatarCues(effect: RoundEffect): AvatarCue[] {
     .map(([team]) => ({ mood: 'sad', team }))
 }
 
+const taskPanel: TaskPanel = {
+  progress: (content) => {
+    const { questionNumber, questionCount } = content as MajorityGameView
+    return questionCount === 0 ? undefined : `Frage ${questionNumber} von ${questionCount}`
+  },
+  finished: (content) => {
+    const { reveal, players, answered } = content as MajorityGameView
+    return reveal
+      ? null
+      : Object.fromEntries(players.map(({ nickname }) => [nickname, answered.includes(nickname)]))
+  },
+}
+
 export const majorityGame: RoundTypeBlocks = {
   summary: (settings) => summary(settings as MajorityGameSettings),
   SettingsFields: MajorityGameSettingsFields,
   PhoneView: MajorityGamePhoneView,
   answerField: { placeholder: 'Deine Antwort', maxLength: 40 },
+  taskPanel,
+  camera: 'wide',
   SpectatorView: MajorityGameSpectatorView,
+  ExampleClip,
   avatarCues,
 }

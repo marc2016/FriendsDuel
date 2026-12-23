@@ -37,7 +37,7 @@ class EstimationDuelRestartAcceptanceTest {
       ben.joinRoom(code, "Ben", "RED");
       carla.joinRoom(code, "Carla", "BLUE");
       anna.addPlaylistEntry("estimationDuel", TWO_QUESTIONS);
-      anna.startEvening();
+      anna.startEveningPastTheCard();
       ben.nextMessageOfType("roundStarted");
       anna.actInRound("ANSWER", "1", null);
       ben.actInRound("ANSWER", "1", null);

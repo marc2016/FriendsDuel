@@ -111,7 +111,7 @@ class PosterRoundKeyRemovedAcceptanceTest {
       int apiRequests = apiRequests();
       int imageRequests = TMDB.imageRequests().size();
 
-      anna.startEvening();
+      anna.startEveningPastTheCard();
 
       for (var device : new BrowserConnection[] {anna, ben, screen}) {
         assertThat(contentOfRoundIn(device.nextViewOfARound()).get("phase").asString())
@@ -140,7 +140,7 @@ class PosterRoundKeyRemovedAcceptanceTest {
       anna.addPlaylistEntry("posterRound", FIVE_POSTERS_WITHOUT_HELP);
       siteAdmin.signInAsSiteAdmin(SECRET);
       int preloadedImages = TMDB.imageRequests().size() + 5;
-      anna.startEvening();
+      anna.startEveningPastTheCard();
       await().until(() -> TMDB.imageRequests().size() == preloadedImages);
       int points = solvedBy(anna, revealing(anna, 1, 0));
       time.advanceBy(RESOLUTION);

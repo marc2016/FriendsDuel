@@ -3,6 +3,7 @@ import type { AvatarCue, RoundEffect, RoundTypeBlocks } from '@/rounds/roundType
 import { TowerDefensePhoneView } from '@/rounds/towerDefense/TowerDefensePhoneView'
 import { TowerDefenseSettingsFields } from '@/rounds/towerDefense/TowerDefenseSettingsFields'
 import { TowerDefenseSpectatorView } from '@/rounds/towerDefense/TowerDefenseSpectatorView'
+import { ExampleClip } from '@/rounds/towerDefense/ExampleClip'
 
 const TEAMS: Team[] = ['RED', 'BLUE']
 
@@ -30,5 +31,7 @@ export const towerDefense: RoundTypeBlocks = {
   SettingsFields: TowerDefenseSettingsFields,
   PhoneView: TowerDefensePhoneView,
   SpectatorView: TowerDefenseSpectatorView,
+  ExampleClip,
+  taskPanel: { camera: 'close' },
   avatarCues,
 }

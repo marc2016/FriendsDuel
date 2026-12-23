@@ -248,7 +248,7 @@ class ExtendedRoundContractAcceptanceTest {
       skipViews(1, anna, ben);
       anna.addPlaylistEntry("recordingRound", settingsWithWakeUpAfter(0));
       skipViews(1, anna, ben, cleo);
-      anna.startEvening();
+      anna.startEveningPastTheCard();
       for (var device : new BrowserConnection[] {anna, ben, cleo}) {
         device.nextMessageOfType("roundStarted");
       }
@@ -275,7 +275,7 @@ class ExtendedRoundContractAcceptanceTest {
     anna.nextView();
     anna.addPlaylistEntry("recordingRound", settings);
     skipViews(1, anna, ben);
-    anna.startEvening();
+    anna.startEveningPastTheCard();
     anna.nextMessageOfType("roundStarted");
     ben.nextMessageOfType("roundStarted");
   }

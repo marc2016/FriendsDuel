@@ -1,5 +1,11 @@
-import type { EstimationDuelEffectUnion, EstimationDuelSettings, Team } from '@/generated/messages'
-import type { AvatarCue, RoundEffect, RoundTypeBlocks } from '@/rounds/roundTypes'
+import type {
+  EstimationDuelEffectUnion,
+  EstimationDuelSettings,
+  EstimationDuelView,
+  Team,
+} from '@/generated/messages'
+import type { AvatarCue, RoundEffect, RoundTypeBlocks, TaskPanel } from '@/rounds/roundTypes'
+import { ExampleClip } from '@/rounds/estimationDuel/ExampleClip'
 import { EstimationDuelPhoneView } from '@/rounds/estimationDuel/EstimationDuelPhoneView'
 import { EstimationDuelSettingsFields } from '@/rounds/estimationDuel/EstimationDuelSettingsFields'
 import { EstimationDuelSpectatorView } from '@/rounds/estimationDuel/EstimationDuelSpectatorView'
@@ -32,11 +38,28 @@ function avatarCues(effect: RoundEffect): AvatarCue[] {
   }))
 }
 
+const taskPanel: TaskPanel = {
+  progress: (content) => {
+    const { questionNumber, questionCount } = content as EstimationDuelView
+    return questionCount === 0 ? undefined : `Frage ${questionNumber} von ${questionCount}`
+  },
+  unit: (content) => (content as EstimationDuelView).unit ?? undefined,
+  finished: (content) => {
+    const { reveal, players, estimated } = content as EstimationDuelView
+    return reveal
+      ? null
+      : Object.fromEntries(players.map(({ nickname }) => [nickname, estimated.includes(nickname)]))
+  },
+}
+
 export const estimationDuel: RoundTypeBlocks = {
   summary: (settings) => summary(settings as EstimationDuelSettings),
   SettingsFields: EstimationDuelSettingsFields,
   PhoneView: EstimationDuelPhoneView,
   answerField: { placeholder: 'Deine Schätzung', maxLength: 13, kind: 'number' },
+  taskPanel,
+  camera: 'wide',
   SpectatorView: EstimationDuelSpectatorView,
+  ExampleClip,
   avatarCues,
 }

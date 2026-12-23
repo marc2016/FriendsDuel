@@ -106,7 +106,7 @@ class MajorityGameAcceptanceTest {
       assertThat(settings.get("packName").asString()).isEqualTo("Essen, Trinken & Feiern");
       assertThat(settings.get("secondsToAnswer").asInt()).isEqualTo(45);
       assertThat(settings.get("points").asInt()).isEqualTo(20);
-      anna.startEvening();
+      anna.startEveningPastTheCard();
       JsonNode firstQuestion = anna.nextViewOfARound();
       assertThat(remainingTimeIn(firstQuestion)).isEqualTo(Duration.ofSeconds(45));
       List<JsonNode> reveals = revealsOfQuestionsAnsweredAlike(firstQuestion, anna, ben);
@@ -200,7 +200,7 @@ class MajorityGameAcceptanceTest {
                         == 60);
         assertThat(changed.get("playlist").get(0).get("settings").get("pack").asString())
             .isEqualTo("alltag");
-        anna.startEvening();
+        anna.startEveningPastTheCard();
         List<JsonNode> reveals =
             revealsOfQuestionsAnsweredAlike(anna.nextViewOfARound(), anna, ben);
         assertThat(reveals)
@@ -352,7 +352,7 @@ class MajorityGameAcceptanceTest {
     dirk.joinRoom(code, "Dirk", "BLUE");
     anna.addPlaylistEntry("majorityGame", settings);
     anna.setMultiplier(0, multiplier);
-    anna.startEvening();
+    anna.startEveningPastTheCard();
     for (var device : new BrowserConnection[] {anna, ben, emil, carla, dirk}) {
       device.nextMessageOfType("roundStarted");
     }
@@ -423,7 +423,7 @@ class MajorityGameAcceptanceTest {
           .param("planned", PLANNED_QUESTIONS)
           .update();
       try {
-        emil.startEvening();
+        emil.startEveningPastTheCard();
         String questionText = contentIn(anna.nextViewOfARound()).get("question").asString();
         List<JsonNode> asked = plannedQuestions();
         JsonNode current =
@@ -490,7 +490,7 @@ class MajorityGameAcceptanceTest {
       viewWhere(anna, view -> !view.get("playlist").isEmpty());
       jdbc.sql("UPDATE majority_questions SET enabled = false").update();
       try {
-        anna.startEvening();
+        anna.startEveningPastTheCard();
 
         JsonNode result = anna.nextViewIn("RESULT");
         assertThat(RoomViews.pointsOf(result, "RED")).isZero();

@@ -136,7 +136,7 @@ class PosterRoundHelpAcceptanceTest {
     ben.joinRoom(code, "Ben", "BLUE");
     screen.watchRoom(code);
     anna.addPlaylistEntry("posterRound", ONE_WESTERN_WITH_HELP_FROM_SECOND_TWENTY);
-    anna.startEvening();
+    anna.startEveningPastTheCard();
     anna.nextViewOfARound();
   }
 

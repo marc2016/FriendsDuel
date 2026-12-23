@@ -118,6 +118,22 @@ describe('RoundBreakPage', () => {
     expect(upcoming).toHaveTextContent('40 Punkte')
   })
 
+  it('shows the standings after a game: both teams on platforms, the next game and the button to accept it', () => {
+    renderRoundBreak({ standings: true })
+
+    const platforms = screen.getAllByTestId('platform')
+    expect(platforms.map((platform) => platform.style.getPropertyValue('--rise'))).toEqual([
+      '0',
+      '1',
+    ])
+    expect(screen.getByRole('region', { name: 'Als Nächstes' })).toHaveTextContent(
+      /Runde 2 von 3.*Testrunde/,
+    )
+    expect(screen.queryByRole('list', { name: 'So geht’s' })).toBeNull()
+    expect(screen.getByTestId('standings-host')).toHaveTextContent('Blau zieht davon!')
+    expect(screen.getByRole('button', { name: 'Annehmen' })).toBeInTheDocument()
+  })
+
   it('announces the first round before any round has been played', () => {
     renderRoundBreak({
       room: withMatch({

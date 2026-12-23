@@ -235,7 +235,8 @@ function PodiumSeat({
 }: PodiumSeatProps) {
   const entered = usePlayerEntered(player.nickname)
   const mood = useAvatarMood(player.nickname, team, outcome)
-  const cheers = withLamp && !outcome && mood === 'happy'
+  // After a tie nobody jumps for joy, although nobody looks sad either.
+  const cheers = withLamp && mood === 'happy' && outcome !== 'tie'
   return (
     <li
       style={{ '--avatar-bob-delay': `${-place * BOB_STEP_SECONDS}s` } as CSSProperties}

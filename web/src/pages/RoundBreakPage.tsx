@@ -9,6 +9,7 @@ import { RoundSkippedNotice } from '@/components/RoundSkippedNotice'
 import { RoomSettingsMenu, type SettingsControls } from '@/components/settings/RoomSettingsMenu'
 import { OwnTeams } from '@/components/stage/OwnTeams'
 import { SpeakingHost } from '@/components/stage/SpeakingHost'
+import { Standings } from '@/components/stage/Standings'
 import { Stage } from '@/components/Stage'
 import { Button } from '@/components/ui/button'
 import type { RoomView } from '@/generated/messages'
@@ -19,6 +20,8 @@ import { nameOfRoundType } from '@/rounds/roundTypes'
 
 type RoundBreakPageProps = {
   room: RoomView
+  /** Shows the points of both teams instead of the announcement, right after a game. */
+  standings?: boolean
   onAccept: () => void
   onStartNextRound: () => void
   interventions: InterventionControls
@@ -29,6 +32,7 @@ type RoundBreakPageProps = {
 
 export function RoundBreakPage({
   room,
+  standings = false,
   onAccept,
   onStartNextRound,
   interventions,
@@ -69,12 +73,14 @@ export function RoundBreakPage({
     <Stage backdrop={<StudioBackdrop room={room} calm shot="game" />}>
       <main
         data-testid="own-studio"
-        className="own-studio mx-auto flex min-h-[calc(100dvh-var(--footer-height,0px))] w-full max-w-md flex-col gap-3 px-4 py-3 md:max-w-7xl md:px-8 md:py-4"
+        className="own-studio mx-auto flex min-h-[calc(100dvh-var(--footer-height,0px))] w-full max-w-md flex-col gap-3 px-4 py-3 md:max-w-7xl md:gap-2 md:px-8 md:py-4"
       >
         {match.roundSkipped && <RoundSkippedNotice />}
         {match.pause && <PauseNotice pause={match.pause} teams={room.teams} />}
         {problem && !self.admin && <Problem>{problem}</Problem>}
-        {announced ? (
+        {standings ? (
+          <Standings room={room} corner={accountField} />
+        ) : announced ? (
           <AnnouncementCard room={room} announced={announced} corner={accountField} />
         ) : (
           <section
@@ -86,23 +92,25 @@ export function RoundBreakPage({
             {accountField && <div className="programme-corner">{accountField}</div>}
           </section>
         )}
-        <OwnTeams
-          room={room}
-          finished={readinessIn(room)}
-          host={
-            <SpeakingHost
-              testId="host-announcement"
-              says={
-                announced
-                  ? announcementSentence(
-                      announced.number,
-                      nameOfRoundType(room.roundTypes, announced.roundType),
-                    )
-                  : 'Was kommt wohl als Nächstes?'
-              }
-            />
-          }
-        />
+        {!standings && (
+          <OwnTeams
+            room={room}
+            finished={readinessIn(room)}
+            host={
+              <SpeakingHost
+                testId="host-announcement"
+                says={
+                  announced
+                    ? announcementSentence(
+                        announced.number,
+                        nameOfRoundType(room.roundTypes, announced.roundType),
+                      )
+                    : 'Was kommt wohl als Nächstes?'
+                }
+              />
+            }
+          />
+        )}
       </main>
       <FooterBar
         start={

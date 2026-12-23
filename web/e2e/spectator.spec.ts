@@ -61,6 +61,9 @@ function readyLampsOn(page: Page) {
   return page.getByRole('img', { name: 'ist fertig' })
 }
 
+/** The lamps at the desks come with the announcement, after the standings of six seconds. */
+const AFTER_THE_STANDINGS = { timeout: 15_000 }
+
 function soundUnlockBandOf(page: Page) {
   return page.getByText('Ton an – einmal klicken oder tippen')
 }
@@ -139,15 +142,16 @@ test('on a 1920 × 1080 screen the lobby, a test round and the result fit withou
   await ben.getByRole('button', { name: 'Buzzer' }).click()
   await expect(screen.getByRole('heading', { name: 'Blau gewinnt' })).toBeVisible()
   await expect(scoreboardOf(screen)).toHaveText(/Rot\s*0.*Blau\s*30/)
-  await expectAllInViewWithoutScrolling(screen, 'Punktestand', 'Ergebnis', 'Raum-Code')
+  await expectAllInViewWithoutScrolling(screen, 'Team Rot', 'Team Blau', 'Ergebnis', 'Raum-Code')
   await expect(screen.getByRole('region', { name: 'Ergebnis' })).not.toContainText('zuerst')
   await expect(figureIn(screen, 'Blau', 'Ben')).toHaveAttribute('data-mood', 'happy')
   await expect(figureIn(screen, 'Rot', 'Anna')).toHaveAttribute('data-mood', 'sad')
   const podiumOfRed = (await screen.getByRole('region', { name: 'Team Rot' }).boundingBox())!
   const podiumOfBlue = (await screen.getByRole('region', { name: 'Team Blau' }).boundingBox())!
   const result = (await screen.getByRole('region', { name: 'Ergebnis' }).boundingBox())!
-  expect(podiumOfRed.x + podiumOfRed.width).toBeLessThanOrEqual(result.x)
-  expect(result.x + result.width).toBeLessThanOrEqual(podiumOfBlue.x)
+  // The winners stand in the middle below the wall, the other team on its own side.
+  expect(podiumOfRed.x + podiumOfRed.width).toBeLessThanOrEqual(podiumOfBlue.x)
+  expect(result.y + result.height).toBeLessThanOrEqual(podiumOfBlue.y)
   // Confetti falls over the text for four seconds after the result.
   await expect(screen.getByTestId('confetti')).toBeHidden({ timeout: 6_000 })
   await expectTextContrastOfAtLeast4_5(screen)
@@ -338,6 +342,8 @@ test('the hint of a score correction on a 1920 × 1080 television sits at the to
 test('two screens follow an evening of two phones, and a screen that lost its connection is back on the current state by itself', async ({
   browser,
 }) => {
+  // The standings between the two games add six seconds to the evening.
+  test.slow()
   const anna = await phone(browser)
   const ben = await phone(browser)
   const screen = await (await device(browser, TELEVISION)).newPage()
@@ -370,7 +376,7 @@ test('two screens follow an evening of two phones, and a screen that lost its co
     await expect(scoreboardOf(page)).toHaveText(/Rot\s*0.*Blau\s*30/)
   }
   await anna.getByRole('button', { name: 'Annehmen' }).click()
-  await expect(readyLampsOn(screen)).toHaveCount(1)
+  await expect(readyLampsOn(screen)).toHaveCount(1, AFTER_THE_STANDINGS)
   await ben.getByRole('button', { name: 'Annehmen' }).click()
   for (const page of [screen, secondScreen]) {
     await expect(page.getByText('Runde 2 von 2', { exact: true })).toBeVisible()
@@ -758,6 +764,8 @@ async function expectTeamPlatesUnderTheFigures(
 test('the television stands a plate in the team colour with team name and score under the figures of each team in a round and the result, and in the pause at the desks below the next game', async ({
   browser,
 }) => {
+  // The standings between the two games add six seconds to the evening.
+  test.slow()
   const anna = await phone(browser)
   const ben = await phone(browser)
   const screen = await (await device(browser, TELEVISION)).newPage()
@@ -781,7 +789,11 @@ test('the television stands a plate in the team colour with team name and score 
   ] as const) {
     const desk = screen.getByRole('region', { name: `Team ${team}`, exact: true })
     await expect(desk.getByTestId('podium-score')).toContainText(`${points}`)
-    await expect(desk.getByTestId('done-lamp')).toHaveAttribute('data-done', 'false')
+    await expect(desk.getByTestId('done-lamp')).toHaveAttribute(
+      'data-done',
+      'false',
+      AFTER_THE_STANDINGS,
+    )
   }
   await expect(screen.getByTestId('look-backdrop')).toHaveAttribute('data-shot', 'game')
 

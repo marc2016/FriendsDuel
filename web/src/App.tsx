@@ -24,6 +24,7 @@ import { LeaderboardPage } from '@/pages/LeaderboardPage'
 import { LobbyPage } from '@/pages/LobbyPage'
 import { MatchPage } from '@/pages/MatchPage'
 import { ProfilePage } from '@/pages/ProfilePage'
+import { useStandings } from '@/connection/useStandings'
 import { ResultPage } from '@/pages/ResultPage'
 import { RoundBreakPage } from '@/pages/RoundBreakPage'
 import { SiteAdminPage } from '@/pages/SiteAdminPage'
@@ -170,6 +171,7 @@ function PlayerAndSpectatorScreens({
     watch,
   } = connection
   const phase = room?.phase
+  const standings = useStandings(room ?? undefined)
 
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -211,7 +213,11 @@ function PlayerAndSpectatorScreens({
           <ShowMomentsContext value={showMoments}>
             <PreviousScoresContext value={previousScores}>
               {watchedCode ? (
-                <SpectatorPage room={room} serverClockOffset={serverClockOffset} />
+                <SpectatorPage
+                  room={room}
+                  serverClockOffset={serverClockOffset}
+                  standings={standings}
+                />
               ) : (
                 <>
                   {room.phase === 'LOBBY' && (
@@ -248,6 +254,7 @@ function PlayerAndSpectatorScreens({
                   {room.phase === 'ROUND_BREAK' && (
                     <RoundBreakPage
                       room={room}
+                      standings={standings}
                       onAccept={() => send({ type: 'acceptAnnouncement' })}
                       onStartNextRound={() => send({ type: 'startNextRound' })}
                       interventions={interventions}

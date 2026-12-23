@@ -2795,15 +2795,38 @@
   }
 }
 
+/* The QR code with the invitation link; its white margin belongs to the code. A code of a usual
+   address is 37 modules wide with its margin, so that on a plain screen widths of a multiple of
+   37px give every module the same whole number of pixels. */
+.invitation-qr-code {
+  width: 148px;
+  height: auto;
+  flex-shrink: 0;
+  aspect-ratio: 1;
+}
+
 .room-invitation {
   display: flex;
-  flex-direction: column;
   align-items: center;
+  justify-content: center;
+  gap: 1rem;
   border: 4px solid var(--gold);
   background: var(--display);
-  padding: 0.5rem 1rem;
+  padding: 0.5rem;
   text-align: center;
   line-height: 1.1;
+}
+
+.room-invitation .invitation-qr-code {
+  width: 8rem;
+}
+
+.room-invitation dl {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
 }
 
 .room-invitation dt {
@@ -2818,12 +2841,18 @@
 }
 
 .footer-bar .room-invitation {
-  flex-direction: row-reverse;
-  gap: 1rem;
   border: 0;
   background: none;
   padding: 0;
-  text-align: right;
+  text-align: left;
+}
+
+.footer-bar .room-invitation .invitation-qr-code {
+  width: 111px;
+}
+
+.footer-bar .room-invitation dl {
+  align-items: flex-start;
 }
 
 .footer-bar .room-invitation dt {
@@ -3168,6 +3197,10 @@ button:is(.vote-choice, .vote-back):focus-visible {
   font-size: max(0.875rem, var(--studio-pixel) * 4.8);
 }
 
+.invitation-sign .invitation-qr-code {
+  width: 185px;
+}
+
 .code-plates {
   display: flex;
   gap: 0.15em;
@@ -3178,6 +3211,33 @@ button:is(.vote-choice, .vote-back):focus-visible {
   max-width: 100%;
   font-size: min(100cqw / 15, 1.75rem);
   overflow-wrap: anywhere;
+}
+
+/* Between a phone and the wide picture height is short: the QR code stands beside code and address. */
+@media (width >= theme(--breakpoint-md)) and (width < 100rem) {
+  .invitation-sign {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    justify-items: center;
+  }
+
+  .invitation-sign .join-steps {
+    grid-column: 1 / -1;
+  }
+
+  .invitation-sign .invitation-qr-code {
+    grid-row: span 2;
+  }
+
+  .invitation-sign .code-plates {
+    align-self: end;
+    font-size: min((100cqw - 185px - 0.75rem) / 7.4, 5rem);
+  }
+
+  .invitation-sign .invitation-address {
+    align-self: start;
+    font-size: min((100cqw - 185px - 0.75rem) / 15, 1.75rem);
+  }
 }
 
 .studio-lobby .programme-wall {
@@ -3241,6 +3301,10 @@ button:is(.vote-choice, .vote-back):focus-visible {
     top: 0;
     right: 0;
     width: 20%;
+  }
+
+  .invitation-sign .invitation-qr-code {
+    width: round(down, 75cqw, 37px);
   }
 
   .studio-lobby .join-steps {

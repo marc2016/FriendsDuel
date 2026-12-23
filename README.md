@@ -31,17 +31,17 @@ Beides ist dasselbe Spiel im selben Raum, man kann es also auch mischen.
 
 ## So läuft ein Abend
 
-**1. Raum eröffnen.** Spitzname eingeben, Figur bauen, Team wählen, „Raum eröffnen“. Die anderen öffnen den Einladungslink oder tippen den Raum-Code ein.
+**1. Raum eröffnen.** Spitzname eingeben, Figur bauen, Team wählen, „Raum eröffnen“. Die anderen scannen den QR-Code, öffnen den Einladungslink oder tippen den Raum-Code ein.
 
 <p>
   <img src="docs/screenshots/phone-start.png" alt="Startseite auf dem Handy: Raum-Code suchen, Spitzname, Figur und Team wählen, Raum eröffnen" width="250">
   <img src="docs/screenshots/phone-figur.png" alt="Baukasten für die Figur: Stufe, Hautfarbe, Frisur oder Kopfbedeckung, Haarfarbe" width="250">
-  <img src="docs/screenshots/phone-lobby.png" alt="Lobby auf dem Handy mit beiden Teams und der Playlist" width="250">
+  <img src="docs/screenshots/phone-lobby.png" alt="Lobby auf dem Handy mit Playlist, QR-Code und beiden Teams" width="250">
 </p>
 
 **2. Lobby und Playlist.** Der Fernseher zeigt groß den Raum-Code. Der Raum-Admin stellt in den Einstellungen die Playlist zusammen und passt jede Runde an.
 
-![Lobby auf dem Fernseher: Raum-Code groß in der Mitte, Team Rot links, Team Blau rechts](docs/screenshots/tv-lobby.png)
+![Lobby auf dem Fernseher: QR-Code und Raum-Code oben rechts, Team Rot links, Team Blau rechts](docs/screenshots/tv-lobby.png)
 
 <p>
   <img src="docs/screenshots/phone-playlist.png" alt="Einstellungen, Abschnitt Playlist mit fünf Runden" width="250">

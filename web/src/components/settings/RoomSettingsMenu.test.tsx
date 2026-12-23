@@ -82,7 +82,7 @@ describe('RoomSettingsMenu', () => {
     ).toEqual(['Raum', 'Playlist', 'Spiele', 'Spieler', 'Punkte'])
   })
 
-  it('shows the code of the room and its invitation link in the section Raum', async () => {
+  it('shows the code of the room and its invitation link, also as a QR code, in the section Raum', async () => {
     const user = userEvent.setup()
     renderMenu()
 
@@ -91,6 +91,9 @@ describe('RoomSettingsMenu', () => {
     const section = screen.getByRole('tabpanel', { name: 'Raum' })
     expect(section).toHaveTextContent('K7QM')
     expect(section).toHaveTextContent(`${window.location.origin}/r/K7QM`)
+    expect(
+      within(section).getByRole('img', { name: 'QR-Code mit dem Einladungslink' }),
+    ).toBeInTheDocument()
   })
 
   it('shows in the open section why the server rejected an action', async () => {

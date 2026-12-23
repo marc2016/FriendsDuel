@@ -1,4 +1,5 @@
 import { announcedIn } from '@/components/AnnouncementCard'
+import { InvitationQrCode } from '@/components/InvitationQrCode'
 import { NextUp } from '@/components/NextUp'
 import { Logo } from '@/components/Logo'
 import { PauseNotice } from '@/components/PauseNotice'
@@ -130,7 +131,7 @@ function SpectatorLobby({ room }: { room: RoomView }) {
   )
 }
 
-const JOIN_STEPS = ['Handy zücken', 'Seite öffnen', 'Code eingeben']
+const JOIN_STEPS = ['Handy zücken', 'QR-Code scannen', 'Team wählen']
 
 // Screen readers hear the code as one word; the plates show it character by character. Every
 // plate and number is a little taller than its glyph box, or contrast audits cannot measure it.
@@ -150,6 +151,7 @@ function StepsAndCodeOnPlates({ code }: { code: string }) {
           </li>
         ))}
       </ol>
+      <InvitationQrCode code={code} />
       <p className="code-plates">
         <span className="sr-only">{code}</span>
         {[...code].map((character, place) => (

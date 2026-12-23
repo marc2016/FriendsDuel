@@ -697,7 +697,7 @@ function renderLobbyOfH9X4KIn(look: LookId) {
 }
 
 describe('SpectatorPage lobby', () => {
-  it('stands every character of the room code H9X4K on a plate of its own below the steps to join and above the address, and gives screen readers the code as one word', () => {
+  it('stands every character of the room code H9X4K on a plate of its own below the steps to join and above the address, with the QR code between steps and plates, and gives screen readers the code as one word', () => {
     const invitation = renderLobbyOfH9X4KIn('pixel')
 
     const plates = within(invitation).getAllByTestId('code-plate')
@@ -709,11 +709,16 @@ describe('SpectatorPage lobby', () => {
     const steps = within(within(invitation).getByRole('list', { name: 'So geht’s' }))
       .getAllByRole('listitem')
       .map((step) => step.textContent)
-    expect(steps).toEqual(['1Handy zücken', '2Seite öffnen', '3Code eingeben'])
+    expect(steps).toEqual(['1Handy zücken', '2QR-Code scannen', '3Team wählen'])
     const address = within(invitation).getByText('http://localhost:3000/r/H9X4K')
     expect(within(invitation).getByRole('list').compareDocumentPosition(plates[0])).toBe(
       Node.DOCUMENT_POSITION_FOLLOWING,
     )
+    const qrCode = within(invitation).getByRole('img', { name: 'QR-Code mit dem Einladungslink' })
+    expect(within(invitation).getByRole('list').compareDocumentPosition(qrCode)).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING,
+    )
+    expect(qrCode.compareDocumentPosition(plates[0])).toBe(Node.DOCUMENT_POSITION_FOLLOWING)
     expect(plates[4].compareDocumentPosition(address)).toBe(Node.DOCUMENT_POSITION_FOLLOWING)
   })
 })

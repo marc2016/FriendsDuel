@@ -2,7 +2,7 @@ import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { ComponentProps } from 'react'
 import type { RoomView } from '@/generated/messages'
-import { ANY_AVATAR, ignoredSettingsControls } from '@/test/rooms'
+import { ADMIN_CHOOSES, ANY_AVATAR, ignoredSettingsControls } from '@/test/rooms'
 import { LobbyPage } from './LobbyPage'
 import { coloursOf } from '@/test/figureColours'
 
@@ -16,6 +16,8 @@ const room: RoomView = {
   order: 'FIXED' as const,
   preview: 'SHOWN' as const,
   advance: 'AUTOMATIC' as const,
+  choice: ADMIN_CHOOSES,
+  vote: null,
   match: null,
   playlist: [],
   roundTypes: [],

@@ -142,6 +142,8 @@ class EveningsTest {
         room.look(),
         room.order(),
         room.preview(),
+        null,
+        null,
         null);
   }
 }

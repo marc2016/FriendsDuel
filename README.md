@@ -16,7 +16,7 @@ Alles auf einen Blick, mit Video: [marc2016.github.io/FriendsDuel](https://marc2
 - **Bots als Gegner:** Zu zweit, bei ungleichen Teams oder zum Ausprobieren holt der Raum-Admin Bots dazu, leicht, mittel oder schwer. Sie spielen Umfragebrett, Filmplakate, Schätzduell und Mehrheit gewinnt mit und zählen in keiner Bestenliste.
 - **Eigene Figuren:** Jeder baut sich eine Pixel-Figur, die im Spiel für ihr Team auf der Bühne steht.
 - **Großer Einzug:** Vor der ersten Runde fährt jede Figur in einer Limousine vor und läuft über den roten Teppich in die Show, während Fotografen blitzen.
-- **Zwei Looks:** Pixel ist Retro-Arcade mit Synthwave-Sonne und Pixel-Schrift; Trickfilm sieht aus wie ein 3D-Animationsfilm, mit sonnigem Tal, weichen, glänzenden Formen, runden Figuren wie aus Vinyl und runder Schrift. Der Raum-Admin wählt den Look im Raum-Menü, alle Bildschirme folgen sofort.
+- **Zwei Looks:** Pixel ist Retro-Arcade mit Synthwave-Sonne und Pixel-Schrift; Trickfilm sieht aus wie ein 3D-Animationsfilm, mit sonnigem Tal, weichen, glänzenden Formen, runden Figuren wie aus Vinyl und runder Schrift, bis hin zum Einzug mit Limousine und rotem Teppich. Der Raum-Admin wählt den Look im Raum-Menü, alle Bildschirme folgen sofort.
 - **Ton auf dem Fernseher:** Buzzer, Rundenstart, Punkte und eine Fanfare zum Sieg.
 - **Nichts geht verloren:** Wer die Verbindung verliert, kehrt auf seinen Platz zurück. Auch nach einem Neustart des Servers geht der Abend dort weiter, wo er stand.
 - **Konten und Bestenliste:** Gäste spielen ohne Konto. Wer will, registriert sich und bekommt gezählte Abende, Siegquote und einen Platz in der Bestenliste.

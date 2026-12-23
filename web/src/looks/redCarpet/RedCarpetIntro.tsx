@@ -4,8 +4,10 @@ import { waitingForTheRoomAdmin } from '@/components/PauseNotice'
 import type { PauseView, ShowAdvance, TeamView, Waved } from '@/generated/messages'
 import { GreetingScene } from '@/looks/host/GreetingScene'
 import { greetingAt, greetingHasBegun, isWaving } from '@/looks/host/greetingTimeline'
+import { useLook } from '@/looks/lookContext'
 import { arrivalsIn, introDurationMillis, introMomentAt } from './introTimeline'
 import { RedCarpetScene } from './RedCarpetScene'
+import { SOFT_INTRO_BACKGROUND, SoftRedCarpetScene } from './SoftRedCarpetScene'
 
 const FRAME_MILLIS = 40
 
@@ -92,6 +94,8 @@ function GreetingPart({
 }
 
 function RedCarpetPart({ since, serverNow, teams, onSkip }: PartProps & { since: number }) {
+  const soft = useLook() === 'animated'
+  const Scene = soft ? SoftRedCarpetScene : RedCarpetScene
   const arrivals = useMemo(() => arrivalsIn(teams), [teams])
   // Until the greeting begins or the server ends the pause, the last frame stays.
   const elapsed = Math.min(serverNow - since, introDurationMillis(arrivals.length) - 1)
@@ -110,8 +114,9 @@ function RedCarpetPart({ since, serverNow, teams, onSkip }: PartProps & { since:
       data-testid="red-carpet-intro"
       data-part={moment.part}
       className="fixed inset-0 z-50 flex items-center justify-center bg-[#0b0418]"
+      style={soft ? { backgroundColor: SOFT_INTRO_BACKGROUND } : undefined}
     >
-      <RedCarpetScene
+      <Scene
         moment={moment}
         elapsed={elapsed}
         arrivals={arrivals}

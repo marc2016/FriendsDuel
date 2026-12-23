@@ -3,46 +3,46 @@ import { useMemo, type ReactNode } from 'react'
 import type { AvatarMood } from '@/avatar/AvatarFigure'
 import { GRID_HEIGHT, GRID_WIDTH } from '@/avatar/pixel/grid'
 import { pixelFigure } from '@/avatar/pixel/pixelFigure'
-import type { Arrival, IntroMoment } from './introTimeline'
+import {
+  BUILDING_TOP,
+  CARPET_FLOOR,
+  CARPET_START,
+  DOOR_X,
+  DRIVE_IN,
+  FLASH_MILLIS,
+  GO_IN,
+  NAME_TAG,
+  PHOTOGRAPHER_XS,
+  SCENE_HEIGHT,
+  SCENE_WIDTH,
+  STEP_OUT,
+  WALK,
+  WAVE,
+  activeFlash,
+  between,
+  easeOut,
+  limousineDoorOpen,
+  limousineDriving,
+  limousineX,
+  progress,
+  starRising,
+  starX,
+} from './choreography'
 import { CREST_COLOURS, CREST_ROWS } from './crest'
+import type { Arrival, IntroMoment } from './introTimeline'
 import { INTRO_CLOSING_MILLIS } from './introTimeline'
 
 // The scene is a picture of 400 × 225 pixels, scaled up without smoothing: the night street in
 // front of the show building, its red carpet between velvet ropes and the photographers behind
-// them. Every position follows from the time alone, so every screen shows the same frame.
-export const SCENE_WIDTH = 400
-export const SCENE_HEIGHT = 225
+// them. Where everything stands comes from the choreography, rounded to whole pixels.
 
 const FONT = "'Pixel Arcade', monospace"
-const CARPET_FLOOR = 178
-const CARPET_START = 96
-const DOOR_X = 330
-const LIMO_STOP = 10
-const FIGURE_OUT_X = 98
-
-// Within one arrival of four seconds.
-const DRIVE_IN = [0, 1_100] as const
-const STEP_OUT = [1_100, 1_500] as const
-const DRIVE_OFF = [1_700, 2_700] as const
-const WALK = [1_500, 3_400] as const
-const GO_IN = [3_400, 3_900] as const
-const NAME_TAG = [1_300, 3_500] as const
-const WAVE = [2_500, 3_000] as const
-const FLASH_MILLIS = 140
-const ARRIVAL_FLASHES = [1_750, 2_000, 2_300, 2_550, 2_800, 3_050, 3_300]
-const OPENING_FLASHES: [number, number][] = [
-  [900, 1],
-  [1_300, 3],
-  [1_700, 0],
-  [2_000, 2],
-  [2_400, 1],
-]
 
 const PHOTOGRAPHERS = [
-  { x: 140, coat: '#3f6e8c', hair: '#2b1a12', hat: false },
-  { x: 186, coat: '#7c4f9e', hair: '#d9a441', hat: true },
-  { x: 232, coat: '#4f7d4a', hair: '#1b1b1b', hat: false },
-  { x: 290, coat: '#9e5b3a', hair: '#6b3a1f', hat: true },
+  { x: PHOTOGRAPHER_XS[0], coat: '#3f6e8c', hair: '#2b1a12', hat: false },
+  { x: PHOTOGRAPHER_XS[1], coat: '#7c4f9e', hair: '#d9a441', hat: true },
+  { x: PHOTOGRAPHER_XS[2], coat: '#4f7d4a', hair: '#1b1b1b', hat: false },
+  { x: PHOTOGRAPHER_XS[3], coat: '#9e5b3a', hair: '#6b3a1f', hat: true },
 ]
 
 type SceneProps = {
@@ -55,7 +55,7 @@ type SceneProps = {
 export function RedCarpetScene({ moment, elapsed, arrivals, flashesLightTheScreen }: SceneProps) {
   const arrival = moment.part === 'arrival' ? arrivals[moment.index] : undefined
   const t = moment.at
-  const flash = activeFlash(moment, arrival ? figureX(t) : undefined)
+  const flash = activeFlash(moment, figureX)
 
   return (
     <svg
@@ -75,7 +75,7 @@ export function RedCarpetScene({ moment, elapsed, arrivals, flashesLightTheScree
       <Ropes />
       {arrival && <ArrivingStar arrival={arrival} t={t} />}
       <Street />
-      {arrival && <Limousine x={limoX(t)} doorOpen={between(t, STEP_OUT[0], DRIVE_OFF[0])} t={t} />}
+      {arrival && <Limousine x={limoX(t)} doorOpen={limousineDoorOpen(t)} t={t} />}
       {arrival && <LowerThird arrival={arrival} t={t} />}
       {moment.part === 'opening' && <OpeningTitle t={t} />}
       {moment.part === 'closing' && <ClosingTitle t={t} />}
@@ -102,53 +102,12 @@ export function RedCarpetScene({ moment, elapsed, arrivals, flashesLightTheScree
 
 // ---- time helpers -------------------------------------------------------------------------------
 
-function progress(t: number, from: number, to: number) {
-  return Math.min(1, Math.max(0, (t - from) / (to - from)))
-}
-
-function between(t: number, from: number, to: number) {
-  return t >= from && t < to
-}
-
-const easeOut = (p: number) => 1 - (1 - p) ** 3
-const easeIn = (p: number) => p ** 3
-
 // Pixel art moves in whole pixels and fades in a few hard steps.
 const px = (value: number) => Math.round(value)
 const stepped = (p: number, steps: number) => Math.round(p * steps) / steps
 
-function limoX(t: number) {
-  if (t < DRIVE_OFF[0]) {
-    return px(-170 + (LIMO_STOP + 170) * easeOut(progress(t, ...DRIVE_IN)))
-  }
-  return px(LIMO_STOP + (SCENE_WIDTH + 20 - LIMO_STOP) * easeIn(progress(t, ...DRIVE_OFF)))
-}
-
-function figureX(t: number) {
-  return px(FIGURE_OUT_X + (DOOR_X - FIGURE_OUT_X) * progress(t, ...WALK))
-}
-
-function activeFlash(moment: IntroMoment, starX: number | undefined) {
-  const flashes: [number, number][] =
-    moment.part === 'opening'
-      ? OPENING_FLASHES
-      : moment.part === 'arrival' && starX !== undefined
-        ? ARRIVAL_FLASHES.map((at) => [at, nearestPhotographer(figureX(at))])
-        : []
-  const hit = flashes.find(([at]) => between(moment.at, at, at + FLASH_MILLIS))
-  return hit && { by: hit[1], since: moment.at - hit[0] }
-}
-
-function nearestPhotographer(x: number) {
-  const centre = x + GRID_WIDTH / 2
-  let nearest = 0
-  PHOTOGRAPHERS.forEach((photographer, index) => {
-    if (Math.abs(photographer.x + 5 - centre) < Math.abs(PHOTOGRAPHERS[nearest].x + 5 - centre)) {
-      nearest = index
-    }
-  })
-  return nearest
-}
+const limoX = (t: number) => px(limousineX(t))
+const figureX = (t: number) => px(starX(t))
 
 // ---- pieces of the scene ------------------------------------------------------------------------
 
@@ -283,7 +242,6 @@ const CREST_RUNS = CREST_ROWS.flatMap((row, y) => {
   return runs
 })
 const CREST_WIDTH = CREST_ROWS[0].length
-const BUILDING_TOP = 20
 
 // The crest of FriendsDuel hangs big on the front of the building, above a small marquee.
 function Crest({ left, top }: { left: number; top: number }) {
@@ -439,7 +397,7 @@ function ArrivingStar({ arrival, t }: { arrival: Arrival; t: number }) {
     return null
   }
   const x = figureX(t)
-  const rising = px(18 * (1 - easeOut(progress(t, ...STEP_OUT))))
+  const rising = px(starRising(t))
   const walking = between(t, ...WALK)
   const bob = walking && Math.floor(t / 150) % 2 === 1 ? -1 : 0
   const y = CARPET_FLOOR - GRID_HEIGHT + rising + bob
@@ -507,7 +465,7 @@ function Limousine({ x, doorOpen, t }: { x: number; doorOpen: boolean; t: number
   if (x >= SCENE_WIDTH || x <= -160) {
     return null
   }
-  const driving = !between(t, DRIVE_IN[1], DRIVE_OFF[0])
+  const driving = limousineDriving(t)
   const turning = driving && Math.floor(t / 90) % 2 === 0
   return (
     <g data-testid="limousine" transform={`translate(${x} 0)`}>

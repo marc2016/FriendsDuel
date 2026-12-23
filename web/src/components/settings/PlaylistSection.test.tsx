@@ -2,7 +2,7 @@ import { createEvent, fireEvent, render, screen, within } from '@testing-library
 import userEvent from '@testing-library/user-event'
 import type { ComponentProps } from 'react'
 import type { RoomView } from '@/generated/messages'
-import { ANY_AVATAR } from '@/test/rooms'
+import { ADMIN_CHOOSES, ANY_AVATAR } from '@/test/rooms'
 import { PlaylistSection } from './PlaylistSection'
 
 vi.mock('@/rounds/roundTypes', async (importOriginal) => {
@@ -41,6 +41,8 @@ const lobbyWithPlaylist: RoomView = {
   order: 'FIXED' as const,
   preview: 'SHOWN' as const,
   advance: 'AUTOMATIC' as const,
+  choice: ADMIN_CHOOSES,
+  vote: null,
   match: null,
   roundTypes: [
     {
@@ -394,6 +396,8 @@ describe('PlaylistSection', () => {
         phase: 'ROUND_BREAK',
         preview: 'SURPRISE',
         advance: 'AUTOMATIC',
+        choice: ADMIN_CHOOSES,
+        vote: null,
         playlist: [{ roundType: null, settings: null, multiplier: 3, hidden: true }],
       },
     )
@@ -462,6 +466,7 @@ function sectionWith(
         onSetPlaylistEntrySettings: vi.fn(),
         onSetEveningOrder: vi.fn(),
         onSetEveningPreview: vi.fn(),
+        onSetGameChoice: vi.fn(),
         ...controls,
       }}
     />

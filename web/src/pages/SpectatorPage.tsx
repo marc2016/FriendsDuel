@@ -7,6 +7,7 @@ import { RoundSpectatorView } from '@/components/RoundSpectatorView'
 import { BroadcastBar, SpectatorStage } from '@/components/stage/SpectatorStage'
 import { BreakScene } from '@/components/stage/BreakScene'
 import { StudioLobby } from '@/components/stage/StudioLobby'
+import { StudioVote } from '@/components/vote/StudioVote'
 import { StudioWall } from '@/components/stage/StudioWall'
 import { Stage } from '@/components/Stage'
 import { Button } from '@/components/ui/button'
@@ -51,6 +52,8 @@ export function SpectatorPage({
       >
         {room.phase === 'LOBBY' ? (
           <SpectatorLobby room={room} />
+        ) : room.phase === 'VOTE' ? (
+          <StudioVote room={room} serverClockOffset={serverClockOffset} />
         ) : (
           <SpectatorStage room={room} standings={standings}>
             <PlaySoundContext value={sound.play}>

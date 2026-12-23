@@ -2,7 +2,13 @@ import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { ComponentProps } from 'react'
 import type { MatchView, RoomView } from '@/generated/messages'
-import { ANY_AVATAR, ignoredInterventions, ignoredSettingsControls, seenBy } from '@/test/rooms'
+import {
+  ADMIN_CHOOSES,
+  ANY_AVATAR,
+  ignoredInterventions,
+  ignoredSettingsControls,
+  seenBy,
+} from '@/test/rooms'
 import { RoundBreakPage } from './RoundBreakPage'
 
 const roomInRoundBreak: RoomView = {
@@ -15,6 +21,8 @@ const roomInRoundBreak: RoomView = {
   order: 'FIXED' as const,
   preview: 'SHOWN' as const,
   advance: 'AUTOMATIC' as const,
+  choice: ADMIN_CHOOSES,
+  vote: null,
   playlist: [
     { roundType: 'testRound', settings: { points: 10 }, multiplier: 1, hidden: false },
     { roundType: 'testRound', settings: { points: 40 }, multiplier: 1, hidden: false },

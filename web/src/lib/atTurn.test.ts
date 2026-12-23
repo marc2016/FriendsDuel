@@ -1,3 +1,4 @@
+import { ADMIN_CHOOSES } from '@/test/rooms'
 import type { MatchView, RoomView, RoundView } from '@/generated/messages'
 import { spotlitIn } from './atTurn'
 
@@ -12,6 +13,8 @@ function roomInRound(round: Partial<RoundView> = {}, match: Partial<MatchView> =
     order: 'FIXED' as const,
     preview: 'SHOWN' as const,
     advance: 'AUTOMATIC' as const,
+    choice: ADMIN_CHOOSES,
+    vote: null,
     playlist: [],
     roundTypes: [],
     teams: [],

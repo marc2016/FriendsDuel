@@ -31,6 +31,7 @@ import { useStandings } from '@/connection/useStandings'
 import { ResultPage } from '@/pages/ResultPage'
 import { RoundBreakPage } from '@/pages/RoundBreakPage'
 import { SiteAdminPage } from '@/pages/SiteAdminPage'
+import { VotePage } from '@/pages/VotePage'
 import { SpectatorPage, SpectatorWaitingPage } from '@/pages/SpectatorPage'
 
 export function App() {
@@ -195,6 +196,7 @@ function PlayerAndSpectatorScreens({
         send({ type: 'addPlaylistEntry', roundType, settings: null, position: position ?? null }),
       onSetEveningOrder: (order) => send({ type: 'setEveningOrder', order }),
       onSetEveningPreview: (preview) => send({ type: 'setEveningPreview', preview }),
+      onSetGameChoice: (choice) => send({ type: 'setGameChoice', choice }),
       onRemovePlaylistEntry: (position) => send({ type: 'removePlaylistEntry', position }),
       onMovePlaylistEntry: (from, to) => send({ type: 'movePlaylistEntry', from, to }),
       onSetMultiplier: (position, multiplier) =>
@@ -236,6 +238,18 @@ function PlayerAndSpectatorScreens({
                         onStartMatch={() => send({ type: 'startMatch' })}
                         settingsControls={settingsControls}
                         accountField={accountField}
+                      />
+                    )}
+                    {pageRoom.phase === 'VOTE' && (
+                      <VotePage
+                        room={pageRoom}
+                        serverClockOffset={serverClockOffset}
+                        onVote={(games, done) => send({ type: 'castVotes', games, done })}
+                        onCloseVote={() => send({ type: 'closeVote' })}
+                        onCancelVote={() => send({ type: 'cancelVote' })}
+                        onStartMatch={() => send({ type: 'startMatch' })}
+                        accountField={accountField}
+                        problem={problem}
                       />
                     )}
                     {pageRoom.phase === 'ROUND' && (

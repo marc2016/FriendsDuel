@@ -9,7 +9,7 @@ import type { RoomView } from '@/generated/messages'
 import { LookOfTheScreen } from '@/looks/LookOfTheScreen'
 import type { LookId } from '@/looks/looks'
 import { installFakeAudioContext, namesOf } from '@/test/FakeAudioContext'
-import { ANY_AVATAR } from '@/test/rooms'
+import { ADMIN_CHOOSES, ANY_AVATAR } from '@/test/rooms'
 import { SpectatorPage, SpectatorWaitingPage } from './SpectatorPage'
 
 const lobbySeenByAScreen: RoomView = {
@@ -22,6 +22,8 @@ const lobbySeenByAScreen: RoomView = {
   order: 'FIXED' as const,
   preview: 'SHOWN' as const,
   advance: 'AUTOMATIC' as const,
+  choice: ADMIN_CHOOSES,
+  vote: null,
   playlist: [],
   roundTypes: [
     {

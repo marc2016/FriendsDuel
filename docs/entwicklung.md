@@ -160,3 +160,12 @@ Das Skript endet mit Code 0 und „OpenSpec-Issues: alles verknüpft“, mit Cod
 ## Screenshots im README
 
 Die Bilder im README liegen in `docs/screenshots/`. Bei lokal laufendem Server ohne Testrunde und laufender Oberfläche spielt `node scripts/readme-screenshots.cjs <ordner>` einen Abend mit vier Handys und einem Fernseher durch, legt dabei zwei Konten an und nimmt alle Bilder neu auf.
+
+## Produkt-Webseite
+
+Die Webseite auf <https://marc2016.github.io/FriendsDuel/> liegt in `website/`. `npm ci` in `web/` und danach `node website/build.mjs` baut sie nach `website/dist`; anschauen etwa mit `python3 -m http.server -d website/dist`. Der Workflow `.github/workflows/website.yml` baut sie in jedem Pull Request, der sie oder `web/` ändert, und veröffentlicht sie von `main` aus auf GitHub Pages (Repository-Einstellungen → Pages → Source: „GitHub Actions“).
+
+- Cover, Logo, Schrift und das Bild vom roten Teppich kommen beim Bauen aus `web/`.
+- Ein neues Spiel braucht eine Zeile in `website/games.mjs`, sonst bricht der Bau ab.
+- Steht in `website/config.mjs` eine Adresse, zeigt die Seite den Knopf „Jetzt spielen“.
+- Video, Untertitel und Standbilder liegen in `website/assets/`.

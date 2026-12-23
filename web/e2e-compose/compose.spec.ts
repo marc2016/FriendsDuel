@@ -62,7 +62,7 @@ test('two browsers play an evening over the one address, and the room survives a
 
   for (const page of [anna, ben]) {
     await expect(page.getByText('Das Spiel ist angehalten.')).toBeVisible({ timeout: 60_000 })
-    await expect(page.getByText('Runde 1 von 1', { exact: true })).toBeVisible()
+    await expect(page.getByTestId('break-strip')).toContainText('Runde 1 von 1')
   }
   await anna.getByRole('button', { name: 'Fortsetzen' }).click()
   await ben.getByRole('button', { name: 'Buzzer' }).click()
@@ -85,7 +85,7 @@ test('a round running when the server container restarts keeps the remaining tim
   compose('restart', 'server')
 
   await expect(anna.getByText('Das Spiel ist angehalten.')).toBeVisible({ timeout: 60_000 })
-  await expect(anna.getByRole('timer', { name: 'Restzeit' })).toHaveText(/^1[0-5] s$/)
+  await expect(anna.getByTestId('break-strip')).toHaveText(/noch 1[0-5] s$/)
 })
 
 test('after failed sign-ins through the web container only the device that caused them is locked', async ({
@@ -114,10 +114,11 @@ test('after a restart of only the web container the phones are back in the same 
 
   compose('restart', 'web')
 
-  await expect(async () => {
-    await anna.getByRole('button', { name: 'Fortsetzen' }).click({ timeout: 1_000 })
-    await expect(ben.getByText('Das Spiel ist angehalten.')).toBeHidden({ timeout: 1_000 })
-  }).toPass({ timeout: 60_000 })
+  // Whoever is back first sees which team is still missing.
+  for (const page of [anna, ben]) {
+    await expect(page.getByText(/^Das Spiel ist angehalten/)).toBeVisible({ timeout: 60_000 })
+  }
+  await anna.getByRole('button', { name: 'Fortsetzen' }).click()
   for (const page of [anna, ben]) {
     await expect(page.getByText('Runde 1 von 1', { exact: true })).toBeVisible()
     await expect(scoreboardOf(page)).toHaveText(/Rot\s*0.*Blau\s*0/)

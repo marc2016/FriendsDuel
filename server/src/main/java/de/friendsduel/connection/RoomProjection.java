@@ -273,7 +273,8 @@ final class RoomProjection {
                 room.greetings().stream()
                     .map(greeting ->
                         new GreetingView(greeting.nickname().value(), greeting.sentence()))
-                    .toList())
+                    .toList(),
+                room.breakEndsAt().map(Instant::toEpochMilli).orElse(null))
             : null,
         match.roundSkipped(),
         match.tallies().stream().map(tally -> roundTallyView(room, tally)).toList(),

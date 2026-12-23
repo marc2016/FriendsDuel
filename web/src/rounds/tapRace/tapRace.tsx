@@ -23,5 +23,6 @@ export const tapRace: RoundTypeBlocks = {
   PhoneView: TapRacePhoneView,
   SpectatorView: TapRaceSpectatorView,
   ExampleClip,
+  taskPanel: { camera: 'close' },
   avatarCues,
 }

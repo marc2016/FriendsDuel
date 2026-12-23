@@ -15,10 +15,23 @@ export function PlayersStillIn({
   return (
     <section
       aria-label="Noch dabei"
-      className={cn('panel p-3', large && 'min-h-0 flex-1 p-[1.5cqmin]')}
+      className={cn('panel p-3 md:py-1', large && 'min-h-0 flex-1 p-[1.5cqmin]')}
     >
-      <p className={cn('font-display', large ? 'text-round-label' : 'text-sm')}>Noch dabei</p>
-      <ul className={cn('flex flex-col gap-1', large && 'text-round-detail')}>
+      <p
+        className={cn(
+          'font-display',
+          !large && 'md:hidden',
+          large ? 'text-round-label' : 'text-sm',
+        )}
+      >
+        Noch dabei
+      </p>
+      <ul
+        className={cn(
+          'flex flex-col gap-1',
+          large ? 'text-round-detail' : 'md:flex-row md:flex-wrap md:justify-center md:gap-x-6',
+        )}
+      >
         {[...stillIn, ...out].map((player) => (
           <li
             key={player.nickname}

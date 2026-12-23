@@ -1,3 +1,5 @@
+import { InBar } from '@/components/InBar'
+import { fieldSize } from '@/rounds/fieldSize'
 import type { PixelSnakesView } from '@/generated/messages'
 import { snakeColour } from '@/looks/pixelSnakesPalette'
 import { DirectionPad } from '@/rounds/pixelSnakes/DirectionPad'
@@ -27,7 +29,7 @@ export function PixelSnakesPhoneView({ content, allowedActions, act }: PhoneView
           <span aria-live="polite">Länge {own.length}</span>
         </p>
       )}
-      <div className="relative">
+      <div className="studio-field relative" style={fieldSize(view.width / view.height, 3.5)}>
         <SnakeField view={view} own={view.me} />
         {view.phase === 'countdown' && (
           <p
@@ -51,9 +53,11 @@ export function PixelSnakesPhoneView({ content, allowedActions, act }: PhoneView
       {view.result ? (
         <PixelSnakesResult result={view.result} />
       ) : (
-        <DirectionPad enabled={enabled} act={act} heading={heading} />
+        <InBar>
+          <DirectionPad enabled={enabled} act={act} heading={heading} />
+        </InBar>
       )}
-      <p className="text-center text-sm text-muted-foreground">{COUCH_HINT}</p>
+      <p className="text-center text-sm text-muted-foreground md:hidden">{COUCH_HINT}</p>
     </div>
   )
 }

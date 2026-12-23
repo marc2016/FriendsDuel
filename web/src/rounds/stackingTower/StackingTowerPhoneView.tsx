@@ -1,3 +1,4 @@
+import { InBar } from '@/components/InBar'
 import type { StackingTowerView } from '@/generated/messages'
 import { cn } from '@/lib/utils'
 import type { PhoneViewProps } from '@/rounds/roundTypes'
@@ -46,13 +47,15 @@ export function StackingTowerPhoneView({
         </div>
       </div>
       {atTurn && own.swing && (
-        <DropButton
-          key={own.swing.number}
-          number={own.swing.number}
-          enabled={mayDrop && ownSwing.swinging}
-          durationAt={ownSwing.durationAt}
-          act={act}
-        />
+        <InBar>
+          <DropButton
+            key={own.swing.number}
+            number={own.swing.number}
+            enabled={mayDrop && ownSwing.swinging}
+            durationAt={ownSwing.durationAt}
+            act={act}
+          />
+        </InBar>
       )}
     </div>
   )

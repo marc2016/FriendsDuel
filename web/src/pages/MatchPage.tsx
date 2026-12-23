@@ -17,6 +17,7 @@ import { TaskPanelMain } from '@/components/TaskPanelMain'
 import { LitPanel } from '@/components/LitPanel'
 import { TeamPodium } from '@/components/stage/TeamPodium'
 import { useRoundStarted } from '@/connection/entrances'
+import { ControlsSlot } from '@/components/InBar'
 import { NO_CONNECTION } from '@/connection/socket'
 import type { RoomView, RoundAction } from '@/generated/messages'
 import { spotlitIn, whoIsAtTurn } from '@/lib/atTurn'
@@ -58,6 +59,7 @@ export function MatchPage({
   const ownTeam = ownTeamIn(room)
   const viewerIsAdmin = viewerIn(room).admin
   const mayAnswer = round.allowedActions.includes('ANSWER')
+  const [controlsSlot, setControlsSlot] = useState<HTMLElement | null>(null)
   const [sender, setSender] = useState<Sender>()
   const placeOfProblem = placeOf(sender, problem, round.allowedActions, viewerIsAdmin)
   const problemAt = (place: Place) => (placeOfProblem === place ? problem : undefined)
@@ -124,7 +126,20 @@ export function MatchPage({
       />
     </section>
   )
-  const taskInput = taskBuzzer || taskField
+  const ownControls = taskPanel?.camera === 'close' && (
+    <section
+      ref={setControlsSlot}
+      aria-label="Steuerung"
+      className={wide ? 'studio-bar-controls' : 'studio-controls'}
+      data-beside-buttons={viewerIsAdmin || undefined}
+    />
+  )
+  const taskInput = (taskBuzzer || taskField || ownControls) && (
+    <>
+      {taskBuzzer || taskField}
+      {ownControls}
+    </>
+  )
   const Choices = wide ? taskPanel?.Choices : undefined
   const choices = Choices && (
     <Choices
@@ -171,13 +186,15 @@ export function MatchPage({
           spotlit={taskPanel.finished ? undefined : spotlitIn(room)}
           input={!wide && taskInput}
         >
-          <RoundPhoneView
-            round={round}
-            act={actInRoundView}
-            problem={sentFromBar ? undefined : problemAt('roundView')}
-            serverClockOffset={serverClockOffset}
-            teams={room.teams}
-          />
+          <ControlsSlot value={controlsSlot}>
+            <RoundPhoneView
+              round={round}
+              act={actInRoundView}
+              problem={sentFromBar ? undefined : problemAt('roundView')}
+              serverClockOffset={serverClockOffset}
+              teams={room.teams}
+            />
+          </ControlsSlot>
         </TaskPanelMain>
         {footer}
       </Stage>

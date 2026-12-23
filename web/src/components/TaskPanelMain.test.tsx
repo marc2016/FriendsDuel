@@ -3,6 +3,7 @@ import type { ComponentProps } from 'react'
 import type { EstimationDuelView, PlayerView, RoomView } from '@/generated/messages'
 import { MatchPage } from '@/pages/MatchPage'
 import { HAMBURG, HAMBURG_REVEALED } from '@/rounds/estimationDuel/fixtures'
+import { snakesView } from '@/rounds/pixelSnakes/fixtures'
 import { ANY_AVATAR, ignoredInterventions, ignoredSettingsControls } from '@/test/rooms'
 
 const player = (nickname: string): PlayerView => ({
@@ -144,5 +145,53 @@ describe('the game page of a round with a task panel', () => {
 
     const input = within(screen.getByRole('region', { name: 'Eingabe' }))
     expect(input.getByText('Die Zahl ist zu groß.')).toBeVisible()
+  })
+
+  describe('around a playing field', () => {
+    function snakesRoom() {
+      const room = roomWith(HAMBURG)
+      const round = room.match!.round!
+      return {
+        ...room,
+        match: {
+          ...room.match!,
+          round: {
+            ...round,
+            roundType: 'pixelSnakes',
+            everyoneAtTurn: true,
+            allowedActions: ['SUGGEST' as const],
+            content: snakesView({ me: 'Anna' }),
+          },
+        },
+      }
+    }
+
+    it('shows both teams with their points on a large screen and the controls in the bar', () => {
+      vi.stubGlobal('matchMedia', () => ({
+        matches: true,
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+      }))
+      renderMatch(HAMBURG, { room: snakesRoom() })
+      vi.unstubAllGlobals()
+
+      expect(screen.getByRole('region', { name: 'Team Rot' })).toBeVisible()
+      expect(screen.getByRole('region', { name: 'Team Blau' })).toBeVisible()
+      expect(screen.getByRole('group', { name: 'Rot 10' })).toBeVisible()
+      const wall = within(screen.getByRole('region', { name: 'Runde' }))
+      expect(wall.getByTestId('snake-field')).toBeVisible()
+      expect(wall.queryByRole('group', { name: 'Steuerkreuz' })).toBeNull()
+      const bar = within(screen.getByTestId('footer-bar'))
+      expect(bar.getByRole('group', { name: 'Steuerkreuz' })).toBeVisible()
+    })
+
+    it('shows on a phone the points and the controls below the wall, without figures', () => {
+      renderMatch(HAMBURG, { room: snakesRoom() })
+
+      expect(screen.getByRole('group', { name: 'Blau 0' })).toBeVisible()
+      expect(screen.queryByRole('region', { name: 'Team Rot' })).toBeNull()
+      const controls = within(screen.getByRole('region', { name: 'Steuerung' }))
+      expect(controls.getByRole('button', { name: 'Hoch' })).toBeVisible()
+    })
   })
 })

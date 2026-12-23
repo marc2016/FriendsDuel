@@ -1,5 +1,7 @@
+import { InBar } from '@/components/InBar'
 import { useState } from 'react'
 import type { TapRaceView } from '@/generated/messages'
+import { OnTheWall } from '@/rounds/OnTheWall'
 import type { PhoneViewProps } from '@/rounds/roundTypes'
 import { Lanes } from '@/rounds/tapRace/Lanes'
 import { TapButton } from '@/rounds/tapRace/TapButton'
@@ -19,9 +21,11 @@ export function TapRacePhoneView({ content, allowedActions, act }: PhoneViewProp
   const shown = Math.min(legEnd, confirmed + (enabled ? pending : 0))
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="relative flex flex-col gap-3">
       <p className="text-sm text-muted-foreground uppercase">{heatLine(view)}</p>
-      <Lanes view={view} size="small" ownTaps={enabled ? shown : undefined} />
+      <OnTheWall rest={6}>
+        {(size) => <Lanes view={view} size={size} ownTaps={enabled ? shown : undefined} />}
+      </OnTheWall>
       {own && (
         <p className="flex justify-between font-display text-2xl" aria-live="polite">
           <span>
@@ -33,7 +37,7 @@ export function TapRacePhoneView({ content, allowedActions, act }: PhoneViewProp
       {view.phase === 'countdown' && (
         <p
           aria-live="assertive"
-          className="flex aspect-square w-full max-w-72 items-center justify-center self-center font-display text-8xl text-gold"
+          className="flex aspect-square w-full max-w-72 md:absolute md:inset-0 md:m-auto items-center justify-center self-center font-display text-8xl text-gold"
         >
           {view.countdown}
         </p>
@@ -47,7 +51,7 @@ export function TapRacePhoneView({ content, allowedActions, act }: PhoneViewProp
         <p className="panel p-3 text-center">{waitingLine(view, own.runner, own.nextRunner)}</p>
       )}
       {view.phase === 'running' && !own?.finished && (
-        <>
+        <InBar>
           <TapButton
             enabled={enabled}
             act={act}
@@ -55,10 +59,10 @@ export function TapRacePhoneView({ content, allowedActions, act }: PhoneViewProp
             confirmed={confirmed}
             legEnd={legEnd}
           />
-          <p className="text-center text-sm text-muted-foreground">
+          <p className="text-center text-sm text-muted-foreground md:hidden">
             Mit beiden Daumen abwechselnd geht's am schnellsten
           </p>
-        </>
+        </InBar>
       )}
       {(view.phase === 'heatResult' || view.phase === 'finalResult' || view.phase === 'over') && (
         <HeatBoard view={view} />

@@ -1,9 +1,11 @@
+import { InBar } from '@/components/InBar'
 import { useEffect, useRef, type KeyboardEvent, type PointerEvent } from 'react'
 import { useLatestShowMoment } from '@/connection/showMoments'
 import { AvatarFigure } from '@/avatar/AvatarFigure'
 import { useRoomPlayer } from '@/connection/roomPlayers'
 import type { HotPotatoEffectUnion, HotPotatoPlayer, HotPotatoView } from '@/generated/messages'
 import { Button } from '@/components/ui/button'
+import { OnTheWall } from '@/rounds/OnTheWall'
 import type { Act, PhoneViewProps } from '@/rounds/roundTypes'
 import { PlayerRow } from '@/rounds/hotPotato/PlayerRow'
 import {
@@ -34,7 +36,9 @@ export function HotPotatoPhoneView({ content, allowedActions, act }: PhoneViewPr
         <span>{passLine(view)}</span>
         <span>{popsLine(view)}</span>
       </p>
-      <PlayerRow view={view} size="small" effect={effect} momentId={moment?.id} />
+      <OnTheWall rest={holds ? 16 : 9}>
+        {(size) => <PlayerRow view={view} size={size} effect={effect} momentId={moment?.id} />}
+      </OnTheWall>
       {view.phase === 'holding' && effect?.type === 'jumped' && (
         <p key={moment?.id} className="text-center text-sm text-gold">
           {JUMP_LINE}
@@ -87,8 +91,10 @@ function HolderControls({
           style={{ width: `${(view.taps / view.tapsNeeded) * 100}%` }}
         />
       </div>
-      <TapButton enabled={enabled && !cool} act={act} taps={view.taps} needed={view.tapsNeeded} />
-      <ul aria-label="Werfen an" className="grid grid-cols-2 gap-2">
+      <InBar>
+        <TapButton enabled={enabled && !cool} act={act} taps={view.taps} needed={view.tapsNeeded} />
+      </InBar>
+      <ul aria-label="Werfen an" className="grid grid-cols-2 gap-2 md:grid-cols-3">
         {opponents.map((player) => (
           <li key={player.nickname}>
             <ThrowButton
@@ -135,7 +141,7 @@ function TapButton({
         if (event.key === ' ' || event.key === 'Enter') press(event)
       }}
       onContextMenu={(event) => event.preventDefault()}
-      className="frame-danger h-28 w-full max-w-72 self-center bg-danger font-display text-5xl text-danger-foreground shadow-gloss-danger select-none [touch-action:none] [-webkit-touch-callout:none] active:translate-y-1 disabled:opacity-50"
+      className="frame-danger h-28 w-full self-center md:h-14 md:w-72 md:text-3xl bg-danger font-display text-5xl text-danger-foreground shadow-gloss-danger select-none [touch-action:none] [-webkit-touch-callout:none] active:translate-y-1 disabled:opacity-50"
     >
       Tipp! {taps}/{needed}
     </button>
@@ -157,10 +163,10 @@ function ThrowButton({
       variant="secondary"
       disabled={!enabled}
       onClick={onThrow}
-      className="h-auto w-full flex-col gap-1 py-2"
+      className="h-auto w-full flex-col gap-1 py-2 md:flex-row md:py-1"
     >
       {roomPlayer && (
-        <span className="block h-12 [&>svg]:h-full [&>svg]:w-auto">
+        <span className="block h-12 md:h-10 [&>svg]:h-full [&>svg]:w-auto">
           <AvatarFigure avatar={roomPlayer.avatar} team={roomPlayer.team} name={player.nickname} />
         </span>
       )}

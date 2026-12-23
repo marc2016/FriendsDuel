@@ -26,6 +26,7 @@ export const blindStopwatch: RoundTypeBlocks = {
   PhoneView: BlindStopwatchPhoneView,
   SpectatorView: BlindStopwatchSpectatorView,
   ExampleClip,
+  taskPanel: { camera: 'close' },
   avatarCues,
   ownBuzzer: true,
 }

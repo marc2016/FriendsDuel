@@ -82,6 +82,11 @@ class BluffGameRoundType implements RoundType<BluffGameSettings, BluffGame> {
   }
 
   @Override
+  public boolean playableAlone() {
+    return true;
+  }
+
+  @Override
   public String name() {
     return "Bluff-Quiz";
   }

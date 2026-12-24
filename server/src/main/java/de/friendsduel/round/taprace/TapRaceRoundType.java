@@ -76,6 +76,11 @@ class TapRaceRoundType implements RoundType<TapRaceSettings, TapRace> {
   }
 
   @Override
+  public boolean playableAlone() {
+    return true;
+  }
+
+  @Override
   public TapRaceSettings defaultSettings() {
     return new TapRaceSettings(TapRaceSettings.SOLO, 3, 20);
   }

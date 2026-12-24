@@ -1,5 +1,6 @@
 package de.friendsduel.round;
 
+import de.friendsduel.room.BotLevel;
 import de.friendsduel.room.PlaylistEntry;
 import de.friendsduel.room.RejectionException;
 import java.util.List;
@@ -53,6 +54,22 @@ public class RoundTypes implements RoundStarter, SettingsValidator {
     if (!roundType(roundTypeId).offered()) {
       throw new RejectionException("Dieser Rundentyp wird gerade nicht angeboten.");
     }
+  }
+
+  /** The bots that fit a game: thinking ones only where no others can play. */
+  public BotLevel botLevelFor(RoundType<?, ?> roundType) {
+    return needsAndHasThinkingBots(roundType) ? BotLevel.QUIZ_ACE : BotLevel.MEDIUM;
+  }
+
+  public SoloPlay soloPlayOf(RoundType<?, ?> roundType) {
+    if (roundType.botsCanPlay() || needsAndHasThinkingBots(roundType)) {
+      return SoloPlay.AGAINST_BOTS;
+    }
+    return roundType.playableAlone() ? SoloPlay.ALONE : SoloPlay.IMPOSSIBLE;
+  }
+
+  private boolean needsAndHasThinkingBots(RoundType<?, ?> roundType) {
+    return !roundType.botsCanPlay() && roundType.thinkingBotsCanPlay() && thinkingBotsAvailable();
   }
 
   public Map<String, Object> defaultSettingsOf(RoundType<?, ?> roundType) {

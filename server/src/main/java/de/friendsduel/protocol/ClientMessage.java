@@ -6,6 +6,8 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type")
 @JsonSubTypes({
   @JsonSubTypes.Type(value = OpenRoom.class, name = "openRoom"),
+  @JsonSubTypes.Type(value = ShowGameCatalog.class, name = "showGameCatalog"),
+  @JsonSubTypes.Type(value = OpenQuickGame.class, name = "openQuickGame"),
   @JsonSubTypes.Type(value = FindRoom.class, name = "findRoom"),
   @JsonSubTypes.Type(value = JoinRoom.class, name = "joinRoom"),
   @JsonSubTypes.Type(value = ReturnToSeat.class, name = "returnToSeat"),
@@ -68,6 +70,8 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
 })
 public sealed interface ClientMessage
     permits OpenRoom,
+        ShowGameCatalog,
+        OpenQuickGame,
         FindRoom,
         JoinRoom,
         ReturnToSeat,

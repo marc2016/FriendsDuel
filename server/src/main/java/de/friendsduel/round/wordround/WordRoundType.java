@@ -109,6 +109,11 @@ class WordRoundType implements RoundType<WordRoundSettings, WordRound> {
   }
 
   @Override
+  public boolean playableAlone() {
+    return true;
+  }
+
+  @Override
   public boolean offered() {
     return !catalog.packs().isEmpty();
   }

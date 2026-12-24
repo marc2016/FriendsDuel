@@ -72,6 +72,11 @@ class ColourSequenceRoundType implements RoundType<ColourSequenceSettings, Colou
   }
 
   @Override
+  public boolean playableAlone() {
+    return true;
+  }
+
+  @Override
   public ColourSequenceSettings defaultSettings() {
     return new ColourSequenceSettings(3, 12, 20, true);
   }

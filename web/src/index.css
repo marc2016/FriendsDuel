@@ -2268,6 +2268,39 @@
   }
 }
 
+/* The pointer of "Gleiche Welle" as a wide pixel slider that a thumb can hold. */
+.wavelength-slider {
+  width: 100%;
+  height: 3.5rem;
+  appearance: none;
+  background: linear-gradient(var(--muted-foreground), var(--muted-foreground)) center / 100%
+    0.75rem no-repeat;
+  cursor: grab;
+  touch-action: none;
+}
+
+.wavelength-slider:active {
+  cursor: grabbing;
+}
+
+.wavelength-slider::-webkit-slider-thumb {
+  width: 3rem;
+  height: 3rem;
+  border: 4px solid var(--outline);
+  background: var(--danger);
+  box-shadow: inset 0 6px 0 rgb(255 255 255 / 0.35);
+  appearance: none;
+}
+
+.wavelength-slider::-moz-range-thumb {
+  width: 3rem;
+  height: 3rem;
+  border: 4px solid var(--outline);
+  border-radius: 0;
+  background: var(--danger);
+  box-shadow: inset 0 6px 0 rgb(255 255 255 / 0.35);
+}
+
 .studio-controls,
 .studio-bar-controls {
   display: flex;

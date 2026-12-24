@@ -1,0 +1,330 @@
+# Skalen für Gleiche Welle – Durchsicht
+
+Durchgesehen am 2026-12-24 nach der Inhaltsregel in `AGENTS.md`: Alle Pakete stehen auf `reviewed: true` und gehen in den Startbestand.
+
+Format: `Kennung` **linkes Ende** – **rechtes Ende**: fünf Beispielhinweise von links nach rechts. Bots geben den Hinweis, der dem Ziel am nächsten liegt.
+
+## Essen & Trinken (`essen`, 62 Skalen)
+
+- `wel-es-0001` **überbewertet** – **unterschätzt**: Trüffelöl · Avocado-Toast · Spaghetti Bolognese · Linsensuppe · Butterbrot mit Schnittlauch
+- `wel-es-0002` **Snack** – **Hauptmahlzeit**: Salzstange · Müsliriegel · Belegtes Brötchen · Große Pommes · Braten mit Klößen
+- `wel-es-0003` **Frühstück** – **Abendessen**: Cornflakes · Rührei · Pfannkuchen · Brotzeitplatte · Raclette
+- `wel-es-0004` **schmeckt nur Kindern** – **schmeckt nur Erwachsenen**: Kinderpunsch mit Gummibärchen · Fischstäbchen · Pizza Margherita · Oliven · Schwarzer Espresso
+- `wel-es-0005` **Sommeressen** – **Winteressen**: Wassermelone · Kartoffelsalat · Nudelauflauf · Kürbissuppe · Grünkohl
+- `wel-es-0006` **Alltagsessen** – **Festessen**: Nudeln mit Ketchup · Bratkartoffeln · Lasagne · Rouladen · Gänsebraten
+- `wel-es-0007` **ordentlich essbar** – **garantiert Flecken**: Weintrauben · Sushi · Burger · Döner · Spaghetti in Tomatensoße
+- `wel-es-0008` **langweilig** – **aufregend**: Reiswaffel · Salzkartoffeln · Gemüsepfanne · Thai-Curry · Zehn-Gänge-Überraschungsmenü
+- `wel-es-0009` **gesund** – **ungesund**: Rohkostteller · Vollkornbrot · Studentenfutter · Käsepizza · Frittierter Schokoriegel
+- `wel-es-0010` **passt zu nichts** – **passt zu allem**: Lakritz · Rosinen · Senf · Zwiebeln · Butter
+- `wel-es-0011` **typisch deutsch** – **völlig exotisch**: Leberkäse · Apfelstrudel · Pizza · Ramen · Drachenfrucht
+- `wel-es-0012` **billiges Essen** – **Luxusessen**: Tütensuppe · Eier mit Spinat · Rindergulasch · Lachsfilet · Hummer
+- `wel-es-0013` **Beilage** – **Hauptdarsteller**: Petersilie · Gurkensalat · Klöße · Ofenkartoffel mit Quark · Steak
+- `wel-es-0014` **eklig** – **köstlich**: Kalter Rosenkohl · Haut auf der Milch · Harzer Käse · Kartoffelbrei · Warmer Schokokuchen
+- `wel-es-0015` **für das erste Date** – **für den Abend allein**: Fondue zu zweit · Tapas · Risotto · Knoblauchbrot · Eis direkt aus der Packung
+- `wel-es-0016` **kann jeder kochen** – **braucht einen Profi**: Toast · Spiegelei · Lasagne · Sauce hollandaise · Mehrstöckige Hochzeitstorte
+- `wel-es-0017` **bester Kuchen** – **schlimmster Kuchen**: Warmer Käsekuchen · Apfelkuchen · Marmorkuchen · Trockener Sandkuchen · Früchtebrot vom Vorjahr
+- `wel-es-0018` **mild** – **höllisch scharf**: Milchreis · Paprikachips · Meerrettich · Jalapeños · Habanero pur
+- `wel-es-0019` **nur frisch gut** – **aufgewärmt noch besser**: Pommes · Spiegelei · Pizza · Lasagne · Gulasch vom Vortag
+- `wel-es-0020` **Hände** – **Besteck**: Chips · Hähnchenflügel · Pizza · Pfannkuchen · Suppe
+- `wel-es-0021` **altmodisches Essen** – **modernes Essen**: Sülze · Toast Hawaii · Frikadelle · Bowl mit Edamame · Dubai-Schokolade
+- `wel-es-0022` **Trostessen** – **Belohnungsessen**: Hühnersuppe · Grießbrei · Schokolade · Lieblingspizza · Dreigängemenü im Restaurant
+- `wel-es-0023` **muss im Kühlschrank sein** – **kann weg**: Butter · Käse · Senf · Halbe Zitrone · Offenes Glas Kapern von früher
+- `wel-es-0024` **Campingessen** – **Restaurantessen**: Dosenravioli · Stockbrot · Nudelsalat · Schnitzel · Entenbrust an Portweinsoße
+- `wel-es-0025` **schlechter Pizzabelag** – **perfekter Pizzabelag**: Banane · Ananas · Mais · Champignons · Mozzarella
+- `wel-es-0026` **schlechte Eissorte** – **geniale Eissorte**: Knoblaucheis · Schlumpfeis · Erdbeere · Pistazie · Salziges Karamell
+- `wel-es-0027` **trinkt man schnell** – **trinkt man langsam**: Wasser nach dem Sport · Apfelsaft · Limonade · Cappuccino · Heiße Schokolade am Kamin
+- `wel-es-0028` **Morgengetränk** – **Abendgetränk**: Filterkaffee · Orangensaft · Wasser · Kräutertee · Cocktail
+- `wel-es-0029` **süß** – **salzig**: Zuckerwatte · Apfel · Popcorn aus zwei Tüten · Käsebrot · Laugenbrezel
+- `wel-es-0030` **weich** – **knusprig**: Pudding · Bananenbrot · Waffel · Röstbrot · Kartoffelchips
+- `wel-es-0031` **Kantine** – **Sternerestaurant**: Currywurst mit Pommes · Geschnetzeltes · Schnitzel · Risotto mit Steinpilzen · Schaum von irgendwas
+- `wel-es-0032` **schnell fertig** – **dauert ewig**: Joghurt · Rührei · Nudelauflauf · Rouladen · Sauerteigbrot
+- `wel-es-0033` **riecht herrlich** – **riecht furchtbar**: Frisch gebackenes Brot · Kaffee · Knoblauch · Sauerkraut · Stinkefrucht
+- `wel-es-0034` **teilt man gern** – **teilt man nie**: Pizza auf der Party · Chips · Schokolade · Pommes · Letztes Stück Lieblingskuchen
+- `wel-es-0035` **passt aufs Brot** – **gehört nicht aufs Brot**: Käse · Marmelade · Bananenscheiben · Kartoffelsalat · Gummibärchen
+- `wel-es-0036` **Kindergeburtstag** – **Firmenfeier**: Muffins mit bunten Streuseln · Würstchen · Nudelsalat · Käsespieße · Lachshäppchen
+- `wel-es-0037` **Nervennahrung** – **Fitnessnahrung**: Schokolade · Kekse · Nüsse · Banane · Magerquark
+- `wel-es-0038` **Essen für unterwegs** – **Essen nur am Tisch**: Müsliriegel · Belegtes Brötchen · Sushi-Box · Salat mit Dressing · Suppe
+- `wel-es-0039` **schlechtes Mitbringsel** – **perfektes Mitbringsel**: Offene Tüte Chips · Tütensuppe · Nudelsalat · Gute Schokolade · Selbst gebackenes Brot
+- `wel-es-0040` **braucht viel Soße** – **braucht keine Soße**: Trockene Klöße · Schnitzel · Nudeln · Lachs · Butterbrot
+- `wel-es-0041` **schönes Essen** – **hässliches Essen**: Verziertes Törtchen · Bunter Obstsalat · Kartoffelgratin · Linseneintopf · Labskaus
+- `wel-es-0042` **Mitternachtssnack** – **Hotelbuffet**: Kalte Pizza · Scheibe Käse aus der Hand · Joghurt · Rührei · Ananas in Fächerform
+- `wel-es-0043` **Klassiker** – **Modeerscheinung**: Schnitzel · Käsekuchen · Döner · Bubble Tea · Schwarzes Burgerbrötchen
+- `wel-es-0044` **beruhigend** – **aufputschend**: Kamillentee · Warme Milch · Schokolade · Cola · Doppelter Espresso
+- `wel-es-0045` **laut beim Essen** – **leise beim Essen**: Knäckebrot · Chips · Apfelschnitz · Brötchen · Pudding
+- `wel-es-0046` **macht satt** – **macht Appetit auf mehr**: Klöße · Kartoffelsuppe · Pizza · Schokolade · Erdnussflips
+- `wel-es-0047` **schlimmster Schultausch** – **bester Schultausch**: Matschige Banane · Leberwurstbrot · Käsebrot · Schokoriegel · Selbst gemachte Waffel
+- `wel-es-0048` **Hausmannskost** – **Haute Cuisine**: Erbseneintopf · Kohlrouladen · Tafelspitz · Entenbrust · Jakobsmuscheln mit Erbsenpüree
+- `wel-es-0049` **Vorspeise** – **Nachtisch**: Tomatensuppe · Salat · Käseteller · Crêpe · Tiramisu
+- `wel-es-0050` **würzig genug** – **braucht Salz**: Salami · Sardellen · Tomatensoße · Gekochtes Ei · Pellkartoffel
+- `wel-es-0051` **Fastfood** – **Slow Food**: Burger aus der Tüte · Currywurst · Belegte Pizza · Selbst gemachte Nudeln · Zwölf Stunden geschmorter Braten
+- `wel-es-0052` **bester Käse** – **schlechtester Käse**: Bergkäse · Gouda · Feta · Schmelzkäsescheibe · Käse aus der Sprühdose
+- `wel-es-0053` **nie wieder** – **jeden Tag**: Lebertran · Rote Bete aus dem Glas · Lasagne · Käsebrot · Kaffee
+- `wel-es-0054` **gutes Kinoessen** – **schlechtes Kinoessen**: Popcorn · Nachos · Schokolade · Knäckebrot · Heiße Suppe
+- `wel-es-0055` **unterschätztes Gemüse** – **überschätztes Gemüse**: Kohlrabi · Fenchel · Möhre · Spargel · Süßkartoffel
+- `wel-es-0056` **Partyhit** – **Partykiller**: Pizza vom Blech · Käsespieße · Nudelsalat · Rosinenbrötchen · Kalter Rosenkohl
+- `wel-es-0057` **gutes Picknick** – **schlechtes Picknick**: Trauben und Käse · Kartoffelsalat · Hartgekochte Eier · Tomatensuppe · Fondue
+- `wel-es-0058` **bodenständig** – **abgehoben**: Stulle · Bratwurst · Risotto · Garnelen mit Mango · Blattgold auf dem Burger
+- `wel-es-0059` **schwierig zu essen** – **leicht zu essen**: Ganzer Fisch mit Gräten · Artischocke · Rippchen · Reis mit Stäbchen · Kartoffelbrei
+- `wel-es-0060` **Obst zum Angeben** – **Obst für die Brotdose**: Drachenfrucht · Mango · Erdbeeren · Birne · Apfel
+- `wel-es-0061` **schlechter Durstlöscher** – **perfekter Durstlöscher**: Sahnelikör · Kakao · Cola · Apfelschorle · Kaltes Wasser
+- `wel-es-0062` **Weihnachten** – **Grillparty**: Lebkuchen · Würstchen mit Kartoffelsalat · Lachs · Kräuterbutter · Nackensteak
+
+## Alltag & Zuhause (`alltag`, 62 Skalen)
+
+- `wel-al-0001` **peinlich** – **cool**: Mit Klopapier am Schuh herumlaufen · Socken in Sandalen · Bauchtasche · Vintage-Sonnenbrille · Rückwärtssalto vom Steg
+- `wel-al-0002` **nützlich** – **nutzlos**: Wasserhahn · Dosenöffner · Salatschleuder · Eierschneider · Einzelne Socke
+- `wel-al-0003` **ordentlich** – **chaotisch**: Hotelzimmer nach der Reinigung · Sortiertes Bücherregal · Schreibtisch am Mittwoch · Kinderzimmer · Kabelschublade
+- `wel-al-0004` **macht Spaß** – **lästige Pflicht**: Sofa aussuchen · Blumen gießen · Einkaufen · Fenster putzen · Steuererklärung
+- `wel-al-0005` **morgens** – **abends**: Wecker ausschalten · Kaffee kochen · Duschen · Serie schauen · Zähne putzen und Licht aus
+- `wel-al-0006` **Kleinigkeit** – **Drama**: Fleck auf dem Lappen · Leere Milchpackung · Bus verpasst · Handydisplay gesprungen · Handy ins Klo gefallen
+- `wel-al-0007` **braucht jeder Haushalt** – **braucht niemand**: Topf · Schraubenzieher · Waffeleisen · Bananenschneider · Beheizbarer Eierbecher
+- `wel-al-0008` **entspannend** – **stressig**: Badewanne · Spaziergang · Kochen für Gäste · Umzug · Kofferpacken kurz vor der Abfahrt
+- `wel-al-0009` **schlechtes Geschenk** – **großartiges Geschenk**: Halbvolle Zahnpasta · Socken · Gutschein · Brettspiel · Überraschungsreise
+- `wel-al-0010` **gute Ausrede** – **schlechte Ausrede**: Der Zug fiel aus · Kopfschmerzen · Der Akku war leer · Ich hab es vergessen · Mein Goldfisch hat Geburtstag
+- `wel-al-0011` **Lieblingsgeräusch** – **Hassgeräusch**: Meeresrauschen · Regen aufs Dach · Kirchenglocke · Laubbläser · Kreide quietscht auf der Tafel
+- `wel-al-0012` **spießig** – **rebellisch**: Gartenzwerg · Tischdecke mit Obstmuster · Reihenhaus · Bunte Haare · Tattoo im Gesicht
+- `wel-al-0013` **Wochenende** – **Montag**: Ausschlafen · Flohmarkt · Einkaufen · Volles Postfach · Besprechung um acht
+- `wel-al-0014` **gehört ins Wohnzimmer** – **gehört in den Keller**: Sofa · Bücherregal · Bügelbrett · Schlittschuhe · Winterreifen
+- `wel-al-0015` **hält ewig** – **sofort kaputt**: Gusseiserne Pfanne · Holztisch · Regenschirm · Billige Kopfhörer · Seifenblase
+- `wel-al-0016` **gute Gewohnheit** – **schlechte Gewohnheit**: Täglich spazieren gehen · Früh aufstehen · Listen schreiben · Fingerknacken · Im Bett Kekse essen
+- `wel-al-0017` **Alltag** – **Abenteuer**: Müll rausbringen · Zur Arbeit radeln · Neues Restaurant testen · Zelten im Wald · Mit dem Kanu durch Kanada
+- `wel-al-0018` **macht man allein** – **macht man zusammen**: Tagebuch schreiben · Lesen · Joggen · Kochen · Tandem fahren
+- `wel-al-0019` **schreibt man auf** – **merkt man sich**: Einkaufsliste für zwanzig Gäste · Zahnarzttermin · Telefonnummer · Geburtstag der besten Freundin · Eigener Name
+- `wel-al-0020` **unauffällig** – **Hingucker**: Graue Socken · Dunkelblauer Pullover · Bunter Schal · Goldene Turnschuhe · Pinker Glitzeranzug
+- `wel-al-0021` **früher war es besser** – **heute ist es besser**: Sommerferien · Musikkassetten verschenken · Telefonieren · Einkaufen · Navigation im Auto
+- `wel-al-0022` **wirkt billig** – **wirkt edel**: Plastikblumen · Klebefolie in Holzoptik · Ikea-Regal · Ledersofa · Kronleuchter
+- `wel-al-0023` **kann warten** – **sofort erledigen**: Fotos sortieren · Keller aufräumen · Mails beantworten · Müll rausbringen · Überkochende Milch
+- `wel-al-0024` **freut die Nachbarn** – **ärgert die Nachbarn**: Selbst gebackener Kuchen · Pakete annehmen · Grillen auf dem Balkon · Klavier üben · Bohren am Sonntag
+- `wel-al-0025` **Stadt** – **Dorf**: U-Bahn · Rooftop-Bar · Wochenmarkt · Freiwillige Feuerwehr · Hahn auf dem Misthaufen
+- `wel-al-0026` **höflich** – **unhöflich**: Tür aufhalten · Danke sagen · Schweigen im Aufzug · Aufs Handy schauen beim Essen · In der Schlange vordrängeln
+- `wel-al-0027` **bequem** – **unbequem**: Jogginghose · Sofa · Bürostuhl · Klappstuhl · Schuhe in der falschen Größe
+- `wel-al-0028` **unterschätzte Erfindung** – **überschätzte Erfindung**: Reißverschluss · Klebezettel · Mikrowelle · Smartwatch · Sprechender Kühlschrank
+- `wel-al-0029` **Kinderkram** – **Erwachsenenkram**: Seifenblasen · Sticker sammeln · Eis essen · Kaffee trinken · Versicherungen vergleichen
+- `wel-al-0030` **macht guten Eindruck** – **macht schlechten Eindruck**: Ehrliches Lächeln · Pünktlich sein · Regennasse Haare · Namen verwechseln · Eine Stunde zu spät
+- `wel-al-0031` **schlechte Idee** – **gute Idee**: Weiße Hose beim Spaghettiessen · Frisur selbst schneiden · Spontan ans Meer · Ersatzschlüssel bei Freunden · Regenschirm mitnehmen
+- `wel-al-0032` **Pflanze für Anfänger** – **Pflanze für Profis**: Kaktus · Efeu · Basilikum · Orchidee · Bonsai
+- `wel-al-0033` **lohnt den Aufpreis** – **reine Geldverschwendung**: Gute Matratze · Ordentliche Schuhe · Fensterplatz · Markenwasser · Vergoldete Zahnbürste
+- `wel-al-0034` **nervt sofort** – **nervt nie**: Mücke im Schlafzimmer · Werbeanruf · Radiowerbung · Vogelgezwitscher · Schnurrende Katze
+- `wel-al-0035` **guter Klingelton** – **schlechter Klingelton**: Sanftes Klavier · Vibration · Standardton · Kuckucksuhr · Schreiende Ziege
+- `wel-al-0036` **Sommer** – **Winter**: Freibad · Eisdiele · Drachen steigen lassen · Kakao trinken · Schneemann bauen
+- `wel-al-0037` **schläft man gut** – **schläft man schlecht**: Eigenes Bett · Hängematte · Nachtzug · Luftmatratze · Mittelsitz im Flugzeug
+- `wel-al-0038` **Ruhe** – **Lärm**: Bibliothek · Waldlichtung · Café · Schulhof · Baustelle
+- `wel-al-0039` **sinnvolle Regel** – **sinnlose Regel**: Bei Rot stehen bleiben · Hände waschen · Rechts stehen, links gehen · Krawattenpflicht · Kein Lachen am Dienstag
+- `wel-al-0040` **riecht nach Zuhause** – **riecht nach Büro**: Frische Bettwäsche · Apfelkuchen · Kaffee · Druckerpapier · Teppichboden im Konferenzraum
+- `wel-al-0041` **macht glücklich** – **macht müde**: Welpen streicheln · Sonnenschein · Mittagessen · Lange Autofahrt · Besprechung ohne Ende
+- `wel-al-0042` **praktisch** – **schick**: Gummistiefel · Rucksack · Sneaker · Lederschuhe · Zylinder mit Seidenband
+- `wel-al-0043` **gutes Haustier** – **schlechtes Haustier**: Hund · Meerschweinchen · Papagei · Vogelspinne · Nilpferd
+- `wel-al-0044` **Bargeld** – **Karte**: Flohmarkt · Eisdiele · Bäcker · Supermarkt · Flug buchen
+- `wel-al-0045` **erledigt sich von selbst** – **bleibt für immer**: Schluckauf · Regenwetter · Unordnung · Kaugummi unterm Tisch · Glitzer im Teppich
+- `wel-al-0046` **im Urlaub wichtig** – **im Urlaub egal**: Reisepass · Sonnencreme · Gutes Buch · Bügeleisen · Wecker
+- `wel-al-0047` **Anfängerfehler** – **Profifehler**: Nudeln ohne Wasser kochen · Schlüssel vergessen · Falsches Kabel gekauft · Formel in der Tabelle verrutscht · Sauce hollandaise geronnen
+- `wel-al-0048` **vor Gästen verstecken** – **Gästen zeigen**: Wäscheberg · Ungeöffnete Post · Kühlschrankmagnete · Bücherregal · Neue Küche
+- `wel-al-0049` **klingt teuer** – **klingt billig**: Champagner · Maßanzug · Wellnesswochenende · Ausverkauf · Restekiste
+- `wel-al-0050` **gute Verspätung** – **schlechte Verspätung**: Schulstunde beginnt später · Zahnarzt braucht noch · Besuch kommt später · Pizza lässt warten · Letzter Zug nach Hause
+- `wel-al-0051` **Papier** – **digital**: Liebesbrief · Einkaufsliste · Kalender · Fahrkarte · Passwörter
+- `wel-al-0052` **freiwillig** – **gezwungen**: Eis essen · Sport · Früh aufstehen · Hausaufgaben · Stau
+- `wel-al-0053` **schlechter Partytipp** – **guter Partytipp**: Um acht nach Hause gehen · Leise Musik · Mottoparty · Buffet mitbringen lassen · Tanzfläche in der Küche
+- `wel-al-0054` **eine Stunde vorher** – **eine Minute vorher**: Weihnachtsbraten in den Ofen · Zum Bahnhof fahren · Haare föhnen · Schuhe anziehen · Popcorn in die Mikrowelle
+- `wel-al-0055` **hebt man auf** – **wirft man weg**: Alte Fotos · Konzertkarten · Geschenkpapier · Kassenbon · Leere Batterien
+- `wel-al-0056` **geduldig** – **ungeduldig**: Angeln · Puzzle legen · Warten auf den Bus · Rote Ampel · Aufzugknopf dreimal drücken
+- `wel-al-0057` **gutes Wetter** – **schlechtes Wetter**: Blauer Himmel · Leichte Brise · Nebel · Nieselregen · Hagel
+- `wel-al-0058` **hat jeder schon gemacht** – **macht niemand**: Schlüssel gesucht · Singen unter der Dusche · Zettel vergessen · Socken bügeln · Rasen mit der Schere schneiden
+- `wel-al-0059` **einfacher Neustart** – **völlig hoffnungslos**: WLAN hängt · Computer langsam · Drucker streikt · Wecker im Aquarium · Passwort vom ersten Handy
+- `wel-al-0060` **macht man langsam** – **macht man schnell**: Wein probieren · Baden · Frühstücken · Pflaster abziehen · Heiße Kartoffel weitergeben
+- `wel-al-0061` **Bastelkeller** – **Museum**: Klebepistole · Selbst gebautes Vogelhaus · Getöpferte Vase · Alte Standuhr · Ölgemälde im Goldrahmen
+- `wel-al-0062` **gemütlich** – **ungemütlich**: Decke vor dem Kamin · Kerzenlicht · Küchentisch · Wartezimmer · Bushaltestelle im Regen
+
+## Popkultur & Freizeit (`popkultur`, 62 Skalen)
+
+- `wel-po-0001` **Kultfilm** – **Flop**: Zurück in die Zukunft · Dirty Dancing · Dritte Fortsetzung · Verfilmtes Handyspiel · Film, den keiner zu Ende schaut
+- `wel-po-0002` **Film für Kleine** – **Film für Große**: Zeichentrick mit singenden Tieren · Der König der Löwen · Harry Potter · Agentenfilm · Dreistündiges Schwarz-Weiß-Drama
+- `wel-po-0003` **Ohrwurm** – **sofort vergessen**: Last Christmas · Titelmusik der Lieblingsserie · Radiohit vom Sommer · Fahrstuhlmusik · Warteschleife vom Amt
+- `wel-po-0004` **Popcornkino** – **Filmkunst**: Autos, die fliegen können · Superhelden · Musicalfilm · Stummfilm · Zwei Stunden Blick auf einen See
+- `wel-po-0005` **Partymusik** – **Einschlafmusik**: Polonaise · Discohit · Popballade · Gitarre am Lagerfeuer · Walgesang
+- `wel-po-0006` **altmodisch** – **modern**: Grammofon · Kassette · Radio · Podcast · Virtuelle Brille
+- `wel-po-0007` **Hobby für drinnen** – **Hobby für draußen**: Puzzeln · Kochen · Fotografieren · Gärtnern · Klettern im Fels
+- `wel-po-0008` **schlechter Superheld** – **guter Superheld**: Der Mann, der gut parken kann · Frau Ordentlich · Unsichtbar, aber nur nachts · Kann mit Tieren sprechen · Kann fliegen
+- `wel-po-0009` **Buch ist besser** – **Film ist besser**: Dicker Fantasyroman · Krimi · Der kleine Prinz · Dinosaurier · Weltraumschlacht
+- `wel-po-0010` **sieht man allein** – **sieht man zusammen**: Peinliche Lieblingsserie · Dokumentation · Krimi · Komödie · Finale der Fußball-WM
+- `wel-po-0011` **langweiliger Sport** – **spannender Sport**: Rasenschach in Zeitlupe · Golf im Fernsehen · Schwimmen · Handball · Elfmeterschießen
+- `wel-po-0012` **Sport** – **kein Sport**: Zehnkampf · Tischtennis · Tanzen · Schach · Sofakissen aufschütteln
+- `wel-po-0013` **Brettspielabend** – **Videospielabend**: Mensch ärgere dich nicht · Kniffel · Quiz · Autorennen gegen Freunde · Online in Rüstung
+- `wel-po-0014` **guter Bandname** – **schlechter Bandname**: Die Sterne · Donnerhall · Die Nachbarn · Lauwarmer Tee · Steuerberatung Müller
+- `wel-po-0015` **macht nostalgisch** – **völlig neu**: Tamagotchi · Schulhof-Sticker · Turnschuhe im Retrostil · Elektroroller · Chatten mit einer KI
+- `wel-po-0016` **gute Superkraft** – **schlechte Superkraft**: Zeitreisen · Fliegen · Nie frieren · Schnell Kartoffeln schälen · Jederzeit niesen
+- `wel-po-0017` **Oscar verdient** – **Buh-Rufe verdient**: Große Liebesrolle · Mutiges Drama · Solide Komödie · Schlechte Perücke · Texte vom Zettel abgelesen
+- `wel-po-0018` **Tanzfläche voll** – **Tanzfläche leer**: Dancing Queen · Macarena · Schlager · Jazz mit Pausen · Nationalhymne von Liechtenstein
+- `wel-po-0019` **Hintergrundmusik** – **volle Lautstärke**: Klavier im Restaurant · Café-Playlist · Radio beim Kochen · Rockklassiker · Lieblingslied allein im Auto
+- `wel-po-0020` **lustig** – **ernst**: Stolpern über eine Bananenschale · Wortspiel · Tierdoku · Wetterbericht · Nachrichtensprecher
+- `wel-po-0021` **Bösewicht** – **Held**: Grausamer Zauberer mit Umhang · Gieriger Goldsucher · Geheimagent mit Geheimnis · Freundlicher Roboter · Retter mit weißem Pferd
+- `wel-po-0022` **unlogischer Film** – **logischer Film**: Haie im Wirbelsturm · Zeitreisekomödie · Weltraumabenteuer · Krimi · Doku über Schrauben
+- `wel-po-0023` **schlimmes Souvenir** – **tolles Souvenir**: Schlüsselanhänger mit fremdem Namen · Schneekugel · Kühlschrankmagnet · Gewürze vom Markt · Handgemachte Keramik
+- `wel-po-0024` **gutes Festival** – **schlechtes Festival**: Sonne und Lieblingsband · Freunde und Zelt · Lange Schlangen · Knietiefer Matsch · Kein Klo weit und breit
+- `wel-po-0025` **muss man im Kino sehen** – **reicht im Fernsehen**: Riesiges Weltraumepos · Neuer Animationsfilm · Musicalfilm · Liebeskomödie · Kochsendung
+- `wel-po-0026` **Klassische Musik** – **Heavy Metal**: Streichquartett · Filmmusik · Rockballade · Punk · Schreien mit Doppelbass
+- `wel-po-0027` **Märchen** – **Science-Fiction**: Rotkäppchen · Fliegender Teppich · Superheld · Sprechender Computer · Raumstation am Rand der Galaxie
+- `wel-po-0028` **sofort weitererzählen** – **für sich behalten**: Lustiges Katzenvideo · Guter Filmtipp · Konzertbesuch · Schlechter Traum · Das Ende der Serie
+- `wel-po-0029` **Showmaster** – **Bibliothekar**: Glitzersakko · Trommelwirbel · Lesebrille · Strickjacke · Finger auf den Lippen
+- `wel-po-0030` **langer Name** – **kurzer Name**: Pippilotta Viktualia Rollgardina · Prinz mit elf Titeln · Donaudampfschiff · Obelix · Q
+- `wel-po-0031` **gutes Karaokelied** – **schlechtes Karaokelied**: Bohemian Rhapsody · Schlager zum Mitgrölen · Popballade · Schneller Rap · Oper auf Italienisch
+- `wel-po-0032` **Vorspann überspringen** – **Vorspann mitsingen**: Zwei Minuten Logos · Langsame Kamerafahrt · Bekannte Krimimelodie · Sitcom-Titellied · Pippi Langstrumpf
+- `wel-po-0033` **realistisch** – **reine Fantasie**: Doku über Bäcker · Familienserie · Historienfilm · Zauberschule · Drache mit Schnupfen
+- `wel-po-0034` **gute Verkleidung** – **schlechte Verkleidung**: Selbst genähter Drache · Pirat · Vampir mit Umhang · Bettlaken mit Löchern · Namensschild mit anderem Namen
+- `wel-po-0035` **kleine Bühne** – **riesige Bühne**: Kasperletheater · Schultheater · Stadttheater · Musicalhalle · Stadionkonzert
+- `wel-po-0036` **Trend von gestern** – **Trend von morgen**: Schulterpolster · Fidget Spinner · Selfies · Elektrisches Lastenrad · Urlaub auf dem Mond
+- `wel-po-0037` **Lieblingstier im Film** – **Nebenrolle**: Treuer Hund · Sprechender Esel · Eule · Hamster · Fliege an der Wand
+- `wel-po-0038` **lautes Hobby** – **leises Hobby**: Schlagzeug · Heimwerken · Tischkicker · Malen · Briefmarken sammeln
+- `wel-po-0039` **teures Hobby** – **günstiges Hobby**: Segelyacht · Skifahren · Fotografieren · Stricken · Spazieren gehen
+- `wel-po-0040` **gute Fortsetzung** – **schlechte Fortsetzung**: Toy Story geht weiter · Alte Freunde kehren zurück · Die Kinder der Helden · Diesmal in der Schule · Teil elf, aber ohne Hauptdarsteller
+- `wel-po-0041` **Serie für eine Nacht** – **Serie für ein Jahr**: Spannender Krimi in sechs Folgen · Kurze Sitcom · Fantasy mit Drachen · Anwaltsserie · Seifenoper
+- `wel-po-0042` **spannend** – **einschläfernd**: Verfolgungsjagd · Schatzsuche · Kochwettbewerb · Angelsendung · Aufnahme trocknender Farbe
+- `wel-po-0043` **Straßenmusik** – **Opernhaus**: Gitarre mit Hut davor · Akkordeon · Jazzclub · Chorkonzert · Arie im Abendkleid
+- `wel-po-0044` **kennt jeder** – **kennt keiner**: Micky Maus · Mona Lisa · Tetris · Japanischer Stummfilm · Weltmeister im Handtuchfalten
+- `wel-po-0045` **gutes Ende** – **schlechtes Ende**: Hochzeit mit allen Freunden · Schatz gefunden · Offener Schluss · Alles nur geträumt · Fortsetzung folgt nie
+- `wel-po-0046` **Freizeitpark** – **Wellnesshotel**: Achterbahn · Geisterbahn · Minigolf · Thermalbad · Massage mit Klangschalen
+- `wel-po-0047` **Kopfsache** – **Glückssache**: Schach · Sudoku · Skat · Kniffel · Lotto
+- `wel-po-0048` **Teamsport** – **Einzelsport**: Fußball · Rudern im Achter · Tennisdoppel · Schwimmen · Marathon
+- `wel-po-0049` **schnelles Spiel** – **endloses Spiel**: Schnick, Schnack, Schnuck · Uno · Kniffel · Schach · Monopoly
+- `wel-po-0050` **Museum** – **Jahrmarkt**: Ritterrüstung in der Vitrine · Alte Vase · Wachsfigur · Zauberer · Autoscooter
+- `wel-po-0051` **viele Preise** – **goldene Himbeere**: Meisterwerk mit Starbesetzung · Mutiges Debüt · Netter Sommerfilm · Billige Kopie · Haie auf dem Mond
+- `wel-po-0052` **gute Wette** – **schlechte Wette**: Um ein Eis · Um den Abwasch · Um eine Pizza · Um die Haarfarbe · Um das eigene Auto
+- `wel-po-0053` **Tanzschule** – **Wohnzimmerparty**: Wiener Walzer · Tango · Salsa · Discofox auf Socken · Luftgitarre
+- `wel-po-0054` **gutes Tattoo** – **schlechtes Tattoo**: Kleiner Stern · Lieblingsblume · Koordinaten · Einkaufszettel · Falsch geschriebener Name
+- `wel-po-0055` **Sammlerstück** – **Staubfänger**: Signierte Schallplatte · Alte Comics · Münzen · Kinokarten · Porzellanclown
+- `wel-po-0056` **Lagerfeuerlied** – **Stadionlied**: Country Roads · Gitarrenballade · Wonderwall · Mitklatschhit · We Will Rock You
+- `wel-po-0057` **vorhersehbar** – **überraschend**: Liebeskomödie · Märchen · Krimi · Escape Room · Zaubershow
+- `wel-po-0058` **Sonntagabend** – **Samstagabend**: Krimi auf dem Sofa · Dokumentation · Spieleabend · Kino mit Freunden · Club bis zum Morgengrauen
+- `wel-po-0059` **Autofahrt** – **Zugfahrt**: Lautes Mitsingen · Tankstellensnack · Hörbuch · Aus dem Fenster schauen · Speisewagen
+- `wel-po-0060` **erster Akt** – **großes Finale**: Vorhang geht auf · Figuren stellen sich vor · Überraschende Wendung · Alles spitzt sich zu · Feuerwerk mit Orchester
+- `wel-po-0061` **gute Filmkulisse** – **schlechte Filmkulisse**: Altes Schloss · Sandstrand · Großstadt bei Nacht · Supermarkt · Leeres Parkhaus
+- `wel-po-0062` **Applaus** – **betretenes Schweigen**: Perfekter Zaubertrick · Gelungene Zugabe · Netter Witz · Falscher Ton · Pointe vergessen
+
+## Gefühle & Miteinander (`gefuehle`, 62 Skalen)
+
+- `wel-ge-0001` **romantisch** – **unromantisch**: Sonnenuntergang am Meer · Handgeschriebener Brief · Zusammen kochen · Gemeinsam Steuern machen · Müllbeutel als Geschenk
+- `wel-ge-0002` **Glück** – **Pech**: Vierblättriges Kleeblatt · Parkplatz vor der Tür · Unerwarteter Regen · Butterbrot fällt auf die Butterseite · Handy fällt in den Gully
+- `wel-ge-0003` **mutig** – **ängstlich**: Fallschirmsprung · Vor Publikum singen · Allein verreisen · Licht im Flur anlassen · Unter der Decke verstecken
+- `wel-ge-0004` **kleine Freude** – **riesige Freude**: Gerade Naht · Warmer Kaffee · Freier Nachmittag · Bestandene Prüfung · Hochzeit der besten Freunde
+- `wel-ge-0005` **ärgerlich** – **egal**: Laptop abgestürzt vor dem Speichern · Regen im Urlaub · Falsche Socken an · Ampel wird rot · Wolke sieht komisch aus
+- `wel-ge-0006` **sagt man laut** – **denkt man nur**: Guten Morgen · Schönes Hemd · Ich hab Hunger · Das schmeckt mir nicht · Wie hieß der noch gleich?
+- `wel-ge-0007` **sofort verzeihen** – **nie verzeihen**: Kleiner Rempler · Zu spät gekommen · Geburtstag vergessen · Serienende verraten · Letztes Stück Kuchen heimlich gegessen
+- `wel-ge-0008` **herzlich** – **kühl**: Lange Umarmung · Wink mit beiden Händen · Händedruck · Kurzes Nicken · Mit freundlichen Grüßen
+- `wel-ge-0009` **bringt zum Lachen** – **bringt zum Weinen**: Hund mit Schluckauf · Guter Witz · Alte Fotos · Abschied am Bahnhof · Zwiebeln schneiden
+- `wel-ge-0010` **Kompliment** – **Beleidigung**: Du strahlst heute · Toller Pulli · Du siehst ausgeschlafen aus · Mutige Frisur · Du tanzt wie ein Kühlschrank
+- `wel-ge-0011` **Vorfreude** – **Vergessen**: Kofferpacken fürs Meer · Freitagmittag · Konzertkarten in der Schublade · Zahnarzttermin · Passwort von früher
+- `wel-ge-0012` **aufgeregt** – **gelassen**: Erster Schultag · Vorstellungsgespräch · Geburtstag · Teetrinken · Faultier im Baum
+- `wel-ge-0013` **stolz** – **beschämt**: Marathon geschafft · Erstes eigenes Brot · Rad repariert · Namen vergessen · Hose geplatzt beim Bücken
+- `wel-ge-0014` **Heimweh** – **Fernweh**: Lieblingsbett · Omas Küche · Postkarte · Flughafen · Weltkarte an der Wand
+- `wel-ge-0015` **Smalltalk** – **tiefes Gespräch**: Schönes Wetter heute · Was machst du am Wochenende? · Lieblingsfilm · Kindheitsträume · Was ist der Sinn von allem?
+- `wel-ge-0016` **stärkt Freundschaft** – **Gift für Freundschaft**: Beim Umzug helfen · Zusammen verreisen · Ehrliche Meinung · Geld leihen · Monopoly
+- `wel-ge-0017` **macht neidisch** – **gönnt man jedem**: Haus am See · Sechs Wochen Urlaub · Neues Fahrrad · Freier Tag · Gute Besserung
+- `wel-ge-0018` **überraschend** – **erwartbar**: Post von einer Prinzessin · Schnee im April · Rabatt an der Kasse · Stau am Freitag · Rechnung vom Strom
+- `wel-ge-0019` **beendet den Streit** – **befeuert den Streit**: Zuhören · Tief durchatmen · Spazieren gehen · Augen rollen · Türen knallen
+- `wel-ge-0020` **geliebt werden** – **gefürchtet werden**: Großmutter mit Keksen · Pausenklingel · Schiedsrichter · Zahnarztbohrer · Mathetest ohne Ankündigung
+- `wel-ge-0021` **ehrlich** – **höflich geschwindelt**: Dein Reißverschluss ist offen · Mir ist das zu teuer · Interessantes Bild · Schmeckt lecker, wirklich · Ich wollte dich gerade anrufen
+- `wel-ge-0022` **Balsam für die Seele** – **geht auf die Nerven**: Stille am See · Lieblingslied · Kinderlachen · Tropfender Wasserhahn · Autoalarm um drei
+- `wel-ge-0023` **sentimental** – **sachlich**: Alte Liebesbriefe · Erster Teddy · Klassentreffen · Fahrplan · Bedienungsanleitung
+- `wel-ge-0024` **schüchtern** – **Rampensau**: Leise am Rand stehen · Flüstern · Mitklatschen · Rede auf der Hochzeit · Spontanes Solo auf dem Tisch
+- `wel-ge-0025` **tröstet bei Liebeskummer** – **macht alles schlimmer**: Beste Freunde anrufen · Eisbecher · Neue Frisur · Traurige Lieder · Alte Nachrichten lesen
+- `wel-ge-0026` **Geschwisterliebe** – **Geschwisterstreit**: Zusammen Unsinn machen · Gemeinsam Plätzchen backen · Lange Autofahrt · Fernbedienung · Größeres Zimmer
+- `wel-ge-0027` **vertraut** – **fremd**: Eigener Schlüsselbund · Stimme am Telefon · Neue Kollegin · Unbekannte Straße · Sprache vom Mars
+- `wel-ge-0028` **hoffnungsvoll** – **hoffnungslos**: Erste Blüte im Frühling · Licht am Ende des Tunnels · Lotterielos · Suche nach dem zweiten Socken · Diät an Weihnachten
+- `wel-ge-0029` **warmes Gefühl** – **kaltes Gefühl**: Lagerfeuer mit Freunden · Hund begrüßt dich · Rückenklopfer · Leerer Bahnsteig · Barfuß im Schnee
+- `wel-ge-0030` **liebenswerte Macke** – **echte Macke**: Lacht über eigene Witze · Spricht mit Pflanzen · Sortiert Stifte nach Farbe · Kommt immer zu spät · Beißt vom Käse direkt ab
+- `wel-ge-0031` **Applaus wert** – **Kopfschütteln wert**: Fremden geholfen · Marathon geschafft · Früh aufgestanden · Schlüssel im Kühlschrank · Brille gesucht und dabei getragen
+- `wel-ge-0032` **spontan** – **geplant**: Tanzen im Regen · Kinobesuch · Grillabend · Sommerurlaub · Hochzeit
+- `wel-ge-0033` **braucht Mut** – **geht ganz nebenbei**: Liebeserklärung · Nein sagen · Fremde ansprechen · Danke sagen · Lächeln
+- `wel-ge-0034` **vertreibt Langeweile** – **macht Langeweile**: Freunde einladen · Neues Rezept · Aufräumen · Auf die Uhr schauen · Wand anstarren
+- `wel-ge-0035` **schöner Abschied** – **schrecklicher Abschied**: Bis morgen · Feier mit Freunden · Winken am Zug · Kurze Nachricht · Einfach verschwinden
+- `wel-ge-0036` **Nähe** – **Abstand**: Kuscheln auf dem Sofa · Arm in Arm · Nebeneinander im Kino · Winken von der anderen Straßenseite · Postkarte aus Australien
+- `wel-ge-0037` **macht wach** – **macht schläfrig**: Kalte Dusche · Gute Neuigkeiten · Spaziergang · Warmes Zimmer nach dem Essen · Schäfchen zählen
+- `wel-ge-0038` **Ruhepol** – **Energiebündel**: Schildkröte · Yogalehrerin · Katze · Eichhörnchen · Kleinkind nach dem Eis
+- `wel-ge-0039` **gute Nachricht** – **schlechte Nachricht**: Du hast gewonnen · Der Zug ist pünktlich · Es gibt Neuigkeiten · Der Drucker ist kaputt · Das WLAN ist weg
+- `wel-ge-0040` **echte Freude** – **höfliche Freude**: Hund am Fenster · Lieblingsessen auf dem Tisch · Gutschein · Selbst gestrickter Pullover · Dritte Vase zum Geburtstag
+- `wel-ge-0041` **Geheimnis** – **weiß schon jeder**: Versteck der Weihnachtsgeschenke · Heimlicher Schwarm · Spitzname von früher · Lieblingsfarbe · Kaffee macht munter
+- `wel-ge-0042` **cooler Auftritt** – **peinlicher Auftritt**: Sonnenbrille und Zeitlupe · Perfekter Handschlag · Pünktlich da · Gegen die Glastür laufen · Dem Falschen zuwinken
+- `wel-ge-0043` **vermisst man sofort** – **vermisst man nie**: Eigenes Kissen · Freunde · Lieblingstasse · Schulglocke · Mückenstich
+- `wel-ge-0044` **Liebe auf ersten Blick** – **wächst mit der Zeit**: Hundewelpe · Lieblingsjacke · Neue Wohnung · Oliven · Beton im Garten
+- `wel-ge-0045` **kleiner Fehler** – **riesiger Fehler**: Tippfehler · Falsche Tür · Falscher Bus · Mail an alle geschickt · Salz statt Zucker im Hochzeitskuchen
+- `wel-ge-0046` **Trost** – **Panik**: Warme Decke · Tee mit Honig · Checkliste · Leerer Akku · Reisepass liegt zu Hause
+- `wel-ge-0047` **Gänsehaut** – **kein Gefühl**: Chor in der Kirche · Finale im Stadion · Lied aus der Jugend · Formular ausfüllen · Raufasertapete
+- `wel-ge-0048` **beruhigt Kinder** – **macht Kinder wild**: Gutenachtgeschichte · Schaukeln · Malen · Hüpfburg · Zucker und Trommeln
+- `wel-ge-0049` **hebt die Laune** – **senkt die Laune**: Sonne nach langem Regen · Musik beim Putzen · Kaffee · Nasse Socken · Montagmorgen im Stau
+- `wel-ge-0050` **freut man sich lange** – **ist schnell vorbei**: Weltreise · Neues Sofa · Urlaub · Kurzes Lob · Seifenblase
+- `wel-ge-0051` **zeigt man gern** – **versteckt man gern**: Urlaubsfotos · Neue Schuhe · Handschrift · Zahnlücke · Altes Tagebuch
+- `wel-ge-0052` **schöne Überraschung** – **schlimme Überraschung**: Alle Freunde und Torte · Konfetti · Musik im Dunkeln · Im Schlafanzug erwischt · Direkt nach dem Marathon
+- `wel-ge-0053` **gute Stimmung** – **dicke Luft**: Lagerfeuer · Spieleabend · Familienessen · Wer hat abgewaschen? · Diskussion über den Weg im Auto
+- `wel-ge-0054` **Kindheitserinnerung** – **Erwachsenensorge**: Baumhaus · Pusteblume · Fahrrad · Miete · Rentenbescheid
+- `wel-ge-0055` **langsam verliebt** – **sofort verliebt**: Kaktus · Spinat · Neue Stadt · Kleines Kätzchen · Strand mit Palmen
+- `wel-ge-0056` **freundlich gemeint** – **böse gemeint**: Schöne Grüße · Du brauchst Schlaf · Interessante Frisur · Na, auch schon da? · Zunge herausstrecken
+- `wel-ge-0057` **leicht für Schüchterne** – **schwer für Schüchterne**: Brief schreiben · Online-Spiel · Kochkurs · Speeddating · Spontane Rede
+- `wel-ge-0058` **zufrieden** – **unzufrieden**: Katze in der Sonne · Aufgeräumte Küche · Halbes Kreuzworträtsel · Zu wenig Käse auf der Pizza · Ein Puzzleteil fehlt
+- `wel-ge-0059` **wichtig** – **unwichtig**: Freundschaft · Schlaf · Geburtstagskarte · Farbe der Büroklammer · Name des Staubsaugers
+- `wel-ge-0060` **würde ich gestehen** – **würde ich leugnen**: Ich mag Schlager · Kekse genascht · Film nicht verstanden · Vase zerbrochen · Heimlich weitergeschaut
+- `wel-ge-0061` **Komfortzone** – **weit draußen**: Sofa mit Decke · Stammcafé · Neuer Sportkurs · Improtheater · Bungeesprung
+- `wel-ge-0062` **Sieg** – **Niederlage**: Pokal hochhalten · Letzte Sekunde gerettet · Unentschieden · Eigentor · Letzter Platz mit Applaus
+
+## Quatsch & Fantasie (`quatsch`, 62 Skalen)
+
+- `wel-qu-0001` **hilft gegen Zombies** – **hilft kein bisschen**: Verschlossene Stahltür · Fahrrad zum Wegfahren · Bratpfanne · Schwimmnudel · Freundliches Zureden
+- `wel-qu-0002` **schlechtes Fahrzeug** – **gutes Fahrzeug**: Rückwärts laufendes Lama · Einkaufswagen · Tretroller · Fliegender Teppich · Privater Drache
+- `wel-qu-0003` **guter Hundename** – **schlechter Hundename**: Bello · Waldi · Keks · Herr Schmidt · Bei-Fuß-Nein
+- `wel-qu-0004` **guter Mitbewohner** – **schlechter Mitbewohner**: Heinzelmännchen · Roboter, der kocht · Schlossgespenst · Waschbär · Elefant mit Trompete
+- `wel-qu-0005` **versteht jedes Alien** – **verwirrt jedes Alien**: Licht · Musik · Schlaf · Krawatten · Gartenzwerge
+- `wel-qu-0006` **hilft auf einsamer Insel** – **nutzlos auf der Insel**: Taschenmesser · Angel · Sonnenhut · Föhn · Parkschein
+- `wel-qu-0007` **niedlich** – **gruselig**: Igelbaby mit Mütze · Hamster · Marionette · Clown im Wald · Puppe, die blinzelt
+- `wel-qu-0008` **riecht wie ein Drache** – **riecht wie eine Fee**: Verkohlter Toast · Lagerfeuer · Zimt · Seife · Rosenblüten im Morgentau
+- `wel-qu-0009` **würde ein Pirat tun** – **würde ein Pirat nie tun**: Schatz vergraben · Mit Papagei reden · Karten spielen · Steuern zahlen · Zahnseide benutzen
+- `wel-qu-0010` **gutes Königreich** – **schlechtes Königreich**: Freies Eis für alle · Mehr Feiertage · Kutschenpflicht · Verbot von Nachtisch · Jeden Tag Montag
+- `wel-qu-0011` **kann ein Roboter** – **kann nur ein Mensch**: Rechnen · Staub saugen · Kochen · Witze erzählen · Kitzelig sein
+- `wel-qu-0012` **normal um Mitternacht** – **seltsam um Mitternacht**: Schlafen · Kühlschrank öffnen · Spazieren gehen · Fenster putzen · Trompete im Vorgarten
+- `wel-qu-0013` **guter Zauberspruch** – **schlechter Zauberspruch**: Abrakadabra · Simsalabim · Hokuspokus Hühnerbein · Bitte, bitte, geh auf · Äh, Dings
+- `wel-qu-0014` **passt in die Hosentasche** – **passt nicht durch die Tür**: Münze · Taschentücher · Zusammengerollte Socken · Regenschirm · Giraffe
+- `wel-qu-0015` **Tier als Chef** – **Tier als Praktikant**: Löwe · Eule · Biber · Welpe · Goldfisch
+- `wel-qu-0016` **gehört zu Olympia** – **besser nicht zu Olympia**: Baumstammweitwurf · Treppenrennen · Kissenschlacht · Synchronniesen · Wettschlafen
+- `wel-qu-0017` **gutes Katzenkostüm** – **schlechtes Katzenkostüm**: Kleiner Löwe · Pirat mit Hut · Biene · Aufblasbarer Dinosaurier · Nasser Hund
+- `wel-qu-0018` **schlechter Partygrund** – **guter Partygrund**: Neue Glühbirne · Montag · Vollmond · Frühling · Geburtstag
+- `wel-qu-0019` **klingt wie Schimpfwort** – **klingt wie Kosename**: Dampfnudel · Schlawiner · Knallfrosch · Mausebär · Zuckerschnute
+- `wel-qu-0020` **würde Oma kaufen** – **würde ein Alien kaufen**: Häkeldecke · Sahnebonbons · Kaffeemaschine · Lavalampe · Eigener Planet
+- `wel-qu-0021` **gute Erfindung** – **völliger Quatsch**: Regenschirm · Selbst wärmende Socken · Teekanne mit Rädern · Sieb ohne Löcher · Wasserfester Teebeutel
+- `wel-qu-0022` **leicht zu verstecken** – **unmöglich zu verstecken**: Büroklammer · Keks · Fußball · Kontrabass · Elefant im Wohnzimmer
+- `wel-qu-0023` **genialer Schurkenplan** – **lahmer Schurkenplan**: Alle Schokolade der Welt horten · Den Mond lila anmalen · Alle linken Socken stehlen · Wecker verstellen · Gemein gucken
+- `wel-qu-0024` **Ritter** – **Ninja**: Glänzende Rüstung · Laute Trompete · Schwert · Seil mit Haken · Lautlos über Dächer
+- `wel-qu-0025` **Pinguin** – **Papagei**: Eisscholle · Watscheln · Fisch · Bunte Federn · Alles nachplappern
+- `wel-qu-0026` **Zaubertrank** – **Tütensuppe**: Glitzerndes Gebräu · Blubberndes Lila · Grüner Smoothie · Dampfender Becher · Pulver mit Nudeln
+- `wel-qu-0027` **gut im Bewerbungsgespräch** – **peinlich bei der Bewerbung**: Ich lerne gern dazu · Ich mag Teamarbeit · Ich trinke viel Kaffee · Wann ist Pause? · Darf mein Lama mitkommen?
+- `wel-qu-0028` **Steinzeit** – **ferne Zukunft**: Mammut streicheln · Feuer machen · Ritterturnier · Roboterbutler · Frühstück auf dem Mars
+- `wel-qu-0029` **Monster unter dem Bett** – **Monster zum Kuscheln**: Rote Augen im Dunkeln · Knurren · Grüner Schleim · Drei lustige Augen · Flauschig mit Schleife
+- `wel-qu-0030` **macht Krach** – **macht keinen Mucks**: Elefant auf Rollschuhen · Topfdeckelorchester · Wecker · Katze auf Teppich · Schneeflocke
+- `wel-qu-0031` **Schokoladenplanet** – **Gemüseplanet**: Kakaoregen · Puderzuckerschnee · Milchnebel · Erbsenhagel · Brokkoligewitter
+- `wel-qu-0032` **gutes Orakel** – **schlechtes Orakel**: Weise Eule · Kristallkugel · Glückskeks · Würfel · Kaputter Taschenrechner
+- `wel-qu-0033` **schmilzt in der Sonne** – **schmilzt nie**: Schneemann · Schokolade · Kerze · Käse · Diamant
+- `wel-qu-0034` **leicht wie eine Feder** – **schwer wie ein Elefant**: Seifenblase · Luftballon · Kissen · Waschmaschine · Klavier voller Steine
+- `wel-qu-0035` **Drachen lieben es** – **Drachen hassen es**: Extrascharfe Chili · Geröstete Marshmallows · Eintopf · Gurkensalat · Eiswürfel
+- `wel-qu-0036` **könnte ein Tier lernen** – **lernt kein Tier**: Pfote geben · Skateboard fahren · Bilder malen · Schnürsenkel binden · Steuererklärung
+- `wel-qu-0037` **braucht mehr Glitzer** – **hat genug Glitzer**: Aktenordner · Winterreifen · Brotdose · Weihnachtsbaum · Discokugel
+- `wel-qu-0038` **gutes Versteck** – **schlechtes Versteck**: Hinter dem Bücherregal · Unter der Diele · Keksdose · Unter dem Kissen · Mitten auf dem Tisch
+- `wel-qu-0039` **Katze** – **Hund**: Alles vom Tisch schubsen · Beleidigt gucken · In der Sonne liegen · Stöckchen holen · Sich über alles freuen
+- `wel-qu-0040` **unsichtbar** – **leuchtet im Dunkeln**: Luft · Fensterscheibe · Schatten · Glühwürmchen · Neonreklame
+- `wel-qu-0041` **muss mit auf den Mars** – **bleibt auf der Erde**: Sauerstoff · Werkzeug · Kartenspiel · Badehose · Rasenmäher
+- `wel-qu-0042` **Einhorn** – **Esel**: Regenbogenmähne · Glitzerhufe · Karussell · Karotten · Stur stehen bleiben
+- `wel-qu-0043` **glaubt der Chef** – **glaubt kein Chef**: Zug verspätet · Verschlafen · Schlüssel gesucht · Ente über die Straße begleitet · Von Außerirdischen entführt
+- `wel-qu-0044` **Hexe** – **Fee**: Besen mit Turbo · Kessel · Zauberbuch · Flügel · Drei Wünsche frei
+- `wel-qu-0045` **Dschungel** – **Büro**: Schlingpflanze · Affenbande · Zimmerpalme · Kaffeeküche · Locher
+- `wel-qu-0046` **klebt an den Händen** – **gleitet aus den Händen**: Honig · Zuckerwatte · Knete · Fisch · Nasse Seife
+- `wel-qu-0047` **lange Warteschlange wert** – **keine Sekunde wert**: Freiflug zum Mond · Achterbahn · Gutes Eis · Stempel vom Amt · Probe von lauwarmem Wasser
+- `wel-qu-0048` **guter Glückskeksspruch** – **schlimmer Glückskeksspruch**: Heute wird ein guter Tag · Hör auf dein Herz · Iss mehr Obst · Dieser Keks ist trocken · Wir haben deine Schuhe
+- `wel-qu-0049` **Faultier** – **Kolibri**: Mittagsschlaf · Hängematte · Spaziergang · Hüpfen · Espresso mit Flügeln
+- `wel-qu-0050` **Gespenst** – **Vampir**: Bettlaken · Rasselnde Ketten · Altes Schloss · Umhang · Knoblauchallergie
+- `wel-qu-0051` **schönster Fußboden** – **schlimmster Fußboden**: Warmer Sandstrand · Weiches Moos · Parkett · Kies · Lauter Legosteine
+- `wel-qu-0052` **gut mit Marmelade** – **schlecht mit Marmelade**: Brötchen · Pfannkuchen · Käse · Hering · Schnürsenkel
+- `wel-qu-0053` **Weltraum** – **Tiefsee**: Schwarzes Loch · Rakete · Taucheranzug · Leuchtender Fisch · Riesenkrake
+- `wel-qu-0054` **Schnecke** – **Rakete**: Rückwärts parken · Gemütlich bummeln · Fahrrad · Rennwagen · Lichtgeschwindigkeit
+- `wel-qu-0055` **gutes Baumaterial** – **schlechtes Baumaterial**: Ziegel · Holz · Lebkuchen · Pappe · Wackelpudding
+- `wel-qu-0056` **Dinosaurier** – **Hamster**: Stampfen · Brüllen · Schuppen · Backen vollstopfen · Laufrad
+- `wel-qu-0057` **Unsinn mit Hut** – **Unsinn ohne Hut**: Zylinder für Pinguine · Zauberer sucht Kaninchen · Tanzende Bratwurst · Handstand auf Pudding · Nackte Gurke
+- `wel-qu-0058` **Kühe tanzen dazu** – **Kühe laufen weg**: Sanfte Geige · Volkslied · Popmusik · Techno · Kreissägensolo
+- `wel-qu-0059` **Schneemann mag es** – **Schneemann hasst es**: Frost · Karotten · Schal · Tauwetter · Sauna
+- `wel-qu-0060` **Märchenprinz** – **Frosch**: Weißes Pferd · Krone · Kuss · Seerose · Quaken im Brunnen
+- `wel-qu-0061` **gutes Schlaflied** – **schlechtes Schlaflied**: Der Mond ist aufgegangen · Leises Summen · Radio · Wecker als Remix · Feuerwehrsirene
+- `wel-qu-0062` **Ente** – **Gans**: Quietschend in der Badewanne · Brot am Teich · Schnattern · Langer Hals · Bewacht den Bauernhof

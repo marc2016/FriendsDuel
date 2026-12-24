@@ -33,5 +33,6 @@ Beide Modi sind dasselbe Spiel im selben Raum. Ein Hauptbildschirm kommt dazu, w
 | Stille Post (#275)         | wer fertig ist, danach jede Kette groß mit Pfeilen und Stimmen  | die Zeichenfläche oder das Textfeld, danach jede Kette und die Knöpfe zum Abstimmen    |
 | Versteckspiel (#236)       | ein Fenster je Sucher und die Karte, nie ein Versteck            | die Welt um die eigene Figur, der Steuerknüppel und die Kostüme oder „Erwischt!“       |
 | Alien-Alarm (#237)         | das ganze Feld mit Station, Lasern und Aliens                    | das ganze Feld klein, zum Verteidigen Steuerknüppel und Laser, zum Angreifen die Aliens|
+| Konfetti-Bombe (#273)      | nur die Rückseite mit Uhr, Lampen und Fehlern, nie die Vorderseite | an der Bombe die Vorderseite mit Bedienung, bei allen anderen ihre Seiten der Anleitung |
 
 Lässt sich ein Modus für ein Spiel nicht sinnvoll umsetzen, steht im Proposal, welcher fehlt und warum.

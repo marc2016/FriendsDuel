@@ -1,7 +1,8 @@
 import { cellsOf, LETTER_HEIGHT, pathOfCells } from '@/components/pixelFont'
 import { cn } from '@/lib/utils'
-
-export type CoverForm = 'portrait' | 'card' | 'wide'
+import { useLook } from '@/looks/lookContext'
+import { SoftCover } from '@/looks/SoftCover'
+import { linesOf, type CoverForm } from './coverLines'
 
 const MOTIFS = import.meta.glob<string>('../rounds/*/cover/*.svg', {
   query: '?raw',
@@ -69,23 +70,6 @@ const LAYOUTS: Record<CoverForm, Layout> = {
   },
 }
 
-/** Splits a name at the space that gives the most even two lines. */
-export function linesOf(name: string): string[] {
-  const words = name.split(' ')
-  if (words.length < 2) return [name]
-  let best = [name]
-  let longest = Infinity
-  for (let i = 1; i < words.length; i++) {
-    const lines = [words.slice(0, i).join(' '), words.slice(i).join(' ')]
-    const length = Math.max(...lines.map((line) => line.length))
-    if (length < longest) {
-      longest = length
-      best = lines
-    }
-  }
-  return best
-}
-
 type LetteringLine = {
   text: string
   cells: [number, number][]
@@ -144,11 +128,16 @@ type GameCoverProps = {
   className?: string
 }
 
+/** The cover of a game in the art of the look. */
+export function GameCover(props: GameCoverProps) {
+  return useLook() === 'animated' ? <SoftCover {...props} /> : <PixelCover {...props} />
+}
+
 /**
- * The cover of a game: the motif of its round type from rounds/<id>/cover/ in the shared frame,
+ * The motif of its round type from rounds/<id>/cover/ in the shared frame,
  * with the name as lettering on a band and the series mark FRIENDSDUEL.
  */
-export function GameCover({ roundType, name, form, decorative, className }: GameCoverProps) {
+function PixelCover({ roundType, name, form, decorative, className }: GameCoverProps) {
   const layout = LAYOUTS[form]
   const motif = motifOf(roundType, layout.motif)
   const { lettering, band, frame } = layout

@@ -1,0 +1,55 @@
+import type { ReactNode } from 'react'
+import type { PixelIconName } from '@/components/settings/PixelIcon'
+
+// The icons of the settings in Trickfilm: thick, round strokes in the colour of the text.
+const lines = (d: string) => (
+  <path
+    d={d}
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={2.8}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  />
+)
+
+export const SOFT_MENU_ICONS: Record<PixelIconName, ReactNode> = {
+  room: lines('M3 11.5L12 4l9 7.5M5.5 10v10h13V10M10 20v-5.5h4V20'),
+  playlist: (
+    <>
+      {lines('M3 5h10M3 11h9M3 17h5M17.5 17V5l4 3.5')}
+      <circle cx={14.8} cy={17.5} r={3.4} />
+    </>
+  ),
+  games: (
+    <path
+      fillRule="evenodd"
+      d="M7.5 6h9A5.5 5.5 0 0122 11.5l.5 5a3 3 0 01-5.4 2L15 16H9l-2.1 2.5a3 3 0 01-5.4-2l.5-5A5.5 5.5 0 017.5 6zm-.7 2.8v1.5H5.3v2h1.5v1.5h2v-1.5h1.5v-2H8.8V8.8zM16.5 9a1.3 1.3 0 100 2.6 1.3 1.3 0 000-2.6zm-2 3a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4z"
+    />
+  ),
+  players: (
+    <>
+      <circle cx={8.5} cy={7.5} r={4} />
+      <circle cx={17} cy={8.5} r={3.2} />
+      <path d="M1.5 20q0-7 7-7t7 7q0 1-1 1h-12q-1 0-1-1zM16.5 21q1.5 0 1-3t-2-4.5q7-1.5 7.5 5.5 0 2-1.5 2z" />
+    </>
+  ),
+  points: (
+    <path
+      d="M12 3l2.7 5.8 6.3.8-4.6 4.4 1.2 6.3L12 17.2l-5.6 3.1 1.2-6.3L3 9.6l6.3-.8z"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinejoin="round"
+    />
+  ),
+  content: lines('M6 3h8l5 5v11q0 2-2 2H6q-2 0-2-2V5q0-2 2-2zM8 12h7M8 16.5h5'),
+  clock: (
+    <>
+      <circle cx={12} cy={12} r={9} fill="none" stroke="currentColor" strokeWidth={2.8} />
+      {lines('M12 7.5V12l3.5 2')}
+    </>
+  ),
+  rules: lines(
+    'M6 3.5h12q2.5 0 2.5 2.5v12q0 2.5-2.5 2.5H6Q3.5 20.5 3.5 18V6Q3.5 3.5 6 3.5zM8 12.3l3 3 5.5-6.5',
+  ),
+}

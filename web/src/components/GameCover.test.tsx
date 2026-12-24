@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react'
-import { GameCover, linesOf, motifOf } from './GameCover'
+import { linesOf } from './coverLines'
+import { GameCover, motifOf } from './GameCover'
 
 function viewBoxOf(svg: Element) {
   return svg.getAttribute('viewBox')?.split(' ').map(Number) ?? []

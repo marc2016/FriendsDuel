@@ -195,3 +195,31 @@
   border-color: var(--brass);
   border-radius: 1.5rem;
 }
+
+/* The letters on the covers of the games. */
+.soft-cover-letters {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.05;
+}
+
+.soft-cover-letters > [data-line]::after {
+  content: attr(data-line);
+}
+
+[data-look='animated'] .settings-menu :is([aria-label^='Raum-Code'], [data-count]) {
+  border-radius: 9999px;
+}
+
+[data-look='animated'] .settings-menu [aria-label^='Raum-Code'] {
+  padding-inline: 1rem;
+}
+
+[data-look='animated'] .settings-menu [data-count] {
+  padding-inline: 0.45rem;
+}

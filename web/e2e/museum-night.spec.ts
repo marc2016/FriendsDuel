@@ -50,29 +50,35 @@ async function ownPlace(page: Page): Promise<Place> {
 
 const KEYS = { x: ['ArrowLeft', 'ArrowRight'], y: ['ArrowUp', 'ArrowDown'] } as const
 
-/** Walks first up or down and then to the side. On a busy machine it walks too far and back again. */
-async function walkTo(page: Page, goal: Place) {
-  for (const part of ['y', 'x'] as const) {
-    await expect(async () => {
-      const away = goal[part] - (await ownPlace(page))[part]
-      if (Math.abs(away) <= 8) return
-      const key = KEYS[part][away < 0 ? 0 : 1]
-      await page.keyboard.down(key)
+// A slow machine notices late that a figure has arrived. So a walk stops early and may end this far
+// away; the doors, the exits and the reach of a picture leave room for that.
+const STOPS_BEFORE = 10
+const FAR_ENOUGH = 18
+
+/** Walks up or down, or to the side, and back again if it went too far. */
+async function walk(page: Page, part: 'x' | 'y', goal: number) {
+  await expect(async () => {
+    const away = goal - (await ownPlace(page))[part]
+    if (Math.abs(away) <= FAR_ENOUGH) return
+    const key = KEYS[part][away < 0 ? 0 : 1]
+    await page.keyboard.down(key)
+    try {
       await expect
-        .poll(async () => (goal[part] - (await ownPlace(page))[part]) * Math.sign(away), {
+        .poll(async () => (goal - (await ownPlace(page))[part]) * Math.sign(away), {
           intervals: [40],
-          timeout: 10_000,
+          timeout: 15_000,
         })
-        .toBeLessThanOrEqual(4)
+        .toBeLessThanOrEqual(STOPS_BEFORE)
+    } finally {
       await page.keyboard.up(key)
-      await page.waitForTimeout(200)
-      expect(Math.abs(goal[part] - (await ownPlace(page))[part])).toBeLessThanOrEqual(8)
-    }).toPass({ intervals: [50], timeout: 30_000 })
-  }
+    }
+    await page.waitForTimeout(200)
+    expect(Math.abs(goal - (await ownPlace(page))[part])).toBeLessThanOrEqual(FAR_ENOUGH)
+  }).toPass({ intervals: [50], timeout: 30_000 })
 }
 
 test('both sneak once, and a picture comes out through the exit', async ({ browser }) => {
-  test.setTimeout(240_000)
+  test.setTimeout(330_000)
   const anna = await (await device(browser, LAPTOP)).newPage()
   const ben = await phone(browser)
   const screen = await (await device(browser, TELEVISION)).newPage()
@@ -81,7 +87,7 @@ test('both sneak once, and a picture comes out through the exit', async ({ brows
   await joinRoom(ben, 'Ben', 'Blau')
   await expect(playersIn(anna, 'Blau')).toHaveText(['Ben'])
   await watchOn(screen, anna)
-  await addMuseumNight(anna, 60)
+  await addMuseumNight(anna, 90)
   await startEvening(anna)
 
   // Chance decides who sneaks first.
@@ -113,19 +119,24 @@ test('both sneak once, and a picture comes out through the exit', async ({ brows
     expect(places).toHaveLength(5)
     const picture = places.find(({ x }) => x < 235)
     if (picture) {
-      const below = { x: picture.x, y: picture.y + 20 }
-      await walkTo(sneaker, { x: 121, y: below.y })
-      await walkTo(sneaker, below)
+      const inTheRoom = picture.y + 24
+      await walk(sneaker, 'y', inTheRoom)
+      await walk(sneaker, 'x', picture.x)
+      // Up to the wall, which nobody can walk through.
+      await sneaker.keyboard.down('ArrowUp')
+      await expect(sneaker.getByRole('button', { name: 'Abhängen' })).toBeEnabled()
+      await sneaker.keyboard.up('ArrowUp')
       await shot(sneaker, `sneaking-${half}`)
       await sneaker.keyboard.down(' ')
       await expect(sneaker.getByText(/^In deinem Rucksack: 1 Bild/)).toBeVisible({
         timeout: 10_000,
       })
       await sneaker.keyboard.up(' ')
-      await walkTo(sneaker, { x: 121, y: below.y })
+      await walk(sneaker, 'y', inTheRoom)
+      await walk(sneaker, 'x', 121)
       await shot(sneaker, `carrying-${half}`)
       await shot(screen, `tv-playing-${half}`)
-      await walkTo(sneaker, { x: 121, y: 460 })
+      await walk(sneaker, 'y', 460)
       await expect(screen.getByText('1 von 5 Bildern ist draußen')).toBeVisible({
         timeout: 10_000,
       })
@@ -138,7 +149,7 @@ test('both sneak once, and a picture comes out through the exit', async ({ brows
     await expect(screen.getByText('Stromausfall! Die Kameras sind aus.')).toBeVisible()
     await expect(screen.getByRole('region', { name: 'Ergebnis' })).toContainText(
       `${half}. Hälfte: ${sneaker === anna ? 'Rot' : 'Blau'} holt ${picture ? 1 : 0} von 5`,
-      { timeout: 70_000 },
+      { timeout: 100_000 },
     )
     await shot(screen, `tv-result-${half}`)
   }

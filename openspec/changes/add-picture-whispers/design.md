@@ -36,7 +36,7 @@ Ein Rundentyp besitzt nur seinen Zustand; Zeit, Punkte, Pausen und „Automatisc
 11. **Ansichten:** `taskPanel` mit `camera: 'close'`, damit die Zeichenfläche auf die hohe Wand passt, und Lampen für „fertig“. Der Fernseher ordnet die Schritte wie im Entwurf im Zickzack: links oben, rechts oben, rechts Mitte, links Mitte, unten, mit Pfeilen dazwischen. Das Handy zeigt die Kette untereinander.
 12. **Prüfen:** die Regeln am `PictureWhispersRoundTypeTest` ohne Spring, der Katalog an `PostgresWhisperCatalogTest`, die Geheimhaltung über echte Verbindungen an `PictureWhispersAcceptanceTest`, Ansichten mit Vitest und der ganze Ablauf mit vier Geräten und Fernseher an `web/e2e/picture-whispers.spec.ts`.
 
-**Migration:** `V41__whisper_catalog.sql` und `V42__whisper_catalog_seed.sql`, erzeugt aus `inhaltspakete/`. Weil Flyway keine Lücken nachholt, werden sie vor dem Merge neu nummeriert, falls `main` weiter ist.
+**Migration:** `V49__whisper_catalog.sql` und `V50__whisper_catalog_seed.sql`, erzeugt aus `inhaltspakete/`. Weil Flyway keine Lücken nachholt, liegen die Nummern über denen aller anderen offenen Branches; ist `main` beim Merge trotzdem weiter, werden sie neu nummeriert.
 
 ## Risks / Trade-offs
 

@@ -1513,7 +1513,7 @@ public record Room(
   // Bots sit out the rounds of types they cannot play.
   private Predicate<Nickname> playsIn(PlaylistEntry entry, RoundStarter roundStarter) {
     boolean botsCanPlay = roundStarter.botsCanPlay(entry.roundType());
-    boolean thinkingBotsCanPlay = roundStarter.thinkingBotsCanPlay(entry.roundType());
+    boolean thinkingBotsCanPlay = roundStarter.thinkingBotsCanPlay(entry);
     return nickname ->
         isConnected(nickname)
             && levelOf(nickname)

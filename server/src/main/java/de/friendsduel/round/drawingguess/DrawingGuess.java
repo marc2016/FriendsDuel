@@ -57,6 +57,13 @@ record DrawingGuess(
         .findFirst();
   }
 
+  // The drawer's team guesses first, the others only once they may steal.
+  boolean mayGuess(Nickname player, Drawing drawing) {
+    return takesPart(player)
+        && !player.equals(drawing.drawer())
+        && (drawing.stealing() || teamOf(player).filter(picture().team()::equals).isPresent());
+  }
+
   @Nullable Nickname drawer() {
     return switch (phase) {
       case Preparing preparing -> preparing.drawer();

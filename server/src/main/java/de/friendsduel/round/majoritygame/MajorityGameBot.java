@@ -4,21 +4,75 @@ import de.friendsduel.majority.LikelyAnswer;
 import de.friendsduel.room.BotLevel;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.round.BotDice;
+import de.friendsduel.round.BotMind;
 import de.friendsduel.round.BotMove;
+import de.friendsduel.round.BotQuestion;
+import de.friendsduel.round.ThinkingBots;
 import de.friendsduel.round.majoritygame.MajorityPhase.Answering;
 import java.time.Duration;
+import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
 
 /**
  * A bot answers like the survey behind the question: it picks one of the likely answers by its
- * share. A hard bot leans to the most likely ones, an easy bot picks almost at random.
+ * share. A hard bot leans to the most likely ones, an easy bot picks almost at random. For a
+ * thinking bot the language model says what most people would answer.
  */
 final class MajorityGameBot {
 
   private static final Duration TYPICAL_THINKING = Duration.ofSeconds(7);
 
+  static final String GAME =
+      """
+      Spiel "Mehrheit gewinnt": Alle beantworten dieselbe Frage, und Punkte gibt es für die \
+      Antwort, die die meisten geben. Es zählt nicht, was stimmt, sondern was die meisten sagen.\
+      """;
+
+  // How often a thinking bot takes the first and the second of its ideas, so that several bots do
+  // not make up a majority of their own.
+  private static final double FIRST_IDEA = 0.6;
+  private static final double SECOND_IDEA = 0.27;
+
   private MajorityGameBot() {}
+
+  static Optional<BotMove> thinkingMoveOf(
+      MajorityGame state, Nickname bot, BotLevel level, BotMind mind) {
+    if (!(state.phase() instanceof Answering answering)
+        || !state.participates(bot)
+        || state.answerOf(bot).isPresent()) {
+      return Optional.empty();
+    }
+    Instant start = answering.timeLimit().start();
+    Instant latest = answering.timeLimit().end().minusSeconds(1);
+    String task =
+        """
+        Welche drei Antworten geben Leute in Deutschland hier am häufigsten? Je ein bis zwei \
+        Wörter, die häufigste zuerst. Antworte mit einer Antwort je Zeile, ohne Nummern.\
+        """;
+    List<String> ideas =
+        mind
+            .thought(new BotQuestion(level, GAME, "Frage: " + state.question().question(), task))
+            .map(ThinkingBots::listed)
+            .orElse(List.of())
+            .stream()
+            .filter(idea -> idea.length() <= MajorityGameRoundType.MAX_ANSWER_LENGTH)
+            .toList();
+    if (ideas.isEmpty()) {
+      return moveOf(state, bot, level)
+          .map(byRules ->
+              new BotMove(byRules.action(), byRules.input(), ThinkingBots.giveUpAt(start, latest)));
+    }
+    var dice = BotDice.of(level, bot.value(), state.current(), start);
+    return Optional.of(
+        BotMove.answer(ideaOf(ideas, dice), dice.after(start, TYPICAL_THINKING, latest)));
+  }
+
+  private static String ideaOf(List<String> ideas, BotDice dice) {
+    double drawn = dice.fraction();
+    int index = drawn < FIRST_IDEA ? 0 : drawn < FIRST_IDEA + SECOND_IDEA ? 1 : 2;
+    return ideas.get(Math.min(index, ideas.size() - 1));
+  }
 
   static Optional<BotMove> moveOf(MajorityGame state, Nickname bot, BotLevel level) {
     if (!(state.phase() instanceof Answering answering)

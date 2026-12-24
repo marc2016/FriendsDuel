@@ -1,8 +1,11 @@
 package de.friendsduel.round.taboo;
 
+import de.friendsduel.room.BotLevel;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Team;
+import de.friendsduel.round.BotMind;
+import de.friendsduel.round.BotMove;
 import de.friendsduel.round.Lineup;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEffect;
@@ -63,8 +66,8 @@ class TabooRoundType implements RoundType<TabooSettings, Taboo> {
   private static final Duration READY = Duration.ofSeconds(20);
   private static final Duration CLOSING = Duration.ofSeconds(8);
   private static final Duration BUZZER_LOCK = Duration.ofSeconds(2);
-  private static final int MAX_HINT_LENGTH = 100;
-  private static final int MAX_GUESS_LENGTH = 60;
+  static final int MAX_HINT_LENGTH = 100;
+  static final int MAX_GUESS_LENGTH = 60;
   private static final String NOT_ALLOWED = "Das ist gerade nicht erlaubt.";
 
   private final TabooCatalog catalog;
@@ -195,9 +198,10 @@ class TabooRoundType implements RoundType<TabooSettings, Taboo> {
     TabooTurn turn = state.currentTurn().orElseThrow();
     Taboo running =
         state.showingNextCard(
-            new Explaining(
+            Explaining.showing(
                 new TimeLimit(at, at.plusSeconds(state.settings().secondsPerTurn())),
-                state.nextCard()),
+                state.nextCard(),
+                at),
             at.plus(BUZZER_LOCK));
     return new RoundStep<>(
         running,
@@ -211,7 +215,7 @@ class TabooRoundType implements RoundType<TabooSettings, Taboo> {
       case BUZZ -> done(state, explaining, TabooOutcome.VIOLATION, acted.player(), acted.at());
       case SUGGEST ->
           choice == null
-              ? hinted(state, acted)
+              ? hinted(state, explaining, acted)
               : done(
                   state,
                   explaining,
@@ -223,10 +227,12 @@ class TabooRoundType implements RoundType<TabooSettings, Taboo> {
     };
   }
 
-  private static RoundStep<Taboo> hinted(Taboo state, PlayerActed acted) {
+  private static RoundStep<Taboo> hinted(Taboo state, Explaining explaining, PlayerActed acted) {
     String text = Objects.requireNonNull(acted.input().text()).strip();
     return new RoundStep<>(
-        state.withLine(new TabooLine(acted.player().value(), text, true)),
+        state
+            .in(explaining.hintedAt(acted.at()))
+            .withLine(new TabooLine(acted.player().value(), text, true)),
         List.of(new ForEveryone(new TabooHinted(acted.player().value(), text))));
   }
 
@@ -263,7 +269,7 @@ class TabooRoundType implements RoundType<TabooSettings, Taboo> {
     }
     return new RoundStep<>(
         noted.showingNextCard(
-            new Explaining(explaining.timeLimit(), noted.nextCard()), at.plus(BUZZER_LOCK)),
+            Explaining.showing(explaining.timeLimit(), noted.nextCard(), at), at.plus(BUZZER_LOCK)),
         List.of(cardDone));
   }
 
@@ -416,6 +422,28 @@ class TabooRoundType implements RoundType<TabooSettings, Taboo> {
     return state.phase() instanceof Explaining
         ? Optional.ofNullable(state.buzzerLockedUntil())
         : Optional.empty();
+  }
+
+  @Override
+  public boolean thinkingBotsCanPlay() {
+    return true;
+  }
+
+  // Bots neither hear nor speak: with spoken hints they sit the round out.
+  @Override
+  public boolean thinkingBotsCanPlay(TabooSettings settings) {
+    return settings.explaining() == TabooExplaining.TYPED;
+  }
+
+  @Override
+  public TabooSettings settingsAgainstBots() {
+    return new TabooSettings(2, 60, 5, TabooExplaining.TYPED, null, null);
+  }
+
+  @Override
+  public Optional<BotMove> thinkingBotMove(
+      Taboo state, Nickname bot, BotLevel level, BotMind mind) {
+    return TabooBot.moveOf(state, bot, level, mind);
   }
 
   @Override

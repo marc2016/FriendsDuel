@@ -7,6 +7,7 @@ import de.friendsduel.room.BotLevel;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Team;
+import de.friendsduel.round.BotMind;
 import de.friendsduel.round.BotMove;
 import de.friendsduel.round.Lineup;
 import de.friendsduel.round.RoundAction;
@@ -55,7 +56,7 @@ class MajorityGameRoundType implements RoundType<MajorityGameSettings, MajorityG
           5);
 
   private static final Duration REVEAL = Duration.ofSeconds(15);
-  private static final int MAX_ANSWER_LENGTH = 40;
+  static final int MAX_ANSWER_LENGTH = 40;
 
   private final MajorityCatalog catalog;
 
@@ -295,6 +296,12 @@ class MajorityGameRoundType implements RoundType<MajorityGameSettings, MajorityG
   @Override
   public Optional<BotMove> botMove(MajorityGame state, Nickname bot, BotLevel level) {
     return MajorityGameBot.moveOf(state, bot, level);
+  }
+
+  @Override
+  public Optional<BotMove> thinkingBotMove(
+      MajorityGame state, Nickname bot, BotLevel level, BotMind mind) {
+    return MajorityGameBot.thinkingMoveOf(state, bot, level, mind);
   }
 
   @Override

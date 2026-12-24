@@ -200,7 +200,21 @@ Tönen.
 
 ### KI-Bots
 
-Neben den Bots mit fester Stärke (Leicht, Mittel, Schwer) kann ein Raum-Admin KI-Bots dazuholen: „Quiz-Ass“, „Spaßvogel“ und „Bluffer“. Hinter ihnen steht ein Sprachmodell, das bei „Wer bin ich?“ Fragen stellt, raten und Fragen anderer beantwortet, bei „Undercover“ Hinweise gibt, abstimmt und als Spion rät, und bei „Stadt, Land, Fluss“ Wörter schreibt. In den übrigen Spielen spielen sie wie ein mittlerer (Spaßvogel, Bluffer) oder schwerer Bot (Quiz-Ass).
+Neben den Bots mit fester Stärke (Leicht, Mittel, Schwer) kann ein Raum-Admin KI-Bots dazuholen: „Quiz-Ass“, „Spaßvogel“ und „Bluffer“. Hinter ihnen steht ein Sprachmodell. Es denkt in diesen Spielen:
+
+| Spiel              | Was das Sprachmodell übernimmt                                                            |
+| ------------------ | ----------------------------------------------------------------------------------------- |
+| Wer bin ich?       | Fragen stellen, raten und Fragen anderer beantworten                                      |
+| Undercover         | Hinweise geben, abstimmen und als Spion raten                                             |
+| Stadt, Land, Fluss | Wörter schreiben                                                                          |
+| Bluff-Quiz         | Bluffs erfinden und für die Antwort stimmen, die es für echt hält                         |
+| Tabu               | Begriffe erklären und raten, nur bei getippten Hinweisen; bei gesprochenen setzen sie aus |
+| Zeichnen & Raten   | zeichnen und Zeichnungen erkennen; fürs Erkennen muss das Modell Bilder verstehen         |
+| Umfragebrett       | die häufigsten Antworten nennen, ohne das Brett zu kennen                                 |
+| Schätzduell        | schätzen, ohne die Zahl zu kennen                                                         |
+| Mehrheit gewinnt   | sagen, was die meisten antworten                                                          |
+
+In den übrigen Spielen, in denen Bots mitspielen, folgen sie festen Regeln wie ein mittlerer (Spaßvogel, Bluffer) oder schwerer Bot (Quiz-Ass): Dort zählen Reaktion, Bewegung, Sehen oder Hören, und ein Sprachmodell braucht für jeden Zug einige Sekunden.
 
 Das Sprachmodell kommt entweder vom Raum-Admin, nur für seinen Raum, oder vom Hauptadmin für alle Räume. Hat ein Raum einen eigenen Schlüssel, gilt dieser.
 
@@ -228,7 +242,7 @@ Der Raum-Admin trägt ihn in den Einstellungen des Raums unter „Spieler“ bei
 2. Als Hauptadmin unter `/admin` im Abschnitt „Einstellungen“ bei „Sprachmodell für KI-Bots“ Adresse, Modell und, wenn der Dienst einen verlangt, den API-Schlüssel eintragen und speichern. Ein leeres Schlüsselfeld behält den gespeicherten Schlüssel; „Entfernen“ löscht Adresse, Modell und Schlüssel.
 3. Den Schalter „KI-Bots“ einschalten. Erst dann bieten auch die Lobbys ohne eigenen Schlüssel die KI-Bots an.
 
-Der Server spricht das Modell über [Spring AI](https://docs.spring.io/spring-ai/reference/) an und baut den Zugang aus den gespeicherten Einstellungen, sobald sie sich ändern; ein Neustart ist nicht nötig. Er schickt dem Modell nur die Spielregeln, was der Bot gerade sehen darf, und die Anzeigenamen der Mitspieler, nie andere Daten. Jede Frage geht einmal hinaus; die Antwort bleibt im Speicher. Antwortet das Modell nicht innerhalb von 15 Sekunden, ist die Antwort leer oder berührt sie die Themen, die FriendsDuel ausspart, nimmt der Bot einen einfachen Zug ohne Modell, damit keine Runde hängt. Pro Tag (UTC) stellt der Server höchstens `friendsduel.thinking-bots.daily-requests` Anfragen, danach spielen KI-Bots bis Mitternacht ohne Modell weiter. Der Schlüssel steht wie der TMDB-Schlüssel im Klartext in der Datenbank und damit in jeder Sicherung. Die Kosten eines gehosteten Dienstes trägt, wer ihn einträgt.
+Der Server spricht das Modell über [Spring AI](https://docs.spring.io/spring-ai/reference/) an und baut den Zugang aus den gespeicherten Einstellungen, sobald sie sich ändern; ein Neustart ist nicht nötig. Er schickt dem Modell nur die Spielregeln, was der Bot gerade sehen darf, und die Anzeigenamen der Mitspieler, nie andere Daten. Bei „Zeichnen & Raten“ gehört dazu die Zeichnung als Bild, nach dem 1., 3., 6., 10. und so weiter Strich. Jede Frage geht einmal hinaus; die Antwort bleibt im Speicher. Antwortet das Modell nicht innerhalb von 15 Sekunden, ist die Antwort leer oder berührt sie die Themen, die FriendsDuel ausspart, nimmt der Bot einen einfachen Zug ohne Modell, damit keine Runde hängt. Pro Tag (UTC) stellt der Server höchstens `friendsduel.thinking-bots.daily-requests` Anfragen, danach spielen KI-Bots bis Mitternacht ohne Modell weiter. Der Schlüssel steht wie der TMDB-Schlüssel im Klartext in der Datenbank und damit in jeder Sicherung. Die Kosten eines gehosteten Dienstes trägt, wer ihn einträgt.
 
 ## Einstellungen des Betreibers
 

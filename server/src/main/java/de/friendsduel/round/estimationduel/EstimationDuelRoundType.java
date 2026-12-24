@@ -7,6 +7,7 @@ import de.friendsduel.room.BotLevel;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Team;
+import de.friendsduel.round.BotMind;
 import de.friendsduel.round.BotMove;
 import de.friendsduel.round.Lineup;
 import de.friendsduel.round.RoundAction;
@@ -255,6 +256,12 @@ class EstimationDuelRoundType implements RoundType<EstimationDuelSettings, Estim
   @Override
   public Optional<BotMove> botMove(EstimationDuel state, Nickname bot, BotLevel level) {
     return EstimationDuelBot.moveOf(state, bot, level);
+  }
+
+  @Override
+  public Optional<BotMove> thinkingBotMove(
+      EstimationDuel state, Nickname bot, BotLevel level, BotMind mind) {
+    return EstimationDuelBot.thinkingMoveOf(state, bot, level, mind);
   }
 
   @Override

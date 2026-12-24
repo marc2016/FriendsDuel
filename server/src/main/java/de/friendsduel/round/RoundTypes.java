@@ -81,6 +81,10 @@ public class RoundTypes implements RoundStarter, SettingsValidator {
     return json.convertValue(roundType.defaultSettings(), SETTINGS);
   }
 
+  public Map<String, Object> settingsAgainstBotsOf(RoundType<?, ?> roundType) {
+    return json.convertValue(roundType.settingsAgainstBots(), SETTINGS);
+  }
+
   public @Nullable Map<String, Object> settingsChoicesOf(RoundType<?, ?> roundType) {
     return roundType
         .settingsChoices()
@@ -144,6 +148,16 @@ public class RoundTypes implements RoundStarter, SettingsValidator {
     return available.stream()
         .anyMatch(
             roundType -> roundType.id().equals(roundTypeId) && roundType.thinkingBotsCanPlay());
+  }
+
+  @Override
+  public boolean thinkingBotsCanPlay(PlaylistEntry entry) {
+    return thinkingBotsCanPlayWith(roundType(entry.roundType()), entry.settings());
+  }
+
+  private <S extends Record> boolean thinkingBotsCanPlayWith(
+      RoundType<S, ?> roundType, Map<String, Object> settings) {
+    return roundType.thinkingBotsCanPlay(settingsFor(roundType, settings));
   }
 
   public RoundType<?, ?> roundType(String roundTypeId) {

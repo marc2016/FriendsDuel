@@ -69,7 +69,7 @@ async function addTaboo(
   await round.getByLabel('Züge je Team').fill(String(turnsPerTeam))
   await round.getByLabel('Sekunden je Zug').fill(String(seconds))
   if (typed) {
-    await round.getByLabel('Erklären').selectOption({ label: 'Getippt (online ohne Anruf)' })
+    await round.getByLabel('Erklären').selectOption('TYPED')
   }
   await expect(
     (await showSettingsSection(page, 'Playlist')).getByRole('listitem').nth(position),

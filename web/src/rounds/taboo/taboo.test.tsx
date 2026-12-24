@@ -48,6 +48,11 @@ describe('taboo', () => {
     expect(avatarCues({ type: 'turnOver', team: 'RED', explainer: 'Anna', points: 5 })).toEqual([])
   })
 
+  it('leaves thinking bots out while hints are spoken', () => {
+    expect(taboo.thinkingBotsSitOut?.(DEFAULTS)).toBe(true)
+    expect(taboo.thinkingBotsSitOut?.({ ...DEFAULTS, explaining: 'TYPED' })).toBe(false)
+  })
+
   it('offers both ways of explaining and the packs of the catalog', async () => {
     const onChange = vi.fn()
     const { SettingsFields } = taboo
@@ -65,7 +70,9 @@ describe('taboo', () => {
       />,
     )
 
-    expect(screen.getByRole('option', { name: 'Getippt (online ohne Anruf)' })).toBeInTheDocument()
+    expect(
+      screen.getByRole('option', { name: 'Getippt (online ohne Anruf, mit KI-Bots)' }),
+    ).toBeInTheDocument()
     expect(
       screen.getByRole('option', { name: 'Für Profis: Abstraktes & Redewendungen (keine Karten)' }),
     ).toBeInTheDocument()

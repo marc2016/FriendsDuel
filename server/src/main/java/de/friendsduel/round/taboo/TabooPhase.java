@@ -4,6 +4,8 @@ import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import de.friendsduel.round.TimeLimit;
+import java.time.Instant;
+import org.jspecify.annotations.Nullable;
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "phase")
 @JsonSubTypes({
@@ -18,9 +20,24 @@ sealed interface TabooPhase {
   @JsonTypeName("ready")
   record Ready(TimeLimit timeLimit) implements TabooPhase {}
 
-  /** A turn runs; {@code card} is the place of the running card in the deck. */
+  /**
+   * A turn runs; {@code card} is the place of the running card in the deck. The bots take their
+   * time from when the card came up and when its latest hint was given; rounds saved before there
+   * were such bots know neither.
+   */
   @JsonTypeName("explaining")
-  record Explaining(TimeLimit timeLimit, int card) implements TabooPhase {}
+  record Explaining(
+      TimeLimit timeLimit, int card, @Nullable Instant shownAt, @Nullable Instant lastHintAt)
+      implements TabooPhase {
+
+    static Explaining showing(TimeLimit timeLimit, int card, Instant at) {
+      return new Explaining(timeLimit, card, at, null);
+    }
+
+    Explaining hintedAt(Instant at) {
+      return new Explaining(timeLimit, card, shownAt, at);
+    }
+  }
 
   /** After the last turn: its result, shown for a few seconds. */
   @JsonTypeName("closing")

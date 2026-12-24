@@ -7,8 +7,8 @@ import org.jspecify.annotations.Nullable;
  * buzzes. A bot knows every solution of the content pack; its level decides how often it uses it.
  *
  * <p>The levels with a personality are thinking bots: a language model behind them writes
- * questions, clues and words in the games of language and imagination, see {@link
- * de.friendsduel.round.BotMind}. In the other games they play like a rule-based bot.
+ * questions, clues, bluffs and answers in the games of language and imagination and draws, see
+ * {@link de.friendsduel.round.BotMind}. In the other games they play like a rule-based bot.
  */
 public enum BotLevel {
   EASY("Leicht", 0.35, 0.45, 1.6, null),

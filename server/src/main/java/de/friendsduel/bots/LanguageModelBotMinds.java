@@ -2,6 +2,7 @@ package de.friendsduel.bots;
 
 import de.friendsduel.round.BotMind;
 import de.friendsduel.round.BotMinds;
+import de.friendsduel.round.BotPicture;
 import de.friendsduel.round.BotQuestion;
 import de.friendsduel.round.BotThoughtArrived;
 import de.friendsduel.siteadmin.LanguageModel;
@@ -21,9 +22,12 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.ai.chat.messages.SystemMessage;
 import org.springframework.ai.chat.messages.UserMessage;
+import org.springframework.ai.content.Media;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.ApplicationEventPublisher;
+import org.springframework.core.io.ByteArrayResource;
 import org.springframework.stereotype.Component;
+import org.springframework.util.MimeTypeUtils;
 
 /**
  * Asks a language model for the thoughts of thinking bots: the one a room admin set up for the
@@ -158,6 +162,17 @@ class LanguageModelBotMinds implements BotMinds {
     return LocalDate.ofInstant(clock.instant(), ZoneOffset.UTC);
   }
 
+  private static UserMessage messageOf(BotQuestion question) {
+    var message =
+        UserMessage.builder()
+            .text(String.join("\n\n", question.game(), question.situation(), question.task()));
+    BotPicture picture = question.picture();
+    if (picture != null) {
+      message.media(new Media(MimeTypeUtils.IMAGE_PNG, new ByteArrayResource(picture.png().get())));
+    }
+    return message.build();
+  }
+
   private CompletableFuture<Optional<String>> ask(LanguageModel model, BotQuestion question) {
     return CompletableFuture.supplyAsync(
             () ->
@@ -166,12 +181,8 @@ class LanguageModelBotMinds implements BotMinds {
                         model,
                         List.of(
                             new SystemMessage(HOUSE_RULES + "\n" + question.level().personality()),
-                            new UserMessage(
-                                String.join(
-                                    "\n\n",
-                                    question.game(),
-                                    question.situation(),
-                                    question.task()))))),
+                            messageOf(question))),
+                    question.longestReply()),
             asking)
         .exceptionally(failure -> {
           LOG.warn(

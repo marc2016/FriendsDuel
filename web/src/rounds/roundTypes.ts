@@ -149,6 +149,8 @@ export type RoundTypeBlocks = {
   answerField?: AnswerFieldSettings
   taskPanel?: TaskPanel
   avatarCues?: (effect: RoundEffect) => AvatarCue[]
+  /** Whether thinking bots sit out a round with these settings although they know the game. */
+  thinkingBotsSitOut?: (settings: RoundSettings) => boolean
   /** The phone view brings its own button for `BUZZ`, so the platform shows no buzzer. */
   ownBuzzer?: boolean
   /**

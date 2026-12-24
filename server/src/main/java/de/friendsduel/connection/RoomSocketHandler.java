@@ -689,8 +689,9 @@ class RoomSocketHandler extends TextWebSocketHandler {
   }
 
   private Room withGameAndBots(Room room, Nickname admin, RoundType<?, ?> game, int bots) {
-    Room prepared =
-        room.withPlaylistEntryAddedBy(admin, game.id(), roundTypes.defaultSettingsOf(game));
+    Map<String, Object> settings =
+        bots == 0 ? roundTypes.defaultSettingsOf(game) : roundTypes.settingsAgainstBotsOf(game);
+    Room prepared = room.withPlaylistEntryAddedBy(admin, game.id(), settings);
     for (int bot = 0; bot < bots; bot++) {
       prepared = prepared.withBotAddedBy(admin, null, roundTypes.botLevelFor(game));
     }

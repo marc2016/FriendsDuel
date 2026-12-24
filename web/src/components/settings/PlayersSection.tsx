@@ -2,27 +2,7 @@ import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { AiKeysSection, type AiKeyControls } from './AiKeysSection'
 import type { BotLevel, PlayerView, RoomView, Team, TeamView } from '@/generated/messages'
-
-export const BOT_LEVELS: Record<BotLevel, string> = {
-  EASY: 'Leicht',
-  MEDIUM: 'Mittel',
-  HARD: 'Schwer',
-  QUIZ_ACE: 'KI · Quiz-Ass',
-  JOKER: 'KI · Spaßvogel',
-  BLUFFER: 'KI · Bluffer',
-}
-
-const RULE_LEVELS: BotLevel[] = ['EASY', 'MEDIUM', 'HARD']
-
-// Thinking bots: a language model writes their questions, hints and clues, with a key of the room
-// admin or set up by the site admin. They show only when there is one.
-const THINKING_LEVELS: { level: BotLevel; name: string; hint: string }[] = [
-  { level: 'QUIZ_ACE', name: 'Quiz-Ass', hint: 'weiß viel, rät klug' },
-  { level: 'JOKER', name: 'Spaßvogel', hint: 'albern, manchmal daneben' },
-  { level: 'BLUFFER', name: 'Bluffer', hint: 'lügt gern und gut' },
-]
-
-const thinks = (level: BotLevel) => THINKING_LEVELS.some((each) => each.level === level)
+import { BOT_LEVELS, RULE_LEVELS, THINKING_LEVELS, thinks } from '@/lib/botLevels'
 
 export type PlayerControls = {
   onAddBot: (level: BotLevel, team: Team | null) => void
@@ -134,7 +114,7 @@ function AddBot({ room, onAddBot }: { room: RoomView; onAddBot: PlayerControls['
       {thinkingOffered && (
         <div role="group" aria-label="KI-Bots" className="flex flex-col gap-2">
           <p className="text-sm text-muted-foreground">
-            KI-Bots denken mit: sie stellen Fragen, geben Tipps und bluffen.
+            KI-Bots denken mit: sie stellen Fragen, geben Tipps, bluffen und zeichnen.
           </p>
           <div className="grid grid-cols-3 gap-2">
             {THINKING_LEVELS.map((each) => (

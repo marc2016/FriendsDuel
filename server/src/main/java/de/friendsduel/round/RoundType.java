@@ -92,6 +92,18 @@ public interface RoundType<S extends Record, R> {
     return botsCanPlay();
   }
 
+  /** Whether thinking bots take part in a round with these settings. */
+  default boolean thinkingBotsCanPlay(S settings) {
+    return thinkingBotsCanPlay();
+  }
+
+  /**
+   * The settings for a single player against bots, where bots cannot play with the default ones.
+   */
+  default S settingsAgainstBots() {
+    return defaultSettings();
+  }
+
   /**
    * Whether a single player gets something out of a round without opponents, so that the library
    * can offer to try the game out although bots sit it out.

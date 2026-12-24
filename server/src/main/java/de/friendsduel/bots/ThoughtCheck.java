@@ -12,8 +12,6 @@ import java.util.regex.Pattern;
  */
 final class ThoughtCheck {
 
-  static final int MAX_LENGTH = 400;
-
   // Word stems, matched at the start of a word, in lower case without umlauts.
   private static final Pattern LEFT_OUT =
       Pattern.compile(
@@ -24,9 +22,9 @@ final class ThoughtCheck {
 
   private ThoughtCheck() {}
 
-  static Optional<String> checked(String reply) {
+  static Optional<String> checked(String reply, int longest) {
     String text = reply.strip();
-    if (text.isEmpty() || text.length() > MAX_LENGTH || touchesLeftOutTopics(text)) {
+    if (text.isEmpty() || text.length() > longest || touchesLeftOutTopics(text)) {
       return Optional.empty();
     }
     return Optional.of(text);

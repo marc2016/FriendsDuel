@@ -5,6 +5,9 @@
 /* The wall of a television with 4:3, for example a tablet. */
 @custom-variant narrow-wall (@container round-view (max-aspect-ratio: 32/25));
 
+/* A window with little height, such as that of a small laptop. */
+@custom-variant low-window (@media (height < 50rem));
+
 @theme inline {
   --font-sans: var(--font-sans);
   --font-display: var(--font-display);
@@ -2889,14 +2892,22 @@
   width: 8rem;
 }
 
-.room-invitation dl {
+.room-invitation dl,
+.room-invitation-text {
   display: flex;
-  min-width: 0;
-  flex: 1;
-  container-type: inline-size;
   flex-direction: column;
   align-items: center;
   gap: 0.25rem;
+}
+
+.room-invitation dl {
+  width: 100%;
+}
+
+.room-invitation-text {
+  min-width: 0;
+  flex: 1;
+  container-type: inline-size;
 }
 
 .room-invitation dt {
@@ -2928,10 +2939,14 @@
   width: 111px;
 }
 
-.footer-bar .room-invitation dl {
+.footer-bar .room-invitation dl,
+.footer-bar .room-invitation-text {
+  align-items: flex-start;
+}
+
+.footer-bar .room-invitation-text {
   flex: none;
   container-type: normal;
-  align-items: flex-start;
 }
 
 .footer-bar .room-invitation dt {

@@ -1,0 +1,70 @@
+import { expect, test } from '@playwright/test'
+import {
+  closeOpenDevices,
+  followInvitation,
+  invitationLink,
+  joinRoom,
+  phone,
+  playersIn,
+  playlistOf,
+} from './lobby'
+
+test.afterEach(closeOpenDevices)
+
+test('a visitor opens a quick game from the library and a friend joins by its link', async ({
+  browser,
+}) => {
+  const anna = await phone(browser)
+  const ben = await phone(browser)
+
+  await anna.goto('/')
+  await anna.getByRole('link', { name: 'Spielebibliothek' }).click()
+  await anna.getByRole('link', { name: /Schätzduell/ }).click()
+  await expect(anna).toHaveURL('/spiele/estimationDuel')
+  await anna.getByRole('textbox', { name: 'Du spielst als' }).fill('Anna')
+  await anna.getByRole('button', { name: 'Schnelles Spiel eröffnen' }).click()
+
+  await expect(invitationLink(anna)).toBeVisible()
+  await expect(playlistOf(anna)).toContainText('Schätzduell')
+  await followInvitation(ben, anna)
+  await joinRoom(ben, 'Ben', 'Blau')
+  await expect(playersIn(anna, 'Blau')).toHaveText(['Ben'])
+})
+
+test('a visitor is in a game with bots at once and comes back to the game afterwards', async ({
+  browser,
+}) => {
+  const anna = await phone(browser)
+
+  await anna.goto('/spiele/estimationDuel')
+  await anna.getByLabel('Anzahl Bots').fill('2')
+  await anna.getByRole('button', { name: 'Mit Bots starten' }).click()
+
+  await expect(anna.getByText(/^Frage 1 von 5/)).toBeVisible()
+  await anna.reload()
+  await expect(anna.getByText(/^Frage 1 von 5/)).toBeVisible()
+
+  await anna.getByRole('button', { name: 'Runde überspringen' }).click()
+  await anna.getByRole('button', { name: 'Zurück in die Lobby' }).click()
+  await anna.getByRole('button', { name: 'Raum verlassen' }).click()
+  await expect(anna.getByRole('heading', { name: 'Schätzduell' })).toBeVisible()
+})
+
+for (const [screen, viewport] of Object.entries({
+  PC: { width: 1440, height: 900 },
+  tablet: { width: 820, height: 1180 },
+})) {
+  test(`both columns of the details stand in line on a ${screen}`, async ({ browser }) => {
+    const anna = await phone(browser, { viewport })
+    await anna.goto('/spiele/estimationDuel')
+
+    const left = anna.getByRole('region', { name: 'So geht’s' })
+    const right = anna.getByRole('form', { name: 'Allein mit Bots' })
+    await expect(right).toBeVisible()
+    const bottom = async (of: typeof left) => {
+      const box = (await of.boundingBox())!
+      return box.y + box.height
+    }
+    expect(Math.abs((await bottom(left)) - (await bottom(right)))).toBeLessThanOrEqual(1)
+  })
+}

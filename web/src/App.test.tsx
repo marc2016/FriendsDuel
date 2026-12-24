@@ -754,7 +754,7 @@ describe('App', () => {
     act(() => FakeWebSocket.latest.receive(LOBBY_OF_ANNA_AND_BEN))
 
     expect(screen.getByRole('region', { name: 'Team Blau' })).toHaveTextContent('Ben')
-    expect(screen.queryByRole('status')).not.toBeInTheDocument()
+    expect(screen.queryByText(/Verbinde mit Raum/)).not.toBeInTheDocument()
 
     act(() => FakeWebSocket.latest.receive({ type: 'roomLeft' }))
 

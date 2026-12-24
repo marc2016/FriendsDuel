@@ -6,6 +6,7 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type")
 @JsonSubTypes({
   @JsonSubTypes.Type(value = RoomView.class, name = "roomView"),
+  @JsonSubTypes.Type(value = GameCatalog.class, name = "gameCatalog"),
   @JsonSubTypes.Type(value = SeatGranted.class, name = "seatGranted"),
   @JsonSubTypes.Type(value = RoomFound.class, name = "roomFound"),
   @JsonSubTypes.Type(value = RoomLeft.class, name = "roomLeft"),
@@ -31,6 +32,7 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
 })
 public sealed interface ServerMessage
     permits RoomView,
+        GameCatalog,
         SeatGranted,
         RoomFound,
         RoomLeft,

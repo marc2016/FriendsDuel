@@ -34,6 +34,7 @@ import { hideAndSeek } from '@/rounds/hideAndSeek/hideAndSeek'
 import { alienAlarm } from '@/rounds/alienAlarm/alienAlarm'
 import { sameWavelength } from '@/rounds/sameWavelength/sameWavelength'
 import { pixelRace } from '@/rounds/pixelRace/pixelRace'
+import { mapPin } from '@/rounds/mapPin/mapPin'
 import { hotPotato } from '@/rounds/hotPotato/hotPotato'
 import { confettiBomb } from '@/rounds/confettiBomb/confettiBomb'
 
@@ -198,6 +199,7 @@ export const ROUND_TYPE_BLOCKS: Partial<Record<string, RoundTypeBlocks>> = {
   sameWavelength,
   confettiBomb,
   pixelRace,
+  mapPin,
 }
 
 export function roundTypeOf(roundTypes: RoundTypeView[], roundType: string) {

@@ -8,8 +8,8 @@ Alles auf einen Blick, mit Video: [marc2016.github.io/FriendsDuel](https://marc2
 
 ## Was FriendsDuel kann
 
-- **Dreiundzwanzig Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich?, Zeichnen & Raten, Stadt, Land, Fluss, Tabu, Bluff-Quiz, Bildzoom, Reaktionsrunde, Tipp-Rennen, Heiße Kartoffel, Stapelturm, Farbfolge, Blind-Stoppuhr, Pixel-Schlangen, Versteckspiel, Alien-Alarm, Gleiche Welle, Konfetti-Bombe, Pixel-Rennen und Turmverteidigung, dazu Filmplakate, wenn ein TMDB-Schlüssel eingerichtet ist, und das Musikquiz, wenn der Hauptadmin es einschaltet.
-- **Tausende Inhalte dabei:** 400 Umfragen, 586 Mehrheitsfragen, 806 Schätzfragen, 461 Wortpaare, 1.030 Begriffe, 663 Zeichenbegriffe, 3.369 Antworten für Stadt, Land, Fluss, 1.293 Tabu-Karten, 432 Bluff-Fragen, 558 Bilder, 310 Skalen für Gleiche Welle und 683 Lieder fürs Musikquiz, auf Deutsch und geprüft. Noch nie gestellte Fragen kommen zuerst dran.
+- **Vierundzwanzig Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich?, Zeichnen & Raten, Stadt, Land, Fluss, Tabu, Bluff-Quiz, Bildzoom, Reaktionsrunde, Tipp-Rennen, Heiße Kartoffel, Stapelturm, Farbfolge, Blind-Stoppuhr, Pixel-Schlangen, Versteckspiel, Alien-Alarm, Gleiche Welle, Konfetti-Bombe, Pixel-Rennen, Wo liegt das? und Turmverteidigung, dazu Filmplakate, wenn ein TMDB-Schlüssel eingerichtet ist, und das Musikquiz, wenn der Hauptadmin es einschaltet.
+- **Tausende Inhalte dabei:** 400 Umfragen, 586 Mehrheitsfragen, 806 Schätzfragen, 461 Wortpaare, 1.030 Begriffe, 663 Zeichenbegriffe, 3.369 Antworten für Stadt, Land, Fluss, 1.293 Tabu-Karten, 432 Bluff-Fragen, 558 Bilder, 310 Skalen für Gleiche Welle, 743 Orte für die Deutschlandkarte und 683 Lieder fürs Musikquiz, auf Deutsch und geprüft. Noch nie gestellte Fragen kommen zuerst dran.
 - **Am Tisch oder online:** Ein Fernseher zeigt das Spiel groß, die Handys sind Buzzer und Eingabe. Oder jeder spielt an seinem eigenen Gerät.
 - **Ein Abend nach Wunsch:** Der Raum-Admin stellt eine Playlist aus Runden zusammen, jede mit eigenen Einstellungen und einem Punkte-Multiplikator von ×1 bis ×5.
 - **Ihr stimmt ab:** Auf Wunsch wählen die Spieler die Spiele selbst, per Wunschzettel, Mehrheit, verteilten Stimmen oder Lostopf. Die Playlist darf dann leer sein.
@@ -393,6 +393,22 @@ Alle fahren gleichzeitig mit kleinen Pixelautos um die Wette, jeder steuert sein
 
 <p>
   <img src="docs/screenshots/pixel-race/game/phone-race.png" alt="Handy beim Pixel-Rennen: der eigene Platz, das Extra und die Knöpfe Links und Rechts" width="250">
+</p>
+
+### Wo liegt das?
+
+Ein Ort wird genannt, etwa eine Stadt, ein Berg oder ein Schloss, und alle stecken geheim eine Nadel in die Deutschlandkarte. Wer am nächsten dran ist, holt die Punkte für sein Team.
+
+- Die Karte zeigt Bundesländer und große Flüsse, aber keinen Namen. Wer es schwerer mag, schaltet die Ländergrenzen ab.
+- Nach 30 Sekunden zählt die Nadel dort, wo sie gerade steckt. Dann zeigt die Karte alle Nadeln und wie viele Kilometer jeder daneben lag.
+- Wer höchstens 10 Kilometer entfernt ist, holt für sein Team einen Volltreffer-Bonus.
+- 743 Orte in sechs Paketen, von großen Städten über Berge und Seen bis zu lustigen Ortsnamen wie Elend und Lederhose und „Wo kommt das her?“.
+
+![Wo liegt das? auf dem Fernseher: die Deutschlandkarte mit allen Nadeln, der Flagge am gesuchten Ort und der Rangliste nach Kilometern](docs/screenshots/map-pin/tv-reveal.png)
+
+<p>
+  <img src="docs/screenshots/map-pin/phone-pinning.png" alt="Handy bei Wo liegt das?: der gesuchte Ort, die Karte mit der eigenen Nadel und der Knopf Hier liegt’s" width="250">
+  <img src="docs/screenshots/map-pin/phone-reveal.png" alt="Handy bei der Auflösung: die Karte mit allen Nadeln und die Rangliste nach Kilometern" width="250">
 </p>
 
 ### Reaktionsrunde

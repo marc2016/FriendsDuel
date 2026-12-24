@@ -370,6 +370,28 @@ const MOTIFS = [
     ]),
   },
   {
+    id: "mapPin",
+    name: "Wo liegt das?",
+    grid: fromRows([
+      ".....KK.........",
+      "....KGGKK.KKK...",
+      "..KKKGGGGKGGGK..",
+      ".KGGGGGGGGGGGK..",
+      ".KGGGGGKKKKGGGK.",
+      ".KGGGGKRRRRKGGK.",
+      "KGGGGKRWRRRRKGK.",
+      "KGGGGKRRRRRRKGGK",
+      "KGGGGKRRRRRRKGGK",
+      ".KGGGGKRRRRKGKK.",
+      ".KGGGGGKRRKGGK..",
+      ".KGGGGGKRRKGGGK.",
+      "..KGGGGGKKGGGGGK",
+      "..KGGGGGGGGGGGK.",
+      "..KGGGGGGGGGGK..",
+      "...KKKKKKKKKK...",
+    ]),
+  },
+  {
     id: "alienAlarm",
     name: "Alien-Alarm",
     grid: fromRows([

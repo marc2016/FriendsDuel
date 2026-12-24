@@ -107,6 +107,7 @@ import de.friendsduel.stats.Evenings;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
+import java.util.Arrays;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
@@ -118,6 +119,8 @@ import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.stream.Stream;
 import org.jspecify.annotations.Nullable;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.event.EventListener;
@@ -128,10 +131,13 @@ import org.springframework.web.socket.WebSocketSession;
 import org.springframework.web.socket.handler.TextWebSocketHandler;
 import tools.jackson.core.JacksonException;
 import tools.jackson.databind.json.JsonMapper;
+import tools.jackson.databind.module.SimpleModule;
 
 @Component
 class RoomSocketHandler extends TextWebSocketHandler {
 
+  private static final Logger LOG = LoggerFactory.getLogger(RoomSocketHandler.class);
+  private static final String UNREADABLE = "Diese Nachricht verstehe ich nicht.";
   private static final Duration SAVE_OF_LIGHT_CHANGES = Duration.ofSeconds(2);
 
   private final JsonMapper json;
@@ -176,7 +182,10 @@ class RoomSocketHandler extends TextWebSocketHandler {
       @Value("${friendsduel.intro.enabled:true}") boolean introEnabled,
       @Value("${friendsduel.break.way-back:3s}") Duration wayBackFromBreak,
       @Value("${friendsduel.show.advance:MANUAL}") ShowAdvance showAdvance) {
-    this.json = json;
+    this.json =
+        json.rebuild()
+            .addModule(new SimpleModule().addDeserializer(String.class, new TextThatCanBeSaved()))
+            .build();
     this.rooms = rooms;
     this.participants = participants;
     this.clock = clock;
@@ -234,17 +243,28 @@ class RoomSocketHandler extends TextWebSocketHandler {
       handle(session, readable(message));
     } catch (RejectionException rejection) {
       participants.reply(session, new Rejected(rejection.getMessage()));
+    } catch (RuntimeException unexpected) {
+      // Closing the connection would only make the device send the same again once it is back.
+      LOG.warn(
+          "A message could not be handled: {} at {}",
+          unexpected,
+          Arrays.stream(unexpected.getStackTrace()).findFirst().orElse(null));
+      LOG.debug("The whole failure", unexpected);
+      participants.reply(
+          session, new Rejected("Das hat leider nicht geklappt. Versuch es noch einmal."));
     }
   }
 
   private ClientMessage readable(TextMessage message) {
     try {
-      return json.readValue(message.getPayload(), ClientMessage.class);
+      ClientMessage read = json.readValue(message.getPayload(), ClientMessage.class);
+      if (read == null) {
+        throw new RejectionException(UNREADABLE);
+      }
+      return read;
     } catch (JacksonException unreadable) {
       throw new RejectionException(
-          isAboutTheAvatar(unreadable)
-              ? "Diese Figur gibt es so nicht."
-              : "Diese Nachricht verstehe ich nicht.");
+          isAboutTheAvatar(unreadable) ? "Diese Figur gibt es so nicht." : UNREADABLE);
     }
   }
 

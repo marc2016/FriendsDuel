@@ -65,7 +65,12 @@ export function MatchPage({
   const problemAt = (place: Place) => (placeOfProblem === place ? problem : undefined)
   const platformProblem = problemAt('platform')
   const actInRoundView: Act = (action, input) => {
-    setSender({ roundView: action })
+    // A figure sends twenty steps a second; the page needs to render anew only for a new sender.
+    setSender((now) =>
+      typeof now === 'object' && now.roundView === action && !now.inBar
+        ? now
+        : { roundView: action },
+    )
     onAct(action, input)
   }
   const actInBar: Act = (action, input) => {

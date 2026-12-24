@@ -304,6 +304,28 @@ const MOTIFS = [
     ]),
   },
   {
+    id: "hideAndSeek",
+    name: "Versteckspiel",
+    grid: fromRows([
+      "................",
+      "....KKKKKKKK....",
+      "...KOOOOOOOOK...",
+      "...KNNNNNNNNK...",
+      "..KLLLLLLLLLLK..",
+      "..KNNNNNNNNNNK..",
+      "..KNWWNNNNWWNK..",
+      "..KNWKNNNNWKNK..",
+      "..KNWWNNNNWWNK..",
+      "..KNNNNNNNNNNK..",
+      "..KLLLLLLLLLLK..",
+      "..KNNNNNNNNNNK..",
+      "...KNNNNNNNNK...",
+      "....KKKKKKKK....",
+      "....YYY..YYY....",
+      "................",
+    ]),
+  },
+  {
     id: "pixelSnakes",
     name: "Pixel-Schlangen",
     grid: fromRows([

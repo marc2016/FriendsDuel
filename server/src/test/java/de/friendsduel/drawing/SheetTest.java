@@ -1,4 +1,4 @@
-package de.friendsduel.round.drawingguess;
+package de.friendsduel.drawing;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -79,5 +79,17 @@ class SheetTest {
     assertThatThrownBy(() -> full.requireRoomFor(StrokePiece.read("1001:0:0a0b")))
         .hasMessage("Das Bild ist voll.");
     full.requireRoomFor(StrokePiece.read("1000:0:0a0b"));
+  }
+
+  @Test
+  void takingTheLastStrokeBackLeavesTheEarlierOnesAndAnEmptySheetEmpty() {
+    Sheet sheet =
+        Sheet.empty()
+            .with(StrokePiece.read("1:0:0a0b"))
+            .with(StrokePiece.read("2:3:0c0d"))
+            .with(StrokePiece.read("2:3:0e0f"));
+
+    assertThat(sheet.withoutLastStroke().texts()).containsExactly("1:0:0a0b");
+    assertThat(Sheet.empty().withoutLastStroke()).isEqualTo(Sheet.empty());
   }
 }

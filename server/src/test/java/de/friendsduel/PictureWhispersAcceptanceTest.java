@@ -1,0 +1,153 @@
+package de.friendsduel;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.function.Predicate;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
+import org.springframework.boot.test.context.TestConfiguration;
+import org.springframework.boot.test.web.server.LocalServerPort;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Primary;
+import org.springframework.jdbc.core.simple.JdbcClient;
+import tools.jackson.databind.JsonNode;
+
+@SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT)
+class PictureWhispersAcceptanceTest {
+
+  private static final String STROKE = "1:2:0a0b0c0d";
+
+  @TestConfiguration
+  static class ArtificialTimeProvided {
+
+    @Bean
+    @Primary
+    ArtificialTime artificialTime() {
+      return new ArtificialTime();
+    }
+  }
+
+  @LocalServerPort private int port;
+  @Autowired private JdbcClient jdbc;
+
+  @Test
+  void whileEveryoneDrawsAndDescribesASentenceOnlyReachesWhoWroteAndWhoDrawsIt() throws Exception {
+    try (var anna = BrowserConnection.open(port);
+        var ben = BrowserConnection.open(port);
+        var carla = BrowserConnection.open(port);
+        var dennis = BrowserConnection.open(port);
+        var screen = BrowserConnection.open(port)) {
+      String code = anna.openRoom("Anna");
+      ben.joinRoom(code, "Ben", "RED");
+      carla.joinRoom(code, "Carla", "BLUE");
+      dennis.joinRoom(code, "Dennis", "BLUE");
+      screen.watchRoom(code);
+      Map<String, BrowserConnection> players = new LinkedHashMap<>();
+      players.put("Anna", anna);
+      players.put("Ben", ben);
+      players.put("Carla", carla);
+      players.put("Dennis", dennis);
+      anna.addPlaylistEntry("pictureWhispers");
+      anna.startEveningPastTheCard();
+
+      Map<String, String> sentences = new LinkedHashMap<>();
+      for (var player : players.entrySet()) {
+        JsonNode offer =
+            contentIn(player.getValue().nextViewWhere(phaseIs("CHOOSING"))).get("offer");
+        sentences.put(player.getKey(), offer.get("sentences").get(1).asString());
+      }
+      for (BrowserConnection player : players.values()) {
+        player.actInRound("SUGGEST", null, 2);
+      }
+      Map<String, String> drawers = new LinkedHashMap<>();
+      for (var player : players.entrySet()) {
+        JsonNode task = contentIn(player.getValue().nextViewWhere(phaseIs("PASSING"))).get("task");
+        String owner = task.get("chainOf").asString();
+        assertThat(task.get("sentence").asString()).isEqualTo(sentences.get(owner));
+        drawers.put(owner, player.getKey());
+      }
+      for (BrowserConnection player : players.values()) {
+        player.actInRound("DRAW", STROKE, 1);
+        player.actInRound("DRAW", "done", 1);
+      }
+      for (BrowserConnection player : players.values()) {
+        JsonNode task = contentIn(player.nextViewWhere(passIs(2))).get("task");
+        assertThat(task.get("strokes").get(0).asString()).isEqualTo(STROKE);
+        assertThat(task.get("sentence").isNull()).isTrue();
+      }
+      screen.nextViewWhere(passIs(2));
+
+      for (String owner : sentences.keySet()) {
+        for (var player : players.entrySet()) {
+          boolean mayKnow = List.of(owner, drawers.get(owner)).contains(player.getKey());
+          assertThat(
+                  player.getValue().everythingReceived().toString().contains(sentences.get(owner)))
+              .as("%s got the sentence of %s", player.getKey(), owner)
+              .isEqualTo(mayKnow);
+        }
+        assertThat(screen.everythingReceived().toString()).doesNotContain(sentences.get(owner));
+      }
+      assertThat(screen.everythingReceived().toString()).doesNotContain(STROKE);
+    }
+  }
+
+  private static Predicate<JsonNode> phaseIs(String phase) {
+    return view -> phase.equals(contentIn(view).path("phase").asString(""));
+  }
+
+  private static Predicate<JsonNode> passIs(int number) {
+    return view -> contentIn(view).path("passNumber").asInt(0) == number;
+  }
+
+  private static JsonNode contentIn(JsonNode view) {
+    return view.path("match").path("round").path("content");
+  }
+
+  @Test
+  void aBotSitsOutAndDoesNotCountAsOneOfTheFourPlayers() throws Exception {
+    try (var anna = BrowserConnection.open(port);
+        var ben = BrowserConnection.open(port);
+        var carla = BrowserConnection.open(port);
+        var dennis = BrowserConnection.open(port)) {
+      String code = anna.openRoom("Anna");
+      ben.joinRoom(code, "Ben", "RED");
+      carla.joinRoom(code, "Carla", "BLUE");
+      dennis.joinRoom(code, "Dennis", "BLUE");
+      anna.addBot("HARD", "BLUE");
+      anna.addPlaylistEntry("pictureWhispers");
+      anna.startEveningPastTheCard();
+
+      JsonNode content = contentIn(anna.nextViewWhere(phaseIs("CHOOSING")));
+
+      assertThat(content.get("players").findValuesAsString("nickname"))
+          .containsExactlyInAnyOrder("Anna", "Ben", "Carla", "Dennis");
+      assertThat(content.get("passCount").asInt()).isEqualTo(3);
+    }
+  }
+
+  @Test
+  void withEverySentenceSwitchedOffTheChoiceOfGamesShowsItAsNotAvailableWithTheReason()
+      throws Exception {
+    jdbc.sql("UPDATE whisper_sentences SET enabled = FALSE").update();
+    try (var anna = BrowserConnection.open(port)) {
+      JsonNode view = anna.openRoomSeeingView("Anna");
+
+      JsonNode game =
+          view.get("roundTypes")
+              .valueStream()
+              .filter(roundType -> roundType.get("id").asString().equals("pictureWhispers"))
+              .findFirst()
+              .orElseThrow();
+      assertThat(game.get("offered").asBoolean()).isFalse();
+      assertThat(game.get("notOfferedReason").asString())
+          .isEqualTo("Im Katalog ist kein Startsatz eingeschaltet.");
+    } finally {
+      jdbc.sql("UPDATE whisper_sentences SET enabled = TRUE").update();
+    }
+  }
+}

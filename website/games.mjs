@@ -21,6 +21,7 @@ export const GAMES = [
   ['hideAndSeek', 'Versteckspiel', 'Als Fass verkleidet im Dunkeln stehen und hoffen, dass die Taschenlampe weiterzieht.'],
   ['alienAlarm', 'Alien-Alarm', 'Mit Lasern die Station halten, während von allen Seiten Aliens kommen.'],
   ['sockHunt', 'Sockenjagd', 'Geflügelte Socken mit Wäscheklammern einfangen, am besten gleich als Paar.'],
+  ['confettiBomb', 'Konfetti-Bombe', 'Einer sieht die Bombe, die anderen haben die Anleitung. Redet, bevor es Konfetti regnet.'],
   ['towerDefense', 'Turmverteidigung', 'Baut ein Labyrinth aus Kanonen und schickt den anderen eure Monster.'],
   ['posterRound', 'Filmplakate', 'Ein verpixeltes Plakat wird langsam scharf. Welcher Film ist es?', 'Mit kostenlosem TMDB-Schlüssel'],
   ['musicQuiz', 'Musikquiz', 'Zwei Sekunden Musik, dann fünf, dann zehn. Wer erkennt das Lied?', 'Schaltet der Betreiber ein'],

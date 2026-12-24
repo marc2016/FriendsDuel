@@ -45,7 +45,7 @@ public record Room(
     @Nullable GameVote vote) {
 
   private static final int MIN_PLAYERS = 2;
-  private static final int MAX_PLAYERS = 12;
+  public static final int MAX_PLAYERS = 12;
   private static final int MAX_SCORE = 99_999;
   private static final Duration ADMIN_ABSENCE_LIMIT = Duration.ofMinutes(2);
   private static final Duration ABANDONMENT_LIMIT = Duration.ofHours(24);
@@ -267,6 +267,26 @@ public record Room(
         lastActivityAt,
         changedMaxPlayers,
         look,
+        order,
+        preview,
+        advance,
+        choice,
+        vote);
+  }
+
+  public Room withLookSetBy(Nickname requester, RoomLook changedLook) {
+    requireAdmin(requester);
+    return new Room(
+        code,
+        players,
+        adminHandoverAt,
+        nobodyConnectedSince,
+        playlist,
+        match,
+        openedAt,
+        lastActivityAt,
+        maxPlayers,
+        changedLook,
         order,
         preview,
         advance,

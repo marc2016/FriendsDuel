@@ -88,6 +88,13 @@ export function invitationLink(page: Page) {
   return page.locator('dt:text-is("Einladungslink") + dd')
 }
 
+export async function chooseLook(page: Page, look: 'Pixel' | 'Trickfilm') {
+  const menu = await openSettings(page, 'Raum')
+  await menu.getByRole('radio', { name: look }).click()
+  await expect(menu.getByRole('radio', { name: look })).toBeChecked()
+  await closeSettings(page)
+}
+
 export const SETTINGS_SECTIONS = ['Raum', 'Spieler', 'Playlist', 'Spiele', 'Punkte'] as const
 type SettingsSection = (typeof SETTINGS_SECTIONS)[number]
 

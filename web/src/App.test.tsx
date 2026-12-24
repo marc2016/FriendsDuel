@@ -754,7 +754,7 @@ describe('App', () => {
     act(() => FakeWebSocket.latest.receive(LOBBY_OF_ANNA_AND_BEN))
 
     expect(screen.getByRole('region', { name: 'Team Blau' })).toHaveTextContent('Ben')
-    expect(screen.queryByRole('status')).not.toBeInTheDocument()
+    expect(screen.queryByText(/Verbinde mit Raum/)).not.toBeInTheDocument()
 
     act(() => FakeWebSocket.latest.receive({ type: 'roomLeft' }))
 
@@ -2676,15 +2676,34 @@ describe('look of the screens', () => {
     expect(Object.keys(window.localStorage)).toEqual([SESSION_KEY_STORAGE_NAME])
   })
 
-  it('offers the room admin no choice of look in the settings menu, since Pixel is the only one', async () => {
+  it('asks the server for Trickfilm when the room admin chooses it in the section Raum of the settings menu', async () => {
     const user = userEvent.setup()
     render(<App />)
     act(() => FakeWebSocket.latest.receive(LOBBY_OF_ANNA_AND_BEN_SEEN_BY_ANNA))
 
     await user.click(screen.getByRole('button', { name: 'Einstellungen' }))
+    await user.click(screen.getByRole('radio', { name: 'Trickfilm' }))
 
-    expect(screen.queryByRole('group', { name: 'Look' })).not.toBeInTheDocument()
-    expect(FakeWebSocket.latest.sent).toEqual([])
+    expect(FakeWebSocket.latest.sent).toEqual([{ type: 'setRoomLook', look: 'animated' }])
+  })
+
+  it('puts the screens of a room in Trickfilm in front of the sunny valley of Trickfilm', () => {
+    render(<App />)
+
+    act(() => FakeWebSocket.latest.receive({ ...LOBBY_OF_ANNA_AND_BEN, look: 'animated' }))
+
+    expect(shownLook()).toBe('animated')
+    expect(screen.getByTestId('look-backdrop')).toHaveAttribute('data-backdrop', 'animated')
+  })
+
+  it('gives a player without the role room admin no way to choose a look of their own', () => {
+    render(<App />)
+
+    act(() => FakeWebSocket.latest.receive({ ...LOBBY_OF_ANNA_AND_BEN, look: 'animated' }))
+
+    expect(screen.queryByRole('button', { name: 'Einstellungen' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('radio', { name: 'Pixel' })).not.toBeInTheDocument()
+    expect(shownLook()).toBe('animated')
   })
 
   it('shows the start page in Pixel', () => {

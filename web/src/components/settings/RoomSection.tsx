@@ -1,7 +1,10 @@
 import { useId, useState } from 'react'
+import { InvitationQrCode } from '@/components/InvitationQrCode'
+import { CopyLink } from '@/components/ShareLink'
 import { Button } from '@/components/ui/button'
 import type { RoomView, ShowAdvance } from '@/generated/messages'
 import { invitationLink } from '@/lib/invitation'
+import { LOOKS, type LookId } from '@/looks/looks'
 import { DelayedNumberSetting } from './DelayedNumberSetting'
 import { SwitchSetting } from './fields'
 
@@ -11,6 +14,7 @@ const MAX_PLAYERS = 12
 export type RoomControls = {
   onSetMaxPlayers: (maxPlayers: number) => void
   onSetShowAdvance: (advance: ShowAdvance) => void
+  onSetRoomLook: (look: LookId) => void
   onCloseRoom: () => void
 }
 
@@ -36,6 +40,7 @@ export function RoomSection({ room, controls }: RoomSectionProps) {
             </>
           )}
         </dl>
+        <InvitationQrCode code={room.code} />
         <CopyLink code={room.code} />
       </section>
       {editable && (
@@ -64,29 +69,41 @@ export function RoomSection({ room, controls }: RoomSectionProps) {
           onChange={(automatic) => controls.onSetShowAdvance(automatic ? 'AUTOMATIC' : 'MANUAL')}
         />
       </section>
+      <LookChoice look={room.look} onChoose={controls.onSetRoomLook} />
       <CloseRoom code={room.code} onClose={controls.onCloseRoom} />
     </div>
   )
 }
 
-function CopyLink({ code }: { code: string }) {
-  const [copied, markCopied] = useState(false)
-  if (!navigator.clipboard) return null
+type LookChoiceProps = {
+  look: LookId
+  onChoose: (look: LookId) => void
+}
+
+function LookChoice({ look, onChoose }: LookChoiceProps) {
   return (
-    <div className="flex flex-wrap items-center gap-3">
-      <Button
-        variant="secondary"
-        size="sm"
-        onClick={() =>
-          navigator.clipboard.writeText(invitationLink(code)).then(() => markCopied(true))
-        }
-      >
-        Link kopieren
-      </Button>
-      <span role="status" className="text-sm text-gold">
-        {copied && '✓ Kopiert'}
-      </span>
-    </div>
+    <section aria-label="Look" className="panel p-4">
+      <fieldset className="flex flex-col gap-2">
+        <legend className="mb-2 text-sm font-medium">Look</legend>
+        <div className="grid grid-cols-2 gap-3">
+          {Object.values(LOOKS).map((choice) => (
+            <label
+              key={choice.id}
+              className="relative flex h-12 items-center justify-center rounded-md border-2 border-input font-semibold has-checked:border-primary has-checked:bg-primary has-checked:text-primary-foreground has-focus-visible:ring-2 has-focus-visible:ring-ring"
+            >
+              <input
+                type="radio"
+                name="look"
+                className="absolute inset-0 cursor-pointer opacity-0"
+                checked={look === choice.id}
+                onChange={() => onChoose(choice.id)}
+              />
+              {choice.name}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    </section>
   )
 }
 

@@ -13,10 +13,11 @@ Alles auf einen Blick, mit Video: [marc2016.github.io/FriendsDuel](https://marc2
 - **Am Tisch oder online:** Ein Fernseher zeigt das Spiel groß, die Handys sind Buzzer und Eingabe. Oder jeder spielt an seinem eigenen Gerät.
 - **Ein Abend nach Wunsch:** Der Raum-Admin stellt eine Playlist aus Runden zusammen, jede mit eigenen Einstellungen und einem Punkte-Multiplikator von ×1 bis ×5.
 - **Ihr stimmt ab:** Auf Wunsch wählen die Spieler die Spiele selbst, per Wunschzettel, Mehrheit, verteilten Stimmen oder Lostopf. Die Playlist darf dann leer sein.
+- **Spielebibliothek:** Alle Spiele auf einen Blick, von der Startseite aus. Ein Klick eröffnet ein schnelles Spiel mit einem Link für die Freunde oder startet es allein mit Bots.
 - **Bots als Gegner:** Zu zweit, bei ungleichen Teams oder zum Ausprobieren holt der Raum-Admin Bots dazu, leicht, mittel oder schwer. Sie spielen Umfragebrett, Filmplakate, Schätzduell und Mehrheit gewinnt mit und zählen in keiner Bestenliste.
 - **Eigene Figuren:** Jeder baut sich eine Pixel-Figur, die im Spiel für ihr Team auf der Bühne steht.
 - **Großer Einzug:** Vor der ersten Runde fährt jede Figur in einer Limousine vor und läuft über den roten Teppich in die Show, während Fotografen blitzen.
-- **Pixel-Look:** Retro-Arcade mit Synthwave-Sonne, Pixel-Schrift und Pixel-Figuren auf allen Bildschirmen.
+- **Zwei Looks:** Pixel ist Retro-Arcade mit Synthwave-Sonne und Pixel-Schrift; Trickfilm sieht aus wie ein 3D-Animationsfilm, mit sonnigem Tal, weichen, glänzenden Formen, runden Figuren wie aus Vinyl und runder Schrift, bis hin zum Einzug mit Limousine und rotem Teppich. Der Raum-Admin wählt den Look im Raum-Menü, alle Bildschirme folgen sofort.
 - **Ton auf dem Fernseher:** Buzzer, Rundenstart, Punkte und eine Fanfare zum Sieg.
 - **Nichts geht verloren:** Wer die Verbindung verliert, kehrt auf seinen Platz zurück. Auch nach einem Neustart des Servers geht der Abend dort weiter, wo er stand.
 - **Konten und Bestenliste:** Gäste spielen ohne Konto. Wer will, registriert sich und bekommt gezählte Abende, Siegquote und einen Platz in der Bestenliste.
@@ -31,17 +32,24 @@ Beides ist dasselbe Spiel im selben Raum, man kann es also auch mischen.
 
 ## So läuft ein Abend
 
-**1. Raum eröffnen.** Spitzname eingeben, Figur bauen, Team wählen, „Raum eröffnen“. Die anderen öffnen den Einladungslink oder tippen den Raum-Code ein.
+**1. Raum eröffnen.** Spitzname eingeben, Figur bauen, Team wählen, „Raum eröffnen“. Die anderen scannen den QR-Code, öffnen den Einladungslink oder tippen den Raum-Code ein.
 
 <p>
   <img src="docs/screenshots/phone-start.png" alt="Startseite auf dem Handy: Raum-Code suchen, Spitzname, Figur und Team wählen, Raum eröffnen" width="250">
   <img src="docs/screenshots/phone-figur.png" alt="Baukasten für die Figur: Stufe, Hautfarbe, Frisur oder Kopfbedeckung, Haarfarbe" width="250">
-  <img src="docs/screenshots/phone-lobby.png" alt="Lobby auf dem Handy mit beiden Teams und der Playlist" width="250">
+  <img src="docs/screenshots/phone-lobby.png" alt="Lobby auf dem Handy mit Playlist, QR-Code und beiden Teams" width="250">
+</p>
+
+Noch schneller geht es über die Spielebibliothek: Spiel aussuchen, „Schnelles Spiel eröffnen“ und den Link verschicken. Oder allein mit Bots ausprobieren.
+
+<p>
+  <img src="docs/screenshots/game-library/phone-library.png" alt="Spielebibliothek auf dem Handy mit Karten für jedes Spiel" width="250">
+  <img src="docs/screenshots/game-library/phone-details.png" alt="Details des Schätzduells mit „Schnelles Spiel eröffnen“ und „Mit Bots starten“" width="250">
 </p>
 
 **2. Lobby und Playlist.** Der Fernseher zeigt groß den Raum-Code. Der Raum-Admin stellt in den Einstellungen die Playlist zusammen und passt jede Runde an.
 
-![Lobby auf dem Fernseher: Raum-Code groß in der Mitte, Team Rot links, Team Blau rechts](docs/screenshots/tv-lobby.png)
+![Lobby auf dem Fernseher: QR-Code und Raum-Code oben rechts, Team Rot links, Team Blau rechts](docs/screenshots/tv-lobby.png)
 
 <p>
   <img src="docs/screenshots/phone-playlist.png" alt="Einstellungen, Abschnitt Playlist mit fünf Runden" width="250">

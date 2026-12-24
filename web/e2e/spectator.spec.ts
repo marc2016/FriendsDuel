@@ -930,8 +930,8 @@ test('the lobby on a 1920 × 1080 television stands each character of the room c
   const steps = invitation.getByRole('list', { name: 'So geht’s' })
   await expect(steps.getByRole('listitem')).toHaveText([
     /Handy zücken$/,
-    /Seite öffnen$/,
-    /Code eingeben$/,
+    /QR-Code scannen$/,
+    /Team wählen$/,
   ])
   const stepsBox = (await steps.boundingBox())!
   const plateBoxes = []

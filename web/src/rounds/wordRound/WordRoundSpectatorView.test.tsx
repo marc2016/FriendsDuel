@@ -280,6 +280,21 @@ describe('Stadt, Land, Fluss on the main screen', () => {
       .forEach((header) => expect(header).not.toHaveClass('tracking-wide'))
   })
 
+  it('writes the categories smaller on a wide wall with up to 4 players, so that a long one fits its low row', () => {
+    const { rerender } = renderTv(withPlayers(4, ['Gegenstand im Haushalt']))
+    screen
+      .getAllByRole('rowheader')
+      .forEach((header) =>
+        expect(header).toHaveClass('wide-wall:text-[0.8em]', 'wide-wall:leading-none'),
+      )
+
+    rerender(<wordRound.SpectatorView content={withPlayers(10, ['Gegenstand im Haushalt'])} />)
+
+    screen
+      .getAllByRole('rowheader')
+      .forEach((header) => expect(header).not.toHaveClass('wide-wall:text-[0.8em]'))
+  })
+
   it('hyphenates the headers of the table as German words', () => {
     renderTv(withPlayers(10, ['Sportart', 'Gegenstand im Haushalt']))
 

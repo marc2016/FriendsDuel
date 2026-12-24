@@ -26,6 +26,7 @@ import de.friendsduel.protocol.JoinRoom;
 import de.friendsduel.protocol.LeaveRoom;
 import de.friendsduel.protocol.MovePlayer;
 import de.friendsduel.protocol.MovePlaylistEntry;
+import de.friendsduel.protocol.OpenQuickGame;
 import de.friendsduel.protocol.OpenRoom;
 import de.friendsduel.protocol.PauseMatch;
 import de.friendsduel.protocol.Register;
@@ -56,8 +57,10 @@ import de.friendsduel.protocol.SetGameChoice;
 import de.friendsduel.protocol.SetMaxPlayers;
 import de.friendsduel.protocol.SetMultiplier;
 import de.friendsduel.protocol.SetPlaylistEntrySettings;
+import de.friendsduel.protocol.SetRoomLook;
 import de.friendsduel.protocol.SetShowAdvance;
 import de.friendsduel.protocol.ShowAccounts;
+import de.friendsduel.protocol.ShowGameCatalog;
 import de.friendsduel.protocol.ShowLeaderboard;
 import de.friendsduel.protocol.ShowProfile;
 import de.friendsduel.protocol.ShowSiteSettings;
@@ -87,7 +90,9 @@ import de.friendsduel.room.ShowAdvance;
 import de.friendsduel.round.BotThoughtArrived;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundInput;
+import de.friendsduel.round.RoundType;
 import de.friendsduel.round.RoundTypes;
+import de.friendsduel.round.SoloPlay;
 import de.friendsduel.round.posterround.tmdb.TmdbClient;
 import de.friendsduel.siteadmin.LanguageModel;
 import de.friendsduel.siteadmin.SiteAdminSignIn;
@@ -267,6 +272,9 @@ class RoomSocketHandler extends TextWebSocketHandler {
               account.ifPresent(signedIn -> saveFigureOfSeat(session, signedIn, openRoom.avatar()));
             });
       }
+      case ShowGameCatalog showGameCatalog ->
+          participants.reply(session, RoomProjection.gameCatalogOf(roundTypes));
+      case OpenQuickGame openQuickGame -> openQuickGame(session, openQuickGame);
       case FindRoom findRoom -> {
         Room found = rooms.find(findRoom.code());
         participants.reply(session, new RoomFound(found.code(), found.look()));
@@ -324,6 +332,9 @@ class RoomSocketHandler extends TextWebSocketHandler {
           changeRoomOf(
               session,
               (room, requester) -> room.withMaxPlayersSetBy(requester, setMaxPlayers.maxPlayers()));
+      case SetRoomLook setRoomLook ->
+          changeRoomOf(
+              session, (room, requester) -> room.withLookSetBy(requester, setRoomLook.look()));
       case AddPlaylistEntry addPlaylistEntry -> {
         roundTypes.requireOffered(addPlaylistEntry.roundType());
         changeRoomOf(
@@ -582,6 +593,80 @@ class RoomSocketHandler extends TextWebSocketHandler {
         accountSessions.requireSignedIn(session);
         participants.reply(session, StatsProjection.leaderboardViewOf(evenings.leaderboard()));
       }
+    }
+  }
+
+  private void openQuickGame(WebSocketSession session, OpenQuickGame request) {
+    participants.requireInNoRoom(session);
+    var nickname = new Nickname(request.nickname());
+    RoundType<?, ?> game = requireOnOffer(session, request.game());
+    int bots = request.bots() == null ? 0 : requireNumberOfBots(request.bots());
+    if (bots > 0 && roundTypes.soloPlayOf(game) == SoloPlay.IMPOSSIBLE) {
+      throw new RejectionException("Bots können dieses Spiel noch nicht spielen.");
+    }
+    Optional<Account> account = accountSessions.signedInAccount(session);
+    Room opened =
+        rooms.open(
+            nickname,
+            request.team(),
+            request.avatar(),
+            idOf(account),
+            showAdvance,
+            room -> withGameAndBots(room, nickname, game, bots));
+    inTurnOf(
+        opened.code(),
+        () -> {
+          takeSeat(session, bots == 0 ? opened : startedAtOnce(opened, nickname), nickname);
+          account.ifPresent(signedIn -> saveFigureOfSeat(session, signedIn, request.avatar()));
+        });
+  }
+
+  // A game switched off since the visitor saw the library: they get the current one.
+  private RoundType<?, ?> requireOnOffer(WebSocketSession session, String game) {
+    return roundTypes.available().stream()
+        .filter(roundType -> roundType.id().equals(game) && roundType.offered())
+        .findFirst()
+        .orElseThrow(() -> {
+          participants.reply(session, RoomProjection.gameCatalogOf(roundTypes));
+          return new RejectionException("Dieses Spiel ist gerade nicht verfügbar.");
+        });
+  }
+
+  private static int requireNumberOfBots(int bots) {
+    if (bots < 1 || bots >= Room.MAX_PLAYERS) {
+      throw new RejectionException(
+          "Es können 1 bis %d Bots mitspielen.".formatted(Room.MAX_PLAYERS - 1));
+    }
+    return bots;
+  }
+
+  private Room withGameAndBots(Room room, Nickname admin, RoundType<?, ?> game, int bots) {
+    Room prepared =
+        room.withPlaylistEntryAddedBy(admin, game.id(), roundTypes.defaultSettingsOf(game));
+    for (int bot = 0; bot < bots; bot++) {
+      prepared = prepared.withBotAddedBy(admin, null, roundTypes.botLevelFor(game));
+    }
+    return prepared;
+  }
+
+  // Alone against bots there is nobody to greet or to wait for, and the library has explained the
+  // game already: straight into its round. A room whose game cannot start is gone again.
+  private Room startedAtOnce(Room opened, Nickname admin) {
+    try {
+      return changeKeepingTime(
+              opened.code(),
+              room ->
+                  RoomChange.withoutEffects(
+                      room.startedBy(
+                              admin,
+                              clock.instant(),
+                              ThreadLocalRandom.current().nextLong(),
+                              roundTypes)
+                          .withNextRoundStartedBy(admin, clock.instant(), roundTypes)))
+          .room();
+    } catch (RejectionException cannotStart) {
+      delete(opened.code(), new RoomClosed());
+      throw cannotStart;
     }
   }
 

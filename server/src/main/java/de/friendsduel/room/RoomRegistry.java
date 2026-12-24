@@ -66,11 +66,23 @@ public class RoomRegistry implements AutoCloseable {
 
   public Room open(
       Nickname nickname, Team team, Avatar avatar, @Nullable UUID account, ShowAdvance advance) {
+    return open(nickname, team, avatar, account, advance, room -> room);
+  }
+
+  /** Opens a room that is prepared before anyone sees it or it is saved for the first time. */
+  public Room open(
+      Nickname nickname,
+      Team team,
+      Avatar avatar,
+      @Nullable UUID account,
+      ShowAdvance advance,
+      UnaryOperator<Room> preparation) {
     while (true) {
       Room room =
-          Room.openedBy(codeSource.get(), nickname, team, avatar, account)
-              .withShowAdvance(advance)
-              .withOpenedAndLastActiveAt(clock.instant());
+          preparation.apply(
+              Room.openedBy(codeSource.get(), nickname, team, avatar, account)
+                  .withShowAdvance(advance)
+                  .withOpenedAndLastActiveAt(clock.instant()));
       if (!store.holds(room.code()) && roomsByCode.putIfAbsent(room.code(), room) == null) {
         return saved(room);
       }

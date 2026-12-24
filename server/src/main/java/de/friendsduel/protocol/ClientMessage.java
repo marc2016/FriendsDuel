@@ -6,6 +6,8 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type")
 @JsonSubTypes({
   @JsonSubTypes.Type(value = OpenRoom.class, name = "openRoom"),
+  @JsonSubTypes.Type(value = ShowGameCatalog.class, name = "showGameCatalog"),
+  @JsonSubTypes.Type(value = OpenQuickGame.class, name = "openQuickGame"),
   @JsonSubTypes.Type(value = FindRoom.class, name = "findRoom"),
   @JsonSubTypes.Type(value = JoinRoom.class, name = "joinRoom"),
   @JsonSubTypes.Type(value = ReturnToSeat.class, name = "returnToSeat"),
@@ -17,6 +19,7 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
   @JsonSubTypes.Type(value = AddBot.class, name = "addBot"),
   @JsonSubTypes.Type(value = HandOverAdmin.class, name = "handOverAdmin"),
   @JsonSubTypes.Type(value = SetMaxPlayers.class, name = "setMaxPlayers"),
+  @JsonSubTypes.Type(value = SetRoomLook.class, name = "setRoomLook"),
   @JsonSubTypes.Type(value = AddPlaylistEntry.class, name = "addPlaylistEntry"),
   @JsonSubTypes.Type(value = RemovePlaylistEntry.class, name = "removePlaylistEntry"),
   @JsonSubTypes.Type(value = MovePlaylistEntry.class, name = "movePlaylistEntry"),
@@ -67,6 +70,8 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
 })
 public sealed interface ClientMessage
     permits OpenRoom,
+        ShowGameCatalog,
+        OpenQuickGame,
         FindRoom,
         JoinRoom,
         ReturnToSeat,
@@ -78,6 +83,7 @@ public sealed interface ClientMessage
         AddBot,
         HandOverAdmin,
         SetMaxPlayers,
+        SetRoomLook,
         AddPlaylistEntry,
         RemovePlaylistEntry,
         MovePlaylistEntry,

@@ -1,5 +1,6 @@
 package de.friendsduel;
 
+import static de.friendsduel.BrowserConnection.skipViews;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import org.junit.jupiter.api.Test;
@@ -8,7 +9,9 @@ import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import tools.jackson.databind.JsonNode;
 
-@SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT)
+@SpringBootTest(
+    webEnvironment = WebEnvironment.RANDOM_PORT,
+    properties = "friendsduel.test-round.enabled=true")
 class RoomLookAcceptanceTest {
 
   @LocalServerPort private int port;
@@ -30,7 +33,49 @@ class RoomLookAcceptanceTest {
   }
 
   @Test
-  void theRoomAdminCanNoLongerChooseAnotherLookAndPixelStays() throws Exception {
+  void theRoomAdminChoosesTheAnimatedLookAndTheTvAndAllThreePhonesShowIt() throws Exception {
+    try (var anna = BrowserConnection.open(port);
+        var ben = BrowserConnection.open(port);
+        var cleo = BrowserConnection.open(port);
+        var tv = BrowserConnection.open(port)) {
+      String code = anna.openRoom("Anna");
+      ben.joinRoom(code, "Ben", "BLUE");
+      cleo.joinRoom(code, "Cleo", "RED");
+      assertThat(tv.watchRoom(code).get("look").asString()).isEqualTo("pixel");
+      skipViews(2, anna);
+      skipViews(1, ben);
+
+      anna.setRoomLook("animated");
+
+      for (var device : new BrowserConnection[] {anna, ben, cleo, tv}) {
+        assertThat(device.nextView().get("look").asString()).isEqualTo("animated");
+      }
+    }
+  }
+
+  @Test
+  void aPlayerWithoutTheRoleRoomAdminIsRejectedAndNoDeviceChangesItsLook() throws Exception {
+    try (var anna = BrowserConnection.open(port);
+        var ben = BrowserConnection.open(port);
+        var tv = BrowserConnection.open(port);
+        var cleo = BrowserConnection.open(port)) {
+      String code = anna.openRoom("Anna");
+      ben.joinRoom(code, "Ben", "BLUE");
+      tv.watchRoom(code);
+      anna.nextView();
+
+      ben.setRoomLook("animated");
+
+      assertThat(ben.nextRejection().get("message").asString())
+          .isEqualTo("Das darf nur der Raum-Admin.");
+      anna.expectNoFurtherMessage();
+      tv.expectNoFurtherMessage();
+      assertThat(cleo.joinRoom(code, "Cleo", "RED").get("look").asString()).isEqualTo("pixel");
+    }
+  }
+
+  @Test
+  void aLookThatIsNoLongerOfferedIsRejectedAndPixelStays() throws Exception {
     try (var anna = BrowserConnection.open(port);
         var ben = BrowserConnection.open(port);
         var cleo = BrowserConnection.open(port)) {
@@ -44,6 +89,63 @@ class RoomLookAcceptanceTest {
           .isEqualTo("Diese Nachricht verstehe ich nicht.");
       ben.expectNoFurtherMessage();
       assertThat(cleo.joinRoom(code, "Cleo", "RED").get("look").asString()).isEqualTo("pixel");
+    }
+  }
+
+  @Test
+  void theRoomAdminChangesTheLookDuringARoundWhichRunsOnWithTheSameScoresTimeAndTurn()
+      throws Exception {
+    try (var anna = BrowserConnection.open(port);
+        var ben = BrowserConnection.open(port)) {
+      String code = anna.openRoom("Anna");
+      ben.joinRoom(code, "Ben", "BLUE");
+      anna.addTestRound(10);
+      anna.startEveningPastTheCard();
+      JsonNode before = ben.nextViewOfARound();
+      anna.skipEverythingSoFar();
+
+      anna.setRoomLook("animated");
+
+      JsonNode after = ben.nextView();
+      assertThat(after.get("look").asString()).isEqualTo("animated");
+      assertThat(after.get("match")).isEqualTo(before.get("match"));
+      ben.expectNoFurtherMessage();
+    }
+  }
+
+  @Test
+  void aPhoneThatLostItsConnectionInPixelReturnsToTheAnimatedLookChosenMeanwhile()
+      throws Exception {
+    try (var anna = BrowserConnection.open(port);
+        var ben = BrowserConnection.open(port);
+        var benAgain = BrowserConnection.open(port)) {
+      String code = anna.openRoom("Anna");
+      assertThat(ben.joinRoom(code, "Ben", "BLUE").get("look").asString()).isEqualTo("pixel");
+      anna.nextView();
+      ben.loseConnection();
+      anna.nextView();
+      anna.setRoomLook("animated");
+      anna.nextView();
+
+      JsonNode view = benAgain.returnToSeat(ben.sessionKey());
+
+      assertThat(view.get("look").asString()).isEqualTo("animated");
+    }
+  }
+
+  @Test
+  void theJoinPageAndATvOfARoomInTheAnimatedLookAreToldTheLook() throws Exception {
+    try (var anna = BrowserConnection.open(port);
+        var tv = BrowserConnection.open(port);
+        var visitor = BrowserConnection.open(port);
+        var dora = BrowserConnection.open(port)) {
+      String code = anna.openRoom("Anna");
+      anna.setRoomLook("animated");
+      anna.nextView();
+
+      assertThat(tv.watchRoom(code).get("look").asString()).isEqualTo("animated");
+      assertThat(visitor.findRoom(code).get("look").asString()).isEqualTo("animated");
+      assertThat(dora.openRoomSeeingView("Dora").get("look").asString()).isEqualTo("pixel");
     }
   }
 }

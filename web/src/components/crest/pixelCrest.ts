@@ -14,7 +14,7 @@ const COMPACT_HEIGHT = 66
 const UNIT = 200 / 60
 const SHIFT_X = -(CREST_GRID_WIDTH * UNIT - 200) / 2
 
-type Point = [number, number]
+export type Point = [number, number]
 type Cells = Map<string, string>
 
 // ---------- shapes ----------
@@ -30,7 +30,7 @@ function quadratic(from: Point, control: Point, to: Point): Point[] {
   })
 }
 
-function shieldOutline(inset: number): Point[] {
+export function shieldOutline(inset: number): Point[] {
   // inset 0: the outer gold rim, inset 10: the field inside it (as in the vector crest)
   const k = inset / 10
   const lerp = (outer: number, inner: number) => outer + (inner - outer) * k

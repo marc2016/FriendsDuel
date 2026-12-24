@@ -74,6 +74,11 @@ class StackingTowerRoundType implements RoundType<StackingTowerSettings, Stackin
   }
 
   @Override
+  public boolean playableAlone() {
+    return true;
+  }
+
+  @Override
   public StackingTowerSettings defaultSettings() {
     return new StackingTowerSettings(60, 20, 5);
   }

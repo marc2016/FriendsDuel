@@ -93,6 +93,14 @@ public interface RoundType<S extends Record, R> {
   }
 
   /**
+   * Whether a single player gets something out of a round without opponents, so that the library
+   * can offer to try the game out although bots sit it out.
+   */
+  default boolean playableAlone() {
+    return false;
+  }
+
+  /**
    * What this bot does next, if anything; only asked when {@link #botsCanPlay()}, or for a thinking
    * bot when {@link #thinkingBotsCanPlay()}. The move must follow from the state alone (draw chance
    * with {@link BotDice}), because the platform asks again after every change and carries out the

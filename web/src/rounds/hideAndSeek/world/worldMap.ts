@@ -1,19 +1,6 @@
 import type { WorldEdge } from '@/generated/messages'
+import type { WorldMap } from '@/rounds/moving/worldMap'
 import world from './world.json'
-
-export type Point = { x: number; y: number }
-export type Prop = Point & { kind: string; color?: string }
-export type Block = Point & { width: number; height: number }
-
-export type WorldMap = {
-  width: number
-  height: number
-  start: Point
-  /** The closed part on each side, which nobody can walk onto. */
-  edge: WorldEdge
-  props: Prop[]
-  blocks: Block[]
-}
 
 /** The same file as on the server; what stands elsewhere in every half comes with the view. */
 export const WORLD: WorldMap = world

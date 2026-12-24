@@ -101,9 +101,7 @@ test('during a round the room admin finds all sections in the settings menu, can
   await expect(menu).toContainText('Spieler lassen sich erst nach der Runde verschieben.')
   await expect(ben.getByRole('button', { name: 'Buzzer' })).toBeVisible()
   await menu.getByRole('button', { name: 'Cleo entfernen' }).click()
-  await expect(cleo.getByRole('status')).toHaveText(
-    'Der Raum-Admin hat dich aus dem Raum entfernt.',
-  )
+  await expect(cleo.getByRole('status')).toHaveText('Du wurdest aus dem Raum entfernt.')
   await expect(menu.getByRole('region', { name: 'Spieler Blau' })).not.toContainText('Cleo')
   await expect(ben.getByRole('button', { name: 'Buzzer' })).toBeVisible()
 })

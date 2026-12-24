@@ -21,16 +21,23 @@ public class RoundTypes implements RoundStarter, SettingsValidator {
   private final List<RoundType<?, ?>> available;
   private final JsonMapper json;
   private final BotMinds minds;
+  private final GameSwitches switches;
 
   public RoundTypes(List<RoundType<?, ?>> available, JsonMapper json) {
     this(available, json, BotMinds.NONE);
   }
 
-  @Autowired
   public RoundTypes(List<RoundType<?, ?>> available, JsonMapper json, BotMinds minds) {
+    this(available, json, minds, GameSwitches.ALL_ON);
+  }
+
+  @Autowired
+  public RoundTypes(
+      List<RoundType<?, ?>> available, JsonMapper json, BotMinds minds, GameSwitches switches) {
     this.available = List.copyOf(available);
     this.json = json;
     this.minds = minds;
+    this.switches = switches;
   }
 
   /** Whether the site admin has set up a language model and switched thinking bots on. */
@@ -50,13 +57,25 @@ public class RoundTypes implements RoundStarter, SettingsValidator {
   /** An entry for every round type on offer, as the players can vote for them. */
   public List<PlaylistEntry> offeredWithDefaultSettings() {
     return available.stream()
-        .filter(RoundType::offered)
+        .filter(this::isOffered)
         .map(roundType -> new PlaylistEntry(roundType.id(), defaultSettingsOf(roundType), 1))
         .toList();
   }
 
+  /** Whether the game can be played now and the site admin has not switched it off. */
+  public boolean isOffered(RoundType<?, ?> roundType) {
+    return !switches.isSwitchedOff(roundType.id()) && roundType.offered();
+  }
+
+  /** Why the game is not offered; only shown while {@link #isOffered} is false. */
+  public String notOfferedReasonOf(RoundType<?, ?> roundType) {
+    return switches.isSwitchedOff(roundType.id())
+        ? "Für diesen Server ausgeschaltet."
+        : roundType.notOfferedReason();
+  }
+
   public void requireOffered(String roundTypeId) {
-    if (!roundType(roundTypeId).offered()) {
+    if (!isOffered(roundType(roundTypeId))) {
       throw new RejectionException("Dieser Rundentyp wird gerade nicht angeboten.");
     }
   }

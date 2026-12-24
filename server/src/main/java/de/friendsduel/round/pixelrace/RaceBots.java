@@ -18,10 +18,10 @@ final class RaceBots {
   private static final int STRAY_EVERY = 18;
 
   /** So far a bot with a spread of 1 strays from the middle line, in pixels. */
-  private static final double STRAYS = 115;
+  private static final double STRAYS = 160;
 
   /** A medium bot steers at most every so many ticks. */
-  private static final double REACTION_TICKS = 3;
+  private static final double REACTION_TICKS = 5;
 
   /** A bot does not correct a smaller angle, in radians. */
   private static final double GOOD_ENOUGH = 0.12;

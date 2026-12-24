@@ -28,9 +28,11 @@ import de.friendsduel.round.pixelrace.PixelRacePhase.Ready;
 import de.friendsduel.round.pixelrace.PixelRacePhase.Result;
 import java.time.Instant;
 import java.util.EnumMap;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 import java.util.stream.LongStream;
 import org.junit.jupiter.api.Test;
@@ -258,7 +260,7 @@ class PixelRaceRoundTypeTest {
 
   @Test
   void theLastGetsATurboMoreOftenThanTheFirst() {
-    Map<Nickname, Integer> turbos = new java.util.HashMap<>(Map.of(ANNA, 0, BEN, 0));
+    Map<Nickname, Integer> turbos = new HashMap<>(Map.of(ANNA, 0, BEN, 0));
     for (int seed = 0; seed < 300; seed++) {
       PixelRace race = after(started(TEAMS, seed), new TimeUp(GREEN));
       double box = race.road().boxes().getFirst() * race.road().lap();
@@ -434,7 +436,6 @@ class PixelRaceRoundTypeTest {
       }
       lapSeconds.put(level, ticks / 8.0 / RaceRules.TICKS_PER_SECOND);
     }
-    System.out.println("LAPS " + track + " " + lapSeconds);
     assertThat(lapSeconds.get(BotLevel.EASY)).isGreaterThan(lapSeconds.get(BotLevel.MEDIUM));
     assertThat(lapSeconds.get(BotLevel.MEDIUM)).isGreaterThan(lapSeconds.get(BotLevel.HARD));
   }
@@ -449,14 +450,8 @@ class PixelRaceRoundTypeTest {
     PixelRace end =
         drivenByBots(
             after(race, new TimeUp(GREEN)),
-            bots.stream()
-                .collect(java.util.stream.Collectors.toMap(bot -> bot, bot -> BotLevel.MEDIUM)));
+            bots.stream().collect(Collectors.toMap(bot -> bot, bot -> BotLevel.MEDIUM)));
 
-    System.out.println(
-        "TWELVE "
-            + end.tick() / 20
-            + " s, in the finish: "
-            + end.racers().stream().filter(racer -> !racer.isRacing()).count());
     assertThat(end.phase()).isInstanceOf(Result.class);
     assertThat(end.racers().stream().filter(racer -> !racer.isRacing())).hasSizeGreaterThan(6);
   }

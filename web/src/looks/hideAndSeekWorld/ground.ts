@@ -1,4 +1,4 @@
-import type { WorldMap } from '@/rounds/hideAndSeek/world/worldMap'
+import type { WorldMap } from '@/rounds/moving/worldMap'
 import type { Paint } from './propArt'
 
 const TILE = 20

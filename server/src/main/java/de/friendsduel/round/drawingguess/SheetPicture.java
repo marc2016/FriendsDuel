@@ -1,5 +1,6 @@
 package de.friendsduel.round.drawingguess;
 
+import de.friendsduel.drawing.StrokePiece;
 import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Graphics2D;

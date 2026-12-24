@@ -41,7 +41,7 @@ Das System SHALL eine Runde mit weniger als vier Spielern sofort und ohne Punkte
 - **THEN** endet die Runde ohne Punkte
 
 ### Requirement: Startsatz wählen
-Das System SHALL jedem Spieler drei Sätze anbieten, die kein anderer angeboten bekommt, solange der Katalog reicht. Reicht er nicht, SHALL jeder trotzdem mindestens einen Satz bekommen. Jeder SHALL 20 Sekunden Zeit haben. Wer nicht wählt, SHALL den ersten der drei bekommen.
+Das System SHALL jedem Spieler drei Sätze anbieten, die kein anderer angeboten bekommt, solange der Katalog reicht. Reicht er nicht, SHALL jeder trotzdem mindestens einen Satz bekommen. Jeder SHALL 20 Sekunden Zeit haben. Wer nicht wählt oder vorher den Raum verlässt, SHALL den ersten der drei bekommen; die Kette läuft auch ohne diesen Spieler. Haben alle gewählt, SHALL es sofort weitergehen.
 
 #### Scenario: Anna wählt
 - **GIVEN** Anna sieht drei Sätze
@@ -51,6 +51,10 @@ Das System SHALL jedem Spieler drei Sätze anbieten, die kein anderer angeboten 
 #### Scenario: Finn wählt nicht
 - **WHEN** die Zeit abläuft und Finn nicht gewählt hat
 - **THEN** beginnt Finns Kette mit dem ersten der drei Sätze
+
+#### Scenario: Finn wird beim Wählen entfernt
+- **WHEN** der Raum-Admin Finn entfernt, bevor Finn gewählt hat
+- **THEN** beginnt Finns Kette mit dem ersten der drei Sätze, und Finn bekommt keine Aufgabe
 
 ### Requirement: Weitergeben
 Das System SHALL jede Kette in jedem Durchgang an einen anderen Spieler geben. Eine Kette SHALL höchstens fünf Schritte haben, den Startsatz eingerechnet, und nicht mehr, als es Spieler gibt. Kein Spieler SHALL in einer Kette zweimal vorkommen, und kein Spieler SHALL in einem Durchgang zwei Aufgaben haben. Bei gleich großen Teams SHALL sich Rot und Blau in jeder Kette abwechseln. Wer einen Satz bekommt, SHALL ihn zeichnen; wer ein Bild bekommt, SHALL es beschreiben.
@@ -98,7 +102,7 @@ Das System SHALL zum Beschreiben ein Textfeld für höchstens 80 Zeichen und „
 - **THEN** wird das mit einer Meldung abgelehnt
 
 ### Requirement: Ende eines Durchgangs
-Ein Durchgang SHALL enden, sobald alle fertig sind oder die Zeit um ist. Zeichnet in einem Durchgang jemand, SHALL die Zeit zum Zeichnen gelten, sonst die zum Beschreiben. Läuft die Zeit ab, SHALL zählen, was da ist, auch ein unfertiges Bild und ein getippter, nicht abgeschickter Text. Wer nichts hat oder den Raum verlassen hat, SHALL übersprungen werden; der Nächste bekommt dann den letzten vorhandenen Schritt der Kette.
+Ein Durchgang SHALL enden, sobald alle fertig sind oder die Zeit um ist. Zeichnen in einem Durchgang manche und beschreiben andere, SHALL für alle die längere der beiden Zeiten gelten, sonst die Zeit für die gemeinsame Aufgabe. Läuft die Zeit ab, SHALL zählen, was da ist, auch ein unfertiges Bild und ein getippter, nicht abgeschickter Text. Wer nichts hat oder den Raum verlassen hat, SHALL übersprungen werden; der Nächste bekommt dann den letzten vorhandenen Schritt der Kette.
 
 #### Scenario: Unfertiges Bild
 - **GIVEN** Carla hat einen Strich gezeichnet und nicht auf „Fertig“ getippt
@@ -109,6 +113,16 @@ Ein Durchgang SHALL enden, sobald alle fertig sind oder die Zeit um ist. Zeichne
 - **GIVEN** Ben hat „Ein Kellner“ getippt und nicht abgeschickt
 - **WHEN** die Zeit abläuft
 - **THEN** zeichnet Dennis „Ein Kellner“
+
+#### Scenario: Gelöschter Text
+- **GIVEN** Ben hat „Ein Kellner“ getippt und wieder gelöscht
+- **WHEN** die Zeit abläuft
+- **THEN** wird Ben übersprungen
+
+#### Scenario: Manche zeichnen, andere beschreiben
+- **GIVEN** in einem Durchgang zeichnet Ben, und Eva beschreibt
+- **WHEN** der Durchgang mit den Standardzeiten beginnt
+- **THEN** haben alle 60 Sekunden
 
 #### Scenario: Carla zeichnet nichts
 - **GIVEN** Carla hat Annas Satz bekommen und nichts gezeichnet
@@ -134,7 +148,7 @@ Das System SHALL nach dem letzten Durchgang alle Ketten nacheinander zeigen, auf
 - **THEN** beginnt die zweite Kette erst, wenn der Raum-Admin weiterschaltet
 
 ### Requirement: Abstimmen
-Nach jeder Kette SHALL jeder Spieler 20 Sekunden lang genau einen Schritt wählen können, aber weder den eigenen noch den Startsatz. Haben alle gewählt, die wählen können, SHALL die Abstimmung enden. Bis dahin SHALL niemand fremde Stimmen sehen. Gibt es in einer Kette nur den Startsatz, SHALL die Abstimmung entfallen.
+Nach jeder Kette SHALL jeder Spieler 20 Sekunden lang genau einen Schritt wählen können, aber weder den eigenen noch den Startsatz. Haben alle gewählt, die wählen können, SHALL die Abstimmung enden. Bis dahin SHALL niemand fremde Stimmen sehen. Kann in einer Kette niemand wählen, etwa weil es nur den Startsatz gibt, SHALL die Abstimmung entfallen und gleich das Ergebnis ohne Stimmen erscheinen.
 
 #### Scenario: Eigener Schritt
 - **WHEN** Carla den eigenen Schritt wählen will
@@ -149,7 +163,7 @@ Nach jeder Kette SHALL jeder Spieler 20 Sekunden lang genau einen Schritt wähle
 - **THEN** zeigen alle Geräte sofort, welcher Schritt wie viele Stimmen hat
 
 ### Requirement: Wertung
-Jede Stimme SHALL dem Team des gewählten Spielers die eingestellten Punkte bringen, aber nur, wenn sie aus dem anderen Team kommt. Bei ungleich großen Teams SHALL das System die Stimmen eines Teams mit der Größe des größeren Teams geteilt durch die Größe des Teams malnehmen, das für es stimmen kann. Gerundet SHALL erst am Ende der Runde werden, kaufmännisch. Es zählt die Teamgröße beim Start der Runde.
+Jede Stimme SHALL dem Team des gewählten Spielers die eingestellten Punkte bringen, aber nur, wenn sie aus dem anderen Team kommt. Bei ungleich großen Teams SHALL das System die Stimmen eines Teams mit der Größe des größeren Teams geteilt durch die Größe des Teams malnehmen, das für es stimmen kann. Gerundet SHALL erst am Ende der Runde werden, kaufmännisch. Es zählt die Teamgröße beim Start der Runde. Hat das andere Team keinen Spieler, SHALL es keine Punkte geben.
 
 #### Scenario: Gleich große Teams
 - **GIVEN** zwei Teams mit je drei Spielern und 1 Punkt je Stimme

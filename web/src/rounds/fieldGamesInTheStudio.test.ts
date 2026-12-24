@@ -17,6 +17,8 @@ const FIELD_GAMES = [
   'sameWavelength',
   'confettiBomb',
   'pixelRace',
+  'museumNight',
+  'pictureWhispers',
 ]
 
 describe('the games with a playing field or a picture in the studio', () => {

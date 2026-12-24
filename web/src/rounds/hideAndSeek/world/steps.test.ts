@@ -1,9 +1,10 @@
 import { expect, it } from 'vitest'
 import serverWorldFile from '../../../../../server/src/main/resources/world/world.json?raw'
 import walksFile from '../../../../../server/src/test/resources/world/walks.json?raw'
-import { PACE_IN_COSTUME, stepFrom } from './steps'
+import { PACE_IN_COSTUME, stepFrom } from '@/rounds/moving/steps'
 import worldFile from './world.json?raw'
-import { WORLD, type Point } from './worldMap'
+import type { Point } from '@/rounds/moving/worldMap'
+import { WORLD } from './worldMap'
 
 type Walk = { name: string; steps: (Point & { times: number })[]; end: Point; slides: boolean }
 

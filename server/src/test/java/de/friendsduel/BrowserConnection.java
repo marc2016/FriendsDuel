@@ -112,6 +112,16 @@ final class BrowserConnection implements AutoCloseable {
     return nextMessage();
   }
 
+  /**
+   * For a site admin, whom an overview of the rooms may still reach before the view of the room.
+   */
+  JsonNode joinRoomWaitingForView(String code, String nickname, String team) throws Exception {
+    JsonNode answer = joinRoom(code, nickname, team);
+    return answer.get("type").asString().equals("roomOverview")
+        ? nextMessageOfType("roomView")
+        : answer;
+  }
+
   JsonNode joinRoomWithAvatar(String code, String nickname, String team, String avatarJson)
       throws Exception {
     send(
@@ -211,6 +221,15 @@ final class BrowserConnection implements AutoCloseable {
         {"type":"deleteOwnAccount","password":"%s"}
         """
             .formatted(password));
+    return nextMessage();
+  }
+
+  JsonNode signInAsSuperAdmin(String username, String password) throws Exception {
+    send(
+        """
+        {"type":"signInAsSuperAdmin","username":"%s","password":"%s"}
+        """
+            .formatted(username, password));
     return nextMessage();
   }
 

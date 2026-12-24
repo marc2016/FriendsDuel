@@ -177,7 +177,7 @@ Wird der Schlüssel entfernt, spielt eine Runde „Filmplakate“, die schon lä
 
 ### Rundentyp „Musikquiz“
 
-Das Musikquiz spielt Hörproben von [Deezer](https://www.deezer.com) und ist deshalb zunächst ausgeschaltet. Der Hauptadmin schaltet es unter `/admin` im Abschnitt „Einstellungen“ mit dem Schalter „Musikquiz“ ein und stimmt damit für seinen Betrieb den [Nutzungsbedingungen der Deezer-API](https://developers.deezer.com/guidelines) zu. Einen Schlüssel braucht es nicht. Alternativ gilt der Startwert `FRIENDSDUEL_MUSIC_QUIZ_ENABLED=true` in `.env`, solange der Hauptadmin den Schalter nie umgelegt hat.
+Das Musikquiz spielt Hörproben von [Deezer](https://www.deezer.com) und ist deshalb zunächst ausgeschaltet. Der Hauptadmin schaltet es unter `/admin` im Abschnitt „Spiele“ mit dem Schalter „Musikquiz“ ein und stimmt damit für seinen Betrieb den [Nutzungsbedingungen der Deezer-API](https://developers.deezer.com/guidelines) zu. Einen Schlüssel braucht es nicht. Alternativ gilt der Startwert `FRIENDSDUEL_MUSIC_QUIZ_ENABLED=true` in `.env`, solange der Hauptadmin den Schalter nie umgelegt hat.
 
 Die Lieder stehen in der Datenbank (Tabellen `music_packs`, `music_songs`, `music_usage`) und kommen mit jeder Sicherung mit, die Hörproben nicht: Jedes Lied kennt seine Nummer bei Deezer (`music_songs.deezer_track_id`); fehlt sie, sucht der Server beim ersten Spielen über die Suche von Deezer die Originalaufnahme und merkt sich die Nummer. Er lädt die Hörprobe (30 Sekunden MP3) und das Cover bei jeder Runde neu. Er schneidet daraus die Ausschnitte und reicht sie unter `/music-snippets/` und `/music-covers/` über `web` an die Geräte weiter; die Geräte sprechen nie selbst mit Deezer, nur der Link „Deezer“ in der Auflösung führt dorthin. Dafür verbindet sich `server` über das Netz `egress` mit `api.deezer.com` und den Servern, auf denen Deezer die Hörproben ablegt.
 
@@ -252,6 +252,18 @@ Der Raum-Admin trägt ihn in den Einstellungen des Raums unter „Spieler“ bei
 3. Den Schalter „KI-Bots“ einschalten. Erst dann bieten auch die Lobbys ohne eigenen Schlüssel die KI-Bots an.
 
 Der Server spricht das Modell über [Spring AI](https://docs.spring.io/spring-ai/reference/) an und baut den Zugang aus den gespeicherten Einstellungen, sobald sie sich ändern; ein Neustart ist nicht nötig. Er schickt dem Modell nur die Spielregeln, was der Bot gerade sehen darf, und die Anzeigenamen der Mitspieler, nie andere Daten. Bei „Zeichnen & Raten“ gehört dazu die Zeichnung als Bild, nach dem 1., 3., 6., 10. und so weiter Strich, beim „Bildzoom“ der gezeigte Ausschnitt in jeder vierten Zoomstufe. Filmplakate bekommt das Modell nicht: TMDB behält sich in seinen Nutzungsbedingungen den Einsatz seiner Inhalte in KI-Anwendungen vor. Jede Frage geht einmal hinaus; die Antwort bleibt im Speicher. Antwortet das Modell nicht innerhalb von 15 Sekunden, ist die Antwort leer oder berührt sie die Themen, die FriendsDuel ausspart, nimmt der Bot einen einfachen Zug ohne Modell, damit keine Runde hängt. Pro Tag (UTC) stellt der Server höchstens `friendsduel.thinking-bots.daily-requests` Anfragen, danach spielen KI-Bots bis Mitternacht ohne Modell weiter. Der Schlüssel steht wie der TMDB-Schlüssel im Klartext in der Datenbank und damit in jeder Sicherung. Die Kosten eines gehosteten Dienstes trägt, wer ihn einträgt.
+
+## Super-Admins, Wartung und Protokoll
+
+Wer sich unter `/admin` mit dem Geheimnis anmeldet, kann im Abschnitt „Konten“ einzelnen Spielerkonten die Rolle Super-Admin geben. Diese melden sich dort mit Benutzername und Passwort an und haben dieselben Rechte. So bleibt das Geheimnis bei einer Person, und das Protokoll nennt, wer was getan hat. Die Rolle endet sofort, wenn sie entzogen, das Konto gesperrt oder das Passwort geändert wird. Das eigene Konto kann niemand sperren, löschen oder herabstufen. Ohne `FRIENDSDUEL_SITE_ADMIN_SECRET` ist der Admin-Bereich auch für Super-Admins geschlossen.
+
+Vor einem Neustart oder Update:
+
+1. Unter `/admin` im Abschnitt „Server“ den Wartungsmodus einschalten. Neue Räume lassen sich dann nicht mehr öffnen; laufende Abende gehen weiter, und Mitspieler können ihnen noch beitreten.
+2. Eine Durchsage an alle Räume schicken, etwa „Um 23 Uhr startet der Server kurz neu.“ Auf Handys bleibt sie, bis jemand sie schließt, auf Fernsehern eine halbe Minute.
+3. Neu starten und den Wartungsmodus wieder ausschalten. Er übersteht den Neustart und schaltet sich nicht von selbst aus.
+
+Der Abschnitt „Protokoll“ zeigt alle Eingriffe der letzten 90 Tage mit Zeitpunkt und Benutzername, bei einer Anmeldung mit dem Geheimnis steht dort „Geheimnis“. Passwörter und Schlüssel stehen nie darin.
 
 ## Einstellungen des Betreibers
 

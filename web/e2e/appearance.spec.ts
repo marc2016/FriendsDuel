@@ -137,7 +137,7 @@ test('buttons are pixel blocks with a light edge at the top and a dark one at th
   const otherAction = page.getByRole('button', { name: 'Raum suchen' })
   await expect(otherAction).toHaveCSS('border-top-width', '4px')
   await expect(otherAction).toHaveCSS('border-top-color', PIXEL_QUIET_FRAME_TOP)
-  const adminAction = siteAdmin.getByRole('button', { name: 'Anmelden' })
+  const adminAction = siteAdmin.getByRole('button', { name: 'Anmelden', exact: true })
   await expect(adminAction).toHaveCSS('border-top-width', '4px')
   await expect(adminAction).toHaveCSS('border-top-color', PIXEL_FRAME_TOP)
   await expect(adminAction).toHaveCSS('border-top-left-radius', '0px')
@@ -707,7 +707,7 @@ test('cards on the stage are pixel blocks with a light edge at the top, a dark o
   await expect(card).toHaveCSS('background-color', PIXEL_CARD)
   await expect(card).toHaveCSS('border-top-left-radius', '0px')
   await expect(card).toHaveCSS('box-shadow', /rgba\(0, 0, 0, 0\.6\) 6px 6px 0px 0px/)
-  const plainCard = siteAdmin.getByRole('form', { name: 'Anmeldung' })
+  const plainCard = siteAdmin.getByRole('form', { name: 'Anmeldung', exact: true })
   await expect(plainCard).not.toHaveCSS('border-top-color', PIXEL_FRAME_TOP)
   await expect(plainCard).toHaveCSS('box-shadow', 'none')
 })
@@ -736,7 +736,7 @@ test('buttons shine with a light top edge and a dark bottom edge and sink in whe
   await expect(otherAction).toHaveCSS('translate', '0px 4px')
   await page.mouse.up()
 
-  await expect(siteAdmin.getByRole('button', { name: 'Anmelden' })).toHaveCSS(
+  await expect(siteAdmin.getByRole('button', { name: 'Anmelden', exact: true })).toHaveCSS(
     'box-shadow',
     /0px 1px 0px 0px inset.*0px -3px 0px 0px inset/,
   )

@@ -29,7 +29,9 @@ class StatsProjectionTest {
           new Nickname("Marc"),
           null,
           "$2a$10$abcdefghijklmnopqrstuuSomeHashOfThePasswordxxxxxxxxxxx",
-          Instant.parse("2026-12-01T20:00:00Z"));
+          Instant.parse("2026-12-01T20:00:00Z"),
+          false,
+          false);
 
   @Test
   void theProfileShowsEachEveningWithItsIdTheOwnTeamTheOutcomeAndBothTeams() {

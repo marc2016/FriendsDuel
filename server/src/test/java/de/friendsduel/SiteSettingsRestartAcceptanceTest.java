@@ -161,6 +161,33 @@ class SiteSettingsRestartAcceptanceTest {
     }
   }
 
+  @Test
+  void maintenanceAndAGameSwitchedOffHoldAfterARestart() throws Exception {
+    try (var server = startServer();
+        var siteAdmin = BrowserConnection.open(portOf(server))) {
+      siteAdmin.signInAsSiteAdmin(SECRET);
+      siteAdmin.send("{\"type\":\"switchMaintenance\",\"enabled\":true}");
+      siteAdmin.nextMessageOfType("siteSettingsView");
+      siteAdmin.send("{\"type\":\"switchGame\",\"game\":\"tapRace\",\"enabled\":false}");
+      siteAdmin.nextMessageOfType("siteSettingsView");
+    }
+
+    try (var restarted = startServer();
+        var siteAdmin = BrowserConnection.open(portOf(restarted))) {
+      siteAdmin.signInAsSiteAdmin(SECRET);
+
+      JsonNode settings = siteAdmin.showSiteSettings();
+      assertThat(settings.get("maintenance").asBoolean()).isTrue();
+      assertThat(
+              settings
+                  .get("games")
+                  .valueStream()
+                  .filter(game -> !game.get("switchedOn").asBoolean())
+                  .map(game -> game.get("id").asString()))
+          .containsExactly("tapRace");
+    }
+  }
+
   private ConfigurableApplicationContext startServer(String... startValues) {
     return startServerOn(
         database,

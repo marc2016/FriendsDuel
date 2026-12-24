@@ -5,6 +5,11 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type")
 @JsonSubTypes({
+  @JsonSubTypes.Type(value = SiteAdminSignedOut.class, name = "siteAdminSignedOut"),
+  @JsonSubTypes.Type(value = AnnouncementSent.class, name = "announcementSent"),
+  @JsonSubTypes.Type(value = NoticeFromSiteAdmin.class, name = "noticeFromSiteAdmin"),
+  @JsonSubTypes.Type(value = ServerStatusView.class, name = "serverStatusView"),
+  @JsonSubTypes.Type(value = AdminLogView.class, name = "adminLogView"),
   @JsonSubTypes.Type(value = RoomView.class, name = "roomView"),
   @JsonSubTypes.Type(value = GameCatalog.class, name = "gameCatalog"),
   @JsonSubTypes.Type(value = SeatGranted.class, name = "seatGranted"),
@@ -33,6 +38,11 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
 })
 public sealed interface ServerMessage
     permits RoomView,
+        SiteAdminSignedOut,
+        AnnouncementSent,
+        NoticeFromSiteAdmin,
+        ServerStatusView,
+        AdminLogView,
         GameCatalog,
         SeatGranted,
         RoomFound,

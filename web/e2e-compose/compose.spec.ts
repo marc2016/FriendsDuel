@@ -48,7 +48,7 @@ async function expectALockOfAnotherDeviceToLeaveThisOneOut(page: Page) {
   expect(elsewhere.at(-1)).toBe('Zu viele Fehlversuche. Versuche es in 5 Minuten noch einmal.')
   await page.goto('/admin')
   await page.getByLabel('Geheimnis').fill(SITE_ADMIN_SECRET)
-  await page.getByRole('button', { name: 'Anmelden' }).click()
+  await page.getByRole('button', { name: 'Anmelden', exact: true }).click()
 
   await expect(page.getByRole('heading', { name: 'Räume' })).toBeVisible()
 }

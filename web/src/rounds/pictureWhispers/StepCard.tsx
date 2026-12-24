@@ -9,8 +9,8 @@ import { captionOf } from '@/rounds/pictureWhispers/chainTexts'
 // A longer sentence gets smaller letters, so that 80 characters also fit a card of five steps.
 function sentenceSize({ length }: string, roomy: boolean) {
   if (length <= 30) return roomy ? 'text-[max(6cqmin,1rem)]' : 'text-[max(5cqmin,1rem)]'
-  if (length <= 55) return roomy ? 'text-[max(5.2cqmin,1rem)]' : 'text-[max(4.2cqmin,1rem)]'
-  return roomy ? 'text-[max(4.6cqmin,1rem)]' : 'text-[max(3.6cqmin,1rem)]'
+  if (length <= 55) return roomy ? 'text-[max(5.2cqmin,1rem)]' : 'text-round-answer'
+  return roomy ? 'text-round-answer' : 'text-round-tile'
 }
 
 type StepCardProps = {

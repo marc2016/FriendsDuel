@@ -393,6 +393,18 @@ class PictureWhispersRoundTypeTest {
     assertThat(viewOf(passing, FINN).task()).isNull();
   }
 
+  // The platform takes a removed player who may still act for one whose time is up.
+  @Test
+  void whoIsRemovedWhileChoosingMayNotChooseAnyMoreSoThatTheOthersKeepTheirTime() {
+    catalog.holds(numberedSentences(30));
+
+    PictureWhispers without = leave(startedInCircle(SIX), FINN);
+
+    assertThat(type.allows(without, FINN, RoundAction.SUGGEST)).isFalse();
+    assertThat(type.allows(without, BEN, RoundAction.SUGGEST)).isTrue();
+    assertThat(viewOf(without, BEN).phase()).isEqualTo(PictureWhispersPhase.CHOOSING);
+  }
+
   @Test
   void ifOnlyTheRemovedPlayerHadNotChosenThePassingStartsAtOnce() {
     catalog.holds(numberedSentences(30));

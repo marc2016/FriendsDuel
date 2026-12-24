@@ -1,4 +1,5 @@
 import type { PictureWhispersView } from '@/generated/messages'
+import { headline } from '@/rounds/pictureWhispers/chainTexts'
 import { DescribeTask } from '@/rounds/pictureWhispers/DescribeTask'
 import { DrawTask } from '@/rounds/pictureWhispers/DrawTask'
 import { FinishedTask } from '@/rounds/pictureWhispers/FinishedTask'
@@ -68,9 +69,7 @@ export function PictureWhispersPhoneView({
   }
   return (
     <p className="text-center md:text-lg">
-      {phase === 'OVER'
-        ? 'Die Stille Post ist angekommen.'
-        : 'Die anderen zeichnen und schreiben gerade.'}
+      {phase === 'OVER' ? headline(view) : 'Die anderen zeichnen und schreiben gerade.'}
     </p>
   )
 }

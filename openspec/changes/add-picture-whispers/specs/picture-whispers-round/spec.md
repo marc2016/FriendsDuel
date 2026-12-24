@@ -55,6 +55,7 @@ Das System SHALL jedem Spieler drei Sätze anbieten, die kein anderer angeboten 
 #### Scenario: Finn wird beim Wählen entfernt
 - **WHEN** der Raum-Admin Finn entfernt, bevor Finn gewählt hat
 - **THEN** beginnt Finns Kette mit dem ersten der drei Sätze, und Finn bekommt keine Aufgabe
+- **AND** wer noch nicht gewählt hat, behält seine Zeit
 
 ### Requirement: Weitergeben
 Das System SHALL jede Kette in jedem Durchgang an einen anderen Spieler geben. Eine Kette SHALL höchstens fünf Schritte haben, den Startsatz eingerechnet, und nicht mehr, als es Spieler gibt. Kein Spieler SHALL in einer Kette zweimal vorkommen, und kein Spieler SHALL in einem Durchgang zwei Aufgaben haben. Bei gleich großen Teams SHALL sich Rot und Blau in jeder Kette abwechseln. Wer einen Satz bekommt, SHALL ihn zeichnen; wer ein Bild bekommt, SHALL es beschreiben.

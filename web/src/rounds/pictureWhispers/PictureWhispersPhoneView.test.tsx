@@ -10,6 +10,7 @@ import {
   withVotes,
 } from '@/rounds/pictureWhispers/fixtures'
 import { PictureWhispersPhoneView } from '@/rounds/pictureWhispers/PictureWhispersPhoneView'
+import { onLargeScreen } from '@/test/largeScreen'
 
 const WORK: RoundAction[] = ['DRAW', 'SUGGEST', 'ANSWER']
 const SENTENCES = ['Ein Hai isst Zuckerwatte', PENGUIN, 'Eine Kuh springt Trampolin']
@@ -36,6 +37,7 @@ describe('picture whispers on the own device', () => {
 
   afterEach(() => {
     vi.useRealTimers()
+    vi.unstubAllGlobals()
   })
 
   it('offers three sentences and sends the number of the chosen one', () => {
@@ -335,17 +337,12 @@ describe('picture whispers on the own device', () => {
   })
 
   it('fills the wall of a large screen with the chain as on the television, to vote by a click', () => {
-    vi.stubGlobal('matchMedia', () => ({
-      matches: true,
-      addEventListener: vi.fn(),
-      removeEventListener: vi.fn(),
-    }))
+    onLargeScreen()
     const { act, container } = show(chainIn('VOTING', { ownStep: 2 }))
 
     const wall = container.querySelector<HTMLElement>('.picture-on-wall')!
     expect(within(wall).getAllByRole('listitem')).toHaveLength(5)
     fireEvent.click(within(wall).getByRole('button', { name: 'Schritt 5 von Eva wählen' }))
-    vi.unstubAllGlobals()
 
     expect(act).toHaveBeenCalledExactlyOnceWith('SUGGEST', { choice: 5 })
   })

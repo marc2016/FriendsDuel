@@ -203,6 +203,13 @@ Aus „Ein Pinguin bestellt Pizza“ wird „Opa hat heute Geburtstag!“: Ein S
 - Dann wählt jeder den lustigsten Schritt, aber nicht den eigenen. Stimmen aus dem anderen Team bringen Punkte, fair umgerechnet auch bei ungleich großen Teams.
 - Spielbar ab vier Spielern.
 
+![Eine Kette auf dem Fernseher: der Startsatz, die Bilder und Beschreibungen mit Pfeilen und die Stimmen](docs/screenshots/picture-whispers/tv-result.png)
+
+<p>
+  <img src="docs/screenshots/picture-whispers/phone-draw.png" alt="Zeichenfläche auf dem Handy mit dem Satz, den man zeichnen soll" width="250">
+  <img src="docs/screenshots/picture-whispers/phone-describe.png" alt="Ein Bild auf dem Handy, das man mit einem Satz beschreibt" width="250">
+</p>
+
 ### Stadt, Land, Fluss
 
 Ein Buchstabe wird gezogen, jeder füllt auf dem Handy seine Kategorien aus: Stadt, Land, Fluss, Tier, Beruf und viele mehr aus vier Themenpaketen.

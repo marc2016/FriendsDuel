@@ -269,7 +269,8 @@ class PictureWhispersRoundType implements RoundType<PictureWhispersSettings, Pic
   @Override
   public boolean allows(PictureWhispers state, Nickname player, RoundAction action) {
     return switch (state.phase()) {
-      case Choosing choosing -> action == RoundAction.SUGGEST && choosing.awaits(player);
+      case Choosing choosing ->
+          action == RoundAction.SUGGEST && state.mayChooseIn(choosing, player);
       case Passing passing -> WORK.contains(action) && passing.taskOf(player).isPresent();
       case Showing showing -> false;
       case Voting voting ->

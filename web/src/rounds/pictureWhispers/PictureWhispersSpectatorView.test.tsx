@@ -150,4 +150,17 @@ describe('picture whispers on the television', () => {
         .map((step) => step.querySelector<HTMLElement>('[data-arrow]')?.dataset.arrow),
     ).toEqual([undefined, 'right', 'down', 'left', 'down'])
   })
+
+  it('puts the third and last step of a short chain in the middle, its arrow below the second', () => {
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null)
+    render(
+      <PictureWhispersSpectatorView
+        content={chainIn('SHOWING', { steps: FIVE_STEPS.slice(0, 3), stepCount: 3 })}
+      />,
+    )
+
+    const last = screen.getAllByRole('listitem')[2]
+    expect(last).toHaveClass('col-span-2', 'mx-auto')
+    expect(last.querySelector('[data-arrow="down"]')).toHaveClass('left-4/5')
+  })
 })

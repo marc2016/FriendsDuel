@@ -13,7 +13,10 @@ const PLACES = [
   { card: 'col-start-1 row-start-3', arrow: <StepArrow direction="down" className="left-1/5" /> },
 ]
 
-/** The last step stands in the middle if it has its row for itself, below the edge of the third. */
+/**
+ * The last step stands in the middle if it has its row for itself. Its arrow then stands towards the
+ * side of the step before, so that it lies below that card.
+ */
 function placeOf(number: number, stepCount: number) {
   const place = PLACES[number - 1]
   if (number < stepCount || number % 2 === 0) {

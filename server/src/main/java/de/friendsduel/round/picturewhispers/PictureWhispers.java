@@ -62,8 +62,7 @@ record PictureWhispers(
 
   boolean awaitsNobody() {
     return switch (phase) {
-      case Choosing choosing ->
-          circle.stream().noneMatch(player -> !left.contains(player) && choosing.awaits(player));
+      case Choosing choosing -> circle.stream().noneMatch(player -> mayChooseIn(choosing, player));
       case Passing passing -> passing.tasks().stream().allMatch(WhisperTask::done);
       case Showing showing -> false;
       case Voting voting -> circle.stream().noneMatch(player -> mayVoteIn(voting.chain(), player));
@@ -107,6 +106,10 @@ record PictureWhispers(
   int votesFor(int chain, int step) {
     return (int)
         votes.stream().filter(vote -> vote.chain() == chain && vote.step() == step).count();
+  }
+
+  boolean mayChooseIn(Choosing choosing, Nickname player) {
+    return !left.contains(player) && choosing.awaits(player);
   }
 
   boolean mayVoteIn(int chain, Nickname player) {

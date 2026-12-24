@@ -214,6 +214,15 @@ final class BrowserConnection implements AutoCloseable {
     return nextMessage();
   }
 
+  JsonNode signInAsSuperAdmin(String username, String password) throws Exception {
+    send(
+        """
+        {"type":"signInAsSuperAdmin","username":"%s","password":"%s"}
+        """
+            .formatted(username, password));
+    return nextMessage();
+  }
+
   JsonNode showAccounts() throws Exception {
     send(
         """

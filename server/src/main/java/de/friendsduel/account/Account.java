@@ -16,7 +16,9 @@ public record Account(
     Nickname nickname,
     @Nullable Avatar avatar,
     String passwordHash,
-    Instant registeredAt) {
+    Instant registeredAt,
+    boolean superAdmin,
+    boolean blocked) {
 
   private static final Pattern USERNAME = Pattern.compile("[A-Za-z0-9_-]{3,20}");
   private static final int MIN_PASSWORD_LENGTH = 8;
@@ -34,16 +36,32 @@ public record Account(
         new Nickname(strippedUsername),
         null,
         encoder.encode(password),
-        now);
+        now,
+        false,
+        false);
   }
 
   public Account withProfile(Nickname newNickname, @Nullable Avatar newAvatar) {
-    return new Account(id, username, newNickname, newAvatar, passwordHash, registeredAt);
+    return new Account(
+        id, username, newNickname, newAvatar, passwordHash, registeredAt, superAdmin, blocked);
   }
 
   public Account withPassword(String newPassword, PasswordEncoder encoder) {
     requireValidPassword(newPassword);
-    return new Account(id, username, nickname, avatar, encoder.encode(newPassword), registeredAt);
+    return new Account(
+        id,
+        username,
+        nickname,
+        avatar,
+        encoder.encode(newPassword),
+        registeredAt,
+        superAdmin,
+        blocked);
+  }
+
+  public Account withStanding(boolean isSuperAdmin, boolean isBlocked) {
+    return new Account(
+        id, username, nickname, avatar, passwordHash, registeredAt, isSuperAdmin, isBlocked);
   }
 
   static @Nullable String withoutSpacesAround(@Nullable String username) {

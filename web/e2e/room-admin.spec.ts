@@ -58,7 +58,7 @@ test('the room admin removes a player in the settings menu, who lands on the sta
   const menu = await openSettings(anna, 'Spieler')
   await menu.getByRole('button', { name: 'Ben entfernen' }).click()
 
-  await expect(ben.getByRole('status')).toHaveText('Der Raum-Admin hat dich aus dem Raum entfernt.')
+  await expect(ben.getByRole('status')).toHaveText('Du wurdest aus dem Raum entfernt.')
   await expect(ben.getByRole('button', { name: 'Raum eröffnen' })).toBeVisible()
   await expect(menu.getByRole('region', { name: 'Spieler Blau' })).not.toContainText('Ben')
 })
@@ -133,8 +133,6 @@ test('a player removed while away lands on the start page with the message once 
   const benAgain = await deviceOfBen.newPage()
   await benAgain.goto('/')
 
-  await expect(benAgain.getByRole('status')).toHaveText(
-    'Der Raum-Admin hat dich aus dem Raum entfernt.',
-  )
+  await expect(benAgain.getByRole('status')).toHaveText('Du wurdest aus dem Raum entfernt.')
   await expect(benAgain.getByRole('button', { name: 'Raum eröffnen' })).toBeVisible()
 })

@@ -439,7 +439,7 @@ Am einfachsten läuft FriendsDuel mit Docker, auf jedem Rechner mit Docker und d
    ```
 3. <http://localhost:8000> öffnen, oder die Adresse des Rechners mit Port 8000. Alle Handys und der Fernseher nutzen diese eine Adresse.
 
-Unter `/admin` meldet sich der Betreiber mit seinem Geheimnis an, sieht alle Räume und Konten und richtet den TMDB-Schlüssel für Filmplakate ein. Updates, Sicherung, alle Einstellungen und weitere Einzelheiten stehen in [docs/betrieb.md](docs/betrieb.md).
+Unter `/admin` meldet sich der Betreiber mit seinem Geheimnis an, sieht alle Räume und Konten, hilft, wenn ein Abend hängt, und richtet den TMDB-Schlüssel für Filmplakate ein. Mitbetreiber bekommen mit ihrem Konto als Super-Admin denselben Zugang. Updates, Sicherung, alle Einstellungen und weitere Einzelheiten stehen in [docs/betrieb.md](docs/betrieb.md).
 
 ## Lokal ausprobieren und entwickeln
 

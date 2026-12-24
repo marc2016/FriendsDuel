@@ -144,7 +144,10 @@ class SiteAdminAcceptanceTest {
           .isEqualTo(
               """
               {"code":"%s","phase":"LOBBY","players":2,"connectedPlayers":1,\
-              "openedAt":%d,"lastActivityAt":%d}\
+              "openedAt":%d,"lastActivityAt":%d,"game":null,"round":0,"rounds":0,\
+              "canBePaused":false,"canBeResumed":false,"seats":[\
+              {"nickname":"Anna","team":"RED","connected":true,"admin":true,"bot":false},\
+              {"nickname":"Ben","team":"BLUE","connected":false,"admin":false,"bot":false}]}\
               """
                   .formatted(
                       first, openingOfTheFirst.toEpochMilli(), openingOfTheSecond.toEpochMilli()));
@@ -152,7 +155,9 @@ class SiteAdminAcceptanceTest {
           .isEqualTo(
               """
               {"code":"%s","phase":"LOBBY","players":1,"connectedPlayers":1,\
-              "openedAt":%d,"lastActivityAt":%d}\
+              "openedAt":%d,"lastActivityAt":%d,"game":null,"round":0,"rounds":0,\
+              "canBePaused":false,"canBeResumed":false,"seats":[\
+              {"nickname":"Cleo","team":"RED","connected":true,"admin":true,"bot":false}]}\
               """
                   .formatted(
                       second,
@@ -229,7 +234,20 @@ class SiteAdminAcceptanceTest {
 
       assertThat(room.propertyNames())
           .containsExactlyInAnyOrder(
-              "code", "phase", "players", "connectedPlayers", "openedAt", "lastActivityAt");
+              "code",
+              "phase",
+              "game",
+              "round",
+              "rounds",
+              "players",
+              "connectedPlayers",
+              "openedAt",
+              "lastActivityAt",
+              "canBePaused",
+              "canBeResumed",
+              "seats");
+      assertThat(room.get("seats").valueStream().flatMap(seat -> seat.propertyNames().stream()))
+          .containsOnly("nickname", "team", "connected", "admin", "bot");
       assertThat(room.get("phase").asString()).isEqualTo("ROUND");
       siteAdmin.correctScore("RED", 99_999);
       assertThat(siteAdmin.nextRejection().get("message").asString())

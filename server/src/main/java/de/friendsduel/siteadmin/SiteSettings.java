@@ -1,8 +1,13 @@
 package de.friendsduel.siteadmin;
 
+import de.friendsduel.round.GameSwitches;
 import de.friendsduel.storage.SiteSettingsStore;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
+import java.util.TreeSet;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -10,7 +15,7 @@ import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Component;
 
 @Component
-public class SiteSettings {
+public class SiteSettings implements GameSwitches {
 
   private static final Logger LOG = LoggerFactory.getLogger(SiteSettings.class);
   private static final String TMDB_API_KEY = "tmdb.api-key";
@@ -21,6 +26,9 @@ public class SiteSettings {
   private static final String LANGUAGE_MODEL_KEY = "language-model.api-key";
   private static final String THINKING_BOTS_ENABLED = "thinking-bots.enabled";
 
+  private static final String MAINTENANCE = "maintenance.enabled";
+  private static final String GAMES_SWITCHED_OFF = "games.switched-off";
+
   private final SiteSettingsStore store;
   private final ApplicationEventPublisher events;
   private volatile Optional<String> tmdbApiKey;
@@ -28,6 +36,8 @@ public class SiteSettings {
   private volatile boolean musicQuizEnabled;
   private volatile Optional<LanguageModel> languageModel;
   private volatile boolean thinkingBotsEnabled;
+  private volatile boolean maintenance;
+  private volatile Set<String> gamesSwitchedOff;
 
   public SiteSettings(
       SiteSettingsStore store,
@@ -49,6 +59,11 @@ public class SiteSettings {
             store.valueOf(LANGUAGE_MODEL_KEY).orElse(""));
     this.thinkingBotsEnabled =
         store.valueOf(THINKING_BOTS_ENABLED).map(Boolean::parseBoolean).orElse(false);
+    this.maintenance = store.valueOf(MAINTENANCE).map(Boolean::parseBoolean).orElse(false);
+    this.gamesSwitchedOff =
+        Stream.of(store.valueOf(GAMES_SWITCHED_OFF).orElse("").split(","))
+            .filter(game -> !game.isEmpty())
+            .collect(Collectors.toUnmodifiableSet());
   }
 
   /** Sets up the language model behind thinking bots; an empty key keeps the one saved before. */
@@ -122,6 +137,35 @@ public class SiteSettings {
     musicQuizEnabled = enabled;
     LOG.info("Music quiz switched {} in the site admin area", enabled ? "on" : "off");
     events.publishEvent(new SiteSettingsChanged());
+  }
+
+  /** In maintenance nobody can open a new room, while the open ones go on. */
+  public synchronized void switchMaintenance(boolean enabled) {
+    store.save(MAINTENANCE, Boolean.toString(enabled));
+    maintenance = enabled;
+    LOG.info("Maintenance switched {} in the site admin area", enabled ? "on" : "off");
+  }
+
+  public boolean maintenance() {
+    return maintenance;
+  }
+
+  public synchronized void switchGame(String roundTypeId, boolean enabled) {
+    var changed = new TreeSet<>(gamesSwitchedOff);
+    if (enabled) {
+      changed.remove(roundTypeId);
+    } else {
+      changed.add(roundTypeId);
+    }
+    store.save(GAMES_SWITCHED_OFF, String.join(",", changed));
+    gamesSwitchedOff = Set.copyOf(changed);
+    LOG.info("Game {} switched {} in the site admin area", roundTypeId, enabled ? "on" : "off");
+    events.publishEvent(new SiteSettingsChanged());
+  }
+
+  @Override
+  public boolean isSwitchedOff(String roundTypeId) {
+    return gamesSwitchedOff.contains(roundTypeId);
   }
 
   public Optional<String> tmdbApiKey() {

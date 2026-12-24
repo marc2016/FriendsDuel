@@ -1,6 +1,14 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import type { PictureWhispersView, RoundAction, TeamView } from '@/generated/messages'
-import { CHOOSING, describing, drawing, PENGUIN } from '@/rounds/pictureWhispers/fixtures'
+import {
+  chainIn,
+  CHOOSING,
+  describing,
+  drawing,
+  FIVE_STEPS,
+  PENGUIN,
+  withVotes,
+} from '@/rounds/pictureWhispers/fixtures'
 import { PictureWhispersPhoneView } from '@/rounds/pictureWhispers/PictureWhispersPhoneView'
 
 const WORK: RoundAction[] = ['DRAW', 'SUGGEST', 'ANSWER']
@@ -22,6 +30,8 @@ function show(content: PictureWhispersView, problem?: string) {
 describe('picture whispers on the own device', () => {
   beforeEach(() => {
     vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null)
+    // jsdom does not scroll.
+    Element.prototype.scrollIntoView = vi.fn()
   })
 
   afterEach(() => {
@@ -263,5 +273,103 @@ describe('picture whispers on the own device', () => {
     )
 
     expect(screen.getByText('Carla, was siehst du hier?')).toBeInTheDocument()
+  })
+
+  it('shows the chain as far as it has appeared, without the need for a television', () => {
+    show(chainIn('SHOWING', { steps: FIVE_STEPS.slice(0, 2) }))
+
+    expect(screen.getByRole('heading', { name: 'So hat sich der Satz verändert' })).toBeVisible()
+    const steps = within(screen.getByRole('list', { name: 'Kette von Anna' })).getAllByRole(
+      'listitem',
+    )
+    expect(steps).toHaveLength(2)
+    expect(steps[0]).toHaveTextContent('Anna beginnt mitEin Pinguin bestellt Pizza')
+    expect(within(steps[1]).getByRole('img', { name: 'Zeichnung' })).toBeInTheDocument()
+    expect(screen.queryByRole('button')).not.toBeInTheDocument()
+  })
+
+  it('lets Carla vote for every step but the start sentence and their own', () => {
+    const { act } = show(chainIn('VOTING', { ownStep: 2 }), 'Das ist dein eigener Schritt.')
+
+    expect(screen.getAllByRole('button').map((button) => button.ariaLabel)).toEqual([
+      'Schritt 3 von Ben wählen',
+      'Schritt 4 von Dennis wählen',
+      'Schritt 5 von Eva wählen',
+    ])
+    expect(screen.getAllByRole('listitem')[1]).toHaveTextContent('Dein Schritt')
+    expect(screen.getByRole('alert')).toHaveTextContent('Das ist dein eigener Schritt.')
+    fireEvent.click(screen.getByRole('button', { name: 'Schritt 4 von Dennis wählen' }))
+
+    expect(act).toHaveBeenCalledExactlyOnceWith('SUGGEST', { choice: 4 })
+  })
+
+  it('marks the own vote until everyone is done', () => {
+    render(
+      <PictureWhispersPhoneView
+        content={chainIn('VOTING', { ownStep: 2, ownVote: 4 })}
+        allowedActions={[]}
+        act={vi.fn()}
+      />,
+    )
+
+    expect(screen.getAllByRole('listitem')[3]).toHaveTextContent('Deine Wahl')
+    expect(screen.queryByRole('button')).not.toBeInTheDocument()
+    expect(
+      screen.getByText('Gleich geht es weiter, die anderen sind noch dran.'),
+    ).toBeInTheDocument()
+  })
+
+  it('shows how many votes each step got and which got the most', () => {
+    show(chainIn('RESULT', { ownStep: 2, ownVote: 4, steps: withVotes(0, 3, 0, 3, 0) }))
+
+    const steps = screen.getAllByRole('listitem')
+    expect(steps.map((step) => step.dataset.winner)).toEqual([
+      undefined,
+      'true',
+      undefined,
+      'true',
+      undefined,
+    ])
+    expect(screen.getAllByText('3 Stimmen')).toHaveLength(2)
+    expect(screen.queryByText('Deine Wahl')).not.toBeInTheDocument()
+  })
+
+  it('fills the wall of a large screen with the chain as on the television, to vote by a click', () => {
+    vi.stubGlobal('matchMedia', () => ({
+      matches: true,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    }))
+    const { act, container } = show(chainIn('VOTING', { ownStep: 2 }))
+
+    const wall = container.querySelector<HTMLElement>('.picture-on-wall')!
+    expect(within(wall).getAllByRole('listitem')).toHaveLength(5)
+    fireEvent.click(within(wall).getByRole('button', { name: 'Schritt 5 von Eva wählen' }))
+    vi.unstubAllGlobals()
+
+    expect(act).toHaveBeenCalledExactlyOnceWith('SUGGEST', { choice: 5 })
+  })
+
+  it('scrolls to the step that has just appeared, and back to the start of the chain for the vote', () => {
+    const scroll = vi.mocked(Element.prototype.scrollIntoView)
+    const showing = (count: number) => (
+      <PictureWhispersPhoneView
+        content={chainIn('SHOWING', { steps: FIVE_STEPS.slice(0, count) })}
+        allowedActions={[]}
+        act={vi.fn()}
+      />
+    )
+
+    const { rerender } = render(showing(2))
+    rerender(showing(3))
+    rerender(
+      <PictureWhispersPhoneView content={chainIn('VOTING')} allowedActions={[]} act={vi.fn()} />,
+    )
+
+    const [second, third, chain, ...more] = scroll.mock.contexts
+    expect(second).toHaveTextContent('Carla')
+    expect(third).toHaveTextContent('Ben schreibtEin Kellner serviert Torte')
+    expect(chain).toBe(screen.getByRole('list', { name: 'Kette von Anna' }))
+    expect(more).toEqual([])
   })
 })

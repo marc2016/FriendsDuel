@@ -7,17 +7,22 @@ import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Team;
 import de.friendsduel.round.RoundAction;
+import de.friendsduel.round.RoundEffect;
 import de.friendsduel.round.RoundEvent.PlayerActed;
 import de.friendsduel.round.RoundEvent.PlayerLeft;
 import de.friendsduel.round.RoundEvent.TimeUp;
+import de.friendsduel.round.RoundEvent.WakeUp;
 import de.friendsduel.round.RoundInput;
 import de.friendsduel.round.RoundStart;
 import de.friendsduel.round.RoundStep;
 import de.friendsduel.round.TimeLimit;
 import de.friendsduel.round.Viewer;
 import de.friendsduel.round.picturewhispers.PictureWhispersChoices.PictureWhispersChoicePack;
+import de.friendsduel.round.picturewhispers.PictureWhispersEffect.PictureWhispersStepShown;
+import de.friendsduel.round.picturewhispers.PictureWhispersEffect.PictureWhispersVotesShown;
 import de.friendsduel.round.picturewhispers.PictureWhispersView.PictureWhispersPhase;
 import de.friendsduel.round.picturewhispers.PictureWhispersView.PictureWhispersPlayer;
+import de.friendsduel.round.picturewhispers.PictureWhispersView.PictureWhispersShownStep;
 import de.friendsduel.round.picturewhispers.PictureWhispersView.PictureWhispersTask;
 import de.friendsduel.whisper.WhisperPack;
 import java.time.Duration;
@@ -25,6 +30,7 @@ import java.time.Instant;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 import java.util.stream.LongStream;
@@ -113,6 +119,77 @@ class PictureWhispersRoundTypeTest {
                 ? drawAndFinish(round, player, pass)
                 : act(round, player, RoundAction.ANSWER, "Ein Kellner", pass).state();
       }
+    }
+    return round;
+  }
+
+  private RoundStep<PictureWhispers> wakeUp(PictureWhispers state) {
+    return type.handle(state, new WakeUp(type.wakeUpAt(state).orElseThrow()));
+  }
+
+  private static List<Record> effectsOf(RoundStep<PictureWhispers> step) {
+    return step.effects().stream().map(RoundEffect::content).toList();
+  }
+
+  // Every step of the shown chain appears, until the vote or the result.
+  private PictureWhispers shownToTheLastStep(PictureWhispers showing) {
+    PictureWhispers round = showing;
+    while (viewOf(round, ANNA).phase() == PictureWhispersPhase.SHOWING) {
+      round = wakeUp(round).state();
+    }
+    return round;
+  }
+
+  // Plays the rest of the round without any more votes.
+  private PictureWhispers untilOver(PictureWhispers round) {
+    PictureWhispers rest = round;
+    while (viewOf(rest, ANNA).phase() != PictureWhispersPhase.OVER) {
+      rest = shownToTheLastStep(timeUp(rest));
+    }
+    return rest;
+  }
+
+  // Each team votes this often for steps of the other team in the whole round.
+  private PictureWhispers overWithVotes(PictureWhispers voting, int byRed, int byBlue) {
+    PictureWhispers round = voting;
+    int openOfRed = byRed;
+    int openOfBlue = byBlue;
+    while (viewOf(round, ANNA).phase() != PictureWhispersPhase.OVER) {
+      List<PictureWhispersShownStep> steps = viewOf(round, ANNA).chain().steps();
+      for (Nickname voter : voting.circle()) {
+        boolean red = teamOf(voter) == Team.RED;
+        if ((red ? openOfRed : openOfBlue) > 0) {
+          int step = steps.size();
+          while (steps.get(step - 1).team() == teamOf(voter)) {
+            step--;
+          }
+          round = vote(round, voter, step);
+          openOfRed -= red ? 1 : 0;
+          openOfBlue -= red ? 0 : 1;
+        }
+      }
+      if (viewOf(round, ANNA).phase() == PictureWhispersPhase.VOTING) {
+        round = timeUp(round);
+      }
+      round = shownToTheLastStep(timeUp(round));
+    }
+    return round;
+  }
+
+  private PictureWhispers votingIn(List<Nickname> circle) {
+    return shownToTheLastStep(playedToTheEnd(passingIn(circle)));
+  }
+
+  private PictureWhispers vote(PictureWhispers state, Nickname player, Integer step) {
+    return act(state, player, RoundAction.SUGGEST, null, step).state();
+  }
+
+  // Everybody votes for the step with this number, or for another one if it is their own.
+  private PictureWhispers everyoneVotes(PictureWhispers voting, int step, int instead) {
+    PictureWhispers round = voting;
+    for (Nickname player : voting.circle()) {
+      boolean own = Objects.equals(viewOf(round, player).chain().ownStep(), step);
+      round = vote(round, player, own ? instead : step);
     }
     return round;
   }
@@ -563,12 +640,12 @@ class PictureWhispersRoundTypeTest {
   }
 
   @Test
-  void withFourPlayersEachOfTheFourChainsHasFourStepsAndTheRoundEndsWithoutPoints() {
+  void withFourPlayersEachOfTheFourChainsHasFourStepsAndThenTheFirstIsShown() {
     PictureWhispers round = playedToTheEnd(passingIn(FOUR));
 
     assertThat(round.chains()).hasSize(4).allMatch(chain -> chain.steps().size() == 4);
-    assertThat(viewOf(round, ANNA).phase()).isEqualTo(PictureWhispersPhase.OVER);
-    assertThat(type.pointsOnceOver(round)).contains(Map.of());
+    assertThat(viewOf(round, ANNA).phase()).isEqualTo(PictureWhispersPhase.SHOWING);
+    assertThat(type.pointsOnceOver(round)).isEmpty();
   }
 
   @Test
@@ -631,14 +708,266 @@ class PictureWhispersRoundTypeTest {
   }
 
   @Test
+  void theChainOfAnnaAppearsStepByStepAndNobodyGetsTheNextStepBefore() {
+    PictureWhispers showing = playedToTheEnd(passingIn(SIX));
+    List<Nickname> players = List.of(ANNA, CARLA, BEN, DENNIS, EVA);
+    List<Integer> secondsBefore = List.of(3, 4, 3, 4);
+
+    for (int shown = 1; shown <= players.size(); shown++) {
+      List<PictureWhispersShownStep> steps = spectatorViewOf(showing).chain().steps();
+      assertThat(steps)
+          .extracting(PictureWhispersShownStep::player)
+          .containsExactlyElementsOf(
+              players.subList(0, shown).stream().map(Nickname::value).toList());
+      assertThat(steps.getLast().team()).isEqualTo(teamOf(players.get(shown - 1)));
+      for (Nickname player : SIX) {
+        assertThat(viewOf(showing, player).chain().steps()).hasSize(shown);
+      }
+      assertThat(type.timeLimit(showing)).isEmpty();
+      if (shown < players.size()) {
+        Instant next = type.wakeUpAt(showing).orElseThrow();
+        assertThat(next)
+            .isEqualTo(
+                T0.plusSeconds(
+                    5 + secondsBefore.subList(0, shown).stream().mapToInt(i -> i).sum()));
+        showing = wakeUp(showing).state();
+      }
+    }
+
+    var chain = spectatorViewOf(showing).chain();
+    assertThat(chain.owner()).isEqualTo("Anna");
+    assertThat(chain.number()).isEqualTo(1);
+    assertThat(chain.count()).isEqualTo(6);
+    assertThat(chain.stepCount()).isEqualTo(5);
+    assertThat(chain.steps().get(0).sentence()).isEqualTo(PENGUIN);
+    assertThat(chain.steps().get(1).strokes()).containsExactly("1:2:0a0b");
+    assertThat(chain.steps().get(2).sentence()).isEqualTo("Ein Kellner");
+  }
+
+  @Test
+  void onceTheLastStepHasStoodEveryoneHas20SecondsToVote() {
+    PictureWhispers voting = votingIn(SIX);
+
+    assertThat(viewOf(voting, ANNA).phase()).isEqualTo(PictureWhispersPhase.VOTING);
+    assertThat(viewOf(voting, ANNA).chain().steps()).hasSize(5);
+    assertThat(secondsIn(voting)).isEqualTo(20);
+    assertThat(type.wakeUpAt(voting)).isEmpty();
+    assertThat(SIX)
+        .allSatisfy(
+            player -> assertThat(type.allows(voting, player, RoundAction.SUGGEST)).isTrue());
+  }
+
+  @Test
+  void nobodyMayVoteForTheirOwnStep() {
+    PictureWhispers voting = votingIn(SIX);
+
+    assertThatThrownBy(() -> vote(voting, CARLA, 2))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Das ist dein eigener Schritt.");
+    assertThat(viewOf(voting, CARLA).chain().ownStep()).isEqualTo(2);
+    assertThat(viewOf(voting, FINN).chain().ownStep()).isNull();
+    assertThat(spectatorViewOf(voting).chain().ownStep()).isNull();
+  }
+
+  @Test
+  void theStartSentenceCannotBeVotedFor() {
+    PictureWhispers voting = votingIn(SIX);
+
+    assertThatThrownBy(() -> vote(voting, CARLA, 1))
+        .isInstanceOf(RejectionException.class)
+        .hasMessage("Der Startsatz steht nicht zur Wahl.");
+  }
+
+  @Test
+  void aStepThatTheChainDoesNotHaveIsRejected() {
+    PictureWhispers voting = votingIn(FOUR);
+
+    for (Integer number : Arrays.asList(null, 0, 5)) {
+      assertThatThrownBy(() -> vote(voting, ANNA, number))
+          .isInstanceOf(RejectionException.class)
+          .hasMessage("Diesen Schritt gibt es nicht.");
+    }
+  }
+
+  @Test
+  void untilTheVoteIsOverOthersOnlySeeThatCarlaHasVoted() {
+    PictureWhispers voting = vote(votingIn(SIX), CARLA, 3);
+
+    assertThat(viewOf(voting, CARLA).chain().ownVote()).isEqualTo(3);
+    assertThat(type.allows(voting, CARLA, RoundAction.SUGGEST)).isFalse();
+    assertThat(viewOf(voting, ANNA).chain().ownVote()).isNull();
+    assertThat(viewOf(voting, ANNA).done()).containsExactly("Carla");
+    assertThat(viewOf(voting, ANNA).chain().steps())
+        .allSatisfy(step -> assertThat(step.votes()).isNull());
+    assertThat(spectatorViewOf(voting).chain().ownVote()).isNull();
+  }
+
+  @Test
+  void onceTheLastPlayerHasVotedEveryoneSeesAtOnceHowManyVotesEachStepHas() {
+    PictureWhispers result = everyoneVotes(votingIn(SIX), 3, 2);
+
+    for (PictureWhispersView view : List.of(viewOf(result, FINN), spectatorViewOf(result))) {
+      assertThat(view.phase()).isEqualTo(PictureWhispersPhase.RESULT);
+      assertThat(view.chain().steps())
+          .extracting(PictureWhispersShownStep::votes)
+          .containsExactly(0, 1, 5, 0, 0);
+    }
+    assertThat(secondsIn(result)).isEqualTo(6);
+    assertThat(type.resultEndsAt(result)).contains(type.timeLimit(result).orElseThrow().end());
+    assertThat(type.allows(result, ANNA, RoundAction.SUGGEST)).isFalse();
+  }
+
+  @Test
+  void afterTheResultTheNextChainFollowsAndAfterTheLastOneTheRoundIsOver() {
+    PictureWhispers round = votingIn(FOUR);
+
+    for (int chain = 1; chain <= 4; chain++) {
+      assertThat(viewOf(round, ANNA).chain().number()).isEqualTo(chain);
+      assertThat(type.pointsOnceOver(round)).isEmpty();
+      PictureWhispers result = timeUp(round);
+      assertThat(viewOf(result, ANNA).phase()).isEqualTo(PictureWhispersPhase.RESULT);
+      round = shownToTheLastStep(timeUp(result));
+    }
+
+    assertThat(viewOf(round, ANNA).phase()).isEqualTo(PictureWhispersPhase.OVER);
+    assertThat(viewOf(round, ANNA).chain()).isNull();
+    assertThat(type.pointsOnceOver(round)).contains(Map.of());
+  }
+
+  @Test
+  void whoeverIsRemovedIsNoLongerWaitedForInTheVote() {
+    PictureWhispers round = votingIn(FOUR);
+    for (Nickname player : List.of(ANNA, CARLA, BEN)) {
+      round = vote(round, player, 4);
+    }
+
+    PictureWhispers without = leave(round, DENNIS);
+
+    assertThat(type.allows(round, DENNIS, RoundAction.SUGGEST)).isTrue();
+    assertThat(viewOf(without, ANNA).phase()).isEqualTo(PictureWhispersPhase.RESULT);
+    assertThat(viewOf(without, ANNA).chain().steps().getLast().votes()).isEqualTo(3);
+  }
+
+  @Test
+  void whoOnlyFindsTheirOwnStepBesideTheStartSentenceIsNotWaitedFor() {
+    // Only Carla draws, so that the chain of Anna has two steps and all others have one.
+    PictureWhispers round = draw(passingIn(FOUR), CARLA, 1, "1:2:0a0b").state();
+    while (viewOf(round, ANNA).phase() == PictureWhispersPhase.PASSING) {
+      round = timeUp(round);
+    }
+    PictureWhispers voting = shownToTheLastStep(round);
+
+    assertThat(type.allows(voting, CARLA, RoundAction.SUGGEST)).isFalse();
+    assertThat(viewOf(voting, CARLA).done()).containsExactly("Carla");
+    for (Nickname player : List.of(ANNA, BEN, DENNIS)) {
+      voting = vote(voting, player, 2);
+    }
+    assertThat(viewOf(voting, ANNA).phase()).isEqualTo(PictureWhispersPhase.RESULT);
+  }
+
+  @Test
+  void ifAChainHasOnlyItsStartSentenceTheResultWithoutVotesFollowsAtOnce() {
+    PictureWhispers round = passingIn(FOUR);
+    while (viewOf(round, ANNA).phase() == PictureWhispersPhase.PASSING) {
+      round = timeUp(round);
+    }
+
+    PictureWhispers result = wakeUp(round).state();
+
+    assertThat(viewOf(result, ANNA).phase()).isEqualTo(PictureWhispersPhase.RESULT);
+    assertThat(viewOf(result, ANNA).chain().steps())
+        .extracting(PictureWhispersShownStep::votes)
+        .containsExactly(0);
+  }
+
+  @Test
+  void amongTeamsOfThreeOnlyTheTwoVotesOfTheOtherTeamCount() {
+    PictureWhispers round = votingIn(SIX);
+    for (Nickname player : List.of(ANNA, BEN, DENNIS)) {
+      round = vote(round, player, 2);
+    }
+
+    assertThat(type.pointsOnceOver(untilOver(round))).contains(Map.of(Team.BLUE, 2));
+  }
+
+  @Test
+  void theVotesOfTheSmallerTeamCountAsIfItWereAsLargeAsTheOther() {
+    PictureWhispers round = overWithVotes(votingIn(List.of(ANNA, CARLA, BEN, DENNIS, EVA)), 4, 4);
+
+    assertThat(type.pointsOnceOver(round)).contains(Map.of(Team.RED, 6, Team.BLUE, 4));
+  }
+
+  @Test
+  void onlyTheSumOfTheWholeRoundIsRoundedAndHalvesAreRoundedUp() {
+    PictureWhispers round = votingIn(List.of(ANNA, CARLA, BEN, DENNIS, EVA));
+    for (int chain = 1; chain <= 3; chain++) {
+      int stepOfRed =
+          viewOf(round, CARLA).chain().steps().stream()
+                  .skip(1)
+                  .map(PictureWhispersShownStep::team)
+                  .toList()
+                  .indexOf(Team.RED)
+              + 2;
+      round = shownToTheLastStep(timeUp(timeUp(vote(round, CARLA, stepOfRed))));
+    }
+
+    assertThat(type.pointsOnceOver(untilOver(round))).contains(Map.of(Team.RED, 5));
+  }
+
+  @Test
+  void ifTheOtherTeamHasNoPlayersThereAreNoPoints() {
+    catalog.holds(numberedSentences(30));
+    List<Nickname> onlyRed = List.of(ANNA, BEN, EVA, new Nickname("Greta"));
+    PictureWhispers round = timeUp(startedWith(Map.of(Team.RED, onlyRed)));
+    round = everyoneVotes(shownToTheLastStep(playedToTheEnd(round)), 2, 3);
+
+    assertThat(type.pointsOnceOver(untilOver(round))).contains(Map.of());
+  }
+
+  @Test
+  void eachStepThatAppearsIsAMomentOfTheShow() {
+    PictureWhispers passing = passingIn(FOUR);
+    while (viewOf(passing, ANNA).passNumber() < 3) {
+      passing = timeUp(passing);
+    }
+    passing = draw(passing, DENNIS, 3, "1:2:0a0b").state();
+
+    RoundStep<PictureWhispers> first =
+        type.handle(passing, new TimeUp(type.timeLimit(passing).orElseThrow().end()));
+    RoundStep<PictureWhispers> second = wakeUp(first.state());
+
+    assertThat(effectsOf(first)).containsExactly(new PictureWhispersStepShown(1));
+    assertThat(effectsOf(second)).containsExactly(new PictureWhispersStepShown(2));
+    assertThat(effectsOf(wakeUp(second.state()))).isEmpty();
+  }
+
+  @Test
+  void theResultIsAMomentOfTheShowForThePlayersWithTheMostVotes() {
+    PictureWhispers voting = votingIn(FOUR);
+    PictureWhispers round = vote(vote(vote(voting, ANNA, 2), CARLA, 3), BEN, 2);
+
+    RoundStep<PictureWhispers> tied = act(round, DENNIS, RoundAction.SUGGEST, null, 3);
+    RoundStep<PictureWhispers> withoutVotes =
+        type.handle(voting, new TimeUp(type.timeLimit(voting).orElseThrow().end()));
+
+    assertThat(effectsOf(tied))
+        .containsExactly(new PictureWhispersVotesShown(List.of("Carla", "Ben")));
+    assertThat(effectsOf(withoutVotes)).containsExactly(new PictureWhispersVotesShown(List.of()));
+  }
+
+  @Test
   void everyPhaseIsReadBackFromItsSavedFormUnchanged() {
     PictureWhispers choosing = choose(startedWithPenguinForAnna(), ANNA, 2);
     PictureWhispers drawing = draw(passingIn(SIX), CARLA, 1, "1:2:0a0b0c0d").state();
     PictureWhispers describing =
         act(timeUp(drawing), BEN, RoundAction.ANSWER, "Ein Kellner", 2).state();
-    PictureWhispers over = playedToTheEnd(passingIn(FOUR));
+    PictureWhispers showing = playedToTheEnd(passingIn(FOUR));
+    PictureWhispers voting = vote(shownToTheLastStep(showing), ANNA, 2);
+    PictureWhispers result = timeUp(voting);
+    PictureWhispers over = untilOver(result);
 
-    for (PictureWhispers state : List.of(choosing, drawing, describing, over)) {
+    for (PictureWhispers state :
+        List.of(choosing, drawing, describing, showing, voting, result, over)) {
       assertThat(JSON.readValue(JSON.writeValueAsString(state), type.stateType())).isEqualTo(state);
     }
   }

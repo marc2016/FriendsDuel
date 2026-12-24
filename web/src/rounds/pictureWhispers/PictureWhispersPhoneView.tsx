@@ -3,10 +3,18 @@ import { DescribeTask } from '@/rounds/pictureWhispers/DescribeTask'
 import { DrawTask } from '@/rounds/pictureWhispers/DrawTask'
 import { FinishedTask } from '@/rounds/pictureWhispers/FinishedTask'
 import { SentenceChoice } from '@/rounds/pictureWhispers/SentenceChoice'
+import { ShownChain } from '@/rounds/pictureWhispers/ShownChain'
 import type { PhoneViewProps } from '@/rounds/roundTypes'
 
-export function PictureWhispersPhoneView({ content, act, problem, teams = [] }: PhoneViewProps) {
-  const { phase, offer, passNumber, task } = content as PictureWhispersView
+export function PictureWhispersPhoneView({
+  content,
+  allowedActions,
+  act,
+  problem,
+  teams = [],
+}: PhoneViewProps) {
+  const view = content as PictureWhispersView
+  const { phase, offer, passNumber, task, chain } = view
   // The platform takes no empty text; without any the server knows that nothing is left.
   const inPass = (text: string) =>
     text === '' ? { choice: passNumber } : { choice: passNumber, text }
@@ -16,6 +24,17 @@ export function PictureWhispersPhoneView({ content, act, problem, teams = [] }: 
       <SentenceChoice
         offer={offer}
         onChoose={(choice) => act('SUGGEST', { choice })}
+        problem={problem}
+      />
+    )
+  }
+  if (chain) {
+    const mayVote = phase === 'VOTING' && allowedActions.includes('SUGGEST')
+    return (
+      <ShownChain
+        view={view}
+        chain={chain}
+        onVote={mayVote ? (choice) => act('SUGGEST', { choice }) : undefined}
         problem={problem}
       />
     )

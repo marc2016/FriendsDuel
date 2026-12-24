@@ -23,6 +23,9 @@ import de.friendsduel.round.picturewhispers.PictureWhispersChoices.PictureWhispe
 import de.friendsduel.round.picturewhispers.WhisperPhase.Choosing;
 import de.friendsduel.round.picturewhispers.WhisperPhase.Over;
 import de.friendsduel.round.picturewhispers.WhisperPhase.Passing;
+import de.friendsduel.round.picturewhispers.WhisperPhase.Result;
+import de.friendsduel.round.picturewhispers.WhisperPhase.Showing;
+import de.friendsduel.round.picturewhispers.WhisperPhase.Voting;
 import de.friendsduel.round.picturewhispers.WhisperStep.Drawing;
 import de.friendsduel.round.picturewhispers.WhisperStep.Text;
 import de.friendsduel.whisper.WhisperCatalog;
@@ -141,6 +144,7 @@ class PictureWhispersRoundType implements RoundType<PictureWhispersSettings, Pic
         circle,
         List.of(),
         List.of(),
+        List.of(),
         firstPhase(settings, circle, start.at()));
   }
 
@@ -172,22 +176,25 @@ class PictureWhispersRoundType implements RoundType<PictureWhispersSettings, Pic
   @Override
   public RoundStep<PictureWhispers> handle(PictureWhispers state, RoundEvent event) {
     return switch (event) {
-      case TimeUp timeUp -> RoundStep.withoutEffects(phaseAfter(state, timeUp.at()));
+      case TimeUp timeUp -> phaseAfter(state, timeUp.at());
       case PlayerActed acted -> acted(state, acted);
-      case PlayerLeft left ->
-          RoundStep.withoutEffects(settled(state.without(left.player()), left.at()));
-      case WakeUp wakeUp -> RoundStep.withoutEffects(state);
+      case PlayerLeft left -> settled(state.without(left.player()), left.at());
+      case WakeUp wakeUp -> phaseAfter(state, wakeUp.at());
     };
   }
 
   private static RoundStep<PictureWhispers> acted(PictureWhispers state, PlayerActed acted) {
     return switch (state.phase()) {
       case Choosing choosing ->
-          RoundStep.withoutEffects(
-              settled(
-                  state.in(choosing.withChoice(acted.player(), acted.input().choice())),
-                  acted.at()));
+          settled(
+              state.in(choosing.withChoice(acted.player(), acted.input().choice())), acted.at());
       case Passing passing -> worked(state, passing, acted);
+      case Showing showing -> RoundStep.withoutEffects(state);
+      case Voting voting ->
+          settled(
+              state.with(new WhisperVote(voting.chain(), acted.player(), acted.input().choice())),
+              acted.at());
+      case Result result -> RoundStep.withoutEffects(state);
       case Over over -> RoundStep.withoutEffects(state);
     };
   }
@@ -222,26 +229,28 @@ class PictureWhispersRoundType implements RoundType<PictureWhispersSettings, Pic
 
   private static RoundStep<PictureWhispers> finished(
       PictureWhispers state, Passing passing, WhisperTask task, Instant at) {
-    return RoundStep.withoutEffects(
-        settled(state.in(passing.withTaskOfChain(task.finished())), at));
+    return settled(state.in(passing.withTaskOfChain(task.finished())), at);
   }
 
-  private static PictureWhispers settled(PictureWhispers state, Instant at) {
-    return state.awaitsNobody() ? phaseAfter(state, at) : state;
+  private static RoundStep<PictureWhispers> settled(PictureWhispers state, Instant at) {
+    return state.awaitsNobody() ? phaseAfter(state, at) : RoundStep.withoutEffects(state);
   }
 
-  private static PictureWhispers phaseAfter(PictureWhispers state, Instant at) {
+  private static RoundStep<PictureWhispers> phaseAfter(PictureWhispers state, Instant at) {
     return switch (state.phase()) {
       case Choosing choosing ->
           inPass(state.with(choosing.offers().stream().map(WhisperOffer::chain).toList()), 1, at);
       case Passing passing -> inPass(state.withStepsOf(passing), passing.number() + 1, at);
-      case Over over -> state;
+      case Showing showing -> WhisperShow.next(state, showing, at);
+      case Voting voting -> WhisperShow.result(state, voting.chain(), at);
+      case Result result -> WhisperShow.chain(state, result.chain() + 1, at);
+      case Over over -> RoundStep.withoutEffects(state);
     };
   }
 
-  private static PictureWhispers inPass(PictureWhispers state, int number, Instant at) {
+  private static RoundStep<PictureWhispers> inPass(PictureWhispers state, int number, Instant at) {
     if (number > state.passCount()) {
-      return state.in(new Over());
+      return WhisperShow.chain(state, 0, at);
     }
     List<WhisperTask> tasks = state.tasksOfPass(number);
     int seconds =
@@ -253,7 +262,8 @@ class PictureWhispersRoundType implements RoundType<PictureWhispersSettings, Pic
                 })
             .max()
             .orElse(0);
-    return state.in(new Passing(number, new TimeLimit(at, at.plusSeconds(seconds)), tasks));
+    return RoundStep.withoutEffects(
+        state.in(new Passing(number, new TimeLimit(at, at.plusSeconds(seconds)), tasks)));
   }
 
   @Override
@@ -261,6 +271,10 @@ class PictureWhispersRoundType implements RoundType<PictureWhispersSettings, Pic
     return switch (state.phase()) {
       case Choosing choosing -> action == RoundAction.SUGGEST && choosing.awaits(player);
       case Passing passing -> WORK.contains(action) && passing.taskOf(player).isPresent();
+      case Showing showing -> false;
+      case Voting voting ->
+          action == RoundAction.SUGGEST && state.mayVoteIn(voting.chain(), player);
+      case Result result -> false;
       case Over over -> false;
     };
   }
@@ -281,6 +295,9 @@ class PictureWhispersRoundType implements RoundType<PictureWhispersSettings, Pic
           passing
               .openTaskFor(player, action, input)
               .ifPresent(task -> checkWork(task, action, input));
+      case Showing showing -> {}
+      case Voting voting -> state.chains().get(voting.chain()).checkVote(player, input.choice());
+      case Result result -> {}
       case Over over -> {}
     }
   }
@@ -320,12 +337,31 @@ class PictureWhispersRoundType implements RoundType<PictureWhispersSettings, Pic
     return switch (state.phase()) {
       case Choosing choosing -> Optional.of(choosing.timeLimit());
       case Passing passing -> Optional.of(passing.timeLimit());
+      case Showing showing -> Optional.empty();
+      case Voting voting -> Optional.of(voting.timeLimit());
+      case Result result -> Optional.of(result.timeLimit());
       case Over over -> Optional.empty();
     };
   }
 
   @Override
+  public Optional<Instant> wakeUpAt(PictureWhispers state) {
+    return state.phase() instanceof Showing showing
+        ? Optional.of(showing.nextAt())
+        : Optional.empty();
+  }
+
+  @Override
+  public Optional<Instant> resultEndsAt(PictureWhispers state) {
+    return state.phase() instanceof Result result
+        ? Optional.of(result.timeLimit().end())
+        : Optional.empty();
+  }
+
+  @Override
   public Optional<Map<Team, Integer>> pointsOnceOver(PictureWhispers state) {
-    return state.phase() instanceof Over ? Optional.of(Map.of()) : Optional.empty();
+    return state.phase() instanceof Over
+        ? Optional.of(WhisperScoring.pointsOf(state))
+        : Optional.empty();
   }
 }

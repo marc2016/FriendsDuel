@@ -1,9 +1,14 @@
-import type { PictureWhispersSettings, PictureWhispersView } from '@/generated/messages'
+import type {
+  PictureWhispersPhase,
+  PictureWhispersSettings,
+  PictureWhispersView,
+} from '@/generated/messages'
 import { ExampleClip } from '@/rounds/pictureWhispers/ExampleClip'
 import { PictureWhispersPhoneView } from '@/rounds/pictureWhispers/PictureWhispersPhoneView'
 import { PictureWhispersSettingsFields } from '@/rounds/pictureWhispers/PictureWhispersSettingsFields'
 import { PictureWhispersSpectatorView } from '@/rounds/pictureWhispers/PictureWhispersSpectatorView'
 import { progress } from '@/rounds/pictureWhispers/progress'
+import { sounds } from '@/rounds/pictureWhispers/whisperEffects'
 import type { RoundTypeBlocks, TaskPanel } from '@/rounds/roundTypes'
 
 export function summary({
@@ -16,14 +21,17 @@ export function summary({
   return `${packName ?? 'alle Pakete'} · ${secondsToDraw} s zeichnen · ${secondsToDescribe} s beschreiben · ${points} je Stimme`
 }
 
+// The phases in which everybody has something to do.
+const LAMP_PHASES: PictureWhispersPhase[] = ['CHOOSING', 'PASSING', 'VOTING']
+
 const taskPanel: TaskPanel = {
   camera: 'close',
   progress: (content) => progress(content as PictureWhispersView),
   finished: (content) => {
     const { phase, players, done } = content as PictureWhispersView
-    return phase === 'OVER'
-      ? null
-      : Object.fromEntries(players.map(({ nickname }) => [nickname, done.includes(nickname)]))
+    return LAMP_PHASES.includes(phase)
+      ? Object.fromEntries(players.map(({ nickname }) => [nickname, done.includes(nickname)]))
+      : null
   },
   ownAnswerField: () => true,
 }
@@ -35,4 +43,5 @@ export const pictureWhispers: RoundTypeBlocks = {
   SpectatorView: PictureWhispersSpectatorView,
   ExampleClip,
   taskPanel,
+  sounds,
 }

@@ -9,6 +9,6 @@
 
 ## 2. Alle sehen jede Kette, stimmen ab und bekommen Punkte
 
-- [ ] 2.1 Ketten zeigen, abstimmen und werten: Aufdecken nach und nach, Weiterschalten durch den Raum-Admin, gültige Stimmen, Stimmen des anderen Teams umgerechnet auf die Teamgröße.
-- [ ] 2.2 Handy, PC und Fernseher beim Zeigen, Abstimmen und Ergebnis, mit Ton am Fernseher, und das Beispiel in der Ankündigung.
-- [ ] 2.3 Eine ganze Runde im Browser mit vier Spielern und Fernseher, dazu das Spiel in README, `docs/spielmodi.md` und auf der Webseite.
+- [x] 2.1 Ketten zeigen, abstimmen und werten: Aufdecken nach und nach, Weiterschalten durch den Raum-Admin, gültige Stimmen, Stimmen des anderen Teams umgerechnet auf die Teamgröße.
+- [x] 2.2 Handy, PC und Fernseher beim Zeigen, Abstimmen und Ergebnis, mit Ton am Fernseher, und das Beispiel in der Ankündigung.
+- [x] 2.3 Eine ganze Runde im Browser mit vier Spielern und Fernseher, dazu das Spiel in README, `docs/spielmodi.md` und auf der Webseite.

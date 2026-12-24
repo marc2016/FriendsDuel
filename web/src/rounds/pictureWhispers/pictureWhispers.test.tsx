@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import type { PictureWhispersChoices, PictureWhispersSettings } from '@/generated/messages'
-import { drawing } from '@/rounds/pictureWhispers/fixtures'
+import { chainIn, drawing } from '@/rounds/pictureWhispers/fixtures'
 import { pictureWhispers, summary } from '@/rounds/pictureWhispers/pictureWhispers'
 import { PictureWhispersSettingsFields } from '@/rounds/pictureWhispers/PictureWhispersSettingsFields'
 
@@ -102,5 +102,26 @@ describe('picture whispers', () => {
     expect(taskPanel?.progress?.(view)).toBe('Durchgang 1 von 4')
     expect(taskPanel?.ownAnswerField?.(view)).toBe(true)
     expect(taskPanel?.camera).toBe('close')
+  })
+
+  it('tells the number of the chain and lights the lamps again for the vote', () => {
+    const { taskPanel } = pictureWhispers
+
+    expect(taskPanel?.progress?.(chainIn('SHOWING'))).toBe('Kette 1 von 6')
+    expect(taskPanel?.finished?.({ ...chainIn('VOTING'), done: ['Eva'] })).toMatchObject({
+      Eva: true,
+      Finn: false,
+    })
+    expect(taskPanel?.finished?.(chainIn('SHOWING'))).toBeNull()
+    expect(taskPanel?.finished?.(chainIn('RESULT'))).toBeNull()
+  })
+
+  it('plays a short tone for a step that appears and another one for the votes', () => {
+    const step = pictureWhispers.sounds?.({ type: 'stepShown', step: 2 })
+    const votes = pictureWhispers.sounds?.({ type: 'votesShown', winners: ['Carla'] })
+
+    expect(step).toHaveLength(1)
+    expect(votes).toHaveLength(2)
+    expect(pictureWhispers.sounds?.({ type: 'votesShown', winners: [] })).toBeUndefined()
   })
 })

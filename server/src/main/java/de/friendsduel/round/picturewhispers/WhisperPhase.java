@@ -7,6 +7,7 @@ import de.friendsduel.room.Nickname;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundInput;
 import de.friendsduel.round.TimeLimit;
+import java.time.Instant;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
@@ -15,6 +16,9 @@ import java.util.Optional;
 @JsonSubTypes({
   @JsonSubTypes.Type(WhisperPhase.Choosing.class),
   @JsonSubTypes.Type(WhisperPhase.Passing.class),
+  @JsonSubTypes.Type(WhisperPhase.Showing.class),
+  @JsonSubTypes.Type(WhisperPhase.Voting.class),
+  @JsonSubTypes.Type(WhisperPhase.Result.class),
   @JsonSubTypes.Type(WhisperPhase.Over.class)
 })
 sealed interface WhisperPhase {
@@ -90,6 +94,17 @@ sealed interface WhisperPhase {
           tasks.stream().map(task -> task.chain() == changed.chain() ? changed : task).toList());
     }
   }
+
+  // The chain with this index with its first steps; the next one appears at a moment without a
+  // clock.
+  @JsonTypeName("showing")
+  record Showing(int chain, int steps, Instant nextAt) implements WhisperPhase {}
+
+  @JsonTypeName("voting")
+  record Voting(int chain, TimeLimit timeLimit) implements WhisperPhase {}
+
+  @JsonTypeName("result")
+  record Result(int chain, TimeLimit timeLimit) implements WhisperPhase {}
 
   @JsonTypeName("over")
   record Over() implements WhisperPhase {}

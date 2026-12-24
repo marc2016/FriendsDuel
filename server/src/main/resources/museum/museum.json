@@ -1,0 +1,72 @@
+{
+  "width": 720,
+  "height": 480,
+  "edge": { "left": 10, "top": 34, "right": 10, "bottom": 12 },
+  "rooms": [
+    { "name": "Saal der Vasen", "x": 10, "y": 34, "width": 225, "height": 192 },
+    { "name": "Saal der Sonne", "x": 245, "y": 34, "width": 230, "height": 192 },
+    { "name": "Saal der Ritter", "x": 485, "y": 34, "width": 225, "height": 192 },
+    { "name": "Kleiner Saal", "x": 10, "y": 254, "width": 225, "height": 214 },
+    { "name": "Saal der Urzeit", "x": 245, "y": 254, "width": 230, "height": 214 },
+    { "name": "Saal der Krone", "x": 485, "y": 254, "width": 225, "height": 214 }
+  ],
+  "walls": [
+    { "x": 0, "y": 226, "width": 95, "height": 28 },
+    { "x": 147, "y": 226, "width": 188, "height": 28 },
+    { "x": 387, "y": 226, "width": 188, "height": 28 },
+    { "x": 627, "y": 226, "width": 93, "height": 28 },
+    { "x": 235, "y": 34, "width": 10, "height": 76 },
+    { "x": 235, "y": 170, "width": 10, "height": 56 },
+    { "x": 235, "y": 254, "width": 10, "height": 86 },
+    { "x": 235, "y": 400, "width": 10, "height": 68 },
+    { "x": 475, "y": 34, "width": 10, "height": 56 },
+    { "x": 475, "y": 150, "width": 10, "height": 76 },
+    { "x": 475, "y": 254, "width": 10, "height": 66 },
+    { "x": 475, "y": 380, "width": 10, "height": 88 }
+  ],
+  "exhibits": [
+    { "kind": "vase", "x": 80, "y": 140, "high": true, "block": { "x": 64, "y": 126, "width": 32, "height": 14 } },
+    { "kind": "globe", "x": 420, "y": 150, "high": true, "block": { "x": 404, "y": 136, "width": 32, "height": 14 } },
+    { "kind": "armour", "x": 640, "y": 150, "high": true, "block": { "x": 624, "y": 136, "width": 32, "height": 14 } },
+    { "kind": "bench", "x": 190, "y": 350, "high": false, "block": { "x": 168, "y": 340, "width": 44, "height": 10 } },
+    { "kind": "dinosaur", "x": 360, "y": 380, "high": true, "block": { "x": 310, "y": 364, "width": 100, "height": 16 } },
+    { "kind": "crown", "x": 650, "y": 370, "high": true, "block": { "x": 634, "y": 356, "width": 32, "height": 14 } }
+  ],
+  "exits": [
+    { "x": 121, "y": 462 },
+    { "x": 601, "y": 462 }
+  ],
+  "cameras": [
+    { "x": 254, "y": 44, "angle": 45 },
+    { "x": 701, "y": 264, "angle": 135 },
+    { "x": 19, "y": 264, "angle": 45 },
+    { "x": 701, "y": 44, "angle": 135 },
+    { "x": 19, "y": 44, "angle": 45 }
+  ],
+  "places": [
+    { "x": 45, "y": 34, "picture": "landscape" },
+    { "x": 85, "y": 34, "picture": "portrait" },
+    { "x": 160, "y": 34, "picture": "sun" },
+    { "x": 205, "y": 34, "picture": "cat" },
+    { "x": 290, "y": 34, "picture": "sun" },
+    { "x": 330, "y": 34, "picture": "stripes" },
+    { "x": 395, "y": 34, "picture": "landscape" },
+    { "x": 440, "y": 34, "picture": "portrait" },
+    { "x": 515, "y": 34, "picture": "cat" },
+    { "x": 560, "y": 34, "picture": "stripes" },
+    { "x": 625, "y": 34, "picture": "sun" },
+    { "x": 665, "y": 34, "picture": "landscape" },
+    { "x": 40, "y": 254, "picture": "stripes" },
+    { "x": 76, "y": 254, "picture": "cat" },
+    { "x": 170, "y": 254, "picture": "portrait" },
+    { "x": 212, "y": 254, "picture": "landscape" },
+    { "x": 270, "y": 254, "picture": "cat" },
+    { "x": 312, "y": 254, "picture": "sun" },
+    { "x": 410, "y": 254, "picture": "stripes" },
+    { "x": 452, "y": 254, "picture": "portrait" },
+    { "x": 510, "y": 254, "picture": "landscape" },
+    { "x": 552, "y": 254, "picture": "sun" },
+    { "x": 646, "y": 254, "picture": "cat" },
+    { "x": 682, "y": 254, "picture": "portrait" }
+  ]
+}

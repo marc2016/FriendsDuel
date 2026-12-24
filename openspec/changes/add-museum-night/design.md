@@ -15,3 +15,7 @@
 
 - **Tempo, Sichtweite und Zeiten** sind mit Bots abgestimmt und brauchen ein Testspiel, vor allem 1 gegen 1. Sie stehen in `MuseumNightRules`.
 - **Licht mit Wänden auf schwachen Handys.** Je Licht reichen gut 40 Strahlen, danach ist jeder Bildpunkt nur ein Vergleich.
+
+### Die Taschenlampen werden mit jedem Wächter kürzer
+
+Das Gebäude ist immer gleich groß. Mit sechs Wächtern wäre es fast überall hell; Bots brachten dann nur 18 % der Bilder hinaus. Ein Wächter leuchtet deshalb 160 Pixel weit minus 20 je Wächter, mindestens 80. Die Zahl der Wächter steht damit auch für die Anzeige fest.

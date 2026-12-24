@@ -24,6 +24,11 @@ public record Walker(double x, double y) {
     return new Walker(nextX, upOrDown(nextX, y + directionY * scale, directionY, map));
   }
 
+  /** The place in whole pixels. */
+  public WorldPlace place() {
+    return new WorldPlace(Math.toIntExact(Math.round(x)), Math.toIntExact(Math.round(y)));
+  }
+
   private double sideways(double wanted, int direction, WorldMap map) {
     double next = wanted;
     for (WorldMap.Block block : map.blocks()) {

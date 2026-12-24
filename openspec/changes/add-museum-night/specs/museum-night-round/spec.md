@@ -31,7 +31,7 @@ Das System SHALL jede Hälfte mit 5 Sekunden Vorbereitung beginnen, in denen jed
 - **THEN** endet die Hälfte sofort
 
 ### Requirement: Bilder abhängen und hinausbringen
-Das System SHALL vier Bilder je Schleicher aufhängen. Wer nah vor einem Bild steht und 3 Sekunden „Abhängen“ hält, SHALL es tragen. Loslassen oder Weiterlaufen SHALL das Abhängen abbrechen. Jeder SHALL höchstens zwei Bilder tragen und mit jedem langsamer werden. An einem der beiden Ausgänge SHALL alles Getragene als hinausgebracht zählen.
+Das System SHALL drei Bilder je Schleicher und zwei dazu aufhängen. Wer nah vor einem Bild steht und 3 Sekunden „Abhängen“ hält, SHALL es tragen. Loslassen oder Weiterlaufen SHALL das Abhängen abbrechen. Jeder SHALL höchstens zwei Bilder tragen und mit jedem langsamer werden. An einem der beiden Ausgänge SHALL alles Getragene als hinausgebracht zählen.
 
 #### Scenario: Abhängen
 - **GIVEN** Anna steht vor einem Bild
@@ -49,7 +49,7 @@ Das System SHALL vier Bilder je Schleicher aufhängen. Wer nah vor einem Bild st
 - **THEN** bleibt es hängen
 
 ### Requirement: Kameras
-Das System SHALL je nach Zahl der Schleicher 3 bis 5 Kameras aufhängen. Ab zwei Bewachern SHALL einer die Kamerazentrale besetzen, ab fünf zwei. Wer dort sitzt, SHALL eine freie Kamera wählen und langsam in einem festen Bereich drehen können. Hat das Wachteam niemanden in der Zentrale, SHALL jede Kamera von selbst hin und her schwenken.
+Das System SHALL je nach Zahl der Schleicher 3 bis 5 Kameras aufhängen. Die Hälfte der Bewacher, abgerundet und höchstens drei, SHALL die Kamerazentrale besetzen, die anderen sind Wächter. Wer dort sitzt, SHALL eine freie Kamera wählen und langsam in einem festen Bereich drehen können. Hat das Wachteam niemanden in der Zentrale, SHALL jede Kamera von selbst hin und her schwenken.
 
 #### Scenario: Ein einzelner Bewacher
 - **GIVEN** Blau besteht nur aus Carla
@@ -57,7 +57,7 @@ Das System SHALL je nach Zahl der Schleicher 3 bis 5 Kameras aufhängen. Ab zwei
 - **THEN** ist Carla Wächterin, und die Kameras schwenken von selbst
 
 #### Scenario: Besetzte Kamera
-- **GIVEN** zwei Bewacher sitzen in der Zentrale, einer an Kamera 1
+- **GIVEN** vier bewachen, zwei sitzen in der Zentrale, einer an Kamera 1
 - **WHEN** der andere Kamera 1 wählt
 - **THEN** behält er seine Kamera
 
@@ -108,8 +108,8 @@ Das System SHALL dem Wachteam und der Zuschaueransicht nur Schleicher schicken, 
 Das System SHALL die Punkte jeder Hälfte nach dem Anteil der hinausgebrachten Bilder teilen: Das Schleichteam bekommt seinen Anteil gerundet, das Wachteam den Rest.
 
 #### Scenario: Ungleich große Teams
-- **GIVEN** drei Schleicher und deshalb zwölf Bilder, 10 Punkte je Hälfte
-- **WHEN** sie sechs Bilder hinausbringen
+- **GIVEN** zwei Schleicher gegen drei Bewacher, deshalb acht Bilder, 10 Punkte je Hälfte
+- **WHEN** sie vier Bilder hinausbringen
 - **THEN** bekommt jedes Team 5 Punkte
 
 ### Requirement: Entfernte Spieler

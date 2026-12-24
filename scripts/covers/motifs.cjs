@@ -392,6 +392,28 @@ const MOTIFS = [
     ]),
   },
   {
+    id: "pixelRace",
+    name: "Pixel-Rennen",
+    grid: fromRows([
+      "................",
+      ".WKWK...........",
+      ".KWKW.....WKWK..",
+      ".WKWK.....KWKW..",
+      ".L........L.....",
+      ".L........L.....",
+      "................",
+      ".....KKKKKK.....",
+      "....KRRbbbbK....",
+      "...KRRRbbbbbK...",
+      ".KKRRRRRRRRRRKK.",
+      "KpRRRRRRRRRRRRYK",
+      "KRRKKKRRRRKKKRRK",
+      ".KKKLKKKKKKLKKK.",
+      "...KKK....KKK...",
+      "................",
+    ]),
+  },
+  {
     id: "pictureWhispers",
     name: "Stille Post",
     grid: fromRows([

@@ -1,4 +1,4 @@
-package de.friendsduel.round.hideandseek;
+package de.friendsduel.round.walking;
 
 import java.util.Arrays;
 import java.util.Collections;
@@ -12,7 +12,7 @@ import java.util.PriorityQueue;
  * Finds the way of a bot around the blocks of the world, on a grid of small cells. The distances to
  * a goal are kept for a while, because a bot asks for the same way twenty times a second.
  */
-final class Ways {
+public final class Ways {
 
   private static final int CELL = 12;
   private static final int STRAIGHT = 10;
@@ -20,9 +20,6 @@ final class Ways {
   private static final int UNREACHABLE = Integer.MAX_VALUE;
   private static final int CELLS_AHEAD = 6;
   private static final int MOST_GOALS_KEPT = 200;
-
-  private static final Map<WorldEdge, Ways> WAYS_BY_EDGE =
-      Collections.synchronizedMap(new LinkedHashMap<>());
 
   private final int columns;
   private final int rows;
@@ -36,17 +33,13 @@ final class Ways {
             }
           });
 
-  private Ways(WorldMap map) {
+  public Ways(WorldMap map) {
     columns = map.width() / CELL;
     rows = map.height() / CELL;
     free = new boolean[columns * rows];
     for (int cell = 0; cell < free.length; cell++) {
       free[cell] = canStandAt(middleX(cell), middleY(cell), map);
     }
-  }
-
-  static Ways in(WorldMap map) {
-    return WAYS_BY_EDGE.computeIfAbsent(map.edge(), edge -> new Ways(map));
   }
 
   private static boolean canStandAt(int x, int y, WorldMap map) {
@@ -64,7 +57,7 @@ final class Ways {
   }
 
   /** The middle of the cell around this place, if a figure can stand there. */
-  Optional<WorldPlace> freePlaceAt(int x, int y) {
+  public Optional<WorldPlace> freePlaceAt(int x, int y) {
     int cell = cellAt(x, y);
     return free[cell]
         ? Optional.of(new WorldPlace(middleX(cell), middleY(cell)))
@@ -72,7 +65,7 @@ final class Ways {
   }
 
   /** The next place to walk straight to on the way to the goal; the goal itself once it is near. */
-  WorldPlace next(Walker from, WorldPlace goal) {
+  public WorldPlace next(Walker from, WorldPlace goal) {
     int goalCell = freeCellNear(goal.x(), goal.y());
     int cell = freeCellNear(from.x(), from.y());
     int[] distances = distancesTo(goalCell);
@@ -92,7 +85,7 @@ final class Ways {
   }
 
   /** The length of the way in pixels, or a very large number when there is none. */
-  double length(WorldPlace from, WorldPlace goal) {
+  public double length(WorldPlace from, WorldPlace goal) {
     int distance = distancesTo(freeCellNear(goal.x(), goal.y()))[freeCellNear(from.x(), from.y())];
     return distance == UNREACHABLE ? Double.MAX_VALUE : (double) distance * CELL / STRAIGHT;
   }

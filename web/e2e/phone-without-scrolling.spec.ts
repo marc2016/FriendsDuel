@@ -39,6 +39,10 @@ const GAMES = [
   'Gleiche Welle',
   'Konfetti-Bombe',
   'Pixel-Rennen',
+  'Nacht im Museum',
+  'Stille Post',
+  'Zeitstrahl',
+  'Sockenjagd',
 ]
 // The server of these tests has no key for them: Filmplakate and Musikquiz stay switched off.
 const NOT_OFFERED_HERE = ['Filmplakate', 'Musikquiz']

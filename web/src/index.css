@@ -4442,6 +4442,10 @@ button:is(.vote-choice, .vote-back):focus-visible {
       font-size: 1.125rem;
     }
 
+    .spare-on-phones {
+      display: none;
+    }
+
     .light-strip-row {
       flex-wrap: nowrap;
     }
@@ -4461,6 +4465,27 @@ button:is(.vote-choice, .vote-back):focus-visible {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       align-items: start;
+    }
+
+    /* Half as wide, a step of a chain has its name above the drawing. */
+    .chain-drawing {
+      flex-direction: column;
+    }
+
+    .chain-drawing > div {
+      width: 100%;
+    }
+
+    .chain-drawing > div:first-child {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.25rem;
+    }
+
+    .chain-sentence {
+      font-size: 1rem;
     }
 
     .group-figure {

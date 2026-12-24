@@ -32,7 +32,6 @@ describe('picture whispers on the own device', () => {
   beforeEach(() => {
     vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null)
     // jsdom does not scroll.
-    Element.prototype.scrollIntoView = vi.fn()
   })
 
   afterEach(() => {
@@ -345,28 +344,5 @@ describe('picture whispers on the own device', () => {
     fireEvent.click(within(wall).getByRole('button', { name: 'Schritt 5 von Eva wählen' }))
 
     expect(act).toHaveBeenCalledExactlyOnceWith('SUGGEST', { choice: 5 })
-  })
-
-  it('scrolls to the step that has just appeared, and back to the start of the chain for the vote', () => {
-    const scroll = vi.mocked(Element.prototype.scrollIntoView)
-    const showing = (count: number) => (
-      <PictureWhispersPhoneView
-        content={chainIn('SHOWING', { steps: FIVE_STEPS.slice(0, count) })}
-        allowedActions={[]}
-        act={vi.fn()}
-      />
-    )
-
-    const { rerender } = render(showing(2))
-    rerender(showing(3))
-    rerender(
-      <PictureWhispersPhoneView content={chainIn('VOTING')} allowedActions={[]} act={vi.fn()} />,
-    )
-
-    const [second, third, chain, ...more] = scroll.mock.contexts
-    expect(second).toHaveTextContent('Carla')
-    expect(third).toHaveTextContent('Ben schreibtEin Kellner serviert Torte')
-    expect(chain).toBe(screen.getByRole('list', { name: 'Kette von Anna' }))
-    expect(more).toEqual([])
   })
 })

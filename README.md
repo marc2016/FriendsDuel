@@ -8,8 +8,8 @@ Alles auf einen Blick, mit Video: [marc2016.github.io/FriendsDuel](https://marc2
 
 ## Was FriendsDuel kann
 
-- **Sechsundzwanzig Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich?, Zeichnen & Raten, Stille Post, Stadt, Land, Fluss, Tabu, Bluff-Quiz, Bildzoom, Reaktionsrunde, Tipp-Rennen, Heiße Kartoffel, Stapelturm, Farbfolge, Blind-Stoppuhr, Pixel-Schlangen, Versteckspiel, Alien-Alarm, Nacht im Museum, Gleiche Welle, Konfetti-Bombe, Pixel-Rennen, Sockenjagd und Turmverteidigung, dazu Filmplakate, wenn ein TMDB-Schlüssel eingerichtet ist, und das Musikquiz, wenn der Hauptadmin es einschaltet.
-- **Tausende Inhalte dabei:** 400 Umfragen, 586 Mehrheitsfragen, 806 Schätzfragen, 461 Wortpaare, 1.030 Begriffe, 663 Zeichenbegriffe, 432 Sätze für die Stille Post, 3.369 Antworten für Stadt, Land, Fluss, 1.293 Tabu-Karten, 432 Bluff-Fragen, 558 Bilder, 310 Skalen für Gleiche Welle und 683 Lieder fürs Musikquiz, auf Deutsch und geprüft. Noch nie gestellte Fragen kommen zuerst dran.
+- **Siebenundzwanzig Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich?, Zeichnen & Raten, Stille Post, Stadt, Land, Fluss, Tabu, Bluff-Quiz, Bildzoom, Reaktionsrunde, Tipp-Rennen, Heiße Kartoffel, Stapelturm, Farbfolge, Blind-Stoppuhr, Pixel-Schlangen, Versteckspiel, Alien-Alarm, Nacht im Museum, Gleiche Welle, Konfetti-Bombe, Pixel-Rennen, Sockenjagd, Zeitstrahl und Turmverteidigung, dazu Filmplakate, wenn ein TMDB-Schlüssel eingerichtet ist, und das Musikquiz, wenn der Hauptadmin es einschaltet.
+- **Tausende Inhalte dabei:** 400 Umfragen, 586 Mehrheitsfragen, 806 Schätzfragen, 461 Wortpaare, 1.030 Begriffe, 663 Zeichenbegriffe, 432 Sätze für die Stille Post, 3.369 Antworten für Stadt, Land, Fluss, 1.293 Tabu-Karten, 432 Bluff-Fragen, 558 Bilder, 310 Skalen für Gleiche Welle, 600 Ereignisse für den Zeitstrahl und 683 Lieder fürs Musikquiz, auf Deutsch und geprüft. Noch nie gestellte Fragen kommen zuerst dran.
 - **Am Tisch oder online:** Ein Fernseher zeigt das Spiel groß, die Handys sind Buzzer und Eingabe. Oder jeder spielt an seinem eigenen Gerät.
 - **Ein Abend nach Wunsch:** Der Raum-Admin stellt eine Playlist aus Runden zusammen, jede mit eigenen Einstellungen und einem Punkte-Multiplikator von ×1 bis ×5.
 - **Ihr stimmt ab:** Auf Wunsch wählen die Spieler die Spiele selbst, per Wunschzettel, Mehrheit, verteilten Stimmen oder Lostopf. Die Playlist darf dann leer sein.
@@ -348,6 +348,22 @@ Ein Team versteckt sich in einer großen Welt mit Wald, Dorf, Jahrmarkt und Baue
   <img src="docs/screenshots/hide-and-seek/game/phone-seeking.png" alt="Handy beim Suchen: der Lichtkegel der Taschenlampe und der Knopf Erwischt!" width="250">
 </p>
 
+### Zeitstrahl
+
+Was war zuerst da, die SMS oder Toy Story? Die Teams ordnen abwechselnd Karten mit Erfindungen, Filmen, Liedern, Sport und mehr auf einem gemeinsamen Zeitstrahl ein.
+
+- Jeder im Team wählt eine Lücke, die Mehrheit zählt. Alle sehen, wer wohin tippt.
+- Liegt ein Team falsch, darf das andere die Karte für die halben Punkte klauen.
+- Je mehr Karten liegen, desto enger wird es. In der zweiten Hälfte zählen die Punkte doppelt.
+- Die Auflösung zeigt das Jahr und einen Satz dazu, etwas zum Weitererzählen.
+
+![Zeitstrahl auf dem Fernseher: oben die neue Karte ohne Jahr, darunter der Strahl mit den Karten und den Tipps des Teams](docs/screenshots/timeline/game/tv-placing.png)
+
+<p>
+  <img src="docs/screenshots/timeline/game/phone-placing.png" alt="Handy am Zug: der Zeitstrahl als Liste, in jeder Lücke ein Knopf, unten Einloggen" width="250">
+  <img src="docs/screenshots/timeline/game/phone-reveal.png" alt="Handy bei der Auflösung: das Jahr, wer die Punkte bekommt und ein Satz zum Ereignis" width="250">
+</p>
+
 ### Alien-Alarm
 
 Ein Team verteidigt mit Lasern eine Raumstation auf einem dunklen Mond, das andere schickt von allen Seiten Aliens. Danach wird getauscht.
@@ -530,7 +546,7 @@ Am einfachsten läuft FriendsDuel mit Docker, auf jedem Rechner mit Docker und d
    ```
 3. <http://localhost:8000> öffnen, oder die Adresse des Rechners mit Port 8000. Alle Handys und der Fernseher nutzen diese eine Adresse.
 
-Unter `/admin` meldet sich der Betreiber mit seinem Geheimnis an, sieht alle Räume und Konten und richtet den TMDB-Schlüssel für Filmplakate ein. Updates, Sicherung, alle Einstellungen und weitere Einzelheiten stehen in [docs/betrieb.md](docs/betrieb.md).
+Unter `/admin` meldet sich der Betreiber mit seinem Geheimnis an, sieht alle Räume und Konten, hilft, wenn ein Abend hängt, und richtet den TMDB-Schlüssel für Filmplakate ein. Mitbetreiber bekommen mit ihrem Konto als Super-Admin denselben Zugang. Updates, Sicherung, alle Einstellungen und weitere Einzelheiten stehen in [docs/betrieb.md](docs/betrieb.md).
 
 ## Lokal ausprobieren und entwickeln
 

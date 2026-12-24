@@ -20,6 +20,7 @@ const FIELD_GAMES = [
   'pixelRace',
   'museumNight',
   'pictureWhispers',
+  'timeline',
 ]
 
 describe('the games with a playing field or a picture in the studio', () => {

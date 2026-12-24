@@ -1,0 +1,808 @@
+{
+  "pack": "musik",
+  "name": "Musik",
+  "language": "de",
+  "reviewed": true,
+  "cards": [
+    {
+      "id": "zeit-mu-0001",
+      "title": "Beethovens Neunte",
+      "event": "Uraufführung",
+      "year": 1824,
+      "about": false,
+      "fact": "Beethoven war fast taub und musste zum jubelnden Publikum umgedreht werden.",
+      "source": "Wikipedia: 9. Sinfonie (Beethoven)",
+      "icon": "note"
+    },
+    {
+      "id": "zeit-mu-0002",
+      "title": "Die Zauberflöte",
+      "event": "Uraufführung",
+      "year": 1791,
+      "about": false,
+      "fact": "Der Textdichter Schikaneder spielte den Papageno gleich selbst.",
+      "source": "Wikipedia: Die Zauberflöte",
+      "icon": "note"
+    },
+    {
+      "id": "zeit-mu-0003",
+      "title": "Die vier Jahreszeiten",
+      "event": "erschienen",
+      "year": 1725,
+      "about": false,
+      "fact": "Zu jedem Konzert gehört ein Gedicht, das die Musik erzählt.",
+      "source": "Wikipedia: Die vier Jahreszeiten",
+      "icon": "note"
+    },
+    {
+      "id": "zeit-mu-0004",
+      "title": "Händels „Messiah“",
+      "event": "Uraufführung",
+      "year": 1742,
+      "about": false,
+      "fact": "Gespielt wurde zuerst in Dublin. Die Damen wurden gebeten, ohne Reifrock zu kommen.",
+      "source": "Wikipedia: Messiah",
+      "icon": "note"
+    },
+    {
+      "id": "zeit-mu-0005",
+      "title": "Stille Nacht, heilige Nacht",
+      "event": "erstmals gesungen",
+      "year": 1818,
+      "about": false,
+      "fact": "Zur Premiere in Oberndorf spielte keine Orgel, sondern eine Gitarre.",
+      "source": "Wikipedia: Stille Nacht, heilige Nacht",
+      "icon": "note"
+    },
+    {
+      "id": "zeit-mu-0006",
+      "title": "Donauwalzer",
+      "event": "Uraufführung",
+      "year": 1867,
+      "about": false,
+      "fact": "In Österreich läutet er jedes Jahr nach der Pummerin das neue Jahr ein.",
+      "source": "Wikipedia: An der schönen blauen Donau",
+      "icon": "note"
+    },
+    {
+      "id": "zeit-mu-0007",
+      "title": "Schwanensee",
+      "event": "Uraufführung",
+      "year": 1877,
+      "about": false,
+      "fact": "Bei der ersten Aufführung fiel das Ballett beinahe durch.",
+      "source": "Wikipedia: Schwanensee",
+      "icon": "note"
+    },
+    {
+      "id": "zeit-mu-0008",
+      "title": "Der Nussknacker",
+      "event": "Uraufführung",
+      "year": 1892,
+      "about": false,
+      "fact": "Für die Zuckerfee brachte Tschaikowski ein ganz neues Instrument mit: die Celesta.",
+      "source": "Wikipedia: Der Nussknacker",
+      "icon": "note"
+    },
+    {
+      "id": "zeit-mu-0009",
+      "title": "Bayreuther Festspiele",
+      "event": "erstmals",
+      "year": 1876,
+      "about": false,
+      "fact": "Das Orchester sitzt dort unsichtbar unter einem Deckel.",
+      "source": "Wikipedia: Bayreuther Festspiele",
+      "icon": "note"
+    },
+    {
+      "id": "zeit-mu-0010",
+      "title": "Carmen",
+      "event": "Uraufführung",
+      "year": 1875,
+      "about": false,
+      "fact": "Die Oper spielt in Spanien, der Komponist Bizet war aber nie dort.",
+      "source": "Wikipedia: Carmen",
+      "icon": "note"
+    },
+    {
+      "id": "zeit-mu-0011",
+      "title": "Rhapsody in Blue",
+      "event": "Uraufführung",
+      "year": 1924,
+      "about": false,
+      "fact": "Gershwin erfuhr aus der Zeitung, dass er das Stück bis bald fertig haben sollte.",
+      "source": "Wikipedia: Rhapsody in Blue",
+      "icon": "note"
+    },
+    {
+      "id": "zeit-mu-0012",
+      "title": "Die Dreigroschenoper",
+      "event": "Uraufführung",
+      "year": 1928,
+      "about": false,
+      "fact": "Das Lied von Mackie Messer kam erst kurz vor der Premiere dazu.",
+      "source": "Wikipedia: Die Dreigroschenoper",
+      "icon": "note"
+    },
+    {
+      "id": "zeit-mu-0013",
+      "title": "Boléro von Ravel",
+      "event": "Uraufführung",
+      "year": 1928,
+      "about": false,
+      "fact": "Die kleine Trommel spielt fast eine Viertelstunde lang denselben Rhythmus.",
+      "source": "Wikipedia: Boléro",
+      "icon": "note"
+    },
+    {
+      "id": "zeit-mu-0014",
+      "title": "White Christmas",
+      "event": "von Bing Crosby gesungen, erschienen",
+      "year": 1942,
+      "about": false,
+      "fact": "Es gilt als die meistverkaufte Single aller Zeiten.",
+      "source": "Wikipedia: White Christmas",
+      "icon": "record"
+    },
+    {
+      "id": "zeit-mu-0015",
+      "title": "Schallplatte aus Vinyl als LP",
+      "event": "vorgestellt",
+      "year": 1948,
+      "about": false,
+      "fact": "Auf eine Seite passten nun über 20 Minuten Musik.",
+      "source": "Wikipedia: Schallplatte",
+      "icon": "record"
+    },
+    {
+      "id": "zeit-mu-0016",
+      "title": "Fender Stratocaster",
+      "event": "vorgestellt",
+      "year": 1954,
+      "about": false,
+      "fact": "Leo Fender, der sie baute, konnte selbst kaum Gitarre spielen.",
+      "source": "Wikipedia: Fender Stratocaster",
+      "icon": "note"
+    },
+    {
+      "id": "zeit-mu-0017",
+      "title": "Rock Around the Clock",
+      "event": "von Bill Haley, erschienen",
+      "year": 1954,
+      "about": false,
+      "fact": "Bekannt wurde das Lied erst ein Jahr später durch einen Kinofilm.",
+      "source": "Wikipedia: Rock Around the Clock",
+      "icon": "record"
+    },
+    {
+      "id": "zeit-mu-0018",
+      "title": "Eurovision Song Contest",
+      "event": "erstmals",
+      "year": 1956,
+      "about": false,
+      "fact": "Nur sieben Länder machten mit, und jedes durfte zwei Lieder singen.",
+      "source": "Wikipedia: Eurovision Song Contest 1956",
+      "icon": "mic"
+    },
+    {
+      "id": "zeit-mu-0019",
+      "title": "Marmor, Stein und Eisen bricht",
+      "event": "von Drafi Deutscher, erschienen",
+      "year": 1965,
+      "about": false,
+      "fact": "Über die Grammatik des Titels wurde damals ernsthaft gestritten.",
+      "source": "Wikipedia: Marmor, Stein und Eisen bricht",
+      "icon": "record"
+    },
+    {
+      "id": "zeit-mu-0020",
+      "title": "Die Beatles zum ersten Mal in Hamburg",
+      "event": "erste Auftritte dort",
+      "year": 1960,
+      "about": false,
+      "fact": "In Hamburg spielten sie oft viele Stunden am Stück.",
+      "source": "Wikipedia: The Beatles",
+      "icon": "mic"
+    },
+    {
+      "id": "zeit-mu-0021",
+      "title": "Love Me Do",
+      "event": "erste Single der Beatles",
+      "year": 1962,
+      "about": false,
+      "fact": "Das Lied schaffte es in England zuerst nur auf Platz 17.",
+      "source": "Wikipedia: Love Me Do",
+      "icon": "record"
+    },
+    {
+      "id": "zeit-mu-0022",
+      "title": "(I Can’t Get No) Satisfaction",
+      "event": "von den Rolling Stones, erschienen",
+      "year": 1965,
+      "about": false,
+      "fact": "Keith Richards nahm die Idee zum Riff mitten in der Nacht auf und schlief dabei ein.",
+      "source": "Wikipedia: (I Can’t Get No) Satisfaction",
+      "icon": "record"
+    },
+    {
+      "id": "zeit-mu-0023",
+      "title": "Yesterday",
+      "event": "von den Beatles, erschienen",
+      "year": 1965,
+      "about": false,
+      "fact": "Bevor der Text fertig war, sang Paul McCartney etwas von Rührei.",
+      "source": "Wikipedia: Yesterday",
+      "icon": "record"
+    },
+    {
+      "id": "zeit-mu-0024",
+      "title": "Sgt. Pepper’s Lonely Hearts Club Band",
+      "event": "Album der Beatles",
+      "year": 1967,
+      "about": false,
+      "fact": "Auf dem Cover stehen Dutzende berühmte Leute als Pappfiguren.",
+      "source": "Wikipedia: Sgt. Pepper’s Lonely Hearts Club Band",
+      "icon": "record"
+    },
+    {
+      "id": "zeit-mu-0025",
+      "title": "Woodstock-Festival",
+      "event": "fand statt",
+      "year": 1969,
+      "about": false,
+      "fact": "Jimi Hendrix trat erst am Montagmorgen auf, als viele schon abgereist waren.",
+      "source": "Wikipedia: Woodstock-Festival",
+      "icon": "mic"
+    },
+    {
+      "id": "zeit-mu-0026",
+      "title": "ZDF-Hitparade",
+      "event": "erste Sendung",
+      "year": 1969,
+      "about": false,
+      "fact": "Dieter Thomas Heck war für sein rasend schnelles Sprechen berühmt.",
+      "source": "Wikipedia: ZDF-Hitparade",
+      "icon": "tv"
+    },
+    {
+      "id": "zeit-mu-0027",
+      "title": "Imagine",
+      "event": "Album von John Lennon",
+      "year": 1971,
+      "about": false,
+      "fact": "Der weiße Flügel aus dem Film zum Lied war ein Geschenk für Yoko Ono.",
+      "source": "Wikipedia: Imagine (Album)",
+      "icon": "record"
+    },
+    {
+      "id": "zeit-mu-0028",
+      "title": "Stairway to Heaven",
+      "event": "von Led Zeppelin, erschienen",
+      "year": 1971,
+      "about": false,
+      "fact": "Das Lied wurde in den USA nie als normale Single verkauft.",
+      "source": "Wikipedia: Stairway to Heaven",
+      "icon": "record"
+    },
+    {
+      "id": "zeit-mu-0029",
+      "title": "Smoke on the Water",
+      "event": "von Deep Purple, auf dem Album erschienen",
+      "year": 1972,
+      "about": false,
+      "fact": "Es erzählt von einem echten Brand am Genfersee, während die Band dort war.",
+      "source": "Wikipedia: Smoke on the Water",
+      "icon": "record"
+    },
+    {
+      "id": "zeit-mu-0030",
+      "title": "The Dark Side of the Moon",
+      "event": "Album von Pink Floyd",
+      "year": 1973,
+      "about": false,
+      "fact": "Das Album hielt sich viele Hundert Wochen in den amerikanischen Charts.",
+      "source": "Wikipedia: The Dark Side of the Moon",
+      "icon": "record"
+    },
+    {
+      "id": "zeit-mu-0031",
+      "title": "Waterloo",
+      "event": "ABBA gewinnt den Grand Prix",
+      "year": 1974,
+      "about": false,
+      "fact": "Der Dirigent der schwedischen Gruppe kam als Napoleon verkleidet.",
+      "source": "Wikipedia: Waterloo (Lied)",
+      "icon": "mic"
+    },
+    {
+      "id": "zeit-mu-0032",
+      "title": "Autobahn",
+      "event": "Album von Kraftwerk",
+      "year": 1974,
+      "about": false,
+      "fact": "Das Titelstück dauert fast 23 Minuten.",
+      "source": "Wikipedia: Autobahn (Album)",
+      "icon": "record"
+    },
+    {
+      "id": "zeit-mu-0033",
+      "title": "Über den Wolken",
+      "event": "von Reinhard Mey, erschienen",
+      "year": 1974,
+      "about": false,
+      "fact": "Reinhard Mey machte selbst den Flugschein.",
+      "source": "Wikipedia: Über den Wolken",
+      "icon": "record"
+    },
+    {
+      "id": "zeit-mu-0034",
+      "title": "Bohemian Rhapsody",
+      "event": "von Queen, erschienen",
+      "year": 1975,
+      "about": false,
+      "fact": "Für die Chöre sangen die Musiker ihre Stimmen immer wieder übereinander.",
+      "source": "Wikipedia: Bohemian Rhapsody",
+      "icon": "record"
+    },
+    {
+      "id": "zeit-mu-0035",
+      "title": "Hotel California",
+      "event": "Album der Eagles",
+      "year": 1976,
+      "about": false,
+      "fact": "Das Hotel auf dem Cover steht in Beverly Hills.",
+      "source": "Wikipedia: Hotel California (Album)",
+      "icon": "record"
+    },
+    {
+      "id": "zeit-mu-0036",
+      "title": "Dancing Queen",
+      "event": "von ABBA, erschienen",
+      "year": 1976,
+      "about": false,
+      "fact": "Es wurde ABBAs einzige Nummer eins in den USA.",
+      "source": "Wikipedia: Dancing Queen",
+      "icon": "record"
+    },
+    {
+      "id": "zeit-mu-0037",
+      "title": "Stayin’ Alive",
+      "event": "von den Bee Gees, erschienen",
+      "year": 1977,
+      "about": false,
+      "fact": "Das Tempo passt genau zur Herzdruckmassage, deshalb nutzen es Erste-Hilfe-Kurse.",
+      "source": "Wikipedia: Stayin’ Alive",
+      "icon": "record"
+    },
+    {
+      "id": "zeit-mu-0038",
+      "title": "Y.M.C.A.",
+      "event": "von Village People, erschienen",
+      "year": 1978,
+      "about": false,
+      "fact": "Die Buchstaben mit den Armen erfand das Publikum einer Fernsehshow.",
+      "source": "Wikipedia: Y.M.C.A.",
+      "icon": "record"
+    },
+    {
+      "id": "zeit-mu-0039",
+      "title": "Griechischer Wein",
+      "event": "von Udo Jürgens, erschienen",
+      "year": 1974,
+      "about": false,
+      "fact": "In Griechenland wurde das Lied ebenfalls ein großer Erfolg.",
+      "source": "Wikipedia: Griechischer Wein",
+      "icon": "record"
+    },
+    {
+      "id": "zeit-mu-0040",
+      "title": "Highway to Hell",
+      "event": "Album von AC/DC",
+      "year": 1979,
+      "about": false,
+      "fact": "Angus Young trägt auf der Bühne eine Schuluniform. Die Idee hatte seine Schwester.",
+      "source": "Wikipedia: Highway to Hell",
+      "icon": "record"
+    },
+    {
+      "id": "zeit-mu-0041",
+      "title": "Rapper’s Delight",
+      "event": "von der Sugarhill Gang, erschienen",
+      "year": 1979,
+      "about": false,
+      "fact": "Es war der erste große Rap-Hit in den Charts.",
+      "source": "Wikipedia: Rapper’s Delight",
+      "icon": "record"
+    },
+    {
+      "id": "zeit-mu-0042",
+      "title": "Musiksender MTV",
+      "event": "Sendestart",
+      "year": 1981,
+      "about": false,
+      "fact": "Das erste Video hieß passend „Video Killed the Radio Star“.",
+      "source": "Wikipedia: MTV",
+      "icon": "tv"
+    },
+    {
+      "id": "zeit-mu-0043",
+      "title": "Ein bißchen Frieden",
+      "event": "Nicole gewinnt den Grand Prix",
+      "year": 1982,
+      "about": false,
+      "fact": "Es war der erste Sieg für Deutschland.",
+      "source": "Wikipedia: Ein bißchen Frieden",
+      "icon": "mic"
+    },
+    {
+      "id": "zeit-mu-0044",
+      "title": "Thriller",
+      "event": "Album von Michael Jackson",
+      "year": 1982,
+      "about": false,
+      "fact": "Es ist das meistverkaufte Album der Welt.",
+      "source": "Wikipedia: Thriller (Album)",
+      "icon": "record"
+    },
+    {
+      "id": "zeit-mu-0045",
+      "title": "99 Luftballons",
+      "event": "von Nena, erschienen",
+      "year": 1983,
+      "about": false,
+      "fact": "In den USA war die deutsche Fassung erfolgreicher als die englische.",
+      "source": "Wikipedia: 99 Luftballons",
+      "icon": "record"
+    },
+    {
+      "id": "zeit-mu-0046",
+      "title": "Major Tom",
+      "event": "von Peter Schilling, erschienen",
+      "year": 1982,
+      "about": false,
+      "fact": "Der Name stammt von einem Astronauten aus einem Lied von David Bowie.",
+      "source": "Wikipedia: Major Tom (völlig losgelöst)",
+      "icon": "rocket"
+    },
+    {
+      "id": "zeit-mu-0047",
+      "title": "Männer",
+      "event": "von Herbert Grönemeyer, erschienen",
+      "year": 1984,
+      "about": false,
+      "fact": "Das Album dazu heißt schlicht „4630 Bochum“, nach der alten Postleitzahl.",
+      "source": "Wikipedia: Männer (Lied)",
+      "icon": "record"
+    },
+    {
+      "id": "zeit-mu-0048",
+      "title": "Last Christmas",
+      "event": "von Wham!, erschienen",
+      "year": 1984,
+      "about": false,
+      "fact": "In Großbritannien kam es erst Jahrzehnte später auf Platz eins.",
+      "source": "Wikipedia: Last Christmas",
+      "icon": "record"
+    },
+    {
+      "id": "zeit-mu-0049",
+      "title": "Live Aid",
+      "event": "Konzert in London und Philadelphia",
+      "year": 1985,
+      "about": false,
+      "fact": "Phil Collins trat dank der Concorde am selben Tag in beiden Städten auf.",
+      "source": "Wikipedia: Live Aid",
+      "icon": "mic"
+    },
+    {
+      "id": "zeit-mu-0050",
+      "title": "Take On Me",
+      "event": "Neuaufnahme von a-ha wird Welthit",
+      "year": 1985,
+      "about": false,
+      "fact": "Erst das gezeichnete Musikvideo machte das Lied weltberühmt.",
+      "source": "Wikipedia: Take On Me",
+      "icon": "record"
+    },
+    {
+      "id": "zeit-mu-0051",
+      "title": "Rock Me Amadeus",
+      "event": "von Falco, erschienen",
+      "year": 1985,
+      "about": false,
+      "fact": "Als erstes deutschsprachiges Lied stand es auf Platz eins in den USA.",
+      "source": "Wikipedia: Rock Me Amadeus",
+      "icon": "record"
+    },
+    {
+      "id": "zeit-mu-0052",
+      "title": "Rock am Ring",
+      "event": "erstmals",
+      "year": 1985,
+      "about": false,
+      "fact": "Geplant war das Festival nur ein einziges Mal, zur Eröffnung der neuen Rennstrecke.",
+      "source": "Wikipedia: Rock am Ring",
+      "icon": "mic"
+    },
+    {
+      "id": "zeit-mu-0053",
+      "title": "The Final Countdown",
+      "event": "von Europe, erschienen",
+      "year": 1986,
+      "about": false,
+      "fact": "Die Melodie hatte der Sänger schon als Schüler ausprobiert.",
+      "source": "Wikipedia: The Final Countdown (Lied)",
+      "icon": "record"
+    },
+    {
+      "id": "zeit-mu-0054",
+      "title": "Never Gonna Give You Up",
+      "event": "von Rick Astley, erschienen",
+      "year": 1987,
+      "about": false,
+      "fact": "Zwanzig Jahre später wurde das Lied durch den Internetscherz „Rickrolling“ wieder berühmt.",
+      "source": "Wikipedia: Never Gonna Give You Up",
+      "icon": "record"
+    },
+    {
+      "id": "zeit-mu-0055",
+      "title": "Looking for Freedom",
+      "event": "David Hasselhoff auf Platz eins in Deutschland",
+      "year": 1989,
+      "about": false,
+      "fact": "An Silvester sang er es in einer blinkenden Lederjacke am Brandenburger Tor.",
+      "source": "Wikipedia: Looking for Freedom",
+      "icon": "record"
+    },
+    {
+      "id": "zeit-mu-0056",
+      "title": "Wacken Open Air",
+      "event": "erstmals",
+      "year": 1990,
+      "about": false,
+      "fact": "Zum ersten Festival kamen rund 800 Leute in eine Kiesgrube.",
+      "source": "Wikipedia: Wacken Open Air",
+      "icon": "mic"
+    },
+    {
+      "id": "zeit-mu-0057",
+      "title": "Wind of Change",
+      "event": "von den Scorpions, als Single erschienen",
+      "year": 1991,
+      "about": false,
+      "fact": "Klaus Meine schrieb das Lied nach einem Festival in Moskau.",
+      "source": "Wikipedia: Wind of Change",
+      "icon": "record"
+    },
+    {
+      "id": "zeit-mu-0058",
+      "title": "Smells Like Teen Spirit",
+      "event": "von Nirvana, erschienen",
+      "year": 1991,
+      "about": false,
+      "fact": "Der Titel spielt auf ein Deo an, was Kurt Cobain zuerst gar nicht wusste.",
+      "source": "Wikipedia: Smells Like Teen Spirit",
+      "icon": "record"
+    },
+    {
+      "id": "zeit-mu-0059",
+      "title": "Losing My Religion",
+      "event": "von R.E.M., erschienen",
+      "year": 1991,
+      "about": false,
+      "fact": "Das Riff entstand, als der Gitarrist gerade Mandoline lernte.",
+      "source": "Wikipedia: Losing My Religion",
+      "icon": "record"
+    },
+    {
+      "id": "zeit-mu-0060",
+      "title": "I Will Always Love You",
+      "event": "von Whitney Houston, erschienen",
+      "year": 1992,
+      "about": false,
+      "fact": "Geschrieben hat es Dolly Parton fast 20 Jahre zuvor.",
+      "source": "Wikipedia: I Will Always Love You",
+      "icon": "record"
+    },
+    {
+      "id": "zeit-mu-0061",
+      "title": "Die da!?!",
+      "event": "von den Fantastischen Vier, erschienen",
+      "year": 1992,
+      "about": false,
+      "fact": "Damit kam deutscher Rap in die Hitparade.",
+      "source": "Wikipedia: Die da!?!",
+      "icon": "record"
+    },
+    {
+      "id": "zeit-mu-0062",
+      "title": "Mambo No. 5",
+      "event": "von Lou Bega, erschienen",
+      "year": 1999,
+      "about": false,
+      "fact": "Die Melodie stammt von Pérez Prado und ist ein halbes Jahrhundert älter.",
+      "source": "Wikipedia: Mambo No. 5",
+      "icon": "record"
+    },
+    {
+      "id": "zeit-mu-0063",
+      "title": "Wonderwall",
+      "event": "von Oasis, erschienen",
+      "year": 1995,
+      "about": false,
+      "fact": "Kaum ein Lied wird öfter am Lagerfeuer gespielt.",
+      "source": "Wikipedia: Wonderwall (Lied)",
+      "icon": "record"
+    },
+    {
+      "id": "zeit-mu-0064",
+      "title": "Wannabe",
+      "event": "von den Spice Girls, erschienen",
+      "year": 1996,
+      "about": false,
+      "fact": "Der Text entstand in weniger als einer Stunde.",
+      "source": "Wikipedia: Wannabe (Lied)",
+      "icon": "record"
+    },
+    {
+      "id": "zeit-mu-0065",
+      "title": "Macarena",
+      "event": "Remix wird Nummer eins in den USA",
+      "year": 1996,
+      "about": false,
+      "fact": "Das Original von Los del Río war da schon mehrere Jahre alt.",
+      "source": "Wikipedia: Macarena (Lied)",
+      "icon": "record"
+    },
+    {
+      "id": "zeit-mu-0066",
+      "title": "Engel",
+      "event": "von Rammstein, erschienen",
+      "year": 1997,
+      "about": false,
+      "fact": "Die helle Stimme im Refrain gehört der Sängerin der Band Bobo in White Wooden Houses.",
+      "source": "Wikipedia: Engel (Rammstein-Lied)",
+      "icon": "record"
+    },
+    {
+      "id": "zeit-mu-0067",
+      "title": "My Heart Will Go On",
+      "event": "von Céline Dion, erschienen",
+      "year": 1997,
+      "about": false,
+      "fact": "Céline Dion wollte das Lied zuerst gar nicht singen.",
+      "source": "Wikipedia: My Heart Will Go On",
+      "icon": "record"
+    },
+    {
+      "id": "zeit-mu-0068",
+      "title": "Baby One More Time",
+      "event": "von Britney Spears, erschienen",
+      "year": 1998,
+      "about": false,
+      "fact": "Die Gruppe TLC hatte das Lied vorher abgelehnt.",
+      "source": "Wikipedia: … Baby One More Time (Lied)",
+      "icon": "record"
+    },
+    {
+      "id": "zeit-mu-0069",
+      "title": "Guildo hat euch lieb!",
+      "event": "Guildo Horn beim Grand Prix",
+      "year": 1998,
+      "about": false,
+      "fact": "Geschrieben hat es Stefan Raab unter dem Namen Alf Igel.",
+      "source": "Wikipedia: Guildo hat euch lieb!",
+      "icon": "mic"
+    },
+    {
+      "id": "zeit-mu-0070",
+      "title": "Musikbörse Napster",
+      "event": "gestartet",
+      "year": 1999,
+      "about": false,
+      "fact": "Der Name war der Spitzname des Gründers Shawn Fanning.",
+      "source": "Wikipedia: Napster",
+      "icon": "computer"
+    },
+    {
+      "id": "zeit-mu-0071",
+      "title": "Lose Yourself",
+      "event": "von Eminem, erschienen",
+      "year": 2002,
+      "about": false,
+      "fact": "Es war das erste Rap-Lied, das einen Oscar gewann.",
+      "source": "Wikipedia: Lose Yourself",
+      "icon": "record"
+    },
+    {
+      "id": "zeit-mu-0072",
+      "title": "Seven Nation Army",
+      "event": "von den White Stripes, erschienen",
+      "year": 2003,
+      "about": false,
+      "fact": "Der Titel kommt von einem Hörfehler: Jack White verstand als Kind „Salvation Army“ falsch.",
+      "source": "Wikipedia: Seven Nation Army",
+      "icon": "record"
+    },
+    {
+      "id": "zeit-mu-0073",
+      "title": "Durch den Monsun",
+      "event": "von Tokio Hotel, erschienen",
+      "year": 2005,
+      "about": false,
+      "fact": "Der Sänger Bill Kaulitz war damals 15 Jahre alt.",
+      "source": "Wikipedia: Durch den Monsun",
+      "icon": "record"
+    },
+    {
+      "id": "zeit-mu-0074",
+      "title": "Musikdienst Spotify",
+      "event": "gestartet",
+      "year": 2008,
+      "about": false,
+      "fact": "Die Firma kommt aus Stockholm.",
+      "source": "Wikipedia: Spotify",
+      "icon": "note"
+    },
+    {
+      "id": "zeit-mu-0075",
+      "title": "Poker Face",
+      "event": "von Lady Gaga, erschienen",
+      "year": 2008,
+      "about": false,
+      "fact": "Lady Gagas Künstlername geht auf ein Lied von Queen zurück.",
+      "source": "Wikipedia: Poker Face (Lied)",
+      "icon": "record"
+    },
+    {
+      "id": "zeit-mu-0076",
+      "title": "Satellite",
+      "event": "Lena gewinnt den Song Contest",
+      "year": 2010,
+      "about": false,
+      "fact": "Lena machte im selben Frühjahr ihr Abitur.",
+      "source": "Wikipedia: Satellite (Lied)",
+      "icon": "mic"
+    },
+    {
+      "id": "zeit-mu-0077",
+      "title": "Rolling in the Deep",
+      "event": "von Adele, erschienen",
+      "year": 2010,
+      "about": false,
+      "fact": "Adele schrieb das Lied an einem einzigen Nachmittag.",
+      "source": "Wikipedia: Rolling in the Deep",
+      "icon": "record"
+    },
+    {
+      "id": "zeit-mu-0078",
+      "title": "Atemlos durch die Nacht",
+      "event": "von Helene Fischer, erschienen",
+      "year": 2013,
+      "about": false,
+      "fact": "Geschrieben hat es die Sängerin Kristina Bach.",
+      "source": "Wikipedia: Atemlos durch die Nacht",
+      "icon": "record"
+    },
+    {
+      "id": "zeit-mu-0079",
+      "title": "Gangnam Style",
+      "event": "von Psy, erschienen",
+      "year": 2012,
+      "about": false,
+      "fact": "Es war das erste Video mit einer Milliarde Aufrufen auf YouTube.",
+      "source": "Wikipedia: Gangnam Style",
+      "icon": "record"
+    },
+    {
+      "id": "zeit-mu-0080",
+      "title": "Shape of You",
+      "event": "von Ed Sheeran, erschienen",
+      "year": 2017,
+      "about": false,
+      "fact": "Ed Sheeran wollte es zuerst einer anderen Sängerin geben.",
+      "source": "Wikipedia: Shape of You",
+      "icon": "record"
+    }
+  ]
+}

@@ -55,6 +55,22 @@ public final class InMemoryAccountStore implements AccountStore {
   }
 
   @Override
+  public void saveStanding(Account account) {
+    accounts.put(account.id(), account);
+  }
+
+  @Override
+  public boolean isSuperAdmin(UUID accountId) {
+    Account account = accounts.get(accountId);
+    return account != null && account.superAdmin() && !account.blocked();
+  }
+
+  @Override
+  public int count() {
+    return accounts.size();
+  }
+
+  @Override
   public void delete(UUID accountId) {
     accounts.remove(accountId);
     accountIdsBySignInKeyHash.values().removeIf(accountId::equals);

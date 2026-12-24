@@ -458,6 +458,28 @@ const MOTIFS = [
     ]),
   },
   {
+    id: "pictureWhispers",
+    name: "Stille Post",
+    grid: fromRows([
+      "................",
+      "...WWWWWWWWWW...",
+      "...WYYWWWWWWW...",
+      "...WYYWWWWRWW...",
+      "...WWWWWWRRRW...",
+      ".O.WWGGWRRRRR.O.",
+      ".YOWGGGGWKRKWOY.",
+      ".YYOWGGWWWWWOYY.",
+      ".YYYOWWWWWWOYYY.",
+      ".YYYYOWWWWOYYYY.",
+      ".YYYYYOOOOYYYYY.",
+      ".YYYYOYYYYOYYYY.",
+      ".YYYOYYYYYYOYYY.",
+      ".YYOYYYYYYYYOYY.",
+      ".YOOOOOOOOOOOOY.",
+      "................",
+    ]),
+  },
+  {
     id: "pixelSnakes",
     name: "Pixel-Schlangen",
     grid: fromRows([

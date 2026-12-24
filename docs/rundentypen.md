@@ -129,7 +129,7 @@ Die Aktionen sind die Werte von `RoundAction`:
 | `ANSWER`        | eine Antwort, getippt oder durch Antippen einer angebotenen Auswahl                                                                                         | das Antwortfeld der Plattform oder der `PhoneView` |
 | `SUGGEST`       | ein Vorschlag, den der Rundentyp etwa nur dem eigenen Team zeigt                                                                                            | der `PhoneView`                                    |
 | `ACCEPT_ANSWER` | der Raum-Admin erkennt eine Eingabe nachträglich an; nur für den Raum-Admin (`roomAdminOnly()`)                                                             | der `PhoneView` des Raum-Admins                    |
-| `DRAW`          | Bedienung einer Zeichenfläche des Rundentyps: ein Strichstück als `text` oder ein Befehl als `choice`; die Plattform zeigt dafür kein eigenes Bedienelement | der `PhoneView`                                    |
+| `DRAW`          | Bedienung einer Zeichenfläche: ein Strichstück oder ein Befehl als `text`, ein Befehl auch als `choice`; die Plattform zeigt dafür kein Bedienelement       | der `PhoneView`                                    |
 
 Das Handy schickt jede Aktion mit der Nachricht `actInRound` (`action`, dazu optional `text`, `choice` und `durationMillis`). Die Nachricht `buzz` ist eine gleichwertige Kurzform für `actInRound` mit `BUZZ`.
 

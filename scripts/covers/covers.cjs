@@ -39,6 +39,7 @@ const GAMES = {
   confettiBomb: { base: "#24103a", ray: "#361a54", star: "#ff8a96" },
   pixelRace: { base: "#0f2e22", ray: "#16422f", star: "#ff3b4f" },
   museumNight: { base: "#140c2e", ray: "#221650", star: "#3fffb0" },
+  pictureWhispers: { base: "#2e0c22", ray: "#451434", star: "#9ad8ff" },
   hotPotato: { base: "#3a1a06", ray: "#52260c", star: "#ffd23f" },
 };
 

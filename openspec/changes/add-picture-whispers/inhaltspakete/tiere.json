@@ -1,0 +1,296 @@
+{
+  "pack": "tiere",
+  "name": "Tiere",
+  "language": "de",
+  "reviewed": true,
+  "sentences": [
+    {
+      "id": "whisper-ti-0001",
+      "sentence": "Ein Pinguin bestellt Pizza"
+    },
+    {
+      "id": "whisper-ti-0002",
+      "sentence": "Ein Elefant putzt sich die Zähne"
+    },
+    {
+      "id": "whisper-ti-0003",
+      "sentence": "Eine Katze fährt Skateboard"
+    },
+    {
+      "id": "whisper-ti-0004",
+      "sentence": "Ein Hund liest die Zeitung"
+    },
+    {
+      "id": "whisper-ti-0005",
+      "sentence": "Eine Giraffe strickt einen langen Schal"
+    },
+    {
+      "id": "whisper-ti-0006",
+      "sentence": "Ein Igel bläst Luftballons auf"
+    },
+    {
+      "id": "whisper-ti-0007",
+      "sentence": "Eine Kuh springt Trampolin"
+    },
+    {
+      "id": "whisper-ti-0008",
+      "sentence": "Ein Frosch spielt Gitarre"
+    },
+    {
+      "id": "whisper-ti-0009",
+      "sentence": "Ein Bär badet in Honig"
+    },
+    {
+      "id": "whisper-ti-0010",
+      "sentence": "Eine Schnecke gewinnt ein Wettrennen"
+    },
+    {
+      "id": "whisper-ti-0011",
+      "sentence": "Ein Krokodil geht zum Zahnarzt"
+    },
+    {
+      "id": "whisper-ti-0012",
+      "sentence": "Ein Affe schält eine Banane mit dem Fuß"
+    },
+    {
+      "id": "whisper-ti-0013",
+      "sentence": "Eine Eule trägt eine Sonnenbrille"
+    },
+    {
+      "id": "whisper-ti-0014",
+      "sentence": "Ein Schwein tanzt Ballett"
+    },
+    {
+      "id": "whisper-ti-0015",
+      "sentence": "Ein Huhn fährt Motorrad"
+    },
+    {
+      "id": "whisper-ti-0016",
+      "sentence": "Ein Känguru trägt Einkäufe im Beutel"
+    },
+    {
+      "id": "whisper-ti-0017",
+      "sentence": "Ein Löwe geht zum Friseur"
+    },
+    {
+      "id": "whisper-ti-0018",
+      "sentence": "Eine Maus hebt Gewichte"
+    },
+    {
+      "id": "whisper-ti-0019",
+      "sentence": "Ein Schaf zählt Menschen zum Einschlafen"
+    },
+    {
+      "id": "whisper-ti-0020",
+      "sentence": "Ein Oktopus jongliert mit acht Bällen"
+    },
+    {
+      "id": "whisper-ti-0021",
+      "sentence": "Ein Hai isst Zuckerwatte"
+    },
+    {
+      "id": "whisper-ti-0022",
+      "sentence": "Eine Biene gießt Blumen"
+    },
+    {
+      "id": "whisper-ti-0023",
+      "sentence": "Ein Kamel baut eine Sandburg"
+    },
+    {
+      "id": "whisper-ti-0024",
+      "sentence": "Ein Eichhörnchen versteckt eine Nuss im Schuh"
+    },
+    {
+      "id": "whisper-ti-0025",
+      "sentence": "Eine Schildkröte trägt einen Rucksack"
+    },
+    {
+      "id": "whisper-ti-0026",
+      "sentence": "Ein Papagei telefoniert"
+    },
+    {
+      "id": "whisper-ti-0027",
+      "sentence": "Ein Fuchs fährt mit dem Bus"
+    },
+    {
+      "id": "whisper-ti-0028",
+      "sentence": "Eine Ente macht einen Kopfsprung"
+    },
+    {
+      "id": "whisper-ti-0029",
+      "sentence": "Ein Hamster läuft einen Marathon"
+    },
+    {
+      "id": "whisper-ti-0030",
+      "sentence": "Ein Flamingo steht im Regen unter einem Schirm"
+    },
+    {
+      "id": "whisper-ti-0031",
+      "sentence": "Ein Eisbär isst Eis am Strand"
+    },
+    {
+      "id": "whisper-ti-0032",
+      "sentence": "Ein Zebra geht über den Zebrastreifen"
+    },
+    {
+      "id": "whisper-ti-0033",
+      "sentence": "Ein Wal singt unter der Dusche"
+    },
+    {
+      "id": "whisper-ti-0034",
+      "sentence": "Ein Hase zaubert einen Menschen aus dem Hut"
+    },
+    {
+      "id": "whisper-ti-0035",
+      "sentence": "Ein Esel trägt eine Krone"
+    },
+    {
+      "id": "whisper-ti-0036",
+      "sentence": "Eine Ziege frisst den Einkaufszettel"
+    },
+    {
+      "id": "whisper-ti-0037",
+      "sentence": "Ein Faultier kommt zu spät zur Arbeit"
+    },
+    {
+      "id": "whisper-ti-0038",
+      "sentence": "Ein Dackel rutscht auf einer Bananenschale aus"
+    },
+    {
+      "id": "whisper-ti-0039",
+      "sentence": "Eine Spinne häkelt eine Decke"
+    },
+    {
+      "id": "whisper-ti-0040",
+      "sentence": "Ein Waschbär wäscht das Auto"
+    },
+    {
+      "id": "whisper-ti-0041",
+      "sentence": "Ein Pferd reitet auf einem Menschen"
+    },
+    {
+      "id": "whisper-ti-0042",
+      "sentence": "Zwei Pinguine heiraten"
+    },
+    {
+      "id": "whisper-ti-0043",
+      "sentence": "Ein Goldfisch schaut fern"
+    },
+    {
+      "id": "whisper-ti-0044",
+      "sentence": "Ein Maulwurf trägt eine Taschenlampe"
+    },
+    {
+      "id": "whisper-ti-0045",
+      "sentence": "Ein Pfau schaut in den Spiegel"
+    },
+    {
+      "id": "whisper-ti-0046",
+      "sentence": "Ein Storch bringt ein Paket"
+    },
+    {
+      "id": "whisper-ti-0047",
+      "sentence": "Ein Nilpferd macht Yoga"
+    },
+    {
+      "id": "whisper-ti-0048",
+      "sentence": "Eine Robbe spielt Basketball"
+    },
+    {
+      "id": "whisper-ti-0049",
+      "sentence": "Ein Panda isst Spaghetti"
+    },
+    {
+      "id": "whisper-ti-0050",
+      "sentence": "Ein Koala schläft in der Hängematte"
+    },
+    {
+      "id": "whisper-ti-0051",
+      "sentence": "Ein Marienkäfer zählt seine Punkte"
+    },
+    {
+      "id": "whisper-ti-0052",
+      "sentence": "Ein Nashorn pustet Seifenblasen"
+    },
+    {
+      "id": "whisper-ti-0053",
+      "sentence": "Eine Krabbe spielt Klavier"
+    },
+    {
+      "id": "whisper-ti-0054",
+      "sentence": "Ein Dachs backt einen Kuchen"
+    },
+    {
+      "id": "whisper-ti-0055",
+      "sentence": "Ein Biber baut ein Regal auf"
+    },
+    {
+      "id": "whisper-ti-0056",
+      "sentence": "Ein Hund führt sein Herrchen an der Leine"
+    },
+    {
+      "id": "whisper-ti-0057",
+      "sentence": "Eine Katze angelt im Aquarium"
+    },
+    {
+      "id": "whisper-ti-0058",
+      "sentence": "Ein Tiger strickt sich neue Streifen"
+    },
+    {
+      "id": "whisper-ti-0059",
+      "sentence": "Ein Strauß steckt den Kopf in einen Eimer"
+    },
+    {
+      "id": "whisper-ti-0060",
+      "sentence": "Ein Lama spuckt eine Kerze aus"
+    },
+    {
+      "id": "whisper-ti-0061",
+      "sentence": "Ein Regenwurm trägt eine Krawatte"
+    },
+    {
+      "id": "whisper-ti-0062",
+      "sentence": "Ein Elch bleibt mit dem Geweih in der Tür hängen"
+    },
+    {
+      "id": "whisper-ti-0063",
+      "sentence": "Eine Möwe nascht Pommes"
+    },
+    {
+      "id": "whisper-ti-0064",
+      "sentence": "Ein Chamäleon sitzt auf einem bunten Sofa"
+    },
+    {
+      "id": "whisper-ti-0065",
+      "sentence": "Eine Fledermaus trinkt Kaffee"
+    },
+    {
+      "id": "whisper-ti-0066",
+      "sentence": "Ein Seepferdchen springt durch einen Reifen"
+    },
+    {
+      "id": "whisper-ti-0067",
+      "sentence": "Eine Raupe kauft hundert Schuhe"
+    },
+    {
+      "id": "whisper-ti-0068",
+      "sentence": "Ein Truthahn macht ein Selfie"
+    },
+    {
+      "id": "whisper-ti-0069",
+      "sentence": "Eine Gans schwimmt mit Schwimmflügeln"
+    },
+    {
+      "id": "whisper-ti-0070",
+      "sentence": "Ein Hirsch hängt Wäsche an sein Geweih"
+    },
+    {
+      "id": "whisper-ti-0071",
+      "sentence": "Ein Pudel sitzt unter der Trockenhaube"
+    },
+    {
+      "id": "whisper-ti-0072",
+      "sentence": "Ein Delfin rettet einen Hut aus dem Meer"
+    }
+  ]
+}

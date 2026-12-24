@@ -9,6 +9,8 @@ RUN --mount=type=cache,target=/root/.m2/repository \
 FROM eclipse-temurin:21.0.13.1_2-jre-noble
 RUN useradd --system --uid 10001 friendsduel
 USER friendsduel
+ARG VERSION=""
+ENV FRIENDSDUEL_VERSION=$VERSION
 COPY --from=build /build/friendsduel.jar /app/friendsduel.jar
 EXPOSE 8080
 HEALTHCHECK --interval=5s --start-period=60s CMD bash -c '</dev/tcp/localhost/8080'

@@ -1,0 +1,718 @@
+{
+  "pack": "spiele",
+  "name": "Spiele & Spielzeug",
+  "language": "de",
+  "reviewed": true,
+  "cards": [
+    {
+      "id": "zeit-sp-0001",
+      "title": "Mensch ärgere Dich nicht",
+      "event": "erstmals in Serie",
+      "year": 1914,
+      "about": false,
+      "fact": "Josef Friedrich Schmidt bastelte es für seine drei Kinder.",
+      "source": "Wikipedia: Mensch ärgere Dich nicht",
+      "icon": "dice"
+    },
+    {
+      "id": "zeit-sp-0002",
+      "title": "Monopoly",
+      "event": "bei Parker erschienen",
+      "year": 1935,
+      "about": false,
+      "fact": "Die Idee geht auf ein Spiel von Lizzie Magie zurück, das vor Monopolen warnen sollte.",
+      "source": "Wikipedia: Monopoly",
+      "icon": "dice"
+    },
+    {
+      "id": "zeit-sp-0003",
+      "title": "Scrabble",
+      "event": "unter diesem Namen eingetragen",
+      "year": 1948,
+      "about": false,
+      "fact": "Der Erfinder zählte die Buchstaben auf Zeitungsseiten, um ihren Wert festzulegen.",
+      "source": "Wikipedia: Scrabble",
+      "icon": "puzzle"
+    },
+    {
+      "id": "zeit-sp-0004",
+      "title": "Cluedo",
+      "event": "erschienen",
+      "year": 1949,
+      "about": false,
+      "fact": "Erfunden wurde das Spiel von einem Musiker aus Birmingham.",
+      "source": "Wikipedia: Cluedo",
+      "icon": "dice"
+    },
+    {
+      "id": "zeit-sp-0005",
+      "title": "Kniffel",
+      "event": "in den USA als Yahtzee erschienen",
+      "year": 1956,
+      "about": false,
+      "fact": "Ein Paar soll das Würfelspiel auf seiner Yacht erfunden haben.",
+      "source": "Wikipedia: Kniffel",
+      "icon": "dice"
+    },
+    {
+      "id": "zeit-sp-0006",
+      "title": "Memory von Ravensburger",
+      "event": "erschienen",
+      "year": 1959,
+      "about": false,
+      "fact": "Es ist bis heute eines der bekanntesten Spiele des Verlags.",
+      "source": "Wikipedia: Memory (Spiel)",
+      "icon": "puzzle"
+    },
+    {
+      "id": "zeit-sp-0007",
+      "title": "Risiko",
+      "event": "in Frankreich erschienen",
+      "year": 1957,
+      "about": false,
+      "fact": "Erfunden hat es der Filmregisseur Albert Lamorisse.",
+      "source": "Wikipedia: Risiko (Spiel)",
+      "icon": "dice"
+    },
+    {
+      "id": "zeit-sp-0008",
+      "title": "Spirograph",
+      "event": "auf dem Markt",
+      "year": 1965,
+      "about": false,
+      "fact": "Der Erfinder Denys Fisher war eigentlich Ingenieur.",
+      "source": "Wikipedia: Spirograph (Spielzeug)",
+      "icon": "pen"
+    },
+    {
+      "id": "zeit-sp-0009",
+      "title": "Twister",
+      "event": "erschienen",
+      "year": 1966,
+      "about": false,
+      "fact": "Bekannt wurde es, als es zwei Stars in einer Fernsehshow spielten.",
+      "source": "Wikipedia: Twister (Spiel)",
+      "icon": "dice"
+    },
+    {
+      "id": "zeit-sp-0010",
+      "title": "UNO",
+      "event": "erschienen",
+      "year": 1971,
+      "about": false,
+      "fact": "Ein Friseur aus Ohio erfand es nach einem Streit über Kartenregeln.",
+      "source": "Wikipedia: Uno (Kartenspiel)",
+      "icon": "cards"
+    },
+    {
+      "id": "zeit-sp-0011",
+      "title": "Spiel des Jahres",
+      "event": "erste Preisträger",
+      "year": 1979,
+      "about": false,
+      "fact": "Das erste ausgezeichnete Spiel war „Hase und Igel“.",
+      "source": "Wikipedia: Spiel des Jahres",
+      "icon": "medal"
+    },
+    {
+      "id": "zeit-sp-0012",
+      "title": "Trivial Pursuit",
+      "event": "erste Exemplare erschienen",
+      "year": 1981,
+      "about": false,
+      "fact": "Zwei Kanadier erfanden es, als in ihrem Scrabble Steine fehlten.",
+      "source": "Wikipedia: Trivial Pursuit",
+      "icon": "dice"
+    },
+    {
+      "id": "zeit-sp-0013",
+      "title": "Das verrückte Labyrinth",
+      "event": "erschienen",
+      "year": 1986,
+      "about": false,
+      "fact": "Max Kobbert, der Erfinder, war Professor für Psychologie.",
+      "source": "Wikipedia: Das verrückte Labyrinth",
+      "icon": "puzzle"
+    },
+    {
+      "id": "zeit-sp-0014",
+      "title": "Scotland Yard",
+      "event": "Spiel des Jahres",
+      "year": 1983,
+      "about": false,
+      "fact": "Alle jagen Mister X, der meist unsichtbar durch London fährt.",
+      "source": "Wikipedia: Scotland Yard (Spiel)",
+      "icon": "dice"
+    },
+    {
+      "id": "zeit-sp-0015",
+      "title": "Phase 10",
+      "event": "erschienen",
+      "year": 1982,
+      "about": false,
+      "fact": "Der Name kommt von den zehn Aufgaben, die man der Reihe nach schaffen muss.",
+      "source": "Wikipedia: Phase 10",
+      "icon": "cards"
+    },
+    {
+      "id": "zeit-sp-0016",
+      "title": "Die Siedler von Catan",
+      "event": "erschienen",
+      "year": 1995,
+      "about": false,
+      "fact": "Der Erfinder Klaus Teuber war damals noch Zahntechniker.",
+      "source": "Wikipedia: Catan",
+      "icon": "dice"
+    },
+    {
+      "id": "zeit-sp-0017",
+      "title": "Carcassonne",
+      "event": "erschienen",
+      "year": 2000,
+      "about": false,
+      "fact": "Mit ihm wurde das Wort „Meeple“ für die kleinen Holzfiguren bekannt.",
+      "source": "Wikipedia: Carcassonne (Spiel)",
+      "icon": "puzzle"
+    },
+    {
+      "id": "zeit-sp-0018",
+      "title": "Magic: The Gathering",
+      "event": "erschienen",
+      "year": 1993,
+      "about": false,
+      "fact": "Der Erfinder Richard Garfield ist Doktor der Mathematik.",
+      "source": "Wikipedia: Magic: The Gathering",
+      "icon": "cards"
+    },
+    {
+      "id": "zeit-sp-0019",
+      "title": "Pokémon-Sammelkartenspiel",
+      "event": "in Japan erschienen",
+      "year": 1996,
+      "about": false,
+      "fact": "Eine seltene Glurak-Karte kann heute so viel kosten wie ein Auto.",
+      "source": "Wikipedia: Pokémon-Sammelkartenspiel",
+      "icon": "cards"
+    },
+    {
+      "id": "zeit-sp-0020",
+      "title": "Dungeons & Dragons",
+      "event": "erschienen",
+      "year": 1974,
+      "about": false,
+      "fact": "Die ersten 1.000 Schachteln wurden von Hand zusammengestellt.",
+      "source": "Wikipedia: Dungeons & Dragons",
+      "icon": "dice"
+    },
+    {
+      "id": "zeit-sp-0021",
+      "title": "Dixit",
+      "event": "erschienen",
+      "year": 2008,
+      "about": false,
+      "fact": "Der Erfinder Jean-Louis Roubira ist Kinderarzt und Psychiater.",
+      "source": "Wikipedia: Dixit (Spiel)",
+      "icon": "cards"
+    },
+    {
+      "id": "zeit-sp-0022",
+      "title": "Wizard",
+      "event": "erschienen",
+      "year": 1984,
+      "about": false,
+      "fact": "Vor jeder Runde sagt man voraus, wie viele Stiche man macht.",
+      "source": "Wikipedia: Wizard (Spiel)",
+      "icon": "cards"
+    },
+    {
+      "id": "zeit-sp-0023",
+      "title": "Schach-Weltmeisterschaft",
+      "event": "erster offizieller Kampf",
+      "year": 1886,
+      "about": false,
+      "fact": "Wilhelm Steinitz gewann ihn gegen Johannes Zukertort.",
+      "source": "Wikipedia: Schachweltmeisterschaft",
+      "icon": "chess"
+    },
+    {
+      "id": "zeit-sp-0024",
+      "title": "Computer Deep Blue schlägt Kasparow",
+      "event": "im ganzen Wettkampf",
+      "year": 1997,
+      "about": false,
+      "fact": "Kasparow glaubte, ein Mensch habe dem Computer geholfen.",
+      "source": "Wikipedia: Deep Blue",
+      "icon": "chess"
+    },
+    {
+      "id": "zeit-sp-0025",
+      "title": "Legostein in der heutigen Form",
+      "event": "zum Patent angemeldet",
+      "year": 1958,
+      "about": false,
+      "fact": "Sechs gleiche Steine mit acht Noppen lassen sich auf über 900 Millionen Arten verbinden.",
+      "source": "Wikipedia: Lego",
+      "icon": "brick"
+    },
+    {
+      "id": "zeit-sp-0026",
+      "title": "Lego-Minifigur",
+      "event": "auf dem Markt",
+      "year": 1978,
+      "about": false,
+      "fact": "Die Köpfe haben ein Loch oben, damit man besser Luft bekommt, falls einer verschluckt wird.",
+      "source": "Wikipedia: Lego-Minifigur",
+      "icon": "brick"
+    },
+    {
+      "id": "zeit-sp-0027",
+      "title": "Playmobil",
+      "event": "auf dem Markt",
+      "year": 1974,
+      "about": false,
+      "fact": "In der Ölkrise brauchte der Hersteller ein Spielzeug mit wenig Kunststoff.",
+      "source": "Wikipedia: Playmobil",
+      "icon": "brick"
+    },
+    {
+      "id": "zeit-sp-0028",
+      "title": "Barbie-Puppe",
+      "event": "vorgestellt",
+      "year": 1959,
+      "about": false,
+      "fact": "Ihr voller Name ist Barbara Millicent Roberts.",
+      "source": "Wikipedia: Barbie",
+      "icon": "shirt"
+    },
+    {
+      "id": "zeit-sp-0029",
+      "title": "Überraschungsei",
+      "event": "auf dem Markt",
+      "year": 1974,
+      "about": false,
+      "fact": "Die gelbe Kapsel erinnert an den Dotter.",
+      "source": "Wikipedia: Kinder Überraschung",
+      "icon": "sweet"
+    },
+    {
+      "id": "zeit-sp-0030",
+      "title": "Diddl-Maus",
+      "event": "erfunden",
+      "year": 1990,
+      "about": false,
+      "fact": "Zuerst war Diddl ein Känguru, erst dann wurde eine Springmaus daraus.",
+      "source": "Wikipedia: Diddl",
+      "icon": "pen"
+    },
+    {
+      "id": "zeit-sp-0031",
+      "title": "Tamagotchi",
+      "event": "auf dem Markt",
+      "year": 1996,
+      "about": false,
+      "fact": "Der Name verbindet das japanische Wort für Ei mit dem englischen „watch“.",
+      "source": "Wikipedia: Tamagotchi",
+      "icon": "gamepad"
+    },
+    {
+      "id": "zeit-sp-0032",
+      "title": "Furby",
+      "event": "auf dem Markt",
+      "year": 1998,
+      "about": false,
+      "fact": "Der US-Geheimdienst NSA verbot die Figur in seinen Büros.",
+      "source": "Wikipedia: Furby",
+      "icon": "gamepad"
+    },
+    {
+      "id": "zeit-sp-0033",
+      "title": "Bobby-Car",
+      "event": "vorgestellt",
+      "year": 1972,
+      "about": false,
+      "fact": "Es fährt bis heute vor allem in Rot, und Erwachsene fahren damit echte Rennen.",
+      "source": "Wikipedia: Bobby-Car",
+      "icon": "car"
+    },
+    {
+      "id": "zeit-sp-0034",
+      "title": "Matchbox-Autos",
+      "event": "erstes Modellauto der Reihe 1–75",
+      "year": 1953,
+      "about": false,
+      "fact": "In der Schule durfte man nur Spielzeug mitbringen, das in eine Streichholzschachtel passte.",
+      "source": "Wikipedia: Matchbox",
+      "icon": "car"
+    },
+    {
+      "id": "zeit-sp-0035",
+      "title": "Pong",
+      "event": "erschienen",
+      "year": 1972,
+      "about": false,
+      "fact": "Das erste Gerät ging bald kaputt, weil der Münzbehälter überlief.",
+      "source": "Wikipedia: Pong",
+      "icon": "gamepad"
+    },
+    {
+      "id": "zeit-sp-0036",
+      "title": "Space Invaders",
+      "event": "erschienen",
+      "year": 1978,
+      "about": false,
+      "fact": "Die Außerirdischen werden schneller, weil der Computer mit weniger Figuren weniger zu tun hat.",
+      "source": "Wikipedia: Space Invaders",
+      "icon": "gamepad"
+    },
+    {
+      "id": "zeit-sp-0037",
+      "title": "Pac-Man",
+      "event": "erschienen",
+      "year": 1980,
+      "about": false,
+      "fact": "Die Form soll von einer Pizza stammen, bei der ein Stück fehlt.",
+      "source": "Wikipedia: Pac-Man",
+      "icon": "gamepad"
+    },
+    {
+      "id": "zeit-sp-0038",
+      "title": "Donkey Kong",
+      "event": "erschienen",
+      "year": 1981,
+      "about": false,
+      "fact": "Der springende Held hieß noch nicht Mario, sondern „Jumpman“.",
+      "source": "Wikipedia: Donkey Kong",
+      "icon": "gamepad"
+    },
+    {
+      "id": "zeit-sp-0039",
+      "title": "Commodore 64",
+      "event": "vorgestellt",
+      "year": 1982,
+      "about": false,
+      "fact": "Er gilt als meistverkaufter Heimcomputer überhaupt.",
+      "source": "Wikipedia: Commodore 64",
+      "icon": "computer"
+    },
+    {
+      "id": "zeit-sp-0040",
+      "title": "Tetris",
+      "event": "erste Fassung programmiert",
+      "year": 1984,
+      "about": false,
+      "fact": "Alexei Paschitnow programmierte es auf einem Rechner, der nur Text anzeigen konnte.",
+      "source": "Wikipedia: Tetris",
+      "icon": "gamepad"
+    },
+    {
+      "id": "zeit-sp-0041",
+      "title": "Super Mario Bros.",
+      "event": "erschienen",
+      "year": 1985,
+      "about": false,
+      "fact": "Wolken und Büsche haben im Spiel dieselbe Form, nur eine andere Farbe.",
+      "source": "Wikipedia: Super Mario Bros.",
+      "icon": "gamepad"
+    },
+    {
+      "id": "zeit-sp-0042",
+      "title": "The Legend of Zelda",
+      "event": "erschienen",
+      "year": 1986,
+      "about": false,
+      "fact": "Die Prinzessin ist nach Zelda Fitzgerald benannt.",
+      "source": "Wikipedia: The Legend of Zelda (Computerspiel)",
+      "icon": "gamepad"
+    },
+    {
+      "id": "zeit-sp-0043",
+      "title": "Game Boy",
+      "event": "in Japan auf dem Markt",
+      "year": 1989,
+      "about": false,
+      "fact": "Ein Game Boy flog sogar zur Raumstation Mir.",
+      "source": "Wikipedia: Game Boy",
+      "icon": "gamepad"
+    },
+    {
+      "id": "zeit-sp-0044",
+      "title": "Solitär auf dem Computer",
+      "event": "mit Windows 3.0 ausgeliefert",
+      "year": 1990,
+      "about": false,
+      "fact": "Es sollte den Leuten nebenbei das Ziehen mit der Maus beibringen.",
+      "source": "Wikipedia: Microsoft Solitaire",
+      "icon": "cards"
+    },
+    {
+      "id": "zeit-sp-0045",
+      "title": "Sonic the Hedgehog",
+      "event": "erschienen",
+      "year": 1991,
+      "about": false,
+      "fact": "Der Igel ist so blau wie das Logo der Firma Sega.",
+      "source": "Wikipedia: Sonic the Hedgehog (1991)",
+      "icon": "gamepad"
+    },
+    {
+      "id": "zeit-sp-0046",
+      "title": "Lemmings",
+      "event": "erschienen",
+      "year": 1991,
+      "about": false,
+      "fact": "Das Spiel entstand aus einer winzigen Animation, die in einer Mittagspause gezeichnet wurde.",
+      "source": "Wikipedia: Lemmings",
+      "icon": "gamepad"
+    },
+    {
+      "id": "zeit-sp-0047",
+      "title": "Super Mario Kart",
+      "event": "erschienen",
+      "year": 1992,
+      "about": false,
+      "fact": "Geplant war zuerst ein Rennspiel ganz ohne Mario.",
+      "source": "Wikipedia: Super Mario Kart",
+      "icon": "gamepad"
+    },
+    {
+      "id": "zeit-sp-0048",
+      "title": "Myst",
+      "event": "erschienen",
+      "year": 1993,
+      "about": false,
+      "fact": "Zwei Brüder bauten die Insel fast allein.",
+      "source": "Wikipedia: Myst",
+      "icon": "puzzle"
+    },
+    {
+      "id": "zeit-sp-0049",
+      "title": "PlayStation",
+      "event": "in Japan auf dem Markt",
+      "year": 1994,
+      "about": false,
+      "fact": "Sie begann als gemeinsames Projekt mit Nintendo, das dann platzte.",
+      "source": "Wikipedia: PlayStation",
+      "icon": "gamepad"
+    },
+    {
+      "id": "zeit-sp-0050",
+      "title": "Pokémon Rot und Blau (erste Editionen)",
+      "event": "in Japan erschienen",
+      "year": 1996,
+      "about": false,
+      "fact": "Die Idee kam dem Erfinder durch sein Hobby, das Sammeln von Käfern.",
+      "source": "Wikipedia: Pokémon",
+      "icon": "gamepad"
+    },
+    {
+      "id": "zeit-sp-0051",
+      "title": "Tomb Raider",
+      "event": "erschienen",
+      "year": 1996,
+      "about": false,
+      "fact": "Lara Croft sollte zuerst Laura Cruz heißen.",
+      "source": "Wikipedia: Tomb Raider (Computerspiel, 1996)",
+      "icon": "gamepad"
+    },
+    {
+      "id": "zeit-sp-0052",
+      "title": "Nintendo 64",
+      "event": "in Japan auf dem Markt",
+      "year": 1996,
+      "about": false,
+      "fact": "Der Name kommt vom Prozessor mit 64 Bit.",
+      "source": "Wikipedia: Nintendo 64",
+      "icon": "gamepad"
+    },
+    {
+      "id": "zeit-sp-0053",
+      "title": "Moorhuhnjagd",
+      "event": "erschienen",
+      "year": 1999,
+      "about": false,
+      "fact": "Das Spiel war als Werbung für eine Whiskymarke gedacht.",
+      "source": "Wikipedia: Moorhuhn (Computerspiel)",
+      "icon": "gamepad"
+    },
+    {
+      "id": "zeit-sp-0054",
+      "title": "Die Sims",
+      "event": "erschienen",
+      "year": 2000,
+      "about": false,
+      "fact": "Die Kunstsprache der Figuren heißt Simlisch.",
+      "source": "Wikipedia: Die Sims",
+      "icon": "gamepad"
+    },
+    {
+      "id": "zeit-sp-0055",
+      "title": "PlayStation 2",
+      "event": "auf dem Markt",
+      "year": 2000,
+      "about": false,
+      "fact": "Sie ist die meistverkaufte Konsole der Welt.",
+      "source": "Wikipedia: PlayStation 2",
+      "icon": "gamepad"
+    },
+    {
+      "id": "zeit-sp-0056",
+      "title": "Xbox",
+      "event": "auf dem Markt in den USA",
+      "year": 2001,
+      "about": false,
+      "fact": "Der Name kommt von der Grafiktechnik DirectX.",
+      "source": "Wikipedia: Xbox",
+      "icon": "gamepad"
+    },
+    {
+      "id": "zeit-sp-0057",
+      "title": "World of Warcraft",
+      "event": "erschienen",
+      "year": 2004,
+      "about": false,
+      "fact": "In den besten Zeiten spielten rund 12 Millionen Menschen mit Abo.",
+      "source": "Wikipedia: World of Warcraft",
+      "icon": "gamepad"
+    },
+    {
+      "id": "zeit-sp-0058",
+      "title": "SingStar",
+      "event": "erschienen",
+      "year": 2004,
+      "about": false,
+      "fact": "Das Karaokespiel gab es auch mit einer reinen ABBA-Ausgabe.",
+      "source": "Wikipedia: SingStar",
+      "icon": "mic"
+    },
+    {
+      "id": "zeit-sp-0059",
+      "title": "Guitar Hero",
+      "event": "erschienen",
+      "year": 2005,
+      "about": false,
+      "fact": "Gespielt wird mit einer kleinen Gitarre aus Plastik.",
+      "source": "Wikipedia: Guitar Hero",
+      "icon": "note"
+    },
+    {
+      "id": "zeit-sp-0060",
+      "title": "Wii",
+      "event": "auf dem Markt",
+      "year": 2006,
+      "about": false,
+      "fact": "Der Name klingt wie das englische Wort „we“, also „wir“.",
+      "source": "Wikipedia: Wii",
+      "icon": "gamepad"
+    },
+    {
+      "id": "zeit-sp-0061",
+      "title": "Angry Birds",
+      "event": "erschienen",
+      "year": 2009,
+      "about": false,
+      "fact": "Die Vögel haben keine Beine, weil dem Team schon der erste Entwurf so gefiel.",
+      "source": "Wikipedia: Angry Birds",
+      "icon": "gamepad"
+    },
+    {
+      "id": "zeit-sp-0062",
+      "title": "Minecraft",
+      "event": "Vollversion erschienen",
+      "year": 2011,
+      "about": false,
+      "fact": "Der Creeper entstand aus einem misslungenen Schwein.",
+      "source": "Wikipedia: Minecraft",
+      "icon": "brick"
+    },
+    {
+      "id": "zeit-sp-0063",
+      "title": "Candy Crush Saga",
+      "event": "auf Facebook gestartet",
+      "year": 2012,
+      "about": false,
+      "fact": "Bei drei gleichen Süßigkeiten in einer Reihe knallt es.",
+      "source": "Wikipedia: Candy Crush Saga",
+      "icon": "sweet"
+    },
+    {
+      "id": "zeit-sp-0064",
+      "title": "Flappy Bird",
+      "event": "erschienen",
+      "year": 2013,
+      "about": false,
+      "fact": "Der Entwickler nahm es selbst aus den Läden, weil es zu süchtig machte.",
+      "source": "Wikipedia: Flappy Bird",
+      "icon": "gamepad"
+    },
+    {
+      "id": "zeit-sp-0065",
+      "title": "Pokémon Go",
+      "event": "erschienen",
+      "year": 2016,
+      "about": false,
+      "fact": "Plötzlich standen Hunderte Menschen mit dem Handy in den Parks.",
+      "source": "Wikipedia: Pokémon Go",
+      "icon": "phone"
+    },
+    {
+      "id": "zeit-sp-0066",
+      "title": "Nintendo Switch",
+      "event": "auf dem Markt",
+      "year": 2017,
+      "about": false,
+      "fact": "Die Spielkarten schmecken absichtlich bitter, damit Kinder sie nicht verschlucken.",
+      "source": "Wikipedia: Nintendo Switch",
+      "icon": "gamepad"
+    },
+    {
+      "id": "zeit-sp-0067",
+      "title": "Among Us",
+      "event": "erschienen",
+      "year": 2018,
+      "about": false,
+      "fact": "Berühmt wurde das Spiel erst zwei Jahre später.",
+      "source": "Wikipedia: Among Us",
+      "icon": "gamepad"
+    },
+    {
+      "id": "zeit-sp-0068",
+      "title": "Gamescom in Köln",
+      "event": "erstmals",
+      "year": 2009,
+      "about": false,
+      "fact": "Vorher traf sich die Spielebranche in Leipzig.",
+      "source": "Wikipedia: Gamescom",
+      "icon": "gamepad"
+    },
+    {
+      "id": "zeit-sp-0069",
+      "title": "Spielemesse in Essen",
+      "event": "erstmals",
+      "year": 1983,
+      "about": false,
+      "fact": "Es begann als kleines Treffen von Lesern einer Spielezeitschrift.",
+      "source": "Wikipedia: Spiel (Messe)",
+      "icon": "dice"
+    },
+    {
+      "id": "zeit-sp-0070",
+      "title": "Animal Crossing: New Horizons",
+      "event": "erschienen",
+      "year": 2020,
+      "about": false,
+      "fact": "Manche Paare feierten auf ihrer Insel im Spiel sogar Hochzeit.",
+      "source": "Wikipedia: Animal Crossing: New Horizons",
+      "icon": "gamepad"
+    },
+    {
+      "id": "zeit-sp-0071",
+      "title": "Wordle",
+      "event": "veröffentlicht",
+      "year": 2021,
+      "about": false,
+      "fact": "Josh Wardle baute das Rätsel für seine Partnerin.",
+      "source": "Wikipedia: Wordle",
+      "icon": "puzzle"
+    }
+  ]
+}

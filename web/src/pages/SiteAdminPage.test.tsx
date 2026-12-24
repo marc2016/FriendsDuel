@@ -1,7 +1,23 @@
-import { render, screen, within } from '@testing-library/react'
+import type { ComponentProps } from 'react'
+import type { Mock } from 'vitest'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import type { AccountSummaryView, RoomSummaryView, SiteSettingsView } from '@/generated/messages'
+import type {
+  AccountSummaryView,
+  RoomSeatView,
+  RoomSummaryView,
+  ServerStatusView,
+  SiteGameView,
+  SiteSettingsView,
+} from '@/generated/messages'
 import { SiteAdminPage } from './SiteAdminPage'
+
+const SEATS: RoomSeatView[] = [
+  { nickname: 'Lena', team: 'RED', connected: true, admin: true, bot: false },
+  { nickname: 'Tom', team: 'BLUE', connected: true, admin: false, bot: false },
+  { nickname: 'Mia', team: 'BLUE', connected: false, admin: false, bot: false },
+  { nickname: 'Byte', team: 'RED', connected: true, admin: false, bot: true },
+]
 
 const EVENING_OF_K7PQM: RoomSummaryView = {
   code: 'K7PQM',
@@ -10,6 +26,12 @@ const EVENING_OF_K7PQM: RoomSummaryView = {
   connectedPlayers: 3,
   openedAt: new Date(2026, 10, 28, 20, 0).getTime(),
   lastActivityAt: new Date(2026, 10, 28, 21, 5).getTime(),
+  game: 'estimation',
+  round: 2,
+  rounds: 3,
+  canBePaused: true,
+  canBeResumed: false,
+  seats: SEATS,
 }
 
 const LOBBY_OF_ZX3RT: RoomSummaryView = {
@@ -19,6 +41,12 @@ const LOBBY_OF_ZX3RT: RoomSummaryView = {
   connectedPlayers: 1,
   openedAt: new Date(2026, 10, 28, 21, 0).getTime(),
   lastActivityAt: new Date(2026, 10, 28, 21, 0).getTime(),
+  game: null,
+  round: 0,
+  rounds: 2,
+  canBePaused: false,
+  canBeResumed: false,
+  seats: [],
 }
 
 const MARC_L: AccountSummaryView = {
@@ -26,6 +54,8 @@ const MARC_L: AccountSummaryView = {
   nickname: 'Marc',
   registeredAt: new Date(2026, 11, 6, 20, 0).getTime(),
   evenings: 3,
+  superAdmin: false,
+  blocked: false,
 }
 
 const ANNA: AccountSummaryView = {
@@ -33,12 +63,28 @@ const ANNA: AccountSummaryView = {
   nickname: 'anna',
   registeredAt: new Date(2026, 11, 1, 18, 30).getTime(),
   evenings: 0,
+  superAdmin: false,
+  blocked: false,
 }
 
 const ACCOUNT_CONTROLS = {
   onShowAccounts: vi.fn(),
   onResetPassword: vi.fn(),
   onDeleteAccount: vi.fn(),
+  onSetSuperAdmin: vi.fn(),
+  onBlockAccount: vi.fn(),
+  onDismissProblem: vi.fn(),
+  onSignOut: vi.fn(),
+  onSignInWithAccount: vi.fn(),
+  onShowServerStatus: vi.fn(),
+  onShowAdminLog: vi.fn(),
+  onAppointRoomAdmin: vi.fn(),
+  onRemovePlayer: vi.fn(),
+  onPauseRoom: vi.fn(),
+  onResumeRoom: vi.fn(),
+  onSwitchGame: vi.fn(),
+  onSwitchMaintenance: vi.fn(),
+  onSendAnnouncement: vi.fn(),
 }
 
 const SETTINGS_CONTROLS = {
@@ -52,6 +98,13 @@ const SETTINGS_CONTROLS = {
   onSwitchThinkingBots: vi.fn(),
 }
 
+const ESTIMATION: SiteGameView = {
+  id: 'estimation',
+  name: 'Schätzduell',
+  switchedOn: true,
+  obstacle: null,
+}
+
 const NO_KEY_AND_TEST_ROUND_OFF: SiteSettingsView = {
   type: 'siteSettingsView',
   tmdbApiKeySet: false,
@@ -61,6 +114,12 @@ const NO_KEY_AND_TEST_ROUND_OFF: SiteSettingsView = {
   languageModelName: null,
   languageModelKeySet: false,
   thinkingBotsEnabled: false,
+  maintenance: false,
+  games: [],
+}
+
+function openArea(name: string) {
+  fireEvent.click(screen.getByRole('button', { name }))
 }
 
 function detailsOf(code: string) {
@@ -89,6 +148,7 @@ describe('SiteAdminPage', () => {
 
     expect(detailsOf('K7PQM')).toEqual({
       Stand: 'Runde läuft',
+      Playlist: 'Spiel 2 von 3',
       Spieler: '4',
       Verbunden: '3',
       Eröffnet: '28.11.26, 20:00',
@@ -165,7 +225,7 @@ describe('SiteAdminPage', () => {
       within(room)
         .getAllByRole('button')
         .map((button) => button.textContent),
-    ).toEqual(['Schließen'])
+    ).toEqual(['Ansehen', 'Schließen'])
     expect(within(room).queryByRole('textbox')).not.toBeInTheDocument()
     expect(within(room).queryByRole('spinbutton')).not.toBeInTheDocument()
   })
@@ -259,6 +319,7 @@ describe('SiteAdminPage', () => {
         {...SETTINGS_CONTROLS}
       />,
     )
+    openArea('Konten')
 
     const accounts = screen.getByRole('region', { name: 'Konten' })
     expect(detailsIn(within(accounts).getByRole('region', { name: 'Konto marc_l' }))).toEqual({
@@ -284,6 +345,7 @@ describe('SiteAdminPage', () => {
         {...SETTINGS_CONTROLS}
       />,
     )
+    openArea('Konten')
 
     expect(screen.getByRole('region', { name: 'Konten' })).toHaveTextContent(
       'Es gibt noch keine Konten.',
@@ -356,6 +418,7 @@ describe('SiteAdminPage', () => {
         onResetPassword={onResetPassword}
       />,
     )
+    openArea('Konten')
     const account = screen.getByRole('region', { name: 'Konto marc_l' })
 
     await user.click(within(account).getByRole('button', { name: 'Passwort zurücksetzen' }))
@@ -379,6 +442,7 @@ describe('SiteAdminPage', () => {
         onDeleteAccount={onDeleteAccount}
       />,
     )
+    openArea('Konten')
     const account = screen.getByRole('region', { name: 'Konto marc_l' })
 
     await user.click(within(account).getByRole('button', { name: 'Löschen' }))
@@ -405,6 +469,7 @@ describe('SiteAdminPage', () => {
         onDeleteAccount={onDeleteAccount}
       />,
     )
+    openArea('Konten')
     const account = screen.getByRole('region', { name: 'Konto anna' })
     await user.click(within(account).getByRole('button', { name: 'Löschen' }))
 
@@ -430,6 +495,7 @@ describe('SiteAdminPage', () => {
       />
     )
     const { rerender } = render(page())
+    openArea('Konten')
     const account = screen.getByRole('region', { name: 'Konto marc_l' })
     await user.click(within(account).getByRole('button', { name: 'Passwort zurücksetzen' }))
     await user.click(within(account).getByRole('button', { name: 'Festlegen' }))
@@ -455,6 +521,7 @@ describe('SiteAdminPage', () => {
       />
     )
     const { rerender } = render(page([MARC_L]))
+    openArea('Konten')
     const account = screen.getByRole('region', { name: 'Konto marc_l' })
     await user.click(within(account).getByRole('button', { name: 'Passwort zurücksetzen' }))
     await user.type(within(account).getByLabelText('Neues Passwort'), 'neues-pw9')
@@ -482,6 +549,7 @@ describe('SiteAdminPage', () => {
       />
     )
     const { rerender } = render(page([MARC_L, ANNA]))
+    openArea('Konten')
     const account = screen.getByRole('region', { name: 'Konto marc_l' })
     await user.click(within(account).getByRole('button', { name: 'Passwort zurücksetzen' }))
     await user.type(within(account).getByLabelText('Neues Passwort'), 'neues-pw9')
@@ -507,6 +575,7 @@ describe('SiteAdminPage', () => {
         {...SETTINGS_CONTROLS}
       />,
     )
+    openArea('Konten')
 
     expect(
       within(screen.getByRole('region', { name: 'Konten' })).getByRole('status'),
@@ -541,6 +610,7 @@ describe('SiteAdminPage', () => {
     )
 
     expect(onShowSiteSettings).toHaveBeenCalledOnce()
+    openArea('Einstellungen')
     expect(screen.getByRole('heading', { name: 'Einstellungen' })).toBeVisible()
   })
 
@@ -578,6 +648,8 @@ describe('SiteAdminPage', () => {
           languageModelName: null,
           languageModelKeySet: false,
           thinkingBotsEnabled: false,
+          maintenance: false,
+          games: [],
         }}
         onSignIn={() => {}}
         onCloseRoom={() => {}}
@@ -585,6 +657,7 @@ describe('SiteAdminPage', () => {
         {...SETTINGS_CONTROLS}
       />,
     )
+    openArea('Spiele')
     expect(screen.getByRole('switch', { name: 'Testrunde' })).not.toBeChecked()
 
     rerender(
@@ -599,6 +672,8 @@ describe('SiteAdminPage', () => {
           languageModelName: null,
           languageModelKeySet: false,
           thinkingBotsEnabled: false,
+          maintenance: false,
+          games: [],
         }}
         onSignIn={() => {}}
         onCloseRoom={() => {}}
@@ -625,6 +700,8 @@ describe('SiteAdminPage', () => {
           languageModelName: null,
           languageModelKeySet: false,
           thinkingBotsEnabled: false,
+          maintenance: false,
+          games: [],
         }}
         onSignIn={() => {}}
         onCloseRoom={() => {}}
@@ -633,6 +710,7 @@ describe('SiteAdminPage', () => {
         onSwitchTestRound={onSwitchTestRound}
       />,
     )
+    openArea('Spiele')
     await user.click(screen.getByRole('switch', { name: 'Testrunde' }))
     expect(onSwitchTestRound).toHaveBeenLastCalledWith(true)
 
@@ -648,6 +726,8 @@ describe('SiteAdminPage', () => {
           languageModelName: null,
           languageModelKeySet: false,
           thinkingBotsEnabled: false,
+          maintenance: false,
+          games: [],
         }}
         onSignIn={() => {}}
         onCloseRoom={() => {}}
@@ -676,6 +756,8 @@ describe('SiteAdminPage', () => {
           languageModelName: null,
           languageModelKeySet: false,
           thinkingBotsEnabled: false,
+          maintenance: false,
+          games: [],
         }}
         onSignIn={() => {}}
         onCloseRoom={() => {}}
@@ -685,6 +767,7 @@ describe('SiteAdminPage', () => {
       />
     )
     const { rerender } = render(page(false))
+    openArea('Spiele')
     const musicQuiz = screen.getByRole('switch', { name: 'Musikquiz' })
     expect(musicQuiz).not.toBeChecked()
     expect(screen.getByRole('link', { name: 'Bedingungen von Deezer' })).toHaveAttribute(
@@ -714,6 +797,8 @@ describe('SiteAdminPage', () => {
           languageModelName: null,
           languageModelKeySet: false,
           thinkingBotsEnabled: false,
+          maintenance: false,
+          games: [],
         }}
         onSignIn={() => {}}
         onCloseRoom={() => {}}
@@ -722,6 +807,7 @@ describe('SiteAdminPage', () => {
       />
     )
     const { rerender } = render(page(false))
+    openArea('Einstellungen')
     const settings = screen.getByRole('region', { name: 'Einstellungen' })
     expect(settings).toHaveTextContent('Kein TMDB-Schlüssel eingerichtet')
 
@@ -746,6 +832,8 @@ describe('SiteAdminPage', () => {
           languageModelName: null,
           languageModelKeySet: false,
           thinkingBotsEnabled: false,
+          maintenance: false,
+          games: [],
         }}
         onSignIn={() => {}}
         onCloseRoom={() => {}}
@@ -754,6 +842,7 @@ describe('SiteAdminPage', () => {
         onSaveTmdbApiKey={onSaveTmdbApiKey}
       />,
     )
+    openArea('Einstellungen')
     const field = screen.getByLabelText('TMDB-API-Schlüssel')
     expect(field).toHaveAttribute('type', 'password')
     expect(field).toHaveAttribute('autocomplete', 'off')
@@ -780,6 +869,8 @@ describe('SiteAdminPage', () => {
           languageModelName: null,
           languageModelKeySet: false,
           thinkingBotsEnabled: false,
+          maintenance: false,
+          games: [],
         }}
         onSignIn={() => {}}
         onCloseRoom={() => {}}
@@ -788,6 +879,7 @@ describe('SiteAdminPage', () => {
       />
     )
     const { rerender } = render(page(false))
+    openArea('Einstellungen')
     await user.type(screen.getByLabelText('TMDB-API-Schlüssel'), '0123456789abcdef')
 
     await user.click(screen.getByRole('button', { name: 'Speichern' }))
@@ -813,6 +905,7 @@ describe('SiteAdminPage', () => {
       />
     )
     const { rerender } = render(page(true))
+    openArea('Einstellungen')
     await user.type(screen.getByLabelText('TMDB-API-Schlüssel'), '0123456789abcdef')
     await user.click(screen.getByRole('button', { name: 'Speichern' }))
 
@@ -839,6 +932,7 @@ describe('SiteAdminPage', () => {
       />
     )
     const { rerender } = render(page(true))
+    openArea('Einstellungen')
     await user.type(screen.getByLabelText('TMDB-API-Schlüssel'), '0123456789abcdef')
     await user.click(screen.getByRole('button', { name: 'Speichern' }))
     rerender(page(true, 'TMDB hat diesen Schlüssel nicht angenommen.'))
@@ -865,6 +959,8 @@ describe('SiteAdminPage', () => {
           languageModelName: null,
           languageModelKeySet: false,
           thinkingBotsEnabled: false,
+          maintenance: false,
+          games: [],
         }}
         onSignIn={() => {}}
         onCloseRoom={() => {}}
@@ -872,6 +968,7 @@ describe('SiteAdminPage', () => {
         {...SETTINGS_CONTROLS}
       />,
     )
+    openArea('Einstellungen')
 
     expect(screen.getByRole('button', { name: 'Speichern' })).toBeDisabled()
     expect(screen.getByRole('button', { name: 'Entfernen' })).toBeDisabled()
@@ -891,6 +988,7 @@ describe('SiteAdminPage', () => {
       />
     )
     const { rerender } = render(page())
+    openArea('Einstellungen')
     await user.type(screen.getByLabelText('TMDB-API-Schlüssel'), 'falsch')
     await user.click(screen.getByRole('button', { name: 'Speichern' }))
 
@@ -919,6 +1017,8 @@ describe('SiteAdminPage', () => {
           languageModelName: null,
           languageModelKeySet: false,
           thinkingBotsEnabled: false,
+          maintenance: false,
+          games: [],
         }}
         onSignIn={() => {}}
         onCloseRoom={() => {}}
@@ -928,6 +1028,7 @@ describe('SiteAdminPage', () => {
       />
     )
     const { rerender } = render(page(false))
+    openArea('Einstellungen')
     expect(screen.queryByRole('button', { name: 'Entfernen' })).not.toBeInTheDocument()
 
     rerender(page(true))
@@ -951,6 +1052,7 @@ describe('SiteAdminPage', () => {
       />
     )
     const { rerender } = render(page())
+    openArea('Einstellungen')
     await user.click(screen.getByRole('button', { name: 'Entfernen' }))
 
     rerender(page('Das darf nur der Hauptadmin.'))
@@ -975,6 +1077,7 @@ describe('SiteAdminPage', () => {
         onSaveLanguageModel={onSaveLanguageModel}
       />,
     )
+    openArea('Einstellungen')
     const form = screen.getByRole('form', { name: 'Sprachmodell' })
     expect(form).toHaveTextContent('Kein Sprachmodell eingerichtet.')
     expect(screen.getByRole('switch', { name: 'KI-Bots' })).toBeDisabled()
@@ -1013,6 +1116,7 @@ describe('SiteAdminPage', () => {
       />
     )
     const { rerender } = render(page())
+    openArea('Einstellungen')
     const form = screen.getByRole('form', { name: 'Sprachmodell' })
     expect(form).toHaveTextContent('Eingerichtet: klein bei https://api.example.org/v1')
     expect(within(form).getByLabelText('API-Schlüssel')).toHaveAttribute(
@@ -1027,5 +1131,260 @@ describe('SiteAdminPage', () => {
     expect(onRemoveLanguageModel).toHaveBeenCalledOnce()
     rerender(page('Bitte gib eine Adresse mit http:// oder https:// und ein Modell an.'))
     expect(within(form).getByRole('alert')).toHaveTextContent('Bitte gib eine Adresse')
+  })
+
+  function renderSignedIn(props: Partial<ComponentProps<typeof SiteAdminPage>> = {}) {
+    const controls = {
+      onSignIn: vi.fn(),
+      onCloseRoom: vi.fn(),
+      ...Object.fromEntries(
+        Object.keys({ ...ACCOUNT_CONTROLS, ...SETTINGS_CONTROLS }).map((name) => [name, vi.fn()]),
+      ),
+    } as unknown as typeof ACCOUNT_CONTROLS &
+      typeof SETTINGS_CONTROLS & { onSignIn: Mock; onCloseRoom: Mock }
+    const all = { rooms: [EVENING_OF_K7PQM], ...controls, ...props }
+    const { rerender } = render(<SiteAdminPage {...all} />)
+    return {
+      ...controls,
+      change: (changed: Partial<ComponentProps<typeof SiteAdminPage>>) =>
+        rerender(<SiteAdminPage {...all} {...changed} />),
+    }
+  }
+
+  it('signs in with the account of a super admin', async () => {
+    const user = userEvent.setup()
+    const { onSignInWithAccount } = renderSignedIn({ rooms: undefined })
+
+    await user.type(screen.getByLabelText('Benutzername'), 'anna')
+    await user.type(screen.getByLabelText('Passwort'), 'geheim12')
+    await user.click(screen.getByRole('button', { name: 'Mit Konto anmelden' }))
+
+    expect(onSignInWithAccount).toHaveBeenCalledExactlyOnceWith('anna', 'geheim12')
+  })
+
+  it('says who is signed in and signs out', async () => {
+    const user = userEvent.setup()
+    const { onSignOut, change } = renderSignedIn({ signedInAs: 'anna' })
+    expect(screen.getByText('Angemeldet als anna')).toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: 'Abmelden' }))
+
+    expect(onSignOut).toHaveBeenCalledOnce()
+    change({ signedInAs: undefined })
+    expect(screen.getByText('Angemeldet mit dem Geheimnis')).toBeInTheDocument()
+  })
+
+  it('shows the players of a room and offers to make only connected people the room admin', async () => {
+    const user = userEvent.setup()
+    const { onAppointRoomAdmin } = renderSignedIn({
+      siteSettings: { ...NO_KEY_AND_TEST_ROUND_OFF, games: [ESTIMATION] },
+    })
+    const room = screen.getByRole('region', { name: 'Raum K7PQM' })
+    expect(detailsIn(room)).toMatchObject({ Spiel: 'Schätzduell', Playlist: 'Spiel 2 von 3' })
+
+    await user.click(within(room).getByRole('button', { name: 'Ansehen' }))
+
+    const seat = (name: string) => within(room).getByRole('listitem', { name })
+    expect(seat('Lena')).toHaveTextContent('Team Rot · Raum-Admin · verbunden')
+    expect(seat('Mia')).toHaveTextContent('Team Blau · nicht verbunden')
+    expect(seat('Byte')).toHaveTextContent('Team Rot · Bot')
+    for (const name of ['Lena', 'Mia', 'Byte']) {
+      expect(within(seat(name)).queryByRole('button', { name: 'Zum Raum-Admin' })).toBeNull()
+    }
+    await user.click(within(seat('Tom')).getByRole('button', { name: 'Zum Raum-Admin' }))
+    expect(onAppointRoomAdmin).toHaveBeenCalledExactlyOnceWith('K7PQM', 'Tom')
+  })
+
+  it('removes a player from a room only once confirmed', async () => {
+    const user = userEvent.setup()
+    const { onRemovePlayer } = renderSignedIn()
+    await user.click(screen.getByRole('button', { name: 'Ansehen' }))
+    const lena = screen.getByRole('listitem', { name: 'Lena' })
+
+    await user.click(within(lena).getByRole('button', { name: 'Entfernen' }))
+    await user.click(within(lena).getByRole('button', { name: 'Abbrechen' }))
+    expect(onRemovePlayer).not.toHaveBeenCalled()
+    await user.click(within(lena).getByRole('button', { name: 'Entfernen' }))
+    await user.click(within(lena).getByRole('button', { name: 'Ja, entfernen' }))
+
+    expect(onRemovePlayer).toHaveBeenCalledExactlyOnceWith('K7PQM', 'Lena')
+  })
+
+  it('pauses and resumes the evening of a room', async () => {
+    const user = userEvent.setup()
+    const { onPauseRoom, onResumeRoom, change } = renderSignedIn()
+    await user.click(screen.getByRole('button', { name: 'Ansehen' }))
+
+    await user.click(screen.getByRole('button', { name: 'Abend anhalten' }))
+    expect(onPauseRoom).toHaveBeenCalledExactlyOnceWith('K7PQM')
+
+    change({ rooms: [{ ...EVENING_OF_K7PQM, canBePaused: false, canBeResumed: true }] })
+    expect(detailsOf('K7PQM').Stand).toBe('Runde läuft, angehalten')
+    await user.click(screen.getByRole('button', { name: 'Abend fortsetzen' }))
+    expect(onResumeRoom).toHaveBeenCalledExactlyOnceWith('K7PQM')
+  })
+
+  it('points to a room in which nobody has done anything for ten minutes', async () => {
+    const user = userEvent.setup()
+    const { change } = renderSignedIn({
+      rooms: [{ ...EVENING_OF_K7PQM, lastActivityAt: Date.now() - 14 * 60_000 }],
+    })
+    await user.click(screen.getByRole('button', { name: 'Ansehen' }))
+    expect(screen.getByText(/seit 14 Minuten niemand etwas getan/)).toHaveTextContent('Lena')
+
+    change({ rooms: [{ ...EVENING_OF_K7PQM, lastActivityAt: Date.now() - 9 * 60_000 }] })
+
+    expect(screen.queryByText(/niemand etwas getan/)).not.toBeInTheDocument()
+  })
+
+  it('shows the state of the server and says when its database cannot be reached', () => {
+    const status: ServerStatusView = {
+      type: 'serverStatusView',
+      version: '1.4.0',
+      startedAt: Date.now() - 6 * 24 * 60 * 60_000,
+      databaseBytes: 42_300_000,
+      rooms: 1,
+      connectedPlayers: 2,
+      accounts: 37,
+    }
+    const { onShowServerStatus, change } = renderSignedIn({ serverStatus: status })
+    expect(onShowServerStatus).toHaveBeenCalledOnce()
+
+    const server = screen.getByRole('region', { name: 'Server' })
+    expect(server).toHaveTextContent('Räume offen1')
+    expect(server).toHaveTextContent('Spieler verbunden2')
+    expect(server).toHaveTextContent('Konten37')
+    expect(server).toHaveTextContent('Läuft seit6 Tage')
+    expect(server).toHaveTextContent('Version 1.4.0')
+    expect(server).toHaveTextContent('Datenbank erreichbar, 42 MB.')
+
+    change({ serverStatus: { ...status, databaseBytes: null, accounts: null } })
+    expect(server).toHaveTextContent('Die Datenbank ist nicht erreichbar.')
+    expect(server).toHaveTextContent('Konten–')
+  })
+
+  it('makes an account a super admin and takes the role away again', async () => {
+    const user = userEvent.setup()
+    const { onSetSuperAdmin, change } = renderSignedIn({ accounts: [ANNA] })
+    openArea('Konten')
+
+    await user.click(screen.getByRole('button', { name: 'Zum Super-Admin' }))
+    expect(onSetSuperAdmin).not.toHaveBeenCalled()
+    await user.click(screen.getByRole('button', { name: 'Ja, zum Super-Admin' }))
+    expect(onSetSuperAdmin).toHaveBeenLastCalledWith('anna', true)
+
+    change({ accounts: [{ ...ANNA, superAdmin: true }] })
+    expect(detailsIn(screen.getByRole('region', { name: 'Konto anna' })).Rolle).toBe('Super-Admin')
+    await user.click(screen.getByRole('button', { name: 'Rolle entziehen' }))
+    expect(onSetSuperAdmin).toHaveBeenLastCalledWith('anna', false)
+  })
+
+  it('blocks an account only once confirmed and unblocks it', async () => {
+    const user = userEvent.setup()
+    const { onBlockAccount, change } = renderSignedIn({ accounts: [ANNA] })
+    openArea('Konten')
+
+    await user.click(screen.getByRole('button', { name: 'Sperren' }))
+    await user.click(screen.getByRole('button', { name: 'Abbrechen' }))
+    expect(onBlockAccount).not.toHaveBeenCalled()
+    await user.click(screen.getByRole('button', { name: 'Sperren' }))
+    await user.click(screen.getByRole('button', { name: 'Ja, sperren' }))
+    expect(onBlockAccount).toHaveBeenLastCalledWith('anna', true)
+
+    change({ accounts: [{ ...ANNA, blocked: true }] })
+    expect(detailsIn(screen.getByRole('region', { name: 'Konto anna' })).Stand).toBe('gesperrt')
+    await user.click(screen.getByRole('button', { name: 'Entsperren' }))
+    expect(onBlockAccount).toHaveBeenLastCalledWith('anna', false)
+  })
+
+  it('offers nothing for the own account that would lock its owner out', () => {
+    renderSignedIn({ signedInAs: 'anna', accounts: [{ ...ANNA, superAdmin: true }] })
+    openArea('Konten')
+
+    const own = screen.getByRole('region', { name: 'Konto anna' })
+    expect(
+      within(own)
+        .getAllByRole('button')
+        .map((button) => button.textContent),
+    ).toEqual(['Passwort zurücksetzen'])
+  })
+
+  it('switches a game for all rooms and says why one is not offered although it is on', async () => {
+    const user = userEvent.setup()
+    const { onSwitchGame } = renderSignedIn({
+      siteSettings: {
+        ...NO_KEY_AND_TEST_ROUND_OFF,
+        games: [
+          ESTIMATION,
+          {
+            id: 'poster',
+            name: 'Filmplakate',
+            switchedOn: true,
+            obstacle: 'Es fehlt der Schlüssel.',
+          },
+          { id: 'musicQuiz', name: 'Musikquiz', switchedOn: true, obstacle: null },
+        ],
+      },
+    })
+    openArea('Spiele')
+
+    expect(screen.getAllByRole('switch', { name: 'Musikquiz' })).toHaveLength(1)
+    expect(screen.getByText('Wird nicht angeboten: Es fehlt der Schlüssel.')).toBeInTheDocument()
+    await user.click(screen.getByRole('switch', { name: 'Schätzduell' }))
+    expect(onSwitchGame).toHaveBeenCalledExactlyOnceWith('estimation', false)
+  })
+
+  it('switches the maintenance mode, which every other area then points to', async () => {
+    const user = userEvent.setup()
+    const { onSwitchMaintenance, change } = renderSignedIn({
+      siteSettings: NO_KEY_AND_TEST_ROUND_OFF,
+    })
+    openArea('Server')
+    await user.click(screen.getByRole('switch', { name: 'Wartungsmodus' }))
+    expect(onSwitchMaintenance).toHaveBeenCalledExactlyOnceWith(true)
+
+    change({ siteSettings: { ...NO_KEY_AND_TEST_ROUND_OFF, maintenance: true } })
+    openArea('Übersicht')
+
+    expect(screen.getByText(/Der Wartungsmodus ist an/)).toBeInTheDocument()
+  })
+
+  it('sends an announcement and empties the field only once it was sent', async () => {
+    const user = userEvent.setup()
+    const { onSendAnnouncement, change } = renderSignedIn()
+    openArea('Server')
+    const field = screen.getByLabelText('Durchsage an alle Räume')
+    expect(screen.getByRole('button', { name: 'An 1 Raum senden' })).toBeDisabled()
+
+    await user.type(field, 'Gleich Neustart')
+    await user.click(screen.getByRole('button', { name: 'An 1 Raum senden' }))
+    expect(onSendAnnouncement).toHaveBeenCalledExactlyOnceWith('Gleich Neustart')
+    expect(field).toHaveValue('Gleich Neustart')
+
+    change({ announcedTo: 1 })
+    expect(screen.getByRole('status')).toHaveTextContent('Durchsage an 1 Raum gesendet.')
+    expect(field).toHaveValue('')
+  })
+
+  it('shows the log and asks for it only there', () => {
+    const { onShowAdminLog } = renderSignedIn({
+      adminLog: [
+        { at: new Date(2026, 10, 28, 21, 5).getTime(), actor: 'anna', text: 'Angemeldet' },
+      ],
+    })
+    expect(onShowAdminLog).not.toHaveBeenCalled()
+
+    openArea('Protokoll')
+
+    expect(onShowAdminLog).toHaveBeenCalledOnce()
+    expect(screen.getByRole('listitem')).toHaveTextContent('28.11.26, 21:05annaAngemeldet')
+  })
+
+  it('leaves a problem behind when another area is opened', () => {
+    const { onDismissProblem } = renderSignedIn({ problem: 'Das geht nicht.' })
+
+    openArea('Konten')
+
+    expect(onDismissProblem).toHaveBeenCalledOnce()
   })
 })

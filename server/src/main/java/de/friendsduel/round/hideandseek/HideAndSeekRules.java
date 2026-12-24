@@ -1,6 +1,7 @@
 package de.friendsduel.round.hideandseek;
 
 import de.friendsduel.room.Team;
+import de.friendsduel.round.walking.WorldEdge;
 import java.time.Duration;
 import java.time.Instant;
 
@@ -50,6 +51,6 @@ final class HideAndSeekRules {
     if (players <= 3) {
       return new WorldEdge(480, 34, 240, 360);
     }
-    return players <= 6 ? new WorldEdge(16, 34, 16, 360) : WorldMap.WORLD.edge();
+    return players <= 6 ? new WorldEdge(16, 34, 16, 360) : World.MAP.edge();
   }
 }

@@ -10,6 +10,7 @@ import de.friendsduel.protocol.PauseView;
 import de.friendsduel.protocol.PlayerView;
 import de.friendsduel.protocol.PlaylistEntryView;
 import de.friendsduel.protocol.RoomOverview;
+import de.friendsduel.protocol.RoomSeatView;
 import de.friendsduel.protocol.RoomSummaryView;
 import de.friendsduel.protocol.RoomView;
 import de.friendsduel.protocol.RoundEffectOccurred;
@@ -97,7 +98,7 @@ final class RoomProjection {
     boolean thinkingBots = roundTypes.thinkingBotsAvailable();
     return new GameCatalog(
         roundTypes.available().stream()
-            .filter(RoundType::offered)
+            .filter(roundTypes::isOffered)
             .map(game ->
                 new CatalogGame(
                     roundTypeView(game, roundTypes, thinkingBots), roundTypes.soloPlayOf(game)))
@@ -156,7 +157,7 @@ final class RoomProjection {
 
   private static RoundTypeView roundTypeView(
       RoundType<?, ?> roundType, RoundTypes roundTypes, boolean thinkingBots) {
-    boolean offered = roundType.offered();
+    boolean offered = roundTypes.isOffered(roundType);
     RoundTypePresentation presentation = roundType.presentation();
     return new RoundTypeView(
         roundType.id(),
@@ -168,23 +169,40 @@ final class RoomProjection {
         roundTypes.defaultSettingsOf(roundType),
         roundTypes.settingsChoicesOf(roundType),
         offered,
-        offered ? null : roundType.notOfferedReason(),
+        offered ? null : roundTypes.notOfferedReasonOf(roundType),
         roundType.botsCanPlay(),
         thinkingBots && roundType.thinkingBotsCanPlay());
   }
 
-  static RoomOverview overviewOf(Collection<Room> rooms) {
-    return new RoomOverview(rooms.stream().map(RoomProjection::summaryOf).toList());
+  static RoomOverview overviewOf(Collection<Room> rooms, @Nullable String signedInAs) {
+    return new RoomOverview(rooms.stream().map(RoomProjection::summaryOf).toList(), signedInAs);
   }
 
   private static RoomSummaryView summaryOf(Room room) {
+    Match match = room.match();
     return new RoomSummaryView(
         room.code(),
         room.phase(),
         room.players().size(),
         (int) room.players().stream().filter(Player::connected).count(),
         room.openedAt().toEpochMilli(),
-        room.lastActivityAt().toEpochMilli());
+        room.lastActivityAt().toEpochMilli(),
+        room.phase() == RoomPhase.ROUND
+            ? room.playlist().get(match.positionOf(match.roundIndex())).roundType()
+            : null,
+        match == null ? 0 : match.roundIndex() + 1,
+        room.playlist().size(),
+        room.canBePaused(),
+        room.canBeResumed(),
+        room.players().stream()
+            .map(player ->
+                new RoomSeatView(
+                    player.nickname().value(),
+                    player.team(),
+                    player.connected(),
+                    player.admin(),
+                    player.isBot()))
+            .toList());
   }
 
   static Optional<ServerMessage> effectFor(MatchEffect effect, Room room, Nickname viewer) {

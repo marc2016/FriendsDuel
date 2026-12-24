@@ -1,6 +1,6 @@
 """Writes the reviewed content packs of "Wo liegt das?" as the seed migration.
 
-    python3 scripts/germany-map/seed.py server/src/main/resources/db/migration/V52__map_place_catalog_seed.sql
+    python3 scripts/germany-map/seed.py server/src/main/resources/db/migration/V57__map_place_catalog_seed.sql
 
 Only for a migration that has not been delivered yet.
 """

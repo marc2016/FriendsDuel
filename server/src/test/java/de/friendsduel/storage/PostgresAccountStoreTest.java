@@ -47,6 +47,24 @@ class PostgresAccountStoreTest {
   }
 
   @Test
+  void theRoleSuperAdminHoldsUntilTheAccountLosesItOrIsBlockedOrGone() {
+    Account marc = account("marc_l");
+    store.addIfUsernameFree(marc);
+    assertThat(store.isSuperAdmin(marc.id())).isFalse();
+
+    store.saveStanding(marc.withStanding(true, false));
+    assertThat(store.isSuperAdmin(marc.id())).isTrue();
+    assertThat(store.withUsername("marc_l")).contains(marc.withStanding(true, false));
+
+    store.saveStanding(marc.withStanding(true, true));
+    assertThat(store.isSuperAdmin(marc.id())).isFalse();
+
+    store.saveStanding(marc.withStanding(true, false));
+    store.delete(marc.id());
+    assertThat(store.isSuperAdmin(marc.id())).isFalse();
+  }
+
+  @Test
   void theAccountOfASignInKeyComesBackByTheHashOfTheKey() {
     Account marc = account("marc_l");
     store.addIfUsernameFree(marc);
@@ -164,6 +182,8 @@ class PostgresAccountStoreTest {
         new Nickname(username),
         null,
         "$2a$10$abcdefghijklmnopqrstuuSomeHashOfThePasswordxxxxxxxxxxx",
-        Instant.parse("2026-12-06T20:00:00Z"));
+        Instant.parse("2026-12-06T20:00:00Z"),
+        false,
+        false);
   }
 }

@@ -95,6 +95,8 @@ Die Mehrheitsfragen für „Mehrheit gewinnt“ liegen ebenso in der Datenbank, 
 
 Die Schätzfragen für das „Schätzduell“ liegen in den Tabellen `estimation_packs` (Pakete mit Anzeigenamen und Reihenfolge), `estimation_questions` (eine Zeile je Frage: Paket, ob sie eingeschaltet ist, und in `content` Fragetext, richtige Zahl, Einheit, Quelle, Stand und Schwierigkeit) und `estimation_usage` (wann jede Frage zuletzt gestellt wurde und wie oft). Beim ersten Start legt der Server sie mit den 806 geprüften Fragen in 4 Paketen an; spätere Starts und Updates setzen sie nicht zurück. Abschalten geht wie beim Fragenkatalog, etwa mit `UPDATE estimation_questions SET enabled = false WHERE id = 'est-de-0001'`, und ungültige Fragen nennt das Log. Die Sicherung per `pg_dump` unten umfasst die Schätzfragen samt ihrer Nutzung.
 
+Die Karten für den „Zeitstrahl“ liegen in den Tabellen `timeline_packs` (Pakete mit Anzeigenamen und Reihenfolge), `timeline_cards` (eine Zeile je Karte: Paket, ob sie eingeschaltet ist, und in `content` Titel, Ereignis, Jahr, Satz zur Auflösung, Quelle und Bild) und `timeline_usage` (wann jede Karte zuletzt gespielt wurde und wie oft). Beim ersten Start legt der Server sie mit 600 geprüften Karten in 8 Paketen an; spätere Starts und Updates setzen sie nicht zurück. Abschalten geht wie beim Fragenkatalog, etwa mit `UPDATE timeline_cards SET enabled = false WHERE id = 'zeit-mu-0001'`, und ungültige Karten nennt das Log. Die Sicherung per `pg_dump` unten umfasst auch sie.
+
 Der Katalog von „Wer bin ich?“ besteht ebenso aus den Tabellen `whoami_packs` (Pakete mit Anzeigenamen und Reihenfolge), `whoami_terms` (eine Zeile je Begriff: Paket, ob er eingeschaltet ist, und in `content` Begriff, Kategorie, Schwierigkeit, gültige Formen und Eigenschaften) und `whoami_usage` (wann jeder Begriff zuletzt gespielt wurde und wie oft). Beim ersten Start legt der Server ihn mit 1.030 geprüften Begriffen in 5 Paketen an; spätere Starts und Updates setzen ihn nicht zurück. Begriffe lassen sich wie Fragen nur direkt in der Datenbank ändern, zum Beispiel abschalten:
 
 ```
@@ -114,6 +116,8 @@ Der Bildkatalog für den „Bildzoom“ liegt ebenso in der Datenbank, in den Ta
 Die Fragen des „Bluff-Quiz“ liegen ebenso in der Datenbank, in den Tabellen `bluff_packs` (Pakete mit Anzeigenamen und Reihenfolge), `bluff_questions` (eine Zeile je Frage: Paket, ob sie eingeschaltet ist, und in `content` Fragetext, richtige Antwort, gleichwertige Formen, Köder, Quelle und Schwierigkeit) und `bluff_usage` (wann jede Frage zuletzt gestellt wurde und wie oft). Beim ersten Start legt der Server sie mit den 432 geprüften Fragen in 4 Paketen an; spätere Starts und Updates setzen sie nicht zurück. Abschalten geht wie beim Fragenkatalog, etwa mit `UPDATE bluff_questions SET enabled = false WHERE id = 'bl-sp-0001'`, und ungültige Fragen nennt ebenso das Log. Die Sicherung per `pg_dump` unten umfasst die Bluff-Fragen samt ihrer Nutzung.
 
 Die Begriffe für „Zeichnen & Raten“ liegen ebenso in der Datenbank, in den Tabellen `drawing_packs` (Pakete mit Anzeigenamen und Reihenfolge), `drawing_terms` (eine Zeile je Begriff: Paket, ob er eingeschaltet ist, Schwierigkeit und in `content` Begriff, Varianten, die als richtig gelten, und „knapp daneben“-Tipps) und `drawing_usage` (wann jeder Begriff zuletzt gezeichnet wurde und wie oft). Beim ersten Start legt der Server sie mit 663 geprüften Begriffen in 6 Paketen an; spätere Starts und Updates setzen sie nicht zurück. Abschalten geht wie beim Fragenkatalog, etwa mit `UPDATE drawing_terms SET enabled = false WHERE id = 'draw-ti-0001'`, und ungültige Begriffe nennt ebenso das Log. Die Sicherung per `pg_dump` unten umfasst die Zeichenbegriffe samt ihrer Nutzung.
+
+Die Startsätze für die „Stille Post“ liegen ebenso in der Datenbank, in den Tabellen `whisper_packs` (Pakete mit Anzeigenamen und Reihenfolge), `whisper_sentences` (eine Zeile je Satz: Paket, ob er eingeschaltet ist, und der Satz) und `whisper_usage` (wann jeder Satz zuletzt zur Wahl stand und wie oft). Beim ersten Start legt der Server sie mit 432 geprüften Sätzen in 6 Paketen an; spätere Starts und Updates setzen sie nicht zurück. Abschalten geht wie beim Fragenkatalog, etwa mit `UPDATE whisper_sentences SET enabled = false WHERE id = 'whisper-ti-0001'`. Die Sicherung per `pg_dump` unten umfasst die Sätze samt ihrer Nutzung.
 
 Die Skalen für „Gleiche Welle“ liegen ebenso in der Datenbank, in den Tabellen `wavelength_packs` (Pakete mit Anzeigenamen und Reihenfolge), `wavelength_scales` (eine Zeile je Skala: Paket, ob sie eingeschaltet ist, und in `content` die beiden Enden und fünf Beispielhinweise von links nach rechts, die Bots benutzen) und `wavelength_usage` (wann jede Skala zuletzt gespielt wurde und wie oft). Beim ersten Start legt der Server sie mit 310 geprüften Skalen in 5 Paketen an; spätere Starts und Updates setzen eigene Änderungen nicht zurück.
 
@@ -175,7 +179,7 @@ Wird der Schlüssel entfernt, spielt eine Runde „Filmplakate“, die schon lä
 
 ### Rundentyp „Musikquiz“
 
-Das Musikquiz spielt Hörproben von [Deezer](https://www.deezer.com) und ist deshalb zunächst ausgeschaltet. Der Hauptadmin schaltet es unter `/admin` im Abschnitt „Einstellungen“ mit dem Schalter „Musikquiz“ ein und stimmt damit für seinen Betrieb den [Nutzungsbedingungen der Deezer-API](https://developers.deezer.com/guidelines) zu. Einen Schlüssel braucht es nicht. Alternativ gilt der Startwert `FRIENDSDUEL_MUSIC_QUIZ_ENABLED=true` in `.env`, solange der Hauptadmin den Schalter nie umgelegt hat.
+Das Musikquiz spielt Hörproben von [Deezer](https://www.deezer.com) und ist deshalb zunächst ausgeschaltet. Der Hauptadmin schaltet es unter `/admin` im Abschnitt „Spiele“ mit dem Schalter „Musikquiz“ ein und stimmt damit für seinen Betrieb den [Nutzungsbedingungen der Deezer-API](https://developers.deezer.com/guidelines) zu. Einen Schlüssel braucht es nicht. Alternativ gilt der Startwert `FRIENDSDUEL_MUSIC_QUIZ_ENABLED=true` in `.env`, solange der Hauptadmin den Schalter nie umgelegt hat.
 
 Die Lieder stehen in der Datenbank (Tabellen `music_packs`, `music_songs`, `music_usage`) und kommen mit jeder Sicherung mit, die Hörproben nicht: Jedes Lied kennt seine Nummer bei Deezer (`music_songs.deezer_track_id`); fehlt sie, sucht der Server beim ersten Spielen über die Suche von Deezer die Originalaufnahme und merkt sich die Nummer. Er lädt die Hörprobe (30 Sekunden MP3) und das Cover bei jeder Runde neu. Er schneidet daraus die Ausschnitte und reicht sie unter `/music-snippets/` und `/music-covers/` über `web` an die Geräte weiter; die Geräte sprechen nie selbst mit Deezer, nur der Link „Deezer“ in der Auflösung führt dorthin. Dafür verbindet sich `server` über das Netz `egress` mit `api.deezer.com` und den Servern, auf denen Deezer die Hörproben ablegt.
 
@@ -219,6 +223,7 @@ Neben den Bots mit fester Stärke (Leicht, Mittel, Schwer) kann ein Raum-Admin K
 | Schätzduell        | schätzen, ohne die Zahl zu kennen                                                                                     |
 | Mehrheit gewinnt   | sagen, was die meisten antworten                                                                                      |
 | Gleiche Welle      | Hinweise geben, den Zeiger stellen und die Seite tippen                                                               |
+| Zeitstrahl         | die Lücke für die neue Karte wählen, ohne ihr Jahr zu kennen                                                          |
 | Wo liegt das?      | sagen, wo der gesuchte Ort liegt                                                                                      |
 
 In den übrigen Spielen, in denen Bots mitspielen, folgen sie festen Regeln wie ein mittlerer (Spaßvogel, Bluffer) oder schwerer Bot (Quiz-Ass): Dort zählen Reaktion, Bewegung, Sehen oder Hören, und ein Sprachmodell braucht für jeden Zug einige Sekunden.
@@ -250,6 +255,18 @@ Der Raum-Admin trägt ihn in den Einstellungen des Raums unter „Spieler“ bei
 3. Den Schalter „KI-Bots“ einschalten. Erst dann bieten auch die Lobbys ohne eigenen Schlüssel die KI-Bots an.
 
 Der Server spricht das Modell über [Spring AI](https://docs.spring.io/spring-ai/reference/) an und baut den Zugang aus den gespeicherten Einstellungen, sobald sie sich ändern; ein Neustart ist nicht nötig. Er schickt dem Modell nur die Spielregeln, was der Bot gerade sehen darf, und die Anzeigenamen der Mitspieler, nie andere Daten. Bei „Zeichnen & Raten“ gehört dazu die Zeichnung als Bild, nach dem 1., 3., 6., 10. und so weiter Strich, beim „Bildzoom“ der gezeigte Ausschnitt in jeder vierten Zoomstufe. Filmplakate bekommt das Modell nicht: TMDB behält sich in seinen Nutzungsbedingungen den Einsatz seiner Inhalte in KI-Anwendungen vor. Jede Frage geht einmal hinaus; die Antwort bleibt im Speicher. Antwortet das Modell nicht innerhalb von 15 Sekunden, ist die Antwort leer oder berührt sie die Themen, die FriendsDuel ausspart, nimmt der Bot einen einfachen Zug ohne Modell, damit keine Runde hängt. Pro Tag (UTC) stellt der Server höchstens `friendsduel.thinking-bots.daily-requests` Anfragen, danach spielen KI-Bots bis Mitternacht ohne Modell weiter. Der Schlüssel steht wie der TMDB-Schlüssel im Klartext in der Datenbank und damit in jeder Sicherung. Die Kosten eines gehosteten Dienstes trägt, wer ihn einträgt.
+
+## Super-Admins, Wartung und Protokoll
+
+Wer sich unter `/admin` mit dem Geheimnis anmeldet, kann im Abschnitt „Konten“ einzelnen Spielerkonten die Rolle Super-Admin geben. Diese melden sich dort mit Benutzername und Passwort an und haben dieselben Rechte. So bleibt das Geheimnis bei einer Person, und das Protokoll nennt, wer was getan hat. Die Rolle endet sofort, wenn sie entzogen, das Konto gesperrt oder das Passwort geändert wird. Das eigene Konto kann niemand sperren, löschen oder herabstufen. Ohne `FRIENDSDUEL_SITE_ADMIN_SECRET` ist der Admin-Bereich auch für Super-Admins geschlossen.
+
+Vor einem Neustart oder Update:
+
+1. Unter `/admin` im Abschnitt „Server“ den Wartungsmodus einschalten. Neue Räume lassen sich dann nicht mehr öffnen; laufende Abende gehen weiter, und Mitspieler können ihnen noch beitreten.
+2. Eine Durchsage an alle Räume schicken, etwa „Um 23 Uhr startet der Server kurz neu.“ Auf Handys bleibt sie, bis jemand sie schließt, auf Fernsehern eine halbe Minute.
+3. Neu starten und den Wartungsmodus wieder ausschalten. Er übersteht den Neustart und schaltet sich nicht von selbst aus.
+
+Der Abschnitt „Protokoll“ zeigt alle Eingriffe der letzten 90 Tage mit Zeitpunkt und Benutzername, bei einer Anmeldung mit dem Geheimnis steht dort „Geheimnis“. Passwörter und Schlüssel stehen nie darin.
 
 ## Einstellungen des Betreibers
 

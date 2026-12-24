@@ -8,8 +8,8 @@ Alles auf einen Blick, mit Video: [marc2016.github.io/FriendsDuel](https://marc2
 
 ## Was FriendsDuel kann
 
-- **Vierundzwanzig Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich?, Zeichnen & Raten, Stadt, Land, Fluss, Tabu, Bluff-Quiz, Bildzoom, Reaktionsrunde, Tipp-Rennen, Heiße Kartoffel, Stapelturm, Farbfolge, Blind-Stoppuhr, Pixel-Schlangen, Versteckspiel, Alien-Alarm, Gleiche Welle, Konfetti-Bombe, Pixel-Rennen, Wo liegt das? und Turmverteidigung, dazu Filmplakate, wenn ein TMDB-Schlüssel eingerichtet ist, und das Musikquiz, wenn der Hauptadmin es einschaltet.
-- **Tausende Inhalte dabei:** 400 Umfragen, 586 Mehrheitsfragen, 806 Schätzfragen, 461 Wortpaare, 1.030 Begriffe, 663 Zeichenbegriffe, 3.369 Antworten für Stadt, Land, Fluss, 1.293 Tabu-Karten, 432 Bluff-Fragen, 558 Bilder, 310 Skalen für Gleiche Welle, 743 Orte für die Deutschlandkarte und 683 Lieder fürs Musikquiz, auf Deutsch und geprüft. Noch nie gestellte Fragen kommen zuerst dran.
+- **Achtundzwanzig Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich?, Zeichnen & Raten, Stille Post, Stadt, Land, Fluss, Tabu, Bluff-Quiz, Bildzoom, Reaktionsrunde, Tipp-Rennen, Heiße Kartoffel, Stapelturm, Farbfolge, Blind-Stoppuhr, Pixel-Schlangen, Versteckspiel, Alien-Alarm, Nacht im Museum, Gleiche Welle, Konfetti-Bombe, Pixel-Rennen, Sockenjagd, Zeitstrahl, Wo liegt das? und Turmverteidigung, dazu Filmplakate, wenn ein TMDB-Schlüssel eingerichtet ist, und das Musikquiz, wenn der Hauptadmin es einschaltet.
+- **Tausende Inhalte dabei:** 400 Umfragen, 586 Mehrheitsfragen, 806 Schätzfragen, 461 Wortpaare, 1.030 Begriffe, 663 Zeichenbegriffe, 432 Sätze für die Stille Post, 3.369 Antworten für Stadt, Land, Fluss, 1.293 Tabu-Karten, 432 Bluff-Fragen, 558 Bilder, 310 Skalen für Gleiche Welle, 600 Ereignisse für den Zeitstrahl, 743 Orte für die Deutschlandkarte und 683 Lieder fürs Musikquiz, auf Deutsch und geprüft. Noch nie gestellte Fragen kommen zuerst dran.
 - **Am Tisch oder online:** Ein Fernseher zeigt das Spiel groß, die Handys sind Buzzer und Eingabe. Oder jeder spielt an seinem eigenen Gerät.
 - **Ein Abend nach Wunsch:** Der Raum-Admin stellt eine Playlist aus Runden zusammen, jede mit eigenen Einstellungen und einem Punkte-Multiplikator von ×1 bis ×5.
 - **Ihr stimmt ab:** Auf Wunsch wählen die Spieler die Spiele selbst, per Wunschzettel, Mehrheit, verteilten Stimmen oder Lostopf. Die Playlist darf dann leer sein.
@@ -194,6 +194,22 @@ Einer zeichnet auf seinem Handy, die anderen raten: Tiere, Dinge, Essen, Berufe,
 
 ![Auflösung auf dem Fernseher: der Begriff, wer ihn erraten hat und die Punkte](docs/screenshots/tv-drawing-reveal.png)
 
+### Stille Post
+
+Aus „Ein Pinguin bestellt Pizza“ wird „Opa hat heute Geburtstag!“: Ein Satz geht reihum, mal gezeichnet, mal beschrieben, und jeder sieht nur den letzten Schritt.
+
+- Jeder sucht sich einen von drei Sätzen aus und beginnt damit eine Kette. Danach zeichnen und beschreiben alle gleichzeitig, niemand wartet.
+- Am Ende seht ihr jede Kette Schritt für Schritt, auf dem Fernseher und auf jedem Gerät.
+- Dann wählt jeder den lustigsten Schritt, aber nicht den eigenen. Stimmen aus dem anderen Team bringen Punkte, fair umgerechnet auch bei ungleich großen Teams.
+- Spielbar ab vier Spielern.
+
+![Eine Kette auf dem Fernseher: der Startsatz, die Bilder und Beschreibungen mit Pfeilen und die Stimmen](docs/screenshots/picture-whispers/tv-result.png)
+
+<p>
+  <img src="docs/screenshots/picture-whispers/phone-describe.png" alt="Ein Bild auf dem Handy, das man mit einem Satz beschreibt" width="250">
+  <img src="docs/screenshots/picture-whispers/phone-voting.png" alt="Eine Kette auf dem Handy mit Knöpfen, um den lustigsten Schritt zu wählen" width="250">
+</p>
+
 ### Stadt, Land, Fluss
 
 Ein Buchstabe wird gezogen, jeder füllt auf dem Handy seine Kategorien aus: Stadt, Land, Fluss, Tier, Beruf und viele mehr aus vier Themenpaketen.
@@ -332,6 +348,22 @@ Ein Team versteckt sich in einer großen Welt mit Wald, Dorf, Jahrmarkt und Baue
   <img src="docs/screenshots/hide-and-seek/game/phone-seeking.png" alt="Handy beim Suchen: der Lichtkegel der Taschenlampe und der Knopf Erwischt!" width="250">
 </p>
 
+### Zeitstrahl
+
+Was war zuerst da, die SMS oder Toy Story? Die Teams ordnen abwechselnd Karten mit Erfindungen, Filmen, Liedern, Sport und mehr auf einem gemeinsamen Zeitstrahl ein.
+
+- Jeder im Team wählt eine Lücke, die Mehrheit zählt. Alle sehen, wer wohin tippt.
+- Liegt ein Team falsch, darf das andere die Karte für die halben Punkte klauen.
+- Je mehr Karten liegen, desto enger wird es. In der zweiten Hälfte zählen die Punkte doppelt.
+- Die Auflösung zeigt das Jahr und einen Satz dazu, etwas zum Weitererzählen.
+
+![Zeitstrahl auf dem Fernseher: oben die neue Karte ohne Jahr, darunter der Strahl mit den Karten und den Tipps des Teams](docs/screenshots/timeline/game/tv-placing.png)
+
+<p>
+  <img src="docs/screenshots/timeline/game/phone-placing.png" alt="Handy am Zug: der Zeitstrahl als Liste, in jeder Lücke ein Knopf, unten Einloggen" width="250">
+  <img src="docs/screenshots/timeline/game/phone-reveal.png" alt="Handy bei der Auflösung: das Jahr, wer die Punkte bekommt und ein Satz zum Ereignis" width="250">
+</p>
+
 ### Alien-Alarm
 
 Ein Team verteidigt mit Lasern eine Raumstation auf einem dunklen Mond, das andere schickt von allen Seiten Aliens. Danach wird getauscht.
@@ -346,6 +378,21 @@ Ein Team verteidigt mit Lasern eine Raumstation auf einem dunklen Mond, das ande
 <p>
   <img src="docs/screenshots/alien-alarm/game/phone-defends.png" alt="Handy beim Verteidigen: das Feld, der Steuerknüppel und der Laserknopf" width="250">
   <img src="docs/screenshots/alien-alarm/game/phone-attacks.png" alt="Handy beim Angreifen: das Feld mit der eigenen Seite, die Kristalle, sechs Aliens, Turbo und Störung" width="250">
+</p>
+
+### Sockenjagd
+
+Die Waschmaschine steht offen, und alle Socken sind mit kleinen Flügeln ausgebüxt. Alle werfen gleichzeitig mit Wäscheklammern danach, 90 Sekunden lang.
+
+- Je kleiner und weiter weg die Socke, desto mehr Punkte. Goldsocken sind selten, schnell und bringen am meisten.
+- Fängt ein Team zwei gleiche Socken, ist das ein Paar und gibt 3 Punkte extra. Ein Stern zeigt, welche Socke noch fehlt.
+- Nach fünf Klammern wird kurz nachgeladen. Und lasst die schlafende Katze in Ruhe, sie kostet Punkte.
+- Am PC wird mit der Maus gezielt, am Handy mit dem Steuerknüppel oder direkt auf die Socke getippt. Bots spielen mit.
+
+![Sockenjagd auf dem Fernseher: geflügelte Socken über dem Hinterhof und die Fadenkreuze der Spieler](docs/screenshots/sock-hunt/game/tv-playing.png)
+
+<p>
+  <img src="docs/screenshots/sock-hunt/game/phone-playing.png" alt="Handy: der Hof um das eigene Fadenkreuz, Steuerknüppel, Wurfknopf und Klammern" width="250">
 </p>
 
 ### Gleiche Welle
@@ -393,6 +440,21 @@ Alle fahren gleichzeitig mit kleinen Pixelautos um die Wette, jeder steuert sein
 
 <p>
   <img src="docs/screenshots/pixel-race/game/phone-race.png" alt="Handy beim Pixel-Rennen: der eigene Platz, das Extra und die Knöpfe Links und Rechts" width="250">
+</p>
+
+### Nacht im Museum
+
+Der Museumsdirektor wettet, dass niemand an seiner Alarmanlage vorbeikommt. Ein Team schleicht durchs dunkle Museum und holt Bilder, das andere passt auf. Danach wird getauscht.
+
+- Wer schleicht, hält 3 Sekunden „Abhängen“ und trägt bis zu zwei Bilder zum Ausgang. Mit jedem Bild wird man langsamer.
+- Das andere Team dreht Kameras, schlägt Alarm und läuft als Wächter mit Taschenlampe herum. Wer eine Sekunde im Licht steht, ist erwischt.
+- Einmal je Hälfte schalten die Schleicher den Strom ab. Je mehr Bilder draußen sind, desto mehr Punkte gibt es. Bots spielen auf beiden Seiten mit.
+
+![Nacht im Museum auf dem Fernseher: sechs dunkle Säle, die Lichtkegel der Kameras und die Wächter mit Taschenlampen](docs/screenshots/museum-night/game/tv-playing.png)
+
+<p>
+  <img src="docs/screenshots/museum-night/game/phone-sneak.png" alt="Handy beim Schleichen: die eigene Figur, das rote Licht einer Kamera, Steuerknüppel, Abhängen und Strom aus" width="250">
+  <img src="docs/screenshots/museum-night/game/phone-camera.png" alt="Handy an den Kameras: das Bild der eigenen Kamera, Pfeile zum Drehen und der Alarmknopf" width="250">
 </p>
 
 ### Wo liegt das?
@@ -502,7 +564,7 @@ Am einfachsten läuft FriendsDuel mit Docker, auf jedem Rechner mit Docker und d
    ```
 3. <http://localhost:8000> öffnen, oder die Adresse des Rechners mit Port 8000. Alle Handys und der Fernseher nutzen diese eine Adresse.
 
-Unter `/admin` meldet sich der Betreiber mit seinem Geheimnis an, sieht alle Räume und Konten und richtet den TMDB-Schlüssel für Filmplakate ein. Updates, Sicherung, alle Einstellungen und weitere Einzelheiten stehen in [docs/betrieb.md](docs/betrieb.md).
+Unter `/admin` meldet sich der Betreiber mit seinem Geheimnis an, sieht alle Räume und Konten, hilft, wenn ein Abend hängt, und richtet den TMDB-Schlüssel für Filmplakate ein. Mitbetreiber bekommen mit ihrem Konto als Super-Admin denselben Zugang. Updates, Sicherung, alle Einstellungen und weitere Einzelheiten stehen in [docs/betrieb.md](docs/betrieb.md).
 
 ## Lokal ausprobieren und entwickeln
 

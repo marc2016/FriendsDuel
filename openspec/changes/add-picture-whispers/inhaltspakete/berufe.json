@@ -1,0 +1,296 @@
+{
+  "pack": "berufe",
+  "name": "Berufe",
+  "language": "de",
+  "reviewed": true,
+  "sentences": [
+    {
+      "id": "whisper-be-0001",
+      "sentence": "Ein Koch jongliert mit Eiern"
+    },
+    {
+      "id": "whisper-be-0002",
+      "sentence": "Eine Astronautin mäht den Rasen auf dem Mond"
+    },
+    {
+      "id": "whisper-be-0003",
+      "sentence": "Ein Feuerwehrmann rettet eine Katze vom Baum"
+    },
+    {
+      "id": "whisper-be-0004",
+      "sentence": "Eine Zahnärztin untersucht einen Drachen"
+    },
+    {
+      "id": "whisper-be-0005",
+      "sentence": "Ein Bäcker schläft auf dem Mehlsack"
+    },
+    {
+      "id": "whisper-be-0006",
+      "sentence": "Eine Polizistin regelt den Verkehr mit Tanzschritten"
+    },
+    {
+      "id": "whisper-be-0007",
+      "sentence": "Ein Kellner stolpert mit der Torte"
+    },
+    {
+      "id": "whisper-be-0008",
+      "sentence": "Eine Malerin streicht eine Kuh an"
+    },
+    {
+      "id": "whisper-be-0009",
+      "sentence": "Ein Friseur schneidet einem Löwen die Mähne"
+    },
+    {
+      "id": "whisper-be-0010",
+      "sentence": "Eine Pilotin winkt aus dem Flugzeug"
+    },
+    {
+      "id": "whisper-be-0011",
+      "sentence": "Ein Gärtner gießt sich selbst"
+    },
+    {
+      "id": "whisper-be-0012",
+      "sentence": "Eine Lehrerin schläft im Unterricht ein"
+    },
+    {
+      "id": "whisper-be-0013",
+      "sentence": "Ein Clown weint in der Badewanne"
+    },
+    {
+      "id": "whisper-be-0014",
+      "sentence": "Eine Detektivin sucht mit der Lupe eine Ameise"
+    },
+    {
+      "id": "whisper-be-0015",
+      "sentence": "Ein Postbote rennt vor einem kleinen Hund weg"
+    },
+    {
+      "id": "whisper-be-0016",
+      "sentence": "Eine Tierärztin verbindet eine Schlange"
+    },
+    {
+      "id": "whisper-be-0017",
+      "sentence": "Ein Taxifahrer fährt einen Elefanten"
+    },
+    {
+      "id": "whisper-be-0018",
+      "sentence": "Eine Sängerin singt, bis das Glas zerspringt"
+    },
+    {
+      "id": "whisper-be-0019",
+      "sentence": "Ein Zauberer zersägt eine Wurst"
+    },
+    {
+      "id": "whisper-be-0020",
+      "sentence": "Eine Taucherin findet eine Schatztruhe"
+    },
+    {
+      "id": "whisper-be-0021",
+      "sentence": "Ein Bauarbeiter baut ein Haus aus Käse"
+    },
+    {
+      "id": "whisper-be-0022",
+      "sentence": "Eine Königin putzt den Thron"
+    },
+    {
+      "id": "whisper-be-0023",
+      "sentence": "Ein Imker tanzt mit seinen Bienen"
+    },
+    {
+      "id": "whisper-be-0024",
+      "sentence": "Eine Busfahrerin fährt durch ein Blumenfeld"
+    },
+    {
+      "id": "whisper-be-0025",
+      "sentence": "Ein Cowboy reitet auf einem Schaf"
+    },
+    {
+      "id": "whisper-be-0026",
+      "sentence": "Eine Reporterin befragt einen Schneemann"
+    },
+    {
+      "id": "whisper-be-0027",
+      "sentence": "Ein Schornsteinfeger bleibt im Schornstein stecken"
+    },
+    {
+      "id": "whisper-be-0028",
+      "sentence": "Eine Ärztin hört einem Teddybären das Herz ab"
+    },
+    {
+      "id": "whisper-be-0029",
+      "sentence": "Ein Fischer angelt einen Stiefel"
+    },
+    {
+      "id": "whisper-be-0030",
+      "sentence": "Eine Köchin salzt das Meer"
+    },
+    {
+      "id": "whisper-be-0031",
+      "sentence": "Ein Pirat verliert seine Schatzkarte im Wind"
+    },
+    {
+      "id": "whisper-be-0032",
+      "sentence": "Eine Bäuerin melkt eine lila Kuh"
+    },
+    {
+      "id": "whisper-be-0033",
+      "sentence": "Ein Schiedsrichter zeigt sich selbst die rote Karte"
+    },
+    {
+      "id": "whisper-be-0034",
+      "sentence": "Eine Forscherin entdeckt ein Einhorn"
+    },
+    {
+      "id": "whisper-be-0035",
+      "sentence": "Ein Dirigent dirigiert einen Chor aus Katzen"
+    },
+    {
+      "id": "whisper-be-0036",
+      "sentence": "Eine Fotografin fotografiert ihren eigenen Fuß"
+    },
+    {
+      "id": "whisper-be-0037",
+      "sentence": "Ein Klempner steht bis zum Bauch im Wasser"
+    },
+    {
+      "id": "whisper-be-0038",
+      "sentence": "Eine Balletttänzerin tanzt in Gummistiefeln"
+    },
+    {
+      "id": "whisper-be-0039",
+      "sentence": "Ein Butler serviert eine einzelne Erbse"
+    },
+    {
+      "id": "whisper-be-0040",
+      "sentence": "Eine Bibliothekarin versinkt in Büchern"
+    },
+    {
+      "id": "whisper-be-0041",
+      "sentence": "Ein Bademeister trägt einen riesigen Schwimmreifen"
+    },
+    {
+      "id": "whisper-be-0042",
+      "sentence": "Eine Schneiderin näht einen Anzug für einen Wurm"
+    },
+    {
+      "id": "whisper-be-0043",
+      "sentence": "Ein Eisverkäufer friert am Nordpol"
+    },
+    {
+      "id": "whisper-be-0044",
+      "sentence": "Eine Kapitänin steuert eine Badewanne"
+    },
+    {
+      "id": "whisper-be-0045",
+      "sentence": "Ein Müllmann findet einen goldenen Schuh"
+    },
+    {
+      "id": "whisper-be-0046",
+      "sentence": "Eine Architektin baut einen schiefen Turm"
+    },
+    {
+      "id": "whisper-be-0047",
+      "sentence": "Ein Hausmeister fegt Blätter gegen den Wind"
+    },
+    {
+      "id": "whisper-be-0048",
+      "sentence": "Eine Erfinderin baut eine Maschine für Pfannkuchen"
+    },
+    {
+      "id": "whisper-be-0049",
+      "sentence": "Ein Optiker setzt einem Maulwurf eine Brille auf"
+    },
+    {
+      "id": "whisper-be-0050",
+      "sentence": "Eine Verkäuferin packt ein Fahrrad als Geschenk ein"
+    },
+    {
+      "id": "whisper-be-0051",
+      "sentence": "Ein Schäfer schläft beim Schafezählen ein"
+    },
+    {
+      "id": "whisper-be-0052",
+      "sentence": "Eine Rennfahrerin fährt auf einem Rasenmäher"
+    },
+    {
+      "id": "whisper-be-0053",
+      "sentence": "Ein Bergsteiger klettert auf eine Leiter"
+    },
+    {
+      "id": "whisper-be-0054",
+      "sentence": "Eine Wahrsagerin schaut in eine Schneekugel"
+    },
+    {
+      "id": "whisper-be-0055",
+      "sentence": "Ein Trainer feuert eine Schildkröte an"
+    },
+    {
+      "id": "whisper-be-0056",
+      "sentence": "Eine Geigerin spielt für tanzende Schlangen"
+    },
+    {
+      "id": "whisper-be-0057",
+      "sentence": "Ein Tischler sitzt auf einem Stuhl mit drei Beinen"
+    },
+    {
+      "id": "whisper-be-0058",
+      "sentence": "Eine Skifahrerin fährt eine Düne hinunter"
+    },
+    {
+      "id": "whisper-be-0059",
+      "sentence": "Ein Winzer badet in Weintrauben"
+    },
+    {
+      "id": "whisper-be-0060",
+      "sentence": "Eine Handwerkerin hämmert einen krummen Nagel"
+    },
+    {
+      "id": "whisper-be-0061",
+      "sentence": "Ein Kameramann filmt eine schlafende Katze"
+    },
+    {
+      "id": "whisper-be-0062",
+      "sentence": "Eine Stewardess schiebt den Wagen durch die Wolken"
+    },
+    {
+      "id": "whisper-be-0063",
+      "sentence": "Ein Gewichtheber hebt eine Feder"
+    },
+    {
+      "id": "whisper-be-0064",
+      "sentence": "Eine Matrosin schrubbt einen Wal"
+    },
+    {
+      "id": "whisper-be-0065",
+      "sentence": "Ein Konditor baut eine Torte bis zur Decke"
+    },
+    {
+      "id": "whisper-be-0066",
+      "sentence": "Eine Akrobatin balanciert auf einem Bleistift"
+    },
+    {
+      "id": "whisper-be-0067",
+      "sentence": "Ein Förster umarmt einen Baum"
+    },
+    {
+      "id": "whisper-be-0068",
+      "sentence": "Eine Tauchlehrerin unterrichtet einen Hund"
+    },
+    {
+      "id": "whisper-be-0069",
+      "sentence": "Ein Straßenmusiker spielt für Tauben"
+    },
+    {
+      "id": "whisper-be-0070",
+      "sentence": "Eine Mechanikerin repariert ein Raumschiff"
+    },
+    {
+      "id": "whisper-be-0071",
+      "sentence": "Ein Nachtwächter hat Angst im Dunkeln"
+    },
+    {
+      "id": "whisper-be-0072",
+      "sentence": "Eine Chemikerin mischt eine blubbernde Limo"
+    }
+  ]
+}

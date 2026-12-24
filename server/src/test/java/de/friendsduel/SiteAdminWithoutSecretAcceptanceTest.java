@@ -2,6 +2,7 @@ package de.friendsduel;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -33,6 +34,18 @@ class SiteAdminWithoutSecretAcceptanceTest {
       anna.nextView();
       visitor.expectNoFurtherMessage();
       assertThat(reply.toString()).doesNotContain(code);
+    }
+  }
+
+  @Test
+  void withoutASecretTheAdminAreaIsClosedToAccountsToo() throws Exception {
+    try (var anna = BrowserConnection.open(port)) {
+      anna.register("anna", "geheim12");
+
+      JsonNode reply = anna.signInAsSuperAdmin("anna", "geheim12");
+
+      assertThat(reply.get("message").asString())
+          .isEqualTo("Der Admin-Bereich ist nicht eingerichtet.");
     }
   }
 }

@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event'
 import type {
   AccountSummaryView,
   ProfileView,
+  RoomOverview,
   RoomSummaryView,
   RoomView,
 } from '@/generated/messages'
@@ -127,6 +128,12 @@ const ROOM_K7PQM: RoomSummaryView = {
   connectedPlayers: 2,
   openedAt: SERVER_TIME,
   lastActivityAt: SERVER_TIME,
+  game: null,
+  round: 0,
+  rounds: 0,
+  canBePaused: false,
+  canBeResumed: false,
+  seats: [],
 }
 
 const ROUND_OF_ANNA_AND_BEN: RoomView = {
@@ -268,6 +275,8 @@ const MARC_L: AccountSummaryView = {
   nickname: 'Marc',
   registeredAt: SERVER_TIME,
   evenings: 3,
+  superAdmin: false,
+  blocked: false,
 }
 
 const PROFILE_OF_MARC: ProfileView = {
@@ -296,6 +305,10 @@ function showProfileOfMarc() {
     }),
   )
   act(() => FakeWebSocket.latest.receive(PROFILE_OF_MARC))
+}
+
+function openArea(name: string) {
+  fireEvent.click(screen.getByRole('button', { name }))
 }
 
 describe('App', () => {
@@ -1598,9 +1611,7 @@ describe('App', () => {
 
     act(() => FakeWebSocket.latest.receive({ type: 'removedFromRoom' }))
 
-    expect(screen.getByRole('status')).toHaveTextContent(
-      'Der Raum-Admin hat dich aus dem Raum entfernt.',
-    )
+    expect(screen.getByRole('status')).toHaveTextContent('Du wurdest aus dem Raum entfernt.')
     expect(screen.getByRole('button', { name: 'Raum eröffnen' })).toBeInTheDocument()
     firstVisit.unmount()
     render(<App />)
@@ -2149,7 +2160,9 @@ describe('App', () => {
     expect(FakeWebSocket.latest.sent).toEqual([
       { type: 'signInAsSiteAdmin', secret: 'Sesam öffne dich' },
     ])
-    act(() => FakeWebSocket.latest.receive({ type: 'roomOverview', rooms: [ROOM_K7PQM] }))
+    act(() =>
+      FakeWebSocket.latest.receive({ type: 'roomOverview', signedInAs: null, rooms: [ROOM_K7PQM] }),
+    )
 
     expect(screen.getByRole('heading', { name: 'Räume' })).toBeInTheDocument()
     expect(screen.getByRole('region', { name: 'Raum K7PQM' })).toBeInTheDocument()
@@ -2175,11 +2188,14 @@ describe('App', () => {
   it('shows a room opened meanwhile in the overview of the admin area without loading the page again', () => {
     window.history.replaceState(null, '', '/admin')
     render(<App />)
-    act(() => FakeWebSocket.latest.receive({ type: 'roomOverview', rooms: [ROOM_K7PQM] }))
+    act(() =>
+      FakeWebSocket.latest.receive({ type: 'roomOverview', signedInAs: null, rooms: [ROOM_K7PQM] }),
+    )
 
     act(() =>
       FakeWebSocket.latest.receive({
         type: 'roomOverview',
+        signedInAs: null,
         rooms: [ROOM_K7PQM, { ...ROOM_K7PQM, code: 'ZX3RT' }],
       }),
     )
@@ -2187,17 +2203,131 @@ describe('App', () => {
     expect(screen.getByRole('region', { name: 'Raum ZX3RT' })).toBeInTheDocument()
   })
 
+  it('signs in again with the account of the super admin after a lost connection', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true })
+    try {
+      const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
+      window.history.replaceState(null, '', '/admin')
+      render(<App />)
+      await user.type(screen.getByLabelText('Benutzername'), 'anna')
+      await user.type(screen.getByLabelText('Passwort'), 'geheim12')
+      await user.click(screen.getByRole('button', { name: 'Mit Konto anmelden' }))
+      const signIn = { type: 'signInAsSuperAdmin', username: 'anna', password: 'geheim12' }
+      expect(FakeWebSocket.latest.sent).toEqual([signIn])
+      act(() =>
+        FakeWebSocket.latest.receive({ type: 'roomOverview', signedInAs: 'anna', rooms: [] }),
+      )
+      expect(screen.getByText('Angemeldet als anna')).toBeInTheDocument()
+
+      act(() => FakeWebSocket.latest.close())
+      act(() => void vi.advanceTimersByTime(5_000))
+      act(() => FakeWebSocket.latest.open())
+
+      expect(FakeWebSocket.latest.sent).toContainEqual(signIn)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('leads back to the sign-in once the access to the admin area ends and shows no late overview', () => {
+    window.history.replaceState(null, '', '/admin')
+    render(<App />)
+    const overview: RoomOverview = {
+      type: 'roomOverview',
+      signedInAs: 'anna',
+      rooms: [ROOM_K7PQM],
+    }
+    act(() => FakeWebSocket.latest.receive(overview))
+
+    act(() => FakeWebSocket.latest.receive({ type: 'siteAdminSignedOut' }))
+    act(() => FakeWebSocket.latest.receive(overview))
+
+    expect(screen.getByLabelText('Geheimnis')).toBeInTheDocument()
+    expect(screen.getByRole('alert')).toHaveTextContent(
+      'Dein Zugang zum Admin-Bereich ist beendet.',
+    )
+    expect(screen.queryByRole('region', { name: 'Raum K7PQM' })).not.toBeInTheDocument()
+  })
+
+  it('signs out of the admin area without a warning', async () => {
+    const user = userEvent.setup()
+    window.history.replaceState(null, '', '/admin')
+    render(<App />)
+    act(() => FakeWebSocket.latest.receive({ type: 'roomOverview', signedInAs: null, rooms: [] }))
+
+    await user.click(screen.getByRole('button', { name: 'Abmelden' }))
+    expect(FakeWebSocket.latest.sent).toContainEqual({ type: 'signOutAsSiteAdmin' })
+    act(() => FakeWebSocket.latest.receive({ type: 'siteAdminSignedOut' }))
+
+    expect(screen.getByLabelText('Geheimnis')).toBeInTheDocument()
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+  })
+
+  it('keeps an announcement on the phone until it is closed, but lets a notice about help go by itself', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true })
+    try {
+      const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
+      render(<App />)
+      act(() => FakeWebSocket.latest.receive(LOBBY_OF_ANNA_AND_BEN))
+      const receive = (text: string, announcement: boolean) =>
+        act(() => FakeWebSocket.latest.receive({ type: 'noticeFromSiteAdmin', text, announcement }))
+
+      receive('Der Super-Admin hat Ben zum Raum-Admin gemacht.', false)
+      expect(screen.getByRole('status', { name: 'Hinweis' })).toHaveTextContent(
+        'Ben zum Raum-Admin',
+      )
+      act(() => void vi.advanceTimersByTime(8_000))
+      expect(screen.queryByRole('status', { name: 'Hinweis' })).not.toBeInTheDocument()
+
+      receive('Um 23 Uhr startet der Server kurz neu.', true)
+      act(() => void vi.advanceTimersByTime(60_000))
+      const announcement = screen.getByRole('status', { name: 'Durchsage' })
+      expect(announcement).toHaveTextContent('Um 23 Uhr startet der Server kurz neu.')
+      await user.click(within(announcement).getByRole('button', { name: 'Schließen' }))
+      expect(announcement).not.toBeInTheDocument()
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('hides an announcement on the spectator view after half a minute', () => {
+    vi.useFakeTimers()
+    try {
+      window.history.replaceState(null, '', '/r/K7PQM/zuschauen')
+      render(<App />)
+      act(() => FakeWebSocket.latest.receive(LOBBY_OF_ANNA_AND_BEN))
+      act(() =>
+        FakeWebSocket.latest.receive({
+          type: 'noticeFromSiteAdmin',
+          text: 'Gleich Neustart',
+          announcement: true,
+        }),
+      )
+      const announcement = screen.getByRole('status', { name: 'Durchsage' })
+      expect(within(announcement).queryByRole('button')).not.toBeInTheDocument()
+      act(() => void vi.advanceTimersByTime(29_000))
+      expect(announcement).toBeInTheDocument()
+      act(() => void vi.advanceTimersByTime(1_000))
+      expect(announcement).not.toBeInTheDocument()
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
   it('asks the server to close a room once the site admin confirms it in the admin area', async () => {
     const user = userEvent.setup()
     window.history.replaceState(null, '', '/admin')
     render(<App />)
-    act(() => FakeWebSocket.latest.receive({ type: 'roomOverview', rooms: [ROOM_K7PQM] }))
+    act(() =>
+      FakeWebSocket.latest.receive({ type: 'roomOverview', signedInAs: null, rooms: [ROOM_K7PQM] }),
+    )
     const room = screen.getByRole('region', { name: 'Raum K7PQM' })
 
     await user.click(within(room).getByRole('button', { name: 'Schließen' }))
     await user.click(within(room).getByRole('button', { name: 'Ja, schließen' }))
 
     expect(FakeWebSocket.latest.sent).toEqual([
+      { type: 'showServerStatus' },
       { type: 'showAccounts' },
       { type: 'showSiteSettings' },
       { type: 'closeRoom', code: 'K7PQM' },
@@ -2207,8 +2337,10 @@ describe('App', () => {
   it('asks the server for the accounts once signed in as site admin and shows them in the admin area', () => {
     window.history.replaceState(null, '', '/admin')
     render(<App />)
-    act(() => FakeWebSocket.latest.receive({ type: 'roomOverview', rooms: [] }))
+    act(() => FakeWebSocket.latest.receive({ type: 'roomOverview', signedInAs: null, rooms: [] }))
+    openArea('Konten')
     expect(FakeWebSocket.latest.sent).toEqual([
+      { type: 'showServerStatus' },
       { type: 'showAccounts' },
       { type: 'showSiteSettings' },
     ])
@@ -2222,7 +2354,8 @@ describe('App', () => {
     const user = userEvent.setup()
     window.history.replaceState(null, '', '/admin')
     render(<App />)
-    act(() => FakeWebSocket.latest.receive({ type: 'roomOverview', rooms: [] }))
+    act(() => FakeWebSocket.latest.receive({ type: 'roomOverview', signedInAs: null, rooms: [] }))
+    openArea('Spiele')
     expect(FakeWebSocket.latest.sent).toContainEqual({ type: 'showSiteSettings' })
     act(() =>
       FakeWebSocket.latest.receive({
@@ -2234,6 +2367,8 @@ describe('App', () => {
         languageModelName: null,
         languageModelKeySet: false,
         thinkingBotsEnabled: false,
+        maintenance: false,
+        games: [],
       }),
     )
 
@@ -2249,6 +2384,8 @@ describe('App', () => {
         languageModelName: null,
         languageModelKeySet: false,
         thinkingBotsEnabled: false,
+        maintenance: false,
+        games: [],
       }),
     )
 
@@ -2259,7 +2396,8 @@ describe('App', () => {
     const user = userEvent.setup()
     window.history.replaceState(null, '', '/admin')
     render(<App />)
-    act(() => FakeWebSocket.latest.receive({ type: 'roomOverview', rooms: [] }))
+    act(() => FakeWebSocket.latest.receive({ type: 'roomOverview', signedInAs: null, rooms: [] }))
+    openArea('Einstellungen')
     act(() =>
       FakeWebSocket.latest.receive({
         type: 'siteSettingsView',
@@ -2270,6 +2408,8 @@ describe('App', () => {
         languageModelName: null,
         languageModelKeySet: false,
         thinkingBotsEnabled: false,
+        maintenance: false,
+        games: [],
       }),
     )
 
@@ -2289,6 +2429,8 @@ describe('App', () => {
         languageModelName: null,
         languageModelKeySet: false,
         thinkingBotsEnabled: false,
+        maintenance: false,
+        games: [],
       }),
     )
     expect(screen.getByRole('region', { name: 'Einstellungen' })).toHaveTextContent(
@@ -2304,7 +2446,8 @@ describe('App', () => {
     const user = userEvent.setup()
     window.history.replaceState(null, '', '/admin')
     render(<App />)
-    act(() => FakeWebSocket.latest.receive({ type: 'roomOverview', rooms: [] }))
+    act(() => FakeWebSocket.latest.receive({ type: 'roomOverview', signedInAs: null, rooms: [] }))
+    openArea('Konten')
     act(() => FakeWebSocket.latest.receive({ type: 'accountOverview', accounts: [MARC_L] }))
     const account = screen.getByRole('region', { name: 'Konto marc_l' })
     await user.click(within(account).getByRole('button', { name: 'Passwort zurücksetzen' }))
@@ -2327,7 +2470,8 @@ describe('App', () => {
     const user = userEvent.setup()
     window.history.replaceState(null, '', '/admin')
     render(<App />)
-    act(() => FakeWebSocket.latest.receive({ type: 'roomOverview', rooms: [] }))
+    act(() => FakeWebSocket.latest.receive({ type: 'roomOverview', signedInAs: null, rooms: [] }))
+    openArea('Konten')
     act(() => FakeWebSocket.latest.receive({ type: 'accountOverview', accounts: [MARC_L] }))
     const account = screen.getByRole('region', { name: 'Konto marc_l' })
     await user.click(within(account).getByRole('button', { name: 'Löschen' }))
@@ -2344,7 +2488,8 @@ describe('App', () => {
     const user = userEvent.setup()
     window.history.replaceState(null, '', '/admin')
     render(<App />)
-    act(() => FakeWebSocket.latest.receive({ type: 'roomOverview', rooms: [] }))
+    act(() => FakeWebSocket.latest.receive({ type: 'roomOverview', signedInAs: null, rooms: [] }))
+    openArea('Konten')
     act(() => FakeWebSocket.latest.receive({ type: 'accountOverview', accounts: [MARC_L] }))
     const account = screen.getByRole('region', { name: 'Konto marc_l' })
     await user.click(within(account).getByRole('button', { name: 'Passwort zurücksetzen' }))
@@ -2365,7 +2510,8 @@ describe('App', () => {
     const user = userEvent.setup()
     window.history.replaceState(null, '', '/admin')
     render(<App />)
-    act(() => FakeWebSocket.latest.receive({ type: 'roomOverview', rooms: [] }))
+    act(() => FakeWebSocket.latest.receive({ type: 'roomOverview', signedInAs: null, rooms: [] }))
+    openArea('Konten')
     act(() => FakeWebSocket.latest.receive({ type: 'accountOverview', accounts: [MARC_L] }))
     const account = screen.getByRole('region', { name: 'Konto marc_l' })
     await user.click(within(account).getByRole('button', { name: 'Passwort zurücksetzen' }))
@@ -2387,7 +2533,8 @@ describe('App', () => {
     const user = userEvent.setup()
     window.history.replaceState(null, '', '/admin')
     render(<App />)
-    act(() => FakeWebSocket.latest.receive({ type: 'roomOverview', rooms: [] }))
+    act(() => FakeWebSocket.latest.receive({ type: 'roomOverview', signedInAs: null, rooms: [] }))
+    openArea('Konten')
     act(() => FakeWebSocket.latest.receive({ type: 'accountOverview', accounts: [MARC_L] }))
     const account = screen.getByRole('region', { name: 'Konto marc_l' })
     await user.click(within(account).getByRole('button', { name: 'Passwort zurücksetzen' }))
@@ -2399,7 +2546,9 @@ describe('App', () => {
       }),
     )
 
-    act(() => FakeWebSocket.latest.receive({ type: 'roomOverview', rooms: [ROOM_K7PQM] }))
+    act(() =>
+      FakeWebSocket.latest.receive({ type: 'roomOverview', signedInAs: null, rooms: [ROOM_K7PQM] }),
+    )
 
     expect(within(account).getByRole('alert')).toHaveTextContent(
       'Das Passwort muss mindestens 8 Zeichen lang sein.',
@@ -2410,7 +2559,9 @@ describe('App', () => {
     const user = userEvent.setup()
     window.history.replaceState(null, '', '/admin')
     render(<App />)
-    act(() => FakeWebSocket.latest.receive({ type: 'roomOverview', rooms: [ROOM_K7PQM] }))
+    act(() =>
+      FakeWebSocket.latest.receive({ type: 'roomOverview', signedInAs: null, rooms: [ROOM_K7PQM] }),
+    )
     act(() => FakeWebSocket.latest.fail())
     const room = screen.getByRole('region', { name: 'Raum K7PQM' })
     await user.click(within(room).getByRole('button', { name: 'Schließen' }))
@@ -2434,7 +2585,9 @@ describe('App', () => {
     render(<App />)
     await user.type(screen.getByLabelText('Geheimnis'), 'Sesam öffne dich')
     await user.click(screen.getByRole('button', { name: 'Anmelden' }))
-    act(() => FakeWebSocket.latest.receive({ type: 'roomOverview', rooms: [ROOM_K7PQM] }))
+    act(() =>
+      FakeWebSocket.latest.receive({ type: 'roomOverview', signedInAs: null, rooms: [ROOM_K7PQM] }),
+    )
     vi.useFakeTimers()
     try {
       const lostConnection = FakeWebSocket.latest
@@ -2458,7 +2611,8 @@ describe('App', () => {
     render(<App />)
     await user.type(screen.getByLabelText('Geheimnis'), 'Sesam öffne dich')
     await user.click(screen.getByRole('button', { name: 'Anmelden' }))
-    act(() => FakeWebSocket.latest.receive({ type: 'roomOverview', rooms: [] }))
+    act(() => FakeWebSocket.latest.receive({ type: 'roomOverview', signedInAs: null, rooms: [] }))
+    openArea('Einstellungen')
     act(() =>
       FakeWebSocket.latest.receive({
         type: 'siteSettingsView',
@@ -2469,6 +2623,8 @@ describe('App', () => {
         languageModelName: null,
         languageModelKeySet: false,
         thinkingBotsEnabled: false,
+        maintenance: false,
+        games: [],
       }),
     )
     await user.type(screen.getByLabelText('TMDB-API-Schlüssel'), '0123456789abcdef')
@@ -2479,7 +2635,7 @@ describe('App', () => {
       act(() => vi.advanceTimersByTime(RECONNECT_DELAY_MILLIS))
       act(() => FakeWebSocket.latest.open())
 
-      act(() => FakeWebSocket.latest.receive({ type: 'roomOverview', rooms: [] }))
+      act(() => FakeWebSocket.latest.receive({ type: 'roomOverview', signedInAs: null, rooms: [] }))
 
       expect(FakeWebSocket.latest.sent).toContainEqual({ type: 'showSiteSettings' })
       expect(screen.getByRole('button', { name: 'Speichern' })).toBeEnabled()
@@ -2494,7 +2650,8 @@ describe('App', () => {
     render(<App />)
     await user.type(screen.getByLabelText('Geheimnis'), 'Sesam öffne dich')
     await user.click(screen.getByRole('button', { name: 'Anmelden' }))
-    act(() => FakeWebSocket.latest.receive({ type: 'roomOverview', rooms: [] }))
+    act(() => FakeWebSocket.latest.receive({ type: 'roomOverview', signedInAs: null, rooms: [] }))
+    openArea('Konten')
     act(() => FakeWebSocket.latest.receive({ type: 'accountOverview', accounts: [MARC_L] }))
     act(() => FakeWebSocket.latest.fail())
     const account = screen.getByRole('region', { name: 'Konto marc_l' })
@@ -2505,7 +2662,7 @@ describe('App', () => {
     try {
       act(() => vi.advanceTimersByTime(RECONNECT_DELAY_MILLIS))
       act(() => FakeWebSocket.latest.open())
-      act(() => FakeWebSocket.latest.receive({ type: 'roomOverview', rooms: [] }))
+      act(() => FakeWebSocket.latest.receive({ type: 'roomOverview', signedInAs: null, rooms: [] }))
 
       act(() => FakeWebSocket.latest.receive({ type: 'accountOverview', accounts: [MARC_L] }))
 
@@ -2521,7 +2678,8 @@ describe('App', () => {
     render(<App />)
     await user.type(screen.getByLabelText('Geheimnis'), 'Sesam öffne dich')
     await user.click(screen.getByRole('button', { name: 'Anmelden' }))
-    act(() => FakeWebSocket.latest.receive({ type: 'roomOverview', rooms: [] }))
+    act(() => FakeWebSocket.latest.receive({ type: 'roomOverview', signedInAs: null, rooms: [] }))
+    openArea('Konten')
     act(() => FakeWebSocket.latest.receive({ type: 'accountOverview', accounts: [MARC_L] }))
     const account = screen.getByRole('region', { name: 'Konto marc_l' })
     await user.click(within(account).getByRole('button', { name: 'Löschen' }))
@@ -2531,7 +2689,7 @@ describe('App', () => {
       act(() => FakeWebSocket.latest.fail())
       act(() => vi.advanceTimersByTime(RECONNECT_DELAY_MILLIS))
       act(() => FakeWebSocket.latest.open())
-      act(() => FakeWebSocket.latest.receive({ type: 'roomOverview', rooms: [] }))
+      act(() => FakeWebSocket.latest.receive({ type: 'roomOverview', signedInAs: null, rooms: [] }))
 
       act(() => FakeWebSocket.latest.receive({ type: 'accountOverview', accounts: [MARC_L] }))
 
@@ -2547,7 +2705,9 @@ describe('App', () => {
     render(<App />)
     await user.type(screen.getByLabelText('Geheimnis'), 'Sesam öffne dich')
     await user.click(screen.getByRole('button', { name: 'Anmelden' }))
-    act(() => FakeWebSocket.latest.receive({ type: 'roomOverview', rooms: [ROOM_K7PQM] }))
+    act(() =>
+      FakeWebSocket.latest.receive({ type: 'roomOverview', signedInAs: null, rooms: [ROOM_K7PQM] }),
+    )
     vi.useFakeTimers()
     try {
       act(() => FakeWebSocket.latest.fail())
@@ -2557,7 +2717,13 @@ describe('App', () => {
       )
       act(() => vi.advanceTimersByTime(RECONNECT_DELAY_MILLIS))
       act(() => FakeWebSocket.latest.open())
-      act(() => FakeWebSocket.latest.receive({ type: 'roomOverview', rooms: [ROOM_K7PQM] }))
+      act(() =>
+        FakeWebSocket.latest.receive({
+          type: 'roomOverview',
+          signedInAs: null,
+          rooms: [ROOM_K7PQM],
+        }),
+      )
       expect(screen.queryByTestId('round-start-band')).not.toBeInTheDocument()
     } finally {
       vi.useRealTimers()
@@ -2570,7 +2736,9 @@ describe('App', () => {
     render(<App />)
     await user.type(screen.getByLabelText('Geheimnis'), 'Sesam öffne dich')
     await user.click(screen.getByRole('button', { name: 'Anmelden' }))
-    act(() => FakeWebSocket.latest.receive({ type: 'roomOverview', rooms: [ROOM_K7PQM] }))
+    act(() =>
+      FakeWebSocket.latest.receive({ type: 'roomOverview', signedInAs: null, rooms: [ROOM_K7PQM] }),
+    )
     vi.useFakeTimers()
     try {
       act(() => FakeWebSocket.latest.fail())

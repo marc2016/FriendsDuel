@@ -19,7 +19,7 @@ import tools.jackson.databind.json.JsonMapper;
 class PostgresAccountStore implements AccountStore {
 
   private static final String ACCOUNT_COLUMNS =
-      "id, username, nickname, avatar::text, password_hash, registered_at";
+      "id, username, nickname, avatar::text, password_hash, registered_at, super_admin, blocked";
   private static final String SELECT_ACCOUNTS = "SELECT " + ACCOUNT_COLUMNS + " FROM accounts ";
 
   private final JdbcClient jdbc;
@@ -86,6 +86,27 @@ class PostgresAccountStore implements AccountStore {
   }
 
   @Override
+  public void saveStanding(Account account) {
+    jdbc.sql("UPDATE accounts SET super_admin = ?, blocked = ? WHERE id = ?")
+        .params(account.superAdmin(), account.blocked(), account.id())
+        .update();
+  }
+
+  @Override
+  public boolean isSuperAdmin(UUID accountId) {
+    return jdbc.sql(
+            "SELECT EXISTS (SELECT 1 FROM accounts WHERE id = ? AND super_admin AND NOT blocked)")
+        .param(accountId)
+        .query(Boolean.class)
+        .single();
+  }
+
+  @Override
+  public int count() {
+    return jdbc.sql("SELECT count(*) FROM accounts").query(Integer.class).single();
+  }
+
+  @Override
   public void delete(UUID accountId) {
     jdbc.sql("DELETE FROM accounts WHERE id = ?").param(accountId).update();
   }
@@ -140,6 +161,8 @@ class PostgresAccountStore implements AccountStore {
         new Nickname(row.getString("nickname")),
         avatar == null ? null : json.readValue(avatar, Avatar.class),
         row.getString("password_hash"),
-        row.getTimestamp("registered_at").toInstant());
+        row.getTimestamp("registered_at").toInstant(),
+        row.getBoolean("super_admin"),
+        row.getBoolean("blocked"));
   }
 }

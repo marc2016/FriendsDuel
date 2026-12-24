@@ -10,12 +10,13 @@ import { fieldSize } from '@/rounds/fieldSize'
 import { Stick } from '@/rounds/moving/Stick'
 import type { PhoneViewProps } from '@/rounds/roundTypes'
 import { AlarmField } from './AlarmField'
-import { StillPicture } from './AlienPicture'
+import { StillPicture } from '@/rounds/moving/StillPicture'
 import { MOST_CRYSTALS, POWERS, SENDABLE, TEAM_NAMES } from './alienAlarmText'
 import type { AlarmWatch } from './game/AlarmWatch'
 import type { Point } from './game/field'
 import { StationResults } from './StationResults'
-import { useAlarmWatch, useWatched } from './useAlarmWatch'
+import { useWatched } from '@/rounds/moving/useWatched'
+import { useAlarmWatch } from './useAlarmWatch'
 
 /**
  * The own view of a player: the whole field and the controls. Online it carries the whole game; on

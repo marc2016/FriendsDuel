@@ -21,6 +21,7 @@ export const GAMES = [
   ['pixelSnakes', 'Pixel-Schlangen', 'Alle auf einem Feld, das Handy wird zum Steuerkreuz.'],
   ['hideAndSeek', 'Versteckspiel', 'Als Fass verkleidet im Dunkeln stehen und hoffen, dass die Taschenlampe weiterzieht.'],
   ['alienAlarm', 'Alien-Alarm', 'Mit Lasern die Station halten, während von allen Seiten Aliens kommen.'],
+  ['sockHunt', 'Sockenjagd', 'Geflügelte Socken mit Wäscheklammern einfangen, am besten gleich als Paar.'],
   ['sameWavelength', 'Gleiche Welle', 'Wie peinlich sind Socken in Sandalen? Ein Hinweis, ein Zeiger und viel Streit.'],
   ['confettiBomb', 'Konfetti-Bombe', 'Einer sieht die Bombe, die anderen haben die Anleitung. Redet, bevor es Konfetti regnet.'],
   ['pixelRace', 'Pixel-Rennen', 'Das Handy ist das Lenkrad. Ein Rennen mit Öl, Bananenschalen und Turbo.'],

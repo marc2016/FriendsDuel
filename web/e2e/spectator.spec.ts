@@ -32,6 +32,7 @@ import {
   expectNoHorizontalScrolling,
   expectTextContrastOfAtLeast4_5,
   overlap,
+  settled,
 } from './helpers'
 
 test.afterEach(closeOpenDevices)
@@ -703,6 +704,8 @@ test('the request to switch the sound on and the speaker switch cover nothing of
 
   for (const page of [screen, phoneScreen]) {
     await expect(page.getByText('Runde 1 von 1', { exact: true })).toBeVisible()
+    // The camera still moves closer when the round appears, so the positions are not final yet.
+    await settled(page)
     // The phone page scrolls: the band and the switch stay at the bottom of the screen, and the
     // page keeps room below the round for them, so nothing lies under them at either end.
     for (const scrolled of ['oben', 'unten']) {

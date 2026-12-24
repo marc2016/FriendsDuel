@@ -12,6 +12,7 @@ import { usePlayerEntered } from '@/connection/entrances'
 import type { Avatar, PlayerView, Team, TeamScoreView, TeamView } from '@/generated/messages'
 import { TEAM_COLOURS } from '@/lib/teamColours'
 import { cn } from '@/lib/utils'
+import type { FigureNote, FigureNotes } from '@/rounds/roundTypes'
 
 const BOB_STEP_SECONDS = 0.7
 
@@ -102,6 +103,10 @@ type TeamPodiumProps = {
   outcome?: EveningOutcome
   /** Whether each player is done; a lamp beside the figure says so. */
   finished?: Record<string, boolean>
+  /** What stands above the heads, and who has dropped out. */
+  notes?: FigureNotes
+  /** Two rows from three players on, so that the figures beside a tall wall are larger. */
+  stacked?: boolean
   /** Places at the desk that wait for a player, shown as silhouettes. */
   freeSeats?: number
 }
@@ -114,9 +119,12 @@ export function TeamPodium({
   score,
   outcome,
   finished,
+  notes,
+  stacked = false,
   freeSeats = 0,
 }: TeamPodiumProps) {
   const seats = team.players.length + freeSeats
+  const inTwoRows = Math.min(Math.max(Math.ceil(seats / 2), SIZES[size].least), SIZES[size].most)
   const desk = (
     <div
       data-testid="podium-desk"
@@ -141,11 +149,12 @@ export function TeamPodium({
       {/* The seats of a row stretch to the tallest one and start with the figure, so the names of a
           row stand on one line, and badges below a name never lift it above its neighbours. */}
       <ul
+        data-stacked={stacked || undefined}
         className="flex flex-wrap items-stretch justify-center gap-y-1"
         style={
           {
-            '--figures-per-row': figuresPerRow(seats, size),
-            '--text-per-row': textPerRow(seats, size),
+            '--figures-per-row': stacked ? inTwoRows : figuresPerRow(seats, size),
+            '--text-per-row': stacked ? inTwoRows : textPerRow(seats, size),
           } as CSSProperties
         }
       >
@@ -160,6 +169,7 @@ export function TeamPodium({
             outcome={outcome}
             withLamp={WITH_LAMPS.includes(size)}
             done={finished?.[player.nickname]}
+            note={notes && (notes[player.nickname] ?? {})}
             walksIn={size === 'desk'}
           />
         ))}
@@ -218,6 +228,8 @@ type PodiumSeatProps = {
   /** The figure stands in the studio: a lamp tells that it is done, and it jumps for joy. */
   withLamp: boolean
   done?: boolean
+  /** Set for everyone once one figure of the game may have a bubble, which keeps its place free. */
+  note?: FigureNote
   /** A player who just entered walks to the place from the side of the team. */
   walksIn: boolean
 }
@@ -231,6 +243,7 @@ function PodiumSeat({
   outcome,
   withLamp,
   done,
+  note,
   walksIn,
 }: PodiumSeatProps) {
   const entered = usePlayerEntered(player.nickname)
@@ -242,12 +255,22 @@ function PodiumSeat({
       style={{ '--avatar-bob-delay': `${-place * BOB_STEP_SECONDS}s` } as CSSProperties}
       className="flex w-[calc(100cqw/var(--text-per-row))] min-w-0 flex-col items-center gap-0.5 px-0.5"
     >
+      {note && (
+        <span className="figure-note">
+          {note.says && (
+            <span key={note.says} data-testid="figure-note" className="figure-note-bubble">
+              {note.says}
+            </span>
+          )}
+        </span>
+      )}
       {/* The moving figure paints above static text, and contrast audits count its clipped clothes
           as covering the name below, so name and badges are lifted onto the same layer. */}
       <div
         className={cn(
           'podium-figure relative isolate w-[calc(100cqw/var(--figures-per-row)-0.25rem)] max-w-full',
           !player.connected && 'opacity-50',
+          note?.out && 'opacity-40 grayscale',
           entered && walksIn && 'podium-walk-in',
         )}
       >

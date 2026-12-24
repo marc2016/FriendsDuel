@@ -1,6 +1,7 @@
 import type {
   ColourSequenceEffectUnion,
   ColourSequenceSettings,
+  ColourSequenceView,
   Pad,
   Team,
 } from '@/generated/messages'
@@ -45,7 +46,20 @@ export const colourSequence: RoundTypeBlocks = {
   PhoneView: ColourSequencePhoneView,
   SpectatorView: ColourSequenceSpectatorView,
   ExampleClip,
-  taskPanel: { camera: 'close' },
+  taskPanel: {
+    camera: 'close',
+    figures: (content) => {
+      const { players, phase } = content as ColourSequenceView
+      return Object.fromEntries(
+        players.map(({ nickname, outAt, done, taps }) => [
+          nickname,
+          outAt !== null
+            ? { says: `Raus bei ${outAt}`, out: true }
+            : { says: phase === 'repeating' ? (done ? `${taps} ✓` : String(taps)) : undefined },
+        ]),
+      )
+    },
+  },
   avatarCues,
   sounds,
 }

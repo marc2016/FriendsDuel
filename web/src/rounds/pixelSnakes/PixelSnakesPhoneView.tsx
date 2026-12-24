@@ -5,7 +5,7 @@ import { snakeColour } from '@/looks/pixelSnakesPalette'
 import { DirectionPad } from '@/rounds/pixelSnakes/DirectionPad'
 import { PixelSnakesResult } from '@/rounds/pixelSnakes/PixelSnakesResult'
 import { SnakeField } from '@/rounds/pixelSnakes/SnakeField'
-import { COUCH_HINT, restartLine, restartSeconds } from '@/rounds/pixelSnakes/pixelSnakesText'
+import { restartLine, restartSeconds } from '@/rounds/pixelSnakes/pixelSnakesText'
 import type { PhoneViewProps } from '@/rounds/roundTypes'
 
 export function PixelSnakesPhoneView({ content, allowedActions, act }: PhoneViewProps) {
@@ -57,7 +57,6 @@ export function PixelSnakesPhoneView({ content, allowedActions, act }: PhoneView
           <DirectionPad enabled={enabled} act={act} heading={heading} />
         </InBar>
       )}
-      <p className="text-center text-sm text-muted-foreground md:hidden">{COUCH_HINT}</p>
     </div>
   )
 }

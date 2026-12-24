@@ -4,6 +4,9 @@ import type { TapRaceLane, TapRaceView } from '@/generated/messages'
 import { cn } from '@/lib/utils'
 import { laneName } from '@/rounds/tapRace/tapRaceText'
 
+// More lanes on a phone are lower, so that the button below stays in reach.
+const MOST_TALL_LANES = 6
+
 type LanesProps = {
   view: TapRaceView
   size: 'large' | 'small'
@@ -14,7 +17,7 @@ type LanesProps = {
 
 /**
  * The lanes one below the other, the runner walking from the left to the chequered banner. Large
- * on the main screen with the figures of the players, small on the phone with a square per runner.
+ * on the main screen with the figures of the players, small on the phone.
  */
 export function Lanes({ view, size, ownTaps, popping }: LanesProps) {
   return (
@@ -81,7 +84,7 @@ function LaneRow({
       <div
         className={cn(
           'relative h-full border-b-2 border-dashed border-muted-foreground/60',
-          large ? 'min-h-[3cqh]' : 'h-4',
+          large ? 'min-h-[3cqh]' : view.lanes.length > MOST_TALL_LANES ? 'h-5' : 'h-9',
         )}
       >
         {lane.legEnds.slice(0, -1).map((end) => (
@@ -112,11 +115,11 @@ function LaneRow({
         <span
           className={cn(
             'absolute bottom-0 -translate-x-1/2 motion-safe:transition-[left] motion-safe:duration-150',
-            large && 'h-[92%]',
+            large ? 'h-[92%]' : 'h-full',
           )}
           style={{ left: `${share * 94 + 3}%` }}
         >
-          {large && player && shown ? (
+          {player && shown ? (
             <span className="block h-full [&>svg]:h-full [&>svg]:w-auto">
               <AvatarFigure avatar={player.avatar} team={player.team} name={shown} />
             </span>

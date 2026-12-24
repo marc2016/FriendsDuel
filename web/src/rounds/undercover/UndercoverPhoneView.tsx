@@ -1,5 +1,6 @@
 import type { UndercoverView } from '@/generated/messages'
 import { useWideScreen } from '@/lib/useWideScreen'
+import { roomAboveHeads } from '@/lib/roomAboveHeads'
 import type { PhoneViewProps } from '@/rounds/roundTypes'
 import { ClueList } from '@/rounds/undercover/ClueList'
 import { Reveal } from '@/rounds/undercover/Reveal'
@@ -13,6 +14,7 @@ export function UndercoverPhoneView({ content, allowedActions, act, problem }: P
   if (view.passCount === 0) {
     return <p>Undercover braucht mindestens 4 Spieler und Wortpaare im Katalog.</p>
   }
+  const cluesAboveHeads = wide && roomAboveHeads(view.players)
   const self = view.players.find((player) => player.number === view.ownNumber)?.nickname
   const instruction = instructionFor(view, self, allowedActions.includes('SUGGEST'))
   return (
@@ -38,10 +40,14 @@ export function UndercoverPhoneView({ content, allowedActions, act, problem }: P
           problem={problem}
         />
       )}
-      {view.phase !== 'revealing' && view.clues.length > 0 && <ClueList view={view} />}
-      <p className="text-center text-sm text-muted-foreground">
-        Punkte dieser Runde: {pointsOfBothTeams(view.roundPoints)}
-      </p>
+      {view.phase !== 'revealing' && view.clues.length > 0 && !cluesAboveHeads && (
+        <ClueList view={view} />
+      )}
+      {view.reveal && (
+        <p className="text-center text-sm text-muted-foreground">
+          Punkte dieser Runde: {pointsOfBothTeams(view.roundPoints)}
+        </p>
+      )}
     </div>
   )
 }

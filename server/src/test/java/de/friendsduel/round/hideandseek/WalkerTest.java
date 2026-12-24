@@ -2,6 +2,9 @@ package de.friendsduel.round.hideandseek;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import de.friendsduel.round.walking.Walker;
+import de.friendsduel.round.walking.WorldEdge;
+import de.friendsduel.round.walking.WorldMap;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.List;
@@ -14,7 +17,7 @@ import tools.jackson.databind.json.JsonMapper;
 class WalkerTest {
 
   private static final JsonMapper JSON = JsonMapper.builder().build();
-  private static final WorldMap MAP = WorldMap.WORLD;
+  private static final WorldMap MAP = World.MAP;
 
   record Walk(String name, List<Steps> steps, Walker end, boolean slides) {}
 

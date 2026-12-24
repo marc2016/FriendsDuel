@@ -1,5 +1,7 @@
 package de.friendsduel.round.hideandseek;
 
+import de.friendsduel.round.walking.WorldEdge;
+import de.friendsduel.round.walking.WorldMap;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;

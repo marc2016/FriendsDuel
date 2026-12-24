@@ -8,7 +8,7 @@ Alles auf einen Blick, mit Video: [marc2016.github.io/FriendsDuel](https://marc2
 
 ## Was FriendsDuel kann
 
-- **Vierundzwanzig Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich?, Zeichnen & Raten, Stille Post, Stadt, Land, Fluss, Tabu, Bluff-Quiz, Bildzoom, Reaktionsrunde, Tipp-Rennen, Heiße Kartoffel, Stapelturm, Farbfolge, Blind-Stoppuhr, Pixel-Schlangen, Versteckspiel, Alien-Alarm, Gleiche Welle, Konfetti-Bombe, Pixel-Rennen und Turmverteidigung, dazu Filmplakate, wenn ein TMDB-Schlüssel eingerichtet ist, und das Musikquiz, wenn der Hauptadmin es einschaltet.
+- **Fünfundzwanzig Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich?, Zeichnen & Raten, Stille Post, Stadt, Land, Fluss, Tabu, Bluff-Quiz, Bildzoom, Reaktionsrunde, Tipp-Rennen, Heiße Kartoffel, Stapelturm, Farbfolge, Blind-Stoppuhr, Pixel-Schlangen, Versteckspiel, Alien-Alarm, Nacht im Museum, Gleiche Welle, Konfetti-Bombe, Pixel-Rennen und Turmverteidigung, dazu Filmplakate, wenn ein TMDB-Schlüssel eingerichtet ist, und das Musikquiz, wenn der Hauptadmin es einschaltet.
 - **Tausende Inhalte dabei:** 400 Umfragen, 586 Mehrheitsfragen, 806 Schätzfragen, 461 Wortpaare, 1.030 Begriffe, 663 Zeichenbegriffe, 432 Sätze für die Stille Post, 3.369 Antworten für Stadt, Land, Fluss, 1.293 Tabu-Karten, 432 Bluff-Fragen, 558 Bilder, 310 Skalen für Gleiche Welle und 683 Lieder fürs Musikquiz, auf Deutsch und geprüft. Noch nie gestellte Fragen kommen zuerst dran.
 - **Am Tisch oder online:** Ein Fernseher zeigt das Spiel groß, die Handys sind Buzzer und Eingabe. Oder jeder spielt an seinem eigenen Gerät.
 - **Ein Abend nach Wunsch:** Der Raum-Admin stellt eine Playlist aus Runden zusammen, jede mit eigenen Einstellungen und einem Punkte-Multiplikator von ×1 bis ×5.
@@ -409,6 +409,19 @@ Alle fahren gleichzeitig mit kleinen Pixelautos um die Wette, jeder steuert sein
 
 <p>
   <img src="docs/screenshots/pixel-race/game/phone-race.png" alt="Handy beim Pixel-Rennen: der eigene Platz, das Extra und die Knöpfe Links und Rechts" width="250">
+### Nacht im Museum
+
+Der Museumsdirektor wettet, dass niemand an seiner Alarmanlage vorbeikommt. Ein Team schleicht durchs dunkle Museum und holt Bilder, das andere passt auf. Danach wird getauscht.
+
+- Wer schleicht, hält 3 Sekunden „Abhängen“ und trägt bis zu zwei Bilder zum Ausgang. Mit jedem Bild wird man langsamer.
+- Das andere Team dreht Kameras, schlägt Alarm und läuft als Wächter mit Taschenlampe herum. Wer eine Sekunde im Licht steht, ist erwischt.
+- Einmal je Hälfte schalten die Schleicher den Strom ab. Je mehr Bilder draußen sind, desto mehr Punkte gibt es. Bots spielen auf beiden Seiten mit.
+
+![Nacht im Museum auf dem Fernseher: sechs dunkle Säle, die Lichtkegel der Kameras und die Wächter mit Taschenlampen](docs/screenshots/museum-night/game/tv-playing.png)
+
+<p>
+  <img src="docs/screenshots/museum-night/game/phone-sneak.png" alt="Handy beim Schleichen: die eigene Figur, das rote Licht einer Kamera, Steuerknüppel, Abhängen und Strom aus" width="250">
+  <img src="docs/screenshots/museum-night/game/phone-camera.png" alt="Handy an den Kameras: das Bild der eigenen Kamera, Pfeile zum Drehen und der Alarmknopf" width="250">
 </p>
 
 ### Reaktionsrunde

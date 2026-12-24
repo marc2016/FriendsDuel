@@ -15,12 +15,15 @@ import { ShowMomentsContext } from '@/connection/showMoments'
 import { useRoomConnection } from '@/connection/useRoomConnection'
 import { useSiteAdminConnection } from '@/connection/useSiteAdminConnection'
 import { isAdminAreaAddress } from '@/lib/adminArea'
+import { useLibraryPlace } from '@/lib/libraryAddress'
 import { isLeaderboardAddress } from '@/lib/leaderboardAddress'
 import { isProfileAddress } from '@/lib/profileAddress'
 import type { ClientMessageUnion } from '@/generated/messages'
 import { DEFAULT_LOOK } from '@/looks/looks'
 import { LookOfTheScreen } from '@/looks/LookOfTheScreen'
 import { HomePage } from '@/pages/HomePage'
+import { GameDetailsPage } from '@/pages/GameDetailsPage'
+import { GameLibraryPage } from '@/pages/GameLibraryPage'
 import { JoinPage } from '@/pages/JoinPage'
 import { LeaderboardPage } from '@/pages/LeaderboardPage'
 import { LobbyPage } from '@/pages/LobbyPage'
@@ -171,9 +174,13 @@ function PlayerAndSpectatorScreens({
     notice,
     watchedCode,
     account,
+    games,
+    showGameCatalog,
+    dismissProblem,
     send,
     watch,
   } = connection
+  const library = useLibraryPlace()
   const phase = room?.phase
   const standings = useStandings(room ?? undefined)
   const pageRoom = useRoomBeforeBreak(room ?? undefined)
@@ -336,6 +343,35 @@ function PlayerAndSpectatorScreens({
   if (pendingInvitationCode) {
     return <SpectatorWaitingPage code={pendingInvitationCode} />
   }
+  // A problem belongs to the page on which it came up.
+  const go = (address: string) => {
+    dismissProblem()
+    library.go(address)
+  }
+  // The address stays in the library during a game started there: leaving the room leads back to it.
+  const openGame = library.place?.game
+  if (openGame) {
+    return (
+      <GameDetailsPage
+        key={openGame}
+        gameId={openGame}
+        games={games}
+        onShowCatalog={showGameCatalog}
+        onStart={(nickname, avatar, bots) =>
+          send({ type: 'openQuickGame', nickname, team: 'RED', avatar, game: openGame, bots })
+        }
+        onGo={go}
+        account={account}
+        problem={problem}
+        notice={notice}
+      />
+    )
+  }
+  if (library.place) {
+    return (
+      <GameLibraryPage games={games} onShowCatalog={showGameCatalog} onGo={go} notice={notice} />
+    )
+  }
   if (foundRoomCode) {
     return (
       <JoinPage
@@ -355,6 +391,7 @@ function PlayerAndSpectatorScreens({
       problem={problem}
       onOpenRoom={(nickname, team, avatar) => send({ type: 'openRoom', nickname, team, avatar })}
       onFindRoom={(code) => send({ type: 'findRoom', code })}
+      onGo={go}
       account={account}
       {...accountActionsOver(send)}
     />

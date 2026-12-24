@@ -3,6 +3,7 @@ import { FooterBar } from '@/components/FooterBar'
 import { InvitationQrCode } from '@/components/InvitationQrCode'
 import { Problem } from '@/components/Problem'
 import { RoomSettingsMenu, type SettingsControls } from '@/components/settings/RoomSettingsMenu'
+import { CopyLink, ShareLink } from '@/components/ShareLink'
 import { Stage } from '@/components/Stage'
 import { LobbyHost } from '@/components/stage/LobbyHost'
 import { freeSeatsIn, lobbyLine } from '@/components/stage/lobbyLine'
@@ -108,26 +109,29 @@ export function LobbyPage({
           </>
         )}
       </main>
-      {wide && <FooterBar start={actions} end={<Invitation code={room.code} />} />}
+      {wide && <FooterBar start={actions} end={<Invitation code={room.code} wide />} />}
     </Stage>
   )
 }
 
 // On a phone a neon sign in the studio, on a large screen the end of the bar at the bottom.
-function Invitation({ code }: { code: string }) {
+function Invitation({ code, wide }: { code: string; wide?: boolean }) {
   return (
     <div className="room-invitation">
       <InvitationQrCode code={code} />
-      <dl>
-        <div>
-          <dt>Raum-Code</dt>
-          <dd className="show-number room-invitation-code">{code}</dd>
-        </div>
-        <div>
-          <dt>Einladungslink</dt>
-          <dd className="break-all select-all">{invitationLink(code)}</dd>
-        </div>
-      </dl>
+      <div className="room-invitation-text">
+        <dl>
+          <div>
+            <dt>Raum-Code</dt>
+            <dd className="show-number room-invitation-code">{code}</dd>
+          </div>
+          <div>
+            <dt>Einladungslink</dt>
+            <dd className="break-all select-all">{invitationLink(code)}</dd>
+          </div>
+        </dl>
+        {wide ? <CopyLink code={code} /> : <ShareLink code={code} />}
+      </div>
     </div>
   )
 }

@@ -68,6 +68,11 @@ class PixelSnakesRoundType implements RoundType<PixelSnakesSettings, PixelSnakes
   }
 
   @Override
+  public boolean playableAlone() {
+    return true;
+  }
+
+  @Override
   public String name() {
     return "Pixel-Schlangen";
   }

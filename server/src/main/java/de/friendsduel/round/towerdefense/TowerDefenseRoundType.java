@@ -64,6 +64,11 @@ class TowerDefenseRoundType implements RoundType<TowerDefenseSettings, TowerDefe
   }
 
   @Override
+  public boolean playableAlone() {
+    return true;
+  }
+
+  @Override
   public String name() {
     return "Turmverteidigung";
   }

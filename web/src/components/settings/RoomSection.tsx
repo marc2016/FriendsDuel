@@ -1,5 +1,6 @@
 import { useId, useState } from 'react'
 import { InvitationQrCode } from '@/components/InvitationQrCode'
+import { CopyLink } from '@/components/ShareLink'
 import { Button } from '@/components/ui/button'
 import type { RoomView, ShowAdvance } from '@/generated/messages'
 import { invitationLink } from '@/lib/invitation'
@@ -70,27 +71,6 @@ export function RoomSection({ room, controls }: RoomSectionProps) {
       </section>
       <LookChoice look={room.look} onChoose={controls.onSetRoomLook} />
       <CloseRoom code={room.code} onClose={controls.onCloseRoom} />
-    </div>
-  )
-}
-
-function CopyLink({ code }: { code: string }) {
-  const [copied, markCopied] = useState(false)
-  if (!navigator.clipboard) return null
-  return (
-    <div className="flex flex-wrap items-center gap-3">
-      <Button
-        variant="secondary"
-        size="sm"
-        onClick={() =>
-          navigator.clipboard.writeText(invitationLink(code)).then(() => markCopied(true))
-        }
-      >
-        Link kopieren
-      </Button>
-      <span role="status" className="text-sm text-gold">
-        {copied && '✓ Kopiert'}
-      </span>
     </div>
   )
 }

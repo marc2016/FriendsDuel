@@ -29,9 +29,11 @@ import {
   moveToSpectatorAddressOf,
   watchedRoomCode,
 } from '@/lib/invitation'
+import { libraryPlace } from '@/lib/libraryAddress'
 import { isLeaderboardAddress } from '@/lib/leaderboardAddress'
 import { isProfileAddress } from '@/lib/profileAddress'
 import type {
+  CatalogGame,
   ClientMessageUnion,
   LeaderboardView,
   ProfileView,
@@ -77,6 +79,7 @@ export function useRoomConnection() {
   const [account, setAccount] = useState<SignedInPlayer>()
   const [profile, setProfile] = useState<ProfileView>()
   const [leaderboard, setLeaderboard] = useState<LeaderboardView>()
+  const [games, setGames] = useState<CatalogGame[]>()
   const shownStage = useRef<string>(undefined)
   const stageOfOwnAction = useRef<string>(undefined)
   const unansweredAction = useRef<ClientMessageUnion['type']>(undefined)
@@ -159,6 +162,9 @@ export function useRoomConnection() {
           invitationUnanswered = true
           sendNow({ type: 'findRoom', code })
         }
+        if (libraryPlace()) {
+          sendNow({ type: 'showGameCatalog' })
+        }
       })
       const forgetShownRoom = () => {
         previousView = undefined
@@ -188,6 +194,11 @@ export function useRoomConnection() {
         // Movements come many times a second and go straight to the picture that shows them.
         if (isMovement(message)) {
           tellMovement(message.effect)
+          return
+        }
+        // The catalog may come unasked, right before the rejection of a game no longer on offer.
+        if (message.type === 'gameCatalog') {
+          setGames(message.games)
           return
         }
         if (resumeUnanswered && (message.type === 'signedIn' || message.type === 'signedOut')) {
@@ -311,6 +322,15 @@ export function useRoomConnection() {
     }
   }, [])
 
+  // A connection that is not open yet asks by itself once it opens, from the address.
+  const showGameCatalog = useCallback(() => {
+    if (socket.current?.readyState === WebSocket.OPEN) {
+      socket.current.send(JSON.stringify({ type: 'showGameCatalog' } satisfies ClientMessageUnion))
+    }
+  }, [])
+
+  const dismissProblem = useCallback(() => setProblem(undefined), [])
+
   return {
     room,
     serverClockOffset,
@@ -327,6 +347,9 @@ export function useRoomConnection() {
     account,
     profile,
     leaderboard,
+    games,
+    showGameCatalog,
+    dismissProblem,
     send,
     watch,
   }

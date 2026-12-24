@@ -3,9 +3,11 @@ package de.friendsduel.round.musicquiz;
 import de.friendsduel.music.MusicCatalog;
 import de.friendsduel.music.MusicPack;
 import de.friendsduel.music.Song;
+import de.friendsduel.room.BotLevel;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Team;
+import de.friendsduel.round.BotMove;
 import de.friendsduel.round.Lineup;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEffect;
@@ -108,11 +110,6 @@ class MusicQuizRoundType implements RoundType<MusicQuizSettings, MusicQuiz> {
   @Override
   public RoundTypePresentation presentation() {
     return PRESENTATION;
-  }
-
-  @Override
-  public boolean playableAlone() {
-    return true;
   }
 
   @Override
@@ -572,6 +569,16 @@ class MusicQuizRoundType implements RoundType<MusicQuizSettings, MusicQuiz> {
   // Differs for every round, song and snippet, so that no address repeats one seen before.
   private static long saltOf(Running running, int take) {
     return running.seed() + (running.current() * 1_000L + take) * 0x9E3779B97F4A7C15L;
+  }
+
+  @Override
+  public boolean botsCanPlay() {
+    return true;
+  }
+
+  @Override
+  public Optional<BotMove> botMove(MusicQuiz state, Nickname bot, BotLevel level) {
+    return MusicQuizBot.moveOf(state, bot, level);
   }
 
   @Override

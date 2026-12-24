@@ -1,7 +1,9 @@
 package de.friendsduel.round.pixelsnakes;
 
+import de.friendsduel.room.BotLevel;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.Team;
+import de.friendsduel.round.BotMove;
 import de.friendsduel.round.Lineup;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEffect;
@@ -65,11 +67,6 @@ class PixelSnakesRoundType implements RoundType<PixelSnakesSettings, PixelSnakes
   @Override
   public RoundTypePresentation presentation() {
     return PRESENTATION;
-  }
-
-  @Override
-  public boolean playableAlone() {
-    return true;
   }
 
   @Override
@@ -218,6 +215,16 @@ class PixelSnakesRoundType implements RoundType<PixelSnakesSettings, PixelSnakes
   @Override
   public PixelSnakesView viewFor(PixelSnakes state, Viewer viewer) {
     return PixelSnakesView.of(state, viewer);
+  }
+
+  @Override
+  public boolean botsCanPlay() {
+    return true;
+  }
+
+  @Override
+  public Optional<BotMove> botMove(PixelSnakes state, Nickname bot, BotLevel level) {
+    return PixelSnakesBot.moveOf(state, bot, level);
   }
 
   @Override

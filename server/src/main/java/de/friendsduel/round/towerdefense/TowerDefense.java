@@ -25,6 +25,7 @@ import java.util.stream.Stream;
  * @param breakthroughs the breakthroughs each team has scored
  * @param nextTick when the next tick is due, on the time line of the round
  * @param nextMonster the number of the next monster sent
+ * @param purchases what each player has bought so far, for those who have bought something
  */
 record TowerDefense(
     TowerDefenseSettings settings,
@@ -35,7 +36,13 @@ record TowerDefense(
     Map<Team, Integer> breakthroughs,
     int nextMonster,
     Instant nextTick,
-    TowerDefensePhase phase) {
+    TowerDefensePhase phase,
+    List<Purchases> purchases) {
+
+  TowerDefense {
+    // A round saved before bots played along knows no purchases.
+    purchases = purchases == null ? List.of() : List.copyOf(purchases);
+  }
 
   /** A monster that left a field through its goal during a tick. */
   record Breakthrough(String field, Nickname sender, Team team) {}
@@ -73,12 +80,30 @@ record TowerDefense(
 
   TowerDefense in(TowerDefensePhase next) {
     return new TowerDefense(
-        settings, teams, colours, removed, fields, breakthroughs, nextMonster, nextTick, next);
+        settings,
+        teams,
+        colours,
+        removed,
+        fields,
+        breakthroughs,
+        nextMonster,
+        nextTick,
+        next,
+        purchases);
   }
 
   private TowerDefense withFields(List<Field> next, int nextNumber) {
     return new TowerDefense(
-        settings, teams, colours, removed, next, breakthroughs, nextNumber, nextTick, phase);
+        settings,
+        teams,
+        colours,
+        removed,
+        next,
+        breakthroughs,
+        nextNumber,
+        nextTick,
+        phase,
+        purchases);
   }
 
   private TowerDefense replacing(Field changed, int nextNumber) {
@@ -143,8 +168,33 @@ record TowerDefense(
     }
   }
 
+  Optional<Purchases> purchasesOf(Nickname player) {
+    return purchases.stream().filter(each -> each.player().equals(player)).findFirst();
+  }
+
+  private TowerDefense withPurchase(Nickname player, Move move, Instant at) {
+    Purchases now = purchasesOf(player).orElse(Purchases.none(player, at)).with(move, at);
+    return new TowerDefense(
+        settings,
+        teams,
+        colours,
+        removed,
+        fields,
+        breakthroughs,
+        nextMonster,
+        nextTick,
+        phase,
+        Stream.concat(
+                purchases.stream().filter(each -> !each.player().equals(player)), Stream.of(now))
+            .toList());
+  }
+
   /** Makes a move that {@link #check} let pass. */
-  TowerDefense made(Nickname player, Move move) {
+  TowerDefense made(Nickname player, Move move, Instant at) {
+    return carriedOut(player, move).withPurchase(player, move, at);
+  }
+
+  private TowerDefense carriedOut(Nickname player, Move move) {
     check(player, move);
     Assignment assignment = assignmentOf(player).orElseThrow();
     Field own = field(assignment.field()).orElseThrow();
@@ -199,7 +249,8 @@ record TowerDefense(
             Map.copyOf(counted),
             nextMonster,
             nextTick.plus(TowerDefenseRules.TICK),
-            phase),
+            phase,
+            purchases),
         List.copyOf(through));
   }
 
@@ -242,7 +293,8 @@ record TowerDefense(
         breakthroughs,
         nextMonster,
         nextTick,
-        phase);
+        phase,
+        purchases);
   }
 
   List<Team> winners() {

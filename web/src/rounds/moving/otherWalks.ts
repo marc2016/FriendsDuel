@@ -1,29 +1,39 @@
-import type { HideAndSeekFigure } from '@/generated/messages'
-
 const KEPT_MILLIS = 2000
-const REPORT_MILLIS = 50
 const MOST_DELAY_MILLIS = 400
 // So far apart only a pause of the evening or a new connection moves the clocks.
 const NEW_CLOCK_MILLIS = 1500
 
-type Moment = { time: number; walkers: HideAndSeekFigure[] }
+type Place = { x: number; y: number }
+
+type Moment<Walker> = { time: number; walkers: Walker[] }
+
+type Rhythm = {
+  /** How far apart the reports of the server are. */
+  reportMillis: number
+  leastDelayMillis: number
+  /** Over so many reports the places are evened out. */
+  evenedOver: number
+}
 
 /**
  * The others are shown a moment late, between two places the server has really reported. So they
  * walk smoothly although the reports arrive unevenly. The more unevenly they arrive, the later the
  * others are shown.
  */
-export class OtherWalks {
-  private moments: Moment[] = []
+export class OtherWalks<Walker extends Place> {
+  private moments: Moment<Walker>[] = []
   private clockOffset: number | null = null
   private latest = 0
   private delayMillis: number
 
-  constructor(private readonly leastDelayMillis = 100) {
-    this.delayMillis = leastDelayMillis
+  constructor(
+    private readonly nameOf: (walker: Walker) => string | number,
+    private readonly rhythm: Rhythm = { reportMillis: 50, leastDelayMillis: 100, evenedOver: 3 },
+  ) {
+    this.delayMillis = rhythm.leastDelayMillis
   }
 
-  serverSays(time: number, walkers: HideAndSeekFigure[], now: number) {
+  serverSays(time: number, walkers: Walker[], now: number) {
     if (this.clockOffset !== null && Math.abs(time - now - this.clockOffset) > NEW_CLOCK_MILLIS) {
       this.moments = []
       this.clockOffset = null
@@ -38,24 +48,29 @@ export class OtherWalks {
     this.latest = Math.max(this.clockOffset - offset, this.latest * 0.99)
     const wanted = Math.min(
       MOST_DELAY_MILLIS,
-      Math.max(this.leastDelayMillis, this.latest + REPORT_MILLIS * 1.5),
+      Math.max(this.rhythm.leastDelayMillis, this.latest + this.rhythm.reportMillis * 1.5),
     )
     this.delayMillis += (wanted - this.delayMillis) * 0.2
   }
 
-  shown(now: number): HideAndSeekFigure[] {
+  /** The moment on the time line of the server that is shown now. */
+  timeShown(now: number) {
+    return this.clockOffset === null ? -Infinity : now + this.clockOffset - this.delayMillis
+  }
+
+  shown(now: number): Walker[] {
     if (this.clockOffset === null) {
       return []
     }
     // The steps of the others reach the server unevenly too, so one report may hold no step and the
     // next one two. The middle of three places close together evens that out.
-    const at = now + this.clockOffset - this.delayMillis
-    const [newest, ...earlier] = [0, 1, 2].map((reports) =>
-      this.reportedAt(at - reports * REPORT_MILLIS),
+    const at = this.timeShown(now)
+    const [newest, ...earlier] = Array.from({ length: this.rhythm.evenedOver }, (_, reports) =>
+      this.reportedAt(at - reports * this.rhythm.reportMillis),
     )
     return newest.map((walker) => {
       const places = earlier.flatMap((walkers) =>
-        walkers.filter(({ nickname }) => nickname === walker.nickname),
+        walkers.filter((other) => this.nameOf(other) === this.nameOf(walker)),
       )
       const middle = (part: 'x' | 'y') =>
         places.reduce((sum, place) => sum + place[part], walker[part]) / (places.length + 1)
@@ -63,7 +78,7 @@ export class OtherWalks {
     })
   }
 
-  private reportedAt(at: number): HideAndSeekFigure[] {
+  private reportedAt(at: number): Walker[] {
     const next = this.moments.findIndex(({ time }) => time > at)
     if (next === -1) {
       return this.moments.at(-1)!.walkers
@@ -75,7 +90,7 @@ export class OtherWalks {
     const to = this.moments[next]
     const part = (at - from.time) / (to.time - from.time)
     return to.walkers.map((walker) => {
-      const before = from.walkers.find(({ nickname }) => nickname === walker.nickname)
+      const before = from.walkers.find((other) => this.nameOf(other) === this.nameOf(walker))
       return before
         ? {
             ...walker,

@@ -1,8 +1,10 @@
 package de.friendsduel.round.coloursequence;
 
+import de.friendsduel.room.BotLevel;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Team;
+import de.friendsduel.round.BotMove;
 import de.friendsduel.round.Lineup;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEffect;
@@ -69,11 +71,6 @@ class ColourSequenceRoundType implements RoundType<ColourSequenceSettings, Colou
   @Override
   public RoundTypePresentation presentation() {
     return PRESENTATION;
-  }
-
-  @Override
-  public boolean playableAlone() {
-    return true;
   }
 
   @Override
@@ -285,6 +282,16 @@ class ColourSequenceRoundType implements RoundType<ColourSequenceSettings, Colou
   @Override
   public ColourSequenceView viewFor(ColourSequence state, Viewer viewer) {
     return ColourSequenceView.of(state, viewer);
+  }
+
+  @Override
+  public boolean botsCanPlay() {
+    return true;
+  }
+
+  @Override
+  public Optional<BotMove> botMove(ColourSequence state, Nickname bot, BotLevel level) {
+    return ColourSequenceBot.moveOf(state, bot, level);
   }
 
   @Override

@@ -202,9 +202,42 @@ class BotAcceptanceTest {
     }
   }
 
+  @Test
+  void aBotSeeksAPlayerWhoNeverMovesAndHidesItself() throws Exception {
+    try (var anna = BrowserConnection.open(port)) {
+      anna.openRoom("Anna");
+      anna.addBot("HARD", "BLUE");
+      anna.nextView();
+      anna.addPlaylistEntry("hideAndSeek", "{\"hideSeconds\":15,\"seekSeconds\":30,\"points\":10}");
+      anna.nextView();
+      anna.startEveningPastTheCard();
+      anna.nextMessageOfType("roundStarted");
+
+      playTickByTickUntilTheResult(anna);
+
+      assertThat(String.join("\n", anna.everythingReceived()))
+          .contains("\"type\":\"hiderCaught\",\"player\":\"Anna\",\"by\":\"Byte\"");
+    }
+  }
+
   private void playUntilTheResult(BrowserConnection device) throws Exception {
     for (int step = 0; step < 1000; step++) {
       time.advanceBy(Duration.ofSeconds(1));
+      if (device.sawViewInPhaseSoFar("RESULT")) {
+        return;
+      }
+    }
+    throw new AssertionError("the evening did not reach its result");
+  }
+
+  // The artificial time runs what is due only once per step. In steps of a second a game with
+  // twenty
+  // ticks a second would skip nearly all moves of its bots.
+  private void playTickByTickUntilTheResult(BrowserConnection device) throws Exception {
+    for (int second = 0; second < 200; second++) {
+      for (int tick = 0; tick < 20; tick++) {
+        time.advanceBy(Duration.ofMillis(50));
+      }
       if (device.sawViewInPhaseSoFar("RESULT")) {
         return;
       }

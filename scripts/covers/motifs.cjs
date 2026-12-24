@@ -326,6 +326,28 @@ const MOTIFS = [
     ]),
   },
   {
+    id: "sameWavelength",
+    name: "Gleiche Welle",
+    grid: fromRows([
+      "................",
+      ".....LLLLLL.....",
+      "...LLbYYOppLL...",
+      "..LbbYYYOOpppL..",
+      ".LbbbYYYOOppppL.",
+      ".LbbbbYRYOppppL.",
+      "LbbbbbYRYOpppppL",
+      "LBBBbbbRRYppRRRL",
+      "LBBBBbbbRRppRRRL",
+      "LBBBBBbbRRpRRRRL",
+      "LBBBBBBKRRKRRRRL",
+      "LBBBBBBKRRKRRRRL",
+      "LLLLLLLLLLLLLLLL",
+      ".PPPPPPPPPPPPPP.",
+      "..KK........KK..",
+      "................",
+    ]),
+  },
+  {
     id: "confettiBomb",
     name: "Konfetti-Bombe",
     grid: fromRows([

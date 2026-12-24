@@ -124,3 +124,41 @@ for (const [game, id] of [
     }
   })
 }
+
+test('in Trickfilm everyone spends a break on the sofas of its own studio, with no face behind a sign', async ({
+  browser,
+}) => {
+  const anna = await phone(browser, PHONE)
+  const ben = await phone(browser, PHONE)
+  const screen = await (await device(browser, TELEVISION)).newPage()
+  await openRoom(anna, 'Anna', 'Rot')
+  await followInvitation(ben, anna)
+  await joinRoom(ben, 'Ben', 'Blau')
+  await watchOn(screen, anna)
+  await addSurveyBoard(anna, { questions: 1, boardSize: 3, stealEnabled: false })
+  await chooseLook(anna, 'Trickfilm')
+  await startEvening(anna)
+  await expect(screen.getByTestId('look-backdrop')).toHaveAttribute('data-scene', 'studio')
+
+  await anna.getByRole('button', { name: 'Anhalten' }).click()
+  for (const [page, guests] of [
+    [screen, 2],
+    [anna, 1],
+  ] as const) {
+    const scene = page.getByTestId('break-scene')
+    await expect(scene.getByRole('list', { name: 'Auf den Sofas' })).toBeVisible()
+    await expect(page.getByTestId('break-canvas')).toHaveCount(0)
+    const seated = scene.locator('.soft-studio-figure:not([data-on-foot])')
+    await expect(seated).toHaveCount(2)
+    const signs = await Promise.all(
+      (await scene.getByTestId('score-sign').all()).map((sign) => boxOf(sign)),
+    )
+    const inPicture = (
+      await Promise.all((await seated.all()).map((figure) => boxOf(figure)))
+    ).filter(({ x, width }) => x + width > 0 && x < page.viewportSize()!.width)
+    expect(inPicture).toHaveLength(guests)
+    for (const figure of inPicture) {
+      for (const sign of signs) expect(overlap(figure, sign)).toBe(false)
+    }
+  }
+})

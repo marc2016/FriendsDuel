@@ -1,0 +1,152 @@
+@reference '../../index.css';
+
+/* The studio of Trickfilm as a room (issue 234): softStudio/SoftStudio.tsx sets the scene in layers
+   of drawings, and this file moves the camera, the people and the audience. */
+.soft-studio-backdrop {
+  background-color: #7c4290;
+}
+
+/* Shows the picture of the camera as large as it takes to cover the screen, like the canvas of
+   Pixel. */
+.soft-studio-screen {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100vw, 100vh * 16 / 9);
+  width: max(100vw, 100lvh * 16 / 9);
+  aspect-ratio: 16 / 9;
+  translate: -50% -50%;
+}
+
+.soft-studio {
+  position: absolute;
+  top: 0;
+  left: 0;
+  container-type: inline-size;
+  overflow: hidden;
+}
+
+.break-picture:has(.soft-studio) {
+  overflow: hidden;
+}
+
+.soft-studio-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.soft-studio-figure {
+  --studio-unit: calc(100cqw / var(--world-width));
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(16 * var(--size) * var(--studio-unit));
+  transform: translate(calc(var(--x) * var(--studio-unit)), calc(var(--y) * var(--studio-unit)))
+    translate(-50%, -100%);
+}
+
+.soft-studio-figure .pixel-figure {
+  width: 100%;
+}
+
+.soft-studio-hands {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .soft-studio[data-pace='pan'] {
+    transition: transform 2.5s cubic-bezier(0.45, 0, 0.55, 1);
+  }
+
+  /* Between two ticks of the clock everyone glides on. */
+  .soft-studio[data-pace='clock'],
+  .soft-studio[data-pace='clock'] .soft-studio-figure {
+    transition: transform 0.1s linear;
+  }
+
+  .soft-studio[data-pace='walk'] [data-on-foot] {
+    transition: transform 0.8s ease-in-out;
+  }
+
+  .soft-studio-figure[data-walking] > * {
+    animation: soft-studio-step 0.4s ease-in-out infinite;
+  }
+
+  .soft-studio-figure[data-walking]:nth-child(odd) > * {
+    animation-delay: -0.2s;
+  }
+
+  .soft-studio[data-applause] .soft-studio-hands {
+    opacity: 1;
+  }
+
+  .soft-studio[data-applause] .soft-studio-fan {
+    animation: soft-studio-clap 0.5s ease-in-out infinite;
+  }
+
+  .soft-studio[data-applause] [data-beat='1'] {
+    animation-delay: -0.17s;
+  }
+
+  .soft-studio[data-applause] [data-beat='2'] {
+    animation-delay: -0.33s;
+  }
+}
+
+@keyframes soft-studio-step {
+  0%,
+  100% {
+    transform: rotate(-2.5deg);
+  }
+
+  50% {
+    transform: translateY(-4%) rotate(2.5deg);
+  }
+}
+
+@keyframes soft-studio-clap {
+  50% {
+    transform: translateY(-1.6px);
+  }
+}
+
+/* Below its picture the room goes on in the dark of the audience. */
+[data-look='animated'] .break-scene {
+  background: #2a1640;
+}
+
+[data-look='animated'] .break-seat-name {
+  border-radius: 9999px;
+  background: var(--ink);
+  background-clip: padding-box;
+  border-inline: 2px solid transparent;
+  padding-inline: 0.6em;
+}
+
+[data-look='animated'] .break-sign {
+  border-radius: 9999px;
+  padding-inline: 2.2cqw;
+}
+
+/* Low signs, so that they end above the heads of the guests, who are larger than in Pixel. */
+@media (width >= theme(--breakpoint-lg)) {
+  [data-look='animated'] .break-scores .score-sign {
+    padding: 0.25rem 1.5rem;
+  }
+
+  [data-look='animated'] .break-scores .score-sign-points {
+    font-size: calc(var(--studio-pixel) * 16);
+    line-height: 1.15;
+  }
+}
+
+/* A notice of its own above the wall stands on a pill, so that no light runs through it. */
+[data-look='animated'] .round-skipped-notice {
+  width: fit-content;
+  margin-inline: auto;
+  padding-inline: 0.75em;
+  border-radius: 9999px;
+  background-color: var(--ink);
+}

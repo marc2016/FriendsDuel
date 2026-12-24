@@ -5,7 +5,12 @@ import { pixelFigure, type DrawnLayer } from '@/avatar/pixel/pixelFigure'
 import { announcedIn } from '@/components/AnnouncementCard'
 import { useLatestShowMoment } from '@/connection/showMoments'
 import type { RoomView, Team } from '@/generated/messages'
+import { useLook } from '@/looks/lookContext'
+import { SoftStudioBackdrop } from '@/looks/softStudio/SoftStudioBackdrop'
+import { prefersStillness } from '@/looks/studioRoom/stillness'
 import {
+  APPLAUSE_SECONDS,
+  FINAL_APPLAUSE_SECONDS,
   SHOTS,
   VIEW,
   cameraAt,
@@ -14,9 +19,6 @@ import {
   type Shot,
 } from '@/looks/studioRoom/studioRoom'
 
-export const APPLAUSE_SECONDS = 3.5
-// The audience claps longer for the winners of the evening.
-export const FINAL_APPLAUSE_SECONDS = 12
 // Twelve pictures a second suit pixel art and spare the weak browsers of televisions.
 const FRAME_SECONDS = 1 / 12
 // Behind the page of a player it moves slower, which spares the battery of a phone.
@@ -26,12 +28,6 @@ const CALM_FRAME_SECONDS = 1 / 3
 export function shotOf({ phase, match }: RoomView): Shot {
   if (phase === 'ROUND_BREAK') return announcedIn(match!) && !match!.pause?.intro ? 'game' : 'talk'
   return 'game'
-}
-
-export function prefersStillness() {
-  return typeof window.matchMedia === 'function'
-    ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    : false
 }
 
 type Moods = Record<string, AvatarMood>
@@ -79,7 +75,7 @@ export function colourReader() {
 }
 
 /**
- * The TV studio as a room, drawn on a canvas, with a camera that follows the phase of the room.
+ * The TV studio as a room, with a camera that follows the phase of the room, in the art of the look.
  * `calm` draws it less often while nobody claps, and `shot` keeps the camera in one place.
  */
 export function StudioBackdrop({
@@ -91,6 +87,14 @@ export function StudioBackdrop({
   calm?: boolean
   shot?: Shot
 }) {
+  return useLook() === 'animated' ? (
+    <SoftStudioBackdrop room={room} shot={shot} />
+  ) : (
+    <PixelStudioBackdrop room={room} calm={calm} shot={shot} />
+  )
+}
+
+function PixelStudioBackdrop({ room, calm, shot }: { room: RoomView; calm: boolean; shot: Shot }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [moods, setMoods] = useState<Moods>({})
   const tellMood = useCallback(

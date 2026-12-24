@@ -1,12 +1,22 @@
+import { useCallback, useMemo, useRef, type CSSProperties } from 'react'
+import { pixelFigure } from '@/avatar/pixel/pixelFigure'
+import type { GreetingView, Team, TeamView } from '@/generated/messages'
+import { useWideScreen } from '@/lib/useWideScreen'
 import { useLook } from '@/looks/lookContext'
-import { AvatarFigure } from '@/avatar/AvatarFigure'
-import type { GreetingView, TeamView } from '@/generated/messages'
-import { LOOKS } from '@/looks/looks'
 import { arrivalsIn } from '@/looks/redCarpet/introTimeline'
-import { greetingSentence } from './greetings'
+import { SoftSofaPicture } from '@/looks/softStudio/SoftSofaPicture'
+import { BOTH_SOFAS, ownSofa, type BreakView } from '@/looks/studioBreak/BreakPicture'
+import { SeatNames } from '@/looks/studioBreak/SeatNames'
+import { VIEW, paintStudio } from '@/looks/studioRoom/studioRoom'
+import { useStudioCanvas, type PaintStudio } from '@/looks/studioRoom/useStudioCanvas'
 import { NameBand, PlayerPanel } from './greetingParts'
-import { HostFigure } from './HostFigure'
-import { SofaGreeting } from './SofaGreeting'
+import { greetingSentence } from './greetings'
+import { hostFigure } from './hostFigure'
+import { bubbleBeside, hostBeside, hostOnTheWay } from './hostWay'
+
+const HOST = hostFigure()
+const HOST_FLOOR = 140
+const SOFA_OF = { RED: ownSofa('RED'), BLUE: ownSofa('BLUE') }
 
 export type GreetingSceneProps = {
   greeting: GreetingView
@@ -17,48 +27,123 @@ export type GreetingSceneProps = {
 }
 
 /**
- * The show host greets one guest: on the sofa of the talk show corner in the look Pixel, and on a
- * stage of its own in the look Trickfilm, which has no studio yet (issue 234).
+ * The greeting in the talk show corner (issue 240): everyone sits on the sofas and the host walks
+ * from guest to guest. A phone shows the sofa of the greeted guest, every other screen both.
  */
-export function GreetingScene(props: GreetingSceneProps) {
-  return useLook() === 'pixel' ? <SofaGreeting {...props} /> : <StageGreeting {...props} />
-}
-
-function StageGreeting({
+export function GreetingScene({
   greeting,
   teams,
   waving = false,
   viewerNickname,
   onWave,
 }: GreetingSceneProps) {
-  const { Backdrop } = LOOKS[useLook()]
+  const wide = useWideScreen()
   const guest = arrivalsIn(teams).find(({ nickname }) => nickname === greeting.nickname)
-  if (!guest) {
+  const host = hostBeside(teams, greeting.nickname)
+  if (!guest || host === undefined) {
     return null
   }
+  const view = wide ? BOTH_SOFAS : SOFA_OF[guest.team]
   return (
-    <div data-testid="greeting-scene" className="greeting-scene">
-      <Backdrop />
-      {viewerNickname !== undefined && (
-        <PlayerPanel greeted={guest.nickname} viewerNickname={viewerNickname} onWave={onWave} />
-      )}
-      <p data-testid="speech-bubble" className="greeting-bubble">
-        {greetingSentence(greeting.sentence, guest.nickname, guest.teamName)}
-      </p>
-      <div className="greeting-stage">
-        <div className="greeting-guest">
-          <AvatarFigure
-            avatar={guest.avatar}
-            team={guest.team}
-            name={guest.nickname}
-            mood={waving ? 'happy' : 'idle'}
+    <div data-testid="greeting-scene" data-place="sofas" className="break-scene sofa-greeting">
+      <div
+        className="break-set"
+        style={{ '--view-width': view.width, '--view-height': view.height } as CSSProperties}
+      >
+        <div className="break-picture">
+          <SofaPicture
+            teams={teams}
+            view={view}
+            host={host}
+            waving={waving ? guest.nickname : undefined}
+          />
+          <SeatNames
+            teams={teams}
+            view={view}
+            onlyTeam={wide ? undefined : guest.team}
+            highlighted={guest.nickname}
+          />
+          {/* The picture shows both figures; screen readers hear who they are. */}
+          <span role="img" aria-label="Moderator" className="sr-only" />
+          <span
+            role="img"
+            aria-label={guest.nickname}
+            data-mood={waving ? 'happy' : 'idle'}
+            className="sr-only"
           />
         </div>
-        <div className="greeting-host">
-          <HostFigure />
-        </div>
+        <p
+          data-testid="speech-bubble"
+          className="break-bubble"
+          style={wide ? bubbleBeside(host, view) : undefined}
+        >
+          {greetingSentence(greeting.sentence, guest.nickname, guest.teamName)}
+        </p>
       </div>
-      <NameBand guest={guest} />
+      <div className="sofa-greeting-band">
+        <NameBand guest={guest} />
+      </div>
+      {viewerNickname !== undefined && (
+        <div className="sofa-greeting-turn">
+          <PlayerPanel greeted={guest.nickname} viewerNickname={viewerNickname} onWave={onWave} />
+        </div>
+      )}
     </div>
+  )
+}
+
+type SofaPictureProps = {
+  teams: TeamView[]
+  view: BreakView
+  host: number
+  waving?: string
+}
+
+function SofaPicture(props: SofaPictureProps) {
+  return useLook() === 'animated' ? <SoftSofaPicture {...props} /> : <PixelSofaPicture {...props} />
+}
+
+function PixelSofaPicture({ teams, view, host, waving }: SofaPictureProps) {
+  const seated = useMemo(() => {
+    const of = (id: Team) =>
+      (teams.find((team) => team.id === id)?.players ?? []).map((player) =>
+        pixelFigure(player.avatar, player.nickname === waving ? 'happy' : 'idle', id),
+      )
+    return { red: of('RED'), blue: of('BLUE') }
+  }, [teams, waving])
+  const way = useRef({ from: host, to: host, startedAt: 0 })
+
+  const paint = useCallback<PaintStudio>(
+    (context, { now, still, colourOf }) => {
+      if (way.current.to !== host) {
+        const { from, to, startedAt } = way.current
+        way.current = { from: hostOnTheWay(from, to, startedAt, now).x, to: host, startedAt: now }
+      }
+      const { from, to, startedAt } = way.current
+      const { x, walking } = still
+        ? { x: host, walking: false }
+        : hostOnTheWay(from, to, startedAt, now)
+      paintStudio(context, {
+        camera: view.shots.talk,
+        time: still ? 0 : now,
+        seated,
+        standing: [{ figure: HOST, at: { x, y: HOST_FLOOR }, walking }],
+        applause: !still && waving !== undefined,
+        colourOf,
+      })
+    },
+    [seated, view, host, waving],
+  )
+  const canvasRef = useStudioCanvas(paint)
+
+  return (
+    <canvas
+      ref={canvasRef}
+      aria-hidden="true"
+      data-testid="greeting-canvas"
+      width={view.width * VIEW.scale}
+      height={view.height * VIEW.scale}
+      className="break-canvas"
+    />
   )
 }

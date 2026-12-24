@@ -32,7 +32,7 @@ export function SeatNames({
               className="break-seat-name"
               style={{
                 left: `${((seats[place] - view.shots.talk.x) / view.width) * 100}%`,
-                width: `${((seats.length > 1 ? seats[1] - seats[0] : sofa.width) / view.width) * 100}%`,
+                maxWidth: `${((seats.length > 1 ? seats[1] - seats[0] : sofa.width) / view.width) * 100}%`,
                 top: `${((104 - view.shots.talk.y) / view.height) * 100}%`,
               }}
             >

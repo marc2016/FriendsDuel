@@ -49,6 +49,17 @@ const taskPanel: TaskPanel = {
         )
       : null
   },
+  figures: (content) => {
+    const { phase, players, categories } = content as WordRoundView
+    return phase === 'writing'
+      ? Object.fromEntries(
+          players.map(({ nickname, filled }) => [
+            nickname,
+            { says: `${filled}/${categories.length}` },
+          ]),
+        )
+      : undefined
+  },
   Choices: WordRoundControls,
 }
 

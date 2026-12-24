@@ -146,11 +146,18 @@ describe('the colour sequence on the phone', () => {
     expect(screen.queryByRole('list', { name: 'Deine Tipps' })).toBeNull()
   })
 
-  it('lists who is still in, then who is out', () => {
+  it('counts who is still in and who is done', () => {
     renderPhone(REPEATING)
 
-    const rows = within(screen.getByRole('region', { name: 'Noch dabei' })).getAllByRole('listitem')
-    expect(rows.map((row) => row.textContent)).toEqual(['Anna1', 'Carla4 ✓', 'BenRaus bei 3'])
+    expect(screen.getByText('Noch 2 dabei · 1 fertig')).toBeVisible()
+  })
+
+  it('has the taps stand above the heads of a large screen and greys out who is out', () => {
+    expect(colourSequence.taskPanel?.figures?.(REPEATING, [])).toMatchObject({
+      Anna: { says: '1' },
+      Carla: { says: '4 ✓' },
+      Ben: { says: 'Raus bei 3', out: true },
+    })
   })
 
   it('names the winning team at the end', () => {

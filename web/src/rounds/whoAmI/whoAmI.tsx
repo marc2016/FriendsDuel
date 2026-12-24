@@ -1,4 +1,5 @@
 import type { WhoAmIEffectUnion, WhoAmISettings, WhoAmIView } from '@/generated/messages'
+import { roomAboveHeads } from '@/lib/roomAboveHeads'
 import type { AvatarCue, RoundEffect, RoundTypeBlocks, TaskPanel } from '@/rounds/roundTypes'
 import { WhoAmIControls } from '@/rounds/whoAmI/WhoAmIControls'
 import { WhoAmIPhoneView } from '@/rounds/whoAmI/WhoAmIPhoneView'
@@ -42,6 +43,21 @@ const taskPanel: TaskPanel = {
             .map(({ nickname }) => [nickname, turn.voted.includes(nickname)]),
         )
       : undefined
+  },
+  ownAnswerField: (content) => {
+    const { players, you } = content as WhoAmIView
+    return players.some(({ nickname, questionsLeft }) => nickname === you && questionsLeft > 0)
+  },
+  figures: (content) => {
+    const { players, reveal } = content as WhoAmIView
+    return reveal || !roomAboveHeads(players)
+      ? undefined
+      : Object.fromEntries(
+          players.map(({ nickname, term, status }) => [
+            nickname,
+            { says: status === 'GUESSED' ? `${term} ✓` : (term ?? '???'), out: status === 'OUT' },
+          ]),
+        )
   },
   Choices: WhoAmIControls,
 }

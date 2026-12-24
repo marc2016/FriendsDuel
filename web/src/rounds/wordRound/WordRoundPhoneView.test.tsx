@@ -630,10 +630,10 @@ describe('WordRoundPhoneView', () => {
     expect(screen.getByText('Punkte im Durchgang: Rot 13 · Blau 23')).toBeVisible()
   })
 
-  it('shows the points of both teams in this round while the second turn is written', () => {
+  it('leaves the points of the round out while the second turn is written', () => {
     render(<WordRoundPhoneView content={WRITING_M} allowedActions={['SUGGEST']} act={vi.fn()} />)
 
-    expect(screen.getByText('Punkte dieser Runde: Rot 13 · Blau 23')).toBeVisible()
+    expect(screen.queryByText(/^Punkte dieser Runde/)).toBeNull()
   })
 
   it('says that the catalog had nothing to play when the round has no turn', () => {

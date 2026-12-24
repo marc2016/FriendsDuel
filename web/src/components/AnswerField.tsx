@@ -26,6 +26,10 @@ type AnswerFieldProps = {
   problem?: string
   label?: string
   submitLabel?: string
+  /** Names the button while the field is empty, where sending it empty means something of its own. */
+  emptyLabel?: string
+  /** Another way to send the same text, with a button of its own. */
+  second?: { label: string; onSubmit: (text: string) => void }
   kind?: 'text' | 'number'
   /** Stands inside the field at its end. */
   unit?: string
@@ -41,6 +45,8 @@ export function AnswerField({
   problem,
   label = 'Antwort',
   submitLabel = 'Abschicken',
+  emptyLabel,
+  second,
   kind = 'text',
   unit,
   large = false,
@@ -109,10 +115,14 @@ export function AnswerField({
     }
   }
 
+  function send(through: (text: string) => void) {
+    setSent({ text, view, cleared: false })
+    through(text)
+  }
+
   function submit(event: FormEvent) {
     event.preventDefault()
-    setSent({ text, view, cleared: false })
-    onSubmit(text)
+    send(onSubmit)
   }
 
   const fieldClass = large
@@ -159,8 +169,20 @@ export function AnswerField({
           size="lg"
           className={large ? 'h-14 text-2xl md:h-18 md:px-10' : undefined}
         >
-          {submitLabel}
+          {text === '' && emptyLabel ? emptyLabel : submitLabel}
         </Button>
+        {second && (
+          <Button
+            type="button"
+            variant="secondary"
+            size="lg"
+            disabled={text === ''}
+            className={large ? 'h-14 text-2xl md:h-18 md:px-6' : undefined}
+            onClick={() => send(second.onSubmit)}
+          >
+            {second.label}
+          </Button>
+        )}
       </div>
       {problem && <Problem>{problem}</Problem>}
     </form>

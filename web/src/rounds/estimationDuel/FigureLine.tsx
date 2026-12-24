@@ -12,15 +12,19 @@ import { shownNumber, withUnit } from '@/rounds/estimationDuel/numbers'
 const FITS_ON_PHONE = 5
 const FITS_ON_WIDE = 9
 
+type Estimate = Pick<EstimationDuelEstimate, 'nickname' | 'team' | 'value' | 'distance'>
+
 type FigureLineProps = {
   answer: number
   unit: string | null
-  estimates: EstimationDuelEstimate[]
+  estimates: Estimate[]
   teams: TeamView[]
+  /** Writes a number, where it is not simply one with a unit. */
+  write?: (value: number) => string
 }
 
 /** The players stand on the number line where they estimated, the right number above its mark. */
-export function FigureLine({ answer, unit, estimates, teams }: FigureLineProps) {
+export function FigureLine({ answer, unit, estimates, teams, write }: FigureLineProps) {
   const { answerAt, places, width } = spreadOnLine(
     answer,
     estimates.map(({ value }) => value),
@@ -28,7 +32,8 @@ export function FigureLine({ answer, unit, estimates, teams }: FigureLineProps) 
   const players = new Map(
     teams.flatMap((team) => team.players).map((player) => [player.nickname, player]),
   )
-  const longest = Math.max(0, ...estimates.map(({ value }) => shownNumber(value, unit).length))
+  const shown = write ?? ((value: number) => shownNumber(value, unit))
+  const longest = Math.max(0, ...estimates.map(({ value }) => shown(value).length))
   return (
     <figure aria-label="Zahlenstrahl" className="figure-line @container w-full">
       {/* Shifted by its own place, the number stays inside the panel and above its mark. */}
@@ -37,7 +42,7 @@ export function FigureLine({ answer, unit, estimates, teams }: FigureLineProps) 
         style={{ marginLeft: `${answerAt * 100}%`, translate: `${-answerAt * 100}% 0` }}
       >
         <span className="sr-only">Richtig: </span>
-        {withUnit(answer, unit)}
+        {write ? `${write(answer)} ${unit ?? ''}` : withUnit(answer, unit)}
       </p>
       <div
         className="relative"
@@ -59,7 +64,7 @@ export function FigureLine({ answer, unit, estimates, teams }: FigureLineProps) 
               key={estimate.nickname}
               estimate={estimate}
               player={players.get(estimate.nickname)}
-              unit={unit}
+              number={shown(estimate.value)}
               at={places[index]}
               width={width}
               rank={rankOf(estimate, estimates)}
@@ -78,32 +83,31 @@ export function FigureLine({ answer, unit, estimates, teams }: FigureLineProps) 
 }
 
 /** Players who were equally far off share a rank. */
-export function rankOf(estimate: EstimationDuelEstimate, estimates: EstimationDuelEstimate[]) {
+export function rankOf(estimate: Estimate, estimates: Estimate[]) {
   return 1 + estimates.filter(({ distance }) => distance < estimate.distance).length
 }
 
 function FigureOnLine({
   estimate,
   player,
-  unit,
+  number,
   at,
   width,
   rank,
   numberOnPhone,
   numberOnWide,
 }: {
-  estimate: EstimationDuelEstimate
+  estimate: Estimate
   player?: PlayerView
-  unit: string | null
+  number: string
   at: number
   width: number
   rank: number
   numberOnPhone: boolean
   numberOnWide: boolean
 }) {
-  const { nickname, team, value } = estimate
+  const { nickname, team } = estimate
   const mood = useAvatarMood(nickname, team)
-  const number = shownNumber(value, unit)
   return (
     <li
       data-team={team}

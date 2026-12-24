@@ -17,11 +17,13 @@ export function Scene({ view }: { view: SurveyBoardView }) {
       <h2 className="text-center text-xl leading-tight font-bold wrap-anywhere md:text-3xl">
         {view.question}
       </h2>
-      <Front view={view} />
-      <LastResult
-        result={view.lastResult}
-        className="min-h-[1.5em] text-center font-semibold wrap-anywhere"
-      />
+      <div className="flex flex-col gap-x-6 gap-y-[inherit] md:flex-row md:flex-wrap md:items-center md:justify-center">
+        <Front view={view} />
+        <LastResult
+          result={view.lastResult}
+          className="min-h-[1.5em] text-center font-semibold wrap-anywhere md:min-h-0"
+        />
+      </div>
       <PotWon />
       <Board slots={view.slots} />
       <div className="flex flex-col gap-1 md:flex-row md:items-center md:justify-center md:gap-x-[3em]">
@@ -33,10 +35,12 @@ export function Scene({ view }: { view: SurveyBoardView }) {
           {view.controlTeam && <span>Kontrolle: Team {TEAM_NAMES[view.controlTeam]}</span>}
           {view.stealingTeam && <span>Klaut: Team {TEAM_NAMES[view.stealingTeam]}</span>}
         </div>
-        <p className="text-center text-sm text-muted-foreground">
-          Punkte dieser Runde: {TEAM_NAMES.RED} {view.roundPoints.RED} · {TEAM_NAMES.BLUE}{' '}
-          {view.roundPoints.BLUE}
-        </p>
+        {(view.phase === 'REVEAL' || view.phase === 'DONE') && (
+          <p className="text-center text-sm text-muted-foreground">
+            Punkte dieser Runde: {TEAM_NAMES.RED} {view.roundPoints.RED} · {TEAM_NAMES.BLUE}{' '}
+            {view.roundPoints.BLUE}
+          </p>
+        )}
       </div>
     </>
   )

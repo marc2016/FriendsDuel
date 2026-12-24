@@ -4,6 +4,7 @@ import type { BlindStopwatchSettings, BlindStopwatchView } from '@/generated/mes
 import { ROUND_TYPE_BLOCKS, type Act, type SignalAt } from '@/rounds/roundTypes'
 import { avatarCues, blindStopwatch } from './blindStopwatch'
 import { bestLine, deviationText, secondsText, summary } from './blindStopwatchText'
+import { onLargeScreen } from '@/test/largeScreen'
 import { RUNNING, SHOWING } from './fixtures'
 
 const DEFAULTS: BlindStopwatchSettings = { rounds: 3, target: 'TEN', points: 15 }
@@ -258,6 +259,18 @@ describe('a heat of the blind stopwatch', () => {
     ])
     expect(screen.getByText('Bester: Dirk · Team Blau +15')).toBeVisible()
     expect(screen.getByText('Runde: Rot 0 · Blau 15')).toBeVisible()
+  })
+
+  it('puts everybody who stopped on the time line and names the ones who did not', () => {
+    onLargeScreen()
+    renderPhone(SHOWING, null)
+    vi.unstubAllGlobals()
+
+    const line = within(screen.getByRole('list', { name: 'Figuren auf dem Zahlenstrahl' }))
+    expect(line.getByText('Dirk')).toBeInTheDocument()
+    expect(line.queryByText('Carla')).toBeNull()
+    expect(screen.getByText('Kein Stopp: Carla')).toBeVisible()
+    expect(screen.getByText('Bester: Dirk · Team Blau +15')).toBeVisible()
   })
 })
 

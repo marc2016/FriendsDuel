@@ -64,7 +64,9 @@ export function PictureZoomPhoneView({ content }: PhoneViewProps) {
         </p>
       )}
       <WrongAnswers view={view} className="text-sm" />
-      <p className="text-sm font-semibold">Punkte dieser Runde: {roundScores(view)}</p>
+      {solution && (
+        <p className="text-sm font-semibold">Punkte dieser Runde: {roundScores(view)}</p>
+      )}
       <p className="text-xs text-muted-foreground">{SOURCE_NOTE}</p>
     </div>
   )

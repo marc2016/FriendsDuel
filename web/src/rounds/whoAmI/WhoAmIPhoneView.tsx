@@ -1,9 +1,11 @@
 import type { WhoAmIView } from '@/generated/messages'
 import { useWideScreen } from '@/lib/useWideScreen'
+import { cn } from '@/lib/utils'
+import { roomAboveHeads } from '@/lib/roomAboveHeads'
 import type { PhoneViewProps } from '@/rounds/roundTypes'
 import { CaptionedHistory } from '@/rounds/whoAmI/History'
 import { Reveal } from '@/rounds/whoAmI/Reveal'
-import { Standings } from '@/rounds/whoAmI/Standings'
+import { isCrowd, Standings } from '@/rounds/whoAmI/Standings'
 import { Vote } from '@/rounds/whoAmI/Vote'
 import { WhoAmIControls } from '@/rounds/whoAmI/WhoAmIControls'
 
@@ -13,6 +15,7 @@ export function WhoAmIPhoneView({ content, allowedActions, act, problem }: Phone
   if (view.reveal) {
     return <Reveal reveal={view.reveal} />
   }
+  const termsAboveHeads = wide && roomAboveHeads(view.players)
   const own = view.players.find((player) => player.nickname === view.you)
   const atTurn = view.players.find((player) => player.nickname === view.turn?.player)
   const othersHistory = atTurn && atTurn !== own ? view.histories[atTurn.nickname] : undefined
@@ -20,10 +23,17 @@ export function WhoAmIPhoneView({ content, allowedActions, act, problem }: Phone
     <WhoAmIControls content={content} allowedActions={allowedActions} act={act} problem={problem} />
   )
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 md:grid md:grid-cols-[minmax(0,5fr)_minmax(0,4fr)] md:gap-x-8">
+    <div
+      className={cn(
+        'mx-auto flex w-full max-w-6xl flex-col gap-3',
+        !termsAboveHeads &&
+          !isCrowd(view.players) &&
+          'md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-x-8',
+      )}
+    >
       <div className="flex flex-col gap-3">
         {view.turn && atTurn && (
-          <h2 className="text-center text-2xl leading-tight font-bold wrap-anywhere">
+          <h2 className="text-center text-2xl leading-tight font-bold wrap-anywhere md:text-4xl">
             {atTurn.nickname} ist am Zug
           </h2>
         )}
@@ -50,7 +60,7 @@ export function WhoAmIPhoneView({ content, allowedActions, act, problem }: Phone
           <CaptionedHistory label="Dein Frageverlauf" entries={view.histories[own.nickname]} />
         )}
       </div>
-      <Standings players={view.players} />
+      {!termsAboveHeads && <Standings players={view.players} />}
     </div>
   )
 }

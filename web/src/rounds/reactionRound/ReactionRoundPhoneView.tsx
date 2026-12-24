@@ -1,8 +1,25 @@
-import type { ReactionRoundView } from '@/generated/messages'
+import type { ReactionRoundResult, ReactionRoundView } from '@/generated/messages'
 import { Ranking, winnersLine } from '@/rounds/reactionRound/Ranking'
 import { ReactionButton } from '@/rounds/reactionRound/ReactionButton'
+import { cn } from '@/lib/utils'
+import { WinnersPodium } from '@/rounds/reactionRound/WinnersPodium'
 import { heatLine, pointsOfBothTeams } from '@/rounds/reactionRound/reactionTimes'
 import type { PhoneViewProps } from '@/rounds/roundTypes'
+
+/** The three fastest stand on the podium, everybody else in the list below it. */
+function Result({ result }: { result: ReactionRoundResult }) {
+  const fastest = result.ranking.filter(({ outcome }) => outcome === 'TIME').slice(0, 3)
+  return (
+    <>
+      {fastest.length > 0 && <WinnersPodium fastest={fastest} points={result.points} />}
+      <Ranking
+        result={result}
+        from={fastest.length}
+        className={cn(result.ranking.length > 7 && 'max-md:text-sm md:grid-cols-2')}
+      />
+    </>
+  )
+}
 
 export function ReactionRoundPhoneView({
   content,
@@ -39,7 +56,7 @@ export function ReactionRoundPhoneView({
           <p className="panel-lit rounded-lg px-[0.75em] py-[0.25em] text-center font-semibold">
             {winnersLine(view.result)}
           </p>
-          <Ranking result={view.result} />
+          <Result result={view.result} />
         </>
       )}
       {view.phase === 'over' && <p className="text-center">Die Reaktionsrunde ist vorbei.</p>}

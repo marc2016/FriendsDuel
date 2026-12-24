@@ -1,7 +1,12 @@
-import type { DrawingGuessEffectUnion, DrawingGuessSettings } from '@/generated/messages'
+import type {
+  DrawingGuessEffectUnion,
+  DrawingGuessSettings,
+  DrawingGuessView,
+} from '@/generated/messages'
 import { DrawingGuessPhoneView } from '@/rounds/drawingGuess/DrawingGuessPhoneView'
 import { DrawingGuessSettingsFields } from '@/rounds/drawingGuess/DrawingGuessSettingsFields'
 import { DrawingGuessSpectatorView } from '@/rounds/drawingGuess/DrawingGuessSpectatorView'
+import { roomAboveHeads } from '@/lib/roomAboveHeads'
 import type { AvatarCue, RoundEffect, RoundTypeBlocks } from '@/rounds/roundTypes'
 import { ExampleClip } from '@/rounds/drawingGuess/ExampleClip'
 
@@ -45,7 +50,20 @@ export const drawingGuess: RoundTypeBlocks = {
   PhoneView: DrawingGuessPhoneView,
   SpectatorView: DrawingGuessSpectatorView,
   ExampleClip,
-  taskPanel: { camera: 'close' },
+  taskPanel: {
+    camera: 'close',
+    // The last guess of everybody; with larger teams the guesses stand beside the sheet.
+    figures: (content, players) => {
+      const { guesses, phase } = content as DrawingGuessView
+      if (phase !== 'DRAWING' || !roomAboveHeads(players)) return undefined
+      return Object.fromEntries(
+        guesses.map(({ player, text, near }) => [
+          player,
+          { says: near ? 'Nah dran!' : (text ?? '') },
+        ]),
+      )
+    },
+  },
   answerField: { placeholder: 'Dein Tipp', maxLength: 40 },
   avatarCues,
 }

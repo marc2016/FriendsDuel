@@ -2092,6 +2092,62 @@
   box-shadow: 0 0 0.75rem 0.25rem color-mix(in srgb, var(--lamp-lit) 55%, transparent);
 }
 
+/* What a player says or knows, above the head (issue 207). The place stays free while nobody says
+   anything, so that no figure moves when a bubble appears. */
+.figure-note {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  width: 100%;
+  min-height: 1.75rem;
+  flex: 1 0 auto;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 0.5rem;
+}
+
+/* A long text grows upwards, so that heads and names of a row stay on one line. */
+.figure-note ~ .podium-seat-front {
+  flex: none;
+}
+
+.figure-note-bubble {
+  position: relative;
+  display: -webkit-box;
+  overflow: hidden;
+  max-width: 100%;
+  padding: 0 0.375rem;
+  border: 2px solid var(--ink);
+  background-color: var(--foreground);
+  color: var(--ink);
+  -webkit-box-orient: vertical;
+  font-size: 1rem;
+  font-weight: 700;
+  -webkit-line-clamp: 3;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .figure-note-bubble {
+    animation: note-appears 0.25s ease-out;
+  }
+}
+
+@keyframes note-appears {
+  from {
+    transform: scale(0.6);
+  }
+}
+
+/* Two rows beside the tall wall have to fit a laptop of 768 px in height. */
+@media (width >= theme(--breakpoint-md)) {
+  .own-studio-side [data-stacked] .podium-figure {
+    max-width: 11dvh;
+  }
+}
+
 /* The own screen of a player in the studio: both desks below the wall on a large screen. */
 .own-studio-teams {
   display: grid;
@@ -2267,6 +2323,18 @@
   }
 }
 
+/* One field with two buttons at the own turn of „Wer bin ich?“. */
+.studio-bar-question {
+  width: 100%;
+}
+
+@media (width >= theme(--breakpoint-md)) {
+  .studio-bar-question {
+    width: 44rem;
+    max-width: 100%;
+  }
+}
+
 .studio-bar-input {
   width: 34rem;
   max-width: 100%;
@@ -2302,7 +2370,7 @@
   height: 3rem;
 }
 
-.studio-bar-input button {
+:is(.studio-bar-input, .studio-bar-question) button {
   padding-inline: 1rem;
   font-size: 1.25rem;
 }

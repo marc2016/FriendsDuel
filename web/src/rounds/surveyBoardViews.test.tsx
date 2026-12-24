@@ -246,8 +246,8 @@ describe('surveyBoard views', () => {
     expect(screen.getByText('Strikes: 1')).toBeInTheDocument()
     expect(screen.getByText('Kontrolle: Team Blau')).toBeInTheDocument()
   })
-  it('shows the strikes and the points of both teams in this round', () => {
-    renderPhoneView({ ...doraAtTurnForBlue, roundPoints: { RED: 96, BLUE: 0 } })
+  it('shows the strikes and at the reveal the points of both teams in this round', () => {
+    renderPhoneView({ ...doraAtTurnForBlue, phase: 'REVEAL', roundPoints: { RED: 96, BLUE: 0 } })
 
     expect(screen.getByText('Strikes: 1')).toBeInTheDocument()
     expect(screen.getByText('Punkte dieser Runde: Rot 96 · Blau 0')).toBeInTheDocument()

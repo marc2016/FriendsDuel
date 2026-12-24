@@ -1,6 +1,11 @@
 import { render, screen, within } from '@testing-library/react'
 import type { ComponentProps } from 'react'
-import type { EstimationDuelView, PlayerView, RoomView } from '@/generated/messages'
+import type {
+  ColourSequenceView,
+  EstimationDuelView,
+  PlayerView,
+  RoomView,
+} from '@/generated/messages'
 import { MatchPage } from '@/pages/MatchPage'
 import { HAMBURG, HAMBURG_REVEALED } from '@/rounds/estimationDuel/fixtures'
 import { snakesView } from '@/rounds/pixelSnakes/fixtures'
@@ -10,6 +15,7 @@ import {
   ignoredInterventions,
   ignoredSettingsControls,
 } from '@/test/rooms'
+import { onLargeScreen } from '@/test/largeScreen'
 
 const player = (nickname: string): PlayerView => ({
   nickname,
@@ -124,11 +130,7 @@ describe('the game page of a round with a task panel', () => {
   })
 
   it('shows both teams on a large screen, and the field in the bar at the bottom', () => {
-    vi.stubGlobal('matchMedia', () => ({
-      matches: true,
-      addEventListener: vi.fn(),
-      removeEventListener: vi.fn(),
-    }))
+    onLargeScreen()
     renderMatch(HAMBURG)
     vi.unstubAllGlobals()
 
@@ -174,11 +176,7 @@ describe('the game page of a round with a task panel', () => {
     }
 
     it('shows both teams with their points on a large screen and the controls in the bar', () => {
-      vi.stubGlobal('matchMedia', () => ({
-        matches: true,
-        addEventListener: vi.fn(),
-        removeEventListener: vi.fn(),
-      }))
+      onLargeScreen()
       renderMatch(HAMBURG, { room: snakesRoom() })
       vi.unstubAllGlobals()
 
@@ -199,6 +197,62 @@ describe('the game page of a round with a task panel', () => {
       expect(screen.queryByRole('region', { name: 'Team Rot' })).toBeNull()
       const controls = within(screen.getByRole('region', { name: 'Steuerung' }))
       expect(controls.getByRole('button', { name: 'Hoch' })).toBeVisible()
+    })
+  })
+
+  describe('with notes above the heads', () => {
+    const coloursRoom = (): RoomView => {
+      const room = roomWith(HAMBURG)
+      const players = [
+        { nickname: 'Anna', team: 'RED' as const, taps: 2, done: false, outAt: null },
+        { nickname: 'Ben', team: 'RED' as const, taps: 1, done: false, outAt: 3 },
+      ].map((each) => ({ ...each, removed: false }))
+      const content: ColourSequenceView = {
+        phase: 'repeating',
+        length: 4,
+        step: 4,
+        lit: null,
+        showOnPhones: true,
+        players,
+        myTaps: [],
+        me: 'Anna',
+        winners: [],
+      }
+      const round = {
+        ...room.match!.round!,
+        roundType: 'colourSequence',
+        atTurn: ['Anna'],
+        content,
+      }
+      return { ...room, match: { ...room.match!, round } }
+    }
+
+    it('shows them on a large screen, greys out who is out and keeps the turn for screen readers', () => {
+      onLargeScreen()
+      renderMatch(HAMBURG, { room: coloursRoom() })
+      vi.unstubAllGlobals()
+
+      expect(screen.getAllByTestId('figure-note').map((note) => note.textContent)).toEqual([
+        '2',
+        'Raus bei 3',
+      ])
+      const red = within(screen.getByRole('region', { name: 'Team Rot' }))
+      expect(red.getByRole('img', { name: 'Ben' }).closest('.podium-figure')).toHaveClass(
+        'grayscale',
+      )
+      expect(red.getByText('Anna')).toHaveAttribute('data-spotlit', 'true')
+      expect(screen.getByText('Am Zug: Anna')).toHaveClass('sr-only')
+    })
+
+    it('names on a phone who is at turn, but not that everybody is', () => {
+      const room = coloursRoom()
+      const { rerender } = renderMatch(HAMBURG, { room })
+      expect(screen.getByText('Am Zug: Anna')).not.toHaveClass('sr-only')
+      rerender(<div />)
+
+      const round = { ...room.match!.round!, everyoneAtTurn: true }
+      renderMatch(HAMBURG, { room: { ...room, match: { ...room.match!, round } } })
+      expect(screen.queryByText(/^Am Zug/)).toBeNull()
     })
   })
 })

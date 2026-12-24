@@ -105,10 +105,13 @@ type SettingsSection = (typeof SETTINGS_SECTIONS)[number]
 export async function pressInMenu(page: Page, name: string) {
   const button = page.getByRole('button', { name, exact: true })
   const menu = page.getByRole('button', { name: /^(Admin-)?Menü$/ })
-  await expect(button.or(menu).first()).toBeVisible()
-  if (!(await button.isVisible())) {
-    await menu.click()
-  }
+  // When the room moves on to its next page, a menu opened just before goes away with the old one.
+  await expect(async () => {
+    if (!(await button.isVisible())) {
+      await menu.click({ timeout: 1_000 })
+    }
+    await expect(button).toBeVisible({ timeout: 1_000 })
+  }).toPass()
   await button.click()
 }
 

@@ -37,6 +37,7 @@ const GAMES = {
   sockHunt: { base: "#123a5e", ray: "#1a4c78", star: "#ffd23f" },
   sameWavelength: { base: "#101044", ray: "#1a1a62", star: "#ff8a96" },
   confettiBomb: { base: "#24103a", ray: "#361a54", star: "#ff8a96" },
+  pixelRace: { base: "#0f2e22", ray: "#16422f", star: "#ff3b4f" },
   hotPotato: { base: "#3a1a06", ray: "#52260c", star: "#ffd23f" },
 };
 

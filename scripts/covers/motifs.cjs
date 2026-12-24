@@ -414,6 +414,28 @@ const MOTIFS = [
     ]),
   },
   {
+    id: "pixelRace",
+    name: "Pixel-Rennen",
+    grid: fromRows([
+      "................",
+      ".WKWK...........",
+      ".KWKW.....WKWK..",
+      ".WKWK.....KWKW..",
+      ".L........L.....",
+      ".L........L.....",
+      "................",
+      ".....KKKKKK.....",
+      "....KRRbbbbK....",
+      "...KRRRbbbbbK...",
+      ".KKRRRRRRRRRRKK.",
+      "KpRRRRRRRRRRRRYK",
+      "KRRKKKRRRRKKKRRK",
+      ".KKKLKKKKKKLKKK.",
+      "...KKK....KKK...",
+      "................",
+    ]),
+  },
+  {
     id: "pixelSnakes",
     name: "Pixel-Schlangen",
     grid: fromRows([

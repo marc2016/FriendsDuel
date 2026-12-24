@@ -1,0 +1,296 @@
+{
+  "pack": "maerchen",
+  "name": "Märchen & Fantasie",
+  "language": "de",
+  "reviewed": true,
+  "sentences": [
+    {
+      "id": "whisper-ma-0001",
+      "sentence": "Ein Drache pustet Geburtstagskerzen aus"
+    },
+    {
+      "id": "whisper-ma-0002",
+      "sentence": "Eine Prinzessin küsst einen Staubsauger"
+    },
+    {
+      "id": "whisper-ma-0003",
+      "sentence": "Ein Ritter rutscht in seiner Rüstung aus"
+    },
+    {
+      "id": "whisper-ma-0004",
+      "sentence": "Eine Hexe fliegt auf einem Staubsauger"
+    },
+    {
+      "id": "whisper-ma-0005",
+      "sentence": "Ein Zwerg gießt einen riesigen Pilz"
+    },
+    {
+      "id": "whisper-ma-0006",
+      "sentence": "Ein Einhorn hat einen Donut auf dem Horn"
+    },
+    {
+      "id": "whisper-ma-0007",
+      "sentence": "Ein König sucht seine Krone im Kühlschrank"
+    },
+    {
+      "id": "whisper-ma-0008",
+      "sentence": "Eine Meerjungfrau kauft Schuhe"
+    },
+    {
+      "id": "whisper-ma-0009",
+      "sentence": "Ein Riese stolpert über ein Dorf"
+    },
+    {
+      "id": "whisper-ma-0010",
+      "sentence": "Ein Vampir trinkt Tomatensaft"
+    },
+    {
+      "id": "whisper-ma-0011",
+      "sentence": "Eine Fee zaubert aus Versehen einen Elefanten"
+    },
+    {
+      "id": "whisper-ma-0012",
+      "sentence": "Ein Wolf verkleidet sich als Oma"
+    },
+    {
+      "id": "whisper-ma-0013",
+      "sentence": "Ein Froschkönig sitzt in der Badewanne"
+    },
+    {
+      "id": "whisper-ma-0014",
+      "sentence": "Ein Geist hängt sich zum Trocknen auf"
+    },
+    {
+      "id": "whisper-ma-0015",
+      "sentence": "Eine Mumie wickelt sich ab"
+    },
+    {
+      "id": "whisper-ma-0016",
+      "sentence": "Ein Zauberer verwandelt sich in eine Teekanne"
+    },
+    {
+      "id": "whisper-ma-0017",
+      "sentence": "Drei kleine Schweinchen bauen ein Hochhaus"
+    },
+    {
+      "id": "whisper-ma-0018",
+      "sentence": "Ein Prinz verheddert sich in langen Haaren"
+    },
+    {
+      "id": "whisper-ma-0019",
+      "sentence": "Eine Königin fährt mit dem Roller"
+    },
+    {
+      "id": "whisper-ma-0020",
+      "sentence": "Ein Kobold versteckt Gold unter dem Bett"
+    },
+    {
+      "id": "whisper-ma-0021",
+      "sentence": "Ein Werwolf geht zum Hundefriseur"
+    },
+    {
+      "id": "whisper-ma-0022",
+      "sentence": "Ein Yeti baut einen Schneemann"
+    },
+    {
+      "id": "whisper-ma-0023",
+      "sentence": "Eine Hexe kocht Suppe für einen Raben"
+    },
+    {
+      "id": "whisper-ma-0024",
+      "sentence": "Ein Ritter reitet auf einem Schwein"
+    },
+    {
+      "id": "whisper-ma-0025",
+      "sentence": "Ein Flaschengeist passt nicht mehr in die Flasche"
+    },
+    {
+      "id": "whisper-ma-0026",
+      "sentence": "Eine Prinzessin schläft auf hundert Matratzen"
+    },
+    {
+      "id": "whisper-ma-0027",
+      "sentence": "Ein Drache geht mit einer Prinzessin tanzen"
+    },
+    {
+      "id": "whisper-ma-0028",
+      "sentence": "Ein Roboter trägt eine Ritterrüstung"
+    },
+    {
+      "id": "whisper-ma-0029",
+      "sentence": "Ein Kater trägt rote Stiefel"
+    },
+    {
+      "id": "whisper-ma-0030",
+      "sentence": "Ein Troll zählt sein Kleingeld"
+    },
+    {
+      "id": "whisper-ma-0031",
+      "sentence": "Ein Zentaur kauft vier Schuhe"
+    },
+    {
+      "id": "whisper-ma-0032",
+      "sentence": "Eine Fee steckt im Spinnennetz fest"
+    },
+    {
+      "id": "whisper-ma-0033",
+      "sentence": "Ein Superheld bleibt mit dem Umhang in der Tür hängen"
+    },
+    {
+      "id": "whisper-ma-0034",
+      "sentence": "Eine Superheldin bügelt ihren Umhang"
+    },
+    {
+      "id": "whisper-ma-0035",
+      "sentence": "Ein Monster hat Angst vor dem Kind im Bett"
+    },
+    {
+      "id": "whisper-ma-0036",
+      "sentence": "Der Weihnachtsmann passt nicht durch den Schornstein"
+    },
+    {
+      "id": "whisper-ma-0037",
+      "sentence": "Der Osterhase bemalt einen Fußball"
+    },
+    {
+      "id": "whisper-ma-0038",
+      "sentence": "Ein Rentier hat eine Glühbirne als Nase"
+    },
+    {
+      "id": "whisper-ma-0039",
+      "sentence": "Ein Riese benutzt einen Baum als Zahnstocher"
+    },
+    {
+      "id": "whisper-ma-0040",
+      "sentence": "Ein Zwerg fährt in einem Schuh über den See"
+    },
+    {
+      "id": "whisper-ma-0041",
+      "sentence": "Eine Hexe macht den Führerschein für ihren Besen"
+    },
+    {
+      "id": "whisper-ma-0042",
+      "sentence": "Ein König spielt Karten mit seinem Diener"
+    },
+    {
+      "id": "whisper-ma-0043",
+      "sentence": "Ein Drache hat Schnupfen"
+    },
+    {
+      "id": "whisper-ma-0044",
+      "sentence": "Ein Seeungeheuer trägt einen Schwimmreifen"
+    },
+    {
+      "id": "whisper-ma-0045",
+      "sentence": "Eine Prinzessin gewinnt beim Tauziehen"
+    },
+    {
+      "id": "whisper-ma-0046",
+      "sentence": "Ein Geist spielt Verstecken und verliert"
+    },
+    {
+      "id": "whisper-ma-0047",
+      "sentence": "Ein Zauberer sucht das Kaninchen im Hut"
+    },
+    {
+      "id": "whisper-ma-0048",
+      "sentence": "Ein Pirat kuschelt mit seinem Teddy"
+    },
+    {
+      "id": "whisper-ma-0049",
+      "sentence": "Ein Alien und ein Ritter trinken Tee"
+    },
+    {
+      "id": "whisper-ma-0050",
+      "sentence": "Ein Einhorn steckt mit dem Horn in einem Baum fest"
+    },
+    {
+      "id": "whisper-ma-0051",
+      "sentence": "Eine Meerjungfrau fährt Achterbahn"
+    },
+    {
+      "id": "whisper-ma-0052",
+      "sentence": "Ein Phönix grillt Würstchen"
+    },
+    {
+      "id": "whisper-ma-0053",
+      "sentence": "Ein Zyklop kauft eine Brille"
+    },
+    {
+      "id": "whisper-ma-0054",
+      "sentence": "Eine Zahnfee trägt einen riesigen Zahn"
+    },
+    {
+      "id": "whisper-ma-0055",
+      "sentence": "Ein Sandmann schläft selbst ein"
+    },
+    {
+      "id": "whisper-ma-0056",
+      "sentence": "Ein Lebkuchenhaus bekommt ein neues Dach aus Keksen"
+    },
+    {
+      "id": "whisper-ma-0057",
+      "sentence": "Ein Lebkuchenmann läuft vor einem Kind weg"
+    },
+    {
+      "id": "whisper-ma-0058",
+      "sentence": "Eine Königin sitzt auf einem Klappstuhl"
+    },
+    {
+      "id": "whisper-ma-0059",
+      "sentence": "Ein Elf packt sich selbst als Geschenk ein"
+    },
+    {
+      "id": "whisper-ma-0060",
+      "sentence": "Ein Wikinger pustet in einen Kaffee"
+    },
+    {
+      "id": "whisper-ma-0061",
+      "sentence": "Ein Gartenzwerg wird lebendig und mäht den Rasen"
+    },
+    {
+      "id": "whisper-ma-0062",
+      "sentence": "Ein Drache röstet Marshmallows mit seinem Atem"
+    },
+    {
+      "id": "whisper-ma-0063",
+      "sentence": "Ein Hofnarr kitzelt den König"
+    },
+    {
+      "id": "whisper-ma-0064",
+      "sentence": "Ein Riese weint einen See"
+    },
+    {
+      "id": "whisper-ma-0065",
+      "sentence": "Eine Hexe verwechselt Zucker und Salz"
+    },
+    {
+      "id": "whisper-ma-0066",
+      "sentence": "Ein Prinz bringt eine Pizza statt Rosen"
+    },
+    {
+      "id": "whisper-ma-0067",
+      "sentence": "Ein Ritter putzt seinem Pferd die Zähne"
+    },
+    {
+      "id": "whisper-ma-0068",
+      "sentence": "Ein Monster unter dem Bett liest ein Buch"
+    },
+    {
+      "id": "whisper-ma-0069",
+      "sentence": "Eine Fee fährt mit der U-Bahn"
+    },
+    {
+      "id": "whisper-ma-0070",
+      "sentence": "Ein Troll verlangt Zoll für eine Pfütze"
+    },
+    {
+      "id": "whisper-ma-0071",
+      "sentence": "Ein Goldesel frisst ein Sparschwein"
+    },
+    {
+      "id": "whisper-ma-0072",
+      "sentence": "Ein Schatz liegt unter einem schlafenden Drachen"
+    }
+  ]
+}

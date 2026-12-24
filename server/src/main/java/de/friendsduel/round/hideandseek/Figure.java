@@ -1,6 +1,9 @@
 package de.friendsduel.round.hideandseek;
 
 import de.friendsduel.room.Nickname;
+import de.friendsduel.round.walking.StepAllowance;
+import de.friendsduel.round.walking.Walker;
+import de.friendsduel.round.walking.WorldMap;
 import java.time.Instant;
 import org.jspecify.annotations.Nullable;
 

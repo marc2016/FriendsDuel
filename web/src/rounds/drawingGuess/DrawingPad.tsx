@@ -1,5 +1,5 @@
 import { InBar } from '@/components/InBar'
-import { useEffect, useRef, useState, type PointerEvent } from 'react'
+import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react'
 import { Problem } from '@/components/Problem'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
@@ -24,27 +24,41 @@ type DrawingPadProps = {
   pictureNumber: number
   fromServer: readonly Stroke[]
   onPiece: (text: string) => void
-  onClear: () => void
+  /** Without it the pad has no button to clear the sheet. */
+  onClear?: () => void
+  /** Takes the last stroke back; without it the pad has no button for that. */
+  onUndo?: () => void
   problem?: string
+  sendEveryMillis?: number
+  /** Further controls of the game, in one row with the tools. */
+  children?: ReactNode
 }
 
 type Drawing = { id: number; tool: string; points: Point[]; unsent: Point[] }
 
 /**
  * The drawer's sheet: draws at once on the own device and sends the new points of the stroke
- * every 60 milliseconds as a piece of the stroke.
+ * every 60 milliseconds as a piece of the stroke, or as often as `sendEveryMillis` says.
  */
 export function DrawingPad({
   pictureNumber,
   fromServer,
   onPiece,
   onClear,
+  onUndo,
   problem,
+  sendEveryMillis = SEND_EVERY_MILLIS,
+  children,
 }: DrawingPadProps) {
   const [tool, setTool] = useState<string>(PEN_COLOURS[0].tool)
   const [own, setOwn] = useState<{ picture: number; strokes: Stroke[] }>({
     picture: pictureNumber,
     strokes: [],
+  })
+  // Remembered by number, so that an older view of the server does not bring a stroke back.
+  const [undone, setUndone] = useState<{ picture: number; ids: number[] }>({
+    picture: pictureNumber,
+    ids: [],
   })
   const drawing = useRef<Drawing | null>(null)
   const sendPiece = useRef(onPiece)
@@ -53,7 +67,8 @@ export function DrawingPad({
   }, [onPiece])
 
   const ownStrokes = own.picture === pictureNumber ? own.strokes : []
-  const shown = mergedStrokes(fromServer, ownStrokes)
+  const undoneIds = undone.picture === pictureNumber ? undone.ids : []
+  const shown = mergedStrokes(fromServer, ownStrokes).filter(({ id }) => !undoneIds.includes(id))
 
   const flush = () => {
     const current = drawing.current
@@ -69,9 +84,9 @@ export function DrawingPad({
   }
 
   useEffect(() => {
-    const sending = setInterval(flush, SEND_EVERY_MILLIS)
+    const sending = setInterval(flush, sendEveryMillis)
     return () => clearInterval(sending)
-  }, [])
+  }, [sendEveryMillis])
 
   const pointOf = (event: PointerEvent<HTMLCanvasElement>): Point => {
     const box = event.currentTarget.getBoundingClientRect()
@@ -103,7 +118,7 @@ export function DrawingPad({
   const start = (event: PointerEvent<HTMLCanvasElement>) => {
     event.preventDefault()
     event.currentTarget.setPointerCapture?.(event.pointerId)
-    const highest = Math.max(0, ...shown.map((stroke) => stroke.id))
+    const highest = Math.max(0, ...undoneIds, ...shown.map((stroke) => stroke.id))
     drawing.current = { id: highest + 1, tool, points: [], unsent: [] }
     addPoint(pointOf(event))
   }
@@ -122,7 +137,13 @@ export function DrawingPad({
   const clear = () => {
     end()
     setOwn({ picture: pictureNumber, strokes: [] })
-    onClear()
+    onClear?.()
+  }
+
+  const undo = () => {
+    end()
+    setUndone({ picture: pictureNumber, ids: [...undoneIds, shown.at(-1)!.id] })
+    onUndo?.()
   }
 
   return (
@@ -160,9 +181,17 @@ export function DrawingPad({
           >
             Radierer
           </Button>
-          <Button type="button" variant="danger" onClick={clear}>
-            Alles löschen
-          </Button>
+          {onUndo && (
+            <Button type="button" variant="secondary" disabled={shown.length === 0} onClick={undo}>
+              Zurück
+            </Button>
+          )}
+          {onClear && (
+            <Button type="button" variant="danger" onClick={clear}>
+              Alles löschen
+            </Button>
+          )}
+          {children}
         </div>
       </InBar>
     </div>

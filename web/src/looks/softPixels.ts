@@ -3,7 +3,7 @@
 // patches side by side share the line between them, so nothing gapes.
 
 type Pixels = { data: ArrayLike<number>; width: number; height: number }
-type Point = { x: number; y: number }
+export type Point = { x: number; y: number }
 
 /** How far a corner is cut at most, in drawn pixels, and how far where the line goes on in steps. */
 const ROUND = 3

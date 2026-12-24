@@ -20,7 +20,23 @@
   }
 }
 
-/* Hints between the controls of a phone lie right on the light floor of the studio. */
-[data-look='animated'] .studio-controls p.text-sm:not(.panel *) {
-  color: var(--ink);
+/* Hints between the controls of a phone lie on the wall or on the light floor of the studio, so they
+   bring a dark ground of their own. */
+[data-look='animated'] .studio-controls {
+  p:not([class*='panel'], [class*='bg-'], [class*='panel'] *, .bg-background *) {
+    width: fit-content;
+    margin-inline: auto;
+    padding: 0.1em 0.8em;
+    border-radius: 1em;
+    background-color: var(--ink);
+  }
+
+  .bg-background {
+    border-radius: 1.25rem;
+  }
+}
+
+/* Fields are see-through, which leaves too little contrast on the light floor. */
+[data-look='animated'] .own-studio :is(input, textarea):not(.studio-wall *) {
+  background-color: var(--ink);
 }

@@ -265,7 +265,7 @@ class SiteAdminAcceptanceTest {
       String code = anna.openRoom("Anna");
       siteAdmin.signInAsSiteAdmin(SECRET);
 
-      JsonNode view = siteAdmin.joinRoom(code, "Marc", "BLUE");
+      JsonNode view = siteAdmin.joinRoomWaitingForView(code, "Marc", "BLUE");
 
       assertThat(view.get("type").asString()).isEqualTo("roomView");
       assertThat(RoomViews.playerIn(view, "Marc").get("self").asBoolean()).isTrue();

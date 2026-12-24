@@ -20,6 +20,7 @@ export const GAMES = [
   ['blindStopwatch', 'Blind-Stoppuhr', 'Genau 10 Sekunden treffen, obwohl die Uhr nach 3 Sekunden verschwindet.'],
   ['pixelSnakes', 'Pixel-Schlangen', 'Alle auf einem Feld, das Handy wird zum Steuerkreuz.'],
   ['hideAndSeek', 'Versteckspiel', 'Als Fass verkleidet im Dunkeln stehen und hoffen, dass die Taschenlampe weiterzieht.'],
+  ['timeline', 'Zeitstrahl', 'Was war zuerst da? Ordnet Ereignisse ein, und klaut den anderen ihre Karten.'],
   ['alienAlarm', 'Alien-Alarm', 'Mit Lasern die Station halten, während von allen Seiten Aliens kommen.'],
   ['sockHunt', 'Sockenjagd', 'Geflügelte Socken mit Wäscheklammern einfangen, am besten gleich als Paar.'],
   ['sameWavelength', 'Gleiche Welle', 'Wie peinlich sind Socken in Sandalen? Ein Hinweis, ein Zeiger und viel Streit.'],

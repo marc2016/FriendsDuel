@@ -26,6 +26,7 @@ import de.friendsduel.room.ShowAdvance;
 import de.friendsduel.round.BotMinds;
 import de.friendsduel.round.RoundTypes;
 import de.friendsduel.round.posterround.tmdb.TmdbClient;
+import de.friendsduel.siteadmin.AdminLog;
 import de.friendsduel.siteadmin.SiteAdminSignIn;
 import de.friendsduel.siteadmin.SiteSettings;
 import de.friendsduel.stats.Evenings;
@@ -91,7 +92,7 @@ class RoomSocketHandlerTest {
           (moment, action) -> scheduled.add(action),
           NO_ROUND_TYPES,
           new SiteAdminSignIn(SITE_ADMIN_SECRET, Clock.systemUTC()),
-          new SiteAdmins(rooms, participants),
+          new SiteAdmins(rooms, participants, mock(Accounts.class)),
           mock(SiteSettings.class),
           mock(TmdbClient.class),
           new DeviceOrigins("localhost"),
@@ -100,6 +101,8 @@ class RoomSocketHandlerTest {
           mock(Evenings.class),
           BotMinds.NONE,
           mock(RoomAiKeySettings.class),
+          mock(AdminLog.class),
+          mock(ServerStatus.class),
           false,
           Duration.ZERO,
           ShowAdvance.AUTOMATIC);
@@ -548,7 +551,7 @@ class RoomSocketHandlerTest {
         (moment, action) -> {},
         NO_ROUND_TYPES,
         new SiteAdminSignIn(SITE_ADMIN_SECRET, Clock.systemUTC()),
-        new SiteAdmins(rooms, participantsWithKey),
+        new SiteAdmins(rooms, participantsWithKey, mock(Accounts.class)),
         mock(SiteSettings.class),
         mock(TmdbClient.class),
         new DeviceOrigins("localhost"),
@@ -557,6 +560,8 @@ class RoomSocketHandlerTest {
         mock(Evenings.class),
         BotMinds.NONE,
         mock(RoomAiKeySettings.class),
+        mock(AdminLog.class),
+        mock(ServerStatus.class),
         false,
         Duration.ZERO,
         ShowAdvance.AUTOMATIC);

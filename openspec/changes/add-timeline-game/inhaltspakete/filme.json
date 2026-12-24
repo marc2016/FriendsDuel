@@ -1,0 +1,808 @@
+{
+  "pack": "filme",
+  "name": "Filme & Serien",
+  "language": "de",
+  "reviewed": true,
+  "cards": [
+    {
+      "id": "zeit-fi-0001",
+      "title": "Die Reise zum Mond",
+      "event": "Kinofilm",
+      "year": 1902,
+      "about": false,
+      "fact": "Berühmt ist das Bild, in dem die Rakete dem Mond im Auge steckt.",
+      "source": "Wikipedia: Die Reise zum Mond",
+      "icon": "rocket"
+    },
+    {
+      "id": "zeit-fi-0002",
+      "title": "Kino der Brüder Lumière in Paris",
+      "event": "erste Vorführung gegen Eintritt",
+      "year": 1895,
+      "about": false,
+      "fact": "Gezeigt wurden zehn kurze Filme, zusammen etwa 20 Minuten.",
+      "source": "Wikipedia: Brüder Lumière",
+      "icon": "film"
+    },
+    {
+      "id": "zeit-fi-0003",
+      "title": "Charlie Chaplins „The Kid“",
+      "event": "Kinofilm",
+      "year": 1921,
+      "about": false,
+      "fact": "Der kleine Jackie Coogan wurde damit einer der ersten Kinderstars.",
+      "source": "Wikipedia: The Kid (1921)",
+      "icon": "film"
+    },
+    {
+      "id": "zeit-fi-0004",
+      "title": "Metropolis",
+      "event": "Kinofilm",
+      "year": 1927,
+      "about": false,
+      "fact": "Lange fehlte ein Teil des Films, bis in Buenos Aires eine alte Kopie auftauchte.",
+      "source": "Wikipedia: Metropolis (Film)",
+      "icon": "film"
+    },
+    {
+      "id": "zeit-fi-0005",
+      "title": "Micky Maus in „Steamboat Willie“",
+      "event": "Premiere",
+      "year": 1928,
+      "about": false,
+      "fact": "Walt Disney lieh der Maus am Anfang selbst seine Stimme.",
+      "source": "Wikipedia: Steamboat Willie",
+      "icon": "film"
+    },
+    {
+      "id": "zeit-fi-0006",
+      "title": "Erste Oscar-Verleihung",
+      "event": "in Hollywood",
+      "year": 1929,
+      "about": false,
+      "fact": "Die Zeremonie dauerte nur etwa 15 Minuten, die Gewinner standen vorher schon fest.",
+      "source": "Wikipedia: Oscarverleihung 1929",
+      "icon": "medal"
+    },
+    {
+      "id": "zeit-fi-0007",
+      "title": "King Kong und die weiße Frau",
+      "event": "Kinofilm",
+      "year": 1933,
+      "about": false,
+      "fact": "Der Riesenaffe war in Wirklichkeit eine kleine Puppe.",
+      "source": "Wikipedia: King Kong und die weiße Frau",
+      "icon": "film"
+    },
+    {
+      "id": "zeit-fi-0008",
+      "title": "Schneewittchen und die sieben Zwerge",
+      "event": "Disney-Film",
+      "year": 1937,
+      "about": false,
+      "fact": "Walt Disney bekam dafür einen großen und sieben kleine Oscars.",
+      "source": "Wikipedia: Schneewittchen und die sieben Zwerge (1937)",
+      "icon": "film"
+    },
+    {
+      "id": "zeit-fi-0009",
+      "title": "Der Zauberer von Oz",
+      "event": "Kinofilm",
+      "year": 1939,
+      "about": false,
+      "fact": "Die Schuhe sind im Buch silbern, im Film wurden sie für die Farbe rot.",
+      "source": "Wikipedia: Der Zauberer von Oz (1939)",
+      "icon": "film"
+    },
+    {
+      "id": "zeit-fi-0010",
+      "title": "Bambi",
+      "event": "Disney-Film",
+      "year": 1942,
+      "about": false,
+      "fact": "Für den Film kamen lebende Kitze ins Studio, damit die Zeichner sie beobachten konnten.",
+      "source": "Wikipedia: Bambi (Film)",
+      "icon": "film"
+    },
+    {
+      "id": "zeit-fi-0011",
+      "title": "Ist das Leben nicht schön?",
+      "event": "Kinofilm",
+      "year": 1946,
+      "about": false,
+      "fact": "Der Weihnachtsklassiker war im Kino zuerst kein Erfolg.",
+      "source": "Wikipedia: Ist das Leben nicht schön?",
+      "icon": "film"
+    },
+    {
+      "id": "zeit-fi-0012",
+      "title": "Singin’ in the Rain",
+      "event": "Musicalfilm",
+      "year": 1952,
+      "about": false,
+      "fact": "Gene Kelly tanzte die Regenszene mit Fieber.",
+      "source": "Wikipedia: Singin’ in the Rain",
+      "icon": "film"
+    },
+    {
+      "id": "zeit-fi-0013",
+      "title": "Tagesschau",
+      "event": "erste Sendung",
+      "year": 1952,
+      "about": false,
+      "fact": "Am Anfang kam sie nur dreimal in der Woche.",
+      "source": "Wikipedia: Tagesschau (ARD)",
+      "icon": "tv"
+    },
+    {
+      "id": "zeit-fi-0014",
+      "title": "Das Fenster zum Hof",
+      "event": "Kinofilm",
+      "year": 1954,
+      "about": false,
+      "fact": "Der ganze Hof mit seinen Wohnungen war eine Kulisse im Studio.",
+      "source": "Wikipedia: Das Fenster zum Hof (1954)",
+      "icon": "film"
+    },
+    {
+      "id": "zeit-fi-0015",
+      "title": "Godzilla",
+      "event": "erster Kinofilm",
+      "year": 1954,
+      "about": false,
+      "fact": "Im Kostüm steckte ein Schauspieler, der zwischen Modellhäusern stapfte.",
+      "source": "Wikipedia: Godzilla (1954)",
+      "icon": "film"
+    },
+    {
+      "id": "zeit-fi-0016",
+      "title": "Sissi",
+      "event": "Kinofilm",
+      "year": 1955,
+      "about": false,
+      "fact": "Romy Schneider war beim Dreh 16 Jahre alt.",
+      "source": "Wikipedia: Sissi (Film)",
+      "icon": "film"
+    },
+    {
+      "id": "zeit-fi-0017",
+      "title": "Die Augsburger Puppenkiste im Fernsehen",
+      "event": "erste Sendung",
+      "year": 1953,
+      "about": false,
+      "fact": "Das erste Stück im Fernsehen war „Peter und der Wolf“.",
+      "source": "Wikipedia: Augsburger Puppenkiste",
+      "icon": "tv"
+    },
+    {
+      "id": "zeit-fi-0018",
+      "title": "Manche mögen’s heiß",
+      "event": "Kinofilm",
+      "year": 1959,
+      "about": false,
+      "fact": "Für einen kurzen Satz brauchte Marilyn Monroe Dutzende Aufnahmen.",
+      "source": "Wikipedia: Manche mögen’s heiß",
+      "icon": "film"
+    },
+    {
+      "id": "zeit-fi-0019",
+      "title": "Unser Sandmännchen",
+      "event": "erste Sendung in der DDR",
+      "year": 1959,
+      "about": false,
+      "fact": "Der DDR-Sandmann war ein paar Tage schneller als der aus dem Westen.",
+      "source": "Wikipedia: Unser Sandmännchen",
+      "icon": "tv"
+    },
+    {
+      "id": "zeit-fi-0020",
+      "title": "Dinner for One",
+      "event": "Aufzeichnung des NDR",
+      "year": 1963,
+      "about": false,
+      "fact": "Der Sketch wird an Silvester gezeigt, dabei geht es um einen 90. Geburtstag.",
+      "source": "Wikipedia: Dinner for One",
+      "icon": "tv"
+    },
+    {
+      "id": "zeit-fi-0021",
+      "title": "James Bond jagt Dr. No",
+      "event": "erster Bond-Film",
+      "year": 1962,
+      "about": false,
+      "fact": "Sean Connery trug schon hier ein Toupet.",
+      "source": "Wikipedia: James Bond – 007 jagt Dr. No",
+      "icon": "film"
+    },
+    {
+      "id": "zeit-fi-0022",
+      "title": "Der Schatz im Silbersee",
+      "event": "Winnetou-Film",
+      "year": 1962,
+      "about": false,
+      "fact": "Gedreht wurde nicht in Amerika, sondern im heutigen Kroatien.",
+      "source": "Wikipedia: Der Schatz im Silbersee (Film)",
+      "icon": "film"
+    },
+    {
+      "id": "zeit-fi-0023",
+      "title": "Das aktuelle sportstudio",
+      "event": "erste Sendung",
+      "year": 1963,
+      "about": false,
+      "fact": "Auf die berühmte Torwand schießen die Gäste sechsmal: drei unten, drei oben.",
+      "source": "Wikipedia: Das aktuelle sportstudio",
+      "icon": "tv"
+    },
+    {
+      "id": "zeit-fi-0024",
+      "title": "Mary Poppins",
+      "event": "Kinofilm",
+      "year": 1964,
+      "about": false,
+      "fact": "Die Autorin der Bücher mochte die Zeichentrickszenen überhaupt nicht.",
+      "source": "Wikipedia: Mary Poppins (Film)",
+      "icon": "film"
+    },
+    {
+      "id": "zeit-fi-0025",
+      "title": "Raumschiff Enterprise",
+      "event": "Serienstart in den USA",
+      "year": 1966,
+      "about": false,
+      "fact": "Das Beamen sparte dem Studio teure Szenen mit Landungen.",
+      "source": "Wikipedia: Raumschiff Enterprise",
+      "icon": "rocket"
+    },
+    {
+      "id": "zeit-fi-0026",
+      "title": "Das Dschungelbuch",
+      "event": "Disney-Film",
+      "year": 1967,
+      "about": false,
+      "fact": "Es war der letzte Zeichentrickfilm, an dem Walt Disney selbst mitarbeitete.",
+      "source": "Wikipedia: Das Dschungelbuch (1967)",
+      "icon": "film"
+    },
+    {
+      "id": "zeit-fi-0027",
+      "title": "Farbfernsehen",
+      "event": "Start in der Bundesrepublik",
+      "year": 1967,
+      "about": false,
+      "fact": "Willy Brandt drückte zum Start auf einen Knopf, die Farbe kam aber etwas zu früh.",
+      "source": "Wikipedia: Farbfernsehen",
+      "icon": "tv"
+    },
+    {
+      "id": "zeit-fi-0028",
+      "title": "2001: Odyssee im Weltraum",
+      "event": "Kinofilm",
+      "year": 1968,
+      "about": false,
+      "fact": "Der Film kam noch vor der ersten Mondlandung ins Kino.",
+      "source": "Wikipedia: 2001: Odyssee im Weltraum",
+      "icon": "rocket"
+    },
+    {
+      "id": "zeit-fi-0029",
+      "title": "Tatort",
+      "event": "erste Folge",
+      "year": 1970,
+      "about": false,
+      "fact": "Der Mann, dessen Augen man im Vorspann sieht, bekam einmalig 400 Mark.",
+      "source": "Wikipedia: Tatort (Fernsehreihe)",
+      "icon": "tv"
+    },
+    {
+      "id": "zeit-fi-0030",
+      "title": "Die Sendung mit der Maus",
+      "event": "erste Sendung",
+      "year": 1971,
+      "about": false,
+      "fact": "Zuerst hieß sie „Lach- und Sachgeschichten für Fernsehanfänger“.",
+      "source": "Wikipedia: Die Sendung mit der Maus",
+      "icon": "tv"
+    },
+    {
+      "id": "zeit-fi-0031",
+      "title": "Drei Haselnüsse für Aschenbrödel",
+      "event": "Märchenfilm",
+      "year": 1973,
+      "about": false,
+      "fact": "Der Winterfilm war eigentlich für den Sommer geplant.",
+      "source": "Wikipedia: Drei Haselnüsse für Aschenbrödel",
+      "icon": "film"
+    },
+    {
+      "id": "zeit-fi-0032",
+      "title": "Sesamstraße",
+      "event": "Start in Deutschland",
+      "year": 1973,
+      "about": false,
+      "fact": "Samson und Tiffy kamen erst Jahre später dazu.",
+      "source": "Wikipedia: Sesamstraße",
+      "icon": "tv"
+    },
+    {
+      "id": "zeit-fi-0033",
+      "title": "Der weiße Hai",
+      "event": "Kinofilm",
+      "year": 1975,
+      "about": false,
+      "fact": "Der mechanische Hai war oft kaputt, deshalb sieht man ihn so selten.",
+      "source": "Wikipedia: Der weiße Hai",
+      "icon": "film"
+    },
+    {
+      "id": "zeit-fi-0034",
+      "title": "Rocky",
+      "event": "Kinofilm",
+      "year": 1976,
+      "about": false,
+      "fact": "Sylvester Stallone schrieb das Drehbuch in wenigen Tagen.",
+      "source": "Wikipedia: Rocky",
+      "icon": "film"
+    },
+    {
+      "id": "zeit-fi-0035",
+      "title": "Krieg der Sterne",
+      "event": "Kinofilm",
+      "year": 1977,
+      "about": false,
+      "fact": "Die Stimme von Chewbacca ist unter anderem aus Bärenlauten gemischt.",
+      "source": "Wikipedia: Krieg der Sterne",
+      "icon": "rocket"
+    },
+    {
+      "id": "zeit-fi-0036",
+      "title": "Das Leben des Brian",
+      "event": "Kinofilm",
+      "year": 1979,
+      "about": false,
+      "fact": "Das Geld kam von George Harrison, der den Film einfach sehen wollte.",
+      "source": "Wikipedia: Das Leben des Brian",
+      "icon": "film"
+    },
+    {
+      "id": "zeit-fi-0037",
+      "title": "Die Blues Brothers",
+      "event": "Kinofilm",
+      "year": 1980,
+      "about": false,
+      "fact": "Für die Verfolgungsjagden wurden Dutzende Polizeiautos zu Schrott gefahren.",
+      "source": "Wikipedia: Blues Brothers",
+      "icon": "film"
+    },
+    {
+      "id": "zeit-fi-0038",
+      "title": "Wetten, dass..?",
+      "event": "erste Sendung",
+      "year": 1981,
+      "about": false,
+      "fact": "Frank Elstner soll die Idee in einer schlaflosen Nacht gehabt haben.",
+      "source": "Wikipedia: Wetten, dass..?",
+      "icon": "tv"
+    },
+    {
+      "id": "zeit-fi-0039",
+      "title": "E.T. – Der Außerirdische",
+      "event": "Kinofilm",
+      "year": 1982,
+      "about": false,
+      "fact": "E.T. liebt Schokolinsen, doch die Firma M&M’s hatte abgesagt.",
+      "source": "Wikipedia: E.T. – Der Außerirdische",
+      "icon": "rocket"
+    },
+    {
+      "id": "zeit-fi-0040",
+      "title": "Die unendliche Geschichte",
+      "event": "Kinofilm",
+      "year": 1984,
+      "about": false,
+      "fact": "Der Glücksdrache Fuchur steht heute noch in den Bavaria-Studios bei München.",
+      "source": "Wikipedia: Die unendliche Geschichte (Film)",
+      "icon": "film"
+    },
+    {
+      "id": "zeit-fi-0041",
+      "title": "Ghostbusters",
+      "event": "Kinofilm",
+      "year": 1984,
+      "about": false,
+      "fact": "Das Haus der Geisterjäger ist eine echte Feuerwache in New York.",
+      "source": "Wikipedia: Ghostbusters – Die Geisterjäger",
+      "icon": "film"
+    },
+    {
+      "id": "zeit-fi-0042",
+      "title": "Zurück in die Zukunft",
+      "event": "Kinofilm",
+      "year": 1985,
+      "about": false,
+      "fact": "Im ersten Entwurf war die Zeitmaschine ein Kühlschrank.",
+      "source": "Wikipedia: Zurück in die Zukunft",
+      "icon": "car"
+    },
+    {
+      "id": "zeit-fi-0043",
+      "title": "Lindenstraße",
+      "event": "erste Folge",
+      "year": 1985,
+      "about": false,
+      "fact": "Gedreht wurde in Köln, obwohl die Serie in München spielt.",
+      "source": "Wikipedia: Lindenstraße",
+      "icon": "tv"
+    },
+    {
+      "id": "zeit-fi-0044",
+      "title": "Alf",
+      "event": "Serienstart in den USA",
+      "year": 1986,
+      "about": false,
+      "fact": "Der Außerirdische vom Planeten Melmac hätte am liebsten Katzen gegessen.",
+      "source": "Wikipedia: Alf (Fernsehserie)",
+      "icon": "tv"
+    },
+    {
+      "id": "zeit-fi-0045",
+      "title": "Dirty Dancing",
+      "event": "Kinofilm",
+      "year": 1987,
+      "about": false,
+      "fact": "Die Hebefigur im See wurde bei eiskaltem Wasser gedreht.",
+      "source": "Wikipedia: Dirty Dancing",
+      "icon": "film"
+    },
+    {
+      "id": "zeit-fi-0046",
+      "title": "Die Simpsons",
+      "event": "erste eigene Folge",
+      "year": 1989,
+      "about": false,
+      "fact": "Seine Figuren benannte Matt Groening nach seiner eigenen Familie.",
+      "source": "Wikipedia: Die Simpsons",
+      "icon": "tv"
+    },
+    {
+      "id": "zeit-fi-0047",
+      "title": "Baywatch",
+      "event": "Serienstart",
+      "year": 1989,
+      "about": false,
+      "fact": "Nach der ersten Staffel wurde die Serie abgesetzt und dann auf eigene Faust gerettet.",
+      "source": "Wikipedia: Baywatch",
+      "icon": "tv"
+    },
+    {
+      "id": "zeit-fi-0048",
+      "title": "Arielle, die Meerjungfrau",
+      "event": "Disney-Film",
+      "year": 1989,
+      "about": false,
+      "fact": "Anders als im Märchen von Andersen geht es hier gut aus.",
+      "source": "Wikipedia: Arielle, die Meerjungfrau (1989)",
+      "icon": "film"
+    },
+    {
+      "id": "zeit-fi-0049",
+      "title": "Kevin – Allein zu Haus",
+      "event": "Kinofilm",
+      "year": 1990,
+      "about": false,
+      "fact": "Der alte Gangsterfilm, den Kevin schaut, wurde eigens für den Film gedreht.",
+      "source": "Wikipedia: Kevin – Allein zu Haus",
+      "icon": "film"
+    },
+    {
+      "id": "zeit-fi-0050",
+      "title": "Pretty Woman",
+      "event": "Kinofilm",
+      "year": 1990,
+      "about": false,
+      "fact": "Das Lachen, als die Schmuckschachtel zuschnappt, war nicht geplant.",
+      "source": "Wikipedia: Pretty Woman",
+      "icon": "film"
+    },
+    {
+      "id": "zeit-fi-0051",
+      "title": "Hallo Spencer",
+      "event": "erste Sendung",
+      "year": 1979,
+      "about": false,
+      "fact": "Die Kulisse des Dorfs drehte sich im Kreis.",
+      "source": "Wikipedia: Hallo Spencer",
+      "icon": "tv"
+    },
+    {
+      "id": "zeit-fi-0052",
+      "title": "Gute Zeiten, schlechte Zeiten",
+      "event": "erste Folge",
+      "year": 1992,
+      "about": false,
+      "fact": "Vorbild war eine Serie aus Australien.",
+      "source": "Wikipedia: Gute Zeiten, schlechte Zeiten",
+      "icon": "tv"
+    },
+    {
+      "id": "zeit-fi-0053",
+      "title": "Jurassic Park",
+      "event": "Kinofilm",
+      "year": 1993,
+      "about": false,
+      "fact": "Nur etwa sechs Minuten der Dinosaurier kommen aus dem Computer.",
+      "source": "Wikipedia: Jurassic Park",
+      "icon": "film"
+    },
+    {
+      "id": "zeit-fi-0054",
+      "title": "Der König der Löwen",
+      "event": "Disney-Film",
+      "year": 1994,
+      "about": false,
+      "fact": "Im Studio galt der Film zuerst als das weniger wichtige Projekt.",
+      "source": "Wikipedia: Der König der Löwen (1994)",
+      "icon": "film"
+    },
+    {
+      "id": "zeit-fi-0055",
+      "title": "Forrest Gump",
+      "event": "Kinofilm",
+      "year": 1994,
+      "about": false,
+      "fact": "Die Feder am Anfang hat ein Computer in das Bild gesetzt.",
+      "source": "Wikipedia: Forrest Gump",
+      "icon": "film"
+    },
+    {
+      "id": "zeit-fi-0056",
+      "title": "Friends",
+      "event": "Serienstart in den USA",
+      "year": 1994,
+      "about": false,
+      "fact": "Am Ende bekam jeder der sechs Hauptdarsteller eine Million Dollar pro Folge.",
+      "source": "Wikipedia: Friends",
+      "icon": "tv"
+    },
+    {
+      "id": "zeit-fi-0057",
+      "title": "Toy Story",
+      "event": "Kinofilm",
+      "year": 1995,
+      "about": false,
+      "fact": "Es war der erste Kinofilm, der ganz am Computer entstand.",
+      "source": "Wikipedia: Toy Story",
+      "icon": "film"
+    },
+    {
+      "id": "zeit-fi-0058",
+      "title": "Die Harald Schmidt Show",
+      "event": "erste Sendung",
+      "year": 1995,
+      "about": false,
+      "fact": "Vorbild war die Show von David Letterman in New York.",
+      "source": "Wikipedia: Die Harald Schmidt Show",
+      "icon": "tv"
+    },
+    {
+      "id": "zeit-fi-0059",
+      "title": "Der Schuh des Manitu",
+      "event": "Kinofilm",
+      "year": 2001,
+      "about": false,
+      "fact": "Gedreht wurde in Spanien, wo auch viele Italowestern entstanden.",
+      "source": "Wikipedia: Der Schuh des Manitu",
+      "icon": "film"
+    },
+    {
+      "id": "zeit-fi-0060",
+      "title": "Teletubbies",
+      "event": "Serienstart",
+      "year": 1997,
+      "about": false,
+      "fact": "Sie heißen Tinky-Winky, Dipsy, Laa-Laa und Po.",
+      "source": "Wikipedia: Teletubbies",
+      "icon": "tv"
+    },
+    {
+      "id": "zeit-fi-0061",
+      "title": "Lola rennt",
+      "event": "Kinofilm",
+      "year": 1998,
+      "about": false,
+      "fact": "Franka Potente durfte sich wochenlang die Haare kaum waschen, damit das Rot hielt.",
+      "source": "Wikipedia: Lola rennt",
+      "icon": "film"
+    },
+    {
+      "id": "zeit-fi-0062",
+      "title": "Matrix",
+      "event": "Kinofilm",
+      "year": 1999,
+      "about": false,
+      "fact": "Der grüne Zeichenregen besteht aus Sushi-Rezepten.",
+      "source": "Wikipedia: Matrix (Film)",
+      "icon": "computer"
+    },
+    {
+      "id": "zeit-fi-0063",
+      "title": "SpongeBob Schwammkopf",
+      "event": "Serienstart",
+      "year": 1999,
+      "about": false,
+      "fact": "Der Erfinder Stephen Hillenburg war vorher Lehrer für Meeresbiologie.",
+      "source": "Wikipedia: SpongeBob Schwammkopf",
+      "icon": "tv"
+    },
+    {
+      "id": "zeit-fi-0064",
+      "title": "Wer wird Millionär?",
+      "event": "Start in Deutschland",
+      "year": 1999,
+      "about": false,
+      "fact": "Der erste Millionengewinner war ein Professor.",
+      "source": "Wikipedia: Wer wird Millionär?",
+      "icon": "tv"
+    },
+    {
+      "id": "zeit-fi-0065",
+      "title": "Erster Harry-Potter-Kinofilm",
+      "event": "Kinofilm",
+      "year": 2001,
+      "about": false,
+      "fact": "Die Kerzen in der Großen Halle waren am Anfang echt und hingen an Drähten.",
+      "source": "Wikipedia: Harry Potter und der Stein der Weisen (Film)",
+      "icon": "film"
+    },
+    {
+      "id": "zeit-fi-0066",
+      "title": "Shrek – Der tollkühne Held",
+      "event": "Kinofilm",
+      "year": 2001,
+      "about": false,
+      "fact": "Der Film gewann den ersten Oscar für den besten Animationsfilm.",
+      "source": "Wikipedia: Shrek – Der tollkühne Held",
+      "icon": "film"
+    },
+    {
+      "id": "zeit-fi-0067",
+      "title": "Der Herr der Ringe: Die Gefährten",
+      "event": "Kinofilm",
+      "year": 2001,
+      "about": false,
+      "fact": "Alle drei Teile wurden am Stück in Neuseeland gedreht.",
+      "source": "Wikipedia: Der Herr der Ringe (Filmtrilogie)",
+      "icon": "film"
+    },
+    {
+      "id": "zeit-fi-0068",
+      "title": "Good Bye, Lenin!",
+      "event": "Kinofilm",
+      "year": 2003,
+      "about": false,
+      "fact": "Die Spreewaldgurken wurden durch den Film noch bekannter.",
+      "source": "Wikipedia: Good Bye, Lenin!",
+      "icon": "film"
+    },
+    {
+      "id": "zeit-fi-0069",
+      "title": "Findet Nemo",
+      "event": "Kinofilm",
+      "year": 2003,
+      "about": false,
+      "fact": "Die Zeichner nahmen Unterricht in Fischkunde.",
+      "source": "Wikipedia: Findet Nemo",
+      "icon": "film"
+    },
+    {
+      "id": "zeit-fi-0070",
+      "title": "Bernd das Brot",
+      "event": "erster Fernsehauftritt",
+      "year": 2000,
+      "about": false,
+      "fact": "Das schlecht gelaunte Brot gewann sogar einen Grimme-Preis.",
+      "source": "Wikipedia: Bernd das Brot",
+      "icon": "tv"
+    },
+    {
+      "id": "zeit-fi-0071",
+      "title": "Stromberg",
+      "event": "Serienstart",
+      "year": 2004,
+      "about": false,
+      "fact": "Den Kinofilm bezahlten später zum Teil die Fans.",
+      "source": "Wikipedia: Stromberg (Fernsehserie)",
+      "icon": "tv"
+    },
+    {
+      "id": "zeit-fi-0072",
+      "title": "Germany’s Next Topmodel",
+      "event": "erste Staffel",
+      "year": 2006,
+      "about": false,
+      "fact": "Das Vorbild kam aus den USA, dort moderierte Tyra Banks.",
+      "source": "Wikipedia: Germany’s Next Topmodel",
+      "icon": "tv"
+    },
+    {
+      "id": "zeit-fi-0073",
+      "title": "The Big Bang Theory",
+      "event": "Serienstart in den USA",
+      "year": 2007,
+      "about": false,
+      "fact": "Die Formeln auf den Tafeln prüfte ein echter Physiker.",
+      "source": "Wikipedia: The Big Bang Theory",
+      "icon": "tv"
+    },
+    {
+      "id": "zeit-fi-0074",
+      "title": "Avatar – Aufbruch nach Pandora",
+      "event": "Kinofilm",
+      "year": 2009,
+      "about": false,
+      "fact": "Für die Bewohner von Pandora erfand ein Sprachforscher eine eigene Sprache.",
+      "source": "Wikipedia: Avatar – Aufbruch nach Pandora",
+      "icon": "film"
+    },
+    {
+      "id": "zeit-fi-0075",
+      "title": "Game of Thrones",
+      "event": "Serienstart",
+      "year": 2011,
+      "about": false,
+      "fact": "In einer Szene der letzten Staffel blieb ein Kaffeebecher auf dem Tisch stehen.",
+      "source": "Wikipedia: Game of Thrones",
+      "icon": "tv"
+    },
+    {
+      "id": "zeit-fi-0076",
+      "title": "Ziemlich beste Freunde",
+      "event": "Kinofilm",
+      "year": 2011,
+      "about": false,
+      "fact": "Der Film beruht auf einer wahren Freundschaft.",
+      "source": "Wikipedia: Ziemlich beste Freunde",
+      "icon": "film"
+    },
+    {
+      "id": "zeit-fi-0077",
+      "title": "Die Eiskönigin – Völlig unverfroren",
+      "event": "Disney-Film",
+      "year": 2013,
+      "about": false,
+      "fact": "Elsa war zuerst als Bösewicht geplant, bis das Lied „Let It Go“ alles änderte.",
+      "source": "Wikipedia: Die Eiskönigin – Völlig unverfroren",
+      "icon": "film"
+    },
+    {
+      "id": "zeit-fi-0078",
+      "title": "Fack ju Göhte",
+      "event": "Kinofilm",
+      "year": 2013,
+      "about": false,
+      "fact": "Die Schule aus dem Film steht in Unterhaching bei München.",
+      "source": "Wikipedia: Fack ju Göhte",
+      "icon": "film"
+    },
+    {
+      "id": "zeit-fi-0079",
+      "title": "Stranger Things",
+      "event": "Serienstart",
+      "year": 2016,
+      "about": false,
+      "fact": "Die Serie wurde vor Netflix von mehr als einem Dutzend Sendern abgelehnt.",
+      "source": "Wikipedia: Stranger Things",
+      "icon": "tv"
+    },
+    {
+      "id": "zeit-fi-0080",
+      "title": "Barbie",
+      "event": "Kinofilm",
+      "year": 2023,
+      "about": false,
+      "fact": "Für die Kulissen brauchte das Team riesige Mengen rosa Farbe.",
+      "source": "Wikipedia: Barbie (Film)",
+      "icon": "film"
+    }
+  ]
+}

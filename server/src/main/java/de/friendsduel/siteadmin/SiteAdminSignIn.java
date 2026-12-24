@@ -20,15 +20,20 @@ public class SiteAdminSignIn {
   }
 
   public synchronized void signIn(String origin, String attempt) {
-    if (secret.length == 0) {
-      throw new RejectionException("Der Admin-Bereich ist nicht eingerichtet.");
-    }
+    requireSetUp();
     failedSignIns.requireNotLocked(origin);
     if (!isTheSecret(attempt)) {
       failedSignIns.failed(origin);
       throw new RejectionException("Das Geheimnis stimmt nicht.");
     }
     failedSignIns.succeeded(origin);
+  }
+
+  /** Without a secret the admin area is closed to everyone, super admins included. */
+  public void requireSetUp() {
+    if (secret.length == 0) {
+      throw new RejectionException("Der Admin-Bereich ist nicht eingerichtet.");
+    }
   }
 
   private boolean isTheSecret(String attempt) {

@@ -1,0 +1,638 @@
+{
+  "pack": "essen",
+  "name": "Essen, Marken & Läden",
+  "language": "de",
+  "reviewed": true,
+  "cards": [
+    {
+      "id": "zeit-es-0001",
+      "title": "Reinheitsgebot für Bier in Bayern",
+      "event": "erlassen",
+      "year": 1516,
+      "about": false,
+      "fact": "Von Hefe stand darin noch nichts, man kannte ihre Rolle nicht genau.",
+      "source": "Wikipedia: Reinheitsgebot",
+      "icon": "drink"
+    },
+    {
+      "id": "zeit-es-0002",
+      "title": "Oktoberfest in München",
+      "event": "erstmals",
+      "year": 1810,
+      "about": false,
+      "fact": "Am Anfang stand keine Bierfeier, sondern ein Pferderennen zu einer Hochzeit.",
+      "source": "Wikipedia: Oktoberfest",
+      "icon": "drink"
+    },
+    {
+      "id": "zeit-es-0003",
+      "title": "Sachertorte",
+      "event": "erfunden",
+      "year": 1832,
+      "about": false,
+      "fact": "Franz Sacher war beim Backen der ersten Torte erst 16 Jahre alt.",
+      "source": "Wikipedia: Sachertorte",
+      "icon": "sweet"
+    },
+    {
+      "id": "zeit-es-0004",
+      "title": "Tabasco",
+      "event": "erstmals verkauft",
+      "year": 1868,
+      "about": false,
+      "fact": "Die ersten Flaschen sollen alte Parfümfläschchen gewesen sein.",
+      "source": "Wikipedia: Tabascosauce",
+      "icon": "food"
+    },
+    {
+      "id": "zeit-es-0005",
+      "title": "Heinz Tomatenketchup",
+      "event": "auf dem Markt",
+      "year": 1876,
+      "about": false,
+      "fact": "Die „57 Sorten“ auf der Flasche stimmten nie, Heinz mochte einfach die Zahl.",
+      "source": "Wikipedia: H. J. Heinz Company",
+      "icon": "food"
+    },
+    {
+      "id": "zeit-es-0006",
+      "title": "Milchschokolade",
+      "event": "erfunden",
+      "year": 1875,
+      "about": false,
+      "fact": "Der Schweizer Daniel Peter wohnte neben dem Hersteller von Milchpulver, Henri Nestlé.",
+      "source": "Wikipedia: Daniel Peter",
+      "icon": "sweet"
+    },
+    {
+      "id": "zeit-es-0007",
+      "title": "Coca-Cola",
+      "event": "erstmals verkauft",
+      "year": 1886,
+      "about": false,
+      "fact": "Ein Apotheker aus Atlanta mischte sie als Mittel gegen Kopfweh.",
+      "source": "Wikipedia: Coca-Cola",
+      "icon": "drink"
+    },
+    {
+      "id": "zeit-es-0008",
+      "title": "Pizza Margherita",
+      "event": "nach der Legende erfunden",
+      "year": 1889,
+      "about": false,
+      "fact": "Rot, Weiß und Grün stehen für die Flagge Italiens.",
+      "source": "Wikipedia: Pizza Margherita",
+      "icon": "food"
+    },
+    {
+      "id": "zeit-es-0009",
+      "title": "Leibniz-Butterkeks",
+      "event": "auf dem Markt",
+      "year": 1891,
+      "about": false,
+      "fact": "Der Keks hat 52 Zähne.",
+      "source": "Wikipedia: Leibniz-Keks",
+      "icon": "sweet"
+    },
+    {
+      "id": "zeit-es-0010",
+      "title": "Cornflakes",
+      "event": "erfunden",
+      "year": 1894,
+      "about": false,
+      "fact": "Die Brüder Kellogg hatten gekochten Weizen zu lange stehen lassen.",
+      "source": "Wikipedia: Cornflakes",
+      "icon": "food"
+    },
+    {
+      "id": "zeit-es-0011",
+      "title": "Pepsi-Cola",
+      "event": "unter diesem Namen",
+      "year": 1898,
+      "about": false,
+      "fact": "Vorher hieß das Getränk „Brad’s Drink“.",
+      "source": "Wikipedia: Pepsi",
+      "icon": "drink"
+    },
+    {
+      "id": "zeit-es-0012",
+      "title": "Toblerone",
+      "event": "auf dem Markt",
+      "year": 1908,
+      "about": false,
+      "fact": "Im alten Logo versteckt sich ein Bär, das Wappentier von Bern.",
+      "source": "Wikipedia: Toblerone",
+      "icon": "sweet"
+    },
+    {
+      "id": "zeit-es-0013",
+      "title": "Kaffee ohne Koffein",
+      "event": "patentiert",
+      "year": 1906,
+      "about": false,
+      "fact": "Ludwig Roselius aus Bremen soll durch eine nass gewordene Lieferung darauf gekommen sein.",
+      "source": "Wikipedia: Kaffee HAG",
+      "icon": "drink"
+    },
+    {
+      "id": "zeit-es-0014",
+      "title": "Ritter Sport",
+      "event": "quadratische Tafel auf dem Markt",
+      "year": 1932,
+      "about": false,
+      "fact": "Clara Ritter wollte eine Schokolade, die in die Jackentasche passt, ohne zu brechen.",
+      "source": "Wikipedia: Ritter Sport",
+      "icon": "sweet"
+    },
+    {
+      "id": "zeit-es-0015",
+      "title": "Miracoli",
+      "event": "in Deutschland auf dem Markt",
+      "year": 1961,
+      "about": false,
+      "fact": "Vielen Deutschen brachte die Packung die ersten Spaghetti auf den Tisch.",
+      "source": "Wikipedia: Miracoli",
+      "icon": "food"
+    },
+    {
+      "id": "zeit-es-0016",
+      "title": "Mars-Riegel",
+      "event": "auf dem Markt",
+      "year": 1932,
+      "about": false,
+      "fact": "Forrest Mars kochte die ersten Riegel in einer kleinen Küche in England.",
+      "source": "Wikipedia: Mars (Schokoriegel)",
+      "icon": "sweet"
+    },
+    {
+      "id": "zeit-es-0017",
+      "title": "Snickers",
+      "event": "auf dem Markt",
+      "year": 1930,
+      "about": false,
+      "fact": "Er ist nach dem Lieblingspferd der Familie Mars benannt.",
+      "source": "Wikipedia: Snickers",
+      "icon": "sweet"
+    },
+    {
+      "id": "zeit-es-0018",
+      "title": "KitKat",
+      "event": "unter anderem Namen auf dem Markt",
+      "year": 1935,
+      "about": false,
+      "fact": "Zuerst hieß er „Chocolate Crisp“.",
+      "source": "Wikipedia: KitKat",
+      "icon": "sweet"
+    },
+    {
+      "id": "zeit-es-0019",
+      "title": "Smarties",
+      "event": "auf dem Markt",
+      "year": 1937,
+      "about": false,
+      "fact": "Die orangefarbenen schmecken in Großbritannien nach Orange.",
+      "source": "Wikipedia: Smarties",
+      "icon": "sweet"
+    },
+    {
+      "id": "zeit-es-0020",
+      "title": "Nescafé",
+      "event": "auf dem Markt",
+      "year": 1938,
+      "about": false,
+      "fact": "Brasilien hatte zu viel Kaffee und bat Nestlé um eine Idee.",
+      "source": "Wikipedia: Nescafé",
+      "icon": "drink"
+    },
+    {
+      "id": "zeit-es-0021",
+      "title": "Afri-Cola",
+      "event": "Marke eingetragen",
+      "year": 1931,
+      "about": false,
+      "fact": "Berühmt wurde sie durch eine schrille Werbung mit Nonnen.",
+      "source": "Wikipedia: Afri-Cola",
+      "icon": "drink"
+    },
+    {
+      "id": "zeit-es-0022",
+      "title": "McDonald’s",
+      "event": "erstes Restaurant der Brüder",
+      "year": 1940,
+      "about": false,
+      "fact": "Am Anfang war es ein Grillrestaurant für Autofahrer.",
+      "source": "Wikipedia: McDonald’s",
+      "icon": "food"
+    },
+    {
+      "id": "zeit-es-0023",
+      "title": "Erster McDonald’s in Deutschland",
+      "event": "eröffnet",
+      "year": 1971,
+      "about": false,
+      "fact": "Er steht in München und hatte am Anfang rustikale Holzmöbel.",
+      "source": "Wikipedia: McDonald’s Deutschland",
+      "icon": "food"
+    },
+    {
+      "id": "zeit-es-0024",
+      "title": "Big Mac",
+      "event": "landesweit in den USA",
+      "year": 1968,
+      "about": false,
+      "fact": "Mit seinem Preis vergleichen Fachleute sogar Währungen.",
+      "source": "Wikipedia: Big Mac",
+      "icon": "food"
+    },
+    {
+      "id": "zeit-es-0025",
+      "title": "Burger King",
+      "event": "gegründet",
+      "year": 1954,
+      "about": false,
+      "fact": "In Australien heißt die Kette „Hungry Jack’s“.",
+      "source": "Wikipedia: Burger King",
+      "icon": "food"
+    },
+    {
+      "id": "zeit-es-0026",
+      "title": "Currywurst",
+      "event": "nach eigenen Angaben erfunden",
+      "year": 1949,
+      "about": false,
+      "fact": "Herta Heuwer ließ sich ihre Soße „Chillup“ schützen.",
+      "source": "Wikipedia: Currywurst",
+      "icon": "food"
+    },
+    {
+      "id": "zeit-es-0027",
+      "title": "Toast Hawaii",
+      "event": "im Fernsehen vorgestellt",
+      "year": 1955,
+      "about": false,
+      "fact": "Der Fernsehkoch Clemens Wilmenrod war eigentlich Schauspieler.",
+      "source": "Wikipedia: Toast Hawaii",
+      "icon": "food"
+    },
+    {
+      "id": "zeit-es-0028",
+      "title": "Spaghettieis",
+      "event": "erfunden",
+      "year": 1969,
+      "about": false,
+      "fact": "Dario Fontanella aus Mannheim presste Vanilleeis durch eine Spätzlepresse.",
+      "source": "Wikipedia: Spaghettieis",
+      "icon": "ice"
+    },
+    {
+      "id": "zeit-es-0029",
+      "title": "Fischstäbchen in Großbritannien",
+      "event": "auf dem Markt",
+      "year": 1955,
+      "about": false,
+      "fact": "Bei einem Test sollten sie gegen Heringsstäbchen antreten und gewannen klar.",
+      "source": "Wikipedia: Fischstäbchen",
+      "icon": "food"
+    },
+    {
+      "id": "zeit-es-0030",
+      "title": "Capri-Sonne",
+      "event": "auf dem Markt",
+      "year": 1969,
+      "about": false,
+      "fact": "Den Beutel aus Folie durchsticht man mit dem Strohhalm.",
+      "source": "Wikipedia: Capri-Sun",
+      "icon": "drink"
+    },
+    {
+      "id": "zeit-es-0031",
+      "title": "Nutella",
+      "event": "unter diesem Namen auf dem Markt",
+      "year": 1964,
+      "about": false,
+      "fact": "Vorher hieß die Creme „Supercrema“.",
+      "source": "Wikipedia: Nutella",
+      "icon": "food"
+    },
+    {
+      "id": "zeit-es-0032",
+      "title": "Tic Tac",
+      "event": "auf dem Markt",
+      "year": 1969,
+      "about": false,
+      "fact": "Der Name ahmt das Klappern der Dose nach.",
+      "source": "Wikipedia: Tic Tac",
+      "icon": "sweet"
+    },
+    {
+      "id": "zeit-es-0033",
+      "title": "Katjes",
+      "event": "Firma gegründet",
+      "year": 1950,
+      "about": false,
+      "fact": "Der Name bedeutet „Kätzchen“, die erste Lakritze hatte die Form einer Katze.",
+      "source": "Wikipedia: Katjes",
+      "icon": "sweet"
+    },
+    {
+      "id": "zeit-es-0034",
+      "title": "Ahoj-Brause",
+      "event": "auf dem Markt",
+      "year": 1925,
+      "about": false,
+      "fact": "Auf der Tüte winkt bis heute ein Matrose mit Flagge.",
+      "source": "Wikipedia: Ahoj-Brause",
+      "icon": "drink"
+    },
+    {
+      "id": "zeit-es-0035",
+      "title": "Pringles",
+      "event": "auf dem Markt",
+      "year": 1968,
+      "about": false,
+      "fact": "Der Erfinder der Dose ließ einen Teil seiner Asche in einer Pringles-Dose beisetzen.",
+      "source": "Wikipedia: Pringles",
+      "icon": "food"
+    },
+    {
+      "id": "zeit-es-0036",
+      "title": "Hanuta",
+      "event": "auf dem Markt",
+      "year": 1959,
+      "about": false,
+      "fact": "Der Name ist die Abkürzung für Haselnusstafel.",
+      "source": "Wikipedia: Hanuta",
+      "icon": "sweet"
+    },
+    {
+      "id": "zeit-es-0037",
+      "title": "Duplo",
+      "event": "in Deutschland auf dem Markt",
+      "year": 1964,
+      "about": false,
+      "fact": "Die Werbung nannte es „die wohl längste Praline der Welt“.",
+      "source": "Wikipedia: Duplo (Schokoriegel)",
+      "icon": "sweet"
+    },
+    {
+      "id": "zeit-es-0038",
+      "title": "Mezzo-Mix",
+      "event": "auf dem Markt",
+      "year": 1973,
+      "about": false,
+      "fact": "Cola und Orange küssen sich, sagt die Werbung.",
+      "source": "Wikipedia: Mezzo Mix",
+      "icon": "drink"
+    },
+    {
+      "id": "zeit-es-0039",
+      "title": "Spezi",
+      "event": "Marke der Brauerei Riegele",
+      "year": 1956,
+      "about": false,
+      "fact": "Zuerst war Spezi ein Bier, erst später wurde Cola mit Orange daraus.",
+      "source": "Wikipedia: Spezi (Getränk)",
+      "icon": "drink"
+    },
+    {
+      "id": "zeit-es-0040",
+      "title": "Red Bull",
+      "event": "in Österreich auf dem Markt",
+      "year": 1987,
+      "about": false,
+      "fact": "Vorbild war ein Getränk aus Thailand.",
+      "source": "Wikipedia: Red Bull",
+      "icon": "drink"
+    },
+    {
+      "id": "zeit-es-0041",
+      "title": "Starbucks",
+      "event": "erstes Geschäft eröffnet",
+      "year": 1971,
+      "about": false,
+      "fact": "Der Name stammt vom Steuermann im Roman „Moby-Dick“.",
+      "source": "Wikipedia: Starbucks",
+      "icon": "drink"
+    },
+    {
+      "id": "zeit-es-0042",
+      "title": "Aldi teilt sich in Nord und Süd",
+      "event": "Aufteilung",
+      "year": 1961,
+      "about": false,
+      "fact": "Die Brüder waren sich über den Verkauf von Zigaretten nicht einig.",
+      "source": "Wikipedia: Aldi",
+      "icon": "shop"
+    },
+    {
+      "id": "zeit-es-0043",
+      "title": "Erste Aldi-Märkte mit dem Namen Aldi",
+      "event": "eröffnet",
+      "year": 1962,
+      "about": false,
+      "fact": "Der Name steht für „Albrecht Diskont“.",
+      "source": "Wikipedia: Aldi",
+      "icon": "shop"
+    },
+    {
+      "id": "zeit-es-0044",
+      "title": "Erster Lidl-Markt",
+      "event": "eröffnet",
+      "year": 1973,
+      "about": false,
+      "fact": "Er stand in Ludwigshafen und hatte rund 500 Artikel.",
+      "source": "Wikipedia: Lidl",
+      "icon": "shop"
+    },
+    {
+      "id": "zeit-es-0045",
+      "title": "Einkaufswagen",
+      "event": "eingeführt",
+      "year": 1937,
+      "about": false,
+      "fact": "Am Anfang musste der Erfinder Leute bezahlen, die ihn zum Schein benutzten.",
+      "source": "Wikipedia: Einkaufswagen",
+      "icon": "shop"
+    },
+    {
+      "id": "zeit-es-0046",
+      "title": "Supermarkt Piggly Wiggly",
+      "event": "eröffnet",
+      "year": 1916,
+      "about": false,
+      "fact": "Es war der erste Laden, in dem man die Waren selbst aus dem Regal nahm.",
+      "source": "Wikipedia: Piggly Wiggly",
+      "icon": "shop"
+    },
+    {
+      "id": "zeit-es-0047",
+      "title": "IKEA",
+      "event": "gegründet",
+      "year": 1943,
+      "about": false,
+      "fact": "Der Gründer Ingvar Kamprad war 17 Jahre alt.",
+      "source": "Wikipedia: IKEA",
+      "icon": "house"
+    },
+    {
+      "id": "zeit-es-0048",
+      "title": "Erstes IKEA-Haus in Deutschland",
+      "event": "eröffnet",
+      "year": 1974,
+      "about": false,
+      "fact": "Es stand in Eching bei München.",
+      "source": "Wikipedia: IKEA",
+      "icon": "house"
+    },
+    {
+      "id": "zeit-es-0049",
+      "title": "Adidas",
+      "event": "Firma eingetragen",
+      "year": 1949,
+      "about": false,
+      "fact": "Der Name kommt von Adi Dassler, sein Bruder gründete Puma.",
+      "source": "Wikipedia: Adidas",
+      "icon": "shirt"
+    },
+    {
+      "id": "zeit-es-0050",
+      "title": "Nike",
+      "event": "unter diesem Namen",
+      "year": 1971,
+      "about": false,
+      "fact": "Für das berühmte Logo bekam eine Studentin zuerst nur 35 Dollar.",
+      "source": "Wikipedia: Nike (Unternehmen)",
+      "icon": "shirt"
+    },
+    {
+      "id": "zeit-es-0051",
+      "title": "Nivea-Creme",
+      "event": "auf dem Markt",
+      "year": 1911,
+      "about": false,
+      "fact": "Der Name kommt vom lateinischen Wort für Schnee. Die Dose war zuerst gelb.",
+      "source": "Wikipedia: Nivea",
+      "icon": "shop"
+    },
+    {
+      "id": "zeit-es-0052",
+      "title": "Tupperware",
+      "event": "Firma gegründet",
+      "year": 1938,
+      "about": false,
+      "fact": "Richtig bekannt wurden die Dosen erst durch die Partys in Wohnzimmern.",
+      "source": "Wikipedia: Tupperware",
+      "icon": "house"
+    },
+    {
+      "id": "zeit-es-0053",
+      "title": "Tempo-Taschentücher",
+      "event": "Marke eingetragen",
+      "year": 1929,
+      "about": false,
+      "fact": "Vorher nahm man fast nur Taschentücher aus Stoff.",
+      "source": "Wikipedia: Tempo (Marke)",
+      "icon": "shop"
+    },
+    {
+      "id": "zeit-es-0054",
+      "title": "Odol",
+      "event": "auf dem Markt",
+      "year": 1892,
+      "about": false,
+      "fact": "Die Flasche mit dem seitlich geknickten Hals ist bis heute unverkennbar.",
+      "source": "Wikipedia: Odol",
+      "icon": "shop"
+    },
+    {
+      "id": "zeit-es-0055",
+      "title": "Zahnpasta Chlorodont",
+      "event": "auf dem Markt",
+      "year": 1907,
+      "about": false,
+      "fact": "Sie kam aus Dresden und verdrängte das Zahnpulver.",
+      "source": "Wikipedia: Chlorodont",
+      "icon": "shop"
+    },
+    {
+      "id": "zeit-es-0056",
+      "title": "Chupa Chups",
+      "event": "gegründet",
+      "year": 1958,
+      "about": false,
+      "fact": "Das Logo entwarf Salvador Dalí.",
+      "source": "Wikipedia: Chupa Chups",
+      "icon": "sweet"
+    },
+    {
+      "id": "zeit-es-0057",
+      "title": "Magnum-Eis",
+      "event": "auf dem Markt",
+      "year": 1989,
+      "about": false,
+      "fact": "Der Name bedeutet auf Lateinisch „das Große“.",
+      "source": "Wikipedia: Magnum (Speiseeis)",
+      "icon": "ice"
+    },
+    {
+      "id": "zeit-es-0058",
+      "title": "Langnese",
+      "event": "Eismarke gestartet",
+      "year": 1935,
+      "about": false,
+      "fact": "Unter anderen Namen verkauft der Konzern dasselbe Eis fast überall auf der Welt.",
+      "source": "Wikipedia: Langnese (Eismarke)",
+      "icon": "ice"
+    },
+    {
+      "id": "zeit-es-0059",
+      "title": "Dosenöffner",
+      "event": "patentiert",
+      "year": 1855,
+      "about": false,
+      "fact": "Die Konservendose war schon Jahrzehnte älter. Vorher half nur Hammer und Meißel.",
+      "source": "Wikipedia: Dosenöffner",
+      "icon": "food"
+    },
+    {
+      "id": "zeit-es-0060",
+      "title": "Balisto",
+      "event": "auf dem Markt",
+      "year": 1981,
+      "about": false,
+      "fact": "Der Riegel kommt vom selben Hersteller wie Mars und Snickers.",
+      "source": "Wikipedia: Balisto",
+      "icon": "sweet"
+    },
+    {
+      "id": "zeit-es-0061",
+      "title": "Lieferdienst Domino’s",
+      "event": "gegründet",
+      "year": 1960,
+      "about": false,
+      "fact": "Die drei Punkte im Logo stehen für die ersten drei Läden.",
+      "source": "Wikipedia: Domino’s Pizza",
+      "icon": "food"
+    },
+    {
+      "id": "zeit-es-0062",
+      "title": "Würstchen aus der Dose",
+      "event": "eingeführt",
+      "year": 1896,
+      "about": false,
+      "fact": "Sie gelten als die ersten Würstchen aus der Dose.",
+      "source": "Wikipedia: Halberstädter Würstchen",
+      "icon": "food"
+    },
+    {
+      "id": "zeit-es-0063",
+      "title": "Billy-Regal von IKEA",
+      "event": "auf dem Markt",
+      "year": 1979,
+      "about": false,
+      "fact": "Benannt ist es nach dem Mitarbeiter Billy Liljedahl.",
+      "source": "Wikipedia: Billy (Regalsystem)",
+      "icon": "house"
+    }
+  ]
+}

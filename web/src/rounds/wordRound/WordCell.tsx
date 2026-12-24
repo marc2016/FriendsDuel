@@ -29,7 +29,7 @@ export function WordCell({ row, nickname }: { row: WordRoundRow; nickname: strin
       key={moment?.id}
       role="cell"
       className={cn(
-        'flex min-h-0 flex-wrap content-between items-baseline justify-between gap-x-[0.6cqmin] overflow-hidden px-[0.5cqmin] py-[0.3cqmin] wide-wall:leading-none narrow-wall:leading-none',
+        'flex min-h-0 flex-wrap content-between items-baseline justify-between gap-x-[0.6cqmin] overflow-hidden px-[0.5cqmin] py-[0.3cqmin] wide-wall:pt-0 wide-wall:pb-[0.8cqmin] wide-wall:leading-none narrow-wall:leading-none',
         'bg-secondary text-secondary-foreground shadow-[inset_0_2px_0_var(--frame-quiet-top)]',
         same && 'shadow-[inset_0_0_0_2px_var(--gold)]',
         moment && 'motion-safe:animate-pop',

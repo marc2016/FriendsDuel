@@ -1,8 +1,10 @@
 package de.friendsduel.round.taprace;
 
+import de.friendsduel.room.BotLevel;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Team;
+import de.friendsduel.round.BotMove;
 import de.friendsduel.round.Lineup;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEffect;
@@ -73,11 +75,6 @@ class TapRaceRoundType implements RoundType<TapRaceSettings, TapRace> {
   @Override
   public RoundTypePresentation presentation() {
     return PRESENTATION;
-  }
-
-  @Override
-  public boolean playableAlone() {
-    return true;
   }
 
   @Override
@@ -288,6 +285,16 @@ class TapRaceRoundType implements RoundType<TapRaceSettings, TapRace> {
   @Override
   public TapRaceView viewFor(TapRace state, Viewer viewer) {
     return TapRaceView.of(state, viewer);
+  }
+
+  @Override
+  public boolean botsCanPlay() {
+    return true;
+  }
+
+  @Override
+  public Optional<BotMove> botMove(TapRace state, Nickname bot, BotLevel level) {
+    return TapRaceBot.moveOf(state, bot, level);
   }
 
   @Override

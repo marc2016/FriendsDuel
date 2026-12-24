@@ -8,9 +8,11 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import de.friendsduel.ArtificialTime;
 import de.friendsduel.music.Song;
+import de.friendsduel.room.BotLevel;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Team;
+import de.friendsduel.round.BotRounds;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEffect.ForEveryone;
 import de.friendsduel.round.RoundEvent.PlayerActed;
@@ -502,5 +504,15 @@ class MusicQuizRoundTypeTest {
     assertThatThrownBy(() ->
             type.checkInput(round, ANNA, RoundAction.ANSWER, new RoundInput("x".repeat(101), null)))
         .hasMessage("Die Antwort ist zu lang.");
+  }
+
+  @Test
+  void aStrongerBotRecognisesMoreSongs() {
+    var quiz = type(LUFTBALLONS, DA_DA_DA, JUMP);
+    var settings = settings(3, MusicQuizAnswers.TITLE);
+
+    assertThat(BotRounds.wonByRed(quiz, settings, BotLevel.HARD, BotLevel.EASY, 40))
+        .isGreaterThan(28);
+    assertThat(BotRounds.wonByRed(quiz, settings, BotLevel.EASY, BotLevel.HARD, 40)).isLessThan(12);
   }
 }

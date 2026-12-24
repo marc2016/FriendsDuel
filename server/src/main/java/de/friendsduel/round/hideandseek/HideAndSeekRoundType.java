@@ -1,7 +1,9 @@
 package de.friendsduel.round.hideandseek;
 
+import de.friendsduel.room.BotLevel;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.Team;
+import de.friendsduel.round.BotMove;
 import de.friendsduel.round.Lineup;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEffect;
@@ -105,6 +107,7 @@ class HideAndSeekRoundType implements RoundType<HideAndSeekSettings, HideAndSeek
             List.of(),
             0,
             new Over(),
+            List.of(),
             Set.of(),
             List.of()),
         start.at());
@@ -137,6 +140,7 @@ class HideAndSeekRoundType implements RoundType<HideAndSeekSettings, HideAndSeek
         ThingPlaces.in(before.world(), before.seed() * 31 + half),
         0,
         new Hiding(limitFrom(at, Duration.ofSeconds(before.settings().hideSeconds()))),
+        List.of(),
         before.removed(),
         before.results());
   }
@@ -250,6 +254,7 @@ class HideAndSeekRoundType implements RoundType<HideAndSeekSettings, HideAndSeek
   }
 
   private static RoundStep<HideAndSeek> ticked(HideAndSeek state) {
+    HideAndSeek after = state;
     long time = state.now().toEpochMilli();
     List<RoundEffect> effects = new ArrayList<>();
     effects.add(new ForTeam(state.hiders(), new HiddenWalks(time, Sight.hiddenFigures(state))));
@@ -264,13 +269,14 @@ class HideAndSeekRoundType implements RoundType<HideAndSeekSettings, HideAndSeek
       List<WorldPlace> giggles = Sight.giggles(state);
       if (!giggles.isEmpty()) {
         effects.add(new ForEveryone(new Giggled(giggles)));
+        after = state.withGiggles(giggles);
       }
     }
     // The button of a seeker follows the view, so a torch that goes on again needs a new one.
     boolean torchGoesOn =
         state.seeking().stream()
             .anyMatch(seeker -> seeker.darkUntil() > 0 && seeker.darkUntil() == state.tick());
-    return torchGoesOn ? new RoundStep<>(state, effects) : RoundStep.light(state, effects);
+    return torchGoesOn ? new RoundStep<>(after, effects) : RoundStep.light(after, effects);
   }
 
   private static HideAndSeek left(HideAndSeek state, PlayerLeft left) {
@@ -354,5 +360,15 @@ class HideAndSeekRoundType implements RoundType<HideAndSeekSettings, HideAndSeek
       result.points().forEach((team, more) -> points.merge(team, more, Integer::sum));
     }
     return Optional.of(points);
+  }
+
+  @Override
+  public boolean botsCanPlay() {
+    return true;
+  }
+
+  @Override
+  public Optional<BotMove> botMove(HideAndSeek state, Nickname bot, BotLevel level) {
+    return HideAndSeekBot.move(state, bot, level);
   }
 }

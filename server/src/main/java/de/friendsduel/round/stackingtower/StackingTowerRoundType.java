@@ -1,8 +1,10 @@
 package de.friendsduel.round.stackingtower;
 
+import de.friendsduel.room.BotLevel;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Team;
+import de.friendsduel.round.BotMove;
 import de.friendsduel.round.Lineup;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEffect;
@@ -71,11 +73,6 @@ class StackingTowerRoundType implements RoundType<StackingTowerSettings, Stackin
   @Override
   public RoundTypePresentation presentation() {
     return PRESENTATION;
-  }
-
-  @Override
-  public boolean playableAlone() {
-    return true;
   }
 
   @Override
@@ -277,6 +274,16 @@ class StackingTowerRoundType implements RoundType<StackingTowerSettings, Stackin
   @Override
   public StackingTowerView viewFor(StackingTower state, Viewer viewer) {
     return StackingTowerView.of(state, viewer);
+  }
+
+  @Override
+  public boolean botsCanPlay() {
+    return true;
+  }
+
+  @Override
+  public Optional<BotMove> botMove(StackingTower state, Nickname bot, BotLevel level) {
+    return StackingTowerBot.moveOf(state, bot, level);
   }
 
   @Override

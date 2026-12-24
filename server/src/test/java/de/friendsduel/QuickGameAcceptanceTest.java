@@ -29,7 +29,7 @@ class QuickGameAcceptanceTest {
           .doesNotContain("testRound", "posterRound");
       assertThat(soloPlayOf("estimationDuel", games)).isEqualTo("AGAINST_BOTS");
       assertThat(soloPlayOf("towerDefense", games)).isEqualTo("AGAINST_BOTS");
-      assertThat(soloPlayOf("tapRace", games)).isEqualTo("ALONE");
+      assertThat(soloPlayOf("bluffGame", games)).isEqualTo("ALONE");
       assertThat(soloPlayOf("taboo", games)).isEqualTo("IMPOSSIBLE");
       assertThat(soloPlayOf("whoAmI", games)).isEqualTo("IMPOSSIBLE");
     }

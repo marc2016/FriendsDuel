@@ -1,8 +1,10 @@
 package de.friendsduel.round.hotpotato;
 
+import de.friendsduel.room.BotLevel;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Team;
+import de.friendsduel.round.BotMove;
 import de.friendsduel.round.Lineup;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEffect;
@@ -225,6 +227,16 @@ class HotPotatoRoundType implements RoundType<HotPotatoSettings, HotPotato> {
   @Override
   public HotPotatoView viewFor(HotPotato state, Viewer viewer) {
     return HotPotatoView.of(state, viewer);
+  }
+
+  @Override
+  public boolean botsCanPlay() {
+    return true;
+  }
+
+  @Override
+  public Optional<BotMove> botMove(HotPotato state, Nickname bot, BotLevel level) {
+    return HotPotatoBot.moveOf(state, bot, level);
   }
 
   /** Never: a time bar would give the secret fuse away. */

@@ -32,11 +32,13 @@ import { tapRace } from '@/rounds/tapRace/tapRace'
 import { pixelSnakes } from '@/rounds/pixelSnakes/pixelSnakes'
 import { hideAndSeek } from '@/rounds/hideAndSeek/hideAndSeek'
 import { alienAlarm } from '@/rounds/alienAlarm/alienAlarm'
+import { sockHunt } from '@/rounds/sockHunt/sockHunt'
 import { sameWavelength } from '@/rounds/sameWavelength/sameWavelength'
 import { pixelRace } from '@/rounds/pixelRace/pixelRace'
 import { museumNight } from '@/rounds/museumNight/museumNight'
 import { hotPotato } from '@/rounds/hotPotato/hotPotato'
 import { confettiBomb } from '@/rounds/confettiBomb/confettiBomb'
+import { pictureWhispers } from '@/rounds/pictureWhispers/pictureWhispers'
 import { timeline } from '@/rounds/timeline/timeline'
 
 export type RoundSettings = NonNullable<PlaylistEntryView['settings']>
@@ -197,10 +199,12 @@ export const ROUND_TYPE_BLOCKS: Partial<Record<string, RoundTypeBlocks>> = {
   hotPotato,
   hideAndSeek,
   alienAlarm,
+  sockHunt,
   sameWavelength,
   confettiBomb,
   pixelRace,
   museumNight,
+  pictureWhispers,
   timeline,
 }
 

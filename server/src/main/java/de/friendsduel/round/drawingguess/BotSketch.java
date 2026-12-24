@@ -1,5 +1,6 @@
 package de.friendsduel.round.drawingguess;
 
+import de.friendsduel.drawing.StrokePiece;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;

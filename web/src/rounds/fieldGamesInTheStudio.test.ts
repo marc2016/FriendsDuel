@@ -14,10 +14,12 @@ const FIELD_GAMES = [
   'reactionRound',
   'hideAndSeek',
   'alienAlarm',
+  'sockHunt',
   'sameWavelength',
   'confettiBomb',
   'pixelRace',
   'museumNight',
+  'pictureWhispers',
   'timeline',
 ]
 

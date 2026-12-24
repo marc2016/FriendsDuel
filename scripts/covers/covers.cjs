@@ -34,10 +34,12 @@ const GAMES = {
   stackingTower: { base: "#0a1e3a", ray: "#122c52", star: "#ffd23f" },
   hideAndSeek: { base: "#0c1030", ray: "#161c4a", star: "#ffd23f" },
   alienAlarm: { base: "#0b0a1e", ray: "#17163a", star: "#3fdc7a" },
+  sockHunt: { base: "#123a5e", ray: "#1a4c78", star: "#ffd23f" },
   sameWavelength: { base: "#101044", ray: "#1a1a62", star: "#ff8a96" },
   confettiBomb: { base: "#24103a", ray: "#361a54", star: "#ff8a96" },
   pixelRace: { base: "#0f2e22", ray: "#16422f", star: "#ff3b4f" },
   museumNight: { base: "#140c2e", ray: "#221650", star: "#3fffb0" },
+  pictureWhispers: { base: "#2e0c22", ray: "#451434", star: "#9ad8ff" },
   timeline: { base: "#1c1206", ray: "#30200c", star: "#9ad8ff" },
   hotPotato: { base: "#3a1a06", ray: "#52260c", star: "#ffd23f" },
 };

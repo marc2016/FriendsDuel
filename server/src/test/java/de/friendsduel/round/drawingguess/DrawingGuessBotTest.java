@@ -2,6 +2,7 @@ package de.friendsduel.round.drawingguess;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import de.friendsduel.drawing.StrokePiece;
 import de.friendsduel.room.BotLevel;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.Team;

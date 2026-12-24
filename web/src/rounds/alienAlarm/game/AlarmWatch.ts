@@ -3,6 +3,7 @@ import type {
   AlienAlarmEffectUnion,
   AlienAlarmView,
   AlienKind,
+  AlienPower,
   Burst,
   SeenAlien,
   SeenDefender,
@@ -116,7 +117,11 @@ export class AlarmWatch {
   defenders(): SeenDefender[] {
     return this.picture.defenders.map((defender) =>
       defender.nickname === this.view.me && this.aim
-        ? { ...defender, angle: this.aim.angle, shoots: this.aim.fires && !defender.hot }
+        ? {
+            ...defender,
+            angle: this.aim.angle,
+            shoots: this.aim.fires && !defender.hot && !defender.jammed,
+          }
         : defender,
     )
   }
@@ -133,8 +138,23 @@ export class AlarmWatch {
     return this.picture.defenders.find(({ nickname }) => nickname === this.view.me)
   }
 
+  /** What the attacker on this side can spend. */
+  crystalsOf(nickname: string) {
+    return this.picture.attackers.find((attacker) => attacker.nickname === nickname)?.energy ?? 0
+  }
+
+  /** The colours of the attackers whose aliens are fast now. */
+  fastColours(): ReadonlySet<number> {
+    return new Set(this.picture.attackers.filter(({ turbo }) => turbo).map(({ colour }) => colour))
+  }
+
+  /** Whether this device may know where the ghosts are. */
+  seesGhosts() {
+    return this.mySide() !== undefined
+  }
+
   myEnergy() {
-    return this.picture.attackers.find(({ nickname }) => nickname === this.view.me)?.energy ?? 0
+    return this.view.me ? this.crystalsOf(this.view.me) : 0
   }
 
   mySide() {
@@ -176,6 +196,12 @@ export class AlarmWatch {
     const side = this.mySide()
     if (this.mayAct && this.isPlayed() && side) {
       this.send(`send ${this.view.half} ${kind} ${nearestEdge(point, side.section)}`)
+    }
+  }
+
+  usePower(power: AlienPower) {
+    if (this.mayAct && this.isPlayed() && this.mySide()) {
+      this.send(`power ${this.view.half} ${power}`)
     }
   }
 

@@ -1,8 +1,8 @@
-import type { AlienKind } from '@/generated/messages'
+import type { AlienKind, AlienPower } from '@/generated/messages'
 import type { Paint } from '@/looks/hideAndSeekWorld/propArt'
 import { shade } from '@/looks/towerDefensePalette'
 
-type Art = {
+export type Art = {
   width: number
   height: number
   /** Draws around the middle of the lower edge; 0 and 1 are the two pictures of the walk. */
@@ -11,6 +11,7 @@ type Art = {
 
 const INK = '#05030c'
 const EYE = '#ffffff'
+const CROWN = '#ffd23f'
 
 function tones(colour: string) {
   return { light: shade(colour, 0.5), dark: shade(colour, -0.45) }
@@ -149,11 +150,150 @@ const brute: Art = {
   },
 }
 
+const ghost: Art = {
+  width: 28,
+  height: 30,
+  draw(paint, colour, picture) {
+    const { light, dark } = tones(colour)
+    const y = -3 - picture
+    paint(-11, -18 + y, 22, 17, INK)
+    paint(-8, -23 + y, 16, 6, INK)
+    paint(-10, -17 + y, 20, 15, colour)
+    paint(-7, -22 + y, 14, 6, colour)
+    paint(-6, -21 + y, 8, 2, light)
+    paint(-9, -16 + y, 2, 9, light)
+    paint(7, -15 + y, 3, 13, dark)
+    for (const eye of [-6, 2]) {
+      paint(eye, -15 + y, 4, 6, INK)
+      paint(eye + 1, -14 + y, 2, 2, EYE)
+    }
+    paint(-2, -7 + y, 4, 3, INK)
+    for (const [x, long] of [
+      [-10, 2],
+      [-3, 3],
+      [4, 2],
+    ]) {
+      paint(x - 1, -3 + y, 7, long + 1 + picture, INK)
+      paint(x, -3 + y, 5, long + picture, colour)
+    }
+  },
+}
+
+const queen: Art = {
+  width: 46,
+  height: 44,
+  draw(paint, colour, picture) {
+    const { light, dark } = tones(colour)
+    for (const side of [-1, 1]) {
+      for (let leg = 0; leg < 3; leg += 1) {
+        const x = side * (12 + leg * 4) - (side > 0 ? 0 : 3)
+        const lifted = (picture + leg) % 2
+        paint(x, -10 + leg - lifted, 3, 10 - leg, INK)
+        paint(x + 1, -9 + leg - lifted, 1, 7 - leg, dark)
+      }
+    }
+    paint(-17, -18, 34, 15, INK)
+    paint(-14, -22, 28, 21, INK)
+    paint(-10, -32, 20, 14, INK)
+    paint(-16, -17, 32, 12, dark)
+    paint(-13, -21, 26, 16, colour)
+    for (const egg of [-11, -3, 5]) {
+      paint(egg, -10, 6, 6, INK)
+      paint(egg + 1, -10 + picture, 4, 4, light)
+    }
+    paint(-9, -31, 18, 13, colour)
+    paint(-7, -30, 10, 2, light)
+    for (const eye of [-7, 3]) {
+      paint(eye, -26, 5, 5, EYE)
+      paint(eye === -7 ? -4 : 3, -24, 2, 3, INK)
+    }
+    paint(-3, -20, 6, 2, INK)
+    paint(-9, -38, 18, 7, INK)
+    paint(-8, -34, 16, 3, CROWN)
+    for (const tip of [-8, -1, 6]) {
+      paint(tip, -37, 2, 3, CROWN)
+    }
+  },
+}
+
+/** Double arrows, for the turbo. */
+const turbo: Art = {
+  width: 28,
+  height: 24,
+  draw(paint, colour) {
+    for (const [back, fill] of [
+      [2, INK],
+      [0, CROWN],
+    ] as const) {
+      for (const start of [-12, 0]) {
+        for (let row = 0; row < 9; row += 1) {
+          const x = start + (row < 5 ? row : 8 - row) * 2
+          paint(x - back / 2, -22 + row * 2 - back / 2, 5 + back, 2 + back, fill)
+        }
+      }
+    }
+    paint(-13, -2, 26, 2, colour)
+  },
+}
+
+/** A laser with sparks, for the jam. */
+const jam: Art = {
+  width: 32,
+  height: 24,
+  draw(paint, colour) {
+    paint(-15, -14, 26, 8, INK)
+    paint(-13, -9, 8, 8, INK)
+    paint(-14, -13, 24, 5, '#9a92c6')
+    paint(-12, -8, 6, 6, '#5c5490')
+    paint(6, -13, 4, 5, colour)
+    for (const [x, y, width, height] of [
+      [0, -23, 8, 5],
+      [-3, -18, 8, 5],
+      [-1, -14, 9, 4],
+      [1, -10, 6, 5],
+      [-1, -6, 5, 5],
+    ]) {
+      paint(x - 1, y - 1, width + 2, height + 2, INK)
+    }
+    for (const [x, y, width, height] of [
+      [0, -23, 8, 5],
+      [-3, -18, 8, 5],
+      [-1, -14, 9, 4],
+      [1, -10, 6, 5],
+      [-1, -6, 5, 5],
+    ]) {
+      paint(x, y, width, height, CROWN)
+    }
+  },
+}
+
+export const POWER_ART: Record<AlienPower, Art> = { TURBO: turbo, STOERUNG: jam }
+
+/** The money of the attackers. */
+export const CRYSTAL: Art = {
+  width: 16,
+  height: 18,
+  draw(paint) {
+    paint(-4, -18, 8, 18, INK)
+    paint(-6, -16, 12, 13, INK)
+    paint(-8, -13, 16, 7, INK)
+    paint(-3, -17, 6, 16, '#3fe0e8')
+    paint(-5, -15, 10, 11, '#3fe0e8')
+    paint(-7, -12, 14, 5, '#3fe0e8')
+    paint(-3, -16, 3, 8, '#c9fbff')
+    paint(-5, -12, 2, 4, '#c9fbff')
+    paint(2, -10, 3, 5, '#1c8fa8')
+    paint(-1, -5, 3, 3, '#1c8fa8')
+  },
+}
+
 export const ALIEN_ART: Record<AlienKind, Art> = {
   KRABBLER: crawler,
   GLIBBER: slime,
   FLITZER: saucer,
   BROCKEN: brute,
+  GEIST: ghost,
+  KOENIGIN: queen,
   TROPFEN: drop,
 }
 

@@ -66,6 +66,43 @@ describe('the alien alarm', () => {
     expect(screen.queryByRole('button', { name: 'Laser' })).not.toBeInTheDocument()
   })
 
+  it('shows the crystals of an attacker and says how many are missing', async () => {
+    const { act, field } = await onPhone(alienAlarmView({ me: 'Carla' }))
+    expect(screen.getByRole('meter', { name: 'Kristalle' })).toHaveTextContent('15')
+
+    fireEvent.click(screen.getByRole('button', { name: /^Königin/ }))
+    expect(screen.getByText('Königin: legt Krabbler')).toBeInTheDocument()
+    fireEvent.pointerDown(field, { clientX: 200, clientY: 40 })
+
+    expect(screen.getByText('Es fehlen 20 Kristalle.')).toBeInTheDocument()
+    expect(act).not.toHaveBeenCalled()
+  })
+
+  it('uses a power at once, by button or key, if the crystals suffice', async () => {
+    const { act } = await onPhone(alienAlarmView({ me: 'Carla' }))
+
+    fireEvent.click(screen.getByRole('button', { name: /^Turbo/ }))
+    fireEvent.keyDown(window, { key: '7' })
+    fireEvent.keyDown(window, { key: '8' })
+
+    expect(act.mock.calls).toEqual([
+      ['SUGGEST', { text: 'power 1 TURBO' }],
+      ['SUGGEST', { text: 'power 1 TURBO' }],
+    ])
+    expect(screen.getByText('Es fehlen 3 Kristalle.')).toBeInTheDocument()
+  })
+
+  it('tells a defender that the laser is jammed', async () => {
+    await onPhone(
+      alienAlarmView({
+        me: 'Anna',
+        picture: alarmPicture({ defenders: [defender('Anna', { jammed: true })] }),
+      }),
+    )
+
+    expect(screen.getByRole('button', { name: 'Gestört!' })).toBeInTheDocument()
+  })
+
   it('lets a defender aim and fire on the field', async () => {
     const { act, field } = await onPhone(alienAlarmView({ me: 'Anna' }))
 
@@ -77,7 +114,7 @@ describe('the alien alarm', () => {
       'aim 1 90 on',
       'aim 1 90 off',
     ])
-    expect(screen.queryByRole('group', { name: 'Aliens' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('meter', { name: 'Kristalle' })).not.toBeInTheDocument()
   })
 
   it('fires with the button as long as it is held', async () => {
@@ -152,5 +189,6 @@ describe('the alien alarm', () => {
     expect(avatarCues({ type: 'stationHit' })).toEqual([])
     expect(sounds(wave)).toHaveLength(5)
     expect(sounds({ type: 'stationHit' })).toHaveLength(2)
+    expect(sounds({ type: 'powerUsed', power: 'TURBO' })).toHaveLength(3)
   })
 })

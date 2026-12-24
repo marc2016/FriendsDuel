@@ -52,6 +52,7 @@ describe('the field of the alien alarm', () => {
     expect(helpedAngle(ANNA, 8, [near])).toBe(0)
     expect(helpedAngle(ANNA, 352, [near])).toBe(0)
     expect(helpedAngle(ANNA, 40, [near])).toBe(40)
+    expect(helpedAngle(ANNA, 8, [{ ...near, hidden: true }])).toBe(8)
   })
 
   it('finds the place under a finger although the field does not fill the element', () => {

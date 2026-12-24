@@ -1,11 +1,21 @@
 import type { AlarmPicture, AlienAlarmView, SeenAlien, SeenDefender } from '@/generated/messages'
 
 export function defender(nickname: string, changes: Partial<SeenDefender> = {}): SeenDefender {
-  return { nickname, x: 292, y: 204, angle: 0, shoots: false, heat: 0, hot: false, ...changes }
+  return {
+    nickname,
+    x: 292,
+    y: 204,
+    angle: 0,
+    shoots: false,
+    heat: 0,
+    hot: false,
+    jammed: false,
+    ...changes,
+  }
 }
 
 export function alien(id: number, changes: Partial<SeenAlien> = {}): SeenAlien {
-  return { id, kind: 'KRABBLER', colour: 0, x: 400, y: 196, health: 100, ...changes }
+  return { id, kind: 'KRABBLER', colour: 0, x: 400, y: 196, health: 100, hidden: false, ...changes }
 }
 
 export function alarmPicture(changes: Partial<AlarmPicture> = {}): AlarmPicture {
@@ -16,8 +26,8 @@ export function alarmPicture(changes: Partial<AlarmPicture> = {}): AlarmPicture 
     gates: [],
     defenders: [defender('Anna')],
     attackers: [
-      { nickname: 'Carla', colour: 0, energy: 15 },
-      { nickname: 'Dennis', colour: 1, energy: 8 },
+      { nickname: 'Carla', colour: 0, energy: 15, turbo: false },
+      { nickname: 'Dennis', colour: 1, energy: 8, turbo: false },
     ],
     bursts: [],
     ...changes,

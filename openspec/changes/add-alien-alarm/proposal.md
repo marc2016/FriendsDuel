@@ -10,7 +10,8 @@ Marc wünscht sich ein Spiel, in dem ein Team in der Mitte mit Lasergewehren ver
 
 - **Neuer Rundentyp „Alien-Alarm“** mit zwei Hälften, in denen jedes Team einmal verteidigt und einmal angreift.
 - **Eine Raumstation auf einem dunklen Mond:** Die Verteidiger stehen fest, zielen selbst und müssen aufpassen, dass ihr Laser nicht überhitzt.
-- **Der Rand gehört den Angreifern:** Jeder bekommt ein gleich großes Stück in eigener Farbe und schickt von dort Krabbler, Glibber, Flitzer und Brocken.
+- **Der Rand gehört den Angreifern:** Jeder bekommt ein gleich großes Stück in eigener Farbe und schickt von dort Krabbler, Glibber, Flitzer, Brocken, Geist und Königin.
+- **Turbo und Störung** (#270): Sie wirken sofort und kosten wie die Aliens Kristalle, das Geld der Angreifer.
 - **Punkte je Hälfte** nach der Energie, die der Station bleibt.
 - **Bots** spielen auf beiden Seiten.
 - **Online und am Tisch:** Der Fernseher zeigt das Feld groß, das eigene Gerät das ganze Feld und die Bedienung.

@@ -17,6 +17,9 @@ sealed interface Command {
    */
   record Send(int half, AlienKind kind, int edge) implements Command {}
 
+  /** {@code power 1 TURBO} */
+  record Power(int half, AlienPower power) implements Command {}
+
   static Command of(@Nullable String text) {
     String[] words = String.valueOf(text).split(" ");
     try {
@@ -25,6 +28,9 @@ sealed interface Command {
             Integer.parseInt(words[1]),
             Math.floorMod(Integer.parseInt(words[2]), 360),
             words[3].equals("on"));
+      }
+      if (words.length == 3 && words[0].equals("power")) {
+        return new Power(Integer.parseInt(words[1]), AlienPower.valueOf(words[2]));
       }
       if (words.length == 4 && words[0].equals("send")) {
         AlienKind kind = AlienKind.valueOf(words[2]);

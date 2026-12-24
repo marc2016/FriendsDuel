@@ -10,7 +10,8 @@ import de.friendsduel.room.Team;
 @JsonSubTypes({
   @JsonSubTypes.Type(AlienAlarmEffect.AliensMoved.class),
   @JsonSubTypes.Type(AlienAlarmEffect.StationHit.class),
-  @JsonSubTypes.Type(AlienAlarmEffect.ShockWave.class)
+  @JsonSubTypes.Type(AlienAlarmEffect.ShockWave.class),
+  @JsonSubTypes.Type(AlienAlarmEffect.PowerUsed.class)
 })
 public sealed interface AlienAlarmEffect {
 
@@ -28,4 +29,8 @@ public sealed interface AlienAlarmEffect {
    */
   @JsonTypeName("shockWave")
   record ShockWave(Team defenders) implements AlienAlarmEffect {}
+
+  /** An attacker used a power. */
+  @JsonTypeName("powerUsed")
+  record PowerUsed(AlienPower power) implements AlienAlarmEffect {}
 }

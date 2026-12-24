@@ -53,6 +53,15 @@ describe('the own aim', () => {
     expect(watch.defenders()[0].shoots).toBe(false)
   })
 
+  it('does not fire while the laser is jammed', () => {
+    const { watch, says } = watching('Anna')
+    watch.hold()
+
+    says({ defenders: [defender('Anna', { jammed: true })] })
+
+    expect(watch.defenders()[0].shoots).toBe(false)
+  })
+
   it('stops with a pause and starts anew in the next half', () => {
     const { watch, send } = watching('Anna')
     watch.hold()
@@ -96,6 +105,12 @@ describe('the aliens', () => {
     after(400)
     expect(watch.takeBursts()).toEqual([burst])
     expect(watch.takeBursts()).toEqual([])
+  })
+
+  it('are clear only for their own team while they are hidden', () => {
+    expect(watching('Carla').watch.seesGhosts()).toBe(true)
+    expect(watching('Anna').watch.seesGhosts()).toBe(false)
+    expect(new AlarmWatch(alienAlarmView()).seesGhosts()).toBe(false)
   })
 
   it('leave the field with the half', () => {

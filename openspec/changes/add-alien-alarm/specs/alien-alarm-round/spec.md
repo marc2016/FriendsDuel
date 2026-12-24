@@ -31,12 +31,28 @@ Das System SHALL jeden Verteidiger selbst zielen lassen, solange er den Laser h�
 - **THEN** geht er aus und trifft erst wieder, wenn er abgekühlt ist
 
 ### Requirement: Aliens schicken
-Das System SHALL jedem Angreifer laufend Energie geben und vier Aliens anbieten: Krabbler, Glibber, Flitzer und Brocken. Ein Alien SHALL nur kommen, wenn die Energie reicht. Ein Glibber SHALL sich beim Platzen in zwei Tropfen teilen.
+Das System SHALL jedem Angreifer laufend Kristalle geben und sechs Aliens anbieten: Krabbler, Glibber, Flitzer, Brocken, Geist und Königin. Ein Alien SHALL nur kommen, wenn die Kristalle reichen. Ein Glibber SHALL sich beim Platzen in zwei Tropfen teilen, eine Königin unterwegs Krabbler legen. Ein Geist SHALL für die Verteidiger und den Fernseher fast unsichtbar sein, bis er nah an der Station ist oder getroffen wird.
 
-#### Scenario: Zu wenig Energie
-- **GIVEN** Carla hat 15 Energie
-- **WHEN** Carla einen Brocken für 25 schickt
-- **THEN** kommt kein Alien, und die Energie bleibt
+#### Scenario: Zu wenig Kristalle
+- **GIVEN** Carla hat 15 Kristalle
+- **WHEN** Carla einen Brocken für 25 schicken will
+- **THEN** kommt kein Alien, die Kristalle bleiben, und Carla liest „Es fehlen 10 Kristalle.“
+
+### Requirement: Turbo und Störung
+Das System SHALL Angreifern zwei Aktionen anbieten, die sofort wirken. Turbo SHALL die eigenen Aliens 3 Sekunden doppelt so schnell machen. Eine Störung SHALL den nächsten Laser an der eigenen Seite 3 Sekunden ausschalten, der danach 5 Sekunden vor der nächsten sicher ist. Was nichts bewirken würde, SHALL nichts kosten.
+
+#### Scenario: Alle Laser schon gestört
+- **GIVEN** die Laser von Anna und Ben sind gestört
+- **WHEN** Carla noch eine Störung auslöst
+- **THEN** passiert nichts, und Carlas Kristalle bleiben
+
+### Requirement: Kristalle im Blick
+Das Gerät eines Angreifers SHALL die eigenen Kristalle groß über den Knöpfen zeigen, und jeder Knopf SHALL sich füllen, bis sein Preis erreicht ist. Auf dem Feld SHALL neben jedem Angreifer stehen, wie viele Kristalle er hat, auch auf dem Fernseher.
+
+#### Scenario: Kristalle am Fernseher
+- **GIVEN** Carla hat 12 Kristalle
+- **WHEN** jemand auf den Fernseher schaut
+- **THEN** steht dort bei Carlas Seite die 12 mit einem Kristall
 
 ### Requirement: Druckwelle
 Das System SHALL alle Aliens vom Feld fegen, jedes Mal wenn die Station ein Viertel ihrer Energie verloren hat.

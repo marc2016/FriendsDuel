@@ -21,15 +21,27 @@ public record AlarmPicture(
   /**
    * @param colour the number of the attacker who sent it
    * @param health what is left of it, in percent
+   * @param hidden whether only its own team should see it clearly
    */
-  public record SeenAlien(int id, AlienKind kind, int colour, double x, double y, int health) {}
+  public record SeenAlien(
+      int id, AlienKind kind, int colour, double x, double y, int health, boolean hidden) {}
 
   public record SeenGate(int edge, int colour) {}
 
   public record SeenDefender(
-      String nickname, int x, int y, int angle, boolean shoots, int heat, boolean hot) {}
+      String nickname,
+      int x,
+      int y,
+      int angle,
+      boolean shoots,
+      int heat,
+      boolean hot,
+      boolean jammed) {}
 
-  public record SeenAttacker(String nickname, int colour, int energy) {}
+  /**
+   * @param turbo whether the aliens of the attacker are fast
+   */
+  public record SeenAttacker(String nickname, int colour, int energy, boolean turbo) {}
 
   /**
    * @param arrived whether the alien reached the station instead of being hit
@@ -48,7 +60,8 @@ public record AlarmPicture(
                     alien.colour(),
                     tenths(alien.placeX()),
                     tenths(alien.placeY()),
-                    alien.health() * 100 / alien.kind().health()))
+                    alien.health() * 100 / alien.kind().health(),
+                    alien.hidden()))
             .toList(),
         round.gates().stream().map(gate -> new SeenGate(gate.edge(), gate.colour())).toList(),
         round.defending().stream()
@@ -60,12 +73,16 @@ public record AlarmPicture(
                     defender.angle(),
                     defender.shoots(),
                     defender.heat(),
-                    defender.hot()))
+                    defender.hot(),
+                    defender.jammed()))
             .toList(),
         round.attacking().stream()
             .map(attacker ->
                 new SeenAttacker(
-                    attacker.player().value(), attacker.colour(), (int) attacker.energy()))
+                    attacker.player().value(),
+                    attacker.colour(),
+                    (int) attacker.energy(),
+                    attacker.turbo() > 0))
             .toList(),
         bursts);
   }

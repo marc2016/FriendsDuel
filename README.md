@@ -206,8 +206,8 @@ Aus „Ein Pinguin bestellt Pizza“ wird „Opa hat heute Geburtstag!“: Ein S
 ![Eine Kette auf dem Fernseher: der Startsatz, die Bilder und Beschreibungen mit Pfeilen und die Stimmen](docs/screenshots/picture-whispers/tv-result.png)
 
 <p>
-  <img src="docs/screenshots/picture-whispers/phone-draw.png" alt="Zeichenfläche auf dem Handy mit dem Satz, den man zeichnen soll" width="250">
   <img src="docs/screenshots/picture-whispers/phone-describe.png" alt="Ein Bild auf dem Handy, das man mit einem Satz beschreibt" width="250">
+  <img src="docs/screenshots/picture-whispers/phone-voting.png" alt="Eine Kette auf dem Handy mit Knöpfen, um den lustigsten Schritt zu wählen" width="250">
 </p>
 
 ### Stadt, Land, Fluss

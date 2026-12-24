@@ -8,6 +8,7 @@ import {
   joinRoom,
   openRoom,
   openSettings,
+  phone,
   playersIn,
   scoreboardOf,
   showSettingsSection,
@@ -89,4 +90,16 @@ test('the holder cools the potato down and throws it, and the other team gets th
   })
   await shot(screen, 'tv-hot-potato-pop')
   await expect(scoreboardOf(anna)).toContainText('20', { timeout: 15_000 })
+})
+
+test('a player alone throws the potato back and forth with bots', async ({ browser }) => {
+  test.setTimeout(120_000)
+  const anna = await phone(browser)
+  await anna.goto('/spiele/hotPotato')
+  await anna.getByLabel('Anzahl Bots').fill('3')
+  await anna.getByRole('button', { name: 'Mit Bots starten' }).click()
+
+  // Without a move of Anna the potato leaves her after 10 seconds; the bots throw it themselves.
+  await expect(anna.getByText('Byte hat sie gerade')).toBeVisible({ timeout: 60_000 })
+  await expect(anna.getByText('Chip hat sie gerade')).toBeVisible({ timeout: 60_000 })
 })

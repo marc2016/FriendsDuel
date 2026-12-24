@@ -20,6 +20,7 @@ export const GAMES = [
   ['pixelSnakes', 'Pixel-Schlangen', 'Alle auf einem Feld, das Handy wird zum Steuerkreuz.'],
   ['hideAndSeek', 'Versteckspiel', 'Als Fass verkleidet im Dunkeln stehen und hoffen, dass die Taschenlampe weiterzieht.'],
   ['alienAlarm', 'Alien-Alarm', 'Mit Lasern die Station halten, während von allen Seiten Aliens kommen.'],
+  ['confettiBomb', 'Konfetti-Bombe', 'Einer sieht die Bombe, die anderen haben die Anleitung. Redet, bevor es Konfetti regnet.'],
   ['museumNight', 'Nacht im Museum', 'Im Dunkeln an Kameras vorbeischleichen und Bilder hinaustragen.'],
   ['towerDefense', 'Turmverteidigung', 'Baut ein Labyrinth aus Kanonen und schickt den anderen eure Monster.'],
   ['posterRound', 'Filmplakate', 'Ein verpixeltes Plakat wird langsam scharf. Welcher Film ist es?', 'Mit kostenlosem TMDB-Schlüssel'],

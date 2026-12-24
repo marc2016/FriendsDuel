@@ -32,6 +32,7 @@ const GAMES = {
   pixelSnakes: { base: "#0a2a14", ray: "#123e20", star: "#ffd23f" },
   colourSequence: { base: "#1a1030", ray: "#2a1a4a", star: "#3fdc7a" },
   stackingTower: { base: "#0a1e3a", ray: "#122c52", star: "#ffd23f" },
+  hideAndSeek: { base: "#0c1030", ray: "#161c4a", star: "#ffd23f" },
   hotPotato: { base: "#3a1a06", ray: "#52260c", star: "#ffd23f" },
 };
 

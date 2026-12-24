@@ -8,7 +8,7 @@ Alles auf einen Blick, mit Video: [marc2016.github.io/FriendsDuel](https://marc2
 
 ## Was FriendsDuel kann
 
-- **Achtzehn Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich?, Zeichnen & Raten, Stadt, Land, Fluss, Tabu, Bluff-Quiz, Bildzoom, Reaktionsrunde, Tipp-Rennen, Heiße Kartoffel, Stapelturm, Farbfolge, Blind-Stoppuhr, Pixel-Schlangen und Turmverteidigung, dazu Filmplakate, wenn ein TMDB-Schlüssel eingerichtet ist, und das Musikquiz, wenn der Hauptadmin es einschaltet.
+- **Neunzehn Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich?, Zeichnen & Raten, Stadt, Land, Fluss, Tabu, Bluff-Quiz, Bildzoom, Reaktionsrunde, Tipp-Rennen, Heiße Kartoffel, Stapelturm, Farbfolge, Blind-Stoppuhr, Pixel-Schlangen, Versteckspiel und Turmverteidigung, dazu Filmplakate, wenn ein TMDB-Schlüssel eingerichtet ist, und das Musikquiz, wenn der Hauptadmin es einschaltet.
 - **Tausende Inhalte dabei:** 400 Umfragen, 586 Mehrheitsfragen, 806 Schätzfragen, 461 Wortpaare, 1.030 Begriffe, 663 Zeichenbegriffe, 3.369 Antworten für Stadt, Land, Fluss, 1.293 Tabu-Karten, 432 Bluff-Fragen, 558 Bilder und 683 Lieder fürs Musikquiz, auf Deutsch und geprüft. Noch nie gestellte Fragen kommen zuerst dran.
 - **Am Tisch oder online:** Ein Fernseher zeigt das Spiel groß, die Handys sind Buzzer und Eingabe. Oder jeder spielt an seinem eigenen Gerät.
 - **Ein Abend nach Wunsch:** Der Raum-Admin stellt eine Playlist aus Runden zusammen, jede mit eigenen Einstellungen und einem Punkte-Multiplikator von ×1 bis ×5.
@@ -315,6 +315,21 @@ Ein kurzes Minispiel: Alle steuern gleichzeitig eine Pixel-Schlange auf einem ge
 <p>
   <img src="docs/screenshots/pixel-snakes/phone-pixel-snakes.png" alt="Handy bei den Pixel-Schlangen: eigene Farbe, Länge, das Feld klein und das Steuerkreuz" width="250">
   <img src="docs/screenshots/pixel-snakes/phone-pixel-snakes-restart.png" alt="Handy nach einem Zusammenstoß: Neustart in 2 Sekunden" width="250">
+</p>
+
+### Versteckspiel
+
+Ein Team versteckt sich in einer großen Welt mit Wald, Dorf, Jahrmarkt und Bauernhof, das andere sucht es im Dunkeln mit Taschenlampen. Danach wird getauscht.
+
+- Verstecken kann man sich hinter etwas oder als Fass, Kisten, Busch oder Heuballen verkleidet. Die Sucher merken sich vorher die Karte: Stand das Fass eben schon da?
+- Wer danebenliegt, sitzt 3 Sekunden im Dunkeln. Alle 20 Sekunden kichern die Versteckten.
+- Der Fernseher zeigt ein Fenster je Sucher, das Handy die Welt um die eigene Figur. Je mehr gefunden werden, desto mehr Punkte bekommt das Suchteam.
+
+![Versteckspiel auf dem Fernseher: drei Sucher mit Taschenlampen in eigenen Fenstern und die Karte](docs/screenshots/hide-and-seek/game/tv-seeking.png)
+
+<p>
+  <img src="docs/screenshots/hide-and-seek/game/phone-hidden.png" alt="Handy beim Verstecken: als Gegenstand verkleidet, darunter Steuerknüppel und Kostüme" width="250">
+  <img src="docs/screenshots/hide-and-seek/game/phone-seeking.png" alt="Handy beim Suchen: der Lichtkegel der Taschenlampe und der Knopf Erwischt!" width="250">
 </p>
 
 ### Reaktionsrunde

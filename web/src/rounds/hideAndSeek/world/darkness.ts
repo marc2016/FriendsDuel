@@ -1,4 +1,4 @@
-import type { Point } from './worldMap'
+import type { Point } from '@/rounds/moving/worldMap'
 
 /** The light is made of squares this large, like the pixels of a big wall. */
 export const CELL = 4

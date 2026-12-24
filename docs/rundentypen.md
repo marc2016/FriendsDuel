@@ -132,7 +132,7 @@ Die Aktionen sind die Werte von `RoundAction`:
 | `ANSWER`        | eine Antwort, getippt oder durch Antippen einer angebotenen Auswahl                                                                                         | das Antwortfeld der Plattform oder der `PhoneView` |
 | `SUGGEST`       | ein Vorschlag, den der Rundentyp etwa nur dem eigenen Team zeigt                                                                                            | der `PhoneView`                                    |
 | `ACCEPT_ANSWER` | der Raum-Admin erkennt eine Eingabe nachträglich an; nur für den Raum-Admin (`roomAdminOnly()`)                                                             | der `PhoneView` des Raum-Admins                    |
-| `DRAW`          | Bedienung einer Zeichenfläche des Rundentyps: ein Strichstück als `text` oder ein Befehl als `choice`; die Plattform zeigt dafür kein eigenes Bedienelement | der `PhoneView`                                    |
+| `DRAW`          | Bedienung einer Zeichenfläche: ein Strichstück oder ein Befehl als `text`, ein Befehl auch als `choice`; die Plattform zeigt dafür kein Bedienelement       | der `PhoneView`                                    |
 
 Das Handy schickt jede Aktion mit der Nachricht `actInRound` (`action`, dazu optional `text`, `choice` und `durationMillis`). Die Nachricht `buzz` ist eine gleichwertige Kurzform für `actInRound` mit `BUZZ`.
 
@@ -226,7 +226,7 @@ Für den Inhalt eines Effekts gelten dieselben Regeln wie für Sichten: Was verd
 
 Die Oberfläche holt alle Effekte seit der letzten Sicht über `useShowMomentsSinceView` aus `web/src/connection/showMoments.ts`, in der Reihenfolge ihres Eintreffens und auch auf Geräten, die Animationen abgeschaltet haben; ein Rundentyp mit leichten Schritten zeigt Sicht plus diese Effekte.
 
-Effekte, die nur sagen, wo gerade etwas ist, und vielmals je Sekunde kommen, wie die Schritte beim Versteckspiel, die Aliens beim Alien-Alarm und die Autos beim Pixel-Rennen, stehen in `web/src/connection/movements.ts`. Sie werden keine Show-Momente, sondern gehen über `onMovement` direkt an das Bild, ohne dass die Seite neu gerechnet wird.
+Effekte, die nur sagen, wo gerade etwas ist, und vielmals je Sekunde kommen, wie die Schritte beim Versteckspiel und in der Nacht im Museum, die Aliens beim Alien-Alarm, die Autos beim Pixel-Rennen und die Fadenkreuze und Würfe der Sockenjagd, stehen in `web/src/connection/movements.ts`. Sie werden keine Show-Momente, sondern gehen über `onMovement` direkt an das Bild, ohne dass die Seite neu gerechnet wird.
 
 ### Zustellung der Effekte
 

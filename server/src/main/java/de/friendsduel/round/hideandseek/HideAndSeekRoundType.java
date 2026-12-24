@@ -31,6 +31,8 @@ import de.friendsduel.round.hideandseek.HideAndSeekPhase.Hiding;
 import de.friendsduel.round.hideandseek.HideAndSeekPhase.Over;
 import de.friendsduel.round.hideandseek.HideAndSeekPhase.Reveal;
 import de.friendsduel.round.hideandseek.HideAndSeekPhase.Seeking;
+import de.friendsduel.round.walking.Walker;
+import de.friendsduel.round.walking.WorldPlace;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
@@ -152,7 +154,7 @@ class HideAndSeekRoundType implements RoundType<HideAndSeekSettings, HideAndSeek
   }
 
   private static Walker startPlace(int index) {
-    WorldPlace start = WorldMap.WORLD.start();
+    WorldPlace start = World.MAP.start();
     return new Walker(
         start.x() + (index % FIGURES_IN_A_ROW) * 30.0 - 75,
         start.y() + (index / FIGURES_IN_A_ROW) * 24.0);

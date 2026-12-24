@@ -12,6 +12,8 @@ import de.friendsduel.round.RoundEvent.WakeUp;
 import de.friendsduel.round.RoundStart;
 import de.friendsduel.round.hideandseek.HideAndSeekPhase.Hiding;
 import de.friendsduel.round.hideandseek.HideAndSeekPhase.Seeking;
+import de.friendsduel.round.walking.StepAllowance;
+import de.friendsduel.round.walking.WorldPlace;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.List;
@@ -92,7 +94,7 @@ class HideAndSeekBotTest {
       HideAndSeek hidden = played(round, BotLevel.HARD, BotLevel.HARD);
 
       assertThat(hidden.phase()).isInstanceOf(Seeking.class);
-      WorldPlace start = WorldMap.WORLD.start();
+      WorldPlace start = World.MAP.start();
       assertThat(hidden.hidden())
           .allSatisfy(figure -> {
             assertThat(figure.costume()).isNotNull();

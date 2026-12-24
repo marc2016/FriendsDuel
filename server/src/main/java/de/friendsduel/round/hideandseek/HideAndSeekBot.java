@@ -6,6 +6,11 @@ import de.friendsduel.round.BotDice;
 import de.friendsduel.round.BotMove;
 import de.friendsduel.round.hideandseek.HideAndSeekPhase.Hiding;
 import de.friendsduel.round.hideandseek.HideAndSeekPhase.Seeking;
+import de.friendsduel.round.walking.Walker;
+import de.friendsduel.round.walking.Ways;
+import de.friendsduel.round.walking.WorldEdge;
+import de.friendsduel.round.walking.WorldMap;
+import de.friendsduel.round.walking.WorldPlace;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -135,7 +140,7 @@ final class HideAndSeekBot {
   /** A free place in reach. The better the bot, the farther it goes from where everybody starts. */
   private WorldPlace hidingPlace() {
     WorldMap map = round.world();
-    Ways ways = Ways.in(map);
+    Ways ways = World.waysIn(map);
     WorldEdge edge = map.edge();
     double reach =
         round.settings().hideSeconds()
@@ -170,7 +175,7 @@ final class HideAndSeekBot {
   }
 
   private static double fromTheStart(WorldPlace place) {
-    WorldPlace start = WorldMap.WORLD.start();
+    WorldPlace start = World.MAP.start();
     return Math.hypot(place.x() - start.x(), place.y() - start.y());
   }
 
@@ -247,7 +252,7 @@ final class HideAndSeekBot {
   private WorldPlace lookout() {
     List<WorldPlace> open = lookouts();
     BotDice dice = dice("tour");
-    WorldPlace place = WorldMap.WORLD.start();
+    WorldPlace place = World.MAP.start();
     double arrival = 0;
     while (!open.isEmpty()) {
       WorldPlace from = place;
@@ -271,7 +276,7 @@ final class HideAndSeekBot {
   private List<WorldPlace> lookouts() {
     WorldMap map = round.world();
     WorldEdge edge = map.edge();
-    Ways ways = Ways.in(map);
+    Ways ways = World.waysIn(map);
     List<WorldPlace> places = new ArrayList<>();
     int half = BETWEEN_LOOKOUTS / 2;
     for (int y = edge.top() + half; y < map.height() - edge.bottom(); y += BETWEEN_LOOKOUTS) {
@@ -299,7 +304,7 @@ final class HideAndSeekBot {
   // Moves
 
   private Optional<BotMove> walkTo(WorldPlace goal) {
-    WorldPlace next = Ways.in(round.world()).next(me.walker(), goal);
+    WorldPlace next = World.waysIn(round.world()).next(me.walker(), goal);
     return walkTowards(next.x() - me.walker().x(), next.y() - me.walker().y());
   }
 

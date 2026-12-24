@@ -2,6 +2,9 @@ package de.friendsduel.round.hideandseek;
 
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.Team;
+import de.friendsduel.round.walking.WorldEdge;
+import de.friendsduel.round.walking.WorldMap;
+import de.friendsduel.round.walking.WorldPlace;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
@@ -48,7 +51,7 @@ record HideAndSeek(
   }
 
   WorldMap world() {
-    return WorldMap.WORLD.openTo(edge);
+    return World.MAP.openTo(edge);
   }
 
   List<Nickname> playersOf(Team team) {

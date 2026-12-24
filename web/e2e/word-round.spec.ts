@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import {
+  chooseLook,
   closeOpenDevices,
   closeSettings,
   entrySettingsOf,
@@ -273,6 +274,46 @@ test('a main screen of 1920 × 1080 shows letter, categories and the progress of
   await settled(screen)
   await expectRoundViewWithoutScrolling(screen)
 })
+
+for (const look of ['Pixel', 'Trickfilm'] as const) {
+  test(`a main screen of 1920 × 1080 cuts off no answer on two lines with 4 players and 6 categories in the look ${look}`, async ({
+    browser,
+  }) => {
+    test.setTimeout(90_000)
+    const anna = await phone(browser)
+    await openRoom(anna, 'Anna', 'Rot')
+    const others: Page[] = []
+    for (const [name, team] of [
+      ['Ben', 'Blau'],
+      ['Carla', 'Rot'],
+      ['Dirk', 'Blau'],
+    ] as const) {
+      const player = await phone(browser)
+      await followInvitation(player, anna)
+      await joinRoom(player, name, team)
+      others.push(player)
+    }
+    await expect(playersIn(anna, 'Blau')).toHaveCount(2)
+    await chooseLook(anna, look)
+    const screen = await (await device(browser, TELEVISION)).newPage()
+    await watchOn(screen, anna)
+    await addWordRound(anna)
+    await playWithCategories(anna, 6)
+    await startEvening(anna)
+    const letter = (await anna.getByTestId('word-round-letter').textContent())!
+    for (const page of [anna, ...others]) {
+      await writeAll(page, (category) => `${letter}qwwwwwwwww nwwwwwww${category}`)
+    }
+
+    await anna.getByRole('button', { name: 'Stopp' }).click()
+
+    const table = screen.getByRole('table', { name: 'Auflösung' })
+    await expect(table).toBeVisible({ timeout: 15_000 })
+    await expect(table.getByRole('cell').filter({ hasText: `${letter}qw` })).toHaveCount(24)
+    await settled(screen)
+    await expectRoundViewWithoutScrolling(screen)
+  })
+}
 
 test('a main screen of 1920 × 1080 shows 10 players with 6 categories without scrolling, first writing and then the table with all 60 fields', async ({
   browser,

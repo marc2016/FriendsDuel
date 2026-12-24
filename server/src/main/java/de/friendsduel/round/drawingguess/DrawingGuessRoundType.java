@@ -3,9 +3,12 @@ package de.friendsduel.round.drawingguess;
 import de.friendsduel.drawing.DrawingCatalog;
 import de.friendsduel.drawing.DrawingPack;
 import de.friendsduel.drawing.DrawingTerm;
+import de.friendsduel.room.BotLevel;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Team;
+import de.friendsduel.round.BotMind;
+import de.friendsduel.round.BotMove;
 import de.friendsduel.round.Lineup;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEffect.ForEveryone;
@@ -65,7 +68,7 @@ class DrawingGuessRoundType implements RoundType<DrawingGuessSettings, DrawingGu
   static final int CLEAR = 3;
   static final Duration PREPARATION = Duration.ofSeconds(8);
   static final Duration REVEAL = Duration.ofSeconds(6);
-  private static final int MAX_GUESS_LENGTH = 40;
+  static final int MAX_GUESS_LENGTH = 40;
   private static final String NOT_ALLOWED = "Das ist gerade nicht erlaubt.";
 
   private final DrawingCatalog catalog;
@@ -264,7 +267,7 @@ class DrawingGuessRoundType implements RoundType<DrawingGuessSettings, DrawingGu
     }
     boolean near = verdict == Verdict.NEAR;
     return new RoundStep<>(
-        state.with(new Guess(player, team, text, near)),
+        state.with(new Guess(player, team, text, near, acted.at())),
         List.of(
             new ForEveryone(new DrawingGuessed(player.value(), team, near ? null : text, near))));
   }
@@ -321,12 +324,7 @@ class DrawingGuessRoundType implements RoundType<DrawingGuessSettings, DrawingGu
       case DRAW ->
           (state.phase() instanceof Preparing || state.phase() instanceof Drawing)
               && player.equals(state.drawer());
-      case ANSWER ->
-          state.phase() instanceof Drawing drawing
-              && state.takesPart(player)
-              && !player.equals(drawing.drawer())
-              && (drawing.stealing()
-                  || state.teamOf(player).filter(state.picture().team()::equals).isPresent());
+      case ANSWER -> state.phase() instanceof Drawing drawing && state.mayGuess(player, drawing);
       case BUZZ, SUGGEST, ACCEPT_ANSWER -> false;
     };
   }
@@ -445,6 +443,17 @@ class DrawingGuessRoundType implements RoundType<DrawingGuessSettings, DrawingGu
     return state.phase() instanceof Drawing drawing && !drawing.stealing()
         ? Optional.of(drawing.timeLimit().start().plusSeconds(state.settings().ownTeamSeconds()))
         : Optional.empty();
+  }
+
+  @Override
+  public boolean thinkingBotsCanPlay() {
+    return true;
+  }
+
+  @Override
+  public Optional<BotMove> thinkingBotMove(
+      DrawingGuess state, Nickname bot, BotLevel level, BotMind mind) {
+    return DrawingGuessBot.moveOf(state, bot, level, mind);
   }
 
   @Override

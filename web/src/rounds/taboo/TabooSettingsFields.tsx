@@ -25,7 +25,7 @@ export function TabooSettingsFields({
         onChange={(value) => onChange({ ...settings, explaining: value as TabooExplaining })}
       >
         <option value="SPOKEN">Gesprochen (am Tisch oder im Anruf)</option>
-        <option value="TYPED">Getippt (online ohne Anruf)</option>
+        <option value="TYPED">Getippt (online ohne Anruf, mit KI-Bots)</option>
       </SelectSetting>
       <SelectSetting
         id={`${idPrefix}-pack`}

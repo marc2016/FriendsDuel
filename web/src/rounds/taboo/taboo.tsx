@@ -44,6 +44,7 @@ const taskPanel: TaskPanel = {
 
 export const taboo: RoundTypeBlocks = {
   summary: (settings) => summary(settings as TabooSettings),
+  thinkingBotsSitOut: (settings) => (settings as TabooSettings).explaining === 'SPOKEN',
   SettingsFields: TabooSettingsFields,
   PhoneView: TabooPhoneView,
   answerField: { placeholder: 'Dein Tipp', maxLength: 60 },

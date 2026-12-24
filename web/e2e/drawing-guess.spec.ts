@@ -1,8 +1,10 @@
 import { expect, test, type Page } from '@playwright/test'
+import { ACCEPTED_AI_KEY } from './fakeTmdb'
 import {
   closeOpenDevices,
   closeSettings,
   device,
+  entrySettingsOf,
   followInvitation,
   joinRoom,
   openRoom,
@@ -132,4 +134,49 @@ test('Anna draws live for two phones and a main screen, Ben guesses wrong, near 
   await expect(carla.getByText(/\+\d+ für Team Rot/)).toBeVisible()
   await shoot(screen, 'tv-drawing-reveal')
   await shoot(carla, 'phone-drawing-reveal')
+})
+
+test('a thinking bot guesses what Anna draws and then draws itself, stroke by stroke', async ({
+  browser,
+}) => {
+  test.setTimeout(120_000)
+  const anna = await phone(browser)
+  const screen = await (await device(browser, TELEVISION)).newPage()
+  await openRoom(anna, 'Anna', 'Rot')
+  await watchOn(screen, anna)
+  const players = await openSettings(anna, 'Spieler')
+  const gemini = players.getByRole('listitem', { name: 'Google (Gemini)' })
+  await gemini.getByRole('button', { name: /eintragen/ }).click()
+  await gemini.getByLabel('API-Schlüssel').fill(ACCEPTED_AI_KEY)
+  await gemini.getByRole('button', { name: 'Prüfen und speichern' }).click()
+  await players.getByRole('button', { name: 'KI Quiz-Ass' }).click()
+  await players.getByRole('button', { name: 'Bot hinzufügen' }).click()
+  await expect(players.getByText('Bot · KI · Quiz-Ass')).toBeVisible()
+  await closeSettings(anna)
+  await addDrawingGuess(anna)
+  await openSettings(anna, 'Playlist')
+  const round = await entrySettingsOf(anna, 0)
+  await round.getByLabel('Bilder je Team').fill('1')
+  await round.getByLabel('Sekunden nur fürs eigene Team').fill('0')
+  await round.getByLabel('Sekunden zum Zeichnen').fill('30')
+  await closeSettings(anna)
+  await expect(playlistOf(anna).getByText('30 s')).toBeVisible()
+  await expect(playlistOf(anna).getByText('Bots setzen aus')).toHaveCount(0)
+
+  await startEvening(anna)
+  await anna.getByRole('button', { name: 'Los' }).click()
+  await drawAHouse(anna)
+  const roundView = screen.getByTestId('round-view')
+  await expect(roundView.getByRole('list', { name: 'Tipps' })).toContainText('Mondlaterne', {
+    timeout: 20_000,
+  })
+  await shoot(screen, 'tv-bot-guesses')
+
+  const board = roundView.getByTestId('drawing-board')
+  await expect(roundView.getByText(/Byte zeichnet/).first()).toBeVisible({ timeout: 45_000 })
+  await expect
+    .poll(async () => Number(await board.getAttribute('data-points')), { timeout: 30_000 })
+    .toBeGreaterThan(50)
+  await shoot(screen, 'tv-bot-draws')
+  await shoot(anna, 'phone-bot-draws')
 })

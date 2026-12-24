@@ -36,8 +36,9 @@ public class LanguageModelClient {
   private static final Duration TIMEOUT = Duration.ofSeconds(15);
   private static final int KEPT_CHAT_MODELS = 50;
 
-  // Room for the thoughts of models that think before they reply; the reply itself is short.
-  private static final int MAX_TOKENS = 2000;
+  // Room for the thoughts of models that think before they reply; the longest reply is a
+  // drawing.
+  private static final int MAX_TOKENS = 4000;
 
   /** Endpoints such as a local Ollama need no key, but the client wants one. */
   static final String NO_KEY = "no-key";

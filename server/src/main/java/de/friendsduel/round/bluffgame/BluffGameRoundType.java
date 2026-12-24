@@ -5,9 +5,12 @@ import de.friendsduel.bluff.BluffMatcher;
 import de.friendsduel.bluff.BluffPack;
 import de.friendsduel.bluff.BluffQuestion;
 import de.friendsduel.bluff.BluffQuestionRules;
+import de.friendsduel.room.BotLevel;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Team;
+import de.friendsduel.round.BotMind;
+import de.friendsduel.round.BotMove;
 import de.friendsduel.round.Lineup;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEffect;
@@ -360,6 +363,17 @@ class BluffGameRoundType implements RoundType<BluffGameSettings, BluffGame> {
       case 2 -> Optional.of(start.plus(TRUTH_AFTER));
       default -> Optional.empty();
     };
+  }
+
+  @Override
+  public boolean thinkingBotsCanPlay() {
+    return true;
+  }
+
+  @Override
+  public Optional<BotMove> thinkingBotMove(
+      BluffGame state, Nickname bot, BotLevel level, BotMind mind) {
+    return BluffGameBot.moveOf(state, bot, level, mind);
   }
 
   @Override

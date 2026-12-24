@@ -3,6 +3,7 @@ package de.friendsduel.round;
 import de.friendsduel.room.BotLevel;
 import java.time.Duration;
 import java.time.Instant;
+import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
 
@@ -42,6 +43,15 @@ public final class ThinkingBots {
         .map(line -> clean(line.substring(prefix.length())))
         .filter(text -> !text.isEmpty())
         .findFirst();
+  }
+
+  /** The lines of a reply with one entry each, without the numbers or dashes before them. */
+  public static List<String> listed(String reply) {
+    return reply
+        .lines()
+        .map(line -> clean(line.strip().replaceFirst("^(?:\\d{1,2}[.)]|[-*•])\\s+", "")))
+        .filter(entry -> !entry.isEmpty())
+        .toList();
   }
 
   /** The reply as one plain line, without quotes and a full stop at the end. */

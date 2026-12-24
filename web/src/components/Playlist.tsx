@@ -3,6 +3,7 @@ import { Badge } from '@/components/Badge'
 import { GameCover } from '@/components/GameCover'
 import { GameIcon } from '@/components/GameIcon'
 import type { PlaylistEntryView, RoomView } from '@/generated/messages'
+import { thinks } from '@/lib/botLevels'
 import { viewerIn } from '@/lib/viewer'
 import { eveningLine } from '@/rounds/evening'
 import { voteLine } from '@/rounds/gameChoice'
@@ -21,7 +22,6 @@ type PlaylistProps = {
 /** The games of the evening on the wall of the studio, which light up line by line. */
 export function Playlist({ room, brief = false }: PlaylistProps) {
   const surpriseForOthers = !brief && room.preview === 'SURPRISE' && viewerIn(room)?.admin
-  const withBots = room.teams.some((team) => team.players.some((player) => player.bot))
   const tooMany = brief && room.playlist.length > MOST_ON_THE_TV
   const shown = tooMany ? room.playlist.slice(0, MOST_ON_THE_TV - 1) : room.playlist
   const withVote = room.phase === 'LOBBY' && room.choice.chooser === 'PLAYERS'
@@ -56,12 +56,9 @@ export function Playlist({ room, brief = false }: PlaylistProps) {
             <Game room={room} entry={entry} position={position} brief={brief} />
             {/* The multiplier ends every row, so that all of them stand below each other. */}
             <span className="ml-auto flex shrink-0 items-center gap-3">
-              {withBots &&
-                !brief &&
-                entry.roundType !== null &&
-                !botsCanPlay(room, entry.roundType) && (
-                  <span className="text-sm text-muted-foreground">Bots setzen aus</span>
-                )}
+              {!brief && someBotSitsOut(room, entry) && (
+                <span className="text-sm text-muted-foreground">Bots setzen aus</span>
+              )}
               {(!brief || entry.multiplier > 1) && <Badge>{`×${entry.multiplier}`}</Badge>}
             </span>
           </li>
@@ -106,8 +103,17 @@ function Game({ room, entry, position, brief }: EntryLabelProps & { brief: boole
   )
 }
 
-function botsCanPlay(room: RoomView, roundType: string) {
-  return room.roundTypes.some((each) => each.id === roundType && each.botsCanPlay)
+function someBotSitsOut(room: RoomView, { roundType, settings }: PlaylistEntryView) {
+  const game = room.roundTypes.find((each) => each.id === roundType)
+  if (!game) {
+    return false
+  }
+  const thinkingBotsPlay =
+    game.thinkingBotsCanPlay &&
+    !(settings && ROUND_TYPE_BLOCKS[game.id]?.thinkingBotsSitOut?.(settings))
+  return room.teams
+    .flatMap((team) => team.players)
+    .some(({ bot }) => bot && !(thinks(bot) ? thinkingBotsPlay : game.botsCanPlay))
 }
 
 type EntryLabelProps = {

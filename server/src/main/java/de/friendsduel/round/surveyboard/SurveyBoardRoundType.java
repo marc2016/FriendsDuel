@@ -6,6 +6,7 @@ import de.friendsduel.room.BotLevel;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.RejectionException;
 import de.friendsduel.room.Team;
+import de.friendsduel.round.BotMind;
 import de.friendsduel.round.BotMove;
 import de.friendsduel.round.Lineup;
 import de.friendsduel.round.RoundAction;
@@ -42,7 +43,7 @@ class SurveyBoardRoundType implements RoundType<SurveyBoardSettings, SurveyBoard
           10);
 
   private static final Duration CATEGORIES_STAY_FRESH = Duration.ofMinutes(1);
-  private static final int MAX_ANSWER_LENGTH = 80;
+  static final int MAX_ANSWER_LENGTH = 80;
   private static final int MAX_SUGGESTION_LENGTH = 140;
 
   private record ReadCategories(List<CatalogCategory> categories, Instant readAt) {}
@@ -166,6 +167,12 @@ class SurveyBoardRoundType implements RoundType<SurveyBoardSettings, SurveyBoard
   @Override
   public Optional<BotMove> botMove(SurveyBoard state, Nickname bot, BotLevel level) {
     return SurveyBoardBot.moveOf(state, bot, level);
+  }
+
+  @Override
+  public Optional<BotMove> thinkingBotMove(
+      SurveyBoard state, Nickname bot, BotLevel level, BotMind mind) {
+    return SurveyBoardBot.thinkingMoveOf(state, bot, level, mind);
   }
 
   @Override

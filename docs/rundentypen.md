@@ -254,6 +254,13 @@ Der Zug muss deshalb allein aus dem Zustand folgen: Zufall zieht ein Rundentyp m
 
 Spielt ein Rundentyp keine Bots, lässt die Plattform sie in seinen Runden aus `RoundStart.teams` weg: Sie setzen die Runde aus, und der Rundentyp bemerkt sie nicht. Ein Team, das nur aus Bots besteht, ist in einer solchen Runde leer.
 
+**KI-Bots** (`BotLevel.thinks()`) fragt die Plattform mit `thinkingBotMove(state, bot, level, mind)`; ohne eigene Umsetzung spielen sie wie die anderen Bots. `thinkingBotsCanPlay()` sagt, ob sie mitspielen, `thinkingBotsCanPlay(settings)`, ob auch mit diesen Einstellungen. Das Sprachmodell steckt hinter `BotMind.thought(new BotQuestion(…))`: Der erste Aufruf schickt die Frage los und ist leer, spätere Aufrufe mit derselben Frage liefern die Antwort, sobald sie da ist. Deshalb gilt:
+
+- Eine Frage enthält nur, was der Bot wissen darf, nie die Lösung, und sie ändert sich nicht mit jedem Ereignis der Runde, denn jede neue Frage kostet eine Anfrage.
+- Solange die Antwort fehlt, wartet der Bot höchstens bis `ThinkingBots.giveUpAt(…)` und zieht dann ohne sie oder setzt aus.
+- Was das Modell schreibt, prüft der Rundentyp vor dem Zug selbst. Ein Zug, den die Runde ablehnt, würde sofort wieder geplant.
+- `BotQuestion.showing(…)` schickt ein Bild mit, `withLongestReply(…)` erlaubt mehr als 400 Zeichen.
+
 ### Einhängen
 
 Ein Rundentyp ist eine Spring-Komponente. Die Plattform sammelt alle Komponenten, die `RoundType` implementieren, im Verzeichnis `RoundTypes`; daraus entsteht die Auswahl in der Lobby. Die Testrunde ist zusätzlich an die Einstellung `friendsduel.test-round.enabled` gebunden (`@ConditionalOnBooleanProperty`) und fehlt in der Auswahl, solange der Betreiber sie nicht einschaltet.

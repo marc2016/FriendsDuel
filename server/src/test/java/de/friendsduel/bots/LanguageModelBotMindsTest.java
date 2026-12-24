@@ -6,6 +6,7 @@ import com.sun.net.httpserver.HttpServer;
 import de.friendsduel.bots.LanguageModelClient.KeyCheck;
 import de.friendsduel.room.BotLevel;
 import de.friendsduel.round.BotMind;
+import de.friendsduel.round.BotPicture;
 import de.friendsduel.round.BotQuestion;
 import de.friendsduel.round.BotThoughtArrived;
 import de.friendsduel.siteadmin.InMemorySiteSettingsStore;
@@ -264,5 +265,38 @@ class LanguageModelBotMindsTest {
             LanguageModelClient.optionsFor(new LanguageModel(AiProvider.MISTRAL.url(), "m", "k"))
                 .getMaxCompletionTokens())
         .isNull();
+  }
+
+  @Test
+  void aPictureGoesAlongWithItsQuestionAndIsDrawnOnlyOnce() {
+    setUpModel("");
+    BotMind mind = mind(10);
+    var drawn = new AtomicInteger();
+    BotQuestion looking =
+        QUESTION.showing(
+            new BotPicture(
+                "a cat",
+                () -> {
+                  drawn.incrementAndGet();
+                  return new byte[] {1, 2, 3};
+                }));
+
+    assertThat(mind.thought(looking)).isEmpty();
+    waitUntil(() -> mind.thought(looking).isPresent());
+
+    assertThat(drawn).hasValue(1);
+    assertThat(lastBody.get()).contains("image_url", "data:image/png;base64,AQID");
+    assertThat(mind.thought(QUESTION)).isEmpty();
+  }
+
+  @Test
+  void aReplyMayBeAsLongAsItsQuestionAllows() {
+    setUpModel("");
+    BotMind mind = mind(10);
+    answer.set("blau ".repeat(100));
+    BotQuestion drawing = QUESTION.withLongestReply(600);
+
+    mind.thought(drawing);
+    waitUntil(() -> mind.thought(drawing).isPresent());
   }
 }

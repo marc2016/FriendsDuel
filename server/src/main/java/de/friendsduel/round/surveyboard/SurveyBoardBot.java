@@ -4,7 +4,12 @@ import de.friendsduel.catalog.CatalogAnswer;
 import de.friendsduel.room.BotLevel;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.round.BotDice;
+import de.friendsduel.round.BotMind;
 import de.friendsduel.round.BotMove;
+import de.friendsduel.round.BotQuestion;
+import de.friendsduel.round.RoundAction;
+import de.friendsduel.round.RoundInput;
+import de.friendsduel.round.ThinkingBots;
 import de.friendsduel.round.TimeLimit;
 import de.friendsduel.round.surveyboard.AnswerMatcher.NoMatch;
 import de.friendsduel.round.surveyboard.QuestionPlay.Buzzing;
@@ -22,6 +27,9 @@ import java.util.stream.IntStream;
  * A bot buzzes when it stands in front, and when it has to answer it names a hidden answer of the
  * board or, by chance, a wrong one from the other questions of the round. In a steal it suggests an
  * answer to its team, and if it submits, it takes up the latest suggestion of a teammate.
+ *
+ * <p>A thinking bot answers what the language model takes for the most frequent answers, best
+ * first.
  */
 final class SurveyBoardBot {
 
@@ -30,7 +38,85 @@ final class SurveyBoardBot {
   private static final List<String> WRONG_ANSWERS =
       List.of("Keine Ahnung", "Banane", "Socken", "Fernsehen", "Pizza", "Regenschirm", "Kaffee");
 
+  static final String GAME =
+      """
+      Spiel "Umfragebrett": 100 Leute in Deutschland wurden etwas gefragt. Gesucht sind ihre \
+      häufigsten Antworten, die verdeckt auf einem Brett stehen.\
+      """;
+
   private SurveyBoardBot() {}
+
+  static Optional<BotMove> thinkingMoveOf(
+      SurveyBoard state, Nickname bot, BotLevel level, BotMind mind) {
+    if (state.play() instanceof QuestionPlay.Done) {
+      return Optional.empty();
+    }
+    // Asked from the start of the question on, so that the reply is there once the bot is.
+    Optional<String> reply = mind.thought(topAnswersTo(state.currentQuestion().question(), level));
+    return moveOf(state, bot, level)
+        .map(byRules ->
+            byRules.action() == RoundAction.BUZZ || takesUpASuggestion(state, bot)
+                ? byRules
+                : answeringItself(state, byRules, reply));
+  }
+
+  private static BotQuestion topAnswersTo(String question, BotLevel level) {
+    String task =
+        """
+        Nenne die zehn Antworten, die am häufigsten gegeben wurden, je ein bis drei Wörter, die \
+        häufigste zuerst. Antworte mit einer Antwort je Zeile, ohne Nummern.\
+        """;
+    return new BotQuestion(level, GAME, "Frage: " + question, task);
+  }
+
+  private static boolean takesUpASuggestion(SurveyBoard state, Nickname bot) {
+    return state.play() instanceof Stealing stealing
+        && stealing.submitter().equals(bot)
+        && stealing.suggestions().stream().anyMatch(each -> !each.player().equals(bot));
+  }
+
+  private static BotMove answeringItself(
+      SurveyBoard state, BotMove byRules, Optional<String> reply) {
+    QuestionPlay play = state.play();
+    if (reply.isEmpty()) {
+      return play.runningTimeLimit()
+          .map(limit -> ThinkingBots.giveUpAt(limit.start(), latest(limit)))
+          .filter(givenUp -> givenUp.isAfter(byRules.at()))
+          .map(givenUp -> new BotMove(byRules.action(), byRules.input(), givenUp))
+          .orElse(byRules);
+    }
+    return nextOf(ThinkingBots.listed(reply.get()), state)
+        .map(text -> new BotMove(byRules.action(), new RoundInput(text, null), byRules.at()))
+        .orElse(byRules);
+  }
+
+  // The round does not keep which wrong answers were given, only how many. So as many misses of
+  // the list as there were wrong answers count as tried.
+  private static Optional<String> nextOf(List<String> ideas, SurveyBoard state) {
+    List<CatalogAnswer> board = state.currentQuestion().answers();
+    int missesTried = missesTried(state.play());
+    for (String idea : ideas) {
+      if (idea.length() > SurveyBoardRoundType.MAX_ANSWER_LENGTH) {
+        continue;
+      }
+      AnswerMatcher.Match match = AnswerMatcher.match(idea, board, state.play().revealed());
+      if (match instanceof AnswerMatcher.Hit || match instanceof NoMatch && missesTried == 0) {
+        return Optional.of(idea);
+      }
+      if (match instanceof NoMatch) {
+        missesTried--;
+      }
+    }
+    return Optional.empty();
+  }
+
+  private static int missesTried(QuestionPlay play) {
+    if (play instanceof FaceoffAnswer answer) {
+      boolean missedJustNow = answer.firstTry() != null && answer.firstTry().missed();
+      return 2 * (answer.faceoff().attempt() - 1) + (missedJustNow ? 1 : 0);
+    }
+    return play.strikes();
+  }
 
   static Optional<BotMove> moveOf(SurveyBoard state, Nickname bot, BotLevel level) {
     return switch (state.play()) {

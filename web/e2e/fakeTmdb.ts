@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises'
-import { createServer, type ServerResponse } from 'node:http'
+import { createServer, type IncomingMessage, type ServerResponse } from 'node:http'
+import { text } from 'node:stream/consumers'
 
 // A stand-in for TMDB in browser and Compose tests: a few known movies and their posters. Only the
 // check of a key looks at it, and only the key of the test servers passes.
@@ -114,20 +115,56 @@ function answerPoster(response: ServerResponse, file: string) {
   return answerFile(response, new URL(file, POSTERS), 'image/jpeg')
 }
 
+// What the thinking bots ask for, told by the words of the task, and what the fake model replies.
+const THOUGHTS: [string, string][] = [
+  [
+    'Zeichne den Begriff',
+    [
+      'schwarz linie 440,620 470,240 530,240 560,620 440,620',
+      'rot linie 455,430 545,430',
+      'rot linie 448,520 552,520',
+      'schwarz linie 455,240 455,170 545,170 545,240',
+      'rot linie 445,170 500,110 555,170 445,170',
+      'gelb linie 545,190 800,120',
+      'gelb linie 545,215 800,280',
+      'gelb linie 455,190 200,120',
+      'gelb linie 455,215 200,280',
+      'braun ellipse 500,650 180,40',
+      'blau linie 100,690 200,670 300,690 400,670 500,690 600,670 700,690 800,670 900,690',
+    ].join('\n'),
+  ],
+  ['Das Bild zeigt', 'Mondlaterne\nZaubertee\nWolkenboot'],
+  ['fünf kurze Hinweise', 'Kennt jeder\nGibt es überall\nMan sieht es oft'],
+  ['Welcher Begriff ist gesucht', 'Mondlaterne\nZaubertee\nWolkenboot'],
+  ['Erfinde fünf', 'Schnurzel\nPlumpel\nKnorbel\nFirlefix\nTrallala'],
+]
+
+async function answerLikeALanguageModel(request: IncomingMessage, response: ServerResponse) {
+  const asked = await text(request)
+  const reply = THOUGHTS.find(([task]) => asked.includes(task))?.[1] ?? 'OK'
+  answerJson(response, {
+    id: 'fake',
+    object: 'chat.completion',
+    created: 1,
+    model: 'fake',
+    choices: [
+      {
+        index: 0,
+        finish_reason: 'stop',
+        logprobs: null,
+        message: { role: 'assistant', content: reply, refusal: null },
+      },
+    ],
+  })
+}
+
 const server = createServer((request, response) => {
   const url = new URL(request.url ?? '/', 'http://localhost')
   if (url.pathname.startsWith('/deezer/')) {
     answerDeezer(response, url)
   } else if (url.pathname === '/ai/chat/completions') {
     if (request.headers.authorization === `Bearer ${ACCEPTED_AI_KEY}`) {
-      const message = { role: 'assistant', content: 'OK', refusal: null }
-      answerJson(response, {
-        id: 'fake',
-        object: 'chat.completion',
-        created: 1,
-        model: 'fake',
-        choices: [{ index: 0, finish_reason: 'stop', logprobs: null, message }],
-      })
+      void answerLikeALanguageModel(request, response)
     } else {
       answerJson(response, { error: { message: 'Incorrect API key provided' } }, 401)
     }

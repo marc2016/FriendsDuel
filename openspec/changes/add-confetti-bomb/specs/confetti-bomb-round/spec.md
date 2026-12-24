@@ -155,7 +155,7 @@ Das Modul SHALL einen Knopf mit einem Wort zeigen. Solange er gehalten wird, leu
 
 ### Requirement: Lichtfolge
 
-Das Modul SHALL fünf Lichter nacheinander in einer Schleife zeigen. Die Anleitung übersetzt jede Farbe, getrennt nach ungerader und gerader Stelle, in die Farbe, die zu drücken ist. Richtig gedrückte Stellen bleiben stehen.
+Das Modul SHALL fünf Lichter nacheinander in einer Schleife zeigen. Die Anleitung übersetzt jede Farbe, getrennt nach ungerader und gerader Stelle, in eine andere Farbe, die zu drücken ist. Richtig gedrückte Stellen bleiben stehen.
 
 #### Scenario: Ganze Folge
 

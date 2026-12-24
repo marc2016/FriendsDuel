@@ -153,6 +153,7 @@ class BombMakerTest {
       Set<List<Object>> cases = new HashSet<>();
       lights.rules().forEach(rule -> cases.add(List.of(rule.light(), rule.odd())));
       assertThat(cases).hasSize(12);
+      assertThat(lights.rules()).allMatch(rule -> rule.light() != rule.press());
       for (int i = 1; i < 5; i++) {
         assertThat(lights.sequence().get(i)).isNotEqualTo(lights.sequence().get(i - 1));
       }

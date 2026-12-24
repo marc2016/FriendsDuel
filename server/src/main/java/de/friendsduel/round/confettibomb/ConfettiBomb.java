@@ -13,6 +13,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.stream.IntStream;
+import org.jspecify.annotations.Nullable;
 
 /**
  * The state of a confetti bomb round.
@@ -104,26 +105,32 @@ record ConfettiBomb(
     }
     List<Nickname> players = left.playing();
     List<BombModule> staffed = new ArrayList<>(modules);
+    boolean newTurns = false;
     for (int i = solved; i < staffed.size(); i++) {
       BombModule module = staffed.get(i);
+      newTurns = newTurns || module.operator().equals(player);
       Nickname operator =
-          module.operator().equals(player) ? substitute(staffed, i, players) : module.operator();
+          newTurns ? left.nextOperator(staffed.subList(0, i), players) : module.operator();
       staffed.set(i, module.staffedWith(operator, players));
     }
     return new ConfettiBomb(
         settings, teams, left.removed, List.copyOf(staffed), solved, faults, clock, phase);
   }
 
-  /** Who was at the bomb least, if possible not just before or right after. */
-  private static Nickname substitute(List<BombModule> modules, int module, List<Nickname> players) {
-    List<Nickname> operators = modules.stream().map(BombModule::operator).toList();
+  /** Never the same player twice in a row, then the other team, then who was there least. */
+  private Nickname nextOperator(List<BombModule> before, List<Nickname> players) {
+    List<Nickname> operators = before.stream().map(BombModule::operator).toList();
+    @Nullable Nickname last = operators.isEmpty() ? null : operators.getLast();
     return players.stream()
         .min(
-            Comparator.<Nickname, Boolean>comparing(player ->
-                    (module > 0 && operators.get(module - 1).equals(player))
-                        || (module + 1 < operators.size()
-                            && operators.get(module + 1).equals(player)))
+            Comparator.<Nickname, Boolean>comparing(player -> player.equals(last))
+                .thenComparing(player -> last != null && sameTeam(player, last))
                 .thenComparing(player -> Collections.frequency(operators, player)))
         .orElseThrow();
+  }
+
+  private boolean sameTeam(Nickname one, Nickname other) {
+    return teams.values().stream()
+        .anyMatch(members -> members.contains(one) && members.contains(other));
   }
 }

@@ -186,7 +186,7 @@ final class BombMaker {
     List<BombColour> colours = List.of(BombColour.values());
     List<LightRule> rules = new ArrayList<>();
     for (boolean odd : new boolean[] {true, false}) {
-      List<BombColour> presses = shuffled(colours);
+      List<BombColour> presses = eachToAnother(colours);
       for (int i = 0; i < colours.size(); i++) {
         rules.add(new LightRule(colours.get(i), odd, presses.get(i)));
       }
@@ -199,6 +199,15 @@ final class BombMaker {
       }
     }
     return new Lights(List.copyOf(sequence), List.copyOf(rules), 0);
+  }
+
+  /** Shuffled so that no colour stays where it was: a light never means its own colour. */
+  private List<BombColour> eachToAnother(List<BombColour> colours) {
+    List<BombColour> presses = shuffled(colours);
+    while (IntStream.range(0, colours.size()).anyMatch(i -> presses.get(i) == colours.get(i))) {
+      Collections.shuffle(presses, random);
+    }
+    return presses;
   }
 
   private <T> T oneOf(List<T> choices) {

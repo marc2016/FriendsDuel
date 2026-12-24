@@ -536,6 +536,47 @@ class ConfettiBombRoundTypeTest {
   }
 
   @Test
+  void afterARemovalNobodyIsAtTheBombTwiceInARow() {
+    Map<Team, List<Nickname>> three =
+        Map.of(Team.RED, List.of(ANNA), Team.BLUE, List.of(CARLA, DIRK));
+    for (int seed = 0; seed < 20; seed++) {
+      ConfettiBomb round = bomb.start(SETTINGS, new RoundStart(three, START, seed));
+      List<Nickname> operators =
+          operatorsOf(bomb.handle(round, new PlayerLeft(ANNA, at(5))).state());
+
+      for (int i = 1; i < operators.size(); i++) {
+        assertThat(operators.get(i)).isNotEqualTo(operators.get(i - 1));
+      }
+    }
+  }
+
+  @Test
+  void afterARemovalTheTeamsStillTakeTurns() {
+    Nickname emil = new Nickname("Emil");
+    Nickname frida = new Nickname("Frida");
+    Map<Team, List<Nickname>> six =
+        Map.of(Team.RED, List.of(ANNA, BEN, emil), Team.BLUE, List.of(CARLA, DIRK, frida));
+    for (int seed = 0; seed < 20; seed++) {
+      ConfettiBomb round = bomb.start(SETTINGS, new RoundStart(six, START, seed));
+      for (int module = 0; module < 4; module++) {
+        Nickname leaving = round.modules().get(module).operator();
+        List<Nickname> operators =
+            operatorsOf(bomb.handle(round, new PlayerLeft(leaving, at(5))).state());
+
+        assertThat(operators).doesNotContain(leaving);
+        for (int i = 1; i < operators.size(); i++) {
+          assertThat(six.get(Team.RED).contains(operators.get(i)))
+              .isNotEqualTo(six.get(Team.RED).contains(operators.get(i - 1)));
+        }
+      }
+    }
+  }
+
+  private static List<Nickname> operatorsOf(ConfettiBomb round) {
+    return round.modules().stream().map(BombModule::operator).toList();
+  }
+
+  @Test
   void withOnePlayerLeftTheRoundEndsWithThePointsSoFar() {
     ConfettiBomb round =
         bomb.start(new ConfettiBombSettings(4, 4, 10), new RoundStart(TWO, START, 7));

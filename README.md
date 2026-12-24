@@ -348,6 +348,23 @@ Ein Team verteidigt mit Lasern eine Raumstation auf einem dunklen Mond, das ande
   <img src="docs/screenshots/alien-alarm/game/phone-attacks.png" alt="Handy beim Angreifen: das Feld mit der eigenen Seite, die Kristalle, sechs Aliens, Turbo und Störung" width="250">
 </p>
 
+### Konfetti-Bombe
+
+Das einzige Spiel, bei dem beide Teams zusammenspielen: Einer sieht die Bombe, alle anderen haben die Anleitung. Entschärfen klappt nur, wenn ihr miteinander redet.
+
+- Vier Module in vier Minuten: Drähte, Zeichen, Knopf und Lichtfolge, jede Runde neu. Nach jedem Modul geht ein anderer an die Bombe.
+- Jeder Fehler kostet 20 Sekunden, beim dritten regnet es Konfetti.
+- Für jedes gelöste Modul bekommen beide Teams gleich viele Punkte. Online braucht ihr einen Anruf, damit ihr euch hört.
+
+![Konfetti-Bombe auf dem Fernseher: die Rückseite der Bombe mit Uhr, vier Lampen und den Fehlern](docs/screenshots/confetti-bomb/tv-defusing.png)
+
+<p>
+  <img src="docs/screenshots/confetti-bomb/phone-wires.png" alt="Handy an der Bombe: fünf Drähte und eine Nummer" width="250">
+  <img src="docs/screenshots/confetti-bomb/phone-manual-symbols.png" alt="Handy mit der Anleitung: zu jedem Zeichen eine Zahl" width="250">
+</p>
+
+![Die Bombe ist hochgegangen: Konfetti, dazu Vorderseite, Anleitung und Lösung](docs/screenshots/confetti-bomb/tv-confetti.png)
+
 ### Reaktionsrunde
 
 Alle warten auf das Signal. Wer nach „JETZT!“ als Erster drückt, holt seinem Team die Punkte.

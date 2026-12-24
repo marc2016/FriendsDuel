@@ -71,3 +71,24 @@ for (const [screen, viewport] of Object.entries({
     expect(Math.abs((await bottom(left)) - (await bottom(right)))).toBeLessThanOrEqual(1)
   })
 }
+
+test('a visitor plays tower defense against a bot that has a field, builds and attacks', async ({
+  browser,
+}) => {
+  test.slow()
+  const anna = await phone(browser)
+
+  await anna.goto('/spiele/towerDefense')
+  await anna.getByLabel('Anzahl Bots').fill('1')
+  await anna.getByRole('button', { name: 'Mit Bots starten' }).click()
+  await expect(anna.getByRole('button', { name: 'Runde überspringen' })).toBeVisible()
+
+  await expect(anna.getByTestId('field-team:BLUE')).toBeVisible()
+  await anna.getByRole('button', { name: /^Monster/ }).click()
+  await expect(anna.getByTestId('field-team:BLUE').getByTestId('monster').first()).toBeVisible()
+
+  // The bot builds twice and saves up before it sends its first wave.
+  await expect(anna.getByTestId('field-team:RED').getByTestId('monster').first()).toBeVisible({
+    timeout: 60_000,
+  })
+})

@@ -1,7 +1,9 @@
 package de.friendsduel.round.towerdefense;
 
+import de.friendsduel.room.BotLevel;
 import de.friendsduel.room.Nickname;
 import de.friendsduel.room.Team;
+import de.friendsduel.round.BotMove;
 import de.friendsduel.round.Lineup;
 import de.friendsduel.round.RoundAction;
 import de.friendsduel.round.RoundEffect;
@@ -64,8 +66,13 @@ class TowerDefenseRoundType implements RoundType<TowerDefenseSettings, TowerDefe
   }
 
   @Override
-  public boolean playableAlone() {
+  public boolean botsCanPlay() {
     return true;
+  }
+
+  @Override
+  public Optional<BotMove> botMove(TowerDefense state, Nickname bot, BotLevel level) {
+    return TowerDefenseBot.moveOf(state, bot, level);
   }
 
   @Override
@@ -104,7 +111,8 @@ class TowerDefenseRoundType implements RoundType<TowerDefenseSettings, TowerDefe
         Map.of(Team.RED, 0, Team.BLUE, 0),
         1,
         at.plus(TowerDefenseRules.TICK),
-        new Playing(new TimeLimit(at, at.plusSeconds(settings.seconds()))));
+        new Playing(new TimeLimit(at, at.plusSeconds(settings.seconds()))),
+        List.of());
   }
 
   private static List<PlayerColour> coloursFor(Map<Team, List<Nickname>> teams, long seed) {
@@ -123,7 +131,7 @@ class TowerDefenseRoundType implements RoundType<TowerDefenseSettings, TowerDefe
     return switch (event) {
       case PlayerActed acted
           when acted.action() == RoundAction.SUGGEST && state.phase() instanceof Playing ->
-          RoundStep.withoutEffects(state.made(acted.player(), Move.of(acted.input())));
+          RoundStep.withoutEffects(state.made(acted.player(), Move.of(acted.input()), acted.at()));
       case WakeUp wakeUp when state.phase() instanceof Playing -> ticked(state);
       case TimeUp timeUp when state.phase() instanceof Playing -> finalWhistle(state, timeUp.at());
       case TimeUp timeUp when state.phase() instanceof FinalWhistle whistle ->

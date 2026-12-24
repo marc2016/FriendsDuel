@@ -307,6 +307,11 @@ class TimelineRoundType implements RoundType<TimelineSettings, Timeline> {
   }
 
   @Override
+  public boolean thinkingBotsCanPlay() {
+    return true;
+  }
+
+  @Override
   public Optional<BotMove> botMove(Timeline state, Nickname bot, BotLevel level) {
     return TimelineBot.moveOf(state, bot, level);
   }

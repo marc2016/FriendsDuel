@@ -304,6 +304,28 @@ const MOTIFS = [
     ]),
   },
   {
+    id: "timeline",
+    name: "Zeitstrahl",
+    grid: fromRows([
+      "................",
+      "...YYYYYYYYYY...",
+      "..YYYYYYYYYYYY..",
+      "...WWWWWWWWWW...",
+      "...WbbbbbbbbW...",
+      "....WObbbbOW....",
+      ".....WOOOOW.....",
+      "......WOOW......",
+      "......WObW......",
+      ".....WbObbW.....",
+      "....WbbObbbW....",
+      "...WbbOOOObbW...",
+      "...WbOOOOOObW...",
+      "..YYYYYYYYYYYY..",
+      "...YYYYYYYYYY...",
+      "................",
+    ]),
+  },
+  {
     id: "hideAndSeek",
     name: "Versteckspiel",
     grid: fromRows([

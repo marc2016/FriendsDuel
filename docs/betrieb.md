@@ -95,6 +95,8 @@ Die Mehrheitsfragen für „Mehrheit gewinnt“ liegen ebenso in der Datenbank, 
 
 Die Schätzfragen für das „Schätzduell“ liegen in den Tabellen `estimation_packs` (Pakete mit Anzeigenamen und Reihenfolge), `estimation_questions` (eine Zeile je Frage: Paket, ob sie eingeschaltet ist, und in `content` Fragetext, richtige Zahl, Einheit, Quelle, Stand und Schwierigkeit) und `estimation_usage` (wann jede Frage zuletzt gestellt wurde und wie oft). Beim ersten Start legt der Server sie mit den 806 geprüften Fragen in 4 Paketen an; spätere Starts und Updates setzen sie nicht zurück. Abschalten geht wie beim Fragenkatalog, etwa mit `UPDATE estimation_questions SET enabled = false WHERE id = 'est-de-0001'`, und ungültige Fragen nennt das Log. Die Sicherung per `pg_dump` unten umfasst die Schätzfragen samt ihrer Nutzung.
 
+Die Karten für den „Zeitstrahl“ liegen in den Tabellen `timeline_packs` (Pakete mit Anzeigenamen und Reihenfolge), `timeline_cards` (eine Zeile je Karte: Paket, ob sie eingeschaltet ist, und in `content` Titel, Ereignis, Jahr, Satz zur Auflösung, Quelle und Bild) und `timeline_usage` (wann jede Karte zuletzt gespielt wurde und wie oft). Beim ersten Start legt der Server sie mit 600 geprüften Karten in 8 Paketen an; spätere Starts und Updates setzen sie nicht zurück. Abschalten geht wie beim Fragenkatalog, etwa mit `UPDATE timeline_cards SET enabled = false WHERE id = 'zeit-mu-0001'`, und ungültige Karten nennt das Log. Die Sicherung per `pg_dump` unten umfasst auch sie.
+
 Der Katalog von „Wer bin ich?“ besteht ebenso aus den Tabellen `whoami_packs` (Pakete mit Anzeigenamen und Reihenfolge), `whoami_terms` (eine Zeile je Begriff: Paket, ob er eingeschaltet ist, und in `content` Begriff, Kategorie, Schwierigkeit, gültige Formen und Eigenschaften) und `whoami_usage` (wann jeder Begriff zuletzt gespielt wurde und wie oft). Beim ersten Start legt der Server ihn mit 1.030 geprüften Begriffen in 5 Paketen an; spätere Starts und Updates setzen ihn nicht zurück. Begriffe lassen sich wie Fragen nur direkt in der Datenbank ändern, zum Beispiel abschalten:
 
 ```
@@ -214,6 +216,7 @@ Neben den Bots mit fester Stärke (Leicht, Mittel, Schwer) kann ein Raum-Admin K
 | Umfragebrett       | die häufigsten Antworten nennen, ohne das Brett zu kennen                                                             |
 | Schätzduell        | schätzen, ohne die Zahl zu kennen                                                                                     |
 | Mehrheit gewinnt   | sagen, was die meisten antworten                                                                                      |
+| Zeitstrahl         | die Lücke für die neue Karte wählen, ohne ihr Jahr zu kennen                                                          |
 
 In den übrigen Spielen, in denen Bots mitspielen, folgen sie festen Regeln wie ein mittlerer (Spaßvogel, Bluffer) oder schwerer Bot (Quiz-Ass): Dort zählen Reaktion, Bewegung, Sehen oder Hören, und ein Sprachmodell braucht für jeden Zug einige Sekunden.
 

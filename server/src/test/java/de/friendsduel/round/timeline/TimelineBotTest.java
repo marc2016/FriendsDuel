@@ -64,6 +64,7 @@ class TimelineBotTest {
 
     BotMove move = thinkingMove(mind);
 
+    assertThat(type.thinkingBotsCanPlay()).isTrue();
     assertThat(move.input().choice()).isEqualTo(1);
     assertThat(mind.asked().getFirst().key()).contains("1950").doesNotContain("1900");
   }

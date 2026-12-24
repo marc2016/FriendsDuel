@@ -4,3 +4,4 @@ src/generated
 playwright-report
 test-results
 package-lock.json
+src/rounds/pixelRace/race/tracks.json

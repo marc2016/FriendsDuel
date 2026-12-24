@@ -117,6 +117,8 @@ Die Fragen des „Bluff-Quiz“ liegen ebenso in der Datenbank, in den Tabellen 
 
 Die Begriffe für „Zeichnen & Raten“ liegen ebenso in der Datenbank, in den Tabellen `drawing_packs` (Pakete mit Anzeigenamen und Reihenfolge), `drawing_terms` (eine Zeile je Begriff: Paket, ob er eingeschaltet ist, Schwierigkeit und in `content` Begriff, Varianten, die als richtig gelten, und „knapp daneben“-Tipps) und `drawing_usage` (wann jeder Begriff zuletzt gezeichnet wurde und wie oft). Beim ersten Start legt der Server sie mit 663 geprüften Begriffen in 6 Paketen an; spätere Starts und Updates setzen sie nicht zurück. Abschalten geht wie beim Fragenkatalog, etwa mit `UPDATE drawing_terms SET enabled = false WHERE id = 'draw-ti-0001'`, und ungültige Begriffe nennt ebenso das Log. Die Sicherung per `pg_dump` unten umfasst die Zeichenbegriffe samt ihrer Nutzung.
 
+Die Skalen für „Gleiche Welle“ liegen ebenso in der Datenbank, in den Tabellen `wavelength_packs` (Pakete mit Anzeigenamen und Reihenfolge), `wavelength_scales` (eine Zeile je Skala: Paket, ob sie eingeschaltet ist, und in `content` die beiden Enden und fünf Beispielhinweise von links nach rechts, die Bots benutzen) und `wavelength_usage` (wann jede Skala zuletzt gespielt wurde und wie oft). Beim ersten Start legt der Server sie mit 310 geprüften Skalen in 5 Paketen an; spätere Starts und Updates setzen eigene Änderungen nicht zurück.
+
 Eine Sicherung legt dieser Befehl im laufenden Betrieb als `friendsduel.sql` im aktuellen Verzeichnis an; der Server und laufende Spiele werden dabei nicht unterbrochen:
 
 ```
@@ -216,6 +218,7 @@ Neben den Bots mit fester Stärke (Leicht, Mittel, Schwer) kann ein Raum-Admin K
 | Umfragebrett       | die häufigsten Antworten nennen, ohne das Brett zu kennen                                                             |
 | Schätzduell        | schätzen, ohne die Zahl zu kennen                                                                                     |
 | Mehrheit gewinnt   | sagen, was die meisten antworten                                                                                      |
+| Gleiche Welle      | Hinweise geben, den Zeiger stellen und die Seite tippen                                                               |
 | Zeitstrahl         | die Lücke für die neue Karte wählen, ohne ihr Jahr zu kennen                                                          |
 
 In den übrigen Spielen, in denen Bots mitspielen, folgen sie festen Regeln wie ein mittlerer (Spaßvogel, Bluffer) oder schwerer Bot (Quiz-Ass): Dort zählen Reaktion, Bewegung, Sehen oder Hören, und ein Sprachmodell braucht für jeden Zug einige Sekunden.

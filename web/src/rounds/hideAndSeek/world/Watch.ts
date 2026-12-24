@@ -6,14 +6,15 @@ import type {
   Thing,
   WorldPlace,
 } from '@/generated/messages'
+import { OtherWalks } from '@/rounds/moving/otherWalks'
 import type { RoundEffect } from '@/rounds/roundTypes'
-import { OtherWalks } from './otherWalks'
 import { OwnWalk } from './ownWalk'
 import { FULL_SPEED, PACE_IN_COSTUME } from './steps'
 import { WORLD, type Point } from './worldMap'
 
 // Until the server has answered, the own choice of a costume counts.
 const COSTUME_ANSWER_MILLIS = 1000
+const nicknameOf = ({ nickname }: HideAndSeekFigure) => nickname
 const STILL: Point = { x: 0, y: 0 }
 
 export type Send = (command: string) => void
@@ -24,8 +25,8 @@ export type Send = (command: string) => void
  */
 export class Watch {
   private view: HideAndSeekView
-  private lit = new OtherWalks()
-  private hidden = new OtherWalks()
+  private lit = new OtherWalks(nicknameOf)
+  private hidden = new OtherWalks(nicknameOf)
   private litThings: Thing[] | null = null
   private hasLit = false
   private hasHidden = false
@@ -202,8 +203,8 @@ export class Watch {
   }
 
   private beginHalf() {
-    this.lit = new OtherWalks()
-    this.hidden = new OtherWalks()
+    this.lit = new OtherWalks(nicknameOf)
+    this.hidden = new OtherWalks(nicknameOf)
     this.hasLit = false
     this.hasHidden = false
     this.litThings = null

@@ -17,7 +17,7 @@ export function Scene({ view }: { view: SurveyBoardView }) {
       <h2 className="text-center text-xl leading-tight font-bold wrap-anywhere md:text-3xl">
         {view.question}
       </h2>
-      <div className="flex flex-col gap-x-6 gap-y-[inherit] md:flex-row md:flex-wrap md:items-center md:justify-center">
+      <div className="flex flex-col gap-x-6 gap-y-1 md:flex-row md:flex-wrap md:gap-y-[inherit] md:items-center md:justify-center">
         <Front view={view} />
         <LastResult
           result={view.lastResult}

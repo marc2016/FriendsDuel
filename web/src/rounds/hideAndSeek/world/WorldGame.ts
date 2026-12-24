@@ -8,6 +8,7 @@ import { drawGround } from '@/looks/hideAndSeekWorld/ground'
 import { PROP_ART, type Paint } from '@/looks/hideAndSeekWorld/propArt'
 import { liftedNames } from './names'
 import type { Watch } from './Watch'
+import { PICTURE_FONT, phaserPicture } from '@/rounds/moving/phaserPicture'
 import { FIGURE, drawWalker } from '@/looks/hideAndSeekWorld/walkerArt'
 import { WORLD, openPart, type Point } from './worldMap'
 
@@ -194,7 +195,7 @@ class WorldScene extends Phaser.Scene {
 
   private text(content: string, colour: string) {
     return this.add
-      .text(0, 0, content, { fontFamily: 'VT323, monospace', fontSize: '16px', color: colour })
+      .text(0, 0, content, { fontFamily: PICTURE_FONT, fontSize: '16px', color: colour })
       .setResolution(4)
       .setStroke(HIDE_AND_SEEK_PALETTE.textEdge, 4)
       .setOrigin(0.5, 1)
@@ -434,27 +435,9 @@ export function startWorld(
     fit()
     resized.observe(parent)
   })
-  const game = new Phaser.Game({
-    type: Phaser.AUTO,
-    parent,
-    scene,
-    scale: { mode: Phaser.Scale.NONE, width: 1, height: 1 },
-    pixelArt: true,
-    banner: false,
-    audio: { noAudio: true },
-    input: { keyboard: false, mouse: false, touch: false, gamepad: false },
-    backgroundColor: HIDE_AND_SEEK_PALETTE.dark,
-  })
-  // Phaser draws in real pixels of the screen, and the page shows the picture smaller again.
-  const fit = () => {
-    const density = window.devicePixelRatio || 1
-    const width = Math.max(1, Math.round(parent.clientWidth * density))
-    const height = Math.max(1, Math.round(parent.clientHeight * density))
-    game.scale.resize(width, height)
-    game.canvas.style.width = `${parent.clientWidth}px`
-    game.canvas.style.height = `${parent.clientHeight}px`
-    scene.arrange(windows)
-  }
+  const { game, fit } = phaserPicture(parent, scene, HIDE_AND_SEEK_PALETTE.dark, () =>
+    scene.arrange(windows),
+  )
   const resized = new ResizeObserver(fit)
   return {
     show: (next) => {

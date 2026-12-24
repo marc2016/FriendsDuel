@@ -8,7 +8,7 @@ Alles auf einen Blick, mit Video: [marc2016.github.io/FriendsDuel](https://marc2
 
 ## Was FriendsDuel kann
 
-- **Neunzehn Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich?, Zeichnen & Raten, Stadt, Land, Fluss, Tabu, Bluff-Quiz, Bildzoom, Reaktionsrunde, Tipp-Rennen, Heiße Kartoffel, Stapelturm, Farbfolge, Blind-Stoppuhr, Pixel-Schlangen, Versteckspiel und Turmverteidigung, dazu Filmplakate, wenn ein TMDB-Schlüssel eingerichtet ist, und das Musikquiz, wenn der Hauptadmin es einschaltet.
+- **Zwanzig Spiele, mehr kommen dazu:** Umfragebrett, Mehrheit gewinnt, Schätzduell, Undercover, Wer bin ich?, Zeichnen & Raten, Stadt, Land, Fluss, Tabu, Bluff-Quiz, Bildzoom, Reaktionsrunde, Tipp-Rennen, Heiße Kartoffel, Stapelturm, Farbfolge, Blind-Stoppuhr, Pixel-Schlangen, Versteckspiel, Alien-Alarm und Turmverteidigung, dazu Filmplakate, wenn ein TMDB-Schlüssel eingerichtet ist, und das Musikquiz, wenn der Hauptadmin es einschaltet.
 - **Tausende Inhalte dabei:** 400 Umfragen, 586 Mehrheitsfragen, 806 Schätzfragen, 461 Wortpaare, 1.030 Begriffe, 663 Zeichenbegriffe, 3.369 Antworten für Stadt, Land, Fluss, 1.293 Tabu-Karten, 432 Bluff-Fragen, 558 Bilder und 683 Lieder fürs Musikquiz, auf Deutsch und geprüft. Noch nie gestellte Fragen kommen zuerst dran.
 - **Am Tisch oder online:** Ein Fernseher zeigt das Spiel groß, die Handys sind Buzzer und Eingabe. Oder jeder spielt an seinem eigenen Gerät.
 - **Ein Abend nach Wunsch:** Der Raum-Admin stellt eine Playlist aus Runden zusammen, jede mit eigenen Einstellungen und einem Punkte-Multiplikator von ×1 bis ×5.
@@ -330,6 +330,21 @@ Ein Team versteckt sich in einer großen Welt mit Wald, Dorf, Jahrmarkt und Baue
 <p>
   <img src="docs/screenshots/hide-and-seek/game/phone-hidden.png" alt="Handy beim Verstecken: als Gegenstand verkleidet, darunter Steuerknüppel und Kostüme" width="250">
   <img src="docs/screenshots/hide-and-seek/game/phone-seeking.png" alt="Handy beim Suchen: der Lichtkegel der Taschenlampe und der Knopf Erwischt!" width="250">
+</p>
+
+### Alien-Alarm
+
+Ein Team verteidigt mit Lasern eine Raumstation auf einem dunklen Mond, das andere schickt von allen Seiten Aliens. Danach wird getauscht.
+
+- Jeder Angreifer hat ein eigenes Stück vom Rand und eine eigene Farbe. Zur Wahl stehen Krabbler, Glibber, Flitzer und Brocken.
+- Wer verteidigt, zielt selbst und hält den Laser gedrückt. Zu lange, und er überhitzt.
+- Je mehr Energie die Station am Ende noch hat, desto mehr Punkte bekommen die Verteidiger. Bots spielen auf beiden Seiten mit.
+
+![Alien-Alarm auf dem Fernseher: die Raumstation in der Mitte, Laser und Aliens in den Farben der Angreifer](docs/screenshots/alien-alarm/game/tv-playing.png)
+
+<p>
+  <img src="docs/screenshots/alien-alarm/game/phone-defends.png" alt="Handy beim Verteidigen: das Feld, der Steuerknüppel und der Laserknopf" width="250">
+  <img src="docs/screenshots/alien-alarm/game/phone-attacks.png" alt="Handy beim Angreifen: das Feld mit der eigenen Seite und die vier Aliens" width="250">
 </p>
 
 ### Reaktionsrunde

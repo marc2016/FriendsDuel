@@ -31,6 +31,7 @@ import { drawingGuess } from '@/rounds/drawingGuess/drawingGuess'
 import { tapRace } from '@/rounds/tapRace/tapRace'
 import { pixelSnakes } from '@/rounds/pixelSnakes/pixelSnakes'
 import { hideAndSeek } from '@/rounds/hideAndSeek/hideAndSeek'
+import { alienAlarm } from '@/rounds/alienAlarm/alienAlarm'
 import { hotPotato } from '@/rounds/hotPotato/hotPotato'
 
 export type RoundSettings = NonNullable<PlaylistEntryView['settings']>
@@ -188,6 +189,7 @@ export const ROUND_TYPE_BLOCKS: Partial<Record<string, RoundTypeBlocks>> = {
   pixelSnakes,
   hotPotato,
   hideAndSeek,
+  alienAlarm,
 }
 
 export function roundTypeOf(roundTypes: RoundTypeView[], roundType: string) {

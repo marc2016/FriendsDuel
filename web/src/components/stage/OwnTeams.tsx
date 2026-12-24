@@ -7,6 +7,7 @@ import { TEAM_COLOURS } from '@/lib/teamColours'
 import { useWideScreen } from '@/lib/useWideScreen'
 import { cn } from '@/lib/utils'
 import { ownTeamIn } from '@/lib/viewer'
+import type { FigureNotes } from '@/rounds/roundTypes'
 
 // On a phone a larger team stands in two rows, or nobody could read the names.
 const MOST_IN_ONE_ROW = 6
@@ -16,6 +17,7 @@ type OwnTeamsProps = {
   /** Whether each player is done; a lamp beside the figure says so. */
   finished?: Record<string, boolean>
   spotlit?: string[]
+  notes?: FigureNotes
   /** The host between the desks of a large screen. */
   host: ReactNode
 }
@@ -24,7 +26,7 @@ type OwnTeamsProps = {
  * The teams below the wall on the screen of a player: a large screen shows both at their desks with
  * their points, a phone the own one and in one line how far the other one is.
  */
-export function OwnTeams({ room, finished, spotlit, host }: OwnTeamsProps) {
+export function OwnTeams({ room, finished, spotlit, notes, host }: OwnTeamsProps) {
   const wide = useWideScreen()
   const typing = useTypingInAField()
   const { scores } = room.match!
@@ -37,6 +39,7 @@ export function OwnTeams({ room, finished, spotlit, host }: OwnTeamsProps) {
       score={wide ? scores.find((score) => score.team === team.id) : undefined}
       finished={finished}
       spotlit={spotlit}
+      notes={wide ? notes : undefined}
     />
   )
   if (wide) {

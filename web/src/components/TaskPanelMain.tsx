@@ -6,6 +6,9 @@ import { OwnTeams } from '@/components/stage/OwnTeams'
 import { StudioWall } from '@/components/stage/StudioWall'
 import type { RoomView } from '@/generated/messages'
 import { HostFigure } from '@/looks/host/HostFigure'
+import { playersOf } from '@/lib/roomAboveHeads'
+import { spotlitIn } from '@/lib/atTurn'
+import { useWideScreen } from '@/lib/useWideScreen'
 import { cn } from '@/lib/utils'
 import type { TaskPanel } from '@/rounds/roundTypes'
 
@@ -18,7 +21,6 @@ type TaskPanelMainProps = {
   timer?: ReactNode
   /** Who is at turn, beside the time in games without lamps. */
   atTurn?: string | null
-  spotlit?: string[]
   /** The answer field; a large screen has it in the bar at the bottom instead (issue 212). */
   input?: ReactNode
   children: ReactNode
@@ -38,18 +40,29 @@ export function TaskPanelMain({
   problem,
   timer,
   atTurn,
-  spotlit,
   input,
   children,
 }: TaskPanelMainProps) {
+  const wide = useWideScreen()
   const match = room.match!
   const round = match.round!
   const finished = taskPanel.finished?.(round.content)
   const teamsShown = finished !== null
+  const spotlit = finished ? [] : spotlitIn(room)
+  const notes = taskPanel.figures?.(round.content, playersOf(room.teams))
   const close = taskPanel.camera === 'close'
-  const lights = (timer || (!finished && atTurn)) && (
-    <div className="light-strip-row flex flex-wrap items-center gap-x-4 px-3 py-1">
-      {!finished && atTurn && <p className="wrap-anywhere">{atTurn}</p>}
+  // That everybody plays at once needs no words, and beside the lit figures of a large screen the
+  // names are for screen readers alone.
+  const turn = finished || round.everyoneAtTurn ? null : atTurn
+  const seen = turn !== null && turn !== undefined && !(wide && spotlit.length > 0)
+  const lights = (timer || turn) && (
+    <div
+      className={cn(
+        'light-strip-row flex flex-wrap items-center gap-x-4 px-3 py-1',
+        !timer && !seen && 'sr-only',
+      )}
+    >
+      {turn && <p className={cn('wrap-anywhere', !seen && 'sr-only')}>{turn}</p>}
       {timer && <div className="min-w-32 flex-1">{timer}</div>}
     </div>
   )
@@ -81,7 +94,12 @@ export function TaskPanelMain({
             {wall}
             {lights}
           </div>
-          <CloseTeams room={room} finished={finished ?? undefined} spotlit={spotlit} />
+          <CloseTeams
+            room={room}
+            finished={finished ?? undefined}
+            spotlit={spotlit}
+            notes={notes}
+          />
         </div>
       ) : (
         <>
@@ -92,6 +110,7 @@ export function TaskPanelMain({
               room={room}
               finished={finished}
               spotlit={spotlit}
+              notes={notes}
               host={
                 <div aria-hidden="true" className="own-studio-host">
                   <HostFigure />

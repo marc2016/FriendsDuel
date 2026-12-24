@@ -4,6 +4,7 @@ import type {
   UndercoverSettings,
   UndercoverView,
 } from '@/generated/messages'
+import { roomAboveHeads } from '@/lib/roomAboveHeads'
 import type { AvatarCue, RoundEffect, RoundTypeBlocks, TaskPanel } from '@/rounds/roundTypes'
 import { UndercoverControls } from '@/rounds/undercover/UndercoverControls'
 import { UndercoverPhoneView } from '@/rounds/undercover/UndercoverPhoneView'
@@ -54,6 +55,16 @@ const taskPanel: TaskPanel = {
     return phase === 'voting'
       ? Object.fromEntries(players.map(({ nickname }) => [nickname, voted.includes(nickname)]))
       : undefined
+  },
+  figures: (content) => {
+    const { players, clues, phase } = content as UndercoverView
+    if (phase === 'revealing' || !roomAboveHeads(players)) return undefined
+    return Object.fromEntries(
+      players.map(({ nickname }) => {
+        const said = clues.flatMap((round) => round.filter((clue) => clue.nickname === nickname))
+        return [nickname, { says: said.map(({ text }) => text ?? '–').join(' · ') || undefined }]
+      }),
+    )
   },
   Choices: UndercoverControls,
 }

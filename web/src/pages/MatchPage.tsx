@@ -115,7 +115,7 @@ export function MatchPage({
       <Buzzer team={ownTeam.id} onBuzz={buzz} />
     </section>
   )
-  const taskField = taskPanel && mayAnswer && (
+  const taskField = taskPanel && mayAnswer && !taskPanel.ownAnswerField?.(round.content) && (
     <section
       aria-label="Eingabe"
       className={wide ? 'studio-bar-input' : undefined}
@@ -188,7 +188,6 @@ export function MatchPage({
           problem={platformProblem}
           timer={timer}
           atTurn={atTurn}
-          spotlit={taskPanel.finished ? undefined : spotlitIn(room)}
           input={!wide && taskInput}
         >
           <ControlsSlot value={controlsSlot}>

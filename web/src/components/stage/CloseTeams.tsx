@@ -2,11 +2,13 @@ import { ScoreSign } from '@/components/stage/ScoreSign'
 import { TeamPodium } from '@/components/stage/TeamPodium'
 import type { RoomView } from '@/generated/messages'
 import { useWideScreen } from '@/lib/useWideScreen'
+import type { FigureNotes } from '@/rounds/roundTypes'
 
 type CloseTeamsProps = {
   room: RoomView
   finished?: Record<string, boolean>
   spotlit?: string[]
+  notes?: FigureNotes
 }
 
 /**
@@ -14,7 +16,7 @@ type CloseTeamsProps = {
  * screen shows them left and right with their points above them, a phone the points alone, because
  * the field and the controls need its room.
  */
-export function CloseTeams({ room, finished, spotlit }: CloseTeamsProps) {
+export function CloseTeams({ room, finished, spotlit, notes }: CloseTeamsProps) {
   const wide = useWideScreen()
   const { scores } = room.match!
   if (!wide) {
@@ -33,7 +35,14 @@ export function CloseTeams({ room, finished, spotlit }: CloseTeamsProps) {
         return (
           <div key={team.id} data-team={team.id} className="own-studio-side">
             {score && <ScoreSign score={score} />}
-            <TeamPodium team={team} size="tv" finished={finished} spotlit={spotlit} />
+            <TeamPodium
+              team={team}
+              size="tv"
+              stacked
+              finished={finished}
+              spotlit={spotlit}
+              notes={notes}
+            />
           </div>
         )
       })}

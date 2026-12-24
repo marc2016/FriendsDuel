@@ -52,13 +52,17 @@ describe('the reaction round on the phone', () => {
     expect(screen.getByRole('button', { name: 'Reaktionsknopf: Warten …' })).toBeVisible()
   })
 
-  it('shows the ranking with times, false starts, no time and the winner', () => {
+  it('shows the fastest on the podium and everybody else in the ranking', () => {
     renderPhone(SCORED)
+
+    const podium = within(screen.getByRole('list', { name: 'Siegertreppchen' }))
+    expect(podium.getAllByRole('listitem').map((place) => place.textContent)).toEqual([
+      'Carla (Blau)241 ms+101.',
+      'Anna (Rot)312 ms2.',
+    ])
 
     const rows = within(screen.getByRole('list', { name: 'Rangliste' })).getAllByRole('listitem')
     expect(rows.map((row) => row.textContent)).toEqual([
-      '1.Carla (Blau)+10241 ms',
-      '2.Anna (Rot)312 ms',
       '–Ben (Rot)zu früh',
       '–Dirk (Blau)keine Zeit',
     ])

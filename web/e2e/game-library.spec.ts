@@ -40,11 +40,14 @@ test('a visitor is in a game with bots at once and comes back to the game afterw
   await anna.getByLabel('Anzahl Bots').fill('2')
   await anna.getByRole('button', { name: 'Mit Bots starten' }).click()
 
-  await expect(anna.getByText(/^Frage 1 von 5/)).toBeVisible()
+  // The example on the page of the game shows „Frage 1 von 5“ as well, only a running game can skip.
+  const skip = anna.getByRole('button', { name: 'Runde überspringen' })
+  await expect(skip).toBeVisible()
   await anna.reload()
+  await expect(skip).toBeVisible()
   await expect(anna.getByText(/^Frage 1 von 5/)).toBeVisible()
 
-  await anna.getByRole('button', { name: 'Runde überspringen' }).click()
+  await skip.click()
   await anna.getByRole('button', { name: 'Zurück in die Lobby' }).click()
   await anna.getByRole('button', { name: 'Raum verlassen' }).click()
   await expect(anna.getByRole('heading', { name: 'Schätzduell' })).toBeVisible()

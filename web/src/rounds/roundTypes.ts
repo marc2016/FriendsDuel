@@ -108,6 +108,16 @@ export type TaskPanel = {
    */
   finished?: (content: RoundContent) => Record<string, boolean> | null | undefined
   /**
+   * What stands above the head of a player on a large screen, by nickname, and who has dropped out
+   * and turns grey (issue 207). A long text needs `roomAboveHeads`.
+   */
+  figures?: (
+    content: RoundContent,
+    players: { nickname: string; team: Team }[],
+  ) => FigureNotes | undefined
+  /** The controls of the round bring their own field for `ANSWER`, so the platform shows none. */
+  ownAnswerField?: (content: RoundContent) => boolean
+  /**
    * 'close' puts the teams left and right of the wall, for a game with a playing field or a picture;
    * by default they stand at their desks below it. Its phone view hands its controls to `InBar`.
    */
@@ -115,6 +125,9 @@ export type TaskPanel = {
   /** The controls the phone view leaves to the bar at the bottom of a large screen. */
   Choices?: ComponentType<ChoicesProps>
 }
+
+export type FigureNote = { says?: string; out?: boolean }
+export type FigureNotes = Record<string, FigureNote>
 
 export type ChoicesProps = {
   content: RoundContent

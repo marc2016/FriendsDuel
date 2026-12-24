@@ -95,8 +95,13 @@ function Slot({
       data-holds={holds}
       className="flex min-w-0 flex-col items-center gap-1"
     >
-      {large && roomPlayer ? (
-        <span className="block h-[22cqh] [&>svg]:h-full [&>svg]:w-auto">
+      {roomPlayer ? (
+        <span
+          className={cn(
+            'flex w-full justify-center',
+            large ? 'h-[22cqh] [&>svg]:h-full [&>svg]:w-auto' : 'max-w-14',
+          )}
+        >
           <AvatarFigure
             avatar={roomPlayer.avatar}
             team={roomPlayer.team}

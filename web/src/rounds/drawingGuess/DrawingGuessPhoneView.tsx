@@ -3,6 +3,9 @@ import { InBar } from '@/components/InBar'
 import { Button } from '@/components/ui/button'
 import { Problem } from '@/components/Problem'
 import type { DrawingGuessView } from '@/generated/messages'
+import { playersOf, roomAboveHeads } from '@/lib/roomAboveHeads'
+import { useWideScreen } from '@/lib/useWideScreen'
+import { cn } from '@/lib/utils'
 import { fieldSize } from '@/rounds/fieldSize'
 import type { PhoneViewProps } from '@/rounds/roundTypes'
 import { DrawingBoard } from '@/rounds/drawingGuess/DrawingBoard'
@@ -18,7 +21,14 @@ const GO = 1
 const SWAP = 2
 const CLEAR = 3
 
-export function DrawingGuessPhoneView({ content, allowedActions, act, problem }: PhoneViewProps) {
+export function DrawingGuessPhoneView({
+  content,
+  allowedActions,
+  act,
+  problem,
+  teams = [],
+}: PhoneViewProps) {
+  const guessesAboveHeads = useWideScreen() && roomAboveHeads(playersOf(teams))
   const view = content as DrawingGuessView
   const pieces = useStrokePiecesSinceView(view.pictureNumber)
   const fromServer = strokesOf([...view.strokes, ...pieces])
@@ -60,7 +70,7 @@ export function DrawingGuessPhoneView({ content, allowedActions, act, problem }:
       {view.phase === 'DRAWING' && canDraw && (
         <>
           <TermCard label="Du zeichnest" term={view.term} />
-          <SheetWithGuesses guesses={<GuessHistory view={view} latest={4} />}>
+          <SheetWithGuesses guesses={!guessesAboveHeads && <GuessHistory view={view} latest={3} />}>
             <DrawingPad
               pictureNumber={view.pictureNumber}
               fromServer={fromServer}
@@ -74,7 +84,7 @@ export function DrawingGuessPhoneView({ content, allowedActions, act, problem }:
       {view.phase === 'DRAWING' && !canDraw && (
         <>
           <p className="font-semibold">{view.drawer} zeichnet</p>
-          <SheetWithGuesses guesses={<GuessHistory view={view} latest={5} />}>
+          <SheetWithGuesses guesses={!guessesAboveHeads && <GuessHistory view={view} latest={3} />}>
             <DrawingBoard strokes={fromServer} />
           </SheetWithGuesses>
           {view.ownNearGuesses.length > 0 && (
@@ -105,7 +115,12 @@ export function DrawingGuessPhoneView({ content, allowedActions, act, problem }:
 /** The sheet with the latest guesses: beside it on a large screen, below it on a phone. */
 function SheetWithGuesses({ guesses, children }: { guesses: ReactNode; children: ReactNode }) {
   return (
-    <div className="flex flex-col gap-3 md:grid md:grid-cols-[minmax(0,1fr)_minmax(8rem,12rem)]">
+    <div
+      className={cn(
+        'flex flex-col gap-3',
+        guesses && 'md:grid md:grid-cols-[minmax(0,1fr)_minmax(8rem,12rem)]',
+      )}
+    >
       <div className="studio-field" style={SHEET}>
         {children}
       </div>

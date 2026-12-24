@@ -1,11 +1,19 @@
 import { InBar } from '@/components/InBar'
-import type { BlindStopwatchView } from '@/generated/messages'
-import { BLIND_HINT, heatLine, pointsOfBothTeams } from '@/rounds/blindStopwatch/blindStopwatchText'
+import type { BlindStopwatchView, StopwatchResult, TeamView } from '@/generated/messages'
+import {
+  BLIND_HINT,
+  bestLine,
+  heatLine,
+  pointsOfBothTeams,
+  secondsText,
+} from '@/rounds/blindStopwatch/blindStopwatchText'
+import { FigureLine } from '@/rounds/estimationDuel/FigureLine'
 import { Ranking } from '@/rounds/blindStopwatch/Ranking'
 import { StopButton } from '@/rounds/blindStopwatch/StopButton'
 import { StopwatchDisplay, useClockFace } from '@/rounds/blindStopwatch/StopwatchDisplay'
 import { useStopwatchStart } from '@/rounds/blindStopwatch/useStopwatchStart'
 import { OnTheWall } from '@/rounds/OnTheWall'
+import { useWideScreen } from '@/lib/useWideScreen'
 import type { PhoneViewProps } from '@/rounds/roundTypes'
 
 export function BlindStopwatchPhoneView({
@@ -14,6 +22,7 @@ export function BlindStopwatchPhoneView({
   act,
   problem,
   signalAt = null,
+  teams = [],
 }: PhoneViewProps) {
   const view = content as BlindStopwatchView
   return (
@@ -31,9 +40,48 @@ export function BlindStopwatchPhoneView({
           problem={problem}
         />
       )}
-      {view.result && <Ranking result={view.result} />}
+      {view.result && <StopsOnLine result={view.result} teams={teams} />}
       {view.phase === 'over' && <p className="text-center">Die Blind-Stoppuhr ist vorbei.</p>}
     </div>
+  )
+}
+
+/**
+ * Everybody stands on the time line where they stopped, the target marked between them. A phone has
+ * no room for the names at the line, so that the ranking stands below it.
+ */
+function StopsOnLine({ result, teams }: { result: StopwatchResult; teams: TeamView[] }) {
+  const wide = useWideScreen()
+  const stops = result.ranking.flatMap(({ nickname, team, hundredths, deviation }) =>
+    hundredths === null || deviation === null
+      ? []
+      : [{ nickname, team, value: hundredths, distance: Math.abs(deviation) }],
+  )
+  const missing = result.ranking.filter(({ hundredths }) => hundredths === null)
+  if (stops.length === 0) {
+    return <Ranking result={result} />
+  }
+  return (
+    <section aria-label="Auflösung" className="flex flex-col gap-3">
+      <FigureLine
+        answer={result.target * 100}
+        unit="s"
+        write={secondsText}
+        estimates={stops}
+        teams={teams}
+      />
+      {!wide && <Ranking result={result} />}
+      {wide && missing.length > 0 && (
+        <p className="text-center text-muted-foreground">
+          Kein Stopp: {missing.map(({ nickname }) => nickname).join(', ')}
+        </p>
+      )}
+      {wide && (
+        <p className="panel-lit px-3 py-1 text-center font-display text-2xl text-gold">
+          {bestLine(result)}
+        </p>
+      )}
+    </section>
   )
 }
 

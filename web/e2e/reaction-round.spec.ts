@@ -115,7 +115,7 @@ test('two phones without a main screen show the signal together, and the slower 
   expect(bensTime).toBeLessThan(annasTime)
 
   for (const page of [anna, ben]) {
-    const rows = page.getByRole('list', { name: 'Rangliste' }).getByRole('listitem')
+    const rows = page.getByRole('list', { name: 'Siegertreppchen' }).getByRole('listitem')
     await expect(rows).toHaveCount(2)
     await expect(rows.first()).toContainText('Ben')
     await expect(rows.first()).toContainText(`${bensTime} ms`)
@@ -137,8 +137,9 @@ test('a press before the signal shows "Zu früh!" at once and counts as a false 
   await expect(button(ben)).toHaveAccessibleName('Reaktionsknopf: JETZT!', { timeout: 10_000 })
   await ben.waitForTimeout(150)
   await button(ben).dispatchEvent('pointerdown')
-  const rows = anna.getByRole('list', { name: 'Rangliste' }).getByRole('listitem')
-  await expect(rows).toHaveText([/Ben.*ms/, /Anna.*zu früh/])
+  const listed = (list: string) => anna.getByRole('list', { name: list }).getByRole('listitem')
+  await expect(listed('Siegertreppchen')).toHaveText([/Ben.*ms/])
+  await expect(listed('Rangliste')).toHaveText([/Anna.*zu früh/])
 })
 
 test('a main screen of 1920 × 1080 shows waiting, the signal and the ranking without scrolling and without a button', async ({

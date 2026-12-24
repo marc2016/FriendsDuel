@@ -4,9 +4,6 @@ export const TEAM_NAMES: Record<Team, string> = { RED: 'Rot', BLUE: 'Blau' }
 
 export const RULE = 'Münzen machen länger · Zusammenstoß: zurück auf 3 · längere Schlangen gewinnen'
 
-export const COUCH_HINT =
-  'Auf dem Sofa schaust du auf den Fernseher; das kleine Feld ist für online'
-
 /** The play time as "2:00 Min". */
 export function minutes(seconds: number) {
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')} Min`

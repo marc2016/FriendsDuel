@@ -856,6 +856,44 @@
   }
 }
 
+/* The picture of a tube television over everything Pixel shows, dialogs and games included: scanlines,
+   the colour stripes of the mask, a soft glow in the middle and dark, rounded edges. It is one still
+   layer without filters or blending, so that games keep their speed, and faint enough to keep text
+   readable. The pseudo-element is fixed, not absolute: axe then leaves it out and can still measure
+   the text below; crt-filter.spec.ts measures the text with the filter. */
+[data-look='pixel'][data-crt='on'] body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  /* A layer of its own, drawn once and not again with every move in a game below. */
+  will-change: transform;
+  border-radius: clamp(14px, 2.2vmin, 28px);
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgb(0 0 0 / 0.24) 0 1px,
+      transparent 2px 3px,
+      rgb(0 0 0 / 0.24) 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgb(255 0 60 / 0.045) 0 1px,
+      rgb(0 255 120 / 0.035) 1px 2px,
+      rgb(40 90 255 / 0.055) 2px 3px
+    ),
+    radial-gradient(ellipse at center, rgb(170 205 255 / 0.07), transparent 60%),
+    radial-gradient(ellipse at center, transparent 62%, rgb(0 0 0 / 0.42) 100%);
+  /* The black outside the rounded corners. */
+  box-shadow: 0 0 0 40px #000;
+}
+
+/* The stage has scanlines of its own, further apart; both together would flicker into bands. */
+[data-look='pixel'][data-crt='on'] .pixel-scanlines {
+  background: none;
+}
+
 /* The TV as a studio room: a canvas of a few hundred pixels, drawn by studioRoom.ts and scaled up
    without smoothing to cover the screen, under the same veil and scanlines as the stage. */
 @layer components {

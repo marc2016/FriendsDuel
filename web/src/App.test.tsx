@@ -632,7 +632,8 @@ describe('App', () => {
     act(() => FakeWebSocket.latest.receive(seenBy(LOBBY_OF_ANNA_AND_BEN, 'nobody')))
 
     expect(screen.getByRole('main', { name: 'Zuschaueransicht' })).toHaveTextContent('K7PQM')
-    expect(screen.queryByRole('button')).not.toBeInTheDocument()
+    // The switch of the CRT filter is the only one.
+    expect(screen.getByRole('button')).toHaveAccessibleName('CRT-Filter ausschalten')
   })
 
   it('stays on the join page and shows the reason when joining is rejected', () => {

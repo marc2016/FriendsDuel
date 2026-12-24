@@ -3,6 +3,7 @@ import type { SignedInPlayer } from '@/account/account'
 import { AccountForm } from '@/components/AccountForm'
 import { LibraryLink } from '@/components/LibraryLink'
 import { Logo } from '@/components/Logo'
+import { CrtFilterSetting } from '@/components/settings/CrtFilterSetting'
 import { Problem } from '@/components/Problem'
 import { SeatForm } from '@/components/SeatForm'
 import { Stage } from '@/components/Stage'
@@ -62,7 +63,7 @@ export function HomePage({
       {/* Every screen but a phone: the logo on top, below it code and account on the left and a new
           room on the right, all of it without scrolling (issue 178). Both columns start and end on
           the same line (issue 208). */}
-      <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center gap-8 px-4 py-8 md:max-w-5xl md:gap-4 md:py-4">
+      <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center gap-8 px-4 py-8 md:max-w-5xl md:gap-4 md:py-4 low-window:md:py-3">
         {/* A window too low for everything below each other has the logo beside the library. */}
         <div className="contents low-window:md:grid low-window:md:grid-cols-2 low-window:md:items-center low-window:md:gap-x-10">
           <header className="flex flex-col items-center gap-3 text-center md:gap-1">
@@ -147,7 +148,8 @@ export function HomePage({
             )}
           </div>
         </div>
-        <footer className="text-center">
+        <footer className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 rounded-lg border bg-card px-5 py-2 text-card-foreground low-window:md:py-0">
+          <CrtFilterSetting withHint={false} />
           <a
             href="/admin"
             className="text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"

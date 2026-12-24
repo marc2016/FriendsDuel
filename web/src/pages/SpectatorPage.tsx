@@ -15,6 +15,8 @@ import { Button } from '@/components/ui/button'
 import type { RoomView } from '@/generated/messages'
 import { whoIsAtTurn } from '@/lib/atTurn'
 import { invitationLink } from '@/lib/invitation'
+import { switchCrtFilter, useCrtFilter } from '@/looks/crtFilter'
+import { useLook } from '@/looks/lookContext'
 import { StudioBackdrop } from '@/looks/studioRoom/StudioBackdrop'
 import { breakIn } from '@/looks/studioBreak/breakTimeline'
 import { cn } from '@/lib/utils'
@@ -76,6 +78,7 @@ export function SpectatorPage({
         />
       )}
       {sound.asksToUnlock && <SoundUnlockBand />}
+      <CrtFilterSwitch besideUnlockBand={sound.asksToUnlock} />
       {sound.available && <MuteSwitch muted={sound.muted} onToggle={sound.toggleMuted} />}
     </Stage>
   )
@@ -113,6 +116,27 @@ function MuteSwitch({ muted, onToggle }: { muted: boolean; onToggle: () => void 
       className="fixed right-4 bottom-4 z-40 size-12 text-xl lg:right-8 lg:bottom-8 lg:size-20 lg:text-4xl"
     >
       <span aria-hidden="true">{muted ? '🔇' : '🔊'}</span>
+    </Button>
+  )
+}
+
+// The television has no settings, so the filter has its switch in the corner across from the speaker.
+// On a small screen it waits until the band about the sound has left that corner.
+function CrtFilterSwitch({ besideUnlockBand }: { besideUnlockBand: boolean }) {
+  const on = useCrtFilter()
+  if (useLook() !== 'pixel') return null
+  return (
+    <Button
+      variant="secondary"
+      aria-label={on ? 'CRT-Filter ausschalten' : 'CRT-Filter einschalten'}
+      onClick={() => switchCrtFilter(!on)}
+      className={cn(
+        'fixed bottom-4 left-4 z-40 size-12 px-0 font-display text-base lg:bottom-8 lg:left-8 lg:size-20 lg:text-3xl',
+        !on && 'line-through',
+        besideUnlockBand && 'max-lg:hidden',
+      )}
+    >
+      <span aria-hidden="true">CRT</span>
     </Button>
   )
 }

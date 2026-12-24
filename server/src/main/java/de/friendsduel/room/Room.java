@@ -361,6 +361,13 @@ public record Room(
     if (successor.equals(requester)) {
       throw new RejectionException("Du hast die Rolle Raum-Admin schon.");
     }
+    return withAdminAppointed(successor);
+  }
+
+  public Room withAdminAppointed(Nickname successor) {
+    if (isAdmin(successor)) {
+      throw new RejectionException(successor.value() + " ist schon Raum-Admin.");
+    }
     if (!isConnected(successor)) {
       throw new RejectionException("Die Rolle Raum-Admin kann nur an verbundene Spieler gehen.");
     }
@@ -378,6 +385,21 @@ public record Room(
     if (removed.equals(requester)) {
       throw new RejectionException("Du kannst dich nicht selbst entfernen.");
     }
+    return withPlayerTakenOut(removed, now, roundStarter);
+  }
+
+  /** Removes any player, also the room admin or the last one connected, for the site admin. */
+  public RoomChange withPlayerRemovedBySiteAdmin(
+      Nickname removed, Instant now, RoundStarter roundStarter) {
+    if (!isInTheRoom(removed)) {
+      throw new RejectionException("Diesen Spieler gibt es in diesem Raum nicht.");
+    }
+    RoomChange change = withPlayerTakenOut(removed, now, roundStarter);
+    return new RoomChange(
+        change.room().withAbandonmentNoted(now), change.effects(), change.light());
+  }
+
+  private RoomChange withPlayerTakenOut(Nickname removed, Instant now, RoundStarter roundStarter) {
     RoomChange told = withRoundToldThatPlayerLeft(removed, now);
     Room withoutRemoved =
         told.room()
@@ -972,6 +994,10 @@ public record Room(
 
   public Room pausedBy(Nickname requester, Instant now) {
     requireAdmin(requester);
+    return pausedAt(now);
+  }
+
+  public Room pausedAt(Instant now) {
     requireRunningEvening();
     if (isPaused()) {
       throw new RejectionException("Das Spiel ist schon angehalten.");
@@ -990,6 +1016,10 @@ public record Room(
   public RoomChange resumedBy(
       Nickname requester, Instant now, RoundStarter roundStarter, Duration wayBack) {
     requireAdmin(requester);
+    return resumedAt(now, roundStarter, wayBack);
+  }
+
+  public RoomChange resumedAt(Instant now, RoundStarter roundStarter, Duration wayBack) {
     if (!isPaused()) {
       throw new RejectionException("Das Spiel ist nicht angehalten.");
     }
@@ -1003,6 +1033,23 @@ public record Room(
               : withMatch(match.withPauseEndingAt(now.plus(wayBack), missingTeams())));
     }
     return resumedWithout(missingTeams(), now, roundStarter);
+  }
+
+  /** Ends a break for the site admin, who does not move the scenes of the show itself on. */
+  public RoomChange withBreakEndedBySiteAdmin(
+      Instant now, RoundStarter roundStarter, Duration wayBack) {
+    if (!isInBreak()) {
+      throw new RejectionException("Das Spiel ist nicht angehalten.");
+    }
+    return resumedAt(now, roundStarter, wayBack);
+  }
+
+  public boolean canBePaused() {
+    return eveningIsRunning() && !isPaused();
+  }
+
+  public boolean canBeResumed() {
+    return isInBreak() && !match.pauses().isEnding();
   }
 
   /** Whether the evening pauses for a break, not for a scene of the show itself. */
@@ -1339,7 +1386,9 @@ public record Room(
     if (phase() == RoomPhase.VOTE) {
       remaining = remaining.withVote(vote.withoutBallotOf(nickname));
     }
-    return adminLeft ? remaining.withAdminRoleForTheConnectedPlayerLongestInTheRoom() : remaining;
+    return adminLeft
+        ? remaining.withAdminHandoverAt(null).withAdminRoleForTheConnectedPlayerLongestInTheRoom()
+        : remaining;
   }
 
   private Room withoutAdmin() {

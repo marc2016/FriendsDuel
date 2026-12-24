@@ -20,6 +20,12 @@ public interface AccountStore {
 
   void savePassword(Account account);
 
+  void saveStanding(Account account);
+
+  boolean isSuperAdmin(UUID accountId);
+
+  int count();
+
   void delete(UUID accountId);
 
   void addSignInKey(String signInKeyHash, UUID accountId);

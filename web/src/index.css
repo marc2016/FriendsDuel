@@ -1,5 +1,10 @@
 @import 'tailwindcss';
 
+/* A round view on the broad wall of the wide studio camera (see .studio-round). */
+@custom-variant wide-wall (@container round-view (min-aspect-ratio: 2/1));
+/* The wall of a television with 4:3, for example a tablet. */
+@custom-variant narrow-wall (@container round-view (max-aspect-ratio: 32/25));
+
 @theme inline {
   --font-sans: var(--font-sans);
   --font-display: var(--font-display);
@@ -41,14 +46,14 @@
 /* Text sizes of a round view: they grow with the round view, but never below what a tablet or a
    laptop on the table needs to be read. */
 @theme inline {
-  --text-round-caption: max(2.2cqmin, 1rem);
-  --text-round-label: max(2.4cqmin, 1rem);
-  --text-round-note: max(2.6cqmin, 1rem);
-  --text-round-detail: max(2.8cqmin, 1rem);
-  --text-round-line: max(3cqmin, 1rem);
-  --text-round-badge: max(3.4cqmin, 1.125rem);
-  --text-round-tile: max(3.6cqmin, 1.125rem);
-  --text-round-answer: max(4.4cqmin, 1.125rem);
+  --text-round-caption: max(calc(2.2cqmin * var(--round-scale, 1)), 1rem);
+  --text-round-label: max(calc(2.4cqmin * var(--round-scale, 1)), 1rem);
+  --text-round-note: max(calc(2.6cqmin * var(--round-scale, 1)), 1rem);
+  --text-round-detail: max(calc(2.8cqmin * var(--round-scale, 1)), 1rem);
+  --text-round-line: max(calc(3cqmin * var(--round-scale, 1)), 1rem);
+  --text-round-badge: max(calc(3.4cqmin * var(--round-scale, 1)), 1.125rem);
+  --text-round-tile: max(calc(3.6cqmin * var(--round-scale, 1)), 1.125rem);
+  --text-round-answer: max(calc(4.4cqmin * var(--round-scale, 1)), 1.125rem);
   --text-round-source: max(1.8cqw, 1rem);
 }
 
@@ -76,6 +81,7 @@
     alternate;
 
   --animate-logo-float: logo-float 2.6s steps(3, jump-none) infinite alternate;
+  --animate-soft-float: soft-float 3s ease-in-out infinite alternate;
   --animate-star-twinkle: star-twinkle 3.2s step-end infinite;
   --animate-spotlight-sweep: spotlight-sweep 9s ease-in-out infinite alternate;
   --animate-ray-turn: ray-turn 90s linear infinite;
@@ -84,6 +90,7 @@
   --animate-edge-glow: edge-glow ease-out both;
   --animate-avatar-bob: avatar-bob 2.4s step-end var(--avatar-bob-delay, 0s) infinite;
   --animate-avatar-jump: avatar-jump 700ms step-end;
+  --animate-avatar-cheer: avatar-cheer 600ms step-end var(--avatar-bob-delay, 0s) infinite;
   --animate-confetti-fall: confetti-fall cubic-bezier(0.3, 0.1, 0.6, 1) both;
   --animate-flip-in: flip-in 700ms cubic-bezier(0.3, 1.3, 0.5, 1) both;
   --animate-points-in: points-in 450ms ease-out 350ms both;
@@ -100,6 +107,16 @@
     }
     100% {
       transform: translateY(-1.47%);
+    }
+  }
+
+  /* The crest of Trickfilm floats smoothly, as if on a breath of air. */
+  @keyframes soft-float {
+    0% {
+      transform: translateY(1.5%);
+    }
+    100% {
+      transform: translateY(-1.5%);
     }
   }
 
@@ -138,6 +155,21 @@
     100% {
       transform: none;
       opacity: 1;
+    }
+  }
+
+  @keyframes avatar-cheer {
+    0% {
+      transform: none;
+    }
+    25% {
+      transform: translateY(-2px);
+    }
+    50% {
+      transform: translateY(-3px);
+    }
+    75% {
+      transform: translateY(-1px);
     }
   }
 
@@ -440,6 +472,18 @@
   --gold: #ffd23f;
   --amber: #ff9a3f;
   --bot: #3ddc84;
+  --lamp: #4a4068;
+  --lamp-lit: #3fffb0;
+  --wall: #0d0726;
+  --wall-row: rgb(0 0 0 / 0.25);
+  --wall-frame: #5a5070;
+  --wall-frame-lit: #8a80a8;
+  --wall-glow: rgb(122 90 255 / 0.28);
+  --wall-caption: #c9bff0;
+  --wall-wire: #3a3050;
+  --wall-strip: #120830;
+  --display: #05030c;
+  --desk-shadow: rgb(0 0 0 / 0.5);
   --pad-red: #9e1a2c;
   --pad-red-lit: #ff6b7d;
   --pad-blue: #1f4fc0;
@@ -622,6 +666,12 @@
     width: max(round(down, 100%, 32px), min(100%, 32px));
     margin-inline: auto;
     image-rendering: pixelated;
+  }
+
+  /* Stands above a figure and says whether the player is done. */
+  /* On the number line a figure fills its place, so that close estimates stay apart. */
+  .figure-line .pixel-figure {
+    width: 100%;
   }
 
   .podium-spotlight {
@@ -841,87 +891,94 @@
   }
 }
 
-/* The phone: the board and the buzzer carry the round, the rest stays compact. */
-[data-look='pixel'] .match-scores {
+/* The phone: the board and the buzzer carry the round, the rest stays compact, in Pixel and in
+   Trickfilm. */
+:is([data-look='pixel'], [data-look='animated']) .match-scores {
   padding: 0;
 }
 
-[data-look='pixel'] .match-scores [aria-label='Punktestand'] {
+:is([data-look='pixel'], [data-look='animated']) .match-scores [aria-label='Punktestand'] {
   gap: 0;
 }
 
-[data-look='pixel'] .match-scores [data-testid='team-score'] {
+:is([data-look='pixel'], [data-look='animated']) .match-scores [data-testid='team-score'] {
   border-radius: 0;
 }
 
-[data-look='pixel'] .match-scores [role='group']:first-child [data-testid='team-score'] {
+:is([data-look='pixel'], [data-look='animated'])
+  .match-scores
+  [role='group']:first-child
+  [data-testid='team-score'] {
   border-radius: 0.75rem 0 0 0.75rem;
 }
 
-[data-look='pixel'] .match-scores [role='group']:last-child [data-testid='team-score'] {
+:is([data-look='pixel'], [data-look='animated'])
+  .match-scores
+  [role='group']:last-child
+  [data-testid='team-score'] {
   flex-direction: row-reverse;
   border-radius: 0 0.75rem 0.75rem 0;
 }
 
-[data-look='pixel'] main:has(> .match-round) {
+:is([data-look='pixel'], [data-look='animated']) main:has(> .match-round) {
   gap: 0.625rem;
 }
 
-[data-look='pixel'] .match-round-line {
+:is([data-look='pixel'], [data-look='animated']) .match-round-line {
   order: 1;
   letter-spacing: 0.2em;
 }
 
-[data-look='pixel'] .match-pause {
+:is([data-look='pixel'], [data-look='animated']) .match-pause {
   order: 2;
 }
 
-[data-look='pixel'] .match-round {
+:is([data-look='pixel'], [data-look='animated']) .match-round {
   order: 3;
   flex: none;
   font-size: 0.875rem;
 }
 
-[data-look='pixel'] .match-round h2 {
+:is([data-look='pixel'], [data-look='animated']) .match-round h2 {
   font-family: var(--font-display);
   font-size: 1.5em;
   font-weight: 700;
   line-height: 1.15;
 }
 
-[data-look='pixel'] .phone-board > li {
+:is([data-look='pixel'], [data-look='animated']) .phone-board > li {
   padding-block: 0.25em;
 }
 
-[data-look='pixel'] .match-problem {
+:is([data-look='pixel'], [data-look='animated']) .match-problem {
   order: 4;
 }
 
-[data-look='pixel'] .match-turn {
+:is([data-look='pixel'], [data-look='animated']) .match-turn {
   order: 5;
   padding-block: 0.375rem;
   font-size: 0.875rem;
 }
 
-[data-look='pixel'] .match-input {
+:is([data-look='pixel'], [data-look='animated']) .match-input {
   order: 6;
   margin-top: 0;
   padding-block: 0.5rem 1rem;
 }
 
-[data-look='pixel'] .match-team {
+:is([data-look='pixel'], [data-look='animated']) .match-team {
   order: 7;
   margin-top: auto;
 }
 
-[data-look='pixel'] .match-input .buzzer {
+:is([data-look='pixel'], [data-look='animated']) .match-input .buzzer {
   width: min(13rem, 60vw);
   height: min(13rem, 60vw);
   font-size: 2.5rem;
   letter-spacing: 0.12em;
 }
 
-[data-look='pixel'] .phone-board {
+:is([data-look='pixel'], [data-look='animated']) .phone-board {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-template-rows: repeat(var(--board-rows), auto);
   grid-auto-flow: column;
@@ -1286,8 +1343,22 @@
 
 /* Only sideways: the glass shadow already frames the text above and below, and more height would
    make the game pages on a laptop scroll. */
-[data-look='pixel'] .match-round > * {
+[data-look='pixel'] :is(.match-round-line, .match-round > *) {
   padding-inline: 0.5rem;
+}
+
+/* The glass reaches beyond the column by its padding, so that what stands on it keeps the edges of
+   the page (issue 208). */
+[data-look='pixel'] :is(.match-round-line, .match-round) {
+  margin-inline: -0.5rem;
+}
+
+/* A round view on the TV keeps a margin of its own, which its example on the card needs too. Here
+   it reaches beyond the area by that margin, so that its panels end where the bar below ends. */
+.round-view-area > * {
+  flex-shrink: 0;
+  width: calc(100% + 4cqmin);
+  margin-inline: -2cqmin;
 }
 
 /* The example of a game on its announcement: the real view in 16 : 9, untouchable, with the label
@@ -1317,198 +1388,202 @@
   text-transform: uppercase;
 }
 
-/* The card of the next game in the round break, compact on a phone and large on the main screen,
-   where the show host stands beside it. All of its text sits on the flat plate of the card. */
-.announcement-card {
-  @apply frame;
+/* The next game on the wall of the studio (issue 214): an example of it, how it goes and how it is
+   set. Lengths follow the width of the wall, so that all of it fits on every screen. */
+.announcement-wall {
+  container-type: inline-size;
+}
+
+.announcement-body {
   display: flex;
+  min-height: 0;
+  flex: 1;
   flex-direction: column;
   gap: 0.75rem;
+  padding: 0.5rem;
+}
+
+.announcement-example,
+.announcement-text {
+  display: flex;
   min-width: 0;
-  padding: 1rem;
-  border-color: var(--gold);
-  background-color: var(--panel);
-  box-shadow: var(--panel-shadow);
-  color: var(--card-foreground);
+  flex-direction: column;
+  gap: 0.75rem;
 }
 
-.announcement-card-kicker {
-  font-family: var(--font-arcade);
-  font-size: 0.75em;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted-foreground);
-}
-
-.announcement-card-name {
-  font-family: var(--font-display);
-  font-size: 2em;
-  line-height: 1;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  overflow-wrap: anywhere;
-  color: var(--gold);
+.announcement-name {
   display: flex;
   align-items: center;
   gap: 0.4em;
+  color: var(--gold);
+  font-size: 2rem;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
 }
 
-.announcement-card-body,
-.announcement-card-example {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
+.announcement-name > img {
+  width: round(1.25em, 16px);
+  height: round(1.25em, 16px);
 }
 
-.announcement-card-clip {
+.announcement-clip {
   margin-top: 1.4em;
   border: 3px solid var(--border);
   background-color: var(--ink);
 }
 
-/* On the card the label "Beispiel" stands above the example like a tab, so it covers nothing of
-   the game; the clip path still cuts off whatever of the game would leave its frame. */
-.announcement-card-clip .example-clip {
+/* The label "Beispiel" stands above the example like a tab, so it covers nothing of the game; the
+   clip path still cuts off whatever of the game would leave its frame. */
+.announcement-clip .example-clip {
   overflow: visible;
-  clip-path: inset(calc(-1.5em - 3px) 0 0 0);
+  clip-path: inset(calc(-2.5em - 5px) 0 0 0);
+  /* The smallest sizes of the games are made for a whole screen; drawn at 60 % the example shows
+     as much as a television does. */
+  zoom: 0.6;
 }
 
-.announcement-card-clip .example-clip-label {
+.announcement-clip .example-clip-label {
   top: auto;
-  bottom: calc(100% + 3px);
-  left: -3px;
-  font-size: 0.75em;
+  bottom: calc(100% + 5px);
+  left: -5px;
+  font-size: 1.25em;
   line-height: 1.2;
 }
 
-.announcement-card-steps {
+.announcement-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35em;
+  line-height: 1.15;
   list-style: decimal inside;
 }
 
-.announcement-card-settings {
-  color: var(--muted-foreground);
+.announcement-steps > li::marker {
+  color: var(--gold);
 }
 
-.announcement-card-acceptances {
+.announcement-settings {
+  color: var(--muted-foreground);
+  font-size: 0.875em;
+  line-height: 1.15;
+}
+
+.announcement-lamps {
+  display: none;
+  color: var(--lamp-lit);
+}
+
+.announcement-acceptances {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
 }
 
-.announcement-card-acceptance {
+.announcement-acceptance {
   padding: 0.1em 0.6em;
   border: 3px solid var(--border);
   background-color: var(--muted);
   overflow-wrap: anywhere;
 }
 
-.announcement-card-acceptance::before {
+.announcement-acceptance::before {
   content: '… ' / '';
 }
 
-.announcement-card-acceptance[data-accepted='true'] {
+.announcement-acceptance[data-accepted='true'] {
   border-color: var(--bot);
   color: var(--bot);
 }
 
-.announcement-card-acceptance[data-accepted='true']::before {
+.announcement-acceptance[data-accepted='true']::before {
   content: '✓ ' / '';
 }
 
-@media (width >= theme(--breakpoint-lg)) {
-  .announcement-card[data-size='large'] {
-    gap: 1rem;
-    padding: 1.5rem 2rem;
-    font-size: clamp(1rem, 1.25vw, 2rem);
+/* From md on both teams stand at their desks below, where a lamp beside each figure says so. */
+@media (width >= theme(--breakpoint-md)) {
+  .announcement-acceptances {
+    display: none;
   }
 
-  .announcement-card[data-size='large'] .announcement-card-name {
-    font-size: 3em;
+  .announcement-lamps {
+    display: block;
   }
 
-  .announcement-card[data-size='large'] .announcement-card-body {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 1.5rem;
+  .announcement-body {
+    justify-content: center;
+    font-size: 1.125rem;
+  }
+
+  .announcement-wall .studio-wall-head {
+    grid-template-columns: minmax(0, 1fr) auto;
   }
 }
 
-/* In the TV studio the card is a low, wide band at the bottom: the example on the left, the game
-   and how it goes beside it, so the guests on the sofas above stay in view. */
-@media (width >= theme(--breakpoint-lg)) {
-  .announcement-card[data-size='studio'] {
-    display: grid;
-    grid-template-columns: minmax(0, 28vw) minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-areas:
-      'clip kicker kicker'
-      'clip name name'
-      'clip about steps'
-      'clip settings steps'
-      'clip accepted accepted';
-    align-content: start;
-    gap: 0.35rem 1.5rem;
-    padding: 1rem 1.5rem;
-    font-size: clamp(0.9rem, 1vw, 1.6rem);
-  }
-
-  .announcement-card[data-size='studio'] .announcement-card-body,
-  .announcement-card[data-size='studio'] .announcement-card-example {
+/* Side by side as soon as the wall is wide enough; before, the name stands above the example. */
+@container (width < 44rem) {
+  .announcement-text {
     display: contents;
   }
 
-  .announcement-card[data-size='studio'] .announcement-card-kicker {
-    grid-area: kicker;
-  }
-
-  .announcement-card[data-size='studio'] .announcement-card-name {
-    grid-area: name;
-    font-size: 2.2em;
-  }
-
-  .announcement-card[data-size='studio'] .announcement-card-clip {
-    grid-area: clip;
-    align-self: center;
-  }
-
-  .announcement-card[data-size='studio'] .announcement-card-example > p {
-    grid-area: about;
-  }
-
-  .announcement-card[data-size='studio'] .announcement-card-body > div:last-child {
-    grid-area: steps;
-  }
-
-  .announcement-card[data-size='studio'] .announcement-card-settings {
-    grid-area: settings;
-  }
-
-  .announcement-card[data-size='studio'] .announcement-card-acceptances {
-    grid-area: accepted;
+  .announcement-name {
+    order: -1;
   }
 }
 
-/* The show host announces the game in one sentence on a plate above the figure. */
-.host-announcement {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.75rem;
-  width: clamp(8rem, 12vw, 16rem);
-  margin-inline: auto;
+@container (width >= 44rem) {
+  .announcement-body {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    align-content: center;
+    align-items: center;
+    gap: 2cqw;
+    padding: 0 1.5cqw;
+    font-size: max(1rem, 1.7cqw);
+  }
+
+  .announcement-example,
+  .announcement-text {
+    gap: 0.6em;
+  }
+
+  .announcement-name {
+    font-size: 2.4em;
+  }
+
+  .announcement-example > p {
+    font-size: 0.8125em;
+    line-height: 1.15;
+  }
 }
 
-.host-announcement-bubble {
-  @apply frame;
-  padding: 0.5em 0.75em;
-  background-color: var(--ink);
-  color: var(--foreground);
-  font-size: clamp(1rem, 1.4vw, 2.25rem);
-  line-height: 1.2;
-  overflow-wrap: anywhere;
+/* On the wall of the TV the steps say what the description does, so they have its room. */
+@media (width >= theme(--breakpoint-lg)) {
+  .spectator-view .announcement-example > p {
+    display: none;
+  }
+
+  .spectator-view .announcement-clip {
+    width: min(100%, 18rem);
+    margin-inline: auto;
+  }
 }
 
-.host-announcement-figure {
-  width: 70%;
+@media (width >= 100rem) {
+  .spectator-view .announcement-body {
+    font-size: 2.2cqw;
+  }
+
+  .spectator-view .announcement-clip {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .announcement-steps > li {
+    animation: programme-line 200ms step-end calc(var(--line) * 400ms + 300ms) backwards;
+  }
 }
 
 /* A yes or no in the settings: a checkbox drawn as a pixel switch, the knob left when off and
@@ -1558,4 +1633,2512 @@
 /* The chequered finish banner of the tap race. */
 @utility finish-banner {
   background: repeating-conic-gradient(var(--foreground) 0 25%, var(--outline) 0 50%) 0 0 / 8px 8px;
+}
+
+/* The footer spans the window, so its frame needs no sides; they would push its content out of line
+   with the page above. */
+[data-look='pixel'] .stage .footer-bar {
+  border-inline-width: 0;
+}
+
+/* On a phone the bar at the bottom steps aside while the keyboard is open for a field (issue 202,
+   FooterBar sets the class). It only moves out of view and keeps its size, so that nothing on the
+   page moves. A bar that holds a problem stays, since the problem answers what was just sent. */
+@media (width < theme(--breakpoint-md)) {
+  .footer-bar-typing:not(:has([role='alert'])) {
+    visibility: hidden;
+    transform: translateY(100%);
+  }
+}
+
+/* The round on the TV as part of the studio (issue 212). Lengths follow one studio pixel, a 480th of
+   the width of the screen in whole pixels, and the texts of the wall are set so that one pixel of
+   the letters is a whole number of screen pixels: VT323 has 16 to the em and is drawn at 125 %. */
+:is(.spectator-view, .own-studio) {
+  --studio-pixel: max(2px, round(down, 100vw / 480, 1px));
+}
+
+.studio-round {
+  display: grid;
+  flex: 1;
+  gap: 1rem;
+}
+
+.studio-teams {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.studio-team {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+
+.studio-middle {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.studio-host {
+  display: none;
+}
+
+@media (width >= theme(--breakpoint-lg)) {
+  .studio-round {
+    min-height: 0;
+    grid-template-columns: minmax(0, 22%) minmax(0, 1fr) minmax(0, 22%);
+  }
+
+  /* Spans the whole round, so that the teams stand in the rows and columns of the wall. */
+  .studio-teams {
+    min-height: 0;
+    grid-area: 1 / 1 / -1 / -1;
+    grid-template: subgrid / subgrid;
+  }
+
+  .studio-team,
+  .studio-middle {
+    min-height: 0;
+    grid-row: 1;
+  }
+
+  .studio-team[data-side='BLUE'] {
+    grid-column: 3;
+  }
+
+  .studio-middle {
+    grid-column: 2;
+  }
+
+  .studio-round[data-camera='close'] .studio-team {
+    justify-content: space-between;
+  }
+
+  .studio-round[data-camera='wide'] {
+    grid-template-columns: minmax(0, 34%) minmax(0, 1fr) minmax(0, 34%);
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  .studio-round[data-camera='wide'] .studio-middle {
+    grid-column: 1 / -1;
+  }
+
+  .studio-round[data-camera='wide'] .studio-team {
+    grid-row: 2;
+  }
+
+  .studio-round[data-camera='wide'] .studio-host {
+    display: flex;
+    grid-row: 2;
+    grid-column: 2;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .studio-host > * {
+    width: calc(var(--studio-pixel) * 32);
+  }
+}
+
+/* On a large screen the logo and the room code hang beside the wall, which so reaches the top. */
+@media (width >= 100rem) {
+  .broadcast-bar-beside {
+    position: absolute;
+    inset: 1.5rem 2.5rem auto;
+    z-index: 1;
+    height: 0;
+    align-items: flex-start;
+  }
+
+  .studio-round[data-camera='close'] .studio-team {
+    padding-top: 5.5rem;
+  }
+
+  .studio-round[data-camera='wide'] .studio-middle {
+    width: 66%;
+    gap: 0.5rem;
+    margin-inline: auto;
+  }
+
+  .studio-round[data-camera='wide'] [data-size='desk'] {
+    --desk-name: calc(var(--studio-pixel) * 6.4);
+  }
+
+  .studio-round[data-camera='wide'] .light-strip-row {
+    min-height: 0;
+    padding-block: 0.25rem;
+  }
+}
+
+.studio-wall {
+  position: relative;
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  padding: calc(var(--studio-pixel) * 4);
+  border: var(--studio-pixel) solid var(--wall-frame);
+  border-top-color: var(--wall-frame-lit);
+  isolation: isolate;
+  background-color: var(--wall);
+  box-shadow:
+    0 0 0 var(--studio-pixel) var(--ink),
+    0 0 calc(var(--studio-pixel) * 16) calc(var(--studio-pixel) * 3) var(--wall-glow);
+}
+
+/* The bulbs around the wall, in the gap its padding leaves. */
+.studio-wall::before {
+  --bulb: var(--studio-pixel);
+  content: '';
+  position: absolute;
+  inset: var(--bulb);
+  pointer-events: none;
+  border: var(--bulb) solid;
+  border-image: repeating-linear-gradient(
+      -45deg,
+      var(--gold) 0 calc(var(--bulb) * 1.5),
+      transparent calc(var(--bulb) * 1.5) calc(var(--bulb) * 5)
+    )
+    1;
+}
+
+/* The rows of its lights. As an image of the border, not of the background: the contrast audits
+   can measure no text on a gradient. */
+.studio-wall::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  border: 0 solid;
+  border-image: repeating-linear-gradient(0deg, var(--wall-row) 0 2px, transparent 2px 8px) 0 fill;
+}
+
+.studio-wall-head {
+  position: relative;
+  display: grid;
+  min-height: 2.75rem;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  padding-inline: 0.5rem;
+  line-height: 1;
+}
+
+.studio-wall-round {
+  color: var(--wall-caption);
+  text-transform: uppercase;
+}
+
+.studio-wall-title {
+  grid-column: 2;
+  color: var(--gold);
+  font-size: 1.25rem;
+  letter-spacing: 0.1em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.studio-wall-counts {
+  grid-column: 3;
+  text-align: right;
+}
+
+@media (width >= theme(--breakpoint-lg)) {
+  .studio-wall-head {
+    min-height: calc(var(--studio-pixel) * 17);
+  }
+
+  .studio-wall-round,
+  .studio-wall-counts {
+    font-size: max(1rem, var(--studio-pixel) * 6.4);
+  }
+
+  .studio-wall-title {
+    font-size: max(1.25rem, var(--studio-pixel) * 9.6);
+  }
+}
+
+/* Below the wall: who is at turn and how much time is left. */
+.light-strip-row {
+  border: var(--studio-pixel) solid var(--wall-wire);
+  background-color: var(--wall-strip);
+}
+
+/* Names and badges of both teams take the same room, so that figures and desks of both sides stand
+   on one line (issue 208), whether or not a figure wears a badge. */
+@media (width >= theme(--breakpoint-lg)) {
+  :is(.studio-round, .own-studio-side, .platform, .ceremony-place)
+    [data-size='tv']
+    .podium-seat-front {
+    min-height: 3.375rem;
+  }
+
+  :is(.studio-round, .own-studio-side, .platform, .ceremony-place) [data-size='tv'] > ul {
+    padding-bottom: 0.75rem;
+  }
+
+  .studio-lobby[data-camera='close'] .studio-team {
+    padding-top: 0;
+    justify-content: flex-end;
+  }
+}
+
+/* Four figures of a large team share the narrow place beside the wall: their names get smaller
+   before they break. */
+:is(.own-studio-side, .own-studio .platform)
+  [data-size='tv']
+  > ul:has(> :nth-child(5))
+  [data-testid='nickname'] {
+  padding-inline: 0.125rem;
+  font-size: 0.75rem;
+}
+
+:is(.own-studio-side, .own-studio .platform)
+  [data-size='tv']
+  > ul:has(> :nth-child(5))
+  [data-testid='nickname']
+  + span {
+  flex-wrap: nowrap;
+  font-size: 0.75rem;
+}
+
+/* The time as a strip of lights: whole lights only, the last seconds blink. */
+.light-strip {
+  --light: calc(var(--studio-pixel) * 5);
+  flex: 1;
+  height: calc(var(--studio-pixel) * 5);
+  padding: var(--studio-pixel);
+  background: var(--display);
+}
+
+.light-strip-lit {
+  width: round(down, var(--lit), var(--light));
+  height: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--gold) 0 calc(var(--light) - var(--studio-pixel)),
+    transparent calc(var(--light) - var(--studio-pixel)) var(--light)
+  );
+}
+
+.light-strip[data-last-seconds] > .light-strip-lit {
+  filter: hue-rotate(-40deg) saturate(1.4);
+}
+
+.score-sign {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  container-type: inline-size;
+  padding: 0.25rem 1rem;
+  border: 4px solid var(--sign);
+  background: var(--display);
+  box-shadow: 0 0 1.5rem color-mix(in srgb, var(--sign) 45%, transparent);
+  line-height: 1;
+  --sign: var(--team-red);
+  --sign-soft: var(--team-red-soft);
+}
+
+.score-sign[data-team='BLUE'] {
+  --sign: var(--team-blue);
+  --sign-soft: var(--team-blue-soft);
+}
+
+.score-sign-name {
+  color: var(--sign-soft);
+  font-size: 1.25rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.score-sign-points {
+  color: var(--ring);
+  font-size: 2.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (width >= theme(--breakpoint-lg)) {
+  .score-sign {
+    flex-direction: column;
+    justify-content: center;
+    gap: 0;
+    padding-block: calc(var(--studio-pixel) * 3);
+  }
+
+  /* The wires the sign hangs on. */
+  .score-sign::before {
+    content: '';
+    position: absolute;
+    inset: auto 20% calc(100% + 4px);
+    height: 5rem;
+    border-inline: var(--studio-pixel) solid var(--wall-wire);
+    z-index: -1;
+  }
+
+  .score-sign-name {
+    font-size: max(1.25rem, var(--studio-pixel) * 9.6);
+  }
+
+  .score-sign-points {
+    font-size: min(var(--studio-pixel) * 32, 100cqw / (var(--score-characters) * 0.55));
+    line-height: calc(var(--studio-pixel) * 32);
+  }
+}
+
+.scored-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  visibility: hidden;
+  box-shadow:
+    inset 0 0 0 4px var(--gold),
+    0 0 2rem 0.5rem color-mix(in srgb, var(--gold) 60%, transparent);
+}
+
+/* Square pieces in the colours of the studio fall past the figures onto the desk. */
+.scored-confetti {
+  position: absolute;
+  z-index: 3;
+  bottom: 40%;
+  width: calc(var(--studio-pixel) * 2);
+  height: calc(var(--studio-pixel) * 2);
+  pointer-events: none;
+  visibility: hidden;
+  background: var(--gold);
+}
+
+.scored-confetti:nth-child(3n) {
+  background: var(--lamp-lit);
+}
+
+.scored-confetti:nth-child(3n + 1) {
+  background: var(--ring);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scored-confetti {
+    animation: scored-confetti 1200ms steps(12, end) calc(mod(var(--piece) * 5, 7) * 130ms);
+  }
+
+  .scored-glow {
+    animation: scored-glow 1800ms steps(6, end);
+  }
+
+  .light-strip[data-last-seconds] > .light-strip-lit {
+    animation: strip-blink 500ms step-end infinite;
+  }
+}
+
+@keyframes scored-glow {
+  0%,
+  99% {
+    visibility: visible;
+  }
+  0%,
+  30%,
+  60% {
+    opacity: 1;
+  }
+  15%,
+  45%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes scored-confetti {
+  0% {
+    visibility: visible;
+    translate: 0 -9rem;
+  }
+  99% {
+    visibility: visible;
+  }
+}
+
+@keyframes strip-blink {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* The lamp beside a figure: lit as soon as the player is done. */
+.done-lamp {
+  position: absolute;
+  z-index: 1;
+  top: -0.75rem;
+  right: 8%;
+  width: 0.875rem;
+  height: 0.875rem;
+  border: 3px solid var(--ink);
+  background: var(--lamp);
+}
+
+.done-lamp[data-done='true'] {
+  background: var(--lamp-lit);
+  box-shadow: 0 0 0.75rem 0.25rem color-mix(in srgb, var(--lamp-lit) 55%, transparent);
+}
+
+/* The own screen of a player in the studio: both desks below the wall on a large screen. */
+.own-studio-teams {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 2fr);
+  align-items: end;
+}
+
+.own-studio-teams > [data-team='RED'] {
+  grid-area: 1 / 1;
+}
+
+.own-studio-teams > [data-team='BLUE'] {
+  grid-area: 1 / 3;
+}
+
+.own-studio-host {
+  grid-area: 1 / 2;
+  width: 4rem;
+  margin-inline: auto;
+}
+
+.own-studio .studio-wall-title {
+  font-size: 1.5rem;
+}
+
+.own-studio [data-testid='team-score'] {
+  padding-block: 0;
+}
+
+/* The close camera of a game with a playing field: the teams left and right of the tall wall. */
+.own-studio-close,
+.own-studio-centre {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+@media (width >= theme(--breakpoint-md)) {
+  .own-studio-close {
+    --field-room: calc(100dvh - var(--footer-height, 0px) - 11.25rem);
+    display: grid;
+    grid-template-columns: clamp(9rem, 16vw, 14rem) minmax(0, 1fr) clamp(9rem, 16vw, 14rem);
+    gap: 1rem;
+  }
+
+  .own-studio-centre {
+    grid-area: 1 / 2;
+  }
+
+  .own-studio-side {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .own-studio-side[data-team='RED'] {
+    grid-area: 1 / 1;
+  }
+
+  .own-studio-side[data-team='BLUE'] {
+    grid-area: 1 / 3;
+  }
+
+  /* Drawn as on the television, in the units of this box. */
+  .picture-on-wall {
+    display: flex;
+    height: calc(var(--field-room, 72vh) - var(--field-rest));
+    flex-direction: column;
+    justify-content: center;
+    container: round-view / size;
+  }
+
+  /* A field as large as the wall allows: `--field-rest` is the height of the lines around it. */
+  .studio-field {
+    width: 100%;
+    max-width: calc((var(--field-room, 72vh) - var(--field-rest)) * var(--field-ratio));
+    margin-inline: auto;
+  }
+}
+
+.studio-controls,
+.studio-bar-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.studio-controls {
+  flex-direction: column;
+}
+
+:is(.studio-controls, .studio-bar-controls):empty {
+  display: none;
+}
+
+/* The room code alone is enough beside them, so that all of it stays in one row. */
+@media (width < 100rem) {
+  :has(.studio-bar-controls[data-beside-buttons]:not(:empty)) > * .invitation-link {
+    display: none;
+  }
+}
+
+/* On a short phone the points go below the buzzer and the controls, which have to stay in sight. */
+@media (width < theme(--breakpoint-md)) and (height < 44rem) {
+  .own-studio-close {
+    display: contents;
+  }
+
+  .own-studio-close > [aria-label='Punktestand'] {
+    order: 1;
+  }
+}
+
+/* The camera moves closer when a game with a playing field starts, and back for the announcement
+   of the next one. */
+@media (prefers-reduced-motion: no-preference) {
+  .own-studio-close,
+  .studio-round[data-camera='close'] {
+    animation: camera-closer 0.6s ease-out;
+  }
+
+  .announcement-wall {
+    animation: camera-back 0.6s ease-out;
+  }
+}
+
+@keyframes camera-closer {
+  from {
+    transform: scale(0.88);
+  }
+}
+
+@keyframes camera-back {
+  from {
+    transform: scale(1.06);
+  }
+}
+
+/* On a phone the head of the wall has room for the game and the question number alone. */
+@media (width < theme(--breakpoint-md)) {
+  .own-studio .studio-wall-head {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+
+  .own-studio .studio-wall-title {
+    grid-area: 1 / 1;
+    letter-spacing: 0.05em;
+    text-align: left;
+  }
+
+  .own-studio .studio-wall-round {
+    grid-area: 1 / 2;
+    text-transform: none;
+  }
+
+  .own-studio-close .studio-wall-head {
+    min-height: 2.25rem;
+    gap: 0.5rem;
+  }
+
+  .own-studio-close .studio-wall-title {
+    font-size: 1.25rem;
+  }
+
+  .own-studio .studio-wall-number:not(:last-child) {
+    @apply sr-only;
+  }
+
+  .own-studio .studio-wall {
+    flex: 1 0 auto;
+  }
+}
+
+.studio-bar-input {
+  width: 34rem;
+  max-width: 100%;
+}
+
+/* The admin has the buttons for the match in the same row. */
+@media (width < 100rem) {
+  .studio-bar-input[data-beside-buttons] {
+    width: 25rem;
+  }
+
+  /* The room code alone is enough beside them, so that all of it stays in one row. */
+  :has(.studio-bar-input[data-beside-buttons]) > * .invitation-link {
+    display: none;
+  }
+}
+
+.studio-bar-input input {
+  padding-inline: 0.75rem;
+  font-size: 1.25rem;
+}
+
+.studio-bar-input input:placeholder-shown {
+  font-size: 1.125rem;
+}
+
+.studio-bar-input input ~ span {
+  right: 0.75rem;
+  font-size: 0.9375rem;
+}
+
+.studio-bar-input :is(input, button) {
+  height: 3rem;
+}
+
+.studio-bar-input button {
+  padding-inline: 1rem;
+  font-size: 1.25rem;
+}
+
+/* The desk of the wide camera: the figures stand behind it, their names on its front. */
+[data-size='desk'] > ul > li {
+  --figure-width: max(
+    round(down, 100cqw / var(--figures-per-row) - 0.25rem, 32px),
+    min(100cqw / var(--figures-per-row) - 0.25rem, 32px)
+  );
+  padding-inline: 0;
+  gap: 0;
+}
+
+[data-size='desk'] .podium-figure {
+  margin-bottom: calc(var(--figure-width) * -0.4);
+}
+
+/* The names shrink with the number of players at the desk. */
+[data-size='desk'] :is([data-testid='nickname'], .free-seat-label) {
+  flex: none;
+  font-size: clamp(0.75rem, 100cqw / var(--text-per-row) * 0.22, var(--desk-name, 1.125rem));
+}
+
+[data-size='desk'] .podium-seat-front > :last-child {
+  flex-wrap: nowrap;
+}
+
+[data-size='desk'] .podium-seat-front {
+  z-index: 1;
+  height: 4.5rem;
+  flex: none;
+  padding: 0.25rem 2px 0;
+  border-top: 6px solid var(--team);
+  background-color: var(--team-plate);
+}
+
+[data-look='pixel'] [data-size='desk'] .podium-seat-front > [data-testid='nickname'] {
+  background-color: transparent;
+}
+
+[data-look='pixel'] [data-size='desk'] .podium-seat-front > [data-spotlit] {
+  background-color: var(--gold);
+}
+
+[data-look='pixel'] [data-size='desk'] .podium-desk {
+  --team-on-deep: var(--ring);
+  --team-number: var(--ring);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border: calc(var(--studio-pixel) * 3) solid var(--team-plate);
+  background-color: var(--display);
+  box-shadow: 0 8px 0 var(--desk-shadow);
+}
+
+[data-size='desk'] .podium-desk .podium-score {
+  --score-size: calc(var(--studio-pixel) * 18);
+  justify-content: flex-end;
+  margin-block: 0;
+  padding-right: 0;
+}
+
+[data-size='desk'] .podium-desk .title-band::before,
+[data-size='desk'] .podium-desk .title-band::after {
+  display: none;
+}
+
+/* The lobby in the studio (issue 213): the crest and the games of the evening on the wall. */
+.programme-wall {
+  flex-flow: row wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+}
+
+.programme-wall > .programme {
+  flex-basis: 100%;
+}
+
+.programme-crest {
+  font-size: 2.25rem;
+}
+
+.programme-corner {
+  margin-left: auto;
+}
+
+.programme {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+}
+
+.programme-title {
+  color: var(--gold);
+  font-size: 1.75rem;
+  letter-spacing: 0.1em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.programme-games {
+  display: grid;
+  min-height: 0;
+  align-content: start;
+  gap: 0.5rem 2rem;
+}
+
+.programme-game {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.programme-icon {
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+}
+
+.programme-name {
+  font-size: 1.375rem;
+  line-height: 1.1;
+}
+
+.programme-summary {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.15;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .programme-game {
+    animation: programme-line 200ms step-end calc(var(--line) * 140ms) backwards;
+  }
+
+  .free-seat .podium-figure {
+    animation: free-seat 2400ms steps(4, end) infinite alternate;
+  }
+
+  .podium-walk-in {
+    animation: podium-walk-in 900ms steps(9, end) backwards;
+    --from: -120%;
+  }
+
+  [data-team='BLUE'] .podium-walk-in {
+    --from: 120%;
+  }
+}
+
+@keyframes programme-line {
+  0% {
+    opacity: 0;
+  }
+}
+
+@keyframes free-seat {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes podium-walk-in {
+  0% {
+    translate: var(--from) 0;
+  }
+}
+
+/* Whoever walks in from the side does not widen the page. */
+[data-size='desk'] {
+  overflow-x: clip;
+}
+
+.free-seat rect {
+  fill: var(--team-plate);
+}
+
+[data-size='desk'] .podium-desk > :only-child {
+  margin-inline: auto;
+}
+
+.speaking-host {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.speaking-host-bubble {
+  position: relative;
+  border: 3px solid var(--gold);
+  background: var(--display);
+  padding: 0.25rem 0.75rem;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.own-studio-teams > .speaking-host {
+  grid-area: 1 / 2;
+  padding-inline: 0.75rem;
+}
+
+.own-studio-teams .speaking-host-figure {
+  width: 4rem;
+}
+
+/* Between two games (issue 216): each team on a platform that rises as high as its points. */
+.standings {
+  display: grid;
+  min-height: 0;
+  flex: 1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: auto minmax(14rem, 1fr);
+  gap: 0.75rem;
+}
+
+.standings-middle {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  grid-column: 1 / -1;
+  grid-row: 1;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.standings-wall,
+.ceremony-wall {
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  text-align: center;
+}
+
+:is(.standings-wall, .ceremony-wall) > .programme-corner {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--studio-pixel) * 4);
+  right: calc(var(--studio-pixel) * 4);
+}
+
+@media (width < theme(--breakpoint-md)) {
+  .standings-wall:has(> .programme-corner) {
+    padding-top: 3.5rem;
+  }
+}
+
+/* With or without a badge, the figures of both teams stand on one line (issue 208). */
+@media (width < theme(--breakpoint-lg)) {
+  :is(.platform, .ceremony-place) [data-size='tv'] .podium-seat-front {
+    min-height: 2.75rem;
+  }
+}
+
+.standings-game,
+.ceremony-winner {
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: 2rem;
+  line-height: 1.1;
+  letter-spacing: 0.05em;
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
+}
+
+.platform {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.platform > section {
+  flex: none;
+}
+
+/* Boards in the colour of the team between two rows of bulbs. */
+.platform-base {
+  flex: 0 1 calc(var(--rise) * 38%);
+  margin-inline: 3%;
+  border-inline: calc(var(--studio-pixel) * 2) dotted var(--gold);
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 calc(var(--studio-pixel) * 9),
+      var(--ink) calc(var(--studio-pixel) * 9) calc(var(--studio-pixel) * 10)
+    ),
+    var(--team-plate);
+}
+
+/* The end of the evening: the winners in the middle on a golden stage. */
+.ceremony {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.ceremony-crest {
+  display: none;
+}
+
+.ceremony-result {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.ceremony-place {
+  min-width: 0;
+}
+
+.ceremony-place[data-won='true'] {
+  order: -1;
+}
+
+.ceremony-wall {
+  order: -2;
+}
+
+.ceremony-stage {
+  height: 1.5rem;
+  border-top: calc(var(--studio-pixel) * 2) solid var(--gold);
+  background: color-mix(in srgb, var(--gold) 62%, black);
+}
+
+:is(.standings, .ceremony) .speaking-host {
+  display: none;
+}
+
+/* After a tie both teams share the width of a phone. */
+.ceremony:not([data-winner]) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: 1fr auto;
+}
+
+.ceremony:not([data-winner]) .ceremony-wall {
+  grid-column: 1 / -1;
+}
+
+.ceremony:not([data-winner]) .ceremony-place {
+  align-self: end;
+}
+
+@media (width >= theme(--breakpoint-md)) {
+  .standings {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .standings-middle {
+    grid-area: 1 / 2;
+  }
+
+  .platform {
+    grid-area: 1 / 1;
+  }
+
+  .platform[data-team='BLUE'] {
+    grid-area: 1 / 3;
+  }
+
+  .ceremony,
+  .ceremony:not([data-winner]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    column-gap: 2rem;
+  }
+
+  .ceremony .ceremony-place .podium-desk {
+    flex-wrap: nowrap;
+  }
+
+  .ceremony-wall {
+    flex-direction: row;
+    justify-content: space-evenly;
+    grid-area: 1 / 1 / auto / -1;
+  }
+
+  .ceremony-crest {
+    display: block;
+    height: min(11rem, 22vh);
+  }
+
+  .ceremony-place,
+  .ceremony .speaking-host {
+    align-self: end;
+    grid-row: 2;
+  }
+
+  .ceremony-place[data-team='RED'] {
+    grid-column: 1;
+  }
+
+  .ceremony-place[data-team='BLUE'] {
+    grid-column: 3;
+  }
+
+  .ceremony-place[data-won='true'],
+  .ceremony .speaking-host {
+    grid-column: 2;
+  }
+
+  .ceremony[data-winner='RED'] .speaking-host {
+    grid-column: 1;
+  }
+
+  .ceremony[data-winner='BLUE'] .speaking-host {
+    grid-column: 3;
+  }
+
+  .ceremony-stage {
+    height: max(2.5rem, 7vh);
+  }
+
+  /* The points of the winners stand larger than those of the other team. */
+  .ceremony .ceremony-place .podium-desk .podium-score {
+    --score-size: max(2.5rem, var(--studio-pixel) * 14);
+  }
+
+  .ceremony .ceremony-place[data-won='true'] .podium-desk .podium-score {
+    --score-size: max(3.5rem, var(--studio-pixel) * 24);
+  }
+
+  :is(.standings, .ceremony) .speaking-host {
+    display: flex;
+  }
+
+  :is(.standings, .ceremony) .speaking-host-figure {
+    width: max(4rem, var(--studio-pixel) * 32);
+  }
+
+  .standings-game,
+  .ceremony-winner {
+    font-size: clamp(2rem, 4vw, 5rem);
+  }
+}
+
+@media (width >= theme(--breakpoint-lg)) {
+  .spectator-view .ceremony-score {
+    font-size: clamp(1.5rem, 2.5vw, 3rem);
+  }
+
+  .spectator-view .ceremony-winner {
+    font-size: clamp(3rem, 6vw, 7rem);
+  }
+
+  .spectator-view :is(.standings, .ceremony) :is(.speaking-host-bubble, .studio-wall-round) {
+    font-size: max(1.25rem, var(--studio-pixel) * 8);
+  }
+
+  .spectator-view .ceremony {
+    --desk-name: calc(var(--studio-pixel) * 6.4);
+  }
+}
+
+/* The logo and the room code hang beside the wall and above the platforms. */
+@media (width >= 100rem) {
+  .spectator-view .platform {
+    padding-top: 5.5rem;
+  }
+
+  .spectator-view .ceremony-wall {
+    width: 66%;
+    margin-inline: auto;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .platform-base {
+    animation: platform-rise 1600ms steps(16, end) 300ms backwards;
+  }
+}
+
+@keyframes platform-rise {
+  from {
+    flex-basis: 0;
+  }
+}
+
+/* The QR code with the invitation link; its white margin belongs to the code. A code of a usual
+   address is 37 modules wide with its margin, so that on a plain screen widths of a multiple of
+   37px give every module the same whole number of pixels. */
+.invitation-qr-code {
+  width: 148px;
+  height: auto;
+  flex-shrink: 0;
+  aspect-ratio: 1;
+}
+
+.room-invitation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  border: 4px solid var(--gold);
+  background: var(--display);
+  padding: 0.5rem;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.room-invitation .invitation-qr-code {
+  width: 8rem;
+}
+
+.room-invitation dl {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  container-type: inline-size;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.room-invitation dt {
+  color: var(--wall-caption);
+  font-size: 0.875rem;
+}
+
+/* The code shrinks to the space beside the QR code. Its widest letters, five times W, take 3em in
+   the font of Pixel, where every letter is as wide, and 5.24em in the one of Trickfilm; a little
+   more is reserved, because the widths of letters are rounded differently from device to device. */
+.room-invitation-code {
+  color: var(--gold);
+  font-size: min(3rem, 100cqw / 3.1);
+  letter-spacing: 0.1em;
+}
+
+[data-look='animated'] .room-invitation-code {
+  font-size: min(3rem, 100cqw / 5.5);
+}
+
+.footer-bar .room-invitation {
+  border: 0;
+  background: none;
+  padding: 0;
+  text-align: left;
+}
+
+.footer-bar .room-invitation .invitation-qr-code {
+  width: 111px;
+}
+
+.footer-bar .room-invitation dl {
+  flex: none;
+  container-type: normal;
+  align-items: flex-start;
+}
+
+.footer-bar .room-invitation dt {
+  font-size: 0.8125rem;
+}
+
+.footer-bar .room-invitation dd {
+  font-size: 0.875rem;
+}
+
+.footer-bar .room-invitation .room-invitation-code {
+  font-size: 2rem;
+  line-height: 0.9;
+}
+
+@media (width >= theme(--breakpoint-md)) {
+  .own-lobby {
+    height: calc(100dvh - var(--footer-height, 0px));
+  }
+
+  .own-lobby .programme-wall {
+    min-height: 14rem;
+  }
+}
+
+/* From here on the crest stands beside the games, and more than five games in two columns. */
+@media (width >= theme(--breakpoint-md)) {
+  .programme-wall {
+    display: grid;
+    grid-template: minmax(0, 1fr) / auto minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .programme-crest {
+    margin-inline: 2rem;
+    font-size: clamp(3rem, 7vw, 6rem);
+  }
+
+  .programme-corner {
+    position: absolute;
+    top: calc(var(--studio-pixel) * 5);
+    right: calc(var(--studio-pixel) * 5);
+  }
+
+  .programme {
+    height: 100%;
+    grid-column: 2;
+    justify-content: center;
+  }
+
+  .programme-games {
+    overflow-y: auto;
+  }
+
+  .programme-games[data-columns='2'] {
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    grid-template-rows: repeat(var(--lines), auto);
+  }
+}
+
+/* The vote for the games of the evening (issue 231): a tile for every game on the wall, with a bar
+   that grows with its votes. */
+.vote-wall {
+  gap: 0.75rem;
+}
+
+.vote-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  padding-inline: 0.5rem;
+}
+
+.vote-rule {
+  color: var(--wall-caption);
+}
+
+.vote-corner {
+  margin-left: auto;
+}
+
+.programme-vote {
+  border-left: 0.25rem solid var(--gold);
+  padding-left: 0.75rem;
+}
+
+.vote-games {
+  display: grid;
+  min-height: 0;
+  flex: 1;
+  align-content: start;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  gap: 0.5rem;
+  padding: 0.25rem;
+}
+
+.vote-game {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  border: 3px solid var(--wall-frame);
+  background: var(--display);
+}
+
+.vote-game[data-leads] {
+  border-color: var(--wall-caption);
+}
+
+.vote-game[data-own] {
+  border-color: var(--gold);
+}
+
+.vote-choice {
+  display: flex;
+  min-width: 0;
+  min-height: 3.5rem;
+  flex: 1;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.375rem 0.625rem 0.625rem;
+  outline: none;
+}
+
+button.vote-choice:enabled {
+  cursor: pointer;
+}
+
+button.vote-choice:hover:enabled {
+  background: var(--wall-strip);
+}
+
+button:is(.vote-choice, .vote-back):focus-visible {
+  box-shadow: 0 0 0 3px var(--ring);
+}
+
+.vote-icon {
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+}
+
+.vote-name {
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.vote-facts {
+  color: var(--wall-caption);
+  font-size: 0.8125rem;
+  line-height: 1.2;
+}
+
+.vote-count {
+  color: var(--gold);
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.vote-back {
+  display: flex;
+  min-width: 3.25rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  background: var(--gold);
+  color: var(--ink);
+  font-size: 1.375rem;
+  line-height: 1;
+}
+
+.vote-bar {
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  pointer-events: none;
+  scale: var(--share) 1;
+  background: var(--gold);
+  transform-origin: left;
+}
+
+.vote-winners,
+.vote-secret {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-wrap: wrap;
+  align-content: center;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.vote-secret {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  text-align: center;
+}
+
+.vote-winner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.vote-winner-cover {
+  width: 6.5rem;
+}
+
+.vote-winners[data-count='many'] .vote-winner-cover {
+  width: 5.5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vote-bar {
+    transition: scale 300ms steps(6, end);
+  }
+
+  .vote-winner {
+    animation: flip-in 500ms ease-out calc(var(--line) * 350ms) backwards;
+  }
+}
+
+@media (width >= theme(--breakpoint-md)) {
+  .own-vote {
+    height: calc(100dvh - var(--footer-height, 0px));
+  }
+
+  .own-vote .vote-wall {
+    min-height: 16rem;
+  }
+
+  .own-vote .vote-games {
+    overflow-y: auto;
+  }
+
+  .own-vote .vote-winners {
+    overflow-y: auto;
+  }
+
+  .vote-winner-cover {
+    width: 8.5rem;
+  }
+}
+
+/* On a phone the time stays in view while the games scroll past. */
+@media (width < theme(--breakpoint-md)) {
+  .own-vote-time {
+    position: sticky;
+    z-index: 10;
+    bottom: var(--footer-height, 0px);
+  }
+
+  .own-vote .programme-title {
+    font-size: 1.5rem;
+  }
+
+  .own-vote .vote-rule {
+    order: 1;
+    flex-basis: 100%;
+  }
+}
+
+@media (width >= theme(--breakpoint-lg)) {
+  .studio-vote .programme-title {
+    font-size: calc(var(--studio-pixel) * 12.8);
+  }
+
+  .studio-vote .vote-rule {
+    font-size: max(1rem, var(--studio-pixel) * 6.4);
+  }
+
+  .studio-vote .vote-games {
+    align-content: stretch;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow: hidden;
+  }
+
+  .studio-vote .vote-choice {
+    min-height: 0;
+  }
+
+  .studio-vote[data-camera='close'] .vote-choice {
+    gap: 0.375rem;
+    padding-inline: 0.375rem;
+  }
+
+  .studio-lobby .programme-vote .programme-summary {
+    font-size: max(1rem, var(--studio-pixel) * 6.4);
+  }
+
+  .studio-vote .vote-name {
+    font-size: max(1rem, var(--studio-pixel) * 6.4);
+  }
+
+  .studio-vote .vote-count {
+    font-size: calc(var(--studio-pixel) * 12.8);
+  }
+
+  .studio-vote .vote-icon {
+    width: calc(var(--studio-pixel) * 8);
+    height: calc(var(--studio-pixel) * 8);
+  }
+
+  .studio-vote .vote-winner {
+    font-size: max(1rem, var(--studio-pixel) * 6.4);
+  }
+
+  .studio-vote .vote-winner-cover {
+    width: calc(var(--studio-pixel) * 44);
+  }
+
+  .studio-vote .vote-winners[data-count='few'] .vote-winner-cover {
+    width: calc(var(--studio-pixel) * 60);
+  }
+
+  .studio-vote .vote-winners[data-count='many'] .vote-winner-cover {
+    width: calc(var(--studio-pixel) * 34);
+  }
+}
+
+/* The sign with the invitation on the TV: how to join, the room code and the address. */
+.invitation-sign {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  container-type: inline-size;
+  border: var(--studio-pixel) solid var(--gold);
+  background: var(--display);
+  padding: 0.75rem;
+  text-align: center;
+}
+
+.invitation-sign .join-steps {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1.5rem;
+  font-size: max(0.875rem, var(--studio-pixel) * 4.8);
+}
+
+.invitation-sign .invitation-qr-code {
+  width: 185px;
+}
+
+.code-plates {
+  display: flex;
+  gap: 0.15em;
+  font-size: min(100cqw / 7.4, 5rem);
+}
+
+.invitation-address {
+  max-width: 100%;
+  font-size: min(100cqw / 15, 1.75rem);
+  overflow-wrap: anywhere;
+}
+
+/* Between a phone and the wide picture height is short: the QR code stands beside code and address. */
+@media (width >= theme(--breakpoint-md)) and (width < 100rem) {
+  .invitation-sign {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    justify-items: center;
+  }
+
+  .invitation-sign .join-steps {
+    grid-column: 1 / -1;
+  }
+
+  .invitation-sign .invitation-qr-code {
+    grid-row: span 2;
+  }
+
+  .invitation-sign .code-plates {
+    align-self: end;
+    font-size: min((100cqw - 185px - 0.75rem) / 7.4, 5rem);
+  }
+
+  .invitation-sign .invitation-address {
+    align-self: start;
+    font-size: min((100cqw - 185px - 0.75rem) / 15, 1.75rem);
+  }
+}
+
+.studio-lobby .programme-wall {
+  overflow: hidden;
+}
+
+.studio-lobby .programme-crest {
+  font-size: calc(var(--studio-pixel) * 26);
+}
+
+.studio-lobby :is(.programme-title, .programme-name, .programme-empty) {
+  font-size: max(1.125rem, var(--studio-pixel) * 9.6);
+}
+
+/* Two columns leave the names less room. */
+.studio-lobby .programme-wall:has([data-columns='2']) .programme-crest {
+  margin-inline: 0.5rem;
+  font-size: calc(var(--studio-pixel) * 16);
+}
+
+.studio-lobby .programme:has([data-columns='2']) :is(.programme-title, .programme-name) {
+  font-size: max(1.125rem, var(--studio-pixel) * 8);
+}
+
+.studio-lobby .programme-icon {
+  width: calc(var(--studio-pixel) * 12);
+  height: calc(var(--studio-pixel) * 12);
+}
+
+.studio-lobby [data-columns='2'] {
+  column-gap: 0.75rem;
+}
+
+.studio-lobby [data-columns='2'] .programme-icon {
+  width: calc(var(--studio-pixel) * 8);
+  height: calc(var(--studio-pixel) * 8);
+}
+
+@media (width >= theme(--breakpoint-lg)) and (width < 100rem) {
+  .studio-lobby .programme-crest {
+    display: none;
+  }
+
+  .studio-lobby .programme {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (width >= 100rem) {
+  .studio-lobby {
+    position: relative;
+  }
+
+  .studio-lobby[data-camera='wide'] .studio-middle {
+    position: static;
+    width: 56%;
+  }
+
+  .studio-lobby .invitation-sign {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 20%;
+  }
+
+  .invitation-sign .invitation-qr-code {
+    width: round(down, 75cqw, 37px);
+  }
+
+  .studio-lobby .join-steps {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .studio-host .speaking-host-figure {
+    width: calc(var(--studio-pixel) * 32);
+  }
+
+  .studio-host .speaking-host-bubble {
+    font-size: calc(var(--studio-pixel) * 6.4);
+  }
+
+  .studio-host > .speaking-host {
+    width: auto;
+  }
+}
+
+/* The other question games on the wall (issue 214). The broad wall is less high than the tall one,
+   so that the sizes of a round, which follow its shorter side, grow there. */
+@container round-view (min-aspect-ratio: 2/1) {
+  [data-testid='round-view'] > * {
+    --round-scale: 1.75;
+  }
+}
+
+/* The buzzer as the top of the own desk: broad and low, in the bar of a large screen as a button. */
+/* However long the question is, the buzzer stays in reach of the thumb. */
+.studio-buzzer {
+  position: sticky;
+  z-index: 2;
+  bottom: var(--footer-height, 0px);
+}
+
+[data-look='pixel'] .studio-buzzer .buzzer {
+  width: calc(100% - 12px);
+  height: 5.5rem;
+  margin: 6px 6px 16px;
+  font-size: 2.5rem;
+  letter-spacing: 0.12em;
+}
+
+/* The picture of the close camera needs the room more. */
+[data-look='pixel'] .own-studio-close ~ .studio-buzzer .buzzer {
+  height: 4.5rem;
+}
+
+[data-look='pixel'] .studio-bar-buzzer .buzzer {
+  width: 14rem;
+  height: 3rem;
+  font-size: 1.75rem;
+  box-shadow:
+    inset 4px 4px 0 color-mix(in srgb, var(--team) 50%, white),
+    inset -4px -6px 0 color-mix(in srgb, var(--team) 55%, black),
+    0 0 0 3px var(--ink);
+}
+
+@media (width >= theme(--breakpoint-md)) {
+  .studio-bar-suggestion {
+    width: 25rem;
+  }
+}
+
+.taboo-button {
+  height: 3.5rem;
+  font-size: 1.25rem;
+}
+
+@media (width >= theme(--breakpoint-md)) {
+  .taboo-button {
+    height: 3rem;
+  }
+}
+
+/* The break in the talk show corner (issue 222), above the page of the paused game. The picture
+   keeps its proportions, so that names and speech bubble stay with the figures drawn in it. */
+.break-scene {
+  --studio-pixel: max(2px, round(down, 100vw / 480, 1px));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden auto;
+  /* The floor of the studio goes on below the picture. */
+  background: color-mix(in srgb, var(--card) 80%, var(--display));
+}
+
+.break-set {
+  position: relative;
+  flex: none;
+  width: 100%;
+  container-type: inline-size;
+}
+
+.break-picture {
+  position: relative;
+  aspect-ratio: var(--view-width) / var(--view-height);
+}
+
+.break-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+.break-seats {
+  position: absolute;
+  inset: 0;
+}
+
+.break-seat-name {
+  position: absolute;
+  overflow: hidden;
+  padding-inline: 2px;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  translate: -50% 0;
+  font-size: 1.125rem;
+  line-height: 1.3;
+}
+
+.break-seat-name[data-highlighted] {
+  color: var(--gold);
+}
+
+.break-sign {
+  display: none;
+}
+
+.break-bubble {
+  position: relative;
+  margin: -3.5rem 1rem 0;
+  border: 4px solid var(--gold);
+  background: var(--display);
+  padding: 0.5rem 0.875rem;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.break-top {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+}
+
+.break-scores {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.break-scores .score-sign {
+  flex-direction: row;
+  justify-content: space-between;
+  padding: 0.25rem 0.75rem;
+}
+
+.break-scores .score-sign::before {
+  content: none;
+}
+
+.break-bottom {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1rem;
+  padding-top: 1rem;
+}
+
+.break-strip {
+  margin-inline: 1rem;
+  border: 4px solid var(--wall-wire);
+  background: var(--display);
+  padding: 0.75rem;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.break-strip-title {
+  color: var(--gold);
+  font-size: 2rem;
+  letter-spacing: 0.15em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.break-strip-game {
+  color: var(--muted-foreground);
+}
+
+@media (width < theme(--breakpoint-md)) {
+  .break-scene .break-bar {
+    border: 0;
+    background: none;
+    padding: 0 1rem 1rem;
+  }
+
+  .break-bar > section > button:first-of-type {
+    flex: 1 0 100%;
+    min-height: 4rem;
+    font-size: 1.75rem;
+  }
+}
+
+@media (width >= theme(--breakpoint-md)) {
+  .break-scene {
+    overflow: hidden;
+  }
+
+  /* On a very wide window the picture ends at the sides rather than below the host. */
+  .break-set {
+    width: min(100%, 100dvh * 1.9);
+    margin-inline: auto;
+  }
+
+  .break-seat-name {
+    font-size: max(1rem, 1.667cqw);
+  }
+
+  .break-sign {
+    position: absolute;
+    top: 5.5%;
+    left: 50%;
+    display: block;
+    border: 0.4cqw solid var(--gold);
+    background: var(--display);
+    padding: 0.3cqw 1.4cqw;
+    color: var(--gold);
+    font-size: 3.4cqw;
+    letter-spacing: 0.12em;
+    line-height: 1;
+    text-transform: uppercase;
+    translate: -50% 0;
+  }
+
+  /* To the right of the host, who stands at 29 % of the picture. */
+  .break-bubble {
+    position: absolute;
+    top: 60%;
+    left: 33.5%;
+    max-width: 62%;
+    margin: 0;
+    padding: 0.8cqw 1.4cqw;
+    font-size: max(1.25rem, 2.5cqw);
+    line-height: 1.1;
+  }
+
+  /* Above the heads while everyone walks past. */
+  .break-scene[data-walking] .break-bubble {
+    top: 34%;
+    left: 50%;
+    width: max-content;
+    translate: -50% 0;
+  }
+
+  .break-top {
+    padding: 1.5rem 2rem;
+  }
+
+  .break-scores {
+    grid-template-columns: repeat(2, minmax(0, 29%));
+    justify-content: space-between;
+  }
+
+  .break-bottom {
+    position: absolute;
+    inset: auto 0 0;
+    gap: 0.75rem;
+  }
+
+  .break-scene[data-screen='tv'] .break-bottom {
+    padding-bottom: 7rem;
+  }
+
+  .break-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 2rem;
+    margin-inline: 2rem;
+    padding: 0.375rem 1.25rem;
+    text-align: left;
+  }
+
+  .break-scene[data-screen='tv'] .break-strip {
+    font-size: max(1.25rem, 1.8vw);
+  }
+
+  .break-strip-game {
+    margin-left: auto;
+  }
+
+  .break-bar {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    border-top: 2px solid var(--border);
+    background: var(--card);
+    padding: 0.75rem 2rem;
+  }
+}
+
+/* The greeting on the sofas uses the picture of the break; its bubble stands beside the host. */
+.sofa-greeting {
+  position: absolute;
+  inset: 0;
+  align-items: center;
+  gap: 1rem;
+  /* Room for the button of the room admin. */
+  padding-bottom: 4.5rem;
+}
+
+.sofa-greeting-band {
+  padding-inline: 1rem;
+}
+
+.sofa-greeting-turn {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding-inline: 1rem;
+}
+
+@media (width >= theme(--breakpoint-md)) {
+  .sofa-greeting {
+    padding-bottom: 0;
+  }
+
+  .sofa-greeting .break-bubble {
+    left: auto;
+    max-width: 44%;
+  }
+
+  .sofa-greeting-band {
+    position: absolute;
+    bottom: 1.5rem;
+  }
+
+  .sofa-greeting-turn {
+    position: absolute;
+    top: 1.5rem;
+  }
+}
+
+/* An upright tablet has room below the picture, where nothing covers the studio. */
+@media (width >= theme(--breakpoint-md)) and (orientation: portrait) {
+  .sofa-greeting-band,
+  .sofa-greeting-turn {
+    position: static;
+  }
+}
+
+/* Trickfilm: the look of a 3D animated feature film. Everything is soft, round and lit: panels are
+   plump, glossy shapes with a bright rim on top and a deep, soft shadow below, colours are warm and
+   saturated, and the typefaces are round and friendly. Text stays light on deep surfaces, so every
+   view keeps its contrast. */
+@font-face {
+  font-family: 'Trickfilm Text';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 1000;
+  src: url('@fontsource-variable/nunito/files/nunito-latin-ext-wght-normal.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Trickfilm Text';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 1000;
+  src: url('@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Trickfilm Display';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url('@fontsource-variable/fredoka/files/fredoka-latin-ext-wght-normal.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Trickfilm Display';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url('@fontsource-variable/fredoka/files/fredoka-latin-wght-normal.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+[data-look='animated'] {
+  color-scheme: dark;
+  --cover-frame: #4d5bd6;
+  --cover-frame-light: #a9b6ff;
+  --cover-band: #15174a;
+  --cover-lettering: #ffc94a;
+  --cover-outline: #15174a;
+  --cover-mark: #fff8ec;
+  --cover-mark-plate: #ff5a5f;
+  --cover-empty: #23276a;
+  --background: #1b3a8a;
+  --foreground: #fff8ec;
+  --card: #262b78;
+  --card-foreground: #fff8ec;
+  --primary: #ffc94a;
+  --primary-foreground: #2a1608;
+  --secondary: #3447b5;
+  --secondary-foreground: #ffffff;
+  --muted: #1d2163;
+  --muted-foreground: #e6e4ff;
+  --destructive: #ffc1c3;
+  --border: #6f7ff0;
+  --input: #7d8cf5;
+  --ring: #ffffff;
+  --ink: #15174a;
+  --outline: #15174a;
+  --gold: #ffc94a;
+  --amber: #ff9f4a;
+  --bot: #8ff0bb;
+  --team-red: #ff5a5f;
+  --team-red-soft: #ffc1c3;
+  --team-red-deep: #6a1426;
+  --team-red-on-deep: #ffe3e4;
+  --team-red-number: #ffffff;
+  --team-red-edge: #ff8a8e;
+  --team-red-edge-top: #ffd0d2;
+  --team-red-plate: #d8344a;
+  --team-blue: #3fa9ff;
+  --team-blue-soft: #b8e0ff;
+  --team-blue-deep: #12336e;
+  --team-blue-on-deep: #e0f1ff;
+  --team-blue-number: #ffffff;
+  --team-blue-edge: #79c4ff;
+  --team-blue-edge-top: #cdeaff;
+  --team-blue-plate: #1f6fc8;
+  --team-glow-share: 45%;
+  --team-panel-drop: 0 14px 28px -8px rgb(10 8 50 / 0.55);
+  --font-display: 'Trickfilm Display', 'Trickfilm Text', ui-rounded, system-ui, sans-serif;
+  --font-sans: 'Trickfilm Text', ui-rounded, system-ui, sans-serif;
+  --font-arcade: 'Trickfilm Display', ui-rounded, system-ui, sans-serif;
+  --glass: rgb(21 23 74 / 0.82);
+  --frame-width: 2px;
+  --frame-top: #a9b6ff;
+  --frame-right: #4d5bd6;
+  --frame-bottom: #3a46b8;
+  --frame-left: #8494ff;
+  --frame-quiet-top: #9fb0ff;
+  --frame-quiet-side: #3c4cc2;
+  --frame-quiet-bottom: #2f3ca8;
+  --panel: #2a2f80;
+  --panel-quiet: #3447b5;
+  --panel-shadow: 0 18px 36px -12px rgb(10 8 50 / 0.6), 0 4px 10px rgb(10 8 50 / 0.3);
+  --drop-shadow: 0 8px 18px -6px rgb(10 8 50 / 0.55);
+  --glow: rgb(255 201 74 / 0.45);
+  --glow-soft: rgb(255 201 74 / 0.3);
+  --gloss-light: rgb(255 255 255 / 0.6);
+  --gloss-light-soft: rgb(255 255 255 / 0.28);
+  --gloss-faint: rgb(255 255 255 / 0.14);
+  --gloss-shade: rgb(10 8 50 / 0.35);
+  --gloss-gold-rim: #d98a1a;
+  --buzzer-rim: #9b1f33;
+  --spotlight: rgb(255 240 190 / 0.35);
+  --winner-light: rgb(255 214 120 / 0.45);
+  --winner-light-soft: rgb(255 214 120 / 0.15);
+  --show-number: #ffd56a;
+  --show-number-glow: 0 3px 0 #b8640f, 0 8px 18px rgb(10 8 50 / 0.5);
+  --show-number-stroke: 0 transparent;
+  --sticker-tilt: 0deg;
+  --figure-outline: #15174a;
+  --danger: #d8344a;
+  --danger-foreground: #ffffff;
+  --button-depth-danger: 0 6px 0 #6a1426;
+  --frame-danger-top: #ff8a8e;
+  --frame-danger-side: #6a1426;
+  --display: #11134a;
+  --desk-shadow: rgb(10 8 50 / 0.5);
+  --lamp: #4a4f9e;
+  --lamp-lit: #8ff0bb;
+  --wall: #1d2163;
+  --wall-row: rgb(10 8 50 / 0.25);
+  --wall-frame: #4d5bd6;
+  --wall-frame-lit: #a9b6ff;
+  --wall-glow: rgb(255 201 74 / 0.25);
+  --wall-caption: #e6e4ff;
+  --wall-wire: #3a46b8;
+  --wall-strip: #15174a;
+  --pad-red: #c42a40;
+  --pad-red-lit: #ff8a8e;
+  --pad-blue: #1f6fc8;
+  --pad-blue-lit: #9fd4ff;
+  --pad-green: #1f9a5a;
+  --pad-green-lit: #a6ffc8;
+  --pad-yellow: #c99400;
+  --pad-yellow-lit: #fff3a6;
+  --figure-light: drop-shadow(0 6px 6px rgb(10 8 50 / 0.45));
+  --figure-shadow: rgb(10 8 50 / 0.35);
+  --button-depth: 0 5px 0 #d98a1a;
+  --button-depth-quiet: 0 5px 0 #23287a;
+  --radius-md: 0.9rem;
+  --radius-lg: 1.4rem;
+  font-synthesis-weight: none;
+}
+
+/* The film runs before a sunny valley; text on its sky and hills sits on a soft pill of the deep
+   blue, as if the camera kept it in focus. */
+@layer components {
+  .animated-backdrop {
+    background-color: #1b3a8a;
+  }
+
+  .animated-valley {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* A soft veil, deepest at the top where most text stands, so the clouds and the sun stay a
+     backdrop behind the panels. */
+  .animated-backdrop::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgb(16 20 70 / 0.2),
+      rgb(16 20 70 / 0.08) 55%,
+      rgb(16 20 70 / 0)
+    );
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .animated-clouds-slow {
+      animation: animated-drift 70s ease-in-out infinite alternate;
+    }
+
+    .animated-clouds-fast {
+      animation: animated-drift 45s ease-in-out infinite alternate-reverse;
+    }
+
+    .animated-lights {
+      animation: animated-glimmer 4s ease-in-out infinite alternate;
+    }
+  }
+
+  @keyframes animated-drift {
+    from {
+      transform: translateX(-60px);
+    }
+    to {
+      transform: translateX(60px);
+    }
+  }
+
+  @keyframes animated-glimmer {
+    from {
+      opacity: 0.55;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+/* Fredoka kerns a digit and the capital after it into one another, even across a space
+   ("1 VON" reads "1VON"), so the film sets its letters without kerning. */
+[data-look='animated'] body {
+  font-weight: 600;
+  font-kerning: none;
+}
+
+[data-look='animated'] :is(h1, h2, h3, .font-display) {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* Panels are plump and glossy: a gradient body, a bright rim along the top edge, a soft inner light
+   and a deep, blurred shadow, all with big round corners. */
+/* Their light is all box-shadow, never a background image, so that every text keeps one measurable
+   background colour. */
+[data-look='animated'] :is(.panel, .panel-lit, .stage .bg-card) {
+  border-radius: 1.5rem;
+  background-color: var(--panel);
+  box-shadow:
+    inset 0 2px 0 rgb(255 255 255 / 0.35),
+    inset 0 1.75rem 2rem -1.5rem rgb(255 255 255 / 0.16),
+    inset 0 -1.5rem 2rem -1.5rem rgb(10 8 50 / 0.45),
+    var(--panel-shadow);
+}
+
+[data-look='animated'] .panel-lit {
+  border-color: #ffe08a #e0a43a #c98a24 #ffd56a;
+  box-shadow:
+    inset 0 2px 0 rgb(255 255 255 / 0.35),
+    inset 0 1.5rem 2rem -1.5rem rgb(255 255 255 / 0.22),
+    0 0 28px var(--glow),
+    0 30px 40px -16px var(--glow-soft),
+    var(--panel-shadow);
+}
+
+[data-look='animated'] .panel-quiet {
+  border-radius: 1.1rem;
+  box-shadow:
+    inset 0 2px 0 rgb(255 255 255 / 0.3),
+    inset 0 -1rem 1.25rem -1rem rgb(10 8 50 / 0.4),
+    var(--drop-shadow);
+}
+
+[data-look='animated'] .panel-team {
+  border-radius: 1.5rem;
+  box-shadow:
+    inset 0 2px 0 rgb(255 255 255 / 0.3),
+    inset 0 2.5rem 2.5rem -2rem color-mix(in srgb, var(--team) 45%, transparent),
+    0 0 1.5rem color-mix(in srgb, var(--team) var(--team-glow-share), transparent),
+    var(--team-panel-drop);
+}
+
+[data-look='animated'] [data-team='RED'] {
+  --team-plate: var(--team-red-plate);
+}
+
+[data-look='animated'] [data-team='BLUE'] {
+  --team-plate: var(--team-blue-plate);
+}
+
+/* Buttons are soft candy: rounded, with a glossy cap and a thick base below them. */
+[data-look='animated'] :is(button, [role='button'], a[data-slot='button']):not(.buzzer) {
+  border-radius: 9999px;
+}
+
+/* An outlined button on the valley gets a body of deep glass, so its text never stands on a cloud. */
+[data-look='animated'] .stage :is(button, a).bg-transparent {
+  background-color: var(--glass);
+}
+
+[data-look='animated'] [role='tab'] {
+  border-radius: 0.9rem;
+}
+
+[data-look='animated']
+  :is(input:not([type='checkbox'], [type='radio'], [type='range']), textarea, select) {
+  border-radius: 1rem;
+  background-color: rgb(10 8 50 / 0.35);
+  box-shadow: inset 0 3px 6px rgb(10 8 50 / 0.4);
+}
+
+[data-look='animated'] [role='dialog'] {
+  border-radius: 1.75rem;
+}
+
+[data-look='animated'] .buzzer {
+  font-family: var(--font-display);
+  font-weight: 700;
+  box-shadow:
+    inset 0 6px 0 rgb(255 255 255 / 0.55),
+    inset 0 2.5rem 2rem -1.5rem rgb(255 255 255 / 0.35),
+    inset 0 -2.5rem 2rem -1.5rem color-mix(in srgb, var(--team) 60%, black),
+    0 0 0 6px var(--outline),
+    0 0 0 10px var(--team),
+    0 12px 0 6px var(--outline),
+    0 0 32px var(--team);
+}
+
+/* Big numbers stand like letters of a film title: warm gold with a deeper gold edge beneath. */
+[data-look='animated'] .show-number {
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+[data-look='animated'] .slot-number {
+  border-radius: 9999px;
+  font-family: var(--font-display);
+}
+
+[data-look='animated'] .slot-points {
+  border-radius: 9999px;
+  font-family: var(--font-display);
+}
+
+[data-look='animated'] .status-bar {
+  border-radius: 9999px;
+  background-color: var(--panel);
+  box-shadow:
+    inset 0 2px 0 rgb(255 255 255 / 0.3),
+    var(--drop-shadow);
+}
+
+[data-look='animated'] [data-size='tv'] .podium-desk {
+  --team-on-deep: #ffffff;
+  --team-number: #ffffff;
+  border: 3px solid color-mix(in srgb, var(--team) 45%, white);
+  border-bottom-color: color-mix(in srgb, var(--team-plate) 60%, black);
+  border-radius: 2rem 2rem 1.25rem 1.25rem;
+  background-color: var(--team-plate);
+  box-shadow:
+    inset 0 3px 0 rgb(255 255 255 / 0.45),
+    inset 0 3rem 2.5rem -2rem rgb(255 255 255 / 0.3),
+    inset 0 -3rem 2.5rem -2rem color-mix(in srgb, var(--team-plate) 55%, black),
+    0 24px 40px -14px rgb(10 8 50 / 0.65);
+}
+
+[data-look='animated'] [data-spotlit] {
+  border-radius: 9999px;
+  padding-inline: 0.5em;
+  background-color: #ffc94a;
+  color: #2a1608;
+}
+
+[data-look='animated'] .broadcast-kicker {
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* The pill reaches a little above and below its letters, so its round ends never cut into them. */
+[data-look='animated'] .broadcast-kicker:is(*) {
+  display: inline-block;
+  padding: 0.25em 0.75em;
+  margin-block: -0.25em;
+}
+
+[data-look='animated'] .broadcast-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: #ffd56a;
+}
+
+[data-look='animated'] .broadcast-code {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.375rem 1.1rem;
+  border-radius: 9999px;
+  background-color: #ffc94a;
+  color: #2a1608;
+  box-shadow:
+    inset 0 2px 0 rgb(255 255 255 / 0.7),
+    inset 0 1rem 1rem -0.75rem rgb(255 255 255 / 0.45),
+    inset 0 -3px 0 #d98a1a,
+    var(--drop-shadow);
+}
+
+[data-look='animated'] .broadcast-code-label {
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+[data-look='animated'] .broadcast-code-value {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+[data-look='animated'] .join-step-number {
+  border-radius: 9999px;
+  background-color: #ffc94a;
+  color: #2a1608;
+}
+
+[data-look='animated'] .code-plate {
+  border-radius: 1rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  background-color: #fff8ec;
+  color: var(--ink);
+  box-shadow:
+    inset 0 -5px 0 #bdb6ea,
+    0 14px 24px -10px rgb(10 8 50 / 0.6);
+}
+
+/* Text that stands straight on the valley sits on a soft pill of deep blue. */
+[data-look='animated']
+  :is(.broadcast-kicker, .stage-caption, [data-testid='nickname']:not([data-spotlit])) {
+  width: fit-content;
+  padding-inline: 0.6em;
+  border-radius: 9999px;
+  background-color: var(--ink);
+}
+
+[data-look='animated'] .greeting-bubble {
+  border-radius: 1.5rem;
+}
+
+/* Text of a round on the phone stands on soft deep glass, so the valley shows only around it. */
+[data-look='animated'] :is(.match-round-line, .match-round > *) {
+  border-radius: 1rem;
+  background-color: var(--glass);
+  box-shadow: 0 0 0 4px var(--glass);
+}
+
+[data-look='animated'] .match-round > * {
+  padding-inline: 0.5rem;
+}
+
+/* Figures keep their pixels, but they stand in the soft light of the valley. */
+[data-look='animated'] .pixel-figure {
+  image-rendering: auto;
+}
+
+/* The round typefaces of Trickfilm reach further above and below their line than the arcade one, so
+   the big points of a score sign get a taller line and stay inside their sign. */
+@media (width >= theme(--breakpoint-lg)) {
+  [data-look='animated'] .score-sign-points {
+    line-height: 1.4;
+  }
 }

@@ -2,6 +2,7 @@ import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { randomAvatar } from '@/avatar/randomAvatar'
 import type { PauseView, TeamView } from '@/generated/messages'
+import { LookContext } from '@/looks/lookContext'
 import { RedCarpetIntro } from './RedCarpetIntro'
 
 const START = 1_000_000
@@ -46,6 +47,7 @@ const introPause: PauseView = {
   introEndsAt: START + 13_500,
   greetingStartsAt: null,
   greetings: [],
+  endsAt: null,
 }
 
 function at(millis: number) {
@@ -105,6 +107,50 @@ describe('the red carpet intro', () => {
   it('closes with the stage free once everyone is inside', () => {
     at(3_000 + 2 * 4_000 + 500)
     render(<RedCarpetIntro pause={introPause} teams={teams} serverClockOffset={0} />)
+
+    expect(screen.getByTestId('intro-title')).toHaveTextContent('BÜHNE FREI!')
+  })
+
+  it('draws the red carpet in pixels with crisp edges in Pixel', () => {
+    at(3_000 + 2_000)
+    render(<RedCarpetIntro pause={introPause} teams={teams} serverClockOffset={0} />)
+
+    const scene = screen.getByTestId('red-carpet-scene')
+    expect(scene).toHaveAttribute('shape-rendering', 'crispEdges')
+    expect(scene).not.toHaveAttribute('data-scene', 'soft')
+    expect(within(scene).getByTestId('arriving-star').querySelector('[data-soft]')).toBeNull()
+  })
+
+  it('draws the limousine, the red carpet, the palace and the arriving guest soft and round in Trickfilm, on the same time line', () => {
+    at(3_000 + 1_300)
+    render(
+      <LookContext value="animated">
+        <RedCarpetIntro pause={introPause} teams={teams} serverClockOffset={0} />
+      </LookContext>,
+    )
+
+    const intro = screen.getByTestId('red-carpet-intro')
+    expect(intro).toHaveAttribute('data-part', 'arrival')
+    const scene = within(intro).getByTestId('red-carpet-scene')
+    expect(scene).toHaveAttribute('data-scene', 'soft')
+    expect(scene).toHaveAttribute('shape-rendering', 'geometricPrecision')
+    expect(within(scene).getByTestId('limousine')).toBeInTheDocument()
+    expect(within(scene).getAllByTestId('photographer')).toHaveLength(4)
+    expect(scene.querySelector('[data-crest="soft"]')).not.toBeNull()
+    const star = within(scene).getByTestId('arriving-star')
+    expect(star).toHaveAttribute('data-nickname', 'Anna')
+    expect(star.querySelector('[data-soft="body"]')).not.toBeNull()
+    expect(within(scene).getByTestId('name-tag')).toHaveTextContent('Anna')
+    expect(within(scene).getByTestId('lower-third')).toHaveTextContent('Team Rot')
+  })
+
+  it('closes Trickfilm with the stage free as well', () => {
+    at(3_000 + 2 * 4_000 + 500)
+    render(
+      <LookContext value="animated">
+        <RedCarpetIntro pause={introPause} teams={teams} serverClockOffset={0} />
+      </LookContext>,
+    )
 
     expect(screen.getByTestId('intro-title')).toHaveTextContent('BÜHNE FREI!')
   })

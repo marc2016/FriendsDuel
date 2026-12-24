@@ -45,6 +45,7 @@ export const colourSequence: RoundTypeBlocks = {
   PhoneView: ColourSequencePhoneView,
   SpectatorView: ColourSequenceSpectatorView,
   ExampleClip,
+  taskPanel: { camera: 'close' },
   avatarCues,
   sounds,
 }

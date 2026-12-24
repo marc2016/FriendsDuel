@@ -280,6 +280,21 @@ describe('Stadt, Land, Fluss on the main screen', () => {
       .forEach((header) => expect(header).not.toHaveClass('tracking-wide'))
   })
 
+  it('writes the categories smaller on a wide wall with up to 4 players, so that a long one fits its low row', () => {
+    const { rerender } = renderTv(withPlayers(4, ['Gegenstand im Haushalt']))
+    screen
+      .getAllByRole('rowheader')
+      .forEach((header) =>
+        expect(header).toHaveClass('wide-wall:text-[0.8em]', 'wide-wall:leading-none'),
+      )
+
+    rerender(<wordRound.SpectatorView content={withPlayers(10, ['Gegenstand im Haushalt'])} />)
+
+    screen
+      .getAllByRole('rowheader')
+      .forEach((header) => expect(header).not.toHaveClass('wide-wall:text-[0.8em]'))
+  })
+
   it('hyphenates the headers of the table as German words', () => {
     renderTv(withPlayers(10, ['Sportart', 'Gegenstand im Haushalt']))
 
@@ -294,8 +309,21 @@ describe('Stadt, Land, Fluss on the main screen', () => {
   it('gives the category column more room than the likely answers', () => {
     renderTv(CHECKING_B)
 
-    expect(screen.getByRole('table', { name: 'Auflösung' }).style.gridTemplateColumns).toBe(
-      'minmax(0px, 1.8fr) repeat(4, minmax(0px, 1fr)) minmax(0px, 1.6fr)',
+    const { style } = screen.getByRole('table', { name: 'Auflösung' })
+    expect(style.getPropertyValue('--columns')).toBe(
+      'minmax(0, 1.8fr) repeat(4, minmax(0, 1fr)) minmax(0, 1.6fr)',
+    )
+  })
+
+  it('leaves out the likely answers on a narrow wall', () => {
+    renderTv(CHECKING_B)
+
+    const { style } = screen.getByRole('table', { name: 'Auflösung' })
+    expect(style.getPropertyValue('--narrow-columns')).toBe(
+      'minmax(0, 1.8fr) repeat(4, minmax(0, 1fr))',
+    )
+    expect(screen.getByRole('columnheader', { name: 'Auch möglich' })).toHaveClass(
+      'narrow-wall:hidden',
     )
   })
 

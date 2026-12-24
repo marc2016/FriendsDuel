@@ -57,9 +57,12 @@ function upcomingOn(page: Page) {
   return page.getByRole('region', { name: 'Als Nächstes' })
 }
 
-function acceptancesOn(page: Page) {
-  return upcomingOn(page).getByRole('list', { name: 'Zusagen' }).getByRole('listitem')
+function readyLampsOn(page: Page) {
+  return page.getByRole('img', { name: 'ist fertig' })
 }
+
+/** The lamps at the desks come with the announcement, after the standings of six seconds. */
+const AFTER_THE_STANDINGS = { timeout: 15_000 }
 
 function soundUnlockBandOf(page: Page) {
   return page.getByText('Ton an – einmal klicken oder tippen')
@@ -139,15 +142,16 @@ test('on a 1920 × 1080 screen the lobby, a test round and the result fit withou
   await ben.getByRole('button', { name: 'Buzzer' }).click()
   await expect(screen.getByRole('heading', { name: 'Blau gewinnt' })).toBeVisible()
   await expect(scoreboardOf(screen)).toHaveText(/Rot\s*0.*Blau\s*30/)
-  await expectAllInViewWithoutScrolling(screen, 'Punktestand', 'Ergebnis', 'Raum-Code')
+  await expectAllInViewWithoutScrolling(screen, 'Team Rot', 'Team Blau', 'Ergebnis', 'Raum-Code')
   await expect(screen.getByRole('region', { name: 'Ergebnis' })).not.toContainText('zuerst')
   await expect(figureIn(screen, 'Blau', 'Ben')).toHaveAttribute('data-mood', 'happy')
   await expect(figureIn(screen, 'Rot', 'Anna')).toHaveAttribute('data-mood', 'sad')
   const podiumOfRed = (await screen.getByRole('region', { name: 'Team Rot' }).boundingBox())!
   const podiumOfBlue = (await screen.getByRole('region', { name: 'Team Blau' }).boundingBox())!
   const result = (await screen.getByRole('region', { name: 'Ergebnis' }).boundingBox())!
-  expect(podiumOfRed.x + podiumOfRed.width).toBeLessThanOrEqual(result.x)
-  expect(result.x + result.width).toBeLessThanOrEqual(podiumOfBlue.x)
+  // The winners stand in the middle below the wall, the other team on its own side.
+  expect(podiumOfRed.x + podiumOfRed.width).toBeLessThanOrEqual(podiumOfBlue.x)
+  expect(result.y + result.height).toBeLessThanOrEqual(podiumOfBlue.y)
   // Confetti falls over the text for four seconds after the result.
   await expect(screen.getByTestId('confetti')).toBeHidden({ timeout: 6_000 })
   await expectTextContrastOfAtLeast4_5(screen)
@@ -216,7 +220,14 @@ test('with twelve players, eight of them in team red, a 1920 × 1080 television 
     const box = (await shownByTheFrame.boundingBox())!
     expect(overlap(box, podiumOfRed) || overlap(box, podiumOfBlue)).toBe(false)
   }
-  expect(await screen.getByTestId('round-view').locator('> *').boundingBox()).toEqual(roundView)
+  // The view fills the area and reaches beyond it by its own margin of 2cqmin on the left and right,
+  // so that its panels end in line with the bar below (issue 208).
+  const view = (await screen.getByTestId('round-view').locator('> *').boundingBox())!
+  const margin = 0.02 * Math.min(roundView.width, roundView.height)
+  expect(view.y).toBeCloseTo(roundView.y, 0)
+  expect(view.height).toBeCloseTo(roundView.height, 0)
+  expect(view.x).toBeCloseTo(roundView.x - margin, 0)
+  expect(view.width).toBeCloseTo(roundView.width + 2 * margin, 0)
 })
 
 type SeenRoomView = { type: string; phase: string; match: { round: object } }
@@ -331,6 +342,8 @@ test('the hint of a score correction on a 1920 × 1080 television sits at the to
 test('two screens follow an evening of two phones, and a screen that lost its connection is back on the current state by itself', async ({
   browser,
 }) => {
+  // The standings between the two games add six seconds to the evening.
+  test.slow()
   const anna = await phone(browser)
   const ben = await phone(browser)
   const screen = await (await device(browser, TELEVISION)).newPage()
@@ -363,7 +376,7 @@ test('two screens follow an evening of two phones, and a screen that lost its co
     await expect(scoreboardOf(page)).toHaveText(/Rot\s*0.*Blau\s*30/)
   }
   await anna.getByRole('button', { name: 'Annehmen' }).click()
-  await expect(acceptancesOn(screen)).toHaveText(['Anna bereit', 'Ben ausstehend'])
+  await expect(readyLampsOn(screen)).toHaveCount(1, AFTER_THE_STANDINGS)
   await ben.getByRole('button', { name: 'Annehmen' }).click()
   for (const page of [screen, secondScreen]) {
     await expect(page.getByText('Runde 2 von 2', { exact: true })).toBeVisible()
@@ -738,7 +751,8 @@ async function expectTeamPlatesUnderTheFigures(
     const desk = podium.getByTestId('podium-desk')
     await expect(desk).toHaveCSS('background-color', TEAM_PLATES[team])
     await expect(desk).toContainText(team)
-    await expect(desk).toContainText(`${points[team]}`)
+    // During a round seen from close by the score hangs on a sign above the team.
+    await expect(screen.getByRole('group', { name: `${team} ${points[team]}` })).toBeVisible()
     const deskTop = (await desk.boundingBox())!.y
     for (const figure of await podium.getByRole('img').all()) {
       const { y, height } = (await figure.boundingBox())!
@@ -747,9 +761,11 @@ async function expectTeamPlatesUnderTheFigures(
   }
 }
 
-test('the television stands a plate in the team colour with team name and score under the figures of each team in a round and the result, and in the pause the scores on plates in front of the talk show corner', async ({
+test('the television stands a plate in the team colour with team name and score under the figures of each team in a round and the result, and in the pause at the desks below the next game', async ({
   browser,
 }) => {
+  // The standings between the two games add six seconds to the evening.
+  test.slow()
   const anna = await phone(browser)
   const ben = await phone(browser)
   const screen = await (await device(browser, TELEVISION)).newPage()
@@ -766,18 +782,20 @@ test('the television stands a plate in the team colour with team name and score 
 
   await ben.getByRole('button', { name: 'Buzzer' }).click()
   await expect(screen.getByRole('region', { name: 'Als Nächstes' })).toBeVisible()
-  // In the pause the figures sit in the talk show corner of the studio; the scores stand on plates.
+  // Below the card of the next game the teams stand at their desks, their scores on the front.
   for (const [team, points] of [
     ['Rot', 0],
     ['Blau', 30],
   ] as const) {
-    const plate = screen
-      .getByTestId('score-plate')
-      .and(screen.getByRole('region', { name: `Team ${team}` }))
-    await expect(plate).toContainText(team)
-    await expect(plate.getByTestId('team-points')).toHaveText(`${points}`)
+    const desk = screen.getByRole('region', { name: `Team ${team}`, exact: true })
+    await expect(desk.getByTestId('podium-score')).toContainText(`${points}`)
+    await expect(desk.getByTestId('done-lamp')).toHaveAttribute(
+      'data-done',
+      'false',
+      AFTER_THE_STANDINGS,
+    )
   }
-  await expect(screen.getByTestId('look-backdrop')).toHaveAttribute('data-shot', 'talk')
+  await expect(screen.getByTestId('look-backdrop')).toHaveAttribute('data-shot', 'game')
 
   await anna.getByRole('button', { name: 'Nächste Runde starten' }).click()
   await expect(screen.getByText('Runde 2 von 2', { exact: true })).toBeVisible()
@@ -814,7 +832,7 @@ test('the television lets the name of Anna, who stands at the front of the surve
 
 const GOLD = 'rgb(255, 210, 63)'
 
-test('the head bar of a 1920 × 1080 television shows in its middle the second of five rounds and below it the survey board, and on its right the room code on a gold plate', async ({
+test('the wall of a 1920 × 1080 television shows the second of five rounds and in its middle the survey board, and beside the wall the room code on a gold plate', async ({
   browser,
 }) => {
   test.setTimeout(90_000)
@@ -837,16 +855,15 @@ test('the head bar of a 1920 × 1080 television shows in its middle the second o
   await roundStartBandPlayed({ number: 2, count: 5 }, { Fernseher: screen })
 
   const bar = screen.getByTestId('broadcast-bar')
-  const round = bar.getByText('Runde 2 von 5', { exact: true })
-  const roundType = bar.getByText('Umfragebrett', { exact: true })
+  const head = screen.getByTestId('round-head')
+  const round = head.getByText('Runde 2 von 5', { exact: true })
+  const roundType = head.getByText('Umfragebrett', { exact: true })
   await expect(round).toBeVisible()
   await expect(roundType).toBeVisible()
   const roundBox = (await round.boundingBox())!
   const roundTypeBox = (await roundType.boundingBox())!
-  expect(roundTypeBox.y).toBeGreaterThanOrEqual(roundBox.y + roundBox.height)
-  for (const centred of [roundBox, roundTypeBox]) {
-    expect(Math.abs(centred.x + centred.width / 2 - 960)).toBeLessThanOrEqual(40)
-  }
+  expect(roundBox.x + roundBox.width).toBeLessThanOrEqual(roundTypeBox.x)
+  expect(Math.abs(roundTypeBox.x + roundTypeBox.width / 2 - 960)).toBeLessThanOrEqual(40)
   const plate = bar.getByRole('region', { name: 'Raum-Code' })
   await expect(plate).toContainText(code)
   const codeBox = (await plate.boundingBox())!
@@ -870,15 +887,24 @@ test('the head bar of a 1920 × 1080 television with twelve players, eight of th
   await roundStartBandPlayed({ number: 1, count: 1 }, { Fernseher: screen })
 
   const bar = screen.getByTestId('broadcast-bar')
-  await expect(bar.getByText('Runde 1 von 1', { exact: true })).toBeVisible()
-  const barBox = (await bar.boundingBox())!
+  await expect(
+    screen.getByTestId('round-head').getByText('Runde 1 von 1', { exact: true }),
+  ).toBeVisible()
+  // The logo and the room code hang beside the wall; the space between them is free.
+  const pieces = [
+    bar.getByRole('img', { name: 'FriendsDuel' }),
+    bar.getByRole('region', { name: 'Raum-Code' }),
+  ]
   const covered = [
     ...(await scoreboardOf(screen).getByRole('img').all()),
     ...(await screen.getByTestId('podium-desk').all()),
     screen.getByTestId('round-view'),
   ]
-  for (const piece of covered) {
-    expect(overlap(barBox, (await piece.boundingBox())!)).toBe(false)
+  for (const piece of pieces) {
+    const box = (await piece.boundingBox())!
+    for (const other of covered) {
+      expect(overlap(box, (await other.boundingBox())!)).toBe(false)
+    }
   }
   await expectAllInViewWithoutScrolling(screen, 'Team Rot', 'Team Blau', 'Runde', 'Raum-Code')
 })
@@ -904,8 +930,8 @@ test('the lobby on a 1920 × 1080 television stands each character of the room c
   const steps = invitation.getByRole('list', { name: 'So geht’s' })
   await expect(steps.getByRole('listitem')).toHaveText([
     /Handy zücken$/,
-    /Seite öffnen$/,
-    /Code eingeben$/,
+    /QR-Code scannen$/,
+    /Team wählen$/,
   ])
   const stepsBox = (await steps.boundingBox())!
   const plateBoxes = []
@@ -963,7 +989,7 @@ test('before round 1 the players accept the card of the first game, the televisi
   await anna.getByRole('button', { name: 'Annehmen' }).click()
   await expect(anna.getByRole('status')).toHaveText('Angenommen. Wir warten auf die anderen.')
   await expect(anna.getByRole('button', { name: 'Annehmen' })).toHaveCount(0)
-  await expect(acceptancesOn(screen)).toHaveText(['Anna bereit', 'Ben ausstehend'])
+  await expect(readyLampsOn(screen)).toHaveCount(1)
   const bandPlayed = roundStartBandPlayed(
     { number: 1, count: 1 },
     { Anna: anna, Ben: ben, Fernseher: screen },

@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import { AdminBar, type InterventionControls } from '@/components/AdminBar'
+import { FooterBar, FooterInvitation } from '@/components/FooterBar'
 import { AnswerField } from '@/components/AnswerField'
 import { Buzzer } from '@/components/Buzzer'
 import { HowOftenItCounts } from '@/components/HowOftenItCounts'
@@ -11,15 +12,24 @@ import { RoundStartBand } from '@/components/RoundStartBand'
 import { Scoreboard } from '@/components/Scoreboard'
 import { RoomSettingsMenu, type SettingsControls } from '@/components/settings/RoomSettingsMenu'
 import { Stage } from '@/components/Stage'
+import { StudioBackdrop } from '@/looks/studioRoom/StudioBackdrop'
+import { TaskPanelMain } from '@/components/TaskPanelMain'
 import { LitPanel } from '@/components/LitPanel'
 import { TeamPodium } from '@/components/stage/TeamPodium'
 import { useRoundStarted } from '@/connection/entrances'
+import { ControlsSlot } from '@/components/InBar'
 import { NO_CONNECTION } from '@/connection/socket'
 import type { RoomView, RoundAction } from '@/generated/messages'
 import { spotlitIn, whoIsAtTurn } from '@/lib/atTurn'
 import { cn } from '@/lib/utils'
 import { ownTeamIn, viewerIn } from '@/lib/viewer'
-import { DEFAULT_ANSWER_FIELD, ROUND_TYPE_BLOCKS, type Act } from '@/rounds/roundTypes'
+import {
+  DEFAULT_ANSWER_FIELD,
+  nameOfRoundType,
+  ROUND_TYPE_BLOCKS,
+  type Act,
+} from '@/rounds/roundTypes'
+import { useWideScreen } from '@/lib/useWideScreen'
 
 type MatchPageProps = {
   room: RoomView
@@ -45,9 +55,11 @@ export function MatchPage({
   const match = room.match!
   const round = match.round!
   const roundStarted = useRoundStarted()
+  const wide = useWideScreen()
   const ownTeam = ownTeamIn(room)
   const viewerIsAdmin = viewerIn(room).admin
   const mayAnswer = round.allowedActions.includes('ANSWER')
+  const [controlsSlot, setControlsSlot] = useState<HTMLElement | null>(null)
   const [sender, setSender] = useState<Sender>()
   const placeOfProblem = placeOf(sender, problem, round.allowedActions, viewerIsAdmin)
   const problemAt = (place: Place) => (placeOfProblem === place ? problem : undefined)
@@ -56,6 +68,11 @@ export function MatchPage({
     setSender({ roundView: action })
     onAct(action, input)
   }
+  const actInBar: Act = (action, input) => {
+    setSender({ roundView: action, inBar: true })
+    onAct(action, input)
+  }
+  const sentFromBar = typeof sender === 'object' && sender.inBar === true
   const buzz = () => {
     setSender('buzzer')
     onBuzz()
@@ -67,43 +84,153 @@ export function MatchPage({
   const controlsSending = <T extends Controls>(controls: T) =>
     reportingSends(controls, () => setSender('controls'))
   const answerField = ROUND_TYPE_BLOCKS[round.roundType]?.answerField ?? DEFAULT_ANSWER_FIELD
+  const taskPanel = ROUND_TYPE_BLOCKS[round.roundType]?.taskPanel
   const ownBuzzer = ROUND_TYPE_BLOCKS[round.roundType]?.ownBuzzer ?? false
   const atTurn = match.pause ? null : whoIsAtTurn(room)
-  const timeRuns = round.timeLimitStart !== null && round.deadline !== null
+  const timer = round.timeLimitStart !== null && round.deadline !== null && (
+    <RemainingTime
+      timeLimitStart={round.timeLimitStart}
+      deadline={round.deadline}
+      serverClockOffset={serverClockOffset}
+      pausedAt={match.pause?.since}
+      strip={taskPanel !== undefined}
+    />
+  )
+
+  const pauseNotice = match.pause && (
+    <PauseNotice
+      pause={match.pause}
+      teams={room.teams}
+      onMoveOn={viewerIsAdmin ? interventions.onResume : undefined}
+    />
+  )
+  const mayBuzz = round.allowedActions.includes('BUZZ') && !ownBuzzer
+  const taskBuzzer = taskPanel && mayBuzz && (
+    <section aria-label="Eingabe" className={wide ? 'studio-bar-buzzer' : 'studio-buzzer'}>
+      <Buzzer team={ownTeam.id} onBuzz={buzz} />
+    </section>
+  )
+  const taskField = taskPanel && mayAnswer && (
+    <section
+      aria-label="Eingabe"
+      className={wide ? 'studio-bar-input' : undefined}
+      data-beside-buttons={viewerIsAdmin || undefined}
+    >
+      <AnswerField
+        {...answerField}
+        view={round}
+        onSubmit={answer}
+        problem={problemAt('answerField')}
+        unit={taskPanel.unit?.(round.content)}
+        large
+      />
+    </section>
+  )
+  const ownControls = taskPanel?.camera === 'close' && (
+    <section
+      ref={setControlsSlot}
+      aria-label="Steuerung"
+      className={wide ? 'studio-bar-controls' : 'studio-controls'}
+      data-beside-buttons={viewerIsAdmin || undefined}
+    />
+  )
+  const taskInput = (taskBuzzer || taskField || ownControls) && (
+    <>
+      {taskBuzzer || taskField}
+      {ownControls}
+    </>
+  )
+  const Choices = wide ? taskPanel?.Choices : undefined
+  const choices = Choices && (
+    <Choices
+      content={round.content}
+      allowedActions={round.allowedActions}
+      act={actInBar}
+      problem={sentFromBar ? problemAt('roundView') : undefined}
+    />
+  )
+  const adminBar = viewerIsAdmin && (
+    <AdminBar room={room} controls={controlsSending(interventions)} problem={problemAt('controls')}>
+      <RoomSettingsMenu
+        room={room}
+        controls={controlsSending(settingsControls)}
+        problem={problemAt('controls')}
+      />
+    </AdminBar>
+  )
+  const footer = (
+    <FooterBar
+      start={
+        (wide && taskInput) || choices || adminBar ? (
+          <>
+            {wide && taskInput}
+            {choices}
+            {adminBar}
+          </>
+        ) : undefined
+      }
+      end={<FooterInvitation code={room.code} />}
+    />
+  )
+
+  if (taskPanel) {
+    return (
+      <Stage backdrop={<StudioBackdrop room={room} calm />}>
+        <TaskPanelMain
+          room={room}
+          taskPanel={taskPanel}
+          pauseNotice={pauseNotice}
+          problem={platformProblem}
+          timer={timer}
+          atTurn={atTurn}
+          spotlit={taskPanel.finished ? undefined : spotlitIn(room)}
+          input={!wide && taskInput}
+        >
+          <ControlsSlot value={controlsSlot}>
+            <RoundPhoneView
+              round={round}
+              act={actInRoundView}
+              problem={sentFromBar ? undefined : problemAt('roundView')}
+              serverClockOffset={serverClockOffset}
+              teams={room.teams}
+            />
+          </ControlsSlot>
+        </TaskPanelMain>
+        {footer}
+      </Stage>
+    )
+  }
 
   return (
     <Stage>
       {/* From md on, every screen but a phone: the game on the left, score, turn, input and own team on the
-          right, so that a whole round fits without scrolling (#98). */}
-      <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-4 px-4 py-4 md:grid md:min-h-0 md:max-w-7xl md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:content-start md:gap-x-12 md:gap-y-3 md:px-8 md:py-4">
+          right, so that a whole round fits without scrolling (#98). The own team stands at the
+          bottom of the window in every game, whatever is above it (issue 208). */}
+      <main className="mx-auto flex min-h-[calc(100dvh-var(--footer-height,0px))] w-full max-w-md flex-col gap-4 px-4 py-4 md:grid md:max-w-7xl md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:grid-rows-[auto_auto_auto_auto_1fr] md:gap-x-12 md:gap-y-3 md:px-8 md:py-4">
         <LitPanel className="match-scores p-3 md:col-start-2 md:row-start-1">
           <Scoreboard scores={match.scores} />
         </LitPanel>
         <p className="match-round-line flex items-center justify-between text-sm text-muted-foreground md:col-start-1 md:row-start-1">
           <span
-            className={cn(
-              'font-display text-xl tracking-wide text-gold uppercase',
-              roundStarted && 'motion-safe:animate-pop',
-            )}
+            className={cn('flex flex-col leading-tight', roundStarted && 'motion-safe:animate-pop')}
           >
-            Runde {round.number} von {round.count}
+            <span className="font-display text-2xl tracking-wide text-gold uppercase md:text-3xl">
+              {nameOfRoundType(room.roundTypes, round.roundType)}
+            </span>
+            <span className="font-display text-sm tracking-wide uppercase">
+              Runde {round.number} von {round.count}
+            </span>
           </span>
           <HowOftenItCounts multiplier={round.multiplier} />
           {accountField}
         </p>
         {match.pause && (
-          <div className="match-pause md:col-start-1 md:row-start-2">
-            <PauseNotice
-              pause={match.pause}
-              teams={room.teams}
-              onMoveOn={viewerIsAdmin ? interventions.onResume : undefined}
-            />
-          </div>
+          <div className="match-pause md:col-start-1 md:row-start-2">{pauseNotice}</div>
         )}
         <section
           aria-label="Runde"
           className={cn(
-            'match-round flex flex-1 flex-col justify-center md:col-start-1 md:row-span-5 md:justify-start',
+            'match-round flex flex-1 flex-col justify-center md:col-start-1 md:row-end-6 md:justify-start',
             match.pause ? 'md:row-start-3' : 'md:row-start-2',
           )}
         >
@@ -114,17 +241,10 @@ export function MatchPage({
             serverClockOffset={serverClockOffset}
           />
         </section>
-        {(atTurn || timeRuns) && (
+        {(atTurn || timer) && (
           <div className="match-turn flex flex-col gap-2 rounded-lg border bg-card px-4 py-2 md:col-start-2 md:row-start-2">
             {atTurn && <p className="wrap-anywhere">{atTurn}</p>}
-            {round.timeLimitStart !== null && round.deadline !== null && (
-              <RemainingTime
-                timeLimitStart={round.timeLimitStart}
-                deadline={round.deadline}
-                serverClockOffset={serverClockOffset}
-                pausedAt={match.pause?.since}
-              />
-            )}
+            {timer}
           </div>
         )}
         {platformProblem && (
@@ -132,17 +252,15 @@ export function MatchPage({
             <Problem>{platformProblem}</Problem>
           </div>
         )}
-        <div className="match-team relative md:col-start-2 md:row-start-5">
+        <div className="match-team relative md:sticky md:bottom-[calc(var(--footer-height,0px)+1rem)] md:col-start-2 md:row-start-5 md:self-end">
           <RoundStartBand />
-          <TeamPodium team={ownTeam} size="compact" spotlit={spotlitIn(room)} />
+          <TeamPodium team={ownTeam} size={wide ? 'match' : 'compact'} spotlit={spotlitIn(room)} />
         </div>
         <section
           aria-label="Eingabe"
           className="match-input mt-auto flex justify-center pb-2 md:col-start-2 md:row-start-3 md:mt-0"
         >
-          {round.allowedActions.includes('BUZZ') && !ownBuzzer && (
-            <Buzzer team={ownTeam.id} onBuzz={buzz} />
-          )}
+          {mayBuzz && <Buzzer team={ownTeam.id} onBuzz={buzz} />}
           {mayAnswer && (
             <AnswerField
               {...answerField}
@@ -153,25 +271,12 @@ export function MatchPage({
           )}
         </section>
       </main>
-      {viewerIsAdmin && (
-        <div className="mx-auto flex w-full max-w-md flex-col gap-3 px-4 pb-6 md:max-w-7xl md:flex-row md:items-center md:px-8 md:pb-4">
-          <AdminBar
-            room={room}
-            controls={controlsSending(interventions)}
-            problem={problemAt('controls')}
-          />
-          <RoomSettingsMenu
-            room={room}
-            controls={controlsSending(settingsControls)}
-            problem={problemAt('controls')}
-          />
-        </div>
-      )}
+      {footer}
     </Stage>
   )
 }
 
-type Sender = { roundView: RoundAction } | 'buzzer' | 'answerField' | 'controls'
+type Sender = { roundView: RoundAction; inBar?: boolean } | 'buzzer' | 'answerField' | 'controls'
 type Place = 'roundView' | 'answerField' | 'controls' | 'platform'
 type Controls = Record<string, (...args: never[]) => void>
 

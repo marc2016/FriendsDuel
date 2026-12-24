@@ -9,7 +9,7 @@ import type { RoomView } from '@/generated/messages'
 import { LookOfTheScreen } from '@/looks/LookOfTheScreen'
 import type { LookId } from '@/looks/looks'
 import { installFakeAudioContext, namesOf } from '@/test/FakeAudioContext'
-import { ANY_AVATAR } from '@/test/rooms'
+import { ADMIN_CHOOSES, ANY_AVATAR } from '@/test/rooms'
 import { SpectatorPage, SpectatorWaitingPage } from './SpectatorPage'
 
 const lobbySeenByAScreen: RoomView = {
@@ -22,6 +22,8 @@ const lobbySeenByAScreen: RoomView = {
   order: 'FIXED' as const,
   preview: 'SHOWN' as const,
   advance: 'AUTOMATIC' as const,
+  choice: ADMIN_CHOOSES,
+  vote: null,
   playlist: [],
   roundTypes: [
     {
@@ -215,11 +217,10 @@ describe('SpectatorPage', () => {
     expect(playersIn('Blau')).toEqual(['Ben'])
   })
 
-  it('stands in the lobby the joined players on the podiums of their teams around a framed panel with the room code and the address to join', () => {
+  it('stands in the lobby the joined players on the podiums of their teams and a sign with the room code and the address to join', () => {
     render(<SpectatorPage room={lobbySeenByAScreen} serverClockOffset={0} />)
 
     const invitation = screen.getByRole('region', { name: 'Einladung' })
-    expect(invitation.closest('[data-testid="lit-panel"]')).toHaveClass('panel-lit')
     expect(invitation).toHaveTextContent('K7PQM')
     expect(invitation).toHaveTextContent('http://localhost:3000/r/K7PQM')
     for (const team of ['Rot', 'Blau']) {
@@ -227,6 +228,42 @@ describe('SpectatorPage', () => {
       expect(within(podium).getByTestId('podium-desk')).toHaveTextContent(team)
     }
     expect(screen.queryByRole('region', { name: 'Punktestand' })).toBeNull()
+  })
+
+  it('shows in the lobby the games of the evening on the wall, without their settings', () => {
+    render(
+      <SpectatorPage
+        room={{
+          ...lobbySeenByAScreen,
+          playlist: [
+            { roundType: 'tabooRound', settings: null, multiplier: 1, hidden: false },
+            { roundType: null, settings: null, multiplier: 3, hidden: true },
+          ],
+        }}
+        serverClockOffset={0}
+      />,
+    )
+
+    const games = within(
+      within(screen.getByTestId('studio-wall')).getByRole('region', { name: 'Playlist' }),
+    ).getAllByRole('listitem')
+    expect(games).toHaveLength(2)
+    expect(games[0]).not.toHaveTextContent('×1')
+    expect(games[1]).toHaveTextContent('2. Verdecktes Spiel×3')
+  })
+
+  it('tells in the lobby how many games follow when they do not all fit the wall', () => {
+    const game = { roundType: 'tabooRound', settings: null, multiplier: 1, hidden: false }
+    render(
+      <SpectatorPage
+        room={{ ...lobbySeenByAScreen, playlist: Array.from({ length: 15 }, () => game) }}
+        serverClockOffset={0}
+      />,
+    )
+
+    const games = within(screen.getByRole('region', { name: 'Playlist' })).getAllByRole('listitem')
+    expect(games).toHaveLength(12)
+    expect(games[11]).toHaveTextContent('… und 4 weitere')
   })
 
   it('shows in the lobby the figure of every player named after the player', () => {
@@ -279,10 +316,10 @@ describe('SpectatorPage', () => {
       'Anna',
       'Cleo',
     ])
-    expect(red.getByRole('group', { name: 'Rot 10' })).toHaveTextContent('10')
+    expect(screen.getByRole('group', { name: 'Rot 10' })).toHaveTextContent('10')
     const blue = within(screen.getByRole('region', { name: 'Team Blau' }))
     expect(blue.getByRole('img', { name: 'Ben' })).toBeInTheDocument()
-    expect(blue.getByRole('group', { name: 'Blau 0' })).toHaveTextContent('0')
+    expect(screen.getByRole('group', { name: 'Blau 0' })).toHaveTextContent('0')
     const roundView = screen.getByTestId('round-view')
     expect(roundView).toBe(screen.getByRole('region', { name: 'Runde' }))
     expect(roundView).toHaveTextContent('Wer buzzert zuerst?')
@@ -335,6 +372,7 @@ describe('SpectatorPage', () => {
       introEndsAt: null,
       greetingStartsAt: null,
       greetings: [],
+      endsAt: null,
     }
     const { rerender } = render(<SpectatorPage room={marcAtTurn} serverClockOffset={0} />)
 
@@ -405,6 +443,7 @@ describe('SpectatorPage', () => {
       introEndsAt: null,
       greetingStartsAt: null,
       greetings: [],
+      endsAt: null,
     }
     for (const room of [roundSeenByAScreen, roundBreakSeenByAScreen]) {
       const { unmount } = render(
@@ -437,6 +476,7 @@ describe('SpectatorPage', () => {
               introEndsAt: null,
               greetingStartsAt: null,
               greetings: [],
+              endsAt: null,
             },
           },
         }}
@@ -474,7 +514,7 @@ describe('SpectatorPage', () => {
     expect(screen.getByRole('timer', { name: 'Restzeit' })).toBeInTheDocument()
   })
 
-  it('lets the band announcing the round lie between the head bar with the round and the round view, never over the round view', () => {
+  it('lets the band announcing the round lie over the head of the wall, never over the round view', () => {
     render(
       <ShowMomentsContext
         value={[{ id: 1, moment: { type: 'roundStarted', number: 2, count: 2 } }]}
@@ -485,13 +525,39 @@ describe('SpectatorPage', () => {
 
     const head = screen.getByTestId('round-head')
     expect(within(head).getByTestId('round-start-band')).toBeInTheDocument()
-    expect(within(head).queryByText('Runde 2 von 2')).toBeNull()
-    expect(
-      within(screen.getByTestId('broadcast-bar')).getByText('Runde 2 von 2'),
-    ).toBeInTheDocument()
+    expect(within(head).getByText('Runde 2 von 2')).toBeInTheDocument()
     expect(head.compareDocumentPosition(screen.getByTestId('round-view'))).toBe(
       Node.DOCUMENT_POSITION_FOLLOWING,
     )
+  })
+
+  it('stands the teams on platforms as high as their points right after a game, then announces the next one', () => {
+    const { rerender } = render(
+      <SpectatorPage room={roundBreakSeenByAScreen} serverClockOffset={0} standings />,
+    )
+
+    const platforms = screen.getAllByTestId('platform')
+    expect(platforms.map((platform) => platform.style.getPropertyValue('--rise'))).toEqual([
+      '1',
+      '0',
+    ])
+    expect(screen.getByRole('region', { name: 'Als Nächstes' })).toHaveTextContent('Testrunde')
+    expect(screen.queryByRole('list', { name: 'So geht’s' })).toBeNull()
+
+    rerender(<SpectatorPage room={roundBreakSeenByAScreen} serverClockOffset={0} />)
+    expect(screen.queryByTestId('platform')).toBeNull()
+    expect(screen.getByRole('list', { name: 'So geht’s' })).toBeInTheDocument()
+  })
+
+  it('shows on the standings that the wheel picks the next game', () => {
+    const open = {
+      ...roundBreakSeenByAScreen,
+      match: { ...roundBreakSeenByAScreen.match!, upcoming: null },
+    }
+    render(<SpectatorPage room={open} serverClockOffset={0} standings />)
+
+    expect(screen.getAllByRole('region', { name: 'Als Nächstes' })).toHaveLength(1)
+    expect(screen.getByText('Das Glücksrad entscheidet')).toBeInTheDocument()
   })
 
   it('shows the result of the evening with the winner and the final score, without leftovers of the last round', () => {
@@ -631,7 +697,7 @@ function renderLobbyOfH9X4KIn(look: LookId) {
 }
 
 describe('SpectatorPage lobby', () => {
-  it('stands every character of the room code H9X4K on a plate of its own below the steps to join and above the address, and gives screen readers the code as one word', () => {
+  it('stands every character of the room code H9X4K on a plate of its own below the steps to join and above the address, with the QR code between steps and plates, and gives screen readers the code as one word', () => {
     const invitation = renderLobbyOfH9X4KIn('pixel')
 
     const plates = within(invitation).getAllByTestId('code-plate')
@@ -643,11 +709,16 @@ describe('SpectatorPage lobby', () => {
     const steps = within(within(invitation).getByRole('list', { name: 'So geht’s' }))
       .getAllByRole('listitem')
       .map((step) => step.textContent)
-    expect(steps).toEqual(['1Handy zücken', '2Seite öffnen', '3Code eingeben'])
+    expect(steps).toEqual(['1Handy zücken', '2QR-Code scannen', '3Team wählen'])
     const address = within(invitation).getByText('http://localhost:3000/r/H9X4K')
     expect(within(invitation).getByRole('list').compareDocumentPosition(plates[0])).toBe(
       Node.DOCUMENT_POSITION_FOLLOWING,
     )
+    const qrCode = within(invitation).getByRole('img', { name: 'QR-Code mit dem Einladungslink' })
+    expect(within(invitation).getByRole('list').compareDocumentPosition(qrCode)).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING,
+    )
+    expect(qrCode.compareDocumentPosition(plates[0])).toBe(Node.DOCUMENT_POSITION_FOLLOWING)
     expect(plates[4].compareDocumentPosition(address)).toBe(Node.DOCUMENT_POSITION_FOLLOWING)
   })
 })
@@ -942,7 +1013,15 @@ const breakBeforeTheEstimationDuelAsRound2Of5: RoomView = {
 }
 
 describe('SpectatorPage announcement card', () => {
+  afterEach(() => vi.unstubAllGlobals())
+
   it('shows the card of the estimation duel as round 2 of 5 with its example, how it goes and its settings, the host announcing it, and no button to accept', () => {
+    // The host has his place between the desks of a television; a small screen has none.
+    vi.stubGlobal('matchMedia', () => ({
+      matches: true,
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    }))
     render(<SpectatorPage room={breakBeforeTheEstimationDuelAsRound2Of5} serverClockOffset={0} />)
 
     const card = screen.getByRole('region', { name: 'Als Nächstes' })

@@ -1,4 +1,4 @@
-import { isLogarithmic, placeOnAxis } from './numberLineLayout'
+import { fitsOnTheWall, isLogarithmic, placeOnAxis } from './numberLineLayout'
 
 describe('placeOnAxis', () => {
   it('places numbers linearly between the margins when they span less than a factor of 100', () => {
@@ -56,5 +56,15 @@ describe('placeOnAxis', () => {
   it('does not count only zeros or negative numbers as logarithmic', () => {
     expect(isLogarithmic([0, 0])).toBe(false)
     expect(isLogarithmic([-5, 0])).toBe(false)
+  })
+})
+
+describe('fitsOnTheWall', () => {
+  it('holds for estimates that stand apart in two lanes', () => {
+    expect(fitsOnTheWall([90, 150, 220, 290, 360, 430, 570])).toBe(true)
+  })
+
+  it('does not hold for many estimates close to each other', () => {
+    expect(fitsOnTheWall([14_125, 150, 220, 290, 360, 430, 500])).toBe(false)
   })
 })

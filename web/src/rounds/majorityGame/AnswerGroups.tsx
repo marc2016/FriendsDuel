@@ -14,9 +14,9 @@ export function AnswerGroups({ reveal, ownAnswer, onTap, problem }: AnswerGroups
   return (
     <>
       {onTap && reveal.selectedGroup !== null && (
-        <p className="font-semibold">Tippe die Gruppe an, die dazugehört.</p>
+        <p className="text-center">Tippe die Gruppe an, die dazugehört.</p>
       )}
-      <ol aria-label="Antwortgruppen" className="flex flex-col gap-[0.5em]">
+      <ol aria-label="Antwortgruppen" className="grid gap-[0.5em] md:grid-cols-2">
         {reveal.groups.map((group) => {
           const own = group.members.some((member) => member.typed === ownAnswer)
           const selected = onTap !== undefined && group.number === reveal.selectedGroup
@@ -62,7 +62,9 @@ export function AnswerGroups({ reveal, ownAnswer, onTap, problem }: AnswerGroups
         })}
       </ol>
       {problem && <Problem>{problem}</Problem>}
-      <p className="font-semibold">Punkte dieser Frage: {pointsOfBothTeams(reveal.points)}</p>
+      <p className="text-center text-lg text-gold">
+        Punkte dieser Frage: {pointsOfBothTeams(reveal.points)}
+      </p>
     </>
   )
 }

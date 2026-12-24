@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { InBar } from '@/components/InBar'
 import { Problem } from '@/components/Problem'
 import { Button } from '@/components/ui/button'
 import type {
@@ -8,6 +9,7 @@ import type {
 } from '@/generated/messages'
 import { TEAM_COLOURS } from '@/lib/teamColours'
 import { cn } from '@/lib/utils'
+import { fieldSize } from '@/rounds/fieldSize'
 import type { PhoneViewProps } from '@/rounds/roundTypes'
 import { Breakthroughs } from '@/rounds/towerDefense/Breakthroughs'
 import { FieldGrid } from '@/rounds/towerDefense/FieldGrid'
@@ -61,11 +63,12 @@ export function TowerDefensePhoneView({ content, allowedActions, act, problem }:
   const others = view.fields.filter((field) => field.id !== own.id && field.id !== opponent?.id)
 
   return (
-    // On a large screen the field grows with the width; its height keeps it to a page without
-    // scrolling (#98).
-    <div className="flex flex-col gap-3 md:mx-auto md:w-full md:max-w-[75vh]">
+    <div className="flex flex-col gap-3">
       <Breakthroughs view={view} className="text-[1.6em]" />
-      <div className="flex items-start gap-2">
+      <div
+        className="studio-field flex items-start gap-2"
+        style={fieldSize((own.width * 1.5) / own.rows, others.length > 0 ? 11 : 3)}
+      >
         <div className={cn('min-w-0 flex-[2] rounded-md p-1', TEAM_COLOURS[own.team].glass)}>
           <FieldGrid
             field={own}
@@ -121,64 +124,68 @@ export function TowerDefensePhoneView({ content, allowedActions, act, problem }:
       ) : (
         <>
           <PlanLine plan={plan} preview={preview} placeFree={placeFree} price={price} />
-          <div className="grid grid-cols-3 gap-2">
-            {(['CANNON', 'BARRIER'] as const).map((kind) => (
+          <InBar>
+            <div className="grid w-full grid-cols-3 gap-2 md:flex md:w-auto">
+              {(['CANNON', 'BARRIER'] as const).map((kind) => (
+                <Button
+                  key={kind}
+                  variant={plan?.kind === kind ? 'default' : 'secondary'}
+                  aria-pressed={plan?.kind === kind}
+                  disabled={!canMove || own.coins < price(kind)}
+                  className="flex h-auto flex-col gap-1 py-2 md:h-12 md:flex-row md:px-3 md:py-1"
+                  onClick={() =>
+                    setPlan(plan?.kind === kind ? null : { kind, place: plan?.place ?? null })
+                  }
+                >
+                  {kind === 'CANNON' ? (
+                    <CannonIcon team={own.team} className="size-8" />
+                  ) : (
+                    <BarrierIcon className="size-8" />
+                  )}
+                  <span>{KIND_NAMES[kind]}</span>
+                  <span className="text-[0.85em]">{price(kind)}</span>
+                </Button>
+              ))}
               <Button
-                key={kind}
-                variant={plan?.kind === kind ? 'default' : 'secondary'}
-                aria-pressed={plan?.kind === kind}
-                disabled={!canMove || own.coins < price(kind)}
-                className="flex h-auto flex-col gap-1 py-2"
-                onClick={() =>
-                  setPlan(plan?.kind === kind ? null : { kind, place: plan?.place ?? null })
-                }
+                variant="secondary"
+                disabled={!canSend}
+                className="data-[planning]:md:hidden flex h-auto flex-col gap-1 py-2 md:h-12 md:flex-row md:px-3 md:py-1"
+                data-planning={plan ? '' : undefined}
+                onClick={() => act('SUGGEST', { text: 'monster' })}
               >
-                {kind === 'CANNON' ? (
-                  <CannonIcon team={own.team} className="size-8" />
-                ) : (
-                  <BarrierIcon className="size-8" />
-                )}
-                <span>{KIND_NAMES[kind]}</span>
-                <span className="text-[0.85em]">{price(kind)}</span>
-              </Button>
-            ))}
-            <Button
-              variant="secondary"
-              disabled={!canSend}
-              className="flex h-auto flex-col gap-1 py-2"
-              onClick={() => act('SUGGEST', { text: 'monster' })}
-            >
-              <MonsterIcon colour={me.colour} className="size-8" />
-              <span>Monster</span>
-              <span className="text-[0.85em]">{view.rules.monster}</span>
-            </Button>
-          </div>
-          {plan && (
-            <div className="grid grid-cols-[1fr_2fr] gap-2">
-              <Button variant="secondary" onClick={() => setPlan(null)}>
-                Abbrechen
-              </Button>
-              <Button
-                disabled={
-                  !canMove ||
-                  plan.place === null ||
-                  !placeFree ||
-                  preview?.way == null ||
-                  own.coins < price(plan.kind)
-                }
-                onClick={() => {
-                  if (plan.place === null) return
-                  act('SUGGEST', {
-                    text: plan.kind === 'CANNON' ? 'cannon' : 'barrier',
-                    choice: plan.place,
-                  })
-                  setPlan(null)
-                }}
-              >
-                Bauen · {price(plan.kind)}
+                <MonsterIcon colour={me.colour} className="size-8" />
+                <span>Monster</span>
+                <span className="text-[0.85em]">{view.rules.monster}</span>
               </Button>
             </div>
-          )}
+            {plan && (
+              <div className="grid w-full grid-cols-3 gap-2 md:flex md:w-auto">
+                <Button variant="secondary" onClick={() => setPlan(null)}>
+                  Abbrechen
+                </Button>
+                <Button
+                  className="col-span-2"
+                  disabled={
+                    !canMove ||
+                    plan.place === null ||
+                    !placeFree ||
+                    preview?.way == null ||
+                    own.coins < price(plan.kind)
+                  }
+                  onClick={() => {
+                    if (plan.place === null) return
+                    act('SUGGEST', {
+                      text: plan.kind === 'CANNON' ? 'cannon' : 'barrier',
+                      choice: plan.place,
+                    })
+                    setPlan(null)
+                  }}
+                >
+                  Bauen · {price(plan.kind)}
+                </Button>
+              </div>
+            )}
+          </InBar>
           {problem && <Problem>{problem}</Problem>}
         </>
       )}

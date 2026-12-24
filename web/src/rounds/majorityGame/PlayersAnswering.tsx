@@ -8,7 +8,7 @@ export function PlayersAnswering({ view }: { view: MajorityGameView }) {
   return (
     <ul
       aria-label="Spieler"
-      className="flex flex-wrap content-center justify-center gap-[2cqmin] font-display text-[4cqmin] tracking-wide uppercase"
+      className="flex flex-wrap content-center justify-center gap-[2cqmin] font-display text-[4cqmin] tracking-wide uppercase wide-wall:sr-only"
     >
       {view.players.map(({ nickname, team }) => {
         const popping = answered?.effect.player === nickname

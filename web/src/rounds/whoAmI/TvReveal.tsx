@@ -4,8 +4,12 @@ import { cn } from '@/lib/utils'
 import { roundPointsText } from '@/rounds/whoAmI/roundPointsText'
 import { useLatestEffectOf } from '@/rounds/whoAmI/whoAmIEffects'
 
+// The broad wall has more room across than down.
+const MOST_TERMS_IN_ONE_COLUMN = 4
+
 export function TvReveal({ reveal }: { reveal: WhoAmIReveal }) {
   const revealed = useLatestEffectOf('revealed')
+  const many = reveal.terms.length > MOST_TERMS_IN_ONE_COLUMN
   return (
     <>
       <ul
@@ -13,6 +17,7 @@ export function TvReveal({ reveal }: { reveal: WhoAmIReveal }) {
         aria-label="Auflösung"
         className={cn(
           'flex min-h-0 w-full flex-col gap-[1cqmin]',
+          many && 'wide-wall:grid wide-wall:grid-cols-2 wide-wall:gap-x-[2cqmin]',
           revealed && 'motion-safe:animate-pop',
         )}
       >
@@ -20,7 +25,7 @@ export function TvReveal({ reveal }: { reveal: WhoAmIReveal }) {
           <li
             key={player}
             data-team={team}
-            className="panel grid grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)_auto] items-baseline gap-x-[2cqmin] rounded-[1.6cqmin] px-[2.4cqmin] py-[1cqmin]"
+            className="panel grid grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)_auto] items-baseline gap-x-[2cqmin] rounded-[1.6cqmin] px-[2.4cqmin] py-[1cqmin] wide-wall:py-[0.6cqmin]"
           >
             <span
               className={cn(
@@ -30,7 +35,14 @@ export function TvReveal({ reveal }: { reveal: WhoAmIReveal }) {
             >
               {player}
             </span>
-            <span className="font-display text-round-answer wrap-anywhere text-gold">{term}</span>
+            <span
+              className={cn(
+                'font-display text-round-answer wrap-anywhere text-gold',
+                many && 'wide-wall:text-round-tile',
+              )}
+            >
+              {term}
+            </span>
             <span className="show-number text-round-tile">{points} Punkte</span>
           </li>
         ))}

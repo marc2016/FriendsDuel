@@ -1,4 +1,6 @@
 import { cn } from '@/lib/utils'
+import { useLook } from '@/looks/lookContext'
+import { SoftCrest } from '@/components/crest/SoftCrest'
 import {
   CREST_GRID_WIDTH,
   crestHeight,
@@ -80,8 +82,17 @@ type LogoProps = {
   className?: string
 }
 
-// The crest of FriendsDuel in pixels: every cell is a whole rect on the grid, nothing is round.
+// The crest of FriendsDuel. In Pixel every cell is a whole rect on the grid, nothing is round;
+// Trickfilm draws the same crest smooth and lit.
 export function Logo({ shape = 'full', className }: LogoProps) {
+  const soft = useLook() === 'animated'
+  if (soft) {
+    return <SoftCrest shape={shape} className={className} />
+  }
+  return <PixelCrest shape={shape} className={className} />
+}
+
+function PixelCrest({ shape = 'full', className }: LogoProps) {
   const { shadow, parts } = DRAWINGS[shape]
   let star = 0
   return (

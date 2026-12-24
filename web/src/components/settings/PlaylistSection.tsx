@@ -5,7 +5,13 @@ import { GameCover } from '@/components/GameCover'
 import { EntryLabel } from '@/components/Playlist'
 import { Button } from '@/components/ui/button'
 import { NativeSelect } from '@/components/ui/native-select'
-import type { EveningOrder, EveningPreview, RoomView, RoundTypeView } from '@/generated/messages'
+import type {
+  EveningOrder,
+  EveningPreview,
+  GameChoice,
+  RoomView,
+  RoundTypeView,
+} from '@/generated/messages'
 import { cn } from '@/lib/utils'
 import {
   ORDER_EXPLANATIONS,
@@ -14,6 +20,8 @@ import {
   PREVIEW_LABELS,
 } from '@/rounds/evening'
 import { ROUND_TYPE_BLOCKS, type RoundSettings } from '@/rounds/roundTypes'
+import { Choice } from './Choice'
+import { GameChoiceSettings } from './GameChoiceSettings'
 
 export type PlaylistControls = {
   /** Without a position, the entry is appended. */
@@ -24,6 +32,7 @@ export type PlaylistControls = {
   onSetPlaylistEntrySettings: (position: number, settings: RoundSettings) => void
   onSetEveningOrder: (order: EveningOrder) => void
   onSetEveningPreview: (preview: EveningPreview) => void
+  onSetGameChoice: (choice: GameChoice) => void
 }
 
 type PlaylistSectionProps = {
@@ -53,6 +62,11 @@ export function PlaylistSection({ room, controls, onEditEntry }: PlaylistSection
       {!editable && (
         <p className="text-sm text-muted-foreground">Die Playlist steht während des Abends fest.</p>
       )}
+      <GameChoiceSettings
+        room={room}
+        editable={editable}
+        onSetGameChoice={controls.onSetGameChoice}
+      />
       <EveningSettings room={room} controls={controls} editable={editable} />
       <div className="grid gap-4 md:grid-cols-2">
         {/* On a large screen the evening stays in view while the library scrolls past. */}
@@ -92,7 +106,7 @@ type EveningSettingsProps = {
 
 function EveningSettings({ room, controls, editable }: EveningSettingsProps) {
   return (
-    <div className="grid gap-3 sm:grid-cols-2">
+    <div className="grid gap-4 md:grid-cols-2">
       <Choice
         legend="Reihenfolge"
         name="evening-order"
@@ -112,50 +126,6 @@ function EveningSettings({ room, controls, editable }: EveningSettingsProps) {
         onChange={controls.onSetEveningPreview}
       />
     </div>
-  )
-}
-
-type ChoiceProps<T extends string> = {
-  legend: string
-  name: string
-  value: T
-  labels: Record<T, string>
-  explanations: Record<T, string>
-  disabled: boolean
-  onChange: (value: T) => void
-}
-
-function Choice<T extends string>({
-  legend,
-  name,
-  value,
-  labels,
-  explanations,
-  disabled,
-  onChange,
-}: ChoiceProps<T>) {
-  const options = Object.keys(labels) as T[]
-  return (
-    <fieldset className="flex flex-col gap-2 rounded-lg border bg-card p-3 text-card-foreground">
-      <legend className="px-1 font-semibold">{legend}</legend>
-      {options.map((option) => (
-        <label key={option} className="flex items-start gap-2">
-          <input
-            type="radio"
-            name={name}
-            value={option}
-            checked={value === option}
-            disabled={disabled}
-            onChange={() => onChange(option)}
-            className="mt-1 size-4 accent-(--primary)"
-          />
-          <span className="flex flex-col">
-            <span className="font-medium">{labels[option]}</span>
-            <span className="text-sm text-muted-foreground">{explanations[option]}</span>
-          </span>
-        </label>
-      ))}
-    </fieldset>
   )
 }
 
@@ -215,9 +185,11 @@ function EveningLineUp({ room, controls, editable, onEditEntry }: EveningLineUpP
     >
       {entries.length === 0 && (
         <p className="p-2 text-sm text-muted-foreground">
-          {editable
-            ? 'Noch keine Runden. Füge Spiele aus der Bibliothek hinzu oder zieh sie hierher.'
-            : 'Noch keine Runden.'}
+          {editable && room.choice.chooser === 'PLAYERS'
+            ? 'Alle Spiele kommen aus der Abstimmung. Was du hier einträgst, ist gesetzt und kommt zuerst.'
+            : editable
+              ? 'Noch keine Runden. Füge Spiele aus der Bibliothek hinzu oder zieh sie hierher.'
+              : 'Noch keine Runden.'}
         </p>
       )}
       <ol className="flex flex-col gap-2">
@@ -334,7 +306,7 @@ type GameLibraryProps = {
 
 function GameLibrary({ roundTypes, onAdd }: GameLibraryProps) {
   return (
-    <div role="group" aria-label="Spiele" className="grid gap-2 md:grid-cols-2">
+    <div role="group" aria-label="Spiele" className="grid grid-cols-1 gap-2">
       {roundTypes.map((roundType) => (
         <div
           key={roundType.id}

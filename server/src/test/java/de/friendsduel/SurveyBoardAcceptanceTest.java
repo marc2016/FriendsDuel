@@ -7,6 +7,7 @@ import java.time.Duration;
 import java.util.Comparator;
 import java.util.List;
 import java.util.function.Predicate;
+import java.util.regex.Pattern;
 import java.util.stream.IntStream;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -579,13 +580,18 @@ class SurveyBoardAcceptanceTest {
 
   private static void assertNothingHiddenIn(
       List<String> received, JsonNode current, JsonNode later) {
-    String everything = String.join("\n", received);
+    // The questions are drawn at random, and an answer can be the name of a team, such as "Blau".
+    String everything =
+        String.join("\n", received).replaceAll("\"(name|nickname|player)\":\"[^\"]*\"", "");
     assertThat(everything).doesNotContain(later.get("question").asString());
     List<JsonNode> answers = sortedAnswers(current);
+    // An answer can also be the name of a field, such as "admin", so only values count.
     for (int position = 1; position <= answers.size(); position++) {
       if (position != 2) {
         assertThat(everything)
-            .doesNotContain("\"" + answers.get(position - 1).get("text").asString() + "\"");
+            .doesNotContainPattern(
+                Pattern.quote("\"" + answers.get(position - 1).get("text").asString() + "\"")
+                    + "(?!:)");
       }
     }
     for (String message : received) {

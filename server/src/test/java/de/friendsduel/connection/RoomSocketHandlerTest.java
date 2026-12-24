@@ -31,6 +31,7 @@ import de.friendsduel.stats.Evenings;
 import java.io.IOException;
 import java.net.InetSocketAddress;
 import java.time.Clock;
+import java.time.Duration;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.CountDownLatch;
@@ -97,6 +98,7 @@ class RoomSocketHandlerTest {
           accountSessions,
           mock(Evenings.class),
           false,
+          Duration.ZERO,
           ShowAdvance.AUTOMATIC);
 
   @Test
@@ -551,6 +553,7 @@ class RoomSocketHandlerTest {
         mock(AccountSessions.class),
         mock(Evenings.class),
         false,
+        Duration.ZERO,
         ShowAdvance.AUTOMATIC);
   }
 

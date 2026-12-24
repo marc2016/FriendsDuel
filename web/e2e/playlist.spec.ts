@@ -47,9 +47,7 @@ test('the room admin puts the playlist together in the settings menu and every c
   await closeSettings(anna)
   for (const page of [anna, ben]) {
     await expect(playlistOf(page).getByRole('listitem')).toHaveText([/Testrunde.*10 Punkte.*×3/])
-    await expect(
-      playlistOf(page).locator('[data-cover="card"][data-round-type="testRound"]'),
-    ).toBeVisible()
+    await expect(playlistOf(page).getByText('1. Testrunde')).toBeVisible()
     await expect(playlistOf(page).getByRole('button')).toHaveCount(0)
     await expect(playlistOf(page).getByRole('combobox')).toHaveCount(0)
   }

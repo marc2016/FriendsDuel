@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { Problem } from '@/components/Problem'
 import { Button } from '@/components/ui/button'
 import type { RoomView } from '@/generated/messages'
@@ -12,20 +13,25 @@ type AdminBarProps = {
   room: RoomView
   controls: InterventionControls
   problem?: string
+  /** Further controls of the room admin, such as the settings menu, at the end of the bar. */
+  children?: ReactNode
 }
 
-export function AdminBar({ room, controls, problem }: AdminBarProps) {
+export function AdminBar({ room, controls, problem, children }: AdminBarProps) {
   const match = room.match!
 
   return (
     <section
       aria-label="Bedienleiste Raum-Admin"
-      className="flex flex-col gap-3 rounded-lg border bg-card p-4 text-card-foreground md:flex-1 md:flex-row md:flex-wrap md:items-center md:py-3"
+      className="flex flex-wrap items-center gap-2 md:gap-3"
     >
-      <h2 className="font-display text-xl tracking-wide uppercase md:mr-auto">Raum-Admin</h2>
+      <h2 className="sr-only">Raum-Admin</h2>
       {/* After a question, "Weiter" stands next to the result instead. */}
       {match.pause?.standings ? null : match.pause ? (
-        <Button onClick={controls.onResume}>Fortsetzen</Button>
+        // Once pressed, everyone is on the way back and the game goes on by itself.
+        <Button onClick={controls.onResume} disabled={match.pause.endsAt !== null}>
+          Fortsetzen
+        </Button>
       ) : (
         <Button variant="secondary" onClick={controls.onPause}>
           Anhalten
@@ -36,6 +42,7 @@ export function AdminBar({ room, controls, problem }: AdminBarProps) {
           Runde überspringen
         </Button>
       )}
+      {children}
       {problem && <Problem>{problem}</Problem>}
     </section>
   )

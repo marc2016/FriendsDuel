@@ -2,7 +2,7 @@ import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { ComponentProps } from 'react'
 import type { RoomView } from '@/generated/messages'
-import { ANY_AVATAR, ignoredSettingsControls } from '@/test/rooms'
+import { ADMIN_CHOOSES, ANY_AVATAR, ignoredSettingsControls } from '@/test/rooms'
 import { LobbyPage } from './LobbyPage'
 import { coloursOf } from '@/test/figureColours'
 
@@ -16,6 +16,8 @@ const room: RoomView = {
   order: 'FIXED' as const,
   preview: 'SHOWN' as const,
   advance: 'AUTOMATIC' as const,
+  choice: ADMIN_CHOOSES,
+  vote: null,
   match: null,
   playlist: [],
   roundTypes: [],
@@ -181,6 +183,12 @@ describe('LobbyPage', () => {
     expect(describedAs('Einladungslink')).toHaveTextContent(`${window.location.origin}/r/K7PQM`)
   })
 
+  it('shows the invitation link as a QR code to scan', () => {
+    renderLobby()
+
+    expect(screen.getByRole('img', { name: 'QR-Code mit dem Einladungslink' })).toBeInTheDocument()
+  })
+
   it('shows the room code as a show number, both podiums with figures and the playlist, and offers changing team and leaving', () => {
     renderLobby({ room: roomWithPlaylist })
 
@@ -207,12 +215,6 @@ describe('LobbyPage', () => {
     expect(screen.getByRole('img', { name: 'FriendsDuel' })).toBeInTheDocument()
   })
 
-  it('frames the room code with stage lights', () => {
-    renderLobby()
-
-    expect(within(screen.getByTestId('lit-panel')).getByText('K7PQM')).toBeInTheDocument()
-  })
-
   it('shows both teams as podiums with name and colour, the figures of their players standing on them with their nicknames', () => {
     renderLobby()
 
@@ -233,15 +235,52 @@ describe('LobbyPage', () => {
     }
   })
 
-  it('puts the podium of the own team with the own figure large in front of the podium of the other team', () => {
+  it('always stands red on the left and blue on the right, with a free place for a missing player', () => {
     renderLobby()
 
     const [first, second] = screen.getAllByRole('region', { name: /^Team / })
-    expect(first).toHaveAccessibleName('Team Blau')
-    expect(within(first).getByRole('img', { name: 'Ben' })).toBeInTheDocument()
-    expect(first).toHaveAttribute('data-size', 'hero')
-    expect(second).toHaveAccessibleName('Team Rot')
-    expect(second).toHaveAttribute('data-size', 'compact')
+    expect(first).toHaveAccessibleName('Team Rot')
+    expect(within(first).queryByTestId('free-seat')).toBeNull()
+    expect(second).toHaveAccessibleName('Team Blau')
+    expect(within(second).getAllByTestId('free-seat')).toHaveLength(1)
+    expect(screen.getByText('Bei Blau ist noch ein Platz frei!')).toBeInTheDocument()
+  })
+
+  it('stands large teams on a phone in two rows, without free places', () => {
+    const players = Array.from({ length: 7 }, (_, place) => ({
+      ...room.teams[0].players[1],
+      nickname: `Spieler ${place + 1}`,
+    }))
+    renderLobby({ room: { ...room, teams: [{ ...room.teams[0], players }, room.teams[1]] } })
+
+    expect(screen.getByRole('region', { name: 'Team Rot' })).toHaveAttribute('data-size', 'hero')
+    expect(screen.queryByTestId('free-seat')).toBeNull()
+  })
+
+  it('has on a large screen the buttons and the invitation in the bar at the bottom, and the host between the teams', () => {
+    vi.stubGlobal('matchMedia', () => ({
+      matches: true,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    }))
+    try {
+      renderLobby({ room: roomSeenByItsAdmin })
+
+      const bar = within(screen.getByTestId('footer-bar'))
+      expect(bar.getAllByRole('button').map((button) => button.textContent)).toEqual([
+        'Abend starten',
+        'Einstellungen',
+        'Zu Blau wechseln',
+        'Raum verlassen',
+      ])
+      expect(bar.getByText('K7PQM')).toBeInTheDocument()
+      expect(bar.getByRole('img', { name: 'QR-Code mit dem Einladungslink' })).toBeInTheDocument()
+      expect(screen.getByTestId('lobby-host')).toHaveTextContent(
+        'Bei Blau ist noch ein Platz frei!',
+      )
+    } finally {
+      vi.unstubAllGlobals()
+    }
   })
 
   it('shows the figure of every player named after the player, with the scarf of the team', () => {

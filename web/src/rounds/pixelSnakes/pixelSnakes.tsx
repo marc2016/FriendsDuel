@@ -29,5 +29,6 @@ export const pixelSnakes: RoundTypeBlocks = {
   PhoneView: PixelSnakesPhoneView,
   SpectatorView: PixelSnakesSpectatorView,
   ExampleClip,
+  taskPanel: { camera: 'close' },
   avatarCues,
 }

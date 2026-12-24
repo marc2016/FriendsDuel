@@ -29,6 +29,7 @@ export const stackingTower: RoundTypeBlocks = {
   PhoneView: StackingTowerPhoneView,
   SpectatorView: StackingTowerSpectatorView,
   ExampleClip,
+  taskPanel: { camera: 'close' },
   avatarCues,
   ownBuzzer: true,
 }

@@ -1,6 +1,6 @@
 import type { InterventionControls } from '@/components/AdminBar'
 import type { SettingsControls } from '@/components/settings/RoomSettingsMenu'
-import type { Avatar, RoomView } from '@/generated/messages'
+import type { Avatar, GameChoice, RoomView } from '@/generated/messages'
 
 export const ANY_AVATAR: Avatar = {
   build: 'MEDIUM',
@@ -10,6 +10,14 @@ export const ANY_AVATAR: Avatar = {
   top: 'TEE',
   topColour: 'TEAL',
   extras: [],
+}
+
+export const ADMIN_CHOOSES: GameChoice = {
+  chooser: 'ADMIN',
+  method: 'MAJORITY',
+  games: 3,
+  votes: 3,
+  seconds: 60,
 }
 
 export function seenBy(room: RoomView, nickname: string): RoomView {
@@ -34,6 +42,7 @@ export function ignoredSettingsControls(): SettingsControls {
   return {
     onSetMaxPlayers: vi.fn(),
     onSetShowAdvance: vi.fn(),
+    onSetRoomLook: vi.fn(),
     onCloseRoom: vi.fn(),
     onAddPlaylistEntry: vi.fn(),
     onRemovePlaylistEntry: vi.fn(),
@@ -42,6 +51,7 @@ export function ignoredSettingsControls(): SettingsControls {
     onSetPlaylistEntrySettings: vi.fn(),
     onSetEveningOrder: vi.fn(),
     onSetEveningPreview: vi.fn(),
+    onSetGameChoice: vi.fn(),
     onAddBot: vi.fn(),
     onRemovePlayer: vi.fn(),
     onMovePlayer: vi.fn(),

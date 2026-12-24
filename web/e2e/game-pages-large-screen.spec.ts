@@ -30,7 +30,7 @@ async function startEveningOf(game: string, anna: Page, ben: Page) {
   await expect(menu.getByRole('listitem')).toHaveCount(1)
   await closeSettings(anna)
   await startEvening(anna)
-  await expect(anna.getByText('Runde 1 von 1', { exact: true })).toBeVisible()
+  await expect(anna.getByText(/^Runde 1 von 1/)).toBeVisible()
   await expect(roundStartBandOf(anna)).toHaveCount(0, { timeout: 10_000 })
 }
 
@@ -48,23 +48,26 @@ for (const game of GAMES) {
       .poll(() => anna.evaluate(() => document.documentElement.scrollHeight - window.innerHeight))
       .toBeLessThanOrEqual(0)
     await expect(anna.getByRole('button', { name: 'Runde überspringen' })).toBeInViewport()
-    // The game on the left, the input on the right.
+    // Every game is on the wall, with the controls in the bar at the bottom (issues 214 and 215).
     const round = (await boxOf(anna, 'Runde'))!
-    const input = (await boxOf(anna, 'Eingabe'))!
-    expect(input.x).toBeGreaterThanOrEqual(round.x + round.width)
+    const bar = (await anna.getByTestId('footer-bar').boundingBox())!
+    expect(bar.y).toBeGreaterThanOrEqual(round.y + round.height)
   })
 }
 
-test('a browser window of 900 px, not maximised, also shows the game beside the input', async ({
+test('a browser window of 900 px, not maximised, also shows the teams beside the playing field', async ({
   browser,
 }) => {
   const anna = await phone(browser, { viewport: { width: 900, height: 800 } })
   const ben = await phone(browser)
-  await startEveningOf('Umfragebrett', anna, ben)
+  await startEveningOf('Turmverteidigung', anna, ben)
 
   const round = (await boxOf(anna, 'Runde'))!
-  const input = (await boxOf(anna, 'Eingabe'))!
-  expect(input.x).toBeGreaterThanOrEqual(round.x + round.width)
+  const red = (await boxOf(anna, 'Team Rot'))!
+  const blue = (await boxOf(anna, 'Team Blau'))!
+  expect(red.x + red.width).toBeLessThanOrEqual(round.x)
+  expect(blue.x).toBeGreaterThanOrEqual(round.x + round.width)
+  expect(Math.abs(red.y + red.height - blue.y - blue.height)).toBeLessThanOrEqual(1)
 })
 
 test('a phone keeps the game page in one column', async ({ browser }) => {

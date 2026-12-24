@@ -7,7 +7,8 @@ import { Lines } from '@/rounds/taboo/Lines'
 import { useLatestEffect } from '@/rounds/taboo/tabooEffects'
 import { TEAM_NAMES, pointsText, roundPointsText } from '@/rounds/taboo/texts'
 
-const LIST = 'min-h-0 w-full overflow-hidden gap-[0.8cqmin]'
+const LIST =
+  'min-h-0 w-full overflow-hidden gap-[0.8cqmin] wide-wall:flex-row wide-wall:flex-wrap wide-wall:justify-center wide-wall:gap-[2cqmin]'
 const ITEM = 'rounded-[1.2cqmin] px-[2cqmin] py-[0.5cqmin] text-round-line'
 
 export function TabooSpectatorView({ content }: SpectatorViewProps) {
@@ -23,7 +24,7 @@ export function TabooSpectatorView({ content }: SpectatorViewProps) {
   const violation = cardDone?.effect.outcome === 'VIOLATION' ? cardDone : undefined
   const previous = view.previousTurn
   return (
-    <div className="relative flex h-full w-full flex-col items-center gap-[1.6cqmin] overflow-hidden p-[2cqmin]">
+    <div className="relative flex h-full w-full flex-col items-center gap-[1.6cqmin] overflow-hidden p-[2cqmin] wide-wall:justify-center wide-wall:gap-[4cqmin]">
       <p className="stage-caption text-round-caption font-semibold tracking-[0.2em] text-muted-foreground uppercase">
         Zug {view.turnNumber} von {view.turnCount} · Diese Runde:{' '}
         {roundPointsText(view.roundPoints)}
@@ -31,11 +32,11 @@ export function TabooSpectatorView({ content }: SpectatorViewProps) {
       <Headline view={view} />
       {view.phase === 'EXPLAINING' && (
         <>
-          <div className="panel flex shrink-0 items-center gap-[2cqmin] rounded-[2cqmin] px-[3cqmin] py-[1cqmin]">
+          <div className="panel flex shrink-0 items-center gap-[2cqmin] rounded-[2cqmin] px-[3cqmin] py-[1cqmin] wide-wall:border-0 wide-wall:bg-transparent wide-wall:p-0 wide-wall:shadow-none">
             <span
               key={cardDone?.id ?? 'still'}
               className={cn(
-                'show-number font-display text-[10cqmin] leading-none',
+                'show-number font-display text-[10cqmin] leading-none wide-wall:text-[14cqmin]',
                 cardDone && 'motion-safe:animate-pop',
               )}
             >
@@ -98,7 +99,7 @@ function Headline({ view }: { view: TabooView }) {
   return (
     <h2
       className={cn(
-        'panel shrink-0 rounded-[2cqmin] px-[3cqmin] py-[1.4cqmin] text-center font-display text-[6cqmin] leading-[1.15] wrap-anywhere text-foreground',
+        'panel shrink-0 rounded-[2cqmin] px-[3cqmin] py-[1.4cqmin] text-center font-display text-[6cqmin] leading-[1.15] wide-wall:text-[9cqmin] wrap-anywhere text-foreground',
         view.team !== null && view.phase !== 'CLOSING' && TEAM_COLOURS[view.team].glass,
       )}
     >

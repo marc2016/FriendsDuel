@@ -73,6 +73,9 @@ function otherThan(pad: string) {
   return pad === 'Rot (Dreieck)' ? 'Blau (Quadrat)' : 'Rot (Dreieck)'
 }
 
+// The game itself takes about 25 seconds.
+test.setTimeout(60_000)
+
 test('two phones repeat the growing sequence the TV shows, and the team of the last player in wins', async ({
   browser,
 }) => {
@@ -124,7 +127,7 @@ test('two phones repeat the growing sequence the TV shows, and the team of the l
   await expect(roundView.getByRole('region', { name: 'Ergebnis' })).toHaveText('Team Rot gewinnt')
   await expect(anna.getByRole('region', { name: 'Ergebnis' })).toHaveText('Team Rot gewinnt')
   await shot(screen, 'tv-colour-sequence-result')
-  await expect(scoreboardOf(anna).getByText('20', { exact: true })).toBeVisible({
+  await expect(scoreboardOf(anna).getByRole('group', { name: 'Rot 20' })).toBeVisible({
     timeout: 15_000,
   })
 })

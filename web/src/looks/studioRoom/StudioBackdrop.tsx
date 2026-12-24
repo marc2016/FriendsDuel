@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { AvatarMood } from '@/avatar/AvatarFigure'
 import { useAvatarMood } from '@/avatar/moods'
 import { pixelFigure, type DrawnLayer } from '@/avatar/pixel/pixelFigure'
+import { announcedIn } from '@/components/AnnouncementCard'
 import { useLatestShowMoment } from '@/connection/showMoments'
 import type { RoomView, Team } from '@/generated/messages'
 import {
@@ -14,14 +15,20 @@ import {
 } from '@/looks/studioRoom/studioRoom'
 
 export const APPLAUSE_SECONDS = 3.5
+// The audience claps longer for the winners of the evening.
+export const FINAL_APPLAUSE_SECONDS = 12
 // Twelve pictures a second suit pixel art and spare the weak browsers of televisions.
 const FRAME_SECONDS = 1 / 12
+// Behind the page of a player it moves slower, which spares the battery of a phone.
+const CALM_FRAME_SECONDS = 1 / 3
 
-export function shotOf(phase: RoomView['phase']): Shot {
-  return phase === 'ROUND' ? 'game' : 'talk'
+/** The talk show corner shows only while a round break has nothing for the wall of the game area. */
+export function shotOf({ phase, match }: RoomView): Shot {
+  if (phase === 'ROUND_BREAK') return announcedIn(match!) && !match!.pause?.intro ? 'game' : 'talk'
+  return 'game'
 }
 
-function prefersStillness() {
+export function prefersStillness() {
   return typeof window.matchMedia === 'function'
     ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
     : false
@@ -29,13 +36,13 @@ function prefersStillness() {
 
 type Moods = Record<string, AvatarMood>
 
-function playersOf(room: RoomView, team: Team) {
-  if (room.phase !== 'ROUND_BREAK') return []
+function playersOf(room: RoomView, team: Team, shot: Shot) {
+  if (room.phase !== 'ROUND_BREAK' || shot !== 'talk') return []
   return room.teams.find((each) => each.id === team)?.players ?? []
 }
 
-function seatedOf(room: RoomView, team: Team, moods: Moods): DrawnLayer[][] {
-  return playersOf(room, team).map((player) =>
+function seatedOf(room: RoomView, team: Team, shot: Shot, moods: Moods): DrawnLayer[][] {
+  return playersOf(room, team, shot).map((player) =>
     pixelFigure(player.avatar, moods[player.nickname] ?? 'idle', team),
   )
 }
@@ -56,7 +63,7 @@ function GuestMood({
 }
 
 // Figures fill with CSS variables, which a canvas does not know; the page tells their colours.
-function colourReader() {
+export function colourReader() {
   const known = new Map<string, string>()
   const style = getComputedStyle(document.documentElement)
   return (fill: string) => {
@@ -71,10 +78,20 @@ function colourReader() {
   }
 }
 
-/** The TV studio as a room, drawn on a canvas, with a camera that follows the phase of the room. */
-export function StudioBackdrop({ room }: { room: RoomView }) {
+/**
+ * The TV studio as a room, drawn on a canvas, with a camera that follows the phase of the room.
+ * `calm` draws it less often while nobody claps, and `shot` keeps the camera in one place.
+ */
+export function StudioBackdrop({
+  room,
+  calm = false,
+  shot = shotOf(room),
+}: {
+  room: RoomView
+  calm?: boolean
+  shot?: Shot
+}) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
-  const shot = shotOf(room.phase)
   const [moods, setMoods] = useState<Moods>({})
   const tellMood = useCallback(
     (nickname: string, mood: AvatarMood) =>
@@ -82,10 +99,12 @@ export function StudioBackdrop({ room }: { room: RoomView }) {
     [],
   )
   const seated = useMemo(
-    () => ({ red: seatedOf(room, 'RED', moods), blue: seatedOf(room, 'BLUE', moods) }),
-    [room, moods],
+    () => ({ red: seatedOf(room, 'RED', shot, moods), blue: seatedOf(room, 'BLUE', shot, moods) }),
+    [room, shot, moods],
   )
-  const applauded = useLatestShowMoment((moment) => moment.type === 'scoreChanged')
+  const applauded = useLatestShowMoment(
+    (moment) => moment.type === 'scoreChanged' || moment.type === 'eveningFinished',
+  )
   const scene = useRef({ seated, applauseUntil: 0 })
   useEffect(() => {
     scene.current.seated = seated
@@ -97,7 +116,10 @@ export function StudioBackdrop({ room }: { room: RoomView }) {
   })
 
   useEffect(() => {
-    if (applauded) scene.current.applauseUntil = performance.now() / 1000 + APPLAUSE_SECONDS
+    if (!applauded) return
+    const seconds =
+      applauded.moment.type === 'eveningFinished' ? FINAL_APPLAUSE_SECONDS : APPLAUSE_SECONDS
+    scene.current.applauseUntil = performance.now() / 1000 + seconds
   }, [applauded])
 
   useEffect(() => {
@@ -122,14 +144,16 @@ export function StudioBackdrop({ room }: { room: RoomView }) {
     let painted = -1
     const paint = (millis: number) => {
       const now = millis / 1000
-      if (now - painted >= FRAME_SECONDS && !document.hidden) {
+      const applause = !still && now < scene.current.applauseUntil
+      const pause = calm && !applause ? CALM_FRAME_SECONDS : FRAME_SECONDS
+      if (now - painted >= pause && !document.hidden) {
         painted = now
         const move = camera.current
         paintStudio(context, {
           camera: still ? move.to : cameraAt(move.from, move.to, move.startedAt, now),
           time: still ? 0 : now - opened,
           seated: scene.current.seated,
-          applause: !still && now < scene.current.applauseUntil,
+          applause,
           colourOf,
         })
       }
@@ -137,7 +161,7 @@ export function StudioBackdrop({ room }: { room: RoomView }) {
     }
     frame = requestAnimationFrame(paint)
     return () => cancelAnimationFrame(frame)
-  }, [])
+  }, [calm])
 
   return (
     <div
@@ -157,7 +181,7 @@ export function StudioBackdrop({ room }: { room: RoomView }) {
       />
       <span data-testid="scanlines" className="pixel-scanlines" />
       {(['RED', 'BLUE'] as const).flatMap((team) =>
-        playersOf(room, team).map((player) => (
+        playersOf(room, team, shot).map((player) => (
           <GuestMood
             key={player.nickname}
             nickname={player.nickname}

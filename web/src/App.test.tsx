@@ -1,3 +1,4 @@
+import { ADMIN_CHOOSES } from '@/test/rooms'
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type {
@@ -25,6 +26,8 @@ const LOBBY_OF_ANNA_AND_BEN: RoomView = {
   order: 'FIXED' as const,
   preview: 'SHOWN' as const,
   advance: 'AUTOMATIC' as const,
+  choice: ADMIN_CHOOSES,
+  vote: null,
   match: null,
   playlist: [],
   roundTypes: [],
@@ -228,6 +231,7 @@ const GREETING_OF_ANNA_SEEN_BY_ANNA: RoomView = seenBy(
           { nickname: 'Anna', sentence: 4 },
           { nickname: 'Ben', sentence: 0 },
         ],
+        endsAt: null,
       },
     },
   },
@@ -335,6 +339,8 @@ describe('App', () => {
         order: 'FIXED' as const,
         preview: 'SHOWN' as const,
         advance: 'AUTOMATIC' as const,
+        choice: ADMIN_CHOOSES,
+        vote: null,
         match: null,
         playlist: [],
         roundTypes: [],
@@ -1792,6 +1798,7 @@ describe('App', () => {
                 introEndsAt: null,
                 greetingStartsAt: null,
                 greetings: [],
+                endsAt: null,
               },
             },
           },
@@ -1800,8 +1807,9 @@ describe('App', () => {
       ),
     )
 
-    await user.click(screen.getByRole('button', { name: 'Fortsetzen' }))
-    await user.click(screen.getByRole('button', { name: 'Einstellungen' }))
+    const pause = within(screen.getByRole('region', { name: 'Pause' }))
+    await user.click(pause.getByRole('button', { name: 'Fortsetzen' }))
+    await user.click(pause.getByRole('button', { name: 'Einstellungen' }))
     await user.click(screen.getByRole('tab', { name: 'Spieler' }))
     await user.click(screen.getByRole('button', { name: 'Ben nach Rot verschieben' }))
 
@@ -2031,7 +2039,7 @@ describe('App', () => {
 
     act(() => FakeWebSocket.latest.receive(ROUND_OF_ANNA_AND_BEN))
 
-    expect(screen.getByText('Runde 1 von 1')).toHaveClass('motion-safe:animate-pop')
+    expect(screen.getByText('Runde 1 von 1').parentElement).toHaveClass('motion-safe:animate-pop')
   })
 
   it('lets the announcement of the round not pop when the page is loaded again during the round', () => {
@@ -2646,6 +2654,8 @@ describe('look of the screens', () => {
         order: 'FIXED' as const,
         preview: 'SHOWN' as const,
         advance: 'AUTOMATIC' as const,
+        choice: ADMIN_CHOOSES,
+        vote: null,
       }),
     )
 
@@ -2666,15 +2676,34 @@ describe('look of the screens', () => {
     expect(Object.keys(window.localStorage)).toEqual([SESSION_KEY_STORAGE_NAME])
   })
 
-  it('offers the room admin no choice of look in the settings menu, since Pixel is the only one', async () => {
+  it('asks the server for Trickfilm when the room admin chooses it in the section Raum of the settings menu', async () => {
     const user = userEvent.setup()
     render(<App />)
     act(() => FakeWebSocket.latest.receive(LOBBY_OF_ANNA_AND_BEN_SEEN_BY_ANNA))
 
     await user.click(screen.getByRole('button', { name: 'Einstellungen' }))
+    await user.click(screen.getByRole('radio', { name: 'Trickfilm' }))
 
-    expect(screen.queryByRole('group', { name: 'Look' })).not.toBeInTheDocument()
-    expect(FakeWebSocket.latest.sent).toEqual([])
+    expect(FakeWebSocket.latest.sent).toEqual([{ type: 'setRoomLook', look: 'animated' }])
+  })
+
+  it('puts the screens of a room in Trickfilm in front of the sunny valley of Trickfilm', () => {
+    render(<App />)
+
+    act(() => FakeWebSocket.latest.receive({ ...LOBBY_OF_ANNA_AND_BEN, look: 'animated' }))
+
+    expect(shownLook()).toBe('animated')
+    expect(screen.getByTestId('look-backdrop')).toHaveAttribute('data-backdrop', 'animated')
+  })
+
+  it('gives a player without the role room admin no way to choose a look of their own', () => {
+    render(<App />)
+
+    act(() => FakeWebSocket.latest.receive({ ...LOBBY_OF_ANNA_AND_BEN, look: 'animated' }))
+
+    expect(screen.queryByRole('button', { name: 'Einstellungen' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('radio', { name: 'Pixel' })).not.toBeInTheDocument()
+    expect(shownLook()).toBe('animated')
   })
 
   it('shows the start page in Pixel', () => {

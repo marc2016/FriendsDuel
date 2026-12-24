@@ -1,9 +1,11 @@
-import { useEffect, useId, useRef, useState } from 'react'
+import { useId, useState } from 'react'
+import { InvitationQrCode } from '@/components/InvitationQrCode'
 import { Button } from '@/components/ui/button'
 import type { RoomView, ShowAdvance } from '@/generated/messages'
 import { invitationLink } from '@/lib/invitation'
-import { NumberSetting, SwitchSetting } from './fields'
-import { SAVE_DELAY_MS } from './GamesSection'
+import { LOOKS, type LookId } from '@/looks/looks'
+import { DelayedNumberSetting } from './DelayedNumberSetting'
+import { SwitchSetting } from './fields'
 
 const MIN_PLAYERS = 2
 const MAX_PLAYERS = 12
@@ -11,6 +13,7 @@ const MAX_PLAYERS = 12
 export type RoomControls = {
   onSetMaxPlayers: (maxPlayers: number) => void
   onSetShowAdvance: (advance: ShowAdvance) => void
+  onSetRoomLook: (look: LookId) => void
   onCloseRoom: () => void
 }
 
@@ -36,13 +39,18 @@ export function RoomSection({ room, controls }: RoomSectionProps) {
             </>
           )}
         </dl>
+        <InvitationQrCode code={room.code} />
         <CopyLink code={room.code} />
       </section>
       {editable && (
         <section aria-label="Plätze" className="panel flex flex-col gap-3 p-4">
-          <MaxPlayersField
+          <DelayedNumberSetting
             key={room.maxPlayers}
-            maxPlayers={room.maxPlayers}
+            id="max-players"
+            label="Spielerplätze"
+            min={MIN_PLAYERS}
+            max={MAX_PLAYERS}
+            value={room.maxPlayers}
             onSave={controls.onSetMaxPlayers}
           />
         </section>
@@ -60,6 +68,7 @@ export function RoomSection({ room, controls }: RoomSectionProps) {
           onChange={(automatic) => controls.onSetShowAdvance(automatic ? 'AUTOMATIC' : 'MANUAL')}
         />
       </section>
+      <LookChoice look={room.look} onChoose={controls.onSetRoomLook} />
       <CloseRoom code={room.code} onClose={controls.onCloseRoom} />
     </div>
   )
@@ -86,31 +95,35 @@ function CopyLink({ code }: { code: string }) {
   )
 }
 
-type MaxPlayersFieldProps = {
-  maxPlayers: number
-  onSave: (maxPlayers: number) => void
+type LookChoiceProps = {
+  look: LookId
+  onChoose: (look: LookId) => void
 }
 
-// Saved by itself a moment after the last change, like the settings of the rounds.
-function MaxPlayersField({ maxPlayers, onSave }: MaxPlayersFieldProps) {
-  const [draft, changeDraft] = useState(maxPlayers)
-  const timer = useRef<number | undefined>(undefined)
-  useEffect(() => () => window.clearTimeout(timer.current), [])
+function LookChoice({ look, onChoose }: LookChoiceProps) {
   return (
-    <NumberSetting
-      id="max-players"
-      label="Spielerplätze"
-      min={MIN_PLAYERS}
-      max={MAX_PLAYERS}
-      value={draft}
-      onChange={(next) => {
-        changeDraft(next)
-        window.clearTimeout(timer.current)
-        if (Number.isInteger(next) && next >= MIN_PLAYERS && next <= MAX_PLAYERS) {
-          timer.current = window.setTimeout(() => onSave(next), SAVE_DELAY_MS)
-        }
-      }}
-    />
+    <section aria-label="Look" className="panel p-4">
+      <fieldset className="flex flex-col gap-2">
+        <legend className="mb-2 text-sm font-medium">Look</legend>
+        <div className="grid grid-cols-2 gap-3">
+          {Object.values(LOOKS).map((choice) => (
+            <label
+              key={choice.id}
+              className="relative flex h-12 items-center justify-center rounded-md border-2 border-input font-semibold has-checked:border-primary has-checked:bg-primary has-checked:text-primary-foreground has-focus-visible:ring-2 has-focus-visible:ring-ring"
+            >
+              <input
+                type="radio"
+                name="look"
+                className="absolute inset-0 cursor-pointer opacity-0"
+                checked={look === choice.id}
+                onChange={() => onChoose(choice.id)}
+              />
+              {choice.name}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    </section>
   )
 }
 

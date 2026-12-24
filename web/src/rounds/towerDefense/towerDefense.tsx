@@ -32,5 +32,6 @@ export const towerDefense: RoundTypeBlocks = {
   PhoneView: TowerDefensePhoneView,
   SpectatorView: TowerDefenseSpectatorView,
   ExampleClip,
+  taskPanel: { camera: 'close' },
   avatarCues,
 }

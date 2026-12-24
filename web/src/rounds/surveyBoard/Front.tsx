@@ -29,7 +29,7 @@ export function Front({ view }: { view: SurveyBoardView }) {
   const sentence = whoActs(view)
   const buzz = useLatestEffect('buzzed')
   return (
-    <div className="flex flex-col gap-1">
+    <div className="flex flex-col items-center gap-x-6 text-center md:flex-row md:justify-center">
       <p>
         Vorne: {red} ({TEAM_NAMES.RED}) gegen {blue} ({TEAM_NAMES.BLUE})
       </p>

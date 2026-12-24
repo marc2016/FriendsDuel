@@ -37,7 +37,11 @@ async function expectRoundViewWithoutScrolling(screen: Page) {
   await expect(roundView).toBeInViewport({ ratio: 1 })
   const shown = await roundView.evaluate((view) => {
     const box = view.getBoundingClientRect()
-    return Array.from(view.querySelectorAll('h2, h3, li')).every((piece) => {
+    // On the broad wall the lamps at the desks tell who is done, the list is for screen readers.
+    const pieces = Array.from(view.querySelectorAll('h2, h3, li')).filter(
+      (piece) => piece.parentElement!.clientWidth > 1,
+    )
+    return pieces.every((piece) => {
       const pieceBox = piece.getBoundingClientRect()
       return pieceBox.top >= box.top && pieceBox.bottom <= box.bottom
     })
@@ -75,9 +79,10 @@ test('three phones without a main screen answer a question of majority wins, see
   await answer(anna, 'Zzzz Eins')
   await expect(anna.getByText('Deine Antwort: Zzzz Eins')).toBeVisible()
   await expect(anna.getByPlaceholder('Deine Antwort')).toBeHidden()
-  for (const page of [ben, carla]) {
-    await expect(page.getByRole('list', { name: 'Geantwortet' })).toHaveText(['Anna'])
-  }
+  await expect(
+    ben.getByRole('region', { name: 'Team Rot' }).getByTestId('done-lamp').first(),
+  ).toHaveAttribute('data-done', 'true')
+  await expect(carla.getByText('1 von 2 fertig')).toBeVisible()
   await answer(ben, 'zzzz eins!')
   await answer(carla, 'Zzzz Zwei')
 

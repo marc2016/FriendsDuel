@@ -32,6 +32,7 @@ export const reactionRound: RoundTypeBlocks = {
   PhoneView: ReactionRoundPhoneView,
   SpectatorView: ReactionRoundSpectatorView,
   ExampleClip,
+  taskPanel: { camera: 'close' },
   avatarCues,
   ownBuzzer: true,
 }

@@ -26,7 +26,7 @@ export function BlindStopwatchSpectatorView({ content, signalAt = null }: Specta
       )}
       {view.result && (
         <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-[2cqmin]">
-          <div className="flex flex-col justify-center">
+          <div className="self-start">
             <StopwatchDisplay target={view.result.target} face={{ kind: 'blind' }} large />
           </div>
           <Ranking key={revealed?.id} result={view.result} large popping={revealed !== undefined} />

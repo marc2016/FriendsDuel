@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { ComponentProps } from 'react'
 import type { MatchView, RoomView } from '@/generated/messages'
-import { ANY_AVATAR, ignoredInterventions } from '@/test/rooms'
+import { ADMIN_CHOOSES, ANY_AVATAR, ignoredInterventions } from '@/test/rooms'
 import { AdminBar } from './AdminBar'
 
 const roomInRound: RoomView = {
@@ -15,6 +15,8 @@ const roomInRound: RoomView = {
   order: 'FIXED' as const,
   preview: 'SHOWN' as const,
   advance: 'AUTOMATIC' as const,
+  choice: ADMIN_CHOOSES,
+  vote: null,
   playlist: [{ roundType: 'testRound', settings: { points: 10 }, multiplier: 1, hidden: false }],
   roundTypes: [
     {
@@ -118,6 +120,7 @@ describe('AdminBar', () => {
           introEndsAt: null,
           greetingStartsAt: null,
           greetings: [],
+          endsAt: null,
         },
       }),
     )
@@ -141,6 +144,7 @@ describe('AdminBar', () => {
           introEndsAt: null,
           greetingStartsAt: null,
           greetings: [],
+          endsAt: null,
         },
       }),
     )

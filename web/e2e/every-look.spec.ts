@@ -12,6 +12,7 @@ import {
   addSurveyBoard,
   addTestRound,
   boardRevealPlayed,
+  chooseLook,
   closeOpenDevices,
   closeSettings,
   device,
@@ -51,8 +52,11 @@ const LAPTOP = { width: 1280, height: 800 }
 const NICKNAME_OF_RED = 'Maximilian-Alexander'
 const NICKNAME_OF_BLUE = 'Friederike-Charlotte'
 
-type Look = { name: string; id: string; frameTop: string }
-const LOOKS: Look[] = [{ name: 'Pixel', id: 'pixel', frameTop: '#a99cff' }]
+type Look = { name: 'Pixel' | 'Trickfilm'; id: string; frameTop: string }
+const LOOKS: Look[] = [
+  { name: 'Pixel', id: 'pixel', frameTop: '#a99cff' },
+  { name: 'Trickfilm', id: 'animated', frameTop: '#a9b6ff' },
+]
 
 type Phase =
   | 'Lobby'
@@ -91,6 +95,9 @@ async function playEveningOfSurveyBoardAndPosters(
   await addSurveyBoard(anna, { questions: 1, boardSize: 3, stealEnabled: false })
   await addPosterRound(anna, { posterCount: 1, secondsUntilSharp: 60 })
   await playOnlyWesternsWithHelpFromTheStart(anna, 1)
+  if (look.name !== 'Pixel') {
+    await chooseLook(anna, look.name)
+  }
   for (const page of [anna, ben, screen]) {
     await expect(page.locator('html')).toHaveAttribute('data-look', look.id)
   }
@@ -176,6 +183,9 @@ async function seatRoomOfAnnabell(
   }
   await addTestRound(annabell, 10)
   await addTestRound(annabell, 10)
+  if (look.name !== 'Pixel') {
+    await chooseLook(annabell, look.name)
+  }
   for (const page of [annabell, ben, ...screens]) {
     await expect(page.locator('html')).toHaveAttribute('data-look', look.id)
   }
@@ -185,8 +195,7 @@ async function seatRoomOfAnnabell(
 type Badges = { nickname: string; badge: string }[]
 
 // Looks at every podium of the phones of Annabell and Ben and of both screens in the lobby, the
-// round and the pause: no text below a figure is cut short, and the given badges show up whole,
-// on the screens in the lobby and the round.
+// round and the pause: no text below a figure is cut short, and the given badges show up whole.
 // Nicknames in a team of more than four may end with "…" on their second line.
 async function playTwoRoundsCheckingTheTextsBelowTheFigures(
   { annabell, ben, screens }: RoomOfAnnabell,
@@ -204,8 +213,7 @@ async function playTwoRoundsCheckingTheTextsBelowTheFigures(
           phase,
         ).toEqual([])
       }
-      // In the pause the screens seat the figures on the sofas of the studio, without badges.
-      for (const page of phase === 'Pause' ? [annabell] : [annabell, ...screens]) {
+      for (const page of [annabell, ...screens]) {
         for (const { nickname, badge } of badges) {
           await expectBadgeShown(seatOf(page, nickname).first(), badge, phase)
         }
@@ -287,6 +295,9 @@ async function surveyBoardOnATablet(browser: Browser, look: Look, red: string[],
   const screen = await (await device(browser, { viewport: TABLET })).newPage()
   await watchOn(screen, opener)
   await addSurveyBoard(opener, { questions: 1, boardSize: 3, stealEnabled: false })
+  if (look.name !== 'Pixel') {
+    await chooseLook(opener, look.name)
+  }
   await expect(screen.locator('html')).toHaveAttribute('data-look', look.id)
   await startEvening(opener)
   await roundStartBandPlayed({ number: 1, count: 1 }, { Fernseher: screen })
@@ -351,10 +362,15 @@ for (const look of LOOKS) {
           await expectTextContrastOfAtLeast4_5(page)
         }
         if (phase === 'Lobby' || phase === 'Umfragebrett mit Antwort') {
+          // High enough for a whole section: axe cannot judge a text that the end of the scrolling
+          // pane cuts in half.
+          const size = anna.viewportSize()!
+          await anna.setViewportSize({ width: size.width, height: 3000 })
           await inEverySectionOfTheRoomMenu(anna, async () => {
             await settled(anna)
             await expectTextContrastOfAtLeast4_5(anna)
           })
+          await anna.setViewportSize(size)
         }
       })
     })

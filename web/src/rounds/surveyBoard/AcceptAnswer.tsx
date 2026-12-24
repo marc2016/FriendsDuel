@@ -12,7 +12,7 @@ type AcceptAnswerProps = {
 export function AcceptAnswer({ correction, onAccept, problem }: AcceptAnswerProps) {
   const [choosing, setChoosing] = useState(false)
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-center">
       <Button
         type="button"
         variant="secondary"
@@ -22,7 +22,11 @@ export function AcceptAnswer({ correction, onAccept, problem }: AcceptAnswerProp
         Doch richtig
       </Button>
       {choosing && (
-        <div role="group" aria-label="Doch richtig" className="flex flex-col gap-2">
+        <div
+          role="group"
+          aria-label="Doch richtig"
+          className="flex flex-col gap-2 md:flex-row md:flex-wrap md:items-center"
+        >
           <p className="wrap-anywhere">
             {correction.player}: „{correction.input}“
           </p>

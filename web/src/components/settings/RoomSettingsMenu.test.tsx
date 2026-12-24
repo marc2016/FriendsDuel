@@ -2,7 +2,7 @@ import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { ComponentProps } from 'react'
 import type { RoomView } from '@/generated/messages'
-import { ANY_AVATAR, ignoredSettingsControls } from '@/test/rooms'
+import { ADMIN_CHOOSES, ANY_AVATAR, ignoredSettingsControls } from '@/test/rooms'
 import { RoomSettingsMenu } from './RoomSettingsMenu'
 
 const lobbySeenByItsAdmin: RoomView = {
@@ -15,6 +15,8 @@ const lobbySeenByItsAdmin: RoomView = {
   order: 'FIXED' as const,
   preview: 'SHOWN' as const,
   advance: 'AUTOMATIC' as const,
+  choice: ADMIN_CHOOSES,
+  vote: null,
   match: null,
   playlist: [],
   roundTypes: [
@@ -80,7 +82,7 @@ describe('RoomSettingsMenu', () => {
     ).toEqual(['Raum', 'Playlist', 'Spiele', 'Spieler', 'Punkte'])
   })
 
-  it('shows the code of the room and its invitation link in the section Raum', async () => {
+  it('shows the code of the room and its invitation link, also as a QR code, in the section Raum', async () => {
     const user = userEvent.setup()
     renderMenu()
 
@@ -89,6 +91,9 @@ describe('RoomSettingsMenu', () => {
     const section = screen.getByRole('tabpanel', { name: 'Raum' })
     expect(section).toHaveTextContent('K7QM')
     expect(section).toHaveTextContent(`${window.location.origin}/r/K7QM`)
+    expect(
+      within(section).getByRole('img', { name: 'QR-Code mit dem Einladungslink' }),
+    ).toBeInTheDocument()
   })
 
   it('shows in the open section why the server rejected an action', async () => {

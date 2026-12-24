@@ -1,51 +1,80 @@
-import { AnnouncementCard, announcedIn } from '@/components/AnnouncementCard'
+import { announcedIn } from '@/components/AnnouncementCard'
+import { InvitationQrCode } from '@/components/InvitationQrCode'
 import { NextUp } from '@/components/NextUp'
 import { Logo } from '@/components/Logo'
 import { PauseNotice } from '@/components/PauseNotice'
 import { RemainingTime } from '@/components/RemainingTime'
 import { RoundSpectatorView } from '@/components/RoundSpectatorView'
-import { RoundStartBand } from '@/components/RoundStartBand'
-import { SpectatorStage } from '@/components/stage/SpectatorStage'
+import { BroadcastBar, SpectatorStage } from '@/components/stage/SpectatorStage'
+import { BreakScene } from '@/components/stage/BreakScene'
+import { StudioLobby } from '@/components/stage/StudioLobby'
+import { StudioVote } from '@/components/vote/StudioVote'
+import { StudioWall } from '@/components/stage/StudioWall'
 import { Stage } from '@/components/Stage'
-import { LitPanel } from '@/components/LitPanel'
 import { Button } from '@/components/ui/button'
 import type { RoomView } from '@/generated/messages'
 import { whoIsAtTurn } from '@/lib/atTurn'
 import { invitationLink } from '@/lib/invitation'
-import { HostAnnouncement } from '@/looks/host/HostAnnouncement'
 import { StudioBackdrop } from '@/looks/studioRoom/StudioBackdrop'
+import { breakIn } from '@/looks/studioBreak/breakTimeline'
 import { cn } from '@/lib/utils'
-import { nameOfRoundType } from '@/rounds/roundTypes'
 import { useSpectatorSound } from '@/sound/useSpectatorSound'
 import { PlaySoundContext } from '@/sound/playSound'
 
 // The views of the round types size themselves by this area, see docs/rundentypen.md.
 const ROUND_VIEW_AREA =
-  'relative flex min-h-[30svh] flex-1 items-center justify-center [container:round-view/size] md:min-h-[50svh] lg:min-h-0'
+  'round-view-area relative flex min-h-[30svh] flex-1 items-center justify-center [container:round-view/size] md:min-h-[50svh] lg:min-h-0'
 
 type SpectatorPageProps = {
   room: RoomView
   serverClockOffset: number
 }
 
-export function SpectatorPage({ room, serverClockOffset }: SpectatorPageProps) {
-  const sound = useSpectatorSound(room.phase)
+export function SpectatorPage({
+  room,
+  serverClockOffset,
+  standings = false,
+}: SpectatorPageProps & {
+  /** Shows the points of both teams instead of the announcement, right after a game. */
+  standings?: boolean
+}) {
+  const pause = breakIn(room.match)
+  // In the break the guests sit in the talk show corner, with its music.
+  const sound = useSpectatorSound(pause ? 'ROUND_BREAK' : room.phase)
   return (
-    <Stage backdrop={<StudioBackdrop room={room} />}>
+    <Stage backdrop={<StudioBackdrop room={room} shot={standings ? 'game' : undefined} />}>
       <main
         aria-label="Zuschaueransicht"
-        className="spectator-view flex min-h-dvh flex-col gap-4 p-4 pb-24 lg:h-dvh lg:gap-6 lg:px-10 lg:pt-6 lg:pb-32"
+        inert={pause !== undefined}
+        className={cn(
+          'spectator-view flex min-h-dvh flex-col gap-4 p-4 pb-24 lg:h-dvh lg:gap-6 lg:px-10 lg:pt-6 lg:pb-32',
+          pause && 'invisible',
+        )}
       >
-        <SpectatorStage room={room}>
-          {room.phase === 'LOBBY' ? (
-            <SpectatorLobby room={room} />
-          ) : (
+        {room.phase === 'LOBBY' ? (
+          <SpectatorLobby room={room} />
+        ) : room.phase === 'VOTE' ? (
+          <StudioVote room={room} serverClockOffset={serverClockOffset} />
+        ) : (
+          <SpectatorStage room={room} standings={standings}>
             <PlaySoundContext value={sound.play}>
-              <SpectatorMatch room={room} serverClockOffset={serverClockOffset} />
+              <SpectatorMatch
+                room={room}
+                serverClockOffset={serverClockOffset}
+                standings={standings}
+              />
             </PlaySoundContext>
-          )}
-        </SpectatorStage>
+          </SpectatorStage>
+        )}
       </main>
+      {pause && (
+        <BreakScene
+          room={room}
+          pause={pause}
+          serverClockOffset={serverClockOffset}
+          top={<BroadcastBar code={room.code} />}
+        />
+      )}
       {sound.asksToUnlock && <SoundUnlockBand />}
       {sound.available && <MuteSwitch muted={sound.muted} onToggle={sound.toggleMuted} />}
     </Stage>
@@ -90,32 +119,26 @@ function MuteSwitch({ muted, onToggle }: { muted: boolean; onToggle: () => void 
 
 function SpectatorLobby({ room }: { room: RoomView }) {
   return (
-    <div className="flex flex-1 flex-col items-center justify-center gap-6 lg:min-h-0 lg:gap-10">
-      <Logo className="text-5xl lg:text-8xl" />
-      <LitPanel className="w-full">
-        <section
-          aria-label="Einladung"
-          className="flex flex-col items-center gap-2 p-5 text-center lg:gap-4 lg:p-8"
-        >
+    <StudioLobby
+      room={room}
+      invitation={
+        <section aria-label="Einladung" className="invitation-sign">
           <StepsAndCodeOnPlates code={room.code} />
-          <p className="font-semibold break-all lg:text-4xl">{invitationLink(room.code)}</p>
+          <p className="invitation-address">{invitationLink(room.code)}</p>
         </section>
-      </LitPanel>
-    </div>
+      }
+    />
   )
 }
 
-const JOIN_STEPS = ['Handy zücken', 'Seite öffnen', 'Code eingeben']
+const JOIN_STEPS = ['Handy zücken', 'QR-Code scannen', 'Team wählen']
 
 // Screen readers hear the code as one word; the plates show it character by character. Every
 // plate and number is a little taller than its glyph box, or contrast audits cannot measure it.
 function StepsAndCodeOnPlates({ code }: { code: string }) {
   return (
     <>
-      <ol
-        aria-label="So geht’s"
-        className="join-steps flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm lg:gap-x-10 lg:text-2xl"
-      >
+      <ol aria-label="So geht’s" className="join-steps">
         {JOIN_STEPS.map((step, place) => (
           <li key={step} className="flex items-center gap-2">
             <span
@@ -128,14 +151,15 @@ function StepsAndCodeOnPlates({ code }: { code: string }) {
           </li>
         ))}
       </ol>
-      <p className="flex gap-2 lg:gap-3.5">
+      <InvitationQrCode code={code} />
+      <p className="code-plates">
         <span className="sr-only">{code}</span>
         {[...code].map((character, place) => (
           <span
             key={place}
             data-testid="code-plate"
             aria-hidden="true"
-            className="code-plate grid h-[1.6em] w-[1.25em] place-items-center text-4xl leading-none lg:text-8xl"
+            className="code-plate grid h-[1.6em] w-[1.25em] place-items-center leading-none"
           >
             {character}
           </span>
@@ -145,11 +169,15 @@ function StepsAndCodeOnPlates({ code }: { code: string }) {
   )
 }
 
-function SpectatorMatch({ room, serverClockOffset }: SpectatorPageProps) {
+function SpectatorMatch({
+  room,
+  serverClockOffset,
+  standings,
+}: SpectatorPageProps & { standings: boolean }) {
   const match = room.match!
   return (
     <>
-      {match.pause && (
+      {match.pause && !breakIn(match) && (
         <div className="lg:text-4xl">
           <PauseNotice pause={match.pause} teams={room.teams} />
         </div>
@@ -157,8 +185,7 @@ function SpectatorMatch({ room, serverClockOffset }: SpectatorPageProps) {
       {room.phase === 'ROUND' && (
         <SpectatorRound room={room} serverClockOffset={serverClockOffset} />
       )}
-      {room.phase === 'ROUND_BREAK' && <SpectatorRoundBreak room={room} />}
-      {room.phase === 'RESULT' && <SpectatorResult room={room} />}
+      {room.phase === 'ROUND_BREAK' && !standings && <SpectatorRoundBreak room={room} />}
     </>
   )
 }
@@ -170,21 +197,16 @@ function SpectatorRound({ room, serverClockOffset }: SpectatorPageProps) {
   const timeRuns = round.timeLimitStart !== null && round.deadline !== null
   return (
     <>
-      {/* The band announcing the round lies over this head alone, which is tall enough for it. */}
-      <div
-        data-testid="round-head"
-        className="relative flex min-h-11 items-center justify-center lg:h-20"
-      >
-        <RoundStartBand large />
-      </div>
-      <section aria-label="Runde" data-testid="round-view" className={ROUND_VIEW_AREA}>
-        <RoundSpectatorView round={round} serverClockOffset={serverClockOffset} />
-      </section>
+      <StudioWall round={round} roundTypes={room.roundTypes}>
+        <section aria-label="Runde" data-testid="round-view" className={ROUND_VIEW_AREA}>
+          <RoundSpectatorView round={round} serverClockOffset={serverClockOffset} />
+        </section>
+      </StudioWall>
       {/* The footer keeps its place while it has nothing to say, so the round view does not jump. */}
       <div
         data-testid="round-footer"
         className={cn(
-          'panel-quiet grid items-center gap-2 rounded-full px-6 py-2 lg:min-h-[4.5rem] lg:grid-cols-[minmax(0,auto)_minmax(10rem,1fr)] lg:gap-10 lg:px-8 lg:py-4 lg:text-[clamp(1.25rem,1.5625vw,1.875rem)] lg:leading-tight',
+          'light-strip-row panel-quiet grid items-center gap-2 rounded-full px-6 py-2 lg:min-h-[4.5rem] lg:grid-cols-[minmax(0,auto)_minmax(10rem,1fr)] lg:gap-10 lg:px-8 lg:py-4 lg:text-[clamp(1.25rem,1.5625vw,1.875rem)] lg:leading-tight',
           !atTurn && !timeRuns && 'invisible',
         )}
       >
@@ -195,6 +217,7 @@ function SpectatorRound({ room, serverClockOffset }: SpectatorPageProps) {
             deadline={round.deadline}
             serverClockOffset={serverClockOffset}
             pausedAt={match.pause?.since}
+            strip
           />
         )}
       </div>
@@ -204,18 +227,8 @@ function SpectatorRound({ room, serverClockOffset }: SpectatorPageProps) {
 
 function SpectatorRoundBreak({ room }: { room: RoomView }) {
   const match = room.match!
-  const announced = announcedIn(match)
-  if (announced) {
-    return (
-      <div className="flex min-h-0 flex-1 flex-col justify-center gap-4 lg:grid lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-6">
-        <AnnouncementCard room={room} announced={announced} large inStudio />
-        <HostAnnouncement
-          roundNumber={announced.number}
-          game={nameOfRoundType(room.roundTypes, announced.roundType)}
-        />
-      </div>
-    )
-  }
+  // The stage shows the card of a known game, except while the players are greeted.
+  if (announcedIn(match)) return null
   return (
     <>
       <section
@@ -230,24 +243,5 @@ function SpectatorRoundBreak({ room }: { room: RoomView }) {
         </p>
       )}
     </>
-  )
-}
-
-// The result shows the evening, not what the last round left behind.
-function SpectatorResult({ room }: { room: RoomView }) {
-  const match = room.match!
-  const winner = match.scores.find((score) => score.team === match.winner)
-  return (
-    <section
-      aria-label="Ergebnis"
-      className="flex flex-1 flex-col items-center justify-center gap-6 text-center lg:min-h-0 lg:gap-10"
-    >
-      <h1 className="font-display text-5xl tracking-wide text-gold uppercase lg:text-9xl">
-        {winner ? `${winner.name} gewinnt` : 'Unentschieden'}
-      </h1>
-      <p className="text-xl lg:text-5xl">
-        Endstand: {match.scores.map((score) => `${score.name} ${score.points}`).join(' · ')}
-      </p>
-    </section>
   )
 }

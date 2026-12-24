@@ -2,7 +2,13 @@ import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { ComponentProps } from 'react'
 import type { MatchView, RoomView, RoundAction, RoundView } from '@/generated/messages'
-import { ANY_AVATAR, ignoredInterventions, ignoredSettingsControls, seenBy } from '@/test/rooms'
+import {
+  ADMIN_CHOOSES,
+  ANY_AVATAR,
+  ignoredInterventions,
+  ignoredSettingsControls,
+  seenBy,
+} from '@/test/rooms'
 import type { PhoneViewProps } from '@/rounds/roundTypes'
 import { NO_CONNECTION } from '@/connection/socket'
 import { MatchPage } from './MatchPage'
@@ -50,6 +56,8 @@ const roomInRound: RoomView = {
   order: 'FIXED' as const,
   preview: 'SHOWN' as const,
   advance: 'AUTOMATIC' as const,
+  choice: ADMIN_CHOOSES,
+  vote: null,
   playlist: [
     { roundType: 'testRound', settings: { points: 10 }, multiplier: 1, hidden: false },
     { roundType: 'testRound', settings: { points: 30 }, multiplier: 2, hidden: false },
@@ -139,6 +147,23 @@ describe('MatchPage', () => {
     )
     expect(screen.getByText('Runde 2 von 2')).toBeInTheDocument()
     expect(screen.getByText('Zählt ×2')).toBeInTheDocument()
+  })
+
+  it('names the game that runs above the number of the round', () => {
+    renderMatch()
+
+    const roundLine = screen.getByText('Runde 2 von 2').parentElement!
+    expect(roundLine).toHaveTextContent(/^Testrunde\s*Runde 2 von 2$/)
+  })
+
+  it('puts the settings menu of the room admin into the control bar', () => {
+    renderMatch({ room: seenBy(roomInRound, 'Anna') })
+
+    expect(
+      within(screen.getByRole('region', { name: 'Bedienleiste Raum-Admin' })).getByRole('button', {
+        name: 'Einstellungen',
+      }),
+    ).toBeInTheDocument()
   })
 
   it('stands on the studio stage together with the control bar of the room admin', () => {
@@ -508,6 +533,7 @@ describe('MatchPage', () => {
           introEndsAt: null,
           greetingStartsAt: null,
           greetings: [],
+          endsAt: null,
         },
       }),
     })
@@ -531,6 +557,7 @@ describe('MatchPage', () => {
             introEndsAt: null,
             greetingStartsAt: null,
             greetings: [],
+            endsAt: null,
           },
         },
       },
@@ -551,6 +578,7 @@ describe('MatchPage', () => {
           introEndsAt: null,
           greetingStartsAt: null,
           greetings: [],
+          endsAt: null,
         },
       }),
     })
@@ -570,6 +598,7 @@ describe('MatchPage', () => {
           introEndsAt: null,
           greetingStartsAt: null,
           greetings: [],
+          endsAt: null,
         },
       }),
     })
@@ -591,6 +620,7 @@ describe('MatchPage', () => {
           introEndsAt: null,
           greetingStartsAt: null,
           greetings: [],
+          endsAt: null,
         },
       }),
     })
@@ -654,6 +684,7 @@ describe('MatchPage', () => {
           introEndsAt: null,
           greetingStartsAt: null,
           greetings: [],
+          endsAt: null,
         },
       }),
     })

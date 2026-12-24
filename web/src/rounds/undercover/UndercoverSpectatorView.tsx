@@ -1,3 +1,5 @@
+import type { CSSProperties } from 'react'
+import { WallCaption } from '@/components/stage/WallTexts'
 import type { UndercoverReveal, UndercoverView } from '@/generated/messages'
 import { TEAM_COLOURS } from '@/lib/teamColours'
 import { cn } from '@/lib/utils'
@@ -16,11 +18,11 @@ export function UndercoverSpectatorView({ content }: SpectatorViewProps) {
     )
   }
   return (
-    <div className="relative flex h-full w-full flex-col gap-[2cqmin] overflow-hidden p-[2cqmin]">
-      <p className="stage-caption text-[3cqmin] font-semibold tracking-[0.2em] text-muted-foreground uppercase">
+    <div className="relative flex h-full w-full flex-col gap-[2cqmin] overflow-hidden p-[2cqmin] wide-wall:px-[3cqmin] wide-wall:py-[1cqmin]">
+      <WallCaption>
         Wortpaar {view.passNumber} von {view.passCount}
         {view.clueRound !== null && ` · Hinweisrunde ${view.clueRound} von ${view.clueRounds}`}
-      </p>
+      </WallCaption>
       <Headline view={view} />
       {view.reveal ? <SpectatorReveal reveal={view.reveal} /> : <PlayerGrid view={view} />}
     </div>
@@ -44,7 +46,7 @@ function Headline({ view }: { view: UndercoverView }) {
     <h2
       key={view.phase === 'guessing' ? `guessing-${unmasked?.id}` : view.phase}
       className={cn(
-        'panel shrink-0 rounded-[2cqmin] px-[3cqmin] py-[1.4cqmin] text-center font-display text-[5cqmin] leading-[1.15] wrap-anywhere text-foreground',
+        'panel shrink-0 rounded-[2cqmin] px-[3cqmin] py-[1.4cqmin] text-center font-display text-[5cqmin] leading-[1.15] wide-wall:border-0 wide-wall:bg-transparent wide-wall:p-0 wide-wall:text-[8.5cqmin] wide-wall:shadow-none wrap-anywhere text-foreground',
         view.phase === 'guessing' && 'panel-lit motion-safe:animate-pop',
       )}
     >
@@ -59,14 +61,19 @@ function PlayerGrid({ view }: { view: UndercoverView }) {
   const columns = Math.min(4, Math.max(2, view.players.length <= 4 ? view.players.length : 4))
   const rows = Math.ceil(view.players.length / columns)
   const size = rows <= 1 ? 3.6 : rows === 2 ? 3 : 2.4
+  // The broad wall is less high: the letters fill it, however many clues there are.
+  const broadSize = Math.min(6, 60 / (rows * (3 + 2.1 * Math.max(1, view.clues.length))))
   return (
     <ol
       aria-label="Spieler und Hinweise"
-      className="grid min-h-0 flex-1 content-center gap-[1.6cqmin]"
-      style={{
-        gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
-        fontSize: `${size}cqmin`,
-      }}
+      className="grid min-h-0 flex-1 content-center gap-[1.6cqmin] text-(length:--size) wide-wall:text-(length:--broad-size)"
+      style={
+        {
+          gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
+          '--size': `${size}cqmin`,
+          '--broad-size': `${broadSize}cqmin`,
+        } as CSSProperties
+      }
     >
       {view.players.map(({ nickname, team }) => {
         const atClue = view.atClue === nickname
@@ -139,37 +146,37 @@ function SpectatorReveal({ reveal }: { reveal: UndercoverReveal }) {
   return (
     <section
       aria-label="Auflösung"
-      className="panel m-auto flex min-h-0 w-full flex-col items-center justify-center gap-[2.4cqmin] rounded-[2cqmin] p-[3cqmin] motion-safe:animate-pop"
+      className="panel m-auto flex min-h-0 w-full flex-col items-center justify-center gap-[2.4cqmin] rounded-[2cqmin] p-[3cqmin] motion-safe:animate-pop wide-wall:border-0 wide-wall:bg-transparent wide-wall:p-0 wide-wall:shadow-none"
     >
-      <p className="font-display text-[6cqmin] leading-none wrap-anywhere">
+      <p className="font-display text-[6cqmin] leading-none wide-wall:text-[9cqmin] wrap-anywhere">
         <span className={TEAM_COLOURS[reveal.spyTeam].name}>{reveal.spy}</span> war der Spion
       </p>
       <div className="grid w-full grid-cols-2 gap-[2cqmin]">
         <div className="panel-quiet flex flex-col items-center gap-[0.6cqmin] rounded-[1.6cqmin] p-[2cqmin]">
-          <p className="text-[2.4cqmin] font-semibold tracking-[0.2em] uppercase">
+          <p className="text-[2.4cqmin] wide-wall:text-[4.2cqmin] font-semibold tracking-[0.2em] uppercase">
             Wort der Mehrheit
           </p>
-          <p className="font-display text-[7cqmin] leading-none wrap-anywhere">
+          <p className="font-display text-[7cqmin] leading-none wide-wall:text-[11cqmin] wrap-anywhere">
             {reveal.civilianWord}
           </p>
         </div>
         <div className="panel-lit flex flex-col items-center gap-[0.6cqmin] rounded-[1.6cqmin] p-[2cqmin]">
-          <p className="text-[2.4cqmin] font-semibold tracking-[0.2em] uppercase">
+          <p className="text-[2.4cqmin] wide-wall:text-[4.2cqmin] font-semibold tracking-[0.2em] uppercase">
             Wort des Spions
           </p>
-          <p className="font-display text-[7cqmin] leading-none wrap-anywhere">
+          <p className="font-display text-[7cqmin] leading-none wide-wall:text-[11cqmin] wrap-anywhere">
             {reveal.undercoverWord}
           </p>
         </div>
       </div>
-      <p className="text-[3cqmin] font-semibold">
+      <p className="text-center text-[3cqmin] font-semibold wide-wall:text-[5cqmin]">
         {outcomeText(reveal)}
         {guess && ` ${guess}`}
       </p>
       {suspects.length > 0 && (
         <ul
           aria-label="Stimmen"
-          className="flex flex-wrap justify-center gap-[1.2cqmin] text-[2.6cqmin]"
+          className="flex flex-wrap justify-center gap-[1.2cqmin] text-[2.6cqmin] wide-wall:text-[4.2cqmin]"
         >
           {suspects.map((suspect) => (
             <li
@@ -187,7 +194,7 @@ function SpectatorReveal({ reveal }: { reveal: UndercoverReveal }) {
       <ul
         key={accepted?.id ?? 'points'}
         aria-label="Punkte des Wortpaars"
-        className="flex gap-[3cqmin] font-display text-[4cqmin] motion-safe:animate-pop"
+        className="flex gap-[3cqmin] font-display text-[4cqmin] wide-wall:text-[7cqmin] motion-safe:animate-pop"
       >
         {(['RED', 'BLUE'] as const).map((team) => (
           <li key={team} data-team={team} className={cn('show-number', TEAM_COLOURS[team].name)}>

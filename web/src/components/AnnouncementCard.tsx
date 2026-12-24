@@ -1,3 +1,4 @@
+import type { CSSProperties, ReactNode } from 'react'
 import { GameIcon } from '@/components/GameIcon'
 import { HowOftenItCounts } from '@/components/HowOftenItCounts'
 import type { MatchView, RoomView, UpcomingRoundView } from '@/generated/messages'
@@ -13,76 +14,87 @@ export function announcedIn(match: MatchView): AnnouncedRound | null {
     : null
 }
 
+/** Who has accepted the next game. Like the server, the card waits only for connected players and never for a bot. */
+export function readinessIn(room: RoomView): Record<string, boolean> {
+  return Object.fromEntries(
+    room.teams
+      .flatMap((team) => team.players)
+      .filter((player) => player.connected && player.bot === null)
+      .map(({ nickname }) => [nickname, room.match!.accepted.includes(nickname)]),
+  )
+}
+
 type AnnouncementCardProps = {
   room: RoomView
   announced: AnnouncedRound
-  /** On the main screen the card is large, on a phone compact. */
-  large?: boolean
-  /** On the TV studio the card lies low and wide, so the guests on the sofas stay in view. */
-  inStudio?: boolean
+  /** Stands in the upper right corner of the wall. */
+  corner?: ReactNode
 }
 
-/** The card of the next game: what it is, an example, how it goes and how it is set. */
-export function AnnouncementCard({ room, announced, large, inStudio }: AnnouncementCardProps) {
+/** The next game on the wall of the studio: what it is, an example, how it goes and how it is set. */
+export function AnnouncementCard({ room, announced, corner }: AnnouncementCardProps) {
   const presentation = roundTypeOf(room.roundTypes, announced.roundType)
   const blocks = ROUND_TYPE_BLOCKS[announced.roundType]
   return (
     <section
       aria-label="Als Nächstes"
-      data-size={inStudio ? 'studio' : large ? 'large' : 'compact'}
-      className="announcement-card"
+      data-testid="studio-wall"
+      className="studio-wall announcement-wall"
     >
-      <p className="announcement-card-kicker">
-        {large && 'Als Nächstes · '}Runde {announced.number} von {announced.count}
-      </p>
-      <h2 className="announcement-card-name">
-        <GameIcon roundType={announced.roundType} size={large ? 64 : 32} />
-        <span>{nameOfRoundType(room.roundTypes, announced.roundType)}</span>
-      </h2>
-      <div className="announcement-card-body">
-        <div className="announcement-card-example">
+      <header className="studio-wall-head">
+        <p className="studio-wall-round">
+          Als Nächstes: Runde {announced.number} von {announced.count}
+        </p>
+        <div className="studio-wall-counts">
+          <HowOftenItCounts multiplier={announced.multiplier} />
+          {corner}
+        </div>
+      </header>
+      <div className="announcement-body">
+        <div className="announcement-example">
           {blocks && (
-            <div className="announcement-card-clip">
+            <div className="announcement-clip">
               <blocks.ExampleClip />
             </div>
           )}
           <p>{presentation?.description}</p>
         </div>
-        <div>
-          <h3 className="text-gold">So geht’s</h3>
-          <ol aria-label="So geht’s" className="announcement-card-steps">
-            {presentation?.steps.map((step) => (
-              <li key={step}>{step}</li>
+        <div className="announcement-text">
+          <h2 className="announcement-name">
+            <GameIcon roundType={announced.roundType} size={32} />
+            <span>{nameOfRoundType(room.roundTypes, announced.roundType)}</span>
+          </h2>
+          <ol aria-label="So geht’s" className="announcement-steps">
+            {presentation?.steps.map((step, line) => (
+              <li key={step} style={{ '--line': line } as CSSProperties}>
+                {step}
+              </li>
             ))}
           </ol>
+          <p className="announcement-settings">
+            {announced.settings && blocks?.summary(announced.settings)}
+          </p>
+          <p aria-hidden="true" className="announcement-lamps">
+            Grüne Lampe am Pult: bereit
+          </p>
         </div>
       </div>
-      <p className="announcement-card-settings">
-        {announced.settings && blocks?.summary(announced.settings)}{' '}
-        <HowOftenItCounts multiplier={announced.multiplier} />
-      </p>
       <Acceptances room={room} />
     </section>
   )
 }
 
-// Like the server, the card waits only for connected players and never for a bot.
-function Acceptances({ room }: { room: RoomView }) {
-  const accepted = room.match!.accepted
-  const awaited = room.teams
-    .flatMap((team) => team.players)
-    .filter((player) => player.connected && player.bot === null)
+/** Who has accepted the next game; on a large screen the lamps at the desks tell it instead. */
+export function Acceptances({ room }: { room: RoomView }) {
+  const readiness = Object.entries(readinessIn(room))
   return (
-    <ul aria-label="Zusagen" className="announcement-card-acceptances">
-      {awaited.map(({ nickname }) => {
-        const ready = accepted.includes(nickname)
-        return (
-          <li key={nickname} data-accepted={ready} className="announcement-card-acceptance">
-            {nickname}
-            <span className="sr-only">{ready ? ' bereit' : ' ausstehend'}</span>
-          </li>
-        )
-      })}
+    <ul aria-label="Zusagen" className="announcement-acceptances">
+      {readiness.map(([nickname, ready]) => (
+        <li key={nickname} data-accepted={ready} className="announcement-acceptance">
+          {nickname}
+          <span className="sr-only">{ready ? ' bereit' : ' ausstehend'}</span>
+        </li>
+      ))}
     </ul>
   )
 }

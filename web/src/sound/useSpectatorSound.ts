@@ -31,8 +31,9 @@ export function useSpectatorSound(phase?: RoomView['phase']) {
     }
   }, [board, audible])
 
-  // Quiet talk show music while the guests sit in the talk show corner between two rounds.
-  const musicRuns = phase === 'ROUND_BREAK' && audible
+  // Quiet talk show music while the guests sit in the talk show corner between two rounds, and while
+  // the players vote for the games.
+  const musicRuns = (phase === 'ROUND_BREAK' || phase === 'VOTE') && audible
   useEffect(() => {
     if (!board || !musicRuns) {
       return

@@ -46,7 +46,7 @@ export function StudioBoard({ slots }: { slots: SurveyBoardSlot[] }) {
   return (
     <ol
       aria-label="Brett"
-      className="studio-board grid h-full grid-flow-col content-center gap-x-[2cqmin] gap-y-[1.4cqmin] [perspective:150cqmin]"
+      className="studio-board grid h-full grid-flow-col content-center gap-x-[2cqmin] gap-y-[1.4cqmin] wide-wall:gap-y-[1.8cqmin] [perspective:150cqmin]"
       style={{
         gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
         gridTemplateRows: `repeat(${rows}, minmax(0, 11.5cqmin))`,
@@ -68,8 +68,8 @@ export function StudioBoard({ slots }: { slots: SurveyBoardSlot[] }) {
               className={cn(
                 'slot-number grid shrink-0 place-items-center rounded-full font-display leading-none',
                 slot.revealed
-                  ? 'size-[5cqmin] bg-gold text-round-line text-primary-foreground'
-                  : 'size-[7cqmin] border-[0.3cqmin] border-gold text-round-answer text-gold',
+                  ? 'size-[5cqmin] wide-wall:size-[7.5cqmin] bg-gold text-round-line text-primary-foreground'
+                  : 'size-[7cqmin] wide-wall:size-[8.5cqmin] border-[0.3cqmin] border-gold text-round-answer text-gold',
               )}
             >
               {slot.position}
@@ -79,7 +79,7 @@ export function StudioBoard({ slots }: { slots: SurveyBoardSlot[] }) {
                 <span className="min-w-0 flex-1 leading-none wrap-anywhere">{slot.text}</span>
                 <span
                   className={cn(
-                    'slot-points show-number grid h-full min-w-[9cqmin] shrink-0 place-items-center border-l border-l-(--frame-right) bg-ink px-[1.4cqmin]',
+                    'slot-points show-number grid h-full min-w-[9cqmin] wide-wall:min-w-[14cqmin] shrink-0 place-items-center border-l border-l-(--frame-right) bg-ink px-[1.4cqmin]',
                     flipping && 'motion-safe:animate-points-in',
                   )}
                 >

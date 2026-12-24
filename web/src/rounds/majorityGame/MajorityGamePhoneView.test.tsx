@@ -1,6 +1,7 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { MajorityGameView } from '@/generated/messages'
+import { majorityGame } from './majorityGame'
 import { MajorityGamePhoneView } from './MajorityGamePhoneView'
 
 const SECOND_QUESTION: MajorityGameView = {
@@ -61,7 +62,7 @@ const MILCH_SELECTED: MajorityGameView = {
 }
 
 describe('MajorityGamePhoneView', () => {
-  it('shows Anna the question, its number and who has answered while she has not', () => {
+  it('shows Anna the question; the platform tells its number and, with the lamps, who has answered', () => {
     render(
       <MajorityGamePhoneView content={SECOND_QUESTION} allowedActions={['ANSWER']} act={vi.fn()} />,
     )
@@ -69,8 +70,18 @@ describe('MajorityGamePhoneView', () => {
     expect(
       screen.getByRole('heading', { name: 'Nenne etwas, das man im Kühlschrank fast immer hat.' }),
     ).toBeVisible()
-    expect(screen.getByText('Frage 2 von 5')).toBeVisible()
-    expect(answeredIn(screen.getByRole('list', { name: 'Geantwortet' }))).toEqual(['Ben', 'Carla'])
+    expect(majorityGame.taskPanel!.progress!(SECOND_QUESTION)).toBe('Frage 2 von 5')
+    expect(majorityGame.taskPanel!.finished!(SECOND_QUESTION)).toEqual({
+      Anna: false,
+      Ben: true,
+      Emil: false,
+      Carla: true,
+      Dirk: false,
+    })
+  })
+
+  it('takes the room of the desks for the groups of the reveal', () => {
+    expect(majorityGame.taskPanel!.finished!(FRIDGE_REVEALED)).toBeNull()
   })
 
   it('shows Anna her answer once she has sent it', () => {
@@ -82,7 +93,7 @@ describe('MajorityGamePhoneView', () => {
 
     render(<MajorityGamePhoneView content={annaAnswered} allowedActions={[]} act={vi.fn()} />)
 
-    expect(screen.getByText('Deine Antwort: Milch')).toBeVisible()
+    expect(screen.getByText('Milch')).toBeVisible()
   })
 
   it('shows the groups of the reveal by size with the majority, Annas own group and the points of the question', () => {
@@ -199,12 +210,6 @@ describe('MajorityGamePhoneView', () => {
     expect(screen.getByText('Diese Gruppe gibt es nicht.')).toBeVisible()
   })
 })
-
-function answeredIn(list: HTMLElement) {
-  return within(list)
-    .getAllByRole('listitem')
-    .map((item) => item.textContent)
-}
 
 function groupsIn(list: HTMLElement) {
   return Array.from(list.children) as HTMLElement[]

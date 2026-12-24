@@ -86,7 +86,11 @@ export function StopButton({ heat, target, start, face, stopped, mayStop, act }:
   }, [])
 
   if (!hasStopped && face.kind === 'over') {
-    return <p className="panel-quiet p-6 text-center font-display text-2xl">Zeit vorbei</p>
+    return (
+      <p className="panel-quiet p-6 text-center font-display text-2xl md:px-4 md:py-2">
+        Zeit vorbei
+      </p>
+    )
   }
 
   let label: string
@@ -112,9 +116,11 @@ export function StopButton({ heat, target, start, face, stopped, mayStop, act }:
       }}
       onContextMenu={(event) => event.preventDefault()}
       className={cn(
-        'flex min-h-[40dvh] w-full touch-none items-center justify-center border-4 border-(--outline) p-6 text-center font-display leading-tight select-none',
+        'flex min-h-[36dvh] w-full md:min-h-14 md:w-80 md:px-4 md:py-1 touch-none items-center justify-center border-4 border-(--outline) p-6 text-center font-display leading-tight select-none',
         '[-webkit-touch-callout:none] [-webkit-user-select:none]',
-        ready ? 'bg-team-red text-[3.5rem] text-foreground shadow-gloss' : 'panel-quiet text-2xl',
+        ready
+          ? 'bg-team-red text-[3.5rem] text-foreground shadow-gloss md:text-3xl'
+          : 'panel-quiet text-2xl md:text-lg',
       )}
     >
       <span aria-live="polite">{label}</span>

@@ -8,12 +8,15 @@ import de.friendsduel.protocol.ActInRound;
 import de.friendsduel.protocol.AddBot;
 import de.friendsduel.protocol.AddPlaylistEntry;
 import de.friendsduel.protocol.Buzz;
+import de.friendsduel.protocol.CancelVote;
+import de.friendsduel.protocol.CastVotes;
 import de.friendsduel.protocol.ChangePassword;
 import de.friendsduel.protocol.ChangeTeam;
 import de.friendsduel.protocol.ClientMessage;
 import de.friendsduel.protocol.ClockSynced;
 import de.friendsduel.protocol.CloseOwnRoom;
 import de.friendsduel.protocol.CloseRoom;
+import de.friendsduel.protocol.CloseVote;
 import de.friendsduel.protocol.CorrectScore;
 import de.friendsduel.protocol.DeleteAccount;
 import de.friendsduel.protocol.DeleteOwnAccount;
@@ -49,9 +52,11 @@ import de.friendsduel.protocol.SeatMovedAway;
 import de.friendsduel.protocol.ServerMessage;
 import de.friendsduel.protocol.SetEveningOrder;
 import de.friendsduel.protocol.SetEveningPreview;
+import de.friendsduel.protocol.SetGameChoice;
 import de.friendsduel.protocol.SetMaxPlayers;
 import de.friendsduel.protocol.SetMultiplier;
 import de.friendsduel.protocol.SetPlaylistEntrySettings;
+import de.friendsduel.protocol.SetRoomLook;
 import de.friendsduel.protocol.SetShowAdvance;
 import de.friendsduel.protocol.ShowAccounts;
 import de.friendsduel.protocol.ShowLeaderboard;
@@ -134,6 +139,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
   private final AccountSessions accountSessions;
   private final Evenings evenings;
   private final boolean introEnabled;
+  private final Duration wayBackFromBreak;
   private final ShowAdvance showAdvance;
   private final Map<String, Object> turns = new ConcurrentHashMap<>();
   private final Set<String> plannedBotTurns = ConcurrentHashMap.newKeySet();
@@ -154,6 +160,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
       AccountSessions accountSessions,
       Evenings evenings,
       @Value("${friendsduel.intro.enabled:true}") boolean introEnabled,
+      @Value("${friendsduel.break.way-back:3s}") Duration wayBackFromBreak,
       @Value("${friendsduel.show.advance:MANUAL}") ShowAdvance showAdvance) {
     this.json = json;
     this.rooms = rooms;
@@ -170,6 +177,7 @@ class RoomSocketHandler extends TextWebSocketHandler {
     this.accountSessions = accountSessions;
     this.evenings = evenings;
     this.introEnabled = introEnabled;
+    this.wayBackFromBreak = wayBackFromBreak;
     this.showAdvance = showAdvance;
   }
 
@@ -317,6 +325,9 @@ class RoomSocketHandler extends TextWebSocketHandler {
           changeRoomOf(
               session,
               (room, requester) -> room.withMaxPlayersSetBy(requester, setMaxPlayers.maxPlayers()));
+      case SetRoomLook setRoomLook ->
+          changeRoomOf(
+              session, (room, requester) -> room.withLookSetBy(requester, setRoomLook.look()));
       case AddPlaylistEntry addPlaylistEntry -> {
         roundTypes.requireOffered(addPlaylistEntry.roundType());
         changeRoomOf(
@@ -378,12 +389,34 @@ class RoomSocketHandler extends TextWebSocketHandler {
           changeRoomOf(
               session,
               (room, requester) ->
-                  room.startedBy(
-                      requester,
-                      clock.instant(),
-                      ThreadLocalRandom.current().nextLong(),
-                      roundTypes,
-                      introEnabled));
+                  room.startsWithAVote()
+                      ? room.withVoteOpenedBy(
+                          requester,
+                          roundTypes.offeredWithDefaultSettings(),
+                          clock.instant(),
+                          ThreadLocalRandom.current().nextLong())
+                      : room.startedBy(
+                          requester,
+                          clock.instant(),
+                          ThreadLocalRandom.current().nextLong(),
+                          roundTypes,
+                          introEnabled));
+      case SetGameChoice setGameChoice ->
+          changeRoomOf(
+              session,
+              (room, requester) ->
+                  room.withGameChoiceSetBy(requester, requireValue(setGameChoice.choice())));
+      case CastVotes castVotes ->
+          changeRoomOf(
+              session,
+              (room, requester) ->
+                  room.withVotesBy(
+                      requester, castVotes.games(), castVotes.done(), clock.instant()));
+      case CloseVote closeVote ->
+          changeRoomOf(
+              session, (room, requester) -> room.withVoteClosedBy(requester, clock.instant()));
+      case CancelVote cancelVote ->
+          changeRoomOf(session, (room, requester) -> room.withVoteCancelledBy(requester));
       case Buzz buzz ->
           changeRoomAndTell(
               session,
@@ -419,7 +452,9 @@ class RoomSocketHandler extends TextWebSocketHandler {
           changeRoomOf(session, (room, requester) -> room.pausedBy(requester, clock.instant()));
       case ResumeMatch resumeMatch ->
           changeRoomAndTell(
-              session, (room, requester) -> room.resumedBy(requester, clock.instant(), roundTypes));
+              session,
+              (room, requester) ->
+                  room.resumedBy(requester, clock.instant(), roundTypes, wayBackFromBreak));
       case SkipRound skipRound ->
           changeRoomOf(
               session, (room, requester) -> room.withRoundSkippedBy(requester, clock.instant()));
@@ -715,10 +750,27 @@ class RoomSocketHandler extends TextWebSocketHandler {
         changed.room().code(),
         room -> room.withIntroEndedIfDue(clock.instant()));
     scheduleRoundChangeIfNew(
+        before.breakEndsAt(),
+        changed.room().breakEndsAt(),
+        changed.room().code(),
+        room -> room.withBreakEndedIfDue(clock.instant(), roundTypes));
+    scheduleRoundChangeIfNew(
         before.leadEndsAt(),
         changed.room().leadEndsAt(),
         changed.room().code(),
         room -> room.withLeadEndedIfDue(clock.instant()));
+    scheduleRoundChangeIfNew(
+        before.voteEndsAt(),
+        changed.room().voteEndsAt(),
+        changed.room().code(),
+        room -> room.withVoteClosedIfDue(clock.instant()));
+    scheduleRoundChangeIfNew(
+        before.votedEveningStartsAt(),
+        changed.room().votedEveningStartsAt(),
+        changed.room().code(),
+        room ->
+            room.withVotedEveningStartedIfDue(
+                clock.instant(), ThreadLocalRandom.current().nextLong(), roundTypes, introEnabled));
     scheduleViewIfNew(before.leadLandsAt(), changed.room().leadLandsAt(), changed.room().code());
     scheduleBotTurns(changed.room());
     return new RoomChange(
@@ -863,7 +915,10 @@ class RoomSocketHandler extends TextWebSocketHandler {
   private void leaveRoom(WebSocketSession session) {
     Seat seat = participants.seatOf(session);
     Room room =
-        rooms.change(seat.roomCode(), found -> found.leftBy(seat.nickname(), clock.instant()));
+        changeKeepingTime(
+                seat.roomCode(),
+                found -> RoomChange.withoutEffects(found.leftBy(seat.nickname(), clock.instant())))
+            .room();
     participants.surrenderSeatAndSessionKeyOf(session);
     scheduleDeletionIfAbandoned(room);
     participants.reply(session, new RoomLeft());

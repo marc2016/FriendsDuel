@@ -1,3 +1,5 @@
+import { InBar } from '@/components/InBar'
+import { useWideScreen } from '@/lib/useWideScreen'
 import {
   NumberSetting,
   SelectSetting,
@@ -310,6 +312,7 @@ function Help({ options, className, onTap }: HelpProps) {
 const showsPoster = ({ phase }: PosterRoundView) => phase !== 'unavailable' && phase !== 'over'
 
 function PosterRoundPhoneView({ content, allowedActions, act }: PhoneViewProps) {
+  const wide = useWideScreen()
   const poster = content as PosterRoundView
   return (
     <div className="flex flex-col items-center gap-2">
@@ -324,15 +327,22 @@ function PosterRoundPhoneView({ content, allowedActions, act }: PhoneViewProps) 
       )}
       {showsPoster(poster) && (
         <>
+          <div className="flex w-full items-baseline justify-between gap-2">
+            <p className="text-sm text-muted-foreground">
+              <span>{posterName(poster)}</span> · <span>{roundScores(poster)}</span>
+            </p>
+            {!poster.solution && (
+              <p className="text-xl font-extrabold">{poster.pointsNow} Punkte</p>
+            )}
+          </div>
           {poster.imageUrl && (
-            <PosterImage url={poster.imageUrl} name={posterName(poster)} className="max-h-[50vh]" />
+            <PosterImage
+              url={poster.imageUrl}
+              name={posterName(poster)}
+              className="max-h-[clamp(5.5rem,calc(100dvh-var(--footer-height,0px)-31rem),50vh)] md:max-h-[calc(var(--field-room,60vh)-13rem)]"
+            />
           )}
-          <p className="text-sm text-muted-foreground">{posterName(poster)}</p>
-          {poster.solution ? (
-            <Solution solution={poster.solution} className="text-2xl" />
-          ) : (
-            <p className="text-2xl font-extrabold">{poster.pointsNow} Punkte</p>
-          )}
+          {poster.solution && <Solution solution={poster.solution} className="text-2xl" />}
           {poster.answering && <Answerer name={poster.answering} className="text-xl font-bold" />}
           {poster.options && (
             <Help
@@ -346,10 +356,16 @@ function PosterRoundPhoneView({ content, allowedActions, act }: PhoneViewProps) 
             />
           )}
           <Guesses poster={poster} className="text-sm" />
-          <p className="text-sm font-semibold">{roundScores(poster)}</p>
         </>
       )}
-      <TmdbAttribution className="text-center" />
+      {/* On a phone the note stands below the buzzer, which needs its place more. */}
+      {wide ? (
+        <TmdbAttribution className="text-center" />
+      ) : (
+        <InBar>
+          <TmdbAttribution className="text-center" />
+        </InBar>
+      )}
     </div>
   )
 }
@@ -357,7 +373,7 @@ function PosterRoundPhoneView({ content, allowedActions, act }: PhoneViewProps) 
 function PosterRoundSpectatorView({ content }: SpectatorViewProps) {
   const poster = content as PosterRoundView
   return (
-    <div className="relative flex h-full w-full flex-col gap-[1.6cqmin] overflow-hidden [container-type:size]">
+    <div className="relative flex h-full w-full flex-col gap-[1.6cqmin] overflow-hidden px-[2cqmin] [container-type:size]">
       {poster.phase === 'unavailable' && (
         <p className="m-auto text-center font-display text-[4cqw] tracking-wide uppercase">
           {UNAVAILABLE_NOTICE}
@@ -397,6 +413,7 @@ export const posterRound: RoundTypeBlocks = {
   PhoneView: PosterRoundPhoneView,
   SpectatorView: PosterRoundSpectatorView,
   ExampleClip,
+  taskPanel: { camera: 'close' },
   answerField: { placeholder: 'Titel eingeben', maxLength: 100 },
   avatarCues,
 }

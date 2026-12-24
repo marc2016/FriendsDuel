@@ -8,6 +8,7 @@ import type {
   RoundTypeView,
   RoundView,
   Team,
+  TeamView,
 } from '@/generated/messages'
 import { testRound } from '@/rounds/testRound'
 import { posterRound } from '@/rounds/posterRound'
@@ -60,6 +61,8 @@ export type PhoneViewProps = {
   act: Act
   problem?: string
   signalAt?: SignalAt
+  /** The players with their figures; `self` marks the player of this device. */
+  teams?: TeamView[]
 }
 
 export type SpectatorViewProps = {
@@ -88,6 +91,39 @@ export const DEFAULT_ANSWER_FIELD: AnswerFieldSettings = {
   maxLength: 200,
 }
 
+/**
+ * The own screen of a round in the studio: the phone view fills the wall with the task, and the
+ * platform sets the time below it, the teams at their desks and the answer field (issues 206, 212).
+ */
+export type TaskPanel = {
+  /** Stands beside the number of the round, such as "Frage 2 von 5". */
+  progress?: (content: RoundContent) => string | undefined
+  /** The unit shown inside the answer field. */
+  unit?: (content: RoundContent) => string | undefined
+  /**
+   * Whether each player who takes part is done, shown by the lamp beside the figure. `null` while the
+   * phone view needs the room of the teams, so that they step aside. Games where the
+   * players take turns have no lamps: the light strip names who is at turn instead.
+   */
+  finished?: (content: RoundContent) => Record<string, boolean> | null | undefined
+  /**
+   * 'close' puts the teams left and right of the wall, for a game with a playing field or a picture;
+   * by default they stand at their desks below it. Its phone view hands its controls to `InBar`.
+   */
+  camera?: StudioCamera
+  /** The controls the phone view leaves to the bar at the bottom of a large screen. */
+  Choices?: ComponentType<ChoicesProps>
+}
+
+export type ChoicesProps = {
+  content: RoundContent
+  allowedActions: RoundAction[]
+  act: Act
+  problem?: string
+}
+
+export type StudioCamera = 'wide' | 'close'
+
 export type RoundTypeBlocks = {
   summary: (settings: RoundSettings) => string
   SettingsFields: ComponentType<SettingsFieldsProps>
@@ -96,9 +132,16 @@ export type RoundTypeBlocks = {
   /** The game played with fixed example data in a short loop, for its announcement. */
   ExampleClip: ComponentType
   answerField?: AnswerFieldSettings
+  taskPanel?: TaskPanel
   avatarCues?: (effect: RoundEffect) => AvatarCue[]
   /** The phone view brings its own button for `BUZZ`, so the platform shows no buzzer. */
   ownBuzzer?: boolean
+  /**
+   * Where the studio camera stands on the TV during the round: 'wide' shows a broad wall above both
+   * teams at their desks, for games of question and answer; 'close' (the default) a tall wall with
+   * the teams at its sides, for games with a playing field or a picture.
+   */
+  camera?: StudioCamera | ((content: RoundContent) => StudioCamera)
   /** Tones the main screen plays for an effect of the round; phones stay silent. */
   sounds?: (effect: RoundEffect) => Tone[] | undefined
 }

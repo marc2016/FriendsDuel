@@ -38,7 +38,7 @@ export function DropButton({ number, enabled, durationAt, act }: DropButtonProps
         if (event.key === ' ' || event.key === 'Enter') press(event)
       }}
       onContextMenu={(event) => event.preventDefault()}
-      className="frame-danger h-24 w-full bg-danger font-display text-4xl text-danger-foreground shadow-gloss-danger select-none [touch-action:none] [-webkit-touch-callout:none] active:translate-y-1 disabled:opacity-50"
+      className="frame-danger h-24 w-full md:h-14 md:w-72 md:text-2xl bg-danger font-display text-4xl text-danger-foreground shadow-gloss-danger select-none [touch-action:none] [-webkit-touch-callout:none] active:translate-y-1 disabled:opacity-50"
     >
       Fallen lassen
     </button>
